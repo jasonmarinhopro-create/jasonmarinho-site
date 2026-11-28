@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/admin/require-admin'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
 import { fetchSitemapEntries } from '@/lib/seo/sitemap'
+import { allRows } from '@/lib/supabase/all-rows'
 import { isConfigured, connectedAt } from '@/lib/google/search-console'
 import IndexationUI, { type PageStatus } from './IndexationUI'
 
@@ -30,7 +31,13 @@ export default async function IndexationPage() {
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { autoRefreshToken: false, persistSession: false } },
   )
-  const { data: statusRows } = await service.from('seo_indexation_status').select('*')
+  // Plus de 1 000 pages depuis les fiches des pros (24/11/2026) : Supabase n'en
+  // renvoie que 1 000 par requête, les autres s'affichaient « Jamais vérifiées »
+  // et la date de dernière vérification restait bloquée (Jason, 28/11/2026).
+  const { rows: statusRows } = await allRows<{ url: string; http_status: number | null; coverage_state: string | null; indexed: boolean | null; inspection_link: string | null; last_checked_at: string | null; submitted_at: string | null; error: string | null }>((from, to) =>
+    service.from('seo_indexation_status')
+      .select('url, http_status, coverage_state, indexed, inspection_link, last_checked_at, submitted_at, error')
+      .order('url').range(from, to))
   const statusByUrl = new Map((statusRows ?? []).map(r => [r.url, r]))
 
   const pages: PageStatus[] = entries.map(e => {

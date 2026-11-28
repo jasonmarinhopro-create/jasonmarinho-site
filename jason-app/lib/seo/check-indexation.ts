@@ -16,6 +16,7 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { fetchSitemapEntries } from '@/lib/seo/sitemap'
 import { inspectUrl, isConfigured, SearchConsoleAuthError } from '@/lib/google/search-console'
 import { logger } from '@/lib/logger'
+import { allRows } from '@/lib/supabase/all-rows'
 import { ordonnerVerification, type EtatConnu } from '@/lib/seo/check-order'
 
 const log = logger('lib/seo/check-indexation')
@@ -89,7 +90,11 @@ export async function checkAllUrls(): Promise<{ checked: number; remaining: numb
     const entries = await fetchSitemapEntries()
     const db = serviceClient()
 
-    const { data: statusRows } = await db.from('seo_indexation_status').select('url, last_checked_at, error, indexed')
+    // Toutes les lignes (plus de 1 000 pages) : sinon les pages au-delà passaient
+    // pour « jamais vérifiées » et repartaient en tête à chaque passe.
+    const { rows: statusRows, error: lectureErr } = await allRows<EtatConnu & { url: string }>((from, to) =>
+      db.from('seo_indexation_status').select('url, last_checked_at, error, indexed').order('url').range(from, to))
+    if (lectureErr) throw new Error(`lecture seo_indexation_status : ${lectureErr.message}`)
     const byUrl = new Map((statusRows ?? []).map(r => [r.url as string, r as EtatConnu]))
 
     // Jamais vérifiées et erreurs d'abord, puis chaque jour toutes les pages
