@@ -4,13 +4,13 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-11-28 22:57 UTC.
+Mis à jour le 2026-11-28 23:43 UTC.
 
 - 2026-11-29 · carrousel · reclamation-voyageur-5-etapes · FB pending · IG pending · stories FB pending IG pending · « Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. Mais c’est ta façon de réagir »
 - 2026-11-29 · stories (4 écrans) · stories-early-check-in · FB - · IG - · stories FB pending IG pending · « Stories : « On arrive à 11 h, c’est possible ? » / Pose la question tôt / Les bagages, pas les clés / Tu accep »
 - 2026-11-28 · stories demande (4 écrans) · demande-d42ffbdb · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à La Rochelle / Ce qu’il faut / Pas encore d’équipes de ménage dans  »
 - 2026-11-26 · stories demande (4 écrans) · demande-93ee5151 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à Chamonix / Ce qu’il faut / Pas encore d’équipes de ménage dans le  »
-- 2026-11-27 · reel · menage-planning-automatique · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le planning de la semaine reçu par SMS la veille, puis corrigé deux fois : chaque équipe de ménage connaît. »
+- 2026-11-27 · reel · menage-planning-automatique · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le planning de la semaine reçu par SMS la veille, puis corrigé deux fois : chaque équipe de ménage connaît. »
 - 2026-11-26 · stories (4 écrans) · stories-kit-hiver-confort · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Le froid arrive : ton logement est prêt ? / Ton kit d’hiver / Un guide à l’abri / Et toi, tu offres  »
 - 2026-11-25 · carrousel · colmar-marches-de-noel · FB published 2 j'aime 1 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Colmar ? Les marchés de Noël commencent, et c’est maintenant que se jouent tes avis de l’hi »
 - 2026-11-24 · stories (4 écrans) · stories-menage-messages-turnover · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Moins d’appels, plus de ménages bien faits / Trois messages suffisent / La photo avant le nettoyage  »
