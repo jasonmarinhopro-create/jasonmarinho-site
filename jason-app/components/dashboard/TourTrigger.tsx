@@ -5,9 +5,10 @@
 // dans l'URL pour qu'un share-link fonctionne aussi.
 
 import { useRouter, usePathname } from 'next/navigation'
-import { Sparkle } from '@phosphor-icons/react/dist/ssr'
+import { Sparkle, Question } from '@phosphor-icons/react/dist/ssr'
 
-export default function TourTrigger({ label = 'Comment ça marche ?' }: { label?: string }) {
+// compact (29/11/2026, Jason : « réduis-le à un point d'interrogation ») : rond de 32 px
+export default function TourTrigger({ label = 'Comment ça marche ?', compact = false }: { label?: string; compact?: boolean }) {
   const router = useRouter()
   const pathname = usePathname()
 
@@ -20,6 +21,13 @@ export default function TourTrigger({ label = 'Comment ça marche ?' }: { label?
     }
   }
 
+  if (compact) {
+    return (
+      <button type="button" onClick={start} style={s.round} title={label} aria-label={label}>
+        <Question size={16} weight="bold" />
+      </button>
+    )
+  }
   return (
     <button
       type="button"
@@ -51,4 +59,5 @@ const s: Record<string, React.CSSProperties> = {
     transition: 'all .15s',
   },
   label: { whiteSpace: 'nowrap' as const },
+  round: { width: 32, height: 32, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: '1px solid var(--line-soft, var(--border))', color: 'var(--text-3)', cursor: 'pointer', flexShrink: 0 },
 }

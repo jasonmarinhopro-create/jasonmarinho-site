@@ -309,7 +309,7 @@ export const s: Record<string, React.CSSProperties> = {
     gap: '16px',
     flexWrap: 'wrap',
   },
-  monthNav: { display: 'flex', alignItems: 'center', gap: 'var(--s-3)' },
+  monthNav: { display: 'flex', alignItems: 'center', gap: 'var(--s-2)', padding: 'var(--card-pad) var(--card-pad) 0' },
   monthTitle: {
     fontSize: 'var(--t-xl)',
     fontWeight: 400,
@@ -317,8 +317,7 @@ export const s: Record<string, React.CSSProperties> = {
     margin: 0,
     letterSpacing: 'var(--ls-tight)',
     fontFamily: 'var(--font-fraunces), serif',
-    minWidth: '220px',
-    textAlign: 'center' as const,
+    padding: '0 6px',
   },
   navBtn: {
     width: '38px', height: '38px',

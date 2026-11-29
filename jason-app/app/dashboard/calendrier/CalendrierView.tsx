@@ -1374,7 +1374,6 @@ export default function CalendrierView({
 
       <style>{`
         @keyframes cal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @media (max-width: 640px) { .cal-tour { display: none; } }
         @media (max-width: 900px) { .cal-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         /* Plusieurs mois (29/11/2026) : 1 ou 2 côte à côte sur ordinateur, 3 qui défilent sur téléphone */
         .cal-months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 12px var(--card-pad) var(--card-pad); }
@@ -1382,6 +1381,7 @@ export default function CalendrierView({
         .cal-month { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .cal-month-h { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
         .cal-months.n1 .cal-month-0 .cal-month-h { display: none; }
+        .cal-months.n2 .cal-month-h { display: none; }
         .cal-months.n1 .cal-month-1, .cal-month-x { display: none; }
         .cal-dow-sticky, .cal-phone-more { display: none; }
         .cal-cell-out { min-height: 0; }
@@ -1390,7 +1390,7 @@ export default function CalendrierView({
         @media (max-width: 768px) {
           .cal-months, .cal-months.n2 { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 0; }
           .cal-months .cal-month-1, .cal-months .cal-month-x { display: flex !important; }
-          .cal-months .cal-month-0 .cal-month-h { display: block !important; }
+          .cal-months .cal-month-h { display: block !important; }
           .cal-month-h { font-size: 18px; }
           .cal-dow { display: none !important; }
           .cal-dow-sticky {
@@ -1448,7 +1448,6 @@ export default function CalendrierView({
         .cal-btn-label { display: none; }
         @media (min-width: 1400px) { .cal-btn-label { display: inline; } }
         @media (max-width: 1023px) {
-          .cal-month-title { min-width: 180px !important; }
         }
         @media (max-width: 900px) {
           .cal-layout { flex-direction: column !important; }
@@ -1480,7 +1479,6 @@ export default function CalendrierView({
           .cal-filter-chips::-webkit-scrollbar { display: none; }
           .cal-search-wrap  { max-width: 100% !important; width: 100% !important; flex: none !important; min-width: 0 !important; }
           /* Month nav: tighter */
-          .cal-month-title  { min-width: 140px !important; font-size: 17px !important; }
           /* Mini-stats verbeuses : cachées sur mobile, remplacées par cal-mobile-kpis */
           .cal-mini-stats   { display: none !important; }
           .cal-mobile-kpis  {
@@ -1502,7 +1500,6 @@ export default function CalendrierView({
           .cal-date-row    { grid-template-columns: 1fr !important; }
           .cal-row-arrow   { display: none !important; }
           .cal-add-text    { display: none !important; }
-          .cal-month-title { font-size: 15px !important; min-width: 120px !important; }
           .cal-layout      { min-height: 0 !important; }
           /* Alert grid, horizontal scroll on mobile */
           .cal-alert-grid  { display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; gap: 8px !important; }
@@ -1519,16 +1516,6 @@ export default function CalendrierView({
 
       {/* ── Top bar */}
       <div className="cal-topbar" style={s.topBar}>
-        <div style={s.monthNav} className="cal-monthnav" data-tour="calendrier-monthnav">
-          <button className="cal-nav-btn" onClick={prevMonth} style={s.navBtn}><CaretLeft size={15} /></button>
-          <h2 className="cal-month-title" style={s.monthTitle}>
-            {MONTHS_FR[month]}&nbsp;
-            <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '18px' }}>{year}</span>
-          </h2>
-          <button className="cal-nav-btn" onClick={nextMonth} style={s.navBtn}><CaretRight size={15} /></button>
-          <span className="cal-tour"><TourTrigger /></span>
-        </div>
-
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' as const }}>
           {/* View mode toggle */}
           <div style={s.viewToggle} data-tour="calendrier-views">
@@ -1995,6 +1982,18 @@ export default function CalendrierView({
         {/* Calendar grid (vue mois) */}
         {viewMode === 'month' && (
         <div style={s.gridWrap}>
+          {/* Mois et flèches en haut de la carte (29/11/2026, Jason : « pas une
+              ligne entière pour rien »), « Comment ça marche » réduit à « ? » */}
+          <div style={s.monthNav} className="cal-monthnav" data-tour="calendrier-monthnav">
+            <button className="cal-nav-btn" onClick={prevMonth} style={s.navBtn} aria-label="Mois précédent"><CaretLeft size={15} /></button>
+            <h2 className="cal-month-title" style={s.monthTitle}>
+              {monthsShown === 2 ? `${MONTHS_FR[month]} et ${MONTHS_FR[(month + 1) % 12].toLowerCase()}` : MONTHS_FR[month]}&nbsp;
+              <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{month === 11 && monthsShown === 2 ? `${year}-${year + 1}` : year}</span>
+            </h2>
+            <button className="cal-nav-btn" onClick={nextMonth} style={s.navBtn} aria-label="Mois suivant"><CaretRight size={15} /></button>
+            <span style={{ flex: 1 }} />
+            <TourTrigger compact />
+          </div>
           {renderMonths()}
 
           {/* Legend row : un chip par source. Allumé = events visibles dans le calendrier.
