@@ -879,6 +879,9 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
               <Link href="/dashboard/aide" onClick={() => setUserMenuOpen(false)} style={styles.userMenuItem}>
                 <Question size={15} />Centre d&apos;aide
               </Link>
+              <a href="https://g.page/r/CcLzE7IbhS5_EAE/review" target="_blank" rel="noopener noreferrer" onClick={() => setUserMenuOpen(false)} style={styles.userMenuItem}>
+                <Star size={15} />Laisser un avis Google
+              </a>
               <div style={styles.userMenuDivider} />
               <button onClick={() => { setUserMenuOpen(false); handleSignOut() }} style={{ ...styles.userMenuItem, width: '100%', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', color: 'var(--text-3)', fontFamily: 'inherit' }}>
                 <SignOut size={15} />Se déconnecter

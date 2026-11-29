@@ -1940,3 +1940,31 @@ html.jm-calm .fade-up {
 @media (max-width: 768px) {
   html.jm-tabbar-on .hdr-theme { display: none !important; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * Règle d'espacement et de surfaces (29/11/2026, Jason : « une vraie
+ * cohérence entre tous les blocs et les espaces »). À utiliser pour toute
+ * page refaite, via lib/ui/surface.ts (styles prêts) ou ces variables :
+ *   --gap-section 24 px : entre deux zones de la page (en-tête, chiffres, colonnes)
+ *   --gap-block   16 px : entre deux cartes (téléphone et ordinateur)
+ *   --card-pad    20 px : intérieur d'une carte (16 px sur téléphone)
+ *   --card-radius 16 px ; éléments dans une carte : 10 px
+ *   --row-pad     12 px : haut et bas d'une ligne de liste
+ *   --line-soft         : seule bordure des cartes et traits entre lignes
+ * Un seul niveau de carte : jamais de carte (bordure + fond) dans une carte.
+ * Doc : docs/claude/conventions.md, « Espacements et surfaces ».
+ * ═════════════════════════════════════════════════════════════════════ */
+:root {
+  --gap-section: 24px;
+  --gap-block: 16px;
+  --card-pad: 20px;
+  --card-radius: 16px;
+  --inner-radius: 10px;
+  --row-pad: 12px;
+  --line-soft: rgba(255,255,255,0.07);
+}
+[data-theme="light"] { --line-soft: rgba(0,76,63,0.09); }
+[data-theme="amoled"] { --line-soft: rgba(255,255,255,0.09); }
+@media (max-width: 768px) {
+  :root { --card-pad: 16px; }
+}

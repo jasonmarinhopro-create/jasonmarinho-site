@@ -68,10 +68,10 @@ export default function RevisionQuiz({ questions }: { questions: RevisionQuestio
 }
 
 const s: Record<string, React.CSSProperties> = {
-  card: { background: 'var(--surface)', border: '1px solid var(--accent-border)', borderRadius: '18px', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '12px' },
+  card: { background: 'var(--surface)', border: '1px solid var(--line-soft)', borderRadius: 'var(--card-radius)', padding: 'var(--card-pad)', display: 'flex', flexDirection: 'column', gap: '12px' },
   head: { display: 'flex', gap: '12px', alignItems: 'center' },
   ico: { width: '36px', height: '36px', borderRadius: '11px', background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'grid', placeItems: 'center', flexShrink: 0 },
-  title: { display: 'block', fontFamily: 'var(--font-fraunces), serif', fontSize: '17px', color: 'var(--text)' },
+  title: { display: 'block', fontSize: '15px', fontWeight: 700, color: 'var(--text)' },
   sub: { display: 'block', fontSize: '12.5px', color: 'var(--text-3)', marginTop: '1px' },
   q: { fontSize: '15px', fontWeight: 600, color: 'var(--text)', lineHeight: 1.5 },
   opt: { display: 'flex', gap: '8px', alignItems: 'center', textAlign: 'left', width: '100%', padding: '9px 12px', borderRadius: '11px', border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-2)', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', lineHeight: 1.4 },

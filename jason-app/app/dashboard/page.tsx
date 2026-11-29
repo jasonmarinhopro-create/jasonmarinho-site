@@ -7,12 +7,9 @@ import { perfTimer } from '@/lib/perf/server-timing'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import {
-  CalendarBlank,
-  ArrowRight, Newspaper,
-  GraduationCap, Trophy, Flame,
-  Camera, Sparkle, SignIn, SignOut, UsersThree, PaperPlaneTilt, ChatCircleDots,
+  Plus, ArrowRight, Newspaper, GraduationCap, UsersThree, PaperPlaneTilt,
 } from '@phosphor-icons/react/dist/ssr'
-import HubHero, { HeroEm, heroCard, heroCta } from '@/components/dashboard/HubHero'
+import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, kpi, kpiNum, kpiLabel, stack, bar } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { type SetupStep } from './SetupChecklist'
@@ -331,7 +328,6 @@ export default async function DashboardPage() {
     formations: { slug: string; title: string; lessons_count: number } | { slug: string; title: string; lessons_count: number }[] | null
   }>
   const totalLessonsDone = ufLearn.reduce((sum, uf) => sum + ((uf.completed_lessons ?? [])?.length ?? 0), 0)
-  const formationsCompleted = ufLearn.filter(uf => uf.progress === 100).length
   const formationInProgress = ufLearn
     .filter(uf => uf.progress > 0 && uf.progress < 100)
     .sort((a, b) => b.progress - a.progress)[0] ?? null
@@ -516,6 +512,7 @@ export default async function DashboardPage() {
     a.date === b.date ? (a.type === 'arrival' ? -1 : 1) : a.date.localeCompare(b.date)
   )
   const upcomingEvents = upcomingEventsRaw.slice(0, 7)
+  const upcomingArrivals14 = upcomingEventsRaw.filter(e => e.type === 'arrival').length
 
   // Date label relatif : 0=Aujourd'hui, 1=Demain, 2-6=jour, 7+=date
   const DAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
@@ -787,83 +784,62 @@ export default async function DashboardPage() {
           />
         )}
 
-        {/* ── En-tête (DA sept. 2026) : bandeau vert HubHero, ta journée à
-              gauche, tes chiffres du mois à droite (avant : carte vert foncé
-              + pastilles, et les chiffres éparpillés plus bas). */}
-        {/* ── Téléphone (29/11/2026, maquette validée par Jason) : en-tête court,
-              cartes courtes ; pas de calendrier ici (onglet Calendrier juste à côté) */}
-        <div className="home-m home-m-hello">
-          <h1 style={s.mHello}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
-          <p style={s.mSummary}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })} · {daySummary}</p>
-        </div>
-
-        <div className="home-d">
-        <HubHero
-          eyebrowIcon={<CalendarBlank size={14} weight="fill" />}
-          eyebrow={new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}
-          title={<>{getGreeting()}{firstName ? <>, <HeroEm>{firstName}</HeroEm></> : null}</>}
-          desc={daySummary}
-          aside={!isNewHost ? (
-            <div style={{ ...heroCard, width: '100%' }}>
-              <div style={s.asideTitle}>Ce mois-ci</div>
-              <div style={s.asideStats}>
-                <Link href="/dashboard/finances/revenus" prefetch={false} style={s.asideStat}>
-                  <span style={s.asideNum}>{fmtEur(revenusThisMois)}</span>
-                  <span style={s.asideLbl}>
-                    encaissés{ecartMois !== null && prevPeriod && (
-                      <span style={{ color: ecartMois >= 0 ? 'var(--accent-text)' : 'var(--danger)', fontWeight: 600 }}>
-                        {' '}{ecartMois >= 0 ? '+' : ''}{ecartMois} % {prevPeriod.label}
-                      </span>
-                    )}
-                  </span>
-                </Link>
-                <Link href="/dashboard/finances/revenus" prefetch={false} style={s.asideStat}>
-                  <span style={s.asideNum}>{fmtEur(revenuPrevisionnel)}</span>
-                  <span style={s.asideLbl}>déjà réservés à venir</span>
-                </Link>
-              </div>
-              {objectifAnnuel !== null && objectifAnnuel > 0 ? (
-                <Link href="/dashboard/finances/revenus" prefetch={false} style={s.asideObj}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12.5 }}>
-                    <span style={{ color: 'var(--text-2)', fontWeight: 600 }}><Trophy size={13} weight="fill" color="var(--accent-text)" style={{ verticalAlign: '-2px' }} /> Objectif {yearPfx}</span>
-                    <span style={{ color: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F', fontWeight: 700 }}>
-                      {objectifPct} % <span style={{ color: 'var(--text-3)', fontWeight: 500 }}>(attendu {expectedPct} %)</span>
-                    </span>
-                  </div>
-                  <div style={s.objectifBar}>
-                    <div style={{ ...s.objectifFill, width: `${objectifPct}%`, background: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F' }} />
-                    <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${expectedPct}%`, width: '2px', background: 'var(--text-3)', opacity: 0.6 }} />
-                  </div>
-                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>{fmtEur(revenuYTD)} sur {fmtEur(objectifAnnuel)}</span>
-                </Link>
-              ) : (
-                <Link href="/dashboard/finances/revenus" prefetch={false} style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)' }}>
-                  Fixer mon objectif de l&apos;année
-                </Link>
-              )}
-            </div>
-          ) : undefined}
-        >
+        {/* ── Accueil allégé (29/11/2026, maquette validée par Jason) : un seul
+              niveau de carte, une information par carte, contraste doux. Même
+              mise en page sur ordinateur et téléphone (colonnes empilées sous
+              1100 px). Règle d'espacement : lib/ui/surface.ts + globals.css. */}
+        <header style={s.hello}>
+          <div style={{ minWidth: 0 }}>
+            <h1 style={s.helloTitle}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
+            <p style={s.helloSub}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })} · {daySummary}</p>
+          </div>
           {!isNewHost && (
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link href="/dashboard/calendrier" style={heroCta}>
-                <CalendarBlank size={16} weight="bold" /> Mon calendrier
-              </Link>
-              <Link href="/dashboard/reservations" style={s.heroGhost}>Mes réservations</Link>
-            </div>
+            <Link href="/dashboard/reservations?new=1" prefetch={false} style={s.helloCta} className="home-d">
+              <Plus size={15} weight="bold" /> Nouvelle réservation
+            </Link>
           )}
-        </HubHero>
-        </div>
+        </header>
 
-        {/* Demande d'avis Google, une fois, dès qu'un contrat est signé */}
-        {(contracts ?? []).some((c: { statut?: string }) => c.statut === 'signe') && <ReviewPrompt />}
+        {!isNewHost && (
+          <div style={s.kpis} className="home-kpis">
+            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+              <span style={kpiNum}>{fmtEur(revenusThisMois)}</span>
+              <span style={kpiLabel}>encaissés ce mois</span>
+              {ecartMois !== null && prevPeriod && (
+                <span style={{ fontSize: 12, fontWeight: 600, color: ecartMois >= 0 ? 'var(--accent-text)' : 'var(--danger)' }}>
+                  {ecartMois >= 0 ? '+' : ''}{ecartMois} % {prevPeriod.label}
+                </span>
+              )}
+            </Link>
+            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+              <span style={kpiNum}>{fmtEur(revenuPrevisionnel)}</span>
+              <span style={kpiLabel}>déjà réservés à venir</span>
+            </Link>
+            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+              {objectifAnnuel !== null && objectifAnnuel > 0 ? (
+                <>
+                  <span style={kpiNum}>{objectifPct} %</span>
+                  <span style={kpiLabel}>objectif {yearPfx}</span>
+                  <span style={bar}>
+                    <span style={{ position: 'absolute', inset: 0, right: 'auto', width: `${objectifPct}%`, borderRadius: 3, background: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F' }} />
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span style={{ ...kpiNum, fontSize: 18, color: 'var(--accent-text)', paddingTop: 6 }}>Fixer</span>
+                  <span style={kpiLabel}>mon objectif {yearPfx}</span>
+                </>
+              )}
+            </Link>
+            <Link href="/dashboard/calendrier" prefetch={false} style={kpi}>
+              <span style={kpiNum}>{upcomingArrivals14}</span>
+              <span style={kpiLabel}>arrivée{pl(upcomingArrivals14)} sur 14 jours</span>
+            </Link>
+          </div>
+        )}
 
-        {/* ── Deux colonnes au-delà de ~1100 px de contenu : le quotidien à
-              gauche, les raccourcis à droite (flex-wrap, sans position collante). */}
-        <div style={s.cols}>
-          <div style={s.colMain}>
-            {/* À faire aujourd'hui : arrivées, départs, ménages du jour, puis
-                contrats / loyers / cautions / déclarations en attente */}
+        <div style={s.cols} className="home-cols">
+          <div style={stack}>
             {!isNewHost && (
               <TodayBoard
                 arrivals={todayArrivalItems}
@@ -872,171 +848,69 @@ export default async function DashboardPage() {
                 actions={todayActions}
               />
             )}
-
             {/* Déclarations voyageurs obligatoires (SIBA, fiche police…) */}
             <DeclarationsWidget declarations={(pendingDeclarations ?? []).slice(0, 5)} />
-
             {/* Révision des formations : questions répondues il y a 7 jours (rien sinon) */}
             <Suspense fallback={null}><RevisionCard userId={userId} /></Suspense>
-
-            {/* ── Téléphone : ce mois-ci, formation à reprendre, le reste en liste */}
+            {/* Les 14 prochains jours : ordinateur seulement (sur téléphone,
+                l'onglet Calendrier est juste à côté) */}
             {!isNewHost && (
-              <Link href="/dashboard/finances/revenus" prefetch={false} className="home-m" style={{ ...s.card, ...s.mCard }}>
-                <span style={s.mCardHead}><span style={s.mCardTitle}>Ce mois-ci</span><span style={s.mCardLink}>Mes finances</span></span>
-                <span style={s.mKpis}>
-                  <span style={s.mKpi}><b style={s.mKpiNum}>{fmtEur(revenusThisMois)}</b><span style={s.mKpiLbl}>encaissés</span>
-                    {ecartMois !== null && prevPeriod && <span style={{ fontSize: 11, fontWeight: 700, color: ecartMois >= 0 ? 'var(--accent-text)' : 'var(--danger)' }}>{ecartMois >= 0 ? '+' : ''}{ecartMois} %</span>}
-                  </span>
-                  <span style={s.mKpi}><b style={s.mKpiNum}>{fmtEur(revenuPrevisionnel)}</b><span style={s.mKpiLbl}>déjà réservés</span></span>
-                  {objectifAnnuel !== null && objectifAnnuel > 0
-                    ? <span style={s.mKpi}><b style={s.mKpiNum}>{objectifPct} %</b><span style={s.mKpiLbl}>objectif {yearPfx}</span></span>
-                    : <span style={s.mKpi}><b style={{ ...s.mKpiNum, fontSize: 13, color: 'var(--accent-text)' }}>Fixer</b><span style={s.mKpiLbl}>mon objectif</span></span>}
-                </span>
-                {objectifAnnuel !== null && objectifAnnuel > 0 && (
-                  <span style={s.objectifBar}>
-                    <span style={{ ...s.objectifFill, display: 'block', width: `${objectifPct}%`, background: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F' }} />
-                    <span style={{ position: 'absolute', top: 0, bottom: 0, left: `${expectedPct}%`, width: '2px', background: 'var(--text-3)', opacity: 0.6 }} />
-                  </span>
-                )}
-              </Link>
-            )}
-
-            <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} className="home-m" style={{ ...s.card, ...s.mCard }}>
-              <span style={s.mCardHead}><span style={s.mCardTitle}>{formationInProgressData ? 'Reprendre ma formation' : 'Formations'}</span><span style={s.mCardLink}>Tout voir</span></span>
-              <span style={s.mRow}>
-                <span style={s.mRowIcon}><GraduationCap size={17} weight="fill" color="var(--accent-text)" /></span>
-                <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--text)' }}>{formationInProgressData ? formationInProgressData.title : 'Apprends à mieux louer, en leçons courtes'}</span>
-                  <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>
-                    {formationInProgressData ? `${formationInProgressData.completedCount} leçon${formationInProgressData.completedCount > 1 ? 's' : ''} sur ${formationInProgressData.lessonsCount}` : 'Prix, annonce, fiscalité, voyageurs…'}
-                  </span>
-                </span>
-                <ArrowRight size={14} weight="bold" color="var(--text-3)" />
-              </span>
-              {formationInProgressData && <span style={s.learnerProgressBar}><span style={{ ...s.learnerProgressFill, display: 'block', width: `${formationInProgressData.progress}%` }} /></span>}
-            </Link>
-
-            <section className="home-m" style={{ ...s.card, ...s.mCard }} aria-label="Pour aller plus loin">
-              <span style={s.mCardTitle}>Pour aller plus loin</span>
-              <details className="home-m-plat">
-                <summary style={s.mRow}>
-                  <span style={s.mRowIcon}><ChatCircleDots size={17} weight="fill" color="var(--accent-text)" /></span>
-                  <span style={{ flex: 1, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Mes plateformes</span>
-                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>Messageries</span>
-                </summary>
-                <div style={{ paddingTop: 10 }}>
-                  <MesPlateformesWidget
-                    initialData={{
-                      inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
-                      inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
-                      inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
-                      inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
-                      inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
-                      inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
-                      custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
-                    }}
-                  />
-                </div>
-              </details>
-              <Link href="/dashboard/visibilite/facebook" style={{ ...s.mRow, ...s.mRowLine }}>
-                <span style={s.mRowIcon}><UsersThree size={17} weight="fill" color="var(--accent-text)" /></span>
-                <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Groupes Facebook'}</span>
-                <span style={{ fontSize: 12, color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{joinedCount > 0 ? `${totalReach.toLocaleString('fr-FR')} membres` : 'Sans commission'}</span>
-              </Link>
-              <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={{ ...s.mRow, ...s.mRowLine }}>
-                <span style={s.mRowIcon}><PaperPlaneTilt size={17} weight="fill" color="var(--accent-text)" /></span>
-                <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Trouver un pro</span>
-                <span style={{ fontSize: 12, color: 'var(--text-3)' }}>Ménage, photo, dépannage</span>
-              </a>
-              {learnerLevel && (
-                <Link href="/dashboard/formations?onglet=moi" prefetch={false} style={{ ...s.mRow, ...s.mRowLine }}>
-                  <span style={s.mRowIcon}><Trophy size={17} weight="fill" color="var(--accent-text)" /></span>
-                  <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Mon apprentissage</span>
-                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>{learnerLevel.label}</span>
-                </Link>
-              )}
-            </section>
-
-            {/* Prochaines arrivées et départs (14 jours) */}
-            {!isNewHost && (
-              <section style={s.card} className="home-d">
-                <div style={s.cardHead}>
-                  <h3 style={s.cardTitle}>Prochaines arrivées et départs</h3>
-                  <Link href="/dashboard/calendrier" style={s.upcomingLink}>
-                    Voir le calendrier <ArrowRight size={11} weight="bold" />
-                  </Link>
+              <section style={card} className="home-d">
+                <div style={cardHead}>
+                  <h2 style={cardTitle}>Les 14 prochains jours</h2>
+                  <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
                 </div>
                 {upcomingEvents.length === 0 ? (
-                  <div style={s.upcomingEmpty}>
-                    <CalendarBlank size={22} weight="duotone" color="var(--text-3)" />
-                    <div>
-                      <div style={s.upcomingEmptyTitle}>Rien dans les 14 prochains jours</div>
-                      <div style={s.upcomingEmptySub}>Aucune arrivée ni aucun départ prévu.</div>
-                    </div>
-                  </div>
-                ) : (
-                  <div style={s.upcomingList}>
-                    {upcomingEvents.map((e, i) => {
-                      const c = e.contract
-                      const o = e.occ
-                      const isArr = e.type === 'arrival'
-                      const color = isArr ? 'var(--accent-text)' : '#B7791F'
-                      const bg = isArr ? 'var(--accent-bg)' : 'rgba(255,213,107,0.18)'
-                      const traveler = c
-                        ? [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ')
-                        : (o.source === 'sejour' || o.source === 'ical' ? o.label : '')
-                      const logementLabel = c?.logement_nom ?? o.logement_nom ?? (o.source === 'ical' ? 'Synchro plateforme' : 'Logement')
-                      return (
-                        <Link key={`${o.id}_${e.type}_${i}`} href="/dashboard/calendrier" style={s.upcomingItem}>
-                          <div style={{ ...s.upcomingDot, background: bg, color }}>
-                            {isArr ? <SignIn size={15} weight="bold" /> : <SignOut size={15} weight="bold" />}
-                          </div>
-                          <div style={s.upcomingMain}>
-                            <div style={s.upcomingItemTop}>
-                              <span style={s.upcomingDate}>{relDate(e.date)}</span>
-                              <span style={{ ...s.upcomingType, color, background: bg }}>{isArr ? 'Arrivée' : 'Départ'}</span>
-                            </div>
-                            <div style={s.upcomingMainText}>
-                              {logementLabel}
-                              {traveler && <span style={s.upcomingTraveler}> · {traveler}</span>}
-                            </div>
-                          </div>
-                          <ArrowRight size={12} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                        </Link>
-                      )
-                    })}
-                  </div>
-                )}
-              </section>
-            )}
-            {/* Actualités du secteur : dans la colonne principale (avant : seules
-                en bas de page, avec un grand vide à gauche au-dessus) */}
-            {latestNews.length > 0 && (
-              <section style={s.card} className="home-d">
-                <div style={s.cardHead}>
-                  <h3 style={{ ...s.cardTitle, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <Newspaper size={17} color="var(--accent-text)" weight="duotone" />
-                    Actualités du secteur
-                    {freshNewsCount > 0 && (
-                      <span style={s.newsFreshBadge}>
-                        {freshNewsCount} nouvelle{freshNewsCount > 1 ? 's' : ''}
+                  <div style={{ ...rowFirst, color: 'var(--text-3)' }}>Aucune arrivée ni aucun départ prévu</div>
+                ) : upcomingEvents.map((e, i) => {
+                  const c = e.contract
+                  const o = e.occ
+                  const isArr = e.type === 'arrival'
+                  const traveler = c
+                    ? [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ')
+                    : (o.source === 'sejour' || o.source === 'ical' ? o.label : '')
+                  const logementLabel = c?.logement_nom ?? o.logement_nom ?? (o.source === 'ical' ? 'Synchro plateforme' : 'Logement')
+                  return (
+                    <Link key={`${o.id}_${e.type}_${i}`} href="/dashboard/calendrier" style={i === 0 ? rowFirst : row}>
+                      <span style={{ width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: isArr ? 'var(--accent-text)' : '#B7791F' }} />
+                      <span style={{ width: 86, flexShrink: 0, fontSize: 13, color: 'var(--text-3)' }}>{relDate(e.date)}</span>
+                      <span style={rowMain}>
+                        <span style={rowLabel}>{logementLabel}</span>
+                        <span style={rowSub}>{isArr ? 'Arrivée' : 'Départ'}{traveler ? ` · ${traveler}` : ''}</span>
                       </span>
-                    )}
-                  </h3>
-                  <Link href="/dashboard/actualites" style={s.upcomingLink}>
-                    Toutes les actualités <ArrowRight size={11} weight="bold" />
-                  </Link>
-                </div>
-                <div style={s.newsGrid}>
-                  {latestNews.map(article => (
-                    <NewsCard key={article.id} article={article} />
-                  ))}
-                </div>
+                    </Link>
+                  )
+                })}
               </section>
             )}
           </div>
 
-          <aside style={s.colSide} className="home-d">
+          <div style={stack}>
+            <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} style={{ ...card, textDecoration: 'none', color: 'inherit', display: 'block' }}>
+              <span style={cardHead}>
+                <span style={cardTitle}>{formationInProgressData ? 'Reprendre ma formation' : 'Formations'}</span>
+                <span style={cardLink}>Toutes</span>
+              </span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
+                <GraduationCap size={20} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                <span style={rowMain}>
+                  <span style={{ ...rowLabel, whiteSpace: 'normal' }}>{formationInProgressData ? formationInProgressData.title : 'Apprends à mieux louer, à ton rythme'}</span>
+                  <span style={rowSub}>
+                    {formationInProgressData
+                      ? `${formationInProgressData.completedCount} leçon${pl(formationInProgressData.completedCount)} sur ${formationInProgressData.lessonsCount}`
+                      : 'Des leçons courtes, avec des questions'}
+                    {learnerLevel ? ` · ${learnerLevel.label}` : ''}
+                    {streakLearner > 1 ? ` · ${streakLearner} jours d'affilée` : ''}
+                  </span>
+                </span>
+              </span>
+              {formationInProgressData && (
+                <span style={{ ...bar, display: 'block' }}>
+                  <span style={{ position: 'absolute', inset: 0, right: 'auto', width: `${formationInProgressData.progress}%`, borderRadius: 3, background: 'var(--accent-text)' }} />
+                </span>
+              )}
+            </Link>
+
             {/* Mes plateformes : accès rapide aux messageries (Airbnb, Booking…) */}
             <MesPlateformesWidget
               initialData={{
@@ -1050,292 +924,62 @@ export default async function DashboardPage() {
               }}
             />
 
-            {/* Trouver des voyageurs en direct : portée des groupes Facebook rejoints */}
-            <Link href="/dashboard/visibilite/facebook" style={{ ...s.card, ...s.linkCard }}>
-              <span style={s.linkIcon}><UsersThree size={18} weight="duotone" color="var(--accent-text)" /></span>
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={s.linkTitle}>
-                  {joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook rejoint${pl(joinedCount)}` : 'Trouver des voyageurs en direct'}
+            {/* Raccourcis : une liste, sans case autour de chaque lien */}
+            <nav style={card} aria-label="Raccourcis">
+              <Link href="/dashboard/visibilite/facebook" style={rowFirst}>
+                <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                <span style={rowMain}>
+                  <span style={rowLabel}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Groupes Facebook'}</span>
+                  <span style={rowSub}>{joinedCount > 0 ? `${totalReach.toLocaleString('fr-FR')} membres` : 'Tes dates libres, sans commission'}</span>
                 </span>
-                <span style={s.linkDesc}>
-                  {joinedCount > 0
-                    ? `${totalReach.toLocaleString('fr-FR')} membres à qui proposer tes dates, sans commission`
-                    : `${communityGroups.length} groupes où publier tes dates libres, sans commission`}
-                </span>
-              </span>
-              <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-            </Link>
-
-            {/* Trouver un pro (annuaires) : le pont dashboard vers les annuaires */}
-            <section style={s.card}>
-              <div style={s.cardHead}><h3 style={s.cardTitle}>Trouver un pro près de chez toi</h3></div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <a href="https://jasonmarinho.com/annuaires/photographes" target="_blank" rel="noopener noreferrer" style={s.proRow}>
-                  <span style={s.linkIcon}><Camera size={17} weight="fill" color="var(--accent-text)" /></span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={s.linkTitle}>Photographe LCD</span>
-                    <span style={s.linkDesc}>Des photos pro : plus de clics sur ton annonce</span>
-                  </span>
-                  <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                </a>
-                <a href="https://jasonmarinho.com/annuaires/menage" target="_blank" rel="noopener noreferrer" style={s.proRow}>
-                  <span style={s.linkIcon}><Sparkle size={17} weight="fill" color="var(--accent-text)" /></span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={s.linkTitle}>Équipe ménage LCD</span>
-                    <span style={s.linkDesc}>Un ménage fiable : de meilleurs avis voyageurs</span>
-                  </span>
-                  <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                </a>
-                <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={s.proRow}>
-                  <span style={s.linkIcon}><PaperPlaneTilt size={17} weight="fill" color="var(--accent-text)" /></span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={s.linkTitle}>Décrire mon besoin</span>
-                    <span style={s.linkDesc}>Ta demande part aux 3 pros les plus proches, qui te répondent</span>
-                  </span>
-                  <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                </a>
-              </div>
-            </section>
-
-            {/* Mon apprentissage (niveaux) */}
-            {(learnerLevel || formationInProgressData) && (
-              <Link href="/dashboard/formations?onglet=moi" prefetch={false} style={{ ...s.card, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={s.cardHead}>
-                  <h3 style={s.cardTitle}><GraduationCap size={16} weight="fill" color="var(--accent-text)" style={{ verticalAlign: '-2px', marginRight: 6 }} />Mon apprentissage</h3>
-                  <ArrowRight size={13} weight="bold" color="var(--text-3)" />
-                </div>
-                <div style={s.learnerBadges}>
-                  {learnerLevel && (
-                    <span style={{ ...s.learnerLevel, color: 'var(--accent-text)', borderColor: 'var(--accent-border)', background: 'var(--accent-bg)' }}>
-                      <Trophy size={12} weight="fill" /> {learnerLevel.label}
-                    </span>
-                  )}
-                  {streakLearner > 0 && (
-                    <span style={s.learnerStreak}>
-                      <Flame size={12} weight="fill" color="#D97706" />
-                      <strong>{streakLearner}</strong> jour{streakLearner > 1 ? 's' : ''} d&apos;affilée
-                    </span>
-                  )}
-                  <span style={s.learnerCount}>
-                    {totalLessonsDone} leçon{totalLessonsDone > 1 ? 's' : ''} · {formationsCompleted} formation{formationsCompleted > 1 ? 's' : ''} finie{formationsCompleted > 1 ? 's' : ''}
-                  </span>
-                </div>
-                {formationInProgressData ? (
-                  <div>
-                    <div style={s.learnerProgressLabel}>Continue</div>
-                    <div style={s.learnerProgressTitle}>{formationInProgressData.title}</div>
-                    <div style={s.learnerProgressBar}>
-                      <div style={{ ...s.learnerProgressFill, width: `${formationInProgressData.progress}%` }} />
-                    </div>
-                    <div style={s.learnerProgressMeta}>
-                      {formationInProgressData.progress} % · {formationInProgressData.completedCount}/{formationInProgressData.lessonsCount} leçons
-                    </div>
-                  </div>
-                ) : (
-                  <div style={s.learnerProgressMeta}>Démarre une formation pour progresser.</div>
-                )}
+                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
               </Link>
-            )}
-          </aside>
+              <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={row}>
+                <PaperPlaneTilt size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                <span style={rowMain}>
+                  <span style={rowLabel}>Trouver un pro</span>
+                  <span style={rowSub}>Ménage, photo, dépannage</span>
+                </span>
+                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
+              </a>
+              <Link href="/dashboard/actualites" style={row}>
+                <Newspaper size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                <span style={rowMain}>
+                  <span style={rowLabel}>Actualités</span>
+                  <span style={rowSub}>{freshNewsCount > 0 ? `${freshNewsCount} nouvelle${pl(freshNewsCount)}` : latestNews[0]?.title ?? 'Règles, fiscalité, plateformes'}</span>
+                </span>
+                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
+              </Link>
+            </nav>
+          </div>
         </div>
+
+        {/* Demande d'avis Google : une ligne discrète en bas, une fois, dès
+            qu'un contrat est signé (29/11/2026, Jason : « super moche ») */}
+        {(contracts ?? []).some((c: { statut?: string }) => c.statut === 'signe') && <ReviewPrompt />}
 
       </div>
     </>
   )
 }
 
-// Accueil sur téléphone (29/11/2026) : sous 768 px, cartes courtes (.home-m),
-// bandeau, prochaines arrivées, actualités et colonne de droite masqués (.home-d).
+// Accueil allégé (29/11/2026) : deux colonnes au-delà de 1100 px, chiffres
+// en 4 cartes (2 par ligne sur téléphone) ; .home-d = ordinateur seulement.
 const HOME_MOBILE_CSS = `
-.home-m { display: none !important; }
-@media (max-width: 768px) {
-  .home-d { display: none !important; }
-  .home-m { display: flex !important; }
-  .home-m-hello { flex-direction: column; padding: 4px 2px 0; }
-  .home-m-plat summary::-webkit-details-marker { display: none; }
-}
+.home-cols { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .home-cols { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+@media (max-width: 900px) { .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 768px) { .home-d { display: none !important; } }
 `
-
-// ── Sub-components ────────────────────────────────────────────────────────────
-
-// Couleurs de la marque uniquement (pas de bleu ni de violet sur les pages
-// hôte) : vert, jaune ambré, rose, brun ; le libellé fait la différence.
-const CATEGORY_CONFIG: Record<string, { bg: string; color: string; label: string }> = {
-  reglementation:        { bg: 'var(--accent-bg)',          color: 'var(--accent-text)', label: 'Réglementation' },
-  fiscalite:             { bg: 'rgba(255,213,107,0.18)',    color: '#8A5A12', label: 'Fiscalité' },
-  gites:                 { bg: 'rgba(255,213,107,0.18)',    color: '#8A5A12', label: 'Gîtes & Meublés' },
-  'chambres-hotes':      { bg: 'rgba(244,114,182,0.14)',    color: '#DB4F96', label: "Chambres d'hôtes" },
-  conciergerie:          { bg: 'rgba(139,109,94,0.14)',     color: '#8B6D5E', label: 'Conciergeries' },
-  'reservation-directe': { bg: 'var(--accent-bg)',          color: 'var(--accent-text)', label: 'Réserv. directe' },
-  marche:                { bg: 'rgba(244,114,182,0.14)',    color: '#DB4F96', label: 'Marché' },
-  communes:              { bg: 'rgba(139,109,94,0.14)',     color: '#8B6D5E', label: 'Communes' },
-  plateformes:           { bg: 'rgba(224,71,91,0.12)',      color: '#E0475B', label: 'Plateformes OTA' },
-  outils:                { bg: 'var(--accent-bg)',          color: 'var(--accent-text)', label: 'Outils & Tech' },
-  general:               { bg: 'rgba(139,109,94,0.14)',     color: '#8B6D5E', label: 'Général' },
-}
-
-const NEWS_MONTHS = ['jan.','fév.','mar.','avr.','mai','juin','juil.','août','sep.','oct.','nov.','déc.']
-function fmtNewsDate(d: string) {
-  if (!d) return ''
-  const parts = d.split('-')
-  if (parts.length < 3) return d
-  const [y, m, day] = parts
-  const monthIdx = parseInt(m) - 1
-  const monthName = NEWS_MONTHS[monthIdx] ?? ''
-  return `${parseInt(day)} ${monthName} ${y}`
-}
-
-interface NewsArticle {
-  id: string; title: string; summary: string
-  source_url: string | null; category: string
-  published_at: string | null; created_at: string
-}
-
-function NewsCard({ article }: { article: NewsArticle }) {
-  const tc = CATEGORY_CONFIG[article.category] ?? CATEGORY_CONFIG.general
-  const dateStr = article.published_at ?? article.created_at ?? ''
-  const summary = article.summary ?? ''
-  const shortDesc = summary.length > 110
-    ? summary.slice(0, 110).trimEnd() + '…'
-    : summary
-  // Sans source : l'article précis sur la page Actualités (avant : les 3
-  // cartes affichaient « Voir toutes les actualités », ambigu)
-  const href = article.source_url ?? `/dashboard/actualites#actu-${article.id}`
-
-  return (
-    <a
-      href={href}
-      target={article.source_url ? '_blank' : undefined}
-      rel={article.source_url ? 'noopener noreferrer' : undefined}
-      style={{ textDecoration: 'none', height: '100%', display: 'block' }}
-    >
-      <div style={{ ...s.newsCard, borderLeftColor: tc.color }} className="glass-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-          <div style={{ ...s.newsTag, background: tc.bg, color: tc.color }}>{tc.label}</div>
-          <span style={s.newsDate}>{fmtNewsDate(dateStr.slice(0, 10))}</span>
-        </div>
-        <div style={s.newsTitle}>{article.title}</div>
-        <div style={s.newsDesc}>{shortDesc}</div>
-        <div style={s.newsFooter}>
-          <span style={s.newsReadMore}>{article.source_url ? 'Lire la source' : 'Lire l\'actualité'}</span>
-          <ArrowRight size={11} color="var(--accent-text)" />
-        </div>
-      </div>
-    </a>
-  )
-}
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 16 },
-
-  // ── En-tête (HubHero) ─────────────────────────────────────────────────────
-  asideTitle: { fontSize: 12, fontWeight: 700, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.5px' },
-  // Deux colonnes quand il y a la place, une seule sur petit téléphone : à
-  // 320 px les montants et l'écart au mois d'avant sortaient de la carte (20/11/2026)
-  asideStats: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px 14px' },
-  asideStat:  { display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0, textDecoration: 'none', color: 'inherit' },
-  asideNum:   { fontFamily: 'var(--font-fraunces), serif', fontSize: 24, lineHeight: 1.05, fontWeight: 500, color: 'var(--text)' },
-  asideLbl:   { fontSize: 12, color: 'var(--text-3)', lineHeight: 1.35, overflowWrap: 'anywhere' },
-  asideObj:   { display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 10, borderTop: '1px solid var(--border)', textDecoration: 'none', color: 'inherit' },
-  heroGhost: {
-    display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 16px', borderRadius: 12,
-    background: 'var(--surface)', border: '1px solid var(--border-2)', color: 'var(--text)', fontSize: 14, fontWeight: 600,
-    textDecoration: 'none',
-  },
-  objectifBar: { position: 'relative', height: 8, background: 'var(--surface-2)', borderRadius: 6, overflow: 'hidden' },
-  objectifFill: { height: '100%', borderRadius: 6, transition: 'width 0.6s ease' },
-
-  // ── Deux colonnes (flex-wrap, sans position collante) ───────────────────
-  cols:    { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
-  // Téléphone (29/11/2026)
-  mHello: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 28, lineHeight: 1.1, margin: 0, color: 'var(--text)' },
-  mSummary: { margin: '4px 0 0', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.45 },
-  mCard: { display: 'flex', flexDirection: 'column', gap: 10, textDecoration: 'none', color: 'inherit' },
-  mCardHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 },
-  mCardTitle: { fontSize: 15, fontWeight: 700, color: 'var(--text)' },
-  mCardLink: { fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)' },
-  mKpis: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 },
-  mKpi: { display: 'flex', flexDirection: 'column', gap: 1, padding: '9px 10px', borderRadius: 12, background: 'var(--surface-2)', minWidth: 0 },
-  mKpiNum: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 18, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  mKpiLbl: { fontSize: 11.5, color: 'var(--text-3)', lineHeight: 1.25 },
-  mRow: { display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, textDecoration: 'none', color: 'inherit', cursor: 'pointer', listStyle: 'none' },
-  mRowLine: { borderTop: '1px solid var(--border)', paddingTop: 8 },
-  mRowIcon: { width: 34, height: 34, borderRadius: 10, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg)' },
-  colMain: { flex: '999 1 560px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 },
-  colSide: { flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 },
-
-  card: {
-    background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl, 18px)',
-    padding: 'clamp(16px, 2.2vw, 22px)', minWidth: 0,
-  },
-  cardHead:  { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14, flexWrap: 'wrap' },
-  cardTitle: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontSize: 18, fontWeight: 500, color: 'var(--text)', letterSpacing: '-0.01em' },
-  linkCard:  { display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: 'inherit' },
-  linkIcon:  {
-    width: 38, height: 38, borderRadius: 11, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-  },
-  linkTitle: { display: 'block', fontSize: 14, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 },
-  linkDesc:  { display: 'block', fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.4, marginTop: 2 },
-  proRow: {
-    display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12,
-    background: 'var(--bg)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit',
-  },
-
-  // ── Mon apprentissage ─────────────────────────────────────────────────────
-  learnerBadges: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  learnerLevel: {
-    display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700,
-    padding: '5px 11px', borderRadius: 100, border: '1px solid',
-  },
-  learnerStreak: {
-    display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 500, color: 'var(--text)',
-    padding: '5px 11px', borderRadius: 100, background: 'rgba(255,213,107,0.18)', border: '1px solid rgba(255,213,107,0.4)',
-  },
-  learnerCount: { fontSize: 12, color: 'var(--text-2)', fontWeight: 500 },
-  learnerProgressLabel: { fontSize: 10.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px' },
-  learnerProgressTitle: { fontSize: 13.5, fontWeight: 600, color: 'var(--text)', lineHeight: 1.3, marginTop: 2 },
-  learnerProgressBar: { height: 6, background: 'var(--surface-2)', borderRadius: 3, overflow: 'hidden', margin: '8px 0 5px' },
-  learnerProgressFill: { height: '100%', background: 'var(--accent-text)', borderRadius: 3 },
-  learnerProgressMeta: { fontSize: 12, color: 'var(--text-2)', fontWeight: 500 },
-
-  // ── Prochaines arrivées et départs (14 jours) ────────────────────────────
-  upcomingLink: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none' },
-  upcomingList: { display: 'flex', flexDirection: 'column', gap: 6 },
-  upcomingItem: {
-    display: 'flex', alignItems: 'center', gap: 12, padding: '11px 13px', borderRadius: 12,
-    background: 'var(--bg)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit',
-  },
-  upcomingDot: { width: 34, height: 34, borderRadius: 10, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  upcomingMain: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 },
-  upcomingItemTop: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  upcomingDate: { fontSize: 13.5, fontWeight: 600, color: 'var(--text)' },
-  upcomingType: { fontSize: 10.5, fontWeight: 700, letterSpacing: '0.4px', padding: '2px 8px', borderRadius: 100, textTransform: 'uppercase' },
-  upcomingMainText: { fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  upcomingTraveler: { color: 'var(--text-muted)' },
-  upcomingEmpty: {
-    display: 'flex', alignItems: 'center', gap: 14, padding: '16px', borderRadius: 12,
-    background: 'var(--bg)', border: '1px dashed var(--border-2)',
-  },
-  upcomingEmptyTitle: { fontSize: 13.5, fontWeight: 600, color: 'var(--text)' },
-  upcomingEmptySub: { fontSize: 12.5, color: 'var(--text-2)', marginTop: 2 },
-
-  // ── Actualités ────────────────────────────────────────────────────────────
-  newsFreshBadge: { fontSize: 10.5, fontWeight: 700, letterSpacing: '0.3px', color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 999, padding: '2px 8px', lineHeight: 1.4, whiteSpace: 'nowrap' },
-  newsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 10 },
-  newsCard: {
-    display: 'flex', flexDirection: 'column', gap: 8, padding: '14px 16px', borderRadius: 12,
-    border: '1px solid var(--border)', borderLeft: '3px solid', background: 'var(--bg)', height: '100%',
-  },
-  newsTag: {
-    display: 'inline-flex', width: 'fit-content', fontSize: 10.5, fontWeight: 700, letterSpacing: '0.5px',
-    textTransform: 'uppercase', padding: '3px 9px', borderRadius: 100,
-  },
-  newsDate:     { fontSize: 11.5, color: 'var(--text-muted)', whiteSpace: 'nowrap' },
-  newsTitle:    { fontSize: 14, fontWeight: 600, color: 'var(--text)', lineHeight: 1.4 },
-  newsDesc:     { fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.6, flex: 1 },
-  newsFooter:   { display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 },
-  newsReadMore: { fontSize: 12, fontWeight: 600, color: 'var(--accent-text)' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--gap-section)' },
+  hello: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' },
+  helloTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.1, margin: 0, color: 'var(--text)' },
+  helloSub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-3)', lineHeight: 1.45 },
+  helloCta: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
+  kpis: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'var(--gap-block)' },
+  cols:    { display: 'grid', gap: 'var(--gap-block)', alignItems: 'start' },
 }

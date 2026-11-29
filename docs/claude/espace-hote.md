@@ -213,6 +213,8 @@ Constat (base, comptes admin exclus) : 6 inscrits sur 63 avec un logement, parco
 
 ## Accueil sur téléphone en cartes courtes (29/11/2026, maquette validée par Jason)
 
+**Remplacé le 29/11/2026 au soir par l'« Accueil allégé »** (même page sur ordinateur et téléphone, plus de `.home-m`) : bonjour + date et résumé, 4 cartes chiffres (encaissés, déjà réservés, objectif, arrivées sur 14 jours ; 2 par ligne sous 900 px), puis colonnes (Aujourd'hui, déclarations, révision, 14 prochains jours sur ordinateur seulement | Reprendre ma formation, Mes plateformes, raccourcis Groupes Facebook / Trouver un pro / Actualités). Bandeau vert HubHero et grille d'actualités retirés de l'Accueil. Règle : `docs/claude/conventions.md`, « Espacements et surfaces ».
+
 Sous 768 px (`HOME_MOBILE_CSS` dans `app/dashboard/page.tsx`, classes `.home-m` téléphone / `.home-d` ordinateur) : en-tête court (« Bonjour, prénom », date et résumé de la journée `daySummary`, le même texte que le bandeau), Démarrage et demande d'avis inchangés, À faire aujourd'hui, déclarations, révision, puis trois cartes : **Ce mois-ci** (encaissé avec l'écart, déjà réservé, objectif et sa barre, vers Mes finances), **Reprendre ma formation** (formation en cours la plus avancée, sinon lien vers Formations), **Pour aller plus loin** (Mes plateformes dépliable avec le widget, groupes Facebook, Trouver un pro, Mon apprentissage). Retirés sur téléphone : grand bandeau, prochaines arrivées et départs (Jason : « inutile, le bouton suivant est Calendrier »), actualités (« garde seulement la formation »), colonne de droite. L'ordinateur ne change pas.
 
 ## Calendrier en cases arrondies, 1 ou 2 mois, jours fermés hachurés (29/11/2026, maquette validée par Jason)

@@ -192,3 +192,22 @@ Jason : « go pour les formations » (relecture comme les guides). Retirés des 
   - Environ 110 chiffres sans source réécrits sans nombre : « 80 % des incidents », « AirCover accepte ~50 % des cas », « sur mes données terrain (250+ hôtes) », parts ChatGPT × Booking, tableau « Airbnb a publié… -30 % de clics », « 92 % des voyageurs », etc. Gardés : les exemples de calcul, les conseils chiffrés (« +30 à +50 % pendant un salon »), les chiffres sourcés (Google 42 % / 35 % pour les fiches avec photos, réponse ministérielle Mette, AirDNA en basse saison).
   - Emojis retirés (règle du projet) : ⚠️ devient « Attention : », étoiles de notation en « 4/5 », pastilles et pictogrammes supprimés, y compris dans les modèles de messages ; ✅/❌ gardés en début de ligne seulement (« - ✅ » corrigé). ✓, ✗ et ☐ gardés. Piège rencontré : la plage Unicode retirée contenait ☐ et la réécriture des lignes avait collé le gras au mot suivant ; restaurés depuis le commit précédent.
   - **Tutoiement (fait le 23/11/2026, Jason : « go pour le tutoiement »)** : les 8 formations qui vouvoyaient l'hôte sont au « tu » (environ 830 lignes), pages publiques comprises (descriptions, objectifs, titres de leçons, aperçus). Le « vous » reste dans les modèles de messages aux voyageurs (texte entre guillemets ou en italique), dans les « vous » pluriels (l'hôte et le voyageur ensemble) et dans « rendez-vous ». Méthode : conversion par règles (conjugaisons, impératifs, pronoms, possessifs selon le genre du nom), puis relecture des verbes convertis et des couples ton/ta ; corrigés à la main : futurs et conditionnels, verbes en -issez, « Avez-vous », « vous + infinitif » (« sans te ruiner »). Toute nouvelle formation s'écrit au « tu ».
+
+## Espacements et surfaces (29/11/2026, règle de Jason : « une vraie cohérence »)
+
+Maquette validée : https://claude.ai/artifact/RY9EK3tR8yfjeMAR13WZmj (Accueil allégé). Toute page refaite suit ces valeurs, sans exception :
+
+| Variable (`app/globals.css`, fin) | Valeur | Usage |
+|---|---|---|
+| `--gap-section` | 24 px | entre deux zones de page (en-tête, chiffres, colonnes) : `gap` du conteneur de page |
+| `--gap-block` | 16 px | entre deux cartes, téléphone et ordinateur |
+| `--card-pad` | 20 px (16 px sous 768 px) | intérieur d'une carte |
+| `--card-radius` / `--inner-radius` | 16 px / 10 px | carte / boutons et éléments dans une carte |
+| `--row-pad` | 12 px | haut et bas d'une ligne de liste |
+| `--line-soft` | bordure très douce | bordure des cartes et trait entre deux lignes |
+
+Styles prêts dans `lib/ui/surface.ts` : `card`, `cardHead`, `cardTitle` (15 px gras, pas de Fraunces dans les cartes), `cardLink`, `row` / `rowFirst` / `rowMain` / `rowLabel` / `rowSub` / `rowAction`, `kpi` / `kpiNum` / `kpiLabel`, `stack`, `bar`.
+
+Règles : un seul niveau de carte (jamais de bordure + fond dans une carte : les listes sont des lignes séparées par `--line-soft`) ; une information par carte, pas de phrase d'explication sous les titres ; une seule couleur d'action par ligne (mot en vert : Relancer, Déclarer…), icônes en couleur sans pastille de fond ; Fraunces réservé au titre de page et aux chiffres.
+
+Appliqué : Accueil hôte (`app/dashboard/page.tsx`, `TodayBoard`, `DeclarationsWidget`, `RevisionQuiz`, `MesPlateformesWidget`). Ordre prévu : Calendrier, Finances, Contrats, Voyageurs, Formations, espace pro. La demande d'avis Google (`ReviewPrompt`) est une ligne discrète en bas de l'Accueil, une fois ; lien permanent dans le menu du compte (ordinateur) et la page Plus (téléphone).

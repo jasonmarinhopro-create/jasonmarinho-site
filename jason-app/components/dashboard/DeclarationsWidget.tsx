@@ -184,18 +184,17 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
 }
 
 const s: Record<string, React.CSSProperties> = {
+  // Règle « espacements et surfaces » (29/11/2026) : carte simple, lignes
+  // séparées par un trait (avant : fond vert et une case par déclaration)
   wrap: {
-    // Vert de la marque (31/10/2026, Jason : « ce orange m'insupporte »)
-    background: 'var(--accent-bg)',
-    border: '1px solid var(--accent-border)',
-    borderRadius: 'var(--r-xl, 18px)',
-    padding: '16px 18px',
+    background: 'var(--surface)', border: '1px solid var(--line-soft)',
+    borderRadius: 'var(--card-radius)', padding: 'var(--card-pad)', minWidth: 0,
   },
   head: {
     display: 'flex', alignItems: 'center', gap: '8px',
-    marginBottom: '12px',
+    marginBottom: '4px',
   },
-  headTitle: { fontSize: '14px', fontWeight: 700, color: 'var(--accent-text)' },
+  headTitle: { fontSize: '15px', fontWeight: 700, color: 'var(--text)' },
   headBadge: {
     fontSize: '11px', fontWeight: 700,
     minWidth: '20px', height: '20px', borderRadius: '999px',
@@ -203,11 +202,10 @@ const s: Record<string, React.CSSProperties> = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     padding: '0 6px',
   },
-  list: { display: 'flex', flexDirection: 'column' as const, gap: '8px' },
+  list: { display: 'flex', flexDirection: 'column' as const },
   item: {
     display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' as const,
-    padding: '10px 12px', borderRadius: '10px',
-    background: 'var(--bg-2)', border: '1px solid var(--border)',
+    padding: 'var(--row-pad) 0', borderTop: '1px solid var(--line-soft)',
   },
   itemMain: { flex: 1, minWidth: 'min(200px, 100%)' },
   itemTitle: { fontSize: '13.5px', color: 'var(--text)', lineHeight: 1.4 },

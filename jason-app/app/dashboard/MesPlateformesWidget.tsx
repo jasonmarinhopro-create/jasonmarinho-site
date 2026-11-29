@@ -63,11 +63,7 @@ export default function MesPlateformesWidget({ initialData }: { initialData: Pla
     <section style={s.card} data-tour="plateformes">
       <header style={s.head}>
         <div style={s.titleWrap}>
-          <span style={s.titleIcon}><LinkIcon size={15} weight="duotone" /></span>
-          <div>
-            <h3 style={s.title}>Mes plateformes</h3>
-            {total > 0 && <p style={s.sub}>Tes messageries et tableaux de bord, en un clic</p>}
-          </div>
+          <h3 style={s.title}>Mes plateformes</h3>
         </div>
         <button
           onClick={() => setEditOpen(true)}
@@ -290,9 +286,10 @@ function EditPlatformsModal({
 const s: Record<string, React.CSSProperties> = {
   card: {
     background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--r-xl, 18px)',
-    padding: 'clamp(16px, 2.2vw, 22px)',
+    border: '1px solid var(--line-soft)',
+    borderRadius: 'var(--card-radius)',
+    padding: 'var(--card-pad)',
+    minWidth: 0,
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
@@ -313,14 +310,7 @@ const s: Record<string, React.CSSProperties> = {
     background: 'var(--accent-bg)',
     color: 'var(--accent-text)',
   },
-  title: {
-    margin: 0,
-    fontFamily: 'var(--font-fraunces), serif',
-    fontSize: '18px',
-    fontWeight: 500,
-    color: 'var(--text)',
-    letterSpacing: '-0.01em',
-  },
+  title: { margin: 0, fontSize: '15px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 },
   sub: { margin: '1px 0 0', fontSize: '12.5px', color: 'var(--text-3)', lineHeight: 1.35 },
   editBtn: {
     display: 'inline-flex',

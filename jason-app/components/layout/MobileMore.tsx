@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation'
 import {
   Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
   UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
-  CaretRight, SlidersHorizontal, SignOut, DeviceMobile, Moon, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
+  CaretRight, SlidersHorizontal, SignOut, DeviceMobile, Moon, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase, Star,
 } from '@phosphor-icons/react/dist/ssr'
 import type { MoreIcon, MoreItem } from '@/lib/nav/mobile-tabs'
 import type { UserSpace } from '@/lib/queries/spaces'
@@ -139,6 +139,12 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
         ))}
 
         <div className="jm-more-group">
+          {/* Avis Google (29/11/2026) : lien permanent ici, la carte de l'Accueil n'est plus qu'une ligne discrète */}
+          <a href="https://g.page/r/CcLzE7IbhS5_EAE/review" target="_blank" rel="noopener noreferrer" className="jm-more-row" tabIndex={open ? 0 : -1}>
+            <Star size={23} className="jm-more-ic" />
+            <span className="jm-more-l">Laisser un avis Google</span>
+            <CaretRight size={16} className="jm-more-chev" />
+          </a>
           {/* Clair / sombre (29/11/2026) : ici sur téléphone, plus dans l'en-tête */}
           <button type="button" className="jm-more-row" role="switch" aria-checked={theme !== 'light'} tabIndex={open ? 0 : -1} onClick={toggleTheme}>
             <Moon size={23} className="jm-more-ic" />

@@ -104,7 +104,7 @@ export default function StartCard({ hasLogement, logementNom, logementId = null,
 }
 
 const s: Record<string, React.CSSProperties> = {
-  card: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 20, padding: 'clamp(18px, 2.5vw, 26px)', display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 20 },
+  card: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 20, padding: 'clamp(18px, 2.5vw, 26px)', display: 'flex', flexDirection: 'column', gap: 4 },
   tag: { fontSize: 11.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-3)' },
   title: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.2, margin: '4px 0 0', color: 'var(--text)' },
   em: { color: 'var(--accent-text)', fontStyle: 'italic' },
