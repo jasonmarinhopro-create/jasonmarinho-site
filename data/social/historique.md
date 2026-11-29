@@ -4,10 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-11-29 18:13 UTC.
+Mis à jour le 2026-11-29 18:38 UTC.
 
 - 2026-11-30 · photo · objets-oublies-procedure · FB pending · IG pending · stories FB pending IG pending · « Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette de la salle de bain : les oub »
-- 2026-11-29 · carrousel · reclamation-voyageur-5-etapes · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. Mais c’est ta façon de réagir »
+- 2026-11-29 · carrousel · reclamation-voyageur-5-etapes · FB published 1 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. Mais c’est ta façon de réagir »
 - 2026-11-29 · stories (4 écrans) · stories-early-check-in · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : « On arrive à 11 h, c’est possible ? » / Pose la question tôt / Les bagages, pas les clés / Tu accep »
 - 2026-11-28 · stories demande (4 écrans) · demande-d42ffbdb · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à La Rochelle / Ce qu’il faut / Pas encore d’équipes de ménage dans  »
 - 2026-11-26 · stories demande (4 écrans) · demande-93ee5151 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à Chamonix / Ce qu’il faut / Pas encore d’équipes de ménage dans le  »
@@ -18,7 +18,7 @@ Mis à jour le 2026-11-29 18:13 UTC.
 - 2026-11-23 · photo · calendrier-fetes-ouvert · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton 24, ton 25 et ton 31 décembre sont vraiment ouverts à la réservation ? »
 - 2026-11-22 · reel · depannage-demandes-viennent-a-toi · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Une fuite à 15 h, des voyageurs à 17 h : l’hôte n’a pas le temps de chercher un annuaire. »
 - 2026-11-21 · stories (4 écrans) · stories-deco-noel-dosage · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Décorer pour Noël, sans alourdir tes ménages / Moins, mais bien placé / Bougies LED, jamais de flamm »
-- 2026-11-20 · carrousel · superhost-4-criteres · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il suffit d’en rater un pour le  »
+- 2026-11-20 · carrousel · superhost-4-criteres · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il suffit d’en rater un pour le  »
 - 2026-11-19 · stories (4 écrans) · stories-depannage-delai · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Plombier, électricien, serrurier ? / Ce qu’il veut voir tout de suite / Photos avant et après / Tu i »
 - 2026-11-18 · reel · annecy-hiver-lac-ski · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare maintenant. »
 - 2026-11-17 · stories (4 écrans) · stories-degats-photos-avant · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Le voyageur est parti, un meuble est cassé / Photographie avant de nettoyer / 14 jours / Tu as déjà  »
