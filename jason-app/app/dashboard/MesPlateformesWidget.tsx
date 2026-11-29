@@ -310,7 +310,7 @@ const s: Record<string, React.CSSProperties> = {
     background: 'var(--accent-bg)',
     color: 'var(--accent-text)',
   },
-  title: { margin: 0, fontSize: '15px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 },
+  title: { margin: 0, fontFamily: 'inherit', fontSize: '15px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 },
   sub: { margin: '1px 0 0', fontSize: '12.5px', color: 'var(--text-3)', lineHeight: 1.35 },
   editBtn: {
     display: 'inline-flex',

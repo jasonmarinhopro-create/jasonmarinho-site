@@ -10,7 +10,7 @@ export const card: CSSProperties = {
 }
 /** Titre de carte + lien à droite */
 export const cardHead: CSSProperties = { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, marginBottom: 4 }
-export const cardTitle: CSSProperties = { margin: 0, fontSize: 15, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }
+export const cardTitle: CSSProperties = { margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }
 export const cardLink: CSSProperties = { fontSize: 13, fontWeight: 600, color: 'var(--text-3)', textDecoration: 'none', whiteSpace: 'nowrap' }
 /** Ligne de liste dans une carte : trait fin au-dessus, sauf la première (rowFirst) */
 export const row: CSSProperties = {

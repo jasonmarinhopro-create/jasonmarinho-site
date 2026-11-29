@@ -925,7 +925,7 @@ export default async function DashboardPage() {
             />
 
             {/* Raccourcis : une liste, sans case autour de chaque lien */}
-            <nav style={card} aria-label="Raccourcis">
+            <nav style={{ ...card, paddingTop: 8, paddingBottom: 8 }} aria-label="Raccourcis">
               <Link href="/dashboard/visibilite/facebook" style={rowFirst}>
                 <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
                 <span style={rowMain}>
