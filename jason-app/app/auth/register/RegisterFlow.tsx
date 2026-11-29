@@ -35,6 +35,7 @@ const CSS = `
   .rf-input:focus { outline: none; border-color: #004C3F !important; box-shadow: 0 0 0 3px rgba(0,76,63,0.12); }
   .rf-link { color: #004C3F; text-decoration: underline; text-underline-offset: 3px; }
   .rf-logo-m, .rf-past-g, .rf-court { display: none; }
+  .rf-m { display: none !important; }
   /* Téléphone (29/11/2026, Jason : « sur téléphone, quelle que soit la taille,
      pas besoin de défiler sur la création de compte ») : en-tête sur une ligne
      (logo, étapes, Se connecter), phrase courte, pastille à côté de
@@ -53,11 +54,22 @@ const CSS = `
     .rf-groupe { gap: 8px !important; }
     .rf-choice { padding: 11px 16px !important; }
     .rf-ligne .rf-court { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rf-d { display: none !important; }
+    .rf-m { display: flex !important; }
+    .rf-step2 { gap: 12px !important; }
+    .rf-form { gap: 10px !important; }
+    .rf-label { gap: 5px !important; }
+    .rf-form .rf-input { height: 46px !important; }
   }
   ${compactCss('@media (max-width: 900px) and (max-height: 640px) {', '}', '')}
   ${compactCss('', '', '.rf-compact ')}
   ${tresBasCss('@media (max-width: 900px) and (max-height: 520px) {', '}', '')}
   ${tresBasCss('', '', '.rf-tres-bas ')}
+  /* Ordinateur peu haut : étape 2 un peu plus serrée (elle défilait de 42 px à 1280 x 800) */
+  @media (min-width: 901px) and (max-height: 860px) {
+    .rf-step2 { gap: 16px !important; }
+    .rf-form { gap: 12px !important; }
+  }
   /* Téléphone en paysage : cartes sur deux colonnes, page en pleine largeur */
   @media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
     .rf-content { max-width: none !important; }
@@ -79,6 +91,9 @@ function tresBasCss(open: string, close: string, pre: string) {
     ${pre}.rf-choice { min-height: 44px !important; padding: 5px 12px !important; }
     ${pre}.rf-ico { width: 30px !important; height: 30px !important; border-radius: 9px !important; }
     ${pre}.rf-titre-c { font-size: 15px !important; }
+    ${pre}.rf-lab-t { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    ${pre}.rf-label { gap: 0 !important; }
+    ${pre}.rf-ou { display: none !important; }
   ${close}`
 }
 
@@ -93,10 +108,15 @@ function compactCss(open: string, close: string, pre: string) {
     ${pre}.rf-ico { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
     ${pre}.rf-titre-c { font-size: 15.5px !important; }
     ${pre}.rf-h { font-size: 26px !important; }
-    ${pre}.rf-content { padding-top: 12px !important; }
+    ${pre}.rf-content { padding-top: 9px !important; }
     ${pre}.rf-step1 { gap: 12px !important; }
     ${pre}.rf-intro { gap: 4px !important; }
     ${pre}.rf-groupe { gap: 6px !important; }
+    ${pre}.rf-step2 { gap: 8px !important; }
+    ${pre}.rf-form { gap: 8px !important; }
+    ${pre}.rf-google button { height: 44px !important; }
+    ${pre}.rf-label { gap: 4px !important; font-size: 12.5px !important; }
+    ${pre}.rf-form .rf-input { height: 44px !important; }
   ${close}`
 }
 
@@ -123,6 +143,13 @@ export default function RegisterFlow({ google }: { google: boolean }) {
   const [showPassword, setShowPassword] = useState(false)
   const [newsletter, setNewsletter] = useState(false)
   const [driingOuvert, setDriingOuvert] = useState(false)
+  // Touche « suivant » du clavier (29/11/2026) : passe au champ suivant au
+  // lieu d envoyer le formulaire ; sur le mot de passe, elle valide
+  const emailRef = useRef<HTMLInputElement>(null)
+  const passwordRef = useRef<HTMLInputElement>(null)
+  const versSuivant = (cible: React.RefObject<HTMLInputElement>) => (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') { e.preventDefault(); cible.current?.focus() }
+  }
   const [isDriing, setIsDriing] = useState(false)
   const [website, setWebsite] = useState('')
   const [loading, setLoading] = useState(false)
@@ -152,6 +179,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
     window.addEventListener('resize', mesure)
     return () => window.removeEventListener('resize', mesure)
   }, [])
+  const tresBas = compact.includes('rf-tres-bas')
   const investor = choix === 'investor'
   const panel = p ? { accroche: p.accroche, points: p.points } : ACCUEIL
 
@@ -321,8 +349,9 @@ export default function RegisterFlow({ google }: { google: boolean }) {
           )}
 
           {etape === 2 && p && (
-            <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-              <button type="button" onClick={() => setEtape(1)} style={pastilleRetour}>
+            <div className="fade-up rf-step2" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              {/* Sur téléphone, la pastille passe à droite du titre (une ligne de gagnée) */}
+              <button type="button" onClick={() => setEtape(1)} className={compteDansLApp(p) ? 'rf-d' : undefined} style={pastilleRetour}>
                 <ArrowLeft size={14} weight="bold" color={C.vert} />
                 <span>{p.titre}</span>
                 <span style={{ color: C.discret }}>Modifier</span>
@@ -330,31 +359,41 @@ export default function RegisterFlow({ google }: { google: boolean }) {
 
               {compteDansLApp(p) ? (
                 <>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <h2 style={titre}>Crée ton compte</h2>
-                    <p style={{ margin: 0, fontSize: 15, color: C.doux }}>Gratuit, sans carte bancaire. Prêt en 30 secondes.</p>
+                  <div className="rf-intro" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <h2 className="rf-h" style={titre}>Crée ton compte</h2>
+                      <button type="button" onClick={() => setEtape(1)} className="rf-m" style={{ ...pastilleRetour, alignSelf: 'center', flex: 'none', minHeight: 34, padding: '6px 11px 6px 9px', fontSize: 13 }}>
+                        <ArrowLeft size={13} weight="bold" color={C.vert} />
+                        <span>{p.titreCourt ?? p.titre}</span>
+                        <span style={{ color: C.discret }}>Modifier</span>
+                      </button>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 15, color: C.doux }}>
+                      <span className="rf-long">Gratuit, sans carte bancaire. Prêt en 30 secondes.</span>
+                      <span className="rf-court">Gratuit, sans carte bancaire.</span>
+                    </p>
                   </div>
 
                   {google && (
                     <>
-                      <GoogleButton profil={investor ? 'investor' : 'host'} newsletter={newsletter} />
-                      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12.5, color: C.discret }}>
+                      <div className="rf-google"><GoogleButton profil={investor ? 'investor' : 'host'} newsletter={newsletter} /></div>
+                      <div aria-hidden="true" className="rf-ou" style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12.5, color: C.discret }}>
                         <span style={{ flex: 1, height: 1, background: C.trait }} />ou avec ton e-mail<span style={{ flex: 1, height: 1, background: C.trait }} />
                       </div>
                     </>
                   )}
 
-                  <form onSubmit={creer} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    <label style={labelStyle}>Prénom et nom
-                      <input className="rf-input" style={champ} type="text" autoComplete="name" placeholder="Marie Dupont" value={fullName} onChange={e => setFullName(e.target.value)} required />
+                  <form onSubmit={creer} className="rf-form" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    <label className="rf-label" style={labelStyle}><span className="rf-lab-t">Prénom et nom</span>
+                      <input className="rf-input" style={champ} type="text" autoComplete="name" enterKeyHint="next" onKeyDown={versSuivant(emailRef)} placeholder={tresBas ? 'Prénom et nom' : 'Marie Dupont'} value={fullName} onChange={e => setFullName(e.target.value)} required />
                     </label>
-                    <label style={labelStyle}>Adresse e-mail
-                      <input className="rf-input" style={champ} type="email" autoComplete="email" inputMode="email" placeholder="toi@exemple.fr" value={email} onChange={e => setEmail(e.target.value)} required />
+                    <label className="rf-label" style={labelStyle}><span className="rf-lab-t">Adresse e-mail</span>
+                      <input ref={emailRef} className="rf-input" style={champ} type="email" autoComplete="email" inputMode="email" enterKeyHint="next" onKeyDown={versSuivant(passwordRef)} placeholder={tresBas ? 'Adresse e-mail' : 'toi@exemple.fr'} value={email} onChange={e => setEmail(e.target.value)} required />
                     </label>
-                    <label style={labelStyle}>Mot de passe
+                    <label className="rf-label" style={labelStyle}><span className="rf-lab-t">Mot de passe</span>
                       <span style={{ position: 'relative', display: 'flex' }}>
-                        <input className="rf-input" style={{ ...champ, flex: 1, minWidth: 0, paddingRight: 92 }} type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="8 caractères minimum" minLength={8} value={password} onChange={e => setPassword(e.target.value)} required />
-                        <button type="button" onClick={() => setShowPassword(v => !v)} style={{ position: 'absolute', right: 6, top: 6, height: 38, padding: '0 12px', borderRadius: 9, border: 'none', background: '#F1F3EF', fontFamily: 'inherit', fontSize: 13, color: '#33443A', cursor: 'pointer' }}>
+                        <input ref={passwordRef} className="rf-input" style={{ ...champ, flex: 1, minWidth: 0, paddingRight: 92 }} type={showPassword ? 'text' : 'password'} autoComplete="new-password" enterKeyHint="go" placeholder={tresBas ? 'Mot de passe (8 caractères minimum)' : '8 caractères minimum'} minLength={8} value={password} onChange={e => setPassword(e.target.value)} required />
+                        <button type="button" onClick={() => setShowPassword(v => !v)} style={{ position: 'absolute', right: 5, top: '50%', transform: 'translateY(-50%)', height: 36, padding: '0 12px', borderRadius: 9, border: 'none', background: '#F1F3EF', fontFamily: 'inherit', fontSize: 13, color: '#33443A', cursor: 'pointer' }}>
                           {showPassword ? 'Masquer' : 'Afficher'}
                         </button>
                       </span>
@@ -365,7 +404,10 @@ export default function RegisterFlow({ google }: { google: boolean }) {
 
                     <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13.5, color: C.doux, lineHeight: 1.5, cursor: 'pointer' }}>
                       <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} style={{ width: 18, height: 18, margin: '1px 0 0', accentColor: C.vert, flex: 'none' }} />
-                      <span>Recevoir « Le Check-in », la lettre de Jason pour les hôtes. Désinscription en un clic.</span>
+                      <span>
+                        <span className="rf-long">Recevoir « Le Check-in », la lettre de Jason pour les hôtes. Désinscription en un clic.</span>
+                        <span className="rf-court">Recevoir « Le Check-in », la lettre de Jason</span>
+                      </span>
                     </label>
 
                     {!investor && (driingOuvert ? (
@@ -374,7 +416,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                         <span>Je suis membre Driing. J’utilise l’adresse de mon compte Driing, mon accès Standard est activé sous 24 h.</span>
                       </label>
                     ) : (
-                      <button type="button" onClick={() => setDriingOuvert(true)} className="rf-link" style={{ alignSelf: 'flex-start', padding: 0, border: 'none', background: 'none', fontFamily: 'inherit', fontSize: 13.5, cursor: 'pointer', minHeight: 32 }}>
+                      <button type="button" onClick={() => setDriingOuvert(true)} className="rf-link rf-d" style={{ alignSelf: 'flex-start', padding: 0, border: 'none', background: 'none', fontFamily: 'inherit', fontSize: 13.5, cursor: 'pointer', minHeight: 32 }}>
                         Tu es membre Driing ?
                       </button>
                     ))}
@@ -389,8 +431,15 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                     <button type="submit" className="btn-primary" disabled={loading} style={bouton}>
                       {loading ? 'Création en cours…' : <>Créer mon compte gratuit <ArrowRight size={16} weight="bold" /></>}
                     </button>
-                    <p style={{ margin: 0, fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
+                    <p className="rf-d" style={{ margin: 0, fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
                       Tes données restent chez nous, voir la <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">politique de confidentialité</a>.
+                    </p>
+                    {/* Téléphone : Driing et confidentialité sur une seule ligne sous le bouton */}
+                    <p className="rf-m" style={{ margin: 0, justifyContent: 'center', flexWrap: 'wrap', gap: '4px 12px', fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
+                      {!investor && !driingOuvert && (
+                        <button type="button" onClick={() => setDriingOuvert(true)} className="rf-link" style={{ padding: 0, border: 'none', background: 'none', fontFamily: 'inherit', fontSize: 12.5, cursor: 'pointer' }}>Tu es membre Driing ?</button>
+                      )}
+                      <span>Données protégées, <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">confidentialité</a></span>
                     </p>
                   </form>
                 </>
