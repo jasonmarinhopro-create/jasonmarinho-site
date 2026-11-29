@@ -11,7 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-09-30 · plateformes · Booking.com : tes virements sont mensuels depuis juillet (https://partner.booking.com/fr/aide/conditions-paiements/produits-paiements/d%C3%A9couvrez-les-paiements-par-bookingcom)
 - 2026-10-01 · plateformes · Google Vacation Rentals disparaît des recherches en France (https://www.phocuswire.com/news/distribution/google-removes-vacation-rentals-search-results-eea)
 - 2026-10-02 · plateformes · Airbnb automne 2026 : IA pour trouver, nouveaux outils pour gérer (https://news.airbnb.com/airbnb-2026-fall-update)
 - 2026-10-03 · juridique · Changement d'usage en LCD : la Cour de cassation tranche (https://kohenavocats.fr/2026/09/30/locations-courte-duree-copropriete-meubles-tourisme-interdiction-recours/)
