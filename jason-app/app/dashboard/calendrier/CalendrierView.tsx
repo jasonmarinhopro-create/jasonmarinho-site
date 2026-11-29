@@ -1180,7 +1180,7 @@ export default function CalendrierView({
                     return (
                       <div
                         key={date}
-                        className={`cal-cell${isSel ? ' cal-cell-sel' : ''}`}
+                        className={`cal-cell${isSel ? ' cal-cell-sel' : ''}${isInDrag || isInSelRange ? ' cal-cell-range' : ''}${(isInDrag && (date === dragRange?.start || date === dragRange?.end)) || (isInSelRange && (date === selRange?.start || date === selRange?.end)) ? ' cal-range-edge' : ''}`}
                         onMouseDown={e => { e.preventDefault(); dragState.current = { start: date, cur: date }; setDragRange(null); setSelRange(null) }}
                         onMouseEnter={() => {
                           if (!dragState.current) return
@@ -1194,8 +1194,8 @@ export default function CalendrierView({
                           ...CELL_SHAPE,
                           opacity: !inMonth ? 0.4 : isPast ? 0.6 : 1,
                           userSelect: 'none', position: 'relative',
-                          background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag ? 'var(--accent-bg-2)' : isInSelRange ? 'var(--accent-bg)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
-                          outline: isInDrag ? '1.5px solid var(--accent-border-2)' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
+                          background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag || isInSelRange ? 'var(--accent-bg-2)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
+                          outline: isInDrag || isInSelRange ? '1.5px solid transparent' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
                         }}
                       >
                         {/* Day number, always at top */}
@@ -1377,8 +1377,14 @@ export default function CalendrierView({
             font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
           }
         }
-        .cal-cell { transition: background var(--d-base) var(--ease-smooth); cursor: pointer; }
-        .cal-cell:hover { background: var(--surface) !important; }
+        /* Sélection de plusieurs jours (29/11/2026, Jason : « beaucoup plus smooth ») :
+           fond vert uni sur toute la plage, bords de plage soulignés, transition
+           courte ; le survol ne blanchit plus la case sous le doigt pendant le glissé. */
+        .cal-cell { transition: background-color .16s ease, outline-color .16s ease, border-color .16s ease; cursor: pointer; }
+        .cal-cell:not(.cal-cell-range):hover { background: var(--surface) !important; }
+        .cal-cell-range, .cal-cell-range:hover { background: var(--accent-bg-2) !important; border-color: var(--accent-border-2) !important; }
+        .cal-range-edge { outline: 1.5px solid var(--accent-text) !important; outline-offset: -1.5px; }
+        @media (prefers-reduced-motion: reduce) { .cal-cell { transition: none; } }
         .cal-cell-sel { background: var(--accent-bg) !important; }
         .evt-row { transition: background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth); }
         .evt-row:hover { background: var(--surface-2) !important; }
@@ -1548,6 +1554,7 @@ export default function CalendrierView({
             value={quickAdd}
             onChange={(e) => setQuickAdd(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') handleQuickAdd() }}
+            className="no-ring"
             style={s.quickAddInput}
             autoFocus
           />
@@ -1937,60 +1944,6 @@ export default function CalendrierView({
         <div style={s.gridWrap}>
           {renderMonths()}
 
-          {/* Legend row : un chip par source. Allumé = events visibles dans le calendrier.
-              Click = toggle l'affichage de CETTE source uniquement (sans toucher au reste). */}
-          {(contractEvents.length > 0 || legendSources.length > 0) && (
-            <div style={s.legend} className="cal-legend">
-              {contractEvents.length > 0 && (() => {
-                const visible = !hiddenSources.has('internal')
-                return (
-                  <button
-                    type="button"
-                    onClick={() => toggleSource('internal')}
-                    style={{
-                      ...s.legendChip,
-                      ...(visible
-                        ? { background: `${CAT.arrivee.color}14`, borderColor: `${CAT.arrivee.color}55`, color: CAT.arrivee.color, fontWeight: 600 }
-                        : { opacity: 0.45, textDecoration: 'line-through' }),
-                    }}
-                    title={visible ? 'Masquer les séjours internes' : 'Afficher les séjours internes'}
-                  >
-                    <span style={{ ...s.legendDot, background: CAT.arrivee.color, opacity: visible ? 1 : 0.35 }} />
-                    Séjours
-                  </button>
-                )
-              })()}
-              {legendSources.map(src => {
-                const visible = !hiddenSources.has(src.color)
-                return (
-                  <button
-                    key={src.color}
-                    type="button"
-                    onClick={() => toggleSource(src.color)}
-                    style={{
-                      ...s.legendChip,
-                      ...(visible
-                        ? { background: `${src.color}14`, borderColor: `${src.color}55`, color: src.color, fontWeight: 600 }
-                        : { opacity: 0.45, textDecoration: 'line-through' }),
-                    }}
-                    title={visible ? `Masquer ${src.label}` : `Afficher ${src.label}`}
-                  >
-                    <span style={{ ...s.legendDot, background: src.color, opacity: visible ? 1 : 0.35 }} />
-                    {src.label}
-                  </button>
-                )
-              })}
-              {hiddenSources.size > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setHiddenSources(new Set())}
-                  style={s.legendClear}
-                >
-                  × Tout réafficher
-                </button>
-              )}
-            </div>
-          )}
         </div>
         )}
 
