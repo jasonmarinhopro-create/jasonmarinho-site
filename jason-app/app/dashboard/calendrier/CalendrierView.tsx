@@ -76,6 +76,7 @@ export default function CalendrierView({
   // préférence des gens ») ; gardé sur l'appareil. Téléphone : les mois défilent.
   const [monthsShown, setMonthsShown] = useState<1 | 2>(1)
   useEffect(() => { try { if (localStorage.getItem('jm-cal-months') === '2') setMonthsShown(2) } catch { /* stockage indisponible */ } }, [])
+  const [phoneMonths, setPhoneMonths] = useState(3)
   const changeMonthsShown = (n: 1 | 2) => { setMonthsShown(n); try { localStorage.setItem('jm-cal-months', String(n)) } catch { /* stockage indisponible */ } }
   const [events,   setEvents]   = useState<CalEvent[]>(initial)
   const [sejourEvents, setSejourEvents] = useState<SejourEvent[]>(initialSejourEvents)
@@ -1267,8 +1268,9 @@ export default function CalendrierView({
                         }}
                       >
                         {/* Libellé au début de la barre, et repris en début de
-                            semaine quand un séjour continue sur la ligne suivante */}
-                        {(span.isStart || span.startCol === 0) && (
+                            semaine (ou de mois) quand un séjour continue : une barre
+                            qui ne commence pas son séjour commence toujours sa ligne */}
+                        {(
                           <>
                             {span.isIcal && span.platformLabel && (
                               <span style={{
@@ -1297,15 +1299,25 @@ export default function CalendrierView({
     )
   }
 
+  // Téléphone (29/11/2026, capture de Jason) : une seule ligne des jours,
+  // collée en haut pendant le défilement ; le nom de chaque mois au-dessus de
+  // sa grille (plus de mois en double dans la barre du haut) ; « Voir octobre »
+  // en haut et « Voir 3 mois de plus » en bas pour naviguer sans flèches.
   function renderMonths() {
+    const count = Math.max(3, phoneMonths)
+    const prev = new Date(year, month - 1, 1)
     return (
       <div className={`cal-months n${monthsShown}`}>
-        {[0, 1, 2].map(k => {
+        <div className="cal-dow-sticky" aria-hidden>
+          {DAYS_FR.map(dn => <div key={dn} className="cal-day-header" style={s.dayHeader}>{dn}</div>)}
+        </div>
+        <button type="button" className="cal-phone-more" onClick={prevMonth}>Voir {MONTHS_FR[prev.getMonth()].toLowerCase()}</button>
+        {Array.from({ length: count }, (_, k) => {
           const d = new Date(year, month + k, 1)
           const gy = d.getFullYear(), gm = d.getMonth()
           return (
-            <section key={k} className={`cal-month cal-month-${k}`} aria-label={`${MONTHS_FR[gm]} ${gy}`}>
-              <h3 className="cal-month-h">{MONTHS_FR[gm]} {gy}</h3>
+            <section key={k} className={`cal-month cal-month-${k}${k >= 2 ? ' cal-month-x' : ''}`} aria-label={`${MONTHS_FR[gm]} ${gy}`}>
+              <h3 className="cal-month-h">{MONTHS_FR[gm]}{gy !== new Date().getFullYear() ? ` ${gy}` : ''}</h3>
               <div style={s.dayHeaders} className="cal-dow">
                 {DAYS_FR.map(dn => <div key={dn} className="cal-day-header" style={s.dayHeader}>{dn}</div>)}
               </div>
@@ -1313,6 +1325,7 @@ export default function CalendrierView({
             </section>
           )
         })}
+        <button type="button" className="cal-phone-more" onClick={() => setPhoneMonths(count + 3)}>Voir 3 mois de plus</button>
       </div>
     )
   }
@@ -1369,15 +1382,31 @@ export default function CalendrierView({
         .cal-month { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .cal-month-h { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
         .cal-months.n1 .cal-month-0 .cal-month-h { display: none; }
-        .cal-months.n1 .cal-month-1, .cal-month-2 { display: none; }
+        .cal-months.n1 .cal-month-1, .cal-month-x { display: none; }
+        .cal-dow-sticky, .cal-phone-more { display: none; }
         .cal-cell-out { min-height: 0; }
         .cal-dow { background: transparent !important; border-bottom: none !important; }
         @media (max-width: 900px) { .cal-months-toggle { display: none !important; } }
         @media (max-width: 768px) {
-          .cal-months, .cal-months.n2 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-          .cal-months .cal-month-1, .cal-months .cal-month-2 { display: flex !important; }
-          .cal-months .cal-month-0 .cal-month-h { display: none; }
-          .cal-month-h { font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 19px; }
+          .cal-months, .cal-months.n2 { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 0; }
+          .cal-months .cal-month-1, .cal-months .cal-month-x { display: flex !important; }
+          .cal-months .cal-month-0 .cal-month-h { display: block !important; }
+          .cal-month-h { font-size: 18px; }
+          .cal-dow { display: none !important; }
+          .cal-dow-sticky {
+            display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px;
+            position: sticky; top: var(--header-h); z-index: 3;
+            margin: 0 calc(-1 * var(--card-pad)); padding: 4px var(--card-pad) 0;
+            background: var(--surface); border-bottom: 1px solid var(--line-soft);
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
+          }
+          .cal-layout { overflow: visible !important; }
+          .cal-monthnav { display: none !important; }
+          .cal-phone-more {
+            display: block; justify-self: center; padding: 8px 14px; border-radius: var(--inner-radius);
+            border: 1px solid var(--line-soft); background: transparent; color: var(--accent-text);
+            font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+          }
         }
         .cal-cell { transition: background var(--d-base) var(--ease-smooth); cursor: pointer; }
         .cal-cell:hover { background: var(--surface) !important; }
@@ -1490,7 +1519,7 @@ export default function CalendrierView({
 
       {/* ── Top bar */}
       <div className="cal-topbar" style={s.topBar}>
-        <div style={s.monthNav} data-tour="calendrier-monthnav">
+        <div style={s.monthNav} className="cal-monthnav" data-tour="calendrier-monthnav">
           <button className="cal-nav-btn" onClick={prevMonth} style={s.navBtn}><CaretLeft size={15} /></button>
           <h2 className="cal-month-title" style={s.monthTitle}>
             {MONTHS_FR[month]}&nbsp;

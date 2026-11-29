@@ -1968,3 +1968,14 @@ html.jm-calm .fade-up {
 @media (max-width: 768px) {
   :root { --card-pad: 16px; }
 }
+
+/* Défilement (29/11/2026) : overflow-x hidden sur html ET body fait du body
+ * un conteneur de défilement qui ne défile jamais, et casse tout
+ * position: sticky (ligne des jours du calendrier sur téléphone). clip coupe
+ * pareil le débordement horizontal sans créer de conteneur. */
+@supports (overflow: clip) {
+  @media (max-width: 900px) {
+    html, body { overflow-x: clip !important; }
+  }
+  body { overflow-x: clip; }
+}
