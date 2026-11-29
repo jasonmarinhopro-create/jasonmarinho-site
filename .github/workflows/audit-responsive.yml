@@ -39,6 +39,11 @@ on:
         required: false
         default: false
         type: boolean
+      scroll:
+        description: 'Défilement au doigt sur téléphone (geste tactile simulé, menu Plus et bouton +)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -68,5 +73,6 @@ jobs:
           NET: ${{ inputs.net && '1' || '' }}
           NAV: ${{ inputs.nav && '1' || '' }}
           LAUNCH: ${{ inputs.launch && '1' || '' }}
+          SCROLL: ${{ inputs.scroll && '1' || '' }}
         run: |
-          node scripts/audit-responsive.mjs --${{ inputs.mode }} ${ONLY:+--only "$ONLY"} --repeat "${REPEAT:-1}" ${NET:+--net} ${NAV:+--nav} ${LAUNCH:+--launch} --out /tmp/audit.json
+          node scripts/audit-responsive.mjs --${{ inputs.mode }} ${ONLY:+--only "$ONLY"} --repeat "${REPEAT:-1}" ${NET:+--net} ${NAV:+--nav} ${LAUNCH:+--launch} ${SCROLL:+--scroll} --out /tmp/audit.json

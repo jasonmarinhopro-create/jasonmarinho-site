@@ -491,6 +491,88 @@ async function launchTimeline() {
   await closeSession()
 }
 
-if (process.argv.includes('--launch')) launchTimeline().catch(e => { console.error('Relevé impossible :', e.message); process.exit(1) })
+// ── Défilement au doigt sur téléphone (29/11/2026, Jason : « l'écran ne veut
+// pas descendre, ou avec difficulté ») : geste tactile simulé (CDP
+// synthesizeScrollGesture) sur un iPhone virtuel, avant et après ouverture et
+// fermeture du menu « Plus » et du « + ». Relève le défilement obtenu, ce qui
+// est sous le doigt et les éléments fixés qui couvrent l'écran (sélecteurs
+// seulement, aucun texte).
+const SCROLL_PAGES = ['/dashboard', '/dashboard/calendrier', '/dashboard/reservations', '/dashboard/apprendre/formations', '/dashboard/voyageurs', '/dashboard/contrats', '/dashboard/finances/revenus', '/dashboard/ma-fiche-menage']
+async function scrollTest() {
+  const { devices } = require('playwright')
+  const browser = await chromium.launch()
+  const cookies = await appSessionCookies()
+  const lines = ['## Défilement au doigt (iPhone 13 simulé)', '', '| Page | Moment | Hauteur page / écran | Défilé (px, ~385 attendus) | Sous le doigt | Couvre l’écran | Verrous |', '|---|---|---|---|---|---|---|']
+  const probe = page => page.evaluate(() => {
+    const sel = e => !e ? '-' : (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].slice(0, 2).map(c => '.' + c).join('')).replace(/[0-9a-f]{8,}/g, '[id]')
+    const x = innerWidth / 2, y = innerHeight * 0.7
+    const under = document.elementFromPoint(x, y)
+    let sc = under, scroller = null
+    while (sc && sc !== document.documentElement) { const cs = getComputedStyle(sc); if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 2) { scroller = sc; break } sc = sc.parentElement }
+    const covers = []
+    for (const e of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(e)
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue
+      const r = e.getBoundingClientRect()
+      if (r.left <= x && r.right >= x && r.top <= y && r.bottom >= y && r.height > innerHeight * 0.5) covers.push(sel(e) + ' z' + cs.zIndex + ' o' + Math.round(parseFloat(cs.opacity) * 100))
+    }
+    const locks = []
+    for (const e of [document.documentElement, document.body]) { const cs = getComputedStyle(e); if (/hidden|clip/.test(cs.overflowY)) locks.push(sel(e) + ' overflow-y:' + cs.overflowY); if (cs.touchAction && cs.touchAction !== 'auto') locks.push(sel(e) + ' touch-action:' + cs.touchAction); if (cs.position === 'fixed') locks.push(sel(e) + ' fixed') }
+    return { sh: document.documentElement.scrollHeight, ih: innerHeight, sy: scrollY, under: sel(under), scroller: scroller ? sel(scroller) + ' ' + scroller.scrollTop : '', covers: covers.slice(0, 4).join(', ') || '-', locks: locks.join(', ') || '-', bar: document.documentElement.classList.contains('jm-tabbar-on') }
+  })
+  for (const path of SCROLL_PAGES) {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] })
+    await ctx.addCookies(cookies)
+    await ctx.addInitScript(() => { try { localStorage.setItem('cookie_consent_v2', JSON.stringify({ essential: true, analytics: false, t: Date.now() })); localStorage.setItem('jm-iw-dismissed', String(Date.now())) } catch { /* ignore */ } })
+    await ctx.route('**/*', route => (route.request().method() === 'GET' ? route.continue() : route.abort()))
+    const page = await ctx.newPage()
+    const cdp = await ctx.newCDPSession(page)
+    const swipe = async () => {
+      const b = await probe(page)
+      // Vrai toucher (doigt posé, glissé de 390 px vers le haut, levé) : le
+      // geste « synthesizeScrollGesture » tactile ne défile pas sans écran.
+      // Référence sur une page simple : environ 385 px défilés.
+      const y0 = Math.round(b.ih * 0.7), pt = y => [{ x: 195, y }]
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(y0) }).catch(() => {})
+      for (let y = y0 - 15; y >= y0 - 390; y -= 15) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(y) }).catch(() => {}); await page.waitForTimeout(8) }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }).catch(() => {})
+      await page.waitForTimeout(900)
+      const a = await probe(page)
+      const moved = a.sy - b.sy
+      const inner = b.scroller && a.scroller ? ` (bloc ${b.scroller} → ${a.scroller.split(' ').pop()})` : ''
+      return { b, a, moved, inner }
+    }
+    const row = (moment, r) => lines.push(`| ${path} | ${moment} | ${r.b.sh} / ${r.b.ih} | ${r.moved}${r.inner} | ${r.b.under} | ${r.b.covers} | ${r.b.locks}${r.b.bar ? '' : ' (sans barre)'} |`)
+    try {
+      await page.goto('https://app.jasonmarinho.com' + path, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+      await page.waitForFunction(() => !document.querySelector('.jm-splash:not(.jm-splash--out)'), null, { timeout: 30_000 }).catch(() => {})
+      await page.waitForTimeout(4000)
+      row('arrivée', await swipe())
+      await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300)
+      row('2e geste', await swipe())
+      const plus = page.locator('.jm-tb-row button.jm-tb-tab')
+      if (await plus.count()) {
+        await page.evaluate(() => scrollTo(0, 0))
+        await plus.first().tap(); await page.waitForTimeout(600)
+        await page.touchscreen.tap(375, 420).catch(() => {}); await page.waitForTimeout(600)
+        row('après menu Plus', await swipe())
+      }
+      const fab = page.locator('button.jm-tb-fab')
+      if (await fab.count()) {
+        await page.evaluate(() => scrollTo(0, 0))
+        await fab.tap(); await page.waitForTimeout(500); await fab.tap(); await page.waitForTimeout(500)
+        row('après « + »', await swipe())
+      }
+    } catch (e) { lines.push(`| ${path} | erreur | ${String(e.message).slice(0, 60)} | | | | |`) }
+    await ctx.close()
+  }
+  console.log(lines.join('\n'))
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n')
+  await browser.close()
+  await closeSession()
+}
+
+if (process.argv.includes('--scroll')) scrollTest().catch(e => { console.error('Test impossible :', e.message); process.exit(1) })
+else if (process.argv.includes('--launch')) launchTimeline().catch(e => { console.error('Relevé impossible :', e.message); process.exit(1) })
 else if (process.argv.includes('--nav')) navTimeline().catch(e => { console.error('Parcours impossible :', e.message); process.exit(1) })
 else main().catch(e => { console.error('Audit impossible :', e.message); process.exit(1) })
