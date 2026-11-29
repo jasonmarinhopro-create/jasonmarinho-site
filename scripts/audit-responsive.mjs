@@ -554,7 +554,8 @@ async function scrollTest() {
       if (await plus.count()) {
         await page.evaluate(() => scrollTo(0, 0))
         await plus.first().tap(); await page.waitForTimeout(600)
-        await page.touchscreen.tap(375, 420).catch(() => {}); await page.waitForTimeout(600)
+        // Fermée par le même bouton (la page « Plus » couvre l'écran : un toucher ailleurs ouvrirait une page)
+        await plus.first().tap(); await page.waitForTimeout(600)
         row('après menu Plus', await swipe())
       }
       const fab = page.locator('button.jm-tb-fab')
