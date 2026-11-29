@@ -10,6 +10,7 @@ import { ArrowsClockwise, Lightning, SidebarSimple, Share, Copy, Check, Warning,
 import TourTrigger from '@/components/dashboard/TourTrigger'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
+import { blockedDays } from '@/lib/calendar/blocked-days'
 import type { ContractEvent, IcalFeed, IcalEvent, SejourEvent, VoyageurOption, LogementOption } from './page'
 import type { VoyageurOption as QuickVoyageur } from '@/app/dashboard/logements/[id]/QuickSejourModal'
 import dynamic from 'next/dynamic'
@@ -43,6 +44,12 @@ interface Props {
 }
 
 
+// Cases du calendrier (29/11/2026, maquette validée par Jason) : arrondies et
+// séparées, jours fermés hachurés
+const CELL_GAP = 5
+const CELL_SHAPE: React.CSSProperties = { borderRadius: 12, border: '1px solid var(--border)', borderRight: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }
+const BLOCK_BG = 'repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 7%, transparent) 0 6px, transparent 6px 12px), var(--bg-2)'
+
 export default function CalendrierView({
   events: initial,
   contractEvents,
@@ -64,6 +71,11 @@ export default function CalendrierView({
   const [year,     setYear]     = useState(now.getFullYear())
   const [month,    setMonth]    = useState(now.getMonth())
   const [selected, setSelected] = useState(TODAY)
+  // 1 ou 2 mois côte à côte sur ordinateur (29/11/2026, Jason : « selon la
+  // préférence des gens ») ; gardé sur l'appareil. Téléphone : les mois défilent.
+  const [monthsShown, setMonthsShown] = useState<1 | 2>(1)
+  useEffect(() => { try { if (localStorage.getItem('jm-cal-months') === '2') setMonthsShown(2) } catch { /* stockage indisponible */ } }, [])
+  const changeMonthsShown = (n: 1 | 2) => { setMonthsShown(n); try { localStorage.setItem('jm-cal-months', String(n)) } catch { /* stockage indisponible */ } }
   const [events,   setEvents]   = useState<CalEvent[]>(initial)
   const [sejourEvents, setSejourEvents] = useState<SejourEvent[]>(initialSejourEvents)
   const [showForm, setShowForm] = useState(false)
@@ -286,9 +298,10 @@ export default function CalendrierView({
     platformLabel?: string
     onClick: (e?: React.MouseEvent) => void
   }
-  function computeSpans(weekCells: typeof cells): SpanItem[] {
-    const ws = weekCells[0].date
-    const we = weekCells[6].date
+  function computeSpans(weekCells: typeof cells, clamp?: [string, string]): SpanItem[] {
+    // Limité au mois affiché (les jours hors du mois sont des cases vides)
+    const ws = clamp && weekCells[0].date < clamp[0] ? clamp[0] : weekCells[0].date
+    const we = clamp && weekCells[6].date > clamp[1] ? clamp[1] : weekCells[6].date
     const out: SpanItem[] = []
     const seen = new Set<string>()
 
@@ -474,6 +487,12 @@ export default function CalendrierView({
     if (q && !matchesSearch(s.voyageur_label, s.logement_label)) return false
     return true
   }), [sejourEvents, filter, q, matchesSearch, hiddenSources])
+
+  // Jours fermés par l'hôte sur Airbnb / Booking, hachurés (lib/calendar/blocked-days.ts)
+  const blocked = useMemo(
+    () => (filter === 'menages' || filter === 'rdv-tache') ? new Set<string>() : blockedDays(icalEvents, TODAY, hiddenSources),
+    [icalEvents, TODAY, hiddenSources, filter],
+  )
 
   // ── event index by date, multi-day events are indexed for every day they span
   const byDate = useMemo(() => {
@@ -1092,6 +1111,211 @@ export default function CalendrierView({
     })
   }
 
+
+  // ── Grille d'un mois (29/11/2026) : réutilisée pour 1 ou 2 mois côte à côte
+  // (ordinateur, au choix) et pour les mois qui défilent (téléphone).
+  function renderMonthWeeks(gy: number, gm: number) {
+    const gCells = buildCalendarDays(gy, gm)
+    const weeks: typeof gCells[] = []
+    for (let i = 0; i < gCells.length; i += 7) weeks.push(gCells.slice(i, i + 7))
+    const mStart = toStr(gy, gm, 1)
+    const mEnd = toStr(gy, gm, new Date(gy, gm + 1, 0).getDate())
+    return (
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: CELL_GAP }}>
+            {weeks.map((weekCells, wi) => {
+              const spans   = computeSpans(weekCells, [mStart, mEnd])
+              const BAR_H   = 18
+              const BAR_GAP = 3
+              // Offset vertical entre le numero du jour (top:8, hauteur ~22px)
+              // et le debut des barres/pills des sejours. Passe de 32 a 42
+              // pour aerer et eviter que la pastille "aujourd'hui" verte
+              // touche presque le texte du premier evenement en dessous.
+              const BAR_TOP = 42
+              const nBars   = Math.min(spans.length, 2)
+
+              return (
+                <div key={wi} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(7,minmax(0,1fr))', gap: CELL_GAP, flex: 1 }}>
+                  {/* Day cells */}
+                  {weekCells.map(({ date, day, inMonth }) => {
+                    // Jours hors du mois : case vide (plusieurs mois affichés, style Driing)
+                    if (!inMonth) return <div key={date} aria-hidden className="cal-cell-out" />
+                    const isToday   = date === TODAY
+                    const isSel     = date === selected
+                    const dd        = byDate[date]
+                    type DotLike = { id: string; color: string; title: string; isIcal?: boolean; progressColor?: string }
+                    const contracts: DotLike[] = (dd?.contracts ?? []).map(c => {
+                      const cl = contractChecklists[c.contractId] ?? {}
+                      let progressColor: string | undefined
+                      if (c.type === 'arrivee') {
+                        const avantItems = CHECKLIST_ITEMS.filter(i => i.phase === 'avant')
+                        const done = avantItems.filter(i => cl[i.key]).length
+                        if (done === avantItems.length) progressColor = 'var(--accent-text)'
+                        else if (done > 0) progressColor = '#eab308'
+                        else progressColor = 'var(--danger)'
+                      }
+                      return { id: c.id, color: (CAT[c.type] ?? CAT.note).color, title: c.title, progressColor }
+                    })
+                    const singles:   DotLike[] = (dd?.custom ?? []).filter(e => !e.end_date || e.end_date === e.date).map(e => ({ id: e.id, color: (CAT[e.category] ?? CAT.note).color, title: e.title }))
+                    const icalSingles: DotLike[] = (dd?.ical ?? []).filter(e => !e.end_date || e.end_date === e.start_date).map(e => ({ id: `ical-${e.id}`, color: e.feed_color, title: e.title, isIcal: true }))
+                    const customMulti: DotLike[] = (dd?.custom ?? []).filter(e => e.end_date && e.end_date !== e.date).map(e => ({ id: e.id, color: (CAT[e.category] ?? CAT.note).color, title: '' }))
+                    const icalMulti:   DotLike[] = (dd?.ical ?? []).filter(e => e.end_date && e.end_date !== e.start_date).map(e => ({ id: `ical-${e.id}`, color: e.feed_color, title: '', isIcal: true }))
+                    const allDots   = [...contracts, ...singles, ...icalSingles, ...customMulti, ...icalMulti]
+                    const seenD     = new Set<string>()
+                    const uniqDots  = allDots.filter(e => { if (seenD.has(e.id)) return false; seenD.add(e.id); return true })
+                    const pillItems = [...contracts, ...singles, ...icalSingles]
+                    const slots     = Math.max(0, 2 - nBars)
+                    const visible   = pillItems.slice(0, slots)
+                    const extra     = pillItems.length - visible.length
+                    const isWeekend    = (() => { const d = new Date(date).getDay(); return d === 0 || d === 6 })()
+                    const isPast       = inMonth && date < TODAY
+                    const isInDrag     = !!(dragRange && date >= dragRange.start && date <= dragRange.end)
+                    const isInSelRange = !!(selRange  && date >= selRange.start  && date <= selRange.end)
+                    const spacer       = nBars > 0 ? BAR_TOP + nBars * (BAR_H + BAR_GAP) - BAR_TOP + 4 : 0
+                    const alertsForDay = inMonth ? (smartAlerts[date] ?? []) : []
+
+                    return (
+                      <div
+                        key={date}
+                        className={`cal-cell${isSel ? ' cal-cell-sel' : ''}`}
+                        onMouseDown={e => { e.preventDefault(); dragState.current = { start: date, cur: date }; setDragRange(null); setSelRange(null) }}
+                        onMouseEnter={() => {
+                          if (!dragState.current) return
+                          dragState.current.cur = date
+                          const { start, cur } = dragState.current
+                          const [s2, e2] = start <= cur ? [start, cur] : [cur, start]
+                          setDragRange({ start: s2, end: e2 })
+                        }}
+                        style={{
+                          ...s.cell,
+                          ...CELL_SHAPE,
+                          opacity: !inMonth ? 0.4 : isPast ? 0.6 : 1,
+                          userSelect: 'none', position: 'relative',
+                          background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag ? 'rgba(255,213,107,0.16)' : isInSelRange ? 'rgba(255,213,107,0.10)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
+                          outline: isInDrag ? '1.5px solid rgba(183,121,31,0.45)' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
+                        }}
+                      >
+                        {/* Day number, always at top */}
+                        <div style={{ position: 'absolute', top: 8, left: 8, right: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          {isToday && inMonth
+                            ? <span className="today-num">{day}</span>
+                            : (isSel && inMonth)
+                              ? <span className="sel-num">{day}</span>
+                              : <span style={{ ...s.dayNum, color: isWeekend && inMonth ? 'var(--text-muted)' : 'var(--text-2)' }}>{day}</span>
+                          }
+                          {(uniqDots.length > 0 || alertsForDay.length > 0) && (
+                            <span style={s.dotRow}>
+                              {alertsForDay.slice(0, 1).map((a, i) => (
+                                <span key={`alert-${i}`} style={{ width: 6, height: 6, borderRadius: '50%', border: `1.5px solid ${a.color}`, flexShrink: 0, background: 'transparent' }} title={a.label} />
+                              ))}
+                              {uniqDots.slice(0, 3).map((e, i) => <span key={`${e.id}-${i}`} style={{ ...s.dot, background: e.color }} />)}
+                              {uniqDots.length > 3 && <span style={{ ...s.dot, background: 'var(--text-muted)' }} />}
+                            </span>
+                          )}
+                        </div>
+                        {/* Spacer for day num + bars */}
+                        <div style={{ height: BAR_TOP + spacer + 4 }} />
+                        {/* Single-day pills */}
+                        <div className="cal-pill-wrap" style={s.pillWrap}>
+                          {visible.map(e => (
+                            <div key={e.id} className="cal-pill" style={{ ...s.pill, borderLeftColor: e.color, background: `${e.color}1f` }}>
+                              <span style={s.pillText}>{e.title}</span>
+                              {e.progressColor && (
+                                <span
+                                  style={{
+                                    width: '6px', height: '6px', borderRadius: '50%',
+                                    background: e.progressColor,
+                                    marginLeft: '4px', flexShrink: 0,
+                                    boxShadow: `0 0 0 1.5px ${e.progressColor}30`,
+                                  }}
+                                  title="Avancement de la checklist d'arrivée"
+                                />
+                              )}
+                            </div>
+                          ))}
+                          {extra > 0 && <span style={s.extraChip}>+{extra}</span>}
+                        </div>
+                      </div>
+                    )
+                  })}
+
+                  {/* Multi-day bars (custom + iCal) */}
+                  {spans.slice(0, 2).map((span, si) => {
+                    const left  = `calc(${span.startCol} * (100% - ${6 * CELL_GAP}px) / 7 + ${span.startCol * CELL_GAP + 3}px)`
+                    const width = `calc(${span.endCol - span.startCol + 1} * (100% - ${6 * CELL_GAP}px) / 7 + ${(span.endCol - span.startCol) * CELL_GAP - 6}px)`
+                    const top   = BAR_TOP + si * (BAR_H + BAR_GAP)
+                    const br    = `${span.isStart ? 7 : 2}px ${span.isEnd ? 7 : 2}px ${span.isEnd ? 7 : 2}px ${span.isStart ? 7 : 2}px`
+                    return (
+                      <div
+                        key={span.id}
+                        data-bar="1"
+                        onClick={span.onClick}
+                        title={span.isBlocked
+                          ? `${span.platformLabel} · Date fermée par l'hôte (non comptée dans l'occupation)`
+                          : span.isIcal && span.platformLabel ? `${span.platformLabel} · ${span.title}` : span.title}
+                        style={{
+                          position: 'absolute', top, left, width, height: BAR_H, zIndex: 2,
+                          background: span.isBlocked
+                            ? 'repeating-linear-gradient(45deg, rgba(122,110,95,0.10) 0 6px, rgba(122,110,95,0.20) 6px 12px)'
+                            : span.bg,
+                          borderLeft: span.isStart ? `2.5px solid ${span.color}` : 'none',
+                          borderRadius: br,
+                          display: 'flex', alignItems: 'center', gap: '3px',
+                          padding: '0 6px', fontSize: '11px', fontWeight: 500,
+                          color: 'var(--text-2)', overflow: 'hidden', cursor: 'pointer',
+                          opacity: span.isBlocked ? 0.75 : 1,
+                        }}
+                      >
+                        {/* Libellé au début de la barre, et repris en début de
+                            semaine quand un séjour continue sur la ligne suivante */}
+                        {(span.isStart || span.startCol === 0) && (
+                          <>
+                            {span.isIcal && span.platformLabel && (
+                              <span style={{
+                                fontSize: '9px', fontWeight: 800, letterSpacing: '0.2px',
+                                padding: '0 3px', borderRadius: '2px', lineHeight: '14px',
+                                flexShrink: 0, background: `${span.color}40`, color: span.color,
+                              }}>
+                                {span.platformLabel === 'Airbnb' ? 'AB'
+                                  : span.platformLabel === 'Booking' ? 'BK'
+                                  : span.platformLabel === 'Vrbo' ? 'VB'
+                                  : '···'}
+                              </span>
+                            )}
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const, flex: 1 }}>
+                              {span.title}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )
+            })}
+      </div>
+    )
+  }
+
+  function renderMonths() {
+    return (
+      <div className={`cal-months n${monthsShown}`}>
+        {[0, 1, 2].map(k => {
+          const d = new Date(year, month + k, 1)
+          const gy = d.getFullYear(), gm = d.getMonth()
+          return (
+            <section key={k} className={`cal-month cal-month-${k}`} aria-label={`${MONTHS_FR[gm]} ${gy}`}>
+              <h3 className="cal-month-h">{MONTHS_FR[gm]} {gy}</h3>
+              <div style={s.dayHeaders} className="cal-dow">
+                {DAYS_FR.map(dn => <div key={dn} className="cal-day-header" style={s.dayHeader}>{dn}</div>)}
+              </div>
+              {renderMonthWeeks(gy, gm)}
+            </section>
+          )
+        })}
+      </div>
+    )
+  }
+
   // ── render
   return (
     <div className="cal-root" style={s.root}>
@@ -1145,6 +1369,22 @@ export default function CalendrierView({
 
       <style>{`
         @keyframes cal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        /* Plusieurs mois (29/11/2026) : 1 ou 2 côte à côte sur ordinateur, 3 qui défilent sur téléphone */
+        .cal-months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+        .cal-months.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cal-month { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .cal-month-h { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+        .cal-months.n1 .cal-month-0 .cal-month-h { display: none; }
+        .cal-months.n1 .cal-month-1, .cal-month-2 { display: none; }
+        .cal-cell-out { min-height: 0; }
+        .cal-dow { background: transparent !important; border-bottom: none !important; }
+        @media (max-width: 900px) { .cal-months-toggle { display: none !important; } }
+        @media (max-width: 768px) {
+          .cal-months, .cal-months.n2 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+          .cal-months .cal-month-1, .cal-months .cal-month-2 { display: flex !important; }
+          .cal-months .cal-month-0 .cal-month-h { display: none; }
+          .cal-month-h { font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 19px; }
+        }
         .cal-cell { transition: background var(--d-base) var(--ease-smooth); cursor: pointer; }
         .cal-cell:hover { background: var(--surface) !important; }
         .cal-cell-sel { background: var(--accent-bg) !important; }
@@ -1284,6 +1524,13 @@ export default function CalendrierView({
               <span className="cal-view-text">Liste</span>
             </button>
           </div>
+          {/* 1 ou 2 mois (ordinateur) */}
+          {viewMode === 'month' && (
+            <div style={s.viewToggle} className="cal-months-toggle" role="group" aria-label="Nombre de mois affichés">
+              <button onClick={() => changeMonthsShown(1)} aria-pressed={monthsShown === 1} style={{ ...s.viewBtn, ...(monthsShown === 1 ? s.viewBtnActive : {}) }} title="Afficher 1 mois">1 mois</button>
+              <button onClick={() => changeMonthsShown(2)} aria-pressed={monthsShown === 2} style={{ ...s.viewBtn, ...(monthsShown === 2 ? s.viewBtnActive : {}) }} title="Afficher 2 mois côte à côte">2 mois</button>
+            </div>
+          )}
           {/* Chip sync iCal — visible si feeds configurés */}
           {icalFeeds.length > 0 && (
             <div style={{ position: 'relative' }} data-tour="calendrier-ical">
@@ -1724,179 +1971,7 @@ export default function CalendrierView({
         {/* Calendar grid (vue mois) */}
         {viewMode === 'month' && (
         <div style={s.gridWrap}>
-          <div style={s.dayHeaders}>
-            {DAYS_FR.map(d => <div key={d} className="cal-day-header" style={s.dayHeader}>{d}</div>)}
-          </div>
-          {/* Week rows */}
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-            {weeks.map((weekCells, wi) => {
-              const spans   = computeSpans(weekCells)
-              const BAR_H   = 18
-              const BAR_GAP = 3
-              // Offset vertical entre le numero du jour (top:8, hauteur ~22px)
-              // et le debut des barres/pills des sejours. Passe de 32 a 42
-              // pour aerer et eviter que la pastille "aujourd'hui" verte
-              // touche presque le texte du premier evenement en dessous.
-              const BAR_TOP = 42
-              const nBars   = Math.min(spans.length, 2)
-
-              return (
-                <div key={wi} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', flex: 1 }}>
-                  {/* Day cells */}
-                  {weekCells.map(({ date, day, inMonth }) => {
-                    const isToday   = date === TODAY
-                    const isSel     = date === selected
-                    const dd        = byDate[date]
-                    type DotLike = { id: string; color: string; title: string; isIcal?: boolean; progressColor?: string }
-                    const contracts: DotLike[] = (dd?.contracts ?? []).map(c => {
-                      const cl = contractChecklists[c.contractId] ?? {}
-                      let progressColor: string | undefined
-                      if (c.type === 'arrivee') {
-                        const avantItems = CHECKLIST_ITEMS.filter(i => i.phase === 'avant')
-                        const done = avantItems.filter(i => cl[i.key]).length
-                        if (done === avantItems.length) progressColor = 'var(--accent-text)'
-                        else if (done > 0) progressColor = '#eab308'
-                        else progressColor = 'var(--danger)'
-                      }
-                      return { id: c.id, color: (CAT[c.type] ?? CAT.note).color, title: c.title, progressColor }
-                    })
-                    const singles:   DotLike[] = (dd?.custom ?? []).filter(e => !e.end_date || e.end_date === e.date).map(e => ({ id: e.id, color: (CAT[e.category] ?? CAT.note).color, title: e.title }))
-                    const icalSingles: DotLike[] = (dd?.ical ?? []).filter(e => !e.end_date || e.end_date === e.start_date).map(e => ({ id: `ical-${e.id}`, color: e.feed_color, title: e.title, isIcal: true }))
-                    const customMulti: DotLike[] = (dd?.custom ?? []).filter(e => e.end_date && e.end_date !== e.date).map(e => ({ id: e.id, color: (CAT[e.category] ?? CAT.note).color, title: '' }))
-                    const icalMulti:   DotLike[] = (dd?.ical ?? []).filter(e => e.end_date && e.end_date !== e.start_date).map(e => ({ id: `ical-${e.id}`, color: e.feed_color, title: '', isIcal: true }))
-                    const allDots   = [...contracts, ...singles, ...icalSingles, ...customMulti, ...icalMulti]
-                    const seenD     = new Set<string>()
-                    const uniqDots  = allDots.filter(e => { if (seenD.has(e.id)) return false; seenD.add(e.id); return true })
-                    const pillItems = [...contracts, ...singles, ...icalSingles]
-                    const slots     = Math.max(0, 2 - nBars)
-                    const visible   = pillItems.slice(0, slots)
-                    const extra     = pillItems.length - visible.length
-                    const isWeekend    = (() => { const d = new Date(date).getDay(); return d === 0 || d === 6 })()
-                    const isPast       = inMonth && date < TODAY
-                    const isInDrag     = !!(dragRange && date >= dragRange.start && date <= dragRange.end)
-                    const isInSelRange = !!(selRange  && date >= selRange.start  && date <= selRange.end)
-                    const spacer       = nBars > 0 ? BAR_TOP + nBars * (BAR_H + BAR_GAP) - BAR_TOP + 4 : 0
-                    const alertsForDay = inMonth ? (smartAlerts[date] ?? []) : []
-
-                    return (
-                      <div
-                        key={date}
-                        className={`cal-cell${isSel ? ' cal-cell-sel' : ''}`}
-                        onMouseDown={e => { e.preventDefault(); dragState.current = { start: date, cur: date }; setDragRange(null); setSelRange(null) }}
-                        onMouseEnter={() => {
-                          if (!dragState.current) return
-                          dragState.current.cur = date
-                          const { start, cur } = dragState.current
-                          const [s2, e2] = start <= cur ? [start, cur] : [cur, start]
-                          setDragRange({ start: s2, end: e2 })
-                        }}
-                        style={{
-                          ...s.cell,
-                          opacity: !inMonth ? 0.4 : isPast ? 0.6 : 1,
-                          userSelect: 'none', position: 'relative',
-                          background: isInDrag ? 'rgba(255,213,107,0.16)' : isInSelRange ? 'rgba(255,213,107,0.10)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
-                          outline: isInDrag ? '1.5px solid rgba(183,121,31,0.45)' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
-                        }}
-                      >
-                        {/* Day number, always at top */}
-                        <div style={{ position: 'absolute', top: 8, left: 8, right: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          {isToday && inMonth
-                            ? <span className="today-num">{day}</span>
-                            : (isSel && inMonth)
-                              ? <span className="sel-num">{day}</span>
-                              : <span style={{ ...s.dayNum, color: isWeekend && inMonth ? 'var(--text-muted)' : 'var(--text-2)' }}>{day}</span>
-                          }
-                          {(uniqDots.length > 0 || alertsForDay.length > 0) && (
-                            <span style={s.dotRow}>
-                              {alertsForDay.slice(0, 1).map((a, i) => (
-                                <span key={`alert-${i}`} style={{ width: 6, height: 6, borderRadius: '50%', border: `1.5px solid ${a.color}`, flexShrink: 0, background: 'transparent' }} title={a.label} />
-                              ))}
-                              {uniqDots.slice(0, 3).map((e, i) => <span key={`${e.id}-${i}`} style={{ ...s.dot, background: e.color }} />)}
-                              {uniqDots.length > 3 && <span style={{ ...s.dot, background: 'var(--text-muted)' }} />}
-                            </span>
-                          )}
-                        </div>
-                        {/* Spacer for day num + bars */}
-                        <div style={{ height: BAR_TOP + spacer + 4 }} />
-                        {/* Single-day pills */}
-                        <div className="cal-pill-wrap" style={s.pillWrap}>
-                          {visible.map(e => (
-                            <div key={e.id} className="cal-pill" style={{ ...s.pill, borderLeftColor: e.color, background: `${e.color}1f` }}>
-                              <span style={s.pillText}>{e.title}</span>
-                              {e.progressColor && (
-                                <span
-                                  style={{
-                                    width: '6px', height: '6px', borderRadius: '50%',
-                                    background: e.progressColor,
-                                    marginLeft: '4px', flexShrink: 0,
-                                    boxShadow: `0 0 0 1.5px ${e.progressColor}30`,
-                                  }}
-                                  title="Avancement de la checklist d'arrivée"
-                                />
-                              )}
-                            </div>
-                          ))}
-                          {extra > 0 && <span style={s.extraChip}>+{extra}</span>}
-                        </div>
-                      </div>
-                    )
-                  })}
-
-                  {/* Multi-day bars (custom + iCal) */}
-                  {spans.slice(0, 2).map((span, si) => {
-                    const left  = `calc(${(span.startCol / 7) * 100}% + 2px)`
-                    const width = `calc(${((span.endCol - span.startCol + 1) / 7) * 100}% - 4px)`
-                    const top   = BAR_TOP + si * (BAR_H + BAR_GAP)
-                    const br    = `${span.isStart ? 4 : 0}px ${span.isEnd ? 4 : 0}px ${span.isEnd ? 4 : 0}px ${span.isStart ? 4 : 0}px`
-                    return (
-                      <div
-                        key={span.id}
-                        data-bar="1"
-                        onClick={span.onClick}
-                        title={span.isBlocked
-                          ? `${span.platformLabel} · Date fermée par l'hôte (non comptée dans l'occupation)`
-                          : span.isIcal && span.platformLabel ? `${span.platformLabel} · ${span.title}` : span.title}
-                        style={{
-                          position: 'absolute', top, left, width, height: BAR_H, zIndex: 2,
-                          background: span.isBlocked
-                            ? 'repeating-linear-gradient(45deg, rgba(122,110,95,0.10) 0 6px, rgba(122,110,95,0.20) 6px 12px)'
-                            : span.bg,
-                          borderLeft: span.isStart ? `2.5px solid ${span.color}` : 'none',
-                          borderRadius: br,
-                          display: 'flex', alignItems: 'center', gap: '3px',
-                          padding: '0 6px', fontSize: '11px', fontWeight: 500,
-                          color: 'var(--text-2)', overflow: 'hidden', cursor: 'pointer',
-                          opacity: span.isBlocked ? 0.75 : 1,
-                        }}
-                      >
-                        {/* Libellé au début de la barre, et repris en début de
-                            semaine quand un séjour continue sur la ligne suivante */}
-                        {(span.isStart || span.startCol === 0) && (
-                          <>
-                            {span.isIcal && span.platformLabel && (
-                              <span style={{
-                                fontSize: '9px', fontWeight: 800, letterSpacing: '0.2px',
-                                padding: '0 3px', borderRadius: '2px', lineHeight: '14px',
-                                flexShrink: 0, background: `${span.color}40`, color: span.color,
-                              }}>
-                                {span.platformLabel === 'Airbnb' ? 'AB'
-                                  : span.platformLabel === 'Booking' ? 'BK'
-                                  : span.platformLabel === 'Vrbo' ? 'VB'
-                                  : '···'}
-                              </span>
-                            )}
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const, flex: 1 }}>
-                              {span.title}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              )
-            })}
-          </div>
+          {renderMonths()}
 
           {/* Legend row : un chip par source. Allumé = events visibles dans le calendrier.
               Click = toggle l'affichage de CETTE source uniquement (sans toucher au reste). */}
