@@ -514,7 +514,7 @@ Proposition validée par Jason (maquettes : barre en bas + « + » central, vers
 - **Dessin** : barre de 60 px + zone sûre ; encoche en SVG (pièce centrale de 84 px, rayon 30) autour d'un « + » de 48 px qui dépasse de 20 px (6 px d'écart). Sombre : fond du menu (`--shell-bg`) et « + » jaune ; clair : blanc et « + » vert ; AMOLED : #0a0a0a. Animations : pastille 0,28 s sans rebond, appui 0,12 s, feuille 0,26 s ; coupées si « Réduire les animations ».
 - **Masquée** : pages admin, aperçu admin d'une fiche pro (`?id=`), clavier ouvert (focus dans un champ). Les leçons en plein écran (`.fv-full`, z-index 120) et toutes les fenêtres (z-index ≥ 100) passent par-dessus (barre à 85, feuille à 84).
 - **Classe `jm-tabbar-on` sur `<html>`** quand la barre est là (`app/globals.css`, fin du fichier) : `--jm-tabbar-h`, espace réservé en bas de `.dash-main`, bouton menu de l'en-tête retiré, éléments fixés relevés (widget d'installation, pastille de retour à la leçon, bouton collé de la fiche formation, barre de publication de l'atelier pro, toast des modèles). Tout nouvel élément fixé en bas d'une page du dashboard : `bottom: calc(… + var(--jm-tabbar-h, 0px))`.
-- Reste prévu (étape 3 de la proposition) : Réservations en 3e onglet du Calendrier ; plus tard, un Accueil en cartes courtes sur téléphone.
+- **Étape 3 faite le 29/11/2026** : onglets Calendrier · Réservations · Ménage (`CalendrierTabBar`, aussi affiché sur `/dashboard/reservations`, adresse inchangée ; « Mes réservations » reste dans le menu de gauche). Reste possible plus tard : un Accueil en cartes courtes sur téléphone.
 
 ## Ouverture en mode admin : « la page se charge 3 fois, 3 flashs » (25/11/2026)
 

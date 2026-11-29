@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import CalendrierTabBar from '../calendrier/CalendrierTabBar'
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import ReservationsView from './ReservationsView'
@@ -272,6 +273,8 @@ export default async function ReservationsPage() {
         storageScope="reservations"
         initiallyDone={profile.onboarding_completed_steps.includes('tour:reservations')}
       />
+      {/* Onglets Calendrier / Réservations / Ménage (29/11/2026) */}
+      <CalendrierTabBar />
       <ReservationsView
         reservations={reservations}
         logements={logements}
