@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GROUPES, PROFILS, compteDansLApp, profil, profilDepuisRole } from './profils'
+import { GROUPES, PROFILS, compteDansLApp, pastilleDuGroupe, profil, profilDepuisRole } from './profils'
 
 describe('profils d’inscription', () => {
   it('chaque profil a un groupe connu et un identifiant unique', () => {
@@ -33,7 +33,23 @@ describe('profils d’inscription', () => {
   })
 
   it('aucun tiret cadratin dans les textes', () => {
-    const textes = PROFILS.flatMap(p => [p.titre, p.ligne, p.accroche, p.pastille, ...p.points])
+    const textes = PROFILS.flatMap(p => [p.titre, p.ligne, p.titreCourt ?? '', p.ligneCourte ?? '', p.accroche, p.pastille, ...p.points])
     expect(textes.some(t => t.includes('—'))).toBe(false)
+  })
+
+  it('pastille commune du groupe (téléphone), sinon rien', () => {
+    expect(pastilleDuGroupe('loue')).toBe('Gratuit')
+    expect(pastilleDuGroupe('pro')).toBe('Annuaire')
+    const melange = [{ ...PROFILS[0] }, { ...PROFILS[1], pastille: 'Bientôt' }]
+    expect(pastilleDuGroupe('loue', melange)).toBeNull()
+    // Un métier annoncé (bientôt) ne compte pas
+    expect(pastilleDuGroupe('loue', [{ ...PROFILS[0] }, { ...PROFILS[1], pastille: 'Bientôt', bientot: true }])).toBe('Gratuit')
+  })
+
+  it('versions courtes du téléphone : une ligne (40 caractères au plus)', () => {
+    for (const p of PROFILS) {
+      expect((p.titreCourt ?? p.titre).length).toBeLessThanOrEqual(26)
+      expect((p.ligneCourte ?? p.ligne).length).toBeLessThanOrEqual(40)
+    }
   })
 })
