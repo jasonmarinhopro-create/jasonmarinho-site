@@ -299,7 +299,7 @@ export const s: Record<string, React.CSSProperties> = {
     padding: '20px var(--dash-page-px) 32px',
     display: 'flex',
     flexDirection: 'column',
-    gap: '16px',
+    gap: 'var(--gap-block)',
     minHeight: 0,
   },
   topBar: {
@@ -356,8 +356,8 @@ export const s: Record<string, React.CSSProperties> = {
     display: 'flex',
     position: 'relative' as const,
     background: 'var(--surface)',
-    border: '1px solid var(--border-2)',
-    borderRadius: '16px',
+    border: '1px solid var(--line-soft)',
+    borderRadius: 'var(--card-radius)',
     overflow: 'hidden',
     minHeight: '640px',
   },
@@ -482,11 +482,11 @@ export const s: Record<string, React.CSSProperties> = {
   fSave:   { padding: '9px 18px', fontSize: '13px', fontWeight: 600, border: 'none', cursor: 'pointer', borderRadius: '9px' },
 
   // events
-  evtList: { padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px', flex: 1 },
+  // Règle « espacements et surfaces » (29/11/2026) : lignes séparées par un trait, plus de cases
+  evtList: { padding: '0 var(--card-pad) var(--card-pad)', display: 'flex', flexDirection: 'column', flex: 1 },
   evtCard: {
-    padding: '12px 14px', borderRadius: '10px',
-    border: '1px solid var(--border)',
-    background: 'var(--bg-2)',
+    padding: 'var(--row-pad) 0',
+    borderTop: '1px solid var(--line-soft)',
     display: 'flex', flexDirection: 'column', gap: '5px',
   },
   evtCardTop: {
@@ -529,22 +529,19 @@ export const s: Record<string, React.CSSProperties> = {
   // À traiter, liste compacte
   alertList: {
     background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: '12px',
+    border: '1px solid var(--line-soft)',
+    borderRadius: 'var(--card-radius)',
     overflow: 'hidden',
   },
   alertHeader: {
     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    padding: '8px 14px',
-    borderBottom: '1px solid var(--border)',
+    padding: 'var(--row-pad) var(--card-pad) 4px',
     gap: '12px',
   },
   alertHeaderLabel: {
     display: 'inline-flex', alignItems: 'center', gap: '8px',
-    fontSize: '11px', fontWeight: 700,
-    color: 'var(--text-2)',
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.6px',
+    fontSize: '15px', fontWeight: 700,
+    color: 'var(--text)',
   },
   alertHeaderCount: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -563,14 +560,14 @@ export const s: Record<string, React.CSSProperties> = {
   },
   alertItem: {
     display: 'flex', alignItems: 'stretch',
-    borderTop: '1px solid var(--border)',
-    borderLeft: '3px solid transparent',
+    borderTop: '1px solid var(--line-soft)',
+    margin: '0 var(--card-pad)',
     transition: 'background 0.12s',
   },
   alertItemMain: {
     flex: 1,
     display: 'flex', alignItems: 'center', gap: '8px',
-    padding: '8px 12px',
+    padding: 'var(--row-pad) 0',
     background: 'transparent',
     border: 'none',
     cursor: 'pointer',
@@ -902,9 +899,9 @@ export const s: Record<string, React.CSSProperties> = {
   // Legend
   legend: {
     display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' as const,
-    padding: '9px 12px',
-    borderTop: '1px solid var(--border-2)',
-    background: 'var(--bg-2)',
+    padding: 'var(--row-pad) var(--card-pad)',
+    borderTop: '1px solid var(--line-soft)',
+    background: 'transparent',
   },
   legendChip: {
     display: 'inline-flex', alignItems: 'center', gap: '5px',

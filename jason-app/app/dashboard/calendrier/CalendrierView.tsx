@@ -18,6 +18,7 @@ import ListView from './ListView'
 import SearchableCombobox from './SearchableCombobox'
 import { CHECKLIST_TO_GABARIT, CalEvent, CAT, CatKey, PICKER_CATS, catToDisplay, CHECKLIST_ITEMS, DAYS_FR, MONTHS_FR, toStr, todayString, isRealReservation, parseQuickAdd, buildCalendarDays, formatDayLong, fmtDate, fmtTime, capitalize } from './calendrier-shared'
 import { s } from './calendrier-styles'
+import { kpi, kpiNum, kpiLabel } from '@/lib/ui/surface'
 
 // MenageExportModal contient le builder de PDF inline (HTML + CSS) → chunk
 // non-critique au premier render. On le lazy-loade : il n'arrive que quand
@@ -1319,58 +1320,51 @@ export default function CalendrierView({
   // ── render
   return (
     <div className="cal-root" style={s.root}>
-      {/* En-tête (DA sept. 2026) : bandeau vert compact, chiffres toujours
-          visibles (avant : une pastille « Occupation » et un bouton « Détails »). */}
-      <section style={hb.band} className="fade-up">
-        <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-          <div style={hb.eyebrow}><CalendarBlank size={14} weight="fill" /> Calendrier</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <h1 style={hb.title}>Ton <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>calendrier</em></h1>
-            <TourTrigger />
-          </div>
-          <p style={hb.desc}>Airbnb, Booking, réservations directes, ménages et rendez-vous sur une seule vue.</p>
+      {/* Chiffres (29/11/2026, règle « espacements et surfaces ») : 4 cartes
+          simples à la place du bandeau vert ; le titre est déjà dans les onglets. */}
+      <div style={hb.kpis} className="cal-kpis fade-up">
+        <div style={kpi}>
+          <span style={kpiNum}>{headerStats.arrToday}<span style={hb.statSep}>/</span>{headerStats.depToday}</span>
+          <span style={kpiLabel}>arrivées / départs aujourd&apos;hui</span>
         </div>
-        <div style={hb.stats} className="cal-band-stats">
-          <div style={hb.stat}>
-            <span style={hb.statNum}>{headerStats.arrToday}<span style={hb.statSep}>/</span>{headerStats.depToday}</span>
-            <span style={hb.statLbl}>arrivées / départs aujourd&apos;hui</span>
-          </div>
-          <div style={hb.stat}>
-            <span style={hb.statNum}>{headerStats.activeToday}</span>
-            <span style={hb.statLbl}>séjour{headerStats.activeToday > 1 ? 's' : ''} en cours</span>
-          </div>
-          <div style={hb.stat}>
-            <span style={hb.statNum}>{headerStats.menageWeek}</span>
-            <span style={hb.statLbl}>ménage{headerStats.menageWeek > 1 ? 's' : ''} cette semaine</span>
-          </div>
-          <div style={hb.stat}>
-            <span style={{ ...hb.statNum, color: headerStats.occupationPct >= 40 ? 'var(--accent-text)' : 'var(--text)' }}>{headerStats.occupationPct} %</span>
-            <span style={hb.statLbl}>occupation {MONTHS_FR[month].toLowerCase()} ({headerStats.occupiedDays}/{headerStats.monthDays} j)</span>
-          </div>
-          {nextUpcoming && nextUpcoming.daysAway >= 0 && nextUpcoming.daysAway <= 30 && (
-            <button
-              type="button"
-              onClick={() => {
-                const d = nextUpcoming.date
-                setSelected(d); setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1)
-                if (nextUpcoming.contract) setSelectedContract(nextUpcoming.contract)
-              }}
-              style={{ ...hb.stat, ...hb.statBtn }}
-              title="Voir cet événement"
-            >
-              <span style={{ ...hb.statNum, fontSize: 16, color: 'var(--accent-text)' }}>
-                {nextUpcoming.daysAway === 0 ? "aujourd'hui" : nextUpcoming.daysAway === 1 ? 'demain' : `dans ${nextUpcoming.daysAway} j`}
-              </span>
-              <span style={{ ...hb.statLbl, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>prochain : {nextUpcoming.title}</span>
-            </button>
-          )}
+        <div style={kpi}>
+          <span style={kpiNum}>{headerStats.menageWeek}</span>
+          <span style={kpiLabel}>ménage{headerStats.menageWeek > 1 ? 's' : ''} cette semaine</span>
         </div>
-      </section>
+        <div style={kpi}>
+          <span style={{ ...kpiNum, color: headerStats.occupationPct >= 40 ? 'var(--accent-text)' : 'var(--text)' }}>{headerStats.occupationPct} %</span>
+          <span style={kpiLabel}>occupation en {MONTHS_FR[month].toLowerCase()}</span>
+        </div>
+        {nextUpcoming && nextUpcoming.daysAway >= 0 && nextUpcoming.daysAway <= 30 ? (
+          <button
+            type="button"
+            onClick={() => {
+              const d = nextUpcoming.date
+              setSelected(d); setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1)
+              if (nextUpcoming.contract) setSelectedContract(nextUpcoming.contract)
+            }}
+            style={{ ...kpi, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
+            title="Voir cet événement"
+          >
+            <span style={{ ...kpiNum, color: 'var(--accent-text)' }}>
+              {nextUpcoming.daysAway === 0 ? "Aujourd'hui" : nextUpcoming.daysAway === 1 ? 'Demain' : `Dans ${nextUpcoming.daysAway} j`}
+            </span>
+            <span style={{ ...kpiLabel, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>{nextUpcoming.title}</span>
+          </button>
+        ) : (
+          <div style={kpi}>
+            <span style={kpiNum}>{headerStats.activeToday}</span>
+            <span style={kpiLabel}>séjour{headerStats.activeToday > 1 ? 's' : ''} en cours</span>
+          </div>
+        )}
+      </div>
 
       <style>{`
         @keyframes cal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @media (max-width: 640px) { .cal-tour { display: none; } }
+        @media (max-width: 900px) { .cal-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
         /* Plusieurs mois (29/11/2026) : 1 ou 2 côte à côte sur ordinateur, 3 qui défilent sur téléphone */
-        .cal-months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+        .cal-months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 12px var(--card-pad) var(--card-pad); }
         .cal-months.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cal-month { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
         .cal-month-h { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
@@ -1389,7 +1383,8 @@ export default function CalendrierView({
         .cal-cell:hover { background: var(--surface) !important; }
         .cal-cell-sel { background: var(--accent-bg) !important; }
         .evt-row { transition: background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth); }
-        .evt-row:hover { background: var(--surface-2) !important; border-color: var(--border-2) !important; }
+        .evt-row:hover { background: var(--surface-2) !important; }
+        .evt-row:first-child { border-top: none !important; }
         .cat-chip { transition: opacity var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring); cursor: pointer; }
         .cat-chip:hover { opacity: 0.85; transform: translateY(-1px); }
         .icon-btn { transition: background var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring); cursor: pointer; }
@@ -1437,11 +1432,13 @@ export default function CalendrierView({
             box-shadow: none !important;
             pointer-events: auto !important;
             border-left: none !important;
-            border-top: 1px solid var(--border) !important;
             max-height: none !important;
             z-index: auto !important;
             display: flex !important;
+            background: transparent !important;
+            border-top: 1px solid var(--line-soft) !important;
           }
+          .cal-side-head { background: transparent !important; border-bottom: none !important; padding: 16px var(--card-pad) 4px !important; position: static !important; }
           /* Bouton drawer caché : pas pertinent quand le panneau est en flux */
           .cal-drawer-toggle, .cal-drawer-close { display: none !important; }
         }
@@ -1469,7 +1466,6 @@ export default function CalendrierView({
           .cal-alert-ok     { padding: 8px 12px !important; font-size: 11.5px !important; }
         }
         @media (max-width: 640px) {
-          .cal-root        { padding: 8px 8px 24px !important; gap: 10px !important; }
           .cal-topbar      { gap: 6px !important; }
           .cal-cell        { min-height: 54px !important; padding: 4px !important; }
           .cal-pill-wrap   { display: none !important; }
@@ -1479,7 +1475,6 @@ export default function CalendrierView({
           .cal-add-text    { display: none !important; }
           .cal-month-title { font-size: 15px !important; min-width: 120px !important; }
           .cal-layout      { min-height: 0 !important; }
-          .cal-side-head   { padding: 10px 14px 8px !important; }
           /* Alert grid, horizontal scroll on mobile */
           .cal-alert-grid  { display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; gap: 8px !important; }
           .cal-alert-grid::-webkit-scrollbar { display: none; }
@@ -1502,6 +1497,7 @@ export default function CalendrierView({
             <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '18px' }}>{year}</span>
           </h2>
           <button className="cal-nav-btn" onClick={nextMonth} style={s.navBtn}><CaretRight size={15} /></button>
+          <span className="cal-tour"><TourTrigger /></span>
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' as const }}>
@@ -1912,7 +1908,6 @@ export default function CalendrierView({
                 key={`${alert.contractId}-${alert.checklistKey}-${i}`}
                 style={{
                   ...s.alertItem,
-                  borderLeftColor: alert.color,
                 }}
               >
                 <button
@@ -2400,7 +2395,7 @@ export default function CalendrierView({
                       key={ev.id}
                       className="evt-row"
                       onClick={isContract && origContract ? () => setSelectedContract(origContract) : undefined}
-                      style={{ ...s.evtCard, borderLeft: `3px solid ${accent}`, cursor: isContract ? 'pointer' : 'default' }}
+                      style={{ ...s.evtCard, cursor: isContract ? 'pointer' : 'default' }}
                     >
                       <div style={s.evtCardTop}>
                         <span style={s.evtTitle}>{ev.title}</span>
@@ -2676,20 +2671,6 @@ export type { CalEvent } from './calendrier-shared'
 
 // Bandeau d'en-tête du calendrier (même dégradé que HubHero, en plus compact)
 const hb: Record<string, React.CSSProperties> = {
-  band: {
-    display: 'flex', flexWrap: 'wrap', gap: '16px 28px', alignItems: 'center',
-    padding: 'clamp(16px,2.2vw,22px) clamp(18px,2.6vw,28px)', borderRadius: 20,
-    background: 'linear-gradient(135deg, var(--accent-bg) 0%, rgba(99,214,131,0.10) 55%, rgba(255,213,107,0.14) 100%)',
-    border: '1px solid var(--accent-border)',
-  },
-  eyebrow: { display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 4 },
-  title: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(24px,2.6vw,32px)', fontWeight: 400, color: 'var(--text)', margin: 0, lineHeight: 1.15, letterSpacing: '-0.4px' },
-  desc: { fontSize: 13.5, color: 'var(--text-2)', margin: '6px 0 0', lineHeight: 1.5 },
-  // Flex (pas grid) : une tuile seule en fin de ligne s'étire au lieu de rester petite
-  stats: { flex: '2 1 460px', display: 'flex', flexWrap: 'wrap', gap: 8, minWidth: 0 },
-  stat: { flex: '1 1 112px', display: 'flex', flexDirection: 'column', gap: 3, padding: '10px 12px', borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', minWidth: 0, textAlign: 'left' },
-  statBtn: { cursor: 'pointer', fontFamily: 'inherit' },
-  statNum: { fontFamily: 'var(--font-fraunces), serif', fontSize: 22, lineHeight: 1.1, color: 'var(--text)' },
-  statSep: { color: 'var(--text-3)', margin: '0 3px', fontSize: 18 },
-  statLbl: { fontSize: 11.5, color: 'var(--text-3)', lineHeight: 1.35 },
+  kpis: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'var(--gap-block)', marginBottom: 8 },
+  statSep: { color: 'var(--text-3)', margin: '0 3px', fontSize: 20 },
 }
