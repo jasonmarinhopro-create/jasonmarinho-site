@@ -309,7 +309,8 @@ export const s: Record<string, React.CSSProperties> = {
     gap: '16px',
     flexWrap: 'wrap',
   },
-  monthNav: { display: 'flex', alignItems: 'center', gap: 'var(--s-2)', padding: 'var(--card-pad) var(--card-pad) 0' },
+  monthNav: { display: 'flex', alignItems: 'center', gap: 'var(--s-2)' },
+  calHead: { display: 'flex', alignItems: 'center', gap: '8px 12px', flexWrap: 'wrap', padding: 'var(--card-pad) var(--card-pad) 0' },
   monthTitle: {
     fontSize: 'var(--t-xl)',
     fontWeight: 400,
@@ -357,7 +358,6 @@ export const s: Record<string, React.CSSProperties> = {
     background: 'var(--surface)',
     border: '1px solid var(--line-soft)',
     borderRadius: 'var(--card-radius)',
-    overflow: 'hidden',
     minHeight: '640px',
   },
   gridWrap: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' },

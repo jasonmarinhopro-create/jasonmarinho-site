@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { CaretLeft, CaretRight, Plus, Trash, PencilSimple, CalendarBlank, Clock, X, MagnifyingGlass, ListBullets, Calendar as CalendarIcon, ChatText } from '@phosphor-icons/react/dist/ssr'
 import { createCalendarEvent, updateCalendarEvent, deleteCalendarEvent, updateContractChecklist, syncIcalFeed, generateIcalToken, createSejourFromCalendar, updateSejourFromCalendar, setMenageDone, deleteSejourFromCalendar } from './actions'
 import SejourPopover from './SejourPopover'
-import { ArrowsClockwise, Lightning, SidebarSimple, Share, Copy, Check, Warning, Broom, Funnel } from '@phosphor-icons/react/dist/ssr'
+import { ArrowsClockwise, Lightning, Share, Copy, Check, Warning, Funnel } from '@phosphor-icons/react/dist/ssr'
 import TourTrigger from '@/components/dashboard/TourTrigger'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
@@ -151,6 +151,7 @@ export default function CalendrierView({
   const [syncFeedback, setSyncFeedback] = useState<{ ok?: string; err?: string } | null>(null)
   const [showExportPanel, setShowExportPanel] = useState(false)
   const [showSourcesPanel, setShowSourcesPanel] = useState(false)
+  const [showSearch, setShowSearch] = useState(false)
   const [icalTokenState, setIcalTokenState] = useState<string | null>(icalToken)
   const [exportBusy, setExportBusy] = useState(false)
   const [exportCopied, setExportCopied] = useState(false)
@@ -1333,45 +1334,6 @@ export default function CalendrierView({
   // ── render
   return (
     <div className="cal-root" style={s.root}>
-      {/* Chiffres (29/11/2026, règle « espacements et surfaces ») : 4 cartes
-          simples à la place du bandeau vert ; le titre est déjà dans les onglets. */}
-      <div style={hb.kpis} className="cal-kpis fade-up">
-        <div style={kpi}>
-          <span style={kpiNum}>{headerStats.arrToday}<span style={hb.statSep}>/</span>{headerStats.depToday}</span>
-          <span style={kpiLabel}>arrivées / départs aujourd&apos;hui</span>
-        </div>
-        <div style={kpi}>
-          <span style={kpiNum}>{headerStats.menageWeek}</span>
-          <span style={kpiLabel}>ménage{headerStats.menageWeek > 1 ? 's' : ''} cette semaine</span>
-        </div>
-        <div style={kpi}>
-          <span style={{ ...kpiNum, color: headerStats.occupationPct >= 40 ? 'var(--accent-text)' : 'var(--text)' }}>{headerStats.occupationPct} %</span>
-          <span style={kpiLabel}>occupation en {MONTHS_FR[month].toLowerCase()}</span>
-        </div>
-        {nextUpcoming && nextUpcoming.daysAway >= 0 && nextUpcoming.daysAway <= 30 ? (
-          <button
-            type="button"
-            onClick={() => {
-              const d = nextUpcoming.date
-              setSelected(d); setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1)
-              if (nextUpcoming.contract) setSelectedContract(nextUpcoming.contract)
-            }}
-            style={{ ...kpi, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
-            title="Voir cet événement"
-          >
-            <span style={{ ...kpiNum, color: 'var(--accent-text)' }}>
-              {nextUpcoming.daysAway === 0 ? "Aujourd'hui" : nextUpcoming.daysAway === 1 ? 'Demain' : `Dans ${nextUpcoming.daysAway} j`}
-            </span>
-            <span style={{ ...kpiLabel, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>{nextUpcoming.title}</span>
-          </button>
-        ) : (
-          <div style={kpi}>
-            <span style={kpiNum}>{headerStats.activeToday}</span>
-            <span style={kpiLabel}>séjour{headerStats.activeToday > 1 ? 's' : ''} en cours</span>
-          </div>
-        )}
-      </div>
-
       <style>{`
         @keyframes cal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @media (max-width: 900px) { .cal-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
@@ -1384,6 +1346,12 @@ export default function CalendrierView({
         .cal-months.n2 .cal-month-h { display: none; }
         .cal-months.n1 .cal-month-1, .cal-month-x { display: none; }
         .cal-dow-sticky, .cal-phone-more { display: none; }
+        /* Panneau du jour toujours ouvert (29/11/2026, Jason) : plus de bouton pour le cacher */
+        @media (min-width: 901px) { .cal-side { position: relative !important; transform: none !important; pointer-events: auto !important; box-shadow: none !important; background: transparent !important; border-left: 1px solid var(--line-soft) !important; flex: 0 0 320px; width: 320px !important; } }
+        @media (min-width: 901px) { .cal-side-head { background: var(--surface) !important; border-top-right-radius: var(--card-radius); border-bottom: 1px solid var(--line-soft) !important; } }
+        .cal-drawer-close, .cal-drawer-toggle { display: none !important; }
+        @media (max-width: 767px) { .cal-quick-toggle, .cal-tour { display: none !important; } }
+        @media (max-width: 640px) { .cal-view-text { display: none; } }
         .cal-cell-out { min-height: 0; }
         .cal-dow { background: transparent !important; border-bottom: none !important; }
         @media (max-width: 900px) { .cal-months-toggle { display: none !important; } }
@@ -1514,276 +1482,6 @@ export default function CalendrierView({
         }
       `}</style>
 
-      {/* ── Top bar */}
-      <div className="cal-topbar" style={s.topBar}>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' as const }}>
-          {/* View mode toggle */}
-          <div style={s.viewToggle} data-tour="calendrier-views">
-            <button
-              onClick={() => setViewMode('month')}
-              style={{ ...s.viewBtn, ...(viewMode === 'month' ? s.viewBtnActive : {}) }}
-              title="Vue mois"
-            >
-              <CalendarIcon size={13} weight="fill" />
-              <span className="cal-view-text">Mois</span>
-            </button>
-            <button
-              onClick={() => setViewMode('list')}
-              style={{ ...s.viewBtn, ...(viewMode === 'list' ? s.viewBtnActive : {}) }}
-              title="Vue liste"
-            >
-              <ListBullets size={13} weight="bold" />
-              <span className="cal-view-text">Liste</span>
-            </button>
-          </div>
-          {/* 1 ou 2 mois (ordinateur) */}
-          {viewMode === 'month' && (
-            <div style={s.viewToggle} className="cal-months-toggle" role="group" aria-label="Nombre de mois affichés">
-              <button onClick={() => changeMonthsShown(1)} aria-pressed={monthsShown === 1} style={{ ...s.viewBtn, ...(monthsShown === 1 ? s.viewBtnActive : {}) }} title="Afficher 1 mois">1 mois</button>
-              <button onClick={() => changeMonthsShown(2)} aria-pressed={monthsShown === 2} style={{ ...s.viewBtn, ...(monthsShown === 2 ? s.viewBtnActive : {}) }} title="Afficher 2 mois côte à côte">2 mois</button>
-            </div>
-          )}
-          {/* Chip sync iCal — visible si feeds configurés */}
-          {icalFeeds.length > 0 && (
-            <div style={{ position: 'relative' }} data-tour="calendrier-ical">
-              {(() => {
-                const lastSync = icalFeeds
-                  .map(f => f.last_synced)
-                  .filter(Boolean)
-                  .sort()
-                  .pop()
-                const lastSyncDate = lastSync ? new Date(lastSync) : null
-                const ageMs = lastSyncDate ? Date.now() - lastSyncDate.getTime() : null
-                const stale = ageMs != null && ageMs > 1000 * 60 * 60 * 6 // > 6h
-                const noEvents = icalEvents.length === 0
-                const status = noEvents ? 'warn' : stale ? 'stale' : 'ok'
-                const dotColor = status === 'warn' ? 'var(--danger)' : status === 'stale' ? 'var(--warning)' : 'var(--accent-text)'
-                return (
-                  <button
-                    type="button"
-                    onClick={() => setShowSyncPanel(p => !p)}
-                    style={s.syncChip}
-                    title={
-                      noEvents ? 'iCal configuré mais aucune réservation importée'
-                      : stale ? `Dernière sync : ${lastSyncDate?.toLocaleString('fr-FR')}`
-                      : `${icalEvents.length} résa(s) synchronisée(s)`
-                    }
-                  >
-                    <span style={{ ...s.syncDot, background: dotColor }} />
-                    <span className="cal-sync-text">
-                      {noEvents ? 'Aucune résa' : `${icalEvents.length} résa${icalEvents.length > 1 ? 's' : ''}`}
-                    </span>
-                  </button>
-                )
-              })()}
-            </div>
-          )}
-          {/* Toggle saisie rapide */}
-          <button
-            type="button"
-            onClick={() => setShowQuickAdd(v => !v)}
-            style={{ ...s.topbarIconBtn, ...(showQuickAdd ? s.topbarIconBtnActive : {}) }}
-            title="Saisie rapide (Ménage demain 10h…)"
-            aria-label="Saisie rapide"
-          >
-            <Lightning size={14} weight="fill" />
-            <span className="cal-btn-label">Saisie rapide</span>
-          </button>
-          {/* Bouton Planning ménage — ouvre le modal d'export pour la femme de ménage */}
-          <button
-            type="button"
-            onClick={() => setMenageExportOpen(true)}
-            style={s.topbarIconBtn}
-            title="Planning ménage (PDF, WhatsApp, iCal)"
-            aria-label="Planning ménage"
-          >
-            <Broom size={14} weight="duotone" />
-            <span className="cal-btn-label">Ménage</span>
-          </button>
-          {/* Bouton Sources — afficher / masquer Airbnb, Booking, Vrbo, séjours…
-              Visible partout. Sur desktop il double la legend inline en bas,
-              sur mobile c'est le SEUL point d'accès (la legend inline est
-              cachée par .cal-legend{display:none} en CSS mobile). */}
-          {(contractEvents.length > 0 || legendSources.length > 0) && (
-            <div style={{ position: 'relative' }}>
-              <button
-                type="button"
-                onClick={() => setShowSourcesPanel(v => !v)}
-                style={{ ...s.topbarIconBtn, ...(showSourcesPanel ? s.topbarIconBtnActive : {}) }}
-                title={hiddenSources.size > 0 ? `${hiddenSources.size} source${hiddenSources.size > 1 ? 's' : ''} masquée${hiddenSources.size > 1 ? 's' : ''}` : 'Afficher / masquer les sources'}
-                aria-label="Filtrer les sources affichées"
-              >
-                <Funnel size={14} weight={hiddenSources.size > 0 ? 'fill' : 'regular'} />
-                <span className="cal-btn-label">Sources</span>
-                {hiddenSources.size > 0 && (
-                  <span style={s.sourcesBadge}>{hiddenSources.size}</span>
-                )}
-              </button>
-              {showSourcesPanel && (
-                <div style={s.exportPanel}>
-                  <div style={s.exportHeader}>
-                    <span style={s.exportTitle}>Sources affichées</span>
-                    <button type="button" onClick={() => setShowSourcesPanel(false)} style={s.exportClose} aria-label="Fermer">
-                      <X size={13} weight="bold" />
-                    </button>
-                  </div>
-                  <p style={s.exportDesc}>
-                    Active ou masque ce qui apparaît dans le calendrier. Ton choix est mémorisé.
-                  </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    {contractEvents.length > 0 && (() => {
-                      const visible = !hiddenSources.has('internal')
-                      return (
-                        <button
-                          type="button"
-                          onClick={() => toggleSource('internal')}
-                          style={{
-                            ...s.sourcesRow,
-                            ...(visible
-                              ? { border: `1px solid ${CAT.arrivee.color}55`, background: `${CAT.arrivee.color}10` }
-                              : { opacity: 0.55 }),
-                          }}
-                        >
-                          <span style={{ ...s.legendDot, background: CAT.arrivee.color, opacity: visible ? 1 : 0.35 }} />
-                          <span style={{ flex: 1, textAlign: 'left', textDecoration: visible ? 'none' : 'line-through', color: visible ? CAT.arrivee.color : 'var(--text-3)', fontWeight: 600 }}>Séjours</span>
-                          {visible ? <Check size={12} weight="bold" color={CAT.arrivee.color} /> : <X size={11} weight="bold" color="var(--text-3)" />}
-                        </button>
-                      )
-                    })()}
-                    {legendSources.map(src => {
-                      const visible = !hiddenSources.has(src.color)
-                      return (
-                        <button
-                          key={src.color}
-                          type="button"
-                          onClick={() => toggleSource(src.color)}
-                          style={{
-                            ...s.sourcesRow,
-                            ...(visible
-                              ? { border: `1px solid ${src.color}55`, background: `${src.color}10` }
-                              : { opacity: 0.55 }),
-                          }}
-                        >
-                          <span style={{ ...s.legendDot, background: src.color, opacity: visible ? 1 : 0.35 }} />
-                          <span style={{ flex: 1, textAlign: 'left', textDecoration: visible ? 'none' : 'line-through', color: visible ? src.color : 'var(--text-3)', fontWeight: 600 }}>{src.label}</span>
-                          {visible ? <Check size={12} weight="bold" color={src.color} /> : <X size={11} weight="bold" color="var(--text-3)" />}
-                        </button>
-                      )
-                    })}
-                  </div>
-                  {hiddenSources.size > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setHiddenSources(new Set())}
-                      style={{ ...s.legendClear, marginTop: '10px', width: '100%', justifyContent: 'center' }}
-                    >
-                      Tout réafficher
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-          {/* Bouton Export iCal — partager le calendrier vers Google/Apple/Outlook */}
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              onClick={() => setShowExportPanel(v => !v)}
-              style={{ ...s.topbarIconBtn, ...(showExportPanel ? s.topbarIconBtnActive : {}) }}
-              title="Exporter ce calendrier (Google, Apple, Outlook…)"
-              aria-label="Exporter le calendrier"
-            >
-              <Share size={14} weight="bold" />
-            <span className="cal-btn-label">Partager</span>
-            </button>
-            {showExportPanel && (
-              <div style={s.exportPanel}>
-                <div style={s.exportHeader}>
-                  <span style={s.exportTitle}>Exporter ce calendrier</span>
-                  <button type="button" onClick={() => setShowExportPanel(false)} style={s.exportClose} aria-label="Fermer">
-                    <X size={13} weight="bold" />
-                  </button>
-                </div>
-                <p style={s.exportDesc}>
-                  Colle ce lien dans Google&nbsp;Agenda, Apple Calendar, Outlook ou Notion : tes séjours et rendez-vous s&apos;y mettent à jour tout seuls.
-                </p>
-                {icalTokenState ? (
-                  <>
-                    <div style={s.exportUrlRow}>
-                      <input
-                        readOnly
-                        value={exportUrl}
-                        onClick={e => (e.target as HTMLInputElement).select()}
-                        style={s.exportUrlInput}
-                      />
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(exportUrl)
-                            setExportCopied(true)
-                            setTimeout(() => setExportCopied(false), 2000)
-                          } catch {}
-                        }}
-                        style={{ ...s.exportCopyBtn, ...(exportCopied ? s.exportCopyBtnOk : {}) }}
-                      >
-                        {exportCopied
-                          ? <><Check size={12} weight="bold" /> Copié</>
-                          : <><Copy size={12} weight="bold" /> Copier</>}
-                      </button>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={exportBusy}
-                      onClick={async () => {
-                        if (!confirm('Régénérer le lien invalidera l\'ancien partout où il a été collé. Continuer ?')) return
-                        setExportBusy(true)
-                        const res = await generateIcalToken()
-                        setExportBusy(false)
-                        if ('token' in res && res.token) setIcalTokenState(res.token)
-                      }}
-                      style={s.exportSecondaryBtn}
-                    >
-                      <Warning size={11} weight="bold" /> Régénérer le lien
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={exportBusy}
-                    onClick={async () => {
-                      setExportBusy(true)
-                      const res = await generateIcalToken()
-                      setExportBusy(false)
-                      if ('token' in res && res.token) setIcalTokenState(res.token)
-                    }}
-                    style={{ ...s.exportPrimaryBtn, opacity: exportBusy ? 0.6 : 1 }}
-                  >
-                    {exportBusy ? 'Génération…' : 'Activer le lien iCal'}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-          {/* Toggle drawer (panneau latéral) */}
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(v => !v)}
-            style={{ ...s.topbarIconBtn, ...(drawerOpen ? s.topbarIconBtnActive : {}) }}
-            title={drawerOpen ? 'Masquer le panneau de détails' : 'Afficher le panneau de détails'}
-            aria-label="Panneau de détails"
-            className="cal-drawer-toggle"
-          >
-            <SidebarSimple size={14} weight={drawerOpen ? 'fill' : 'regular'} />
-          </button>
-          <button className="cal-today-btn" onClick={goToday} style={s.todayBtn}>Aujourd&apos;hui</button>
-          <button className="btn-primary cal-add-btn" onClick={() => openAdd()} style={s.addBtn}>
-            <Plus size={15} weight="bold" />
-            <span className="cal-add-text">Événement</span>
-          </button>
-        </div>
-      </div>
-
       {/* Panneau sync iCal (popover sous le chip) */}
       {showSyncPanel && icalFeeds.length > 0 && (
         <div style={s.syncPanel}>
@@ -1838,46 +1536,6 @@ export default function CalendrierView({
           )}
         </div>
       )}
-
-      {/* ── Filters + search */}
-      <div style={s.filterBar} className="cal-filter-bar">
-        <div style={s.filterChips} className="cal-filter-chips">
-          {([
-            { id: 'all',         label: 'Tout' },
-            { id: 'sejours',     label: 'Séjours' },
-            { id: 'menages',     label: 'Ménages' },
-            { id: 'rdv-tache',   label: 'RDV & tâches' },
-            { id: 'synchro',     label: 'Synchro' },
-          ] as const).map(f => (
-            <button
-              key={f.id}
-              onClick={() => { setFilter(f.id); setHiddenSources(new Set()) }}
-              className="cal-filter-chip"
-              style={{
-                ...s.filterChip,
-                ...(filter === f.id ? s.filterChipActive : {}),
-              }}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-        <div style={s.searchWrap} className="cal-search-wrap">
-          <span style={s.searchIcon}>
-            <MagnifyingGlass size={13} weight="bold" />
-          </span>
-          <input
-            type="text"
-            placeholder="Rechercher un logement, un voyageur…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            style={s.searchInput}
-          />
-          {search && (
-            <button onClick={() => setSearch('')} style={s.searchClear} aria-label="Effacer">×</button>
-          )}
-        </div>
-      </div>
 
       {/* ── Quick add (caché derrière l'icône éclair du topbar) */}
       {showQuickAdd && (
@@ -1978,22 +1636,304 @@ export default function CalendrierView({
 
       {/* ── Main layout */}
       <div className="cal-layout" style={s.layout}>
-
+        <div className="cal-main" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+              {/* ── En-tête de la carte (29/11/2026, Jason) : mois et vues à gauche,
+                  icônes à droite ; filtres et recherche derrière une icône. */}
+              <div className="cal-topbar" style={s.calHead}>
+              {/* Mois et flèches en haut de la carte (29/11/2026, Jason : « pas une
+                  ligne entière pour rien »), « Comment ça marche » réduit à « ? » */}
+              <div style={s.monthNav} className="cal-monthnav" data-tour="calendrier-monthnav">
+                <button className="cal-nav-btn" onClick={prevMonth} style={s.navBtn} aria-label="Mois précédent"><CaretLeft size={15} /></button>
+                <h2 className="cal-month-title" style={{ ...s.monthTitle, cursor: 'pointer' }} onClick={goToday} title="Revenir à aujourd'hui">
+                  {monthsShown === 2 ? `${MONTHS_FR[month]} et ${MONTHS_FR[(month + 1) % 12].toLowerCase()}` : MONTHS_FR[month]}&nbsp;
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{month === 11 && monthsShown === 2 ? `${year}-${year + 1}` : year}</span>
+                </h2>
+                <button className="cal-nav-btn" onClick={nextMonth} style={s.navBtn} aria-label="Mois suivant"><CaretRight size={15} /></button>
+              </div>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' as const, flex: 1, minWidth: 0 }}>
+              {/* View mode toggle */}
+              <div style={s.viewToggle} data-tour="calendrier-views">
+                <button
+                  onClick={() => setViewMode('month')}
+                  style={{ ...s.viewBtn, ...(viewMode === 'month' ? s.viewBtnActive : {}) }}
+                  title="Vue mois"
+                >
+                  <CalendarIcon size={13} weight="fill" />
+                  <span className="cal-view-text">Mois</span>
+                </button>
+                <button
+                  onClick={() => setViewMode('list')}
+                  style={{ ...s.viewBtn, ...(viewMode === 'list' ? s.viewBtnActive : {}) }}
+                  title="Vue liste"
+                >
+                  <ListBullets size={13} weight="bold" />
+                  <span className="cal-view-text">Liste</span>
+                </button>
+              </div>
+              {/* 1 ou 2 mois (ordinateur) */}
+              {viewMode === 'month' && (
+                <div style={s.viewToggle} className="cal-months-toggle" role="group" aria-label="Nombre de mois affichés">
+                  <button onClick={() => changeMonthsShown(1)} aria-pressed={monthsShown === 1} style={{ ...s.viewBtn, ...(monthsShown === 1 ? s.viewBtnActive : {}) }} title="Afficher 1 mois">1 mois</button>
+                  <button onClick={() => changeMonthsShown(2)} aria-pressed={monthsShown === 2} style={{ ...s.viewBtn, ...(monthsShown === 2 ? s.viewBtnActive : {}) }} title="Afficher 2 mois côte à côte">2 mois</button>
+                </div>
+              )}
+              {/* Chip sync iCal — visible si feeds configurés */}
+              {icalFeeds.length > 0 && (
+                <div style={{ position: 'relative' }} data-tour="calendrier-ical">
+                  {(() => {
+                    const lastSync = icalFeeds
+                      .map(f => f.last_synced)
+                      .filter(Boolean)
+                      .sort()
+                      .pop()
+                    const lastSyncDate = lastSync ? new Date(lastSync) : null
+                    const ageMs = lastSyncDate ? Date.now() - lastSyncDate.getTime() : null
+                    const stale = ageMs != null && ageMs > 1000 * 60 * 60 * 6 // > 6h
+                    const noEvents = icalEvents.length === 0
+                    const status = noEvents ? 'warn' : stale ? 'stale' : 'ok'
+                    const dotColor = status === 'warn' ? 'var(--danger)' : status === 'stale' ? 'var(--warning)' : 'var(--accent-text)'
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => setShowSyncPanel(p => !p)}
+                        style={s.syncChip}
+                        title={
+                          noEvents ? 'iCal configuré mais aucune réservation importée'
+                          : stale ? `Dernière sync : ${lastSyncDate?.toLocaleString('fr-FR')}`
+                          : `${icalEvents.length} résa(s) synchronisée(s)`
+                        }
+                      >
+                        <span style={{ ...s.syncDot, background: dotColor }} />
+                        <span className="cal-sync-text">
+                          {noEvents ? 'Aucune résa' : `${icalEvents.length} résa${icalEvents.length > 1 ? 's' : ''}`}
+                        </span>
+                      </button>
+                    )
+                  })()}
+                </div>
+              )}
+              <span style={{ flex: 1 }} />
+              {/* Recherche derrière une loupe */}
+              {showSearch || search ? (
+                <div style={s.searchWrap} className="cal-search-wrap">
+                  <span style={s.searchIcon}><MagnifyingGlass size={13} weight="bold" /></span>
+                  <input
+                    type="text"
+                    placeholder="Logement, voyageur…"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    onBlur={() => { if (!search) setShowSearch(false) }}
+                    style={s.searchInput}
+                    autoFocus
+                  />
+                  {search && <button onClick={() => { setSearch(''); setShowSearch(false) }} style={s.searchClear} aria-label="Effacer">×</button>}
+                </div>
+              ) : (
+                <button type="button" onClick={() => setShowSearch(true)} style={s.topbarIconBtn} title="Rechercher un logement, un voyageur" aria-label="Rechercher">
+                  <MagnifyingGlass size={15} weight="bold" />
+                </button>
+              )}
+              {/* Toggle saisie rapide */}
+              <button
+                type="button"
+                onClick={() => setShowQuickAdd(v => !v)}
+                className="cal-quick-toggle"
+                style={{ ...s.topbarIconBtn, ...(showQuickAdd ? s.topbarIconBtnActive : {}) }}
+                title="Saisie rapide (Ménage demain 10h…)"
+                aria-label="Saisie rapide"
+              >
+                <Lightning size={14} weight="fill" />
+                
+              </button>
+              {/* Bouton Sources — afficher / masquer Airbnb, Booking, Vrbo, séjours…
+                  Visible partout. Sur desktop il double la legend inline en bas,
+                  sur mobile c'est le SEUL point d'accès (la legend inline est
+                  cachée par .cal-legend{display:none} en CSS mobile). */}
+              {(
+                <div style={{ position: 'relative' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowSourcesPanel(v => !v)}
+                    style={{ ...s.topbarIconBtn, ...(showSourcesPanel ? s.topbarIconBtnActive : {}) }}
+                    title={hiddenSources.size > 0 ? `${hiddenSources.size} source${hiddenSources.size > 1 ? 's' : ''} masquée${hiddenSources.size > 1 ? 's' : ''}` : 'Afficher / masquer les sources'}
+                    aria-label="Filtres"
+                  >
+                    <Funnel size={15} weight={hiddenSources.size > 0 || filter !== 'all' ? 'fill' : 'regular'} />
+                    
+                    {(hiddenSources.size > 0 || filter !== 'all') && (
+                      <span style={s.sourcesBadge}>{hiddenSources.size + (filter !== 'all' ? 1 : 0)}</span>
+                    )}
+                  </button>
+                  {showSourcesPanel && (
+                    <div style={s.exportPanel}>
+                      <div style={s.exportHeader}>
+                        <span style={s.exportTitle}>Filtres</span>
+                        <button type="button" onClick={() => setShowSourcesPanel(false)} style={s.exportClose} aria-label="Fermer">
+                          <X size={13} weight="bold" />
+                        </button>
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {([
+                          { id: 'all',         label: 'Tout' },
+                          { id: 'sejours',     label: 'Séjours' },
+                          { id: 'menages',     label: 'Ménages' },
+                          { id: 'rdv-tache',   label: 'RDV & tâches' },
+                          { id: 'synchro',     label: 'Synchro' },
+                        ] as const).map(f => (
+                          <button
+                            key={f.id}
+                            onClick={() => { setFilter(f.id); setHiddenSources(new Set()) }}
+                            className="cal-filter-chip"
+                            style={{ ...s.filterChip, ...(filter === f.id ? s.filterChipActive : {}) }}
+                          >
+                            {f.label}
+                          </button>
+                        ))}
+                      </div>
+                      {(contractEvents.length > 0 || legendSources.length > 0) && <span style={{ ...s.exportTitle, marginTop: '6px' }}>Sources</span>}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        {contractEvents.length > 0 && (() => {
+                          const visible = !hiddenSources.has('internal')
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => toggleSource('internal')}
+                              style={{
+                                ...s.sourcesRow,
+                                ...(visible
+                                  ? { border: `1px solid ${CAT.arrivee.color}55`, background: `${CAT.arrivee.color}10` }
+                                  : { opacity: 0.55 }),
+                              }}
+                            >
+                              <span style={{ ...s.legendDot, background: CAT.arrivee.color, opacity: visible ? 1 : 0.35 }} />
+                              <span style={{ flex: 1, textAlign: 'left', textDecoration: visible ? 'none' : 'line-through', color: visible ? CAT.arrivee.color : 'var(--text-3)', fontWeight: 600 }}>Séjours</span>
+                              {visible ? <Check size={12} weight="bold" color={CAT.arrivee.color} /> : <X size={11} weight="bold" color="var(--text-3)" />}
+                            </button>
+                          )
+                        })()}
+                        {legendSources.map(src => {
+                          const visible = !hiddenSources.has(src.color)
+                          return (
+                            <button
+                              key={src.color}
+                              type="button"
+                              onClick={() => toggleSource(src.color)}
+                              style={{
+                                ...s.sourcesRow,
+                                ...(visible
+                                  ? { border: `1px solid ${src.color}55`, background: `${src.color}10` }
+                                  : { opacity: 0.55 }),
+                              }}
+                            >
+                              <span style={{ ...s.legendDot, background: src.color, opacity: visible ? 1 : 0.35 }} />
+                              <span style={{ flex: 1, textAlign: 'left', textDecoration: visible ? 'none' : 'line-through', color: visible ? src.color : 'var(--text-3)', fontWeight: 600 }}>{src.label}</span>
+                              {visible ? <Check size={12} weight="bold" color={src.color} /> : <X size={11} weight="bold" color="var(--text-3)" />}
+                            </button>
+                          )
+                        })}
+                      </div>
+                      {hiddenSources.size > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setHiddenSources(new Set())}
+                          style={{ ...s.legendClear, marginTop: '10px', width: '100%', justifyContent: 'center' }}
+                        >
+                          Tout réafficher
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+              {/* Bouton Export iCal — partager le calendrier vers Google/Apple/Outlook */}
+              <div style={{ position: 'relative' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowExportPanel(v => !v)}
+                  style={{ ...s.topbarIconBtn, ...(showExportPanel ? s.topbarIconBtnActive : {}) }}
+                  title="Exporter ce calendrier (Google, Apple, Outlook…)"
+                  aria-label="Exporter le calendrier"
+                >
+                  <Share size={14} weight="bold" />
+                
+                </button>
+                {showExportPanel && (
+                  <div style={s.exportPanel}>
+                    <div style={s.exportHeader}>
+                      <span style={s.exportTitle}>Exporter ce calendrier</span>
+                      <button type="button" onClick={() => setShowExportPanel(false)} style={s.exportClose} aria-label="Fermer">
+                        <X size={13} weight="bold" />
+                      </button>
+                    </div>
+                    <p style={s.exportDesc}>
+                      Colle ce lien dans Google&nbsp;Agenda, Apple Calendar, Outlook ou Notion : tes séjours et rendez-vous s&apos;y mettent à jour tout seuls.
+                    </p>
+                    {icalTokenState ? (
+                      <>
+                        <div style={s.exportUrlRow}>
+                          <input
+                            readOnly
+                            value={exportUrl}
+                            onClick={e => (e.target as HTMLInputElement).select()}
+                            style={s.exportUrlInput}
+                          />
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(exportUrl)
+                                setExportCopied(true)
+                                setTimeout(() => setExportCopied(false), 2000)
+                              } catch {}
+                            }}
+                            style={{ ...s.exportCopyBtn, ...(exportCopied ? s.exportCopyBtnOk : {}) }}
+                          >
+                            {exportCopied
+                              ? <><Check size={12} weight="bold" /> Copié</>
+                              : <><Copy size={12} weight="bold" /> Copier</>}
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={exportBusy}
+                          onClick={async () => {
+                            if (!confirm('Régénérer le lien invalidera l\'ancien partout où il a été collé. Continuer ?')) return
+                            setExportBusy(true)
+                            const res = await generateIcalToken()
+                            setExportBusy(false)
+                            if ('token' in res && res.token) setIcalTokenState(res.token)
+                          }}
+                          style={s.exportSecondaryBtn}
+                        >
+                          <Warning size={11} weight="bold" /> Régénérer le lien
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={exportBusy}
+                        onClick={async () => {
+                          setExportBusy(true)
+                          const res = await generateIcalToken()
+                          setExportBusy(false)
+                          if ('token' in res && res.token) setIcalTokenState(res.token)
+                        }}
+                        style={{ ...s.exportPrimaryBtn, opacity: exportBusy ? 0.6 : 1 }}
+                      >
+                        {exportBusy ? 'Génération…' : 'Activer le lien iCal'}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+              <span className="cal-tour"><TourTrigger compact /></span>
+            </div>
+          </div>
+    
+    
         {/* Calendar grid (vue mois) */}
         {viewMode === 'month' && (
         <div style={s.gridWrap}>
-          {/* Mois et flèches en haut de la carte (29/11/2026, Jason : « pas une
-              ligne entière pour rien »), « Comment ça marche » réduit à « ? » */}
-          <div style={s.monthNav} className="cal-monthnav" data-tour="calendrier-monthnav">
-            <button className="cal-nav-btn" onClick={prevMonth} style={s.navBtn} aria-label="Mois précédent"><CaretLeft size={15} /></button>
-            <h2 className="cal-month-title" style={s.monthTitle}>
-              {monthsShown === 2 ? `${MONTHS_FR[month]} et ${MONTHS_FR[(month + 1) % 12].toLowerCase()}` : MONTHS_FR[month]}&nbsp;
-              <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{month === 11 && monthsShown === 2 ? `${year}-${year + 1}` : year}</span>
-            </h2>
-            <button className="cal-nav-btn" onClick={nextMonth} style={s.navBtn} aria-label="Mois suivant"><CaretRight size={15} /></button>
-            <span style={{ flex: 1 }} />
-            <TourTrigger compact />
-          </div>
           {renderMonths()}
 
           {/* Legend row : un chip par source. Allumé = events visibles dans le calendrier.
@@ -2069,6 +2009,8 @@ export default function CalendrierView({
           />
         )}
 
+        </div>
+
         {/* ── Side drawer (panneau latéral) — overlay sur la grille pour gagner de la place */}
         <div
           className={`cal-side${drawerOpen ? ' cal-side-open' : ' cal-side-closed'}`}
@@ -2086,7 +2028,7 @@ export default function CalendrierView({
             </div>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexShrink: 0 }}>
               {!showForm && !selectedContract
-                ? <button onClick={() => openAdd()} style={s.addDayBtn} className="icon-btn" title="Ajouter"><Plus size={15} weight="bold" /></button>
+                ? <button className="btn-primary cal-add-btn" onClick={() => openAdd()} style={s.addBtn}><Plus size={15} weight="bold" /> Événement</button>
                 : <button onClick={() => { cancelForm(); setSelectedContract(null) }} style={s.addDayBtn} className="icon-btn" title="Annuler"><X size={15} /></button>
               }
               <button
