@@ -12,12 +12,14 @@ describe('mobileSpace', () => {
     expect(mobileSpace('/dashboard/admin/pros')).toEqual({ kind: 'admin' })
     expect(mobileSpace('/sign/abc')).toBeNull()
   })
-  it('admin : QG avec sa pastille, bouton du milieu = les chiffres, Comptes allumé sur Pros', () => {
+  it('admin : QG avec sa pastille, Stats, bouton du milieu = les utilisateurs', () => {
     const a = mobileNav('/dashboard/admin', { qgCount: 3 })!
-    expect(a.tabs.map(t => t.label)).toEqual(['Accueil', 'QG', 'Comptes'])
+    expect(a.tabs.map(t => t.label)).toEqual(['Accueil', 'QG', 'Stats'])
     expect(a.tabs[1].count).toBe(3)
-    expect(a.center).toBe('chart')
-    expect(activeTab(a, '/dashboard/admin/pros')).toBe(2)
+    expect(a.center).toBe('users')
+    expect(a.actions.map(x => x.label)).toEqual(['Hôtes', 'Pros', 'Investisseurs'])
+    expect(activeTab(a, '/dashboard/admin/visibilite')).toBe(2)
+    expect(activeTab(a, '/dashboard/admin/pros')).toBe(-1)
     expect(activeTab(a, '/dashboard/admin/prospection')).toBe(3)
   })
 })

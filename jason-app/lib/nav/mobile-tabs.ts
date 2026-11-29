@@ -9,8 +9,8 @@
 // investisseurs = Accueil, Villes, + (Estimer un bien), Rentabilité, Plus.
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 
-export type TabIcon = 'home' | 'calendar' | 'formations' | 'fiche' | 'demandes' | 'clients' | 'menages' | 'villes' | 'rentabilite' | 'overview' | 'qg' | 'users'
-export type ActionIcon = 'reservation' | 'contrat' | 'voyageur' | 'verifier' | 'finances' | 'logement' | 'devis' | 'client' | 'partager' | 'stats' | 'ventes' | 'trafic' | 'provenance' | 'sante'
+export type TabIcon = 'home' | 'calendar' | 'formations' | 'fiche' | 'demandes' | 'clients' | 'menages' | 'villes' | 'rentabilite' | 'overview' | 'qg' | 'users' | 'stats'
+export type ActionIcon = 'reservation' | 'contrat' | 'voyageur' | 'verifier' | 'finances' | 'logement' | 'devis' | 'client' | 'partager' | 'stats' | 'ventes' | 'trafic' | 'provenance' | 'sante' | 'hotes' | 'pros' | 'investisseurs'
 
 export interface MobileTab {
   href: string
@@ -38,7 +38,9 @@ export interface MobileNav {
   /** Point sur l'onglet Plus (contrats à traiter) */
   plusDot: boolean
   /** Bouton du milieu : « + » (actions) ou graphique (admin : voir les chiffres) */
-  center?: 'plus' | 'chart'
+  center?: 'plus' | 'chart' | 'users'
+  /** Pages ouvertes par le bouton du milieu : aucun onglet allumé dessus */
+  centerMatch?: string[]
   /** Titre de la feuille du bouton du milieu */
   sheetTitle?: string
 }
@@ -67,24 +69,25 @@ export function mobileNav(pathname: string, opts: {
   if (!space) return null
 
   if (space.kind === 'admin') {
-    // Priorités de l'admin : la vue d'ensemble, les demandes à traiter (QG),
-    // les comptes ; le bouton du milieu ouvre les chiffres (idée de Jason).
+    // Priorités de l'admin (29/11/2026, 2e version de Jason) : la vue
+    // d'ensemble, les demandes à traiter (QG), les chiffres ; le bouton du
+    // milieu ouvre les utilisateurs (choisir Hôtes, Pros ou Investisseurs).
     return {
       space,
       tabs: [
         { href: '/dashboard/admin', label: 'Accueil', icon: 'overview', match: ['/dashboard/admin'], exact: true },
         { href: '/dashboard/admin/qg', label: 'QG', icon: 'qg', match: ['/dashboard/admin/qg', '/dashboard/admin/demandes'], count: opts.qgCount ?? 0 },
-        { href: '/dashboard/admin/membres', label: 'Comptes', icon: 'users', match: ['/dashboard/admin/membres', '/dashboard/admin/pros', '/dashboard/admin/investisseurs', '/dashboard/admin/photographes', '/dashboard/admin/menage', '/dashboard/admin/depannage'] },
+        { href: '/dashboard/admin/ventes', label: 'Stats', icon: 'stats', match: ['/dashboard/admin/ventes', '/dashboard/admin/visibilite', '/dashboard/admin/provenance', '/dashboard/admin/sante'] },
       ],
       actions: [
-        { href: '/dashboard/admin/ventes', label: 'Ventes', hint: 'Revenus et objectifs', icon: 'ventes' },
-        { href: '/dashboard/admin/visibilite', label: 'Trafic & SEO', hint: 'Google et visites', icon: 'trafic' },
-        { href: '/dashboard/admin/provenance', label: 'Provenance', hint: 'D’où viennent les inscrits', icon: 'provenance' },
-        { href: '/dashboard/admin/sante', label: 'État de santé', hint: 'Paiements, e-mails, tâches', icon: 'sante' },
+        { href: '/dashboard/admin/membres', label: 'Hôtes', hint: 'Comptes et parcours', icon: 'hotes' },
+        { href: '/dashboard/admin/pros', label: 'Pros', hint: 'Fiches et demandes', icon: 'pros' },
+        { href: '/dashboard/admin/investisseurs', label: 'Investisseurs', hint: 'Projets et budgets', icon: 'investisseurs' },
       ],
       plusDot: false,
-      center: 'chart',
-      sheetTitle: 'Voir les chiffres',
+      center: 'users',
+      centerMatch: ['/dashboard/admin/membres', '/dashboard/admin/pros', '/dashboard/admin/investisseurs', '/dashboard/admin/photographes', '/dashboard/admin/menage', '/dashboard/admin/depannage'],
+      sheetTitle: 'Voir les utilisateurs',
     }
   }
 
@@ -151,6 +154,7 @@ export function mobileNav(pathname: string, opts: {
  * page de l'espace). Le plus long début d'adresse gagne.
  */
 export function activeTab(nav: MobileNav, pathname: string): number {
+  if (nav.centerMatch?.some(m => pathname === m || pathname.startsWith(m + '/'))) return -1
   let best = -1, len = -1
   nav.tabs.forEach((t, i) => {
     for (const m of t.match) {

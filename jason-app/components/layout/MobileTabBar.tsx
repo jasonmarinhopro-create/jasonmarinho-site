@@ -19,7 +19,7 @@ import {
   HouseSimple, CalendarBlank, GraduationCap, List, Plus, Tray, AddressBook, CalendarCheck,
   IdentificationCard, MapTrifold, Calculator, Signature, Users, ShieldCheck, CurrencyEur, House,
   Receipt, UserPlus, ShareNetwork, PresentationChart, X, SquaresFour, UsersThree,
-  ChartLineUp, Binoculars, LinkSimple, Heartbeat,
+  ChartLineUp, Binoculars, LinkSimple, Heartbeat, ChartBar, Camera, Buildings,
 } from '@phosphor-icons/react/dist/ssr'
 import { mobileNav, activeTab, moreSections, type TabIcon, type ActionIcon } from '@/lib/nav/mobile-tabs'
 import MobileMore from './MobileMore'
@@ -31,12 +31,13 @@ type Icon = typeof HouseSimple
 const TAB_ICONS: Record<TabIcon, Icon> = {
   home: HouseSimple, calendar: CalendarBlank, formations: GraduationCap, fiche: IdentificationCard,
   demandes: Tray, clients: AddressBook, menages: CalendarCheck, villes: MapTrifold, rentabilite: Calculator,
-  overview: SquaresFour, qg: ShieldCheck, users: UsersThree,
+  overview: SquaresFour, qg: ShieldCheck, users: UsersThree, stats: ChartBar,
 }
 const ACTION_ICONS: Record<ActionIcon, Icon> = {
   reservation: CalendarBlank, contrat: Signature, voyageur: Users, verifier: ShieldCheck, finances: CurrencyEur,
   logement: House, devis: Receipt, client: UserPlus, partager: ShareNetwork, stats: PresentationChart,
   ventes: ChartLineUp, trafic: Binoculars, provenance: LinkSimple, sante: Heartbeat,
+  hotes: House, pros: Camera, investisseurs: Buildings,
 }
 
 /** Champ qui ouvre le clavier du téléphone */
@@ -185,7 +186,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
           </Link>
         ) : (
           <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => { setMore(false); setSheet(o => !o) }} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : (nav.sheetTitle ?? 'Que veux-tu faire ?')}>
-            {sheet ? <X size={22} weight="bold" /> : nav.center === 'chart' ? <ChartLineUp size={23} weight="bold" /> : <Plus size={24} weight="bold" />}
+            {sheet ? <X size={22} weight="bold" /> : nav.center === 'chart' ? <ChartLineUp size={23} weight="bold" /> : nav.center === 'users' ? <UsersThree size={23} weight="bold" /> : <Plus size={24} weight="bold" />}
           </button>
         )}
         <div className="jm-tb-safe" aria-hidden />
