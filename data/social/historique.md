@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-11-29 18:38 UTC.
+Mis à jour le 2026-11-29 23:21 UTC.
 
 - 2026-11-30 · photo · objets-oublies-procedure · FB pending · IG pending · stories FB pending IG pending · « Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette de la salle de bain : les oub »
 - 2026-11-29 · carrousel · reclamation-voyageur-5-etapes · FB published 1 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. Mais c’est ta façon de réagir »
