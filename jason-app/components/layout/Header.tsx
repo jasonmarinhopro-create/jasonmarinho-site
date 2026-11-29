@@ -446,7 +446,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
             return (
               <button
                 onClick={toggleTheme}
-                className="theme-toggle"
+                className="theme-toggle hdr-theme"
                 aria-label={nextLabel}
                 title={nextLabel}
               >

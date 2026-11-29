@@ -13,12 +13,13 @@ import { useRouter } from 'next/navigation'
 import {
   Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
   UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
-  CaretRight, SlidersHorizontal, SignOut, DeviceMobile, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
+  CaretRight, SlidersHorizontal, SignOut, DeviceMobile, Moon, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
 } from '@phosphor-icons/react/dist/ssr'
 import type { MoreIcon, MoreItem } from '@/lib/nav/mobile-tabs'
 import type { UserSpace } from '@/lib/queries/spaces'
 import { writeAdminModeCookie } from '@/lib/admin-mode'
 import InlineStyle from '@/components/ui/InlineStyle'
+import { useTheme } from '@/components/ThemeProvider'
 
 type Icon = typeof Signature
 const ICONS: Record<MoreIcon, Icon> = {
@@ -43,6 +44,7 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
   onSignOut: () => void
 }) {
   const router = useRouter()
+  const { theme, toggleTheme } = useTheme()
   // Carte « Installer l'app » : seulement dans le navigateur (pas dans l'app installée)
   const [installable, setInstallable] = useState(false)
   useEffect(() => {
@@ -137,6 +139,12 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
         ))}
 
         <div className="jm-more-group">
+          {/* Clair / sombre (29/11/2026) : ici sur téléphone, plus dans l'en-tête */}
+          <button type="button" className="jm-more-row" role="switch" aria-checked={theme !== 'light'} tabIndex={open ? 0 : -1} onClick={toggleTheme}>
+            <Moon size={23} className="jm-more-ic" />
+            <span className="jm-more-l">Mode sombre</span>
+            <span className={`jm-more-sw${theme !== 'light' ? ' on' : ''}`} aria-hidden><i /></span>
+          </button>
           <button type="button" className="jm-more-row" tabIndex={open ? 0 : -1} onClick={() => { onClose(); onSignOut() }}>
             <SignOut size={23} className="jm-more-ic" />
             <span className="jm-more-l">Se déconnecter</span>
@@ -170,6 +178,10 @@ const CSS = `
   .jm-more-install { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 12px 14px; border-radius: 16px; background: var(--accent-bg); border: 1px solid var(--accent-border); text-decoration: none; }
   .jm-more-install-ic { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--accent-text); color: var(--bg); }
   .jm-more-install:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  .jm-more-sw { width: 44px; height: 26px; border-radius: 13px; background: var(--border-2); position: relative; flex-shrink: 0; transition: background .2s ease; }
+  .jm-more-sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s ease; }
+  .jm-more-sw.on { background: var(--accent-text); }
+  .jm-more-sw.on i { transform: translateX(18px); }
   .jm-more-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 4px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
   .jm-more-mode button { height: 42px; border-radius: 10px; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: background .2s ease, color .2s ease; }
   .jm-more-mode button.on { background: var(--accent-text); color: var(--bg); }

@@ -16,8 +16,9 @@ import {
   CaretDoubleLeft, CaretDoubleRight, UserCircle, CreditCard, Question, ArrowUpRight, Star,
   ChartLineUp, HouseLine, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
   Broom, Wrench, Check, Plus, ChatText, ArrowLeft, Receipt, Binoculars, PresentationChart,
-  Handshake,
+  Handshake, Moon, Sun,
 } from '@phosphor-icons/react/dist/ssr'
+import { useTheme } from '@/components/ThemeProvider'
 import JmLogo from '@/components/JmLogo'
 import PropertySelector from '@/components/layout/PropertySelector'
 import type { PropertyLite } from '@/lib/queries/active-property'
@@ -262,6 +263,10 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
   // Persisté en localStorage. Update la CSS var --sidebar-w globale pour
   // que Header + main content s'ajustent automatiquement.
   const [collapsed, setCollapsed] = useState(false)
+  // Menu de l'ordinateur (pas le tiroir du téléphone, qui reçoit mobileOpen) :
+  // menu du compte sur le côté et bouton clair / sombre en bas (29/11/2026)
+  const isDrawer = mobileOpen !== undefined
+  const { theme, toggleTheme } = useTheme()
   useEffect(() => {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('sidebar-collapsed') : null
     setCollapsed(stored === 'true')
@@ -780,8 +785,9 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
           {userMenuOpen && (
             <div style={{
               ...styles.userMenu,
-              // Menu réduit (68 px) : le menu s'ouvre à droite de la colonne
-              ...(collapsed ? { left: 'calc(100% + 6px)', bottom: 8 } : {}),
+              // Ordinateur (29/11/2026, Jason : « l'ouverture du menu sur le côté ») :
+              // le menu du compte s'ouvre à droite du menu, aligné sur le bas
+              ...(!isDrawer || collapsed ? { left: 'calc(100% + 14px)', bottom: 6 } : {}),
             }} role="menu">
               <div style={styles.userMenuHead}>
                 <div style={styles.userMenuAvatar}>
@@ -879,10 +885,11 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
               </button>
             </div>
           )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexDirection: collapsed ? 'column-reverse' : 'row' }}>
           <button
             type="button"
             onClick={() => setUserMenuOpen(v => !v)}
-            style={{ ...styles.userCard, justifyContent: collapsed ? 'center' : 'flex-start' }}
+            style={{ ...styles.userCard, justifyContent: collapsed ? 'center' : 'flex-start', flex: 1, minWidth: 0 }}
             aria-haspopup="menu"
             aria-expanded={userMenuOpen}
             title={collapsed ? `${userName || 'Mon compte'} · ${userPlanLabel || 'Découverte'}` : undefined}
@@ -900,6 +907,20 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
               </>
             )}
           </button>
+          {/* Clair / sombre (29/11/2026) : réglage qu'on change rarement, rangé en
+              bas du menu comme sur Affilae, au lieu de l'en-tête (ordinateur) */}
+          {!isDrawer && (
+            <button
+              type="button"
+              onClick={toggleTheme}
+              style={styles.themeBtn}
+              aria-label={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
+              title={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+          )}
+          </div>
         </div>
       </aside>
     </>
@@ -1085,6 +1106,12 @@ const styles: Record<string, React.CSSProperties> = {
     transition: 'background 0.15s, transform 0.15s',
   },
   // Carte user cliquable en bas-gauche (remplace l'ancien footer)
+  themeBtn: {
+    width: 34, height: 34, flexShrink: 0, borderRadius: 10,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: 'transparent', border: '1px solid var(--nav-border)',
+    color: 'var(--nav-item)', cursor: 'pointer',
+  },
   userWrap: {
     position: 'relative',
     padding: '10px 12px',

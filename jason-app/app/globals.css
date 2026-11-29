@@ -1893,3 +1893,50 @@ html.jm-calm .fade-up {
   animation-duration: 1ms !important;
   animation-delay: 0s !important;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   MENU FLOTTANT SUR ORDINATEUR (29/11/2026, Jason, d'après Affilae :
+   « le menu de gauche ne prend pas tout le cube, il est design »).
+   Remplace le cadre « feuille posée » du 18/11/2026 : c'est maintenant le
+   menu qui est une carte arrondie détachée du bord, et la page est posée
+   directement sur le fond (plus de feuille bordée autour de la page).
+   La largeur reste --sidebar-w (252 px, 68 px réduit, Sidebar.tsx).
+───────────────────────────────────────────────────────────── */
+@media (min-width: 769px) {
+  .dash-layout { background: var(--bg); }
+  .dash-sidebar {
+    top: 10px !important;
+    left: 10px !important;
+    width: calc(var(--sidebar-w) - 10px) !important;
+    height: calc(100vh - 20px) !important;
+    height: calc(100dvh - 20px) !important;
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    background: var(--shell-bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+  }
+  [data-theme="light"] .dash-sidebar { background: #FFFFFF; }
+  .dash-main {
+    margin: 0 0 0 calc(var(--sidebar-w) + 8px) !important;
+    padding-top: var(--header-h) !important;
+    min-height: 100svh !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: var(--bg);
+  }
+  .dash-header {
+    top: 0 !important;
+    left: calc(var(--sidebar-w) + 8px) !important;
+    right: 0 !important;
+    height: var(--header-h) !important;
+    background: var(--bg) !important;
+    border-bottom: none !important;
+  }
+  .dash-header::before, .dash-header::after { content: none !important; }
+  /* Clair / sombre : dans le bas du menu (Sidebar.tsx), plus dans l'en-tête */
+  .hdr-theme { display: none !important; }
+}
+/* Téléphone : clair / sombre dans la page « Plus » quand la barre du bas est là */
+@media (max-width: 768px) {
+  html.jm-tabbar-on .hdr-theme { display: none !important; }
+}
