@@ -23,7 +23,8 @@ export default function FicheOverview({ publicUrl, isActive, displayName, statsS
 }) {
   return (
     <>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 14, alignItems: 'stretch', marginBottom: 18 }}>
+    {/* Cible de « Partager ma fiche » (bouton + de la barre du bas, #partager) */}
+    <div id="partager" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 14, alignItems: 'stretch', marginBottom: 18, scrollMarginTop: 'calc(var(--header-h, 64px) + 12px)' }}>
       {isActive && publicUrl ? (
         <ShareFicheBlock url={publicUrl} displayName={displayName} compact />
       ) : (

@@ -1,5 +1,6 @@
 'use client'
 
+import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import Link from 'next/link'
 import { useState, useTransition } from 'react'
 import {
@@ -58,6 +59,8 @@ export default function ClientsCrm({ clients: initial, onCreate, onUpdate, onDel
   const [clients, setClients] = useState(initial)
   const [openId, setOpenId] = useState<string | null>(null)
   const [showAdd, setShowAdd] = useState(false)
+  // « Ajouter un client » du bouton + de la barre du bas (?new=1)
+  useOpenFromUrl('1', () => setShowAdd(true))
   const [form, setForm] = useState<ProClientInput>(EMPTY_FORM)
   const [editForm, setEditForm] = useState<ProClientInput>(EMPTY_FORM)
   const [formError, setFormError] = useState('')

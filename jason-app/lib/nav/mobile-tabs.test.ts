@@ -1,0 +1,57 @@
+import { describe, it, expect } from 'vitest'
+import { mobileNav, mobileSpace, activeTab } from './mobile-tabs'
+
+describe('mobileSpace', () => {
+  it('suit l’adresse comme le menu de gauche', () => {
+    expect(mobileSpace('/dashboard')).toEqual({ kind: 'host' })
+    expect(mobileSpace('/dashboard/ma-fiche-menage/planning')).toEqual({ kind: 'pro', pro: 'cleaner' })
+    expect(mobileSpace('/dashboard/ma-fiche-photographe')).toEqual({ kind: 'pro', pro: 'photographer' })
+    expect(mobileSpace('/dashboard/investir/estimateur')).toEqual({ kind: 'investor' })
+  })
+  it('pas de barre en admin ni hors du dashboard', () => {
+    expect(mobileSpace('/dashboard/admin/pros')).toBeNull()
+    expect(mobileSpace('/sign/abc')).toBeNull()
+  })
+})
+
+describe('mobileNav', () => {
+  it('hôtes : Accueil, Calendrier, Formations, point sur Plus si contrats à traiter', () => {
+    const n = mobileNav('/dashboard', { contratsTodo: 2, hasLogement: true })!
+    expect(n.tabs.map(t => t.label)).toEqual(['Accueil', 'Calendrier', 'Formations'])
+    expect(n.plusDot).toBe(true)
+    expect(n.actions[0].label).toBe('Nouvelle réservation')
+    expect(n.actions.at(-1)!.label).toBe('Ajouter un logement')
+  })
+  it('hôte sans logement : « Ajouter un logement » en premier', () => {
+    expect(mobileNav('/dashboard', { hasLogement: false })!.actions[0].href).toBe('/dashboard/logements?new=1')
+  })
+  it('pros : 4e onglet selon le métier et pastille des demandes', () => {
+    const m = mobileNav('/dashboard/ma-fiche-menage', { demandes: { cleaner: 3 } })!
+    expect(m.tabs.map(t => t.label)).toEqual(['Ma fiche', 'Demandes', 'Mes ménages'])
+    expect(m.tabs[1].count).toBe(3)
+    expect(mobileNav('/dashboard/ma-fiche-depannage')!.tabs[2].label).toBe('Mes clients')
+    expect(m.actions[0].href).toBe('/dashboard/ma-fiche-menage/devis/nouveau')
+  })
+  it('investisseurs : le « + » mène droit à l’estimateur', () => {
+    const i = mobileNav('/dashboard/investir')!
+    expect(i.actions).toHaveLength(1)
+    expect(i.actions[0].href).toBe('/dashboard/investir/estimateur')
+  })
+})
+
+describe('activeTab', () => {
+  const host = mobileNav('/dashboard')!
+  it('allume le bon onglet, Plus pour les autres pages', () => {
+    expect(activeTab(host, '/dashboard')).toBe(0)
+    expect(activeTab(host, '/dashboard/calendrier/menage')).toBe(1)
+    expect(activeTab(host, '/dashboard/reservations')).toBe(1)
+    expect(activeTab(host, '/dashboard/formations/optimiser-annonce-airbnb')).toBe(2)
+    expect(activeTab(host, '/dashboard/contrats')).toBe(3)
+  })
+  it('pros : Ma fiche seulement sur sa page, ses sous-pages ailleurs', () => {
+    const pro = mobileNav('/dashboard/ma-fiche-photographe')!
+    expect(activeTab(pro, '/dashboard/ma-fiche-photographe')).toBe(0)
+    expect(activeTab(pro, '/dashboard/ma-fiche-photographe/demandes')).toBe(1)
+    expect(activeTab(pro, '/dashboard/ma-fiche-photographe/devis')).toBe(3)
+  })
+})

@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import Sidebar, { type ProNav } from './Sidebar'
+import MobileTabBar from './MobileTabBar'
 import NotificationPanel, { prefetchNotificationFeed, refreshNotificationFeed } from './NotificationPanel'
 import SOSModal from '@/components/sos/SOSModal'
 import { signOutHere } from '@/lib/supabase/client'
@@ -389,6 +390,15 @@ export default function Header({ title: titleOverrideProp, userName: initialUser
           activePropertyId={activePropertyId}
         />
       </div>
+
+      {/* Barre du bas sur téléphone (29/11/2026) : « Plus » ouvre ce même menu */}
+      <MobileTabBar
+        onOpenMenu={() => setMobileOpen(true)}
+        menuOpen={mobileOpen}
+        contratsTodo={contratsTodo}
+        hasLogement={allProperties ? allProperties.length > 0 : undefined}
+        demandes={proNav?.demandes}
+      />
 
       <NotificationPanel
         open={notifOpen}

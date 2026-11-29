@@ -2211,7 +2211,7 @@ const s: Record<string, React.CSSProperties> = {
   emptyText: { fontSize: '14px', color: 'var(--text-3)', margin: 0 },
 
   toast: {
-    position: 'fixed' as const, bottom: 'var(--s-6)', left: '50%', transform: 'translateX(-50%)',
+    position: 'fixed' as const, bottom: 'calc(var(--s-6) + var(--jm-tabbar-h, 0px))', left: '50%', transform: 'translateX(-50%)',
     // Background opaque sombre indépendant du thème + halo success vert
     background: 'rgba(0,30,20,0.96)',
     border: '1px solid rgba(99,214,131,0.6)',

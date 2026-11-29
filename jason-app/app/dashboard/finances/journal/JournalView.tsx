@@ -2,6 +2,7 @@
 
 // Journal : chaque revenu et chaque charge, mois par mois, avec la saisie,
 // l'import CSV (Airbnb, Booking) et l'export pour le comptable.
+import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { CalendarInput } from '@/components/ui/CalendarInput'
 import SuggestInput from '@/components/ui/SuggestInput'
 import { useMemo, useState, useTransition } from 'react'
@@ -80,6 +81,8 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   const { confirm: ask, dialog } = useConfirm()
   const [menu, setMenu] = useState<string | null>(null)
   const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow } | { kind: 'import' }>(null)
+  // « Saisir un revenu » du bouton + de la barre du bas (?new=revenu)
+  useOpenFromUrl('revenu', () => setModal({ kind: 'revenu' }))
   const [error, setError] = useState<string | null>(null)
   const [pending, start] = useTransition()
 

@@ -4,6 +4,7 @@
 // réservation directe, et à droite ce qui attend une action + l'état de
 // l'encaissement (Stripe / IBAN). Puis « À traiter » (seulement les cartes
 // non vides) et la liste de tous les contrats.
+import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import UpgradeCard from '@/components/ui/UpgradeCard'
@@ -260,6 +261,8 @@ function NewContractMenu({ candidates, onNewReservation }: {
   onNewReservation: () => void
 }) {
   const { open, setOpen, ref } = useMenu()
+  // « Nouveau contrat » du bouton + de la barre du bas (?new=1) : le menu s'ouvre
+  useOpenFromUrl('1', () => setOpen(true))
   return (
     <div ref={ref} style={{ position: 'relative', display: 'inline-block', zIndex: 20 }}>
       <button type="button" onClick={() => setOpen(o => !o)} style={{ ...heroCta, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }} aria-expanded={open}>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { useState, useTransition, useMemo, useEffect, useRef } from 'react'
 import { NATIONALITES } from '@/lib/nationalites'
 import Link from 'next/link'
@@ -222,6 +223,9 @@ export default function VoyageursView({ voyageurs, tableReady, pendingDeclaratio
     setNatOpen(false); setNatSearch('')
     setModal('add')
   }
+
+  // « Ajouter un voyageur » du bouton + de la barre du bas (?new=1)
+  useOpenFromUrl('1', openAdd)
 
   function openEdit(v: Voyageur, e: React.MouseEvent) {
     e.stopPropagation()

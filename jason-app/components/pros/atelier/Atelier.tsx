@@ -278,7 +278,7 @@ function PublishBar({ narrow, count, names, saveStatus, saveError, publish, isAc
   publish: PublishState; isActive: boolean; publicUrl: string | null; onPublish: () => void; onReview: () => void
 }) {
   const fixed: React.CSSProperties = narrow
-    ? { position: 'fixed', left: 10, right: 10, bottom: 'max(12px, env(safe-area-inset-bottom))', zIndex: 60, borderRadius: 18, boxShadow: '0 14px 34px rgba(0,26,17,.3)' }
+    ? { position: 'fixed', left: 10, right: 10, bottom: 'max(calc(12px + var(--jm-tabbar-h, 0px)), env(safe-area-inset-bottom))', zIndex: 60, borderRadius: 18, boxShadow: '0 14px 34px rgba(0,26,17,.3)' }
     : { position: 'sticky', top: 0, zIndex: 30, borderRadius: 16, marginBottom: 18 }
 
   if (publish.kind === 'publishing') {

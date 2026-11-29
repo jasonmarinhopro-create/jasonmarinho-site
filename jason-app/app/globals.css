@@ -1855,3 +1855,18 @@ a { color: inherit; }
   .txt-long { display: none; }
   .txt-court { display: inline; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   BARRE DU BAS SUR TÉLÉPHONE (29/11/2026, components/layout/MobileTabBar.tsx)
+   La classe jm-tabbar-on est posée sur <html> quand la barre s'affiche :
+   espace réservé en bas des pages, éléments fixés relevés au-dessus d'elle,
+   bouton menu de l'en-tête retiré (« Plus » le remplace).
+───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  html.jm-tabbar-on { --jm-tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  html.jm-tabbar-on .dash-menu-btn { display: none !important; }
+  html.jm-tabbar-on .dash-main::after { content: ""; display: block; height: calc(var(--jm-tabbar-h) + 12px); }
+  html.jm-tabbar-on .jm-iw-root { bottom: calc(var(--jm-tabbar-h) + 10px) !important; }
+  html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 14px) !important; }
+  html.jm-tabbar-on .fv-sticky { bottom: var(--jm-tabbar-h) !important; padding-bottom: 14px !important; }
+}

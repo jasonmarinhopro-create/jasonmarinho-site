@@ -1,5 +1,6 @@
 'use client'
 
+import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { useState, useMemo, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -114,6 +115,8 @@ export default function ReservationsView({
   reservations, logements, menageSlots, menageDoneIds, voyageurs, today,
 }: Props) {
   const [quick, setQuick] = useState<QuickTarget | null>(null)
+  // « Nouvelle réservation » du bouton + de la barre du bas (?new=1)
+  useOpenFromUrl('1', () => setQuick({ kind: 'new' }))
   const [period, setPeriod] = useState<Period>('upcoming')
   const [platform, setPlatform] = useState<Platform | 'all'>('all')
   const [logementId, setLogementId] = useState<string | 'all'>('all')
