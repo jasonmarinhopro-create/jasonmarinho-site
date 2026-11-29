@@ -1865,10 +1865,22 @@ a { color: inherit; }
 @media (max-width: 768px) {
   html.jm-tabbar-on { --jm-tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); }
   html.jm-tabbar-on .dash-menu-btn { display: none !important; }
-  html.jm-tabbar-on .dash-main::after { content: ""; display: block; height: calc(var(--jm-tabbar-h) + 12px); }
+  /* Marge du bas, pas de pseudo-élément : un ::after de 72 px faisait de .dash-main
+     un bloc défilant (overflow-x hidden) qui prenait le 1er geste du doigt (29/11/2026) */
+  html.jm-tabbar-on .dash-main { padding-bottom: calc(var(--jm-tabbar-h) + 12px); }
   html.jm-tabbar-on .jm-iw-root { bottom: calc(var(--jm-tabbar-h) + 10px) !important; }
   html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 14px) !important; }
   html.jm-tabbar-on .fv-sticky { bottom: var(--jm-tabbar-h) !important; padding-bottom: 14px !important; }
+}
+/* Défilement au doigt (29/11/2026, Jason : « l'écran ne veut pas descendre, ou
+   avec difficulté ») : overflow-x hidden fait de .dash-main une zone qui
+   défile toute seule ; le premier glissé la faisait défiler (quelques px)
+   au lieu de la page. « clip » coupe pareil sans créer de zone qui défile.
+   Mesuré par l'audit « Défilement au doigt » (scripts/audit-responsive.mjs --scroll). */
+@supports (overflow: clip) {
+  @media (max-width: 900px) {
+    .dash-main { overflow-x: clip !important; overflow-y: visible !important; }
+  }
 }
 
 /* Ouverture de l'app (25/11/2026, « 3 flashs ») : pendant que la copie de la

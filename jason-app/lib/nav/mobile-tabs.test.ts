@@ -55,3 +55,18 @@ describe('activeTab', () => {
     expect(activeTab(pro, '/dashboard/ma-fiche-photographe/devis')).toBe(3)
   })
 })
+
+describe('moreSections (page Plus)', () => {
+  it('hôtes : Contrats en tête avec son compteur, puis le compte', async () => {
+    const { moreSections } = await import('./mobile-tabs')
+    const s = moreSections({ kind: 'host' }, { contratsTodo: 2, hasNewActualites: true })
+    expect(s[0][0]).toMatchObject({ label: 'Contrats & paiements', count: 2 })
+    expect(s[1][0].dot).toBe(true)
+    expect(s.at(-1)!.map(i => i.href)).toEqual(['/dashboard/profil', '/dashboard/abonnement', '/dashboard/aide'])
+  })
+  it('pros : Mes clients dans la liste seulement pour le ménage (sinon dans la barre)', async () => {
+    const { moreSections } = await import('./mobile-tabs')
+    expect(moreSections({ kind: 'pro', pro: 'cleaner' })[0].some(i => i.label === 'Mes clients')).toBe(true)
+    expect(moreSections({ kind: 'pro', pro: 'photographer' })[0].some(i => i.label === 'Mes clients')).toBe(false)
+  })
+})

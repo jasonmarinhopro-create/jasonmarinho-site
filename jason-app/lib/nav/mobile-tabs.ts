@@ -130,3 +130,52 @@ export function activeTab(nav: MobileNav, pathname: string): number {
   })
   return best === -1 ? 3 : best
 }
+
+// ── Page « Plus » (29/11/2026, Jason : « comme sur la capture, elle doit
+// prendre toute la page ») : les pages du menu de gauche qui ne sont pas dans
+// la barre, en groupes séparés par un trait, puis le compte.
+export type MoreIcon = 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
+  | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations'
+export interface MoreItem { href: string; label: string; icon: MoreIcon; count?: number; dot?: boolean }
+
+const ACCOUNT: MoreItem[] = [
+  { href: '/dashboard/profil', label: 'Mon compte', icon: 'compte' },
+  { href: '/dashboard/abonnement', label: 'Mon abonnement', icon: 'abonnement' },
+  { href: '/dashboard/aide', label: 'Centre d’aide', icon: 'aide' },
+]
+
+export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; hasNewActualites?: boolean; proNewActus?: boolean } = {}): MoreItem[][] {
+  if (space.kind === 'pro') {
+    const base = METIERS[space.pro].espace
+    const first: MoreItem[] = [
+      { href: `${base}/statistiques`, label: 'Mes statistiques', icon: 'stats' },
+      { href: `${base}/trouver-des-clients`, label: 'Trouver des clients', icon: 'trouver' },
+      ...(space.pro === 'cleaner' ? [{ href: `${base}/clients`, label: 'Mes clients', icon: 'clients' as const }] : []),
+      { href: `${base}/devis`, label: 'Devis', icon: 'devis' },
+      { href: `${base}/actualites`, label: 'Actualités', icon: 'actus', dot: !!opts.proNewActus },
+    ]
+    return [first, ACCOUNT]
+  }
+  if (space.kind === 'investor') {
+    return [[{ href: '/dashboard/investir/estimateur', label: 'Estimer un bien', icon: 'estimer' }], ACCOUNT]
+  }
+  return [
+    [
+      { href: '/dashboard/contrats', label: 'Contrats & paiements', icon: 'contrat', count: opts.contratsTodo ?? 0 },
+      { href: '/dashboard/voyageurs', label: 'Mes voyageurs', icon: 'voyageurs' },
+      { href: '/dashboard/gabarits', label: 'Mes messages', icon: 'messages' },
+      { href: '/dashboard/securite', label: 'Vérifier un voyageur', icon: 'securite' },
+    ],
+    [
+      { href: '/dashboard/actualites', label: 'S’informer', icon: 'actus', dot: !!opts.hasNewActualites },
+      { href: '/dashboard/reservations', label: 'Mes réservations', icon: 'reservations' },
+      { href: '/dashboard/finances/revenus', label: 'Mes finances', icon: 'finances' },
+      { href: '/dashboard/outils', label: 'Outils & calculs', icon: 'outils' },
+    ],
+    [
+      { href: '/dashboard/visibilite/facebook', label: 'Trouver des voyageurs', icon: 'trouver' },
+      { href: '/dashboard/entre-hotes/ecosysteme', label: 'Partenaires', icon: 'partenaires' },
+    ],
+    ACCOUNT,
+  ]
+}

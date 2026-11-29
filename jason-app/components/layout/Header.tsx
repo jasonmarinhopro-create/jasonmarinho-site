@@ -394,11 +394,16 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
         />
       </div>
 
-      {/* Barre du bas sur téléphone (29/11/2026) : « Plus » ouvre ce même menu */}
+      {/* Barre du bas sur téléphone (29/11/2026) ; « Plus » = page plein écran (MobileMore) */}
       <MobileTabBar
-        onOpenMenu={() => setMobileOpen(true)}
-        menuOpen={mobileOpen}
         contratsTodo={contratsTodo}
+        userName={initialUserName}
+        planLabel={resolvedPlan}
+        spaces={spaces}
+        isAdmin={isAdmin}
+        hasNewActualites={hasNewActualites}
+        proNewActus={proNav?.newActus}
+        onSignOut={handleSignOut}
         hasLogement={allProperties ? allProperties.length > 0 : undefined}
         demandes={proNav?.demandes}
       />

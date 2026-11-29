@@ -6,7 +6,8 @@
 // - Pastille qui glisse sous l'onglet actif ; animations courtes, sans rebond
 //   (Jason : « léger, ne pas donner mal à la tête »), coupées si le téléphone
 //   demande de réduire les animations.
-// - « Plus » ouvre le menu complet existant (tiroir de Header).
+// - « Plus » ouvre la page « Plus » en plein écran (MobileMore.tsx, comme la
+//   capture de Jason) : toutes les autres pages, l'espace, le compte.
 // - Masquée en admin, en aperçu admin d'une fiche pro (?id=) et quand le
 //   clavier est ouvert ; les leçons en plein écran passent par-dessus (z-index).
 // Onglets et actions : lib/nav/mobile-tabs.ts (testé).
@@ -19,7 +20,9 @@ import {
   IdentificationCard, MapTrifold, Calculator, Signature, Users, ShieldCheck, CurrencyEur, House,
   Receipt, UserPlus, ShareNetwork, PresentationChart, X,
 } from '@phosphor-icons/react/dist/ssr'
-import { mobileNav, activeTab, type TabIcon, type ActionIcon } from '@/lib/nav/mobile-tabs'
+import { mobileNav, activeTab, moreSections, type TabIcon, type ActionIcon } from '@/lib/nav/mobile-tabs'
+import MobileMore from './MobileMore'
+import type { UserSpace } from '@/lib/queries/spaces'
 import type { ProKind } from '@/lib/pros/metiers'
 import InlineStyle from '@/components/ui/InlineStyle'
 
@@ -42,11 +45,16 @@ function opensKeyboard(el: EventTarget | null): boolean {
   return false
 }
 
-export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, hasLogement, demandes, pathnameForPreview }: {
-  onOpenMenu: () => void
+export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, pathnameForPreview, userName, planLabel, spaces, isAdmin, hasNewActualites, proNewActus, onSignOut }: {
+  userName?: string
+  planLabel?: string
+  spaces?: UserSpace[]
+  isAdmin?: boolean
+  hasNewActualites?: boolean
+  proNewActus?: Partial<Record<string, boolean>>
+  onSignOut: () => void
   /** Aperçus et tests seulement : adresse à simuler */
   pathnameForPreview?: string
-  menuOpen: boolean
   contratsTodo?: number
   hasLogement?: boolean
   demandes?: Partial<Record<ProKind, number>>
@@ -54,17 +62,19 @@ export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, h
   const current = usePathname()
   const pathname = pathnameForPreview ?? current ?? '/dashboard'
   const [sheet, setSheet] = useState(false)
+  const [more, setMore] = useState(false)
   const [keyboard, setKeyboard] = useState(false)
   const [preview, setPreview] = useState(false)
 
   const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes }), [pathname, contratsTodo, hasLogement, demandes])
-  const active = nav ? (menuOpen ? 3 : activeTab(nav, pathname)) : -1
+  const active = nav ? (more ? 3 : activeTab(nav, pathname)) : -1
   const shown = !!nav && !preview
 
   // Aperçu admin d'une fiche pro (?id=) : les onglets mèneraient à la fiche de l'admin
   useEffect(() => {
     setPreview(pathname.startsWith('/dashboard/ma-fiche-') && new URLSearchParams(window.location.search).has('id'))
     setSheet(false)
+    setMore(false)
   }, [pathname])
 
   // Espace réservé en bas des pages et éléments fixés relevés (app/globals.css)
@@ -97,9 +107,21 @@ export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, h
   const left = (i: number) => `calc(${i} * (100% - 84px) / 4 + ${i >= 2 ? '84px' : '0px'} + (100% - 84px) / 8 - 26px)`
   const slots = [nav.tabs[0], nav.tabs[1], null, nav.tabs[2]]
 
+  const spaceKey: UserSpace['key'] = nav.space.kind === 'pro' ? nav.space.pro : nav.space.kind
   return (
     <>
       <InlineStyle css={CSS} />
+      <MobileMore
+        open={more}
+        onClose={() => setMore(false)}
+        sections={moreSections(nav.space, { contratsTodo, hasNewActualites, proNewActus: nav.space.kind === 'pro' ? !!proNewActus?.[nav.space.pro] : false })}
+        userName={userName}
+        planLabel={planLabel}
+        spaces={spaces}
+        currentSpace={spaceKey}
+        isAdmin={isAdmin}
+        onSignOut={onSignOut}
+      />
       <div className={`jm-tb-dim${sheet ? ' on' : ''}`} onClick={() => setSheet(false)} aria-hidden />
       {!single && (
         <div className={`jm-tb-sheet${sheet ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label="Que veux-tu faire ?" aria-hidden={!sheet}>
@@ -136,7 +158,7 @@ export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, h
             const I = TAB_ICONS[t.icon]
             const on = active === idx
             return (
-              <Link key={t.href} href={t.href} className={`jm-tb-tab${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => setSheet(false)}>
+              <Link key={t.href} href={t.href} className={`jm-tb-tab${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => { setSheet(false); setMore(false) }}>
                 <span className="jm-tb-ic">
                   <I size={22} weight={on ? 'fill' : 'regular'} />
                   {!!t.count && <span className="jm-tb-count">{t.count > 9 ? '9+' : t.count}</span>}
@@ -145,7 +167,7 @@ export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, h
               </Link>
             )
           })}
-          <button type="button" className={`jm-tb-tab${active === 3 ? ' on' : ''}`} onClick={() => { setSheet(false); onOpenMenu() }} aria-label={nav.plusDot ? 'Plus (contrats à traiter)' : 'Plus'}>
+          <button type="button" className={`jm-tb-tab${active === 3 ? ' on' : ''}`} onClick={() => { setSheet(false); setMore(m => !m) }} aria-expanded={more} aria-label={nav.plusDot ? 'Plus (contrats à traiter)' : 'Plus'}>
             <span className="jm-tb-ic">
               <List size={22} weight={active === 3 ? 'bold' : 'regular'} />
               {nav.plusDot && <span className="jm-tb-dot" />}
@@ -158,7 +180,7 @@ export default function MobileTabBar({ onOpenMenu, menuOpen, contratsTodo = 0, h
             <Plus size={24} weight="bold" />
           </Link>
         ) : (
-          <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => setSheet(o => !o)} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : 'Que veux-tu faire ?'}>
+          <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => { setMore(false); setSheet(o => !o) }} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : 'Que veux-tu faire ?'}>
             {sheet ? <X size={22} weight="bold" /> : <Plus size={24} weight="bold" />}
           </button>
         )}
@@ -174,7 +196,7 @@ const CSS = `
 @media (max-width: 768px) {
   .jm-tb {
     --tb-bg: var(--shell-bg); --tb-line: var(--border); --tb-fab: var(--yellow, #FFD56B); --tb-fab-ic: #003329;
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85;
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 96;
     transition: transform .22s cubic-bezier(.4,0,.2,1);
     -webkit-tap-highlight-color: transparent;
   }
@@ -212,10 +234,10 @@ const CSS = `
   }
   .jm-tb-fab:active { transform: scale(.94); }
   .jm-tb-fab:focus-visible, .jm-tb-tab:focus-visible, .jm-tb-act:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-  .jm-tb-dim { display: block; position: fixed; inset: 0; z-index: 83; background: rgba(0,15,12,.38); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .jm-tb-dim { display: block; position: fixed; inset: 0; z-index: 93; background: rgba(0,15,12,.38); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .jm-tb-dim.on { opacity: 1; pointer-events: auto; }
   .jm-tb-sheet {
-    display: flex; flex-direction: column; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 84;
+    display: flex; flex-direction: column; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 94;
     padding: 18px 16px calc(78px + env(safe-area-inset-bottom, 0px));
     background: var(--bg); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.18);
     transform: translateY(100%); visibility: hidden;

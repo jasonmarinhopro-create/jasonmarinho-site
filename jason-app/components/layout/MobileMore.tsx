@@ -1,0 +1,165 @@
+'use client'
+
+// Page « Plus » de la barre du bas sur téléphone (29/11/2026, Jason : « comme
+// sur la capture, elle doit prendre toute la page, c'est beaucoup plus
+// esthétique »). Plein écran au-dessus de la page, sous la barre du bas :
+// profil en haut, lignes larges (icône, nom, flèche) en groupes séparés par
+// un trait, changement d'espace, mode admin, déconnexion en bas.
+// Contenu : moreSections (lib/nav/mobile-tabs.ts, testé).
+
+import { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import {
+  Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
+  UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
+  CaretRight, SlidersHorizontal, SignOut, Gear, HouseSimple, Camera, Sparkle, Wrench, Briefcase,
+} from '@phosphor-icons/react/dist/ssr'
+import type { MoreIcon, MoreItem } from '@/lib/nav/mobile-tabs'
+import type { UserSpace } from '@/lib/queries/spaces'
+import { writeAdminModeCookie } from '@/lib/admin-mode'
+import InlineStyle from '@/components/ui/InlineStyle'
+
+type Icon = typeof Signature
+const ICONS: Record<MoreIcon, Icon> = {
+  contrat: Signature, voyageurs: Users, messages: ChatText, securite: ShieldCheck, actus: Newspaper,
+  reservations: ListChecks, finances: ChartBar, outils: Calculator, trouver: Megaphone, partenaires: Handshake,
+  compte: UserCircle, abonnement: CreditCard, aide: Question, stats: PresentationChart, clients: AddressBook,
+  devis: Receipt, estimer: ChartLineUp, formations: GraduationCap,
+}
+const SPACE_ICONS: Record<UserSpace['key'], Icon> = { host: HouseSimple, photographer: Camera, cleaner: Sparkle, depannage: Wrench, investor: Briefcase }
+
+export default function MobileMore({ open, onClose, sections, userName, planLabel, spaces = [], currentSpace, isAdmin, onSignOut }: {
+  open: boolean
+  onClose: () => void
+  sections: MoreItem[][]
+  userName?: string
+  planLabel?: string
+  spaces?: UserSpace[]
+  currentSpace: UserSpace['key']
+  isAdmin?: boolean
+  onSignOut: () => void
+}) {
+  const router = useRouter()
+  const scroller = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    scroller.current?.scrollTo(0, 0)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  const initials = (userName || 'Mon compte').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]?.toUpperCase()).join('')
+  const usable = spaces.filter(s => s.active)
+
+  return (
+    <div className={`jm-more${open ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label="Plus" aria-hidden={!open}>
+      <InlineStyle css={CSS} />
+      <div className="jm-more-scroll" ref={scroller}>
+        <div className="jm-more-head">
+          <span className="jm-more-av" aria-hidden>{initials}</span>
+          <span className="jm-more-who">
+            <span className="jm-more-name">{userName || 'Mon compte'}</span>
+            {planLabel && <span className="jm-more-plan">{planLabel}</span>}
+          </span>
+          <Link href="/dashboard/profil" prefetch={false} className="jm-more-set" aria-label="Réglages du compte" tabIndex={open ? 0 : -1} onClick={onClose}>
+            <SlidersHorizontal size={20} />
+          </Link>
+        </div>
+
+        {usable.length > 1 && (
+          <div className="jm-more-spaces" role="group" aria-label="Changer d’espace">
+            {usable.map(s => {
+              const I = SPACE_ICONS[s.key]
+              const on = s.key === currentSpace
+              return (
+                <Link key={s.key} href={s.href} prefetch={false} className={`jm-more-space${on ? ' on' : ''}`} aria-current={on ? 'true' : undefined} tabIndex={open ? 0 : -1} onClick={onClose}>
+                  <I size={15} weight={on ? 'fill' : 'regular'} /> {s.label}
+                </Link>
+              )
+            })}
+          </div>
+        )}
+
+        {sections.map((group, gi) => (
+          <div key={gi} className="jm-more-group">
+            {group.map(it => {
+              const I = ICONS[it.icon]
+              return (
+                <Link key={it.href} href={it.href} prefetch={false} className="jm-more-row" tabIndex={open ? 0 : -1} onClick={onClose}>
+                  <I size={23} className="jm-more-ic" />
+                  <span className="jm-more-l">{it.label}</span>
+                  {!!it.count && <span className="jm-more-count">{it.count > 9 ? '9+' : it.count}</span>}
+                  {it.dot && <span className="jm-more-dot" aria-label="Nouveau" />}
+                  <CaretRight size={16} className="jm-more-chev" />
+                </Link>
+              )
+            })}
+          </div>
+        ))}
+
+        <div className="jm-more-group">
+          {isAdmin && (
+            <button type="button" className="jm-more-row" tabIndex={open ? 0 : -1} onClick={() => {
+              try { localStorage.setItem('admin-mode', 'true') } catch { /* stockage indisponible */ }
+              writeAdminModeCookie(true)
+              onClose()
+              router.push('/dashboard/admin')
+            }}>
+              <Gear size={23} className="jm-more-ic" />
+              <span className="jm-more-l">Passer en mode admin</span>
+              <CaretRight size={16} className="jm-more-chev" />
+            </button>
+          )}
+          <button type="button" className="jm-more-row" tabIndex={open ? 0 : -1} onClick={() => { onClose(); onSignOut() }}>
+            <SignOut size={23} className="jm-more-ic" />
+            <span className="jm-more-l">Se déconnecter</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const CSS = `
+.jm-more { display: none; }
+@media (max-width: 768px) {
+  .jm-more {
+    display: block; position: fixed; inset: 0; z-index: 95; background: var(--bg);
+    opacity: 0; transform: translateY(10px); visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s linear .22s;
+  }
+  .jm-more.on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .2s ease, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .jm-more-scroll {
+    height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px calc(var(--jm-tabbar-h, 60px) + 24px);
+  }
+  .jm-more-head { display: flex; align-items: center; gap: 14px; padding: 4px 4px 18px; }
+  .jm-more-av { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--accent-bg-2); color: var(--accent-text); font-family: var(--font-fraunces), serif; font-size: 21px; }
+  .jm-more-who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .jm-more-name { font-size: 18px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .jm-more-plan { font-size: 14px; color: var(--text-3); }
+  .jm-more-set { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-2); }
+  [data-theme="light"] .jm-more-set { background: var(--bg-2); }
+  .jm-more-spaces { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 4px 16px; }
+  .jm-more-space { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text-2); border: 1px solid var(--border); }
+  .jm-more-space.on { background: var(--accent-bg-2); color: var(--accent-text); border: 1px solid var(--accent-border); }
+  .jm-more-group { border-top: 1px solid var(--border); padding: 6px 0; }
+  .jm-more-row {
+    display: flex; align-items: center; gap: 16px; width: 100%; min-height: 54px; padding: 0 4px;
+    background: none; border: none; font: inherit; text-align: left; cursor: pointer;
+    color: var(--text); text-decoration: none; border-radius: 12px; -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease;
+  }
+  .jm-more-row:active { background: var(--surface-2); }
+  .jm-more-row:focus-visible, .jm-more-space:focus-visible, .jm-more-set:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  .jm-more-ic { flex-shrink: 0; color: var(--text-2); }
+  .jm-more-l { flex: 1; min-width: 0; font-size: 16.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .jm-more-chev { flex-shrink: 0; color: var(--text-3); }
+  .jm-more-count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #C2410C; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .jm-more-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-text); }
+}
+@media (prefers-reduced-motion: reduce) { .jm-more, .jm-more.on { transition: none; } }
+`
