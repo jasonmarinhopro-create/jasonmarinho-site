@@ -133,3 +133,11 @@ Faux positifs appris : aperçu volontairement coupé avec un fondu (`mask-image`
 2. Lancer l'audit (site : en local ; dashboard : workflow, filtre `only` sur la nouvelle section).
 3. Corriger jusqu'à zéro défaut, ajouter ici les cas nouveaux (règle + exemple) et les faux positifs.
 4. Page générée par un script : corriger le générateur, pas seulement le HTML (sinon le prochain build écrase).
+
+## Inscription sans défilement sur téléphone (29/11/2026)
+
+Jason : « sur téléphone, quelle que soit la taille, pas besoin de défiler sur la page création de compte ». Maquette validée (artefact « Inscription sans défilement »), DA d'origine gardée (cartes en liste, bouton Continuer).
+- `app/auth/register/RegisterFlow.tsx`, sous 900 px de large : en-tête sur une ligne (logo, étapes, « Se connecter »), phrase courte, pastille commune du groupe à côté de son intitulé (`pastilleDuGroupe`, `lib/auth/profils.ts`, testé) au lieu d'être répétée dans chaque carte, titre et description courts (`titreCourt`, `ligneCourte` ; « Dépannage », « Photographe ou vidéaste » gardé entier). Rien ne change sur ordinateur.
+- Paliers selon la hauteur visible (règle CSS au premier affichage + classe posée d'après `window.innerHeight`, qui suit les barres de Safari) : moins de 640 px = sans la ligne de description, cartes de 50 px (`rf-compact`) ; moins de 520 px = sans la phrase, cartes de 44 px (`rf-tres-bas`) ; téléphone en paysage = cartes sur deux colonnes.
+- Vérifié (build local, 17 tailles : 320×454 à 1440×900, trois paysages) : aucune ne défile ; corrigé au passage 8 px de défilement à 1280×800 (déjà en ligne). Un message d'invitation (`?ref=`) ajoute une bannière : peut demander un léger défilement sur les plus petits écrans.
+- Pas de texte qui change sous la liste au choix d'un profil (essayé en maquette, jugé perturbant par Jason) : la carte choisie (bordure, icône verte et jaune) suffit.

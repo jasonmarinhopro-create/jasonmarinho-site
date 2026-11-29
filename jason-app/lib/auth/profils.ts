@@ -12,6 +12,9 @@ export interface ProfilInscription {
   groupe: GroupeId
   titre: string
   ligne: string
+  /** Téléphone (29/11/2026, page sans défilement) : titre et description sur une ligne */
+  titreCourt?: string
+  ligneCourte?: string
   /** Pastille de la liste */
   pastille: string
   icone: IconeProfil
@@ -39,30 +42,36 @@ export const PROFILS: ProfilInscription[] = [
   {
     id: 'host', groupe: 'loue', titre: 'Hôte', icone: 'maison', pastille: 'Gratuit',
     ligne: 'Je loue un ou plusieurs logements en courte durée',
+    ligneCourte: 'Je loue un ou plusieurs logements',
     accroche: 'Ton activité de location, au même endroit.',
     points: ['Réservations, calendrier et contrats avec caution', 'Messages prêts à envoyer à tes voyageurs', 'Formations, simulateurs et entraide entre hôtes'],
   },
   {
     id: 'investor', groupe: 'loue', titre: 'Investisseur', icone: 'courbe', pastille: 'Gratuit',
     ligne: 'Je prépare un achat pour la location courte durée',
+    ligneCourte: 'Je prépare un achat en courte durée',
     accroche: 'Ton projet chiffré, avant d’acheter.',
     points: ['Revenus et rentabilité estimés sur des données sourcées', 'Un prévisionnel prêt pour ta banque', 'Les règles de ta ville avant de signer'],
   },
   {
     id: 'photo', groupe: 'pro', titre: 'Photographe ou vidéaste', icone: 'appareil', pastille: 'Annuaire',
     ligne: 'Je mets en valeur les logements des hôtes',
+    ligneCourte: 'Je mets en valeur les logements',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
     inscriptionPro: 'https://jasonmarinho.com/annuaires/photographes/inscription',
   },
   {
     id: 'menage', groupe: 'pro', titre: 'Équipe de ménage', icone: 'eclat', pastille: 'Annuaire',
     ligne: 'J’assure le ménage et le linge entre deux séjours',
+    ligneCourte: 'Ménage et linge entre deux séjours',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
     inscriptionPro: 'https://jasonmarinho.com/annuaires/menage/inscription',
   },
   {
     id: 'maintenance', groupe: 'pro', titre: 'Maintenance et dépannage', icone: 'cle', pastille: 'Annuaire',
+    titreCourt: 'Dépannage',
     ligne: 'Plomberie, électricité, petites réparations',
+    ligneCourte: 'Plomberie, électricité, réparations',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
     inscriptionPro: 'https://jasonmarinho.com/annuaires/depannage/inscription',
   },
@@ -92,4 +101,11 @@ export function profil(id: ProfilId | null): ProfilInscription | null {
 /** Profils qui créent leur compte dans l'app (les autres vont sur le site). */
 export function compteDansLApp(p: ProfilInscription | null): boolean {
   return !!p && !p.bientot && !p.inscriptionPro
+}
+
+/** Pastille commune à tout un groupe (affichée à côté de son intitulé sur
+ *  téléphone, au lieu d'être répétée dans chaque carte), sinon null. */
+export function pastilleDuGroupe(groupe: GroupeId, liste: ProfilInscription[] = PROFILS): string | null {
+  const ps = liste.filter(p => p.groupe === groupe && !p.bientot).map(p => p.pastille)
+  return ps.length > 0 && ps.every(x => x === ps[0]) ? ps[0] : null
 }

@@ -4,7 +4,6 @@
 # les étapes vivent ici. Ajouter une étape = une ligne.
 set -e
 node scripts/sync-counts.mjs
-node scripts/build-signalements.mjs
 node scripts/build-photographers.mjs
 node scripts/build-cleaners.mjs
 node scripts/build-depannage.mjs
@@ -22,6 +21,8 @@ node scripts/inject-liens-services.mjs
 node scripts/build-accueil-annuaire.mjs
 node scripts/inject-photos-villes.mjs
 node scripts/inject-blog-covers.mjs
+# Images de partage dans le style de l'accueil (img/partage, 24/11/2026)
+node scripts/inject-images-partage.mjs
 node scripts/inject-font-loading.mjs
 node scripts/build-phosphor-subset.mjs
 # Pied de page écrit dans chaque page (liens lisibles sans JavaScript, 09/11/2026)

@@ -15,7 +15,7 @@ import JmLogo from '@/components/JmLogo'
 import GoogleButton from '@/components/auth/GoogleButton'
 import { captureAcquisition, storedAcquisition, acquisitionParams } from '@/lib/acquisition/client'
 import {
-  ACCUEIL, GROUPES, PROFILS, compteDansLApp, profil as trouverProfil, profilDepuisRole,
+  ACCUEIL, GROUPES, PROFILS, compteDansLApp, pastilleDuGroupe, profil as trouverProfil, profilDepuisRole,
   type IconeProfil, type ProfilId,
 } from '@/lib/auth/profils'
 
@@ -34,20 +34,71 @@ const CSS = `
   .rf-choice:hover:not(:disabled) { border-color: rgba(0,76,63,0.45) !important; }
   .rf-input:focus { outline: none; border-color: #004C3F !important; box-shadow: 0 0 0 3px rgba(0,76,63,0.12); }
   .rf-link { color: #004C3F; text-decoration: underline; text-underline-offset: 3px; }
-  .rf-past-t { display: none !important; }
-  /* Petits téléphones (20/11/2026) : la pastille passe à côté du titre, le
-     texte de la carte reprend toute la largeur (il tenait sur 100 px à 320 px) */
-  @media (max-width: 420px) {
-    .rf-past-r { display: none !important; }
-    .rf-past-t { display: inline-block !important; }
-  }
+  .rf-logo-m, .rf-past-g, .rf-court { display: none; }
+  /* Téléphone (29/11/2026, Jason : « sur téléphone, quelle que soit la taille,
+     pas besoin de défiler sur la création de compte ») : en-tête sur une ligne
+     (logo, étapes, Se connecter), phrase courte, pastille à côté de
+     l intitulé du groupe, titres et descriptions courts sur une ligne. */
   @media (max-width: 900px) {
     .rf-panel { display: none; }
-    .rf-mbar { display: flex; }
-    .rf-main { padding: 16px 16px 40px !important; }
-    .rf-steps-label { display: none; }
+    .rf-main { padding: 12px 16px 16px !important; }
+    .rf-steps-label, .rf-deja, .rf-past-c, .rf-long { display: none !important; }
+    .rf-logo-m { display: flex; }
+    .rf-past-g { display: inline-block; }
+    .rf-court { display: inline; }
+    .rf-top { flex-wrap: nowrap !important; }
+    .rf-content { justify-content: flex-start !important; padding: 18px 0 0 !important; }
+    .rf-step1 { gap: 16px !important; }
+    .rf-intro { gap: 6px !important; }
+    .rf-groupe { gap: 8px !important; }
+    .rf-choice { padding: 11px 16px !important; }
+    .rf-ligne .rf-court { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  ${compactCss('@media (max-width: 900px) and (max-height: 640px) {', '}', '')}
+  ${compactCss('', '', '.rf-compact ')}
+  ${tresBasCss('@media (max-width: 900px) and (max-height: 520px) {', '}', '')}
+  ${tresBasCss('', '', '.rf-tres-bas ')}
+  /* Téléphone en paysage : cartes sur deux colonnes, page en pleine largeur */
+  @media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+    .rf-content { max-width: none !important; }
+    .rf-groupe { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rf-glabel { grid-column: 1 / -1; }
   }
 `
+
+/* Très petits écrans (moins de 520 px visibles, iPhone SE de 2016) : titre
+   plus petit, sans la phrase, cartes de 44 px. */
+function tresBasCss(open: string, close: string, pre: string) {
+  return `${open}
+    ${pre}.rf-main { padding: 8px 12px 10px !important; }
+    ${pre}.rf-intro p { display: none !important; }
+    ${pre}.rf-h { font-size: 22px !important; }
+    ${pre}.rf-content { padding-top: 8px !important; }
+    ${pre}.rf-step1 { gap: 8px !important; }
+    ${pre}.rf-groupe { gap: 5px !important; }
+    ${pre}.rf-choice { min-height: 44px !important; padding: 5px 12px !important; }
+    ${pre}.rf-ico { width: 30px !important; height: 30px !important; border-radius: 9px !important; }
+    ${pre}.rf-titre-c { font-size: 15px !important; }
+  ${close}`
+}
+
+/* Écran bas (moins de 640 px visibles : iPhone SE, petits Android) : sans la
+   ligne de description et plus serré, tout tient. Règle CSS pour le premier
+   affichage, et classe .rf-compact posée d après la hauteur réellement
+   visible (Safari sur iPhone, barres comprises). */
+function compactCss(open: string, close: string, pre: string) {
+  return `${open}
+    ${pre}.rf-ligne { display: none !important; }
+    ${pre}.rf-choice { padding: 7px 14px !important; min-height: 50px !important; gap: 12px !important; }
+    ${pre}.rf-ico { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+    ${pre}.rf-titre-c { font-size: 15.5px !important; }
+    ${pre}.rf-h { font-size: 26px !important; }
+    ${pre}.rf-content { padding-top: 12px !important; }
+    ${pre}.rf-step1 { gap: 12px !important; }
+    ${pre}.rf-intro { gap: 4px !important; }
+    ${pre}.rf-groupe { gap: 6px !important; }
+  ${close}`
+}
 
 const pastille = (gratuit: boolean, bientot: boolean): React.CSSProperties => ({
   flex: 'none', fontSize: 12, fontWeight: 600, padding: '4px 9px', borderRadius: 99, whiteSpace: 'nowrap', lineHeight: 1.25,
@@ -89,6 +140,18 @@ export default function RegisterFlow({ google }: { google: boolean }) {
   }, [renvoiDans])
 
   const p = trouverProfil(choix)
+  // Hauteur réellement visible (barres de Safari comprises) : version serrée
+  // sous 640 px sur téléphone, pour que le choix du profil tienne sans défiler
+  const [compact, setCompact] = useState<'' | 'rf-compact' | 'rf-compact rf-tres-bas'>('')
+  useEffect(() => {
+    const mesure = () => {
+      const tel = window.innerWidth <= 900, h = window.innerHeight
+      setCompact(!tel || h >= 640 ? '' : h < 520 ? 'rf-compact rf-tres-bas' : 'rf-compact')
+    }
+    mesure()
+    window.addEventListener('resize', mesure)
+    return () => window.removeEventListener('resize', mesure)
+  }, [])
   const investor = choix === 'investor'
   const panel = p ? { accroche: p.accroche, points: p.points } : ACCUEIL
 
@@ -134,7 +197,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
   const etapes = ['Profil', 'Compte', 'Confirmation']
 
   return (
-    <div data-theme="light" style={{ minHeight: '100svh', display: 'flex', background: C.fond, color: C.texte, fontFamily: 'var(--font-outfit), system-ui, sans-serif' }}>
+    <div data-theme="light" className={compact || undefined} style={{ minHeight: '100svh', display: 'flex', background: C.fond, color: C.texte, fontFamily: 'var(--font-outfit), system-ui, sans-serif' }}>
       <style>{CSS}</style>
 
       {/* Panneau de gauche (ordinateur) */}
@@ -158,14 +221,11 @@ export default function RegisterFlow({ google }: { google: boolean }) {
       </aside>
 
       <main className="rf-main" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: '28px clamp(24px, 4vw, 56px)' }}>
-        {/* Barre du haut */}
-        <div className="rf-mbar" style={{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-          <a href="https://jasonmarinho.com" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', color: C.texte }}>
-            <span style={{ width: 30, height: 30, borderRadius: 9, background: C.vert, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><JmLogo size={17} /></span>
-            <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 16, fontWeight: 600 }}>Jason <em style={{ color: C.vert }}>Marinho</em></span>
+        {/* Barre du haut : étapes et connexion ; sur téléphone, logo en plus, sur une ligne */}
+        <div className="rf-top" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+          <a href="https://jasonmarinho.com" className="rf-logo-m" aria-label="Jason Marinho" style={{ width: 32, height: 32, flex: 'none', borderRadius: 9, background: C.vert, alignItems: 'center', justifyContent: 'center' }}>
+            <JmLogo size={18} />
           </a>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <ol aria-label="Progression" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
             {etapes.map((nom, i) => {
               const n = (i + 1) as Etape
@@ -182,10 +242,10 @@ export default function RegisterFlow({ google }: { google: boolean }) {
               )
             })}
           </ol>
-          <Link href="/auth/login" style={{ fontSize: 14, textDecoration: 'none', color: C.doux }}>Déjà un compte ? <strong style={{ color: C.vert }}>Se connecter</strong></Link>
+          <Link href="/auth/login" style={{ fontSize: 14, textDecoration: 'none', color: C.doux, flex: 'none' }}><span className="rf-deja">Déjà un compte ? </span><strong style={{ color: C.vert }}>Se connecter</strong></Link>
         </div>
 
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', width: '100%', maxWidth: 520, margin: '0 auto', padding: 'clamp(24px, 5vh, 48px) 0' }}>
+        <div className="rf-content" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', width: '100%', maxWidth: 520, margin: '0 auto', padding: 'clamp(16px, 4vh, 40px) 0' }}>
           {inviterRef && etape < 3 && (
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '14px 16px', borderRadius: 14, background: '#FFF7DF', border: '1px solid #F2DFA6', marginBottom: 24, fontSize: 14, lineHeight: 1.45 }}>
               <span style={{ width: 34, height: 34, flex: 'none', borderRadius: '50%', background: C.vert, color: C.jaune, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><HouseLine size={17} weight="bold" /></span>
@@ -194,14 +254,22 @@ export default function RegisterFlow({ google }: { google: boolean }) {
           )}
 
           {etape === 1 && (
-            <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <h2 style={titre}>Bienvenue. Tu es…</h2>
-                <p style={{ margin: 0, fontSize: 15, color: C.doux, lineHeight: 1.55 }}>Choisis ton profil, l’espace s’adapte à ton métier. Tu pourras en ajouter un autre plus tard.</p>
+            <div className="fade-up rf-step1" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+              <div className="rf-intro" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <h2 className="rf-h" style={titre}>Bienvenue. Tu es…</h2>
+                <p style={{ margin: 0, fontSize: 15, color: C.doux, lineHeight: 1.55 }}>
+                  <span className="rf-long">Choisis ton profil, l’espace s’adapte à ton métier. Tu pourras en ajouter un autre plus tard.</span>
+                  <span className="rf-court">L’espace s’adapte à ton métier.</span>
+                </p>
               </div>
-              {GROUPES.map(g => (
-                <div key={g.id} role="radiogroup" aria-label={g.nom} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: C.discret }}>{g.nom}</span>
+              {GROUPES.map(g => {
+                const pg = pastilleDuGroupe(g.id)
+                return (
+                <div key={g.id} role="radiogroup" aria-label={g.nom} className="rf-groupe" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span className="rf-glabel" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: C.discret }}>
+                    {g.nom}
+                    {pg && <span className="rf-past-g" style={{ ...pastille(pg === 'Gratuit', false), letterSpacing: 0, textTransform: 'none' }}>{pg}</span>}
+                  </span>
                   {PROFILS.filter(x => x.groupe === g.id).map(x => {
                     const sel = choix === x.id
                     const Icon = ICONES[x.icone]
@@ -224,17 +292,19 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                           transition: 'border-color .15s, background .15s',
                         }}
                       >
-                        <span style={{ width: 40, height: 40, flex: 'none', borderRadius: 11, background: sel ? C.vert : C.vertPale, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background .15s' }}>
+                        <span className="rf-ico" style={{ width: 40, height: 40, flex: 'none', borderRadius: 11, background: sel ? C.vert : C.vertPale, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background .15s' }}>
                           <Icon size={20} weight="duotone" color={sel ? C.jaune : C.vert} />
                         </span>
                         <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                          <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px' }}>
-                            <span style={{ fontSize: 16, fontWeight: 600 }}>{x.titre}</span>
-                            <span className="rf-past-t" style={pastille(gratuit, !!x.bientot)}>{x.pastille}</span>
+                          <span className="rf-titre-c" style={{ fontSize: 16, fontWeight: 600 }}>
+                            {x.titreCourt ? <><span className="rf-long">{x.titre}</span><span className="rf-court">{x.titreCourt}</span></> : x.titre}
                           </span>
-                          <span style={{ fontSize: 13.5, color: C.doux, lineHeight: 1.4 }}>{x.ligne}</span>
+                          <span className="rf-ligne" style={{ fontSize: 13.5, color: C.doux, lineHeight: 1.4 }}>
+                            {x.ligneCourte ? <><span className="rf-long">{x.ligne}</span><span className="rf-court">{x.ligneCourte}</span></> : x.ligne}
+                          </span>
                         </span>
-                        <span className="rf-past-r" style={pastille(gratuit, !!x.bientot)}>{x.pastille}</span>
+                        {/* Pastille dans la carte sur ordinateur ; sur téléphone, à côté de l intitulé du groupe quand elle est commune */}
+                        <span className={pg && !x.bientot ? 'rf-past-c' : undefined} style={pastille(gratuit, !!x.bientot)}>{x.pastille}</span>
                         <span aria-hidden="true" style={{ width: 20, height: 20, flex: 'none', borderRadius: '50%', border: `1.5px solid ${sel ? C.vert : '#C9D0C8'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <span style={{ width: 10, height: 10, borderRadius: '50%', background: sel ? C.vert : 'transparent' }} />
                         </span>
@@ -242,7 +312,8 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                     )
                   })}
                 </div>
-              ))}
+                )
+              })}
               <button type="button" className="btn-primary" disabled={!p || p.bientot} onClick={() => setEtape(2)} style={{ ...bouton, opacity: p ? 1 : 0.45 }}>
                 Continuer <ArrowRight size={16} weight="bold" />
               </button>

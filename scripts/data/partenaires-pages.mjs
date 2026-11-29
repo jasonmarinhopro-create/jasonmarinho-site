@@ -44,6 +44,10 @@ const AIRDNA = 'https://eur-invite.airdna.co/Jason-Marinho'
 
 // ── Shine (Affilae, 10/10/2026) : compte pro (2249) et Shine Facture (2226) ──
 const SHINE_PRO = 'https://www.shine.fr/?utm_source=affiliation&utm_medium=affilae&utm_campaign=jason-marinho&ae=2249'
+// Lien de l'offre Black Friday Shine (Affilae > Profil > Élément pub > Élément
+// créatif) : à coller ici et dans nav.js (lienPromo). Vide = lien habituel.
+// Après le 30/11 le lien habituel revient seul (Shine l'exige).
+const SHINE_BF = 'https://www.shine.fr/tarifs-black-week/?cycle=mensuel&utm_source=affiliation&utm_medium=affilae&utm_campaign=jason-marinho&ae=2249'
 const SHINE_FACTURE = 'https://www.shine.fr/lp/outil-facturation-gratuit/?utm_source=affilae&utm_medium=affiliation&utm_campaign=jason-marinho&utm_content=2226&ae=2226'
 
 // ── JD2M (Affilae, numéro d'affilié 244, 17/10/2026) ──
@@ -115,10 +119,21 @@ export const PAGES = [
       { icon: 'globe', k: 'Le cœur du produit', v: 'Ton site, sans coder' },
       { icon: 'plugs-connected', k: 'Channel manager', v: 'Airbnb, Booking, Vrbo, Expedia' },
       { icon: 'calendar-check', k: 'Pour tester', v: 'Essai 7 jours et démo gratuite' },
-      { icon: 'tag', k: 'Code promo', v: '-15 % avec JASON15', href: '/code-promo-lodgify' },
+      { icon: 'tag', k: 'Code promo', v: '-15 % avec JASON15', vBf: '-65 % avec JASON65', href: '/code-promo-lodgify' },
     ],
     // Black Friday Lodgify (e-mail de Lodgify du 30/10/2026), affiché entre ces deux dates
-    bf: { du: '2026-11-12T00:00:00+01:00', au: '2026-12-13T00:00:00+01:00', texte: '<strong>Black Friday :</strong> -65 % avec le code JASON65 jusqu\'au 12 décembre, sur Professional et Ultimate en annuel ou 2 ans, pour les nouveaux clients. <a href="/code-promo-lodgify">Voir l\'offre</a>' },
+    // Jason (24/11/2026) : le code Black Friday passe devant JASON15 pendant l'offre,
+    // JASON15 revient seul le 13/12 (titre, accroche, coupon, carte, encadré du bas).
+    bf: {
+      du: '2026-11-12T00:00:00+01:00', au: '2026-12-13T00:00:00+01:00',
+      code: 'JASON65', pct: '-65 %', pctSous: 'Black Friday',
+      points: ['Offre valable jusqu\'au 12 décembre inclus, puis JASON15 reprend'],
+      tag: 'Black Friday · jusqu\'au 12 décembre',
+      sous: 'Sur Professional et Ultimate, en paiement annuel ou tous les 2 ans, pour les nouveaux clients. Ajoute le code au paiement.',
+      h1: 'Lodgify : ton site de réservation directe, <em>-65 % pour le Black Friday</em>',
+      lead: "Lodgify te donne ton propre site de réservation, relié à Airbnb, Booking.com et Vrbo, sans rien coder. Jusqu'au 12 décembre, le code Black Friday JASON65 remplace mon code habituel JASON15 : c'est le moment de te lancer.",
+      texte: '-65 % sur Professional et Ultimate en paiement annuel ou tous les 2 ans, pour les nouveaux clients, jusqu\'au 12 décembre inclus. Ensuite, le code JASON15 reprend. <a href="/code-promo-lodgify">Conditions</a> · <a href="/lodgify-avis">Mon avis sur Lodgify</a>',
+    },
     pourquoi: {
       titre: 'Pourquoi je recommande <em>Lodgify</em>',
       items: [
@@ -709,6 +724,23 @@ export const PAGES = [
       cta2: { label: 'Essayer Shine Facture', href: SHINE_FACTURE },
       note: 'Lien affilié : Shine me verse une commission si tu ouvres un compte ou utilises Shine Facture via ces liens, sans aucun surcoût pour toi.',
     },
+    // Black Friday Shine (e-mail de Thibaut, Affilae, 25/11/2026) : nouveaux
+    // comptes, jusqu'au lundi 30/11 23:59:59, puis la page revient seule.
+    bf: {
+      du: '2026-11-25T00:00:00+01:00', au: '2026-12-01T00:00:00+01:00',
+      tag: 'Black Friday · jusqu’au 30 novembre',
+      titre: 'Jusqu’à 6 mois offerts',
+      sous: 'Sur ton compte pro Shine, pour les nouveaux comptes : 3 mois offerts sur Start, 4 mois sur Plus, 6 mois sur Business.',
+      h1: 'Shine : ton compte pro, <em>jusqu’à 6 mois offerts</em>',
+      lead: "Shine est une néobanque pro française, filiale de la Société Générale, utilisée par plus de 120 000 entreprises. Jusqu'au 30 novembre, Shine offre jusqu'à 6 mois d'abonnement aux nouveaux comptes : le bon moment pour séparer tes revenus de location de ton compte perso.",
+      points: [
+        'Start : 3 mois offerts',
+        'Plus : 4 mois offerts · Business : 6 mois offerts',
+        "Nouveaux comptes, jusqu'au 30 novembre inclus",
+      ],
+      cta: { label: 'Profiter de l’offre', href: SHINE_BF || SHINE_PRO },
+      texte: "<strong>Black Friday Shine :</strong> offre réservée aux nouveaux comptes ouverts jusqu'au lundi 30 novembre 2026 à minuit. Déjà client ? Passer à une offre supérieure te donne -30 % pendant 3 mois sur Start, -40 % sur Plus et -50 % sur Business.",
+    },
     pourquoi: {
       titre: 'Pourquoi je recommande <em>Shine</em>',
       items: [
@@ -906,6 +938,22 @@ export const PAGES = [
       ],
       cta: { label: 'Voir les offres JD2M', href: JD2M },
       note: "Lien affilié : JD2M me verse une commission si tu souscris via ce lien, sans aucun surcoût pour toi.",
+    },
+    // Black Week JD2M (e-mail Affilae du 25/11/2026) : du 23 au 30/11/2026 inclus,
+    // affichée seule entre ces dates, puis la page revient à l'offre habituelle.
+    bf: {
+      du: '2026-11-23T00:00:00+01:00', au: '2026-12-01T00:00:00+01:00',
+      tag: 'Black Week · jusqu’au 30 novembre',
+      titre: '1 année achetée, la 2e offerte',
+      sous: "Tu souscris ton accompagnement pour l'année fiscale 2026 au tarif habituel, l'année fiscale 2027 t'est offerte. Offres Essentielle et Intégrale, pour les nouveaux clients.",
+      h1: 'JD2M : ta compta LMNP 2026, <em>et 2027 offerte</em>',
+      lead: "Jusqu'au 30 novembre, JD2M (Jedeclaremonmeuble.com) offre l'année fiscale 2027 à ceux qui souscrivent leur accompagnement LMNP pour 2026. Tu as commencé à louer en meublé cette année ? Ta première déclaration LMNP arrive au printemps 2027 : t'organiser maintenant t'évite le rush de mai.",
+      points: [
+        "Année fiscale 2027 offerte, sans date limite d'utilisation",
+        'Offres Essentielle et Intégrale (hors Prestige), nouveaux clients',
+        "Souscription et paiement jusqu'au 30 novembre inclus",
+      ],
+      texte: "<strong>Black Week JD2M :</strong> offre réservée aux nouveaux clients, sur l'Offre Essentielle et l'Offre Intégrale (hors Offre Prestige), pour une 1re année souscrite et payée jusqu'au 30 novembre 2026 inclus. Tu hésites entre micro-BIC et réel ? Les conseillers JD2M font une simulation pour comparer les deux régimes.",
     },
     pourquoi: {
       titre: 'Pourquoi je recommande <em>JD2M</em>',
