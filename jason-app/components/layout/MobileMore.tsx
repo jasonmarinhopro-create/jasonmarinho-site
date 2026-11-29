@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation'
 import {
   Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
   UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
-  CaretRight, SlidersHorizontal, SignOut, Gear, HouseSimple, Camera, Sparkle, Wrench, Briefcase,
+  CaretRight, SlidersHorizontal, SignOut, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
 } from '@phosphor-icons/react/dist/ssr'
 import type { MoreIcon, MoreItem } from '@/lib/nav/mobile-tabs'
 import type { UserSpace } from '@/lib/queries/spaces'
@@ -26,6 +26,8 @@ const ICONS: Record<MoreIcon, Icon> = {
   reservations: ListChecks, finances: ChartBar, outils: Calculator, trouver: Megaphone, partenaires: Handshake,
   compte: UserCircle, abonnement: CreditCard, aide: Question, stats: PresentationChart, clients: AddressBook,
   devis: Receipt, estimer: ChartLineUp, formations: GraduationCap,
+  hotes: UsersThree, pros: Briefcase, investisseurs: Coins, prospection: PaperPlaneTilt, social: ShareNetwork,
+  ventes: ChartLineUp, sante: Heartbeat,
 }
 const SPACE_ICONS: Record<UserSpace['key'], Icon> = { host: HouseSimple, photographer: Camera, cleaner: Sparkle, depannage: Wrench, investor: Briefcase }
 
@@ -36,7 +38,7 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
   userName?: string
   planLabel?: string
   spaces?: UserSpace[]
-  currentSpace: UserSpace['key']
+  currentSpace: UserSpace['key'] | 'admin'
   isAdmin?: boolean
   onSignOut: () => void
 }) {
@@ -53,6 +55,16 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
 
   const initials = (userName || 'Mon compte').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]?.toUpperCase()).join('')
   const usable = spaces.filter(s => s.active)
+  const adminMode = currentSpace === 'admin'
+  // Bouton Hôte / Admin (29/11/2026, Jason le préfère au rouage) : même
+  // réglage que le menu de gauche (localStorage + cookie lu par le serveur)
+  const switchMode = (admin: boolean) => {
+    if (admin === adminMode) return
+    try { localStorage.setItem('admin-mode', String(admin)) } catch { /* stockage indisponible */ }
+    writeAdminModeCookie(admin)
+    onClose()
+    router.push(admin ? '/dashboard/admin' : '/dashboard')
+  }
 
   return (
     <div className={`jm-more${open ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label="Plus" aria-hidden={!open}>
@@ -69,7 +81,14 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
           </Link>
         </div>
 
-        {usable.length > 1 && (
+        {isAdmin && (
+          <div className="jm-more-mode" role="group" aria-label="Mode">
+            <button type="button" className={!adminMode ? 'on' : ''} aria-pressed={!adminMode} tabIndex={open ? 0 : -1} onClick={() => switchMode(false)}>Hôte</button>
+            <button type="button" className={adminMode ? 'on' : ''} aria-pressed={adminMode} tabIndex={open ? 0 : -1} onClick={() => switchMode(true)}>Admin</button>
+          </div>
+        )}
+
+        {!adminMode && usable.length > 1 && (
           <div className="jm-more-spaces" role="group" aria-label="Changer d’espace">
             {usable.map(s => {
               const I = SPACE_ICONS[s.key]
@@ -101,18 +120,6 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
         ))}
 
         <div className="jm-more-group">
-          {isAdmin && (
-            <button type="button" className="jm-more-row" tabIndex={open ? 0 : -1} onClick={() => {
-              try { localStorage.setItem('admin-mode', 'true') } catch { /* stockage indisponible */ }
-              writeAdminModeCookie(true)
-              onClose()
-              router.push('/dashboard/admin')
-            }}>
-              <Gear size={23} className="jm-more-ic" />
-              <span className="jm-more-l">Passer en mode admin</span>
-              <CaretRight size={16} className="jm-more-chev" />
-            </button>
-          )}
           <button type="button" className="jm-more-row" tabIndex={open ? 0 : -1} onClick={() => { onClose(); onSignOut() }}>
             <SignOut size={23} className="jm-more-ic" />
             <span className="jm-more-l">Se déconnecter</span>
@@ -143,6 +150,10 @@ const CSS = `
   .jm-more-plan { font-size: 14px; color: var(--text-3); }
   .jm-more-set { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-2); }
   [data-theme="light"] .jm-more-set { background: var(--bg-2); }
+  .jm-more-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 4px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
+  .jm-more-mode button { height: 42px; border-radius: 10px; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .jm-more-mode button.on { background: var(--accent-text); color: var(--bg); }
+  .jm-more-mode button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   .jm-more-spaces { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 4px 16px; }
   .jm-more-space { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text-2); border: 1px solid var(--border); }
   .jm-more-space.on { background: var(--accent-bg-2); color: var(--accent-text); border: 1px solid var(--accent-border); }

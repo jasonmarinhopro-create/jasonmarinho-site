@@ -289,7 +289,10 @@ function PublishBar({ narrow, count, names, saveStatus, saveError, publish, isAc
       </div>
     )
   }
-  if (publish.kind === 'done' && count === 0) {
+  // Fiche pas encore en ligne : pas de message « Enregistré… » (Jason, 29/11/2026 :
+  // « pas nécessaire ») ; on retombe sur la barre calme (rien sur téléphone).
+  const quietDone = publish.kind === 'done' && !publish.live && !publish.rebuildFailed && !publish.warning
+  if (publish.kind === 'done' && count === 0 && !quietDone) {
     return (
       <div style={{ ...b.ok, ...fixed }} role="status">
         <CheckCircle size={20} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0 }} />
@@ -298,7 +301,7 @@ function PublishBar({ narrow, count, names, saveStatus, saveError, publish, isAc
             ? <><strong>Enregistré.</strong> La mise à jour du site n’a pas pu partir : réessaie dans quelques minutes.</>
             : publish.live
               ? <><strong>C’est parti.</strong> Ta fiche publique change d’ici quelques minutes (15 au plus).</>
-              : <><strong>Enregistré.</strong> Ta fiche apparaîtra avec ces informations dès qu’elle sera en ligne.</>}
+              : null}
           {publish.warning && <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text-2)' }}>{publish.warning}</span>}
         </span>
         {publish.live && publicUrl && !narrow && (

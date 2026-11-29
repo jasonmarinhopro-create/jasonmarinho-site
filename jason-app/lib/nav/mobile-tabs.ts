@@ -9,8 +9,8 @@
 // investisseurs = Accueil, Villes, + (Estimer un bien), Rentabilité, Plus.
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 
-export type TabIcon = 'home' | 'calendar' | 'formations' | 'fiche' | 'demandes' | 'clients' | 'menages' | 'villes' | 'rentabilite'
-export type ActionIcon = 'reservation' | 'contrat' | 'voyageur' | 'verifier' | 'finances' | 'logement' | 'devis' | 'client' | 'partager' | 'stats'
+export type TabIcon = 'home' | 'calendar' | 'formations' | 'fiche' | 'demandes' | 'clients' | 'menages' | 'villes' | 'rentabilite' | 'overview' | 'qg' | 'users'
+export type ActionIcon = 'reservation' | 'contrat' | 'voyageur' | 'verifier' | 'finances' | 'logement' | 'devis' | 'client' | 'partager' | 'stats' | 'ventes' | 'trafic' | 'provenance' | 'sante'
 
 export interface MobileTab {
   href: string
@@ -28,6 +28,7 @@ export type MobileSpace =
   | { kind: 'host' }
   | { kind: 'pro'; pro: ProKind }
   | { kind: 'investor' }
+  | { kind: 'admin' }
 
 export interface MobileNav {
   space: MobileSpace
@@ -36,6 +37,10 @@ export interface MobileNav {
   actions: MobileAction[]
   /** Point sur l'onglet Plus (contrats à traiter) */
   plusDot: boolean
+  /** Bouton du milieu : « + » (actions) ou graphique (admin : voir les chiffres) */
+  center?: 'plus' | 'chart'
+  /** Titre de la feuille du bouton du milieu */
+  sheetTitle?: string
 }
 
 const PRO_BY_SLUG: Record<string, ProKind> = { photographe: 'photographer', menage: 'cleaner', depannage: 'depannage' }
@@ -43,7 +48,9 @@ const PRO_BY_SLUG: Record<string, ProKind> = { photographe: 'photographer', mena
 /** Espace ouvert d'après l'adresse (même règle que le menu de gauche) ; null = pas de barre */
 export function mobileSpace(pathname: string): MobileSpace | null {
   if (!pathname.startsWith('/dashboard')) return null
-  if (pathname.startsWith('/dashboard/admin')) return null
+  // Mode admin (29/11/2026, Jason : « revoir la partie admin avec ce menu en bas ») :
+  // les pages admin vérifient le rôle côté serveur
+  if (pathname.startsWith('/dashboard/admin')) return { kind: 'admin' }
   const pro = /^\/dashboard\/ma-fiche-(photographe|menage|depannage)(\/|$)/.exec(pathname)
   if (pro) return { kind: 'pro', pro: PRO_BY_SLUG[pro[1]] }
   if (pathname.startsWith('/dashboard/investir')) return { kind: 'investor' }
@@ -54,9 +61,32 @@ export function mobileNav(pathname: string, opts: {
   contratsTodo?: number
   hasLogement?: boolean
   demandes?: Partial<Record<ProKind, number>>
+  qgCount?: number
 } = {}): MobileNav | null {
   const space = mobileSpace(pathname)
   if (!space) return null
+
+  if (space.kind === 'admin') {
+    // Priorités de l'admin : la vue d'ensemble, les demandes à traiter (QG),
+    // les comptes ; le bouton du milieu ouvre les chiffres (idée de Jason).
+    return {
+      space,
+      tabs: [
+        { href: '/dashboard/admin', label: 'Accueil', icon: 'overview', match: ['/dashboard/admin'], exact: true },
+        { href: '/dashboard/admin/qg', label: 'QG', icon: 'qg', match: ['/dashboard/admin/qg', '/dashboard/admin/demandes'], count: opts.qgCount ?? 0 },
+        { href: '/dashboard/admin/membres', label: 'Comptes', icon: 'users', match: ['/dashboard/admin/membres', '/dashboard/admin/pros', '/dashboard/admin/investisseurs', '/dashboard/admin/photographes', '/dashboard/admin/menage', '/dashboard/admin/depannage'] },
+      ],
+      actions: [
+        { href: '/dashboard/admin/ventes', label: 'Ventes', hint: 'Revenus et objectifs', icon: 'ventes' },
+        { href: '/dashboard/admin/visibilite', label: 'Trafic & SEO', hint: 'Google et visites', icon: 'trafic' },
+        { href: '/dashboard/admin/provenance', label: 'Provenance', hint: 'D’où viennent les inscrits', icon: 'provenance' },
+        { href: '/dashboard/admin/sante', label: 'État de santé', hint: 'Paiements, e-mails, tâches', icon: 'sante' },
+      ],
+      plusDot: false,
+      center: 'chart',
+      sheetTitle: 'Voir les chiffres',
+    }
+  }
 
   if (space.kind === 'pro') {
     const base = METIERS[space.pro].espace
@@ -134,7 +164,7 @@ export function activeTab(nav: MobileNav, pathname: string): number {
 // ── Page « Plus » (29/11/2026, Jason : « comme sur la capture, elle doit
 // prendre toute la page ») : les pages du menu de gauche qui ne sont pas dans
 // la barre, en groupes séparés par un trait, puis le compte.
-export type MoreIcon = 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
+export type MoreIcon = 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
   | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations'
 export interface MoreItem { href: string; label: string; icon: MoreIcon; count?: number; dot?: boolean }
 
@@ -145,6 +175,25 @@ const ACCOUNT: MoreItem[] = [
 ]
 
 export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; hasNewActualites?: boolean; proNewActus?: boolean } = {}): MoreItem[][] {
+  if (space.kind === 'admin') {
+    return [
+      [
+        { href: '/dashboard/admin/membres', label: 'Hôtes', icon: 'hotes' },
+        { href: '/dashboard/admin/pros', label: 'Pros', icon: 'pros' },
+        { href: '/dashboard/admin/investisseurs', label: 'Investisseurs', icon: 'investisseurs' },
+      ],
+      [
+        { href: '/dashboard/admin/visibilite', label: 'Trafic & SEO', icon: 'trouver' },
+        { href: '/dashboard/admin/prospection', label: 'Prospection', icon: 'prospection' },
+        { href: '/dashboard/admin/social', label: 'Réseaux sociaux', icon: 'social' },
+      ],
+      [
+        { href: '/dashboard/admin/ventes', label: 'Ventes', icon: 'ventes' },
+        { href: '/dashboard/admin/sante', label: 'État de santé', icon: 'sante' },
+      ],
+      [{ href: '/dashboard/profil', label: 'Mon compte', icon: 'compte' }],
+    ]
+  }
   if (space.kind === 'pro') {
     const base = METIERS[space.pro].espace
     const first: MoreItem[] = [

@@ -18,7 +18,8 @@ import { usePathname } from 'next/navigation'
 import {
   HouseSimple, CalendarBlank, GraduationCap, List, Plus, Tray, AddressBook, CalendarCheck,
   IdentificationCard, MapTrifold, Calculator, Signature, Users, ShieldCheck, CurrencyEur, House,
-  Receipt, UserPlus, ShareNetwork, PresentationChart, X,
+  Receipt, UserPlus, ShareNetwork, PresentationChart, X, SquaresFour, UsersThree,
+  ChartLineUp, Binoculars, LinkSimple, Heartbeat,
 } from '@phosphor-icons/react/dist/ssr'
 import { mobileNav, activeTab, moreSections, type TabIcon, type ActionIcon } from '@/lib/nav/mobile-tabs'
 import MobileMore from './MobileMore'
@@ -30,10 +31,12 @@ type Icon = typeof HouseSimple
 const TAB_ICONS: Record<TabIcon, Icon> = {
   home: HouseSimple, calendar: CalendarBlank, formations: GraduationCap, fiche: IdentificationCard,
   demandes: Tray, clients: AddressBook, menages: CalendarCheck, villes: MapTrifold, rentabilite: Calculator,
+  overview: SquaresFour, qg: ShieldCheck, users: UsersThree,
 }
 const ACTION_ICONS: Record<ActionIcon, Icon> = {
   reservation: CalendarBlank, contrat: Signature, voyageur: Users, verifier: ShieldCheck, finances: CurrencyEur,
   logement: House, devis: Receipt, client: UserPlus, partager: ShareNetwork, stats: PresentationChart,
+  ventes: ChartLineUp, trafic: Binoculars, provenance: LinkSimple, sante: Heartbeat,
 }
 
 /** Champ qui ouvre le clavier du téléphone */
@@ -45,7 +48,8 @@ function opensKeyboard(el: EventTarget | null): boolean {
   return false
 }
 
-export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, pathnameForPreview, userName, planLabel, spaces, isAdmin, hasNewActualites, proNewActus, onSignOut }: {
+export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, pathnameForPreview, userName, planLabel, spaces, isAdmin, hasNewActualites, proNewActus, onSignOut, qgCount = 0 }: {
+  qgCount?: number
   userName?: string
   planLabel?: string
   spaces?: UserSpace[]
@@ -66,7 +70,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
   const [keyboard, setKeyboard] = useState(false)
   const [preview, setPreview] = useState(false)
 
-  const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes }), [pathname, contratsTodo, hasLogement, demandes])
+  const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes, qgCount }), [pathname, contratsTodo, hasLogement, demandes, qgCount])
   const active = nav ? (more ? 3 : activeTab(nav, pathname)) : -1
   const shown = !!nav && !preview
 
@@ -107,7 +111,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
   const left = (i: number) => `calc(${i} * (100% - 84px) / 4 + ${i >= 2 ? '84px' : '0px'} + (100% - 84px) / 8 - 26px)`
   const slots = [nav.tabs[0], nav.tabs[1], null, nav.tabs[2]]
 
-  const spaceKey: UserSpace['key'] = nav.space.kind === 'pro' ? nav.space.pro : nav.space.kind
+  const spaceKey: UserSpace['key'] | 'admin' = nav.space.kind === 'pro' ? nav.space.pro : nav.space.kind
   return (
     <>
       <InlineStyle css={CSS} />
@@ -124,8 +128,8 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
       />
       <div className={`jm-tb-dim${sheet ? ' on' : ''}`} onClick={() => setSheet(false)} aria-hidden />
       {!single && (
-        <div className={`jm-tb-sheet${sheet ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label="Que veux-tu faire ?" aria-hidden={!sheet}>
-          <span className="jm-tb-sheet-t">Que veux-tu faire ?</span>
+        <div className={`jm-tb-sheet${sheet ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label={nav.sheetTitle ?? 'Que veux-tu faire ?'} aria-hidden={!sheet}>
+          <span className="jm-tb-sheet-t">{nav.sheetTitle ?? 'Que veux-tu faire ?'}</span>
           <div className="jm-tb-acts">
             {nav.actions.map(a => {
               const I = ACTION_ICONS[a.icon]
@@ -180,8 +184,8 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
             <Plus size={24} weight="bold" />
           </Link>
         ) : (
-          <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => { setMore(false); setSheet(o => !o) }} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : 'Que veux-tu faire ?'}>
-            {sheet ? <X size={22} weight="bold" /> : <Plus size={24} weight="bold" />}
+          <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => { setMore(false); setSheet(o => !o) }} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : (nav.sheetTitle ?? 'Que veux-tu faire ?')}>
+            {sheet ? <X size={22} weight="bold" /> : nav.center === 'chart' ? <ChartLineUp size={23} weight="bold" /> : <Plus size={24} weight="bold" />}
           </button>
         )}
         <div className="jm-tb-safe" aria-hidden />
@@ -202,7 +206,11 @@ const CSS = `
   }
   [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
   [data-theme="amoled"] .jm-tb { --tb-bg: #0a0a0a; }
-  .jm-tb.kb { transform: translateY(calc(100% + 30px)); }
+  .jm-tb.kb { transform: translateY(calc(100% + 170px)); }
+  /* Navigateurs intégrés (app Google, Instagram…) : quand leur barre d'outils se
+     replie, un espace apparaissait sous la barre avec la page dessous. Le fond
+     se prolonge vers le bas pour le combler (29/11/2026). */
+  .jm-tb::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 140px; background: var(--tb-bg); pointer-events: none; }
   .jm-tb-shape { display: flex; height: 60px; filter: drop-shadow(0 -4px 14px rgba(0,0,0,.06)); }
   .jm-tb-side { flex: 1; background: var(--tb-bg); border-top: 1px solid var(--tb-line); }
   .jm-tb-notch { flex: none; display: block; margin: 0 -0.5px; }

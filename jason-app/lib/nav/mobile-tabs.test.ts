@@ -8,9 +8,17 @@ describe('mobileSpace', () => {
     expect(mobileSpace('/dashboard/ma-fiche-photographe')).toEqual({ kind: 'pro', pro: 'photographer' })
     expect(mobileSpace('/dashboard/investir/estimateur')).toEqual({ kind: 'investor' })
   })
-  it('pas de barre en admin ni hors du dashboard', () => {
-    expect(mobileSpace('/dashboard/admin/pros')).toBeNull()
+  it('mode admin sur les pages admin, pas de barre hors du dashboard', () => {
+    expect(mobileSpace('/dashboard/admin/pros')).toEqual({ kind: 'admin' })
     expect(mobileSpace('/sign/abc')).toBeNull()
+  })
+  it('admin : QG avec sa pastille, bouton du milieu = les chiffres, Comptes allumé sur Pros', () => {
+    const a = mobileNav('/dashboard/admin', { qgCount: 3 })!
+    expect(a.tabs.map(t => t.label)).toEqual(['Accueil', 'QG', 'Comptes'])
+    expect(a.tabs[1].count).toBe(3)
+    expect(a.center).toBe('chart')
+    expect(activeTab(a, '/dashboard/admin/pros')).toBe(2)
+    expect(activeTab(a, '/dashboard/admin/prospection')).toBe(3)
   })
 })
 
