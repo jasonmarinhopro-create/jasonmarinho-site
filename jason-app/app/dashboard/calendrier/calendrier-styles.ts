@@ -457,8 +457,10 @@ export const s: Record<string, React.CSSProperties> = {
     textTransform: 'uppercase' as const,
     marginBottom: '5px',
   },
+  dateGrid: { display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '8px 10px', alignItems: 'center' },
+  dateLbl: { fontSize: '11px', fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.4px', textTransform: 'uppercase', minWidth: '58px' },
   dateRow: {
-    display: 'grid', gridTemplateColumns: '1fr auto 1fr',
+    display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
     gap: '4px', alignItems: 'center',
   },
   rowArrow: {

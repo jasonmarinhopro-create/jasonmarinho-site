@@ -64,24 +64,24 @@ export default function SearchableCombobox({
           display: 'flex', alignItems: 'center', gap: '8px',
           padding: '9px 12px',
           background: 'var(--bg-2)',
-          border: `1.5px solid ${open ? 'var(--accent-text)' : value ? 'var(--accent-border)' : 'var(--border)'}`,
+          border: `1px solid ${open ? 'var(--accent-border-2)' : 'var(--border)'}`,
           borderRadius: '10px',
           cursor: 'text',
           minHeight: '40px',
           transition: 'border-color 0.15s, box-shadow 0.15s',
-          boxShadow: open ? '0 0 0 3px var(--accent-bg-2)' : 'none',
         }}
       >
         {open ? (
           <input
             ref={inputRef}
+            className="no-ring"
             autoFocus={autoFocus}
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Rechercher…"
             style={{
               border: 'none', background: 'transparent', flex: 1,
-              outline: 'none', fontSize: '13.5px', color: 'var(--text)',
+              outline: 'none', boxShadow: 'none', fontSize: '13.5px', color: 'var(--text)',
               fontFamily: 'inherit',
             }}
             onClick={e => e.stopPropagation()}

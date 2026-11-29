@@ -848,7 +848,8 @@ export default function CalendrierView({
   // ── form helpers
   function resetSejourFields() {
     setFVoyageurId('')
-    setFLogementId('')
+    // Un seul logement : choisi d'office (29/11/2026, Jason)
+    setFLogementId(logementOptions.length === 1 ? logementOptions[0].id : '')
     setFMontant('')
     setSejourError(null)
   }
@@ -1193,8 +1194,8 @@ export default function CalendrierView({
                           ...CELL_SHAPE,
                           opacity: !inMonth ? 0.4 : isPast ? 0.6 : 1,
                           userSelect: 'none', position: 'relative',
-                          background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag ? 'rgba(255,213,107,0.16)' : isInSelRange ? 'rgba(255,213,107,0.10)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
-                          outline: isInDrag ? '1.5px solid rgba(183,121,31,0.45)' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
+                          background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag ? 'var(--accent-bg-2)' : isInSelRange ? 'var(--accent-bg)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
+                          outline: isInDrag ? '1.5px solid var(--accent-border-2)' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
                         }}
                       >
                         {/* Day number, always at top */}
@@ -2053,13 +2054,6 @@ export default function CalendrierView({
 
             return (
             <div style={s.form}>
-              {/* Barre d'accent colorée selon la catégorie sélectionnée */}
-              <div style={{
-                height: '3px', borderRadius: '0 0 3px 3px',
-                background: CAT[fCat]?.color ?? 'var(--accent-text)',
-                margin: '-16px -16px 2px', transition: 'background 0.2s',
-              }} />
-
               {/* Catégories — placées en haut quand on crée (le choix conditionne le formulaire) */}
               {!editing && (
                 <div style={s.catRow}>
@@ -2085,6 +2079,24 @@ export default function CalendrierView({
                   })}
                 </div>
               )}
+
+              {/* Dates en premier (29/11/2026, Jason) : une ligne par date, libellé
+                  à gauche ; deux dates côte à côte débordaient du panneau. */}
+              <div style={s.dateGrid}>
+                <span style={s.dateLbl}>{isSejour ? 'Arrivée' : 'Début'}</span>
+                <CalendarInput
+                  value={fStartDate}
+                  onChange={v => { setFStartDate(v); if (fEndDate < v) setFEndDate(v) }}
+                  placeholder={isSejour ? 'Arrivée' : 'Date début'}
+                  disabled={!!editing}
+                />
+                <span style={s.dateLbl}>{isSejour ? 'Départ' : 'Fin'}</span>
+                <CalendarInput
+                  value={fEndDate}
+                  onChange={setFEndDate}
+                  placeholder={isSejour ? 'Départ' : 'Date fin'}
+                />
+              </div>
 
               {/* Titre — uniquement pour ménage/rdv/tâche */}
               {!isSejour && (
@@ -2151,28 +2163,12 @@ export default function CalendrierView({
                 </>
               )}
 
-              {/* Plage de dates — toujours visible */}
-              <div className="cal-date-row" style={s.dateRow}>
-                <CalendarInput
-                  value={fStartDate}
-                  onChange={v => { setFStartDate(v); if (fEndDate < v) setFEndDate(v) }}
-                  placeholder={isSejour ? 'Arrivée' : 'Date début'}
-                  disabled={!!editing}
-                />
-                <span className="cal-row-arrow" style={s.rowArrow}>→</span>
-                <CalendarInput
-                  value={fEndDate}
-                  onChange={setFEndDate}
-                  placeholder={isSejour ? 'Départ' : 'Date fin'}
-                />
-              </div>
-
               {/* Heures — uniquement pour ménage/rdv/tâche */}
               {!isSejour && (
                 <div className="cal-date-row" style={s.dateRow}>
-                  <TimePickerInput value={fStart} onChange={setFStart} placeholder="Heure début" />
+                  <TimePickerInput value={fStart} onChange={setFStart} placeholder="Début" />
                   <span className="cal-row-arrow" style={s.rowArrow}>→</span>
-                  <TimePickerInput value={fEnd} onChange={setFEnd} placeholder="Heure fin" />
+                  <TimePickerInput value={fEnd} onChange={setFEnd} placeholder="Fin" />
                 </div>
               )}
 
