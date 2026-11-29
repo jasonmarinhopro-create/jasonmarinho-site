@@ -10,9 +10,10 @@ import {
   CalendarBlank,
   ArrowRight, Newspaper,
   GraduationCap, Trophy, Flame,
-  Camera, Sparkle, SignIn, SignOut, UsersThree, PaperPlaneTilt,
+  Camera, Sparkle, SignIn, SignOut, UsersThree, PaperPlaneTilt, ChatCircleDots,
 } from '@phosphor-icons/react/dist/ssr'
 import HubHero, { HeroEm, heroCard, heroCta } from '@/components/dashboard/HubHero'
+import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { type SetupStep } from './SetupChecklist'
 import StartCard, { SKIP_CALENDAR_KEY } from './StartCard'
@@ -740,9 +741,31 @@ export default async function DashboardPage() {
     )
   }
 
+  // Résumé de la journée : bandeau (ordinateur) et en-tête court (téléphone)
+  const daySummary = (() => {
+            const ta = todayArrivals.length
+            const td = todayDepartures.length
+            const ac = activeStays.length
+            if (isNewHost) return 'Bienvenue dans ton espace. Suis la liste ci-dessus pour démarrer : chaque étape prend quelques minutes.'
+            if (ta > 0 || td > 0) {
+              const parts = []
+              if (ta > 0) parts.push(`${ta} arrivée${pl(ta)} aujourd'hui`)
+              if (td > 0) parts.push(`${td} départ${pl(td)} aujourd'hui`)
+              if (actionsCount > 0) parts.push(`${actionsCount} action${pl(actionsCount)} à traiter`)
+              return parts.join(' · ')
+            }
+            if (actionsCount > 0) {
+              return `${actionsCount} action${pl(actionsCount)} à traiter${weekArrivals.length > 0 ? ` · ${weekArrivals.length} arrivée${pl(weekArrivals.length)} cette semaine` : ''}`
+            }
+            if (weekArrivals.length > 0) return `Aucune arrivée aujourd'hui · ${weekArrivals.length} prévue${pl(weekArrivals.length)} cette semaine`
+            if (ac > 0) return `${ac} séjour${pl(ac)} en cours. Tout est en ordre.`
+            return 'Aucun séjour prévu cette semaine. Profite de ce calme pour préparer la suite.'
+          })()
+
   return (
     <>
       <div style={s.page} className="dash-page">
+        <InlineStyle css={HOME_MOBILE_CSS} />
 
         {/* ── Visite guidée : 1ère visite uniquement (DB + localStorage) */}
         <OnboardingTour
@@ -767,29 +790,19 @@ export default async function DashboardPage() {
         {/* ── En-tête (DA sept. 2026) : bandeau vert HubHero, ta journée à
               gauche, tes chiffres du mois à droite (avant : carte vert foncé
               + pastilles, et les chiffres éparpillés plus bas). */}
+        {/* ── Téléphone (29/11/2026, maquette validée par Jason) : en-tête court,
+              cartes courtes ; pas de calendrier ici (onglet Calendrier juste à côté) */}
+        <div className="home-m home-m-hello">
+          <h1 style={s.mHello}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
+          <p style={s.mSummary}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })} · {daySummary}</p>
+        </div>
+
+        <div className="home-d">
         <HubHero
           eyebrowIcon={<CalendarBlank size={14} weight="fill" />}
           eyebrow={new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}
           title={<>{getGreeting()}{firstName ? <>, <HeroEm>{firstName}</HeroEm></> : null}</>}
-          desc={(() => {
-            const ta = todayArrivals.length
-            const td = todayDepartures.length
-            const ac = activeStays.length
-            if (isNewHost) return 'Bienvenue dans ton espace. Suis la liste ci-dessus pour démarrer : chaque étape prend quelques minutes.'
-            if (ta > 0 || td > 0) {
-              const parts = []
-              if (ta > 0) parts.push(`${ta} arrivée${pl(ta)} aujourd'hui`)
-              if (td > 0) parts.push(`${td} départ${pl(td)} aujourd'hui`)
-              if (actionsCount > 0) parts.push(`${actionsCount} action${pl(actionsCount)} à traiter`)
-              return parts.join(' · ')
-            }
-            if (actionsCount > 0) {
-              return `${actionsCount} action${pl(actionsCount)} à traiter${weekArrivals.length > 0 ? ` · ${weekArrivals.length} arrivée${pl(weekArrivals.length)} cette semaine` : ''}`
-            }
-            if (weekArrivals.length > 0) return `Aucune arrivée aujourd'hui · ${weekArrivals.length} prévue${pl(weekArrivals.length)} cette semaine`
-            if (ac > 0) return `${ac} séjour${pl(ac)} en cours. Tout est en ordre.`
-            return 'Aucun séjour prévu cette semaine. Profite de ce calme pour préparer la suite.'
-          })()}
+          desc={daySummary}
           aside={!isNewHost ? (
             <div style={{ ...heroCard, width: '100%' }}>
               <div style={s.asideTitle}>Ce mois-ci</div>
@@ -840,6 +853,7 @@ export default async function DashboardPage() {
             </div>
           )}
         </HubHero>
+        </div>
 
         {/* Demande d'avis Google, une fois, dès qu'un contrat est signé */}
         {(contracts ?? []).some((c: { statut?: string }) => c.statut === 'signe') && <ReviewPrompt />}
@@ -865,9 +879,87 @@ export default async function DashboardPage() {
             {/* Révision des formations : questions répondues il y a 7 jours (rien sinon) */}
             <Suspense fallback={null}><RevisionCard userId={userId} /></Suspense>
 
+            {/* ── Téléphone : ce mois-ci, formation à reprendre, le reste en liste */}
+            {!isNewHost && (
+              <Link href="/dashboard/finances/revenus" prefetch={false} className="home-m" style={{ ...s.card, ...s.mCard }}>
+                <span style={s.mCardHead}><span style={s.mCardTitle}>Ce mois-ci</span><span style={s.mCardLink}>Mes finances</span></span>
+                <span style={s.mKpis}>
+                  <span style={s.mKpi}><b style={s.mKpiNum}>{fmtEur(revenusThisMois)}</b><span style={s.mKpiLbl}>encaissés</span>
+                    {ecartMois !== null && prevPeriod && <span style={{ fontSize: 11, fontWeight: 700, color: ecartMois >= 0 ? 'var(--accent-text)' : 'var(--danger)' }}>{ecartMois >= 0 ? '+' : ''}{ecartMois} %</span>}
+                  </span>
+                  <span style={s.mKpi}><b style={s.mKpiNum}>{fmtEur(revenuPrevisionnel)}</b><span style={s.mKpiLbl}>déjà réservés</span></span>
+                  {objectifAnnuel !== null && objectifAnnuel > 0
+                    ? <span style={s.mKpi}><b style={s.mKpiNum}>{objectifPct} %</b><span style={s.mKpiLbl}>objectif {yearPfx}</span></span>
+                    : <span style={s.mKpi}><b style={{ ...s.mKpiNum, fontSize: 13, color: 'var(--accent-text)' }}>Fixer</b><span style={s.mKpiLbl}>mon objectif</span></span>}
+                </span>
+                {objectifAnnuel !== null && objectifAnnuel > 0 && (
+                  <span style={s.objectifBar}>
+                    <span style={{ ...s.objectifFill, display: 'block', width: `${objectifPct}%`, background: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F' }} />
+                    <span style={{ position: 'absolute', top: 0, bottom: 0, left: `${expectedPct}%`, width: '2px', background: 'var(--text-3)', opacity: 0.6 }} />
+                  </span>
+                )}
+              </Link>
+            )}
+
+            <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} className="home-m" style={{ ...s.card, ...s.mCard }}>
+              <span style={s.mCardHead}><span style={s.mCardTitle}>{formationInProgressData ? 'Reprendre ma formation' : 'Formations'}</span><span style={s.mCardLink}>Tout voir</span></span>
+              <span style={s.mRow}>
+                <span style={s.mRowIcon}><GraduationCap size={17} weight="fill" color="var(--accent-text)" /></span>
+                <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                  <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--text)' }}>{formationInProgressData ? formationInProgressData.title : 'Apprends à mieux louer, en leçons courtes'}</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>
+                    {formationInProgressData ? `${formationInProgressData.completedCount} leçon${formationInProgressData.completedCount > 1 ? 's' : ''} sur ${formationInProgressData.lessonsCount}` : 'Prix, annonce, fiscalité, voyageurs…'}
+                  </span>
+                </span>
+                <ArrowRight size={14} weight="bold" color="var(--text-3)" />
+              </span>
+              {formationInProgressData && <span style={s.learnerProgressBar}><span style={{ ...s.learnerProgressFill, display: 'block', width: `${formationInProgressData.progress}%` }} /></span>}
+            </Link>
+
+            <section className="home-m" style={{ ...s.card, ...s.mCard }} aria-label="Pour aller plus loin">
+              <span style={s.mCardTitle}>Pour aller plus loin</span>
+              <details className="home-m-plat">
+                <summary style={s.mRow}>
+                  <span style={s.mRowIcon}><ChatCircleDots size={17} weight="fill" color="var(--accent-text)" /></span>
+                  <span style={{ flex: 1, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Mes plateformes</span>
+                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>Messageries</span>
+                </summary>
+                <div style={{ paddingTop: 10 }}>
+                  <MesPlateformesWidget
+                    initialData={{
+                      inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
+                      inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
+                      inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
+                      inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
+                      inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
+                      inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
+                      custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
+                    }}
+                  />
+                </div>
+              </details>
+              <Link href="/dashboard/visibilite/facebook" style={{ ...s.mRow, ...s.mRowLine }}>
+                <span style={s.mRowIcon}><UsersThree size={17} weight="fill" color="var(--accent-text)" /></span>
+                <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Groupes Facebook'}</span>
+                <span style={{ fontSize: 12, color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{joinedCount > 0 ? `${totalReach.toLocaleString('fr-FR')} membres` : 'Sans commission'}</span>
+              </Link>
+              <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={{ ...s.mRow, ...s.mRowLine }}>
+                <span style={s.mRowIcon}><PaperPlaneTilt size={17} weight="fill" color="var(--accent-text)" /></span>
+                <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Trouver un pro</span>
+                <span style={{ fontSize: 12, color: 'var(--text-3)' }}>Ménage, photo, dépannage</span>
+              </a>
+              {learnerLevel && (
+                <Link href="/dashboard/formations?onglet=moi" prefetch={false} style={{ ...s.mRow, ...s.mRowLine }}>
+                  <span style={s.mRowIcon}><Trophy size={17} weight="fill" color="var(--accent-text)" /></span>
+                  <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Mon apprentissage</span>
+                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>{learnerLevel.label}</span>
+                </Link>
+              )}
+            </section>
+
             {/* Prochaines arrivées et départs (14 jours) */}
             {!isNewHost && (
-              <section style={s.card}>
+              <section style={s.card} className="home-d">
                 <div style={s.cardHead}>
                   <h3 style={s.cardTitle}>Prochaines arrivées et départs</h3>
                   <Link href="/dashboard/calendrier" style={s.upcomingLink}>
@@ -920,7 +1012,7 @@ export default async function DashboardPage() {
             {/* Actualités du secteur : dans la colonne principale (avant : seules
                 en bas de page, avec un grand vide à gauche au-dessus) */}
             {latestNews.length > 0 && (
-              <section style={s.card}>
+              <section style={s.card} className="home-d">
                 <div style={s.cardHead}>
                   <h3 style={{ ...s.cardTitle, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                     <Newspaper size={17} color="var(--accent-text)" weight="duotone" />
@@ -944,7 +1036,7 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          <aside style={s.colSide}>
+          <aside style={s.colSide} className="home-d">
             {/* Mes plateformes : accès rapide aux messageries (Airbnb, Booking…) */}
             <MesPlateformesWidget
               initialData={{
@@ -1052,6 +1144,18 @@ export default async function DashboardPage() {
   )
 }
 
+// Accueil sur téléphone (29/11/2026) : sous 768 px, cartes courtes (.home-m),
+// bandeau, prochaines arrivées, actualités et colonne de droite masqués (.home-d).
+const HOME_MOBILE_CSS = `
+.home-m { display: none !important; }
+@media (max-width: 768px) {
+  .home-d { display: none !important; }
+  .home-m { display: flex !important; }
+  .home-m-hello { flex-direction: column; padding: 4px 2px 0; }
+  .home-m-plat summary::-webkit-details-marker { display: none; }
+}
+`
+
 // ── Sub-components ────────────────────────────────────────────────────────────
 
 // Couleurs de la marque uniquement (pas de bleu ni de violet sur les pages
@@ -1145,6 +1249,20 @@ const s: Record<string, React.CSSProperties> = {
 
   // ── Deux colonnes (flex-wrap, sans position collante) ───────────────────
   cols:    { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
+  // Téléphone (29/11/2026)
+  mHello: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 28, lineHeight: 1.1, margin: 0, color: 'var(--text)' },
+  mSummary: { margin: '4px 0 0', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.45 },
+  mCard: { display: 'flex', flexDirection: 'column', gap: 10, textDecoration: 'none', color: 'inherit' },
+  mCardHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 },
+  mCardTitle: { fontSize: 15, fontWeight: 700, color: 'var(--text)' },
+  mCardLink: { fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)' },
+  mKpis: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 },
+  mKpi: { display: 'flex', flexDirection: 'column', gap: 1, padding: '9px 10px', borderRadius: 12, background: 'var(--surface-2)', minWidth: 0 },
+  mKpiNum: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 18, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+  mKpiLbl: { fontSize: 11.5, color: 'var(--text-3)', lineHeight: 1.25 },
+  mRow: { display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, textDecoration: 'none', color: 'inherit', cursor: 'pointer', listStyle: 'none' },
+  mRowLine: { borderTop: '1px solid var(--border)', paddingTop: 8 },
+  mRowIcon: { width: 34, height: 34, borderRadius: 10, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg)' },
   colMain: { flex: '999 1 560px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 },
   colSide: { flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 },
 

@@ -7,13 +7,13 @@
 // un trait, changement d'espace, mode admin, déconnexion en bas.
 // Contenu : moreSections (lib/nav/mobile-tabs.ts, testé).
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
   UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
-  CaretRight, SlidersHorizontal, SignOut, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
+  CaretRight, SlidersHorizontal, SignOut, DeviceMobile, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase,
 } from '@phosphor-icons/react/dist/ssr'
 import type { MoreIcon, MoreItem } from '@/lib/nav/mobile-tabs'
 import type { UserSpace } from '@/lib/queries/spaces'
@@ -43,6 +43,12 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
   onSignOut: () => void
 }) {
   const router = useRouter()
+  // Carte « Installer l'app » : seulement dans le navigateur (pas dans l'app installée)
+  const [installable, setInstallable] = useState(false)
+  useEffect(() => {
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (window.navigator as Navigator & { standalone?: boolean }).standalone === true
+    setInstallable(!standalone)
+  }, [])
   const scroller = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -80,6 +86,17 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
             <SlidersHorizontal size={20} />
           </Link>
         </div>
+
+        {installable && (
+          <Link href="/installer" prefetch={false} className="jm-more-install" tabIndex={open ? 0 : -1} onClick={onClose}>
+            <span className="jm-more-install-ic"><DeviceMobile size={20} weight="fill" /></span>
+            <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 }}>
+              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>Installer l’app</span>
+              <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>Ton espace en un tap depuis l’écran d’accueil</span>
+            </span>
+            <CaretRight size={16} className="jm-more-chev" />
+          </Link>
+        )}
 
         {isAdmin && (
           <div className="jm-more-mode" role="group" aria-label="Mode">
@@ -150,6 +167,9 @@ const CSS = `
   .jm-more-plan { font-size: 14px; color: var(--text-3); }
   .jm-more-set { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-2); }
   [data-theme="light"] .jm-more-set { background: var(--bg-2); }
+  .jm-more-install { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 12px 14px; border-radius: 16px; background: var(--accent-bg); border: 1px solid var(--accent-border); text-decoration: none; }
+  .jm-more-install-ic { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--accent-text); color: var(--bg); }
+  .jm-more-install:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   .jm-more-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 4px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
   .jm-more-mode button { height: 42px; border-radius: 10px; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: background .2s ease, color .2s ease; }
   .jm-more-mode button.on { background: var(--accent-text); color: var(--bg); }

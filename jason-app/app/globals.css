@@ -1868,7 +1868,9 @@ a { color: inherit; }
   /* Marge du bas, pas de pseudo-élément : un ::after de 72 px faisait de .dash-main
      un bloc défilant (overflow-x hidden) qui prenait le 1er geste du doigt (29/11/2026) */
   html.jm-tabbar-on .dash-main { padding-bottom: calc(var(--jm-tabbar-h) + 12px); }
-  html.jm-tabbar-on .jm-iw-root { bottom: calc(var(--jm-tabbar-h) + 10px) !important; }
+  /* Fenêtre « Installer l'app » retirée sur téléphone (Jason, 29/11/2026 : « pas belle ») :
+     une carte discrète en haut de la page « Plus » la remplace (MobileMore.tsx) */
+  html.jm-tabbar-on .jm-iw-root { display: none !important; }
   html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 14px) !important; }
   html.jm-tabbar-on .fv-sticky { bottom: var(--jm-tabbar-h) !important; padding-bottom: 14px !important; }
 }
