@@ -71,15 +71,18 @@ interface Props {
   defaultLogement: string
   showLogement: boolean
   periodLabel: string
+  /** Choix de la période, placé dans la barre d'outils */
+  periodPicker?: React.ReactNode
 }
 
-export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel }: Props) {
+export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker }: Props) {
   const [filter, setFilter] = useState<Filter>('tout')
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(PAGE)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const { confirm: ask, dialog } = useConfirm()
-  const [menu, setMenu] = useState<string | null>(null)
+  const [selKey, setSelKey] = useState<string | null>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
   const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow } | { kind: 'import' }>(null)
   // « Saisir un revenu » du bouton + de la barre du bas (?new=revenu)
   useOpenFromUrl('revenu', () => setModal({ kind: 'revenu' }))
@@ -132,7 +135,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   }, [filtered])
 
   function run(key: string, fn: () => Promise<{ error?: string } | undefined | void>, hide = true) {
-    setMenu(null)
+    setSelKey(null)
     setError(null)
     if (hide) setHidden(h => new Set(h).add(key))
     start(async () => {
@@ -142,6 +145,18 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
         if (hide) setHidden(h => { const n = new Set(h); n.delete(key); return n })
       }
     })
+  }
+
+  const sel = selKey ? rows.find(r => r.key === selKey && !hidden.has(r.key)) ?? null : null
+
+  async function doAction(r: JournalRow, action: string) {
+    if (action === 'delete-entry') run(r.key, () => deleteRevenusEntry(r.sourceId))
+    else if (action === 'cancel-sejour') { if (await ask({ message: "Annuler ce séjour ? Il disparaît des revenus, du calendrier et du planning ménage. Tu peux le restaurer depuis la fiche voyageur.", confirmLabel: 'Annuler le séjour', cancelLabel: 'Garder', danger: true })) run(r.key, () => cancelSejourRevenus(r.sourceId)) }
+    else if (action === 'cancel-contract') { if (await ask({ message: 'Annuler ce contrat ? Il pourra être réactivé depuis Contrats & paiements.', confirmLabel: 'Annuler le contrat', cancelLabel: 'Garder', danger: true })) run(r.key, () => cancelContractRevenus(r.sourceId)) }
+    else if (action === 'toggle-declarer') run(r.key, () => setEntryADeclarer(r.sourceId, r.kind === 'sejour' ? 'sejour' : 'entry', r.aDeclarer === false), false)
+    else if (action === 'edit-charge') { setSelKey(null); setModal({ kind: 'charge', row: r }) }
+    else if (action === 'delete-charge') { if (await ask({ message: r.frequence ? 'Supprimer cette charge récurrente ? Toutes ses échéances, passées et à venir, disparaissent du journal. Pour garder les échéances déjà payées, choisis plutôt « Arrêter à partir d’aujourd’hui ».' : 'Supprimer cette charge ?', confirmLabel: r.frequence ? 'Supprimer la série' : 'Supprimer', danger: true })) run(r.key, () => deleteCharge(r.sourceId)) }
+    else if (action === 'stop-charge') { if (await ask({ message: 'Arrêter cette charge récurrente ? Les échéances déjà passées restent dans le journal, les suivantes disparaissent.', confirmLabel: 'Arrêter', cancelLabel: 'Garder' })) run(r.key, () => updateCharge(r.sourceId, { frequence: r.frequence, date_fin: today() }), false) }
   }
 
   function exportCsv() {
@@ -170,6 +185,9 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   return (
     <>
       {dialog}
+      {/* Journal (30/11/2026, version B validée par Jason) : barre d'outils avec
+          la période, un bloc par mois avec ses totaux, une ligne cliquée
+          s'ouvre à droite (en bas sur téléphone) avec ses actions en clair. */}
       <Card style={{ padding: 0 }}>
         <div style={s.toolbar}>
           <div style={s.filters} role="tablist" aria-label="Filtrer le journal">
@@ -184,68 +202,72 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
               )
             })}
           </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {periodPicker}
+          <span style={{ flex: 1 }} />
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            {searchOpen || q ? (
+              <label style={s.search}>
+                <MagnifyingGlass size={15} color="var(--text-3)" />
+                <input autoFocus value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE) }} onBlur={() => { if (!q) setSearchOpen(false) }} placeholder="Voyageur, catégorie, logement…" style={s.searchInput} aria-label="Chercher dans le journal" />
+                {q && <button type="button" onClick={() => { setQ(''); setSearchOpen(false) }} style={s.iconBtnBare} aria-label="Effacer"><X size={13} /></button>}
+              </label>
+            ) : (
+              <button type="button" style={s.iconBtn} onClick={() => setSearchOpen(true)} aria-label="Chercher" title="Chercher un voyageur, une catégorie, un logement"><MagnifyingGlass size={16} /></button>
+            )}
             <button type="button" style={ui.btn} onClick={() => setModal({ kind: 'revenu' })}><Plus size={14} weight="bold" /> Revenu</button>
             <button type="button" style={{ ...ui.btn, background: 'var(--surface)', color: COLORS.charges, border: '1px solid var(--border)' }} onClick={() => setModal({ kind: 'charge' })}><Minus size={14} weight="bold" /> Charge</button>
             <button type="button" style={ui.btnGhost} onClick={() => setModal({ kind: 'import' })}><UploadSimple size={14} /> Importer</button>
             <button type="button" style={ui.btnGhost} onClick={exportCsv} disabled={filtered.length === 0}><DownloadSimple size={14} /> Exporter</button>
           </div>
         </div>
-        <div style={{ padding: '0 16px 12px' }}>
-          <label style={s.search}>
-            <MagnifyingGlass size={15} color="var(--text-3)" />
-            <input value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE) }} placeholder="Chercher un voyageur, une catégorie, un logement…" style={s.searchInput} aria-label="Chercher dans le journal" />
-          </label>
-        </div>
-
         {error && <div style={{ margin: '0 16px 12px', fontSize: 13, color: COLORS.charges }}><Warning size={14} weight="fill" /> {error}</div>}
+        {pending && <div style={{ padding: '0 16px 12px', fontSize: 12.5, color: 'var(--text-3)' }}>Enregistrement…</div>}
+      </Card>
 
-        {filtered.length === 0 ? (
-          <p style={{ padding: '8px 16px 24px', margin: 0, fontSize: 13.5, color: 'var(--text-3)' }}>
+      {filtered.length === 0 ? (
+        <Card>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-3)' }}>
             Rien {periodLabel}{filter !== 'tout' || q ? ' avec ces filtres' : ''}.
           </p>
-        ) : (
-          <div>
+        </Card>
+      ) : (
+        <div className="jr-layout">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
             {groups.map(([ym, list]) => {
               const t = monthTotals.get(ym)
               return (
-                <div key={ym}>
+                <Card key={ym} style={{ padding: 0 }}>
                   <div style={s.monthHead}>
-                    <span style={{ textTransform: 'capitalize' }}>{monthLabel(ym)}</span>
-                    <span style={{ fontWeight: 500 }}>
-                      {t && t.rev > 0 && <span style={{ color: COLORS.revenus }}>+ {eur(t.rev)}</span>}
-                      {t && t.rev > 0 && t.ch > 0 && ' · '}
-                      {t && t.ch > 0 && <span style={{ color: COLORS.charges }}>− {eur(t.ch)}</span>}
+                    <h3 style={s.monthTitle}>{monthLabel(ym)}</h3>
+                    <span style={s.monthSums}>
+                      {t && t.rev > 0 && <span>Recettes <b style={{ color: COLORS.revenus }}>+ {eur(t.rev)}</b></span>}
+                      {t && t.ch > 0 && <span>Dépenses <b style={{ color: COLORS.charges }}>− {eur(t.ch)}</b></span>}
                     </span>
                   </div>
                   {list.map(r => (
-                    <Row key={r.key} r={r} showLogement={showLogement} menuOpen={menu === r.key}
-                      onMenu={() => setMenu(menu === r.key ? null : r.key)}
-                      onAction={async (action) => {
-                        if (action === 'delete-entry') run(r.key, () => deleteRevenusEntry(r.sourceId))
-                        else if (action === 'cancel-sejour') { if (await ask({ message: "Annuler ce séjour ? Il disparaît des revenus, du calendrier et du planning ménage. Tu peux le restaurer depuis la fiche voyageur.", confirmLabel: 'Annuler le séjour', cancelLabel: 'Garder', danger: true })) run(r.key, () => cancelSejourRevenus(r.sourceId)); else setMenu(null) }
-                        else if (action === 'cancel-contract') { if (await ask({ message: 'Annuler ce contrat ? Il pourra être réactivé depuis Contrats & paiements.', confirmLabel: 'Annuler le contrat', cancelLabel: 'Garder', danger: true })) run(r.key, () => cancelContractRevenus(r.sourceId)); else setMenu(null) }
-                        else if (action === 'toggle-declarer') run(r.key, () => setEntryADeclarer(r.sourceId, r.kind === 'sejour' ? 'sejour' : 'entry', r.aDeclarer === false), false)
-                        else if (action === 'edit-charge') { setMenu(null); setModal({ kind: 'charge', row: r }) }
-                        else if (action === 'delete-charge') { if (await ask({ message: r.frequence ? 'Supprimer cette charge récurrente ? Toutes ses échéances, passées et à venir, disparaissent du journal. Pour garder les échéances déjà payées, choisis plutôt « Arrêter à partir d’aujourd’hui ».' : 'Supprimer cette charge ?', confirmLabel: r.frequence ? 'Supprimer la série' : 'Supprimer', danger: true })) run(r.key, () => deleteCharge(r.sourceId)); else setMenu(null) }
-                        else if (action === 'stop-charge') { if (await ask({ message: 'Arrêter cette charge récurrente ? Les échéances déjà passées restent dans le journal, les suivantes disparaissent.', confirmLabel: 'Arrêter', cancelLabel: 'Garder' })) run(r.key, () => updateCharge(r.sourceId, { frequence: r.frequence, date_fin: today() }), false); else setMenu(null) }
-                      }}
-                    />
+                    <Row key={r.key} r={r} showLogement={showLogement} selected={sel?.key === r.key} onSelect={() => setSelKey(sel?.key === r.key ? null : r.key)} />
                   ))}
-                </div>
+                </Card>
               )
             })}
             {filtered.length > limit && (
-              <div style={{ padding: 16, textAlign: 'center' }}>
+              <div style={{ textAlign: 'center' }}>
                 <button type="button" style={ui.btnGhost} onClick={() => setLimit(l => l + PAGE)}>
                   Afficher {Math.min(PAGE, filtered.length - limit)} de plus ({filtered.length - limit} restantes)
                 </button>
               </div>
             )}
           </div>
-        )}
-        {pending && <div style={{ padding: '0 16px 12px', fontSize: 12.5, color: 'var(--text-3)' }}>Enregistrement…</div>}
-      </Card>
+          <aside className={`jr-panel${sel ? ' open' : ''}`} aria-label="Détail">
+            {sel ? (
+              <Detail r={sel} showLogement={showLogement} onClose={() => setSelKey(null)} onAction={(action) => doAction(sel, action)} />
+            ) : (
+              <p className="jr-hint">Clique sur une ligne pour voir son détail et ses actions.</p>
+            )}
+          </aside>
+          {sel && <div className="jr-dim" onClick={() => setSelKey(null)} aria-hidden />}
+        </div>
+      )}
 
       <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.55 }}>
         Les séjours et les contrats signés arrivent ici tout seuls (Mes réservations, Contrats & paiements). Saisis à la main ce qui n&apos;y est pas : un virement, une taxe, une facture de ménage.
@@ -263,8 +285,33 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   )
 }
 
-function Row({ r, showLogement, menuOpen, onMenu, onAction }: {
-  r: JournalRow; showLogement: boolean; menuOpen: boolean; onMenu: () => void; onAction: (a: string) => void
+// Pastille de la source (30/11/2026) : une couleur par canal, la couleur de la
+// catégorie pour une charge. Marque uniquement (jamais de bleu ni de violet).
+function source(r: JournalRow): { letter: string; color: string } {
+  if (r.type === 'charge') { const c = chargeCategory(r.categorie); return { letter: c.label.charAt(0).toUpperCase(), color: c.color } }
+  const c = (r.canal ?? '').toLowerCase()
+  if (c.includes('airbnb')) return { letter: 'A', color: '#E0475B' }
+  if (c.includes('booking')) return { letter: 'B', color: '#B7791F' }
+  if (c.includes('vrbo') || c.includes('abritel')) return { letter: 'V', color: '#8B6D5E' }
+  if (c.includes('driing')) return { letter: 'D', color: '#2F9E5B' }
+  if (c.includes('direct')) return { letter: 'D', color: '#004C3F' }
+  return { letter: (r.canal ?? '?').charAt(0).toUpperCase(), color: '#7A6E5F' }
+}
+
+function rowActions(r: JournalRow): Array<{ key: string; label: string; danger?: boolean }> {
+  const isCharge = r.type === 'charge'
+  const actions: Array<{ key: string; label: string; danger?: boolean }> = []
+  if (r.kind === 'saisie') actions.push({ key: 'toggle-declarer', label: r.aDeclarer === false ? 'Compter dans la fiscalité' : 'Ne pas compter dans la fiscalité' }, { key: 'delete-entry', label: 'Supprimer', danger: true })
+  if (r.kind === 'sejour') actions.push({ key: 'toggle-declarer', label: r.aDeclarer === false ? 'Compter dans la fiscalité' : 'Ne pas compter dans la fiscalité' }, { key: 'cancel-sejour', label: 'Annuler le séjour', danger: true })
+  if (r.kind === 'contrat') actions.push({ key: 'cancel-contract', label: 'Annuler le contrat', danger: true })
+  if (isCharge && r.frequence) actions.push({ key: 'edit-charge', label: 'Modifier la série' }, ...(r.dateFin && r.dateFin <= today() ? [] : [{ key: 'stop-charge', label: "Arrêter à partir d'aujourd'hui" }]), { key: 'delete-charge', label: 'Supprimer toute la série', danger: true })
+  else if (isCharge) actions.push({ key: 'edit-charge', label: 'Modifier' }, { key: 'delete-charge', label: 'Supprimer', danger: true })
+
+  return actions
+}
+
+function Row({ r, showLogement, selected, onSelect }: {
+  r: JournalRow; showLogement: boolean; selected: boolean; onSelect: () => void
 }) {
   const isCharge = r.type === 'charge'
   const cat = isCharge ? chargeCategory(r.categorie) : null
@@ -274,54 +321,78 @@ function Row({ r, showLogement, menuOpen, onMenu, onAction }: {
     isCharge ? (r.label || null) : r.canal,
     r.detail,
   ].filter(Boolean).join(' · ')
-
-  const actions: Array<{ key: string; label: string; danger?: boolean }> = []
-  if (r.kind === 'saisie') actions.push({ key: 'toggle-declarer', label: r.aDeclarer === false ? 'Compter dans la fiscalité' : 'Ne pas compter dans la fiscalité' }, { key: 'delete-entry', label: 'Supprimer', danger: true })
-  if (r.kind === 'sejour') actions.push({ key: 'toggle-declarer', label: r.aDeclarer === false ? 'Compter dans la fiscalité' : 'Ne pas compter dans la fiscalité' }, { key: 'cancel-sejour', label: 'Annuler le séjour', danger: true })
-  if (r.kind === 'contrat') actions.push({ key: 'cancel-contract', label: 'Annuler le contrat', danger: true })
-  if (isCharge && r.frequence) actions.push({ key: 'edit-charge', label: 'Modifier la série' }, ...(r.dateFin && r.dateFin <= today() ? [] : [{ key: 'stop-charge', label: "Arrêter à partir d'aujourd'hui" }]), { key: 'delete-charge', label: 'Supprimer toute la série', danger: true })
-  else if (isCharge) actions.push({ key: 'edit-charge', label: 'Modifier' }, { key: 'delete-charge', label: 'Supprimer', danger: true })
-
+  const src = source(r)
+  const d = new Date(r.date + 'T12:00:00')
   return (
-    <div style={s.row}>
-      <div style={s.date}>{dateCourte(r.date)}</div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={s.title}>
-          {isCharge && <i style={{ ...s.dot, background: cat!.color }} />}
+    <button type="button" onClick={onSelect} className={`jr-row${selected ? ' sel' : ''}`} aria-pressed={selected}>
+      <span style={s.day}><b style={s.dayNum}>{d.getDate()}</b><small style={s.dayMon}>{d.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'Europe/Paris' })}</small></span>
+      <span style={{ ...s.src, background: src.color }} aria-hidden>{src.letter}</span>
+      <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+        <span style={s.title}>
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
           {r.statut === 'a_venir' && <span style={{ ...s.badge, background: 'var(--accent-bg)', color: 'var(--accent-text)' }}>Réservé</span>}
           {r.statut === 'a_encaisser' && <span style={{ ...s.badge, background: 'rgba(255,213,107,0.2)', color: COLORS.commissions }}>À encaisser</span>}
           {r.aDeclarer === false && <span style={{ ...s.badge, background: 'var(--bg-2)', color: 'var(--text-3)' }}>Hors fiscalité</span>}
           {isCharge && r.frequence && <Repeat size={13} weight="bold" style={{ color: 'var(--text-3)', flexShrink: 0 }} aria-label="Charge récurrente" />}
           {r.prevue && <span style={{ ...s.badge, background: 'var(--bg-2)', color: 'var(--text-3)', border: '1px dashed var(--border-2)' }}>Prévue</span>}
-        </div>
-        {sub && <div style={s.sub}>{sub}</div>}
-      </div>
-      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-        <div style={{ fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap', color: isCharge ? COLORS.charges : r.horsRevenus ? 'var(--text-3)' : 'var(--text)' }}>
+        </span>
+        {sub && <span style={s.sub}>{sub}</span>}
+      </span>
+      <span style={{ textAlign: 'right', flexShrink: 0 }}>
+        <span style={{ display: 'block', fontWeight: 700, fontSize: 14.5, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: isCharge ? COLORS.charges : r.horsRevenus ? 'var(--text-3)' : 'var(--text)' }}>
           {isCharge ? '− ' : r.horsRevenus ? '' : '+ '}{eurPrecis(r.montant)}
-        </div>
-        {!isCharge && r.commission != null && r.commission > 0 && <div style={{ fontSize: 11.5, color: COLORS.commissions }}>− {eurPrecis(r.commission)} commission</div>}
-        {!isCharge && r.commission == null && <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>commission ?</div>}
-        {r.horsRevenus && <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>caution, hors revenus</div>}
+        </span>
+        {!isCharge && r.commission != null && r.commission > 0 && <span style={s.amtSub}>dont {eurPrecis(r.commission)} de commission</span>}
+        {!isCharge && r.commission == null && !r.horsRevenus && <span style={s.amtSub}>commission ?</span>}
+        {r.horsRevenus && <span style={s.amtSub}>caution, hors revenus</span>}
+      </span>
+    </button>
+  )
+}
+
+function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLogement: boolean; onClose: () => void; onAction: (a: string) => void }) {
+  const isCharge = r.type === 'charge'
+  const cat = isCharge ? chargeCategory(r.categorie) : null
+  const src = source(r)
+  const actions = rowActions(r)
+  const kv: Array<[string, React.ReactNode]> = [
+    [isCharge ? 'Date' : r.kind === 'saisie' ? 'Payé le' : 'Arrivée', new Date(r.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })],
+  ]
+  if (showLogement && r.logementNom) kv.push(['Logement', r.logementNom])
+  if (isCharge) {
+    kv.push(['Catégorie', cat!.label])
+    kv.push(['Montant', <span key="m" style={{ color: COLORS.charges }}>− {eurPrecis(r.montant)}</span>])
+    kv.push(['Fiscalité', r.deductible === false ? 'Non déductible' : r.dureeAmortissement ? `Amorti sur ${r.dureeAmortissement} an${r.dureeAmortissement > 1 ? 's' : ''}` : 'Déductible'])
+  } else {
+    if (r.canal) kv.push(['Canal', r.canal])
+    kv.push([r.horsRevenus ? 'Caution' : 'Payé par le voyageur', eurPrecis(r.montant)])
+    if (r.commission != null && r.commission > 0) {
+      kv.push(['Commission', <span key="c" style={{ color: COLORS.charges }}>− {eurPrecis(r.commission)}</span>])
+      kv.push(['Il te reste', <b key="r">{eurPrecis(r.montant - r.commission)}</b>])
+    } else if (r.commission == null && !r.horsRevenus) kv.push(['Commission', 'non renseignée'])
+    kv.push(['Statut', r.statut === 'a_venir' ? 'Réservé' : r.statut === 'a_encaisser' ? 'À encaisser' : 'Encaissé'])
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ ...s.src, width: 36, height: 36, fontSize: 14, background: src.color }} aria-hidden>{src.letter}</span>
+        <h3 style={{ ...s.monthTitle, flex: 1, minWidth: 0 }}>{isCharge ? (r.label || cat!.label) : r.label}</h3>
+        <button type="button" onClick={onClose} style={s.iconBtnBare} aria-label="Fermer"><X size={16} /></button>
       </div>
-      <div style={{ position: 'relative', flexShrink: 0 }}>
-        {actions.length > 0 && (
-          <button type="button" onClick={onMenu} style={s.more} aria-label="Actions" aria-expanded={menuOpen}>
-            <DotsThree size={18} weight="bold" />
-          </button>
-        )}
-        {menuOpen && (
-          <div style={s.menu} role="menu">
-            {r.voyageurId && <Link href={`/dashboard/voyageurs/${r.voyageurId}`} style={s.menuItem} role="menuitem">Fiche voyageur</Link>}
-            {r.kind === 'contrat' && <Link href="/dashboard/contrats" style={s.menuItem} role="menuitem">Contrats & paiements</Link>}
-            {actions.map(a => (
-              <button key={a.key} type="button" role="menuitem" onClick={() => onAction(a.key)} style={{ ...s.menuItem, color: a.danger ? COLORS.charges : 'var(--text-2)' }}>
-                {a.label}
-              </button>
-            ))}
+      {r.detail && <p style={{ margin: 0, fontSize: 13, color: 'var(--text-3)' }}>{r.detail}</p>}
+      <div>
+        {kv.map(([k, v], i) => (
+          <div key={k} style={{ ...s.kv, borderTop: i === 0 ? 'none' : '1px solid var(--line-soft)' }}>
+            <span style={{ color: 'var(--text-3)' }}>{k}</span><span style={{ fontWeight: 600, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
           </div>
-        )}
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        {r.voyageurId && <Link href={`/dashboard/voyageurs/${r.voyageurId}`} style={s.act}>Voir la fiche voyageur</Link>}
+        {r.kind === 'contrat' && <Link href="/dashboard/contrats" style={s.act}>Contrats & paiements</Link>}
+        {actions.map(a => (
+          <button key={a.key} type="button" onClick={() => onAction(a.key)} style={{ ...s.act, color: a.danger ? COLORS.charges : 'var(--text-2)' }}>{a.label}</button>
+        ))}
       </div>
     </div>
   )
@@ -731,11 +802,21 @@ const s: Record<string, React.CSSProperties> = {
   filterActive: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)', fontWeight: 600 },
   search: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg)' },
   searchInput: { flex: 1, border: 'none', outline: 'none', background: 'transparent', color: 'var(--text)', fontSize: 13.5, fontFamily: 'inherit', minWidth: 0 },
-  monthHead: { display: 'flex', justifyContent: 'space-between', gap: 8, padding: '10px 16px', background: 'var(--bg-2)', fontSize: 12.5, fontWeight: 700, color: 'var(--text-2)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' },
-  row: { display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px', borderBottom: '1px solid var(--border)' },
+  monthHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '16px 20px', borderBottom: '1px solid var(--line-soft)' },
+  monthTitle: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 19, color: 'var(--text)', textTransform: 'capitalize' },
+  monthSums: { display: 'flex', gap: 14, fontSize: 12.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' },
+  day: { width: 40, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.05 },
+  dayNum: { fontSize: 17, fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums' },
+  dayMon: { fontSize: 10.5, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.4px' },
+  src: { width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, fontWeight: 800 },
+  amtSub: { display: 'block', fontSize: 11.5, color: 'var(--text-3)', whiteSpace: 'nowrap' },
+  kv: { display: 'flex', justifyContent: 'space-between', gap: 12, padding: '8px 0', fontSize: 13.5 },
+  act: { display: 'block', textAlign: 'left', padding: '9px 10px', borderRadius: 10, border: 'none', background: 'transparent', fontSize: 13.5, fontWeight: 600, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' },
+  iconBtn: { width: 36, height: 36, borderRadius: 10, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text-2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
+  iconBtnBare: { width: 30, height: 30, borderRadius: 8, border: 'none', background: 'transparent', color: 'var(--text-3)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 },
   date: { width: 52, flexShrink: 0, fontSize: 12.5, color: 'var(--text-3)' },
-  title: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 600, color: 'var(--text)', minWidth: 0 },
-  sub: { fontSize: 12, color: 'var(--text-3)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  title: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 600,  color: 'var(--text)', minWidth: 0 },
+  sub: { display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   dot: { width: 8, height: 8, borderRadius: 999, flexShrink: 0, display: 'inline-block' },
   badge: { fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0 },
   more: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 8, border: 'none', background: 'transparent', color: 'var(--text-3)', cursor: 'pointer' },

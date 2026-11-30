@@ -2136,3 +2136,32 @@ html.jm-calm .jm-page-in { animation: none !important; }
 html.jm-calm .jm-nav-hl { transition: none !important; }
 /* Bascule clair / sombre : fondu de toute la page (ThemeProvider, View Transitions) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+
+/* Journal des finances (30/11/2026, version B) : lignes cliquables, panneau de
+ * détail à droite (en bas de l'écran sous 1100 px). */
+.jr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 10px; align-items: start; }
+.jr-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 20px; border: none; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color .15s ease; }
+.jr-row + .jr-row { border-top: 1px solid var(--line-soft); }
+.jr-row:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+.jr-row.sel { background: var(--accent-bg); }
+.jr-row:last-child { border-radius: 0 0 18px 18px; }
+.jr-panel {
+  position: sticky; top: calc(var(--header-h) + 10px); padding: 20px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+}
+.jr-hint { margin: 0; font-size: 13.5px; color: var(--text-3); line-height: 1.5; }
+.jr-dim { display: none; }
+@media (max-width: 1099px) {
+  .jr-layout { grid-template-columns: minmax(0, 1fr); }
+  .jr-panel { display: none; }
+  .jr-panel.open {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 999;
+    max-height: 80vh; overflow-y: auto; border-radius: 20px 20px 0 0;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: jr-up .25s cubic-bezier(.2,.7,.3,1);
+  }
+  .jr-dim { display: block; position: fixed; inset: 0; z-index: 998; background: rgba(0, 0, 0, .35); }
+}
+@keyframes jr-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .jr-panel.open { animation: none; } }
