@@ -37,13 +37,12 @@ export function voisines(slug, kind) {
 }
 
 const KINDS = [
-  { kind: 'photographe', prefix: 'photographe-lcd-', label: v => `Photographe Airbnb ${aVille(v)}`, titre: 'Photographes dans la région' },
-  { kind: 'menage', prefix: 'menage-lcd-', label: v => `Ménage Airbnb ${aVille(v)}`, titre: 'Ménage Airbnb dans la région' },
-  { kind: 'depannage', prefix: 'depannage-lcd-', label: v => `Dépannage ${aVille(v)}`, titre: 'Dépannage dans la région' },
-  { kind: 'hote', prefix: 'devenir-hote-airbnb-', label: v => `Louer sur Airbnb ${aVille(v)}`, titre: 'Les guides des villes voisines' },
+  { kind: 'photographe', prefix: 'photographe-lcd-', label: v => `Photographe Airbnb ${aVille(v)}`, court: 'Photographe Airbnb', titre: 'Des photographes <em>dans les villes voisines</em>' },
+  { kind: 'menage', prefix: 'menage-lcd-', label: v => `Ménage Airbnb ${aVille(v)}`, court: 'Ménage Airbnb', titre: 'Des équipes de ménage <em>dans les villes voisines</em>' },
+  { kind: 'depannage', prefix: 'depannage-lcd-', label: v => `Dépannage ${aVille(v)}`, court: 'Dépannage', titre: 'Du dépannage <em>dans les villes voisines</em>' },
+  { kind: 'hote', prefix: 'devenir-hote-airbnb-', label: v => `Louer sur Airbnb ${aVille(v)}`, court: 'Louer sur Airbnb', titre: 'Les guides <em>des villes voisines</em>' },
 ]
 
-const chip = (href, text) => `<a href="${href}" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">${text}</a>`
 
 // Pages pros : même largeur et mêmes marges que les sections de la page
 // (.s-in), espace égal au-dessus et en dessous (27/10/2026, Jason : bloc
@@ -54,13 +53,38 @@ const SECTION_STYLE = {
   guide: 'max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(16px,5vw,60px) 0',
 }
 
-function block(k, region, others) {
-  const chips = others.map(s => chip(`/${k.prefix}${s}`, k.label(villeDe.get(s).nom))).join('\n      ')
-  const inner = `<div style="background:#F7F5F0;border:1px solid rgba(0,76,63,.09);border-radius:18px;padding:clamp(20px,3vw,28px)">
-      <p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(18px,2.1vw,22px);color:#0F1A0D;margin:0 0 4px">${k.titre}</p>
-      <p style="font-size:13.5px;color:#3D5038;margin:0 0 14px;line-height:1.6">${region}</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">
-      ${chips}
+// Cartes photo (30/11/2026, Jason : « tu ne peux pas faire quelque chose de
+// plus beau et mis en avant » que la rangée de boutons) : même esprit que les
+// cartes de villes de l'accueil, photo de la ville, nom, distance, flèche.
+const VZ_CSS = '.vz{background:#F7F5F0;border:1px solid rgba(0,76,63,.09);border-radius:22px;padding:clamp(20px,3vw,30px)}'
+  + '.vz-k{display:block;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#4A6B3F;margin:0 0 6px}'
+  + '.vz-h{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:#0F1A0D;margin:0 0 16px}'
+  + '.vz-h em{color:#004C3F}'
+  + '.vz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}'
+  + '.vz-c{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0B3A30 center/cover no-repeat;text-decoration:none;color:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.5);transition:transform .2s}'
+  + '.vz-c:hover{transform:translateY(-2px)}'
+  + '.vz-c:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,20,14,.82))}'
+  + '.vz-c span{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:3px}'
+  + '.vz-c b{font-size:18px;font-weight:700;line-height:1.15}'
+  + '.vz-c small{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.88)}'
+  + '@media(max-width:560px){.vz-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vz-c{aspect-ratio:1/1}.vz-c b{font-size:16px}.vz-c span{left:11px;right:11px;bottom:10px}}'
+  + '.vz-c i{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#fff;color:#003329;display:flex;align-items:center;justify-content:center;font-size:15px}'
+
+function carte(k, slug, km) {
+  const v = villeDe.get(slug)
+  const img = existsSync(`${ROOT}img/villes/${slug}.webp`) ? ` style="background-image:url(/img/villes/${slug}.webp)"` : ''
+  const dist = km != null ? ` · ${km < 10 ? 'tout près' : `${Math.round(km / 5) * 5} km`}` : ''
+  return `<a class="vz-c" href="/${k.prefix}${slug}"${img}><i class="ph-bold ph-arrow-right" aria-hidden="true"></i><span><b>${v.nom}</b><small>${k.court}${dist}</small></span></a>`
+}
+
+function block(k, region, others, depuis) {
+  const centre = villeDe.get(depuis)?.centre
+  const cartes = others.map(s => carte(k, s, centre && villeDe.get(s).centre ? distKm(centre, villeDe.get(s).centre) : null)).join('\n      ')
+  const inner = `<div class="vz"><style>${VZ_CSS}</style>
+      <span class="vz-k">${region}</span>
+      <p class="vz-h">${k.titre}</p>
+      <div class="vz-g">
+      ${cartes}
       </div>
     </div>`
   return `<!-- VOISINES:START -->
@@ -94,7 +118,7 @@ for (const v of REGISTRE.filter(x => x.pays === 'FR')) {
       if (p >= 0) at = html.lastIndexOf('<section', p)
     }
     if (at < 0) { skipped.push(`${k.prefix}${v.slug} (emplacement)`); continue }
-    html = html.slice(0, at) + block(k, vois.titre, others) + html.slice(at)
+    html = html.slice(0, at) + block(k, vois.titre, others, v.slug) + html.slice(at)
     writeFileSync(file, html)
     done++
   }

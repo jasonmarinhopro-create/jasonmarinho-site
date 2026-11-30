@@ -81,3 +81,9 @@ Jason : « passe en revue les pages pros de ville comme les guides ». Pages `ph
 - JSON-LD `Service` des pages photographe : la description finissait en phrase coupée (« … des photos pr… ») ; elle s'arrête maintenant à « annuaire des photographes et vidéastes. ».
 - Gardés : chiffres Insee, grilles DGFiP, fourchette légale de la taxe pour un meublé non classé (1 à 5 %).
 - Québec (`photographe-lcd-quebec`, `build-photographe-quebec.mjs`), relu le même jour : ni chiffre de marché ni prix, rien à retirer. Corrigé : drone « de 250 g à 25 kg » devient « dès 250 g » (règles de Transports Canada élargies jusqu'à 150 kg, en vigueur depuis le 4 novembre 2025) ; ajouté le plafond de la Ville de Québec pour la résidence principale, 90 nuitées par an (fiche 311 et page « Hébergement touristique collaboratif » de la Ville). Vérifiés : Carnaval du 5 au 14 février 2027 (carnaval.qc.ca), certificat de la Ville valable 12 mois, UNESCO 1985. Ces hôtes ne joignent pas ville.quebec.qc.ca ni tc.canada.ca : vérifications faites par recherche web.
+
+
+## Bas des pages pros par ville (30/11/2026, Jason : « quelque chose de plus beau et mis en avant », « l'espace entre les deux blocs, ça fait beaucoup à lire »)
+
+- Villes voisines (`inject-villes-voisines.mjs`, aussi sur les guides hôte) : cartes photo (`img/villes/<slug>.webp`), nom de la ville, « Photographe Airbnb · 95 km » (mot-clé visible pour l'ancre), flèche ; 2 colonnes sur téléphone. Styles dans le bloc (`VZ_CSS`).
+- Bandeau « Rejoignez l'annuaire » (gros bloc vert foncé pour les pros) remplacé par une bande blanche courte (`.pro-strip`, au tutoiement) collée sous l'appel « Pas le temps de chercher ? » : modèle dans `build-pages-pros-villes.mjs` et pages existantes modifiées à l'identique.
