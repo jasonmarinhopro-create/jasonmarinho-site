@@ -1,7 +1,7 @@
 import type { FinanceData } from '@/lib/finances/load'
 import { parsePeriod, periodOf, inRange, PERIOD_KEYS, CANAL_LABEL } from '@/lib/finances/engine'
 import PeriodPicker from '../_ui/PeriodPicker'
-import { ui } from '../_ui/ui'
+import { ui, Card, COLORS, eur } from '../_ui/ui'
 import JournalView, { type JournalRow } from './JournalView'
 
 const FREQUENCE_LABEL = { mensuelle: 'Chaque mois', trimestrielle: 'Chaque trimestre', annuelle: 'Chaque année' } as const
@@ -56,6 +56,10 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
       })),
   ].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key))
 
+  // Totaux de la période (cautions exclues des entrées, comme partout)
+  const entrees = rows.reduce((n, r) => n + (r.type === 'revenu' && !r.horsRevenus ? r.montant : 0), 0)
+  const sorties = rows.reduce((n, r) => n + (r.type === 'charge' ? r.montant : 0), 0)
+
   const logementNoms = [...new Set([
     ...data.choices.map(c => c.nom),
     ...data.logements.map(l => l.nom),
@@ -63,12 +67,19 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
 
   return (
     <div style={ui.page}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-3)' }}>
-          Tout ce qui est entré et sorti pour <strong style={{ color: 'var(--text-2)' }}>{data.scope.logement?.nom ?? 'tous tes logements'}</strong> {period.label}
-        </p>
-        <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />
-      </div>
+      {/* Bloc 1 (30/11/2026, même logique que Revenus) : ce qui est entré et
+          sorti sur la période, en une phrase ; la période au même endroit. */}
+      <Card>
+        <div style={st.controls}>
+          <span style={st.scopeName}>{data.scope.logement?.nom ?? 'Tous tes logements'}</span>
+          <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />
+        </div>
+        <h2 style={st.sentence}>
+          {rows.length === 0
+            ? <>Rien d&apos;enregistré {period.label} pour l&apos;instant.</>
+            : <>{period.label.charAt(0).toUpperCase() + period.label.slice(1)}, <em style={{ ...st.em, color: COLORS.revenus }}>+ {eur(entrees)}</em> de recettes et <em style={{ ...st.em, color: COLORS.charges }}>− {eur(sorties)}</em> de dépenses.</>}
+        </h2>
+      </Card>
       <JournalView
         rows={rows}
         today={data.today}
@@ -80,4 +91,11 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
       />
     </div>
   )
+}
+
+const st: Record<string, React.CSSProperties> = {
+  controls: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 18 },
+  scopeName: { fontSize: 13.5, fontWeight: 600, color: 'var(--text-2)' },
+  sentence: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.25, margin: 0, color: 'var(--text)', maxWidth: '36ch', textWrap: 'balance' } as React.CSSProperties,
+  em: { fontStyle: 'normal' },
 }

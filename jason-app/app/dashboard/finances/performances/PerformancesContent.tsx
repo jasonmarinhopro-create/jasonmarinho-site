@@ -42,21 +42,25 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
 
   return (
     <div style={ui.page}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-3)' }}>
-          Remplissage et prix de <strong style={{ color: 'var(--text-2)' }}>{data.scope.logement?.nom ?? `tes ${nbLogements} logements`}</strong> {period.label}
-        </p>
-        <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, today).short }))} />
-      </div>
-
+      {/* Bloc 1 (30/11/2026, même logique que Revenus) : la réponse en une
+          phrase, les indicateurs juste dessous, la période au même endroit. */}
       {empty ? (
         <Card>
-          <CardHead title="Pas encore de séjour" sub="L'occupation se calcule avec tes séjours et les réservations Airbnb ou Booking importées par ton calendrier. Connecte ton calendrier pour la voir se remplir toute seule." />
-          <Link href="/dashboard/calendrier" style={ui.btn}>Connecter mon calendrier</Link>
+          <h2 style={s.sentence}>Ton taux d&apos;occupation <em style={s.em}>apparaîtra ici</em>.</h2>
+          <p style={s.lead}>Il se calcule avec tes séjours et les réservations Airbnb ou Booking importées par ton calendrier.</p>
+          <div style={{ marginTop: 16 }}><Link href="/dashboard/calendrier" style={ui.btn}>Connecter mon calendrier</Link></div>
         </Card>
       ) : (
         <>
           <Card>
+            <div style={s.controls}>
+              <span style={s.scopeName}>{data.scope.logement?.nom ?? `Tes ${nbLogements} logements`}</span>
+              <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, today).short }))} />
+            </div>
+            <h2 style={s.sentence}>
+              {period.label.charAt(0).toUpperCase() + period.label.slice(1)}, {nbLogements > 1 && !data.scope.logement ? 'tes logements ont été loués' : 'ton logement a été loué'} <em style={s.em}>{st.nuitsReservees} nuit{st.nuitsReservees > 1 ? 's' : ''}</em> sur {st.nuitsDispo}, soit {pct(st.occupation)}.
+            </h2>
+            <div style={{ height: 18 }} />
             <div style={ui.kpis}>
               <Kpi label="Taux d'occupation" value={pct(st.occupation)} prev={hasPrev ? prev.occupation : null} cur={st.occupation} fmt={v => pct(v)} hint={`${st.nuitsReservees} nuits louées sur ${st.nuitsDispo}`} />
               <Kpi label="Prix moyen par nuit" value={st.adr > 0 ? eur(st.adr) : '-'} prev={hasPrev && prev.adr > 0 ? prev.adr : null} cur={st.adr} fmt={v => eur(v)} hint="sur les séjours avec montant" />
@@ -102,7 +106,7 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
           ) : (
             <>
               {conseils.length > 0 && (
-                <Card style={{ background: 'var(--accent-bg)', borderColor: 'var(--accent-border)' }}>
+                <Card style={{ background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' }}>
                   <CardHead title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><Lightbulb size={18} weight="duotone" color="var(--accent-text)" />À retenir</span>} />
                   <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8, fontSize: 14, color: 'var(--text-2)', lineHeight: 1.55 }}>
                     {conseils.map(c => <li key={c}>{c}</li>)}
@@ -295,6 +299,11 @@ function ParLogement({ data, period }: { data: FinanceData; period: ReturnType<t
 }
 
 const s: Record<string, React.CSSProperties> = {
+  controls: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 18 },
+  scopeName: { fontSize: 13.5, fontWeight: 600, color: 'var(--text-2)' },
+  sentence: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.25, margin: 0, color: 'var(--text)', maxWidth: '34ch', textWrap: 'balance' } as React.CSSProperties,
+  em: { fontStyle: 'normal', color: 'var(--accent-text)' },
+  lead: { margin: '8px 0 0', fontSize: 14, color: 'var(--text-2)', lineHeight: 1.55, maxWidth: '62ch' },
   occChart: { position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 'clamp(3px, 1vw, 10px)', height: 200 },
   benchLine: { position: 'absolute', left: 0, right: 0, borderTop: '2px dashed rgba(183,121,31,0.7)', zIndex: 1, pointerEvents: 'none' },
   occCol: { flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 4 },

@@ -41,9 +41,9 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
     />
   ) : null
 
-  return (
-    <div style={ui.page}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+  // Année et contexte dans le premier bloc (30/11/2026, même logique que Revenus)
+  const controls = (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
         <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-3)' }}>
           Estimation de tes revenus de location meublée {year}, à déclarer en {year + 1}
         </p>
@@ -56,8 +56,11 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
           ))}
         </div>
       </div>
+  )
 
-      {part !== null && totalFoyer > 0 && (
+  return (
+    <div style={ui.page}>
+      {part !== null && totalFoyer > 0 && part < totalFoyer && (
         <Notice>
           <Info size={15} style={{ verticalAlign: '-2px', marginRight: 6 }} />
           Les plafonds fiscaux comptent <strong>tous tes logements ensemble</strong> : {data.scope.logement?.nom} représente {eur(part)} sur {eur(totalFoyer)} de recettes en {year}. Le calcul ci-dessous porte donc sur l&apos;ensemble.
@@ -66,14 +69,15 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
 
       {!fr && !pt && (
         <Card>
+          {controls}
           <CardHead title={`Pas encore de recettes en ${year}`} sub="Dès que tes séjours auront un montant (ou tes paiements seront saisis dans le Journal), l'estimation apparaîtra ici." />
         </Card>
       )}
 
-      {fr && <France fr={fr} year={year} current={current} slot={einvoicingCard} />}
+      {fr && <France fr={fr} year={year} current={current} slot={einvoicingCard} controls={controls} />}
       {!fr && einvoicingCard}
 
-      {pt && <Portugal pt={pt} />}
+      {pt && <Portugal pt={pt} controls={fr ? undefined : controls} />}
 
       <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.6 }}>
         Estimation indicative, pas un conseil fiscal : ton impôt réel dépend de tout ton foyer. Fais valider ton choix de régime par un expert-comptable ou le service des impôts des entreprises.
@@ -82,7 +86,7 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
   )
 }
 
-function France({ fr, year, current, slot }: { fr: FiscalFR; year: number; current: number; slot?: React.ReactNode }) {
+function France({ fr, year, current, slot, controls }: { fr: FiscalFR; year: number; current: number; slot?: React.ReactNode; controls?: React.ReactNode }) {
   const verdict = VERDICTS[fr.verdict]
   const aVenir = fr.recettesAnnee - fr.recettesAjour
   const nonClasse = fr.parCat.nonClasse
@@ -94,7 +98,8 @@ function France({ fr, year, current, slot }: { fr: FiscalFR; year: number; curre
 
   return (
     <>
-      <Card style={{ borderColor: 'var(--accent-border)' }}>
+      <Card>
+        {controls}
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           <Scales size={26} weight="duotone" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} />
           <div style={{ minWidth: 0 }}>
@@ -244,9 +249,10 @@ function Plafond({ label, montant, plafond, show }: { label: string; montant: nu
   )
 }
 
-function Portugal({ pt }: { pt: FiscalPT }) {
+function Portugal({ pt, controls }: { pt: FiscalPT; controls?: React.ReactNode }) {
   return (
     <Card>
+      {controls}
       <CardHead title="Portugal · Alojamento Local" sub="Régime simplifié (catégorie B) pour un AL en appartement ou maison." />
       <div style={ui.kpis}>
         <div><div style={ui.statLabel}>Recettes</div><div style={ui.statValue}>{eur(pt.recettesAnnee)}</div></div>
