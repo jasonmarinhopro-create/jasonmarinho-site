@@ -47,7 +47,7 @@ const pulse = {
 
 const styles: Record<string, React.CSSProperties> = {
   page: {
-    padding: 'clamp(20px,3vw,44px)',
+    padding: '20px var(--dash-page-px) 48px',
     width: '100%',
     animation: 'fadeIn var(--d-base) var(--ease-smooth)',
   },

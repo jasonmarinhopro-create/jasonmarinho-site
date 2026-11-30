@@ -169,7 +169,7 @@ const s: Record<string, React.CSSProperties> = {
   sectionTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '22px', fontWeight: 400, color: 'var(--text)', margin: 0 },
   sectionSub: { fontSize: '13.5px', color: 'var(--text-3)', lineHeight: 1.5 },
   inlineLink: { color: 'var(--accent-text)', fontWeight: 600 },
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
 
   heroTitle: {
     fontFamily: 'var(--font-fraunces), serif',

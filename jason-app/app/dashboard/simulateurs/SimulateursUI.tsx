@@ -937,7 +937,7 @@ export default function SimulateursUI({ logementsPrefill = [], accountStats }: P
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(14px, 3vw, 44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   hero: { marginBottom: 'clamp(20px, 3vw, 32px)' },
   heroBadge: {
     display: 'inline-flex', alignItems: 'center', gap: '7px',

@@ -35,7 +35,7 @@ export default async function TrouverClientsPage({ kind }: { kind: ProKind }) {
   const prenom = (pro.pseudo || pro.full_name || '').trim().split(/\s+/)[0] || null
 
   return (
-    <div style={{ padding: 'clamp(20px, 3vw, 44px)', width: '100%' }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <TrouverClients
         metier={m.slug}
         groups={groups}

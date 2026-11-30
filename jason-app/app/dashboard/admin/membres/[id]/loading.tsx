@@ -9,7 +9,7 @@ const pulse: React.CSSProperties = {
 
 export default function MembreLoading() {
   return (
-    <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }} aria-busy="true" aria-label="Chargement de la fiche">
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }} aria-busy="true" aria-label="Chargement de la fiche">
       <div style={{ ...pulse, width: 120, height: 14 }} />
       <div style={{ display: 'flex', gap: 18, alignItems: 'center', padding: 'clamp(20px,3vw,32px)', borderRadius: 20, border: '1px solid var(--accent-border)', background: 'linear-gradient(135deg, var(--accent-bg) 0%, rgba(99,214,131,0.10) 55%, rgba(255,213,107,0.14) 100%)' }}>
         <div style={{ ...pulse, width: 68, height: 68, borderRadius: '50%', flexShrink: 0 }} />

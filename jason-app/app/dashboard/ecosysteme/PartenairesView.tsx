@@ -490,7 +490,7 @@ const styles: Record<string, React.CSSProperties> = {
     border: '1px solid var(--border)', color: 'var(--text-2)', fontSize: '12.5px', fontWeight: 600, textDecoration: 'none',
   },
   affMention: { fontSize: '11px', color: 'var(--text-muted)' },
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   intro: { marginBottom: 'var(--s-7)' },
   pageTitle: {
     fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(28px,3vw,40px)',

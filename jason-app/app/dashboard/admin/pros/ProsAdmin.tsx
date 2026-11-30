@@ -496,7 +496,7 @@ const CSS = `
 `
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: 'clamp(20px, 3vw, 44px)', width: '100%', display: 'flex', flexDirection: 'column', gap: 18, fontFamily: 'var(--font-outfit), sans-serif' },
+  wrap: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 18, fontFamily: 'var(--font-outfit), sans-serif' },
   asideTitle: { fontSize: 12, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: 'var(--text-3)' },
   track: { height: 6, borderRadius: 999, background: 'var(--bg-2)', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 999 },

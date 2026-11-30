@@ -31,7 +31,7 @@ const pulse: React.CSSProperties = {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(14px, 3vw, 44px)', width: '100%', display: 'flex', flexDirection: 'column', gap: '18px', animation: 'fadeIn 0.15s ease' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: '18px', animation: 'fadeIn 0.15s ease' },
   hero: { marginBottom: '4px' },
   list: { display: 'flex', flexDirection: 'column', gap: '8px' },
   row: {

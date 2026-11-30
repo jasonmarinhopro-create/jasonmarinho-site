@@ -2013,7 +2013,7 @@ const GAB_CSS = `
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const s: Record<string, React.CSSProperties> = {
-  page:      { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page:      { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   intro:     { marginBottom: 'clamp(18px, 2.5vw, 24px)' },
   pageTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(22px,2.6vw,30px)', fontWeight: 400, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.01em', lineHeight: 1.15 },
   pageDesc:  { fontSize: '14px', fontWeight: 300, color: 'var(--text-2)', maxWidth: '600px', lineHeight: 1.6, margin: 0 },

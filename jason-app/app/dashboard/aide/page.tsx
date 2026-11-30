@@ -148,7 +148,7 @@ export default async function AidePage() {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%', display: 'flex', flexDirection: 'column', gap: '24px' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: '24px' },
 
   quickTitle: { fontSize: '11.5px', fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '2px' },
   quickLink: {

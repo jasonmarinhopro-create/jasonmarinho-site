@@ -176,7 +176,7 @@ export default function FormationLockedPreview(props: Props) {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%', maxWidth: '900px' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', maxWidth: '900px' },
   hero: { background: 'var(--surface)', border: '1px solid var(--accent-border)', borderRadius: '20px', padding: 'clamp(20px,3vw,32px)', marginBottom: '24px' },
   lockBadge: { display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase', padding: '4px 10px', background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)', borderRadius: '100px', marginBottom: '14px' },
   heroTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(22px,3vw,32px)', fontWeight: 400, color: 'var(--text)', margin: '0 0 10px', lineHeight: 1.25 },

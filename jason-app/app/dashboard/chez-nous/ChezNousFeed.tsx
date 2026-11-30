@@ -956,7 +956,7 @@ const s: Record<string, React.CSSProperties> = {
   jasonStat: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, color: 'var(--text-2)' },
   helpText: { fontSize: '13px', color: 'var(--text-2)', lineHeight: 1.55, margin: 0 },
   helpLink: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--accent-text)', textDecoration: 'none' },
-  page: { padding: 'clamp(14px, 3vw, 44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
 
 
 

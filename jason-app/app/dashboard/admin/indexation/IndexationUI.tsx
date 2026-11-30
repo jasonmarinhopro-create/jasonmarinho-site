@@ -550,7 +550,7 @@ export default function IndexationUI({ pages: serverPages, fetchError, lastCheck
 
 const s: Record<string, React.CSSProperties> = {
   // Pleine largeur (CLAUDE.md, grands écrans) : pas de maxWidth sur la page.
-  wrap: { display: 'flex', flexDirection: 'column', gap: '14px', width: '100%', boxSizing: 'border-box', padding: 'clamp(20px,3vw,44px)' },
+  wrap: { display: 'flex', flexDirection: 'column', gap: '14px', width: '100%', boxSizing: 'border-box', padding: '20px var(--dash-page-px) 48px' },
   asideTitle: { fontSize: '12px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)' },
   asideRow: { display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13.5px', color: 'var(--text-2)' },
   asideNote: { fontSize: '11.5px', lineHeight: 1.45, color: 'var(--text-muted)', maxWidth: '260px' },

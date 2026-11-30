@@ -77,7 +77,7 @@ export default function DeclarationsView({ todo, done }: { todo: PendingDeclarat
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   back: {
     display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '12px',
     fontSize: '13px', color: 'var(--text-2)', textDecoration: 'none',

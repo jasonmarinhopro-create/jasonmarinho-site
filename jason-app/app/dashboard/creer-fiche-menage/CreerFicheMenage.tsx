@@ -236,7 +236,7 @@ function Field({ label, required, hint, children }: { label: string; required?: 
 }
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: 'clamp(20px, 3vw, 44px)', width: '100%', fontFamily: 'var(--font-outfit), sans-serif' },
+  wrap: { padding: '20px var(--dash-page-px) 48px', width: '100%', fontFamily: 'var(--font-outfit), sans-serif' },
   head: { marginBottom: 22 },
   title: { fontSize: 24, fontWeight: 400, fontFamily: 'var(--font-fraunces), serif', color: 'var(--text)', margin: 0, letterSpacing: '-0.02em' },
   titleEm: { color: 'var(--accent-text)', fontStyle: 'italic', fontWeight: 300 },

@@ -1405,7 +1405,7 @@ function Toggle({ label: lbl, value, onChange }: { label: string; value: boolean
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const page: React.CSSProperties = {
-  padding: 'clamp(20px,3vw,44px)', width: '100%',
+  padding: '20px var(--dash-page-px) 48px', width: '100%',
 }
 
 const container: React.CSSProperties = {}

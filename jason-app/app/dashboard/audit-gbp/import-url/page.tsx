@@ -105,7 +105,7 @@ export default async function ImportUrlPage() {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%', maxWidth: '1280px', margin: '0 auto' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', maxWidth: '1280px', margin: '0 auto' },
 
   back: {
     display: 'inline-flex', alignItems: 'center', gap: '6px',

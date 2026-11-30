@@ -221,7 +221,7 @@ function Info2({ k, v, warn }: { k: string; v: string; warn?: boolean }) {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: 'clamp(20px, 3vw, 44px)', width: '100%', display: 'flex', flexDirection: 'column', gap: 20 },
+  wrap: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 20 },
   asideTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 18, color: 'var(--text)' },
   setup: { display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '16px 18px', borderRadius: 16, background: 'color-mix(in srgb, #FFD56B 18%, var(--surface))', border: '1px solid color-mix(in srgb, #FFD56B 55%, transparent)' },
   setupIcon: { width: 38, height: 38, borderRadius: 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-text)', color: 'var(--bg)', flexShrink: 0 },

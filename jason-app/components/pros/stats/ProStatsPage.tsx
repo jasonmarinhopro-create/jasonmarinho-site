@@ -76,7 +76,7 @@ const partialMemo = new Map<string, { at: number; data: Awaited<ReturnType<typeo
 function NoFiche({ metier, preview }: { metier: ProMetier; preview: boolean }) {
   const photo = metier === 'photographe'
   return (
-    <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%' }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <div style={{ maxWidth: 560, margin: '40px auto 0', padding: '32px 28px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, textAlign: 'center' }}>
         <span style={{ width: 52, height: 52, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)', marginBottom: 14 }}>
           <ChartLineUp size={26} weight="duotone" />

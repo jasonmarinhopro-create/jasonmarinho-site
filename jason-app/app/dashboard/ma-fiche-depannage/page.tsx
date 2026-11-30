@@ -56,7 +56,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   if (!pro) {
     return (
-      <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%', fontFamily: 'var(--font-outfit), sans-serif' }}>
+      <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%', fontFamily: 'var(--font-outfit), sans-serif' }}>
         <div style={{ maxWidth: 640, margin: '40px auto 0', padding: 32, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, textAlign: 'center' as const }}>
           <h1 style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 22, marginBottom: 12 }}>
             {previewId ? 'Fiche introuvable' : 'Aucune fiche dépannage'}

@@ -36,7 +36,7 @@ const pulse: React.CSSProperties = {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page:   { padding: 'clamp(20px,3vw,44px)', width: '100%', animation: 'fadeIn 0.15s ease' },
+  page:   { padding: '20px var(--dash-page-px) 48px', width: '100%', animation: 'fadeIn 0.15s ease' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' },
   grid:   { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '14px' },
   list:   { display: 'flex', flexDirection: 'column', gap: '10px' },

@@ -140,7 +140,7 @@ export default function OutilsHubPage() {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   quickTitle: { fontSize: '12px', fontWeight: 700, color: 'var(--text-2)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '2px' },
   quickLink: {
     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px',

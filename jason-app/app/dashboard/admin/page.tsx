@@ -172,14 +172,14 @@ export default async function AdminPage() {
 
   if (!overview) {
     return (
-      <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%' }}>
+      <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
         <OverviewUnavailable />
       </div>
     )
   }
 
   return (
-    <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%' }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       {stale && (
         <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, padding: '11px 16px', borderRadius: 12, background: 'color-mix(in srgb, #FFD56B 18%, var(--surface))', border: '1px solid color-mix(in srgb, #D6A628 40%, transparent)', fontSize: 13.5, color: 'var(--text)' }}>
           <span style={{ width: 8, height: 8, borderRadius: 99, background: '#D6A628', flexShrink: 0 }} />

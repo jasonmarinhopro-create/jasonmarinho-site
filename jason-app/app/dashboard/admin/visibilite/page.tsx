@@ -61,7 +61,7 @@ export default async function VisibilitePage({ searchParams }: { searchParams: {
   t.done()
 
   return (
-    <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%' }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <VisibiliteView data={data} tab={tab} />
       {(tab === 'ensemble' || tab === 'partenaires') && <div style={{ marginTop: 16 }}><AnalysesCard outil="airbnb" /><AnalysesCard outil="gbp" /></div>}
     </div>

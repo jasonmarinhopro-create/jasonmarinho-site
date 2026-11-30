@@ -232,7 +232,7 @@ function NotifRow({ notif, post, actor, actorId }: {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: 'clamp(14px, 3vw, 44px)', width: '100%', maxWidth: '760px' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', maxWidth: '760px' },
 
   back: {
     display: 'inline-flex', alignItems: 'center', gap: '5px',

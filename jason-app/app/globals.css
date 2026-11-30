@@ -2134,3 +2134,5 @@ html.jm-calm .jm-page-in { animation: none !important; }
 .jm-nav-item:not(.jm-nav-item--active):hover svg { transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) { .jm-nav-hl, .jm-nav-item svg { transition: none !important; } }
 html.jm-calm .jm-nav-hl { transition: none !important; }
+/* Bascule clair / sombre : fondu de toute la page (ThemeProvider, View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4,0,.2,1); }

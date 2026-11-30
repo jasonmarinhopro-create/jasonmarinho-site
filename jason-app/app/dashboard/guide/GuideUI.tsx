@@ -331,7 +331,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
 const s: Record<string, React.CSSProperties> = {
   asideStat: { fontFamily: 'var(--font-fraunces), serif', fontSize: '40px', lineHeight: 1, color: 'var(--accent-text)' },
   asideMeta: { fontSize: '12.5px', color: 'var(--text-3)' },
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
 
   calcTeaser: {
     display: 'flex', alignItems: 'center', gap: '14px',

@@ -124,7 +124,7 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
   timer.done()
   return (
     <>
-      <div style={{ padding: 'clamp(20px,3vw,44px)', width: '100%' }}>
+      <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
         <MembresUI members={normalized} monthlyRevenue={revenue.monthly} nowMs={Date.now()} initialFilter={searchParams?.filtre === 'sans-logement' ? 'sans-logement' : 'all'} />
       </div>
     </>

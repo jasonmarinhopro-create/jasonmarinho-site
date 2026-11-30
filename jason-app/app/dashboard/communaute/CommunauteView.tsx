@@ -565,7 +565,7 @@ export default function CommunauteView({
 
 /* ─────────────────────── Styles ─────────────────────── */
 const s: Record<string, React.CSSProperties> = {
-  page:     { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page:     { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   heroStatVal: { fontFamily: 'var(--font-fraunces), serif', fontSize: '32px', lineHeight: 1.05, fontWeight: 500 },
   heroStatLbl: { fontSize: '12.5px', color: 'var(--text-3)', marginTop: '4px' },
   intro:    { marginBottom: '28px' },

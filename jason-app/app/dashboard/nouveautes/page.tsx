@@ -174,7 +174,7 @@ export default function NouveautesPage() {
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page:     { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page:     { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   intro:    { marginBottom: '28px', maxWidth: '720px' },
   pageTitle: {
     fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(26px,3vw,38px)',

@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: { id: string } }) {
   const doneLabel = new Date(row.done_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
 
   return (
-    <div style={{ padding: 'clamp(20px, 3vw, 44px)', width: '100%', maxWidth: 980 }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%', maxWidth: 980 }}>
       <Link href={isHost ? '/dashboard/calendrier' : '/dashboard/ma-fiche-menage/planning'} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-3)', textDecoration: 'none', marginBottom: 16 }}>
         <ArrowLeft size={13} /> {isHost ? 'Calendrier' : 'Mes ménages'}
       </Link>

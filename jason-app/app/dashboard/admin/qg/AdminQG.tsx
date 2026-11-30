@@ -433,7 +433,7 @@ function FbPill({ fb }: { fb: { type: 'ok' | 'err'; msg: string } }) {
 
 // ─── Styles ───────────────────────────────────────────────────────────
 const s: Record<string, React.CSSProperties> = {
-  root: { width: '100%', padding: 'clamp(16px, 3vw, 44px)', display: 'flex', flexDirection: 'column' as const, gap: '16px' },
+  root: { width: '100%', padding: '20px var(--dash-page-px) 48px', display: 'flex', flexDirection: 'column' as const, gap: '16px' },
   asideTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '18px', color: 'var(--text)' },
   asideRow: {
     display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 12px', borderRadius: '10px', width: '100%',

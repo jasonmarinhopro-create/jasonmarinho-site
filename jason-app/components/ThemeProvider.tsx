@@ -32,12 +32,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   function applyTheme(next: Theme) {
     setThemeState(next)
     const root = document.documentElement
-    // Fondu des couleurs uniquement pendant la bascule (cf. globals.css,
-    // html.theme-switching) : le reste du temps, clics et survols sont instantanés.
+    try { localStorage.setItem('theme', next) } catch {}
+    // 30/11/2026 (Jason : « effets bizarres, pas fluide » sur Trouver des
+    // voyageurs et Partenaires) : les fonds en dégradé ne peuvent pas fondre
+    // et sautaient pendant que le reste fondait. Fondu de toute la page d'un
+    // bloc (View Transitions) quand le navigateur sait le faire ; sinon,
+    // ancien fondu des couleurs (html.theme-switching, globals.css).
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    if (doc.startViewTransition && !reduce) {
+      doc.startViewTransition(() => { root.setAttribute('data-theme', next) })
+      return
+    }
     root.classList.add('theme-switching')
     root.setAttribute('data-theme', next)
     window.setTimeout(() => root.classList.remove('theme-switching'), 300)
-    try { localStorage.setItem('theme', next) } catch {}
   }
 
   function toggleTheme() {

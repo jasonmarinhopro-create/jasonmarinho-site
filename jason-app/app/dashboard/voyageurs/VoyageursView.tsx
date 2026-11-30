@@ -970,7 +970,7 @@ const s: Record<string, React.CSSProperties> = {
     display: 'inline-flex', alignItems: 'center', gap: 4, borderRadius: 999, padding: '2px 8px',
     fontSize: 11.5, fontWeight: 600, border: '1px solid transparent', whiteSpace: 'nowrap',
   },
-  page: { padding: 'clamp(20px,3vw,44px)', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
   declBtn: {
     display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '9px 14px', borderRadius: '10px',
     background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-2)',

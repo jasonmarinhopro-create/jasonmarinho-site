@@ -410,7 +410,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 const s: Record<string, React.CSSProperties> = {
-  root: { width: '100%', padding: 'clamp(16px, 3vw, 44px)' },
+  root: { width: '100%', padding: '20px var(--dash-page-px) 48px' },
   // Mode embedded : pas de padding ni de container (déjà fourni par QG)
   rootEmbedded: { width: '100%', display: 'flex', flexDirection: 'column' as const, gap: '14px' },
   header: {

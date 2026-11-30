@@ -182,7 +182,7 @@ function FilterChip({ active, onClick, label, count, color }: { active: boolean;
 }
 
 const s: Record<string, React.CSSProperties> = {
-  root: { width: '100%', padding: 'clamp(16px, 3vw, 44px)' },
+  root: { width: '100%', padding: '20px var(--dash-page-px) 48px' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap' as const, gap: '12px' },
   backLink: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 12px', borderRadius: '8px', background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-2)', textDecoration: 'none', fontSize: '12.5px', fontWeight: 500 },
   title: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 400, color: 'var(--text)', margin: 0, letterSpacing: '-0.01em' },
