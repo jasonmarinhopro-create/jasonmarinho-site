@@ -67,6 +67,13 @@ const TX_CSS = '.txg{margin:12px 0 4px;font-size:15px;line-height:1.55;color:#3D
   + '.txg-l em{display:block;font-style:normal;font-size:12.5px;color:#3D5038}'
   + '.txg-s{font-size:13px;color:#6B7D68}'
   + '.txg a{color:#004C3F}'
+  // Guides en cartes (Vannes et 23 autres, 30/11/2026, Jason : « deux blocs au
+  // dessus et le bloc taxe de séjour sur la longueur ») : la carte taxe prend
+  // toute la largeur, les autres cartes se partagent la ligne du dessus.
+  + '.info-cards:has(.txg){grid-template-columns:repeat(2,minmax(0,1fr))}'
+  + '.info-cards:has(> .info-card:nth-child(4) .txg){grid-template-columns:repeat(3,minmax(0,1fr))}'
+  + '.info-card:has(.txg){grid-column:1/-1}'
+  + '@media(max-width:700px){.info-cards:has(.txg),.info-cards:has(> .info-card:nth-child(4) .txg){grid-template-columns:1fr}}'
 function officialParagraphs(slug, a, g) {
   const nc = g.lignes[0]
   const add = phraseAdditions(g)
