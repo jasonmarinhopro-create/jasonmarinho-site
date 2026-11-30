@@ -25,4 +25,4 @@ export const getQgCount = unstable_cache(async (): Promise<number> => {
   }
   return demandes.demandes.filter(d => d.aTraiter).length
     + (driing.count ?? 0) + (nonValides.count ?? 0) + (suggestions.count ?? 0)
-}, ['admin-qg-count-v1'], { revalidate: 900, tags: ['admin-qg-count', 'admin-overview'] })
+}, ['admin-qg-count-v1'], { revalidate: 1800, tags: ['admin-qg-count', 'admin-overview'] })

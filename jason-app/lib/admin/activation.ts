@@ -27,4 +27,4 @@ export const getActivation = unstable_cache(async (): Promise<Activation> => {
     contractUsers: contracts.rows.map(r => r.user_id),
     now: new Date(),
   })
-}, ['admin-activation-v1'], { revalidate: 900, tags: ['admin-overview'] })
+}, ['admin-activation-v1'], { revalidate: 3600, tags: ['admin-overview'] })
