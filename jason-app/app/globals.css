@@ -2031,3 +2031,57 @@ html.jm-calm .fade-up {
 .jm-htabs-wait i:first-child { background: var(--surface); }
 .jm-header-tabs:not(:empty) + .jm-htabs-wait { display: none; }
 .jm-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * Trois blocs (30/11/2026, version 2 validée par Jason) : menu, en-tête et
+ * contenu, chacun dans sa carte (blanche en clair), sur un fond vert pastel
+ * très léger (--frame-bg, « garder la DA »). Mesures, les mêmes partout :
+ *   écart entre les blocs et avec le bord : 10 px ; arrondi : 18 px ;
+ *   marge intérieure du contenu : 28 px (--dash-page-px) ;
+ *   téléphone : pas de bloc, la page entière est blanche sous l'en-tête.
+ * Dans le bloc de contenu, plus de cartes : sections à plat (.jm-flat).
+ * Maquette : https://claude.ai/artifact/BF6LGs8vSz4DEFupMvxML1
+ * ═════════════════════════════════════════════════════════════════════ */
+:root { --frame-bg: var(--bg); --panel-bg: var(--shell-bg); --tile-bg: #072d26; }
+[data-theme="light"] { --frame-bg: #EEF4EF; --panel-bg: #FFFFFF; --tile-bg: #F5F8F6; }
+[data-theme="amoled"] { --frame-bg: #000000; --panel-bg: #0a0a0a; --tile-bg: #121212; }
+.dash-layout { background: var(--frame-bg) !important; }
+.dash-header { background: var(--frame-bg) !important; }
+[data-theme="light"] .dash-header::after { background: var(--panel-bg); }
+@media (min-width: 769px) {
+  .dash-header { left: calc(var(--sidebar-w) + 10px) !important; }
+  .dash-main {
+    margin: calc(var(--header-h) + 10px) 10px 10px calc(var(--sidebar-w) + 10px) !important;
+    padding-top: 8px !important;
+    min-height: calc(100svh - var(--header-h) - 20px) !important;
+    background: var(--panel-bg) !important;
+    border: 1px solid var(--panel-border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+    --dash-page-px: 28px;
+  }
+}
+@media (max-width: 768px) {
+  .dash-main { background: var(--panel-bg) !important; }
+  .dash-layout, .dash-header { background: var(--panel-bg) !important; }
+}
+
+/* Sections à plat dans le bloc de contenu : un composant « carte »
+ * (.jm-card) posé dans .jm-flat perd son cadre ; les sections d'une même
+ * colonne (.jm-secs) sont séparées par 16 px et un trait fin. */
+.jm-flat .jm-card { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.jm-secs { display: flex; flex-direction: column; min-width: 0; }
+.jm-secs > * + *, .jm-flat .jm-secs > * + * { margin-top: 16px; padding-top: 16px !important; border-top: 1px solid var(--line-soft) !important; }
+.jm-secs > :empty { display: none; }
+/* Deux colonnes séparées par un trait vertical, 24 px de chaque côté */
+@media (min-width: 1100px) {
+  .jm-cols2 > :first-child { padding-right: 24px; border-right: 1px solid var(--line-soft); }
+  .jm-cols2 > :last-child { padding-left: 24px; }
+}
+@media (max-width: 1099px) {
+  .jm-cols2 > :last-child { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+}
+/* Bande des chiffres : fond gris-vert très clair, traits entre les cases */
+.jm-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border-radius: 12px; overflow: hidden; }
+.jm-strip > * { background: var(--tile-bg); padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; color: inherit; }
+@media (max-width: 900px) { .jm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jm-strip > * { padding: 14px 16px; } }

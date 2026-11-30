@@ -81,7 +81,7 @@ export default function TodayBoard({ arrivals, departures, menages, actions }: {
     )
   }
   return (
-    <section style={card} aria-label="Aujourd'hui">
+    <section style={card} className="jm-card" aria-label="Aujourd'hui">
       <div style={cardHead}><h2 style={cardTitle}>Aujourd&apos;hui</h2></div>
       {lines}
     </section>

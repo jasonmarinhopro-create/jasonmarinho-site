@@ -60,7 +60,7 @@ export default function MesPlateformesWidget({ initialData }: { initialData: Pla
   const total = activeBuiltIn.length + customs.length
 
   return (
-    <section style={s.card} data-tour="plateformes">
+    <section style={s.card} className="jm-card" data-tour="plateformes">
       <header style={s.head}>
         <div style={s.titleWrap}>
           <h3 style={s.title}>Mes plateformes</h3>

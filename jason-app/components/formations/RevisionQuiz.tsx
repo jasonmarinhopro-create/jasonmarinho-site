@@ -22,7 +22,7 @@ export default function RevisionQuiz({ questions }: { questions: RevisionQuestio
   }
 
   return (
-    <section style={s.card} aria-label="Révision de tes formations">
+    <section style={s.card} className="jm-card" aria-label="Révision de tes formations">
       <div style={s.head}>
         <span style={s.ico}><Brain size={18} weight="duotone" /></span>
         <span style={{ flex: 1, minWidth: 0 }}>

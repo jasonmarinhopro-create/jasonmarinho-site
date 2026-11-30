@@ -9,7 +9,7 @@ import { createClient } from '@/lib/supabase/server'
 import {
   Plus, ArrowRight, Newspaper, GraduationCap, UsersThree, PaperPlaneTilt,
 } from '@phosphor-icons/react/dist/ssr'
-import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, kpi, kpiNum, kpiLabel, stack, bar } from '@/lib/ui/surface'
+import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, kpiNum, kpiLabel, bar } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { type SetupStep } from './SetupChecklist'
@@ -801,8 +801,8 @@ export default async function DashboardPage() {
         </header>
 
         {!isNewHost && (
-          <div style={s.kpis} className="home-kpis">
-            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+          <div className="jm-strip">
+            <Link href="/dashboard/finances/revenus" prefetch={false}>
               <span style={kpiNum}>{fmtEur(revenusThisMois)}</span>
               <span style={kpiLabel}>encaissés ce mois</span>
               {ecartMois !== null && prevPeriod && (
@@ -811,11 +811,11 @@ export default async function DashboardPage() {
                 </span>
               )}
             </Link>
-            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+            <Link href="/dashboard/finances/revenus" prefetch={false}>
               <span style={kpiNum}>{fmtEur(revenuPrevisionnel)}</span>
               <span style={kpiLabel}>déjà réservés à venir</span>
             </Link>
-            <Link href="/dashboard/finances/revenus" prefetch={false} style={kpi}>
+            <Link href="/dashboard/finances/revenus" prefetch={false}>
               {objectifAnnuel !== null && objectifAnnuel > 0 ? (
                 <>
                   <span style={kpiNum}>{objectifPct} %</span>
@@ -831,15 +831,15 @@ export default async function DashboardPage() {
                 </>
               )}
             </Link>
-            <Link href="/dashboard/calendrier" prefetch={false} style={kpi}>
+            <Link href="/dashboard/calendrier" prefetch={false}>
               <span style={kpiNum}>{upcomingArrivals14}</span>
               <span style={kpiLabel}>arrivée{pl(upcomingArrivals14)} sur 14 jours</span>
             </Link>
           </div>
         )}
 
-        <div style={s.cols} className="home-cols">
-          <div style={stack}>
+        <div style={s.cols} className="home-cols jm-cols2 jm-flat">
+          <div className="jm-secs">
             {!isNewHost && (
               <TodayBoard
                 arrivals={todayArrivalItems}
@@ -855,7 +855,7 @@ export default async function DashboardPage() {
             {/* Les 14 prochains jours : ordinateur seulement (sur téléphone,
                 l'onglet Calendrier est juste à côté) */}
             {!isNewHost && (
-              <section style={card} className="home-d">
+              <section style={card} className="home-d jm-card">
                 <div style={cardHead}>
                   <h2 style={cardTitle}>Les 14 prochains jours</h2>
                   <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
@@ -885,8 +885,8 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          <div style={stack}>
-            <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} style={{ ...card, textDecoration: 'none', color: 'inherit', display: 'block' }}>
+          <div className="jm-secs">
+            <Link className="jm-card" href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} style={{ ...card, textDecoration: 'none', color: 'inherit', display: 'block' }}>
               <span style={cardHead}>
                 <span style={cardTitle}>{formationInProgressData ? 'Reprendre ma formation' : 'Formations'}</span>
                 <span style={cardLink}>Toutes</span>
@@ -925,7 +925,7 @@ export default async function DashboardPage() {
             />
 
             {/* Raccourcis : une liste, sans case autour de chaque lien */}
-            <nav style={{ ...card, paddingTop: 8, paddingBottom: 8 }} aria-label="Raccourcis">
+            <nav style={card} className="jm-card" aria-label="Raccourcis">
               <Link href="/dashboard/visibilite/facebook" style={rowFirst}>
                 <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
                 <span style={rowMain}>
@@ -981,5 +981,5 @@ const s: Record<string, React.CSSProperties> = {
   helloSub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-3)', lineHeight: 1.45 },
   helloCta: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
   kpis: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'var(--gap-block)' },
-  cols:    { display: 'grid', gap: 'var(--gap-block)', alignItems: 'start' },
+  cols:    { display: 'grid', alignItems: 'start' },
 }

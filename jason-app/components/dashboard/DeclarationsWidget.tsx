@@ -88,7 +88,7 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
   }
 
   return (
-    <div style={s.wrap} className="fade-up">
+    <div style={s.wrap} className="fade-up jm-card">
       <div style={s.head}>
         <Warning size={16} weight="fill" color="var(--accent-text)" />
         <span style={s.headTitle}>
