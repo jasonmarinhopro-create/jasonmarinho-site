@@ -48,7 +48,9 @@ const NET = process.argv.includes('--net')
 const ADMIN_EMAIL = 'djason.marinho@gmail.com' // même constante que jason-app/lib/queries/profile.ts
 
 // Faux positifs connus, jamais signalés
-const IGNORE = [/form#hpf/] // piège à robots de /trouver-un-pro, volontairement hors écran
+// piège à robots de /trouver-un-pro, volontairement hors écran ; titres réservés
+// aux lecteurs d'écran (.jm-sr-only, en-tête des pages à onglets, 30/11/2026)
+const IGNORE = [/form#hpf/, /sr-only/]
 
 // ── Pages à ouvrir ──────────────────────────────────────────────────────────
 function sitePages(base) {
@@ -242,6 +244,8 @@ async function main() {
           for (const c of [...r.cut, ...r.clipped]) c.text = publicText(c.text)
           for (const o of r.overlap) { o.ta = publicText(o.ta); o.tb = publicText(o.tb) }
           r.overflow = r.overflow.filter(o => !IGNORE.some(re => re.test(o.el)))
+          r.cut = r.cut.filter(o => !IGNORE.some(re => re.test(o.el)))
+          r.clipped = r.clipped.filter(o => !IGNORE.some(re => re.test(o.el)))
           results.push({ u: MODE === 'app' ? pattern(page.url()) : page.url(), w, pass, status: resp?.status(), ttfb, loadMs, ...r })
         }
       } catch (e) {
