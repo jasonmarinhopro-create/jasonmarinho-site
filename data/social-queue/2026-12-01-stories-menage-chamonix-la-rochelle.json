@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-menage-chamonix-la-rochelle",
+  "jour": "2026-12-01",
+  "photo": "pexels:30052814",
+  "frames": [
+    { "type": "couverture", "kicker": "Équipes de ménage", "titre": "Des hôtes vous cherchent à *Chamonix* et à *La Rochelle*", "sous_titre": "Deux demandes cette semaine, et encore aucune équipe dans le secteur." },
+    { "type": "point", "titre": "Les demandes *viennent à toi*", "texte": "L’hôte décrit son besoin une fois : il part aux 3 équipes de ménage les plus proches, avec ses coordonnées." },
+    { "type": "astuce", "kicker": "Sans commission", "titre": "Ta fiche, *en quelques minutes*", "texte": "Prestations, prix, capacité, assurance : crée-la sur jasonmarinho.com, rubrique équipes de ménage." },
+    { "type": "question", "titre": "Tu connais une équipe *dans ces secteurs* ?" }
+  ]
+}
