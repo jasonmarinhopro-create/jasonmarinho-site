@@ -2,7 +2,6 @@ import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { loadHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
-import CalendrierTabBar from '../CalendrierTabBar'
 import MenageHostView, { type HostMenageSlot, type HostTeam } from './MenageHostView'
 
 export const metadata = { title: 'Ménage' }
@@ -88,7 +87,6 @@ export default async function MenagePage() {
 
   return (
     <>
-      <CalendrierTabBar />
       <MenageHostView
         slots={view}
         teams={teams}

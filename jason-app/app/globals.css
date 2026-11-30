@@ -65,7 +65,7 @@
   /* Nav (sidebar + header) */
   --nav-bg:       rgba(0,51,42,0.98);
   --nav-border:   rgba(255,255,255,0.06);
-  --nav-item:     rgba(240,244,255,0.80);
+  --nav-item:     rgba(240,244,255,0.94);
   --nav-active-bg: rgba(99,214,131,0.1);
   --nav-active-border: rgba(99,214,131,0.18);
   --nav-active-color: #63D683;
@@ -170,7 +170,7 @@
 
   --nav-bg:       rgba(0,0,0,0.95);
   --nav-border:   rgba(255,255,255,0.08);
-  --nav-item:     rgba(255,255,255,0.80);
+  --nav-item:     rgba(255,255,255,0.94);
   --nav-active-bg: rgba(99,214,131,0.10);
   --nav-active-border: rgba(99,214,131,0.22);
   --nav-active-color: #63D683;
@@ -2121,3 +2121,16 @@ html.jm-calm .fade-up {
   .jm-page-in { animation: none; }
 }
 html.jm-calm .jm-page-in { animation: none !important; }
+
+/* Menu de gauche (30/11/2026) : pastille du lien actif qui glisse d'un lien à
+ * l'autre (Sidebar.tsx, navHl), petit décalage de l'icône au survol. */
+.jm-nav-item { z-index: 1; }
+.jm-nav-hl {
+  position: absolute; z-index: 0; pointer-events: none; border-radius: var(--r-md);
+  background: var(--nav-active-bg); box-shadow: inset 3px 0 0 var(--nav-active-color);
+  transition: top .34s cubic-bezier(.4,0,.2,1), height .34s cubic-bezier(.4,0,.2,1), left .2s ease, width .2s ease;
+}
+.jm-nav-item svg { transition: transform .2s ease; }
+.jm-nav-item:not(.jm-nav-item--active):hover svg { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) { .jm-nav-hl, .jm-nav-item svg { transition: none !important; } }
+html.jm-calm .jm-nav-hl { transition: none !important; }

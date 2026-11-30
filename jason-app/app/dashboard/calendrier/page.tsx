@@ -3,7 +3,6 @@ import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { allRows } from '@/lib/supabase/all-rows'
 import CalendrierView from './CalendrierView'
-import CalendrierTabBar from './CalendrierTabBar'
 import OnboardingTour, { CALENDRIER_STEPS } from '../OnboardingTour'
 import { computeMenageSlots, mergeAutoAndManual, type Occupation, type LogementSettings, type MenageSlot, type ManualMenageEvent } from '@/lib/menage/compute'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
@@ -322,7 +321,6 @@ export default async function CalendrierPage() {
         storageScope="calendrier"
         initiallyDone={(profile?.onboarding_completed_steps ?? []).includes('tour:calendrier')}
       />
-      <CalendrierTabBar />
       <CalendrierView
         events={events ?? []}
         contractEvents={contractEvents}

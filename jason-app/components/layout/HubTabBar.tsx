@@ -69,7 +69,9 @@ export default function HubTabBar({ tabs, label, flush = false }: {
     } else {
       setPill({ ...target, anim: !!pill })
     }
-    lastPill = target
+    // Position de l'onglet réellement ouvert : si la page change avant la fin
+    // du glissé, la nouvelle barre repart de là
+    if (!clicked) lastPill = target
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slot, activeHref])
 

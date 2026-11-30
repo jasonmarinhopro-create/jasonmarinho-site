@@ -2,7 +2,7 @@
 import { useMenuLive } from './MenuLive'
 
 import { writeAdminModeCookie } from '@/lib/admin-mode'
-import { useState, useEffect, useRef, useMemo, useTransition } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useMemo, useTransition } from 'react'
 import { createPortal } from 'react-dom'
 import ShellFallback from '@/components/layout/ShellFallback'
 import Link from 'next/link'
@@ -224,6 +224,22 @@ interface SidebarProps {
 
 export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose, isAdmin, isContributor, lastSeenActualitesAt, hasNewActualites: initialHasNewActualites = false, newFormationAt = null, hasStripeAccount = false, allProperties, activePropertyId, userName, userPlanLabel, userId, spaces = [], proNav: proNavProp, contratsTodo: contratsTodoProp = 0 }: SidebarProps) {
   const pathname = usePathname()
+  // Surlignage qui glisse d'un lien du menu à l'autre (30/11/2026, Jason :
+  // « sur le menu, trouve quelque chose de sympa ») : une seule pastille,
+  // déplacée dès le clic vers le lien choisi, sans attendre la page.
+  const navRef = useRef<HTMLElement | null>(null)
+  const [clickedHref, setClickedHref] = useState<string | null>(null)
+  const [navHl, setNavHl] = useState<{ top: number; left: number; width: number; height: number } | null>(null)
+  useEffect(() => { setClickedHref(null) }, [pathname])
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const el = nav.querySelector<HTMLElement>('.jm-nav-item--active')
+    if (!el) { if (navHl) setNavHl(null); return }
+    const nr = nav.getBoundingClientRect(), er = el.getBoundingClientRect()
+    const next = { top: er.top - nr.top + nav.scrollTop, left: er.left - nr.left, width: er.width, height: er.height }
+    if (!navHl || navHl.top !== next.top || navHl.left !== next.left || navHl.width !== next.width || navHl.height !== next.height) setNavHl(next)
+  })
   // Compteurs arrivés après le cadre (MenuLive), sinon ceux passés en props
   const live = useMenuLive()
   const proNav = live?.proNav ?? proNavProp
@@ -476,11 +492,12 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
         })
       }
     }
+    if (clickedHref) active = href === clickedHref
     return (
       <Link
         href={href}
         prefetch={prefetchFor(href)}
-        onClick={onClose}
+        onClick={(e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)) setClickedHref(href); onClose?.() }}
         className={active ? 'jm-nav-item jm-nav-item--active' : 'jm-nav-item'}
         title={collapsed ? label : undefined}
         style={{
@@ -626,7 +643,8 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
         ))}
 
         {/* Navigation */}
-        <nav style={styles.nav}>
+        <nav style={styles.nav} ref={navRef}>
+          {navHl && <span aria-hidden className="jm-nav-hl" style={{ top: navHl.top, left: navHl.left, width: navHl.width, height: navHl.height }} />}
           {investorMode ? (
             /* Sidebar dédiée à l'espace investisseur — détachée de l'hôte.
                Volontairement minimale (on l'enrichira) : le cœur du parcours
@@ -970,6 +988,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center', justifyContent: 'center',
   },
   nav: {
+    position: 'relative',
     flex: '1 1 0',
     padding: '12px 12px',
     display: 'flex', flexDirection: 'column', gap: '0',
@@ -1013,11 +1032,9 @@ const styles: Record<string, React.CSSProperties> = {
     position: 'relative',
   },
   navItemActive: {
-    background: 'var(--nav-active-bg)',
+    // Fond et trait à gauche : portés par la pastille qui glisse (.jm-nav-hl)
     color: 'var(--nav-active-color)',
     fontWeight: 600,
-    // Indicateur vertical à gauche, style 2026 (Linear/Vercel pattern)
-    boxShadow: 'inset 3px 0 0 var(--nav-active-color)',
   },
   activeDot: {
     position: 'absolute', right: '12px',
