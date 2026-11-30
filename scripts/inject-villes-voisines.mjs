@@ -50,7 +50,9 @@ const KINDS = [
 // Guides hôte : placé dans leur <main>, qui a déjà ses marges.
 const SECTION_STYLE = {
   pro: 'max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px) clamp(44px,6vw,68px)',
-  guide: 'max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(16px,5vw,60px) 0',
+  // Guides : déjà dans le <main> et ses marges ; pas de marge de côté en plus
+  // (30/11/2026, Jason : blocs plus étroits que les autres à Colmar)
+  guide: 'max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,40px) 0 0',
 }
 
 // Cartes photo (30/11/2026, Jason : « tu ne peux pas faire quelque chose de
