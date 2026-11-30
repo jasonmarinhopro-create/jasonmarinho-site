@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import type { CalendarBlank } from '@phosphor-icons/react/dist/ssr'
@@ -29,6 +29,10 @@ export interface HubTabItem {
   onSelect?: () => void
 }
 
+// Position de la pastille des onglets de l'en-tête, gardée d'une page à
+// l'autre : la nouvelle page la fait glisser depuis l'ancien onglet.
+let lastPill: { left: number; width: number } | null = null
+
 export default function HubTabBar({ tabs, label, flush = false }: {
   tabs: HubTabItem[]
   /** Nom de la barre pour les lecteurs d'écran */
@@ -45,29 +49,58 @@ export default function HubTabBar({ tabs, label, flush = false }: {
     setSlot(document.getElementById('jm-header-tabs'))
   }, [flush])
 
+  // Pastille qui glisse (30/11/2026, Jason : « des animations smooth, là
+  // c'est sec ») : elle part tout de suite vers l'onglet cliqué, sans
+  // attendre le chargement de la page.
+  const navRef = useRef<HTMLElement | null>(null)
+  const [clicked, setClicked] = useState<string | null>(null)
+  const [pill, setPill] = useState<{ left: number; width: number; anim: boolean } | null>(null)
+  const activeHref = clicked ?? tabs.find(t => t.active)?.href ?? null
+  useEffect(() => { setClicked(null) }, [tabs.find(t => t.active)?.href])
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav || !activeHref) return
+    const el = nav.querySelector<HTMLElement>(`[data-href="${CSS.escape(activeHref)}"]`)
+    if (!el) return
+    const target = { left: el.offsetLeft, width: el.offsetWidth }
+    if (!pill && lastPill && (lastPill.left !== target.left || lastPill.width !== target.width)) {
+      setPill({ ...lastPill, anim: false })
+      requestAnimationFrame(() => requestAnimationFrame(() => setPill({ ...target, anim: true })))
+    } else {
+      setPill({ ...target, anim: !!pill })
+    }
+    lastPill = target
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slot, activeHref])
+
   if (!flush) {
     if (!slot) return null
     return createPortal(
-      <nav className="jm-htabs" aria-label={label}>
-        {tabs.map(({ href, label: l, hint, Icon, active, prefetch, onSelect }) => (
+      <nav className="jm-htabs" aria-label={label} ref={navRef}>
+        {pill && <span aria-hidden className={`jm-htab-pill${pill.anim ? '' : ' still'}`} style={{ left: pill.left, width: pill.width }} />}
+        {tabs.map(({ href, label: l, hint, Icon, active: isActive, prefetch, onSelect }) => {
+          const active = activeHref ? href === activeHref : isActive
+          return (
           <Link
             key={href}
             href={href}
             prefetch={prefetch}
             scroll={!onSelect}
             title={hint}
-            onClick={onSelect ? (e) => {
+            data-href={href}
+            onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-              e.preventDefault()
-              onSelect()
-            } : undefined}
+              setClicked(href)
+              if (onSelect) { e.preventDefault(); onSelect() }
+            }}
             aria-current={active ? 'page' : undefined}
             className={`jm-htab${active ? ' on' : ''}`}
           >
             <Icon size={15} weight={active ? 'fill' : 'regular'} />
             <span>{l}</span>
           </Link>
-        ))}
+          )
+        })}
       </nav>,
       slot,
     )

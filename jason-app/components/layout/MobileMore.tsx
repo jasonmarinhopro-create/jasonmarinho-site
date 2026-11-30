@@ -101,7 +101,7 @@ export default function MobileMore({ open, onClose, sections, userName, planLabe
         )}
 
         {isAdmin && (
-          <div className="jm-more-mode" role="group" aria-label="Mode">
+          <div className={`jm-more-mode${adminMode ? ' admin' : ''}`} role="group" aria-label="Mode">
             <button type="button" className={!adminMode ? 'on' : ''} aria-pressed={!adminMode} tabIndex={open ? 0 : -1} onClick={() => switchMode(false)}>Hôte</button>
             <button type="button" className={adminMode ? 'on' : ''} aria-pressed={adminMode} tabIndex={open ? 0 : -1} onClick={() => switchMode(true)}>Admin</button>
           </div>
@@ -188,9 +188,11 @@ const CSS = `
   .jm-more-sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s ease; }
   .jm-more-sw.on { background: var(--accent-text); }
   .jm-more-sw.on i { transform: translateX(18px); }
-  .jm-more-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 4px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
-  .jm-more-mode button { height: 42px; border-radius: 10px; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: background .2s ease, color .2s ease; }
-  .jm-more-mode button.on { background: var(--accent-text); color: var(--bg); }
+  .jm-more-mode { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 4px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
+  .jm-more-mode::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: 10px; background: var(--accent-text); transition: transform .32s cubic-bezier(.4,0,.2,1); }
+  .jm-more-mode.admin::before { transform: translateX(calc(100% + 4px)); }
+  .jm-more-mode button { position: relative; height: 42px; border-radius: 10px; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: color .25s ease; }
+  .jm-more-mode button.on { color: var(--bg); }
   .jm-more-mode button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   .jm-more-spaces { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 4px 16px; }
   .jm-more-space { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text-2); border: 1px solid var(--border); }

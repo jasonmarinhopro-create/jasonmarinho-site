@@ -691,7 +691,6 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'space-between',
     padding: '0 clamp(16px,3vw,32px)',
     zIndex: 90,
-    transition: 'background var(--d-slow) var(--ease-smooth), border-color var(--d-slow) var(--ease-smooth)',
   },
   left: { display: 'flex', alignItems: 'center', gap: 'var(--s-3)' },
   menuBtn: {

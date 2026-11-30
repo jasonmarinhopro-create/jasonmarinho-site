@@ -597,6 +597,8 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
           </div>
         ) : (
           <div role="radiogroup" aria-label="Mode d'affichage" style={styles.modeSeg} onPointerEnter={prefetchAdminTarget} onTouchStart={prefetchAdminTarget}>
+            {/* Pastille qui glisse d'un côté à l'autre (30/11/2026, Jason : « un joli glissé ») */}
+            <span aria-hidden style={{ ...styles.modePill, transform: adminMode ? 'translateX(calc(100% + 2px))' : 'none' }} />
             {([
               { admin: false, label: proRole === 'photographer' ? 'Photo' : proRole === 'cleaner' ? 'Ménage' : proRole === 'depannage' ? 'Dépannage' : investorMode ? 'Investir' : 'Hôte' },
               { admin: true, label: 'Admin' },
@@ -611,7 +613,7 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
                   onClick={() => { if (!on) toggleAdminMode() }}
                   style={{
                     ...styles.modeSegBtn,
-                    background: on ? 'var(--accent-text)' : 'transparent',
+                    background: 'transparent',
                     color: on ? 'var(--bg)' : 'var(--nav-item)',
                     cursor: on ? 'default' : 'pointer',
                   }}
@@ -1167,15 +1169,21 @@ const styles: Record<string, React.CSSProperties> = {
     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
     fontSize: 11.5, color: 'var(--text-3)', fontWeight: 400,
   },
+  modePill: {
+    position: 'absolute', top: 3, bottom: 3, left: 3, width: 'calc(50% - 4px)', borderRadius: 8,
+    background: 'var(--accent-text)', transition: 'transform .32s cubic-bezier(.4,0,.2,1)', pointerEvents: 'none',
+  },
   modeSeg: {
+    position: 'relative',
     display: 'flex', gap: 2, margin: '12px 12px 2px', padding: 3, flexShrink: 0,
     borderRadius: 10, border: '1px solid var(--panel-border)',
     background: 'color-mix(in srgb, var(--text) 4%, transparent)',
   },
   modeSegBtn: {
+    position: 'relative',
     flex: 1, height: 28, borderRadius: 8, border: 'none',
     fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
-    transition: 'background 0.15s, color 0.15s',
+    transition: 'color .25s ease',
   },
   adminIconBtn: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',

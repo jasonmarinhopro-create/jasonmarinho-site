@@ -65,7 +65,7 @@
   /* Nav (sidebar + header) */
   --nav-bg:       rgba(0,51,42,0.98);
   --nav-border:   rgba(255,255,255,0.06);
-  --nav-item:     rgba(240,244,255,0.5);
+  --nav-item:     rgba(240,244,255,0.80);
   --nav-active-bg: rgba(99,214,131,0.1);
   --nav-active-border: rgba(99,214,131,0.18);
   --nav-active-color: #63D683;
@@ -170,7 +170,7 @@
 
   --nav-bg:       rgba(0,0,0,0.95);
   --nav-border:   rgba(255,255,255,0.08);
-  --nav-item:     rgba(255,255,255,0.55);
+  --nav-item:     rgba(255,255,255,0.80);
   --nav-active-bg: rgba(99,214,131,0.10);
   --nav-active-border: rgba(99,214,131,0.22);
   --nav-active-color: #63D683;
@@ -205,7 +205,9 @@
    changer de couleur, d'où l'impression que « les actions ne sont pas
    directes », et un coût de recalcul de style sur les grosses pages. */
 html.theme-switching,
-html.theme-switching *:not(.no-theme-transition) {
+html.theme-switching *:not(.no-theme-transition),
+html.theme-switching *:not(.no-theme-transition)::before,
+html.theme-switching *:not(.no-theme-transition)::after {
   transition-property: background-color, border-color, color, fill, stroke;
   transition-duration: var(--d-base);
   transition-timing-function: var(--ease-smooth);
@@ -358,9 +360,11 @@ html.theme-switching *:not(.no-theme-transition) {
  * ═════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --text-2:     rgba(240,244,255,0.74);
-  --text-3:     rgba(240,244,255,0.56);
-  --text-muted: rgba(240,244,255,0.50);
+  /* 30/11/2026 (Jason : « à la place des écrits en gris sur la partie sombre,
+     mets du blanc pour que ça ressorte ») : textes secondaires plus clairs. */
+  --text-2:     rgba(240,244,255,0.90);
+  --text-3:     rgba(240,244,255,0.74);
+  --text-muted: rgba(240,244,255,0.64);
 }
 [data-theme="light"] {
   --text-2:     rgba(11,29,15,0.82);
@@ -368,9 +372,9 @@ html.theme-switching *:not(.no-theme-transition) {
   --text-muted: rgba(11,29,15,0.62);
 }
 [data-theme="amoled"] {
-  --text-2:     rgba(255,255,255,0.78);
-  --text-3:     rgba(255,255,255,0.54);
-  --text-muted: rgba(255,255,255,0.48);
+  --text-2:     rgba(255,255,255,0.90);
+  --text-3:     rgba(255,255,255,0.72);
+  --text-muted: rgba(255,255,255,0.62);
 }
 
 html {
@@ -2095,3 +2099,25 @@ html.jm-calm .fade-up {
   .cal-layout { min-height: calc(100svh - var(--header-h) - 32px) !important; }
   .cal-side-head { border-top-right-radius: 17px !important; }
 }
+
+/* Animations douces (30/11/2026, Jason : « là c'est sec comme la justice »).
+ * Pastille qui glisse sous l'onglet actif de l'en-tête (HubTabBar) ; fondu
+ * léger du contenu à chaque changement de page (app/dashboard/template.tsx).
+ * Coupées si le téléphone ou l'ordinateur demande moins d'animations. */
+.jm-htabs { position: relative; }
+.jm-htab { position: relative; z-index: 1; }
+.jm-htab.on { background: transparent !important; box-shadow: none !important; }
+.jm-htab-pill {
+  position: absolute; top: 3px; bottom: 3px; border-radius: 9px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(16, 40, 32, .08);
+  transition: left .32s cubic-bezier(.4,0,.2,1), width .32s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"] .jm-htab-pill { background: #FFFFFF; }
+.jm-htab-pill.still { transition: none; }
+@keyframes jm-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.jm-page-in { animation: jm-page-in .28s cubic-bezier(.2,.7,.3,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .jm-htab-pill, .jm-more-mode::before { transition: none !important; }
+  .jm-page-in { animation: none; }
+}
+html.jm-calm .jm-page-in { animation: none !important; }
