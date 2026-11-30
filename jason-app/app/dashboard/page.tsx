@@ -7,13 +7,15 @@ import { perfTimer } from '@/lib/perf/server-timing'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import {
-  Plus, ArrowRight, Newspaper, GraduationCap, UsersThree, PaperPlaneTilt,
+  ArrowRight, Newspaper, GraduationCap, UsersThree, PaperPlaneTilt, CalendarBlank,
 } from '@phosphor-icons/react/dist/ssr'
-import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, kpiNum, kpiLabel, bar } from '@/lib/ui/surface'
+import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, rowAction } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { type SetupStep } from './SetupChecklist'
-import StartCard, { SKIP_CALENDAR_KEY } from './StartCard'
+import { SKIP_CALENDAR_KEY } from './StartCard'
+import SkipStepButton from './SkipStepButton'
+import { nextStep } from '@/lib/home/next-step'
 import NewHostHome from './NewHostHome'
 import MesPlateformesWidget from './MesPlateformesWidget'
 import TodayBoard, { type TodayItem, type TodayAction } from './TodayBoard'
@@ -759,6 +761,16 @@ export default async function DashboardPage() {
             return 'Aucun séjour prévu cette semaine. Profite de ce calme pour préparer la suite.'
           })()
 
+  // « Ton prochain pas » et état de la journée (Accueil du 30/11/2026)
+  const hero = nextStep(setupSteps, {
+    calendarSkipped,
+    formation: formationInProgressData
+      ? { title: formationInProgressData.title, href: `/dashboard/formations/${formationInProgressData.slug}`, completed: formationInProgressData.completedCount, total: formationInProgressData.lessonsCount }
+      : null,
+    joinedGroups: joinedCount,
+  })
+  const hasToday = !isNewHost && (todayArrivalItems.length + todayDepartureItems.length + (todayMenageItems?.length ?? 0) + todayActions.filter(a => a.count > 0).length) > 0
+
   return (
     <>
       <div style={s.page} className="dash-page">
@@ -770,99 +782,71 @@ export default async function DashboardPage() {
           initiallyDone={completedSteps.includes('tour:home')}
         />
 
-        {/* ── Démarrage en 3 étapes (19/11/2026) : remplace la liste de 7 et
-              le parcours flottant. Disparaît dès la première réservation. */}
-        {!(hasLogement && (occupations.length > 0 || calendarSkipped)) && (
-          <StartCard
-            calendarSkipped={calendarSkipped}
-            hasLogement={hasLogement}
-            logementNom={(logementsAll ?? [])[0]?.nom ?? null}
-            logementId={(logementsAll ?? [])[0]?.id ?? null}
-            hasCalendar={(icalFeedCount ?? 0) > 0}
-            hasReservation={occupations.length > 0}
-            extras={setupSteps.filter(st => ['contrat', 'menage', 'prix', 'objectif'].includes(st.key) && !st.done).map(st => ({ key: st.key, label: st.label, href: st.ctaHref }))}
-          />
-        )}
-
-        {/* ── Accueil allégé (29/11/2026, maquette validée par Jason) : un seul
-              niveau de carte, une information par carte, contraste doux. Même
-              mise en page sur ordinateur et téléphone (colonnes empilées sous
-              1100 px). Règle d'espacement : lib/ui/surface.ts + globals.css. */}
+        {/* ── Accueil « Mon prochain pas » (30/11/2026, proposition B validée
+              par Jason) : plus aucun chiffre (ils sont dans Mes chiffres), une
+              seule action mise en avant, puis deux listes courtes en lignes.
+              Aucune liste vide : chaque état vide propose une action utile. */}
         <header style={s.hello}>
           <div style={{ minWidth: 0 }}>
             <h1 style={s.helloTitle}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
-            <p style={s.helloSub}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })} · {daySummary}</p>
+            <p style={s.helloSub}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}</p>
           </div>
-          {!isNewHost && (
-            <Link href="/dashboard/reservations?new=1" prefetch={false} style={s.helloCta} className="home-d">
-              <Plus size={15} weight="bold" /> Nouvelle réservation
-            </Link>
-          )}
         </header>
 
-        {!isNewHost && (
-          <div className="jm-strip">
-            <Link href="/dashboard/finances/revenus" prefetch={false}>
-              <span style={kpiNum}>{fmtEur(revenusThisMois)}</span>
-              <span style={kpiLabel}>encaissés ce mois</span>
-              {ecartMois !== null && prevPeriod && (
-                <span style={{ fontSize: 12, fontWeight: 600, color: ecartMois >= 0 ? 'var(--accent-text)' : 'var(--danger)' }}>
-                  {ecartMois >= 0 ? '+' : ''}{ecartMois} % {prevPeriod.label}
-                </span>
-              )}
-            </Link>
-            <Link href="/dashboard/finances/revenus" prefetch={false}>
-              <span style={kpiNum}>{fmtEur(revenuPrevisionnel)}</span>
-              <span style={kpiLabel}>déjà réservés à venir</span>
-            </Link>
-            <Link href="/dashboard/finances/revenus" prefetch={false}>
-              {objectifAnnuel !== null && objectifAnnuel > 0 ? (
-                <>
-                  <span style={kpiNum}>{objectifPct} %</span>
-                  <span style={kpiLabel}>objectif {yearPfx}</span>
-                  <span style={bar}>
-                    <span style={{ position: 'absolute', inset: 0, right: 'auto', width: `${objectifPct}%`, borderRadius: 3, background: (objectifPct ?? 0) >= expectedPct ? 'var(--accent-text)' : '#B7791F' }} />
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span style={{ ...kpiNum, fontSize: 18, color: 'var(--accent-text)', paddingTop: 6 }}>Fixer</span>
-                  <span style={kpiLabel}>mon objectif {yearPfx}</span>
-                </>
-              )}
-            </Link>
-            <Link href="/dashboard/calendrier" prefetch={false}>
-              <span style={kpiNum}>{upcomingArrivals14}</span>
-              <span style={kpiLabel}>arrivée{pl(upcomingArrivals14)} sur 14 jours</span>
-            </Link>
+        <section style={s.hero} aria-label="Ton prochain pas">
+          <div style={{ minWidth: 0 }}>
+            <span style={s.heroKicker}>Ton prochain pas{hero.duration ? ` · ${hero.duration}` : ''}</span>
+            <h2 style={s.heroTitle}>{hero.title}</h2>
+            <p style={s.heroDesc}>{hero.desc}</p>
+            {hero.kind === 'setup' && (
+              <div style={s.heroPath} aria-label={`${hero.done} étape${pl(hero.done)} sur ${hero.total}`}>
+                {Array.from({ length: hero.total }, (_, i) => (
+                  <i key={i} style={{ ...s.heroSeg, background: i < hero.done ? 'var(--accent-text)' : 'var(--line-soft)' }} />
+                ))}
+                <span style={s.heroPathTxt}>{hero.done} étape{pl(hero.done)} sur {hero.total}</span>
+              </div>
+            )}
           </div>
-        )}
+          <div style={s.heroActions}>
+            <Link href={hero.href} prefetch={false} style={s.heroCta}>{hero.ctaLabel} <ArrowRight size={14} weight="bold" /></Link>
+            {hero.skippable && <SkipStepButton stepKey={SKIP_CALENDAR_KEY} />}
+          </div>
+        </section>
 
         <div style={s.cols} className="home-cols jm-cols2 jm-flat">
           <div className="jm-secs">
-            {!isNewHost && (
+            {/* Aujourd'hui : la journée, ou une ligne calme s'il n'y a rien */}
+            {hasToday ? (
               <TodayBoard
                 arrivals={todayArrivalItems}
                 departures={todayDepartureItems}
                 menages={todayMenageItems}
                 actions={todayActions}
               />
+            ) : (
+              <section aria-label="Aujourd'hui">
+                <div style={cardHead}><h2 style={cardTitle}>Aujourd&apos;hui</h2></div>
+                <div style={{ ...rowFirst, color: 'var(--text-3)' }}>
+                  <CalendarBlank size={18} style={{ flexShrink: 0 }} />
+                  <span style={rowMain}>
+                    <span style={{ ...rowLabel, color: 'var(--text-2)', fontWeight: 500 }}>Rien de prévu aujourd&apos;hui</span>
+                    <span style={rowSub}>Tes arrivées, départs et ménages s&apos;afficheront ici.</span>
+                  </span>
+                </div>
+              </section>
             )}
             {/* Déclarations voyageurs obligatoires (SIBA, fiche police…) */}
             <DeclarationsWidget declarations={(pendingDeclarations ?? []).slice(0, 5)} />
             {/* Révision des formations : questions répondues il y a 7 jours (rien sinon) */}
             <Suspense fallback={null}><RevisionCard userId={userId} /></Suspense>
-            {/* Les 14 prochains jours : ordinateur seulement (sur téléphone,
-                l'onglet Calendrier est juste à côté) */}
-            {!isNewHost && (
+            {/* Les 14 prochains jours : ordinateur seulement, et seulement s'il y a quelque chose */}
+            {upcomingEvents.length > 0 && (
               <section style={card} className="home-d jm-card">
                 <div style={cardHead}>
                   <h2 style={cardTitle}>Les 14 prochains jours</h2>
                   <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
                 </div>
-                {upcomingEvents.length === 0 ? (
-                  <div style={{ ...rowFirst, color: 'var(--text-3)' }}>Aucune arrivée ni aucun départ prévu</div>
-                ) : upcomingEvents.map((e, i) => {
+                {upcomingEvents.map((e, i) => {
                   const c = e.contract
                   const o = e.occ
                   const isArr = e.type === 'arrival'
@@ -886,54 +870,33 @@ export default async function DashboardPage() {
           </div>
 
           <div className="jm-secs">
-            <Link className="jm-card" href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/apprendre/formations'} prefetch={false} style={{ ...card, textDecoration: 'none', color: 'inherit', display: 'block' }}>
-              <span style={cardHead}>
-                <span style={cardTitle}>{formationInProgressData ? 'Reprendre ma formation' : 'Formations'}</span>
-                <span style={cardLink}>Toutes</span>
-              </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
-                <GraduationCap size={20} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                <span style={rowMain}>
-                  <span style={{ ...rowLabel, whiteSpace: 'normal' }}>{formationInProgressData ? formationInProgressData.title : 'Apprends à mieux louer, à ton rythme'}</span>
-                  <span style={rowSub}>
-                    {formationInProgressData
-                      ? `${formationInProgressData.completedCount} leçon${pl(formationInProgressData.completedCount)} sur ${formationInProgressData.lessonsCount}`
-                      : 'Des leçons courtes, avec des questions'}
-                    {learnerLevel ? ` · ${learnerLevel.label}` : ''}
-                    {streakLearner > 1 ? ` · ${streakLearner} jours d'affilée` : ''}
+            {/* Continuer : toujours au moins une action, même pour un nouvel hôte */}
+            <nav aria-label="Continuer">
+              <div style={cardHead}><h2 style={cardTitle}>Continuer</h2></div>
+              {hero.kind !== 'formation' && (
+                <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/formations/parcours/demarrer-en-lcd-30-jours'} prefetch={false} style={rowFirst}>
+                  <GraduationCap size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                  <span style={rowMain}>
+                    <span style={rowLabel}>{formationInProgressData ? formationInProgressData.title : 'Commence ta première formation'}</span>
+                    <span style={rowSub}>
+                      {formationInProgressData
+                        ? `${formationInProgressData.completedCount} leçon${pl(formationInProgressData.completedCount)} sur ${formationInProgressData.lessonsCount}`
+                        : 'Démarrer en LCD en 30 jours : règles, annonce, prix'}
+                    </span>
                   </span>
-                </span>
-              </span>
-              {formationInProgressData && (
-                <span style={{ ...bar, display: 'block' }}>
-                  <span style={{ position: 'absolute', inset: 0, right: 'auto', width: `${formationInProgressData.progress}%`, borderRadius: 3, background: 'var(--accent-text)' }} />
-                </span>
+                  <span style={rowAction}>{formationInProgressData ? 'Reprendre' : 'Commencer'}</span>
+                </Link>
               )}
-            </Link>
-
-            {/* Mes plateformes : accès rapide aux messageries (Airbnb, Booking…) */}
-            <MesPlateformesWidget
-              initialData={{
-                inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
-                inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
-                inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
-                inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
-                inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
-                inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
-                custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
-              }}
-            />
-
-            {/* Raccourcis : une liste, sans case autour de chaque lien */}
-            <nav style={card} className="jm-card" aria-label="Raccourcis">
-              <Link href="/dashboard/visibilite/facebook" style={rowFirst}>
-                <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                <span style={rowMain}>
-                  <span style={rowLabel}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Groupes Facebook'}</span>
-                  <span style={rowSub}>{joinedCount > 0 ? `${totalReach.toLocaleString('fr-FR')} membres` : 'Tes dates libres, sans commission'}</span>
-                </span>
-                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-              </Link>
+              {hero.kind !== 'groupes' && (
+                <Link href="/dashboard/visibilite/facebook" style={hero.kind === 'formation' ? rowFirst : row}>
+                  <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+                  <span style={rowMain}>
+                    <span style={rowLabel}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Trouve des voyageurs en direct'}</span>
+                    <span style={rowSub}>{joinedCount > 0 ? 'Publie tes dates libres, sans commission' : 'Des groupes où proposer tes dates, sans commission'}</span>
+                  </span>
+                  <span style={rowAction}>{joinedCount > 0 ? 'Publier' : 'Découvrir'}</span>
+                </Link>
+              )}
               <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={row}>
                 <PaperPlaneTilt size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
                 <span style={rowMain}>
@@ -951,6 +914,21 @@ export default async function DashboardPage() {
                 <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
               </Link>
             </nav>
+
+            {/* Mes plateformes : accès rapide aux messageries (dès qu'il y a un logement) */}
+            {!isNewHost && (
+              <MesPlateformesWidget
+                initialData={{
+                  inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
+                  inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
+                  inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
+                  inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
+                  inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
+                  inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
+                  custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
+                }}
+              />
+            )}
           </div>
         </div>
 
@@ -980,6 +958,14 @@ const s: Record<string, React.CSSProperties> = {
   helloTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.1, margin: 0, color: 'var(--text)' },
   helloSub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-3)', lineHeight: 1.45 },
   helloCta: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
-  kpis: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'var(--gap-block)' },
+  hero: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '18px 28px', padding: '24px 28px', borderRadius: 16, background: 'var(--accent-bg)' },
+  heroKicker: { fontSize: 11.5, fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase', color: 'var(--accent-text)' },
+  heroTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.4vw, 26px)', lineHeight: 1.15, margin: '6px 0', color: 'var(--text)', textWrap: 'balance' } as React.CSSProperties,
+  heroDesc: { margin: 0, fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5, maxWidth: '58ch' },
+  heroPath: { display: 'flex', alignItems: 'center', gap: 6, marginTop: 14, maxWidth: 420 },
+  heroSeg: { display: 'block', flex: 1, height: 6, borderRadius: 3 },
+  heroPathTxt: { fontSize: 12, color: 'var(--text-3)', marginLeft: 6, whiteSpace: 'nowrap' },
+  heroActions: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 },
+  heroCta: { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 18px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 700, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
   cols:    { display: 'grid', alignItems: 'start' },
 }
