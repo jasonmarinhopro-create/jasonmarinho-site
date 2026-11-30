@@ -13,6 +13,7 @@ import NotificationPanel, { prefetchNotificationFeed, refreshNotificationFeed } 
 import SOSModal from '@/components/sos/SOSModal'
 import { signOutHere } from '@/lib/supabase/client'
 import { useRouter, usePathname } from 'next/navigation'
+import { hasHeaderTabs } from '@/lib/nav/hub-tabs'
 import { useTheme } from '@/components/ThemeProvider'
 import { changelogFor } from '@/lib/constants/changelog'
 import { CHANGELOG_IN_FEED } from '@/lib/notifications/present'
@@ -432,9 +433,14 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
           >
             <List size={22} />
           </button>
-          <h1 style={styles.title} className="dash-header-title">{title}</h1>
+          {/* Pages à onglets : pas de titre, même au premier affichage ; une
+              forme d'attente tient la place jusqu'à l'arrivée des onglets */}
+          {hasHeaderTabs(pathname ?? '')
+            ? <h1 className="jm-sr-only">{title}</h1>
+            : <h1 style={styles.title} className="dash-header-title">{title}</h1>}
           {/* Onglets de la page (HubTabBar, portail) : remplacent le titre (30/11/2026, proposition B) */}
           <div id="jm-header-tabs" className="jm-header-tabs" />
+          {hasHeaderTabs(pathname ?? '') && <span className="jm-htabs-wait" aria-hidden><i /><i /></span>}
         </div>
 
         <div style={styles.right}>

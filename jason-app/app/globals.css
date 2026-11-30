@@ -2025,3 +2025,9 @@ html.jm-calm .fade-up {
   .jm-htab { padding: 6px 10px; font-size: 13px; }
   .jm-htab svg { display: none; }
 }
+/* Attente des onglets de l'en-tête (30/11/2026) : même forme que .jm-htabs */
+.jm-htabs-wait { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--bg-2); }
+.jm-htabs-wait i { display: block; width: 108px; height: 31px; border-radius: 9px; }
+.jm-htabs-wait i:first-child { background: var(--surface); }
+.jm-header-tabs:not(:empty) + .jm-htabs-wait { display: none; }
+.jm-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
