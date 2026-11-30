@@ -4,7 +4,7 @@ import { unstable_cache, revalidateTag } from 'next/cache'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
 
 const ADMIN_EMAIL = 'djason.marinho@gmail.com'
-const PROFILE_CACHE_TTL_SECONDS = 300 // 5 min, invalidé via tag à chaque mutation
+const PROFILE_CACHE_TTL_SECONDS = 1800 // 30 min ; invalidé par tag à chaque mutation (jamais périmé côté utilisateur). Allongé (ex-300) pour espacer les revalidations qui partaient en rafale et saturaient le CPU Supabase Free (timeouts).
 
 /** Tag pour le cache profil d'un utilisateur, utilisé pour l'invalidation. */
 export function profileCacheTag(userId: string) {
