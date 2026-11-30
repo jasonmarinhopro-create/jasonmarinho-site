@@ -1979,3 +1979,49 @@ html.jm-calm .fade-up {
   }
   body { overflow-x: clip; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * En-tête en barre blanche flottante (30/11/2026, proposition B validée
+ * par Jason : « comme le menu de gauche », sur toutes les pages).
+ * .dash-header reste la bande fixe (fond de page, cache ce qui défile) ;
+ * la carte blanche est dessinée par ::after. Les onglets d'un espace
+ * (HubTabBar) y montent par portail dans #jm-header-tabs et remplacent
+ * le titre. Le bas de la carte reste à --header-h : les éléments collants
+ * (top: var(--header-h)) ne bougent pas.
+ * ═════════════════════════════════════════════════════════════════════ */
+.dash-header::after {
+  content: '' !important;
+  position: absolute;
+  inset: 10px 10px 0 0;
+  background: var(--shell-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+  z-index: -1;
+  pointer-events: none;
+}
+[data-theme="light"] .dash-header::after { background: #FFFFFF; }
+.dash-header { padding: 10px 24px 0 16px !important; background: var(--bg) !important; border-bottom: none !important; }
+@media (max-width: 768px) {
+  .dash-header::after { inset: 8px 12px 0 12px; border-radius: 16px; }
+  .dash-header { padding: 8px 20px 0 20px !important; }
+}
+.jm-header-tabs:empty { display: none; }
+.dash-header-left:has(.jm-header-tabs:not(:empty)) .dash-header-title { display: none; }
+.jm-header-tabs { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.jm-header-tabs::-webkit-scrollbar { display: none; }
+.dash-header-left { min-width: 0; flex: 1 1 auto; }
+.jm-htabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--bg-2); }
+.jm-htab {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 500; color: var(--text-2); text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.jm-htab:hover { color: var(--text); }
+.jm-htab.on { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(16, 40, 32, .08); }
+[data-theme="light"] .jm-htab.on { background: #FFFFFF; }
+.jm-htab.on svg { color: var(--accent-text); }
+@media (max-width: 768px) {
+  .jm-htab { padding: 6px 10px; font-size: 13px; }
+  .jm-htab svg { display: none; }
+}

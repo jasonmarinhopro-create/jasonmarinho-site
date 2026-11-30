@@ -433,6 +433,8 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
             <List size={22} />
           </button>
           <h1 style={styles.title} className="dash-header-title">{title}</h1>
+          {/* Onglets de la page (HubTabBar, portail) : remplacent le titre (30/11/2026, proposition B) */}
+          <div id="jm-header-tabs" className="jm-header-tabs" />
         </div>
 
         <div style={styles.right}>

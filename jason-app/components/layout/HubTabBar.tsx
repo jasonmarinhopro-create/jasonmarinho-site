@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import type { CalendarBlank } from '@phosphor-icons/react/dist/ssr'
 
@@ -31,11 +33,48 @@ export default function HubTabBar({ tabs, label, flush = false }: {
   tabs: HubTabItem[]
   /** Nom de la barre pour les lecteurs d'écran */
   label: string
-  /** Sans marge latérale (page qui gère déjà son padding) */
+  /** Sans marge latérale et dans la page (filtre interne, ex. métiers de l'admin) */
   flush?: boolean
 }) {
+  // 30/11/2026 (proposition B validée par Jason) : les onglets d'un espace
+  // montent dans la barre blanche de l'en-tête, à la place du titre (qui
+  // était écrit deux fois). Les onglets « flush » restent dans la page.
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    if (flush) return
+    setSlot(document.getElementById('jm-header-tabs'))
+  }, [flush])
+
+  if (!flush) {
+    if (!slot) return null
+    return createPortal(
+      <nav className="jm-htabs" aria-label={label}>
+        {tabs.map(({ href, label: l, hint, Icon, active, prefetch, onSelect }) => (
+          <Link
+            key={href}
+            href={href}
+            prefetch={prefetch}
+            scroll={!onSelect}
+            title={hint}
+            onClick={onSelect ? (e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+              e.preventDefault()
+              onSelect()
+            } : undefined}
+            aria-current={active ? 'page' : undefined}
+            className={`jm-htab${active ? ' on' : ''}`}
+          >
+            <Icon size={15} weight={active ? 'fill' : 'regular'} />
+            <span>{l}</span>
+          </Link>
+        ))}
+      </nav>,
+      slot,
+    )
+  }
+
   return (
-    <nav style={{ ...s.wrap, ...(flush ? { padding: 0 } : null) }} aria-label={label}>
+    <nav style={{ ...s.wrap, padding: 0 }} aria-label={label}>
       <div style={s.bar} className="jm-veille-tabs">
         {tabs.map(({ href, label: l, hint, Icon, active, prefetch, onSelect }) => (
           <Link
