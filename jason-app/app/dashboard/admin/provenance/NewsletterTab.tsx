@@ -86,7 +86,7 @@ export default function NewsletterTab({ data, edition, periode }: { data: Newsle
         </header>
         <div style={s.chips}>
           {EDITIONS.map(e => (
-            <Link key={e} href={`${base}&edition=${e}`} prefetch={false} style={e === edition ? { ...s.chipOn, background: EDITION_COLOR[e], borderColor: EDITION_COLOR[e] } : s.chip}>
+            <Link key={e} href={`${base}&edition=${e}`} prefetch={false} style={e === edition ? { ...s.chipOn, background: EDITION_COLOR[e], border: `1px solid ${EDITION_COLOR[e]}` } : s.chip}>
               {EDITION_CONFIG[e].label}{data.subscribers.byEdition ? ` · ${data.subscribers.byEdition[e]}` : ''}
             </Link>
           ))}

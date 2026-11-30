@@ -294,7 +294,7 @@ export default function ActualitesAdmin({ articles }: { articles: Actualite[] })
                 style={{
                   ...s.filterBtn,
                   ...(filterCat === val
-                    ? { background: cat ? cat.bg : 'var(--border)', color: cat ? cat.color : 'var(--text)', borderColor: cat ? `color-mix(in srgb, ${cat.color} 19%, transparent)` : 'var(--border-2)' }
+                    ? { background: cat ? cat.bg : 'var(--border)', color: cat ? cat.color : 'var(--text)', border: `1px solid ${cat ? `color-mix(in srgb, ${cat.color} 19%, transparent)` : 'var(--border-2)'}` }
                     : {}),
                 }}
               >

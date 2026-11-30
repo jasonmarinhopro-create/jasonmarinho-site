@@ -269,7 +269,7 @@ export function MembersCard({ spaces }: { spaces: Record<MemberSpace, SpaceSumma
       <div style={c.chips} role="tablist" aria-label="Espace">
         {SPACES.map(s => (
           <button key={s.key} type="button" role="tab" aria-selected={space === s.key} onClick={() => setSpace(s.key)}
-            style={{ ...c.chip, ...(space === s.key ? { background: s.color, borderColor: s.color, color: '#fff' } : {}) }}>
+            style={{ ...c.chip, ...(space === s.key ? { background: s.color, border: `1px solid ${s.color}`, color: '#fff' } : {}) }}>
             {s.label} <span style={{ opacity: 0.75, fontWeight: 600 }}>{nf(spaces[s.key].count)}</span>
           </button>
         ))}

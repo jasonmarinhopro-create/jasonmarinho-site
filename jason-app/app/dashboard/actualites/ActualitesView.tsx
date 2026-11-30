@@ -557,7 +557,7 @@ export default function ActualitesView({
                       style={{
                         ...s.filterBtn,
                         ...(activeFilter === cat.value
-                          ? { color: cat.color, background: cat.bg, borderColor: `color-mix(in srgb, ${cat.color} 19%, transparent)`, fontWeight: 600 }
+                          ? { color: cat.color, background: cat.bg, border: `1px solid color-mix(in srgb, ${cat.color} 19%, transparent)`, fontWeight: 600 }
                           : {}),
                       }}
                     >
@@ -875,7 +875,9 @@ const s: Record<string, React.CSSProperties> = {
   },
   unreadToggleOn: {
     background: 'var(--accent-bg)', color: 'var(--accent-text)',
-    borderColor: 'var(--accent-border)',
+    // border complet (jamais borderColor seul sur un style qui se retire :
+    // React laissait une bordure noire sur l'ancien bouton actif)
+    border: '1px solid var(--accent-border)',
   },
   filterScroll: {
     display: 'flex', gap: '6px',
