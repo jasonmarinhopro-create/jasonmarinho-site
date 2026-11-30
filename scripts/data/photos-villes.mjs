@@ -203,6 +203,11 @@ export const PHOTOS_COMMONS = {
     "auteur": "Rémih",
     "licence": "CC BY-SA 4.0"
   },
+  "meaux": {
+    "page": "https://commons.wikimedia.org/wiki/File:Marne_vue_depuis_quai_Grande_%C3%8Ele_Meaux_3.jpg",
+    "auteur": "Chabe01",
+    "licence": "CC BY-SA 4.0"
+  },
   "amiens": {
     "page": "https://commons.wikimedia.org/wiki/File:Amiens_quartier_de_saint_leu_(Et%C3%A92017)_(7).jpg",
     "auteur": "PIERRE ANDRE LECLERCQ",
