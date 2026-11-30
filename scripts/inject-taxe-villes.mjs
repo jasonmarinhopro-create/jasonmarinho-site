@@ -51,19 +51,45 @@ function addsText(g) {
   if (!g.additions.length) return 'sans taxe additionnelle'
   return `taxes additionnelles comprises : ${g.additions.join(', ')}`
 }
+// Grille en tuiles (30/11/2026, Jason : le tableau à 3 colonnes était
+// « affreux » dans les cartes étroites des guides, Vannes par exemple) : une
+// tuile par catégorie, tarif voté en grand, montant à collecter dessous quand
+// une taxe additionnelle s'ajoute. Même rendu en carte étroite et en section large.
+const TX_CSS = '.txg{margin:12px 0 4px;font-size:15px;line-height:1.55;color:#3D5038}'
+  + '.txg p{margin:0 0 10px}'
+  + '.txg-nc{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px;border-radius:14px;background:#FFF4D2;border:1px solid #F2E2A8;margin:0 0 10px}'
+  + '.txg-nc b{font-size:22px;font-weight:600;color:#0F1A0D;line-height:1.1}'
+  + '.txg-nc span{font-size:13.5px;color:#5C4A16}'
+  + '.txg-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:0 0 12px;padding:0;list-style:none}'
+  + '.txg-l li{margin:0;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid rgba(0,76,63,.14);min-width:0}'
+  + '.txg-l small{display:block;font-size:12.5px;color:#6B7D68;line-height:1.3}'
+  + '.txg-l b{display:block;font-size:20px;font-weight:600;color:#004C3F;line-height:1.25;margin-top:2px}'
+  + '.txg-l em{display:block;font-style:normal;font-size:12.5px;color:#3D5038}'
+  + '.txg-s{font-size:13px;color:#6B7D68}'
+  + '.txg a{color:#004C3F}'
 function officialParagraphs(slug, a, g) {
   const nc = g.lignes[0]
-  const th = 'style="text-align:left;padding:8px 10px;border-bottom:2px solid rgba(0,76,63,.25);font-size:.9em"'
-  const td = 'style="padding:8px 10px;border-bottom:1px solid rgba(0,76,63,.1);vertical-align:top"'
-  const rows = g.lignes.slice(1).map(l => `<tr><td ${td}>${l.label}</td><td ${td}>${fmtTarif(l)}</td><td ${td}><strong>${fmtTotal(l)}</strong></td></tr>`).join('')
+  const add = phraseAdditions(g)
+  const diff = l => Math.abs(l.total - l.tarif) >= 0.005
+  const by = k => g.lignes.find(l => l.label.includes(k))
+  const tuiles = [
+    ["1 étoile et chambres d'hôtes", by('1 étoile')], ['2 étoiles', by('2 étoiles')], ['3 étoiles', by('3 étoiles')],
+    ['4 étoiles', by('4 étoiles')], ['5 étoiles', by('5 étoiles')],
+  ].filter(([, l]) => l).map(([t, l]) => `<li><small>Meublé ${t}</small><b>${fmtTarif(l)}</b>${diff(l) ? `<em>${fmtTotal(l)} à collecter</em>` : ''}</li>`).join('')
+  const intro = add
+    ? `Tarifs ${AN} votés ${a}, par personne et par nuit, tels que les publie <a href="${TAXE_IMPOTS_URL}" rel="noopener" target="_blank">taxesejour.impots.gouv.fr</a>. S'y ${add.startsWith('les') ? 'ajoutent' : 'ajoute'} ${add} : sous chaque tarif, le montant que paie le voyageur.`
+    : `Tarifs ${AN} votés ${a}, par personne et par nuit, tels que les publie <a href="${TAXE_IMPOTS_URL}" rel="noopener" target="_blank">taxesejour.impots.gouv.fr</a>. Pas de taxe additionnelle : le voyageur paie ce tarif.`
+  const source = g.source === 'impots'
+    ? `<a href="${TAXE_IMPOTS_URL}" rel="noopener" target="_blank">taxesejour.impots.gouv.fr</a>, délibération du ${g.deliberation}, relevé en ${releveLabel(g.releve)}`
+    : `<a href="${TAXE_SOURCE_URL}" rel="noopener" target="_blank">DGFiP, données DELTA</a>, relevé en ${releveLabel(g.releve)}`
   return nb(`<!-- TAXE:START -->
-<p>Tarifs de la taxe de séjour ${a} en ${AN}, par personne et par nuit, d'après la base officielle de la DGFiP. La colonne « Tarif voté » est celle que publie <a href="${TAXE_IMPOTS_URL}" rel="noopener" target="_blank">taxesejour.impots.gouv.fr</a>${phraseAdditions(g) ? ` ; la colonne « À collecter » y ajoute ${phraseAdditions(g)} : c'est le montant que paie le voyageur` : ` ; il n'y a pas de taxe additionnelle, le voyageur paie ce tarif`}. Les mineurs ne la paient pas.</p>
-  <div style="overflow-x:auto;margin:14px 0"><table style="width:100%;border-collapse:collapse;font-size:.95em">
-    <thead><tr><th ${th}>Hébergement</th><th ${th}>Tarif voté</th><th ${th}>À collecter</th></tr></thead>
-    <tbody><tr><td ${td}>${nc.label}</td><td ${td}>${fmtTarif(nc)} du prix HT par personne</td><td ${td}><strong>${fmtTotal(nc)}</strong> du prix HT par personne</td></tr>${rows}</tbody>
-  </table></div>
-  <p>Pour un meublé <strong>non classé</strong>, le pourcentage s'applique au prix HT de la nuitée divisé par le nombre d'occupants (mineurs compris dans la division), dans la limite du tarif le plus élevé voté ${a}. Exemple : une nuit à 120 € pour 2 adultes fait 60 € par personne, soit ${fmtTotalOn(nc, 60)} par personne et par nuit. Faire classer son meublé change souvent la note : notre <a href="${SIMULATEUR}">simulateur de taxe de séjour</a> compare les deux.</p>
-  <p>Airbnb la collecte et la reverse pour vous dans la plupart des cas ; sur une autre plateforme ou en réservation directe, vérifiez qui la collecte (en direct, c'est à vous de la déclarer). <span style="font-size:.85em;opacity:.88">Source : ${g.source === 'impots' ? `<a href="${TAXE_IMPOTS_URL}" rel="noopener" target="_blank">taxesejour.impots.gouv.fr</a>, délibération du ${g.deliberation}, relevé en ${releveLabel(g.releve)}` : `<a href="${TAXE_SOURCE_URL}" rel="noopener" target="_blank">tarifs de la taxe de séjour, DGFiP (données DELTA)</a>, relevé en ${releveLabel(g.releve)}`}.</span></p>
+<div class="txg"><style>${TX_CSS}</style>
+  <p>${intro}</p>
+  <div class="txg-nc"><b>${fmtTarif(nc)}</b><span>du prix HT de la nuit par personne, meublé non classé${diff(nc) ? ` (${fmtTotal(nc)} à collecter)` : ''}</span></div>
+  <ul class="txg-l">${tuiles}</ul>
+  <p>Non classé : une nuit à 120 € pour 2 adultes fait 60 € par personne, soit ${fmtTotalOn(nc, 60)} par personne et par nuit, dans la limite du tarif le plus élevé voté ${a}. Les mineurs ne la paient pas. Faire classer son meublé change souvent la note : le <a href="${SIMULATEUR}">simulateur de taxe de séjour</a> compare les deux.</p>
+  <p>Airbnb la collecte et la reverse pour vous dans la plupart des cas ; en réservation directe, c'est à vous de la collecter et de la déclarer. <span class="txg-s">Source : ${source}.</span></p>
+</div>
 <!-- TAXE:END -->`)
 }
 // Montant pour un prix par personne (non classé, avant plafond)
@@ -76,7 +102,7 @@ function officialFaq(a, g) {
   const etoiles = ['1 étoile', '3 étoiles', '4 étoiles', '5 étoiles']
   const add = phraseAdditions(g)
   if (!add) return nb(`D'après la base officielle de la DGFiP (tarifs publiés sur taxesejour.impots.gouv.fr), la taxe de séjour ${a} en ${AN} est de ${fmtTarif(by('1 étoile'))} en meublé 1 étoile, ${fmtTarif(by('3 étoiles'))} en 3 étoiles, ${fmtTarif(by('4 étoiles'))} en 4 étoiles et ${fmtTarif(by('5 étoiles'))} en 5 étoiles, par personne et par nuit, sans taxe additionnelle. Chambres d'hôtes : ${fmtTarif(by('Chambres'))}. Meublé non classé : ${fmtTarif(nc)} du prix HT de la nuitée par personne, plafonné au tarif le plus élevé de la commune. Les mineurs sont exonérés.`)
-  return nb(`D'après la base officielle de la DGFiP (tarifs publiés sur taxesejour.impots.gouv.fr), la taxe de séjour votée ${a} pour ${AN} est de ${fmtTarif(by('1 étoile'))} en meublé 1 étoile, ${fmtTarif(by('3 étoiles'))} en 3 étoiles, ${fmtTarif(by('4 étoiles'))} en 4 étoiles et ${fmtTarif(by('5 étoiles'))} en 5 étoiles, par personne et par nuit. S'y ajoute ${add} : le voyageur paie donc ${(t => `${t.slice(0, -1).join(', ')} et ${t[t.length - 1]}`)(etoiles.map(e => fmtTotal(by(e))))}. Chambres d'hôtes : ${fmtTarif(by('Chambres'))} voté, ${fmtTotal(by('Chambres'))} à collecter. Meublé non classé : ${fmtTarif(nc)} du prix HT de la nuitée par personne (${fmtTotal(nc)} à collecter), plafonné au tarif le plus élevé de la commune. Les mineurs sont exonérés.`)
+  return nb(`D'après la base officielle de la DGFiP (tarifs publiés sur taxesejour.impots.gouv.fr), la taxe de séjour votée ${a} pour ${AN} est de ${fmtTarif(by('1 étoile'))} en meublé 1 étoile, ${fmtTarif(by('3 étoiles'))} en 3 étoiles, ${fmtTarif(by('4 étoiles'))} en 4 étoiles et ${fmtTarif(by('5 étoiles'))} en 5 étoiles, par personne et par nuit. S'y ${add.startsWith('les') ? 'ajoutent' : 'ajoute'} ${add} : le voyageur paie donc ${(t => `${t.slice(0, -1).join(', ')} et ${t[t.length - 1]}`)(etoiles.map(e => fmtTotal(by(e))))}. Chambres d'hôtes : ${fmtTarif(by('Chambres'))} voté, ${fmtTotal(by('Chambres'))} à collecter. Meublé non classé : ${fmtTarif(nc)} du prix HT de la nuitée par personne (${fmtTotal(nc)} à collecter), plafonné au tarif le plus élevé de la commune. Les mineurs sont exonérés.`)
 }
 
 function paragraphs(slug, a, de) {
