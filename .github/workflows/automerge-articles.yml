@@ -12,6 +12,9 @@
 #  - pull_request        → merge de la PR (cas où une PR existe déjà)
 # Dans les deux cas, on ne merge QUE si TOUS les fichiers modifiés sont des
 # fichiers de publication (blog/, scripts/articles/, rss.xml, sitemap.xml,
+# image de partage et photo de l'article (img/partage/blog--*, img/blog/*,
+# data/blog-covers.json, ajoutés le 30/11/2026 : depuis le 24/11 la routine
+# ajoutait l'image de partage, et plus aucun article n'était publié),
 # queue actualités, file, rapports et apprentissages des réseaux sociaux).
 # Tout le reste est ignoré → revue humaine.
 #
@@ -56,7 +59,7 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|data/actualites-queue/*|data/social-queue/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"
@@ -108,7 +111,7 @@ jobs:
               git commit --no-edit
             fi
             # On ne publie que des fichiers d'article, comme plus haut
-            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|data/actualites-queue/|data/social-queue/|data/social/rapports/|data/social/APPRENTISSAGES\.md$)' || true)
+            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|img/partage/blog--|img/blog/|data/blog-covers\.json$|data/actualites-queue/|data/social-queue/|data/social/rapports/|data/social/APPRENTISSAGES\.md$)' || true)
             if [ -n "$BAD" ]; then
               echo "::error::Hors périmètre après fusion : $BAD"
               exit 1
@@ -134,7 +137,7 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|data/actualites-queue/*|data/social-queue/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"

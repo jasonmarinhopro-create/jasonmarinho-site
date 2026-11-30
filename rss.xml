@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 25 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Réveillon du 31 décembre en LCD : 7 règles pour cadrer la soirée dans ton logement et éviter dégâts et plaintes voisins</title>
+      <link>https://jasonmarinho.com/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement</guid>
+      <pubDate>Fri, 27 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Fête interdite, caution doublée, voyageur vérifié, voisins prévenus, capteur de bruit, départ cadré : 7 règles pour sécuriser le réveillon en LCD.</description>
+      <category>Expérience</category>
+    </item>
     <item>
       <title>Commander une vidéo pour ton Airbnb : 6 points à caler avec ton vidéaste avant de signer le devis</title>
       <link>https://jasonmarinho.com/blog/commander-video-airbnb-6-points-caler-videaste-devis</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 19 Aug 2026 08:00:00 GMT</pubDate>
       <description>Visibilité, contrôle des voyageurs, statut Superhost, réactivité : 6 critères pour décider d&apos;activer ou non la réservation instantanée Airbnb en 2026.</description>
       <category>Visibilité</category>
-    </item>
-    <item>
-      <title>Odeurs en LCD : 6 règles pour transformer l&apos;ambiance olfactive de ton logement en argument à 5 étoiles</title>
-      <link>https://jasonmarinho.com/blog/odeurs-lcd-6-regles-ambiance-olfactive-argument-avis-5-etoiles</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/odeurs-lcd-6-regles-ambiance-olfactive-argument-avis-5-etoiles</guid>
-      <pubDate>Mon, 17 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Siphons, poubelles, textiles, ventilation, diffuseurs : 6 règles concrètes pour supprimer les mauvaises odeurs en LCD et déclencher les avis 5 étoiles.</description>
-      <category>Expérience</category>
     </item>
   </channel>
 </rss>
