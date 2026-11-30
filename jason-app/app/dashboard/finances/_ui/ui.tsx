@@ -87,9 +87,11 @@ export function ProgressBar({ value, color = 'var(--accent-text)', height = 8 }:
 }
 
 export const ui: Record<string, CSSProperties> = {
-  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 16 },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 },
   card: {
-    background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl, 18px)',
+    // Bloc blanc du cadre (30/11/2026) : même fond, bordure, arrondi et ombre que le menu
+    background: 'var(--panel-bg)', border: '1px solid var(--panel-border)', borderRadius: 18,
+    boxShadow: '0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05)',
     padding: 'clamp(16px, 2.2vw, 24px)', minWidth: 0,
   },
   cardHead: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14, flexWrap: 'wrap' },
@@ -101,8 +103,8 @@ export const ui: Record<string, CSSProperties> = {
   statHint: { fontSize: 12, color: 'var(--text-3)', lineHeight: 1.45 },
   definition: { margin: '10px 0 0', fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.55 },
   notice: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 14px', borderRadius: 12, border: '1px solid', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
-  grid2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 16 },
-  kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 16 },
+  grid2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 10 },
+  kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 10 },
   btn: {
     display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 10,
     background: 'var(--accent-text)', color: 'var(--bg)', border: 'none', fontSize: 13, fontWeight: 600,
