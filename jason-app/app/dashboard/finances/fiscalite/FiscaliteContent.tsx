@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import GuideTeaser from '../_ui/GuideTeaser'
 import { Scales, CalendarBlank, Info, ArrowRight, Calculator } from '@phosphor-icons/react/dist/ssr'
 import type { FinanceData } from '@/lib/finances/load'
 import { inScope } from '@/lib/finances/engine'
@@ -78,6 +79,10 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
       {!fr && einvoicingCard}
 
       {pt && <Portugal pt={pt} controls={fr ? undefined : controls} />}
+
+      {/* À savoir : règles du pays du logement (Portugal) ou extraits du Guide LCD (France) */}
+      {(pt || (!fr && data.logements.length > 0 && data.logements.every(l => l.pays === 'PT'))) && <GuideTeaser country="PT" />}
+      {(fr || (!pt && !(data.logements.length > 0 && data.logements.every(l => l.pays === 'PT')))) && <GuideTeaser country="FR" />}
 
       <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.6 }}>
         Estimation indicative, pas un conseil fiscal : ton impôt réel dépend de tout ton foyer. Fais valider ton choix de régime par un expert-comptable ou le service des impôts des entreprises.

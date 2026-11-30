@@ -663,15 +663,16 @@ export function perfStats(
 }
 
 /** Taux d'occupation par mois (nuits réservées / jours du mois, jusqu'à aujourd'hui) */
-export function occupationMensuelle(occupation: OccupationStay[], months: string[], nbLogements: number, today: string): Array<{ mois: string; occupation: number | null }> {
+export function occupationMensuelle(occupation: OccupationStay[], months: string[], nbLogements: number, today: string): Array<{ mois: string; occupation: number | null; nuits: number; dispo: number }> {
   return months.map(ym => {
     const start = `${ym}-01`
     const end = lastDayOfMonth(ym)
-    if (start > today) return { mois: ym, occupation: null }
+    if (start > today) return { mois: ym, occupation: null, nuits: 0, dispo: 0 }
     const realEnd = end < today ? end : today
     const dispo = (daysBetween(start, realEnd) + 1) * Math.max(1, nbLogements)
     const nuits = occupation.reduce((n, o) => n + nuitsDans(o.arrivee, o.depart, start, realEnd), 0)
-    return { mois: ym, occupation: dispo > 0 ? Math.min(1, nuits / dispo) : 0 }
+    // nuits et dispo : pour l'infobulle du graphique (30/11/2026)
+    return { mois: ym, occupation: dispo > 0 ? Math.min(1, nuits / dispo) : 0, nuits, dispo }
   })
 }
 

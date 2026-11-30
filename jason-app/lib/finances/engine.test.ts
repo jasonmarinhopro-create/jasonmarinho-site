@@ -111,6 +111,9 @@ describe('occupation', () => {
     expect(s.revpar).toBeCloseTo(100 * 5 / 28, 1)
     const m = occupationMensuelle(studio, ['2026-09', '2026-10'], 1, TODAY)
     expect(m[1].occupation).toBeNull()
+    expect(m[1].nuits).toBe(0)
+    expect(m[0].dispo).toBe(28)
+    expect(m[0].nuits).toBeLessThanOrEqual(m[0].dispo)
   })
   it('remplissage à venir', () => {
     expect(remplissageAVenir(occ.filter(o => o.logementNom === 'T2'), 30, 1, TODAY)).toBeCloseTo(3 / 30, 5)

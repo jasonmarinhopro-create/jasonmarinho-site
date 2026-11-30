@@ -72,6 +72,7 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
       <Card>
         <div style={st.controls}>
           <span style={st.scopeName}>{data.scope.logement?.nom ?? 'Tous tes logements'}</span>
+          <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />
         </div>
         <h2 style={st.sentence}>
           {rows.length === 0
@@ -87,14 +88,13 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
         defaultLogement={data.scope.logement?.nom ?? (logementNoms.length === 1 ? logementNoms[0] : '')}
         showLogement={!data.scope.logement}
         periodLabel={period.label}
-        periodPicker={<PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />}
       />
     </div>
   )
 }
 
 const st: Record<string, React.CSSProperties> = {
-  controls: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 },
+  controls: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 18 },
   scopeName: { fontSize: 13.5, fontWeight: 600, color: 'var(--text-2)' },
   sentence: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.25, margin: 0, color: 'var(--text)', maxWidth: '36ch', textWrap: 'balance' } as React.CSSProperties,
   em: { fontStyle: 'normal' },

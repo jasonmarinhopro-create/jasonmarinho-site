@@ -23,7 +23,7 @@ export default function GuideLinks({ page }: { page: keyof typeof PAGE_GUIDE }) 
 }
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: '0 clamp(16px,3vw,44px) clamp(16px,3vw,32px)' },
+  wrap: { padding: '0 var(--dash-page-px) clamp(16px,3vw,32px)' },
   box: {
     display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 16px',
     padding: '14px 18px', borderRadius: '14px',

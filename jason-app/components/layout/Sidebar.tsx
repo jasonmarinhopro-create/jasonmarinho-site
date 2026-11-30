@@ -510,7 +510,8 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
           <Icon size={18} weight={active ? 'fill' : 'regular'} />
           {(notifDot || (collapsed && !!count && count > 0)) && !active && <span style={styles.notifDot} />}
         </div>
-        {!collapsed && <span>{label}</span>}
+        {/* Une seule ligne (30/11/2026) : « Contrats & paiements » + compteur passait sur deux lignes */}
+        {!collapsed && <span style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>}
         {/* Compteur (demandes pas encore ouvertes) : à la place du point actif */}
         {!!count && count > 0 && !collapsed && (
           <span style={styles.navCount} aria-label={`${count} nouvelle${count > 1 ? 's' : ''}`}>{count > 99 ? '99+' : count}</span>
@@ -1023,7 +1024,7 @@ const styles: Record<string, React.CSSProperties> = {
     whiteSpace: 'nowrap', flexShrink: 0,
   },
   navItem: {
-    display: 'flex', alignItems: 'center', gap: '11px',
+    display: 'flex', alignItems: 'center', gap: '10px',
     padding: '9px 12px', borderRadius: 'var(--r-md)',
     fontSize: 'var(--t-base)', fontWeight: 400,
     color: 'var(--nav-item)',
@@ -1049,8 +1050,8 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: '4px',
   },
   navCount: {
-    marginLeft: 'auto', minWidth: 20, height: 20, padding: '0 6px', borderRadius: 999,
-    background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 11, fontWeight: 700,
+    marginLeft: 'auto', minWidth: 18, height: 18, padding: '0 5px', borderRadius: 999, flexShrink: 0,
+    background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 10.5, fontWeight: 700,
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1,
   },
   notifDot: {

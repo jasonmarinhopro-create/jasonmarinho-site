@@ -2165,3 +2165,22 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
 }
 @keyframes jr-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .jr-panel.open { animation: none; } }
+
+/* Infobulles des graphiques (30/11/2026, Jason : « pouvoir mettre la souris
+ * sur les graphiques pour avoir des informations ») : data-tip sur chaque
+ * colonne (.jm-tip) d'un graphique (.jm-tips) ; survol ou focus clavier. */
+.jm-tips { position: relative; }
+.jm-tip { position: relative; outline: none; transition: opacity .15s ease; cursor: default; }
+.jm-tips:hover .jm-tip:not(:hover), .jm-tips:focus-within .jm-tip:not(:focus) { opacity: .55; }
+.jm-tip::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px);
+  width: max-content; max-width: 220px; white-space: normal; text-align: center;
+  padding: 7px 10px; border-radius: 10px; background: var(--text); color: var(--bg);
+  font-size: 12px; font-weight: 600; line-height: 1.35; box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+  opacity: 0; pointer-events: none; z-index: 5; transition: opacity .15s ease, transform .15s ease;
+}
+.jm-tip:hover::after, .jm-tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.jm-tips > .jm-tip:first-child::after { left: 0; transform: translate(0, 4px); }
+.jm-tips > .jm-tip:first-child:hover::after { transform: translate(0, 0); }
+.jm-tips > .jm-tip:last-child::after { left: auto; right: 0; transform: translate(0, 4px); }
+.jm-tips > .jm-tip:last-child:hover::after { transform: translate(0, 0); }

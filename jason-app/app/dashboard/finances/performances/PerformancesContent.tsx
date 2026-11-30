@@ -12,6 +12,7 @@ import MonthTick from '@/app/dashboard/finances/_ui/MonthTick'
 
 
 const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
+const JOURS_LONG = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
 
 export default function PerformancesContent({ data, searchParams }: { data: FinanceData; searchParams: { periode?: string } }) {
   const { today, lines, occupation, nbLogements } = data
@@ -31,6 +32,7 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
   const nuitsCanaux = canaux.reduce((n, c) => n + c.nuits, 0)
   const jours = nuitsParJour(occupation, period.start, period.end, today)
   const maxJour = Math.max(1, ...jours)
+  const totalJours = jours.reduce((a, b) => a + b, 0)
   const fill30 = remplissageAVenir(occupation, 30, nbLogements, today)
   const fill90 = remplissageAVenir(occupation, 90, nbLogements, today)
 
@@ -75,13 +77,14 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
 
           <Card>
             <CardHead title="Occupation mois par mois" sub={bench ? `12 derniers mois. Trait : moyenne du marché de ${bench.ville} (${bench.occupationAnnuellePct} %).` : '12 derniers mois.'} />
-            <div style={s.occChart}>
+            <div style={s.occChart} className="jm-tips">
               {bench && <div style={{ ...s.benchLine, bottom: `calc(${bench.occupationAnnuellePct}% * 0.82 + 22px)` }} aria-hidden="true" />}
               {occMois.map(m => {
                 const v = m.occupation
                 const haute = bench?.saisonHaute.includes(Number(m.mois.slice(5)))
                 return (
-                  <div key={m.mois} style={s.occCol} title={v == null ? monthLabel(m.mois) : `${monthLabel(m.mois)} : ${pct(v)}`}>
+                  <div key={m.mois} style={s.occCol} className="jm-tip" tabIndex={0}
+                    data-tip={v == null ? `${monthLabel(m.mois)} : pas encore commencé` : `${monthLabel(m.mois)} : ${pct(v)}, ${m.nuits} nuit${m.nuits > 1 ? 's' : ''} louée${m.nuits > 1 ? 's' : ''} sur ${m.dispo}${bench ? ` · marché ${bench.occupationAnnuellePct} %` : ''}${haute ? ' · haute saison' : ''}`}>
                     <span style={s.occVal}>{v == null ? '' : pct(v)}</span>
                     <div style={s.occZone}>
                       <div style={{ ...s.occBar, height: `${(v ?? 0) * 100}%`, background: m.mois === monthKey(today) ? 'rgba(47,158,91,0.55)' : 'var(--accent-text)' }} />
@@ -174,9 +177,9 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
 
                 <Card>
                   <CardHead title="Nuits louées par jour" sub={`Quels soirs se louent le mieux, ${period.label}.`} />
-                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 120 }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 120 }} className="jm-tips">
                     {jours.map((n, i) => (
-                      <div key={JOURS[i]} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, height: '100%' }}>
+                      <div key={JOURS[i]} className="jm-tip" tabIndex={0} data-tip={`${JOURS_LONG[i]} : ${n} nuit${n > 1 ? 's' : ''} louée${n > 1 ? 's' : ''}${totalJours > 0 ? `, ${Math.round((n / totalJours) * 100)} % de tes nuits` : ''}`} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, height: '100%' }}>
                         <span style={{ fontSize: 11.5, color: 'var(--text-3)' }}>{n}</span>
                         <div style={{ flex: 1, width: '100%', display: 'flex', alignItems: 'flex-end' }}>
                           <div style={{ width: '100%', height: `${(n / maxJour) * 100}%`, minHeight: 2, borderRadius: '6px 6px 2px 2px', background: i >= 4 ? 'var(--accent-text)' : 'rgba(47,158,91,0.45)' }} />

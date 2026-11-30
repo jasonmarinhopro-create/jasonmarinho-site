@@ -3,7 +3,6 @@ import { loadFinances } from '@/lib/finances/load'
 import { createClient } from '@/lib/supabase/server'
 import { guessTvaFromMention } from '@/lib/finances/einvoicing'
 import FiscaliteContent from './FiscaliteContent'
-import GuideLinks from '@/components/guide/GuideLinks'
 
 export const metadata = { title: 'Fiscalité, Mes finances' }
 export const dynamic = 'force-dynamic'
@@ -22,7 +21,6 @@ export default async function FiscalitePage({ searchParams }: { searchParams: { 
       searchParams={searchParams}
       einvoicing={{ guessedTva: guessTvaFromMention(mention), hasMention: !!mention?.trim() }}
     />
-    <GuideLinks page="fiscalite" />
     </>
   )
 }
