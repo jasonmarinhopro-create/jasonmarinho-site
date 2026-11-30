@@ -2003,8 +2003,8 @@ html.jm-calm .fade-up {
 [data-theme="light"] .dash-header::after { background: #FFFFFF; }
 .dash-header { padding: 10px 24px 0 16px !important; background: var(--bg) !important; border-bottom: none !important; }
 @media (max-width: 768px) {
-  .dash-header::after { inset: 8px 12px 0 12px; border-radius: 16px; }
-  .dash-header { padding: 8px 20px 0 20px !important; }
+  .dash-header::after { inset: 8px 16px 0 16px; border-radius: 16px; }
+  .dash-header { padding: 8px 24px 0 24px !important; }
 }
 .jm-header-tabs:empty { display: none; }
 .dash-header-left:has(.jm-header-tabs:not(:empty)) .dash-header-title { display: none; }
@@ -2048,23 +2048,28 @@ html.jm-calm .fade-up {
 .dash-layout { background: var(--frame-bg) !important; }
 .dash-header { background: var(--frame-bg) !important; }
 [data-theme="light"] .dash-header::after { background: var(--panel-bg); }
+/* 30/11/2026 au soir (Jason : « je n'arrive pas à m'y faire avec ce gros bloc
+ * blanc ») : plus de grand bloc. Le contenu est posé sur le fond vert pastel,
+ * en blocs blancs séparés (.jm-block), alignés sur les bords de l'en-tête
+ * (même gauche, même droite) et espacés de 10 px comme le menu et l'en-tête. */
 @media (min-width: 769px) {
   .dash-header { left: calc(var(--sidebar-w) + 10px) !important; }
   .dash-main {
-    margin: calc(var(--header-h) + 10px) 10px 10px calc(var(--sidebar-w) + 10px) !important;
-    padding-top: 8px !important;
-    min-height: calc(100svh - var(--header-h) - 20px) !important;
-    background: var(--panel-bg) !important;
-    border: 1px solid var(--panel-border) !important;
-    border-radius: 18px !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
-    --dash-page-px: 28px;
+    margin: 0 10px 0 calc(var(--sidebar-w) + 10px) !important;
+    padding-top: calc(var(--header-h) - 10px) !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    --dash-page-px: 0px;
   }
 }
-@media (max-width: 768px) {
-  .dash-main { background: var(--panel-bg) !important; }
-  .dash-layout, .dash-header { background: var(--panel-bg) !important; }
+.jm-block {
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+  padding: 24px; min-width: 0;
 }
+@media (max-width: 768px) { .jm-block { padding: 16px; border-radius: 16px; } }
 
 /* Sections à plat dans le bloc de contenu : un composant « carte »
  * (.jm-card) posé dans .jm-flat perd son cadre ; les sections d'une même
@@ -2073,14 +2078,9 @@ html.jm-calm .fade-up {
 .jm-secs { display: flex; flex-direction: column; min-width: 0; }
 .jm-secs > * + *, .jm-flat .jm-secs > * + * { margin-top: 16px; padding-top: 16px !important; border-top: 1px solid var(--line-soft) !important; }
 .jm-secs > :empty { display: none; }
-/* Deux colonnes séparées par un trait vertical, 24 px de chaque côté */
-@media (min-width: 1100px) {
-  .jm-cols2 > :first-child { padding-right: 24px; border-right: 1px solid var(--line-soft); }
-  .jm-cols2 > :last-child { padding-left: 24px; }
-}
-@media (max-width: 1099px) {
-  .jm-cols2 > :last-child { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
-}
+/* Deux colonnes de blocs, 10 px entre elles (empilées sous 1100 px) */
+.jm-cols2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) { .jm-cols2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
 /* Bande des chiffres : fond gris-vert très clair, traits entre les cases */
 .jm-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border-radius: 12px; overflow: hidden; }
 .jm-strip > * { background: var(--tile-bg); padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; color: inherit; }
@@ -2089,11 +2089,9 @@ html.jm-calm .fade-up {
 /* Calendrier plein bloc (30/11/2026, Jason : « agrandir le calendrier pour
  * qu'il soit justifié avec les autres blocs ») : la carte du calendrier
  * devient le bloc de contenu lui-même (plus de carte dans le bloc blanc). */
-.cal-root { padding: 0 0 8px !important; gap: 0 !important; }
-.cal-root > :not(.cal-layout):not(style) { margin: 12px var(--card-pad) 0; }
-.cal-layout { border: none !important; background: transparent !important; border-radius: 0 !important; }
-.dash-main:has(.cal-root) { padding-top: 0 !important; }
+.cal-root { padding: 20px var(--dash-page-px) 10px !important; gap: 10px !important; }
+.cal-layout { background: var(--panel-bg) !important; border: 1px solid var(--panel-border) !important; border-radius: 18px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05); }
 @media (min-width: 769px) {
-  .cal-layout { min-height: calc(100svh - var(--header-h) - 22px) !important; }
+  .cal-layout { min-height: calc(100svh - var(--header-h) - 32px) !important; }
   .cal-side-head { border-top-right-radius: 17px !important; }
 }

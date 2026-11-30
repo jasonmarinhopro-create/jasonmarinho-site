@@ -786,6 +786,9 @@ export default async function DashboardPage() {
               par Jason) : plus aucun chiffre (ils sont dans Mes chiffres), une
               seule action mise en avant, puis deux listes courtes en lignes.
               Aucune liste vide : chaque état vide propose une action utile. */}
+        {/* Bloc 1 : bonjour et ton prochain pas (30/11/2026 au soir : blocs
+            séparés sur le fond vert pastel, 10 px entre eux) */}
+        <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <header style={s.hello}>
           <div style={{ minWidth: 0 }}>
             <h1 style={s.helloTitle}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
@@ -793,7 +796,7 @@ export default async function DashboardPage() {
           </div>
         </header>
 
-        <section style={s.hero} aria-label="Ton prochain pas">
+        <div style={s.hero} aria-label="Ton prochain pas">
           <div style={{ minWidth: 0 }}>
             <span style={s.heroKicker}>Ton prochain pas{hero.duration ? ` · ${hero.duration}` : ''}</span>
             <h2 style={s.heroTitle}>{hero.title}</h2>
@@ -811,10 +814,11 @@ export default async function DashboardPage() {
             <Link href={hero.href} prefetch={false} style={s.heroCta}>{hero.ctaLabel} <ArrowRight size={14} weight="bold" /></Link>
             {hero.skippable && <SkipStepButton stepKey={SKIP_CALENDAR_KEY} />}
           </div>
+        </div>
         </section>
 
-        <div style={s.cols} className="home-cols jm-cols2 jm-flat">
-          <div className="jm-secs">
+        <div className="home-cols jm-cols2 jm-flat">
+          <div className="jm-secs jm-block">
             {/* Aujourd'hui : la journée, ou une ligne calme s'il n'y a rien */}
             {hasToday ? (
               <TodayBoard
@@ -869,7 +873,7 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          <div className="jm-secs">
+          <div className="jm-secs jm-block">
             {/* Continuer : toujours au moins une action, même pour un nouvel hôte */}
             <nav aria-label="Continuer">
               <div style={cardHead}><h2 style={cardTitle}>Continuer</h2></div>
@@ -953,12 +957,12 @@ const HOME_MOBILE_CSS = `
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--gap-section)' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 },
   hello: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' },
   helloTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.1, margin: 0, color: 'var(--text)' },
   helloSub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-3)', lineHeight: 1.45 },
   helloCta: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
-  hero: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '18px 28px', padding: '24px 28px', borderRadius: 16, background: 'var(--accent-bg)' },
+  hero: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '18px 28px', padding: '20px 22px', borderRadius: 14, background: 'var(--accent-bg)' },
   heroKicker: { fontSize: 11.5, fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase', color: 'var(--accent-text)' },
   heroTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.4vw, 26px)', lineHeight: 1.15, margin: '6px 0', color: 'var(--text)', textWrap: 'balance' } as React.CSSProperties,
   heroDesc: { margin: 0, fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5, maxWidth: '58ch' },
