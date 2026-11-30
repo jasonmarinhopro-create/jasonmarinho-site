@@ -2184,3 +2184,28 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
 .jm-tips > .jm-tip:first-child:hover::after { transform: translate(0, 0); }
 .jm-tips > .jm-tip:last-child::after { left: auto; right: 0; transform: translate(0, 4px); }
 .jm-tips > .jm-tip:last-child:hover::after { transform: translate(0, 0); }
+
+/* Bloc « À savoir » de la Fiscalité (30/11/2026, refait : « aucun effet wow ») :
+ * tuiles avec un chiffre clé en grand, 4 sur une ligne, 2 × 2, puis 1. */
+.gt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gt-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .gt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gt-grid, .gt-grid.two { grid-template-columns: minmax(0, 1fr); } }
+.gt-tile {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; min-width: 0;
+  background: linear-gradient(160deg, var(--accent-bg-2) 0%, var(--accent-bg) 55%, transparent 100%);
+  border: 1px solid var(--line-soft);
+  transition: transform .2s cubic-bezier(.2,.7,.3,1), box-shadow .2s ease;
+}
+.gt-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 0, 0, .08); }
+.gt-ico { width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel-bg); color: var(--accent-text); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); margin-bottom: 6px; }
+.gt-big { font-family: var(--font-fraunces), serif; font-size: 34px; line-height: 1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.gt-big small { display: block; margin-top: 4px; font-family: var(--font-outfit), sans-serif; font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .2px; }
+.gt-title { margin-top: 6px; font-size: 14.5px; color: var(--text); }
+.gt-text { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5; flex: 1; }
+.gt-foot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.gt-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--accent-text); text-decoration: none; }
+.gt-src { font-size: 11.5px; color: var(--text-3); text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .gt-tile { transition: none; } .gt-tile:hover { transform: none; } }
+[data-theme="light"] .gt-tile { background: linear-gradient(160deg, #DDEFE3 0%, #EEF7F1 55%, #FBFDFB 100%); border-color: rgba(0, 76, 63, .10); }
+[data-theme="light"] .gt-ico { background: #FFF3D1; color: #004C3F; }
