@@ -2115,7 +2115,10 @@ html.jm-calm .fade-up {
 [data-theme="light"] .jm-htab-pill { background: #FFFFFF; }
 .jm-htab-pill.still { transition: none; }
 @keyframes jm-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.jm-page-in { animation: jm-page-in .28s cubic-bezier(.2,.7,.3,1) both; }
+/* backwards et pas both : une animation de transform qui reste « appliquée » après sa fin
+ * enferme les éléments en position fixe (panneaux, voiles) dans la page au lieu
+ * de l écran (panneau client des pros coupé, 30/11/2026). */
+.jm-page-in { animation: jm-page-in .28s cubic-bezier(.2,.7,.3,1) backwards; }
 @media (prefers-reduced-motion: reduce) {
   .jm-htab-pill, .jm-more-mode::before { transition: none !important; }
   .jm-page-in { animation: none; }
