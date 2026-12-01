@@ -6,8 +6,9 @@
 // - Pastille qui glisse sous l'onglet actif ; animations courtes, sans rebond
 //   (Jason : « léger, ne pas donner mal à la tête »), coupées si le téléphone
 //   demande de réduire les animations.
-// - « Plus » ouvre la page « Plus » en plein écran (MobileMore.tsx, comme la
-//   capture de Jason) : toutes les autres pages, l'espace, le compte.
+// - Barre flottante (01/12/2026). Le « + » et « Plus » ouvrent des fenêtres
+//   collées à la barre, avec une encoche autour du « + » (BarPopover.tsx) ;
+//   le « + » tourne en croix quand sa fenêtre est ouverte.
 // - Masquée en admin, en aperçu admin d'une fiche pro (?id=) et quand le
 //   clavier est ouvert ; les leçons en plein écran passent par-dessus (z-index).
 // Onglets et actions : lib/nav/mobile-tabs.ts (testé).
@@ -23,6 +24,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import { mobileNav, activeTab, moreSections, type TabIcon, type ActionIcon } from '@/lib/nav/mobile-tabs'
 import MobileMore from './MobileMore'
+import BarPopover from './BarPopover'
 import type { UserSpace } from '@/lib/queries/spaces'
 import type { ProKind } from '@/lib/pros/metiers'
 import InlineStyle from '@/components/ui/InlineStyle'
@@ -131,9 +133,9 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
         isAdmin={isAdmin}
         onSignOut={onSignOut}
       />
-      <div className={`jm-tb-dim${sheet ? ' on' : ''}`} onClick={() => setSheet(false)} aria-hidden />
+      <div className={`jm-tb-dim${sheet || more ? ' on' : ''}`} onClick={() => { setSheet(false); setMore(false) }} aria-hidden />
       {!single && (
-        <div className={`jm-tb-sheet${sheet ? ' on' : ''}`} role="dialog" aria-modal="false" aria-label={nav.sheetTitle ?? 'Que veux-tu faire ?'} aria-hidden={!sheet}>
+        <BarPopover open={sheet} label={nav.sheetTitle ?? 'Que veux-tu faire ?'} className="jm-tb-sheet">
           <span className="jm-tb-sheet-t">{nav.sheetTitle ?? 'Que veux-tu faire ?'}</span>
           <div className="jm-tb-acts">
             {nav.actions.map(a => {
@@ -147,7 +149,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
               )
             })}
           </div>
-        </div>
+        </BarPopover>
       )}
 
       <nav className={`jm-tb${keyboard ? ' kb' : ''}`} aria-label="Navigation principale">
@@ -191,7 +193,16 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
           </Link>
         ) : (
           <button type="button" className={`jm-tb-fab${sheet ? ' open' : ''}`} onClick={() => { setMore(false); setSheet(o => !o) }} aria-expanded={sheet} aria-label={sheet ? 'Fermer' : (nav.sheetTitle ?? 'Que veux-tu faire ?')}>
-            {sheet ? <X size={22} weight="bold" /> : nav.center === 'chart' ? <ChartLineUp size={23} weight="bold" /> : nav.center === 'users' ? <UsersThree size={23} weight="bold" /> : <Plus size={24} weight="bold" />}
+            {/* Le « + » tourne en croix (01/12/2026, Jason : « animation smooth du + qui devient un x ») ;
+                les autres icônes du milieu laissent la place à la croix en tournant */}
+            {!nav.center || nav.center === 'plus' ? (
+              <span className="jm-tb-fab-i rot"><Plus size={24} weight="bold" /></span>
+            ) : (
+              <>
+                <span className="jm-tb-fab-i a">{nav.center === 'chart' ? <ChartLineUp size={23} weight="bold" /> : <UsersThree size={23} weight="bold" />}</span>
+                <span className="jm-tb-fab-i b"><X size={22} weight="bold" /></span>
+              </>
+            )}
           </button>
         )}
         <div className="jm-tb-safe" aria-hidden />
@@ -202,7 +213,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
 
 // Couleurs : sombre = fond du menu (--shell-bg) et « + » jaune ; clair = blanc et « + » vert.
 const CSS = `
-.jm-tb, .jm-tb-sheet, .jm-tb-dim { display: none; }
+.jm-tb, .jm-tb-dim { display: none; }
 @media (max-width: 768px) {
   .jm-tb {
     --tb-bg: #0A3F35; --tb-line: rgba(255,255,255,.10); --tb-fab: var(--yellow, #FFD56B); --tb-fab-ic: #003329;
@@ -214,7 +225,7 @@ const CSS = `
     transition: transform .22s cubic-bezier(.4,0,.2,1);
     -webkit-tap-highlight-color: transparent;
   }
-  [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
+  [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-line: rgba(0,76,63,.10); --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
   [data-theme="amoled"] .jm-tb { --tb-bg: #0a0a0a; }
   .jm-tb.kb { transform: translateY(calc(100% + 60px)); }
   /* Navigateurs intégrés (app Google, Instagram…) : quand leur barre d'outils se
@@ -252,28 +263,26 @@ const CSS = `
     -webkit-tap-highlight-color: transparent;
   }
   .jm-tb-fab:active { transform: scale(.94); }
+  .jm-tb-fab-i { display: flex; transition: transform .32s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
+  .jm-tb-fab.open .jm-tb-fab-i.rot { transform: rotate(135deg); }
+  .jm-tb-fab-i.a, .jm-tb-fab-i.b { position: absolute; }
+  .jm-tb-fab-i.b { opacity: 0; transform: rotate(-90deg) scale(.6); }
+  .jm-tb-fab.open .jm-tb-fab-i.a { opacity: 0; transform: rotate(90deg) scale(.6); }
+  .jm-tb-fab.open .jm-tb-fab-i.b { opacity: 1; transform: none; }
   .jm-tb-fab:focus-visible, .jm-tb-tab:focus-visible, .jm-tb-act:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   .jm-tb-dim { display: block; position: fixed; inset: 0; z-index: 93; background: rgba(0,15,12,.38); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .jm-tb-dim.on { opacity: 1; pointer-events: auto; }
-  .jm-tb-sheet {
-    /* Fenêtre du « + » : carte flottante au-dessus de la barre, même marge de 12 px */
-    display: flex; flex-direction: column; gap: 12px; position: fixed; left: 16px; right: 16px; z-index: 94;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + 60px + 32px);
-    padding: 18px 16px 16px;
-    background: var(--bg); border: 1px solid var(--tb-line, var(--border)); border-radius: 22px; box-shadow: 0 14px 40px rgba(0,0,0,.22);
-    transform: translateY(18px) scale(.97); transform-origin: 50% 100%; opacity: 0; visibility: hidden;
-    transition: transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease, visibility 0s linear .26s;
-  }
-  .jm-tb-sheet.on { transform: none; opacity: 1; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease, visibility 0s; }
+  .jm-tb-sheet .jm-pop-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 14px 6px; }
   .jm-tb-sheet-t { font-family: var(--font-fraunces), serif; font-size: 19px; color: var(--text); }
   .jm-tb-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .jm-tb-act { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; min-width: 0; transition: background .15s ease; }
+  .jm-tb-act { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--tb-line); background: rgba(255,255,255,.04); color: var(--text); text-decoration: none; min-width: 0; transition: background .15s ease; }
+  [data-theme="light"] .jm-tb-act { background: #F6F9F7; }
   .jm-tb-act:active { background: var(--surface-2); }
   .jm-tb-act-i { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: var(--accent-bg-2); color: var(--accent-text); margin-bottom: 4px; }
   .jm-tb-act-l { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
   .jm-tb-act-h { font-size: 11.5px; color: var(--text-3); line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jm-tb, .jm-tb-pill, .jm-tb-sheet, .jm-tb-dim, .jm-tb-ic, .jm-tb-fab, .jm-tb-tab { transition: none !important; }
+  .jm-tb, .jm-tb-pill, .jm-tb-dim, .jm-tb-ic, .jm-tb-fab, .jm-tb-fab-i, .jm-tb-tab { transition: none !important; }
 }
 `

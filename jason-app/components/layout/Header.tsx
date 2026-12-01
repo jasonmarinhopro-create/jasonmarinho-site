@@ -395,7 +395,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
         />
       </div>
 
-      {/* Barre du bas sur téléphone (29/11/2026) ; « Plus » = page plein écran (MobileMore) */}
+      {/* Barre du bas sur téléphone (29/11/2026) ; « Plus » = fenêtre compacte collée à la barre (MobileMore, 01/12/2026) */}
       <MobileTabBar
         contratsTodo={contratsTodo}
         userName={initialUserName}

@@ -66,17 +66,28 @@ describe('activeTab', () => {
   })
 })
 
-describe('moreSections (page Plus)', () => {
-  it('hôtes : Contrats en tête avec son compteur, puis le compte', async () => {
-    const { moreSections } = await import('./mobile-tabs')
-    const s = moreSections({ kind: 'host' }, { contratsTodo: 2, hasNewActualites: true })
-    expect(s[0][0]).toMatchObject({ label: 'Contrats & paiements', count: 2 })
-    expect(s[1][0].dot).toBe(true)
-    expect(s.at(-1)!.map(i => i.href)).toEqual(['/dashboard/profil', '/dashboard/abonnement', '/dashboard/aide'])
+describe('moreSections (menu Plus compact)', () => {
+  it('hôtes : 4 pages visibles, Contrats en tête avec son compteur', async () => {
+    const { moreSections, groupHasNews } = await import('./mobile-tabs')
+    const m = moreSections({ kind: 'host' }, { contratsTodo: 2, hasNewActualites: true })
+    expect(m.main.map(i => i.label)).toEqual(['Contrats & paiements', 'Mes voyageurs', 'Mes réservations', 'Mes finances'])
+    expect(m.main[0].count).toBe(2)
+    expect(m.others?.items.find(i => i.label === 'S’informer')?.dot).toBe(true)
+    expect(groupHasNews(m.others!.items)).toBe(true)
+    expect(m.account.map(i => i.href)).toEqual(['/dashboard/profil', '/dashboard/abonnement', '/dashboard/aide'])
+  })
+  it('groupe replié sans nouveauté : pas de point', async () => {
+    const { moreSections, groupHasNews } = await import('./mobile-tabs')
+    expect(groupHasNews(moreSections({ kind: 'host' }).others!.items)).toBe(false)
   })
   it('pros : Mes clients dans la liste seulement pour le ménage (sinon dans la barre)', async () => {
     const { moreSections } = await import('./mobile-tabs')
-    expect(moreSections({ kind: 'pro', pro: 'cleaner' })[0].some(i => i.label === 'Mes clients')).toBe(true)
-    expect(moreSections({ kind: 'pro', pro: 'photographer' })[0].some(i => i.label === 'Mes clients')).toBe(false)
+    expect(moreSections({ kind: 'pro', pro: 'cleaner' }).main.some(i => i.label === 'Mes clients')).toBe(true)
+    expect(moreSections({ kind: 'pro', pro: 'photographer' }).main.some(i => i.label === 'Mes clients')).toBe(false)
+    expect(moreSections({ kind: 'pro', pro: 'photographer' }).others).toBeNull()
+  })
+  it('admin : les utilisateurs dans un groupe replié', async () => {
+    const { moreSections } = await import('./mobile-tabs')
+    expect(moreSections({ kind: 'admin' }).others?.label).toBe('Utilisateurs')
   })
 })
