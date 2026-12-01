@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-01 07:55 UTC.
+Mis à jour le 2026-12-01 08:35 UTC.
 
 - 2026-12-01 · stories (4 écrans) · stories-menage-chamonix-la-rochelle · FB - · IG - · stories FB pending IG pending · « Stories : Des hôtes vous cherchent à Chamonix et à La Rochelle / Les demandes viennent à toi / Ta fiche, en qu »
 - 2026-11-30 · photo · objets-oublies-procedure · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette de la salle de bain : les oub »
