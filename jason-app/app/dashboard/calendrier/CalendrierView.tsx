@@ -133,6 +133,12 @@ export default function CalendrierView({
   // ── drag-to-create
   const dragState  = useRef<{ start: string; cur: string } | null>(null)
   const [dragRange, setDragRange] = useState<{ start: string; end: string } | null>(null)
+  // Téléphone (01/12/2026, Jason : glisser au doigt « fastidieux », appui long =
+  // copier-coller) : sélection en deux touchers (début puis fin) et barre de
+  // sélection au-dessus de la barre du bas.
+  const phonePending = useRef<string | null>(null)
+  const [phoneSel, setPhoneSel] = useState<{ start: string; end: string; pending: boolean } | null>(null)
+  const phoneTapRef = useRef<(date: string) => void>(() => {})
   const [selRange,  setSelRange]  = useState<{ start: string; end: string } | null>(null)
   // Ref pour lire l'état d'édition courant depuis le mouseup (closure stable)
   const editingRef = useRef<CalEvent | null>(null)
@@ -889,6 +895,7 @@ export default function CalendrierView({
       if (!target?.closest('.cal-cell')) return
       // Si le clic est sur une bar d'événement, laisser son onClick gérer
       if (target.closest('[data-bar]')) return
+      if (window.matchMedia('(max-width: 768px)').matches) { phoneTapRef.current(cur); return }
       if (start === cur) {
         // Clic simple : sélectionne la date et ouvre le panneau
         setSelected(start)
@@ -936,6 +943,65 @@ export default function CalendrierView({
     document.addEventListener('mouseup', onUp)
     return () => document.removeEventListener('mouseup', onUp)
   }, [])
+
+  function openFormRange(start: string, end: string) {
+    setSelected(start)
+    setSelRange(start === end ? null : { start, end })
+    setSelectedContract(null)
+    setEditing(null); setFTitle(''); setFStart(''); setFEnd('')
+    setFCat('sejour'); setFDesc('')
+    resetSejourFields()
+    setFStartDate(start); setFEndDate(end)
+    setShowForm(true)
+    setDrawerOpen(true)
+  }
+  function scrollToSide() {
+    window.setTimeout(() => document.querySelector('.cal-side')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+  }
+  phoneTapRef.current = (date: string) => {
+    const p = phonePending.current
+    if (p && p !== date) {
+      const [a, b] = p <= date ? [p, date] : [date, p]
+      phonePending.current = null
+      setSelected(a)
+      setSelRange({ start: a, end: b })
+      setPhoneSel({ start: a, end: b, pending: false })
+      return
+    }
+    if (p === date) {
+      // 2e toucher sur la même date : un seul jour
+      phonePending.current = null
+      setPhoneSel({ start: date, end: date, pending: false })
+      return
+    }
+    phonePending.current = date
+    setSelected(date)
+    setSelRange({ start: date, end: date })
+    setPhoneSel({ start: date, end: date, pending: true })
+  }
+  function clearPhoneSel() {
+    phonePending.current = null
+    setPhoneSel(null)
+    setSelRange(null)
+  }
+  function phoneOpen() {
+    if (!phoneSel) return
+    const { start, end } = phoneSel
+    const day = byDateRef.current[start]
+    const hasContent = !!day && (day.sejours.length > 0 || day.contracts.length > 0 || day.ical.length > 0 || day.custom.length > 0)
+    if (start === end && hasContent) {
+      setSelected(start); setSelRange(null); setSelectedContract(null)
+      setShowForm(false); setEditing(null); setDrawerOpen(true)
+    } else {
+      openFormRange(start, end)
+    }
+    phonePending.current = null
+    setPhoneSel(null)
+    scrollToSide()
+  }
+  function phoneLabel(d: string) {
+    return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+  }
 
   function handleChecklistToggle(contractId: string, key: string) {
     const current = contractChecklists[contractId] ?? {}
@@ -1366,9 +1432,29 @@ export default function CalendrierView({
             display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px;
             position: sticky; top: var(--header-h); z-index: 3;
             margin: 0 calc(-1 * var(--card-pad)); padding: 4px var(--card-pad) 0;
-            background: var(--surface); border-bottom: 1px solid var(--line-soft);
+            background: var(--panel-bg, var(--bg)); border-bottom: 1px solid var(--line-soft);
             border-radius: var(--card-radius) var(--card-radius) 0 0;
           }
+          /* Toucher : pas de sélection de texte ni de menu copier-coller à l appui long */
+          .cal-months { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+          .cal-side { scroll-margin-top: calc(var(--header-h) + 8px); }
+          .cal-selbar {
+            position: fixed; left: 16px; right: 16px; z-index: 90;
+            bottom: calc(var(--jm-tabbar-h, 16px) + 8px);
+            display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px;
+            background: var(--panel-bg, var(--bg)); border: 1px solid var(--panel-border, var(--border)); border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,25,18,.14);
+            animation: calSelIn .22s cubic-bezier(.2,.8,.2,1);
+          }
+          .cal-selbar-t { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .cal-selbar-s { font-size: 12.5px; color: var(--text-3); }
+          .cal-selbar-go { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 12px; border: none; background: var(--accent-text); color: var(--bg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+          .cal-selbar-x { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        }
+        .cal-selbar { display: none; }
+        @media (max-width: 768px) { .cal-selbar { display: flex; } }
+        @keyframes calSelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 768px) {
           .cal-layout { overflow: visible !important; }
           .cal-monthnav { display: none !important; }
           .cal-phone-more {
@@ -1382,8 +1468,8 @@ export default function CalendrierView({
            courte ; le survol ne blanchit plus la case sous le doigt pendant le glissé. */
         .cal-cell { transition: background-color .16s ease, outline-color .16s ease, border-color .16s ease; cursor: pointer; }
         .cal-cell:not(.cal-cell-range):hover { background: var(--surface) !important; }
-        .cal-cell-range, .cal-cell-range:hover { background: var(--accent-bg-2) !important; border-color: var(--accent-border-2) !important; }
-        .cal-range-edge { outline: 1.5px solid var(--accent-text) !important; outline-offset: -1.5px; }
+        .cal-cell-range, .cal-cell-range:hover { background: color-mix(in srgb, var(--accent-text) 20%, transparent) !important; border-color: var(--accent-border-2) !important; }
+        .cal-range-edge, .cal-range-edge:hover { background: color-mix(in srgb, var(--accent-text) 34%, transparent) !important; outline: 2px solid var(--accent-text) !important; outline-offset: -2px; }
         @media (prefers-reduced-motion: reduce) { .cal-cell { transition: none; } }
         .cal-cell-sel { background: var(--accent-bg) !important; }
         .evt-row { transition: background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth); }
@@ -2582,6 +2668,23 @@ export default function CalendrierView({
         )
       })()}
 
+      {/* Barre de sélection sur téléphone (01/12/2026) : au-dessus de la barre du bas */}
+      {phoneSel && (() => {
+        const n = Math.round((new Date(phoneSel.end + 'T12:00:00').getTime() - new Date(phoneSel.start + 'T12:00:00').getTime()) / 86400000) + 1
+        const day = byDateRef.current[phoneSel.start]
+        const single = phoneSel.start === phoneSel.end
+        const hasContent = single && !!day && (day.sejours.length > 0 || day.contracts.length > 0 || day.ical.length > 0 || day.custom.length > 0)
+        return (
+          <div className="cal-selbar" role="status">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div className="cal-selbar-t">{single ? phoneLabel(phoneSel.start) : `${phoneLabel(phoneSel.start)} au ${phoneLabel(phoneSel.end)}`}</div>
+              <div className="cal-selbar-s">{phoneSel.pending ? 'Touche une 2e date pour choisir une période' : single ? '1 jour' : `${n} jours`}</div>
+            </div>
+            <button type="button" className="cal-selbar-go" onClick={phoneOpen}>{hasContent ? 'Voir' : 'Ajouter'}</button>
+            <button type="button" className="cal-selbar-x" onClick={clearPhoneSel} aria-label="Annuler la sélection"><X size={16} weight="bold" /></button>
+          </div>
+        )
+      })()}
     </div>
   )
 }
