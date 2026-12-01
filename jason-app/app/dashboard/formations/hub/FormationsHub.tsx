@@ -975,6 +975,12 @@ a.fh-hero:hover { transform: translateY(-2px); box-shadow: 0 24px 48px -26px rgb
   .fh-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px -18px rgba(0,0,0,.35); }
   .fh-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600; color: var(--text-3); cursor: pointer; }
   .fh-bar button.on { color: var(--accent-text); }
+  /* 01/12/2026 (Jason : « un fond horrible sous le menu du bas ») : avec la
+     barre du bas de l'app, plus de barre de sections collée en bas (elle était
+     cachée dessous) ; les sections reviennent en onglets en haut de la page. */
+  html.jm-tabbar-on .fh-bar { display: none; }
+  html.jm-tabbar-on .fh-tabs-wrap { display: block; }
+  html.jm-tabbar-on .fh { padding-bottom: 16px; }
   .fh-hero { grid-template-columns: minmax(0, 1fr); }
   .fh-hero-art { display: none; }
   .fh-feat { grid-template-columns: minmax(0, 1fr); }
