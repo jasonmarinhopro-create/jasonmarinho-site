@@ -2219,7 +2219,13 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
  * derrière l'en-tête, la carte du titre flotte au-dessus de la page comme la
  * barre du bas. */
 @media (max-width: 768px) {
-  .dash-header { background: transparent !important; }
+  /* 01/12/2026, 2e retour de Jason : le contenu ne doit pas passer sous le
+   * titre. Bande opaque du même vert pâle que la page (elle ne se voit pas),
+   * qui descend 8 px sous la carte : rien n'apparaît sous ses coins arrondis.
+   * L'en-tête passe de 64 à 72 px (la carte garde sa taille). */
+  :root { --header-h: 72px; }
+  .dash-header { background: var(--frame-bg) !important; }
+  .dash-header::after { inset: 8px 16px 8px 16px !important; }
   /* Titre et cloche plus loin des bords de la carte (16 px au lieu de 8) */
-  .dash-header { padding: 8px 32px 0 32px !important; }
+  .dash-header { padding: 8px 32px 8px 32px !important; }
 }
