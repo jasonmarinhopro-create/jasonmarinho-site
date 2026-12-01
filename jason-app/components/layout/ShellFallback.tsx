@@ -11,13 +11,26 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import SnapLayer from './SnapLayer'
 
 const CSS = `
-.jm-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#004C3F;color:#fff;padding:24px;text-align:center}
-.jm-splash>img{width:88px;height:88px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:jmPulse 1.8s ease-in-out infinite}
-.jm-splash-name{font-family:var(--font-fraunces),Georgia,serif;font-size:24px;letter-spacing:-.02em;margin:0}
+.jm-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#004C3F;color:#fff;padding:24px;text-align:center;overflow:hidden}
+.jm-splash-glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 32% at 30% 30%,rgba(255,213,107,.16),transparent 70%),radial-gradient(45% 36% at 72% 72%,rgba(120,220,180,.14),transparent 70%);animation:jmFade .8s ease .15s backwards,jmDrift 9s ease-in-out infinite alternate}
+.jm-splash-logo{position:relative;display:block;width:88px;height:88px;z-index:1}
+.jm-splash-logo>img{position:relative;z-index:2;display:block;width:88px;height:88px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:jmPulse 1.8s ease-in-out infinite}
+.jm-splash-shine{position:absolute;inset:0;z-index:3;border-radius:22px;overflow:hidden;pointer-events:none}
+.jm-splash-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:jmShine 2.6s ease-in-out .6s infinite}
+.jm-splash-ring{position:absolute;inset:0;z-index:1;border-radius:26px;border:1.5px solid rgba(255,213,107,.55);animation:jmRipple 2.4s cubic-bezier(.2,.6,.3,1) infinite backwards}
+.jm-splash-ring.r2{animation-delay:.8s}
+.jm-splash-ring.r3{animation-delay:1.6s;border-color:rgba(255,255,255,.4)}
+.jm-splash-orbit{position:absolute;inset:-22px;z-index:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,213,107,.9) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:jmFade .6s ease .3s backwards,jmSpin 1.4s linear infinite}
+@keyframes jmRipple{0%{opacity:0;transform:scale(1)}15%{opacity:1}100%{opacity:0;transform:scale(2.3)}}
+@keyframes jmShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes jmSpin{to{transform:rotate(360deg)}}
+@keyframes jmFade{from{opacity:0}}
+@keyframes jmDrift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
+.jm-splash-name{position:relative;z-index:1;font-family:var(--font-fraunces),Georgia,serif;font-size:24px;letter-spacing:-.02em;margin:0}
 .jm-splash-name em{color:#FFD56B;font-style:italic;font-weight:300}
-.jm-splash-bar{width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
-.jm-splash-bar span{display:block;width:40%;height:100%;border-radius:4px;background:#FFD56B;animation:jmSlide 1.2s ease-in-out infinite}
-.jm-splash-msg{font-size:14.5px;color:rgba(255,255,255,.72);margin:0;min-height:44px;display:grid}
+.jm-splash-bar{position:relative;z-index:1;width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+.jm-splash-bar span{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(255,213,107,.2),#FFD56B 60%,#FFF1C4);box-shadow:0 0 12px rgba(255,213,107,.6);animation:jmSlide 1.2s ease-in-out infinite}
+.jm-splash-msg{position:relative;z-index:1;font-size:14.5px;color:rgba(255,255,255,.72);margin:0;min-height:44px;display:grid}
 .jm-splash-msg span{grid-area:1/1}
 .jm-splash-msg .m2{opacity:0;animation:jmIn .4s ease 4s forwards}
 .jm-splash-msg .m1{animation:jmOut .4s ease 4s forwards}
@@ -36,7 +49,7 @@ const CSS = `
 .jm-snap:empty{display:none}
 .jm-snap *{animation:none!important;transition:none!important}
 .jm-snap:not(:empty)::after{content:"Mise à jour…";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;padding:7px 14px;border-radius:999px;background:#004C3F;color:#fff;font-size:13px;font-family:var(--font-outfit),system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-@media (prefers-reduced-motion: reduce){.jm-splash>img,.jm-splash-bar span{animation:none}}
+@media (prefers-reduced-motion: reduce){.jm-splash-logo>img,.jm-splash-bar span,.jm-splash-glow,.jm-splash-shine::after,.jm-splash-ring,.jm-splash-orbit{animation:none}.jm-splash-ring,.jm-splash-orbit{display:none}}
 `
 
 // Variantes (30/09/2026, Jason : « quand ça va vite, l'écran apparaît 0,1 s
@@ -73,8 +86,21 @@ export default function ShellFallback({
           leurs animations se terminent tout de suite (html.jm-calm, globals.css) ;
           LaunchSplashOut retire la classe 2 s après le fondu final. */}
       {snap && <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('jm-calm')" }} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icon-192.png" alt="" width={88} height={88} />
+      {/* Effet d'attente (01/12/2026, Jason : « le logo JM était beaucoup plus
+          sympa, améliore-le avec un effet wow ») : lueurs qui dérivent, ondes
+          qui partent du logo, arc qui tourne autour, reflet qui passe. Tout
+          démarre invisible : la première image reste celle des images de
+          démarrage iPhone (public/splash). */}
+      <span className="jm-splash-glow" aria-hidden="true" />
+      <span className="jm-splash-logo">
+        <span className="jm-splash-ring" aria-hidden="true" />
+        <span className="jm-splash-ring r2" aria-hidden="true" />
+        <span className="jm-splash-ring r3" aria-hidden="true" />
+        <span className="jm-splash-orbit" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icon-192.png" alt="" width={88} height={88} />
+        <span className="jm-splash-shine" aria-hidden="true" />
+      </span>
       <p className="jm-splash-name">Jason <em>Marinho</em></p>
       <div className="jm-splash-bar" aria-hidden="true"><span /></div>
       <p className="jm-splash-msg">

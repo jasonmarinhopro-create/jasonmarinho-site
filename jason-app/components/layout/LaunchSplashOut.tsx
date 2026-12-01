@@ -45,7 +45,7 @@ export default function LaunchSplashOut() {
     }} onAnimationEnd={e => {
       if (e.animationName === 'jmVanish' || e.animationName === 'jmHold') setGone(true)
     }}>
-      <ShellFallback variant="out" message={LAUNCH_MESSAGE} snap />
+      <ShellFallback variant="out" message={LAUNCH_MESSAGE} />
     </div>
   )
 }
