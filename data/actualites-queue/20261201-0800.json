@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Mise à jour PLF 2027 : le Sénat vote le 9 décembre sur l'amortissement LMNP",
+    "summary": "Le Sénat examine le PLF 2027 en séance plénière depuis le 20 novembre, avec un vote solennel prévu le 9 décembre. La commission des finances propose d'exempter du plafond de 7 000 euros par an les logements déjà loués en LMNP avant le 1er octobre 2026. Si ce texte passe, seuls les nouveaux meublés seraient concernés. Les deux chambres devront ensuite trouver un accord avant promulgation.",
+    "category": "fiscalite",
+    "audience": ["hote"],
+    "source_url": "https://selectra.info/finance/actualites/marche/lmnp-amortissement-amendement-30-octobre-vote",
+    "read_time_minutes": 2,
+    "is_update": true
+  },
+  {
+    "title": "Mise à jour SMIC : 1 502 € nets au 1er décembre, mets tes fiches de paie à jour",
+    "summary": "Depuis ce 1er décembre 2026, le SMIC augmente de 1,6 %. Si tu emploies du personnel de ménage ou de maintenance, le salaire minimum à verser ce mois est de 1 502 euros nets par mois pour un temps plein. Mets à jour tes fiches de paie et les contrats si nécessaire avant la clôture du mois.",
+    "category": "entreprise",
+    "audience": ["menage", "depannage"],
+    "source_url": "https://www.journaldeleconomie.fr/?p=50293",
+    "read_time_minutes": 1,
+    "is_update": true
+  }
+]
