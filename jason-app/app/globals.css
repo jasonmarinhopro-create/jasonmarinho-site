@@ -2224,8 +2224,13 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
    * qui descend 8 px sous la carte : rien n'apparaît sous ses coins arrondis.
    * L'en-tête passe de 64 à 72 px (la carte garde sa taille). */
   :root { --header-h: 72px; }
-  /* Même couleur que le fond de la page sur téléphone (.dash-main = --bg) */
-  .dash-header { background: var(--bg) !important; }
+  /* 01/12/2026, 3e version (Jason : « commencer tout en haut avec un rectangle
+   * dans la bonne couleur, puis une lecture transparente sur les côtés ») :
+   * seule la bande au-dessus de la carte (8 px) est opaque, couleur du fond de
+   * page (--bg, comme la barre d'état : meta theme-color) ; sur les côtés et
+   * sous la carte, la page reste visible. */
+  .dash-header { background: transparent !important; }
+  .dash-header::before { content: '' !important; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--bg); z-index: -1; }
   .dash-header::after { inset: 8px 16px 8px 16px !important; }
   /* Titre et cloche plus loin des bords de la carte (16 px au lieu de 8) */
   .dash-header { padding: 8px 32px 8px 32px !important; }
