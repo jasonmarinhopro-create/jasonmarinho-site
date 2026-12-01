@@ -2220,4 +2220,6 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
  * barre du bas. */
 @media (max-width: 768px) {
   .dash-header { background: transparent !important; }
+  /* Titre et cloche plus loin des bords de la carte (16 px au lieu de 8) */
+  .dash-header { padding: 8px 32px 0 32px !important; }
 }
