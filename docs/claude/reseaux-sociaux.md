@@ -137,3 +137,11 @@ jeton GitHub « fine-grained » limité au dépôt, droit « Actions : lecture e
 écriture » seulement. Sans elle, rien ne change. File d'attente
 `reseaux-sociaux-demandes` aussi pour ces lancements (une demande ne remplace
 jamais un passage de la file en attente).
+
+## Anti-doublon trop large (correctif du 01/12/2026)
+
+Le Reel `lyon-fete-des-lumieres` a été écarté comme « déjà programmé » : la
+vérification cherchait `-<slug>/` dans les adresses des médias, et trouvait
+`…-stories-lyon-fete-des-lumieres/` (stories du 12/11). `publish-queue.mjs`
+compare maintenant le slug exact après la date du dossier (`sameSlug`,
+`/auto/AAAA-MM-JJ-<slug>/`).

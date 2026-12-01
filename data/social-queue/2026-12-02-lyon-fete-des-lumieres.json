@@ -1,0 +1,21 @@
+{
+  "slug": "lyon-fete-des-lumieres",
+  "format": "reel",
+  "public": "villes",
+  "photo": "pexels:lyon fete des lumieres",
+  "musique": "matin",
+  "slides": [
+    { "type": "couverture", "kicker": "Lyon", "titre": "Fête des Lumières : *dernière ligne droite* pour ton logement", "sous_titre": "Du 5 au 8 décembre. Il reste quelques jours pour être prêt." },
+    { "type": "point", "titre": "Rouvre les nuits *encore libres*", "texte": "Une case bloquée par oubli, et le voyageur réserve ailleurs sans t’écrire." },
+    { "type": "point", "titre": "Une hausse de prix *raisonnée*", "texte": "Les avis de décembre se lisent toute l’année : un prix juste vaut mieux qu’un prix record.", "photo": "pexels:lyon night city lights" },
+    { "type": "chiffre", "kicker": "Taxe de séjour 2026", "valeur": "1,87 €", "label": "par personne et par nuit en meublé *3 étoiles* à Lyon, taxe additionnelle comprise. Vérifie le tarif auprès de ta mairie.", "source": "DGFiP, données DELTA" },
+    { "type": "astuce", "kicker": "Astuce", "titre": "Le plan *des illuminations*", "texte": "Dans ton livret d’accueil : le chemin à pied jusqu’aux sites, et où dîner sans réserver." }
+  ],
+  "legende": "Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre.\n\nLes derniers réglages avant l’arrivée des voyageurs :\n1. Rouvre les nuits encore libres : une case bloquée par oubli, et le voyageur passe à l’annonce suivante.\n2. Une hausse de prix raisonnée : les avis de décembre se lisent toute l’année.\n3. La bonne taxe de séjour : 1,87 € par personne et par nuit en meublé 3 étoiles, taxe additionnelle comprise (DGFiP, 2026). Vérifie le tarif auprès de ta mairie.\n4. Dans ton livret d’accueil, le chemin à pied jusqu’aux illuminations.\n\nLe guide pour héberger à Lyon est sur le site.\n\nTon logement est complet pour la Fête des Lumières ?",
+  "hashtags": ["#lyon", "#fetedeslumieres", "#airbnb", "#locationcourteduree", "#hoteairbnb"],
+  "lien": "https://jasonmarinho.com/devenir-hote-airbnb-lyon",
+  "story": {
+    "texte": "Lyon : la Fête des Lumières, c’est du *5 au 8 décembre*",
+    "frames": [ { "type": "question", "titre": "Ton logement est *déjà complet* ?" } ]
+  }
+}

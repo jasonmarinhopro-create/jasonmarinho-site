@@ -29,6 +29,9 @@ const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 const BUCKET = 'social-post-media'
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' }
+// Anti-doublon : le slug exact après la date du dossier (01/12/2026 : « lyon-fete-des-lumieres »
+// était pris pour « stories-lyon-fete-des-lumieres », déjà publiée, et le Reel n'est pas parti)
+const sameSlug = (url, slug) => String(url).includes(`/auto/`) && new RegExp(`/auto/\\d{4}-\\d{2}-\\d{2}-${slug.replace(/[^a-z0-9-]/gi, '')}/`).test(url)
 const USED_FILE = path.join(ROOT, 'data/social/photos-utilisees.json')
 const TODAY = new Date().toISOString().slice(0, 10)
 const usedPhotos = readUsed(USED_FILE)
@@ -80,7 +83,7 @@ async function publishOne(file) {
 
   // Déjà programmé (le fichier peut revenir par la fusion de la branche) : ignoré
   const recent = await rest(`social_posts?select=media_urls&created_at=gte.${new Date(Date.now() - 45 * 86400000).toISOString()}`)
-  if (recent.some(p => (p.media_urls ?? []).some(u => u.includes(`-${spec.slug}/`)))) return { slug: spec.slug, format: spec.format, slot: 'déjà programmé', images: 0, skipped: true }
+  if (recent.some(p => (p.media_urls ?? []).some(u => sameSlug(u, spec.slug)))) return { slug: spec.slug, format: spec.format, slot: 'déjà programmé', images: 0, skipped: true }
 
   await photos(spec)
   const out = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', 'social-'))
@@ -141,7 +144,7 @@ async function publishStoriesSpec(spec) {
   const errs = checkStories(spec, { exists: p => fs.existsSync(path.join(ROOT, p)) })
   if (errs.length) throw new Error(errs.join(' ; '))
   const recent = await rest(`social_posts?select=media_urls&created_at=gte.${new Date(Date.now() - 45 * 86400000).toISOString()}`)
-  if (recent.some(p => (p.media_urls ?? []).some(u => u.includes(`-${spec.slug}/`)))) return { slug: spec.slug, slot: 'déjà programmée', images: 0 }
+  if (recent.some(p => (p.media_urls ?? []).some(u => sameSlug(u, spec.slug)))) return { slug: spec.slug, slot: 'déjà programmée', images: 0 }
 
   const today = new Date().toISOString().slice(0, 10)
   const taken = await rest(`social_posts?select=scheduled_at,body&status=neq.failed&platforms=cs.{instagram_story}&platforms=not.cs.{instagram}&scheduled_at=gte.${today}T00:00:00Z`)
