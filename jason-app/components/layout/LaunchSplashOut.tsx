@@ -35,7 +35,14 @@ export default function LaunchSplashOut() {
 
   if (gone) return null
   return (
-    <div ref={ref} style={{ display: 'contents' }} onAnimationEnd={e => {
+    <div ref={ref} style={{ display: 'contents' }} onAnimationStart={e => {
+      // 01/12/2026 (Jason : « je descends, ça recharge et ça me remonte ») :
+      // la copie se fait défiler ; quand la vraie page la remplace, elle
+      // reprend la même position.
+      if (e.animationName !== 'jmVanish') return
+      const snap = ref.current?.querySelector<HTMLElement>('.jm-snap')
+      if (snap && snap.scrollTop > 0) window.scrollTo(0, snap.scrollTop)
+    }} onAnimationEnd={e => {
       if (e.animationName === 'jmVanish' || e.animationName === 'jmHold') setGone(true)
     }}>
       <ShellFallback variant="out" message={LAUNCH_MESSAGE} snap />

@@ -31,7 +31,8 @@ const CSS = `
 @keyframes jmVanish{to{opacity:0;visibility:hidden}}
 .dash-main:has([data-page-skel],[aria-busy=true]) ~ * .jm-splash--out{animation:jmHold 15s linear forwards}
 @keyframes jmHold{0%,97%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-.jm-snap{position:absolute;inset:0;z-index:2;overflow:hidden;background:var(--bg);color:var(--text);text-align:start;pointer-events:none}
+.jm-snap{position:absolute;inset:0;z-index:2;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--text);text-align:start;pointer-events:auto}
+.jm-snap a,.jm-snap button,.jm-snap input,.jm-snap select,.jm-snap textarea,.jm-snap label,.jm-snap summary{pointer-events:none}
 .jm-snap:empty{display:none}
 .jm-snap *{animation:none!important;transition:none!important}
 .jm-snap:not(:empty)::after{content:"Mise à jour…";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;padding:7px 14px;border-radius:999px;background:#004C3F;color:#fff;font-size:13px;font-family:var(--font-outfit),system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18)}
