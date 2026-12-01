@@ -1867,7 +1867,8 @@ a { color: inherit; }
    bouton menu de l'en-tête retiré (« Plus » le remplace).
 ───────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  html.jm-tabbar-on { --jm-tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  /* Barre flottante (01/12/2026) : 60 px + 12 px de marge sous elle */
+  html.jm-tabbar-on { --jm-tabbar-h: calc(72px + env(safe-area-inset-bottom, 0px)); }
   html.jm-tabbar-on .dash-menu-btn { display: none !important; }
   /* Marge du bas, pas de pseudo-élément : un ::after de 72 px faisait de .dash-main
      un bloc défilant (overflow-x hidden) qui prenait le 1er geste du doigt (29/11/2026) */

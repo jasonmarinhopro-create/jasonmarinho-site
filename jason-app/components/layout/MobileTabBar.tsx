@@ -72,7 +72,11 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
   const [preview, setPreview] = useState(false)
 
   const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes, qgCount }), [pathname, contratsTodo, hasLogement, demandes, qgCount])
-  const active = nav ? (more ? 3 : activeTab(nav, pathname)) : -1
+  // Pastille qui part dès le toucher (01/12/2026, Jason : « le petit smooth de
+  // l'ordinateur »), sans attendre la page suivante
+  const [tapped, setTapped] = useState<number | null>(null)
+  useEffect(() => { setTapped(null) }, [pathname])
+  const active = nav ? (more ? 3 : tapped ?? activeTab(nav, pathname)) : -1
   const shown = !!nav && !preview
 
   // Aperçu admin d'une fiche pro (?id=) : les onglets mèneraient à la fiche de l'admin
@@ -152,6 +156,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
           <svg className="jm-tb-notch" width="84" height="60" viewBox="0 0 84 60">
             <path className="f" d="M0 0 H4 Q11 0 12.07 6 A30 30 0 0 0 71.93 6 Q73 0 80 0 H84 V60 H0 Z" />
             <path className="l" d="M0 0.5 H4 Q11 0.5 12.07 6 A30 30 0 0 0 71.93 6 Q73 0.5 80 0.5 H84" />
+            <path className="l" d="M0 59.5 H84" />
           </svg>
           <span className="jm-tb-side" />
         </div>
@@ -163,7 +168,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
             const I = TAB_ICONS[t.icon]
             const on = active === idx
             return (
-              <Link key={t.href} href={t.href} className={`jm-tb-tab${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => { setSheet(false); setMore(false) }}>
+              <Link key={t.href} href={t.href} className={`jm-tb-tab${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => { setSheet(false); setMore(false); setTapped(idx) }}>
                 <span className="jm-tb-ic">
                   <I size={22} weight={on ? 'fill' : 'regular'} />
                   {!!t.count && <span className="jm-tb-count">{t.count > 9 ? '9+' : t.count}</span>}
@@ -200,24 +205,29 @@ const CSS = `
 .jm-tb, .jm-tb-sheet, .jm-tb-dim { display: none; }
 @media (max-width: 768px) {
   .jm-tb {
-    --tb-bg: var(--shell-bg); --tb-line: var(--border); --tb-fab: var(--yellow, #FFD56B); --tb-fab-ic: #003329;
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 96;
+    --tb-bg: #0A3F35; --tb-line: rgba(255,255,255,.10); --tb-fab: var(--yellow, #FFD56B); --tb-fab-ic: #003329;
+    /* Barre flottante (01/12/2026, version A validée par Jason) : carte à 12 px
+       des bords et du bas, comme le menu sur ordinateur ; l'encoche autour du « + »
+       est gardée. Plus de fond prolongé dessous : sous une barre flottante on
+       voit la page, le trou de l'app Google disparaît. */
+    display: block; position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 96;
     transition: transform .22s cubic-bezier(.4,0,.2,1);
     -webkit-tap-highlight-color: transparent;
   }
   [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
   [data-theme="amoled"] .jm-tb { --tb-bg: #0a0a0a; }
-  .jm-tb.kb { transform: translateY(calc(100% + 170px)); }
+  .jm-tb.kb { transform: translateY(calc(100% + 60px)); }
   /* Navigateurs intégrés (app Google, Instagram…) : quand leur barre d'outils se
      replie, un espace apparaissait sous la barre avec la page dessous. Le fond
      se prolonge vers le bas pour le combler (29/11/2026). */
-  .jm-tb::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 140px; background: var(--tb-bg); pointer-events: none; }
-  .jm-tb-shape { display: flex; height: 60px; filter: drop-shadow(0 -4px 14px rgba(0,0,0,.06)); }
-  .jm-tb-side { flex: 1; background: var(--tb-bg); border-top: 1px solid var(--tb-line); }
+  .jm-tb-shape { display: flex; height: 60px; filter: drop-shadow(0 8px 18px rgba(0,30,22,.14)) drop-shadow(0 1px 3px rgba(0,30,22,.08)); }
+  .jm-tb-side { flex: 1; background: var(--tb-bg); border-top: 1px solid var(--tb-line); border-bottom: 1px solid var(--tb-line); }
+  .jm-tb-side:first-child { border-left: 1px solid var(--tb-line); border-radius: 22px 0 0 22px; }
+  .jm-tb-side:last-child { border-right: 1px solid var(--tb-line); border-radius: 0 22px 22px 0; }
   .jm-tb-notch { flex: none; display: block; margin: 0 -0.5px; }
   .jm-tb-notch .f { fill: var(--tb-bg); }
   .jm-tb-notch .l { fill: none; stroke: var(--tb-line); stroke-width: 1; }
-  .jm-tb-safe { height: env(safe-area-inset-bottom, 0px); background: var(--tb-bg); }
+  .jm-tb-safe { display: none; }
   .jm-tb-row { position: absolute; top: 0; left: 0; right: 0; height: 60px; display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr; }
   .jm-tb-tab {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -246,13 +256,15 @@ const CSS = `
   .jm-tb-dim { display: block; position: fixed; inset: 0; z-index: 93; background: rgba(0,15,12,.38); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .jm-tb-dim.on { opacity: 1; pointer-events: auto; }
   .jm-tb-sheet {
-    display: flex; flex-direction: column; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 94;
-    padding: 18px 16px calc(78px + env(safe-area-inset-bottom, 0px));
-    background: var(--bg); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.18);
-    transform: translateY(100%); visibility: hidden;
-    transition: transform .26s cubic-bezier(.2,.8,.2,1), visibility 0s linear .26s;
+    /* Fenêtre du « + » : carte flottante au-dessus de la barre, même marge de 12 px */
+    display: flex; flex-direction: column; gap: 12px; position: fixed; left: 16px; right: 16px; z-index: 94;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + 60px + 32px);
+    padding: 18px 16px 16px;
+    background: var(--bg); border: 1px solid var(--tb-line, var(--border)); border-radius: 22px; box-shadow: 0 14px 40px rgba(0,0,0,.22);
+    transform: translateY(18px) scale(.97); transform-origin: 50% 100%; opacity: 0; visibility: hidden;
+    transition: transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease, visibility 0s linear .26s;
   }
-  .jm-tb-sheet.on { transform: none; visibility: visible; transition: transform .26s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .jm-tb-sheet.on { transform: none; opacity: 1; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease, visibility 0s; }
   .jm-tb-sheet-t { font-family: var(--font-fraunces), serif; font-size: 19px; color: var(--text); }
   .jm-tb-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .jm-tb-act { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; min-width: 0; transition: background .15s ease; }
