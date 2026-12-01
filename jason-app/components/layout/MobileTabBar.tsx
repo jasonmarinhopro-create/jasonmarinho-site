@@ -225,13 +225,13 @@ const CSS = `
     transition: transform .22s cubic-bezier(.4,0,.2,1);
     -webkit-tap-highlight-color: transparent;
   }
-  [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-line: rgba(0,76,63,.10); --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
+  [data-theme="light"] .jm-tb { --tb-bg: #FFFFFF; --tb-line: rgba(0,76,63,.14); --tb-fab: #004C3F; --tb-fab-ic: #FFFFFF; }
   [data-theme="amoled"] .jm-tb { --tb-bg: #0a0a0a; }
   .jm-tb.kb { transform: translateY(calc(100% + 60px)); }
-  /* Navigateurs intégrés (app Google, Instagram…) : quand leur barre d'outils se
-     replie, un espace apparaissait sous la barre avec la page dessous. Le fond
-     se prolonge vers le bas pour le combler (29/11/2026). */
-  .jm-tb-shape { display: flex; height: 60px; filter: drop-shadow(0 8px 18px rgba(0,30,22,.14)) drop-shadow(0 1px 3px rgba(0,30,22,.08)); }
+  /* Pas d'ombre (01/12/2026, Jason : dans l'app Google, quand sa barre se
+     replie, l'ombre faisait une zone sombre inutile sous la barre) : le
+     contour suffit à la détacher. */
+  .jm-tb-shape { display: flex; height: 60px; }
   .jm-tb-side { flex: 1; background: var(--tb-bg); border-top: 1px solid var(--tb-line); border-bottom: 1px solid var(--tb-line); }
   .jm-tb-side:first-child { border-left: 1px solid var(--tb-line); border-radius: 22px 0 0 22px; }
   .jm-tb-side:last-child { border-right: 1px solid var(--tb-line); border-radius: 0 22px 22px 0; }
@@ -258,7 +258,7 @@ const CSS = `
     position: absolute; left: 50%; top: -20px; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; text-decoration: none;
     background: var(--tb-fab); color: var(--tb-fab-ic);
-    box-shadow: 0 6px 16px rgba(0,0,0,.16);
+    box-shadow: 0 3px 8px rgba(0,0,0,.12);
     transition: transform .14s ease, box-shadow .2s ease;
     -webkit-tap-highlight-color: transparent;
   }

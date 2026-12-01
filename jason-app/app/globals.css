@@ -2213,3 +2213,11 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .gt-tile { transition: none; } .gt-tile:hover { transform: none; } }
 [data-theme="light"] .gt-tile { background: linear-gradient(160deg, #DDEFE3 0%, #EEF7F1 55%, #FBFDFB 100%); border-color: rgba(0, 76, 63, .10); }
 [data-theme="light"] .gt-ico { background: #FFF3D1; color: #004C3F; }
+
+/* Téléphone (01/12/2026, Jason : « derrière le bloc du titre il y a un bloc
+ * blanc alors que l'idée c'est que ce soit transparent ») : plus de bande
+ * derrière l'en-tête, la carte du titre flotte au-dessus de la page comme la
+ * barre du bas. */
+@media (max-width: 768px) {
+  .dash-header { background: transparent !important; }
+}
