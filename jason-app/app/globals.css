@@ -2224,7 +2224,8 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
    * qui descend 8 px sous la carte : rien n'apparaît sous ses coins arrondis.
    * L'en-tête passe de 64 à 72 px (la carte garde sa taille). */
   :root { --header-h: 72px; }
-  .dash-header { background: var(--frame-bg) !important; }
+  /* Même couleur que le fond de la page sur téléphone (.dash-main = --bg) */
+  .dash-header { background: var(--bg) !important; }
   .dash-header::after { inset: 8px 16px 8px 16px !important; }
   /* Titre et cloche plus loin des bords de la carte (16 px au lieu de 8) */
   .dash-header { padding: 8px 32px 8px 32px !important; }
