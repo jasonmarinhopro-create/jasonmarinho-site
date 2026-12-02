@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-03 · juridique · Changement d'usage en LCD : la Cour de cassation tranche (https://kohenavocats.fr/2026/09/30/locations-courte-duree-copropriete-meubles-tourisme-interdiction-recours/)
-- 2026-10-03 · marche · Ski 2026-2027 : les premières réservations progressent de 20 % (https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/25429-article/les-vacances-ski-des-francais-changent-de-visage-gens-de-confiance-en-livre-les-nouvelles-regles)
 - 2026-10-05 · reglementation · Depuis le 1er octobre, le bail standard bloque mieux la sous-location (https://edito.seloger.com/conseils-d-experts/louer/contrat-de-bail-voici-change-partir-1er-octobre-article-23703.html)
 - 2026-10-06 · plateformes · Abritel passe à 12 % de commission pour tous les hôtes le 29 octobre (https://blog.elloha.com/2026/10/04/pourquoi-les-geants-de-la-location-de-courte-duree-revoient-de-fond-en-comble-leur-modele-de-commission/)
 - 2026-10-07 · fiscalite · PLF 2027 : amortissement LMNP plafonné à 1,5 % pour les meublés de tourisme (https://www.meilleurtaux.com/credit-immobilier/actualites/2026-octobre/lmnp-plafonds-damortissement-envisages-des-2027.html)
@@ -68,3 +66,5 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-11-26 · entreprise · Versement libératoire de l'IR : opte pour 2027 avant le 31 décembre · pour photographe, menage, depannage (https://www.portail-autoentrepreneur.fr/academie/statut-auto-entrepreneur/versement-liberatoire)
 - 2026-12-01 · fiscalite · Mise à jour PLF 2027 : le Sénat vote le 9 décembre sur l'amortissement LMNP (https://selectra.info/finance/actualites/marche/lmnp-amortissement-amendement-30-octobre-vote)
 - 2026-12-01 · entreprise · Mise à jour SMIC : 1 502 € nets au 1er décembre, mets tes fiches de paie à jour · pour menage, depannage (https://www.journaldeleconomie.fr/?p=50293)
+- 2026-12-02 · reglementation · Classement meublé tourisme : classé en 2022, le renouvellement est à faire (https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme)
+- 2026-12-02 · entreprise · TVA : le régime simplifié est supprimé dès le 1er janvier 2027 · pour photographe, menage, depannage (https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027)
