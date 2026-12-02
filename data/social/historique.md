@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-02 07:12 UTC.
+Mis à jour le 2026-12-02 07:50 UTC.
 
 - 2026-12-02 · reel · lyon-fete-des-lumieres · FB pending · IG pending · stories FB pending IG pending · « Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. »
 - 2026-12-01 · stories (4 écrans) · stories-menage-chamonix-la-rochelle · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Des hôtes vous cherchent à Chamonix et à La Rochelle / Les demandes viennent à toi / Ta fiche, en qu »
