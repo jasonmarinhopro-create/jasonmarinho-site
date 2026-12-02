@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-consommables-rupture",
+  "jour": "2026-12-03",
+  "photo": "pexels:toilet paper towels bathroom shelf",
+  "frames": [
+    { "type": "couverture", "kicker": "Consommables", "titre": "Plus de papier toilette *à 22 h*, et l’avis tombe", "sous_titre": "Trois règles pour ne plus tomber en rupture." },
+    { "type": "liste", "kicker": "La règle", "titre": "Toujours *deux séjours* d’avance", "items": ["Un stock sur place pour deux séjours", "Un seuil d’alerte par produit", "Une seule marque, un seul format"] },
+    { "type": "astuce", "kicker": "Ton équipe de ménage", "titre": "Une liste *à part*", "texte": "Une ligne par produit, cochée à chaque passage, et la photo de la fiche envoyée en fin de ménage." },
+    { "type": "question", "titre": "Ta rupture *la plus gênante*, c’était quoi ?" }
+  ]
+}
