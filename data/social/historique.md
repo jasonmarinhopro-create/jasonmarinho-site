@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-02 10:40 UTC.
+Mis à jour le 2026-12-02 14:38 UTC.
 
 - 2026-12-03 · stories (4 écrans) · stories-consommables-rupture · FB - · IG - · stories FB pending IG pending · « Stories : Plus de papier toilette à 22 h, et l’avis tombe / Toujours deux séjours d’avance / Une liste à part  »
 - 2026-12-02 · reel · lyon-fete-des-lumieres · FB pending · IG pending · stories FB pending IG pending · « Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. »
