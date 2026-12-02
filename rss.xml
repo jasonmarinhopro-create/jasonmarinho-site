@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 27 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Ménage LCD : 6 règles pour enchaîner 3 turnovers le même samedi sans foirer un check-in</title>
+      <link>https://jasonmarinho.com/blog/menage-lcd-3-turnovers-samedi-6-regles-enchainer</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/menage-lcd-3-turnovers-samedi-6-regles-enchainer</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Planning, matériel, ordre, créneau, imprévus, check-in : 6 règles pour enchaîner 3 turnovers le même samedi en ménage LCD sans foirer un check-in.</description>
+      <category>Ressources</category>
+    </item>
     <item>
       <title>Réveillon du 31 décembre en LCD : 7 règles pour cadrer la soirée dans ton logement et éviter dégâts et plaintes voisins</title>
       <link>https://jasonmarinho.com/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement</link>
@@ -398,14 +406,6 @@
       <pubDate>Fri, 21 Aug 2026 08:00:00 GMT</pubDate>
       <description>Réseau invité, WPA3, objets connectés isolés, partage bloqué : 6 étapes pour un Wi-Fi invité sécurisé en LCD qui te protège aussi juridiquement.</description>
       <category>Automatisation</category>
-    </item>
-    <item>
-      <title>Réservation instantanée Airbnb : 6 critères pour trancher entre l&apos;activer ou la désactiver en 2026</title>
-      <link>https://jasonmarinho.com/blog/reservation-instantanee-airbnb-activer-desactiver-2026</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/reservation-instantanee-airbnb-activer-desactiver-2026</guid>
-      <pubDate>Wed, 19 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Visibilité, contrôle des voyageurs, statut Superhost, réactivité : 6 critères pour décider d&apos;activer ou non la réservation instantanée Airbnb en 2026.</description>
-      <category>Visibilité</category>
     </item>
   </channel>
 </rss>
