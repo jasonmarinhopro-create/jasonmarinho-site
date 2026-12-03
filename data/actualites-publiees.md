@@ -68,3 +68,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-01 · entreprise · Mise à jour SMIC : 1 502 € nets au 1er décembre, mets tes fiches de paie à jour · pour menage, depannage (https://www.journaldeleconomie.fr/?p=50293)
 - 2026-12-02 · reglementation · Classement meublé tourisme : classé en 2022, le renouvellement est à faire (https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme)
 - 2026-12-02 · entreprise · TVA : le régime simplifié est supprimé dès le 1er janvier 2027 · pour photographe, menage, depannage (https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027)
+- 2026-12-03 · communes · Nice : dépose ta demande de changement d'usage avant le 21 décembre (https://www.nicecotedazur.org/wp-content/uploads/2026/08/Avis-au-public-changement-usage-nice-quotas-15.08.2026.pdf)
