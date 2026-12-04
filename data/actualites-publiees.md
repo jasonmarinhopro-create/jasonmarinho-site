@@ -11,7 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-05 · reglementation · Depuis le 1er octobre, le bail standard bloque mieux la sous-location (https://edito.seloger.com/conseils-d-experts/louer/contrat-de-bail-voici-change-partir-1er-octobre-article-23703.html)
 - 2026-10-06 · plateformes · Abritel passe à 12 % de commission pour tous les hôtes le 29 octobre (https://blog.elloha.com/2026/10/04/pourquoi-les-geants-de-la-location-de-courte-duree-revoient-de-fond-en-comble-leur-modele-de-commission/)
 - 2026-10-07 · fiscalite · PLF 2027 : amortissement LMNP plafonné à 1,5 % pour les meublés de tourisme (https://www.meilleurtaux.com/credit-immobilier/actualites/2026-octobre/lmnp-plafonds-damortissement-envisages-des-2027.html)
 - 2026-10-10 · communes · Paris : louer sans changement d'usage expose à une amende jusqu'à 100 000 euros (https://kohenavocats.fr/2026/10/07/meuble-touristique-paris-octobre-2026-changement-usage-amende-copropriete-louer-regle/)
