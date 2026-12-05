@@ -886,11 +886,10 @@ export default async function DashboardPage() {
 
         {/* Aujourd'hui sur toute la largeur : à faire à gauche, 14 jours à droite */}
         {/* Blocs séparés (05/12/2026, Jason : « essaye de faire plusieurs blocs ») :
-            Aujourd'hui et déclarations, la question de révision mise en avant
-            dessous, les 14 prochains jours à droite. */}
+            Aujourd'hui et déclarations à gauche ; à droite les 14 prochains
+            jours puis la question de révision mise en avant. */}
         <div className="home-today">
-          <div className="home-left">
-          <div className="jm-block jm-flat"><div className="jm-secs">
+          <div className="jm-block jm-flat home-t-today"><div className="jm-secs">
             {/* Aujourd'hui : la journée, ou une ligne calme s'il n'y a rien */}
             {hasToday ? (
               <TodayBoard
@@ -914,10 +913,11 @@ export default async function DashboardPage() {
             {/* Déclarations voyageurs obligatoires (SIBA, fiche police…) */}
             <DeclarationsWidget declarations={(pendingDeclarations ?? []).slice(0, 5)} />
           </div></div>
-          {/* Révision des formations : questions répondues il y a 7 jours (rien sinon) */}
+          {/* Révision des formations : questions répondues il y a 7 jours (rien
+              sinon). À droite sous les 14 jours (ordinateur), juste après
+              Aujourd'hui (téléphone) : Jason, 05/12/2026 */}
           <div className="home-rev"><Suspense fallback={null}><RevisionCard userId={userId} /></Suspense></div>
-          </div>
-          <div className="jm-block jm-flat"><div className="jm-secs">
+          <div className="jm-block jm-flat home-t-next"><div className="jm-secs">
             {/* Les 14 prochains jours : ordinateur seulement, et seulement s'il y a quelque chose */}
             {upcomingEvents.length > 0 ? (
               <section aria-label="Les 14 prochains jours">
@@ -988,12 +988,14 @@ export default async function DashboardPage() {
 const HOME_MOBILE_CSS = `
 .home-kpis { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-kpis > :last-child { grid-column: 1 / -1; } }
-.home-today { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.home-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.home-today { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "today" "rev" "next"; align-items: start; }
+.home-t-today { grid-area: today; }
+.home-t-next { grid-area: next; }
+.home-rev { grid-area: rev; min-width: 0; }
 .home-rev:empty { display: none; }
 .home-rev .jm-card { background: linear-gradient(180deg, var(--accent-bg), var(--panel-bg) 70%) !important; border: 1px solid var(--accent-border) !important; border-radius: 18px !important; padding: 24px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05); }
 @media (max-width: 768px) { .home-rev .jm-card { padding: 16px !important; border-radius: 16px !important; } }
-@media (min-width: 1000px) { .home-today { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+@media (min-width: 1000px) { .home-today { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "today next" "today rev"; grid-template-rows: auto 1fr; } }
 .home-row3 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .home-row3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 `
