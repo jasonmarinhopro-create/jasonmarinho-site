@@ -22,9 +22,8 @@ import { persistOnboardingCompleted } from '@/lib/onboarding/persist-complete'
 import InstallAppWidget from '@/components/InstallAppWidget'
 import DashboardLoading from './loading'
 import PageFadeWrapper from '@/components/dashboard/PageFadeWrapper'
-import ShellFallback from '@/components/layout/ShellFallback'
-import LaunchSplashOut from '@/components/layout/LaunchSplashOut'
-import { LAUNCH_MESSAGE } from '@/components/layout/launch-message'
+import ShellSkeleton from '@/components/layout/ShellSkeleton'
+import { SIDEBAR_COLLAPSED_COOKIE } from '@/lib/sidebar-collapsed'
 import MenuLivePush from '@/components/layout/MenuLive'
 import PerfReporter from '@/components/perf/PerfReporter'
 import LastSeenPing from '@/components/layout/LastSeenPing'
@@ -42,26 +41,25 @@ function planToLabel(plan: 'decouverte' | 'standard' | 'driing', role: string): 
 
 // Ouverture de l'app (30/09/2026, Jason : « 10 secondes de page blanche ») :
 // le layout attendait le profil, les espaces, la cloche et l'onboarding avant
-// d'envoyer le moindre octet. Le cadre (barre latérale, en-tête, squelette)
-// part maintenant tout de suite, le reste arrive en streaming.
+// d'envoyer le moindre octet. Le cadre part maintenant tout de suite, le
+// reste arrive en streaming.
 //
-// Écran rapide sans à-coup : à l'ouverture de l'app (cookie court posé par
-// /ouverture), l'écran continue celui de /ouverture sans délai puis s'efface
-// en fondu sur la page arrivée. Sinon, il n'apparaît qu'après 0,45 s : une
-// page rapide s'affiche directement, sans flash vert de 0,1 s.
-// Même phrase que /ouverture : l'écran continue sans que le texte change.
-const LAUNCH_COOKIE = 'jm-launch'
-
+// 05/12/2026 (Jason : « l'écran Encore un instant reste très longtemps, le
+// dessin de la maison fait enfantin ») : pendant cette attente, le cadre du
+// tableau de bord (menu, en-tête, blocs gris) au lieu de l'écran vert plein.
+// L'écran vert restait aussi affiché, par-dessus la page, tant que la page
+// montrait son squelette (jusqu'à 15 s) : l'Accueil se remplit maintenant
+// sous les yeux, bloc par bloc. Mesure au banc (base lente de 1,5 s par
+// requête) : cadre visible à 0,2 s au lieu de l'écran vert jusqu'à 5,5 s.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const launch = cookies().get(LAUNCH_COOKIE)?.value === '1'
   return (
-    <Suspense fallback={launch ? <ShellFallback variant="instant" message={LAUNCH_MESSAGE} /> : <ShellFallback variant="delayed" />}>
-      <DashboardShell launch={launch}>{children}</DashboardShell>
+    <Suspense fallback={<ShellSkeleton />}>
+      <DashboardShell>{children}</DashboardShell>
     </Suspense>
   )
 }
 
-async function DashboardShell({ children, launch = false }: { children: React.ReactNode; launch?: boolean }) {
+async function DashboardShell({ children }: { children: React.ReactNode }) {
   const hdrs = await headers()
   const pathname = hdrs.get('x-pathname') ?? '/dashboard'
   const mwAuthMs = Number(hdrs.get('x-mw-auth-ms'))
@@ -120,6 +118,8 @@ async function DashboardShell({ children, launch = false }: { children: React.Re
   const isAdmin = profile.role === 'admin'
   // Mode admin de l'appareil : menu admin rendu dès le serveur (25/11/2026)
   const adminModeCookie = isAdmin && cookies().get(ADMIN_MODE_COOKIE)?.value === '1'
+  // Menu réduit sur cet appareil : rendu dès le serveur (pas de saut de largeur)
+  const sidebarCollapsed = cookies().get(SIDEBAR_COLLAPSED_COOKIE)?.value === '1'
   const planLabel = planToLabel(profile.plan, profile.role)
 
   // Point « du neuf » du menu hôte : actualités des hôtes seulement
@@ -141,6 +141,7 @@ async function DashboardShell({ children, launch = false }: { children: React.Re
       <div style={styles.layout} className="dash-layout">
         <Sidebar
           initialAdminMode={adminModeCookie}
+          initialCollapsed={sidebarCollapsed}
           isAdmin={isAdmin}
           isContributor={profile.is_contributor ?? false}
           lastSeenActualitesAt={profile.last_seen_actualites_at}
@@ -193,7 +194,6 @@ async function DashboardShell({ children, launch = false }: { children: React.Re
         <InstallAppWidget />
         <PerfReporter />
         <LastSeenPing />
-        {launch && <LaunchSplashOut />}
         {/* Copie d'ouverture arrêtée le 01/12/2026 (Jason préfère l'écran au logo) : LaunchSnapshotRecorder n'est plus monté */}
       </div>
     </ThemeProvider>

@@ -558,3 +558,60 @@ Maquette : https://claude.ai/artifact/3QgDV4dx7z5RbaRsRyH2Tu. Sur toutes les pag
 - `ping-db` supprimé (le plan Pro ne met plus le projet en pause). `warm` passe de 5 à 30 minutes (48 passages par jour au lieu de 288).
 - Vercel Pro (deux projets : `jasonmarinho-site` et `jasonmarinho-dashboard`). Constructions du 04/11 au 03/12 : 4 548 minutes-CPU, 15,69 $ (dashboard 61 %, site 39 %). Le filtre `ignore-build` fonctionne : le coût vient du nombre de pushes sur `main`. Règle de Jason (05/12/2026) : travailler sur une branche, fusionner sur `main` 1 à 2 fois par jour au plus.
 - `is_admin()` fermée aux visiteurs sans session (migration `20261205_201`, alerte Advisors 0028) : les 10 règles d'accès qui l'appellent (`profiles`, `reported_guests`, `suggestions`, `voyageurs`) visent désormais `authenticated`, ce qui ne change rien pour un visiteur (aucune ligne avant comme après). `/api/public/sante` lit une actualité au lieu d'appeler `rpc/is_admin`. Vérifié à blanc le 05/12 (transaction annulée) : admin voit tout, membre ses lignes, visiteur rien, `rpc/is_admin` refusée sans session.
+
+## Écran de chargement du tableau de bord (05/12/2026)
+
+Demande de Jason : l'écran vert « Encore un instant, on rassemble tes réservations et tes chiffres » restait très longtemps, et le dessin de la maison faisait enfantin.
+
+- **Ce qu'il attendait** : le layout (`app/dashboard/layout.tsx`) attend la session, le profil, les espaces, le logement actif et les actualités avant d'envoyer le cadre. Ensuite, à l'ouverture de l'app (cookie `jm-launch`), `LaunchSplashOut` gardait l'écran vert par-dessus la page tant que la page montrait son squelette, donc jusqu'à la fin de `home_state` (15 s au plus).
+- **Mesures en production** (`app_errors`, `route='perf'`) :
+  - le 05/12, après le passage en Pro : layout 1,7 s puis Accueil 1,7 s (`home_state` 1,5 s) ;
+  - du 01 au 04/12 : layout 2,5 à 5,9 s, Accueil 2,7 à 25 s, ouvertures mesurées côté téléphone de 3,1 à 7,5 s.
+- **Banc local** : Supabase simulé à 1,5 s par requête (clé de session de test, jamais committée), dans le scratchpad de la session.
+  - Avant : écran vert de 0 à 5,5 s.
+  - Après : cadre et blocs gris dès 0,2 s, vrai menu à 1,7 s, Accueil rempli vers 4,5 s. Le temps total est le même ; c'est l'attente perçue qui change.
+- **Changement** :
+  - `components/layout/ShellSkeleton.tsx` : cadre statique avec les mêmes classes que le vrai cadre, gris animés `.jm-skel` (`globals.css`). Utilisé comme repli du layout et par `/ouverture`.
+  - `ShellFallback` réduit au logo seul qui « respire » : il ne sert plus qu'au passage mode admin / mode hôte.
+  - Supprimés : `LaunchSplashOut`, `SnapLayer`, `launch-message`.
+- **Sauts du menu au chargement**, corrigés :
+  - `--sidebar-w` valait 240 px dans le CSS et 252 px dans `Sidebar.tsx` : le menu s'élargissait de 12 px.
+  - Menu réduit : il sortait à 252 px puis passait à 68 px. La largeur est maintenant posée avant l'affichage, par le script du thème dans `app/layout.tsx`. L'état réduit est lu par le serveur dans le cookie `jm-sidebar-collapsed` (`lib/sidebar-collapsed.ts`).
+  - Le tiroir du téléphone n'est plus jamais réduit et ne réécrit plus `--sidebar-w`.
+- **La « barre qui s'ouvre à gauche » signalée par Jason** n'a pas été reproduite au banc : compte hôte, menu réduit ou non, 1280 et 390 px. Les sauts ci-dessus étaient les seuls mouvements du menu mesurés.
+
+## Compteur de copies et règles d'accès fusionnées (05/12/2026)
+
+- **Migration 202** : `increment_copy_count` ne compte plus qu'une copie par compte et par modèle.
+  - La table `template_copies` (clé : compte + modèle) a RLS active et aucune règle : seule la fonction y écrit.
+  - Les compteurs existants ne sont pas touchés.
+- **Migration 203** : une seule règle par rôle et par action sur `actualites`, `blog_posts`, `formation_reviews`, `lesson_feedback` et `sos_feedback` (alerte Advisors « Multiple Permissive Policies »).
+  - Le contrôle admin reste l'`exists` sur `profiles`, pas `is_admin()`, fermée à anon (migration 201).
+- **Test à blanc** dans la base, en transaction annulée, avec des jeux d'essai fictifs. Comptes testés : sans compte, un membre, l'admin.
+  - Lectures, modifications, suppressions et ajouts (pour soi et pour un autre) identiques avant et après, sur les 5 tables.
+  - Copies : 3 copies d'un membre et 1 d'un autre ajoutent 2 au compteur.
+  - `template_copies` reste illisible pour un membre.
+- L'alerte Advisors sur `is_admin()` exécutable par les comptes connectés est normale et gardée (décision de Jason, 05/12/2026).
+
+## Site statique : une reconstruction par heure, et passage à l'échelle (05/12/2026)
+
+- **Décision de Jason** : le site public reste en HTML statique, pas de passage à Next.js. Une fiche pro nouvelle ou modifiée apparaît par une reconstruction regroupée : une par heure au plus, et seulement s'il y a eu un changement.
+- **Réglage**
+  - `REBUILD_GAP_MS` vaut 60 min (`lib/pros/site-rebuild-rules.ts`, test à jour).
+  - Migration 204 : `app_jobs_ping` attend 60 min au lieu de 4.
+  - La première demande après une heure calme part tout de suite. Les suivantes partent au passage des 10 minutes qui suit la fin de l'heure, soit 70 min au plus.
+  - Les textes des pros disent « dans l'heure au plus » (Atelier, PortfolioManager, bandeaux de paiement des 3 fiches).
+  - Le bouton de l'admin (`forceSiteRebuild`) reste immédiat.
+  - Les pushes sur main reconstruisent toujours le site : ils ne sont pas comptés dans l'heure.
+- **Durée mesurée** (journal Vercel du 05/12, déploiement `dpl_FG647yxenvwPNmSkFNzq94cHSCJW`, machine Standard 4 cœurs et 8 Go, région iad1) :
+  - clonage 3,7 s, construction 21 s, envoi 4,8 s, cache 2,7 s ;
+  - les 3 annuaires (lecture Supabase et pages de zones) prennent 8,5 s ;
+  - les injections qui relisent toutes les pages (images de partage, polices, Phosphor, pied de page, minification) prennent environ 10 s pour 1 032 pages.
+- **Passage à l'échelle** (copie locale, pages dupliquées, 4 cœurs) :
+  - de 1 008 à 10 080 pages, les étapes qui relisent tout passent de 0,4 à 4,1 s (images de partage), de 0,5 à 3,9 s (polices), de 0,9 à 3,3 s (Phosphor) et de 0,3 à 2,5 s (`sync-counts`) ;
+  - estimation sur Vercel : environ 2 min à 10 fois plus de pages, 15 à 20 min à 100 fois plus, plus l'envoi des fichiers.
+- **Proposition, pas appliquée** : génération incrémentale.
+  1. Un manifeste des empreintes (contenu de chaque page et version des scripts), gardé dans le cache de construction Vercel, déjà restauré à chaque construction. Chaque injection saute les pages inchangées.
+  2. Les fiches : seuls les pros modifiés depuis la dernière construction (`updated_at`), leurs pages de ville, département et région, et le sitemap.
+  3. Une reconstruction complète la nuit, ou quand un gabarit ou un script change.
+- **Cache du tableau de bord** : non modifié. Aucune mesure ne montre de gain : l'attente vient de la base (`home_state`, `user_shell`), pas du rendu. Les pages privées restent calculées à chaque visite.

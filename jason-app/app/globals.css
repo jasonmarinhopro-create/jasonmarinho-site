@@ -23,7 +23,10 @@
   --error:        #F87171;
 
   /* Sizing */
-  --sidebar-w:    240px;
+  /* 252 px : même valeur que Sidebar.tsx (05/12/2026 ; 240 avant, le menu
+     s'élargissait de 12 px au chargement). Réduit : 68 px, posé avant
+     l'affichage par le script du thème (app/layout.tsx). */
+  --sidebar-w:    252px;
   --header-h:     64px;
   /* Cadre « feuille posée » (18/11/2026) : la page est une feuille aux coins
    * arrondis posée sur le fond du menu (--shell-bg), à --shell-gap du bord.
@@ -2235,3 +2238,21 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
   /* Titre et cloche plus loin des bords de la carte (16 px au lieu de 8) */
   .dash-header { padding: 8px 32px 8px 32px !important; }
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * SQUELETTES DE CHARGEMENT (05/12/2026, Jason : « un affichage immédiat du
+ * cadre, avec des blocs de chargement sobres, squelettes gris animés »).
+ * Gris un peu plus marqué que --surface / --surface-2 (presque invisibles
+ * sur le fond clair). Cadre : components/layout/ShellSkeleton.tsx ; page :
+ * app/dashboard/loading.tsx.
+ * ═════════════════════════════════════════════════════════════════════ */
+.jm-skel {
+  --skel: rgba(255, 255, 255, .06);
+  --skel-hi: rgba(255, 255, 255, .11);
+  background: linear-gradient(90deg, var(--skel) 0%, var(--skel-hi) 50%, var(--skel) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 8px;
+}
+[data-theme="light"] .jm-skel { --skel: rgba(16, 40, 32, .055); --skel-hi: rgba(16, 40, 32, .10); }
+@media (prefers-reduced-motion: reduce) { .jm-skel { animation: none; } }

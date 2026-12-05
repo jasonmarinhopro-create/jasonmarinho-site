@@ -2,6 +2,7 @@
 import { useMenuLive } from './MenuLive'
 
 import { writeAdminModeCookie } from '@/lib/admin-mode'
+import { writeSidebarCollapsedCookie } from '@/lib/sidebar-collapsed'
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useTransition } from 'react'
 import { createPortal } from 'react-dom'
 import ShellFallback from '@/components/layout/ShellFallback'
@@ -191,6 +192,8 @@ interface SidebarProps {
    *  menu admin est rendu tout de suite, sans bascule après le chargement */
   initialAdminMode?: boolean
   mobileOpen?: boolean
+  /** Menu réduit d'après le cookie de l'appareil (ordinateur seulement) */
+  initialCollapsed?: boolean
   onClose?: () => void
   isAdmin?: boolean
   isContributor?: boolean
@@ -222,7 +225,7 @@ interface SidebarProps {
   contratsTodo?: number
 }
 
-export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose, isAdmin, isContributor, lastSeenActualitesAt, hasNewActualites: initialHasNewActualites = false, newFormationAt = null, hasStripeAccount = false, allProperties, activePropertyId, userName, userPlanLabel, userId, spaces = [], proNav: proNavProp, contratsTodo: contratsTodoProp = 0 }: SidebarProps) {
+export default function Sidebar({ initialAdminMode = false, initialCollapsed = false, mobileOpen, onClose, isAdmin, isContributor, lastSeenActualitesAt, hasNewActualites: initialHasNewActualites = false, newFormationAt = null, hasStripeAccount = false, allProperties, activePropertyId, userName, userPlanLabel, userId, spaces = [], proNav: proNavProp, contratsTodo: contratsTodoProp = 0 }: SidebarProps) {
   const pathname = usePathname()
   // Surlignage qui glisse d'un lien du menu à l'autre (30/11/2026, Jason :
   // « sur le menu, trouve quelque chose de sympa ») : une seule pastille,
@@ -278,23 +281,29 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
   // ── Collapse sidebar (mode icônes seulement) ──
   // Persisté en localStorage. Update la CSS var --sidebar-w globale pour
   // que Header + main content s'ajustent automatiquement.
-  const [collapsed, setCollapsed] = useState(false)
+  // État initial lu par le serveur dans le cookie (05/12/2026) : le menu sort
+  // directement à la bonne largeur, sans saut au chargement
+  const [collapsed, setCollapsed] = useState(!!initialCollapsed && mobileOpen === undefined)
   // Menu de l'ordinateur (pas le tiroir du téléphone, qui reçoit mobileOpen) :
   // menu du compte sur le côté et bouton clair / sombre en bas (29/11/2026)
   const isDrawer = mobileOpen !== undefined
   const { theme, toggleTheme } = useTheme()
   useEffect(() => {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('sidebar-collapsed') : null
+    // Le tiroir du téléphone n'est jamais réduit
+    if (mobileOpen !== undefined) return
     setCollapsed(stored === 'true')
-  }, [])
+    writeSidebarCollapsedCookie(stored === 'true')
+  }, [mobileOpen])
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || mobileOpen !== undefined) return
     document.documentElement.style.setProperty('--sidebar-w', collapsed ? '68px' : '252px')
-  }, [collapsed])
+  }, [collapsed, mobileOpen])
   function toggleCollapsed() {
     setCollapsed(v => {
       const next = !v
       try { localStorage.setItem('sidebar-collapsed', String(next)) } catch {}
+      writeSidebarCollapsedCookie(next)
       return next
     })
   }
@@ -527,7 +536,6 @@ export default function Sidebar({ initialAdminMode = false, mobileOpen, onClose,
         <ShellFallback
           variant={switchScreen === 'out' ? 'out' : 'instant'}
           message={switchTarget === 'admin' ? 'Passage en mode admin…' : 'Retour à ton espace hôte…'}
-          later="Encore un instant, la page se charge."
         />,
         document.body,
       )}

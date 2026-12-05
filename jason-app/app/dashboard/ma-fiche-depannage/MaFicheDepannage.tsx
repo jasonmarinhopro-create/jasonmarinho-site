@@ -523,7 +523,7 @@ export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, vi
         </div>
       )}
       {isPending && paymentNotice === 'paid' && (
-        <div style={okBanner}><CheckCircle size={14} weight="fill" /> Paiement reçu, merci. Ta fiche passe en ligne dans quelques minutes, le temps que Stripe nous le confirme.</div>
+        <div style={okBanner}><CheckCircle size={14} weight="fill" /> Paiement reçu, merci. Ta fiche passe en ligne dans l’heure au plus, le temps que Stripe nous le confirme et que le site se mette à jour.</div>
       )}
       {!isActive && !(isPending && paymentNotice === 'paid') && (
         <div style={isPending ? warnBanner : errBanner}>

@@ -1,5 +1,8 @@
 // Règle pure du regroupement des reconstructions du site (testée).
-export const REBUILD_GAP_MS = 4 * 60_000
+// Une reconstruction par heure au plus (05/12/2026, Jason ; 4 minutes avant).
+// La première demande après une heure calme part tout de suite ; les
+// suivantes attendent la fin de l'heure (tâche des 10 minutes, migration 204).
+export const REBUILD_GAP_MS = 60 * 60_000
 
 export function rebuildDecision(
   state: { requested_at: string | null; triggered_at: string | null },

@@ -7,7 +7,8 @@
 // maximum) et un échec ou un hook absent part dans « Erreurs de l'app ».
 //
 // Regroupement (04/11/2026, montée en charge : 1 000 pros visés) : si une
-// reconstruction est partie il y a moins de 4 minutes, la demande est notée
+// reconstruction est partie il y a moins d’une heure (4 minutes jusqu’au
+// 05/12/2026), la demande est notée
 // (site_rebuild_state, migration 178) et part au passage suivant de la tâche
 // des 10 minutes (app_jobs_ping → /api/cron/jobs?site=1). 30 fiches publiées
 // en même temps donnent une ou deux reconstructions, plus 30.
