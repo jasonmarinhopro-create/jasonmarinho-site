@@ -1,0 +1,11 @@
+{
+  "format": "stories",
+  "slug": "stories-avis-message-depart",
+  "jour": "2026-12-05",
+  "photo": "pexels:keys handover apartment door",
+  "frames": [
+    { "type": "couverture", "kicker": "Après le départ", "titre": "Ton voyageur est parti : *c’est maintenant* que se joue l’avis", "sous_titre": "Un message, le jour même." },
+    { "type": "liste", "kicker": "Le message", "titre": "Court et *personnel*", "items": ["Merci, avec un détail de son séjour", "Tu espères le revoir", "Tu lui laisses un avis toi aussi"] },
+    { "type": "question", "titre": "Tu envoies un message *après chaque départ* ?" }
+  ]
+}
