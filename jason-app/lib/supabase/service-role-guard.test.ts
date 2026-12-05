@@ -14,7 +14,6 @@ const LEGACY_DIRECT_KEY_FILES = new Set([
   'app/api/calendar/feed/route.ts',
   'app/api/calendar/menage-feed/route.ts',
   'app/api/contracts/sign/route.ts',
-  'app/api/cron/ping-db/route.ts',
   'app/api/errors/route.ts',
   'app/api/founder-seats/route.ts',
   'app/api/register/route.ts',
