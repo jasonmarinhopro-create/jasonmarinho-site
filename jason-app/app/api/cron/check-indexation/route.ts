@@ -2,7 +2,7 @@
 // (API Search Console) et le persiste en DB. Déclenché une fois par jour par
 // un GitHub Actions scheduled workflow (.github/workflows/check-indexation.yml),
 // PAS par un Vercel Cron : le plan Hobby limite le nombre de crons Vercel du
-// projet (déjà 2 utilisés : notifications-engine, ping-db) — même schéma que
+// projet à l'époque (notifications-engine et ping-db, supprimé le 05/12/2026) — même schéma que
 // social-dispatch. Sécurisé par SEO_CRON_SECRET (dédié, distinct du
 // CRON_SECRET auto-injecté par Vercel pour ses propres crons).
 

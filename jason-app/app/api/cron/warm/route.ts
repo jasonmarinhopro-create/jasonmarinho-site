@@ -8,8 +8,9 @@
 // l'offre gratuite (petite machine partagée, 0,5 Go de mémoire), les services
 // non utilisés depuis un moment repartent lentement.
 //
-// Toutes les 5 minutes : un appel à l'authentification et une lecture
-// minuscule de l'API de la base (is_admin retiré le 18/11/2026). Moins de 900 appels par jour, sans écriture.
+// Toutes les 30 minutes depuis le 05/12/2026 (Supabase Pro, machine Micro
+// de 1 Go ; avant : toutes les 5 minutes) : un appel à l'authentification et
+// une lecture minuscule de l'API de la base, sans écriture. 48 passages par jour.
 import { NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
@@ -18,7 +19,7 @@ export const maxDuration = 20
 export async function GET(req: Request) {
   // Pas de CRON_SECRET dans ce projet Vercel (10/11/2026) : sans lui, Vercel
   // appelle sans en-tête. Route sans effet (lectures minuscules), donc ouverte
-  // dans ce cas, comme ping-db ; protégée dès que le secret existe.
+  // dans ce cas ; protégée dès que le secret existe.
   const secret = process.env.CRON_SECRET
   if (secret && req.headers.get('authorization') !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })

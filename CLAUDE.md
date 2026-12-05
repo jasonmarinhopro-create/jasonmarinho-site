@@ -14,7 +14,7 @@ Index court, chargé automatiquement dans **chaque** session (dont les routines)
   vercel.json              ← redirections, en-têtes, cache, buildCommand (scripts/build-site.sh)
   sitemap.xml, llms.txt    ← à tenir à jour (URL sans « / » final sauf l'accueil)
   services/ blog/ pour-qui/ annuaires/ photographe-lcd-* menage-lcd-* devenir-hote-airbnb-*
-  api/                     ← fonctions serverless du site (12 au plus, Vercel Hobby)
+  api/                     ← fonctions serverless du site (12 au plus, règle du projet)
   scripts/                 ← générateurs et injections (pages, articles, villes, partenaires)
   data/                    ← consignes et files des routines (actualités)
   docs/claude/             ← documentation interne détaillée (ce dossier)
@@ -27,7 +27,7 @@ jason-app/                 ← dashboard Next.js 14 App Router (app.jasonmarinho
 
 ## Stack
 
-Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · Vercel Analytics (pas de gtag) · Vercel Hobby, fonctions à Londres `lhr1` (base Supabase à Londres).
+Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · Vercel Analytics (pas de gtag) · **Vercel Pro** (2 projets : `jasonmarinho-site` et `jasonmarinho-dashboard`), fonctions à Londres `lhr1` · **Supabase Pro**, taille Micro depuis le 05/12/2026, à Londres. Constructions facturées à la minute-CPU.
 
 ---
 
@@ -60,11 +60,11 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 - Script nouveau : exécuté en local (ou à blanc) avant le premier passage en ligne. Workflows de test ou de diagnostic : lancement à la main (`workflow_dispatch`, `gh api …/dispatches`), jamais sur push : chaque échec envoie un e-mail à Jason.
 
 **Déploiement**
-- Seul `main` déploie (branches `claude/**` désactivées) : 100 déploiements par jour au plus, regrouper les pushes. Vérifier : statuts du commit, contextes « Vercel – jasonmarinho-dashboard » et « Vercel – jasonmarinho-site ».
+- Seul `main` déploie (branches `claude/**` désactivées). Chaque push qui touche l'app ou le site lance une construction facturée : regrouper les pushes. Vérifier : statuts du commit, contextes « Vercel – jasonmarinho-dashboard » et « Vercel – jasonmarinho-site ».
 - Site statique : 12 fonctions au plus sous `api/` (compter avant d'en ajouter ; code partagé hors de `api/`).
 - Ne jamais lancer `build-pages-pros-villes.mjs` sans relancer toutes les injections ensuite (voir `docs/claude/villes.md`).
 - Journaux Supabase (`query_logs`, `get_logs`) : toujours une fenêtre de temps courte, une source et un `limit` ; une lecture sans borne parcourt tout l'historique et vide le quota « Log Query » (`docs/claude/technique.md`).
-- Rester dans les offres gratuites (Supabase Free, Vercel Hobby, Google Places sous 900 appels par mois via `takePlacesCall`, Resend 100 e-mails par jour).
+- Coût le plus bas : Vercel Pro et Supabase Pro sans option payante sans l'accord de Jason ; Google Places sous 900 appels par mois via `takePlacesCall` ; Resend 100 e-mails par jour.
 
 **Données et confidentialité**
 - Dépôt public : journaux des workflows en nombres seulement, jamais d'e-mail, de nom ni de secret.
