@@ -592,3 +592,26 @@ Demande de Jason : l'écran vert « Encore un instant, on rassemble tes réserva
   - Copies : 3 copies d'un membre et 1 d'un autre ajoutent 2 au compteur.
   - `template_copies` reste illisible pour un membre.
 - L'alerte Advisors sur `is_admin()` exécutable par les comptes connectés est normale et gardée (décision de Jason, 05/12/2026).
+
+## Site statique : une reconstruction par heure, et passage à l'échelle (05/12/2026)
+
+- **Décision de Jason** : le site public reste en HTML statique, pas de passage à Next.js. Une fiche pro nouvelle ou modifiée apparaît par une reconstruction regroupée : une par heure au plus, et seulement s'il y a eu un changement.
+- **Réglage**
+  - `REBUILD_GAP_MS` vaut 60 min (`lib/pros/site-rebuild-rules.ts`, test à jour).
+  - Migration 204 : `app_jobs_ping` attend 60 min au lieu de 4.
+  - La première demande après une heure calme part tout de suite. Les suivantes partent au passage des 10 minutes qui suit la fin de l'heure, soit 70 min au plus.
+  - Les textes des pros disent « dans l'heure au plus » (Atelier, PortfolioManager, bandeaux de paiement des 3 fiches).
+  - Le bouton de l'admin (`forceSiteRebuild`) reste immédiat.
+  - Les pushes sur main reconstruisent toujours le site : ils ne sont pas comptés dans l'heure.
+- **Durée mesurée** (journal Vercel du 05/12, déploiement `dpl_FG647yxenvwPNmSkFNzq94cHSCJW`, machine Standard 4 cœurs et 8 Go, région iad1) :
+  - clonage 3,7 s, construction 21 s, envoi 4,8 s, cache 2,7 s ;
+  - les 3 annuaires (lecture Supabase et pages de zones) prennent 8,5 s ;
+  - les injections qui relisent toutes les pages (images de partage, polices, Phosphor, pied de page, minification) prennent environ 10 s pour 1 032 pages.
+- **Passage à l'échelle** (copie locale, pages dupliquées, 4 cœurs) :
+  - de 1 008 à 10 080 pages, les étapes qui relisent tout passent de 0,4 à 4,1 s (images de partage), de 0,5 à 3,9 s (polices), de 0,9 à 3,3 s (Phosphor) et de 0,3 à 2,5 s (`sync-counts`) ;
+  - estimation sur Vercel : environ 2 min à 10 fois plus de pages, 15 à 20 min à 100 fois plus, plus l'envoi des fichiers.
+- **Proposition, pas appliquée** : génération incrémentale.
+  1. Un manifeste des empreintes (contenu de chaque page et version des scripts), gardé dans le cache de construction Vercel, déjà restauré à chaque construction. Chaque injection saute les pages inchangées.
+  2. Les fiches : seuls les pros modifiés depuis la dernière construction (`updated_at`), leurs pages de ville, département et région, et le sitemap.
+  3. Une reconstruction complète la nuit, ou quand un gabarit ou un script change.
+- **Cache du tableau de bord** : non modifié. Aucune mesure ne montre de gain : l'attente vient de la base (`home_state`, `user_shell`), pas du rendu. Les pages privées restent calculées à chaque visite.
