@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Attestations fiscales Airbnb et Booking : les 6 documents à ranger dès janvier pour préparer ta déclaration 2027</title>
+      <link>https://jasonmarinho.com/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027</guid>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Récap Airbnb, relevé Booking, commissions, taxe de séjour, direct, banque : les 6 documents à ranger dès janvier pour ta déclaration LCD 2027.</description>
+      <category>Fiscalité</category>
+    </item>
     <item>
       <title>Ménage LCD : 6 règles pour enchaîner 3 turnovers le même samedi sans foirer un check-in</title>
       <link>https://jasonmarinho.com/blog/menage-lcd-3-turnovers-samedi-6-regles-enchainer</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 24 Aug 2026 08:00:00 GMT</pubDate>
       <description>Préparation, matériel, séquence, cadrage, montage, publication : 6 règles pour tourner une vidéo d&apos;annonce Airbnb qui augmente ta conversion en 2026.</description>
       <category>Visibilité</category>
-    </item>
-    <item>
-      <title>Réseau Wi-Fi invité en LCD : 6 étapes pour isoler ton réseau et sécuriser tes voyageurs</title>
-      <link>https://jasonmarinho.com/blog/reseau-wifi-invite-lcd-6-etapes-isoler-securiser</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/reseau-wifi-invite-lcd-6-etapes-isoler-securiser</guid>
-      <pubDate>Fri, 21 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Réseau invité, WPA3, objets connectés isolés, partage bloqué : 6 étapes pour un Wi-Fi invité sécurisé en LCD qui te protège aussi juridiquement.</description>
-      <category>Automatisation</category>
     </item>
   </channel>
 </rss>

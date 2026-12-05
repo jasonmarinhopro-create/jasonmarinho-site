@@ -50,7 +50,7 @@ function urlForKey(data: PlatformLinksData, key: BuiltInKey): string | null {
   }
 }
 
-export default function MesPlateformesWidget({ initialData }: { initialData: PlatformLinksData }) {
+export default function MesPlateformesWidget({ initialData, variant = 'card' }: { initialData: PlatformLinksData; variant?: 'card' | 'kpi' }) {
   const [data, setData] = useState<PlatformLinksData>(initialData)
   const [editOpen, setEditOpen] = useState(false)
 
@@ -58,6 +58,42 @@ export default function MesPlateformesWidget({ initialData }: { initialData: Pla
   const activeBuiltIn = BUILTIN.filter(b => urlForKey(data, b.key))
   const customs = data.custom_platform_links ?? []
   const total = activeBuiltIn.length + customs.length
+
+  // Case « Mes messageries » en haut de l'Accueil (05/12/2026, maquette v3
+  // validée par Jason) : même forme que Prochaine arrivée et Revenus, une
+  // rangée de pastilles qui ouvrent chacune sa messagerie, « + » pour régler.
+  if (variant === 'kpi') {
+    return (
+      <div style={s.kpi} data-tour="plateformes">
+        <span style={s.kpiK}>Mes messageries</span>
+        <span style={s.kpiRow}>
+          {activeBuiltIn.map(b => (
+            <a key={b.key} href={urlForKey(data, b.key)!} target="_blank" rel="noopener noreferrer" title={`Ouvrir ${b.label}`} aria-label={`Ouvrir ${b.label}`}
+              style={{ ...s.kpiPill, color: b.color, background: b.bg, border: `1px solid color-mix(in srgb, ${b.color} 30%, transparent)` }}>
+              {b.icon}
+            </a>
+          ))}
+          {customs.map((c, i) => (
+            <a key={`custom-${i}`} href={c.url} target="_blank" rel="noopener noreferrer" title={`Ouvrir ${c.label}`} aria-label={`Ouvrir ${c.label}`}
+              style={{ ...s.kpiPill, color: c.color ?? 'var(--text-2)', background: c.color ? `color-mix(in srgb, ${c.color} 9%, transparent)` : 'var(--surface-2)', border: c.color ? `1px solid color-mix(in srgb, ${c.color} 30%, transparent)` : '1px solid var(--border)' }}>
+              <Storefront size={18} weight="duotone" />
+            </a>
+          ))}
+          <button type="button" onClick={() => setEditOpen(true)} style={s.kpiAdd} aria-label={total === 0 ? 'Ajouter mes messageries' : 'Modifier mes messageries'} title={total === 0 ? 'Ajouter' : 'Modifier'}>
+            {total === 0 ? <Plus size={15} weight="bold" /> : <PencilSimple size={14} weight="bold" />}
+          </button>
+        </span>
+        <span style={s.kpiS}>{total === 0 ? 'Ajoute Airbnb, Booking, Driing...' : 'Un clic ouvre la messagerie'}</span>
+        {editOpen && (
+          <EditPlatformsModal
+            initial={data}
+            onClose={() => setEditOpen(false)}
+            onSaved={(newData) => { setData(newData); setEditOpen(false) }}
+          />
+        )}
+      </div>
+    )
+  }
 
   return (
     <section style={s.card} className="jm-card" data-tour="plateformes">
@@ -284,6 +320,12 @@ function EditPlatformsModal({
 // ─── Styles ────────────────────────────────────────────────────────────
 
 const s: Record<string, React.CSSProperties> = {
+  kpi: { display: 'flex', flexDirection: 'column', gap: 4, padding: '12px 16px', borderRadius: 12, background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', minWidth: 0 },
+  kpiK: { fontSize: 12, color: 'var(--text-3)' },
+  kpiRow: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, margin: '2px 0' },
+  kpiPill: { width: 34, height: 34, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' },
+  kpiAdd: { width: 34, height: 34, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: '1.5px dashed var(--border)', background: 'transparent', color: 'var(--text-3)', cursor: 'pointer' },
+  kpiS: { fontSize: 12, color: 'var(--text-2)' },
   card: {
     background: 'var(--surface)',
     border: '1px solid var(--line-soft)',

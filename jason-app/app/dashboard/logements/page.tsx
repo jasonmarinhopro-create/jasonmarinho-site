@@ -20,6 +20,8 @@ export default async function LogementsServerPage() {
         steps={LOGEMENTS_STEPS}
         storageScope="logements"
         initiallyDone={profile.onboarding_completed_steps.includes('tour:logements')}
+        // Premier logement : pas de visite par-dessus le formulaire (05/12/2026)
+        autoStart={(logements ?? []).length > 0}
       />
       <LogementsPage logements={(logements ?? []) as any[]} />
     </>
