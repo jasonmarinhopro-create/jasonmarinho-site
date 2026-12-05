@@ -241,3 +241,13 @@ Jason, compte d'essai : l'aperçu flouté « ne montrait rien », la ligne forma
 - `app/dashboard/HomeCards.tsx` : `FormationCards` (couverture verte, icône jaune, leçons et durée, lien vers les 22) et `NewsCards` (catégorie avec les libellés de la page Actualités, date en Europe/Paris, « Nouveau » après la dernière visite, lien `#actu-<id>`). Téléphone : les cartes défilent de côté.
 - Formations proposées : `STARTER_TAGS` dans `app/dashboard/page.tsx` (bon prix, annonce Airbnb, sécuriser ses réservations), complétées par les premières publiées si l'une manque.
 - Accueil habituel : la ligne « Actualités » de « Continuer » est remplacée par un bloc de 3 cartes en bas de page (épinglées puis plus récentes).
+
+### Accueil d'un hôte installé refait (05/12/2026, maquette v3 validée)
+
+Jason : « C'est parfait ! on retrouve une cohérence ». `app/dashboard/page.tsx` :
+- Bloc du haut : bonjour, puis 3 cases (`.home-kpis`) : prochaine arrivée (`occupations`, la plus proche à partir d'aujourd'hui), revenus du mois (`revenusThisMois`, écart `ecartMois` sur la même période du mois dernier), Mes messageries (`MesPlateformesWidget variant="kpi"` : pastilles qui ouvrent chaque messagerie, crayon ou « + » pour la fenêtre de réglage). Les ménages ne sont plus en haut (Jason : « on s'en fiche »).
+- Le « prochain pas » en haut ne s'affiche plus que pour une étape de démarrage pas faite (`hero.kind === 'setup'`). Formation et groupes ont leur propre bloc.
+- Aujourd'hui sur toute la largeur (`.home-today`) : à faire à gauche, 14 prochains jours à droite (aussi sur téléphone, avec une ligne calme s'il n'y a rien).
+- Trois blocs à bandeau de même hauteur (`.home-row3`, composants dans `HomeCards.tsx`) : `FeaturedFormation` (formation en cours avec niveau, durée, leçons et pourcentage, sinon une à commencer prise dans `STARTER_TAGS`), `TravelersCard` (groupes Facebook rejoints), `ProCard` (trouver un pro, bandeau jaune). Le bloc « Continuer » et la carte « Mes plateformes » de droite sont supprimés.
+- Actualités en cartes en bas.
+- Nouveau compte (`NewHostHome`) : « Complète ton profil » (`ProfileCard` : nom, adresse, paiements Stripe/IBAN/PayPal, SIRET) remplace les 3 formations ; l'exemple montre Mes messageries à la place des ménages, comme le vrai Accueil.

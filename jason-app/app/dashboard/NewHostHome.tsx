@@ -1,14 +1,14 @@
 import Link from 'next/link'
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, House, BookOpen, Bell } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { FormationCards, NewsCards, type HomeFormation, type HomeNews } from './HomeCards'
+import { ProfileCard, NewsCards, type HomeNews } from './HomeCards'
 
 // Accueil d'un nouvel inscrit sans logement ni réservation. Refait le
 // 05/12/2026 (Jason, compte d'essai : « on ne voit finalement rien », maquette
 // validée « C'est top, vas-y intègre tout ») : le bouton avec le parcours en
 // 3 étapes, un exemple lisible (sans flou, cadre en pointillés, étiquette
-// « Exemple », jamais présenté comme ses chiffres), puis formations et
-// actualités en cartes.
+// « Exemple », jamais présenté comme ses chiffres), puis « Complète ton
+// profil » (à la place des 3 formations, Jason le 05/12/2026) et actualités.
 
 const STEPS = [
   { t: 'Ajoute ton logement', d: 'Son nom et son adresse, 2 minutes' },
@@ -16,11 +16,9 @@ const STEPS = [
   { t: 'Ton Accueil se remplit', d: 'Arrivées, ménages, revenus' },
 ]
 
-export default function NewHostHome({ firstName, formations, formationsTotal, formationTags, news, lastSeenNews }: {
+export default function NewHostHome({ firstName, profileItems, news, lastSeenNews }: {
   firstName: string
-  formations: HomeFormation[]
-  formationsTotal: number
-  formationTags: string[]
+  profileItems: Array<{ label: string; hint: string; done: boolean }>
   news: HomeNews[]
   lastSeenNews: string
 }) {
@@ -55,7 +53,13 @@ export default function NewHostHome({ firstName, formations, formationsTotal, fo
         <div className="nh-ex" style={s.ex} aria-hidden="true">
           <div style={s.kp}><span style={s.kpK}>Prochaine arrivée</span><span style={s.kpV}>Ven. 12 déc.</span><span style={s.kpS}>Sophie, 3 nuits</span></div>
           <div style={s.kp}><span style={s.kpK}>Revenus du mois</span><span style={s.kpV}>2 480 €</span><span style={s.kpS}>Airbnb et Booking</span></div>
-          <div style={s.kp} className="nh-kp3"><span style={s.kpK}>Ménages cette semaine</span><span style={s.kpV}>3</span><span style={s.kpS}>Le prochain samedi</span></div>
+          <div style={s.kp} className="nh-kp3"><span style={s.kpK}>Mes messageries</span>
+            <span style={{ display: 'flex', gap: 6, margin: '3px 0 1px' }}>
+              <span style={{ ...s.pill, color: '#E0475B', background: 'rgba(224,71,91,0.10)' }}><House size={17} weight="duotone" /></span>
+              <span style={{ ...s.pill, color: '#B7791F', background: 'rgba(217,119,6,0.10)' }}><BookOpen size={17} weight="duotone" /></span>
+              <span style={{ ...s.pill, color: 'var(--accent-text)', background: 'var(--accent-bg)' }}><Bell size={17} weight="duotone" /></span>
+            </span>
+            <span style={s.kpS}>Un clic ouvre la messagerie</span></div>
           <div style={s.rows}>
             {[
               ['#E0475B', 'Arrivée de Sophie, vendredi 16 h', 'Voir'],
@@ -73,12 +77,10 @@ export default function NewHostHome({ firstName, formations, formationsTotal, fo
         <p style={s.exFoot}>Données d’exemple : rien n’est à toi tant que ton logement n’est pas ajouté.</p>
       </section>
 
-      <div className={`nh-cards${formations.length > 0 && news.length > 0 ? ' nh-two' : ''}`}>
-        {formations.length > 0 && (
-          <div className="jm-block">
-            <FormationCards formations={formations} total={formationsTotal} tags={formationTags} />
-          </div>
-        )}
+      <div className={`nh-cards${news.length > 0 ? ' nh-two' : ''}`}>
+        <div className="jm-block">
+          <ProfileCard items={profileItems} />
+        </div>
         {news.length > 0 && (
           <div className="jm-block">
             <NewsCards news={news} lastSeen={lastSeenNews} />
@@ -95,7 +97,7 @@ const CSS = `
 .nh-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; }
 @media (min-width: 900px) { .nh-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; } }
 .nh-cards { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1100px) { .nh-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .nh-two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 .nh-ex { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .nh-ex { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .nh-kp3 { display: none !important; } }
 `
@@ -118,6 +120,7 @@ const s: Record<string, React.CSSProperties> = {
   chip: { flexShrink: 0, fontSize: 11.5, fontWeight: 700, padding: '3px 10px', borderRadius: 99, background: 'rgba(255,213,107,.28)', border: '1px solid rgba(224,168,0,.45)', color: 'var(--text)' },
   ex: { display: 'grid', gap: 10, padding: 12, borderRadius: 14, border: '1.5px dashed var(--border)', userSelect: 'none', pointerEvents: 'none' },
   kp: { display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 14px', borderRadius: 12, background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', minWidth: 0 },
+  pill: { width: 32, height: 32, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
   kpK: { fontSize: 12, color: 'var(--text-3)' },
   kpV: { fontFamily: 'var(--font-fraunces), serif', fontSize: 21, color: 'var(--text)' },
   kpS: { fontSize: 12, color: 'var(--text-2)' },

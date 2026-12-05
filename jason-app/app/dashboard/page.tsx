@@ -6,10 +6,8 @@ import { redirect } from 'next/navigation'
 import { perfTimer } from '@/lib/perf/server-timing'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import {
-  ArrowRight, GraduationCap, UsersThree, PaperPlaneTilt, CalendarBlank,
-} from '@phosphor-icons/react/dist/ssr'
-import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, rowAction } from '@/lib/ui/surface'
+import { ArrowRight, CalendarBlank } from '@phosphor-icons/react/dist/ssr'
+import { cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { type SetupStep } from './SetupChecklist'
@@ -31,8 +29,7 @@ import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { samePeriodLastMonth, pctChange } from '@/lib/finances/month-compare'
 import { getCachedCommunityGroups, getCachedPublishedActualites, getCachedPublishedFormations, type CachedFormation } from '@/lib/queries/cache'
-import { FORMATIONS_TOTAL } from '@/lib/constants/auto-counts'
-import { NewsCards } from './HomeCards'
+import { NewsCards, FeaturedFormation, TravelersCard, ProCard, type FeaturedFormationData } from './HomeCards'
 import { groupsFor } from '@/lib/pros/groupes-clients'
 // CategoryId retiré (utilisé uniquement par ChezNousWidget, désormais dans /entre-hotes)
 
@@ -730,16 +727,24 @@ export default async function DashboardPage() {
   // Nouvel inscrit sans logement ni réservation (19/11/2026) : Accueil dédié,
   // un seul bouton (ajouter son logement), pas de tableau de zéros.
   if (isNewHost) {
-    const starters = pickFormations(await getCachedPublishedFormations().catch(() => []))
+    // « Complète ton profil » (05/12/2026) : ce qui remplit les contrats et factures
+    const { data: pf } = await supabase.from('profiles')
+      .select('full_name, adresse, stripe_onboarding_complete, iban, paypal_me, entreprise_numero')
+      .eq('id', userId).maybeSingle()
+      .then(r => r, () => ({ data: null }))
+    const profileItems = [
+      { label: 'Prénom et nom', hint: 'Sur tes contrats', done: !!(pf?.full_name ?? profile?.full_name)?.trim() },
+      { label: 'Adresse', hint: '1 minute', done: !!pf?.adresse?.trim() },
+      { label: 'Recevoir les paiements', hint: 'Stripe, IBAN ou PayPal', done: !!(pf?.stripe_onboarding_complete || pf?.iban?.trim() || pf?.paypal_me?.trim()) },
+      { label: 'SIRET et mention TVA', hint: 'Pour tes factures', done: !!pf?.entreprise_numero?.trim() },
+    ]
     return (
       <div style={s.page} className="dash-page">
         {/* Nouvel inscrit : pas de visite automatique, un seul geste à faire (ajouter son logement) */}
         <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} autoStart={false} />
         <NewHostHome
           firstName={firstName}
-          formations={starters}
-          formationsTotal={FORMATIONS_TOTAL}
-          formationTags={starters.map(f => STARTER_TAGS[f.slug] ?? '')}
+          profileItems={profileItems}
           news={allCachedNews.slice(0, 3)}
           lastSeenNews={lastSeenNews}
         />
@@ -778,6 +783,30 @@ export default async function DashboardPage() {
   })
   const hasToday = !isNewHost && (todayArrivalItems.length + todayDepartureItems.length + (todayMenageItems?.length ?? 0) + todayActions.filter(a => a.count > 0).length) > 0
 
+  // Accueil du 05/12/2026 : prochaine arrivée, mois en toutes lettres, formation mise en avant
+  const nextArrival = occupations
+    .filter(o => o.date_arrivee >= today)
+    .sort((a, b) => a.date_arrivee.localeCompare(b.date_arrivee))[0] ?? null
+  const monthLabel = (() => {
+    const m = new Date(`${monthPfx}-15T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', timeZone: 'Europe/Paris' })
+    return /^[aeiouyh]/i.test(m) ? `d'${m}` : `de ${m}`
+  })()
+  const publishedFormations = await getCachedPublishedFormations().catch(() => [] as CachedFormation[])
+  const featured: FeaturedFormationData | null = (() => {
+    if (formationInProgressData) {
+      const meta = publishedFormations.find(f => f.slug === formationInProgressData.slug)
+      return {
+        slug: formationInProgressData.slug, title: formationInProgressData.title,
+        level: meta?.level ?? null, duration: meta?.duration ?? null,
+        completed: formationInProgressData.completedCount, total: formationInProgressData.lessonsCount ?? meta?.lessons_count ?? null,
+        inProgress: true,
+      }
+    }
+    const started = new Set(ufLearn.map(uf => (Array.isArray(uf.formations) ? uf.formations[0] : uf.formations)?.slug).filter(Boolean))
+    const next = pickFormations(publishedFormations.filter(f => !started.has(f.slug)))[0]
+    return next ? { slug: next.slug, title: next.title, level: next.level, duration: next.duration, completed: 0, total: next.lessons_count, inProgress: false } : null
+  })()
+
   return (
     <>
       <div style={s.page} className="dash-page">
@@ -789,13 +818,13 @@ export default async function DashboardPage() {
           initiallyDone={completedSteps.includes('tour:home')}
         />
 
-        {/* ── Accueil « Mon prochain pas » (30/11/2026, proposition B validée
-              par Jason) : plus aucun chiffre (ils sont dans Mes chiffres), une
-              seule action mise en avant, puis deux listes courtes en lignes.
-              Aucune liste vide : chaque état vide propose une action utile. */}
-        {/* Bloc 1 : bonjour et ton prochain pas (30/11/2026 au soir : blocs
-            séparés sur le fond vert pastel, 10 px entre eux) */}
-        <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {/* ── Accueil du 05/12/2026 (maquette v3 validée par Jason : « C'est
+              parfait ! on retrouve une cohérence ») : bonjour et 3 cases
+              (prochaine arrivée, revenus du mois, messageries), Aujourd'hui sur
+              toute la largeur, puis 3 blocs à bandeau (formation, voyageurs,
+              pro) et les actualités. Le prochain pas en haut ne reste que pour
+              les étapes de démarrage pas encore faites. */}
+        <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <header style={s.hello}>
           <div style={{ minWidth: 0 }}>
             <h1 style={s.helloTitle}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
@@ -803,6 +832,7 @@ export default async function DashboardPage() {
           </div>
         </header>
 
+        {hero.kind === 'setup' && (
         <div style={s.hero} aria-label="Ton prochain pas">
           <div style={{ minWidth: 0 }}>
             <span style={s.heroKicker}>Ton prochain pas{hero.duration ? ` · ${hero.duration}` : ''}</span>
@@ -822,10 +852,41 @@ export default async function DashboardPage() {
             {hero.skippable && <SkipStepButton stepKey={SKIP_CALENDAR_KEY} />}
           </div>
         </div>
+        )}
+
+        <div className="home-kpis">
+          <Link href="/dashboard/calendrier" prefetch={false} style={s.kp}>
+            <span style={s.kpK}>Prochaine arrivée</span>
+            <span style={s.kpV}>{nextArrival ? relDate(nextArrival.date_arrivee) : 'Aucune'}</span>
+            <span style={s.kpS}>{nextArrival ? [nextArrival.label, nextArrival.logement_nom].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') : 'Pas de réservation à venir'}</span>
+          </Link>
+          <Link href="/dashboard/finances" prefetch={false} style={s.kp}>
+            <span style={s.kpK}>Revenus {monthLabel}</span>
+            <span style={s.kpV}>{fmtEur(revenusThisMois)}</span>
+            <span style={s.kpS}>
+              {ecartMois !== null
+                ? <><b style={{ color: ecartMois >= 0 ? 'var(--accent-text)' : '#B42318' }}>{ecartMois >= 0 ? '+' : ''}{ecartMois} %</b> sur la même période</>
+                : 'Airbnb, Booking et direct'}
+            </span>
+          </Link>
+          <MesPlateformesWidget
+            variant="kpi"
+            initialData={{
+              inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
+              inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
+              inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
+              inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
+              inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
+              inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
+              custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
+            }}
+          />
+        </div>
         </section>
 
-        <div className="home-cols jm-cols2 jm-flat">
-          <div className="jm-secs jm-block">
+        {/* Aujourd'hui sur toute la largeur : à faire à gauche, 14 jours à droite */}
+        <div className="jm-block home-today jm-flat">
+          <div className="jm-secs">
             {/* Aujourd'hui : la journée, ou une ligne calme s'il n'y a rien */}
             {hasToday ? (
               <TodayBoard
@@ -850,9 +911,11 @@ export default async function DashboardPage() {
             <DeclarationsWidget declarations={(pendingDeclarations ?? []).slice(0, 5)} />
             {/* Révision des formations : questions répondues il y a 7 jours (rien sinon) */}
             <Suspense fallback={null}><RevisionCard userId={userId} /></Suspense>
+          </div>
+          <div className="jm-secs">
             {/* Les 14 prochains jours : ordinateur seulement, et seulement s'il y a quelque chose */}
-            {upcomingEvents.length > 0 && (
-              <section style={card} className="home-d jm-card">
+            {upcomingEvents.length > 0 ? (
+              <section aria-label="Les 14 prochains jours">
                 <div style={cardHead}>
                   <h2 style={cardTitle}>Les 14 prochains jours</h2>
                   <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
@@ -877,66 +940,29 @@ export default async function DashboardPage() {
                   )
                 })}
               </section>
-            )}
-          </div>
-
-          <div className="jm-secs jm-block">
-            {/* Continuer : toujours au moins une action, même pour un nouvel hôte */}
-            <nav aria-label="Continuer">
-              <div style={cardHead}><h2 style={cardTitle}>Continuer</h2></div>
-              {hero.kind !== 'formation' && (
-                <Link href={formationInProgressData ? `/dashboard/formations/${formationInProgressData.slug}` : '/dashboard/formations/parcours/demarrer-en-lcd-30-jours'} prefetch={false} style={rowFirst}>
-                  <GraduationCap size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                  <span style={rowMain}>
-                    <span style={rowLabel}>{formationInProgressData ? formationInProgressData.title : 'Commence ta première formation'}</span>
-                    <span style={rowSub}>
-                      {formationInProgressData
-                        ? `${formationInProgressData.completedCount} leçon${pl(formationInProgressData.completedCount)} sur ${formationInProgressData.lessonsCount}`
-                        : 'Démarrer en LCD en 30 jours : règles, annonce, prix'}
-                    </span>
-                  </span>
-                  <span style={rowAction}>{formationInProgressData ? 'Reprendre' : 'Commencer'}</span>
-                </Link>
-              )}
-              {hero.kind !== 'groupes' && (
-                <Link href="/dashboard/visibilite/facebook" style={hero.kind === 'formation' ? rowFirst : row}>
-                  <UsersThree size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                  <span style={rowMain}>
-                    <span style={rowLabel}>{joinedCount > 0 ? `${joinedCount} groupe${pl(joinedCount)} Facebook` : 'Trouve des voyageurs en direct'}</span>
-                    <span style={rowSub}>{joinedCount > 0 ? 'Publie tes dates libres, sans commission' : 'Des groupes où proposer tes dates, sans commission'}</span>
-                  </span>
-                  <span style={rowAction}>{joinedCount > 0 ? 'Publier' : 'Découvrir'}</span>
-                </Link>
-              )}
-              <a href="https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil" target="_blank" rel="noopener noreferrer" style={row}>
-                <PaperPlaneTilt size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                <span style={rowMain}>
-                  <span style={rowLabel}>Trouver un pro</span>
-                  <span style={rowSub}>Ménage, photo, dépannage</span>
-                </span>
-                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-              </a>
-            </nav>
-
-            {/* Mes plateformes : accès rapide aux messageries (dès qu'il y a un logement) */}
-            {!isNewHost && (
-              <MesPlateformesWidget
-                initialData={{
-                  inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
-                  inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
-                  inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
-                  inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
-                  inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
-                  inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
-                  custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
-                }}
-              />
+            ) : (
+              <section aria-label="Les 14 prochains jours">
+                <div style={cardHead}>
+                  <h2 style={cardTitle}>Les 14 prochains jours</h2>
+                  <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
+                </div>
+                <div style={{ ...rowFirst, color: 'var(--text-3)' }}>
+                  <CalendarBlank size={18} style={{ flexShrink: 0 }} />
+                  <span style={rowMain}><span style={{ ...rowLabel, color: 'var(--text-2)', fontWeight: 500 }}>Rien de prévu pour l&apos;instant</span></span>
+                </div>
+              </section>
             )}
           </div>
         </div>
 
-        {/* Actualités en cartes (05/12/2026, maquette validée par Jason) :
-            les 3 premières du fil (épinglées puis plus récentes) */}
+        {/* Trois blocs à bandeau, même hauteur */}
+        <div className="home-row3">
+          {featured && <div className="jm-block"><FeaturedFormation f={featured} /></div>}
+          <div className="jm-block"><TravelersCard joined={joinedCount} names={joinedGroups.map(g => String(g.name ?? '')).filter(Boolean)} /></div>
+          <div className="jm-block"><ProCard /></div>
+        </div>
+
+        {/* Actualités en cartes : les 3 premières du fil (épinglées puis plus récentes) */}
         {latestNews.length > 0 && (
           <div className="jm-block">
             <NewsCards news={latestNews} lastSeen={lastSeenNews} />
@@ -955,10 +981,12 @@ export default async function DashboardPage() {
 // Accueil allégé (29/11/2026) : deux colonnes au-delà de 1100 px, chiffres
 // en 4 cartes (2 par ligne sur téléphone) ; .home-d = ordinateur seulement.
 const HOME_MOBILE_CSS = `
-.home-cols { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1100px) { .home-cols { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
-@media (max-width: 900px) { .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-@media (max-width: 768px) { .home-d { display: none !important; } }
+.home-kpis { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-kpis > :last-child { grid-column: 1 / -1; } }
+.home-today { display: grid; gap: 16px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .home-today { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+.home-row3 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .home-row3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 `
 
 // ── Styles ────────────────────────────────────────────────────────────────────
@@ -966,6 +994,10 @@ const HOME_MOBILE_CSS = `
 const s: Record<string, React.CSSProperties> = {
   page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 },
   hello: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' },
+  kp: { display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 16px', borderRadius: 12, background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', textDecoration: 'none', color: 'inherit', minWidth: 0 },
+  kpK: { fontSize: 12, color: 'var(--text-3)' },
+  kpV: { fontFamily: 'var(--font-fraunces), serif', fontSize: 22, lineHeight: 1.2, color: 'var(--text)' },
+  kpS: { fontSize: 12, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   helloTitle: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.1, margin: 0, color: 'var(--text)' },
   helloSub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-3)', lineHeight: 1.45 },
   helloCta: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },

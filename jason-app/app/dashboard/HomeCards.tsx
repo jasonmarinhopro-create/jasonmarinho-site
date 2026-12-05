@@ -1,12 +1,11 @@
 import Link from 'next/link'
-import { ArrowRight, Tag, Camera, ShieldCheck } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, ArrowUpRight, Camera, GraduationCap, UsersThree, Wrench, Broom, Check } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 
 // Cartes de l'Accueil (05/12/2026, maquette validée par Jason : « C'est top,
 // vas-y intègre tout ») : formations pour démarrer et dernières actualités.
 // Ordinateur : rangée de 3 ; téléphone : les cartes défilent de côté.
 
-export type HomeFormation = { slug: string; title: string; duration: string | null; lessons_count: number | null }
 export type HomeNews = { id: string; title: string; category: string | null; published_at: string | null; created_at: string | null }
 
 // Mêmes libellés et couleurs que la page Actualités (ActualitesView)
@@ -27,11 +26,6 @@ const CATS: Record<string, { label: string; color: string; bg: string }> = {
 }
 const CAT_DEFAULT = { label: 'Général', color: '#6E5446', bg: 'rgba(139,109,94,0.14)' }
 
-const COVERS = [
-  { bg: 'linear-gradient(135deg, #004C3F, #0F6B57)', Icon: Tag },
-  { bg: 'linear-gradient(135deg, #0F6B57, #3E8B6E)', Icon: Camera },
-  { bg: 'linear-gradient(135deg, #25463C, #004C3F)', Icon: ShieldCheck },
-]
 
 const pl = (n: number) => (n > 1 ? 's' : '')
 
@@ -46,36 +40,6 @@ function SectionHead({ title, href, link }: { title: string; href: string; link:
       <h2 style={st.title}>{title}</h2>
       <Link href={href} prefetch={false} style={st.link}>{link} <ArrowRight size={12} weight="bold" /></Link>
     </div>
-  )
-}
-
-export function FormationCards({ formations, total, tags }: { formations: HomeFormation[]; total: number; tags?: string[] }) {
-  if (formations.length === 0) return null
-  return (
-    <section aria-label="Formations pour bien démarrer" style={st.sec}>
-      <InlineStyle css={CSS} />
-      <SectionHead title="Pour bien démarrer" href="/dashboard/formations" link={`Les ${total} formations`} />
-      <div className="hc-row">
-        {formations.map((f, i) => {
-          const cover = COVERS[i % COVERS.length]
-          const Icon = cover.Icon
-          const meta = [f.lessons_count ? `${f.lessons_count} leçon${pl(f.lessons_count)}` : null, f.duration].filter(Boolean).join(' · ')
-          return (
-            <Link key={f.slug} href={`/dashboard/formations/${f.slug}`} prefetch={false} className="hc-card" style={st.fcard}>
-              <span style={{ ...st.cover, background: cover.bg }}>
-                <span style={st.coverIcon}><Icon size={26} weight="duotone" color="#FFD56B" /></span>
-                {tags?.[i] && <span style={st.lv}>{tags[i]}</span>}
-              </span>
-              <span style={st.fbody}>
-                <span style={st.ftitle}>{f.title}</span>
-                {meta && <span style={st.meta}>{meta}</span>}
-                <span style={st.go}>Commencer <ArrowRight size={12} weight="bold" /></span>
-              </span>
-            </Link>
-          )
-        })}
-      </div>
-    </section>
   )
 }
 
@@ -104,6 +68,151 @@ export function NewsCards({ news, lastSeen }: { news: HomeNews[]; lastSeen: stri
   )
 }
 
+
+// ─── Blocs à bandeau de l'Accueil (05/12/2026, maquette v3 validée par
+// Jason : « C'est parfait ! on retrouve une cohérence ») : formation mise en
+// avant, trouver des voyageurs, trouver un pro, compléter son profil. Même
+// forme pour tous : titre du bloc, carte avec bandeau en couleur, une phrase,
+// un bouton.
+
+function CoverHead({ title, href, link, external }: { title: string; href?: string; link?: string; external?: boolean }) {
+  return (
+    <div style={st.head}>
+      <h2 style={st.title}>{title}</h2>
+      {href && link && (external
+        ? <a href={href} target="_blank" rel="noopener noreferrer" style={st.link}>{link} <ArrowUpRight size={12} weight="bold" /></a>
+        : <Link href={href} prefetch={false} style={st.link}>{link} <ArrowRight size={12} weight="bold" /></Link>)}
+    </div>
+  )
+}
+
+function Cover({ bg, icon, pill, warm }: { bg: string; icon: React.ReactNode; pill: string; warm?: boolean }) {
+  return (
+    <span style={{ ...st.cover, height: 68, background: bg }}>
+      <span style={{ ...st.coverIcon, width: 40, height: 40, background: warm ? 'rgba(0,76,63,.10)' : 'rgba(255,255,255,.08)' }}>{icon}</span>
+      <span style={warm ? st.lvWarm : st.lv}>{pill}</span>
+    </span>
+  )
+}
+
+const LEVELS: Record<string, string> = { debutant: 'Niveau débutant', intermediaire: 'Niveau intermédiaire', avance: 'Niveau avancé' }
+
+export type FeaturedFormationData = {
+  slug: string; title: string; level: string | null; duration: string | null
+  completed: number; total: number | null; inProgress: boolean
+}
+
+export function FeaturedFormation({ f }: { f: FeaturedFormationData }) {
+  const total = f.total ?? 0
+  const pct = total > 0 ? Math.min(100, Math.round((f.completed / total) * 100)) : 0
+  const level = f.level ? (LEVELS[f.level.toLowerCase()] ?? `Niveau ${f.level.toLowerCase()}`) : null
+  return (
+    <section aria-label="Ton prochain pas" style={st.sec}>
+      <CoverHead title="Ton prochain pas" href="/dashboard/formations" link="Les autres formations" />
+      <div style={{ ...st.fcard, flex: 1 }}>
+        <Cover bg="linear-gradient(135deg, #004C3F, #0F6B57)" icon={<GraduationCap size={22} weight="duotone" color="#FFD56B" />} pill={f.inProgress ? 'En cours' : 'À commencer'} />
+        <span style={st.fbody}>
+          <span style={st.ftitle}>{f.title}</span>
+          {(level || f.duration) && (
+            <span style={st.tags}>
+              {level && <span style={st.tagG}>{level}</span>}
+              {f.duration && <span style={st.tagY}>{f.duration}</span>}
+            </span>
+          )}
+          {f.inProgress && total > 0 && (
+            <>
+              <span style={st.bar}><i style={{ ...st.barIn, width: `${pct}%` }} /></span>
+              <span style={st.barTxt}><span>{f.completed} leçon{pl(f.completed)} sur {total}</span><span>{pct} %</span></span>
+            </>
+          )}
+          {!f.inProgress && total > 0 && <span style={st.meta}>{total} leçon{pl(total)}, pas encore commencée</span>}
+          <span style={st.spacer} />
+          <Link href={`/dashboard/formations/${f.slug}`} prefetch={false} style={st.btn}>
+            {f.inProgress ? `Reprendre la leçon ${Math.min(f.completed + 1, total || f.completed + 1)}` : 'Commencer'}
+          </Link>
+        </span>
+      </div>
+    </section>
+  )
+}
+
+const FACE_BG = ['#0F6B57', '#3E8B6E', '#25463C']
+
+function initials(name: string) {
+  const w = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean)
+  return ((w[0]?.[0] ?? '') + (w[1]?.[0] ?? '')).toUpperCase() || '?'
+}
+
+export function TravelersCard({ joined, names }: { joined: number; names: string[] }) {
+  const shown = names.slice(0, 3)
+  const more = joined - shown.length
+  return (
+    <section aria-label="Trouver des voyageurs" style={st.sec}>
+      <CoverHead title="Trouver des voyageurs" href="/dashboard/visibilite/facebook" link={joined > 0 ? 'Mes groupes' : 'Les groupes'} />
+      <div style={{ ...st.fcard, flex: 1 }}>
+        <Cover bg="linear-gradient(135deg, #0F6B57, #3E8B6E)" icon={<UsersThree size={22} weight="duotone" color="#FFD56B" />}
+          pill={joined > 0 ? `${joined} groupe${pl(joined)} rejoint${pl(joined)}` : 'Groupes Facebook'} />
+        <span style={st.fbody}>
+          <span style={st.ftitle}>{joined > 0 ? 'Publie tes dates libres' : 'Trouve des voyageurs en direct'}</span>
+          <span style={st.meta}>Dans les groupes Facebook de voyageurs, sans commission.</span>
+          {shown.length > 0 && (
+            <span style={st.faces}>
+              {shown.map((n, i) => <span key={n + i} title={n} style={{ ...st.face, marginLeft: i ? -7 : 0, background: FACE_BG[i % 3] }}>{initials(n)}</span>)}
+              {more > 0 && <span style={{ ...st.face, marginLeft: -7, background: '#7A9B8E' }}>+{more}</span>}
+            </span>
+          )}
+          <span style={st.spacer} />
+          <Link href="/dashboard/visibilite/facebook" prefetch={false} style={st.btn}>{joined > 0 ? 'Publier mes dates' : 'Découvrir les groupes'}</Link>
+        </span>
+      </div>
+    </section>
+  )
+}
+
+const PRO_URL = 'https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil'
+
+export function ProCard() {
+  return (
+    <section aria-label="Trouver un pro" style={st.sec}>
+      <CoverHead title="Trouver un pro" href={PRO_URL} link="Ouvrir" external />
+      <div style={{ ...st.fcard, flex: 1 }}>
+        <Cover warm bg="linear-gradient(135deg, #FFE7A3, #FFD56B)" icon={<Wrench size={22} weight="duotone" color="#004C3F" />} pill="Dans ton secteur" />
+        <span style={st.fbody}>
+          <span style={st.ftitle}>Un pro pour ton logement</span>
+          <span style={st.meta}>Décris ton besoin, les pros de ton secteur te répondent.</span>
+          <span style={st.jobs}>
+            <span style={st.job}><i style={st.jobI}><Broom size={13} weight="bold" /></i>Ménage et linge</span>
+            <span style={st.job}><i style={st.jobI}><Camera size={13} weight="bold" /></i>Photo et vidéo</span>
+            <span style={st.job}><i style={st.jobI}><Wrench size={13} weight="bold" /></i>Dépannage</span>
+          </span>
+          <span style={st.spacer} />
+          <a href={PRO_URL} target="_blank" rel="noopener noreferrer" style={st.btnO}>Faire une demande</a>
+        </span>
+      </div>
+    </section>
+  )
+}
+
+export function ProfileCard({ items }: { items: Array<{ label: string; hint: string; done: boolean }> }) {
+  const done = items.filter(i => i.done).length
+  return (
+    <section aria-label="Compléter ton profil" style={st.sec}>
+      <CoverHead title="Complète ton profil" href="/dashboard/profil" link={`${done} sur ${items.length}`} />
+      <p style={{ ...st.meta, margin: '0 0 10px', fontSize: 13 }}>Ton nom et ton adresse apparaissent sur tes contrats et tes factures.</p>
+      <span style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {items.map(it => (
+          <span key={it.label} style={{ ...st.ck, color: it.done ? 'var(--text-3)' : 'var(--text)' }}>
+            <i style={it.done ? st.ckOn : st.ckOff}>{it.done && <Check size={11} weight="bold" />}</i>
+            <span style={{ flex: 1, minWidth: 0 }}>{it.label}</span>
+            {!it.done && <span style={{ fontSize: 11.5, color: 'var(--text-3)' }}>{it.hint}</span>}
+          </span>
+        ))}
+      </span>
+      <Link href="/dashboard/profil" prefetch={false} style={{ ...st.btn, marginTop: 14 }}>{done === items.length ? 'Voir mon profil' : 'Compléter mon profil'}</Link>
+    </section>
+  )
+}
+
 const CSS = `
 .hc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1; }
 .hc-card { transition: transform .15s ease, box-shadow .15s ease; }
@@ -118,6 +227,24 @@ const CSS = `
 `
 
 const st: Record<string, React.CSSProperties> = {
+  spacer: { display: 'block', height: 6, flexShrink: 0 },
+  lvWarm: { fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 99, background: '#004C3F', color: '#FFFFFF' },
+  tags: { display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 2 },
+  tagG: { fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 99, background: 'var(--accent-bg)', color: 'var(--accent-text)' },
+  tagY: { fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 99, background: 'rgba(255,213,107,.25)', color: 'var(--text)' },
+  bar: { display: 'block', height: 6, borderRadius: 9, background: 'var(--line-soft)', overflow: 'hidden', marginTop: 8 },
+  barIn: { display: 'block', height: '100%', borderRadius: 9, background: 'var(--accent-text)' },
+  barTxt: { display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-3)' },
+  btn: { alignSelf: 'flex-start', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 15px', borderRadius: 10, background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 700, fontSize: 13, textDecoration: 'none' },
+  btnO: { alignSelf: 'flex-start', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 10, border: '1px solid var(--accent-border)', color: 'var(--accent-text)', fontWeight: 700, fontSize: 13, textDecoration: 'none' },
+  faces: { display: 'flex', alignItems: 'center', marginTop: 4 },
+  face: { width: 28, height: 28, borderRadius: '50%', border: '2px solid var(--tile-bg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 700, color: '#FFFFFF' },
+  jobs: { display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 },
+  job: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: 'var(--text-2)' },
+  jobI: { width: 24, height: 24, borderRadius: 7, background: 'rgba(255,213,107,.25)', color: 'var(--text)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontStyle: 'normal' },
+  ck: { display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, padding: '9px 12px', borderRadius: 11, background: 'var(--tile-bg)', border: '1px solid var(--line-soft)' },
+  ckOn: { flexShrink: 0, width: 20, height: 20, borderRadius: '50%', background: 'var(--accent-text)', color: 'var(--bg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
+  ckOff: { flexShrink: 0, width: 20, height: 20, borderRadius: '50%', border: '1.5px solid var(--border)' },
   // Hauteur du bloc voisin (05/12/2026, Jason : « la même taille sur les blocs ») : les cartes s'étirent
   sec: { height: '100%', display: 'flex', flexDirection: 'column' },
   head: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 12 },
