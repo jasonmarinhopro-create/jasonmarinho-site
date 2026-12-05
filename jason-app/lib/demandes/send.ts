@@ -255,7 +255,9 @@ export async function traiterDemandes(now = new Date()): Promise<{ elargies: num
 
   // Statuts des lignes « Demandes reçues » des dernières vagues
   const statuts = new Map<string, string>()
-  for (const metier of ['photographe', 'menage'] as const) {
+  // Tous les métiers (avant le 06/12/2026 : le dépannage était oublié, ses demandes étaient relancées
+  // même quand le pro avait répondu)
+  for (const metier of Object.keys(T) as DemandeMetier[]) {
     const ids = rows.filter(r => r.metier === metier).flatMap(r => r.sent_to.map(s => s.contact_id)).filter(Boolean) as string[]
     if (!ids.length) continue
     const { data: c } = await db.from(T[metier].contactTable).select('id, status').in('id', ids)
