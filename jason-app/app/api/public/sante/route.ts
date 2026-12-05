@@ -1,7 +1,7 @@
 // La base répond-elle ? (16/11/2026) Lu par la page d'erreur de l'app pour
 // dire à l'utilisateur ce qui se passe : « la base fait une pause » plutôt que
-// « une erreur s'est produite ». Un appel minuscule à la base (is_admin, sans
-// session, 4 s au plus), gardé 8 s en mémoire pour qu'une page d'erreur
+// « une erreur s'est produite ». Un appel minuscule à la base (lecture d'une
+// actualité, sans session, 4 s au plus), gardé 8 s en mémoire pour qu'une page d'erreur
 // ouverte chez plusieurs personnes ne charge pas une base déjà en peine.
 // Rend seulement l'état et la durée : rien de personnel, route ouverte.
 import { NextResponse } from 'next/server'
@@ -23,9 +23,11 @@ export async function GET() {
   let status = 0
   if (url && anon) {
     try {
-      const r = await fetch(`${url}/rest/v1/rpc/is_admin`, {
-        method: 'POST', body: '{}', cache: 'no-store', signal: AbortSignal.timeout(4000),
-        headers: { apikey: anon, Authorization: `Bearer ${anon}`, 'Content-Type': 'application/json' },
+      // Lecture minuscule sans session (comme /api/cron/warm). Avant le
+      // 05/12/2026 : rpc/is_admin, qui n'est plus ouverte aux visiteurs.
+      const r = await fetch(`${url}/rest/v1/actualites?select=id&limit=1`, {
+        method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(4000),
+        headers: { apikey: anon, Authorization: `Bearer ${anon}` },
       })
       status = r.status
     } catch { status = 0 }
