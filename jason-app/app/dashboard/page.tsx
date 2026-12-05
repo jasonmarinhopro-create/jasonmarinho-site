@@ -734,7 +734,8 @@ export default async function DashboardPage() {
   if (isNewHost) {
     return (
       <div style={s.page} className="dash-page">
-        <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} />
+        {/* Nouvel inscrit : pas de visite automatique, un seul geste à faire (ajouter son logement) */}
+        <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} autoStart={false} />
         <NewHostHome firstName={firstName} />
       </div>
     )

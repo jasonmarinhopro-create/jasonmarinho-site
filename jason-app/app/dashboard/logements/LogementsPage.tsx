@@ -394,6 +394,9 @@ export default function LogementsPage({ logements: initial }: Props) {
       if (modal === 'create') {
         const res = await createLogement(form)
         if (res.error) { setError(res.error); return }
+        // Premier logement (05/12/2026, Jason : parcours d'inscription « affreux ») :
+        // retour à l'Accueil, qui montre l'étape suivante (connecter le calendrier)
+        if (logements.length === 0) { router.push('/dashboard'); router.refresh(); return }
         setLogements(prev => [buildLogementFromForm(res.id!), ...prev])
         setSuccess('Logement créé !')
       } else if (modal === 'edit' && editing) {
