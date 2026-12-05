@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-05 10:40 UTC.
+Mis à jour le 2026-12-05 18:22 UTC.
 
 - 2026-12-06 · carrousel · linge-draps-impeccables · FB pending · IG pending · stories FB pending IG pending · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
 - 2026-12-06 · stories (3 écrans) · stories-avis-message-depart · FB - · IG - · stories FB pending IG pending · « Stories : Ton voyageur est parti : c’est maintenant que se joue l’avis / Court et personnel / Tu envoies un me »
