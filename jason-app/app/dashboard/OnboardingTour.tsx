@@ -125,7 +125,8 @@ export const LOGEMENTS_STEPS: TourStep[] = [
     targetSelector: null,
     title: "Une fois tes biens créés...",
     body: "L'app travaille pour toi : les simulateurs deviennent préfilés, les contrats se génèrent en 1 clic, les revenus se ventilent par logement, les benchmarks deviennent comparables à ton marché.",
-    cta: { label: 'Voir mes simulateurs', href: '/dashboard/simulateurs' },
+    // Plus de bouton vers les simulateurs (05/12/2026) : « Terminer » laisse
+    // sur la page (Jason : renvoyé sur Mes finances, « complètement perdu »)
   },
 ]
 
@@ -360,8 +361,13 @@ export default function OnboardingTour({
   steps = DASHBOARD_HOME_STEPS,
   storageScope = 'home',
   initiallyDone = false,
+  autoStart = true,
 }: {
   userId: string
+  /** false : jamais lancée d'elle-même, seulement par « Comment ça marche ? »
+   *  (05/12/2026, Jason : la visite se lançait par-dessus le formulaire du
+   *  premier logement d'un nouvel inscrit) */
+  autoStart?: boolean
   forceOpen?: boolean
   steps?: TourStep[]
   storageScope?: 'home' | 'simulateurs' | 'logements' | 'calendrier' | 'voyageurs' | 'revenus' | 'encaissements' | 'calculateurs' | 'reservations'
@@ -406,10 +412,13 @@ export default function OnboardingTour({
     } catch {
       return
     }
+    // Pas de lancement automatique sur une page ouverte pour créer quelque
+    // chose (?new=1 : formulaire ouvert) ni quand la page le demande
+    if (!autoStart || params?.get('new')) return
     // Donner le temps aux composants de monter avant de chercher les targets
     const t = setTimeout(() => setActive(true), 700)
     return () => clearTimeout(t)
-  }, [storageKey, forceOpen, initiallyDone])
+  }, [storageKey, forceOpen, initiallyDone, autoStart])
 
   // Écoute le CustomEvent dispatché par TourTrigger pour relancer la visite
   // depuis la MÊME page (le param URL seul ne re-déclenche pas le useEffect).
