@@ -52,7 +52,7 @@ function SectionHead({ title, href, link }: { title: string; href: string; link:
 export function FormationCards({ formations, total, tags }: { formations: HomeFormation[]; total: number; tags?: string[] }) {
   if (formations.length === 0) return null
   return (
-    <section aria-label="Formations pour bien démarrer">
+    <section aria-label="Formations pour bien démarrer" style={st.sec}>
       <InlineStyle css={CSS} />
       <SectionHead title="Pour bien démarrer" href="/dashboard/formations" link={`Les ${total} formations`} />
       <div className="hc-row">
@@ -82,7 +82,7 @@ export function FormationCards({ formations, total, tags }: { formations: HomeFo
 export function NewsCards({ news, lastSeen }: { news: HomeNews[]; lastSeen: string }) {
   if (news.length === 0) return null
   return (
-    <section aria-label="Actualités">
+    <section aria-label="Actualités" style={st.sec}>
       <InlineStyle css={CSS} />
       <SectionHead title="Actualités" href="/dashboard/actualites" link="Tout voir" />
       <div className="hc-row">
@@ -105,7 +105,7 @@ export function NewsCards({ news, lastSeen }: { news: HomeNews[]; lastSeen: stri
 }
 
 const CSS = `
-.hc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1; }
 .hc-card { transition: transform .15s ease, box-shadow .15s ease; }
 @media (hover: hover) { .hc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); } }
 @media (max-width: 768px) {
@@ -118,6 +118,8 @@ const CSS = `
 `
 
 const st: Record<string, React.CSSProperties> = {
+  // Hauteur du bloc voisin (05/12/2026, Jason : « la même taille sur les blocs ») : les cartes s'étirent
+  sec: { height: '100%', display: 'flex', flexDirection: 'column' },
   head: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 12 },
   title: { margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' },
   link: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none', whiteSpace: 'nowrap' },
