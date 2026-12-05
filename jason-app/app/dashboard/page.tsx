@@ -7,7 +7,7 @@ import { perfTimer } from '@/lib/perf/server-timing'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import {
-  ArrowRight, Newspaper, GraduationCap, UsersThree, PaperPlaneTilt, CalendarBlank,
+  ArrowRight, GraduationCap, UsersThree, PaperPlaneTilt, CalendarBlank,
 } from '@phosphor-icons/react/dist/ssr'
 import { card, cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub, rowAction } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
@@ -30,7 +30,9 @@ import OnboardingTour from './OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { samePeriodLastMonth, pctChange } from '@/lib/finances/month-compare'
-import { getCachedCommunityGroups, getCachedPublishedActualites } from '@/lib/queries/cache'
+import { getCachedCommunityGroups, getCachedPublishedActualites, getCachedPublishedFormations, type CachedFormation } from '@/lib/queries/cache'
+import { FORMATIONS_TOTAL } from '@/lib/constants/auto-counts'
+import { NewsCards } from './HomeCards'
 import { groupsFor } from '@/lib/pros/groupes-clients'
 // CategoryId retiré (utilisé uniquement par ChezNousWidget, désormais dans /entre-hotes)
 
@@ -315,12 +317,8 @@ export default async function DashboardPage() {
 
 
   const latestNews = allCachedNews.slice(0, 3)
-  // Nombre d'actus publiées depuis la dernière visite de la page Actualités,
-  // pour afficher un badge « N nouvelle(s) » qui donne une raison de cliquer.
+  // Dernière visite de la page Actualités : mention « Nouveau » sur les cartes
   const lastSeenNews = profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'
-  const freshNewsCount = allCachedNews.filter(
-    a => (a.published_at ?? a.created_at ?? '') > lastSeenNews
-  ).length
 
 
   const ufLearn = (userFormationsLearn ?? []) as Array<{
@@ -732,11 +730,19 @@ export default async function DashboardPage() {
   // Nouvel inscrit sans logement ni réservation (19/11/2026) : Accueil dédié,
   // un seul bouton (ajouter son logement), pas de tableau de zéros.
   if (isNewHost) {
+    const starters = pickFormations(await getCachedPublishedFormations().catch(() => []))
     return (
       <div style={s.page} className="dash-page">
         {/* Nouvel inscrit : pas de visite automatique, un seul geste à faire (ajouter son logement) */}
         <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} autoStart={false} />
-        <NewHostHome firstName={firstName} />
+        <NewHostHome
+          firstName={firstName}
+          formations={starters}
+          formationsTotal={FORMATIONS_TOTAL}
+          formationTags={starters.map(f => STARTER_TAGS[f.slug] ?? '')}
+          news={allCachedNews.slice(0, 3)}
+          lastSeenNews={lastSeenNews}
+        />
       </div>
     )
   }
@@ -910,14 +916,6 @@ export default async function DashboardPage() {
                 </span>
                 <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
               </a>
-              <Link href="/dashboard/actualites" style={row}>
-                <Newspaper size={18} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-                <span style={rowMain}>
-                  <span style={rowLabel}>Actualités</span>
-                  <span style={rowSub}>{freshNewsCount > 0 ? `${freshNewsCount} nouvelle${pl(freshNewsCount)}` : latestNews[0]?.title ?? 'Règles, fiscalité, plateformes'}</span>
-                </span>
-                <ArrowRight size={13} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-              </Link>
             </nav>
 
             {/* Mes plateformes : accès rapide aux messageries (dès qu'il y a un logement) */}
@@ -936,6 +934,14 @@ export default async function DashboardPage() {
             )}
           </div>
         </div>
+
+        {/* Actualités en cartes (05/12/2026, maquette validée par Jason) :
+            les 3 premières du fil (épinglées puis plus récentes) */}
+        {latestNews.length > 0 && (
+          <div className="jm-block">
+            <NewsCards news={latestNews} lastSeen={lastSeenNews} />
+          </div>
+        )}
 
         {/* Demande d'avis Google : une ligne discrète en bas, une fois, dès
             qu'un contrat est signé (29/11/2026, Jason : « super moche ») */}
@@ -973,4 +979,19 @@ const s: Record<string, React.CSSProperties> = {
   heroActions: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 },
   heroCta: { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 18px', borderRadius: 'var(--inner-radius)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 700, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' },
   cols:    { display: 'grid', alignItems: 'start' },
+}
+
+// Formations proposées à un nouvel inscrit (05/12/2026) : prix, annonce,
+// voyageurs, dans cet ordre ; celles qui manquent sont remplacées par les
+// premières publiées.
+const STARTER_TAGS: Record<string, string> = {
+  'mettre-le-bon-prix-lcd': 'Pour démarrer',
+  'optimiser-annonce-airbnb': 'Ton annonce',
+  'securiser-reservations-eviter-mauvais-voyageurs': 'Tes voyageurs',
+}
+const STARTER_SLUGS = Object.keys(STARTER_TAGS)
+function pickFormations(all: CachedFormation[]) {
+  const chosen = STARTER_SLUGS.map(slug => all.find(f => f.slug === slug)).filter((f): f is CachedFormation => !!f)
+  for (const f of all) { if (chosen.length >= 3) break; if (!chosen.includes(f)) chosen.push(f) }
+  return chosen.slice(0, 3)
 }
