@@ -558,3 +558,24 @@ Maquette : https://claude.ai/artifact/3QgDV4dx7z5RbaRsRyH2Tu. Sur toutes les pag
 - `ping-db` supprimé (le plan Pro ne met plus le projet en pause). `warm` passe de 5 à 30 minutes (48 passages par jour au lieu de 288).
 - Vercel Pro (deux projets : `jasonmarinho-site` et `jasonmarinho-dashboard`). Constructions du 04/11 au 03/12 : 4 548 minutes-CPU, 15,69 $ (dashboard 61 %, site 39 %). Le filtre `ignore-build` fonctionne : le coût vient du nombre de pushes sur `main`. Règle de Jason (05/12/2026) : travailler sur une branche, fusionner sur `main` 1 à 2 fois par jour au plus.
 - `is_admin()` fermée aux visiteurs sans session (migration `20261205_201`, alerte Advisors 0028) : les 10 règles d'accès qui l'appellent (`profiles`, `reported_guests`, `suggestions`, `voyageurs`) visent désormais `authenticated`, ce qui ne change rien pour un visiteur (aucune ligne avant comme après). `/api/public/sante` lit une actualité au lieu d'appeler `rpc/is_admin`. Vérifié à blanc le 05/12 (transaction annulée) : admin voit tout, membre ses lignes, visiteur rien, `rpc/is_admin` refusée sans session.
+
+## Écran de chargement du tableau de bord (05/12/2026)
+
+Demande de Jason : l'écran vert « Encore un instant, on rassemble tes réservations et tes chiffres » restait très longtemps, et le dessin de la maison faisait enfantin.
+
+- **Ce qu'il attendait** : le layout (`app/dashboard/layout.tsx`) attend la session, le profil, les espaces, le logement actif et les actualités avant d'envoyer le cadre. Ensuite, à l'ouverture de l'app (cookie `jm-launch`), `LaunchSplashOut` gardait l'écran vert par-dessus la page tant que la page montrait son squelette, donc jusqu'à la fin de `home_state` (15 s au plus).
+- **Mesures en production** (`app_errors`, `route='perf'`) :
+  - le 05/12, après le passage en Pro : layout 1,7 s puis Accueil 1,7 s (`home_state` 1,5 s) ;
+  - du 01 au 04/12 : layout 2,5 à 5,9 s, Accueil 2,7 à 25 s, ouvertures mesurées côté téléphone de 3,1 à 7,5 s.
+- **Banc local** : Supabase simulé à 1,5 s par requête (clé de session de test, jamais committée), dans le scratchpad de la session.
+  - Avant : écran vert de 0 à 5,5 s.
+  - Après : cadre et blocs gris dès 0,2 s, vrai menu à 1,7 s, Accueil rempli vers 4,5 s. Le temps total est le même ; c'est l'attente perçue qui change.
+- **Changement** :
+  - `components/layout/ShellSkeleton.tsx` : cadre statique avec les mêmes classes que le vrai cadre, gris animés `.jm-skel` (`globals.css`). Utilisé comme repli du layout et par `/ouverture`.
+  - `ShellFallback` réduit au logo seul qui « respire » : il ne sert plus qu'au passage mode admin / mode hôte.
+  - Supprimés : `LaunchSplashOut`, `SnapLayer`, `launch-message`.
+- **Sauts du menu au chargement**, corrigés :
+  - `--sidebar-w` valait 240 px dans le CSS et 252 px dans `Sidebar.tsx` : le menu s'élargissait de 12 px.
+  - Menu réduit : il sortait à 252 px puis passait à 68 px. La largeur est maintenant posée avant l'affichage, par le script du thème dans `app/layout.tsx`. L'état réduit est lu par le serveur dans le cookie `jm-sidebar-collapsed` (`lib/sidebar-collapsed.ts`).
+  - Le tiroir du téléphone n'est plus jamais réduit et ne réécrit plus `--sidebar-w`.
+- **La « barre qui s'ouvre à gauche » signalée par Jason** n'a pas été reproduite au banc : compte hôte, menu réduit ou non, 1280 et 390 px. Les sauts ci-dessus étaient les seuls mouvements du menu mesurés.

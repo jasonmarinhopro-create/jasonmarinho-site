@@ -4,15 +4,18 @@
 // s'affiche avant toute vérification de session, puis la page part vers
 // le dashboard.
 //
+// 05/12/2026 : le cadre du tableau de bord avec des blocs gris
+// (ShellSkeleton) au lieu de l'écran vert au logo, le même que celui du
+// dashboard qui prend le relais : rien ne change à l'écran au passage.
+//
 // 20/11/2026 (Jason : « le logo, une seconde la page devient blanche, le logo
 // revient ») : le départ était un rechargement complet (location.replace),
 // d'où le blanc entre les deux documents. Il passe maintenant par la
 // navigation interne de Next (OuvertureGo) : un seul document, l'écran au
 // logo reste à l'écran jusqu'à celui du dashboard.
 import type { Metadata } from 'next'
-import ShellFallback from '@/components/layout/ShellFallback'
+import ShellSkeleton from '@/components/layout/ShellSkeleton'
 import OuvertureGo from './OuvertureGo'
-import { LAUNCH_MESSAGE } from '@/components/layout/launch-message'
 
 export const dynamic = 'force-static'
 
@@ -28,7 +31,7 @@ const FALLBACK = `setTimeout(function(){if(window.__jmGo)return;window.__jmGo=tr
 export default function Ouverture() {
   return (
     <>
-      <ShellFallback message={LAUNCH_MESSAGE} />
+      <ShellSkeleton />
       <OuvertureGo />
       <script dangerouslySetInnerHTML={{ __html: FALLBACK }} />
     </>
