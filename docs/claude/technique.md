@@ -579,3 +579,16 @@ Demande de Jason : l'écran vert « Encore un instant, on rassemble tes réserva
   - Menu réduit : il sortait à 252 px puis passait à 68 px. La largeur est maintenant posée avant l'affichage, par le script du thème dans `app/layout.tsx`. L'état réduit est lu par le serveur dans le cookie `jm-sidebar-collapsed` (`lib/sidebar-collapsed.ts`).
   - Le tiroir du téléphone n'est plus jamais réduit et ne réécrit plus `--sidebar-w`.
 - **La « barre qui s'ouvre à gauche » signalée par Jason** n'a pas été reproduite au banc : compte hôte, menu réduit ou non, 1280 et 390 px. Les sauts ci-dessus étaient les seuls mouvements du menu mesurés.
+
+## Compteur de copies et règles d'accès fusionnées (05/12/2026)
+
+- **Migration 202** : `increment_copy_count` ne compte plus qu'une copie par compte et par modèle.
+  - La table `template_copies` (clé : compte + modèle) a RLS active et aucune règle : seule la fonction y écrit.
+  - Les compteurs existants ne sont pas touchés.
+- **Migration 203** : une seule règle par rôle et par action sur `actualites`, `blog_posts`, `formation_reviews`, `lesson_feedback` et `sos_feedback` (alerte Advisors « Multiple Permissive Policies »).
+  - Le contrôle admin reste l'`exists` sur `profiles`, pas `is_admin()`, fermée à anon (migration 201).
+- **Test à blanc** dans la base, en transaction annulée, avec des jeux d'essai fictifs. Comptes testés : sans compte, un membre, l'admin.
+  - Lectures, modifications, suppressions et ajouts (pour soi et pour un autre) identiques avant et après, sur les 5 tables.
+  - Copies : 3 copies d'un membre et 1 d'un autre ajoutent 2 au compteur.
+  - `template_copies` reste illisible pour un membre.
+- L'alerte Advisors sur `is_admin()` exécutable par les comptes connectés est normale et gardée (décision de Jason, 05/12/2026).
