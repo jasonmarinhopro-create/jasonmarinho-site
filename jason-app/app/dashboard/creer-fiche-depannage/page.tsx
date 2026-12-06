@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { FOUNDER_QUOTA } from '@/lib/pros/founder-seats'
 import { placesFondateurPrises } from '@/lib/pros/offre-serveur'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
+import { ficheSansCompte } from '@/lib/pros/fiche-sans-compte'
+import FicheEnAttenteRattachement from '@/components/pros/FicheEnAttenteRattachement'
 import { METIERS } from '@/lib/pros/metiers'
 import CreerFicheDepannage from './CreerFicheDepannage'
 
@@ -18,6 +20,8 @@ export default async function Page() {
   const admin = getServiceClient()
   const { data: existing } = await admin.from(M.table).select('id').eq('user_id', user.id).maybeSingle()
   if (existing) redirect(M.espace)
+  // Fiche détachée de son compte à cet e-mail : pas de deuxième fiche (lib/pros/fiche-sans-compte.ts)
+  if (await ficheSansCompte('depannage', user.email)) return <FicheEnAttenteRattachement />
 
   const [{ data: profile }, prises] = await Promise.all([
     admin.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle(),

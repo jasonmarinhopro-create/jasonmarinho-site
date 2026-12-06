@@ -146,6 +146,12 @@ export async function creerFicheAvecOffre(o: {
   const formule: Formule | null = o.formule === 'gratuit' ? 'gratuit' : o.formule === 'fondateur' ? 'fondateur' : null
   if (!formule) return { error: 'Choisis ta formule : Fondateur ou Gratuit.', champ: 'formule' }
 
+  // Fiche déjà enregistrée à cet e-mail mais détachée de son compte : on la rattache, jamais de doublon
+  const { ficheSansCompte } = await import('@/lib/pros/fiche-sans-compte')
+  if (await ficheSansCompte(o.kind, o.user.email)) {
+    return { error: 'Une fiche existe déjà à ton adresse e-mail. Jason la rattache à ton compte : écris à contact@jasonmarinho.com.' }
+  }
+
   const v = await verifierIdentiteServeur(o.kind, o.saisie, o.user.id)
   if (!v.ok) return { error: v.error, champ: v.champ }
 

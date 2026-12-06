@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { FOUNDER_QUOTA } from '@/lib/pros/founder-seats'
 import { placesFondateurPrises } from '@/lib/pros/offre-serveur'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
+import { ficheSansCompte } from '@/lib/pros/fiche-sans-compte'
+import FicheEnAttenteRattachement from '@/components/pros/FicheEnAttenteRattachement'
 import CreerFichePhotographe from './CreerFichePhotographe'
 
 export const metadata = { title: 'Créer ma fiche photographe' }
@@ -23,6 +25,8 @@ export default async function Page() {
   // Fiche déjà enregistrée, même sans paiement : on ne la supprime plus, Ma fiche
   // propose « Finaliser mon paiement » (avant : formulaire à refaire en entier).
   if (existing) redirect('/dashboard/ma-fiche-photographe')
+  // Fiche détachée de son compte à cet e-mail : pas de deuxième fiche (lib/pros/fiche-sans-compte.ts)
+  if (await ficheSansCompte('photographer', user.email)) return <FicheEnAttenteRattachement />
 
   // Pré-remplit le nom complet depuis le profile
   const { data: profile } = await admin
