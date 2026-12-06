@@ -112,6 +112,61 @@
     .cta-box h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.5rem,2.8vw,2rem);margin:0 0 12px;font-weight:400;color:#fff;line-height:1.2}
     .cta-box h2 em{color:var(--y);font-style:italic;font-weight:300}
     .cta-box p{font-size:15px;color:rgba(255,255,255,.6);margin:0 auto 24px;line-height:1.65;max-width:560px}
+      /* Deux chemins : Fondateur tout de suite ou 0 € d'abord (06/12/2026, comme /tarifs) */
+    .chx-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:1040px;margin:0 auto}
+    .chx-card{border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:16px;min-width:0}
+    .chx-f{background:linear-gradient(160deg,#001a11,var(--gd) 55%,#00463a);color:#fff}
+    .chx-v{background:#fff;border:1px solid rgba(0,76,63,.14)}
+    .chx-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+    .chx-f .chx-tag{background:var(--y);color:var(--gd)}
+    .chx-v .chx-tag{background:rgba(0,76,63,.08);color:var(--g)}
+    .chx-q{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(22px,2.6vw,28px);font-weight:300;line-height:1.2;margin:0}
+    .chx-v .chx-q{color:var(--td)}
+    .chx-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .chx-num{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(50px,6vw,68px);font-weight:300;line-height:1;letter-spacing:-1px;color:var(--td)}
+    .chx-f .chx-num{color:var(--y)}
+    .chx-per{font-size:14px;color:var(--tm)}
+    .chx-f .chx-per{color:rgba(255,255,255,.72)}
+    .chx-txt{font-size:14.5px;line-height:1.6;margin:0;color:var(--tm)}
+    .chx-f .chx-txt{color:rgba(255,255,255,.78)}
+    .chx-f .chx-txt strong{color:#fff}
+    .chx-v .chx-txt strong{color:var(--td)}
+    .chx-seats{display:flex;flex-direction:column;gap:8px}
+    .chx-seats-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.85)}
+    .chx-seats-row strong{color:#fff}
+    .chx-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+    .chx-bar-fill{height:100%;width:0;background:var(--y);border-radius:999px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+    .chx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .chx-list li{position:relative;padding-left:24px;font-size:14px;line-height:1.5;color:var(--tm)}
+    .chx-list li i{position:absolute;left:0;top:2px;font-size:15px;color:var(--g)}
+    .chx-f .chx-list li{color:rgba(255,255,255,.85)}
+    .chx-f .chx-list li i{color:var(--y)}
+    .chx-list li.non i{color:var(--tl)}
+    .chx-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:50px;padding:13px 20px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;font-family:'Outfit','Outfit Fallback',sans-serif;transition:background .15s,border-color .15s}
+    .chx-btn.y{background:var(--y);color:var(--gd)}.chx-btn.y:hover{background:#ffe08f}
+    .chx-btn.l{border:1px solid rgba(0,76,63,.25);color:var(--g)}.chx-btn.l:hover{border-color:var(--g)}
+    
+    .chx-steps{display:flex;flex-direction:column;border-left:2px solid rgba(0,76,63,.18);margin-left:7px}
+    .chx-step{position:relative;padding:0 0 20px 22px;display:flex;flex-direction:column;gap:6px}
+    .chx-step:last-child{padding-bottom:0}
+    .chx-step::before{content:"";position:absolute;left:-9px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g);box-sizing:border-box}
+    .chx-step:last-child::before{background:var(--g)}
+    .chx-step-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)}
+    .chx-step .chx-num{font-size:clamp(40px,5vw,50px)}
+    .chx-launch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1040px;margin:20px auto 0;background:#fff;border:1px solid rgba(0,76,63,.14);border-radius:16px;overflow:hidden}
+    .chx-launch>div{padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .chx-launch>div+div{border-left:1px solid rgba(0,76,63,.1)}
+    .chx-launch-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)}
+    .chx-launch-lbl.now{color:#8a6400}
+    .chx-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .chx-pill{padding:7px 12px;border-radius:10px;background:rgba(0,76,63,.07);font-weight:600;font-size:14px;color:var(--td)}
+    .chx-pill.y{background:var(--y);color:var(--gd)}
+    .chx-pill.off{background:transparent;border:1px dashed rgba(0,76,63,.3);color:var(--tl);text-decoration:line-through}
+    .chx-foot{max-width:1040px;margin:14px auto 0;font-size:12.5px;color:var(--tl);text-align:center}
+    .chx:not(.is-full) .chx-h-off,.chx.is-full .chx-h-on,.chx.is-full .chx-f,.chx.is-full .chx-launch{display:none}
+    .chx.is-full .chx-grid{grid-template-columns:minmax(0,1fr);max-width:600px}
+    @media(max-width:820px){.chx-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:640px){.chx-card{padding:24px 20px}.chx-launch{grid-template-columns:minmax(0,1fr)}.chx-launch>div+div{border-left:none;border-top:1px solid rgba(0,76,63,.1)}}
   </style>
 <script type="application/ld+json">
 {
@@ -368,74 +423,79 @@
 <!-- STATSDEMO:END -->
 
 <!-- FONDATEUR PRICING -->
-<section class="sec cr" id="fondateur">
+<section class="sec cr chx" id="fondateur" data-places-key="photographers">
   <div class="s-in">
-    <div style="text-align:center;max-width:680px;margin:0 auto">
-      <div class="lbl dk">Devenir membre fondateur</div>
-      <h2 class="h2">Rejoins les <em>20 premiers</em> photographes et vidéastes LCD</h2>
-      <p style="font-size:15.5px;color:var(--tm);line-height:1.75;margin:14px 0 0">Un tarif fondateur historique, garanti à vie tant que tu gardes ton abonnement actif. C'est ta récompense pour amorcer la communauté avec nous.</p>
+    <div style="text-align:center;max-width:720px;margin:0 auto 36px">
+      <div class="lbl dk">Combien ça coûte</div>
+      <h2 class="h2"><span class="chx-h-on">Deux façons d’entrer. <em>Une seule est temporaire.</em></span><span class="chx-h-off">Commence à 0 €. <em>Passe à 79,98 € par an quand les demandes arrivent.</em></span></h2>
     </div>
-
-    <div class="pricing-wrap">
-      <!-- TIER FONDATEUR -->
-      <div class="pricing-card featured">
-        <span class="pricing-tag"><i class="ph-bold ph-star" style="font-size:11px"></i> Membre Fondateur</span>
-        <h3 class="pricing-name">Tarif lancement, à vie</h3>
-        <div class="pricing-price">
-          <span class="pricing-amount">39,98 €</span>
-          <span class="pricing-period">/ an TTC</span>
+    <div class="chx-grid">
+      <div class="chx-card chx-f">
+        <span class="chx-tag">Offre de lancement · 20 places</span>
+        <p class="chx-q">« Je te fais confiance dès maintenant. »</p>
+        <div class="chx-price"><span class="chx-num">39,98 €</span><span class="chx-per">/ an TTC, bloqué à vie</span></div>
+        <p class="chx-txt">Moitié prix pour toujours, tant que ton abonnement reste actif. <strong>40 € de moins chaque année</strong> que le prix normal de 79,98 €, soit ≈ 3,33 € par mois.</p>
+        <div class="chx-seats">
+          <div class="chx-seats-row"><span>Places Fondateur</span><strong data-places-txt>20 places par métier</strong></div>
+          <div class="chx-bar"><div class="chx-bar-fill"></div></div>
         </div>
-        <div class="pricing-mo">Soit ≈ 3,33 € / mois : verrouillé à vie</div>
-        <ul class="pricing-features">
-          <li>Ta fiche comme un site vitrine (6 photos, formules, bio, zone), indexée sur Google</li>
-          <li>Présente sur la page « Photographe &amp; vidéaste à ta ville »</li>
-          <li>Lien dofollow vers ton site ou ton portfolio</li>
-          <li>Statistiques : visiteurs, clics, recherches Google, bilan chaque mois</li>
-          <li>Contact direct depuis les hôtes, devis en ligne, zéro commission</li>
-          <li>Tarif <strong>garanti à vie</strong> tant que tu restes abonné</li>
-          <li><strong>20 places disponibles</strong> : premier arrivé, premier servi</li>
+        <ul class="chx-list">
+          <li><i class="ph-bold ph-check-circle"></i>Ta fiche comme un site vitrine (6 photos, formules, bio, zone), indexée sur Google</li>
+          <li><i class="ph-bold ph-check-circle"></i>Présente sur la page « Photographe &amp; vidéaste à ta ville »</li>
+          <li><i class="ph-bold ph-check-circle"></i>Toutes les demandes d’hôtes de ta zone, coordonnées comprises</li>
+          <li><i class="ph-bold ph-check-circle"></i>Téléphone, lien dofollow vers ton site ou ton portfolio et bouton Contacter, avant les fiches gratuites</li>
+          <li><i class="ph-bold ph-check-circle"></i>Statistiques : visiteurs, clics, recherches Google, bilan chaque mois</li>
+          <li><i class="ph-bold ph-check-circle"></i>Devis en ligne, zéro commission</li>
         </ul>
+        <a class="chx-btn y" href="/annuaires/photographes/inscription">Prendre ma place Fondateur <i class="ph-bold ph-arrow-right"></i></a>
       </div>
-
-      <!-- TIER STANDARD -->
-      <div class="pricing-card">
-        <span class="pricing-tag">Standard</span>
-        <h3 class="pricing-name">Toutes tes demandes, sans limite</h3>
-        <div class="pricing-price">
-          <span class="pricing-amount">79,98 €</span>
-          <span class="pricing-period">/ an TTC</span>
+      <div class="chx-card chx-v">
+        <span class="chx-tag">Toujours possible</span>
+        <p class="chx-q">« Je préfère d’abord voir. »</p>
+        <div class="chx-steps">
+          <div class="chx-step">
+            <span class="chx-step-lbl">Aujourd’hui · Gratuit</span>
+            <div class="chx-price"><span class="chx-num">0 €</span><span class="chx-per">sans carte bancaire</span></div>
+            <p class="chx-txt">Ta fiche dans l’annuaire et sur la page de ta ville, visible dès qu’elle est complète (photo, présentation, SIRET vérifié), et <strong>ta première demande d’hôte offerte</strong>, coordonnées comprises.</p>
+            <ul class="chx-list">
+              <li class="non"><i class="ph-bold ph-minus-circle"></i>Les demandes suivantes en aperçu, à débloquer</li>
+              <li class="non"><i class="ph-bold ph-minus-circle"></i>Sans téléphone, sans lien vers ton site et sans bouton Contacter, affichée après les fiches payantes</li>
+            </ul>
+          </div>
+          <div class="chx-step">
+            <span class="chx-step-lbl">Quand les demandes arrivent · Standard</span>
+            <div class="chx-price"><span class="chx-num">79,98 €</span><span class="chx-per">/ an TTC</span></div>
+            <p class="chx-txt">Le prix normal : tout ce que donne Fondateur, sans le prix bloqué. C’est le bouton « Débloquer » de ta fiche gratuite, résiliable à tout moment.</p>
+          </div>
         </div>
-        <div class="pricing-mo">Soit ≈ 6,67 € / mois</div>
-        <ul class="pricing-features">
-          <li>Ta fiche comme un site vitrine (6 photos, formules), indexée sur Google</li>
-          <li>Lien dofollow vers ton site ou ton portfolio</li>
-          <li>Statistiques détaillées et bilan chaque mois</li>
-          <li>Contact direct depuis les hôtes, devis en ligne</li>
-          <li>Renouvellement annuel automatique</li>
-          <li>Résiliation sans engagement à tout moment</li>
-        </ul>
+        <a class="chx-btn l" href="/annuaires/photographes/inscription">Commencer à 0 € <i class="ph-bold ph-arrow-right"></i></a>
       </div>
     </div>
-
-    <p style="max-width:720px;margin:24px auto 0;font-size:14.5px;color:var(--tm);line-height:1.7;text-align:center"><strong>Tu préfères commencer sans payer ?</strong> La formule Gratuite te donne une fiche de base dans l’annuaire et ta première demande d’hôte offerte, avec ses coordonnées. Les demandes suivantes arrivent en aperçu : tu les débloques avec Standard. Une fiche gratuite n’affiche ni ton téléphone, ni le lien vers ton site, ni le bouton Contacter, et passe après les fiches payantes.</p>
-
-    <div style="text-align:center;margin-top:36px">
-      <div class="places-counter">
-        <span class="places-dot"></span>
-        Tarif fondateur réservé aux 20 premiers photographes
-      </div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a href="/annuaires/photographes/inscription" class="btn-g">
-          <i class="ph-bold ph-lock-key"></i> Créer ma fiche maintenant
-        </a>
-        <a href="/annuaires/photographes/exemple-fiche" style="display:inline-flex;align-items:center;gap:6px;padding:13px 22px;background:transparent;color:var(--g);font-weight:500;font-size:14px;text-decoration:none;border:1px solid rgba(0,76,63,.2);border-radius:10px">
-          <i class="ph-bold ph-eye"></i> Voir un exemple
-        </a>
-      </div>
-      <p style="font-size:13px;color:var(--tl);margin-top:14px;line-height:1.6">Paiement Stripe sécurisé. Fiche en ligne sous quelques minutes. Résiliation libre à tout moment.</p>
+    <div class="chx-launch">
+      <div><span class="chx-launch-lbl now">Pendant le lancement</span><div class="chx-pills"><span class="chx-pill">0 €</span><span class="chx-pill y">39,98 € à vie</span><span class="chx-pill">79,98 € / an</span></div></div>
+      <div><span class="chx-launch-lbl">Une fois les 20 places parties</span><div class="chx-pills"><span class="chx-pill">0 €</span><span class="chx-pill off">39,98 €</span><span class="chx-pill">79,98 € / an</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a href="/annuaires/photographes/exemple-fiche" style="display:inline-flex;align-items:center;gap:6px;padding:13px 22px;background:transparent;color:var(--g);font-weight:500;font-size:14px;text-decoration:none;border:1px solid rgba(0,76,63,.2);border-radius:10px">
+        <i class="ph-bold ph-eye"></i> Voir un exemple
+      </a>
+      <p style="font-size:13px;color:var(--tl);margin-top:14px;line-height:1.6">Paiement Stripe sécurisé. Sans engagement, sans commission. TVA non applicable, art. 293 B du CGI.</p>
     </div>
   </div>
 </section>
+<script>
+fetch('/api/annuaire-places').then(function (r) { return r.ok ? r.json() : null }).then(function (d) {
+  var n = d && d.photographers
+  if (typeof n !== 'number') return
+  var q = typeof d.quota === 'number' ? d.quota : 20
+  var b = document.getElementById('fondateur')
+  var t = b.querySelector('[data-places-txt]')
+  var f = b.querySelector('.chx-bar-fill')
+  if (t) t.textContent = 'Plus que ' + n + ' sur ' + q
+  if (f) f.style.width = Math.round(((q - n) / q) * 100) + '%'
+  if (n <= 0) b.classList.add('is-full')
+}).catch(function () {})
+</script>
 
 <!-- FAQ -->
 <section class="sec">
