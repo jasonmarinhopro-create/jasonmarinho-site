@@ -1,0 +1,16 @@
+{
+  "slug": "photographe-statistiques-fiche",
+  "format": "photo",
+  "public": "pros",
+  "photo": "pexels:photographer camera interior apartment",
+  "slides": [
+    { "type": "couverture", "kicker": "Photographes et vidéastes", "titre": "Ta fiche t’apporte *combien* de clients ?", "sous_titre": "Tes chiffres, mois par mois, sans deviner." }
+  ],
+  "legende": "Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ?\n\nDans ton espace « Mes statistiques », tu vois :\n1. Les visiteurs de ta fiche, jour par jour, et leur temps de lecture.\n2. Les clics vers ton site et ton Instagram.\n3. Les demandes reçues.\n4. Les recherches Google qui t’amènent, et ta place moyenne.\n\nLe tout comparé à la période d’avant. Et un bilan arrive par e-mail au début de chaque mois.\n\nUne fiche sur l’annuaire, sans commission sur tes séances : tout est expliqué sur la page « Devenir photographe LCD » du site.\n\nTu regardes tes statistiques chaque semaine, ou jamais ?",
+  "hashtags": ["#photographe", "#videaste", "#photographeimmobilier", "#airbnb", "#locationcourteduree"],
+  "lien": "https://jasonmarinho.com/devenir-photographe-lcd",
+  "story": {
+    "texte": "Ta fiche, tes visiteurs, tes demandes : *tout est compté*",
+    "frames": [ { "type": "question", "titre": "Tes statistiques : *chaque semaine* ou jamais ?" } ]
+  }
+}
