@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server'
 import { envoyerRelancesHotes } from '@/lib/demandes/relance-serveur'
 import { envoyerDemandesAvis } from '@/lib/avis/serveur'
 import { rattraperParrainages } from '@/lib/parrainage/serveur'
+import { envoyerExemplaires } from '@/lib/suivi/exemplaires'
 import { logger } from '@/lib/logger'
 
 export const dynamic = 'force-dynamic'
@@ -17,6 +18,8 @@ export async function GET(req: Request) {
   const auth = req.headers.get('authorization')
   const valid = [process.env.CRON_SECRET, process.env.SOCIAL_CRON_SECRET].filter(Boolean)
   if (!valid.length || !valid.some(s => auth === `Bearer ${s}`)) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
+  // Exemplaires des e-mails pour relecture (workflow lancé à la main) : rien d'autre
+  if (new URL(req.url).searchParams.get('exemplaires') === '1') return NextResponse.json({ ok: true, ...(await envoyerExemplaires()) })
   const out: Record<string, unknown> = {}
   try { out.relances = await envoyerRelancesHotes() } catch (e) { out.relances = 'erreur'; log.error('relances', { err: String(e) }) }
   try { out.avis = await envoyerDemandesAvis() } catch (e) { out.avis = 'erreur'; log.error('avis', { err: String(e) }) }

@@ -12,6 +12,7 @@ import { lienDesinscription, entetesDesinscription, estDesinscrit } from '@/lib/
 import { relanceDue, prosDeLaDemande, lienRelance, lireLienRelance, relanceHoteEmail, type ReponseHote } from './relance'
 import { fermerDemandeParId, relancerMaintenant, prosPourRelance } from './send'
 import { KIND_DE_METIER, type DemandeMetier } from './metier-kind'
+import { lireReglage, relancesEnPause, CLE_PAUSE_RELANCES } from '@/lib/suivi/reglages'
 
 const log = logger('demandes/relance')
 const APP = 'https://app.jasonmarinho.com'
@@ -29,6 +30,9 @@ export async function envoyerRelancesHotes(now = new Date()): Promise<{ envoyees
   const secret = memberMailSecret()
   const key = process.env.RESEND_API_KEY
   if (!secret || !key) return out
+  // Pause décidée par Jason (table reglages) ; réglage illisible : rien ne part
+  const pause = await lireReglage(CLE_PAUSE_RELANCES)
+  if (pause.erreur || relancesEnPause(pause.valeur, now)) { log.info('relances en pause', { jusqua: pause.valeur }); return out }
   const db = getServiceClient()
   const { data, error } = await db.from('demandes_hotes')
     .select('id, metier, ville, nom, email, status, created_at, host_closed_at, relance_hote_at, hote_reponse, sent_to')

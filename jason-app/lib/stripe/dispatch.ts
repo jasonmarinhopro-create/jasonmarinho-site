@@ -11,6 +11,8 @@ import { applyProSubscription } from '@/lib/pros/activate'
 import { recompenserFilleul } from '@/lib/parrainage/serveur'
 import { proFromMetadata, METIERS } from '@/lib/pros/metiers'
 import { stripe } from '@/lib/stripe/client'
+import { annulerSiDoublon } from '@/lib/pros/doublons'
+import { sendAdminEmail } from '@/lib/email/admin'
 
 const log = logger('lib/stripe/dispatch')
 
@@ -69,6 +71,27 @@ export async function notifyHostPayment(
 /** Filleul qui vient de payer : réduction de son parrain (lib/parrainage). Jamais bloquant pour le webhook. */
 async function parrainage(kind: Parameters<typeof recompenserFilleul>[0], id: string) {
   try { await recompenserFilleul(kind, id) } catch (e) { log.error('parrainage', { err: e instanceof Error ? e.message : String(e) }) }
+}
+
+/**
+ * Second abonnement vivant pour une même fiche (deux pages de paiement payées) :
+ * le nouveau est annulé et remboursé, la fiche garde le premier (lib/pros/doublons.ts).
+ * Erreur Stripe : on laisse passer (l'abonnement est appliqué comme avant).
+ */
+async function doublonPro(db: SupabaseClient, kind: keyof typeof METIERS, ficheId: string, sub: Stripe.Subscription, status: string): Promise<boolean> {
+  if (!['active', 'trialing', 'past_due'].includes(status)) return false
+  try {
+    const m = METIERS[kind]
+    const { data } = await db.from(m.table).select('stripe_subscription_id').eq('id', ficheId).maybeSingle()
+    const connu = (data?.stripe_subscription_id as string | null) ?? null
+    if (!(await annulerSiDoublon(stripe, m.idColumn, ficheId, sub, [connu]))) return false
+    log.warn('abonnement en double annulé et remboursé', { kind, sub_id: sub.id })
+    await sendAdminEmail({ subject: 'Abonnement pro en double : annulé et remboursé', text: `Une fiche ${m.pro} avait déjà un abonnement actif. Le second (${sub.id}) a été annulé tout de suite et son paiement remboursé. La fiche garde le premier.` }).catch(() => {})
+    return true
+  } catch (e) {
+    log.error('contrôle des abonnements en double', { err: e instanceof Error ? e.message : String(e) })
+    return false
+  }
 }
 
 // Applique l'effet d'un event Stripe sur Supabase. Utilisé par le webhook
@@ -236,6 +259,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
       // 20/10/2026 : la fiche était activée et publiée dès la création de
       // l'abonnement, même « incomplete » (paiement pas fait). Voir lib/pros/activate.ts.
       if (proMeta) {
+        if (await doublonPro(db, proMeta.kind, proMeta.id, sub, liveStatus)) break
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
           id: sub.id, status: liveStatus, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })
@@ -269,6 +293,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
       // Fiches pros : même règle qu'à la création (activée au paiement, retirée si impayée)
       const proMeta = proFromMetadata(sub.metadata)
       if (proMeta) {
+        if (await doublonPro(db, proMeta.kind, proMeta.id, sub, sub.status)) break
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
           id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })

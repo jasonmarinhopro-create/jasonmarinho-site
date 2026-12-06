@@ -581,7 +581,8 @@ export async function relancerMaintenant(demandeId: string, now = new Date()): P
   const { data, error } = await db.from('demandes_hotes').select('*').eq('id', demandeId).maybeSingle()
   if (error || !data) return { nouveaux: 0 }
   const r = data as unknown as DemandeRow
-  if (r.status === 'close') return { nouveaux: 0 }
+  // Demande d'exemple (e-mails de démonstration envoyés à Jason) : jamais transmise à de vrais pros
+  if (r.status === 'close' || (r as { source?: string | null }).source === 'exemple') return { nouveaux: 0 }
   const sentTo = r.sent_to.map(s => s.relaye_at ? s : { ...s, relaye_at: now.toISOString() })
   const n = Math.max(0, Math.min(PROS_PAR_VAGUE, PROS_MAX_PAR_DEMANDE - r.sent_to.length))
   const apercusTo = r.apercus_to ?? []

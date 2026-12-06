@@ -2,6 +2,7 @@ import 'server-only'
 import { getServiceClient } from '@/lib/supabase/service'
 import { getAuthUser } from '@/lib/supabase/auth-user'
 import { stripe } from '@/lib/stripe/client'
+import { fermerAutresPaiements } from '@/lib/pros/doublons'
 import { logger } from '@/lib/logger'
 import { canResumePayment, founderSeatFilter, tierFor } from './founder-seats'
 import { checkoutCustomer } from '@/lib/stripe/customer'
@@ -96,9 +97,11 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
   // Filleul d'un parrain (06/12/2026) : 20 % sur sa première année Standard, rien sur l'offre Fondateur
   const coupon = tier === 'standard' && !preview ? await remiseFilleul(kind, fiche.id) : null
   try {
+    const client = await checkoutCustomer({ email: fiche.email || user.email, userId: fiche.user_id ?? user.id })
+    // Double clic ou deux onglets : la même page de paiement (clé d'idempotence d'une minute)
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      ...(await checkoutCustomer({ email: fiche.email || user.email, userId: fiche.user_id ?? user.id })),
+      ...client,
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${back}${preview ? '&' : ''}paid=1`,
       cancel_url: `${back}${preview ? '&' : ''}canceled=1`,
@@ -106,7 +109,9 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
       ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata,
       subscription_data: { metadata },
-    })
+    }, { idempotencyKey: `paiement-pro-${fiche.id}-${priceId}${coupon ? '-' + coupon : ''}-${Math.floor(Date.now() / 60_000)}` })
+    // Une seule page de paiement ouverte par fiche : les autres sont fermées
+    await fermerAutresPaiements(stripe, 'customer' in client ? client.customer : undefined, c.metaKey, fiche.id, session.id).catch(e => log.warn('fermeture des autres paiements', e))
     if (!session.url) return { error: 'Stripe n’a pas renvoyé de page de paiement. Réessaie.' }
     return { checkoutUrl: session.url }
   } catch (e) {

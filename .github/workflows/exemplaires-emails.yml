@@ -1,0 +1,22 @@
+# Exemplaires réels des e-mails de suivi (relance, demande d'avis, avis reçu,
+# filleul qui paie), envoyés seulement à l'adresse d'une demande d'exemple
+# (demandes_hotes.source = 'exemple'). Lancement à la main uniquement.
+# Journal : noms des e-mails envoyés, jamais d'adresse.
+name: Exemplaires des e-mails de suivi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer
+        env:
+          CRON_SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o r.json -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" 'https://app.jasonmarinho.com/api/cron/suivi-demandes?exemplaires=1')
+          echo "HTTP $code"
+          python3 -c "import json; r=json.load(open('r.json')); print('envoyés :', ', '.join(r.get('envoyes', [])), '| erreur :', r.get('erreur'))"
+          [ "$code" = 200 ]
