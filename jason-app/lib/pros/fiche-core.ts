@@ -285,6 +285,8 @@ export async function clientFromContact(kind: ProKind, contactId: string, target
     .select('id, contact_name, contact_email, contact_phone, message')
     .eq('id', contactId).eq(m.idColumn, target.proId).maybeSingle()
   if (!contact) return { error: 'Demande introuvable.' }
+  // Demande verrouillée (pro gratuit) : rien à ajouter tant qu'elle n'est pas débloquée
+  if (!contact.contact_email && !contact.contact_name) return { error: 'Cette demande est verrouillée : débloque-la pour ajouter l’hôte à tes clients.' }
 
   if (contact.contact_email) {
     const { data: existing } = await admin.from('pro_clients').select('id')

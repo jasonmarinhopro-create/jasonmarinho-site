@@ -2,20 +2,26 @@
 
 import Link from 'next/link'
 import { useState, useTransition } from 'react'
-import { Envelope, Tray, CaretDown, CaretUp, NotePencil, Check, Copy, Trash, AddressBook, Receipt, Phone } from '@phosphor-icons/react/dist/ssr'
+import { Envelope, Tray, CaretDown, CaretUp, NotePencil, Check, Copy, Trash, AddressBook, Receipt, Phone, LockSimple, LockSimpleOpen } from '@phosphor-icons/react/dist/ssr'
 import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 
 export interface ProContact {
   id: string
   contact_name: string | null
-  contact_email: string
+  /** Vide pour une demande verrouillée (pro gratuit, 06/12/2026) */
+  contact_email: string | null
   /** Facultatif, depuis le 26/10/2026 (migration 164) */
   contact_phone?: string | null
   message: string | null
   status: 'nouvelle' | 'repondue' | 'devis_envoye' | 'gagnee' | 'perdue' | string
   pro_notes: string | null
   created_at: string
+  /** Aperçu sans coordonnées, à débloquer avec l'abonnement (offre des pros) */
+  verrouillee?: boolean
+  apercu?: { ville: string; besoin: string; type: string | null; logement: string | null; quand: string | null } | null
+  /** Encore déblocable : moins de 30 jours, demande pas fermée par l'hôte */
+  deblocable?: boolean
 }
 
 // Couleurs de la marque (DA 28/09/2026) : plus de bleu, violet ni vert menthe
@@ -43,9 +49,15 @@ interface Props {
   quoteBase?: string
   /** true = page dédiée (titre plein format, pas de marge haute) */
   standalone?: boolean
+  /** Fiche en formule gratuite (aperçus verrouillés possibles) */
+  gratuit?: boolean
+  /** Ouvre le paiement de l'abonnement Standard (79,98 € TTC par an) */
+  onDebloquer?: () => Promise<{ checkoutUrl?: string; info?: string; error?: string }>
+  /** Retour du paiement : les demandes se débloquent à l'arrivée du webhook */
+  debloque?: boolean
 }
 
-export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, metier, standalone = false, quoteBase }: Props) {
+export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, metier, standalone = false, quoteBase, gratuit = false, onDebloquer, debloque = false }: Props) {
   const [contacts, setContacts] = useState(initial)
   const [openId, setOpenId] = useState<string | null>(null)
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({})
@@ -54,6 +66,19 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [addedIds, setAddedIds] = useState<Record<string, 'ok' | 'deja'>>({})
   const { confirm, dialog } = useConfirm()
+  const [payMsg, setPayMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [paying, setPaying] = useState(false)
+
+  async function debloquer() {
+    if (!onDebloquer || paying) return
+    setPaying(true); setPayMsg(null)
+    const res = await onDebloquer().catch(() => ({ error: 'Connexion impossible. Réessaie.' } as { error: string; checkoutUrl?: string; info?: string }))
+    if (res.checkoutUrl) { window.location.assign(res.checkoutUrl); return }
+    setPaying(false)
+    setPayMsg(res.info ? { ok: true, text: res.info } : { ok: false, text: res.error ?? 'Paiement indisponible. Réessaie.' })
+  }
+  const verrouillees = contacts.filter(c => c.verrouillee)
+  const aDebloquer = verrouillees.filter(c => c.deblocable).length
 
   async function removeDemande(id: string) {
     if (!(await confirm({ message: 'Supprimer cette demande ? Elle disparaîtra définitivement de ta liste.', confirmLabel: 'Supprimer', danger: true }))) return
@@ -73,8 +98,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
     })
   }
 
-  const nouvelles = contacts.filter(c => c.status === 'nouvelle').length
-  const countOf = (st: string) => contacts.filter(c => c.status === st).length
+  const nouvelles = contacts.filter(c => c.status === 'nouvelle' && !c.verrouillee).length
+  const countOf = (st: string) => contacts.filter(c => c.status === st && !c.verrouillee).length
 
   function changeStatus(id: string, status: string) {
     const prev = contacts
@@ -138,6 +163,30 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
       </div>
       )}
 
+      {debloque && (
+        <div style={s.payOk}>
+          <LockSimpleOpen size={18} weight="bold" style={{ flexShrink: 0 }} />
+          <span>Paiement reçu, merci. Tes demandes se débloquent dans quelques instants : recharge la page si elles sont encore verrouillées.</span>
+        </div>
+      )}
+      {gratuit && !debloque && (
+        <div style={s.offre}>
+          <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+            <div style={s.offreTitle}>{aDebloquer ? `${aDebloquer} demande${aDebloquer > 1 ? 's' : ''} à débloquer` : 'Formule gratuite'}</div>
+            <p style={s.offreText}>
+              Ta demande offerte arrive en entier, coordonnées comprises. Ensuite, tu reçois un aperçu des demandes de ta zone. Avec l’abonnement à 79,98&nbsp;€ TTC par an, tu débloques les demandes de moins de 30 jours et tu reçois toutes les suivantes en entier.
+            </p>
+            {payMsg && <p style={{ ...s.offreText, marginTop: 6, color: payMsg.ok ? 'var(--accent-text)' : 'var(--danger-text)', fontWeight: 600 }}>{payMsg.text}</p>}
+          </div>
+          {onDebloquer && (
+            <button onClick={debloquer} disabled={paying} style={{ ...s.replyBtn, border: 'none', cursor: paying ? 'wait' : 'pointer', fontFamily: 'inherit' }}>
+              <LockSimpleOpen size={14} weight="bold" />
+              {paying ? 'Ouverture du paiement…' : 'Débloquer pour 79,98 € / an'}
+            </button>
+          )}
+        </div>
+      )}
+
       {contacts.length === 0 ? (
         <div style={s.empty} className="fade-up">
           <Tray size={30} color="var(--text-muted)" />
@@ -149,18 +198,48 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
       ) : (
         <div style={s.list} className="fade-up">
           {contacts.map(c => {
+            const date = new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
+            if (c.verrouillee) {
+              const a = c.apercu
+              return (
+                <div key={c.id} style={{ ...s.row, border: '1px dashed var(--border-2)' }}>
+                  <div style={{ ...s.rowHead, cursor: 'default' }}>
+                    <div style={{ flex: 1, minWidth: 0, textAlign: 'left' as const }}>
+                      <div style={s.rowName}>
+                        <LockSimple size={14} weight="bold" color="var(--text-3)" />
+                        {a ? `${a.besoin} à ${a.ville}` : 'Demande verrouillée'}
+                        <span style={{ ...s.statusPill, color: 'var(--text-3)', background: 'var(--bg-2)', border: '1px solid var(--border)' }}>Verrouillée</span>
+                      </div>
+                      <div style={s.rowMeta}>{[a?.type, a?.logement, a?.quand, `reçue le ${date}`].filter(Boolean).join(' · ')}</div>
+                    </div>
+                  </div>
+                  <div style={s.rowBody}>
+                    <p style={s.lockText}>
+                      {c.deblocable
+                        ? 'Les coordonnées et le message de l’hôte s’affichent ici dès que tu prends l’abonnement.'
+                        : 'Cette demande ne peut plus être débloquée : elle a plus de 30 jours, ou l’hôte a trouvé son pro.'}
+                    </p>
+                    {c.deblocable && onDebloquer && (
+                      <div><button onClick={debloquer} disabled={paying} style={{ ...s.copyBtn, cursor: paying ? 'wait' : 'pointer' }}>
+                        <LockSimpleOpen size={14} weight="bold" /> Débloquer
+                      </button></div>
+                    )}
+                  </div>
+                </div>
+              )
+            }
             const meta = STATUS_META[c.status] ?? STATUS_META.nouvelle
             const open = openId === c.id
-            const date = new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
+            const email = c.contact_email ?? ''
             return (
-              <div key={c.id} style={{ ...s.row, borderColor: c.status === 'nouvelle' ? STATUS_META.nouvelle.border : 'var(--border)' }}>
+              <div key={c.id} style={{ ...s.row, border: `1px solid ${c.status === 'nouvelle' ? STATUS_META.nouvelle.border : 'var(--border)'}` }}>
                 <button onClick={() => setOpenId(open ? null : c.id)} style={s.rowHead}>
                   <div style={{ flex: 1, minWidth: 0, textAlign: 'left' as const }}>
                     <div style={s.rowName}>
                       {c.contact_name || 'Hôte'}
                       <span style={{ ...s.statusPill, color: meta.color, background: meta.bg, borderColor: meta.border }}>{meta.label}</span>
                     </div>
-                    <div style={s.rowMeta}>{c.contact_email}{c.contact_phone ? ` · ${c.contact_phone}` : ''} · {date}</div>
+                    <div style={s.rowMeta}>{email}{c.contact_phone ? ` · ${c.contact_phone}` : ''} · {date}</div>
                   </div>
                   {open ? <CaretUp size={15} color="var(--text-muted)" /> : <CaretDown size={15} color="var(--text-muted)" />}
                 </button>
@@ -171,7 +250,7 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
 
                     <div style={s.actionsRow}>
                       <a
-                        href={`mailto:${c.contact_email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Jason Marinho')}`}
+                        href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Jason Marinho')}`}
                         style={s.replyBtn}
                         onClick={() => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }}
                       >
@@ -183,7 +262,7 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
                           copier garantit qu'on peut toujours répondre (webmail). */}
                       <button
                         onClick={async () => {
-                          try { await navigator.clipboard.writeText(c.contact_email) } catch { /* http/vieux navigateurs */ }
+                          try { await navigator.clipboard.writeText(email) } catch { /* http/vieux navigateurs */ }
                           setCopiedId(c.id)
                           setTimeout(() => setCopiedId(id => (id === c.id ? null : id)), 2000)
                           if (c.status === 'nouvelle') changeStatus(c.id, 'repondue')
@@ -363,6 +442,19 @@ const s: Record<string, React.CSSProperties> = {
     color: 'var(--danger-text)', fontSize: 12, fontWeight: 600,
     cursor: 'pointer', fontFamily: 'inherit',
   },
+  offre: {
+    display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' as const,
+    padding: '16px 18px', marginBottom: 14, borderRadius: 13,
+    background: 'color-mix(in srgb, #FFD56B 14%, var(--surface))', border: '1px solid color-mix(in srgb, #FFD56B 45%, transparent)',
+  },
+  offreTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 18, color: 'var(--text)', marginBottom: 4 },
+  offreText: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, margin: 0 },
+  payOk: {
+    display: 'flex', alignItems: 'center', gap: 10, padding: '13px 16px', marginBottom: 14, borderRadius: 12,
+    background: 'color-mix(in srgb, var(--accent-text) 10%, var(--surface))', border: '1px solid color-mix(in srgb, var(--accent-text) 30%, transparent)',
+    color: 'var(--text)', fontSize: 13.5, lineHeight: 1.55,
+  },
+  lockText: { fontSize: 13, color: 'var(--text-3)', lineHeight: 1.6, margin: 0 },
   notesSave: {
     alignSelf: 'flex-start',
     display: 'inline-flex', alignItems: 'center', gap: 6,

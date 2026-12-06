@@ -8,6 +8,8 @@ node scripts/build-photographers.mjs
 node scripts/build-cleaners.mjs
 node scripts/build-depannage.mjs
 node scripts/build-exemples-fiches.mjs
+# Inscription des pros : places Fondateur restantes écrites dans le HTML (06/12/2026)
+node scripts/build-inscription-pros.mjs
 node scripts/build-trouver-un-pro.mjs
 node scripts/build-derniers-articles.mjs
 # Bloc « À lire aussi » : relie chaque nouvel article depuis ses voisins (23/11/2026)

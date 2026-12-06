@@ -1,7 +1,13 @@
 // Demande inversée, côté serveur : enregistrement, envoi aux pros, e-mails,
 // relances (cron notifications-engine) et purge. Règles pures : rules.ts.
 // E-mails par Resend (offre gratuite : 100 par jour) : au plus 3 pros + l'hôte
-// + Jason par demande.
+// + Jason par demande, plus 3 aperçus au plus (pros gratuits, 06/12/2026).
+// Offre des pros (06/12/2026) : seuls les pros capables de répondre reçoivent
+// la demande en entier (payants, gratuits avec leur demande offerte) ; un
+// gratuit qui l'a utilisée reçoit un aperçu, ligne verrouillée sans aucune
+// coordonnée (contrainte en base), coordonnées dans contacts_coordonnees
+// (serveur seulement) jusqu'au paiement (debloquer_demandes, webhook Stripe).
+// Fiche incomplète : rien. Relais de 48 h par pro (rules.ts, prosARelayer).
 
 import { priseToken } from './prise'
 import { memberMailSecret } from '@/lib/admin/member-mail-secret'
@@ -14,11 +20,12 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import { adminUserIds, isDemoFiche } from '@/lib/pros/demo'
 import { sendAdminEmail } from '@/lib/email/admin'
-import { proEmail, hoteEmail, hoteMultiEmail, hoteManuelEmail, adminEmail, adminMultiEmail, type ProMail } from './emails'
+import { proEmail, apercuProEmail, hoteEmail, hoteMultiEmail, hoteManuelEmail, adminEmail, adminMultiEmail, type ProMail } from './emails'
 import {
-  choisirPros, messagePourPro, anonymizedNeed, prochaineAction, CONSERVATION_MOIS,
+  choisirPros, messagePourPro, anonymizedNeed, prochaineAction, prosARelayer, CONSERVATION_MOIS,
   besoinPhoto, convientAuBesoin, pourquoiCePro, manquesDuPro, adequationLabel,
-  type DemandeInput, type DemandeMetier, type ProCandidat, type DemandeEtat,
+  droitDuPro, peutRepondre, apercuDemande as apercuDuBesoin, APERCUS_MAX, PROS_MAX_PAR_DEMANDE, PROS_PAR_VAGUE, DEBLOCAGE_JOURS,
+  type DemandeInput, type DemandeMetier, type ProCandidat, type DemandeEtat, type EnvoiPro, type AbonnementPro,
 } from './rules'
 import type { ProChoix } from './admin'
 import { cartePro, suiviVue, apercuPhrase, isSuiviToken, type CartePro, type ProPublic, type SuiviRow, type SuiviVue } from './public'
@@ -29,7 +36,10 @@ const FROM = 'Jason Marinho <notifications@jasonmarinho.com>'
 const SITE = 'https://jasonmarinho.com'
 const APP = 'https://app.jasonmarinho.com'
 
-type Pro = ProCandidat & { slug: string; full_name: string; pseudo: string | null; email: string; user_id: string | null; portfolio_photos?: unknown; logo_url?: string | null }
+type Pro = ProCandidat & AbonnementPro & { slug: string; full_name: string; pseudo: string | null; email: string; user_id: string | null; portfolio_photos?: unknown; logo_url?: string | null }
+/** Métier de la demande → métier du registre et de contacts_coordonnees */
+const KIND: Record<DemandeMetier, 'photographer' | 'cleaner' | 'depannage'> = { photographe: 'photographer', menage: 'cleaner', depannage: 'depannage' }
+type Apercu = { id: string; contact_id: string; at: string; manual?: true }
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 
 const T = {
@@ -39,6 +49,7 @@ const T = {
 } as const
 
 interface DemandeRow extends DemandeEtat {
+  apercus_to?: Apercu[] | null
   id: string; metier: DemandeMetier; etablissement?: DemandeInput['etablissement']; ville: string; logement: string | null; quand: string | null; frequence: string | null
   budget: string | null; message: string | null; nom: string; email: string; telephone: string | null; source: string | null
   suivi_token?: string | null; host_closed_at?: string | null
@@ -72,8 +83,18 @@ async function loadPros(metier: DemandeMetier): Promise<Pro[]> {
     }
   }
   if (res.error) { log.error('lecture des pros', { metier, err: res.error.message }); return [] }
+  // Palier, demande offerte, fiche complète (migration 205) : sans elles, tout le monde reçoit comme avant
+  if (Array.isArray(res.data) && res.data.length) {
+    const { data: ab, error: abErr } = await db.from(t.table).select('id, tier, demande_offerte_at, fiche_complete').in('id', (res.data as Array<{ id: string }>).map(p => p.id))
+    if (abErr) log.error('lecture des paliers', { metier, err: abErr.message })
+    else {
+      const byId = new Map(((ab ?? []) as Array<AbonnementPro & { id: string }>).map(r => [r.id, r]))
+      for (const p of res.data as Array<Pro>) Object.assign(p, { tier: byId.get(p.id)?.tier ?? null, demande_offerte_at: byId.get(p.id)?.demande_offerte_at ?? null, fiche_complete: byId.get(p.id)?.fiche_complete ?? null })
+    }
+  }
   const admins = await adminUserIds(db)
-  return ((res.data ?? []) as unknown as Pro[]).filter(p => p.email && !isDemoFiche(p, admins))
+  // Fiche incomplète : aucune demande (06/12/2026)
+  return ((res.data ?? []) as unknown as Pro[]).filter(p => p.email && !isDemoFiche(p, admins) && droitDuPro(p) !== 'aucun')
 }
 
 const firstName = (p: Pro) => (p.pseudo || p.full_name || '').split(' ')[0]
@@ -82,7 +103,7 @@ const displayName = (p: Pro) => p.pseudo || p.full_name
 const proMail = (p: Pro, metier: DemandeMetier): ProMail => ({ nom: displayName(p), ville: p.ville ?? null, url: `${SITE}/annuaires/${T[metier].dir}/${p.slug}` })
 const qgUrl = (id: string) => `${APP}/dashboard/admin/qg?onglet=hotes&demande=${id}`
 
-async function emailPro(d: DemandeInput, pro: Pro, metier: DemandeMetier, manuel = false, contactId: string | null = null) {
+async function emailPro(d: DemandeInput, pro: Pro, metier: DemandeMetier, manuel = false, contactId: string | null = null, offerte = false) {
   const r = resend(); if (!r) return
   const secret = memberMailSecret()
   const { subject, html, text } = proEmail(d, {
@@ -92,6 +113,7 @@ async function emailPro(d: DemandeInput, pro: Pro, metier: DemandeMetier, manuel
     filtre: metier === 'photographe' && !!besoinPhoto(d.frequence),
     demandesUrl: `${APP}/dashboard/${T[metier].dash}/demandes`,
     priseUrl: contactId && secret ? `${APP}/demande/prise/${priseToken(metier, contactId, secret)}` : null,
+    offerte,
   })
   await r.emails.send({ tags: emailTags('demande-pro'), from: FROM, to: pro.email, replyTo: d.email, subject, html, text })
     .catch(e => log.error('e-mail au pro', { err: e instanceof Error ? e.message : String(e) }))
@@ -121,21 +143,129 @@ async function emailHote(d: DemandeInput, metier: DemandeMetier, pros: Pro[], va
     .catch(e => log.error('e-mail à l’hôte', { err: e instanceof Error ? e.message : String(e) }))
 }
 
-/** Envoie une vague : ligne dans Demandes reçues + e-mail, pour chaque pro */
-async function envoyerVague(d: DemandeInput, metier: DemandeMetier, pros: Pro[], round: number, demandeId: string, manuel = false) {
+/**
+ * Pro gratuit : marque sa demande offerte comme utilisée, sur sa fiche et au
+ * registre (un nouveau compte au même SIRET ou téléphone ne la retrouve pas).
+ * Écriture conditionnelle : deux envois simultanés n'en offrent qu'une.
+ */
+async function utiliserOffre(metier: DemandeMetier, pro: Pro): Promise<boolean> {
+  const db = getServiceClient()
+  const now = new Date().toISOString()
+  const { data, error } = await db.from(T[metier].table).update({ demande_offerte_at: now })
+    .eq('id', pro.id).eq('tier', 'gratuit').is('demande_offerte_at', null).select('id')
+  if (error) { log.error('demande offerte : marquage', { err: error.message }); return false }
+  if (!data?.length) return false
+  const { error: regErr } = await db.from('pro_identifiants').update({ offre_utilisee_at: now })
+    .eq('fiche_kind', KIND[metier]).eq('fiche_id', pro.id).is('offre_utilisee_at', null)
+  if (regErr) log.error('demande offerte : registre', { err: regErr.message })
+  pro.demande_offerte_at = now
+  return true
+}
+
+/** Ligne « Demandes reçues » ; `demande_id` (migration 206) retiré si la colonne manque */
+async function insererContact(metier: DemandeMetier, row: Record<string, unknown>): Promise<string | null> {
   const db = getServiceClient()
   const t = T[metier]
-  const sent: Array<{ id: string; contact_id: string | null; round: number; at: string; manual?: true }> = []
-  for (const pro of pros) {
-    const { data, error } = await db.from(t.contactTable)
-      .insert({ [t.fk]: pro.id, contact_email: d.email, contact_name: d.nom, message: messagePourPro(d), source_url: `${SITE}/trouver-un-pro#demande-${demandeId}` })
-      .select('id').maybeSingle()
-    if (error) log.error('ligne Demandes reçues', { err: error.message })
-    await db.rpc(t.rpc, { p_id: pro.id })
-    await emailPro(d, pro, metier, manuel, (data as { id: string } | null)?.id ?? null)
-    sent.push({ id: pro.id, contact_id: (data as { id: string } | null)?.id ?? null, round, at: new Date().toISOString(), ...(manuel ? { manual: true } : {}) })
+  let { data, error } = await db.from(t.contactTable).insert(row).select('id').maybeSingle()
+  if (error && /demande_id/.test(error.message) && !row.verrouillee) {
+    const { demande_id: _d, ...sans } = row
+    void _d
+    ;({ data, error } = await db.from(t.contactTable).insert(sans).select('id').maybeSingle())
   }
-  return sent
+  if (error) { log.error('ligne Demandes reçues', { err: error.message }); return null }
+  return (data as { id: string } | null)?.id ?? null
+}
+
+/**
+ * Aperçu verrouillé pour un pro gratuit qui a utilisé sa demande offerte : la
+ * ligne ne contient aucune coordonnée (refusé par la base sinon) ; nom, e-mail,
+ * téléphone et message attendent dans contacts_coordonnees. Si elles ne peuvent
+ * pas y être gardées, la ligne est retirée (un aperçu qu'on ne pourrait jamais
+ * débloquer n'est pas envoyé).
+ */
+async function envoyerApercu(d: DemandeInput, metier: DemandeMetier, pro: Pro, demandeId: string, manuel = false): Promise<Apercu | null> {
+  const db = getServiceClient()
+  const t = T[metier]
+  const at = new Date().toISOString()
+  const contactId = await insererContact(metier, { [t.fk]: pro.id, verrouillee: true, demande_id: demandeId, apercu: apercuDuBesoin(d, at), source_url: `${SITE}/trouver-un-pro#demande-${demandeId}` })
+  if (!contactId) return null
+  const { error } = await db.from('contacts_coordonnees').insert({
+    kind: KIND[metier], contact_id: contactId, demande_id: demandeId,
+    contact_email: d.email, contact_name: d.nom, contact_phone: d.telephone, message: messagePourPro(d),
+  })
+  if (error) {
+    log.error('aperçu : coordonnées', { err: error.message })
+    await db.from(t.contactTable).delete().eq('id', contactId)
+    return null
+  }
+  const r = resend()
+  if (r) {
+    const a = apercuDuBesoin(d, at)
+    const { subject, html, text } = apercuProEmail({ metier, etablissement: d.etablissement, ville: a.ville, besoin: a.besoin, logement: a.logement, quand: a.quand }, {
+      proPrenom: firstName(pro), debloquerUrl: `${APP}/dashboard/${t.dash}/demandes?debloquer=1`,
+    })
+    await r.emails.send({ tags: emailTags('demande-pro'), from: FROM, to: pro.email, replyTo: EMAIL_REPLY_TO, subject, html, text })
+      .catch(e => log.error('e-mail d’aperçu', { err: e instanceof Error ? e.message : String(e) }))
+  }
+  return { id: pro.id, contact_id: contactId, at, ...(manuel ? { manual: true as const } : {}) }
+}
+
+/**
+ * Envoie une vague : ligne dans Demandes reçues + e-mail, pour chaque pro.
+ * Un gratuit dont la demande offerte vient d'être prise ailleurs reçoit un aperçu à la place.
+ */
+async function envoyerVague(d: DemandeInput, metier: DemandeMetier, pros: Pro[], round: number, demandeId: string, manuel = false): Promise<{ sent: EnvoiPro[]; apercus: Apercu[] }> {
+  const db = getServiceClient()
+  const t = T[metier]
+  const sent: EnvoiPro[] = []
+  const apercus: Apercu[] = []
+  for (const pro of pros) {
+    let offerte = false
+    if (droitDuPro(pro) === 'offerte') {
+      offerte = await utiliserOffre(metier, pro)
+      if (!offerte) {
+        const a = await envoyerApercu(d, metier, pro, demandeId, manuel)
+        if (a) apercus.push(a)
+        continue
+      }
+    }
+    const contactId = await insererContact(metier, { [t.fk]: pro.id, contact_email: d.email, contact_name: d.nom, message: messagePourPro(d), demande_id: demandeId, source_url: `${SITE}/trouver-un-pro#demande-${demandeId}` })
+    await db.rpc(t.rpc, { p_id: pro.id })
+    await emailPro(d, pro, metier, manuel, contactId, offerte)
+    sent.push({ id: pro.id, contact_id: contactId, round, at: new Date().toISOString(), ...(manuel ? { manual: true } : {}) })
+  }
+  return { sent, apercus }
+}
+
+/**
+ * Pros à qui envoyer : les plus proches parmi ceux qui peuvent répondre, et
+ * des aperçus pour les gratuits qui ont utilisé leur demande offerte (3 au plus
+ * par demande, jamais un pro qui a déjà reçu la demande ou un aperçu).
+ */
+function selection(tous: Pro[], d: Pick<DemandeInput, 'ville' | 'frequence' | 'etablissement'>, deja: Set<string>, n: number, apercusDeja: number): { pros: Pro[]; apercus: Pro[] } {
+  const pros = n > 0 ? choisirPros(tous.filter(peutRepondre), d.ville, deja, n, d.frequence, d.etablissement) : []
+  const exclus = new Set([...deja, ...pros.map(p => p.id)])
+  const reste = APERCUS_MAX - apercusDeja
+  const apercus = reste > 0 ? choisirPros(tous.filter(p => droitDuPro(p) === 'apercu'), d.ville, exclus, reste, d.frequence, d.etablissement) : []
+  return { pros, apercus }
+}
+
+async function envoyerApercus(d: DemandeInput, metier: DemandeMetier, pros: Pro[], demandeId: string): Promise<Apercu[]> {
+  const out: Apercu[] = []
+  for (const p of pros) { const a = await envoyerApercu(d, metier, p, demandeId); if (a) out.push(a) }
+  return out
+}
+
+/** sent_to et apercus_to (migration 206 ; sans elle, apercus_to est retiré) */
+async function majDemande(id: string, patch: Record<string, unknown>) {
+  const db = getServiceClient()
+  let { error } = await db.from('demandes_hotes').update(patch).eq('id', id)
+  if (error && /apercus_to/.test(error.message)) {
+    const { apercus_to: _a, ...sans } = patch
+    void _a
+    ;({ error } = await db.from('demandes_hotes').update(sans).eq('id', id))
+  }
+  if (error) log.error('mise à jour de la demande', { err: error.message })
 }
 
 /** Nouvelle demande : enregistrement, première vague, e-mails. */
@@ -217,12 +347,16 @@ export async function creerDemande(d: DemandeInput, acquisition: unknown, groupe
     return { error: 'Envoi impossible pour le moment. Réessaie dans quelques minutes.' }
   }
   const id = (row as { id: string }).id
-  const pros = choisirPros(await loadPros(d.metier), d.ville, new Set(), undefined, d.frequence, d.etablissement)
-  const sent = pros.length ? await envoyerVague(d, d.metier, pros, 1, id) : []
-  await db.from('demandes_hotes').update({
-    sent_to: sent, status: sent.length ? 'envoyee' : 'sans_pro', last_round_at: new Date().toISOString(),
+  const choix = selection(await loadPros(d.metier), d, new Set(), PROS_PAR_VAGUE, 0)
+  const vague = choix.pros.length ? await envoyerVague(d, d.metier, choix.pros, 1, id) : { sent: [], apercus: [] }
+  const sent = vague.sent
+  const apercus = [...vague.apercus, ...await envoyerApercus(d, d.metier, choix.apercus.slice(0, Math.max(0, APERCUS_MAX - vague.apercus.length)), id)]
+  // Pros qui ont vraiment reçu la demande en entier (cartes, e-mails, QG)
+  const pros = choix.pros.filter(p => sent.some(s => s.id === p.id))
+  await majDemande(id, {
+    sent_to: sent, apercus_to: apercus, status: sent.length ? 'envoyee' : 'sans_pro', last_round_at: new Date().toISOString(),
     admin_notified_at: sent.length ? null : new Date().toISOString(),
-  }).eq('id', id)
+  })
   const prosNoms = pros.map(p => d.metier === 'photographe' && besoinPhoto(d.frequence) ? `${displayName(p)} (${adequationLabel(convientAuBesoin(p, d.frequence)).toLowerCase()})` : displayName(p))
   const publique = { ok: true as const, envoyes: sent.length, suivi: token, pros: pros.map(p => cartePro(p, d.metier, d.frequence, SUPABASE_URL)) }
   // Demande en plusieurs villes : e-mails à l'hôte et à Jason regroupés par l'appelant
@@ -255,7 +389,9 @@ export async function traiterDemandes(now = new Date()): Promise<{ elargies: num
 
   // Statuts des lignes « Demandes reçues » des dernières vagues
   const statuts = new Map<string, string>()
-  for (const metier of ['photographe', 'menage'] as const) {
+  // Tous les métiers (avant le 06/12/2026 : le dépannage était oublié, ses demandes étaient relancées
+  // même quand le pro avait répondu)
+  for (const metier of Object.keys(T) as DemandeMetier[]) {
     const ids = rows.filter(r => r.metier === metier).flatMap(r => r.sent_to.map(s => s.contact_id)).filter(Boolean) as string[]
     if (!ids.length) continue
     const { data: c } = await db.from(T[metier].contactTable).select('id, status').in('id', ids)
@@ -267,10 +403,22 @@ export async function traiterDemandes(now = new Date()): Promise<{ elargies: num
     const action = prochaineAction(r, statuts, now)
     if (action === 'rien') continue
     if (!prosCache.has(r.metier)) prosCache.set(r.metier, await loadPros(r.metier))
-    const pros = choisirPros(prosCache.get(r.metier)!, r.ville, new Set(r.sent_to.map(s => s.id)), undefined, r.frequence, r.etablissement)
+    // Relais par pro : chaque pro silencieux depuis 48 h est remplacé par un autre (9 pros au plus par demande)
+    const aRelayer = action === 'elargir' ? prosARelayer(r, statuts, now) : []
+    const relayes = new Set(aRelayer.map(s => s.contact_id ?? s.id))
+    const sentTo = r.sent_to.map(s => relayes.has(s.contact_id ?? s.id) ? { ...s, relaye_at: now.toISOString() } : s)
+    const n = action === 'elargir' ? Math.min(aRelayer.length, PROS_MAX_PAR_DEMANDE - r.sent_to.length) : PROS_PAR_VAGUE
+    const apercusTo = r.apercus_to ?? []
+    const deja = new Set([...r.sent_to.map(s => s.id), ...apercusTo.map(a => a.id)])
+    const choix = selection(prosCache.get(r.metier)!, r, deja, n, apercusTo.length)
+    const pros = choix.pros
     if (!pros.length) {
+      const nouveauxApercus = await envoyerApercus(r, r.metier, choix.apercus, r.id)
       if (action === 'elargir') {
-        await db.from('demandes_hotes').update({ status: 'sans_pro', admin_notified_at: now.toISOString() }).eq('id', r.id)
+        // Plus aucun pro en attente de réponse : la demande passe sans pro (Jason prévenu)
+        const enAttente = sentTo.some(s => !s.relaye_at && !s.manual)
+        await majDemande(r.id, { sent_to: sentTo, apercus_to: [...apercusTo, ...nouveauxApercus], ...(enAttente || sentTo.some(s => s.manual) ? {} : { status: 'sans_pro', admin_notified_at: now.toISOString() }) })
+        if (enAttente || sentTo.some(s => s.manual)) continue
         out.sansPro++
         const texte = 'Aucun des pros sollicités n’a répondu sous 48 h et il n’y en a pas d’autres dans la zone.'
         await sendAdminEmail({
@@ -279,14 +427,24 @@ export async function traiterDemandes(now = new Date()): Promise<{ elargies: num
           html: adminEmail(r, { etiquette: 'Sans réponse sous 48 h', title: `Un hôte cherche ${T[r.metier].un} à ${r.ville}`, texte, pros: [], qgUrl: qgUrl(r.id) }),
         })
       }
+      else if (nouveauxApercus.length) await majDemande(r.id, { apercus_to: [...apercusTo, ...nouveauxApercus] })
       continue
     }
-    const round = Math.max(0, ...r.sent_to.map(s => s.round)) + 1
-    const sent = await envoyerVague(r, r.metier, pros, round, r.id)
-    await db.from('demandes_hotes').update({ sent_to: [...r.sent_to, ...sent], status: 'elargie', last_round_at: now.toISOString() }).eq('id', r.id)
-    await emailHote(r, r.metier, pros, round, r.suivi_token)
+    const round = Math.max(0, ...(aRelayer.length ? aRelayer : r.sent_to).map(s => s.round)) + 1
+    const vague = await envoyerVague(r, r.metier, pros, round, r.id)
+    const nouveauxApercus = [...vague.apercus, ...await envoyerApercus(r, r.metier, choix.apercus.slice(0, Math.max(0, APERCUS_MAX - apercusTo.length - vague.apercus.length)), r.id)]
+    await majDemande(r.id, {
+      sent_to: [...sentTo, ...vague.sent], apercus_to: [...apercusTo, ...nouveauxApercus],
+      ...(vague.sent.length ? { status: 'elargie', last_round_at: now.toISOString() } : {}),
+    })
+    const recus = pros.filter(p => vague.sent.some(s => s.id === p.id))
+    if (recus.length) await emailHote(r, r.metier, recus, round, r.suivi_token)
     if (action === 'elargir') out.elargies++; else out.transmises++
   }
+
+  // Coordonnées des aperçus jamais débloqués : effacées après 30 jours (l'aperçu reste, sans rien à débloquer)
+  const { error: coordErr } = await db.from('contacts_coordonnees').delete().lt('created_at', new Date(now.getTime() - DEBLOCAGE_JOURS * 86_400_000).toISOString())
+  if (coordErr && !/contacts_coordonnees/.test(coordErr.message)) log.error('purge des coordonnées en attente', { err: coordErr.message })
 
   const limite = new Date(now); limite.setMonth(limite.getMonth() - CONSERVATION_MOIS)
   const { count } = await db.from('demandes_hotes').delete({ count: 'exact' }).lt('created_at', limite.toISOString())
@@ -311,7 +469,7 @@ async function emailHoteManuel(d: DemandeInput & { suivi_token?: string | null }
 }
 
 /** QG : l'admin transmet la demande à un pro de l'annuaire qu'il a choisi */
-export async function envoyerAUnPro(demandeId: string, proId: string): Promise<{ ok: true; nom: string } | { error: string }> {
+export async function envoyerAUnPro(demandeId: string, proId: string): Promise<{ ok: true; nom: string; apercu?: boolean } | { error: string }> {
   const db = getServiceClient()
   const { data, error } = await db.from('demandes_hotes')
     .select('*')
@@ -319,16 +477,25 @@ export async function envoyerAUnPro(demandeId: string, proId: string): Promise<{
   if (error || !data) return { error: 'Demande introuvable.' }
   const d = data as unknown as DemandeRow
   if (d.sent_to.some(s => s.id === proId)) return { error: 'Ce pro a déjà reçu la demande.' }
+  const apercusTo = d.apercus_to ?? []
   const pro = (await loadPros(d.metier)).find(p => p.id === proId)
-  if (!pro) return { error: 'Ce pro n’est pas (ou plus) en ligne dans l’annuaire.' }
+  if (!pro) return { error: 'Ce pro n’est pas (ou plus) en ligne dans l’annuaire, ou sa fiche est incomplète.' }
+  // Pro gratuit qui a utilisé sa demande offerte : même règle qu'à l'envoi automatique, un aperçu seulement
+  if (droitDuPro(pro) === 'apercu') {
+    if (apercusTo.some(a => a.id === proId)) return { error: 'Ce pro a déjà reçu un aperçu de la demande.' }
+    const a = await envoyerApercu(d, d.metier, pro, d.id, true)
+    if (!a) return { error: 'L’aperçu n’a pas pu être envoyé. Réessaie dans un instant.' }
+    await majDemande(d.id, { apercus_to: [...apercusTo, a] })
+    return { ok: true, nom: displayName(pro), apercu: true }
+  }
   const round = Math.max(1, ...d.sent_to.map(s => s.round))
-  const sent = await envoyerVague(d, d.metier, [pro], round, d.id, true)
-  const { error: upErr } = await db.from('demandes_hotes').update({
+  const { sent, apercus } = await envoyerVague(d, d.metier, [pro], round, d.id, true)
+  await majDemande(d.id, {
     sent_to: [...d.sent_to, ...sent],
-    status: d.status === 'sans_pro' ? 'elargie' : d.status,
-    last_round_at: new Date().toISOString(),
-  }).eq('id', d.id)
-  if (upErr) log.error('envoi manuel : mise à jour', { err: upErr.message })
+    ...(apercus.length ? { apercus_to: [...apercusTo, ...apercus] } : {}),
+    ...(sent.length ? { status: d.status === 'sans_pro' ? 'elargie' : d.status, last_round_at: new Date().toISOString() } : {}),
+  })
+  if (!sent.length) return apercus.length ? { ok: true, nom: displayName(pro), apercu: true } : { error: 'L’envoi n’a pas pu se faire. Réessaie dans un instant.' }
   await emailHoteManuel(d, d.metier, pro, d.sent_to.length === 0)
   return { ok: true, nom: displayName(pro) }
 }
@@ -341,14 +508,15 @@ const prosPublics = (metier: DemandeMetier) => unstable_cache(
     id: p.id, slug: p.slug, full_name: p.full_name, pseudo: p.pseudo, ville: p.ville, zone_couverte: p.zone_couverte,
     villes_couvertes: p.villes_couvertes ?? null, contacts_count: p.contacts_count ?? null, created_at: p.created_at ?? null,
     metier: p.metier ?? null, options: p.options ?? null, clienteles: p.clienteles ?? null, portfolio_photos: p.portfolio_photos ?? null, logo_url: p.logo_url ?? null,
+    tier: p.tier ?? null, demande_offerte_at: p.demande_offerte_at ?? null, fiche_complete: p.fiche_complete ?? null,
   })),
-  ['demandes-pros-publics-v2', metier],
+  ['demandes-pros-publics-v3', metier],
   { revalidate: 300, tags: ['demandes-pros'] },
 )()
 
 /** Les pros qui recevraient la demande maintenant (même règle que l'envoi) */
 export async function apercuDemande(metier: DemandeMetier, ville: string, besoin: string | null, etablissement: string | null = null): Promise<{ pros: CartePro[]; phrase: string }> {
-  const pros = choisirPros(await prosPublics(metier), ville, new Set(), undefined, besoin, etablissement)
+  const pros = choisirPros((await prosPublics(metier)).filter(peutRepondre), ville, new Set(), undefined, besoin, etablissement)
   return { pros: pros.map(p => cartePro(p, metier, besoin, SUPABASE_URL)), phrase: apercuPhrase(metier, pros.length, ville, besoin) }
 }
 
@@ -386,6 +554,9 @@ export async function fermerDemande(token: string): Promise<boolean> {
   if (r.status === 'close') return true
   const { error } = await getServiceClient().from('demandes_hotes').update({ status: 'close', host_closed_at: new Date().toISOString() }).eq('id', r.id)
   if (error) { log.error('suivi : fermeture', { err: error.message }); return false }
+  // Demande fermée : plus rien à débloquer, les coordonnées en attente sont effacées
+  const { error: coordErr } = await getServiceClient().from('contacts_coordonnees').delete().eq('demande_id', r.id)
+  if (coordErr && !/contacts_coordonnees/.test(coordErr.message)) log.error('suivi : effacement des coordonnées', { err: coordErr.message })
   await sendAdminEmail({ subject: `Demande d’hôte fermée par l’hôte : ${T[r.metier].label} à ${r.ville}`, text: `L’hôte indique avoir trouvé son pro.\n\n${APP}/dashboard/admin/qg?onglet=hotes&demande=${r.id}` })
   return true
 }

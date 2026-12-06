@@ -231,7 +231,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
       // l'abonnement, même « incomplete » (paiement pas fait). Voir lib/pros/activate.ts.
       if (proMeta) {
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
-          id: sub.id, status: liveStatus, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null,
+          id: sub.id, status: liveStatus, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })
         break
       }
@@ -263,7 +263,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
       const proMeta = proFromMetadata(sub.metadata)
       if (proMeta) {
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
-          id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null,
+          id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })
         break
       }
@@ -297,6 +297,16 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
       if (proMeta) {
         const proId = proMeta.id
         const table = METIERS[proMeta.kind].table
+        // Abonnement pris par une fiche gratuite (offre du 06/12/2026) : retour en Gratuit, toujours en ligne
+        if (sub.metadata?.origine === 'gratuit') {
+          const { data: g } = await db.from(table).select('stripe_subscription_id').eq('id', proId).maybeSingle()
+          // Seulement si c'est bien l'abonnement de la fiche (un ancien abonnement résilié ne touche à rien)
+          if (g && (!g.stripe_subscription_id || g.stripe_subscription_id === sub.id)) {
+            await db.from(table).update({ tier: 'gratuit', stripe_subscription_status: 'canceled', updated_at: new Date().toISOString() }).eq('id', proId).eq('tier', 'standard')
+            await triggerSiteRebuild('stripe')
+          }
+          break
+        }
         const { data: f } = await db.from(table).select('status').eq('id', proId).maybeSingle()
         const neverPaid = f?.status === 'pending_payment' || f?.status === 'approved_pending_payment'
         await db.from(table).update(neverPaid

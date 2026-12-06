@@ -6,12 +6,12 @@
 // en main (statut changé dans « Demandes reçues »).
 
 import { thumbPath, isLegacyPhoto, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
-import { convientAuBesoin, besoinPhoto, RELANCE_APRES_H, VAGUES_MAX, type Adequation, type DemandeMetier, type ProCandidat } from './rules'
+import { convientAuBesoin, besoinPhoto, prochainRelais, type Adequation, type DemandeMetier, type EnvoiPro, type ProCandidat, type AbonnementPro } from './rules'
 
 const SITE = 'https://jasonmarinho.com'
 const DIR: Record<DemandeMetier, string> = { photographe: 'photographes', menage: 'menage', depannage: 'depannage' }
 
-export interface ProPublic extends ProCandidat {
+export interface ProPublic extends ProCandidat, AbonnementPro {
   slug: string
   full_name: string | null
   pseudo: string | null
@@ -86,7 +86,7 @@ export interface SuiviRow {
   created_at: string
   last_round_at: string | null
   host_closed_at?: string | null
-  sent_to: Array<{ id: string; contact_id?: string | null; round: number; at?: string }>
+  sent_to: EnvoiPro[]
 }
 
 export interface SuiviPro extends Omit<CartePro, 'adequation'> {
@@ -117,14 +117,10 @@ export function suiviVue(r: SuiviRow, statuts: Map<string, string>, fiches: Map<
     const st = s.contact_id ? statuts.get(s.contact_id) ?? 'nouvelle' : 'nouvelle'
     return { ...f, vague: s.round, recue: s.at ?? null, priseEnMain: st !== 'nouvelle' }
   })
-  const vagues = Math.max(0, ...r.sent_to.map(s => s.round))
-  const derniers = pros.filter(p => p.vague === vagues)
   const priseEnMain = pros.some(p => p.priseEnMain)
   const ageJours = (now.getTime() - new Date(r.created_at).getTime()) / 86_400_000
-  let relais: string | null = null
-  if ((r.status === 'envoyee' || r.status === 'elargie') && vagues < VAGUES_MAX && !derniers.some(p => p.priseEnMain) && r.last_round_at) {
-    relais = new Date(new Date(r.last_round_at).getTime() + RELANCE_APRES_H * 3_600_000).toISOString()
-  }
+  // Relais par pro (06/12/2026) : le prochain pro silencieux à remplacer
+  const relais = prochainRelais(r, statuts)
   const qui = r.metier === 'menage' ? 'équipe' : 'pro'
   let etat: SuiviVue['etat'], titre: string, texte: string
   if (r.status === 'close') {
@@ -142,7 +138,7 @@ export function suiviVue(r: SuiviRow, statuts: Map<string, string>, fiches: Map<
   } else {
     etat = 'envoyee'; titre = pros.length > 1 ? `Envoyée à ${pros.length} pros` : 'Envoyée'
     texte = relais
-      ? 'Les pros ont reçu ta demande par e-mail. Si aucun ne la prend en main d’ici la date ci-dessous, d’autres pros de ta zone la reçoivent, sans rien à refaire.'
+      ? 'Les pros ont reçu ta demande par e-mail. Un pro qui ne la prend pas en main dans les 48 h est remplacé par un autre pro de ta zone, sans rien à refaire. Prochain relais possible : la date ci-dessous.'
       : 'Les pros ont reçu ta demande par e-mail. Ils te répondent directement.'
   }
   const besoin: Array<[string, string]> = ([

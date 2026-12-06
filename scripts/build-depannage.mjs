@@ -88,7 +88,8 @@ async function fetchActive() {
   }
   const data = await res.json()
   console.log(`[build-depannage] ${data.length} pro(s) actif(s)`)
-  return data
+  // Offre du 06/12/2026 : fiches payantes (Fondateur, Standard) avant les gratuites
+  return [...data].sort((a, b) => (a.tier === 'gratuit') - (b.tier === 'gratuit'))
 }
 
 // Recommandations d'hôtes (badge « Recommandé par N hôtes »). Fail-safe :
@@ -286,6 +287,7 @@ ${ficheV3Html({
   sub: `Dépannage · ${c.ville}`,
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/depannage', label: 'Dépannage LCD' }, { label: displayName }],
   badges: [
+    c.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
     c.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${c.reco_count} hôte${c.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     delaiLabel ? { icon: 'ph-lightning', label: delaiLabel } : null,
     (c.disponibilites || []).includes('urgence') ? { icon: 'ph-siren', label: 'Urgences acceptées' } : null,
@@ -315,6 +317,7 @@ ${ficheV3Html({
   reseauxHtml: proReseauxHtml(reseaux),
   reseaux,
   telHtml: telHtml(c.telephone, firstName), telHref: telHref(c.telephone),
+  demandeHref: c.tier === 'gratuit' ? `/trouver-un-pro?metier=depannage${c.ville ? `&ville=${encodeURIComponent(c.ville)}` : ''}` : null,
   besoins,
   placeholder: 'La panne, le logement, l’accès, tes créneaux entre deux voyageurs…',
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=depannage&id=${c.id}`, label: 'Recommande-le aux autres hôtes' },

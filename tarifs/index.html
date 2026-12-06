@@ -109,7 +109,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
 
     /* Annuaire panels (photo + ménage) */
     .annuaire-intro{text-align:center;margin:8px auto 24px}
-    .annuaire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:880px;margin:0 auto}
+    .annuaire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;max-width:1040px;margin:0 auto}
+    .annuaire-feats li.non{color:var(--tm)}
     .annuaire-card{padding:28px;background:#fff;border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column;gap:14px;position:relative}
     .annuaire-card.featured{border-color:var(--y);background:linear-gradient(160deg,#FFFCEF 0%,#FFF8E1 100%);box-shadow:0 16px 40px rgba(255,213,107,.18)}
     .annuaire-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(0,76,63,.08);color:var(--g);font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 11px;border-radius:999px;align-self:flex-start}
@@ -604,6 +605,23 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
       </div>
 
       <div class="annuaire-grid">
+        <!-- Gratuit -->
+        <div class="annuaire-card">
+          <span class="annuaire-tag">Gratuit · pour commencer</span>
+          <h4 class="annuaire-name">Gratuit</h4>
+          <div class="annuaire-price-row">
+            <span class="annuaire-price">0 €</span>
+            <span class="annuaire-period">sans carte bancaire</span>
+          </div>
+          <p class="annuaire-mo">Visible dès que ta fiche est complète : photo, présentation, SIRET vérifié</p>
+          <ul class="annuaire-feats">
+            <li><i class="ph-bold ph-check"></i>Ta fiche de base dans l’annuaire et sur la page de ta ville</li>
+            <li><i class="ph-bold ph-check"></i>Ta première demande d’hôte offerte, avec ses coordonnées</li>
+            <li><i class="ph-bold ph-check"></i>Les demandes suivantes en aperçu, à débloquer avec Standard</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Sans téléphone, sans lien vers ton site et sans bouton Contacter</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Affichée après les fiches payantes</li>
+          </ul>
+        </div>
         <!-- Fondateur photo -->
         <div class="annuaire-card featured">
           <span class="annuaire-tag gold"><i class="ph-bold ph-star"></i> Fondateur · 20 places</span>
@@ -617,6 +635,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, bio, zone</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site ou ton portfolio</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne acceptés en un clic, guide facture électronique 2027</li>
             <li><i class="ph-bold ph-check"></i>Aucune commission · contact direct hôte</li>
@@ -624,7 +644,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
         </div>
         <!-- Standard photo -->
         <div class="annuaire-card">
-          <span class="annuaire-tag">Standard · dès la 21e fiche</span>
+          <span class="annuaire-tag">Standard · toutes tes demandes</span>
           <h4 class="annuaire-name">Standard</h4>
           <div class="annuaire-price-row">
             <span class="annuaire-price">79,98 €</span>
@@ -635,6 +655,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, bio, zone</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site ou ton portfolio</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne acceptés en un clic, guide facture électronique 2027</li>
             <li><i class="ph-bold ph-check"></i>Aucune commission · contact direct hôte</li>
@@ -663,6 +685,23 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
       </div>
 
       <div class="annuaire-grid">
+        <!-- Gratuit -->
+        <div class="annuaire-card">
+          <span class="annuaire-tag">Gratuit · pour commencer</span>
+          <h4 class="annuaire-name">Gratuit</h4>
+          <div class="annuaire-price-row">
+            <span class="annuaire-price">0 €</span>
+            <span class="annuaire-period">sans carte bancaire</span>
+          </div>
+          <p class="annuaire-mo">Visible dès que ta fiche est complète : photo, présentation, SIRET vérifié</p>
+          <ul class="annuaire-feats">
+            <li><i class="ph-bold ph-check"></i>Ta fiche de base dans l’annuaire et sur la page de ta ville</li>
+            <li><i class="ph-bold ph-check"></i>Ta première demande d’hôte offerte, avec ses coordonnées</li>
+            <li><i class="ph-bold ph-check"></i>Les demandes suivantes en aperçu, à débloquer avec Standard</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Sans téléphone, sans lien vers ton site et sans bouton Contacter</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Affichée après les fiches payantes</li>
+          </ul>
+        </div>
         <!-- Fondateur ménage -->
         <div class="annuaire-card featured">
           <span class="annuaire-tag gold"><i class="ph-bold ph-star"></i> Fondateur · 20 places</span>
@@ -676,6 +715,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, prestations</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Planning de tes clients : leurs ménages calculés depuis Airbnb et Booking</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne, aucune commission · contact direct hôte</li>
@@ -683,7 +724,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
         </div>
         <!-- Standard ménage -->
         <div class="annuaire-card">
-          <span class="annuaire-tag">Standard · dès la 21e fiche</span>
+          <span class="annuaire-tag">Standard · toutes tes demandes</span>
           <h4 class="annuaire-name">Standard</h4>
           <div class="annuaire-price-row">
             <span class="annuaire-price">79,98 €</span>
@@ -694,6 +735,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, prestations</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Planning de tes clients : leurs ménages calculés depuis Airbnb et Booking</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne, aucune commission · contact direct hôte</li>
@@ -722,6 +765,23 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
       </div>
 
       <div class="annuaire-grid">
+        <!-- Gratuit -->
+        <div class="annuaire-card">
+          <span class="annuaire-tag">Gratuit · pour commencer</span>
+          <h4 class="annuaire-name">Gratuit</h4>
+          <div class="annuaire-price-row">
+            <span class="annuaire-price">0 €</span>
+            <span class="annuaire-period">sans carte bancaire</span>
+          </div>
+          <p class="annuaire-mo">Visible dès que ta fiche est complète : photo, présentation, SIRET vérifié</p>
+          <ul class="annuaire-feats">
+            <li><i class="ph-bold ph-check"></i>Ta fiche de base dans l’annuaire et sur la page de ta ville</li>
+            <li><i class="ph-bold ph-check"></i>Ta première demande d’hôte offerte, avec ses coordonnées</li>
+            <li><i class="ph-bold ph-check"></i>Les demandes suivantes en aperçu, à débloquer avec Standard</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Sans téléphone, sans lien vers ton site et sans bouton Contacter</li>
+            <li class="non"><i class="ph-bold ph-minus"></i>Affichée après les fiches payantes</li>
+          </ul>
+        </div>
         <!-- Fondateur dépannage -->
         <div class="annuaire-card featured">
           <span class="annuaire-tag gold"><i class="ph-bold ph-star"></i> Fondateur · 20 places</span>
@@ -735,6 +795,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, spécialités</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Les demandes des hôtes de ta zone, filtrées par spécialité et urgence</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne, aucune commission · contact direct hôte</li>
@@ -742,7 +804,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
         </div>
         <!-- Standard dépannage -->
         <div class="annuaire-card">
-          <span class="annuaire-tag">Standard · dès la 21e fiche</span>
+          <span class="annuaire-tag">Standard · toutes tes demandes</span>
           <h4 class="annuaire-name">Standard</h4>
           <div class="annuaire-price-row">
             <span class="annuaire-price">79,98 €</span>
@@ -753,6 +815,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
             <li><i class="ph-bold ph-check"></i>Ta fiche comme un site vitrine : 6 photos, formules, spécialités</li>
             <li><i class="ph-bold ph-check"></i>Indexée sur Google, présente sur la page de ta ville</li>
             <li><i class="ph-bold ph-check"></i>Lien dofollow vers ton site</li>
+            <li><i class="ph-bold ph-check"></i>Toutes les demandes des hôtes de ton secteur, coordonnées comprises</li>
+            <li><i class="ph-bold ph-check"></i>Téléphone et bouton Contacter, placée avant les fiches gratuites</li>
             <li><i class="ph-bold ph-check"></i>Statistiques : visiteurs, clics, place sur Google, bilan mensuel</li>
             <li><i class="ph-bold ph-check"></i>Les demandes des hôtes de ta zone, filtrées par spécialité et urgence</li>
             <li><i class="ph-bold ph-check"></i>Devis en ligne, aucune commission · contact direct hôte</li>
@@ -806,7 +870,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
           </div>
           <div class="faq-item">
             <div class="faq-q">Comment fonctionnent les annuaires Photographes, vidéastes, Ménage et Dépannage LCD ? <span class="faq-ic"><i class="ph-bold ph-caret-down"></i></span></div>
-            <div class="faq-a">Ce sont 3 services distincts du plan Hôte. Photographes, vidéastes, équipes ménage et pros du dépannage LCD peuvent payer 39,98 €/an à vie pour les 20 premiers fondateurs (puis 79,98 €/an) afin d'avoir leur fiche dans l'annuaire de Jason Marinho : une page indexée sur Google comme un site vitrine, un lien dofollow vers leur site et leurs statistiques de visites. Pour les hôtes, l'accès à ces annuaires est gratuit (consulter + contacter directement, sans commission).</div>
+            <div class="faq-a">Ce sont 3 services distincts du plan Hôte. Photographes, vidéastes, équipes ménage et pros du dépannage LCD ont 3 formules. Gratuit : une fiche de base, la première demande d'hôte offerte avec ses coordonnées, puis les demandes suivantes en aperçu. Fondateur : 39,98 €/an à vie pour les 20 premiers de chaque métier. Standard : 79,98 €/an. Les deux formules payantes donnent toutes les demandes avec les coordonnées, le téléphone et le lien vers le site sur la fiche, le bouton Contacter, une place avant les fiches gratuites et les statistiques de visites. Pour les hôtes, l'accès à ces annuaires est gratuit (consulter + contacter directement, sans commission).</div>
           </div>
           <div class="faq-item">
             <div class="faq-q">Les prix affichés incluent-ils la TVA ? <span class="faq-ic"><i class="ph-bold ph-caret-down"></i></span></div>

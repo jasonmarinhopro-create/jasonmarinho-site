@@ -8,6 +8,7 @@ import MaFicheDepannage from './MaFicheDepannage'
 import type { ViewsTrend } from '@/lib/pros/views'
 import { getViewsTrendCached } from '@/lib/pros/views-cached'
 import { Suspense } from 'react'
+import FicheVisibilite from '@/components/pros/FicheVisibilite'
 import { SuiviActivitePanel } from '@/components/pros/SuiviActivite'
 import { ProStatsTeaser, StatsTeaserSkeleton } from '@/components/pros/stats/StatsTeaser'
 
@@ -84,27 +85,30 @@ export default async function Page({ searchParams }: PageProps) {
   const daysActive = Math.max(1, Math.floor((Date.now() - createdAt.getTime()) / 86400000))
 
   return (
-    <MaFicheDepannage
-      pro={pro}
-      kpis={{
-        views: pro.views_count ?? 0,
-        contacts: pro.contacts_count ?? 0,
-        clics: (pro.site_clicks_count ?? 0) + (pro.instagram_clicks_count ?? 0),
-        daysActive,
-      }}
-      isAdminPreview={isAdminPreview}
-      paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
-      viewsTrend={viewsTrend}
-      statsSlot={
-        <Suspense fallback={<StatsTeaserSkeleton />}>
-          <ProStatsTeaser metier="depannage" fiche={pro} db={admin} isAdminPreview={isAdminPreview} />
-        </Suspense>
-      }
-      adminSlot={isAdminPreview ? (
-        <Suspense fallback={null}>
-          <SuiviActivitePanel kind="depannage" proId={pro.id} />
-        </Suspense>
-      ) : null}
-    />
+    <>
+      <FicheVisibilite fiche={pro} />
+      <MaFicheDepannage
+        pro={pro}
+        kpis={{
+          views: pro.views_count ?? 0,
+          contacts: pro.contacts_count ?? 0,
+          clics: (pro.site_clicks_count ?? 0) + (pro.instagram_clicks_count ?? 0),
+          daysActive,
+        }}
+        isAdminPreview={isAdminPreview}
+        paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
+        viewsTrend={viewsTrend}
+        statsSlot={
+          <Suspense fallback={<StatsTeaserSkeleton />}>
+            <ProStatsTeaser metier="depannage" fiche={pro} db={admin} isAdminPreview={isAdminPreview} />
+          </Suspense>
+        }
+        adminSlot={isAdminPreview ? (
+          <Suspense fallback={null}>
+            <SuiviActivitePanel kind="depannage" proId={pro.id} />
+          </Suspense>
+        ) : null}
+      />
+    </>
   )
 }

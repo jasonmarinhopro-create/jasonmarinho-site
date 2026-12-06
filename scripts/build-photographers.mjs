@@ -85,7 +85,8 @@ async function fetchActive() {
   }
   const data = await res.json()
   console.log(`[build-photographers] ${data.length} photographe(s) actif(s)`)
-  return data
+  // Offre du 06/12/2026 : fiches payantes (Fondateur, Standard) avant les gratuites
+  return [...data].sort((a, b) => (a.tier === 'gratuit') - (b.tier === 'gratuit'))
 }
 
 // Recommandations d'hôtes (badge « Recommandé par N hôtes »). Fail-safe :
@@ -290,6 +291,7 @@ ${ficheV3Html({
   sub: `${mShort} · ${p.ville}`,
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/photographes', label: 'Photographes et vidéastes LCD' }, { label: displayName }],
   badges: [
+    p.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
     p.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${p.reco_count} hôte${p.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     p.specialite ? { icon: 'ph-sparkle', label: p.specialite } : null,
     { icon: 'ph-handshake', label: 'Sans commission' },
@@ -315,6 +317,7 @@ ${ficheV3Html({
   reseauxHtml: proReseauxHtml(reseaux),
   reseaux,
   telHtml: telHtml(p.telephone, firstName), telHref: telHref(p.telephone),
+  demandeHref: p.tier === 'gratuit' ? `/trouver-un-pro?metier=photographe${p.ville ? `&ville=${encodeURIComponent(p.ville)}` : ''}` : null,
   besoins,
   placeholder: 'Ville, dates, style recherché, nombre de pièces…',
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=photographer&id=${p.id}`, label: 'Recommande-le aux autres hôtes' },
@@ -416,7 +419,7 @@ export function buildAnnuaireListPage(items) {
   const { byPro, counts } = cityCoverage(ROOT, cfg.prefix, items)
   const itemsHtml = items.length === 0
     ? emptyHtml(cfg)
-    : `<div class="grid">${[...items].sort((a, b) => completude(b) - completude(a)).map(p => {
+    : `<div class="grid">${[...items].sort((a, b) => ((a.tier === 'gratuit') - (b.tier === 'gratuit')) || completude(b) - completude(a)).map(p => {
         const displayName = nomAffiche(p.pseudo || p.full_name)
         const des = prixDes(p.formules, p.tarif_min)
         const tarif = des ?? fmtTarif(p)

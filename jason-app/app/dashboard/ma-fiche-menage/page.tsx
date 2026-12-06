@@ -7,6 +7,7 @@ import MaFicheMenage from './MaFicheMenage'
 import type { ViewsTrend } from '@/lib/pros/views'
 import { getViewsTrendCached } from '@/lib/pros/views-cached'
 import { Suspense } from 'react'
+import FicheVisibilite from '@/components/pros/FicheVisibilite'
 import { SuiviActivitePanel } from '@/components/pros/SuiviActivite'
 import { ProStatsTeaser, StatsTeaserSkeleton } from '@/components/pros/stats/StatsTeaser'
 
@@ -83,27 +84,30 @@ export default async function Page({ searchParams }: PageProps) {
   const daysActive = Math.max(1, Math.floor((Date.now() - createdAt.getTime()) / 86400000))
 
   return (
-    <MaFicheMenage
-      cleaner={cleaner}
-      kpis={{
-        views: cleaner.views_count ?? 0,
-        contacts: cleaner.contacts_count ?? 0,
-        clics: (cleaner.site_clicks_count ?? 0) + (cleaner.instagram_clicks_count ?? 0),
-        daysActive,
-      }}
-      isAdminPreview={isAdminPreview}
-      paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
-      viewsTrend={viewsTrend}
-      statsSlot={
-        <Suspense fallback={<StatsTeaserSkeleton />}>
-          <ProStatsTeaser metier="menage" fiche={cleaner} db={admin} isAdminPreview={isAdminPreview} />
-        </Suspense>
-      }
-      adminSlot={isAdminPreview ? (
-        <Suspense fallback={null}>
-          <SuiviActivitePanel kind="cleaner" proId={cleaner.id} />
-        </Suspense>
-      ) : null}
-    />
+    <>
+      <FicheVisibilite fiche={cleaner} />
+      <MaFicheMenage
+        cleaner={cleaner}
+        kpis={{
+          views: cleaner.views_count ?? 0,
+          contacts: cleaner.contacts_count ?? 0,
+          clics: (cleaner.site_clicks_count ?? 0) + (cleaner.instagram_clicks_count ?? 0),
+          daysActive,
+        }}
+        isAdminPreview={isAdminPreview}
+        paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
+        viewsTrend={viewsTrend}
+        statsSlot={
+          <Suspense fallback={<StatsTeaserSkeleton />}>
+            <ProStatsTeaser metier="menage" fiche={cleaner} db={admin} isAdminPreview={isAdminPreview} />
+          </Suspense>
+        }
+        adminSlot={isAdminPreview ? (
+          <Suspense fallback={null}>
+            <SuiviActivitePanel kind="cleaner" proId={cleaner.id} />
+          </Suspense>
+        ) : null}
+      />
+    </>
   )
 }
