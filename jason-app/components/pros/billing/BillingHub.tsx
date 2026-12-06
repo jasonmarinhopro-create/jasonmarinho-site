@@ -61,7 +61,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
       <div style={s.wrap}>
         <div style={{ ...s.card, padding: 28 }}>
           <div style={s.cardTitle}>Les devis arrivent très bientôt</div>
-          <p style={s.muted}>L&apos;outil est prêt, il reste une mise à jour technique à faire de notre côté. Reviens dans quelques heures.</p>
+          <p style={s.muted}>L&apos;outil est prêt, il reste une mise à jour technique à faire de mon côté. Reviens dans quelques heures.</p>
         </div>
       </div>
     )

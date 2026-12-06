@@ -1,6 +1,6 @@
 // Tarifs officiels de la taxe de séjour (DGFiP, données DELTA, open data
 // data.economie.gouv.fr, jeu delta_deliberation_ts_tarif0, Licence Ouverte
-// 2.0) pour les communes de nos pages de ville (17/10/2026). Lancé par le
+// 2.0) pour les communes de mes pages de ville (17/10/2026). Lancé par le
 // workflow « Taxe de séjour officielle » : l'environnement de Claude ne joint
 // pas ce site. Écrit scripts/data/taxe-sejour-officielle.json (données
 // publiques seulement), lu par scripts/inject-taxe-villes.mjs.

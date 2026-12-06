@@ -649,7 +649,7 @@ export const PAGES = [
     etapes: [
       { t: 'Crée ton compte gratuit', d: 'puis cherche ta ville ou ton quartier : tu vois tout de suite l\'occupation et le prix moyen du marché.' },
       { t: 'Teste ton adresse dans le Rentalizer', d: 'avec le bon nombre de chambres et de voyageurs. Compare l\'estimation à tes propres chiffres ou au loyer d\'une location classique.' },
-      { t: 'Recoupe avec nos outils gratuits', d: 'le <a href="/services/simulateurs/revenus-lcd">simulateur de revenus</a> et la <a href="/services/actualites">réglementation de ta ville</a> (90 jours, changement d\'usage) avant toute décision.' },
+      { t: 'Recoupe avec mes outils gratuits', d: 'le <a href="/services/simulateurs/revenus-lcd">simulateur de revenus</a> et la <a href="/services/actualites">réglementation de ta ville</a> (90 jours, changement d\'usage) avant toute décision.' },
     ],
     tableau: {
       titre: 'AirDNA est-il fait <em>pour toi</em> ?',

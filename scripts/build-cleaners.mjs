@@ -348,7 +348,7 @@ ${ficheV3Html({
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=cleaner&id=${c.id}`, label: 'Recommande-la aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le guide ménage ${deVille(g?.label ?? c.ville)}` } : null,
   annuaire: { href: '/annuaires/menage', label: 'Toutes les équipes de ménage' },
-  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de notre part.`,
+  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
 })}
 
 <script>

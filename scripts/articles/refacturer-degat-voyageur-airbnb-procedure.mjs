@@ -22,7 +22,7 @@ export default {
           'Étape 3 : indiquer le montant (devis artisan ou prix neuf de l\'objet, justifié par facture/lien)',
           'Étape 4 : le voyageur a 24 h pour accepter, refuser, ou contre-proposer. S\'il refuse, escalade Airbnb',
           'Étape 5 : Airbnb arbitre en 3-5 jours sur dossier. Verdict basé sur tes preuves photo + facture',
-          'Important : tes photos d\'inventaire doivent être DATÉES (cf. notre article sur l\'inventaire photo)',
+          'Important : tes photos d\'inventaire doivent être DATÉES (cf. mon article sur l\'inventaire photo)',
         ]},
         { type: 'tip', text: 'AirCover couvre les dégâts au logement et au mobilier, MAIS PAS la perte de revenu si tu ne peux pas relouer. Pour la perte d\'exploitation, c\'est ton assurance LCD qui couvre.' },
       ],

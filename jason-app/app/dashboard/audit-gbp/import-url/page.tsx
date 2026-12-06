@@ -38,7 +38,7 @@ export default async function ImportUrlPage() {
                 <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>en collant ton URL.</em>
               </h1>
               <p style={s.heroDesc}>
-                Donne-nous le lien Google Maps de ta fiche : on récupère officiellement
+                Donne-moi le lien Google Maps de ta fiche : je récupère officiellement
                 via l'API Google les infos clés (nom, catégorie, note, avis, horaires…)
                 et on pré-remplit les questions correspondantes.
               </p>

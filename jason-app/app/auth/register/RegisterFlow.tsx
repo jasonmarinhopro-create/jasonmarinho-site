@@ -432,7 +432,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                       {loading ? 'Création en cours…' : <>Créer mon compte gratuit <ArrowRight size={16} weight="bold" /></>}
                     </button>
                     <p className="rf-d" style={{ margin: 0, fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
-                      Tes données restent chez nous, voir la <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">politique de confidentialité</a>.
+                      Tes données restent sur la plateforme, voir la <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">politique de confidentialité</a>.
                     </p>
                     {/* Téléphone : Driing et confidentialité sur une seule ligne sous le bouton */}
                     <p className="rf-m" style={{ margin: 0, justifyContent: 'center', flexWrap: 'wrap', gap: '4px 12px', fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
@@ -495,7 +495,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                   </p>
                 ) : (
                   <p style={{ margin: 0, fontSize: 15, color: C.doux, lineHeight: 1.6 }}>
-                    L’e-mail de confirmation n’est pas parti tout de suite. Réessaie dans une minute avec le bouton ci-dessous, ou <a className="rf-link" href="https://jasonmarinho.com/contact">écris-nous</a> et on débloque ton accès.
+                    L’e-mail de confirmation n’est pas parti tout de suite. Réessaie dans une minute avec le bouton ci-dessous, ou <a className="rf-link" href="https://jasonmarinho.com/contact">écris-moi</a> et on débloque ton accès.
                   </p>
                 )}
               </div>

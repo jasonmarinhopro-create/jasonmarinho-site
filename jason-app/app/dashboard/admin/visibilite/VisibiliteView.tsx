@@ -47,9 +47,9 @@ export default function VisibiliteView({ data, tab }: { data: VisibilityData; ta
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 20 }}>
       <AdminHero
         section="Visibilité"
-        title="Où l'on nous trouve,"
+        title="Où l'on me trouve,"
         em="recherche par recherche"
-        desc="Les recherches où Google montre nos pages et nos fiches pros, à quelle place, et d'où viennent les visiteurs du site (Google, IA, réseaux)."
+        desc="Les recherches où Google montre mes pages et mes fiches pros, à quelle place, et d'où viennent les visiteurs du site (Google, IA, réseaux)."
         aside={
           <div style={adminAsideCard}>
             <span style={asideLabel}><GoogleLogo size={15} weight="bold" color={ACCENT} /> Clics depuis Google</span>
@@ -102,7 +102,7 @@ export default function VisibiliteView({ data, tab }: { data: VisibilityData; ta
         </Banner>
       )}
       {!data.visits.ok && (tab === 'visiteurs' || tab === 'ensemble') && (
-        <Banner tone="warn" title="Nos mesures de visites sont indisponibles">{data.visits.error}</Banner>
+        <Banner tone="warn" title="Mes mesures de visites sont indisponibles">{data.visits.error}</Banner>
       )}
       {!data.pros.ok && (tab === 'fiches' || tab === 'pagespros') && (
         <Banner tone="warn" title="Les fiches pros n'ont pas pu être lues">{data.pros.error}</Banner>
@@ -150,8 +150,8 @@ function Ensemble({ d, days, gscOk, visitsOk, moreHref }: { d: EnsembleData; day
         <StatCard icon={<GoogleLogo size={18} weight="bold" />} label="Clics depuis Google" value={gscOk ? fmtInt(d.clicks) : '–'}
           delta={gscOk ? <PctDelta pct={d.clicksPct} suffix="vs période d'avant" /> : null}
           sub={gscOk ? `${plural(d.impressions, 'affichage')} dans les résultats` : 'Google indisponible'} />
-        <StatCard icon={<Trophy size={18} weight="bold" />} label="Nos pages en première page" value={gscOk ? fmtInt(d.firstPage) : '–'}
-          sub={gscOk ? `recherches dans les 10 premiers, sur ${plural(d.queriesTotal - d.brandQueries, 'recherche')} (hors notre nom)` : 'Google indisponible'} />
+        <StatCard icon={<Trophy size={18} weight="bold" />} label="Mes pages en première page" value={gscOk ? fmtInt(d.firstPage) : '–'}
+          sub={gscOk ? `recherches dans les 10 premiers, sur ${plural(d.queriesTotal - d.brandQueries, 'recherche')} (hors mon nom)` : 'Google indisponible'} />
         <StatCard icon={<Camera size={18} weight="bold" />} label="Fiches pros en première page" value={gscOk ? fmtInt(d.prosFirstPage) : '–'}
           sub={`sur ${plural(d.prosOnline, 'fiche')} en ligne, selon leur recherche principale`} />
         <StatCard icon={<Footprints size={18} weight="bold" />} label="Visiteurs du site" value={d.visitors === null ? '–' : fmtInt(d.visitors)}
@@ -165,7 +165,7 @@ function Ensemble({ d, days, gscOk, visitsOk, moreHref }: { d: EnsembleData; day
             <span style={v.icon}><GoogleLogo size={18} weight="bold" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <h2 style={v.title}>Google, sur {days} jours</h2>
-              <p style={v.sub}>Clics jour par jour, et la place de nos pages sur chaque recherche</p>
+              <p style={v.sub}>Clics jour par jour, et la place de mes pages sur chaque recherche</p>
             </div>
           </header>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 36px', alignItems: 'stretch' }}>
@@ -174,12 +174,12 @@ function Ensemble({ d, days, gscOk, visitsOk, moreHref }: { d: EnsembleData; day
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14, padding: '16px 18px', borderRadius: 14, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
               <div>
-                <span style={v.colHead}>Nos {fmtInt(totalBuckets)} recherches, par place</span>
-                <p style={{ ...v.sub, marginTop: 4 }}>Chaque recherche compte une fois, à la place moyenne de notre meilleure page</p>
+                <span style={v.colHead}>Mes {fmtInt(totalBuckets)} recherches, par place</span>
+                <p style={{ ...v.sub, marginTop: 4 }}>Chaque recherche compte une fois, à la place moyenne de ma meilleure page</p>
               </div>
               <BucketBar counts={d.buckets} keys={PLACE_KEYS} height={16} />
               <p style={{ ...v.text, fontSize: 13.5 }}>
-                <strong style={{ color: 'var(--text)' }}>{fmtInt(firstPageAll)}</strong> en première page, dont {fmtInt(d.brandQueries)} sur notre nom.
+                <strong style={{ color: 'var(--text)' }}>{fmtInt(firstPageAll)}</strong> en première page, dont {fmtInt(d.brandQueries)} sur mon nom.
               </p>
             </div>
           </div>
@@ -190,15 +190,15 @@ function Ensemble({ d, days, gscOk, visitsOk, moreHref }: { d: EnsembleData; day
         <div style={v.grid2}>
           <QueryList
             icon={<Trophy size={18} weight="bold" />}
-            title="Nos pages en tête"
-            sub="Recherches où nous sortons dans les 3 premiers, hors recherches sur notre nom"
+            title="Mes pages en tête"
+            sub="Recherches où je sors dans les 3 premiers, hors recherches sur mon nom"
             list={d.top}
             empty="Aucune recherche dans les 3 premiers pour l'instant."
             moreHref={moreHref}
           />
           <QueryList
             icon={<MagnifyingGlass size={18} weight="bold" />}
-            title="Nos pages à un pas de la première page"
+            title="Mes pages à un pas de la première page"
             sub="Entre la 11e et la 20e place : une page mieux faite ou un article sur le sujet peut suffire à passer devant."
             list={d.nearly}
             empty="Aucune recherche entre la 11e et la 20e place."

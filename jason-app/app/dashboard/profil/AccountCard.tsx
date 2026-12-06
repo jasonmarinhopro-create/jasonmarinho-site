@@ -23,7 +23,7 @@ export default function AccountCard({ email, google = false, initialIdentities =
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('google') === 'echec') {
-      setGError('L’association avec Google n’a pas abouti. Si ce compte Google sert déjà à un autre compte, connecte-toi avec lui ou écris-nous.')
+      setGError('L’association avec Google n’a pas abouti. Si ce compte Google sert déjà à un autre compte, connecte-toi avec lui ou écris-moi.')
     }
     if (!initialIdentities) createClient().auth.getUserIdentities().then(({ data }) => setIdentities(data?.identities ?? []))
   }, [initialIdentities])

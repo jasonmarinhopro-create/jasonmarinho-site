@@ -129,7 +129,7 @@ export default function DashboardError({ error, reset, label }: Props) {
           </p>
         )}
         {!connue && d.relanceAuto && !revenue && essais >= ESSAIS_MAX && (
-          <p style={s.rebours}>La vérification automatique s’est arrêtée. Réessaie quand tu veux, ou écris-nous.</p>
+          <p style={s.rebours}>La vérification automatique s’est arrêtée. Réessaie quand tu veux, ou écris-moi.</p>
         )}
 
         <div style={s.actions}>
@@ -143,12 +143,12 @@ export default function DashboardError({ error, reset, label }: Props) {
           </Link>
           <a href={mailto} style={s.btnGhost}>
             <EnvelopeSimple size={15} />
-            Nous écrire
+            M’écrire
           </a>
         </div>
 
         {error.digest && !connue?.hideDigest && (
-          <p style={s.code}>Code à nous donner si tu nous écris : <span style={s.digest}>{error.digest}</span></p>
+          <p style={s.code}>Code à me donner si tu m’écris : <span style={s.digest}>{error.digest}</span></p>
         )}
       </div>
     </div>

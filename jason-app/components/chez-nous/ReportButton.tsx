@@ -72,7 +72,7 @@ export default function ReportButton({ postId, replyId }: Props) {
             ) : (
               <>
                 <p style={s.intro}>
-                  Aide-nous à garder Entre Hôtes propre et utile.
+                  Aide-moi à garder Entre Hôtes propre et utile.
                 </p>
 
                 <div style={s.reasons}>

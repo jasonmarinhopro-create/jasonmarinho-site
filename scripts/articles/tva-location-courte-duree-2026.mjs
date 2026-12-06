@@ -49,7 +49,7 @@ export default {
           'Si tu as plusieurs logements para-hôteliers dans la même activité, leurs chiffres d\'affaires s\'additionnent',
           'Un logement para-hôtelier seul dépasse rarement 85 000 € : le seuil concerne surtout les maisons d\'hôtes de 4 chambres et plus et les grands gîtes avec services',
         ]},
-        { type: 'p', text: 'Pour le détail des services et des exemples chiffrés, lis notre article sur <a href="/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail" style="color:var(--g);font-weight:500">la TVA et le petit-déjeuner en LCD</a>, ou teste ta situation avec le <a href="/services/simulateurs/franchise-tva-lcd" style="color:var(--g);font-weight:500">simulateur de franchise TVA</a>.' },
+        { type: 'p', text: 'Pour le détail des services et des exemples chiffrés, lis mon article sur <a href="/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail" style="color:var(--g);font-weight:500">la TVA et le petit-déjeuner en LCD</a>, ou teste ta situation avec le <a href="/services/simulateurs/franchise-tva-lcd" style="color:var(--g);font-weight:500">simulateur de franchise TVA</a>.' },
       ],
     },
     {

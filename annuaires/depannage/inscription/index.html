@@ -864,7 +864,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     fetch(C.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()), signal: ctrl.signal })
       .then(function(r){ clearTimeout(timer); return r.json().catch(function(){ return {}; }).then(function(b){ if (!r.ok) { var e = new Error(b.error || 'Le serveur n’a pas pu enregistrer ta fiche. Réessaie dans un instant.'); e.champ = b.champ || (b.placesEpuisees ? 'formule' : null); throw e; } return b; }); })
       .then(function(b){
-        if (!(gratuit() ? b.loginUrl : b.checkoutUrl)) throw new Error(gratuit() ? 'Ta fiche est créée : connecte-toi sur app.jasonmarinho.com avec ton e-mail et ton mot de passe.' : 'Le paiement n’a pas pu être préparé. Écris-nous à contact@jasonmarinho.com, on règle ça vite.');
+        if (!(gratuit() ? b.loginUrl : b.checkoutUrl)) throw new Error(gratuit() ? 'Ta fiche est créée : connecte-toi sur app.jasonmarinho.com avec ton e-mail et ton mot de passe.' : 'Le paiement n’a pas pu être préparé. Écris-moi à contact@jasonmarinho.com, je règle ça vite.');
         finished = true; clearDraft();
         if (!b.photoSig || !photos.length) return b;
         // Photos une par une (la dernière prise en compte si une échoue : le reste suit)

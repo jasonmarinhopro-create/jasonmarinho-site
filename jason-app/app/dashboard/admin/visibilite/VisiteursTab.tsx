@@ -59,10 +59,10 @@ export default function VisiteursTab({ d }: { d: VisiteursData }) {
           <section style={v.card}>
             <header style={v.head}>
               <span style={v.icon}><Compass size={18} weight="bold" /></span>
-              <h2 style={{ ...v.title, flex: 1 }}>Comment ils nous trouvent</h2>
+              <h2 style={{ ...v.title, flex: 1 }}>Comment ils me trouvent</h2>
               <ChipGroup label="Vue" value={srcMode} onChange={setSrcMode} options={[{ key: 'canaux', label: 'Canaux' }, { key: 'sites', label: 'Sites' }]} />
             </header>
-            <Bars list={srcMode === 'canaux' ? s.sources : s.sites} empty={srcMode === 'sites' ? 'Aucun site ne nous a envoyé de visiteur.' : 'Aucune visite.'} />
+            <Bars list={srcMode === 'canaux' ? s.sources : s.sites} empty={srcMode === 'sites' ? 'Aucun site ne m’a envoyé de visiteur.' : 'Aucune visite.'} />
           </section>
           <section style={v.card}>
             <header style={v.head}>

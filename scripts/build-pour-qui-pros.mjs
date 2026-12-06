@@ -72,7 +72,7 @@ const PHOTO = {
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des photographes et vidéastes (recherche par ville, y compris les villes que tu couvres, et filtres photo, vidéo ou drone), par la page « Photographe à » ta ville (${VILLES} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 photographes les plus proches.`],
     ['Et si je n’ai pas encore mes photos sous la main ?', 'Pas de souci : ta fiche est en ligne dès le paiement avec tes initiales, et tu ajoutes tes photos, tes formules et tes villes ensuite depuis ton espace.'],
     ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site et ton Instagram, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
-    ['Le lien vers mon site compte-t-il pour Google ?', 'Oui : le lien de ta fiche vers ton site ou ton portfolio est un lien classique (dofollow), et ta fiche est déclarée à Google dans notre plan du site.'],
+    ['Le lien vers mon site compte-t-il pour Google ?', 'Oui : le lien de ta fiche vers ton site ou ton portfolio est un lien classique (dofollow), et ta fiche est déclarée à Google dans mon plan du site.'],
   ],
 }
 
@@ -649,7 +649,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
   <div class="s-in">
     <div class="sec-head">
       <span class="lbl">Questions fréquentes</span>
-      <h2>Ce qu’on nous demande <em>souvent</em></h2>
+      <h2>Ce qu’on me demande <em>souvent</em></h2>
     </div>
     <div class="faq-grid">
       ${cfg.faq.map(([q, a]) => `<div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n      ')}

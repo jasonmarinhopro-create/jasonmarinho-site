@@ -88,7 +88,7 @@ export default function SOSFeedbackBlock({ scenario, channel }: Props) {
         <div style={s.intro}>
           <strong style={{ color: 'var(--text)' }}>Ce scénario t&apos;a aidé ?</strong>
           <span style={{ marginLeft: '6px' }}>
-            Aide-nous à l&apos;améliorer pour les autres hôtes.
+            Aide-moi à l&apos;améliorer pour les autres hôtes.
           </span>
         </div>
         <div style={s.buttons}>

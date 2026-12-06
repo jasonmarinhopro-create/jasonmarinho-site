@@ -27,7 +27,7 @@ export default {
           'Il envoie une photo ou un message quand c\'est réparé.',
           'Il sait que ton prochain voyageur arrive à heure fixe.',
         ] },
-        { type: 'p', text: "Si tu as une boîte à clés ou une serrure connectée, c'est un vrai atout pour les interventions sans toi : voir notre comparatif sur <a href=\"/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee\" style=\"color:var(--g);font-weight:500\">la boîte à clés et la serrure connectée</a>." },
+        { type: 'p', text: "Si tu as une boîte à clés ou une serrure connectée, c'est un vrai atout pour les interventions sans toi : voir mon comparatif sur <a href=\"/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee\" style=\"color:var(--g);font-weight:500\">la boîte à clés et la serrure connectée</a>." },
       ],
     },
     {

@@ -476,7 +476,7 @@ a.dm-city:hover{border-color:var(--g)}
       <div>
         <div class="eye"><span class="live" aria-hidden="true"></span>Transparence · chiffres en direct</div>
         <h1>La visibilité du site, <em>en chiffres réels</em></h1>
-        <p class="lead">Ce que jasonmarinho.com reçoit vraiment de Google et des hôtes, mis à jour chaque jour. Données de Google Search Console et notre propre mesure des visites : rien d’arrondi, rien de caché.</p>
+        <p class="lead">Ce que jasonmarinho.com reçoit vraiment de Google et des hôtes, mis à jour chaque jour. Données de Google Search Console et ma propre mesure des visites : rien d’arrondi, rien de caché.</p>
       </div>
       <div class="grow" data-grow hidden><b data-grow-n></b><span data-grow-l></span></div>
     </div>
@@ -484,7 +484,7 @@ a.dm-city:hover{border-color:var(--g)}
     <div class="k4">
       <div class="k"><span class="k-l">Affichages Google&nbsp;·&nbsp;28&nbsp;j <span class="tip" tabindex="0" role="button" aria-label="Ce que veut dire ce chiffre">?<span class="tip-b" role="tooltip">Une page du site est apparue dans les résultats de Google pour une recherche. Ce n’est pas une visite : c’est la vitrine qui passe devant les yeux.</span></span></span><b data-k="imp"><span class="sk"></span></b><small data-d="imp" hidden></small></div>
       <div class="k"><span class="k-l">Clics depuis Google&nbsp;·&nbsp;28&nbsp;j <span class="tip" tabindex="0" role="button" aria-label="Ce que veut dire ce chiffre">?<span class="tip-b" role="tooltip">Quelqu’un a cliqué sur une page du site depuis Google. Les visites venues de Facebook, des e-mails ou d’un lien direct n’y sont pas : elles sont dans les visiteurs.</span></span></span><b data-k="clk"><span class="sk"></span></b><small data-d="clk" hidden></small><em class="k-s" data-f="ctr"></em></div>
-      <div class="k"><span class="k-l">Visiteurs du site&nbsp;·&nbsp;30&nbsp;j <span class="tip" tabindex="0" role="button" aria-label="Ce que veut dire ce chiffre">?<span class="tip-b" role="tooltip">Une visite du site, comptée par notre propre mesure, sans cookie publicitaire ni adresse IP gardée.</span></span></span><b data-k="vis"><span class="sk"></span></b><small data-d="vis" hidden></small></div>
+      <div class="k"><span class="k-l">Visiteurs du site&nbsp;·&nbsp;30&nbsp;j <span class="tip" tabindex="0" role="button" aria-label="Ce que veut dire ce chiffre">?<span class="tip-b" role="tooltip">Une visite du site, comptée par ma propre mesure, sans cookie publicitaire ni adresse IP gardée.</span></span></span><b data-k="vis"><span class="sk"></span></b><small data-d="vis" hidden></small></div>
       <a class="k k-dm" href="#demandes"><span class="k-l" data-k-dm-l>Demandes d’hôtes</span><b data-k="dm"><span class="sk"></span></b><em class="k-s" data-dm-last hidden></em><i class="ph-bold ph-arrow-down k-go" aria-hidden="true"></i></a>
     </div>
     <div class="hx-foot"><div class="hx-fl"><span data-chart-cur hidden></span><span class="hx-hint" data-chart-hint hidden><span class="s">Passe la souris sur un mois pour voir ses chiffres.</span><span class="t">Touche un mois pour voir ses chiffres.</span></span></div><div class="upd" data-upd>Chargement des chiffres…</div></div>
@@ -1052,7 +1052,7 @@ a.dm-city:hover{border-color:var(--g)}
       numBox(n(p.impressions), 'affichages dans Google', prev) +
       numBox(n(p.clicks), 'clics depuis Google', p.impressions ? pf.format(p.clicks / p.impressions * 100) + ' % des affichages' : '') +
       numBox(p.place === null ? '–' : pf.format(p.place), 'place moyenne', p.place === null ? '' : (p.place <= 10 ? 'en première page' : 'page ' + Math.ceil(p.place / 10) + ' de Google')) +
-      numBox(n(p.visitors), 'visiteurs sur 30 jours', 'notre mesure, toutes sources') +
+      numBox(n(p.visitors), 'visiteurs sur 30 jours', 'ma mesure, toutes sources') +
       '</div>';
     if (p.queries && p.queries.length) {
       h += '<ul class="vp-q"><p>Recherches qui l’affichent</p>' + p.queries.map(function(q){

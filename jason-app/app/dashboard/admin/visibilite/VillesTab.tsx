@@ -43,9 +43,9 @@ export default function VillesTab({ d }: { d: VillesData }) {
       <section style={v.card}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 40px', alignItems: 'flex-end' }}>
           <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h2 style={v.title}>Les {fmtInt(d.items.length)} villes où Google montre nos pages</h2>
+            <h2 style={v.title}>Les {fmtInt(d.items.length)} villes où Google montre mes pages</h2>
             <p style={v.text}>
-              Pages Ménage, Photographe, Dépannage et Devenir hôte, regroupées par ville. Les villes où Google nous montre déjà sont celles où recruter des pros : une fiche y sera vue plus vite.
+              Pages Ménage, Photographe, Dépannage et Devenir hôte, regroupées par ville. Les villes où Google me montre déjà sont celles où recruter des pros : une fiche y sera vue plus vite.
               {withoutPros > 0 && <> <strong style={{ color: 'var(--text)' }}>{fmtInt(withoutPros)}</strong> n&apos;ont encore aucun pro inscrit.</>}
             </p>
             <Link href="/dashboard/admin/prospection" style={{ ...v.btnPrimary, alignSelf: 'flex-start' }}>

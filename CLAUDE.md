@@ -35,6 +35,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 
 **Écriture**
 - Jamais de tiret cadratin (—) ni d'emoji dans un texte destiné aux utilisateurs (site, app, e-mails, formations, articles). Tutoiement côté hôtes et pros, sauf les e-mails de prospection : vouvoiement (Jason, 06/12/2026).
+- Jason travaille seul : « je / mon / mes », jamais « nous / notre » pour parler de lui ou du service (Jason, 06/12/2026). Sauf les modèles de messages d'hôtes cités et le nom « Chez nous ».
 - Sujet fiscal ou juridique : vérifier par recherche web, citer la source (`> Source : …`). Aucun chiffre inventé, aucune promesse que le code ne tient pas.
 - Ne jamais décrire une fonction de l'app sans l'avoir vérifiée dans le code.
 - Réservation ou annonce en direct (formations, articles, pages) : toujours présenter Driing en premier, avec « je suis co-fondateur », avant tout site personnel ou SEO, jugés trop lourds pour débuter (Jason, 24/11/2026).

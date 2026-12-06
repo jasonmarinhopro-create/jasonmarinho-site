@@ -268,7 +268,7 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
             <div style={{ padding: '14px 18px', borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={g.cardHead2}>
                 <span style={g.step}>3</span>
-                <strong style={g.cardTitle}>Nos pages qui lui répondent</strong>
+                <strong style={g.cardTitle}>Mes pages qui lui répondent</strong>
                 <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>{res.resources.length ? `les 2 premières vont en tête du commentaire` : ''}</span>
               </div>
               {res.resources.length ? res.resources.map((r, i) => {

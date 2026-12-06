@@ -33,8 +33,8 @@ export default function RecherchesTab({ d }: { d: RecherchesData }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 40px', alignItems: 'flex-end' }}>
           <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div>
-              <h2 style={v.title}>Les {fmtInt(d.total)} recherches où Google nous montre</h2>
-              <p style={{ ...v.sub, marginTop: 3 }}>Tout le site, à la place moyenne de notre meilleure page sur chaque recherche, dont {fmtInt(d.brand)} sur notre nom.</p>
+              <h2 style={v.title}>Les {fmtInt(d.total)} recherches où Google me montre</h2>
+              <p style={{ ...v.sub, marginTop: 3 }}>Tout le site, à la place moyenne de ma meilleure page sur chaque recherche, dont {fmtInt(d.brand)} sur mon nom.</p>
             </div>
             <BucketBar counts={d.buckets} keys={PLACE_KEYS} height={16} />
           </div>
@@ -62,7 +62,7 @@ export default function RecherchesTab({ d }: { d: RecherchesData }) {
           ]} />
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13.5, color: 'var(--text-2)', cursor: 'pointer' }}>
             <input type="checkbox" checked={hideBrand} onChange={e => { setHideBrand(e.target.checked); reset() }} style={{ width: 16, height: 16, accentColor: 'var(--accent-text)' }} />
-            Masquer les recherches sur notre nom
+            Masquer les recherches sur mon nom
           </label>
         </div>
 
@@ -84,7 +84,7 @@ export default function RecherchesTab({ d }: { d: RecherchesData }) {
                 <span className="vis-grow" style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', overflowWrap: 'anywhere' }}>{x.query}</span>
                   {x.isNew && <span style={badge(ACCENT)}>nouvelle</span>}
-                  {x.brand && <span style={badge('var(--text-3)')}>notre nom</span>}
+                  {x.brand && <span style={badge('var(--text-3)')}>mon nom</span>}
                 </span>
                 <Num label="Évolution"><PlaceDelta delta={x.delta} /></Num>
                 <span className="vis-main" style={{ fontSize: 12.5, color: 'var(--text-3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }} title={x.mainPath ?? undefined}>

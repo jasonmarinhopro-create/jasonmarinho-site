@@ -23,7 +23,7 @@ export default {
           'Salariés d\'entreprises sans CSE via des dispositifs employeur direct',
         ]},
         { type: 'p', text: 'Cette clientèle a un profil très intéressant pour la LCD : française, planifie ses vacances à l\'avance, cherche du séjour classique (pas de fête, pas de dégradation), et son budget vacances est en partie déjà payé. En clair, un voyageur qui utilise ses chèques-vacances va souvent chercher un séjour un peu plus long, un peu mieux équipé, et il est plus enclin à réserver hors saison. C\'est donc un vrai levier pour <a href="/blog/basse-saison-location-courte-duree-strategies-reservations" style="color:var(--g);font-weight:500">remplir tes périodes creuses en LCD</a>, notamment mai, juin, septembre et octobre.' },
-        { type: 'tip', text: 'Les seniors qui touchent l\'aide ANCV Seniors partent presque exclusivement hors saison, quand tes tarifs baissent naturellement. Accepter les chèques-vacances est un des moyens les plus simples de capter cette clientèle, complémentaire aux six actions détaillées dans notre guide dédié aux voyageurs seniors en LCD.' },
+        { type: 'tip', text: 'Les seniors qui touchent l\'aide ANCV Seniors partent presque exclusivement hors saison, quand tes tarifs baissent naturellement. Accepter les chèques-vacances est un des moyens les plus simples de capter cette clientèle, complémentaire aux six actions détaillées dans mon guide dédié aux voyageurs seniors en LCD.' },
       ],
     },
     {
@@ -37,7 +37,7 @@ export default {
           'Coordonnées bancaires professionnelles pour recevoir les remboursements',
           'Statut LMNP suffisant, pas besoin d\'être loueur professionnel',
         ]},
-        { type: 'p', text: 'Le classement en meublé de tourisme est de loin le point le plus structurant. Il te coûte entre 100 et 250 euros par visite d\'un organisme accrédité, s\'obtient en quelques semaines et donne accès à d\'autres avantages fiscaux, notamment l\'abattement micro-BIC majoré. Notre article dédié au <a href="/blog/erp-classement-meuble-tourisme-lcd" style="color:var(--g);font-weight:500">classement meublé de tourisme et statut ERP en LCD</a> détaille les cas où ça vaut vraiment le coup, en incluant justement l\'accès au réseau ANCV comme argument.' },
+        { type: 'p', text: 'Le classement en meublé de tourisme est de loin le point le plus structurant. Il te coûte entre 100 et 250 euros par visite d\'un organisme accrédité, s\'obtient en quelques semaines et donne accès à d\'autres avantages fiscaux, notamment l\'abattement micro-BIC majoré. Mon article dédié au <a href="/blog/erp-classement-meuble-tourisme-lcd" style="color:var(--g);font-weight:500">classement meublé de tourisme et statut ERP en LCD</a> détaille les cas où ça vaut vraiment le coup, en incluant justement l\'accès au réseau ANCV comme argument.' },
       ],
     },
     {

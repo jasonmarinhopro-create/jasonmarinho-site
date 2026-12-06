@@ -145,7 +145,7 @@ export const ONBOARDING_TRACKS: OnboardingTrackDef[] = [
       {
         key: 'stripe_connect',
         title: 'Connecte ton compte Stripe',
-        description: 'Le loyer est payé par carte directement sur ton compte, et la caution est bloquée sur la carte du voyageur. Aucune commission de notre part.',
+        description: 'Le loyer est payé par carte directement sur ton compte, et la caution est bloquée sur la carte du voyageur. Aucune commission de ma part.',
         ctaLabel: 'Connecter Stripe',
         ctaHref: '/dashboard/profil#stripe',
         detect: 'auto',

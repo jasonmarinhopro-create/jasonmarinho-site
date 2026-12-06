@@ -210,7 +210,7 @@ function Resultats({ data, periodLabel }: { data: ProvenanceData; periodLabel: s
                 <span style={s.muted}>{p.links.join(' · ')}</span>
               </div>
             ))}
-            <span style={s.muted}>Nos propres compteurs : un clic, c&apos;est une personne qui a ouvert le lien. Les aperçus de Facebook et WhatsApp ne comptent pas.</span>
+            <span style={s.muted}>Mes propres compteurs : un clic, c&apos;est une personne qui a ouvert le lien. Les aperçus de Facebook et WhatsApp ne comptent pas.</span>
           </div>
           <div style={s.col}>
             <span style={s.colTitle}>Google Search Console · 7 jours</span>

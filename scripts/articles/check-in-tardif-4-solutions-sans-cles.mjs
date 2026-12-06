@@ -29,7 +29,7 @@ export default {
       content: [
         { type: 'p', text: 'Solution plus pro. Tu remplaces ta serrure existante par un modèle connecté qui accepte des codes PIN générés depuis une app. Pas de clé physique du tout.' },
         { type: 'ul', items: [
-          'Coût : 180-330 € selon modèle. Voir notre comparatif Igloohome vs Nuki',
+          'Coût : 180-330 € selon modèle. Voir mon comparatif Igloohome vs Nuki',
           'Installation : 1-2 h, demande des compétences mécaniques basiques (parfois copropriété à valider)',
           'Sécurité : codes uniques, journal d\'entrée/sortie horodaté',
           'Avantage : intégration Airbnb (codes envoyés automatiquement), zéro maintenance',

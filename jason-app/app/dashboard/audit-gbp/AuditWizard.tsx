@@ -114,7 +114,7 @@ export default function AuditWizard({ userId, initialSession }: Props) {
       <div style={s.startBlock}>
         <h2 style={s.startTitle}>Avant de commencer</h2>
         <p style={s.startDesc}>
-          Donne-nous le nom de ta fiche pour suivre tes progrès dans le temps.
+          Donne-moi le nom de ta fiche pour suivre tes progrès dans le temps.
           Optionnel, tu peux laisser vide.
         </p>
 

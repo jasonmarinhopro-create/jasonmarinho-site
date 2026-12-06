@@ -323,7 +323,7 @@ ${ficheV3Html({
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=photographer&id=${p.id}`, label: 'Recommande-le aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le guide photo ${deVille(g?.label ?? p.ville)}` } : null,
   annuaire: { href: '/annuaires/photographes', label: 'Tous les photographes et vidéastes' },
-  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de notre part.`,
+  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
 })}
 
 <script>

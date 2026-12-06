@@ -323,7 +323,7 @@ ${ficheV3Html({
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=depannage&id=${c.id}`, label: 'Recommande-le aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le dépannage ${deVille(g?.label ?? c.ville)}` } : null,
   annuaire: { href: '/annuaires/depannage', label: 'Tous les pros du dépannage' },
-  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, l’intervention et le paiement se font directement entre toi et ${displayName}, sans commission ni intermédiaire de notre part.`,
+  disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, l’intervention et le paiement se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
 })}
 
 <script>

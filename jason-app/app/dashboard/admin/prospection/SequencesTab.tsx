@@ -176,7 +176,7 @@ export default function SequencesTab({ audience, sequences, contacts }: { audien
       {/* ─── Le chemin ─── */}
       <aside style={s.path}>
         <div style={s.pathHead}>
-          <span style={{ fontWeight: 700, color: 'var(--text)', fontSize: '14px' }}>Le chemin {WHO[audience]} chez nous</span>
+          <span style={{ fontWeight: 700, color: 'var(--text)', fontSize: '14px' }}>Le chemin {WHO[audience]} chez moi</span>
           <button type="button" onClick={newSequence} style={ui.btnSoft}><Plus size={13} weight="bold" /> Séquence</button>
         </div>
         {!list.length && (

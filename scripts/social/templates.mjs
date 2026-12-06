@@ -144,7 +144,7 @@ function inner(slide, spec, i, total, size) {
       return { cls: 'cream', html: `${head}<div class="body"><div class="tip" ${at()}><b>${esc(slide.kicker || 'Astuce')}</b>${slide.titre ? `<h2 style="font-size:${reel ? 64 : 58}px">${rich(slide.titre)}</h2>` : ''}<p>${rich(slide.texte)}</p></div></div>${foot}` }
     case 'question':
       // Pas de sticker sondage par l'API : la question invite à répondre en message
-      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="body"><div class="kick" ${at()}>${esc(slide.kicker || 'Ta réponse')}</div><h2 ${at()}>${rich(slide.titre)}</h2><p class="sub" ${at()}>${rich(slide.texte || 'Réponds-nous en message privé : on lit tout et on répond.')}</p></div>${foot}` }
+      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="body"><div class="kick" ${at()}>${esc(slide.kicker || 'Ta réponse')}</div><h2 ${at()}>${rich(slide.titre)}</h2><p class="sub" ${at()}>${rich(slide.texte || 'Réponds-moi en message privé : je lis tout et je réponds.')}</p></div>${foot}` }
     case 'fin':
     default:
       return { cls: 'dark', html: `${head}<div class="deco"></div><div class="deco2"></div><div class="body"><img class="mono" src="/logo-nav.webp" alt="" ${at()}><h2 ${at()}>${rich(slide.titre || 'Tout est sur *le site*')}</h2>${slide.texte ? `<p class="sub" ${at()}>${rich(slide.texte)}</p>` : ''}<div class="cta" ${at()}>${esc(slide.bouton || 'Lien en bio')}</div><div class="url" ${at()}>jasonmarinho.com</div></div>${reel ? '' : '<div class="foot"><span></span></div>'}` }
@@ -198,7 +198,7 @@ export function storyHtml(spec, coverSrc) {
 <div class="pill">${esc(nature)}${n ? ` · ${n} images` : ''}</div>
 <div class="card"><img src="${esc(coverSrc)}" alt=""></div>
 <h2>${rich(texte)}</h2>
-<div class="go"><i class="ph-bold ph-arrow-circle-up"></i>À voir sur notre profil</div>`
+<div class="go"><i class="ph-bold ph-arrow-circle-up"></i>À voir sur mon profil</div>`
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="s dark st"><div class="deco"></div>${body}</div></body></html>`
 }
 

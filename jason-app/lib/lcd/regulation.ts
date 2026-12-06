@@ -160,7 +160,7 @@ const R: CityRegulation[] = [
     ville: 'Strasbourg', pays: 'FR', niveau: 'encadre', plafondRP: 120,
     resume: "Résidence principale à 120 nuits ; un logement d'investissement exige une autorisation de changement d'usage.",
     points: [
-      "Résidence principale : 120 nuits par an (non abaissé à notre dernière vérification).",
+      "Résidence principale : 120 nuits par an (non abaissé à ma dernière vérification).",
       "Autre logement : autorisation de changement d'usage.",
     ],
     source: { label: 'Strasbourg.eu', url: 'https://www.strasbourg.eu/activite-pro-ou-meuble-de-tourisme' },
