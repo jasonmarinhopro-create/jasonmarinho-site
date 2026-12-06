@@ -524,6 +524,73 @@
       ]
     },
     {
+      "nom": "SamBoat",
+      "mono": "S",
+      "couleur": "#0B7285",
+      "cats": [
+        "experiences"
+      ],
+      "badge": "affilie",
+      "offre": "Sorties en bateau",
+      "desc": "Location de bateaux avec ou sans skipper, une sortie à conseiller à tes voyageurs près de la mer ou d'un lac.",
+      "liens": [
+        {
+          "label": "Voir les bateaux",
+          "href": "https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho",
+          "sponsored": true
+        },
+        {
+          "label": "Mon avis",
+          "href": "https://jasonmarinho.com/partenaires/samboat"
+        }
+      ]
+    },
+    {
+      "nom": "PayFit",
+      "mono": "P",
+      "couleur": "#0F6FDE",
+      "cats": [
+        "compta",
+        "menage"
+      ],
+      "badge": "affilie",
+      "offre": "Paie de ton équipe",
+      "desc": "Logiciel de paie et RH pour les conciergeries et sociétés qui ont des salariés : fiches de paie, DSN, congés.",
+      "liens": [
+        {
+          "label": "Découvrir",
+          "href": "https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho",
+          "sponsored": true
+        },
+        {
+          "label": "Mon avis",
+          "href": "https://jasonmarinho.com/partenaires/payfit"
+        }
+      ]
+    },
+    {
+      "nom": "Bankin'",
+      "mono": "B",
+      "couleur": "#2F6F4E",
+      "cats": [
+        "banque"
+      ],
+      "badge": "affilie",
+      "offre": "Budget gratuit",
+      "desc": "Appli de budget : tous tes comptes réunis et tes dépenses classées pour suivre l'argent de ta location.",
+      "liens": [
+        {
+          "label": "Découvrir",
+          "href": "https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0",
+          "sponsored": true
+        },
+        {
+          "label": "Mon avis",
+          "href": "https://jasonmarinho.com/partenaires/bankin"
+        }
+      ]
+    },
+    {
       "nom": "Krossbooking",
       "mono": "K",
       "couleur": "#0E7490",
