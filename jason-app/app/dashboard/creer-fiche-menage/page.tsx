@@ -1,13 +1,12 @@
 import { getServiceClient } from '@/lib/supabase/service'
 import { redirect } from 'next/navigation'
-import { founderSeatFilter } from '@/lib/pros/founder-seats'
+import { FOUNDER_QUOTA } from '@/lib/pros/founder-seats'
+import { placesFondateurPrises } from '@/lib/pros/offre-serveur'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import CreerFicheMenage from './CreerFicheMenage'
 
 export const metadata = { title: 'Créer ma fiche équipe ménage' }
 export const dynamic = 'force-dynamic'
-
-const FOUNDER_QUOTA = 20
 
 export default async function Page() {
   const user = await getAuthIdentity()
@@ -29,18 +28,15 @@ export default async function Page() {
     .eq('id', user.id)
     .maybeSingle()
 
-  const { count: founderCount } = await admin
-    .from('cleaners')
-    .select('id', { count: 'exact', head: true })
-    .eq('tier', 'fondateur')
-    .or(founderSeatFilter())
-  const tier: 'fondateur' | 'standard' = (founderCount ?? 0) < FOUNDER_QUOTA ? 'fondateur' : 'standard'
+  // Offre des pros (06/12/2026) : places Fondateur restantes (null si le compte échoue)
+  const prises = await placesFondateurPrises('cleaner')
+  const placesRestantes = prises === null ? null : Math.max(0, FOUNDER_QUOTA - prises)
 
   return (
     <CreerFicheMenage
       email={user.email ?? ''}
       defaultFullName={profile?.full_name ?? ''}
-      tier={tier}
+      placesRestantes={placesRestantes}
     />
   )
 }
