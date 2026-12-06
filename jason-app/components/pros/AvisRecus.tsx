@@ -70,12 +70,12 @@ function UnAvis({ a, lectureSeule }: { a: AvisLigne; lectureSeule: boolean }) {
 }
 const lien: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 5, background: 'none', border: '1px solid transparent', padding: 0, color: 'var(--accent-text)', fontWeight: 600, fontSize: 13.5, cursor: 'pointer', fontFamily: 'inherit' }
 
-export default function AvisRecus({ avis, lectureSeule }: { avis: AvisLigne[]; lectureSeule: boolean }) {
+export default function AvisRecus({ avis, lectureSeule, titre = 'Avis vérifiés' }: { avis: AvisLigne[]; lectureSeule: boolean; titre?: string }) {
   const r = resumeAvis(avis.map(a => a.note))
   return (
     <section id="avis" style={carte}>
       <h2 style={{ margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 20, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <SealCheck size={22} weight="duotone" color="var(--accent-text)" />Avis vérifiés
+        <SealCheck size={22} weight="duotone" color="var(--accent-text)" />{titre}
         {r && <span style={{ fontFamily: 'var(--font-outfit), sans-serif', fontSize: 14, color: 'var(--text-2)', marginLeft: 'auto' }}>{noteFr(r.moyenne)} / 5 · {r.nombre} avis</span>}
       </h2>
       {!avis.length ? (

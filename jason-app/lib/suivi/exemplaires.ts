@@ -61,14 +61,14 @@ export async function envoyerExemplaires(now = new Date()): Promise<{ envoyes: s
 
   // 3. Avis reçu par le pro (texte d'exemple, lien vers l'espace du pro)
   const kind = KIND_DE_METIER[relance.metier]
-  await envoyer('avis_pro', nouvelAvisProEmail({ proPrenom: (pros[0]?.nom ?? 'Camille').split(' ')[0], note: 5, commentaire: 'Photos superbes, livrées en 48 h. Mes réservations ont décollé dès la semaine suivante.', auteur: 'Marie D.', espaceUrl: `${APP}${METIERS[kind].espace}#avis` }))
+  await envoyer('avis_pro', nouvelAvisProEmail({ proPrenom: (pros[0]?.nom ?? 'Camille').split(' ')[0], note: 5, commentaire: 'Photos superbes, livrées en 48 h. Mes réservations ont décollé dès la semaine suivante.', auteur: 'Marie D.', espaceUrl: `${APP}${METIERS[kind].espace}/avis` }))
 
   // 4. Filleul qui paie (parrain Standard, 2e filleul de la période : -40 %)
   const fin = new Date(now.getTime() + 200 * 86_400_000)
   await envoyer('filleul', filleulPayeEmail({
     prenom: (pros[0]?.nom ?? 'Camille').split(' ')[0], pct: 40, montantCentimes: montantReduit(7998, 40), normalCentimes: 7998,
     dateRenouvellement: fin.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' }),
-    espaceUrl: `${APP}${METIERS[kind].espace}#parrainage`, desinscriptionUrl: lienDesinscription(to),
+    espaceUrl: `${APP}${METIERS[kind].espace}/parrainage`, desinscriptionUrl: lienDesinscription(to),
   }))
   return { envoyes }
 }

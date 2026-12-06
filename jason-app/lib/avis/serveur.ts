@@ -112,7 +112,7 @@ export async function deposerAvis(token: string, noteBrute: unknown, commentaire
   const pro = await fichePro(r.m.pro_kind, r.m.pro_id)
   const key = process.env.RESEND_API_KEY
   if (pro?.email && key) {
-    const mail = nouvelAvisProEmail({ proPrenom: pro.prenom, note: v.note, commentaire: v.commentaire, auteur, espaceUrl: `${APP}${METIERS[r.m.pro_kind].espace}#avis` })
+    const mail = nouvelAvisProEmail({ proPrenom: pro.prenom, note: v.note, commentaire: v.commentaire, auteur, espaceUrl: `${APP}${METIERS[r.m.pro_kind].espace}/avis` })
     await new Resend(key).emails.send({ tags: emailTags('demande-pro'), from: EMAIL_FROM, to: pro.email, replyTo: EMAIL_REPLY_TO, subject: mail.subject, html: mail.html, text: mail.text })
       .catch(e => log.error('e-mail au pro', { err: e instanceof Error ? e.message : String(e) }))
   }

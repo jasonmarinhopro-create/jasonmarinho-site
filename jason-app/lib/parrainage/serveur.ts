@@ -201,7 +201,7 @@ export async function recompenserFilleul(kind: ProKind, ficheId: string): Promis
   if (key && pa?.email && !(await estDesinscrit(db, pa.email))) {
     const normal = prixAnnuel(subP)
     const montant = await prochainMontant(subP, pct)
-    const m = filleulPayeEmail({ prenom: (pa.prenom || pa.pseudo || pa.full_name || '').split(' ')[0], pct, montantCentimes: montant, normalCentimes: normal, dateRenouvellement: periodeFin ? dateFr(periodeFin) : 'au renouvellement', espaceUrl: `${APP}${METIERS[pa.kind].espace}#parrainage`, desinscriptionUrl: lienDesinscription(pa.email) })
+    const m = filleulPayeEmail({ prenom: (pa.prenom || pa.pseudo || pa.full_name || '').split(' ')[0], pct, montantCentimes: montant, normalCentimes: normal, dateRenouvellement: periodeFin ? dateFr(periodeFin) : 'au renouvellement', espaceUrl: `${APP}${METIERS[pa.kind].espace}/parrainage`, desinscriptionUrl: lienDesinscription(pa.email) })
     await new Resend(key).emails.send({ tags: emailTags('demande-pro'), from: EMAIL_FROM, to: pa.email, replyTo: EMAIL_REPLY_TO, subject: m.subject, html: m.html, text: m.text, headers: entetesDesinscription(pa.email) })
       .catch(e => log.error('e-mail au parrain', { err: e instanceof Error ? e.message : String(e) }))
   }
