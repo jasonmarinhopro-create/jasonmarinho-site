@@ -4,11 +4,11 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-06 10:39 UTC.
+Mis à jour le 2026-12-06 18:39 UTC.
 
 - 2026-12-07 · photo · photographe-statistiques-fiche · FB pending · IG pending · stories FB pending IG pending · « Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? »
-- 2026-12-06 · carrousel · linge-draps-impeccables · FB pending · IG pending · stories FB pending IG pending · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
-- 2026-12-06 · stories (3 écrans) · stories-avis-message-depart · FB - · IG - · stories FB pending IG pending · « Stories : Ton voyageur est parti : c’est maintenant que se joue l’avis / Court et personnel / Tu envoies un me »
+- 2026-12-06 · carrousel · linge-draps-impeccables · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
+- 2026-12-06 · stories (3 écrans) · stories-avis-message-depart · FB - · IG - · stories FB published 0 j'aime 0 comm. IG failed · « Stories : Ton voyageur est parti : c’est maintenant que se joue l’avis / Court et personnel / Tu envoies un me »
 - 2026-12-03 · stories demande (4 écrans) · demande-c309e46b · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à Reims / Ce qu’il faut / Pas encore d’équipes de ménage dans le sec »
 - 2026-12-03 · stories (4 écrans) · stories-consommables-rupture · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Plus de papier toilette à 22 h, et l’avis tombe / Toujours deux séjours d’avance / Une liste à part  »
 - 2026-12-02 · reel · lyon-fete-des-lumieres · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. »

@@ -1,7 +1,7 @@
 # Apprentissages du community manager
 
 Mis à jour chaque dimanche soir par la routine (60 lignes au plus). Dernière
-mise à jour : 29/11/2026 (semaine 6, 23 posts automatiques au total).
+mise à jour : 06/12/2026 (semaine 7, 26 posts automatiques au total).
 
 ## Ce qu'on sait
 
@@ -16,8 +16,10 @@ mise à jour : 29/11/2026 (semaine 6, 23 posts automatiques au total).
   Questions génériques en fin de légende : toujours 0 réponse.
 - Nos réponses publiées revenaient comme commentaires (corrigé le 28/11) :
   si une réponse de la Page réapparaît, l'ignorer.
-- Les stories partent tous les jours tant que la routine passe à l'heure
-  (7 sur 7 la semaine 5). Leurs j'aime restent à 0.
+- Les stories partent tous les jours tant que la routine passe à l'heure.
+  Semaine 7 : passages arrivés avec plus d'un jour de retard, 2 jours sans
+  stories et le post du 04/12 perdu. Leurs j'aime restent à 0.
+- Les stories de demande partent seules depuis l'app (première le 03/12).
 - Nouveaux visuels (depuis le 22/11) : 1 à 4 j'aime, comme avant.
 
 ## Règles du moment
@@ -26,12 +28,13 @@ mise à jour : 29/11/2026 (semaine 6, 23 posts automatiques au total).
   sans post préparées la veille ; le post du lendemain aussi, s'il manque.
 - Formats : jamais deux fois le même de suite.
 - Piliers sur 10 posts : 6 hôtes, 2 pros, 2 hôtels ou villes. Les posts pros
-  alternent photo, ménage et dépannage (dernier : ménage le 27/11 ; le
-  prochain post pros sera photo). Les posts pros font moins (1 j'aime).
+  alternent photo, ménage et dépannage (dernier : photo le 07/12). Le
+  prochain post pros annonce l'offre (carrousel, consigne du 06/12), puis
+  chaque post pros finit par la fiche gratuite et le tarif Fondateur.
 - Villes : un post par semaine en saison, taxe de séjour officielle (base
   DGFiP) avec la source ; ajouter « vérifie auprès de ta mairie ».
-- Stories de demande : 2 la semaine 6, ménage sans équipe (Chamonix, La
-  Rochelle) ; y répondre par des stories qui invitent les équipes du secteur.
+- Stories de demande : ménage sans équipe à Chamonix, La Rochelle, Reims ;
+  y répondre par des stories qui invitent les équipes du secteur.
 - Photos : `pexels:<recherche>` précise pour chaque post (jamais une image de
   `img/exemple-fiches/` utilisée dans les 3 dernières semaines) ; une
   couverture `style: "jaune"` par semaine pour varier le fil.
