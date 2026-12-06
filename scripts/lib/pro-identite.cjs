@@ -174,5 +174,6 @@ async function verifierSiret(metier, rawSiret, declare, apiKey, fetchFn = fetch)
     const infos = { siret, actif: true, entrepreneurIndividuel: false, diffusionPartielle: true, denomination: null, nom: null, nomUsage: null, prenoms: [], naf: null, commune: null, codePostal: null };
     return { ok: true, infos, activiteCoherente: null, aRevoir: ["\xE9tablissement non diffusible (INSEE)"] };
   }
+  if (r.statut !== "ok") return { ok: false, refus: "indisponible" };
   return jugerSiret(metier, declare, r.infos);
 }

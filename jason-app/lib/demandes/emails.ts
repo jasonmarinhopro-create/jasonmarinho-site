@@ -139,12 +139,14 @@ function besoinRows(d: DemandeMail, avecVille: boolean): Array<[string, string]>
 }
 
 const FOOTER_PRO = `Demande reçue par l’annuaire de ${link('https://jasonmarinho.com', 'jasonmarinho.com')}.<br>Aucune commission : le devis et le paiement se règlent entre toi et l’hôte.`
-const FOOTER_HOTE = `${link('https://jasonmarinho.com', 'jasonmarinho.com')} · Location courte durée<br>Tes coordonnées ne vont qu’aux pros qui reçoivent ta demande.`
+// Offre des pros (06/12/2026, Jason : « précise-le dans l'e-mail à l'hôte ») : aperçus sans coordonnées
+export const NOTE_APERCU_HOTE = 'Tes coordonnées ne vont qu’aux pros qui reçoivent ta demande en entier. Jusqu’à 3 autres pros de ta zone, inscrits gratuitement, peuvent en voir un aperçu sans tes coordonnées (ville, besoin, logement, date) ; s’ils prennent un abonnement dans les 30 jours, ils reçoivent ta demande complète. Une fois ta demande fermée, plus personne ne la reçoit.'
+const FOOTER_HOTE = `${link('https://jasonmarinho.com', 'jasonmarinho.com')} · Location courte durée<br>${escHtml(NOTE_APERCU_HOTE)} ${link('https://jasonmarinho.com/politique-de-confidentialite#demandes', 'Confidentialité')}`
 
 // ── E-mails ──────────────────────────────────────────────────────────
 
 /** Au pro : le besoin, l'hôte, un bouton pour lui répondre */
-export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean; adequation: string | null; filtre: boolean; demandesUrl: string; priseUrl?: string | null }): { subject: string; html: string; text: string } {
+export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean; adequation: string | null; filtre: boolean; demandesUrl: string; priseUrl?: string | null; offerte?: boolean }): { subject: string; html: string; text: string } {
   const m = METIER[d.metier]
   const title = `${qui(d)} cherche ${m.un} à ${d.ville}`
   const hote = prenom(d.nom) || 'l’hôte'
@@ -156,11 +158,14 @@ export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean
   // « Je m'en occupe » (26/10/2026) : un clic, sans connexion, et la demande
   // ne part plus à d'autres pros (lib/demandes/prise.ts, /demande/prise/<jeton>)
   const suite = o.priseUrl
-    ? `« Je m’en occupe » : la demande est à toi et ne part pas à d’autres pros. Sans signe de ta part sous 48 h, elle part à d’autres pros de la zone. Tu peux aussi répondre à cet e-mail : ta réponse arrive chez ${escHtml(hote)}.`
-    : `Tu peux aussi répondre à cet e-mail : ta réponse arrive chez l’hôte. La demande est rangée dans ${link(o.demandesUrl, 'Demandes reçues')} : change son statut quand tu as répondu, sinon elle part à d’autres pros au bout de 48 h.`
+    ? `« Je m’en occupe » : la demande est à toi et ne part pas à d’autres pros. Sans signe de ta part sous 48 h, elle part à un autre pro de la zone. Tu peux aussi répondre à cet e-mail : ta réponse arrive chez ${escHtml(hote)}.`
+    : `Tu peux aussi répondre à cet e-mail : ta réponse arrive chez l’hôte. La demande est rangée dans ${link(o.demandesUrl, 'Demandes reçues')} : change son statut quand tu as répondu, sinon elle part à un autre pro au bout de 48 h.`
+  // Formule gratuite : la demande offerte, et ce qui suit
+  const offerte = o.offerte ? 'C’est ta demande offerte (formule gratuite), coordonnées comprises. Les suivantes t’arriveront en aperçu, sans les coordonnées de l’hôte : avec l’abonnement à 79,98 € TTC par an, tu les reçois en entier.' : ''
   const body = [
     p(`Bonjour ${escHtml(o.proPrenom)},`, 10),
     p(escHtml(intro)),
+    offerte ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF6E8;border:1px solid #F1E3BC;border-radius:14px;margin:0 0 20px;"><tr><td style="padding:14px 16px;font-family:${SANS};font-size:14px;line-height:1.6;color:#5C4210;">${escHtml(offerte)}</td></tr></table>` : '',
     fiche(besoinRows(d, true)),
     o.adequation ? p(`<span style="color:${SOFT};">${escHtml(o.adequation)}</span>`) : '',
     d.message ? citation(d.message) : '',
@@ -171,11 +176,11 @@ export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean
   ].join('')
   // Version texte envoyée avec le HTML (aide Gmail à classer l'e-mail), invisible pour le pro
   const text = [
-    `Bonjour ${o.proPrenom},`, '', intro, '', title, ...besoinRows(d, true).map(([l, v]) => `${l} : ${v}`),
+    `Bonjour ${o.proPrenom},`, '', intro, ...(offerte ? ['', offerte] : []), '', title, ...besoinRows(d, true).map(([l, v]) => `${l} : ${v}`),
     ...(o.adequation ? ['', o.adequation] : []),
     ...(d.message ? ['', `« ${d.message} »`] : []),
     '', d.nom, d.email, ...(d.telephone ? [d.telephone] : []),
-    '', ...(o.priseUrl ? [`Je m’en occupe : ${o.priseUrl}`, 'La demande est à toi et ne part pas à d’autres pros. Sans signe de ta part sous 48 h, elle part à d’autres pros de la zone.'] : [`Demandes reçues : ${o.demandesUrl}`]),
+    '', ...(o.priseUrl ? [`Je m’en occupe : ${o.priseUrl}`, 'La demande est à toi et ne part pas à d’autres pros. Sans signe de ta part sous 48 h, elle part à un autre pro de la zone.'] : [`Demandes reçues : ${o.demandesUrl}`]),
     `Tu peux répondre directement à cet e-mail : ta réponse arrive chez ${hote}.`,
     '', 'Jason Marinho, jasonmarinho.com',
   ].join('\n')
@@ -209,13 +214,13 @@ export function hoteEmail(d: DemandeMail, o: { pros: ProMail[]; vague: number; s
     bonjour,
     p(o.vague === 1
       ? `Ta demande est partie chez ${n > 1 ? `les ${escHtml(qui)} les plus proches` : `${escHtml(qui)} proche`} de ton logement à ${escHtml(d.ville)}.`
-      : `Les premiers pros n’ont pas encore répondu : ta demande vient de partir chez ${n > 1 ? `${n} autres ${m.labels}` : 'un autre pro'}.`),
+      : `Sans réponse d’un pro sous 48 h, ta demande vient de partir chez ${n > 1 ? `${n} autres ${m.labels}` : 'un autre pro'} de ta zone.`),
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};border-bottom:1px solid ${LINE};margin:0 0 22px;">${o.pros.map((x, i) => proLigne(x, i === n - 1)).join('')}</table>`,
     o.partielNote ? p(`<span style="color:${SOFT};">${escHtml(o.partielNote)}</span>`) : '',
     etapes([
       `${n > 1 ? 'Ils te répondent' : 'Il te répond'} directement par e-mail.`,
       `Compare les fiches (photos, formules, prix) et choisis.`,
-      `Sans réponse sous 48 h, ta demande part à d’autres pros de ta zone.`,
+      `Un pro qui ne répond pas sous 48 h est remplacé par un autre pro de ta zone.`,
     ]),
     o.suiviUrl ? button(o.suiviUrl, 'Suivre ma demande') : '',
   ].join('')
@@ -253,7 +258,7 @@ export function hoteMultiEmail(d: DemandeMail, villes: Array<{ ville: string; pr
     fiche(besoinRows(d, false)),
     etapes([
       'Les pros te répondent directement par e-mail, ville par ville.',
-      'Sans réponse sous 48 h dans une ville, sa demande part à d’autres pros de cette zone.',
+      'Dans chaque ville, un pro qui ne répond pas sous 48 h est remplacé par un autre pro de la zone.',
       sansPro ? `Dans ${sansPro > 1 ? 'les villes' : 'la ville'} sans pro, tu reçois un e-mail dès qu’un pro l’a entre les mains.` : 'Chaque lien de suivi montre qui a pris la demande en main.',
     ]),
     sansPro ? small(`Tu connais ${d.metier === 'menage' ? 'une équipe' : 'un pro'} dans une de ces villes ? ${link(o.inscriptionUrl, 'Envoie-lui ce lien')} : dès que sa fiche est en ligne, elle reçoit ta demande.`) : '',
@@ -286,6 +291,34 @@ export function hoteManuelEmail(d: DemandeMail, pro: ProMail, suiviUrl: string |
     suiviUrl ? button(suiviUrl, 'Suivre ma demande') : '',
   ].join('')
   return { subject: premier ? `Ta demande à ${d.ville} : un pro l’a reçue` : `Ta demande à ${d.ville} : un pro de plus l’a reçue`, html: layout({ preview: `${pro.nom} a reçu ta demande`, etiquette: `Ta demande · ${m.etiquette}`, title: premier ? 'Un pro a reçu ta demande' : 'Un pro de plus a reçu ta demande', body, footer: FOOTER_HOTE, track: 'demande-hote', signature: true }) }
+}
+
+/**
+ * Au pro gratuit qui a déjà utilisé sa demande offerte (06/12/2026) : l'aperçu
+ * seulement (ville, besoin, logement, date), jamais le nom, l'e-mail, le
+ * téléphone, le message ni le budget de l'hôte. Bouton « Débloquer ».
+ */
+export function apercuProEmail(a: { metier: DemandeMailMetier; etablissement?: string | null; ville: string; besoin: string; logement: string | null; quand: string | null }, o: { proPrenom: string; debloquerUrl: string }): { subject: string; html: string; text: string } {
+  const m = METIER[a.metier]
+  const title = `${qui(a)} cherche ${m.un} à ${a.ville}`
+  const rows = ([
+    ['Ville', a.ville],
+    ['Besoin', a.besoin],
+    a.logement ? [a.etablissement === 'hotel' || a.etablissement === 'conciergerie' ? 'Taille' : 'Logement', a.logement] : null,
+    a.quand ? ['Quand', a.quand] : null,
+  ].filter(Boolean)) as Array<[string, string]>
+  const intro = 'Une nouvelle demande d’hôte près de chez toi. Avec la formule gratuite, tu as déjà utilisé ta demande offerte : voici l’aperçu de celle-ci, sans les coordonnées de l’hôte.'
+  const suite = 'Avec l’abonnement à 79,98 € TTC par an, tu reçois les coordonnées de cet hôte et toutes les prochaines demandes de ta zone en entier. Une demande se débloque pendant 30 jours, tant que l’hôte ne l’a pas fermée.'
+  const body = [
+    p(`Bonjour ${escHtml(o.proPrenom)},`, 10),
+    p(escHtml(intro)),
+    fiche(rows),
+    button(o.debloquerUrl, 'Débloquer la demande'),
+    `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>`,
+    small(escHtml(suite)),
+  ].join('')
+  const text = [`Bonjour ${o.proPrenom},`, '', intro, '', title, ...rows.map(([l, v]) => `${l} : ${v}`), '', `Débloquer la demande : ${o.debloquerUrl}`, suite, '', 'Jason Marinho, jasonmarinho.com'].join('\n')
+  return { subject: `Aperçu : ${title}`, text, html: layout({ preview: 'Une demande près de chez toi, à débloquer', etiquette: `Demande verrouillée · ${m.etiquette}`, title, body, footer: 'Demande reçue par l’annuaire de jasonmarinho.com. Aucune commission.', track: 'demande-pro' }) }
 }
 
 /** À Jason : le besoin sans les coordonnées, la suite, le lien vers la fiche du QG */

@@ -224,6 +224,8 @@ function Fiche({ d, pros, suiviOk, onBack, patch }: {
     startT(async () => {
       const res = await sendDemandeToPro(d.id, p.id)
       if ('error' in res) { flash(false, res.error); return }
+      // Pro gratuit qui a utilisé sa demande offerte : il ne reçoit qu'un aperçu, sans les coordonnées
+      if (res.apercu) { flash(true, `Aperçu envoyé à ${res.nom} (formule gratuite : sans les coordonnées de l’hôte, à débloquer)`); return }
       const round = Math.max(1, ...d.envois.map(e => e.round))
       patch({
         envois: [...d.envois, { proId: p.id, nom: p.nom, slug: p.slug, ville: p.ville, round, at: new Date().toISOString(), manual: true, ouvert: false }],
