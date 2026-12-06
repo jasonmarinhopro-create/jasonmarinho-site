@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-06 18:10 UTC.
+Mis à jour le 2026-12-06 18:39 UTC.
 
 - 2026-12-07 · photo · photographe-statistiques-fiche · FB pending · IG pending · stories FB pending IG pending · « Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? »
 - 2026-12-06 · carrousel · linge-draps-impeccables · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
