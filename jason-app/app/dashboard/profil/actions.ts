@@ -2,7 +2,10 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
-import { createClient as createServiceClient } from '@supabase/supabase-js'
+import { getServiceClient } from '@/lib/supabase/service'
+import { fichesDuCompte, arreterFichesDuCompte } from '@/lib/pros/fiches-du-compte'
+import { avertissementFiche } from '@/lib/pros/fiches-du-compte-regles'
+import { triggerSiteRebuild } from '@/lib/pros/site-rebuild'
 import { invalidateProfileCache } from '@/lib/queries/profile'
 import { stripe } from '@/lib/stripe/client'
 import { logger } from '@/lib/logger'
@@ -134,6 +137,20 @@ export async function saveAdresse(adresse: string): Promise<{ error?: string }> 
 //    user_facebook_posts, user_pinned_templates, etc.) cascade via leurs FK
 //    ON DELETE CASCADE → nettoyage complet automatique côté DB.
 // 4. La session courante devient invalide → le client est redirigé vers /auth/login.
+// 06/12/2026 (solution B validée par Jason) : une fiche pro du compte s'arrête
+// avec lui (abonnement annulé tout de suite, sans remboursement, fiche retirée
+// de l'annuaire). Si l'arrêt échoue, le compte n'est pas supprimé.
+
+/** Avertissements affichés avant la confirmation : une phrase par fiche pro du compte. */
+export async function avertissementsSuppression(): Promise<{ fiches: string[] } | { error: string }> {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Non authentifié.' }
+  const fiches = await fichesDuCompte(getServiceClient(), user.id)
+  if (!fiches) return { error: 'Impossible de vérifier tes fiches pour le moment, réessaie.' }
+  return { fiches: fiches.filter(f => f.enLigne || (f.abonnementId && f.abonnementStatut !== 'canceled')).map(avertissementFiche) }
+}
+
 export async function deleteAccount(confirmation: string): Promise<{ error?: string }> {
   if (confirmation !== 'SUPPRIMER') {
     return { error: 'Confirmation invalide.' }
@@ -161,11 +178,19 @@ export async function deleteAccount(confirmation: string): Promise<{ error?: str
   }
 
   // Suppression du user via service role (cascade sur toutes les tables)
-  const adminClient = createServiceClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } },
-  )
+  const adminClient = getServiceClient()
+
+  // Fiches pro : arrêtées avant le compte, jamais laissées en ligne sans propriétaire
+  const fiches = await fichesDuCompte(adminClient, user.id)
+  if (!fiches) return { error: 'Impossible de vérifier tes fiches pour le moment. Ton compte n’a pas été supprimé : réessaie.' }
+  if (fiches.length) {
+    const arret = await arreterFichesDuCompte(adminClient, fiches, id => stripe.subscriptions.cancel(id))
+    if (!arret.ok) {
+      log.error('arretFichesFailed', { userId: user.id, fiches: fiches.length })
+      return { error: arret.error }
+    }
+    if (arret.retireesDuSite) await triggerSiteRebuild('suppression de compte').catch(() => {})
+  }
 
   const { error: deleteErr } = await adminClient.auth.admin.deleteUser(user.id)
   if (deleteErr) {
