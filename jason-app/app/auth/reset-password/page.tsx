@@ -20,7 +20,22 @@ function ResetPasswordForm() {
   const [success, setSuccess] = useState(false)
   const [sessionReady, setSessionReady] = useState(false)
 
+  const bienvenue = searchParams?.get('bienvenue') === '1'
+
   useEffect(() => {
+    // Invitation d'un pro (06/12/2026) : jeton vérifié ici, au chargement de la
+    // page, pour que les antivirus des messageries qui ouvrent le lien ne l'usent pas
+    const t = searchParams?.get('t') ?? ''
+    if (t) {
+      if (!/^[A-Za-z0-9_-]{20,200}$/.test(t)) { setError('Lien expiré ou invalide. Demande un nouveau lien avec « Mot de passe oublié ».'); return }
+      supabase.auth.verifyOtp({ token_hash: t, type: 'recovery' }).then(async ({ error: otpError }) => {
+        if (!otpError) { setSessionReady(true); return }
+        const { data } = await supabase.auth.getSession()
+        if (data.session) setSessionReady(true)
+        else setError('Lien expiré ou invalide. Demande un nouveau lien avec « Mot de passe oublié ».')
+      })
+      return
+    }
     // The #access_token in the URL is already a valid JWT, use setSession directly
     const hash = window.location.hash
     if (hash.includes('access_token') && hash.includes('type=recovery')) {
@@ -110,8 +125,8 @@ function ResetPasswordForm() {
         <span style={styles.logoText}>Jason <em style={{ color: '#FFD56B', fontStyle: 'italic' }}>Marinho</em></span>
       </a>
 
-      <h1 style={styles.title}>Nouveau mot de passe</h1>
-      <p style={styles.subtitle}>Choisis un mot de passe sécurisé</p>
+      <h1 style={styles.title}>{bienvenue ? 'Choisis ton mot de passe' : 'Nouveau mot de passe'}</h1>
+      <p style={styles.subtitle}>{bienvenue ? 'Ton espace est prêt : un mot de passe et tu y es.' : 'Choisis un mot de passe sécurisé'}</p>
 
       <form onSubmit={handleReset} style={styles.form}>
         <div style={styles.field}>

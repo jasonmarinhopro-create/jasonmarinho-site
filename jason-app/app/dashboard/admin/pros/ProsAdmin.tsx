@@ -15,7 +15,7 @@ import RelativeTime from '@/components/ui/RelativeTime'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { filterPros, sortPros, prosKpis, isCounted, type AdminPro, type ProEtat, type ProFiltre, type ProTri } from '@/lib/pros/admin-list'
-import { setProHidden, deleteUnpaidPro } from './actions'
+import { setProHidden, deleteUnpaidPro, inviterPro } from './actions'
 
 const RUST = '#A4502A'
 const FOUNDER_QUOTA = 20
@@ -335,6 +335,7 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
   const { confirm, dialog } = useConfirm()
   const [busy, start] = useTransition()
   const [err, setErr] = useState<string | null>(null)
+  const [info, setInfo] = useState<string | null>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -359,6 +360,17 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
       const r = await deleteUnpaidPro(p.kind, p.id)
       if (r.error) setErr(r.error)
       else onRemove(p.id)
+    })
+  }
+
+  async function inviter() {
+    if (!(await confirm({ message: `Créer le compte de ${p.name} avec l’adresse ${p.email}, lui rattacher la fiche et lui envoyer une invitation pour choisir son mot de passe ? La fiche et son abonnement ne changent pas.`, confirmLabel: 'Créer et inviter' }))) return
+    setErr(null); setInfo(null)
+    start(async () => {
+      const r = await inviterPro(p.kind, p.id)
+      if (r.error) { setErr(r.error); return }
+      onChange(p.id, { userId: 'rattache' })
+      setInfo(r.avertissement ?? 'Compte créé, fiche rattachée, invitation envoyée.')
     })
   }
 
@@ -452,6 +464,18 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
               {p.slug && p.etat === 'active' && !demo && <a href={`${SITE}${M.fiche(p.slug)}`} target="_blank" rel="noopener noreferrer" style={s.btn}><ArrowSquareOut size={15} weight="bold" /> Fiche en ligne</a>}
             </div>
           </div>
+
+          {!demo && !p.userId && !!p.email && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={s.panelSection}>Fiche sans compte</span>
+              <span style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55 }}>Le pro ne peut pas se connecter : sa fiche n’est rattachée à aucun compte.</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                <button type="button" disabled={busy} onClick={inviter} style={s.btnPrimary}><UserCircle size={15} weight="bold" /> Créer le compte et inviter</button>
+              </div>
+            </div>
+          )}
+          {info && <span role="status" style={{ fontSize: 13, color: 'var(--accent-text)' }}>{info}</span>}
+          {err && !(!demo && (p.etat === 'active' || p.etat === 'hidden' || p.unpaid)) && <span role="alert" style={{ fontSize: 13, color: 'var(--danger)' }}>{err}</span>}
 
           {!demo && (p.etat === 'active' || p.etat === 'hidden' || p.unpaid) && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
