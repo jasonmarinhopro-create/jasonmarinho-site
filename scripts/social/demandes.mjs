@@ -72,8 +72,8 @@ export function demandeStories({ key, rows }) {
   if (items.length >= 2) frames.push({ type: 'liste', kicker: 'La demande', titre: 'Ce qu’il *faut*', items })
   else if (items.length === 1) frames.push({ type: 'point', titre: 'La *demande*', texte: items[0] })
   frames.push(sansPro
-    ? { type: 'point', titre: `Pas encore ${/^[aeéiou]/i.test(m.pros) ? 'd’' : 'de '}${m.pros} *dans le secteur*`, texte: `Tu es dans le coin ? Crée ta fiche sur jasonmarinho.com : les prochaines demandes de ${villes.length === 1 ? 'ta ville' : 'ton secteur'} arriveront chez toi.` }
-    : { type: 'point', titre: pros > 1 ? `Envoyée aux *${pros} ${m.pros}* les plus proches` : 'Envoyée à *un pro* du secteur', texte: 'En direct, sans commission. Tu es pro dans le secteur ? Crée ta fiche pour recevoir les prochaines.' })
+    ? { type: 'point', titre: `Pas encore ${/^[aeéiou]/i.test(m.pros) ? 'd’' : 'de '}${m.pros} *dans le secteur*`, texte: `Tu es dans le coin ? Crée ta fiche gratuite sur jasonmarinho.com, ta première demande est offerte : les prochaines de ${villes.length === 1 ? 'ta ville' : 'ton secteur'} arriveront chez toi.` }
+    : { type: 'point', titre: pros > 1 ? `Envoyée aux *${pros} ${m.pros}* les plus proches` : 'Envoyée à *un pro* du secteur', texte: 'En direct, sans commission. Tu es pro dans le secteur ? Crée ta fiche gratuite : ta première demande est offerte.' })
   frames.push({ type: 'astuce', kicker: 'Tu cherches un pro ?', titre: 'Décris ton besoin *une fois*', texte: 'Sur jasonmarinho.com, rubrique Trouver un pro : ta demande part aux pros les plus proches, gratuitement.' })
   return { format: 'stories', slug: demandeSlug(key), maintenant: true, frames: frames.slice(0, 4) }
 }

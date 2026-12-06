@@ -86,6 +86,29 @@ ou villes. Pour chaque public, un sujet utile tout de suite :
 Ne reprends pas un sujet publié il y a moins de 45 jours (historique). Un
 sujet = une seule idée forte, tirée d'une page du site qui existe.
 
+## Offre et prix (06/12/2026, décision de Jason)
+
+Deux façons d'entrer, et une seule est temporaire. Chiffres exacts, rien d'autre
+(source : `/tarifs`, `/pour-qui/<métier>`, `/devenir-photographe-lcd`) :
+
+- **Pros (photo, ménage, dépannage)** : fiche **gratuite** (sans carte, visible
+  dès qu'elle est complète, **première demande d'hôte offerte** avec ses
+  coordonnées, les suivantes en aperçu) ; ou **Fondateur 39,98 € TTC par an,
+  bloqué à vie**, réservé aux **20 premiers de chaque métier** ; une fois les
+  places parties, il ne reste que 0 € et **Standard 79,98 € TTC par an**.
+  Jamais de nombre de places restantes dans un post (il change) : écris
+  « il reste des places » ou renvoie vers la page.
+- **Hôtes** : **Découverte gratuite** pour toujours ; Standard au prix fondateur
+  **19,98 € par an, à vie**, pour les **50 premiers**, puis **38,98 € par an** ;
+  inclus pour les membres Driing.
+
+À faire : le **prochain post « pros »** annonce cette offre (carrousel conseillé :
+« Commencer à 0 € ou bloquer le prix à vie », 1 écran par chemin, 1 écran
+« ce qui se passe quand les 20 places sont parties »), lien
+`/tarifs#photographes` (ou `#menage`, `#depannage`). Ensuite, chaque post
+« pros » finit par une ligne sur la fiche gratuite et le tarif Fondateur, et un
+post « hôtes » sur un outil de l'app peut rappeler que Découverte est gratuite.
+
 ## Formats (alterne : jamais deux fois le même format de suite)
 
 - **Reel** (vidéo verticale animée, 15 à 30 s) : 3 à 6 scènes, une idée par

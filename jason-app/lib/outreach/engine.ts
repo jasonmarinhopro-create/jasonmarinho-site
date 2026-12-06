@@ -133,6 +133,9 @@ export function renderTemplate(tpl: string, vars: TemplateVars): string {
     .replace(/[ \t]+([,.])/g, '$1')
     .replace(/[ \t]{2,}/g, ' ')
     .replace(/ +\n/g, '\n')
+    // Ligne qui commençait par une variable vide (« {prenom}, pour que… ») :
+    // pas de virgule en tête, majuscule à la première lettre (06/12/2026)
+    .replace(/(^|\n)[ \t]*,[ \t]*(\p{L})/gu, (_m, nl: string, c: string) => nl + c.toUpperCase())
   return out
 }
 
@@ -171,8 +174,11 @@ const SOURCE_PHRASE: Partial<Record<Source, { tu: string; vous: string }>> = {
   site: { tu: 'ton site internet', vous: 'votre site internet' },
 }
 
-/** Audiences écrites au vouvoiement (test validé par Jason le 20/11/2026) */
-export const FORMAL_AUDIENCES: Audience[] = ['menage']
+/**
+ * Audiences écrites au vouvoiement : le ménage depuis le 20/11/2026, toutes
+ * depuis le 06/12/2026 (Jason : « tu tutoies sur les mails, ne fais plus ça »).
+ */
+export const FORMAL_AUDIENCES: Audience[] = ['photographe', 'menage', 'depannage', 'hote', 'autre']
 
 /** Texte écrit au vouvoiement (aperçu et e-mail d'essai d'une étape) */
 export function isFormalText(text: string): boolean {

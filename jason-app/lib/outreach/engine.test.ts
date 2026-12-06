@@ -46,6 +46,12 @@ describe('gabarits', () => {
     expect(renderTemplate('Des hôtes{ à ville} cherchent', {})).toBe('Des hôtes cherchent')
     expect(renderTemplate('Des hôtes{ à ville} cherchent', { ville: 'Nice' })).toBe('Des hôtes à Nice cherchent')
   })
+  it('ligne qui commence par une variable vide : ni virgule en tête, majuscule gardée (06/12/2026)', () => {
+    expect(renderTemplate('{prenom}, pour que ce soit concret', {})).toBe('Pour que ce soit concret')
+    expect(renderTemplate('Bonjour,\n\n{prenom}, le tarif de 39,98 €', { prenom: ' ' })).toBe('Bonjour,\n\nLe tarif de 39,98 €')
+    expect(renderTemplate('{prenom}, pour que ce soit concret', { prenom: 'Léa' })).toBe('Léa, pour que ce soit concret')
+    expect(renderTemplate('Prix : 39,98 €', {})).toBe('Prix : 39,98 €')
+  })
   it('prénom deviné seulement quand c\'est plausible', () => {
     expect(guessFirstName(null, 'MARIE DUPONT')).toBe('Marie')
     expect(guessFirstName(null, 'Studio Lumière')).toBe('')

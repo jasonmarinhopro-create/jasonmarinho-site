@@ -76,9 +76,27 @@ describe('séquences proposées', () => {
   it('jamais de demande d\'hôtes inventée', () => {
     for (const p of PLAYBOOK) for (const st of p.steps) expect(`${st.subject} ${st.body}`).not.toMatch(/continuent de|te cherchent|vous cherchent/)
   })
-  it('vouvoiement pour le ménage, tutoiement ailleurs', () => {
+  it('vouvoiement partout (06/12/2026)', () => {
+    for (const p of PLAYBOOK) {
+      expect(FORMAL_AUDIENCES).toContain(p.audience)
+      for (const st of p.steps) expect(isFormalText(`${st.subject}\n${st.body}`)).toBe(true)
+    }
+  })
+  it('chaque e-mail commence par « Bonjour {prenom}, » et aucune ligne ne commence par une variable', () => {
     for (const p of PLAYBOOK) for (const st of p.steps) {
-      expect(isFormalText(st.body)).toBe(FORMAL_AUDIENCES.includes(p.audience))
+      expect(st.body.startsWith('Bonjour {prenom},\n')).toBe(true)
+      expect(st.body).not.toMatch(/(^|\n)\{/)
+      const bare = renderTemplate(st.body, {})
+      expect(bare).not.toMatch(/(^|\n)\s*,/)
+      expect(bare.startsWith('Bonjour,\n')).toBe(true)
+    }
+  })
+  it('offre du 06/12/2026 : gratuit, Fondateur à vie, puis le vrai prix', () => {
+    for (const p of PLAYBOOK.filter(x => x.audience !== 'hote' && /premier_contact|hotellerie/.test(x.key))) {
+      const second = p.steps[1].body
+      expect(second).toMatch(/gratuitement/)
+      expect(second).toMatch(/39,98 € par an, à vie/)
+      expect(second).toMatch(/79,98 €/)
     }
   })
 })

@@ -10,7 +10,7 @@
 //   désinscriptions montent et chaque contact coûte 4 envois du plafond ;
 // - la première ligne parle du destinataire (c'est l'aperçu dans la boîte),
 //   jamais « Je m'appelle Jason Marinho » ;
-// - une raison donnée (« je te pose la question parce que… ») et un manque
+// - une raison donnée (« je vous pose la question parce que… ») et un manque
 //   réel (« très peu de pros à leur recommander ») ;
 // - une seule petite question qui se répond par oui ou non, jamais un appel
 //   ni un paiement dans le premier e-mail ; pas de lien dans le premier
@@ -18,8 +18,12 @@
 // - chaque relance apporte une chose nouvelle (une preuve, le prix sans
 //   commission, le téléphone de Jason), la dernière ferme la porte et
 //   demande un simple « oui » ;
-// - ménage au vouvoiement (test validé par Jason : la moitié des adresses sont
-//   des boîtes d'entreprise, contact@ / info@), tutoiement pour les autres.
+// - vouvoiement partout depuis le 06/12/2026 (Jason : « tu tutoies sur les
+//   mails, ne fais plus ça ») ; avant, seul le ménage était au vouvoiement ;
+// - chaque e-mail commence par « Bonjour {prenom}, » : jamais une ligne qui
+//   commence par {prenom} (sans prénom connu, elle commençait par une virgule) ;
+// - offre du 06/12/2026 : fiche gratuite (première demande offerte), tarif
+//   Fondateur 39,98 € / an à vie pour les 20 premiers, puis 79,98 € / an.
 // Faits vérifiés dans le site le 20/11/2026 : fiche = site vitrine sur Google,
 // présente sur la page de sa ville, contact direct sans commission ; tarif
 // 39,98 € TTC / an pour les 20 premiers de chaque métier ; « une dizaine de
@@ -69,29 +73,31 @@ export const PLAYBOOK: PlaybookSequence[] = [
         subject: 'Photographe d’hôtel{ à ville} ?',
         body: `Bonjour {prenom},
 
-Est-ce que tu travailles aussi pour des hôtels, des résidences ou des conciergeries haut de gamme, en photo ou en vidéo ?
+Travaillez-vous aussi pour des hôtels, des résidences ou des conciergeries haut de gamme, en photo ou en vidéo ?
 
-Je te pose la question parce que ces établissements peuvent maintenant décrire leur besoin sur jasonmarinho.com, et la demande part aux photographes et vidéastes de leur zone, en priorité à ceux qui connaissent déjà l'hôtellerie. J'en ai encore très peu{ à ville}.
+Je vous pose la question parce que ces établissements peuvent maintenant décrire leur besoin sur jasonmarinho.com, et la demande part aux photographes et vidéastes de leur zone, en priorité à ceux qui connaissent déjà l'hôtellerie. J'en ai encore très peu{ à ville}.
 
-Tu veux que je t'explique comment recevoir ces demandes ?`,
+Voulez-vous que je vous explique comment recevoir ces demandes ?`,
       },
       {
         delay_days: 3,
         subject: 'Photographe d’hôtel{ à ville} ?',
-        body: `{prenom}, pour que ce soit concret, voici la page que voient les hôtels : ${SITE}/photographe-hotel?${utm('photo_hotellerie')}
+        body: `Bonjour {prenom},
 
-Le devis et le paiement se règlent entre toi et l'établissement : aucune commission, seulement un abonnement à 39,98 € par an pour les 20 premiers. Une dizaine de pros ont déjà leur fiche.
+Pour que ce soit concret, voici la page que voient les hôtels : ${SITE}/photographe-hotel?${utm('photo_hotellerie')}
 
-Je t'envoie le lien pour créer la tienne ? Si c'est plus simple, appelle-moi au ${OUTREACH_PHONE}.`,
+Le devis et le paiement se règlent entre vous et l'établissement, sans aucune commission. Vous pouvez créer votre fiche gratuitement, et la première demande vous est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, à vie, au lieu de 79,98 €.
+
+Je vous envoie le lien pour créer la vôtre ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
       },
       {
         delay_days: 5,
         subject: 'Photographe d’hôtel{ à ville} ?',
         body: `Bonjour {prenom},
 
-Je ne veux pas encombrer ta boîte, c'est mon dernier message.
+Je ne veux pas encombrer votre boîte, c'est mon dernier message.
 
-Si un jour tu veux recevoir les demandes des hôtels{ de ville}, réponds simplement « oui » et je t'envoie tout.
+Si un jour vous voulez recevoir les demandes des hôtels{ de ville}, répondez simplement « oui » et je vous envoie tout.
 
 Bonne continuation !`,
       },
@@ -110,29 +116,31 @@ Bonne continuation !`,
         subject: 'Photographe ou vidéaste pour des locations{ à ville} ?',
         body: `Bonjour {prenom},
 
-Est-ce que tu photographies ou filmes des locations de vacances : appartements Airbnb, gîtes, chambres d'hôtes ?
+Photographiez-vous ou filmez-vous des locations de vacances : appartements Airbnb, gîtes, chambres d'hôtes ?
 
-Je te pose la question parce que j'accompagne des hôtes Airbnb et Booking, et quand ils veulent refaire leurs photos, c'est souvent à moi qu'ils demandent qui appeler. J'ai encore très peu de photographes à leur recommander{ à ville}.
+Je vous pose la question parce que j'accompagne des hôtes Airbnb et Booking, et quand ils veulent refaire leurs photos, c'est souvent à moi qu'ils demandent qui appeler. J'ai encore très peu de photographes à leur recommander{ à ville}.
 
-Si c'est ton métier, je te montre comment ils pourraient te trouver. Ça t'intéresse ?`,
+Si c'est votre métier, je peux vous montrer comment ils pourraient vous trouver. Cela vous intéresse ?`,
       },
       {
         delay_days: 3,
         subject: 'Photographe ou vidéaste pour des locations{ à ville} ?',
-        body: `{prenom}, pour que ce soit concret, voici ce que voit un hôte qui cherche un photographe : ${SITE}/annuaires/photographes/exemple-fiche?${utm('photo_premier_contact')}
+        body: `Bonjour {prenom},
 
-Ta fiche te sert de site vitrine sur Google, avec ton portfolio et ta vidéo, et apparaît sur la page de ta ville. Les hôtes te contactent en direct : aucune commission, seulement un abonnement à 39,98 € par an pour les 20 premiers. Une dizaine de pros ont déjà leur fiche.
+Pour que ce soit concret, voici ce que voit un hôte qui cherche un photographe : ${SITE}/annuaires/photographes/exemple-fiche?${utm('photo_premier_contact')}
 
-Je t'envoie le lien pour créer la tienne ? Si c'est plus simple, appelle-moi au ${OUTREACH_PHONE}.`,
+Votre fiche vous sert de site vitrine sur Google, avec votre portfolio et votre vidéo, et apparaît sur la page de votre ville. Les hôtes vous contactent en direct, sans aucune commission. Vous pouvez la créer gratuitement, et la première demande d'hôte vous est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, à vie, au lieu de 79,98 €. Une dizaine de pros ont déjà leur fiche.
+
+Je vous envoie le lien ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
       },
       {
         delay_days: 5,
         subject: 'Photographe ou vidéaste pour des locations{ à ville} ?',
         body: `Bonjour {prenom},
 
-Je ne veux pas encombrer ta boîte, c'est mon dernier message.
+Je ne veux pas encombrer votre boîte, c'est mon dernier message.
 
-Si un jour tu veux recevoir les demandes des hôtes{ de ville}, réponds simplement « oui » et je t'envoie tout.
+Si un jour vous voulez recevoir les demandes des hôtes{ de ville}, répondez simplement « oui » et je vous envoie tout.
 
 Bonne continuation, et belles séances !`,
       },
@@ -152,11 +160,11 @@ Bonne continuation, et belles séances !`,
         same_thread: false,
         body: `Bonjour {prenom},
 
-Je t'avais écrit il y a quelques mois au sujet des photographes et vidéastes pour locations de vacances. Je reviens vers toi une seule fois.
+Je vous avais écrit il y a quelques mois au sujet des photographes et vidéastes pour locations de vacances. Je reviens vers vous une seule fois.
 
-Avant la saison, beaucoup d'hôtes refont leurs photos, et j'ai toujours peu de photographes à leur recommander{ à ville}.
+Avant la saison, beaucoup d'hôtes refont leurs photos, et j'ai toujours peu de photographes à leur recommander{ à ville}. La fiche peut maintenant se créer gratuitement, sans carte bancaire.
 
-Je t'envoie le lien pour créer ta fiche ? Sinon, aucun souci : tu n'auras plus de message de ma part.`,
+Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma part.`,
       },
     ],
   },
@@ -172,24 +180,30 @@ Je t'envoie le lien pour créer ta fiche ? Sinon, aucun souci : tu n'auras plus 
     steps: [
       {
         delay_days: 2,
-        subject: 'Ta fiche photographe ou vidéaste, en deux minutes',
+        subject: 'Votre fiche photographe ou vidéaste, en deux minutes',
         same_thread: false,
         body: `Bonjour {prenom},
 
-Comme promis, voici le lien pour créer ta fiche : ${SITE}/annuaires/photographes/inscription?${utm('photo_interesse')}
+Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/photographes/inscription?${utm('photo_interesse')}
 
-Un conseil pour bien démarrer : mets en avant sur ton portfolio 6 à 12 photos d'intérieur, lumineuses et variées (séjour, chambre, cuisine, salle de bain). C'est ce que les hôtes regardent en premier. Tu fais aussi de la vidéo ? Ajoute son lien (YouTube ou Vimeo) : elle s'affiche en tête de ta fiche.
+Deux façons de commencer :
+- gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
+- au tarif Fondateur : 39,98 € par an, bloqué à vie, avec toutes les demandes, votre téléphone et votre site sur la fiche. Réservé aux 20 premiers ; ensuite, ce sera 79,98 € par an.
 
-Une question avant de te lancer ? Réponds simplement à ce message.`,
+Un conseil pour bien démarrer : mettez en avant sur votre portfolio 6 à 12 photos d'intérieur, lumineuses et variées (séjour, chambre, cuisine, salle de bain). C'est ce que les hôtes regardent en premier. Vous faites aussi de la vidéo ? Ajoutez son lien (YouTube ou Vimeo) : elle s'affiche en tête de votre fiche.
+
+Une question avant de vous lancer ? Répondez simplement à ce message.`,
       },
       {
         delay_days: 6,
-        subject: 'Ta fiche photographe ou vidéaste, en deux minutes',
-        body: `{prenom}, le tarif de 39,98 € par an est réservé aux 20 premiers, et il en reste.
+        subject: 'Votre fiche photographe ou vidéaste, en deux minutes',
+        body: `Bonjour {prenom},
+
+Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premiers, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.
 
 Le lien : ${SITE}/annuaires/photographes/inscription?${utm('photo_interesse')}
 
-Si quelque chose te freine, dis-le-moi ou appelle-moi au ${OUTREACH_PHONE}, je regarde avec toi.`,
+Si quelque chose vous freine, dites-le-moi ou appelez-moi au ${OUTREACH_PHONE}, je regarde avec vous.`,
       },
     ],
   },
@@ -203,41 +217,41 @@ Si quelque chose te freine, dis-le-moi ou appelle-moi au ${OUTREACH_PHONE}, je r
     steps: [
       {
         delay_days: 3,
-        subject: '3 réglages pour tes premières demandes',
+        subject: '3 réglages pour vos premières demandes',
         same_thread: false,
         body: `Bonjour {prenom},
 
 Bienvenue dans l'annuaire ! Trois réglages font la différence pour recevoir des demandes :
 
-- un lien vers ton portfolio, tes plus belles photos de logements en premier, et ta vidéo si tu en fais (elle s'affiche en tête de fiche) ;
-- ta zone couverte, pour apparaître aux hôtes des villes autour de toi ;
-- une fourchette de prix, les hôtes contactent plus facilement quand ils ont un repère.
+- un lien vers votre portfolio, vos plus belles photos de logements en premier, et votre vidéo si vous en faites (elle s'affiche en tête de fiche) ;
+- votre zone couverte, pour apparaître aux hôtes des villes autour de vous ;
+- une fourchette de prix : les hôtes contactent plus facilement quand ils ont un repère.
 
 Tout se règle ici : ${APP}/dashboard/ma-fiche-photographe
 
-Tu as une question ? Réponds à ce message.`,
+Une question ? Répondez à ce message.`,
       },
       {
         delay_days: 7,
-        subject: 'Fais connaître ta fiche',
+        subject: 'Faites connaître votre fiche',
         same_thread: false,
         body: `Bonjour {prenom},
 
-Une astuce qui marche bien : partage le lien de ta fiche en bio Instagram et dans ta fiche Google. Les hôtes qui te découvrent ailleurs voient tout de suite que tu connais la location courte durée.
+Une astuce qui marche bien : partagez le lien de votre fiche en bio Instagram et dans votre fiche Google. Les hôtes qui vous découvrent ailleurs voient tout de suite que vous connaissez la location courte durée.
 
-Le lien et les boutons de partage sont dans ton espace : ${APP}/dashboard/ma-fiche-photographe
+Le lien et les boutons de partage sont dans votre espace : ${APP}/dashboard/ma-fiche-photographe
 
-Tu y vois aussi combien d'hôtes ont consulté ta fiche ce mois-ci.`,
+Vous y voyez aussi combien d'hôtes ont consulté votre fiche ce mois-ci.`,
       },
     ],
   },
 
-  // ─── Équipes de ménage (vouvoiement, test du 20/11/2026) ──────────────────
+  // ─── Équipes de ménage ────────────────────────────────────────────────────
   {
     key: 'menage_premier_contact',
     nom: 'Ménage : premier contact',
     audience: 'menage',
-    description: 'Une question sur leur activité, puis une preuve, puis un dernier message, au vouvoiement. 3 e-mails sur 8 jours, puis la relance de saison.',
+    description: 'Une question sur leur activité, puis une preuve, puis un dernier message. 3 e-mails sur 8 jours, puis la relance de saison.',
     trigger: 'nouveau_contact',
     then_key: 'menage_relance_saison',
     steps: [
@@ -255,11 +269,13 @@ Si c'est votre activité, je peux vous présenter à eux. Cela vous intéresse ?
       {
         delay_days: 3,
         subject: 'Ménage entre deux voyageurs{ à ville} ?',
-        body: `{prenom}, pour être concret, voici ce que voit un hôte qui cherche une équipe de ménage : ${SITE}/annuaires/menage/exemple-fiche?${utm('menage_premier_contact')}
+        body: `Bonjour {prenom},
 
-Les hôtes vous contactent en direct, sans aucune commission sur vos clients. En plus, vos clients hôtes peuvent partager leur planning avec vous : leurs ménages s'affichent tout seuls, d'après leurs réservations. L'abonnement est à 39,98 € par an pour les 20 premiers, et une dizaine de pros ont déjà leur fiche.
+Pour être concret, voici ce que voit un hôte qui cherche une équipe de ménage : ${SITE}/annuaires/menage/exemple-fiche?${utm('menage_premier_contact')}
 
-Je vous envoie le lien pour créer la vôtre ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
+Les hôtes vous contactent en direct, sans aucune commission sur vos clients. En plus, vos clients hôtes peuvent partager leur planning avec vous : leurs ménages s'affichent tout seuls, d'après leurs réservations. Vous pouvez créer votre fiche gratuitement, et la première demande d'hôte vous est offerte. Les 20 premières équipes peuvent aussi prendre la formule complète à 39,98 € par an, à vie, au lieu de 79,98 €.
+
+Je vous envoie le lien ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
       },
       {
         delay_days: 5,
@@ -290,9 +306,9 @@ Bonne continuation !`,
 
 Je vous avais écrit il y a quelques mois au sujet des ménages de locations de vacances. Je reviens vers vous une seule fois.
 
-Avant la saison, les hôtes cherchent des équipes fiables pour leurs changements de voyageurs, et j'en ai toujours peu à leur recommander{ à ville}.
+Avant la saison, les hôtes cherchent des équipes fiables pour leurs changements de voyageurs, et j'en ai toujours peu à leur recommander{ à ville}. La fiche peut maintenant se créer gratuitement, sans carte bancaire.
 
-Je vous envoie le lien pour créer votre fiche ? Sinon, aucun souci : vous n'aurez plus de message de ma part.`,
+Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma part.`,
       },
     ],
   },
@@ -314,6 +330,10 @@ Je vous envoie le lien pour créer votre fiche ? Sinon, aucun souci : vous n'aur
 
 Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/menage/inscription?${utm('menage_interesse')}
 
+Deux façons de commencer :
+- gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
+- au tarif Fondateur : 39,98 € par an, bloqué à vie, avec toutes les demandes, votre téléphone et votre site sur la fiche. Réservé aux 20 premières équipes ; ensuite, ce sera 79,98 € par an.
+
 Un conseil : cochez bien toutes vos prestations (linge, réassort, état des lieux photo…) et votre délai de réservation. Les hôtes filtrent là-dessus.
 
 Une question avant de vous lancer ? Répondez simplement à ce message.`,
@@ -321,7 +341,9 @@ Une question avant de vous lancer ? Répondez simplement à ce message.`,
       {
         delay_days: 6,
         subject: 'Votre fiche équipe de ménage, en deux minutes',
-        body: `{prenom}, le tarif de 39,98 € par an est réservé aux 20 premières équipes, et il en reste.
+        body: `Bonjour {prenom},
+
+Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premières équipes, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.
 
 Le lien : ${SITE}/annuaires/menage/inscription?${utm('menage_interesse')}
 
@@ -382,29 +404,31 @@ Vous y voyez aussi combien d'hôtes ont consulté votre fiche ce mois-ci.`,
         subject: 'Dépannages de locations Airbnb{ à ville}',
         body: `Bonjour {prenom},
 
-Est-ce que tu interviens dans des locations de vacances : appartements Airbnb, gîtes, chambres d'hôtes ?
+Intervenez-vous dans des locations de vacances : appartements Airbnb, gîtes, chambres d'hôtes ?
 
-Je te pose la question parce que j'accompagne des hôtes, et leur grande angoisse, c'est la fuite ou la serrure bloquée la veille d'une arrivée, sans artisan à appeler. J'ai très peu de pros à leur recommander{ à ville}.
+Je vous pose la question parce que j'accompagne des hôtes, et leur grande angoisse, c'est la fuite ou la serrure bloquée la veille d'une arrivée, sans artisan à appeler. J'ai très peu de pros à leur recommander{ à ville}.
 
-Si c'est ton métier, je te montre comment ils pourraient te trouver. Ça t'intéresse ?`,
+Si c'est votre métier, je peux vous montrer comment ils pourraient vous trouver. Cela vous intéresse ?`,
       },
       {
         delay_days: 3,
         subject: 'Dépannages de locations Airbnb{ à ville}',
-        body: `{prenom}, pour que ce soit concret, voici ce que voit un hôte qui cherche un dépanneur : ${SITE}/annuaires/depannage/exemple-fiche?${utm('depannage_premier_contact')}
+        body: `Bonjour {prenom},
 
-Quand un hôte décrit sa panne, la demande part aux 3 pros les plus proches qui font cette spécialité. Il te contacte en direct : aucune commission, seulement un abonnement à 39,98 € par an pour les 20 premiers. Une dizaine de pros ont déjà leur fiche.
+Pour que ce soit concret, voici ce que voit un hôte qui cherche un dépanneur : ${SITE}/annuaires/depannage/exemple-fiche?${utm('depannage_premier_contact')}
 
-Je t'envoie le lien pour créer la tienne ? Si c'est plus simple, appelle-moi au ${OUTREACH_PHONE}.`,
+Quand un hôte décrit sa panne, la demande part aux 3 pros les plus proches qui font cette spécialité. Il vous contacte en direct, sans aucune commission. Vous pouvez créer votre fiche gratuitement, et la première demande vous est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, à vie, au lieu de 79,98 €.
+
+Je vous envoie le lien ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
       },
       {
         delay_days: 5,
         subject: 'Dépannages de locations Airbnb{ à ville}',
         body: `Bonjour {prenom},
 
-Je ne veux pas encombrer ta boîte, c'est mon dernier message.
+Je ne veux pas encombrer votre boîte, c'est mon dernier message.
 
-Si un jour tu veux recevoir les demandes des hôtes{ de ville}, réponds simplement « oui » et je t'envoie tout.
+Si un jour vous voulez recevoir les demandes des hôtes{ de ville}, répondez simplement « oui » et je vous envoie tout.
 
 Bonne continuation !`,
       },
@@ -424,11 +448,11 @@ Bonne continuation !`,
         same_thread: false,
         body: `Bonjour {prenom},
 
-Je t'avais écrit il y a quelques mois au sujet des dépannages en location de vacances. Je reviens vers toi une seule fois.
+Je vous avais écrit il y a quelques mois au sujet des dépannages en location de vacances. Je reviens vers vous une seule fois.
 
-Avant la saison, les hôtes cherchent des artisans fiables à appeler en cas de pépin, et j'en ai toujours peu à leur recommander{ à ville}.
+Avant la saison, les hôtes cherchent des artisans fiables à appeler en cas de pépin, et j'en ai toujours peu à leur recommander{ à ville}. La fiche peut maintenant se créer gratuitement, sans carte bancaire.
 
-Je t'envoie le lien pour créer ta fiche ? Sinon, aucun souci : tu n'auras plus de message de ma part.`,
+Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma part.`,
       },
     ],
   },
@@ -444,24 +468,30 @@ Je t'envoie le lien pour créer ta fiche ? Sinon, aucun souci : tu n'auras plus 
     steps: [
       {
         delay_days: 2,
-        subject: 'Ta fiche dépannage, en deux minutes',
+        subject: 'Votre fiche dépannage, en deux minutes',
         same_thread: false,
         body: `Bonjour {prenom},
 
-Comme promis, voici le lien pour créer ta fiche : ${SITE}/annuaires/depannage/inscription?${utm('depannage_interesse')}
+Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/depannage/inscription?${utm('depannage_interesse')}
 
-Un conseil : coche bien tes spécialités, ton délai d'intervention et tes disponibilités (soir, week-end, urgence). Les demandes des hôtes partent d'abord aux pros qui font la spécialité demandée.
+Deux façons de commencer :
+- gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
+- au tarif Fondateur : 39,98 € par an, bloqué à vie, avec toutes les demandes, votre téléphone et votre site sur la fiche. Réservé aux 20 premiers ; ensuite, ce sera 79,98 € par an.
 
-Une question avant de te lancer ? Réponds simplement à ce message.`,
+Un conseil : cochez bien vos spécialités, votre délai d'intervention et vos disponibilités (soir, week-end, urgence). Les demandes des hôtes partent d'abord aux pros qui font la spécialité demandée.
+
+Une question avant de vous lancer ? Répondez simplement à ce message.`,
       },
       {
         delay_days: 6,
-        subject: 'Ta fiche dépannage, en deux minutes',
-        body: `{prenom}, le tarif de 39,98 € par an est réservé aux 20 premiers, et il en reste.
+        subject: 'Votre fiche dépannage, en deux minutes',
+        body: `Bonjour {prenom},
+
+Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premiers, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.
 
 Le lien : ${SITE}/annuaires/depannage/inscription?${utm('depannage_interesse')}
 
-Si quelque chose te freine, dis-le-moi ou appelle-moi au ${OUTREACH_PHONE}, je regarde avec toi.`,
+Si quelque chose vous freine, dites-le-moi ou appelez-moi au ${OUTREACH_PHONE}, je regarde avec vous.`,
       },
     ],
   },
@@ -479,32 +509,36 @@ Si quelque chose te freine, dis-le-moi ou appelle-moi au ${OUTREACH_PHONE}, je r
     steps: [
       {
         delay_days: 0,
-        subject: 'Ton gîte{ à ville} et les réservations en direct',
+        subject: 'Votre gîte{ à ville} et les réservations en direct',
         body: `Bonjour {prenom},
 
-Est-ce que tu loues aussi ton gîte en direct, sans passer par Airbnb ou Booking ?
+Louez-vous aussi votre gîte en direct, sans passer par Airbnb ou Booking ?
 
-Je te pose la question parce que je suis hôte moi aussi, et j'ai construit une app pour ce qui prend le plus de temps quand on loue en direct : le contrat signé en ligne, le paiement et la caution par carte, le planning de ménage et la fiche de police des voyageurs étrangers.
+Je vous pose la question parce que je suis hôte moi aussi, et j'ai construit une app pour ce qui prend le plus de temps quand on loue en direct : le contrat signé en ligne, le paiement et la caution par carte, le planning de ménage et la fiche de police des voyageurs étrangers.
 
-Tu veux que je t'envoie le lien ?`,
+Voulez-vous que je vous envoie le lien ?`,
       },
       {
         delay_days: 3,
-        subject: 'Ton gîte{ à ville} et les réservations en direct',
-        body: `{prenom}, pour que ce soit concret, voici comment se passe un contrat signé en ligne : ${SITE}/services/contrats?${utm('hote_premier_contact')}
+        subject: 'Votre gîte{ à ville} et les réservations en direct',
+        body: `Bonjour {prenom},
 
-Ton voyageur signe depuis son téléphone, paie le loyer sur ton propre compte (aucune commission sur la réservation) et laisse une empreinte de carte pour la caution.
+Pour que ce soit concret, voici comment se passe un contrat signé en ligne : ${SITE}/services/contrats?${utm('hote_premier_contact')}
 
-Je t'envoie le lien pour essayer ? Si c'est plus simple, appelle-moi au ${OUTREACH_PHONE}.`,
+Votre voyageur signe depuis son téléphone, paie le loyer sur votre propre compte (aucune commission sur la réservation) et laisse une empreinte de carte pour la caution.
+
+Je vous envoie le lien pour essayer ? Si c'est plus simple, appelez-moi au ${OUTREACH_PHONE}.`,
       },
       {
         delay_days: 5,
-        subject: 'Ton gîte{ à ville} et les réservations en direct',
+        subject: 'Votre gîte{ à ville} et les réservations en direct',
         body: `Bonjour {prenom},
 
-Dernier message de ma part. Si tu veux essayer, tu peux commencer gratuitement, sans carte bancaire : ${APP}/auth/register?${utm('hote_premier_contact')}
+Dernier message de ma part. Vous pouvez commencer gratuitement, sans carte bancaire : ${APP}/auth/register?${utm('hote_premier_contact')}
 
-Belle saison à toi !`,
+Les contrats, le paiement et la caution sont dans la formule Standard : 19,98 € par an, à vie, pour les 50 premiers membres, puis 38,98 € par an.
+
+Belle saison à vous !`,
       },
     ],
   },
