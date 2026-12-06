@@ -2,21 +2,23 @@
 // Avis vérifiés reçus (06/12/2026) : le pro répond une fois, publiquement, ou
 // signale un avis à Jason. Il ne peut ni modifier ni supprimer un avis.
 import { useState, useTransition } from 'react'
-import { Star, ChatCircleText, Flag, SealCheck } from '@phosphor-icons/react/dist/ssr'
+import { Star, ChatCircleText, Flag } from '@phosphor-icons/react/dist/ssr'
+import { cardHead, cardTitle } from '@/lib/ui/surface'
 import type { AvisLigne } from '@/lib/avis/serveur'
 import { repondreAvisAction, signalerAvisAction } from '@/lib/avis/actions'
 import { resumeAvis, noteFr, MENTION_AVIS } from '@/lib/avis/affichage'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast } from '@/components/ui/Toast'
 
-const carte: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 20, display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0, fontFamily: 'var(--font-outfit), sans-serif' }
+// Bloc .jm-block (règle des blocs, docs/claude/conventions.md) : avis en lignes séparées par un trait fin
+const carte: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 0, fontFamily: 'var(--font-outfit), sans-serif' }
 const dateFr = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 
 function Etoiles({ note }: { note: number }) {
-  return <span aria-label={`${note} sur 5`} style={{ display: 'inline-flex', gap: 2 }}>{[1, 2, 3, 4, 5].map(n => <Star key={n} size={15} weight={n <= note ? 'fill' : 'regular'} color={n <= note ? '#C99A1E' : 'var(--text-muted)'} />)}</span>
+  return <span aria-label={`${note} sur 5`} style={{ display: 'inline-flex', gap: 2 }}>{[1, 2, 3, 4, 5].map(n => <Star key={n} size={15} weight={n <= note ? 'fill' : 'regular'} color={n <= note ? '#C99A1E' : 'var(--text-3)'} />)}</span>
 }
 
-function UnAvis({ a, lectureSeule }: { a: AvisLigne; lectureSeule: boolean }) {
+function UnAvis({ a, lectureSeule, premier }: { a: AvisLigne; lectureSeule: boolean; premier: boolean }) {
   const [reponse, setReponse] = useState(a.reponse)
   const [texte, setTexte] = useState('')
   const [ouvert, setOuvert] = useState(false)
@@ -39,7 +41,7 @@ function UnAvis({ a, lectureSeule }: { a: AvisLigne; lectureSeule: boolean }) {
     if ('error' in r) { setSignale(false); toast.error(r.error) } else toast.success('Signalement envoyé.')
   })
   return (
-    <article style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 14, display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
+    <article style={{ borderTop: premier ? '1px solid transparent' : '1px solid var(--line-soft)', padding: premier ? '4px 0 16px' : '16px 0', display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
       {dialog}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}><Etoiles note={a.note} /><strong style={{ fontSize: 14, color: 'var(--text)' }}>{a.auteur}</strong></span>
@@ -73,14 +75,14 @@ const lien: React.CSSProperties = { display: 'inline-flex', alignItems: 'center'
 export default function AvisRecus({ avis, lectureSeule, titre = 'Avis vérifiés' }: { avis: AvisLigne[]; lectureSeule: boolean; titre?: string }) {
   const r = resumeAvis(avis.map(a => a.note))
   return (
-    <section id="avis" style={carte}>
-      <h2 style={{ margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 20, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <SealCheck size={22} weight="duotone" color="var(--accent-text)" />{titre}
-        {r && <span style={{ fontFamily: 'var(--font-outfit), sans-serif', fontSize: 14, color: 'var(--text-2)', marginLeft: 'auto' }}>{noteFr(r.moyenne)} / 5 · {r.nombre} avis</span>}
-      </h2>
+    <section id="avis" className="jm-block" style={carte}>
+      <div style={{ ...cardHead, marginBottom: 12 }}>
+        <h2 style={cardTitle}>{titre}</h2>
+        {r && <span style={{ fontSize: 13, color: 'var(--text-3)' }}>{noteFr(r.moyenne)} / 5 · {r.nombre} avis</span>}
+      </div>
       {!avis.length ? (
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--text-2)' }}>Après une mission obtenue via une demande d’hôte, je demande son avis à l’hôte. Les avis paraissent sur ta fiche et dans la page de ta ville, avec la mention « {MENTION_AVIS} ».</p>
-      ) : avis.map(a => <UnAvis key={a.id} a={a} lectureSeule={lectureSeule} />)}
+      ) : avis.map((a, i) => <UnAvis key={a.id} a={a} lectureSeule={lectureSeule} premier={i === 0} />)}
     </section>
   )
 }
