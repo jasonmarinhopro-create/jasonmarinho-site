@@ -8,7 +8,6 @@ import type { ViewsTrend } from '@/lib/pros/views'
 import { getViewsTrendCached } from '@/lib/pros/views-cached'
 import { Suspense } from 'react'
 import FicheVisibilite from '@/components/pros/FicheVisibilite'
-import AvisEtParrainage from '@/components/pros/AvisEtParrainage'
 import { SuiviActivitePanel } from '@/components/pros/SuiviActivite'
 import { ProStatsTeaser, StatsTeaserSkeleton } from '@/components/pros/stats/StatsTeaser'
 
@@ -109,7 +108,6 @@ export default async function Page({ searchParams }: PageProps) {
           </Suspense>
         ) : null}
       />
-      <AvisEtParrainage kind="cleaner" ficheId={cleaner.id} apercu={isAdminPreview} />
     </>
   )
 }
