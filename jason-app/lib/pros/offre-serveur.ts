@@ -31,7 +31,7 @@ export interface IdentiteVerifiee {
 type Champ = 'prenom' | 'nom' | 'telephone' | 'siret' | 'formule' | null
 
 /** Le numéro est-il libre pour ce compte ? (personne, déjà le sien, ou fiche disparue) */
-async function identifiantLibre(type: 'siret' | 'telephone', valeur: string, userId: string): Promise<{ libre: boolean; offre: string | null }> {
+export async function identifiantLibre(type: 'siret' | 'telephone', valeur: string, userId: string): Promise<{ libre: boolean; offre: string | null }> {
   const db = getServiceClient()
   const { data, error } = await db.from('pro_identifiants').select('user_id, fiche_kind, fiche_id, offre_utilisee_at').eq('type', type).eq('valeur', valeur).maybeSingle()
   if (error) throw new Error(error.message)
@@ -106,19 +106,26 @@ export async function colonnesFormule(kind: ProKind, formule: Formule, nomAffich
  * simultanées avec le même numéro : une seule passe, l'autre doit tout annuler.
  */
 export async function reserverIdentifiants(kind: ProKind, ficheId: string, userId: string, i: IdentiteVerifiee): Promise<{ ok: true } | { ok: false; champ: 'siret' | 'telephone' }> {
-  const db = getServiceClient()
   for (const [type, valeur] of [['siret', i.siret], ['telephone', i.telephoneE164]] as const) {
-    const { error } = await db.from('pro_identifiants').upsert({ type, valeur, user_id: userId, fiche_kind: kind, fiche_id: ficheId }, { onConflict: 'type,valeur', ignoreDuplicates: true })
-    if (error) return { ok: false, champ: type }
-    const { data } = await db.from('pro_identifiants').select('user_id, fiche_kind, fiche_id').eq('type', type).eq('valeur', valeur).maybeSingle()
-    if (!data) return { ok: false, champ: type }
-    if (data.fiche_id === ficheId || data.user_id === userId) continue
-    const libre = await identifiantLibre(type, valeur, userId).catch(() => ({ libre: false }))
-    if (!libre.libre) return { ok: false, champ: type }
-    const q = db.from('pro_identifiants').update({ user_id: userId, fiche_kind: kind, fiche_id: ficheId }).eq('type', type).eq('valeur', valeur)
-    const { data: maj } = await (data.fiche_id ? q.eq('fiche_id', data.fiche_id as string) : q.is('fiche_id', null)).select('valeur')
-    if (!maj?.length) return { ok: false, champ: type }
+    const r = await reserverIdentifiant(kind, ficheId, userId, type, valeur)
+    if (!r.ok) return r
   }
+  return { ok: true }
+}
+
+/** Un numéro au registre au nom de la fiche (refus s'il appartient à un autre compte). */
+export async function reserverIdentifiant(kind: ProKind, ficheId: string, userId: string, type: 'siret' | 'telephone', valeur: string): Promise<{ ok: true } | { ok: false; champ: 'siret' | 'telephone' }> {
+  const db = getServiceClient()
+  const { error } = await db.from('pro_identifiants').upsert({ type, valeur, user_id: userId, fiche_kind: kind, fiche_id: ficheId }, { onConflict: 'type,valeur', ignoreDuplicates: true })
+  if (error) return { ok: false, champ: type }
+  const { data } = await db.from('pro_identifiants').select('user_id, fiche_kind, fiche_id').eq('type', type).eq('valeur', valeur).maybeSingle()
+  if (!data) return { ok: false, champ: type }
+  if (data.fiche_id === ficheId || data.user_id === userId) return { ok: true }
+  const libre = await identifiantLibre(type, valeur, userId).catch(() => ({ libre: false }))
+  if (!libre.libre) return { ok: false, champ: type }
+  const q = db.from('pro_identifiants').update({ user_id: userId, fiche_kind: kind, fiche_id: ficheId }).eq('type', type).eq('valeur', valeur)
+  const { data: maj } = await (data.fiche_id ? q.eq('fiche_id', data.fiche_id as string) : q.is('fiche_id', null)).select('valeur')
+  if (!maj?.length) return { ok: false, champ: type }
   return { ok: true }
 }
 

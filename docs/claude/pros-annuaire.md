@@ -2,6 +2,18 @@
 
 Partie de la documentation interne (index : CLAUDE.md à la racine). Notes détaillées, dans l'ordre où elles ont été écrites.
 
+## Offre des pros : Gratuit, Fondateur, Standard (06/12/2026, décisions de Jason)
+
+- **Formules** : Fondateur 39,98 €/an à vie (20 places par métier, paiement d'abord) ; Gratuit (fiche de base, première demande offerte avec les coordonnées, puis aperçus verrouillés, bouton « Débloquer » vers Standard 79,98 €/an). Les 9 fondateurs payants d'avant le 06/12 ne changent pas (`dispense_fiche_complete`, migration 205).
+- **Identité** : prénom, nom, téléphone et SIRET obligatoires. SIRET : clé de Luhn puis API Sirene 3.11 de l'INSEE (`lib/pros/identite.ts`, miroir `scripts/lib/pro-identite.cjs`), noms comparés pour un entrepreneur individuel. Registre `pro_identifiants` (tous métiers) : un SIRET = un compte, un téléphone = un compte. Variable `INSEE_API_KEY` (Production ; `INSEE_API_KEY_V4` inutilisée).
+- **Ma fiche** : un SIRET ou un téléphone changé repasse les mêmes contrôles (`lib/pros/identite-fiche.ts`) ; avant, l'espace enregistrait n'importe quel numéro sans vérification. Bandeau `FicheVisibilite` : « pas encore visible, il manque… » ou, pour un fondateur dispensé, un conseil en douceur.
+- **Fiche complète** : colonne calculée `fiche_complete` (photo ou logo, présentation de 20 caractères, ville, prénom, nom, téléphone, SIRET vérifié). Les vues `public_*_view` (migration 208) ne publient que les fiches complètes, masquent téléphone, site et portfolio des fiches gratuites, et exposent `payant`.
+- **Annuaire** : fiches payantes d'abord (tri dans `fetchActive` des 3 `build-*.mjs`) ; badge « Membre fondateur » ; fiche gratuite sans formulaire Contacter : le bouton « Décrire mon besoin » mène à `/trouver-un-pro?metier=…&ville=…` (`demandeHref` dans `scripts/lib/fiche-v3.mjs`) ; l'API contact refuse une fiche gratuite (`tier=neq.gratuit`).
+- **Demandes** : 3 pros les plus proches éligibles, 3 aperçus au plus, relais de 48 h par pro, déblocage seulement si la demande a moins de 30 jours et n'est pas fermée (`lib/demandes/rules.ts`). Coordonnées des aperçus gardées côté serveur (`contacts_coordonnees`, service role seulement, migrations 206 et 207).
+- **Suppression du compte** (solution B) : fiche retirée et abonnement arrêté tout de suite, sans remboursement (`lib/pros/fiches-du-compte.ts`), avertissement avant la confirmation, phrase dans les CGV (article 6). Rétractation : aucune pour les pros (article 5 des CGV).
+- **Fiche sans compte** : outil admin « Créer le compte et inviter » (`lib/pros/inviter-pro.ts`) ; « Créer ma fiche » refuse une deuxième fiche quand une fiche sans compte existe à cet e-mail.
+- **Textes** : /tarifs (carte Gratuit dans les 3 onglets), pages « Pour qui » (`build-pour-qui-pros.mjs`), pages devenir, exemples de fiches, CGV (articles 2, 5, 6), confidentialité (`#demandes`, fiche de pro), llms.txt.
+
 ## Audit d'usage et suites (11/10/2026)
 
 - **Constat (workflow « Chiffres d'usage », étape Activité et trafic, nombres seulement)** : ~1 300 visites du site en 30 jours mais ~3 comptes créés par mois, 5 connectés en 30 jours, 5 comptes avec un logement. Décision de Jason : side project, **pas de séquence d'e-mails de démarrage** ; priorité à la conversion du site et au contact direct avec les inscrits. Le workflow donne aussi : connexions 7 / 30 jours par formule, comptes créés par mois, canaux et pages d'entrée, état Stripe des comptes Standard et réponse de `/api/founder-seats`.

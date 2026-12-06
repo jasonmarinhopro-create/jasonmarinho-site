@@ -106,7 +106,8 @@ async function fetchActive() {
   }
   const data = await res.json()
   console.log(`[build-cleaners] ${data.length} équipe(s) active(s)`)
-  return data
+  // Offre du 06/12/2026 : fiches payantes (Fondateur, Standard) avant les gratuites
+  return [...data].sort((a, b) => (a.tier === 'gratuit') - (b.tier === 'gratuit'))
 }
 
 // Recommandations d'hôtes (badge « Recommandé par N hôtes »). Fail-safe :
@@ -311,6 +312,7 @@ ${ficheV3Html({
   sub: `Ménage · ${c.ville}`,
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/menage', label: 'Équipes de ménage LCD' }, { label: displayName }],
   badges: [
+    c.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
     c.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandée par ${c.reco_count} hôte${c.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     c.assurance_rc_pro ? { icon: 'ph-shield-check', label: 'Assurance RC pro' } : null,
     delaiLabel ? { icon: 'ph-lightning', label: delaiLabel } : null,
@@ -340,6 +342,7 @@ ${ficheV3Html({
   reseauxHtml: proReseauxHtml(reseaux),
   reseaux,
   telHtml: telHtml(c.telephone, firstName), telHref: telHref(c.telephone),
+  demandeHref: c.tier === 'gratuit' ? `/trouver-un-pro?metier=menage${c.ville ? `&ville=${encodeURIComponent(c.ville)}` : ''}` : null,
   besoins,
   placeholder: 'Nombre de logements, rythme des réservations, accès…',
   reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=cleaner&id=${c.id}`, label: 'Recommande-la aux autres hôtes' },

@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261206_208_vues_publiques_offre.sql', what: 'Annuaire : fiches incomplètes masquées, fiches gratuites sans téléphone ni site', table: 'public_cleaners_view', column: 'payant' },
   { file: '20261206_206_demandes_verrouillees.sql', what: 'Pros gratuits : aperçus verrouillés des demandes, coordonnées gardées par le serveur', table: 'demandes_hotes', column: 'apercus_to' },
   { file: '20261206_205_offre_gratuite_pros.sql', what: 'Offre des pros : formule Gratuite, demande offerte, SIRET et téléphone vérifiés, fiche complète', table: 'cleaners', column: 'fiche_complete' },
   { file: '20261205_202_copie_comptee_une_fois.sql', what: 'Modèles : une copie comptée une seule fois par compte et par modèle', table: 'template_copies', column: 'template_id' },

@@ -61,13 +61,13 @@ const PHOTO = {
   },
   steps: [
     ['Crée ta fiche', 'Nom, ville, zone, photo ou vidéo, site ou portfolio et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes 6 photos, tes formules et tes villes depuis ton espace, puis partage le lien de ta fiche.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premiers photographes paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premiers photographes paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes séances ?', 'Non, jamais. L’hôte te contacte directement et le devis, la séance et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Je suis vidéaste, est-ce pour moi ?', 'Oui. À l’inscription, tu choisis photographe, vidéaste ou les deux, et tes options (drone, visite 3D, vidéos courtes…). Les hôtes filtrent l’annuaire selon ce qu’ils cherchent, et ta vidéo se lit en haut de ta fiche.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des photographes et vidéastes (recherche par ville, y compris les villes que tu couvres, et filtres photo, vidéo ou drone), par la page « Photographe à » ta ville (${VILLES} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 photographes les plus proches.`],
     ['Et si je n’ai pas encore mes photos sous la main ?', 'Pas de souci : ta fiche est en ligne dès le paiement avec tes initiales, et tu ajoutes tes photos, tes formules et tes villes ensuite depuis ton espace.'],
@@ -119,13 +119,13 @@ const MENAGE = {
   },
   steps: [
     ['Crée ta fiche', 'Nom de l’équipe, ville, zone, prestations, taille et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes photos, tes formules et tes villes depuis ton espace, puis connecte le planning de tes clients.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premières équipes paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premières équipes paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes ménages ?', 'Non, jamais. L’hôte te contacte directement et le devis, les ménages et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des équipes de ménage (recherche par ville, y compris les villes que tu couvres), par la page « Équipe de ménage à » ta ville (${VILLES_MENAGE} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 équipes les plus proches.`],
     ['Comment marche le planning de mes clients ?', 'L’hôte te partage un lien depuis son app. Tu le colles dans ton espace : ses ménages s’affichent d’après ses réservations, et tu les marques faits avec des photos. S’il change son lien, l’accès s’arrête tout seul.'],
     ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
@@ -180,13 +180,13 @@ const DEPANNAGE = {
   },
   steps: [
     ['Crée ta fiche', 'Nom, ville, zone, spécialités, délai d’intervention et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes photos, tes formules et tes villes depuis ton espace, puis partage le lien de ta fiche.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premiers pros du dépannage paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premiers pros du dépannage paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes interventions ?', 'Non, jamais. L’hôte te contacte directement et le devis, l’intervention et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Je fais un peu de tout, est-ce pour moi ?', 'Oui. Coche « Multiservice et petits travaux » en plus de tes spécialités : quand un hôte demande une spécialité que personne ne couvre près de chez lui, les multiservices passent juste après les spécialistes.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire du dépannage (recherche par ville, y compris les villes que tu couvres), par la page « Dépannage à » ta ville (${VILLES_DEP} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 pros les plus proches qui font la spécialité demandée.`],
     ['Les demandes précisent-elles l’urgence ?', 'Oui : l’hôte indique la spécialité, sa ville et quand il a besoin de toi (en urgence, dans la semaine, dans le mois). Tu sais tout de suite si tu peux répondre.'],
@@ -558,7 +558,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
     </div>
     <div class="incl">
       <h3>Tout est compris</h3>
-      <p style="font-size:14.5px;color:var(--tm);line-height:1.6">Une seule formule, pas d’option payante en plus.</p>
+      <p style="font-size:14.5px;color:var(--tm);line-height:1.6">Avec Fondateur ou Standard, pas d’option payante en plus. Tu préfères commencer sans payer ? La formule Gratuite donne une fiche de base et ta première demande offerte.</p>
       <div class="incl-grid">
         <div><i class="ph-bold ph-check-circle"></i>Ta fiche site vitrine, indexée sur Google</div>
         <div><i class="ph-bold ph-check-circle"></i>6 photos, 3 formules, ${cfg.key === 'depannage' ? 'tes spécialités' : 'ton déroulé'}, tes villes</div>
@@ -589,7 +589,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
   <div class="s-in">
     <div class="end">
       <h2>Prêt à recevoir <em>tes premiers hôtes</em> ?</h2>
-      <p>Crée ta fiche en 2 minutes, paie en ligne, et elle est visible dans la foulée. Tu la complètes ensuite à ton rythme.</p>
+      <p>Crée ta fiche en 2 minutes, choisis Fondateur ou Gratuit, et elle apparaît dès qu’elle est complète.</p>
       <div class="ctas">
         <a class="btn btn-y" href="${cfg.inscription}">Créer ma fiche <i class="ph-bold ph-arrow-right"></i></a>
         <a class="btn btn-o" href="${cfg.devenir}">${cfg.devenirLabel ?? 'Tout sur l’annuaire'}</a>
@@ -610,7 +610,7 @@ fetch('/api/annuaire-places').then(function (r) { return r.ok ? r.json() : null 
   if (n <= 0) {
     document.querySelector('.price-eye').textContent = 'Tarif annuel'
     document.querySelector('.price-n').innerHTML = '79,98 €<small>TTC / an</small>'
-    document.querySelector('.price-sub').textContent = 'Les 20 places Fondateur sont prises. Tout est compris, sans commission.'
+    document.querySelector('.price-sub').textContent = 'Les 20 places Fondateur sont prises : formule Standard, tout compris, sans commission. Ou commence avec la formule Gratuite.'
     document.querySelector('.price-foot').textContent = 'Soit moins de 6,70 € par mois. Sans engagement. TVA non applicable, art. 293 B du CGI.'
     return
   }
