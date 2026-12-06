@@ -23,12 +23,38 @@
 
 name: Auto-merge articles blog
 
+# Lancé seulement quand un fichier de publication change (06/12/2026) : avant,
+# chaque push sur claude/** démarrait une machine pour rien (~400 min/mois).
 on:
   push:
     branches: ['claude/**']
+    paths:
+      - 'blog/**'
+      - 'scripts/articles/**'
+      - 'rss.xml'
+      - 'sitemap.xml'
+      - 'img/partage/blog--*'
+      - 'img/blog/**'
+      - 'data/blog-covers.json'
+      - 'data/actualites-queue/**'
+      - 'data/social-queue/**'
+      - 'data/social/rapports/**'
+      - 'data/social/APPRENTISSAGES.md'
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
+    paths:
+      - 'blog/**'
+      - 'scripts/articles/**'
+      - 'rss.xml'
+      - 'sitemap.xml'
+      - 'img/partage/blog--*'
+      - 'img/blog/**'
+      - 'data/blog-covers.json'
+      - 'data/actualites-queue/**'
+      - 'data/social-queue/**'
+      - 'data/social/rapports/**'
+      - 'data/social/APPRENTISSAGES.md'
 
 permissions:
   contents: write

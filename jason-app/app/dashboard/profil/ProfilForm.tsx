@@ -625,7 +625,7 @@ export function DangerZone() {
             <p style={dz.desc}>
               Si tu ne veux plus utiliser ton espace, tu peux le supprimer en 1 clic.
               Toutes tes données (logements, voyageurs, séjours, contrats, posts) seront
-              effacées et ton abonnement résilié. Conforme au RGPD et au droit de rétractation de 14 jours.
+              effacées et ton abonnement résilié. Conforme au RGPD.
             </p>
           </div>
         </div>
