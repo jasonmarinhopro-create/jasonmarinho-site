@@ -9,6 +9,7 @@ import { stripe } from '@/lib/stripe/client'
 import { checkoutCustomer } from '@/lib/stripe/customer'
 import { logger } from '@/lib/logger'
 import { METIERS, isProKind } from './metiers'
+import { remiseFilleul } from '@/lib/parrainage/serveur'
 
 const log = logger('pros/debloquer')
 const APP_URL = 'https://app.jasonmarinho.com'
@@ -40,6 +41,8 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
   }
 
   const metadata = { [m.idColumn]: fiche.id as string, tier: 'standard', origine: 'gratuit', user_id: user.id }
+  // Filleul d'un parrain (06/12/2026) : 20 % sur sa première année Standard (pas de code promo en plus)
+  const coupon = await remiseFilleul(kind, fiche.id as string)
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
@@ -48,7 +51,7 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
       success_url: `${APP_URL}${m.espace}/demandes?debloque=1`,
       cancel_url: `${APP_URL}${m.espace}/demandes`,
       locale: 'fr',
-      allow_promotion_codes: true,
+      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata,
       subscription_data: { metadata },
     })

@@ -8,6 +8,7 @@
 
 const { adminEmail } = require('../../lib/pro-contact-email.cjs')
 const { findOrCreateCustomer } = require('../../lib/stripe-customer.cjs')
+const parrainage = require('../../lib/parrainage.cjs')
 const extras = require('../../lib/pro-signup-extras.cjs')
 const offre = require('../../lib/pro-offre.cjs')
 const KIND = 'photographer'
@@ -443,6 +444,9 @@ module.exports = async function handler(req, res) {
     await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId, photographerId })
     return res.status(409).json({ error: reserve.type === 'siret' ? offre.MESSAGES.siretPris : offre.MESSAGES.telephonePris, champ: reserve.type })
   }
+
+  // Parrainage (06/12/2026) : inscription arrivée par le lien d'un pro payant
+  if (body.parrain) await parrainage.enregistrerFilleul({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, code: body.parrain, kind: KIND, ficheId: photographerId })
 
   // 5. Crée la session Stripe Checkout (Fondateur seulement)
   const stripeResult = tier === 'gratuit' ? { url: null } : await createCheckoutSession({

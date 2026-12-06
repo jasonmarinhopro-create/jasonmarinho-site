@@ -224,3 +224,25 @@ Jason : « les membres mélangent les hôtes et les pros alors qu'il y a une cat
 ## Mes clients des pros en cartes (29/11/2026, Jason : « la fiche d'un client est horrible, rends-la comme une card »)
 
 `components/pros/ClientsCrm.tsx` (3 métiers) : grille de cartes (initiales sur la couleur du statut, nom, statut, ville, logement, 2 lignes de notes ; boutons Appeler `tel:`, E-mail `mailto:`, Devis `…/devis/nouveau?client=`), recherche et filtre par statut. Clic = panneau à droite (plein écran sur téléphone, z-index 97/98) : statut changeable d'un toucher, coordonnées cliquables, notes, Modifier (formulaire dans le panneau), Faire un devis, Supprimer. « Ajouter un client » ouvre le même panneau (`?new=1` aussi). Mêmes actions serveur, optimistes avec retour en arrière. Atelier : le message « Enregistré. Ta fiche apparaîtra… » (fiche pas encore en ligne) est retiré (Jason : « pas nécessaire »).
+
+## Relance, avis, parrainage (06/12/2026)
+
+Demande de Jason du 06/12/2026, migration `20261206_209_relance_avis_parrainage.sql` (sauvegarde avant : `sauvegardes.demandes_hotes_20261206`). Textes au tutoiement (règle du projet), même si la demande était écrite au « vous ».
+
+**Relance de l'hôte (48 h)**
+- Cron `/api/cron/suivi-demandes` (`7 9 * * *`, `jason-app/vercel.json`) : `envoyerRelancesHotes` (`lib/demandes/relance-serveur.ts`), demandes de 48 h à 7 jours, `relance_hote_at` posé sous condition AVANT l'envoi (une seule relance), rien si `hote_reponse` existe déjà ou si l'adresse est dans `outreach_suppressions`.
+- Trois liens signés (`lib/liens-signes.ts`, portée `relance-hote`, 30 jours, secret `memberMailSecret()`) vers `/demande/reponse/[token]` : la page envoie le formulaire en JavaScript (un antivirus qui ouvre les liens ne répond pas à la place de l'hôte).
+- « Oui, avec X » : ligne dans `mises_en_relation` (une par demande) + demande close. « Pas encore » : `relancerMaintenant` (nouvelle vague, sinon `sans_pro` + e-mail admin). « Plus besoin » : demande close.
+- Désinscription : `/desinscription/e/<token>` et en-tête `List-Unsubscribe` (`lib/email/desinscription-lien.ts`).
+
+**Avis vérifiés** (`lib/avis/`)
+- Seulement pour une mise en relation confirmée : table `avis_pros` (unique par mise en relation), RLS sans règle, aucun droit pour anon/authenticated ; trigger d'insertion qui impose le pro de la mise en relation, trigger de mise à jour qui refuse toute modification (note, texte, auteur, pro) et une 2e réponse. Testé en transaction annulée sur la vraie base.
+- Demande d'avis 2 jours après la date de mission (ou 7 jours après la confirmation), une relance 5 jours après. Lien signé 60 jours (`/avis/[token]`). Nom et e-mail de l'hôte effacés 12 mois après.
+- Le pro répond une fois et signale depuis Ma fiche (`components/pros/AvisEtParrainage.tsx`). Signalement public : `/avis/signaler/[id]`. Modération : `/dashboard/admin/suivi` (onglet « Relances et avis » du QG).
+- Site : `scripts/lib/avis.mjs` lit `public_avis_view` à chaque build (vue absente = aucun avis ; autre erreur = build arrêté). Section « Avis vérifiés » sur la fiche, badge note, note + extrait dans les cartes des pages villes. JSON-LD seulement sur les fiches : LocalBusiness (photographes : à la place de Person) avec `aggregateRating` et `review` des avis visibles, `<` échappé (`jsonLd`). Règles Google : developers.google.com/search/docs/appearance/structured-data/review-snippet (LocalBusiness noté « only for sites that capture reviews about other local businesses », pas d'avis auto-déclarés).
+
+**Parrainage entre pros** (`lib/parrainage/`)
+- Lien `https://app.jasonmarinho.com/parrainage/<code>` (pros payants), cookie `jm_parrain` 30 jours + `?parrain=` vers les formulaires du site. `enregistrer_filleul` (SQL, service_role seulement) refuse même fiche, compte, e-mail, SIREN, téléphone, parrain gratuit.
+- Récompense au paiement du filleul (webhook `customer.subscription.created/updated` actif, rattrapage par le cron) : refus si même client Stripe ou même empreinte de carte. Coupons `duration: once` : `parrainage-parrain-{20..100}` posé sur l'abonnement du parrain (`discounts`, autres réductions gardées, `proration_behavior: 'none'`), le compteur est par période (`periode_fin`) donc remis à zéro au renouvellement ; filleul Standard : `parrainage-filleul-20` dans Checkout (63,98 €), rien sur Fondateur. Doc : docs.stripe.com/billing/subscriptions/coupons. Coupons créés au besoin (`assurerCoupon`).
+- **Piège vérifié en mode test** : relire l'abonnement avec `expand: ['discounts']`, sinon Stripe ne renvoie que des identifiants et l'ancienne réduction de parrainage s'empile avec la nouvelle.
+- Essai complet en mode test (horloge de test) : 63,98 / 39,98 €, -20 % → 100 % sans empilement, Fondateur 31,98 €, renouvellement à 0 € puis réduction disparue.

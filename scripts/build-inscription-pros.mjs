@@ -1059,8 +1059,19 @@ function page(cfg, placesN) {
       d.metier = st.metier || 'photo'; d.options = st.options; d.specialite = st.specialite; d.tarifMin = st.tarifMin; d.tarifMax = st.tarifMax;
       d.portfolioUrl = st.portfolioUrl; d.videoUrl = st.videoUrl;
     }
+    var pr = parrainCode(); if (pr) d.parrain = pr;
     return d;
   }
+  // Parrainage entre pros (06/12/2026) : ?parrain=<code> gardé 30 jours dans le navigateur
+  function parrainCode(){
+    try {
+      var q = (new URLSearchParams(location.search).get('parrain') || '').toLowerCase();
+      if (/^[a-z0-9]{6,12}$/.test(q)) { localStorage.setItem('jm_parrain', JSON.stringify({ c: q, at: Date.now() })); return q; }
+      var v = JSON.parse(localStorage.getItem('jm_parrain') || 'null');
+      return v && /^[a-z0-9]{6,12}$/.test(v.c) && Date.now() - v.at < 30 * 864e5 ? v.c : '';
+    } catch (e) { return ''; }
+  }
+  parrainCode();
   function sendingScreen(title, sub, pct){
     fh.hidden = true; ff.innerHTML = '';
     fb.innerHTML = '<div class="sending"><i class="ph-bold ph-spinner"></i><h2 class="q">' + title + '</h2><p class="sub" style="margin:0">' + sub + '</p>' + (pct != null ? '<div class="pbar"><span style="width:' + pct + '%"></span></div>' : '') + '</div>';

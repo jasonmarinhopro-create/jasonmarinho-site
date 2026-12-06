@@ -190,6 +190,16 @@ export async function creerFicheAvecOffre(o: {
   // Nouvel espace dans le menu du compte sans attendre la fin du cache (15 min)
   revalidateTag(`spaces:${o.user.id}`)
 
+  // Parrainage (06/12/2026) : arrivé par le lien d'un pro (/parrainage/<code>, cookie de 30 jours)
+  try {
+    const { cookies } = await import('next/headers')
+    const code = cookies().get('jm_parrain')?.value
+    if (code) {
+      const { enregistrerFilleul } = await import('@/lib/parrainage/serveur')
+      await enregistrerFilleul(code, o.kind, ficheId)
+    }
+  } catch (e) { log.error('parrainage', { err: e instanceof Error ? e.message : String(e) }) }
+
   if (formule === 'gratuit') return { redirect: `${m.espace}?bienvenue=1&gratuit=1` }
 
   const meta = { [m.idColumn]: ficheId, tier: 'fondateur', user_id: o.user.id }

@@ -169,6 +169,7 @@ export function ficheV3Html(m) {
     </section>` : ''}
     ${m.bio ? `<section class="fx-sec"><h2>Présentation</h2><div class="fx-bio" data-fx-bio><p>${esc(m.bio)}</p></div><button type="button" class="fx-more-bio" data-fx-bio-btn hidden>Lire la suite</button></section>` : ''}
     ${m.offers.length ? `<section class="fx-sec"><h2>${esc(m.offerTitle)}</h2><div class="fx-offers">${m.offers.map(o => `<span class="fx-offer"><i class="ph-bold ${o.icon}"></i>${esc(o.label)}</span>`).join('')}</div></section>` : ''}
+    ${m.avisHtml || ''}
     ${m.zoneHtml || ''}
     <div class="fx-end">
       <a href="${esc(m.annuaire.href)}"><i class="ph-bold ph-arrow-left"></i>${esc(m.annuaire.label)}</a>

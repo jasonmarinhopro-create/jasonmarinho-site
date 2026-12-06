@@ -21,6 +21,7 @@ import { readMetier, metierLabel, readOptions, OPTIONS_VISUELLES, faitVideo } fr
 import { CLIENTELES, readClienteles } from './lib/pro-clienteles.mjs'
 import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, heroVideoHtml, videoLink, galleryHtml, formulesHtml, derouleHtml, stickyBarHtml, VITRINE_CSS, VITRINE_JS, telHtml, clientelesHtml } from './lib/fiche-vitrine.mjs'
 import { secteurHtml, SECTEUR_CSS, SECTEUR_JS } from './lib/secteur.mjs'
+import { fetchAvis, avisSectionHtml, avisJsonLd, jsonLd, badgeAvis, avisCarte, AVIS_CSS } from './lib/avis.mjs'
 import { ficheV3Html, ficheV3Js, FICHE_V3_CSS, telHref, v3Prix } from './lib/fiche-v3.mjs'
 import { nomAffiche, initiales, aVille, deVille, prixDepuis, zoneFact, trustFact, briefHtml, zoneCardHtml, workLinksHtml, contactFormHtml, CONTACT_JS, SIGNATURE_CSS } from './lib/fiche-signature.mjs'
 import { jsonLdMere, MERES } from './lib/fil-ariane.mjs'
@@ -256,9 +257,10 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 ${VITRINE_CSS}
 ${SECTEUR_CSS}
 ${FICHE_V3_CSS}
+${AVIS_CSS}
 </style>
 <script type="application/ld+json">
-${JSON.stringify({
+${jsonLd((b => p.__avis ? avisJsonLd(b, p.__avis) : b)({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: displayName,
@@ -269,7 +271,7 @@ ${JSON.stringify({
   knowsAbout: [metier !== 'video' ? 'Photographie immobilière' : null, faitVideo(metier) ? 'Vidéo immobilière' : null, 'Location courte durée', 'Airbnb', 'Booking', p.specialite, ...opts.map(o => o.label)].filter(Boolean),
   ...(photos.length ? { image: photos.map(ph => ph.full) } : {}),
   sameAs: [p.portfolio_url, p.video_url, instaHandle(p.instagram_handle) ? `https://instagram.com/${instaHandle(p.instagram_handle)}` : null, ...reseaux.map(l => l.url)].filter(Boolean),
-})}
+}))}
 </script>
 <script type="application/ld+json">
 ${JSON.stringify({
@@ -286,11 +288,13 @@ ${JSON.stringify({
 </head>
 <body>
 ${ficheV3Html({
+  avisHtml: avisSectionHtml(p.__avis, firstName),
   name: displayName, firstName, initials: initiales(displayName), logoUrl: p.logo_url,
   role: `${mShort} ${aVille(p.ville)}`,
   sub: `${mShort} · ${p.ville}`,
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/photographes', label: 'Photographes et vidéastes LCD' }, { label: displayName }],
   badges: [
+    badgeAvis(p.__avis),
     p.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
     p.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${p.reco_count} hôte${p.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     p.specialite ? { icon: 'ph-sparkle', label: p.specialite } : null,
@@ -895,6 +899,8 @@ async function main() {
   if (demo.size) console.log(`[build-photographers] ${demo.size} fiche(s) de compte admin écartée(s)`)
   const recoCounts = await fetchRecoCounts()
   for (const p of items) p.reco_count = recoCounts.get(p.id) ?? 0
+  const avisMap = await fetchAvis({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'photographer', tag: 'build-photographers' })
+  for (const p of items) p.__avis = avisMap.get(p.id) ?? null
   PHOTO_LIMIT = photoLimitFromViews(await fetchMonthViews())
   if (PHOTO_LIMIT < 6) console.log('[build-photographers] Vues du mois élevées : photo principale seulement (offre gratuite Supabase)')
 
@@ -943,6 +949,7 @@ async function main() {
     prefix: 'photographe-lcd',
     metier: 'photographe LCD',
     pros: items.map(p => ({
+      avis: avisCarte(p.__avis),
       ville: p.ville,
       zone: p.zone_couverte,
       villes: p.villes_couvertes,

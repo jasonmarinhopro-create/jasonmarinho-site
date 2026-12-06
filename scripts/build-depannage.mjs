@@ -20,6 +20,7 @@ import { ANNUAIRES, cityCoverage, searchWords, prixDes, heroInnerHtml, emptyHtml
 import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, galleryHtml, formulesHtml, derouleHtml, stickyBarHtml, VITRINE_CSS, VITRINE_JS, telHtml, clientelesHtml } from './lib/fiche-vitrine.mjs'
 import { CLIENTELES, readClienteles } from './lib/pro-clienteles.mjs'
 import { secteurHtml, SECTEUR_CSS, SECTEUR_JS } from './lib/secteur.mjs'
+import { fetchAvis, avisSectionHtml, avisJsonLd, jsonLd, badgeAvis, avisCarte, AVIS_CSS } from './lib/avis.mjs'
 import { ficheV3Html, ficheV3Js, FICHE_V3_CSS, telHref, v3Prix } from './lib/fiche-v3.mjs'
 import { nomAffiche, initiales, aVille, deVille, prixDepuis, zoneFact, trustFact, zoneCardHtml, CONTACT_JS } from './lib/fiche-signature.mjs'
 import { METIERS, SPECIALITES_DEPANNAGE } from './lib/metiers.mjs'
@@ -247,9 +248,10 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 ${VITRINE_CSS}
 ${SECTEUR_CSS}
 ${FICHE_V3_CSS}
+${AVIS_CSS}
 </style>
 <script type="application/ld+json">
-${JSON.stringify({
+${jsonLd((b => c.__avis ? avisJsonLd(b, c.__avis) : b)({
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   '@id': canonical,
@@ -265,7 +267,7 @@ ${JSON.stringify({
   email: undefined,
   sameAs: [c.site_url, instaHandle(c.instagram_handle) ? `https://instagram.com/${instaHandle(c.instagram_handle)}` : null, ...reseaux.map(l => l.url)].filter(Boolean),
   ...(c.tarif_heure ? { priceRange: `${c.tarif_heure}€/h` } : {}),
-})}
+}))}
 </script>
 <script type="application/ld+json">
 ${JSON.stringify({
@@ -282,11 +284,13 @@ ${JSON.stringify({
 </head>
 <body>
 ${ficheV3Html({
+  avisHtml: avisSectionHtml(c.__avis, firstName),
   name: displayName, firstName, initials: initiales(displayName), logoUrl: c.logo_url,
   role: `${specialites.length === 1 ? specialites[0] : 'Dépannage et maintenance'} ${aVille(c.ville)}`,
   sub: `Dépannage · ${c.ville}`,
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/depannage', label: 'Dépannage LCD' }, { label: displayName }],
   badges: [
+    badgeAvis(c.__avis),
     c.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
     c.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${c.reco_count} hôte${c.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     delaiLabel ? { icon: 'ph-lightning', label: delaiLabel } : null,
@@ -833,6 +837,8 @@ async function main() {
   if (demo.size) console.log(`[build-depannage] ${demo.size} fiche(s) de compte admin écartée(s)`)
   const recoCounts = await fetchRecoCounts()
   for (const c of items) c.reco_count = recoCounts.get(c.id) ?? 0
+  const avisMap = await fetchAvis({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'depannage', tag: 'build-depannage' })
+  for (const c of items) c.__avis = avisMap.get(c.id) ?? null
   PHOTO_LIMIT = photoLimitFromViews(await fetchMonthViews())
   if (PHOTO_LIMIT < 6) console.log('[build-depannage] Vues du mois élevées : photo principale seulement (offre gratuite Supabase)')
 
@@ -886,6 +892,7 @@ async function main() {
     metier: 'pro du dépannage',
     pluriel: 'pros du dépannage',
     pros: items.map(c => ({
+      avis: avisCarte(c.__avis),
       ville: c.ville,
       zone: c.zone_couverte,
       villes: c.villes_couvertes,

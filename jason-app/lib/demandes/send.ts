@@ -552,11 +552,69 @@ export async function fermerDemande(token: string): Promise<boolean> {
   const r = await demandeParJeton(token)
   if (!r) return false
   if (r.status === 'close') return true
-  const { error } = await getServiceClient().from('demandes_hotes').update({ status: 'close', host_closed_at: new Date().toISOString() }).eq('id', r.id)
+  return fermerDemandeParId(r.id, 'L’hôte indique avoir trouvé son pro.')
+}
+
+/** Ferme une demande (suivi de l'hôte, relance de 48 h) : plus aucun relais, coordonnées en attente effacées */
+export async function fermerDemandeParId(id: string, raison: string): Promise<boolean> {
+  const db = getServiceClient()
+  const { data: r, error: lecture } = await db.from('demandes_hotes').select('id, metier, ville, status').eq('id', id).maybeSingle()
+  if (lecture || !r) return false
+  if (r.status === 'close') return true
+  const { error } = await db.from('demandes_hotes').update({ status: 'close', host_closed_at: new Date().toISOString() }).eq('id', id)
   if (error) { log.error('suivi : fermeture', { err: error.message }); return false }
   // Demande fermée : plus rien à débloquer, les coordonnées en attente sont effacées
-  const { error: coordErr } = await getServiceClient().from('contacts_coordonnees').delete().eq('demande_id', r.id)
+  const { error: coordErr } = await db.from('contacts_coordonnees').delete().eq('demande_id', id)
   if (coordErr && !/contacts_coordonnees/.test(coordErr.message)) log.error('suivi : effacement des coordonnées', { err: coordErr.message })
-  await sendAdminEmail({ subject: `Demande d’hôte fermée par l’hôte : ${T[r.metier].label} à ${r.ville}`, text: `L’hôte indique avoir trouvé son pro.\n\n${APP}/dashboard/admin/qg?onglet=hotes&demande=${r.id}` })
+  const metier = r.metier as DemandeMetier
+  await sendAdminEmail({ subject: `Demande d’hôte fermée par l’hôte : ${T[metier].label} à ${r.ville}`, text: `${raison}\n\n${APP}/dashboard/admin/qg?onglet=hotes&demande=${id}` })
   return true
+}
+
+/**
+ * « Pas encore » (relance de 48 h, 06/12/2026) : la demande repart tout de
+ * suite chez d'autres pros proches. Les pros qui l'avaient sont considérés
+ * comme relayés ; sans autre pro dans la zone, Jason est prévenu (QG).
+ */
+export async function relancerMaintenant(demandeId: string, now = new Date()): Promise<{ nouveaux: number }> {
+  const db = getServiceClient()
+  const { data, error } = await db.from('demandes_hotes').select('*').eq('id', demandeId).maybeSingle()
+  if (error || !data) return { nouveaux: 0 }
+  const r = data as unknown as DemandeRow
+  if (r.status === 'close') return { nouveaux: 0 }
+  const sentTo = r.sent_to.map(s => s.relaye_at ? s : { ...s, relaye_at: now.toISOString() })
+  const n = Math.max(0, Math.min(PROS_PAR_VAGUE, PROS_MAX_PAR_DEMANDE - r.sent_to.length))
+  const apercusTo = r.apercus_to ?? []
+  const deja = new Set([...r.sent_to.map(s => s.id), ...apercusTo.map(a => a.id)])
+  const choix = selection(await loadPros(r.metier), r, deja, n, apercusTo.length)
+  if (!choix.pros.length) {
+    const nouveauxApercus = await envoyerApercus(r, r.metier, choix.apercus, r.id)
+    await majDemande(r.id, { sent_to: sentTo, apercus_to: [...apercusTo, ...nouveauxApercus], status: 'sans_pro', admin_notified_at: now.toISOString() })
+    const texte = 'L’hôte n’a pas encore trouvé (réponse à la relance de 48 h) et il n’y a plus d’autre pro dans la zone : à transmettre à la main.'
+    await sendAdminEmail({
+      subject: `Demande d’hôte à relancer à la main : ${T[r.metier].label} à ${r.ville}`,
+      text: `${anonymizedNeed(r)}\n\n${texte}\n\n${qgUrl(r.id)}`,
+      html: adminEmail(r, { etiquette: 'Pas encore trouvé', title: `Un hôte cherche toujours ${T[r.metier].un} à ${r.ville}`, texte, pros: [], qgUrl: qgUrl(r.id) }),
+    })
+    return { nouveaux: 0 }
+  }
+  const round = Math.max(0, ...r.sent_to.map(s => s.round)) + 1
+  const vague = await envoyerVague(r, r.metier, choix.pros, round, r.id)
+  const nouveauxApercus = [...vague.apercus, ...await envoyerApercus(r, r.metier, choix.apercus.slice(0, Math.max(0, APERCUS_MAX - apercusTo.length - vague.apercus.length)), r.id)]
+  await majDemande(r.id, {
+    sent_to: [...sentTo, ...vague.sent], apercus_to: [...apercusTo, ...nouveauxApercus],
+    ...(vague.sent.length ? { status: 'elargie', last_round_at: now.toISOString() } : {}),
+  })
+  const recus = choix.pros.filter(p => vague.sent.some(s => s.id === p.id))
+  if (recus.length) await emailHote(r, r.metier, recus, round, r.suivi_token)
+  return { nouveaux: vague.sent.length }
+}
+
+/** Noms affichés et adresses des fiches des pros d'une demande (relance de l'hôte) */
+export async function prosPourRelance(metier: DemandeMetier, ids: string[]): Promise<Array<{ id: string; nom: string; url: string }>> {
+  if (!ids.length) return []
+  const { data, error } = await getServiceClient().from(T[metier].table).select('id, full_name, pseudo, slug').in('id', ids)
+  if (error) { log.error('relance : fiches', { err: error.message }); return [] }
+  const byId = new Map(((data ?? []) as Array<{ id: string; full_name: string; pseudo: string | null; slug: string | null }>).map(p => [p.id, p]))
+  return ids.map(id => byId.get(id)).filter(Boolean).map(p => ({ id: p!.id, nom: p!.pseudo || p!.full_name, url: p!.slug ? `${SITE}/annuaires/${T[metier].dir}/${p!.slug}` : SITE }))
 }

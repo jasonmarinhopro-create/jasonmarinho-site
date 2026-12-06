@@ -158,7 +158,7 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
     key: 'pilotage', label: 'Pilotage', items: [
       { href: '/dashboard/admin',             label: 'Vue d\'ensemble', Icon: Gear },
       // QG : demandes d'hôtes, Driing, signalements et suggestions ; pastille = à traiter
-      { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg' },
+      { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg', activeMatch: ['/dashboard/admin/qg', '/dashboard/admin/suivi'] },
       // État de santé : paiements, cautions, Stripe, iCal, e-mails, tâches, migrations
       { href: '/dashboard/admin/sante',       label: 'État de santé',   Icon: Heartbeat },
       // Ventes : objectifs (Supabase / Vercel Pro), entonnoirs, membres à réveiller

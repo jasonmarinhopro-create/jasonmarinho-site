@@ -8,6 +8,7 @@ import { createNotification, sejourHref } from '@/lib/notifications/create'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { triggerSiteRebuild } from '@/lib/pros/site-rebuild'
 import { applyProSubscription } from '@/lib/pros/activate'
+import { recompenserFilleul } from '@/lib/parrainage/serveur'
 import { proFromMetadata, METIERS } from '@/lib/pros/metiers'
 import { stripe } from '@/lib/stripe/client'
 
@@ -63,6 +64,11 @@ export async function notifyHostPayment(
   } catch (e) {
     console.warn('[dispatch] notifyHostPayment failed', e)
   }
+}
+
+/** Filleul qui vient de payer : réduction de son parrain (lib/parrainage). Jamais bloquant pour le webhook. */
+async function parrainage(kind: Parameters<typeof recompenserFilleul>[0], id: string) {
+  try { await recompenserFilleul(kind, id) } catch (e) { log.error('parrainage', { err: e instanceof Error ? e.message : String(e) }) }
 }
 
 // Applique l'effet d'un event Stripe sur Supabase. Utilisé par le webhook
@@ -233,6 +239,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
           id: sub.id, status: liveStatus, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })
+        if (liveStatus === 'active') await parrainage(proMeta.kind, proMeta.id)
         break
       }
       // ── Branche standard : abonnement hôte plateforme ──
@@ -265,6 +272,7 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
         await applyProSubscription(db, proMeta.kind, proMeta.id, {
           id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         })
+        if (sub.status === 'active') await parrainage(proMeta.kind, proMeta.id)
         break
       }
       const userId = sub.metadata?.user_id

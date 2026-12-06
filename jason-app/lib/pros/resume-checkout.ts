@@ -6,6 +6,7 @@ import { logger } from '@/lib/logger'
 import { canResumePayment, founderSeatFilter, tierFor } from './founder-seats'
 import { checkoutCustomer } from '@/lib/stripe/customer'
 import { METIERS, type ProKind } from './metiers'
+import { remiseFilleul } from '@/lib/parrainage/serveur'
 
 // Reprendre un paiement abandonné (14/10/2026, Jason : « une personne qui a
 // tout rempli, arrive au paiement et quitte : s'il revient, a-t-il un endroit
@@ -92,6 +93,8 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
 
   const back = preview ? `${APP_URL}${c.page}?id=${fiche.id}` : `${APP_URL}${c.page}?`
   const metadata = { [c.metaKey]: fiche.id, tier, user_id: fiche.user_id ?? user.id }
+  // Filleul d'un parrain (06/12/2026) : 20 % sur sa première année Standard, rien sur l'offre Fondateur
+  const coupon = tier === 'standard' && !preview ? await remiseFilleul(kind, fiche.id) : null
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
@@ -100,7 +103,7 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
       success_url: `${back}${preview ? '&' : ''}paid=1`,
       cancel_url: `${back}${preview ? '&' : ''}canceled=1`,
       locale: 'fr',
-      allow_promotion_codes: true,
+      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata,
       subscription_data: { metadata },
     })
