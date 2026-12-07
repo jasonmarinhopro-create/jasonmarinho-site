@@ -160,5 +160,26 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!check) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, voulu) }
   }
   console.log(`Guides hôte par région : ${changed} page(s) ${check ? 'à mettre à jour' : 'écrites'}`)
+  // Sitemap (07/12/2026, bilan Search Console : les guides région n'étaient dans
+  // aucun sitemap, donc pas suivis par la vérification d'indexation de l'app).
+  // Bloc entre marqueurs, juste après /villes ; la date ne change que si la liste change.
+  const SITEMAP = path.join(ROOT, 'sitemap.xml')
+  const urls = buildVillesRegions().map(p => p.url).sort()
+  let sm = fs.readFileSync(SITEMAP, 'utf8')
+  const ancien = (sm.match(/<!-- VILLES-REGIONS:START -->[\s\S]*?<!-- VILLES-REGIONS:END -->/) || [''])[0]
+  const memeListe = ancien && urls.every(u => ancien.includes(`<loc>https://jasonmarinho.com${u}</loc>`)) && (ancien.match(/<loc>/g) || []).length === urls.length
+  if (!memeListe) {
+    const jour = new Date().toISOString().slice(0, 10)
+    const bloc = '<!-- VILLES-REGIONS:START -->\n' + urls.map(u => `  <url>\n    <loc>https://jasonmarinho.com${u}</loc>\n    <lastmod>${jour}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`).join('\n') + '\n  <!-- VILLES-REGIONS:END -->'
+    if (ancien) sm = sm.replace(ancien, bloc)
+    else {
+      const ancre = /(  <url>\n    <loc>https:\/\/jasonmarinho\.com\/villes<\/loc>[\s\S]*?<\/url>\n)/
+      if (!ancre.test(sm)) throw new Error('sitemap.xml : entrée /villes introuvable')
+      sm = sm.replace(ancre, `$1  ${bloc}\n`)
+    }
+    if (!check) fs.writeFileSync(SITEMAP, sm)
+    console.log(`Sitemap : ${urls.length} guide(s) région ${check ? 'à ajouter' : 'écrits'}`)
+    if (check) process.exitCode = 1
+  }
   if (check && changed) process.exitCode = 1
 }
