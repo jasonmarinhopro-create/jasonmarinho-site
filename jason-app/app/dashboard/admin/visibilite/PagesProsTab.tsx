@@ -87,7 +87,7 @@ export default function PagesProsTab({ d }: { d: PagesProsData }) {
           <div style={{ display: 'flex', gap: 26, flexWrap: 'wrap' }}>
             <Figure label="Clics" value={fmtInt(side.clicks)} sub="depuis Google" />
             <Figure label="Affichages" value={fmtInt(side.impressions)} sub="dans les résultats" />
-            <Figure label="Visiteurs" value={fmtInt(side.visitors)} sub="sur nos mesures" />
+            <Figure label="Visiteurs" value={fmtInt(side.visitors)} sub="sur mes mesures" />
             <Figure label="En 1re page" value={fmtInt(side.firstPage)} sub="recherche principale" />
             <Figure label="Fiches ouvertes" value={fmtInt(side.toFiches)} sub="depuis ces pages" />
             {metier === 'photographe' && <Figure label="Recherches vidéo" value={fmtInt(video.count)} sub={`${fmtInt(video.impressions)} affichages`} />}

@@ -9,6 +9,7 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { revalidatePath } from 'next/cache'
 import { logger } from '@/lib/logger'
 import * as core from '@/lib/pros/fiche-core'
+import { colonnesIdentiteFiche } from '@/lib/pros/identite-fiche'
 import { readClienteles } from '@/lib/pros/clienteles'
 import { cleanReseaux, instaHandle } from '@/lib/pros/reseaux'
 import { cleanFormules, cleanVilles, cleanDeroule } from '@/lib/pros/fiche-vitrine'
@@ -70,8 +71,9 @@ async function applyFiche(payload: DepannagePayload, target: core.Target): Promi
 
   const delai = payload.delai_intervention ?? ''
   if (delai && !ALLOWED_DELAI.has(delai)) return { error: 'Délai d\'intervention invalide.' }
-  const siret = String(payload.siret || '').replace(/\s+/g, '').slice(0, 14)
-  if (siret && !/^[0-9]{14}$/.test(siret)) return { error: 'SIRET doit faire 14 chiffres.' }
+  // SIRET et téléphone : contrôlés (INSEE, registre) seulement s'ils changent
+  const ident = await colonnesIdentiteFiche(K, target.proId, { siret: payload.siret, telephone: payload.telephone })
+  if ('error' in ident) return { error: ident.error }
   const telephone = (payload.telephone ?? '').toString().trim().slice(0, 30) || null
 
   const fields = {
@@ -86,10 +88,9 @@ async function applyFiche(payload: DepannagePayload, target: core.Target): Promi
     disponibilites: pick(payload.disponibilites, ALLOWED_DISPOS, 4),
     delai_intervention: delai || null,
     langues: pick(payload.langues, ALLOWED_LANGUES, 8),
-    siret: siret || null,
     site_url: siteUrl || null,
     instagram_handle: instaHandle(payload.instagram_handle) || null,
-    telephone,
+    ...ident.cols,
     telephone_public: !!payload.telephone_public && !!telephone,
     clienteles: readClienteles(payload.clienteles),
     reseaux: reseaux.value,

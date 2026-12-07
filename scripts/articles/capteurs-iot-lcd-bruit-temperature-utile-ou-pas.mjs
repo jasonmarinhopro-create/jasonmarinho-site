@@ -59,7 +59,7 @@ export default {
           'Verdict DAAF : à privilégier sur un DAAF normal si la copropriété l\'autorise. Peu de gain réel',
           'Verdict détecteur cigarette : utile uniquement en zone à risque (locations courtes weekend, cible jeune)',
         ]},
-        { type: 'p', text: 'Pour la majorité des hôtes LCD, l\'investissement IoT prioritaire est : (1) serrure connectée (déjà couvert dans nos articles dédiés), (2) sonde température si gestion à distance, (3) détecteur bruit si tensions copropriété. Le reste est rarement rentable au-delà du gadget.' },
+        { type: 'p', text: 'Pour la majorité des hôtes LCD, l\'investissement IoT prioritaire est : (1) serrure connectée (déjà couvert dans mes articles dédiés), (2) sonde température si gestion à distance, (3) détecteur bruit si tensions copropriété. Le reste est rarement rentable au-delà du gadget.' },
         { type: 'cta', text: 'Tu veux un setup pro pour ta LCD sans dépenser inutilement en gadgets ?', button: 'Voir les formations', href: '/#formations' },
       ],
     },

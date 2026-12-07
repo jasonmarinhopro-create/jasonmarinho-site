@@ -79,6 +79,11 @@ const SPORT_DECOUVERTE = 'https://sport-decouverte.com/?utm_source=affilae&utm_m
 const BREVO = 'https://get.brevo.com/3mftm80uaemx-m7y3c'
 const TIIME = 'https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1127&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DJason%2520Marinho%26ae%3D1127%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime'
 
+// PayFit, SamBoat, Bankin' (Affilae, profils validés le 06/12/2026)
+const PAYFIT = 'https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho'
+const SAMBOAT = 'https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho'
+const BANKIN = 'https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0'
+
 export const OUTILS = [
   // ── Offres (toujours en tête) ──
   {
@@ -214,6 +219,33 @@ export const OUTILS = [
     liens: [
       { label: 'Voir les activités', href: SPORT_DECOUVERTE, sponsored: true },
       { label: 'Mon avis', href: '/partenaires/sport-decouverte' },
+    ],
+  },
+  {
+    nom: 'SamBoat', mono: 'S', couleur: '#0B7285', cats: ['experiences'],
+    badge: 'affilie', offre: 'Sorties en bateau',
+    desc: "Location de bateaux avec ou sans skipper, une sortie à conseiller à tes voyageurs près de la mer ou d'un lac.",
+    liens: [
+      { label: 'Voir les bateaux', href: SAMBOAT, sponsored: true },
+      { label: 'Mon avis', href: '/partenaires/samboat' },
+    ],
+  },
+  {
+    nom: 'PayFit', mono: 'P', couleur: '#0F6FDE', cats: ['compta', 'menage'],
+    badge: 'affilie', offre: 'Paie de ton équipe',
+    desc: 'Logiciel de paie et RH pour les conciergeries et sociétés qui ont des salariés : fiches de paie, DSN, congés.',
+    liens: [
+      { label: 'Découvrir', href: PAYFIT, sponsored: true },
+      { label: 'Mon avis', href: '/partenaires/payfit' },
+    ],
+  },
+  {
+    nom: "Bankin'", mono: 'B', couleur: '#2F6F4E', cats: ['banque'],
+    badge: 'affilie', offre: 'Budget gratuit',
+    desc: "Appli de budget : tous tes comptes réunis et tes dépenses classées pour suivre l'argent de ta location.",
+    liens: [
+      { label: 'Découvrir', href: BANKIN, sponsored: true },
+      { label: 'Mon avis', href: '/partenaires/bankin' },
     ],
   },
   {

@@ -149,7 +149,7 @@ export default async function AuditResultsPage({ params }: PageProps) {
         <div style={s.cta} className="fade-up">
           <h3 style={s.ctaTitle}>Tu veux aller plus loin ?</h3>
           <p style={s.ctaText}>
-            Notre formation Google My Business pour la LCD couvre chacun de ces 6 piliers
+            Ma formation Google My Business pour la LCD couvre chacun de ces 6 piliers
             en détail, avec des templates de réponses, une checklist de photos et un
             calendrier de posts pré-rédigés.
           </p>

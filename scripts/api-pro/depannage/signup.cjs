@@ -6,7 +6,10 @@
 
 const { adminEmail } = require('../../lib/pro-contact-email.cjs')
 const { findOrCreateCustomer } = require('../../lib/stripe-customer.cjs')
+const parrainage = require('../../lib/parrainage.cjs')
 const extras = require('../../lib/pro-signup-extras.cjs')
+const offre = require('../../lib/pro-offre.cjs')
+const KIND = 'depannage'
 // Mêmes clés que scripts/lib/pro-clienteles.mjs et jason-app/lib/pros/clienteles.ts
 const CLIENTELE_KEYS = ['lcd', 'hotel', 'conciergerie', 'gite']
 const readClienteles = raw => CLIENTELE_KEYS.filter(k => Array.isArray(raw) && raw.includes(k))
@@ -227,6 +230,16 @@ module.exports = async function handler(req, res) {
 
   if (!OUVERT) return res.status(403).json({ error: 'Les inscriptions ouvrent très bientôt.' })
 
+  // Vérification en direct dans le formulaire (prénom, nom, téléphone, SIRET) : rien n'est créé
+  if (body.action === 'verifier') {
+    if (isRateLimited(`verif:${ip}`, 15, 15 * 60 * 1000)) return res.status(429).json({ error: 'Trop de vérifications, réessaie dans quelques minutes.' })
+    const SUPA = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+    if (!SUPA || !KEY) return res.status(500).json({ error: 'Service indisponible' })
+    const v = await offre.verifierIdentite({ kind: KIND, body, supabaseUrl: SUPA, serviceKey: KEY, email: String(body.email || '').trim().toLowerCase() })
+    return res.status(v.ok ? 200 : v.status).json(v.ok ? { ok: true } : { error: v.error, champ: v.champ })
+  }
+
   if (isRateLimited(`ip:${ip}`, 3, 15 * 60 * 1000)) {
     return res.status(429).json({ error: 'Trop de tentatives. Réessaye dans 15 minutes.' })
   }
@@ -235,7 +248,8 @@ module.exports = async function handler(req, res) {
   if (body.website) return res.status(200).json({ ok: true })
   if (body.t && typeof body.t === 'number' && Date.now() - body.t < 3000) return res.status(200).json({ ok: true })
 
-  const fullName = String(body.fullName || '').trim().slice(0, 100)
+  // Nom affiché : celui du formulaire, sinon prénom et nom (obligatoires depuis le 06/12/2026)
+  const fullName = String(body.fullName || [body.prenom, body.nom].filter(Boolean).join(' ') || '').trim().slice(0, 100)
   const pseudo = String(body.pseudo || '').trim().slice(0, 100)
   const email = String(body.email || '').trim().toLowerCase().slice(0, 200)
   const password = String(body.password || '')
@@ -297,6 +311,27 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Service indisponible (config Stripe).' })
   }
 
+  // Offre du 06/12/2026 : formule choisie (Fondateur ou Gratuit), places
+  // Fondateur comptées avant de créer quoi que ce soit, identité vérifiée
+  // (registre + INSEE) avant le paiement pour éviter les remboursements.
+  const formule = offre.formuleDemandee(body)
+  let founderCount = 0
+  const tierRes = await fetch(`${SUPABASE_URL}/rest/v1/depannage_pros?tier=eq.fondateur&${founderSeatOr()}&select=id`, {
+    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
+  })
+  if (tierRes.ok) {
+    const rows = await tierRes.json()
+    founderCount = Array.isArray(rows) ? rows.length : 0
+  } else if (formule === 'fondateur') {
+    return res.status(503).json({ error: 'Service indisponible, réessaie dans un instant.' })
+  }
+  if (formule === 'fondateur' && founderCount >= FOUNDER_QUOTA) {
+    return res.status(409).json({ error: 'Les 20 places Fondateur viennent d’être prises. Tu peux t’inscrire gratuitement : ta première demande d’hôte est offerte.', champ: 'formule', placesEpuisees: true })
+  }
+  const verif = await offre.verifierIdentite({ kind: KIND, body, supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, email })
+  if (!verif.ok) return res.status(verif.status).json({ error: verif.error, champ: verif.champ })
+  const identite = verif.identite
+
   // Unicité de l'e-mail. Fiche restée au paiement (pending_payment sans
   // abonnement) : nouvel essai possible avec le même mot de passe (voir plus bas).
   const checkUrl = `${SUPABASE_URL}/rest/v1/depannage_pros?email=eq.${encodeURIComponent(email)}&select=id,status,stripe_subscription_id,user_id&limit=1`
@@ -344,18 +379,13 @@ module.exports = async function handler(req, res) {
   await setProfileRole({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId, role: 'user', fullName })
   await saveAcquisition({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId, acq: body.acq })
 
-  // 3. Détermine tier
-  const tierUrl = `${SUPABASE_URL}/rest/v1/depannage_pros?tier=eq.fondateur&${founderSeatOr()}&select=id`
-  const tierRes = await fetch(tierUrl, {
-    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
-  })
-  let founderCount = 0
-  if (tierRes.ok) {
-    const rows = await tierRes.json()
-    founderCount = Array.isArray(rows) ? rows.length : 0
-  }
-  const tier = founderCount < FOUNDER_QUOTA ? 'fondateur' : 'standard'
-  const priceId = tier === 'fondateur' ? FOUNDER_PRICE_ID : STANDARD_PRICE_ID
+  // 3. Formule : places comptées plus haut, avant la création du compte. Plus de
+  //    Standard à l'inscription : un compte gratuit passe au Standard depuis son espace.
+  const tier = formule === 'gratuit' ? 'gratuit' : 'fondateur'
+  const priceId = FOUNDER_PRICE_ID
+  const slugGratuit = tier === 'gratuit'
+    ? await offre.slugLibre({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, nom: pseudo || fullName, ville })
+    : null
 
   // 4. Insert pending_payment lié au user_id
   const insertFiche = extra => fetch(`${SUPABASE_URL}/rest/v1/depannage_pros`, {
@@ -384,13 +414,24 @@ module.exports = async function handler(req, res) {
       langues: langues.length > 0 ? langues : ['fr'],
       siret: siret || null,
       bio: bio || null,
+      // Identité vérifiée (prénom, nom, téléphone normalisé, SIRET contrôlé à l'INSEE)
+      ...offre.colonnesIdentite(identite),
+      // Gratuit : en ligne sans paiement (visible dans l'annuaire dès que la fiche est complète),
+      // jamais de téléphone affiché ; Fondateur : en attente du paiement, comme avant
+      ...(tier === 'gratuit'
+        ? { status: 'active', is_public: true, slug: slugGratuit, validated_at: new Date().toISOString(), telephone_public: false }
+        : { status: 'pending_payment' }),
       tier,
-      status: 'pending_payment',
     }),
   })
   const insertRes = await insertFiche({ villes_couvertes: villesCouvertes, formules, telephone_public: telephonePublic, clienteles: readClienteles(body.clienteles) })
   if (!insertRes.ok) {
     const txt = await insertRes.text()
+    // Doublon refusé par la base (SIRET ou téléphone pris entre-temps) : compte annulé
+    if (insertRes.status === 409) {
+      await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId })
+      return res.status(409).json({ error: /tel/.test(txt) ? offre.MESSAGES.telephonePris : offre.MESSAGES.siretPris, champ: /tel/.test(txt) ? 'telephone' : 'siret' })
+    }
     console.error('[depannage/signup] INSERT failed', insertRes.status, txt)
     return res.status(500).json({ error: 'Erreur lors de l\'enregistrement.' })
   }
@@ -400,15 +441,28 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Erreur lors de l\'enregistrement.' })
   }
 
-  // 5. Crée la session Stripe Checkout
-  const stripeResult = await createCheckoutSession({
+  // Registre : un SIRET et un téléphone pour un seul compte (deux inscriptions
+  // simultanées avec le même numéro : une seule passe, l'autre est annulée)
+  const reserve = await offre.reserverIdentifiants({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, ficheId: proId, userId, email, identite })
+  if (!reserve.ok) {
+    await offre.libererIdentifiants({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, ficheId: proId })
+    await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId, proId })
+    return res.status(409).json({ error: reserve.type === 'siret' ? offre.MESSAGES.siretPris : offre.MESSAGES.telephonePris, champ: reserve.type })
+  }
+
+  // Parrainage (06/12/2026) : inscription arrivée par le lien d'un pro payant
+  if (body.parrain) await parrainage.enregistrerFilleul({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, code: body.parrain, kind: KIND, ficheId: proId })
+
+  // 5. Crée la session Stripe Checkout (Fondateur seulement)
+  const stripeResult = tier === 'gratuit' ? { url: null } : await createCheckoutSession({
     stripeKey: STRIPE_KEY,
     priceId,
     email,
     name: fullName,
     metadata: { depannage_id: proId, tier, user_id: userId },
   })
-  if (!stripeResult.url) {
+  if (tier !== 'gratuit' && !stripeResult.url) {
+    await offre.libererIdentifiants({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, ficheId: proId })
     await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId, proId })
     return res.status(500).json({
       error: stripeResult.error || 'Erreur Stripe. Réessaye ou contacte contact@jasonmarinho.com.',
@@ -431,7 +485,9 @@ module.exports = async function handler(req, res) {
         html: adminEmail({
           etiquette: 'Nouveau pro',
           title: `${fullName} rejoint l’annuaire`,
-          intro: 'Inscription dépannage reçue. Le paiement Stripe est en cours : la fiche s’active au paiement.',
+          intro: tier === 'gratuit'
+            ? 'Inscription gratuite : compte créé sans paiement, première demande offerte. La fiche apparaît dans l’annuaire dès qu’elle est complète.'
+            : 'Inscription dépannage reçue. Le paiement Stripe est en cours : la fiche s’active au paiement.',
           rows: [['Métier', 'Dépannage et maintenance'], ['Ville', String(ville || '')], ['E-mail', String(email || '')], ['Formule', String(tier || '')]],
           btn: { href: 'https://app.jasonmarinho.com/dashboard/admin/pros?metier=depannage', label: 'Voir les pros du dépannage' },
         }),
@@ -440,7 +496,9 @@ module.exports = async function handler(req, res) {
   }
 
   return res.status(200).json({
-    ok: true, checkoutUrl: stripeResult.url, tier,
+    ok: true, tier,
+    // Gratuit : connexion directe à son espace ; Fondateur : paiement
+    ...(tier === 'gratuit' ? { loginUrl: offre.lienConnexion({ userId, kind: KIND, secret: SERVICE_KEY }) } : { checkoutUrl: stripeResult.url }),
     // Photos à envoyer avant de partir au paiement
     ...(photoCount ? { ficheId: proId, photoSig: extras.photoSig(proId, userId, SERVICE_KEY) } : {}),
   })

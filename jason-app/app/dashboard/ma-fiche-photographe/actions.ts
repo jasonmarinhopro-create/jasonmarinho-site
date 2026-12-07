@@ -1,6 +1,7 @@
 'use server'
 
 import { getServiceClient } from '@/lib/supabase/service'
+import { colonnesIdentiteFiche } from '@/lib/pros/identite-fiche'
 import { readClienteles } from '@/lib/pros/clienteles'
 import { revalidatePath } from 'next/cache'
 import { logger } from '@/lib/logger'
@@ -64,6 +65,10 @@ async function applyPhotographerFiche(payload: PhotographerPayload, target: core
   const video = normalizeVideoUrl(payload.video_url)
   if (video.error) return { error: video.error }
 
+  // SIRET et téléphone : contrôlés (INSEE, registre) seulement s'ils changent
+  const ident = await colonnesIdentiteFiche(K, target.proId, { telephone: payload.telephone })
+  if ('error' in ident) return { error: ident.error }
+
   const admin = getServiceClient()
   const fields = {
     full_name: fullName,
@@ -75,7 +80,7 @@ async function applyPhotographerFiche(payload: PhotographerPayload, target: core
     tarif_max: payload.tarif_max ?? null,
     portfolio_url: portfolioUrl || '',
     instagram_handle: instaHandle(payload.instagram_handle) || null,
-    telephone: (payload.telephone ?? '').toString().trim().slice(0, 30) || null,
+    ...ident.cols,
     updated_at: new Date().toISOString(),
   }
   // Formules, villes couvertes, déroulé (migration 131)
@@ -105,7 +110,7 @@ async function applyPhotographerFiche(payload: PhotographerPayload, target: core
   }
   // Téléphone affiché sur la fiche (migration 153) : à part, sans bloquer si la colonne manque
   // Clientèles (migration 154) : même principe
-  await admin.from('photographers').update({ telephone_public: !!payload.telephone_public && !!fields.telephone }).eq('id', target.proId)
+  await admin.from('photographers').update({ telephone_public: !!payload.telephone_public && !!String(payload.telephone ?? '').trim() }).eq('id', target.proId)
   if (Array.isArray(payload.clienteles)) await admin.from('photographers').update({ clienteles: readClienteles(payload.clienteles) }).eq('id', target.proId)
 
   if (target.isAdminEdit) revalidatePath('/dashboard/admin/pros')

@@ -274,7 +274,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-02-20',
     tag: 'nouveau',
     title: 'Espace partenaires Driing',
-    description: 'Accède aux offres exclusives de nos partenaires sélectionnés pour les hôtes : outils de gestion, services de conciergerie et bien plus.',
+    description: 'Accède aux offres exclusives de mes partenaires sélectionnés pour les hôtes : outils de gestion, services de conciergerie et bien plus.',
   },
   {
     id: 'communaute-feb-2026',

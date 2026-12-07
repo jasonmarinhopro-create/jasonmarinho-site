@@ -72,7 +72,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Service indisponible' })
   }
 
-  const lookupUrl = `${SUPABASE_URL}/rest/v1/depannage_pros?slug=eq.${encodeURIComponent(slug)}&status=eq.active&is_public=eq.true&select=id,email,full_name,pseudo,ville&limit=1`
+  const lookupUrl = `${SUPABASE_URL}/rest/v1/depannage_pros?slug=eq.${encodeURIComponent(slug)}&status=eq.active&is_public=eq.true&tier=neq.gratuit&select=id,email,full_name,pseudo,ville&limit=1`
   const lookupRes = await fetch(lookupUrl, {
     headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
   })

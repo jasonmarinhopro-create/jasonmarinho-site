@@ -547,7 +547,7 @@ export function buildDepannagePage(v) {
     { q: `Que faire si la panne arrive pendant un séjour ?`,
       a: `Rassure d’abord ton voyageur et, si besoin, fais-lui couper l’eau ou le courant. Puis appelle un pro qui accepte les urgences : dans l’annuaire, filtre « Urgences » ou « Le jour même ». Le plus sûr reste d’avoir deux ou trois contacts de côté ${escHtml(v.pre)} avant d’en avoir besoin.` },
     { q: `Le voyageur a cassé quelque chose : comment me faire rembourser ?`,
-      a: `Garde la facture du pro et les photos avant et après : ce sont elles qui te permettent de demander le remboursement au voyageur ou à la plateforme. La marche à suivre est détaillée dans <a href="/blog/refacturer-degat-voyageur-airbnb-procedure">notre guide pour refacturer un dégât</a>.` },
+      a: `Garde la facture du pro et les photos avant et après : ce sont elles qui te permettent de demander le remboursement au voyageur ou à la plateforme. La marche à suivre est détaillée dans <a href="/blog/refacturer-degat-voyageur-airbnb-procedure">mon guide pour refacturer un dégât</a>.` },
   ]
   const jsonLd = [
     serviceJsonLd({ name: `Dépannage et maintenance location courte durée ${v.pre}`, url, desc: desc.slice(0, 200), ville: v.name }),

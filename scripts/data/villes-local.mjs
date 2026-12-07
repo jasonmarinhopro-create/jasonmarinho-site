@@ -201,7 +201,7 @@ export const VILLES_LOCAL = {
 
   strasbourg: ville({
     ville: 'Strasbourg',
-    plafond: "<strong>Résidence principale : 120 nuits par an maximum</strong> (plafond national, que Strasbourg n'avait pas abaissé à 90 à notre dernière vérification : surveillez les annonces de la Ville).",
+    plafond: "<strong>Résidence principale : 120 nuits par an maximum</strong> (plafond national, que Strasbourg n'avait pas abaissé à 90 à ma dernière vérification : surveillez les annonces de la Ville).",
     usage: "<strong>Autre logement : autorisation de changement d'usage</strong> à demander à la Ville avant de louer.",
     pics: [
       "Marché de Noël, de fin novembre à fin décembre : le pic de l'année",
@@ -377,7 +377,7 @@ export const VILLES_LOCAL = {
 
   lille: ville({
     ville: 'Lille',
-    plafond: "<strong>Résidence principale : 120 nuits par an maximum</strong> (plafond national, que Lille n'avait pas abaissé à 90 à notre dernière vérification).",
+    plafond: "<strong>Résidence principale : 120 nuits par an maximum</strong> (plafond national, que Lille n'avait pas abaissé à 90 à ma dernière vérification).",
     usage: "<strong>Autre logement :</strong> une autorisation de changement d'usage peut être exigée. Les règles sont précisées par la Métropole européenne de Lille.",
     pics: [
       "Braderie de Lille, le premier week-end de septembre : le pic de l'année",

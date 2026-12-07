@@ -46,7 +46,7 @@ export default {
       h2: '4. Viser aussi les conciergeries',
       content: [
         { type: 'p', text: "Une conciergerie gère souvent plusieurs logements dans la même ville, parfois des dizaines, pour le compte de propriétaires. Ses besoins sont réguliers : petites réparations, remplacement d'équipements, contrôle avant la saison. Un artisan fiable et joignable vaut de l'or pour elle." },
-        { type: 'p', text: "Pour comprendre comment elles s'organisent et ce qu'elles attendent de leurs prestataires, lis notre article sur <a href=\"/blog/scaler-conciergerie-5-30-mandats-process\" style=\"color:var(--g);font-weight:500\">la façon dont une conciergerie passe de 5 à 30 logements</a> : la maintenance y est un poste clé." },
+        { type: 'p', text: "Pour comprendre comment elles s'organisent et ce qu'elles attendent de leurs prestataires, lis mon article sur <a href=\"/blog/scaler-conciergerie-5-30-mandats-process\" style=\"color:var(--g);font-weight:500\">la façon dont une conciergerie passe de 5 à 30 logements</a> : la maintenance y est un poste clé." },
         { type: 'tip', text: 'Propose à une conciergerie une visite de contrôle avant la haute saison : vannes, joints, détecteurs, chauffe-eau. C\'est un premier chantier simple, et la porte ouverte pour les urgences.' },
       ],
     },
@@ -67,7 +67,7 @@ export default {
           'Un conseil d\'entretien pour éviter la prochaine panne.',
           'Ton numéro enregistré dans la fiche technique du logement.',
         ] },
-        { type: 'p', text: "Les équipes de ménage voient les logements après chaque séjour et repèrent souvent la première une fuite ou une panne. Te faire connaître d'elles, c'est être appelé avant que le voyageur ne se plaigne. Notre article sur <a href=\"/blog/equipe-menage-conciergerie-recruter-fideliser\" style=\"color:var(--g);font-weight:500\">les équipes de ménage des conciergeries</a> explique comment elles travaillent." },
+        { type: 'p', text: "Les équipes de ménage voient les logements après chaque séjour et repèrent souvent la première une fuite ou une panne. Te faire connaître d'elles, c'est être appelé avant que le voyageur ne se plaigne. Mon article sur <a href=\"/blog/equipe-menage-conciergerie-recruter-fideliser\" style=\"color:var(--g);font-weight:500\">les équipes de ménage des conciergeries</a> explique comment elles travaillent." },
       ],
     },
     {

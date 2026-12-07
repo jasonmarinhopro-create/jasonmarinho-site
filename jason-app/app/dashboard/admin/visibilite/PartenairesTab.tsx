@@ -258,7 +258,7 @@ function SeoGroup({ g }: { g: PartnerSeoGroup }) {
           <span style={{ ...v.colHead, display: 'inline-flex', alignItems: 'center', gap: 6 }}><Target size={12} weight="bold" /> Recherches visées</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {g.targets.map(t => (
-              <span key={t.query} title={t.place !== null ? `${fmtInt(t.impressions)} affichages, ${fmtInt(t.clicks)} clics${t.pageLabel ? `, page : ${t.pageLabel}` : ''}` : 'Google ne nous a pas encore montrés sur cette recherche'}
+              <span key={t.query} title={t.place !== null ? `${fmtInt(t.impressions)} affichages, ${fmtInt(t.clicks)} clics${t.pageLabel ? `, page : ${t.pageLabel}` : ''}` : 'Google ne me a pas encore montrés sur cette recherche'}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 9px 4px 4px', borderRadius: 999, background: 'var(--surface)', border: '1px solid var(--border)', fontSize: 12.5, color: t.place !== null ? 'var(--text)' : 'var(--text-3)' }}>
                 <PlacePill place={t.place} size="sm" /> {t.query}
               </span>

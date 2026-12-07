@@ -5,7 +5,7 @@
 // publiée le 20/11/2026. Les e-mails du site statique (bouton Contacter,
 // inscription d'un pro) vivent dans scripts/lib/pro-contact-email.cjs, hors de l'app.
 import 'server-only'
-import { confirmationEmail, resetPasswordEmail } from './auth-emails'
+import { confirmationEmail, invitationProEmail, resetPasswordEmail } from './auth-emails'
 import { contractInviteEmail, contractSignedGuestEmail, contractSignedHostEmail, paymentReminderEmail, depositOpenEmailContent } from './contract-emails'
 import { buildDepositGuestEmail } from './deposit-guest-content'
 import { paiementReceivedEmail, mentionEmail } from './host'
@@ -60,6 +60,7 @@ export function emailCatalogue(): CatalogueItem[] {
   add('Pros de l’annuaire', 'bilan', 'Pro payant', 'Le 1er du mois (rattrapage jusqu’au 7)', () => buildProMonthlyEmail({ metier: 'photographe', firstName: 'Clara', month, visitors: 137, views: 210, demandes: 3, googleImpressions: 668, best: { query: 'photographe airbnb annecy', place: 6 }, advice: { title: 'Presque en première page', text: 'Tu es 12e sur « photographe gîte haute-savoie » : deux ou trois photos de plus avec ce mot dans la légende peuvent suffire.' }, statsUrl: 'https://app.jasonmarinho.com/dashboard/ma-fiche-photographe/statistiques', publicUrl: 'https://jasonmarinho.com/annuaires/photographes/clara', pct: { visitors: 28, views: 14, demandes: 50, google: -6 }, clicks: 9, city: { label: 'Photographes à Annecy', visitors: 84, toFiche: 21 } }), 'refait')
   add('Pros de l’annuaire', 'bilan-debut', 'Pro payant (fiche toute neuve)', 'Le 1er du mois, fiche sans visite', () => buildProMonthlyEmail({ metier: 'menage', firstName: 'Nadia', month, visitors: 0, views: 0, demandes: 0, googleImpressions: null, best: null, advice: null, statsUrl: 'https://app.jasonmarinho.com', publicUrl: 'https://jasonmarinho.com/annuaires/menage/net-clair' }), 'refait')
   add('Pros de l’annuaire', 'bienvenue-pro', 'Nouveau pro', 'Paiement Stripe confirmé, fiche en ligne', () => proWelcomeEmail({ pro: 'photographer', email: 'clara@exemple.fr', fullName: 'Clara Morel', displayName: 'Clara Morel', ville: 'Annecy', slug: 'clara', tier: 'fondateur' }), 'refait')
+  add('Pros de l’annuaire', 'invitation-pro', 'Pro dont la fiche n’a plus de compte', 'Tu cliques « Créer le compte et inviter » (admin Pros)', () => invitationProEmail({ prenom: 'Nadia', nomFiche: 'Net Clair', espaceLabel: 'équipe de ménage', link: 'https://app.jasonmarinho.com/auth/reset-password?t=x&bienvenue=1' }), 'refait')
   add('Pros de l’annuaire', 'demande-pro', 'Pro', 'Un hôte décrit son besoin (Trouver un pro)', () => proEmail(d, { proPrenom: 'Clara', manuel: false, adequation: null, filtre: false, demandesUrl: 'https://app.jasonmarinho.com', priseUrl: 'https://jasonmarinho.com/demande/prise/x' }), 'même style')
   add('Pros de l’annuaire', 'devis', 'Client du pro', 'Le pro envoie un devis', () => documentEmail({ doc: { number: 'D-2026-014', total_ttc: 280, valid_until: '2026-12-31', client_name: 'Camille', notes: 'Shooting de 2 h, 25 photos retouchées livrées sous 5 jours.', public_token: 't' }, sellerName: 'Studio Lumière' }), 'restylé')
   add('Pros de l’annuaire', 'devis-accepte', 'Pro', 'Son client accepte le devis', () => ({ subject: 'Devis D-2026-014 accepté par Camille', html: quoteAcceptedEmail({ number: 'D-2026-014', client_name: 'Camille Durand', total_ttc: 280, accepted_name: 'Camille Durand' }, 'https://app.jasonmarinho.com') }), 'restylé')
@@ -104,7 +105,7 @@ export const PARCOURS: Array<{ public: 'hote' | 'voyageur' | 'pro' | 'toi'; labe
   },
   {
     public: 'pro', label: 'Pro', etapes: [
-      { etape: 'Arrivée', ids: ['bienvenue-pro'] },
+      { etape: 'Arrivée', ids: ['bienvenue-pro', 'invitation-pro'] },
       { etape: 'Une mission', ids: ['demande-pro', 'devis', 'devis-accepte'] },
       { etape: 'Chaque mois', ids: ['bilan-debut', 'bilan'] },
     ],

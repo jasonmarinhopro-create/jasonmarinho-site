@@ -14,7 +14,7 @@ export default {
       h2: '1. Choisir la bonne cible : conciergerie et multipropriétaire, pas l\'hôte seul',
       content: [
         { type: 'p', text: "Un hôte qui loue un seul logement n'a pas de budget pour un abonnement maintenance : il préfère appeler quand ça casse. Une conciergerie qui gère dix, vingt ou cinquante logements, oui. Un avis négatif pour une chaudière en rade au check-in coûte plus cher que ton contrat annuel, et elle le sait. C'est la même logique pour un investisseur avec trois logements sur Airbnb : la tranquillité d'esprit vaut un forfait." },
-        { type: 'p', text: "Pour comprendre comment ces structures s'organisent et quels postes pèsent sur leur rentabilité, lis notre article sur <a href=\"/blog/scaler-conciergerie-5-30-mandats-process\" style=\"color:var(--g);font-weight:500\">la façon dont une conciergerie passe de 5 à 30 mandats</a> : la maintenance y est un sujet régulier de pression." },
+        { type: 'p', text: "Pour comprendre comment ces structures s'organisent et quels postes pèsent sur leur rentabilité, lis mon article sur <a href=\"/blog/scaler-conciergerie-5-30-mandats-process\" style=\"color:var(--g);font-weight:500\">la façon dont une conciergerie passe de 5 à 30 mandats</a> : la maintenance y est un sujet régulier de pression." },
         { type: 'ul', items: [
           "Conciergerie avec 5 logements ou plus : cible prioritaire",
           "Multipropriétaire avec 3 logements ou plus : cible secondaire",
@@ -71,7 +71,7 @@ export default {
       h2: '5. Transformer une urgence réussie en contrat d\'entretien',
       content: [
         { type: 'p', text: "La meilleure porte d'entrée pour un contrat, ce n'est pas la prospection à froid : c'est la première intervention réussie. Un dépannage traité vite, bien documenté, facturé proprement, et la conciergerie cherche déjà comment te garder. C'est à ce moment-là que tu proposes le contrat, pas trois mois plus tard par mail." },
-        { type: 'p', text: "Après chaque intervention, envoie un bilan en deux lignes : ce qui a été réparé, et deux ou trois points à surveiller sur le logement. Ce bilan ouvre la conversation sur le reste du parc. Les équipes de ménage repèrent souvent la fuite ou la panne en premier (voir notre article sur <a href=\"/blog/equipe-menage-conciergerie-recruter-fideliser\" style=\"color:var(--g);font-weight:500\">les équipes de ménage des conciergeries</a>) : fais en sorte qu'elles aient ton numéro, et que la conciergerie voie qu'on t'appelle avant qu'elle ne soit elle-même prévenue." },
+        { type: 'p', text: "Après chaque intervention, envoie un bilan en deux lignes : ce qui a été réparé, et deux ou trois points à surveiller sur le logement. Ce bilan ouvre la conversation sur le reste du parc. Les équipes de ménage repèrent souvent la fuite ou la panne en premier (voir mon article sur <a href=\"/blog/equipe-menage-conciergerie-recruter-fideliser\" style=\"color:var(--g);font-weight:500\">les équipes de ménage des conciergeries</a>) : fais en sorte qu'elles aient ton numéro, et que la conciergerie voie qu'on t'appelle avant qu'elle ne soit elle-même prévenue." },
         { type: 'ul', items: [
           "Photo avant et après, envoyée au gestionnaire",
           "Facture détaillée le jour même",
@@ -97,7 +97,7 @@ export default {
     {
       h2: "Ce qu'il faut retenir",
       content: [
-        { type: 'p', text: "Un contrat d'entretien LCD, c'est un revenu récurrent et une place verrouillée chez un client qui gère beaucoup de logements. Cible les conciergeries et multipropriétaires, construis une offre en deux niveaux, affiche un forfait annuel clair, cadre les inclusions au regard de l'arrêté 2017, et fais signer dans la foulée d'une intervention réussie. Pour comprendre comment une conciergerie structure ses prestataires et leur rémunération, lis notre article sur <a href=\"/blog/contrat-mandat-conciergerie-lcd-modele-clauses\" style=\"color:var(--g);font-weight:500\">le contrat de mandat d'une conciergerie LCD</a>." },
+        { type: 'p', text: "Un contrat d'entretien LCD, c'est un revenu récurrent et une place verrouillée chez un client qui gère beaucoup de logements. Cible les conciergeries et multipropriétaires, construis une offre en deux niveaux, affiche un forfait annuel clair, cadre les inclusions au regard de l'arrêté 2017, et fais signer dans la foulée d'une intervention réussie. Pour comprendre comment une conciergerie structure ses prestataires et leur rémunération, lis mon article sur <a href=\"/blog/contrat-mandat-conciergerie-lcd-modele-clauses\" style=\"color:var(--g);font-weight:500\">le contrat de mandat d'une conciergerie LCD</a>." },
         { type: 'cta', text: "Tu es plombier, électricien, chauffagiste, serrurier ou multiservice ?", button: 'Créer ma fiche dépannage', href: '/annuaires/depannage/inscription' },
       ],
     },

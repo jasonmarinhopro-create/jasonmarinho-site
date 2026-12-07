@@ -90,7 +90,7 @@ export function buildPrivateMessage(input: PrivateMessageInput): string {
     return [
       hello,
       `Je ${t('me permets de revenir vers toi', 'me permets de revenir vers vous')} pour l'annuaire des photographes et vidéastes de locations de vacances.`,
-      `En bref : une page à ${t('ton', 'votre')} nom avec ${t('tes', 'vos')} photos, ${t('ta', 'votre')} vidéo en tête de fiche, ${t('ta', 'votre')} zone et ${t('tes', 'vos')} tarifs, les demandes des hôtes directement chez ${t('toi', 'vous')}, et l'annuaire mis en avant sur nos guides de ${VILLES_TOTAL} villes. Les 20 premiers gardent le tarif fondateur : 39,98 € par an, à vie.`,
+      `En bref : une page à ${t('ton', 'votre')} nom avec ${t('tes', 'vos')} photos, ${t('ta', 'votre')} vidéo en tête de fiche, ${t('ta', 'votre')} zone et ${t('tes', 'vos')} tarifs, les demandes des hôtes directement chez ${t('toi', 'vous')}, et l'annuaire mis en avant sur mes guides de ${VILLES_TOTAL} villes. Les 20 premiers gardent le tarif fondateur : 39,98 € par an, à vie.`,
       `La fiche d'exemple : ${url}`,
       `Si ce n'est pas pour ${t('toi', 'vous')}, ${t('dis-le-moi', 'dites-le-moi')} simplement, je ne ${t('te', 'vous')} relancerai pas.`,
     ].join('\n\n')
@@ -108,7 +108,7 @@ export function buildPrivateMessage(input: PrivateMessageInput): string {
   return [
     hello,
     `Je ${t('me permets de revenir vers toi', 'me permets de revenir vers vous')} pour l'annuaire des équipes de ménage de locations de vacances.`,
-    `En bref : une page à ${t('ton', 'votre')} nom (prestations, zone, tarifs, langues), les demandes des hôtes directement chez ${t('toi', 'vous')}, et l'annuaire mis en avant sur nos guides de ${VILLES_TOTAL} villes. Les 20 premières équipes gardent le tarif fondateur : 39,98 € par an, à vie.`,
+    `En bref : une page à ${t('ton', 'votre')} nom (prestations, zone, tarifs, langues), les demandes des hôtes directement chez ${t('toi', 'vous')}, et l'annuaire mis en avant sur mes guides de ${VILLES_TOTAL} villes. Les 20 premières équipes gardent le tarif fondateur : 39,98 € par an, à vie.`,
     `La fiche d'exemple : ${url}`,
     `Si ce n'est pas pour ${t('toi', 'vous')}, ${t('dis-le-moi', 'dites-le-moi')} simplement, je ne ${t('te', 'vous')} relancerai pas.`,
   ].join('\n\n')

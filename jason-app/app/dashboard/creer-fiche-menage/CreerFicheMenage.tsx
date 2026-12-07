@@ -3,13 +3,15 @@
 import SuggestInput from '@/components/ui/SuggestInput'
 import { CITY_OPTIONS } from '@/lib/ui/suggest'
 import { useState, useTransition } from 'react'
-import { Sparkle, LockKey, Star } from '@phosphor-icons/react/dist/ssr'
+import { Sparkle, LockKey } from '@phosphor-icons/react/dist/ssr'
 import { submitCleanerSignup } from './actions'
+import OffreIdentite, { identiteDepuisProfil, type IdentiteForm } from '@/components/pros/OffreIdentite'
 
 interface Props {
   email: string
   defaultFullName: string
-  tier: 'fondateur' | 'standard'
+  /** Places Fondateur restantes (null : inconnu) */
+  placesRestantes: number | null
 }
 
 const PRESTATIONS = [
@@ -33,28 +35,27 @@ const LANGUES = [
   { value: 'zh', label: 'Mandarin' },
 ]
 
-export default function CreerFicheMenage({ email, defaultFullName, tier }: Props) {
+export default function CreerFicheMenage({ email, defaultFullName, placesRestantes }: Props) {
   const [form, setForm] = useState({
-    fullName: defaultFullName,
     pseudo: '',
     ville: '',
     zoneCouverte: '',
     siteUrl: '',
     instagramHandle: '',
-    telephone: '',
     tarifForfaitMin: '',
     tarifForfaitMax: '',
     tarifHeure: '',
     equipeType: '',
     logementsGeres: '',
     delaiReservation: '',
-    siret: '',
     bio: '',
     assuranceRcPro: false,
   })
   const [prestations, setPrestations] = useState<string[]>([])
   const [langues, setLangues] = useState<string[]>(['fr'])
   const [err, setErr] = useState<string | null>(null)
+  const [ident, setIdent] = useState<IdentiteForm>(() => identiteDepuisProfil(defaultFullName, placesRestantes))
+  const [champ, setChamp] = useState<string | null>(null)
   const [busy, startBusy] = useTransition()
 
   function set<K extends keyof typeof form>(k: K, v: typeof form[K]) {
@@ -67,15 +68,17 @@ export default function CreerFicheMenage({ email, defaultFullName, tier }: Props
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setErr(null)
+    setChamp(null)
     startBusy(async () => {
       const res = await submitCleanerSignup({
-        fullName: form.fullName,
+        fullName: '',
+        prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain,
         pseudo: form.pseudo,
         ville: form.ville,
         zoneCouverte: form.zoneCouverte,
         siteUrl: form.siteUrl,
         instagramHandle: form.instagramHandle,
-        telephone: form.telephone,
+        telephone: ident.telephone,
         tarifForfaitMin: form.tarifForfaitMin ? parseInt(form.tarifForfaitMin, 10) : null,
         tarifForfaitMax: form.tarifForfaitMax ? parseInt(form.tarifForfaitMax, 10) : null,
         tarifHeure: form.tarifHeure ? parseInt(form.tarifHeure, 10) : null,
@@ -83,19 +86,16 @@ export default function CreerFicheMenage({ email, defaultFullName, tier }: Props
         logementsGeres: form.logementsGeres ? parseInt(form.logementsGeres, 10) : null,
         delaiReservation: form.delaiReservation,
         assuranceRcPro: form.assuranceRcPro,
-        siret: form.siret,
+        siret: ident.siret,
         bio: form.bio,
         prestations,
         langues,
       })
-      if (res.error) { setErr(res.error); return }
+      if (res.error) { setErr(res.error); setChamp(res.champ ?? null); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+      if (res.redirect) { window.location.assign(res.redirect); return }
       if (res.checkoutUrl) window.location.assign(res.checkoutUrl)
     })
   }
-
-  const tarifLabel = tier === 'fondateur'
-    ? '39,98 € TTC / an à vie (place fondateur)'
-    : '79,98 € TTC / an'
 
   return (
     <div style={s.wrap}>
@@ -104,22 +104,15 @@ export default function CreerFicheMenage({ email, defaultFullName, tier }: Props
         <p style={s.sub}>Connecté en tant que <strong style={{ color: 'var(--text)' }}>{email}</strong>. Pas besoin de remettre tes identifiants : on rattache la fiche à ton compte existant.</p>
       </div>
 
-      <div style={s.pricingBox}>
-        <Star weight="fill" size={18} style={{ color: '#FFD56B', flexShrink: 0 }} />
-        <span style={{ fontSize: 13.5 }}><strong style={{ color: 'var(--text)' }}>{tarifLabel}</strong>. Paiement Stripe, résiliation libre depuis ton portail abonnement.</span>
-      </div>
 
       {err && <div style={s.err}>{err}</div>}
 
       <form onSubmit={handleSubmit} style={s.form}>
-        <Row>
-          <Field label="Nom complet du contact" required>
-            <input value={form.fullName} onChange={e => set('fullName', e.target.value)} required maxLength={100} placeholder="Marie Dupont" style={s.input} />
-          </Field>
-          <Field label="Nom de l'équipe / entreprise" hint="Affiché publiquement à la place du nom si renseigné">
+        <OffreIdentite value={ident} onChange={setIdent} placesRestantes={placesRestantes} champ={champ} />
+
+        <Field label="Nom de l'équipe / entreprise" hint="Affiché publiquement à la place du nom si renseigné">
             <input value={form.pseudo} onChange={e => set('pseudo', e.target.value)} maxLength={100} placeholder="Éclat Ménage Bordeaux" style={s.input} />
           </Field>
-        </Row>
 
         <Row>
           <Field label="Ville principale" required>
@@ -136,15 +129,6 @@ export default function CreerFicheMenage({ email, defaultFullName, tier }: Props
           </Field>
           <Field label="Instagram">
             <input value={form.instagramHandle} onChange={e => set('instagramHandle', e.target.value)} maxLength={50} placeholder="eclat.menage (sans @)" style={s.input} />
-          </Field>
-        </Row>
-
-        <Row>
-          <Field label="Téléphone">
-            <input type="tel" value={form.telephone} onChange={e => set('telephone', e.target.value)} maxLength={30} placeholder="06 12 34 56 78" style={s.input} />
-          </Field>
-          <Field label="SIRET (optionnel)">
-            <input value={form.siret} onChange={e => set('siret', e.target.value)} maxLength={14} placeholder="14 chiffres" style={s.input} />
           </Field>
         </Row>
 
@@ -215,7 +199,7 @@ export default function CreerFicheMenage({ email, defaultFullName, tier }: Props
 
         <button type="submit" disabled={busy} style={{ ...s.btn, opacity: busy ? 0.6 : 1, cursor: busy ? 'wait' : 'pointer' }}>
           <LockKey size={16} />
-          {busy ? 'Redirection vers Stripe…' : 'Continuer vers le paiement sécurisé'}
+          {busy ? 'Vérification…' : ident.formule === 'gratuit' ? 'Créer ma fiche gratuite' : 'Continuer vers le paiement sécurisé'}
         </button>
       </form>
     </div>

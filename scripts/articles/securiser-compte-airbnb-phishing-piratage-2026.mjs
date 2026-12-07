@@ -22,7 +22,7 @@ export default {
           'Note quelque part les questions de sécurité que tu as choisies, tu en auras besoin en cas de perte de téléphone',
           'Si tu gères ton compte à plusieurs (associé, conciergerie), prévois une procédure pour transférer le code',
         ]},
-        { type: 'p', text: 'Pour aller plus loin sur les obligations de protection des données associées à ton activité d\'hôte, regarde aussi notre guide sur la <a href="/blog/rgpd-donnees-voyageurs-airbnb-conformite" style="color:var(--g);font-weight:500">conformité RGPD pour les hôtes LCD</a>, qui détaille les bonnes pratiques de sécurisation des informations voyageurs que tu stockes au quotidien.' },
+        { type: 'p', text: 'Pour aller plus loin sur les obligations de protection des données associées à ton activité d\'hôte, regarde aussi mon guide sur la <a href="/blog/rgpd-donnees-voyageurs-airbnb-conformite" style="color:var(--g);font-weight:500">conformité RGPD pour les hôtes LCD</a>, qui détaille les bonnes pratiques de sécurisation des informations voyageurs que tu stockes au quotidien.' },
       ],
     },
     {
@@ -64,7 +64,7 @@ export default {
           'Méfie-toi du voyageur qui veut absolument passer par WhatsApp dès le premier message',
           'Si tu acceptes de communiquer par WhatsApp après la réservation, garde toujours une trace par écrit dans la messagerie Airbnb',
         ]},
-        { type: 'p', text: 'Cette règle vaut aussi pour la vérification du profil. Plusieurs hôtes ont été piégés par de faux voyageurs aux profils crédibles mais sans antécédent. Pour réduire ce risque, applique systématiquement les conseils de notre article sur la <a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" style="color:var(--g);font-weight:500">vérification d\'un voyageur avant d\'accepter sa réservation en LCD</a> avant chaque acceptation. Si tu veux à terme garder la main sur la relation et le paiement, le canal le plus sûr reste de développer ton propre <a href="/services/annonce-directe" style="color:var(--g);font-weight:500">canal de réservation directe sécurisé</a>, avec contrat de location et caution digitale séparés.' },
+        { type: 'p', text: 'Cette règle vaut aussi pour la vérification du profil. Plusieurs hôtes ont été piégés par de faux voyageurs aux profils crédibles mais sans antécédent. Pour réduire ce risque, applique systématiquement les conseils de mon article sur la <a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" style="color:var(--g);font-weight:500">vérification d\'un voyageur avant d\'accepter sa réservation en LCD</a> avant chaque acceptation. Si tu veux à terme garder la main sur la relation et le paiement, le canal le plus sûr reste de développer ton propre <a href="/services/annonce-directe" style="color:var(--g);font-weight:500">canal de réservation directe sécurisé</a>, avec contrat de location et caution digitale séparés.' },
       ],
     },
     {

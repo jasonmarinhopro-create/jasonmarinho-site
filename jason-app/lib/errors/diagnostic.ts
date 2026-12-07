@@ -29,15 +29,15 @@ export function diagnostiquer(etat: EtatSonde): Diagnostic {
     case 'cherche':
       return { ton: 'attente', titre: 'On regarde ce qui se passe', texte: 'Cette page n’a pas pu s’afficher. Vérification en cours, cela prend quelques secondes.', base: { label: 'Vérification…', etat: 'attente' }, relanceAuto: false }
     case 'muette':
-      return { ton: 'rassurant', titre: 'Notre base de données fait une pause', texte: 'Elle ne répond pas pour le moment, donc cette page n’a pas pu lire ses informations. Rien n’est perdu : tes données sont intactes. En général, tout repart en une à deux minutes, et la page se relancera toute seule.', base: { label: 'Ne répond pas pour le moment', etat: 'ko' }, relanceAuto: true }
+      return { ton: 'rassurant', titre: 'La base de données fait une pause', texte: 'Elle ne répond pas pour le moment, donc cette page n’a pas pu lire ses informations. Rien n’est perdu : tes données sont intactes. En général, tout repart en une à deux minutes, et la page se relancera toute seule.', base: { label: 'Ne répond pas pour le moment', etat: 'ko' }, relanceAuto: true }
     case 'lente':
-      return { ton: 'rassurant', titre: 'Notre base de données est ralentie', texte: 'Elle répond, mais trop lentement pour afficher cette page à temps. Rien n’est perdu : tes données sont intactes. La page se relancera toute seule dès que le rythme sera revenu.', base: { label: 'Répond lentement', etat: 'attente' }, relanceAuto: true }
+      return { ton: 'rassurant', titre: 'La base de données est ralentie', texte: 'Elle répond, mais trop lentement pour afficher cette page à temps. Rien n’est perdu : tes données sont intactes. La page se relancera toute seule dès que le rythme sera revenu.', base: { label: 'Répond lentement', etat: 'attente' }, relanceAuto: true }
     case 'hors-ligne':
-      return { ton: 'rassurant', titre: 'Ta connexion Internet semble coupée', texte: 'La page n’a pas pu joindre nos serveurs. Vérifie ton Wi-Fi ou ton réseau mobile : la page se relancera dès que la connexion reviendra.', base: { label: 'Injoignable depuis ton appareil', etat: 'attente' }, relanceAuto: true }
+      return { ton: 'rassurant', titre: 'Ta connexion Internet semble coupée', texte: 'La page n’a pas pu joindre les serveurs. Vérifie ton Wi-Fi ou ton réseau mobile : la page se relancera dès que la connexion reviendra.', base: { label: 'Injoignable depuis ton appareil', etat: 'attente' }, relanceAuto: true }
     case 'ok':
       return { ton: 'neutre', titre: 'Cette page a eu un raté', texte: 'Le reste de ton espace fonctionne et tes données sont intactes. Réessaie : le plus souvent, la page s’affiche au second essai.', base: { label: 'Répond normalement', etat: 'ok' }, relanceAuto: false }
     default:
-      return { ton: 'neutre', titre: 'Cette page n’a pas pu s’afficher', texte: 'Tes données sont intactes. Réessaie dans un instant, et si cela se répète, écris-nous avec le code ci-dessous.', base: { label: 'État non vérifié', etat: 'attente' }, relanceAuto: false }
+      return { ton: 'neutre', titre: 'Cette page n’a pas pu s’afficher', texte: 'Tes données sont intactes. Réessaie dans un instant, et si cela se répète, écris-moi avec le code ci-dessous.', base: { label: 'État non vérifié', etat: 'attente' }, relanceAuto: false }
   }
 }
 

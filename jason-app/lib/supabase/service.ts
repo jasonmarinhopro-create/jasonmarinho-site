@@ -33,3 +33,14 @@ export function serviceRestHeaders(): Record<string, string> {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!
   return { apikey: key, Authorization: `Bearer ${key}` }
 }
+
+/**
+ * Signature HMAC avec la clé serveur, sans jamais l'exposer. Même secret que
+ * le site statique (scripts/lib/pro-offre.cjs, jetons de connexion après une
+ * inscription gratuite).
+ */
+export function signerAvecCleServeur(message: string): string {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { createHmac } = require('node:crypto') as typeof import('node:crypto')
+  return createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY!).update(message).digest('base64url')
+}

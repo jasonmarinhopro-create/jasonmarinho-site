@@ -1,13 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
-import DemandesRecues, { type ProContact } from '@/components/pros/DemandesRecues'
+import DemandesRecues from '@/components/pros/DemandesRecues'
+import { chargerDemandesRecues } from '@/lib/pros/demandes-recues'
+import { debloquerDemandes } from '@/lib/pros/debloquer-action'
 import { updateContactStatus, updateContactNotes, deleteContact, addClientFromContact } from '../actions'
 
 export const metadata = { title: 'Demandes reçues, Équipe ménage' }
 export const dynamic = 'force-dynamic'
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams?: { debloque?: string } }) {
   const user = await getAuthIdentity()
   if (!user) redirect('/auth/login?as=menage')
 
@@ -22,17 +24,16 @@ export default async function Page() {
 
   if (!cleaner) redirect('/dashboard/ma-fiche-menage')
 
-  const { data: contacts } = await admin
-    .from('cleaner_contacts')
-    .select('id, contact_name, contact_email, contact_phone, message, status, pro_notes, created_at')
-    .eq('cleaner_id', cleaner.id)
-    .order('created_at', { ascending: false })
-    .limit(200)
+  // Aperçus verrouillés compris (offre des pros, 06/12/2026)
+  const { contacts, gratuit } = await chargerDemandesRecues(admin, 'cleaner', cleaner.id)
 
   return (
     <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <DemandesRecues
-        contacts={(contacts ?? []) as ProContact[]}
+        contacts={contacts}
+        gratuit={gratuit}
+        onDebloquer={debloquerDemandes.bind(null, 'cleaner')}
+        debloque={searchParams?.debloque === '1'}
         onUpdateStatus={updateContactStatus}
         onUpdateNotes={updateContactNotes}
         onDelete={deleteContact}

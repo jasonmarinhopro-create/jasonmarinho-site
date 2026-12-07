@@ -19,7 +19,7 @@ export function confirmationEmail(o: { fullName: string | null; link: string; is
       o.isInvestor ? '' : emailAnnuairesPromo(),
     ].join(''),
     signature: o.isInvestor
-      ? 'Ravi de te compter parmi nous. Si tu as un projet d’achat en tête, réponds-moi en deux lignes : je te dis par où commencer.'
+      ? 'Ravi de te compter parmi les membres. Si tu as un projet d’achat en tête, réponds-moi en deux lignes : je te dis par où commencer.'
       : 'Ravi de te compter parmi les hôtes. Dis-moi en répondant à cet e-mail ce qui te prend le plus de temps aujourd’hui : c’est comme ça que je choisis quoi construire.',
   })
   return { subject: 'Confirme ton adresse e-mail', html }
@@ -38,4 +38,27 @@ export function resetPasswordEmail(link: string): { subject: string; html: strin
     ].join(''),
   })
   return { subject: 'Réinitialise ton mot de passe', html }
+}
+
+/**
+ * Invitation d'un pro dont la fiche avait perdu son compte (06/12/2026, outil
+ * admin « Créer le compte et inviter ») : le compte est créé, la fiche rattachée,
+ * il ne reste qu'à choisir un mot de passe.
+ */
+export function invitationProEmail(o: { prenom: string | null; nomFiche: string; espaceLabel: string; link: string }): { subject: string; html: string } {
+  const prenom = (o.prenom ?? '').trim()
+  const html = buildEmail({
+    etiquette: 'Ton compte',
+    title: 'Ton espace est prêt',
+    preview: 'Ta fiche, ton abonnement et tes demandes sont intacts : choisis ton mot de passe.',
+    body: [
+      emailP(`Bonjour${prenom ? ` ${escHtml(prenom)}` : ''},`, 10),
+      emailP(`Un souci technique de mon côté avait détaché ta fiche « ${escHtml(o.nomFiche)} » de ton compte. C’est réparé : ton espace ${escHtml(o.espaceLabel)} est prêt, avec ta fiche, ton abonnement et tes demandes reçues, tout est intact.`),
+      emailP('Il te reste juste à choisir ton mot de passe :'),
+      emailBtn(o.link, 'Choisir mon mot de passe'),
+      emailNote('Le lien ne sert qu’une fois. S’il a expiré, va sur app.jasonmarinho.com, clique sur « Mot de passe oublié » et indique ton adresse e-mail.'),
+    ].join(''),
+    signature: 'Merci de faire partie des pros fondateurs de l’annuaire.',
+  })
+  return { subject: 'Ton espace Jason Marinho est prêt', html }
 }

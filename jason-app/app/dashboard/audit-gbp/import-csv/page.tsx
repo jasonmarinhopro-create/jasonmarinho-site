@@ -91,7 +91,7 @@ export default async function ImportCsvPage() {
                   <div style={s.stepTitle}>Importe le fichier ici</div>
                   <div style={s.stepDesc}>
                     Glisse-dépose le fichier ci-dessous (ou clique pour le sélectionner).
-                    Ton fichier reste 100% privé : il est traité dans ton navigateur, pas envoyé sur nos serveurs.
+                    Ton fichier reste 100% privé : il est traité dans ton navigateur, pas envoyé sur mes serveurs.
                   </div>
                 </div>
               </div>

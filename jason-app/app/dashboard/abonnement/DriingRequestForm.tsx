@@ -47,7 +47,7 @@ export default function DriingRequestForm({ userEmail, driingStatus: initialStat
         <div style={s.pendingIcon}>⏳</div>
         <div>
           <div style={s.pendingTitle}>Demande en cours de traitement</div>
-          <div style={s.pendingDesc}>Nous vérifions ton statut Driing. Tu seras notifié par e-mail dès la confirmation.</div>
+          <div style={s.pendingDesc}>Je vérifie ton statut Driing. Tu seras notifié par e-mail dès la confirmation.</div>
         </div>
       </div>
     )
@@ -67,7 +67,7 @@ export default function DriingRequestForm({ userEmail, driingStatus: initialStat
     return (
       <div style={s.successBox}>
         <Check size={16} color="var(--accent-text)" weight="bold" />
-        Demande envoyée ! Nous la traitons sous 24–48h.
+        Demande envoyée ! Je la traite sous 24–48h.
       </div>
     )
   }
@@ -88,7 +88,7 @@ export default function DriingRequestForm({ userEmail, driingStatus: initialStat
       ) : (
         <div style={s.form}>
           <p style={s.formDesc}>
-            Renseigne l'e-mail associé à ton compte Driing pour que nous puissions vérifier ton statut.
+            Renseigne l'e-mail associé à ton compte Driing pour que je puisse vérifier ton statut.
           </p>
           <div style={s.inputWrap}>
             <EnvelopeSimple size={15} style={s.inputIcon} />

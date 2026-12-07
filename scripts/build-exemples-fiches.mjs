@@ -186,7 +186,7 @@ ${statsDemoHtml(m.statsMetier)}
 <div class="cta-bottom">
   <div class="lbl">${m.ctaLbl}</div>
   <h2>${m.ctaH2}</h2>
-  <p>Remplis le formulaire, paye en direct via Stripe, et ta fiche est en ligne sous quelques minutes. À partir de 39,98 € TTC par an pour les 20 premiers.</p>
+  <p>Remplis le formulaire, choisis la formule Gratuite ou Fondateur (39,98 € TTC par an pour les 20 premiers), et ta fiche apparaît dès qu’elle est complète.</p>
   <a href="${m.inscription}" class="btn-main"><i class="ph-bold ph-arrow-right"></i> Créer ma fiche maintenant</a>
 </div>
 

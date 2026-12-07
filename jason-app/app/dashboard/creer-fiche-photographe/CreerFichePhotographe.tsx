@@ -3,24 +3,25 @@
 import SuggestInput from '@/components/ui/SuggestInput'
 import { CITY_OPTIONS } from '@/lib/ui/suggest'
 import { useState, useTransition } from 'react'
-import { Camera, LockKey, Star } from '@phosphor-icons/react/dist/ssr'
+import { Camera, LockKey } from '@phosphor-icons/react/dist/ssr'
 import { submitPhotographerSignup } from './actions'
+import OffreIdentite, { identiteDepuisProfil, type IdentiteForm } from '@/components/pros/OffreIdentite'
 import VisuelFields, { type VisuelForm } from '@/components/pros/VisuelFields'
 
 interface Props {
   email: string
   defaultFullName: string
-  tier: 'fondateur' | 'standard'
+  /** Places Fondateur restantes (null : inconnu) */
+  placesRestantes: number | null
 }
 
-export default function CreerFichePhotographe({ email, defaultFullName, tier }: Props) {
+export default function CreerFichePhotographe({ email, defaultFullName, placesRestantes }: Props) {
   const [form, setForm] = useState({
-    fullName: defaultFullName,
+    fullName: '',
     ville: '',
     zoneCouverte: '',
     portfolioUrl: '',
     instagramHandle: '',
-    telephone: '',
     specialite: '',
     tarifMin: '',
     tarifMax: '',
@@ -28,6 +29,8 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
   })
   const [visuel, setVisuel] = useState<VisuelForm>({ metier: 'photo', options: [], video_url: '' })
   const [err, setErr] = useState<string | null>(null)
+  const [ident, setIdent] = useState<IdentiteForm>(() => identiteDepuisProfil(defaultFullName, placesRestantes))
+  const [champ, setChamp] = useState<string | null>(null)
   const [busy, startBusy] = useTransition()
 
   function set<K extends keyof typeof form>(k: K, v: string) {
@@ -37,14 +40,17 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setErr(null)
+    setChamp(null)
     startBusy(async () => {
       const res = await submitPhotographerSignup({
         fullName: form.fullName,
+        prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain,
+        siret: ident.siret,
         ville: form.ville,
         zoneCouverte: form.zoneCouverte,
         portfolioUrl: form.portfolioUrl,
         instagramHandle: form.instagramHandle,
-        telephone: form.telephone,
+        telephone: ident.telephone,
         specialite: form.specialite,
         tarifMin: form.tarifMin ? parseInt(form.tarifMin, 10) : null,
         tarifMax: form.tarifMax ? parseInt(form.tarifMax, 10) : null,
@@ -53,14 +59,11 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
         options: visuel.options,
         videoUrl: visuel.video_url,
       })
-      if (res.error) { setErr(res.error); return }
+      if (res.error) { setErr(res.error); setChamp(res.champ ?? null); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+      if (res.redirect) { window.location.assign(res.redirect); return }
       if (res.checkoutUrl) window.location.assign(res.checkoutUrl)
     })
   }
-
-  const tarifLabel = tier === 'fondateur'
-    ? '39,98 € TTC / an à vie (place fondateur)'
-    : '79,98 € TTC / an'
 
   return (
     <div style={s.wrap}>
@@ -69,16 +72,14 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
         <p style={s.sub}>Connecté en tant que <strong style={{ color: 'var(--text)' }}>{email}</strong>. Pas besoin de remettre tes identifiants : on rattache la fiche à ton compte existant.</p>
       </div>
 
-      <div style={s.pricingBox}>
-        <Star weight="fill" size={18} style={{ color: '#FFD56B', flexShrink: 0 }} />
-        <span style={{ fontSize: 13.5 }}><strong style={{ color: 'var(--text)' }}>{tarifLabel}</strong>. Paiement Stripe, résiliation libre depuis ton portail abonnement.</span>
-      </div>
 
       {err && <div style={s.err}>{err}</div>}
 
       <form onSubmit={handleSubmit} style={s.form}>
-        <Field label="Nom complet" required>
-          <input value={form.fullName} onChange={e => set('fullName', e.target.value)} required maxLength={100} placeholder="Marie Dupont" style={s.input} />
+        <OffreIdentite value={ident} onChange={setIdent} placesRestantes={placesRestantes} champ={champ} />
+
+        <Field label="Nom affiché sur ta fiche" hint="Facultatif : ton prénom et ton nom par défaut, ou le nom de ton studio.">
+          <input value={form.fullName} onChange={e => set('fullName', e.target.value)} maxLength={100} placeholder="Studio Lumière" style={s.input} />
         </Field>
 
         <Row>
@@ -94,14 +95,9 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
           <input type="text" inputMode="url" autoCapitalize="off" spellCheck={false} value={form.portfolioUrl} onChange={e => set('portfolioUrl', e.target.value)} required maxLength={300} placeholder="monsite.fr" style={s.input} />
         </Field>
 
-        <Row>
-          <Field label="Compte Instagram">
+        <Field label="Compte Instagram">
             <input value={form.instagramHandle} onChange={e => set('instagramHandle', e.target.value)} maxLength={50} placeholder="marie.photo (sans @)" style={s.input} />
           </Field>
-          <Field label="Téléphone (optionnel)">
-            <input type="tel" value={form.telephone} onChange={e => set('telephone', e.target.value)} maxLength={30} placeholder="06 12 34 56 78" style={s.input} />
-          </Field>
-        </Row>
 
         <VisuelFields value={visuel} onChange={setVisuel} inputStyle={s.input} />
 
@@ -133,7 +129,7 @@ export default function CreerFichePhotographe({ email, defaultFullName, tier }: 
 
         <button type="submit" disabled={busy} style={{ ...s.btn, opacity: busy ? 0.6 : 1, cursor: busy ? 'wait' : 'pointer' }}>
           <LockKey size={16} />
-          {busy ? 'Redirection vers Stripe…' : 'Continuer vers le paiement sécurisé'}
+          {busy ? 'Vérification…' : ident.formule === 'gratuit' ? 'Créer ma fiche gratuite' : 'Continuer vers le paiement sécurisé'}
         </button>
       </form>
     </div>

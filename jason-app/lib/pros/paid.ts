@@ -23,3 +23,15 @@ export function subscriptionAction(ficheStatus: string | null, subStatus: string
   if (ficheStatus === 'active') return NEVER_PAID_SUB.has(subStatus) ? 'remettre_en_attente' : 'suivre'
   return 'ignorer'
 }
+
+/**
+ * Fiche gratuite qui prend l'abonnement Standard pour débloquer ses demandes
+ * (06/12/2026, offre des pros). Abonnement payé : palier Standard, et déblocage
+ * au passage (une seule fois). Arrêté ou impayé : retour en Gratuit, la fiche
+ * reste en ligne. Abonnement pas encore payé sur une fiche gratuite : null
+ * (rien ne change, surtout pas « remettre en attente » : elle serait cachée).
+ */
+export function abonnementDeblocage(ficheTier: string | null, subStatus: string): { tier: 'standard' | 'gratuit'; debloquer: boolean } | null {
+  if (isLiveSub(subStatus)) return { tier: 'standard', debloquer: ficheTier !== 'standard' }
+  return ficheTier === 'standard' ? { tier: 'gratuit', debloquer: false } : null
+}

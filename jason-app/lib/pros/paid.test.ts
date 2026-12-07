@@ -23,3 +23,24 @@ describe('fiche pro payée ou non', () => {
     expect(subscriptionAction('hidden', 'active')).toBe('ignorer')
   })
 })
+
+describe('abonnementDeblocage (fiche gratuite qui débloque ses demandes)', () => {
+  it('payé : Standard, déblocage une seule fois', async () => {
+    const { abonnementDeblocage } = await import('./paid')
+    expect(abonnementDeblocage('gratuit', 'active')).toEqual({ tier: 'standard', debloquer: true })
+    expect(abonnementDeblocage('standard', 'active')).toEqual({ tier: 'standard', debloquer: false })
+  })
+  it('pas encore payé : rien ne change (jamais cachée) ; arrêté : retour en Gratuit', async () => {
+    const { abonnementDeblocage } = await import('./paid')
+    expect(abonnementDeblocage('gratuit', 'incomplete')).toBeNull()
+    expect(abonnementDeblocage('standard', 'canceled')).toEqual({ tier: 'gratuit', debloquer: false })
+    expect(abonnementDeblocage('standard', 'unpaid')).toEqual({ tier: 'gratuit', debloquer: false })
+  })
+  it('e-mail de paiement confirmé : nombre de demandes, sans tiret cadratin', async () => {
+    const { deblocageTexte } = await import('./offre-emails-texte')
+    expect(deblocageTexte(2).intro).toContain('Tes 2 demandes verrouillées sont débloquées')
+    expect(deblocageTexte(1).intro).toContain('Ta demande verrouillée est débloquée')
+    expect(deblocageTexte(0).intro).toContain('pas de demande verrouillée')
+    expect(Object.values(deblocageTexte(3)).join(' ')).not.toMatch(/—/)
+  })
+})

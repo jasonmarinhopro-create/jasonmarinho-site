@@ -16,7 +16,7 @@ export default {
       h2: 'Ce que représente vraiment le badge Coup de cœur en 2026',
       content: [
         { type: 'p', text: 'Guest Favorites n\'est pas un statut hôte comme Superhost, mais une distinction attribuée à une annonce précise. Un hôte Superhost avec trois logements peut très bien voir un seul de ses trois logements décrocher le badge, et pas les deux autres. Airbnb annonce que le programme concerne les 2 millions d\'annonces les plus aimées de la plateforme, sur un total de plus de 8 millions d\'annonces actives dans le monde. Autrement dit, environ un logement sur quatre porte le badge à un instant donné, ce qui reste sélectif sans être élitiste.' },
-        { type: 'p', text: 'Le badge apparaît sous la forme d\'une couronne ou d\'une bannière dans les résultats de recherche, sur la fiche détaillée du logement et dans les filtres avancés. Concrètement, un voyageur peut cocher "Guest Favorites" pour ne voir que les annonces distinguées. Cela pèse directement sur ton taux de clic dans un marché saturé. Si tu veux comprendre plus largement les leviers qui décident de ton classement dans les résultats, notre analyse de l\'<a href="/blog/algorithme-airbnb-2026-criteres-classement" style="color:var(--g);font-weight:500">algorithme Airbnb en 2026 et de ses 4 critères principaux</a> est un bon complément à cet article.' },
+        { type: 'p', text: 'Le badge apparaît sous la forme d\'une couronne ou d\'une bannière dans les résultats de recherche, sur la fiche détaillée du logement et dans les filtres avancés. Concrètement, un voyageur peut cocher "Guest Favorites" pour ne voir que les annonces distinguées. Cela pèse directement sur ton taux de clic dans un marché saturé. Si tu veux comprendre plus largement les leviers qui décident de ton classement dans les résultats, mon analyse de l\'<a href="/blog/algorithme-airbnb-2026-criteres-classement" style="color:var(--g);font-weight:500">algorithme Airbnb en 2026 et de ses 4 critères principaux</a> est un bon complément à cet article.' },
         { type: 'tip', text: 'Le badge est réévalué chaque jour. Tu peux donc le perdre du jour au lendemain sans avoir rien changé de ton côté, simplement parce que d\'autres annonces de ton marché ont progressé. C\'est un signal à suivre chaque semaine, pas un acquis définitif.' },
       ],
     },
@@ -38,7 +38,7 @@ export default {
           'Pas de badge pour une annonce fraîchement mise en ligne, même parfaite',
           'Un logement en pause longue durée peut perdre son éligibilité mécaniquement',
         ]},
-        { type: 'p', text: 'Si tu débutes, la priorité est donc de déclencher tes premiers séjours et surtout de convertir chaque expérience en avis publié. La méthode pour maximiser ce taux de retour est détaillée dans notre article sur les <a href="/blog/obtenir-avis-5-etoiles-airbnb" style="color:var(--g);font-weight:500">techniques pour obtenir plus d\'avis 5 étoiles sans harceler tes voyageurs</a>, qui explique le bon timing de relance et la formulation qui marche.' },
+        { type: 'p', text: 'Si tu débutes, la priorité est donc de déclencher tes premiers séjours et surtout de convertir chaque expérience en avis publié. La méthode pour maximiser ce taux de retour est détaillée dans mon article sur les <a href="/blog/obtenir-avis-5-etoiles-airbnb" style="color:var(--g);font-weight:500">techniques pour obtenir plus d\'avis 5 étoiles sans harceler tes voyageurs</a>, qui explique le bon timing de relance et la formulation qui marche.' },
       ],
     },
     {
@@ -66,7 +66,7 @@ export default {
           'Refuser une demande en attente ne compte pas, seule l\'annulation d\'une réservation confirmée pèse',
           'Un cas de force majeure documenté (justificatifs à l\'appui) peut être exclu du calcul',
         ]},
-        { type: 'p', text: 'Le principal risque d\'annulation hôte vient des logements multi-plateformes mal synchronisés. Si tu affiches sur Airbnb, Booking et sur ton site perso sans synchronisation propre des calendriers, tu vas finir par confirmer deux fois la même nuit. Pour éviter ce type de raté, tu peux commencer par une intégration simple avec un iCal partagé, comme expliqué dans notre guide pour <a href="/blog/integration-calendrier-perso-airbnb-google" style="color:var(--g);font-weight:500">intégrer ton calendrier Airbnb dans Google Calendar en 5 minutes</a>. Et si tu vises à terme la <a href="/services/annonce-directe" style="color:var(--g);font-weight:500">réservation directe sécurisée sans dépendance à Airbnb</a>, une synchro calendrier robuste est le préalable non négociable.' },
+        { type: 'p', text: 'Le principal risque d\'annulation hôte vient des logements multi-plateformes mal synchronisés. Si tu affiches sur Airbnb, Booking et sur ton site perso sans synchronisation propre des calendriers, tu vas finir par confirmer deux fois la même nuit. Pour éviter ce type de raté, tu peux commencer par une intégration simple avec un iCal partagé, comme expliqué dans mon guide pour <a href="/blog/integration-calendrier-perso-airbnb-google" style="color:var(--g);font-weight:500">intégrer ton calendrier Airbnb dans Google Calendar en 5 minutes</a>. Et si tu vises à terme la <a href="/services/annonce-directe" style="color:var(--g);font-weight:500">réservation directe sécurisée sans dépendance à Airbnb</a>, une synchro calendrier robuste est le préalable non négociable.' },
       ],
     },
     {
@@ -80,7 +80,7 @@ export default {
           'Réponds aux demandes de garantie AirCover en fournissant photos, factures et devis dans les 72 heures',
           'Ne laisse jamais un voyageur écrire à Airbnb pour un problème que tu peux régler par messagerie',
         ]},
-        { type: 'p', text: 'La meilleure prévention reste un livret d\'accueil clair, une réactivité sans faille et une lecture attentive du profil des voyageurs avant réservation. Notre article sur la <a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" style="color:var(--g);font-weight:500">vérification d\'un voyageur avant d\'accepter sa réservation en LCD</a> te donne les signaux à repérer pour éviter les profils qui déclenchent des litiges à répétition. Un profil vide, une demande floue, un premier séjour sur un logement haut de gamme : autant de signaux qui doivent te faire poser des questions avant de cliquer sur "accepter".' },
+        { type: 'p', text: 'La meilleure prévention reste un livret d\'accueil clair, une réactivité sans faille et une lecture attentive du profil des voyageurs avant réservation. Mon article sur la <a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" style="color:var(--g);font-weight:500">vérification d\'un voyageur avant d\'accepter sa réservation en LCD</a> te donne les signaux à repérer pour éviter les profils qui déclenchent des litiges à répétition. Un profil vide, une demande floue, un premier séjour sur un logement haut de gamme : autant de signaux qui doivent te faire poser des questions avant de cliquer sur "accepter".' },
       ],
     },
     {
@@ -94,7 +94,7 @@ export default {
           'Un ton chaleureux, jamais défensif, même face à un voyageur agressif',
           'Une continuité avant, pendant et après le séjour, pas seulement à la réservation',
         ]},
-        { type: 'p', text: 'Pour tenir ce niveau de communication sans y passer tes soirées, tu n\'as pas d\'autre choix que d\'automatiser intelligemment les messages récurrents. Les cinq séquences à mettre en place en priorité sont détaillées dans notre article sur les <a href="/blog/messages-airbnb-automatiser" style="color:var(--g);font-weight:500">5 messages Airbnb à automatiser absolument dès cette semaine</a>. Bien fait, le voyageur ne se rend jamais compte qu\'un message est automatisé, parce que la personnalisation dynamique fait le travail.' },
+        { type: 'p', text: 'Pour tenir ce niveau de communication sans y passer tes soirées, tu n\'as pas d\'autre choix que d\'automatiser intelligemment les messages récurrents. Les cinq séquences à mettre en place en priorité sont détaillées dans mon article sur les <a href="/blog/messages-airbnb-automatiser" style="color:var(--g);font-weight:500">5 messages Airbnb à automatiser absolument dès cette semaine</a>. Bien fait, le voyageur ne se rend jamais compte qu\'un message est automatisé, parce que la personnalisation dynamique fait le travail.' },
         { type: 'tip', text: 'Programme une alerte push sur ton téléphone pour tout nouveau message Airbnb entre 8h et 22h, et réponds systématiquement en moins de 15 minutes sur ce créneau. Une réponse instantanée fait grimper ton taux de conversion et te positionne mieux dans le classement, badge Coup de cœur ou pas.' },
       ],
     },

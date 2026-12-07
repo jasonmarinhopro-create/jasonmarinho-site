@@ -122,7 +122,7 @@ function paragraphs(slug, a, de) {
   const extra = EXTRA[slug] ? ` ${EXTRA[slug]}` : ''
   return nb(`<!-- TAXE:START -->
 ${first}
-  <p>${extra.trim() ? extra.trim() + ' ' : ''}Airbnb la collecte et la reverse pour vous dans la plupart des cas ; sur une autre plateforme ou en réservation directe, vérifiez qui la collecte (en direct, c'est à vous de la déclarer). Le tarif exact voté ${a} figure dans la <a href="${TARIFS_URL}" rel="noopener" target="_blank">base officielle des tarifs par commune</a>, et notre <a href="${SIMULATEUR}">simulateur de taxe de séjour</a> calcule le montant d'un séjour. <span style="font-size:.85em;opacity:.88">Vérifié en ${VERIFIE}.</span></p>
+  <p>${extra.trim() ? extra.trim() + ' ' : ''}Airbnb la collecte et la reverse pour vous dans la plupart des cas ; sur une autre plateforme ou en réservation directe, vérifiez qui la collecte (en direct, c'est à vous de la déclarer). Le tarif exact voté ${a} figure dans la <a href="${TARIFS_URL}" rel="noopener" target="_blank">base officielle des tarifs par commune</a>, et mon <a href="${SIMULATEUR}">simulateur de taxe de séjour</a> calcule le montant d'un séjour. <span style="font-size:.85em;opacity:.88">Vérifié en ${VERIFIE}.</span></p>
 <!-- TAXE:END -->`)
 }
 

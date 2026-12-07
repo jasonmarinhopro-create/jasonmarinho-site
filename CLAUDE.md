@@ -34,7 +34,8 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 ## Règles qui valent partout
 
 **Écriture**
-- Jamais de tiret cadratin (—) ni d'emoji dans un texte destiné aux utilisateurs (site, app, e-mails, formations, articles). Tutoiement côté hôtes et pros.
+- Jamais de tiret cadratin (—) ni d'emoji dans un texte destiné aux utilisateurs (site, app, e-mails, formations, articles). Tutoiement côté hôtes et pros, sauf les e-mails de prospection : vouvoiement (Jason, 06/12/2026).
+- Jason travaille seul : « je / mon / mes », jamais « nous / notre » pour parler de lui ou du service (Jason, 06/12/2026). Sauf les modèles de messages d'hôtes cités et le nom « Chez nous ».
 - Sujet fiscal ou juridique : vérifier par recherche web, citer la source (`> Source : …`). Aucun chiffre inventé, aucune promesse que le code ne tient pas.
 - Ne jamais décrire une fonction de l'app sans l'avoir vérifiée dans le code.
 - Réservation ou annonce en direct (formations, articles, pages) : toujours présenter Driing en premier, avec « je suis co-fondateur », avant tout site personnel ou SEO, jugés trop lourds pour débuter (Jason, 24/11/2026).
@@ -43,6 +44,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 - Auth : `getUser()` dans les actions et pages sensibles ; routes admin : `profile.role === 'admin'` vérifié côté serveur.
 - Service role : seulement via `getServiceClient()` (`@/lib/supabase/service`), toujours avec un filtre explicite ; préférer le client utilisateur (RLS). Garde-fou CI.
 - Icônes : `@phosphor-icons/react/dist/ssr`, jamais le package racine.
+- **Toute page du dashboard nouvelle ou refaite** : conteneur `padding: '20px var(--dash-page-px) 48px'`, `gap: 10`, blocs blancs `.jm-block` (et `.jm-cols2`), titre de page en Fraunces dans le 1er bloc, titres de bloc `cardTitle` (15 px) ; plus de `HubHero` ni de cartes bordées dans un bloc. Mesurer avant push : 10 px sous l'en-tête et entre les blocs, bords alignés sur l'en-tête (`docs/claude/conventions.md`, « Trois blocs », Jason 06/12/2026).
 - Styles en ligne `style={{…}}` (pas de Tailwind). Couleurs de la marque (vert `var(--accent-text)`, touche de jaune), **jamais de bleu ni de violet** côté hôte. Pages du dashboard en pleine largeur, vérifiées à 1920 / 1280 / 390 px. `border` complet, jamais `borderColor` seul sur un style qui s'ajoute et se retire.
 - Pas de `window.confirm/prompt/alert` : `useConfirm()`. Pas de `<input type="date">` : `CalendarInput` (app) / `/calendrier.js` (site). Pas de `<datalist>` nu : `SuggestInput` / `/suggestions.js`.
 - Dates relatives : `RelativeTime` ; tout texte dépendant de l'heure rendu côté client : fuseau `Europe/Paris` explicite. `<style>` en ligne : pas d'apostrophe ni de `>` (sinon `InlineStyle`).

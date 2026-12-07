@@ -5,6 +5,7 @@ import { readClienteles } from '@/lib/pros/clienteles'
 import { revalidatePath } from 'next/cache'
 import { logger } from '@/lib/logger'
 import * as core from '@/lib/pros/fiche-core'
+import { colonnesIdentiteFiche } from '@/lib/pros/identite-fiche'
 import { cleanReseaux, instaHandle } from '@/lib/pros/reseaux'
 import { cleanFormules, cleanVilles, cleanDeroule } from '@/lib/pros/fiche-vitrine'
 import { normSiteUrl, siteUrlOk, SITE_URL_ERROR } from '@/lib/pros/site-url'
@@ -67,8 +68,6 @@ async function applyCleanerFiche(payload: CleanerPayload, target: core.Target): 
   if (equipeType && !ALLOWED_EQUIPE.has(equipeType)) return { error: 'Type d\'équipe invalide.' }
   const delaiReservation = payload.delai_reservation ?? ''
   if (delaiReservation && !ALLOWED_DELAI.has(delaiReservation)) return { error: 'Délai invalide.' }
-  const siret = String(payload.siret || '').replace(/\s+/g, '').slice(0, 14)
-  if (siret && !/^[0-9]{14}$/.test(siret)) return { error: 'SIRET doit faire 14 chiffres.' }
 
   const prestations = Array.isArray(payload.prestations)
     ? payload.prestations.filter(p => typeof p === 'string' && ALLOWED_PRESTATIONS.has(p)).slice(0, 12)
@@ -76,6 +75,10 @@ async function applyCleanerFiche(payload: CleanerPayload, target: core.Target): 
   const langues = Array.isArray(payload.langues)
     ? payload.langues.filter(l => typeof l === 'string' && ALLOWED_LANGUES.has(l)).slice(0, 8)
     : []
+
+  // SIRET et téléphone : contrôlés (INSEE, registre) seulement s'ils changent
+  const ident = await colonnesIdentiteFiche(K, target.proId, { siret: payload.siret, telephone: payload.telephone })
+  if ('error' in ident) return { error: ident.error }
 
   const admin = getServiceClient()
   const fields = {
@@ -93,10 +96,9 @@ async function applyCleanerFiche(payload: CleanerPayload, target: core.Target): 
     delai_reservation: delaiReservation || null,
     langues: langues.length > 0 ? langues : null,
     assurance_rc_pro: !!payload.assurance_rc_pro,
-    siret: siret || null,
     site_url: siteUrl || null,
     instagram_handle: instaHandle(payload.instagram_handle) || null,
-    telephone: (payload.telephone ?? '').toString().trim().slice(0, 30) || null,
+    ...ident.cols,
     updated_at: new Date().toISOString(),
   }
   // Formules, villes couvertes, déroulé (migration 131)
@@ -122,7 +124,7 @@ async function applyCleanerFiche(payload: CleanerPayload, target: core.Target): 
   }
 
   // Téléphone affiché sur la fiche (migration 153) : à part, sans bloquer si la colonne manque
-  await admin.from('cleaners').update({ telephone_public: !!payload.telephone_public && !!fields.telephone }).eq('id', target.proId)
+  await admin.from('cleaners').update({ telephone_public: !!payload.telephone_public && !!String(payload.telephone ?? '').trim() }).eq('id', target.proId)
   // Clientèles (migration 154) : même principe
   if (Array.isArray(payload.clienteles)) await admin.from('cleaners').update({ clienteles: readClienteles(payload.clienteles) }).eq('id', target.proId)
 

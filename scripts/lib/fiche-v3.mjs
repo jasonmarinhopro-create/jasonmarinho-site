@@ -135,6 +135,12 @@ export function ficheV3Html(m) {
   const links = (m.links || []).filter(Boolean)
   const hasPh = m.photos.length > 0
   const ctaLabel = 'Demander un devis'
+  // Fiche gratuite (offre du 06/12/2026) : pas de formulaire Contacter ni de
+  // téléphone ; le bouton mène à la demande guidée (Trouver un pro).
+  const libre = !!m.demandeHref
+  const cta = libre
+    ? `<a class="fx-btn" href="${esc(m.demandeHref)}"><i class="ph-bold ph-paper-plane-tilt"></i>Décrire mon besoin</a>`
+    : `<button type="button" class="fx-btn" data-fx-open><i class="ph-bold ph-paper-plane-tilt"></i>${ctaLabel}</button>`
   return `<main class="fx${hasPh ? '' : ' no-ph'}">
 <section class="fx-top">
   <div class="fx-wrap">
@@ -158,11 +164,12 @@ export function ficheV3Html(m) {
     ${onlineHtml(m, links, 'm')}
     ${m.videoHtml ? `<section class="fx-sec"><h2>La vidéo</h2>${m.videoHtml}</section>` : ''}
     ${forms.length ? `<section class="fx-sec" id="formules"><h2>Formules</h2>
-      <div class="fx-forms n${forms.length}">${forms.map(f => `<button type="button" class="fx-fm${f.vedette ? ' top' : ''}" data-fx-formule="${esc(f.prix ? `${f.nom} (${euros(f.prix)})` : f.nom)}">${f.vedette ? '<span class="fx-fm-tag">La plus demandée</span>' : ''}<span class="fx-fm-n">${esc(f.nom)}</span><b>${f.prix ? euros(f.prix) : 'Sur devis'}</b>${f.detail ? `<p>${esc(f.detail)}</p>` : ''}<span class="fx-fm-go">Demander cette formule <i class="ph-bold ph-arrow-right"></i></span></button>`).join('')}</div>
+      <div class="fx-forms n${forms.length}">${forms.map(f => `<button type="button" class="fx-fm${f.vedette ? ' top' : ''}" data-fx-formule="${esc(f.prix ? `${f.nom} (${euros(f.prix)})` : f.nom)}">${f.vedette ? '<span class="fx-fm-tag">La plus demandée</span>' : ''}<span class="fx-fm-n">${esc(f.nom)}</span><b>${f.prix ? euros(f.prix) : 'Sur devis'}</b>${f.detail ? `<p>${esc(f.detail)}</p>` : ''}${libre ? '' : '<span class="fx-fm-go">Demander cette formule <i class="ph-bold ph-arrow-right"></i></span>'}</button>`).join('')}</div>
       <p class="fx-note">Prix indicatifs${m.unite ? `, ${esc(m.unite)}` : ''} : le devis final dépend de ton logement.</p>
     </section>` : ''}
     ${m.bio ? `<section class="fx-sec"><h2>Présentation</h2><div class="fx-bio" data-fx-bio><p>${esc(m.bio)}</p></div><button type="button" class="fx-more-bio" data-fx-bio-btn hidden>Lire la suite</button></section>` : ''}
     ${m.offers.length ? `<section class="fx-sec"><h2>${esc(m.offerTitle)}</h2><div class="fx-offers">${m.offers.map(o => `<span class="fx-offer"><i class="ph-bold ${o.icon}"></i>${esc(o.label)}</span>`).join('')}</div></section>` : ''}
+    ${m.avisHtml || ''}
     ${m.zoneHtml || ''}
     <div class="fx-end">
       <a href="${esc(m.annuaire.href)}"><i class="ph-bold ph-arrow-left"></i>${esc(m.annuaire.label)}</a>
@@ -176,18 +183,18 @@ export function ficheV3Html(m) {
       <div class="fx-card-id">${avatarHtml(m, 'sm')}<div><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div></div>
       <div class="fx-price${prix.devis ? ' devis' : ''}">${esc(prix.v)}${!prix.devis && m.unite ? `<small>${esc(m.unite)}</small>` : ''}</div>
       ${forms.length > 1 ? `<div class="fx-mini">${forms.map(f => `<div><span>${esc(f.nom)}</span><b>${f.prix ? euros(f.prix) : 'Sur devis'}</b></div>`).join('')}</div>` : ''}
-      <button type="button" class="fx-btn" data-fx-open><i class="ph-bold ph-paper-plane-tilt"></i>${ctaLabel}</button>
-      ${m.telHtml || ''}
+      ${cta}
+      ${libre ? '' : m.telHtml || ''}
       ${onlineHtml(m, links, 'd')}
-      <p class="fx-fine">Contact direct, sans commission. ${esc(m.firstName)} te répond par e-mail.</p>
+      <p class="fx-fine">${libre ? 'Décris ton besoin une fois : les pros proches de ton logement te répondent.' : `Contact direct, sans commission. ${esc(m.firstName)} te répond par e-mail.`}</p>
       ${m.reco ? `<p class="fx-reco">Tu as déjà travaillé avec ${esc(m.firstName)} ? <a href="${esc(m.reco.href)}">${esc(m.reco.label)}</a></p>` : ''}
     </div>
   </aside>
 </div>
 </main>
 
-<div class="fx-bar" id="fx-bar"><button type="button" class="fx-btn" data-fx-open><i class="ph-bold ph-paper-plane-tilt"></i>${ctaLabel}</button>${m.telHref ? `<a class="fx-bar-tel" href="${esc(m.telHref)}" aria-label="Appeler ${esc(m.firstName)}"><i class="ph-bold ph-phone"></i></a>` : ''}</div>
-${contactSheetHtml(m)}`
+<div class="fx-bar" id="fx-bar">${cta}${!libre && m.telHref ? `<a class="fx-bar-tel" href="${esc(m.telHref)}" aria-label="Appeler ${esc(m.firstName)}"><i class="ph-bold ph-phone"></i></a>` : ''}</div>
+${libre ? '' : contactSheetHtml(m)}`
 }
 
 export const FICHE_V3_CSS = `

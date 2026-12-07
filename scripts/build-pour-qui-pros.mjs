@@ -61,18 +61,18 @@ const PHOTO = {
   },
   steps: [
     ['Crée ta fiche', 'Nom, ville, zone, photo ou vidéo, site ou portfolio et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes 6 photos, tes formules et tes villes depuis ton espace, puis partage le lien de ta fiche.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premiers photographes paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premiers photographes paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes séances ?', 'Non, jamais. L’hôte te contacte directement et le devis, la séance et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Je suis vidéaste, est-ce pour moi ?', 'Oui. À l’inscription, tu choisis photographe, vidéaste ou les deux, et tes options (drone, visite 3D, vidéos courtes…). Les hôtes filtrent l’annuaire selon ce qu’ils cherchent, et ta vidéo se lit en haut de ta fiche.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des photographes et vidéastes (recherche par ville, y compris les villes que tu couvres, et filtres photo, vidéo ou drone), par la page « Photographe à » ta ville (${VILLES} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 photographes les plus proches.`],
     ['Et si je n’ai pas encore mes photos sous la main ?', 'Pas de souci : ta fiche est en ligne dès le paiement avec tes initiales, et tu ajoutes tes photos, tes formules et tes villes ensuite depuis ton espace.'],
     ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site et ton Instagram, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
-    ['Le lien vers mon site compte-t-il pour Google ?', 'Oui : le lien de ta fiche vers ton site ou ton portfolio est un lien classique (dofollow), et ta fiche est déclarée à Google dans notre plan du site.'],
+    ['Le lien vers mon site compte-t-il pour Google ?', 'Oui : le lien de ta fiche vers ton site ou ton portfolio est un lien classique (dofollow), et ta fiche est déclarée à Google dans mon plan du site.'],
   ],
 }
 
@@ -119,13 +119,13 @@ const MENAGE = {
   },
   steps: [
     ['Crée ta fiche', 'Nom de l’équipe, ville, zone, prestations, taille et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes photos, tes formules et tes villes depuis ton espace, puis connecte le planning de tes clients.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premières équipes paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premières équipes paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes ménages ?', 'Non, jamais. L’hôte te contacte directement et le devis, les ménages et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des équipes de ménage (recherche par ville, y compris les villes que tu couvres), par la page « Équipe de ménage à » ta ville (${VILLES_MENAGE} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 équipes les plus proches.`],
     ['Comment marche le planning de mes clients ?', 'L’hôte te partage un lien depuis son app. Tu le colles dans ton espace : ses ménages s’affichent d’après ses réservations, et tu les marques faits avec des photos. S’il change son lien, l’accès s’arrête tout seul.'],
     ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
@@ -180,13 +180,13 @@ const DEPANNAGE = {
   },
   steps: [
     ['Crée ta fiche', 'Nom, ville, zone, spécialités, délai d’intervention et prix de départ : 2 minutes.'],
-    ['Paie en ligne', '39,98 € TTC par an au tarif Fondateur, par carte via Stripe. Ta fiche est en ligne dans la foulée, sans validation à attendre.'],
+    ['Choisis ta formule', 'Fondateur à 39,98 € TTC par an, payé par carte via Stripe, ou Gratuit, sans carte bancaire. Ton SIRET est vérifié auprès de l’INSEE pendant l’inscription.'],
     ['Complète-la', 'Ajoute tes photos, tes formules et tes villes depuis ton espace, puis partage le lien de ta fiche.'],
   ],
   faq: [
-    ['Combien coûte la fiche ?', 'Les 20 premiers pros du dépannage paient 39,98 € TTC par an, un tarif bloqué à vie. Ensuite, ce sera 79,98 € TTC par an. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
+    ['Combien coûte la fiche ?', 'Trois formules. Gratuit : une fiche de base et ta première demande d’hôte offerte, avec ses coordonnées ; les suivantes arrivent en aperçu. Fondateur : Les 20 premiers pros du dépannage paient 39,98 € TTC par an, un tarif bloqué à vie. Standard : 79,98 € TTC par an. Les formules payantes donnent toutes les demandes, le téléphone, le lien vers ton site et le bouton Contacter sur ta fiche. Sans engagement : tu résilies quand tu veux depuis ton espace.'],
     ['Est-ce que vous prenez une commission sur mes interventions ?', 'Non, jamais. L’hôte te contacte directement et le devis, l’intervention et le paiement se règlent entre vous. La fiche est un abonnement fixe.'],
-    ['Y a-t-il une validation de mon profil ?', 'Non. Ta fiche est en ligne quelques minutes après le paiement. Tu la complètes ensuite quand tu veux depuis ton espace.'],
+    ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Je fais un peu de tout, est-ce pour moi ?', 'Oui. Coche « Multiservice et petits travaux » en plus de tes spécialités : quand un hôte demande une spécialité que personne ne couvre près de chez lui, les multiservices passent juste après les spécialistes.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire du dépannage (recherche par ville, y compris les villes que tu couvres), par la page « Dépannage à » ta ville (${VILLES_DEP} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 pros les plus proches qui font la spécialité demandée.`],
     ['Les demandes précisent-elles l’urgence ?', 'Oui : l’hôte indique la spécialité, sa ville et quand il a besoin de toi (en urgence, dans la semaine, dans le mois). Tu sais tout de suite si tu peux répondre.'],
@@ -283,16 +283,58 @@ h2 em{color:var(--g);font-style:italic;font-weight:300}
 .slot .tag{margin-left:auto;align-self:center;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .tag.done{background:rgba(0,76,63,.1);color:var(--g)}
 .tag.rush{background:rgba(255,213,107,.3);color:#7a5a00}
-.price-wrap{display:grid;gap:22px;align-items:stretch}
-@media(min-width:900px){.price-wrap{grid-template-columns:380px minmax(0,1fr)}}
-.price{background:linear-gradient(160deg,#001a11,var(--gd) 55%,#00463a);color:#fff;border-radius:20px;padding:28px}
-.price-eye{font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.price-n{font-family:'Fraunces','Fraunces Fallback',serif;font-size:50px;font-weight:300;line-height:1;margin:12px 0 6px}
-.price-n small{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:15px;color:rgba(255,255,255,.6);margin-left:4px}
-.price-sub{font-size:14px;color:rgba(255,255,255,.72);line-height:1.6}
-.places{display:none;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border-radius:999px;background:rgba(255,213,107,.14);color:var(--y);font-size:12.5px;font-weight:600}
-.price .btn{margin-top:22px;width:100%;justify-content:center}
-.price-foot{margin-top:14px;font-size:12px;color:rgba(255,255,255,.5);line-height:1.5}
+/* Deux chemins : Fondateur tout de suite ou 0 € d'abord (06/12/2026, comme /tarifs) */
+.chx-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:1040px;margin:0 auto}
+.chx-card{border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.chx-f{background:linear-gradient(160deg,#001a11,var(--gd) 55%,#00463a);color:#fff}
+.chx-v{background:#fff;border:1px solid rgba(0,76,63,.14)}
+.chx-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.chx-f .chx-tag{background:var(--y);color:var(--gd)}
+.chx-v .chx-tag{background:rgba(0,76,63,.08);color:var(--g)}
+.chx-q{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(22px,2.6vw,28px);font-weight:300;line-height:1.2;margin:0}
+.chx-v .chx-q{color:var(--td)}
+.chx-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chx-num{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(50px,6vw,68px);font-weight:300;line-height:1;letter-spacing:-1px;color:var(--td)}
+.chx-f .chx-num{color:var(--y)}
+.chx-per{font-size:14px;color:var(--tm)}
+.chx-f .chx-per{color:rgba(255,255,255,.72)}
+.chx-txt{font-size:14.5px;line-height:1.6;margin:0;color:var(--tm)}
+.chx-f .chx-txt{color:rgba(255,255,255,.78)}
+.chx-f .chx-txt strong{color:#fff}
+.chx-v .chx-txt strong{color:var(--td)}
+.chx-seats{display:flex;flex-direction:column;gap:8px}
+.chx-seats-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.85)}
+.chx-seats-row strong{color:#fff}
+.chx-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.chx-bar-fill{height:100%;width:0;background:var(--y);border-radius:999px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.chx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chx-list li{position:relative;padding-left:24px;font-size:14px;line-height:1.5;color:var(--tm)}
+.chx-list li i{position:absolute;left:0;top:2px;font-size:15px;color:var(--g)}
+.chx-f .chx-list li{color:rgba(255,255,255,.85)}
+.chx-f .chx-list li i{color:var(--y)}
+.chx-list li.non i{color:var(--tl)}
+.chx-card .btn{margin-top:auto;width:100%;justify-content:center;box-sizing:border-box}
+.chx-steps{display:flex;flex-direction:column;border-left:2px solid rgba(0,76,63,.18);margin-left:7px}
+.chx-step{position:relative;padding:0 0 20px 22px;display:flex;flex-direction:column;gap:6px}
+.chx-step:last-child{padding-bottom:0}
+.chx-step::before{content:"";position:absolute;left:-9px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g);box-sizing:border-box}
+.chx-step:last-child::before{background:var(--g)}
+.chx-step-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)}
+.chx-step .chx-num{font-size:clamp(40px,5vw,50px)}
+.chx-launch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1040px;margin:20px auto 0;background:#fff;border:1px solid rgba(0,76,63,.14);border-radius:16px;overflow:hidden}
+.chx-launch>div{padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chx-launch>div+div{border-left:1px solid rgba(0,76,63,.1)}
+.chx-launch-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tm)}
+.chx-launch-lbl.now{color:#8a6400}
+.chx-pills{display:flex;gap:8px;flex-wrap:wrap}
+.chx-pill{padding:7px 12px;border-radius:10px;background:rgba(0,76,63,.07);font-weight:600;font-size:14px;color:var(--td)}
+.chx-pill.y{background:var(--y);color:var(--gd)}
+.chx-pill.off{background:transparent;border:1px dashed rgba(0,76,63,.3);color:var(--tl);text-decoration:line-through}
+.chx-foot{max-width:1040px;margin:14px auto 0;font-size:12.5px;color:var(--tl);text-align:center}
+.chx:not(.is-full) .chx-h-off,.chx.is-full .chx-h-on,.chx.is-full .chx-f,.chx.is-full .chx-launch{display:none}
+.chx.is-full .chx-grid{grid-template-columns:minmax(0,1fr);max-width:600px}
+@media(max-width:820px){.chx-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.chx-card{padding:24px 20px}.chx-launch{grid-template-columns:minmax(0,1fr)}.chx-launch>div+div{border-left:none;border-top:1px solid rgba(0,76,63,.1)}}
 .incl{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:28px}
 .incl h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:21px;margin-bottom:6px}
 .incl-grid{display:grid;gap:10px 22px;margin-top:14px}
@@ -546,30 +588,60 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
   </div>
 </section>
 
-<section class="sec cr" id="prix">
-  <div class="s-in price-wrap">
-    <div class="price">
-      <div class="price-eye">Tarif Fondateur</div>
-      <div class="price-n">39,98 €<small>TTC / an</small></div>
-      <p class="price-sub">À vie pour les 20 premiers inscrits, appliqué tout seul. Ensuite 79,98 € TTC par an.</p>
-      <div class="places" id="places"><i class="ph-bold ph-hourglass-medium"></i><span></span></div>
-      <a class="btn btn-y" href="${cfg.inscription}">Créer ma fiche <i class="ph-bold ph-arrow-right"></i></a>
-      <p class="price-foot">Soit moins de 3,50 € par mois. Sans engagement, sans commission. TVA non applicable, art. 293 B du CGI.</p>
+<section class="sec cr chx" id="prix" data-places-key="${cfg.placesKey}">
+  <div class="s-in">
+    <div class="sec-head">
+      <span class="lbl">Combien ça coûte</span>
+      <h2><span class="chx-h-on">Deux façons d’entrer. <em>Une seule est temporaire.</em></span><span class="chx-h-off">Commence à 0 €. <em>Passe à 79,98 € par an quand les demandes arrivent.</em></span></h2>
     </div>
-    <div class="incl">
-      <h3>Tout est compris</h3>
-      <p style="font-size:14.5px;color:var(--tm);line-height:1.6">Une seule formule, pas d’option payante en plus.</p>
-      <div class="incl-grid">
-        <div><i class="ph-bold ph-check-circle"></i>Ta fiche site vitrine, indexée sur Google</div>
-        <div><i class="ph-bold ph-check-circle"></i>6 photos, 3 formules, ${cfg.key === 'depannage' ? 'tes spécialités' : 'ton déroulé'}, tes villes</div>
-        <div><i class="ph-bold ph-check-circle"></i>Lien dofollow vers ton site ou ton portfolio</div>
-        <div><i class="ph-bold ph-check-circle"></i>Présence sur l’annuaire et la page de ta ville</div>
-        <div><i class="ph-bold ph-check-circle"></i>Les demandes d’hôtes de ta zone</div>
-        <div><i class="ph-bold ph-check-circle"></i>Demandes reçues et carnet « Mes clients »</div>
-        <div><i class="ph-bold ph-check-circle"></i>Mes statistiques et bilan mensuel</div>
-        <div><i class="ph-bold ph-check-circle"></i>Devis en ligne${cfg.inclExtra}</div>
+    <div class="chx-grid">
+      <div class="chx-card chx-f">
+        <span class="chx-tag">Offre de lancement · 20 places</span>
+        <p class="chx-q">« Je te fais confiance dès maintenant. »</p>
+        <div class="chx-price"><span class="chx-num">39,98 €</span><span class="chx-per">/ an TTC, bloqué à vie</span></div>
+        <p class="chx-txt">Moitié prix pour toujours, tant que ton abonnement reste actif. <strong>40 € de moins chaque année</strong> que le prix normal de 79,98 €, soit moins de 3,50 € par mois.</p>
+        <div class="chx-seats">
+          <div class="chx-seats-row"><span>Places Fondateur</span><strong data-places-txt>20 places par métier</strong></div>
+          <div class="chx-bar"><div class="chx-bar-fill"></div></div>
+        </div>
+        <ul class="chx-list">
+          <li><i class="ph-bold ph-check-circle"></i>Ta fiche site vitrine, indexée sur Google, sur l’annuaire et la page de ta ville</li>
+          <li><i class="ph-bold ph-check-circle"></i>6 photos, 3 formules, ${cfg.key === 'depannage' ? 'tes spécialités' : 'ton déroulé'}, tes villes</li>
+          <li><i class="ph-bold ph-check-circle"></i>Toutes les demandes d’hôtes de ta zone, coordonnées comprises</li>
+          <li><i class="ph-bold ph-check-circle"></i>Téléphone, lien dofollow vers ton site et bouton Contacter, avant les fiches gratuites</li>
+          <li><i class="ph-bold ph-check-circle"></i>Demandes reçues et carnet « Mes clients »</li>
+          <li><i class="ph-bold ph-check-circle"></i>Mes statistiques et bilan mensuel</li>
+          <li><i class="ph-bold ph-check-circle"></i>Devis en ligne${cfg.inclExtra}</li>
+        </ul>
+        <a class="btn btn-y" href="${cfg.inscription}">Prendre ma place Fondateur <i class="ph-bold ph-arrow-right"></i></a>
+      </div>
+      <div class="chx-card chx-v">
+        <span class="chx-tag">Toujours possible</span>
+        <p class="chx-q">« Je préfère d’abord voir. »</p>
+        <div class="chx-steps">
+          <div class="chx-step">
+            <span class="chx-step-lbl">Aujourd’hui · Gratuit</span>
+            <div class="chx-price"><span class="chx-num">0 €</span><span class="chx-per">sans carte bancaire</span></div>
+            <p class="chx-txt">Ta fiche dans l’annuaire et sur la page de ta ville, visible dès qu’elle est complète (photo, présentation, SIRET vérifié), et <strong>ta première demande d’hôte offerte</strong>, coordonnées comprises.</p>
+            <ul class="chx-list">
+              <li class="non"><i class="ph-bold ph-minus-circle"></i>Les demandes suivantes en aperçu, à débloquer</li>
+              <li class="non"><i class="ph-bold ph-minus-circle"></i>Sans téléphone, sans lien vers ton site et sans bouton Contacter, affichée après les fiches payantes</li>
+            </ul>
+          </div>
+          <div class="chx-step">
+            <span class="chx-step-lbl">Quand les demandes arrivent · Standard</span>
+            <div class="chx-price"><span class="chx-num">79,98 €</span><span class="chx-per">/ an TTC</span></div>
+            <p class="chx-txt">Le prix normal : tout ce que donne Fondateur, sans le prix bloqué. C’est le bouton « Débloquer » de ta fiche gratuite, résiliable à tout moment.</p>
+          </div>
+        </div>
+        <a class="btn btn-l" href="${cfg.inscription}">Commencer à 0 € <i class="ph-bold ph-arrow-right"></i></a>
       </div>
     </div>
+    <div class="chx-launch">
+      <div><span class="chx-launch-lbl now">Pendant le lancement</span><div class="chx-pills"><span class="chx-pill">0 €</span><span class="chx-pill y">39,98 € à vie</span><span class="chx-pill">79,98 € / an</span></div></div>
+      <div><span class="chx-launch-lbl">Une fois les 20 places parties</span><div class="chx-pills"><span class="chx-pill">0 €</span><span class="chx-pill off">39,98 €</span><span class="chx-pill">79,98 € / an</span></div></div>
+    </div>
+    <p class="chx-foot">Sans engagement, sans commission. TVA non applicable, art. 293 B du CGI.</p>
   </div>
 </section>
 
@@ -577,7 +649,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
   <div class="s-in">
     <div class="sec-head">
       <span class="lbl">Questions fréquentes</span>
-      <h2>Ce qu’on nous demande <em>souvent</em></h2>
+      <h2>Ce qu’on me demande <em>souvent</em></h2>
     </div>
     <div class="faq-grid">
       ${cfg.faq.map(([q, a]) => `<div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n      ')}
@@ -589,7 +661,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
   <div class="s-in">
     <div class="end">
       <h2>Prêt à recevoir <em>tes premiers hôtes</em> ?</h2>
-      <p>Crée ta fiche en 2 minutes, paie en ligne, et elle est visible dans la foulée. Tu la complètes ensuite à ton rythme.</p>
+      <p>Crée ta fiche en 2 minutes, choisis Fondateur ou Gratuit, et elle apparaît dès qu’elle est complète.</p>
       <div class="ctas">
         <a class="btn btn-y" href="${cfg.inscription}">Créer ma fiche <i class="ph-bold ph-arrow-right"></i></a>
         <a class="btn btn-o" href="${cfg.devenir}">${cfg.devenirLabel ?? 'Tout sur l’annuaire'}</a>
@@ -607,16 +679,13 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 fetch('/api/annuaire-places').then(function (r) { return r.ok ? r.json() : null }).then(function (d) {
   var n = d && d.${cfg.placesKey}
   if (typeof n !== 'number') return
-  if (n <= 0) {
-    document.querySelector('.price-eye').textContent = 'Tarif annuel'
-    document.querySelector('.price-n').innerHTML = '79,98 €<small>TTC / an</small>'
-    document.querySelector('.price-sub').textContent = 'Les 20 places Fondateur sont prises. Tout est compris, sans commission.'
-    document.querySelector('.price-foot').textContent = 'Soit moins de 6,70 € par mois. Sans engagement. TVA non applicable, art. 293 B du CGI.'
-    return
-  }
-  var el = document.getElementById('places')
-  el.querySelector('span').textContent = 'Plus que ' + n + ' place' + (n > 1 ? 's' : '') + ' à ce prix'
-  el.style.display = 'inline-flex'
+  var q = typeof d.quota === 'number' ? d.quota : 20
+  var b = document.getElementById('prix')
+  var t = b.querySelector('[data-places-txt]')
+  var f = b.querySelector('.chx-bar-fill')
+  if (t) t.textContent = 'Plus que ' + n + ' sur ' + q
+  if (f) f.style.width = Math.round(((q - n) / q) * 100) + '%'
+  if (n <= 0) b.classList.add('is-full')
 }).catch(function () {})
 </script>
 <script defer src="/footer.js"></script>

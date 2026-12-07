@@ -24,7 +24,7 @@ const FAQ = [
   ['Quand faire les photos de son logement à Québec ?',
     "Idéalement deux fois : une séance en été ou à l'automne, une en hiver. Les voyageurs du Carnaval ou du temps des fêtes veulent voir le logement sous la neige, le stationnement déneigé et l'entrée praticable ; ceux de l'été cherchent la terrasse et le quartier. En décembre, les journées sont courtes : calez la séance en milieu de journée pour profiter de la lumière naturelle."],
   ['Combien coûte un photographe Airbnb à Québec ?',
-    "Chaque photographe fixe ses tarifs et les affiche sur sa fiche, sans commission de notre part. Avant de choisir, comparez ce qui est inclus : nombre de photos livrées, retouches, photos d'extérieur en hiver et en été, et droit d'utiliser les photos sur toutes vos plateformes, votre site de réservation directe et vos réseaux."],
+    "Chaque photographe fixe ses tarifs et les affiche sur sa fiche, sans commission de ma part. Avant de choisir, comparez ce qui est inclus : nombre de photos livrées, retouches, photos d'extérieur en hiver et en été, et droit d'utiliser les photos sur toutes vos plateformes, votre site de réservation directe et vos réseaux."],
   ['Une vidéo ou des vues au drone, ça vaut le coup à Québec ?',
     "Les photos restent la base de l'annonce. Une vidéo sert surtout à votre site de réservation directe et à vos réseaux. Pour le drone, les règles sont celles de Transports Canada : un drone de 250 g ou plus doit être immatriculé et son pilote doit détenir un certificat de pilote de drone, avec des limites près des aéroports et des événements. Demandez au pro s'il est en règle et si le vol est permis à votre adresse. Dans l'annuaire, filtrez par photographe, vidéaste ou drone."],
   ["Faut-il un photographe spécialisé en location courte durée plutôt qu'un photographe immobilier ?",
@@ -130,7 +130,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', 
       <li><i class="ph-bold ph-check-circle"></i><span><strong>Les extras</strong> : drone, photos au crépuscule, vidéo courte pour les réseaux, deuxième séance l'hiver</span></li>
       <li><i class="ph-bold ph-check-circle"></i><span><strong>Les droits d'utilisation</strong> : toutes les plateformes, votre site et vos réseaux, sans limite de durée</span></li>
     </ul>
-    <p style="margin-top:16px;font-size:13px;color:var(--tl)">Chaque photographe fixe librement ses tarifs et les affiche sur sa fiche. Nous ne publions pas de fourchette pour Québec tant que nous n'avons pas de relevé fiable.</p>
+    <p style="margin-top:16px;font-size:13px;color:var(--tl)">Chaque photographe fixe librement ses tarifs et les affiche sur sa fiche. Je ne publie pas de fourchette pour Québec tant que je n'ai pas de relevé fiable.</p>
   </div>
 </section>
 

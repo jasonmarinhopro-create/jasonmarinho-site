@@ -38,7 +38,7 @@ Une zone hachurée « Pas encore mesuré » sur la courbe et une phrase sous la 
 ## Comment ils te trouvent, d'où ils viennent
 
 - **Comment ils te trouvent** : d'où arrive chaque visiteur (Google, lien partagé ou favori, Instagram, Facebook, une autre page de jasonmarinho.com, une IA comme ChatGPT…). L'onglet **Sites** donne le nom des sites qui t'ont envoyé des visiteurs.
-- **D'où ils viennent** : pays, région et ville de connexion, déduits par notre hébergeur au moment de la visite.
+- **D'où ils viennent** : pays, région et ville de connexion, déduits par mon hébergeur au moment de la visite.
 - **Sur quel écran** : téléphone, ordinateur ou tablette.
 
 ## Sur Google

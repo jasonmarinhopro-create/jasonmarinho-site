@@ -20,7 +20,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Feuille de 
 | 5 | Fil d'Ariane : une fonction pour le fil visible et le JSON-LD ; niveau affiché seulement s'il a une page. | Fait le 09/11/2026 (voir plus bas) |
 | 6 | Statistiques par département et région (/chiffres, Mes statistiques, admin Visibilité). | Fait le 09/11/2026 (voir plus bas) |
 | 7 | Pages région et département. | Fait le 09/11/2026 : 13 régions + 96 départements × 3 annuaires, 13 régions des guides hôte (voir plus bas) |
-| 8 | Suivi Search Console 4 à 6 semaines. | À faire |
+| 8 | Suivi Search Console 4 à 6 semaines. | Premier point le 07/12/2026 (voir « Bilan à 4 semaines ») ; second point début janvier 2027 |
 
 ## Relevé de référence (audit du 09/11/2026)
 
@@ -127,3 +127,14 @@ Jason : « trouver des informations intéressantes même s'il n'y a pas d'expert
 - Règle de décision proposée à Jason : si plus de la moitié des pages département sans pro sont « explorées, non indexées » ou « détectées, non indexées », proposer de passer en noindex les zones sans pro ; sinon, garder.
 - Vérifier aussi que `/services` et les 9 formations « inconnues de Google » au 18/11 sont indexées.
 - Bilan et propositions seulement, rien sans l'accord de Jason. Le bilan des changements de l'audit (titres, descriptions, quartiers, FAQ, liens du blog) a sa propre routine le 16/12/2026 (`trig_01T56zW2vX5DyjB4g8tNkbaj`).
+
+## Bilan à 4 semaines (07/12/2026, routine du point prévu)
+
+Sources : `/api/public/chiffres` (Search Analytics, 28 jours du 08/11 au 05/12 contre les 28 jours d'avant ; échantillon Lyon, Paris, Strasbourg, Toulouse), `seo_indexation_status` (URL Inspection), `node scripts/audit-fil-ariane.mjs --diff`. Le rapport « Pages » et le rapport « Fil d'Ariane » de la Search Console ne sont pas lisibles depuis la session : à regarder par Jason.
+- **Indexation** : 1 049 pages indexées sur 1 061 vérifiées, 0 « explorée, non indexée », 2 « découverte, non indexée », 10 inconnues de Google (services et formations, hors chantier). Pages département des annuaires 288/288 indexées, pages ville des pros 194/194, guides hôte des villes 64/64. **Les 13 guides région `/villes/<région>` ne sont dans aucun sitemap** : non suivis par la vérification.
+- **Google, tout le site** : impressions 26 295 contre 26 651 (-1 %), clics 348 contre 365 (-5 %) ; pages vues dans Google 837 (709 au relevé du 17/11), en première page 626 (477).
+- **Pages de ville (échantillon de 4 villes)** : photographe 173 contre 174 (stable), ménage 137 contre 94 (+46 %), dépannage 11 contre 1, guides hôte 688 contre 1 000 (-31 % ; Lyon 214 → 49, Strasbourg 604 → 383 sur « taxe de séjour », Paris 72 → 156).
+- **Villes en première page** (relevé du 17/11, période 19/10 au 15/11 → 08/11 au 05/12) : photographe 26 → 13, ménage 24 → 20, dépannage 1 → 4, guides hôte 46 → 41.
+- **Contenu maigre** : aucune page désindexée ; les pages dépannage sans pro sont montrées (Biarritz 120 affichages, Saint-Malo 115) mais sans clic.
+- **Fil d'Ariane** : 0 page de ville sans fil balisé, 0 lien mort ; 117 écarts avec la référence du 09/11 = 37 pages nouvelles, 47 disparues (anciens `/calculateurs/revenu-lcd-*` redirigés vers `/services/simulateurs/revenus-lcd/*`, un article fusionné et redirigé, pages signalements créées au build), 3 libellés raccourcis.
+- **À suivre** : visiteurs mesurés 1 650 contre 2 783 (-41 %) alors que Google est stable (chercher la source dans Provenance) ; recul des pages photographe en première page ; 13 guides région ajoutés au sitemap le 07/12/2026 avec l'accord de Jason (`build-villes-regions.mjs` tient le bloc `VILLES-REGIONS` de `sitemap.xml`, juste après `/villes`).

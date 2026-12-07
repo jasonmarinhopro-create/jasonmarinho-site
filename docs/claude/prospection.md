@@ -58,3 +58,12 @@ Jason : « regarde les règles de Google et Gmail », « 10 mails par jour ce n'
 - **Plafond** : remis à 30 à la main le 21/11 (10 venait de la baisse automatique sur les rebonds, causes corrigées le 20/11), maximum 50 (`warmup_ceiling`, `defaultCeiling` 50 au lieu de 70). Hausse de 25 % par jour d'envoi quand tout est vert (`raiseStep`, 5 au moins ; avant +5).
 - **Réponses « stop »** : avant, toute réponse arrêtait déjà les relances, mais le contact restait en « A répondu », hors liste d'opposition. `scanInbox` lit désormais le texte des réponses (partie texte décodée par imapflow, 6 Ko, 30 par dossier) et `classifyReply` (`engine.ts`, testé) classe les réponses courtes : « stop », « désinscrivez-moi », « ne plus me contacter »… = opposition (`suppress` « desinscrit », gardée pour toujours) ; « non merci », « pas intéressé » = « Pas intéressé » ; le reste = « A répondu ». Notre message cité dans la réponse est ignoré (`replyNewText`). Op `boite` : `stop_desinscrits`, `non_merci_pas_interesses`.
 - **Garde-fou DNS** : `checkMx` teste d'abord gmail.com ; si le DNS ne répond pas, aucune adresse n'est jugée (« incertain »).
+
+## Vouvoiement partout, prénom absent, nouvelle offre (06/12/2026)
+
+Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencent avec un vide, ensuite une virgule ».
+- **Vouvoiement** pour toutes les audiences (`FORMAL_AUDIENCES` = toutes, pied de page compris) ; test « vouvoiement partout ».
+- **Prénom absent** : les relances commençaient par « {prenom}, pour que… », d'où « , pour que… » sans prénom connu. Chaque e-mail commence maintenant par « Bonjour {prenom}, » (testé) et `renderTemplate` retire une virgule en tête de ligne et remet la majuscule.
+- **Offre** : 2e e-mail des premiers contacts = fiche gratuite (première demande offerte) + Fondateur 39,98 € / an à vie pour les 20 premiers, au lieu de 79,98 € ; e-mails « de l'intérêt à la fiche » = les deux chemins ; relances de saison = « la fiche peut se créer gratuitement » ; hôtes = Découverte gratuite, Standard 19,98 € à vie pour les 50 premiers puis 38,98 €.
+- **Séquences en base** : resynchronisées par le workflow Prospection, opération `synchroniser_textes` (op `sync_playbook`).
+

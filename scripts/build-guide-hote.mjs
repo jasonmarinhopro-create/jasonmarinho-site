@@ -53,7 +53,7 @@ export function buildGuideHote(c, L, today = new Date().toISOString().slice(0, 1
   const faqs = [
     { q: `Combien de nuits peut-on louer sa résidence principale ${a} ?`, a: L.faqPlafond },
     { q: `Faut-il un numéro d'enregistrement pour louer ${a} ?`, a: `Oui. La loi Le Meur du 19 novembre 2024 généralise l'enregistrement de tous les meublés de tourisme, résidence principale comprise. Le numéro est à afficher sur chaque annonce, et un téléservice national est annoncé ; en attendant, renseignez-vous auprès de la mairie ou de l'intercommunalité ${de}.` },
-    { q: `Combien peut rapporter une location courte durée ${a} ?`, a: `Cela dépend surtout de l'emplacement, de la taille du logement et de la saison. Notre estimateur gratuit calcule l'occupation, le prix par nuit et le revenu annuel ${a} en 30 secondes, à partir des données du marché local.` },
+    { q: `Combien peut rapporter une location courte durée ${a} ?`, a: `Cela dépend surtout de l'emplacement, de la taille du logement et de la saison. Mon estimateur gratuit calcule l'occupation, le prix par nuit et le revenu annuel ${a} en 30 secondes, à partir des données du marché local.` },
     { q: `Quel régime fiscal choisir ${a} ?`, a: `En micro-BIC, l'abattement est de ${pct(nc.abattement)} pour un meublé non classé (recettes jusqu'à ${eur(nc.plafond)}) et de ${pct(cl.abattement)} pour un meublé classé ou une chambre d'hôtes (jusqu'à ${eur(cl.plafond)}) sur les revenus 2026. Au régime réel, vous déduisez vos charges réelles et l'amortissement : souvent plus intéressant avec un crédit ou des travaux.` },
   ]
 

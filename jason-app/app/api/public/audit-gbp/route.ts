@@ -104,7 +104,7 @@ export async function POST(req: Request) {
           let forme = 'illisible'
           try { const u = new URL(adresse); forme = `${u.hostname}${u.pathname.slice(0, 40)} [${[...u.searchParams.keys()].slice(0, 8).join(',')}]` } catch { /* adresse illisible */ }
           log.warn('lien Google sans nom exploitable', { forme })
-          return json(req, { error: 'Ce lien ne nous dit pas de quelle fiche il s’agit. Écris plutôt le nom de ton logement et sa ville.' }, 404)
+          return json(req, { error: 'Ce lien ne dit pas de quelle fiche il s’agit. Écris plutôt le nom de ton logement et sa ville.' }, 404)
         }
         texte = nom
       }

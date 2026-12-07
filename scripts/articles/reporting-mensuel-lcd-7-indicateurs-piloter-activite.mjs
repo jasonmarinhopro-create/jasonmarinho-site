@@ -23,7 +23,7 @@ export default {
       h2: '2. Le prix moyen par nuit encaissée (ADR)',
       content: [
         { type: 'p', text: 'L\'ADR (Average Daily Rate) c\'est le total encaissé sur le mois divisé par le nombre de nuits louées. C\'est ce que ta nuit vaut vraiment, une fois retirés les rabais grosses durées, les codes promo et les frais annexes. Pas ton prix affiché.' },
-        { type: 'p', text: 'C\'est souvent la mauvaise surprise du reporting : l\'hôte pensait vendre à 120 € la nuit et se rend compte qu\'en réalité son ADR tourne à 92 € parce que Airbnb applique des rabais automatiques et parce qu\'il accepte trop de séjours longs avec 30 % de remise. Si tu veux te reposer la question du plancher tarifaire, le calcul est détaillé dans <a href="/blog/fixer-prix-minimum-airbnb-lcd" style="color:var(--g);font-weight:500">notre méthode pour fixer un prix minimum sans se brader</a>.' },
+        { type: 'p', text: 'C\'est souvent la mauvaise surprise du reporting : l\'hôte pensait vendre à 120 € la nuit et se rend compte qu\'en réalité son ADR tourne à 92 € parce que Airbnb applique des rabais automatiques et parce qu\'il accepte trop de séjours longs avec 30 % de remise. Si tu veux te reposer la question du plancher tarifaire, le calcul est détaillé dans <a href="/blog/fixer-prix-minimum-airbnb-lcd" style="color:var(--g);font-weight:500">ma méthode pour fixer un prix minimum sans se brader</a>.' },
       ],
     },
     {
@@ -51,7 +51,7 @@ export default {
       h2: '5. La note moyenne et le volume d\'avis reçus',
       content: [
         { type: 'p', text: 'Chaque mois, deux chiffres à relever côté avis : ta note moyenne (globale, mais aussi sur les sous-critères propreté et communication) et le nombre d\'avis reçus dans le mois. Un volume d\'avis en baisse alors que ton occupation reste bonne, c\'est un signal : soit tu ne relances pas assez, soit ton expérience post-séjour ne donne pas envie de laisser un mot.' },
-        { type: 'p', text: 'Si un ou deux commentaires ont fait chuter la moyenne, c\'est le moment de comprendre pourquoi et de corriger avant que ça devienne une tendance. La façon de répondre compte autant que la note elle-même : <a href="/blog/gerer-mauvais-avis-airbnb-reponse-hote" style="color:var(--g);font-weight:500">notre méthode pour répondre à un mauvais avis sans perdre ton classement</a> détaille ce qu\'il faut faire et ce qu\'il faut éviter dans les 48h.' },
+        { type: 'p', text: 'Si un ou deux commentaires ont fait chuter la moyenne, c\'est le moment de comprendre pourquoi et de corriger avant que ça devienne une tendance. La façon de répondre compte autant que la note elle-même : <a href="/blog/gerer-mauvais-avis-airbnb-reponse-hote" style="color:var(--g);font-weight:500">ma méthode pour répondre à un mauvais avis sans perdre ton classement</a> détaille ce qu\'il faut faire et ce qu\'il faut éviter dans les 48h.' },
       ],
     },
     {

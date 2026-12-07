@@ -35,7 +35,7 @@ export async function syncProSubscriptions(db: SupabaseClient, budgetMs = 6000):
       try {
         const sub = await stripe.subscriptions.retrieve(r.stripe_subscription_id as string)
         const done = await applyProSubscription(db, kind, r.id, {
-          id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null,
+          id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
         }, { rebuild: false })
         if (done === 'rien') continue
         out.fixed++

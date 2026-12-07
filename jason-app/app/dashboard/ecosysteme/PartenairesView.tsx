@@ -238,7 +238,7 @@ export default function PartenairesView({
         </div>
         <p style={styles.catalogDesc}>
           Les outils les plus utilisés du marché, sans partenariat négocié à ce jour.
-          Si tu en utilises un, n&apos;hésite pas à nous le faire savoir pour qu&apos;on cherche à négocier.
+          Si tu en utilises un, n&apos;hésite pas à me le faire savoir pour que je cherche à négocier.
         </p>
 
         {/* Recherche */}
@@ -441,7 +441,7 @@ export default function PartenairesView({
                 Tu utilises un outil pas listé ici ?
               </h3>
               <p style={styles.suggestDesc}>
-                Dis-nous lequel, on l&apos;ajoutera au catalogue et on cherchera à négocier
+                Dis-moi lequel, je l&apos;ajouterai au catalogue et je chercherai à négocier
                 un partenariat si beaucoup de membres le demandent.
               </p>
             </div>

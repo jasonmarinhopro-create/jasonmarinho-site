@@ -17,7 +17,7 @@ import {
   CaretDoubleLeft, CaretDoubleRight, UserCircle, CreditCard, Question, ArrowUpRight, Star,
   ChartLineUp, HouseLine, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
   Broom, Wrench, Check, Plus, ChatText, ArrowLeft, Receipt, Binoculars, PresentationChart,
-  Handshake, Moon, Sun,
+  Handshake, Moon, Sun, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
 import { useTheme } from '@/components/ThemeProvider'
 import JmLogo from '@/components/JmLogo'
@@ -158,7 +158,7 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
     key: 'pilotage', label: 'Pilotage', items: [
       { href: '/dashboard/admin',             label: 'Vue d\'ensemble', Icon: Gear },
       // QG : demandes d'hôtes, Driing, signalements et suggestions ; pastille = à traiter
-      { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg' },
+      { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg', activeMatch: ['/dashboard/admin/qg', '/dashboard/admin/suivi'] },
       // État de santé : paiements, cautions, Stripe, iCal, e-mails, tâches, migrations
       { href: '/dashboard/admin/sante',       label: 'État de santé',   Icon: Heartbeat },
       // Ventes : objectifs (Supabase / Vercel Pro), entonnoirs, membres à réveiller
@@ -436,6 +436,8 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
     // Espaces pros : necessaires au "match le plus profond gagne", sinon
     // "Ma fiche" reste active sur /demandes (les 2 items allumes).
     '/dashboard/ma-fiche-photographe',
+    // Bas du menu des pros (06/12/2026) : Parrainage et Mes avis
+    ...KINDS.flatMap(k => [`${METIERS[k].espace}/parrainage`, `${METIERS[k].espace}/avis`]),
     '/dashboard/ma-fiche-photographe/demandes',
     '/dashboard/ma-fiche-photographe/clients',
     '/dashboard/ma-fiche-photographe/trouver-des-clients',
@@ -797,6 +799,18 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             </>
           )}
         </nav>
+
+        {/* Bas du menu des pros (06/12/2026, Jason, comme sur Driing) : juste
+            au-dessus du profil. Pas en aperçu admin (?id=) : ces liens
+            mèneraient à la fiche de l'admin. */}
+        {proRole && !(isAdmin && searchParams?.get('id')) && (
+          <div style={{ padding: '6px 12px 4px', borderTop: '1px solid var(--nav-border)', flex: 'none' }}>
+            <div style={styles.navSection}>
+              <NavItem href={`${METIERS[proRole].espace}/parrainage`} label="Parrainage" Icon={Gift} />
+              <NavItem href={`${METIERS[proRole].espace}/avis`} label="Mes avis" Icon={SealCheck} />
+            </div>
+          </div>
+        )}
 
         {/* Sélecteur de logement (bas de sidebar, dropdown vers le haut).
             Masqué en espace investisseur : un investisseur pré-achat n'a

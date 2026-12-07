@@ -1,9 +1,12 @@
 // Demande inversée (12/10/2026) : règles pures, testées (rules.test.ts).
 // L'hôte décrit son besoin, la demande part aux pros les plus proches de
-// l'annuaire (3 au plus par vague). Sans réponse au bout de 48 h (aucun des
-// pros n'a changé le statut de la demande dans « Demandes reçues »), elle part
-// à 3 autres ; sans pro dans la zone, aux pros qui s'inscrivent dans les 30
-// jours. Le besoin peut être présenté ailleurs SANS les coordonnées de l'hôte
+// l'annuaire capables d'y répondre (3 au plus par vague). Relais par pro
+// (06/12/2026, Jason) : chaque pro qui n'a pas touché à la demande 48 h après
+// l'avoir reçue est remplacé par un autre, tant qu'aucun pro ne l'a prise en
+// main ; sans pro dans la zone, elle part aux pros qui s'inscrivent dans les 30
+// jours. Offre des pros (06/12/2026) : un pro gratuit reçoit sa première
+// demande en entier (demande offerte), puis seulement un aperçu sans les
+// coordonnées (3 aperçus au plus par demande). Le besoin peut être présenté ailleurs SANS les coordonnées de l'hôte
 // (`anonymizedNeed`, décision de Jason).
 
 import { citySlugOf } from '@/lib/visibility/city-page'
@@ -17,6 +20,12 @@ export const PROS_PAR_VAGUE = 3
 export const VILLES_MAX = 5
 export const VAGUES_MAX = 3
 export const RELANCE_APRES_H = 48
+/** Pros qui reçoivent une même demande en entier, relais compris */
+export const PROS_MAX_PAR_DEMANDE = PROS_PAR_VAGUE * VAGUES_MAX
+/** Aperçus verrouillés envoyés au plus par demande (pros gratuits qui ont utilisé leur demande offerte) */
+export const APERCUS_MAX = 3
+/** Un aperçu se débloque au paiement tant que la demande a moins de 30 jours et n'est pas fermée */
+export const DEBLOCAGE_JOURS = 30
 export const NOUVEAUX_PROS_JOURS = 30
 export const CONSERVATION_MOIS = 12
 
@@ -249,6 +258,50 @@ export function choisirPros<T extends ProCandidat>(pros: T[], ville: string, exc
     .map(x => x.p)
 }
 
+// ── Offre des pros : qui reçoit quoi ─────────────────────────────────
+
+export interface AbonnementPro {
+  tier?: string | null
+  /** Pro gratuit : date à laquelle sa demande offerte a été utilisée */
+  demande_offerte_at?: string | null
+  /** Calculé par la base (migration 205) ; absent = colonne pas encore là, fiche considérée complète */
+  fiche_complete?: boolean | null
+}
+
+/**
+ * - « complet » : payant (Fondateur ou Standard), reçoit les demandes en entier
+ * - « offerte » : gratuit qui n'a pas encore utilisé sa demande offerte, la reçoit en entier
+ * - « apercu » : gratuit qui l'a utilisée, reçoit un aperçu sans les coordonnées
+ * - « aucun » : fiche incomplète, ne reçoit rien
+ */
+export type DroitDemande = 'complet' | 'offerte' | 'apercu' | 'aucun'
+export function droitDuPro(p: AbonnementPro): DroitDemande {
+  if (p.fiche_complete === false) return 'aucun'
+  if (p.tier === 'gratuit') return p.demande_offerte_at ? 'apercu' : 'offerte'
+  return 'complet'
+}
+/** Peut recevoir la demande en entier (payant, ou gratuit avec sa demande offerte) */
+export const peutRepondre = (p: AbonnementPro) => { const d = droitDuPro(p); return d === 'complet' || d === 'offerte' }
+
+/** Aperçu montré au pro gratuit : jamais le nom, l'e-mail, le téléphone, le message ni le budget */
+export interface ApercuDemande { ville: string; besoin: string; type: string | null; logement: string | null; quand: string | null; date: string }
+export function apercuDemande(d: Pick<DemandeInput, 'metier' | 'ville' | 'logement' | 'quand' | 'frequence' | 'etablissement'>, date: string): ApercuDemande {
+  return {
+    ville: d.ville,
+    besoin: d.frequence ?? cap(LIBELLE[d.metier]),
+    type: d.etablissement && d.etablissement !== 'lcd' ? typeHebergement(d.etablissement) || null : null,
+    logement: d.logement ?? null,
+    quand: d.quand ?? null,
+    date,
+  }
+}
+
+/** Le pro gratuit peut-il encore débloquer cet aperçu en payant ? (moins de 30 jours, demande pas fermée) */
+export function deblocable(recuLe: string, demande: { status?: string | null; host_closed_at?: string | null } | null, now: Date): boolean {
+  if ((now.getTime() - new Date(recuLe).getTime()) / 86_400_000 >= DEBLOCAGE_JOURS) return false
+  return !demande || (demande.status !== 'close' && !demande.host_closed_at)
+}
+
 // ── Textes ──────────────────────────────────────────────────────────
 
 const LIBELLE: Record<DemandeMetier, string> = { photographe: 'un photographe', menage: 'une équipe de ménage', depannage: 'un pro du dépannage' }
@@ -284,28 +337,58 @@ export function anonymizedNeed(d: Pick<DemandeInput, 'metier' | 'ville' | 'logem
 
 // ── Relances ────────────────────────────────────────────────────────
 
+/** Un envoi de la demande à un pro (colonne `sent_to`) */
+export interface EnvoiPro {
+  id: string
+  contact_id?: string | null
+  round: number
+  /** Reçue le (anciennes entrées sans date : la dernière vague) */
+  at?: string
+  /** Transmise à la main par Jason depuis le QG : jamais relayée automatiquement */
+  manual?: boolean
+  /** Déjà remplacée par un autre pro (relais de 48 h) */
+  relaye_at?: string
+}
+
 export interface DemandeEtat {
   status: 'envoyee' | 'elargie' | 'sans_pro' | 'close'
   created_at: string
   last_round_at: string | null
-  sent_to: Array<{ id: string; contact_id?: string | null; round: number }>
+  sent_to: EnvoiPro[]
+}
+
+const recueLe = (s: EnvoiPro, d: Pick<DemandeEtat, 'created_at' | 'last_round_at'>) => s.at ?? d.last_round_at ?? d.created_at
+
+/** Un des pros a changé le statut de la demande (« Je m'en occupe », répondue…) : plus aucun relais */
+export function priseEnMain(d: Pick<DemandeEtat, 'sent_to'>, statuts: Map<string, string>): boolean {
+  return d.sent_to.some(s => !!s.contact_id && (statuts.get(s.contact_id) ?? 'nouvelle') !== 'nouvelle')
+}
+
+/** Pros silencieux 48 h après avoir reçu la demande, à remplacer chacun par un autre (relais par pro) */
+export function prosARelayer(d: DemandeEtat, statuts: Map<string, string>, now: Date): EnvoiPro[] {
+  if (d.status !== 'envoyee' && d.status !== 'elargie') return []
+  if (priseEnMain(d, statuts)) return []
+  return d.sent_to.filter(s => !s.relaye_at && !s.manual && s.round < VAGUES_MAX
+    && (now.getTime() - new Date(recueLe(s, d)).getTime()) / 3_600_000 >= RELANCE_APRES_H)
+}
+
+/** Date du prochain relais possible (suivi de l'hôte), null si aucun */
+export function prochainRelais(d: DemandeEtat, statuts: Map<string, string>): string | null {
+  if (d.status !== 'envoyee' && d.status !== 'elargie') return null
+  if (priseEnMain(d, statuts)) return null
+  const dates = d.sent_to.filter(s => !s.relaye_at && !s.manual && s.round < VAGUES_MAX)
+    .map(s => new Date(recueLe(s, d)).getTime() + RELANCE_APRES_H * 3_600_000)
+  return dates.length ? new Date(Math.min(...dates)).toISOString() : null
 }
 
 /**
  * Que faire d'une demande au passage du cron ?
- * - « elargir » : 48 h après la dernière vague, aucun pro n'a touché à la demande (tous « nouvelle »)
+ * - « elargir » : au moins un pro n'a pas touché à la demande 48 h après l'avoir reçue, et personne ne l'a prise en main
  * - « nouveaux_pros » : demande sans pro de moins de 30 jours, à proposer aux pros arrivés depuis
  * - « rien » sinon
  */
 export function prochaineAction(d: DemandeEtat, statutsContacts: Map<string, string>, now: Date): 'elargir' | 'nouveaux_pros' | 'rien' {
   const ageJours = (now.getTime() - new Date(d.created_at).getTime()) / 86_400_000
   if (d.status === 'sans_pro') return ageJours <= NOUVEAUX_PROS_JOURS ? 'nouveaux_pros' : 'rien'
-  if (d.status !== 'envoyee' && d.status !== 'elargie') return 'rien'
-  const vagues = Math.max(0, ...d.sent_to.map(s => s.round))
-  if (vagues >= VAGUES_MAX) return 'rien'
-  const depuis = d.last_round_at ? (now.getTime() - new Date(d.last_round_at).getTime()) / 3_600_000 : Infinity
-  if (depuis < RELANCE_APRES_H) return 'rien'
-  const derniers = d.sent_to.filter(s => s.round === vagues)
-  const personneNaRepondu = derniers.every(s => !s.contact_id || (statutsContacts.get(s.contact_id) ?? 'nouvelle') === 'nouvelle')
-  return personneNaRepondu ? 'elargir' : 'rien'
+  return prosARelayer(d, statutsContacts, now).length ? 'elargir' : 'rien'
 }

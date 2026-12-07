@@ -2,6 +2,19 @@
 
 Partie de la documentation interne (index : CLAUDE.md à la racine). Notes détaillées, dans l'ordre où elles ont été écrites.
 
+## Offre des pros : Gratuit, Fondateur, Standard (06/12/2026, décisions de Jason)
+
+- **Formules** : Fondateur 39,98 €/an à vie (20 places par métier, paiement d'abord) ; Gratuit (fiche de base, première demande offerte avec les coordonnées, puis aperçus verrouillés, bouton « Débloquer » vers Standard 79,98 €/an). Les 9 fondateurs payants d'avant le 06/12 ne changent pas (`dispense_fiche_complete`, migration 205).
+- **Identité** : prénom, nom, téléphone et SIRET obligatoires. SIRET : clé de Luhn puis API Sirene 3.11 de l'INSEE (`lib/pros/identite.ts`, miroir `scripts/lib/pro-identite.cjs`), noms comparés pour un entrepreneur individuel. Registre `pro_identifiants` (tous métiers) : un SIRET = un compte, un téléphone = un compte. Variable `INSEE_API_KEY` (Production ; `INSEE_API_KEY_V4` inutilisée).
+- **Ma fiche** : un SIRET ou un téléphone changé repasse les mêmes contrôles (`lib/pros/identite-fiche.ts`) ; avant, l'espace enregistrait n'importe quel numéro sans vérification. Bandeau `FicheVisibilite` : « pas encore visible, il manque… » ou, pour un fondateur dispensé, un conseil en douceur.
+- **Fiche complète** : colonne calculée `fiche_complete` (photo ou logo, présentation de 20 caractères, ville, prénom, nom, téléphone, SIRET vérifié). Les vues `public_*_view` (migration 208) ne publient que les fiches complètes, masquent téléphone, site et portfolio des fiches gratuites, et exposent `payant`.
+- **Annuaire** : fiches payantes d'abord (tri dans `fetchActive` des 3 `build-*.mjs`) ; badge « Membre fondateur » ; fiche gratuite sans formulaire Contacter : le bouton « Décrire mon besoin » mène à `/trouver-un-pro?metier=…&ville=…` (`demandeHref` dans `scripts/lib/fiche-v3.mjs`) ; l'API contact refuse une fiche gratuite (`tier=neq.gratuit`).
+- **Page /tarifs (06/12/2026, Jason : « J'aime bien ce que tu as fait »)** : présentation « deux chemins » (classes `.chx`) dans les 4 onglets : à gauche « Je te fais confiance dès maintenant » (Fondateur, prix bloqué à vie, jauge des places), à droite « Je préfère d'abord voir » (0 €, puis le vrai prix), bandeau « Pendant le lancement / une fois les places parties ». Places : `/api/founder-seats` (hôtes, 50) et `/api/annuaire-places` (pros, 20 par métier) ; à 0 place, classe `is-full` : la carte Fondateur et le bandeau disparaissent, il ne reste que 0 € et le vrai prix.
+- **Demandes** : 3 pros les plus proches éligibles, 3 aperçus au plus, relais de 48 h par pro, déblocage seulement si la demande a moins de 30 jours et n'est pas fermée (`lib/demandes/rules.ts`). Coordonnées des aperçus gardées côté serveur (`contacts_coordonnees`, service role seulement, migrations 206 et 207).
+- **Suppression du compte** (solution B) : fiche retirée et abonnement arrêté tout de suite, sans remboursement (`lib/pros/fiches-du-compte.ts`), avertissement avant la confirmation, phrase dans les CGV (article 6). Rétractation : aucune pour les pros (article 5 des CGV).
+- **Fiche sans compte** : outil admin « Créer le compte et inviter » (`lib/pros/inviter-pro.ts`) ; « Créer ma fiche » refuse une deuxième fiche quand une fiche sans compte existe à cet e-mail.
+- **Textes** : /tarifs (carte Gratuit dans les 3 onglets), pages « Pour qui » (`build-pour-qui-pros.mjs`), pages devenir, exemples de fiches, CGV (articles 2, 5, 6), confidentialité (`#demandes`, fiche de pro), llms.txt.
+
 ## Audit d'usage et suites (11/10/2026)
 
 - **Constat (workflow « Chiffres d'usage », étape Activité et trafic, nombres seulement)** : ~1 300 visites du site en 30 jours mais ~3 comptes créés par mois, 5 connectés en 30 jours, 5 comptes avec un logement. Décision de Jason : side project, **pas de séquence d'e-mails de démarrage** ; priorité à la conversion du site et au contact direct avec les inscrits. Le workflow donne aussi : connexions 7 / 30 jours par formule, comptes créés par mois, canaux et pages d'entrée, état Stripe des comptes Standard et réponse de `/api/founder-seats`.
@@ -211,3 +224,43 @@ Jason : « les membres mélangent les hôtes et les pros alors qu'il y a une cat
 ## Mes clients des pros en cartes (29/11/2026, Jason : « la fiche d'un client est horrible, rends-la comme une card »)
 
 `components/pros/ClientsCrm.tsx` (3 métiers) : grille de cartes (initiales sur la couleur du statut, nom, statut, ville, logement, 2 lignes de notes ; boutons Appeler `tel:`, E-mail `mailto:`, Devis `…/devis/nouveau?client=`), recherche et filtre par statut. Clic = panneau à droite (plein écran sur téléphone, z-index 97/98) : statut changeable d'un toucher, coordonnées cliquables, notes, Modifier (formulaire dans le panneau), Faire un devis, Supprimer. « Ajouter un client » ouvre le même panneau (`?new=1` aussi). Mêmes actions serveur, optimistes avec retour en arrière. Atelier : le message « Enregistré. Ta fiche apparaîtra… » (fiche pas encore en ligne) est retiré (Jason : « pas nécessaire »).
+
+## Relance, avis, parrainage (06/12/2026)
+
+Demande de Jason du 06/12/2026, migration `20261206_209_relance_avis_parrainage.sql` (sauvegarde avant : `sauvegardes.demandes_hotes_20261206`). Textes au tutoiement (règle du projet), même si la demande était écrite au « vous ».
+
+**Relance de l'hôte (48 h)**
+- Cron `/api/cron/suivi-demandes` (`7 9 * * *`, `jason-app/vercel.json`) : `envoyerRelancesHotes` (`lib/demandes/relance-serveur.ts`), demandes de 48 h à 7 jours, `relance_hote_at` posé sous condition AVANT l'envoi (une seule relance), rien si `hote_reponse` existe déjà ou si l'adresse est dans `outreach_suppressions`.
+- Trois liens signés (`lib/liens-signes.ts`, portée `relance-hote`, 30 jours, secret `memberMailSecret()`) vers `/demande/reponse/[token]` : la page envoie le formulaire en JavaScript (un antivirus qui ouvre les liens ne répond pas à la place de l'hôte).
+- « Oui, avec X » : ligne dans `mises_en_relation` (une par demande) + demande close. « Pas encore » : `relancerMaintenant` (nouvelle vague, sinon `sans_pro` + e-mail admin). « Plus besoin » : demande close.
+- Désinscription : `/desinscription/e/<token>` et en-tête `List-Unsubscribe` (`lib/email/desinscription-lien.ts`).
+
+**Avis vérifiés** (`lib/avis/`)
+- Seulement pour une mise en relation confirmée : table `avis_pros` (unique par mise en relation), RLS sans règle, aucun droit pour anon/authenticated ; trigger d'insertion qui impose le pro de la mise en relation, trigger de mise à jour qui refuse toute modification (note, texte, auteur, pro) et une 2e réponse. Testé en transaction annulée sur la vraie base.
+- Demande d'avis 2 jours après la date de mission (ou 7 jours après la confirmation), une relance 5 jours après. Lien signé 60 jours (`/avis/[token]`). Nom et e-mail de l'hôte effacés 12 mois après.
+- Le pro répond une fois et signale depuis Ma fiche (`components/pros/AvisEtParrainage.tsx`). Signalement public : `/avis/signaler/[id]`. Modération : `/dashboard/admin/suivi` (onglet « Relances et avis » du QG).
+- Site : `scripts/lib/avis.mjs` lit `public_avis_view` à chaque build (vue absente = aucun avis ; autre erreur = build arrêté). Section « Avis vérifiés » sur la fiche, badge note, note + extrait dans les cartes des pages villes. JSON-LD seulement sur les fiches : LocalBusiness (photographes : à la place de Person) avec `aggregateRating` et `review` des avis visibles, `<` échappé (`jsonLd`). Règles Google : developers.google.com/search/docs/appearance/structured-data/review-snippet (LocalBusiness noté « only for sites that capture reviews about other local businesses », pas d'avis auto-déclarés).
+
+**Parrainage entre pros** (`lib/parrainage/`)
+- Lien `https://app.jasonmarinho.com/parrainage/<code>` (pros payants), cookie `jm_parrain` 30 jours + `?parrain=` vers les formulaires du site. `enregistrer_filleul` (SQL, service_role seulement) refuse même fiche, compte, e-mail, SIREN, téléphone, parrain gratuit.
+- Récompense au paiement du filleul (webhook `customer.subscription.created/updated` actif, rattrapage par le cron) : refus si même client Stripe ou même empreinte de carte. Coupons `duration: once` : `parrainage-parrain-{20..100}` posé sur l'abonnement du parrain (`discounts`, autres réductions gardées, `proration_behavior: 'none'`), le compteur est par période (`periode_fin`) donc remis à zéro au renouvellement ; filleul Standard : `parrainage-filleul-20` dans Checkout (63,98 €), rien sur Fondateur. Doc : docs.stripe.com/billing/subscriptions/coupons. Coupons créés au besoin (`assurerCoupon`).
+- **Piège vérifié en mode test** : relire l'abonnement avec `expand: ['discounts']`, sinon Stripe ne renvoie que des identifiants et l'ancienne réduction de parrainage s'empile avec la nouvelle.
+- Essai complet en mode test (horloge de test) : 63,98 / 39,98 €, -20 % → 100 % sans empilement, Fondateur 31,98 €, renouvellement à 0 € puis réduction disparue.
+
+**Suite du 06/12/2026 (soir)**
+- Exemplaires des 4 e-mails : workflow « Exemplaires des e-mails de suivi » (à la main) → `/api/cron/suivi-demandes?exemplaires=1` (`lib/suivi/exemplaires.ts`). N'écrit qu'à l'adresse d'une demande `source = 'exemple'` (créée en base, statut `close`) ; une demande d'exemple n'est jamais transmise à de vrais pros (`relancerMaintenant`). Pro des exemples : fiche de démonstration Camille Sénéchal (compte admin, jamais publiée).
+- Pause des relances sans redéploiement : table `reglages` (migration 210), clé `relances_hote_pause_jusqu_a` (date ISO) ; réglage illisible = rien ne part.
+- Double abonnement (« Débloquer » et reprise du paiement à l'inscription) : clé d'idempotence d'une minute (double clic), autres pages de paiement ouvertes de la fiche fermées (`fermerAutresPaiements`), filet au webhook `annulerSiDoublon` (`lib/pros/doublons.ts`) : le plus ancien abonnement vivant est gardé, le nouveau annulé et remboursé, e-mail admin. Testé en mode test (page Stripe réelle jusqu'à la saisie de la carte, puis API).
+- Limite connue de l'environnement Claude : le proxy injecte la clé secrète de test sur api.stripe.com, y compris pour le navigateur ; la page Checkout refuse alors la carte (« Sending credit card numbers directly… »). Le clic final « S'abonner » se teste depuis un vrai navigateur.
+
+**Pages « Parrainage » et « Mes avis » (06/12/2026, Jason, comme sur Driing)**
+- Bas du menu des pros (`Sidebar.tsx`), juste au-dessus du profil : « Parrainage » (Gift) et « Mes avis » (SealCheck) ; masqués en aperçu admin `?id=`.
+- Pages `{espace}/parrainage` (`components/pros/parrainage/ProParrainagePage.tsx` + `ParrainageVue.tsx` : lien, E-mail, WhatsApp, Copier le message, barre 5 cases, prochain renouvellement barré, filleuls inscrit → fiche complète → payant, 3 étapes ; pro gratuit : « Passe en Standard pour obtenir ton lien de parrainage » + bouton vers Stripe) et `{espace}/avis` (`components/pros/avis/ProAvisPage.tsx` : note moyenne, nombre, `AvisRecus` avec une réponse par avis, lien vers la fiche publique `#avis`).
+- Bas de « Ma fiche » : plus rien (Jason, 06/12/2026 : « ça fait répétition » avec le menu) ; `AvisEtParrainage.tsx` et `ParrainageBloc.tsx` supprimés. Liens des e-mails : `/parrainage` et `/avis` au lieu des ancres.
+- Conditions : `cgvu.html#parrainage` (section 7 bis), alignées sur `lib/parrainage/regles.ts` et `enregistrer_filleul` (moyen de paiement identique : seule la récompense du parrain est refusée).
+
+**Code de parrainage en secours du lien (07/12/2026, Jason : « ok pour le code »)**
+- Le lien reste le moyen principal (cookie `jm_parrain` 30 jours dans l'app, `localStorage` sur le site). Le code (8 caractères, fin du lien) sert si le filleul s'inscrit sur un autre appareil ou après 30 jours.
+- Site : champ « Code de parrainage (facultatif) » au récapitulatif de `scripts/build-inscription-pros.mjs`, prérempli par le lien ; envoyé en `parrain` à `scripts/api-pro/*/signup.cjs` (inchangés). App : champ dans `components/pros/OffreIdentite.tsx`, passé par les 3 `creer-fiche-*/actions.ts` à `creerFicheAvecOffre({ parrain })` : le code saisi passe avant le cookie.
+- Page Parrainage : le code s'affiche (et se copie) sous le lien ; le message d'invitation le cite. CGV 7 bis mises à jour.
+- Bug corrigé au passage sur le site : « Reprendre » une inscription commencée ne faisait rien (le premier affichage réenregistrait l'étape 0 et effaçait le brouillon) ; brouillon gardé en mémoire (`draft0`).

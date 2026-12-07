@@ -86,6 +86,11 @@ const LEGALSTART_CREATION = 'https://www.legalstart.fr/creation-entreprise/?ae=9
 // n'est pas lisible depuis l'environnement de Claude.
 const ORANGE_TRAVEL = 'https://lb.affilae.com/r/?p=638f1671f395b825518bc665&af=659&lp=https%3A%2F%2Ftravel.orange.com%2F%3Futm_source%3Daffiliation%26utm_medium%3Daffilae%26utm_campaign%3Djason-marinho'
 
+// PayFit, SamBoat, Bankin' (Affilae, profils validés le 06/12/2026)
+const PAYFIT = 'https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho'
+const SAMBOAT = 'https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho'
+const BANKIN = 'https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0'
+
 export const PAGES = [
   {
     slug: 'lodgify',
@@ -649,7 +654,7 @@ export const PAGES = [
     etapes: [
       { t: 'Crée ton compte gratuit', d: 'puis cherche ta ville ou ton quartier : tu vois tout de suite l\'occupation et le prix moyen du marché.' },
       { t: 'Teste ton adresse dans le Rentalizer', d: 'avec le bon nombre de chambres et de voyageurs. Compare l\'estimation à tes propres chiffres ou au loyer d\'une location classique.' },
-      { t: 'Recoupe avec nos outils gratuits', d: 'le <a href="/services/simulateurs/revenus-lcd">simulateur de revenus</a> et la <a href="/services/actualites">réglementation de ta ville</a> (90 jours, changement d\'usage) avant toute décision.' },
+      { t: 'Recoupe avec mes outils gratuits', d: 'le <a href="/services/simulateurs/revenus-lcd">simulateur de revenus</a> et la <a href="/services/actualites">réglementation de ta ville</a> (90 jours, changement d\'usage) avant toute décision.' },
     ],
     tableau: {
       titre: 'AirDNA est-il fait <em>pour toi</em> ?',
@@ -1324,6 +1329,287 @@ export const PAGES = [
       ['Sport Découverte : coffret cadeau', 'https://www.sport-decouverte.com/coffret-cadeau.html'],
       ['Sport Découverte : nos engagements', 'https://www.sport-decouverte.com/magazine/nos-engagements-en-toute-transparence/'],
       ['Avis sur Trustpilot', 'https://fr.trustpilot.com/review/www.sport-decouverte.com'],
+    ],
+  },
+  {
+    slug: 'payfit',
+    releve: 'décembre 2026',
+    nom: 'PayFit',
+    mono: 'P',
+    couleur: '#0F6FDE',
+    title: 'PayFit : la paie de ta conciergerie en ligne',
+    description: "PayFit avec Jason Marinho : un logiciel de paie et RH pour les conciergeries et sociétés LCD qui ont des salariés. Pour qui, prix, alternatives, limites.",
+    eyebrow: 'Partenaire · Paie et RH',
+    h1: 'PayFit : la paie de ton équipe, <em>sans y passer tes soirées</em>',
+    lead: "PayFit est un logiciel français de paie et de ressources humaines en ligne, créé en 2015, pour les TPE et PME. Je le présente pour un cas précis : ta conciergerie ou ta société de location a des salariés (ménage, linge, accueil des voyageurs) et tu veux faire les fiches de paie et les déclarations sans tout confier à un cabinet. Si tu n'as aucun salarié, tu n'en as pas besoin.",
+    offre: {
+      titre: 'Une démo pour voir si ça colle à ton équipe',
+      sous: 'Pas de réduction avec mon lien : le prix est celui de PayFit, sur devis selon ton effectif',
+      points: [
+        'Fiches de paie et déclarations sociales (DSN) préparées par le logiciel',
+        'Congés, absences et notes de frais gérés en ligne par tes salariés',
+        "D'après PayFit : offres à partir de 66 € par mois, selon l'effectif",
+        "Aucun avantage particulier avec mon lien, je préfère le dire",
+      ],
+      cta: { label: 'Découvrir PayFit', href: PAYFIT },
+      note: "Lien affilié : PayFit me verse une commission quand tu demandes une démo ou deviens client via ce lien, sans aucun surcoût pour toi.",
+    },
+    pourquoi: {
+      titre: 'Pourquoi je le <em>présente</em>',
+      items: [
+        { icon: 'users-three', t: 'Une équipe qui grandit', d: "Une conciergerie qui passe de 1 à 5 salariés découvre vite le poids de la paie : heures variables, week-ends, remplacements en haute saison." },
+        { icon: 'clock', t: 'Du temps gagné', d: "Le logiciel prépare les fiches de paie et les déclarations à partir des heures et des absences saisies, au lieu de tout refaire chaque mois." },
+        { icon: 'user-circle', t: 'Tes salariés autonomes', d: "Chacun retrouve ses fiches de paie et pose ses congés en ligne : moins de questions par message en pleine saison." },
+      ],
+    },
+    fonctions: {
+      titre: 'Ce que PayFit fait <em>pour une conciergerie</em>',
+      items: [
+        { icon: 'file-text', t: 'Fiches de paie', d: "Calculées à partir des heures, des primes et des absences saisies dans le mois." },
+        { icon: 'paper-plane-tilt', t: 'Déclarations sociales', d: "La DSN mensuelle est préparée par le logiciel, à partir des mêmes données." },
+        { icon: 'calendar-check', t: 'Congés et absences', d: "Demandes et validations en ligne, soldes de congés à jour pour toute l'équipe." },
+        { icon: 'receipt', t: 'Notes de frais', d: "Pour les trajets et les achats de tes équipes entre deux logements (option selon l'offre)." },
+        { icon: 'user-plus', t: 'Arrivées et départs', d: "Embauche, fin de contrat et documents associés, utiles avec les saisonniers." },
+        { icon: 'chats-circle', t: 'Accompagnement', d: "Une équipe d'accompagnement pour la mise en place et les questions de paie, selon l'offre choisie." },
+      ],
+    },
+    etapes: [
+      { t: 'Compte tes salariés', d: "et tes saisonniers de l'année : le prix et l'intérêt de PayFit en dépendent." },
+      { t: 'Demande une démo', d: "via le lien : montre ton cas réel (heures variables, week-ends, plusieurs logements) et demande le prix exact." },
+      { t: 'Compare', d: "avec ton expert-comptable et avec le TESE de l'Urssaf avant de signer, surtout pour 1 ou 2 salariés." },
+    ],
+    tableau: {
+      titre: 'PayFit, TESE ou expert-comptable : <em>selon ta situation</em>',
+      entete: ['Ta situation', 'Mon conseil'],
+      lignes: [
+        ["Hôte sans salarié, tu fais tout toi-même ou avec une conciergerie", '<span class="no">Pas besoin</span> : aucune paie à faire'],
+        ["Conciergerie avec 1 ou 2 salariés, peu de variations", '<span class="partial">TESE de l\'Urssaf</span> : gratuit pour les petites entreprises, à comparer avant tout logiciel'],
+        ["Conciergerie avec une équipe et des heures qui changent chaque mois", '<span class="yes">PayFit</span> : la paie et les congés au même endroit, tes salariés autonomes'],
+        ["Tu veux tout déléguer, paie comprise", '<span class="partial">Expert-comptable</span> : voir <a href="/partenaires/keobiz">l\'offre Keobiz</a>, paie possible en plus de la compta'],
+      ],
+      note: "PayFit ne remplace pas ton expert-comptable pour la comptabilité et le bilan : c'est un outil de paie et de RH.",
+    },
+    cout: {
+      titre: 'Ce que ça <em>coûte</em>',
+      paras: [
+        "D'après PayFit (présentation de son programme partenaire, décembre 2026), les offres commencent à 66 € par mois. Le prix réel dépend du nombre de salariés et des options : au-delà de quelques salariés, PayFit fait un devis. Les relevés publiés sur internet ne concordent pas : fie-toi à la grille et au devis de PayFit.",
+        "Mon lien ne change rien au prix. Un abonnement de paie est une charge déductible pour ta société.",
+      ],
+    },
+    limites: [
+      "Inutile si tu n'as aucun salarié : un hôte qui loue seul ou avec une conciergerie n'a pas de paie à faire.",
+      "Pour 1 ou 2 salariés, le TESE de l'Urssaf (gratuit) ou ton expert-comptable peut suffire : compare avant de t'abonner.",
+      "Ce n'est pas un logiciel de comptabilité : ton bilan et ta liasse restent à faire ailleurs.",
+      "Le prix se fait souvent sur devis : demande-le par écrit, options comprises, avant de t'engager.",
+    ],
+    liens: [
+      { href: '/blog/equipe-menage-conciergerie-recruter-fideliser', t: 'Recruter et fidéliser ton équipe', d: 'Ménage et conciergerie : garder les bonnes personnes.' },
+      { href: '/blog/creer-conciergerie-airbnb-2025', t: 'Créer ta conciergerie', d: 'Statut, contrats, outils : les étapes.' },
+      { href: '/blog/logiciels-conciergerie-comparatif-2026', t: 'Logiciels de conciergerie', d: 'Les outils de gestion comparés.' },
+      { href: '/partenaires/keobiz', t: 'Offre Keobiz', d: 'Expert-comptable pour ta société.' },
+    ],
+    faq: [
+      { q: "Qu'est-ce que PayFit ?", a: "Un logiciel français de paie et de ressources humaines en ligne, créé en 2015, pour les TPE et PME. Il prépare les fiches de paie et les déclarations sociales, et gère les congés, absences et notes de frais." },
+      { q: "PayFit est-il utile pour un hôte Airbnb ?", a: "Seulement si tu as des salariés, par exemple une conciergerie avec une équipe de ménage. Un hôte qui loue seul ou passe par une conciergerie n'a pas de paie à faire." },
+      { q: "Combien coûte PayFit ?", a: "D'après PayFit, à partir de 66 € par mois ; le prix dépend du nombre de salariés et des options, et se fait souvent sur devis. Demande le prix exact pendant la démo." },
+      { q: "Y a-t-il une réduction avec le lien de Jason Marinho ?", a: "Non. Mon lien est un lien affilié : PayFit me verse une commission, sans surcoût pour toi, mais sans réduction non plus." },
+      { q: "Quelle alternative gratuite pour 1 ou 2 salariés ?", a: "Le TESE (titre emploi service entreprise) de l'Urssaf, un service gratuit pour simplifier les formalités et la paie des petites entreprises. Compare-le avec PayFit et avec ton expert-comptable." },
+    ],
+    cta: {
+      titre: 'Tes équipes de ménage, <em>organisées</em>',
+      texte: "Pour trouver des équipes de ménage près de tes logements et organiser les passages, l'annuaire et le planning ménage de l'app sont gratuits pour les hôtes.",
+      btn: { label: "Voir l'annuaire ménage", href: '/annuaires/menage' },
+    },
+    sources: [
+      ['PayFit : nos offres', 'https://payfit.com/fr/nos-offres/'],
+      ['Urssaf : le TESE', 'https://www.letese.urssaf.fr/'],
+    ],
+  },
+  {
+    slug: 'samboat',
+    releve: 'décembre 2026',
+    nom: 'SamBoat',
+    mono: 'S',
+    couleur: '#0B7285',
+    title: 'SamBoat : une sortie en bateau pour tes voyageurs',
+    description: "SamBoat avec Jason Marinho : louer un bateau avec ou sans skipper, une sortie à conseiller à tes voyageurs près de la mer ou d'un lac. Pour qui, limites.",
+    eyebrow: 'Partenaire · Activités et cadeaux',
+    h1: 'SamBoat : une sortie en bateau <em>pour tes voyageurs</em>',
+    lead: "SamBoat est une plateforme française de location de bateaux, entre particuliers et loueurs professionnels : voilier, bateau à moteur, catamaran, avec ou sans skipper. Je la présente pour un usage : donner à tes voyageurs une idée de sortie sur l'eau quand ton logement est près de la mer ou d'un lac (Arcachon, Annecy, la Côte d'Azur, la Bretagne).",
+    offre: {
+      titre: 'Une idée de sortie à glisser dans ton livret',
+      sous: 'Pas de réduction avec mon lien : le prix est fixé par chaque propriétaire de bateau',
+      points: [
+        'Bateaux à louer avec ou sans skipper',
+        'Sans permis bateau, la location avec skipper reste possible',
+        'Assurance annulation et rachat de caution proposés en option',
+        "Aucun avantage particulier pour toi avec mon lien, je préfère le dire",
+      ],
+      cta: { label: 'Voir les bateaux', href: SAMBOAT },
+      note: "Lien affilié : SamBoat me verse une commission sur les locations faites via ce lien, sans aucun surcoût pour toi ni pour tes voyageurs.",
+    },
+    pourquoi: {
+      titre: 'Pourquoi je la <em>présente</em>',
+      items: [
+        { icon: 'anchor', t: 'Une activité qui marque', d: "Une journée en mer ou sur un lac est souvent le souvenir qui reste d'un séjour, et que tes voyageurs racontent dans leur avis." },
+        { icon: 'map-pin', t: 'Près de ton logement', d: "La plateforme réunit des bateaux dans beaucoup de ports et de lacs : ton voyageur cherche autour de son lieu de séjour." },
+        { icon: 'steering-wheel', t: 'Avec ou sans permis', d: "Avec un skipper, même un voyageur sans permis bateau peut partir ; les plus expérimentés louent sans skipper." },
+      ],
+    },
+    fonctions: {
+      titre: 'Ce que tu peux en faire <em>comme hôte</em>',
+      items: [
+        { icon: 'book-open', t: "Livret d'accueil", d: "Une rubrique « sur l'eau » avec le port le plus proche et le lien de recherche, à côté de tes adresses." },
+        { icon: 'users-three', t: 'Groupes et familles', d: "Une sortie à proposer aux groupes d'amis et aux familles, qui préparent leurs journées avant d'arriver." },
+        { icon: 'sun', t: 'Haute saison', d: "Un argument de plus dans ton annonce et tes messages d'avant séjour, l'été sur le littoral." },
+        { icon: 'heart', t: 'Séjours à deux', d: "Une idée pour un anniversaire ou une demande en mariage, souvent préparés avec l'hôte." },
+        { icon: 'lifebuoy', t: 'Bien informer', d: "Rappeler les règles de base : permis selon la puissance du moteur, carburant souvent en plus, météo." },
+        { icon: 'magnifying-glass', t: 'Connaître ta zone', d: "Repérer ce qui existe dans ton port pour conseiller tes voyageurs avec des exemples concrets." },
+      ],
+    },
+    etapes: [
+      { t: 'Cherche autour du logement', d: "via le lien : port ou lac le plus proche, dates, avec ou sans skipper." },
+      { t: 'Repère 2 ou 3 types de sortie', d: "une demi-journée en famille, une journée avec skipper, un coucher de soleil : décris-les avec tes mots dans ton livret." },
+      { t: 'Préviens des conditions', d: "permis, caution, carburant et annulation varient d'un bateau à l'autre : ton voyageur les lit avant de réserver." },
+    ],
+    tableau: {
+      titre: 'SamBoat ou un loueur local : <em>selon ton objectif</em>',
+      entete: ['Ton objectif', 'Mon conseil'],
+      lignes: [
+        ["Gagner quelque chose sur les sorties de tes voyageurs", '<span class="partial">Partenariat local</span> : négocie en direct avec un loueur ou un skipper de ton port, voir <a href="/blog/partenariats-locaux-hotes-lcd-restaurants-activites">mon article</a>'],
+        ["Donner vite une idée de sortie en bateau autour du logement", '<span class="yes">SamBoat</span> : ton voyageur compare les bateaux disponibles et réserve seul'],
+        ["Voyageur sans permis bateau", '<span class="yes">SamBoat avec skipper</span> : le skipper pilote, à prévoir dans le budget'],
+        ["Logement loin de la mer ou d'un lac", '<span class="no">Pas utile</span> : choisis des activités proches, voir <a href="/partenaires/sport-decouverte">Sport Découverte</a>'],
+      ],
+      note: "Si tu mets mon lien dans ton livret, c'est moi qui touche la commission, pas toi. Pour gagner quelque chose sur les sorties de tes voyageurs, un partenariat direct avec un loueur de ton port reste la meilleure option.",
+    },
+    cout: {
+      titre: 'Ce que ça <em>coûte</em>',
+      paras: [
+        "Chaque propriétaire fixe son prix, selon le bateau, sa taille et la saison. D'après SamBoat, un skipper coûte en moyenne 200 € par jour, et le carburant est souvent en supplément. Une caution est demandée, gérée par le propriétaire ou par SamBoat.",
+        "Mon lien ne change rien au prix : ton voyageur paie la même chose qu'en allant directement sur le site.",
+      ],
+    },
+    limites: [
+      "Aucun avantage pour toi avec mon lien : ni réduction, ni commission reversée.",
+      "SamBoat met en relation : la sortie dépend du propriétaire ou du loueur du bateau, et de la météo.",
+      "Sans skipper, un permis bateau est obligatoire pour un moteur de plus de 6 chevaux : rappelle-le à tes voyageurs.",
+      "Utile seulement près de la mer, d'un lac ou d'une rivière navigable.",
+    ],
+    liens: [
+      { href: '/blog/partenariats-locaux-hotes-lcd-restaurants-activites', t: 'Partenariats locaux', d: 'Restaurants, activités, loueurs : négocier en direct.' },
+      { href: '/blog/livret-accueil-digital-creer-location-courte-duree', t: "Livret d'accueil digital", d: "Ce qu'il doit contenir et comment le créer." },
+      { href: '/partenaires/sport-decouverte', t: 'Sport Découverte', d: 'Activités de loisirs à conseiller ou à offrir.' },
+      { href: '/blog/accueillir-famille-enfants-airbnb-equipement', t: 'Accueillir les familles', d: 'Équipements et idées qui les fidélisent.' },
+    ],
+    faq: [
+      { q: "Qu'est-ce que SamBoat ?", a: "Une plateforme française de location de bateaux entre particuliers et loueurs professionnels : voilier, bateau à moteur, catamaran, avec ou sans skipper." },
+      { q: "Faut-il un permis pour louer un bateau sur SamBoat ?", a: "Sans skipper, un permis bateau est obligatoire pour un bateau à moteur de plus de 6 chevaux. Sans permis, il reste la location avec skipper, qui pilote le bateau." },
+      { q: "Combien coûte un skipper ?", a: "D'après SamBoat, environ 200 € par jour en moyenne, en plus de la location. Le carburant est souvent facturé en supplément." },
+      { q: "Y a-t-il une réduction avec le lien de Jason Marinho ?", a: "Non. Mon lien est un lien affilié : SamBoat me verse une commission sur les locations, sans surcoût pour toi ni pour tes voyageurs, mais sans réduction non plus." },
+      { q: "Puis-je mettre SamBoat dans mon livret d'accueil ?", a: "Oui, comme n'importe quelle adresse que tu conseilles. Si tu utilises mon lien, la commission est pour moi. Pour gagner quelque chose sur les sorties de tes voyageurs, signe plutôt un partenariat avec un loueur de ton port." },
+    ],
+    cta: {
+      titre: 'Ton livret d\'accueil, <em>en ligne</em>',
+      texte: "Pour partager tes activités et tes adresses avec tes voyageurs, Driing propose un livret d'accueil digital, avec la réservation directe sans commission. Driing est co-fondée par Jason.",
+      btn: { label: 'Découvrir Driing', href: 'https://driing.co' },
+    },
+    sources: [
+      ['SamBoat : aide et questions fréquentes', 'https://www.samboat.fr/aide'],
+      ['SamBoat : réservation et paiement', 'https://www.samboat.fr/aide/reservation-paiement-12'],
+    ],
+  },
+  {
+    slug: 'bankin',
+    releve: 'décembre 2026',
+    nom: "Bankin'",
+    mono: 'B',
+    couleur: '#2F6F4E',
+    title: "Bankin' : suivre l'argent de ta location au même endroit",
+    description: "Bankin' avec Jason Marinho : une appli de budget qui réunit tes comptes et classe tes dépenses pour suivre l'argent de ta location. Prix, limites.",
+    eyebrow: 'Partenaire · Budget et suivi',
+    h1: "Bankin' : l'argent de ta location, <em>au même endroit</em>",
+    lead: "Bankin' est une application française de gestion de budget : tu y connectes tes comptes bancaires, elle classe tes dépenses par catégories et t'envoie des alertes. Je la présente pour les hôtes qui louent en nom propre et veulent voir d'un coup d'œil ce que la location rapporte et coûte, compte perso et compte de location réunis.",
+    offre: {
+      titre: "Une appli de budget, avec une formule gratuite",
+      sous: 'Pas de réduction avec mon lien',
+      points: [
+        'Tous tes comptes bancaires réunis dans une seule appli',
+        'Dépenses classées automatiquement, catégories personnalisables',
+        'Alertes sur les opérations et le solde de tes comptes',
+        "Aucun avantage particulier pour toi avec mon lien, je préfère le dire",
+      ],
+      cta: { label: "Découvrir Bankin'", href: BANKIN },
+      note: "Lien affilié : Bankin' me verse une commission si tu installes l'appli via ce lien, sans aucun surcoût pour toi.",
+    },
+    pourquoi: {
+      titre: 'Pourquoi je la <em>présente</em>',
+      items: [
+        { icon: 'eye', t: 'Tout voir au même endroit', d: "Les versements d'Airbnb et de Booking, les factures de ménage et d'énergie, ton compte perso : une seule vue." },
+        { icon: 'tag', t: 'Des catégories à toi', d: "Crée une catégorie « location » pour isoler ce que ton logement rapporte et coûte chaque mois." },
+        { icon: 'bell', t: 'Pas de mauvaise surprise', d: "Une alerte quand un versement arrive ou quand un compte passe sous un seuil, utile avant les grosses dépenses de rentrée." },
+      ],
+    },
+    fonctions: {
+      titre: "Ce que tu peux en faire <em>comme hôte</em>",
+      items: [
+        { icon: 'bank', t: 'Comptes réunis', d: "Connecte ton compte perso et ton compte dédié à la location, même s'ils sont dans deux banques différentes." },
+        { icon: 'chart-pie', t: 'Budget par catégorie', d: "Ménage, linge, énergie, abonnements, travaux : suis chaque poste de ta location mois par mois." },
+        { icon: 'arrows-left-right', t: 'Versements des plateformes', d: "Repère chaque versement d'Airbnb ou de Booking et vérifie qu'il correspond à tes réservations." },
+        { icon: 'warning', t: 'Alertes de solde', d: "Prévenu avant qu'un compte passe dans le rouge, surtout en basse saison." },
+        { icon: 'piggy-bank', t: 'Épargne de précaution', d: "Mets de côté pour les remplacements d'équipements et la taxe foncière, et suis ton objectif." },
+        { icon: 'receipt', t: 'Factures à surveiller', d: "Bankin' signale les abonnements et factures récurrents (énergie, box, assurance) à comparer." },
+      ],
+    },
+    etapes: [
+      { t: "Installe l'appli", d: "via le lien, sur ton téléphone, et commence par la formule gratuite." },
+      { t: 'Connecte tes comptes', d: "perso et location : la connexion passe par l'authentification forte de ta banque." },
+      { t: 'Crée ta catégorie location', d: "et classe les premiers mois : la suite se fait de plus en plus seule." },
+    ],
+    tableau: {
+      titre: "Bankin', compte pro ou comptabilité : <em>selon ton besoin</em>",
+      entete: ['Ton besoin', 'Mon conseil'],
+      lignes: [
+        ["Voir ce que ta location rapporte et coûte, en plus de ton budget perso", '<span class="yes">Bankin\'</span> : tous tes comptes réunis et classés'],
+        ["Séparer vraiment l'argent de la location", '<span class="partial">Un compte dédié</span> : voir <a href="/partenaires/shine">l\'offre Shine</a> ou <a href="/blog/compte-bancaire-pro-hote-lcd-6-raisons-choisir-2026">mon article</a>'],
+        ["Tenir ta comptabilité LMNP au réel", '<span class="no">Pas Bankin\'</span> : un outil comptable, voir <a href="/partenaires/indy">Indy</a> ou <a href="/partenaires/jd2m">JD2M</a>'],
+        ["Conciergerie ou société avec plusieurs comptes pro", '<span class="partial">Outil de ta banque pro</span> ou ton expert-comptable, plus adaptés'],
+      ],
+      note: "Bankin' t'aide à suivre ton argent ; il ne fait ni ta comptabilité, ni ta déclaration de revenus.",
+    },
+    cout: {
+      titre: 'Ce que ça <em>coûte</em>',
+      paras: [
+        "Bankin' a une formule gratuite et des abonnements payants (Bankin' Plus, Bankin' Pro) qui ajoutent des fonctions. Les prix affichés varient selon les boutiques d'applications et les relevés : fie-toi au prix indiqué dans l'appli au moment de t'abonner.",
+        "Commence par la formule gratuite : pour suivre l'argent d'une location, elle suffit souvent.",
+      ],
+    },
+    limites: [
+      "Aucun avantage pour toi avec mon lien : ni réduction, ni commission reversée.",
+      "Ce n'est pas un logiciel de comptabilité : pour le régime réel, il te faut un outil comptable ou un expert-comptable.",
+      "Ça ne remplace pas un compte dédié : réunir les comptes dans une appli n'est pas les séparer.",
+      "L'appli propose aussi des offres de crédit : n'emprunte jamais pour combler un trou de trésorerie sans avoir compris pourquoi il existe.",
+    ],
+    liens: [
+      { href: '/blog/compte-bancaire-pro-hote-lcd-6-raisons-choisir-2026', t: 'Compte bancaire pro', d: '6 raisons de séparer ton argent de location.' },
+      { href: '/blog/budget-annuel-hote-lcd-grille-couts', t: 'Budget annuel d\'un hôte', d: 'La grille des coûts à prévoir.' },
+      { href: '/partenaires/shine', t: 'Offre Shine', d: 'Un compte dédié pour ta location.' },
+      { href: '/partenaires/indy', t: 'Offre Indy', d: 'La compta LMNP au réel.' },
+    ],
+    faq: [
+      { q: "Qu'est-ce que Bankin' ?", a: "Une application française de gestion de budget : elle réunit tes comptes bancaires, classe tes dépenses par catégories et t'envoie des alertes sur tes comptes." },
+      { q: "Bankin' est-il gratuit ?", a: "Il existe une formule gratuite, et des abonnements payants (Bankin' Plus et Bankin' Pro) avec plus de fonctions. Le prix exact est indiqué dans l'appli." },
+      { q: "Bankin' peut-il remplacer ma comptabilité LMNP ?", a: "Non. Bankin' t'aide à suivre ton argent, il ne tient pas de comptabilité et ne prépare pas ta liasse fiscale. Pour le régime réel, il te faut un outil comptable ou un expert-comptable." },
+      { q: "Y a-t-il une réduction avec le lien de Jason Marinho ?", a: "Non. Mon lien est un lien affilié : Bankin' me verse une commission, sans surcoût pour toi, mais sans réduction non plus." },
+      { q: "Faut-il un compte bancaire séparé pour sa location ?", a: "Ce n'est pas obligatoire en nom propre, mais c'est vivement conseillé pour y voir clair. Bankin' réunit tes comptes ; il ne les sépare pas : ouvre un compte dédié si tu veux vraiment isoler l'argent de la location." },
+    ],
+    cta: {
+      titre: 'Tes revenus de location, <em>suivis</em>',
+      texte: "Dans l'app, ton calendrier et ton journal des revenus sont gratuits, avec les simulateurs de rentabilité et de fiscalité pour préparer ta déclaration.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+    },
+    sources: [
+      ["Bankin' sur l'App Store", 'https://apps.apple.com/fr/app/id447040033'],
     ],
   },
 ]

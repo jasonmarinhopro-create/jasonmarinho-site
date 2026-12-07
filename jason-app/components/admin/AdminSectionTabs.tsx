@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { UsersThree, Briefcase, Binoculars, LinkSimple, MagnifyingGlass, PaperPlaneTilt, EnvelopeSimple } from '@phosphor-icons/react/dist/ssr'
+import { ShieldCheck, ChatCircleText, UsersThree, Briefcase, Binoculars, LinkSimple, MagnifyingGlass, PaperPlaneTilt, EnvelopeSimple } from '@phosphor-icons/react/dist/ssr'
 
 /**
  * Onglets des pages admin regroupées (18/11/2026, maquette validée par Jason) :
@@ -12,6 +12,13 @@ import { UsersThree, Briefcase, Binoculars, LinkSimple, MagnifyingGlass, PaperPl
  */
 type Tab = { href: string; label: string; Icon: React.ElementType }
 const SECTIONS: Array<{ label: string; tabs: Tab[] }> = [
+  {
+    label: 'QG demandes',
+    tabs: [
+      { href: '/dashboard/admin/qg', label: 'QG', Icon: ShieldCheck },
+      { href: '/dashboard/admin/suivi', label: 'Relances et avis', Icon: ChatCircleText },
+    ],
+  },
   {
     label: 'Hôtes',
     tabs: [

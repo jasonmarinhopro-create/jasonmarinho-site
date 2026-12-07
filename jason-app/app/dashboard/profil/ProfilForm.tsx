@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { saveProfileName, saveIban, savePaypal, saveAdresse, saveFacturation, deleteAccount } from './actions'
+import { saveProfileName, saveIban, savePaypal, saveAdresse, saveFacturation, deleteAccount, avertissementsSuppression } from './actions'
 import HostInvoicingNotice from '@/components/finances/HostInvoicingNotice'
 import { PAYMENT_FEES, PAYMENT_FEES_LABEL } from '@/lib/stripe/payment-fees'
 import {
@@ -588,6 +588,16 @@ export function DangerZone() {
   const [confirmation, setConfirmation] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Fiches pro du compte (06/12/2026) : arrêtées avec lui, annoncé avant la confirmation
+  const [fiches, setFiches] = useState<string[] | null>(null)
+
+  async function ouvrir() {
+    setOpen(true)
+    setFiches(null)
+    const r = await avertissementsSuppression()
+    setFiches('fiches' in r ? r.fiches : [])
+    if ('error' in r) setError(r.error)
+  }
 
   async function handleDelete() {
     if (confirmation !== 'SUPPRIMER') return
@@ -615,11 +625,11 @@ export function DangerZone() {
             <p style={dz.desc}>
               Si tu ne veux plus utiliser ton espace, tu peux le supprimer en 1 clic.
               Toutes tes données (logements, voyageurs, séjours, contrats, posts) seront
-              effacées et ton abonnement résilié. Conforme au RGPD et au droit de rétractation de 14 jours.
+              effacées et ton abonnement résilié. Conforme au RGPD.
             </p>
           </div>
         </div>
-        <button onClick={() => setOpen(true)} style={dz.btn}>
+        <button onClick={ouvrir} style={dz.btn}>
           <Trash size={13} weight="bold" />
           Supprimer mon compte
         </button>
@@ -651,6 +661,16 @@ export function DangerZone() {
               <li>ne peut pas être annulée</li>
             </ul>
 
+            {fiches && fiches.length > 0 && (
+              <div role="alert" style={dz.ficheBox}>
+                <Warning size={16} weight="fill" style={{ flexShrink: 0, marginTop: 2 }} />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <strong style={{ color: 'var(--text)' }}>Ta fiche pro s’arrête avec ton compte</strong>
+                  {fiches.map(t => <span key={t}>{t}</span>)}
+                </div>
+              </div>
+            )}
+
             <p style={dz.modalConfirmLabel}>
               Tape <code style={dz.code}>SUPPRIMER</code> pour confirmer :
             </p>
@@ -677,11 +697,11 @@ export function DangerZone() {
                 disabled={submitting}
                 style={dz.btnCancel}
               >
-                Annuler
+                Garder mon compte
               </button>
               <button
                 onClick={handleDelete}
-                disabled={confirmation !== 'SUPPRIMER' || submitting}
+                disabled={confirmation !== 'SUPPRIMER' || submitting || fiches === null}
                 style={{
                   ...dz.btnDelete,
                   opacity: confirmation === 'SUPPRIMER' && !submitting ? 1 : 0.5,
@@ -781,6 +801,12 @@ const dz: Record<string, React.CSSProperties> = {
     fontSize: '12.5px', color: 'var(--danger)', marginBottom: '14px',
   },
   modalActions: { display: 'flex', gap: '8px', justifyContent: 'flex-end' },
+  ficheBox: {
+    display: 'flex', gap: 10, alignItems: 'flex-start',
+    padding: '12px 14px', margin: '0 0 16px',
+    background: 'rgba(255,213,107,0.14)', border: '1px solid rgba(180,130,20,0.35)', borderRadius: 10,
+    fontSize: 13, lineHeight: 1.55, color: 'var(--text-2)',
+  },
   btnCancel: {
     padding: '9px 16px', borderRadius: '10px',
     fontSize: '13px', fontWeight: 500, fontFamily: 'inherit',

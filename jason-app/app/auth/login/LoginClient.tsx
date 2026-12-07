@@ -29,7 +29,7 @@ const PROFILES: Record<Profile, {
   quote: string
 }> = {
   host: {
-    brandTitle: 'Content de te revoir parmi nous.',
+    brandTitle: 'Content de te revoir.',
     brandDesc: 'Retrouve tes formations, outils et la communauté LCD. Tout est là.',
     perks: [
       { icon: GraduationCap, label: 'Formations et guides LCD' },

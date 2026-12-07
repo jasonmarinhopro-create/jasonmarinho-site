@@ -6,26 +6,30 @@
 import SuggestInput from '@/components/ui/SuggestInput'
 import { CITY_OPTIONS } from '@/lib/ui/suggest'
 import { useState, useTransition } from 'react'
-import { Wrench, LockKey, Star, Clock } from '@phosphor-icons/react/dist/ssr'
+import { Wrench, LockKey, Clock } from '@phosphor-icons/react/dist/ssr'
 import { SPECIALITES_DEPANNAGE } from '@/lib/pros/metiers'
 import { DELAIS_DEPANNAGE } from '@/lib/pros/depannage'
 import { submitDepannageSignup } from './actions'
+import OffreIdentite, { identiteDepuisProfil, type IdentiteForm } from '@/components/pros/OffreIdentite'
 
 interface Props {
   email: string
   defaultFullName: string
-  tier: 'fondateur' | 'standard'
+  /** Places Fondateur restantes (null : inconnu) */
+  placesRestantes: number | null
   /** Métier pas encore ouvert aux inscriptions */
   bientot?: boolean
 }
 
-export default function CreerFicheDepannage({ email, defaultFullName, tier, bientot = false }: Props) {
+export default function CreerFicheDepannage({ email, defaultFullName, placesRestantes, bientot = false }: Props) {
   const [form, setForm] = useState({
-    fullName: defaultFullName, pseudo: '', ville: '', zoneCouverte: '', telephone: '', siret: '',
+    pseudo: '', ville: '', zoneCouverte: '',
     tarifHeure: '', deplacementPrix: '', delaiIntervention: '', bio: '',
   })
   const [specialites, setSpecialites] = useState<string[]>([])
   const [err, setErr] = useState<string | null>(null)
+  const [ident, setIdent] = useState<IdentiteForm>(() => identiteDepuisProfil(defaultFullName, placesRestantes))
+  const [champ, setChamp] = useState<string | null>(null)
   const [busy, startBusy] = useTransition()
 
   function set<K extends keyof typeof form>(k: K, v: typeof form[K]) {
@@ -36,14 +40,16 @@ export default function CreerFicheDepannage({ email, defaultFullName, tier, bien
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setErr(null)
+    setChamp(null)
     if (!specialites.length) { setErr('Coche au moins une spécialité.'); return }
     startBusy(async () => {
       const res = await submitDepannageSignup({
-        fullName: form.fullName, pseudo: form.pseudo, ville: form.ville, zoneCouverte: form.zoneCouverte,
-        telephone: form.telephone, siret: form.siret, tarifHeure: toInt(form.tarifHeure), deplacementPrix: toInt(form.deplacementPrix),
+        fullName: '', prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain, pseudo: form.pseudo, ville: form.ville, zoneCouverte: form.zoneCouverte,
+        telephone: ident.telephone, siret: ident.siret, tarifHeure: toInt(form.tarifHeure), deplacementPrix: toInt(form.deplacementPrix),
         delaiIntervention: form.delaiIntervention, specialites, bio: form.bio,
       })
-      if (res.error) { setErr(res.error); return }
+      if (res.error) { setErr(res.error); setChamp(res.champ ?? null); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+      if (res.redirect) { window.location.assign(res.redirect); return }
       if (res.checkoutUrl) window.location.assign(res.checkoutUrl)
     })
   }
@@ -60,8 +66,6 @@ export default function CreerFicheDepannage({ email, defaultFullName, tier, bien
     )
   }
 
-  const tarifLabel = tier === 'fondateur' ? '39,98 € TTC / an à vie (place fondateur)' : '79,98 € TTC / an'
-
   return (
     <div style={s.wrap}>
       <div style={s.head}>
@@ -69,14 +73,12 @@ export default function CreerFicheDepannage({ email, defaultFullName, tier, bien
         <p style={s.sub}>Connecté en tant que <strong style={{ color: 'var(--text)' }}>{email}</strong>. La fiche est rattachée à ton compte : tu la complètes ensuite (photos, formules, zone) depuis Ma fiche.</p>
       </div>
 
-      <div style={s.pricingBox}>
-        <Star weight="fill" size={18} style={{ color: '#FFD56B', flexShrink: 0 }} />
-        <span style={{ fontSize: 13.5 }}><strong style={{ color: 'var(--text)' }}>{tarifLabel}</strong>. Paiement Stripe, résiliation libre depuis ton portail abonnement.</span>
-      </div>
 
       {err && <div style={s.err}>{err}</div>}
 
       <form onSubmit={handleSubmit} style={s.form}>
+        <OffreIdentite value={ident} onChange={setIdent} placesRestantes={placesRestantes} champ={champ} />
+
         <Field label="Tes spécialités" required hint="Les hôtes filtrent l'annuaire avec : coche tout ce que tu fais.">
           <div style={s.chipRow}>
             {SPECIALITES_DEPANNAGE.map(sp => {
@@ -90,14 +92,9 @@ export default function CreerFicheDepannage({ email, defaultFullName, tier, bien
           </div>
         </Field>
 
-        <Row>
-          <Field label="Ton nom" required>
-            <input value={form.fullName} onChange={e => set('fullName', e.target.value)} required maxLength={100} placeholder="Karim Benali" style={s.input} />
-          </Field>
-          <Field label="Nom de ton entreprise" hint="Affiché à la place de ton nom s'il est rempli">
+        <Field label="Nom de ton entreprise" hint="Affiché à la place de ton nom s'il est rempli">
             <input value={form.pseudo} onChange={e => set('pseudo', e.target.value)} maxLength={100} placeholder="KB Dépannage" style={s.input} />
           </Field>
-        </Row>
 
         <Row>
           <Field label="Ville principale" required>
@@ -126,22 +123,13 @@ export default function CreerFicheDepannage({ email, defaultFullName, tier, bien
           </Field>
         </Row>
 
-        <Row>
-          <Field label="Téléphone">
-            <input type="tel" value={form.telephone} onChange={e => set('telephone', e.target.value)} maxLength={30} placeholder="06 12 34 56 78" style={s.input} />
-          </Field>
-          <Field label="SIRET (facultatif)">
-            <input value={form.siret} onChange={e => set('siret', e.target.value)} maxLength={14} inputMode="numeric" placeholder="14 chiffres" style={s.input} />
-          </Field>
-        </Row>
-
         <Field label="Présentation (600 caractères au plus)" hint={`${form.bio.length}/600`}>
           <textarea value={form.bio} onChange={e => set('bio', e.target.value.slice(0, 600))} maxLength={600} placeholder="Quelques lignes : ton métier, depuis quand, ce que tu répares le plus souvent entre deux voyageurs." style={{ ...s.input, minHeight: 110, resize: 'vertical' as const }} />
         </Field>
 
         <button type="submit" disabled={busy} style={{ ...s.btn, opacity: busy ? 0.6 : 1, cursor: busy ? 'wait' : 'pointer' }}>
           <LockKey size={16} />
-          {busy ? 'Redirection vers Stripe…' : 'Continuer vers le paiement sécurisé'}
+          {busy ? 'Vérification…' : ident.formule === 'gratuit' ? 'Créer ma fiche gratuite' : 'Continuer vers le paiement sécurisé'}
         </button>
       </form>
     </div>

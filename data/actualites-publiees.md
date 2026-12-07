@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-06 · plateformes · Abritel passe à 12 % de commission pour tous les hôtes le 29 octobre (https://blog.elloha.com/2026/10/04/pourquoi-les-geants-de-la-location-de-courte-duree-revoient-de-fond-en-comble-leur-modele-de-commission/)
-- 2026-10-07 · fiscalite · PLF 2027 : amortissement LMNP plafonné à 1,5 % pour les meublés de tourisme (https://www.meilleurtaux.com/credit-immobilier/actualites/2026-octobre/lmnp-plafonds-damortissement-envisages-des-2027.html)
 - 2026-10-10 · communes · Paris : louer sans changement d'usage expose à une amende jusqu'à 100 000 euros (https://kohenavocats.fr/2026/10/07/meuble-touristique-paris-octobre-2026-changement-usage-amende-copropriete-louer-regle/)
 - 2026-10-11 · juridique · Stage à l'étranger ? La Cour de cassation refuse de dépasser 120 nuits (https://consultation.avocat.fr/blog/alexandre-chevallier/article-2982588-meuble-de-tourisme-ni-les-etudes-ni-le-stage-ne-constituent-une-obligation-professionnelle-permettant-de-depasser-120-jours-cass.-3e-civ.-16-avril-2026-n-24-22.809.html)
 - 2026-10-11 · conciergerie · Conciergerie : encaisser des loyers sans carte G expose à des poursuites (https://www.rentalscaleup.com/fr/locations-de-courte-duree-en-france-et-la-loi-hoguet-que-dit-le-rapport-fnaim-davril-2026/)
@@ -68,3 +66,5 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-02 · reglementation · Classement meublé tourisme : classé en 2022, le renouvellement est à faire (https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme)
 - 2026-12-02 · entreprise · TVA : le régime simplifié est supprimé dès le 1er janvier 2027 · pour photographe, menage, depannage (https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027)
 - 2026-12-03 · communes · Nice : dépose ta demande de changement d'usage avant le 21 décembre (https://www.nicecotedazur.org/wp-content/uploads/2026/08/Avis-au-public-changement-usage-nice-quotas-15.08.2026.pdf)
+- 2026-12-06 · plateformes · Booking.com collecte la taxe de séjour en ligne depuis le 1er décembre · pour menage (https://www.ghr.fr/europe-numerique/plateformes-en-ligne/hotels/booking-com-la-collecte-automatique-des-frais-par-personne-notamment-de-la-taxe)
+- 2026-12-07 · fiscalite · Mise à jour PLF 2027 : amortissement LMNP, Sénat vote le 29 novembre (https://www.legifiscal.fr/actualites-fiscales/4747-plf-2027-senat-epargne-plafonnement-amortissements-locations-lmnp-commencees-octobre-2026.html)
