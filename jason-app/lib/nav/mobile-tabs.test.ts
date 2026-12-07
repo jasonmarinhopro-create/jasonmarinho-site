@@ -85,6 +85,8 @@ describe('moreSections (menu Plus compact)', () => {
     expect(moreSections({ kind: 'pro', pro: 'cleaner' }).main.some(i => i.label === 'Mes clients')).toBe(true)
     expect(moreSections({ kind: 'pro', pro: 'photographer' }).main.some(i => i.label === 'Mes clients')).toBe(false)
     expect(moreSections({ kind: 'pro', pro: 'photographer' }).others).toBeNull()
+    // Parrainage et Mes avis, comme en bas du menu de l'ordinateur (07/12/2026)
+    expect(moreSections({ kind: 'pro', pro: 'depannage' }).main.slice(-2).map(i => i.href)).toEqual(['/dashboard/ma-fiche-depannage/parrainage', '/dashboard/ma-fiche-depannage/avis'])
   })
   it('admin : les utilisateurs dans un groupe replié', async () => {
     const { moreSections } = await import('./mobile-tabs')

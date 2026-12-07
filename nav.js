@@ -73,9 +73,8 @@
          flottante (07/11/2026, Jason : « un fond bizarre qui suit partout le menu »). */
       'html body::before{display:none!important}',
       'nav#nav.nv-light{background:#fff;border-color:#E3EAE6;box-shadow:0 12px 34px rgba(0,0,0,.2)}',
-      'nav#nav.nv-light .n-brand{color:#0F1A0D}',
-      'nav#nav.nv-light .n-brand em{color:var(--g)}',
-      'nav#nav.nv-light .n-logo-mk{background:var(--g);opacity:1}',
+      'nav#nav.nv-light .n-sig-w{display:none}',
+      'nav#nav.nv-light .n-sig-g{display:block}',
       'nav#nav.nv-light .n-link,nav#nav.nv-light .n-btn{color:#2A3A27}',
       'nav#nav.nv-light .n-link:hover,nav#nav.nv-light .n-link.active,nav#nav.nv-light .n-btn:hover,nav#nav.nv-light .n-drop:hover .n-btn,nav#nav.nv-light .n-drop.open .n-btn{color:var(--g);background:#EEF4F1}',
       'nav#nav.nv-light .nb-o{color:#0F1A0D;border-color:#DCE5E0}',
@@ -86,10 +85,11 @@
       'nav#nav.nv-light .hbg span{background:#0F1A0D}',
 
       /* Logo */
-      '.n-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}',
-      '.n-logo-mk{display:block;width:32px;height:32px;flex-shrink:0;background:#fff;opacity:.92;-webkit-mask:url(/logo-nav.webp) center/contain no-repeat;mask:url(/logo-nav.webp) center/contain no-repeat;transition:background .3s}',
-      '.n-brand{font-family:\'Fraunces\',\'Fraunces Fallback\',serif;font-size:16px;font-weight:600;color:#fff;letter-spacing:-.2px;white-space:nowrap}',
-      '.n-brand em{color:var(--y);font-style:italic;font-weight:300}',
+      /* Logo JM seul (07/12/2026, Jason : « enlève JASON MARINHO, garde l'icône ») :
+         blanche sur le vert ou une photo, verte sur fond clair (nv-light). */
+      '.n-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}',
+      '.n-sig{display:block;width:36px;height:36px}',
+      '.n-sig-g{display:none}',
 
       /* Desktop links */
       '.n-links{display:flex;flex-direction:row;align-items:center;gap:4px;list-style:none;margin:0;padding:0}',
@@ -548,8 +548,8 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px 0 22px}.n-logo-mk{width:36px;height:36px}}',
-      '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}.n-brand{font-size:17.5px}}',
+      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:40px;height:40px}.n-sig{margin-left:12px}.n-links{margin:0 auto}}',
+      '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
       '@media(max-width:960px){.n-links,.n-right .nb-c,.n-right .nb-o{display:none}.hbg{display:flex}.n-right{margin-left:auto;margin-right:2px}}'
@@ -570,8 +570,8 @@
   /* ── NAV HTML ── */
   var h = '<nav id="nav" class="n-boot">'
     + '<a href="/" class="n-logo">'
-      + '<span class="n-logo-mk" aria-hidden="true"></span>'
-      + '<span class="n-brand">Jason <em>Marinho</em></span>'
+      + '<img class="n-sig n-sig-w" src="/marque/logo-jm-blanc.svg" alt="Jason Marinho" width="36" height="36">'
+      + '<img class="n-sig n-sig-g" src="/marque/logo-jm-clair.svg" alt="" width="36" height="36">'
     + '</a>'
     + '<ul class="n-links">'
 

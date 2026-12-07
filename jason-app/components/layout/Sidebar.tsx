@@ -566,18 +566,12 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
           {collapsed ? (
             // Mode réduit : juste l'icône du logo, pas de texte, centré
             <a href="https://jasonmarinho.com" title="Jason Marinho" style={{ display: 'flex', textDecoration: 'none' }}>
-              <div style={styles.logoIcon}>
-                <JmLogo size={20} />
-              </div>
+              <JmLogo size={34} adaptive />
             </a>
           ) : (
             <a href="https://jasonmarinho.com" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flex: 1, minWidth: 0 }}>
-              <div style={styles.logoIcon}>
-                <JmLogo size={20} />
-              </div>
-              <span style={styles.logoText}>
-                Jason <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>Marinho</em>
-              </span>
+              {/* Logo seul, sans le nom (07/12/2026, comme le menu du site) */}
+              <JmLogo size={34} adaptive />
             </a>
           )}
           {/* Bouton collapse (desktop uniquement — mobile utilise le close X) */}
@@ -993,17 +987,6 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', gap: '10px',
     padding: '20px 20px 16px',
     borderBottom: '1px solid var(--nav-border)',
-  },
-  logoIcon: {
-    width: '34px', height: '34px', flexShrink: 0,
-    background: 'rgba(0,76,63,0.5)',
-    border: '1px solid var(--accent-border)',
-    borderRadius: '9px',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-  },
-  logoText: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: '15px',
-    fontWeight: 600, color: 'var(--text)', flex: 1,
   },
   closeBtn: {
     background: 'none', border: 'none', cursor: 'pointer',

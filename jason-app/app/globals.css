@@ -2256,3 +2256,9 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
 }
 [data-theme="light"] .jm-skel { --skel: rgba(16, 40, 32, .055); --skel-hi: rgba(16, 40, 32, .10); }
 @media (prefers-reduced-motion: reduce) { .jm-skel { animation: none; } }
+
+/* Logo JM du menu (07/12/2026) : crème sur fond sombre, vert en thème clair (JmLogo adaptive) */
+.jm-logo-dark { display: block; }
+.jm-logo-light { display: none; }
+[data-theme="light"] .jm-logo-dark { display: none; }
+[data-theme="light"] .jm-logo-light { display: block; }

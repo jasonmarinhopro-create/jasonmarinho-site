@@ -39,7 +39,9 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 - **Images de démarrage iPhone** : `public/splash/apple-splash-<L>x<H>.png` (12 tailles, iPhone 8 à 17 Pro Max), captures de `/ouverture` sans JavaScript par Playwright, déclarées par `appleWebApp.startupImage` (`SPLASH_SIZES` dans `app/layout.tsx`). Affichées au toucher de l'icône, avant tout chargement. Si l'écran de chargement change, régénérer les captures (même script : viewport CSS × ratio, `javaScriptEnabled: false`). Prises en compte à la (ré)installation de l'app.
 - Le middleware reconstruit les en-têtes de la requête à la fin (avant : quand Supabase rafraîchissait les cookies, `x-pathname` était perdu et le layout se croyait sur `/dashboard`).
 
-## Région des fonctions Vercel (sept. 2026)
+## Région des fonctions Vercel (sept. 2026, Paris depuis le 07/12/2026)
+
+- **07/12/2026 : passage à Paris.** Base Supabase déplacée de Londres (`xwucstjxoehyjnlrzrky`, eu-west-2) vers Paris (`fitgkkbnsveneofcungz`, eu-west-3, décision de Jason : plus sérieux et dans l'UE). Les deux `vercel.json` sont en `"regions": ["cdg1"]`. Copie faite par un workflow « Migration Paris » retiré ensuite (voir l'historique git, commit 5f6ed8d ; dump CLI rôles + structure + données, fichiers du stockage par l'API, règles des schémas auth et storage dans `apres.sql`, adresses des fichiers réécrites). Réglages auth recopiés par l'API de gestion (SMTP Resend avec la clé « supabase-auth-paris »). Projet de Londres supprimé le 07/12/2026 après vérification. Les paragraphes ci-dessous parlent de Londres : historique.
 
 - La base Supabase est à **Londres (eu-west-2)**. Les fonctions des deux projets Vercel tournaient par défaut à Washington (`iad1`) : chaque requête base de données traversait l'Atlantique (~75 ms aller-retour, plusieurs par page ou par action). Les deux `vercel.json` (`jason-app/` et racine) fixent maintenant `"regions": ["lhr1"]` (Londres, une seule région autorisée en Hobby). Ne pas retirer, ne pas choisir une autre région sans déplacer la base.
 - Reste transatlantique : Upstash Redis (rate limiting) créé en `iad1`. Ne touche que les routes rate-limitées (login, inscription, signature de contrat…), pas la navigation. Pour l'aligner : créer une nouvelle base Upstash en Europe et remplacer les variables d'environnement.
@@ -173,7 +175,7 @@ Si absentes, fallback in-memory (par lambda) — utile en dev local.
 
 Setup via intégration Vercel (méthode recommandée) :
 1. Vercel Dashboard → Storage → Connect → Upstash for Redis
-2. Région : une région européenne (les fonctions Vercel sont à Londres `lhr1`, cf. « Région des fonctions Vercel »). La base actuelle est en `iad1`, créée avant ce changement.
+2. Région : une région européenne (les fonctions Vercel sont à Paris `cdg1`, cf. « Région des fonctions Vercel »). La base actuelle est en `iad1`, créée avant ce changement.
 3. Prefix `UPSTASH_REDIS_REST` → variables auto-injectées en Production + Preview
 4. Redeploy automatique
 

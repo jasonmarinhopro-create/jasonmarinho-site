@@ -28,7 +28,7 @@ const seul = (process.argv.find(a => a.startsWith('--seul=')) || '').slice(7).sp
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
-const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
+const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png' }
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]))
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end() }
@@ -52,9 +52,8 @@ body{position:relative;background:radial-gradient(120% 90% at 85% 0%,#0B5A49 0%,
 body:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 10% 100%,rgba(255,213,107,.08),transparent 70%);pointer-events:none}
 .wrap{position:absolute;inset:0;display:flex;padding:56px 64px}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:14px;font-family:F;font-weight:400;font-size:30px;letter-spacing:-.3px}
-.brand i{font-style:italic;color:#FFD56B;font-weight:300}
-.mk{width:40px;height:40px;background:#fff;-webkit-mask:url(/logo-nav.webp) center/contain no-repeat;mask:url(/logo-nav.webp) center/contain no-repeat}
+.brand{display:flex;align-items:center}
+.brand img{display:block;height:40px;width:auto}
 .lbl{align-self:flex-start;margin-top:42px;padding:9px 18px;border:1.5px solid rgba(255,213,107,.4);border-radius:99px;background:rgba(255,213,107,.08);color:#FFD56B;font-weight:600;font-size:19px;letter-spacing:1.6px;text-transform:uppercase}
 h1{margin-top:26px;font-family:F;font-weight:300;line-height:1.06;letter-spacing:-1.5px;text-wrap:balance}
 h1 em{font-style:italic;color:#FFD56B;font-weight:300}
@@ -65,7 +64,7 @@ h1 em{font-style:italic;color:#FFD56B;font-weight:300}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 body.avec .ph{display:block}
 </style></head><body><div class="wrap"><div class="txt">
-<div class="brand"><span class="mk"></span><span>Jason <i>Marinho</i></span></div>
+<div class="brand"><img src="/marque/signature-jm-h-blanc.svg" alt=""></div>
 <span class="lbl" id="lbl"></span><h1 id="h1"></h1>
 <div class="ft"><b>jasonmarinho.com</b><span class="d"></span><span id="ft"></span></div>
 </div><div class="ph"><img id="img" alt=""></div></div></body></html>`

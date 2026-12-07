@@ -1,18 +1,26 @@
-import Image from 'next/image'
-
 interface JmLogoProps {
   size?: number
-  color?: string // kept for API compatibility but unused, logo uses its own colors
+  color?: string // gardé pour compatibilité, inutilisé
+  /** Couleur selon le thème du dashboard : crème sur fond sombre, vert en thème clair. */
+  adaptive?: boolean
 }
 
-export default function JmLogo({ size = 22 }: JmLogoProps) {
+/**
+ * Logo JM (version A, 07/12/2026). Par défaut blanc et doré, pour un fond vert.
+ * Fichiers produits par scripts/marque/build-logo.py (public/marque/).
+ */
+export default function JmLogo({ size = 22, adaptive = false }: JmLogoProps) {
+  const style = { width: size, height: size }
+  if (!adaptive) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src="/marque/logo-jm-blanc.svg" alt="Jason Marinho" width={size} height={size} style={{ display: 'block', ...style }} />
+  }
   return (
-    <Image
-      src="/logo.png"
-      alt="Jason Marinho"
-      width={size}
-      height={size}
-      style={{ objectFit: 'contain', display: 'block', filter: 'brightness(0) invert(1)' }}
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="jm-logo-dark" src="/marque/logo-jm-sombre.svg" alt="Jason Marinho" width={size} height={size} style={style} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="jm-logo-light" src="/marque/logo-jm-clair.svg" alt="" width={size} height={size} style={style} />
+    </>
   )
 }
