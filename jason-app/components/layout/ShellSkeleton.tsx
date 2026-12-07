@@ -19,8 +19,7 @@ export default function ShellSkeleton() {
       <span style={styles.srOnly}>Chargement de ton espace</span>
       <aside style={styles.sidebar} className="dash-sidebar" aria-hidden="true">
         <div style={styles.logoWrap}>
-          <div style={styles.logoIcon}><JmLogo size={20} /></div>
-          <span style={styles.logoText}>Jason <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>Marinho</em></span>
+          <JmLogo size={34} adaptive />
         </div>
         <div style={styles.nav}>
           {MENU.map((rows, g) => (
@@ -63,8 +62,6 @@ const styles: Record<string, React.CSSProperties> = {
   // Mêmes réglages que Sidebar.tsx (styles.sidebar)
   sidebar: { position: 'fixed', top: 0, left: 0, width: 'var(--sidebar-w)', display: 'flex', flexDirection: 'column', zIndex: 99, overflow: 'hidden' },
   logoWrap: { display: 'flex', alignItems: 'center', gap: 10, padding: '20px 20px 16px', borderBottom: '1px solid var(--nav-border)', whiteSpace: 'nowrap' },
-  logoIcon: { width: 34, height: 34, flexShrink: 0, background: 'rgba(0,76,63,0.5)', border: '1px solid var(--accent-border)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  logoText: { fontFamily: 'var(--font-fraunces), serif', fontSize: 15, fontWeight: 600, color: 'var(--text)' },
   nav: { flex: '1 1 0', padding: '18px 16px', overflow: 'hidden' },
   label: { height: 8, marginBottom: 12, marginLeft: 4 },
   item: { display: 'flex', alignItems: 'center', gap: 12, padding: '7px 4px' },
