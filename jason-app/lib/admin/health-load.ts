@@ -325,7 +325,7 @@ async function migrationsCheck(): Promise<HealthCheck> {
 
 function configCheck(): HealthCheck {
   const items = envHealth(process.env)
-  const upstash = !!(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL)
+  const upstash = !!(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL)
   items.push({ label: 'Limiteur de tentatives (Upstash)', detail: upstash ? 'configuré' : 'absent : limite en mémoire seulement', level: upstash ? 'ok' : 'warn' })
   items.push({
     label: 'Autorisation étendue des cautions',
