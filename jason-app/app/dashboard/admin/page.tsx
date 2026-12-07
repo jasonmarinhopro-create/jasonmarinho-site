@@ -5,15 +5,13 @@ import { unstable_cache } from 'next/cache'
 import { getProfile } from '@/lib/queries/profile'
 import { Suspense, cache } from 'react'
 import { loadCockpitTraffic } from '@/lib/acquisition/load'
-import AdminUI, { AffiliationCard } from './AdminUI'
-import ActivationCard from './ActivationCard'
-import { LivePanel, AudienceCard, OverviewUnavailable } from './Cockpit'
+import AdminUI from './AdminUI'
+import { AffiliationKpi, MembersBlock, PartnersBlock } from './AdminBlocks'
+import { SiteCard, OverviewUnavailable } from './Cockpit'
 import { buildMemberSpaces, type CockpitProfile } from '@/lib/admin/members-cockpit'
 import { allRows } from '@/lib/supabase/all-rows'
-import { getAffilaeOverview } from '@/lib/affiliation/affilae'
-import { getPartnerStackOverview } from '@/lib/affiliation/partnerstack'
 import { computeRevenue, proSpacesByUser, type ProRow } from '@/lib/admin/revenue'
-import { getCachedLiveVisitors, getAffiliateClicks } from '@/lib/queries/site-traffic'
+import { getAffiliateClicks } from '@/lib/queries/site-traffic'
 import { adminUserIds, splitDemo } from '@/lib/pros/demo'
 
 // Service client : la RLS limite chaque utilisateur à SES données (profile,
@@ -163,11 +161,8 @@ export default async function AdminPage() {
   // renverrait ici depuis /dashboard, en boucle)
   if (profile.role !== 'admin') redirect('/api/me/admin-mode')
 
-  const [{ o: overview, stale }, liveVisitors] = await Promise.all([
-    overviewOrLast(),
-    getCachedLiveVisitors().catch(() => 0),
-  ])
-  timer.mark('vue d\'ensemble et trafic')
+  const { o: overview, stale } = await overviewOrLast()
+  timer.mark('vue d\'ensemble')
   timer.done()
 
   if (!overview) {
@@ -188,48 +183,36 @@ export default async function AdminPage() {
       )}
       <AdminUI
         todayLabel={new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}
-        memberSpaces={overview.memberSpaces}
-        liveVisitors={liveVisitors}
-        affiliateClicks={overview.affiliateClicks}
-        affilaeSlot={<Suspense fallback={<AffilaeSkeleton />}><AffilaeSection /></Suspense>}
-        liveSlot={<Suspense fallback={<AffilaeSkeleton height={190} />}><LiveSection /></Suspense>}
-        audienceSlot={<Suspense fallback={<AffilaeSkeleton height={620} />}><AudienceSection /></Suspense>}
-        activationSlot={<Suspense fallback={<AffilaeSkeleton height={380} />}><ActivationCard /></Suspense>}
+        firstName={(profile.full_name ?? '').trim().split(/\s+/)[0] ?? ''}
         stats={overview.stats}
+        memberSpaces={overview.memberSpaces}
+        affiliationSlot={<Suspense fallback={<Skeleton height={96} />}><AffiliationKpi /></Suspense>}
+        siteSlot={<Suspense fallback={<Skeleton height={560} />}><SiteSection /></Suspense>}
+        membersSlot={<Suspense fallback={<Skeleton height={420} />}><MembersBlock spaces={overview.memberSpaces} usage={{ sejours: overview.stats.totalSejours, voyageurs: overview.stats.totalVoyageurs, formations: overview.stats.completedFormations, topFormation: overview.stats.topFormation?.title ?? null }} /></Suspense>}
+        partnersSlot={<Suspense fallback={<Skeleton height={380} />}><PartnersBlock clicks={overview.affiliateClicks} /></Suspense>}
       />
     </div>
   )
 
 }
 
-// Affilae et PartnerStack (API externes, jusqu'à ~2 s sans cache) : diffusés
-// à part, la Vue d'ensemble s'affiche sans les attendre
-async function AffilaeSection() {
-  const [af, ps] = await Promise.all([getAffilaeOverview(), getPartnerStackOverview()])
-  return <AffiliationCard af={af} ps={ps} />
-}
-
-// Cockpit (16/11/2026) : « En ce moment » et Audience, diffusés à part.
-// Visites de la base gardées 2 minutes (acquisition_base), Google 6 h : le
-// calcul est refait à chaque ouverture, les chiffres d'aujourd'hui restent justes.
+// Trafic du site (« Ton site ») : visites de la base gardées 2 minutes
+// (acquisition_base), Google 6 h, diffusé à part comme les blocs membres et
+// partenaires (Affilae et PartnerStack jusqu'à ~2 s sans cache).
 const cockpitTraffic = cache(() => loadCockpitTraffic())
 
-async function LiveSection() {
-  try { return <LivePanel today={(await cockpitTraffic()).today} /> } catch { return null }
-}
-
-async function AudienceSection() {
+async function SiteSection() {
   try {
     const t = await cockpitTraffic()
-    return <AudienceCard audience={t.audience} gscError={t.gscError} />
+    return <SiteCard today={t.today} audience={t.audience} gscError={t.gscError} />
   } catch {
     return null
   }
 }
 
-// Hauteur proche de la carte finale : la page ne bouge pas quand elle arrive
-function AffilaeSkeleton({ height = 150 }: { height?: number }) {
-  return <div style={{ height, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }} aria-busy="true" />
+// Hauteur proche du bloc final : la page ne bouge pas quand il arrive
+function Skeleton({ height }: { height: number }) {
+  return <div className="jm-block" style={{ height }} aria-busy="true" />
 }
 
 type Db = ReturnType<typeof getServiceClient>

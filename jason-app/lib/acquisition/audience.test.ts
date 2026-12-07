@@ -17,7 +17,7 @@ describe('buildAudience', () => {
   ]
   const members = [
     { id: '1', created_at: '2026-11-16T11:00:00Z', acquisition: null, paid: true },
-    { id: '2', created_at: '2026-11-15T11:00:00Z', acquisition: null, paid: false },
+    { id: '2', created_at: '2026-11-15T11:00:00Z', acquisition: { landing: '/chiffres' }, paid: false },
     { id: '3', created_at: '2026-11-05T11:00:00Z', acquisition: null, paid: false },
   ]
   const gsc = [{ date: '2026-11-14', clicks: 5, impressions: 100, position: 8 }, { date: '2026-11-13', clicks: 3, impressions: 50, position: 9 }, { date: '2026-11-07', clicks: 2, impressions: 10, position: 9 }]
@@ -36,6 +36,11 @@ describe('buildAudience', () => {
   it('sources et pages lues', () => {
     expect(a.day.sources.find(s => s.key === 'google')?.count).toBe(1)
     expect(a.day.pages[0]).toMatchObject({ path: '/chiffres', views: 2 })
+  })
+  it('canaux et pages qui font inscrire', () => {
+    expect(a.week.signupSources.reduce((n, x) => n + x.count, 0)).toBe(2)
+    expect(a.week.signupPages).toEqual([{ label: 'Chiffres', path: '/chiffres', count: 1 }])
+    expect(a.day.signupPages).toEqual([])
   })
   it('courbe jour par jour avec la période d’avant', () => {
     expect(a.week.series).toHaveLength(14)

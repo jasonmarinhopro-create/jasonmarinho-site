@@ -268,7 +268,7 @@ function Card({ p, onOpen, showKind }: { p: AdminPro; onOpen: () => void; showKi
   return (
     <div className="pa-card" style={s.card}>
       <button type="button" onClick={onOpen} style={s.cardMain} aria-label={`Ouvrir la fiche de ${p.name}`}>
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', borderRadius: '17px 17px 0 0', overflow: 'hidden' }}>
           <Cover p={p} size="lg" />
           <span style={{ position: 'absolute', top: 10, left: 10, right: p.tier === 'fondateur' ? 48 : 10, display: 'flex' }}><EtatBadge etat={p.etat} solid /></span>
           {p.tier === 'fondateur' && <span style={s.founder} title="Tarif Fondateur" aria-label="Fondateur"><Star size={12} weight="fill" /><span className="pa-ft">Fondateur</span></span>}
@@ -499,10 +499,11 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
 const CSS = `
 .pa-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .pa-card { transition: transform .18s ease, box-shadow .18s ease, border .18s ease; }
-.pa-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border: 1px solid var(--border-2) !important; }
+.pa-card:hover { position: relative; z-index: 2; transform: translateY(-3px); box-shadow: var(--shadow-md); border: 1px solid var(--border-2) !important; }
 .pa-card:focus-visible, .pa-line:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .pa-line:hover { background: var(--surface-2) !important; }
 .pa-tip { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.pa-tip:last-child:hover::after { left: auto; right: -6px; }
 .pa-tip:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: -6px; width: max-content; max-width: 220px; white-space: normal; text-align: center; padding: 7px 10px; border-radius: 9px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 500; line-height: 1.35; z-index: 5; pointer-events: none; box-shadow: var(--shadow-md); }
 .pa-card-act:hover { background: var(--surface-2); color: var(--text); }
 .pa-line + .pa-line { border-top: 1px solid var(--border) !important; }
@@ -539,9 +540,9 @@ const s: Record<string, React.CSSProperties> = {
   count: { margin: 0, fontSize: 13, color: 'var(--text-3)' },
   reset: { border: 'none', background: 'none', padding: 0, color: 'var(--accent-text)', fontWeight: 600, cursor: 'pointer', fontSize: 13, fontFamily: 'inherit' },
   empty: { padding: '40px 20px', textAlign: 'center', color: 'var(--text-2)', background: 'var(--surface)', border: '1px dashed var(--border)', borderRadius: 16, fontSize: 14 },
-  card: { display: 'flex', flexDirection: 'column', borderRadius: 18, overflow: 'hidden', background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)', minWidth: 0 },
+  card: { display: 'flex', flexDirection: 'column', borderRadius: 18, background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)', minWidth: 0 },
   cardMain: { display: 'flex', flexDirection: 'column', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
-  cardActions: { display: 'flex', borderTop: '1px solid var(--border)' },
+  cardActions: { display: 'flex', borderTop: '1px solid var(--border)', borderRadius: '0 0 17px 17px', overflow: 'hidden' },
   cardAction: { flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 8px', fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none', minWidth: 0, whiteSpace: 'nowrap' },
   note: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: tint(AMBER, 10), border: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
   split: { display: 'flex', gap: 3, height: 8, borderRadius: 999, overflow: 'hidden' },

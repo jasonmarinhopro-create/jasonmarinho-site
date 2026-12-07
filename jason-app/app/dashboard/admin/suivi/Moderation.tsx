@@ -24,10 +24,10 @@ export default function Moderation({ avis }: { avis: AvisSignale[] }) {
 
   if (!liste.length) return <p style={st.vide}>Aucun avis signalé à relire.</p>
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <div style={{ display: 'grid' }}>
       {dialog}
-      {liste.map(a => (
-        <div key={a.id} style={st.carte}>
+      {liste.map((a, i) => (
+        <div key={a.id} style={{ ...st.carte, borderTop: i ? '1px solid var(--line-soft)' : 'none', paddingTop: i ? 12 : 0 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', alignItems: 'baseline' }}>
             <strong style={{ color: '#C99A1E', letterSpacing: 1 }}>{'★'.repeat(a.note)}{'☆'.repeat(5 - a.note)}</strong>
             <span style={st.meta}>{a.auteur} sur {a.pro} · {a.ville}</span>
@@ -46,9 +46,9 @@ export default function Moderation({ avis }: { avis: AvisSignale[] }) {
 
 const st: Record<string, React.CSSProperties> = {
   vide: { margin: 0, fontSize: 14, color: 'var(--text-2)' },
-  carte: { display: 'grid', gap: 10, padding: 16, border: '1px solid var(--border)', borderRadius: 14, background: 'var(--surface)', minWidth: 0 },
+  carte: { display: 'grid', gap: 8, paddingBottom: 12, minWidth: 0 },
   meta: { fontSize: 13, color: 'var(--text-2)' },
   texte: { margin: 0, fontSize: 14.5, lineHeight: 1.6, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
   motif: { margin: 0, fontSize: 13, color: 'var(--text-2)', overflowWrap: 'anywhere' },
-  btn: { padding: '8px 14px', borderRadius: 10, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: '#fff', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' },
+  btn: { padding: '8px 14px', borderRadius: 10, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' },
 }
