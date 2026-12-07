@@ -548,7 +548,7 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:40px;height:40px}.n-logo,.n-right{flex:1 1 0}.n-sig{margin-left:12px}.n-right{justify-content:flex-end}}',
+      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:40px;height:40px}.n-sig{margin-left:12px}.n-links{margin-left:36px}.n-right{margin-left:auto}}',
       '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
