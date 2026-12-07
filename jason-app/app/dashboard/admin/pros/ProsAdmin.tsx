@@ -278,7 +278,7 @@ function Card({ p, onOpen, showKind }: { p: AdminPro; onOpen: () => void; showKi
           <span style={s.cardName}>{p.name}</span>
           <span style={s.cardMeta}><MapPin size={13} /> {p.ville || 'Ville non renseignée'}{p.villes > 1 ? ` · ${p.villes} villes` : ''}</span>
           {p.detail && <span style={s.cardDetail}>{p.detail}</span>}
-          <div style={s.cardStats}>
+          <div className="pa-stats" style={s.cardStats}>
             <span className="pa-tip" data-tip="Vues de la fiche"><Eye size={14} /> {fr(p.views)}</span>
             <span className="pa-tip" data-tip={demandesTip(p) ?? 'Demandes reçues'}><ChatCircle size={14} /> {fr(p.contacts)}</span>
             <span className="pa-tip" data-tip="Clics vers son site ou ses réseaux"><CursorClick size={14} /> {fr(p.clicks)}</span>
@@ -503,8 +503,12 @@ const CSS = `
 .pa-card:focus-visible, .pa-line:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .pa-line:hover { background: var(--surface-2) !important; }
 .pa-tip { position: relative; display: inline-flex; align-items: center; gap: 4px; }
-.pa-tip:last-child:hover::after { left: auto; right: -6px; }
 .pa-tip:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: -6px; width: max-content; max-width: 220px; white-space: normal; text-align: center; padding: 7px 10px; border-radius: 9px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 500; line-height: 1.35; z-index: 5; pointer-events: none; box-shadow: var(--shadow-md); }
+/* Sur une carte : bulle posée sur toute la largeur de la ligne des chiffres,
+ * jamais hors de la carte (sinon coupée par le menu ou le bord de la page) */
+.pa-stats { position: relative; }
+.pa-stats .pa-tip { position: static; }
+.pa-stats .pa-tip:hover::after { left: 0; right: 0; width: auto; max-width: none; }
 .pa-card-act:hover { background: var(--surface-2); color: var(--text); }
 .pa-line + .pa-line { border-top: 1px solid var(--border) !important; }
 .pa-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
