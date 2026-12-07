@@ -3,10 +3,10 @@ import { isSessionCookie, mayRemoveAuthCookie, isTransientAuthError } from './se
 
 describe('cookies de session Supabase', () => {
   it('reconnaît la session et ses morceaux, pas le vérificateur PKCE', () => {
-    expect(isSessionCookie('sb-xwucstjxoehyjnlrzrky-auth-token')).toBe(true)
-    expect(isSessionCookie('sb-xwucstjxoehyjnlrzrky-auth-token.0')).toBe(true)
-    expect(isSessionCookie('sb-xwucstjxoehyjnlrzrky-auth-token.12')).toBe(true)
-    expect(isSessionCookie('sb-xwucstjxoehyjnlrzrky-auth-token-code-verifier')).toBe(false)
+    expect(isSessionCookie('sb-fitgkkbnsveneofcungz-auth-token')).toBe(true)
+    expect(isSessionCookie('sb-fitgkkbnsveneofcungz-auth-token.0')).toBe(true)
+    expect(isSessionCookie('sb-fitgkkbnsveneofcungz-auth-token.12')).toBe(true)
+    expect(isSessionCookie('sb-fitgkkbnsveneofcungz-auth-token-code-verifier')).toBe(false)
     expect(isSessionCookie('jm-admin-mode')).toBe(false)
   })
 

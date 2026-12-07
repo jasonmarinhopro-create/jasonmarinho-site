@@ -2,7 +2,7 @@
   "buildCommand": "node ../scripts/sync-counts.mjs && node scripts/fetch-jwks.mjs && next build",
   "ignoreCommand": "bash scripts/ignore-build.sh",
   "regions": [
-    "lhr1"
+    "cdg1"
   ],
   "fluid": true,
   "git": {
