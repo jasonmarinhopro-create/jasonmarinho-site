@@ -1,0 +1,125 @@
+# Migration de la base Supabase de Londres vers Paris (07/12/2026, accord de Jason).
+# Lancé à la main ou par un push de .github/migration-paris-trigger sur une branche claude/**.
+# Le contenu du fichier déclencheur choisit le mode :
+#   essai : copie complète (rôles, structure, données) dans le projet de Paris vide
+#   final : vide les tables de Paris puis recharge les données (structure déjà en place)
+# Dans les deux cas : fichiers du stockage, règles auth/storage, adresses réécrites,
+# comparaison des nombres de lignes. Londres n'est jamais modifié (lecture seule).
+# Dépôt public : journaux en nombres et noms de tables seulement.
+name: Migration Paris
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/migration-paris-trigger']
+
+concurrency:
+  group: migration-paris
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # Ajoutés par Jason dans Settings > Secrets and variables > Actions
+      PARIS_DB_URL: ${{ secrets.PARIS_DB_URL }}
+      PARIS_SERVICE_KEY: ${{ secrets.PARIS_SERVICE_KEY }}
+      PARIS_URL: https://fitgkkbnsveneofcungz.supabase.co
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/migration-paris
+            .github
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Accès de Paris présents ?
+        run: |
+          if [ -z "$PARIS_DB_URL" ] || [ -z "$PARIS_SERVICE_KEY" ]; then echo "::error::Secrets PARIS_DB_URL et PARIS_SERVICE_KEY à ajouter dans GitHub."; exit 1; fi
+          echo "Accès de Paris présents."
+
+      - name: Outils (psql 17, CLI Supabase)
+        run: |
+          sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+          MODE=$(tr -dc 'a-z' < .github/migration-paris-trigger 2>/dev/null || true)
+          [ "$MODE" = "final" ] || MODE=essai
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+          echo "Mode : $MODE"
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Export de Londres (lecture seule)
+        run: |
+          mkdir -p "$RUNNER_TEMP/m" && cd "$RUNNER_TEMP/m"
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f data.sql --use-copy --data-only \
+            -x storage.buckets -x storage.objects -x storage.s3_multipart_uploads -x storage.s3_multipart_uploads_parts \
+            -x storage.buckets_vectors -x storage.vector_indexes -x storage.buckets_analytics
+          echo "Fichiers : rôles $(wc -l < roles.sql) lignes, structure $(wc -l < schema.sql) lignes, données $(du -h data.sql | cut -f1)"
+          psql "$SUPABASE_DB_URL" -X -A -t -F $'\t' -c "select bucket_id, name, coalesce(metadata->>'mimetype',''), coalesce(metadata->>'cacheControl','') from storage.objects order by 1,2" > objets.tsv
+          echo "Objets du stockage à copier : $(wc -l < objets.tsv)"
+          psql "$SUPABASE_DB_URL" -X -A -t -F $'\t' -f "$GITHUB_WORKSPACE/scripts/migration-paris/compter.sql" > compte-londres.tsv
+
+      - name: Paris vide ? (mode essai)
+        if: env.MODE == 'essai'
+        run: |
+          n=$(psql "$PARIS_DB_URL" -X -A -t -c "select count(*) from information_schema.tables where table_schema='public'")
+          echo "Tables déjà présentes à Paris : $n"
+          if [ "$n" != "0" ]; then echo "::error::Paris n'est pas vide : utiliser le mode final."; exit 1; fi
+
+      - name: Chargement complet à Paris (essai)
+        if: env.MODE == 'essai'
+        run: |
+          cd "$RUNNER_TEMP/m"
+          sed -i 's/^GRANT "postgres" TO "cli_login_postgres"/-- &/' roles.sql
+          psql "$PARIS_DB_URL" -X -q --single-transaction -v ON_ERROR_STOP=1 \
+            -f roles.sql -f schema.sql \
+            -c 'SET session_replication_role = replica' \
+            -f data.sql > journal.txt 2>&1 || { grep -m5 -E 'ERROR|FATAL' journal.txt | cut -c1-160; exit 1; }
+          echo "Chargement terminé."
+
+      - name: Rechargement des données à Paris (final)
+        if: env.MODE == 'final'
+        run: |
+          cd "$RUNNER_TEMP/m"
+          psql "$PARIS_DB_URL" -X -A -t -c "select 'truncate table '||string_agg(format('%I.%I', table_schema, table_name), ', ')||' cascade;' from information_schema.tables where table_type='BASE TABLE' and (table_schema='public' or (table_schema='auth' and table_name not in ('schema_migrations')))" > vider.sql
+          psql "$PARIS_DB_URL" -X -q --single-transaction -v ON_ERROR_STOP=1 \
+            -c 'SET session_replication_role = replica' \
+            -f vider.sql -f data.sql > journal.txt 2>&1 || { grep -m5 -E 'ERROR|FATAL' journal.txt | cut -c1-160; exit 1; }
+          echo "Rechargement terminé."
+
+      - name: Tâches planifiées de Paris en pause, règles auth/storage, adresses
+        run: |
+          psql "$PARIS_DB_URL" -X -A -t -c "do \$\$ begin if to_regclass('cron.job') is not null then update cron.job set active = false; end if; end \$\$; select count(*) from cron.job" | sed 's/^/Tâches planifiées à Paris (en pause) : /' || true
+          psql "$PARIS_DB_URL" -X -q -v ON_ERROR_STOP=1 -f scripts/migration-paris/apres.sql > /dev/null
+          echo "Règles et adresses appliquées."
+
+      - name: Fichiers du stockage
+        run: node scripts/migration-paris/copier-stockage.mjs "$RUNNER_TEMP/m/objets.tsv"
+
+      - name: Comparaison Londres / Paris
+        run: |
+          cd "$RUNNER_TEMP/m"
+          psql "$PARIS_DB_URL" -X -A -t -F $'\t' -f "$GITHUB_WORKSPACE/scripts/migration-paris/compter.sql" > compte-paris.tsv
+          echo "Tables à Londres : $(wc -l < compte-londres.tsv), à Paris : $(wc -l < compte-paris.tsv)"
+          echo "Lignes à Londres : $(awk -F'\t' '{s+=$2} END {print s}' compte-londres.tsv), à Paris : $(awk -F'\t' '{s+=$2} END {print s}' compte-paris.tsv)"
+          psql "$PARIS_DB_URL" -X -A -t -c "select 'Fichiers enregistrés à Paris : '||count(*) from storage.objects"
+          if diff compte-londres.tsv compte-paris.tsv > ecarts.txt; then echo "Aucun écart table par table."; else
+            echo "Écarts (table, Londres, Paris) :"; join -t $'\t' -a1 -a2 -e '-' -o 0,1.2,2.2 compte-londres.tsv compte-paris.tsv | awk -F'\t' '$2!=$3'; fi
