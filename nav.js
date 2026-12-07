@@ -88,7 +88,7 @@
       /* Signature JM (logo + JASON MARINHO en Jost, texte en tracés), 07/12/2026 :
          blanche sur le vert ou une photo, verte sur fond clair (nv-light). */
       '.n-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}',
-      '.n-sig{display:block;height:28px;width:auto}',
+      '.n-sig{display:block;height:24px;width:auto}',
       '.n-sig-g{display:none}',
 
       /* Desktop links */
@@ -548,7 +548,7 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px 0 22px}.n-sig{height:32px}}',
+      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px 0 22px}.n-sig{height:26px}}',
       '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
@@ -570,8 +570,8 @@
   /* ── NAV HTML ── */
   var h = '<nav id="nav" class="n-boot">'
     + '<a href="/" class="n-logo">'
-      + '<img class="n-sig n-sig-w" src="/marque/signature-jm-h-blanc.svg" alt="Jason Marinho" width="222" height="28">'
-      + '<img class="n-sig n-sig-g" src="/marque/signature-jm-h-clair.svg" alt="" width="222" height="28">'
+      + '<img class="n-sig n-sig-w" src="/marque/signature-jm-h-blanc.svg" alt="Jason Marinho" width="190" height="24">'
+      + '<img class="n-sig n-sig-g" src="/marque/signature-jm-h-clair.svg" alt="" width="190" height="24">'
     + '</a>'
     + '<ul class="n-links">'
 
