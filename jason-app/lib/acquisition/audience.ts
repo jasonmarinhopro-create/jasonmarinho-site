@@ -17,6 +17,10 @@ export interface AudienceSide {
   google: { clicks: number; impressions: number; prevClicks: number; from: string; to: string } | null
   sources: Array<{ key: string; label: string; count: number }>
   pages: Array<{ label: string; path: string; views: number }>
+  /** Canaux qui amènent des inscrits (07/12/2026, admin remis en ordre) */
+  signupSources: Array<{ key: string; label: string; count: number }>
+  /** Première page vue des inscrits de la période (provenance gardée sur le compte) */
+  signupPages: Array<{ label: string; path: string; count: number }>
   /** Jour par jour : 14 jours (aujourd'hui, 7 jours) ou 30 jours */
   series: Array<{ date: string; visitors: number; prev: number; signups: number }>
 }
@@ -66,6 +70,17 @@ export function buildAudience(input: {
       if (cur) { cur.views += views; if (path.length < cur.path.length) cur.path = path } else byLabel.set(label, { path, views })
     }
 
+    // Pages d'arrivée des inscrits de la période, regroupées par libellé
+    const landings = new Map<string, { path: string; count: number }>()
+    for (const m of input.members) {
+      const d = parisDay(m.created_at)
+      const path = m.acquisition?.landing
+      if (d < start || d > today || !path) continue
+      const label = pageLabel(path)
+      const cur = landings.get(label)
+      if (cur) cur.count++; else landings.set(label, { path, count: 1 })
+    }
+
     const len = n === 30 ? 30 : 14
     const series: AudienceSide['series'] = []
     for (let i = len - 1; i >= 0; i--) {
@@ -89,6 +104,10 @@ export function buildAudience(input: {
       google,
       sources: cards.filter(c => (c.visitors ?? 0) > 0).sort((a, b) => (b.visitors ?? 0) - (a.visitors ?? 0)).slice(0, 6)
         .map(c => ({ key: c.key, label: c.label, count: c.visitors ?? 0 })),
+      signupSources: cards.filter(c => c.signups > 0).sort((a, b) => b.signups - a.signups).slice(0, 5)
+        .map(c => ({ key: c.key, label: c.label, count: c.signups })),
+      signupPages: [...landings.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 5)
+        .map(([label, p]) => ({ label, path: p.path, count: p.count })),
       pages: [...byLabel.entries()].sort((a, b) => b[1].views - a[1].views).slice(0, 5)
         .map(([label, p]) => ({ label, path: p.path, views: p.views })),
       series,

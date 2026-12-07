@@ -615,3 +615,13 @@ Demande de Jason : l'écran vert « Encore un instant, on rassemble tes réserva
   2. Les fiches : seuls les pros modifiés depuis la dernière construction (`updated_at`), leurs pages de ville, département et région, et le sitemap.
   3. Une reconstruction complète la nuit, ou quand un gabarit ou un script change.
 - **Cache du tableau de bord** : non modifié. Aucune mesure ne montre de gain : l'attente vient de la base (`home_state`, `user_shell`), pas du rendu. Les pages privées restent calculées à chaque visite.
+
+## Accueil admin remis en ordre (07/12/2026)
+
+Jason : « je ne suis pas très fan de la vue d'ensemble, il y en a partout », « moins d'information mais plus qualitative ». Maquette validée (« pour le moment ça me va, on part de loin »). Une page, 4 blocs, chaque chiffre une seule fois :
+1. **Bonjour + ce qui t'attend** (`AdminUI.tsx`, composant serveur) : pastilles Driing / signalements / suggestions vers `/dashboard/admin/qg` (« Rien en attente » sinon), 4 cases : revenu mensuel, abonnés payants (part des comptes), inscrits du mois (hôtes / pros), affiliation (`AffiliationKpi`, commissions depuis le début + en attente).
+2. **Ton site** (`SiteCard` dans `Cockpit.tsx`) : ligne « en ce moment », une seule période, parcours visiteurs, inscriptions, payants, Google, puis « canaux qui amènent des inscrits » et « pages qui font inscrire » (`signupSources`, `signupPages` de `lib/acquisition/audience.ts`, page d'arrivée `acquisition.landing` des inscrits) et une phrase « À retenir ».
+3. **Tes membres** (`MembersBlock`, `AdminBlocks.tsx`) : entonnoir d'activation (`getActivation`, la plus grosse perte en jaune), alerte « sans logement » vers `membres?filtre=sans-logement`, 4 cases, 3 derniers inscrits, ligne d'usage.
+4. **Tes partenaires** (`PartnersBlock`) : un tableau par partenaire (`lib/admin/partners-table.ts`, testé) avec un verdict : rapporte, à surveiller, inactif (aucun clic en 30 jours), non suivi (clics comptés, ventes suivies ailleurs). Affilae : seuls les programmes actifs.
+
+Supprimés : raccourcis « Vue d'ensemble » (le menu les a), bandeau d'accueil, LivePanel, AudienceCard (courbe), MembersCard à onglets, Activité des hôtes, `ActivationCard.tsx`, cartes clics et Affiliation. Limites connues : pas d'historique du revenu (aucune évolution affichée), les ventes des réseaux sont des totaux depuis le début (pas sur 30 jours). Affilae et PartnerStack lus une fois par affichage (`cache` de React partagé entre la case et le tableau).
