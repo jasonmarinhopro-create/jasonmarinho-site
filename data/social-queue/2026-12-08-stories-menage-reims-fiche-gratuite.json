@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-menage-reims-fiche-gratuite",
+  "jour": "2026-12-08",
+  "photo": "pexels:housekeeping bed making apartment",
+  "frames": [
+    { "type": "point", "titre": "Un hôte cherche une *équipe de ménage* à Reims", "texte": "Les demandes vont aux équipes inscrites près du logement." },
+    { "type": "liste", "titre": "Ta fiche, *gratuite*", "items": ["Sans carte bancaire", "Visible dès qu’elle est complète", "Première demande d’hôte offerte, avec ses coordonnées"] },
+    { "type": "astuce", "kicker": "Tarif Fondateur", "titre": "39,98 € TTC par an, *bloqué à vie*", "texte": "Réservé aux 20 premiers de chaque métier. Il reste des places." },
+    { "type": "question", "titre": "Tu fais du ménage *à Reims* ou autour ?", "texte": "Réponds-moi en message." }
+  ]
+}
