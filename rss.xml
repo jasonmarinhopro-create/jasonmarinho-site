@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Creux de janvier en LCD : 7 règles pour sauver ton taux d&apos;occupation après les fêtes</title>
+      <link>https://jasonmarinho.com/blog/creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Prix plancher, durée minimum, workation, voyageurs fidèles, Booking, événements locaux : 7 règles pour relouer ton logement LCD en janvier 2027.</description>
+      <category>Revenus</category>
+    </item>
     <item>
       <title>Attestations fiscales Airbnb et Booking : les 6 documents à ranger dès janvier pour préparer ta déclaration 2027</title>
       <link>https://jasonmarinho.com/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 24 Aug 2026 08:00:00 GMT</pubDate>
       <description>Faire ta liasse LMNP (2031 et 2033) seul avec Décla.fr en 2026 : prix, étapes, limites et réforme de la plus-value, comparé à un comptable. Sourcé.</description>
       <category>Fiscalité</category>
-    </item>
-    <item>
-      <title>Vidéo d&apos;annonce Airbnb : 6 règles pour tourner un tour vidéo qui booste ta conversion en 2026</title>
-      <link>https://jasonmarinho.com/blog/video-annonce-airbnb-6-regles-tour-video-conversion-2026</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/video-annonce-airbnb-6-regles-tour-video-conversion-2026</guid>
-      <pubDate>Mon, 24 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Préparation, matériel, séquence, cadrage, montage, publication : 6 règles pour tourner une vidéo d&apos;annonce Airbnb qui augmente ta conversion en 2026.</description>
-      <category>Visibilité</category>
     </item>
   </channel>
 </rss>
