@@ -169,7 +169,7 @@ export function activeTab(nav: MobileNav, pathname: string): number {
 // collée à la barre, au lieu de la page plein écran du 29/11) : les pages
 // principales visibles, le reste dans deux groupes repliés (autres pages, compte).
 export type MoreIcon = 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
-  | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations'
+  | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations' | 'parrainage' | 'avis'
 export interface MoreItem { href: string; label: string; icon: MoreIcon; count?: number; dot?: boolean }
 export interface MoreMenu {
   /** Toujours visibles */
@@ -221,6 +221,9 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
         ...(space.pro === 'cleaner' ? [{ href: `${base}/clients`, label: 'Mes clients', icon: 'clients' as const }] : []),
         { href: `${base}/devis`, label: 'Devis', icon: 'devis' },
         { href: `${base}/actualites`, label: 'Actualités', icon: 'actus', dot: !!opts.proNewActus },
+        // Comme en bas du menu de l'ordinateur (07/12/2026, Jason : « oublié sur le téléphone »)
+        { href: `${base}/parrainage`, label: 'Parrainage', icon: 'parrainage' },
+        { href: `${base}/avis`, label: 'Mes avis', icon: 'avis' },
       ],
       others: null,
       account: ACCOUNT,
