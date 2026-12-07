@@ -48,6 +48,15 @@ jobs:
         run: |
           if [ -z "$PARIS_DB_URL" ] || [ -z "$PARIS_SERVICE_KEY" ]; then echo "::error::Secrets PARIS_DB_URL et PARIS_SERVICE_KEY à ajouter dans GitHub."; exit 1; fi
           echo "Accès de Paris présents."
+          # Forme de l'adresse, sans rien en révéler (aide en cas de mot de passe refusé)
+          node -e '
+            const raw = process.env.PARIS_DB_URL
+            console.log("Espaces ou retours à la ligne autour :", raw !== raw.trim())
+            const u = new URL(raw.trim())
+            const pw = decodeURIComponent(u.password)
+            console.log("Protocole :", u.protocol, "| utilisateur :", u.username, "| hôte :", u.hostname, "| port :", u.port, "| base :", u.pathname)
+            console.log("Mot de passe :", pw.length, "caractères | crochets :", /[\[\]]/.test(pw), "| caractères spéciaux :", /[^A-Za-z0-9]/.test(pw), "| exemple laissé :", /YOUR-PASSWORD/i.test(raw))
+          '
 
       - name: Outils (psql 17, CLI Supabase)
         run: |
@@ -59,6 +68,7 @@ jobs:
           [ "$MODE" = "final" ] || MODE=essai
           echo "MODE=$MODE" >> "$GITHUB_ENV"
           echo "Mode : $MODE"
+          psql "$PARIS_DB_URL" -X -A -t -c "select 'Connexion à Paris : OK'" || { echo "::error::Connexion à Paris refusée."; exit 1; }
 
       - uses: supabase/setup-cli@v1
         with:
