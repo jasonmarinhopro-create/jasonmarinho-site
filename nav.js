@@ -85,10 +85,10 @@
       'nav#nav.nv-light .hbg span{background:#0F1A0D}',
 
       /* Logo */
-      /* Signature JM (logo + JASON MARINHO en Jost, texte en tracés), 07/12/2026 :
+      /* Logo JM seul (07/12/2026, Jason : « enlève JASON MARINHO, garde l'icône ») :
          blanche sur le vert ou une photo, verte sur fond clair (nv-light). */
       '.n-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}',
-      '.n-sig{display:block;height:24px;width:auto}',
+      '.n-sig{display:block;width:36px;height:36px}',
       '.n-sig-g{display:none}',
 
       /* Desktop links */
@@ -548,7 +548,7 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px 0 22px}.n-sig{height:26px}}',
+      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:40px;height:40px}.n-logo,.n-right{flex:1 1 0}.n-sig{margin-left:12px}.n-right{justify-content:flex-end}}',
       '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
@@ -570,8 +570,8 @@
   /* ── NAV HTML ── */
   var h = '<nav id="nav" class="n-boot">'
     + '<a href="/" class="n-logo">'
-      + '<img class="n-sig n-sig-w" src="/marque/signature-jm-h-blanc.svg" alt="Jason Marinho" width="190" height="24">'
-      + '<img class="n-sig n-sig-g" src="/marque/signature-jm-h-clair.svg" alt="" width="190" height="24">'
+      + '<img class="n-sig n-sig-w" src="/marque/logo-jm-blanc.svg" alt="Jason Marinho" width="36" height="36">'
+      + '<img class="n-sig n-sig-g" src="/marque/logo-jm-clair.svg" alt="" width="36" height="36">'
     + '</a>'
     + '<ul class="n-links">'
 
