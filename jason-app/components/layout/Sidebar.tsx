@@ -996,7 +996,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   logoIcon: {
     width: '34px', height: '34px', flexShrink: 0,
-    background: 'rgba(0,76,63,0.5)',
+    background: '#004C3F',
     border: '1px solid var(--accent-border)',
     borderRadius: '9px',
     display: 'flex', alignItems: 'center', justifyContent: 'center',

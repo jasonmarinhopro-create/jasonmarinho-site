@@ -58,8 +58,11 @@ body{font-family:'Outfit','Outfit Fallback',sans-serif;-webkit-font-smoothing:an
 .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,26,17,.55) 0%,rgba(0,26,17,.35) 38%,rgba(0,26,17,.92) 78%,#001a11 100%)}
 .top{position:relative;display:flex;align-items:center;justify-content:space-between;z-index:2}
 .brand{display:flex;align-items:center;gap:16px;font-family:'Fraunces','Fraunces Fallback',serif;font-size:30px;font-weight:600;letter-spacing:-.3px}
-.brand img{width:52px;height:52px;object-fit:contain}
-.dark .brand img{filter:brightness(0) invert(1)}
+/* Signature JM (07/12/2026) : blanche sur fond sombre, verte sur crème et soleil */
+.brand .sig{display:block;height:44px;width:auto}
+.brand .sig-g{display:none}
+.cream .brand .sig-w,.sun .brand .sig-w{display:none}
+.cream .brand .sig-g,.sun .brand .sig-g{display:block}
 .cream .brand{color:#003329}
 .brand em{font-style:italic;font-weight:300;color:#FFD56B}
 .cream .brand em{color:#004C3F}
@@ -98,7 +101,7 @@ li .ck{flex:none;width:52px;height:52px;border-radius:50%;background:#004C3F;col
 .dm{display:inline-flex;align-self:flex-start;align-items:center;gap:16px;border:3px solid rgba(255,213,107,.6);color:#FFD56B;font-weight:600;font-size:34px;padding:24px 34px;border-radius:999px}
 .dm i{font-size:40px}
 .url{font-size:34px;font-weight:600;color:#FFD56B;letter-spacing:.5px}
-.mono{width:150px;height:150px;object-fit:contain;filter:brightness(0) invert(1);opacity:.95}
+.mono{width:150px;height:150px;object-fit:contain}
 .deco{position:absolute;right:-120px;bottom:-120px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(255,213,107,.18)}
 .deco2{position:absolute;right:40px;bottom:40px;width:240px;height:240px;border-radius:50%;background:rgba(255,213,107,.06)}
 .bars{position:absolute;left:90px;right:90px;top:70px;display:flex;gap:10px;z-index:3}
@@ -124,7 +127,7 @@ p em,li em,.lab em{font-style:normal;font-weight:600;color:#FFD56B}
 
 function inner(slide, spec, i, total, size) {
   const reel = size.h > 1500
-  const head = `<div class="top"><div class="brand"><img src="/logo-nav.webp" alt="">Jason <em>Marinho</em></div>${reel || spec.format === 'photo' ? '' : `<div class="count">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>`}</div>`
+  const head = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/signature-jm-h-blanc.svg" alt=""><img class="sig sig-g" src="/marque/signature-jm-h-clair.svg" alt=""></div>${reel || spec.format === 'photo' ? '' : `<div class="count">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>`}</div>`
   const last = i === total - 1
   const foot = reel ? '' : `<div class="foot"><span>jasonmarinho.com</span>${!reel && spec.format === 'carrousel' && !last ? '<span class="swipe">Glisse <span></span></span>' : ''}</div>`
   let d = 0
@@ -147,7 +150,7 @@ function inner(slide, spec, i, total, size) {
       return { cls: 'dark', html: `${head}<div class="deco"></div><div class="body"><div class="kick" ${at()}>${esc(slide.kicker || 'Ta réponse')}</div><h2 ${at()}>${rich(slide.titre)}</h2><p class="sub" ${at()}>${rich(slide.texte || 'Réponds-moi en message privé : je lis tout et je réponds.')}</p></div>${foot}` }
     case 'fin':
     default:
-      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="deco2"></div><div class="body"><img class="mono" src="/logo-nav.webp" alt="" ${at()}><h2 ${at()}>${rich(slide.titre || 'Tout est sur *le site*')}</h2>${slide.texte ? `<p class="sub" ${at()}>${rich(slide.texte)}</p>` : ''}<div class="cta" ${at()}>${esc(slide.bouton || 'Lien en bio')}</div><div class="url" ${at()}>jasonmarinho.com</div></div>${reel ? '' : '<div class="foot"><span></span></div>'}` }
+      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="deco2"></div><div class="body"><img class="mono" src="/marque/logo-jm-blanc.svg" alt="" ${at()}><h2 ${at()}>${rich(slide.titre || 'Tout est sur *le site*')}</h2>${slide.texte ? `<p class="sub" ${at()}>${rich(slide.texte)}</p>` : ''}<div class="cta" ${at()}>${esc(slide.bouton || 'Lien en bio')}</div><div class="url" ${at()}>jasonmarinho.com</div></div>${reel ? '' : '<div class="foot"><span></span></div>'}` }
   }
 }
 
@@ -162,7 +165,7 @@ export function slideHtml(spec, slides, i, size, { reel = false } = {}) {
   const s = withPhoto(inner(slides[i], spec, i, slides.length, size), slides[i].type === 'couverture' ? null : slides[i].photo)
   const bars = reel ? `<div class="bars">${slides.map((_, k) => `<div><b data-bar="${k}"></b></div>`).join('')}</div>` : ''
   const bg = s.bg ? `<div class="bg${s.soft ? ' soft' : ''}" data-kb style="background-image:url('/${esc(String(s.bg).replace(/^\/+/, ''))}')"></div>` : ''
-  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/logo-nav.webp" alt="">` : ''
+  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/logo-jm-clair.svg" alt="">` : ''
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS(size)}</style></head><body><div class="s ${s.cls}">${bg}${deco}${bars}${s.html}</div></body></html>`
 }
 
@@ -194,7 +197,7 @@ export function storyHtml(spec, coverSrc) {
 .st .go{display:flex;align-items:center;gap:18px;font-size:36px;font-weight:600;color:#FFD56B}
 .st .go i{font-size:40px}
 `
-  const body = `<div class="top"><div class="brand"><img src="/logo-nav.webp" alt="">Jason <em>Marinho</em></div></div>
+  const body = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/signature-jm-h-blanc.svg" alt=""><img class="sig sig-g" src="/marque/signature-jm-h-clair.svg" alt=""></div></div>
 <div class="pill">${esc(nature)}${n ? ` · ${n} images` : ''}</div>
 <div class="card"><img src="${esc(coverSrc)}" alt=""></div>
 <h2>${rich(texte)}</h2>
@@ -219,7 +222,7 @@ const STORY_CSS = `.s{padding:250px 90px 320px}
 .s .tip{padding:60px 56px;gap:28px}
 .s .tip p{font-size:52px}
 .s .num{display:none}
-.brand{font-size:34px}.brand img{width:60px;height:60px}`
+.brand .sig{height:50px}`
 
 /** Écran d'une série de stories (1080 x 1920, marges des zones sûres des stories). */
 export function storyFrameHtml(spec, frames, i) {
@@ -228,6 +231,6 @@ export function storyFrameHtml(spec, frames, i) {
   const photo = list[i].type === 'couverture' ? (list[i].photo ?? spec.photo) : (list[i].photo ?? (i === 0 ? spec.photo : null))
   const s = withPhoto(inner({ ...list[i], photo: undefined }, { ...spec, photo: null }, i, list.length, size), photo)
   const bg = s.bg ? `<div class="bg${s.soft ? ' soft' : ''}" style="background-image:url('/${esc(String(s.bg).replace(/^\/+/, ''))}')"></div>` : ''
-  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/logo-nav.webp" alt="">` : ''
+  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/logo-jm-clair.svg" alt="">` : ''
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS(size)}${STORY_CSS}</style></head><body><div class="s ${s.cls}">${bg}${deco}${s.html}</div></body></html>`
 }

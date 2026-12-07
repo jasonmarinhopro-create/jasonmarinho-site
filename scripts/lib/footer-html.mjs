@@ -215,7 +215,7 @@ export function footerHtml({ path: p = '', statique = false } = {}) {
     + (c.plus ? `<a href="${c.plus[0]}" class="ft-cat-more">${esc(c.plus[1])}</a>` : '')
     + '</div>').join('')
   return `<footer${statique ? ' class="ft-static"' : ''}><div class="ft-in">`
-    + '<div class="ft-hero"><div class="ft-brand"><a class="ft-brand-logo" href="/"><img src="/logo-nav.webp" alt="" width="36" height="36" loading="lazy"><span class="ft-brand-name">Jason <em>Marinho</em></span></a>'
+    + '<div class="ft-hero"><div class="ft-brand"><a class="ft-brand-logo" href="/"><img src="/marque/signature-jm-h-blanc.svg" alt="Jason Marinho" width="253" height="32" loading="lazy"></a>'
     + '<p class="ft-brand-desc">Expert LCD et co-fondateur de Driing. J\'aide les hôtes et conciergeries à piloter leur activité avec des chiffres clairs, honnêtement et efficacement.</p>'
     + '<div class="ft-socs"><a href="https://www.linkedin.com/in/jason-driing-location-sanscommission/" target="_blank" rel="noopener" class="ft-soc" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a><a href="https://instagram.com/jason_marinho" target="_blank" rel="noopener" class="ft-soc" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a><a href="https://www.facebook.com/jasonmarinholcd" target="_blank" rel="noopener" class="ft-soc" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a><a href="https://wa.me/33630212592" target="_blank" rel="noopener" class="ft-soc" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a></div></div>'
     + `<div class="ft-cols">${cols}</div></div>`

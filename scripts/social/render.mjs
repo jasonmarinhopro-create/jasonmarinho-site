@@ -31,7 +31,7 @@ export function musiqueDuReel(spec, pistes = fs.existsSync(MUSIQUE) ? fs.readdir
   for (const c of String(spec.slug ?? '')) h = (h * 31 + c.charCodeAt(0)) >>> 0
   return path.join(MUSIQUE, pistes[h % pistes.length])
 }
-const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.html': 'text/html; charset=utf-8' }
+const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.html': 'text/html; charset=utf-8' }
 
 /** Serveur local : /__slide renvoie la page en cours, le reste vient du dépôt. */
 function serve(cover = null) {
