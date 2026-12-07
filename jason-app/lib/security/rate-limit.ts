@@ -1,12 +1,16 @@
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
-// Vercel × Upstash integration creates UPSTASH_REDIS_REST_KV_REST_API_* vars
+// Vercel × Upstash integration creates <prefix>_REST_API_* vars.
+// 08/12/2026 : nouvelle base à Francfort (UE, Upstash n'a pas Paris), préfixe KV ; l'ancienne
+// (Washington, préfixe UPSTASH_REDIS_REST_KV) sert de repli tant qu'elle est branchée.
 const UPSTASH_URL =
+  process.env.KV_REST_API_URL ||
   process.env.UPSTASH_REDIS_REST_URL ||
   process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
 
 const UPSTASH_TOKEN =
+  process.env.KV_REST_API_TOKEN ||
   process.env.UPSTASH_REDIS_REST_TOKEN ||
   process.env.UPSTASH_REDIS_REST_KV_REST_API_TOKEN
 
