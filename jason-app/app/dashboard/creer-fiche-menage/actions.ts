@@ -40,6 +40,8 @@ export interface CleanerSignupPayload {
   prenom?: string
   nom?: string
   formule?: string
+  /** Code de parrainage saisi (facultatif) */
+  parrain?: string
 }
 
 export async function submitCleanerSignup(
@@ -104,6 +106,6 @@ export async function submitCleanerSignup(
       bio: String(payload.bio || '').trim().slice(0, 600) || null,
     },
     saisie: { prenom: payload.prenom ?? '', nom: payload.nom ?? '', telephone: payload.telephone, siret: payload.siret },
-    formule: payload.formule, nomAffiche: pseudo || fullName, ville,
+    formule: payload.formule, parrain: payload.parrain, nomAffiche: pseudo || fullName, ville,
   })
 }

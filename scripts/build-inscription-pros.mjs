@@ -564,7 +564,7 @@ function page(cfg, placesN) {
   function blank(){ return { metier:'', options:[], clienteles:['lcd'], specialite:'', ville:'', rayon:'', villes:[], tarifMin:'', tarifMax:'', formules:[], bio:'', portfolioUrl:'', videoUrl:'', instagramHandle:'',
     formule:'', prenom:'', nom:'', pseudo:'', telephone:'', telephonePublic:true, email:'', password:'',
     equipeType:'', delaiReservation:'', prestations:[], tarifForfaitMin:'', tarifForfaitMax:'', tarifHeure:'', logementsGeres:'', langues:['fr'], siret:'', assuranceRcPro:false, siteUrl:'',
-    specialites:[], disponibilites:[], delaiIntervention:'', deplacementPrix:'' }; }
+    specialites:[], disponibilites:[], delaiIntervention:'', deplacementPrix:'', parrain:'' }; }
   var st = blank(), step = 0, photos = [], sending = false, finished = false;
 
   var STEPS = DEP ? [
@@ -681,6 +681,9 @@ function page(cfg, placesN) {
   // ── Brouillon (sans le mot de passe ni les photos) ──
   function save(){ if (finished) return; try { var s = Object.assign({}, st, { password:'' }); localStorage.setItem(KEY, JSON.stringify({ st: s, step: step, at: Date.now() })); } catch (e) {} }
   function readDraft(){ try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); return d && d.st && Date.now() - d.at < 7 * 864e5 && d.step > 0 ? d : null; } catch (e) { return null; } }
+  // Brouillon lu à l'ouverture (07/12/2026) : le premier affichage réenregistre l'étape 0 et l'effaçait,
+  // « Reprendre » ne faisait alors plus rien.
+  var draft0 = null;
   function clearDraft(){ try { localStorage.removeItem(KEY); } catch (e) {} }
 
   // ── Photos : compressées ici, aux mêmes tailles que l'app ──
@@ -734,7 +737,7 @@ function page(cfg, placesN) {
     bar.style.width = Math.round((step + 1) / STEPS.length * 100) + '%';
 
     if (s.k === 'formule') {
-      var draft = readDraft();
+      var draft = readDraft() || draft0; if (draft) draft0 = draft;
       var pl = placesN();
       h = (draft ? '<div class="resume"><span>Tu avais commencé ta fiche' + (draft.st.ville ? ' (' + esc(draft.st.ville) + ')' : '') + '. On reprend là où tu t’étais arrêté ?</span><span class="r-b"><button type="button" id="resume">Reprendre</button><button type="button" id="fresh" style="color:var(--tl);font-weight:500">Recommencer</button></span></div>' : '') +
         '<h2 class="q">Choisis ta formule</h2><p class="sub">Tu peux commencer gratuitement et passer à une formule payante quand tu veux, depuis ton espace.</p><div class="fcards">' +
@@ -834,6 +837,7 @@ function page(cfg, placesN) {
     }
     else if (s.k === 'recap') {
       var p = minPrice();
+      if (!st.parrain) st.parrain = parrainCode();
       var tags = DEP
         ? st.specialites.map(specLabel)
         : MENAGE
@@ -859,6 +863,8 @@ function page(cfg, placesN) {
         (!visible ? '<div class="ready"><i class="ph-bold ph-eye-slash"></i>Ta fiche apparaîtra dans l’annuaire et recevra des demandes dès qu’elle aura ' + (!photos.length && st.bio.trim().length < 20 ? 'une photo et une présentation' : !photos.length ? 'une photo' : 'une présentation') + ' (20 caractères au moins). Ajoute-' + (!photos.length && st.bio.trim().length < 20 ? 'les' : 'la') + ' maintenant ou depuis ton espace.</div>' : '') +
         (miss.length ? '<div class="ready"><i class="ph-bold ph-lightbulb"></i>Pour plus de demandes, ajoute ' + miss.join(', ') + '. Tu peux aussi le faire après, depuis ton espace.</div>' : '<div class="ready ok"><i class="ph-bold ph-check-circle"></i>Fiche complète : les hôtes ont tout pour te contacter.</div>') +
         '</div></div>' +
+        // Code de parrainage (07/12/2026, Jason) : déjà rempli quand on arrive par le lien d'un pro
+        input('parrain', 'Code de parrainage', { max:12, ph:'k7m4xq2p', icon:'ph-gift', attrs:' autocomplete="off" autocapitalize="off" spellcheck="false"', hint:'Un pro de l’annuaire t’a invité ? Son code est à la fin de son lien. Arrivé par son lien, il est déjà rempli. En Standard, tu as 20 % sur ta première année.' }) +
         '<div class="chips">' + STEPS.slice(0, STEPS.length - 1).map(function(x, i){ return '<button type="button" class="chip" data-goto="' + i + '"><i class="ph-bold ph-pencil-simple"></i>' + esc(x.l) + '</button>'; }).join('') + '</div>' +
         (gratuit()
           ? '<div class="secure"><span><i class="ph-bold ph-check"></i>Sans carte bancaire</span><span><i class="ph-bold ph-paper-plane-tilt"></i>Première demande offerte</span><span><i class="ph-bold ph-lock-key"></i>79,98 € / an quand tu veux</span></div>'
@@ -984,12 +990,14 @@ function page(cfg, placesN) {
 
   function bind(){
     var k = STEPS[step].k;
-    var rs = document.getElementById('resume'); if (rs) rs.onclick = function(){ var d = readDraft(); if (!d) return; st = Object.assign(blank(), d.st, { password:'' }); go(Math.min(d.step, STEPS.length - 1)); };
-    var fr = document.getElementById('fresh'); if (fr) fr.onclick = function(){ clearDraft(); st = blank(); photos = []; render(); };
+    var rs = document.getElementById('resume'); if (rs) rs.onclick = function(){ var d = readDraft() || draft0; if (!d) return; draft0 = null; st = Object.assign(blank(), d.st, { password:'' }); go(Math.min(d.step, STEPS.length - 1)); };
+    var fr = document.getElementById('fresh'); if (fr) fr.onclick = function(){ clearDraft(); draft0 = null; st = blank(); photos = []; render(); };
     [].forEach.call(fb.querySelectorAll('.fcard[data-f]'), function(b){ b.onclick = function(){ if (b.disabled) return; st.formule = b.getAttribute('data-f'); [].forEach.call(fb.querySelectorAll('.fcard'), function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); save(); refreshNext(); setTimeout(function(){ go(step + 1); }, 220); }; });
     [].forEach.call(fb.querySelectorAll('.bigc[data-m]'), function(b){ b.onclick = function(){ st.metier = b.getAttribute('data-m'); [].forEach.call(fb.querySelectorAll('.bigc'), function(x){ x.classList.toggle('on', x === b); }); paintSide(); save(); setTimeout(function(){ go(step + 1); }, 220); }; });
     if (k === 'equipe') [].forEach.call(fb.querySelectorAll('.opt[data-v]'), function(b){ b.onclick = function(){ st.equipeType = b.getAttribute('data-v'); [].forEach.call(fb.querySelectorAll('.opt'), function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); paintSide(); save(); setTimeout(function(){ go(step + 1); }, 220); }; });
     // Zone
+    var pa = document.getElementById('parrain');
+    if (pa) pa.addEventListener('input', function(){ var v = pa.value.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12); if (v !== pa.value) pa.value = v; st.parrain = v; save(); });
     var vi = document.getElementById('ville');
     function zone(){ var z = document.getElementById('zbox'), t = document.getElementById('ztext'); if (!z) return; z.hidden = !zoneText(); t.textContent = zoneText(); }
     if (vi) { var up = function(){ st.ville = vi.value.slice(0, 80); zone(); refreshNext(); paintSide(); save(); }; vi.addEventListener('input', up); vi.addEventListener('change', up); }
@@ -1059,7 +1067,7 @@ function page(cfg, placesN) {
       d.metier = st.metier || 'photo'; d.options = st.options; d.specialite = st.specialite; d.tarifMin = st.tarifMin; d.tarifMax = st.tarifMax;
       d.portfolioUrl = st.portfolioUrl; d.videoUrl = st.videoUrl;
     }
-    var pr = parrainCode(); if (pr) d.parrain = pr;
+    var pr = String(st.parrain || '').trim().toLowerCase(); if (/^[a-z0-9]{6,12}$/.test(pr)) d.parrain = pr;
     return d;
   }
   // Parrainage entre pros (06/12/2026) : ?parrain=<code> gardé 30 jours dans le navigateur

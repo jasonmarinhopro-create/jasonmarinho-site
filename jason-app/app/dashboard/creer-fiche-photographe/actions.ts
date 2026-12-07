@@ -30,6 +30,8 @@ export interface PhotographerSignupPayload {
   nom?: string
   siret?: string
   formule?: string
+  /** Code de parrainage saisi (facultatif) */
+  parrain?: string
 }
 
 /**
@@ -91,6 +93,6 @@ export async function submitPhotographerSignup(
     kind: 'photographer', user: { id: user.id, email: user.email },
     row: { ...row, ...visuel }, rowMinimal: row,
     saisie: { prenom: payload.prenom ?? '', nom: payload.nom ?? '', telephone: payload.telephone, siret: payload.siret ?? '' },
-    formule: payload.formule, nomAffiche: fullName, ville,
+    formule: payload.formule, parrain: payload.parrain, nomAffiche: fullName, ville,
   })
 }

@@ -145,6 +145,8 @@ export async function creerFicheAvecOffre(o: {
   kind: ProKind; user: { id: string; email?: string | null }
   row: Record<string, unknown>; rowMinimal?: Record<string, unknown>
   saisie: IdentiteSaisie; formule: unknown; nomAffiche: string; ville: string
+  /** Code de parrainage saisi dans le formulaire (07/12/2026) : prioritaire sur le cookie du lien */
+  parrain?: unknown
 }): Promise<{ checkoutUrl?: string; redirect?: string; error?: string; champ?: Champ }> {
   const { stripe } = await import('@/lib/stripe/client')
   const { checkoutCustomer } = await import('@/lib/stripe/customer')
@@ -190,10 +192,11 @@ export async function creerFicheAvecOffre(o: {
   // Nouvel espace dans le menu du compte sans attendre la fin du cache (15 min)
   revalidateTag(`spaces:${o.user.id}`)
 
-  // Parrainage (06/12/2026) : arrivé par le lien d'un pro (/parrainage/<code>, cookie de 30 jours)
+  // Parrainage (06/12/2026) : code saisi dans le formulaire (07/12/2026), sinon arrivé par le lien d'un pro (/parrainage/<code>, cookie de 30 jours)
   try {
     const { cookies } = await import('next/headers')
-    const code = cookies().get('jm_parrain')?.value
+    const saisi = String(o.parrain ?? '').trim().toLowerCase()
+    const code = /^[a-z0-9]{6,12}$/.test(saisi) ? saisi : cookies().get('jm_parrain')?.value
     if (code) {
       const { enregistrerFilleul } = await import('@/lib/parrainage/serveur')
       await enregistrerFilleul(code, o.kind, ficheId)

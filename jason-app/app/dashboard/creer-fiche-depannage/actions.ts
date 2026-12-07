@@ -32,6 +32,8 @@ export interface DepannageSignupPayload {
   prenom?: string
   nom?: string
   formule?: string
+  /** Code de parrainage saisi (facultatif) */
+  parrain?: string
 }
 
 const intOrNull = (v: unknown, max: number) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max ? Math.round(v) : null)
@@ -78,6 +80,6 @@ export async function submitDepannageSignup(payload: DepannageSignupPayload): Pr
       bio: String(payload.bio || '').trim().slice(0, 600) || null,
     },
     saisie: { prenom: payload.prenom ?? '', nom: payload.nom ?? '', telephone: payload.telephone, siret: payload.siret },
-    formule: payload.formule, nomAffiche: pseudo || fullName, ville,
+    formule: payload.formule, parrain: payload.parrain, nomAffiche: pseudo || fullName, ville,
   })
 }

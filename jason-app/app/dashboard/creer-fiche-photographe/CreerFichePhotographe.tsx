@@ -44,7 +44,7 @@ export default function CreerFichePhotographe({ email, defaultFullName, placesRe
     startBusy(async () => {
       const res = await submitPhotographerSignup({
         fullName: form.fullName,
-        prenom: ident.prenom, nom: ident.nom, formule: ident.formule,
+        prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain,
         siret: ident.siret,
         ville: form.ville,
         zoneCouverte: form.zoneCouverte,

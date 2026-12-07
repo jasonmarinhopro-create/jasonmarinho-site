@@ -44,7 +44,7 @@ export default function CreerFicheDepannage({ email, defaultFullName, placesRest
     if (!specialites.length) { setErr('Coche au moins une spécialité.'); return }
     startBusy(async () => {
       const res = await submitDepannageSignup({
-        fullName: '', prenom: ident.prenom, nom: ident.nom, formule: ident.formule, pseudo: form.pseudo, ville: form.ville, zoneCouverte: form.zoneCouverte,
+        fullName: '', prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain, pseudo: form.pseudo, ville: form.ville, zoneCouverte: form.zoneCouverte,
         telephone: ident.telephone, siret: ident.siret, tarifHeure: toInt(form.tarifHeure), deplacementPrix: toInt(form.deplacementPrix),
         delaiIntervention: form.delaiIntervention, specialites, bio: form.bio,
       })

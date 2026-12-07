@@ -7,7 +7,7 @@
 import { Star, Gift, CheckCircle } from '@phosphor-icons/react/dist/ssr'
 
 export type FormuleChoisie = 'fondateur' | 'gratuit'
-export interface IdentiteForm { formule: FormuleChoisie; prenom: string; nom: string; telephone: string; siret: string }
+export interface IdentiteForm { formule: FormuleChoisie; prenom: string; nom: string; telephone: string; siret: string; /** Code de parrainage saisi (facultatif, 07/12/2026) */ parrain?: string }
 
 /** Prénom et nom de départ à partir du nom du profil (« Marie Dupont »). */
 export function identiteDepuisProfil(fullName: string, placesRestantes: number | null): IdentiteForm {
@@ -84,6 +84,12 @@ export default function OffreIdentite({ value, onChange, placesRestantes, champ 
           <span style={s.hint}>Vérifié auprès de l&apos;INSEE. Pour une entreprise individuelle, le prénom et le nom doivent être ceux du registre.</span>
         </label>
       </div>
+      {/* Code de parrainage (07/12/2026, Jason) : roue de secours du lien (autre appareil, plus de 30 jours) */}
+      <label style={s.field}>
+        <span style={s.lbl}>Code de parrainage <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(facultatif)</span></span>
+        <input value={value.parrain ?? ''} onChange={e => set('parrain', e.target.value.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12))} maxLength={12} autoCapitalize="off" autoComplete="off" spellCheck={false} placeholder="k7m4xq2p" style={{ ...s.input, maxWidth: 260 }} />
+        <span style={s.hint}>Un pro de l&apos;annuaire t&apos;a invité ? Son code est à la fin de son lien. Arrivé par son lien, tu n&apos;as rien à saisir. En Standard, tu as 20 % sur ta première année.</span>
+      </label>
       <p style={s.note}><CheckCircle size={14} weight="fill" style={{ color: 'var(--accent-text)', flexShrink: 0, marginTop: 2 }} />
         <span>Ta fiche devient visible dans l&apos;annuaire dès qu&apos;elle a une photo et une présentation d&apos;au moins 20 caractères.</span>
       </p>

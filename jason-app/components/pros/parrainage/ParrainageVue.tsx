@@ -19,7 +19,7 @@ const dateFr = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day:
 const dateCourte = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
 
 export const messageInvitation = (lien: string) =>
-  `Salut ! J’ai ma fiche sur l’annuaire des pros de la location courte durée de Jason Marinho : les hôtes y trouvent leur photographe, leur équipe de ménage ou leur artisan, sans commission. Inscris-toi avec mon lien, tu as 20 % de réduction sur ta première année Standard : ${lien}`
+  `Salut ! J’ai ma fiche sur l’annuaire des pros de la location courte durée de Jason Marinho : les hôtes y trouvent leur photographe, leur équipe de ménage ou leur artisan, sans commission. Inscris-toi avec mon lien, tu as 20 % de réduction sur ta première année Standard : ${lien} (mon code, si on te le demande : ${lien.split('/').pop()})`
 
 export default function ParrainageVue({ etat, kind, apercu }: { etat: EtatParrainage; kind: ProKind; apercu: boolean }) {
   return (
@@ -91,11 +91,12 @@ function Echelle({ etat }: { etat: EtatParrainage }) {
 }
 
 function Lien({ lien }: { lien: string }) {
-  const [copie, setCopie] = useState<'lien' | 'message' | null>(null)
-  const copier = async (texte: string, quoi: 'lien' | 'message') => {
+  const [copie, setCopie] = useState<'lien' | 'message' | 'code' | null>(null)
+  const copier = async (texte: string, quoi: 'lien' | 'message' | 'code') => {
     try { await navigator.clipboard.writeText(texte); setCopie(quoi); setTimeout(() => setCopie(null), 2000) } catch { /* presse-papiers refusé : le lien reste sélectionnable */ }
   }
   const msg = messageInvitation(lien)
+  const code = lien.split('/').pop() ?? ''
   const mail = `mailto:?subject=${encodeURIComponent('Rejoins l’annuaire des pros de Jason Marinho : -20 % la première année')}&body=${encodeURIComponent(msg)}`
   const wa = `https://wa.me/?text=${encodeURIComponent(msg)}`
   return (
@@ -107,7 +108,10 @@ function Lien({ lien }: { lien: string }) {
           {copie === 'lien' ? <><Check size={16} weight="bold" />Copié</> : <><Copy size={16} />Copier</>}
         </button>
       </div>
-      <p style={st.aide}>Ton filleul crée sa fiche en passant par ce lien, il reste valable 30 jours sur son téléphone ou son ordinateur.</p>
+      <p style={st.aide}>
+        Ton filleul crée sa fiche en passant par ce lien. S’il s’inscrit plus tard ou sur un autre appareil, il saisit ton code :{' '}
+        <button type="button" onClick={() => copier(code, 'code')} title="Copier le code" style={st.code}>{code}{copie === 'code' ? <Check size={13} weight="bold" /> : <Copy size={13} />}</button>
+      </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
         <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>Inviter par</span>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -186,7 +190,7 @@ function Filleuls({ etat }: { etat: EtatParrainage }) {
 function CommentCaMarche() {
   const etapes = [
     'Partage ton lien à un pro que tu connais : photographe, équipe de ménage ou artisan.',
-    'Il crée sa fiche avec ton lien et prend son abonnement : 63,98 € au lieu de 79,98 € sa première année Standard.',
+    'Il crée sa fiche avec ton lien (ou ton code) et prend son abonnement : 63,98 € au lieu de 79,98 € sa première année Standard.',
     'Ton prochain renouvellement baisse de 20 % pour chaque filleul qui paie. À 5 filleuls, ton année est offerte.',
   ]
   return (
@@ -249,6 +253,7 @@ const st: Record<string, React.CSSProperties> = {
   pied: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px 24px', flexWrap: 'wrap' },
   prix: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2, marginLeft: 'auto' },
   prixNum: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 26, lineHeight: 1.1, color: 'var(--text)' },
+  code: { display: 'inline-flex', alignItems: 'center', gap: 5, padding: '1px 8px', borderRadius: 6, border: '1px solid var(--line-soft)', background: 'var(--tile-bg)', color: 'var(--text)', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 13, fontWeight: 600, letterSpacing: '0.5px', cursor: 'pointer', verticalAlign: 'baseline' },
   aide: { margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--text-3)' },
   ligne: { display: 'flex', flexDirection: 'column', gap: 2, paddingBottom: 12, minWidth: 0 },
   num: { flex: 'none', width: 24, height: 24, borderRadius: 99, display: 'grid', placeItems: 'center', background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', color: 'var(--text)', fontWeight: 700, fontSize: 12 },

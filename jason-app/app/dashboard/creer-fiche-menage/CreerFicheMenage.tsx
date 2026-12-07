@@ -72,7 +72,7 @@ export default function CreerFicheMenage({ email, defaultFullName, placesRestant
     startBusy(async () => {
       const res = await submitCleanerSignup({
         fullName: '',
-        prenom: ident.prenom, nom: ident.nom, formule: ident.formule,
+        prenom: ident.prenom, nom: ident.nom, formule: ident.formule, parrain: ident.parrain,
         pseudo: form.pseudo,
         ville: form.ville,
         zoneCouverte: form.zoneCouverte,
