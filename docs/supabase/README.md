@@ -1,6 +1,6 @@
 # Supabase — repères du projet
 
-Projet : **Jason Marinho Site** (`xwucstjxoehyjnlrzrky`).
+Projet : **Jason Marinho Paris** (`fitgkkbnsveneofcungz`, eu-west-3, depuis le 07/12/2026 ; avant : `xwucstjxoehyjnlrzrky` à Londres).
 Schéma applicatif exposé : `public`. Les 99 tables actuellement présentes y ont RLS activé.
 
 ## Organisation

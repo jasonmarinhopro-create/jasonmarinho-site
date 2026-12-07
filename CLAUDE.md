@@ -27,7 +27,7 @@ jason-app/                 ← dashboard Next.js 14 App Router (app.jasonmarinho
 
 ## Stack
 
-Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · Vercel Analytics (pas de gtag) · **Vercel Pro** (2 projets : `jasonmarinho-site` et `jasonmarinho-dashboard`), fonctions à Londres `lhr1` · **Supabase Pro**, taille Micro depuis le 05/12/2026, à Londres. Constructions facturées à la minute-CPU.
+Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · Vercel Analytics (pas de gtag) · **Vercel Pro** (2 projets : `jasonmarinho-site` et `jasonmarinho-dashboard`), fonctions à Paris `cdg1` · **Supabase Pro**, taille Micro, à Paris (eu-west-3, projet `fitgkkbnsveneofcungz`, depuis le 07/12/2026). Constructions facturées à la minute-CPU.
 
 ---
 
