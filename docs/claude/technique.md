@@ -631,3 +631,8 @@ Supprimés : raccourcis « Vue d'ensemble » (le menu les a), bandeau d'accueil,
 ## Cloche : marquer comme lu et pastille (08/12/2026)
 
 Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir avec le cercle vert bizarre n'est pas la charte ». (1) Le panneau affichait « 1 non lue » (compteur du serveur : notifications app + Chez nous + nouveautés) sans bouton : « Tout marquer comme lu » n'apparaissait que si une ligne non lue figurait dans les dernières lignes chargées. Il apparaît maintenant dès que le compteur est au-dessus de 0. (2) Chaque ligne non lue a un bouton « Marquer comme lu » (point vert qui devient une coche au survol, coche affichée d'emblée au toucher), sans ouvrir la page (`FeedRow`, prop `onMarkRead`, panneau et page Notifications). (3) Pastille de la cloche : fond `var(--accent-text)`, chiffre `var(--bg)`, plus de clignotement (avant : vert clair `--success-1` et chiffre presque noir).
+
+### Guide LCD en bloc et barres collées au « + » (08/12/2026)
+- `GuideLinks` est toujours un `.jm-block`. Sans `flow`, posé après le conteneur de la page (qui finit par 48 px) : `marginTop: -38` ramène l'écart à 10 px. Avec `flow`, posé dans la colonne de blocs. Jamais dans un layout (il s'affichait avant la page).
+- Téléphone, barre du bas : toute barre fixée au-dessus devient une carte à 8 px d'elle avec une encoche autour du « + » (`globals.css`, `.fv-sticky` et classe `.jm-notch` réutilisable). Jason : « essaie toujours que ça épouse le + au maximum ».
+- La bande de 8 px sous la carte de l'en-tête reste transparente (choix de Jason du 01/12) ; seuls les éléments collants qui laissaient voir un jour (calendrier) ont été corrigés.

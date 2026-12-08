@@ -1882,7 +1882,18 @@ a { color: inherit; }
   html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 28px) !important; }
   /* Bouton Commencer d'une formation : au-dessus du « + » qui dépasse de 20 px
      (08/12/2026, Jason : « un texte caché sous le bouton + ») */
-  html.jm-tabbar-on .fv-sticky { bottom: calc(var(--jm-tabbar-h) + 22px) !important; padding-bottom: 6px !important; }
+  /* 08/12/2026 (Jason : « essaie toujours que ça épouse le + au maximum ») :
+     toute barre posée au-dessus de la barre du bas devient une carte à
+     8 px d'elle, avec une encoche ronde autour du « + » (48 px, centré 12 px
+     sous le bas de la carte, 6 px d'air). Même forme que la barre de
+     sélection du calendrier. Classe .jm-notch pour les prochaines. */
+  html.jm-tabbar-on .fv-sticky, html.jm-tabbar-on .jm-notch {
+    left: 16px !important; right: 16px !important; bottom: calc(var(--jm-tabbar-h) + 8px) !important;
+    padding: 12px 12px 24px !important; border-radius: 18px !important;
+    background: var(--panel-bg, var(--bg)) !important; border: 1px solid var(--panel-border, var(--border)) !important;
+    -webkit-mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
+    mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
+  }
   html.jm-tabbar-on .fv-fiche { padding-bottom: calc(130px + env(safe-area-inset-bottom)) !important; }
 }
 /* Défilement au doigt (29/11/2026, Jason : « l'écran ne veut pas descendre, ou
