@@ -1,0 +1,21 @@
+{
+  "slug": "reveillon-31-cadrer-soiree",
+  "format": "reel",
+  "public": "hotes",
+  "photo": "pexels:new year eve apartment champagne",
+  "musique": "elan",
+  "slides": [
+    { "type": "couverture", "kicker": "Réveillon", "titre": "Le 31 décembre, ton logement ne devient pas *une salle des fêtes*", "sous_titre": "4 réglages à faire avant les fêtes." },
+    { "type": "point", "titre": "Durée minimum : *2 ou 3 nuits*", "texte": "Du 30 décembre au 2 janvier. Les groupes à problème cherchent une seule nuit." },
+    { "type": "point", "titre": "« Lu et accepté » *avant le code*", "texte": "Le règlement part avec la confirmation. Pas de réponse écrite, pas de code d’accès." },
+    { "type": "point", "titre": "Préviens *tes voisins*", "texte": "Un mot mi-décembre avec ton numéro direct : ils t’appellent toi, pas la police." },
+    { "type": "chiffre", "kicker": "À savoir", "valeur": "2020", "label": "Airbnb interdit les fêtes dans tous les logements depuis juin 2020", "source": "news.airbnb.com" }
+  ],
+  "legende": "Le 31 décembre, ton logement ne devient pas une salle des fêtes.\n\n1. Durée minimum de 2 ou 3 nuits du 30 décembre au 2 janvier.\n2. Le règlement envoyé avec la confirmation, et le code d’accès seulement après un « Lu et accepté ».\n3. Un mot à tes voisins avec ton numéro direct.\n4. Un inventaire photo daté avant l’arrivée.\n\nLes 7 règles complètes sont sur le blog.\n\nCette année, tu loues la nuit du 31 ou tu bloques ?",
+  "hashtags": ["#airbnb", "#locationcourteduree", "#hoteairbnb", "#reveillon", "#nouvelan"],
+  "lien": "https://jasonmarinho.com/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement",
+  "story": {
+    "texte": "Nuit du 31 : *une seule nuit*, c’est le signal d’alerte",
+    "frames": [ { "type": "question", "titre": "La nuit du 31 : tu *loues* ou tu bloques ?" } ]
+  }
+}
