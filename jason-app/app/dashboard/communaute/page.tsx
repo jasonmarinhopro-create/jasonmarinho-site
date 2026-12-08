@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCachedCommunityGroups, getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import { groupsFor } from '@/lib/pros/groupes-clients'
 import CommunauteView from './CommunauteView'
+import GuideLinks from '@/components/guide/GuideLinks'
 
 // Liste des groupes Facebook + templates — données quasi-statiques (admin
 // les édite rarement). 120s de cache, refresh auto à chaque modification
@@ -97,6 +98,7 @@ export default async function CommunautePage() {
         facebookTemplates={facebookTemplates}
         userLogements={userLogements}
         savedFbPosts={savedFbPosts}
+        guide={<GuideLinks page="visibilite" flow />}
       />
     </>
   )

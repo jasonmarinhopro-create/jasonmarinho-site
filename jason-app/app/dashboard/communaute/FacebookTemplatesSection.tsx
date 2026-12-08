@@ -3,7 +3,8 @@
 import { useState, useMemo, useEffect, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { FacebookLogo, Copy, Check, House, FloppyDisk, Trash, BookmarkSimple, Plus, Warning } from '@phosphor-icons/react/dist/ssr'
+import { Copy, Check, House, FloppyDisk, Trash, BookmarkSimple, Plus, Warning, ThumbsUp, ChatCircle, ShareFat, PencilSimple, GlobeHemisphereWest, CaretDown } from '@phosphor-icons/react/dist/ssr'
+import { cardTitle } from '@/lib/ui/surface'
 import { saveFacebookPost, deleteFacebookPost } from './actions'
 import { markStepIfNotYet } from '@/lib/onboarding/client'
 import InlineStyle from '@/components/ui/InlineStyle'
@@ -17,6 +18,8 @@ interface Props {
   templates: Template[]
   logements: Logement[]
   savedPosts: SavedPost[]
+  /** Nombre de groupes rejoints (pour « colle-le dans tes N groupes ») */
+  joinedCount?: number
 }
 
 // Remplace les variables connues du gabarit (lien Driing) par les vraies données.
@@ -26,7 +29,7 @@ function applyVariables(content: string, lienDriing: string | null): string {
   return content.replace(/\[LIEN_ANNONCE_DRIING\]/g, lienDriing)
 }
 
-export default function FacebookTemplatesSection({ templates, logements, savedPosts }: Props) {
+export default function FacebookTemplatesSection({ templates, logements, savedPosts, joinedCount = 0 }: Props) {
   const router = useRouter()
   const [, startTransition] = useTransition()
   const { confirm: ask, dialog } = useConfirm()
@@ -65,6 +68,8 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
   const [saving, setSaving] = useState(false)
   const [savedFlash, setSavedFlash] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  // Aperçu replié à ~9 lignes, « Voir plus » comme sur Facebook
+  const [expanded, setExpanded] = useState(false)
 
   const editingPost = useMemo(
     () => savedPosts.find(p => p.id === editingPostId) ?? null,
@@ -113,6 +118,17 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
     setEditorOpen(true)
     setPostTitle(tpl.title)
     setPostContent(applyVariables(tpl.content, selectedLogement?.lien_driing ?? null))
+    setSaveError(null)
+    void markStepIfNotYet('fb_template_chosen')
+  }
+
+  // Depuis l'aperçu : change le style sans ouvrir l'éditeur
+  function loadTemplateInPlace(tpl: Template) {
+    setEditingPostId(null)
+    setLastLoadedTemplateId(tpl.id)
+    setPostTitle(tpl.title)
+    setPostContent(applyVariables(tpl.content, selectedLogement?.lien_driing ?? null))
+    setExpanded(false)
     setSaveError(null)
     void markStepIfNotYet('fb_template_chosen')
   }
@@ -175,48 +191,102 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
   return (
     <>
     {dialog}
-    <section style={s.wrap} className="fade-up">
-      {/* En-tête compact : ton post prêt à coller */}
+    <section className="jm-block" style={s.wrap}>
+      {/* En-tête : titre de bloc + accès à l'éditeur (refait le 08/12/2026,
+          Jason : « la partie post prêt à publier est laide, ça ne donne pas
+          envie »). L'aperçu imite un post du fil Facebook, aux couleurs de
+          la marque (pas de bleu). */}
       <div style={s.header}>
-        <div style={s.headerIcon}>
-          <FacebookLogo size={20} color="var(--accent-text)" weight="fill" />
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={s.title}>Ton post prêt à publier</div>
-          <div style={s.subtitle}>
-            {selectedLogement ? selectedLogement.nom : 'Copie-le, colle-le dans chaque groupe.'}
-          </div>
-        </div>
+        <h2 style={cardTitle}>Ton post prêt à publier</h2>
+        <button type="button" onClick={() => setEditorOpen(v => !v)} style={s.editLink}>
+          <PencilSimple size={13} weight="bold" /> {editorOpen ? 'Aperçu' : 'Personnaliser'}
+        </button>
       </div>
 
       {!editorOpen && (
         <>
-          <div style={s.preview}>{postContent || 'Choisis un style pour démarrer ton post.'}</div>
+          {logements.length > 1 && (
+            <label style={s.logementPick}>
+              <House size={14} weight="fill" color="var(--accent-text)" />
+              <select
+                value={selectedLogementId ?? ''}
+                onChange={e => { setSelectedLogementId(e.target.value || null); setExpanded(false) }}
+                style={s.logementSelect}
+                aria-label="Logement du post"
+              >
+                {logements.map(l => <option key={l.id} value={l.id}>{l.nom}</option>)}
+              </select>
+              <CaretDown size={12} color="var(--text-3)" style={{ pointerEvents: 'none', marginLeft: -22 }} />
+            </label>
+          )}
+
+          <article style={s.fbPost}>
+            <div style={s.fbHead}>
+              <span style={s.fbAvatar}>{(selectedLogement?.nom ?? 'T').trim().charAt(0).toUpperCase()}</span>
+              <span style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                <strong style={s.fbName}>{selectedLogement?.nom ?? 'Ton logement'}</strong>
+                <span style={s.fbMeta}>À l&apos;instant · <GlobeHemisphereWest size={11} /></span>
+              </span>
+            </div>
+            <div style={{ ...s.fbText, ...(expanded ? {} : s.fbTextClamp) }}>
+              {postContent || 'Choisis un style ci-dessous pour démarrer ton post.'}
+            </div>
+            {postContent.length > 320 && (
+              <button type="button" onClick={() => setExpanded(v => !v)} style={s.moreBtn}>
+                {expanded ? 'Voir moins' : 'Voir plus'}
+              </button>
+            )}
+            <div style={s.fbBar} aria-hidden>
+              <span style={s.fbAct}><ThumbsUp size={15} /> J&apos;aime</span>
+              <span style={s.fbAct}><ChatCircle size={15} /> Commenter</span>
+              <span style={s.fbAct}><ShareFat size={15} /> Partager</span>
+            </div>
+          </article>
+
           {noLinkOnSelected && (
             <div style={s.previewWarn}>
-              <Warning size={13} /> Ajoute ton lien Driing au logement pour qu&apos;il apparaisse dans le post.
+              <Warning size={14} weight="fill" style={{ flexShrink: 0 }} />
+              <span>
+                Ton lien Driing manque.{' '}
+                <Link href={`/dashboard/logements/${selectedLogement.id}`} style={s.warningLink}>Ajoute-le au logement</Link>
+                {' '}pour qu&apos;il se remplisse tout seul.
+              </span>
             </div>
           )}
-          <div style={s.compactActions}>
-            <button
-              type="button"
-              onClick={handleCopy}
-              disabled={!postContent.trim()}
-              style={{ ...s.copyBtn, flex: 1, justifyContent: 'center', background: copied ? 'var(--success-1)' : 'var(--accent-text)', color: copied ? '#fff' : 'var(--bg)' }}
-            >
-              {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
-              {copied ? 'Copié !' : 'Copier le post'}
-            </button>
-            <button type="button" onClick={() => setEditorOpen(true)} style={s.saveBtn}>
-              Personnaliser
-            </button>
-          </div>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            disabled={!postContent.trim()}
+            style={{ ...s.bigCopy, ...(copied ? s.bigCopyDone : {}) }}
+          >
+            {copied ? <Check size={16} weight="bold" /> : <Copy size={16} weight="bold" />}
+            {copied ? 'Copié, colle-le dans un groupe' : 'Copier le post'}
+          </button>
+          <p style={s.copyHint}>
+            {joinedCount > 0
+              ? `Colle-le dans tes ${joinedCount} groupe${joinedCount > 1 ? 's' : ''}, puis réponds aux messages en direct.`
+              : 'Rejoins un groupe à gauche, colle ton post, puis réponds aux messages en direct.'}
+          </p>
+
           {templates.length > 1 && (
-            <div style={s.compactStyles}>
-              <span style={s.chipsLabel}>Autre style :</span>
-              {templates.slice(0, 4).map(t => (
-                <button key={t.id} type="button" onClick={() => loadTemplate(t)} style={s.styleLink}>{t.title}</button>
-              ))}
+            <div style={s.styleBox}>
+              <span style={s.chipsLabel}>Changer de style</span>
+              <div style={s.chipsRow}>
+                {templates.slice(0, 6).map(t => {
+                  const active = t.id === lastLoadedTemplateId
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => { loadTemplateInPlace(t) }}
+                      style={{ ...s.styleChip, ...(active ? s.styleChipOn : {}) }}
+                    >
+                      {t.title}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           )}
         </>
@@ -268,7 +338,7 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
                   // vert clair mint (var(--success-1) = #34D399) qui n'etait
                   // pas dans la palette de la marque.
                   background: active ? 'var(--green)' : 'transparent',
-                  borderColor: active ? 'var(--green)' : 'rgba(0,76,63,0.35)',
+                  border: `1px solid ${active ? 'var(--green)' : 'rgba(0,76,63,0.35)'}`,
                   color: active ? '#fff' : 'var(--text-2)',
                   fontWeight: 600,
                 }}
@@ -285,10 +355,9 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
             style={{
               ...s.chip,
               background: editingPostId === null ? 'var(--accent-bg-2)' : 'var(--surface)',
-              borderColor: editingPostId === null ? 'var(--accent-border-2)' : 'var(--border)',
+              border: `1px dashed ${editingPostId === null ? 'var(--accent-border-2)' : 'var(--border)'}`,
               color: editingPostId === null ? 'var(--accent-text)' : 'var(--text-2)',
               fontWeight: editingPostId === null ? 600 : 400,
-              borderStyle: 'dashed',
             }}
             title="Démarrer un nouveau brouillon"
           >
@@ -331,7 +400,7 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
                 style={{
                   ...s.chip,
                   background: active ? 'var(--accent-bg-2)' : 'var(--surface)',
-                  borderColor: active ? 'var(--accent-border-2)' : 'var(--border)',
+                  border: `1px solid ${active ? 'var(--accent-border-2)' : 'var(--border)'}`,
                   color: active ? 'var(--accent-text)' : 'var(--text-2)',
                   fontWeight: active ? 600 : 400,
                 }}
@@ -417,7 +486,7 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
               ...s.saveBtn,
               background: savedFlash ? 'var(--success-1)' : 'transparent',
               color: savedFlash ? '#fff' : 'var(--text-2)',
-              borderColor: savedFlash ? 'var(--success-1)' : 'var(--border-2)',
+              border: `1px solid ${savedFlash ? 'var(--success-1)' : 'var(--border-2)'}`,
             }}
             title={editingPostId ? 'Mettre à jour ce post' : 'Sauvegarder comme nouveau post'}
           >
@@ -449,25 +518,56 @@ export default function FacebookTemplatesSection({ templates, logements, savedPo
 }
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: {
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: '16px',
-    padding: '20px 22px',
-    marginBottom: '24px',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '14px',
+  wrap: { display: 'flex', flexDirection: 'column', gap: '12px' },
+  header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' },
+  editLink: {
+    display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'none', border: 'none', padding: 0,
+    cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, color: 'var(--accent-text)',
   },
-  header: { display: 'flex', alignItems: 'flex-start', gap: '12px' },
-  headerIcon: {
-    width: '40px', height: '40px',
-    background: 'var(--accent-bg)', borderRadius: '10px',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    flexShrink: 0,
+  logementPick: { position: 'relative', display: 'flex', alignItems: 'center', gap: '8px', padding: '0 0 0 12px', borderRadius: '10px', background: 'var(--tile-bg)', border: '1px solid var(--line-soft)' },
+  logementSelect: {
+    flex: 1, minWidth: 0, appearance: 'none', WebkitAppearance: 'none', background: 'transparent', border: 'none', outline: 'none',
+    padding: '9px 30px 9px 0', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: 600, color: 'var(--text)', cursor: 'pointer',
   },
-  title: { fontSize: '15px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' },
-  subtitle: { fontSize: '12.5px', color: 'var(--text-2)', lineHeight: 1.55 },
+  fbPost: {
+    background: 'var(--panel-bg)', border: '1px solid var(--line-soft)', borderRadius: '14px',
+    boxShadow: '0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05)', overflow: 'hidden',
+  },
+  fbHead: { display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 16px 8px' },
+  fbAvatar: {
+    width: '38px', height: '38px', borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    background: 'linear-gradient(135deg, var(--accent-text), #2f7d5b)', color: '#fff', fontFamily: 'var(--font-fraunces), serif', fontSize: '17px',
+    boxShadow: '0 0 0 2px var(--panel-bg), 0 0 0 4px rgba(255,213,107,0.55)',
+  },
+  fbName: { fontSize: '14px', color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  fbMeta: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--text-3)' },
+  fbText: {
+    // overflowWrap : un lien long dans le post sortait de l'aperçu à 320 px (20/11/2026)
+    padding: '2px 16px 10px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontSize: '14px', lineHeight: 1.55, color: 'var(--text)',
+  },
+  fbTextClamp: {
+    maxHeight: '200px', overflow: 'hidden',
+    maskImage: 'linear-gradient(180deg, #000 72%, transparent)', WebkitMaskImage: 'linear-gradient(180deg, #000 72%, transparent)',
+  },
+  moreBtn: {
+    display: 'block', margin: '-4px 16px 10px', padding: 0, background: 'none', border: 'none', cursor: 'pointer',
+    fontFamily: 'inherit', fontSize: '13px', fontWeight: 700, color: 'var(--text-2)',
+  },
+  fbBar: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', borderTop: '1px solid var(--line-soft)', margin: '0 12px', padding: '4px 0' },
+  fbAct: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '7px 0', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-3)' },
+  bigCopy: {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%',
+    padding: '13px 18px', borderRadius: '12px', border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)',
+    fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, cursor: 'pointer', transition: 'background .15s ease, color .15s ease',
+  },
+  bigCopyDone: { background: 'var(--accent-bg-2)', color: 'var(--accent-text)', border: '1px solid var(--accent-border-2)' },
+  copyHint: { margin: '-4px 0 0', fontSize: '12.5px', color: 'var(--text-3)', textAlign: 'center', lineHeight: 1.45 },
+  styleBox: { display: 'flex', flexDirection: 'column', paddingTop: '12px', borderTop: '1px solid var(--line-soft)' },
+  styleChip: {
+    padding: '6px 12px', borderRadius: '999px', fontFamily: 'inherit', fontSize: '12.5px', fontWeight: 500, cursor: 'pointer',
+    background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', color: 'var(--text-2)',
+  },
+  styleChipOn: { background: 'rgba(255,213,107,0.22)', border: '1px solid rgba(214,158,46,0.45)', color: 'var(--text)', fontWeight: 600 },
 
   field: { display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 },
   fieldLabel: { fontSize: '11px', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.4px' },
@@ -518,20 +618,7 @@ const s: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', gap: '8px',
   },
 
-  preview: {
-    // overflowWrap : un lien long dans le post sortait de l'aperçu à 320 px (20/11/2026)
-    whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontSize: '13px', lineHeight: 1.55, color: 'var(--text-2)',
-    background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '12px',
-    padding: '12px 14px', maxHeight: '132px', overflow: 'hidden',
-    maskImage: 'linear-gradient(180deg, #000 70%, transparent)', WebkitMaskImage: 'linear-gradient(180deg, #000 70%, transparent)',
-  },
-  previewWarn: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--warning)' },
-  compactActions: { display: 'flex', gap: '8px', alignItems: 'stretch' },
-  compactStyles: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 10px' },
-  styleLink: {
-    background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit',
-    fontSize: '12.5px', color: 'var(--accent-text)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px',
-  },
+  previewWarn: { display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 12px', borderRadius: '10px', background: 'rgba(255,213,107,0.16)', fontSize: '12.5px', lineHeight: 1.45, color: 'var(--text-2)' },
   collapseBtn: {
     alignSelf: 'center', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
     fontSize: '12.5px', color: 'var(--text-3)', textDecoration: 'underline', textUnderlineOffset: '3px',

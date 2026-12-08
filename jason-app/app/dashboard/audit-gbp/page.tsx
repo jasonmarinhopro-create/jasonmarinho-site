@@ -1,6 +1,7 @@
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import type { PastAudit } from './AuditHistory'
+import GuideLinks from '@/components/guide/GuideLinks'
 import AuditGbpView from './AuditGbpView'
 
 // Historique des audits + état utilisateur. 60s de cache : les audits sont
@@ -56,5 +57,5 @@ export default async function AuditGbpPage({ searchParams }: PageProps) {
     }
   }
 
-  return <AuditGbpView userId={profile?.userId ?? null} initialSession={initialSession} pastAudits={(pastAudits ?? []) as PastAudit[]} />
+  return <AuditGbpView userId={profile?.userId ?? null} initialSession={initialSession} pastAudits={(pastAudits ?? []) as PastAudit[]} guide={<GuideLinks page="visibilite" flow />} />
 }

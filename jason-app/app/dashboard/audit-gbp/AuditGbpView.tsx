@@ -18,10 +18,12 @@ const PILLAR_ICONS = [
 
 export type InitialAuditSession = { sessionId: string; businessName: string; city: string; answers: Record<string, unknown> }
 
-export default function AuditGbpView({ userId, initialSession, pastAudits }: {
+export default function AuditGbpView({ userId, initialSession, pastAudits, guide }: {
   userId: string | null
   initialSession?: InitialAuditSession
   pastAudits: PastAudit[]
+  /** Bandeau Guide LCD, rendu avec la page (plus dans le layout) */
+  guide?: React.ReactNode
 }) {
   const done = pastAudits.filter(a => a.completed_at && a.score_global !== null)
   const lastAudit = done[0] ?? null
@@ -133,6 +135,8 @@ export default function AuditGbpView({ userId, initialSession, pastAudits }: {
             </aside>
           )}
         </div>
+
+        {guide && <div style={{ marginTop: 10 }}>{guide}</div>}
 
         <style>{`
           .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }

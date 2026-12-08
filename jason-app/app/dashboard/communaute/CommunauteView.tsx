@@ -8,7 +8,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import { setGroupMembership, restoreAllDismissed } from './actions'
 import FacebookTemplatesSection from './FacebookTemplatesSection'
-import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
+import { cardTitle } from '@/lib/ui/surface'
 import { groupOpenUrl } from '@/lib/pros/groupes-clients'
 
 interface Group {
@@ -90,6 +90,7 @@ export default function CommunauteView({
   facebookTemplates,
   userLogements,
   savedFbPosts,
+  guide,
 }: {
   groups: Group[]
   userId: string | null
@@ -98,6 +99,8 @@ export default function CommunauteView({
   facebookTemplates: { id: string; title: string; content: string }[]
   userLogements: { id: string; nom: string; lien_driing: string | null }[]
   savedFbPosts: { id: string; logement_id: string | null; title: string; content: string }[]
+  /** Bandeau Guide LCD (composant serveur) posé en bas, dans le flux des blocs */
+  guide?: React.ReactNode
 }) {
   const [search, setSearch]             = useState('')
   const [activeCategory, setCategory]   = useState<string | null>(null)
@@ -237,8 +240,8 @@ export default function CommunauteView({
 
     return (
       <div
-        style={featured ? s.featuredCard : s.card}
-        className={featured ? undefined : 'glass-card'}
+        style={s.card}
+        className="fb-gcard"
       >
         {/* Badge masqué */}
         {isDismissed && (
@@ -323,35 +326,41 @@ export default function CommunauteView({
   return (
     <div ref={containerRef} style={s.page} className="communaute-no-fade">
 
-      {/* Hero (sept. 2026) : la promesse, le mode d'emploi en 3 étapes et la
-          portée. Avant : un éditeur de message plein écran en haut de page
-          cachait les groupes et ne donnait pas envie. */}
-      <HubHero
-        eyebrowIcon={<FacebookLogo size={14} weight="fill" />}
-        eyebrow="Groupes Facebook"
-        title={<>Des voyageurs t&apos;attendent, <HeroEm>sans commission</HeroEm></>}
-        desc="Des centaines de milliers de voyageurs cherchent une location dans ces groupes. Publie ton annonce et reçois des réservations en direct."
-        steps={[
-          ['Rejoins', 'les groupes de ta région'],
-          ['Copie', 'ton post prêt à l’emploi'],
-          ['Publie', 'et réponds aux messages'],
-        ]}
-        aside={<>
-          <div style={{ ...heroCard, ...s.heroStat }}>
-            <span style={{ ...s.heroStatVal, color: 'var(--accent-text)' }}>{fmtNum(totalReach)}</span>
-            <span style={s.heroStatLbl}>voyageurs dans tes groupes</span>
-            <div style={{ ...s.coverageBar, marginTop: '8px' }}>
-              <div style={{ ...s.coverageFill, width: `${coveragePct}%` }} />
-            </div>
+      {/* Page en blocs blancs (08/12/2026, règle « Trois blocs ») : le titre
+          et la portée dans le 1er bloc, puis les groupes à gauche et le post
+          à droite, 10 px entre chaque bloc. Avant : un HubHero dégradé. */}
+      <section className="jm-block fb-intro">
+        <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+          <div style={s.eyebrow}><FacebookLogo size={14} weight="fill" /> Groupes Facebook</div>
+          <h1 style={s.pageTitle}>
+            Des voyageurs t&apos;attendent, <em style={{ fontStyle: 'italic', color: 'var(--accent-text)' }}>sans commission</em>
+          </h1>
+          <p style={s.pageDesc}>
+            Des centaines de milliers de voyageurs cherchent une location dans ces groupes. Publie ton annonce et reçois des réservations en direct.
+          </p>
+          <ol style={s.steps}>
+            {([['Rejoins', 'les groupes de ta région'], ['Copie', 'ton post prêt à l’emploi'], ['Publie', 'et réponds aux messages']] as const).map(([verb, rest], i) => (
+              <li key={verb} style={s.step}>
+                <span style={s.stepNum}>{i + 1}</span>
+                <span><strong style={{ color: 'var(--text)' }}>{verb}</strong> {rest}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="jm-strip fb-reach">
+          <div>
+            <span style={s.reachVal}>{fmtNum(totalReach)}</span>
+            <span style={s.reachLbl}>voyageurs dans tes {joinedGroups.length > 1 ? `${joinedGroups.length} groupes` : 'groupes'}</span>
+            <div style={s.coverageBar}><div style={{ ...s.coverageFill, width: `${coveragePct}%` }} /></div>
           </div>
-          {unexploitedReach > 0 && (
-            <div style={{ ...heroCard, ...s.heroStat }}>
-              <span style={{ ...s.heroStatVal, color: '#d97706' }}>+{fmtNum(unexploitedReach)}</span>
-              <span style={s.heroStatLbl}>encore à atteindre</span>
-            </div>
-          )}
-        </>}
-      />
+          <div>
+            <span style={{ ...s.reachVal, color: unexploitedReach > 0 ? '#b7791f' : 'var(--text)' }}>
+              {unexploitedReach > 0 ? `+${fmtNum(unexploitedReach)}` : '0'}
+            </span>
+            <span style={s.reachLbl}>encore à atteindre</span>
+          </div>
+        </div>
+      </section>
 
       <div className="fb-layout">
         <aside className="fb-aside">
@@ -359,22 +368,49 @@ export default function CommunauteView({
             templates={facebookTemplates}
             logements={userLogements}
             savedPosts={savedFbPosts}
+            joinedCount={joinedGroups.length}
           />
         </aside>
         <div className="fb-main">
 
-      {/* Communauté Driing, accordéon discret en haut */}
+      {/* Pour toi : recommandations contextuelles */}
+      {recommendedGroups.length > 0 && !isFiltering && (
+        <section className="jm-block">
+          <div style={s.blockHead}>
+            <h2 style={cardTitle}>{isRegionalReco ? 'Recommandés pour toi' : 'À fort potentiel'}</h2>
+            {isRegionalReco && (
+              <span style={s.recommendedRegions}>
+                {Array.from(detectedRegions).slice(0, 3).join(' · ')}
+              </span>
+            )}
+          </div>
+          <p style={s.blockSub}>
+            {isRegionalReco
+              ? 'Détectés depuis l\'adresse de tes logements.'
+              : detectedRegions.size > 0
+              ? `Aucun groupe pour ${Array.from(detectedRegions)[0]} pour le moment : voici les groupes les plus suivis.`
+              : 'Les groupes les plus suivis que tu n\'as pas encore rejoints.'
+            }
+          </p>
+          <div className="dash-grid-2">
+            {recommendedGroups.map(g => (
+              <div key={g.id}>
+                {renderCard(g, false)}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Communauté Driing, accordéon discret */}
       {featuredGroups.length > 0 && (
-        <div style={s.driingWrap} className="fade-up">
-          <button
-            onClick={() => setFeaturedOpen(v => !v)}
-            style={s.driingHeader}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Star size={13} weight="fill" color="var(--accent-text)" />
-              <span style={s.sectionLabelSober}>Communauté Driing</span>
+        <section className="jm-block" style={{ paddingTop: 14, paddingBottom: 14 }}>
+          <button onClick={() => setFeaturedOpen(v => !v)} style={s.driingHeader}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Star size={14} weight="fill" color="var(--accent-text)" />
+              <span style={cardTitle}>Communauté Driing</span>
               <span style={s.sectionCount}>{featuredGroups.length}</span>
-            </div>
+            </span>
             <span style={s.driingToggle}>
               {featuredOpen ? <CaretUp size={11} /> : <CaretDown size={11} />}
               {featuredOpen ? 'Réduire' : 'Voir'}
@@ -389,45 +425,16 @@ export default function CommunauteView({
               ))}
             </div>
           )}
-        </div>
+        </section>
       )}
 
-      {/* Pour toi : recommandations contextuelles */}
-      {recommendedGroups.length > 0 && !isFiltering && (
-        <div style={s.recommendedSection} className="fade-up">
-          <div style={s.recommendedHeader}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <Star size={14} weight="fill" color="var(--accent-text)" />
-              <span style={s.recommendedLabel}>
-                {isRegionalReco ? 'Recommandés pour toi' : 'À fort potentiel'}
-              </span>
-              {isRegionalReco && (
-                <span style={s.recommendedRegions}>
-                  {Array.from(detectedRegions).slice(0, 3).join(' · ')}
-                </span>
-              )}
-            </div>
-            <span style={s.recommendedSub}>
-              {isRegionalReco
-                ? 'Détectés depuis l\'adresse de tes logements'
-                : detectedRegions.size > 0
-                ? `Aucun groupe pour ${Array.from(detectedRegions)[0]} pour le moment, voici les top groupes les plus suivis`
-                : 'Les groupes les plus suivis que tu n\'as pas encore rejoints'
-              }
-            </span>
-          </div>
-          <div className="dash-grid-2">
-            {recommendedGroups.map(g => (
-              <div key={g.id}>
-                {renderCard(g, false)}
-              </div>
-            ))}
-          </div>
+      {/* Tous les groupes : recherche, filtres et catégories dans un seul bloc */}
+      <section className="jm-block">
+        <div style={s.blockHead}>
+          <h2 style={cardTitle}>Tous les groupes</h2>
+          <span style={s.sectionCount}>{filtered.length}</span>
         </div>
-      )}
-
-      {/* Filtres */}
-      <div style={s.filtersWrap} className="fade-up">
+      <div style={s.filtersWrap}>
         {/* Recherche */}
         <div style={s.searchRow}>
           <MagnifyingGlass size={15} color="var(--text-muted)" style={{ flexShrink: 0 }} />
@@ -452,7 +459,7 @@ export default function CommunauteView({
               <button
                 key={cat.id}
                 onClick={() => setCategory(activeCategory === cat.id ? null : cat.id)}
-                style={{ ...s.chip, ...(activeCategory === cat.id ? s.chipTag : {}) }}
+                style={{ ...s.chip, ...(activeCategory === cat.id ? s.chipOn : {}) }}
               >
                 {cat.label}
               </button>
@@ -487,24 +494,24 @@ export default function CommunauteView({
 
       {/* Aucun résultat */}
       {filtered.length === 0 && isFiltering && (
-        <div style={s.empty} className="fade-up">
+        <div style={s.empty}>
           <MagnifyingGlass size={28} color="var(--text-muted)" />
-          <p>Aucun groupe ne correspond à votre recherche.</p>
+          <p>Aucun groupe ne correspond à ta recherche.</p>
           <button onClick={clearFilters} style={s.resetBtn}>Effacer les filtres</button>
         </div>
       )}
 
-      {/* Autres catégories */}
+      {/* Catégories, séparées par un trait fin */}
       {otherCategories.map(([category, catGroups]) => (
-        <div key={category} style={s.section} className="fade-up">
+        <div key={category} style={s.section}>
           <div style={s.sectionLabel}>
             <UsersThree size={14} />
             {category}
             <span style={s.sectionCount}>{catGroups.length}</span>
           </div>
           <div className="dash-grid-2">
-            {catGroups.map((g, i) => (
-              <div key={g.id} className={`fade-up d${i + 1}`}>
+            {catGroups.map(g => (
+              <div key={g.id}>
                 {renderCard(g)}
               </div>
             ))}
@@ -541,21 +548,29 @@ export default function CommunauteView({
 
       {/* État vide */}
       {groups.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-3)' }}>
+        <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-3)' }}>
           <UsersThree size={36} color="var(--text-muted)" />
-          <p style={{ marginTop: '12px', fontSize: '14px' }}>Aucun groupe disponible pour l'instant.</p>
+          <p style={{ marginTop: '12px', fontSize: '14px' }}>Aucun groupe disponible pour l&apos;instant.</p>
         </div>
       )}
+      </section>
         </div>
       </div>
 
+      {/* Guide LCD : dans le flux de la page (chargé avec elle, 10 px dessous) */}
+      {guide}
+
       <style>{`
-        .fb-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }
-        .fb-aside { min-width: 0; }
-        .fb-main { min-width: 0; }
+        .fb-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+        .fb-reach { flex: 0 1 380px; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .fb-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+        .fb-aside, .fb-main { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+        .fb-gcard { transition: background .15s ease; }
+        .fb-gcard:hover { background: var(--accent-bg) !important; }
+        @media (max-width: 900px) { .fb-reach { flex-basis: 100%; } }
         @media (min-width: 1200px) {
-          .fb-layout { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
-          .fb-aside { order: 2; position: sticky; top: calc(var(--header-h, 64px) + 16px); max-height: calc(100vh - var(--header-h, 64px) - 32px); overflow-y: auto; }
+          .fb-layout { grid-template-columns: minmax(0, 1fr) 400px; }
+          .fb-aside { order: 2; position: sticky; top: calc(var(--header-h, 64px) + 10px); }
           .fb-main { order: 1; }
         }
       `}</style>
@@ -565,15 +580,20 @@ export default function CommunauteView({
 
 /* ─────────────────────── Styles ─────────────────────── */
 const s: Record<string, React.CSSProperties> = {
-  page:     { padding: '20px var(--dash-page-px) 48px', width: '100%' },
+  page: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 },
+  eyebrow: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '8px' },
+  steps: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '8px' },
+  step: { display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px 6px 6px', borderRadius: '999px', background: 'var(--tile-bg)', fontSize: '13px', color: 'var(--text-2)' },
+  stepNum: { width: '22px', height: '22px', borderRadius: '50%', background: 'var(--accent-text)', color: 'var(--bg)', fontSize: '12px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  reachVal: { fontFamily: 'var(--font-fraunces), serif', fontSize: '28px', lineHeight: 1.1, fontWeight: 500, color: 'var(--accent-text)', fontVariantNumeric: 'tabular-nums' },
+  reachLbl: { fontSize: '12.5px', color: 'var(--text-3)', lineHeight: 1.35 },
+  blockHead: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
+  blockSub: { fontSize: '13px', color: 'var(--text-3)', margin: '4px 0 14px' },
   heroStatVal: { fontFamily: 'var(--font-fraunces), serif', fontSize: '32px', lineHeight: 1.05, fontWeight: 500 },
   heroStatLbl: { fontSize: '12.5px', color: 'var(--text-3)', marginTop: '4px' },
   intro:    { marginBottom: '28px' },
-  pageTitle: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(26px,3vw,38px)',
-    fontWeight: 400, color: 'var(--text)', marginBottom: '10px',
-  },
-  pageDesc: { fontSize: '15px', fontWeight: 300, color: 'var(--text-2)', maxWidth: '520px', lineHeight: 1.6 },
+  pageTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(26px,3vw,34px)', fontWeight: 400, color: 'var(--text)', margin: '0 0 8px', lineHeight: 1.15, letterSpacing: '-0.4px' },
+  pageDesc: { fontSize: '14.5px', color: 'var(--text-2)', lineHeight: 1.6, margin: '0 0 16px', maxWidth: '600px' },
 
   /* Stats banner */
   banner: {
@@ -587,22 +607,12 @@ const s: Record<string, React.CSSProperties> = {
   bannerLbl:  { fontSize: '11px', color: 'var(--text-3)', fontWeight: 600, letterSpacing: '0.4px', textTransform: 'uppercase' as const },
   bannerVal:  { fontSize: '20px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.2, marginTop: '2px' },
   bannerSub:  { fontSize: '13px', fontWeight: 400, color: 'var(--text-2)' },
-  coverageBar: {
-    height: '5px', background: 'var(--surface-2)', borderRadius: '3px',
-    overflow: 'hidden' as const, width: '100%', maxWidth: '180px',
-  },
-  coverageFill: {
-    height: '100%', background: 'linear-gradient(90deg, var(--accent-text), #15803d)',
-    borderRadius: '3px', transition: 'width 0.4s',
-  },
+  coverageBar: { height: '5px', background: 'var(--line-soft)', borderRadius: '3px', overflow: 'hidden' as const, width: '100%', marginTop: '8px' },
+  coverageFill: { height: '100%', background: 'var(--accent-text)', borderRadius: '3px', transition: 'width 0.4s' },
 
   /* Filtres */
-  filtersWrap: { marginBottom: '36px', display: 'flex', flexDirection: 'column' as const, gap: '10px' },
-  searchRow: {
-    display: 'flex', alignItems: 'center', gap: '10px',
-    padding: '10px 14px', borderRadius: '12px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-  },
+  filtersWrap: { display: 'flex', flexDirection: 'column' as const, gap: '10px', marginTop: '14px' },
+  searchRow: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '12px', background: 'var(--tile-bg)', border: '1px solid var(--line-soft)' },
   searchInput: {
     flex: 1, background: 'transparent', border: 'none', outline: 'none',
     color: 'var(--text)', fontSize: '14px', fontFamily: 'var(--font-outfit), sans-serif',
@@ -625,39 +635,17 @@ const s: Record<string, React.CSSProperties> = {
     overflowX: 'auto', paddingBottom: '4px',
     scrollbarWidth: 'none',
   } as React.CSSProperties,
-  chip: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    padding: '5px 12px', borderRadius: '999px', cursor: 'pointer',
-    fontSize: '12px', fontWeight: 500, fontFamily: 'var(--font-outfit), sans-serif',
-    background: 'var(--surface)', border: '1px solid var(--border-2)',
-    color: 'var(--text-3)', whiteSpace: 'nowrap' as const,
-  },
-  chipOn: {
-    background: 'rgba(255,213,107,0.12)', border: '1px solid rgba(255,213,107,0.3)',
-    color: 'var(--accent-text)',
-  },
+  chip: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 13px', borderRadius: '999px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 500, fontFamily: 'var(--font-outfit), sans-serif', background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', color: 'var(--text-2)', whiteSpace: 'nowrap' as const },
+  chipOn: { background: 'var(--accent-bg-2)', border: '1px solid var(--accent-border-2)', color: 'var(--accent-text)', fontWeight: 600 },
   chipTag: {
     background: 'rgba(147,197,253,0.1)', border: '1px solid rgba(147,197,253,0.25)',
     color: 'rgba(147,197,253,0.85)',
   },
-  resetLink: {
-    alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '5px',
-    padding: '5px 12px', borderRadius: '999px', cursor: 'pointer',
-    fontSize: '12px', fontWeight: 500, fontFamily: 'var(--font-outfit), sans-serif',
-    background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)',
-    color: 'rgba(239,68,68,0.7)',
-  },
+  resetLink: { alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '5px 12px', borderRadius: '999px', cursor: 'pointer', fontSize: '12px', fontWeight: 500, fontFamily: 'var(--font-outfit), sans-serif', background: 'none', border: '1px solid var(--line-soft)', color: 'var(--text-3)' },
 
   /* Empty */
-  empty: {
-    textAlign: 'center', padding: '48px 0', color: 'var(--text-3)',
-    fontSize: '14px', display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: '10px',
-  },
-  resetBtn: {
-    padding: '8px 18px', borderRadius: '10px', cursor: 'pointer',
-    background: 'rgba(255,213,107,0.08)', border: '1px solid rgba(255,213,107,0.2)',
-    color: 'var(--accent-text)', fontSize: '13px',
-  },
+  empty: { textAlign: 'center', padding: '32px 0 8px', color: 'var(--text-3)', fontSize: '14px', display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: '10px' },
+  resetBtn: { padding: '8px 18px', borderRadius: '10px', cursor: 'pointer', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)', fontSize: '13px' },
 
   /* Featured section */
   featuredSection: {
@@ -717,47 +705,26 @@ const s: Record<string, React.CSSProperties> = {
     fontSize: '13px', fontWeight: 700, color: 'var(--accent-text)',
     letterSpacing: '0.3px',
   },
-  recommendedRegions: {
-    fontSize: '11.5px', fontWeight: 500, color: 'var(--text-2)',
-    padding: '2px 8px', borderRadius: '100px',
-    background: 'var(--accent-bg-2)',
-    border: '1px solid var(--accent-border-2)',
-  },
+  recommendedRegions: { fontSize: '11.5px', fontWeight: 600, color: 'var(--accent-text)', padding: '2px 9px', borderRadius: '100px', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
   recommendedSub: {
     fontSize: '12px', color: 'var(--text-2)', fontWeight: 400,
   },
 
   /* Other sections */
-  section:      { marginBottom: '36px' },
-  sectionLabel: {
-    display: 'inline-flex', alignItems: 'center', gap: '7px',
-    fontSize: '12px', fontWeight: 600, letterSpacing: '0.7px',
-    textTransform: 'uppercase' as const, color: 'var(--text-3)', marginBottom: '18px',
-  },
-  sectionCount: {
-    fontSize: '10px', padding: '1px 7px', borderRadius: '100px',
-    background: 'var(--surface)', color: 'var(--text-muted)',
-  },
+  section: { marginTop: '18px', paddingTop: '18px', borderTop: '1px solid var(--line-soft)' },
+  sectionLabel: { display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '12px', fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase' as const, color: 'var(--text-3)', marginBottom: '12px' },
+  sectionCount: { fontSize: '11px', fontWeight: 600, padding: '1px 8px', borderRadius: '100px', background: 'var(--tile-bg)', color: 'var(--text-3)', letterSpacing: 0, textTransform: 'none' as const },
   sectionLabelSober: {
     fontSize: '12px', fontWeight: 600, letterSpacing: '0.5px',
     textTransform: 'uppercase' as const, color: 'var(--text-2)',
   },
   driingWrap: { marginBottom: '24px' },
-  driingHeader: {
-    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-    width: '100%', padding: '12px 16px', borderRadius: '10px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    cursor: 'pointer', fontFamily: 'var(--font-outfit), sans-serif',
-  },
+  driingHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', padding: 0, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-outfit), sans-serif' },
   driingToggle: {
     display: 'inline-flex', alignItems: 'center', gap: '4px',
     fontSize: '12px', fontWeight: 500, color: 'var(--text-3)',
   },
-  card: {
-    padding: 'var(--s-5)', borderRadius: 'var(--r-lg)',
-    display: 'flex', flexDirection: 'column' as const, gap: 'var(--s-3)', height: '100%',
-    transition: 'border-color var(--d-base) var(--ease-smooth), box-shadow var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-smooth)',
-  },
+  card: { padding: '16px', borderRadius: '14px', background: 'var(--tile-bg)', border: '1px solid transparent', display: 'flex', flexDirection: 'column' as const, gap: '10px', height: '100%' },
 
   /* Shared card elements */
   cardTop: { display: 'flex', alignItems: 'flex-start', gap: 'var(--s-3)' },
@@ -784,12 +751,7 @@ const s: Record<string, React.CSSProperties> = {
 
   /* Stats row */
   statRow: { display: 'flex', alignItems: 'center', gap: 'var(--s-2)', flexWrap: 'wrap' as const },
-  statBubble: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    padding: '5px 12px', borderRadius: 'var(--r-sm)',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    fontSize: 'var(--t-xs)', color: 'var(--text-2)',
-  },
+  statBubble: { display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)', padding: '4px 10px', borderRadius: 'var(--r-sm)', background: 'var(--panel-bg)', border: '1px solid var(--line-soft)', fontSize: 'var(--t-xs)', color: 'var(--text-2)' },
   statNum: { fontWeight: 700, fontSize: 'var(--t-base)', color: 'var(--text)', fontVariantNumeric: 'tabular-nums' as const },
   statLbl: { color: 'var(--text-3)', fontSize: 'var(--t-xs)' },
   reachBadge: {
@@ -804,34 +766,14 @@ const s: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', gap: '8px',
     marginTop: 'auto', flexWrap: 'wrap' as const, paddingTop: '4px',
   },
-  joinLink: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    padding: '7px 14px', borderRadius: '8px', textDecoration: 'none',
-    fontSize: '12px', fontWeight: 600,
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    color: 'var(--text-2)',
-  },
+  joinLink: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 14px', borderRadius: '8px', textDecoration: 'none', fontSize: '12px', fontWeight: 700, background: 'var(--accent-text)', border: '1px solid var(--accent-text)', color: 'var(--bg)' },
   joinLinkFeatured: {
     background: 'rgba(255,213,107,0.12)', border: '1px solid rgba(255,213,107,0.25)',
     color: 'var(--accent-text)',
   },
-  statusBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    padding: '7px 14px', borderRadius: '8px', cursor: 'pointer',
-    fontSize: '12px', fontWeight: 500,
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    color: 'var(--text-3)',
-  },
-  statusBtnOn: {
-    background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.3)',
-    color: 'var(--success-1)',
-  },
-  dismissBtn: {
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    width: '30px', height: '30px', borderRadius: '8px', cursor: 'pointer',
-    background: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)',
-    flexShrink: 0,
-  },
+  statusBtn: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 14px', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 500, background: 'var(--panel-bg)', border: '1px solid var(--line-soft)', color: 'var(--text-3)' },
+  statusBtnOn: { background: 'var(--accent-bg-2)', border: '1px solid var(--accent-border-2)', color: 'var(--accent-text)', fontWeight: 600 },
+  dismissBtn: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', borderRadius: '8px', cursor: 'pointer', background: 'none', border: '1px solid var(--line-soft)', color: 'var(--text-muted)', flexShrink: 0 },
   restoreBtn: {
     fontSize: '11px', color: 'var(--text-muted)', background: 'none',
     border: '1px solid var(--border)', padding: '5px 10px',
@@ -848,19 +790,7 @@ const s: Record<string, React.CSSProperties> = {
   },
 
   /* Dismissed bar */
-  dismissedBar: {
-    display: 'flex', alignItems: 'center', gap: '10px',
-    padding: '12px 16px', borderRadius: '10px', marginTop: '8px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-  },
-  showHiddenBtn: {
-    fontSize: '12px', color: 'var(--accent-text)', background: 'none',
-    border: '1px solid rgba(255,213,107,0.2)', padding: '4px 10px',
-    borderRadius: '6px', cursor: 'pointer',
-  },
-  restoreAllBtn: {
-    fontSize: '12px', color: 'var(--success-1)', background: 'var(--success-bg)',
-    border: '1px solid rgba(52,211,153,0.2)', padding: '4px 12px',
-    borderRadius: '6px', cursor: 'pointer', fontWeight: 500,
-  },
+  dismissedBar: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--line-soft)' },
+  showHiddenBtn: { fontSize: '12px', color: 'var(--accent-text)', background: 'none', border: '1px solid var(--accent-border)', padding: '4px 10px', borderRadius: '6px', cursor: 'pointer' },
+  restoreAllBtn: { fontSize: '12px', color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', padding: '4px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 },
 }
