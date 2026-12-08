@@ -107,6 +107,8 @@ export default function NotificationsView({ items: initial, today, initialFilter
     <div style={ui.page}>
       <InlineStyle css={`
         .notif-row:hover { background: var(--surface) !important }
+        .notif-mark-check { display: none } .notif-mark:hover, .notif-mark:focus-visible { background: var(--accent-bg) !important; border: 1px solid var(--accent-border) !important } .notif-mark:hover .notif-mark-dot, .notif-mark:focus-visible .notif-mark-dot { display: none } .notif-mark:hover .notif-mark-check, .notif-mark:focus-visible .notif-mark-check { display: block }
+        @media (hover: none) { .notif-mark-dot { display: none } .notif-mark-check { display: block } .notif-mark { border: 1px solid var(--accent-border) !important; background: var(--accent-bg) !important } }
         .notif-row:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px }
         .notif-chip:hover { border-color: var(--accent-border) !important }
         @media (max-width: 720px) { .notif-chips { flex-wrap: nowrap !important; overflow-x: auto; margin-left: -4px; margin-right: -4px; padding: 0 4px 4px; scrollbar-width: none } .notif-chip { flex-shrink: 0 } }
@@ -179,7 +181,7 @@ export default function NotificationsView({ items: initial, today, initialFilter
                   )}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                  {sec.items.map(it => <FeedRow key={it.key} item={it} onOpen={i => markRead([i])} />)}
+                  {sec.items.map(it => <FeedRow key={it.key} item={it} onOpen={i => markRead([i])} onMarkRead={i => markRead([i])} />)}
                 </div>
               </section>
             ))}

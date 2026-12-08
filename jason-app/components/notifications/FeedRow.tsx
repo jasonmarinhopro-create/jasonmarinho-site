@@ -5,7 +5,7 @@
 // elle marque la notification comme lue puis ouvre la page concernée.
 import Link from 'next/link'
 import {
-  CalendarCheck, CurrencyEur, IdentificationCard, Broom, GearSix, ChatCircleDots, Sparkle, CaretRight,
+  CalendarCheck, CurrencyEur, IdentificationCard, Broom, GearSix, ChatCircleDots, Sparkle, CaretRight, Check,
 } from '@phosphor-icons/react/dist/ssr'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { GROUP_META, type FeedItem, type NotifGroup } from '@/lib/notifications/present'
@@ -41,10 +41,12 @@ export function GroupIcon({ group, color, size = 36 }: { group: NotifGroup; colo
   )
 }
 
-export default function FeedRow({ item, onOpen, compact = false }: {
+export default function FeedRow({ item, onOpen, onMarkRead, compact = false }: {
   item: FeedItem
   /** Appelé au clic (marquer comme lu, fermer le panneau) */
   onOpen: (item: FeedItem) => void
+  /** Bouton « Marquer comme lu » sur une ligne non lue, sans ouvrir la page (08/12/2026, Jason : « je ne peux pas marquer la notification comme lue ») */
+  onMarkRead?: (item: FeedItem) => void
   compact?: boolean
 }) {
   const color = groupColor(item)
@@ -63,7 +65,7 @@ export default function FeedRow({ item, onOpen, compact = false }: {
           )}
         </span>
       </span>
-      {!item.read && <span style={s.dot} aria-label="Non lue" />}
+      {!item.read && (onMarkRead ? <span style={{ width: 28, flexShrink: 0 }} /> : <span style={s.dot} aria-label="Non lue" />)}
     </>
   )
   const style: React.CSSProperties = {
@@ -71,10 +73,20 @@ export default function FeedRow({ item, onOpen, compact = false }: {
     padding: compact ? '11px 14px' : '14px 16px',
     background: item.read ? 'transparent' : 'color-mix(in srgb, var(--accent-text) 5%, transparent)',
   }
-  return item.href ? (
+  const row = item.href ? (
     <Link href={item.href} onClick={() => onOpen(item)} style={style} className="notif-row">{content}</Link>
   ) : (
     <button type="button" onClick={() => onOpen(item)} style={{ ...style, border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer' }} className="notif-row">{content}</button>
+  )
+  if (item.read || !onMarkRead) return row
+  return (
+    <div style={{ position: 'relative' }}>
+      {row}
+      <button type="button" onClick={() => onMarkRead(item)} style={{ ...s.mark, top: compact ? 8 : 11, right: compact ? 8 : 10 }} className="notif-mark" title="Marquer comme lu" aria-label={`Marquer comme lu : ${item.title}`}>
+        <span style={s.markDot} className="notif-mark-dot" />
+        <Check size={14} weight="bold" className="notif-mark-check" />
+      </button>
+    </div>
   )
 }
 
@@ -91,5 +103,8 @@ const s: Record<string, React.CSSProperties> = {
   } as React.CSSProperties,
   meta: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 11.5, color: 'var(--text-3)', marginTop: 2 },
   cta: { display: 'inline-flex', alignItems: 'center', gap: 3, marginLeft: 'auto', color: 'var(--accent-text)', fontWeight: 700 },
+  // Point vert qui devient une coche au survol (au toucher : la coche d'emblée)
+  mark: { position: 'absolute', width: 28, height: 28, borderRadius: 99, border: '1px solid transparent', background: 'transparent', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 },
+  markDot: { width: 8, height: 8, borderRadius: 99, background: 'var(--accent-text)' },
   dot: { width: 8, height: 8, borderRadius: 99, background: 'var(--accent-text)', flexShrink: 0, marginTop: 6 },
 }

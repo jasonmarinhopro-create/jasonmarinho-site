@@ -496,7 +496,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
               >
                 <Bell size={18} weight="regular" />
                 {totalUnread > 0 && (
-                  <span style={styles.notifBadge} className="anim-pulse-soft">
+                  <span style={styles.notifBadge}>
                     {totalUnread > 9 ? '9+' : totalUnread}
                   </span>
                 )}
@@ -728,9 +728,11 @@ const styles: Record<string, React.CSSProperties> = {
     position: 'absolute',
     top: '-5px', right: '-5px',
     minWidth: '18px', height: '18px',
-    background: 'var(--success-1)',
-    color: '#001a14',
-    fontSize: '10px', fontWeight: 700,
+    // Couleurs de la marque (08/12/2026, Jason : « le 1 en noir avec le cercle
+    // vert bizarre n'est pas la charte ») : pastille vert foncé, chiffre clair, sans clignotement
+    background: 'var(--accent-text)',
+    color: 'var(--bg)',
+    fontSize: '10.5px', fontWeight: 700,
     borderRadius: 'var(--r-pill)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     padding: '0 5px',

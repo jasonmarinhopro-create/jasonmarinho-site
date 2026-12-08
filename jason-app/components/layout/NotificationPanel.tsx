@@ -158,6 +158,8 @@ export default function NotificationPanel({ open, onClose, totalUnread, onNewsSe
       <InlineStyle css={`
         @keyframes notifIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
         .notif-row:hover { background: var(--surface) !important }
+        .notif-mark-check { display: none } .notif-mark:hover, .notif-mark:focus-visible { background: var(--accent-bg) !important; border: 1px solid var(--accent-border) !important } .notif-mark:hover .notif-mark-dot, .notif-mark:focus-visible .notif-mark-dot { display: none } .notif-mark:hover .notif-mark-check, .notif-mark:focus-visible .notif-mark-check { display: block }
+        @media (hover: none) { .notif-mark-dot { display: none } .notif-mark-check { display: block } .notif-mark { border: 1px solid var(--accent-border) !important; background: var(--accent-bg) !important } }
         .notif-row:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px }
         @media (max-width: 640px) { .notif-long { display: none } .notif-panel { top: calc(var(--header-h, 60px) + 6px) !important; right: 16px !important; left: 16px !important; width: auto !important; max-height: calc(100dvh - var(--header-h, 60px) - 6px - var(--jm-tabbar-h, 0px) - 12px) !important; border-radius: 22px !important; background: var(--panel-bg, var(--bg-2)) !important; border: 1px solid var(--panel-border, var(--border-2)) !important; box-shadow: 0 12px 30px rgba(0,25,18,.16) !important } }
       `} />
@@ -179,7 +181,7 @@ export default function NotificationPanel({ open, onClose, totalUnread, onNewsSe
             </button>
           ))}
         </div>
-        {unreadHere > 0 && (
+        {(unreadHere > 0 || totalUnread > 0) && (
           <button type="button" onClick={markAll} style={s.markAll}><Checks size={14} weight="bold" /> Tout <span className="notif-long">marquer comme </span>lu</button>
         )}
       </div>
@@ -216,7 +218,7 @@ export default function NotificationPanel({ open, onClose, totalUnread, onNewsSe
             <div style={s.section}>{BUCKET_LABEL[sec.bucket]}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '0 6px' }}>
               {sec.items.map(it => (
-                <FeedRow key={it.key} item={it} compact onOpen={i => { markRead([i]); if (i.href) onClose() }} />
+                <FeedRow key={it.key} item={it} compact onOpen={i => { markRead([i]); if (i.href) onClose() }} onMarkRead={i => markRead([i])} />
               ))}
             </div>
           </div>
