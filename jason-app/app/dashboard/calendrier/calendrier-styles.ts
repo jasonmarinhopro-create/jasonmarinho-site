@@ -390,14 +390,13 @@ export const s: Record<string, React.CSSProperties> = {
   pillWrap: { display: 'flex', flexDirection: 'column' as const, gap: '3px' },
   pill: {
     display: 'flex', alignItems: 'center',
-    padding: '3px 7px 3px 6px',
-    borderRadius: 'var(--r-xs)',
-    borderLeft: '3px solid',
+    padding: '3px 7px',
+    borderRadius: 7,
     overflow: 'hidden' as const,
     transition: 'transform var(--d-fast) var(--ease-smooth), background var(--d-base) var(--ease-smooth)',
   },
   pillText: {
-    fontSize: 'var(--t-xs)', fontWeight: 500, color: 'var(--text-2)',
+    fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--text-2)',
     overflow: 'hidden' as const, textOverflow: 'ellipsis' as const, whiteSpace: 'nowrap' as const, maxWidth: '100%',
   },
   extraChip: { fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--text-muted)', padding: '1px 5px' },

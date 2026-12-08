@@ -15,7 +15,17 @@ const addDays = (d: string, n: number) => {
   return t.toISOString().slice(0, 10)
 }
 
-export function blockedDays(events: IcalLike[], today: string, hiddenSources: Set<string> = new Set()): Set<string> {
+/** Nuits d'une vraie réservation (iCal non bloquée, séjour saisi) : jamais hachurées (08/12/2026, Jason : réservations « difficiles à lire » sur fond hachuré quand une plateforme ferme les dates louées sur l'autre). */
+export function nightsOf(stays: Array<{ start: string; end: string | null }>): Set<string> {
+  const out = new Set<string>()
+  for (const st of stays) {
+    const end = st.end && st.end > st.start ? st.end : addDays(st.start, 1)
+    for (let d = st.start, i = 0; d < end && i < 400; d = addDays(d, 1), i++) out.add(d)
+  }
+  return out
+}
+
+export function blockedDays(events: IcalLike[], today: string, hiddenSources: Set<string> = new Set(), covered: Set<string> = new Set()): Set<string> {
   const out = new Set<string>()
   const limit = addDays(today, 366)
   for (const e of events) {
@@ -24,7 +34,7 @@ export function blockedDays(events: IcalLike[], today: string, hiddenSources: Se
     const end = e.end_date && e.end_date > e.start_date ? e.end_date : addDays(e.start_date, 1)
     const nights = Math.round((Date.parse(end) - Date.parse(e.start_date)) / 86400000)
     if (e.start_date === today && nights <= 1) continue
-    for (let d = e.start_date, i = 0; d < end && d <= limit && i < 400; d = addDays(d, 1), i++) out.add(d)
+    for (let d = e.start_date, i = 0; d < end && d <= limit && i < 400; d = addDays(d, 1), i++) { if (!covered.has(d)) out.add(d) }
   }
   return out
 }

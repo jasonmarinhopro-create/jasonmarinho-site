@@ -10,7 +10,7 @@ import { ArrowsClockwise, Lightning, Share, Copy, Check, Warning, Funnel } from 
 import TourTrigger from '@/components/dashboard/TourTrigger'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
-import { blockedDays } from '@/lib/calendar/blocked-days'
+import { blockedDays, nightsOf } from '@/lib/calendar/blocked-days'
 import type { ContractEvent, IcalFeed, IcalEvent, SejourEvent, VoyageurOption, LogementOption } from './page'
 import type { VoyageurOption as QuickVoyageur } from '@/app/dashboard/logements/[id]/QuickSejourModal'
 import dynamic from 'next/dynamic'
@@ -139,6 +139,7 @@ export default function CalendrierView({
   const phonePending = useRef<string | null>(null)
   const [phoneSel, setPhoneSel] = useState<{ start: string; end: string; pending: boolean } | null>(null)
   const phoneTapRef = useRef<(date: string) => void>(() => {})
+  const monthsRef = useRef<HTMLDivElement>(null)
   const [selRange,  setSelRange]  = useState<{ start: string; end: string } | null>(null)
   // Ref pour lire l'état d'édition courant depuis le mouseup (closure stable)
   const editingRef = useRef<CalEvent | null>(null)
@@ -499,8 +500,11 @@ export default function CalendrierView({
 
   // Jours fermés par l'hôte sur Airbnb / Booking, hachurés (lib/calendar/blocked-days.ts)
   const blocked = useMemo(
-    () => (filter === 'menages' || filter === 'rdv-tache') ? new Set<string>() : blockedDays(icalEvents, TODAY, hiddenSources),
-    [icalEvents, TODAY, hiddenSources, filter],
+    () => (filter === 'menages' || filter === 'rdv-tache') ? new Set<string>() : blockedDays(icalEvents, TODAY, hiddenSources, nightsOf([
+      ...icalEvents.filter(e => !hiddenSources.has(e.feed_color) && !isBlockedIcalEvent(e.title, e.description)).map(e => ({ start: e.start_date, end: e.end_date })),
+      ...sejourEvents.map(e => ({ start: e.date_arrivee, end: e.date_depart })),
+    ])),
+    [icalEvents, sejourEvents, TODAY, hiddenSources, filter],
   )
 
   // ── event index by date, multi-day events are indexed for every day they span
@@ -979,6 +983,83 @@ export default function CalendrierView({
     setSelRange({ start: date, end: date })
     setPhoneSel({ start: date, end: date, pending: true })
   }
+  // Toucher (08/12/2026, Jason : « je ne peux toujours pas sélectionner
+  // plusieurs dates avec le doigt ») : (1) un toucher sur une barre de séjour
+  // compte comme un toucher sur la date dessous quand une 1re date est déjà
+  // choisie (avant : la barre s'ouvrait, la période ne se terminait jamais
+  // sur un jour réservé) ; (2) appui long (0,3 s) puis glisser : choisit la
+  // période sous le doigt, sans faire défiler la page.
+  useEffect(() => {
+    const root = monthsRef.current
+    if (!root) return
+    const phone = () => window.matchMedia('(max-width: 768px)').matches
+    const dateAt = (x: number, y: number) => {
+      for (const el of document.elementsFromPoint(x, y)) {
+        const d = (el as HTMLElement).dataset?.date
+        if (d && (el as HTMLElement).classList.contains('cal-cell')) return d
+      }
+      return null
+    }
+    let t: { x: number; y: number; start: string | null; moved: boolean; drag: boolean; timer: number | null; cur: string | null } | null = null
+    const onStart = (e: TouchEvent) => {
+      if (!phone() || e.touches.length !== 1) { t = null; return }
+      const p = e.touches[0]
+      const start = dateAt(p.clientX, p.clientY)
+      t = { x: p.clientX, y: p.clientY, start, moved: false, drag: false, timer: null, cur: start }
+      if (!start) return
+      t.timer = window.setTimeout(() => {
+        if (!t || t.moved || !t.start) return
+        t.drag = true
+        phonePending.current = null
+        try { navigator.vibrate?.(8) } catch { /* sans vibreur */ }
+        setSelected(t.start)
+        setSelRange({ start: t.start, end: t.start })
+        setPhoneSel({ start: t.start, end: t.start, pending: false })
+      }, 300)
+    }
+    const onMove = (e: TouchEvent) => {
+      if (!t) return
+      const p = e.touches[0]
+      if (t.drag) {
+        e.preventDefault()
+        const d = dateAt(p.clientX, p.clientY)
+        if (d && d !== t.cur && t.start) {
+          t.cur = d
+          const [a, b] = t.start <= d ? [t.start, d] : [d, t.start]
+          setSelected(a)
+          setSelRange({ start: a, end: b })
+          setPhoneSel({ start: a, end: b, pending: false })
+        }
+        return
+      }
+      if (Math.abs(p.clientX - t.x) > 8 || Math.abs(p.clientY - t.y) > 8) {
+        t.moved = true
+        if (t.timer) { window.clearTimeout(t.timer); t.timer = null }
+      }
+    }
+    const onEnd = (e: TouchEvent) => {
+      if (!t) return
+      const cur = t
+      t = null
+      if (cur.timer) window.clearTimeout(cur.timer)
+      if (cur.drag) { e.preventDefault(); return }
+      // Toucher simple sur une barre alors qu une 1re date attend sa fin de période
+      const target = e.target as HTMLElement | null
+      if (!cur.moved && cur.start && phonePending.current && target?.closest('[data-bar]')) {
+        e.preventDefault()
+        phoneTapRef.current(cur.start)
+      }
+    }
+    root.addEventListener('touchstart', onStart, { passive: true })
+    root.addEventListener('touchmove', onMove, { passive: false })
+    root.addEventListener('touchend', onEnd, { passive: false })
+    root.addEventListener('touchcancel', () => { if (t?.timer) window.clearTimeout(t.timer); t = null })
+    return () => {
+      root.removeEventListener('touchstart', onStart)
+      root.removeEventListener('touchmove', onMove)
+      root.removeEventListener('touchend', onEnd)
+    }
+  }, [viewMode])
   function clearPhoneSel() {
     phonePending.current = null
     setPhoneSel(null)
@@ -1246,6 +1327,7 @@ export default function CalendrierView({
                     return (
                       <div
                         key={date}
+                        data-date={date}
                         className={`cal-cell${isSel ? ' cal-cell-sel' : ''}${isInDrag || isInSelRange ? ' cal-cell-range' : ''}${(isInDrag && (date === dragRange?.start || date === dragRange?.end)) || (isInSelRange && (date === selRange?.start || date === selRange?.end)) ? ' cal-range-edge' : ''}`}
                         onMouseDown={e => { e.preventDefault(); dragState.current = { start: date, cur: date }; setDragRange(null); setSelRange(null) }}
                         onMouseEnter={() => {
@@ -1261,7 +1343,7 @@ export default function CalendrierView({
                           opacity: !inMonth ? 0.4 : isPast ? 0.6 : 1,
                           userSelect: 'none', position: 'relative',
                           background: !isInDrag && !isInSelRange && !(isSel && !selRange) && blocked.has(date) ? BLOCK_BG : isInDrag || isInSelRange ? 'var(--accent-bg-2)' : isSel && !selRange ? 'var(--surface-2)' : isWeekend && inMonth ? 'var(--bg-2)' : 'transparent',
-                          outline: isInDrag || isInSelRange ? '1.5px solid transparent' : (isSel && !selRange) ? '2px solid var(--accent-border)' : isToday && inMonth ? '2px solid var(--accent-text)' : '1.5px solid transparent',
+                          outline: isInDrag || isInSelRange ? '1.5px solid transparent' : (isSel && !selRange) ? '2px solid var(--accent-text)' : isToday && inMonth ? '1.5px solid var(--accent-border-2)' : '1.5px solid transparent',
                         }}
                       >
                         {/* Day number, always at top */}
@@ -1287,8 +1369,8 @@ export default function CalendrierView({
                         {/* Single-day pills */}
                         <div className="cal-pill-wrap" style={s.pillWrap}>
                           {visible.map(e => (
-                            <div key={e.id} className="cal-pill" style={{ ...s.pill, borderLeftColor: e.color, background: `${e.color}1f` }}>
-                              <span style={s.pillText}>{e.title}</span>
+                            <div key={e.id} className="cal-pill" style={{ ...s.pill, background: `color-mix(in srgb, ${e.color} 17%, var(--panel-bg, var(--bg)))` }}>
+                              <span style={{ ...s.pillText, color: `color-mix(in srgb, ${e.color} 62%, var(--text))` }}>{e.title}</span>
                               {e.progressColor && (
                                 <span
                                   style={{
@@ -1313,7 +1395,7 @@ export default function CalendrierView({
                     const left  = `calc(${span.startCol} * (100% - ${6 * CELL_GAP}px) / 7 + ${span.startCol * CELL_GAP + 3}px)`
                     const width = `calc(${span.endCol - span.startCol + 1} * (100% - ${6 * CELL_GAP}px) / 7 + ${(span.endCol - span.startCol) * CELL_GAP - 6}px)`
                     const top   = BAR_TOP + si * (BAR_H + BAR_GAP)
-                    const br    = `${span.isStart ? 7 : 2}px ${span.isEnd ? 7 : 2}px ${span.isEnd ? 7 : 2}px ${span.isStart ? 7 : 2}px`
+                    const br    = `${span.isStart ? 9 : 3}px ${span.isEnd ? 9 : 3}px ${span.isEnd ? 9 : 3}px ${span.isStart ? 9 : 3}px`
                     return (
                       <div
                         key={span.id}
@@ -1326,12 +1408,13 @@ export default function CalendrierView({
                           position: 'absolute', top, left, width, height: BAR_H, zIndex: 2,
                           background: span.isBlocked
                             ? 'repeating-linear-gradient(45deg, rgba(122,110,95,0.10) 0 6px, rgba(122,110,95,0.20) 6px 12px)'
-                            : span.bg,
-                          borderLeft: span.isStart ? `2.5px solid ${span.color}` : 'none',
+                            // Barre pleine et opaque (08/12/2026, Jason : « liseret vert sur gris, pas beau, difficile à lire ») :
+                            // teinte de la couleur sur le fond du bloc, texte foncé de la même couleur, sans liseré
+                            : `color-mix(in srgb, ${span.color} 17%, var(--panel-bg, var(--bg)))`,
                           borderRadius: br,
                           display: 'flex', alignItems: 'center', gap: '3px',
-                          padding: '0 6px', fontSize: '11px', fontWeight: 500,
-                          color: 'var(--text-2)', overflow: 'hidden', cursor: 'pointer',
+                          padding: '0 7px', fontSize: '11px', fontWeight: 600,
+                          color: span.isBlocked ? 'var(--text-2)' : `color-mix(in srgb, ${span.color} 62%, var(--text))`, overflow: 'hidden', cursor: 'pointer',
                           opacity: span.isBlocked ? 0.75 : 1,
                         }}
                       >
@@ -1375,7 +1458,7 @@ export default function CalendrierView({
     const count = Math.max(3, phoneMonths)
     const prev = new Date(year, month - 1, 1)
     return (
-      <div className={`cal-months n${monthsShown}`}>
+      <div ref={monthsRef} className={`cal-months n${monthsShown}`}>
         <div className="cal-dow-sticky" aria-hidden>
           {DAYS_FR.map(dn => <div key={dn} className="cal-day-header" style={s.dayHeader}>{dn}</div>)}
         </div>
@@ -1434,6 +1517,9 @@ export default function CalendrierView({
             margin: 0 calc(-1 * var(--card-pad)); padding: 4px var(--card-pad) 0;
             background: var(--panel-bg, var(--bg)); border-bottom: 1px solid var(--line-soft);
             border-radius: var(--card-radius) var(--card-radius) 0 0;
+            /* Collée sous la carte du titre (08/12/2026, Jason : « un espace, c est bizarre ») :
+               la bande de 8 px sous la carte, transparente, est remplie du fond du bloc */
+            box-shadow: 0 -8px 0 0 var(--panel-bg, var(--bg));
           }
           /* Toucher : pas de sélection de texte ni de menu copier-coller à l appui long */
           .cal-months { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -1441,11 +1527,19 @@ export default function CalendrierView({
           .cal-selbar {
             position: fixed; left: 16px; right: 16px; z-index: 90;
             bottom: calc(var(--jm-tabbar-h, 16px) + 8px);
-            display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px;
+            display: flex; align-items: center; gap: 10px; padding: 12px 10px 22px 16px;
             background: var(--panel-bg, var(--bg)); border: 1px solid var(--panel-border, var(--border)); border-radius: 18px;
             box-shadow: 0 8px 24px rgba(0,25,18,.14);
             animation: calSelIn .22s cubic-bezier(.2,.8,.2,1);
           }
+          /* Encoche autour du bouton + de la barre du bas (08/12/2026, Jason : « n épouse pas le bouton + ») :
+             rond de 48 px centré 12 px sous le bas du bandeau, 6 px d air autour */
+          html.jm-tabbar-on .cal-selbar {
+            -webkit-mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
+            mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
+            box-shadow: none;
+          }
+          html:not(.jm-tabbar-on) .cal-selbar { padding-bottom: 12px; }
           .cal-selbar-t { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           .cal-selbar-s { font-size: 12.5px; color: var(--text-3); }
           .cal-selbar-go { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 12px; border: none; background: var(--accent-text); color: var(--bg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -1468,8 +1562,8 @@ export default function CalendrierView({
            courte ; le survol ne blanchit plus la case sous le doigt pendant le glissé. */
         .cal-cell { transition: background-color .16s ease, outline-color .16s ease, border-color .16s ease; cursor: pointer; }
         .cal-cell:not(.cal-cell-range):hover { background: var(--surface) !important; }
-        .cal-cell-range, .cal-cell-range:hover { background: color-mix(in srgb, var(--accent-text) 20%, transparent) !important; border-color: var(--accent-border-2) !important; }
-        .cal-range-edge, .cal-range-edge:hover { background: color-mix(in srgb, var(--accent-text) 34%, transparent) !important; outline: 2px solid var(--accent-text) !important; outline-offset: -2px; }
+        .cal-cell-range, .cal-cell-range:hover { background: color-mix(in srgb, var(--accent-text) 9%, var(--panel-bg, var(--bg))) !important; border-color: var(--accent-border-2) !important; }
+        .cal-range-edge, .cal-range-edge:hover { background: color-mix(in srgb, var(--accent-text) 14%, var(--panel-bg, var(--bg))) !important; outline: 2px solid var(--accent-text) !important; outline-offset: -2px; }
         @media (prefers-reduced-motion: reduce) { .cal-cell { transition: none; } }
         .cal-cell-sel { background: var(--accent-bg) !important; }
         .evt-row { transition: background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth); }
@@ -1480,20 +1574,15 @@ export default function CalendrierView({
         .icon-btn { transition: background var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring); cursor: pointer; }
         .icon-btn:hover { background: var(--surface-2) !important; color: var(--text) !important; transform: translateY(-1px); }
         /* Aujourd hui : pastille accent, animation pulse subtile */
+        /* Aujourd hui : pastille pleine discrète ; jour choisi : chiffre en vert gras, sans cercle
+           (08/12/2026, Jason : « le numéro grossit avec un cercle vert, c est affreux ») */
         .today-num {
           background: var(--accent-text); color: var(--bg);
-          border-radius: 50%; width: 28px; height: 28px;
+          border-radius: 50%; width: 24px; height: 24px; margin: -4px 0 0 -4px;
           display: flex; align-items: center; justify-content: center;
-          font-weight: 700; flex-shrink: 0;
-          box-shadow: 0 0 0 3px var(--accent-bg);
+          font-size: 13px; font-weight: 700; flex-shrink: 0;
         }
-        .sel-num {
-          background: var(--accent-bg-2); color: var(--accent-text);
-          border-radius: 50%; width: 28px; height: 28px;
-          display: flex; align-items: center; justify-content: center;
-          font-weight: 700; flex-shrink: 0;
-          outline: 1.5px solid var(--accent-border-2);
-        }
+        .sel-num { color: var(--accent-text); font-size: 13px; font-weight: 800; line-height: 1; }
         .time-sel:hover { border-color: var(--border-2) !important; }
         /* Pills (séjours) : hover scale subtil */
         .cal-pill { will-change: transform; }
@@ -2678,7 +2767,7 @@ export default function CalendrierView({
           <div className="cal-selbar" role="status">
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="cal-selbar-t">{single ? phoneLabel(phoneSel.start) : `${phoneLabel(phoneSel.start)} au ${phoneLabel(phoneSel.end)}`}</div>
-              <div className="cal-selbar-s">{phoneSel.pending ? 'Touche une 2e date pour choisir une période' : single ? '1 jour' : `${n} jours`}</div>
+              <div className="cal-selbar-s">{phoneSel.pending ? 'Touche la date de fin, ou garde le doigt appuyé et glisse' : single ? '1 jour' : `${n} jours`}</div>
             </div>
             <button type="button" className="cal-selbar-go" onClick={phoneOpen}>{hasContent ? 'Voir' : 'Ajouter'}</button>
             <button type="button" className="cal-selbar-x" onClick={clearPhoneSel} aria-label="Annuler la sélection"><X size={16} weight="bold" /></button>
