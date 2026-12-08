@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Marinho, entrepreneur en location courte durée</title>
+<meta name="description" content="Je construis des outils pour les hôtes de location courte durée. Co-fondateur de Driing, créateur de Pilhôte. Mon parcours et mes projets.">
+<link rel="canonical" href="https://jasonmarinho.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jason Marinho">
+<meta property="og:description" content="Entrepreneur en location courte durée. Co-fondateur de Driing, créateur de Pilhôte.">
+<meta property="og:image" content="https://jasonmarinho.com/img/jason.webp">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="img/favicon.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-normal-300-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/outfit-normal-400-latin.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jason Marinho","url":"https://jasonmarinho.com/","image":"https://jasonmarinho.com/img/jason.webp","jobTitle":"Entrepreneur, location courte durée","worksFor":[{"@type":"Organization","name":"Driing","url":"https://driing.co"}],"sameAs":["https://www.linkedin.com/in/jason-driing-location-sanscommission/","https://www.instagram.com/jason_marinho","https://www.facebook.com/jasonmarinholcd"]}
+</script>
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/fraunces-normal-300-latin.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:300;font-display:swap;src:url(fonts/fraunces-italic-300-latin.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/outfit-normal-300-latin.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-normal-500-latin.woff2) format('woff2')}
+:root{--g:#004C3F;--gd:#00332A;--y:#FFD56B;--cr:#F7F5F0;--w:#FDFCF9;--t:#14201A;--tm:#4A5A50;--l:#E4E0D6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cr);color:var(--t);font:400 17px/1.65 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em}
+em{font-style:italic;color:var(--g)}
+
+/* En-tete */
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:Fraunces,Georgia,serif;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.brand em{font-weight:300}
+nav a{text-decoration:none;font-size:15px;color:var(--tm);margin-left:28px;transition:color .2s}
+nav a:hover{color:var(--g)}
+nav a.cta{color:var(--g);font-weight:500}
+
+/* Accueil */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.kicker::before{content:'';width:28px;height:1px;background:var(--g)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(2.5rem,5.4vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 26px}
+.lead{font-size:19px;color:var(--tm);max-width:34em;margin:0 0 34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--g);color:#fff}
+.btn.p:hover{background:var(--gd)}
+.btn.s{border:1px solid var(--l);background:var(--w)}
+.socials{display:flex;gap:20px;margin-top:34px;font-size:14px;color:var(--tm)}
+.socials a{text-decoration:none;border-bottom:1px solid var(--l);padding-bottom:2px}
+.socials a:hover{color:var(--g);border-color:var(--g)}
+.photo{position:relative}
+.photo img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.photo .tag{position:absolute;left:-20px;bottom:28px;background:var(--w);border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px rgba(20,32,26,.12);font-size:14px;line-height:1.4}
+.photo .tag b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
+.photo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FA36B;margin-right:8px;vertical-align:1px}
+
+/* Bandeau */
+.band{border-top:1px solid var(--l);border-bottom:1px solid var(--l);background:var(--w)}
+.band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.band div{padding:28px 24px;font-size:15px;color:var(--tm)}
+.band div+div{border-left:1px solid var(--l)}
+.band b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;color:var(--t);margin-bottom:2px}
+
+/* Sections */
+section{padding:104px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:14px 0 0}
+.sh p{max-width:26em;color:var(--tm);margin:0}
+
+/* Projets */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--w);border:1px solid var(--l);border-radius:24px;padding:30px;display:flex;flex-direction:column;min-height:400px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(20,32,26,.08)}
+.card.main{background:var(--gd);color:#fff;border-color:var(--gd)}
+.pill{align-self:flex-start;font-size:12px;font-weight:500;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--cr);color:var(--g)}
+.card.main .pill{background:rgba(255,213,107,.16);color:var(--y)}
+.card h3{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:40px;letter-spacing:-.03em;line-height:1;margin:34px 0 6px}
+.role{font-size:14px;color:var(--tm);margin:0 0 20px}
+.card.main .role{color:rgba(255,255,255,.65)}
+.card p.d{margin:0 0 24px;font-size:16px}
+.card.main p.d{color:rgba(255,255,255,.86)}
+.card .go{margin-top:auto;font-weight:500;font-size:15px;text-decoration:none;color:var(--g);display:inline-flex;gap:8px;align-items:center}
+.card.main .go{color:var(--y)}
+.card .go.off{color:var(--tm);font-weight:400}
+
+/* Parcours */
+.story{background:var(--w);border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}
+.story .intro p{color:var(--tm)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:26px 0;border-top:1px solid var(--l)}
+.steps li:last-child{border-bottom:1px solid var(--l)}
+.steps .n{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--g);padding-top:4px}
+.steps h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--tm);font-size:16px}
+
+/* Valeurs */
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.values h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:23px;margin:18px 0 10px;letter-spacing:-.01em}
+.values p{margin:0;color:var(--tm);font-size:16px}
+.values .bar{width:36px;height:3px;background:var(--y);border-radius:2px}
+
+/* Contact */
+.contact{background:var(--gd);color:#fff;border-radius:32px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end}
+.contact h2{color:#fff}
+.contact h2 em{color:var(--y)}
+.contact p{color:rgba(255,255,255,.75);margin:18px 0 0;max-width:30em}
+.contact .links{display:flex;flex-direction:column;gap:12px}
+.contact .btn.p{background:var(--y);color:var(--gd);justify-content:center}
+.contact .btn.s{background:transparent;border-color:rgba(255,255,255,.22);color:#fff;justify-content:center}
+footer{padding:40px 0 56px;font-size:14px;color:var(--tm)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--g)}
+
+@media (max-width:960px){
+  .hero{padding:40px 0 64px}
+  .hero .wrap,.story .wrap,.contact{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:44px}
+  .photo{max-width:460px}
+  .photo .tag{left:16px}
+  .projects,.values{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:0}
+  .sh{flex-direction:column;align-items:start}
+  .story .wrap{gap:32px}
+  section{padding:72px 0}
+  .contact{padding:48px 28px}
+}
+@media (max-width:640px){
+  nav a:not(.cta){display:none}
+  .band .wrap{grid-template-columns:minmax(0,1fr)}
+  .band div+div{border-left:0;border-top:1px solid var(--l)}
+  .lead{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Jason <em>Marinho</em></a>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a class="cta" href="#contact">Me contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Entrepreneur, location courte durée</span>
+        <h1>Je construis des outils pour que les hôtes <em>gardent la main.</em></h1>
+        <p class="lead">Hôte avant d'être entrepreneur, j'ai passé quatre ans sur le terrain de la location courte durée. Aujourd'hui, je crée des services qui rendent les hôtes plus libres : moins dépendants des plateformes, mieux organisés, mieux entourés.</p>
+        <div class="btns">
+          <a class="btn p" href="#projets">Voir mes projets <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn s" href="#contact">Me contacter</a>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/jason-driing-location-sanscommission/" rel="noopener" target="_blank">LinkedIn</a>
+          <a href="https://www.instagram.com/jason_marinho" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/jasonmarinholcd" rel="noopener" target="_blank">Facebook</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="img/jason.webp" width="800" height="800" alt="Jason Marinho, à son bureau">
+        <div class="tag"><b>Jason Marinho</b><span class="dot"></span>Co-fondateur de Driing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div><b>4 ans</b>sur le terrain en location courte durée</div>
+      <div><b>3 projets</b>Driing, Pilhôte et Bonchoeur</div>
+      <div><b>Indépendant</b>conçu et construit en France</div>
+    </div>
+  </div>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="kicker">Projets</span>
+          <h2>Ce que je <em>construis</em></h2>
+        </div>
+        <p>Chaque projet part d'un problème que j'ai vécu moi-même comme hôte.</p>
+      </div>
+      <div class="projects">
+        <article class="card main">
+          <span class="pill">En activité</span>
+          <h3>Driing</h3>
+          <p class="role">Co-fondateur</p>
+          <p class="d">La plateforme de réservation directe sans commission et de livrets d'accueil digitaux. Pour que les hôtes reçoivent leurs voyageurs sans passer par les grandes plateformes.</p>
+          <a class="go" href="https://driing.co" rel="noopener" target="_blank">Découvrir Driing <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="card">
+          <span class="pill">Bientôt</span>
+          <h3>Pilhôte</h3>
+          <p class="role">Fondateur</p>
+          <p class="d">L'espace de travail des hôtes : réservations, contrats et cautions, finances, formations, et un annuaire de photographes, d'équipes de ménage et de dépanneurs près de chez eux.</p>
+          <span class="go off">Bientôt disponible</span>
+        </article>
+        <article class="card">
+          <span class="pill">En préparation</span>
+          <h3>Bonchoeur</h3>
+          <p class="role">Prochain projet</p>
+          <p class="d">Un nouveau projet en préparation. J'en dirai plus ici au moment de son lancement.</p>
+          <span class="go off">À suivre</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours" class="story">
+    <div class="wrap">
+      <div class="intro">
+        <span class="kicker">Parcours</span>
+        <h2>De la galère <em>à la méthode</em></h2>
+        <p>Comme beaucoup d'hôtes, j'ai commencé sans vraiment savoir ce que je faisais : taux d'occupation aléatoire, dépendance totale à Airbnb, commissions qui mangent les marges. Je cherchais des réponses, je ne trouvais que du contenu générique.</p>
+        <p>Alors j'ai testé, raté, recommencé. Et j'ai construit les outils qui me manquaient.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h4>Hôte</h4><p>Quatre ans à gérer des logements en location courte durée, à apprendre sur le terrain ce qui marche vraiment.</p></div></li>
+        <li><span class="n">02</span><div><h4>Driing</h4><p>Avec mon associé, je co-fonde une plateforme de réservation directe, pour sortir de la dépendance aux commissions.</p></div></li>
+        <li><span class="n">03</span><div><h4>Accompagner les hôtes</h4><p>Formations, ressources et outils de gestion, en ligne sur jasonmarinho.com : je partage ce que j'ai testé moi-même.</p></div></li>
+        <li><span class="n">04</span><div><h4>Pilhôte</h4><p>Tout ce travail devient une marque à part entière, pensée pour durer et grandir avec les hôtes.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="kicker">Ma façon de travailler</span>
+          <h2>Ce qui guide <em>chaque projet</em></h2>
+        </div>
+      </div>
+      <div class="values">
+        <div><div class="bar"></div><h4>Honnêteté avant tout</h4><p>Je ne promets pas de résultats miraculeux. Je partage des méthodes concrètes, avec des exemples réels, bons et mauvais.</p></div>
+        <div><div class="bar"></div><h4>Le terrain, pas la théorie</h4><p>Tout ce que je construis vient de ce que j'ai vécu comme hôte ou de ce que me disent les hôtes que j'accompagne.</p></div>
+        <div><div class="bar"></div><h4>Un humain derrière</h4><p>Je réponds moi-même aux messages. Pas un robot, pas un assistant.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <span class="kicker" style="color:var(--y)">Contact</span>
+          <h2>Un projet, une idée, <em>une question ?</em></h2>
+          <p>Partenariat, presse, collaboration ou simple échange entre hôtes : j'aime discuter avec les gens qui font bouger la location courte durée.</p>
+        </div>
+        <div class="links">
+          <a class="btn p" href="mailto:contact@jasonmarinho.com">contact@jasonmarinho.com</a>
+          <a class="btn s" href="https://www.linkedin.com/in/jason-driing-location-sanscommission/" rel="noopener" target="_blank">Me suivre sur LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Jason Marinho</span>
+    <span><a href="https://jasonmarinho.com/mentions-legales">Mentions légales</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
