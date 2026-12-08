@@ -68,3 +68,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-03 · communes · Nice : dépose ta demande de changement d'usage avant le 21 décembre (https://www.nicecotedazur.org/wp-content/uploads/2026/08/Avis-au-public-changement-usage-nice-quotas-15.08.2026.pdf)
 - 2026-12-06 · plateformes · Booking.com collecte la taxe de séjour en ligne depuis le 1er décembre · pour menage (https://www.ghr.fr/europe-numerique/plateformes-en-ligne/hotels/booking-com-la-collecte-automatique-des-frais-par-personne-notamment-de-la-taxe)
 - 2026-12-07 · fiscalite · Mise à jour PLF 2027 : amortissement LMNP, Sénat vote le 29 novembre (https://www.legifiscal.fr/actualites-fiscales/4747-plf-2027-senat-epargne-plafonnement-amortissements-locations-lmnp-commencees-octobre-2026.html)
+- 2026-12-08 · communes · Nantes : résidence principale limitée à 90 nuits dès le 1er janvier 2027 (https://kohenavocats.fr/2026/12/01/location-courte-duree-nantes-90-jours-residence-principale-2027/)
