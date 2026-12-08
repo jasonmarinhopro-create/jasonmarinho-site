@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jason Marinho, entrepreneur en location courte durée</title>
-<meta name="description" content="Je construis des outils pour les hôtes de location courte durée. Co-fondateur de Driing, créateur de Pilhôte. Mon parcours et mes projets.">
+<title>Jason Marinho, entrepreneur</title>
+<meta name="description" content="Entrepreneur depuis 2020 : Driing, Pilhôte, Bonchoeur et les projets à venir. Mon parcours et ce que je construis.">
 <link rel="canonical" href="https://jasonmarinho.com/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jason Marinho">
-<meta property="og:description" content="Entrepreneur en location courte durée. Co-fondateur de Driing, créateur de Pilhôte.">
+<meta property="og:description" content="Entrepreneur depuis 2020 : Driing, Pilhôte, Bonchoeur et les projets à venir.">
 <meta property="og:image" content="https://jasonmarinho.com/img/jason.webp">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="img/favicon.webp" type="image/webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-normal-300-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/outfit-normal-400-latin.woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jason Marinho","url":"https://jasonmarinho.com/","image":"https://jasonmarinho.com/img/jason.webp","jobTitle":"Entrepreneur, location courte durée","worksFor":[{"@type":"Organization","name":"Driing","url":"https://driing.co"}],"sameAs":["https://www.linkedin.com/in/jason-driing-location-sanscommission/","https://www.instagram.com/jason_marinho","https://www.facebook.com/jasonmarinholcd"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jason Marinho","url":"https://jasonmarinho.com/","image":"https://jasonmarinho.com/img/jason.webp","jobTitle":"Entrepreneur","worksFor":[{"@type":"Organization","name":"Driing","url":"https://driing.co"}],"sameAs":["https://www.linkedin.com/in/jason-driing-location-sanscommission/","https://www.instagram.com/jason_marinho","https://www.facebook.com/jasonmarinholcd"]}
 </script>
 <style>
 @font-face{font-family:Fraunces;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/fraunces-normal-300-latin.woff2) format('woff2')}
@@ -94,6 +94,15 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(2rem,3.6vw
 .card.main .go{color:var(--y)}
 .card .go.off{color:var(--tm);font-weight:400}
 
+.card .dom{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tm);margin:22px 0 0}
+.card.main .dom{color:rgba(255,255,255,.55)}
+.card .dom+h3{margin-top:8px}
+/* Labo */
+.labo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.idea{border:1px dashed #CFC9BA;border-radius:20px;padding:24px;background:transparent}
+.idea .pill{background:#fff}
+.idea h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;margin:18px 0 6px;letter-spacing:-.01em}
+.idea p{margin:0;color:var(--tm);font-size:15px}
 /* Parcours */
 .story{background:var(--w);border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
 .story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}
@@ -131,6 +140,7 @@ footer a:hover{color:var(--g)}
   .photo{max-width:460px}
   .photo .tag{left:16px}
   .projects,.values{grid-template-columns:minmax(0,1fr)}
+  .labo{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{min-height:0}
   .sh{flex-direction:column;align-items:start}
   .story .wrap{gap:32px}
@@ -142,16 +152,17 @@ footer a:hover{color:var(--g)}
   .band .wrap{grid-template-columns:minmax(0,1fr)}
   .band div+div{border-left:0;border-top:1px solid var(--l)}
   .lead{font-size:17px}
+  .labo{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
     <a class="brand" href="#">Jason <em>Marinho</em></a>
     <nav>
       <a href="#projets">Projets</a>
+      <a href="#labo">Et après</a>
       <a href="#parcours">Parcours</a>
       <a class="cta" href="#contact">Me contacter</a>
     </nav>
@@ -162,9 +173,9 @@ footer a:hover{color:var(--g)}
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="kicker">Entrepreneur, location courte durée</span>
-        <h1>Je construis des outils pour que les hôtes <em>gardent la main.</em></h1>
-        <p class="lead">Hôte avant d'être entrepreneur, j'ai passé quatre ans sur le terrain de la location courte durée. Aujourd'hui, je crée des services qui rendent les hôtes plus libres : moins dépendants des plateformes, mieux organisés, mieux entourés.</p>
+        <span class="kicker">Entrepreneur</span>
+        <h1>J'aime lancer des projets <em>et les faire vivre.</em></h1>
+        <p class="lead">Entrepreneur depuis ma sortie d'école en 2020, je crée des projets qui partent d'un besoin réel. Aujourd'hui la location courte durée et le patrimoine, demain sans doute d'autres terrains de jeu. Ce site les rassemble tous.</p>
         <div class="btns">
           <a class="btn p" href="#projets">Voir mes projets <span aria-hidden="true">&rarr;</span></a>
           <a class="btn s" href="#contact">Me contacter</a>
@@ -177,16 +188,16 @@ footer a:hover{color:var(--g)}
       </div>
       <div class="photo">
         <img src="img/jason.webp" width="800" height="800" alt="Jason Marinho, à son bureau">
-        <div class="tag"><b>Jason Marinho</b><span class="dot"></span>Co-fondateur de Driing</div>
+        <div class="tag"><b>Jason Marinho</b><span class="dot"></span>Entrepreneur depuis 2020</div>
       </div>
     </div>
   </div>
 
   <div class="band">
     <div class="wrap">
-      <div><b>4 ans</b>sur le terrain en location courte durée</div>
-      <div><b>3 projets</b>Driing, Pilhôte et Bonchoeur</div>
-      <div><b>Indépendant</b>conçu et construit en France</div>
+      <div><b>Depuis 2020</b>entrepreneur, à mon compte</div>
+      <div><b>3 projets</b>en activité ou en préparation</div>
+      <div><b>Indépendant</b>tout est conçu et construit en France</div>
     </div>
   </div>
 
@@ -197,30 +208,52 @@ footer a:hover{color:var(--g)}
           <span class="kicker">Projets</span>
           <h2>Ce que je <em>construis</em></h2>
         </div>
-        <p>Chaque projet part d'un problème que j'ai vécu moi-même comme hôte.</p>
+        <p>Des sujets différents, une même envie : construire quelque chose d'utile, puis le faire grandir.</p>
       </div>
       <div class="projects">
+        <!-- Pour ajouter un projet : copier un bloc <article> et changer les textes. -->
         <article class="card main">
           <span class="pill">En activité</span>
+          <p class="dom">Location courte durée</p>
           <h3>Driing</h3>
           <p class="role">Co-fondateur</p>
-          <p class="d">La plateforme de réservation directe sans commission et de livrets d'accueil digitaux. Pour que les hôtes reçoivent leurs voyageurs sans passer par les grandes plateformes.</p>
+          <p class="d">La plateforme de réservation directe sans commission et de livrets d'accueil digitaux, pour que les hôtes reçoivent leurs voyageurs sans dépendre des grandes plateformes.</p>
           <a class="go" href="https://driing.co" rel="noopener" target="_blank">Découvrir Driing <span aria-hidden="true">&rarr;</span></a>
         </article>
         <article class="card">
           <span class="pill">Bientôt</span>
+          <p class="dom">Location courte durée</p>
           <h3>Pilhôte</h3>
           <p class="role">Fondateur</p>
-          <p class="d">L'espace de travail des hôtes : réservations, contrats et cautions, finances, formations, et un annuaire de photographes, d'équipes de ménage et de dépanneurs près de chez eux.</p>
+          <p class="d">L'espace de travail des hôtes : réservations, contrats et cautions, finances, formations, et un annuaire de photographes, d'équipes de ménage et de dépanneurs.</p>
           <span class="go off">Bientôt disponible</span>
         </article>
         <article class="card">
           <span class="pill">En préparation</span>
+          <p class="dom">Patrimoine</p>
           <h3>Bonchoeur</h3>
-          <p class="role">Prochain projet</p>
-          <p class="d">Un nouveau projet en préparation. J'en dirai plus ici au moment de son lancement.</p>
+          <p class="role">Fondateur</p>
+          <p class="d">Un annuaire des églises et des monuments religieux chrétiens catholiques, pour les découvrir, les visiter et les faire connaître.</p>
           <span class="go off">À suivre</span>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="labo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <span class="kicker">Et après</span>
+          <h2>Les envies que je <em>garde dans un coin</em></h2>
+        </div>
+        <p>Pas encore des projets, plutôt des idées. Quand l'une d'elles verra le jour, elle aura sa place juste au-dessus.</p>
+      </div>
+      <div class="labo">
+        <div class="idea"><span class="pill">Déjà testé</span><h4>Le stream</h4><p>J'ai déjà streamé sur Twitch, et l'envie de reprendre est toujours là.</p></div>
+        <div class="idea"><span class="pill">Une idée</span><h4>Un podcast</h4><p>Des conversations avec des gens qui construisent des choses.</p></div>
+        <div class="idea"><span class="pill">Une idée</span><h4>Un jeu de société</h4><p>Créer un jeu, des règles à la boîte.</p></div>
+        <div class="idea"><span class="pill">Une idée</span><h4>Une chanson</h4><p>Parce qu'entreprendre, c'est aussi oser sortir de sa case.</p></div>
       </div>
     </div>
   </section>
@@ -229,15 +262,15 @@ footer a:hover{color:var(--g)}
     <div class="wrap">
       <div class="intro">
         <span class="kicker">Parcours</span>
-        <h2>De la galère <em>à la méthode</em></h2>
-        <p>Comme beaucoup d'hôtes, j'ai commencé sans vraiment savoir ce que je faisais : taux d'occupation aléatoire, dépendance totale à Airbnb, commissions qui mangent les marges. Je cherchais des réponses, je ne trouvais que du contenu générique.</p>
-        <p>Alors j'ai testé, raté, recommencé. Et j'ai construit les outils qui me manquaient.</p>
+        <h2>Apprendre <em>en faisant</em></h2>
+        <p>Je n'ai jamais attendu d'avoir toutes les réponses pour me lancer. Je teste, je rate, j'ajuste, et je recommence.</p>
+        <p>Chacun de mes projets est né d'un problème que j'ai rencontré moi-même.</p>
       </div>
       <ol class="steps">
-        <li><span class="n">01</span><div><h4>Hôte</h4><p>Quatre ans à gérer des logements en location courte durée, à apprendre sur le terrain ce qui marche vraiment.</p></div></li>
-        <li><span class="n">02</span><div><h4>Driing</h4><p>Avec mon associé, je co-fonde une plateforme de réservation directe, pour sortir de la dépendance aux commissions.</p></div></li>
-        <li><span class="n">03</span><div><h4>Accompagner les hôtes</h4><p>Formations, ressources et outils de gestion, en ligne sur jasonmarinho.com : je partage ce que j'ai testé moi-même.</p></div></li>
-        <li><span class="n">04</span><div><h4>Pilhôte</h4><p>Tout ce travail devient une marque à part entière, pensée pour durer et grandir avec les hôtes.</p></div></li>
+        <li><span class="n">2020</span><div><h4>Sortie d'école, premier statut</h4><p>Je me lance à mon compte, avec l'envie de construire mes propres projets.</p></div></li>
+        <li><span class="n">LCD</span><div><h4>Hôte sur le terrain</h4><p>Quatre ans à gérer des logements en location courte durée et à apprendre ce qui marche vraiment.</p></div></li>
+        <li><span class="n">Driing</span><div><h4>Co-fondateur</h4><p>Avec mon associé, je co-fonde une plateforme de réservation directe pour sortir les hôtes de la dépendance aux commissions.</p></div></li>
+        <li><span class="n">Demain</span><div><h4>Pilhôte, Bonchoeur et la suite</h4><p>Mes outils pour les hôtes deviennent une marque à part entière, et de nouveaux projets prennent forme.</p></div></li>
       </ol>
     </div>
   </section>
@@ -251,9 +284,9 @@ footer a:hover{color:var(--g)}
         </div>
       </div>
       <div class="values">
-        <div><div class="bar"></div><h4>Honnêteté avant tout</h4><p>Je ne promets pas de résultats miraculeux. Je partage des méthodes concrètes, avec des exemples réels, bons et mauvais.</p></div>
-        <div><div class="bar"></div><h4>Le terrain, pas la théorie</h4><p>Tout ce que je construis vient de ce que j'ai vécu comme hôte ou de ce que me disent les hôtes que j'accompagne.</p></div>
-        <div><div class="bar"></div><h4>Un humain derrière</h4><p>Je réponds moi-même aux messages. Pas un robot, pas un assistant.</p></div>
+        <div><div class="bar"></div><h4>Partir d'un vrai besoin</h4><p>Je ne lance rien pour la beauté du geste. Chaque projet répond à un problème que j'ai vu ou vécu.</p></div>
+        <div><div class="bar"></div><h4>Construire, tester, ajuster</h4><p>Une première version vite, puis on améliore avec les retours de ceux qui l'utilisent.</p></div>
+        <div><div class="bar"></div><h4>Rester accessible</h4><p>Je réponds moi-même aux messages. Derrière chaque projet, il y a quelqu'un.</p></div>
       </div>
     </div>
   </section>
@@ -264,7 +297,7 @@ footer a:hover{color:var(--g)}
         <div>
           <span class="kicker" style="color:var(--y)">Contact</span>
           <h2>Un projet, une idée, <em>une question ?</em></h2>
-          <p>Partenariat, presse, collaboration ou simple échange entre hôtes : j'aime discuter avec les gens qui font bouger la location courte durée.</p>
+          <p>Partenariat, presse, collaboration ou simple envie d'échanger : j'aime discuter avec les gens qui construisent des choses.</p>
         </div>
         <div class="links">
           <a class="btn p" href="mailto:contact@jasonmarinho.com">contact@jasonmarinho.com</a>
