@@ -37,7 +37,12 @@ interface Props {
   tablesReady: boolean
 }
 
-type Seg = { t: 'text'; v: string } | { t: 'fill'; v: string } | { t: 'var'; v: string }
+// 'typed' : trou rempli à la main. Il reste un champ du cadre « À compléter »
+// (sinon le champ disparaissait dès la première lettre tapée).
+type Seg = { t: 'text'; v: string } | { t: 'fill'; v: string } | { t: 'typed'; v: string; key: string } | { t: 'var'; v: string }
+
+/** Au-delà, le message est long : texte plus serré et cadre de hauteur fixe */
+const LONG_MESSAGE = 700
 
 const PRENOM_VAR = /^\[(pr[ée]nom|first name)\]$/i
 /** Variables qu'on peut garder une fois pour toutes dans la fiche logement */
@@ -73,6 +78,7 @@ export default function MessagesView(p: Props) {
   const [typed, setTyped] = useState<Record<string, Record<string, string>>>({})
   const [copied, setCopied] = useState(false)
   const [showAll, setShowAll] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const [notice, setNotice] = useState<{ text: string; undo?: MessageItem } | null>(null)
 
   const tplByTitle = useMemo(() => new Map(p.templates.map(t => [t.title, t])), [p.templates])
@@ -112,7 +118,7 @@ export default function MessagesView(p: Props) {
       if (!/^\[[^\]]+\]$/.test(part)) return { t: 'text', v: part }
       const auto = map[part.toLowerCase()]
       if (auto) return { t: 'fill', v: auto }
-      if (mine[part]?.trim()) return { t: 'fill', v: mine[part].trim() }
+      if (mine[part]?.trim()) return { t: 'typed', v: mine[part].trim(), key: part }
       return { t: 'var', v: part }
     })
     return { segs, logement }
@@ -120,10 +126,18 @@ export default function MessagesView(p: Props) {
 
   const textOf = (segs: Seg[]) => segs.map(s => s.v).join('')
   const missingOf = (segs: Seg[]) => [...new Set(segs.filter(s => s.t === 'var').map(s => s.v))]
+  /** Champs du cadre « À compléter » : les trous, vides ou déjà tapés */
+  const fieldsOf = (segs: Seg[]) => [...new Set(segs.flatMap(s => s.t === 'var' ? [s.v] : s.t === 'typed' ? [s.key] : []))]
+  /** Version anglaise disponible pour ce message ? */
+  function hasEnglish(it: MessageItem): boolean {
+    const t = templateFor(it)
+    return !!t && !!(custoById.get(t.id)?.content_en?.trim() || t.corps_en)
+  }
+  const langFor = (it: MessageItem): 'fr' | 'en' => (lang === 'en' && hasEnglish(it) ? 'en' : 'fr')
 
   async function copy(it: MessageItem) {
     const t = templateFor(it)
-    const text = editing === it.id ? edited : textOf(segmentsFor(it, lang).segs)
+    const text = editing === it.id ? edited : textOf(segmentsFor(it, langFor(it)).segs)
     try { await navigator.clipboard.writeText(text) } catch { return }
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
@@ -136,6 +150,7 @@ export default function MessagesView(p: Props) {
     setNotice(value ? { text: `Message à ${it.stay.prenom ?? 'ton voyageur'} marqué envoyé.`, undo: it } : null)
     if (value && selectedId === it.id) setSelectedId(null)
     setEditing(null)
+    setExpanded(false)
     startTransition(async () => {
       const res = await markMessageSent(it.stay.key, it.moment, value)
       if (res.error) {
@@ -226,7 +241,7 @@ export default function MessagesView(p: Props) {
                         type="button"
                         key={it.id}
                         className={`ms-row${on ? ' on' : ''}`}
-                        onClick={() => { setSelectedId(it.id); setEditing(null); if (window.matchMedia('(max-width: 1099px)').matches) document.getElementById('ms-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+                        onClick={() => { setSelectedId(it.id); setEditing(null); setExpanded(false); if (window.matchMedia('(max-width: 1099px)').matches) document.getElementById('ms-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
                       >
                         <span style={{ ...s.avatar, ...(on ? s.avatarOn : {}) }}>{(it.stay.prenom ?? it.stay.logementNom).trim().charAt(0).toUpperCase()}</span>
                         <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -264,11 +279,13 @@ export default function MessagesView(p: Props) {
         <div className="ms-side">
           {selected && (() => {
             const t = templateFor(selected)
-            const { segs, logement } = segmentsFor(selected, lang)
-            const missing = missingOf(segs)
+            const l = langFor(selected)
+            const { segs, logement } = segmentsFor(selected, l)
+            const missing = fieldsOf(segs)
+            const long = textOf(segs).length > LONG_MESSAGE
             const m = MOMENT_BY_KEY[selected.moment]
             const options = m.titles.map((title, i) => ({ t: tplByTitle.get(title), label: m.labels[i] })).filter(o => !!o.t) as Array<{ t: Tpl; label: string }>
-            const hasEn = !!t && !!(custoById.get(t.id)?.content_en?.trim() || t.corps_en)
+            const hasEn = hasEnglish(selected)
             const filledFrom = [logement?.adresse && 'adresse', logement?.code_acces && 'code', (logement?.wifi_nom || logement?.wifi_mdp) && 'Wi-Fi', selected.stay.prenom && 'prénom'].filter(Boolean)
             const isEditing = editing === selected.id
             return (
@@ -279,34 +296,44 @@ export default function MessagesView(p: Props) {
                     <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{selected.stay.prenom ?? 'Ton voyageur'}, {m.label.toLowerCase()}</div>
                     <div style={s.rowMeta}>{selected.stay.logementNom} · {stayStatus(selected.stay, p.today)}</div>
                   </div>
+                  <div style={s.lang} role="group" aria-label="Langue du message">
+                    <button type="button" className={`ms-lang${l === 'fr' ? ' on' : ''}`} onClick={() => { setLang('fr'); setEditing(null) }}>FR</button>
+                    <button
+                      type="button" className={`ms-lang${l === 'en' ? ' on' : ''}`} disabled={!hasEn}
+                      title={hasEn ? 'Version anglaise' : 'Pas encore de version anglaise pour ce message'}
+                      onClick={() => { setLang('en'); setEditing(null) }}
+                    >EN</button>
+                  </div>
                   <button type="button" style={s.linkBtn} onClick={() => { if (isEditing) setEditing(null); else { setEditing(selected.id); setEdited(textOf(segs)) } }}>
                     <PencilSimple size={13} weight="bold" /> {isEditing ? 'Annuler' : 'Modifier'}
                   </button>
                 </div>
 
-                {(options.length > 1 || hasEn) && (
+                {options.length > 1 && (
                   <div style={s.segmented} role="group" aria-label="Version du message">
-                    {options.length > 1 && options.map(o => {
-                      const on = t?.id === o.t.id && lang === 'fr'
-                      return (
-                        <button key={o.t.id} type="button" className={`ms-seg${on ? ' on' : ''}`} onClick={() => { setLang('fr'); if (t?.id !== o.t.id) updateMoment(selected.moment, { template_id: o.t.id }) }}>
-                          {o.label}
-                        </button>
-                      )
-                    })}
-                    {options.length <= 1 && <button type="button" className={`ms-seg${lang === 'fr' ? ' on' : ''}`} onClick={() => setLang('fr')}>En français</button>}
-                    {hasEn && <button type="button" className={`ms-seg${lang === 'en' ? ' on' : ''}`} onClick={() => { setLang('en'); setEditing(null) }}>En anglais</button>}
+                    {options.map(o => (
+                      <button key={o.t.id} type="button" className={`ms-seg${t?.id === o.t.id ? ' on' : ''}`} onClick={() => { if (t?.id !== o.t.id) updateMoment(selected.moment, { template_id: o.t.id }) }}>
+                        {o.label}
+                      </button>
+                    ))}
                   </div>
                 )}
 
                 {isEditing ? (
-                  <textarea value={edited} onChange={e => setEdited(e.target.value)} rows={12} style={s.textarea} aria-label="Texte du message" />
+                  <textarea value={edited} onChange={e => setEdited(e.target.value)} className="ms-edit" style={s.textarea} aria-label="Texte du message" />
                 ) : (
-                  <div style={s.letter}>
-                    {segs.length === 0 ? 'Ce modèle n’est pas disponible pour le moment.' : segs.map((sg, i) =>
-                      sg.t === 'text' ? <span key={i}>{sg.v}</span>
-                        : sg.t === 'fill' ? <strong key={i} style={s.filled}>{sg.v}</strong>
-                          : <span key={i} style={s.hole}>{sg.v}</span>,
+                  <div>
+                    <div className={`ms-letter${long ? ' long' : ''}${long && !expanded ? ' capped' : ''}`} style={s.letter}>
+                      {segs.length === 0 ? 'Ce modèle n’est pas disponible pour le moment.' : segs.map((sg, i) =>
+                        sg.t === 'text' ? <span key={i}>{sg.v}</span>
+                          : sg.t === 'var' ? <span key={i} style={s.hole}>{sg.v}</span>
+                            : <strong key={i} style={s.filled}>{sg.v}</strong>,
+                      )}
+                    </div>
+                    {long && (
+                      <button type="button" style={{ ...s.linkBtn, marginTop: 8 }} onClick={() => setExpanded(e => !e)}>
+                        {expanded ? 'Réduire le message' : 'Lire tout le message'}
+                      </button>
                     )}
                   </div>
                 )}
@@ -464,6 +491,13 @@ const CSS = `
 .ms-row:hover { background: var(--tile-bg); border-radius: 14px; }
 .ms-row.on { background: var(--accent-bg); border-radius: 14px; box-shadow: inset 0 0 0 2px var(--accent-text); border-bottom-color: transparent; }
 .ms-seg { flex: 1; min-width: 0; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid transparent; background: transparent; font: inherit; font-size: 13px; color: var(--text-3); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-lang { height: 28px; min-width: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid transparent; background: transparent; font: inherit; font-size: 12px; font-weight: 700; color: var(--text-3); cursor: pointer; }
+.ms-lang.on { background: var(--panel-bg); border: 1px solid var(--line-soft); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.ms-lang:disabled { opacity: .4; cursor: not-allowed; }
+.ms-letter.long { font-size: 15px !important; line-height: 1.62 !important; }
+.ms-letter.capped { max-height: 420px; overflow: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); padding-bottom: 40px !important; }
+.ms-edit { height: 420px; }
+@media (max-width: 640px) { .ms-letter.capped { max-height: 360px; } .ms-edit { height: 360px; } }
 .ms-seg.on { background: var(--panel-bg); border: 1px solid var(--line-soft); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 .ms-copy { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; border: 1px solid var(--accent-text); background: var(--accent-text); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .ms-sent { height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel-bg); color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -498,11 +532,12 @@ const s: Record<string, React.CSSProperties> = {
   listFoot: { marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-3)' },
   footLink: { fontSize: 13, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none' },
   detail: { display: 'flex', flexDirection: 'column', gap: 14, scrollMarginTop: 'calc(var(--header-h, 64px) + 10px)' },
+  lang: { display: 'flex', gap: 2, padding: 3, background: 'var(--tile-bg)', borderRadius: 10, flexShrink: 0 },
   segmented: { display: 'flex', gap: 4, padding: 4, background: 'var(--tile-bg)', borderRadius: 12 },
   letter: { fontFamily: 'var(--font-fraunces), serif', fontSize: 16.5, lineHeight: 1.75, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: '4px 2px' },
   filled: { fontWeight: 500, color: 'var(--accent-text)', borderBottom: '2px solid #FFD56B' },
   hole: { background: 'rgba(255,213,107,.3)', borderRadius: 5, padding: '0 4px', fontFamily: 'var(--font-outfit), sans-serif', fontSize: 14 },
-  textarea: { width: '100%', boxSizing: 'border-box', minHeight: 240, padding: '14px 16px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--tile-bg)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 14, lineHeight: 1.6, resize: 'vertical', outline: 'none' },
+  textarea: { width: '100%', boxSizing: 'border-box', minHeight: 200, padding: '14px 16px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--tile-bg)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 14, lineHeight: 1.6, resize: 'vertical', outline: 'none' },
   fillBox: { display: 'flex', flexDirection: 'column', gap: 8, padding: 14, borderRadius: 12, background: 'var(--tile-bg)' },
   fillRow: { display: 'flex', alignItems: 'center', gap: 10 },
   fillLbl: { width: 120, flexShrink: 0, fontSize: 12.5, color: 'var(--text-3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
