@@ -1879,8 +1879,11 @@ a { color: inherit; }
   /* Fenêtre « Installer l'app » retirée sur téléphone (Jason, 29/11/2026 : « pas belle ») :
      une carte discrète en haut de la page « Plus » la remplace (MobileMore.tsx) */
   html.jm-tabbar-on .jm-iw-root { display: none !important; }
-  html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 14px) !important; }
-  html.jm-tabbar-on .fv-sticky { bottom: var(--jm-tabbar-h) !important; padding-bottom: 14px !important; }
+  html.jm-tabbar-on .lrp { bottom: calc(var(--jm-tabbar-h) + 28px) !important; }
+  /* Bouton Commencer d'une formation : au-dessus du « + » qui dépasse de 20 px
+     (08/12/2026, Jason : « un texte caché sous le bouton + ») */
+  html.jm-tabbar-on .fv-sticky { bottom: calc(var(--jm-tabbar-h) + 22px) !important; padding-bottom: 6px !important; }
+  html.jm-tabbar-on .fv-fiche { padding-bottom: calc(130px + env(safe-area-inset-bottom)) !important; }
 }
 /* Défilement au doigt (29/11/2026, Jason : « l'écran ne veut pas descendre, ou
    avec difficulté ») : overflow-x hidden fait de .dash-main une zone qui
