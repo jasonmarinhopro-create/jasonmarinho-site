@@ -13,7 +13,7 @@ import {
 import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
 import type { Template, UserTemplateCustomization, UserPinnedTemplate } from '@/types'
 import type { LogementOption, NextContractInfo } from './page'
-import { infosPratiquesToFillMap } from '@/lib/logements/infos-pratiques'
+import { extractVariables, fmtDateFr, buildAutoFillMap, applyAutoFill } from '@/lib/messages/auto-fill'
 import { markStepIfNotYet } from '@/lib/onboarding/client'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 
@@ -103,11 +103,6 @@ function guessTimingBucket(label: string): TimingBucket | null {
   return null
 }
 
-function extractVariables(text: string): string[] {
-  const matches = text.match(/\[[^\]]+\]/g) ?? []
-  return [...new Set(matches)]
-}
-
 // Catégorisation des variables pour structurer le formulaire de remplissage.
 // Aide l'hôte à voir d'un coup d'œil ce qu'il doit fournir.
 type FillCategory = 'logement' | 'acces' | 'reseaux' | 'voyageur' | 'sejour' | 'pratique' | 'reco' | 'autre'
@@ -139,159 +134,6 @@ const CATEGORY_META: Record<FillCategory, { label: string; color: string }> = {
 // du logement sélectionné. Évite à l'hôte de re-saisir adresse/nom/ville à
 // chaque copie de gabarit. Les variables non auto-fillables (ex : description
 // libre, montants) restent à remplir dans le modal.
-function extractCityFromAdresse(adresse: string | null | undefined): string | null {
-  if (!adresse) return null
-  // Pattern le plus simple : dernière partie après une virgule, ou avant un code postal
-  const m = adresse.match(/(?:^|,\s*)([A-Za-zÀ-ÿ\s'-]+?)(?:\s+\d{4,5}|$)/)
-  if (m) return m[1].trim()
-  // Fallback : prend les derniers mots non-numériques
-  const tokens = adresse.split(/[,\s]+/).filter(Boolean)
-  for (let i = tokens.length - 1; i >= 0; i--) {
-    if (!/^\d+$/.test(tokens[i])) return tokens[i]
-  }
-  return null
-}
-
-function fmtDateFr(iso: string | null | undefined): string | null {
-  if (!iso) return null
-  try {
-    return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-  } catch { return null }
-}
-
-function nightsBetween(arr: string | null | undefined, dep: string | null | undefined): number | null {
-  if (!arr || !dep) return null
-  const a = new Date(arr + 'T12:00:00').getTime()
-  const d = new Date(dep + 'T12:00:00').getTime()
-  if (!isFinite(a) || !isFinite(d)) return null
-  return Math.max(0, Math.round((d - a) / 86400000))
-}
-
-function buildAutoFillMap(
-  logement: LogementOption | null,
-  nextContract: NextContractInfo | null,
-  hostFullName: string | null,
-): Record<string, string> {
-  const out: Record<string, string> = {}
-  const ville = extractCityFromAdresse(logement?.adresse)
-
-  // ── Variables logement ──
-  if (logement?.nom) {
-    out['[nom du logement]'] = logement.nom
-    out['[nom logement]'] = logement.nom
-    out['[location]'] = logement.nom
-    out['[property name]'] = logement.nom
-    out['[location name]'] = logement.nom
-    out['[nom de la chambre]'] = logement.nom
-  }
-  if (logement?.adresse) {
-    out['[adresse]'] = logement.adresse
-    out['[adresse complète]'] = logement.adresse
-    out['[address]'] = logement.adresse
-    out['[full address]'] = logement.adresse
-    out['[localisation]'] = logement.adresse
-    out['[location description]'] = logement.adresse
-  }
-  if (ville) {
-    out['[ville]'] = ville
-    out['[city]'] = ville
-  }
-
-  // ── Variables prochain voyageur (next contract) ──
-  if (nextContract?.locataire_prenom) {
-    out['[prénom]'] = nextContract.locataire_prenom
-    out['[first name]'] = nextContract.locataire_prenom
-    out['[name]'] = nextContract.locataire_prenom
-  }
-  const arr = fmtDateFr(nextContract?.date_arrivee)
-  const dep = fmtDateFr(nextContract?.date_depart)
-  if (arr) {
-    out['[date arrivée]'] = arr
-    out['[date début]'] = arr
-    out['[date]'] = arr
-  }
-  if (dep) {
-    out['[date départ]'] = dep
-    out['[date de départ]'] = dep
-    out['[date fin]'] = dep
-    out['[checkout date]'] = dep
-  }
-  const nuits = nightsBetween(nextContract?.date_arrivee, nextContract?.date_depart)
-  if (nuits !== null && nuits > 0) {
-    out['[x nuits]'] = `${nuits} nuit${nuits > 1 ? 's' : ''}`
-    out['[nombre nuits]'] = String(nuits)
-    out['[durée]'] = `${nuits} nuit${nuits > 1 ? 's' : ''}`
-  }
-
-  // ── Variables hôte (profile) ──
-  if (hostFullName) {
-    const firstName = hostFullName.split(/\s+/)[0] ?? hostFullName
-    out['[prénom propriétaire]'] = firstName
-    out['[host name]'] = hostFullName
-  }
-
-  // ── Colonnes pratiques DIRECTES déjà saisies sur la fiche logement
-  //    (heures, WiFi, code accès). Source de vérité prioritaire.
-  if (logement?.wifi_nom) {
-    out['[nom réseau]']    = logement.wifi_nom
-    out['[nom du réseau]'] = logement.wifi_nom
-    out['[wifi]']          = logement.wifi_nom
-    out['[wifi name]']     = logement.wifi_nom
-    out['[ssid]']          = logement.wifi_nom
-  }
-  if (logement?.wifi_mdp) {
-    out['[mot de passe]']      = logement.wifi_mdp
-    out['[mot de passe wifi]'] = logement.wifi_mdp
-    out['[password]']          = logement.wifi_mdp
-    out['[wifi password]']     = logement.wifi_mdp
-  }
-  if (logement?.code_acces) {
-    out['[code]']        = logement.code_acces
-    out['[code accès]']  = logement.code_acces
-    out['[code acces]']  = logement.code_acces
-    out['[code porte]']  = logement.code_acces
-    out['[door code]']   = logement.code_acces
-  }
-  if (logement?.heure_arrivee) {
-    out['[heure arrivée]']   = logement.heure_arrivee
-    out['[heure arrivee]']   = logement.heure_arrivee
-    out['[check-in time]']   = logement.heure_arrivee
-    out['[checkin time]']    = logement.heure_arrivee
-  }
-  if (logement?.heure_depart) {
-    out['[heure départ]']     = logement.heure_depart
-    out['[heure depart]']     = logement.heure_depart
-    out['[check-out time]']   = logement.heure_depart
-    out['[checkout time]']    = logement.heure_depart
-  }
-
-  // ── Infos pratiques ÉTENDUES (JSONB) : poubelles, restos, transports,
-  //    urgences, etc. Saisies dans la section "Infos pratiques" de la fiche.
-  if (logement?.infos_pratiques) {
-    Object.assign(out, infosPratiquesToFillMap(logement.infos_pratiques))
-  }
-
-  return out
-}
-
-// Applique l'auto-fill sur un texte, retourne le texte modifié + la liste des
-// variables qui n'ont PAS pu être auto-remplies (restent à remplir manuellement).
-function applyAutoFill(text: string, fillMap: Record<string, string>): {
-  filled: string
-  remaining: string[]
-} {
-  let filled = text
-  const allVars = extractVariables(text)
-  for (const v of allVars) {
-    const key = v.toLowerCase()
-    if (fillMap[key]) {
-      filled = filled.split(v).join(fillMap[key])
-    }
-  }
-  const remaining = extractVariables(filled)
-  return { filled, remaining }
-}
-
 type FilterKey = 'mes-messages' | 'all' | 'favorites' | TimingBucket
 
 // ── Props ─────────────────────────────────────────────────────────────────────

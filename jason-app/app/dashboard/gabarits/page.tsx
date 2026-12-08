@@ -5,6 +5,12 @@ import GabaritsClient from './GabaritsClient'
 import type { Template, UserTemplateCustomization, UserPinnedTemplate } from '@/types'
 import type { InfosPratiques } from '@/lib/logements/infos-pratiques'
 import GuideLinks from '@/components/guide/GuideLinks'
+import MessagesTabBar from './MessagesTabBar'
+import MessagesView from './MessagesView'
+import { loadMessagesData } from '@/lib/messages/load'
+import { MOMENTS } from '@/lib/messages/sequence'
+import { parisToday } from '@/lib/stripe/deposit-window'
+import { redirect } from 'next/navigation'
 
 export interface LogementOption {
   id: string
@@ -38,7 +44,7 @@ async function loadCustomizations(supabase: Awaited<ReturnType<typeof createClie
   return { data: (fallback.data ?? []) as UserTemplateCustomization[] }
 }
 
-export default async function GabaritsPage() {
+async function ModelesPage() {
   const [profile, supabase] = await Promise.all([getProfile(), createClient()])
   const userId = profile?.userId ?? null
   const today = new Date().toISOString().slice(0, 10)
@@ -97,6 +103,51 @@ export default async function GabaritsPage() {
         nextContractByLogement={nextContractByLogement}
         hostFullName={profile?.full_name ?? null}
         userId={userId}
+      />
+      <GuideLinks page="messages" />
+    </>
+  )
+}
+
+// « Mes messages » (08/12/2026, maquette validée par Jason) : par défaut les
+// messages à envoyer, tirés des réservations ; la bibliothèque des modèles
+// passe dans l'onglet « Tous les modèles » (?vue=modeles, ou ?cat= depuis
+// le calendrier).
+export default async function GabaritsPage({ searchParams }: { searchParams: { vue?: string; cat?: string } }) {
+  const modeles = searchParams.vue === 'modeles' || !!searchParams.cat
+  return (
+    <>
+      <MessagesTabBar vue={modeles ? 'modeles' : 'envoyer'} />
+      {modeles ? <ModelesPage /> : <EnvoyerPage />}
+    </>
+  )
+}
+
+async function EnvoyerPage() {
+  const [profile, supabase] = await Promise.all([getProfile(), createClient()])
+  if (!profile) redirect('/auth/login')
+  const today = parisToday()
+  const titles = new Set(MOMENTS.flatMap(m => m.titles))
+  const [catalog, data, { data: custData }] = await Promise.all([
+    getCachedTemplatesCatalog(),
+    loadMessagesData(supabase, profile.userId, today),
+    loadCustomizations(supabase, profile.userId),
+  ])
+  const templates = catalog
+    .filter(t => titles.has(t.title))
+    .map(t => ({ id: t.id, title: t.title, content: t.content, corps_en: t.corps_en ?? null }))
+  const ids = new Set(templates.map(t => t.id))
+  const customizations = (custData ?? [])
+    .filter(c => ids.has(c.template_id))
+    .map(c => ({ template_id: c.template_id, content: c.content, content_en: c.content_en ?? null }))
+  return (
+    <>
+      <MessagesView
+        today={today}
+        templates={templates}
+        customizations={customizations}
+        hostFullName={profile.full_name ?? null}
+        {...data}
       />
       <GuideLinks page="messages" />
     </>
