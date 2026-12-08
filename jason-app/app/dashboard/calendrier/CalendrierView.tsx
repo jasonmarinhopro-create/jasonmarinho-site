@@ -1521,6 +1521,13 @@ export default function CalendrierView({
                la bande de 8 px sous la carte, transparente, est remplie du fond du bloc */
             box-shadow: 0 -8px 0 0 var(--panel-bg, var(--bg));
           }
+          /* À traiter sur téléphone (08/12/2026, Jason : « Mes messages beaucoup trop gros ») :
+             icône seule, logement plus court, consigne de clic retirée */
+          .cal-al-hint, .cal-al-msg-t { display: none; }
+          .cal-al-msg { width: 32px; height: 32px; padding: 0 !important; justify-content: center; }
+          .cal-al-log { max-width: 34vw !important; }
+          /* 8 px d air au-dessus des jours de la semaine : la bande qui la colle sous le titre ne mange plus les boutons */
+          .cal-dow-sticky { margin-top: 8px !important; }
           /* Toucher : pas de sélection de texte ni de menu copier-coller à l appui long */
           .cal-months { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
           .cal-side { scroll-margin-top: calc(var(--header-h) + 8px); }
@@ -1757,7 +1764,7 @@ export default function CalendrierView({
               À traiter
               <span style={s.alertHeaderCount}>{urgentAlerts.length}</span>
             </span>
-            <span style={s.alertHeaderHint}>Clique pour voir · ✓ pour cocher</span>
+            <span style={s.alertHeaderHint} className="cal-al-hint">Clique pour voir · ✓ pour cocher</span>
           </div>
           <div style={s.alertItems}>
             {urgentAlerts.map((alert, i) => (
@@ -1778,7 +1785,7 @@ export default function CalendrierView({
                   style={s.alertItemMain}
                 >
                   <span style={{ ...s.alertDot, background: alert.color }} />
-                  <span style={s.alertLogement}>{alert.logement}</span>
+                  <span style={s.alertLogement} className="cal-al-log">{alert.logement}</span>
                   <span style={s.alertSep}>·</span>
                   <span style={s.alertLabel}>{alert.label}</span>
                   <span style={{ ...s.alertDays, color: alert.color }}>{alert.daysInfo}</span>
@@ -1793,10 +1800,12 @@ export default function CalendrierView({
                       prefetch={false} href={`/dashboard/gabarits?cat=${tpl.cat}${lid ? `&logement=${lid}` : ''}`}
                       onClick={e => e.stopPropagation()}
                       style={s.alertGabaritBtn}
+                      className="cal-al-msg"
                       title={`Ouvrir mes messages : ${tpl.label}`}
+                      aria-label={`Ouvrir mes messages : ${tpl.label}`}
                     >
-                      <ChatText size={12} weight="bold" />
-                      Mes messages
+                      <ChatText size={13} weight="bold" />
+                      <span className="cal-al-msg-t">Mes messages</span>
                     </Link>
                   )
                 })()}

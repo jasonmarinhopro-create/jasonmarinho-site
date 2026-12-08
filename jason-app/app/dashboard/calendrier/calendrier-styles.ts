@@ -605,10 +605,9 @@ export const s: Record<string, React.CSSProperties> = {
     marginLeft: 'auto',
   },
   alertCheckBtn: {
-    width: '36px',
+    width: '32px', height: '32px', alignSelf: 'center',
     background: 'transparent',
-    border: 'none',
-    borderLeft: '1px solid var(--border)',
+    border: '1px solid var(--line-soft)', borderRadius: '10px',
     color: 'var(--accent-text)',
     fontSize: '14px', fontWeight: 700,
     cursor: 'pointer',
@@ -629,6 +628,8 @@ export const s: Record<string, React.CSSProperties> = {
     flexShrink: 0,
     fontFamily: 'inherit',
     marginRight: '6px',
+    alignSelf: 'center',
+    height: '28px',
   },
   alertOk: {
     display: 'flex', alignItems: 'center', gap: '10px',
