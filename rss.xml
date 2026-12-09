@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Panne de chauffage dans ta LCD en hiver : la procédure en 6 étapes pour sauver l&apos;arrivée du voyageur</title>
+      <link>https://jasonmarinho.com/blog/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Chaudière, radiateur ou poêle en panne pendant un séjour : 6 étapes pour réagir vite, trouver un dépanneur, offrir un plan B et éviter l&apos;avis 1 étoile.</description>
+      <category>Expérience</category>
+    </item>
     <item>
       <title>Creux de janvier en LCD : 7 règles pour sauver ton taux d&apos;occupation après les fêtes</title>
       <link>https://jasonmarinho.com/blog/creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 26 Aug 2026 08:00:00 GMT</pubDate>
       <description>Check-out 11 h, check-in 15 h : 7 règles pour organiser un turnover LCD le même jour sans épuiser ton équipe ménage ni décevoir un voyageur pressé.</description>
       <category>Expérience</category>
-    </item>
-    <item>
-      <title>Décla.fr : déclarer sa LMNP seul sans expert-comptable en 2026</title>
-      <link>https://jasonmarinho.com/blog/declarer-lmnp-sans-expert-comptable-decla-fr</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/declarer-lmnp-sans-expert-comptable-decla-fr</guid>
-      <pubDate>Mon, 24 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Faire ta liasse LMNP (2031 et 2033) seul avec Décla.fr en 2026 : prix, étapes, limites et réforme de la plus-value, comparé à un comptable. Sourcé.</description>
-      <category>Fiscalité</category>
     </item>
   </channel>
 </rss>
