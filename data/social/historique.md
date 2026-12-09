@@ -4,8 +4,9 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-09 04:44 UTC.
+Mis à jour le 2026-12-09 10:38 UTC.
 
+- 2026-12-10 · stories (4 écrans) · stories-cheque-cadeau-noel · FB - · IG - · stories FB pending IG pending · « Stories : Et si ton logement finissait sous le sapin ? / Au tarif plein, sans remise / Sur le bon, écris clair »
 - 2026-12-09 · reel · reveillon-31-cadrer-soiree · FB pending · IG pending · stories FB pending IG pending · « Le 31 décembre, ton logement ne devient pas une salle des fêtes. »
 - 2026-12-08 · stories (4 écrans) · stories-menage-reims-fiche-gratuite · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Un hôte cherche une équipe de ménage à Reims / Ta fiche, gratuite / 39,98 € TTC par an, bloqué à vie »
 - 2026-12-07 · photo · photographe-statistiques-fiche · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? »
