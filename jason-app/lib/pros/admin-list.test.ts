@@ -4,6 +4,14 @@ import { toAdminPro, filterPros, sortPros, prosKpis, buildDemandes, buildActivit
 const base = { id: '1', full_name: 'Camille Durand', pseudo: null, email: 'c@x.fr', ville: 'Lyon', villes_couvertes: ['lyon', 'villeurbanne'], tier: 'fondateur', status: 'active', slug: 'camille', created_at: '2026-10-01T10:00:00Z', views_count: 40, contacts_count: 3, instagram_clicks_count: 2, stripe_subscription_status: 'active' }
 
 describe('toAdminPro', () => {
+  it('fiche active mais incomplète : « incomplete » avec ce qui manque', () => {
+    const p = toAdminPro('cleaner', { ...base, tier: 'gratuit', stripe_subscription_status: null, fiche_complete: false, dispense_fiche_complete: false, bio: '', prenom: 'A', nom: 'B', telephone_e164: '+33600000000', siret_verifie_at: '2026-12-09', logo_url: null, portfolio_photos: [] })
+    expect(p.etat).toBe('incomplete')
+    expect(p.manques).toEqual(['une photo ou ton logo', 'une présentation (20 caractères au moins)'])
+    expect(prosKpis([p], 'tous').incompletes).toBe(1)
+    expect(prosKpis([p], 'tous').enLigne).toBe(0)
+  })
+
   it('ramène une fiche payée à la forme commune', () => {
     const p = toAdminPro('photographer', { ...base, metier: 'photo', tarif_min: 150, tarif_max: 300, portfolio_clicks_count: 5, portfolio_photos: ['a.jpg'] })
     expect(p.etat).toBe('active')

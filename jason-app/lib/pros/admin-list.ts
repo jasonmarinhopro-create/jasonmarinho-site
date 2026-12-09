@@ -9,8 +9,11 @@ import { metierLabel } from '@/lib/pros/visuel'
 import { estTrouverUnPro } from '@/lib/pros/suivi-activite'
 import { holdsSeat } from '@/lib/pros/founder-seats'
 import { SPECIALITES_DEPANNAGE, type ProKind } from '@/lib/pros/metiers'
+import { etatVisibilite } from '@/lib/pros/fiche-visible'
 
-export type ProEtat = 'active' | 'pending_payment' | 'hidden' | 'cancelled'
+// « incomplete » (09/12/2026, Jason) : statut active mais fiche hors de l'annuaire
+// faute de photo, de présentation… (fiche_complete). Plus affichée « En ligne ».
+export type ProEtat = 'active' | 'incomplete' | 'pending_payment' | 'hidden' | 'cancelled'
 
 /** Demandes reçues, d'après la table des contacts (dates, origine et statut seulement) */
 export interface ProDemandes { fiche: number; trouver: number; enAttente: number; derniere: string | null }
@@ -46,10 +49,14 @@ export interface AdminPro {
   detail: string
   tarif: string
   subStatus: string | null
+  /** Ce qui manque pour apparaître dans l'annuaire (fiche incomplète) */
+  manques: string[]
+  /** Dernière relance « fiche incomplète » envoyée (migration 20261209_001) */
+  relanceAt: string | null
 }
 
 /** Colonnes lues dans chaque table (communes + propres au métier) */
-export const COMMON_COLUMNS = 'id, user_id, full_name, pseudo, email, ville, villes_couvertes, tier, status, slug, created_at, updated_at, views_count, contacts_count, instagram_clicks_count, logo_url, portfolio_photos, stripe_subscription_status'
+export const COMMON_COLUMNS = 'id, user_id, full_name, pseudo, email, ville, villes_couvertes, tier, status, slug, created_at, updated_at, views_count, contacts_count, instagram_clicks_count, logo_url, portfolio_photos, stripe_subscription_status, bio, prenom, nom, telephone_e164, siret_verifie_at, dispense_fiche_complete, fiche_complete'
 export const EXTRA_COLUMNS: Record<ProKind, string> = {
   photographer: 'metier, specialite, tarif_min, tarif_max, portfolio_clicks_count',
   cleaner: 'equipe_type, logements_geres, tarif_heure, tarif_forfait_min, tarif_forfait_max, site_clicks_count',
@@ -66,8 +73,10 @@ export function toAdminPro(kind: ProKind, r: Record<string, any>, photoUrl?: str
   const unpaid = isUnpaidFiche(r as { status: string | null; stripe_subscription_status?: string | null })
   const raw = String(r.status ?? '')
   // Une fiche jamais payée n'est pas « en ligne », même marquée active (20/10/2026)
-  const etat: ProEtat = unpaid || raw === 'approved_pending_payment' ? 'pending_payment'
+  const etat0: ProEtat = unpaid || raw === 'approved_pending_payment' ? 'pending_payment'
     : raw === 'active' || raw === 'hidden' || raw === 'cancelled' || raw === 'pending_payment' ? raw : 'pending_payment'
+  const vis = etatVisibilite(r)
+  const etat: ProEtat = etat0 === 'active' && vis.etat === 'invisible' ? 'incomplete' : etat0
   const photos: string[] = Array.isArray(r.portfolio_photos) ? r.portfolio_photos.filter((p: unknown) => typeof p === 'string' && p) : []
   let detail = ''
   let tarif = ''
@@ -111,6 +120,8 @@ export function toAdminPro(kind: ProKind, r: Record<string, any>, photoUrl?: str
     detail,
     tarif,
     subStatus: r.stripe_subscription_status ?? null,
+    manques: vis.etat === 'visible' ? [] : vis.manques,
+    relanceAt: r.relance_fiche_at ?? null,
   }
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -125,7 +136,7 @@ export function filterPros(list: AdminPro[], { kind, filtre, q }: { kind: ProKin
     // Paiements à finaliser à part (24/11/2026, Jason : « tant que c'est pas payé on compte pas ») :
     // visibles seulement avec leur filtre
     (filtre === 'tous' ? p.etat !== 'pending_payment'
-      : filtre === 'fondateur' ? p.tier === 'fondateur' && (p.etat === 'active' || p.etat === 'hidden')
+      : filtre === 'fondateur' ? p.tier === 'fondateur' && (p.etat === 'active' || p.etat === 'incomplete' || p.etat === 'hidden')
       : p.etat === filtre) &&
     (!needle || [p.name, p.fullName, p.email ?? '', p.ville].some(v => v.toLowerCase().includes(needle))),
   )
@@ -153,10 +164,11 @@ export function prosKpis(all: AdminPro[], kind: ProKind | 'tous') {
   return {
     total: scope.length,
     enLigne: scope.filter(p => p.etat === 'active').length,
+    incompletes: scope.filter(p => p.etat === 'incomplete').length,
     aFinaliser: inKind.filter(p => p.etat === 'pending_payment').length,
     masquees: scope.filter(p => p.etat === 'hidden').length,
     resiliees: scope.filter(p => p.etat === 'cancelled').length,
-    fondateurs: scope.filter(p => p.tier === 'fondateur' && (p.etat === 'active' || p.etat === 'hidden')).length,
+    fondateurs: scope.filter(p => p.tier === 'fondateur' && (p.etat === 'active' || p.etat === 'incomplete' || p.etat === 'hidden')).length,
     placesFondateur: { photographer: founders('photographer'), cleaner: founders('cleaner'), depannage: founders('depannage') },
     placesEnAttente: foundersPending('photographer') + foundersPending('cleaner') + foundersPending('depannage'),
     vues: scope.reduce((s, p) => s + p.views, 0),

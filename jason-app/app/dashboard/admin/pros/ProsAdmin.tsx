@@ -5,7 +5,7 @@ import Link from 'next/link'
 import {
   Briefcase, Camera, Broom, Wrench, Star, Eye, ChatCircle, CursorClick, MagnifyingGlass, X,
   SquaresFour, Rows, ArrowSquareOut, PresentationChart, UserCircle, EyeSlash, Trash, CheckCircle,
-  Warning, MapPin, CurrencyEur, Clock, Prohibit, Flask, Info, ClockCounterClockwise,
+  Warning, MapPin, CurrencyEur, Clock, Prohibit, Flask, Info, ClockCounterClockwise, PaperPlaneTilt, ImageSquare,
 } from '@phosphor-icons/react/dist/ssr'
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import { AMBER, PINK, BROWN, tint } from '../_ui/theme'
@@ -15,7 +15,7 @@ import RelativeTime from '@/components/ui/RelativeTime'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { filterPros, sortPros, prosKpis, isCounted, type AdminPro, type ProEtat, type ProFiltre, type ProTri } from '@/lib/pros/admin-list'
-import { setProHidden, deleteUnpaidPro, inviterPro } from './actions'
+import { setProHidden, deleteUnpaidPro, inviterPro, relancerPro } from './actions'
 
 const RUST = '#A4502A'
 const FOUNDER_QUOTA = 20
@@ -28,6 +28,7 @@ const KIND_UI: Record<ProKind, { label: string; Icon: typeof Camera; color: stri
 }
 const ETAT_UI: Record<ProEtat, { label: string; color: string; Icon: typeof Camera }> = {
   active: { label: 'En ligne', color: 'var(--accent-text)', Icon: CheckCircle },
+  incomplete: { label: 'Fiche incomplète', color: AMBER, Icon: ImageSquare },
   pending_payment: { label: 'Paiement à finaliser', color: AMBER, Icon: Clock },
   hidden: { label: 'Masquée', color: 'var(--text-3)', Icon: EyeSlash },
   cancelled: { label: 'Résiliée', color: 'var(--danger)', Icon: Prohibit },
@@ -97,6 +98,7 @@ export default function ProsAdmin({ pros: initial, demo, errors, initialKind }: 
 
   const etats: Array<{ f: ProFiltre; label: string; value: number; color: string; Icon: typeof Camera }> = [
     { f: 'active', label: 'en ligne', value: kpis.enLigne, color: 'var(--accent-text)', Icon: CheckCircle },
+    { f: 'incomplete', label: 'incomplètes', value: kpis.incompletes, color: AMBER, Icon: ImageSquare },
     { f: 'fondateur', label: 'Fondateur', value: kpis.fondateurs, color: AMBER, Icon: Star },
     { f: 'hidden', label: 'masquées', value: kpis.masquees, color: 'var(--text-3)', Icon: EyeSlash },
     { f: 'cancelled', label: 'résiliées', value: kpis.resiliees, color: 'var(--danger)', Icon: Prohibit },
@@ -374,6 +376,18 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
     })
   }
 
+  async function relancer() {
+    if (!(await confirm({ message: `Envoyer un e-mail à ${p.name}${p.email ? ` (${p.email})` : ''} pour lui rappeler qu’il manque ${p.manques.join(', ')} ? Sa fiche apparaîtra dans l’annuaire dès qu’elle sera complète.`, confirmLabel: 'Envoyer le rappel' }))) return
+    setErr(null); setInfo(null)
+    start(async () => {
+      const r = await relancerPro(p.kind, p.id)
+      if (r.error) { setErr(r.error); return }
+      onChange(p.id, { relanceAt: r.relanceAt ?? new Date().toISOString() })
+      setInfo('Rappel envoyé.')
+    })
+  }
+  const relanceRecente = !!p.relanceAt && Date.now() - Date.parse(p.relanceAt) < 24 * 3600_000
+
   const rows: Array<[string, React.ReactNode]> = [
     ['Formule', p.tier === 'fondateur' ? 'Fondateur (39,98 € par an à vie)' : 'Standard (79,98 € par an)'],
     ['Abonnement Stripe', p.subStatus ? (SUB_LABEL[p.subStatus] ?? p.subStatus) : 'Aucun'],
@@ -464,6 +478,17 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
               {p.slug && p.etat === 'active' && !demo && <a href={`${SITE}${M.fiche(p.slug)}`} target="_blank" rel="noopener noreferrer" style={s.btn}><ArrowSquareOut size={15} weight="bold" /> Fiche en ligne</a>}
             </div>
           </div>
+
+          {!demo && p.etat === 'incomplete' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={s.panelSection}>Fiche incomplète</span>
+              <span style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55 }}>Pas encore dans l’annuaire. Il manque : {p.manques.join(', ')}.</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                <button type="button" disabled={busy || relanceRecente} onClick={relancer} style={s.btnPrimary}><PaperPlaneTilt size={15} weight="bold" /> Envoyer un rappel par e-mail</button>
+                {p.relanceAt && <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>Dernier rappel <RelativeTime iso={p.relanceAt} /></span>}
+              </div>
+            </div>
+          )}
 
           {!demo && !p.userId && !!p.email && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
