@@ -273,6 +273,14 @@ module.exports = async function handler(req, res) {
   if (!email.includes('@') || !email.includes('.')) {
     return res.status(400).json({ error: 'Email invalide.' })
   }
+  // 09/12/2026 (Jason) : une photo et une présentation obligatoires, sinon la fiche
+  // reste hors de l'annuaire (fiche_complete) et le pro ne comprend pas pourquoi.
+  if (photoCount < 1) {
+    return res.status(400).json({ error: 'Ajoute au moins une photo : c’est elle qui apparaît sur ta fiche dans l’annuaire.', champ: 'photos' })
+  }
+  if (bio.length < 20) {
+    return res.status(400).json({ error: 'Écris une présentation d’au moins 20 caractères : c’est ce que les hôtes lisent en premier.', champ: 'bio' })
+  }
   if (password.length < 8) {
     return res.status(400).json({ error: 'Le mot de passe doit faire au moins 8 caractères.' })
   }

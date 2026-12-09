@@ -355,9 +355,9 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     { k:'specialites', l:'Tes spécialités' },
     { k:'zone', l:'Où tu interviens' },
     { k:'offre', l:'Tes disponibilités et tes prix' },
-    { k:'photos', l:'Tes photos', opt:true },
+    { k:'photos', l:'Tes photos' },
     { k:'formules', l:'Tes formules', opt:true },
-    { k:'presentation', l:'Toi en quelques mots', opt:true },
+    { k:'presentation', l:'Toi en quelques mots' },
     { k:'contact', l:'Ton compte' },
     { k:'recap', l:'Vérifier' }
   ] : MENAGE ? [
@@ -365,9 +365,9 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     { k:'equipe', l:'Ton équipe' },
     { k:'zone', l:'Où tu travailles' },
     { k:'offre', l:'Tes prestations et tes prix' },
-    { k:'photos', l:'Tes photos', opt:true },
+    { k:'photos', l:'Tes photos' },
     { k:'formules', l:'Tes formules', opt:true },
-    { k:'presentation', l:'Ton équipe en quelques mots', opt:true },
+    { k:'presentation', l:'Ton équipe en quelques mots' },
     { k:'contact', l:'Ton compte' },
     { k:'recap', l:'Vérifier' }
   ] : [
@@ -375,7 +375,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     { k:'metier', l:'Ce que tu proposes' },
     { k:'zone', l:'Où tu travailles' },
     { k:'offre', l:'Tes options et tes prix' },
-    { k:'photos', l:'Tes photos', opt:true },
+    { k:'photos', l:'Tes photos' },
     { k:'formules', l:'Tes formules', opt:true },
     { k:'presentation', l:'Toi en quelques mots' },
     { k:'contact', l:'Ton compte' },
@@ -584,7 +584,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
       }
     }
     else if (s.k === 'photos') {
-      h = '<h2 class="q">Tes plus belles photos</h2><p class="sub">C’est ce que les hôtes regardent en premier. ' + L.max + ' au plus, la première est la photo principale. <b id="pcount">' + photos.length + ' / ' + L.max + ' photos</b></p>' +
+      h = '<h2 class="q">Tes plus belles photos</h2><p class="sub">C’est ce que les hôtes regardent en premier. Une photo au moins, ' + L.max + ' au plus, la première est la photo principale. <b id="pcount">' + photos.length + ' / ' + L.max + ' photos</b></p>' +
         '<label class="drop" id="drop" tabindex="0"><i class="ph-bold ph-upload-simple"></i><b>Ajouter des photos</b><span>Touche ici ou glisse tes photos (JPEG ou PNG). Elles sont allégées automatiquement.</span><input type="file" id="pfile" accept="image/*" multiple hidden></label>' +
         '<div class="err" id="perr" role="alert"></div><div class="ph-grid" id="pgrid"></div>' +
         tip('ph-lightbulb', DEP ? 'Une installation propre, un avant / après, ton véhicule ou ton atelier : des photos réelles rassurent les hôtes.' : MENAGE ? 'Un logement impeccable après ton passage, un lit bien fait, ton équipe au travail : des photos réelles rassurent les hôtes.' : 'Mets en premier ta photo la plus lumineuse : c’est elle qui apparaît sur ta carte dans l’annuaire.');
@@ -596,13 +596,13 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     }
     else if (s.k === 'presentation') {
       h = '<h2 class="q">' + (MENAGE && !DEP ? 'Ton équipe en quelques mots' : 'Toi en quelques mots') + '</h2><p class="sub">C’est ce que les hôtes lisent en premier sur ta fiche.</p>' +
-        '<div class="sec"><label for="bio">Présentation <small>(facultatif)</small></label><textarea class="in" id="bio" maxlength="600" placeholder="' + esc(C.bioPh) + '">' + esc(st.bio) + '</textarea><span class="hint" id="biocount">' + st.bio.length + ' / 600</span></div>' +
+        '<div class="sec"><label for="bio">Présentation</label><textarea class="in" id="bio" maxlength="600" placeholder="' + esc(C.bioPh) + '">' + esc(st.bio) + '</textarea><span class="hint" id="biocount">' + st.bio.length + ' / 600 (20 au moins)</span></div>' +
         (BIZ
           ? input('siteUrl', 'Ton site', { ph:'monsite.fr', max:300, attrs:' inputmode="url" autocapitalize="off" spellcheck="false"' }) +
             input('instagramHandle', 'Instagram', { ph: DEP ? 'kb.depannage' : 'beeclean.lcd', max:50, hint:'Sans le @.' }) +
             '<div class="sec"><span class="lab">Langues parlées <small>(facultatif)</small></span><div class="chips">' + C.langues.map(function(l){ return chip('data-lg', l[0], l[1], st.langues.indexOf(l[0]) >= 0, 'ph-translate'); }).join('') + '</div></div>' +
             (DEP ? '' : '<label class="toggle"><input type="checkbox" id="assuranceRcPro"' + (st.assuranceRcPro ? ' checked' : '') + '><span>Mon équipe a une assurance responsabilité civile professionnelle</span></label>')
-          : input('portfolioUrl', 'Ton site ou ton portfolio', { req: !photos.length, ph:'monsite.fr ou instagram.com/moncompte', max:300, attrs:' inputmode="url" autocapitalize="off" spellcheck="false"', hint: photos.length ? 'Facultatif : tes photos sont déjà sur ta fiche.' : 'Obligatoire sans photo : le bouton « Voir le portfolio » de ta fiche y mène.' }) +
+          : input('portfolioUrl', 'Ton site ou ton portfolio', { ph:'monsite.fr ou instagram.com/moncompte', max:300, attrs:' inputmode="url" autocapitalize="off" spellcheck="false"', hint:'Le bouton « Voir le portfolio » de ta fiche y mène.' }) +
             input('videoUrl', 'Lien vers tes vidéos', { ph:'youtube.com/watch?v=… ou ta chaîne, Vimeo, Instagram', max:300, attrs:' inputmode="url" autocapitalize="off" spellcheck="false"', hint:'Une vidéo YouTube ou Vimeo se lit directement en haut de ta fiche.' }) +
             input('instagramHandle', 'Instagram', { ph:'marie.photo', max:50, hint:'Sans le @.' })) +
         '<div class="err" id="err" role="alert"></div>';
@@ -707,7 +707,8 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     if (k === 'equipe') return !!st.equipeType;
     if (k === 'specialites') return st.specialites.length > 0;
     if (k === 'zone') return st.ville.trim().length >= 2;
-    if (k === 'photos') return !photos.some(function(p){ return p.busy; });
+    if (k === 'photos') return photos.length > 0 && !photos.some(function(p){ return p.busy; });
+    if (k === 'presentation') return st.bio.trim().length >= 20;
     if (k === 'recap') return !sending;
     return true;
   }
@@ -746,6 +747,10 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     // Le récapitulatif exige les étapes obligatoires
     if (STEPS[step].k === 'recap' && (!st.prenom.trim() || !st.nom.trim() || !st.telephone.trim() || !st.siret.trim() || !validEmail(st.email) || st.password.length < 8)) step = STEPS.map(function(x){ return x.k; }).indexOf('contact');
     if (step > 0 && (!st.formule || (st.formule === 'fondateur' && complet()))) step = 0;
+    // Photo et présentation obligatoires (09/12/2026) : un brouillon repris n'a plus ses photos
+    var ks = STEPS.map(function(x){ return x.k; });
+    if (step > ks.indexOf('photos') && !photos.length) step = ks.indexOf('photos');
+    else if (step > ks.indexOf('presentation') && st.bio.trim().length < 20) step = ks.indexOf('presentation');
     if (!fromPop) try { history.pushState({ s: step }, '', location.pathname + location.search); } catch (e) {}
     render();
   }
@@ -811,7 +816,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
       if (el.getAttribute('inputmode') === 'url') el.onblur = function(){ el.value = normUrl(el.value); st[id] = el.value; save(); };
       el.onkeydown = function(e){ if (e.key === 'Enter') { e.preventDefault(); next(); } };
     });
-    var bio = document.getElementById('bio'); if (bio) bio.oninput = function(){ st.bio = bio.value.slice(0, 600); document.getElementById('biocount').textContent = st.bio.length + ' / 600'; paintSide(); refreshNext(); save(); };
+    var bio = document.getElementById('bio'); if (bio) bio.oninput = function(){ st.bio = bio.value.slice(0, 600); document.getElementById('biocount').textContent = st.bio.length + ' / 600 (20 au moins)'; paintSide(); refreshNext(); save(); };
     var tp = document.getElementById('telephonePublic'); if (tp) tp.onchange = function(){ st.telephonePublic = tp.checked; save(); };
     var rc = document.getElementById('assuranceRcPro'); if (rc) rc.onchange = function(){ st.assuranceRcPro = rc.checked; save(); };
     var eye = document.getElementById('pweye'); if (eye) eye.onclick = function(){ var i = document.getElementById('password'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.innerHTML = show ? '<i class="ph-bold ph-eye-slash"></i>' : '<i class="ph-bold ph-eye"></i>'; eye.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'); };
@@ -873,6 +878,8 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
     var ks = STEPS.map(function(x){ return x.k; });
     if (champ === 'formule') { C.placesN = 0; st.formule = ''; step = 0; }
     else if (['prenom', 'nom', 'telephone', 'siret', 'email'].indexOf(champ) >= 0) { verifOk = ''; step = ks.indexOf('contact'); }
+    else if (champ === 'photos') step = ks.indexOf('photos');
+    else if (champ === 'bio') step = ks.indexOf('presentation');
     else step = STEPS.length - 1;
     render(false); showErr(msg, champ && champ !== 'formule' ? champ : null);
   }
