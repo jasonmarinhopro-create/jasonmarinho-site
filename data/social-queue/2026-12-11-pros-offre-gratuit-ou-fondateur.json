@@ -1,0 +1,20 @@
+{
+  "slug": "pros-offre-gratuit-ou-fondateur",
+  "format": "carrousel",
+  "public": "pros",
+  "slides": [
+    { "type": "couverture", "style": "jaune", "kicker": "Photographes, ménage, dépannage", "titre": "Commencer à *0 €* ou bloquer ton prix *à vie*", "sous_titre": "Deux façons d’entrer dans l’annuaire des pros de la location courte durée." },
+    { "type": "liste", "kicker": "Chemin 1", "titre": "La fiche *gratuite*", "items": ["Sans carte bancaire", "En ligne dès qu’elle est complète", "Ta première demande d’hôte offerte, coordonnées comprises", "Les suivantes en aperçu, à débloquer"] },
+    { "type": "chiffre", "kicker": "Chemin 2", "valeur": "39,98 €", "label": "TTC par an, bloqué à vie : le tarif Fondateur, réservé aux 20 premiers de chaque métier", "source": "jasonmarinho.com/tarifs" },
+    { "type": "point", "titre": "Ce que donne *Fondateur*", "texte": "Toutes les demandes des hôtes de ton secteur, coordonnées comprises, et ta fiche placée avant les fiches gratuites." },
+    { "type": "astuce", "kicker": "Après les 20 places", "titre": "Il ne restera que *0 €* ou *79,98 €*", "texte": "La fiche gratuite, ou Standard à 79,98 € TTC par an. Il reste des places Fondateur : tout est sur la page Tarifs." },
+    { "type": "question", "titre": "Tu commences *gratuit* ou tu bloques ton prix ?" }
+  ],
+  "legende": "Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant deux façons d’entrer dans l’annuaire.\n\n1. La fiche gratuite : sans carte, en ligne dès qu’elle est complète, et ta première demande d’hôte offerte avec ses coordonnées. Les suivantes arrivent en aperçu.\n2. Le tarif Fondateur : 39,98 € TTC par an, bloqué à vie, pour les 20 premiers de chaque métier. Toutes les demandes de ton secteur, coordonnées comprises.\n\nUne fois les 20 places parties, il ne restera que la fiche gratuite ou Standard à 79,98 € TTC par an. Aucune commission sur tes prestations : l’hôte te contacte et te paie en direct.\n\nTu commences gratuit ou tu bloques ton prix ?",
+  "hashtags": ["#photographe", "#videaste", "#menage", "#depannage", "#locationcourteduree"],
+  "lien": "https://jasonmarinho.com/tarifs",
+  "story": {
+    "texte": "Ta fiche pro : *gratuite*, ou ton prix *bloqué à vie*",
+    "frames": [ { "type": "chiffre", "kicker": "Fondateur", "valeur": "39,98 €", "label": "TTC par an, à vie, pour les 20 premiers de chaque métier", "source": "jasonmarinho.com/tarifs" } ]
+  }
+}
