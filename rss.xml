@@ -6,7 +6,15 @@
     <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Annonce Airbnb pour 2027 : 6 retouches à faire avant janvier pour démarrer l&apos;année en tête</title>
+      <link>https://jasonmarinho.com/blog/annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort</link>
+      <guid isPermaLink="true">https://jasonmarinho.com/blog/annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort</guid>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Photo, titre, description, équipements, règles, tarifs : 6 retouches sur ton annonce Airbnb avant janvier pour démarrer 2027 avec le bon calendrier.</description>
+      <category>Visibilité</category>
+    </item>
     <item>
       <title>Panne de chauffage dans ta LCD en hiver : la procédure en 6 étapes pour sauver l&apos;arrivée du voyageur</title>
       <link>https://jasonmarinho.com/blog/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee</link>
@@ -397,14 +405,6 @@
       <guid isPermaLink="true">https://jasonmarinho.com/blog/consommables-lcd-7-regles-eviter-rupture-voyageur</guid>
       <pubDate>Fri, 28 Aug 2026 08:00:00 GMT</pubDate>
       <description>Papier toilette, savon, café, produits ménagers : 7 règles pour gérer tes consommables en location courte durée sans rupture ni marge écrasée.</description>
-      <category>Expérience</category>
-    </item>
-    <item>
-      <title>Turnover J+0 en LCD : 7 règles pour enchaîner un check-out et un check-in le même jour sans stress</title>
-      <link>https://jasonmarinho.com/blog/turnover-j0-lcd-7-regles-enchainer-checkout-checkin-meme-jour</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/turnover-j0-lcd-7-regles-enchainer-checkout-checkin-meme-jour</guid>
-      <pubDate>Wed, 26 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Check-out 11 h, check-in 15 h : 7 règles pour organiser un turnover LCD le même jour sans épuiser ton équipe ménage ni décevoir un voyageur pressé.</description>
       <category>Expérience</category>
     </item>
   </channel>
