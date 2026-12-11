@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-11 · juridique · Stage à l'étranger ? La Cour de cassation refuse de dépasser 120 nuits (https://consultation.avocat.fr/blog/alexandre-chevallier/article-2982588-meuble-de-tourisme-ni-les-etudes-ni-le-stage-ne-constituent-une-obligation-professionnelle-permettant-de-depasser-120-jours-cass.-3e-civ.-16-avril-2026-n-24-22.809.html)
-- 2026-10-11 · conciergerie · Conciergerie : encaisser des loyers sans carte G expose à des poursuites (https://www.rentalscaleup.com/fr/locations-de-courte-duree-en-france-et-la-loi-hoguet-que-dit-le-rapport-fnaim-davril-2026/)
 - 2026-10-12 · plateformes · Mise à jour : les 15,5 % Airbnb entrent en vigueur demain (https://meuble-de-tourisme.fr/actualites/airbnb-frais-hote-15-5-octobre-2026/)
 - 2026-10-12 · fiscalite · Taxe de séjour 2027 : ta commune délibère en ce moment (https://www.service-public.fr/particuliers/vosdroits/F2048)
 - 2026-10-14 · reglementation · DPE obligatoire pour les meublés de tourisme en zone tendue dès 2028 (https://www.hellio.com/actualites/reglementation/logement-touristique-dpe)
