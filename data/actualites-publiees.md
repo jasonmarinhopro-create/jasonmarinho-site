@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-12 · plateformes · Mise à jour : les 15,5 % Airbnb entrent en vigueur demain (https://meuble-de-tourisme.fr/actualites/airbnb-frais-hote-15-5-octobre-2026/)
-- 2026-10-12 · fiscalite · Taxe de séjour 2027 : ta commune délibère en ce moment (https://www.service-public.fr/particuliers/vosdroits/F2048)
 - 2026-10-14 · reglementation · DPE obligatoire pour les meublés de tourisme en zone tendue dès 2028 (https://www.hellio.com/actualites/reglementation/logement-touristique-dpe)
 - 2026-10-14 · marche · Automne 2026 : les réservations de locations saisonnières repartent à la hausse (https://hospitality-on.com/fr/tendances/lautomne-sera-t-il-le-nouvel-ete-pour-les-reservations-dans-les-destinations-touristiques)
 - 2026-10-15 · plateformes · Booking.com s'engage sur la liberté tarifaire des hébergeurs dans l'UE (https://hospitality-on.com/fr/hotellerie/bruxelles-obtient-de-bookingcom-de-nouvelles-garanties-sur-la-liberte-tarifaire-des)
