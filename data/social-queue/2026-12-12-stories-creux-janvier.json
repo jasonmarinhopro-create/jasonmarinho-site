@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-creux-janvier",
+  "jour": "2026-12-12",
+  "photo": "pexels:empty calendar january winter apartment",
+  "frames": [
+    { "type": "point", "titre": "Après les fêtes, *janvier se vide*", "texte": "C’est maintenant, en décembre, qu’on le prépare." },
+    { "type": "liste", "titre": "Trois réglages *dès cette semaine*", "items": ["Un prix plancher du 5 au 30 janvier", "La durée minimum à 2 nuits", "Les tarifs à la semaine et au mois"] },
+    { "type": "astuce", "kicker": "Astuce", "titre": "Relance *tes anciens voyageurs*", "texte": "Un message court à ceux qui ont aimé leur séjour : des réservations directes, sans commission." },
+    { "type": "question", "titre": "Ton janvier est *déjà rempli* ?", "texte": "Réponds-moi en message." }
+  ]
+}
