@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Mise à jour : le Sénat adopte le PLF 2027, amortissement LMNP préservé",
+    "summary": "Le Sénat a adopté le budget 2027 le 9 décembre par 188 voix contre 123. L'amortissement LMNP reste intact pour les locations engagées avant le 1er octobre 2026 : une clause protège les propriétaires déjà engagés. Si tu as commencé à louer après cette date, tu seras potentiellement soumis à un plafonnement. Le texte passe maintenant en commission mixte paritaire : la loi définitive n'est pas encore votée.",
+    "category": "fiscalite",
+    "audience": ["hote"],
+    "source_url": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apres-une-serie-de-modifications",
+    "is_update": true,
+    "read_time_minutes": 2
+  },
+  {
+    "title": "LMNP au réel : prépare ta clôture comptable du 31 décembre 2026",
+    "summary": "Au régime réel, ton exercice comptable se clôture le 31 décembre. Avant la fin de l'année, réunis toutes tes factures 2026 : travaux, mobilier, charges de copropriété, intérêts d'emprunt. Ta liasse fiscale sera à déposer au printemps 2027. Un dossier complet prêt dès janvier facilite le travail du comptable et évite une déclaration tardive.",
+    "category": "fiscalite",
+    "audience": ["hote"],
+    "source_url": "https://www.keobiz.fr/fiches-pratiques/creation-dentreprise/obligation-comptable-lmnp/",
+    "read_time_minutes": 2
+  },
+  {
+    "title": "Micro-entrepreneur : déclare ton T4 2026 à l'Urssaf avant le 31 janvier",
+    "summary": "Si tu déclares ton chiffre d'affaires chaque trimestre, le T4 2026 (octobre, novembre et décembre) est à déclarer avant le 31 janvier 2027. Le 31 janvier tombe un dimanche : le délai est probablement reporté au lundi 1er février, mais déclare avant plutôt qu'après pour éviter une pénalité. Connecte-toi sur autoentrepreneur.urssaf.fr pour vérifier ta prochaine échéance exacte.",
+    "category": "entreprise",
+    "audience": ["photographe", "menage", "depannage"],
+    "source_url": "https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut/declarer-et-payer-mes-cotisations.html",
+    "read_time_minutes": 2
+  }
+]
