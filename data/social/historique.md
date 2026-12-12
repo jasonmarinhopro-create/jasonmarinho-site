@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-12 08:57 UTC.
+Mis à jour le 2026-12-12 09:39 UTC.
 
 - 2026-12-12 · stories (4 écrans) · stories-creux-janvier · FB - · IG - · stories FB pending IG pending · « Stories : Après les fêtes, janvier se vide / Trois réglages dès cette semaine / Relance tes anciens voyageurs  »
 - 2026-12-11 · carrousel · pros-offre-gratuit-ou-fondateur · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant deux façons d’entrer dans l’an »
