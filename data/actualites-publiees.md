@@ -66,3 +66,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-08 · communes · Nantes : résidence principale limitée à 90 nuits dès le 1er janvier 2027 (https://kohenavocats.fr/2026/12/01/location-courte-duree-nantes-90-jours-residence-principale-2027/)
 - 2026-12-11 · fiscalite · Mise à jour : le Sénat adopte le PLF 2027, amortissement LMNP préservé (https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apres-une-serie-de-modifications)
 - 2026-12-11 · fiscalite · LMNP au réel : prépare ta clôture comptable du 31 décembre 2026 (https://www.keobiz.fr/fiches-pratiques/creation-dentreprise/obligation-comptable-lmnp/)
+- 2026-12-12 · fiscalite · Mise à jour : budget 2027 en impasse, l'amortissement LMNP en suspens (https://www.legifiscal.fr/actualites-fiscales/4775-plf-2027-echec-cmp-budget-repart-assemblee-probable-493.html)
