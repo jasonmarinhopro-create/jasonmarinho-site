@@ -101,7 +101,7 @@ jobs:
               if 'bing' in r or 'duckduckgo' in r or 'qwant' in r or 'ecosia' in r: return 'autre moteur'
               if 'facebook' in r or 'fb.' in r: return 'facebook'
               if 'chatgpt' in r or 'perplexity' in r or 'gemini' in r or 'claude' in r or 'copilot' in r: return 'ia'
-              if not r or 'jasonmarinho.com' in r: return 'direct'
+              if not r or 'jasonmarinho.com' in r or 'guidhote.fr' in r: return 'direct'
               return 'autre site'
           def kind(p):
               p = p or '/'
@@ -122,7 +122,7 @@ jobs:
           SP = rest_all('profiles', 'stripe_subscription_status,stripe_price_id,stripe_subscription_id', '&plan=eq.standard')
           lines.append(f"Standard : statut Stripe {dict(Counter(str(r.get('stripe_subscription_status')) for r in SP))} · avec prix {sum(1 for r in SP if r.get('stripe_price_id'))} · avec abonnement {sum(1 for r in SP if r.get('stripe_subscription_id'))}")
           try:
-              with urllib.request.urlopen('https://app.jasonmarinho.com/api/founder-seats', timeout=20) as r: lines.append('founder-seats : ' + r.read().decode()[:200])
+              with urllib.request.urlopen('https://app.guidhote.fr/api/founder-seats', timeout=20) as r: lines.append('founder-seats : ' + r.read().decode()[:200])
           except Exception as e:
               lines.append(f'founder-seats : erreur {type(e).__name__}')
           print('::notice title=Activité::' + '%0A'.join(lines))
@@ -132,7 +132,7 @@ jobs:
         env:
           SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
         run: |
-          r=$(curl -sS --max-time 70 "https://app.jasonmarinho.com/api/ops/seo-chiffres" -H "authorization: Bearer $SECRET" || true)
+          r=$(curl -sS --max-time 70 "https://app.guidhote.fr/api/ops/seo-chiffres" -H "authorization: Bearer $SECRET" || true)
           printf '%s' "$r" | python3 -c '
           import json, sys
           try: d = json.load(sys.stdin)

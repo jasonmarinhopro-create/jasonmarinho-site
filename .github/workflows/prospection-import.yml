@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     env:
-      APP_URL: https://app.jasonmarinho.com
+      APP_URL: https://app.guidhote.fr
       SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
     steps:
       - uses: actions/checkout@v4

@@ -20,7 +20,7 @@ jobs:
       - name: Publier les posts programmés dus
         run: |
           RESPONSE=$(curl -s -o /tmp/dispatch_response.json -w "%{http_code}" \
-            -X GET https://app.jasonmarinho.com/api/cron/social-dispatch \
+            -X GET https://app.guidhote.fr/api/cron/social-dispatch \
             -H "Authorization: Bearer ${{ secrets.SOCIAL_CRON_SECRET }}")
           echo "Status HTTP : $RESPONSE"
           cat /tmp/dispatch_response.json

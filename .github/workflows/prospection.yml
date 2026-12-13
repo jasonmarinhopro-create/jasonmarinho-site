@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      APP_URL: https://app.jasonmarinho.com
+      APP_URL: https://app.guidhote.fr
       SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
     steps:
       - name: Appel de l'app
@@ -69,7 +69,7 @@ jobs:
                 v=$(dig +short TXT "$sel._domainkey.jasonmarinho.com" | head -c 60); [ -n "$v" ] && echo "DKIM ($sel) : présent"
               done
               echo "MX    : $(dig +short MX jasonmarinho.com | tr '\n' ' ')"
-              echo "Photo de signature : $(curl -s -o /dev/null -w '%{http_code} %{content_type}' https://jasonmarinho.com/signature-jason.jpg)" ;;
+              echo "Photo de signature : $(curl -s -o /dev/null -w '%{http_code} %{content_type}' https://guidhote.fr/signature-jason.jpg)" ;;
             essai)
               call '{"op":"test"}' | jq . ;;
             activer)

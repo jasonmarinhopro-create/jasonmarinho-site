@@ -33,7 +33,7 @@ jobs:
         run: |
           OP_FILE=$(head -1 .github/newsletter-trigger 2>/dev/null | tr -d '[:space:]')
           [ "${{ github.event_name }}" = "push" ] && [ -n "$OP_FILE" ] && OP="$OP_FILE"
-          out=$(curl -sS --max-time 70 -X POST https://app.jasonmarinho.com/api/ops/newsletter \
+          out=$(curl -sS --max-time 70 -X POST https://app.guidhote.fr/api/ops/newsletter \
             -H "authorization: Bearer $SECRET" -H 'content-type: application/json' -d "{\"op\":\"$OP\"}")
           echo "$out" | jq . || echo "$out"
           echo "::notice title=Newsletter ($OP)::$(echo "$out" | jq -c . 2>/dev/null || echo "$out" | head -c 300)"

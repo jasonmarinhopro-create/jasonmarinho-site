@@ -48,7 +48,7 @@ jobs:
             # Supabase, HTTP 504 ; les doublons sont refusés par l'API, un nouvel essai est sans risque)
             for TRY in 1 2 3; do
               RESPONSE=$(curl -s --max-time 320 -o /tmp/api_response.json -w "%{http_code}" \
-                -X POST https://app.jasonmarinho.com/api/actualites/insert \
+                -X POST https://app.guidhote.fr/api/actualites/insert \
                 -H "Content-Type: application/json" \
                 -H "x-insert-token: ${{ secrets.ACTUALITES_INSERT_SECRET }}" \
                 --data-binary @"$FILE") || RESPONSE=000

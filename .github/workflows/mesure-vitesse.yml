@@ -26,19 +26,19 @@ jobs:
             echo "::notice title=$label::$out vercel=$region"
           }
           # Page contrat AVANT réveil (fonction peut-être endormie)
-          mesure "page contrat avant réveil" https://app.jasonmarinho.com/sign/mesure-vitesse-inexistant
+          mesure "page contrat avant réveil" https://app.guidhote.fr/sign/mesure-vitesse-inexistant
           # Page de réveil appelée par le site (doit répondre 200)
-          mesure "reveil" https://app.jasonmarinho.com/reveil
+          mesure "reveil" https://app.guidhote.fr/reveil
           # Fonction serveur d'abord (peut être « froide »), puis à chaud
           for i in 1 2 3 4 5; do
-            mesure "fonction api $i" https://app.jasonmarinho.com/api/notifications/unread-counts
+            mesure "fonction api $i" https://app.guidhote.fr/api/notifications/unread-counts
           done
           # Page publique rendue par le serveur avec une requête en base
           for i in 1 2 3; do
-            mesure "page contrat (base) $i" https://app.jasonmarinho.com/sign/mesure-vitesse-inexistant
+            mesure "page contrat (base) $i" https://app.guidhote.fr/sign/mesure-vitesse-inexistant
           done
           for i in 1 2; do
-            mesure "login $i" https://app.jasonmarinho.com/auth/login
-            mesure "dashboard sans session $i" https://app.jasonmarinho.com/dashboard
+            mesure "login $i" https://app.guidhote.fr/auth/login
+            mesure "dashboard sans session $i" https://app.guidhote.fr/dashboard
           done
-          mesure "site accueil" https://jasonmarinho.com/
+          mesure "site accueil" https://guidhote.fr/

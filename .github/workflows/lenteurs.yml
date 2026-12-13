@@ -73,6 +73,6 @@ jobs:
         run: |
           # Deux fois : la première réveille peut-être la fonction
           for i in 1 2; do
-            r=$(curl -sS --max-time 70 "https://app.jasonmarinho.com/api/perf/diag" -H "authorization: Bearer $SECRET")
+            r=$(curl -sS --max-time 70 "https://app.guidhote.fr/api/perf/diag" -H "authorization: Bearer $SECRET")
             echo "::notice title=Depuis le serveur de l'app $i::$(echo "$r" | jq -c .)"
           done

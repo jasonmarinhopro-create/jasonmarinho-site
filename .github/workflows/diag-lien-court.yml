@@ -1,4 +1,4 @@
-# Diagnostic d'un lien court (jasonmarinho.com/l/<code>) dans Safari, Chrome,
+# Diagnostic d'un lien court (guidhote.fr/l/<code>) dans Safari, Chrome,
 # Firefox et le navigateur intégré d'Instagram. Voir scripts/diag/lien-court.mjs.
 name: Diagnostic lien court
 
@@ -7,7 +7,7 @@ on:
     inputs:
       url:
         description: 'Lien à tester'
-        default: 'https://jasonmarinho.com/l/mp-photo-instagram'
+        default: 'https://guidhote.fr/l/mp-photo-instagram'
 
 jobs:
   diag:
@@ -18,11 +18,11 @@ jobs:
       - name: Redirections (curl, 3 fois)
         run: |
           for i in 1 2 3; do
-            curl -s -o /dev/null -w "lien court : %{http_code} en %{time_total}s -> %{redirect_url}\n" "${{ github.event.inputs.url || 'https://jasonmarinho.com/l/mp-photo-instagram' }}"
-            curl -s -o /dev/null -w "app : %{http_code} en %{time_total}s (serveur %{time_starttransfer}s) -> %{redirect_url}\n" "https://app.jasonmarinho.com/l/mp-photo-instagram"
+            curl -s -o /dev/null -w "lien court : %{http_code} en %{time_total}s -> %{redirect_url}\n" "${{ github.event.inputs.url || 'https://guidhote.fr/l/mp-photo-instagram' }}"
+            curl -s -o /dev/null -w "app : %{http_code} en %{time_total}s (serveur %{time_starttransfer}s) -> %{redirect_url}\n" "https://app.guidhote.fr/l/mp-photo-instagram"
           done
       - name: Navigateurs
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
           npx playwright install --with-deps chromium webkit firefox >/dev/null
-          cp $GITHUB_WORKSPACE/scripts/diag/lien-court.mjs t.mjs && node t.mjs "${{ github.event.inputs.url || 'https://jasonmarinho.com/l/mp-photo-instagram' }}"
+          cp $GITHUB_WORKSPACE/scripts/diag/lien-court.mjs t.mjs && node t.mjs "${{ github.event.inputs.url || 'https://guidhote.fr/l/mp-photo-instagram' }}"

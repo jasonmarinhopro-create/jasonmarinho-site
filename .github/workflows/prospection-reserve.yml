@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      APP_URL: https://app.jasonmarinho.com
+      APP_URL: https://app.guidhote.fr
       SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
       SEUIL: '40'
     steps:
@@ -89,7 +89,7 @@ jobs:
               ql="[out:json][timeout:60];area[\"name\"=\"$v\"][\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"]->.a;($(sel "$a"));out tags 400;"
               osm=""
               for ep in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter; do
-                osm=$(curl -sS --max-time 90 -A 'JasonMarinhoBot/1.0 (+https://jasonmarinho.com)' --data-urlencode "data=$ql" "$ep" 2>/dev/null || true)
+                osm=$(curl -sS --max-time 90 -A 'JasonMarinhoBot/1.0 (+https://guidhote.fr)' --data-urlencode "data=$ql" "$ep" 2>/dev/null || true)
                 echo "$osm" | jq -e '.elements' >/dev/null 2>&1 && break
                 osm=""
                 sleep 5

@@ -16,7 +16,7 @@ jobs:
           CRON_SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
         run: |
           set -euo pipefail
-          code=$(curl -s -o r.json -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" 'https://app.jasonmarinho.com/api/cron/suivi-demandes?exemplaires=1')
+          code=$(curl -s -o r.json -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" 'https://app.guidhote.fr/api/cron/suivi-demandes?exemplaires=1')
           echo "HTTP $code"
           python3 -c "import json; r=json.load(open('r.json')); print('envoyés :', ', '.join(r.get('envoyes', [])), '| erreur :', r.get('erreur'))"
           [ "$code" = 200 ]

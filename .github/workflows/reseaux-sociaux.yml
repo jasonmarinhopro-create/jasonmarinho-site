@@ -114,7 +114,7 @@ jobs:
       - name: Tâches de l'app
         if: steps.t.outputs.taches != 'queue' && steps.t.outputs.taches != 'demandes'
         run: |
-          call() { curl -s -o /tmp/r.json -w "%{http_code}" -H "Authorization: Bearer $SOCIAL_CRON_SECRET" "https://app.jasonmarinho.com$1"; }
+          call() { curl -s -o /tmp/r.json -w "%{http_code}" -H "Authorization: Bearer $SOCIAL_CRON_SECRET" "https://app.guidhote.fr$1"; }
           OPS=""
           for t in $(echo "${{ steps.t.outputs.taches }}" | tr ',' ' '); do
             case "$t" in sync|replies|stats|scopes) OPS="$OPS,$t" ;; esac

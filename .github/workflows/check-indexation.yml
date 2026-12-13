@@ -15,7 +15,7 @@ jobs:
       - name: Vérifier l'indexation Google de toutes les pages du sitemap
         run: |
           RESPONSE=$(curl -s -o /tmp/check_response.json -w "%{http_code}" \
-            -X GET https://app.jasonmarinho.com/api/cron/check-indexation \
+            -X GET https://app.guidhote.fr/api/cron/check-indexation \
             -H "Authorization: Bearer ${{ secrets.SEO_CRON_SECRET }}")
           echo "Status HTTP : $RESPONSE"
           cat /tmp/check_response.json
