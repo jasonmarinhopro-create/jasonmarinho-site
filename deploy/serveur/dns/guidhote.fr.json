@@ -3,6 +3,9 @@
   {"note": "Resend : adresse de retour", "type": "MX", "sous": "send", "cible": "10 feedback-smtp.eu-west-1.amazonses.com.", "remplacer": true},
   {"note": "Resend : SPF de l'adresse de retour", "type": "SPF", "sous": "send", "cible": "v=spf1 include:amazonses.com ~all", "remplacer": true},
   {"note": "Resend : envoi", "type": "CNAME", "sous": "rsend", "cible": "send.forge.rmta.net.", "remplacer": true},
-  {"note": "DMARC : rapports seulement, aucun rejet", "type": "TXT", "sous": "_dmarc", "cible": "v=DMARC1; p=none;", "siAbsent": true},
-  {"note": "Google Search Console : vérification de la propriété Domaine guidhote.fr", "type": "TXT", "sous": "", "cible": "google-site-verification=pz03zzGNPCkgXC5ncTrrXvoA-9lMciPWdo-mvj4Bdqg"}
+  {"note": "Google Search Console : vérification de la propriété Domaine guidhote.fr", "type": "TXT", "sous": "", "cible": "google-site-verification=pz03zzGNPCkgXC5ncTrrXvoA-9lMciPWdo-mvj4Bdqg"},
+  {"note": "Brevo : signature DKIM de la newsletter (1/2)", "type": "CNAME", "sous": "brevo1._domainkey", "cible": "b1.guidhote-fr.dkim.brevo.com.", "remplacer": true},
+  {"note": "Brevo : signature DKIM de la newsletter (2/2)", "type": "CNAME", "sous": "brevo2._domainkey", "cible": "b2.guidhote-fr.dkim.brevo.com.", "remplacer": true},
+  {"note": "Brevo : preuve de propriété du domaine", "type": "TXT", "sous": "", "cible": "brevo-code:886669131f1f26215e7d0c0245712c31"},
+  {"note": "DMARC : rapports à Brevo, aucun rejet", "type": "TXT", "sous": "_dmarc", "cible": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com", "remplacer": true}
 ]
