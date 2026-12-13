@@ -26,11 +26,14 @@ COPY deploy/guidhote/app/charger-env.mjs /charger-env.mjs
 COPY jason-app ./jason-app
 COPY --from=deps /repo/jason-app/node_modules ./jason-app/node_modules
 WORKDIR /repo/jason-app
+# next/font télécharge les polices chez Google pendant la construction ; Google
+# renvoie parfois une réponse inattendue aux machines de GitHub : jusqu'à 4 essais.
 # Secrets serveur éventuellement lus pendant la construction : montés le temps
 # de la commande, jamais gardés dans l'image.
 RUN --mount=type=secret,id=buildenv,required=false \
     sh -c 'eval "$(node /charger-env.mjs /run/secrets/buildenv)"; \
-           node ../scripts/sync-counts.mjs && node scripts/fetch-jwks.mjs && npx next build'
+           node ../scripts/sync-counts.mjs && node scripts/fetch-jwks.mjs && \
+           for essai in 1 2 3 4; do npx next build && exit 0; echo "Construction ratée (essai $essai), souvent Google Fonts : nouvel essai dans 20 s"; sleep 20; done; exit 1'
 
 FROM node:22-alpine AS run
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
