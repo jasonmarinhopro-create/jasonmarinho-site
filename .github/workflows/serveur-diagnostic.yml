@@ -2,6 +2,8 @@ name: "Serveur : diagnostic"
 # Lancement à la main seulement. Mesures en nombres, sans donnée ni secret.
 on:
   workflow_dispatch:
+    inputs:
+      profil: { description: 'Secondes de profil du processeur (0 = aucun)', default: '0', required: false }
 permissions:
   contents: read
 jobs:
@@ -11,6 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: deploy/serveur/diag }
+      - name: Profil du processeur
+        if: inputs.profil != '' && inputs.profil != '0'
+        env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}", SECONDES: "${{ inputs.profil }}" }
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id; chmod 600 ~/.ssh/id
+          case "$SECONDES" in ''|*[!0-9]*) echo "Nombre de secondes invalide"; exit 1;; esac
+          ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202 \
+            "docker exec guidhote-app sh -c 'wget -qO- -T 200 --header=\"Authorization: Bearer \$CRON_SECRET\" \"http://127.0.0.1:3000/api/ops/profil-cpu?s=$SECONDES\"'" \
+            | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);console.log("Durée",j.dureeMs,"ms, processeur occupé",j.occupeMs,"ms");for(const x of j.top||[])console.log(String(x.ms).padStart(7),"ms",x.f)})'
       - name: Mesures
         env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
         run: |

@@ -18,6 +18,9 @@ const nextConfig = {
     // que la première ouverture d'une page après une mise en ligne soit aussi
     // rapide que les suivantes (sur Vercel, sans objet).
     preloadEntriesOnStart: !!process.env.NEXT_OUTPUT,
+    // Serveur OVH : noms de fonctions gardés dans le code du serveur, pour que
+    // les erreurs et le profil du processeur restent lisibles.
+    serverMinification: !process.env.NEXT_OUTPUT,
     // Chaque page dashboard est dynamique (données par utilisateur) donc,
     // sans ce réglage, le Router Cache client la considère périmée dès sa
     // sortie de viewport : cliquer entre Calendrier/Finances/etc. relance
