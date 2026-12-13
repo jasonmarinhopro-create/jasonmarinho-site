@@ -86,6 +86,9 @@ const MARQUE = [
   // Logos
   [/\/marque\/logo-jm-(blanc|clair|sombre)\.svg/g, '/marque/guidhote-icone-$1.svg'],
   [/\/marque\/signature-jm-[hv]-(blanc|clair|sombre)\.svg/g, '/marque/guidhote-logo-$1.svg'],
+  // Nom en deux parties à côté du logo (« Jason <em>Marinho</em> ») : nom Guidhôte dessiné
+  [/Jason <em style=\{\{[^}]*(?:FFD56B|C\.jaune)[^}]*\}\}>Marinho<\/em>/g, `<img src="/marque/guidhote-texte-blanc.svg" alt="${NOM}" style={{ height: 19, width: 'auto', display: 'block' }} />`],
+  [/Jason <em style=\{\{[^}]*\}\}>Marinho<\/em>/g, NOM],
   [/<title>Jason Marinho<\/title><defs>/g, `<title>${NOM}</title><defs>`],
   [/(<img[^>]*guidhote-(?:icone|logo)-[a-z]+\.svg[^>]*alt=")Jason Marinho"/g, `$1${NOM}"`],
   [/(<img[^>]*alt=")Jason Marinho("[^>]*guidhote-(?:icone|logo)-[a-z]+\.svg)/g, `$1${NOM}$2`],
