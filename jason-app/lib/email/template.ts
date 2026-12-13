@@ -45,7 +45,7 @@ const SERIF = EMAIL_SERIF
 /** Expéditeur commun : toujours un nom affiché (jamais « notifications » seul dans la boîte de réception) */
 export const EMAIL_FROM = 'Guidhôte <notifications@guidhote.fr>'
 /** Les réponses arrivent dans la boîte que Jason lit vraiment */
-export const EMAIL_REPLY_TO = 'contact@jasonmarinho.com'
+export const EMAIL_REPLY_TO = 'contact@jasonmarinho.com' // ancien-domaine : adresse interne (alertes, réponses, prospection)
 /** Photo de Jason (JPEG 192 px, sur notre domaine : beaucoup de messageries ignorent le WebP) */
 export const JASON_PHOTO_URL = 'https://guidhote.fr/signature-jason.jpg'
 

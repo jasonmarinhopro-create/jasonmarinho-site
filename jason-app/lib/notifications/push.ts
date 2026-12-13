@@ -23,7 +23,7 @@ export function pushConfigured(): boolean {
   const priv = process.env.VAPID_PRIVATE_KEY
   if (!pub || !priv) return (configured = false)
   try {
-    webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:contact@jasonmarinho.com', pub, priv)
+    webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:contact@guidhote.fr', pub, priv)
     configured = true
   } catch (e) {
     console.error('[push] clés VAPID invalides', e)

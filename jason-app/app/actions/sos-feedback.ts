@@ -6,7 +6,7 @@ import { buildEmail, emailBtn, emailCitation, emailInfoBlock, EMAIL_FROM, escHtm
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
+const NOTIFY_EMAIL = 'contact@jasonmarinho.com' // ancien-domaine : adresse interne (alertes, réponses, prospection)
 
 const VALID_CHANNELS = ['airbnb', 'booking', 'vrbo', 'direct'] as const
 const VALID_TYPES = ['error', 'testimony', 'suggestion'] as const

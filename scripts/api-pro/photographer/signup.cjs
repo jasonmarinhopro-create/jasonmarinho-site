@@ -468,7 +468,7 @@ module.exports = async function handler(req, res) {
     await offre.libererIdentifiants({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, ficheId: photographerId })
     await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId, photographerId })
     return res.status(500).json({
-      error: stripeResult.error || 'Erreur Stripe. Réessaye ou contacte contact@jasonmarinho.com.',
+      error: stripeResult.error || 'Erreur Stripe. Réessaye ou contacte contact@guidhote.fr.',
     })
   }
 
@@ -482,7 +482,7 @@ module.exports = async function handler(req, res) {
       headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: 'Guidhôte <notifications@guidhote.fr>',
-        to: 'contact@jasonmarinho.com',
+        to: 'contact@jasonmarinho.com', // ancien-domaine : adresse interne (alertes, réponses, prospection)
         tags: [{ name: 'categorie', value: 'admin' }],
         subject: `Nouvelle inscription Photographe : ${fullName}`,
         html: adminEmail({

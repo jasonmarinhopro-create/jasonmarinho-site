@@ -514,7 +514,7 @@ export default function SecuriteView({ totalNegative, totalPositive, myReports, 
           <div style={{ display: 'flex', gap: 10, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.55, padding: '0 4px' }}>
             <Info size={14} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>
-              Base réservée aux membres, traitée selon le RGPD : rien n&apos;est publié sur le site. Une personne signalée peut demander une correction ou un retrait à contact@jasonmarinho.com.
+              Base réservée aux membres, traitée selon le RGPD : rien n&apos;est publié sur le site. Une personne signalée peut demander une correction ou un retrait à contact@guidhote.fr.
               En cas de litige grave, la base ne remplace pas une plainte ou un avocat.
             </span>
           </div>

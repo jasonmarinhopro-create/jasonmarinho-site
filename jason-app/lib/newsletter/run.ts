@@ -20,7 +20,7 @@ import { isPaidPro } from '@/lib/admin/revenue'
 import { emailTags } from '@/lib/email/tracking'
 
 const BREVO = 'https://api.brevo.com/v3'
-const SENDER = { name: 'Guidhôte', email: 'contact@jasonmarinho.com' }
+const SENDER = { name: 'Guidhôte', email: 'contact@jasonmarinho.com' } // ancien-domaine : adresse interne (alertes, réponses, prospection)
 const LOOKBACK_DAYS = 35
 
 type Db = SupabaseClient

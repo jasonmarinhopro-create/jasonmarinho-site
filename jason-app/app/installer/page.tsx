@@ -32,7 +32,7 @@ export default function InstallerPage() {
         <InstallGuide />
 
         <p style={s.foot}>
-          Besoin d&apos;aide ? Écris à <a href="mailto:contact@jasonmarinho.com" style={s.footLink}>contact@jasonmarinho.com</a>.{' '}
+          Besoin d&apos;aide ? Écris à <a href="mailto:contact@guidhote.fr" style={s.footLink}>contact@guidhote.fr</a>.{' '}
           <Link href="/dashboard" style={s.footLink}>Aller à mon espace</Link>
         </p>
       </div>

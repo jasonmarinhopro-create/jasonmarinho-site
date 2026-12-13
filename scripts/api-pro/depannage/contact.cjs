@@ -135,7 +135,7 @@ module.exports = async function handler(req, res) {
     })
     // Awaités : sans await, la fonction est gelée après la réponse et Resend n'est jamais appelé
     await sendEmail({ from: 'Guidhôte <notifications@guidhote.fr>', to: pro.email, reply_to: contactEmail, tags: [{ name: 'categorie', value: 'demande-pro' }], ...mails.pro }, 'pro')
-    await sendEmail({ from: 'Guidhôte <notifications@guidhote.fr>', to: contactEmail, reply_to: 'contact@jasonmarinho.com', tags: [{ name: 'categorie', value: 'demande-hote' }], ...mails.hote }, 'accuse-reception')
+    await sendEmail({ from: 'Guidhôte <notifications@guidhote.fr>', to: contactEmail, reply_to: 'contact@jasonmarinho.com', tags: [{ name: 'categorie', value: 'demande-hote' }], ...mails.hote }, 'accuse-reception') // ancien-domaine : adresse interne (alertes, réponses, prospection)
   }
 
   return res.status(200).json({ ok: true })

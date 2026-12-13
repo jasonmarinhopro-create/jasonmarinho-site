@@ -219,7 +219,7 @@ export function escapeHtml(s: string): string {
  * Signature par défaut : celle de la boîte Gmail de Jason (contact@), sans
  * le logo (une image dans un premier e-mail pèse sur la délivrabilité).
  */
-export const DEFAULT_SIGNATURE = 'Jason Marinho\nEntrepreneur\ncontact@jasonmarinho.com\n06 30 21 25 92\n75015 Paris\nguidhote.fr'
+export const DEFAULT_SIGNATURE = 'Jason Marinho\nEntrepreneur\ncontact@jasonmarinho.com\n06 30 21 25 92\n75015 Paris\nguidhote.fr' // ancien-domaine : adresse interne (alertes, réponses, prospection)
 /** Photo ronde de Jason (192 px, affichée en 64 px), hébergée sur le site : JPEG car beaucoup de messageries ignorent le WebP */
 export const SIGNATURE_PHOTO_URL = 'https://guidhote.fr/signature-jason.jpg'
 /** Ancienne signature par défaut, remplacée par la nouvelle si elle est restée telle quelle */

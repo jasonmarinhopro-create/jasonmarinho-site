@@ -23,13 +23,13 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
   const priceId = process.env[m.stripeStandard] || ''
   if (!priceId) {
     log.error('price_id Standard manquant', { kind })
-    return { error: 'Paiement indisponible pour le moment. Écris à contact@jasonmarinho.com.' }
+    return { error: 'Paiement indisponible pour le moment. Écris à contact@guidhote.fr.' }
   }
   const db = getServiceClient()
   const { data: fiche } = await db.from(m.table).select('id, email, tier, status, user_id').eq('user_id', user.id).maybeSingle()
   if (!fiche) return { error: 'Aucune fiche rattachée à ce compte.' }
   if (fiche.tier !== 'gratuit') return { info: 'Ton abonnement est déjà en place : tes demandes arrivent en entier.' }
-  if (fiche.status !== 'active') return { error: 'Ta fiche n’est pas active. Écris à contact@jasonmarinho.com.' }
+  if (fiche.status !== 'active') return { error: 'Ta fiche n’est pas active. Écris à contact@guidhote.fr.' }
 
   // Jamais deux abonnements : un paiement déjà fait dont le webhook n'est pas encore arrivé
   try {
@@ -64,6 +64,6 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
     return { checkoutUrl: session.url }
   } catch (e) {
     log.error('création du paiement', e)
-    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@jasonmarinho.com.' }
+    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@guidhote.fr.' }
   }
 }

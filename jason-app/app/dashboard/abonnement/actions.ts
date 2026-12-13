@@ -9,7 +9,7 @@ import { invalidateProfileCache } from '@/lib/queries/profile'
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
+const NOTIFY_EMAIL = 'contact@jasonmarinho.com' // ancien-domaine : adresse interne (alertes, réponses, prospection)
 const FROM_EMAIL = EMAIL_FROM
 
 export async function requestDriingUpgrade(driingEmail: string): Promise<{ success?: boolean; error?: string }> {

@@ -70,7 +70,7 @@ function looksLikeDottedGmailBot(email: string): boolean {
 function notifyJasonIssue(reason: string, details: Record<string, unknown>) {
   void new Resend(process.env.RESEND_API_KEY).emails.send({ tags: emailTags('admin'),
     from: EMAIL_FROM,
-    to: 'contact@jasonmarinho.com',
+    to: 'contact@jasonmarinho.com', // ancien-domaine : adresse interne (alertes, réponses, prospection)
     subject: `Incident inscription : ${reason}`,
     html: buildEmail({
       etiquette: 'Pour toi · Inscription',

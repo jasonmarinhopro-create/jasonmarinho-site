@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 
 const API = 'https://commons.wikimedia.org/w/api.php'
-const UA = { 'User-Agent': 'jasonmarinho-site/1.0 (contact@jasonmarinho.com)' }
+const UA = { 'User-Agent': 'jasonmarinho-site/1.0 (contact@guidhote.fr)' }
 const strip = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const LIBRE = /^(cc0|public domain|pd|cc by(-sa)? [\d.]+|cc by(-sa)?)$/i
 
