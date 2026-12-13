@@ -55,6 +55,12 @@ app.guidhote.fr {
 	import proxy_app
 }
 
+# Ancien domaine en http:// : directement 301 vers la nouvelle adresse (Google teste
+# http://jasonmarinho.com/ pour le changement d'adresse), sans détour par https.
+http://jasonmarinho.com, http://www.jasonmarinho.com {
+	redir https://guidhote.fr{uri} 301
+}
+
 # Ancien domaine du site : redirection permanente, sans limite de durée
 jasonmarinho.com, www.jasonmarinho.com {
 	import securite
