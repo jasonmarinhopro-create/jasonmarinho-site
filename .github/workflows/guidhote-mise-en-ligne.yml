@@ -112,6 +112,12 @@ jobs:
             GITHUB_DISPATCH_TOKEN NEXT_PUBLIC_APP_URL SITE_REBUILD_WORKFLOW VAPID_SUBJECT \
             STRIPE_PHOTOGRAPHER_FOUNDER_PRICE_ID STRIPE_PHOTOGRAPHER_STANDARD_PRICE_ID STRIPE_CLEANER_FOUNDER_PRICE_ID \
             STRIPE_CLEANER_STANDARD_PRICE_ID STRIPE_DEPANNAGE_FOUNDER_PRICE_ID STRIPE_DEPANNAGE_STANDARD_PRICE_ID > "$RUNNER_TEMP/env"/github.env
+          # Noms seulement (jamais les valeurs) : variables Vercel illisibles que rien ne remplace
+          if [ -f "$RUNNER_TEMP/env/importes.env.illisibles" ]; then
+            manque=$(grep -vxFf <(cut -d= -f1 "$RUNNER_TEMP/env/github.env"; printf '%s\n' CRON_SECRET META_WEBHOOK_VERIFY_TOKEN VAPID_PUBLIC_KEY VAPID_PRIVATE_KEY NEXT_PUBLIC_VAPID_PUBLIC_KEY SOCIAL_TOKENS_ENCRYPTION_KEY VERCEL_DEPLOY_HOOK_URL) "$RUNNER_TEMP/env/importes.env.illisibles" | grep -v '^$' | tr '\n' ' ' || true)
+            [ -n "$manque" ] && echo "::warning::Variables Vercel illisibles et sans remplaçant : $manque"
+            echo "Recopiées depuis Vercel : $(cut -d= -f1 "$RUNNER_TEMP/env/importes.env" | tr '\n' ' ')"
+          fi
           # Fichier complet pour la construction (le dernier gagne, comme sur le serveur)
           cat "$RUNNER_TEMP/env"/importes.env "$RUNNER_TEMP/env"/github.env | grep -E '^[A-Z0-9_]+=' > "$RUNNER_TEMP/env"/construction.env
 

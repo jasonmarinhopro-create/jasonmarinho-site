@@ -15,7 +15,7 @@ cd "$(dirname "$0")"
 umask 077
 
 SITE_NEW="${1:?image du site ou « garder »}"
-APP_NEW="${2:?image de l'app ou « garder »}"
+APP_NEW="${2:?image de app ou « garder »}"
 MODE="${3:?mode essai ou production}"
 [ "$MODE" = essai ] || [ "$MODE" = production ] || { echo "Mode inconnu : $MODE"; exit 2; }
 

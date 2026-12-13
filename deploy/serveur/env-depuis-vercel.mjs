@@ -18,15 +18,17 @@ import { ligneEnv } from './env-ligne.mjs'
 
 const res = new Map()
 let lisibles = 0, illisibles = 0
+const nomsIllisibles = new Set()
 for (const p of projets) {
   const r = await fetch(`https://api.vercel.com/v10/projects/${p}/env?decrypt=true&teamId=${equipe}`, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store' })
   if (!r.ok) { console.error(`Projet ${p} : HTTP ${r.status}`); process.exit(1) }
   const { envs = [] } = await r.json()
   for (const e of envs) {
     if (!(e.target || []).includes('production') || ecarte(e.key)) continue
-    if (typeof e.value !== 'string' || e.value === '' || e.type === 'sensitive') { illisibles++; continue }
+    if (typeof e.value !== 'string' || e.value === '' || e.type === 'sensitive') { illisibles++; nomsIllisibles.add(e.key); continue }
     res.set(e.key, e.value); lisibles++
   }
 }
 writeFileSync(sortie, [...res].map(([k, v]) => ligneEnv(k, v)).join('\n') + '\n', { mode: 0o600 })
+writeFileSync(sortie + '.illisibles', [...nomsIllisibles].filter(k => !res.has(k)).sort().join('\n') + '\n')
 console.log(`Variables recopiées : ${res.size} (lues ${lisibles}, illisibles ${illisibles}).`)
