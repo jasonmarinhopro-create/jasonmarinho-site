@@ -26,6 +26,7 @@ jobs:
             for i in 1 2 3; do curl -s -o /dev/null -w "connexion %{time_connect}s tls %{time_appconnect}s total %{time_total}s\n" https://$h/auth/v1/health; done
             ping -c 3 -q $h | tail -1
             echo "== DNS du conteneur"; docker exec guidhote-app cat /etc/resolv.conf | grep -v "^#"
+            echo "== DNS de la machine"; grep -v "^#" /run/systemd/resolve/resolv.conf 2>/dev/null | grep -v "^$"; resolvectl status 2>/dev/null | grep -i "dns server\|protocols" | head -4
             echo "== Depuis le conteneur de l app"
             docker cp /tmp/latence.mjs guidhote-app:/tmp/latence.mjs && docker exec guidhote-app node /tmp/latence.mjs
             echo "== Durées des pages de l app (24 dernières heures)"
