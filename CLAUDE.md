@@ -102,7 +102,8 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 
 Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 
-## Domaines
+## Domaines (depuis la bascule du 13/12/2026 : le site s'appelle Guidhôte)
 
-- `jasonmarinho.com` → site statique Vercel
-- `app.jasonmarinho.com` → dashboard Next.js Vercel
+- `guidhote.fr` → site statique, `app.guidhote.fr` → dashboard, tous deux sur le serveur OVH (Docker + Caddy, workflow « Guidhôte : mise en ligne » à chaque push sur main). Vercel est en pause.
+- `jasonmarinho.com`, `www`, `app.jasonmarinho.com` → 301 page par page vers guidhote.fr (paramètres gardés, sans limite de durée) ; leurs `/api/` restent servies (webhooks). `guidehote.fr` → 301 vers guidhote.fr.
+- Lignes qui citent l'ancien domaine exprès : marquées `ancien-domaine` (respectées par `deploy/guidhote/rebrand.mjs`). Bascule : `docs/bascule-guidhote.md`.
