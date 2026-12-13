@@ -28,6 +28,9 @@ jobs:
             swap=$(free -m | awk "/Swap:/{print \$3}")
             echo "Disque utilisé : ${disque} % ; mémoire disponible : ${memdispo} % ; swap utilisé : ${swap} Mo"
             docker ps -a --format "{{.Names}} {{.Status}}"
+            free -m
+            docker stats --no-stream --format "{{.Name}} mem {{.MemUsage}} cpu {{.CPUPerc}}"
+            ps -eo rss,comm --sort=-rss | head -8 | awk "{printf \"%s %d Mo\\n\", \$2, \$1/1024}"
             echo "Images Docker : $(docker system df --format "{{.Type}} {{.Size}}" | head -1)"
             ko=0
             [ "$disque" -gt 80 ] && { echo "::error::Disque à ${disque} % : il faut faire de la place."; ko=1; }
