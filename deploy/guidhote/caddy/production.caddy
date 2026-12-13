@@ -1,0 +1,85 @@
+# Guidhôte, PRODUCTION (après la bascule) : guidhote.fr est le vrai site,
+# indexé normalement (aucun blocage). jasonmarinho.com et app.jasonmarinho.com
+# redirigent en 301, page par page, paramètres compris ({uri} = chemin + ?…).
+# Seule exception : les adresses /api/ de l'ancien domaine restent servies
+# (webhooks Stripe, Resend et Meta, tâches de Supabase et de GitHub, anciennes
+# pages encore en cache) : une redirection 301 transformerait leurs POST en GET.
+
+(proxy_site) {
+	reverse_proxy guidhote-site:8080 {
+		transport http {
+			keepalive 30s
+		}
+		# Pendant une mise en ligne (quelques secondes), la requête attend au lieu d'échouer
+		lb_try_duration 30s
+		lb_try_interval 250ms
+		header_up X-Real-IP {remote_host}
+		header_up -Cf-Connecting-Ip
+	}
+}
+
+(proxy_app) {
+	reverse_proxy guidhote-app:3000 {
+		transport http {
+			keepalive 30s
+		}
+		lb_try_duration 30s
+		lb_try_interval 250ms
+		header_up X-Real-IP {remote_host}
+		header_up -Cf-Connecting-Ip
+	}
+}
+
+www.guidhote.fr, guidehote.fr, www.guidehote.fr {
+	redir https://guidhote.fr{uri} 301
+}
+
+guidhote.fr {
+	import securite
+	import robots_indesirables
+	encode zstd gzip
+	import proxy_site
+}
+
+app.guidhote.fr {
+	import securite
+	# Durée de chaque réponse (diagnostic de la fluidité), gardée sur le serveur seulement
+	log {
+		output stdout
+		format json
+	}
+	import robots_indesirables
+	# L'app n'a rien à faire dans Google (connexion, espace membre)
+	header X-Robots-Tag "noindex, nofollow"
+	encode zstd gzip
+	import proxy_app
+}
+
+# Ancien domaine du site : redirection permanente, sans limite de durée
+jasonmarinho.com, www.jasonmarinho.com {
+	import securite
+	handle /api/* {
+		encode zstd gzip
+		import proxy_site
+	}
+	handle {
+		redir https://guidhote.fr{uri} 301
+	}
+}
+
+# Ancienne adresse de l'app : redirection permanente, sauf les /api/
+app.jasonmarinho.com {
+	import securite
+	log {
+		output stdout
+		format json
+	}
+	handle /api/* {
+		header X-Robots-Tag "noindex, nofollow"
+		encode zstd gzip
+		import proxy_app
+	}
+	handle {
+		redir https://app.guidhote.fr{uri} 301
+	}
+}

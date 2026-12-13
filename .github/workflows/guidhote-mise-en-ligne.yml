@@ -150,6 +150,10 @@ jobs:
           # Pages écrites par la construction (fiches pros, pied de page) : même changement de nom
           node deploy/guidhote/rebrand.mjs
           echo "Pages HTML : $(find . -name '*.html' -not -path './node_modules/*' -not -path './jason-app/*' | wc -l)"
+          # Garde-fou : « noindex » permis seulement sur les pages privées ou légales connues
+          autorises='^\./(404|mentions-legales|cgvu|politique-de-confidentialite)\.html$|^\./(ma-demande|mon-compte)/|/exemple-fiche/|/inscription/confirmation/'
+          interdits=$(grep -rlis --include='*.html' 'name="robots"[^>]*noindex' . --exclude-dir=node_modules --exclude-dir=jason-app --exclude-dir=.git | grep -Ev "$autorises" || true)
+          if [ -n "$interdits" ]; then echo "::error::noindex sur des pages publiques : $(echo "$interdits" | head -5 | tr '\n' ' ')($(echo "$interdits" | wc -l) pages)"; exit 1; fi
           # Base des pays DB-IP (mois en cours, sinon le précédent) ; sans elle, pas de pays
           for m in "$(date -u +%Y-%m)" "$(date -u -d '-1 month' +%Y-%m)"; do
             curl -fsS --retry 3 "https://download.db-ip.com/free/dbip-country-lite-$m.mmdb.gz" | gunzip > deploy/guidhote/site/pays.mmdb && break
@@ -230,6 +234,22 @@ jobs:
           verifie "$SITE_URL/blog" 200 || ok=1
           verifie "$APP_URL/auth/login" 200 || ok=1
           verifie "https://guidehote.fr/" 301 || ok=1
+          if [ "$MODE" = production ]; then
+            # Plus aucune trace du blocage d'essai
+            curl -sI "$SITE_URL/" | grep -qi '^x-robots-tag' && { echo "::error::guidhote.fr porte encore un X-Robots-Tag"; ok=1; }
+            curl -s "$SITE_URL/robots.txt" | grep -qx 'Disallow: /' && { echo "::error::robots.txt bloque encore tout le site"; ok=1; }
+            curl -s "$SITE_URL/robots.txt" | grep -q 'Sitemap: https://guidhote.fr/sitemap.xml' || { echo "::error::robots.txt ne cite pas le sitemap de guidhote.fr"; ok=1; }
+            verifie "$SITE_URL/sitemap.xml" 200 || ok=1
+            # Anciennes adresses (seulement quand leur DNS pointe déjà sur ce serveur)
+            if [ "$(dig +short jasonmarinho.com A | tail -1)" = "$SERVEUR" ]; then
+              l=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://jasonmarinho.com/blog?ae=999&utm_source=test")
+              [ "$l" = "301 https://guidhote.fr/blog?ae=999&utm_source=test" ] || { echo "::error::Redirection jasonmarinho.com incorrecte : $l"; ok=1; }
+            fi
+            if [ "$(dig +short app.jasonmarinho.com A | tail -1)" = "$SERVEUR" ]; then
+              l=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://app.jasonmarinho.com/auth/login?ref=test")
+              [ "$l" = "301 https://app.guidhote.fr/auth/login?ref=test" ] || { echo "::error::Redirection app.jasonmarinho.com incorrecte : $l"; ok=1; }
+            fi
+          fi
           if [ "$MODE" = essai ]; then
             curl -sI "$SITE_URL/" | grep -qi '^x-robots-tag: noindex' || { echo "::error::Blocage d'indexation absent du site d'essai"; ok=1; }
             curl -sI "$APP_URL/auth/login" | grep -qi '^x-robots-tag: noindex' || { echo "::error::Blocage d'indexation absent de l'app d'essai"; ok=1; }
