@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   worst, overallSummary, stripeAccountIssues, isMissingRelation, workflowHealth, envHealth,
+  serverHealthCheck, parseMeminfo, encryptionKeyValid,
   WATCHED_WORKFLOWS, type HealthCheck, type StripeAccountInfo,
 } from './health'
 
@@ -113,5 +114,34 @@ describe('offres gratuites', () => {
     expect(freeQuotaCheck([{ bucket_id: 'menage-photos', bytes: 800 * MB }], 0).level).toBe('alert')
     expect(freeQuotaCheck([], 10_000).level).toBe('warn')
     expect(freeQuotaCheck(null, null).level).toBe('unknown')
+  })
+})
+
+describe('serveur', () => {
+  const GB = 1024 ** 3
+  const base = { memTotal: 4 * GB, memAvailable: 3 * GB, diskTotal: 40 * GB, diskFree: 32 * GB, load1: 0.2, cpus: 2, uptimeSec: 7200, certDays: 80, version: '20261213-1532-abc1234' }
+  it('à l\'aise', () => {
+    const c = serverHealthCheck(base)
+    expect(c.level).toBe('ok')
+    expect(c.summary).toContain('75 %')
+  })
+  it('mémoire juste puis disque plein', () => {
+    expect(serverHealthCheck({ ...base, memAvailable: 0.6 * GB }).level).toBe('warn')
+    expect(serverHealthCheck({ ...base, memAvailable: 0.2 * GB }).level).toBe('alert')
+    expect(serverHealthCheck({ ...base, diskFree: 2 * GB }).level).toBe('alert')
+    expect(serverHealthCheck({ ...base, certDays: 5 }).level).toBe('alert')
+  })
+  it('lit /proc/meminfo', () => {
+    expect(parseMeminfo('MemTotal:        3905536 kB\nMemFree:  100 kB\nMemAvailable:    3040000 kB\n')).toEqual({ total: 3905536 * 1024, available: 3040000 * 1024 })
+    expect(parseMeminfo('rien')).toBeNull()
+  })
+  it('clé de chiffrement', () => {
+    expect(encryptionKeyValid(Buffer.alloc(32, 1).toString('base64'))).toBe(true)
+    expect(encryptionKeyValid('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN')).toBe(false)
+    expect(encryptionKeyValid(undefined)).toBe(false)
+  })
+  it('fiches pros : le workflow GitHub remplace le hook Vercel', () => {
+    const items = envHealth({ SITE_REBUILD_WORKFLOW: 'x', GITHUB_DISPATCH_TOKEN: 'y' })
+    expect(items.find(i => i.label === 'Mise en ligne des fiches pros')?.level).toBe('ok')
   })
 })

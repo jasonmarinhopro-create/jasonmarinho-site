@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {
   Heartbeat, CheckCircle, Warning, WarningOctagon, Question, ArrowSquareOut, ArrowRight, ArrowClockwise,
-  CreditCard, LockKey, Bank, CalendarBlank, EnvelopeSimple, Bug, Robot, Database, GearSix,
+  CreditCard, LockKey, Bank, CalendarBlank, EnvelopeSimple, Bug, Robot, Database, GearSix, HardDrives,
 } from '@phosphor-icons/react/dist/ssr'
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import { AMBER, tint } from '../_ui/theme'
@@ -20,7 +20,7 @@ const LEVEL: Record<HealthLevel, { color: string; label: string; Icon: typeof Ch
 
 const ICONS: Record<string, typeof CheckCircle> = {
   loyers: CreditCard, cautions: LockKey, stripe: Bank, ical: CalendarBlank, emails: EnvelopeSimple,
-  erreurs: Bug, taches: Robot, migrations: Database, config: GearSix,
+  erreurs: Bug, taches: Robot, migrations: Database, config: GearSix, serveur: HardDrives,
 }
 
 export default function SanteView({ checks, checkedAt }: { checks: HealthCheck[]; checkedAt: string }) {

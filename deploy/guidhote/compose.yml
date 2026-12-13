@@ -20,6 +20,7 @@ services:
     env_file: .env
     environment:
       NODE_OPTIONS: "--max-old-space-size=1024"
+      APP_VERSION: ${GUIDHOTE_APP_IMAGE}
     volumes:
       - app_cache:/app/.next/cache
     networks: [web]

@@ -179,6 +179,8 @@ export const WATCHED_WORKFLOWS: WatchedWorkflow[] = [
   { path: '.github/workflows/check-indexation.yml', label: 'Indexation Google', maxAgeHours: 30 },
   { path: '.github/workflows/process-actualites.yml', label: 'Publication des actualités', maxAgeHours: 50 },
   { path: '.github/workflows/prospection-envois.yml', label: 'Envois de la prospection', maxAgeHours: 26, weekdaysOnly: true },
+  { path: '.github/workflows/guidhote-mise-en-ligne.yml', label: 'Mise en ligne sur le serveur', maxAgeHours: 30 },
+  { path: '.github/workflows/serveur-surveillance.yml', label: 'Surveillance du serveur', maxAgeHours: 30 },
 ]
 
 export function workflowHealth(w: WatchedWorkflow, runs: WorkflowRun[], now: Date): HealthItem {
@@ -199,6 +201,8 @@ export function workflowHealth(w: WatchedWorkflow, runs: WorkflowRun[], now: Dat
 
 export interface EnvRequirement {
   keys: string[]
+  /** Autre jeu de clés qui remplit la même fonction (serveur OVH au lieu de Vercel) */
+  alt?: string[]
   label: string
   /** Sans elle, une fonction importante est coupée */
   critical: boolean
@@ -211,14 +215,15 @@ export const ENV_REQUIREMENTS: EnvRequirement[] = [
   { keys: ['VAPID_PRIVATE_KEY'], label: 'Notifications sur le téléphone', critical: false },
   { keys: ['OUTREACH_SMTP_HOST', 'OUTREACH_SMTP_USER', 'OUTREACH_SMTP_PASS'], label: 'Boîte de prospection', critical: false },
   { keys: ['GOOGLE_PLACES_API_KEY'], label: 'Audit express Google (Places API)', critical: false },
-  { keys: ['VERCEL_DEPLOY_HOOK_URL'], label: 'Mise en ligne des fiches pros', critical: true },
+  { keys: ['VERCEL_DEPLOY_HOOK_URL'], alt: ['SITE_REBUILD_WORKFLOW', 'GITHUB_DISPATCH_TOKEN'], label: 'Mise en ligne des fiches pros', critical: true },
   { keys: ['AFFILAE_API_KEY'], label: 'Ventes Affilae', critical: false },
   { keys: ['PARTNERSTACK_API_KEY'], label: 'Ventes Brevo (PartnerStack)', critical: false },
 ]
 
 export function envHealth(env: Record<string, string | undefined>): HealthItem[] {
   return ENV_REQUIREMENTS.map(r => {
-    const missing = r.keys.filter(k => !env[k])
+    const altOk = !!r.alt && r.alt.every(k => !!env[k])
+    const missing = altOk ? [] : r.keys.filter(k => !env[k])
     // Upstash : deux jeux de noms possibles, traité à part.
     if (missing.length === 0) return { label: r.label, detail: 'configurée', level: 'ok' as const }
     return {
@@ -276,4 +281,83 @@ export function freeQuotaCheck(rows: StorageUsageRow[] | null, monthViews: numbe
       : undefined,
     action: { href: 'https://supabase.com/dashboard/project/_/settings/billing/usage', label: 'Voir l’usage dans Supabase', external: true },
   }
+}
+
+// ── Serveur (VPS OVH) ────────────────────────────────────────────────────
+// 13/12/2026 : l'app quitte Vercel pour un serveur de 4 Go de mémoire et
+// 40 Go de disque. La mémoire « disponible » compte le cache du système
+// (libérable à tout moment) : c'est elle qu'il faut regarder, pas la
+// mémoire « utilisée » que montre le graphique d'OVH.
+
+export interface ServerStats {
+  memTotal: number
+  memAvailable: number
+  diskTotal: number
+  diskFree: number
+  load1: number
+  cpus: number
+  uptimeSec: number
+  /** Jours avant la fin du certificat HTTPS, null si non mesuré */
+  certDays: number | null
+  version?: string
+}
+
+const GB = 1024 ** 3
+const pct = (n: number, d: number) => (d > 0 ? Math.round((n / d) * 100) : 0)
+
+export function serverHealthCheck(s: ServerStats): HealthCheck {
+  const items: HealthItem[] = []
+  const memFreePct = pct(s.memAvailable, s.memTotal)
+  items.push({
+    label: 'Mémoire disponible',
+    detail: `${memFreePct} % (${(s.memAvailable / GB).toFixed(1)} Go sur ${(s.memTotal / GB).toFixed(1)} Go)`,
+    level: memFreePct < 10 ? 'alert' : memFreePct < 20 ? 'warn' : 'ok',
+  })
+  const diskUsedPct = 100 - pct(s.diskFree, s.diskTotal)
+  items.push({
+    label: 'Disque utilisé',
+    detail: `${diskUsedPct} % (${(s.diskFree / GB).toFixed(0)} Go libres)`,
+    level: diskUsedPct > 90 ? 'alert' : diskUsedPct > 80 ? 'warn' : 'ok',
+  })
+  const loadPct = pct(s.load1, Math.max(1, s.cpus))
+  items.push({
+    label: 'Charge du processeur',
+    detail: `${loadPct} % sur ${s.cpus} cœurs`,
+    level: loadPct > 150 ? 'alert' : loadPct > 90 ? 'warn' : 'ok',
+  })
+  if (s.certDays !== null) {
+    items.push({
+      label: 'Certificat HTTPS',
+      detail: s.certDays < 0 ? 'expiré' : `valable encore ${s.certDays} jours (renouvelé tout seul)`,
+      level: s.certDays < 7 ? 'alert' : s.certDays < 20 ? 'warn' : 'ok',
+    })
+  }
+  const days = Math.floor(s.uptimeSec / 86400)
+  items.push({ label: 'Serveur allumé depuis', detail: days >= 1 ? `${days} jour${days > 1 ? 's' : ''}` : `${Math.max(1, Math.round(s.uptimeSec / 3600))} h`, level: 'ok' })
+  if (s.version) items.push({ label: 'Version en ligne', detail: s.version, level: 'ok' })
+  const level = worst(items.map(i => i.level ?? 'ok'))
+  return {
+    key: 'serveur',
+    title: 'Serveur',
+    level,
+    summary: level === 'ok'
+      ? `Mémoire et disque à l'aise (${memFreePct} % de mémoire disponible, disque à ${diskUsedPct} %)`
+      : 'Le serveur arrive à une limite',
+    items,
+    advice: level !== 'ok' ? 'Le relevé quotidien « Serveur : surveillance » dans GitHub Actions détaille la mémoire de chaque partie.' : undefined,
+    action: { href: 'https://github.com/jasonmarinhopro-create/jasonmarinho-site/actions/workflows/serveur-surveillance.yml', label: 'Voir la surveillance', external: true },
+  }
+}
+
+/** Lit MemTotal et MemAvailable (en octets) dans le texte de /proc/meminfo */
+export function parseMeminfo(txt: string): { total: number; available: number } | null {
+  const get = (k: string) => { const m = txt.match(new RegExp(`^${k}:\\s+(\\d+) kB`, 'm')); return m ? Number(m[1]) * 1024 : null }
+  const total = get('MemTotal'); const available = get('MemAvailable')
+  return total && available !== null ? { total, available } : null
+}
+
+/** Clé de chiffrement des jetons sociaux : 32 octets en base64 */
+export function encryptionKeyValid(b64: string | undefined): boolean {
+  if (!b64) return false
+  try { return Buffer.from(b64, 'base64').length === 32 } catch { return false }
 }

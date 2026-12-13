@@ -12,7 +12,14 @@ import { depositActBefore, parisToday } from '@/lib/stripe/deposit-window'
 import {
   type HealthCheck, type HealthItem, type HealthLevel, type StripeAccountInfo, type WorkflowRun,
   MIGRATION_PROBES, WATCHED_WORKFLOWS, freeQuotaCheck, envHealth, isMissingRelation, stripeAccountIssues, workflowHealth, worst,
+  serverHealthCheck, parseMeminfo, encryptionKeyValid,
 } from './health'
+import { readFile, statfs } from 'node:fs/promises'
+import os from 'node:os'
+import tls from 'node:tls'
+
+/** Sur le serveur OVH (pas sur Vercel) */
+const SUR_SERVEUR = process.env.VERCEL !== '1'
 
 const REPO = 'jasonmarinhopro-create/jasonmarinho-site'
 const fmt = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -326,7 +333,15 @@ async function migrationsCheck(): Promise<HealthCheck> {
 function configCheck(): HealthCheck {
   const items = envHealth(process.env)
   const upstash = !!(process.env.UPSTASH_REDIS_REST_URL || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL)
-  items.push({ label: 'Limiteur de tentatives (Upstash)', detail: upstash ? 'configuré' : 'absent : limite en mémoire seulement', level: upstash ? 'ok' : 'warn' })
+  // Sur Vercel, plusieurs copies de l'app tournent : sans Upstash, chacune
+  // compte de son côté. Sur le serveur, une seule copie : la mémoire suffit.
+  items.push(upstash || SUR_SERVEUR
+    ? { label: 'Limiteur de tentatives', detail: upstash ? 'Upstash' : 'en mémoire (une seule copie de l\'app sur le serveur)', level: 'ok' }
+    : { label: 'Limiteur de tentatives (Upstash)', detail: 'absent : limite en mémoire seulement', level: 'warn' })
+  const cle = process.env.SOCIAL_TOKENS_ENCRYPTION_KEY
+  items.push(encryptionKeyValid(cle)
+    ? { label: 'Clé de chiffrement Facebook et Google', detail: 'valide', level: 'ok' }
+    : { label: 'Clé de chiffrement Facebook et Google', detail: cle ? 'invalide (doit faire 32 octets)' : 'manque SOCIAL_TOKENS_ENCRYPTION_KEY', level: 'alert' })
   items.push({
     label: 'Autorisation étendue des cautions',
     detail: process.env.STRIPE_EXTENDED_AUTH === '1' ? 'activée (STRIPE_EXTENDED_AUTH=1)' : 'désactivée, en attente de la réponse de Stripe',
@@ -340,10 +355,14 @@ function configCheck(): HealthCheck {
     level,
     summary: level === 'ok'
       ? `Toutes les clés nécessaires sont en place (${okCount} réglages vérifiés)`
-      : `Une clé manque dans Vercel · ${okCount} réglages en place`,
+      : `Un réglage manque · ${okCount} réglages en place`,
     // Seulement ce qui manque, plus l'état de l'autorisation étendue (en attente de Stripe)
     items: items.filter(i => i.level !== 'ok' || i.label.startsWith('Autorisation étendue')),
-    advice: level !== 'ok' ? 'Les clés se règlent dans Vercel → projet jasonmarinho-dashboard → Settings → Environment Variables, puis redéployer.' : undefined,
+    advice: level !== 'ok'
+      ? (SUR_SERVEUR
+        ? 'Les clés se rangent dans GitHub → Settings → Environments → guidhote, puis relancer le workflow « Mise en ligne ».'
+        : 'Les clés se règlent dans Vercel → projet jasonmarinho-dashboard → Settings → Environment Variables, puis redéployer.')
+      : undefined,
   }
 }
 
@@ -418,5 +437,43 @@ async function loadHealthFresh(): Promise<HealthCheck[]> {
     guard('pages-lentes', 'Pages lentes (7 jours)', slowPagesHealth()),
   ])
   const flat = (x: HealthCheck | HealthCheck[]) => (Array.isArray(x) ? x : [x])
-  return [...flat(payments), stripeC, ...flat(ical), ...flat(emails), workflows, quotas, slow, migrations, configCheck()]
+  const serveur = SUR_SERVEUR ? [await guard('serveur', 'Serveur', serverCheck())] : []
+  return [...serveur, ...flat(payments), stripeC, ...flat(ical), ...flat(emails), workflows, quotas, slow, migrations, configCheck()]
+}
+
+// ── Serveur ──────────────────────────────────────────────────────────────
+// Dans le conteneur, /proc/meminfo, la charge et la durée d'allumage sont
+// celles de la machine ; le disque du conteneur est celui de la machine.
+
+function joursCertificat(host: string): Promise<number | null> {
+  return new Promise(resolve => {
+    const sock = tls.connect({ host, port: 443, servername: host, timeout: 4000 }, () => {
+      const fin = sock.getPeerCertificate()?.valid_to
+      sock.end()
+      resolve(fin ? Math.floor((new Date(fin).getTime() - Date.now()) / 86_400_000) : null)
+    })
+    sock.on('error', () => resolve(null))
+    sock.on('timeout', () => { sock.destroy(); resolve(null) })
+  })
+}
+
+async function serverCheck(): Promise<HealthCheck> {
+  const [meminfo, disk, certDays] = await Promise.all([
+    readFile('/proc/meminfo', 'utf8'),
+    statfs('/'),
+    joursCertificat(new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').host),
+  ])
+  const mem = parseMeminfo(meminfo)
+  if (!mem) throw new Error('mémoire illisible')
+  return serverHealthCheck({
+    memTotal: mem.total,
+    memAvailable: mem.available,
+    diskTotal: disk.blocks * disk.bsize,
+    diskFree: disk.bavail * disk.bsize,
+    load1: os.loadavg()[0],
+    cpus: os.cpus().length,
+    uptimeSec: os.uptime(),
+    certDays,
+    version: process.env.APP_VERSION?.split(':').pop(),
+  })
 }

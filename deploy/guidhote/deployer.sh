@@ -27,7 +27,14 @@ gen() { head -c 32 /dev/urandom | base64 | tr -d '/+=\n' | head -c 40; }
 ajoute_si_absent() { grep -q "^$1=" secrets/generes.env || echo "$1='$2'" >> secrets/generes.env; }
 ajoute_si_absent CRON_SECRET "$(gen)"
 ajoute_si_absent META_WEBHOOK_VERIFY_TOKEN "$(gen)"
-ajoute_si_absent SOCIAL_TOKENS_ENCRYPTION_KEY_SECOURS "$(gen)"
+# Clé de chiffrement : exactement 32 octets en base64 (44 caractères). La
+# première version (40 caractères, 30 octets) était refusée par l'app : remplacée.
+cle_ok() { [ "$(printf '%s' "$1" | base64 -d 2>/dev/null | wc -c)" = 32 ]; }
+cle_actuelle=$(sed -n "s/^SOCIAL_TOKENS_ENCRYPTION_KEY_SECOURS='\(.*\)'$/\1/p" secrets/generes.env)
+if ! cle_ok "$cle_actuelle"; then
+  sed -i '/^SOCIAL_TOKENS_ENCRYPTION_KEY_SECOURS=/d' secrets/generes.env
+  echo "SOCIAL_TOKENS_ENCRYPTION_KEY_SECOURS='$(head -c 32 /dev/urandom | base64 | tr -d '\n')'" >> secrets/generes.env
+fi
 
 # Dernière valeur de chaque clé gagne ; lignes vides et commentaires ignorés
 assemble_env() {
