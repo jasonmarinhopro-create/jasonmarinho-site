@@ -78,7 +78,7 @@ export function fromTrouverUnPro(sourceUrl: string | null | undefined): boolean 
 export function isTestEmail(email: string | null | undefined, adminEmails: Set<string>): boolean {
   const e = (email ?? '').trim().toLowerCase()
   if (!e) return false
-  return adminEmails.has(e) || e.endsWith('@guidhote.fr')
+  return adminEmails.has(e) || e.endsWith('@guidhote.fr') || e.endsWith('@jasonmarinho.com') // ancien-domaine
 }
 
 /** État public d'un statut de Demandes reçues (nouvelle = pas encore ouverte) */
