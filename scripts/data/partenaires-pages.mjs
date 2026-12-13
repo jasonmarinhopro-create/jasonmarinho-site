@@ -66,6 +66,14 @@ const KEOBIZ = 'https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campai
 // sport-decouverte.com n'est pas lisible depuis l'environnement de Claude :
 // faits d'après les extraits de recherche (CGV, page coffret, avis), aucun
 // chiffre de taille ni de note repris (site et Trustpilot se contredisent).
+// ── Les Tricolores Premium (Affilae, numéro d'affilié 420, 13/12/2026) ──
+// 55 € par client converti, suivi 30 jours. Pas de code promo. lestricolores.fr
+// n'est pas lisible depuis l'environnement de Claude : faits d'après le titre et
+// les extraits du site officiel (dès 14,90 € HT/mois, scan quotidien dans les
+// formules Scan et Premium, sans frais de dossier) recoupés par Legalstart et
+// LegalPlace. Nombre d'adresses et prix de la création de société : sources
+// contradictoires, non affichés. Page voulue par Jason (référencement).
+const TRICOLORES = 'https://www.lestricolores.fr/?ae=420'
 const SPORT_DECOUVERTE = 'https://sport-decouverte.com/?utm_source=affilae&utm_medium=affiliate&utm_campaign=Jason%20Marinho&ae=410'
 
 // ── Legalstart (Affilae, numéro d'affilié 933, 16/11/2026) ──
@@ -510,6 +518,105 @@ export const PAGES = [
       ['Cotisations et seuils de la micro-entreprise', 'https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprises-quel-est-le-montant-de-vos-cotisations-sociales'],
       ['Frais obligatoires d\'une SASU en 2026', 'https://www.legalplace.fr/guides/cout-creation-sasu/'],
       ['Guichet unique des formalités (INPI)', 'https://formalites.entreprises.gouv.fr/'],
+    ],
+  },
+  {
+    // Les Tricolores (Affilae, 420, 13/12/2026) : domiciliation en ligne.
+    slug: 'les-tricolores',
+    releve: 'décembre 2026',
+    nom: 'Les Tricolores',
+    mono: 'T',
+    couleur: '#0F5C4A',
+    title: 'Les Tricolores : domicilier ta société ou ta conciergerie',
+    description: "Les Tricolores : une adresse de siège pour ta conciergerie ou ta société, courrier reçu et scanné. Pour qui, formules, coût et limites.",
+    eyebrow: 'Partenaire · Création & juridique',
+    h1: 'Les Tricolores : une adresse de siège <em>sans donner la tienne</em>',
+    lead: "Les Tricolores domicilie les entreprises en ligne : une adresse officielle pour le siège de ta société, et ton courrier reçu, classé et scanné pour toi. Je le conseille aux conciergeries, aux équipes de ménage et aux prestataires qui créent leur structure depuis chez eux et ne veulent pas afficher leur adresse personnelle.",
+    offre: {
+      titre: 'Domiciliation en ligne',
+      sous: "Une adresse de siège pour tes statuts, ton Kbis et tes factures, et ton courrier accessible en ligne",
+      points: [
+        'Une adresse officielle pour le siège de ta société',
+        'Ton courrier reçu, scanné et consultable en ligne (formules Scan et Premium)',
+        'Réexpédition du courrier si tu veux les originaux',
+        'Création de société ou transfert de siège en option',
+      ],
+      cta: { label: 'Voir les formules', href: TRICOLORES },
+      note: "Lien affilié : Les Tricolores me verse une commission si tu passes par ce lien, sans aucun surcoût pour toi.",
+    },
+    pourquoi: {
+      titre: 'Pourquoi je recommande <em>Les Tricolores</em>',
+      items: [
+        { icon: 'house-line', t: 'Ton adresse reste privée', d: "Le siège d'une société figure sur le Kbis, les factures et les annuaires d'entreprises. Avec une domiciliation, c'est l'adresse des Tricolores qui apparaît, pas celle de ton domicile." },
+        { icon: 'envelope-open', t: 'Ton courrier, où que tu sois', d: "Le courrier est reçu, classé et scanné : tu le lis en ligne, même pendant une saison chargée où tu passes tes journées dans les logements." },
+        { icon: 'lightning', t: 'Tout se fait en ligne', d: "Tu choisis ton adresse et ta formule sur le site, et tu reçois l'attestation de domiciliation demandée pour créer ou transférer ta société." },
+      ],
+    },
+    fonctions: {
+      titre: 'Ce que Les Tricolores fait <em>pour toi</em>',
+      items: [
+        { icon: 'map-pin', t: 'Adresse de siège', d: "À Paris et dans d'autres villes, selon les adresses disponibles." },
+        { icon: 'scan', t: 'Courrier scanné', d: 'Chaque jour avec les formules Scan et Premium.' },
+        { icon: 'paper-plane-tilt', t: 'Réexpédition', d: 'Pour recevoir les originaux chez toi.' },
+        { icon: 'file-text', t: 'Attestation', d: 'Le justificatif de siège demandé pour immatriculer ta société.' },
+        { icon: 'buildings', t: 'Création de société', d: 'En option, si tu veux tout faire au même endroit.' },
+        { icon: 'arrows-left-right', t: 'Transfert de siège', d: 'Si ta société existe déjà à une autre adresse.' },
+      ],
+    },
+    etapes: [
+      { t: "Choisis ton adresse et ta formule", d: "l'adresse de siège, puis le niveau de service : réexpédition seule, ou courrier scanné chaque jour." },
+      { t: "Reçois ton attestation de domiciliation", d: "c'est le justificatif de siège à joindre au dossier de création, ou au transfert si ta société existe déjà." },
+      { t: "Crée ou transfère ta société", d: "avec Les Tricolores en option, ou avec le service de création de ton choix. Ton courrier arrive ensuite à ta nouvelle adresse." },
+    ],
+    tableau: {
+      titre: 'As-tu besoin <em>d\'une domiciliation</em> ?',
+      entete: ['Ta situation', 'Ce que je te conseille'],
+      lignes: [
+        ['Tu loues ton logement en meublé (LMNP), en ton nom', '<span class="partial">Pas besoin</span> : tu déclares ton activité en ton nom, sans société ni siège à domicilier'],
+        ['Tu crées ta conciergerie ou ta société de ménage depuis chez toi', '<span class="yes">Utile</span> : ton adresse personnelle n\'apparaît ni sur le Kbis, ni sur tes factures'],
+        ['Ton bail ou ta copropriété interdit d\'y installer une entreprise', '<span class="yes">Utile</span> : le siège chez toi n\'est alors possible que pour une durée limitée'],
+        ['Tu as déjà un local ou un bureau', '<span class="partial">Pas besoin</span> : ton siège peut y être installé'],
+      ],
+      note: "Les règles de domiciliation chez soi dépendent de ton bail et de ta copropriété : vérifie-les sur le site du service public (lien en bas de page).",
+    },
+    cout: {
+      titre: 'Ce que ça coûte <em>vraiment</em>',
+      paras: [
+        "D'après Les Tricolores, la domiciliation commence à 14,90 € HT par mois, sans frais de dossier. Le prix dépend de l'adresse et de la formule : le scan quotidien du courrier est compris à partir de la formule Scan. Regarde la grille du jour au moment de choisir.",
+        "La création de société en option est facturée à part. Les tarifs trouvés en ligne en décembre 2026 se contredisent : je n'en affiche aucun.",
+        "Avant de signer, lis la durée de préavis de résiliation dans les conditions générales : un avis publié en 2026 relève un préavis de trois mois.",
+      ],
+    },
+    limites: [
+      "Une adresse de domiciliation n'est pas un bureau : tu ne peux pas y recevoir de clients au quotidien.",
+      "Si ton bail et ta copropriété le permettent, installer le siège chez toi reste gratuit. La domiciliation sert surtout à protéger ton adresse personnelle.",
+      "Pas de code promo pour l'instant. LegalPlace propose aussi la domiciliation : compare les adresses et les prix avant de choisir.",
+      "Les Tricolores domicilie ta société, il ne remplace pas un expert-comptable pour la suite.",
+    ],
+    liens: [
+      { href: '/partenaires/legalplace', t: 'LegalPlace', d: 'Création de société et domiciliation, avec une réduction JASON15.' },
+      { href: '/partenaires/legalstart', t: 'Legalstart', d: 'Créer ta société en ligne, avec un expert au téléphone.' },
+      { href: '/blog/creer-societe-conciergerie-en-ligne-legalplace-2026', t: 'Créer la structure de ta conciergerie', d: 'Micro, SASU ou EURL, carte G, coûts : le guide complet.' },
+      { href: '/partenaires/keobiz', t: 'Keobiz', d: "L'expert-comptable une fois ta société créée." },
+    ],
+    faq: [
+      { q: 'Les Tricolores, c\'est quoi ?', a: "Une société de domiciliation d'entreprise en ligne : elle fournit une adresse de siège à ta société et reçoit ton courrier, qu'elle scanne et te réexpédie selon ta formule. Elle propose aussi la création de société et le transfert de siège en option." },
+      { q: 'Combien coûte Les Tricolores ?', a: "D'après Les Tricolores, à partir de 14,90 € HT par mois, sans frais de dossier. Le prix dépend de l'adresse choisie et de la formule : le scan quotidien du courrier est inclus à partir de la formule Scan." },
+      { q: 'Une conciergerie Airbnb a-t-elle besoin d\'une domiciliation ?', a: "Ce n'est pas obligatoire. Tu peux souvent installer le siège chez toi, si ton bail et ta copropriété le permettent. La domiciliation sert à ne pas afficher ton adresse personnelle sur le Kbis et les factures, ou à contourner une interdiction du bail." },
+      { q: 'Faut-il une domiciliation pour louer en LMNP ?', a: "En général non. Si tu loues un meublé en ton nom propre, tu n'as pas de société ni de siège à domicilier. La domiciliation concerne surtout les sociétés : conciergerie, société de ménage, SCI." },
+      { q: 'Existe-t-il un code promo Les Tricolores ?', a: "Pas pour l'instant. Si j'en obtiens un pour les lecteurs du site, il sera affiché sur cette page." },
+      { q: 'Les Tricolores ou LegalPlace pour la domiciliation ?', a: "Les deux proposent une adresse de siège et la gestion du courrier. Les Tricolores est spécialisé dans la domiciliation ; LegalPlace la propose à côté de la création de société, avec une réduction JASON15. Compare les adresses disponibles et les prix le jour où tu choisis." },
+    ],
+    cta: {
+      titre: 'Ta société domiciliée, <em>tes logements organisés</em>',
+      texte: "Contrats signés en ligne, planning ménage partagé avec ton équipe, déclarations voyageurs : l'app Guidhôte gère le quotidien de tes logements.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
+    },
+    sources: [
+      ['Les Tricolores', 'https://www.lestricolores.fr/'],
+      ['Avis Les Tricolores (Legalstart)', 'https://www.legalstart.fr/fiches-pratiques/avis-lestricolores/'],
+      ['Avis Les Tricolores (LegalPlace)', 'https://www.legalplace.fr/guides/avis-les-tricolores/'],
+      ['Domicilier une société (service public)', 'https://entreprendre.service-public.gouv.fr/vosdroits/F37412?profil=societe'],
     ],
   },
   {

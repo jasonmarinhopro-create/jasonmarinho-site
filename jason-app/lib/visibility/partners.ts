@@ -41,6 +41,7 @@ export const PARTNERS: Record<string, PartnerInfo> = {
   'sport-decouverte': { name: 'Sport Découverte', reward: '8 % des réservations, premier clic, suivi de plus de 30 jours (conditions relevées en novembre 2026)', salesWhere: 'Affilae', affilae: true },
   'orange-travel': { name: 'Orange Travel', reward: 'Commission Affilae par achat, attribution partagée, suivi de plus de 30 jours (conditions relevées en novembre 2026)', salesWhere: 'Affilae', affilae: true },
   legalstart: { name: 'Legalstart', reward: 'Commission Affilae par vente, premier clic (gain moyen par clic de 8,01 € annoncé par le programme en novembre 2026)', salesWhere: 'Affilae', affilae: true },
+  lestricolores: { name: 'Les Tricolores', reward: '55 € par client converti, suivi de 30 jours, validation immédiate (conditions relevées en décembre 2026)', salesWhere: 'Affilae', affilae: true },
   payfit: { name: 'PayFit', reward: '10 € par lead (demande de démo), attribution partagée, suivi de 30 jours (conditions relevées en décembre 2026)', salesWhere: 'Affilae', affilae: true },
   samboat: { name: 'SamBoat', reward: "Jusqu'à 5 % des locations et 5 € par lead, attribution partagée, suivi de plus de 30 jours (conditions relevées en décembre 2026)", salesWhere: 'Affilae', affilae: true },
   bankin: { name: "Bankin'", reward: "Commission Affilae par installation, dernier clic, suivi de plus de 30 jours (conditions relevées en décembre 2026)", salesWhere: 'Affilae', affilae: true },
@@ -388,6 +389,12 @@ export const PARTNER_SEO: Array<{ key: string; name: string; paths: string[]; ma
     paths: ['/partenaires/legalstart'],
     match: /legalstart/,
     targets: ['legalstart', 'legalstart avis', 'legalstart ou legalplace', 'creation entreprise en ligne', 'creer sasu en ligne'],
+  },
+  {
+    key: 'lestricolores', name: 'Les Tricolores',
+    paths: ['/partenaires/les-tricolores'],
+    match: /les-tricolores/,
+    targets: ['les tricolores', 'les tricolores avis', 'domiciliation conciergerie', 'domiciliation entreprise en ligne', 'domicilier sa societe'],
   },
   {
     key: 'payfit', name: 'PayFit',

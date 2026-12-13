@@ -193,6 +193,7 @@ export const OUTILS = [
     desc: 'Une adresse de siège pour ta société ou ta conciergerie, courrier scanné. Création de société en option.',
     liens: [
       { label: 'Voir les formules', href: TRICOLORES, sponsored: true },
+      { label: "Voir l'offre", href: '/partenaires/les-tricolores' },
     ],
   },
   {
