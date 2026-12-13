@@ -1,0 +1,31 @@
+name: "Serveur : diagnostic"
+# Lancement à la main seulement. Mesures en nombres, sans donnée ni secret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: deploy/serveur/diag }
+      - name: Mesures
+        env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id; chmod 600 ~/.ssh/id
+          S="ssh -i $HOME/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202"
+          $S 'cat > /tmp/latence.mjs' < deploy/serveur/diag/latence.mjs
+          $S '
+            echo "== Depuis la machine"
+            h=fitgkkbnsveneofcungz.supabase.co
+            for i in 1 2 3; do curl -s -o /dev/null -w "connexion %{time_connect}s tls %{time_appconnect}s total %{time_total}s\n" https://$h/auth/v1/health; done
+            ping -c 3 -q $h | tail -1
+            echo "== DNS du conteneur"; docker exec guidhote-app cat /etc/resolv.conf | grep -v "^#"
+            echo "== Depuis le conteneur de l app"
+            docker cp /tmp/latence.mjs guidhote-app:/tmp/latence.mjs && docker exec guidhote-app node /tmp/latence.mjs
+            echo "== Ressources"; uptime; free -m | head -2
+            docker stats --no-stream --format "{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}"
+            echo "== Erreurs de l app (30 dernières minutes, nombre)"; docker logs --since 30m guidhote-app 2>&1 | grep -ci "error" || true'
