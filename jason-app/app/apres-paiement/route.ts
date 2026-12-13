@@ -13,6 +13,7 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
 import { logger } from '@/lib/logger'
 import { METIERS, metierParSlug } from '@/lib/pros/metiers'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 export const dynamic = 'force-dynamic'
 const log = logger('apres-paiement')
@@ -54,7 +55,7 @@ export async function GET(req: NextRequest) {
     // Une seule connexion par paiement
     await stripe.checkout.sessions.update(sessionId, { metadata: { ...meta, login_used: '1' } }).catch(() => {})
 
-    return NextResponse.redirect(new URL(`${k.fiche}?paid=1&bienvenue=1`, req.nextUrl.origin))
+    return NextResponse.redirect(new URL(`${k.fiche}?paid=1&bienvenue=1`, publicOrigin(req)))
   } catch (e) {
     log.error('retour de paiement', { err: e instanceof Error ? e.message : String(e) })
     return fallback

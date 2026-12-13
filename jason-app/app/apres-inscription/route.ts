@@ -9,12 +9,13 @@ import { createClient } from '@/lib/supabase/server'
 import { logger } from '@/lib/logger'
 import { METIERS } from '@/lib/pros/metiers'
 import { lireJetonInscription } from '@/lib/pros/jeton-inscription'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 export const dynamic = 'force-dynamic'
 const log = logger('apres-inscription')
 
 export async function GET(req: NextRequest) {
-  const login = NextResponse.redirect(new URL('/auth/login', req.nextUrl.origin))
+  const login = NextResponse.redirect(new URL('/auth/login', publicOrigin(req)))
   const jeton = lireJetonInscription(req.nextUrl.searchParams.get('t'), signerAvecCleServeur)
   if (!jeton) return login
   const m = METIERS[jeton.kind]
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
     const supabase = await createClient()
     const { error: otpErr } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'magiclink' })
     if (otpErr) { log.error('connexion après inscription', { err: otpErr.message }); return login }
-    return NextResponse.redirect(new URL(`${m.espace}?bienvenue=1&gratuit=1`, req.nextUrl.origin))
+    return NextResponse.redirect(new URL(`${m.espace}?bienvenue=1&gratuit=1`, publicOrigin(req)))
   } catch (e) {
     log.error('retour d’inscription', { err: e instanceof Error ? e.message : String(e) })
     return login

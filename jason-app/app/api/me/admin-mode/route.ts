@@ -4,11 +4,12 @@
 // accueil. Le cookie n'est qu'un réglage d'affichage, jamais un droit.
 import { NextResponse } from 'next/server'
 import { ADMIN_MODE_COOKIE } from '@/lib/admin-mode'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 export const dynamic = 'force-dynamic'
 
 export function GET(req: Request) {
-  const res = NextResponse.redirect(new URL('/dashboard', req.url))
+  const res = NextResponse.redirect(new URL('/dashboard', publicOrigin(req)))
   res.cookies.set(ADMIN_MODE_COOKIE, '', { path: '/', maxAge: 0 })
   return res
 }

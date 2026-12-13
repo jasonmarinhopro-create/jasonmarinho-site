@@ -9,6 +9,7 @@ import { suppress } from '@/lib/outreach/service'
 import { verifyMemberUnsubToken } from '@/lib/admin/member-unsub'
 import { memberMailSecret } from '@/lib/admin/member-mail-secret'
 import { emailDuLien } from '@/lib/email/desinscription-lien'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,9 +45,9 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   const suivi = new URL(req.url).searchParams.get('e')
-  if (suivi) return NextResponse.redirect(new URL(`/desinscription/e/${encodeURIComponent(suivi)}`, req.url))
+  if (suivi) return NextResponse.redirect(new URL(`/desinscription/e/${encodeURIComponent(suivi)}`, publicOrigin(req)))
   const member = new URL(req.url).searchParams.get('m')
-  if (member) return NextResponse.redirect(new URL(`/desinscription/membre/${encodeURIComponent(member)}`, req.url))
+  if (member) return NextResponse.redirect(new URL(`/desinscription/membre/${encodeURIComponent(member)}`, publicOrigin(req)))
   const token = new URL(req.url).searchParams.get('t') ?? ''
-  return NextResponse.redirect(new URL(`/desinscription/${encodeURIComponent(token)}`, req.url))
+  return NextResponse.redirect(new URL(`/desinscription/${encodeURIComponent(token)}`, publicOrigin(req)))
 }

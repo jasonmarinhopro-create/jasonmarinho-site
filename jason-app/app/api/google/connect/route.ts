@@ -9,6 +9,7 @@ import { randomBytes } from 'crypto'
 import { createClient } from '@/lib/supabase/server'
 import { buildAuthorizeUrl, SEARCH_CONSOLE_SCOPE } from '@/lib/google/oauth'
 import { logger } from '@/lib/logger'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 const log = logger('api/google/connect')
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
@@ -17,10 +18,10 @@ const ADMIN_INDEXATION_URL = `${APP_URL}/dashboard/admin/indexation`
 export async function GET(req: NextRequest) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.redirect(new URL('/auth/login', req.url))
+  if (!user) return NextResponse.redirect(new URL('/auth/login', publicOrigin(req)))
 
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') return NextResponse.redirect(new URL('/dashboard', req.url))
+  if (profile?.role !== 'admin') return NextResponse.redirect(new URL('/dashboard', publicOrigin(req)))
 
   // buildAuthorizeUrl jette si GOOGLE_SEARCH_CONSOLE_CLIENT_ID manque — sans
   // ce try/catch, une config Vercel incomplète plantait cette route en 500

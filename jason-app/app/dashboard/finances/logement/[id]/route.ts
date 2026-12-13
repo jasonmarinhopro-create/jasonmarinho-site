@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { ACTIVE_PROPERTY_COOKIE } from '@/lib/queries/active-property'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 // /dashboard/finances/logement/<id>?onglet=performances : affiche « Mes
 // finances » pour ce logement (même cookie que le sélecteur de la sidebar).
@@ -9,7 +10,7 @@ const ONGLETS = ['revenus', 'journal', 'performances', 'fiscalite', 'encaissemen
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const url = new URL(req.url)
   const onglet = url.searchParams.get('onglet')
-  const dest = new URL(`/dashboard/finances/${onglet && ONGLETS.includes(onglet) ? onglet : 'revenus'}`, url.origin)
+  const dest = new URL(`/dashboard/finances/${onglet && ONGLETS.includes(onglet) ? onglet : 'revenus'}`, publicOrigin(req))
   const res = NextResponse.redirect(dest)
   res.cookies.set({
     name: ACTIVE_PROPERTY_COOKIE,

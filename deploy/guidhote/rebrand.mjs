@@ -84,7 +84,6 @@ const MARQUE = [
   [/\/\/Jason Marinho\/\//g, `//${NOM}//`],
   [/aria-label="Jason Marinho"/g, `aria-label="${NOM}"`],
   // Logos
-  [/\/marque\/logo-jm-(blanc|clair|sombre)\.svg"([^>]*?)alt="Jason Marinho"/g, '/marque/guidhote-logo-$1.svg"$2alt="Guidhôte"'],
   [/\/marque\/logo-jm-(blanc|clair|sombre)\.svg/g, '/marque/guidhote-icone-$1.svg'],
   [/\/marque\/signature-jm-[hv]-(blanc|clair|sombre)\.svg/g, '/marque/guidhote-logo-$1.svg'],
   [/<title>Jason Marinho<\/title><defs>/g, `<title>${NOM}</title><defs>`],
@@ -106,6 +105,11 @@ const TOUT_MARQUE = [
 
 // Retouches propres à un fichier (texte exact ; absent = déjà fait ou changé : signalé)
 const SPECIAUX = {
+  // Barre latérale de l'app : icône suivie du nom (Jason, 13/12/2026)
+  'jason-app/components/layout/Sidebar.tsx': [
+    ['{/* Logo seul, sans le nom (07/12/2026, comme le menu du site) */}\n              <JmLogo size={34} adaptive />',
+     '{/* Icône et nom Guidhôte (13/12/2026) */}\n              <JmLogo size={34} adaptive />\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img className="jm-logo-dark" src="/marque/guidhote-texte-sombre.svg" alt="Guidhôte" height={22} style={{ height: 22, width: \'auto\' }} />\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img className="jm-logo-light" src="/marque/guidhote-texte-clair.svg" alt="" height={22} style={{ height: 22, width: \'auto\' }} />'],
+  ],
   'jason-app/lib/email/template.ts': [
     ['`Jason Marinho &middot; Location courte durée', '`Guidhôte &middot; Location courte durée'],
   ],
@@ -124,7 +128,7 @@ const SPECIAUX = {
   'nav.js': [
     ["'.n-sig{display:block;width:36px;height:36px}'", "'.n-sig{display:block;width:auto;height:32px}'"],
     ['.n-sig{width:40px;height:40px}', '.n-sig{width:auto;height:36px}'],
-    ['alt="Guidhôte" width="36" height="36"', 'alt="Guidhôte" width="123" height="32"'],
+    ['/marque/guidhote-icone-blanc.svg" alt="Guidhôte" width="36" height="36"', '/marque/guidhote-logo-blanc.svg" alt="Guidhôte" width="123" height="32"'],
     ['/marque/guidhote-icone-clair.svg" alt="" width="36" height="36"', '/marque/guidhote-logo-clair.svg" alt="" width="123" height="32"'],
   ],
 }

@@ -10,6 +10,7 @@ import { cleanAcquisition } from '@/lib/acquisition/rules'
 import { COOKIE_INSCRIPTION } from '@/lib/auth/google'
 import { annoncerInscription, inscrireNewsletter } from '@/lib/auth/nouveau-membre'
 import { logger } from '@/lib/logger'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 export const dynamic = 'force-dynamic'
 const log = logger('auth-callback')
@@ -17,7 +18,7 @@ const log = logger('auth-callback')
 const NOUVEAU_MS = 10 * 60_000
 
 export async function GET(req: NextRequest) {
-  const origin = req.nextUrl.origin
+  const origin = publicOrigin(req)
   const code = req.nextUrl.searchParams.get('code')
   // Destination après coup (association depuis Mon compte) : chemin interne seulement
   const nextRaw = req.nextUrl.searchParams.get('next') ?? ''

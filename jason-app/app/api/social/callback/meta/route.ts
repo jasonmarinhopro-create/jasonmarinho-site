@@ -12,6 +12,7 @@ import { createClient } from '@/lib/supabase/server'
 import { exchangeCodeForUserToken, exchangeForLongLivedToken, getManagedPages, subscribePageWebhooks } from '@/lib/social/meta'
 import { encryptToken } from '@/lib/security/crypto'
 import { logger } from '@/lib/logger'
+import { publicOrigin } from '@/lib/http/public-origin'
 
 const log = logger('api/social/callback/meta')
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
@@ -20,10 +21,10 @@ const ADMIN_SOCIAL_URL = `${APP_URL}/dashboard/admin/social`
 export async function GET(req: NextRequest) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.redirect(new URL('/auth/login', req.url))
+  if (!user) return NextResponse.redirect(new URL('/auth/login', publicOrigin(req)))
 
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
-  if (profile?.role !== 'admin') return NextResponse.redirect(new URL('/dashboard', req.url))
+  if (profile?.role !== 'admin') return NextResponse.redirect(new URL('/dashboard', publicOrigin(req)))
 
   const searchParams = req.nextUrl.searchParams
   const error = searchParams.get('error')
