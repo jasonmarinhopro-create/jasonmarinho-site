@@ -2,6 +2,7 @@
 // Jason : « la dernière fois que la personne s'est connectée et sa dernière
 // action », dans Membres). Pur et testé (activity.test.ts).
 
+import { parisDayOf } from '@/lib/time/paris-day'
 export type ActivityKind =
   | 'logement' | 'calendrier' | 'sejour' | 'voyageur' | 'contrat' | 'revenu'
   | 'evenement' | 'question' | 'reponse' | 'formation' | 'audit'
@@ -61,7 +62,7 @@ export function buildMemberActivity(input: {
 /** « aujourd'hui », « hier », « il y a 5 jours », « il y a 3 mois » (jours à l'heure de Paris) */
 export function sinceLabel(iso: string | null, now: Date): string {
   if (!iso) return 'Jamais'
-  const day = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })
+  const day = (d: Date) => parisDayOf(d)
   const days = Math.round((Date.parse(day(now)) - Date.parse(day(new Date(iso)))) / 86_400_000)
   if (days <= 0) return 'Aujourd’hui'
   if (days === 1) return 'Hier'

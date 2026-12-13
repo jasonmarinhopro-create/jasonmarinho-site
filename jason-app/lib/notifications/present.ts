@@ -9,6 +9,7 @@
 //  - détection des réservations Airbnb / Booking / Vrbo nouvelles, modifiées
 //    ou annulées entre deux synchronisations iCal.
 
+import { parisDayOf } from '@/lib/time/paris-day'
 import { icalReservationsForDisplay, type DisplayFeedRow } from '@/lib/ical/display'
 import type { IcalEventRow, LogementIcalRow } from '@/lib/menage/ical-occupations'
 import type { ChangelogEntry } from '@/lib/constants/changelog'
@@ -137,7 +138,7 @@ export function cleanText(s: string | null | undefined): string | null {
 // ─── Jours (heure de Paris) ──────────────────────────────────────────────
 
 export function parisDay(iso: string): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
+  return parisDayOf(iso)
 }
 
 function dayDiff(a: string, b: string): number {

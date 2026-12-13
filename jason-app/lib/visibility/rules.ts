@@ -10,6 +10,7 @@
 
 // ── Périodes ──────────────────────────────────────────────────────────────
 
+import { parisDayOf } from '@/lib/time/paris-day'
 export type PeriodKey = '7j' | '28j' | '3m' | '12m'
 
 export const PERIODS: Array<{ key: PeriodKey; label: string; days: number }> = [
@@ -476,7 +477,7 @@ export function bucketKeys(start: string, end: string, g: Granularity): string[]
 
 /** Date de Paris d'un horodatage (une visite à 23 h 30 UTC compte le lendemain en été) */
 export function parisDay(isoTimestamp: string): string {
-  return new Date(isoTimestamp).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
+  return parisDayOf(isoTimestamp)
 }
 
 export interface Share<T extends string = string> { key: T; label: string; count: number; pct: number }

@@ -4,6 +4,7 @@
 // avec les réponses obtenues, les chiffres par séquence et par e-mail de la
 // séquence, et l'aperçu exact de ce que le contact a reçu.
 
+import { parisDayOf } from '@/lib/time/paris-day'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PaperPlaneTilt, ChatCircleText, WarningCircle, X, Eye, ChartBar } from '@phosphor-icons/react/dist/ssr'
@@ -15,7 +16,7 @@ import { ui, displayName, type ContactRow, type SendRow, type SequenceRow } from
 type Preview = { to: string; subject: string; sent_at: string; html: string; text: string; edited: boolean }
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
-const dayKey = (iso: string) => new Date(iso).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' })
+const dayKey = (iso: string) => parisDayOf(iso)
 const dayLabel = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
 
 export default function EnvoisTab({ audience, sends, contacts, sequences, dailyCap }: {
