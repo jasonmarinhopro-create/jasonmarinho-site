@@ -23,7 +23,13 @@ d'interagir.
   `index.html` de la page). Pas de parcours du dépôt, pas de sous-agent, pas de
   recherche web sauf pour vérifier un chiffre daté (3 au plus).
 - Les commentaires : `data/social/commentaires.enc`, à déchiffrer (voir
-  « Commentaires »). Aucun accès à la base de données.
+  « Commentaires »). Base de données : une lecture `select` au plus par
+  passage, seulement pour vérifier le statut d'une publication (autorisé par
+  Jason le 13/12/2026), jamais d'écriture.
+
+**Un seul passage par jour, à 11 h 37 (Paris)** depuis le 14/12/2026 (Jason :
+économiser le crédit Claude). Lis le moins possible : seulement les fichiers
+et pages utiles au passage.
 
 ## Chaque passage, dans cet ordre
 
@@ -31,7 +37,7 @@ d'interagir.
    session), écris-le en tête de ton compte rendu : rien n'a pu être publié.
 
 1. **Commentaires** (toujours).
-2. **Publication** (passage du matin seulement). Le calendrier est fixe
+2. **Publication**. Le calendrier est fixe
    (bonnes pratiques vérifiées le 24/10/2026 : 3 à 5 posts par semaine sur
    Instagram, des stories tous les jours, 2 à 4 écrans par série) :
    - **Posts** : 4 par semaine, **lundi, mercredi, vendredi, dimanche**, à
@@ -47,7 +53,8 @@ d'interagir.
      demain (post ou stories), prépare-le dès aujourd'hui (`"jour"` pour les
      stories ; un post part toujours au prochain jour de post libre). Ainsi
      un passage manqué ne laisse jamais une journée vide.
-3. **Rapport** : seulement au passage du dimanche soir.
+3. **Rapport** : seulement au passage du dimanche (semaine du lundi au dimanche,
+   le post du dimanche à 18 h compté comme programmé).
 4. **Refus** : si `data/social/refusees/` contient un fichier récent (moins de
    3 jours) que tu n'as pas encore corrigé, lis le motif (`.txt`) et dépose
    une version corrigée avec un nouveau slug.
@@ -315,7 +322,7 @@ pas le créneau de tes stories du jour. Dans l'historique : lignes
 un métier revient souvent, c'est un sujet de post (un manque de pros, par
 exemple).
 
-## Rapport du dimanche soir
+## Rapport du dimanche
 
 Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
 **sans aucun nom de personne** (dépôt public) :

@@ -19,7 +19,8 @@
       "Bash(find . *)",
       "Bash(grep *)",
       "Write(*)",
-      "Read(*)"
+      "Read(*)",
+      "mcp__Supabase__execute_sql"
     ]
   }
 }

@@ -1,12 +1,12 @@
 # Apprentissages du community manager
 
 Mis à jour chaque dimanche soir par la routine (60 lignes au plus). Dernière
-mise à jour : 06/12/2026 (semaine 7, 26 posts automatiques au total).
+mise à jour : 13/12/2026 (semaine 8, 30 posts automatiques au total).
 
 ## Ce qu'on sait
 
-- Instagram : 2 à 4 j'aime par post depuis 6 semaines, quel que soit le
-  format ou le public. Les j'aime montent sur plusieurs jours : juger un
+- Instagram : 2 à 4 j'aime par post depuis 8 semaines, quel que soit le
+  format, le public ou la couleur de couverture. Les j'aime montent sur plusieurs jours : juger un
   post à J+7. Facebook : 0 partout.
 - Ce qui marche un peu mieux : les sujets très concrets pour un public précis
   (dépannage, ménage, conciergeries, guides de ville de saison).
@@ -28,9 +28,9 @@ mise à jour : 06/12/2026 (semaine 7, 26 posts automatiques au total).
   sans post préparées la veille ; le post du lendemain aussi, s'il manque.
 - Formats : jamais deux fois le même de suite.
 - Piliers sur 10 posts : 6 hôtes, 2 pros, 2 hôtels ou villes. Les posts pros
-  alternent photo, ménage et dépannage (dernier : photo le 07/12). Le
-  prochain post pros annonce l'offre (carrousel, consigne du 06/12), puis
-  chaque post pros finit par la fiche gratuite et le tarif Fondateur.
+  alternent photo, ménage et dépannage (dernier : photo le 07/12 ; offre
+  annoncée le 11/12). Chaque post pros finit désormais par la fiche
+  gratuite et le tarif Fondateur (jamais de nombre de places restantes).
 - Villes : un post par semaine en saison, taxe de séjour officielle (base
   DGFiP) avec la source ; ajouter « vérifie auprès de ta mairie ».
 - Stories de demande : ménage sans équipe à Chamonix, La Rochelle, Reims ;
