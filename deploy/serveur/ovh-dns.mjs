@@ -45,6 +45,7 @@ const nettoie = (v) => String(v).replace(/^"|"$/g, '').replace(/"\s*"/g, '').tri
 // SPF : OVH range les SPF sous le type « SPF » ou « TXT » ; on cherche les deux.
 async function enregistrements(fichier) {
   const zone = fichier.split('/').pop().replace(/\.json$/, '')
+  if (absente(zone)) return
   const { readFileSync } = await import('node:fs')
   let modifie = false
   for (const e of JSON.parse(readFileSync(fichier, 'utf8'))) {
@@ -68,6 +69,10 @@ async function enregistrements(fichier) {
   }
   if (modifie) await ovh('POST', `/domain/zone/${zone}/refresh`)
 }
+// Une zone pas encore créée chez OVH (ex. jasonmarinho.com avant son déménagement) est sautée sans erreur.
+const zonesOvh = new Set(await ovh('GET', '/domain/zone'))
+const absente = (zone) => { if (zonesOvh.has(zone)) return false; console.log(`${zone} : zone pas encore créée chez OVH, sautée`); return true }
+
 const iF = process.argv.indexOf('--fichier')
 if (iF > 0) {
   for (const f of process.argv.slice(iF + 1)) await enregistrements(f)
@@ -77,6 +82,7 @@ if (iF > 0) {
 let change = false
 for (const arg of process.argv.slice(2)) {
   const [zone, noms] = arg.split(':')
+  if (absente(zone)) continue
   for (const nom of noms.split(',')) {
     const sous = nom === '@' ? '' : nom
     const voulu = [{ type: 'A', cible: V4 }, ...(V6 ? [{ type: 'AAAA', cible: V6 }] : [])]

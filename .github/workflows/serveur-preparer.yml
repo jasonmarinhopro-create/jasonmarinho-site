@@ -38,14 +38,14 @@ jobs:
           [ -n "$SSH_PRIVATE_KEY" ] && echo "ssh=1" >> "$GITHUB_OUTPUT" || echo "::warning::Clé SSH absente (secret du dépôt SSH_PRIVATE_KEY) : serveur non préparé."
           [ -n "$OVH_CONSUMER_KEY" ] && echo "ovh=1" >> "$GITHUB_OUTPUT" || echo "::warning::Clés OVH absentes (environnement serveur) : DNS non modifiés."
 
-      - name: DNS chez OVH (guidhote.fr, guidehote.fr)
+      - name: DNS chez OVH (guidhote.fr, guidehote.fr, jasonmarinho.com)
         if: steps.secrets.outputs.ovh == '1'
         env:
           OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
         run: |
-          node deploy/serveur/ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www
+          node deploy/serveur/ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www jasonmarinho.com:@,www,app
           node deploy/serveur/ovh-dns.mjs --fichier deploy/serveur/dns/*.json
 
       - name: Connexion SSH
