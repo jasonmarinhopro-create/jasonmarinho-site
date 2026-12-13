@@ -3,6 +3,7 @@
   "private": true,
   "description": "Serveur du site statique sur le VPS (remplace Vercel)",
   "dependencies": {
+    "mmdb-lib": "3.0.5",
     "path-to-regexp": "6.3.0"
   }
 }

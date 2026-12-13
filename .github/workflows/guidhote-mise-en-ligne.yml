@@ -150,6 +150,12 @@ jobs:
           # Pages écrites par la construction (fiches pros, pied de page) : même changement de nom
           node deploy/guidhote/rebrand.mjs
           echo "Pages HTML : $(find . -name '*.html' -not -path './node_modules/*' -not -path './jason-app/*' | wc -l)"
+          # Base des pays DB-IP (mois en cours, sinon le précédent) ; sans elle, pas de pays
+          for m in "$(date -u +%Y-%m)" "$(date -u -d '-1 month' +%Y-%m)"; do
+            curl -fsS --retry 3 "https://download.db-ip.com/free/dbip-country-lite-$m.mmdb.gz" | gunzip > deploy/guidhote/site/pays.mmdb && break
+            rm -f deploy/guidhote/site/pays.mmdb
+          done
+          [ -s deploy/guidhote/site/pays.mmdb ] && echo "Base des pays : $(du -h deploy/guidhote/site/pays.mmdb | cut -f1)" || echo "::warning::Base des pays indisponible : visites sans pays."
           bash deploy/guidhote/preparer-site.sh /tmp/image-site
       - name: Image du site
         if: steps.plan.outputs.go == '1' && steps.plan.outputs.site == '1'

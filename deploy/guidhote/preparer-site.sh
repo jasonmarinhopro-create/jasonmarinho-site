@@ -26,6 +26,7 @@ cp "$ROOT/analyse-annonce-regles.js" "$OUT/"
 cp "$ROOT/vercel.json" "$OUT/"
 cp "$ROOT/deploy/guidhote/site/server.cjs" "$ROOT/deploy/guidhote/site/package.json" "$ROOT/deploy/guidhote/site/package-lock.json" "$OUT/serveur/"
 cp "$ROOT/deploy/guidhote/site/Dockerfile" "$OUT/Dockerfile"
+[ -f "$ROOT/deploy/guidhote/site/pays.mmdb" ] && cp "$ROOT/deploy/guidhote/site/pays.mmdb" "$OUT/serveur/"
 
 # Statistiques Vercel : sans objet hors de Vercel (le script appellerait
 # /_vercel/insights, absent ici)

@@ -59,8 +59,8 @@ export default function SettingsTab({ settings, config, today }: { settings: Set
           <ol style={s.list}>
             <li>Une adresse à ton nom sur ton domaine, ex. <strong>jason@jasonmarinho.com</strong> (Hostinger Business Email). Évite contact@ : une vraie personne répond mieux.</li>
             <li>Dans Hostinger, garde une copie des messages dans la boîte même si tu les rediriges vers Gmail : l&apos;app y lit les réponses et les rebonds pour arrêter les relances.</li>
-            <li>Sur Vercel, projet du dashboard, Settings, Environment Variables : <code style={s.code}>OUTREACH_SMTP_HOST</code> = smtp.hostinger.com, <code style={s.code}>OUTREACH_SMTP_PORT</code> = 465, <code style={s.code}>OUTREACH_SMTP_USER</code> = l&apos;adresse complète, <code style={s.code}>OUTREACH_SMTP_PASS</code> = le mot de passe de la boîte. La lecture des réponses passe par imap.hostinger.com (port 993) sans autre réglage. Facultatif : <code style={s.code}>OUTREACH_FROM_NAME</code>.</li>
-            <li>Redéploie, puis clique « M&apos;envoyer un essai » dans une séquence.</li>
+            <li>Dans GitHub, Settings, Environments, <strong>guidhote</strong> : secrets <code style={s.code}>OUTREACH_SMTP_USER</code> (l&apos;adresse) et <code style={s.code}>OUTREACH_SMTP_PASS</code> (son mot de passe). Le serveur et le port (smtp.hostinger.com, 465) sont déjà réglés.</li>
+            <li>Relance le workflow « Mise en ligne » dans GitHub Actions, puis clique « M&apos;envoyer un essai » dans une séquence.</li>
           </ol>
           <p style={ui.sub}>Autre fournisseur : Google Workspace (smtp.gmail.com, mot de passe d&apos;application) ou Zoho fonctionnent de la même façon.</p>
           <p style={ui.sub}>Pourquoi pas Resend : ses conditions interdisent la prospection. Un compte fermé couperait aussi les e-mails de l&apos;app (contrats, cautions).</p>

@@ -29,22 +29,37 @@ export async function syncProSubscriptions(db: SupabaseClient, budgetMs = 6000):
       .or('stripe_subscription_status.is.null,stripe_subscription_status.not.in.(canceled,incomplete_expired)')
       .limit(100)
     if (error) { log.error('lecture des fiches', { table, err: error.message }); continue }
-    for (const r of data ?? []) {
-      if (Date.now() - started > budgetMs) return out
-      out.checked++
-      try {
-        const sub = await stripe.subscriptions.retrieve(r.stripe_subscription_id as string)
-        const done = await applyProSubscription(db, kind, r.id, {
-          id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
-        }, { rebuild: false })
-        if (done === 'rien') continue
-        out.fixed++
-        if (done === 'activee' || (LIVE.has(sub.status) && !LIVE.has(r.stripe_subscription_status ?? ''))) out.nowPaid++
-      } catch (e) {
-        log.error('lecture Stripe', { table, err: e instanceof Error ? e.message : String(e) })
-      }
+    // 6 lectures Stripe à la fois (avant : une par une, jusqu'à 3 s d'attente à l'ouverture de l'admin)
+    const rows = data ?? []
+    for (let i = 0; i < rows.length; i += 6) {
+      if (Date.now() - started > budgetMs) break
+      await Promise.all(rows.slice(i, i + 6).map(async r => {
+        out.checked++
+        try {
+          const sub = await stripe.subscriptions.retrieve(r.stripe_subscription_id as string)
+          const done = await applyProSubscription(db, kind, r.id, {
+            id: sub.id, status: sub.status, customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id ?? null, origine: sub.metadata?.origine ?? null,
+          }, { rebuild: false })
+          if (done === 'rien') return
+          out.fixed++
+          if (done === 'activee' || (LIVE.has(sub.status) && !LIVE.has(r.stripe_subscription_status ?? ''))) out.nowPaid++
+        } catch (e) {
+          log.error('lecture Stripe', { table, err: e instanceof Error ? e.message : String(e) })
+        }
+      }))
     }
   }
   if (out.fixed) await triggerSiteRebuild('stripe')
   return out
+}
+
+// Sur le serveur OVH, l'app tourne en continu : la relecture Stripe peut
+// finir après l'affichage de la page admin (sur Vercel, la fonction serait
+// gelée dès la réponse : on attendait donc). Une fois toutes les 10 minutes
+// au plus ; le webhook Stripe et le cron quotidien restent la source principale.
+let derniereRelecture = 0
+export function syncProSubscriptionsSansAttendre(db: SupabaseClient): Promise<unknown> | null {
+  if (Date.now() - derniereRelecture < 10 * 60_000) return null
+  derniereRelecture = Date.now()
+  return syncProSubscriptions(db, 20_000)
 }

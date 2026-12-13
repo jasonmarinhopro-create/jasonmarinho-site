@@ -172,7 +172,7 @@ function GoogleCard({ audience, enabled, usage }: { audience: Audience; enabled:
           : "Recherches bloquées tant que le compteur n'est pas installé : colle la migration 20261006_124_google_places_usage.sql dans Supabase."}
       </p>
       {!enabled ? (
-        <p style={ui.sub}>Clé Google absente : ajoute GOOGLE_PLACES_API_KEY sur Vercel (la même que pour l&apos;audit de fiche Google).</p>
+        <p style={ui.sub}>Clé Google absente : ajoute GOOGLE_PLACES_API_KEY dans les réglages du serveur (la même que pour l&apos;audit de fiche Google).</p>
       ) : (
         <>
           <form onSubmit={e => { e.preventDefault(); search() }} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

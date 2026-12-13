@@ -7,7 +7,7 @@
 import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
 import { getServiceClient } from '@/lib/supabase/service'
-import { syncProSubscriptions } from '@/lib/pros/subscription-sync'
+import { syncProSubscriptions, syncProSubscriptionsSansAttendre } from '@/lib/pros/subscription-sync'
 import { adminUserIds, splitDemo } from '@/lib/pros/demo'
 import { KINDS, METIERS, metierParSlug, type ProKind } from '@/lib/pros/metiers'
 import { COMMON_COLUMNS, EXTRA_COLUMNS, toAdminPro, buildDemandes, buildActivity, type AdminPro } from '@/lib/pros/admin-list'
@@ -29,8 +29,10 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
   if (profile.role !== 'admin') redirect('/dashboard')
 
   const db = getServiceClient()
-  // Statut des abonnements relu chez Stripe avant d'afficher (3 s au plus)
-  await syncProSubscriptions(db, 3000)
+  // Statut des abonnements relu chez Stripe : sur Vercel avant d'afficher
+  // (3 s au plus), sur le serveur en arrière-plan sans faire attendre la page.
+  if (process.env.VERCEL === '1') await syncProSubscriptions(db, 3000)
+  else void syncProSubscriptionsSansAttendre(db)
   timer.mark('sync')
   const [admins, ...results] = await Promise.all([
     adminUserIds(db),

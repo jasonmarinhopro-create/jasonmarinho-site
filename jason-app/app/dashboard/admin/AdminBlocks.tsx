@@ -168,8 +168,8 @@ export async function PartnersBlock({ clicks }: { clicks: { total: number; byPar
     partnerstack: ps.state === 'ok' ? ps.summary.programs : null,
   })
   const issues = [
-    af.state === 'erreur' ? `Affilae : ${af.message}` : af.state === 'absent' ? 'Affilae : clé absente dans Vercel' : null,
-    ps.state === 'erreur' ? `PartnerStack : ${ps.message}` : ps.state === 'absent' ? 'PartnerStack : clé absente dans Vercel' : null,
+    af.state === 'erreur' ? `Affilae : ${af.message}` : af.state === 'absent' ? 'Affilae : clé absente' : null,
+    ps.state === 'erreur' ? `PartnerStack : ${ps.message}` : ps.state === 'absent' ? 'PartnerStack : clé absente' : null,
   ].filter(Boolean)
   const cents = (af.state === 'ok' ? af.summary.totals.commissionCents : 0) + (ps.state === 'ok' ? ps.summary.totals.commissionCents : 0)
   const sales = (af.state === 'ok' ? af.summary.totals.conversions : 0) + (ps.state === 'ok' ? ps.summary.totals.rewards : 0)

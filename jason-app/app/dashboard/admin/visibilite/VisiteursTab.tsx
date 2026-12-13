@@ -71,6 +71,10 @@ export default function VisiteursTab({ d }: { d: VisiteursData }) {
               <ChipGroup label="Vue" value={geoMode} onChange={setGeoMode} options={[{ key: 'pays', label: 'Pays' }, { key: 'regions', label: 'Régions' }, { key: 'villes', label: 'Villes' }]} />
             </header>
             <Bars list={geo} empty="Pas encore de visite mesurée." />
+            {/* Licence CC BY 4.0 de la base des pays utilisée sur le serveur */}
+            <p style={{ margin: '10px 0 0', fontSize: 11.5, color: 'var(--text-3)' }}>
+              Régions et villes : visites passées par Vercel seulement. Pays : <a href="https://db-ip.com" target="_blank" rel="noopener" style={{ color: 'inherit' }}>IP Geolocation by DB-IP</a>
+            </p>
           </section>
           <section style={v.card}>
             <header style={v.head}>

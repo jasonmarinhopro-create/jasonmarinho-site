@@ -92,7 +92,31 @@ function readBody(req) {
   })
 }
 
+// ── Pays du visiteur (remplace la géolocalisation de Vercel) ──────────────
+// Base gratuite DB-IP « IP to Country Lite » (CC BY 4.0), téléchargée à chaque
+// construction de l'image. Seul le pays est déduit ; l'IP n'est jamais gardée.
+let paysDb = null
+try {
+  const { Reader } = require('mmdb-lib')
+  const fichier = path.join(__dirname, 'pays.mmdb')
+  if (fs.existsSync(fichier)) paysDb = new Reader(fs.readFileSync(fichier))
+} catch (e) { console.error('[site] base des pays illisible', e && e.message) }
+
+function poserPays(req) {
+  // En-têtes de géolocalisation envoyés par le visiteur : jamais crus
+  for (const k of Object.keys(req.headers)) if (k.startsWith('x-vercel-')) delete req.headers[k]
+  if (!paysDb) return
+  const ip = String(req.headers['x-real-ip'] || '').trim()
+  if (!ip) return
+  try {
+    const r = paysDb.get(ip)
+    const code = r && r.country && r.country.iso_code
+    if (code) req.headers['x-vercel-ip-country'] = code
+  } catch { /* IP invalide */ }
+}
+
 async function runApi(req, res, found, url) {
+  poserPays(req)
   let mod = apiCache.get(found.file)
   if (!mod) { mod = require(found.file); apiCache.set(found.file, mod) }
   const handler = typeof mod === 'function' ? mod : mod.default
