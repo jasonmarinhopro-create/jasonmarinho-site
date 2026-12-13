@@ -54,7 +54,29 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
           ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub
           printf 'Host vps\n  HostName %s\n  User ubuntu\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 20\n  ConnectTimeout 20\n' "$SERVEUR_IPV4" > ~/.ssh/config
-          for i in 1 2 3 4 5 6; do ssh vps true && break; echo "Serveur pas encore joignable, nouvel essai dans 20 s"; sleep 20; done
+          for i in 1 2 3 4 5 6; do
+            sortie=$(ssh vps true 2>&1) && break
+            # Image OVH : le mot de passe d'ubuntu est « expiré » dès l'installation, ce qui
+            # bloque même la connexion par clé. On en pose un nouveau, aléatoire et jamais
+            # affiché ni gardé : la connexion par mot de passe est coupée juste après.
+            if printf '%s' "$sortie" | grep -qi 'password has expired'; then
+              echo "Mot de passe expiré imposé par l'image OVH : remplacement automatique."
+              command -v expect >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq expect >/dev/null; }
+              MDP=$(openssl rand -base64 36 | tr -d '/+=\n') expect -c '
+                log_user 0; set timeout 40
+                spawn ssh -tt vps
+                expect {
+                  -re "(?i)current.*password:" { puts "ÉCHEC : le serveur demande le mot de passe actuel."; exit 2 }
+                  -re "(?i)new.*password:" { send "$env(MDP)\r"; exp_continue }
+                  -re "(?i)retype.*password:" { send "$env(MDP)\r"; exp_continue }
+                  -re "(?i)(updated successfully|connection to .* closed)" { exit 0 }
+                  timeout { puts "ÉCHEC : délai dépassé."; exit 3 }
+                  eof { exit 0 }
+                }' || true
+              continue
+            fi
+            echo "Serveur pas encore joignable, nouvel essai dans 20 s"; sleep 20
+          done
           ssh vps 'echo "Connecté : $(. /etc/os-release; echo $PRETTY_NAME)"'
 
       - name: Préparation
