@@ -20,3 +20,6 @@ export function parisDayOf(instant: string | number | Date): string {
   }
   return jour
 }
+
+/** Compare deux dates ISO de la base comme du texte (bien plus rapide que localeCompare) */
+export const compareIso = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)

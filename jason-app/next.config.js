@@ -5,7 +5,9 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 const nextConfig = {
   reactStrictMode: true,
-  compress: true,
+  // Serveur OVH : la compression est faite par Caddy (plusieurs cœurs), pas
+  // par Node (un seul fil, déjà occupé à fabriquer les pages).
+  compress: !process.env.NEXT_OUTPUT,
   poweredByHeader: false,
   // Serveur OVH (13/12/2026) : image Docker autonome. Vercel n'en a pas besoin.
   ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
@@ -155,7 +157,9 @@ const nextConfig = {
   },
 
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // Serveur OVH : WebP seulement. L'AVIF coûte 5 à 10 fois plus de calcul à
+    // fabriquer, trop pour le processeur du serveur ; le gain de poids est faible.
+    formats: process.env.NEXT_OUTPUT ? ['image/webp'] : ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

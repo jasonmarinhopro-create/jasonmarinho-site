@@ -10,7 +10,7 @@
 
 // ── Périodes ──────────────────────────────────────────────────────────────
 
-import { parisDayOf } from '@/lib/time/paris-day'
+import { parisDayOf, compareIso } from '@/lib/time/paris-day'
 export type PeriodKey = '7j' | '28j' | '3m' | '12m'
 
 export const PERIODS: Array<{ key: PeriodKey; label: string; days: number }> = [
@@ -513,7 +513,7 @@ export interface VisitSummary {
  * première page vue dans l'ensemble.
  */
 export function summarizeVisits(rows: VisitRow[], opts: { start: string; end: string; granularity: Granularity }): VisitSummary {
-  const sorted = [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at))
+  const sorted = [...rows].sort((a, b) => compareIso(a.created_at, b.created_at))
   const first = new Map<string, VisitRow>()
   const sessionsByBucket = new Map<string, Set<string>>()
   const viewsByBucket = new Map<string, number>()

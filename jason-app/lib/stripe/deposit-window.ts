@@ -9,6 +9,7 @@
 // automatiquement ce jour-là par le cron quotidien) et se ferme après le
 // départ. Fonctions pures, testées (deposit-window.test.ts).
 
+import { parisDayOf } from '@/lib/time/paris-day'
 export const DEPOSIT_OPEN_DAYS_BEFORE = 2
 /** Durée habituelle d'un blocage de carte chez Stripe */
 export const CARD_HOLD_DAYS = 7
@@ -17,7 +18,7 @@ export type DepositWindowState = 'not_yet' | 'open' | 'closed'
 
 /** 'YYYY-MM-DD' du jour à Paris */
 export function parisToday(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+  return parisDayOf(now)
 }
 
 /** Ajoute n jours à une date 'YYYY-MM-DD' (calcul en UTC, sans décalage horaire) */

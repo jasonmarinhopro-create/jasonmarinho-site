@@ -1,0 +1,31 @@
+name: "Serveur : disponibilité"
+# Toutes les 15 minutes, depuis GitHub : le site et l'app répondent-ils, et
+# en combien de temps ? Trois essais espacés avant de conclure à une panne
+# (une mise en ligne coupe quelques secondes). En cas de panne, GitHub
+# envoie un e-mail. Sortie : adresses publiques, codes et durées seulement.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: disponibilite, cancel-in-progress: true }
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Site et app
+        run: |
+          ko=0
+          for url in https://guidhote.fr/ https://guidhote.fr/sitemap.xml https://app.guidhote.fr/auth/login https://app.guidhote.fr/api/public/sante; do
+            ok=0
+            for essai in 1 2 3; do
+              r=$(curl -s -o /dev/null -m 20 -w "%{http_code} %{time_total}" "$url" || echo "000 0")
+              code=${r% *}; t=${r#* }
+              if [ "$code" = 200 ]; then ok=1; echo "$url : $code en ${t}s"; break; fi
+              echo "$url : essai $essai, code $code"; sleep 20
+            done
+            [ $ok = 1 ] || { echo "::error::$url ne répond pas."; ko=1; }
+          done
+          exit $ko

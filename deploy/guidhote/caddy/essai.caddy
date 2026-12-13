@@ -17,6 +17,9 @@ Disallow: /
 	}
 	encode zstd gzip
 	reverse_proxy guidhote-site:8080 {
+		transport http {
+			keepalive 30s
+		}
 		# Pendant une mise en ligne (quelques secondes), la requête attend au lieu d'échouer
 		lb_try_duration 30s
 		lb_try_interval 250ms
@@ -41,6 +44,9 @@ Disallow: /
 	}
 	encode zstd gzip
 	reverse_proxy guidhote-app:3000 {
+		transport http {
+			keepalive 30s
+		}
 		# Pendant une mise en ligne (quelques secondes), la requête attend au lieu d'échouer
 		lb_try_duration 30s
 		lb_try_interval 250ms

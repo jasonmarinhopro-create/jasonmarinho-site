@@ -20,6 +20,11 @@ services:
     env_file: .env
     environment:
       NODE_OPTIONS: "--max-old-space-size=1024"
+      # Connexions avec Caddy gardées plus longtemps que Caddy ne les garde (30 s) :
+      # jamais de connexion fermée par Node au moment où Caddy la réutilise.
+      KEEP_ALIVE_TIMEOUT: "65000"
+      # Plus de fils pour les fichiers, le DNS et les images (4 par défaut)
+      UV_THREADPOOL_SIZE: "8"
       APP_VERSION: ${GUIDHOTE_APP_IMAGE}
     volumes:
       - app_cache:/app/.next/cache

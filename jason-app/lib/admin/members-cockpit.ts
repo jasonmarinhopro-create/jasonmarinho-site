@@ -4,6 +4,7 @@
 // nouveaux ce mois-ci, courbe du nombre de comptes sur 12 mois, répartition
 // (formules des hôtes, fiches payées des pros) et derniers inscrits.
 // Pur et testé (members-cockpit.test.ts). Comptes admin déjà écartés.
+import { compareIso } from '@/lib/time/paris-day'
 import { parisDay } from '@/lib/visibility/rules'
 
 export type MemberSpace = 'tous' | 'hote' | 'investisseur' | 'photographe' | 'menage' | 'depannage'
@@ -57,7 +58,7 @@ export function buildMemberSpaces(profiles: CockpitProfile[], pros: CockpitPro[]
   }
   const months = monthsBack(now, 12)
   const thisMonth = months[months.length - 1]
-  const sorted = [...profiles].sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const sorted = [...profiles].sort((a, b) => compareIso(b.created_at, a.created_at))
 
   const out = {} as Record<MemberSpace, SpaceSummary>
   for (const space of MEMBER_SPACES) {

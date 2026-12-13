@@ -20,8 +20,22 @@ const STOP = new Set(
     + 'entre sans sous chez depuis des jusqu').split(' '),
 )
 
+// Mots d'un même texte gardés en mémoire : la comparaison de toutes les
+// actualités deux à deux (dedupeActualites) recalculait chaque texte des
+// centaines de fois (3,5 s de processeur sur le serveur OVH, 13/12/2026).
+const memo = new Map<string, Set<string>>()
+
 /** Mots significatifs : minuscules, sans accents, sans mots vides, pluriel simple retiré. */
 export function tokens(s: string): Set<string> {
+  const deja = memo.get(s)
+  if (deja) return deja
+  const t = calculerTokens(s)
+  if (memo.size > 5000) memo.clear()
+  memo.set(s, t)
+  return t
+}
+
+function calculerTokens(s: string): Set<string> {
   return new Set(
     s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/(\d)[,.](\d)/g, '$1_$2')          // 15,5 et 15.5 → 15_5

@@ -26,6 +26,8 @@ cp "$ROOT/analyse-annonce-regles.js" "$OUT/"
 cp "$ROOT/vercel.json" "$OUT/"
 cp "$ROOT/deploy/guidhote/site/server.cjs" "$ROOT/deploy/guidhote/site/package.json" "$ROOT/deploy/guidhote/site/package-lock.json" "$OUT/serveur/"
 cp "$ROOT/deploy/guidhote/site/Dockerfile" "$OUT/Dockerfile"
+# Pages compressées à l'avance (Brotli)
+node "$ROOT/deploy/guidhote/site/precompresser.mjs" "$OUT/public"
 [ -f "$ROOT/deploy/guidhote/site/pays.mmdb" ] && cp "$ROOT/deploy/guidhote/site/pays.mmdb" "$OUT/serveur/"
 
 # Statistiques Vercel : sans objet hors de Vercel (le script appellerait

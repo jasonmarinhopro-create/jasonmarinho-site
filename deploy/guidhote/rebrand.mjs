@@ -56,6 +56,9 @@ const ADRESSES = [
 // ── Règles de marque (texte) ──────────────────────────────────────────────
 const J = 'Jason Marinho'
 const MARQUE = [
+  // Statistiques de Vercel (va.vercel-scripts.com) : sans objet sur le serveur,
+  // deux scripts tiers de moins sur 268 pages
+  [/\n?[ \t]*<script defer src="https:\/\/va\.vercel-scripts\.com\/v1\/(?:speed-insights\/)?script\.js"><\/script>/g, ''],
   // Métadonnées
   [/(og:site_name"\s+content=")Jason Marinho/g, `$1${NOM}`],
   [/(application-name"\s+content=")Jason Marinho/g, `$1${NOM}`],

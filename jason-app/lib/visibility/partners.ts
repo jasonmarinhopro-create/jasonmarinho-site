@@ -6,6 +6,7 @@
 // PartnerStack (Brevo, 06/10/2026).
 // Pur et testé (partners.test.ts). Un clic n'est pas une vente : les ventes
 // Lodgify, Hospitable et AirDNA restent dans le tableau de bord du partenaire.
+import { compareIso } from '@/lib/time/paris-day'
 import type { AffilaeOverview } from '@/lib/affiliation/affilae'
 import type { PartnerStackOverview } from '@/lib/affiliation/partnerstack'
 import type { ConversionStatus } from '@/lib/affiliation/affilae-parse'
@@ -132,7 +133,7 @@ const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 1000) / 10 :
 
 function firstVisitBySession(visits: VisitRow[]): Map<string, VisitRow> {
   const out = new Map<string, VisitRow>()
-  for (const v of [...visits].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
+  for (const v of [...visits].sort((a, b) => compareIso(a.created_at, b.created_at))) {
     if (!out.has(v.session_id)) out.set(v.session_id, v)
   }
   return out

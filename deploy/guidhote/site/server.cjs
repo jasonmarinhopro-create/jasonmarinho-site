@@ -158,16 +158,39 @@ function applyHeaders(res, pathname, query) {
   }
 }
 
+// Versions Brotli préparées à la construction (precompresser.mjs)
+const avecBrotli = new Set()
+;(function lister(dir) {
+  try {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) lister(p)
+      else if (e.name.endsWith('.br')) avecBrotli.add(p.slice(0, -3))
+    }
+  } catch { /* dossier absent */ }
+})(ROOT)
+
 function sendFile(req, res, found, status = 200) {
   const ext = path.extname(found.file).toLowerCase()
   res.statusCode = status
   res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream')
-  res.setHeader('Content-Length', found.st.size)
-  const etag = `W/"${found.st.size.toString(16)}-${Math.floor(found.st.mtimeMs).toString(16)}"`
+  let fichier = found.file, taille = found.st.size, suffixe = ''
+  if (avecBrotli.has(found.file)) {
+    res.setHeader('Vary', 'Accept-Encoding')
+    if (/\bbr\b/.test(String(req.headers['accept-encoding'] || ''))) {
+      try {
+        const st = fs.statSync(`${found.file}.br`)
+        fichier = `${found.file}.br`; taille = st.size; suffixe = '-br'
+        res.setHeader('Content-Encoding', 'br')
+      } catch { /* version non compressée */ }
+    }
+  }
+  res.setHeader('Content-Length', taille)
+  const etag = `W/"${found.st.size.toString(16)}-${Math.floor(found.st.mtimeMs).toString(16)}${suffixe}"`
   res.setHeader('ETag', etag)
   if (status === 200 && req.headers['if-none-match'] === etag) { res.statusCode = 304; res.removeHeader('Content-Length'); return res.end() }
   if (req.method === 'HEAD') return res.end()
-  fs.createReadStream(found.file).pipe(res)
+  fs.createReadStream(fichier).pipe(res)
 }
 
 function redirect(res, code, location) {

@@ -80,12 +80,20 @@ function sourceName(v: TrafficVisit, links: LinkMap): string {
 }
 
 /** Première page vue de chaque session */
+// Résultat gardé par liste (appelée plusieurs fois sur les mêmes visites) ;
+// tri par comparaison simple : les dates ISO de la base se comparent comme du
+// texte, sans le classement linguistique de localeCompare (bien plus lent).
+const premieres = new WeakMap<TrafficVisit[], TrafficVisit[]>()
 export function firstVisits(visits: TrafficVisit[]): TrafficVisit[] {
+  const deja = premieres.get(visits)
+  if (deja) return deja
   const first = new Map<string, TrafficVisit>()
-  for (const v of [...visits].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
+  for (const v of [...visits].sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0))) {
     if (!first.has(v.session_id)) first.set(v.session_id, v)
   }
-  return [...first.values()]
+  const out = [...first.values()]
+  premieres.set(visits, out)
+  return out
 }
 
 // Réponses préparées dans l'onglet Groupes (12/10/2026) : leurs liens portent
