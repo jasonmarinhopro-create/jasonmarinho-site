@@ -17,6 +17,9 @@ Disallow: /
 	}
 	encode zstd gzip
 	reverse_proxy guidhote-site:8080 {
+		# Pendant une mise en ligne (quelques secondes), la requête attend au lieu d'échouer
+		lb_try_duration 30s
+		lb_try_interval 250ms
 		header_up X-Real-IP {remote_host}
 		header_up -Cf-Connecting-Ip
 	}
@@ -24,6 +27,11 @@ Disallow: /
 
 app.guidhote.fr {
 	import securite
+	# Durée de chaque réponse (diagnostic de la fluidité), gardée sur le serveur seulement
+	log {
+		output stdout
+		format json
+	}
 	import robots_indesirables
 	header X-Robots-Tag "noindex, nofollow"
 	handle /robots.txt {
@@ -33,6 +41,9 @@ Disallow: /
 	}
 	encode zstd gzip
 	reverse_proxy guidhote-app:3000 {
+		# Pendant une mise en ligne (quelques secondes), la requête attend au lieu d'échouer
+		lb_try_duration 30s
+		lb_try_interval 250ms
 		header_up X-Real-IP {remote_host}
 		header_up -Cf-Connecting-Ip
 	}

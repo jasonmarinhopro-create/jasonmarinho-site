@@ -18,6 +18,7 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id; chmod 600 ~/.ssh/id
           S="ssh -i $HOME/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202"
           $S 'cat > /tmp/latence.mjs' < deploy/serveur/diag/latence.mjs
+          $S 'cat > /tmp/durees.mjs' < deploy/serveur/diag/durees.mjs
           $S '
             echo "== Depuis la machine"
             h=fitgkkbnsveneofcungz.supabase.co
@@ -26,6 +27,8 @@ jobs:
             echo "== DNS du conteneur"; docker exec guidhote-app cat /etc/resolv.conf | grep -v "^#"
             echo "== Depuis le conteneur de l app"
             docker cp /tmp/latence.mjs guidhote-app:/tmp/latence.mjs && docker exec guidhote-app node /tmp/latence.mjs
+            echo "== Durées des pages de l app (24 dernières heures)"
+            docker cp /tmp/durees.mjs guidhote-app:/tmp/durees.mjs && docker logs --since 24h caddy 2>&1 | grep "^{" | docker exec -i guidhote-app node /tmp/durees.mjs
             echo "== Ressources"; uptime; free -m | head -2
             docker stats --no-stream --format "{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}"
             echo "== Erreurs de l app (30 dernières minutes, nombre)"; docker logs --since 30m guidhote-app 2>&1 | grep -ci "error" || true'

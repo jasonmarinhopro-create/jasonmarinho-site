@@ -15,6 +15,7 @@ import { traiterDemandes } from '@/lib/demandes/send'
 import { syncPendingLoyers } from '@/lib/stripe/loyer-payment'
 import { syncPendingDeposits } from '@/lib/stripe/deposit-payment'
 import { syncProSubscriptions } from '@/lib/pros/subscription-sync'
+import { syncMemberSubscriptions } from '@/lib/stripe/member-subscription-sync'
 import { unansweredQuestions, unansweredDigestEmail, REMIND_MAX_DAYS, type QuestionRow } from '@/lib/chez-nous/unanswered'
 import { sendAdminEmail } from '@/lib/email/admin'
 import { sendProMonthlyReports } from '@/lib/email/pro-monthly'
@@ -96,8 +97,11 @@ export async function GET(req: Request) {
   try {
     loyersSynced = await syncPendingLoyers(supabase)
     depositsSynced = await syncPendingDeposits(supabase)
-    // Abonnements des fiches pros (lib/pros/subscription-sync.ts)
-    await syncProSubscriptions(supabase)
+    // Abonnements des fiches pros et des membres relus chez Stripe. Sur le
+    // serveur (pas de limite de 60 s), le temps de tout relire.
+    const surVercel = process.env.VERCEL === '1'
+    await syncProSubscriptions(supabase, surVercel ? 6000 : 60_000)
+    await syncMemberSubscriptions(supabase, surVercel ? 6000 : 60_000)
   } catch { /* best-effort */ }
 
   // Suivi des e-mails (migration 196) : effacé au bout de 13 mois. Best-effort.

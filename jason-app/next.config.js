@@ -12,6 +12,12 @@ const nextConfig = {
 
   experimental: {
     optimizePackageImports: ['@phosphor-icons/react'],
+    // instrumentation.ts : connexions gardées ouvertes sur le serveur OVH
+    instrumentationHook: true,
+    // Serveur OVH (NEXT_OUTPUT) : toutes les pages chargées au démarrage, pour
+    // que la première ouverture d'une page après une mise en ligne soit aussi
+    // rapide que les suivantes (sur Vercel, sans objet).
+    preloadEntriesOnStart: !!process.env.NEXT_OUTPUT,
     // Chaque page dashboard est dynamique (données par utilisateur) donc,
     // sans ce réglage, le Router Cache client la considère périmée dès sa
     // sortie de viewport : cliquer entre Calendrier/Finances/etc. relance
@@ -25,7 +31,7 @@ const nextConfig = {
     staleTimes: { dynamic: 30 },
     // Prospection (lib/outreach) : SMTP / IMAP de la boîte de Jason, modules
     // Node chargés tels quels côté serveur plutôt qu'empaquetés.
-    serverComponentsExternalPackages: ['nodemailer', 'imapflow', 'web-push'],
+    serverComponentsExternalPackages: ['nodemailer', 'imapflow', 'web-push', 'undici'],
   },
 
   async redirects() {

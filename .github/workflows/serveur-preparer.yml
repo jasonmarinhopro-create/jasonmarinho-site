@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['deploy/serveur/**', '.github/workflows/serveur-preparer.yml']
+    paths: ['deploy/serveur/**', '!deploy/serveur/diag/**', '.github/workflows/serveur-preparer.yml']
 
 concurrency: { group: serveur, cancel-in-progress: false }
 permissions: { contents: read }
