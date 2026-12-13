@@ -19,6 +19,7 @@ jobs:
           S="ssh -i $HOME/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202"
           $S 'cat > /tmp/latence.mjs' < deploy/serveur/diag/latence.mjs
           $S 'cat > /tmp/durees.mjs' < deploy/serveur/diag/durees.mjs
+          $S 'cat > /tmp/lentes.mjs' < deploy/serveur/diag/lentes.mjs
           $S '
             echo "== Depuis la machine"
             h=fitgkkbnsveneofcungz.supabase.co
@@ -29,6 +30,9 @@ jobs:
             docker cp /tmp/latence.mjs guidhote-app:/tmp/latence.mjs && docker exec guidhote-app node /tmp/latence.mjs
             echo "== Durées des pages de l app (24 dernières heures)"
             docker cp /tmp/durees.mjs guidhote-app:/tmp/durees.mjs && docker logs --since 24h caddy 2>&1 | grep "^{" | docker exec -i guidhote-app node /tmp/durees.mjs
+            echo "== Requêtes de plus de 2 s"
+            docker cp /tmp/lentes.mjs guidhote-app:/tmp/lentes.mjs && docker logs --since 24h caddy 2>&1 | grep "^{" | docker exec -i guidhote-app node /tmp/lentes.mjs | tail -60
+            echo "== Journal de l app (lignes d erreur, sans détail)"; docker logs --since 1h guidhote-app 2>&1 | grep -i "error\|timeout\|ETIMEDOUT\|ECONN" | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<e-mail>/g" | cut -c1-160 | tail -15
             echo "== Ressources"; uptime; free -m | head -2
             docker stats --no-stream --format "{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}"
             echo "== Erreurs de l app (30 dernières minutes, nombre)"; docker logs --since 30m guidhote-app 2>&1 | grep -ci "error" || true'
