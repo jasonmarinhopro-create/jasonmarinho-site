@@ -1107,7 +1107,7 @@ function page(cfg, placesN) {
     fetch(C.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()), signal: ctrl.signal })
       .then(function(r){ clearTimeout(timer); return r.json().catch(function(){ return {}; }).then(function(b){ if (!r.ok) { var e = new Error(b.error || 'Le serveur n’a pas pu enregistrer ta fiche. Réessaie dans un instant.'); e.champ = b.champ || (b.placesEpuisees ? 'formule' : null); throw e; } return b; }); })
       .then(function(b){
-        if (!(gratuit() ? b.loginUrl : b.checkoutUrl)) throw new Error(gratuit() ? 'Ta fiche est créée : connecte-toi sur app.guidhote.fr avec ton e-mail et ton mot de passe.' : 'Le paiement n’a pas pu être préparé. Écris-moi à contact@guidhote.fr, je règle ça vite.');
+        if (!(gratuit() ? b.loginUrl : b.checkoutUrl)) throw new Error(gratuit() ? 'Ta fiche est créée : connecte-toi sur app.guidhote.fr avec ton e-mail et ton mot de passe.' : 'Le paiement n’a pas pu être préparé. Écris-moi à contact@jasonmarinho.com, je règle ça vite.');
         finished = true; clearDraft();
         if (!b.photoSig || !photos.length) return b;
         // Photos une par une (la dernière prise en compte si une échoue : le reste suit)
@@ -1125,7 +1125,7 @@ function page(cfg, placesN) {
         sendingScreen(gratuit() ? 'Direction ton espace…' : 'Direction le paiement sécurisé…', rate || (gratuit() ? 'Ta fiche est créée.' : 'Ta fiche est prête, il ne reste que le paiement.'), 100);
         setTimeout(function(){ location.assign(gratuit() ? b.loginUrl : b.checkoutUrl); }, b.photosFailed ? 2200 : 400);
       })
-      .catch(function(e){ clearTimeout(timer); if (finished) { fh.hidden = true; ff.innerHTML = ''; fb.innerHTML = '<div class="sending"><h2 class="q">Ta fiche est créée</h2><p class="sub">' + esc(e.message) + '</p><p class="sub"><a href="https://app.guidhote.fr/auth/login">Me connecter</a></p></div>'; return; } backToRecap(e && e.name === 'AbortError' ? 'Le serveur met trop de temps à répondre. Réessaie, ou écris à contact@guidhote.fr.' : (e.message || 'Connexion impossible. Vérifie ta connexion internet et réessaie.'), e && e.champ); });
+      .catch(function(e){ clearTimeout(timer); if (finished) { fh.hidden = true; ff.innerHTML = ''; fb.innerHTML = '<div class="sending"><h2 class="q">Ta fiche est créée</h2><p class="sub">' + esc(e.message) + '</p><p class="sub"><a href="https://app.guidhote.fr/auth/login">Me connecter</a></p></div>'; return; } backToRecap(e && e.name === 'AbortError' ? 'Le serveur met trop de temps à répondre. Réessaie, ou écris à contact@jasonmarinho.com.' : (e.message || 'Connexion impossible. Vérifie ta connexion internet et réessaie.'), e && e.champ); });
   }
 
   // Places Fondateur restantes (rien d'affiché si l'API ne répond pas)

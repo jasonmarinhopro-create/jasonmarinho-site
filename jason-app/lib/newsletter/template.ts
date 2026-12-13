@@ -260,7 +260,7 @@ export function renderIssue(d: IssueData): string {
     <a href="${site('/annuaires/photographes')}" class="t-muted" style="color:${C.muted};text-decoration:none;font-weight:700;">Annuaire des pros</a> &nbsp;·&nbsp;
     <a href="${esc(withUtm(d.appUrl, d.campaign))}" class="t-muted" style="color:${C.muted};text-decoration:none;font-weight:700;">L'app</a>
   </p>
-  <p class="t-muted" style="margin:0 0 8px;font-size:12px;line-height:1.6;color:${C.muted};">Tu reçois ${esc(NEWSLETTER_NAME)} ${esc(d.reason)}.<br>Jason Marinho · 75015 Paris · <a href="mailto:contact@guidhote.fr" class="t-muted" style="color:${C.muted};">contact@guidhote.fr</a></p>
+  <p class="t-muted" style="margin:0 0 8px;font-size:12px;line-height:1.6;color:${C.muted};">Tu reçois ${esc(NEWSLETTER_NAME)} ${esc(d.reason)}.<br>Jason Marinho · 75015 Paris · <a href="mailto:contact@jasonmarinho.com" class="t-muted" style="color:${C.muted};">contact@jasonmarinho.com</a></p>
   <p style="margin:0;font-size:12px;line-height:1.6;"><a href="{{ mirror }}" class="t-muted" style="color:${C.muted};">Lire dans le navigateur</a> &nbsp;·&nbsp; <a href="{{ unsubscribe }}" class="t-muted" style="color:${C.muted};">Se désinscrire en un clic</a></p>
 </td></tr>`
 

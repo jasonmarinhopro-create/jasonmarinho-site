@@ -55,7 +55,7 @@ export async function arreterFichesDuCompte(
       } catch (e) {
         const code = (e as { code?: string })?.code
         if (code !== 'resource_missing') {
-          return { ok: false, error: 'L’abonnement de ta fiche n’a pas pu être arrêté. Ton compte n’a pas été supprimé : réessaie dans un instant ou écris à contact@guidhote.fr.' }
+          return { ok: false, error: 'L’abonnement de ta fiche n’a pas pu être arrêté. Ton compte n’a pas été supprimé : réessaie dans un instant ou écris à contact@jasonmarinho.com.' }
         }
       }
     }

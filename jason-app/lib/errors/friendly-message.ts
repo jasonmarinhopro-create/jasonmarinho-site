@@ -112,7 +112,7 @@ export function toFriendlyError(err: unknown): FriendlyError {
 }
 
 // Adresse mail de support (utilisée par le bouton "Contacter le support")
-export const SUPPORT_EMAIL = 'contact@guidhote.fr'
+export const SUPPORT_EMAIL = 'contact@jasonmarinho.com'
 
 export function buildSupportMailto(error?: Error & { digest?: string }) {
   const subject = encodeURIComponent('Bug rencontré sur l\'app')

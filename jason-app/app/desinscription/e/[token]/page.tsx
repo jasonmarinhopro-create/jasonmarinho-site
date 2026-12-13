@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         {!email ? (
           <>
             <h1 style={s.title}>Lien introuvable</h1>
-            <p style={s.text}>Ce lien n&apos;est plus valable. Pour ne plus recevoir ces messages, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@guidhote.fr.</p>
+            <p style={s.text}>Ce lien n&apos;est plus valable. Pour ne plus recevoir ces messages, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@jasonmarinho.com.</p>
           </>
         ) : ok === '1' ? (
           <>

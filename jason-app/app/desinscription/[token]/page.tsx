@@ -44,7 +44,7 @@ export default async function DesinscriptionPage({ params, searchParams }: { par
         {!valid || (!email && !done) ? (
           <>
             <h1 style={s.title}>Lien introuvable</h1>
-            <p style={s.text}>Ce lien de désinscription n&apos;est plus valable. Pour ne plus recevoir de message, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@guidhote.fr.</p>
+            <p style={s.text}>Ce lien de désinscription n&apos;est plus valable. Pour ne plus recevoir de message, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@jasonmarinho.com.</p>
           </>
         ) : done ? (
           <>
@@ -61,7 +61,7 @@ export default async function DesinscriptionPage({ params, searchParams }: { par
             </form>
           </>
         )}
-        <p style={s.small}>Jason Marinho, guidhote.fr. Tes données : nom, e-mail et ville, trouvés sur une source publique, utilisés uniquement pour ces messages. Tu peux demander leur suppression à contact@guidhote.fr.</p>
+        <p style={s.small}>Jason Marinho, guidhote.fr. Tes données : nom, e-mail et ville, trouvés sur une source publique, utilisés uniquement pour ces messages. Tu peux demander leur suppression à contact@jasonmarinho.com.</p>
       </div>
     </main>
   )

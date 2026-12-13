@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   // Robots : on répond « ok » sans rien faire
   if (body.website || (typeof body.t === 'number' && Date.now() - body.t < 2500)) return NextResponse.json({ ok: true, envoyes: 0 }, { headers })
   const rl = await rateLimit('demandes', getClientIp(req), 3, 60 * 60 * 1000)
-  if (!rl.allowed) return NextResponse.json({ error: 'Tu as déjà envoyé plusieurs demandes : réessaie dans une heure, ou écris à contact@guidhote.fr.' }, { status: 429, headers })
+  if (!rl.allowed) return NextResponse.json({ error: 'Tu as déjà envoyé plusieurs demandes : réessaie dans une heure, ou écris à contact@jasonmarinho.com.' }, { status: 429, headers })
   const r = cleanDemande(body)
   if ('error' in r) return NextResponse.json({ error: r.error }, { status: 400, headers })
   // Une demande par ville quand l'hôte en a ajouté (29/10/2026)

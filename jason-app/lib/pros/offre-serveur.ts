@@ -158,7 +158,7 @@ export async function creerFicheAvecOffre(o: {
   // Fiche déjà enregistrée à cet e-mail mais détachée de son compte : on la rattache, jamais de doublon
   const { ficheSansCompte } = await import('@/lib/pros/fiche-sans-compte')
   if (await ficheSansCompte(o.kind, o.user.email)) {
-    return { error: 'Une fiche existe déjà à ton adresse e-mail. Jason la rattache à ton compte : écris à contact@guidhote.fr.' }
+    return { error: 'Une fiche existe déjà à ton adresse e-mail. Jason la rattache à ton compte : écris à contact@jasonmarinho.com.' }
   }
 
   const v = await verifierIdentiteServeur(o.kind, o.saisie, o.user.id)
@@ -166,7 +166,7 @@ export async function creerFicheAvecOffre(o: {
 
   const priceId = process.env[m.stripeFounder] || ''
   if (formule === 'fondateur') {
-    if (!priceId) { log.error('prix Fondateur manquant', { kind: o.kind }); return { error: 'Paiement indisponible pour le moment. Écris à contact@guidhote.fr.' } }
+    if (!priceId) { log.error('prix Fondateur manquant', { kind: o.kind }); return { error: 'Paiement indisponible pour le moment. Écris à contact@jasonmarinho.com.' } }
     if (!fondateurDisponible(await placesFondateurPrises(o.kind))) {
       return { error: 'Les 20 places Fondateur viennent d’être prises. Tu peux créer ta fiche gratuitement : ta première demande d’hôte est offerte.', champ: 'formule' }
     }
@@ -223,6 +223,6 @@ export async function creerFicheAvecOffre(o: {
   } catch (e) {
     log.error('session Stripe', { err: e instanceof Error ? e.message : String(e) })
     await annuler()
-    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@guidhote.fr.' }
+    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@jasonmarinho.com.' }
   }
 }

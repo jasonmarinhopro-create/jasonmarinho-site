@@ -2,7 +2,7 @@ import { Resend } from 'resend'
 import { buildEmail, emailP, EMAIL_FROM, escHtml } from './template'
 import { emailTags } from '@/lib/email/tracking'
 
-const ADMIN_EMAIL = 'contact@guidhote.fr'
+const ADMIN_EMAIL = 'contact@jasonmarinho.com'
 
 let resend: Resend | null = null
 function getResend(): Resend {

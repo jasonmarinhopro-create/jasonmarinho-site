@@ -9,7 +9,7 @@ export default function FicheEnAttenteRattachement() {
         <LinkSimple size={30} weight="duotone" color="var(--accent-text)" />
         <h1 style={{ fontSize: 22, fontWeight: 400, fontFamily: 'var(--font-fraunces), serif', color: 'var(--text)', margin: 0 }}>Ta fiche existe déjà</h1>
         <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.6, margin: 0 }}>
-          Une fiche est enregistrée à ton adresse e-mail. Inutile d&apos;en créer une deuxième : Jason la rattache à ce compte très vite, ta fiche et ton abonnement restent intacts. Tu peux lui écrire à contact@guidhote.fr si tu as une question.
+          Une fiche est enregistrée à ton adresse e-mail. Inutile d&apos;en créer une deuxième : Jason la rattache à ce compte très vite, ta fiche et ton abonnement restent intacts. Tu peux lui écrire à contact@jasonmarinho.com si tu as une question.
         </p>
       </div>
     </div>

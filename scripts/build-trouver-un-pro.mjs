@@ -327,7 +327,7 @@ details.more a{color:var(--g)}
     if (!st.mvOpen && !a.length) return '<button type="button" class="mv-link" id="mv-open"><i class="ph-bold ph-plus-circle"></i>' + (grand() ? 'Tu gères des logements dans d’autres villes ? Ajoute-les' : 'Une autre ville ?') + '</button>';
     var full = a.length + 1 >= VILLES_MAX;
     return '<div class="mv-box" id="mv-box"><div class="mv-h">Autres villes, même demande <span>' + (a.length + 1) + ' / ' + VILLES_MAX + ' villes</span></div>' +
-      (full ? '<div class="mv-note">Tu as atteint ' + VILLES_MAX + ' villes. Pour plus de villes, écris à contact@guidhote.fr.</div>' :
+      (full ? '<div class="mv-note">Tu as atteint ' + VILLES_MAX + ' villes. Pour plus de villes, écris à contact@jasonmarinho.com.</div>' :
         '<div class="mv-row"><input class="in" id="mv-in" list="villes" data-suggest="ville" autocomplete="off" enterkeyhint="done" maxlength="80" placeholder="Ajouter une ville" aria-label="Autre ville"><button type="button" class="mv-add" id="mv-add" disabled>Ajouter</button></div><div class="mv-msg" id="mv-msg" hidden></div>') +
       (a.length ? '<div class="mv-chips">' + a.map(function(v, i){ return '<span class="mv-chip"><i class="ph-bold ph-map-pin"></i>' + esc(v) + '<button type="button" data-mv-rm="' + i + '" aria-label="Retirer ' + esc(v) + '"><i class="ph-bold ph-x"></i></button></span>'; }).join('') + '</div>' : '') +
       '<div class="mv-note">Une demande par ville : chacune part ' + (menage() ? 'aux équipes de ménage' : dep() ? 'aux pros du dépannage' : 'aux photographes et vidéastes') + ' de sa zone, 3 au plus. Tu suis les réponses ville par ville.</div></div>';

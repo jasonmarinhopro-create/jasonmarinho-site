@@ -6,7 +6,7 @@ import { buildEmail, emailCitation, emailInfoBlock, EMAIL_FROM, escHtml } from '
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@guidhote.fr'
+const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
 
 export async function saveSuggestion(
   type: 'formation' | 'partner',

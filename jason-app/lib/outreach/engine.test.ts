@@ -107,7 +107,7 @@ describe('information et désinscription', () => {
   it('signature mise en forme comme dans Gmail', () => {
     const h = signatureToHtml(DEFAULT_SIGNATURE)
     expect(h).toContain('font-weight:700;">Jason Marinho</div>')
-    expect(h).toContain('href="mailto:contact@guidhote.fr"')
+    expect(h).toContain('href="mailto:contact@jasonmarinho.com"')
     expect(h).toContain('href="tel:0630212592"')
     expect(h).toContain('href="https://guidhote.fr"')
     expect(h).toContain('>75015 Paris</div>')
@@ -204,7 +204,7 @@ describe('adresse et site du pro', () => {
 })
 
 describe('réponses « stop » et « non merci »', () => {
-  const quoted = '\n\nLe ven. 20 nov. 2026 à 10:02, Jason Marinho <contact@guidhote.fr> a écrit :\n> Est-ce que tu photographies des locations ? Ça t\'intéresse ?\n> Pas intéressé ? Réponds « stop »'
+  const quoted = '\n\nLe ven. 20 nov. 2026 à 10:02, Jason Marinho <contact@jasonmarinho.com> a écrit :\n> Est-ce que tu photographies des locations ? Ça t\'intéresse ?\n> Pas intéressé ? Réponds « stop »'
   it('opposition', () => {
     expect(classifyReply('STOP')).toBe('stop')
     expect(classifyReply('Stop merci' + quoted)).toBe('stop')

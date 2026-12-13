@@ -11,7 +11,7 @@ import { findReports } from '@/lib/securite/lookup'
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@guidhote.fr'
+const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
 const FROM_EMAIL = EMAIL_FROM
 
 export interface SearchHit {

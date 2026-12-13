@@ -22,7 +22,7 @@ export interface SendEmailInput {
   text?: string
   /** Sinon « Guidhôte <notifications@…> » */
   from?: string
-  /** Sinon contact@guidhote.fr ; null : aucune adresse de réponse */
+  /** Sinon contact@jasonmarinho.com ; null : aucune adresse de réponse */
   replyTo?: string | null
   /** Catégorie pour la page E-mails de l'admin (tag Resend) */
   categorie?: EmailCategory

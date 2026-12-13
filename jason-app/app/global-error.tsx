@@ -22,7 +22,7 @@ export default function GlobalError({
   }, [error])
 
   const supportHref =
-    `mailto:contact@guidhote.fr?subject=${encodeURIComponent('Bug critique app')}` +
+    `mailto:contact@jasonmarinho.com?subject=${encodeURIComponent('Bug critique app')}` +
     `&body=${encodeURIComponent(
       `Bonjour Jason,\n\nL'app a planté complètement. Voici ce que je faisais :\n[Décris ici]\n\n` +
       `Code erreur : ${error.digest ?? '(absent)'}\n` +

@@ -41,6 +41,8 @@ function fichiers() {
 const ADRESSES = [
   // Boîte de prospection : inchangée
   [/jason@jasonmarinho\.com/g, 'jason@JASONMARINHO_GARDE'],
+  // contact@ gardé tant que contact@guidhote.fr ne reçoit rien (redirection OVH à vérifier)
+  [/contact@jasonmarinho\.com/g, 'contact@JASONMARINHO_GARDE'],
   [/([A-Za-z0-9._%+-]+)@jasonmarinho\.com/g, '$1@guidhote.fr'],
   // Expressions régulières écrites dans le code (domaine échappé)
   [/app\\\.jasonmarinho\\\.com/g, 'app\\.guidhote\\.fr'],
@@ -51,6 +53,7 @@ const ADRESSES = [
   [/www\.jasonmarinho\.com/g, 'guidhote.fr'],
   [/jasonmarinho\.com/g, 'guidhote.fr'],
   [/jason@JASONMARINHO_GARDE/g, 'jason@jasonmarinho.com'],
+  [/contact@JASONMARINHO_GARDE/g, 'contact@jasonmarinho.com'],
 ]
 
 // ── Règles de marque (texte) ──────────────────────────────────────────────

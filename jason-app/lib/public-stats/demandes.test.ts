@@ -14,7 +14,7 @@ describe('demandes publiques', () => {
   it('écarte les tests', () => {
     const admins = new Set(['jason@exemple.fr'])
     expect(isTestEmail('Jason@exemple.fr ', admins)).toBe(true)
-    expect(isTestEmail('contact@guidhote.fr', admins)).toBe(true)
+    expect(isTestEmail('contact@jasonmarinho.com', admins)).toBe(true)
     expect(isTestEmail('hote@gmail.com', admins)).toBe(false)
   })
   it('états publics', () => {
