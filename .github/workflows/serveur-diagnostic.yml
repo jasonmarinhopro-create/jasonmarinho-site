@@ -43,6 +43,7 @@ jobs:
           $S 'cat > /tmp/lentes.mjs' < deploy/serveur/diag/lentes.mjs
           $S 'cat > /tmp/bench.js' < deploy/serveur/diag/bench.js
           $S '
+            echo "== IPv6 du serveur"; ip -6 addr show scope global | grep -o "inet6 [^ ]*"; ip -6 route show default | head -2; ss -ltnH "( sport = :443 or sport = :80 )" | awk "{print \$4}" | sort -u | tr "\n" " "; echo; echo "IPv6 vers soi-même : $(curl -6 -s -o /dev/null -m 10 -w "%{http_code}" https://guidhote.fr/ || echo échec)"; echo "IPv6 vers Internet : $(curl -6 -s -o /dev/null -m 10 -w "%{http_code}" https://www.google.com/ || echo échec)"
             echo "== Courrier des domaines (MX publics)"; for d in guidhote.fr guidehote.fr jasonmarinho.com; do echo "$d : $(resolvectl query -t MX $d 2>/dev/null | grep -i mx | sed "s/.*MX //" | tr "\n" " ")"; done
             echo "== Depuis la machine"
             h=fitgkkbnsveneofcungz.supabase.co
