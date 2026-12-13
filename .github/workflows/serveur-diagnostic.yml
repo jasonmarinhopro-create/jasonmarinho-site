@@ -20,6 +20,7 @@ jobs:
           $S 'cat > /tmp/latence.mjs' < deploy/serveur/diag/latence.mjs
           $S 'cat > /tmp/durees.mjs' < deploy/serveur/diag/durees.mjs
           $S 'cat > /tmp/lentes.mjs' < deploy/serveur/diag/lentes.mjs
+          $S 'cat > /tmp/bench.js' < deploy/serveur/diag/bench.js
           $S '
             echo "== Depuis la machine"
             h=fitgkkbnsveneofcungz.supabase.co
@@ -38,6 +39,10 @@ jobs:
             docker inspect -f "{{range .State.Health.Log}}{{.Start}} code {{.ExitCode}} ; {{end}}" guidhote-app
             echo "== Journal de l app (1 h, messages courts)"; docker logs --since 1h -t guidhote-app 2>&1 | grep -v "^\s*at " | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<e-mail>/g; s/[0-9a-f]{8}-[0-9a-f-]{27}/:id/g" | cut -c1-200 | grep -v "revalidating cache with key" | tail -40
             echo "== Messages d erreur (1 h)"; docker logs --since 1h -t guidhote-app 2>&1 | grep -oE "^[0-9T:.-]{19}|(Error|TypeError|AbortError|TimeoutError|ConnectTimeoutError|SocketError|HeadersTimeoutError)[A-Za-z]*: .{0,140}|cause: .{0,120}|code: .{0,40}" | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<e-mail>/g" | paste -sd" " | sed "s/ 2026-/\n2026-/g" | grep -i "error\|cause\|code" | tail -30
+            echo "== Vitesse du processeur (référence : boucle 340 ms, json+tri 120 ms sur une machine récente)"
+            docker cp /tmp/bench.js guidhote-app:/tmp/bench.js && for i in 1 2; do docker exec guidhote-app node /tmp/bench.js; done
+            nproc; grep -m1 "model name" /proc/cpuinfo; grep -c processor /proc/cpuinfo; cat /sys/fs/cgroup/cpu.max 2>/dev/null
+            docker inspect -f "app : NanoCpus {{.HostConfig.NanoCpus}} CpuQuota {{.HostConfig.CpuQuota}}" guidhote-app
             echo "== Ressources"; uptime; free -m | head -2
             docker stats --no-stream --format "{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}"
             echo "== Erreurs de l app (30 dernières minutes, nombre)"; docker logs --since 30m guidhote-app 2>&1 | grep -ci "error" || true'
