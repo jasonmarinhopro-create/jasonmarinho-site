@@ -18,7 +18,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
   if (enCours) return NextResponse.json({ error: 'déjà en cours' }, { status: 409 })
-  const s = Math.min(120, Math.max(5, Number(new URL(req.url).searchParams.get('s')) || 30))
+  const s = Math.min(600, Math.max(5, Number(new URL(req.url).searchParams.get('s')) || 30))
   enCours = true
   const session = new Session()
   try {
