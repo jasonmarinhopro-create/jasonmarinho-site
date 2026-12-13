@@ -16,17 +16,27 @@ const ecarte = k => /^(VERCEL|TURBO|NX_)/.test(k) || /^(NEXT_PUBLIC_)?VAPID_/.te
 
 import { ligneEnv } from './env-ligne.mjs'
 
+// Valeur encore chiffrée par Vercel : JSON {"v":"v2","c":…} en base64
+const chiffre = v => /^eyJ2Ijoi/.test(v)
+
 const res = new Map()
 let lisibles = 0, illisibles = 0
 const nomsIllisibles = new Set()
 for (const p of projets) {
-  const r = await fetch(`https://api.vercel.com/v10/projects/${p}/env?decrypt=true&teamId=${equipe}`, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store' })
+  const r = await fetch(`https://api.vercel.com/v10/projects/${p}/env?teamId=${equipe}`, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store' })
   if (!r.ok) { console.error(`Projet ${p} : HTTP ${r.status}`); process.exit(1) }
   const { envs = [] } = await r.json()
   for (const e of envs) {
     if (!(e.target || []).includes('production') || ecarte(e.key)) continue
-    if (typeof e.value !== 'string' || e.value === '' || e.type === 'sensitive') { illisibles++; nomsIllisibles.add(e.key); continue }
-    res.set(e.key, e.value); lisibles++
+    // La liste renvoie la valeur chiffrée (« eyJ2IjoidjIi… ») : on lit chaque
+    // variable une par une, seule lecture qui donne la vraie valeur.
+    let v = null
+    if (e.type !== 'sensitive' && e.id) {
+      const r1 = await fetch(`https://api.vercel.com/v1/projects/${p}/env/${e.id}?teamId=${equipe}`, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store' })
+      if (r1.ok) v = (await r1.json()).value
+    }
+    if (typeof v !== 'string' || v === '' || chiffre(v)) { illisibles++; nomsIllisibles.add(e.key); continue }
+    res.set(e.key, v); lisibles++
   }
 }
 writeFileSync(sortie, [...res].map(([k, v]) => ligneEnv(k, v)).join('\n') + '\n', { mode: 0o600 })
