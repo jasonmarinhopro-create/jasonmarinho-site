@@ -44,7 +44,9 @@ jobs:
           OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
-        run: node deploy/serveur/ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www
+        run: |
+          node deploy/serveur/ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www
+          node deploy/serveur/ovh-dns.mjs --fichier deploy/serveur/dns/*.json
 
       - name: Connexion SSH
         if: steps.secrets.outputs.ssh == '1'

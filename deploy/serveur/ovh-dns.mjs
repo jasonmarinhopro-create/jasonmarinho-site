@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto'
 const API = 'https://eu.api.ovh.com/1.0'
 const { OVH_APPLICATION_KEY: AK, OVH_APPLICATION_SECRET: AS, OVH_CONSUMER_KEY: CK } = process.env
 const V4 = process.env.SERVEUR_IPV4, V6 = process.env.SERVEUR_IPV6
-if (!AK || !AS || !CK || !V4) { console.error('Clés OVH ou adresse du serveur manquantes.'); process.exit(1) }
+if (!AK || !AS || !CK || (!V4 && !process.argv.includes('--fichier'))) { console.error('Clés OVH ou adresse du serveur manquantes.'); process.exit(1) }
 
 let decalage = 0
 async function ovh(methode, chemin, corps) {
@@ -38,6 +38,41 @@ async function ovh(methode, chemin, corps) {
 
 const t = await fetch(API + '/auth/time', { cache: 'no-store' }).then(r => r.text())
 decalage = Number(t) - Math.round(Date.now() / 1000)
+
+const nettoie = (v) => String(v).replace(/^"|"$/g, '').replace(/"\s*"/g, '').trim()
+
+// Enregistrements précis (e-mails…) : node ovh-dns.mjs --fichier dns/guidhote.fr.json
+// SPF : OVH range les SPF sous le type « SPF » ou « TXT » ; on cherche les deux.
+async function enregistrements(fichier) {
+  const zone = fichier.split('/').pop().replace(/\.json$/, '')
+  const { readFileSync } = await import('node:fs')
+  let modifie = false
+  for (const e of JSON.parse(readFileSync(fichier, 'utf8'))) {
+    const types = e.type === 'SPF' || (e.type === 'TXT' && /^v=spf1/.test(e.cible)) ? ['SPF', 'TXT'] : [e.type]
+    const presents = []
+    for (const t of types) {
+      for (const id of await ovh('GET', `/domain/zone/${zone}/record?fieldType=${t}&subDomain=${encodeURIComponent(e.sous)}`)) {
+        presents.push(await ovh('GET', `/domain/zone/${zone}/record/${id}`))
+      }
+    }
+    const nom = `${e.type} ${e.sous}.${zone}`
+    // Pour TXT, ne regarde que les valeurs de même nature (DKIM, SPF, DMARC)
+    const famille = (v) => nettoie(v).split(/[;\s]/)[0]
+    const memes = presents.filter((a) => e.type !== 'TXT' || famille(a.target) === famille(e.cible))
+    if (memes.some((a) => nettoie(a.target) === nettoie(e.cible))) { console.log(`${nom} : déjà bon`); continue }
+    if (e.siAbsent && memes.length) { console.log(`${nom} : une valeur existe déjà, gardée`); continue }
+    if (e.remplacer) for (const a of memes) await ovh('DELETE', `/domain/zone/${zone}/record/${a.id}`)
+    await ovh('POST', `/domain/zone/${zone}/record`, { fieldType: e.type, subDomain: e.sous, target: e.cible, ttl: 300 })
+    console.log(`${nom} : ajouté${memes.length && e.remplacer ? ` (${memes.length} ancien(s) remplacé(s))` : ''}`)
+    modifie = true
+  }
+  if (modifie) await ovh('POST', `/domain/zone/${zone}/refresh`)
+}
+const iF = process.argv.indexOf('--fichier')
+if (iF > 0) {
+  for (const f of process.argv.slice(iF + 1)) await enregistrements(f)
+  process.exit(0)
+}
 
 let change = false
 for (const arg of process.argv.slice(2)) {

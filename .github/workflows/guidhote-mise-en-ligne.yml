@@ -56,6 +56,12 @@ jobs:
           echo "mode=$(tr -dc a-z < deploy/guidhote/mode)" >> "$GITHUB_OUTPUT"
           echo "tag=$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
+      # Le serveur sert Guidhôte : nom, adresses et images de marque changés sur
+      # cette copie du dépôt (Vercel garde jasonmarinho.com jusqu'à la bascule).
+      - name: Changement de nom (Guidhôte)
+        if: steps.plan.outputs.go == '1'
+        run: node deploy/guidhote/rebrand.mjs
+
       # ── Secrets : rassemblés dans des fichiers du runner, jamais affichés ──
       - name: Variables recopiées depuis Vercel (tant que le jeton est valide)
         if: steps.plan.outputs.go == '1'
@@ -141,6 +147,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           bash scripts/build-site.sh > /tmp/build-site.log 2>&1 || { tail -40 /tmp/build-site.log; exit 1; }
+          # Pages écrites par la construction (fiches pros, pied de page) : même changement de nom
+          node deploy/guidhote/rebrand.mjs
           echo "Pages HTML : $(find . -name '*.html' -not -path './node_modules/*' -not -path './jason-app/*' | wc -l)"
           bash deploy/guidhote/preparer-site.sh /tmp/image-site
       - name: Image du site
