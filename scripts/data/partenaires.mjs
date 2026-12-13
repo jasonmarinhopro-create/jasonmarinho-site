@@ -68,6 +68,9 @@ const JD2M = 'https://www.jedeclaremonmeuble.com/offres-comptabilite-lmnp/?utm_s
 export const LEGALPLACE_AE = 'utm_source=affilae&utm_medium=partner&utm_campaign=Jason%20Marinho&ae=1773'
 // Legalstart (Affilae, numéro d'affilié 933, 16/11/2026)
 const LEGALSTART_CREATION = 'https://www.legalstart.fr/creation-entreprise/?ae=933'
+// Les Tricolores Premium (Affilae, numéro d'affilié 420, 13/12/2026) : 55 € par client
+// converti, suivi 30 jours. Domiciliation en ligne (création et transfert de siège en option).
+const TRICOLORES = 'https://www.lestricolores.fr/?ae=420'
 const LEGALPLACE_SOCIETE = `https://creation.legalplace.fr/creation-entreprise-2?${LEGALPLACE_AE}`
 // Tiime (partenariat Affilae accepté le 01/10/2026, numéro d'affilié 1127)
 // Brevo (partenariat PartnerStack du 06/10/2026) : lien « plateforme » fourni par Brevo
@@ -182,6 +185,14 @@ export const OUTILS = [
     liens: [
       { label: 'Créer ma société', href: LEGALSTART_CREATION, sponsored: true },
       { label: "Voir l'offre", href: '/partenaires/legalstart' },
+    ],
+  },
+  {
+    nom: 'Les Tricolores', mono: 'T', couleur: '#1D3A8A', cats: ['juridique'],
+    badge: 'affilie', offre: 'Domiciliation en ligne',
+    desc: 'Une adresse de siège pour ta société ou ta conciergerie, courrier scanné. Création de société en option.',
+    liens: [
+      { label: 'Voir les formules', href: TRICOLORES, sponsored: true },
     ],
   },
   {
