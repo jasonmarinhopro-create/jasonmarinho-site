@@ -1,7 +1,8 @@
 [
-  { "note": "Resend : signature DKIM des e-mails de l'app", "type": "TXT", "sous": "resend._domainkey", "cible": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDGftjGe4cWSJySyAYxIZEdV9+MrldY8zrb2bKMccV76K9d6vXbAUXX03sbCG9n+MVxIV7nyiG6Or2H1P3G3bPit/Ip3jkesLOTJLIquHpiHx4/rQrlxJaw1Dj6RqDQ3iXQCcv5miwXOYiYoJGrXCNJysSxwaV/fZmD8PW0/GKfwQIDAQAB", "remplacer": true },
-  { "note": "Resend : adresse de retour", "type": "MX", "sous": "send", "cible": "10 feedback-smtp.eu-west-1.amazonses.com.", "remplacer": true },
-  { "note": "Resend : SPF de l'adresse de retour", "type": "SPF", "sous": "send", "cible": "v=spf1 include:amazonses.com ~all", "remplacer": true },
-  { "note": "Resend : envoi", "type": "CNAME", "sous": "rsend", "cible": "send.forge.rmta.net.", "remplacer": true },
-  { "note": "DMARC : rapports seulement, aucun rejet", "type": "TXT", "sous": "_dmarc", "cible": "v=DMARC1; p=none;", "siAbsent": true }
+  {"note": "Resend : signature DKIM des e-mails de l'app", "type": "TXT", "sous": "resend._domainkey", "cible": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDGftjGe4cWSJySyAYxIZEdV9+MrldY8zrb2bKMccV76K9d6vXbAUXX03sbCG9n+MVxIV7nyiG6Or2H1P3G3bPit/Ip3jkesLOTJLIquHpiHx4/rQrlxJaw1Dj6RqDQ3iXQCcv5miwXOYiYoJGrXCNJysSxwaV/fZmD8PW0/GKfwQIDAQAB", "remplacer": true},
+  {"note": "Resend : adresse de retour", "type": "MX", "sous": "send", "cible": "10 feedback-smtp.eu-west-1.amazonses.com.", "remplacer": true},
+  {"note": "Resend : SPF de l'adresse de retour", "type": "SPF", "sous": "send", "cible": "v=spf1 include:amazonses.com ~all", "remplacer": true},
+  {"note": "Resend : envoi", "type": "CNAME", "sous": "rsend", "cible": "send.forge.rmta.net.", "remplacer": true},
+  {"note": "DMARC : rapports seulement, aucun rejet", "type": "TXT", "sous": "_dmarc", "cible": "v=DMARC1; p=none;", "siAbsent": true},
+  {"note": "Google Search Console : vérification de la propriété Domaine guidhote.fr", "type": "TXT", "sous": "", "cible": "google-site-verification=pz03zzGNPCkgXC5ncTrrXvoA-9lMciPWdo-mvj4Bdqg"}
 ]
