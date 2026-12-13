@@ -33,6 +33,9 @@ jobs:
             echo "== Requêtes de plus de 2 s"
             docker cp /tmp/lentes.mjs guidhote-app:/tmp/lentes.mjs && docker logs --since 24h caddy 2>&1 | grep "^{" | docker exec -i guidhote-app node /tmp/lentes.mjs | tail -60
             echo "== Journal de l app (lignes d erreur, sans détail)"; docker logs --since 1h guidhote-app 2>&1 | grep -i "error\|timeout\|ETIMEDOUT\|ECONN" | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<e-mail>/g" | cut -c1-160 | tail -15
+            echo "== Redémarrages"; docker inspect -f "{{.Name}} démarré {{.State.StartedAt}} redémarrages {{.RestartCount}} mémoire-dépassée {{.State.OOMKilled}} santé {{.State.Health.Status}}" guidhote-app guidhote-site caddy
+            docker inspect -f "{{range .State.Health.Log}}{{.Start}} code {{.ExitCode}} ; {{end}}" guidhote-app
+            echo "== Journal de l app (1 h, messages courts)"; docker logs --since 1h -t guidhote-app 2>&1 | grep -v "^\s*at " | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<e-mail>/g; s/[0-9a-f]{8}-[0-9a-f-]{27}/:id/g" | cut -c1-200 | grep -v "revalidating cache with key" | tail -40
             echo "== Ressources"; uptime; free -m | head -2
             docker stats --no-stream --format "{{.Name}} cpu {{.CPUPerc}} mem {{.MemUsage}}"
             echo "== Erreurs de l app (30 dernières minutes, nombre)"; docker logs --since 30m guidhote-app 2>&1 | grep -ci "error" || true'
