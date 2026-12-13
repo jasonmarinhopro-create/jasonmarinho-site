@@ -34,6 +34,7 @@ jobs:
           $S 'cat > /tmp/lentes.mjs' < deploy/serveur/diag/lentes.mjs
           $S 'cat > /tmp/bench.js' < deploy/serveur/diag/bench.js
           $S '
+            echo "== Courrier des domaines (MX publics)"; for d in guidhote.fr guidehote.fr jasonmarinho.com; do echo "$d : $(resolvectl query -t MX $d 2>/dev/null | grep -i mx | sed "s/.*MX //" | tr "\n" " ")"; done
             echo "== Depuis la machine"
             h=fitgkkbnsveneofcungz.supabase.co
             for i in 1 2 3; do curl -s -o /dev/null -w "connexion %{time_connect}s tls %{time_appconnect}s total %{time_total}s\n" https://$h/auth/v1/health; done
