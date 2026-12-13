@@ -92,7 +92,7 @@ jobs:
           SOCIAL_TOKENS_ENCRYPTION_KEY: ${{ secrets.SOCIAL_TOKENS_ENCRYPTION_KEY }}
           OUTREACH_SMTP_PASS: ${{ secrets.OUTREACH_SMTP_PASS }}
           OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
-          GITHUB_DISPATCH_TOKEN: ${{ secrets.GITHUB_DISPATCH_TOKEN }}
+          GITHUB_DISPATCH_TOKEN: ${{ secrets.JETON_RECONSTRUCTION }}  # GitHub refuse les noms de secrets qui commencent par GITHUB_
           # Valeurs publiques fixes
           NEXT_PUBLIC_APP_URL: ${{ env.APP_URL }}
           SITE_REBUILD_WORKFLOW: guidhote-mise-en-ligne.yml
