@@ -48,7 +48,9 @@ jobs:
 
       - name: Connexion SSH
         if: steps.secrets.outputs.ssh == '1'
-        env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          ANCIEN_MDP: ${{ secrets.MOT_DE_PASSE_INITIAL_OVH }}
         run: |
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
@@ -62,17 +64,19 @@ jobs:
             if printf '%s' "$sortie" | grep -qi 'password has expired'; then
               echo "Mot de passe expiré imposé par l'image OVH : remplacement automatique."
               command -v expect >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq expect >/dev/null; }
+              [ -n "$ANCIEN_MDP" ] || { echo "::error::Le serveur demande son mot de passe initial (envoyé par OVH à l'installation). À ranger dans le secret MOT_DE_PASSE_INITIAL_OVH de l'environnement serveur."; exit 1; }
               MDP=$(openssl rand -base64 36 | tr -d '/+=\n') expect -c '
                 log_user 1; set timeout 40
                 spawn ssh -tt vps
                 expect {
-                  -re "(?i)current.*password:" { puts "ÉCHEC : le serveur demande le mot de passe actuel."; exit 2 }
-                  -re "(?i)new.*password:" { send "$env(MDP)\r"; exp_continue }
-                  -re "(?i)retype.*password:" { send "$env(MDP)\r"; exp_continue }
-                  -re "(?i)(updated successfully|connection to .* closed)" { exit 0 }
-                  timeout { puts "ÉCHEC : délai dépassé."; exit 3 }
+                  -nocase "current password:" { send "$env(ANCIEN_MDP)\r"; exp_continue }
+                  -nocase "new password:" { send "$env(MDP)\r"; exp_continue }
+                  -nocase "retype new password:" { send "$env(MDP)\r"; exp_continue }
+                  -nocase "authentication token manipulation error" { puts "\nÉCHEC : mot de passe initial refusé."; exit 2 }
+                  -nocase "updated successfully" { exit 0 }
+                  timeout { puts "\nÉCHEC : délai dépassé."; exit 3 }
                   eof { exit 0 }
-                }' || echo "expect : code $?"
+                }' || { echo "::error::Changement du mot de passe initial impossible (code $?)."; exit 1; }
               continue
             fi
             echo "Serveur pas encore joignable, nouvel essai dans 20 s"; sleep 20
