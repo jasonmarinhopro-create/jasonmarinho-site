@@ -23,6 +23,15 @@ jobs:
           ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202 \
             "docker exec guidhote-app sh -c 'wget -qO- -T 700 --header=\"Authorization: Bearer \$CRON_SECRET\" \"http://127.0.0.1:3000/api/ops/profil-cpu?s=$SECONDES\"'" \
             | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);console.log("Durée",j.dureeMs,"ms, processeur occupé",j.occupeMs,"ms");for(const x of j.top||[])console.log(String(x.ms).padStart(7),"ms",x.f)})'
+      - name: Depuis Internet (DNS publics et accès IPv4 / IPv6)
+        run: |
+          for h in jasonmarinho.com www.jasonmarinho.com app.jasonmarinho.com guidhote.fr; do
+            echo "$h A: $(dig +short $h A @8.8.8.8 | tr '\n' ' ') AAAA: $(dig +short $h AAAA @8.8.8.8 | tr '\n' ' ')"
+            echo "  Vercel faisant autorité : $(dig +short $h A @ns1.vercel-dns.com | tr '\n' ' ')"
+          done
+          for v in 4 6; do for u in http://jasonmarinho.com/ https://jasonmarinho.com/ https://guidhote.fr/; do
+            echo "IPv$v $u : $(curl -$v -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' $u || echo échec)"
+          done; done
       - name: Mesures
         env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
         run: |
