@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-14 · reglementation · DPE obligatoire pour les meublés de tourisme en zone tendue dès 2028 (https://www.hellio.com/actualites/reglementation/logement-touristique-dpe)
-- 2026-10-14 · marche · Automne 2026 : les réservations de locations saisonnières repartent à la hausse (https://hospitality-on.com/fr/tendances/lautomne-sera-t-il-le-nouvel-ete-pour-les-reservations-dans-les-destinations-touristiques)
 - 2026-10-15 · plateformes · Booking.com s'engage sur la liberté tarifaire des hébergeurs dans l'UE (https://hospitality-on.com/fr/hotellerie/bruxelles-obtient-de-bookingcom-de-nouvelles-garanties-sur-la-liberte-tarifaire-des)
 - 2026-10-15 · conciergerie · La France compte plus de 82 000 conciergeries de location courte durée (https://www.majordia.fr/ressources/observatoire-conciergeries-lcd)
 - 2026-10-17 · plateformes · Airbnb lance la « Garantie intempéries » en France (https://mistertravel.news/2026/10/11/airbnb-rembourse-la-pluie-la-garantie-intemperies-debarque-en-france/)
@@ -67,3 +65,5 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-11 · fiscalite · Mise à jour : le Sénat adopte le PLF 2027, amortissement LMNP préservé (https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apres-une-serie-de-modifications)
 - 2026-12-11 · fiscalite · LMNP au réel : prépare ta clôture comptable du 31 décembre 2026 (https://www.keobiz.fr/fiches-pratiques/creation-dentreprise/obligation-comptable-lmnp/)
 - 2026-12-12 · fiscalite · Mise à jour : budget 2027 en impasse, l'amortissement LMNP en suspens (https://www.legifiscal.fr/actualites-fiscales/4775-plf-2027-echec-cmp-budget-repart-assemblee-probable-493.html)
+- 2026-12-13 · fiscalite · PLF 2027 : le Sénat vote une surtaxe régionale sur la taxe de séjour (https://selectra.info/finance/actualites/marche/taxe-sejour-surtaxe-regionale-30-pourcent-senat)
+- 2026-12-13 · entreprise · Mention TVA sur tes factures : le code de référence change au 1er janvier 2027 · pour photographe, menage, depannage (https://www.impots.gouv.fr/professionnel/questions/je-suis-micro-entrepreneur-ou-la-tete-dune-micro-entreprise-ai-je-des)
