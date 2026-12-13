@@ -121,7 +121,7 @@ ${preview ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};">
 <tr><td align="center" style="padding:36px 14px 48px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
-<tr><td style="padding:0 6px 18px;font-family:${SERIF};font-size:17px;color:${C.ink};letter-spacing:-0.2px;">Jason <em style="color:${C.green};">Marinho</em></td></tr>
+<tr><td style="padding:0 6px 18px;font-family:${SERIF};font-size:19px;font-weight:600;color:${C.green};letter-spacing:-0.2px;">Guidhôte</td></tr>
 <tr><td style="background:${C.card};border:1px solid ${C.line};border-radius:20px;padding:34px 30px 30px;">
 ${etiquette ? `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${C.tint};border-radius:999px;padding:5px 11px;font-family:${SANS};font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:${C.green};">${escHtml(etiquette)}</td></tr></table>` : ''}
 <h1 style="margin:${etiquette ? 16 : 0}px 0 0;font-family:${SERIF};font-size:26px;line-height:1.25;font-weight:400;color:${C.ink};letter-spacing:-0.4px;">${title}</h1>
