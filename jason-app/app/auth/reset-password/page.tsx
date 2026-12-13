@@ -118,11 +118,11 @@ function ResetPasswordForm() {
 
   return (
     <div style={styles.card} className="fade-up">
-      <a href="https://jasonmarinho.com" style={styles.logo}>
+      <a href="https://guidhote.fr" style={styles.logo}>
         <div style={styles.logoIcon}>
           <JmLogo size={22} />
         </div>
-        <span style={styles.logoText}>Jason <em style={{ color: '#FFD56B', fontStyle: 'italic' }}>Marinho</em></span>
+        <span style={styles.logoText}><img src="/marque/guidhote-texte-blanc.svg" alt="Guidhôte" style={{ height: 19, width: 'auto', display: 'block' }} /></span>
       </a>
 
       <h1 style={styles.title}>{bienvenue ? 'Choisis ton mot de passe' : 'Nouveau mot de passe'}</h1>

@@ -54,7 +54,7 @@ export function clientSearches(metier: ProMetierSlug, ville: string | null): Arr
     .map(q => ({ label: q, url: facebookGroupSearchUrl(q) }))
 }
 
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const FICHE_PATH: Record<ProMetierSlug, string> = {
   photographe: '/annuaires/photographes/',
   menage: '/annuaires/menage/',

@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger'
 import { depositWindow, depositOpensOn, parisToday } from '@/lib/stripe/deposit-window'
 const log = logger('api/stripe/deposit/create')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // POST /api/stripe/deposit/create
 // Body: { token }   (token du contrat)

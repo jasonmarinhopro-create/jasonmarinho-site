@@ -11,7 +11,7 @@ const ok = {
   ],
   legende: 'Trois erreurs que je vois souvent chez les hôtes qui débutent. Laquelle tu as déjà faite ?',
   hashtags: ['#airbnb', '#locationcourteduree'],
-  lien: 'https://jasonmarinho.com/blog/taxe-de-sejour',
+  lien: 'https://guidhote.fr/blog/taxe-de-sejour',
 }
 
 describe('fichier de publication des réseaux', () => {
@@ -21,7 +21,7 @@ describe('fichier de publication des réseaux', () => {
   it('refuse les écarts à la charte', () => {
     expect(checkSpec({ ...ok, legende: ok.legende + ' — fin' })).toContain('tiret cadratin interdit')
     expect(checkSpec({ ...ok, legende: ok.legende + ' 🔥' })).toContain('emoji interdit')
-    expect(checkSpec({ ...ok, lien: 'https://exemple.com' })).toContain('le lien doit pointer vers jasonmarinho.com')
+    expect(checkSpec({ ...ok, lien: 'https://exemple.com' })).toContain('le lien doit pointer vers guidhote.fr')
     expect(checkSpec({ ...ok, maintenant: true })).toEqual([])
     expect(checkSpec({ ...ok, maintenant: 'oui' })).toContain('maintenant : true ou absent')
     expect(checkSpec({ ...ok, format: 'story' }).length).toBeGreaterThan(0)

@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   // ?pro=photographe | menage | depannage (registre lib/pros/metiers.ts)
   const m = metierParSlug(req.nextUrl.searchParams.get('pro')) ?? METIERS.photographer
   const k = { table: m.table, meta: m.idColumn, fiche: m.espace }
-  const fallback = NextResponse.redirect(`https://jasonmarinho.com${m.annuaire}/inscription/confirmation?status=paid`)
+  const fallback = NextResponse.redirect(`https://guidhote.fr${m.annuaire}/inscription/confirmation?status=paid`)
   const sessionId = req.nextUrl.searchParams.get('session_id') ?? ''
   if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId)) return fallback
 

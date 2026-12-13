@@ -149,11 +149,11 @@ export function buildFichePage(c) {
   const specialites = (c.specialites || []).map(p => SPECIALITES_LABELS[p] || p)
   const metierCourt = specialites.length === 1 ? specialites[0] : 'Dépannage'
   // 60 caractères au plus (scripts/lib/seo-texte.mjs, 24/11/2026)
-  const title = titreSeo([`${displayName} · ${metierCourt} ${c.ville} | Jason Marinho`, `${displayName} · ${metierCourt} ${c.ville}`, `${displayName} · Dépannage ${c.ville}`, `${displayName}, ${c.ville}`])
+  const title = titreSeo([`${displayName} · ${metierCourt} ${c.ville} | Guidhôte`, `${displayName} · ${metierCourt} ${c.ville}`, `${displayName} · Dépannage ${c.ville}`, `${displayName}, ${c.ville}`])
   const heure = c.tarif_heure ? `${c.tarif_heure} €/h` : null
   const deplacement = c.deplacement_prix === 0 ? 'déplacement offert' : c.deplacement_prix ? `déplacement ${c.deplacement_prix} €` : null
   const desc = `${displayName}, dépannage et maintenance pour la location courte durée à ${c.ville}${c.zone_couverte ? ' et ' + c.zone_couverte : ''}.${specialites.length ? ' ' + specialites.slice(0, 4).join(', ') + '.' : ''}${heure ? ' Tarif horaire ' + heure + '.' : ''}`
-  const canonical = `https://jasonmarinho.com/annuaires/depannage/${c.slug}`
+  const canonical = `https://guidhote.fr/annuaires/depannage/${c.slug}`
   // Page de sa ville (ou de sa zone) : même règle que l'injection des pros
   const g = villeGuide(ROOT, 'depannage-lcd', c.ville, c.zone_couverte)
   const reseaux = proReseauxLinks(c.reseaux, null)
@@ -188,8 +188,8 @@ export function buildFichePage(c) {
 <meta property="og:description" content="${escHtml(desc.slice(0, 200))}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -274,8 +274,8 @@ ${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Dépannage et maintenance LCD', item: 'https://jasonmarinho.com/annuaires/depannage' },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+    { '@type': 'ListItem', position: 2, name: 'Dépannage et maintenance LCD', item: 'https://guidhote.fr/annuaires/depannage' },
     { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
   ],
 })}
@@ -324,7 +324,7 @@ ${ficheV3Html({
   demandeHref: c.tier === 'gratuit' ? `/trouver-un-pro?metier=depannage${c.ville ? `&ville=${encodeURIComponent(c.ville)}` : ''}` : null,
   besoins,
   placeholder: 'La panne, le logement, l’accès, tes créneaux entre deux voyageurs…',
-  reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=depannage&id=${c.id}`, label: 'Recommande-le aux autres hôtes' },
+  reco: { href: `https://app.guidhote.fr/dashboard/recommander?type=depannage&id=${c.id}`, label: 'Recommande-le aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le dépannage ${deVille(g?.label ?? c.ville)}` } : null,
   annuaire: { href: '/annuaires/depannage', label: 'Tous les pros du dépannage' },
   disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, l’intervention et le paiement se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
@@ -386,12 +386,12 @@ export function buildAnnuaireListPage(items) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escHtml(cfg.title)}</title>
 <meta name="description" content="${escHtml(cfg.desc)}">
-<link rel="canonical" href="https://jasonmarinho.com/annuaires/depannage">
+<link rel="canonical" href="https://guidhote.fr/annuaires/depannage">
 <meta property="og:title" content="${escHtml(cfg.title)}">
 <meta property="og:description" content="${escHtml(cfg.desc)}">
-<meta property="og:url" content="https://jasonmarinho.com/annuaires/depannage">
+<meta property="og:url" content="https://guidhote.fr/annuaires/depannage">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -524,7 +524,7 @@ ${JSON.stringify({
   '@type': 'CollectionPage',
   name: 'Dépannage et maintenance pour locations courte durée',
   description: cfg.desc,
-  url: 'https://jasonmarinho.com/annuaires/depannage',
+  url: 'https://guidhote.fr/annuaires/depannage',
 })}
 </script>
 <script type="application/ld+json">
@@ -817,10 +817,10 @@ function villesSectionHtml(prefix, label) {
 function buildSitemap(items) {
   const today = new Date().toISOString().slice(0, 10)
   const urls = [
-    `  <url><loc>https://jasonmarinho.com/annuaires/depannage</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
-    `  <url><loc>https://jasonmarinho.com/annuaires/depannage/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/depannage</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/depannage/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     ...items.map(c => {
-      return `  <url><loc>https://jasonmarinho.com/annuaires/depannage/${c.slug}</loc><lastmod>${(c.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
+      return `  <url><loc>https://guidhote.fr/annuaires/depannage/${c.slug}</loc><lastmod>${(c.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
     }),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>

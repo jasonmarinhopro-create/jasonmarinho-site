@@ -114,7 +114,7 @@ function page(reg, villes, cities, tpl) {
     <p class="lead">Les règles, la taxe de séjour, les saisons et le marché de la location courte durée ${esc(en)}, ville par ville. Commence par la tienne.</p>
     <div class="hero-ctas">
       <a href="#villes" class="btn-p"><i class="ph-bold ph-map-pin"></i> Choisir ma ville</a>
-      <a href="https://app.jasonmarinho.com/auth/register" class="btn-ol">Créer mon compte gratuit</a>
+      <a href="https://app.guidhote.fr/auth/register" class="btn-ol">Créer mon compte gratuit</a>
     </div>
     <div class="stats">
       <div><div class="stat-n">${villes.length}</div><div class="stat-l">ville${villes.length > 1 ? 's' : ''} avec leur guide</div></div>
@@ -167,13 +167,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const urls = buildVillesRegions().map(p => p.url).sort()
   let sm = fs.readFileSync(SITEMAP, 'utf8')
   const ancien = (sm.match(/<!-- VILLES-REGIONS:START -->[\s\S]*?<!-- VILLES-REGIONS:END -->/) || [''])[0]
-  const memeListe = ancien && urls.every(u => ancien.includes(`<loc>https://jasonmarinho.com${u}</loc>`)) && (ancien.match(/<loc>/g) || []).length === urls.length
+  const memeListe = ancien && urls.every(u => ancien.includes(`<loc>https://guidhote.fr${u}</loc>`)) && (ancien.match(/<loc>/g) || []).length === urls.length
   if (!memeListe) {
     const jour = new Date().toISOString().slice(0, 10)
-    const bloc = '<!-- VILLES-REGIONS:START -->\n' + urls.map(u => `  <url>\n    <loc>https://jasonmarinho.com${u}</loc>\n    <lastmod>${jour}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`).join('\n') + '\n  <!-- VILLES-REGIONS:END -->'
+    const bloc = '<!-- VILLES-REGIONS:START -->\n' + urls.map(u => `  <url>\n    <loc>https://guidhote.fr${u}</loc>\n    <lastmod>${jour}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`).join('\n') + '\n  <!-- VILLES-REGIONS:END -->'
     if (ancien) sm = sm.replace(ancien, bloc)
     else {
-      const ancre = /(  <url>\n    <loc>https:\/\/jasonmarinho\.com\/villes<\/loc>[\s\S]*?<\/url>\n)/
+      const ancre = /(  <url>\n    <loc>https:\/\/guidhote\.fr\/villes<\/loc>[\s\S]*?<\/url>\n)/
       if (!ancre.test(sm)) throw new Error('sitemap.xml : entrée /villes introuvable')
       sm = sm.replace(ancre, `$1  ${bloc}\n`)
     }

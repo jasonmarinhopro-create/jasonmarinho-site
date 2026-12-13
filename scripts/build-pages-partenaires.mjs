@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { PAGES } from './data/partenaires-pages.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const TODAY = '2026-09-30'
 
 const amp = s => s.replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;')

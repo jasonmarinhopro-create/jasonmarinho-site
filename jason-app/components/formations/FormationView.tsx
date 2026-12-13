@@ -889,7 +889,7 @@ function LessonPlayer(p: {
           {p.relatedArticles.length > 0 && (
             <>
               <span className="fv-sec" style={{ marginTop: '14px' }}>Approfondir</span>
-              {p.relatedArticles.map(a => <a key={a.slug} href={`https://jasonmarinho.com/blog/${a.slug}`} target="_blank" rel="noopener noreferrer" className="fv-rail-i">{a.label}</a>)}
+              {p.relatedArticles.map(a => <a key={a.slug} href={`https://guidhote.fr/blog/${a.slug}`} target="_blank" rel="noopener noreferrer" className="fv-rail-i">{a.label}</a>)}
             </>
           )}
         </aside>

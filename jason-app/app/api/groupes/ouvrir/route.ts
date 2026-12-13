@@ -10,7 +10,7 @@ import { groupLinkCode } from '@/lib/pros/groupes-clients'
 
 export const dynamic = 'force-dynamic'
 
-const FALLBACK = 'https://app.jasonmarinho.com/dashboard'
+const FALLBACK = 'https://app.guidhote.fr/dashboard'
 const within = <T,>(p: PromiseLike<T>, ms: number): Promise<T | null> =>
   Promise.race([Promise.resolve(p).catch(() => null), new Promise<null>(r => setTimeout(() => r(null), ms))])
 

@@ -572,7 +572,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
                       {/* CTAs « devenir » pour les espaces inactifs — on
                           reste in-app pour réutiliser le compte connecté
                           (sinon l'utilisateur devrait ressaisir email + mdp
-                          sur le formulaire public jasonmarinho.com). */}
+                          sur le formulaire public guidhote.fr). */}
                       {!spaces.find(s => s.key === 'photographer')?.active && (
                         <Link href="/dashboard/creer-fiche-photographe" style={{ ...styles.dropItem, color: 'var(--text-2)' }} onClick={() => setDropdownOpen(false)}>
                           <span style={{ width: 18, textAlign: 'center' as const, color: 'var(--accent-text)', fontWeight: 700 }}>+</span>
@@ -632,14 +632,14 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
 
                 <nav style={styles.dropNav}>
                   <a
-                    href="https://jasonmarinho.com"
+                    href="https://guidhote.fr"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={styles.dropItem}
                     onClick={() => setDropdownOpen(false)}
                   >
                     <ArrowUpRight size={15} />
-                    jasonmarinho.com
+                    guidhote.fr
                   </a>
                 </nav>
 

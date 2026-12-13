@@ -294,7 +294,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
           <section style={s.card}>
             <div style={s.logement}>Plannings de mes clients</div>
             <p style={s.sub}>
-              Ton client t’envoie son lien depuis son Calendrier Jason Marinho (bouton balai). Colle-le ici une seule fois : ses ménages s’affichent ensuite automatiquement.
+              Ton client t’envoie son lien depuis son Calendrier Guidhôte (bouton balai). Colle-le ici une seule fois : ses ménages s’affichent ensuite automatiquement.
             </p>
             {clients.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, margin: '12px 0' }}>
@@ -313,7 +313,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
             )}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
               <label style={s.fieldLabel}>Lien du planning
-                <input value={linkInput} onChange={e => setLinkInput(e.target.value)} placeholder="https://app.jasonmarinho.com/api/calendar/menage-feed?token=…" style={s.input} />
+                <input value={linkInput} onChange={e => setLinkInput(e.target.value)} placeholder="https://app.guidhote.fr/api/calendar/menage-feed?token=…" style={s.input} />
               </label>
               <label style={s.fieldLabel}>Nom du client
                 <input value={labelInput} onChange={e => setLabelInput(e.target.value)} placeholder="Ex : Marie, Studio Vieux-Port" style={s.input} />
@@ -351,7 +351,7 @@ function AnnuaireCard({ hasFiche, founderLeft }: { hasFiche: boolean; founderLef
         <div style={s.logement}>Trouve d’autres clients</div>
       </div>
       <p style={{ ...s.sub, margin: 0 }}>
-        L’annuaire de Jason Marinho et ses guides ménage de {VILLES_TOTAL} villes sont lus par des hôtes qui cherchent une équipe près de chez eux.
+        L’annuaire de Guidhôte et ses guides ménage de {VILLES_TOTAL} villes sont lus par des hôtes qui cherchent une équipe près de chez eux.
         Avec ta fiche, ils te trouvent et t’écrivent directement : sans commission, les demandes arrivent dans ton espace et par e-mail.
       </p>
       <p style={{ ...s.sub, margin: 0 }}>{price}, TVA non applicable.</p>

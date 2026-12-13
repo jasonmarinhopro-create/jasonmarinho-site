@@ -44,14 +44,14 @@ function lireMessage(message) {
   return { rows, texte: lignes.join('\n').trim() }
 }
 
-const PHOTO = 'https://jasonmarinho.com/signature-jason.jpg'
+const PHOTO = 'https://guidhote.fr/signature-jason.jpg'
 /** Signature de Jason (même rendu que emailSignature() de l'app) */
 const signature = note => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0;border-top:1px solid ${LINE};"><tr><td style="padding:22px 0 0;">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td valign="top" style="padding:0 14px 0 0;"><img src="${PHOTO}" width="52" height="52" alt="Jason Marinho" style="display:block;width:52px;height:52px;border-radius:50%;border:0;"></td>
 <td valign="top" style="font-family:${SANS};">
 <div style="font-family:${SERIF};font-size:19px;font-style:italic;line-height:1.2;color:${GREEN};">Jason</div>
-<div style="margin-top:2px;font-size:12.5px;color:${SOFT};">Fondateur de jasonmarinho.com</div>
+<div style="margin-top:2px;font-size:12.5px;color:${SOFT};">Fondateur de guidhote.fr</div>
 <div style="margin-top:10px;font-size:14px;line-height:1.6;color:#2B3A32;">${note}</div>
 </td></tr></table>
 </td></tr></table>`
@@ -137,34 +137,34 @@ function contactEmails(o) {
   const hote = prenom(o.contactName) || 'l’hôte'
 
   const proTitle = `${hote} veut travailler avec toi`
-  const demandesUrl = `https://app.jasonmarinho.com/dashboard/${m.dash}/demandes`
+  const demandesUrl = `https://app.guidhote.fr/dashboard/${m.dash}/demandes`
   const proHtml = layout({
     preview: `${rows.length ? rows.map(r => r[1]).join(', ') + ' : ' : ''}réponds directement à ${hote}`,
     etiquette: `Via ta fiche · ${m.etiquette}`,
     title: proTitle,
     body: [
       p(`Bonjour ${esc(o.proPrenom)},`, 10),
-      p(`Un hôte a vu ta fiche dans l’annuaire ${m.annuaire} de jasonmarinho.com et t’écrit directement.`),
+      p(`Un hôte a vu ta fiche dans l’annuaire ${m.annuaire} de guidhote.fr et t’écrit directement.`),
       fiche(rows),
       texte ? citation(texte) : '',
       personne(o.contactName, `<a href="mailto:${esc(o.contactEmail)}" style="color:${GREEN};text-decoration:none;">${esc(o.contactEmail)}</a>${o.contactPhone ? ` &nbsp;·&nbsp; <a href="tel:${esc(o.contactPhone.replace(/\s/g, ''))}" style="color:${GREEN};text-decoration:none;">${esc(o.contactPhone)}</a>` : ''}`, TINT, '#FFFFFF'),
-      button(`mailto:${o.contactEmail}?subject=${encodeURIComponent('Ta demande via jasonmarinho.com')}`, `Répondre à ${hote}`),
+      button(`mailto:${o.contactEmail}?subject=${encodeURIComponent('Ta demande via guidhote.fr')}`, `Répondre à ${hote}`),
       '<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>',
       small(`${o.contactPhone ? `${esc(hote)} a laissé son numéro : tu peux aussi l’appeler. ` : ''}Tu peux aussi répondre à cet e-mail : ta réponse arrive chez ${esc(hote)}. La demande est rangée dans ${link(demandesUrl, 'Demandes reçues')}.`),
     ].join(''),
-    footer: `Demande reçue par ta fiche sur ${link('https://jasonmarinho.com', 'jasonmarinho.com')}.<br>Aucune commission : le devis et le paiement se règlent entre toi et l’hôte.`,
+    footer: `Demande reçue par ta fiche sur ${link('https://guidhote.fr', 'guidhote.fr')}.<br>Aucune commission : le devis et le paiement se règlent entre toi et l’hôte.`,
   })
   // Version texte envoyée avec le HTML (aide Gmail à classer l'e-mail), invisible pour le pro
   const proText = [
-    `Bonjour ${o.proPrenom},`, '', `Un hôte a vu ta fiche dans l’annuaire ${m.annuaire} de jasonmarinho.com et t’écrit directement.`,
+    `Bonjour ${o.proPrenom},`, '', `Un hôte a vu ta fiche dans l’annuaire ${m.annuaire} de guidhote.fr et t’écrit directement.`,
     ...(rows.length ? ['', ...rows.map(([l, v]) => `${l} : ${v}`)] : []),
     ...(texte ? ['', `« ${texte} »`] : []),
     '', o.contactName, o.contactEmail, ...(o.contactPhone ? [o.contactPhone] : []),
     '', `Tu peux répondre directement à cet e-mail : ta réponse arrive chez ${hote}.`, `Demandes reçues : ${demandesUrl}`,
-    '', 'Jason Marinho, jasonmarinho.com',
+    '', 'Jason Marinho, guidhote.fr',
   ].join('\n')
 
-  const ficheUrl = `https://jasonmarinho.com/annuaires/${m.dir}/${o.proSlug}`
+  const ficheUrl = `https://guidhote.fr/annuaires/${m.dir}/${o.proSlug}`
   const hoteHtml = layout({
     preview: `${o.proNom} te répond directement par e-mail`,
     etiquette: `Ta demande · ${m.etiquette}`,
@@ -175,10 +175,10 @@ function contactEmails(o) {
       personne(o.proNom, `${o.proVille ? esc(o.proVille) + ' &nbsp;·&nbsp; ' : ''}${link(ficheUrl, 'Voir la fiche')}`, TINT, GREEN),
       fiche(rows),
       texte ? citation(texte) : '',
-      small(`Pas de réponse d’ici quelques jours ? ${link(`https://jasonmarinho.com/trouver-un-pro?metier=${o.metier}`, 'Décris ton besoin')} : on le transmet aux pros les plus proches de chez toi.`),
+      small(`Pas de réponse d’ici quelques jours ? ${link(`https://guidhote.fr/trouver-un-pro?metier=${o.metier}`, 'Décris ton besoin')} : on le transmet aux pros les plus proches de chez toi.`),
       signature('Un souci avec un pro, ou pas de nouvelles ? Réponds à cet e-mail, je m’en occupe.'),
     ].join(''),
-    footer: `${link('https://jasonmarinho.com', 'jasonmarinho.com')} · Location courte durée<br>Aucune commission : le devis et le paiement se règlent entre toi et le pro.`,
+    footer: `${link('https://guidhote.fr', 'guidhote.fr')} · Location courte durée<br>Aucune commission : le devis et le paiement se règlent entre toi et le pro.`,
   })
 
   return {
@@ -204,7 +204,7 @@ function adminEmail(o) {
       button(o.btn.href, o.btn.label),
       o.note ? '<div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>' + small(esc(o.note)) : '',
     ].join(''),
-    footer: `Jason Marinho &middot; Location courte durée<br>${link('https://app.jasonmarinho.com', 'app.jasonmarinho.com')}`,
+    footer: `Jason Marinho &middot; Location courte durée<br>${link('https://app.guidhote.fr', 'app.guidhote.fr')}`,
   })
 }
 

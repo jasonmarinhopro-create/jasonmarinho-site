@@ -30,7 +30,7 @@ Tu peux recevoir les notifications sur ton téléphone ou ton ordinateur, même 
 
 - **Android, ordinateur** : fonctionne dans Chrome, Edge et Firefox, directement depuis le navigateur.
 - **iPhone et iPad** : Apple ne l'autorise que depuis l'app installée (iOS 16.4 ou plus). Un simple raccourci qui ouvre Safari ne suffit pas :
-  1. Ouvre **app.jasonmarinho.com** dans Safari (et non le site jasonmarinho.com).
+  1. Ouvre **app.guidhote.fr** dans Safari (et non le site guidhote.fr).
   2. Touche **Partager**, puis **Sur l'écran d'accueil**.
   3. Laisse **Ouvrir en tant qu'app web** activé, puis touche **Ajouter**.
   4. Ouvre l'app depuis sa nouvelle icône : elle s'affiche en plein écran, sans barre d'adresse. Active alors les notifications.

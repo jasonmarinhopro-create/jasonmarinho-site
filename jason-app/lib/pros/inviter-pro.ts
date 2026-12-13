@@ -18,7 +18,7 @@ import { emailTags } from '@/lib/email/tracking'
 import { logger } from '@/lib/logger'
 
 const log = logger('pros/inviter-pro')
-const APP = process.env.NEXT_PUBLIC_APP_URL || 'https://app.jasonmarinho.com'
+const APP = process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr'
 
 /** Source d'inscription, la même que les inscriptions du site (scripts/api-pro/<métier>/signup.cjs) */
 export const SOURCE: Record<ProKind, string> = {

@@ -169,7 +169,7 @@ export function TravelersCard({ joined, names }: { joined: number; names: string
   )
 }
 
-const PRO_URL = 'https://jasonmarinho.com/trouver-un-pro?utm_source=app&utm_medium=accueil'
+const PRO_URL = 'https://guidhote.fr/trouver-un-pro?utm_source=app&utm_medium=accueil'
 
 export function ProCard() {
   return (

@@ -286,7 +286,7 @@ export async function generateCheckinLink(voyageurId: string): Promise<{ url?: s
     .single()
   if (readErr || !v) return { error: 'Voyageur introuvable.' }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
   if (v.checkin_token) return { url: `${appUrl}/checkin/${v.checkin_token}` }
 
   const { randomBytes } = await import('crypto')

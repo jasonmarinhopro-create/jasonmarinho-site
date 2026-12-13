@@ -7,7 +7,7 @@ import { signerLien, verifierLien, emailVersPart, partVersEmail } from '@/lib/li
 import { memberMailSecret } from '@/lib/admin/member-mail-secret'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 export function lienDesinscription(email: string): string {
   const exp = new Date(Date.now() + 5 * 365 * 86_400_000)

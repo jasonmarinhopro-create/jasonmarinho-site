@@ -12,7 +12,7 @@ describe('provenance', () => {
     expect(cleanAcquisition({ source: ' Facebook ', medium: 'groupe', campaign: 'groupe-hotes-k3f9', ref: 'https://l.facebook.com/l.php?u=x', landing: '/annuaires/photographes?utm_source=facebook' }))
       .toEqual({ source: 'facebook', medium: 'groupe', campaign: 'groupe-hotes-k3f9', ref: 'l.facebook.com', landing: '/annuaires/photographes' })
     // Notre propre domaine n'est pas une provenance ; une page doit être un chemin
-    expect(cleanAcquisition({ ref: 'jasonmarinho.com', landing: 'https://evil.com' })).toBeNull()
+    expect(cleanAcquisition({ ref: 'guidhote.fr', landing: 'https://evil.com' })).toBeNull()
     expect(cleanAcquisition({ ref: 'www.google.fr' })).toEqual({ ref: 'www.google.fr' })
   })
 
@@ -25,16 +25,16 @@ describe('provenance', () => {
   })
 
   it('liens suivis : destination sur nos domaines, code lisible, paramètres ajoutés', () => {
-    expect(normalizeDestination('/blog/x')).toBe('https://jasonmarinho.com/blog/x')
-    expect(normalizeDestination('www.jasonmarinho.com/tarifs?utm_source=a')).toBe('https://jasonmarinho.com/tarifs')
-    expect(normalizeDestination('https://app.jasonmarinho.com/auth/register?role=host')).toBe('https://app.jasonmarinho.com/auth/register?role=host')
+    expect(normalizeDestination('/blog/x')).toBe('https://guidhote.fr/blog/x')
+    expect(normalizeDestination('guidhote.fr/tarifs?utm_source=a')).toBe('https://guidhote.fr/tarifs')
+    expect(normalizeDestination('https://app.guidhote.fr/auth/register?role=host')).toBe('https://app.guidhote.fr/auth/register?role=host')
     expect(normalizeDestination('https://evil.com/')).toBeNull()
     expect(normalizeDestination('javascript:alert(1)')).toBeNull()
     expect(makeLinkCode('Groupe « Hôtes Airbnb France » post du 10/10', 'K3F9zz')).toBe('groupe-hotes-airbnb-france-p-k3f9')
     expect(makeLinkCode('!!!', 'ab')).toBe('lien-ab')
-    expect(trackedTarget('https://app.jasonmarinho.com/auth/register?role=host', 'abc-1234', 'facebook_groupe'))
-      .toBe('https://app.jasonmarinho.com/auth/register?role=host&utm_source=facebook&utm_medium=groupe&utm_campaign=abc-1234')
-    expect(shortLinkUrl('abc-1234')).toBe('https://jasonmarinho.com/l/abc-1234')
+    expect(trackedTarget('https://app.guidhote.fr/auth/register?role=host', 'abc-1234', 'facebook_groupe'))
+      .toBe('https://app.guidhote.fr/auth/register?role=host&utm_source=facebook&utm_medium=groupe&utm_campaign=abc-1234')
+    expect(shortLinkUrl('abc-1234')).toBe('https://guidhote.fr/l/abc-1234')
   })
 
   it('aperçus Facebook et WhatsApp non comptés comme des clics', () => {
@@ -57,13 +57,13 @@ describe('provenance', () => {
   })
   it('liens courts dans les e-mails de prospection', () => {
     const u = 'utm_source=prospection&utm_medium=email&utm_campaign=photo_premier_contact'
-    expect(shortenProspectionLinks(`L'inscription : https://jasonmarinho.com/annuaires/photographes/inscription?${u}\nÀ bientôt`))
-      .toBe("L'inscription : https://jasonmarinho.com/l/photo-inscription\nÀ bientôt")
-    expect(shortenProspectionLinks(`Voir https://jasonmarinho.com/annuaires/menage/?${u}.`)).toBe('Voir https://jasonmarinho.com/l/menage-annuaire.')
-    expect(shortenProspectionLinks(`Essaie : https://app.jasonmarinho.com/auth/register?${u}`)).toBe('Essaie : https://jasonmarinho.com/l/hote-inscription')
+    expect(shortenProspectionLinks(`L'inscription : https://guidhote.fr/annuaires/photographes/inscription?${u}\nÀ bientôt`))
+      .toBe("L'inscription : https://guidhote.fr/l/photo-inscription\nÀ bientôt")
+    expect(shortenProspectionLinks(`Voir https://guidhote.fr/annuaires/menage/?${u}.`)).toBe('Voir https://guidhote.fr/l/menage-annuaire.')
+    expect(shortenProspectionLinks(`Essaie : https://app.guidhote.fr/auth/register?${u}`)).toBe('Essaie : https://guidhote.fr/l/hote-inscription')
     // Page inconnue ou lien sans prospection : inchangé
-    expect(shortenProspectionLinks(`https://jasonmarinho.com/tarifs?${u}`)).toBe(`https://jasonmarinho.com/tarifs?${u}`)
-    expect(shortenProspectionLinks('https://jasonmarinho.com/annuaires/menage')).toBe('https://jasonmarinho.com/annuaires/menage')
+    expect(shortenProspectionLinks(`https://guidhote.fr/tarifs?${u}`)).toBe(`https://guidhote.fr/tarifs?${u}`)
+    expect(shortenProspectionLinks('https://guidhote.fr/annuaires/menage')).toBe('https://guidhote.fr/annuaires/menage')
     // Liens d'office : codes valides et canaux connus
     for (const l of BUILTIN_LINKS) {
       expect(l.code).toMatch(/^[a-z0-9-]+$/)

@@ -7,7 +7,7 @@ import { STRIPE_PLANS, ALL_VALID_PRICE_IDS } from '@/lib/constants/stripe-plans'
 import { invalidateProfileCache } from '@/lib/queries/profile'
 import { findOrCreateCustomer } from '@/lib/stripe/customer'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // POST /api/stripe/subscribe/create
 // Body: { priceId: string }

@@ -5,7 +5,7 @@ import {
 } from './rules'
 
 const row = (query: string, page: string, impressions: number, position: number, clicks = 0): PairRow =>
-  ({ query, page: `https://jasonmarinho.com${page}`, impressions, position, clicks })
+  ({ query, page: `https://guidhote.fr${page}`, impressions, position, clicks })
 
 describe('audienceOf', () => {
   it('reconnaît les recherches de pros', () => {
@@ -156,9 +156,9 @@ describe('recherches vidéo', () => {
     const { audienceOf, videoSummary } = await import('./rules')
     expect(audienceOf('vidéaste immobilier nice')).toBe('photographe')
     const rows = [
-      { query: 'vidéaste airbnb', page: 'https://jasonmarinho.com/photographe-lcd-nice', clicks: 1, impressions: 30, position: 6 },
-      { query: 'drone maison', page: 'https://jasonmarinho.com/photographe-lcd-nice', clicks: 0, impressions: 10, position: 14 },
-      { query: 'photographe airbnb', page: 'https://jasonmarinho.com/photographe-lcd-nice', clicks: 2, impressions: 50, position: 4 },
+      { query: 'vidéaste airbnb', page: 'https://guidhote.fr/photographe-lcd-nice', clicks: 1, impressions: 30, position: 6 },
+      { query: 'drone maison', page: 'https://guidhote.fr/photographe-lcd-nice', clicks: 0, impressions: 10, position: 14 },
+      { query: 'photographe airbnb', page: 'https://guidhote.fr/photographe-lcd-nice', clicks: 2, impressions: 50, position: 4 },
     ]
     expect(videoSummary(rows)).toMatchObject({ count: 2, impressions: 40, clicks: 1, firstPage: 1 })
   })
@@ -176,7 +176,7 @@ describe('cityPageRanks', () => {
       { path: '/devenir-hote-airbnb-strasbourg', impressions: 151, clicks: 2, position: 6 },
       { path: '/devenir-hote-airbnb', impressions: 90, clicks: 2, position: 4 },
     ]
-    const pairs = [{ query: 'photographe airbnb lyon', page: 'https://jasonmarinho.com/photographe-lcd-lyon', clicks: 3, impressions: 38, position: 7.5 }]
+    const pairs = [{ query: 'photographe airbnb lyon', page: 'https://guidhote.fr/photographe-lcd-lyon', clicks: 3, impressions: 38, position: 7.5 }]
     const r = cityPageRanks(pages, pairs)
     expect(r.photographe.map(x => x.path)).toEqual(['/photographe-lcd-nice', '/photographe-lcd-lyon'])
     expect(r.photographe[0]).toMatchObject({ place: 6.9, query: null })

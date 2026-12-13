@@ -201,7 +201,7 @@ export async function createPost(input: {
         import('@/lib/email/admin'),
         import('@/lib/chez-nous/unanswered'),
       ])
-      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
       await sendAdminEmail(newQuestionEmail({
         authorName: author?.full_name?.trim() || author?.pseudo || 'Un hôte',
         title, body, category: input.category,
@@ -444,7 +444,7 @@ export async function reportContent(input: {
       `Un membre a signalé un contenu Entre Hôtes.\n\n` +
       `Raison : ${input.reason}\n` +
       (message ? `Message : ${message}\n` : '') +
-      (input.postId ? `Post : https://app.jasonmarinho.com/dashboard/chez-nous/${input.postId}\n` : '') +
+      (input.postId ? `Post : https://app.guidhote.fr/dashboard/chez-nous/${input.postId}\n` : '') +
       (input.replyId ? `Reply ID : ${input.replyId}\n` : ''),
   })
 

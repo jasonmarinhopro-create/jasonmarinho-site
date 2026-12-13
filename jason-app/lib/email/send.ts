@@ -20,9 +20,9 @@ export interface SendEmailInput {
   html: string
   /** Sinon calculée depuis le HTML */
   text?: string
-  /** Sinon « Jason Marinho <notifications@…> » */
+  /** Sinon « Guidhôte <notifications@…> » */
   from?: string
-  /** Sinon contact@jasonmarinho.com ; null : aucune adresse de réponse */
+  /** Sinon contact@guidhote.fr ; null : aucune adresse de réponse */
   replyTo?: string | null
   /** Catégorie pour la page E-mails de l'admin (tag Resend) */
   categorie?: EmailCategory

@@ -7,16 +7,16 @@
 // signature en UTC, objet en français pour un contrat portugais.
 //
 // Le voyageur traite avec son hôte : pas de signature de Jason, expéditeur
-// « <hôte> via Jason Marinho », réponse adressée à l'hôte (contractFrom).
+// « <hôte> via Guidhôte », réponse adressée à l'hôte (contractFrom).
 import { buildEmail, emailAlert, emailBtn, emailFiche, emailInfoBlock, emailNote, emailP, emailSmall, EMAIL_COLORS, EMAIL_SANS, escHtml } from './template'
 import { CONTRACT_EMAIL_I18N, type EmailLang } from './contract-i18n'
 
-const CONTRATS = 'contrats@jasonmarinho.com'
+const CONTRATS = 'contrats@guidhote.fr'
 
 /** Expéditeur affiché côté voyageur : le nom de l'hôte, sans caractère qui casse l'en-tête */
 export function contractFrom(hostName: string): string {
   const clean = hostName.replace(/["<>\r\n]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60)
-  return clean ? `${clean} via Jason Marinho <${CONTRATS}>` : `Jason Marinho <${CONTRATS}>`
+  return clean ? `${clean} via Guidhôte <${CONTRATS}>` : `Guidhôte <${CONTRATS}>`
 }
 
 /** Date et heure de signature, toujours à l'heure de Paris (le serveur est en UTC) */

@@ -8,7 +8,7 @@
 import { thumbPath, isLegacyPhoto, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
 import { convientAuBesoin, besoinPhoto, prochainRelais, type Adequation, type DemandeMetier, type EnvoiPro, type ProCandidat, type AbonnementPro } from './rules'
 
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const DIR: Record<DemandeMetier, string> = { photographe: 'photographes', menage: 'menage', depannage: 'depannage' }
 
 export interface ProPublic extends ProCandidat, AbonnementPro {

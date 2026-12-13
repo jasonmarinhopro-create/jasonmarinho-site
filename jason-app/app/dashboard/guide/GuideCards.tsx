@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 
-const BLOG_BASE = 'https://jasonmarinho.com/blog/'
+const BLOG_BASE = 'https://guidhote.fr/blog/'
 
 
 type ProfileFilter = 'all' | 'commun' | 'gites' | 'chambres' | 'conciergerie' | 'direct'

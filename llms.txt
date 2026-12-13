@@ -2,262 +2,262 @@
 
 > Plateforme de ressources et d'accompagnement pour les hôtes de location courte durée (LCD) en France. Jason Marinho aide les propriétaires Airbnb, Booking.com et chambres d'hôtes à optimiser leurs annonces, développer les réservations directes et piloter leur activité avec des outils concrets.
 
-Jason Marinho est un expert en location courte durée (LCD) basé en France. Il propose des formations, outils et contenus pratiques destinés aux hôtes indépendants, gérants de gîtes, chambres d'hôtes et conciergeries. La plateforme inclut un espace membre à l'adresse app.jasonmarinho.com avec des outils intégrés (contrats de location saisonnière signés en ligne avec paiement du loyer et caution par carte, planning ménage automatique partagé avec l'équipe de ménage, déclarations voyageurs (fiche de police en France, SIBA au Portugal), suivi des revenus, carnet de voyageurs, audit de la fiche Google, gabarits de messages, questions & réponses entre hôtes avec réponse sous 48 h).
+Jason Marinho est un expert en location courte durée (LCD) basé en France. Il propose des formations, outils et contenus pratiques destinés aux hôtes indépendants, gérants de gîtes, chambres d'hôtes et conciergeries. La plateforme inclut un espace membre à l'adresse app.guidhote.fr avec des outils intégrés (contrats de location saisonnière signés en ligne avec paiement du loyer et caution par carte, planning ménage automatique partagé avec l'équipe de ménage, déclarations voyageurs (fiche de police en France, SIBA au Portugal), suivi des revenus, carnet de voyageurs, audit de la fiche Google, gabarits de messages, questions & réponses entre hôtes avec réponse sous 48 h).
 
 ## Qui est Jason Marinho
 
-- [À propos](https://jasonmarinho.com/qui-suis-je): Parcours, expertise et vision de Jason Marinho en LCD
-- [Appel découverte](https://jasonmarinho.com/contact): Prise de contact et accompagnement personnalisé
-- [Article appel découverte](https://jasonmarinho.com/blog/appel-decouverte-jason-marinho-accompagnement-lcd): Comment se déroule l'accompagnement
-- [Pourquoi créer un compte](https://jasonmarinho.com/blog/pourquoi-creer-compte-plateforme-jason-marinho): Avantages de l'espace membre
+- [À propos](https://guidhote.fr/qui-suis-je): Parcours, expertise et vision de Jason Marinho en LCD
+- [Appel découverte](https://guidhote.fr/contact): Prise de contact et accompagnement personnalisé
+- [Article appel découverte](https://guidhote.fr/blog/appel-decouverte-jason-marinho-accompagnement-lcd): Comment se déroule l'accompagnement
+- [Pourquoi créer un compte](https://guidhote.fr/blog/pourquoi-creer-compte-plateforme-jason-marinho): Avantages de l'espace membre
 
 ## Pour qui
 
-- [Propriétaires Airbnb / meublés de tourisme](https://jasonmarinho.com/pour-qui): Hôtes indépendants cherchant à optimiser leur activité LCD
-- [Chambres d'hôtes](https://jasonmarinho.com/pour-qui/chambres-dhotes): Ressources spécifiques pour les chambres d'hôtes
-- [Conciergeries](https://jasonmarinho.com/pour-qui/conciergeries): Outils et formations pour les gestionnaires de biens en mandat
-- [Gîtes ruraux](https://jasonmarinho.com/pour-qui/gites): Accompagnement pour les gîtes et locations saisonnières
-- [Membres Driing](https://jasonmarinho.com/pour-qui/membres-driing): Ressources pour les hôtes utilisant la plateforme Driing
+- [Propriétaires Airbnb / meublés de tourisme](https://guidhote.fr/pour-qui): Hôtes indépendants cherchant à optimiser leur activité LCD
+- [Chambres d'hôtes](https://guidhote.fr/pour-qui/chambres-dhotes): Ressources spécifiques pour les chambres d'hôtes
+- [Conciergeries](https://guidhote.fr/pour-qui/conciergeries): Outils et formations pour les gestionnaires de biens en mandat
+- [Gîtes ruraux](https://guidhote.fr/pour-qui/gites): Accompagnement pour les gîtes et locations saisonnières
+- [Membres Driing](https://guidhote.fr/pour-qui/membres-driing): Ressources pour les hôtes utilisant la plateforme Driing
 
 ## Services et formations
 
-- [Formations LCD](https://jasonmarinho.com/services/formations): Catalogue de formations pour hôtes et conciergeries
-- [Formation Booking.com / Genius](https://jasonmarinho.com/services/formations/maitriser-booking-com-algorithme-genius): Maîtriser l'algorithme Booking.com
-- [Formation Google My Business pour LCD](https://jasonmarinho.com/services/formations/google-my-business-lcd): Optimiser sa fiche Google Business Profile
-- [Formation Louer en direct sans plateforme](https://jasonmarinho.com/services/formations/louer-en-direct-securise): Vérifier l'identité des voyageurs, assurance, contrat, caution, taxe de séjour, fiche de police
-- [Service GMB complet](https://jasonmarinho.com/services/gmb): Gestion et optimisation de Google My Business pour hôtes
-- [Annonce directe](https://jasonmarinho.com/services/annonce-directe): Créer et optimiser son canal de réservation directe
-- [Acquisition de voyageurs](https://jasonmarinho.com/services/acquisition-voyageurs): Stratégies pour attirer plus de voyageurs
-- [Contrats & paiements](https://jasonmarinho.com/services/contrats): Contrat de location saisonnière signé en ligne (FR, PT, EN), loyer payé par carte via Stripe sur le compte de l'hôte, caution par empreinte bancaire, facture numérotée
-- [Planning ménage](https://jasonmarinho.com/services/planning-menage): Ménages calculés à partir des réservations Airbnb, Booking et directes, lien de planning pour l'équipe, photos de fin de ménage
-- [Déclarations voyageurs](https://jasonmarinho.com/services/declarations-voyageurs): Fiche individuelle de police pré-remplie (France), envoi SIBA (Portugal), check-in en ligne
-- [Audit de la fiche Google](https://jasonmarinho.com/services/audit-gbp): audit express gratuit et sans compte de la fiche Google d'un hébergement à partir de son lien Google Maps ou de son nom : note sur 100 et priorités. Audit complet en 24 points et historique dans l'espace membre.
-- [Questions & réponses](https://jasonmarinho.com/services/entre-hotes): Les hôtes inscrits posent leurs questions, réponse sous 48 h par Jason Marinho ou un hôte expérimenté
-- [Partenaires](https://jasonmarinho.com/partenaires): Outils recommandés, offres négociées pour les membres (Driing, Lodgify…), comparatifs et catalogue des outils LCD
-- [Offre Indy](https://jasonmarinho.com/partenaires/indy): Indy pour la compta LMNP, la liasse 2031 et la facture électronique, premier mois offert (lien affilié)
-- [Offre LegalPlace](https://jasonmarinho.com/partenaires/legalplace): créer sa micro-entreprise ou la société de sa conciergerie en ligne, coûts 2026, carte G, réduction avec le code JASON15 (lien affilié)
-- [Offre Legalstart](https://jasonmarinho.com/partenaires/legalstart): créer sa micro-entreprise ou sa société en ligne avec un questionnaire, un expert joignable par téléphone et un dossier vérifié par des juristes, coûts et limites (lien affilié)
-- [Offre Orange Travel](https://jasonmarinho.com/partenaires/orange-travel): eSIM de voyage d'Orange à conseiller aux voyageurs venus de loin pour qu'ils aient internet dès l'arrivée, pour qui, limites (lien affilié)
-- [Offre PayFit](https://jasonmarinho.com/partenaires/payfit): logiciel de paie et RH pour les conciergeries et sociétés de location qui ont des salariés, alternatives (TESE de l'Urssaf, expert-comptable), limites (lien affilié)
-- [Offre SamBoat](https://jasonmarinho.com/partenaires/samboat): location de bateaux avec ou sans skipper, sortie à conseiller aux voyageurs près de la mer ou d'un lac, sans avantage pour l'hôte (lien affilié)
-- [Offre Bankin'](https://jasonmarinho.com/partenaires/bankin): appli de budget qui réunit les comptes et classe les dépenses pour suivre l'argent de sa location, formule gratuite, limites (lien affilié)
-- [Vérification voyageurs](https://jasonmarinho.com/services/securite): base des hôtes pour vérifier un voyageur (e-mail, téléphone ou nom) avant d'accepter, signalements relus, arnaques du moment
+- [Formations LCD](https://guidhote.fr/services/formations): Catalogue de formations pour hôtes et conciergeries
+- [Formation Booking.com / Genius](https://guidhote.fr/services/formations/maitriser-booking-com-algorithme-genius): Maîtriser l'algorithme Booking.com
+- [Formation Google My Business pour LCD](https://guidhote.fr/services/formations/google-my-business-lcd): Optimiser sa fiche Google Business Profile
+- [Formation Louer en direct sans plateforme](https://guidhote.fr/services/formations/louer-en-direct-securise): Vérifier l'identité des voyageurs, assurance, contrat, caution, taxe de séjour, fiche de police
+- [Service GMB complet](https://guidhote.fr/services/gmb): Gestion et optimisation de Google My Business pour hôtes
+- [Annonce directe](https://guidhote.fr/services/annonce-directe): Créer et optimiser son canal de réservation directe
+- [Acquisition de voyageurs](https://guidhote.fr/services/acquisition-voyageurs): Stratégies pour attirer plus de voyageurs
+- [Contrats & paiements](https://guidhote.fr/services/contrats): Contrat de location saisonnière signé en ligne (FR, PT, EN), loyer payé par carte via Stripe sur le compte de l'hôte, caution par empreinte bancaire, facture numérotée
+- [Planning ménage](https://guidhote.fr/services/planning-menage): Ménages calculés à partir des réservations Airbnb, Booking et directes, lien de planning pour l'équipe, photos de fin de ménage
+- [Déclarations voyageurs](https://guidhote.fr/services/declarations-voyageurs): Fiche individuelle de police pré-remplie (France), envoi SIBA (Portugal), check-in en ligne
+- [Audit de la fiche Google](https://guidhote.fr/services/audit-gbp): audit express gratuit et sans compte de la fiche Google d'un hébergement à partir de son lien Google Maps ou de son nom : note sur 100 et priorités. Audit complet en 24 points et historique dans l'espace membre.
+- [Questions & réponses](https://guidhote.fr/services/entre-hotes): Les hôtes inscrits posent leurs questions, réponse sous 48 h par Jason Marinho ou un hôte expérimenté
+- [Partenaires](https://guidhote.fr/partenaires): Outils recommandés, offres négociées pour les membres (Driing, Lodgify…), comparatifs et catalogue des outils LCD
+- [Offre Indy](https://guidhote.fr/partenaires/indy): Indy pour la compta LMNP, la liasse 2031 et la facture électronique, premier mois offert (lien affilié)
+- [Offre LegalPlace](https://guidhote.fr/partenaires/legalplace): créer sa micro-entreprise ou la société de sa conciergerie en ligne, coûts 2026, carte G, réduction avec le code JASON15 (lien affilié)
+- [Offre Legalstart](https://guidhote.fr/partenaires/legalstart): créer sa micro-entreprise ou sa société en ligne avec un questionnaire, un expert joignable par téléphone et un dossier vérifié par des juristes, coûts et limites (lien affilié)
+- [Offre Orange Travel](https://guidhote.fr/partenaires/orange-travel): eSIM de voyage d'Orange à conseiller aux voyageurs venus de loin pour qu'ils aient internet dès l'arrivée, pour qui, limites (lien affilié)
+- [Offre PayFit](https://guidhote.fr/partenaires/payfit): logiciel de paie et RH pour les conciergeries et sociétés de location qui ont des salariés, alternatives (TESE de l'Urssaf, expert-comptable), limites (lien affilié)
+- [Offre SamBoat](https://guidhote.fr/partenaires/samboat): location de bateaux avec ou sans skipper, sortie à conseiller aux voyageurs près de la mer ou d'un lac, sans avantage pour l'hôte (lien affilié)
+- [Offre Bankin'](https://guidhote.fr/partenaires/bankin): appli de budget qui réunit les comptes et classe les dépenses pour suivre l'argent de sa location, formule gratuite, limites (lien affilié)
+- [Vérification voyageurs](https://guidhote.fr/services/securite): base des hôtes pour vérifier un voyageur (e-mail, téléphone ou nom) avant d'accepter, signalements relus, arnaques du moment
 
 ## Annuaires pros LCD
 
-- [Annuaire des photographes et vidéastes LCD](https://jasonmarinho.com/annuaires/photographes): Photographes et vidéastes spécialisés location courte durée, filtres photo, vidéo et drone, vidéo du pro sur sa fiche, contact direct sans commission
-- [Annuaire des équipes de ménage LCD](https://jasonmarinho.com/annuaires/menage): Équipes de ménage turnover spécialisées LCD, prestations et tarifs affichés, contact direct sans commission
-- [Dépannage et maintenance LCD](https://jasonmarinho.com/annuaires/depannage): Plombiers, électriciens, serruriers et multiservices qui interviennent entre deux voyageurs, spécialités, délai d'intervention et tarifs affichés, contact direct sans commission. Une page par ville : /depannage-lcd-<ville>
-- [Rejoindre l'annuaire dépannage](https://jasonmarinho.com/pour-qui/depannage): Pour les artisans du dépannage et de la maintenance, ce que la fiche apporte (demandes des hôtes par spécialité et urgence, devis en ligne, statistiques), formule Gratuite (fiche de base, première demande offerte) ou Fondateur à 39,98 € TTC par an, sans commission
-- [La visibilité du site en chiffres](https://jasonmarinho.com/chiffres): affichages et clics Google (Search Console, 28 jours), visiteurs sur 30 jours et recherches où le site sort en première page, mis à jour chaque jour
-- [Trouver un pro sans chercher](https://jasonmarinho.com/trouver-un-pro): L'hôte décrit son besoin (photos, vidéo, drone ou ménage) une fois, la demande part aux 3 pros les plus proches de l'annuaire, gratuit et sans commission
-- [Photographe hôtel et conciergerie haut de gamme](https://jasonmarinho.com/photographe-hotel): Photographes et vidéastes pour hôtels, résidences, conciergeries haut de gamme, gîtes et chambres d'hôtes : demande gratuite envoyée aux pros de la zone, d'abord à ceux qui travaillent pour ce type d'établissement
-- [Devenir photographe ou vidéaste LCD](https://jasonmarinho.com/devenir-photographe-lcd): Rejoindre l'annuaire en tant que photographe ou vidéaste spécialisé location courte durée
-- [Devenir prestataire ménage LCD](https://jasonmarinho.com/devenir-prestataire-menage-lcd): Rejoindre l'annuaire en tant qu'équipe de ménage spécialisée location courte durée
-- Guides locaux par ville (tarifs, checklists, FAQ) : photographe et vidéaste LCD sur https://jasonmarinho.com/photographe-lcd-{ville} et ménage LCD sur https://jasonmarinho.com/menage-lcd-{ville} — 64 villes françaises couvertes (Paris, Lyon, Bordeaux, Marseille, Nice, Toulouse, Strasbourg, Annecy, Biarritz, Cannes, Chamonix, Saint-Malo, Colmar, Ajaccio… Roanne, Les Sables-d'Olonne : chaque ville a aussi son guide devenir hôte sur https://jasonmarinho.com/devenir-hote-airbnb-{ville})
-- [Photographe & vidéaste Airbnb à Québec](https://jasonmarinho.com/photographe-lcd-quebec): première page hors de France (Canada), règles du Québec (enregistrement CITQ, Ville de Québec, drones Transports Canada), photographes et vidéastes sans commission
+- [Annuaire des photographes et vidéastes LCD](https://guidhote.fr/annuaires/photographes): Photographes et vidéastes spécialisés location courte durée, filtres photo, vidéo et drone, vidéo du pro sur sa fiche, contact direct sans commission
+- [Annuaire des équipes de ménage LCD](https://guidhote.fr/annuaires/menage): Équipes de ménage turnover spécialisées LCD, prestations et tarifs affichés, contact direct sans commission
+- [Dépannage et maintenance LCD](https://guidhote.fr/annuaires/depannage): Plombiers, électriciens, serruriers et multiservices qui interviennent entre deux voyageurs, spécialités, délai d'intervention et tarifs affichés, contact direct sans commission. Une page par ville : /depannage-lcd-<ville>
+- [Rejoindre l'annuaire dépannage](https://guidhote.fr/pour-qui/depannage): Pour les artisans du dépannage et de la maintenance, ce que la fiche apporte (demandes des hôtes par spécialité et urgence, devis en ligne, statistiques), formule Gratuite (fiche de base, première demande offerte) ou Fondateur à 39,98 € TTC par an, sans commission
+- [La visibilité du site en chiffres](https://guidhote.fr/chiffres): affichages et clics Google (Search Console, 28 jours), visiteurs sur 30 jours et recherches où le site sort en première page, mis à jour chaque jour
+- [Trouver un pro sans chercher](https://guidhote.fr/trouver-un-pro): L'hôte décrit son besoin (photos, vidéo, drone ou ménage) une fois, la demande part aux 3 pros les plus proches de l'annuaire, gratuit et sans commission
+- [Photographe hôtel et conciergerie haut de gamme](https://guidhote.fr/photographe-hotel): Photographes et vidéastes pour hôtels, résidences, conciergeries haut de gamme, gîtes et chambres d'hôtes : demande gratuite envoyée aux pros de la zone, d'abord à ceux qui travaillent pour ce type d'établissement
+- [Devenir photographe ou vidéaste LCD](https://guidhote.fr/devenir-photographe-lcd): Rejoindre l'annuaire en tant que photographe ou vidéaste spécialisé location courte durée
+- [Devenir prestataire ménage LCD](https://guidhote.fr/devenir-prestataire-menage-lcd): Rejoindre l'annuaire en tant qu'équipe de ménage spécialisée location courte durée
+- Guides locaux par ville (tarifs, checklists, FAQ) : photographe et vidéaste LCD sur https://guidhote.fr/photographe-lcd-{ville} et ménage LCD sur https://guidhote.fr/menage-lcd-{ville} — 64 villes françaises couvertes (Paris, Lyon, Bordeaux, Marseille, Nice, Toulouse, Strasbourg, Annecy, Biarritz, Cannes, Chamonix, Saint-Malo, Colmar, Ajaccio… Roanne, Les Sables-d'Olonne : chaque ville a aussi son guide devenir hôte sur https://guidhote.fr/devenir-hote-airbnb-{ville})
+- [Photographe & vidéaste Airbnb à Québec](https://guidhote.fr/photographe-lcd-quebec): première page hors de France (Canada), règles du Québec (enregistrement CITQ, Ville de Québec, drones Transports Canada), photographes et vidéastes sans commission
 
 ## Ressources gratuites
 
-- [Gabarits de messages](https://jasonmarinho.com/services/gabarits-messages): Templates de messages pour hôtes (check-in, check-out, relances...)
+- [Gabarits de messages](https://guidhote.fr/services/gabarits-messages): Templates de messages pour hôtes (check-in, check-out, relances...)
 
 ## Simulateurs gratuits
 
-- [Analyse d'annonce Airbnb](https://jasonmarinho.com/services/analyse-annonce-airbnb) : note sur 100 et améliorations classées par priorité à partir du lien d'une annonce Airbnb, par règles, sans compte.
-- [Simulateurs LCD](https://jasonmarinho.com/services/simulateurs) : 8 simulateurs gratuits pour la location courte durée.
-- [Estimateur de revenus](https://jasonmarinho.com/services/simulateurs/revenus-lcd) : revenu brut et net d'un logement dans plus de 80 villes en Europe, sans compte.
-- [Prix par nuit](https://jasonmarinho.com/services/simulateurs/prix-lcd) : prix conseillé selon la ville, le mois et la plateforme, sans compte.
-- [Comparer des villes](https://jasonmarinho.com/services/simulateurs/comparer-villes) : jusqu'à 4 villes côte à côte, sans compte.
-- [Études de revenus par ville](https://jasonmarinho.com/services/simulateurs/revenus-lcd/paris) : une étude par ville (exemple : Paris), sous /services/simulateurs/revenus-lcd/<ville>.
+- [Analyse d'annonce Airbnb](https://guidhote.fr/services/analyse-annonce-airbnb) : note sur 100 et améliorations classées par priorité à partir du lien d'une annonce Airbnb, par règles, sans compte.
+- [Simulateurs LCD](https://guidhote.fr/services/simulateurs) : 8 simulateurs gratuits pour la location courte durée.
+- [Estimateur de revenus](https://guidhote.fr/services/simulateurs/revenus-lcd) : revenu brut et net d'un logement dans plus de 80 villes en Europe, sans compte.
+- [Prix par nuit](https://guidhote.fr/services/simulateurs/prix-lcd) : prix conseillé selon la ville, le mois et la plateforme, sans compte.
+- [Comparer des villes](https://guidhote.fr/services/simulateurs/comparer-villes) : jusqu'à 4 villes côte à côte, sans compte.
+- [Études de revenus par ville](https://guidhote.fr/services/simulateurs/revenus-lcd/paris) : une étude par ville (exemple : Paris), sous /services/simulateurs/revenus-lcd/<ville>.
 
 ## Blog — Sujets principaux
 
-Le blog de jasonmarinho.com couvre une large palette de sujets pour les hôtes LCD :
+Le blog de guidhote.fr couvre une large palette de sujets pour les hôtes LCD :
 
 ### Optimiser son annonce et ses revenus
-- [Optimiser son annonce Airbnb](https://jasonmarinho.com/blog/optimiser-annonce-airbnb)
-- [Tarification dynamique LCD](https://jasonmarinho.com/blog/tarification-dynamique-lcd)
-- [PriceLabs, Wheelhouse, Beyond — comparatif](https://jasonmarinho.com/blog/tarification-dynamique-pricelabs-wheelhouse-beyond-comparatif)
-- [Algorithme Airbnb 2026 — critères de classement](https://jasonmarinho.com/blog/algorithme-airbnb-2026-criteres-classement)
-- [Titre d'annonce Airbnb — optimiser clics et visibilité](https://jasonmarinho.com/blog/titre-annonce-airbnb-optimiser-clics-visibilite)
-- [Mots-clés titre Airbnb — éviter le spam detection](https://jasonmarinho.com/blog/mots-cles-titre-annonce-airbnb-eviter-spam-detection)
-- [Description 500 caractères Airbnb 2026](https://jasonmarinho.com/blog/description-airbnb-500-caracteres-convertit-2026)
-- [Photos Airbnb et computer vision IA](https://jasonmarinho.com/blog/photos-airbnb-computer-vision-ia-optimiser)
-- [Photo de couverture Airbnb — 7 critères algo](https://jasonmarinho.com/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision)
-- [Photographier son logement au smartphone](https://jasonmarinho.com/blog/photographier-logement-location-courte-duree-smartphone)
-- [Photographe Airbnb : tarifs et comment le choisir en 2026](https://jasonmarinho.com/blog/photographe-airbnb-tarifs-comment-choisir)
-- [Trouver une équipe de ménage fiable en LCD](https://jasonmarinho.com/blog/trouver-equipe-menage-airbnb-fiable)
-- [Ménage Airbnb : se lancer comme prestataire en 2026](https://jasonmarinho.com/blog/devenir-prestataire-menage-airbnb-se-lancer)
-- [Photos avant/après — home staging LCD](https://jasonmarinho.com/blog/photos-avant-apres-home-staging-lcd)
-- [Profil hôte Airbnb — bio et photo de confiance](https://jasonmarinho.com/blog/profil-hote-airbnb-bio-photo-confiance)
-- [Frais de ménage Airbnb — combien facturer 2026](https://jasonmarinho.com/blog/frais-menage-airbnb-combien-facturer-2026)
-- [Budget annuel hôte LCD — grille de coûts](https://jasonmarinho.com/blog/budget-annuel-hote-lcd-grille-couts)
-- [Marge nette par nuitée — suivi précis](https://jasonmarinho.com/blog/marge-nette-par-nuitee-suivi-precis)
-- [Point mort LCD — calcul de rentabilité](https://jasonmarinho.com/blog/point-mort-lcd-calcul-rentabilite-hote)
-- [Prix min/max Airbnb — fourchette tarifaire](https://jasonmarinho.com/blog/prix-min-max-airbnb-fourchette-tarifaire)
-- [Fixer son prix minimum Airbnb LCD](https://jasonmarinho.com/blog/fixer-prix-minimum-airbnb-lcd)
-- [Saisonnalité tarif région France LCD 2026](https://jasonmarinho.com/blog/saisonnalite-tarif-region-france-lcd-2026)
-- [Last minute vs early booking — stratégie 2026](https://jasonmarinho.com/blog/last-minute-vs-early-booking-strategie-2026)
-- [Tarif hebdomadaire vs nuitée — quand préférer](https://jasonmarinho.com/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer)
-- [Statistiques Airbnb — 4 KPIs essentiels](https://jasonmarinho.com/blog/statistiques-annonce-airbnb-4-kpis-essentiels)
-- [Superhost Airbnb — critères et méthode 2026](https://jasonmarinho.com/blog/superhost-airbnb-criteres-methode-2026)
-- [AirDNA — mode d'emploi débutant](https://jasonmarinho.com/blog/airdna-mode-emploi-hote-lcd-debutant)
-- [Basse saison LCD — stratégies de réservations](https://jasonmarinho.com/blog/basse-saison-location-courte-duree-strategies-reservations)
-- [Séjours longs LCD — stratégie revenus basse saison](https://jasonmarinho.com/blog/sejours-longs-lcd-strategie-revenus-basse-saison)
-- [Workation LCD — équiper et louer plus cher hors saison](https://jasonmarinho.com/blog/workation-lcd-logement-equiper-louer-cher-hors-saison)
-- [Diversifier ses revenus LCD au-delà des nuitées](https://jasonmarinho.com/blog/diversifier-revenus-lcd-au-dela-nuitees)
+- [Optimiser son annonce Airbnb](https://guidhote.fr/blog/optimiser-annonce-airbnb)
+- [Tarification dynamique LCD](https://guidhote.fr/blog/tarification-dynamique-lcd)
+- [PriceLabs, Wheelhouse, Beyond — comparatif](https://guidhote.fr/blog/tarification-dynamique-pricelabs-wheelhouse-beyond-comparatif)
+- [Algorithme Airbnb 2026 — critères de classement](https://guidhote.fr/blog/algorithme-airbnb-2026-criteres-classement)
+- [Titre d'annonce Airbnb — optimiser clics et visibilité](https://guidhote.fr/blog/titre-annonce-airbnb-optimiser-clics-visibilite)
+- [Mots-clés titre Airbnb — éviter le spam detection](https://guidhote.fr/blog/mots-cles-titre-annonce-airbnb-eviter-spam-detection)
+- [Description 500 caractères Airbnb 2026](https://guidhote.fr/blog/description-airbnb-500-caracteres-convertit-2026)
+- [Photos Airbnb et computer vision IA](https://guidhote.fr/blog/photos-airbnb-computer-vision-ia-optimiser)
+- [Photo de couverture Airbnb — 7 critères algo](https://guidhote.fr/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision)
+- [Photographier son logement au smartphone](https://guidhote.fr/blog/photographier-logement-location-courte-duree-smartphone)
+- [Photographe Airbnb : tarifs et comment le choisir en 2026](https://guidhote.fr/blog/photographe-airbnb-tarifs-comment-choisir)
+- [Trouver une équipe de ménage fiable en LCD](https://guidhote.fr/blog/trouver-equipe-menage-airbnb-fiable)
+- [Ménage Airbnb : se lancer comme prestataire en 2026](https://guidhote.fr/blog/devenir-prestataire-menage-airbnb-se-lancer)
+- [Photos avant/après — home staging LCD](https://guidhote.fr/blog/photos-avant-apres-home-staging-lcd)
+- [Profil hôte Airbnb — bio et photo de confiance](https://guidhote.fr/blog/profil-hote-airbnb-bio-photo-confiance)
+- [Frais de ménage Airbnb — combien facturer 2026](https://guidhote.fr/blog/frais-menage-airbnb-combien-facturer-2026)
+- [Budget annuel hôte LCD — grille de coûts](https://guidhote.fr/blog/budget-annuel-hote-lcd-grille-couts)
+- [Marge nette par nuitée — suivi précis](https://guidhote.fr/blog/marge-nette-par-nuitee-suivi-precis)
+- [Point mort LCD — calcul de rentabilité](https://guidhote.fr/blog/point-mort-lcd-calcul-rentabilite-hote)
+- [Prix min/max Airbnb — fourchette tarifaire](https://guidhote.fr/blog/prix-min-max-airbnb-fourchette-tarifaire)
+- [Fixer son prix minimum Airbnb LCD](https://guidhote.fr/blog/fixer-prix-minimum-airbnb-lcd)
+- [Saisonnalité tarif région France LCD 2026](https://guidhote.fr/blog/saisonnalite-tarif-region-france-lcd-2026)
+- [Last minute vs early booking — stratégie 2026](https://guidhote.fr/blog/last-minute-vs-early-booking-strategie-2026)
+- [Tarif hebdomadaire vs nuitée — quand préférer](https://guidhote.fr/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer)
+- [Statistiques Airbnb — 4 KPIs essentiels](https://guidhote.fr/blog/statistiques-annonce-airbnb-4-kpis-essentiels)
+- [Superhost Airbnb — critères et méthode 2026](https://guidhote.fr/blog/superhost-airbnb-criteres-methode-2026)
+- [AirDNA — mode d'emploi débutant](https://guidhote.fr/blog/airdna-mode-emploi-hote-lcd-debutant)
+- [Basse saison LCD — stratégies de réservations](https://guidhote.fr/blog/basse-saison-location-courte-duree-strategies-reservations)
+- [Séjours longs LCD — stratégie revenus basse saison](https://guidhote.fr/blog/sejours-longs-lcd-strategie-revenus-basse-saison)
+- [Workation LCD — équiper et louer plus cher hors saison](https://guidhote.fr/blog/workation-lcd-logement-equiper-louer-cher-hors-saison)
+- [Diversifier ses revenus LCD au-delà des nuitées](https://guidhote.fr/blog/diversifier-revenus-lcd-au-dela-nuitees)
 
 ### Réservations directes et acquisition
-- [Réservation directe sans commission](https://jasonmarinho.com/blog/reservation-directe-sans-commission)
-- [Pourquoi s'affranchir des plateformes](https://jasonmarinho.com/blog/location-directe-pourquoi-saffranchir-plateformes)
-- [Premières réservations directes sans audience](https://jasonmarinho.com/blog/premieres-reservations-directes-sans-audience-site-web)
-- [Créer un site de réservation directe](https://jasonmarinho.com/blog/site-reservation-directe-location-courte-duree)
-- [Description logement qui convertit (direct)](https://jasonmarinho.com/blog/description-logement-convertit-reservation-directe)
-- [Politique d'annulation location directe](https://jasonmarinho.com/blog/politique-annulation-location-directe-hote)
-- [Fixer son prix en réservation directe](https://jasonmarinho.com/blog/fixer-prix-reservation-directe-location-courte-duree)
-- [Sécuriser les paiements sans Airbnb](https://jasonmarinho.com/blog/securiser-paiement-reservation-directe-sans-airbnb)
-- [Stripe paiement direct LCD — mise en place](https://jasonmarinho.com/blog/stripe-paiement-direct-lcd-mise-en-place)
-- [Google My Business pour réservations directes](https://jasonmarinho.com/blog/google-my-business-reservations-directes-hotes-lcd)
-- [Instagram pour hôtes LCD](https://jasonmarinho.com/blog/instagram-hotes-lcd-attirer-voyageurs-reservations-directes)
-- [Instagram Reels et TikTok LCD](https://jasonmarinho.com/blog/instagram-reels-tiktok-lcd-attirer-voyageurs)
-- [Blog hôte LCD — stratégie trafic organique](https://jasonmarinho.com/blog/blog-hote-lcd-strategie-trafic-organique)
-- [Email marketing newsletter pour hôte LCD](https://jasonmarinho.com/blog/email-marketing-newsletter-hote-lcd)
-- [Base de voyageurs fidèles](https://jasonmarinho.com/blog/base-voyageurs-fideles-location-directe-durable)
-- [Programme de parrainage voyageurs](https://jasonmarinho.com/blog/programme-parrainage-voyageurs-fidelisation-lcd)
-- [Modèle email post-séjour pour fidéliser](https://jasonmarinho.com/blog/modele-email-post-sejour-fideliser-voyageur)
-- [Mesurer la performance du canal direct](https://jasonmarinho.com/blog/mesurer-performance-canal-reservation-directe-kpi)
-- [Partenariats locaux hôtes LCD — restaurants, activités](https://jasonmarinho.com/blog/partenariats-locaux-hotes-lcd-restaurants-activites)
+- [Réservation directe sans commission](https://guidhote.fr/blog/reservation-directe-sans-commission)
+- [Pourquoi s'affranchir des plateformes](https://guidhote.fr/blog/location-directe-pourquoi-saffranchir-plateformes)
+- [Premières réservations directes sans audience](https://guidhote.fr/blog/premieres-reservations-directes-sans-audience-site-web)
+- [Créer un site de réservation directe](https://guidhote.fr/blog/site-reservation-directe-location-courte-duree)
+- [Description logement qui convertit (direct)](https://guidhote.fr/blog/description-logement-convertit-reservation-directe)
+- [Politique d'annulation location directe](https://guidhote.fr/blog/politique-annulation-location-directe-hote)
+- [Fixer son prix en réservation directe](https://guidhote.fr/blog/fixer-prix-reservation-directe-location-courte-duree)
+- [Sécuriser les paiements sans Airbnb](https://guidhote.fr/blog/securiser-paiement-reservation-directe-sans-airbnb)
+- [Stripe paiement direct LCD — mise en place](https://guidhote.fr/blog/stripe-paiement-direct-lcd-mise-en-place)
+- [Google My Business pour réservations directes](https://guidhote.fr/blog/google-my-business-reservations-directes-hotes-lcd)
+- [Instagram pour hôtes LCD](https://guidhote.fr/blog/instagram-hotes-lcd-attirer-voyageurs-reservations-directes)
+- [Instagram Reels et TikTok LCD](https://guidhote.fr/blog/instagram-reels-tiktok-lcd-attirer-voyageurs)
+- [Blog hôte LCD — stratégie trafic organique](https://guidhote.fr/blog/blog-hote-lcd-strategie-trafic-organique)
+- [Email marketing newsletter pour hôte LCD](https://guidhote.fr/blog/email-marketing-newsletter-hote-lcd)
+- [Base de voyageurs fidèles](https://guidhote.fr/blog/base-voyageurs-fideles-location-directe-durable)
+- [Programme de parrainage voyageurs](https://guidhote.fr/blog/programme-parrainage-voyageurs-fidelisation-lcd)
+- [Modèle email post-séjour pour fidéliser](https://guidhote.fr/blog/modele-email-post-sejour-fideliser-voyageur)
+- [Mesurer la performance du canal direct](https://guidhote.fr/blog/mesurer-performance-canal-reservation-directe-kpi)
+- [Partenariats locaux hôtes LCD — restaurants, activités](https://guidhote.fr/blog/partenariats-locaux-hotes-lcd-restaurants-activites)
 
 ### Google My Business et visibilité locale
-- [Google My Business pour hôtes LCD](https://jasonmarinho.com/blog/google-my-business-hotes-lcd)
-- [GMB — questions/réponses pour hôtes](https://jasonmarinho.com/blog/gmb-questions-reponses-hotes-lcd-optimiser)
-- [Formation Google My Business LCD](https://jasonmarinho.com/blog/formation-google-my-business-lcd-contenu)
-- [SEO local pour hôtes LCD](https://jasonmarinho.com/blog/seo-local-hote-lcd-google-maps-visibilite)
-- [Driing — plateforme sans commissions](https://jasonmarinho.com/blog/driing-plateforme-vacances-sans-commissions)
+- [Google My Business pour hôtes LCD](https://guidhote.fr/blog/google-my-business-hotes-lcd)
+- [GMB — questions/réponses pour hôtes](https://guidhote.fr/blog/gmb-questions-reponses-hotes-lcd-optimiser)
+- [Formation Google My Business LCD](https://guidhote.fr/blog/formation-google-my-business-lcd-contenu)
+- [SEO local pour hôtes LCD](https://guidhote.fr/blog/seo-local-hote-lcd-google-maps-visibilite)
+- [Driing — plateforme sans commissions](https://guidhote.fr/blog/driing-plateforme-vacances-sans-commissions)
 
 ### Fiscalité et réglementation
-- [Déclarer son activité LCD en France — démarches](https://jasonmarinho.com/blog/declarer-activite-location-courte-duree-france-demarches)
-- [Réglementation LCD France 2026](https://jasonmarinho.com/blog/reglementation-lcd-france-2026)
-- [Numéro d'enregistrement LCD — démarches](https://jasonmarinho.com/blog/numero-enregistrement-lcd-obtenir-etapes-pratiques)
-- [Numéro d'enregistrement LCD — 20 mai 2026](https://jasonmarinho.com/blog/numero-enregistrement-lcd-20-mai-2026-demarches)
-- [Micro-BIC abattement 2026 Airbnb](https://jasonmarinho.com/blog/micro-bic-abattement-2026-airbnb)
-- [Guide fiscal débutant hôte Airbnb 2026](https://jasonmarinho.com/blog/guide-fiscal-debutant-hote-airbnb-2026)
-- [LMNP vs LMP — changement 2026](https://jasonmarinho.com/blog/lmnp-vs-lmp-changement-2026-impact)
-- [Régime réel vs micro-BIC — décision 2026](https://jasonmarinho.com/blog/regime-reel-vs-micro-bic-decision-2026)
-- [TVA en location courte durée : qui est concerné en 2026](https://jasonmarinho.com/blog/tva-location-courte-duree-2026)
-- [TVA et petit-déjeuner en LCD : le vrai seuil 2026 (85 000 €)](https://jasonmarinho.com/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail)
-- [DPE et obligations 2025–2034](https://jasonmarinho.com/blog/dpe-location-courte-duree-obligations-2025-2034)
-- [Travaux énergétiques LCD — aides MaPrimeRénov 2026](https://jasonmarinho.com/blog/travaux-energetiques-lcd-aides-maprimerenov-2026)
-- [ERP classement meublé de tourisme LCD](https://jasonmarinho.com/blog/erp-classement-meuble-tourisme-lcd)
-- [Impôts location courte durée France](https://jasonmarinho.com/blog/location-courte-duree-impots-france)
-- [Taxe de séjour — comment collecter](https://jasonmarinho.com/blog/taxe-sejour-lcd-comment-collecter)
-- [Bail mobilité vs courte durée — différences](https://jasonmarinho.com/blog/bail-mobilite-vs-courte-duree-differences)
-- [Chambres d'hôtes vs meublé de tourisme](https://jasonmarinho.com/blog/chambres-hotes-vs-meuble-tourisme-differences)
-- [Formulaire fiche police LCD obligatoire](https://jasonmarinho.com/blog/formulaire-fiche-police-lcd-obligatoire)
-- [RGPD données voyageurs Airbnb — conformité](https://jasonmarinho.com/blog/rgpd-donnees-voyageurs-airbnb-conformite)
+- [Déclarer son activité LCD en France — démarches](https://guidhote.fr/blog/declarer-activite-location-courte-duree-france-demarches)
+- [Réglementation LCD France 2026](https://guidhote.fr/blog/reglementation-lcd-france-2026)
+- [Numéro d'enregistrement LCD — démarches](https://guidhote.fr/blog/numero-enregistrement-lcd-obtenir-etapes-pratiques)
+- [Numéro d'enregistrement LCD — 20 mai 2026](https://guidhote.fr/blog/numero-enregistrement-lcd-20-mai-2026-demarches)
+- [Micro-BIC abattement 2026 Airbnb](https://guidhote.fr/blog/micro-bic-abattement-2026-airbnb)
+- [Guide fiscal débutant hôte Airbnb 2026](https://guidhote.fr/blog/guide-fiscal-debutant-hote-airbnb-2026)
+- [LMNP vs LMP — changement 2026](https://guidhote.fr/blog/lmnp-vs-lmp-changement-2026-impact)
+- [Régime réel vs micro-BIC — décision 2026](https://guidhote.fr/blog/regime-reel-vs-micro-bic-decision-2026)
+- [TVA en location courte durée : qui est concerné en 2026](https://guidhote.fr/blog/tva-location-courte-duree-2026)
+- [TVA et petit-déjeuner en LCD : le vrai seuil 2026 (85 000 €)](https://guidhote.fr/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail)
+- [DPE et obligations 2025–2034](https://guidhote.fr/blog/dpe-location-courte-duree-obligations-2025-2034)
+- [Travaux énergétiques LCD — aides MaPrimeRénov 2026](https://guidhote.fr/blog/travaux-energetiques-lcd-aides-maprimerenov-2026)
+- [ERP classement meublé de tourisme LCD](https://guidhote.fr/blog/erp-classement-meuble-tourisme-lcd)
+- [Impôts location courte durée France](https://guidhote.fr/blog/location-courte-duree-impots-france)
+- [Taxe de séjour — comment collecter](https://guidhote.fr/blog/taxe-sejour-lcd-comment-collecter)
+- [Bail mobilité vs courte durée — différences](https://guidhote.fr/blog/bail-mobilite-vs-courte-duree-differences)
+- [Chambres d'hôtes vs meublé de tourisme](https://guidhote.fr/blog/chambres-hotes-vs-meuble-tourisme-differences)
+- [Formulaire fiche police LCD obligatoire](https://guidhote.fr/blog/formulaire-fiche-police-lcd-obligatoire)
+- [RGPD données voyageurs Airbnb — conformité](https://guidhote.fr/blog/rgpd-donnees-voyageurs-airbnb-conformite)
 
 ### Outils, automatisation et conciergerie
-- [Automatiser ses messages Airbnb](https://jasonmarinho.com/blog/messages-airbnb-automatiser)
-- [Gabarits de messages LCD — templates](https://jasonmarinho.com/blog/gabarits-messages-lcd-hotes-templates)
-- [Messagerie unifiée — 3 plateformes testées](https://jasonmarinho.com/blog/messagerie-unifiee-3-plateformes-tester)
-- [Communiquer avec voyageurs étrangers — multilingue](https://jasonmarinho.com/blog/communiquer-voyageurs-etrangers-5-regles-multilingue)
-- [Intégration calendrier perso Airbnb / Google](https://jasonmarinho.com/blog/integration-calendrier-perso-airbnb-google)
-- [PMS logiciel de gestion LCD débutant](https://jasonmarinho.com/blog/pms-logiciel-gestion-location-courte-duree-debutant)
-- [Hospitable — tarification dynamique incluse](https://jasonmarinho.com/blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls)
-- [Outils gérer location courte durée 2025](https://jasonmarinho.com/blog/outils-gerer-location-courte-duree-2025)
-- [Outils gratuits indispensables pour démarrer LCD 2026](https://jasonmarinho.com/blog/outils-gratuits-indispensables-demarrer-lcd-2026)
-- [Make / Zapier — workflow no-code LCD](https://jasonmarinho.com/blog/make-zapier-workflow-airbnb-no-code-debutant)
-- [Scripts check-out automatique LCD](https://jasonmarinho.com/blog/scripts-check-out-automatique-lcd)
-- [Automatiser la caution — Swikly vs Youka](https://jasonmarinho.com/blog/automatiser-caution-swikly-youka-test-terrain)
-- [Capteurs IoT LCD — bruit, température, utile ou pas](https://jasonmarinho.com/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas)
-- [Créer une conciergerie Airbnb 2025](https://jasonmarinho.com/blog/creer-conciergerie-airbnb-2025)
-- [Tarif conciergerie LCD — grille de marché 2026](https://jasonmarinho.com/blog/tarif-conciergerie-lcd-grille-marche-2026)
-- [Logiciels conciergerie — comparatif 2026](https://jasonmarinho.com/blog/logiciels-conciergerie-comparatif-2026)
-- [Conciergerie Airbnb — faire appel ou non](https://jasonmarinho.com/blog/conciergerie-airbnb-faire-appel-choisir)
-- [Contrat de mandat conciergerie LCD — modèle](https://jasonmarinho.com/blog/contrat-mandat-conciergerie-lcd-modele-clauses)
-- [Prospection conciergerie — trouver son premier mandat](https://jasonmarinho.com/blog/prospection-conciergerie-trouver-premier-mandat)
-- [Équipe ménage conciergerie — recruter et fidéliser](https://jasonmarinho.com/blog/equipe-menage-conciergerie-recruter-fideliser)
-- [Scaler sa conciergerie de 5 à 30 mandats](https://jasonmarinho.com/blog/scaler-conciergerie-5-30-mandats-process)
-- [Sortir un mauvais client de conciergerie](https://jasonmarinho.com/blog/sortir-mauvais-client-conciergerie-procedure)
-- [Gérer sa LCD à distance — 7 piliers hôte absent](https://jasonmarinho.com/blog/gerer-lcd-distance-7-piliers-hote-absent)
+- [Automatiser ses messages Airbnb](https://guidhote.fr/blog/messages-airbnb-automatiser)
+- [Gabarits de messages LCD — templates](https://guidhote.fr/blog/gabarits-messages-lcd-hotes-templates)
+- [Messagerie unifiée — 3 plateformes testées](https://guidhote.fr/blog/messagerie-unifiee-3-plateformes-tester)
+- [Communiquer avec voyageurs étrangers — multilingue](https://guidhote.fr/blog/communiquer-voyageurs-etrangers-5-regles-multilingue)
+- [Intégration calendrier perso Airbnb / Google](https://guidhote.fr/blog/integration-calendrier-perso-airbnb-google)
+- [PMS logiciel de gestion LCD débutant](https://guidhote.fr/blog/pms-logiciel-gestion-location-courte-duree-debutant)
+- [Hospitable — tarification dynamique incluse](https://guidhote.fr/blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls)
+- [Outils gérer location courte durée 2025](https://guidhote.fr/blog/outils-gerer-location-courte-duree-2025)
+- [Outils gratuits indispensables pour démarrer LCD 2026](https://guidhote.fr/blog/outils-gratuits-indispensables-demarrer-lcd-2026)
+- [Make / Zapier — workflow no-code LCD](https://guidhote.fr/blog/make-zapier-workflow-airbnb-no-code-debutant)
+- [Scripts check-out automatique LCD](https://guidhote.fr/blog/scripts-check-out-automatique-lcd)
+- [Automatiser la caution — Swikly vs Youka](https://guidhote.fr/blog/automatiser-caution-swikly-youka-test-terrain)
+- [Capteurs IoT LCD — bruit, température, utile ou pas](https://guidhote.fr/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas)
+- [Créer une conciergerie Airbnb 2025](https://guidhote.fr/blog/creer-conciergerie-airbnb-2025)
+- [Tarif conciergerie LCD — grille de marché 2026](https://guidhote.fr/blog/tarif-conciergerie-lcd-grille-marche-2026)
+- [Logiciels conciergerie — comparatif 2026](https://guidhote.fr/blog/logiciels-conciergerie-comparatif-2026)
+- [Conciergerie Airbnb — faire appel ou non](https://guidhote.fr/blog/conciergerie-airbnb-faire-appel-choisir)
+- [Contrat de mandat conciergerie LCD — modèle](https://guidhote.fr/blog/contrat-mandat-conciergerie-lcd-modele-clauses)
+- [Prospection conciergerie — trouver son premier mandat](https://guidhote.fr/blog/prospection-conciergerie-trouver-premier-mandat)
+- [Équipe ménage conciergerie — recruter et fidéliser](https://guidhote.fr/blog/equipe-menage-conciergerie-recruter-fideliser)
+- [Scaler sa conciergerie de 5 à 30 mandats](https://guidhote.fr/blog/scaler-conciergerie-5-30-mandats-process)
+- [Sortir un mauvais client de conciergerie](https://guidhote.fr/blog/sortir-mauvais-client-conciergerie-procedure)
+- [Gérer sa LCD à distance — 7 piliers hôte absent](https://guidhote.fr/blog/gerer-lcd-distance-7-piliers-hote-absent)
 
 ### Équipement, aménagement et expérience voyageur
-- [Aménager son logement LCD à petit budget](https://jasonmarinho.com/blog/amenager-logement-location-courte-duree-petit-budget)
-- [Banque d'objets utiles à laisser au voyageur LCD](https://jasonmarinho.com/blog/banque-objets-utiles-laisser-voyageur-lcd)
-- [Inventaire logement Airbnb — modèle photos](https://jasonmarinho.com/blog/inventaire-logement-airbnb-modele-photos)
-- [Checklist préparation logement avant 1ère réservation](https://jasonmarinho.com/blog/checklist-preparation-logement-avant-1ere-reservation)
-- [Checklist ménage professionnelle LCD](https://jasonmarinho.com/blog/checklist-menage-professionnelle-location-courte-duree)
-- [Livret d'accueil digital LCD — créer](https://jasonmarinho.com/blog/livret-accueil-digital-creer-location-courte-duree)
-- [Signalétique intérieure LCD — réduire les questions](https://jasonmarinho.com/blog/signaletique-interieure-lcd-reduit-questions)
-- [Welcome bag LCD — 12 idées marquantes à petit budget](https://jasonmarinho.com/blog/welcome-bag-lcd-12-idees-marquantes-budget)
-- [Wifi LCD — débit, équipement, avis](https://jasonmarinho.com/blog/wifi-location-courte-duree-debit-equipement-avis)
-- [Trousse premiers secours LCD — équipement obligatoire](https://jasonmarinho.com/blog/trousse-premier-secours-lcd-equipement-obligatoire)
-- [Check-in tardif — 4 solutions sans clés](https://jasonmarinho.com/blog/check-in-tardif-4-solutions-sans-cles)
-- [Check-in LCD — boîte à clés ou serrure connectée](https://jasonmarinho.com/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee)
-- [Serrure connectée Igloohome vs Nuki — comparatif 2026](https://jasonmarinho.com/blog/serrure-connectee-igloohome-nuki-comparatif-2026)
+- [Aménager son logement LCD à petit budget](https://guidhote.fr/blog/amenager-logement-location-courte-duree-petit-budget)
+- [Banque d'objets utiles à laisser au voyageur LCD](https://guidhote.fr/blog/banque-objets-utiles-laisser-voyageur-lcd)
+- [Inventaire logement Airbnb — modèle photos](https://guidhote.fr/blog/inventaire-logement-airbnb-modele-photos)
+- [Checklist préparation logement avant 1ère réservation](https://guidhote.fr/blog/checklist-preparation-logement-avant-1ere-reservation)
+- [Checklist ménage professionnelle LCD](https://guidhote.fr/blog/checklist-menage-professionnelle-location-courte-duree)
+- [Livret d'accueil digital LCD — créer](https://guidhote.fr/blog/livret-accueil-digital-creer-location-courte-duree)
+- [Signalétique intérieure LCD — réduire les questions](https://guidhote.fr/blog/signaletique-interieure-lcd-reduit-questions)
+- [Welcome bag LCD — 12 idées marquantes à petit budget](https://guidhote.fr/blog/welcome-bag-lcd-12-idees-marquantes-budget)
+- [Wifi LCD — débit, équipement, avis](https://guidhote.fr/blog/wifi-location-courte-duree-debit-equipement-avis)
+- [Trousse premiers secours LCD — équipement obligatoire](https://guidhote.fr/blog/trousse-premier-secours-lcd-equipement-obligatoire)
+- [Check-in tardif — 4 solutions sans clés](https://guidhote.fr/blog/check-in-tardif-4-solutions-sans-cles)
+- [Check-in LCD — boîte à clés ou serrure connectée](https://guidhote.fr/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee)
+- [Serrure connectée Igloohome vs Nuki — comparatif 2026](https://guidhote.fr/blog/serrure-connectee-igloohome-nuki-comparatif-2026)
 
 ### Accueil de voyageurs ciblés
-- [Accueillir une famille avec enfants Airbnb — équipement](https://jasonmarinho.com/blog/accueillir-famille-enfants-airbnb-equipement)
-- [Accueillir un voyageur business LCD — essentiels](https://jasonmarinho.com/blog/accueillir-voyageur-business-lcd-essentiels)
-- [Accepter les animaux LCD — 7 règles pet-friendly](https://jasonmarinho.com/blog/accepter-animaux-lcd-7-regles-pet-friendly)
-- [Attirer le télétravailleur nomade digital LCD](https://jasonmarinho.com/blog/attirer-teletravailleur-nomade-digital-location-courte-duree)
+- [Accueillir une famille avec enfants Airbnb — équipement](https://guidhote.fr/blog/accueillir-famille-enfants-airbnb-equipement)
+- [Accueillir un voyageur business LCD — essentiels](https://guidhote.fr/blog/accueillir-voyageur-business-lcd-essentiels)
+- [Accepter les animaux LCD — 7 règles pet-friendly](https://guidhote.fr/blog/accepter-animaux-lcd-7-regles-pet-friendly)
+- [Attirer le télétravailleur nomade digital LCD](https://guidhote.fr/blog/attirer-teletravailleur-nomade-digital-location-courte-duree)
 
 ### Sécurité, litiges et assurances
-- [Assurance LCD — 5 garanties indispensables 2026](https://jasonmarinho.com/blog/assurance-lcd-5-garanties-indispensables-2026)
-- [Assurance location courte durée Airbnb — couverture](https://jasonmarinho.com/blog/assurance-location-courte-duree-airbnb-couverture)
-- [Vérifier ses voyageurs avant d'accepter](https://jasonmarinho.com/blog/verification-voyageurs-avant-accepter-reservation-lcd)
-- [Gérer les voyageurs difficiles LCD](https://jasonmarinho.com/blog/gerer-voyageurs-difficiles-location-courte-duree)
-- [Galères LCD — gérer les urgences](https://jasonmarinho.com/blog/galeres-location-courte-duree-comment-gerer-urgence)
-- [Refacturer un dégât voyageur Airbnb — procédure](https://jasonmarinho.com/blog/refacturer-degat-voyageur-airbnb-procedure)
-- [Bruit et règlement intérieur LCD efficace](https://jasonmarinho.com/blog/bruit-reglement-interieur-lcd-efficace)
-- [Droits des voisins LCD — copropriété et litiges](https://jasonmarinho.com/blog/droits-voisins-lcd-copropriete-litiges)
-- [Erreurs de débutant en LCD — premier logement](https://jasonmarinho.com/blog/erreurs-debutant-location-courte-duree-premier-logement)
-- [Top 7 erreurs des nouveaux hôtes LCD](https://jasonmarinho.com/blog/top-7-erreurs-nouveaux-hotes-lcd-eviter)
+- [Assurance LCD — 5 garanties indispensables 2026](https://guidhote.fr/blog/assurance-lcd-5-garanties-indispensables-2026)
+- [Assurance location courte durée Airbnb — couverture](https://guidhote.fr/blog/assurance-location-courte-duree-airbnb-couverture)
+- [Vérifier ses voyageurs avant d'accepter](https://guidhote.fr/blog/verification-voyageurs-avant-accepter-reservation-lcd)
+- [Gérer les voyageurs difficiles LCD](https://guidhote.fr/blog/gerer-voyageurs-difficiles-location-courte-duree)
+- [Galères LCD — gérer les urgences](https://guidhote.fr/blog/galeres-location-courte-duree-comment-gerer-urgence)
+- [Refacturer un dégât voyageur Airbnb — procédure](https://guidhote.fr/blog/refacturer-degat-voyageur-airbnb-procedure)
+- [Bruit et règlement intérieur LCD efficace](https://guidhote.fr/blog/bruit-reglement-interieur-lcd-efficace)
+- [Droits des voisins LCD — copropriété et litiges](https://guidhote.fr/blog/droits-voisins-lcd-copropriete-litiges)
+- [Erreurs de débutant en LCD — premier logement](https://guidhote.fr/blog/erreurs-debutant-location-courte-duree-premier-logement)
+- [Top 7 erreurs des nouveaux hôtes LCD](https://guidhote.fr/blog/top-7-erreurs-nouveaux-hotes-lcd-eviter)
 
 ### Avis voyageurs et fidélisation
-- [Obtenir des avis 5 étoiles Airbnb](https://jasonmarinho.com/blog/obtenir-avis-5-etoiles-airbnb)
-- [Gérer un mauvais avis Airbnb — réponse hôte](https://jasonmarinho.com/blog/gerer-mauvais-avis-airbnb-reponse-hote)
-- [Récupérer un mauvais avis Airbnb — méthode 5 étapes](https://jasonmarinho.com/blog/recuperer-mauvais-avis-airbnb-methode-5-etapes)
-- [Communauté LCD — groupes hôtes Facebook entraide](https://jasonmarinho.com/blog/communaute-lcd-groupes-hotes-entraide-facebook)
+- [Obtenir des avis 5 étoiles Airbnb](https://guidhote.fr/blog/obtenir-avis-5-etoiles-airbnb)
+- [Gérer un mauvais avis Airbnb — réponse hôte](https://guidhote.fr/blog/gerer-mauvais-avis-airbnb-reponse-hote)
+- [Récupérer un mauvais avis Airbnb — méthode 5 étapes](https://guidhote.fr/blog/recuperer-mauvais-avis-airbnb-methode-5-etapes)
+- [Communauté LCD — groupes hôtes Facebook entraide](https://guidhote.fr/blog/communaute-lcd-groupes-hotes-entraide-facebook)
 
 ### Plateformes, comparatifs et marché
-- [Lodgify avis 2026 — points forts, limites, pour qui](https://jasonmarinho.com/lodgify-avis)
-- [Hospitable avis 2026 — messagerie automatisée, IA, prix, limites](https://jasonmarinho.com/hospitable-avis)
-- [Indy pour la location courte durée : compta LMNP, liasse 2031 et facture électronique (avis 2026)](https://jasonmarinho.com/blog/indy-lmnp-location-courte-duree-avis-2026)
-- [Créer la structure de sa conciergerie en ligne : micro-entreprise, SASU ou EURL (2026)](https://jasonmarinho.com/blog/creer-societe-conciergerie-en-ligne-legalplace-2026)
-- [Lodgify prix 2026 — formules, frais, calcul de rentabilité](https://jasonmarinho.com/lodgify-prix)
-- [Lodgify, partenaire : site de réservation directe, -15 % avec le code JASON15](https://jasonmarinho.com/partenaires/lodgify)
-- [Brevo, partenaire : newsletter aux voyageurs en direct et CRM gratuits](https://jasonmarinho.com/partenaires/brevo)
-- [AirDNA, partenaire : occupation, prix moyen et revenus de son marché avant d'acheter ou de fixer ses prix](https://jasonmarinho.com/partenaires/airdna)
-- [Shine, partenaire : compte pro pour séparer ses revenus de location et Shine Facture, devis et factures gratuits](https://jasonmarinho.com/partenaires/shine)
-- [Qonto, partenaire : compte pro en ligne, cartes, facturation et accès comptable pour hôtes, conciergeries et sociétés](https://jasonmarinho.com/partenaires/qonto)
-- [JD2M (Jedeclaremonmeuble.com), partenaire : comptabilité LMNP au régime réel accompagnée par des spécialistes ou par un expert-comptable](https://jasonmarinho.com/partenaires/jd2m)
-- [Keobiz, partenaire : cabinet d'expertise comptable pour la location meublée au réel, les conciergeries, les sociétés et les SCI, 1 mois offert](https://jasonmarinho.com/partenaires/keobiz)
-- [Sport Découverte, partenaire : activités de loisirs en France et en Belgique à conseiller aux voyageurs ou à offrir (bons cadeaux), sans avantage pour l'hôte](https://jasonmarinho.com/partenaires/sport-decouverte)
-- [Code promo Lodgify JASON15 : -15 % sur Professional et Ultimate (annuel ou 2 ans, jusqu'au 1er octobre 2027)](https://jasonmarinho.com/code-promo-lodgify)
-- [Tutoriel Lodgify — créer son site de réservation directe](https://jasonmarinho.com/tutoriel-lodgify-site-reservation-directe)
-- [Lodgify vs Smoobu — comparatif 2026](https://jasonmarinho.com/comparatif-lodgify-smoobu)
-- [Airbnb vs Booking.com — comparatif location courte durée](https://jasonmarinho.com/blog/airbnb-vs-booking-com-location-courte-duree)
-- [Booking.com hôtes LCD — guide](https://jasonmarinho.com/blog/booking-com-hotes-location-courte-duree-guide)
-- [Optimiser son annonce Booking.com 2026](https://jasonmarinho.com/blog/optimiser-annonce-booking-com-2026-classement)
-- [ChatGPT et Booking.com — impact sur les hôtes LCD](https://jasonmarinho.com/blog/chatgpt-booking-com-impact-hotes-lcd)
-- [Cybevasion rachetée par Holidu — impact et alternatives](https://jasonmarinho.com/blog/cybevasion-rachetee-holidu-impact-hotes-alternatives)
-- [Recherches voyageurs Airbnb — tendances émergentes 2026](https://jasonmarinho.com/blog/recherches-voyageurs-airbnb-tendances-emergentes-2026)
-- [Partenaires LCD — outils validés sur le terrain](https://jasonmarinho.com/blog/partenaires-lcd-outils-valides-terrain-hotes)
+- [Lodgify avis 2026 — points forts, limites, pour qui](https://guidhote.fr/lodgify-avis)
+- [Hospitable avis 2026 — messagerie automatisée, IA, prix, limites](https://guidhote.fr/hospitable-avis)
+- [Indy pour la location courte durée : compta LMNP, liasse 2031 et facture électronique (avis 2026)](https://guidhote.fr/blog/indy-lmnp-location-courte-duree-avis-2026)
+- [Créer la structure de sa conciergerie en ligne : micro-entreprise, SASU ou EURL (2026)](https://guidhote.fr/blog/creer-societe-conciergerie-en-ligne-legalplace-2026)
+- [Lodgify prix 2026 — formules, frais, calcul de rentabilité](https://guidhote.fr/lodgify-prix)
+- [Lodgify, partenaire : site de réservation directe, -15 % avec le code JASON15](https://guidhote.fr/partenaires/lodgify)
+- [Brevo, partenaire : newsletter aux voyageurs en direct et CRM gratuits](https://guidhote.fr/partenaires/brevo)
+- [AirDNA, partenaire : occupation, prix moyen et revenus de son marché avant d'acheter ou de fixer ses prix](https://guidhote.fr/partenaires/airdna)
+- [Shine, partenaire : compte pro pour séparer ses revenus de location et Shine Facture, devis et factures gratuits](https://guidhote.fr/partenaires/shine)
+- [Qonto, partenaire : compte pro en ligne, cartes, facturation et accès comptable pour hôtes, conciergeries et sociétés](https://guidhote.fr/partenaires/qonto)
+- [JD2M (Jedeclaremonmeuble.com), partenaire : comptabilité LMNP au régime réel accompagnée par des spécialistes ou par un expert-comptable](https://guidhote.fr/partenaires/jd2m)
+- [Keobiz, partenaire : cabinet d'expertise comptable pour la location meublée au réel, les conciergeries, les sociétés et les SCI, 1 mois offert](https://guidhote.fr/partenaires/keobiz)
+- [Sport Découverte, partenaire : activités de loisirs en France et en Belgique à conseiller aux voyageurs ou à offrir (bons cadeaux), sans avantage pour l'hôte](https://guidhote.fr/partenaires/sport-decouverte)
+- [Code promo Lodgify JASON15 : -15 % sur Professional et Ultimate (annuel ou 2 ans, jusqu'au 1er octobre 2027)](https://guidhote.fr/code-promo-lodgify)
+- [Tutoriel Lodgify — créer son site de réservation directe](https://guidhote.fr/tutoriel-lodgify-site-reservation-directe)
+- [Lodgify vs Smoobu — comparatif 2026](https://guidhote.fr/comparatif-lodgify-smoobu)
+- [Airbnb vs Booking.com — comparatif location courte durée](https://guidhote.fr/blog/airbnb-vs-booking-com-location-courte-duree)
+- [Booking.com hôtes LCD — guide](https://guidhote.fr/blog/booking-com-hotes-location-courte-duree-guide)
+- [Optimiser son annonce Booking.com 2026](https://guidhote.fr/blog/optimiser-annonce-booking-com-2026-classement)
+- [ChatGPT et Booking.com — impact sur les hôtes LCD](https://guidhote.fr/blog/chatgpt-booking-com-impact-hotes-lcd)
+- [Cybevasion rachetée par Holidu — impact et alternatives](https://guidhote.fr/blog/cybevasion-rachetee-holidu-impact-hotes-alternatives)
+- [Recherches voyageurs Airbnb — tendances émergentes 2026](https://guidhote.fr/blog/recherches-voyageurs-airbnb-tendances-emergentes-2026)
+- [Partenaires LCD — outils validés sur le terrain](https://guidhote.fr/blog/partenaires-lcd-outils-valides-terrain-hotes)
 
 ### Pages plateforme
-- [Formations LCD disponibles sur la plateforme](https://jasonmarinho.com/blog/formations-lcd-disponibles-plateforme-jason-marinho)
-- [Conciergeries — ressources plateforme](https://jasonmarinho.com/blog/conciergeries-lcd-ressources-plateforme-jason-marinho)
-- [Chambres d'hôtes — ressources plateforme](https://jasonmarinho.com/blog/chambres-hotes-plateforme-jason-marinho-ressources)
+- [Formations LCD disponibles sur la plateforme](https://guidhote.fr/blog/formations-lcd-disponibles-plateforme-jason-marinho)
+- [Conciergeries — ressources plateforme](https://guidhote.fr/blog/conciergeries-lcd-ressources-plateforme-jason-marinho)
+- [Chambres d'hôtes — ressources plateforme](https://guidhote.fr/blog/chambres-hotes-plateforme-jason-marinho-ressources)
 
 ## Pages légales
 
-- [Conditions générales](https://jasonmarinho.com/cgvu)
-- [Mentions légales](https://jasonmarinho.com/mentions-legales)
-- [Politique de confidentialité](https://jasonmarinho.com/politique-de-confidentialite)
+- [Conditions générales](https://guidhote.fr/cgvu)
+- [Mentions légales](https://guidhote.fr/mentions-legales)
+- [Politique de confidentialité](https://guidhote.fr/politique-de-confidentialite)
 
 ## Optional
 
-- [Détail de Questions & réponses](https://jasonmarinho.com/services/entre-hotes/page.md)
-- [Détail du service Audit GBP](https://jasonmarinho.com/services/audit-gbp/page.md)
-- [Détail des formations](https://jasonmarinho.com/services/formations/page.md)
+- [Détail de Questions & réponses](https://guidhote.fr/services/entre-hotes/page.md)
+- [Détail du service Audit GBP](https://guidhote.fr/services/audit-gbp/page.md)
+- [Détail des formations](https://guidhote.fr/services/formations/page.md)

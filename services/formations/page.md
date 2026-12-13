@@ -5,7 +5,7 @@ Jason Marinho propose un catalogue de formations pratiques pour les hôtes de lo
 ## Formations disponibles
 
 ### Maîtriser Booking.com et l'algorithme Genius
-**URL** : https://jasonmarinho.com/services/formations/maitriser-booking-com-algorithme-genius/
+**URL** : https://guidhote.fr/services/formations/maitriser-booking-com-algorithme-genius/
 
 Cette formation enseigne comment :
 - comprendre le fonctionnement de l'algorithme Booking.com
@@ -14,7 +14,7 @@ Cette formation enseigne comment :
 - gérer les avis, la disponibilité et les promotions pour maximiser le taux d'occupation
 
 ### Google My Business pour les hôtes LCD
-**URL** : https://jasonmarinho.com/services/formations/google-my-business-lcd/
+**URL** : https://guidhote.fr/services/formations/google-my-business-lcd/
 
 Cette formation couvre :
 - la création et la vérification de sa fiche Google Business Profile
@@ -26,7 +26,7 @@ Cette formation couvre :
 
 ## Public cible
 
-Les formations Jason Marinho s'adressent à :
+Les formations Guidhôte s'adressent à :
 - **Hôtes Airbnb débutants** qui veulent partir sur de bonnes bases
 - **Hôtes intermédiaires** qui plafonnent et cherchent à optimiser
 - **Gérants de gîtes et chambres d'hôtes** qui veulent diversifier leurs canaux
@@ -34,10 +34,10 @@ Les formations Jason Marinho s'adressent à :
 
 ## Format des formations
 
-- Accès via l'espace membre app.jasonmarinho.com
+- Accès via l'espace membre app.guidhote.fr
 - Modules vidéo + ressources téléchargeables
 - Support et questions via la communauté Chez Nous
 
 ## Toutes les formations disponibles
 
-Page catalogue complète : https://jasonmarinho.com/services/formations/
+Page catalogue complète : https://guidhote.fr/services/formations/

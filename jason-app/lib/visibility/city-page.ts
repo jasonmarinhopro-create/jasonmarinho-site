@@ -109,12 +109,12 @@ export function cityLabel(slug: string): string {
   return VILLES_GEO.find(v => v.slug === slug)?.nom ?? slug.charAt(0).toUpperCase() + slug.slice(1)
 }
 
-/** Chemin d'une adresse de référent interne (https://jasonmarinho.com/x?y → /x), sinon null */
+/** Chemin d'une adresse de référent interne (https://guidhote.fr/x?y → /x), sinon null */
 export function internalReferrerPath(referrer: string | null | undefined): string | null {
   if (!referrer) return null
   try {
     const u = new URL(referrer)
-    if (!/(^|\.)jasonmarinho\.com$/.test(u.hostname)) return null
+    if (!/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(u.hostname)) return null // ancien-domaine
     return u.pathname.replace(/\/+$/, '') || '/'
   } catch { return null }
 }

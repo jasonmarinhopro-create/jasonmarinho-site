@@ -23,7 +23,7 @@ import { villeCasse } from '@/lib/pros/fiche-vitrine'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 
 const log = logger('lib/pros/fiche-core')
-const APP_URL = 'https://app.jasonmarinho.com'
+const APP_URL = 'https://app.guidhote.fr'
 
 export type Target = { proId: string; isAdminEdit: boolean }
 export type Res = { success?: boolean; error?: string }

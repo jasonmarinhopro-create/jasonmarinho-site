@@ -102,7 +102,7 @@ export function demandeAvisEmail(o: { hoteNom: string; proNom: string; proKind: 
     bouton(o.lien, 'Donner mon avis'),
     `<p style="margin:0;font-family:${EMAIL_SANS};font-size:13px;line-height:1.6;color:${C.soft};">Ton avis paraît sur la fiche de ${escHtml(o.proNom)} avec ton prénom et l’initiale de ton nom, et la mention « ${escHtml(MENTION_AVIS)} ».${o.relance ? ' C’est le dernier rappel, promis.' : ''}</p>`,
   ].join('')
-  const html = buildEmail({ preview: 'Une note, un mot si tu veux : une minute.', etiquette: 'Ton avis', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as confirmé une mise en relation sur jasonmarinho.com.'), track: 'demande-hote' })
+  const html = buildEmail({ preview: 'Une note, un mot si tu veux : une minute.', etiquette: 'Ton avis', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as confirmé une mise en relation sur guidhote.fr.'), track: 'demande-hote' })
   const text = `Bonjour ${prenom},\n\nComment s’est passée ta mission avec ${o.proNom} ? Ton avis : ${o.lien}\n\nNe plus recevoir ces e-mails : ${o.desinscriptionUrl}`
   return { subject, html, text }
 }
@@ -111,7 +111,7 @@ export function nouvelAvisProEmail(o: { proPrenom: string; note: number; comment
   const subject = `Nouvel avis vérifié : ${o.note} sur 5`
   const stars = '&#9733;'.repeat(o.note) + '&#9734;'.repeat(5 - o.note)
   const body = [
-    p(`Bonjour ${escHtml(o.proPrenom)}, ${escHtml(o.auteur)} vient de laisser un avis sur ta fiche, après une mission obtenue via jasonmarinho.com.`),
+    p(`Bonjour ${escHtml(o.proPrenom)}, ${escHtml(o.auteur)} vient de laisser un avis sur ta fiche, après une mission obtenue via guidhote.fr.`),
     `<div style="margin:0 0 18px;padding:16px 18px;border:1px solid ${C.line};border-radius:14px;"><div style="font-size:20px;color:#C99A1E;letter-spacing:2px;">${stars}</div>${o.commentaire ? `<div style="margin-top:8px;font-family:${EMAIL_SERIF};font-size:16px;font-style:italic;line-height:1.6;color:${C.ink};">${escHtml(o.commentaire).replace(/\n/g, '<br>')}</div>` : ''}<div style="margin-top:8px;font-family:${EMAIL_SANS};font-size:13px;color:${C.soft};">${escHtml(o.auteur)}</div></div>`,
     p('Tu peux y répondre publiquement une fois, depuis ton espace. Un avis ne se modifie pas et ne se supprime pas ; s’il te semble abusif, signale-le : je le relis moi-même.'),
     bouton(o.espaceUrl, 'Répondre à l’avis'),

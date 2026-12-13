@@ -159,8 +159,8 @@ export async function GET(req: NextRequest) {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Jason Marinho//Calendrier//FR',
-    'X-WR-CALNAME:Calendrier Jason Marinho',
+    'PRODID:-//Guidhôte//Calendrier//FR',
+    'X-WR-CALNAME:Calendrier Guidhôte',
     'X-WR-TIMEZONE:Europe/Paris',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
@@ -173,7 +173,7 @@ export async function GET(req: NextRequest) {
   for (const c of activeContracts) {
     if (c.date_arrivee) {
       lines.push('BEGIN:VEVENT')
-      lines.push(`UID:arr-${c.id}@jasonmarinho.com`)
+      lines.push(`UID:arr-${c.id}@guidhote.fr`)
       lines.push(`DTSTAMP:${stamp}`)
       lines.push(`DTSTART;VALUE=DATE:${icalDate(c.date_arrivee)}`)
       lines.push(`DTEND;VALUE=DATE:${nextDay(c.date_arrivee)}`)
@@ -182,7 +182,7 @@ export async function GET(req: NextRequest) {
     }
     if (c.date_depart) {
       lines.push('BEGIN:VEVENT')
-      lines.push(`UID:dep-${c.id}@jasonmarinho.com`)
+      lines.push(`UID:dep-${c.id}@guidhote.fr`)
       lines.push(`DTSTAMP:${stamp}`)
       lines.push(`DTSTART;VALUE=DATE:${icalDate(c.date_depart)}`)
       lines.push(`DTEND;VALUE=DATE:${nextDay(c.date_depart)}`)
@@ -200,7 +200,7 @@ export async function GET(req: NextRequest) {
       : 'Voyageur'
     const logement = (s as any).logement ?? 'Logement'
     lines.push('BEGIN:VEVENT')
-    lines.push(`UID:sejour-${(s as any).id}@jasonmarinho.com`)
+    lines.push(`UID:sejour-${(s as any).id}@guidhote.fr`)
     lines.push(`DTSTAMP:${stamp}`)
     lines.push(`DTSTART;VALUE=DATE:${icalDate((s as any).date_arrivee)}`)
     // date_depart est déjà la date de check-out → exclusive, pas de +1
@@ -220,7 +220,7 @@ export async function GET(req: NextRequest) {
 
   for (const e of exportableIcalEvents) {
     lines.push('BEGIN:VEVENT')
-    lines.push(`UID:imported-${e.id}@jasonmarinho.com`)
+    lines.push(`UID:imported-${e.id}@guidhote.fr`)
     lines.push(`DTSTAMP:${stamp}`)
     if (e.start_time) {
       lines.push(`DTSTART;TZID=Europe/Paris:${icalDT(e.start_date, e.start_time)}`)

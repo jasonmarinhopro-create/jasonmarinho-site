@@ -173,7 +173,7 @@ export default async function EmailsPage({ searchParams }: { searchParams?: { ap
           <li><strong>Envoyés, arrivés, rejetés, spam</strong> : Resend prévient l&apos;app à chaque étape. Aucune ouverture n&apos;est suivie : la CNIL demande un consentement pour ça (recommandation du 12/03/2026), et les chiffres seraient faussés par Apple Mail.</li>
           <li><strong>Clics</strong> : comptés par bouton, sans savoir qui a cliqué. Les liens de connexion, de contrat et de devis ne passent jamais par le compteur. Les antivirus de messagerie qui testent les liens peuvent ajouter quelques clics.</li>
           <li><strong>Adresses</strong> : gardées seulement pour un rejet ou un signalement, pour que tu saches quoi corriger. Jamais celle d&apos;un voyageur ni d&apos;un client d&apos;un pro. Tout est effacé au bout de 13 mois.</li>
-          {!webhookConfigured && <li><strong>À brancher</strong> : dans Resend, Webhooks, ajouter <code>https://app.jasonmarinho.com/api/webhooks/resend</code> (événements sent, delivered, bounced, complained, delivery_delayed, failed), puis mettre son secret de signature dans la variable Vercel <code>RESEND_WEBHOOK_SECRET</code> du dashboard.</li>}
+          {!webhookConfigured && <li><strong>À brancher</strong> : dans Resend, Webhooks, ajouter <code>https://app.guidhote.fr/api/webhooks/resend</code> (événements sent, delivered, bounced, complained, delivery_delayed, failed), puis mettre son secret de signature dans la variable Vercel <code>RESEND_WEBHOOK_SECRET</code> du dashboard.</li>}
         </ul>
       </section>
     </div>

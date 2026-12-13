@@ -228,7 +228,7 @@ function ThemeCard({ t }: { t: CityThemeItem }) {
         </span>
         <strong style={{ fontSize: 14.5, color: 'var(--text)' }}>{t.label}</strong>
         <PlacePill place={t.place} size="sm" />
-        <a href={`https://jasonmarinho.com${t.path}`} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 700, color: ACCENT, textDecoration: 'none' }}>
+        <a href={`https://guidhote.fr${t.path}`} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 700, color: ACCENT, textDecoration: 'none' }}>
           Voir la page <ArrowSquareOut size={13} weight="bold" />
         </a>
       </div>

@@ -4,7 +4,7 @@
 
 export default {
   // ── Identifiant ─────────────────────────────────────────────────────────────
-  slug: 'mon-article-exemple',          // URL : jasonmarinho.com/blog/mon-article-exemple
+  slug: 'mon-article-exemple',          // URL : guidhote.fr/blog/mon-article-exemple
 
   // ── SEO ──────────────────────────────────────────────────────────────────────
   title: 'Titre complet pour le H1 et la balise <title>',

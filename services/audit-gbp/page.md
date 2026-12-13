@@ -1,6 +1,6 @@
 # Audit express de la fiche Google
 
-L'**audit express de la fiche Google** est un outil gratuit et sans compte de jasonmarinho.com. L'hôte colle le lien Google Maps de son logement, ou écrit son nom et sa ville, et obtient une note sur 100 avec la liste de ce qu'il faut corriger en premier.
+L'**audit express de la fiche Google** est un outil gratuit et sans compte de guidhote.fr. L'hôte colle le lien Google Maps de son logement, ou écrit son nom et sa ville, et obtient une note sur 100 avec la liste de ce qu'il faut corriger en premier.
 
 ## Ce que l'audit express note
 
@@ -17,7 +17,7 @@ De l'accès officiel que Google donne aux fiches publiques. L'outil ne se connec
 
 ## Ce que l'audit express ne voit pas
 
-Les posts, les réponses aux avis, les questions-réponses et la description ne sont pas lisibles par cet accès. L'**audit complet en 24 points**, dans l'espace membre gratuit (app.jasonmarinho.com), les couvre et garde l'historique des audits pour suivre ses progrès.
+Les posts, les réponses aux avis, les questions-réponses et la description ne sont pas lisibles par cet accès. L'**audit complet en 24 points**, dans l'espace membre gratuit (app.guidhote.fr), les couvre et garde l'historique des audits pour suivre ses progrès.
 
 ## Limites
 
@@ -25,4 +25,4 @@ L'audit express est limité à 30 audits par jour pour rester dans la part gratu
 
 ## Lien
 
-https://jasonmarinho.com/services/audit-gbp
+https://guidhote.fr/services/audit-gbp

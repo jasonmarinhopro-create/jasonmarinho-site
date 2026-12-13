@@ -2,7 +2,7 @@
 // Permet d'enrichir l'expérience apprenant en croisant avec le contenu blog
 // et de proposer une suite logique d'apprentissage.
 
-const BLOG_BASE = 'https://jasonmarinho.com/blog/'
+const BLOG_BASE = 'https://guidhote.fr/blog/'
 
 export interface RelatedArticle {
   label: string

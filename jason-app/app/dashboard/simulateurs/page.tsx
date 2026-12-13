@@ -5,7 +5,7 @@ import { getDashboardPrefill, type LogementPrefill as PrefillType } from '@/lib/
 import SimulateursUI from './SimulateursUI'
 import OnboardingTour, { SIMULATEURS_STEPS } from '../OnboardingTour'
 
-export const metadata = { title: 'Simulateurs LCD, Jason Marinho' }
+export const metadata = { title: 'Simulateurs LCD, Guidhôte' }
 export const dynamic = 'force-dynamic'
 
 // Re-export pour compatibilité avec les composants enfants qui importaient

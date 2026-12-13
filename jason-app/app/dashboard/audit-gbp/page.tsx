@@ -8,7 +8,7 @@ import AuditGbpView from './AuditGbpView'
 // lancés à la demande puis statiques. La page se rafraîchit automatiquement
 // après chaque mutation (server action → revalidatePath).
 export const revalidate = 60
-export const metadata = { title: 'Audit GBP, Jason Marinho' }
+export const metadata = { title: 'Audit GBP, Guidhôte' }
 
 
 interface PageProps {

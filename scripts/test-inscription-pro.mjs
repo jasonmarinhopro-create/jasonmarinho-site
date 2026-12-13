@@ -7,8 +7,8 @@
 import { chromium } from 'playwright'
 import { writeFileSync, mkdirSync } from 'node:fs'
 
-const SITE = 'https://jasonmarinho.com'
-const APP = 'https://app.jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
+const APP = 'https://app.guidhote.fr'
 const SUPA = process.env.SUPABASE_URL
 const KEY = process.env.SERVICE_KEY
 if (!SUPA || !KEY) { console.error('Variables manquantes'); process.exit(1) }

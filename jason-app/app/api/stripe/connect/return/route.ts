@@ -5,7 +5,7 @@ import { createClient as createUserClient } from '@/lib/supabase/server'
 import { logger } from '@/lib/logger'
 const log = logger('api/stripe/connect/return')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // GET /api/stripe/connect/return?account_id=acct_xxx
 // Stripe redirige ici après l'onboarding Express.

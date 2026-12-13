@@ -34,7 +34,7 @@ export function cleanReply(raw: string | null | undefined): string | null {
   if (/—/.test(text)) return null
   if (/\p{Extended_Pictographic}/u.test(text)) return null
   const links = text.match(/https?:\/\/[^\s)]+/g) ?? []
-  if (links.some(l => !/^https:\/\/(app\.)?jasonmarinho\.com(\/|$)/.test(l))) return null
+  if (links.some(l => !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(l))) return null
   return text
 }
 

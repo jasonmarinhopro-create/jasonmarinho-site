@@ -55,7 +55,7 @@ export function parseRss(xml: string): NlArticle[] {
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const tag = (t: string) => decode(m[1].match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1] ?? '')
     const link = tag('link')
-    if (!/^https:\/\/jasonmarinho\.com\//.test(link)) continue
+    if (!/^https:\/\/guidhote\.fr\//.test(link)) continue
     const category = tag('category')
     items.push({ title: tag('title'), link, description: tag('description'), pubDate: tag('pubDate'), ...(category ? { category } : {}) })
   }
@@ -150,7 +150,7 @@ export function buildNewsletter(input: { parisDate: string; actus: NlActu[]; art
     category: categoryLabel(a.category),
     title: nb(a.title),
     summary: nb(firstSentences(a.summary ?? '', len)),
-    url: withUtm(a.source_url && /^https?:\/\//.test(a.source_url) ? a.source_url : 'https://app.jasonmarinho.com/dashboard/actualites', campaign),
+    url: withUtm(a.source_url && /^https?:\/\//.test(a.source_url) ? a.source_url : 'https://app.guidhote.fr/dashboard/actualites', campaign),
     source: hostOf(a.source_url),
   })
 

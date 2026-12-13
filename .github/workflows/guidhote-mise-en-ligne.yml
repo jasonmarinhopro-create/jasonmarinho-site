@@ -3,8 +3,8 @@ name: "Guidhôte : mise en ligne"
 # Construit les images du site et de l'app, les range dans GitHub (GHCR) et les
 # met en ligne sur le serveur OVH. Si la nouvelle version ne démarre pas, le
 # serveur remet tout seul la précédente.
-# Déclencheurs : à la main (Actions > Run workflow), chaque nuit, quand
-# deploy/guidhote/ change, et par l'app (reconstruction du site après une
+# Déclencheurs : à la main (Actions > Run workflow), chaque nuit, à chaque
+# push sur main (sauf documentation), et par l'app (reconstruction du site après une
 # fiche pro publiée : entrée cible=site).
 # Mode (fichier deploy/guidhote/mode) : « essai » = guidhote.fr bloqué à
 # l'indexation et aucune tâche planifiée ; « production » après la bascule.
@@ -17,9 +17,11 @@ on:
       raison: { description: 'Pourquoi (facultatif)', default: '', required: false }
   schedule:
     - cron: '41 2 * * *'
+  # Depuis la bascule, chaque modification du site ou de l'app est mise en ligne
+  # (comme le faisait Vercel) ; la documentation seule ne déclenche rien.
   push:
     branches: [main]
-    paths: ['deploy/guidhote/**', '.github/workflows/guidhote-mise-en-ligne.yml']
+    paths-ignore: ['docs/**', '**.md']
 
 concurrency: { group: guidhote-mise-en-ligne, cancel-in-progress: false }
 permissions: { contents: read, packages: write }

@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server'
 import AdminQG, { type QGTab } from './AdminQG'
 import { loadDemandesQG } from './demandes-load'
 
-export const metadata = { title: 'QG Admin, Jason Marinho' }
+export const metadata = { title: 'QG Admin, Guidhôte' }
 export const dynamic = 'force-dynamic'
 
 const TABS: QGTab[] = ['hotes', 'driing', 'reports', 'suggestions']

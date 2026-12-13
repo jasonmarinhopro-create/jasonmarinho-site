@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ShareNetwork, Copy, Check, DownloadSimple, QrCode } from '@phosphor-icons/react/dist/ssr'
 
 interface Props {
-  /** URL publique complète de la fiche (jasonmarinho.com/annuaires/…/slug) */
+  /** URL publique complète de la fiche (guidhote.fr/annuaires/…/slug) */
   url: string
   /** Nom affiché dans le partage natif */
   displayName: string
@@ -63,7 +63,7 @@ export default function ShareFicheBlock({ url, displayName, compact }: Props) {
   async function share() {
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${displayName}, annuaire LCD Jason Marinho`, url })
+        await navigator.share({ title: `${displayName}, annuaire LCD Guidhôte`, url })
         return
       } catch { /* annulé par l'utilisateur */ }
     }

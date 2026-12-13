@@ -17,7 +17,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const DRY = process.argv.includes('--dry-run')
 
-const BASE_URL = 'https://jasonmarinho.com'
+const BASE_URL = 'https://guidhote.fr'
 
 function readTitle(html) {
   const m = html.match(/<title>([^<]+)<\/title>/i)

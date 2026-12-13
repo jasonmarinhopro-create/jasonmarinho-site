@@ -11,7 +11,7 @@ description: "Driing, tarification dynamique, assurance LCD, logiciel de gestion
 
 Le marché des outils pour hôtes LCD est saturé. PMS, channel managers, outils de tarification, assurances spécialisées, solutions de caution digitale... Pour chaque problème, il existe une dizaine de solutions. Et beaucoup de sites de "recommandations" sont en réalité des pages d'affiliation déguisées, les outils recommandés sont ceux qui paient la commission la plus élevée, pas ceux qui sont les plus utiles.
 
-La page [Partenaires](/services/partenaires) de la plateforme Jason Marinho fonctionne différemment.
+La page [Partenaires](/services/partenaires) de la plateforme Guidhôte fonctionne différemment.
 
 ---
 
@@ -69,4 +69,4 @@ Si tu utilises un outil que tu juges vraiment utile et que tu voudrais voir éva
 - Driing est le partenaire principal : réservation directe sans commission, livret d'accueil digital, annuaire de conciergerie.
 - Les prochains partenaires (tarification, assurance, PMS) sont en cours de sélection, ils seront ajoutés une fois validés.
 - Si tu connais un outil sérieux, [contacte Jason](/contact) pour le soumettre à évaluation.
-- Tout est accessible depuis ton [espace membre](https://app.jasonmarinho.com/auth/register), gratuit et sans carte bancaire.
+- Tout est accessible depuis ton [espace membre](https://app.guidhote.fr/auth/register), gratuit et sans carte bancaire.

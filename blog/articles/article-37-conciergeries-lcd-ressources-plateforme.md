@@ -4,14 +4,14 @@ slug: "conciergeries-lcd-ressources-plateforme-jason-marinho"
 category: "Conciergerie"
 date: "2026-03-25"
 readTime: "6 min de lecture"
-description: "Gabarits en volume, vérification voyageurs, communauté de prestataires, formation annonce directe : comment la plateforme Jason Marinho répond aux besoins spécifiques des conciergeries LCD."
+description: "Gabarits en volume, vérification voyageurs, communauté de prestataires, formation annonce directe : comment la plateforme Guidhôte répond aux besoins spécifiques des conciergeries LCD."
 ---
 
 # Conciergeries LCD : les ressources de la plateforme qui font gagner du temps à grande échelle
 
 Gérer 5, 10, 20 logements ou plus, c'est un métier à part entière. Les problèmes d'un hôte individuel se multiplient, les messages, les vérifications, les rotations, les incidents, et la marge d'erreur se réduit à mesure que le volume augmente.
 
-Les ressources de la plateforme Jason Marinho sont pensées pour les hôtes solo, mais elles s'appliquent avec encore plus d'impact dans un contexte de conciergerie.
+Les ressources de la plateforme Guidhôte sont pensées pour les hôtes solo, mais elles s'appliquent avec encore plus d'impact dans un contexte de conciergerie.
 
 ---
 
@@ -69,7 +69,7 @@ Et pour les biens que tu gères, Driing permet de recevoir des réservations dir
 
 ## Comment rejoindre la plateforme
 
-Tout est accessible depuis un [compte membre gratuit](https://app.jasonmarinho.com/auth/register) :
+Tout est accessible depuis un [compte membre gratuit](https://app.guidhote.fr/auth/register) :
 
 - [Gabarits de messages](/ressources/gabarits-messages) à déployer sur l'ensemble des biens gérés
 - [Vérification voyageurs](/services/securite) pour protéger les propriétaires que tu représentes

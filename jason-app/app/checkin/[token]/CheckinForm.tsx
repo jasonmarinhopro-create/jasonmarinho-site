@@ -1302,7 +1302,7 @@ function SignaturePad({ canvasRef, onInk, onClear, clearLabel, invalid }: {
 function Footer() {
   return (
     <p style={s.footer}>
-      Check-in sécurisé · <a href="https://jasonmarinho.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>jasonmarinho.com</a>
+      Check-in sécurisé · <a href="https://guidhote.fr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>guidhote.fr</a>
     </p>
   )
 }

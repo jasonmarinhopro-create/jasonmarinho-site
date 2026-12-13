@@ -11,7 +11,7 @@ import { verifyMemberUnsubToken } from '@/lib/admin/member-unsub'
 import { memberMailSecret } from '@/lib/admin/member-mail-secret'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Désinscription · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Désinscription · Guidhôte', robots: { index: false, follow: false } }
 
 async function emailOf(token: string): Promise<string | null> {
   const userId = verifyMemberUnsubToken(token, memberMailSecret())
@@ -37,11 +37,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {!email ? (
           <>
             <h1 style={s.title}>Lien introuvable</h1>
-            <p style={s.text}>Ce lien n&apos;est plus valable. Pour ne plus recevoir ces messages, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@jasonmarinho.com.</p>
+            <p style={s.text}>Ce lien n&apos;est plus valable. Pour ne plus recevoir ces messages, réponds simplement « stop » à l&apos;e-mail reçu, ou écris à contact@guidhote.fr.</p>
           </>
         ) : ok === '1' ? (
           <>
@@ -51,7 +51,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         ) : (
           <>
             <h1 style={s.title}>Ne plus recevoir ces messages ?</h1>
-            <p style={s.text}>Un clic et <strong>{email}</strong> ne recevra plus les messages d&apos;information de Jason Marinho. Ton compte et les e-mails liés à ton activité (contrats, paiements) ne changent pas.</p>
+            <p style={s.text}>Un clic et <strong>{email}</strong> ne recevra plus les messages d&apos;information de Guidhôte. Ton compte et les e-mails liés à ton activité (contrats, paiements) ne changent pas.</p>
             <form action={unsubscribe}>
               <input type="hidden" name="token" value={token} />
               <button type="submit" style={s.btn}>Me désinscrire</button>

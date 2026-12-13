@@ -473,7 +473,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
         const res = await getContractsBySejour(sj.id)
         const latest = res.contracts?.[0]
         if (latest?.token) {
-          const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+          const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
           window.open(`${APP_URL}/sign/${latest.token}`, '_blank', 'noopener,noreferrer')
           return
         }
@@ -553,7 +553,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   // ── Check-in en ligne (lien public à envoyer au voyageur)
   const [checkinUrl, setCheckinUrl] = useState<string | null>(
     voyageur.checkin_token
-      ? `${typeof window !== 'undefined' ? window.location.origin : 'https://app.jasonmarinho.com'}/checkin/${voyageur.checkin_token}`
+      ? `${typeof window !== 'undefined' ? window.location.origin : 'https://app.guidhote.fr'}/checkin/${voyageur.checkin_token}`
       : null
   )
   const [checkinCopied, setCheckinCopied] = useState(false)

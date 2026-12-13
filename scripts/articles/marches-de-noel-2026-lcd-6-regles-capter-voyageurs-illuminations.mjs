@@ -20,7 +20,7 @@ export default {
           "Reims : annoncé autour du 25 novembre au 27 décembre 2026, dates à confirmer sur le site de la ville.",
           "Paris : plusieurs marchés aux dates différentes, le plus visible (Notre-Dame) étant annoncé du 26 novembre au 27 décembre 2026.",
         ]},
-        { type: 'p', text: "Avant de publier une offre, vérifie la date exacte sur le site officiel de la ville concernée. Pour tenir ton calendrier à jour sans sauter une saison, l'outil de calendrier intégré à la plateforme Jason Marinho permet de visualiser d'un coup les périodes à verrouiller : voir le <a href=\"/services/calendrier\" style=\"color:var(--g);font-weight:500\">calendrier multi-logements de l'espace hôte</a>." },
+        { type: 'p', text: "Avant de publier une offre, vérifie la date exacte sur le site officiel de la ville concernée. Pour tenir ton calendrier à jour sans sauter une saison, l'outil de calendrier intégré à la plateforme Guidhôte permet de visualiser d'un coup les périodes à verrouiller : voir le <a href=\"/services/calendrier\" style=\"color:var(--g);font-weight:500\">calendrier multi-logements de l'espace hôte</a>." },
         { type: 'tip', text: "Bloque tout de suite dans ton agenda deux rappels : la veille de l'ouverture du marché (pour vérifier que ton annonce est bien à jour) et le lundi suivant la première semaine (pour ajuster les tarifs des week-ends restants selon la demande)." },
         { type: 'p', text: "> Sources : site noel.strasbourg.eu, agendas officiels des villes de Colmar, Metz, Reims et Paris, consolidés début novembre 2026. Les dates peuvent encore bouger : la vérification sur le site de la ville reste indispensable." },
       ],
@@ -100,7 +100,7 @@ export default {
       h2: "Ce qu'il faut retenir",
       content: [
         { type: 'p', text: "Les marchés de Noël offrent à ton logement une fenêtre de six semaines de haute demande, qui se décide tôt et se fidélise bien. Mets les dates 2026 sur ton calendrier cette semaine, ajuste titre et photos, fixe tes tarifs par paliers avec une durée minimum de 2 nuits, enrichis ton livret d'un mini-guide marché, pousse tes canaux directs pour éviter la commission, et commence à construire un carnet de voyageurs à relancer en septembre 2027. Dans deux ans, ton logement sera devenu « le logement du marché » pour tes voyageurs fidèles." },
-        { type: 'cta', text: 'Prêt à verrouiller la saison 2026 sans rien oublier ?', button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: 'Prêt à verrouiller la saison 2026 sans rien oublier ?', button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

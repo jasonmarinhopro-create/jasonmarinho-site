@@ -32,9 +32,9 @@ import { cartePro, suiviVue, apercuPhrase, isSuiviToken, type CartePro, type Pro
 import { emailTags } from '@/lib/email/tracking'
 
 const log = logger('demandes')
-const FROM = 'Jason Marinho <notifications@jasonmarinho.com>'
-const SITE = 'https://jasonmarinho.com'
-const APP = 'https://app.jasonmarinho.com'
+const FROM = 'Guidhôte <notifications@guidhote.fr>'
+const SITE = 'https://guidhote.fr'
+const APP = 'https://app.guidhote.fr'
 
 type Pro = ProCandidat & AbonnementPro & { slug: string; full_name: string; pseudo: string | null; email: string; user_id: string | null; portfolio_photos?: unknown; logo_url?: string | null }
 /** Métier de la demande → métier du registre et de contacts_coordonnees */

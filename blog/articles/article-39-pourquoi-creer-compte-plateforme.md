@@ -1,5 +1,5 @@
 ---
-title: "Pourquoi créer un compte gratuit sur la plateforme Jason Marinho dès maintenant"
+title: "Pourquoi créer un compte gratuit sur la plateforme Guidhôte dès maintenant"
 slug: "pourquoi-creer-compte-plateforme-jason-marinho"
 category: "Ressources"
 date: "2026-03-25"
@@ -7,7 +7,7 @@ readTime: "5 min de lecture"
 description: "Ce que tu obtiens immédiatement en créant un compte gratuit : gabarits de messages, vérification voyageurs, communauté LCD, formations. Aucune carte bancaire, accès instantané."
 ---
 
-# Pourquoi créer un compte gratuit sur la plateforme Jason Marinho dès maintenant
+# Pourquoi créer un compte gratuit sur la plateforme Guidhôte dès maintenant
 
 Il y a beaucoup de contenu LCD gratuit sur internet. Ce blog en fait partie. Mais le contenu gratuit a une limite : il t'informe, il ne t'équipe pas.
 
@@ -67,7 +67,7 @@ Tu peux lire son parcours plus en détail sur la page d'accueil du site, ou [le 
 
 L'inscription prend moins de 2 minutes. Aucune carte bancaire requise.
 
-→ **[Créer mon compte gratuit](https://app.jasonmarinho.com/auth/register)**
+→ **[Créer mon compte gratuit](https://app.guidhote.fr/auth/register)**
 
 Une fois connecté, commence par là selon ta situation :
 - Tu veux gagner du temps tout de suite → [Gabarits de messages](/ressources/gabarits-messages)

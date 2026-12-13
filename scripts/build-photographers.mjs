@@ -152,12 +152,12 @@ export function buildFichePage(p) {
   const mShort = metier === 'photo_video' ? 'Photographe & vidéaste' : mLabel
   const opts = readOptions(p.options).map(k => OPTIONS_VISUELLES.find(o => o.key === k))
   // 60 caractères au plus (scripts/lib/seo-texte.mjs, 24/11/2026)
-  const title = titreSeo([`${displayName} · ${mShort} LCD ${p.ville} | Jason Marinho`, `${displayName} · ${mShort} LCD ${p.ville}`, `${displayName} · ${mLabel} LCD ${p.ville}`, `${displayName} · Photographe LCD ${p.ville}`, `${displayName}, ${p.ville}`])
+  const title = titreSeo([`${displayName} · ${mShort} LCD ${p.ville} | Guidhôte`, `${displayName} · ${mShort} LCD ${p.ville}`, `${displayName} · ${mLabel} LCD ${p.ville}`, `${displayName} · Photographe LCD ${p.ville}`, `${displayName}, ${p.ville}`])
   const tarif = fmtTarif(p)
   const optsTxt = opts.length ? ` ${opts.map(o => o.label).join(', ')}.` : ''
   const desc = `${displayName}, ${mLabel.toLowerCase()} spécialisé location courte durée à ${p.ville}${p.zone_couverte ? ' et ' + p.zone_couverte : ''}.${p.specialite ? ' ' + p.specialite + '.' : ''}${optsTxt}${tarif ? ' Tarifs ' + tarif + '.' : ''}`
   const video = videoLink(p.video_url)
-  const canonical = `https://jasonmarinho.com/annuaires/photographes/${p.slug}`
+  const canonical = `https://guidhote.fr/annuaires/photographes/${p.slug}`
   // Page de sa ville (ou de sa zone) : même règle que l'injection des pros
   const g = villeGuide(ROOT, 'photographe-lcd', p.ville, p.zone_couverte)
   // Réseaux et fiche Google (Instagram a déjà son bouton plus haut)
@@ -202,8 +202,8 @@ export function buildFichePage(p) {
 <meta property="og:description" content="${escHtml(desc.slice(0, 200))}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -278,8 +278,8 @@ ${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Annuaire des photographes et vidéastes LCD', item: 'https://jasonmarinho.com/annuaires/photographes' },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+    { '@type': 'ListItem', position: 2, name: 'Annuaire des photographes et vidéastes LCD', item: 'https://guidhote.fr/annuaires/photographes' },
     { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
   ],
 })}
@@ -324,7 +324,7 @@ ${ficheV3Html({
   demandeHref: p.tier === 'gratuit' ? `/trouver-un-pro?metier=photographe${p.ville ? `&ville=${encodeURIComponent(p.ville)}` : ''}` : null,
   besoins,
   placeholder: 'Ville, dates, style recherché, nombre de pièces…',
-  reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=photographer&id=${p.id}`, label: 'Recommande-le aux autres hôtes' },
+  reco: { href: `https://app.guidhote.fr/dashboard/recommander?type=photographer&id=${p.id}`, label: 'Recommande-le aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le guide photo ${deVille(g?.label ?? p.ville)}` } : null,
   annuaire: { href: '/annuaires/photographes', label: 'Tous les photographes et vidéastes' },
   disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
@@ -451,12 +451,12 @@ export function buildAnnuaireListPage(items) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escHtml(cfg.title)}</title>
 <meta name="description" content="${escHtml(cfg.desc)}">
-<link rel="canonical" href="https://jasonmarinho.com/annuaires/photographes">
+<link rel="canonical" href="https://guidhote.fr/annuaires/photographes">
 <meta property="og:title" content="${escHtml(cfg.title)}">
 <meta property="og:description" content="${escHtml(cfg.desc)}">
-<meta property="og:url" content="https://jasonmarinho.com/annuaires/photographes">
+<meta property="og:url" content="https://guidhote.fr/annuaires/photographes">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -606,7 +606,7 @@ ${JSON.stringify({
   '@type': 'CollectionPage',
   name: 'Annuaire des photographes et vidéastes Airbnb et location courte durée',
   description: cfg.desc,
-  url: 'https://jasonmarinho.com/annuaires/photographes',
+  url: 'https://guidhote.fr/annuaires/photographes',
 })}
 </script>
 <script type="application/ld+json">
@@ -671,7 +671,7 @@ ${items.length > 0 ? `<div class="search-empty" id="search-empty">
     <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);line-height:1.25;color:#0F1A0D;margin:0 0 8px">Tes réservations directes, signées et payées</h2>
     <p style="margin:0;font-size:14.5px;line-height:1.65;color:#3D5038">Une fois tes photos faites, l'app t'aide à louer en direct : contrat signé en ligne, loyer payé par carte, caution bloquée, fiche de police préparée. Gratuit pour commencer.</p>
   </div>
-  <a href="https://app.jasonmarinho.com/auth/register" style="flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;background:#004C3F;color:#fff;font-weight:600;font-size:15px;text-decoration:none">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+  <a href="https://app.guidhote.fr/auth/register" style="flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;background:#004C3F;color:#fff;font-weight:600;font-size:15px;text-decoration:none">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
 </section>
 </main>
 
@@ -878,11 +878,11 @@ function villesSectionHtml(prefix, label) {
 function buildSitemap(items) {
   const today = new Date().toISOString().slice(0, 10)
   const urls = [
-    `  <url><loc>https://jasonmarinho.com/annuaires/photographes</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
-    `  <url><loc>https://jasonmarinho.com/devenir-photographe-lcd</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-    `  <url><loc>https://jasonmarinho.com/annuaires/photographes/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/photographes</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
+    `  <url><loc>https://guidhote.fr/devenir-photographe-lcd</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/photographes/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     ...items.map(p => {
-      return `  <url><loc>https://jasonmarinho.com/annuaires/photographes/${p.slug}</loc><lastmod>${(p.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
+      return `  <url><loc>https://guidhote.fr/annuaires/photographes/${p.slug}</loc><lastmod>${(p.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
     }),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>

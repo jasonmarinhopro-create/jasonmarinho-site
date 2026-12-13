@@ -14,7 +14,7 @@ import {
 import { detectInstallPlatform, iosNeedsSafari, androidNeedsBrowser, type InstallOs, type InstallPlatform } from '@/lib/pwa/platform'
 import { canPromptInstall, isAppStandalone, onInstallChange, promptInstall } from '@/lib/pwa/install-client'
 
-const INSTALL_URL = 'https://app.jasonmarinho.com/installer'
+const INSTALL_URL = 'https://app.guidhote.fr/installer'
 
 const TABS: Array<{ key: InstallOs; label: string; Icon: typeof AppleLogo }> = [
   { key: 'ios', label: 'iPhone / iPad', Icon: AppleLogo },
@@ -53,7 +53,7 @@ export default function InstallGuide() {
   if (standalone) {
     return (
       <div style={s.card}>
-        <Done title="L'app est installée sur cet appareil" text="Tu l'ouvres depuis son icône Jason Marinho sur ton écran d'accueil." />
+        <Done title="L'app est installée sur cet appareil" text="Tu l'ouvres depuis son icône Guidhôte sur ton écran d'accueil." />
         <NotifHint />
       </div>
     )
@@ -62,7 +62,7 @@ export default function InstallGuide() {
   if (installed) {
     return (
       <div style={s.card}>
-        <Done title="C'est installé" text="Ferme cette page et ouvre l'app depuis la nouvelle icône Jason Marinho sur ton écran d'accueil." />
+        <Done title="C'est installé" text="Ferme cette page et ouvre l'app depuis la nouvelle icône Guidhôte sur ton écran d'accueil." />
         <NotifHint />
       </div>
     )
@@ -95,7 +95,7 @@ export default function InstallGuide() {
             { icon: <Export size={18} weight="bold" />, title: <>Touche le bouton <b>Partager</b></>, text: 'Le carré avec une flèche vers le haut, en bas de l\'écran (en haut à droite sur iPad). Sur les iPhone à jour, il est dans le menu des trois points, à droite de la barre d\'adresse.', extra: <span style={s.chipRow}><span style={s.chip}><DotsThree size={16} weight="bold" /></span><span style={s.chipOr}>puis</span><span style={s.chip}><Export size={15} weight="bold" /> Partager</span></span> },
             { icon: <PlusSquare size={18} weight="bold" />, title: <>Touche <b>Sur l&apos;écran d&apos;accueil</b></>, text: 'Fais défiler la liste vers le bas : l\'option est souvent tout en bas, sous les apps de partage.' },
             { icon: <Toggle />, title: <>Laisse <b>Ouvrir en tant qu&apos;app web</b> activé, puis touche <b>Ajouter</b></>, text: 'En haut à droite de l\'écran.' },
-            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Jason Marinho sur ton écran d\'accueil. Elle s\'ouvre en plein écran, sans barre d\'adresse : c\'est l\'app. Un ancien raccourci qui ouvre Safari n\'est pas l\'app, tu peux le supprimer.' },
+            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Guidhôte sur ton écran d\'accueil. Elle s\'ouvre en plein écran, sans barre d\'adresse : c\'est l\'app. Un ancien raccourci qui ouvre Safari n\'est pas l\'app, tu peux le supprimer.' },
           ]} />
           {!here && platform.os === 'desktop' && <QrBlock />}
         </>
@@ -121,11 +121,11 @@ export default function InstallGuide() {
           <Steps steps={platform.browser === 'samsung' && here ? [
             { icon: <List size={18} weight="bold" />, title: <>Touche le menu <b>≡</b> en bas à droite</>, text: 'Dans Samsung Internet.' },
             { icon: <PlusSquare size={18} weight="bold" />, title: <>Touche <b>Ajouter la page à</b>, puis <b>Écran d&apos;accueil</b></>, text: 'Si tu vois une icône de téléchargement dans la barre d\'adresse, tu peux aussi la toucher directement.' },
-            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Jason Marinho sur ton écran d\'accueil.' },
+            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Guidhôte sur ton écran d\'accueil.' },
           ] : [
             { icon: <DotsThreeVertical size={18} weight="bold" />, title: <>Touche le menu <b>⋮</b> en haut à droite</>, text: 'Dans Chrome (ou Firefox, Edge).' },
             { icon: <DownloadSimple size={18} weight="bold" />, title: <>Touche <b>Installer l&apos;application</b></>, text: 'Selon le téléphone, c\'est écrit « Ajouter à l\'écran d\'accueil ». Confirme avec « Installer ».' },
-            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Jason Marinho sur ton écran d\'accueil ou dans la liste de tes applications.' },
+            { icon: <AppIcon />, title: <>Ouvre l&apos;app depuis sa nouvelle icône</>, text: 'L\'icône verte Guidhôte sur ton écran d\'accueil ou dans la liste de tes applications.' },
           ]} />
           {!here && platform.os === 'desktop' && <QrBlock />}
         </>
@@ -144,7 +144,7 @@ export default function InstallGuide() {
             </div>
           ) : (
             <Steps steps={[
-              { icon: <DownloadSimple size={18} weight="bold" />, title: <>Chrome ou Edge : l&apos;icône d&apos;installation dans la barre d&apos;adresse</>, text: 'À droite de l\'adresse (un petit écran avec une flèche). Sinon, menu des trois points puis « Installer Jason Marinho » (Edge : « Applications », puis « Installer ce site en tant qu\'application »).' },
+              { icon: <DownloadSimple size={18} weight="bold" />, title: <>Chrome ou Edge : l&apos;icône d&apos;installation dans la barre d&apos;adresse</>, text: 'À droite de l\'adresse (un petit écran avec une flèche). Sinon, menu des trois points puis « Installer Guidhôte » (Edge : « Applications », puis « Installer ce site en tant qu\'application »).' },
               { icon: <AppleLogo size={18} weight="bold" />, title: <>Safari sur Mac : menu <b>Fichier</b>, puis <b>Ajouter au Dock</b></>, text: 'Disponible depuis macOS Sonoma.' },
               { icon: <Warning size={18} weight="bold" />, title: <>Firefox ne sait pas installer d&apos;app sur ordinateur</>, text: 'Utilise Chrome, Edge ou Safari, ou garde simplement l\'onglet en favori.' },
             ]} />
@@ -188,7 +188,7 @@ function OpenElsewhere({ title, text }: { title: string; text: string }) {
         <div style={s.stepText}>{text}</div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }}>
           <button type="button" onClick={copy} style={s.copyBtn}><Copy size={15} weight="bold" /> {copied ? 'Lien copié' : 'Copier le lien'}</button>
-          <span style={s.url}>app.jasonmarinho.com/installer</span>
+          <span style={s.url}>app.guidhote.fr/installer</span>
         </div>
       </div>
     </div>
@@ -223,7 +223,7 @@ function QrBlock({ primary }: { primary?: boolean }) {
         <div style={s.stepText}>
           Ouvre l&apos;appareil photo de ton téléphone et vise ce code, puis touche le lien qui apparaît. Cette page s&apos;ouvre sur ton téléphone avec les bonnes étapes (ou un seul bouton sur Android).
         </div>
-        <div style={{ ...s.url, marginTop: 8 }}>ou tape app.jasonmarinho.com/installer</div>
+        <div style={{ ...s.url, marginTop: 8 }}>ou tape app.guidhote.fr/installer</div>
       </div>
     </div>
   )

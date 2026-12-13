@@ -124,7 +124,7 @@ export const CONTRACT_EMAIL_I18N: Record<EmailLang, {
     tagContract: 'Contrat de location',
     tagPayment: 'Paiement',
     tagDeposit: 'Caution',
-    sentOnBehalf: host => `E-mail envoyé pour le compte de ${host} par Jason Marinho.<br>Pour toute question sur votre séjour, répondez à cet e-mail : il arrive chez votre hôte.`,
+    sentOnBehalf: host => `E-mail envoyé pour le compte de ${host} par Guidhôte.<br>Pour toute question sur votre séjour, répondez à cet e-mail : il arrive chez votre hôte.`,
   },
   pt: {
     inviteSubject: property => `Contrato para assinar, ${property}`,
@@ -179,6 +179,6 @@ export const CONTRACT_EMAIL_I18N: Record<EmailLang, {
     tagContract: 'Contrato de arrendamento',
     tagPayment: 'Pagamento',
     tagDeposit: 'Caução',
-    sentOnBehalf: host => `E-mail enviado em nome de ${host} pela Jason Marinho.<br>Para qualquer questão sobre a sua estadia, responda a este e-mail: chega ao seu anfitrião.`,
+    sentOnBehalf: host => `E-mail enviado em nome de ${host} pela Guidhôte.<br>Para qualquer questão sobre a sua estadia, responda a este e-mail: chega ao seu anfitrião.`,
   },
 }

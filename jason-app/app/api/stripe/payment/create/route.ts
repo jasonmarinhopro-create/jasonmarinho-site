@@ -4,7 +4,7 @@ import { createLoyerCheckout, syncLoyerPayment, LOYER_CONTRACT_COLUMNS } from '@
 import { logger } from '@/lib/logger'
 const log = logger('api/stripe/payment/create')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // POST /api/stripe/payment/create
 // Body: { token }   (token du contrat)

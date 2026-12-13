@@ -4,14 +4,14 @@ slug: "formation-google-my-business-lcd-contenu"
 category: "Visibilité"
 date: "2026-03-25"
 readTime: "5 min de lecture"
-description: "La formation Google My Business pour hôtes LCD disponible sur la plateforme Jason Marinho : 7 modules, 12 leçons, 2h30. Ce qu'elle couvre, à qui elle s'adresse et pourquoi c'est le premier levier à activer."
+description: "La formation Google My Business pour hôtes LCD disponible sur la plateforme Guidhôte : 7 modules, 12 leçons, 2h30. Ce qu'elle couvre, à qui elle s'adresse et pourquoi c'est le premier levier à activer."
 ---
 
 # Formation Google My Business pour la LCD : ce qu'elle contient et pourquoi la suivre
 
 La grande majorité des hôtes LCD ne font pas de Google My Business. Ils sont sur Airbnb, peut-être sur Booking, et c'est tout. Résultat : ils passent à côté d'un flux de voyageurs entiers, ceux qui cherchent un logement directement sur Google, sans passer par une plateforme.
 
-C'est pour ça que la première formation disponible sur la plateforme Jason Marinho est dédiée à Google My Business. Pas à Airbnb, à l'outil gratuit de Google que presque personne n'utilise bien.
+C'est pour ça que la première formation disponible sur la plateforme Guidhôte est dédiée à Google My Business. Pas à Airbnb, à l'outil gratuit de Google que presque personne n'utilise bien.
 
 ---
 
@@ -71,7 +71,7 @@ Cette formation est classée "Débutant" sur la plateforme, mais même les hôte
 
 La formation est disponible sur la page [Formations](/formations). L'accès se fait depuis ton espace membre.
 
-[Crée ton compte](https://app.jasonmarinho.com/auth/register), accède à la formation, et commence le module 1 aujourd'hui. L'accès est à vie, tu reviens quand tu veux, à ton rythme.
+[Crée ton compte](https://app.guidhote.fr/auth/register), accède à la formation, et commence le module 1 aujourd'hui. L'accès est à vie, tu reviens quand tu veux, à ton rythme.
 
 Le support est inclus : si tu as une question après une leçon, tu peux la poser directement depuis la plateforme. Jason répond lui-même.
 

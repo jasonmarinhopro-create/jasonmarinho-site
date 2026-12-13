@@ -107,7 +107,7 @@ export function SiteCard({ today: t, audience, gscError }: { today: TodayData | 
         <div style={c.liveLine}>
           <span style={{ ...c.dot, background: t.liveNow ? '#22A06B' : 'var(--text-3)', animation: t.liveNow ? 'pulse 2s ease-in-out infinite' : undefined }} />
           <span style={{ minWidth: 0, flex: 1 }}>
-            <strong>{plural(t.liveNow, 'personne')}</strong> sur jasonmarinho.com en ce moment{t.liveNow > 0 && livePage ? <>, surtout sur « {livePage} »</> : ''}
+            <strong>{plural(t.liveNow, 'personne')}</strong> sur guidhote.fr en ce moment{t.liveNow > 0 && livePage ? <>, surtout sur « {livePage} »</> : ''}
             <span style={c.muted}> · {nf(t.visitorsToday)} visiteurs et {nf(t.signupsToday)} inscription{t.signupsToday > 1 ? 's' : ''} aujourd&apos;hui</span>
           </span>
           <button type="button" onClick={() => { setRefreshing(true); router.refresh() }} disabled={refreshing} style={c.refresh}>
@@ -138,7 +138,7 @@ export function SiteCard({ today: t, audience, gscError }: { today: TodayData | 
         <div>
           <div style={{ ...c.label, marginBottom: 8 }}>Les pages qui font inscrire</div>
           {d.signupPages.length === 0 ? <span style={c.muted}>Première page inconnue pour les inscrits de cette période.</span> : d.signupPages.map(x => (
-            <a key={x.path} href={`https://jasonmarinho.com${x.path}`} target="_blank" rel="noopener noreferrer" style={{ ...c.srcRow, gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr) 44px', textDecoration: 'none' }}>
+            <a key={x.path} href={`https://guidhote.fr${x.path}`} target="_blank" rel="noopener noreferrer" style={{ ...c.srcRow, gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr) 44px', textDecoration: 'none' }}>
               <span style={{ fontSize: 13.5, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{x.label}</span>
               <span style={c.bar}><i style={{ ...c.barFill, width: `${(x.count / maxPage) * 100}%`, background: 'var(--accent-text)' }} /></span>
               <strong style={c.num}>{nf(x.count)}</strong>

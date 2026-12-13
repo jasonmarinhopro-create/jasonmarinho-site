@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
 
       <main style={s.main}>
         <DocumentPaper doc={doc} seller={seller} logoUrl={(pro?.logo_url as string | null) ?? null} today={today} />
-        <p style={s.powered} className="no-print">Devis créé avec l&apos;outil de devis de Jason Marinho, pour les pros de la location courte durée.</p>
+        <p style={s.powered} className="no-print">Devis créé avec l&apos;outil de devis de Guidhôte, pour les pros de la location courte durée.</p>
       </main>
 
       <style>{`

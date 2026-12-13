@@ -39,7 +39,7 @@ export default function BadgeSiteCard({ metier, ficheUrl, nom }: { metier: Badge
             Colle ce code sur ton site, dans le pied de page ou la page « À propos ». Les hôtes qui te découvrent chez toi voient que tu es référencé, et ce lien aide ta fiche à se faire connaître de Google.
           </p>
         </div>
-        <img src={`https://jasonmarinho.com/badge/${metier}.svg`} alt="Aperçu du badge" width={240} height={72} style={{ display: 'block', maxWidth: '100%', height: 'auto', aspectRatio: '240 / 72', flexShrink: 0, borderRadius: 14 }} />
+        <img src={`https://guidhote.fr/badge/${metier}.svg`} alt="Aperçu du badge" width={240} height={72} style={{ display: 'block', maxWidth: '100%', height: 'auto', aspectRatio: '240 / 72', flexShrink: 0, borderRadius: 14 }} />
       </div>
 
       <label htmlFor={`badge-html-${metier}`} style={s.label}>Code pour ton site</label>

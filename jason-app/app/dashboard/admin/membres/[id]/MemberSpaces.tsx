@@ -77,7 +77,7 @@ export default function MemberSpaces({ plan, host, sejours, voyageurs, pros, isI
               <div style={s.actions}>
                 <Link prefetch={false} href={`${M.espace}?id=${r.id}`} style={s.btn}><Eye size={14} weight="bold" /> Voir sa fiche</Link>
                 {online && (
-                  <a href={`https://jasonmarinho.com${M.fiche(r.slug as string)}`} target="_blank" rel="noopener" style={s.btnGhost}>
+                  <a href={`https://guidhote.fr${M.fiche(r.slug as string)}`} target="_blank" rel="noopener" style={s.btnGhost}>
                     <ArrowSquareOut size={14} weight="bold" /> Sur le site
                   </a>
                 )}

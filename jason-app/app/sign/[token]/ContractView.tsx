@@ -641,10 +641,10 @@ export default function ContractView({
         {/* Footer légal */}
         <div style={footerLegal} className="print-footer">
           <p>
-            {t.footerLine1.split('jasonmarinho.com').map((part, i, arr) => (
+            {t.footerLine1.split('guidhote.fr').map((part, i, arr) => (
               <span key={i}>
                 {part}
-                {i < arr.length - 1 && <a href="https://jasonmarinho.com" style={{ color: '#4a7260' }}>jasonmarinho.com</a>}
+                {i < arr.length - 1 && <a href="https://guidhote.fr" style={{ color: '#4a7260' }}>guidhote.fr</a>}
               </span>
             ))}
           </p>

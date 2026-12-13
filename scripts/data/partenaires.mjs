@@ -252,7 +252,7 @@ export const OUTILS = [
     nom: 'Krossbooking', mono: 'K', couleur: '#0E7490', cats: ['gestion'],
     badge: 'membre', offre: 'Tarif négocié membres',
     desc: 'Channel manager italien avec PMS et moteur de réservation. Réduction réservée aux membres.',
-    liens: [{ label: 'Devenir membre', href: 'https://app.jasonmarinho.com/auth/register' }],
+    liens: [{ label: 'Devenir membre', href: 'https://app.guidhote.fr/auth/register' }],
     // Dans le dashboard, l'hôte est déjà membre : lien vers le site à la place.
     liensApp: [{ label: 'Site officiel', href: 'https://www.krossbooking.com/', externe: true }],
   },

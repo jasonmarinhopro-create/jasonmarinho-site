@@ -79,7 +79,7 @@ export default {
       h2: "Ce qu'il faut retenir",
       content: [
         { type: 'p', text: "Fermer son annonce LCD pour l'hiver, ce n'est pas appuyer sur un bouton. C'est choisir entre blocage de dates (par défaut) et vraie pause (en dernier recours), fixer un prix plancher si tu laisses l'annonce ouverte, protéger ton badge Superhost en gardant ton volume annuel au-dessus des seuils, nettoyer tes signaux avant la coupure, préparer la réouverture 4 à 6 semaines plus tôt que ton envie, et synchroniser toutes tes plateformes au même moment. Le classement que tu as mis une saison à construire mérite 2 heures de préparation en octobre : tu les récupères au printemps." },
-        { type: 'cta', text: "Tu veux garder ton activité LCD vivante tout l'hiver, en remplissant ton calendrier avec de la réservation directe et des voyageurs fidèles ? Crée ton compte gratuit et accède aux gabarits de messages, aux formations et à la communauté d'hôtes.", button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: "Tu veux garder ton activité LCD vivante tout l'hiver, en remplissant ton calendrier avec de la réservation directe et des voyageurs fidèles ? Crée ton compte gratuit et accède aux gabarits de messages, aux formations et à la communauté d'hôtes.", button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

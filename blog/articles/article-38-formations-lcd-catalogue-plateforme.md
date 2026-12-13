@@ -4,12 +4,12 @@ slug: "formations-lcd-disponibles-plateforme-jason-marinho"
 category: "Ressources"
 date: "2026-03-25"
 readTime: "5 min de lecture"
-description: "Tour complet des formations LCD disponibles et à venir sur la plateforme Jason Marinho : Google My Business, annonce directe, acquisition voyageurs. Ce que chacune couvre et à qui elle s'adresse."
+description: "Tour complet des formations LCD disponibles et à venir sur la plateforme Guidhôte : Google My Business, annonce directe, acquisition voyageurs. Ce que chacune couvre et à qui elle s'adresse."
 ---
 
 # Formations LCD disponibles sur la plateforme : ce que tu peux suivre maintenant et ce qui arrive
 
-La plateforme Jason Marinho n'est pas une marketplace de formations avec des dizaines de cours génériques. C'est un catalogue construit progressivement, avec un principe simple : **une formation n'est publiée que quand elle est prête à être actionnée dès la première leçon**.
+La plateforme Guidhôte n'est pas une marketplace de formations avec des dizaines de cours génériques. C'est un catalogue construit progressivement, avec un principe simple : **une formation n'est publiée que quand elle est prête à être actionnée dès la première leçon**.
 
 Voici l'état complet du catalogue, ce qui est disponible aujourd'hui et ce qui arrive.
 
@@ -83,7 +83,7 @@ Les membres inscrits maintenant y auront accès en priorité dès la sortie.
 
 Toutes les formations sont disponibles depuis la page [Formations](/formations) de la plateforme.
 
-L'accès se fait via ton espace membre. [Crée ton compte gratuitement](https://app.jasonmarinho.com/auth/register), sans carte bancaire, et commence dès aujourd'hui.
+L'accès se fait via ton espace membre. [Crée ton compte gratuitement](https://app.guidhote.fr/auth/register), sans carte bancaire, et commence dès aujourd'hui.
 
 En parallèle des formations, tu accèdes à :
 - Les [gabarits de messages](/ressources/gabarits-messages) pour tes communications voyageurs

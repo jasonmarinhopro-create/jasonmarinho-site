@@ -1,4 +1,4 @@
-// Page de réveil (30/09/2026). Le site jasonmarinho.com l'appelle quand un
+// Page de réveil (30/09/2026). Le site guidhote.fr l'appelle quand un
 // visiteur s'apprête à ouvrir son espace (survol de « Mon espace », ou dès le
 // chargement pour un membre déjà venu) : la fonction serveur qui rend les
 // pages est ainsi démarrée avant le clic. Sur l'offre Vercel gratuite, une

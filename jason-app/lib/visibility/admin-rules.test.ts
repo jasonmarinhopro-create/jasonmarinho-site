@@ -39,9 +39,9 @@ describe('aides', () => {
 
 describe('recherches et pages', () => {
   const rows = [
-    { query: 'photographe lyon', page: 'https://jasonmarinho.com/annuaires/photographes/a', clicks: 5, impressions: 100, position: 4 },
-    { query: 'photographe lyon', page: 'https://jasonmarinho.com/photographe-lcd-lyon', clicks: 1, impressions: 200, position: 12 },
-    { query: 'jason marinho', page: 'https://jasonmarinho.com/', clicks: 30, impressions: 40, position: 1 },
+    { query: 'photographe lyon', page: 'https://guidhote.fr/annuaires/photographes/a', clicks: 5, impressions: 100, position: 4 },
+    { query: 'photographe lyon', page: 'https://guidhote.fr/photographe-lcd-lyon', clicks: 1, impressions: 200, position: 12 },
+    { query: 'jason marinho', page: 'https://guidhote.fr/', clicks: 30, impressions: 40, position: 1 },
   ]
   it('page principale d\'une recherche', () => {
     const m = mainPageByQuery(rows)

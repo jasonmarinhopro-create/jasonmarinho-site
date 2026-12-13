@@ -219,7 +219,7 @@ export default function ProStatsView({ data, basePath, previewId }: { data: ProS
         <details style={s.sources}>
           <summary style={s.sourcesSummary}>D&apos;où viennent ces chiffres ?</summary>
           <ul style={s.sourcesList}>
-            <li><strong>Visiteurs, vues, temps de lecture, provenance, écran</strong> : mesurés par le site jasonmarinho.com sur ta fiche et la page de ta ville. Un visiteur = une visite (plusieurs pages vues à la suite comptent pour une personne). Sans cookie, sans nom ni adresse IP.</li>
+            <li><strong>Visiteurs, vues, temps de lecture, provenance, écran</strong> : mesurés par le site guidhote.fr sur ta fiche et la page de ta ville. Un visiteur = une visite (plusieurs pages vues à la suite comptent pour une personne). Sans cookie, sans nom ni adresse IP.</li>
             <li><strong>Clics</strong> : comptés quand un hôte clique sur ton portfolio, ton site ou ton Instagram depuis ta fiche.</li>
             <li><strong>Demandes</strong> : messages envoyés par le formulaire de ta fiche ou par « Trouver un pro », les mêmes que dans Demandes reçues.</li>
             <li><strong>Google</strong> : chiffres de Google Search Console (affichages, clics, place moyenne). Google les donne avec 2 jours de retard et masque les recherches trop rares. Une nouvelle fiche met en général 2 à 4 semaines à apparaître.</li>
@@ -391,7 +391,7 @@ export function ZoneCard({ d }: { d: ProStatsData }) {
   const z = d.zone!
   const lieu = z.portee === 'departement' ? `dans ton département (${z.departementNom})` : `en ${z.regionNom}`
   const metierWord = d.metier === 'photographe' ? 'photographes et vidéastes' : d.metier === 'depannage' ? 'dépannage' : 'ménage'
-  const ask = `https://jasonmarinho.com/chiffres?ville=${encodeURIComponent(z.ville)}#ta-ville`
+  const ask = `https://guidhote.fr/chiffres?ville=${encodeURIComponent(z.ville)}#ta-ville`
   return (
     <StatCard icon={<Buildings size={18} weight="duotone" />} title={z.ville ? `${z.ville} n’a pas encore sa page` : 'Ta ville n’a pas encore sa page'}
       subtitle={`Les pages ${metierWord} les plus proches de toi, ${lieu}`}
@@ -418,7 +418,7 @@ export function CityPageCard({ d }: { d: ProStatsData }) {
   return (
     <StatCard icon={<Buildings size={18} weight="duotone" />} title={`La page « ${d.metier === 'photographe' ? 'Photographe & vidéaste' : d.metier === 'depannage' ? 'Dépannage' : 'Ménage'} à ${c.label} »`}
       subtitle={c.listed ? `Ta fiche y est présentée aux hôtes qui cherchent des ${metierWord} à ${c.label}` : `Ta fiche y sera présentée dès qu'elle sera en ligne`}
-      right={<a href={`https://jasonmarinho.com${c.path}`} target="_blank" rel="noopener noreferrer" style={s.heroLink} className="stats-noprint">Voir la page <ArrowSquareOut size={12} weight="bold" style={{ verticalAlign: '-1px' }} /></a>}>
+      right={<a href={`https://guidhote.fr${c.path}`} target="_blank" rel="noopener noreferrer" style={s.heroLink} className="stats-noprint">Voir la page <ArrowSquareOut size={12} weight="bold" style={{ verticalAlign: '-1px' }} /></a>}>
       <div style={s.gTiles}>
         <div style={s.gTile}>
           <span style={s.gLabel}>Visiteurs de la page</span>

@@ -117,7 +117,7 @@ describe('e-mail aux membres gratuits', () => {
     expect(wakeUpMessage(base, 'inactif').body).not.toMatch(/inscrit\b/)
   })
   it('pied avec la raison et la désinscription', () => {
-    const f = memberMailFooter('https://app.jasonmarinho.com/desinscription/membre/x')
+    const f = memberMailFooter('https://app.guidhote.fr/desinscription/membre/x')
     expect(f).toContain('tu as un compte')
     expect(f).toContain('/desinscription/membre/x')
     expect(f).not.toContain('—')

@@ -138,10 +138,10 @@ function besoinRows(d: DemandeMail, avecVille: boolean): Array<[string, string]>
   ].filter(Boolean)) as Array<[string, string]>
 }
 
-const FOOTER_PRO = `Demande reçue par l’annuaire de ${link('https://jasonmarinho.com', 'jasonmarinho.com')}.<br>Aucune commission : le devis et le paiement se règlent entre toi et l’hôte.`
+const FOOTER_PRO = `Demande reçue par l’annuaire de ${link('https://guidhote.fr', 'guidhote.fr')}.<br>Aucune commission : le devis et le paiement se règlent entre toi et l’hôte.`
 // Offre des pros (06/12/2026, Jason : « précise-le dans l'e-mail à l'hôte ») : aperçus sans coordonnées
 export const NOTE_APERCU_HOTE = 'Tes coordonnées ne vont qu’aux pros qui reçoivent ta demande en entier. Jusqu’à 3 autres pros de ta zone, inscrits gratuitement, peuvent en voir un aperçu sans tes coordonnées (ville, besoin, logement, date) ; s’ils prennent un abonnement dans les 30 jours, ils reçoivent ta demande complète. Une fois ta demande fermée, plus personne ne la reçoit.'
-const FOOTER_HOTE = `${link('https://jasonmarinho.com', 'jasonmarinho.com')} · Location courte durée<br>${escHtml(NOTE_APERCU_HOTE)} ${link('https://jasonmarinho.com/politique-de-confidentialite#demandes', 'Confidentialité')}`
+const FOOTER_HOTE = `${link('https://guidhote.fr', 'guidhote.fr')} · Location courte durée<br>${escHtml(NOTE_APERCU_HOTE)} ${link('https://guidhote.fr/politique-de-confidentialite#demandes', 'Confidentialité')}`
 
 // ── E-mails ──────────────────────────────────────────────────────────
 
@@ -151,8 +151,8 @@ export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean
   const title = `${qui(d)} cherche ${m.un} à ${d.ville}`
   const hote = prenom(d.nom) || 'l’hôte'
   const intro = o.manuel
-    ? `Un hôte a décrit son besoin sur jasonmarinho.com, et Jason Marinho te transmet sa demande.`
-    : `Un hôte vient de décrire son besoin sur jasonmarinho.com. Tu fais partie des 3 pros les plus proches de son logement${o.filtre ? ', parmi ceux qui proposent ce qu’il demande' : ''}.`
+    ? `Un hôte a décrit son besoin sur guidhote.fr, et Jason Marinho te transmet sa demande.`
+    : `Un hôte vient de décrire son besoin sur guidhote.fr. Tu fais partie des 3 pros les plus proches de son logement${o.filtre ? ', parmi ceux qui proposent ce qu’il demande' : ''}.`
   const objet = `Ta demande ${d.metier === 'photographe' ? 'de photographe' : d.metier === 'depannage' ? 'de dépannage' : 'de ménage'} à ${d.ville}`
   const mailto = `mailto:${d.email}?subject=${encodeURIComponent(objet)}`
   // « Je m'en occupe » (26/10/2026) : un clic, sans connexion, et la demande
@@ -182,7 +182,7 @@ export function proEmail(d: DemandeMail, o: { proPrenom: string; manuel: boolean
     '', d.nom, d.email, ...(d.telephone ? [d.telephone] : []),
     '', ...(o.priseUrl ? [`Je m’en occupe : ${o.priseUrl}`, 'La demande est à toi et ne part pas à d’autres pros. Sans signe de ta part sous 48 h, elle part à un autre pro de la zone.'] : [`Demandes reçues : ${o.demandesUrl}`]),
     `Tu peux répondre directement à cet e-mail : ta réponse arrive chez ${hote}.`,
-    '', 'Jason Marinho, jasonmarinho.com',
+    '', 'Jason Marinho, guidhote.fr',
   ].join('\n')
   return { subject: title, text, html: layout({ preview: `${d.logement ? `${d.logement}, ` : ''}${d.quand ? d.quand.toLowerCase() : 'nouvelle demande'} : réponds directement à l’hôte`, etiquette: `Nouvelle demande · ${m.etiquette}`, title, body, footer: FOOTER_PRO, track: 'demande-pro' }) }
 }
@@ -317,8 +317,8 @@ export function apercuProEmail(a: { metier: DemandeMailMetier; etablissement?: s
     `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>`,
     small(escHtml(suite)),
   ].join('')
-  const text = [`Bonjour ${o.proPrenom},`, '', intro, '', title, ...rows.map(([l, v]) => `${l} : ${v}`), '', `Débloquer la demande : ${o.debloquerUrl}`, suite, '', 'Jason Marinho, jasonmarinho.com'].join('\n')
-  return { subject: `Aperçu : ${title}`, text, html: layout({ preview: 'Une demande près de chez toi, à débloquer', etiquette: `Demande verrouillée · ${m.etiquette}`, title, body, footer: 'Demande reçue par l’annuaire de jasonmarinho.com. Aucune commission.', track: 'demande-pro' }) }
+  const text = [`Bonjour ${o.proPrenom},`, '', intro, '', title, ...rows.map(([l, v]) => `${l} : ${v}`), '', `Débloquer la demande : ${o.debloquerUrl}`, suite, '', 'Jason Marinho, guidhote.fr'].join('\n')
+  return { subject: `Aperçu : ${title}`, text, html: layout({ preview: 'Une demande près de chez toi, à débloquer', etiquette: `Demande verrouillée · ${m.etiquette}`, title, body, footer: 'Demande reçue par l’annuaire de guidhote.fr. Aucune commission.', track: 'demande-pro' }) }
 }
 
 /** À Jason : le besoin sans les coordonnées, la suite, le lien vers la fiche du QG */

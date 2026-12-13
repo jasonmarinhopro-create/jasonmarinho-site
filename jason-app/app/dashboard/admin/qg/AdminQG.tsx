@@ -124,7 +124,7 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
   ]
   const current = NAV.find(n => n.key === tab)!
   const SECTION_DESC: Record<Tab, string> = {
-    hotes: 'Chaque besoin décrit sur jasonmarinho.com/trouver-un-pro : à qui il est parti, si les pros l’ont ouvert, et ce que tu peux en faire.',
+    hotes: 'Chaque besoin décrit sur guidhote.fr/trouver-un-pro : à qui il est parti, si les pros l’ont ouvert, et ce que tu peux en faire.',
     driing: 'Les membres qui se sont inscrits par Driing : confirme leur accès (gratuit, promis) ou refuse.',
     reports: 'Signalements publics à modérer, demandes de retrait, puis la console des signalements privés.',
     suggestions: 'Formations et partenaires proposés par les membres.',

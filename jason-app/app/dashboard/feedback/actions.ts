@@ -19,7 +19,7 @@ export async function sendFeedback(type: string, message: string) {
 
   await getResend().emails.send({ tags: emailTags('admin'),
     from: EMAIL_FROM,
-    to:   'contact@jasonmarinho.com',
+    to:   'contact@guidhote.fr',
     ...(user?.email ? { replyTo: user.email } : {}),
     subject: `Feedback, ${typeLabel}`,
     html: buildEmail({

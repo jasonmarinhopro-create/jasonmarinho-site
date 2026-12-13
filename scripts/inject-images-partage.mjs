@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { cle, repli, DOSSIER, ANCIENNE } from './lib/images-partage.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const check = process.argv.includes('--check')
 const IGNORE = new Set(['node_modules', 'jason-app', 'img', 'fonts', 'scripts', 'data', 'docs', 'api', '.git', '.github', '.vercel'])
 
@@ -47,7 +47,7 @@ for (const f of fichiers) {
     .replace(new RegExp(`(<meta property="og:image" content=")${cible}(")`, 'g'), `$1${url}$2`)
     .replace(new RegExp(`(<meta (?:name|property)="twitter:image" content=")${cible}(")`, 'g'), `$1${url}$2`)
     // Image des données structurées (Article, WebPage) : la même que le partage
-    .replace(/("image":\s*")https:\/\/jasonmarinho\.com\/(?:couverture-jason\.webp|img\/partage\/[^"]*\.jpg)(")/g, `$1${url}$2`)
+    .replace(/("image":\s*")https:\/\/guidhote\.fr\/(?:couverture-jason\.webp|img\/partage\/[^"]*\.jpg)(")/g, `$1${url}$2`)
   // Taille déclarée (Facebook l'utilise pour afficher la grande image dès le premier partage)
   if (out.includes(`content="${url}"`)) {
     out = out.replace(/<meta property="og:image:width" content="\d+">/g, '<meta property="og:image:width" content="1200">')

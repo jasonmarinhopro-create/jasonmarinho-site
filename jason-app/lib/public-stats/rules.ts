@@ -1,6 +1,6 @@
 // Chiffres publics de visibilité (13/10/2026, Jason : « beaucoup de gens me
 // disent : puisque c'est payant, j'aimerais m'assurer que vous avez de la
-// visibilité »). Page jasonmarinho.com/chiffres + encart sur les pages de
+// visibilité »). Page guidhote.fr/chiffres + encart sur les pages de
 // ville des pros. Règles pures, testées.
 //
 // Honnêteté avant tout :
@@ -63,7 +63,7 @@ export function videoSummary(rows: PairRow[]): { count: number; impressions: num
 
 export const r1 = (n: number) => Math.round(n * 10) / 10
 
-/** Chemin d'une URL Google (« https://jasonmarinho.com/x/ » → « /x ») */
+/** Chemin d'une URL Google (« https://guidhote.fr/x/ » → « /x ») */
 export function pathOf(url: string): string {
   let p = url
   try { p = new URL(url).pathname } catch { p = url.split(/[?#]/)[0] }

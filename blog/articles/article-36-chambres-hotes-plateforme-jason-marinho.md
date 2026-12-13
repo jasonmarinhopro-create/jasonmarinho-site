@@ -1,13 +1,13 @@
 ---
-title: "Chambres d'hôtes : comment la plateforme Jason Marinho t'aide à développer ton activité"
+title: "Chambres d'hôtes : comment la plateforme Guidhôte t'aide à développer ton activité"
 slug: "chambres-hotes-plateforme-jason-marinho-ressources"
 category: "Ressources"
 date: "2026-03-25"
 readTime: "6 min de lecture"
-description: "Formation, gabarits de messages, vérification voyageurs, communauté LCD : ce que la plateforme Jason Marinho propose concrètement aux propriétaires de chambres d'hôtes pour développer leur activité."
+description: "Formation, gabarits de messages, vérification voyageurs, communauté LCD : ce que la plateforme Guidhôte propose concrètement aux propriétaires de chambres d'hôtes pour développer leur activité."
 ---
 
-# Chambres d'hôtes : comment la plateforme Jason Marinho t'aide à développer ton activité
+# Chambres d'hôtes : comment la plateforme Guidhôte t'aide à développer ton activité
 
 Gérer des chambres d'hôtes, c'est différent de gérer un appartement Airbnb classique. Tu accueilles des voyageurs sous ton propre toit, tu gères une relation de proximité quotidienne, et tu dois jongler entre l'expérience humaine que tes hôtes attendent et les contraintes opérationnelles que ça implique.
 
@@ -71,7 +71,7 @@ Une chambre d'hôtes qui développe la réservation directe économise 15 à 20 
 
 ## Comment accéder à tout ça
 
-Tout est accessible depuis ton [espace membre](https://app.jasonmarinho.com/auth/register), gratuitement.
+Tout est accessible depuis ton [espace membre](https://app.guidhote.fr/auth/register), gratuitement.
 
 - [Gabarits de messages](/ressources/gabarits-messages) pour toutes tes communications voyageurs
 - [Vérification voyageurs](/services/securite) pour vérifier un profil avant d'accepter
@@ -79,4 +79,4 @@ Tout est accessible depuis ton [espace membre](https://app.jasonmarinho.com/auth
 - [Formations](/formations) pour développer ta visibilité et tes réservations directes
 - [Partenaires](/services/partenaires) pour les outils validés sur le terrain
 
-[Crée ton compte gratuit](https://app.jasonmarinho.com/auth/register) et accède immédiatement à l'ensemble de la plateforme.
+[Crée ton compte gratuit](https://app.guidhote.fr/auth/register) et accède immédiatement à l'ensemble de la plateforme.

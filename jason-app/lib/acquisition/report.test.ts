@@ -3,7 +3,7 @@ import { buildProvenance, type MemberRow, type LinkRow } from './report'
 
 const now = new Date('2026-10-10T12:00:00Z')
 const member = (o: Partial<MemberRow>): MemberRow => ({ id: 'm', name: 'Nom', created_at: '2026-10-05T10:00:00Z', acquisition: null, spaces: ['hote'], ...o })
-const link: LinkRow = { id: 'l1', code: 'groupe-hotes-k3f9', label: 'Groupe Hôtes', channel: 'facebook_groupe', destination: 'https://jasonmarinho.com/annuaires/photographes', archived: false, created_at: '2026-10-01T10:00:00Z' }
+const link: LinkRow = { id: 'l1', code: 'groupe-hotes-k3f9', label: 'Groupe Hôtes', channel: 'facebook_groupe', destination: 'https://guidhote.fr/annuaires/photographes', archived: false, created_at: '2026-10-01T10:00:00Z' }
 
 describe('rapport de provenance', () => {
   it('compte les inscriptions par provenance et par espace, sans compter les anciennes', () => {
@@ -43,7 +43,7 @@ describe('rapport de provenance', () => {
     expect(r.recent[0].id).toBe('c')
     expect(r.measuredSince).toBe('2026-08-01T10:00:00Z')
     const l = r.links[0]
-    expect(l).toMatchObject({ clicks: 2, clicksTotal: 3, visitors: 2, lastClick: '2026-10-07T10:00:00Z', channelLabel: 'Groupe Facebook', url: 'https://jasonmarinho.com/l/groupe-hotes-k3f9' })
+    expect(l).toMatchObject({ clicks: 2, clicksTotal: 3, visitors: 2, lastClick: '2026-10-07T10:00:00Z', channelLabel: 'Groupe Facebook', url: 'https://guidhote.fr/l/groupe-hotes-k3f9' })
     expect(l.signups.map(s => s.id)).toEqual(['a'])
     expect(l.target).toContain('utm_campaign=groupe-hotes-k3f9')
   })

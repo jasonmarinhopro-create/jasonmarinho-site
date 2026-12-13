@@ -5,8 +5,8 @@ import InstallGuide from '@/components/pwa/InstallGuide'
 // Page publique (hors connexion) : lien à partager aux hôtes, QR code depuis un
 // ordinateur, bouton « Installer l'app » du menu, de la connexion et du site.
 export const metadata: Metadata = {
-  title: 'Installer l\'app, Jason Marinho',
-  description: 'Installe ton espace Jason Marinho comme une app sur ton téléphone, en quelques secondes.',
+  title: 'Installer l\'app, Guidhôte',
+  description: 'Installe ton espace Guidhôte comme une app sur ton téléphone, en quelques secondes.',
 }
 
 export default function InstallerPage() {
@@ -16,7 +16,7 @@ export default function InstallerPage() {
         <Link href="/dashboard" style={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon-192.png" alt="" width={40} height={40} style={s.logo} />
-          <span>Jason Marinho</span>
+          <span>Guidhôte</span>
         </Link>
 
         <header style={s.head}>
@@ -32,7 +32,7 @@ export default function InstallerPage() {
         <InstallGuide />
 
         <p style={s.foot}>
-          Besoin d&apos;aide ? Écris à <a href="mailto:contact@jasonmarinho.com" style={s.footLink}>contact@jasonmarinho.com</a>.{' '}
+          Besoin d&apos;aide ? Écris à <a href="mailto:contact@guidhote.fr" style={s.footLink}>contact@guidhote.fr</a>.{' '}
           <Link href="/dashboard" style={s.footLink}>Aller à mon espace</Link>
         </p>
       </div>

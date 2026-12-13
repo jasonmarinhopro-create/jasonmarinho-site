@@ -7,7 +7,7 @@ const log = logger('api/stripe/payment/redirect')
 // Jamais en cache : statut de paiement lu à chaque clic
 export const dynamic = 'force-dynamic'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // GET /api/stripe/payment/redirect?token=xxx
 // Crée une Stripe Checkout Session et redirige directement vers Stripe

@@ -28,7 +28,7 @@ const COLONNES = [
     ['/annuaires/depannage', 'Dépannage et maintenance'], ['/devenir-photographe-lcd', 'Devenir photographe ou vidéaste'],
     ['/devenir-prestataire-menage-lcd', 'Devenir prestataire ménage'], ['/pour-qui/depannage', 'Rejoindre le dépannage'],
     ['/chiffres', 'La visibilité en chiffres'],
-  ], plus: ['https://app.jasonmarinho.com/ouverture', 'Mon espace pro →'] },
+  ], plus: ['https://app.guidhote.fr/ouverture', 'Mon espace pro →'] },
   { titre: 'Ressources', liens: [
     ['/blog', 'Blog LCD'], ['/services/guides-lcd', 'Guides LCD'], ['/services/formations', 'Formations'],
     ['/services/actualites', 'Actualités LCD'], ['/services/entre-hotes', 'Questions & réponses'], ['/lexique-lcd', 'Lexique LCD'],
@@ -36,8 +36,8 @@ const COLONNES = [
   ] },
   { titre: 'Entreprise', liens: [
     ['/qui-suis-je', 'Qui suis-je'], ['/tarifs', 'Tarifs'], ['/contact', 'Contact'],
-    ['https://driing.co', 'Driing', 'ext'], ['https://app.jasonmarinho.com', 'Espace membre'],
-    ['https://app.jasonmarinho.com/installer', "Installer l'app"],
+    ['https://driing.co', 'Driing', 'ext'], ['https://app.guidhote.fr', 'Espace membre'],
+    ['https://app.guidhote.fr/installer', "Installer l'app"],
   ] },
 ]
 
@@ -215,7 +215,7 @@ export function footerHtml({ path: p = '', statique = false } = {}) {
     + (c.plus ? `<a href="${c.plus[0]}" class="ft-cat-more">${esc(c.plus[1])}</a>` : '')
     + '</div>').join('')
   return `<footer${statique ? ' class="ft-static"' : ''}><div class="ft-in">`
-    + '<div class="ft-hero"><div class="ft-brand"><a class="ft-brand-logo" href="/"><img src="/marque/signature-jm-h-blanc.svg" alt="Jason Marinho" width="253" height="32" loading="lazy"></a>'
+    + '<div class="ft-hero"><div class="ft-brand"><a class="ft-brand-logo" href="/"><img src="/marque/guidhote-logo-blanc.svg" alt="Guidhôte" width="253" height="32" loading="lazy"></a>'
     + '<p class="ft-brand-desc">Expert LCD et co-fondateur de Driing. J\'aide les hôtes et conciergeries à piloter leur activité avec des chiffres clairs, honnêtement et efficacement.</p>'
     + '<div class="ft-socs"><a href="https://www.linkedin.com/in/jason-driing-location-sanscommission/" target="_blank" rel="noopener" class="ft-soc" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a><a href="https://instagram.com/jason_marinho" target="_blank" rel="noopener" class="ft-soc" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a><a href="https://www.facebook.com/jasonmarinholcd" target="_blank" rel="noopener" class="ft-soc" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a><a href="https://wa.me/33630212592" target="_blank" rel="noopener" class="ft-soc" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a></div></div>'
     + `<div class="ft-cols">${cols}</div></div>`
@@ -226,7 +226,7 @@ export function footerHtml({ path: p = '', statique = false } = {}) {
     + '</div></div><div class="ft-panels">'
     + PANELS.map(x => panelHtml(x, x.key === open, current)).join('')
     + '</div></div>'
-    + '<div class="ft-baseline"><div class="ft-cp">© 2026 Jason Marinho · Fait avec soin à Paris</div><div class="ft-legal"><a href="/mentions-legales">Mentions légales</a><a href="/politique-de-confidentialite">Confidentialité</a><a href="/cgvu">CGV / CGU</a><a href="#" onclick="if(window.openCookieSettings){openCookieSettings();}return false;">Cookies</a></div></div>'
+    + '<div class="ft-baseline"><div class="ft-cp">© 2026 Guidhôte · Fait avec soin à Paris</div><div class="ft-legal"><a href="/mentions-legales">Mentions légales</a><a href="/politique-de-confidentialite">Confidentialité</a><a href="/cgvu">CGV / CGU</a><a href="#" onclick="if(window.openCookieSettings){openCookieSettings();}return false;">Cookies</a></div></div>'
     + '</div></footer>'
 }
 

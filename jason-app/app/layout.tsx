@@ -28,10 +28,10 @@ const SPLASH_SIZES: Array<[number, number, number]> = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Mon espace, Jason Marinho',
+  title: 'Mon espace, Guidhôte',
   description: 'Formations, gabarits et ressources pour développer ton activité de location courte durée.',
   robots: 'noindex, nofollow',
-  applicationName: 'Jason Marinho',
+  applicationName: 'Guidhôte',
   // iPhone : ajoutée à l'écran d'accueil, l'app s'ouvre en plein écran (sans
   // Safari), condition pour recevoir les notifications sur le téléphone
   // Images de démarrage iPhone (30/09/2026) : affichées dès le toucher de
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   // lancement). Captures de l'écran de /ouverture par taille d'écran,
   // dans public/splash/ (même écran, donc pas de saut visible).
   appleWebApp: {
-    capable: true, title: 'Jason Marinho', statusBarStyle: 'default',
+    capable: true, title: 'Guidhôte', statusBarStyle: 'default',
     startupImage: SPLASH_SIZES.map(([w, h, r]) => ({
       url: `/splash/apple-splash-${w * r}x${h * r}.png`,
       media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${r}) and (orientation: portrait)`,

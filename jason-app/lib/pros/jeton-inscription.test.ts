@@ -25,6 +25,6 @@ describe('jeton de connexion après une inscription gratuite', () => {
     expect(lireJetonInscription('a.b.c.d', signer)).toBeNull()
   })
   it('le lien pointe vers l’app', () => {
-    expect(site.lienConnexion({ userId: USER, kind: 'photographer', secret: SECRET })).toMatch(/^https:\/\/app\.jasonmarinho\.com\/apres-inscription\?t=/)
+    expect(site.lienConnexion({ userId: USER, kind: 'photographer', secret: SECRET })).toMatch(/^https:\/\/app\.guidhote\.fr\/apres-inscription\?t=/)
   })
 })

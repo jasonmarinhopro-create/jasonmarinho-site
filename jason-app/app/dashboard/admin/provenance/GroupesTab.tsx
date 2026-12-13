@@ -130,7 +130,7 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
       {/* Chiffres */}
       <div style={g.stats}>
         <div style={{ ...g.stat, background: 'linear-gradient(160deg, #003329, #004C3F)', border: '1px solid #004C3F', color: '#fff' }}>
-          <span style={{ ...g.statLabel, color: 'rgba(255,255,255,.85)' }}><span style={{ width: 8, height: 8, borderRadius: 99, background: live.now ? '#63D683' : 'rgba(255,255,255,.4)' }} /> En ce moment sur jasonmarinho.com</span>
+          <span style={{ ...g.statLabel, color: 'rgba(255,255,255,.85)' }}><span style={{ width: 8, height: 8, borderRadius: 99, background: live.now ? '#63D683' : 'rgba(255,255,255,.4)' }} /> En ce moment sur guidhote.fr</span>
           <span><strong style={{ ...g.statBig, color: '#fff' }}>{live.now}</strong> <span style={{ fontSize: 14 }}>{live.now > 1 ? 'personnes' : 'personne'}</span></span>
           <span style={{ fontSize: 12.5, color: 'rgba(255,255,255,.75)' }}>{live.last30} sur les 30 dernières minutes · {live.visitorsToday} visiteurs aujourd&apos;hui</span>
         </div>

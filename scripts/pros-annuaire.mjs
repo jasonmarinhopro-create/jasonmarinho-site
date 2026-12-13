@@ -39,7 +39,7 @@ const PUBLISHABLE = new Set(['pending_payment', 'approved_pending_payment', 'act
 
 async function liveCount(path) {
   try {
-    const res = await fetch(`https://jasonmarinho.com/${path}`, { redirect: 'follow' })
+    const res = await fetch(`https://guidhote.fr/${path}`, { redirect: 'follow' })
     if (!res.ok) return `HTTP ${res.status}`
     return String((await res.text()).match(/<loc>/g)?.length ?? 0)
   } catch (e) { return `erreur ${e.message}` }

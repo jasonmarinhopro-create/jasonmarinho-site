@@ -41,9 +41,9 @@ const nextConfig = {
 
   async redirects() {
     return [
-      { source: '/cgv', destination: 'https://jasonmarinho.com/cgvu', permanent: true },
-      { source: '/mentions-legales', destination: 'https://jasonmarinho.com/mentions-legales', permanent: true },
-      { source: '/politique-de-confidentialite', destination: 'https://jasonmarinho.com/politique-de-confidentialite', permanent: true },
+      { source: '/cgv', destination: 'https://guidhote.fr/cgvu', permanent: true },
+      { source: '/mentions-legales', destination: 'https://guidhote.fr/mentions-legales', permanent: true },
+      { source: '/politique-de-confidentialite', destination: 'https://guidhote.fr/politique-de-confidentialite', permanent: true },
       // Étape 4/7 refactor : fusion Revenus + Encaissements + Performances
       // sous /dashboard/finances. Les anciennes URLs redirigent vers les
       // nouveaux onglets (307 temporaire pour permettre un rollback rapide

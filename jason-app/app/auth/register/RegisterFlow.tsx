@@ -230,9 +230,9 @@ export default function RegisterFlow({ google }: { google: boolean }) {
 
       {/* Panneau de gauche (ordinateur) */}
       <aside className="rf-panel" style={{ flex: '0 0 clamp(340px, 34vw, 500px)', background: C.vert, color: '#fff', padding: 'clamp(32px,5vh,56px) clamp(32px,3.5vw,56px)', boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', gap: 40, position: 'sticky', top: 0, height: '100svh' }}>
-        <a href="https://jasonmarinho.com" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#fff' }}>
+        <a href="https://guidhote.fr" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#fff' }}>
           <span style={{ width: 34, height: 34, borderRadius: 10, border: '1px solid rgba(255,213,107,0.3)', background: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><JmLogo size={20} /></span>
-          <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 18, fontWeight: 600 }}>Jason <em style={{ color: C.jaune }}>Marinho</em></span>
+          <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 18, fontWeight: 600 }}><img src="/marque/guidhote-texte-blanc.svg" alt="Guidhôte" style={{ height: 19, width: 'auto', display: 'block' }} /></span>
         </a>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <h1 key={panel.accroche} className="fade-up" style={{ margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 1.15, letterSpacing: '-0.02em' }}>{panel.accroche}</h1>
@@ -251,7 +251,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
       <main className="rf-main" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: '28px clamp(24px, 4vw, 56px)' }}>
         {/* Barre du haut : étapes et connexion ; sur téléphone, logo en plus, sur une ligne */}
         <div className="rf-top" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <a href="https://jasonmarinho.com" className="rf-logo-m" aria-label="Jason Marinho" style={{ width: 32, height: 32, flex: 'none', borderRadius: 9, background: C.vert, alignItems: 'center', justifyContent: 'center' }}>
+          <a href="https://guidhote.fr" className="rf-logo-m" aria-label="Guidhôte" style={{ width: 32, height: 32, flex: 'none', borderRadius: 9, background: C.vert, alignItems: 'center', justifyContent: 'center' }}>
             <JmLogo size={18} />
           </a>
           <ol aria-label="Progression" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -432,14 +432,14 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                       {loading ? 'Création en cours…' : <>Créer mon compte gratuit <ArrowRight size={16} weight="bold" /></>}
                     </button>
                     <p className="rf-d" style={{ margin: 0, fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
-                      Tes données restent sur la plateforme, voir la <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">politique de confidentialité</a>.
+                      Tes données restent sur la plateforme, voir la <a className="rf-link" href="https://guidhote.fr/politique-de-confidentialite">politique de confidentialité</a>.
                     </p>
                     {/* Téléphone : Driing et confidentialité sur une seule ligne sous le bouton */}
                     <p className="rf-m" style={{ margin: 0, justifyContent: 'center', flexWrap: 'wrap', gap: '4px 12px', fontSize: 12.5, color: C.discret, textAlign: 'center', lineHeight: 1.5 }}>
                       {!investor && !driingOuvert && (
                         <button type="button" onClick={() => setDriingOuvert(true)} className="rf-link" style={{ padding: 0, border: 'none', background: 'none', fontFamily: 'inherit', fontSize: 12.5, cursor: 'pointer' }}>Tu es membre Driing ?</button>
                       )}
-                      <span>Données protégées, <a className="rf-link" href="https://jasonmarinho.com/politique-de-confidentialite">confidentialité</a></span>
+                      <span>Données protégées, <a className="rf-link" href="https://guidhote.fr/politique-de-confidentialite">confidentialité</a></span>
                     </p>
                   </form>
                 </>
@@ -495,7 +495,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
                   </p>
                 ) : (
                   <p style={{ margin: 0, fontSize: 15, color: C.doux, lineHeight: 1.6 }}>
-                    L’e-mail de confirmation n’est pas parti tout de suite. Réessaie dans une minute avec le bouton ci-dessous, ou <a className="rf-link" href="https://jasonmarinho.com/contact">écris-moi</a> et on débloque ton accès.
+                    L’e-mail de confirmation n’est pas parti tout de suite. Réessaie dans une minute avec le bouton ci-dessous, ou <a className="rf-link" href="https://guidhote.fr/contact">écris-moi</a> et on débloque ton accès.
                   </p>
                 )}
               </div>

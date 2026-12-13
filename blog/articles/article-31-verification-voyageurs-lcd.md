@@ -48,7 +48,7 @@ Un voyageur honnête répond sans hésiter. Un voyageur avec de mauvaises intent
 
 C'est le levier le plus puissant, et le moins connu des hôtes qui n'ont pas encore rejoint une communauté active.
 
-La plateforme Jason Marinho propose une [base de vérification voyageurs](/services/securite) alimentée directement par les hôtes de la communauté. Avant d'accepter une réservation douteuse, tu peux chercher le profil du voyageur dans cette base et voir si d'autres hôtes l'ont déjà rencontré, et ce qu'ils ont signalé.
+La plateforme Guidhôte propose une [base de vérification voyageurs](/services/securite) alimentée directement par les hôtes de la communauté. Avant d'accepter une réservation douteuse, tu peux chercher le profil du voyageur dans cette base et voir si d'autres hôtes l'ont déjà rencontré, et ce qu'ils ont signalé.
 
 Trois types de résultats possibles :
 - **RAS**, plusieurs hôtes l'ont eu, tout s'est bien passé → tu acceptes sereinement
@@ -57,7 +57,7 @@ Trois types de résultats possibles :
 
 Les signalements sont anonymes : l'hôte qui a signalé n'est pas identifié. Seul Jason a accès aux informations complètes pour gérer les cas litigieux.
 
-L'accès à la base est gratuit pour tous les membres. Il suffit de [créer un compte](https://app.jasonmarinho.com/auth/register) sur la plateforme.
+L'accès à la base est gratuit pour tous les membres. Il suffit de [créer un compte](https://app.guidhote.fr/auth/register) sur la plateforme.
 
 ---
 
@@ -75,6 +75,6 @@ C'est un cercle vertueux. Plus les hôtes contribuent, plus la base est fiable e
 
 - Plusieurs signaux cumulés dans une demande valent mieux qu'un seul indicateur isolé, apprends à lire les combinaisons.
 - Pose toujours 2-3 questions avant d'accepter une réservation qui te semble douteuse.
-- La [base de vérification voyageurs](/services/securite) de la communauté Jason Marinho permet de savoir si un voyageur a déjà été signalé par d'autres hôtes, avant d'accepter.
+- La [base de vérification voyageurs](/services/securite) de la communauté Guidhôte permet de savoir si un voyageur a déjà été signalé par d'autres hôtes, avant d'accepter.
 - Contribue après chaque séjour : ta saisie protège les hôtes qui recevront ce voyageur après toi.
-- L'accès est gratuit. [Crée ton compte](https://app.jasonmarinho.com/auth/register) et rejoins les 500+ hôtes qui utilisent déjà la base.
+- L'accès est gratuit. [Crée ton compte](https://app.guidhote.fr/auth/register) et rejoins les 500+ hôtes qui utilisent déjà la base.

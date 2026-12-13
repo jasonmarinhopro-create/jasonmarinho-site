@@ -10,7 +10,7 @@ describe('profils d’inscription', () => {
 
   it('les pros ouverts vont sur l’inscription du site', () => {
     for (const p of PROFILS.filter(x => x.groupe === 'pro' && !x.bientot)) {
-      expect(p.inscriptionPro).toMatch(/^https:\/\/jasonmarinho\.com\/annuaires\/.+\/inscription$/)
+      expect(p.inscriptionPro).toMatch(/^https:\/\/guidhote\.fr\/annuaires\/.+\/inscription$/)
     }
   })
 

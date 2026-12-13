@@ -8,7 +8,7 @@ import { getBulkProStats, type ProStats } from '@/lib/chez-nous/pro-stats'
 import { monthStartIso, questionsLeft } from '@/lib/chez-nous/quota'
 
 export const dynamic  = 'force-dynamic'
-export const metadata = { title: 'Questions & réponses, Jason Marinho' }
+export const metadata = { title: 'Questions & réponses, Guidhôte' }
 
 type SearchParams = { cat?: string; sort?: string; q?: string; ask?: string }
 

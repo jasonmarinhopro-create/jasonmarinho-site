@@ -6,7 +6,7 @@ import { extractPlainText } from '@/lib/help/markdown'
 import { HELP_CATEGORIES, getCategory } from '@/lib/help/categories'
 import { HelpSearch, type SearchableArticle } from '@/components/help/HelpSearch'
 
-export const metadata = { title: 'Rechercher · Aide, Jason Marinho' }
+export const metadata = { title: 'Rechercher · Aide, Guidhôte' }
 
 export default function AideRecherchePage() {
   // Charge tous les articles côté serveur, prépare l'index searchable

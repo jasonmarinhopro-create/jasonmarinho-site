@@ -19,7 +19,7 @@ import { setProHidden, deleteUnpaidPro, inviterPro, relancerPro } from './action
 
 const RUST = '#A4502A'
 const FOUNDER_QUOTA = 20
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 
 const KIND_UI: Record<ProKind, { label: string; Icon: typeof Camera; color: string }> = {
   photographer: { label: 'Photo et vidéo', Icon: Camera, color: PINK },

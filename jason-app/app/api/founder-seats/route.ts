@@ -9,15 +9,15 @@ export const runtime = 'nodejs'
 export const revalidate = 60
 
 const ALLOWED_ORIGINS = new Set([
-  'https://jasonmarinho.com',
-  'https://www.jasonmarinho.com',
-  'https://app.jasonmarinho.com',
+  'https://guidhote.fr',
+  'https://guidhote.fr',
+  'https://app.guidhote.fr',
   'http://localhost:3000',
   'http://localhost:5500',
 ])
 
 function corsHeaders(origin: string | null) {
-  const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://jasonmarinho.com'
+  const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://guidhote.fr'
   return {
     'Access-Control-Allow-Origin': allow,
     'Vary': 'Origin',

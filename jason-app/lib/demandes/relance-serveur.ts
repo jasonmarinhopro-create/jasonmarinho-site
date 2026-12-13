@@ -15,7 +15,7 @@ import { KIND_DE_METIER, type DemandeMetier } from './metier-kind'
 import { lireReglage, relancesEnPause, CLE_PAUSE_RELANCES } from '@/lib/suivi/reglages'
 
 const log = logger('demandes/relance')
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 interface Row {
   id: string; metier: DemandeMetier; ville: string; nom: string; email: string; status: string; created_at: string

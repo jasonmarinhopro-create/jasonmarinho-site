@@ -19,7 +19,7 @@ import { heroCta } from '@/components/dashboard/HubHero'
 // systématique. On se rabat sur un lien garanti stable : la propriété elle-
 // même, avec un bouton "copier l'URL" pour la coller dans la barre de
 // recherche du Search Console une fois arrivé.
-const SEARCH_CONSOLE_SITE_URL = 'sc-domain:jasonmarinho.com'
+const SEARCH_CONSOLE_SITE_URL = 'sc-domain:guidhote.fr'
 function searchConsolePropertyLink(): string {
   return `https://search.google.com/search-console?resource_id=${SEARCH_CONSOLE_SITE_URL}`
 }

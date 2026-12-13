@@ -168,11 +168,11 @@ function memberSince(createdAt) {
 export function buildFichePage(c) {
   const displayName = nomAffiche(c.pseudo || c.full_name)
   // 60 caractères au plus (scripts/lib/seo-texte.mjs, 24/11/2026)
-  const title = titreSeo([`${displayName} · Équipe ménage LCD ${c.ville} | Jason Marinho`, `${displayName} · Équipe ménage LCD ${c.ville}`, `${displayName} · Ménage LCD ${c.ville}`, `${displayName}, ${c.ville}`])
+  const title = titreSeo([`${displayName} · Équipe ménage LCD ${c.ville} | Guidhôte`, `${displayName} · Équipe ménage LCD ${c.ville}`, `${displayName} · Ménage LCD ${c.ville}`, `${displayName}, ${c.ville}`])
   const forfait = fmtForfait(c)
   const heure = c.tarif_heure ? `${c.tarif_heure} €/h` : null
   const desc = `${displayName}, équipe de ménage spécialisée location courte durée à ${c.ville}${c.zone_couverte ? ' et ' + c.zone_couverte : ''}.${forfait ? ' Forfait turnover ' + forfait + '.' : ''}${heure ? ' Tarif horaire ' + heure + '.' : ''}`
-  const canonical = `https://jasonmarinho.com/annuaires/menage/${c.slug}`
+  const canonical = `https://guidhote.fr/annuaires/menage/${c.slug}`
   // Page de sa ville (ou de sa zone) : même règle que l'injection des pros
   const g = villeGuide(ROOT, 'menage-lcd', c.ville, c.zone_couverte)
   // Réseaux et fiche Google (Instagram a déjà son bouton plus haut)
@@ -211,8 +211,8 @@ export function buildFichePage(c) {
 <meta property="og:description" content="${escHtml(desc.slice(0, 200))}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -299,8 +299,8 @@ ${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Annuaire des équipes de ménage LCD', item: 'https://jasonmarinho.com/annuaires/menage' },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+    { '@type': 'ListItem', position: 2, name: 'Annuaire des équipes de ménage LCD', item: 'https://guidhote.fr/annuaires/menage' },
     { '@type': 'ListItem', position: 3, name: displayName, item: canonical },
   ],
 })}
@@ -349,7 +349,7 @@ ${ficheV3Html({
   demandeHref: c.tier === 'gratuit' ? `/trouver-un-pro?metier=menage${c.ville ? `&ville=${encodeURIComponent(c.ville)}` : ''}` : null,
   besoins,
   placeholder: 'Nombre de logements, rythme des réservations, accès…',
-  reco: { href: `https://app.jasonmarinho.com/dashboard/recommander?type=cleaner&id=${c.id}`, label: 'Recommande-la aux autres hôtes' },
+  reco: { href: `https://app.guidhote.fr/dashboard/recommander?type=cleaner&id=${c.id}`, label: 'Recommande-la aux autres hôtes' },
   guide: guide ? { href: guide, label: `Le guide ménage ${deVille(g?.label ?? c.ville)}` } : null,
   annuaire: { href: '/annuaires/menage', label: 'Toutes les équipes de ménage' },
   disclaimer: `Cette mise en relation est gratuite pour toi. Le devis, le contrat et le paiement de la prestation se font directement entre toi et ${displayName}, sans commission ni intermédiaire de ma part.`,
@@ -414,12 +414,12 @@ export function buildAnnuaireListPage(items) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escHtml(cfg.title)}</title>
 <meta name="description" content="${escHtml(cfg.desc)}">
-<link rel="canonical" href="https://jasonmarinho.com/annuaires/menage">
+<link rel="canonical" href="https://guidhote.fr/annuaires/menage">
 <meta property="og:title" content="${escHtml(cfg.title)}">
 <meta property="og:description" content="${escHtml(cfg.desc)}">
-<meta property="og:url" content="https://jasonmarinho.com/annuaires/menage">
+<meta property="og:url" content="https://guidhote.fr/annuaires/menage">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -552,7 +552,7 @@ ${JSON.stringify({
   '@type': 'CollectionPage',
   name: 'Annuaire des équipes de ménage Airbnb et location courte durée',
   description: cfg.desc,
-  url: 'https://jasonmarinho.com/annuaires/menage',
+  url: 'https://guidhote.fr/annuaires/menage',
 })}
 </script>
 <script type="application/ld+json">
@@ -663,7 +663,7 @@ ${items.length > 0 ? `<div class="search-empty" id="search-empty">
     <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);line-height:1.25;color:#0F1A0D;margin:0 0 8px">Ton planning ménage, rempli tout seul</h2>
     <p style="margin:0;font-size:14.5px;line-height:1.65;color:#3D5038">Connecte ton calendrier Airbnb ou Booking : les ménages se calculent tout seuls et ton équipe reçoit son planning, puis t'envoie ses photos. Gratuit, sans carte bancaire.</p>
   </div>
-  <a href="https://app.jasonmarinho.com/auth/register" style="flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;background:#004C3F;color:#fff;font-weight:600;font-size:15px;text-decoration:none">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+  <a href="https://app.guidhote.fr/auth/register" style="flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;background:#004C3F;color:#fff;font-weight:600;font-size:15px;text-decoration:none">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
 </section>
 </main>
 
@@ -870,11 +870,11 @@ function villesSectionHtml(prefix, label) {
 function buildSitemap(items) {
   const today = new Date().toISOString().slice(0, 10)
   const urls = [
-    `  <url><loc>https://jasonmarinho.com/annuaires/menage</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
-    `  <url><loc>https://jasonmarinho.com/devenir-prestataire-menage-lcd</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-    `  <url><loc>https://jasonmarinho.com/annuaires/menage/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/menage</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
+    `  <url><loc>https://guidhote.fr/devenir-prestataire-menage-lcd</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+    `  <url><loc>https://guidhote.fr/annuaires/menage/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     ...items.map(c => {
-      return `  <url><loc>https://jasonmarinho.com/annuaires/menage/${c.slug}</loc><lastmod>${(c.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
+      return `  <url><loc>https://guidhote.fr/annuaires/menage/${c.slug}</loc><lastmod>${(c.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
     }),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>

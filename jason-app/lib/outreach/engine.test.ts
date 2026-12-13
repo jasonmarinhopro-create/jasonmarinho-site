@@ -99,17 +99,17 @@ describe('information et désinscription', () => {
     expect(isFormalText("Est-ce que tu photographies ? Je t'envoie le lien.")).toBe(false)
   })
   it('HTML échappé avec liens cliquables', () => {
-    const h = textToHtml('Salut <b>\n\nVoir https://jasonmarinho.com/tarifs.', 'Stop : https://x/d/1')
+    const h = textToHtml('Salut <b>\n\nVoir https://guidhote.fr/tarifs.', 'Stop : https://x/d/1')
     expect(h).toContain('&lt;b&gt;')
-    expect(h).toContain('<a href="https://jasonmarinho.com/tarifs">')
+    expect(h).toContain('<a href="https://guidhote.fr/tarifs">')
     expect(h).toContain('<a href="https://x/d/1">')
   })
   it('signature mise en forme comme dans Gmail', () => {
     const h = signatureToHtml(DEFAULT_SIGNATURE)
     expect(h).toContain('font-weight:700;">Jason Marinho</div>')
-    expect(h).toContain('href="mailto:contact@jasonmarinho.com"')
+    expect(h).toContain('href="mailto:contact@guidhote.fr"')
     expect(h).toContain('href="tel:0630212592"')
-    expect(h).toContain('href="https://jasonmarinho.com"')
+    expect(h).toContain('href="https://guidhote.fr"')
     expect(h).toContain('>75015 Paris</div>')
     expect(signatureToHtml('<script>')).toContain('&lt;script&gt;')
     expect(textToHtml('Salut', 'Stop', DEFAULT_SIGNATURE)).toContain('Entrepreneur')
@@ -159,7 +159,7 @@ describe('pipeline : étiquettes et relances', () => {
     expect(withPhoto).toContain('width="64"')
     expect(withPhoto).toContain('alt="Jason Marinho"')
     expect(signatureToHtml(DEFAULT_SIGNATURE)).not.toContain('<img')
-    expect(SIGNATURE_PHOTO_URL).toMatch(/^https:\/\/jasonmarinho\.com\/.+\.jpg$/)
+    expect(SIGNATURE_PHOTO_URL).toMatch(/^https:\/\/guidhote\.fr\/.+\.jpg$/)
   })
 })
 
@@ -167,13 +167,13 @@ import { matchReply, messageIdsOf, uniqueProDomains, proDomainOf } from './engin
 
 describe('reconnaître une réponse', () => {
   const known = new Set(['contact@studio-lumiere.fr', 'jean@gmail.com', 'a@agence.fr', 'b@agence.fr'])
-  const byThread = new Map([['abc123@jasonmarinho.com', 'contact@studio-lumiere.fr']])
+  const byThread = new Map([['abc123@guidhote.fr', 'contact@studio-lumiere.fr']])
   const byDomain = uniqueProDomains(known)
   it('adresse, fil de discussion puis domaine pro', () => {
-    expect(messageIdsOf('<ABC123@jasonmarinho.com> <x@y>')).toEqual(['abc123@jasonmarinho.com', 'x@y'])
+    expect(messageIdsOf('<ABC123@guidhote.fr> <x@y>')).toEqual(['abc123@guidhote.fr', 'x@y'])
     expect(matchReply({ from: 'Jean@Gmail.com' }, known, byThread, byDomain)).toEqual({ email: 'jean@gmail.com', how: 'adresse' })
-    expect(matchReply({ from: 'perso@gmail.com', inReplyTo: '<abc123@jasonmarinho.com>' }, known, byThread, byDomain)).toEqual({ email: 'contact@studio-lumiere.fr', how: 'fil' })
-    expect(matchReply({ from: 'perso@gmail.com', references: '<z@z> <abc123@jasonmarinho.com>' }, known, byThread, byDomain)?.how).toBe('fil')
+    expect(matchReply({ from: 'perso@gmail.com', inReplyTo: '<abc123@guidhote.fr>' }, known, byThread, byDomain)).toEqual({ email: 'contact@studio-lumiere.fr', how: 'fil' })
+    expect(matchReply({ from: 'perso@gmail.com', references: '<z@z> <abc123@guidhote.fr>' }, known, byThread, byDomain)?.how).toBe('fil')
     expect(matchReply({ from: 'marc@studio-lumiere.fr' }, known, byThread, byDomain)).toEqual({ email: 'contact@studio-lumiere.fr', how: 'domaine' })
     // Domaine partagé par deux contacts, ou webmail : rien
     expect(matchReply({ from: 'c@agence.fr' }, known, byThread, byDomain)).toBeNull()
@@ -204,7 +204,7 @@ describe('adresse et site du pro', () => {
 })
 
 describe('réponses « stop » et « non merci »', () => {
-  const quoted = '\n\nLe ven. 20 nov. 2026 à 10:02, Jason Marinho <contact@jasonmarinho.com> a écrit :\n> Est-ce que tu photographies des locations ? Ça t\'intéresse ?\n> Pas intéressé ? Réponds « stop »'
+  const quoted = '\n\nLe ven. 20 nov. 2026 à 10:02, Jason Marinho <contact@guidhote.fr> a écrit :\n> Est-ce que tu photographies des locations ? Ça t\'intéresse ?\n> Pas intéressé ? Réponds « stop »'
   it('opposition', () => {
     expect(classifyReply('STOP')).toBe('stop')
     expect(classifyReply('Stop merci' + quoted)).toBe('stop')

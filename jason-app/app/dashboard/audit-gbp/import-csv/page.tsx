@@ -4,7 +4,7 @@ import ImportCsvForm from './ImportCsvForm'
 import { ArrowLeft, FileCsv, Lightning, Info, Question, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 
 export const dynamic  = 'force-dynamic'
-export const metadata = { title: 'Audit Express, Import CSV, Jason Marinho' }
+export const metadata = { title: 'Audit Express, Import CSV, Guidhôte' }
 
 export default async function ImportCsvPage() {
   const profile = await getProfile()

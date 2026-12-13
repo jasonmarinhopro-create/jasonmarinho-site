@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: Request, { params }: { params: { code: string } }) {
   const code = String(params.code || '').toLowerCase()
   const m = metierParSlug(new URL(req.url).searchParams.get('m'))
-  if (!codeValide(code) || !m) return NextResponse.redirect('https://jasonmarinho.com/tarifs')
+  if (!codeValide(code) || !m) return NextResponse.redirect('https://guidhote.fr/tarifs')
   const res = NextResponse.redirect(`${m.inscription}?parrain=${code}`)
   res.cookies.set('jm_parrain', code, { maxAge: 30 * 86_400, httpOnly: true, sameSite: 'lax', secure: true, path: '/' })
   return res

@@ -1,6 +1,6 @@
 import ActualitesScreen from '@/components/actualites/ActualitesScreen'
 
-export const metadata = { title: 'Actualités ménage, Jason Marinho' }
+export const metadata = { title: 'Actualités ménage, Guidhôte' }
 export const dynamic = 'force-dynamic'
 
 export default function Page() {

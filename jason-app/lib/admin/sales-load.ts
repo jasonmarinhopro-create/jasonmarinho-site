@@ -160,7 +160,7 @@ export async function loadSales() {
     preview: {
       actif: wakeUpMessage({ fullName: 'Marie' }, 'actif'),
       inactif: wakeUpMessage({ fullName: 'Marie' }, 'inactif'),
-      footer: memberMailFooter('https://app.jasonmarinho.com/desinscription/membre/…'),
+      footer: memberMailFooter('https://app.guidhote.fr/desinscription/membre/…'),
     },
   }
 

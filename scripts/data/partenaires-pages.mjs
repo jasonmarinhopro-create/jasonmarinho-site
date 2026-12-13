@@ -210,7 +210,7 @@ export const PAGES = [
     cta: {
       titre: 'Ton site direct, <em>tes contrats signés</em>',
       texte: 'Lodgify t\'apporte le site. L\'app Jason Marinho ajoute le contrat signé en ligne, la caution par empreinte de carte, le planning ménage et les déclarations voyageurs.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Grille tarifaire Lodgify', 'https://www.lodgify.com/fr/tarifs/'],
@@ -300,7 +300,7 @@ export const PAGES = [
     cta: {
       titre: 'Ta compta réglée, <em>tes séjours suivis</em>',
       texte: 'Indy s\'occupe de la compta. L\'app Jason Marinho suit tes séjours, tes contrats et tes revenus bruts par logement, pour une déclaration juste.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Indy, offre LMNP', 'https://www.indy.fr/lmnp/'],
@@ -401,7 +401,7 @@ export const PAGES = [
     cta: {
       titre: 'Ta structure créée, <em>tes premiers mandats</em> ensuite',
       texte: 'Contrats signés en ligne, planning ménage partagé avec ton équipe, déclarations voyageurs : l\'app Jason Marinho gère le quotidien de tes logements.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Cotisations et seuils de la micro-entreprise', 'https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprises-quel-est-le-montant-de-vos-cotisations-sociales'],
@@ -502,8 +502,8 @@ export const PAGES = [
     ],
     cta: {
       titre: 'Ta structure créée, <em>tes premiers mandats</em> ensuite',
-      texte: "Contrats signés en ligne, planning ménage partagé avec ton équipe, déclarations voyageurs : l'app Jason Marinho gère le quotidien de tes logements.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      texte: "Contrats signés en ligne, planning ménage partagé avec ton équipe, déclarations voyageurs : l'app Guidhôte gère le quotidien de tes logements.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Legalstart', 'https://www.legalstart.fr/'],
@@ -538,7 +538,7 @@ export const PAGES = [
     pourquoi: {
       titre: 'Pourquoi je recommande <em>Brevo</em>',
       items: [
-        { icon: 'envelope-simple', t: 'Je l\'utilise moi-même', d: 'La newsletter de jasonmarinho.com passe par Brevo : inscriptions, envois, désinscriptions gérées toutes seules.' },
+        { icon: 'envelope-simple', t: 'Je l\'utilise moi-même', d: 'La newsletter de guidhote.fr passe par Brevo : inscriptions, envois, désinscriptions gérées toutes seules.' },
         { icon: 'shield-check', t: 'Français et hébergé en Europe', d: 'Tes listes de voyageurs restent dans l\'Union européenne, avec un contrat de traitement des données conforme au RGPD.' },
         { icon: 'piggy-bank', t: 'Une vraie offre gratuite', d: '300 e-mails par jour et des contacts illimités : de quoi envoyer une lettre par saison à des centaines de voyageurs sans payer.' },
       ],
@@ -601,7 +601,7 @@ export const PAGES = [
     cta: {
       titre: 'Des voyageurs en direct, <em>une liste qui grandit</em>',
       texte: 'L\'app Jason Marinho gère tes réservations directes : contrat signé en ligne, paiement, caution par empreinte, carnet de voyageurs. Brevo s\'occupe de les faire revenir.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Grille tarifaire Brevo', 'https://www.brevo.com/fr/pricing/'],
@@ -698,7 +698,7 @@ export const PAGES = [
     cta: {
       titre: 'Des chiffres du marché <em>à ta gestion au quotidien</em>',
       texte: 'Une fois ton logement lancé, l\'app Jason Marinho suit tes revenus réels, ton occupation et ta fiscalité, logement par logement, et l\'espace investisseur compare tes projets.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Grille tarifaire AirDNA', 'https://www.airdna.co/pricing'],
@@ -812,7 +812,7 @@ export const PAGES = [
     cta: {
       titre: 'Un compte pro, <em>des chiffres clairs</em>',
       texte: 'L\'app Jason Marinho suit tes revenus logement par logement, prépare tes contrats directs avec paiement en ligne et t\'aide à déclarer tes revenus.',
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Tarifs Shine', 'https://www.shine.fr/tarifs/'],
@@ -907,8 +907,8 @@ export const PAGES = [
     ],
     cta: {
       titre: 'Un compte pro, <em>des chiffres clairs</em>',
-      texte: "L'app Jason Marinho suit tes revenus logement par logement, prépare tes contrats directs avec paiement en ligne et t'aide à déclarer tes revenus.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      texte: "L'app Guidhôte suit tes revenus logement par logement, prépare tes contrats directs avec paiement en ligne et t'aide à déclarer tes revenus.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Programme d\'affiliation et présentation de Qonto', 'https://qonto.com/fr/affiliate'],
@@ -1021,12 +1021,12 @@ export const PAGES = [
       { q: 'La réduction d\'impôt pour frais de comptabilité existe-t-elle encore ?', a: "Non. La réduction de deux tiers des frais de comptabilité, plafonnée à 915 €, réservée aux adhérents d'un centre de gestion agréé, a été supprimée par la loi de finances pour 2025 (loi du 14 février 2025). Les frais de comptabilité restent une charge déductible au régime réel." },
       { q: 'JD2M ou Indy ?', a: "Indy est un outil autonome, moins cher : tu fais ta comptabilité toi-même, guidé pas à pas. JD2M est un service spécialisé LMNP avec des conseillers, et une offre où un expert-comptable fait tout. Si tu passes au réel pour la première fois ou si ton dossier est chargé, l'accompagnement de JD2M rassure ; si tu es à l'aise, Indy suffit." },
       { q: 'Ai-je besoin de JD2M au micro-BIC ?', a: "Non. Au micro-BIC, tu reportes tes recettes sur ta déclaration et l'abattement s'applique tout seul. JD2M sert au régime réel, où il faut une comptabilité, des amortissements et une liasse fiscale 2031." },
-      { q: 'Quelles recettes déclarer pour mes réservations Airbnb ?', a: "Les montants bruts payés par les voyageurs, pas les virements nets que tu reçois. La commission de la plateforme est une charge. Mes finances, dans l'app Jason Marinho, sépare le brut et la commission de chaque séjour, logement par logement." },
+      { q: 'Quelles recettes déclarer pour mes réservations Airbnb ?', a: "Les montants bruts payés par les voyageurs, pas les virements nets que tu reçois. La commission de la plateforme est une charge. Mes finances, dans l'app Guidhôte, sépare le brut et la commission de chaque séjour, logement par logement." },
     ],
     cta: {
       titre: 'Ta liasse confiée, <em>tes séjours suivis</em>',
-      texte: "JD2M s'occupe de ta déclaration. L'app Jason Marinho suit tes séjours, tes contrats et tes revenus bruts par logement, pour lui transmettre des chiffres justes.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      texte: "JD2M s'occupe de ta déclaration. L'app Guidhôte suit tes séjours, tes contrats et tes revenus bruts par logement, pour lui transmettre des chiffres justes.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Offres de comptabilité LMNP de JD2M', 'https://www.jedeclaremonmeuble.com/offres-comptabilite-lmnp/'],
@@ -1124,12 +1124,12 @@ export const PAGES = [
       { q: 'Keobiz, JD2M ou Indy ?', a: "Indy est un outil autonome, le moins cher : tu fais ta comptabilité toi-même. JD2M est spécialisé dans le LMNP, avec des conseillers et une offre où un expert-comptable fait tout. Keobiz est un cabinet d'expertise comptable généraliste : il prend tout en charge, location meublée, conciergerie, société ou SCI. Plus ton dossier mélange d'activités, plus Keobiz a du sens." },
       { q: 'Ai-je besoin d\'un expert-comptable au micro-BIC ?', a: "Non. Au micro-BIC, tu reportes tes recettes sur ta déclaration et l'abattement s'applique tout seul. Un expert-comptable sert au régime réel, où il faut une comptabilité, des amortissements et une liasse fiscale, ou dès que tu as une société." },
       { q: 'La réduction d\'impôt pour frais de comptabilité existe-t-elle encore ?', a: "Non. La réduction de deux tiers des frais de comptabilité, plafonnée à 915 €, réservée aux adhérents d'un centre de gestion agréé, a été supprimée par la loi de finances pour 2025. Les honoraires restent une charge déductible au régime réel." },
-      { q: 'Quelles recettes déclarer pour mes réservations Airbnb ?', a: "Les montants bruts payés par les voyageurs, pas les virements nets que tu reçois. La commission de la plateforme est une charge. Mes finances, dans l'app Jason Marinho, sépare le brut et la commission de chaque séjour, logement par logement." },
+      { q: 'Quelles recettes déclarer pour mes réservations Airbnb ?', a: "Les montants bruts payés par les voyageurs, pas les virements nets que tu reçois. La commission de la plateforme est une charge. Mes finances, dans l'app Guidhôte, sépare le brut et la commission de chaque séjour, logement par logement." },
     ],
     cta: {
       titre: 'Ta compta confiée, <em>tes séjours suivis</em>',
-      texte: "Keobiz s'occupe de ta comptabilité. L'app Jason Marinho suit tes séjours, tes contrats et tes revenus bruts par logement, pour transmettre des chiffres justes à ton expert-comptable.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      texte: "Keobiz s'occupe de ta comptabilité. L'app Guidhôte suit tes séjours, tes contrats et tes revenus bruts par logement, pour transmettre des chiffres justes à ton expert-comptable.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Keobiz : expert-comptable LMNP', 'https://www.keobiz.fr/metier/immobilier/lmnp/'],
@@ -1226,8 +1226,8 @@ export const PAGES = [
     ],
     cta: {
       titre: 'Tes voyageurs bien accueillis, <em>du message au départ</em>',
-      texte: "Messages, livret, déclarations voyageurs, contrats : l'app Jason Marinho t'aide à accueillir tes voyageurs, d'où qu'ils viennent.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      texte: "Messages, livret, déclarations voyageurs, contrats : l'app Guidhôte t'aide à accueillir tes voyageurs, d'où qu'ils viennent.",
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ['Orange Travel', 'https://travel.orange.com/'],
@@ -1606,7 +1606,7 @@ export const PAGES = [
     cta: {
       titre: 'Tes revenus de location, <em>suivis</em>',
       texte: "Dans l'app, ton calendrier et ton journal des revenus sont gratuits, avec les simulateurs de rentabilité et de fiscalité pour préparer ta déclaration.",
-      btn: { label: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+      btn: { label: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
     },
     sources: [
       ["Bankin' sur l'App Store", 'https://apps.apple.com/fr/app/id447040033'],

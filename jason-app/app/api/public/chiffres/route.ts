@@ -1,4 +1,4 @@
-// Chiffres publics de visibilité (13/10/2026) : lus par jasonmarinho.com/chiffres
+// Chiffres publics de visibilité (13/10/2026) : lus par guidhote.fr/chiffres
 // et par l'encart des pages de ville des pros. Totaux, recherches Google et
 // adresses de pages seulement, rien de personnel. `?page=/photographe-lcd-lyon`
 // renvoie seulement ce qu'il faut pour une page de ville. Demandes d'hôtes
@@ -16,15 +16,15 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 const ALLOWED_ORIGINS = new Set([
-  'https://jasonmarinho.com',
-  'https://www.jasonmarinho.com',
-  'https://app.jasonmarinho.com',
+  'https://guidhote.fr',
+  'https://guidhote.fr',
+  'https://app.guidhote.fr',
   'http://localhost:8765',
 ])
 
 function headers(origin: string | null) {
   return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://jasonmarinho.com',
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://guidhote.fr',
     Vary: 'Origin',
     // Cache CDN 1 h, ancienne valeur servie pendant le recalcul
     'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=21600',

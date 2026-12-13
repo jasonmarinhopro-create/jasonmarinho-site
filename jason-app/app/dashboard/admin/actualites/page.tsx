@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/admin/require-admin'
 import ActualitesAdmin from './ActualitesAdmin'
 
-export const metadata = { title: 'Actualités, Admin, Jason Marinho' }
+export const metadata = { title: 'Actualités, Admin, Guidhôte' }
 
 export default async function AdminActualitesPage() {
   const supabase = await createClient()

@@ -14,8 +14,8 @@ describe('newsletter', () => {
   })
 
   it('lit le flux RSS du blog', () => {
-    const xml = `<rss><channel><item><title>Noël en LCD : 7 actions d&apos;octobre</title><link>https://jasonmarinho.com/blog/noel</link><pubDate>Fri, 02 Oct 2026 08:00:00 GMT</pubDate><description>Tarifs &amp; séjours</description></item><item><title>X</title><link>https://evil.com/x</link></item></channel></rss>`
-    expect(parseRss(xml)).toEqual([{ title: "Noël en LCD : 7 actions d'octobre", link: 'https://jasonmarinho.com/blog/noel', description: 'Tarifs & séjours', pubDate: 'Fri, 02 Oct 2026 08:00:00 GMT' }])
+    const xml = `<rss><channel><item><title>Noël en LCD : 7 actions d&apos;octobre</title><link>https://guidhote.fr/blog/noel</link><pubDate>Fri, 02 Oct 2026 08:00:00 GMT</pubDate><description>Tarifs &amp; séjours</description></item><item><title>X</title><link>https://evil.com/x</link></item></channel></rss>`
+    expect(parseRss(xml)).toEqual([{ title: "Noël en LCD : 7 actions d'octobre", link: 'https://guidhote.fr/blog/noel', description: 'Tarifs & séjours', pubDate: 'Fri, 02 Oct 2026 08:00:00 GMT' }])
   })
 
   it('compose une lettre propre, ou rien s\'il manque de matière', () => {
@@ -23,14 +23,14 @@ describe('newsletter', () => {
     const n = buildNewsletter({
       parisDate: '2026-11-02',
       actus: [actu(1, { source_url: 'https://www.service-public.fr/x' }), actu(2), actu(3, { title: '<script>' })],
-      articles: [{ title: 'Guide', link: 'https://jasonmarinho.com/blog/guide', description: 'Desc', pubDate: '' }],
+      articles: [{ title: 'Guide', link: 'https://guidhote.fr/blog/guide', description: 'Desc', pubDate: '' }],
       changes: [{ title: 'Nouveau', description: 'Une chose. Puis une autre.', date: '2026-10-20' }],
     })!
     expect(n.subject).toBe('Titre 1')
     expect(n.counts).toEqual({ actus: 3, articles: 1, changes: 1 })
     expect(n.html).toContain('{{ unsubscribe }}')
     expect(n.html).toContain('{{ mirror }}')
-    expect(n.html).toContain('https://jasonmarinho.com/blog/guide?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=lettre-2026-11')
+    expect(n.html).toContain('https://guidhote.fr/blog/guide?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=lettre-2026-11')
     expect(n.html).toContain('https://www.service-public.fr/x')
     expect(n.html).not.toContain('<script>')
     expect(n.html).toContain('10 000 €')
@@ -39,7 +39,7 @@ describe('newsletter', () => {
 
   it('utm seulement sur nos domaines', () => {
     expect(withUtm('https://legifrance.gouv.fr/a', 'c')).toBe('https://legifrance.gouv.fr/a')
-    expect(withUtm('https://app.jasonmarinho.com/dashboard', 'c')).toContain('utm_campaign=c')
+    expect(withUtm('https://app.guidhote.fr/dashboard', 'c')).toContain('utm_campaign=c')
   })
   it('chiffre du mois : une phrase avec un nombre et son unité, pas une année', () => {
     const a = (title: string, summary: string) => ({ id: title, title, summary, category: null, source_url: null, published_at: null })
@@ -53,10 +53,10 @@ describe('newsletter', () => {
     const n = buildNewsletter({
       parisDate: '2026-11-02', issueNumber: 4,
       actus: [
-        { id: 'a', title: 'Une', summary: 'Résumé.', category: 'reglementation', source_url: 'https://jasonmarinho.com/blog/x', published_at: null, deadline_date: '2026-12-01' },
+        { id: 'a', title: 'Une', summary: 'Résumé.', category: 'reglementation', source_url: 'https://guidhote.fr/blog/x', published_at: null, deadline_date: '2026-12-01' },
         { id: 'b', title: 'Deux', summary: 'Résumé deux.', category: 'fiscalite', source_url: 'https://www.impots.gouv.fr/y', published_at: null },
       ],
-      articles: [{ title: 'Guide', link: 'https://jasonmarinho.com/blog/guide', description: 'Desc', pubDate: '', category: 'Revenus' }],
+      articles: [{ title: 'Guide', link: 'https://guidhote.fr/blog/guide', description: 'Desc', pubDate: '', category: 'Revenus' }],
       changes: [],
     })!
     expect(n.html).toContain('N°&nbsp;4')

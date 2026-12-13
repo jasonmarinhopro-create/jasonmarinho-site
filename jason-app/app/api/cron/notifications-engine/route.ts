@@ -58,7 +58,7 @@ export async function GET(req: Request) {
   // important du cron, il ne doit pas être privé de temps. Best-effort.
   let depositEmails = 0
   try {
-    depositEmails = await sendDepositOpenEmails(supabase, process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com')
+    depositEmails = await sendDepositOpenEmails(supabase, process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr')
   } catch (e) { console.warn('[cron] deposit reminders failed', e) }
 
   // Bilan mensuel des pros : du 1er au 7 du mois (heure de Paris, rattrapage
@@ -153,7 +153,7 @@ export async function GET(req: Request) {
     const due = unansweredQuestions((posts ?? []) as QuestionRow[], new Set((admins ?? []).map(a => a.id as string)))
     unanswered = due.length
     if (due.length > 0) {
-      await sendAdminEmail(unansweredDigestEmail(due, process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'))
+      await sendAdminEmail(unansweredDigestEmail(due, process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'))
     }
   } catch (e) { console.warn('[cron] unanswered questions digest failed', e) }
 

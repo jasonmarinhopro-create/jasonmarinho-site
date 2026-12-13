@@ -98,7 +98,7 @@ function PageRow({ p, open, onToggle }: { p: PageItem; open: boolean; onToggle: 
       </button>
       {open && (
         <QueriesDetail queries={p.queries} pagePlace={p.pagePlace} prevPagePlace={p.prevPagePlace} subject="la page">
-          <a href={`https://jasonmarinho.com${p.path === '/' ? '' : p.path}`} target="_blank" rel="noopener noreferrer" style={v.btn}>
+          <a href={`https://guidhote.fr${p.path === '/' ? '' : p.path}`} target="_blank" rel="noopener noreferrer" style={v.btn}>
             <ArrowSquareOut size={15} weight="bold" /> Voir la page
           </a>
         </QueriesDetail>

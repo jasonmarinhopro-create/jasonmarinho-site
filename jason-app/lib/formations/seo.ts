@@ -4,11 +4,11 @@
 
 import type { Metadata } from 'next'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 const PROVIDER = {
   '@type': 'Organization' as const,
-  name: 'Jason Marinho',
-  sameAs: 'https://jasonmarinho.com',
+  name: 'Guidhôte',
+  sameAs: 'https://guidhote.fr',
 }
 
 interface FormationSeoInput {
@@ -24,7 +24,7 @@ interface FormationSeoInput {
 /** Génère les meta pour une page formation */
 export function buildFormationMetadata(input: FormationSeoInput): Metadata {
   const url = `${APP_URL}/dashboard/formations/${input.slug}`
-  const title = `${input.title}, Formation LCD · Jason Marinho`
+  const title = `${input.title}, Formation LCD · Guidhôte`
   const description = input.description.slice(0, 200)
   const ogImage = input.ogImage ?? `${APP_URL}/og-formation-default.png`
 
@@ -37,7 +37,7 @@ export function buildFormationMetadata(input: FormationSeoInput): Metadata {
       url,
       title,
       description,
-      siteName: 'Jason Marinho, Plateforme LCD',
+      siteName: 'Guidhôte, Plateforme LCD',
       images: [{ url: ogImage, width: 1200, height: 630, alt: input.title }],
       locale: 'fr_FR',
     },

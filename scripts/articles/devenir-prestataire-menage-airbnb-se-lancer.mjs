@@ -58,12 +58,12 @@ export default {
       content: [
         { type: 'p', text: "Les hôtes te cherchent déjà : la question est d'être trouvable au bon endroit :" },
         { type: 'ul', items: [
-          "<strong>L'annuaire ménage LCD de jasonmarinho.com</strong> : les hôtes de la plateforme y cherchent des équipes vérifiées par ville. Fiche pro avec tes prestations, ta zone, tes tarifs : contact direct, zéro commission sur tes prestations.",
+          "<strong>L'annuaire ménage LCD de guidhote.fr</strong> : les hôtes de la plateforme y cherchent des équipes vérifiées par ville. Fiche pro avec tes prestations, ta zone, tes tarifs : contact direct, zéro commission sur tes prestations.",
           '<strong>Les groupes Facebook d\'hôtes locaux</strong> : "on cherche une équipe ménage sur [ville]" y revient chaque semaine. Présente-toi proprement, avec RC pro et références.',
           "<strong>Les conciergeries de ta ville</strong> : elles sous-traitent souvent le ménage et cherchent en permanence des équipes fiables pour absorber leur croissance.",
           '<strong>Le bouche-à-oreille structuré</strong> : chaque hôte satisfait connaît 3 autres hôtes. Demande explicitement la recommandation après un mois sans accroc.',
         ]},
-        { type: 'cta', text: "Une fiche pro hébergée sur jasonmarinho.com, des demandes d'hôtes qualifiés dans ta zone, zéro commission. Sélection curée : expérience turnover et RC pro exigées.", href: '/devenir-prestataire-menage-lcd', button: "Rejoindre l'annuaire ménage LCD" },
+        { type: 'cta', text: "Une fiche pro hébergée sur guidhote.fr, des demandes d'hôtes qualifiés dans ta zone, zéro commission. Sélection curée : expérience turnover et RC pro exigées.", href: '/devenir-prestataire-menage-lcd', button: "Rejoindre l'annuaire ménage LCD" },
       ],
     },
     {

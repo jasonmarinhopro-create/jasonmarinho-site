@@ -11,7 +11,7 @@ import { verifyPriseToken, type PriseMetier } from '@/lib/demandes/prise'
 import { memberMailSecret } from '@/lib/admin/member-mail-secret'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Je m’en occupe · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Je m’en occupe · Guidhôte', robots: { index: false, follow: false } }
 
 const TABLE: Record<PriseMetier, string> = { photographe: 'photographer_contacts', menage: 'cleaner_contacts', depannage: 'depannage_contacts' }
 const DASH: Record<PriseMetier, string> = { photographe: 'ma-fiche-photographe', menage: 'ma-fiche-menage', depannage: 'ma-fiche-depannage' }
@@ -44,7 +44,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {!d ? (
           <>
             <h1 style={s.title}>Lien introuvable</h1>

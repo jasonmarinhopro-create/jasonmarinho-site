@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Jason Marinho//Planning Ménage//FR',
+    'PRODID:-//Guidhôte//Planning Ménage//FR',
     'X-WR-CALNAME:Planning Ménage',
     'X-WR-TIMEZONE:Europe/Paris',
     'CALSCALE:GREGORIAN',
@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
     const description = descLines.join('\\n') || 'Ménage planifié'
 
     lines.push('BEGIN:VEVENT')
-    lines.push(`UID:menage-${slot.id}@jasonmarinho.com`)
+    lines.push(`UID:menage-${slot.id}@guidhote.fr`)
     lines.push(`DTSTAMP:${stamp}`)
     lines.push(`DTSTART;TZID=Europe/Paris:${icalDT(slot.date, slot.startTime)}`)
     lines.push(`DTEND;TZID=Europe/Paris:${icalDT(slot.date, slot.endTime)}`)

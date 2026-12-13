@@ -721,7 +721,7 @@ async function renderPosterCanvas(
   ctx.font = '9.5px "Outfit", "Helvetica Neue", sans-serif'
   ctx.fillStyle = '#BBBBBB'
   ctx.textAlign = 'center'
-  ctx.fillText('Créé avec Jason Marinho · app.jasonmarinho.com', W / 2, H - 18)
+  ctx.fillText('Créé avec Guidhôte · app.guidhote.fr', W / 2, H - 18)
 
   // Bottom accent line
   ctx.fillStyle = accent

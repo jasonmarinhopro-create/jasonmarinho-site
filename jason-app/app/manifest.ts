@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Jason Marinho',
-    short_name: 'Jason Marinho',
+    name: 'Guidhôte',
+    short_name: 'Guidhôte',
     description: "Formations, outils et communauté pour développer ton activité LCD.",
     id: '/dashboard',
     // Page statique de lancement : écran de chargement immédiat (app/ouverture)

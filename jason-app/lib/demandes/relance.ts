@@ -69,7 +69,7 @@ function bouton(href: string, label: string, plein: boolean): string {
 }
 
 export function pied(desinscriptionUrl: string, raison: string): string {
-  return `${escHtml(raison)}<br><a href="${escHtml(desinscriptionUrl)}" style="color:${C.green};text-decoration:none;font-weight:600;">Ne plus recevoir ces e-mails</a><br>Jason Marinho &middot; <a href="https://jasonmarinho.com/confidentialite" style="color:${C.green};text-decoration:none;">Confidentialité</a>`
+  return `${escHtml(raison)}<br><a href="${escHtml(desinscriptionUrl)}" style="color:${C.green};text-decoration:none;font-weight:600;">Ne plus recevoir ces e-mails</a><br>Jason Marinho &middot; <a href="https://guidhote.fr/confidentialite" style="color:${C.green};text-decoration:none;">Confidentialité</a>`
 }
 
 export function relanceHoteEmail(o: {
@@ -87,7 +87,7 @@ ${o.pros.map(p => bouton(p.lien, p.nom, true)).join('')}
 ${bouton(o.pasEncoreUrl, 'Pas encore : envoie ma demande à d’autres', false)}
 ${bouton(o.plusBesoinUrl, 'Je n’en ai plus besoin', false)}
 <p style="margin:16px 0 0;font-family:${EMAIL_SANS};font-size:13px;line-height:1.6;color:${C.soft};">Pas encore ? Ta demande repart aussitôt chez d’autres ${escHtml(qui === 'équipe de ménage' ? 'équipes' : 'pros')} proches. Trouvé ? Tu pourras laisser un avis après la mission, pour aider les autres hôtes.</p>`
-  const html = buildEmail({ preview: 'Un clic pour me dire où tu en es.', etiquette: 'Ta demande', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as fait une demande sur jasonmarinho.com.'), track: 'demande-hote' })
+  const html = buildEmail({ preview: 'Un clic pour me dire où tu en es.', etiquette: 'Ta demande', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as fait une demande sur guidhote.fr.'), track: 'demande-hote' })
   const text = [
     `Bonjour${prenom ? ` ${prenom}` : ''},`, '', `Ta demande à ${o.ville} est partie il y a deux jours. Où en es-tu ?`, '',
     ...o.pros.map(p => `Oui, avec ${p.nom} : ${p.lien}`),

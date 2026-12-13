@@ -228,7 +228,7 @@ function loadCitiesData(root) {
 function zonePage({ t, kind, buildList, zone, pros, proches, villes, villesProches, counts, cities, chemin, sousZones, communes = [], extra = '' }) {
   const { url, nom, en, de } = zone
   const title = t.title(en)
-  const fullTitle = `${title} · Jason Marinho`.length <= 60 ? `${title} · Jason Marinho` : title
+  const fullTitle = `${title} · Guidhôte`.length <= 60 ? `${title} · Guidhôte` : title
   const desc = t.desc(en, pros.length)
   const liste = pros.length ? pros : proches.map(x => x.p)
   const lieuVilles = villes.length ? villes : villesProches

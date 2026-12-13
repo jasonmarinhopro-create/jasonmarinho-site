@@ -9,8 +9,8 @@
 
 import { CITY_PAGE_SLUGS, cityLabel, slugifyCity } from '@/lib/visibility/city-page'
 
-export const SITE = 'https://jasonmarinho.com'
-export const REGISTER_URL = 'https://app.jasonmarinho.com/auth/register'
+export const SITE = 'https://guidhote.fr'
+export const REGISTER_URL = 'https://app.guidhote.fr/auth/register'
 export const DRIING_URL = 'https://www.driing.co'
 
 // ── Nettoyage du texte copié dans Facebook ──

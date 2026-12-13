@@ -164,7 +164,7 @@ function safeUrl(raw: string): URL | null {
 async function fetchPage(url: URL): Promise<string> {
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JasonMarinhoBot/1.0; +https://jasonmarinho.com)', Accept: 'text/html', 'Accept-Encoding': UNTRUSTED_ACCEPT_ENCODING },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JasonMarinhoBot/1.0; +https://guidhote.fr)', Accept: 'text/html', 'Accept-Encoding': UNTRUSTED_ACCEPT_ENCODING },
       redirect: 'follow',
       cache: 'no-store',
       signal: AbortSignal.timeout(7_000),

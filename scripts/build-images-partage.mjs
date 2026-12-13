@@ -64,9 +64,9 @@ h1 em{font-style:italic;color:#FFD56B;font-weight:300}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 body.avec .ph{display:block}
 </style></head><body><div class="wrap"><div class="txt">
-<div class="brand"><img src="/marque/signature-jm-h-blanc.svg" alt=""></div>
+<div class="brand"><img src="/marque/guidhote-logo-blanc.svg" alt=""></div>
 <span class="lbl" id="lbl"></span><h1 id="h1"></h1>
-<div class="ft"><b>jasonmarinho.com</b><span class="d"></span><span id="ft"></span></div>
+<div class="ft"><b>guidhote.fr</b><span class="d"></span><span id="ft"></span></div>
 </div><div class="ph"><img id="img" alt=""></div></div></body></html>`
 fs.writeFileSync(path.join(OUT, '_gabarit.html'), GABARIT)
 

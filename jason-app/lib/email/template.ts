@@ -43,11 +43,11 @@ const SANS = EMAIL_SANS
 const SERIF = EMAIL_SERIF
 
 /** Expéditeur commun : toujours un nom affiché (jamais « notifications » seul dans la boîte de réception) */
-export const EMAIL_FROM = 'Jason Marinho <notifications@jasonmarinho.com>'
+export const EMAIL_FROM = 'Guidhôte <notifications@guidhote.fr>'
 /** Les réponses arrivent dans la boîte que Jason lit vraiment */
-export const EMAIL_REPLY_TO = 'contact@jasonmarinho.com'
+export const EMAIL_REPLY_TO = 'contact@guidhote.fr'
 /** Photo de Jason (JPEG 192 px, sur notre domaine : beaucoup de messageries ignorent le WebP) */
-export const JASON_PHOTO_URL = 'https://jasonmarinho.com/signature-jason.jpg'
+export const JASON_PHOTO_URL = 'https://guidhote.fr/signature-jason.jpg'
 
 /** Petit mot par défaut sous la signature */
 export const DEFAULT_SIGNATURE_NOTE = 'Une question, une idée ? Réponds simplement à cet e-mail, c’est moi qui le lis.'
@@ -100,7 +100,7 @@ export function lightify(html: string): string {
   return LEGACY_COLORS.reduce((acc, [re, to]) => acc.replace(re, to), html)
 }
 
-const DEFAULT_FOOTER = `Jason Marinho &middot; Location courte durée<br><a href="https://app.jasonmarinho.com" style="color:${C.green};text-decoration:none;font-weight:600;">app.jasonmarinho.com</a> &nbsp;&middot;&nbsp; <a href="https://jasonmarinho.com" style="color:${C.green};text-decoration:none;font-weight:600;">jasonmarinho.com</a>`
+const DEFAULT_FOOTER = `Guidhôte &middot; Location courte durée<br><a href="https://app.guidhote.fr" style="color:${C.green};text-decoration:none;font-weight:600;">app.guidhote.fr</a> &nbsp;&middot;&nbsp; <a href="https://guidhote.fr" style="color:${C.green};text-decoration:none;font-weight:600;">guidhote.fr</a>`
 
 export function buildEmail({ title, body: rawBody, preview = '', etiquette, lang = 'fr', signature, footer, track }: EmailOptions): string {
   const body = track ? trackLinks(rawBody, track) : rawBody
@@ -144,7 +144,7 @@ export function emailSignature(note: string = DEFAULT_SIGNATURE_NOTE): string {
 <td valign="top" style="padding:0 14px 0 0;"><img src="${JASON_PHOTO_URL}" width="52" height="52" alt="Jason Marinho" style="display:block;width:52px;height:52px;border-radius:50%;border:0;"></td>
 <td valign="top" style="font-family:${SANS};">
 <div style="font-family:${SERIF};font-size:19px;font-style:italic;line-height:1.2;color:${C.green};">Jason</div>
-<div style="margin-top:2px;font-size:12.5px;color:${C.soft};">Fondateur de jasonmarinho.com</div>
+<div style="margin-top:2px;font-size:12.5px;color:${C.soft};">Fondateur de guidhote.fr</div>
 ${note ? `<div style="margin-top:10px;font-size:14px;line-height:1.6;color:${C.text};">${note}</div>` : ''}
 </td></tr></table>
 </td></tr></table>`
@@ -303,8 +303,8 @@ export function emailAnnuairesPromo(): string {
   return `<div style="background:${C.tint};border-radius:14px;padding:16px 18px;margin:24px 0 0;">
 <p style="margin:0 0 8px;font-size:13.5px;font-weight:600;color:${C.ink};font-family:${SANS};">Besoin d’un coup de main pour ton logement&nbsp;?</p>
 <p style="margin:0;font-size:13px;color:${C.soft};line-height:1.7;font-family:${SANS};">
-${link('https://jasonmarinho.com/annuaires/photographes', 'Photographes LCD')} : des photos pro pour ton annonce<br>
-${link('https://jasonmarinho.com/annuaires/menage', 'Équipes de ménage LCD')} : un ménage fiable entre deux voyageurs<br>
+${link('https://guidhote.fr/annuaires/photographes', 'Photographes LCD')} : des photos pro pour ton annonce<br>
+${link('https://guidhote.fr/annuaires/menage', 'Équipes de ménage LCD')} : un ménage fiable entre deux voyageurs<br>
 Contact direct, sans commission.
 </p>
 </div>`

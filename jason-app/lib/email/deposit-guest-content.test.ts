@@ -6,7 +6,7 @@ const base: DepositGuestEmail = {
   hostName: 'Jason Marinho', hostEmail: 'hote@exemple.fr', property: 'Casa Do Pedreiro',
   deposit: 300, outcome: 'released',
 }
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 describe('e-mail au voyageur sur sa caution', () => {
   it('libération : rien prélevé, montant libéré, lien vers le contrat', () => {
@@ -15,7 +15,7 @@ describe('e-mail au voyageur sur sa caution', () => {
     expect(m.html).toContain('rien n&#39;a été prélevé'.replace('&#39;', "'"))
     expect(m.html).toContain('300,00')
     expect(m.html).toContain(`${APP}/sign/abc123#depot-garantie`)
-    expect(m.fromName).toBe('Jason Marinho via Jason Marinho')
+    expect(m.fromName).toBe('Jason Marinho via Guidhôte')
   })
   it('retenue partielle : montant retenu, reste libéré, motif', () => {
     const m = buildDepositGuestEmail({ ...base, outcome: 'captured', kept: 80, reason: 'Verre cassé' }, APP)

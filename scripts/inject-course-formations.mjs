@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CHECK = process.argv.includes('--check')
 const APP = path.join(ROOT, 'jason-app/app/dashboard/formations')
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 
 const chaine = (src, cle) => {
   const m = src.match(new RegExp(`\\n\\s*${cle}:\\s*(['\`"])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1`))
@@ -55,7 +55,7 @@ export function courseJsonLd(slug, f) {
     description: f.description,
     url,
     inLanguage: 'fr',
-    provider: { '@type': 'Organization', name: 'Jason Marinho', sameAs: SITE },
+    provider: { '@type': 'Organization', name: 'Guidhôte', sameAs: SITE },
     ...(f.niveau ? { educationalLevel: f.niveau } : {}),
     ...(f.objectifs.length ? { teaches: f.objectifs } : {}),
     ...(f.lecons ? { numberOfLessons: f.lecons } : {}),

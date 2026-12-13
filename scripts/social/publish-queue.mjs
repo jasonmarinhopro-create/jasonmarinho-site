@@ -201,7 +201,7 @@ async function dispatchNow() {
   if (!process.env.SOCIAL_CRON_SECRET) return
   // La publication réserve chaque post (statut « publishing » posé sous condition) : pas de doublon possible
   await new Promise(r => setTimeout(r, 65000))
-  const res = await fetch('https://app.jasonmarinho.com/api/cron/social-dispatch', { headers: { Authorization: `Bearer ${process.env.SOCIAL_CRON_SECRET}` }, cache: 'no-store' }).catch(() => null)
+  const res = await fetch('https://app.guidhote.fr/api/cron/social-dispatch', { headers: { Authorization: `Bearer ${process.env.SOCIAL_CRON_SECRET}` }, cache: 'no-store' }).catch(() => null)
   const json = res ? await res.json().catch(() => null) : null
   console.log(`::notice title=Publication lancée::HTTP ${res?.status ?? 'réseau'} ${JSON.stringify({ processed: json?.processed, remaining: json?.remaining })}`)
 }
@@ -299,7 +299,7 @@ if (usedChanged) writeUsed(USED_FILE, usedPhotos, TODAY)
 fs.rmSync(path.join(ROOT, 'tmp-social'), { recursive: true, force: true })
 // Réponses publiées tout de suite plutôt qu'au prochain passage (10 h ou 21 h)
 if (replies && process.env.SOCIAL_CRON_SECRET) {
-  const res = await fetch('https://app.jasonmarinho.com/api/cron/social-ops?do=replies', { headers: { Authorization: `Bearer ${process.env.SOCIAL_CRON_SECRET}` }, cache: 'no-store' }).catch(() => null)
+  const res = await fetch('https://app.guidhote.fr/api/cron/social-ops?do=replies', { headers: { Authorization: `Bearer ${process.env.SOCIAL_CRON_SECRET}` }, cache: 'no-store' }).catch(() => null)
   const json = res ? await res.json().catch(() => null) : null
   console.log(`::notice title=Réponses publiées::${JSON.stringify(json?.replies ?? { erreur: res?.status ?? 'réseau' })}`)
 }

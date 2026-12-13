@@ -42,8 +42,8 @@ export function keptRecipient(c: EmailCategory, to: string | null | undefined): 
 
 // ─── Clics ────────────────────────────────────────────────────────────
 
-const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.jasonmarinho.com').replace(/\/$/, '')
-const ALLOWED_HOSTS = new Set(['jasonmarinho.com', 'www.jasonmarinho.com', 'app.jasonmarinho.com'])
+const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').replace(/\/$/, '')
+const ALLOWED_HOSTS = new Set(['guidhote.fr', 'app.guidhote.fr', 'jasonmarinho.com', 'www.jasonmarinho.com', 'app.jasonmarinho.com']) // ancien-domaine : liens des e-mails déjà envoyés
 
 /** Seules nos adresses sont redirigées (pas de redirection ouverte) */
 export function isAllowedTarget(url: string): boolean {

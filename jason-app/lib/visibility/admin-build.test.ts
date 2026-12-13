@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { buildVisibility, type VisibilityInput, type ProRow } from './admin-build'
 import { periodRange } from './rules'
 
-const O = 'https://jasonmarinho.com'
+const O = 'https://guidhote.fr'
 const pro = (o: Partial<ProRow>): ProRow => ({
   id: 'p1', slug: 'marie', full_name: 'Marie Photo', pseudo: null, ville: 'Lyon', status: 'active', is_public: true,
   tier: 'fondateur', stripe_subscription_status: 'active', ...o,

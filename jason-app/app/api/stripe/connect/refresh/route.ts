@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { logger } from '@/lib/logger'
 const log = logger('api/stripe/connect/refresh')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // GET /api/stripe/connect/refresh?account_id=acct_xxx
 // Stripe redirige ici si le lien d'onboarding a expiré, on en génère un nouveau.

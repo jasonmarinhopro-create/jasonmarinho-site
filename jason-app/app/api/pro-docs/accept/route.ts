@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const { data: pro } = await db.from(METIERS[kind].table).select('user_id, email').eq('id', doc.owner_id).maybeSingle()
   const href = `${BILLING_BASE[kind]}/${doc.id}`
   await Promise.allSettled([
-    pro?.email ? sendQuoteAcceptedToPro({ to: pro.email, doc: { ...doc, total_ttc: Number(doc.total_ttc), accepted_name: name }, href: `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'}${href}` }) : Promise.resolve(),
+    pro?.email ? sendQuoteAcceptedToPro({ to: pro.email, doc: { ...doc, total_ttc: Number(doc.total_ttc), accepted_name: name }, href: `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'}${href}` }) : Promise.resolve(),
     pro?.user_id ? createNotification({
       recipientId: pro.user_id, category: 'system', type: 'devis_accepte',
       title: `Devis ${doc.number} accepté`, body: `${doc.client_name} a accepté ton devis de ${eur(Number(doc.total_ttc))}.`,

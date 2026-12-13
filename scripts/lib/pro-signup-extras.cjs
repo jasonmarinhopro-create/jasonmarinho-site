@@ -153,7 +153,7 @@ async function handlePhoto({ table, body, supabaseUrl, serviceKey }) {
 
 /** Retour du paiement : connexion directe à Ma fiche dans l'app (app/apres-paiement) */
 function successUrl(pro) {
-  return `https://app.jasonmarinho.com/apres-paiement?pro=${pro}&session_id={CHECKOUT_SESSION_ID}`
+  return `https://app.guidhote.fr/apres-paiement?pro=${pro}&session_id={CHECKOUT_SESSION_ID}`
 }
 
 /** Nom de compte Instagram, même quand le pro colle le lien entier (24/10/2026) */

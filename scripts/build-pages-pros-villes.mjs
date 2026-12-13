@@ -110,12 +110,12 @@ function pageShell({ title, desc, canonical, jsonLd, body }) {
 <meta property="og:description" content="${escHtml(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -241,7 +241,7 @@ ${JSON.stringify({
   url,
   description: desc,
   inLanguage: 'fr-FR',
-  provider: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com' },
+  provider: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr' },
   areaServed: { '@type': 'City', name: ville, containedInPlace: { '@type': 'Country', name: 'France' } },
 })}
 </script>`
@@ -276,7 +276,7 @@ function linksRow(v, metier) {
 
 // ── PAGE PHOTOGRAPHE ────────────────────────────────────────────────────────
 function buildPhotographePage(v) {
-  const url = `https://jasonmarinho.com/photographe-lcd-${v.slug}`
+  const url = `https://guidhote.fr/photographe-lcd-${v.slug}`
   // Photographes ET vidéastes depuis le 17/10/2026 (titre ≤ 60 caractères)
   const title = [`Photographe & vidéaste Airbnb ${v.pre} : tarifs`, `Photographe & vidéaste Airbnb ${v.pre}`, `Photographe Airbnb ${v.pre} : tarifs`]
     .find(t => t.length <= 60) ?? `Photographe Airbnb ${v.pre}`
@@ -304,8 +304,8 @@ function buildPhotographePage(v) {
     serviceJsonLd({ name: `Photographe et vidéaste location courte durée ${v.pre}`, url, desc: desc.slice(0, 200), ville: v.name }),
     faqJsonLd(faqs),
     breadcrumbJsonLd([
-      { name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { name: 'Annuaire des photographes et vidéastes LCD', item: 'https://jasonmarinho.com/annuaires/photographes' },
+      { name: 'Accueil', item: 'https://guidhote.fr/' },
+      { name: 'Annuaire des photographes et vidéastes LCD', item: 'https://guidhote.fr/annuaires/photographes' },
       { name: `Photographe & vidéaste LCD ${v.pre}`, item: url },
     ]),
   ].join('\n')
@@ -402,7 +402,7 @@ function buildPhotographePage(v) {
 
 // ── PAGE MÉNAGE ─────────────────────────────────────────────────────────────
 function buildMenagePage(v) {
-  const url = `https://jasonmarinho.com/menage-lcd-${v.slug}`
+  const url = `https://guidhote.fr/menage-lcd-${v.slug}`
   const title = `Ménage Airbnb ${v.pre} : tarifs turnover & annuaire LCD`.length <= 60
     ? `Ménage Airbnb ${v.pre} : tarifs turnover & annuaire LCD`
     : `Ménage Airbnb ${v.pre} : tarifs et annuaire`
@@ -422,15 +422,15 @@ function buildMenagePage(v) {
     { q: `Que doit inclure un vrai ménage de turnover ?`,
       a: `Bien plus qu'un ménage classique : nettoyage complet, <strong>lits faits qualité hôtelière</strong>, réassort des consommables (papier, savon, café), contrôle des équipements, signalement des dégâts photos à l'appui, parfois check du lave-vaisselle/lave-linge laissés par les voyageurs. Avec un taux d'occupation estimé à ${v.occ} % ${v.pre}, un logement tourne environ <strong>${rotations} fois par mois</strong> : la régularité et la fiabilité comptent autant que la qualité.` },
     { q: `Comment trouver une équipe de ménage fiable ${v.pre} ?`,
-      a: `Quatre critères non négociables : une <strong>RC pro</strong> à jour, une vraie expérience du turnover LCD (pas seulement du ménage de bureaux), la disponibilité week-ends et jours fériés (c'est là que tout se joue), et un plan B en cas d'absence. Dans l'annuaire de Jason Marinho, chaque équipe affiche ses prestations, sa zone et ses tarifs : posez-lui ces questions avant de confier vos clés. Contact direct, zéro commission.` },
+      a: `Quatre critères non négociables : une <strong>RC pro</strong> à jour, une vraie expérience du turnover LCD (pas seulement du ménage de bureaux), la disponibilité week-ends et jours fériés (c'est là que tout se joue), et un plan B en cas d'absence. Dans l'annuaire de Guidhôte, chaque équipe affiche ses prestations, sa zone et ses tarifs : posez-lui ces questions avant de confier vos clés. Contact direct, zéro commission.` },
   ]
 
   const jsonLd = [
     serviceJsonLd({ name: `Ménage location courte durée ${v.pre}`, url, desc: desc.slice(0, 200), ville: v.name }),
     faqJsonLd(faqs),
     breadcrumbJsonLd([
-      { name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { name: 'Annuaire des équipes de ménage LCD', item: 'https://jasonmarinho.com/annuaires/menage' },
+      { name: 'Accueil', item: 'https://guidhote.fr/' },
+      { name: 'Annuaire des équipes de ménage LCD', item: 'https://guidhote.fr/annuaires/menage' },
       { name: `Ménage LCD ${v.pre}`, item: url },
     ]),
   ].join('\n')
@@ -531,7 +531,7 @@ function buildMenagePage(v) {
 // Aucun prix ni chiffre inventé : seulement les données de la ville déjà
 // publiées (occupation, annonces, description) et des conseils. Tutoiement.
 export function buildDepannagePage(v) {
-  const url = `https://jasonmarinho.com/depannage-lcd-${v.slug}`
+  const url = `https://guidhote.fr/depannage-lcd-${v.slug}`
   const title = [`Plombier, électricien et dépannage ${v.pre}`, `Plombier et dépannage Airbnb ${v.pre}`, `Dépannage Airbnb ${v.pre}`]
     .find(t => t.length <= 60) ?? `Dépannage ${v.pre}`
   const desc = `Plombier, électricien, serrurier ou multiservice pour ta location courte durée ${v.pre} : les pannes fréquentes, les questions à poser et les pros qui interviennent vite. Sans commission.`
@@ -553,8 +553,8 @@ export function buildDepannagePage(v) {
     serviceJsonLd({ name: `Dépannage et maintenance location courte durée ${v.pre}`, url, desc: desc.slice(0, 200), ville: v.name }),
     faqJsonLd(faqs),
     breadcrumbJsonLd([
-      { name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { name: 'Dépannage et maintenance LCD', item: 'https://jasonmarinho.com/annuaires/depannage' },
+      { name: 'Accueil', item: 'https://guidhote.fr/' },
+      { name: 'Dépannage et maintenance LCD', item: 'https://guidhote.fr/annuaires/depannage' },
       { name: `Dépannage ${v.pre}`, item: url },
     ]),
   ].join('\n')

@@ -21,7 +21,7 @@ import { sendEmail } from './send'
 import { sendAdminEmail } from './admin'
 
 const log = logger('email/pro-monthly')
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.jasonmarinho.com').replace(/\/$/, '')
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').replace(/\/$/, '')
 const COLUMNS = 'id, user_id, email, full_name, pseudo, ville, slug, status, is_public, created_at, validated_at, stripe_subscription_status, tier, views_count, contacts_count, instagram_clicks_count, zone_couverte'
 
 type Row = ProFicheRow & { email: string | null }

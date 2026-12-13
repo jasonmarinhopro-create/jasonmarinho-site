@@ -9,7 +9,7 @@ describe('relance fiche incomplète', () => {
     expect(relanceTropTot('2026-12-08T11:00:00Z', now)).toBe(false)
   })
   it('liste ce qui manque dans le texte, sans tiret cadratin', () => {
-    const m = relanceFicheEmail({ prenom: 'Adrienne', nomFiche: 'ADRIELLA SERVICES', manques: ['une photo ou ton logo', 'une présentation (20 caractères au moins)'], lien: 'https://app.jasonmarinho.com/dashboard/ma-fiche-menage' })
+    const m = relanceFicheEmail({ prenom: 'Adrienne', nomFiche: 'ADRIELLA SERVICES', manques: ['une photo ou ton logo', 'une présentation (20 caractères au moins)'], lien: 'https://app.guidhote.fr/dashboard/ma-fiche-menage' })
     expect(m.text).toContain('Bonjour Adrienne')
     expect(m.text).toContain('une photo ou ton logo et une présentation (20 caractères au moins)')
     expect(m.html).toContain('Compléter ma fiche')

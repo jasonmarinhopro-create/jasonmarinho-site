@@ -43,7 +43,7 @@ export function checkReplies(list) {
     if (r.action !== 'repondre' || !t) errs.push(`réponse ${i + 1} : action « repondre » avec un texte, ou « ignorer »`)
     else if (t.length > 600) errs.push(`réponse ${i + 1} : 600 caractères au plus`)
     else if (/—/.test(t) || /\p{Extended_Pictographic}/u.test(t)) errs.push(`réponse ${i + 1} : ni tiret cadratin ni emoji`)
-    else if ((t.match(/https?:\/\/[^\s)]+/g) ?? []).some(l => !/^https:\/\/(app\.)?jasonmarinho\.com(\/|$)/.test(l))) errs.push(`réponse ${i + 1} : liens vers jasonmarinho.com seulement`)
+    else if ((t.match(/https?:\/\/[^\s)]+/g) ?? []).some(l => !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(l))) errs.push(`réponse ${i + 1} : liens vers guidhote.fr seulement`)
     else ok.push({ id: r.id, action: 'repondre', texte: t })
   }
   return { ok, errs }

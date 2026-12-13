@@ -164,7 +164,7 @@ export type SingleCheck = {
 export async function checkSingleUrl(url: string): Promise<{ result?: SingleCheck; error?: string; authExpired?: boolean }> {
   let parsed: URL
   try { parsed = new URL(url) } catch { return { error: 'Adresse invalide.' } }
-  if (parsed.protocol !== 'https:' || parsed.hostname !== 'jasonmarinho.com') return { error: 'Seules les pages de jasonmarinho.com se vérifient ici.' }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'guidhote.fr') return { error: 'Seules les pages de guidhote.fr se vérifient ici.' }
   if (!(await isConfigured())) return { error: 'Google Search Console non connecté.', authExpired: true }
 
   const r = await checkOne(parsed.href)

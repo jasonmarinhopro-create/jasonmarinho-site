@@ -3,7 +3,7 @@
 // + insert pending_payment + détermine tier → crée Stripe Checkout
 // session → renvoie l'URL au form qui redirige.
 // Activation publique de la fiche au webhook customer.subscription.created.
-// Après paiement, l'équipe se connecte sur app.jasonmarinho.com et gère
+// Après paiement, l'équipe se connecte sur app.guidhote.fr et gère
 // sa fiche depuis /dashboard/ma-fiche-menage.
 
 const { adminEmail } = require('../../lib/pro-contact-email.cjs')
@@ -18,7 +18,7 @@ const readClienteles = raw => CLIENTELE_KEYS.filter(k => Array.isArray(raw) && r
 const FOUNDER_QUOTA = 20
 const FOUNDER_PRICE_ID = process.env.STRIPE_CLEANER_FOUNDER_PRICE_ID || ''
 const STANDARD_PRICE_ID = process.env.STRIPE_CLEANER_STANDARD_PRICE_ID || ''
-const SITE_URL = 'https://jasonmarinho.com'
+const SITE_URL = 'https://guidhote.fr'
 
 const rateLimitMap = new Map()
 function isRateLimited(key, max, windowMs) {
@@ -80,7 +80,7 @@ function cleanAcq(input) {
   const medium = s(input.medium, 80).toLowerCase()
   const campaign = s(input.campaign, 100)
   let ref = s(input.ref, 200).toLowerCase()
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(ref) || /(^|\.)jasonmarinho\.com$/.test(ref)) ref = ''
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(ref) || /(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(ref)) ref = '' // ancien-domaine
   let landing = s(input.landing, 300).split(/[?#]/)[0]
   if (!landing.startsWith('/')) landing = ''
   const at = s(input.at, 40)
@@ -362,7 +362,7 @@ module.exports = async function handler(req, res) {
         // où « Finaliser mon paiement » l'attend. Jamais de compte supprimé.
         const sameUser = await passwordUserId({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, email, password })
         if (!sameUser || sameUser !== row.user_id) {
-          return res.status(409).json({ error: 'Tu as déjà commencé ton inscription avec cet e-mail. Connecte-toi sur app.jasonmarinho.com (« Mot de passe oublié » si besoin) : ta fiche est gardée et le bouton « Finaliser mon paiement » t’attend.' })
+          return res.status(409).json({ error: 'Tu as déjà commencé ton inscription avec cet e-mail. Connecte-toi sur app.guidhote.fr (« Mot de passe oublié » si besoin) : ta fiche est gardée et le bouton « Finaliser mon paiement » t’attend.' })
         }
         await fetch(`${SUPABASE_URL}/rest/v1/cleaners?id=eq.${row.id}`, {
           method: 'DELETE',
@@ -370,7 +370,7 @@ module.exports = async function handler(req, res) {
         }).catch(() => {})
         reuseUserId = sameUser
       } else {
-        return res.status(409).json({ error: 'Une fiche avec cet email existe déjà. Connecte-toi sur app.jasonmarinho.com pour la gérer.' })
+        return res.status(409).json({ error: 'Une fiche avec cet email existe déjà. Connecte-toi sur app.guidhote.fr pour la gérer.' })
       }
     }
   }
@@ -381,7 +381,7 @@ module.exports = async function handler(req, res) {
     : await createAuthUser({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, email, password, fullName })
   if (auth.error) {
     if (auth.status === 422 || /already.*registered|exists/i.test(auth.error)) {
-      return res.status(409).json({ error: 'Cet e-mail a déjà un compte Jason Marinho. Connecte-toi sur app.jasonmarinho.com puis crée ta fiche depuis ton espace (menu du compte, « Ajouter un espace ») : tu n’auras pas à recréer de compte.' })
+      return res.status(409).json({ error: 'Cet e-mail a déjà un compte Guidhôte. Connecte-toi sur app.guidhote.fr puis crée ta fiche depuis ton espace (menu du compte, « Ajouter un espace ») : tu n’auras pas à recréer de compte.' })
     }
     return res.status(500).json({ error: 'Création du compte impossible : ' + auth.error })
   }
@@ -493,7 +493,7 @@ module.exports = async function handler(req, res) {
     await offre.libererIdentifiants({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: KIND, ficheId: cleanerId })
     await rollback({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, userId: reuseUserId ? null : userId, cleanerId })
     return res.status(500).json({
-      error: stripeResult.error || 'Erreur Stripe. Réessaye ou contacte contact@jasonmarinho.com.',
+      error: stripeResult.error || 'Erreur Stripe. Réessaye ou contacte contact@guidhote.fr.',
     })
   }
 
@@ -506,8 +506,8 @@ module.exports = async function handler(req, res) {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Jason Marinho <notifications@jasonmarinho.com>',
-        to: 'contact@jasonmarinho.com',
+        from: 'Guidhôte <notifications@guidhote.fr>',
+        to: 'contact@guidhote.fr',
         tags: [{ name: 'categorie', value: 'admin' }],
         subject: `Nouvelle inscription Équipe ménage : ${fullName}`,
         html: adminEmail({
@@ -517,7 +517,7 @@ module.exports = async function handler(req, res) {
             ? 'Inscription gratuite : compte créé sans paiement, première demande offerte. La fiche apparaît dans l’annuaire dès qu’elle est complète.'
             : 'Inscription équipe ménage reçue. Le paiement Stripe est en cours : la fiche s’active au paiement.',
           rows: [['Métier', 'Équipe de ménage LCD'], ['Ville', String(ville || '')], ['E-mail', String(email || '')], ['Formule', String(tier || '')]],
-          btn: { href: 'https://app.jasonmarinho.com/dashboard/admin/pros?metier=menage', label: 'Voir les équipes ménage' },
+          btn: { href: 'https://app.guidhote.fr/dashboard/admin/pros?metier=menage', label: 'Voir les équipes ménage' },
         }),
       }),
     }).catch(err => console.warn('[cleaner/signup] notify email failed', err))

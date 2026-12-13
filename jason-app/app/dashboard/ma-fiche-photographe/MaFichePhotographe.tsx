@@ -256,7 +256,7 @@ export default function MaFichePhotographe({ photographer, kpis, isAdminPreview 
   const subRunning = ['active', 'trialing', 'past_due'].includes(photographer.stripe_subscription_status ?? '')
   const canPay = isPending && !isAdminPreview && !subRunning && paymentNotice !== 'paid'
   const isFondateur = photographer.tier === 'fondateur'
-  const publicUrl = photographer.slug ? `https://jasonmarinho.com/annuaires/photographes/${photographer.slug}` : null
+  const publicUrl = photographer.slug ? `https://guidhote.fr/annuaires/photographes/${photographer.slug}` : null
 
   // ── Résumés d'une ligne ────────────────────────────────────────────
   const nPhotos = photos.filter(p => !isLegacyPhoto(p)).length
@@ -428,7 +428,7 @@ export default function MaFichePhotographe({ photographer, kpis, isAdminPreview 
             <Field label="Nom affiché" req>
               <input style={inp} value={f.full_name} onChange={e => setForm({ full_name: e.target.value })} required maxLength={100} />
             </Field>
-            <Field label="E-mail du compte" hint="Pour le changer, écris à contact@jasonmarinho.com.">
+            <Field label="E-mail du compte" hint="Pour le changer, écris à contact@guidhote.fr.">
               <input style={{ ...inp, opacity: 0.6 }} value={photographer.email} disabled />
             </Field>
           </div>
@@ -481,7 +481,7 @@ export default function MaFichePhotographe({ photographer, kpis, isAdminPreview 
                 ? 'Paiement annulé, rien n’a été débité. Ta fiche est gardée : clique sur « Finaliser mon paiement » quand tu veux, sans refaire le formulaire.'
                 : 'Ta fiche est enregistrée mais pas encore en ligne : le paiement n’a pas été finalisé. Clique sur « Finaliser mon paiement », tu retrouves Stripe sans refaire le formulaire.')
               : `Ta fiche n’est pas encore publique (abonnement : ${stripeLabel(photographer.stripe_subscription_status)}). Elle apparaît dans l’annuaire dès que l’abonnement est actif.`)
-            : `Ta fiche est ${FICHE_LABELS[photographer.status] ?? photographer.status}. Écris à contact@jasonmarinho.com pour la réactiver.`}
+            : `Ta fiche est ${FICHE_LABELS[photographer.status] ?? photographer.status}. Écris à contact@guidhote.fr pour la réactiver.`}
         </div>
       )}
       {err && <div style={errBanner}><Warning size={14} weight="fill" /> {err}</div>}

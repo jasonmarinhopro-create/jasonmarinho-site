@@ -11,7 +11,7 @@ const mode = process.argv[2] || 'explorer'
 async function get(url, type = 'text') {
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': 'jasonmarinho.com donnees-communes' } })
+      const r = await fetch(url, { headers: { 'user-agent': 'guidhote.fr donnees-communes' } })
       if (r.status >= 500) throw new Error(`HTTP ${r.status}`)
       return { status: r.status, body: type === 'buf' ? Buffer.from(await r.arrayBuffer()) : await r.text(), ct: r.headers.get('content-type') }
     } catch (e) {

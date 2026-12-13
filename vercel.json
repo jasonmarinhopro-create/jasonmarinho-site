@@ -137,7 +137,7 @@
     },
     {
       "source": "/l/:code",
-      "destination": "https://app.jasonmarinho.com/l/:code",
+      "destination": "https://app.guidhote.fr/l/:code",
       "permanent": false
     },
     {
@@ -312,7 +312,7 @@
     },
     {
       "source": "/mon-compte",
-      "destination": "https://app.jasonmarinho.com/auth/login",
+      "destination": "https://app.guidhote.fr/auth/login",
       "permanent": false
     },
     {

@@ -120,7 +120,7 @@ function Resultats({ data, periodLabel }: { data: ProvenanceData; periodLabel: s
       <section style={{ ...s.card, padding: 0, gap: 0 }}>
         <header style={{ ...s.head, padding: '14px 20px', borderBottom: '1px solid var(--border)' }}>
           <span style={{ width: 9, height: 9, borderRadius: 99, background: t.liveNow ? 'var(--accent-text)' : 'var(--text-3)', flexShrink: 0 }} />
-          <strong style={{ fontSize: 15, color: 'var(--text)' }}>En ce moment sur jasonmarinho.com : {plural(t.liveNow, 'personne')}</strong>
+          <strong style={{ fontSize: 15, color: 'var(--text)' }}>En ce moment sur guidhote.fr : {plural(t.liveNow, 'personne')}</strong>
           <span style={{ fontSize: 13, color: 'var(--text-3)' }}>· {t.last30} sur les 30 dernières minutes</span>
           <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-3)' }}>mis à jour {updated} · toutes les 5 min</span>
         </header>
@@ -245,7 +245,7 @@ function Liens({ data, periodLabel }: { data: ProvenanceData; periodLabel: strin
           <span style={{ ...s.icon, background: tint('var(--accent-text)', 14), color: 'var(--accent-text)' }}><LinkSimple size={18} weight="bold" /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={s.title}>Créer un lien à partager</h2>
-            <p style={s.sub}>Un lien par post ou par groupe : jasonmarinho.com/l/…, court et propre dans Facebook.</p>
+            <p style={s.sub}>Un lien par post ou par groupe : guidhote.fr/l/…, court et propre dans Facebook.</p>
           </div>
         </header>
         <CreateLinkForm />

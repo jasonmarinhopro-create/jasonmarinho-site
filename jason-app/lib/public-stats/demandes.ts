@@ -74,11 +74,11 @@ export function fromTrouverUnPro(sourceUrl: string | null | undefined): boolean 
   return /\/trouver-un-pro(#|$|\?)/.test(sourceUrl ?? '')
 }
 
-/** Adresse de test : comptes admin et adresses de jasonmarinho.com */
+/** Adresse de test : comptes admin et adresses de guidhote.fr */
 export function isTestEmail(email: string | null | undefined, adminEmails: Set<string>): boolean {
   const e = (email ?? '').trim().toLowerCase()
   if (!e) return false
-  return adminEmails.has(e) || e.endsWith('@jasonmarinho.com')
+  return adminEmails.has(e) || e.endsWith('@guidhote.fr')
 }
 
 /** État public d'un statut de Demandes reçues (nouvelle = pas encore ouverte) */

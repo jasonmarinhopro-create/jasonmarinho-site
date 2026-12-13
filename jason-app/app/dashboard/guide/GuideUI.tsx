@@ -314,7 +314,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
           </p>
         </div>
         <Link
-          href="https://jasonmarinho.com/blog/driing-plateforme-vacances-sans-commissions"
+          href="https://guidhote.fr/blog/driing-plateforme-vacances-sans-commissions"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-primary"

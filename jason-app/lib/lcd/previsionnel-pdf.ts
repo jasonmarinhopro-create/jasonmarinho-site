@@ -1,5 +1,5 @@
 // Générateur du PDF « Prévisionnel de revenus LCD » — destiné à un dossier
-// de financement bancaire. Document A4 sobre, marque Jason Marinho, chiffres
+// de financement bancaire. Document A4 sobre, marque Guidhôte, chiffres
 // sourcés et hypothèses explicites (un banquier doit pouvoir tout tracer).
 //
 // Pure : prend le résultat de l'estimateur + les hypothèses saisies, rend un
@@ -14,7 +14,7 @@ export { DEFAULT_CHARGES }
 export type { ChargeAssumptions, FinancingAssumptions }
 
 // ── Marque ──────────────────────────────────────────────────────────────────
-// Vert forêt de la marque Jason Marinho (globals.css --green #004C3F).
+// Vert forêt de la marque Guidhôte (globals.css --green #004C3F).
 const GREEN: [number, number, number] = [0, 76, 63]        // #004C3F — vert forêt
 const GREEN_DEEP: [number, number, number] = [0, 51, 41]   // #003329 — bande d'en-tête
 const GREEN_LIGHT: [number, number, number] = [233, 240, 237]
@@ -117,12 +117,12 @@ export function buildPrevisionnelPdf(input: PrevisionnelInput): jsPDF {
   doc.rect(0, 27, W, 1.2, 'F')
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold'); doc.setFontSize(16)
-  doc.text('Jason Marinho', M, 12)
+  doc.text('Guidhôte', M, 12)
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5)
   doc.setTextColor(200, 216, 210)
   doc.text('Plateforme de gestion · Location courte durée', M, 18)
   doc.setFontSize(8)
-  doc.text('jasonmarinho.com', W - M, 12, { align: 'right' })
+  doc.text('guidhote.fr', W - M, 12, { align: 'right' })
   doc.text(`Réf. ${ref}`, W - M, 18, { align: 'right' })
 
   y = 40
@@ -355,7 +355,7 @@ export function buildPrevisionnelPdf(input: PrevisionnelInput): jsPDF {
     doc.setDrawColor(...LINE); doc.setLineWidth(0.2)
     doc.line(M, 287, W - M, 287)
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...MUTED)
-    doc.text(`Généré via jasonmarinho.com${input.hoteName ? ` · ${input.hoteName}` : ''}`, M, 291)
+    doc.text(`Généré via guidhote.fr${input.hoteName ? ` · ${input.hoteName}` : ''}`, M, 291)
     doc.text(`Réf. ${ref}`, W / 2, 291, { align: 'center' })
     doc.text(`Page ${p}/${pageCount}`, W - M, 291, { align: 'right' })
   }

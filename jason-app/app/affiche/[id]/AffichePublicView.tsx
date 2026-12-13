@@ -369,7 +369,7 @@ export default function AffichePublicView({ data: rawData }: Props) {
         {/* Footer */}
         <div style={{ padding: '20px clamp(20px,4vw,52px)', textAlign: 'center', background: '#FFFFFF' }}>
           <p style={{ fontSize: '11px', color: '#9CA3AF', margin: 0 }}>
-            Créé avec <a href="https://app.jasonmarinho.com/dashboard/outils-impression" style={{ color: accent, textDecoration: 'none', fontWeight: 600 }}>Jason Marinho</a>
+            Créé avec <a href="https://app.guidhote.fr/dashboard/outils-impression" style={{ color: accent, textDecoration: 'none', fontWeight: 600 }}>Guidhôte</a>
           </p>
         </div>
 

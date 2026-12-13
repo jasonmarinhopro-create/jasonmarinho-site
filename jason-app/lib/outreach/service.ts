@@ -24,7 +24,7 @@ const SHORT_LINKS_SINCE = '2026-10-11T00:00:00Z'
 const log = logger('outreach')
 type Db = SupabaseClient<any, 'public', any>
 
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 export interface Settings {
   daily_cap: number

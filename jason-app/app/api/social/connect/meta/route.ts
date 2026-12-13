@@ -10,7 +10,7 @@ import { createClient } from '@/lib/supabase/server'
 import { buildAuthorizeUrl } from '@/lib/social/meta'
 import { publicOrigin } from '@/lib/http/public-origin'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 export async function GET(req: NextRequest) {
   const supabase = await createClient()

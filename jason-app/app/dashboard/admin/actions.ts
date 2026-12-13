@@ -57,7 +57,7 @@ async function sendDriingConfirmationEmail(userEmail: string, userName: string |
           'Toutes les formations.',
           'Les contrats signés en ligne, avec le loyer payé par carte et la caution par empreinte bancaire.',
         ])}
-        ${emailBtn('https://app.jasonmarinho.com/dashboard', 'Accéder à mon espace', 'primary')}
+        ${emailBtn('https://app.guidhote.fr/dashboard', 'Accéder à mon espace', 'primary')}
       `,
       signature: 'Merci de faire partie de l’aventure Driing. Si quelque chose bloque dans ton espace, réponds-moi ici.',
     }),
@@ -406,7 +406,7 @@ export async function adminCreateAccount(input: { email: string; fullName: strin
   await getResend().emails.send({ tags: emailTags('acces-membre'),
     from: FROM_EMAIL,
     to: email,
-    subject: 'Ton accès Jason Marinho est prêt',
+    subject: 'Ton accès Guidhôte est prêt',
     replyTo: EMAIL_REPLY_TO,
     html: buildEmail({
       track: 'acces-membre',

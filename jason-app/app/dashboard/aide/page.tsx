@@ -9,7 +9,7 @@ import { listArticlesByCategory, getArticle } from '@/lib/help/loader'
 import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
 import InlineStyle from '@/components/ui/InlineStyle'
 
-export const metadata = { title: 'Centre d\'aide, Jason Marinho' }
+export const metadata = { title: 'Centre d\'aide, Guidhôte' }
 
 // Centre d'aide (refonte sept. 2026). Articles réécrits à partir du code
 // (content/help/**), catégories alignées sur le menu actuel. Chaque carte de
@@ -138,8 +138,8 @@ export default async function AidePage() {
             <InstallAppLink label="Installer l'app" style={s.moreLink} />
             <Link href="/dashboard/apprendre/formations" style={s.moreLink} className="aide-link">Formations <ArrowRight size={12} weight="bold" /></Link>
             <Link href="/dashboard/apprendre/guide" style={s.moreLink} className="aide-link">Guide LCD <ArrowRight size={12} weight="bold" /></Link>
-            <a href="https://jasonmarinho.com/blog" target="_blank" rel="noopener noreferrer" style={s.moreLink} className="aide-link">Blog <ArrowUpRight size={12} weight="bold" /></a>
-            <a href="https://jasonmarinho.com" target="_blank" rel="noopener noreferrer" style={s.moreLink} className="aide-link">jasonmarinho.com <ArrowUpRight size={12} weight="bold" /></a>
+            <a href="https://guidhote.fr/blog" target="_blank" rel="noopener noreferrer" style={s.moreLink} className="aide-link">Blog <ArrowUpRight size={12} weight="bold" /></a>
+            <a href="https://guidhote.fr" target="_blank" rel="noopener noreferrer" style={s.moreLink} className="aide-link">guidhote.fr <ArrowUpRight size={12} weight="bold" /></a>
           </nav>
         </aside>
       </div>

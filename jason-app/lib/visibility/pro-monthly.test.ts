@@ -11,8 +11,8 @@ const base: MonthlyInput = {
   googleImpressions: 668,
   best: { query: 'photographe airbnb lyon', place: 6 },
   advice: { title: 'Presque en première page', text: 'Tu es 12e sur « photographe gîte rhône ».' },
-  statsUrl: 'https://app.jasonmarinho.com/dashboard/ma-fiche-photographe/statistiques',
-  publicUrl: 'https://jasonmarinho.com/annuaires/photographes/clara-lyon',
+  statsUrl: 'https://app.guidhote.fr/dashboard/ma-fiche-photographe/statistiques',
+  publicUrl: 'https://guidhote.fr/annuaires/photographes/clara-lyon',
 }
 
 describe('bilan mensuel : quand et à qui', () => {
@@ -53,7 +53,7 @@ describe('bilan mensuel : texte', () => {
   })
   it('chiffres, meilleure recherche, conseil, lien et désabonnement', () => {
     const e = buildProMonthlyEmail(base)
-    expect(e.subject).toBe('Ton mois de septembre 2026 sur Jason Marinho')
+    expect(e.subject).toBe('Ton mois de septembre 2026 sur Guidhôte')
     expect(e.html).toContain('Bonjour Clara,')
     expect(e.html).toContain('137')
     expect(e.html).toContain('668 fois')
@@ -76,7 +76,7 @@ describe('bilan mensuel : texte', () => {
     const e = buildProMonthlyEmail({ ...base, visitors: 0, views: 0, demandes: 0, firstName: null })
     expect(e.html).toContain('Bonjour,')
     expect(e.html).toContain('pas encore reçu de visite')
-    expect(e.html).toContain('jasonmarinho.com/annuaires/photographes/clara-lyon')
+    expect(e.html).toContain('guidhote.fr/annuaires/photographes/clara-lyon')
     expect(e.html).not.toContain('Visiteurs')
   })
   it('échappe le texte des recherches', () => {
@@ -108,7 +108,7 @@ describe('bilan mensuel : évolution, signature et récap', () => {
   })
   it('récap pour Jason : envoyés, totaux, meilleures fiches, retard', () => {
     const r = buildMonthlyRecapEmail({
-      month: previousMonth('2026-12-01'), served: 3, total: 4, failed: 1, lastDay: true, adminUrl: 'https://app.jasonmarinho.com/dashboard/admin/qg',
+      month: previousMonth('2026-12-01'), served: 3, total: 4, failed: 1, lastDay: true, adminUrl: 'https://app.guidhote.fr/dashboard/admin/qg',
       lines: [
         { nom: 'Clara Photo', metier: 'photographe', visitors: 120, demandes: 2, sent: true },
         { nom: 'Net & Clean', metier: 'menage', visitors: 0, demandes: 0, sent: true },

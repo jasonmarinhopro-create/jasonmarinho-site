@@ -38,7 +38,7 @@ export function loadCities() {
 export function buildGuideHote(c, L, today = new Date().toISOString().slice(0, 10)) {
   const v = c.name
   const a = aVille(v), de = deVille(v)
-  const url = `https://jasonmarinho.com/devenir-hote-airbnb-${c.slug}`
+  const url = `https://guidhote.fr/devenir-hote-airbnb-${c.slug}`
   const title = [`Devenir hôte Airbnb ${a} : guide et règles 2026`, `Devenir hôte Airbnb ${a} : guide 2026`, `Devenir hôte Airbnb ${a}`].find(t => t.length <= 60)
   const desc = `Se lancer en location courte durée ${a} en 2026 : taxe de séjour, réglementation, saisons, fiscalité, photos et ménage. Faits vérifiés.`
   const nc = F.microBic.nonClasse, cl = F.microBic.classe
@@ -58,12 +58,12 @@ export function buildGuideHote(c, L, today = new Date().toISOString().slice(0, 1
   ]
 
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, image: 'https://jasonmarinho.com/couverture-jason.webp',
-      author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com/qui-suis-je' }, publisher: { '@type': 'Person', name: 'Jason Marinho' },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, image: 'https://guidhote.fr/couverture-jason.webp',
+      author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr/qui-suis-je' }, publisher: { '@type': 'Person', name: 'Jason Marinho' },
       datePublished: today, dateModified: today, mainEntityOfPage: { '@type': 'WebPage', '@id': url } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com' },
-      { '@type': 'ListItem', position: 2, name: 'Guides par ville', item: 'https://jasonmarinho.com/villes' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr' },
+      { '@type': 'ListItem', position: 2, name: 'Guides par ville', item: 'https://guidhote.fr/villes' },
       { '@type': 'ListItem', position: 3, name: `Devenir hôte ${a}`, item: url } ] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) },
   ].map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join('\n\n')
@@ -83,11 +83,11 @@ export function buildGuideHote(c, L, today = new Date().toISOString().slice(0, 1
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">
@@ -208,7 +208,7 @@ ${ORGANIZATION_JSONLD}
     <h2>Démarre ton activité <em>LCD ${esc(a)}</em> du bon pied</h2>
     <p>Compte gratuit : planning ménage automatique, déclarations voyageurs, simulateurs fiscaux, formations pratiques et réponse à tes questions sous 48 h.</p>
     <div class="btns">
-      <a href="https://app.jasonmarinho.com/auth/register" class="btn-p"><i class="ph ph-rocket"></i> Créer mon compte gratuit</a>
+      <a href="https://app.guidhote.fr/auth/register" class="btn-p"><i class="ph ph-rocket"></i> Créer mon compte gratuit</a>
       <a href="/services" class="btn-ol"><i class="ph ph-arrow-right"></i> Voir tous les services</a>
     </div>
   </aside>

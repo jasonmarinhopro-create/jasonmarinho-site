@@ -85,7 +85,7 @@ Tu as 3 options, par ordre de qualité :
 
 ### Option 1, La signature électronique simple *(recommandée)*
 
-- Outils : **YouSign**, **DocuSign**, ou directement via la plateforme Jason Marinho (signature intégrée au dashboard).
+- Outils : **YouSign**, **DocuSign**, ou directement via la plateforme Guidhôte (signature intégrée au dashboard).
 - Légalement valable selon le règlement **eIDAS (UE 910/2014)**.
 - Le voyageur signe en 2 minutes depuis son téléphone.
 
@@ -2354,7 +2354,7 @@ Vérifie :
 2. Section **"Paiements"**.
 3. Trouve la pré-autorisation du voyageur (par nom ou date).
 
-> Sur le dashboard Jason Marinho, tu peux capturer directement depuis la fiche voyageur, sans passer par Stripe.
+> Sur le dashboard Guidhôte, tu peux capturer directement depuis la fiche voyageur, sans passer par Stripe.
 
 ### Étape 2, Décide du montant
 
@@ -4377,7 +4377,7 @@ C'est faux **au-delà** d'un certain seuil.
 
 ## Les outils du mental sain
 
-### 1. Le dashboard Jason Marinho
+### 1. Le dashboard Guidhôte
 
 - Centralise les conversations.
 - **Pas de** notifications après 21 h.

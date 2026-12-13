@@ -74,7 +74,7 @@ export async function annoncerInscription(m: InscriptionInfo): Promise<void> {
   const mail = inscriptionEmail(m, await compteursInscriptions())
   await new Resend(process.env.RESEND_API_KEY).emails.send({ tags: emailTags('admin'),
     from: EMAIL_FROM,
-    to: 'contact@jasonmarinho.com',
+    to: 'contact@guidhote.fr',
     subject: mail.subject,
     html: mail.html,
   }).then(() => undefined, () => undefined)

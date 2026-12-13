@@ -16,7 +16,7 @@ import { METIERS, isProKind, type ProKind } from '@/lib/pros/metiers'
 import { etapeAvis, lienAvis, lireLienAvis, auteurAffiche, cleanAvis, cleanReponse, demandeAvisEmail, nouvelAvisProEmail, type MiseEnRelation } from './regles'
 
 const log = logger('avis')
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 export interface AvisLigne {
   id: string; pro_kind: ProKind; pro_id: string; note: number; commentaire: string | null; auteur: string; ville: string | null

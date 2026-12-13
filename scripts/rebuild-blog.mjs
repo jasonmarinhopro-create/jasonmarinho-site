@@ -104,7 +104,7 @@ function rebuildSitemap() {
   const catEntries = Object.keys(CATEGORIES)
     .filter(slug => articles.some(a => a.categorySlug === slug))
     .map(slug => `  <url>
-    <loc>https://jasonmarinho.com/blog/categorie/${slug}</loc>
+    <loc>https://guidhote.fr/blog/categorie/${slug}</loc>
     <lastmod>${sortArticles(articles.filter(a => a.categorySlug === slug))[0].date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -115,10 +115,10 @@ function rebuildSitemap() {
   // après sa parution) : gardée si elle est plus récente que la date de l'article
   const lastmodActuel = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1].trim(), m[2].trim()]))
   const blogEntries = sorted.map(art => {
-    const avant = lastmodActuel.get(`https://jasonmarinho.com/blog/${art.slug}`)
+    const avant = lastmodActuel.get(`https://guidhote.fr/blog/${art.slug}`)
     const lastmod = avant && avant > art.date ? avant : art.date
     return `  <url>
-    <loc>https://jasonmarinho.com/blog/${art.slug}</loc>
+    <loc>https://guidhote.fr/blog/${art.slug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -132,7 +132,7 @@ function rebuildSitemap() {
   }
   // Page d'accueil du blog : elle vivait dans cette section et disparaissait à chaque régénération
   const blogIndex = `  <url>
-    <loc>https://jasonmarinho.com/blog</loc>
+    <loc>https://guidhote.fr/blog</loc>
     <lastmod>${sorted[0].date}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -142,7 +142,7 @@ function rebuildSitemap() {
   // (Roanne, Québec et le guide des Sables-d'Olonne avaient ainsi disparu le 19/10/2026).
   const section = xml.match(blogSectionRegex)[0]
   const strays = [...section.matchAll(/  <url>\n[\s\S]*?<\/url>/g)].map(m => m[0])
-    .filter(u => !/<loc>https:\/\/jasonmarinho\.com\/blog(?:[\/<])/.test(u))
+    .filter(u => !/<loc>https:\/\/guidhote\.fr\/blog(?:[\/<])/.test(u))
   if (strays.length) {
     xml = xml.replace(section, section.replace(/  <url>\n[\s\S]*?<\/url>\n?/g, u => strays.includes(u.trimEnd()) ? '' : u))
     xml = xml.replace('  <!-- ── Blog ── -->\n', `${strays.join('\n')}\n  <!-- ── Blog ── -->\n`)
@@ -166,8 +166,8 @@ function rebuildRss() {
   const sorted = sortArticles(articles).slice(0, 50)
   const items = sorted.map(art => `    <item>
       <title>${escXml(art.title)}</title>
-      <link>https://jasonmarinho.com/blog/${art.slug}</link>
-      <guid isPermaLink="true">https://jasonmarinho.com/blog/${art.slug}</guid>
+      <link>https://guidhote.fr/blog/${art.slug}</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/${art.slug}</guid>
       <pubDate>${new Date(art.date + 'T08:00:00Z').toUTCString()}</pubDate>
       <description>${escXml(art.description)}</description>
       <category>${escXml(CATEGORIES[art.categorySlug].label)}</category>
@@ -176,9 +176,9 @@ function rebuildRss() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Jason Marinho : Blog location courte durée</title>
-    <link>https://jasonmarinho.com/blog</link>
-    <atom:link href="https://jasonmarinho.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <title>Guidhôte : Blog location courte durée</title>
+    <link>https://guidhote.fr/blog</link>
+    <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
     <lastBuildDate>${new Date(sorted[0].date + 'T08:00:00Z').toUTCString()}</lastBuildDate>
@@ -208,12 +208,12 @@ const CAT_DESCRIPTIONS = {
 function catTitle(label, n) {
   const base = `${label} : ${n} article${n > 1 ? 's' : ''} sur la location courte durée`
   const short = `${label} : ${n} article${n > 1 ? 's' : ''} LCD`
-  for (const t of [`${base} | Jason Marinho`, base, `${short} | Jason Marinho`]) if (t.length <= 60) return t
+  for (const t of [`${base} | Guidhôte`, base, `${short} | Guidhôte`]) if (t.length <= 60) return t
   return short
 }
 
 function buildCategoryPage(slug, cat, arts) {
-  const url = `https://jasonmarinho.com/blog/categorie/${slug}`
+  const url = `https://guidhote.fr/blog/categorie/${slug}`
   const desc = CAT_DESCRIPTIONS[slug] || `Tous les articles ${cat.label} du blog LCD de Jason Marinho.`
   const cards = arts.map(art => `      <a href="/blog/${art.slug}" class="card">
         <div class="card-bar" style="background:${cat.barColor}"></div>
@@ -237,14 +237,14 @@ function buildCategoryPage(slug, cat, arts) {
       description: desc,
       url,
       inLanguage: 'fr-FR',
-      isPartOf: { '@type': 'Blog', name: 'Blog Jason Marinho', url: 'https://jasonmarinho.com/blog' },
+      isPartOf: { '@type': 'Blog', name: 'Blog Guidhôte', url: 'https://guidhote.fr/blog' },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://jasonmarinho.com/blog' },
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://guidhote.fr/blog' },
         { '@type': 'ListItem', position: 3, name: cat.label, item: url },
       ],
     },
@@ -258,14 +258,14 @@ function buildCategoryPage(slug, cat, arts) {
 <title>${catTitle(cat.label, arts.length)}</title>
 <meta name="description" content="${escAttr(desc)}">
 <link rel="canonical" href="${url}">
-<meta property="og:title" content="${cat.label} : Blog LCD | Jason Marinho">
+<meta property="og:title" content="${cat.label} : Blog LCD | Guidhôte">
 <meta property="og:description" content="${escAttr(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
-<link rel="alternate" type="application/rss+xml" title="Blog Jason Marinho" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blog Guidhôte" href="/rss.xml">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">

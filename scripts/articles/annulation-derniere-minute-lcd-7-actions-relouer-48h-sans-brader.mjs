@@ -79,7 +79,7 @@ export default {
       h2: 'Ce qu\'il faut retenir',
       content: [
         { type: 'p', text: 'Une annulation de dernière minute se gère dans un ordre qui ne se discute pas : réaction sous 2 heures et calendrier rouvert, cadrage financier du dossier, durée minimum abaissée, prix ajusté par promo native (10 à 20 %) sans toucher au tarif de référence, canal direct servi en priorité, puis plateformes activées, et enfin clôture propre avec retour au paramétrage haute saison. Exécuté dans cet ordre, cet enchaînement te permet de relouer la grande majorité des fenêtres libérées sous 48 heures, sans effondrer ton tarif et sans entamer ton classement Airbnb. L\'inverser ou en sauter un maillon transforme une annulation gérable en perte sèche doublée d\'une baisse de visibilité sur les semaines suivantes.' },
-        { type: 'cta', text: 'Tu veux piloter tes réservations, tes relances et ta tarification au même endroit ?', button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: 'Tu veux piloter tes réservations, tes relances et ta tarification au même endroit ?', button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

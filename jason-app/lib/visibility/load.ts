@@ -97,4 +97,4 @@ export async function loadGscDevices(period: Period, page?: { op: 'equals' | 'co
   return rows.map(r => ({ device: r.keys[0].toLowerCase(), clicks: r.clicks, impressions: r.impressions }))
 }
 
-export const SITE_ORIGIN = 'https://jasonmarinho.com'
+export const SITE_ORIGIN = 'https://guidhote.fr'

@@ -65,7 +65,7 @@ export async function GET(
     },
     {
       headers: {
-        'Access-Control-Allow-Origin': 'https://jasonmarinho.com',
+        'Access-Control-Allow-Origin': 'https://guidhote.fr',
         'Access-Control-Allow-Methods': 'GET',
         'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
       },

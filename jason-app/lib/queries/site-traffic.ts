@@ -1,4 +1,4 @@
-// Trafic en direct + canal d'acquisition du site statique (jasonmarinho.com),
+// Trafic en direct + canal d'acquisition du site statique (guidhote.fr),
 // lu depuis la table site_visits (une ligne par page vue, écrite par
 // api/track/visit.js côté site statique). Réservé à l'admin.
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -33,7 +33,7 @@ export function classifyChannel(referrer: string | null, utmSource: string | nul
   if (SEARCH_HOSTS.some(h => host.includes(h))) return 'recherche'
   if (SOCIAL_HOSTS.some(h => host.includes(h))) return 'social'
   // Referrer sur notre propre domaine = navigation interne, pas un vrai canal externe
-  if (host.includes('jasonmarinho.com')) return 'direct'
+  if (host.includes('guidhote.fr')) return 'direct'
   return 'referral'
 }
 

@@ -32,7 +32,7 @@ const IMG = 'img/blog'
 const DATA = 'data/blog-covers.json'
 const PROPOSALS = `${OUT}/propositions.json`
 const KEY = process.env.PEXELS_API_KEY
-const UA = 'jasonmarinho.com blog covers'
+const UA = 'guidhote.fr blog covers'
 const wait = ms => new Promise(r => setTimeout(r, ms))
 
 const [mode = '', arg = ''] = process.argv.slice(2)

@@ -107,7 +107,7 @@ export default {
       h2: 'Ce qu\'il faut retenir',
       content: [
         { type: 'p', text: 'Une saison de ski réussie en LCD tient à sept leviers : le bon calendrier scolaire, un local technique dédié au matériel, un chauffage piloté, un tarif à la semaine aligné sur les pics, un livret montagne qui parle avalanche et météo, une arrivée sécurisée par temps de neige, et une stratégie de fidélisation qui ouvre la porte à l\'hiver suivant. Prends les trois premières semaines de décembre pour tout caler, et tu abordes la saison 2026-2027 sans stress.' },
-        { type: 'cta', text: 'Tu veux structurer ta saison et ton canal direct avant les premières réservations ?', button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: 'Tu veux structurer ta saison et ton canal direct avant les premières réservations ?', button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

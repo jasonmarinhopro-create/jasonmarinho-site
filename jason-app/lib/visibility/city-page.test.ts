@@ -49,7 +49,7 @@ describe('page de ville des pros', () => {
     expect(cityLabel('la-rochelle')).toBe('La Rochelle')
     expect(cityLabel('lyon')).toBe('Lyon')
     expect(cityLabel('les-sables-d-olonne')).toBe("Les Sables-d'Olonne")
-    expect(internalReferrerPath('https://jasonmarinho.com/photographe-lcd-lyon?x=1')).toBe('/photographe-lcd-lyon')
+    expect(internalReferrerPath('https://guidhote.fr/photographe-lcd-lyon?x=1')).toBe('/photographe-lcd-lyon')
     expect(internalReferrerPath('https://www.google.fr/')).toBeNull()
     expect(internalReferrerPath(null)).toBeNull()
   })

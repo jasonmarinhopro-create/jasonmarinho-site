@@ -31,7 +31,7 @@ describe('groupes des pros', () => {
 
   it('lien de la fiche avec la provenance « groupe Facebook »', () => {
     expect(ficheShareUrl('menage', null)).toBeNull()
-    expect(ficheShareUrl('menage', 'maison-clean')).toBe('https://jasonmarinho.com/annuaires/menage/maison-clean?utm_source=facebook&utm_medium=groupe&utm_campaign=fiche-pro')
+    expect(ficheShareUrl('menage', 'maison-clean')).toBe('https://guidhote.fr/annuaires/menage/maison-clean?utm_source=facebook&utm_medium=groupe&utm_campaign=fiche-pro')
   })
 
   it('messages prêts à publier : remplis, sans tiret cadratin ni emoji', () => {

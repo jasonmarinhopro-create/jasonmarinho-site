@@ -54,7 +54,7 @@ export default {
       h2: '5. Être trouvé là où les hôtes cherchent',
       content: [
         { type: 'p', text: "Un hôte tape « plombier » ou « dépannage » et le nom de sa ville, ou il demande à d'autres hôtes. Ta fiche Google, tes avis et une page qui parle de location courte durée te placent dans ces recherches." },
-        { type: 'p', text: "L'annuaire dépannage et maintenance de Jason Marinho donne à chaque pro une fiche qui fait site vitrine, indexée sur Google, présente sur la page de sa ville, avec un lien vers son site. Quand un hôte décrit son besoin, la demande part aux 3 pros les plus proches qui font la spécialité demandée, sans commission sur le chantier. La page <a href=\"/pour-qui/depannage\" style=\"color:var(--g);font-weight:500\">dédiée aux pros du dépannage</a> montre la fiche et les écrans de l'espace pro, et les vrais chiffres de visibilité du site sont publics sur <a href=\"/chiffres\" style=\"color:var(--g);font-weight:500\">la page des chiffres</a>." },
+        { type: 'p', text: "L'annuaire dépannage et maintenance de Guidhôte donne à chaque pro une fiche qui fait site vitrine, indexée sur Google, présente sur la page de sa ville, avec un lien vers son site. Quand un hôte décrit son besoin, la demande part aux 3 pros les plus proches qui font la spécialité demandée, sans commission sur le chantier. La page <a href=\"/pour-qui/depannage\" style=\"color:var(--g);font-weight:500\">dédiée aux pros du dépannage</a> montre la fiche et les écrans de l'espace pro, et les vrais chiffres de visibilité du site sont publics sur <a href=\"/chiffres\" style=\"color:var(--g);font-weight:500\">la page des chiffres</a>." },
       ],
     },
     {

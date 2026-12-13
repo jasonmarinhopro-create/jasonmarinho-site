@@ -88,7 +88,7 @@ export default {
       h2: "Ce qu'il faut retenir",
       content: [
         { type: 'p', text: "Rafraîchir son annonce Airbnb avant janvier, ce n'est pas repartir d'une page blanche : c'est passer deux heures sur six leviers précis, dans l'ordre. La couverture, le titre, les premières lignes, les équipements cochés, les règles et le calendrier. Fais-le cette semaine, avant que les voyageurs ne commencent leurs recherches de février, et tu démarres 2027 avec une fiche au niveau de celles qui captent les bonnes dates." },
-        { type: 'cta', text: "Pour piloter ces retouches, suivre tes KPIs Airbnb et préparer ta réservation directe en 2027, démarre avec un compte gratuit.", button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: "Pour piloter ces retouches, suivre tes KPIs Airbnb et préparer ta réservation directe en 2027, démarre avec un compte gratuit.", button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

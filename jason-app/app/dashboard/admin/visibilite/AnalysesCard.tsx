@@ -11,8 +11,8 @@ const num: React.CSSProperties = { fontFamily: 'var(--font-fraunces), serif', fo
 const lab: React.CSSProperties = { fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.45 }
 const SECTIONS: Record<string, string> = { titre: 'Titre', description: 'Description', photos: 'Photos', equipements: 'Équipements', confiance: 'Avis et hôte', identite: 'Identité', avis: 'Avis', etat: 'État de la fiche' }
 const OUTILS: Record<AnalyseOutil, { titre: string; sub: string; page: string; ouvrir: string; partielles: string | null }> = {
-  airbnb: { titre: 'Analyses d’annonce Airbnb', sub: 'Analyses réussies sur la page publique. On garde l’annonce analysée et sa note, rien sur le visiteur.', page: 'https://jasonmarinho.com/services/analyse-annonce-airbnb', ouvrir: 'Ouvrir l’annonce', partielles: 'lectures partielles sur 30 jours (Airbnb n’a pas livré photos et équipements)' },
-  gbp: { titre: 'Audits express de fiche Google', sub: 'Audits réussis sur la page publique. On garde la fiche auditée et sa note, rien sur le visiteur. 30 audits par jour au plus (part gratuite de Google).', page: 'https://jasonmarinho.com/services/audit-gbp', ouvrir: 'Ouvrir la fiche', partielles: null },
+  airbnb: { titre: 'Analyses d’annonce Airbnb', sub: 'Analyses réussies sur la page publique. On garde l’annonce analysée et sa note, rien sur le visiteur.', page: 'https://guidhote.fr/services/analyse-annonce-airbnb', ouvrir: 'Ouvrir l’annonce', partielles: 'lectures partielles sur 30 jours (Airbnb n’a pas livré photos et équipements)' },
+  gbp: { titre: 'Audits express de fiche Google', sub: 'Audits réussis sur la page publique. On garde la fiche auditée et sa note, rien sur le visiteur. 30 audits par jour au plus (part gratuite de Google).', page: 'https://guidhote.fr/services/audit-gbp', ouvrir: 'Ouvrir la fiche', partielles: null },
 }
 const cell: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }
 

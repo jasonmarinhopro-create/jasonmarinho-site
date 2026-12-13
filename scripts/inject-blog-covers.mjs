@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const check = process.argv.includes('--check')
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const RE = /<!-- COVER:START -->[\s\S]*?<!-- COVER:END -->\n?/
 const CSS = '.art-cover{margin:0 0 32px}.art-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;background:#e9e5dc}'

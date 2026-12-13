@@ -15,7 +15,7 @@ describe('promoPartner', () => {
     expect(promoPartner('2026-12-12', PARTNER_OFFERS)?.desc).toContain('JASON65')
   })
   it('garde le lien de la page partenaire', () => {
-    expect(promoPartner('2026-11-20', PARTNER_OFFERS)?.url).toBe('https://jasonmarinho.com/partenaires/lodgify')
+    expect(promoPartner('2026-11-20', PARTNER_OFFERS)?.url).toBe('https://guidhote.fr/partenaires/lodgify')
   })
   it('jamais dans une édition qui ne propose pas Lodgify', () => {
     expect(promoPartner('2026-11-20', sansLodgify)).toBeNull()

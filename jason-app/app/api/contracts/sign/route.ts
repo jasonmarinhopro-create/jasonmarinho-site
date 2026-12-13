@@ -58,7 +58,7 @@ function createServiceClient() {
 }
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // POST /api/contracts/sign
 // Body: { token, signature_image }

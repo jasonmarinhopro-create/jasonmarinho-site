@@ -18,8 +18,8 @@ export const MESSAGES_IDENTITE = {
   prenom: 'Indique ton prénom.',
   nom: 'Indique ton nom.',
   telephone: 'Ce numéro de téléphone n’est pas valable. Exemple : 06 12 34 56 78.',
-  telephonePris: 'Ce numéro de téléphone est déjà utilisé par un autre compte. Un numéro ne peut servir qu’à un seul compte : connecte-toi sur app.jasonmarinho.com si c’est le tien.',
-  siretPris: 'Ce SIRET est déjà utilisé par un autre compte. Un SIRET ne peut servir qu’à un seul compte : connecte-toi sur app.jasonmarinho.com si c’est le tien.',
+  telephonePris: 'Ce numéro de téléphone est déjà utilisé par un autre compte. Un numéro ne peut servir qu’à un seul compte : connecte-toi sur app.guidhote.fr si c’est le tien.',
+  siretPris: 'Ce SIRET est déjà utilisé par un autre compte. Un SIRET ne peut servir qu’à un seul compte : connecte-toi sur app.guidhote.fr si c’est le tien.',
 } as const
 
 export type Formule = 'fondateur' | 'gratuit'
@@ -158,7 +158,7 @@ export async function creerFicheAvecOffre(o: {
   // Fiche déjà enregistrée à cet e-mail mais détachée de son compte : on la rattache, jamais de doublon
   const { ficheSansCompte } = await import('@/lib/pros/fiche-sans-compte')
   if (await ficheSansCompte(o.kind, o.user.email)) {
-    return { error: 'Une fiche existe déjà à ton adresse e-mail. Jason la rattache à ton compte : écris à contact@jasonmarinho.com.' }
+    return { error: 'Une fiche existe déjà à ton adresse e-mail. Jason la rattache à ton compte : écris à contact@guidhote.fr.' }
   }
 
   const v = await verifierIdentiteServeur(o.kind, o.saisie, o.user.id)
@@ -166,7 +166,7 @@ export async function creerFicheAvecOffre(o: {
 
   const priceId = process.env[m.stripeFounder] || ''
   if (formule === 'fondateur') {
-    if (!priceId) { log.error('prix Fondateur manquant', { kind: o.kind }); return { error: 'Paiement indisponible pour le moment. Écris à contact@jasonmarinho.com.' } }
+    if (!priceId) { log.error('prix Fondateur manquant', { kind: o.kind }); return { error: 'Paiement indisponible pour le moment. Écris à contact@guidhote.fr.' } }
     if (!fondateurDisponible(await placesFondateurPrises(o.kind))) {
       return { error: 'Les 20 places Fondateur viennent d’être prises. Tu peux créer ta fiche gratuitement : ta première demande d’hôte est offerte.', champ: 'formule' }
     }
@@ -211,8 +211,8 @@ export async function creerFicheAvecOffre(o: {
       mode: 'subscription',
       ...(await checkoutCustomer({ email: o.user.email ?? undefined, userId: o.user.id })),
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `https://app.jasonmarinho.com${m.espace}?paid=1`,
-      cancel_url: `https://app.jasonmarinho.com${m.espace}?canceled=1`,
+      success_url: `https://app.guidhote.fr${m.espace}?paid=1`,
+      cancel_url: `https://app.guidhote.fr${m.espace}?canceled=1`,
       locale: 'fr',
       allow_promotion_codes: true,
       metadata: meta,
@@ -223,6 +223,6 @@ export async function creerFicheAvecOffre(o: {
   } catch (e) {
     log.error('session Stripe', { err: e instanceof Error ? e.message : String(e) })
     await annuler()
-    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@jasonmarinho.com.' }
+    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@guidhote.fr.' }
   }
 }

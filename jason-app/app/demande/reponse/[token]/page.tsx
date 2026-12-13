@@ -11,7 +11,7 @@ import { s } from '@/components/suivi/styles'
 import DateMission from './DateMission'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Ta demande · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Ta demande · Guidhôte', robots: { index: false, follow: false } }
 
 const QUI: Record<string, string> = { photographe: 'photographes', menage: 'équipes de ménage', depannage: 'pros du dépannage' }
 const LIBELLE: Record<string, string> = { trouve: 'tu as trouvé ton pro', pas_encore: 'tu n’as pas encore trouvé', plus_besoin: 'tu n’en as plus besoin' }
@@ -40,7 +40,7 @@ function Fait({ e, token, nouveaux }: { e: EtatReponse; token: string; nouveaux:
     <>
       <h1 style={s.title}>C’est noté</h1>
       <p style={s.text}>Ta demande est fermée : plus aucun pro ne la recevra. Si ton besoin revient, une nouvelle demande prend une minute.</p>
-      <a href="https://jasonmarinho.com/trouver-un-pro" style={s.link}>Faire une nouvelle demande</a>
+      <a href="https://guidhote.fr/trouver-un-pro" style={s.link}>Faire une nouvelle demande</a>
     </>
   )
   return (
@@ -63,7 +63,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {e.etat === 'invalide' || e.etat === 'introuvable' ? (
           <>
             <h1 style={s.title}>Lien introuvable</h1>
@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <>
             <h1 style={s.title}>Ce lien a expiré</h1>
             <p style={s.text}>Les liens de l’e-mail restent valables 30 jours. Réponds simplement à l’e-mail reçu, ou fais une nouvelle demande.</p>
-            <a href="https://jasonmarinho.com/trouver-un-pro" style={s.link}>Faire une nouvelle demande</a>
+            <a href="https://guidhote.fr/trouver-un-pro" style={s.link}>Faire une nouvelle demande</a>
           </>
         ) : e.etat === 'deja' ? (
           <>

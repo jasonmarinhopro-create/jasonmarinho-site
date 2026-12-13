@@ -101,7 +101,7 @@ export default function FichesTab({ d }: { d: FichesData }) {
 
 function ProRow({ p, open, onToggle }: { p: ProItem; open: boolean; onToggle: () => void }) {
   const space = `ma-fiche-${p.kind}`
-  const publicUrl = p.slug ? `https://jasonmarinho.com/annuaires/${p.kind === 'photographe' ? 'photographes' : p.kind}/${p.slug}` : null
+  const publicUrl = p.slug ? `https://guidhote.fr/annuaires/${p.kind === 'photographe' ? 'photographes' : p.kind}/${p.slug}` : null
   const Icon = p.kind === 'photographe' ? Camera : p.kind === 'depannage' ? Wrench : Broom
   return (
     <div>

@@ -156,7 +156,7 @@ export default function PagesProsTab({ d }: { d: PagesProsData }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 12.5, color: 'var(--text-2)' }}>
                       <span>Période d&apos;avant : {fmtInt(c.prevVisitors)} visiteur{c.prevVisitors > 1 ? 's' : ''}</span>
                       {c.pros.length > 0 && <span>· Pros de la ville : {c.pros.map(p => `${p.name}${p.online ? '' : ' (pas en ligne)'}`).join(', ')}</span>}
-                      <a href={`https://jasonmarinho.com${c.path}`} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 700, color: ACCENT, textDecoration: 'none' }}>
+                      <a href={`https://guidhote.fr${c.path}`} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 700, color: ACCENT, textDecoration: 'none' }}>
                         Voir la page <ArrowSquareOut size={13} weight="bold" />
                       </a>
                     </div>

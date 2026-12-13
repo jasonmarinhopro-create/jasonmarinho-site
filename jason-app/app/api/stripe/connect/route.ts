@@ -5,7 +5,7 @@ import { stripe } from '@/lib/stripe/client'
 import { logger } from '@/lib/logger'
 const log = logger('api/stripe/connect')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // POST /api/stripe/connect
 // Crée ou récupère le compte Express et renvoie l'URL d'onboarding

@@ -358,7 +358,7 @@ export const SOURCE_LABEL: Record<SourceKind, string> = {
   'autre-reseau': 'Autre réseau social',
   'e-mail': 'Depuis un e-mail',
   direct: 'Venus directement (lien partagé, favori, QR code)',
-  interne: 'Depuis une autre page de jasonmarinho.com',
+  interne: 'Depuis une autre page de guidhote.fr',
   'autre-site': 'Depuis un autre site',
 }
 
@@ -401,7 +401,7 @@ export function sourceOf(v: Pick<VisitRow, 'referrer' | 'utm_source' | 'utm_medi
   if (medium === 'email' || medium === 'e-mail' || src === 'prospection' || src === 'newsletter' || /mail\.|webmail|outlook\.live\.com$/.test(host)) return { kind: 'e-mail', site: host || src || null, ai: null }
   if (/(^|\.)google\.[a-z.]+$/.test(host) || src === 'google') return { kind: 'google', site: 'google', ai: null }
   if (/(^|\.)(bing\.com|duckduckgo\.com|qwant\.com|ecosia\.org|yahoo\.[a-z.]+|yandex\.[a-z.]+|search\.brave\.com|startpage\.com)$/.test(host)) return { kind: 'autre-moteur', site: host, ai: null }
-  if (/(^|\.)jasonmarinho\.com$/.test(host)) return { kind: 'interne', site: null, ai: null }
+  if (/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(host)) return { kind: 'interne', site: null, ai: null } // ancien-domaine
   if (src && !host) return { kind: 'autre-site', site: src, ai: null }
   if (!host) return { kind: 'direct', site: null, ai: null }
   return { kind: 'autre-site', site: host, ai: null }

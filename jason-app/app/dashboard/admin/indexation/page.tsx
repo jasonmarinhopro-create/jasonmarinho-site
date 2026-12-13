@@ -7,7 +7,7 @@ import { allRows } from '@/lib/supabase/all-rows'
 import { isConfigured, connectedAt } from '@/lib/google/search-console'
 import IndexationUI, { type PageStatus } from './IndexationUI'
 
-export const metadata = { title: 'Indexation, Jason Marinho' }
+export const metadata = { title: 'Indexation, Guidhôte' }
 export const dynamic = 'force-dynamic'
 // Le bouton "Vérifier l'indexation" (action serveur) peut interroger ~1 000
 // URLs (5 sitemaps depuis le 24/11/2026) — s'exécute dans la même fonction que cette page, même budget que le
@@ -44,7 +44,7 @@ export default async function IndexationPage() {
     const s = statusByUrl.get(e.url)
     return {
       url: e.url,
-      path: e.url.replace('https://jasonmarinho.com', '') || '/',
+      path: e.url.replace('https://guidhote.fr', '') || '/',
       lastmod: e.lastmod,
       famille: e.famille,
       httpStatus: s?.http_status ?? null,

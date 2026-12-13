@@ -33,9 +33,9 @@ Les communautés LCD sont aussi un levier de réservation directe sous-estimé. 
 
 ---
 
-## La communauté Jason Marinho : ce qu'elle contient
+## La communauté Guidhôte : ce qu'elle contient
 
-La plateforme Jason Marinho propose un accès organisé à une sélection de groupes Facebook, disponible depuis la page [Communauté LCD](/services/communaute).
+La plateforme Guidhôte propose un accès organisé à une sélection de groupes Facebook, disponible depuis la page [Communauté LCD](/services/communaute).
 
 **Les groupes officiels gérés par Jason et Driing :**
 
@@ -72,7 +72,7 @@ Les forums déserts et les Discord vides, c'est une promesse de communauté. Fac
 
 L'accès à la liste complète des groupes, officiels et sélectionnés, est disponible depuis ton espace membre. C'est gratuit.
 
-[Crée ton compte](https://app.jasonmarinho.com/auth/register), connecte-toi, et tu as immédiatement accès à :
+[Crée ton compte](https://app.guidhote.fr/auth/register), connecte-toi, et tu as immédiatement accès à :
 - La liste organisée de tous les groupes recommandés
 - Les groupes officiels Jason Marinho et Driing
 - La [base de vérification voyageurs](/services/securite) pour vérifier un profil avant d'accepter

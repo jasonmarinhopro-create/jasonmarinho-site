@@ -11,9 +11,9 @@
 // directement ; ce n'est pas le vecteur qu'on bloque ici).
 
 const ALLOWED_HOSTS = new Set([
-  'jasonmarinho.com',
-  'www.jasonmarinho.com',
-  'app.jasonmarinho.com',
+  'guidhote.fr',
+  'guidhote.fr',
+  'app.guidhote.fr',
 ])
 
 function hostnameOf(value) {

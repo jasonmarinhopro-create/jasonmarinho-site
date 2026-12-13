@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visibilité du site en chiffres | Jason Marinho</title>
-<meta name="description" content="Ce que jasonmarinho.com reçoit vraiment : affichages Google, clics, visiteurs, recherches en première page et demandes d’hôtes par ville. Chiffres réels.">
+<title>Visibilité du site en chiffres | Guidhôte</title>
+<meta name="description" content="Ce que guidhote.fr reçoit vraiment : affichages Google, clics, visiteurs, recherches en première page et demandes d’hôtes par ville. Chiffres réels.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://jasonmarinho.com/chiffres">
+<link rel="canonical" href="https://guidhote.fr/chiffres">
 <meta property="og:title" content="La visibilité du site en chiffres réels">
 <meta property="og:description" content="Affichages Google, clics, visiteurs et recherches en première page, mis à jour chaque jour.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jasonmarinho.com/chiffres">
-<meta property="og:image" content="https://jasonmarinho.com/img/partage/chiffres.jpg">
+<meta property="og:url" content="https://guidhote.fr/chiffres">
+<meta property="og:image" content="https://guidhote.fr/img/partage/chiffres.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:site_name" content="Guidhôte">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=2026-06">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">
 <link rel="manifest" href="/manifest.json?v=2026-06">
 <meta name="theme-color" content="#004C3F">
-<link rel="preconnect" href="https://app.jasonmarinho.com" crossorigin>
+<link rel="preconnect" href="https://app.guidhote.fr" crossorigin>
 <link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
 <!-- FONTLOAD:START -->
 <link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-300-latin.woff2" crossorigin>
@@ -462,8 +462,8 @@ a.dm-city:hover{border-color:var(--g)}
 @media(max-width:700px){.d1-f .sep{display:none}}
 .d1 .dm-note{margin-top:18px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"La visibilité du site en chiffres","description":"Affichages Google, clics, visiteurs et recherches où jasonmarinho.com sort en première page, mis à jour chaque jour.","url":"https://jasonmarinho.com/chiffres","inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","name":"Jason Marinho","url":"https://jasonmarinho.com"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://jasonmarinho.com/"},{"@type":"ListItem","position":2,"name":"Les chiffres","item":"https://jasonmarinho.com/chiffres"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"La visibilité du site en chiffres","description":"Affichages Google, clics, visiteurs et recherches où guidhote.fr sort en première page, mis à jour chaque jour.","url":"https://guidhote.fr/chiffres","inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","name":"Guidhôte","url":"https://guidhote.fr"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Les chiffres","item":"https://guidhote.fr/chiffres"}]}</script>
 <script defer src="/nav.js"></script>
 <script>if(location.hash==='#ta-ville'||/[?&]ville=/.test(location.search))document.documentElement.style.scrollBehavior='auto'</script>
 </head>
@@ -476,7 +476,7 @@ a.dm-city:hover{border-color:var(--g)}
       <div>
         <div class="eye"><span class="live" aria-hidden="true"></span>Transparence · chiffres en direct</div>
         <h1>La visibilité du site, <em>en chiffres réels</em></h1>
-        <p class="lead">Ce que jasonmarinho.com reçoit vraiment de Google et des hôtes, mis à jour chaque jour. Données de Google Search Console et ma propre mesure des visites : rien d’arrondi, rien de caché.</p>
+        <p class="lead">Ce que guidhote.fr reçoit vraiment de Google et des hôtes, mis à jour chaque jour. Données de Google Search Console et ma propre mesure des visites : rien d’arrondi, rien de caché.</p>
       </div>
       <div class="grow" data-grow hidden><b data-grow-n></b><span data-grow-l></span></div>
     </div>
@@ -596,7 +596,7 @@ a.dm-city:hover{border-color:var(--g)}
 
 <script>
 (function(){
-  var API = 'https://app.jasonmarinho.com/api/public/chiffres';
+  var API = 'https://app.guidhote.fr/api/public/chiffres';
   var nf = new Intl.NumberFormat('fr-FR');
   var n = function(x){ return nf.format(Math.round(x)); };
   var pf = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -751,7 +751,7 @@ a.dm-city:hover{border-color:var(--g)}
     var pos = Math.min(10, Math.max(1, Math.round(d.place) - (pg - 1) * 10));
     me.classList.toggle('far', pg > 1);
     setNum('[data-me-pos]', Math.round(d.place));
-    setNum('[data-me-u]', 'jasonmarinho.com › ' + d.path.slice(1));
+    setNum('[data-me-u]', 'guidhote.fr › ' + d.path.slice(1));
     setNum('[data-me-t]', pageLabel(d.path));
     setNum('[data-me-s]', pg === 1 ? 'Ta page sort ici : ' + pf.format(d.place) + 'e place en moyenne' : 'Page ' + pg + ' de Google : ' + pf.format(d.place) + 'e place en moyenne, pas encore en première page');
     var cp = me.querySelector('[data-me-cp]'); cp.setAttribute('data-copy', qtxt); cp.setAttribute('aria-label', 'Copier la recherche ' + qtxt + ' pour vérifier dans Google'); cp.setAttribute('title', 'Copier la recherche pour vérifier dans Google');
@@ -1201,7 +1201,7 @@ a.dm-city:hover{border-color:var(--g)}
       var body = { ville: String(fd.get('ville') || ''), metier: String(fd.get('metier') || 'hote'), email: String(fd.get('email') || ''), website: String(fd.get('website') || '') };
       if (body.ville.trim().length < 2) { msg.className = 'vf-msg ko'; msg.textContent = 'Indique le nom de ta ville.'; return; }
       btn.disabled = true;
-      fetch('https://app.jasonmarinho.com/api/public/demande-ville', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      fetch('https://app.guidhote.fr/api/public/demande-ville', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
         .then(function(x){
           if (!x.ok) { btn.disabled = false; msg.className = 'vf-msg ko'; msg.textContent = x.j.error || 'La demande n’est pas partie. Réessaie dans un instant.'; return; }

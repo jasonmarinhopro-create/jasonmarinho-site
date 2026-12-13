@@ -33,7 +33,7 @@ Les bénéfices concrets :
 
 ## Les 50+ gabarits disponibles sur la plateforme
 
-La page [Gabarits de messages](/ressources/gabarits-messages) de la plateforme Jason Marinho propose plus de 50 templates couvrant toutes les situations, organisés en catégories :
+La page [Gabarits de messages](/ressources/gabarits-messages) de la plateforme Guidhôte propose plus de 50 templates couvrant toutes les situations, organisés en catégories :
 
 **Confirmation de réservation** (4 variantes)
 Premier contact après la réservation. Chaleureux, rassurant, professionnel. Disponible pour Airbnb, Booking et réservation directe.
@@ -69,7 +69,7 @@ Si tu utilises un PMS comme Hospitable, Smartbnb ou Smoobu, les gabarits sont op
 
 L'accès aux gabarits est **gratuit**. Il suffit de créer un compte sur la plateforme :
 
-1. [Crée ton compte gratuitement](https://app.jasonmarinho.com/auth/register), sans carte bancaire
+1. [Crée ton compte gratuitement](https://app.guidhote.fr/auth/register), sans carte bancaire
 2. Connecte-toi à ton espace membre
 3. Accède aux gabarits, filtre par catégorie ou situation
 4. Copie, personnalise les variables, envoie
@@ -83,4 +83,4 @@ Tous les gabarits ont été rédigés par Jason à partir de ses propres héberg
 - 45 minutes par jour en messages voyageurs, ça représente plus de 270 heures par an. Les gabarits ramènent ça à 5 minutes.
 - 50+ templates couvrent toutes les situations : du premier message de confirmation à la gestion d'une plainte à 22h.
 - Disponibles en français et en anglais, compatibles Airbnb, Booking, Driing et réservation directe.
-- Accès gratuit depuis la page [Gabarits de messages](/ressources/gabarits-messages), [crée ton compte](https://app.jasonmarinho.com/auth/register) et récupère tes premières heures cette semaine.
+- Accès gratuit depuis la page [Gabarits de messages](/ressources/gabarits-messages), [crée ton compte](https://app.guidhote.fr/auth/register) et récupère tes premières heures cette semaine.

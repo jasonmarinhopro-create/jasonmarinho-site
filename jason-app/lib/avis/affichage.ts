@@ -1,5 +1,5 @@
 // Avis : ce qui sert aussi dans le navigateur (aucune dépendance serveur)
-export const MENTION_AVIS = 'Avis vérifié : mission obtenue via jasonmarinho.com'
+export const MENTION_AVIS = 'Avis vérifié : mission obtenue via guidhote.fr'
 
 export interface Resume { moyenne: number; nombre: number }
 

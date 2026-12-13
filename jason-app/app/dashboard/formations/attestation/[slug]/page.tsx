@@ -41,7 +41,7 @@ export default async function AttestationPage({ params }: { params: { slug: stri
 
   const answers = (answersRes.data ?? []) as Array<{ correct: boolean }>
   const good = answers.filter(a => a.correct).length
-  const name = profile.full_name?.trim() || 'Membre Jason Marinho'
+  const name = profile.full_name?.trim() || 'Membre Guidhôte'
   const date = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' })
     .format(new Date(uf.completed_at ?? new Date().toISOString()))
   const ref = `JM-${String(uf.id).replace(/-/g, '').slice(0, 8).toUpperCase()}`
@@ -50,7 +50,7 @@ export default async function AttestationPage({ params }: { params: { slug: stri
   const linkedin = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: formation.title,
-    organizationName: 'Jason Marinho',
+    organizationName: 'Guidhôte',
     issueYear: String(done.getUTCFullYear()),
     issueMonth: String(done.getUTCMonth() + 1),
     certId: ref,
@@ -106,7 +106,7 @@ export default async function AttestationPage({ params }: { params: { slug: stri
         </div>
         <div className="att-seal">Formation<br />terminée</div>
       </section>
-      <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0, maxWidth: '880px' }}>Attestation de suivi délivrée par la plateforme Jason Marinho. Ce n&apos;est pas un diplôme ni une certification professionnelle.</p>
+      <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0, maxWidth: '880px' }}>Attestation de suivi délivrée par la plateforme Guidhôte. Ce n&apos;est pas un diplôme ni une certification professionnelle.</p>
     </div>
   )
 }

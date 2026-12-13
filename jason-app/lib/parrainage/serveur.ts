@@ -27,7 +27,7 @@ import {
 } from './regles'
 
 const log = logger('parrainage')
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 const LIVE = new Set(['active', 'trialing'])
 
 export interface FicheParrainage {

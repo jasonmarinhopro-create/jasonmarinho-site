@@ -74,7 +74,7 @@ export function CreateLinkForm() {
       {dest === 'autre' && (
         <label style={field}>
           <span style={lab}>Adresse de la page</span>
-          <input value={other} onChange={e => setOther(e.target.value)} placeholder="https://jasonmarinho.com/blog/…" style={input} />
+          <input value={other} onChange={e => setOther(e.target.value)} placeholder="https://guidhote.fr/blog/…" style={input} />
         </label>
       )}
       {error && <p style={{ margin: 0, fontSize: 13, color: 'var(--danger, #B42318)' }}>{error}</p>}

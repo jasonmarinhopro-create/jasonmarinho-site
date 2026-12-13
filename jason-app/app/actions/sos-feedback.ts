@@ -6,7 +6,7 @@ import { buildEmail, emailBtn, emailCitation, emailInfoBlock, EMAIL_FROM, escHtm
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
+const NOTIFY_EMAIL = 'contact@guidhote.fr'
 
 const VALID_CHANNELS = ['airbnb', 'booking', 'vrbo', 'direct'] as const
 const VALID_TYPES = ['error', 'testimony', 'suggestion'] as const
@@ -79,7 +79,7 @@ export async function submitSOSFeedback(input: {
           { label: 'Canal', value: escHtml(input.channel) },
           { label: 'De', value: escHtml(`${userName} (${userEmail})`) },
         ]),
-        emailBtn('https://app.jasonmarinho.com/dashboard/admin/sos-feedback', 'Modérer dans l’admin SOS'),
+        emailBtn('https://app.guidhote.fr/dashboard/admin/sos-feedback', 'Modérer dans l’admin SOS'),
       ].join(''),
     }),
   }).catch(() => {})

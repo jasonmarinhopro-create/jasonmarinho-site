@@ -68,7 +68,7 @@ export default async function Page({ searchParams }: PageProps) {
             }
           </p>
           {!previewId && (
-            <a href="https://jasonmarinho.com/annuaires/menage/inscription" style={{ display: 'inline-block', padding: '10px 18px', background: 'var(--accent-text)', color: 'var(--bg)', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: 13.5 }}>
+            <a href="https://guidhote.fr/annuaires/menage/inscription" style={{ display: 'inline-block', padding: '10px 18px', background: 'var(--accent-text)', color: 'var(--bg)', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: 13.5 }}>
               Créer ma fiche
             </a>
           )}

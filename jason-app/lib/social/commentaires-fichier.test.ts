@@ -13,7 +13,7 @@ describe('commentaires chiffrés de la routine', () => {
   })
   it('vérifie les réponses déposées', () => {
     const { ok, errs } = checkReplies([
-      { id, action: 'repondre', texte: 'Merci, tout est sur https://jasonmarinho.com/photographe-hotel' },
+      { id, action: 'repondre', texte: 'Merci, tout est sur https://guidhote.fr/photographe-hotel' },
       { id, action: 'ignorer' },
       { id, action: 'repondre', texte: 'Top 🔥' },
       { id, action: 'repondre', texte: 'Voir https://exemple.com' },

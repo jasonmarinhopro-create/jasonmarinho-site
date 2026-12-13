@@ -6,7 +6,7 @@ import { s } from '@/components/suivi/styles'
 import SignalerForm from './SignalerForm'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Signaler un avis · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Signaler un avis · Guidhôte', robots: { index: false, follow: false } }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {!data ? (
           <><h1 style={s.title}>Avis introuvable</h1><p style={s.text}>Cet avis n’existe pas ou a déjà été retiré.</p></>
         ) : (

@@ -11,7 +11,7 @@ import { findReports } from '@/lib/securite/lookup'
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
+const NOTIFY_EMAIL = 'contact@guidhote.fr'
 const FROM_EMAIL = EMAIL_FROM
 
 export interface SearchHit {
@@ -118,7 +118,7 @@ export async function reportGuest(formData: {
           ...(ids.name ? [{ label: 'Nom signalé', value: escHtml(ids.name) }] : []),
         ], '#C2344A')}
         ${emailCitation(description.trim())}
-        ${emailBtn('https://app.jasonmarinho.com/dashboard/admin/signalements', 'Relire le signalement', 'primary')}
+        ${emailBtn('https://app.guidhote.fr/dashboard/admin/signalements', 'Relire le signalement', 'primary')}
         ${emailNote('En attente de validation. Une fois validé, il apparaîtra dans les recherches des hôtes.')}
       `,
     }),
@@ -185,7 +185,7 @@ async function notifyJason(userId: string, fallbackEmail: string, p: { title: st
           { label: 'ID du signalement', value: escHtml(p.entryId) },
           ...(p.detail ? [{ label: 'Détail', value: escHtml(p.detail) }] : []),
         ])}
-        ${emailBtn('https://app.jasonmarinho.com/dashboard/admin/signalements', 'Ouvrir la modération', 'primary')}
+        ${emailBtn('https://app.guidhote.fr/dashboard/admin/signalements', 'Ouvrir la modération', 'primary')}
         ${emailNote('Droit à l\'effacement (RGPD, art. 17) : répondre dans un délai raisonnable.')}
       `,
     }),

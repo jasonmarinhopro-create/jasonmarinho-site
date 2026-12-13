@@ -20,10 +20,10 @@ describe('cartePro', () => {
     expect(c.nom).toBe('Camille Martin')
     expect(c.initiales).toBe('CM')
     expect(c.metier).toBe('Photographe')
-    expect(c.href).toBe('https://jasonmarinho.com/annuaires/photographes/camille')
+    expect(c.href).toBe('https://guidhote.fr/annuaires/photographes/camille')
     expect(c.adequation).toBe(0)
     expect(cartePro({ ...base, metier: 'photo_video', options: ['drone'] }, 'photographe', 'Une vidéo avec vues au drone', '').adequation).toBe(2)
-    expect(cartePro(base, 'menage', null, '').href).toBe('https://jasonmarinho.com/annuaires/menage/camille')
+    expect(cartePro(base, 'menage', null, '').href).toBe('https://guidhote.fr/annuaires/menage/camille')
   })
   it('initiales sans chiffres ni signes', () => {
     expect(initiales('Éclat Ménage Bordeaux')).toBe('ÉM')

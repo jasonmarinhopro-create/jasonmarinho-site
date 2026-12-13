@@ -34,7 +34,7 @@ describe('aperçu', () => {
   it('jamais le nom, l’e-mail, le téléphone, le message ni le budget', () => {
     const a = apercuDemande(d, '2026-12-06T10:00:00Z')
     expect(a).toEqual({ ville: 'Nantes', besoin: 'Des ménages réguliers entre deux voyageurs', type: null, logement: 'T2 ou T3', quand: 'Dans le mois', date: '2026-12-06T10:00:00Z' })
-    const mail = apercuProEmail({ metier: 'menage', ville: a.ville, besoin: a.besoin, logement: a.logement, quand: a.quand }, { proPrenom: 'Léa', debloquerUrl: 'https://app.jasonmarinho.com/dashboard/ma-fiche-menage/demandes?debloquer=1' })
+    const mail = apercuProEmail({ metier: 'menage', ville: a.ville, besoin: a.besoin, logement: a.logement, quand: a.quand }, { proPrenom: 'Léa', debloquerUrl: 'https://app.guidhote.fr/dashboard/ma-fiche-menage/demandes?debloquer=1' })
     for (const secret of ['Claire', 'claire@example.com', '06 12 34 56 78', '0612345678', 'Code porte', '80 €']) {
       expect(mail.html).not.toContain(secret); expect(mail.text).not.toContain(secret)
     }

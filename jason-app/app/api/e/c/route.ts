@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams
   const target = p.get('u') ?? ''
-  if (!isAllowedTarget(target)) return NextResponse.redirect('https://jasonmarinho.com', 302)
+  if (!isAllowedTarget(target)) return NextResponse.redirect('https://guidhote.fr', 302)
   const c = p.get('c') ?? ''
   const b = buttonKey(p.get('b') ?? '')
   if (isEmailCategory(c)) {

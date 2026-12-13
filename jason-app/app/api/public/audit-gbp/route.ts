@@ -1,5 +1,5 @@
 // Audit express public d'une fiche Google (15/11/2026, demande de Jason) :
-// appelé par jasonmarinho.com/services/audit-gbp, sans compte. Reçoit un lien
+// appelé par guidhote.fr/services/audit-gbp, sans compte. Reçoit un lien
 // Google Maps ou le nom de l'établissement, lit la fiche par l'accès officiel
 // Google Places et rend la note calculée par lib/audit-gbp/express.ts.
 //
@@ -22,12 +22,12 @@ export const maxDuration = 30
 
 const log = logger('api/public/audit-gbp')
 
-const ALLOWED_ORIGINS = new Set(['https://jasonmarinho.com', 'https://www.jasonmarinho.com', 'http://localhost:4174'])
+const ALLOWED_ORIGINS = new Set(['https://guidhote.fr', 'https://guidhote.fr', 'http://localhost:4174'])
 const ROBOT = /bot|crawler|spider|crawling|preview|scan|monitor|lighthouse|headless|python|curl|wget/i
 
 function headers(origin: string | null) {
   return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://jasonmarinho.com',
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://guidhote.fr',
     Vary: 'Origin',
     'Cache-Control': 'no-store',
   }

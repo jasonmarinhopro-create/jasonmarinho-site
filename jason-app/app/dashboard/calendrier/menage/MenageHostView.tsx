@@ -145,7 +145,7 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
               </div>
               <div style={s.shareSub}>
                 {shareUrl
-                  ? "Envoie ce lien : elle l'ajoute à son agenda ou le colle dans son espace Jason Marinho (gratuit) pour cocher « terminé » et t'envoyer les photos."
+                  ? "Envoie ce lien : elle l'ajoute à son agenda ou le colle dans son espace Guidhôte (gratuit) pour cocher « terminé » et t'envoyer les photos."
                   : 'Un lien privé, sans compte partagé. Tu peux le régénérer à tout moment pour couper l’accès.'}
               </div>
             </div>

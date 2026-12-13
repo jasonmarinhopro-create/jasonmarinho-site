@@ -638,7 +638,7 @@ function buildPrintHtml(slots: MenageSlot[], doneIds: Set<string>, periodLabel: 
   ${bodyContent}
 
   <div class="footer">
-    <span class="footer-brand">Édité depuis <strong>app.jasonmarinho.com</strong></span>
+    <span class="footer-brand">Édité depuis <strong>app.guidhote.fr</strong></span>
     <span>${esc(today)}</span>
   </div>
 </body>
@@ -992,7 +992,7 @@ export default function MenageExportModal({ slots: allSlots, doneIds, logementNa
         {genError && <p style={{ ...s.footerNote, color: 'var(--danger-text)' }}>{genError}</p>}
 
         <p style={s.footerNote}>
-          💡 Envoie ce lien à ton équipe de ménage. Elle peut l'ajouter à l'agenda de son téléphone (mise à jour automatique à chaque réservation), ou le coller dans son espace Jason Marinho « Mes ménages » pour marquer chaque ménage terminé avec photos : tu es prévenu tout de suite.
+          💡 Envoie ce lien à ton équipe de ménage. Elle peut l'ajouter à l'agenda de son téléphone (mise à jour automatique à chaque réservation), ou le coller dans son espace Guidhôte « Mes ménages » pour marquer chaque ménage terminé avec photos : tu es prévenu tout de suite.
         </p>
       </div>
     </>

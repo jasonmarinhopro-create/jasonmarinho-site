@@ -13,7 +13,7 @@ import {
 } from '@/lib/audit-gbp/questions'
 
 export const dynamic  = 'force-dynamic'
-export const metadata = { title: 'Résultats audit GBP, Jason Marinho' }
+export const metadata = { title: 'Résultats audit GBP, Guidhôte' }
 
 interface PageProps {
   params: Promise<{ id: string }>

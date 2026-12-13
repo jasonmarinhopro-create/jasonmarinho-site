@@ -3,7 +3,7 @@
 // req.nextUrl.origin valent http://0.0.0.0:3000 : la connexion Google
 // renvoyait vers cette adresse (13/12/2026). On lit donc l'en-tête Host, que
 // Caddy et Vercel transmettent tel quel, limité aux domaines connus.
-const HOTES = /^(app\.guidhote\.fr|app\.jasonmarinho\.com|[a-z0-9-]+\.vercel\.app|localhost(:\d+)?)$/i
+const HOTES = /^(app\.guidhote\.fr|[a-z0-9-]+\.vercel\.app|localhost(:\d+)?)$/i
 
 export function publicOrigin(req: Request): string {
   const h = req.headers

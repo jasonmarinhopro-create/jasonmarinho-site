@@ -94,7 +94,7 @@ export function checkSpec(spec, { exists = (_p) => true } = {}) {
   const all = JSON.stringify(spec)
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
-  if (spec.lien && !/^https:\/\/(app\.)?jasonmarinho\.com(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers jasonmarinho.com')
+  if (spec.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
   // Post validé par Jason à publier tout de suite (posts épinglés du 01/11/2026), hors calendrier
   if (spec.maintenant !== undefined && spec.maintenant !== true) errs.push('maintenant : true ou absent')
   // Musique du Reel (render.mjs, musiqueDuReel) : une piste de data/social/musique ou false
@@ -121,7 +121,7 @@ export function captions(spec) {
   const fbBase = String(spec.legende_facebook || spec.legende).trim()
   const igBase = String(spec.legende_instagram || spec.legende).trim()
   const fb = [fbBase, spec.lien ? trackedLink(spec.lien, spec.slug, 'facebook') : '', tags].filter(Boolean).join('\n\n')
-  const ig = [igBase, spec.lien ? 'Le lien est dans la bio : jasonmarinho.com' : '', tags].filter(Boolean).join('\n\n')
+  const ig = [igBase, spec.lien ? 'Le lien est dans la bio : guidhote.fr' : '', tags].filter(Boolean).join('\n\n')
   return { facebook: fb, instagram: ig }
 }
 

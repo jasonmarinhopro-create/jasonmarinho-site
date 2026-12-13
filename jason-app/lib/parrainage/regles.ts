@@ -79,7 +79,7 @@ export function filleulPayeEmail(o: { prenom: string; pct: number; montantCentim
     p(escHtml(suite)),
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 0;"><tr><td align="center" style="background:${C.green};border-radius:12px;"><a href="${escHtml(o.espaceUrl)}" style="display:block;padding:15px 22px;font-family:${EMAIL_SANS};font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;text-align:center;">Voir mes filleuls</a></td></tr></table>`,
   ].join('')
-  const footer = `Tu reçois cet e-mail car tu parraines des pros sur jasonmarinho.com.<br><a href="${escHtml(o.desinscriptionUrl)}" style="color:${C.green};text-decoration:none;font-weight:600;">Ne plus recevoir ces e-mails</a>`
+  const footer = `Tu reçois cet e-mail car tu parraines des pros sur guidhote.fr.<br><a href="${escHtml(o.desinscriptionUrl)}" style="color:${C.green};text-decoration:none;font-weight:600;">Ne plus recevoir ces e-mails</a>`
   const html = buildEmail({ preview: suite, etiquette: 'Parrainage', title: escHtml(subject), body, signature: true, footer, track: 'demande-pro' })
   const text = `Bonjour ${o.prenom},\n\nBravo, -20 % de plus : ton prochain renouvellement passe à ${euros(o.montantCentimes)} € au lieu de ${euros(o.normalCentimes)} € (le ${o.dateRenouvellement}). ${suite}\n\n${o.espaceUrl}\n\nNe plus recevoir ces e-mails : ${o.desinscriptionUrl}`
   return { subject, html, text }

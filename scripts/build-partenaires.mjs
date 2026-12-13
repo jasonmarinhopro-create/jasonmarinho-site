@@ -270,7 +270,7 @@ fs.writeFileSync(FILE, src)
 // relatifs rendus absolus, Hospitable suivi en utm_medium=other (canal app).
 // Garde-fou : jason-app/lib/ecosysteme/partenaires-sync.test.ts.
 const APP_JSON = path.join(ROOT, 'jason-app/lib/ecosysteme/partenaires-data.json')
-const absolu = href => (href.startsWith('/') ? 'https://jasonmarinho.com' + href : href)
+const absolu = href => (href.startsWith('/') ? 'https://guidhote.fr' + href : href)
 const appOutils = OUTILS.map(({ liensApp, ...o }) => ({
   ...o,
   // liensApp : liens propres au dashboard (ex. « Devenir membre » inutile pour un membre)

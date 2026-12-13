@@ -19,8 +19,8 @@ describe('gabarit commun', () => {
     const html = buildEmail({ title: 'Titre', body: '<p>x</p>', etiquette: 'Ta fiche', signature: true })
     expect(html).toContain('Ta fiche')
     expect(html).toContain(JASON_PHOTO_URL)
-    expect(html).toContain('Fondateur de jasonmarinho.com')
-    expect(html).toContain('app.jasonmarinho.com')
+    expect(html).toContain('Fondateur de guidhote.fr')
+    expect(html).toContain('app.guidhote.fr')
   })
   it('sans signature par défaut', () => {
     expect(buildEmail({ title: 'T', body: '' })).not.toContain(JASON_PHOTO_URL)
@@ -58,8 +58,8 @@ describe('e-mails du compte', () => {
 
 describe('e-mails des contrats', () => {
   it('expéditeur au nom de l’hôte, nettoyé', () => {
-    expect(contractFrom('Anne "Dupont" <x>')).toBe('Anne Dupont x via Jason Marinho <contrats@jasonmarinho.com>')
-    expect(contractFrom('  ')).toBe('Jason Marinho <contrats@jasonmarinho.com>')
+    expect(contractFrom('Anne "Dupont" <x>')).toBe('Anne Dupont x via Guidhôte <contrats@guidhote.fr>')
+    expect(contractFrom('  ')).toBe('Guidhôte <contrats@guidhote.fr>')
   })
   it('heure de signature à Paris', () => {
     expect(signDateLabel(new Date('2026-11-20T22:30:00Z'), 'fr')).toContain('23:30')

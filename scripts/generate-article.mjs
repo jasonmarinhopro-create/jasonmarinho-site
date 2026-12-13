@@ -20,7 +20,7 @@ import { spawnSync } from 'child_process'
 // titre éditorial est long) ; sinon le titre, suffixé seulement s'il tient.
 function seoTitle(art) {
   const base = art.seoTitle || art.title
-  const withBrand = `${base} | Jason Marinho`
+  const withBrand = `${base} | Guidhôte`
   if (withBrand.length <= 60) return withBrand
   // 24/11/2026 : un titre trop long est refusé plutôt que coupé par Google
   if (base.length > 60) throw new Error(`Titre de ${base.length} caractères : ajoute seoTitle (60 caractères au plus, mot-clé en tête) dans la source de l'article`)
@@ -235,15 +235,15 @@ function generateArticleHTML(art) {
   const cat = CATEGORIES[art.categorySlug]
   if (!cat) throw new Error(`Catégorie inconnue : ${art.categorySlug}`)
 
-  const url = `https://jasonmarinho.com/blog/${art.slug}`
+  const url = `https://guidhote.fr/blog/${art.slug}`
   const dateDisplay = frenchDate(art.date)
   const jsonLd = JSON.stringify([
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com' },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://jasonmarinho.com/blog' },
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://guidhote.fr/blog' },
         { '@type': 'ListItem', position: 3, name: art.title, item: url },
       ],
     },
@@ -252,8 +252,8 @@ function generateArticleHTML(art) {
       '@type': 'BlogPosting',
       headline: art.title,
       description: art.description,
-      author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com/qui-suis-je' },
-      publisher: { '@type': 'Organization', name: 'Jason Marinho', url: 'https://jasonmarinho.com' },
+      author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr/qui-suis-je' },
+      publisher: { '@type': 'Organization', name: 'Guidhôte', url: 'https://guidhote.fr' },
       datePublished: art.date,
       dateModified: art.date,
       url,
@@ -275,18 +275,18 @@ function generateArticleHTML(art) {
 <meta name="keywords" content="${esc(art.keywords)}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${url}">
-<meta property="og:title" content="${esc(art.title)} | Jason Marinho">
+<meta property="og:title" content="${esc(art.title)} | Guidhôte">
 <meta property="og:description" content="${esc(art.description)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="${art.date}">
 <meta property="article:author" content="Jason Marinho">
 <meta property="article:section" content="${cat.section}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
 <link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
 <link rel="stylesheet" type="text/css" href="/fonts/phosphor-bold-subset.css?v=29999e9550">
 <link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
@@ -299,8 +299,6 @@ ${ARTICLE_CSS}
 <script type="application/ld+json">
 ${jsonLd}
 </script>
-<script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
-<script defer src="https://va.vercel-scripts.com/v1/speed-insights/script.js"></script>
 </head>
 <body>
 <script src="/nav.js"></script>
@@ -487,7 +485,7 @@ const LEGACY_SERVICES = {
   '/services/conciergerie': '/services/formations',
 }
 let html = generateArticleHTML(art)
-// Encadré « Dans l'app Jason Marinho » choisi selon le sujet (scripts/lib/app-cta.mjs)
+// Encadré « Dans l'app Guidhôte » choisi selon le sujet (scripts/lib/app-cta.mjs)
 html = injectAppCta(html, art.slug, art.title) ?? html
 for (const [from, to] of Object.entries(LEGACY_SERVICES)) {
   html = html.replaceAll(`href="${from}"`, `href="${to}"`).replaceAll(`href="${from}#`, `href="${to}#`)
@@ -503,4 +501,4 @@ upsertArticleEntry(art)
 runRebuild()
 
 console.log(`\n🎉 Article "${art.title}" publié.`)
-console.log(`   → https://jasonmarinho.com/blog/${art.slug}`)
+console.log(`   → https://guidhote.fr/blog/${art.slug}`)

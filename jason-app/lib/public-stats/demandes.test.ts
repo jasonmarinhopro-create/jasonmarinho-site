@@ -7,14 +7,14 @@ const label = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 describe('demandes publiques', () => {
   it('reconnaît les lignes créées par le formulaire', () => {
-    expect(fromTrouverUnPro('https://jasonmarinho.com/trouver-un-pro#demande-abc')).toBe(true)
-    expect(fromTrouverUnPro('https://jasonmarinho.com/annuaires/photographes/camille')).toBe(false)
+    expect(fromTrouverUnPro('https://guidhote.fr/trouver-un-pro#demande-abc')).toBe(true)
+    expect(fromTrouverUnPro('https://guidhote.fr/annuaires/photographes/camille')).toBe(false)
     expect(fromTrouverUnPro(null)).toBe(false)
   })
   it('écarte les tests', () => {
     const admins = new Set(['jason@exemple.fr'])
     expect(isTestEmail('Jason@exemple.fr ', admins)).toBe(true)
-    expect(isTestEmail('contact@jasonmarinho.com', admins)).toBe(true)
+    expect(isTestEmail('contact@guidhote.fr', admins)).toBe(true)
     expect(isTestEmail('hote@gmail.com', admins)).toBe(false)
   })
   it('états publics', () => {

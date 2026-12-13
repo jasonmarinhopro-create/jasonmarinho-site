@@ -130,7 +130,7 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
                 <li key={pg.path} style={row}>
                   <PlacePill place={pg.place} size="sm" />
                   <span style={{ flex: '1 1 200px', minWidth: 0 }}>
-                    <a href={`https://jasonmarinho.com${pg.path}`} target="_blank" rel="noopener noreferrer" style={rowTitle}>{pg.label}</a>
+                    <a href={`https://guidhote.fr${pg.path}`} target="_blank" rel="noopener noreferrer" style={rowTitle}>{pg.label}</a>
                     <span style={rowSub}>{pg.partners.map(x => `${x.name} ${fmtInt(x.clicks)}`).join(' · ')}</span>
                   </span>
                   <span style={nums}>
@@ -158,7 +158,7 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
                 <li key={o.path} style={row}>
                   <PlacePill place={o.place} size="sm" />
                   <span style={{ flex: '1 1 200px', minWidth: 0 }}>
-                    <a href={`https://jasonmarinho.com${o.path}`} target="_blank" rel="noopener noreferrer" style={rowTitle}>{o.label}</a>
+                    <a href={`https://guidhote.fr${o.path}`} target="_blank" rel="noopener noreferrer" style={rowTitle}>{o.label}</a>
                     <span style={rowSub}>{fmtInt(o.impressions)} affichages Google</span>
                   </span>
                   <span style={nums}>
@@ -288,7 +288,7 @@ function SeoGroup({ g }: { g: PartnerSeoGroup }) {
                 </summary>
                 {pg.queries.length > 0 && (
                   <div style={{ padding: '0 2px 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <a href={`https://jasonmarinho.com${pg.path}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, textDecoration: 'none', marginBottom: 4 }}>Ouvrir la page</a>
+                    <a href={`https://guidhote.fr${pg.path}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, textDecoration: 'none', marginBottom: 4 }}>Ouvrir la page</a>
                     {pg.queries.slice(0, 12).map(q => (
                       <span key={q.query} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13 }}>
                         <PlacePill place={q.place} size="sm" />

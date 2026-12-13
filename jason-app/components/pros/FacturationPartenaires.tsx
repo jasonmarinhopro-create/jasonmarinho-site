@@ -14,8 +14,8 @@ import HubHero, { HeroEm, heroCard, heroCta } from '@/components/dashboard/HubHe
 import { FISCAL_PARAMS_2026 } from '@/lib/lcd/fiscal-params'
 import { TIIME_URL, INDY_URL } from '@/lib/pros/invoicing-partners'
 
-const COMPARATIF_URL = 'https://jasonmarinho.com/comparatif-indy-tiime-henrri'
-const INDY_PAGE_URL = 'https://jasonmarinho.com/partenaires/indy'
+const COMPARATIF_URL = 'https://guidhote.fr/comparatif-indy-tiime-henrri'
+const INDY_PAGE_URL = 'https://guidhote.fr/partenaires/indy'
 
 const eur = (n: number) => `${n.toLocaleString('fr-FR')} €`
 

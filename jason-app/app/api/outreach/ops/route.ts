@@ -211,7 +211,7 @@ async function importFromOsm(db: Db, audience: Audience | undefined, ville: stri
       try {
         const r = await fetch(endpoint, {
           method: 'POST', body: `data=${encodeURIComponent(ql)}`,
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'JasonMarinhoBot/1.0 (+https://jasonmarinho.com)' },
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'JasonMarinhoBot/1.0 (+https://guidhote.fr)' },
           cache: 'no-store', signal: AbortSignal.timeout(Math.min(14_000, left)),
         })
         if (!r.ok) { diag.push(String(r.status)); continue }

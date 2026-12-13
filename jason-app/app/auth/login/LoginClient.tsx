@@ -53,14 +53,14 @@ const PROFILES: Record<Profile, {
       { icon: ChartBar,     label: 'Stats : vues de fiche, contacts reçus, ancienneté' },
       { icon: ImageIcon,    label: 'Aperçu en direct de ta fiche publique' },
       { icon: CreditCard,   label: "Gère ton abonnement (factures, carte, résiliation) via le portail Stripe" },
-      { icon: ShieldCheck,  label: 'Membre vérifié de l\'annuaire Jason Marinho' },
+      { icon: ShieldCheck,  label: 'Membre vérifié de l\'annuaire Guidhôte' },
     ],
     formTitle: 'Mon espace photographe',
     formSub: 'Connecte-toi avec l\'email et le mot de passe choisis à l\'inscription',
     noAccountText: 'Pas encore de fiche photographe ?',
     registerLabel: 'Créer ma fiche en 2 minutes',
-    registerHref: 'https://jasonmarinho.com/annuaires/photographes/inscription',
-    quote: '"Un mini-site pro hébergé sur jasonmarinho.com, vérifié, accessible à vie tant que ton abonnement reste actif."',
+    registerHref: 'https://guidhote.fr/annuaires/photographes/inscription',
+    quote: '"Un mini-site pro hébergé sur guidhote.fr, vérifié, accessible à vie tant que ton abonnement reste actif."',
   },
   menage: {
     brandTitle: 'Bon retour dans ton espace équipe ménage.',
@@ -76,8 +76,8 @@ const PROFILES: Record<Profile, {
     formSub: 'Connecte-toi avec l\'email et le mot de passe choisis à l\'inscription',
     noAccountText: 'Pas encore de fiche équipe ?',
     registerLabel: 'Créer ma fiche en 2 minutes',
-    registerHref: 'https://jasonmarinho.com/annuaires/menage/inscription',
-    quote: '"Un mini-site pro hébergé sur jasonmarinho.com, vérifié, accessible à vie tant que ton abonnement reste actif."',
+    registerHref: 'https://guidhote.fr/annuaires/menage/inscription',
+    quote: '"Un mini-site pro hébergé sur guidhote.fr, vérifié, accessible à vie tant que ton abonnement reste actif."',
   },
   depannage: {
     brandTitle: 'Bon retour dans ton espace dépannage.',
@@ -92,8 +92,8 @@ const PROFILES: Record<Profile, {
     formSub: 'Connecte-toi avec l\'email et le mot de passe choisis à l\'inscription',
     noAccountText: 'Pas encore de fiche dépannage ?',
     registerLabel: 'Créer ma fiche en 2 minutes',
-    registerHref: 'https://jasonmarinho.com/annuaires/depannage/inscription',
-    quote: '"Un mini-site pro hébergé sur jasonmarinho.com, vérifié, accessible à vie tant que ton abonnement reste actif."',
+    registerHref: 'https://guidhote.fr/annuaires/depannage/inscription',
+    quote: '"Un mini-site pro hébergé sur guidhote.fr, vérifié, accessible à vie tant que ton abonnement reste actif."',
   },
 }
 
@@ -324,10 +324,10 @@ function LoginInner({ google, asParam, googleFail, sansCompte }: { google: boole
   const brandPanel = (
     <div className="auth-brand" style={s.brand}>
       <div style={s.brandInner}>
-        <a href="https://jasonmarinho.com" style={s.brandLogo}>
+        <a href="https://guidhote.fr" style={s.brandLogo}>
           <div style={s.brandLogoIcon}><JmLogo size={20} /></div>
           <span style={s.brandLogoText}>
-            Jason <em style={{ color: '#FFD56B', fontStyle: 'italic' }}>Marinho</em>
+            <img src="/marque/guidhote-texte-blanc.svg" alt="Guidhôte" style={{ height: 19, width: 'auto', display: 'block' }} />
           </span>
         </a>
 
@@ -361,10 +361,10 @@ function LoginInner({ google, asParam, googleFail, sansCompte }: { google: boole
       <div className="auth-form-side" style={s.formSide}>
         {/* Mobile top bar */}
         <div className="auth-mobile-bar" style={s.mobileBar}>
-          <a href="https://jasonmarinho.com" style={{ display: 'flex', alignItems: 'center', gap: '9px', textDecoration: 'none' }}>
+          <a href="https://guidhote.fr" style={{ display: 'flex', alignItems: 'center', gap: '9px', textDecoration: 'none' }}>
             <div style={s.brandLogoIcon}><JmLogo size={18} /></div>
             <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: '16px', fontWeight: 600, color: '#fff' }}>
-              Jason <em style={{ color: '#FFD56B', fontStyle: 'italic' }}>Marinho</em>
+              <img src="/marque/guidhote-texte-blanc.svg" alt="Guidhôte" style={{ height: 19, width: 'auto', display: 'block' }} />
             </span>
           </a>
         </div>
@@ -391,9 +391,9 @@ function LoginInner({ google, asParam, googleFail, sansCompte }: { google: boole
               </Link>
               <div style={{ fontSize: 12.5, color: 'rgba(11,29,15,0.6)', lineHeight: 1.6 }}>
                 Tu es pro ? Crée ta fiche :{' '}
-                <a href="https://jasonmarinho.com/annuaires/photographes/inscription" style={s.noAccountLink}>photographe</a>,{' '}
-                <a href="https://jasonmarinho.com/annuaires/menage/inscription" style={s.noAccountLink}>équipe de ménage</a>{' '}ou{' '}
-                <a href="https://jasonmarinho.com/annuaires/depannage/inscription" style={s.noAccountLink}>dépannage</a>.
+                <a href="https://guidhote.fr/annuaires/photographes/inscription" style={s.noAccountLink}>photographe</a>,{' '}
+                <a href="https://guidhote.fr/annuaires/menage/inscription" style={s.noAccountLink}>équipe de ménage</a>{' '}ou{' '}
+                <a href="https://guidhote.fr/annuaires/depannage/inscription" style={s.noAccountLink}>dépannage</a>.
               </div>
             </div>
           )}

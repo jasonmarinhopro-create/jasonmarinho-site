@@ -38,8 +38,8 @@ export function linkLabel(url: string): string {
     const u = new URL(url)
     const host = u.hostname.replace(/^www\./, '')
     const path = u.pathname.replace(/\/$/, '')
-    if (host === 'jasonmarinho.com') return path || 'Accueil du site'
-    if (host === 'app.jasonmarinho.com') return `App ${path.replace(/^\/dashboard/, '') || '(accueil)'}`
+    if (host === 'guidhote.fr') return path || 'Accueil du site'
+    if (host === 'app.guidhote.fr') return `App ${path.replace(/^\/dashboard/, '') || '(accueil)'}`
     return `${host}${path}`
   } catch { return url }
 }

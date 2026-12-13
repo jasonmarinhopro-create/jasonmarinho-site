@@ -49,7 +49,7 @@ export function simulatorVsBlock(simType) {
         <li><span class="vs-ico vs-ico-on">✓</span>Recommandations personnalisées à ton profil fiscal</li>
         <li><span class="vs-ico vs-ico-on">✓</span>Accès aux 6 autres outils (calendrier, performances…)</li>
       </ul>
-      <a href="https://app.jasonmarinho.com/auth/register" class="sim-vs-cta">Créer mon compte gratuit <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/auth/register" class="sim-vs-cta">Créer mon compte gratuit <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <div class="sim-vs-note">Aucune carte bancaire requise · 30 secondes</div>
     </div>
   </div>
@@ -377,7 +377,7 @@ export function widgetFiscalite() {
       <div class="sim-out-sub" id="fsc-out-plafond-sub">CA / plafond du régime choisi</div>
     </div>
     <div class="sim-cta-row">
-      <a href="https://app.jasonmarinho.com/dashboard/simulateurs#fiscal" class="sim-cta-primary">Préfile avec mes logements <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/dashboard/simulateurs#fiscal" class="sim-cta-primary">Préfile avec mes logements <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <a href="#explication" class="sim-cta-ghost">Comprendre le calcul</a>
     </div>
   </div>
@@ -485,7 +485,7 @@ export function widgetEiSasu() {
       <div class="sim-out-sub" id="ei-out-verdict-sub">Attention : SASU = zéro cotisation retraite</div>
     </div>
     <div class="sim-cta-row">
-      <a href="https://app.jasonmarinho.com/dashboard/simulateurs#statut" class="sim-cta-primary">Préfile avec mes chiffres <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/dashboard/simulateurs#statut" class="sim-cta-primary">Préfile avec mes chiffres <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <a href="#explication" class="sim-cta-ghost">Voir les détails</a>
     </div>
   </div>
@@ -592,7 +592,7 @@ export function widgetRentabilite() {
       <div class="sim-out-sub">économie si réservations directes (Driing)</div>
     </div>
     <div class="sim-cta-row">
-      <a href="https://app.jasonmarinho.com/dashboard/simulateurs#rentabilite" class="sim-cta-primary">Préfile avec mon ADR réel <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/dashboard/simulateurs#rentabilite" class="sim-cta-primary">Préfile avec mon ADR réel <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <a href="#explication" class="sim-cta-ghost">Mode investissement</a>
     </div>
   </div>
@@ -715,7 +715,7 @@ export function widgetTaxeSejour() {
       <div class="sim-out-sub" id="t-out-add-sub">départementale +10 %</div>
     </div>
     <div class="sim-cta-row">
-      <a href="https://app.jasonmarinho.com/dashboard/simulateurs#taxe" class="sim-cta-primary">Calcule-la dans ton espace <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/dashboard/simulateurs#taxe" class="sim-cta-primary">Calcule-la dans ton espace <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <a href="#explication" class="sim-cta-ghost">Comprendre la formule</a>
     </div>
   </div>
@@ -842,7 +842,7 @@ export function widgetFranchiseTva() {
       <div class="sim-out-sub">TVA collectée au taux 10 % LCD hôtelier</div>
     </div>
     <div class="sim-cta-row">
-      <a href="https://app.jasonmarinho.com/dashboard/simulateurs#tva" class="sim-cta-primary">Préfile avec mon CA réel <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
+      <a href="https://app.guidhote.fr/dashboard/simulateurs#tva" class="sim-cta-primary">Préfile avec mon CA réel <i class="ph-bold ph-arrow-right" style="font-size:12px"></i></a>
       <a href="#explication" class="sim-cta-ghost">Comprendre le régime</a>
     </div>
   </div>

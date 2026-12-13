@@ -10,8 +10,8 @@ import { logger } from '@/lib/logger'
 import { emailTags } from '@/lib/email/tracking'
 
 const log = logger('email/pro-documents')
-const FROM = 'notifications@jasonmarinho.com'
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const FROM = 'notifications@guidhote.fr'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 export const docPublicUrl = (token: string) => `${APP_URL}/doc/${token}`
 
@@ -39,7 +39,7 @@ export function documentEmail(opts: { doc: Pick<ProDocument, 'number' | 'total_t
   const html = buildEmail({
     etiquette: reminder ? 'Rappel · Devis' : 'Devis',
     title: reminder ? 'Petit rappel' : `Devis de ${escHtml(sellerName)}`,
-    footer: `Devis envoyé par ${escHtml(sellerName)} avec l’outil de devis de Jason Marinho.<br>Réponds à cet e-mail : ta réponse arrive chez ${escHtml(sellerName)}.`,
+    footer: `Devis envoyé par ${escHtml(sellerName)} avec l’outil de devis de Guidhôte.<br>Réponds à cet e-mail : ta réponse arrive chez ${escHtml(sellerName)}.`,
     preview: `Devis ${doc.number} : ${eur(doc.total_ttc)}`,
     body: `
       ${emailP(`Bonjour ${escHtml(doc.client_name ?? '')},`)}
@@ -67,7 +67,7 @@ export async function sendDocumentToClient(opts: {
   const { subject, html } = documentEmail({ doc, sellerName, reminder })
   try {
     const { error } = await r.emails.send({ tags: emailTags('devis'),
-      from: `${fromName(sellerName)} via Jason Marinho <${FROM}>`,
+      from: `${fromName(sellerName)} via Guidhôte <${FROM}>`,
       to: doc.client_email,
       ...(replyTo ? { replyTo } : {}),
       subject,
@@ -107,7 +107,7 @@ export async function sendQuoteAcceptedToPro(opts: {
   const { doc } = opts
   const html = quoteAcceptedEmail(doc, opts.href)
   try {
-    await r.emails.send({ tags: emailTags('devis'), from: `Jason Marinho <${FROM}>`, replyTo: EMAIL_REPLY_TO, to: opts.to, subject: `Devis ${doc.number} accepté par ${doc.client_name}`, html })
+    await r.emails.send({ tags: emailTags('devis'), from: `Guidhôte <${FROM}>`, replyTo: EMAIL_REPLY_TO, to: opts.to, subject: `Devis ${doc.number} accepté par ${doc.client_name}`, html })
   } catch (e) {
     log.error('e-mail devis accepté échoué', { err: e instanceof Error ? e.message : String(e) })
   }

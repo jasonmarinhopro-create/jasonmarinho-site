@@ -34,7 +34,7 @@ export default function CookieBanner() {
           <p style={styles.text}>
             Ce site utilise des cookies essentiels au fonctionnement de ton espace membre (session, sécurité).
             Aucun cookie publicitaire ou de tracking tiers n&apos;est utilisé.{' '}
-            <a href="https://jasonmarinho.com/confidentialite" target="_blank" rel="noopener noreferrer" style={styles.link}>
+            <a href="https://guidhote.fr/confidentialite" target="_blank" rel="noopener noreferrer" style={styles.link}>
               Politique de confidentialité
             </a>
           </p>

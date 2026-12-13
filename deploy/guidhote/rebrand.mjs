@@ -25,7 +25,7 @@ const NOM = 'Guidhôte'
 const EXT = /\.(html?|js|mjs|cjs|ts|tsx|jsx|css|json|xml|txt|svg|webmanifest|md|mdx|sh|yml)$/i
 const EXCLUS = [
   /^docs\//, /^data\//, /^\.github\//, /^deploy\//, /^node_modules\//, /\/node_modules\//,
-  /^jason-app\/supabase\/migrations\//, /\.test\.(ts|tsx|js|mjs)$/, /(^|\/)CLAUDE\.md$/,
+  /^jason-app\/supabase\/migrations\//, /(^|\/)CLAUDE\.md$/,
   /^scripts\/articles\/CONSIGNES\.md$/, /^README\.md$/, /package(-lock)?\.json$/,
   /^scripts\/marque\//, /^marque\/(logo|signature)-jm-/, /^jason-app\/public\/marque\/(logo|signature)-jm-/,
 ]
@@ -169,7 +169,10 @@ const restants = new Map()
 for (const f of fichiers()) {
   const p = path.join(ROOT, f)
   const avant = fs.readFileSync(p, 'utf8')
-  let t = avant
+  // Lignes marquées « ancien-domaine » : elles citent jasonmarinho.com exprès
+  // (liens des anciens e-mails, visites venues de l'ancienne adresse) : intouchables.
+  const gardees = []
+  let t = avant.replace(/^.*ancien-domaine.*$/gm, (l) => `\u0000${gardees.push(l) - 1}\u0000`)
   for (const [re, rep] of ADRESSES) t = t.replace(re, rep)
   if (/\.html?$/.test(f)) t = jsonLd(t)
   for (const [re, rep] of MARQUE) t = t.replace(re, rep)
@@ -178,6 +181,7 @@ for (const f of fichiers()) {
     if (t.includes(a)) t = t.split(a).join(b)
     else if (!t.includes(b)) console.log(`::warning::Retouche introuvable dans ${f} : ${a.slice(0, 60)}`)
   }
+  t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => gardees[+i])
   if (t !== avant) { fs.writeFileSync(p, t); changes++ }
   if (RAPPORT) {
     for (const m of t.matchAll(/.{0,50}Jason Marinho.{0,40}/g)) {

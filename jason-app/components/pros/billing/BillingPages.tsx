@@ -76,7 +76,7 @@ export async function BillingEditorPage({ kind, id, searchParams }: {
         profile={profile} profileSaved={saved} logoUrl={owner!.logoUrl}
         clients={clients} prefill={prefill} recent={recentLines(docs)}
         today={parisToday()}
-        appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'}
+        appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'}
       />
     )
   }

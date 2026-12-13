@@ -21,7 +21,7 @@ describe('réponses aux commentaires', () => {
     expect(cleanReply('Super — merci')).toBeNull()
     expect(cleanReply('Merci 🙏')).toBeNull()
     expect(cleanReply('Va voir https://exemple.com')).toBeNull()
-    expect(cleanReply('Tout est ici : https://jasonmarinho.com/blog/taxe-de-sejour')).toContain('jasonmarinho.com')
+    expect(cleanReply('Tout est ici : https://guidhote.fr/blog/taxe-de-sejour')).toContain('guidhote.fr')
     expect(cleanReply('x'.repeat(601))).toBeNull()
   })
 })

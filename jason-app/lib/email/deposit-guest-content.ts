@@ -89,6 +89,6 @@ export function buildDepositGuestEmail(e: DepositGuestEmail, appUrl: string): { 
   return {
     subject: isCapture ? t.capturedSubject(property) : t.releasedSubject(property),
     html,
-    fromName: `${e.hostName.replace(/["<>\r\n]/g, '').slice(0, 60) || 'Votre hôte'} via Jason Marinho`,
+    fromName: `${e.hostName.replace(/["<>\r\n]/g, '').slice(0, 60) || 'Votre hôte'} via Guidhôte`,
   }
 }

@@ -13,7 +13,7 @@ const crypto = require('crypto')
 const id = require('./pro-identite.cjs')
 
 const TABLES = { photographer: 'photographers', cleaner: 'cleaners', depannage: 'depannage_pros' }
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 const rest = (supabaseUrl, serviceKey) => async (path, init = {}) => {
   const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
@@ -41,8 +41,8 @@ const MESSAGES = {
   prenom: 'Indique ton prénom.',
   nom: 'Indique ton nom.',
   telephone: 'Ce numéro de téléphone n’est pas valable. Exemple : 06 12 34 56 78.',
-  telephonePris: 'Ce numéro de téléphone est déjà utilisé par un autre compte. Un numéro ne peut servir qu’à un seul compte : connecte-toi sur app.jasonmarinho.com si c’est le tien.',
-  siretPris: 'Ce SIRET est déjà utilisé par un autre compte. Un SIRET ne peut servir qu’à un seul compte : connecte-toi sur app.jasonmarinho.com si c’est le tien.',
+  telephonePris: 'Ce numéro de téléphone est déjà utilisé par un autre compte. Un numéro ne peut servir qu’à un seul compte : connecte-toi sur app.guidhote.fr si c’est le tien.',
+  siretPris: 'Ce SIRET est déjà utilisé par un autre compte. Un SIRET ne peut servir qu’à un seul compte : connecte-toi sur app.guidhote.fr si c’est le tien.',
 }
 
 /**
@@ -180,7 +180,7 @@ function formuleDemandee(body) {
 
 // ── Connexion directe après une inscription gratuite ──────────────────
 // Jeton signé (même secret que les photos : clé serveur) valable 15 minutes,
-// vérifié par app.jasonmarinho.com/apres-inscription.
+// vérifié par app.guidhote.fr/apres-inscription.
 const JETON_MINUTES = 15
 
 function jetonConnexion({ userId, kind, secret, now = Date.now() }) {

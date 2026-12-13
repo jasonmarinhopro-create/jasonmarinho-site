@@ -24,7 +24,7 @@ import FormationsSuggestForm from './FormationsSuggestForm'
 import type { HubData, HubFormation, HubResume, HubSaved, HubTab } from './hub/types'
 
 export const metadata: Metadata = {
-  title: 'Tes formations LCD, Jason Marinho',
+  title: 'Tes formations LCD, Guidhôte',
   description: 'Des formations courtes et concrètes pour ta location courte durée : prix, visibilité, fiscalité, accueil. Questions, actions et attestation.',
   robots: { index: false, follow: false },
 }

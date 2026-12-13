@@ -83,8 +83,8 @@ describe('paiements à finaliser à part', () => {
 describe('demandes et activité', () => {
   it('sépare la fiche et Trouver un pro', () => {
     const d = buildDemandes([
-      { created_at: '2026-11-01T00:00:00Z', source_url: 'https://jasonmarinho.com/trouver-un-pro?metier=menage', status: 'nouvelle' },
-      { created_at: '2026-11-03T00:00:00Z', source_url: 'https://jasonmarinho.com/annuaires/menage/x', status: 'traitee' },
+      { created_at: '2026-11-01T00:00:00Z', source_url: 'https://guidhote.fr/trouver-un-pro?metier=menage', status: 'nouvelle' },
+      { created_at: '2026-11-03T00:00:00Z', source_url: 'https://guidhote.fr/annuaires/menage/x', status: 'traitee' },
       { created_at: '2026-10-01T00:00:00Z', source_url: null, status: null },
     ])
     expect(d).toEqual({ fiche: 2, trouver: 1, enAttente: 2, derniere: '2026-11-03T00:00:00Z' })

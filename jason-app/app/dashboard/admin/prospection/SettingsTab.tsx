@@ -126,7 +126,7 @@ export default function SettingsTab({ settings, config, today }: { settings: Set
             <input type="checkbox" checked={photo} onChange={e => setPhoto(e.target.checked)} style={{ accentColor: 'var(--accent-text)' }} />
             Afficher ma photo, comme dans Gmail
           </label>
-          <p style={ui.sub}>Reprise de ta signature Gmail (contact@). Ta photo est une petite image (6 Ko) hébergée sur jasonmarinho.com, ton propre domaine : c&apos;est ce qui limite le risque d&apos;indésirables. Ligne 1 en gras, ligne 2 ta fonction, puis tes coordonnées.</p>
+          <p style={ui.sub}>Reprise de ta signature Gmail (contact@). Ta photo est une petite image (6 Ko) hébergée sur guidhote.fr, ton propre domaine : c&apos;est ce qui limite le risque d&apos;indésirables. Ligne 1 en gras, ligne 2 ta fonction, puis tes coordonnées.</p>
           <button type="button" onClick={save} disabled={busy === 'save'} style={{ ...ui.btn, alignSelf: 'flex-start' }}>{busy === 'save' ? 'Enregistrement…' : 'Enregistrer'}</button>
         </section>
 

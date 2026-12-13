@@ -33,6 +33,6 @@ Dans **Mes voyageurs**, sous la liste, l'encadré **Fais revenir tes voyageurs e
 2. **Contacts** → **Importer des contacts** → choisis le fichier CSV. Brevo reconnaît les colonnes EMAIL, PRENOM et NOM.
 3. **Campagnes** → **Créer une campagne e-mail**, choisis la liste importée, écris ta lettre : dates encore libres, nouveautés du logement, tarif fidélité en direct. Brevo ajoute le lien de désinscription.
 
-Une lettre par saison suffit. La méthode complète est dans l'article [Ta newsletter en 1 heure](https://jasonmarinho.com/blog/email-marketing-newsletter-hote-lcd).
+Une lettre par saison suffit. La méthode complète est dans l'article [Ta newsletter en 1 heure](https://guidhote.fr/blog/email-marketing-newsletter-hote-lcd).
 
 L'encadré se masque avec la croix en haut à droite.

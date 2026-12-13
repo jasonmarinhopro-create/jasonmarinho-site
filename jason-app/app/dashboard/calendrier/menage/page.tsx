@@ -91,7 +91,7 @@ export default async function MenagePage() {
         slots={view}
         teams={teams}
         icalToken={icalToken}
-        appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'}
+        appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'}
         today={iso(today)}
       />
     </>

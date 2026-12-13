@@ -14,9 +14,9 @@ describe('pages pros par ville', () => {
       ]),
       visits: [
         { session_id: 'a', path: '/photographe-lcd-lyon', referrer: 'https://www.google.fr/' },
-        { session_id: 'a', path: '/annuaires/photographes/jean', referrer: 'https://jasonmarinho.com/photographe-lcd-lyon' },
+        { session_id: 'a', path: '/annuaires/photographes/jean', referrer: 'https://guidhote.fr/photographe-lcd-lyon' },
         { session_id: 'b', path: '/photographe-lcd-lyon', referrer: null },
-        { session_id: 'c', path: '/annuaires/menage/x', referrer: 'https://jasonmarinho.com/photographe-lcd-lyon' },
+        { session_id: 'c', path: '/annuaires/menage/x', referrer: 'https://guidhote.fr/photographe-lcd-lyon' },
       ],
       prevVisits: [{ session_id: 'z', path: '/photographe-lcd-lyon', referrer: null }],
       pros: {

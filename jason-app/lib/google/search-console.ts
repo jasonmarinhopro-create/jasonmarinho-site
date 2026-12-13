@@ -11,10 +11,10 @@ const INSPECT_URL = 'https://searchconsole.googleapis.com/v1/urlInspection/index
 const SERVICE_KEY = 'search_console'
 
 // Propriété Search Console : domaine vérifié en DNS (préfixe sc-domain:),
-// couvre http/https + sous-domaines. Si jasonmarinho.com est plutôt une
+// couvre http/https + sous-domaines. Si guidhote.fr est plutôt une
 // propriété "préfixe d'URL" côté Search Console, remplacer par
-// "https://jasonmarinho.com/".
-export const SEARCH_CONSOLE_SITE_URL = 'sc-domain:jasonmarinho.com'
+// "https://guidhote.fr/".
+export const SEARCH_CONSOLE_SITE_URL = 'sc-domain:guidhote.fr'
 
 /**
  * La connexion Google ne marche plus (jeton révoqué ou expiré, accès à la

@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       ? new Date(signature_date).toISOString()
       : new Date().toISOString()
 
-    const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+    const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
     // Forcer la signature. Marquage explicite "admin-override" pour audit
     // futur (un signature_ip = admin-override:* est NON-eIDAS et ne doit

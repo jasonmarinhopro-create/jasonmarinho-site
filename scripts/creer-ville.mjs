@@ -75,7 +75,7 @@ step('Sitemap')
 let sitemap = read('sitemap.xml')
 const today = new Date().toISOString().slice(0, 10)
 for (const p of PAGE_PREFIXES) {
-  const loc = `https://jasonmarinho.com/${p}-${slug}`
+  const loc = `https://guidhote.fr/${p}-${slug}`
   if (sitemap.includes(`<loc>${loc}</loc>`)) continue
   // Avant la section Blog : rebuild-blog.mjs réécrit tout ce qui la suit
   const anchor = sitemap.includes('  <!-- ── Blog ── -->') ? '  <!-- ── Blog ── -->' : '</urlset>'

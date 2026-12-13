@@ -5,7 +5,7 @@
 // Règle : ne décrire que ce que l'app fait vraiment (voir CLAUDE.md) ; les
 // contrats en ligne sont réservés au Standard, le reste est dans le gratuit.
 
-export const REGISTER = 'https://app.jasonmarinho.com/auth/register'
+export const REGISTER = 'https://app.guidhote.fr/auth/register'
 
 // Débuts de mots : « -fiscal » trouve « fiscalite » mais pas « ete » dans « complete »
 const w = (...words) => new RegExp('-(?:' + words.join('|') + ')')
@@ -90,7 +90,7 @@ const TOOLS = [
     title: 'Un photographe spécialisé location courte durée près de chez toi',
     text: 'L’annuaire réunit des photographes habitués aux annonces Airbnb et Booking, avec leurs tarifs et leur portfolio. Tu les contactes directement, sans commission.',
     href: '/annuaires/photographes',
-    eyebrow: 'Annuaire Jason Marinho',
+    eyebrow: 'Annuaire Guidhôte',
     // L'annuaire est public : il passe en premier, le compte en second
     primary: { href: '/annuaires/photographes', label: 'Voir les photographes' },
     secondary: { href: REGISTER, label: 'Créer mon compte gratuit' },
@@ -127,7 +127,7 @@ export function appCtaBlock(slug, title) {
   const secondary = t.secondary || { href: t.href, label: 'Voir comment ça marche' }
   return `<!-- APPCTA:START -->
 <div style="margin:36px 0 8px;padding:24px clamp(18px,3vw,28px);border-radius:16px;background:#F2F8F4;border:1px solid rgba(0,76,63,.16)" data-app-cta="${t.id}">
-  <div style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#004C3F;margin-bottom:10px;display:flex;align-items:center;gap:7px"><i class="ph-bold ph-${t.icon}" style="font-size:15px"></i> ${t.eyebrow || 'Dans l’app Jason Marinho'}</div>
+  <div style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#004C3F;margin-bottom:10px;display:flex;align-items:center;gap:7px"><i class="ph-bold ph-${t.icon}" style="font-size:15px"></i> ${t.eyebrow || 'Dans l’app Guidhôte'}</div>
   <p style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:500;font-size:clamp(19px,2.4vw,23px);line-height:1.25;color:#0F1A0D;margin:0 0 8px">${t.title}</p>
   <p style="font-size:14.5px;line-height:1.65;color:#3D5038;margin:0 0 16px">${t.text}</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px">

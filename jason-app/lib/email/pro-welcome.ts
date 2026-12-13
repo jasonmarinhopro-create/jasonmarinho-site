@@ -7,8 +7,8 @@ import { Resend } from 'resend'
 import { buildEmail, emailBtn, emailEtapes, emailFiche, emailNote, emailP, escHtml, EMAIL_FROM, EMAIL_REPLY_TO, htmlToText } from './template'
 import { emailTags } from '@/lib/email/tracking'
 
-const APP_URL = 'https://app.jasonmarinho.com'
-const SITE_URL = 'https://jasonmarinho.com'
+const APP_URL = 'https://app.guidhote.fr'
+const SITE_URL = 'https://guidhote.fr'
 
 const TEXTES: Record<ProKind, { annuaire: string; fiche: string; fondateurs: string }> = {
   photographer: { annuaire: 'photographes LCD', fiche: 'ta fiche photographe', fondateurs: 'des 20 premiers photographes fondateurs' },

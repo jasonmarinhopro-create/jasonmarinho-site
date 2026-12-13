@@ -43,7 +43,7 @@ export function checkVilles() {
     if (c.prosOnly) miss.push('marquée prosOnly (une ville = toutes ses pages)')
     for (const p of PAGE_PREFIXES) {
       if (!fs.existsSync(path.join(ROOT, `${p}-${c.slug}`, 'index.html'))) miss.push(`page ${p}-${c.slug}`)
-      if (!sitemap.includes(`<loc>https://jasonmarinho.com/${p}-${c.slug}</loc>`)) miss.push(`sitemap ${p}-${c.slug}`)
+      if (!sitemap.includes(`<loc>https://guidhote.fr/${p}-${c.slug}</loc>`)) miss.push(`sitemap ${p}-${c.slug}`)
     }
     if (!VILLES_LOCAL[c.slug]) miss.push('contenu vérifié (villes-local.mjs)')
     if (!LES_4.every(k => registre.get(c.slug)?.pages.includes(k))) miss.push('registre géographique avec ses 4 pages (scripts/data/registre-geo.mjs)')
@@ -63,7 +63,7 @@ export function checkVilles() {
   for (const [slug, v] of Object.entries(VILLES_INTERNATIONAL)) {
     for (const p of v.pages) {
       if (!fs.existsSync(path.join(ROOT, `${p}-${slug}`, 'index.html'))) problems.push(`${slug} (${v.pays}) : page ${p}-${slug}`)
-      if (!sitemap.includes(`<loc>https://jasonmarinho.com/${p}-${slug}</loc>`)) problems.push(`${slug} (${v.pays}) : sitemap ${p}-${slug}`)
+      if (!sitemap.includes(`<loc>https://guidhote.fr/${p}-${slug}</loc>`)) problems.push(`${slug} (${v.pays}) : sitemap ${p}-${slug}`)
     }
   }
   return { count: cities.length, problems }

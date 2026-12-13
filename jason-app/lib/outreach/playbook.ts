@@ -51,8 +51,8 @@ export interface PlaybookSequence {
   steps: PlaybookStep[]
 }
 
-const SITE = 'https://jasonmarinho.com'
-const APP = 'https://app.jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
+const APP = 'https://app.guidhote.fr'
 /** Téléphone de Jason, aussi dans la signature (Réglages) */
 export const OUTREACH_PHONE = '06 30 21 25 92'
 const utm = (campaign: string) => `utm_source=prospection&utm_medium=email&utm_campaign=${campaign}`
@@ -75,7 +75,7 @@ export const PLAYBOOK: PlaybookSequence[] = [
 
 Travaillez-vous aussi pour des hôtels, des résidences ou des conciergeries haut de gamme, en photo ou en vidéo ?
 
-Je vous pose la question parce que ces établissements peuvent maintenant décrire leur besoin sur jasonmarinho.com, et la demande part aux photographes et vidéastes de leur zone, en priorité à ceux qui connaissent déjà l'hôtellerie. J'en ai encore très peu{ à ville}.
+Je vous pose la question parce que ces établissements peuvent maintenant décrire leur besoin sur guidhote.fr, et la demande part aux photographes et vidéastes de leur zone, en priorité à ceux qui connaissent déjà l'hôtellerie. J'en ai encore très peu{ à ville}.
 
 Voulez-vous que je vous explique comment recevoir ces demandes ?`,
       },
@@ -556,7 +556,7 @@ export const PLAYBOOK_TEXT_FIXES: Array<[string, string]> = [
   // 17/10/2026 : photographes ET vidéastes
   ["J'ouvre donc un annuaire de photographes spécialisés en location courte durée.", "J'ouvre donc un annuaire de photographes et vidéastes spécialisés en location courte durée."],
   ["Est-ce que tu fais ce type de shooting (intérieurs, logements de vacances) ?", "Est-ce que tu fais ce type de shooting, en photo ou en vidéo (intérieurs, logements de vacances) ?"],
-  ["- une page à ton nom sur jasonmarinho.com, avec le lien vers ton portfolio, ta zone et tes tarifs ;", "- une page à ton nom sur jasonmarinho.com, avec le lien vers ton portfolio, ta vidéo en tête de fiche, ta zone et tes tarifs ;"],
+  ["- une page à ton nom sur guidhote.fr, avec le lien vers ton portfolio, ta zone et tes tarifs ;", "- une page à ton nom sur guidhote.fr, avec le lien vers ton portfolio, ta vidéo en tête de fiche, ta zone et tes tarifs ;"],
   // 17/10/2026 (suite) : vidéastes dans tous les e-mails des photographes
   ["Photographe pour des locations{ à ville} ?", "Photographe ou vidéaste pour des locations{ à ville} ?"],
   ["« Tu connais un bon photographe près de chez moi ? » Des photos pro, c'est souvent ce qui fait décoller une annonce.", "« Tu connais un bon photographe près de chez moi ? » Des photos pro, et de plus en plus une vidéo, c'est souvent ce qui fait décoller une annonce."],

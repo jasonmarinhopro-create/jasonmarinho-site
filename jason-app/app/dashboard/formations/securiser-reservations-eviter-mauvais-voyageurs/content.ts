@@ -10,7 +10,7 @@ export const SECURISER_RESERVATIONS_FORMATION = {
     'Configurer son règlement intérieur comme premier rempart de protection',
     `Comprendre ce que couvre AirCover, et ce qu'il ne couvre pas`,
     'Gérer un incident pendant ou après le séjour',
-    'Utiliser le service de vérification voyageurs de Jason Marinho',
+    'Utiliser le service de vérification voyageurs de Guidhôte',
   ],
   modules: [
     {
@@ -388,7 +388,7 @@ Profil vérifié (+), 8 avis positifs d'hôtes (+), message de présentation dé
 Tu n'as pas le temps ou les outils
 pour vérifier chaque profil toi-même ?
 
-La plateforme Jason Marinho propose
+La plateforme Guidhôte propose
 un service de vérification voyageurs
 qui analyse les profils pour toi
 et te donne une recommandation

@@ -8,7 +8,7 @@ import { sendEmail } from './send'
 //
 // Best-effort : ne lève jamais, l'envoi ne bloque aucune action métier.
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 /** Contenu de l'e-mail « paiement reçu » (pur, pour la galerie et les tests) */
 export function paiementReceivedEmail(opts: {

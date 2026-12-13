@@ -20,7 +20,7 @@ import OuvertureGo from './OuvertureGo'
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'Jason Marinho',
+  title: 'Guidhôte',
   robots: { index: false, follow: false },
 }
 

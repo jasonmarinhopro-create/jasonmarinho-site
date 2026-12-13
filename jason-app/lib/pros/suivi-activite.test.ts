@@ -5,10 +5,10 @@ const now = new Date('2026-11-17T10:00:00Z')
 
 describe('estTrouverUnPro', () => {
   it('reconnaît les demandes de la page Trouver un pro', () => {
-    expect(estTrouverUnPro('https://jasonmarinho.com/trouver-un-pro#demande-abc')).toBe(true)
+    expect(estTrouverUnPro('https://guidhote.fr/trouver-un-pro#demande-abc')).toBe(true)
     expect(estTrouverUnPro('/trouver-un-pro?metier=menage')).toBe(true)
-    expect(estTrouverUnPro('https://jasonmarinho.com/annuaires/photographes/x')).toBe(false)
-    expect(estTrouverUnPro('https://jasonmarinho.com/trouver-un-professionnel')).toBe(false)
+    expect(estTrouverUnPro('https://guidhote.fr/annuaires/photographes/x')).toBe(false)
+    expect(estTrouverUnPro('https://guidhote.fr/trouver-un-professionnel')).toBe(false)
     expect(estTrouverUnPro(null)).toBe(false)
   })
 })
@@ -16,8 +16,8 @@ describe('estTrouverUnPro', () => {
 describe('buildSuivi', () => {
   it('compte sans rien lire du contenu', () => {
     const s = buildSuivi([
-      { created_at: '2026-11-15T10:00:00Z', status: 'nouvelle', source_url: 'https://jasonmarinho.com/trouver-un-pro#demande-1' },
-      { created_at: '2026-11-01T10:00:00Z', status: 'nouvelle', source_url: 'https://jasonmarinho.com/annuaires/photographes/a' },
+      { created_at: '2026-11-15T10:00:00Z', status: 'nouvelle', source_url: 'https://guidhote.fr/trouver-un-pro#demande-1' },
+      { created_at: '2026-11-01T10:00:00Z', status: 'nouvelle', source_url: 'https://guidhote.fr/annuaires/photographes/a' },
       { created_at: '2026-09-20T10:00:00Z', status: 'gagnee', source_url: null },
       { created_at: '2026-03-01T10:00:00Z', status: 'bizarre', source_url: null },
     ], [{ statut: 'client' }, { statut: 'client' }, { statut: null }], now)

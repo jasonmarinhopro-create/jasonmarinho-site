@@ -403,14 +403,14 @@ function mockHtml(cfg) {
 }
 
 function page(cfg) {
-  const url = `https://jasonmarinho.com/pour-qui/${cfg.dir}`
+  const url = `https://guidhote.fr/pour-qui/${cfg.dir}`
   const I = n => img(cfg, n)
   const fiche = I('fiche'), galerie = I('galerie'), formules = I('formules'), cartes = I('cartes'), ville = I('ville'), demande = I('demande'), stats = I('stats')
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'WebPage', name: cfg.title, description: cfg.desc, url, inLanguage: 'fr-FR', isPartOf: { '@type': 'WebSite', name: 'Jason Marinho', url: 'https://jasonmarinho.com' } },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: cfg.title, description: cfg.desc, url, inLanguage: 'fr-FR', isPartOf: { '@type': 'WebSite', name: 'Guidhôte', url: 'https://guidhote.fr' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Pour qui', item: 'https://jasonmarinho.com/pour-qui' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Pour qui', item: 'https://guidhote.fr/pour-qui' },
       { '@type': 'ListItem', position: 3, name: cfg.crumb, item: url },
     ] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cfg.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -428,8 +428,8 @@ function page(cfg) {
 <meta property="og:description" content="${esc(cfg.desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=2026-06">
@@ -462,7 +462,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
       </div>
     </div>
     <div>
-      ${frame(fiche.src, `jasonmarinho.com${cfg.exemple}`, cfg.alts.fiche, fiche.w, fiche.h, true)}
+      ${frame(fiche.src, `guidhote.fr${cfg.exemple}`, cfg.alts.fiche, fiche.w, fiche.h, true)}
       <p class="cap">La fiche d’exemple, en ligne sur le site. Les noms et les photos sont fictifs.</p>
     </div>
   </div>

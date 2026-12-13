@@ -19,7 +19,7 @@ import { logger } from '@/lib/logger'
 const log = logger('lib/stripe/loyer-payment')
 import { soldeHint, soldeDelai } from '@/lib/contracts/details'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 /**
  * Colonnes d'un contrat utiles au paiement du loyer. Jamais `select('*')` :

@@ -2,7 +2,7 @@
 // « la traçabilité des liens que j'envoie sur les groupes Facebook et d'où
 // viennent les gens qui créent un compte »). Pur et testé (rules.test.ts).
 //
-// Chaîne : un lien court jasonmarinho.com/l/<code> (créé dans l'admin) mène à
+// Chaîne : un lien court guidhote.fr/l/<code> (créé dans l'admin) mène à
 // la page voulue avec utm_source / utm_medium / utm_campaign=<code>. nav.js
 // garde le point d'entrée de la visite (sessionStorage, le temps de l'onglet)
 // et l'ajoute aux liens vers l'inscription de l'app ; les formulaires pros du
@@ -39,7 +39,7 @@ export function cleanAcquisition(input: unknown): Acquisition | null {
   if (ref.includes('/')) {
     try { ref = new URL(ref.includes('://') ? ref : `https://${ref}`).hostname } catch { ref = '' }
   }
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(ref) || /(^|\.)jasonmarinho\.com$/.test(ref)) ref = ''
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(ref) || /(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(ref)) ref = '' // ancien-domaine
   // Chemin seulement, sans paramètres
   let landing = str(o.landing, 300)
   if (landing && !landing.startsWith('/')) landing = ''
@@ -100,19 +100,19 @@ export const channelOf = (key: string) => LINK_CHANNELS.find(c => c.key === key)
 
 /** Pages proposées comme destination d'un lien suivi */
 export const LINK_DESTINATIONS: Array<{ url: string; label: string }> = [
-  { url: 'https://jasonmarinho.com/', label: "Page d'accueil" },
-  { url: 'https://app.jasonmarinho.com/auth/register?role=host', label: 'Inscription hôte (app)' },
-  { url: 'https://jasonmarinho.com/annuaires/photographes', label: 'Annuaire des photographes' },
-  { url: 'https://jasonmarinho.com/annuaires/photographes/inscription', label: 'Inscription photographe' },
-  { url: 'https://jasonmarinho.com/annuaires/menage', label: 'Annuaire des équipes de ménage' },
-  { url: 'https://jasonmarinho.com/annuaires/menage/inscription', label: 'Inscription équipe de ménage' },
-  { url: 'https://jasonmarinho.com/tarifs', label: 'Tarifs' },
-  { url: 'https://jasonmarinho.com/services/contrats', label: 'Contrats en ligne' },
-  { url: 'https://jasonmarinho.com/services/simulateurs', label: 'Simulateurs' },
+  { url: 'https://guidhote.fr/', label: "Page d'accueil" },
+  { url: 'https://app.guidhote.fr/auth/register?role=host', label: 'Inscription hôte (app)' },
+  { url: 'https://guidhote.fr/annuaires/photographes', label: 'Annuaire des photographes' },
+  { url: 'https://guidhote.fr/annuaires/photographes/inscription', label: 'Inscription photographe' },
+  { url: 'https://guidhote.fr/annuaires/menage', label: 'Annuaire des équipes de ménage' },
+  { url: 'https://guidhote.fr/annuaires/menage/inscription', label: 'Inscription équipe de ménage' },
+  { url: 'https://guidhote.fr/tarifs', label: 'Tarifs' },
+  { url: 'https://guidhote.fr/services/contrats', label: 'Contrats en ligne' },
+  { url: 'https://guidhote.fr/services/simulateurs', label: 'Simulateurs' },
 ]
 
-const HOME = 'https://jasonmarinho.com/'
-const SITE = 'https://jasonmarinho.com'
+const HOME = 'https://guidhote.fr/'
+const SITE = 'https://guidhote.fr'
 
 // ── Messages privés aux pros (12/10/2026, demande de Jason : « un message que je
 // peux envoyer à des photographes ou des équipes de ménage en privé avec un
@@ -171,17 +171,17 @@ export const BUILTIN_LINKS: Array<{ code: string; label: string; channel: LinkCh
   { code: 'depannage-inscription', label: 'Prospection dépannage : inscription', channel: 'prospection', destination: `${SITE}/annuaires/depannage/inscription` },
   { code: 'depannage-annuaire', label: 'Prospection dépannage : annuaire', channel: 'prospection', destination: `${SITE}/annuaires/depannage` },
   { code: 'hote-contrats', label: 'Prospection hôtes : contrats en ligne', channel: 'prospection', destination: `${SITE}/services/contrats` },
-  { code: 'hote-inscription', label: 'Prospection hôtes : inscription', channel: 'prospection', destination: 'https://app.jasonmarinho.com/auth/register?role=host' },
+  { code: 'hote-inscription', label: 'Prospection hôtes : inscription', channel: 'prospection', destination: 'https://app.guidhote.fr/auth/register?role=host' },
   ...PRIVATE_LINKS,
 ]
 
 /**
  * E-mails de prospection : chaque lien vers nos pages (avec utm_source=prospection)
  * devient le lien court suivi de sa page, plus court à lire et compté
- * (« jasonmarinho.com/l/photo-inscription »). Les autres liens ne changent pas.
+ * (« guidhote.fr/l/photo-inscription »). Les autres liens ne changent pas.
  */
 export function shortenProspectionLinks(text: string): string {
-  return text.replace(/https:\/\/(?:app\.)?jasonmarinho\.com\/[^\s<>"')]*utm_source=prospection[^\s<>"')]*/g, found => {
+  return text.replace(/https:\/\/(?:app\.)?guidhote\.fr\/[^\s<>"')]*utm_source=prospection[^\s<>"')]*/g, found => {
     // Ponctuation de fin de phrase collée au lien : on la garde hors du lien
     const tail = found.match(/[.,;:!?]+$/)?.[0] ?? ''
     const raw = tail ? found.slice(0, -tail.length) : found
@@ -193,15 +193,15 @@ export function shortenProspectionLinks(text: string): string {
   })
 }
 
-/** Destination acceptée : une page de jasonmarinho.com ou de l'app (« /blog/… » compris) */
+/** Destination acceptée : une page de guidhote.fr ou de l'app (« /blog/… » compris) */
 export function normalizeDestination(input: string): string | null {
   const raw = input.trim()
   if (!raw) return null
   let url: URL
-  try { url = new URL(raw.startsWith('/') ? `https://jasonmarinho.com${raw}` : raw.includes('://') ? raw : `https://${raw}`) } catch { return null }
+  try { url = new URL(raw.startsWith('/') ? `https://guidhote.fr${raw}` : raw.includes('://') ? raw : `https://${raw}`) } catch { return null }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
   const host = url.hostname.toLowerCase().replace(/^www\./, '')
-  if (host !== 'jasonmarinho.com' && host !== 'app.jasonmarinho.com') return null
+  if (host !== 'guidhote.fr' && host !== 'app.guidhote.fr') return null
   url.protocol = 'https:'
   url.hostname = host
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) url.searchParams.delete(k)
@@ -221,14 +221,14 @@ export function makeLinkCode(label: string, random: string): string {
 /** Adresse finale d'un lien suivi : la destination + les paramètres de suivi */
 export function trackedTarget(destination: string, code: string, channel: string): string {
   const c = channelOf(channel)
-  const url = new URL(normalizeDestination(destination) ?? 'https://jasonmarinho.com/')
+  const url = new URL(normalizeDestination(destination) ?? 'https://guidhote.fr/')
   url.searchParams.set('utm_source', c.source)
   url.searchParams.set('utm_medium', c.medium)
   url.searchParams.set('utm_campaign', code)
   return url.toString()
 }
 
-export const shortLinkUrl = (code: string) => `https://jasonmarinho.com/l/${code}`
+export const shortLinkUrl = (code: string) => `https://guidhote.fr/l/${code}`
 
 /** Robots qui ouvrent un lien pour en faire l'aperçu (Facebook, WhatsApp…) : clic non compté */
 export function isPreviewBot(ua: string): boolean {

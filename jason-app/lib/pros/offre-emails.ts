@@ -10,7 +10,7 @@ import { METIERS, type ProKind } from './metiers'
 import { deblocageTexte } from './offre-emails-texte'
 
 const log = logger('pros/offre-emails')
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 
 export async function envoyerDeblocageConfirme({ kind, email, prenom, debloquees }: { kind: ProKind; email: string; prenom: string; debloquees: number }): Promise<void> {
   const key = process.env.RESEND_API_KEY

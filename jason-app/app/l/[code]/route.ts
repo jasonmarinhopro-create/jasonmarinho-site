@@ -1,4 +1,4 @@
-// Liens courts suivis (10/10/2026) : jasonmarinho.com/l/<code> est redirigé ici
+// Liens courts suivis (10/10/2026) : guidhote.fr/l/<code> est redirigé ici
 // (vercel.json du site), on compte le clic puis on envoie vers la page voulue
 // avec utm_source / utm_medium / utm_campaign=<code>. Les robots d'aperçu
 // (Facebook, WhatsApp…) ne sont pas comptés. Aucune IP ni navigateur gardés.
@@ -8,7 +8,7 @@ import { BUILTIN_LINKS, isPreviewBot, trackedTarget } from '@/lib/acquisition/ru
 
 export const dynamic = 'force-dynamic'
 
-const HOME = 'https://jasonmarinho.com/'
+const HOME = 'https://guidhote.fr/'
 
 function deviceOf(ua: string): string {
   if (/iPad|Tablet|PlayBook|Silk|Kindle/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet'

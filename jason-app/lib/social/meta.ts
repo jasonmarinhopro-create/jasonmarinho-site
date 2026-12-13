@@ -407,7 +407,7 @@ export async function subscribeAppWebhook(object: string, fields: string[]): Pro
   const verifyToken = process.env.META_WEBHOOK_VERIFY_TOKEN
   if (!appId || !appSecret) throw new Error('META_APP_ID/META_APP_SECRET manquants')
   if (!verifyToken) throw new Error('META_WEBHOOK_VERIFY_TOKEN manquant')
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
   await graphFetch(`/${appId}/subscriptions`, {
     access_token: `${appId}|${appSecret}`,
     object,

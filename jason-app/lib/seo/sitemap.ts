@@ -1,4 +1,4 @@
-// Lecture des sitemaps statiques de jasonmarinho.com. Pas de lib XML (le reste
+// Lecture des sitemaps statiques de guidhote.fr. Pas de lib XML (le reste
 // du projet évite les dépendances lourdes, cf. lib/security/validate.ts) : un
 // sitemap est un format assez simple pour une extraction par regex.
 //
@@ -47,7 +47,7 @@ export function fusionnerSitemaps(lus: { xml: string; famille: FamilleSitemap }[
  *  ne rien vérifier que de travailler sur une liste incomplète. */
 export async function fetchSitemapEntries(): Promise<SitemapEntry[]> {
   const lus = await Promise.all(SITEMAPS.map(async ({ file, famille }) => {
-    const res = await fetch(`https://jasonmarinho.com/${file}`, { next: { revalidate: 3600 } })
+    const res = await fetch(`https://guidhote.fr/${file}`, { next: { revalidate: 3600 } })
     if (!res.ok) throw new Error(`${file} HTTP ${res.status}`)
     return { xml: await res.text(), famille }
   }))

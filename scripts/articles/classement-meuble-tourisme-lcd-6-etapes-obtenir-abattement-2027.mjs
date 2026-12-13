@@ -93,7 +93,7 @@ export default {
       h2: "Ce qu'il faut retenir",
       content: [
         { type: 'p', text: "Le classement meublé de tourisme n'est pas réservé aux gîtes haut de gamme ni aux hôtels. Pour un hôte LCD avec un studio ou un T2 bien équipé, obtenir une étoile en 2027 coûte entre 100 et 300 euros, se boucle en 6 à 10 semaines et rapporte plusieurs milliers d'euros par an en abattement micro-BIC. Le vrai levier n'est pas le nombre d'étoiles, c'est le simple fait d'être classé. Lance ta démarche en janvier ou février 2027, tu bénéficies de l'abattement de 50 % dès ta déclaration de mai 2028. Pour cadrer ton projet 2027 avec les bonnes priorités fiscales, la <a href=\"/services/formations\" style=\"color:var(--g);font-weight:500\">bibliothèque de formations LCD</a> couvre le classement, le régime réel et la préparation de ta liasse. Et pour échanger avec d'autres hôtes qui viennent de passer le cap, l'espace <a href=\"/services/entre-hotes\" style=\"color:var(--g);font-weight:500\">entre hôtes LCD</a> remonte les retours terrain par ville." },
-        { type: 'cta', text: "Tu veux cadrer ta fiscalité 2027 et préparer ton classement sereinement ?", button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: "Tu veux cadrer ta fiscalité 2027 et préparer ton classement sereinement ?", button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

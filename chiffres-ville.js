@@ -1,5 +1,5 @@
 /* Encart « Cette page dans Google » des pages de ville des pros (13/10/2026).
-   Lit https://app.jasonmarinho.com/api/public/chiffres?page=<chemin> :
+   Lit https://app.guidhote.fr/api/public/chiffres?page=<chemin> :
    recherches où la page sort en première page (place moyenne de Google
    Search Console sur 28 jours) et, au-delà du seuil, ses affichages, clics et
    visiteurs. Rien à montrer pour la page : les chiffres de tout le site.
@@ -14,7 +14,7 @@
   var n = function (x) { return nf.format(Math.round(x)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var out = box.querySelector('[data-cv-body]');
-  fetch('https://app.jasonmarinho.com/api/public/chiffres?page=' + encodeURIComponent(path))
+  fetch('https://app.guidhote.fr/api/public/chiffres?page=' + encodeURIComponent(path))
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       var c = d.city, html = '', rk = d.rank;

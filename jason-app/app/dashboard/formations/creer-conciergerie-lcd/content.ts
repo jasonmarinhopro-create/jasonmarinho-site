@@ -1602,7 +1602,7 @@ DÉLÉGATION 2, LES CHECK-INS PHYSIQUES
 
 DÉLÉGATION 3, LA COMMUNICATION ROUTINE
 → Les gabarits de messages prêts à l'emploi
-  disponibles sur la plateforme Jason Marinho
+  disponibles sur la plateforme Guidhôte
   te font gagner du temps chaque semaine.
 → Configure-les dans ton PMS
   pour un envoi automatique.
@@ -1730,7 +1730,7 @@ COMMUNAUTÉ LCD
   dans l'espace Communauté de la plateforme
 
 ACCOMPAGNEMENT JASON
-→ jasonmarinho.com/contact
+→ guidhote.fr/contact
 → Appel découverte 30 min gratuit
 
 Formation suivante :

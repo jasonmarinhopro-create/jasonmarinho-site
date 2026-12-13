@@ -81,7 +81,7 @@ export function firstName(fullName: string | null | undefined): string {
 /** Texte de relance d'un membre (même texte pour le lien mailto et l'e-mail envoyé par l'app). */
 export function wakeUpMessage(m: Pick<MemberActivity, 'fullName'>, kind: 'actif' | 'inactif'): { subject: string; body: string } {
   const hello = firstName(m.fullName) ? `Bonjour ${firstName(m.fullName)},` : 'Bonjour,'
-  const subject = kind === 'inactif' ? 'Ton espace Jason Marinho' : 'Tes réservations en direct'
+  const subject = kind === 'inactif' ? 'Ton espace Guidhôte' : 'Tes réservations en direct'
   const body = kind === 'inactif'
     ? `${hello}\n\nJe suis Jason, le créateur de l'app. Tu as créé ton compte il y a quelque temps et je voulais savoir si je peux t'aider à démarrer.\n\nEn 10 minutes, on ajoute ton logement et on connecte ton calendrier Airbnb ou Booking : ensuite ton planning ménage et tes déclarations voyageurs se préparent tout seuls.\n\nDis-moi ce qui t'a manqué, je lis toutes les réponses.\n\nJason`
     : `${hello}\n\nJe vois que tu utilises l'app pour ton logement, merci ! Est-ce qu'elle te sert au quotidien ?\n\nSi tu fais des réservations en direct, le Standard te permet d'envoyer un contrat signé en ligne, d'encaisser le loyer par carte sans commission et de bloquer une caution par empreinte bancaire. C'est 19,98 € par an au tarif Fondateur, tant qu'il reste des places.\n\nUne question ? Réponds simplement à ce message.\n\nJason`
@@ -136,7 +136,7 @@ export function memberMailTarget(
 
 /** Pied de l'e-mail : pourquoi la personne le reçoit, et comment ne plus en recevoir. */
 export function memberMailFooter(unsubscribeUrl: string): string {
-  return `Tu reçois ce message parce que tu as un compte sur l'app Jason Marinho (app.jasonmarinho.com). Les e-mails liés à ton activité (contrats, paiements) ne changent pas.\nPour ne plus recevoir ce type de message : ${unsubscribeUrl}`
+  return `Tu reçois ce message parce que tu as un compte sur l'app Guidhôte (app.guidhote.fr). Les e-mails liés à ton activité (contrats, paiements) ne changent pas.\nPour ne plus recevoir ce type de message : ${unsubscribeUrl}`
 }
 
 /** Tri des membres à réveiller : les plus récents d'abord (souvenir encore frais). */

@@ -11,7 +11,7 @@ description: "L'appel découverte de 30 minutes avec Jason Marinho est gratuit e
 
 La plupart des plateformes de formation fonctionnent en sens unique : tu achètes un cours, tu le regardes, tu es livré à toi-même si tu es bloqué. L'accompagnement humain, c'est soit inexistant, soit réservé à des formules premium à plusieurs centaines d'euros.
 
-La page [Contact](/contact) de la plateforme Jason Marinho propose quelque chose de différent : un appel découverte de 30 minutes, gratuit, sans engagement, directement avec Jason.
+La page [Contact](/contact) de la plateforme Guidhôte propose quelque chose de différent : un appel découverte de 30 minutes, gratuit, sans engagement, directement avec Jason.
 
 ---
 
@@ -66,6 +66,6 @@ Si tu veux te préparer avant l'appel ou continuer à progresser après, la plat
 - Les [formations](/formations) pour monter en compétence sur la visibilité et la réservation directe
 - Les [partenaires](/services/partenaires) pour les outils validés sur le terrain
 
-Tout est accessible depuis un [compte gratuit](https://app.jasonmarinho.com/auth/register), sans carte bancaire, en moins de 2 minutes.
+Tout est accessible depuis un [compte gratuit](https://app.guidhote.fr/auth/register), sans carte bancaire, en moins de 2 minutes.
 
 → [Réserver un appel découverte](/contact)

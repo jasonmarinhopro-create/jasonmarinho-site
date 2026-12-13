@@ -8,7 +8,7 @@
 // - Sur ordinateur, à droite : la demande telle que le pro la lira (billet) + destinataires
 // - Fin : à qui c'est parti, ce qui se passe ensuite, « Suivre ma demande » (page /ma-demande)
 // - Brouillon gardé dans le navigateur (jm-demande-v2), rien n'est envoyé avant le bouton
-// Envoi : POST https://app.jasonmarinho.com/api/demandes (lib/demandes/*), champs inchangés.
+// Envoi : POST https://app.guidhote.fr/api/demandes (lib/demandes/*), champs inchangés.
 // Écrit aussi /ma-demande (suivi, noindex, GET/POST /api/demandes/suivi).
 // Usage : node scripts/build-trouver-un-pro.mjs (aussi lancé au build du site).
 
@@ -58,7 +58,7 @@ ${canonical ? `<link rel="canonical" href="${canonical}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">` : ''}
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">` : ''}
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">
@@ -102,7 +102,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 16px;border:1.5px solid var(--bd);border-radius:13px;background:#fff;color:var(--g);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`
 
-const html = `${HEAD('Trouver un photographe, vidéaste ou ménage Airbnb', 'Décris ton besoin en 1 minute et vois les photographes, équipes de ménage ou pros du dépannage de ta zone. Gratuit, sans commission, contact jamais vendu.', 'https://jasonmarinho.com/trouver-un-pro', 'index, follow')}
+const html = `${HEAD('Trouver un photographe, vidéaste ou ménage Airbnb', 'Décris ton besoin en 1 minute et vois les photographes, équipes de ménage ou pros du dépannage de ta zone. Gratuit, sans commission, contact jamais vendu.', 'https://guidhote.fr/trouver-un-pro', 'index, follow')}
 <style>
 ${BASE_CSS}
 .wrap{max-width:1160px;margin:-70px auto 60px;padding:0 clamp(16px,5vw,40px);display:grid;gap:20px;position:relative}
@@ -285,7 +285,7 @@ details.more a{color:var(--g)}
 
 <script>
 (function(){
-  var APP = 'https://app.jasonmarinho.com';
+  var APP = 'https://app.guidhote.fr';
   var KEY = 'jm-demande-v3';
   var LOGEMENTS = ${JSON.stringify(LOGEMENTS)};
   var TAILLES = { hotel: ${JSON.stringify(TAILLES_HOTEL)}, conciergerie: ${JSON.stringify(TAILLES_CONCIERGERIE)} };
@@ -327,7 +327,7 @@ details.more a{color:var(--g)}
     if (!st.mvOpen && !a.length) return '<button type="button" class="mv-link" id="mv-open"><i class="ph-bold ph-plus-circle"></i>' + (grand() ? 'Tu gères des logements dans d’autres villes ? Ajoute-les' : 'Une autre ville ?') + '</button>';
     var full = a.length + 1 >= VILLES_MAX;
     return '<div class="mv-box" id="mv-box"><div class="mv-h">Autres villes, même demande <span>' + (a.length + 1) + ' / ' + VILLES_MAX + ' villes</span></div>' +
-      (full ? '<div class="mv-note">Tu as atteint ' + VILLES_MAX + ' villes. Pour plus de villes, écris à contact@jasonmarinho.com.</div>' :
+      (full ? '<div class="mv-note">Tu as atteint ' + VILLES_MAX + ' villes. Pour plus de villes, écris à contact@guidhote.fr.</div>' :
         '<div class="mv-row"><input class="in" id="mv-in" list="villes" data-suggest="ville" autocomplete="off" enterkeyhint="done" maxlength="80" placeholder="Ajouter une ville" aria-label="Autre ville"><button type="button" class="mv-add" id="mv-add" disabled>Ajouter</button></div><div class="mv-msg" id="mv-msg" hidden></div>') +
       (a.length ? '<div class="mv-chips">' + a.map(function(v, i){ return '<span class="mv-chip"><i class="ph-bold ph-map-pin"></i>' + esc(v) + '<button type="button" data-mv-rm="' + i + '" aria-label="Retirer ' + esc(v) + '"><i class="ph-bold ph-x"></i></button></span>'; }).join('') + '</div>' : '') +
       '<div class="mv-note">Une demande par ville : chacune part ' + (menage() ? 'aux équipes de ménage' : dep() ? 'aux pros du dépannage' : 'aux photographes et vidéastes') + ' de sa zone, 3 au plus. Tu suis les réponses ville par ville.</div></div>';
@@ -807,7 +807,7 @@ h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:19
 <main class="wrap" id="app"><div class="sk"></div><div class="sk" style="height:200px"></div></main>
 <script>
 (function(){
-  var APP = 'https://app.jasonmarinho.com';
+  var APP = 'https://app.guidhote.fr';
   var app = document.getElementById('app');
   var t = ''; try { t = new URLSearchParams(location.search).get('t') || ''; } catch (e) {}
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }

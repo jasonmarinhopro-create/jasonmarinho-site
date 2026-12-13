@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger'
 import { depositWindow } from '@/lib/stripe/deposit-window'
 const log = logger('api/stripe/deposit/redirect')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // Jamais en cache : statut de la caution lu à chaque clic
 export const dynamic = 'force-dynamic'

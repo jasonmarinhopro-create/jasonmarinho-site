@@ -88,7 +88,7 @@
       /* Logo JM seul (07/12/2026, Jason : « enlève JASON MARINHO, garde l'icône ») :
          blanche sur le vert ou une photo, verte sur fond clair (nv-light). */
       '.n-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}',
-      '.n-sig{display:block;width:36px;height:36px}',
+      '.n-sig{display:block;width:auto;height:32px}',
       '.n-sig-g{display:none}',
 
       /* Desktop links */
@@ -326,7 +326,7 @@
       '.nb-c:hover{background:#ffe08f}',
 
       /* Le site en chiffres (07/11/2026, idée reprise de Hospia) : bouton graphique + panneau
-         lu sur app.jasonmarinho.com/api/public/chiffres à la première ouverture (cache CDN 1 h) */
+         lu sur app.guidhote.fr/api/public/chiffres à la première ouverture (cache CDN 1 h) */
       '.nb-st{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;padding:0}',
       '.nb-st:hover{color:#fff;border-color:rgba(255,255,255,.4)}',
       '.nb-st[aria-expanded="true"]{background:var(--y);border-color:var(--y);color:var(--gd)}',
@@ -548,7 +548,7 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:40px;height:40px}.n-sig{margin-left:12px}.n-links{margin:0 auto}}',
+      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:auto;height:36px}.n-sig{margin-left:12px}.n-links{margin:0 auto}}',
       '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
@@ -570,8 +570,8 @@
   /* ── NAV HTML ── */
   var h = '<nav id="nav" class="n-boot">'
     + '<a href="/" class="n-logo">'
-      + '<img class="n-sig n-sig-w" src="/marque/logo-jm-blanc.svg" alt="Jason Marinho" width="36" height="36">'
-      + '<img class="n-sig n-sig-g" src="/marque/logo-jm-clair.svg" alt="" width="36" height="36">'
+      + '<img class="n-sig n-sig-w" src="/marque/guidhote-logo-blanc.svg" alt="Guidhôte" width="123" height="32">'
+      + '<img class="n-sig n-sig-g" src="/marque/guidhote-logo-clair.svg" alt="" width="123" height="32">'
     + '</a>'
     + '<ul class="n-links">'
 
@@ -615,7 +615,7 @@
             + '<p>Gratuit pour commencer, sans carte bancaire.</p>'
             + '<span class="n-svc3-act">'
               + '<a href="/tarifs" class="n-svc3-tar"><i class="ph ph-tag"></i>Voir les tarifs</a>'
-              + '<a href="https://app.jasonmarinho.com/auth/register" class="n-svc3-cta">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>'
+              + '<a href="https://app.guidhote.fr/auth/register" class="n-svc3-cta">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>'
             + '</span>'
           + '</div>'
         + '</div>'
@@ -789,8 +789,8 @@
         + '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V7"/><path d="M17 16v-7"/></svg>'
         + '<span class="nb-st-dot"></span>'
       + '</button>'
-      + '<a href="https://app.jasonmarinho.com/ouverture" class="nb-o"><i class="ph ph-user"></i> Mon espace</a>'
-      + '<a href="https://app.jasonmarinho.com/auth/register" class="nb-c">Commencer <i class="ph-bold ph-arrow-right"></i></a>'
+      + '<a href="https://app.guidhote.fr/ouverture" class="nb-o"><i class="ph ph-user"></i> Mon espace</a>'
+      + '<a href="https://app.guidhote.fr/auth/register" class="nb-c">Commencer <i class="ph-bold ph-arrow-right"></i></a>'
     + '</div>'
     + '<button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>'
     + '<div class="nst" id="nst" role="dialog" aria-label="Le site en chiffres"></div>'
@@ -942,8 +942,8 @@
 
 
     + '<div class="mob-ctas">'
-      + '<a href="https://app.jasonmarinho.com/ouverture" class="mc-o"><i class="ph ph-user"></i> Mon espace</a>'
-      + '<a href="https://app.jasonmarinho.com/auth/register" class="mc-c">Commencer <i class="ph-bold ph-arrow-right"></i></a>'
+      + '<a href="https://app.guidhote.fr/ouverture" class="mc-o"><i class="ph ph-user"></i> Mon espace</a>'
+      + '<a href="https://app.guidhote.fr/auth/register" class="mc-c">Commencer <i class="ph-bold ph-arrow-right"></i></a>'
     + '</div>'
 
   + '</div>';
@@ -1154,7 +1154,7 @@
     }
     function loadSt() {
       nst.innerHTML = '<div class="nst-t">Le site en chiffres</div><p class="nst-msg">Chargement des chiffres…</p>';
-      fetch('https://app.jasonmarinho.com/api/public/chiffres')
+      fetch('https://app.guidhote.fr/api/public/chiffres')
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
         .then(renderSt)
         .catch(function () {
@@ -1319,7 +1319,7 @@
       if (tarAsked || !tarPlaces) return;
       tarAsked = true;
       var get = function (u) { return fetch(u, { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-      Promise.all([get('https://app.jasonmarinho.com/api/founder-seats'), get('/api/annuaire-places')]).then(function (res) {
+      Promise.all([get('https://app.guidhote.fr/api/founder-seats'), get('/api/annuaire-places')]).then(function (res) {
         var h = res[0] && typeof res[0].remaining === 'number' ? res[0].remaining : null;
         var p = res[1] && typeof res[1].photographers === 'number' ? res[1].photographers : null;
         var c = res[1] && typeof res[1].cleaners === 'number' ? res[1].cleaners : null;
@@ -1401,7 +1401,7 @@
     try { acq = JSON.parse(sessionStorage.getItem('jm_acq') || 'null'); } catch (err) { acq = null; }
     var refHost = '';
     try { refHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (err) { refHost = ''; }
-    if (/(^|\.)jasonmarinho\.com$/.test(refHost)) refHost = '';
+    if (/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(refHost)) refHost = ''; // ancien-domaine
     /* Arrivée depuis l'app (choix du profil sur la page d'inscription) : la provenance suit */
     if (params.get('acq_t')) {
       acq = { source: params.get('acq_s') || '', medium: params.get('acq_m') || '', campaign: params.get('acq_c') || '', ref: params.get('acq_r') || '', landing: params.get('acq_l') || '', at: params.get('acq_t') };
@@ -1413,7 +1413,7 @@
     window.__jmAcq = acq;
     document.addEventListener('click', function (e) {
       try {
-        var a = e.target && e.target.closest ? e.target.closest('a[href*="app.jasonmarinho.com/auth/register"]') : null;
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="app.guidhote.fr/auth/register"]') : null;
         if (!a || !acq) return;
         var u = new URL(a.href);
         if (u.searchParams.has('acq_t')) return;
@@ -1463,7 +1463,7 @@
     }, true);
 
     /* Passage vers Driing (15/11/2026, demande de Jason) : chaque lien vers
-       driing.co part avec utm_source=jasonmarinho.com, utm_medium=site et
+       driing.co part avec utm_source=guidhote.fr, utm_medium=site et
        utm_campaign=<page de départ>, pour que le CRM Driing sache de quelle
        page vient le visiteur, et le clic est compté chez nous (partenaire
        « driing » de la page Visibilité). */
@@ -1475,7 +1475,7 @@
         if (!/(^|\.)driing\.co$/i.test(u.hostname)) return;
         if (!u.searchParams.has('utm_source')) {
           var page = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-').slice(0, 80) || 'accueil';
-          u.searchParams.set('utm_source', 'jasonmarinho.com');
+          u.searchParams.set('utm_source', 'guidhote.fr');
           u.searchParams.set('utm_medium', 'site');
           u.searchParams.set('utm_campaign', page);
           a.href = u.toString();
@@ -1494,7 +1494,7 @@
 
 /* ── Réveil de l'app avant le clic sur « Mon espace » (30/09/2026) ──
    Sur l'offre Vercel gratuite, la fonction qui rend les pages de
-   app.jasonmarinho.com s'endort quand personne ne s'en sert : le premier
+   app.guidhote.fr s'endort quand personne ne s'en sert : le premier
    appel coûtait jusqu'à 1 s de plus. On ouvre la connexion tôt, on réveille
    l'app au survol (ou au toucher) d'un lien vers elle, et dès le chargement
    pour un membre qui a déjà cliqué sur « Mon espace » (au plus toutes les
@@ -1503,7 +1503,7 @@
   if (window.__jmAppWarm) return;
   window.__jmAppWarm = true;
   try {
-    var APP = 'https://app.jasonmarinho.com';
+    var APP = 'https://app.guidhote.fr';
     var head = document.head || document.getElementsByTagName('head')[0];
     var pc = document.createElement('link');
     pc.rel = 'preconnect'; pc.href = APP;

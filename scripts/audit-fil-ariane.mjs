@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const REF = path.join(ROOT, 'scripts', 'data', 'audit', 'fil-ariane.json')
 const SKIP = new Set(['jason-app', 'node_modules', '.git', '.github', '.vercel', 'scripts', 'docs', 'data', 'api'])
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 
 function pages(dir = ROOT, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

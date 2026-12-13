@@ -127,9 +127,9 @@ p em,li em,.lab em{font-style:normal;font-weight:600;color:#FFD56B}
 
 function inner(slide, spec, i, total, size) {
   const reel = size.h > 1500
-  const head = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/signature-jm-h-blanc.svg" alt=""><img class="sig sig-g" src="/marque/signature-jm-h-clair.svg" alt=""></div>${reel || spec.format === 'photo' ? '' : `<div class="count">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>`}</div>`
+  const head = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/guidhote-logo-blanc.svg" alt=""><img class="sig sig-g" src="/marque/guidhote-logo-clair.svg" alt=""></div>${reel || spec.format === 'photo' ? '' : `<div class="count">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>`}</div>`
   const last = i === total - 1
-  const foot = reel ? '' : `<div class="foot"><span>jasonmarinho.com</span>${!reel && spec.format === 'carrousel' && !last ? '<span class="swipe">Glisse <span></span></span>' : ''}</div>`
+  const foot = reel ? '' : `<div class="foot"><span>guidhote.fr</span>${!reel && spec.format === 'carrousel' && !last ? '<span class="swipe">Glisse <span></span></span>' : ''}</div>`
   let d = 0
   const at = () => `data-in="${(d++ * 0.28 + 0.15).toFixed(2)}"`
   switch (slide.type) {
@@ -150,7 +150,7 @@ function inner(slide, spec, i, total, size) {
       return { cls: 'dark', html: `${head}<div class="deco"></div><div class="body"><div class="kick" ${at()}>${esc(slide.kicker || 'Ta réponse')}</div><h2 ${at()}>${rich(slide.titre)}</h2><p class="sub" ${at()}>${rich(slide.texte || 'Réponds-moi en message privé : je lis tout et je réponds.')}</p></div>${foot}` }
     case 'fin':
     default:
-      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="deco2"></div><div class="body"><img class="mono" src="/marque/logo-jm-blanc.svg" alt="" ${at()}><h2 ${at()}>${rich(slide.titre || 'Tout est sur *le site*')}</h2>${slide.texte ? `<p class="sub" ${at()}>${rich(slide.texte)}</p>` : ''}<div class="cta" ${at()}>${esc(slide.bouton || 'Lien en bio')}</div><div class="url" ${at()}>jasonmarinho.com</div></div>${reel ? '' : '<div class="foot"><span></span></div>'}` }
+      return { cls: 'dark', html: `${head}<div class="deco"></div><div class="deco2"></div><div class="body"><img class="mono" src="/marque/guidhote-icone-blanc.svg" alt="" ${at()}><h2 ${at()}>${rich(slide.titre || 'Tout est sur *le site*')}</h2>${slide.texte ? `<p class="sub" ${at()}>${rich(slide.texte)}</p>` : ''}<div class="cta" ${at()}>${esc(slide.bouton || 'Lien en bio')}</div><div class="url" ${at()}>guidhote.fr</div></div>${reel ? '' : '<div class="foot"><span></span></div>'}` }
   }
 }
 
@@ -165,7 +165,7 @@ export function slideHtml(spec, slides, i, size, { reel = false } = {}) {
   const s = withPhoto(inner(slides[i], spec, i, slides.length, size), slides[i].type === 'couverture' ? null : slides[i].photo)
   const bars = reel ? `<div class="bars">${slides.map((_, k) => `<div><b data-bar="${k}"></b></div>`).join('')}</div>` : ''
   const bg = s.bg ? `<div class="bg${s.soft ? ' soft' : ''}" data-kb style="background-image:url('/${esc(String(s.bg).replace(/^\/+/, ''))}')"></div>` : ''
-  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/logo-jm-clair.svg" alt="">` : ''
+  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/guidhote-icone-clair.svg" alt="">` : ''
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS(size)}</style></head><body><div class="s ${s.cls}">${bg}${deco}${bars}${s.html}</div></body></html>`
 }
 
@@ -197,7 +197,7 @@ export function storyHtml(spec, coverSrc) {
 .st .go{display:flex;align-items:center;gap:18px;font-size:36px;font-weight:600;color:#FFD56B}
 .st .go i{font-size:40px}
 `
-  const body = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/signature-jm-h-blanc.svg" alt=""><img class="sig sig-g" src="/marque/signature-jm-h-clair.svg" alt=""></div></div>
+  const body = `<div class="top"><div class="brand"><img class="sig sig-w" src="/marque/guidhote-logo-blanc.svg" alt=""><img class="sig sig-g" src="/marque/guidhote-logo-clair.svg" alt=""></div></div>
 <div class="pill">${esc(nature)}${n ? ` · ${n} images` : ''}</div>
 <div class="card"><img src="${esc(coverSrc)}" alt=""></div>
 <h2>${rich(texte)}</h2>
@@ -231,6 +231,6 @@ export function storyFrameHtml(spec, frames, i) {
   const photo = list[i].type === 'couverture' ? (list[i].photo ?? spec.photo) : (list[i].photo ?? (i === 0 ? spec.photo : null))
   const s = withPhoto(inner({ ...list[i], photo: undefined }, { ...spec, photo: null }, i, list.length, size), photo)
   const bg = s.bg ? `<div class="bg${s.soft ? ' soft' : ''}" style="background-image:url('/${esc(String(s.bg).replace(/^\/+/, ''))}')"></div>` : ''
-  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/logo-jm-clair.svg" alt="">` : ''
+  const deco = s.cls === 'cream' || s.cls === 'sun' ? `${s.cls === 'cream' ? '<div class="rule"></div>' : ''}<img class="wm" src="/marque/guidhote-icone-clair.svg" alt="">` : ''
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS(size)}${STORY_CSS}</style></head><body><div class="s ${s.cls}">${bg}${deco}${s.html}</div></body></html>`
 }

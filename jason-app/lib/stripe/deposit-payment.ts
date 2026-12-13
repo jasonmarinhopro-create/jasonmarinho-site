@@ -18,7 +18,7 @@ import { parisToday } from '@/lib/stripe/deposit-window'
 import { logger } from '@/lib/logger'
 
 const log = logger('lib/stripe/deposit-payment')
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 /** Colonnes d'un contrat utiles à la caution (sans l'image de la signature). */
 export const DEPOSIT_CONTRACT_COLUMNS =

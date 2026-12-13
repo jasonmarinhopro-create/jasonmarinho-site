@@ -634,7 +634,7 @@ export default async function DashboardPage() {
   const setupSteps: SetupStep[] = [
     {
       key: 'account', label: 'Ton compte est créé',
-      desc: 'Tu fais partie de la communauté Jason Marinho',
+      desc: 'Tu fais partie de la communauté Guidhôte',
       done: true, ctaLabel: '', ctaHref: '', durationLabel: '',
     },
     {

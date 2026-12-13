@@ -9,7 +9,7 @@ import {
   ArrowRight, ArrowSquareOut, Newspaper,
 } from '@phosphor-icons/react/dist/ssr'
 
-export const metadata = { title: 'Guide LCD, Admin, Jason Marinho' }
+export const metadata = { title: 'Guide LCD, Admin, Guidhôte' }
 
 type ProfileId = 'gites' | 'chambres' | 'conciergerie' | 'direct'
 

@@ -25,7 +25,7 @@ export interface Metier {
   creer: string          // /dashboard/creer-fiche-photographe
   /** Site */
   annuaire: string       // /annuaires/photographes
-  inscription: string    // https://jasonmarinho.com/annuaires/photographes/inscription
+  inscription: string    // https://guidhote.fr/annuaires/photographes/inscription
   pageVille: (ville: string) => string
   fiche: (slug: string) => string
   /** Variables Stripe (noms) */
@@ -35,7 +35,7 @@ export interface Metier {
   ouvert: boolean
 }
 
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 
 export const METIERS: Record<ProKind, Metier> = {
   photographer: {

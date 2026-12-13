@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import { execFileSync } from 'node:child_process'
 
-const UA = 'jasonmarinho.com city photos (https://jasonmarinho.com/contact)'
+const UA = 'guidhote.fr city photos (https://guidhote.fr/contact)'
 const OUT = '.github/photos-commons'
 const [mode, liste = ''] = process.argv.slice(2)
 fs.mkdirSync(OUT, { recursive: true })

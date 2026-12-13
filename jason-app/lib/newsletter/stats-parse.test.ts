@@ -12,14 +12,14 @@ describe('statistiques de la lettre', () => {
 
   it('regroupe les clics par lien sans les paramètres de suivi', () => {
     const links = parseLinkStats({ statistics: { linksStats: {
-      'https://jasonmarinho.com/blog/x?utm_source=newsletter&utm_campaign=a': 3,
-      'https://jasonmarinho.com/blog/x?utm_source=newsletter&utm_campaign=b': 2,
-      'https://app.jasonmarinho.com/dashboard/investir?utm_source=newsletter': 1,
+      'https://guidhote.fr/blog/x?utm_source=newsletter&utm_campaign=a': 3,
+      'https://guidhote.fr/blog/x?utm_source=newsletter&utm_campaign=b': 2,
+      'https://app.guidhote.fr/dashboard/investir?utm_source=newsletter': 1,
       '{{ unsubscribe }}': 4,
     } } })
     expect(links).toEqual([
-      { url: 'https://jasonmarinho.com/blog/x', label: '/blog/x', clicks: 5 },
-      { url: 'https://app.jasonmarinho.com/dashboard/investir', label: 'App /investir', clicks: 1 },
+      { url: 'https://guidhote.fr/blog/x', label: '/blog/x', clicks: 5 },
+      { url: 'https://app.guidhote.fr/dashboard/investir', label: 'App /investir', clicks: 1 },
     ])
     expect(linkLabel('https://www.impots.gouv.fr/a/')).toBe('impots.gouv.fr/a')
   })

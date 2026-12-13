@@ -14,7 +14,7 @@ const ROOT = new URL('..', import.meta.url).pathname
 const src = readFileSync(`${ROOT}photographe-lcd-roanne/index.html`, 'utf8')
 const style = src.slice(src.indexOf('<link rel="shortcut icon"'), src.indexOf('<script type="application/ld+json">'))
 
-const URL_ = 'https://jasonmarinho.com/photographe-lcd-quebec'
+const URL_ = 'https://guidhote.fr/photographe-lcd-quebec'
 const TITLE = 'Photographe &amp; vidéaste Airbnb à Québec'
 const DESC = "Photographe ou vidéaste pour ta location Airbnb à Québec : enregistrement CITQ, photos d'hiver et d'été, drone et Transports Canada. Sans commission."
 
@@ -46,23 +46,23 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="${DESC}">
 <meta property="og:url" content="${URL_}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
-<meta property="og:site_name" content="Jason Marinho">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
+<meta property="og:site_name" content="Guidhôte">
 <meta name="robots" content="index, follow">
 ${style}<script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'Photographe et vidéaste location courte durée à Québec', url: URL_, description: DESC, inLanguage: 'fr', provider: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com' }, areaServed: { '@type': 'City', name: 'Québec', containedInPlace: { '@type': 'Country', name: 'Canada' } } })}
+${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'Photographe et vidéaste location courte durée à Québec', url: URL_, description: DESC, inLanguage: 'fr', provider: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr' }, areaServed: { '@type': 'City', name: 'Québec', containedInPlace: { '@type': 'Country', name: 'Canada' } } })}
 </script>
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}
 </script>
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-  { '@type': 'ListItem', position: 2, name: 'Annuaire des photographes et vidéastes LCD', item: 'https://jasonmarinho.com/annuaires/photographes' },
+  { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+  { '@type': 'ListItem', position: 2, name: 'Annuaire des photographes et vidéastes LCD', item: 'https://guidhote.fr/annuaires/photographes' },
   { '@type': 'ListItem', position: 3, name: 'Photographe & vidéaste LCD à Québec', item: URL_ }] })}
 </script>
 <script defer src="/nav.js"></script>
@@ -170,7 +170,7 @@ ${FAQ.map(([q, a]) => `<details>
       <div class="pro-band-txt">
         <span class="lbl">Vous êtes photographe ou vidéaste à Québec ?</span>
         <h2>Rejoignez l'annuaire <em>des photographes et vidéastes LCD</em></h2>
-        <p>Une fiche pro hébergée sur jasonmarinho.com, présentée sur cette page, contact direct et aucune commission sur vos prestations. Votre fiche se voit sur Google comme un site vitrine, avec un lien vers votre site ou portfolio et vos statistiques chaque mois. L'abonnement annuel se règle en euros par carte bancaire.</p>
+        <p>Une fiche pro hébergée sur guidhote.fr, présentée sur cette page, contact direct et aucune commission sur vos prestations. Votre fiche se voit sur Google comme un site vitrine, avec un lien vers votre site ou portfolio et vos statistiques chaque mois. L'abonnement annuel se règle en euros par carte bancaire.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
         <a href="/devenir-photographe-lcd" class="btn-p"><i class="ph-bold ph-camera"></i> Découvrir le programme</a>

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-const URL = 'https://jasonmarinho.com/photographe-hotel'
+const URL = 'https://guidhote.fr/photographe-hotel'
 const TITLE = 'Photographe hôtel et conciergerie haut de gamme'
 const DESC = 'Un photographe ou un vidéaste pour ton hôtel, ta résidence, ta conciergerie haut de gamme ou ton gîte : décris ton besoin, les pros te répondent. Gratuit.'
 const LEGIFRANCE_L131_3 = 'https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006278959/2006-08-03'
@@ -123,8 +123,8 @@ h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(24px,3vw,32p
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: TITLE, url: URL, description: DESC, inLanguage: 'fr-FR' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com' },
-    { '@type': 'ListItem', position: 2, name: 'Photographes et vidéastes', item: 'https://jasonmarinho.com/annuaires/photographes' },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr' },
+    { '@type': 'ListItem', position: 2, name: 'Photographes et vidéastes', item: 'https://guidhote.fr/annuaires/photographes' },
     { '@type': 'ListItem', position: 3, name: 'Photographe hôtel', item: URL },
   ] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -145,7 +145,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="${esc(DESC)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${URL}">
-<meta property="og:image" content="https://jasonmarinho.com/img/exemple-fiches/photo-salon-4.jpg">
+<meta property="og:image" content="https://guidhote.fr/img/exemple-fiches/photo-salon-4.jpg">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=2026-06">

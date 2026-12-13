@@ -13,7 +13,7 @@ import { logger } from '@/lib/logger'
 import { publicOrigin } from '@/lib/http/public-origin'
 
 const log = logger('api/google/callback')
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 const ADMIN_INDEXATION_URL = `${APP_URL}/dashboard/admin/indexation`
 
 export async function GET(req: NextRequest) {

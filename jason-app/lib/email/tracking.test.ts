@@ -5,22 +5,23 @@ import { eventRow, verifyResendWebhook } from './webhook'
 
 describe('liens suivis', () => {
   it('seulement nos sites, sans jeton', () => {
-    expect(isAllowedTarget('https://app.jasonmarinho.com/dashboard')).toBe(true)
-    expect(isAllowedTarget('https://evil.com/?jasonmarinho.com')).toBe(false)
-    expect(isAllowedTarget('http://jasonmarinho.com')).toBe(false)
+    expect(isAllowedTarget('https://app.guidhote.fr/dashboard')).toBe(true)
+    expect(isAllowedTarget('https://evil.com/?guidhote.fr')).toBe(false)
+    expect(isAllowedTarget('http://guidhote.fr')).toBe(false)
+    expect(isAllowedTarget('https://app.jasonmarinho.com/dashboard')).toBe(true) // ancien-domaine
     const html = [
-      '<a href="https://app.jasonmarinho.com/dashboard/ma-fiche-photographe/statistiques" style="x">Voir mes statistiques</a>',
-      '<a href="https://app.jasonmarinho.com/auth/confirmer?t=abc">Ouvrir</a>',
-      '<a href="https://app.jasonmarinho.com/sign/9f3c2a1b8d7e6f5a4b3c2d1e0f9a8b7c">Contrat</a>',
-      '<a href="https://jasonmarinho.com/demande/suivi/3f2b1c4d-1111-2222-3333-444455556666">Suivi</a>',
+      '<a href="https://app.guidhote.fr/dashboard/ma-fiche-photographe/statistiques" style="x">Voir mes statistiques</a>',
+      '<a href="https://app.guidhote.fr/auth/confirmer?t=abc">Ouvrir</a>',
+      '<a href="https://app.guidhote.fr/sign/9f3c2a1b8d7e6f5a4b3c2d1e0f9a8b7c">Contrat</a>',
+      '<a href="https://guidhote.fr/demande/suivi/3f2b1c4d-1111-2222-3333-444455556666">Suivi</a>',
       '<a href="mailto:a@b.fr">Écrire</a>',
       '<a href="https://instagram.com/x">Insta</a>',
     ].join('')
     const out = trackLinks(html, 'bilan-pro')
-    expect(out).toContain('/api/e/c?c=bilan-pro&amp;b=voir-mes-statistiques&amp;u=https%3A%2F%2Fapp.jasonmarinho.com%2Fdashboard')
-    expect(out).toContain('href="https://app.jasonmarinho.com/auth/confirmer?t=abc"')
-    expect(out).toContain('href="https://app.jasonmarinho.com/sign/9f3c')
-    expect(out).toContain('href="https://jasonmarinho.com/demande/suivi/3f2b')
+    expect(out).toContain('/api/e/c?c=bilan-pro&amp;b=voir-mes-statistiques&amp;u=https%3A%2F%2Fapp.guidhote.fr%2Fdashboard')
+    expect(out).toContain('href="https://app.guidhote.fr/auth/confirmer?t=abc"')
+    expect(out).toContain('href="https://app.guidhote.fr/sign/9f3c')
+    expect(out).toContain('href="https://guidhote.fr/demande/suivi/3f2b')
     expect(out).toContain('href="mailto:a@b.fr"')
     expect(out).toContain('href="https://instagram.com/x"')
     expect(out.match(/\/api\/e\/c/g)?.length).toBe(1)

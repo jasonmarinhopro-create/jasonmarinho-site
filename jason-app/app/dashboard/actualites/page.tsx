@@ -1,6 +1,6 @@
 import ActualitesScreen from '@/components/actualites/ActualitesScreen'
 
-export const metadata = { title: 'Actualités LCD, Jason Marinho' }
+export const metadata = { title: 'Actualités LCD, Guidhôte' }
 
 export interface Actualite {
   id: string

@@ -10,9 +10,9 @@ describe('messages privés aux pros', () => {
       expect(link?.destination).toBe(a.destination)
       expect(LINK_CHANNELS.some(c => c.key === link?.channel)).toBe(true)
     }
-    expect(privateMessageUrl('photographe', 'instagram')).toBe('https://jasonmarinho.com/l/mp-photo-instagram')
+    expect(privateMessageUrl('photographe', 'instagram')).toBe('https://guidhote.fr/l/mp-photo-instagram')
     expect(trackedTarget(PRIVATE_AUDIENCES[1].destination, 'mp-menage-facebook', 'prive_facebook'))
-      .toBe('https://jasonmarinho.com/annuaires/menage/exemple-fiche?utm_source=facebook&utm_medium=prive&utm_campaign=mp-menage-facebook')
+      .toBe('https://guidhote.fr/annuaires/menage/exemple-fiche?utm_source=facebook&utm_medium=prive&utm_campaign=mp-menage-facebook')
   })
 
   it('prénom et ville', () => {
@@ -28,7 +28,7 @@ describe('messages privés aux pros', () => {
     const m = buildPrivateMessage({ audience: 'photographe', platform: 'linkedin', kind: 'premier', prenom: 'julie', ville: 'Lyon' })
     expect(m.startsWith('Bonjour Julie,')).toBe(true)
     expect(m).toContain('un bon photographe ou vidéaste à Lyon.')
-    expect(m).toContain('https://jasonmarinho.com/l/mp-photo-linkedin')
+    expect(m).toContain('https://guidhote.fr/l/mp-photo-linkedin')
     expect(m).toContain('Tu fais ce type de shooting')
   })
 
@@ -40,8 +40,8 @@ describe('messages privés aux pros', () => {
   })
 
   it('hôtes : vers l\'accueil, contrats présentés avec le Standard', () => {
-    expect(privateMessageUrl('hote', 'facebook')).toBe('https://jasonmarinho.com/l/mp-hote-facebook')
-    expect(BUILTIN_LINKS.find(l => l.code === 'mp-hote-facebook')?.destination).toBe('https://jasonmarinho.com/')
+    expect(privateMessageUrl('hote', 'facebook')).toBe('https://guidhote.fr/l/mp-hote-facebook')
+    expect(BUILTIN_LINKS.find(l => l.code === 'mp-hote-facebook')?.destination).toBe('https://guidhote.fr/')
     const m = buildPrivateMessage({ audience: 'hote', platform: 'instagram', kind: 'premier', prenom: 'paul', ville: 'Le Mans' })
     expect(m.startsWith('Bonjour Paul,')).toBe(true)
     expect(m).toContain('Tu loues au Mans depuis longtemps ?')

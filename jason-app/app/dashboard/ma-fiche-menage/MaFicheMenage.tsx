@@ -272,7 +272,7 @@ export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, v
   const subRunning = ['active', 'trialing', 'past_due'].includes(cleaner.stripe_subscription_status ?? '')
   const canPay = isPending && !isAdminPreview && !subRunning && paymentNotice !== 'paid'
   const isFondateur = cleaner.tier === 'fondateur'
-  const publicUrl = cleaner.slug ? `https://jasonmarinho.com/annuaires/menage/${cleaner.slug}` : null
+  const publicUrl = cleaner.slug ? `https://guidhote.fr/annuaires/menage/${cleaner.slug}` : null
   const displayName = f.pseudo || f.full_name || cleaner.pseudo || cleaner.full_name
 
   // ── Résumés d'une ligne ────────────────────────────────────────────
@@ -495,7 +495,7 @@ export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, v
             <Field label="SIRET (facultatif)">
               <input style={inp} value={f.siret} onChange={e => setForm({ siret: e.target.value })} maxLength={14} inputMode="numeric" placeholder="14 chiffres" />
             </Field>
-            <Field label="E-mail du compte" hint="Pour le changer, écris à contact@jasonmarinho.com.">
+            <Field label="E-mail du compte" hint="Pour le changer, écris à contact@guidhote.fr.">
               <input style={{ ...inp, opacity: 0.6 }} value={cleaner.email} disabled />
             </Field>
           </div>
@@ -550,7 +550,7 @@ export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, v
                 ? 'Paiement annulé, rien n’a été débité. Ta fiche est gardée : clique sur « Finaliser mon paiement » quand tu veux, sans refaire le formulaire.'
                 : 'Ta fiche est enregistrée mais pas encore en ligne : le paiement n’a pas été finalisé. Clique sur « Finaliser mon paiement », tu retrouves Stripe sans refaire le formulaire.')
               : `Ta fiche n’est pas encore publique (abonnement : ${stripeLabel(cleaner.stripe_subscription_status)}). Elle apparaît dans l’annuaire dès que l’abonnement est actif.`)
-            : `Ta fiche est ${FICHE_LABELS[cleaner.status] ?? cleaner.status}. Écris à contact@jasonmarinho.com pour la réactiver.`}
+            : `Ta fiche est ${FICHE_LABELS[cleaner.status] ?? cleaner.status}. Écris à contact@guidhote.fr pour la réactiver.`}
         </div>
       )}
       {err && <div style={errBanner}><Warning size={14} weight="fill" /> {err}</div>}

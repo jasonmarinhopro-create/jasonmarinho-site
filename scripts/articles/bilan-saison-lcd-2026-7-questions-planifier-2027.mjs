@@ -99,7 +99,7 @@ export default {
           "Test de produit : un nouvel équipement qui adresse le reproche n° 1 des avis.",
           "Arrêt : une tâche qui te coûte plus qu'elle ne rapporte (un canal faible, une offre peu rentable, une habitude lourde).",
         ]},
-        { type: 'p', text: "Pour cadrer ces tests dans un plan annuel structuré, les formations de la plateforme Jason Marinho couvrent exactement ces trois leviers : la <a href=\"/services/formations\" style=\"color:var(--g);font-weight:500\">bibliothèque de formations LCD</a> propose un parcours sur l'annonce directe, un autre sur la tarification dynamique et un dernier sur la gestion en basse saison. Tu peux aussi échanger avec d'autres hôtes qui viennent de faire leur propre bilan dans l'espace <a href=\"/services/entre-hotes\" style=\"color:var(--g);font-weight:500\">entre hôtes LCD</a>." },
+        { type: 'p', text: "Pour cadrer ces tests dans un plan annuel structuré, les formations de la plateforme Guidhôte couvrent exactement ces trois leviers : la <a href=\"/services/formations\" style=\"color:var(--g);font-weight:500\">bibliothèque de formations LCD</a> propose un parcours sur l'annonce directe, un autre sur la tarification dynamique et un dernier sur la gestion en basse saison. Tu peux aussi échanger avec d'autres hôtes qui viennent de faire leur propre bilan dans l'espace <a href=\"/services/entre-hotes\" style=\"color:var(--g);font-weight:500\">entre hôtes LCD</a>." },
         { type: 'tip', text: "Note tes trois tests dans ton agenda avec une date de bilan intermédiaire (30 avril 2027) et une date de bilan final (1er novembre 2027). Sans cette échéance, le test reste un bon résolution de nouvel an et s'oublie en février." },
       ],
     },
@@ -107,7 +107,7 @@ export default {
       h2: 'Ce qu\'il faut retenir',
       content: [
         { type: 'p', text: "Un bilan de saison, ce n'est pas un rapport pour un comptable, c'est un outil de pilotage pour la prochaine année. En novembre, tu as toutes les cartes en main : revenus encaissés, charges connues, avis relus, canaux comparés, temps passé estimé. Pose les 7 questions dans un seul tableur, choisis trois tests et une seule chose à arrêter, et calibre ta saison 2027 avant que les voyageurs de janvier ne commencent à chercher. Un hôte qui prend trois heures en novembre gagne trois semaines en avril." },
-        { type: 'cta', text: 'Prêt à mettre à plat ta saison 2026 et préparer 2027 ?', button: 'Créer mon compte gratuit', href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: 'Prêt à mettre à plat ta saison 2026 et préparer 2027 ?', button: 'Créer mon compte gratuit', href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

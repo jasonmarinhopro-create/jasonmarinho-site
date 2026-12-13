@@ -115,7 +115,7 @@ export default function EmailPreview({ journeys, current, subject, preview, html
             <div style={{ ...s.mail, width: phone ? '390px' : '640px' }}>
               <div style={s.head}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://jasonmarinho.com/signature-jason.jpg" alt="" width={36} height={36} style={{ borderRadius: '50%', flexShrink: 0 }} />
+                <img src="https://guidhote.fr/signature-jason.jpg" alt="" width={36} height={36} style={{ borderRadius: '50%', flexShrink: 0 }} />
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '13px' }}>
                     <strong style={{ color: 'var(--text)' }}>Jason Marinho</strong>

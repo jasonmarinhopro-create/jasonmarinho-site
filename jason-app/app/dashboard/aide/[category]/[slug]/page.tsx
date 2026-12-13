@@ -13,8 +13,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const cat = getCategory(params.category)
   const article = cat ? getArticle(params.category, params.slug) : null
-  if (!cat || !article) return { title: 'Centre d\'aide, Jason Marinho' }
-  return { title: `${article.title} · Aide, Jason Marinho` }
+  if (!cat || !article) return { title: 'Centre d\'aide, Guidhôte' }
+  return { title: `${article.title} · Aide, Guidhôte` }
 }
 
 export function generateStaticParams() {

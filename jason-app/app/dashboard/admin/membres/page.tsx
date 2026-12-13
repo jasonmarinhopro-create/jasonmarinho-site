@@ -9,7 +9,7 @@ import { computeRevenue } from '@/lib/admin/revenue'
 import { hostJourney, hostFeed, usageFromRows, type HostUsageRow } from '@/lib/admin/host-journey'
 import { describeAcquisition, type Acquisition } from '@/lib/acquisition/rules'
 
-export const metadata = { title: 'Hôtes, Jason Marinho' }
+export const metadata = { title: 'Hôtes, Guidhôte' }
 
 export default async function MembresPage({ searchParams }: { searchParams?: { filtre?: string } }) {
   // getProfile : session et profil déjà lus par le layout (dédupliqués)

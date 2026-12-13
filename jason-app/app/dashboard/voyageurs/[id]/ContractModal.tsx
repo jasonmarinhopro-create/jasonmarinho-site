@@ -148,7 +148,7 @@ export default function ContractModal({ sejour, voyageur, bailleur, logements = 
   const [error, setError] = useState('')
   const [contractToken, setContractToken] = useState('')
   const [copied, setCopied] = useState(false)
-  const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+  const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
   // Auto-sélectionner le logement correspondant au séjour
   const initialLogement = logements.find(l => l.nom === sejour.logement) ?? null

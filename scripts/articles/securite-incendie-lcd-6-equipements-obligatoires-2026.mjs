@@ -93,7 +93,7 @@ export default {
           'Consigne d\'évacuation en 4 ou 5 étapes simples, en français et en anglais',
           'Adresse complète du logement écrite en gros, pour qu\'un voyageur la donne aux pompiers',
         ]},
-        { type: 'p', text: 'Cette signalétique est aussi un argument de différenciation discret mais réel dans les avis : les voyageurs business et les familles le remarquent et le mentionnent souvent. Si tu gères plusieurs logements ou si tu accueilles régulièrement des voyageurs étrangers, ce type de structure documentaire fait partie des bonnes pratiques que partagent les hôtes expérimentés dans la <a href="/services/communaute" style="color:var(--g);font-weight:500">communauté Jason Marinho dédiée aux hôtes LCD</a>, qui mutualise les modèles de consignes et de livrets.' },
+        { type: 'p', text: 'Cette signalétique est aussi un argument de différenciation discret mais réel dans les avis : les voyageurs business et les familles le remarquent et le mentionnent souvent. Si tu gères plusieurs logements ou si tu accueilles régulièrement des voyageurs étrangers, ce type de structure documentaire fait partie des bonnes pratiques que partagent les hôtes expérimentés dans la <a href="/services/communaute" style="color:var(--g);font-weight:500">communauté Guidhôte dédiée aux hôtes LCD</a>, qui mutualise les modèles de consignes et de livrets.' },
       ],
     },
     {

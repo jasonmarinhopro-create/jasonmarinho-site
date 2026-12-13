@@ -6,7 +6,7 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { allRows } from '@/lib/supabase/all-rows'
 import { groupLinkCode } from '@/lib/pros/groupes-clients'
 
-export const metadata = { title: 'Communauté, Admin, Jason Marinho' }
+export const metadata = { title: 'Communauté, Admin, Guidhôte' }
 
 export default async function AdminCommunautePage() {
   const supabase = await createClient()

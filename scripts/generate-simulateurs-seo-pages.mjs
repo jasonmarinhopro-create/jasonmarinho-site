@@ -25,7 +25,7 @@ const PAGES = [
     slug: 'fiscalite-micro-bic',
     title: 'Simulateur fiscalité micro-BIC LCD : abattement 30 % ou 50 %, plafonds 2026',
     metaDesc: 'Calcule ton impôt en micro-BIC selon ton chiffre d\'affaires LCD : abattement de 30 % non classé ou 50 % classé, plafonds 15 000 € et 83 600 €. Gratuit.',
-    canonical: 'https://jasonmarinho.com/services/simulateurs/fiscalite-micro-bic',
+    canonical: 'https://guidhote.fr/services/simulateurs/fiscalite-micro-bic',
     appPath: '/dashboard/simulateurs?tab=fiscal',
     heroLabel: 'Outil gratuit · Fiscalité LCD',
     heroH1Top: 'Simulateur fiscalité',
@@ -155,7 +155,7 @@ const PAGES = [
     slug: 'choisir-statut-ei-sasu',
     title: 'Simulateur EI vs SASU pour la LCD : net en poche, cotisations, dividendes',
     metaDesc: 'EI au réel ou SASU pour ta LCD : compare ce qui te reste en poche après cotisations, impôt et dividendes, et ce que ça change pour ta protection sociale.',
-    canonical: 'https://jasonmarinho.com/services/simulateurs/choisir-statut-ei-sasu',
+    canonical: 'https://guidhote.fr/services/simulateurs/choisir-statut-ei-sasu',
     appPath: '/dashboard/simulateurs?tab=statut',
     heroLabel: 'Outil gratuit · Statut juridique',
     heroH1Top: 'Simulateur',
@@ -279,7 +279,7 @@ const PAGES = [
     slug: 'rentabilite-location-courte-duree',
     title: 'Simulateur rentabilité LCD : cash-flow, rentabilité brute et nette',
     metaDesc: "Calcule la rentabilité d'un logement en location courte durée : revenu net mensuel, cash-flow après crédit, rentabilité brute et nette. Gratuit.",
-    canonical: 'https://jasonmarinho.com/services/simulateurs/rentabilite-location-courte-duree',
+    canonical: 'https://guidhote.fr/services/simulateurs/rentabilite-location-courte-duree',
     appPath: '/dashboard/simulateurs?tab=rentabilite',
     heroLabel: 'Outil gratuit · Rentabilité LCD',
     heroH1Top: 'Simulateur',
@@ -409,7 +409,7 @@ const PAGES = [
     slug: 'taxe-de-sejour',
     title: 'Simulateur taxe de séjour LCD : barème 2026, classement, durée',
     metaDesc: 'Calcule la taxe de séjour à collecter selon ta commune, le classement de ton meublé, les adultes et la durée. Plafonds 2026 et taxes additionnelles.',
-    canonical: 'https://jasonmarinho.com/services/simulateurs/taxe-de-sejour',
+    canonical: 'https://guidhote.fr/services/simulateurs/taxe-de-sejour',
     appPath: '/dashboard/simulateurs?tab=taxe',
     heroLabel: 'Outil gratuit · Taxe de séjour',
     heroH1Top: 'Simulateur',
@@ -535,7 +535,7 @@ const PAGES = [
     slug: 'franchise-tva-lcd',
     title: 'Simulateur franchise TVA LCD : seuils 2026, services para-hôteliers',
     metaDesc: "Vérifie si ta LCD reste en franchise de TVA : seuils 2026, meublé sans services ou para-hôtellerie, et alerte avant le dépassement. Gratuit.",
-    canonical: 'https://jasonmarinho.com/services/simulateurs/franchise-tva-lcd',
+    canonical: 'https://guidhote.fr/services/simulateurs/franchise-tva-lcd',
     appPath: '/dashboard/simulateurs#tva',
     heroLabel: 'Outil gratuit · Franchise TVA',
     heroH1Top: 'Simulateur',
@@ -679,9 +679,9 @@ function buildPage(p) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://jasonmarinho.com/services' },
-      { '@type': 'ListItem', position: 3, name: 'Simulateurs LCD', item: 'https://jasonmarinho.com/services/simulateurs' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://guidhote.fr/services' },
+      { '@type': 'ListItem', position: 3, name: 'Simulateurs LCD', item: 'https://guidhote.fr/services/simulateurs' },
       { '@type': 'ListItem', position: 4, name: p.heroH1Top + ' ' + p.heroH1Em, item: url },
     ],
   }
@@ -694,7 +694,7 @@ function buildPage(p) {
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    creator: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com' },
+    creator: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr' },
   }
 
   // Widget simulateur interactif spécifique à la page
@@ -708,19 +708,19 @@ function buildPage(p) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escHtml(p.title)} | Jason Marinho</title>
+  <title>${escHtml(p.title)} | Guidhôte</title>
   <meta name="description" content="${escHtml(p.metaDesc)}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${escHtml(p.title)}">
   <meta property="og:description" content="${escHtml(p.metaDesc)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+  <meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
+  <meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jason Marinho">
+  <meta property="og:site_name" content="Guidhôte">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-192.png">
@@ -817,8 +817,8 @@ ${SIMULATOR_VS_CSS}
       ${p.metaBadges.map(b => `<div class="meta-bd">${metaBadgeIcon(b.icon)} ${escHtml(b.text)}</div>`).join('\n      ')}
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
-      <a href="https://app.jasonmarinho.com${p.appPath}" class="btn-p">Lancer le simulateur <i class="ph-bold ph-arrow-right"></i></a>
-      <a href="https://app.jasonmarinho.com/auth/register" class="btn-ol">Créer un compte gratuit</a>
+      <a href="https://app.guidhote.fr${p.appPath}" class="btn-p">Lancer le simulateur <i class="ph-bold ph-arrow-right"></i></a>
+      <a href="https://app.guidhote.fr/auth/register" class="btn-ol">Créer un compte gratuit</a>
     </div>
   </div>
 </header>
@@ -844,7 +844,7 @@ ${SIMULATOR_VS_CSS}
         <ul class="ck-list">
           ${p.intro.checklist.map(c => `<li><div class="chk"><i class="ph-bold ph-check"></i></div>${escHtml(c)}</li>`).join('\n          ')}
         </ul>
-        <a href="https://app.jasonmarinho.com${p.appPath}" class="btn-g" style="margin-top:18px">Lancer le simulateur <i class="ph-bold ph-arrow-right"></i></a>
+        <a href="https://app.guidhote.fr${p.appPath}" class="btn-g" style="margin-top:18px">Lancer le simulateur <i class="ph-bold ph-arrow-right"></i></a>
       </div>
     </div>
   </div>
@@ -886,8 +886,8 @@ ${SIMULATOR_VS_CSS}
       <h2 class="h2 lt" style="margin:0 auto 14px;max-width:600px;text-align:center">Prêt à <em>chiffrer ta décision</em> en 30 secondes ?</h2>
       <p style="font-size:15px;line-height:1.7;color:rgba(255,255,255,.7);margin:0 auto 28px;max-width:540px;text-align:center">Crée un compte gratuit et accède au simulateur complet, préfilé avec tes vrais logements et tes vrais chiffres.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
-        <a href="https://app.jasonmarinho.com/auth/register" class="btn-p">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
-        <a href="https://app.jasonmarinho.com${p.appPath}" class="btn-ol">Voir le simulateur</a>
+        <a href="https://app.guidhote.fr/auth/register" class="btn-p">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+        <a href="https://app.guidhote.fr${p.appPath}" class="btn-ol">Voir le simulateur</a>
       </div>
     </div>
   </div>

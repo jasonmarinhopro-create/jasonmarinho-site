@@ -39,7 +39,7 @@ const nu = new Map([...html].map(([s, h]) => [s, h.replace(BLOC, '')]))
 // Liens existants entre articles (hors blocs A-LIRE)
 const lie = new Map(liste.map(a => [a.slug, new Set()])) // cible → sources
 for (const [src, h] of nu) {
-  for (const m of h.matchAll(/href="(?:https:\/\/jasonmarinho\.com)?\/blog\/([a-z0-9-]+)\/?"/g)) {
+  for (const m of h.matchAll(/href="(?:https:\/\/guidhote\.fr)?\/blog\/([a-z0-9-]+)\/?"/g)) {
     if (m[1] !== src && lie.has(m[1])) lie.get(m[1]).add(src)
   }
 }

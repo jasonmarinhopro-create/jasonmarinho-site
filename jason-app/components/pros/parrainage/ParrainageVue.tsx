@@ -14,12 +14,12 @@ import { useToast } from '@/components/ui/Toast'
 import { cardTitle, cardHead } from '@/lib/ui/surface'
 import InlineStyle from '@/components/ui/InlineStyle'
 
-const CONDITIONS = 'https://jasonmarinho.com/cgvu#parrainage'
+const CONDITIONS = 'https://guidhote.fr/cgvu#parrainage'
 const dateFr = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 const dateCourte = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
 
 export const messageInvitation = (lien: string) =>
-  `Salut ! J’ai ma fiche sur l’annuaire des pros de la location courte durée de Jason Marinho : les hôtes y trouvent leur photographe, leur équipe de ménage ou leur artisan, sans commission. Inscris-toi avec mon lien, tu as 20 % de réduction sur ta première année Standard : ${lien} (mon code, si on te le demande : ${lien.split('/').pop()})`
+  `Salut ! J’ai ma fiche sur l’annuaire des pros de la location courte durée de Guidhôte : les hôtes y trouvent leur photographe, leur équipe de ménage ou leur artisan, sans commission. Inscris-toi avec mon lien, tu as 20 % de réduction sur ta première année Standard : ${lien} (mon code, si on te le demande : ${lien.split('/').pop()})`
 
 export default function ParrainageVue({ etat, kind, apercu }: { etat: EtatParrainage; kind: ProKind; apercu: boolean }) {
   return (
@@ -97,7 +97,7 @@ function Lien({ lien }: { lien: string }) {
   }
   const msg = messageInvitation(lien)
   const code = lien.split('/').pop() ?? ''
-  const mail = `mailto:?subject=${encodeURIComponent('Rejoins l’annuaire des pros de Jason Marinho : -20 % la première année')}&body=${encodeURIComponent(msg)}`
+  const mail = `mailto:?subject=${encodeURIComponent('Rejoins l’annuaire des pros de Guidhôte : -20 % la première année')}&body=${encodeURIComponent(msg)}`
   const wa = `https://wa.me/?text=${encodeURIComponent(msg)}`
   return (
     <section className="jm-block" style={st.bloc}>
@@ -139,7 +139,7 @@ function PasserStandard({ kind, apercu }: { kind: ProKind; apercu: boolean }) {
       <h2 style={cardTitle}>Ton lien</h2>
       <div style={{ ...st.input, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-3)' }}>
         <LockSimple size={16} weight="bold" color="var(--accent-text)" />
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>app.jasonmarinho.com/parrainage/••••••••</span>
+        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>app.guidhote.fr/parrainage/••••••••</span>
       </div>
       <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: 'var(--text)', lineHeight: 1.4 }}>Passe en Standard pour obtenir ton lien de parrainage</p>
       <p style={st.aide}>Le parrainage est réservé aux fiches Standard et Fondateur. En Standard (79,98 € par an), tu reçois aussi toutes tes demandes en entier, avec les coordonnées des hôtes.</p>

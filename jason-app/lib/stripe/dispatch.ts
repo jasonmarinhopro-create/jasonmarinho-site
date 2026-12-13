@@ -16,7 +16,7 @@ import { sendAdminEmail } from '@/lib/email/admin'
 
 const log = logger('lib/stripe/dispatch')
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 // Helper : envoie un email 'paiement reçu' au hôte. Best-effort, async,
 // ne bloque pas le webhook.

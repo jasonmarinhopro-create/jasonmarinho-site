@@ -8,7 +8,7 @@ import fs from 'node:fs'
 
 const SECRET = process.env.ACTUALITES_INSERT_SECRET
 if (!SECRET) { console.error('Secret ACTUALITES_INSERT_SECRET absent'); process.exit(1) }
-const res = await fetch('https://app.jasonmarinho.com/api/actualites/insert', { headers: { 'x-insert-token': SECRET } })
+const res = await fetch('https://app.guidhote.fr/api/actualites/insert', { headers: { 'x-insert-token': SECRET } })
 if (!res.ok) { console.error(`Lecture de l'historique impossible : HTTP ${res.status}`); process.exit(1) }
 const { items } = await res.json()
 

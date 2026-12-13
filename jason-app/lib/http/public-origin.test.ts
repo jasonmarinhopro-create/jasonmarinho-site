@@ -6,7 +6,7 @@ const req = (headers: Record<string, string>, url = 'http://0.0.0.0:3000/auth/ca
 describe('publicOrigin', () => {
   it('prend le Host du domaine public', () => {
     expect(publicOrigin(req({ host: 'app.guidhote.fr' }))).toBe('https://app.guidhote.fr')
-    expect(publicOrigin(req({ host: 'app.jasonmarinho.com' }))).toBe('https://app.jasonmarinho.com')
+    expect(publicOrigin(req({ host: 'app.guidhote.fr' }))).toBe('https://app.guidhote.fr')
   })
   it('ignore un Host inconnu ou interne', () => {
     process.env.NEXT_PUBLIC_APP_URL = 'https://app.guidhote.fr'

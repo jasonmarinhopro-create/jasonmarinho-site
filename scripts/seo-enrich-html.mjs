@@ -34,7 +34,7 @@ const ROOT = path.resolve(path.dirname(__filename), '..')
 // le schema déclarait 200x200 alors que le fichier était 1600x1600 →
 // Google peut ignorer le mismatch.
 const ORG_SCHEMA = `<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://jasonmarinho.com/#organization","name":"Jason Marinho","url":"https://jasonmarinho.com","logo":{"@type":"ImageObject","url":"https://jasonmarinho.com/logo.webp","width":1600,"height":1600},"sameAs":["https://instagram.com/jason_marinho","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
+{"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://instagram.com/jason_marinho","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
 </script>`
 
 const MANIFEST_LINK = `<link rel="manifest" href="/manifest.json">`
@@ -75,7 +75,7 @@ function hasIcon96(html) {
  *  alors que logo.webp est 1600x1600). Ce mismatch fait que Google peut
  *  ignorer le snippet riche. */
 function hasOldLogoDimensions(html) {
-  return /"logo"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"\s*,\s*"url"\s*:\s*"https:\/\/jasonmarinho\.com\/logo\.webp"\s*,\s*"width"\s*:\s*200\s*,\s*"height"\s*:\s*200/i.test(html)
+  return /"logo"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"\s*,\s*"url"\s*:\s*"https:\/\/guidhote\.fr\/logo\.webp"\s*,\s*"width"\s*:\s*200\s*,\s*"height"\s*:\s*200/i.test(html)
 }
 
 // ─── Patches ─────────────────────────────────────────────────────────
@@ -121,7 +121,7 @@ function patchOrganizationSchema(html) {
   // Cas 2 : schema présent mais dimensions logo périmées → on les met à jour.
   if (hasOldLogoDimensions(html)) {
     const fixed = html.replace(
-      /("logo"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"\s*,\s*"url"\s*:\s*"https:\/\/jasonmarinho\.com\/logo\.webp"\s*,\s*"width"\s*:\s*)200(\s*,\s*"height"\s*:\s*)200/i,
+      /("logo"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"\s*,\s*"url"\s*:\s*"https:\/\/guidhote\.fr\/logo\.webp"\s*,\s*"width"\s*:\s*)200(\s*,\s*"height"\s*:\s*)200/i,
       `$11600$21600`,
     )
     if (fixed !== html) return { html: fixed, changed: true }

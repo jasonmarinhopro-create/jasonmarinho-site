@@ -27,7 +27,7 @@ function videoExemple() {
   try { c = JSON.parse(fs.readFileSync(path.join(dir, 'video-camille.json'), 'utf8')) } catch {}
   const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
   return {
-    video_url: 'https://jasonmarinho.com/img/exemple-fiches/video-camille.mp4',
+    video_url: 'https://guidhote.fr/img/exemple-fiches/video-camille.mp4',
     __videoPoster: '/img/exemple-fiches/video-camille.jpg',
     __videoCredit: c.lien ? `Vidéo d’illustration : ${e(c.auteur || c.titre)}, <a href="${e(c.lien)}" target="_blank" rel="noopener">${e(c.licence)}, Wikimedia Commons</a>` : '',
   }
@@ -201,7 +201,7 @@ const pages = [
     html: buildPhotographe(CAMILLE),
     meta: {
       title: 'Exemple de fiche photographe et vidéaste · Aperçu',
-      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire des photographes et vidéastes LCD de Jason Marinho : photos, vidéo, formules, villes couvertes, contact direct.',
+      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire des photographes et vidéastes LCD de Guidhôte : photos, vidéo, formules, villes couvertes, contact direct.',
       metier: 'photographe', who: 'Camille', statsMetier: 'photographe',
       inscription: '/annuaires/photographes/inscription', devenir: '/devenir-photographe-lcd', devenirLabel: 'Photographes et vidéastes LCD',
       ctaLbl: 'Tu veux la même fiche pour toi ?', ctaH2: 'Crée ta fiche photographe ou vidéaste <em>en 2 minutes</em>',
@@ -220,7 +220,7 @@ const pages = [
     html: buildMenage(ECLAT),
     meta: {
       title: 'Exemple de fiche équipe de ménage LCD · Aperçu',
-      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire des équipes de ménage LCD de Jason Marinho : photos, formules, prestations, villes couvertes, contact direct.',
+      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire des équipes de ménage LCD de Guidhôte : photos, formules, prestations, villes couvertes, contact direct.',
       metier: 'équipe de ménage', who: 'Éclat Ménage', statsMetier: 'menage',
       inscription: '/annuaires/menage/inscription', devenir: '/devenir-prestataire-menage-lcd', devenirLabel: 'Équipes ménage LCD',
       ctaLbl: 'Tu veux la même fiche pour ton équipe ?', ctaH2: 'Crée ta fiche équipe ménage <em>en 2 minutes</em>',
@@ -239,7 +239,7 @@ const pages = [
     html: buildDepannage(MARTIN),
     meta: {
       title: 'Exemple de fiche dépannage LCD · Aperçu',
-      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire dépannage et maintenance LCD de Jason Marinho : spécialités, délai d’intervention, formules, villes couvertes, contact direct.',
+      desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire dépannage et maintenance LCD de Guidhôte : spécialités, délai d’intervention, formules, villes couvertes, contact direct.',
       metier: 'dépannage', who: 'Atelier Martin', statsMetier: 'depannage',
       inscription: '/annuaires/depannage/inscription', devenir: '/annuaires/depannage', devenirLabel: 'Dépannage LCD',
       ctaLbl: 'Tu veux la même fiche pour toi ?', ctaH2: 'Crée ta fiche dépannage <em>en 2 minutes</em>',

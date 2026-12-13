@@ -9,7 +9,7 @@ import { perfTimer } from '@/lib/perf/server-timing'
 import { Suspense } from 'react'
 import MemberProStats, { MemberProStatsSkeleton } from './MemberProStats'
 
-export const metadata = { title: 'Fiche membre, Jason Marinho' }
+export const metadata = { title: 'Fiche membre, Guidhôte' }
 
 export default async function MembreDetailPage({ params }: { params: { id: string } }) {
   // getProfile : session et profil déjà lus par le layout (dédupliqués)

@@ -27,7 +27,7 @@ export async function createTrackedLink(input: { label: string; channel: string;
   if (label.length < 3) return { ok: false, error: 'Donne un nom au lien (le groupe ou le post), au moins 3 caractères.' }
   const channel = LINK_CHANNELS.some(c => c.key === input.channel) ? input.channel : 'autre'
   const destination = normalizeDestination(input.destination)
-  if (!destination) return { ok: false, error: 'La page d\'arrivée doit être une page de jasonmarinho.com ou de l\'app.' }
+  if (!destination) return { ok: false, error: 'La page d\'arrivée doit être une page de guidhote.fr ou de l\'app.' }
 
   const db = getServiceClient()
   for (let attempt = 0; attempt < 3; attempt++) {

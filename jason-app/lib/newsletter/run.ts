@@ -20,7 +20,7 @@ import { isPaidPro } from '@/lib/admin/revenue'
 import { emailTags } from '@/lib/email/tracking'
 
 const BREVO = 'https://api.brevo.com/v3'
-const SENDER = { name: 'Jason Marinho', email: 'contact@jasonmarinho.com' }
+const SENDER = { name: 'Guidhôte', email: 'contact@guidhote.fr' }
 const LOOKBACK_DAYS = 35
 
 type Db = SupabaseClient
@@ -60,7 +60,7 @@ export async function gatherContent(db: Db, parisDate: string) {
 
   let articles: ReturnType<typeof parseRss> = []
   try {
-    const res = await fetch('https://jasonmarinho.com/rss.xml', { cache: 'no-store', signal: AbortSignal.timeout(10_000) })
+    const res = await fetch('https://guidhote.fr/rss.xml', { cache: 'no-store', signal: AbortSignal.timeout(10_000) })
     if (res.ok) articles = parseRss(await res.text()).filter(a => Date.parse(a.pubDate) >= since.getTime())
   } catch { /* blog indisponible : la lettre se fait avec le reste */ }
 
@@ -87,7 +87,7 @@ async function sendPreview(n: Newsletter, note: string, label: string) {
   if (!key) return
   const banner = `<div style="font-family:Helvetica,Arial,sans-serif;background:#FFF6DA;border-bottom:1px solid #F0D58A;padding:14px 18px;font-size:14px;line-height:1.55;color:#3a2f12;">${note}</div>`
   await new Resend(key).emails.send({ tags: emailTags('admin'),
-    from: 'Jason Marinho <noreply@jasonmarinho.com>',
+    from: 'Guidhôte <noreply@guidhote.fr>',
     to: SENDER.email,
     subject: `[Aperçu · ${label}] ${n.subject}`,
     html: n.html.replace(/<body([^>]*)>/, (m) => `${m}${banner}`),
@@ -97,7 +97,7 @@ async function sendPreview(n: Newsletter, note: string, label: string) {
 async function sendPreviewText(text: string) {
   const key = process.env.RESEND_API_KEY
   if (!key) return
-  await new Resend(key).emails.send({ tags: emailTags('admin'), from: 'Jason Marinho <noreply@jasonmarinho.com>', to: SENDER.email, subject: 'Le Check-in', text }).catch(() => undefined)
+  await new Resend(key).emails.send({ tags: emailTags('admin'), from: 'Guidhôte <noreply@guidhote.fr>', to: SENDER.email, subject: 'Le Check-in', text }).catch(() => undefined)
 }
 
 // ── Listes Brevo par édition ──

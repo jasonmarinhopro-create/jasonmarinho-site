@@ -14,7 +14,7 @@ import { slugRegion } from './villes-hub.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
-export const SITE = 'https://jasonmarinho.com'
+export const SITE = 'https://guidhote.fr'
 
 /** Page mère de chaque type de page de ville */
 export const MERES = {

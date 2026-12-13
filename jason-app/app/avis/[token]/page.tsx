@@ -7,7 +7,7 @@ import { s } from '@/components/suivi/styles'
 import AvisForm from './AvisForm'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Ton avis · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Ton avis · Guidhôte', robots: { index: false, follow: false } }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ note?: string }> }) {
   const { token: raw } = await params
@@ -24,7 +24,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {e.etat === 'a_donner' ? (
           <>
             <h1 style={s.title}>Comment s’est passée ta mission avec {e.proNom} ?</h1>

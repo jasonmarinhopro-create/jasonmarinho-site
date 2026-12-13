@@ -318,7 +318,7 @@ export function typeHebergement(etablissement: string | null | undefined): strin
 /** Message rangé dans « Demandes reçues » du pro (avec les détails, sans redire le contact) */
 export function messagePourPro(d: DemandeInput): string {
   return [
-    `Demande envoyée depuis jasonmarinho.com : ${d.etablissement && d.etablissement !== 'lcd' ? demandeur(d.etablissement) : 'cet hôte'} cherche ${LIBELLE[d.metier]} à ${d.ville}, et tu fais partie des pros les plus proches.`,
+    `Demande envoyée depuis guidhote.fr : ${d.etablissement && d.etablissement !== 'lcd' ? demandeur(d.etablissement) : 'cet hôte'} cherche ${LIBELLE[d.metier]} à ${d.ville}, et tu fais partie des pros les plus proches.`,
     d.etablissement && `Type : ${typeHebergement(d.etablissement)}`,
     d.logement && `${d.etablissement === 'hotel' || d.etablissement === 'conciergerie' ? 'Taille' : 'Logement'} : ${d.logement}`,
     d.frequence && `Besoin : ${d.frequence}`,

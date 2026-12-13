@@ -82,7 +82,7 @@ export default {
       content: [
         { type: 'p', text: "Le creux de janvier ne se joue pas en janvier : il se joue entre le 15 et le 31 décembre. Prix plancher ajusté, durée minimum raccourcie, remises semaine et mois activées, workation remise en avant, base fidèle relancée, Booking paramétré, événements locaux mis à jour : sept réglages à faire une bonne fois, et ton taux d'occupation de janvier ressemblera déjà plus à un mois normal qu'à un désert." },
         { type: 'p', text: "Pour mesurer ce que tu gagnes vraiment avec ces ajustements, croise les nuits réservées sur janvier 2027 avec celles de janvier 2026, et surtout ton revenu net par nuitée, pas le brut. Les <a href=\"/services/revenus\" style=\"color:var(--g);font-weight:500\">outils de suivi des revenus du dashboard</a> te sortent le calcul par logement et par canal, sans tableur à tenir à la main." },
-        { type: 'cta', text: "Tu veux piloter ton taux d'occupation et ton revenu net, pas juste ton calendrier Airbnb ?", button: "Créer mon compte gratuit", href: 'https://app.jasonmarinho.com/auth/register' },
+        { type: 'cta', text: "Tu veux piloter ton taux d'occupation et ton revenu net, pas juste ton calendrier Airbnb ?", button: "Créer mon compte gratuit", href: 'https://app.guidhote.fr/auth/register' },
       ],
     },
   ],

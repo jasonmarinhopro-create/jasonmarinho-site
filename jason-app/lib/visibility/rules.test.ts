@@ -36,8 +36,8 @@ describe('places', () => {
 
 describe('pages', () => {
   it('chemin d\'une URL Google', () => {
-    expect(pathOf('https://jasonmarinho.com/blog/mon-article/?x=1#a')).toBe('/blog/mon-article')
-    expect(pathOf('https://jasonmarinho.com/')).toBe('/')
+    expect(pathOf('https://guidhote.fr/blog/mon-article/?x=1#a')).toBe('/blog/mon-article')
+    expect(pathOf('https://guidhote.fr/')).toBe('/')
   })
   it('sortes de pages', () => {
     expect(pageKind('/')).toBe('accueil')
@@ -71,13 +71,13 @@ const rows = (list: Array<[string, string, number, number, number]>): QueryPageR
 
 describe('recherches', () => {
   const cur = rows([
-    ['photographe lyon', 'https://jasonmarinho.com/annuaires/photographes/a', 5, 100, 4],
-    ['photographe lyon', 'https://jasonmarinho.com/photographe-lcd-lyon', 1, 100, 12],
-    ['jason marinho', 'https://jasonmarinho.com/', 30, 40, 1],
-    ['micro bic', 'https://jasonmarinho.com/blog/micro-bic', 0, 300, 14],
+    ['photographe lyon', 'https://guidhote.fr/annuaires/photographes/a', 5, 100, 4],
+    ['photographe lyon', 'https://guidhote.fr/photographe-lcd-lyon', 1, 100, 12],
+    ['jason marinho', 'https://guidhote.fr/', 30, 40, 1],
+    ['micro bic', 'https://guidhote.fr/blog/micro-bic', 0, 300, 14],
   ])
   const prev = rows([
-    ['photographe lyon', 'https://jasonmarinho.com/annuaires/photographes/a', 1, 50, 9],
+    ['photographe lyon', 'https://guidhote.fr/annuaires/photographes/a', 1, 50, 9],
   ])
   it('regroupe par recherche, place pondérée, évolution', () => {
     const q = aggregateQueries(cur, prev)
@@ -115,7 +115,7 @@ describe('provenance des visites', () => {
     expect(v(null, 'facebook')).toMatchObject({ kind: 'facebook' })
     expect(v('https://www.bing.com/')).toMatchObject({ kind: 'autre-moteur' })
     expect(v(null, 'prospection', 'email')).toMatchObject({ kind: 'e-mail' })
-    expect(v('https://jasonmarinho.com/annuaires/menage')).toMatchObject({ kind: 'interne' })
+    expect(v('https://guidhote.fr/annuaires/menage')).toMatchObject({ kind: 'interne' })
     expect(v(null)).toMatchObject({ kind: 'direct' })
     expect(v('https://driing.co/x')).toMatchObject({ kind: 'autre-site', site: 'driing.co' })
   })
@@ -147,7 +147,7 @@ describe('résumé des visites', () => {
   it('visiteurs = sessions, provenance de la première page, temps par visiteur', () => {
     const s = summarizeVisits([
       visit({ session_id: 's1', referrer: 'https://www.google.com/', country: 'FR', region: 'IDF', city: 'Paris', device: 'mobile', duration_s: 40 }),
-      visit({ session_id: 's1', created_at: '2026-10-01T10:05:00Z', referrer: 'https://jasonmarinho.com/', duration_s: 20 }),
+      visit({ session_id: 's1', created_at: '2026-10-01T10:05:00Z', referrer: 'https://guidhote.fr/', duration_s: 20 }),
       visit({ session_id: 's2', referrer: 'https://chatgpt.com/', country: 'PT', region: '18', device: 'desktop', created_at: '2026-10-02T10:00:00Z' }),
       visit({ session_id: 's3', created_at: '2026-10-02T11:00:00Z' }),
     ], { start: '2026-10-01', end: '2026-10-03', granularity: 'day' })

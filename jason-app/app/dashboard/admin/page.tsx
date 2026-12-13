@@ -17,7 +17,7 @@ import { adminUserIds, splitDemo } from '@/lib/pros/demo'
 // Service client : la RLS limite chaque utilisateur à SES données (profile,
 // reports, etc.). Pour la vue admin on bypasse une fois l'auth admin vérifiée.
 
-export const metadata = { title: 'Administration, Jason Marinho' }
+export const metadata = { title: 'Administration, Guidhôte' }
 
 // Chiffres de la Vue d'ensemble : 4 lectures (compteurs en une requête depuis
 // le 24/10/2026, avant ~20). 02/11/2026 (Jason : « le mode admin prend

@@ -11,7 +11,7 @@ import { emailTags } from '@/lib/email/tracking'
 import { logger } from '@/lib/logger'
 
 const log = logger('pros/relance-fiche')
-const APP = process.env.NEXT_PUBLIC_APP_URL || 'https://app.jasonmarinho.com'
+const APP = process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr'
 
 export async function relancerFicheIncomplete(kind: ProKind, ficheId: string): Promise<AdminResult & { relanceAt?: string }> {
   const auth = await requireAdmin()

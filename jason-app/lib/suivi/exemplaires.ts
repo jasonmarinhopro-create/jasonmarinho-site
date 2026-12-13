@@ -17,7 +17,7 @@ import { filleulPayeEmail, montantReduit } from '@/lib/parrainage/regles'
 import { METIERS } from '@/lib/pros/metiers'
 import { KIND_DE_METIER, type DemandeMetier } from '@/lib/demandes/metier-kind'
 
-const APP = 'https://app.jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
 const urlReponse = (token: string) => `${APP}/demande/reponse/${token}`
 
 interface Demande { id: string; metier: DemandeMetier; ville: string; nom: string; email: string; hote_reponse: string | null; sent_to: Array<{ id: string }> }

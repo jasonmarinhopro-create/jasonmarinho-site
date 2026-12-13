@@ -61,9 +61,9 @@ export function aTraiter(d: DemandeAdminRow, statuts: Map<string, string>, now: 
 }
 
 const JOIN: Record<DemandeMetier, string> = {
-  photographe: 'https://jasonmarinho.com/devenir-photographe-lcd',
-  menage: 'https://jasonmarinho.com/devenir-prestataire-menage-lcd',
-  depannage: 'https://jasonmarinho.com/annuaires/depannage/inscription',
+  photographe: 'https://guidhote.fr/devenir-photographe-lcd',
+  menage: 'https://guidhote.fr/devenir-prestataire-menage-lcd',
+  depannage: 'https://guidhote.fr/annuaires/depannage/inscription',
 }
 
 /**
@@ -74,8 +74,8 @@ export function texteAPartager(d: Pick<DemandeAdminRow, 'metier' | 'ville' | 'lo
   const besoin = anonymizedNeed({ ...d, etablissement: readEtablissement(d.etablissement) })
   const pro = d.metier === 'photographe' ? 'photographes' : d.metier === 'depannage' ? 'pros du dépannage' : 'équipes de ménage'
   return tu
-    ? `Bonjour,\n\n${besoin}\n\nSi ça t’intéresse, crée ta fiche sur l’annuaire de Jason Marinho (sans commission) : les demandes des hôtes de ta ville arrivent directement aux ${pro} inscrits.\n${JOIN[d.metier]}`
-    : `Bonjour,\n\n${besoin}\n\nSi cela vous intéresse, créez votre fiche sur l’annuaire de Jason Marinho (sans commission) : les demandes des hôtes de votre ville arrivent directement aux ${pro} inscrits.\n${JOIN[d.metier]}`
+    ? `Bonjour,\n\n${besoin}\n\nSi ça t’intéresse, crée ta fiche sur l’annuaire de Guidhôte (sans commission) : les demandes des hôtes de ta ville arrivent directement aux ${pro} inscrits.\n${JOIN[d.metier]}`
+    : `Bonjour,\n\n${besoin}\n\nSi cela vous intéresse, créez votre fiche sur l’annuaire de Guidhôte (sans commission) : les demandes des hôtes de votre ville arrivent directement aux ${pro} inscrits.\n${JOIN[d.metier]}`
 }
 
 export interface ProChoix extends ProCandidat { nom: string; slug: string }

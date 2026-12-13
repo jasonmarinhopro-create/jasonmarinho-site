@@ -132,7 +132,7 @@ export default function DemandesHotes({ initial, pros, initialId, suiviOk, error
           {list.length === 0 ? (
             <div style={st.empty}>
               <CheckCircle size={26} weight="duotone" style={{ color: 'var(--accent-text)' }} />
-              <p style={{ margin: 0 }}>{items.length === 0 ? 'Aucune demande d’hôte pour l’instant. Elles arrivent par jasonmarinho.com/trouver-un-pro.' : 'Rien dans ce filtre.'}</p>
+              <p style={{ margin: 0 }}>{items.length === 0 ? 'Aucune demande d’hôte pour l’instant. Elles arrivent par guidhote.fr/trouver-un-pro.' : 'Rien dans ce filtre.'}</p>
             </div>
           ) : list.map(d => <ListItem key={d.id} d={d} on={selected?.id === d.id} onClick={() => select(d)} />)}
         </div>
@@ -292,7 +292,7 @@ function Fiche({ d, pros, suiviOk, onBack, patch }: {
               <a href={`mailto:${d.email}?subject=${encodeURIComponent(`Ta demande à ${d.ville}`)}`} style={st.btnGhost}><EnvelopeSimple size={14} /> Écrire</a>
               {d.telephone && <a href={`tel:${d.telephone.replace(/\s/g, '')}`} style={st.btnGhost}><Phone size={14} /> Appeler</a>}
             </div>
-            <div style={st.small}>Venu de : {d.provenance}{d.source ? ` · page ${d.source.replace(/^https?:\/\/(www\.)?jasonmarinho\.com/, '') || '/'}` : ''}</div>
+            <div style={st.small}>Venu de : {d.provenance}{d.source ? ` · page ${d.source.replace(/^https?:\/\/(www\.)?guidhote\.fr/, '') || '/'}` : ''}</div>
           </section>
 
           <section style={st.card}>
@@ -306,7 +306,7 @@ function Fiche({ d, pros, suiviOk, onBack, patch }: {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--text)' }}>
                         {e.slug
-                          ? <a href={`https://jasonmarinho.com/annuaires/${M.dir}/${e.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>{e.nom} <ArrowSquareOut size={11} /></a>
+                          ? <a href={`https://guidhote.fr/annuaires/${M.dir}/${e.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>{e.nom} <ArrowSquareOut size={11} /></a>
                           : e.nom}
                       </div>
                       <div style={st.small}>

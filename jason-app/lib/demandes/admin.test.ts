@@ -31,7 +31,7 @@ describe('texte à partager', () => {
   it('le besoin seul et le lien pour s’inscrire, tutoiement ou vouvoiement', () => {
     const t = texteAPartager(base)
     expect(t).toContain('Un hôte cherche un photographe à Lyon : T2 ou T3, dans le mois, budget 250 €.')
-    expect(t).toContain('https://jasonmarinho.com/devenir-photographe-lcd')
+    expect(t).toContain('https://guidhote.fr/devenir-photographe-lcd')
     expect(t).not.toMatch(/—/)
     expect(texteAPartager({ ...base, metier: 'menage' }, false)).toContain('créez votre fiche')
   })

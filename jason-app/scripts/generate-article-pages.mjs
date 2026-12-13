@@ -162,28 +162,26 @@ function buildPage(fm, all) {
 <meta charset="UTF-8">
 <link rel="icon" type="image/webp" href="/favicon-jason.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${t} | Jason Marinho</title>
+<title>${t} | Guidhôte</title>
 <meta name="description" content="${d}">
 <meta name="keywords" content="${esc(kw)}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://jasonmarinho.com/blog/${fm.slug}">
-<meta property="og:title" content="${t} | Jason Marinho">
+<link rel="canonical" href="https://guidhote.fr/blog/${fm.slug}">
+<meta property="og:title" content="${t} | Guidhôte">
 <meta property="og:description" content="${d}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://jasonmarinho.com/blog/${fm.slug}">
-<meta property="og:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta property="og:url" content="https://guidhote.fr/blog/${fm.slug}">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jasonmarinho.com/couverture-jason.webp">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/fonts/phosphor-bold.css">
 <link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular.css">
 ${CSS}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"${t}","description":"${d}","image":"https://jasonmarinho.com/couverture-jason.webp","author":{"@type":"Person","name":"Jason Marinho","url":"https://jasonmarinho.com"},"publisher":{"@type":"Organization","name":"Jason Marinho","url":"https://jasonmarinho.com","logo":{"@type":"ImageObject","url":"https://jasonmarinho.com/logo.webp"}},"datePublished":"${fm.date}","dateModified":"${fm.date}","url":"https://jasonmarinho.com/blog/${fm.slug}","articleSection":"${esc(fm.category)}","keywords":"${esc(kw)}","inLanguage":"fr-FR","mainEntityOfPage":{"@type":"WebPage","@id":"https://jasonmarinho.com/blog/${fm.slug}"}}</script>
-<script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
-<script defer src="https://va.vercel-scripts.com/v1/speed-insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"${t}","description":"${d}","image":"https://guidhote.fr/couverture-jason.webp","author":{"@type":"Person","name":"Jason Marinho","url":"https://guidhote.fr"},"publisher":{"@type":"Organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp"}},"datePublished":"${fm.date}","dateModified":"${fm.date}","url":"https://guidhote.fr/blog/${fm.slug}","articleSection":"${esc(fm.category)}","keywords":"${esc(kw)}","inLanguage":"fr-FR","mainEntityOfPage":{"@type":"WebPage","@id":"https://guidhote.fr/blog/${fm.slug}"}}</script>
 </head>
 <body>
 <script src="/nav.js"></script>
@@ -202,7 +200,7 @@ ${CSS}
 </section>
 <div class="art-body">
 ${body}
-<div class="art-cta-box"><p>Tu veux aller plus loin en location courte durée ? Découvre les ressources, outils et formations disponibles sur la plateforme.</p><a href="https://app.jasonmarinho.com" class="btn-p">Accéder à la plateforme <i class="ph-bold ph-arrow-right"></i></a></div>
+<div class="art-cta-box"><p>Tu veux aller plus loin en location courte durée ? Découvre les ressources, outils et formations disponibles sur la plateforme.</p><a href="https://app.guidhote.fr" class="btn-p">Accéder à la plateforme <i class="ph-bold ph-arrow-right"></i></a></div>
 </div>
 <section class="related-sec">
   <div class="related-in">

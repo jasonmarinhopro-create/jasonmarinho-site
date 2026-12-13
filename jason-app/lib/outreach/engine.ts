@@ -219,11 +219,11 @@ export function escapeHtml(s: string): string {
  * Signature par défaut : celle de la boîte Gmail de Jason (contact@), sans
  * le logo (une image dans un premier e-mail pèse sur la délivrabilité).
  */
-export const DEFAULT_SIGNATURE = 'Jason Marinho\nEntrepreneur\ncontact@jasonmarinho.com\n06 30 21 25 92\n75015 Paris\njasonmarinho.com'
+export const DEFAULT_SIGNATURE = 'Jason Marinho\nEntrepreneur\ncontact@guidhote.fr\n06 30 21 25 92\n75015 Paris\nguidhote.fr'
 /** Photo ronde de Jason (192 px, affichée en 64 px), hébergée sur le site : JPEG car beaucoup de messageries ignorent le WebP */
-export const SIGNATURE_PHOTO_URL = 'https://jasonmarinho.com/signature-jason.jpg'
+export const SIGNATURE_PHOTO_URL = 'https://guidhote.fr/signature-jason.jpg'
 /** Ancienne signature par défaut, remplacée par la nouvelle si elle est restée telle quelle */
-export const LEGACY_DEFAULT_SIGNATURE = 'Jason Marinho\nhttps://jasonmarinho.com'
+export const LEGACY_DEFAULT_SIGNATURE = 'Jason Marinho\nhttps://guidhote.fr'
 
 /** Étiquette : espaces réduits, 40 caractères max, casse d'origine gardée pour l'affichage */
 export function cleanTag(tag: string): string {

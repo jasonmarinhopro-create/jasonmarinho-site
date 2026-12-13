@@ -10,7 +10,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
-const REGISTER = 'https://app.jasonmarinho.com/auth/register'
+const REGISTER = 'https://app.guidhote.fr/auth/register'
 
 function estimatorUrl(slug, ville) {
   if (existsSync(join(ROOT, `services/simulateurs/revenus-lcd/${slug}/index.html`))) return `/services/simulateurs/revenus-lcd/${slug}`

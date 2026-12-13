@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DRY = process.argv.includes('--dry')
-const SITE = 'https://jasonmarinho.com'
+const SITE = 'https://guidhote.fr'
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
 

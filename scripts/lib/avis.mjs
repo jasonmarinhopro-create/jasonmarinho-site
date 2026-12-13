@@ -10,11 +10,11 @@
 //   (LocalBusiness noté : « only for sites that capture reviews about other
 //   local businesses » ; les avis balisés doivent être visibles sur la page)
 // - https://developers.google.com/search/blog/2019/09/making-review-rich-results-more-helpful
-//   (pas d'avis « auto-déclarés » : ici, avis sur des pros tiers, publiés par jasonmarinho.com)
+//   (pas d'avis « auto-déclarés » : ici, avis sur des pros tiers, publiés par guidhote.fr)
 // Rien dans les cartes des pages villes ni dans l'annuaire (pas de balisage de liste).
 
-export const MENTION_AVIS = 'Avis vérifié : mission obtenue via jasonmarinho.com'
-const APP = 'https://app.jasonmarinho.com'
+export const MENTION_AVIS = 'Avis vérifié : mission obtenue via guidhote.fr'
+const APP = 'https://app.guidhote.fr'
 const RECENTS = 6
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
@@ -72,7 +72,7 @@ export function avisSectionHtml(r, prenom) {
   <a class="av-sig" href="${APP}/avis/signaler/${esc(a.id)}"><i class="ph-bold ph-flag"></i>Signaler</a>
 </article>`).join('')
   return `<section class="fx-sec" id="avis"><h2>Avis vérifiés</h2>
-<div class="av-sum"><b>${noteFr(r.moyenne)}</b>${etoiles(r.moyenne)}<span>${r.nombre} avis d’hôtes, tous après une mission obtenue via jasonmarinho.com</span></div>
+<div class="av-sum"><b>${noteFr(r.moyenne)}</b>${etoiles(r.moyenne)}<span>${r.nombre} avis d’hôtes, tous après une mission obtenue via guidhote.fr</span></div>
 <div class="av-list">${items}</div>
 ${r.nombre > RECENTS ? `<p class="fx-note">Les ${RECENTS} avis les plus récents sur ${r.nombre}.</p>` : ''}
 </section>`

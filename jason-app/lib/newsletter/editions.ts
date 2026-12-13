@@ -19,8 +19,8 @@ import { TOOLS, PARTNER_OFFERS, QUESTIONS, type IssueData } from './template'
 export type Edition = 'hote' | 'investisseur' | 'photographe' | 'menage' | 'depannage'
 export const EDITIONS: Edition[] = ['hote', 'investisseur', 'photographe', 'menage', 'depannage']
 
-const APP = 'https://app.jasonmarinho.com'
-const SITE = 'https://jasonmarinho.com'
+const APP = 'https://app.guidhote.fr'
+const SITE = 'https://guidhote.fr'
 
 export interface EditionConfig {
   label: string
@@ -83,7 +83,7 @@ export const EDITION_CONFIG: Record<Edition, EditionConfig> = {
   hote: {
     label: 'Hôtes',
     tagline: 'La lettre des hôtes, par Jason Marinho',
-    reason: 'parce que tu t\'es inscrit à la lettre des hôtes sur jasonmarinho.com ou dans l\'app',
+    reason: 'parce que tu t\'es inscrit à la lettre des hôtes sur guidhote.fr ou dans l\'app',
     appUrl: `${APP}/dashboard`, appCta: 'Ouvrir l\'app',
     tools: TOOLS, partners: PARTNER_OFFERS, questions: QUESTIONS,
     ps: { text: 'Un hôte autour de toi gagnerait à lire ça ? Transfère-lui cette lettre : il peut s\'inscrire en bas de', label: 'la page du blog', url: `${SITE}/blog` },
@@ -92,7 +92,7 @@ export const EDITION_CONFIG: Record<Edition, EditionConfig> = {
   investisseur: {
     label: 'Investisseurs',
     tagline: 'La lettre des investisseurs en location courte durée',
-    reason: 'parce que tu t\'es inscrit à la lettre sur jasonmarinho.com ou dans l\'app',
+    reason: 'parce que tu t\'es inscrit à la lettre sur guidhote.fr ou dans l\'app',
     appUrl: `${APP}/dashboard/investir`, appCta: 'Ouvrir mon espace investisseur',
     tools: INVESTOR_TOOLS,
     ps: { text: 'Un investisseur autour de toi gagnerait à lire ça ? Transfère-lui cette lettre : il peut s\'inscrire en bas de', label: 'la page du blog', url: `${SITE}/blog` },
@@ -112,7 +112,7 @@ export const EDITION_CONFIG: Record<Edition, EditionConfig> = {
   photographe: {
     label: 'Photographes',
     tagline: 'La lettre des photographes de la location courte durée',
-    reason: 'parce que tu as une fiche dans l\'annuaire des photographes de jasonmarinho.com ou que tu t\'es inscrit à la lettre',
+    reason: 'parce que tu as une fiche dans l\'annuaire des photographes de guidhote.fr ou que tu t\'es inscrit à la lettre',
     appUrl: `${APP}/dashboard/ma-fiche-photographe`, appCta: 'Ouvrir mon espace pro',
     tools: PHOTO_TOOLS, partners: PRO_PARTNERS,
     ps: { text: 'Tu connais un photographe qui cherche des clients hôtes ? Les places Fondateur de l\'annuaire sont limitées :', label: 'il peut créer sa fiche ici', url: `${SITE}/annuaires/photographes/inscription` },
@@ -131,7 +131,7 @@ export const EDITION_CONFIG: Record<Edition, EditionConfig> = {
   menage: {
     label: 'Équipes de ménage',
     tagline: 'La lettre des équipes de ménage de la location courte durée',
-    reason: 'parce que tu as une fiche dans l\'annuaire des équipes de ménage de jasonmarinho.com ou que tu t\'es inscrit à la lettre',
+    reason: 'parce que tu as une fiche dans l\'annuaire des équipes de ménage de guidhote.fr ou que tu t\'es inscrit à la lettre',
     appUrl: `${APP}/dashboard/ma-fiche-menage`, appCta: 'Ouvrir mon espace pro',
     tools: MENAGE_TOOLS, partners: PRO_PARTNERS,
     ps: { text: 'Tu connais une équipe de ménage qui cherche des clients hôtes ? Les places Fondateur de l\'annuaire sont limitées :', label: 'elle peut créer sa fiche ici', url: `${SITE}/annuaires/menage/inscription` },
@@ -150,7 +150,7 @@ export const EDITION_CONFIG: Record<Edition, EditionConfig> = {
   depannage: {
     label: 'Dépannage et maintenance',
     tagline: 'La lettre des pros du dépannage de la location courte durée',
-    reason: 'parce que tu as une fiche dans l\'annuaire du dépannage de jasonmarinho.com ou que tu t\'es inscrit à la lettre',
+    reason: 'parce que tu as une fiche dans l\'annuaire du dépannage de guidhote.fr ou que tu t\'es inscrit à la lettre',
     appUrl: `${APP}/dashboard/ma-fiche-depannage`, appCta: 'Ouvrir mon espace pro',
     tools: DEPANNAGE_TOOLS, partners: PRO_PARTNERS,
     ps: { text: 'Tu connais un artisan qui cherche des clients hôtes ? Les places Fondateur de l\'annuaire sont limitées :', label: 'il peut créer sa fiche ici', url: `${SITE}/annuaires/depannage/inscription` },

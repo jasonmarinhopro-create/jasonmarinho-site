@@ -1,4 +1,4 @@
-// Bilan mensuel « Ton mois sur Jason Marinho » des pros (05/10/2026).
+// Bilan mensuel « Ton mois sur Guidhôte » des pros (05/10/2026).
 // Contenu pur (testé, pro-monthly.test.ts) : quel mois, à qui, et le texte de
 // l'e-mail. L'envoi est dans lib/email/pro-monthly.ts (cron quotidien,
 // seulement le 1er du mois, heure de Paris). Rien d'inventé : seulement les
@@ -97,7 +97,7 @@ export function monthlyNote(i: Pick<MonthlyInput, 'visitors' | 'demandes' | 'pct
 
 export function buildProMonthlyEmail(i: MonthlyInput): { subject: string; preview: string; html: string } {
   const de = deMonth(i.month.label)
-  const subject = `Ton mois ${de} sur Jason Marinho`
+  const subject = `Ton mois ${de} sur Guidhôte`
   const hello = i.firstName ? `Bonjour ${escHtml(i.firstName)},` : 'Bonjour,'
   const optOut = 'Tu reçois ce bilan parce que ta fiche est dans l’annuaire. Pour ne plus le recevoir, décoche « Recevoir mon bilan chaque mois par e-mail » en bas de ta page Mes statistiques.'
   const btn = emailBtn(i.statsUrl, 'Voir mes statistiques')
@@ -131,7 +131,7 @@ export function buildProMonthlyEmail(i: MonthlyInput): { subject: string; previe
   const hasPct = !!i.pct && Object.values(i.pct).some(v => v !== null)
   const body = [
     emailP(hello, 10),
-    emailP(`Voici le bilan ${de} de ta fiche ${metierLabel(i.metier)} dans l’annuaire de Jason Marinho.`),
+    emailP(`Voici le bilan ${de} de ta fiche ${metierLabel(i.metier)} dans l’annuaire de Guidhôte.`),
     emailStats(stats),
     hasPct ? `<p style="margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:#5B6B62;">Les pourcentages comparent avec le mois ${escHtml(deMonth(prevLabel).replace("'", '’'))}.</p>` : '',
     i.best ? emailP(`Ta meilleure recherche sur Google : <strong>« ${escHtml(i.best.query)} »</strong>, où ta fiche est en moyenne ${i.best.place === 1 ? '1re' : `${i.best.place}e`}.`) : '',

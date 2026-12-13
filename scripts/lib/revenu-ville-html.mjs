@@ -44,7 +44,7 @@ function saisonText(months) {
 
 export function buildRevenuVille(city, ctx) {
   const { J, photo, neighbours } = ctx
-  const canonicalUrl = `https://jasonmarinho.com${ctx.url}`
+  const canonicalUrl = `https://guidhote.fr${ctx.url}`
   const bench = J.findCity(city.ville, city.pays)
   const rows = TYPES.map(t => {
     const r = J.estimateRevenue({ pays: city.pays, ville: city.ville, typeLogement: t.engine[0], nbChambres: t.engine[1], mode: 'toute-annee' })
@@ -106,18 +106,18 @@ ${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(n.ville)}</a></t
     '@context': 'https://schema.org', '@type': 'Article',
     headline: `Louer en courte durée à ${city.ville} en 2026 : revenus, saisons et règles`,
     description, datePublished: '2026-05-17', dateModified: '2026-11-10',
-    author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://jasonmarinho.com' },
-    publisher: { '@type': 'Organization', name: 'Jason Marinho', logo: { '@type': 'ImageObject', url: 'https://jasonmarinho.com/logo.webp' } },
-    image: photo ? `https://jasonmarinho.com/img/villes/large/${photo}.webp` : 'https://jasonmarinho.com/couverture-jason.webp',
+    author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr' },
+    publisher: { '@type': 'Organization', name: 'Guidhôte', logo: { '@type': 'ImageObject', url: 'https://guidhote.fr/logo.webp' } },
+    image: photo ? `https://guidhote.fr/img/villes/large/${photo}.webp` : 'https://guidhote.fr/couverture-jason.webp',
     mainEntityOfPage: canonicalUrl,
   })
   const bcSchema = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://jasonmarinho.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://jasonmarinho.com/services' },
-      { '@type': 'ListItem', position: 3, name: 'Simulateurs', item: 'https://jasonmarinho.com/services/simulateurs' },
-      { '@type': 'ListItem', position: 4, name: 'Estimateur de revenus', item: 'https://jasonmarinho.com/services/simulateurs/revenus-lcd' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://guidhote.fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://guidhote.fr/services' },
+      { '@type': 'ListItem', position: 3, name: 'Simulateurs', item: 'https://guidhote.fr/services/simulateurs' },
+      { '@type': 'ListItem', position: 4, name: 'Estimateur de revenus', item: 'https://guidhote.fr/services/simulateurs/revenus-lcd' },
       { '@type': 'ListItem', position: 5, name: city.ville, item: canonicalUrl },
     ],
   })
@@ -133,10 +133,10 @@ ${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(n.ville)}</a></t
   <meta property="og:title" content="${esc(`Louer en courte durée à ${city.ville} en 2026`)}">
   <meta property="og:description" content="${esc(`Revenus par type de logement, saisons, règles locales et tendances 2026 à ${city.ville}.`)}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${photo ? `https://jasonmarinho.com/img/villes/large/${photo}.webp` : 'https://jasonmarinho.com/couverture-jason.webp'}">
+  <meta property="og:image" content="${photo ? `https://guidhote.fr/img/villes/large/${photo}.webp` : 'https://guidhote.fr/couverture-jason.webp'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Jason Marinho">
+  <meta property="og:site_name" content="Guidhôte">
   <meta name="robots" content="index, follow">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
@@ -327,7 +327,7 @@ ${faq.map(f => `    <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></d
 <section style="background:var(--g);color:#fff;padding:clamp(48px,7vw,84px) 16px;text-align:center;margin-top:clamp(48px,7vw,80px)">
   <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:0 auto 12px;max-width:620px;line-height:1.15">Tu loues déjà à ${esc(city.ville)} ? <em style="color:var(--y)">Compare tes vrais chiffres</em></h2>
   <p style="color:rgba(255,255,255,.8);max-width:540px;margin:0 auto 22px;font-weight:300">Avec un compte gratuit, tu suis tes réservations, ton occupation et tes revenus réels face au marché de ${esc(city.ville)}.</p>
-  <a class="btn" href="https://app.jasonmarinho.com/auth/register">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+  <a class="btn" href="https://app.guidhote.fr/auth/register">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
 </section>
 
 <script defer src="/footer.js"></script>

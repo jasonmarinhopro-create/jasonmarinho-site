@@ -34,7 +34,7 @@ interface Props {
   onClose: () => void
 }
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 const DEPOSIT_LABELS: Record<string, { label: string; color: string; bg: string }> = {
   pending:  { label: 'En attente de paiement', color: 'var(--text-2)', bg: 'var(--bg-2)' },

@@ -1,6 +1,6 @@
 // Demande de création d'une page de ville (13/10/2026, Jason : « si la ville
 // n'existe pas, un bouton pour me demander de créer la page »). Depuis la
-// recherche de jasonmarinho.com/chiffres. Un e-mail part à Jason ; l'adresse
+// recherche de guidhote.fr/chiffres. Un e-mail part à Jason ; l'adresse
 // de la personne, facultative, ne sert qu'à la prévenir quand la page est en
 // ligne et n'est jamais enregistrée. Depuis le 17/10/2026, la ville, le profil
 // et la date sont gardés (city_requests, migration 138) pour compter les
@@ -31,11 +31,11 @@ const dateFr = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day:
 
 export const runtime = 'nodejs'
 
-const ALLOWED_ORIGINS = new Set(['https://jasonmarinho.com', 'https://www.jasonmarinho.com', 'http://localhost:8765'])
+const ALLOWED_ORIGINS = new Set(['https://guidhote.fr', 'https://guidhote.fr', 'http://localhost:8765'])
 
 function headers(origin: string | null) {
   return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://jasonmarinho.com',
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://guidhote.fr',
     Vary: 'Origin',
     'Cache-Control': 'no-store',
   }
@@ -82,14 +82,14 @@ export async function POST(req: Request) {
       r.email
         ? emailP('Elle souhaite être prévenue quand la page sera en ligne : réponds simplement à cet e-mail pour lui écrire.')
         : emailP('Elle n’a pas laissé d’adresse : rien à lui répondre.'),
-      emailBtn(`https://jasonmarinho.com/chiffres?ville=${encodeURIComponent(r.ville)}#ta-ville`, 'Voir la recherche sur la page des chiffres', 'secondary'),
+      emailBtn(`https://guidhote.fr/chiffres?ville=${encodeURIComponent(r.ville)}#ta-ville`, 'Voir la recherche sur la page des chiffres', 'secondary'),
       emailNote('Pour créer la ville, demande-le à Claude : une ville = 4 pages (photographe et vidéaste, ménage, dépannage, guide hôte), faits vérifiés et sources, méthode « Créer une ville » de CLAUDE.md.'),
     ].join(''),
   })
   await sendAdminEmail({
     subject: `Demande de page de ville : ${r.ville} (${nombre.toLowerCase()})`,
     text: [
-      `${r.ville} : demande de page de ville depuis jasonmarinho.com/chiffres.`,
+      `${r.ville} : demande de page de ville depuis guidhote.fr/chiffres.`,
       `Profil : ${PLURIEL[r.metier][0]}`,
       `Demandes : ${detail ? `${nombre} (${detail})` : nombre}`,
       r.email ? `Contact : ${r.email} (réponds à cet e-mail pour la prévenir)` : 'Aucune adresse laissée.',

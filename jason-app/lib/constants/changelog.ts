@@ -94,7 +94,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-06-22',
     tag: 'nouveau',
     title: 'Annuaires Photographes LCD et Équipes Ménage LCD',
-    description: 'Deux nouveaux annuaires lancés sur jasonmarinho.com : photographes spécialisés LCD et équipes de ménage LCD. Côté hôte, l\'accès est gratuit (consulter + contacter directement, sans commission). Côté pro, mini-site dédié à 39,98 €/an à vie pour les 20 premiers fondateurs de chaque catégorie.',
+    description: 'Deux nouveaux annuaires lancés sur guidhote.fr : photographes spécialisés LCD et équipes de ménage LCD. Côté hôte, l\'accès est gratuit (consulter + contacter directement, sans commission). Côté pro, mini-site dédié à 39,98 €/an à vie pour les 20 premiers fondateurs de chaque catégorie.',
   },
   // ─── Mai 2026 ──────────────────────────────────────────────────
   {
@@ -281,7 +281,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-02-10',
     tag: 'nouveau',
     title: 'Groupes communautaires',
-    description: 'Rejoins les groupes Facebook de la communauté Jason Marinho directement depuis ton dashboard. Réseau, entraide et partage d\'expériences.',
+    description: 'Rejoins les groupes Facebook de la communauté Guidhôte directement depuis ton dashboard. Réseau, entraide et partage d\'expériences.',
   },
   {
     id: 'auth-jan-2026',

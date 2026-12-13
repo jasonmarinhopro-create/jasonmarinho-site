@@ -156,7 +156,7 @@ for (const slug of articles) {
   let html = fs.readFileSync(file, 'utf8')
 
   // Skip si lien /services/ déjà présent
-  if (/href="\/services\/|href="https:\/\/jasonmarinho\.com\/services\//.test(html)) {
+  if (/href="\/services\/|href="https:\/\/guidhote\.fr\/services\//.test(html)) {
     alreadyHas++
     continue
   }

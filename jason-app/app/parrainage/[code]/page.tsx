@@ -8,7 +8,7 @@ import { KINDS, METIERS } from '@/lib/pros/metiers'
 import { s } from '@/components/suivi/styles'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Rejoindre l’annuaire · Jason Marinho', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Rejoindre l’annuaire · Guidhôte', robots: { index: false, follow: false } }
 
 const ICONES = { photographer: Camera, cleaner: Sparkle, depannage: Wrench } as const
 
@@ -19,12 +19,12 @@ export default async function Page({ params }: { params: Promise<{ code: string 
   return (
     <main style={s.page}>
       <div style={s.card}>
-        <div style={s.brand}>Jason <em style={{ color: 'var(--accent-text)' }}>Marinho</em></div>
+        <div style={s.brand}>Guidhôte</div>
         {!parrain ? (
           <>
             <h1 style={s.title}>Ce lien de parrainage n’est plus valable</h1>
             <p style={s.text}>Tu peux quand même rejoindre l’annuaire : les hôtes de ta ville t’envoient leurs demandes, sans commission.</p>
-            <a href="https://jasonmarinho.com/tarifs" style={s.btn}>Voir les formules</a>
+            <a href="https://guidhote.fr/tarifs" style={s.btn}>Voir les formules</a>
           </>
         ) : (
           <>

@@ -250,7 +250,7 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
 
                     <div style={s.actionsRow}>
                       <a
-                        href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Jason Marinho')}`}
+                        href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Guidhôte')}`}
                         style={s.replyBtn}
                         onClick={() => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }}
                       >

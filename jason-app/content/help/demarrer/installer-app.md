@@ -6,15 +6,15 @@ relatedPages: [/installer, /dashboard/notifications]
 updatedAt: "2026-09-30"
 ---
 
-L'app Jason Marinho s'installe directement depuis le navigateur, sans passer par l'App Store ni le Play Store. Elle est gratuite et prend quelques secondes à installer.
+L'app Guidhôte s'installe directement depuis le navigateur, sans passer par l'App Store ni le Play Store. Elle est gratuite et prend quelques secondes à installer.
 
 ## Le plus simple : la page Installer l'app
 
-Ouvre **app.jasonmarinho.com/installer** sur ton téléphone. La page reconnaît ton appareil et affiche la bonne méthode. Tu la retrouves aussi :
+Ouvre **app.guidhote.fr/installer** sur ton téléphone. La page reconnaît ton appareil et affiche la bonne méthode. Tu la retrouves aussi :
 
 - dans le **Centre d'aide** (menu de ton compte, en bas du menu de gauche), lien **Installer l'app** ;
 - sous le formulaire de connexion ;
-- en bas de chaque page de jasonmarinho.com.
+- en bas de chaque page de guidhote.fr.
 
 Tu es sur un ordinateur ? La page affiche un **QR code** : vise-le avec l'appareil photo de ton téléphone, touche le lien, et la page s'ouvre sur le téléphone.
 

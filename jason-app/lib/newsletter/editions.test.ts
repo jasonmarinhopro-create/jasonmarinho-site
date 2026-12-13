@@ -36,8 +36,8 @@ describe('éditions de la lettre', () => {
       { id: 'c', title: 'Taxe de séjour 2027', summary: 'Résumé.', category: 'fiscalite', source_url: null, published_at: null },
     ]
     const articles = [
-      { title: 'Devenir prestataire ménage', link: 'https://jasonmarinho.com/blog/menage', description: 'Le ménage en LCD', pubDate: '' },
-      { title: 'Acheter pour louer', link: 'https://jasonmarinho.com/blog/achat', description: 'Rentabilité', pubDate: '' },
+      { title: 'Devenir prestataire ménage', link: 'https://guidhote.fr/blog/menage', description: 'Le ménage en LCD', pubDate: '' },
+      { title: 'Acheter pour louer', link: 'https://guidhote.fr/blog/achat', description: 'Rentabilité', pubDate: '' },
     ]
     const changes = [
       { title: 'Devis pour les pros', description: 'Les photographes et équipes de ménage font leurs devis.', date: '' },

@@ -9,7 +9,7 @@ import { invalidateProfileCache } from '@/lib/queries/profile'
 import { emailTags } from '@/lib/email/tracking'
 
 function getResend() { return new Resend(process.env.RESEND_API_KEY) }
-const NOTIFY_EMAIL = 'contact@jasonmarinho.com'
+const NOTIFY_EMAIL = 'contact@guidhote.fr'
 const FROM_EMAIL = EMAIL_FROM
 
 export async function requestDriingUpgrade(driingEmail: string): Promise<{ success?: boolean; error?: string }> {
@@ -76,7 +76,7 @@ export async function requestDriingUpgrade(driingEmail: string): Promise<{ succe
           { label: 'Utilisateur', value: escHtml(`${userName} (${userEmail})`) },
           { label: 'E-mail Driing fourni', value: escHtml(driingEmail) },
         ])}
-        ${emailBtn('https://app.jasonmarinho.com/dashboard/admin/membres', 'Valider dans le panel admin', 'primary')}
+        ${emailBtn('https://app.guidhote.fr/dashboard/admin/membres', 'Valider dans le panel admin', 'primary')}
       `,
     }),
   }).catch(() => {})

@@ -8,7 +8,7 @@ import { buildEmail, emailBtn, emailInfoBlock, emailP, escHtml } from './templat
 import { sendEmail } from './send'
 import { createNotification } from '@/lib/notifications/create'
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 export async function notifyHostCheckinSubmitted(supabase: AnySupabase, opts: {
   userId: string

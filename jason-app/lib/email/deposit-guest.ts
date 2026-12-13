@@ -12,8 +12,8 @@ import { emailTags } from '@/lib/email/tracking'
 export type { DepositGuestEmail }
 
 const log = logger('email/deposit-guest')
-const FROM = 'contrats@jasonmarinho.com'
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'
+const FROM = 'contrats@guidhote.fr'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
 export async function sendDepositOutcomeToGuest(e: DepositGuestEmail): Promise<void> {
   const key = process.env.RESEND_API_KEY

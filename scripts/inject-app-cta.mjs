@@ -1,4 +1,4 @@
-// Encadré « Dans l'app Jason Marinho » en fin de chaque article du blog
+// Encadré « Dans l'app Guidhôte » en fin de chaque article du blog
 // (scripts/lib/app-cta.mjs). Idempotent : relancer après une régénération.
 //   node scripts/inject-app-cta.mjs
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'

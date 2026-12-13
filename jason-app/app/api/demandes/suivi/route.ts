@@ -1,4 +1,4 @@
-// Suivi de sa demande par l'hôte (18/10/2026) : jasonmarinho.com/ma-demande?t=<jeton>.
+// Suivi de sa demande par l'hôte (18/10/2026) : guidhote.fr/ma-demande?t=<jeton>.
 // GET : où en est la demande ; POST { t, action: 'trouve' } : « J'ai trouvé mon pro ».
 // Le jeton (32 caractères, envoyé seulement à l'hôte par e-mail) est la seule clé.
 import { NextResponse } from 'next/server'

@@ -38,7 +38,7 @@ export default function AvisForm({ noteInitiale, proNom, envoyer }: { noteInitia
         placeholder="Ponctualité, qualité, échanges…" />
       {erreur && <p style={s.error} role="alert">{erreur}</p>}
       <button type="submit" disabled={pending || !note} style={{ ...s.btn, opacity: pending || !note ? 0.6 : 1 }}>{pending ? 'Envoi…' : 'Publier mon avis'}</button>
-      <p style={s.small}>Ton avis paraît sur la fiche avec ton prénom et l’initiale de ton nom, et la mention « Avis vérifié : mission obtenue via jasonmarinho.com ». Il ne pourra plus être modifié ; {proNom} pourra y répondre une fois. <a href="https://jasonmarinho.com/confidentialite" style={s.link}>Confidentialité</a></p>
+      <p style={s.small}>Ton avis paraît sur la fiche avec ton prénom et l’initiale de ton nom, et la mention « Avis vérifié : mission obtenue via guidhote.fr ». Il ne pourra plus être modifié ; {proNom} pourra y répondre une fois. <a href="https://guidhote.fr/confidentialite" style={s.link}>Confidentialité</a></p>
     </form>
   )
 }

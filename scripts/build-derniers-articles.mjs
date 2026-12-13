@@ -35,10 +35,10 @@ for (const it of items) {
   const title = tag(it, 'title')
   const link = tag(it, 'link')
   const date = new Date(tag(it, 'pubDate'))
-  if (!title || !link.startsWith('https://jasonmarinho.com/blog/') || isNaN(date)) continue
+  if (!title || !link.startsWith('https://guidhote.fr/blog/') || isNaN(date)) continue
   articles.push({
     t: title,
-    u: link.replace('https://jasonmarinho.com', ''),
+    u: link.replace('https://guidhote.fr', ''),
     d: `${date.getUTCDate()} ${MOIS[date.getUTCMonth()]}`,
     ts: date.getTime(),
     desc: tag(it, 'description'),

@@ -13,7 +13,7 @@ import { MEMBER_MAIL_FLAG, memberMailFooter, wakeUpMessage } from './sales'
 import { memberUnsubToken } from './member-unsub'
 import { memberMailSecret } from './member-mail-secret'
 
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.jasonmarinho.com').replace(/\/$/, '')
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').replace(/\/$/, '')
 /** Même rythme que la prospection (Hostinger : 10 e-mails par minute au plus) */
 const GAP_MS = 6_500
 const GAP_JITTER_MS = 2_000

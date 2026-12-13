@@ -38,7 +38,7 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
     .maybeSingle()
 
   if (!data) {
-    return noCacheRedirect('https://jasonmarinho.com')
+    return noCacheRedirect('https://guidhote.fr')
   }
 
   // Best-effort, ne doit jamais retarder ni casser la redirection.

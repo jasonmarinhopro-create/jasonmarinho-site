@@ -92,5 +92,5 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
     paiements = <EncaissementsView summary={summary} impayes={deriveImpayes(actifs as Parameters<typeof deriveImpayes>[0])} planLabel={profile.plan} embedded />
   }
 
-  return <><ContratsView tab={tab} paiements={paiements} contracts={contracts} candidates={candidates} voyageurs={voyageurOptions ?? []} logements={(logementOptions ?? []).filter(l => l.nom) as Array<{ id: string; nom: string }>} appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.jasonmarinho.com'} today={today} isFree={!hasStandardAccess(profile.plan, profile.role)} stripeReady={!!(payProfile?.stripe_account_id && payProfile?.stripe_onboarding_complete)} hasIban={!!payProfile?.iban} /><GuideLinks page="contrats" /></>
+  return <><ContratsView tab={tab} paiements={paiements} contracts={contracts} candidates={candidates} voyageurs={voyageurOptions ?? []} logements={(logementOptions ?? []).filter(l => l.nom) as Array<{ id: string; nom: string }>} appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'} today={today} isFree={!hasStandardAccess(profile.plan, profile.role)} stripeReady={!!(payProfile?.stripe_account_id && payProfile?.stripe_onboarding_complete)} hasIban={!!payProfile?.iban} /><GuideLinks page="contrats" /></>
 }

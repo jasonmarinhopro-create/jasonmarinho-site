@@ -1,4 +1,4 @@
-// Reconstruit le site statique (jasonmarinho.com) après un changement de
+// Reconstruit le site statique (guidhote.fr) après un changement de
 // fiche pro : les fiches de l'annuaire sont des pages générées au build.
 //
 // Avant (04/10/2026) : `fetch(hook).catch(() => {})` sans attente. La fonction

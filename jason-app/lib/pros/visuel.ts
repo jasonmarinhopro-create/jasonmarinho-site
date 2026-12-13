@@ -70,6 +70,6 @@ export function videoEmbed(url: string | null | undefined): { kind: 'youtube' | 
     if (m) return { kind: 'vimeo', id: m[1] }
   }
   // Fichier vidéo hébergé sur notre site (fiche d'exemple)
-  if (host === 'jasonmarinho.com' && /\.mp4$/i.test(u.pathname)) return { kind: 'file', id: u.pathname }
+  if (host === 'guidhote.fr' && /\.mp4$/i.test(u.pathname)) return { kind: 'file', id: u.pathname }
   return null
 }

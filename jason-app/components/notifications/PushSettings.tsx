@@ -86,7 +86,7 @@ export default function PushSettings({ devices, publicKey }: { devices: number; 
       {state === 'ios-install' && (
         <div style={s.steps}>
           <div style={s.text}>Sur iPhone, Apple ne l&apos;autorise que depuis l&apos;app installée. Un raccourci qui ouvre Safari ne suffit pas :</div>
-          <div style={s.step}><span style={s.num}>1</span> Ouvre <strong>app.jasonmarinho.com</strong> dans Safari (pas le site jasonmarinho.com)</div>
+          <div style={s.step}><span style={s.num}>1</span> Ouvre <strong>app.guidhote.fr</strong> dans Safari (pas le site guidhote.fr)</div>
           <div style={s.step}><Export size={15} weight="bold" /> Touche <strong>Partager</strong>, puis <strong>Sur l&apos;écran d&apos;accueil</strong></div>
           <div style={s.step}><PlusSquare size={15} weight="bold" /> Laisse <strong>Ouvrir en tant qu&apos;app web</strong> activé, puis <strong>Ajouter</strong></div>
           <div style={s.step}><BellRinging size={15} weight="bold" /> Ouvre l&apos;app depuis la nouvelle icône (sans barre d&apos;adresse) et reviens ici</div>

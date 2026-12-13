@@ -1604,7 +1604,7 @@ Tu viens de terminer les 7 modules et 14 leçons de cette formation. Tu as maint
 
 **Prochaine étape recommandée** : applique **1 action par semaine** à partir du Module 2 (fiche complète), puis Module 4 (signaux classement), puis Module 5 (description IA). Compte 6 à 8 semaines pour atteindre un plateau de performance.
 
-Des questions ? Le support Jason Marinho est là pour répondre. Bonne mise en pratique !
+Des questions ? Le support Guidhôte est là pour répondre. Bonne mise en pratique !
 
 :::quiz
 ? Pourquoi tes réflexes Airbnb ne suffisent-ils pas sur Booking ?

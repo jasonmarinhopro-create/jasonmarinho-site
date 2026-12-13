@@ -55,7 +55,7 @@ const IGNORE = [/form#hpf/, /sr-only/]
 // ── Pages à ouvrir ──────────────────────────────────────────────────────────
 function sitePages(base) {
   const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://jasonmarinho.com', base))
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://guidhote.fr', base))
     .filter(u => !ONLY.length || ONLY.some(o => u.includes('/' + o)))
 }
 
@@ -156,7 +156,7 @@ async function appSessionCookies() {
     if (esc > 3180 - 3) head = head.slice(0, esc)
     parts.push(head); enc = enc.slice(head.length)
   }
-  const base = { domain: 'app.jasonmarinho.com', path: '/', secure: true, sameSite: 'Lax' }
+  const base = { domain: 'app.guidhote.fr', path: '/', secure: true, sameSite: 'Lax' }
   return parts.length === 1 ? [{ name, value: parts[0], ...base }] : parts.map((v, i) => ({ name: `${name}.${i}`, value: v, ...base }))
 }
 
@@ -168,12 +168,12 @@ async function main() {
   let ctxOpts = {}
   let cookies = []
   if (MODE === 'site') {
-    jobs = sitePages(opt('--base', 'https://jasonmarinho.com'))
+    jobs = sitePages(opt('--base', 'https://guidhote.fr'))
   } else {
     cookies = await appSessionCookies()
-    jobs = appStaticRoutes().filter(r => !r.includes('[')).map(r => 'https://app.jasonmarinho.com' + r)
+    jobs = appStaticRoutes().filter(r => !r.includes('[')).map(r => 'https://app.guidhote.fr' + r)
     const extras = EXTRA_APP_SCREENS.filter(r => ONLY.length && ONLY.some(o => (o.startsWith('=') ? r === o.slice(1) : r.includes(o))))
-    jobs.push(...extras.map(r => 'https://app.jasonmarinho.com' + r))
+    jobs.push(...extras.map(r => 'https://app.guidhote.fr' + r))
     if (REPEAT > 1) { const once = [...jobs]; for (let k = 1; k < REPEAT; k++) jobs.push(...once) }
   }
   const seenPass = new Map()
@@ -233,7 +233,7 @@ async function main() {
         if (MODE === 'app' && !dynamicFrom.has(u) && !ONLY.every(o => o.startsWith('='))) {
           dynamicFrom.add(u)
           const links = await page.evaluate(() => [...document.querySelectorAll('a[href^="/dashboard/"]')].map(a => a.getAttribute('href')).filter(h => /\/[0-9a-f]{8}-[0-9a-f-]{27,}|\/\d{2,}(\/|$)/i.test(h) && !h.includes('?')))
-          for (const h of links) { const full = 'https://app.jasonmarinho.com' + h; const k = pattern(full); if (!dynamicSeen.has(k)) { dynamicSeen.add(k); jobs.push(full) } }
+          for (const h of links) { const full = 'https://app.guidhote.fr' + h; const k = pattern(full); if (!dynamicSeen.has(k)) { dynamicSeen.add(k); jobs.push(full) } }
         }
         // Ouvertures suivantes : seul le temps compte (les défauts sont déjà relevés)
         if (pass > 1) { results.push({ u: MODE === 'app' ? pattern(page.url()) : page.url(), w: 0, pass, status: resp?.status(), ttfb, loadMs, timing: true }); await page.close().catch(() => {}); continue }
@@ -363,7 +363,7 @@ async function navTimeline() {
     out.push(`- **${name}** : ` + segs.map((x, i) => `${x.l} ${x.from.toFixed(1)}${segs[i + 1] ? `-${segs[i + 1].from.toFixed(1)}` : '+'} s`).join(' → '))
   }
   t0 = Date.now()
-  await page.goto('https://app.jasonmarinho.com/dashboard', { waitUntil: 'commit' })
+  await page.goto('https://app.guidhote.fr/dashboard', { waitUntil: 'commit' })
   await watch('Ouverture de l’Accueil (chargement complet)', '', '/dashboard', 20000)
   await page.waitForTimeout(2500)
   for (const href of [...NAV_TARGETS, ...NAV_TARGETS]) {
@@ -371,7 +371,7 @@ async function navTimeline() {
     const link = page.locator(`.dash-sidebar a[href="${href}"]`).first()
     if (!(await link.count())) { out.push(`- ${href} : lien absent du menu`); continue }
     await link.click()
-    await watch(`Clic menu ${pattern('https://app.jasonmarinho.com' + href)}`, from, href)
+    await watch(`Clic menu ${pattern('https://app.guidhote.fr' + href)}`, from, href)
     await page.waitForTimeout(2000)
   }
   console.log(['## Parcours de navigation (états à l’écran)', '', ...out, '', `Chargements complets de la page (navigations du document) : ${fullNavs.length}`, ...fullNavs.map(x => `  - ${x}`)].join('\n'))
@@ -422,14 +422,14 @@ async function launchTimeline() {
     const ctx = await browser.newContext({ viewport })
     await ctx.addCookies(cookies)
     // Mode admin resté actif sur l'appareil (cookie lu par le serveur, réglage lu par le menu)
-    if (admin) await ctx.addCookies([{ name: 'jm-admin-mode', value: '1', domain: 'app.jasonmarinho.com', path: '/', secure: true, sameSite: 'Lax' }])
+    if (admin) await ctx.addCookies([{ name: 'jm-admin-mode', value: '1', domain: 'app.guidhote.fr', path: '/', secure: true, sameSite: 'Lax' }])
     await ctx.addInitScript(a => { try { localStorage.setItem('cookie_consent_v2', JSON.stringify({ essential: true, analytics: false, t: Date.now() })); if (a) localStorage.setItem('admin-mode', 'true') } catch { /* ignore */ } }, admin)
     await ctx.route('**/*', route => (route.request().method() === 'GET' ? route.continue() : route.abort()))
     const page = await ctx.newPage()
     if (withCopy) {
       // 1re visite : la copie de l'Accueil s'enregistre dans le navigateur
       const key = admin ? 'jm-snap:admin' : 'jm-snap:user'
-      await page.goto(`https://app.jasonmarinho.com${admin ? '/dashboard/admin' : '/dashboard'}`, { waitUntil: 'load', timeout: 60_000 })
+      await page.goto(`https://app.guidhote.fr${admin ? '/dashboard/admin' : '/dashboard'}`, { waitUntil: 'load', timeout: 60_000 })
       const ok = await page.waitForFunction(k => { try { return !!localStorage.getItem(k) } catch { return false } }, key, { timeout: 60_000, polling: 500 }).then(() => true).catch(() => false)
       const size = await page.evaluate(k => (localStorage.getItem(k) || '').length, key)
       lines.push(`- ${name} : copie enregistrée ${ok ? `(${Math.round(size / 1024)} Ko)` : 'NON (45 s)'}`)
@@ -472,11 +472,11 @@ async function launchTimeline() {
     await ctx.close()
   }
   const login = async page => {
-    await page.context().addCookies([{ name: 'jm-launch', value: '1', domain: 'app.jasonmarinho.com', path: '/', secure: true, sameSite: 'Lax' }])
-    const admin = (await page.context().cookies('https://app.jasonmarinho.com')).some(c => c.name === 'jm-admin-mode' && c.value === '1')
-    await page.goto(`https://app.jasonmarinho.com${admin ? '/dashboard/admin' : '/dashboard'}`, { waitUntil: 'commit', timeout: 60_000 })
+    await page.context().addCookies([{ name: 'jm-launch', value: '1', domain: 'app.guidhote.fr', path: '/', secure: true, sameSite: 'Lax' }])
+    const admin = (await page.context().cookies('https://app.guidhote.fr')).some(c => c.name === 'jm-admin-mode' && c.value === '1')
+    await page.goto(`https://app.guidhote.fr${admin ? '/dashboard/admin' : '/dashboard'}`, { waitUntil: 'commit', timeout: 60_000 })
   }
-  const ouverture = async page => { await page.goto('https://app.jasonmarinho.com/ouverture', { waitUntil: 'commit', timeout: 60_000 }) }
+  const ouverture = async page => { await page.goto('https://app.guidhote.fr/ouverture', { waitUntil: 'commit', timeout: 60_000 }) }
   // « only » = admin dans le workflow : seulement les scénarios du mode admin
   const ADMIN_ONLY = process.argv.includes('--admin') || ONLY.includes('admin')
   for (const [vn, vp] of [['téléphone', { width: 390, height: 844 }], ['ordinateur', { width: 1440, height: 900 }]]) {
@@ -548,7 +548,7 @@ async function scrollTest() {
     }
     const row = (moment, r) => lines.push(`| ${path} | ${moment} | ${r.b.sh} / ${r.b.ih} | ${r.moved}${r.inner} | ${r.b.under} | ${r.b.covers} | ${r.b.locks}${r.b.bar ? '' : ' (sans barre)'} |`)
     try {
-      await page.goto('https://app.jasonmarinho.com' + path, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+      await page.goto('https://app.guidhote.fr' + path, { waitUntil: 'domcontentloaded', timeout: 60_000 })
       await page.waitForFunction(() => !document.querySelector('.jm-splash:not(.jm-splash--out)'), null, { timeout: 30_000 }).catch(() => {})
       await page.waitForTimeout(4000)
       row('arrivée', await swipe())

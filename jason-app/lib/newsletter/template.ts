@@ -15,7 +15,7 @@
 
 export const NEWSLETTER_NAME = 'Le Check-in'
 /** Photo de Jason à côté de la signature : petite vignette JPEG sur notre domaine (même image que la signature de prospection) */
-export const PHOTO_URL = 'https://jasonmarinho.com/signature-jason.jpg'
+export const PHOTO_URL = 'https://guidhote.fr/signature-jason.jpg'
 
 export interface IssueStory { category: string; title: string; summary: string; url: string; source: string | null }
 export interface IssueData {
@@ -48,29 +48,29 @@ export interface IssueData {
 
 /** Outil du mois : pages publiques du site (lisibles sans compte) */
 export const TOOLS: IssueData['tool'][] = [
-  { name: 'Simulateur de taxe de séjour', desc: 'Ce que tu dois collecter par nuit et par voyageur, selon ton classement et ta commune, plafonds 2026 compris.', url: 'https://jasonmarinho.com/services/simulateurs/taxe-de-sejour', cta: 'Faire le calcul' },
-  { name: 'Calculateur de prix', desc: 'Un prix par nuit de départ selon ta ville, la saison et la plateforme, commission Airbnb comprise.', url: 'https://jasonmarinho.com/services/simulateurs/prix-lcd', cta: 'Calculer mon prix' },
-  { name: 'Planning ménage automatique', desc: 'Tes ménages calculés depuis Airbnb, Booking et tes réservations directes, avec un lien agenda pour ton équipe.', url: 'https://jasonmarinho.com/services/planning-menage', cta: 'Voir comment ça marche' },
-  { name: 'Contrats signés en ligne', desc: 'Pour tes réservations directes : contrat en français, anglais ou portugais, loyer payé en ligne, caution par empreinte.', url: 'https://jasonmarinho.com/services/contrats', cta: 'Découvrir les contrats' },
-  { name: 'Simulateur micro-BIC', desc: 'Micro-BIC ou réel : ce que tu paies vraiment avec les plafonds et abattements 2026.', url: 'https://jasonmarinho.com/services/simulateurs/fiscalite-micro-bic', cta: 'Simuler mon impôt' },
-  { name: 'Sécurité voyageur', desc: 'Vérifie un voyageur avant d\'accepter sa réservation, grâce aux signalements des autres hôtes.', url: 'https://jasonmarinho.com/services/securite', cta: 'Vérifier un voyageur' },
-  { name: 'Simulateur de rentabilité', desc: 'Avant d\'acheter : revenus, charges, crédit et cash-flow mois par mois.', url: 'https://jasonmarinho.com/services/simulateurs/rentabilite-location-courte-duree', cta: 'Lancer la simulation' },
-  { name: 'Déclarations voyageurs', desc: 'Fiche de police en France, SIBA au Portugal : préparées à partir de tes réservations.', url: 'https://jasonmarinho.com/services/declarations-voyageurs', cta: 'Voir les déclarations' },
-  { name: 'Modèles de messages', desc: 'Les messages à envoyer avant, pendant et après le séjour, prêts à copier.', url: 'https://jasonmarinho.com/services/gabarits-messages', cta: 'Voir les modèles' },
-  { name: 'Audit de ta fiche Google', desc: 'Un score et un plan d\'action pour être trouvé quand on cherche « gîte » et ta ville.', url: 'https://jasonmarinho.com/services/audit-gbp', cta: 'Auditer ma fiche' },
-  { name: 'Simulateur franchise de TVA', desc: 'Petit-déjeuner, linge, ménage : à partir de quand la TVA s\'applique à ta location.', url: 'https://jasonmarinho.com/services/simulateurs/franchise-tva-lcd', cta: 'Vérifier mon seuil' },
-  { name: 'QR codes et affiches', desc: 'Wi-Fi, livret d\'accueil, avis : des affiches prêtes à imprimer pour ton logement.', url: 'https://jasonmarinho.com/services/qr-affiches', cta: 'Créer mes affiches' },
+  { name: 'Simulateur de taxe de séjour', desc: 'Ce que tu dois collecter par nuit et par voyageur, selon ton classement et ta commune, plafonds 2026 compris.', url: 'https://guidhote.fr/services/simulateurs/taxe-de-sejour', cta: 'Faire le calcul' },
+  { name: 'Calculateur de prix', desc: 'Un prix par nuit de départ selon ta ville, la saison et la plateforme, commission Airbnb comprise.', url: 'https://guidhote.fr/services/simulateurs/prix-lcd', cta: 'Calculer mon prix' },
+  { name: 'Planning ménage automatique', desc: 'Tes ménages calculés depuis Airbnb, Booking et tes réservations directes, avec un lien agenda pour ton équipe.', url: 'https://guidhote.fr/services/planning-menage', cta: 'Voir comment ça marche' },
+  { name: 'Contrats signés en ligne', desc: 'Pour tes réservations directes : contrat en français, anglais ou portugais, loyer payé en ligne, caution par empreinte.', url: 'https://guidhote.fr/services/contrats', cta: 'Découvrir les contrats' },
+  { name: 'Simulateur micro-BIC', desc: 'Micro-BIC ou réel : ce que tu paies vraiment avec les plafonds et abattements 2026.', url: 'https://guidhote.fr/services/simulateurs/fiscalite-micro-bic', cta: 'Simuler mon impôt' },
+  { name: 'Sécurité voyageur', desc: 'Vérifie un voyageur avant d\'accepter sa réservation, grâce aux signalements des autres hôtes.', url: 'https://guidhote.fr/services/securite', cta: 'Vérifier un voyageur' },
+  { name: 'Simulateur de rentabilité', desc: 'Avant d\'acheter : revenus, charges, crédit et cash-flow mois par mois.', url: 'https://guidhote.fr/services/simulateurs/rentabilite-location-courte-duree', cta: 'Lancer la simulation' },
+  { name: 'Déclarations voyageurs', desc: 'Fiche de police en France, SIBA au Portugal : préparées à partir de tes réservations.', url: 'https://guidhote.fr/services/declarations-voyageurs', cta: 'Voir les déclarations' },
+  { name: 'Modèles de messages', desc: 'Les messages à envoyer avant, pendant et après le séjour, prêts à copier.', url: 'https://guidhote.fr/services/gabarits-messages', cta: 'Voir les modèles' },
+  { name: 'Audit de ta fiche Google', desc: 'Un score et un plan d\'action pour être trouvé quand on cherche « gîte » et ta ville.', url: 'https://guidhote.fr/services/audit-gbp', cta: 'Auditer ma fiche' },
+  { name: 'Simulateur franchise de TVA', desc: 'Petit-déjeuner, linge, ménage : à partir de quand la TVA s\'applique à ta location.', url: 'https://guidhote.fr/services/simulateurs/franchise-tva-lcd', cta: 'Vérifier mon seuil' },
+  { name: 'QR codes et affiches', desc: 'Wi-Fi, livret d\'accueil, avis : des affiches prêtes à imprimer pour ton logement.', url: 'https://guidhote.fr/services/qr-affiches', cta: 'Créer mes affiches' },
 ]
 
 /** Bon plan partenaire : vers nos pages partenaires (offre, limites, mention de la commission) */
 export const PARTNER_OFFERS: IssueData['partner'][] = [
-  { name: 'Lodgify', offer: '-15 % avec le code JASON15', desc: 'Ton site de réservation directe, relié à Airbnb et Booking. Sur Professional et Ultimate, en paiement annuel.', url: 'https://jasonmarinho.com/partenaires/lodgify' },
-  { name: 'Indy', offer: 'Premier mois offert', desc: 'Ta compta LMNP, ta liasse 2031 et la facture électronique, sans engagement.', url: 'https://jasonmarinho.com/partenaires/indy' },
-  { name: 'AirDNA', offer: 'Données gratuites', desc: 'Occupation, prix moyen et revenus de ta ville avant d\'acheter ou de fixer tes prix.', url: 'https://jasonmarinho.com/partenaires/airdna' },
-  { name: 'Shine', offer: 'Compte pro dès 0 €', desc: 'Sépare tes revenus de location, et Shine Facture pour tes devis et factures.', url: 'https://jasonmarinho.com/partenaires/shine' },
-  { name: 'Brevo', offer: '300 e-mails par jour gratuits', desc: 'La newsletter pour faire revenir tes voyageurs venus en direct.', url: 'https://jasonmarinho.com/partenaires/brevo' },
-  { name: 'Hospitable', offer: '-25 % pendant 3 mois', desc: 'Messages automatiques et codes de serrure à chaque réservation, 14 jours d\'essai.', url: 'https://jasonmarinho.com/hospitable-avis' },
-  { name: 'LegalPlace', offer: 'Réduction avec JASON15', desc: 'Micro-entreprise ou société, statuts et domiciliation, sans te déplacer.', url: 'https://jasonmarinho.com/partenaires/legalplace' },
+  { name: 'Lodgify', offer: '-15 % avec le code JASON15', desc: 'Ton site de réservation directe, relié à Airbnb et Booking. Sur Professional et Ultimate, en paiement annuel.', url: 'https://guidhote.fr/partenaires/lodgify' },
+  { name: 'Indy', offer: 'Premier mois offert', desc: 'Ta compta LMNP, ta liasse 2031 et la facture électronique, sans engagement.', url: 'https://guidhote.fr/partenaires/indy' },
+  { name: 'AirDNA', offer: 'Données gratuites', desc: 'Occupation, prix moyen et revenus de ta ville avant d\'acheter ou de fixer tes prix.', url: 'https://guidhote.fr/partenaires/airdna' },
+  { name: 'Shine', offer: 'Compte pro dès 0 €', desc: 'Sépare tes revenus de location, et Shine Facture pour tes devis et factures.', url: 'https://guidhote.fr/partenaires/shine' },
+  { name: 'Brevo', offer: '300 e-mails par jour gratuits', desc: 'La newsletter pour faire revenir tes voyageurs venus en direct.', url: 'https://guidhote.fr/partenaires/brevo' },
+  { name: 'Hospitable', offer: '-25 % pendant 3 mois', desc: 'Messages automatiques et codes de serrure à chaque réservation, 14 jours d\'essai.', url: 'https://guidhote.fr/hospitable-avis' },
+  { name: 'LegalPlace', offer: 'Réduction avec JASON15', desc: 'Micro-entreprise ou société, statuts et domiciliation, sans te déplacer.', url: 'https://guidhote.fr/partenaires/legalplace' },
 ]
 
 /** Question du mois : réponse par simple retour d'e-mail (les réponses aident la délivrabilité) */
@@ -94,8 +94,8 @@ export const monthIndex = (parisDate: string) => Number(parisDate.slice(5, 7)) -
 
 // ── Rendu ──
 
-/** Nos propres domaines : « Lire la suite » plutôt que « Source : jasonmarinho.com » */
-const OWN = /(^|\.)jasonmarinho\.com$/
+/** Nos propres domaines : « Lire la suite » plutôt que « Source : guidhote.fr » */
+const OWN = /(^|\.)(guidhote\.fr|jasonmarinho\.com)$/ // ancien-domaine
 
 /** « Le Check-in » : dernier mot en italique jaune, comme le logo du site */
 function wordmark(): string {
@@ -247,11 +247,11 @@ export function renderIssue(d: IssueData): string {
     ${p('Réponds simplement à cet e-mail, en une ligne si tu veux. Je lis toutes les réponses, et les meilleures idées deviennent les sujets du mois suivant.', 'margin-bottom:22px;')}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td valign="middle" style="padding:0 14px 0 0;"><img src="${PHOTO_URL}" width="56" height="56" alt="Jason Marinho" style="display:block;width:56px;height:56px;border-radius:50%;border:0;"></td>
-      <td valign="middle" class="t-main" style="font-family:${SANS};font-size:16px;line-height:1.45;color:${C.text};">À très vite,<br><span class="sig" style="font-family:${SERIF};font-size:20px;font-style:italic;color:${C.band};">Jason</span><br><span class="t-muted" style="font-size:13px;color:${C.muted};">Fondateur de jasonmarinho.com</span></td>
+      <td valign="middle" class="t-main" style="font-family:${SANS};font-size:16px;line-height:1.45;color:${C.text};">À très vite,<br><span class="sig" style="font-family:${SERIF};font-size:20px;font-style:italic;color:${C.band};">Jason</span><br><span class="t-muted" style="font-size:13px;color:${C.muted};">Fondateur de guidhote.fr</span></td>
     </tr></table>
     <p class="t-muted" style="margin:16px 0 0;font-family:${SANS};font-size:14px;line-height:1.55;color:${C.muted};">P.S. ${esc(d.ps.text)} <a href="${esc(withUtm(d.ps.url, d.campaign))}" class="lnk" style="color:${C.green};">${esc(d.ps.label)}</a>.</p>`)
 
-  const site = (path: string) => esc(withUtm(`https://jasonmarinho.com${path}`, d.campaign))
+  const site = (path: string) => esc(withUtm(`https://guidhote.fr${path}`, d.campaign))
   const footer = `
 <tr><td class="px" style="padding:8px 24px 36px;text-align:center;font-family:${SANS};">
   <p style="margin:0 0 12px;font-size:13px;line-height:1.6;">
@@ -260,7 +260,7 @@ export function renderIssue(d: IssueData): string {
     <a href="${site('/annuaires/photographes')}" class="t-muted" style="color:${C.muted};text-decoration:none;font-weight:700;">Annuaire des pros</a> &nbsp;·&nbsp;
     <a href="${esc(withUtm(d.appUrl, d.campaign))}" class="t-muted" style="color:${C.muted};text-decoration:none;font-weight:700;">L'app</a>
   </p>
-  <p class="t-muted" style="margin:0 0 8px;font-size:12px;line-height:1.6;color:${C.muted};">Tu reçois ${esc(NEWSLETTER_NAME)} ${esc(d.reason)}.<br>Jason Marinho · 75015 Paris · <a href="mailto:contact@jasonmarinho.com" class="t-muted" style="color:${C.muted};">contact@jasonmarinho.com</a></p>
+  <p class="t-muted" style="margin:0 0 8px;font-size:12px;line-height:1.6;color:${C.muted};">Tu reçois ${esc(NEWSLETTER_NAME)} ${esc(d.reason)}.<br>Jason Marinho · 75015 Paris · <a href="mailto:contact@guidhote.fr" class="t-muted" style="color:${C.muted};">contact@guidhote.fr</a></p>
   <p style="margin:0;font-size:12px;line-height:1.6;"><a href="{{ mirror }}" class="t-muted" style="color:${C.muted};">Lire dans le navigateur</a> &nbsp;·&nbsp; <a href="{{ unsubscribe }}" class="t-muted" style="color:${C.muted};">Se désinscrire en un clic</a></p>
 </td></tr>`
 
@@ -331,7 +331,7 @@ ${footer}
 export function withUtm(url: string, campaign: string): string {
   try {
     const u = new URL(url)
-    if (!/(^|\.)jasonmarinho\.com$/.test(u.hostname)) return url
+    if (!/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(u.hostname)) return url // ancien-domaine
     u.searchParams.set('utm_source', 'newsletter')
     u.searchParams.set('utm_medium', 'email')
     u.searchParams.set('utm_campaign', campaign)

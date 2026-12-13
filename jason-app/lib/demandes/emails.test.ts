@@ -5,10 +5,10 @@ const d = {
   metier: 'menage' as const, ville: 'Nantes', logement: 'Appartement T2', quand: 'Dès que possible', frequence: 'Entre deux voyageurs',
   budget: '50 à 80 €', message: 'Bonjour, <b>2 logements</b>\nlinge compris', nom: 'claire Martin', email: 'claire@example.com', telephone: '06 12 34 56 78',
 }
-const pros = [{ nom: 'Éclat Pro', ville: 'Nantes', url: 'https://jasonmarinho.com/annuaires/menage/eclat' }]
+const pros = [{ nom: 'Éclat Pro', ville: 'Nantes', url: 'https://guidhote.fr/annuaires/menage/eclat' }]
 const all = () => [
-  proEmail(d, { proPrenom: 'Léa', manuel: false, adequation: null, filtre: false, demandesUrl: 'https://app.jasonmarinho.com/x' }).html,
-  hoteEmail(d, { pros, vague: 1, suiviUrl: 'https://jasonmarinho.com/ma-demande?t=a', sansProQui: 'd’équipe', guideUrl: 'g', partielNote: null, inscriptionUrl: 'https://i' }).html,
+  proEmail(d, { proPrenom: 'Léa', manuel: false, adequation: null, filtre: false, demandesUrl: 'https://app.guidhote.fr/x' }).html,
+  hoteEmail(d, { pros, vague: 1, suiviUrl: 'https://guidhote.fr/ma-demande?t=a', sansProQui: 'd’équipe', guideUrl: 'g', partielNote: null, inscriptionUrl: 'https://i' }).html,
   hoteEmail(d, { pros: [], vague: 1, suiviUrl: null, sansProQui: 'd’équipe de ménage inscrite', guideUrl: 'https://g', partielNote: null, inscriptionUrl: 'https://i' }).html,
   hoteManuelEmail(d, pros[0], null).html,
   adminEmail(d, { etiquette: 'Nouvelle demande', title: 'Un hôte cherche', texte: 'Partie', pros: [], qgUrl: 'https://q' }),
@@ -52,11 +52,11 @@ describe('e-mails de la demande', () => {
 describe('e-mails d’une demande en plusieurs villes', () => {
   const d = { metier: 'photographe' as const, etablissement: 'conciergerie', ville: 'Annecy', logement: 'T4 et plus', quand: 'Au plus vite', frequence: 'Des photos', budget: null, message: null, nom: 'camille durand', email: 'c@exemple.fr', telephone: null }
   const villes = [
-    { ville: 'Annecy', pros: [], suiviUrl: 'https://jasonmarinho.com/ma-demande?t=a' },
-    { ville: 'Chambéry', pros: [{ nom: 'Studio Lac', ville: 'Chambéry', url: 'https://jasonmarinho.com/photographes/studio-lac' }], suiviUrl: 'https://jasonmarinho.com/ma-demande?t=b' },
+    { ville: 'Annecy', pros: [], suiviUrl: 'https://guidhote.fr/ma-demande?t=a' },
+    { ville: 'Chambéry', pros: [{ nom: 'Studio Lac', ville: 'Chambéry', url: 'https://guidhote.fr/photographes/studio-lac' }], suiviUrl: 'https://guidhote.fr/ma-demande?t=b' },
   ]
   it('hôte : un seul e-mail, une partie par ville avec son lien de suivi', () => {
-    const { subject, html } = hoteMultiEmail(d, villes, { inscriptionUrl: 'https://jasonmarinho.com/annuaires/photographes/inscription' })
+    const { subject, html } = hoteMultiEmail(d, villes, { inscriptionUrl: 'https://guidhote.fr/annuaires/photographes/inscription' })
     expect(subject).toBe('Ta demande dans 2 villes : Annecy, Chambéry')
     expect(html).toContain('Suivre la demande à Annecy')
     expect(html).toContain('Suivre la demande à Chambéry')
@@ -65,7 +65,7 @@ describe('e-mails d’une demande en plusieurs villes', () => {
     expect(html).not.toMatch(/undefined|null|NaN|—/)
   })
   it('Jason : l’état de chaque ville, sans les coordonnées de l’hôte', () => {
-    const html = adminMultiEmail(d, [{ ville: 'Annecy', pros: [], qgUrl: 'https://app.jasonmarinho.com/q/1' }, { ville: 'Chambéry', pros: ['Studio Lac'], qgUrl: 'https://app.jasonmarinho.com/q/2' }])
+    const html = adminMultiEmail(d, [{ ville: 'Annecy', pros: [], qgUrl: 'https://app.guidhote.fr/q/1' }, { ville: 'Chambéry', pros: ['Studio Lac'], qgUrl: 'https://app.guidhote.fr/q/2' }])
     expect(html).toContain('sans pro, à transmettre')
     expect(html).toContain('envoyée à Studio Lac')
     expect(html).not.toContain('c@exemple.fr')

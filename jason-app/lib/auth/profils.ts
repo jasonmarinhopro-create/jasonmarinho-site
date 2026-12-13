@@ -58,14 +58,14 @@ export const PROFILS: ProfilInscription[] = [
     ligne: 'Je mets en valeur les logements des hôtes',
     ligneCourte: 'Je mets en valeur les logements',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
-    inscriptionPro: 'https://jasonmarinho.com/annuaires/photographes/inscription',
+    inscriptionPro: 'https://guidhote.fr/annuaires/photographes/inscription',
   },
   {
     id: 'menage', groupe: 'pro', titre: 'Équipe de ménage', icone: 'eclat', pastille: 'Annuaire',
     ligne: 'J’assure le ménage et le linge entre deux séjours',
     ligneCourte: 'Ménage et linge entre deux séjours',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
-    inscriptionPro: 'https://jasonmarinho.com/annuaires/menage/inscription',
+    inscriptionPro: 'https://guidhote.fr/annuaires/menage/inscription',
   },
   {
     id: 'maintenance', groupe: 'pro', titre: 'Maintenance et dépannage', icone: 'cle', pastille: 'Annuaire',
@@ -73,7 +73,7 @@ export const PROFILS: ProfilInscription[] = [
     ligne: 'Plomberie, électricité, petites réparations',
     ligneCourte: 'Plomberie, électricité, réparations',
     accroche: 'Les hôtes de ta ville te trouvent.', points: POINTS_PRO,
-    inscriptionPro: 'https://jasonmarinho.com/annuaires/depannage/inscription',
+    inscriptionPro: 'https://guidhote.fr/annuaires/depannage/inscription',
   },
 ]
 

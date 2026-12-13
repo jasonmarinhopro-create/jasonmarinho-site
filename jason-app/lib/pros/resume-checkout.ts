@@ -16,7 +16,7 @@ import { remiseFilleul } from '@/lib/parrainage/serveur'
 // refaire le formulaire. Le webhook customer.subscription.created l'active.
 
 const log = logger('pros/resume-checkout')
-const APP_URL = 'https://app.jasonmarinho.com'
+const APP_URL = 'https://app.guidhote.fr'
 
 // Lu dans le registre des métiers (lib/pros/metiers.ts)
 function conf(kind: ProKind) {
@@ -44,7 +44,7 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
   if (!user) return { error: 'Connecte-toi pour finaliser ton paiement.' }
   if (!c.founderPrice || !c.standardPrice) {
     log.error('price_id Stripe manquants', { kind })
-    return { error: 'Paiement indisponible pour le moment. Écris à contact@jasonmarinho.com.' }
+    return { error: 'Paiement indisponible pour le moment. Écris à contact@guidhote.fr.' }
   }
 
   const admin = getServiceClient()
@@ -116,6 +116,6 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
     return { checkoutUrl: session.url }
   } catch (e) {
     log.error('checkout session create failed', e)
-    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@jasonmarinho.com.' }
+    return { error: 'Impossible d’ouvrir le paiement Stripe. Réessaie ou écris à contact@guidhote.fr.' }
   }
 }

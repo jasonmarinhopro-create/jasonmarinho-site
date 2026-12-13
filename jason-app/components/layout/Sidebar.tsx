@@ -565,13 +565,17 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         <div style={{ ...styles.logoWrap, ...(collapsed ? { flexDirection: 'column' as const, gap: '8px', padding: '14px 8px 12px' } : {}) }}>
           {collapsed ? (
             // Mode réduit : juste l'icône du logo, pas de texte, centré
-            <a href="https://jasonmarinho.com" title="Jason Marinho" style={{ display: 'flex', textDecoration: 'none' }}>
+            <a href="https://guidhote.fr" title="Guidhôte" style={{ display: 'flex', textDecoration: 'none' }}>
               <JmLogo size={34} adaptive />
             </a>
           ) : (
-            <a href="https://jasonmarinho.com" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flex: 1, minWidth: 0 }}>
-              {/* Logo seul, sans le nom (07/12/2026, comme le menu du site) */}
+            <a href="https://guidhote.fr" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flex: 1, minWidth: 0 }}>
+              {/* Icône et nom Guidhôte (13/12/2026) */}
               <JmLogo size={34} adaptive />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="jm-logo-dark" src="/marque/guidhote-texte-sombre.svg" alt="Guidhôte" height={22} style={{ height: 22, width: 'auto' }} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="jm-logo-light" src="/marque/guidhote-texte-clair.svg" alt="" height={22} style={{ height: 22, width: 'auto' }} />
             </a>
           )}
           {/* Bouton collapse (desktop uniquement — mobile utilise le close X) */}
