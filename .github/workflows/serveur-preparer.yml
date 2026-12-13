@@ -63,7 +63,7 @@ jobs:
               echo "Mot de passe expiré imposé par l'image OVH : remplacement automatique."
               command -v expect >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq expect >/dev/null; }
               MDP=$(openssl rand -base64 36 | tr -d '/+=\n') expect -c '
-                log_user 0; set timeout 40
+                log_user 1; set timeout 40
                 spawn ssh -tt vps
                 expect {
                   -re "(?i)current.*password:" { puts "ÉCHEC : le serveur demande le mot de passe actuel."; exit 2 }
@@ -72,7 +72,7 @@ jobs:
                   -re "(?i)(updated successfully|connection to .* closed)" { exit 0 }
                   timeout { puts "ÉCHEC : délai dépassé."; exit 3 }
                   eof { exit 0 }
-                }' || true
+                }' || echo "expect : code $?"
               continue
             fi
             echo "Serveur pas encore joignable, nouvel essai dans 20 s"; sleep 20
