@@ -1,0 +1,37 @@
+name: "Serveur : surveillance"
+
+# Chaque jour : disque, mémoire et santé des conteneurs du serveur OVH.
+# Échoue (et GitHub envoie un e-mail) si le disque dépasse 80 %, si la mémoire
+# disponible passe sous 15 % ou si un conteneur n'est pas en bonne santé.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+
+permissions: { contents: read }
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Relevé
+        env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
+        run: |
+          [ -n "$SSH_PRIVATE_KEY" ] || { echo "Clé SSH absente : rien à surveiller."; exit 0; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id; chmod 600 ~/.ssh/id
+          ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 deploiement@141.94.115.202 '
+            disque=$(df --output=pcent / | tail -1 | tr -dc 0-9)
+            memdispo=$(free | awk "/Mem:/{printf \"%d\", \$7*100/\$2}")
+            swap=$(free -m | awk "/Swap:/{print \$3}")
+            echo "Disque utilisé : ${disque} % ; mémoire disponible : ${memdispo} % ; swap utilisé : ${swap} Mo"
+            docker ps -a --format "{{.Names}} {{.Status}}"
+            echo "Images Docker : $(docker system df --format "{{.Type}} {{.Size}}" | head -1)"
+            ko=0
+            [ "$disque" -gt 80 ] && { echo "::error::Disque à ${disque} % : il faut faire de la place."; ko=1; }
+            [ "$memdispo" -lt 15 ] && { echo "::error::Mémoire disponible à ${memdispo} % : le serveur est juste."; ko=1; }
+            docker ps -a --format "{{.Names}} {{.Status}}" | grep -E "unhealthy|Exited|Restarting" && { echo "::error::Un conteneur ne va pas bien."; ko=1; }
+            [ -f /var/run/reboot-required ] && echo "::notice::Redémarrage prévu cette nuit (mises à jour de sécurité)."
+            exit $ko'

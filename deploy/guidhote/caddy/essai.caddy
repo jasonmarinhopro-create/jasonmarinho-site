@@ -1,0 +1,37 @@
+# Guidhôte, période d'ESSAI (étapes B et C) : tout est bloqué à l'indexation
+# par Caddy seul (en-tête X-Robots-Tag et robots.txt), rien dans les pages.
+# À la bascule, ce fichier est remplacé par production.caddy.
+
+www.guidhote.fr, guidehote.fr, www.guidehote.fr {
+	redir https://guidhote.fr{uri} 301
+}
+
+guidhote.fr {
+	import securite
+	import robots_indesirables
+	header X-Robots-Tag "noindex, nofollow"
+	handle /robots.txt {
+		respond "User-agent: *
+Disallow: /
+" 200
+	}
+	encode zstd gzip
+	reverse_proxy guidhote-site:8080 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+app.guidhote.fr {
+	import securite
+	import robots_indesirables
+	header X-Robots-Tag "noindex, nofollow"
+	handle /robots.txt {
+		respond "User-agent: *
+Disallow: /
+" 200
+	}
+	encode zstd gzip
+	reverse_proxy guidhote-app:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

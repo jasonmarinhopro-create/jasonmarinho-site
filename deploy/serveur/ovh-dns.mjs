@@ -1,0 +1,63 @@
+// Pointe des noms de domaine OVH vers le serveur, par l'API OVH.
+// Ne touche qu'aux enregistrements A, AAAA et CNAME des noms listés :
+// les MX, SPF et autres (boîte mail OVH) restent intacts.
+//
+//   node ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www
+//
+// Variables : OVH_APPLICATION_KEY, OVH_APPLICATION_SECRET, OVH_CONSUMER_KEY,
+// SERVEUR_IPV4, SERVEUR_IPV6. Sortie sans aucun secret (dépôt public).
+import { createHash } from 'node:crypto'
+
+const API = 'https://eu.api.ovh.com/1.0'
+const { OVH_APPLICATION_KEY: AK, OVH_APPLICATION_SECRET: AS, OVH_CONSUMER_KEY: CK } = process.env
+const V4 = process.env.SERVEUR_IPV4, V6 = process.env.SERVEUR_IPV6
+if (!AK || !AS || !CK || !V4) { console.error('Clés OVH ou adresse du serveur manquantes.'); process.exit(1) }
+
+let decalage = 0
+async function ovh(methode, chemin, corps) {
+  const url = API + chemin
+  const body = corps === undefined ? '' : JSON.stringify(corps)
+  for (let essai = 1; ; essai++) {
+    const ts = String(Math.round(Date.now() / 1000) + decalage)
+    const sig = '$1$' + createHash('sha1').update([AS, CK, methode, url, body, ts].join('+')).digest('hex')
+    try {
+      const r = await fetch(url, {
+        method: methode, cache: 'no-store', body: body || undefined,
+        headers: { 'Content-Type': 'application/json', 'X-Ovh-Application': AK, 'X-Ovh-Consumer': CK, 'X-Ovh-Timestamp': ts, 'X-Ovh-Signature': sig },
+      })
+      const texte = await r.text()
+      if (r.status >= 500 && essai < 4) { await new Promise(s => setTimeout(s, 2000 * essai)); continue }
+      if (!r.ok) throw new Error(`${methode} ${chemin} : HTTP ${r.status} ${texte.slice(0, 200)}`)
+      return texte ? JSON.parse(texte) : null
+    } catch (e) {
+      if (essai < 4 && !String(e.message).includes('HTTP 4')) { await new Promise(s => setTimeout(s, 2000 * essai)); continue }
+      throw e
+    }
+  }
+}
+
+const t = await fetch(API + '/auth/time', { cache: 'no-store' }).then(r => r.text())
+decalage = Number(t) - Math.round(Date.now() / 1000)
+
+let change = false
+for (const arg of process.argv.slice(2)) {
+  const [zone, noms] = arg.split(':')
+  for (const nom of noms.split(',')) {
+    const sous = nom === '@' ? '' : nom
+    const voulu = [{ type: 'A', cible: V4 }, ...(V6 ? [{ type: 'AAAA', cible: V6 }] : [])]
+    const ids = []
+    for (const type of ['A', 'AAAA', 'CNAME']) {
+      ids.push(...(await ovh('GET', `/domain/zone/${zone}/record?fieldType=${type}&subDomain=${encodeURIComponent(sous)}`)).map(id => ({ id, type })))
+    }
+    const actuels = await Promise.all(ids.map(({ id }) => ovh('GET', `/domain/zone/${zone}/record/${id}`)))
+    const ok = voulu.every(v => actuels.some(a => a.fieldType === v.type && a.target === v.cible)) && actuels.length === voulu.length
+    const affiche = `${sous || '@'}.${zone}`
+    if (ok) { console.log(`${affiche} : déjà bon`); continue }
+    for (const a of actuels) await ovh('DELETE', `/domain/zone/${zone}/record/${a.id}`)
+    for (const v of voulu) await ovh('POST', `/domain/zone/${zone}/record`, { fieldType: v.type, subDomain: sous, target: v.cible, ttl: 300 })
+    console.log(`${affiche} : ${actuels.length} ancien(s) remplacé(s) par ${voulu.map(v => v.type).join(' + ')}`)
+    change = true
+  }
+  if (change) await ovh('POST', `/domain/zone/${zone}/refresh`)
+}
+console.log(change ? 'Zone(s) mise(s) à jour.' : 'Rien à changer.')

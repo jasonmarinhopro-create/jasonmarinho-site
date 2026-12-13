@@ -1,0 +1,30 @@
+# Caddy commun à tous les projets du serveur (géré par le workflow
+# « Préparer le serveur »). Chaque projet ajoute son propre fichier dans
+# /srv/caddy/sites/<projet>.caddy : ajouter un projet ne touche jamais aux autres.
+{
+	servers {
+		# IP réelle des visiteurs : Caddy est le seul point d'entrée
+		trusted_proxies static private_ranges
+	}
+	log {
+		output stderr
+		level WARN
+	}
+}
+
+# Réponses communes réutilisables par les projets
+(securite) {
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+(robots_indesirables) {
+	@robots_indesirables header_regexp User-Agent (?i)(Bytespider|PetalBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|serpstatbot)
+	respond @robots_indesirables 403
+}
+
+import /srv/caddy/sites/*.caddy

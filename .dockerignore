@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+.git
+img
+blog
+villes
+*-lcd-*
+devenir-hote-airbnb-*
+comparatif-*

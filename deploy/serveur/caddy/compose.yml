@@ -1,0 +1,27 @@
+# Caddy commun (HTTPS automatique, Let's Encrypt). Seul conteneur qui ouvre
+# des ports sur Internet. Les projets le rejoignent par le réseau « web ».
+name: caddy
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/srv/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [web]
+    logging:
+      driver: local
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  caddy_data:
+  caddy_config:
+networks:
+  web:
+    external: true

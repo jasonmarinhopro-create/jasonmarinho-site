@@ -1,0 +1,216 @@
+name: "Guidhôte : mise en ligne"
+
+# Construit les images du site et de l'app, les range dans GitHub (GHCR) et les
+# met en ligne sur le serveur OVH. Si la nouvelle version ne démarre pas, le
+# serveur remet tout seul la précédente.
+# Déclencheurs : à la main (Actions > Run workflow), chaque nuit, quand
+# deploy/guidhote/ change, et par l'app (reconstruction du site après une
+# fiche pro publiée : entrée cible=site).
+# Mode (fichier deploy/guidhote/mode) : « essai » = guidhote.fr bloqué à
+# l'indexation et aucune tâche planifiée ; « production » après la bascule.
+# Dépôt public : aucune valeur secrète ni donnée personnelle dans la sortie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cible: { description: 'tout, site ou app', default: tout, required: false }
+      raison: { description: 'Pourquoi (facultatif)', default: '', required: false }
+  schedule:
+    - cron: '41 2 * * *'
+  push:
+    branches: [main]
+    paths: ['deploy/guidhote/**', '.github/workflows/guidhote-mise-en-ligne.yml']
+
+concurrency: { group: guidhote-mise-en-ligne, cancel-in-progress: false }
+permissions: { contents: read, packages: write }
+
+env:
+  SERVEUR: 141.94.115.202
+  IMAGE_SITE: ghcr.io/jasonmarinhopro-create/guidhote-site
+  IMAGE_APP: ghcr.io/jasonmarinhopro-create/guidhote-app
+  APP_URL: https://app.guidhote.fr
+  SITE_URL: https://guidhote.fr
+  VERCEL_TEAM_ID: team_HEKa6QZkASZAJuOza7XNMI3U
+
+jobs:
+  mettre-en-ligne:
+    runs-on: ubuntu-latest
+    environment: guidhote
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Que construire ?
+        id: plan
+        env:
+          CIBLE: ${{ inputs.cible || 'tout' }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          [ -n "$SSH_PRIVATE_KEY" ] || { echo "::warning::Clé SSH absente (secret du dépôt SSH_PRIVATE_KEY) : rien n'est mis en ligne."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; }
+          case "$CIBLE" in site|app|tout) ;; *) echo "::error::cible inconnue : $CIBLE"; exit 1;; esac
+          echo "go=1" >> "$GITHUB_OUTPUT"
+          echo "site=$([ "$CIBLE" != app ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          echo "app=$([ "$CIBLE" != site ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(tr -dc a-z < deploy/guidhote/mode)" >> "$GITHUB_OUTPUT"
+          echo "tag=$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      # ── Secrets : rassemblés dans des fichiers du runner, jamais affichés ──
+      - name: Variables recopiées depuis Vercel (tant que le jeton est valide)
+        if: steps.plan.outputs.go == '1'
+        env: { VERCEL_TOKEN: "${{ secrets.VERCEL_TOKEN }}" }
+        run: |
+          umask 077; mkdir -p "$RUNNER_TEMP/env"
+          node deploy/serveur/env-depuis-vercel.mjs "$RUNNER_TEMP/env"/importes.env prj_PA0eRpzCdXXqVxC9WDIr4s2mDAGV prj_BxWw1mrMfCmCo9D99ZV3KtVxTQyf \
+            || { echo "::warning::Import Vercel impossible : le serveur garde les valeurs déjà recopiées."; : > "$RUNNER_TEMP/env"/importes.env; }
+
+      - name: Variables depuis les secrets GitHub
+        if: steps.plan.outputs.go == '1'
+        env:
+          # Secrets du dépôt
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SOCIAL_CRON_SECRET: ${{ secrets.SOCIAL_CRON_SECRET }}
+          SEO_CRON_SECRET: ${{ secrets.SEO_CRON_SECRET }}
+          ACTUALITES_INSERT_SECRET: ${{ secrets.ACTUALITES_INSERT_SECRET }}
+          AFFILAE_API_KEY: ${{ secrets.AFFILAE_API_KEY }}
+          PARTNERSTACK_API_KEY: ${{ secrets.PARTNERSTACK_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          # Environnement « guidhote »
+          STRIPE_CONNECT_WEBHOOK_SECRET: ${{ secrets.STRIPE_CONNECT_WEBHOOK_SECRET }}
+          RESEND_WEBHOOK_SECRET: ${{ secrets.RESEND_WEBHOOK_SECRET }}
+          INSEE_API_KEY: ${{ secrets.INSEE_API_KEY }}
+          INSEE_API_KEY_V4: ${{ secrets.INSEE_API_KEY_V4 }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_SEARCH_CONSOLE_CLIENT_ID: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CLIENT_ID }}
+          GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_LOGIN_CONFIG_ID: ${{ secrets.META_LOGIN_CONFIG_ID }}
+          SOCIAL_TOKENS_ENCRYPTION_KEY: ${{ secrets.SOCIAL_TOKENS_ENCRYPTION_KEY }}
+          OUTREACH_SMTP_PASS: ${{ secrets.OUTREACH_SMTP_PASS }}
+          OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
+          GITHUB_DISPATCH_TOKEN: ${{ secrets.GITHUB_DISPATCH_TOKEN }}
+          # Valeurs publiques fixes
+          NEXT_PUBLIC_APP_URL: ${{ env.APP_URL }}
+          SITE_REBUILD_WORKFLOW: guidhote-mise-en-ligne.yml
+          VAPID_SUBJECT: mailto:contact@guidhote.fr
+          STRIPE_PHOTOGRAPHER_FOUNDER_PRICE_ID: price_1TlG63J7Hsyvd5AVNMJ0jkP0
+          STRIPE_PHOTOGRAPHER_STANDARD_PRICE_ID: price_1TlG6MJ7Hsyvd5AV3fvJypG0
+          STRIPE_CLEANER_FOUNDER_PRICE_ID: price_1TlG72J7Hsyvd5AVEw0kKkX7
+          STRIPE_CLEANER_STANDARD_PRICE_ID: price_1TlG7MJ7Hsyvd5AVnfhDTJVE
+          STRIPE_DEPANNAGE_FOUNDER_PRICE_ID: price_1UWaY4J7Hsyvd5AVN7yf2RAk
+          STRIPE_DEPANNAGE_STANDARD_PRICE_ID: price_1UWaY4J7Hsyvd5AVI3xZApip
+        run: |
+          umask 077
+          node deploy/serveur/env-ligne.mjs NEXT_PUBLIC_SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY SOCIAL_CRON_SECRET SEO_CRON_SECRET \
+            ACTUALITES_INSERT_SECRET AFFILAE_API_KEY PARTNERSTACK_API_KEY PEXELS_API_KEY STRIPE_CONNECT_WEBHOOK_SECRET RESEND_WEBHOOK_SECRET \
+            INSEE_API_KEY INSEE_API_KEY_V4 BREVO_API_KEY GOOGLE_PLACES_API_KEY GOOGLE_SEARCH_CONSOLE_CLIENT_ID GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET \
+            META_APP_ID META_APP_SECRET META_LOGIN_CONFIG_ID SOCIAL_TOKENS_ENCRYPTION_KEY OUTREACH_SMTP_PASS OUTREACH_SMTP_USER \
+            GITHUB_DISPATCH_TOKEN NEXT_PUBLIC_APP_URL SITE_REBUILD_WORKFLOW VAPID_SUBJECT \
+            STRIPE_PHOTOGRAPHER_FOUNDER_PRICE_ID STRIPE_PHOTOGRAPHER_STANDARD_PRICE_ID STRIPE_CLEANER_FOUNDER_PRICE_ID \
+            STRIPE_CLEANER_STANDARD_PRICE_ID STRIPE_DEPANNAGE_FOUNDER_PRICE_ID STRIPE_DEPANNAGE_STANDARD_PRICE_ID > "$RUNNER_TEMP/env"/github.env
+          # Fichier complet pour la construction (le dernier gagne, comme sur le serveur)
+          cat "$RUNNER_TEMP/env"/importes.env "$RUNNER_TEMP/env"/github.env | grep -E '^[A-Z0-9_]+=' > "$RUNNER_TEMP/env"/construction.env
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.plan.outputs.go == '1'
+      - uses: docker/login-action@v3
+        if: steps.plan.outputs.go == '1'
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+
+      # ── Site statique ───────────────────────────────────────────────────
+      - name: Construction du site (scripts/build-site.sh, comme chez Vercel)
+        if: steps.plan.outputs.go == '1' && steps.plan.outputs.site == '1'
+        env:
+          VERCEL: '1'
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          INSEE_API_KEY: ${{ secrets.INSEE_API_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          npm ci --no-audit --no-fund
+          bash scripts/build-site.sh > /tmp/build-site.log 2>&1 || { tail -40 /tmp/build-site.log; exit 1; }
+          echo "Pages HTML : $(find . -name '*.html' -not -path './node_modules/*' -not -path './jason-app/*' | wc -l)"
+          bash deploy/guidhote/preparer-site.sh /tmp/image-site
+      - name: Image du site
+        if: steps.plan.outputs.go == '1' && steps.plan.outputs.site == '1'
+        uses: docker/build-push-action@v6
+        with:
+          context: /tmp/image-site
+          push: true
+          tags: ${{ env.IMAGE_SITE }}:${{ steps.plan.outputs.tag }}
+          provenance: false
+
+      # ── App Next.js ─────────────────────────────────────────────────────
+      - name: Valeurs publiques de construction de l'app
+        id: public
+        if: steps.plan.outputs.go == '1' && steps.plan.outputs.app == '1'
+        run: |
+          lire() { grep -E "^$1=" "$RUNNER_TEMP/env"/construction.env | tail -1 | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/'; }
+          anon=$(lire NEXT_PUBLIC_SUPABASE_ANON_KEY)
+          [ -n "$anon" ] || anon=sb_publishable_h7xcmXj5edDpjT78S8wv2A_bZs8REOo
+          echo "anon=$anon" >> "$GITHUB_OUTPUT"
+      - name: Image de l'app
+        if: steps.plan.outputs.go == '1' && steps.plan.outputs.app == '1'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/guidhote/app/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE_APP }}:${{ steps.plan.outputs.tag }}
+          provenance: false
+          build-args: |
+            NEXT_PUBLIC_SUPABASE_URL=https://fitgkkbnsveneofcungz.supabase.co
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ steps.public.outputs.anon }}
+            NEXT_PUBLIC_APP_URL=${{ env.APP_URL }}
+          secret-files: |
+            buildenv=${{ runner.temp }}/env/construction.env
+          cache-from: type=gha,scope=app
+          cache-to: type=gha,scope=app,mode=min
+
+      # ── Mise en ligne ───────────────────────────────────────────────────
+      - name: Mise en ligne sur le serveur (retour automatique si échec)
+        if: steps.plan.outputs.go == '1'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE: ${{ steps.plan.outputs.site == '1' && format('{0}:{1}', env.IMAGE_SITE, steps.plan.outputs.tag) || 'garder' }}
+          APP: ${{ steps.plan.outputs.app == '1' && format('{0}:{1}', env.IMAGE_APP, steps.plan.outputs.tag) || 'garder' }}
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
+          printf 'Host vps\n  HostName %s\n  User deploiement\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 20\n  ConnectTimeout 20\n' "$SERVEUR" > ~/.ssh/config
+          P=/srv/projets/guidhote
+          ssh vps "mkdir -p $P/caddy $P/secrets && chmod 700 $P/secrets"
+          scp -q deploy/guidhote/compose.yml deploy/guidhote/deployer.sh deploy/guidhote/tache.sh deploy/guidhote/crontab.txt vps:$P/
+          scp -q deploy/guidhote/caddy/*.caddy vps:$P/caddy/
+          scp -q "$RUNNER_TEMP/env"/github.env vps:$P/secrets/github.env
+          [ -s "$RUNNER_TEMP/env"/importes.env ] && scp -q "$RUNNER_TEMP/env"/importes.env vps:$P/secrets/importes.env
+          echo "$GHCR_TOKEN" | ssh vps 'docker login ghcr.io -u github --password-stdin >/dev/null'
+          set +e
+          ssh vps "chmod +x $P/*.sh && $P/deployer.sh '$SITE' '$APP' '$MODE'"
+          code=$?
+          ssh vps 'docker logout ghcr.io >/dev/null'
+          exit $code
+
+      - name: Vérification depuis Internet
+        if: steps.plan.outputs.go == '1'
+        env: { MODE: "${{ steps.plan.outputs.mode }}" }
+        run: |
+          # Caddy obtient ses certificats en quelques secondes la première fois : patience.
+          verifie() { for i in $(seq 1 20); do c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$1"); [ "$c" = "$2" ] && return 0; sleep 6; done; echo "::error::$1 répond $c au lieu de $2"; return 1; }
+          ok=0
+          verifie "$SITE_URL/" 200 || ok=1
+          verifie "$SITE_URL/blog" 200 || ok=1
+          verifie "$APP_URL/auth/login" 200 || ok=1
+          verifie "https://guidehote.fr/" 301 || ok=1
+          if [ "$MODE" = essai ]; then
+            curl -sI "$SITE_URL/" | grep -qi '^x-robots-tag: noindex' || { echo "::error::Blocage d'indexation absent du site d'essai"; ok=1; }
+            curl -sI "$APP_URL/auth/login" | grep -qi '^x-robots-tag: noindex' || { echo "::error::Blocage d'indexation absent de l'app d'essai"; ok=1; }
+          fi
+          [ $ok = 0 ] && echo "::notice::En ligne ($MODE) : site, app et redirection guidehote.fr répondent."
+          exit $ok

@@ -1,0 +1,8 @@
+{
+  "name": "guidhote-site-serveur",
+  "private": true,
+  "description": "Serveur du site statique sur le VPS (remplace Vercel)",
+  "dependencies": {
+    "path-to-regexp": "6.3.0"
+  }
+}

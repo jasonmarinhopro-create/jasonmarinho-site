@@ -1,0 +1,34 @@
+# Projet Guidhôte : site public (guidhote-site) et app (guidhote-app).
+# Aucun port ouvert : Caddy (projet « caddy ») les joint par le réseau « web ».
+# Les images sont choisies par deployer.sh (variables GUIDHOTE_*_IMAGE).
+name: guidhote
+services:
+  site:
+    image: ${GUIDHOTE_SITE_IMAGE}
+    container_name: guidhote-site
+    restart: unless-stopped
+    env_file: .env
+    networks: [web]
+    mem_limit: 384m
+    logging:
+      driver: local
+      options: { max-size: "10m", max-file: "3" }
+  app:
+    image: ${GUIDHOTE_APP_IMAGE}
+    container_name: guidhote-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=1024"
+    volumes:
+      - app_cache:/app/.next/cache
+    networks: [web]
+    mem_limit: 1536m
+    logging:
+      driver: local
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  app_cache:
+networks:
+  web:
+    external: true

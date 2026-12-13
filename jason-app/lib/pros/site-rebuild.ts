@@ -20,7 +20,39 @@ import { rebuildDecision, REBUILD_GAP_MS } from './site-rebuild-rules'
 
 const log = logger('pros/site-rebuild')
 
+// Serveur OVH (13/12/2026) : plus de « Deploy Hook » Vercel. La reconstruction
+// lance le workflow GitHub de mise en ligne (cible « site ») avec le jeton qui
+// lance déjà les stories (GITHUB_DISPATCH_TOKEN, droit « Actions » seul).
+const REPO = 'jasonmarinhopro-create/jasonmarinho-site'
+
+async function callGithub(workflow: string, reason: string): Promise<boolean> {
+  const token = process.env.GITHUB_DISPATCH_TOKEN
+  if (!token) {
+    log.error('GITHUB_DISPATCH_TOKEN absent : site statique non reconstruit', { reason })
+    return false
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
+      method: 'POST',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5_000),
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { cible: 'site', raison: reason.slice(0, 80) } }),
+    })
+    if (res.status !== 204) {
+      log.error('Reconstruction du site refusée par GitHub', { reason, status: res.status })
+      return false
+    }
+    return true
+  } catch (e) {
+    log.error('Reconstruction du site : appel GitHub échoué', { reason, err: e instanceof Error ? e.message : String(e) })
+    return false
+  }
+}
+
 async function callHook(reason: string): Promise<boolean> {
+  const workflow = process.env.SITE_REBUILD_WORKFLOW
+  if (workflow) return callGithub(workflow, reason)
   const url = process.env.VERCEL_DEPLOY_HOOK_URL
   if (!url) {
     log.error('VERCEL_DEPLOY_HOOK_URL absent : site statique non reconstruit', { reason })

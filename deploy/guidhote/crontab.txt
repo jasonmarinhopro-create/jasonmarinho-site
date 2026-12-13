@@ -1,0 +1,11 @@
+# Tâches planifiées de Guidhôte (heures UTC, comme les crons Vercel).
+# Installé par deployer.sh en mode production seulement.
+SHELL=/bin/bash
+T=/srv/projets/guidhote/tache.sh
+0 7 * * *    $T /api/cron/notifications-engine >/dev/null 2>&1
+7 9 * * *    $T /api/cron/suivi-demandes >/dev/null 2>&1
+0 7 * * *    $T /api/cron/social-dispatch >/dev/null 2>&1
+5 11 * * *   $T '/api/cron/social-dispatch?midi=1' >/dev/null 2>&1
+5 17 * * *   $T '/api/cron/social-dispatch?soir=1' >/dev/null 2>&1
+15 7 * * 1-5 $T /api/cron/outreach >/dev/null 2>&1
+*/30 * * * * $T /api/cron/warm >/dev/null 2>&1

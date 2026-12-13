@@ -7,6 +7,8 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  // Serveur OVH (13/12/2026) : image Docker autonome. Vercel n'en a pas besoin.
+  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
 
   experimental: {
     optimizePackageImports: ['@phosphor-icons/react'],

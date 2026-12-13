@@ -12,7 +12,7 @@ prev="${VERCEL_GIT_PREVIOUS_SHA:-}"
 [ "$prev" = "${VERCEL_GIT_COMMIT_SHA:-}" ] && { echo "Même commit : reconstruction demandée, construction."; exit 1; }
 files=$(git diff --name-only "$prev" HEAD 2>/dev/null) || { echo "Commit précédent introuvable : construction."; exit 1; }
 [ -z "$files" ] && { echo "Aucun fichier changé : construction."; exit 1; }
-if printf '%s\n' "$files" | grep -qvE '^(data/social/|data/social-queue/|docs/|\.github/)'; then
+if printf '%s\n' "$files" | grep -qvE '^(data/social/|data/social-queue/|docs/|\.github/|deploy/|\.dockerignore$)'; then
   echo "Des fichiers du site ont changé : construction."; exit 1
 fi
 # Reconstruction demandée par l'app dans les 30 dernières minutes ? Alors on construit.

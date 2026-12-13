@@ -66,8 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <ErrorReporter />
-        <Analytics />
-        <SpeedInsights />
+        {/* Statistiques Vercel : seulement chez Vercel (absentes du serveur OVH) */}
+        {process.env.VERCEL === '1' && <Analytics />}
+        {process.env.VERCEL === '1' && <SpeedInsights />}
       </body>
     </html>
   )
