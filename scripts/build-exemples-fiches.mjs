@@ -241,7 +241,7 @@ const pages = [
       title: 'Exemple de fiche dépannage LCD · Aperçu',
       desc: 'Aperçu de la fiche que tu obtiens dans l’annuaire dépannage et maintenance LCD de Guidhôte : spécialités, délai d’intervention, formules, villes couvertes, contact direct.',
       metier: 'dépannage', who: 'Atelier Martin', statsMetier: 'depannage',
-      inscription: '/annuaires/depannage/inscription', devenir: '/annuaires/depannage', devenirLabel: 'Dépannage LCD',
+      inscription: '/annuaires/depannage/inscription', devenir: '/devenir-prestataire-depannage-lcd', devenirLabel: 'Dépannage LCD',
       ctaLbl: 'Tu veux la même fiche pour toi ?', ctaH2: 'Crée ta fiche dépannage <em>en 2 minutes</em>',
       annots: [
         ['<div class="fx-car"', 'Jusqu’à 6 photos'],

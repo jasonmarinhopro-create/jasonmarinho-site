@@ -26,7 +26,7 @@ const COLONNES = [
   { titre: 'Annuaires pros', liens: [
     ['/annuaires/photographes', 'Photographes et vidéastes LCD'], ['/annuaires/menage', 'Annuaire équipes de ménage'],
     ['/annuaires/depannage', 'Dépannage et maintenance'], ['/devenir-photographe-lcd', 'Devenir photographe ou vidéaste'],
-    ['/devenir-prestataire-menage-lcd', 'Devenir prestataire ménage'], ['/pour-qui/depannage', 'Rejoindre le dépannage'],
+    ['/devenir-prestataire-menage-lcd', 'Devenir prestataire ménage'], ['/devenir-prestataire-depannage-lcd', 'Devenir pro du dépannage'],
     ['/chiffres', 'La visibilité en chiffres'],
   ], plus: ['https://app.guidhote.fr/ouverture', 'Mon espace pro →'] },
   { titre: 'Ressources', liens: [
@@ -83,7 +83,7 @@ export const PANELS = [
 export const PANEL_RULES = [
   ['photographes', '^/(photographe-lcd-|annuaires/photographes|devenir-photographe-lcd|photographe-)'],
   ['menage', '^/(menage-lcd-|annuaires/menage|devenir-prestataire-menage-lcd)'],
-  ['depannage', '^/(depannage-lcd-|annuaires/depannage|pour-qui/depannage)'],
+  ['depannage', '^/(depannage-lcd-|annuaires/depannage|pour-qui/depannage|devenir-prestataire-depannage-lcd)'],
   ['hote', '^/(devenir-hote-airbnb-|villes(/|$))'],
   ['outils', '^/(comparatif-|partenaires|code-promo-|[a-z-]+-(avis|prix)(/|$))'],
 ]

@@ -12,6 +12,7 @@ const END = '<!-- STATSDEMO:END -->'
 const TARGETS = [
   { file: 'devenir-photographe-lcd/index.html', metier: 'photographe', before: '<!-- FONDATEUR PRICING -->', cta: { href: '/annuaires/photographes/inscription', label: 'Créer ma fiche photographe' } },
   { file: 'devenir-prestataire-menage-lcd/index.html', metier: 'menage', before: '<!-- FONDATEUR PRICING -->', cta: { href: '/annuaires/menage/inscription', label: 'Créer ma fiche équipe ménage' } },
+  { file: 'devenir-prestataire-depannage-lcd/index.html', metier: 'depannage', before: '<!-- FONDATEUR PRICING -->', cta: { href: '/annuaires/depannage/inscription', label: 'Créer ma fiche dépannage' } },
   // Fiches d'exemple : générées avec l'exemple par build-exemples-fiches.mjs
 ]
 

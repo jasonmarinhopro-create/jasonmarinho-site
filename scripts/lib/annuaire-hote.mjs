@@ -144,7 +144,7 @@ export const ANNUAIRES = {
       ['Et si la panne arrive pendant un séjour ?', 'Filtre « Urgences » ou « Le jour même » : ces pros ont indiqué pouvoir venir vite. Le mieux reste d’avoir deux ou trois contacts de côté avant d’en avoir besoin.'],
       ['Il n’y a pas encore de pro dans ma ville, que faire ?', 'Décris ton besoin : ta demande part aux pros de ta zone dès qu’ils sont là. Repasse aussi : l’annuaire grandit chaque semaine.'],
     ],
-    join: ['/annuaires/depannage/inscription', 'Tu es artisan ou multiservice ? Rejoins l’annuaire'],
+    join: ['/devenir-prestataire-depannage-lcd', 'Tu es artisan ou multiservice ? Rejoins l’annuaire'],
     joinBox: {
       eyebrow: 'Pour les artisans et les multiservices',
       title: 'Les hôtes de ta ville <em>ont besoin de toi</em>',

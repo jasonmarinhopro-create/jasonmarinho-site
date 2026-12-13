@@ -818,6 +818,7 @@ function buildSitemap(items) {
   const today = new Date().toISOString().slice(0, 10)
   const urls = [
     `  <url><loc>https://guidhote.fr/annuaires/depannage</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`,
+    `  <url><loc>https://guidhote.fr/devenir-prestataire-depannage-lcd</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `  <url><loc>https://guidhote.fr/annuaires/depannage/inscription</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     ...items.map(c => {
       return `  <url><loc>https://guidhote.fr/annuaires/depannage/${c.slug}</loc><lastmod>${(c.created_at || today).slice(0, 10)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`

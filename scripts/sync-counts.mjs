@@ -211,6 +211,7 @@ if (VILLES_TOTAL > 0) {
   const CITY_FILES = [
     'devenir-photographe-lcd/index.html',
     'devenir-prestataire-menage-lcd/index.html',
+    'devenir-prestataire-depannage-lcd/index.html',
     'pour-qui/photographes/index.html',
     'pour-qui/menage/index.html',
     'llms.txt',
