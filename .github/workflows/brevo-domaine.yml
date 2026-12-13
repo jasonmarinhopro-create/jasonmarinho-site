@@ -1,0 +1,42 @@
+name: "Brevo : domaine guidhote.fr"
+# Lancement à la main seulement. Déclare guidhote.fr chez Brevo (envoi de la
+# newsletter), affiche les enregistrements DNS à ajouter (publics par nature),
+# puis, à l'étape « valider », authentifie le domaine et crée l'expéditeur.
+# Dépôt public : aucune clé dans la sortie.
+on:
+  workflow_dispatch:
+    inputs:
+      etape: { description: 'declarer ou valider', default: declarer, required: true }
+permissions: { contents: read }
+jobs:
+  brevo:
+    runs-on: ubuntu-latest
+    environment: guidhote
+    timeout-minutes: 5
+    steps:
+      - name: Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ETAPE: ${{ inputs.etape }}
+        run: |
+          node --input-type=module -e '
+          const K = process.env.BREVO_API_KEY, D = "guidhote.fr"
+          if (!K) { console.log("::error::BREVO_API_KEY absente"); process.exit(1) }
+          const api = async (m, p, b) => {
+            const r = await fetch("https://api.brevo.com/v3" + p, { method: m, headers: { "api-key": K, "content-type": "application/json", accept: "application/json" }, body: b ? JSON.stringify(b) : undefined })
+            const t = await r.text(); let j; try { j = JSON.parse(t) } catch { j = t }
+            console.log(m, p, "->", r.status); return { s: r.status, j }
+          }
+          const liste = await api("GET", "/senders/domains")
+          const existe = (liste.j.domains || []).find(d => d.domain_name === D)
+          console.log("Domaines :", (liste.j.domains || []).map(d => `${d.domain_name} (authentifié ${d.authenticated}, vérifié ${d.verified})`).join(", "))
+          if (!existe) { const c = await api("POST", "/senders/domains", { name: D }); console.log(JSON.stringify(c.j, null, 1)) }
+          const det = await api("GET", "/senders/domains/" + D)
+          console.log(JSON.stringify(det.j, null, 1))
+          if (process.env.ETAPE === "valider") {
+            const a = await api("PUT", `/senders/domains/${D}/authenticate`); console.log(JSON.stringify(a.j))
+            const s = await api("GET", "/senders"); const deja = (s.j.senders || []).find(x => x.email === "contact@" + D)
+            console.log("Expéditeurs :", (s.j.senders || []).map(x => `${x.email} actif ${x.active}`).join(", "))
+            if (!deja) { const n = await api("POST", "/senders", { name: "Guidhôte", email: "contact@" + D }); console.log(JSON.stringify(n.j)) }
+          }
+          '
