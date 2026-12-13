@@ -116,6 +116,14 @@ const legalplaceMenage = box('legalplace-menage',
   btn(LP_MICRO, 'Créer ma micro-entreprise'),
   LP_MENTION)
 
+// Les Tricolores (Affilae, numéro d'affilié 420, 13/12/2026) : domiciliation en ligne.
+// Jamais de prix ni de liste d'adresses (sources tierces non concordantes).
+const TRICOLORES = 'https://www.lestricolores.fr/?ae=420'
+const tricoloresTu = box('tricolores-tu',
+  "<strong>Une adresse de siège sans donner la tienne :</strong> si tu crées ta société depuis chez toi, Les Tricolores domicilie ton entreprise en ligne. Tu as une adresse de siège pour tes statuts, et ton courrier est scanné. La création ou le transfert de siège sont proposés en option.",
+  btn(TRICOLORES, 'Voir les formules de domiciliation'),
+  "Lien affilié : si tu souscris via ce lien, Les Tricolores me verse une commission, sans aucun surcoût pour toi. Compare les formules et les adresses proposées avant de choisir : LegalPlace propose aussi la domiciliation.")
+
 const tiimeTu = box('tiime-tu',
   "<strong>Facturer simplement avec Tiime :</strong> devis et factures illimités, factures électroniques conformes à la réforme (Tiime est plateforme agréée), le tout dans l'offre gratuite, sans carte bancaire. Le compte pro et les notes de frais sont dans les offres payantes.",
   btn(TIIME, 'Créer mon compte Tiime gratuit'),
@@ -171,7 +179,10 @@ const PLACEMENTS = [
   ['blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls/index.html', 'hospitable-tu', '<h2 class="art-h2">4. L\'automatisation au-delà du pricing', hospitableTu],
   ['blog/creer-conciergerie-airbnb-2025/index.html', 'legalplace-conciergerie', '<h2 class="art-h2">Étape 2 : Trouver ses premiers clients', legalplaceConciergerie],
   // Après LegalPlace (même ancre) : créer la société, puis qui tient la compta
+  // Domiciliation : entre la création (LegalPlace) et l'expert-comptable (Keobiz), même ancre
+  ['blog/creer-conciergerie-airbnb-2025/index.html', 'tricolores-tu', '<h2 class="art-h2">Étape 2 : Trouver ses premiers clients', tricoloresTu],
   ['blog/creer-conciergerie-airbnb-2025/index.html', 'keobiz-societe', '<h2 class="art-h2">Étape 2 : Trouver ses premiers clients', keobizSociete],
+  ['blog/creer-societe-conciergerie-en-ligne-legalplace-2026/index.html', 'tricolores-tu', '<h2 class="art-h2">6. Juste après la création</h2>', tricoloresTu],
   ['blog/devenir-prestataire-menage-airbnb-se-lancer/index.html', 'legalplace-menage', '<h2 class="art-h2">Fixer tes tarifs sans te brader', legalplaceMenage],
   ['comparatif-indy-tiime-henrri/index.html', 'indy-vous', '</section>\n\n<section id="tiime">', indyVous],
   ['comparatif-indy-tiime-henrri/index.html', 'tiime-vous', '</section>\n\n<section id="henrri">', tiimeVous],
