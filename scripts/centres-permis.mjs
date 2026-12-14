@@ -60,7 +60,16 @@ if (mode === 'explorer') {
   if (false) for (const u of ['https://api-offreinfo.intercariforef.org/docs', 'https://api-offreinfo.intercariforef.org/docs-json', 'https://api-offreinfo.intercariforef.org/openapi.json', 'https://api-offreinfo.intercariforef.org/swagger.json', 'https://api-offreinfo.intercariforef.org/docs/openapi.json']) { const r = await get(u); outils.push({ url: u, statut: r.status, brut: r.html.slice(0, 60000), texte: texte(r.html).slice(0, 140), liens: liens(r.html, u).filter(l => !/missions|collaborations|reseau\/|linkedin|youtube|contact|rss/i.test(l.url)).slice(0, 80) }) }
   let exportCsv = null
   try { const brut = (await import('node:fs')).readFileSync('/tmp/centres-permis-export.csv'); const t = brut.toString('utf8').includes('\ufffd') ? brut.toString('latin1') : brut.toString('utf8'); const l = t.split(/\r?\n/).filter(Boolean); exportCsv = { lignes: l.length, entete: l[0], exemples: l.slice(1, 4).map(rediger) } } catch { /* pas d'export */ }
-  const ex = { export_csv: exportCsv, navigateur: nav ? { xhr: nav.xhr, texte: nav.texte.map(rediger) } : null, outils: [], releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
+  // Champs du formulaire de recherche, lus dans le HTML (sans navigateur)
+  const rf = await get('https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243')
+  const formulaire = {
+    statut: rf.status,
+    champs: [...rf.html.matchAll(/<(select|input)\b[^>]*name="([^"]+)"[^>]*>/gi)].map(m => ({ tag: m[1], name: m[2], type: (m[0].match(/type="([^"]+)"/) || [])[1] || null, value: (m[0].match(/value="([^"]*)"/) || [])[1] || null })).slice(0, 80),
+    selects: [...rf.html.matchAll(/<select\b[^>]*name="([^"]+)"[^>]*>([\s\S]*?)<\/select>/gi)].map(m => ({ name: m[1], options: [...m[2].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)/gi)].slice(0, 40).map(o => `${o[1]}=${o[2].trim()}`) })),
+    totaux: texte(rf.html).filter(l => /organismes|formations|actions|sessions/i.test(l) && /\d/.test(l)).slice(0, 12),
+    data_attrs: [...new Set([...rf.html.matchAll(/data-[a-z-]+="[^"]{0,80}"/gi)].map(m => m[0]))].slice(0, 60),
+  }
+  const ex = { formulaire, export_csv: exportCsv, navigateur: nav ? { xhr: nav.xhr, texte: nav.texte.map(rediger) } : null, outils: [], releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
   for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 300).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
   writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
   console.log('Écrit data/centres-formation/permis-explorer.json')
