@@ -84,13 +84,15 @@ async function region(slug, host) {
     const date = (r.body.match(/(?:mis[e]? à jour|publi[ée]+|modifi[ée]+)[^0-9]{0,40}(\d{1,2}[\/ .-](?:\d{1,2}|[a-zéû]+)[\/ .-]\d{4})/i) || [])[1] || null
     res.pages.push({ url: u, titre, date })
     for (const l of liens(r.body, u)) {
-      if (DOC.test(l.url) && (LISTE.test(l.texte) || LISTE.test(l.url)) && !res.documents.some(d => d.url === l.url)) res.documents.push({ url: l.url, texte: l.texte, page: u })
+      if (DOC.test(l.url) && SUJET.test(titre + ' ' + r.body.slice(0, 4000)) && !res.documents.some(d => d.url === l.url)) res.documents.push({ url: l.url, texte: l.texte, page: u })
       else if (l.url.startsWith(base) && SUJET.test(l.texte) && !DOC.test(l.url) && !vus.has(l.url) && file.length < 10) file.push([l.url, l.texte])
     }
   }
   // 3. Téléchargement et texte des documents (les plus récents d'abord, 8 au plus)
+  // Priorité : listes et arrêtés de publication récents ; formulaires, guides et textes généraux en dernier
   const annee = d => Math.max(0, ...((`${d.url} ${d.texte}`).match(/20\d\d/g) || []).map(Number))
-  res.documents.sort((a, b) => annee(b) - annee(a))
+  const score = d => { const t = `${d.url} ${d.texte}`; return annee(d) + (LISTE.test(t) ? 3 : 0) + (/publication|liste des (of|organismes)/i.test(t) ? 3 : 0) - (/demande|mod[eè]le|engagement|guide|dipl[oô]me|cahier|bilan|attestation|gaspillage|gbph/i.test(t) ? 10 : 0) }
+  res.documents.sort((a, b) => score(b) - score(a))
   const dossier = path.join(OUT, slug)
   mkdirSync(dossier, { recursive: true })
   for (const d of res.documents.slice(0, 8)) {
@@ -103,7 +105,16 @@ async function region(slug, host) {
     writeFileSync(brut, r.body)
     try {
       let texte = ''
-      if (/\.pdf$/i.test(nom)) texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
+      if (/\.pdf$/i.test(nom)) {
+        texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
+        // PDF scanné (image seule) : reconnaissance de caractères, 25 pages au plus
+        if (texte.replace(/\s/g, '').length < 200) {
+          execFileSync('pdftoppm', ['-r', '200', '-l', '25', '-png', brut, `${brut}-p`])
+          const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
+          texte = pages.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+          d.ocr = pages.length
+        }
+      }
       else if (/\.(xlsx?|ods)$/i.test(nom)) texte = execFileSync('python3', ['-c', 'import sys,pandas as p\nfor n,f in p.read_excel(sys.argv[1],sheet_name=None).items():\n print("## "+str(n));print(f.to_csv(sep="|",index=False))', brut], { maxBuffer: 64e6 }).toString()
       else if (/\.(docx?|odt)$/i.test(nom)) { execFileSync('libreoffice', ['--headless', '--convert-to', 'txt:Text', '--outdir', '/tmp', brut]); texte = readFileSync(brut.replace(/\.[^.]+$/, '.txt'), 'utf8') }
       d.fichier = `${slug}/${nom}.txt`
