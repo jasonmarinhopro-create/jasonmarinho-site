@@ -49,13 +49,16 @@ while (file.length && pagesLues < 30) {
   }
   if (pagesLues === 1) var premierePage = { url: u, statut: r.status, texte: texte(r.html).slice(0, 160).map(rediger), liens: liens(r.html, u).slice(0, 120) }
 }
+// Fiches trouvées par le navigateur (scripts/centres-permis-navigateur.cjs), si lancé avant
+let nav = null
+try { nav = JSON.parse((await import('node:fs')).readFileSync('/tmp/centres-permis-offres.json', 'utf8')); for (const o of nav.offres) offresMap.set(o.url, o) } catch { /* pas de passage navigateur */ }
 const offres = [...offresMap.values()]
 console.log(`Lien de recherche : ${lienRecherche ? 'trouvé' : 'absent'}, pages de résultats : ${pagesLues}, offres : ${offres.length}`)
 
 if (mode === 'explorer') {
   const outils = []
-  for (const u of ['https://api-offreinfo.intercariforef.org/docs', 'https://api-offreinfo.intercariforef.org/docs-json', 'https://api-offreinfo.intercariforef.org/openapi.json', 'https://api-offreinfo.intercariforef.org/swagger.json', 'https://api-offreinfo.intercariforef.org/docs/openapi.json']) { const r = await get(u); outils.push({ url: u, statut: r.status, brut: r.html.slice(0, 60000), texte: texte(r.html).slice(0, 140), liens: liens(r.html, u).filter(l => !/missions|collaborations|reseau\/|linkedin|youtube|contact|rss/i.test(l.url)).slice(0, 80) }) }
-  const ex = { outils, releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
+  if (false) for (const u of ['https://api-offreinfo.intercariforef.org/docs', 'https://api-offreinfo.intercariforef.org/docs-json', 'https://api-offreinfo.intercariforef.org/openapi.json', 'https://api-offreinfo.intercariforef.org/swagger.json', 'https://api-offreinfo.intercariforef.org/docs/openapi.json']) { const r = await get(u); outils.push({ url: u, statut: r.status, brut: r.html.slice(0, 60000), texte: texte(r.html).slice(0, 140), liens: liens(r.html, u).filter(l => !/missions|collaborations|reseau\/|linkedin|youtube|contact|rss/i.test(l.url)).slice(0, 80) }) }
+  const ex = { navigateur: nav ? { xhr: nav.xhr, texte: nav.texte.map(rediger) } : null, outils: [], releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
   for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 300).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
   writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
   console.log('Écrit data/centres-formation/permis-explorer.json')
