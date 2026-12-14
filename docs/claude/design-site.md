@@ -9,6 +9,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 - **Largeur** : conteneur `.wrap{max-width:1240px;margin:0 auto;padding:0 40px}` (16 px sous 640 px). Jamais une colonne de texte de 920 px centrée sur toute la page : sur un écran de 1920 px, elle laisse deux grands vides (erreur du 14/12/2026).
 - **Sections** : `padding:96px 0` (56 px sur téléphone), qui alternent blanc, crème `#F7F8F4` et vert foncé `#003329`. Au moins une section sombre par page.
 - **Couleurs** : `--g:#004C3F --gd:#003329 --y:#FFD56B --yw:#FFF4D2 --cr:#F7F8F4 --td:#0F1A0D --tl:#4A5A47 --tf:#6B7A68 --ol:#556B2F --bd:#E3E8E0 --bd2:#D6DBD3 --chip:#F1F4EF`. Pastels des pastilles d'icône : `#E8F1EC` (vert), `#FFF4D2` (jaune), `#F5E9DF` (terre), `#EEF1EA` (sauge). Jamais de bleu ni de violet.
+- **Titres de cartes et sous-titres (h3, h4)** : Fraunces 400, jamais en gras (comme l'accueil). Le gras par défaut des navigateurs revient dès qu'une page oublie `h3,h4{font-weight:400}`.
 - **Titres** : surtitre `.eyb` (12 px, majuscules, espacement .12em, `#556B2F`, jaune sur fond sombre) ; titre `.h2` en Fraunces 300, 46 px (32 px sur téléphone), une partie en italique verte (jaune sur fond sombre). Titre de page en Fraunces 300, `clamp(40px,5vw,64px)`.
 - **Cartes** : `border-radius:20px`, bord `1px solid #E3E8E0`, fond blanc, haut de carte coloré pastel avec une icône de 44 à 50 px dans un carré blanc arrondi (13 à 14 px). Survol : `translateY(-4px)` et ombre douce.
 - **Boutons** : hauteur 50 px, rayon 12 px, 15,5 px gras ; jaune (`--y` sur texte `--gd`) pour l'action principale, contour blanc sur fond sombre pour la seconde.
@@ -23,8 +24,8 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 
 ## Ce qui donne l'« effet wow » (sans surcharger)
 
-- **Un en-tête en deux colonnes** : texte à gauche, un objet visuel ou utile à droite (outil interactif, carte imitée, maquette). Jamais un en-tête de texte seul.
-- **Des chiffres en grand** dans une bande de cartes qui chevauche le bas de l'en-tête (`margin-top:-44px`).
+- **Pas de nouvel élément** (Jason, 14/12/2026 : « il faut faire comme les autres pages, un design pareil, pas un nouveau »). Ne reprendre que des éléments déjà présents sur le site. En-tête : soit une colonne (texte, boutons, comme les pages de ville et la page Permis d'exploitation), soit texte à gauche et un **outil utile** à droite (questions oui / non de la page Formations obligatoires, recherche de l'accueil). Jamais de carte décorative inventée (la « carte de permis » jaune a été retirée le 14/12/2026).
+- **Des chiffres en grand** : la ligne de chiffres de l'accueil (`.pv` dans `.wrap.pv-w`, juste sous l'en-tête, nombres en Fraunces 400 24 px, texte court à côté ; 2 colonnes centrées sur téléphone). Jamais de cartes de chiffres qui chevauchent l'en-tête vert : l'accueil n'en a pas (règle fausse écrite ici le 14/12/2026, retirée le jour même).
 - **Moins de paragraphes, plus de cartes** : une idée = une carte avec icône, titre court, 1 ou 2 phrases, pastilles de faits (durée, validité).
 - **Un petit outil** quand le sujet s'y prête (questions oui / non qui donnent un résultat immédiat).
 - **Apparition en fondu au défilement** : classe `.rv`, activée seulement si le JavaScript tourne (`html.rvjs`), sinon le contenu reste visible ; respecter `prefers-reduced-motion`.
@@ -37,7 +38,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 - `scripts/build-phosphor-subset.mjs` réécrit plus de 1 000 pages en local : ne pas le commiter, la mise en ligne le relance.
 - Grilles en `repeat(n,minmax(0,1fr))` qui passent à 2 puis 1 colonne (1100 et 640 px), voir `responsive.md`.
 - Ne jamais mettre deux cartes côte à côte dans la moitié d'une grille à deux colonnes : texte écrasé (vu le 14/12/2026).
-- **Bande de chiffres qui chevauche l'en-tête** (`margin-top:-44px`) : la section qui la contient doit avoir `display:flow-root` (ou un `padding-top`). Sinon la marge négative « traverse » la section (fusion des marges) : c'est toute la bande crème qui remonte sur l'en-tête et les cartes paraissent collées pile au bord, sans chevauchement (pages « Formations obligatoires », 14/12/2026, remarque de Jason : « les blocs en haut sont collés »). Vérifier en mesurant : bas de l'en-tête moins haut des cartes = 44 px, haut de la section = bas de l'en-tête.
+- **Marge négative sur le premier élément d'une section** : elle « traverse » la section (fusion des marges) et c'est toute la section qui remonte. Si un chevauchement est vraiment voulu, `display:flow-root` sur la section (vu le 14/12/2026).
 
 ## Vérifier avant de pousser
 
