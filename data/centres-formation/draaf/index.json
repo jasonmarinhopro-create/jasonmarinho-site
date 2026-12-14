@@ -79,7 +79,7 @@
             "Annexe de l'arrêté n° 2026/02-15 du 11 février 2026"
           ],
           "fichier": "auvergne-rhone-alpes/2025_11_arrete.pdf.txt",
-          "lignes": 353
+          "lignes": 1095
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf",
@@ -170,10 +170,11 @@
             "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026",
             "modifié par l'arrêté préfectoral n° 2026/06-36 du 12 juin 2026",
             "Mise à jour le 17/06/2026",
-            "DI CARO CINDY / Alpes Hygiène Formation | Ile des érables"
+            "DI CARO CINDY / Alpes Hygiène Formation",
+            "FAC'HYGIENE"
           ],
           "fichier": "auvergne-rhone-alpes/liste_of_hya_internet.pdf.txt",
-          "lignes": 334
+          "lignes": 597
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/annexe_iii_ha_scenario_pedagogique.pdf",
@@ -212,7 +213,7 @@
       "erreurs": [
         "page 0"
       ],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "provence-alpes-cote-d-azur": {
       "region": "provence-alpes-cote-d-azur",
@@ -489,24 +490,7 @@
           "url": "http://agriculture.gouv.fr/sites/minagri/files/liste_gbph_francais_publies_avril2016.pdf",
           "texte": "Liste des guides validés",
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/les-guides-de-bonnes-pratiques-d-hygiene-gbph-a1059.html",
-          "sha256": "099af42f251c14f968f12beec8e2e35f64995526e165af67ea27db27bab35f8d",
-          "octets": 83332,
-          "entete": [
-            "(Avril 2016)",
-            "Glacier - fabricant monovalent        mars 2000      2ème édition     5904             CNGF (5)",
-            "Restaurateur               novembre 2015 3ème édition        5905             CGAD (6)",
-            "Filière vin               janvier 2000    2ème édition     5909",
-            "Cafétérias                  mars 2002      1ere édition     5911            SNRPO (16)",
-            "septembre 2000 1ere édition         5913             SNFS (11)",
-            "Malterie                  octobre 2000    1ere édition     5914         Malteurs de France",
-            "Emballage en matière plastique décembre 2000          1ere édition     5915      CSEMP (12) UNITES (13)",
-            "décembre 2000      1ere édition     5916            UNPJF (14)",
-            "Brasserie                 octobre 2000    1ere édition     5917        Brasseurs de France",
-            "Chocolaterie-Confiserie           octobre 2000    1ere édition     5918             CGAD (6)",
-            "Poissonnier détaillant          février 2001    1ere édition     5919             CGAD (6)"
-          ],
-          "fichier": "nouvelle-aquitaine/liste_gbph_francais_publies_avril2016.pdf.txt",
-          "lignes": 244
+          "statut": 0
         },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/arrete_25nov2011-liste_des_diplomes_hyg_en_restauration_commerciale.pdf",
@@ -554,7 +538,7 @@
           "octets": 1745853,
           "ocr": 5,
           "entete": [
-            "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |",
+            "ARRÊTÉ PRÉFECTORAL N° 2026 / 277",
             "portant publication de la liste des organismes de formation autorisés à mettre en œuvre l'action de",
             "formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de",
             "Vu le décret n°2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la",
@@ -565,10 +549,10 @@
             "Article 1” : La liste des organismes de formation autorisés à mettre en œuvre l'action de formation",
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de restauration",
             "commerciale est fixée comme suit, en annexe du présent arrêté.",
-            "| Article 3 : L'arrêté préfectoral N° 2026 / 017 du 2 février 2026 est abrogé."
+            "Article 3 : L'arrêté préfectoral N° 2026 / 017 du 2 février 2026 est abrogé."
           ],
           "fichier": "grand-est/arreteprefectoral2026_277.pdf.txt",
-          "lignes": 173
+          "lignes": 506
         }
       ],
       "erreurs": [],
@@ -737,7 +721,7 @@
           "octets": 1550331,
           "ocr": 6,
           "entete": [
-            "ARRETE DU ÎER JUILLET 2026",
+            "ARRETE DU 1ER JUILLET 2026",
             "portant publication de la liste des organismes de formation autorisés à mettre en œuvre",
             "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité",
             "Vu le décret 2025-922 du 6 février 2025 relatif à la demande d'autorisation à la mise en œuvre de la",
@@ -748,10 +732,10 @@
             "comme suit, en annexe du présent arrêté.",
             "Le directeur régional de la DRAAF Occitanie est chargé de l'exécution du présent arrêté, qui sera publié sur",
             "Fait à Toulouse, le 26 juin 2026",
-            "DRAAF Occitanie Arrêté du 1er juillet 2026 : ANNEXE Page : 1/4"
+            "Arrêté du 1er juillet 2026 : ANNEXE"
           ],
           "fichier": "occitanie/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf.txt",
-          "lignes": 270
+          "lignes": 1690
         },
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/livret_hygiene_aliments_2012_complet_cle4ed8b5.pdf",
@@ -1098,7 +1082,7 @@
       "erreurs": [
         "page 404"
       ],
-      "nouveaux": 1
+      "nouveaux": 0
     },
     "normandie": {
       "region": "normandie",
@@ -1644,7 +1628,7 @@
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de"
           ],
           "fichier": "ile-de-france/arrete_2024-0007_periode_mai.pdf.txt",
-          "lignes": 393
+          "lignes": 169
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0006_periode_transitoire.pdf",
@@ -1664,11 +1648,10 @@
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de",
             "restauration commerciale est fixée comme suit, en annexe du présent arrêté.",
             "est chargé de l'exécution du présent arrêté.",
-            "Fait à Paris, le 26 juin 2024",
-            "Liste des organismes de formation enregistrés à la DRIAAF Ile-de-France afin de mettre en oeuvre l’action de formation spécifique en matière d'hygiène"
+            "Fait à Paris, le 26 juin 2024"
           ],
           "fichier": "ile-de-france/arrete_2024-0006_periode_transitoire.pdf.txt",
-          "lignes": 300
+          "lignes": 368
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf",
@@ -2128,22 +2111,9 @@
           "sha256": "f6ac07a70cc5bd8b7a71142a60c4fca31edfaab7db50a91b086807d746de95b0",
           "octets": 3690380,
           "ocr": 25,
-          "entete": [
-            "PAQUET HYGIENE EN PRODUCTION",
-            "2.Déroulé du contrôle g.Pratiques d'hygiène à la récolte ou",
-            "h.Pratiques d'hygiène lors du stockage",
-            ". Pratiques d'hygiène lors du",
-            "d.Propreté de l'eau d'irrigation j. Pratiques d'hygiène lors du transport",
-            "+ Définition de l'hygiène : mesures et conditions nécessaires pour maîtriser les dangers et garantir",
-            "| . Règles générales d’hygiène Règles spécifiques d'hygiène",
-            "* Règlement n° 178/2002 « Food law »",
-            "* Règlement n° 178/2002 « Food law »",
-            "+ Règlement n°852/2004 :",
-            "d'hygiène",
-            "+ Règles générales d'hygiène pour la production primaire => annexe |"
-          ],
+          "entete": [],
           "fichier": "centre-val-de-loire/20220512-presentation-phppv.pdf.txt",
-          "lignes": 439
+          "lignes": 1
         }
       ],
       "erreurs": [],
