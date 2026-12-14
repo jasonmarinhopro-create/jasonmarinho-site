@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 11 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Avis Airbnb 2026 en LCD : 6 règles pour relire ta saison et en tirer 3 chantiers pour 2027</title>
+      <link>https://guidhote.fr/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Rassembler, classer, chiffrer, lire les notes Airbnb, décoder les 5 étoiles courtes, prioriser : 6 règles pour tirer 3 chantiers concrets de tes avis 2026.</description>
+      <category>Expérience</category>
+    </item>
     <item>
       <title>Annonce Airbnb pour 2027 : 6 retouches à faire avant janvier pour démarrer l&apos;année en tête</title>
       <link>https://guidhote.fr/blog/annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort</link>
@@ -397,14 +405,6 @@
       <guid isPermaLink="true">https://guidhote.fr/blog/reception-colis-voyageurs-lcd-6-regles-livraisons-sejour</guid>
       <pubDate>Mon, 31 Aug 2026 08:00:00 GMT</pubDate>
       <description>Commandes en ligne, courses, valise retardée : 6 règles pour organiser la réception des colis de tes voyageurs en LCD sans t&apos;y épuiser.</description>
-      <category>Expérience</category>
-    </item>
-    <item>
-      <title>Consommables en LCD : 7 règles pour ne plus jamais tomber en rupture chez ton voyageur</title>
-      <link>https://guidhote.fr/blog/consommables-lcd-7-regles-eviter-rupture-voyageur</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/consommables-lcd-7-regles-eviter-rupture-voyageur</guid>
-      <pubDate>Fri, 28 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Papier toilette, savon, café, produits ménagers : 7 règles pour gérer tes consommables en location courte durée sans rupture ni marge écrasée.</description>
       <category>Expérience</category>
     </item>
   </channel>
