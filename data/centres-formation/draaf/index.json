@@ -138,7 +138,7 @@
       "erreurs": [
         "page 0"
       ],
-      "nouveaux": 7
+      "nouveaux": 0
     },
     "provence-alpes-cote-d-azur": {
       "region": "provence-alpes-cote-d-azur",
@@ -172,7 +172,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 1
+      "nouveaux": 0
     },
     "nouvelle-aquitaine": {
       "region": "nouvelle-aquitaine",
@@ -223,7 +223,7 @@
           "octets": 5363596,
           "ocr": 8,
           "fichier": "nouvelle-aquitaine/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf.txt",
-          "lignes": 801
+          "lignes": 785
         },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/instruction_technique_dgal_2026-185_-03avril2026.pdf",
@@ -287,7 +287,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 3
+      "nouveaux": 0
     },
     "grand-est": {
       "region": "grand-est",
@@ -308,7 +308,7 @@
           "octets": 1745853,
           "ocr": 5,
           "fichier": "grand-est/arreteprefectoral2026_277.pdf.txt",
-          "lignes": 166
+          "lignes": 173
         }
       ],
       "erreurs": [],
@@ -374,7 +374,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "occitanie": {
       "region": "occitanie",
@@ -435,7 +435,7 @@
           "octets": 1550331,
           "ocr": 6,
           "fichier": "occitanie/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf.txt",
-          "lignes": 253
+          "lignes": 270
         },
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/livret_hygiene_aliments_2012_complet_cle4ed8b5.pdf",
@@ -537,7 +537,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 7
+      "nouveaux": 0
     },
     "pays-de-la-loire": {
       "region": "pays-de-la-loire",
@@ -588,7 +588,7 @@
           "octets": 1643965,
           "ocr": 6,
           "fichier": "pays-de-la-loire/20260723_arrete_ha_pdll__signe.pdf.txt",
-          "lignes": 160
+          "lignes": 152
         },
         {
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20240719_arrete_ha_pdll__signe-2.pdf",
@@ -598,7 +598,7 @@
           "octets": 670417,
           "ocr": 2,
           "fichier": "pays-de-la-loire/20240719_arrete_ha_pdll__signe-2.pdf.txt",
-          "lignes": 88
+          "lignes": 89
         },
         {
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/bda_c24-168_a20240159_societe_eloce_dec.pdf",
@@ -654,7 +654,7 @@
       "erreurs": [
         "page 404"
       ],
-      "nouveaux": 4
+      "nouveaux": 0
     },
     "normandie": {
       "region": "normandie",
@@ -680,7 +680,7 @@
           "octets": 1706965,
           "ocr": 6,
           "fichier": "normandie/20260626-arrete_hygalim-draaf-normandie.pdf.txt",
-          "lignes": 216
+          "lignes": 214
         },
         {
           "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20240221-arrete_du_12_fevrier_2024-1-.pdf",
@@ -748,7 +748,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 5
+      "nouveaux": 0
     },
     "hauts-de-france": {
       "region": "hauts-de-france",
@@ -865,7 +865,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "ile-de-france": {
       "region": "ile-de-france",
@@ -911,7 +911,7 @@
           "octets": 11894554,
           "ocr": 11,
           "fichier": "ile-de-france/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf.txt",
-          "lignes": 951
+          "lignes": 957
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
@@ -939,7 +939,7 @@
           "octets": 165878,
           "ocr": 3,
           "fichier": "ile-de-france/arrete_2024-0007_periode_mai.pdf.txt",
-          "lignes": 163
+          "lignes": 169
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0006_periode_transitoire.pdf",
@@ -949,7 +949,7 @@
           "octets": 136842,
           "ocr": 3,
           "fichier": "ile-de-france/arrete_2024-0006_periode_transitoire.pdf.txt",
-          "lignes": 161
+          "lignes": 166
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf",
@@ -1012,7 +1012,7 @@
       "erreurs": [
         "page 0"
       ],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "corse": {
       "region": "corse",
@@ -1130,7 +1130,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 5
+      "nouveaux": 0
     },
     "bourgogne-franche-comte": {
       "region": "bourgogne-franche-comte",
@@ -1185,7 +1185,7 @@
           "octets": 1322186,
           "ocr": 4,
           "fichier": "centre-val-de-loire/arrete_26_344_du_22_octobre_2026.pdf.txt",
-          "lignes": 121
+          "lignes": 122
         },
         {
           "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/20220512-presentation-phppv.pdf",
@@ -1195,11 +1195,11 @@
           "octets": 3690380,
           "ocr": 25,
           "fichier": "centre-val-de-loire/20220512-presentation-phppv.pdf.txt",
-          "lignes": 426
+          "lignes": 439
         }
       ],
       "erreurs": [],
-      "nouveaux": 1
+      "nouveaux": 0
     }
   }
 }
