@@ -9,15 +9,7 @@
     "titre": "Catalogue public des Carif-Oref, export CSV par région",
     "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833"
   },
-  "exemple": {
-    "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-    "liens_externes": [
-      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
-      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw",
-      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
-      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw"
-    ]
-  },
+  "exemple": null,
   "organismes": [
     {
       "nom": "EUROPROFORMATION",
@@ -145,9 +137,7 @@
           "fin": "31/12/2026",
           "ville": "Bruay-la-Buissière"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CCIT Portes de Normandie",
@@ -227,9 +217,7 @@
           "fin": "31/12/2026",
           "ville": "Le Havre"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CCI Formation Haute-Loire",
@@ -269,9 +257,7 @@
           "fin": "18/02/2027",
           "ville": "Vals-près-le-Puy"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Aktiveo Formation SAS / UMIH Formation SAS",
@@ -331,9 +317,7 @@
           "fin": "31/12/2026",
           "ville": "Angers"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "AKTIVEO Formation SAS / UMIH Formation SAS",
@@ -389,9 +373,7 @@
           "fin": "31/12/2026",
           "ville": "Rouen"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "FORMATION SPECIFIQUE FS",
@@ -443,9 +425,7 @@
           "fin": "31/12/2027",
           "ville": "Ajaccio"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Training Group",
@@ -497,9 +477,7 @@
           "fin": "31/12/2027",
           "ville": "Nancy"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Thierry morra",
@@ -551,9 +529,7 @@
           "fin": "31/12/2026",
           "ville": "Toulon"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Asforest",
@@ -601,9 +577,7 @@
           "fin": "31/12/2026",
           "ville": "Annecy"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "ASFOREST Grand Ouest",
@@ -651,9 +625,7 @@
           "fin": "31/12/2026",
           "ville": "Cholet"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Chambre De Commerce Et D'Industrie De La Savoie",
@@ -688,9 +660,7 @@
           "fin": "31/03/2027",
           "ville": "Albertville"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "OAF SASU",
@@ -721,9 +691,7 @@
           "fin": "31/12/2027",
           "ville": "Lyon 9e"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "AKTIVEO Formation SAS / UMIH Formation SAS",
@@ -758,9 +726,7 @@
           "fin": "31/12/2031",
           "ville": "Dax"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Académie Lax",
@@ -791,9 +757,7 @@
           "fin": "31/07/2027",
           "ville": "Perpignan"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "AKTIVEO Formation SAS / UMIH Formation SAS",
@@ -824,9 +788,7 @@
           "fin": "31/12/2026",
           "ville": "Mende"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Campus XIIe Avenue",
@@ -857,9 +819,7 @@
           "fin": "31/12/2026",
           "ville": "Rodez"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Umih formation",
@@ -894,9 +854,7 @@
           "fin": "31/12/2026",
           "ville": "Toulon"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "AKTIVEO FORMATION (anciennement UMIH Formation)",
@@ -927,9 +885,7 @@
           "fin": "31/12/2027",
           "ville": "Paris 7e"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Objectif PE (OPE)",
@@ -951,9 +907,7 @@
           "fin": "31/12/2029",
           "ville": "Lyon 3e"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "H & C Conseil _ site de Montpellier",
@@ -975,9 +929,7 @@
           "fin": "31/12/2026",
           "ville": "Montpellier"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "H & C Conseil _ site de Perpignan",
@@ -999,9 +951,7 @@
           "fin": "31/12/2026",
           "ville": "Cabestany"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Chez Grand Mere",
@@ -1023,9 +973,7 @@
           "fin": "31/12/2026",
           "ville": "Le Perthus"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Asforest",
@@ -1047,9 +995,8 @@
           "fin": "31/12/2026",
           "ville": "Paris 2e"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     }
-  ]
+  ],
+  "pages_verifiees": "2026-12-14"
 }

@@ -1,0 +1,20 @@
+https://www.moncompteformation.gouv.fr/espace-public/je-suis-travailleur-independant
+404 https://www.moncompteformation.gouv.fr/espace-public/je-suis-travailleur-independant
+
+| Mon compte formation 
+ République
+ française
+ [lien: /] 
+ [lien: /espace-prive/html/#/aide] Besoin d'aide 
+ Passeports
+ [lien: https://competences.moncompteformation.gouv.fr/espace-public/] Compétences 
+ [lien: https://prevention.moncompteformation.gouv.fr/espace-public/] Prévention 
+ [lien: /espace-prive/html/#/compte-utilisateur/connexion] S'identifier 
+ S'identifier 
+ [lien: /espace-prive/html/#/utilisateur/mon-compte] Mon compte 
+ [lien: /espace-prive/html/#/utilisateur/favoris] Mes favoris 
+ Me déconnecter 
+ Fermer 
+Erreur 404, Page introuvable 
+Il semblerait que la page que vous avez demandée n'existe pas ou plus. 
+ [lien: https://www.moncompteformation.gouv.fr/espace-prive/#/html] Retourner à l'accueil

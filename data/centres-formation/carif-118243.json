@@ -9,15 +9,7 @@
     "titre": "Catalogue public des Carif-Oref, export CSV par région",
     "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243"
   },
-  "exemple": {
-    "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-    "liens_externes": [
-      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
-      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw",
-      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
-      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw"
-    ]
-  },
+  "exemple": null,
   "organismes": [
     {
       "nom": "NAUTISURF ST MALO",
@@ -57,9 +49,7 @@
           "fin": "20/02/2027",
           "ville": "Saint-Malo"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "SC Formation Prévention Secours",
@@ -99,9 +89,7 @@
           "fin": "16/12/2026",
           "ville": "Valenciennes"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Croix-Rouge Compétence Hauts-de-France -  Centre Régional de Formation Professionnelle",
@@ -169,9 +157,7 @@
           "fin": "10/09/2027",
           "ville": "Amiens"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Association  Protection Civile Nord",
@@ -235,9 +221,7 @@
           "fin": "31/07/2028",
           "ville": "Téteghem-Coudekerque-Village"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CROIX-ROUGE COMPETENCE - CRFP/PREQUAL",
@@ -289,9 +273,7 @@
           "fin": "31/12/2028",
           "ville": "Angoulême"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Ecole Rockefeller - Ecole d'infirmiers et d'assistants de service social de Lyon (EIASS)",
@@ -331,9 +313,7 @@
           "fin": "31/03/2027",
           "ville": "Lyon 8e"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Croix blanche 78",
@@ -373,9 +353,7 @@
           "fin": "15/12/2026",
           "ville": "Plaisir"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CESAM",
@@ -410,9 +388,7 @@
           "fin": "31/12/2030",
           "ville": "Auxonne"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Centre de Formation Prévention Secourisme Incendie",
@@ -443,9 +419,7 @@
           "fin": "12/12/2026",
           "ville": "Montpellier"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Croix-Rouge Française CRFP - Pays de la Loire - Nantes",
@@ -480,9 +454,7 @@
           "fin": "31/12/2026",
           "ville": "Le Mans"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Croix-Rouge Compétence Auvergne-Rhône-Alpes",
@@ -504,9 +476,7 @@
           "fin": "31/12/2027",
           "ville": "Saint-Étienne"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CDF FNMNS 22",
@@ -528,9 +498,7 @@
           "fin": "31/12/2026",
           "ville": "Lannion"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CROIX ROUGE COMPETENCE RENNES",
@@ -552,9 +520,7 @@
           "fin": "31/12/2026",
           "ville": "Rennes"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "CROIX ROUGE COMPETENCE BREST",
@@ -576,9 +542,7 @@
           "fin": "27/11/2026",
           "ville": "Brest"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "ATOUT FORMATION",
@@ -600,9 +564,7 @@
           "fin": "24/11/2026",
           "ville": "Vannes"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "ESS 37 Ecole de secours et de sauvetage",
@@ -624,9 +586,7 @@
           "fin": "31/12/2026",
           "ville": "Tours"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "UDSP 64",
@@ -648,9 +608,7 @@
           "fin": "31/12/2026",
           "ville": "Pau"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "DROP DE BETON",
@@ -672,9 +630,7 @@
           "fin": "02/02/2027",
           "ville": "Saint-Médard-en-Jalles"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Formapack",
@@ -696,9 +652,7 @@
           "fin": "15/09/2028",
           "ville": "Labège"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Orio Littoral Santé",
@@ -720,9 +674,7 @@
           "fin": "31/12/2026",
           "ville": "Rezé"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Derouet Formation",
@@ -744,9 +696,7 @@
           "fin": "09/11/2027",
           "ville": "Lys-Haut-Layon"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     },
     {
       "nom": "Protection Civile de Loire Atlantique",
@@ -768,9 +718,8 @@
           "fin": "31/12/2026",
           "ville": "Nantes"
         }
-      ],
-      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
-      "site": null
+      ]
     }
-  ]
+  ],
+  "pages_verifiees": "2026-12-14"
 }
