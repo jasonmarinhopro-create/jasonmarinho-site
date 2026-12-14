@@ -68,7 +68,7 @@ const CSS = `
   .duo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
   .duo .lg{width:48px;height:48px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:24px;font-weight:600}
   .duo .x{color:rgba(255,255,255,.4);font-size:18px}
-  .duo .jm{width:48px;height:48px;border-radius:13px;background:var(--y);color:var(--gd);display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:19px;font-weight:600}
+  .duo .jm{width:48px;height:48px;border-radius:13px;background:#fff;color:var(--gd);display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:19px;font-weight:600}
   .lbl{display:inline-block;background:rgba(255,213,107,.12);border:1px solid rgba(255,213,107,.25);color:var(--y);font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:500;padding:5px 12px;border-radius:20px;margin-bottom:14px}
   .h1{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.02em;color:#fff;margin:0 0 18px;font-weight:300}
   .h1 em{color:var(--y);font-style:italic;font-weight:300}
@@ -197,7 +197,7 @@ ${jsonLd(p)}
         <a href="/partenaires">Partenaires</a><i class="ph ph-caret-right"></i>
         <span>${p.nom}</span>
       </nav>
-      <div class="duo" aria-hidden="true"><span class="lg" style="color:${p.couleur}">${p.mono}</span><span class="x">×</span><span class="jm">JM</span></div>
+      <div class="duo" aria-hidden="true"><span class="lg" style="color:${p.couleur}">${p.mono}</span><span class="x">×</span><span class="jm"><img src="/marque/guidhote-icone-clair.svg" alt="Guidhôte" width="21" height="30"></span></div>
       <span class="lbl">${p.eyebrow}</span>
       <h1 class="h1">${p.h1}</h1>
       <p class="lead">${p.lead}</p>
@@ -594,7 +594,7 @@ const CSS2 = `
   .duo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
   .duo .lg{width:48px;height:48px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:24px;font-weight:600;color:var(--g)}
   .duo .x{color:rgba(255,255,255,.4);font-size:18px}
-  .duo .jm{width:48px;height:48px;border-radius:13px;background:var(--y);color:var(--gd);display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:19px;font-weight:600}
+  .duo .jm{width:48px;height:48px;border-radius:13px;background:#fff;color:var(--gd);display:flex;align-items:center;justify-content:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:19px;font-weight:600}
   .offer2{display:flex;flex-direction:column;gap:12px}
   .offer2 .pts{list-style:none;display:grid;gap:8px;margin:2px 0 4px}
   .offer2 .pts li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.82);line-height:1.5}
@@ -676,7 +676,7 @@ document.addEventListener('click', function(e){
         <a href="/partenaires">Partenaires</a><i class="ph ph-caret-right"></i>
         <span>${p.nom}</span>
       </nav>
-      <div class="duo" aria-hidden="true"><span class="lg">${p.mono}</span><span class="x">×</span><span class="jm">JM</span></div>
+      <div class="duo" aria-hidden="true"><span class="lg">${p.mono}</span><span class="x">×</span><span class="jm"><img src="/marque/guidhote-icone-clair.svg" alt="Guidhôte" width="21" height="30"></span></div>
       <span class="lbl"><i class="ph-bold ph-handshake"></i>${p.eyebrow}</span>
       <h1 class="h1">${bfSwap(p.h1, p.bf && p.bf.h1)}</h1>
       <p class="lead">${bfSwap(p.lead, p.bf && p.bf.lead)}</p>
