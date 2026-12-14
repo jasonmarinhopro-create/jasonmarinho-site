@@ -18,6 +18,8 @@ permissions:
 jobs:
   releve:
     runs-on: ubuntu-latest
+    # Clés Google Places et Supabase (mode « notes ») rangées dans l'environnement guidhote
+    environment: guidhote
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
