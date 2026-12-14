@@ -32,13 +32,29 @@ const rediger = s => s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]').replac
 mkdirSync(DIR, { recursive: true })
 const c = await get(CERTIF)
 if (c.status !== 200) { console.error(`Page de la certification : HTTP ${c.status}`); process.exit(1) }
-const offres = [...new Map(liens(c.html, CERTIF).filter(l => /\/formation-[\w-]+\.html$/.test(l.url)).map(l => [l.url, l])).values()]
-const pagesSuiv = liens(c.html, CERTIF).filter(l => /page=|p=\d|suivant/i.test(`${l.url} ${l.texte}`)).map(l => l.url)
-console.log(`Offres sur la page de la certification : ${offres.length}, liens de pagination : ${pagesSuiv.length}`)
+// La page de la certification renvoie vers la recherche des formations (« Rechercher les formations »)
+const lienRecherche = liens(c.html, CERTIF).find(l => /rechercher les formations/i.test(l.texte))
+const offresMap = new Map(), vues = new Set()
+const file = lienRecherche ? [lienRecherche.url] : []
+let pagesLues = 0
+while (file.length && pagesLues < 30) {
+  const u = file.shift()
+  if (vues.has(u)) continue
+  vues.add(u); pagesLues++
+  const r = await get(u)
+  if (r.status !== 200) continue
+  for (const l of liens(r.html, u)) {
+    if (/\/formation-[\w-]+\.html$/.test(l.url) && !/printable/.test(l.url)) offresMap.set(l.url, l)
+    else if (/[?&](page|p|start|offset)=\d+/i.test(l.url) && l.url.split('?')[0] === u.split('?')[0] && !vues.has(l.url)) file.push(l.url)
+  }
+  if (pagesLues === 1) var premierePage = { url: u, statut: r.status, texte: texte(r.html).slice(0, 160).map(rediger), liens: liens(r.html, u).slice(0, 120) }
+}
+const offres = [...offresMap.values()]
+console.log(`Lien de recherche : ${lienRecherche ? 'trouvé' : 'absent'}, pages de résultats : ${pagesLues}, offres : ${offres.length}`)
 
 if (mode === 'explorer') {
-  const ex = { releve: new Date().toISOString().slice(0, 10), certification: CERTIF, texte_certif: texte(c.html).slice(0, 220).map(rediger), offres: offres.slice(0, 60), pagination: pagesSuiv.slice(0, 20), exemples: [] }
-  for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 260).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
+  const ex = { releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
+  for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 300).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
   writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
   console.log('Écrit data/centres-formation/permis-explorer.json')
 }
