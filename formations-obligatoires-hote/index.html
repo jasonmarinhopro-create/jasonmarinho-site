@@ -311,7 +311,53 @@ a.sc i{color:var(--g);font-size:13px}
   .cta{padding:44px 22px;border-radius:22px}
   .pcard{padding:20px 22px}.pc-t{font-size:22px}.pc-f b{font-size:18px}
 }
-h3,h4{font-weight:400}.hs{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--hs-n,4),minmax(0,1fr));gap:24px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}.hs-n{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-.02em;color:var(--y);font-variant-numeric:tabular-nums}.hs-n small{font-style:italic;font-size:.5em;margin-left:5px;letter-spacing:0;color:rgba(255,213,107,.8)}.hs-l{font-size:13.5px;color:rgba(255,255,255,.62);margin-top:9px;line-height:1.45;max-width:230px}@media(max-width:720px){.hs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:34px}}</style>
+h3,h4{font-weight:400}.hs{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--hs-n,4),minmax(0,1fr));gap:24px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}.hs-n{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-.02em;color:var(--y);font-variant-numeric:tabular-nums}.hs-n small{font-style:italic;font-size:.5em;margin-left:5px;letter-spacing:0;color:rgba(255,213,107,.8)}.hs-l{font-size:13.5px;color:rgba(255,255,255,.62);margin-top:9px;line-height:1.45;max-width:230px}@media(max-width:720px){.hs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:34px}}
+.rg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px}
+.rg-st{background:#fff;color:var(--td);border-radius:16px;padding:16px}
+.rg-st b{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:40px;line-height:1;color:var(--g)}
+.rg-st span{display:block;font-size:13px;color:var(--tl);margin-top:8px;line-height:1.35}
+.rg-src{display:flex;align-items:center;gap:10px;background:var(--y);color:var(--gd);border-radius:16px;padding:14px 16px;margin:6px;font-size:14px;line-height:1.4}
+.rg-src i{font-size:20px;flex:none}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tc{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,51,41,.08)}
+.tc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tc-n{display:inline-flex;align-items:center;gap:5px;background:var(--yw);color:#6B5200;font-weight:700;font-size:14px;padding:5px 10px;border-radius:100px;white-space:nowrap}
+.tc-n small{font-weight:500;color:var(--tm);font-size:12px}
+.tc-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:20px;line-height:1.2;margin:0}
+.tc-v{font-size:14px;color:var(--tl);display:flex;align-items:center;gap:6px}
+.tc-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tc-l a{font-size:13.5px;font-weight:600;color:var(--g);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.tc-l a:hover{text-decoration:underline}
+.tag-k{font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:4px 9px;border-radius:100px;background:var(--chip);color:var(--tm);white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.flt button{border:1px solid var(--bd);background:#fff;font:inherit;font-size:13.5px;font-weight:500;color:var(--tm);padding:7px 13px;border-radius:100px;cursor:pointer;transition:background .2s,color .2s}
+.flt button[aria-pressed="true"]{background:var(--gd);color:#fff;border:1px solid var(--gd)}
+.lst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.li{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.li b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.li span{display:block;font-size:13px;color:var(--tl);margin-top:2px}
+.li em{font-style:normal;font-size:12.5px;font-weight:600;color:#6B5200;white-space:nowrap}
+.li[hidden]{display:none}
+.pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pm-c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pm-c h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:21px;margin:0;color:#fff}
+.pm-c p{margin:0;font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.5}
+.pm-c a{color:var(--y);font-weight:600;font-size:14px;text-decoration:none;margin-top:auto}
+.pm-n{color:var(--y);font-size:13.5px;font-weight:600}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rgl{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:16px 18px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.rgl:hover{transform:translateY(-2px)}
+.rgl small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+.dk .rgl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+.dk .rgl small{color:rgba(255,255,255,.6)}
+.dk .rgl i{color:var(--y)}
+.rgl.cl{background:#fff;border:1px solid var(--bd);color:var(--td)}
+.rgl.cl small{color:var(--tl)}
+.rgl.cl i{color:var(--g)}
+@media (max-width:1100px){.top,.lst,.pm,.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.top,.lst,.pm,.rgrid,.rg-stats{grid-template-columns:minmax(0,1fr)}.rg-st b{font-size:34px}}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://instagram.com/jason_marinho","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
 </script>
@@ -418,7 +464,19 @@ h3,h4{font-weight:400}.hs{grid-column:1/-1;display:grid;grid-template-columns:re
       <div class="stp rv"><div class="stp-i"><i class="ph ph-plant"></i></div><div class="stp-k">Hygiène alimentaire</div><div class="stp-t">La DRAAF de ta région</div><p class="stp-p">Depuis 2026, les organismes sont autorisés par le préfet de région. La DRAAF publie leur liste au moins deux fois par an.</p><div class="scs"><span class="scs-l">Source</span><a class="sc" href="https://www.legifrance.gouv.fr/eli/decret/2025/9/6/2025-922/jo/texte" target="_blank" rel="noopener" title="Légifrance, décret n° 2025-922 du 6 septembre 2025 (autorisation des organismes de formation en hygiène alimentaire)"><i class="ph ph-seal-check"></i>legifrance.gouv.fr</a></div></div>
       <div class="stp rv"><div class="stp-i"><i class="ph ph-heartbeat"></i></div><div class="stp-k">Premiers secours</div><div class="stp-t">Les associations agréées</div><p class="stp-p">Associations de sécurité civile et organismes publics habilités dans ton département.</p><div class="scs"><span class="scs-l">Source</span><a class="sc" href="https://interieur.gouv.fr/content/download/111131/888067/file/2024%20PSC1(2).pdf" target="_blank" rel="noopener" title="Ministère de l’Intérieur, formation « Premiers secours citoyen » (PSC)"><i class="ph ph-seal-check"></i>interieur.gouv.fr</a></div></div>
     </div>
-    <div class="soon rv"><i class="ph ph-map-trifold"></i><span>Je prépare la carte des centres de formation vérifiés, région par région. Aucun centre n’y entre sans source officielle.</span></div>
+    <!-- REGIONS-FORMATIONS:START -->
+    <div class="rgrid" style="margin-top:18px">
+      <a class="rgl rv" href="/formations-obligatoires-hote/auvergne-rhone-alpes"><span>Auvergne-Rhône-Alpes<small>57 organismes autorisés, 5 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/centre-val-de-loire"><span>Centre-Val de Loire<small>6 organismes autorisés</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/corse"><span>Corse<small>6 organismes autorisés, 1 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/grand-est"><span>Grand Est<small>18 organismes autorisés, 1 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/ile-de-france"><span>Île-de-France<small>73 organismes autorisés, 2 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/normandie"><span>Normandie<small>11 organismes autorisés, 2 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/occitanie"><span>Occitanie<small>37 organismes autorisés, 6 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/pays-de-la-loire"><span>Pays de la Loire<small>7 organismes autorisés, 2 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+      <a class="rgl rv" href="/formations-obligatoires-hote/provence-alpes-cote-d-azur"><span>Provence-Alpes-Côte d'Azur<small>41 organismes autorisés, 1 pour le permis</small></span><i class="ph-bold ph-arrow-right"></i></a>
+    </div>
+    <!-- REGIONS-FORMATIONS:END -->
   </div>
 </section>
 

@@ -37,3 +37,20 @@ L'environnement de Claude ne joint pas economie.gouv.fr, service-public.fr ni le
    - État au 14/12/2026 : 125 organismes confirmés (11 régions lues) ; Hauts-de-France sans liste trouvée.
    - Ancienne piste : listes de préfecture (permis), DRAAF (hygiène), Carif-Oref, CCI, UMIH Formation, chambres d'agriculture, Croix-Rouge, Protection civile. Les sites officiels ne répondent pas depuis l'environnement de Claude : passer par un workflow GitHub (comme la taxe de séjour) ou ouvrir le réseau. Notes Google : Google Places, sous le plafond de 900 appels par mois (`takePlacesCall`).
 4. Pages région (13 en métropole) puis département (seulement avec 2 ou 3 centres vérifiés au moins) ; e-mail de référencement aux centres, avec l'accord de Jason.
+
+## Pages région (14/12/2026, validées par Jason)
+
+- **9 pages** `/formations-obligatoires-hote/<région>` (slug du registre géographique, comme les annuaires) : Auvergne-Rhône-Alpes, Centre-Val de Loire, Corse, Grand Est, Île-de-France, Normandie, Occitanie, Pays de la Loire, PACA. **Seuil : 3 centres au moins** (hygiène + permis), sinon pas de page (Bretagne 2, Hauts-de-France et Nouvelle-Aquitaine 1 organisme du permis, Bourgogne-Franche-Comté 0).
+- **Contenu** : en-tête deux colonnes (chiffres de la région), « Les mieux notés » (12 au plus), liste complète des organismes autorisés (hygiène) avec filtre par département, organismes du permis (section sombre), deux vérifications avant de s'inscrire, guides de ville de la région (registre), autres régions, FAQ, toutes les sources (arrêtés datés, DRAAF, décret 2025-922, Carif-Oref, liste publique des OF), appel final.
+- **Règle de mise en avant (Jason)** : note Google 4,5/5 et 10 avis au moins ; si une région en a moins de 5, 4/5 minimum. Appliquée région par région, et à part pour le permis.
+- **Formateurs indépendants** (« Monsieur / Madame », ou nom de personne sans civilité) : jamais publiés sans l'accord de Jason. Ceux sans civilité sont exclus par SIRET (`PERSONNES` dans `scripts/centres-publication.mjs`), aucun nom écrit dans le code.
+- **Chaîne de mise à jour** : workflow « Centres de formation » sur la branche `claude/centres-formation` (relevé, rapprochement, notes Google) → `node scripts/centres-publication.mjs <dossier du relevé>` écrit `data/centres-formation/publication.json` (seul fichier de données sur main : centres confirmés, sans lignes « à vérifier ») → `node scripts/build-formations-regions.mjs` régénère les pages région, la grille des régions de la page principale et de la fiche permis (marqueurs `REGIONS-FORMATIONS`) et le sitemap → images de partage des nouvelles pages.
+- **Dates d'arrêté** : lues dans le libellé du lien, l'en-tête de l'arrêté ou à la main (`DATES_LUES`, Grand Est 2026/277 du 28 juillet 2026). Date retenue : signature de l'arrêté.
+- **Notes Google** : 285 appels en décembre 2026 (accord de Jason : 157 + 25 + 103) sur le compteur `text_search_enterprise` (plafond 900, partagé avec la prospection). Ensuite : seulement les nouveaux centres.
+
+## Reste à faire
+
+- Nouvelle-Aquitaine (arrêté du 30 juin 2026, tableau scanné illisible), Bourgogne-Franche-Comté et Hauts-de-France (recueils entièrement scannés) ; lignes « à vérifier » (beaucoup de CCI).
+- Premiers secours (Croix-Rouge, Protection civile, associations agréées).
+- Passer le relevé sur main avec un passage mensuel programmé (aujourd'hui sur la branche, lancé à la main).
+- Demander un jeton de l'API Offre Info des Carif-Oref (plus propre que l'export par navigateur).
