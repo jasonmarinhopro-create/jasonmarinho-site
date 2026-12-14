@@ -1,9 +1,11 @@
 // Fichier de publication des centres de formation (14/12/2026) : tiré du relevé
-// (hygiene-centres.json, permis-centres.json, notes-google.json, draaf/index.json,
+// (hygiene-centres.json, permis-centres.json, draaf/index.json,
 // produits par le workflow « Centres de formation »). Ne garde que les organismes
 // confirmés (SIRET unique), sans les formateurs à leur nom ni les lignes « à vérifier »,
-// et applique la règle de Jason : mis en avant = 4,5/5 et 10 avis au moins ; si une
-// région en a moins de 5, 4/5 minimum.
+// et marque les organismes mis en avant sur des critères officiels (Jason, 14/12/2026,
+// après le retrait des notes Google : les conditions de Google Maps n'autorisent à garder
+// que l'identifiant d'une fiche) : organismes publics ou consulaires, et organismes qui
+// proposent plusieurs formations du guide. Aucune donnée Google dans ce fichier.
 //   node scripts/centres-publication.mjs [dossier du relevé]
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -12,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = process.argv[2] || path.join(ROOT, 'data/centres-formation')
 const lire = f => JSON.parse(readFileSync(path.join(SRC, f), 'utf8'))
-const hyg = lire('hygiene-centres.json'), permis = lire('permis-centres.json'), notes = lire('notes-google.json').notes
+const hyg = lire('hygiene-centres.json'), permis = lire('permis-centres.json')
 let index = { regions: {} }
 try { index = lire('draaf-index.json') } catch { try { index = lire('draaf/index.json') } catch { /* sans libellés */ } }
 const regionsGeo = JSON.parse(readFileSync(path.join(ROOT, 'scripts/data/geo/regions.json'), 'utf8'))
@@ -49,29 +51,42 @@ for (const x of Object.values(index.regions || {})) for (const d of x.documents 
 // Formateurs indépendants inscrits à leur nom sans civilité (repérés à la relecture du 14/12/2026) :
 // comme les « Monsieur / Madame », pas de publication sans l'accord de Jason. Identifiés par SIRET.
 const PERSONNES = new Set(['81113896500025', '52104022000035', '90943651100028', '53076921500027', '32826156500027'])
-const appliquer = rows => {
-  const fort = rows.filter(r => r.note >= 4.5 && r.avis >= 10)
-  const regle = fort.length >= 5 ? '4,5 et 10 avis' : '4 minimum'
-  for (const r of rows) r.mis_en_avant = fort.length >= 5 ? (r.note >= 4.5 && r.avis >= 10) : (r.note != null && r.note >= 4)
-  return regle
+// Organismes publics ou consulaires : reconnus à leur nom officiel
+const TYPES = [
+  [/\bCCI\b|CHAMBRE DE COMMERCE/i, 'Chambre de commerce (CCI)'],
+  [/CHAMBRE DE M[EÉ]TIERS|\bCMAR?\b/i, 'Chambre de métiers'],
+  [/CHAMBRE D.?AGRICULTURE/i, 'Chambre d’agriculture'],
+  [/\bGRETA\b/i, 'GRETA (Éducation nationale)'],
+  [/\bAFPA\b/i, 'AFPA'],
+  [/\bEPLEFPA\b|\bCFPPA\b|LYC[EÉ]E/i, 'Lycée ou centre public'],
+  [/UNIVERSIT|\bIUT\b|\bCNAM\b/i, 'Université'],
+  [/CONSEIL D[EÉ]PARTEMENTAL|CONSEIL R[EÉ]GIONAL/i, 'Collectivité'],
+]
+const typeDe = nom => (TYPES.find(([re]) => re.test(nom || '')) || [null, null])[1]
+const cleNom = n => (n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').replace(/\b(SAS|SARL|SASU|EURL|SA|FORMATION|FORMATIONS)\b/g, ' ').replace(/\s+/g, ' ').trim()
+const permisSirets = new Set(permis.organismes.map(o => o.siret).filter(Boolean))
+const permisNoms = new Set(permis.organismes.flatMap(o => [cleNom(o.nom), cleNom(o.nom_officiel)]).filter(Boolean))
+const marquer = (c, aussiPermis) => {
+  c.type = typeDe(`${c.nom} ${c.nom_catalogue || ''}`)
+  c.formations = aussiPermis ? ['hygiene', 'permis'] : c.formations
+  c.mis_en_avant = !!c.type || (c.formations || []).length > 1
+  return c
 }
-const note = cle => { const g = notes[cle]; return g && g.note != null ? { note: g.note, avis: g.avis || 0, fiche_google: g.fiche || null } : { note: null, avis: 0, fiche_google: null } }
-
-const sortie = { releve: hyg.releve, notes_releve: Object.values(notes).map(n => n.releve).filter(Boolean).sort().pop() || null, sources_generales: { liste_of: hyg.source_of, carif: permis.source, certification: permis.certification }, regions: {} }
+const sortie = { releve: hyg.releve, regle_mise_en_avant: 'Organismes publics ou consulaires, et organismes qui proposent plusieurs formations du guide', sources_generales: { liste_of: hyg.source_of, carif: permis.source, certification: permis.certification }, regions: {} }
 for (const rg of regionsGeo) {
   const s = slug(rg.nom)
   const h = hyg.regions[s] || { centres: [] }
   const centres = h.centres.filter(c => !c.personne_physique && !PERSONNES.has(c.siret)).map(c => {
     const src = c.source || h.source?.url || null
     const dep = c.code_postal.startsWith('97') ? c.code_postal.slice(0, 3) : c.code_postal.startsWith('20') ? (Number(c.code_postal) < 20200 ? '2A' : '2B') : c.code_postal.slice(0, 2)
-    return { nom: c.nom, siret: c.siret, adresse: c.adresse, code_postal: c.code_postal, ville: c.ville, departement: dep, source: src, source_date: src ? dateDe(src, libelles.get(src) || h.source?.intitule) : null, ...note(c.siret) }
+    return { nom: c.nom, siret: c.siret, adresse: c.adresse, code_postal: c.code_postal, ville: c.ville, departement: dep, source: src, source_date: src ? dateDe(src, libelles.get(src) || h.source?.intitule) : null, formations: ['hygiene'] }
   })
-  const regleH = appliquer(centres)
+  for (const c of centres) marquer(c, permisSirets.has(c.siret) || permisNoms.has(cleNom(c.nom)))
   const sources = [...new Set(centres.map(c => c.source).filter(Boolean))].map(u => ({ url: u, date: dateDe(u, libelles.get(u) || ''), page: h.source?.page || null }))
   const deps = new Set(rg.deps)
-  const orgPermis = permis.organismes.filter(o => !o.personne_physique && !PERSONNES.has(o.siret) && o.lieux.some(l => deps.has(l.departement))).map(o => ({ nom: o.nom_officiel || o.nom, nom_catalogue: o.nom, villes: o.lieux.filter(l => deps.has(l.departement)).map(l => l.ville).filter(Boolean), sessions: o.sessions, fiche: o.formations[0]?.fiche || permis.source.url, ...note(o.siret || `permis:${o.nom}`) }))
-  appliquer(orgPermis)
-  sortie.regions[s] = { code: rg.code, nom: rg.nom, deps: rg.deps, regle: regleH, hygiene: centres.sort((a, b) => (b.mis_en_avant - a.mis_en_avant) || ((b.note || 0) - (a.note || 0)) || (b.avis - a.avis) || a.nom.localeCompare(b.nom)), sources_hygiene: sources, page_draaf: h.source?.page || null, permis: orgPermis }
+  const orgPermis = permis.organismes.filter(o => !o.personne_physique && !PERSONNES.has(o.siret) && o.lieux.some(l => deps.has(l.departement))).map(o => ({ nom: o.nom_officiel || o.nom, nom_catalogue: o.nom, villes: o.lieux.filter(l => deps.has(l.departement)).map(l => l.ville).filter(Boolean), sessions: o.sessions, fiche: o.formations[0]?.fiche || permis.source.url, siret: o.siret || null, formations: ['permis'] }))
+  for (const o of orgPermis) marquer(o, centres.some(c => (o.siret && c.siret === o.siret) || cleNom(c.nom) === cleNom(o.nom) || cleNom(c.nom) === cleNom(o.nom_catalogue)))
+  sortie.regions[s] = { code: rg.code, nom: rg.nom, deps: rg.deps, hygiene: centres.sort((a, b) => (b.mis_en_avant - a.mis_en_avant) || a.nom.localeCompare(b.nom, 'fr')), sources_hygiene: sources, page_draaf: h.source?.page || null, permis: orgPermis }
 }
 writeFileSync(path.join(ROOT, 'data/centres-formation/publication.json'), JSON.stringify(sortie, null, 2) + '\n')
 for (const [s, r] of Object.entries(sortie.regions)) console.log(`${s} : ${r.hygiene.length} hygiène (${r.hygiene.filter(c => c.mis_en_avant).length} en avant), ${r.permis.length} permis, sources ${r.sources_hygiene.map(x => x.date).join(' / ')}`)

@@ -40,7 +40,7 @@ const villesParRegion = new Map(regionsRegistre().map(r => [r.code, r.villes]))
 const deps = new Map(JSON.parse(readFileSync(path.join(ROOT, 'scripts/data/geo/departements.json'), 'utf8')).map(d => [d.code, d.nom]))
 
 const publiees = Object.entries(pub.regions).filter(([, r]) => r.hygiene.length + r.permis.length >= MIN_CENTRES).sort((a, b) => a[1].nom.localeCompare(b[1].nom, 'fr'))
-const releve = pub.notes_releve ? new Date(pub.notes_releve).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : null
+const releve = null
 
 const CSS_PLUS = `
 .rg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px}
@@ -113,18 +113,18 @@ const JS = `<script>
 </script>`
 
 const chip = (url, txt) => `<a class="sc" href="${esc(url)}" target="_blank" rel="noopener"><i class="ph ph-seal-check"></i>${esc(txt)}</a>`
-const lienGoogle = c => c.fiche_google ? `<a href="${esc(c.fiche_google)}" target="_blank" rel="noopener"><i class="ph-bold ph-map-pin"></i>Fiche Google</a>` : ''
+const lienGoogle = () => ''
 
 function page(slug, r) {
   const url = `${HUB}/${slug}`
-  const top = [...r.hygiene.filter(c => c.mis_en_avant).map(c => ({ ...c, type: 'Hygiène alimentaire' })), ...r.permis.filter(c => c.mis_en_avant).map(c => ({ ...c, type: 'Permis d’exploitation', ville: c.villes.join(', ') }))].sort((a, b) => (b.note || 0) - (a.note || 0) || b.avis - a.avis).slice(0, 12)
+  const top = [...r.hygiene.filter(c => c.mis_en_avant).map(c => ({ ...c, statut: c.type, type: 'Hygiène alimentaire' })), ...r.permis.filter(c => c.mis_en_avant).map(c => ({ ...c, statut: c.type, type: 'Permis d’exploitation', ville: c.villes.join(', ') }))].sort((a, b) => (!!b.statut - !!a.statut) || a.nom.localeCompare(b.nom, 'fr')).slice(0, 12)
   const depsPresents = [...new Set(r.hygiene.map(c => c.departement))].filter(d => r.deps.includes(d)).sort()
   const dates = [...new Set(r.sources_hygiene.map(s => s.date).filter(Boolean))]
   const villes = (villesParRegion.get(r.code) || []).filter(v => v.pages?.hote)
   const autres = publiees.filter(([s]) => s !== slug)
   const p = prep(slug)
   const title = `Formation hygiène et permis ${p} ${r.nom}`
-  const desc = `${r.hygiene.length} organismes autorisés pour la formation hygiène alimentaire${r.permis.length ? ` et ${r.permis.length} pour le permis d’exploitation chambres d’hôtes` : ''} ${p} ${r.nom}, avec leur note Google et l’arrêté officiel.`
+  const desc = `${r.hygiene.length} organismes autorisés pour la formation hygiène alimentaire${r.permis.length ? ` et ${r.permis.length} pour le permis d’exploitation chambres d’hôtes` : ''} ${p} ${r.nom}, d’après les listes officielles.`
   const faq = [
     [`Où suivre la formation hygiène alimentaire ${p} ${r.nom} ?`, `Auprès d’un des ${r.hygiene.length} organismes autorisés par le préfet de région ${dates.length ? `(liste publiée par arrêté du ${dates[0]})` : ''}. Ils figurent tous sur cette page, classés par département.`],
     ['Ma table d’hôtes doit-elle suivre cette formation ?', 'Seulement si elle ne coche pas les 4 conditions de la table d’hôtes : complément de l’hébergement, menu unique de produits du terroir, table familiale, pas plus de couverts que de places d’hébergement.'],
@@ -181,16 +181,16 @@ ${orgLd}
     <div>
       <nav class="crumb" aria-label="Fil d'ariane"><a href="/">Accueil</a><i class="ph ph-caret-right"></i><a href="${HUB}">Formations obligatoires</a><i class="ph ph-caret-right"></i><span>${esc(r.nom)}</span></nav>
       <h1 class="h1">Se former ${p} <em>${esc(r.nom)}</em></h1>
-      <p class="hero-p">Les organismes autorisés pour la formation hygiène de la table d’hôtes, et ceux qui proposent le permis d’exploitation chambres d’hôtes, d’après les listes officielles. Avec leur note Google.</p>
-      <div class="hero-b"><a class="btn btn-y" href="#mieux-notes"><i class="ph-bold ph-star"></i>Les mieux notés</a><a class="btn btn-o" href="#liste"><i class="ph ph-list-bullets"></i>Tous les centres</a></div>
-      <div class="maj"><i class="ph-bold ph-seal-check"></i>${dates.length ? `Liste officielle du ${esc(dates[0])}${dates.length > 1 ? ` complétée le ${esc(dates.slice(1).join(', '))}` : ''}.` : 'Listes officielles.'}${releve ? ` Notes Google relevées le ${releve}.` : ''}</div>
+      <p class="hero-p">Les organismes autorisés pour la formation hygiène de la table d’hôtes, et ceux qui proposent le permis d’exploitation chambres d’hôtes, d’après les listes officielles.</p>
+      <div class="hero-b">${top.length ? '<a class="btn btn-y" href="#a-connaitre"><i class="ph-bold ph-buildings"></i>À connaître en premier</a>' : ''}<a class="btn ${top.length ? 'btn-o' : 'btn-y'}" href="#liste"><i class="ph ph-list-bullets"></i>Tous les centres</a></div>
+      <div class="maj"><i class="ph-bold ph-seal-check"></i>${dates.length ? `Liste officielle du ${esc(dates[0])}${dates.length > 1 ? ` complétée le ${esc(dates.slice(1).join(', '))}` : ''}.` : 'Listes officielles.'}</div>
     </div>
     <div class="quiz rv">
       <div class="quiz-h"><div class="quiz-t">${esc(r.nom)} <em>en chiffres</em></div><div class="quiz-n">Sources officielles</div></div>
       <div class="rg-stats">
         <div class="rg-st"><b>${r.hygiene.length}</b><span>organismes autorisés (hygiène)</span></div>
         <div class="rg-st"><b>${r.permis.length}</b><span>organismes pour le permis chambres d’hôtes</span></div>
-        <div class="rg-st"><b>${top.length}</b><span>bien notés sur Google</span></div>
+        <div class="rg-st"><b>${top.length}</b><span>organismes publics, consulaires ou multi-formations</span></div>
       </div>
       <div class="rg-src"><i class="ph-bold ph-bank"></i><span>Formation hygiène : liste arrêtée par le préfet de région. Permis : catalogue public des Carif-Oref.</span></div>
     </div>
@@ -198,15 +198,15 @@ ${orgLd}
 </header>
 
 <main>
-${top.length ? `<section class="sec cr" id="mieux-notes">
+${top.length ? `<section class="sec cr" id="a-connaitre">
   <div class="wrap">
     <div class="rv">
-      <p class="eyb">Les mieux notés</p>
-      <h2 class="h2">Les centres que les élèves <em>recommandent</em></h2>
-      <p class="intro">${r.regle === '4,5 et 10 avis' ? 'Note Google de 4,5/5 ou plus, avec au moins 10 avis.' : 'Note Google de 4/5 ou plus.'} Les autres centres autorisés sont listés plus bas.</p>
+      <p class="eyb">À connaître en premier</p>
+      <h2 class="h2">Les organismes <em>publics et consulaires</em></h2>
+      <p class="intro">Chambres de commerce, chambres de métiers, GRETA, AFPA, lycées publics, et organismes qui proposent plusieurs formations du guide. Tous les autres organismes autorisés sont listés plus bas.</p>
     </div>
     <div class="top">
-${top.map(c => `      <article class="tc rv"><div class="tc-h"><span class="tag-k">${c.type}</span><span class="tc-n"><i class="ph-bold ph-star"></i>${noteFr(c.note)}<small>${c.avis} avis</small></span></div><h3 class="tc-t">${esc(joli(c.nom))}</h3><div class="tc-v"><i class="ph ph-map-pin"></i>${esc(c.type === 'Hygiène alimentaire' ? `${ville(c.ville)} (${c.departement})` : c.ville.split(', ').map(ville).join(', '))}</div><div class="tc-l">${lienGoogle(c)}${c.type === 'Hygiène alimentaire' ? (c.source ? `<a href="${esc(c.source)}" target="_blank" rel="noopener"><i class="ph-bold ph-seal-check"></i>Arrêté${c.source_date ? ` du ${esc(c.source_date)}` : ''}</a>` : '') : `<a href="${esc(c.fiche)}" target="_blank" rel="noopener"><i class="ph-bold ph-seal-check"></i>Fiche Carif-Oref</a>`}</div></article>`).join('\n')}
+${top.map(c => `      <article class="tc rv"><div class="tc-h"><span class="tag-k">${c.type}</span>${c.statut ? `<span class="tc-n"><i class="ph-bold ph-bank"></i>${esc(c.statut)}</span>` : (c.formations || []).length > 1 ? '<span class="tc-n"><i class="ph-bold ph-stack"></i>Hygiène et permis</span>' : ''}</div><h3 class="tc-t">${esc(joli(c.nom))}</h3><div class="tc-v"><i class="ph ph-map-pin"></i>${esc(c.type === 'Hygiène alimentaire' ? `${ville(c.ville)} (${c.departement})` : c.ville.split(', ').map(ville).join(', '))}</div><div class="tc-l">${lienGoogle(c)}${c.type === 'Hygiène alimentaire' ? (c.source ? `<a href="${esc(c.source)}" target="_blank" rel="noopener"><i class="ph-bold ph-seal-check"></i>Arrêté${c.source_date ? ` du ${esc(c.source_date)}` : ''}</a>` : '') : `<a href="${esc(c.fiche)}" target="_blank" rel="noopener"><i class="ph-bold ph-seal-check"></i>Fiche Carif-Oref</a>`}</div></article>`).join('\n')}
     </div>
   </div>
 </section>` : ''}
@@ -220,7 +220,7 @@ ${top.map(c => `      <article class="tc rv"><div class="tc-h"><span class="tag-
     </div>
     ${depsPresents.length > 1 ? `<div class="flt rv" id="flt" role="group" aria-label="Filtrer par département"><button type="button" aria-pressed="true" data-dep="">Tous (${r.hygiene.length})</button>${depsPresents.map(d => `<button type="button" aria-pressed="false" data-dep="${d}">${esc(deps.get(d) || d)} (${r.hygiene.filter(c => c.departement === d).length})</button>`).join('')}</div>` : ''}
     <div class="lst" id="lst">
-${r.hygiene.map(c => `      <div class="li" data-dep="${c.departement}"><div><b>${esc(joli(c.nom))}</b><span>${esc(ville(c.ville))} (${c.departement})</span></div>${c.note != null ? `<em>${noteFr(c.note)} ★</em>` : ''}</div>`).join('\n')}
+${r.hygiene.map(c => `      <div class="li" data-dep="${c.departement}"><div><b>${esc(joli(c.nom))}</b><span>${esc(ville(c.ville))} (${c.departement})</span></div>${c.type ? `<em>${esc(c.type)}</em>` : ''}</div>`).join('\n')}
     </div>
     <div class="scs"><span class="scs-l">Source${r.sources_hygiene.length > 1 ? 's' : ''}</span>${r.sources_hygiene.map(s => chip(s.url, `arrêté${s.date ? ` du ${s.date}` : ''}`)).join('')}</div>
   </div>
@@ -234,7 +234,7 @@ ${r.hygiene.map(c => `      <div class="li" data-dep="${c.departement}"><div><b>
       <p class="intro">Formation de 7 heures, permis valable 10 ans. ${r.permis.length ? 'Organismes qui déclarent des sessions dans la région au catalogue public des Carif-Oref. Avant de payer, vérifie que l’organisme est agréé.' : 'Aucun organisme ne déclare de session dans la région pour l’instant. Le permis vaut pour toute la France : une région voisine convient.'}</p>
     </div>
     ${r.permis.length ? `<div class="pm">
-${r.permis.map(o => `      <div class="pm-c rv"><h3>${esc(joli(o.nom))}</h3><p>${esc(o.villes.map(ville).join(', '))}</p>${o.note != null ? `<span class="pm-n"><i class="ph-bold ph-star"></i> ${noteFr(o.note)} (${o.avis} avis Google)</span>` : ''}<a href="${esc(o.fiche)}" target="_blank" rel="noopener">Voir les sessions <i class="ph-bold ph-arrow-up-right"></i></a></div>`).join('\n')}
+${r.permis.map(o => `      <div class="pm-c rv"><h3>${esc(joli(o.nom))}</h3><p>${esc(o.villes.map(ville).join(', '))}</p><a href="${esc(o.fiche)}" target="_blank" rel="noopener">Voir les sessions <i class="ph-bold ph-arrow-up-right"></i></a></div>`).join('\n')}
     </div>` : `<a class="btn btn-y" href="${PERMIS}"><i class="ph-bold ph-wine"></i>Tout sur le permis</a>`}
   </div>
 </section>
