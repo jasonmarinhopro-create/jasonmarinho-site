@@ -25,6 +25,11 @@ jobs:
             | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);console.log("Durée",j.dureeMs,"ms, processeur occupé",j.occupeMs,"ms");for(const x of j.top||[])console.log(String(x.ms).padStart(7),"ms",x.f)})'
       - name: Depuis Internet (DNS publics et accès IPv4 / IPv6)
         run: |
+          for r in 8.8.8.8 1.1.1.1 9.9.9.9; do
+            echo "Résolveur $r : NS jasonmarinho.com = $(dig +short NS jasonmarinho.com @$r | tr '\n' ' ') MX = $(dig +short MX jasonmarinho.com @$r | tr '\n' ' ')"
+          done
+          echo "Zone OVH (dns17.ovh.net) : MX = $(dig +short MX jasonmarinho.com @dns17.ovh.net | tr '\n' ' ') A = $(dig +short A jasonmarinho.com @dns17.ovh.net)"
+          echo "Google (TXT) : $(dig +short TXT jasonmarinho.com @8.8.8.8 | grep -c google-site-verification) ligne(s) de vérification"
           for h in jasonmarinho.com www.jasonmarinho.com app.jasonmarinho.com guidhote.fr; do
             echo "$h A: $(dig +short $h A @8.8.8.8 | tr '\n' ' ') AAAA: $(dig +short $h AAAA @8.8.8.8 | tr '\n' ' ')"
             echo "  Vercel faisant autorité : $(dig +short $h A @ns1.vercel-dns.com | tr '\n' ' ')"
