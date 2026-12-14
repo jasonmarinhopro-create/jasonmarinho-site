@@ -4,14 +4,14 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-14 01:18 UTC.
+Mis à jour le 2026-12-14 01:44 UTC.
 
 - 2026-12-14 · carrousel · cloture-2026-ranger-papiers · FB pending · IG pending · stories FB pending IG pending · « Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures gagnées au printemps. »
-- 2026-12-13 · reel · megeve-saison-ski · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Megève ? La saison de ski commence. »
+- 2026-12-13 · reel · megeve-saison-ski · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Megève ? La saison de ski commence. »
 - 2026-12-12 · stories (4 écrans) · stories-creux-janvier · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Après les fêtes, janvier se vide / Trois réglages dès cette semaine / Relance tes anciens voyageurs  »
 - 2026-12-11 · carrousel · pros-offre-gratuit-ou-fondateur · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant deux façons d’entrer dans l’an »
 - 2026-12-10 · stories (4 écrans) · stories-cheque-cadeau-noel · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Et si ton logement finissait sous le sapin ? / Au tarif plein, sans remise / Sur le bon, écris clair »
-- 2026-12-09 · reel · reveillon-31-cadrer-soiree · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le 31 décembre, ton logement ne devient pas une salle des fêtes. »
+- 2026-12-09 · reel · reveillon-31-cadrer-soiree · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le 31 décembre, ton logement ne devient pas une salle des fêtes. »
 - 2026-12-08 · stories (4 écrans) · stories-menage-reims-fiche-gratuite · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Un hôte cherche une équipe de ménage à Reims / Ta fiche, gratuite / 39,98 € TTC par an, bloqué à vie »
 - 2026-12-07 · photo · photographe-statistiques-fiche · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? »
 - 2026-12-06 · carrousel · linge-draps-impeccables · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
