@@ -1,0 +1,35 @@
+# Design des pages du site vitrine (guidhote.fr)
+
+Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 14/12/2026 après la remarque de Jason sur les premières pages « Formations obligatoires » : « elles sont serrées pour des grands écrans », « c'est que de l'écrit, ça manque de vie et de fun comme sur le reste du site », « design moderne, effet wow, minimaliste et dans l'air du temps ».
+
+**Modèle à suivre : la page d'accueil** (`index.html`). Toute nouvelle page reprend ses mesures, pas celles des vieilles pages à colonne étroite (lexique, articles).
+
+## Mesures (relevées sur l'accueil)
+
+- **Largeur** : conteneur `.wrap{max-width:1240px;margin:0 auto;padding:0 40px}` (16 px sous 640 px). Jamais une colonne de texte de 920 px centrée sur toute la page : sur un écran de 1920 px, elle laisse deux grands vides (erreur du 14/12/2026).
+- **Sections** : `padding:96px 0` (56 px sur téléphone), qui alternent blanc, crème `#F7F8F4` et vert foncé `#003329`. Au moins une section sombre par page.
+- **Couleurs** : `--g:#004C3F --gd:#003329 --y:#FFD56B --yw:#FFF4D2 --cr:#F7F8F4 --td:#0F1A0D --tl:#4A5A47 --tf:#6B7A68 --ol:#556B2F --bd:#E3E8E0 --bd2:#D6DBD3 --chip:#F1F4EF`. Pastels des pastilles d'icône : `#E8F1EC` (vert), `#FFF4D2` (jaune), `#F5E9DF` (terre), `#EEF1EA` (sauge). Jamais de bleu ni de violet.
+- **Titres** : surtitre `.eyb` (12 px, majuscules, espacement .12em, `#556B2F`, jaune sur fond sombre) ; titre `.h2` en Fraunces 300, 46 px (32 px sur téléphone), une partie en italique verte (jaune sur fond sombre). Titre de page en Fraunces 300, `clamp(40px,5vw,64px)`.
+- **Cartes** : `border-radius:20px`, bord `1px solid #E3E8E0`, fond blanc, haut de carte coloré pastel avec une icône de 44 à 50 px dans un carré blanc arrondi (13 à 14 px). Survol : `translateY(-4px)` et ombre douce.
+- **Boutons** : hauteur 50 px, rayon 12 px, 15,5 px gras ; jaune (`--y` sur texte `--gd`) pour l'action principale, contour blanc sur fond sombre pour la seconde.
+
+## Ce qui donne l'« effet wow » (sans surcharger)
+
+- **Un en-tête en deux colonnes** : texte à gauche, un objet visuel ou utile à droite (outil interactif, carte imitée, maquette). Jamais un en-tête de texte seul.
+- **Des chiffres en grand** dans une bande de cartes qui chevauche le bas de l'en-tête (`margin-top:-44px`).
+- **Moins de paragraphes, plus de cartes** : une idée = une carte avec icône, titre court, 1 ou 2 phrases, pastilles de faits (durée, validité).
+- **Un petit outil** quand le sujet s'y prête (questions oui / non qui donnent un résultat immédiat).
+- **Apparition en fondu au défilement** : classe `.rv`, activée seulement si le JavaScript tourne (`html.rvjs`), sinon le contenu reste visible ; respecter `prefers-reduced-motion`.
+- **Sources** : en petites pastilles « Source » sous chaque bloc (`.sc`, nom du site, lien), et la liste complète repliée en bas de la FAQ. Les sources restent obligatoires, mais ne doivent pas alourdir la page.
+- **FAQ** : en deux colonnes (titre à gauche, questions à droite), bouton `+` rond qui tourne à l'ouverture.
+
+## Pièges
+
+- Icônes Phosphor : seules les variantes regular (`ph`), bold (`ph-bold`) et light existent sur le site. **Pas de `ph-fill`** (l'icône ne s'affiche pas).
+- `scripts/build-phosphor-subset.mjs` réécrit plus de 1 000 pages en local : ne pas le commiter, la mise en ligne le relance.
+- Grilles en `repeat(n,minmax(0,1fr))` qui passent à 2 puis 1 colonne (1100 et 640 px), voir `responsive.md`.
+- Ne jamais mettre deux cartes côte à côte dans la moitié d'une grille à deux colonnes : texte écrasé (vu le 14/12/2026).
+
+## Vérifier avant de pousser
+
+Captures à **1920, 1280 et 390 px** (pleine page et écran par écran), aucun défilement de côté (`scrollWidth` égal à la largeur), contenu visible jusqu'en bas, outils interactifs cliqués une fois sans erreur.
