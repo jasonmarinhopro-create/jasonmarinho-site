@@ -551,8 +551,9 @@ Belle saison à vous !`,
  * l'op `revendication_preparer`, et rien ne part tant que Jason n'a pas activé
  * la séquence (installée en pause). Deux e-mails au plus (J0, J+7), boutons
  * `[Libellé](lien)` et lien discret `[[Libellé]](lien)` (textToHtml).
- * Faits : fiche gratuite, première demande offerte, sans commission
- * (offre du 06/12/2026) ; seules les informations publiques sont affichées
+ * Faits : fiche gratuite, première demande offerte, sans commission ;
+ * Fondateur 39,98 € / an à vie pour les 20 premiers de chaque métier, puis
+ * 79,98 € (offre du 06/12/2026 ; places restantes le 14/12 : 11 photo, 15 ménage, 20 dépannage) ; seules les informations publiques sont affichées
  * (lib/revendication, docs/claude/fiches-non-revendiquees.md).
  */
 function revendication(audience: 'photographe' | 'menage' | 'depannage'): PlaybookSequence {
@@ -570,19 +571,21 @@ function revendication(audience: 'photographe' | 'menage' | 'depannage'): Playbo
         subject: 'Votre entreprise sur Guidhôte{ à ville}',
         body: `Bonjour {prenom},
 
-Je vous préviens en toute transparence : j'ai ajouté {entreprise} à la liste des ${liste}{ de ville} sur Guidhôte, le guide que j'ai créé pour aider les hôtes de location courte durée à trouver des pros de confiance près de chez eux.
+Je vous préviens en toute transparence : j'ai ajouté {entreprise} à la liste des ${liste}{ de ville} sur Guidhôte, le guide que j'ai créé pour aider les hôtes de location courte durée à trouver des pros de confiance.
 
-Seules des informations publiques y figurent : le nom de votre entreprise, votre activité et votre ville. Pas de photo, pas d'avis, pas de prix, pas de coordonnées : rien n'est inventé.
+Seules des informations publiques y figurent : nom, activité et ville. Rien n'est inventé.
 
-Cette fiche est la vôtre. Vous pouvez la compléter gratuitement (${contenu}) pour recevoir les demandes des hôtes en direct, sans commission. La première demande vous est offerte.
+Cette fiche est la vôtre, et vous avez le choix :
+- La compléter gratuitement (${contenu}) pour recevoir les demandes des hôtes, sans commission. La première vous est offerte.
+- Ou, si mon projet vous parle et que vous voulez le soutenir, prendre l'offre Fondateur : réservée aux 20 premiers, 39,98 € par an, prix bloqué à vie (au lieu de 79,98 €).
 
-[Compléter ma fiche gratuitement]({lien_fiche})
+[Voir ma fiche et choisir]({lien_fiche})
 
-Vous préférez ne pas y figurer ? Aucun souci : un clic suffit, elle disparaît tout de suite, sans justification.
+Vous préférez ne pas y figurer ? Un clic suffit, elle disparaît tout de suite.
 
 [[Retirer ma fiche]]({lien_retrait})
 
-Une question ? Répondez simplement à ce message, ou appelez-moi au ${OUTREACH_PHONE}.
+Une question ? Répondez à ce message ou appelez-moi au ${OUTREACH_PHONE}.
 
 Belle journée,`,
       },
@@ -593,9 +596,9 @@ Belle journée,`,
 
 Une seule relance, au cas où mon message serait passé inaperçu : la fiche {entreprise}{ à ville} attend toujours votre choix.
 
-La compléter est gratuit et sans engagement :
+La compléter est gratuit et sans engagement. Et si vous voulez soutenir le projet, l'offre Fondateur est encore ouverte aux 20 premiers : 39,98 € par an, prix bloqué à vie.
 
-[Compléter ma fiche]({lien_fiche})
+[Voir ma fiche]({lien_fiche})
 
 Ou la retirer en un clic :
 

@@ -1151,6 +1151,8 @@ function page(cfg, placesN) {
 
   // Départ : ?ville= préremplit (liens des e-mails et pages de ville)
   try { var q = new URLSearchParams(location.search); if (q.get('ville')) st.ville = q.get('ville').slice(0, 80); } catch (e) {}
+  // Fiche non revendiquée (14/12/2026) : ?nom= préremplit le nom de l'entreprise (ménage, dépannage), sans écraser une saisie
+  try { var qn = new URLSearchParams(location.search).get('nom'); if (qn && BIZ && !String(st.pseudo || '').trim()) st.pseudo = qn.slice(0, 100); } catch (e) {}
   try { history.replaceState({ s: 0 }, '', location.pathname + location.search); } catch (e) {}
   render(false);
 })();

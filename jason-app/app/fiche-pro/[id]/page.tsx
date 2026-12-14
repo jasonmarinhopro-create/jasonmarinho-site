@@ -45,7 +45,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
   const { fiche, parJeton } = trouve
   const m = METIERS[fiche.metier]
   const lib = LIBELLES_BLOC[fiche.metier]
-  const inscription = `${m.inscription}?ville=${encodeURIComponent(fiche.ville)}${parJeton ? `&revendication=${fiche.claim_token}` : ''}`
+  const inscription = `${m.inscription}?ville=${encodeURIComponent(fiche.ville)}&nom=${encodeURIComponent(fiche.nom)}${parJeton ? `&revendication=${fiche.claim_token}` : ''}`
   const pageVille = `https://guidhote.fr${m.pageVille(fiche.ville_slug)}`
 
   if (fiche.statut === 'retire' || ok === 'retire') {
@@ -89,7 +89,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
         {veutRetirer !== '1' && (
           <div style={s.choiceMain}>
             <div style={s.choiceTitle}>Compléter ma fiche, gratuitement</div>
-            <p style={s.choiceText}>Ajoutez vos photos, une présentation et votre zone pour recevoir les demandes des hôtes en direct, sans commission. La première demande vous est offerte.{parJeton ? '' : ' Votre SIRET sera vérifié auprès de l’INSEE pendant l’inscription.'}</p>
+            <p style={s.choiceText}>Ajoutez vos photos, une présentation et votre zone pour recevoir les demandes des hôtes en direct, sans commission. Vous choisissez ensuite votre formule : gratuite (la première demande vous est offerte), ou Fondateur, réservée aux 20 premiers de chaque métier, à 39,98 € par an avec un prix bloqué à vie au lieu de 79,98 €.{parJeton ? '' : ' Votre SIRET sera vérifié auprès de l’INSEE pendant l’inscription.'}</p>
             <a href={inscription} style={s.btn}>Compléter ma fiche</a>
           </div>
         )}
