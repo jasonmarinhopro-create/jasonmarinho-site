@@ -46,6 +46,11 @@
           "date": null
         },
         {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
+          "titre": "Quels sont les organismes de formation autorisés dont le siège social se situe en région Auvergne-Rh&ocirc;ne-Alpes ?",
+          "date": null
+        },
+        {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
           "titre": "Introduire des produits bio et locaux en restauration commerciale",
           "date": null
@@ -62,6 +67,26 @@
         }
       ],
       "documents": [
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "texte": "arr&ecirc;té n&deg;2026/02-15 du 11 février 2026",
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
+          "sha256": "6cdf915a8178720e264f858692decb7dea6560c2399c953902da45943583d37a",
+          "octets": 1094250,
+          "ocr": 8,
+          "fichier": "auvergne-rhone-alpes/2025_11_arrete.pdf.txt",
+          "lignes": 353
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf",
+          "texte": "Arr&ecirc;té n&deg; 2026/06-36 du 12 juin 2026",
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
+          "sha256": "b2c064e68959d9dc5b026b6a3fb45627edd0daaa0d4b9e7bce85e83e001ef537",
+          "octets": 279500,
+          "ocr": 3,
+          "fichier": "auvergne-rhone-alpes/hya_lai_2026_arrete.pdf.txt",
+          "lignes": 69
+        },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_annexe_i_ha_demande_autorisation.pdf",
           "texte": "la demande d’autorisation à dispenser la formation",
@@ -88,6 +113,16 @@
           "octets": 8833709,
           "fichier": "auvergne-rhone-alpes/cci-reduction-gaspillage-alimentaire-restauration-commerciale_2018_cle4bbe81.pdf.txt",
           "lignes": 743
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "texte": "Liste récapitulative des organismes de formation",
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
+          "sha256": "50f714c709f3e13e304b6a5186c6dce186c95afdaeea9638707e0bb451f9b03d",
+          "octets": 1296440,
+          "ocr": 6,
+          "fichier": "auvergne-rhone-alpes/liste_of_hya_internet.pdf.txt",
+          "lignes": 334
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/annexe_iii_ha_scenario_pedagogique.pdf",
@@ -128,23 +163,16 @@
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/JEMELANCE_RESTO_bio_cle8e55e7.pdf",
           "texte": "JEMELANCE_RESTO_bio (pdf - 270.3 kio)",
-          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
-          "sha256": "61712a4ae6664dc9e3f2575dce9ca0c59079330a25c465bad7ac9405e98e28a5",
-          "octets": 276742,
-          "fichier": "auvergne-rhone-alpes/JEMELANCE_RESTO_bio_cle8e55e7.pdf.txt",
-          "lignes": 70
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html"
         },
         {
           "url": "http://media.bioconvergence.org/filer_public/98/2e/982e2139-5fb3-42ab-9829-8c14ae6de0bb/capitalisation-recueil_def.pdf",
           "texte": "ici",
-          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
-          "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
-          "octets": 114,
-          "extraction": "Error: Command failed: pdftotext -layout /tmp/auvergne-rhone-alpes-capitalisation-recueil_def.pdf -\nSyntax Warning: May "
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html"
         }
       ],
       "erreurs": [],
-      "nouveaux": 1
+      "nouveaux": 3
     },
     "provence-alpes-cote-d-azur": {
       "region": "provence-alpes-cote-d-azur",
@@ -200,7 +228,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "nouvelle-aquitaine": {
       "region": "nouvelle-aquitaine",
@@ -243,6 +271,17 @@
         }
       ],
       "documents": [
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/irecontenu/telechargement/139247/1015354/file/recueil-r75-2026-210-recueil-des-actes-administratifs.pdf",
+          "texte": "Recueil des actes administratifs : recueil-r75-2026-210-recueil-des-actes-administratifs.pdf",
+          "page": null,
+          "recueil": true,
+          "sha256": "94995540626b05a1e95e5ec32c7328b0fc797d497b54ea564a07c6616ac45953",
+          "octets": 3424792,
+          "pages_gardees": 0,
+          "fichier": "nouvelle-aquitaine/recueil-r75-2026-210-recueil-des-actes-administratifs.pdf.txt",
+          "lignes": 1
+        },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf",
           "texte": "fixé par l’arr&ecirc;té du 30 juin 2026",
@@ -315,7 +354,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 1
     },
     "grand-est": {
       "region": "grand-est",
@@ -487,8 +526,8 @@
           "url": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
           "texte": "2-hygiène alimentaire - liste des organismes de formation",
           "page": "https://draaf.occitanie.agriculture.gouv.fr/formation-en-hygiene-alimentaire-r1689.html",
-          "sha256": "5494177034f6e575ad13cf739afa00f845cc2a3959f32a4e0a4330fd873d4a76",
-          "octets": 38976,
+          "sha256": "0c8f53c823545f89650c947552d7f1e52753d57a5e3d21325a8b001944eace2f",
+          "octets": 38650,
           "fichier": "occitanie/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html.txt",
           "lignes": 1
         },
@@ -578,7 +617,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 2
+      "nouveaux": 1
     },
     "pays-de-la-loire": {
       "region": "pays-de-la-loire",
@@ -635,8 +674,8 @@
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
           "texte": "Hygiène alimentaire en restauration commerciale : actualisation au 23 juillet 2026 de la liste des organismes de formation autorisés en Pays de la (&hellip;)",
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
-          "sha256": "51cba95a4df651769c8d1c4174ecc573f9e60e5e267c40d4e35825cbb4d81eed",
-          "octets": 41600,
+          "sha256": "5dd73f00b9994dbde9d01fcbca7074b1857ef85f36af6ce21c6eb45e937b5470",
+          "octets": 41940,
           "fichier": "pays-de-la-loire/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html.txt",
           "lignes": 1
         },
@@ -827,7 +866,11 @@
           "texte": "Recueil des actes administratifs : Recueil n°388 du 28 septembre 2026.pdf",
           "page": null,
           "recueil": true,
-          "statut": 404
+          "sha256": "c7948391acac70ecf488f4400d9193954a70e722edbb0d1b9471954e8e3fbe81",
+          "octets": 19801169,
+          "pages_gardees": 0,
+          "fichier": "hauts-de-france/Recueil_n_388_du_28_septembre_2026.pdf.txt",
+          "lignes": 1
         },
         {
           "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_12_fevrier_2024.pdf",
@@ -1088,7 +1131,7 @@
       "erreurs": [
         "page 0"
       ],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "corse": {
       "region": "corse",
@@ -1213,7 +1256,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 2
+      "nouveaux": 0
     },
     "bourgogne-franche-comte": {
       "region": "bourgogne-franche-comte",
@@ -1246,25 +1289,37 @@
           "texte": "Recueil des actes administratifs : recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf",
           "page": null,
           "recueil": true,
-          "statut": 404
+          "sha256": "17e14863b20b4012fcd26038142da50441c0ba5387921252c12a951532ac632b",
+          "octets": 8063143,
+          "pages_gardees": 0,
+          "fichier": "bourgogne-franche-comte/recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf.txt",
+          "lignes": 1
         },
         {
           "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/141665/1030186/file/recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf",
           "texte": "Recueil des actes administratifs : recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf",
           "page": null,
           "recueil": true,
-          "statut": 404
+          "sha256": "ede2e3d61dc3bc75a8839de9ea1cc08d42b4889f29b15a036ba5bf9815dd3a97",
+          "octets": 2930296,
+          "pages_gardees": 0,
+          "fichier": "bourgogne-franche-comte/recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf.txt",
+          "lignes": 1
         },
         {
           "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/142156/1033508/file/recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf",
           "texte": "Recueil des actes administratifs : recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf",
           "page": null,
           "recueil": true,
-          "statut": 404
+          "sha256": "8abe9c7af4d61c3b44da7d67d69cb8aa4cf76a86983f410dbfe409ee01504972",
+          "octets": 2193009,
+          "pages_gardees": 0,
+          "fichier": "bourgogne-franche-comte/recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf.txt",
+          "lignes": 1
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 3
     },
     "centre-val-de-loire": {
       "region": "centre-val-de-loire",

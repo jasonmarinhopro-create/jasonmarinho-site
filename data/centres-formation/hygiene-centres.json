@@ -6,9 +6,697 @@
   },
   "regions": {
     "auvergne-rhone-alpes": {
-      "source": null,
-      "centres": [],
-      "a_verifier": []
+      "source": {
+        "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+        "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
+        "intitule": "arr&ecirc;té n&deg;2026/02-15 du 11 février 2026",
+        "sha256": "6cdf915a8178720e264f858692decb7dea6560c2399c953902da45943583d37a",
+        "ocr": true,
+        "recueil": false
+      },
+      "centres": [
+        {
+          "nom": "ESRP La Mothe ASSOCIATION MARIE ANGE CARLOTTI",
+          "siret": "83508624000016",
+          "adresse": "La Mothe  LOUROUX HODEMENT",
+          "code_postal": "03190",
+          "ville": "LOUROUX HODEMENT",
+          "confiance": 80,
+          "personne_physique": false
+        },
+        {
+          "nom": "AGRO CONSULT' SUD",
+          "siret": "79336822600015",
+          "adresse": "PLACE DU CHATEAU 115",
+          "code_postal": "07400",
+          "ville": "ALBA LA ROMAINE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "QHSE CONCEPT",
+          "siret": "50187658500016",
+          "adresse": "VILLAGE D'ENTREPRISES ZA DU ROZIER-COREN",
+          "code_postal": "15100",
+          "ville": "ST FLOUR",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ALORS FORMATION",
+          "siret": "84094101700047",
+          "adresse": "40 RUE FERDINAND DE LESSEPS",
+          "code_postal": "26000",
+          "ville": "VALENCE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "Madame SELOME CECILE ATINSOUNON",
+          "siret": "90295573100010",
+          "adresse": "28  RUE DES 3 CAPITAINES",
+          "code_postal": "26400",
+          "ville": "CREST",
+          "confiance": 75,
+          "personne_physique": true
+        },
+        {
+          "nom": "ECOLE NATIONALE SUPERIEURE D'ARCHITECTURE DE SAINT-ETIENNE",
+          "siret": "19421614900014",
+          "adresse": "1 RUE BUISSON",
+          "code_postal": "42000",
+          "ville": "ST ETIENNE",
+          "confiance": 67,
+          "personne_physique": false
+        },
+        {
+          "nom": "FOREZ INSERTION FORMATION CONSEIL",
+          "siret": "79080053600068",
+          "adresse": "2 RUE DU MOULIN PAILLASSON",
+          "code_postal": "42300",
+          "ville": "ROANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "MIRADO COMPETENCES",
+          "siret": "98307220800025",
+          "adresse": "1  RUE FRANCOIS POUTIGNAT",
+          "code_postal": "42300",
+          "ville": "ROANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "JRT FORMATION",
+          "siret": "84386691400016",
+          "adresse": "228 PLACE DES TILLEULS",
+          "code_postal": "42380",
+          "ville": "ABOEN",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CENTRE NATIONAL DE FORMATIONS",
+          "siret": "91484777700028",
+          "adresse": "17  AVENUE DE L'INDUSTRIE",
+          "code_postal": "42390",
+          "ville": "VILLARS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "WESFORD CLERMONT-FERRAND",
+          "siret": "51941211800043",
+          "adresse": "20 RUE BARRIERE DE JAUDE CARRE JAUDE",
+          "code_postal": "63000",
+          "ville": "CLERMONT FERRAND",
+          "confiance": 67,
+          "personne_physique": false
+        },
+        {
+          "nom": "C.R.E.F.A.D. AUVERGNE",
+          "siret": "34963817100034",
+          "adresse": "65 BOULEVARD COTE BLATIN L'ECHAPPEE BELLE",
+          "code_postal": "63000",
+          "ville": "CLERMONT FERRAND",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "PERFHOMME CLERMONT-FERRAND",
+          "siret": "48408317500071",
+          "adresse": "1  RUE KEPLER 1-3-IMMEUBLE LE KEPLER",
+          "code_postal": "63100",
+          "ville": "CLERMONT FERRAND",
+          "confiance": 67,
+          "personne_physique": false
+        },
+        {
+          "nom": "FORMATIONS ET CONSEILS",
+          "siret": "85208572900022",
+          "adresse": "10  RUE DES PAPETERIES",
+          "code_postal": "63300",
+          "ville": "THIERS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "TERANA",
+          "siret": "13002163700017",
+          "adresse": "20 RUE AIME RUDEL - BP 42 SITE DE MARMILHAT",
+          "code_postal": "63370",
+          "ville": "LEMPDES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "REFORMATION",
+          "siret": "90386038500017",
+          "adresse": "4 RUE DE LA REPUBLIQUE",
+          "code_postal": "69001",
+          "ville": "LYON 01",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "LYON FORMATIONS",
+          "siret": "80523524900036",
+          "adresse": "01 PLACE GENSOUL",
+          "code_postal": "69002",
+          "ville": "LYON 02",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "RHB CONSULTANTS",
+          "siret": "53890659500029",
+          "adresse": "18 rue des remparts d'Ainay",
+          "code_postal": "69002",
+          "ville": "LYON 02",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "AIDORESTO",
+          "siret": "89534079200012",
+          "adresse": "129 RUE SERVIENT TOUR PART DIEU",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "B ET D CONSULTING - FORMASSUR",
+          "siret": "75401036100022",
+          "adresse": "27 rue Maurice Flandin",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "DEVICTIO",
+          "siret": "49829500500033",
+          "adresse": "12 PLACE BIR HAKEIM",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "BUSINESS FORMATION CONSEIL LYON",
+          "siret": "89249559900011",
+          "adresse": "77 RUE MAURICE FLANDIN LOTISSEMENT LACASSAGNE",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 67,
+          "personne_physique": false
+        },
+        {
+          "nom": "OPTIMIZ CONSULTING",
+          "siret": "97802591400018",
+          "adresse": "12  RUE DE LA PART-DIEU",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "INTELIXA",
+          "siret": "98334803800016",
+          "adresse": "5  RUE DE JERICHO",
+          "code_postal": "69009",
+          "ville": "LYON 09",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ASSOCIATION POLE PIXEL",
+          "siret": "81305050700017",
+          "adresse": "24  RUE EMILE DECORPS",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "NOVALEC SODEX FORMATION",
+          "siret": "96050555000033",
+          "adresse": "72 RUE D'ALSACE",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "VGC",
+          "siret": "52878441600018",
+          "adresse": "6 RUE PIERRE JOSEPH PROUDHON",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "DES SAVEURS ET DES AILES",
+          "siret": "90788655000017",
+          "adresse": "4  ALLEE DU TEXTILE",
+          "code_postal": "69120",
+          "ville": "VAULX EN VELIN",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "BEL&JI SERVICES",
+          "siret": "92772442700012",
+          "adresse": "25  RUE DU 11 NOVEMBRE 1918 ALLEE 1",
+          "code_postal": "69320",
+          "ville": "FEYZIN",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "IDOINE TRANSACTION CONSEIL",
+          "siret": "87923872300016",
+          "adresse": "15 BD DES VERGERS",
+          "code_postal": "69630",
+          "ville": "CHAPONOST",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ACOSET",
+          "siret": "48784286600039",
+          "adresse": "662 RUE DES JONCHERES BATIMENT I",
+          "code_postal": "69730",
+          "ville": "GENAY",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ECOLE DES COMPETENCES",
+          "siret": "95239522600014",
+          "adresse": "48 RUE DU DAUPHINE",
+          "code_postal": "69800",
+          "ville": "ST PRIEST",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "TCI RHONE-ALPES",
+          "siret": "83339188100012",
+          "adresse": "451 ROUTE DE CURIENNE",
+          "code_postal": "73230",
+          "ville": "BARBY",
+          "confiance": 67,
+          "personne_physique": false
+        },
+        {
+          "nom": "OURAGAN FORMATION",
+          "siret": "40818282200051",
+          "adresse": "11, Avenue des Vieux Moulins",
+          "code_postal": "74000",
+          "ville": "ANNECY",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ENILV ECOLE NATIONALE DES INDUSTRIES DU LAIT ET VIANDES",
+          "siret": "19740927900019",
+          "adresse": "212 AV ANATOLE FRANCE CS30141",
+          "code_postal": "74800",
+          "ville": "LA ROCHE SUR FORON",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "SP FORMATION CONSEIL",
+          "siret": "89317296500020",
+          "adresse": "5  RUE DU BULLOZ ANNECY LE VIEUX",
+          "code_postal": "74940",
+          "ville": "ANNECY",
+          "confiance": 100,
+          "personne_physique": false
+        }
+      ],
+      "a_verifier": [
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel — BP 45 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42380",
+          "texte_lu": "RER FARISES 42380 LATOURETTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69001",
+          "texte_lu": "ACFAL FORMATION ; 69001 LYON |",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "ons énisisitiouns 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "07260",
+          "texte_lu": "AIME ASSOCIATION 07260 IOYEUSE .",
+          "candidats": []
+        },
+        {
+          "code_postal": "69680",
+          "texte_lu": "| ALERTIS FORMATION 69680 CHASSIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "DEMMRERE 69120 VAUX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "74650",
+          "texte_lu": "ANTEO RESTAURATION 74650 CHAVANOD",
+          "candidats": []
+        },
+        {
+          "code_postal": "69008",
+          "texte_lu": "ASNANE VASISE _— . _____|69008 LYON Ce",
+          "candidats": []
+        },
+        {
+          "code_postal": "38440",
+          "texte_lu": "VALLON-BONNEVAUX 38440 SAINT-JEAN-DE-BOURNAY",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "AIN 1 | 69800 SAINT PRIEST |",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42600",
+          "texte_lu": "CAMPUS AGRONOVA 42600 PRECIEUX |",
+          "candidats": []
+        },
+        {
+          "code_postal": "07500",
+          "texte_lu": "CAP snnhaemns CONSEIL 07500 GUILHERAND-GRANGES ”",
+          "candidats": []
+        },
+        {
+          "code_postal": "74600",
+          "texte_lu": "74600 ANNECY .",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "74000",
+          "texte_lu": "[74000 ANNECY _",
+          "candidats": []
+        },
+        {
+          "code_postal": "26000",
+          "texte_lu": "CCI DROME 26000 VALENCE ;",
+          "candidats": []
+        },
+        {
+          "code_postal": "15000",
+          "texte_lu": "CCI DU CANTAL - LE CAMPUS 15000 AURILLAC",
+          "candidats": []
+        },
+        {
+          "code_postal": "38000",
+          "texte_lu": "CCI FORMATION-CFA sise (38000 GRENOBLE |",
+          "candidats": []
+        },
+        {
+          "code_postal": "43750",
+          "texte_lu": "a ___|43750 VALS-PRES-LE-PUY Fr",
+          "candidats": []
+        },
+        {
+          "code_postal": "42160",
+          "texte_lu": "ÉRSIVS 42160 ANDREZIEUX-BOUTHEON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38880",
+          "texte_lu": "CENTRE APRAT 38880 AUTRANS-MEAUDRE EN VERCORS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "ET DE PROMOTION AGRICOLE - Lempdes 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63570",
+          "texte_lu": "PEMMNDE | : [63570 AUZAT LA COMBELLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01960",
+          "texte_lu": "| : 01960 PERRONAS -",
+          "candidats": []
+        },
+        {
+          "code_postal": "26700",
+          "texte_lu": "FAGEETOIÈNE 26700 PIERRELATTE |",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "FOOD MOOD ACADEMY 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "FORMA QHRE . 69800 SAINT-PRIEST ——",
+          "candidats": []
+        },
+        {
+          "code_postal": "69600",
+          "texte_lu": "POMNESRE 70 69600 OULLINS PIERRE BENITE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69570",
+          "texte_lu": "CREVER 69570 DARDILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "LYCEE GENERAL HONORE D'URFE 42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38100",
+          "texte_lu": "GRETA DE GRENOBLE : 38100 GRENOBLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38307",
+          "texte_lu": "GRÈTA dé , ___ [38307 BOURGOIN JALLIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69290",
+          "texte_lu": "HS TOPE 69290 ST GENIS LES OLLIERES —",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "MOEE 69003 1voN",
+          "candidats": []
+        },
+        {
+          "code_postal": "03000",
+          "texte_lu": "l'Allier 1F103 : 03000 AVERMES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69130",
+          "texte_lu": "69130 ECULLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "RASEMN 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38240",
+          "texte_lu": "AEPAUAS! 38240 MEYLAN on …",
+          "candidats": []
+        },
+        {
+          "code_postal": "07000",
+          "texte_lu": "su di 07000 PRIVA |",
+          "candidats": []
+        },
+        {
+          "code_postal": "01600",
+          "texte_lu": "SALAKO (HOUNKONNOU) DJONA 01600 MASSIEUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "43200",
+          "texte_lu": "TECHNOLOGIQUE, ET PROFESSIONNEL 43200 NO AUS",
+          "candidats": []
+        },
+        {
+          "code_postal": "42000",
+          "texte_lu": "SEM AGAMENT 42000 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38430",
+          "texte_lu": "MGX CONTRÔLE 38430 MOIRANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "38480",
+          "texte_lu": "CARS 38480 PRESSINS E———_- Net",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "MF FREMA 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69007",
+          "texte_lu": "NINKASI ENTREPRISES 69007 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38330",
+          "texte_lu": "ALPRECO 38330 MONTBONNOT ST MARTIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "NOVINSTITU 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69009",
+          "texte_lu": "Lg sie 69009 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "SRSTIER, A 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "62500",
+          "texte_lu": "ODEO PNR EMA CEMATEN 62500 BRON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "MEEUS 69120 VAUX EN VELIN —",
+          "candidats": []
+        },
+        {
+          "code_postal": "01250",
+          "texte_lu": "01250 CEYZERIAT",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "OPLURIEL FORMATION 69120 VAULX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "PER CARMEN 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "74200",
+          "texte_lu": "PRORECER 74200 THONON-LES-BAINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "69780",
+          "texte_lu": "PURITY INVEST 69780 MOINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69006",
+          "texte_lu": "SGI SERVICE ET CONSEILS 69006 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38100",
+          "texte_lu": "RAS 38100 GRENOBLE rie",
+          "candidats": []
+        },
+        {
+          "code_postal": "69760",
+          "texte_lu": "PHARES 69760 LIMONEST",
+          "candidats": []
+        },
+        {
+          "code_postal": "26600",
+          "texte_lu": "SNIÉL TRANS 26600 TAIN L'HERMITAGE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69320",
+          "texte_lu": "AA ME 69320 FEYZIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        }
+      ]
     },
     "provence-alpes-cote-d-azur": {
       "source": {
