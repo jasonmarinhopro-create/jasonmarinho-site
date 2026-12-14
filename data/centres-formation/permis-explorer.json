@@ -1,4 +1,361 @@
 {
+  "outils": [
+    {
+      "url": "https://www.intercariforef.org/outils/donnees",
+      "statut": 200,
+      "texte": [
+        "France compétences",
+        "Agefiph",
+        "Recherche",
+        "Nous contacter",
+        "LinkedIn - Ouvre dans un nouvel onglet",
+        "YouTube - Ouvre dans un nouvel onglet",
+        "Accueil",
+        "Je recherche des données",
+        "Je recherche des données",
+        "Tous les outils RCO liés aux données emploi-formation.",
+        "Bienvenue sur la page d'accès aux outils nationaux traitant des données pour l'analyse emploi-formation sur les territoires.",
+        "Trois entrées à votre disposition :",
+        "la datavisualisation Octopilot facilite l'identification l'identification des enjeux autour d'un métier et les pistes d'action (orientation, attractivité, formation) ;",
+        "les tableaux de bord thématiques exposent des données emploi-formation sur des problématiques précises ;",
+        "l'entrepôt de données Octopilot centralise en un lieu unique, l'ensemble des données statistiques et référentiels indispensables à l'analyse emploi-formation ;",
+        "Pour en savoir plus sur les outils proposés par RCO, visitez notre page Présentation des outils .",
+        "Datavisualisation Octopilot",
+        "Identifiez les écarts entre besoins en emploi et personnes formées",
+        "En savoir plus",
+        "Tableaux de bord thématiques",
+        "Accédez aux tableaux de bord emploi-formation",
+        "En savoir plus",
+        "Accès à l’entrepôt de données",
+        "Consultez ou extrayez des données selon votre profil",
+        "En savoir plus",
+        "Nous contacter",
+        "LinkedIn - Ouvre dans un nouvel onglet",
+        "YouTube - Ouvre dans un nouvel onglet",
+        "Flux RSS - Ouvre dans un nouvel onglet",
+        "Nos missions",
+        "Qui sommes-nous?",
+        "Nos missions",
+        "Notre gouvernance",
+        "Notre organisation",
+        "Notre actualité",
+        "Nos outils",
+        "Présentation des outils",
+        "Je recherche un organisme de formation",
+        "Je recherche une certification",
+        "Je recherche une formation",
+        "Je recherche des données",
+        "Je recherche des ressources",
+        "Outils pour développeurs",
+        "Notre réseau",
+        "Le réseau des Carif-Oref",
+        "Leurs missions",
+        "Référencement de l'offre de formation",
+        "Référencement des plateaux techniques",
+        "Leurs actualités",
+        "Nos collaborations",
+        "Onemev",
+        "OPCO",
+        "France compétences",
+        "Agefiph",
+        "©2026 · Association Intercariforef · Réseau des Carif-Oref · Tous droits réservés",
+        "Conditions générales d'utilisation",
+        "Mentions légales",
+        "Accessibilité : totalement conforme"
+      ],
+      "liens": [
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": ""
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+          "texte": "Je recherche un organisme de formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+          "texte": "Je recherche une certification"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+          "texte": "Je recherche une formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees",
+          "texte": "Je recherche des données"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/ressources",
+          "texte": "Je recherche des ressources"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/developpeurs",
+          "texte": "Outils pour développeurs"
+        },
+        {
+          "url": "https://www.intercariforef.org/recherche",
+          "texte": "Recherche"
+        },
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": "Accueil"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees/dataviz-octopilot",
+          "texte": "En savoir plus"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees/tableaux-de-bord",
+          "texte": "En savoir plus"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees/entrepot",
+          "texte": "En savoir plus"
+        },
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": ""
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+          "texte": "Je recherche un organisme de formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+          "texte": "Je recherche une certification"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+          "texte": "Je recherche une formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees",
+          "texte": "Je recherche des données"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/ressources",
+          "texte": "Je recherche des ressources"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/developpeurs",
+          "texte": "Outils pour développeurs"
+        },
+        {
+          "url": "https://www.intercariforef.org/cgu",
+          "texte": "Conditions générales d'utilisation"
+        },
+        {
+          "url": "https://www.intercariforef.org/mentions-legales",
+          "texte": "Mentions légales"
+        },
+        {
+          "url": "https://www.intercariforef.org/accessibilite",
+          "texte": "Accessibilité : totalement conforme"
+        }
+      ]
+    },
+    {
+      "url": "https://www.intercariforef.org/outils/developpeurs",
+      "statut": 200,
+      "texte": [
+        "France compétences",
+        "Agefiph",
+        "Recherche",
+        "Nous contacter",
+        "LinkedIn - Ouvre dans un nouvel onglet",
+        "YouTube - Ouvre dans un nouvel onglet",
+        "Accueil",
+        "Outils pour développeurs",
+        "Outils pour développeurs",
+        "Bienvenue sur la page d'accès aux outils nationaux dédiés aux développeurs.",
+        "Six entrées à votre disposition :",
+        "l'API de QuiForme, le référentiel des établissements de formation et des centres de formation des apprentis ;",
+        "l'API de Certif Info, un référentiel national de certifications ;",
+        "l'API d'Offre Info, la base de l'offre de formation professionnelle, continue et en apprentissage ;",
+        "l'API du Kit apprentissage, la table de passage qui fait le lien entre le code diplôme de l'Éducation nationale et le code RNCP de France compétences ;",
+        "l'accès au catalogue complet des formations en apprentissage ;",
+        "l'accès au site de Lhéo, le Langage harmonisé d'échange d'informations sur l'offre de formation.",
+        "Pour en savoir plus sur les outils proposés par RCO, visitez notre page Présentation des outils .",
+        "API QuiForme",
+        "Accédez à la documentation complète de l’API de QuiForme pour les développeurs",
+        "Aller vers la documentation - Ouvre dans un nouvel onglet",
+        "API Certif Info",
+        "Accédez à la documentation complète de l’API de Certif Info pour les développeurs",
+        "Aller vers la documentation - Ouvre dans un nouvel onglet",
+        "API Offre Info",
+        "Accédez à la documentation complète de l’API d’Offre Info pour les développeurs",
+        "Aller vers la documentation - Ouvre dans un nouvel onglet",
+        "API Kit apprentissage",
+        "Accédez à la documentation complète de l’API du Kit apprentissage pour les développeurs",
+        "Aller vers la documentation - Ouvre dans un nouvel onglet",
+        "API Catalogue apprentissage",
+        "Accédez à la documentation complète de l’API du catalogue apprentissage",
+        "Aller vers la documentation - Ouvre dans un nouvel onglet",
+        "Lhéo",
+        "Consultez le site de référence du Langage harmonisé d’échange d’informations sur l’offre de formation",
+        "Aller vers le site - Ouvre dans un nouvel onglet",
+        "Nous contacter",
+        "LinkedIn - Ouvre dans un nouvel onglet",
+        "YouTube - Ouvre dans un nouvel onglet",
+        "Flux RSS - Ouvre dans un nouvel onglet",
+        "Nos missions",
+        "Qui sommes-nous?",
+        "Nos missions",
+        "Notre gouvernance",
+        "Notre organisation",
+        "Notre actualité",
+        "Nos outils",
+        "Présentation des outils",
+        "Je recherche un organisme de formation",
+        "Je recherche une certification",
+        "Je recherche une formation",
+        "Je recherche des données",
+        "Je recherche des ressources",
+        "Outils pour développeurs",
+        "Notre réseau",
+        "Le réseau des Carif-Oref",
+        "Leurs missions",
+        "Référencement de l'offre de formation",
+        "Référencement des plateaux techniques",
+        "Leurs actualités",
+        "Nos collaborations",
+        "Onemev",
+        "OPCO",
+        "France compétences",
+        "Agefiph",
+        "©2026 · Association Intercariforef · Réseau des Carif-Oref · Tous droits réservés",
+        "Conditions générales d'utilisation",
+        "Mentions légales",
+        "Accessibilité : totalement conforme"
+      ],
+      "liens": [
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": ""
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+          "texte": "Je recherche un organisme de formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+          "texte": "Je recherche une certification"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+          "texte": "Je recherche une formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees",
+          "texte": "Je recherche des données"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/ressources",
+          "texte": "Je recherche des ressources"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/developpeurs",
+          "texte": "Outils pour développeurs"
+        },
+        {
+          "url": "https://www.intercariforef.org/recherche",
+          "texte": "Recherche"
+        },
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": "Accueil"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://api-quiforme-v2.intercariforef.org/docs",
+          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://api-certifinfo.intercariforef.org/docs",
+          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://api-offreinfo.intercariforef.org/docs",
+          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://api-kit-apprentissage.intercariforef.org/docs",
+          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://catalogue-apprentissage.intercariforef.org/api/docs",
+          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://lheo.gouv.fr/",
+          "texte": "Aller vers le site - Ouvre dans un nouvel onglet"
+        },
+        {
+          "url": "https://www.intercariforef.org/",
+          "texte": ""
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/presentation",
+          "texte": "Présentation des outils"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+          "texte": "Je recherche un organisme de formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+          "texte": "Je recherche une certification"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+          "texte": "Je recherche une formation"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/donnees",
+          "texte": "Je recherche des données"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/ressources",
+          "texte": "Je recherche des ressources"
+        },
+        {
+          "url": "https://www.intercariforef.org/outils/developpeurs",
+          "texte": "Outils pour développeurs"
+        },
+        {
+          "url": "https://www.intercariforef.org/cgu",
+          "texte": "Conditions générales d'utilisation"
+        },
+        {
+          "url": "https://www.intercariforef.org/mentions-legales",
+          "texte": "Mentions légales"
+        },
+        {
+          "url": "https://www.intercariforef.org/accessibilite",
+          "texte": "Accessibilité : totalement conforme"
+        }
+      ]
+    }
+  ],
   "releve": "2026-12-14",
   "certification": "https://www.intercariforef.org/formations/permis-dexploitation-pour-les-loueurs-de-chambres-dhotes/certification-87833.html",
   "recherche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833",
