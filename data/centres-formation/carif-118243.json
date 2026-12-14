@@ -1,0 +1,776 @@
+{
+  "releve": "2026-12-14",
+  "certification": {
+    "numero": "118243",
+    "titre": "Premiers secours citoyen",
+    "url": "https://www.intercariforef.org/formations/certification-118243.html"
+  },
+  "source": {
+    "titre": "Catalogue public des Carif-Oref, export CSV par région",
+    "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243"
+  },
+  "exemple": {
+    "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+    "liens_externes": [
+      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
+      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw",
+      "LinkedIn - Ouvre dans un nouvel onglet -> https://www.linkedin.com/company/reseau-des-carif-oref/",
+      "YouTube - Ouvre dans un nouvel onglet -> https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw"
+    ]
+  },
+  "organismes": [
+    {
+      "nom": "NAUTISURF ST MALO",
+      "region": "Bretagne",
+      "lieux": [
+        {
+          "departement": "35",
+          "ville": "Saint-Malo"
+        }
+      ],
+      "sessions": 21,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen - PSC",
+          "form": "06_1603376F",
+          "action": "06_2031361S",
+          "session": "2031361S",
+          "debut": "21/11/2026",
+          "fin": "21/11/2026",
+          "ville": "Saint-Malo"
+        },
+        {
+          "titre": "Premiers Secours Citoyen - PSC",
+          "form": "06_1603376F",
+          "action": "06_2031362S",
+          "session": "2031362S",
+          "debut": "12/12/2026",
+          "fin": "12/12/2026",
+          "ville": "Saint-Malo"
+        },
+        {
+          "titre": "Premiers Secours Citoyen - PSC",
+          "form": "06_1603376F",
+          "action": "06_2390230S",
+          "session": "2390230S",
+          "debut": "20/02/2027",
+          "fin": "20/02/2027",
+          "ville": "Saint-Malo"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "SC Formation Prévention Secours",
+      "region": "Hauts-de-France",
+      "lieux": [
+        {
+          "departement": "59",
+          "ville": "Valenciennes"
+        }
+      ],
+      "sessions": 21,
+      "offres": [
+        {
+          "titre": "PSC1 - PSC : Prévention Secours Civique de niveau 1 - Premiers Secours Citoyens",
+          "form": "20_1241770",
+          "action": "20_403672S",
+          "session": "403672S",
+          "debut": "14/11/2026",
+          "fin": "14/11/2026",
+          "ville": "Valenciennes"
+        },
+        {
+          "titre": "PSC1 - PSC : Prévention Secours Civique de niveau 1 - Premiers Secours Citoyens",
+          "form": "20_1241770",
+          "action": "20_403673S",
+          "session": "403673S",
+          "debut": "05/12/2026",
+          "fin": "05/12/2026",
+          "ville": "Valenciennes"
+        },
+        {
+          "titre": "PSC1 - PSC : Prévention Secours Civique de niveau 1 - Premiers Secours Citoyens",
+          "form": "20_1241770",
+          "action": "20_403674S",
+          "session": "403674S",
+          "debut": "16/12/2026",
+          "fin": "16/12/2026",
+          "ville": "Valenciennes"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Croix-Rouge Compétence Hauts-de-France -  Centre Régional de Formation Professionnelle",
+      "region": "Hauts-de-France",
+      "lieux": [
+        {
+          "departement": "59",
+          "ville": "Tourcoing"
+        },
+        {
+          "departement": "80",
+          "ville": "Amiens"
+        },
+        {
+          "departement": "62",
+          "ville": "Arras"
+        },
+        {
+          "departement": "62",
+          "ville": "Béthune"
+        },
+        {
+          "departement": "59",
+          "ville": "Dechy"
+        },
+        {
+          "departement": "60",
+          "ville": "Lamorlaye"
+        },
+        {
+          "departement": "62",
+          "ville": "Lens"
+        },
+        {
+          "departement": "02",
+          "ville": "Saint-Quentin"
+        }
+      ],
+      "sessions": 17,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen (ex psc1)",
+          "form": "20_1261725",
+          "action": "20_489666S",
+          "session": "489666S",
+          "debut": "24/11/2026",
+          "fin": "24/11/2026",
+          "ville": "Tourcoing"
+        },
+        {
+          "titre": "Premiers secours citoyen (ex psc1)",
+          "form": "20_1261725",
+          "action": "20_729372S",
+          "session": "729372S",
+          "debut": "16/02/2027",
+          "fin": "16/02/2027",
+          "ville": "Amiens"
+        },
+        {
+          "titre": "Premiers secours citoyen (ex psc1)",
+          "form": "20_1261725",
+          "action": "20_729373S",
+          "session": "729373S",
+          "debut": "10/09/2027",
+          "fin": "10/09/2027",
+          "ville": "Amiens"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Association  Protection Civile Nord",
+      "region": "Hauts-de-France",
+      "lieux": [
+        {
+          "departement": "59",
+          "ville": "Tourcoing"
+        },
+        {
+          "departement": "59",
+          "ville": "Halluin"
+        },
+        {
+          "departement": "59",
+          "ville": "Téteghem-Coudekerque-Village"
+        },
+        {
+          "departement": "59",
+          "ville": "Ferrière-la-Grande"
+        },
+        {
+          "departement": "59",
+          "ville": "Roubaix"
+        },
+        {
+          "departement": "59",
+          "ville": "Cambrai"
+        },
+        {
+          "departement": "59",
+          "ville": "Douai"
+        }
+      ],
+      "sessions": 10,
+      "offres": [
+        {
+          "titre": "Prévention et Secours citoyens",
+          "form": "20_1317001",
+          "action": "20_384497S",
+          "session": "384497S",
+          "debut": "01/07/2025",
+          "fin": "31/12/2027",
+          "ville": "Tourcoing"
+        },
+        {
+          "titre": "Prévention et Secours citoyens",
+          "form": "20_1317001",
+          "action": "20_516734S",
+          "session": "516734S",
+          "debut": "27/01/2026",
+          "fin": "27/01/2028",
+          "ville": "Halluin"
+        },
+        {
+          "titre": "Prévention et Secours citoyens",
+          "form": "20_1317001",
+          "action": "20_706263S",
+          "session": "706263S",
+          "debut": "03/08/2026",
+          "fin": "31/07/2028",
+          "ville": "Téteghem-Coudekerque-Village"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "CROIX-ROUGE COMPETENCE - CRFP/PREQUAL",
+      "region": "Nouvelle-Aquitaine",
+      "lieux": [
+        {
+          "departement": "33",
+          "ville": "Bègles"
+        },
+        {
+          "departement": "87",
+          "ville": "Limoges"
+        },
+        {
+          "departement": "16",
+          "ville": "Angoulême"
+        },
+        {
+          "departement": "17",
+          "ville": "Rochefort"
+        }
+      ],
+      "sessions": 4,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen (PSC)",
+          "form": "02_201708023465",
+          "action": "02_00636228",
+          "session": "00636228",
+          "debut": "01/01/2025",
+          "fin": "31/12/2028",
+          "ville": "Bègles"
+        },
+        {
+          "titre": "Premiers Secours Citoyen (PSC)",
+          "form": "02_201708023465",
+          "action": "02_00636230",
+          "session": "00636230",
+          "debut": "01/01/2025",
+          "fin": "31/12/2028",
+          "ville": "Limoges"
+        },
+        {
+          "titre": "Premiers Secours Citoyen (PSC)",
+          "form": "02_201708023465",
+          "action": "02_00636232",
+          "session": "00636232",
+          "debut": "01/01/2025",
+          "fin": "31/12/2028",
+          "ville": "Angoulême"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Ecole Rockefeller - Ecole d'infirmiers et d'assistants de service social de Lyon (EIASS)",
+      "region": "Auvergne-Rhône-Alpes",
+      "lieux": [
+        {
+          "departement": "69",
+          "ville": "Lyon 8e"
+        }
+      ],
+      "sessions": 3,
+      "offres": [
+        {
+          "titre": "DE - Technicien de l'intervention sociale et familiale",
+          "form": "03_2066201F",
+          "action": "03_2490957S",
+          "session": "2490957S",
+          "debut": "01/10/2025",
+          "fin": "14/05/2027",
+          "ville": "Lyon 8e"
+        },
+        {
+          "titre": "DE - Technicien de l'intervention sociale et familiale",
+          "form": "03_2066201F",
+          "action": "03_2494430S",
+          "session": "2494430S",
+          "debut": "28/09/2026",
+          "fin": "12/05/2028",
+          "ville": "Lyon 8e"
+        },
+        {
+          "titre": "DE - Technicien de l'intervention sociale et familiale",
+          "form": "03_2066201F",
+          "action": "03_2785389S",
+          "session": "2785389S",
+          "debut": "01/07/2026",
+          "fin": "31/03/2027",
+          "ville": "Lyon 8e"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Croix blanche 78",
+      "region": "Île-de-France",
+      "lieux": [
+        {
+          "departement": "78",
+          "ville": "Plaisir"
+        }
+      ],
+      "sessions": 3,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen",
+          "form": "14_AF_0000233766",
+          "action": "14_SE_0001534700",
+          "session": "SE_0001534700",
+          "debut": "22/11/2026",
+          "fin": "22/11/2026",
+          "ville": "Plaisir"
+        },
+        {
+          "titre": "Premiers secours citoyen",
+          "form": "14_AF_0000233766",
+          "action": "14_SE_0001534702",
+          "session": "SE_0001534702",
+          "debut": "13/12/2026",
+          "fin": "13/12/2026",
+          "ville": "Plaisir"
+        },
+        {
+          "titre": "Premiers secours citoyen",
+          "form": "14_AF_0000233766",
+          "action": "14_SE_0001855103",
+          "session": "SE_0001855103",
+          "debut": "15/12/2026",
+          "fin": "15/12/2026",
+          "ville": "Plaisir"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "CESAM",
+      "region": "Bourgogne-Franche-Comté",
+      "lieux": [
+        {
+          "departement": "21",
+          "ville": "Dijon"
+        },
+        {
+          "departement": "21",
+          "ville": "Auxonne"
+        }
+      ],
+      "sessions": 2,
+      "offres": [
+        {
+          "titre": "Dispositif Amont de la Qualification 2026-2030 (DAQ) - Plateforme n° 11 Dijon",
+          "form": "10_25100094F",
+          "action": "10_396527S",
+          "session": "396527S",
+          "debut": "01/01/2026",
+          "fin": "31/12/2030",
+          "ville": "Dijon"
+        },
+        {
+          "titre": "Dispositif Amont de la Qualification 2026-2030 (DAQ) - Plateforme n° 11 Dijon",
+          "form": "10_25100094F",
+          "action": "10_396529S",
+          "session": "396529S",
+          "debut": "01/01/2026",
+          "fin": "31/12/2030",
+          "ville": "Auxonne"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Centre de Formation Prévention Secourisme Incendie",
+      "region": "Occitanie",
+      "lieux": [
+        {
+          "departement": "34",
+          "ville": "Montpellier"
+        }
+      ],
+      "sessions": 2,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen - PSC (ex PSC1)",
+          "form": "15_560324",
+          "action": "15_1087931S",
+          "session": "1087931S",
+          "debut": "20/11/2026",
+          "fin": "20/11/2026",
+          "ville": "Montpellier"
+        },
+        {
+          "titre": "Premiers Secours Citoyen - PSC (ex PSC1)",
+          "form": "15_560324",
+          "action": "15_1087932S",
+          "session": "1087932S",
+          "debut": "12/12/2026",
+          "fin": "12/12/2026",
+          "ville": "Montpellier"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Croix-Rouge Française CRFP - Pays de la Loire - Nantes",
+      "region": "Pays-de-la-Loire",
+      "lieux": [
+        {
+          "departement": "44",
+          "ville": "Nantes"
+        },
+        {
+          "departement": "72",
+          "ville": "Le Mans"
+        }
+      ],
+      "sessions": 2,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen - PSC",
+          "form": "21_271019",
+          "action": "21_271019",
+          "session": "271019",
+          "debut": "01/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Nantes"
+        },
+        {
+          "titre": "Premiers secours citoyen - PSC",
+          "form": "21_271020",
+          "action": "21_271020",
+          "session": "271020",
+          "debut": "02/03/2026",
+          "fin": "31/12/2026",
+          "ville": "Le Mans"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Croix-Rouge Compétence Auvergne-Rhône-Alpes",
+      "region": "Auvergne-Rhône-Alpes",
+      "lieux": [
+        {
+          "departement": "42",
+          "ville": "Saint-Étienne"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen",
+          "form": "03_261365603F",
+          "action": "03_2848681S",
+          "session": "2848681S",
+          "debut": "01/01/2027",
+          "fin": "31/12/2027",
+          "ville": "Saint-Étienne"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "CDF FNMNS 22",
+      "region": "Bretagne",
+      "lieux": [
+        {
+          "departement": "22",
+          "ville": "Lannion"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen",
+          "form": "06_26193670F",
+          "action": "06_2171903S",
+          "session": "2171903S",
+          "debut": "13/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Lannion"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "CROIX ROUGE COMPETENCE RENNES",
+      "region": "Bretagne",
+      "lieux": [
+        {
+          "departement": "35",
+          "ville": "Rennes"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen - (PSC)",
+          "form": "06_26199196F",
+          "action": "06_2216887S",
+          "session": "2216887S",
+          "debut": "01/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Rennes"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "CROIX ROUGE COMPETENCE BREST",
+      "region": "Bretagne",
+      "lieux": [
+        {
+          "departement": "29",
+          "ville": "Brest"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen - (PSC)",
+          "form": "06_26199198F",
+          "action": "06_2216889S",
+          "session": "2216889S",
+          "debut": "23/03/2026",
+          "fin": "27/11/2026",
+          "ville": "Brest"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "ATOUT FORMATION",
+      "region": "Bretagne",
+      "lieux": [
+        {
+          "departement": "56",
+          "ville": "Vannes"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen - (PSC)",
+          "form": "06_25173094F",
+          "action": "06_2023459S",
+          "session": "2023459S",
+          "debut": "24/11/2026",
+          "fin": "24/11/2026",
+          "ville": "Vannes"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "ESS 37 Ecole de secours et de sauvetage",
+      "region": "Centre-Val de Loire",
+      "lieux": [
+        {
+          "departement": "37",
+          "ville": "Tours"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen",
+          "form": "07_2586628F",
+          "action": "07_736593S",
+          "session": "736593S",
+          "debut": "01/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Tours"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "UDSP 64",
+      "region": "Nouvelle-Aquitaine",
+      "lieux": [
+        {
+          "departement": "64",
+          "ville": "Pau"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Formation Initiale PSC : Prévention et Secours Citoyen",
+          "form": "02_202105090670",
+          "action": "02_00721658",
+          "session": "00721658",
+          "debut": "01/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Pau"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "DROP DE BETON",
+      "region": "Nouvelle-Aquitaine",
+      "lieux": [
+        {
+          "departement": "33",
+          "ville": "Saint-Médard-en-Jalles"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Une passe vers ton avenir",
+          "form": "02_202609425842",
+          "action": "02_00757290",
+          "session": "00757290",
+          "debut": "02/11/2026",
+          "fin": "02/02/2027",
+          "ville": "Saint-Médard-en-Jalles"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Formapack",
+      "region": "Occitanie",
+      "lieux": [
+        {
+          "departement": "31",
+          "ville": "Labège"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers Secours Citoyen (PSC, anciennement PSC1)",
+          "form": "15_26559175F",
+          "action": "15_1134679S",
+          "session": "1134679S",
+          "debut": "15/09/2026",
+          "fin": "15/09/2028",
+          "ville": "Labège"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Orio Littoral Santé",
+      "region": "Pays-de-la-Loire",
+      "lieux": [
+        {
+          "departement": "44",
+          "ville": "Rezé"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen - PSC",
+          "form": "21_292164",
+          "action": "21_292164",
+          "session": "292164",
+          "debut": "21/10/2026",
+          "fin": "31/12/2026",
+          "ville": "Rezé"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Derouet Formation",
+      "region": "Pays-de-la-Loire",
+      "lieux": [
+        {
+          "departement": "49",
+          "ville": "Lys-Haut-Layon"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen - PSC",
+          "form": "21_298288",
+          "action": "21_298288",
+          "session": "298288",
+          "debut": "27/11/2026",
+          "fin": "09/11/2027",
+          "ville": "Lys-Haut-Layon"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    },
+    {
+      "nom": "Protection Civile de Loire Atlantique",
+      "region": "Pays-de-la-Loire",
+      "lieux": [
+        {
+          "departement": "44",
+          "ville": "Nantes"
+        }
+      ],
+      "sessions": 1,
+      "offres": [
+        {
+          "titre": "Premiers secours citoyen - PSC",
+          "form": "21_275023",
+          "action": "21_275023",
+          "session": "275023",
+          "debut": "01/01/2026",
+          "fin": "31/12/2026",
+          "ville": "Nantes"
+        }
+      ],
+      "offre_url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+      "site": null
+    }
+  ]
+}
