@@ -53,7 +53,9 @@ const offres = [...offresMap.values()]
 console.log(`Lien de recherche : ${lienRecherche ? 'trouvé' : 'absent'}, pages de résultats : ${pagesLues}, offres : ${offres.length}`)
 
 if (mode === 'explorer') {
-  const ex = { releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
+  const outils = []
+  for (const u of ['https://www.intercariforef.org/outils/donnees', 'https://www.intercariforef.org/outils/developpeurs']) { const r = await get(u); outils.push({ url: u, statut: r.status, texte: texte(r.html).slice(25, 140), liens: liens(r.html, u).filter(l => !/missions|collaborations|reseau\/|linkedin|youtube|contact|rss/i.test(l.url)).slice(0, 80) }) }
+  const ex = { outils, releve: new Date().toISOString().slice(0, 10), certification: CERTIF, recherche: lienRecherche?.url ?? null, premiere_page: typeof premierePage === 'undefined' ? null : premierePage, offres: offres.slice(0, 80), exemples: [] }
   for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 300).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
   writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
   console.log('Écrit data/centres-formation/permis-explorer.json')
