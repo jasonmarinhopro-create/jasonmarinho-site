@@ -9,6 +9,10 @@
 // Écrit data/centres-formation/notes-google.json. Journal : nombres seulement.
 //   node scripts/centres-notes-google.mjs [--max=170] [--a-blanc]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+
+// ARRÊTÉ le 14/12/2026 (Jason) : les conditions de Google Maps Platform n'autorisent à garder
+// que le place_id ; plus de notes Google pour les centres. Le script refuse de tourner.
+console.error('Notes Google des centres arrêtées (conditions de Google Maps) : rien fait'); process.exit(1)
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
