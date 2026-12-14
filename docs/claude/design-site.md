@@ -13,6 +13,14 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 - **Cartes** : `border-radius:20px`, bord `1px solid #E3E8E0`, fond blanc, haut de carte coloré pastel avec une icône de 44 à 50 px dans un carré blanc arrondi (13 à 14 px). Survol : `translateY(-4px)` et ombre douce.
 - **Boutons** : hauteur 50 px, rayon 12 px, 15,5 px gras ; jaune (`--y` sur texte `--gd`) pour l'action principale, contour blanc sur fond sombre pour la seconde.
 
+## Polices : verrouillées (Jason, 14/12/2026 : « bloque une seule police d'écriture »)
+
+- **Deux polices, et seulement elles** : **Fraunces** pour les titres (300 en général, italique 300 pour la partie mise en avant) et **Outfit** pour tout le texte. Aucune autre police web (ni Google Fonts, ni Inter, Roboto, etc.).
+- **Auto-hébergées** dans `/fonts/gf/`, déclarées par `/fonts/site-fonts.css` (RGPD : aucune requête vers Google). Toute page doit avoir dans son `<head>` : `<link rel="stylesheet" href="/fonts/site-fonts.css?v=…">` (même `?v=` que les autres pages) puis le bloc `FONTLOAD` (préchargement, posé par `inject-font-loading.mjs`). Le préchargement seul ne suffit pas : sans la feuille, le navigateur affiche une police de secours.
+- **Écriture** : `font-family:'Fraunces','Fraunces Fallback',serif` et `font-family:'Outfit','Outfit Fallback',sans-serif`, jamais une police seule.
+- **Contrôle** : `node scripts/verifier-polices.mjs` (CI du site) échoue si une page utilise Fraunces ou Outfit sans `site-fonts.css`, ou charge une autre police. Le 14/12/2026, les 2 pages « Formations obligatoires » n'avaient pas la feuille et s'affichaient dans la police de secours.
+- Les e-mails (newsletter, prospection) gardent des polices système : les messageries n'affichent pas les polices web.
+
 ## Ce qui donne l'« effet wow » (sans surcharger)
 
 - **Un en-tête en deux colonnes** : texte à gauche, un objet visuel ou utile à droite (outil interactif, carte imitée, maquette). Jamais un en-tête de texte seul.

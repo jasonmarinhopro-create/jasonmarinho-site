@@ -76,3 +76,5 @@ jobs:
         run: node scripts/inject-liens-services.mjs --check
       - name: Fil d'Ariane (relevé, sans échec)
         run: node scripts/audit-fil-ariane.mjs
+      - name: Polices verrouillées (Fraunces et Outfit, docs/claude/design-site.md)
+        run: node scripts/verifier-polices.mjs
