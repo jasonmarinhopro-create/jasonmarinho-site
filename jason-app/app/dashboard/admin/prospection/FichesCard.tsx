@@ -35,7 +35,7 @@ export default function FichesCard({ etat }: { etat: EtatRevendication }) {
         {etat.sequences.length
           ? etat.sequences.map(s => `${NOMS[s.cle] ?? s.cle} : ${s.active ? 'active' : 'en pause'}, ${s.en_cours} en attente`).join(' · ')
           : 'Séquences de revendication pas encore installées (opération fiches_preparer du workflow Prospection).'}
-        {etat.sans_siret > 0 && ` · ${etat.sans_siret} pro${etat.sans_siret > 1 ? 's' : ''} écarté${etat.sans_siret > 1 ? 's' : ''} faute de SIRET publié sur leur site`}
+        {etat.sans_siret > 0 && ` · ${etat.sans_siret} pro${etat.sans_siret > 1 ? 's' : ''} écarté${etat.sans_siret > 1 ? 's' : ''} par les contrôles (SIRET absent, entreprise fermée, diffusion partielle ou autre activité)`}
       </div>
     </section>
   )

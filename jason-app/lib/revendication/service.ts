@@ -136,16 +136,23 @@ export async function importerVille(db: Db, villeNom: string, opts: { limite?: n
   const lot = file.slice(0, Math.max(1, Math.min(opts.limite ?? 8, 20)))
   b.reste = file.length - lot.length
 
+  // Pro écarté : noté une fois pour toutes (ligne jamais affichée), sinon il
+  // reviendrait en tête de file à chaque appel. INSEE indisponible compris :
+  // relancer à la main en supprimant ces lignes si besoin (retrait_origine).
+  const ecarter = async (c: { id: string; site_web: string | null }, metier: ProKind, nom: string, motif: string) => {
+    if (opts.essai) return
+    await db.from('pros_non_revendiques').insert({ metier, nom, ville: villeNom, ville_slug: villeSlug, siret: `x${c.id.replace(/-/g, '').slice(0, 13)}`, site_web: c.site_web, outreach_contact_id: c.id, statut: 'retire', retrait_origine: `ecarte_${motif}`, source_detail: `Écarté : ${motif}` })
+  }
+
   for (const c of lot) {
     b.traites++
     const metier = METIER_AUDIENCE[c.audience]
     const nom = nomAffiche(c.entreprise, c.nom)
-    if (!nom) { b.sans_siret++; continue }
+    if (!nom) { b.sans_siret++; await ecarter(c, metier, '?', 'sans_nom'); continue }
     const { sirets } = await findSiretOnSite(c.site_web!)
     if (!sirets.length) {
       b.sans_siret++
-      // Contact vu sans SIRET : marqué pour ne pas refaire la recherche à chaque passage
-      if (!opts.essai) await db.from('pros_non_revendiques').insert({ metier, nom, ville: villeNom, ville_slug: villeSlug, siret: `x${c.id.replace(/-/g, '').slice(0, 13)}`, site_web: c.site_web, outreach_contact_id: c.id, statut: 'retire', retrait_origine: 'sans_siret', source_detail: 'Aucun SIRET publié sur le site' })
+      await ecarter(c, metier, nom, 'sans_siret')
       continue
     }
     let ajoute = false
@@ -158,7 +165,7 @@ export async function importerVille(db: Db, villeNom: string, opts: { limite?: n
         db.from('pros_non_revendiques').select('id').eq('metier', metier).eq('siret', siret).maybeSingle(),
       ])
       if (retrait || compte || memeSiret) { motif = 'deja_retire_ou_inscrit'; continue }
-      await pause(400) // API Sirene : 30 requêtes par minute
+      await pause(2100) // API Sirene : 30 requêtes par minute (44 refus à Paris le 14/12 avec 400 ms)
       const r = await interrogerSirene(siret, apiKey)
       if (r.statut === 'non_diffusible') { motif = 'diffusion_partielle'; continue }
       if (r.statut !== 'ok') { motif = r.statut === 'introuvable' ? 'ferme' : 'insee_indisponible'; continue }
@@ -176,7 +183,7 @@ export async function importerVille(db: Db, villeNom: string, opts: { limite?: n
       break
     }
     if (ajoute) b.ajoutes++
-    else (b[motif] as number)++
+    else { (b[motif] as number)++; await ecarter(c, metier, nom, motif) }
   }
   return b
 }
@@ -247,8 +254,8 @@ export async function etatRevendication(db: Db): Promise<EtatRevendication> {
     migration: true,
     visibles: rows.filter(r => r.statut === 'visible').length,
     revendiquees: rows.filter(r => r.statut === 'revendique').length,
-    retirees: rows.filter(r => r.statut === 'retire' && r.retrait_origine !== 'sans_siret').length,
-    sans_siret: rows.filter(r => r.retrait_origine === 'sans_siret').length,
+    retirees: rows.filter(r => r.statut === 'retire' && !String(r.retrait_origine ?? '').startsWith('ecarte_') && r.retrait_origine !== 'sans_siret').length,
+    sans_siret: rows.filter(r => String(r.retrait_origine ?? '').startsWith('ecarte_') || r.retrait_origine === 'sans_siret').length,
     par_ville: Array.from(parVille, ([ville, visibles]) => ({ ville, visibles })).sort((a, b) => b.visibles - a.visibles),
     sequences,
   }
