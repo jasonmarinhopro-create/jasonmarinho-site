@@ -124,12 +124,31 @@ async function catalogue() {
   return out
 }
 
-const res = mode === 'explorer' ? await explorer() : mode === 'catalogue' ? await catalogue() : null
+// Intitulés exacts des certifications, recherchés sur le seul champ intitule_certification
+async function certifs() {
+  const out = { releve: new Date().toISOString().slice(0, 10), mode, essais: {}, erreurs: [] }
+  const mots = ['exploitation', 'hygiène', 'hygiene', 'secours', 'HACCP', 'chambres', 'hôtes', 'licence']
+  const formes = m => [`intitule_certification like "%${m}%"`, `search(intitule_certification, "${m}")`, `intitule_certification like "*${m}*"`]
+  for (const jeu of [OFFRE, ENGAGEES]) {
+    for (const m of mots) {
+      for (const w of formes(m)) {
+        const r = await get(`${CDC}/catalog/datasets/${jeu}/records?where=${q(w)}&select=${q('intitule_certification, count(*) as n')}&group_by=intitule_certification&order_by=${q('n desc')}&limit=60`)
+        const cle = `${jeu} | ${w}`
+        if (r.status !== 200) { out.essais[cle] = `erreur ${r.status} ${(r.text ?? JSON.stringify(r.json ?? '')).slice(0, 160)}`; continue }
+        out.essais[cle] = (r.json.results ?? []).map(x => `${x.n} | ${x.intitule_certification}`)
+      }
+    }
+  }
+  return out
+}
+
+const res = mode === 'certifs' ? await certifs() : mode === 'explorer' ? await explorer() : mode === 'catalogue' ? await catalogue() : null
 if (!res) { console.error(`Mode inconnu : ${mode}`); process.exit(1) }
 
-const nbJeux = mode === 'explorer' ? (res.cdc.jeux?.length ?? 0) : Object.values(res.offres).reduce((n, l) => n + l.length, 0)
+const nbJeux = mode === 'explorer' ? (res.cdc.jeux?.length ?? 0) : mode === 'certifs' ? Object.values(res.essais).filter(Array.isArray).length : Object.values(res.offres).reduce((n, l) => n + l.length, 0)
 const nbDg = mode === 'explorer' ? Object.values(res.datagouv).reduce((n, l) => n + l.length, 0) : 0
 if (mode === 'explorer') console.log(`Jeux Caisse des Dépôts : ${nbJeux}, jeux data.gouv.fr : ${nbDg}, erreurs : ${res.erreurs.length}`)
+else if (mode === 'certifs') console.log(`Essais réussis : ${nbJeux} sur ${Object.keys(res.essais).length}`)
 else console.log(`Offres : ${Object.entries(res.offres).map(([k, l]) => `${k} ${l.length}`).join(', ')}, erreurs : ${res.erreurs.length}`)
 if (aBlanc) { console.log('À blanc : rien d\'écrit'); process.exit(0) }
 // Jamais d'état vide publié sur erreur : on échoue et on garde l'existant
