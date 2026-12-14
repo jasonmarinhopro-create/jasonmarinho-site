@@ -48,9 +48,17 @@ L'environnement de Claude ne joint pas economie.gouv.fr, service-public.fr ni le
 - **Dates d'arrêté** : lues dans le libellé du lien, l'en-tête de l'arrêté ou à la main (`DATES_LUES`, Grand Est 2026/277 du 28 juillet 2026). Date retenue : signature de l'arrêté.
 - **Notes Google retirées (Jason, 14/12/2026)** : les conditions de Google Maps Platform (EEA) n'autorisent à garder que le `place_id` ; aucune note, aucun avis, aucun lien Google publié ni gardé dans le dépôt. 285 appels faits en décembre 2026 avant ce constat (voir `fiches-non-revendiquees.md`, « Google Places : interdit »). Ne plus utiliser Google pour les centres.
 
+## Fiches centre et pages région refaites (14/12/2026, demande de Jason : « une page pour chaque centre », « ça manque de pep's »)
+
+- **272 fiches** `/formations-obligatoires-hote/<région>/<nom>` (un organisme = une fiche, dans la région de sa liste ; organismes du permis rattachés à leur fiche hygiène quand c'est le même SIRET ou le même nom). Fiches disparues d'un arrêté : dossier supprimé au passage suivant.
+- **Fiche** : bandeau photo de ville (crédit `creditPhoto`) avec chiffres en bas, formations proposées (cartes à haut pastel, arrêté ou fiche Carif-Oref en source), coordonnées officielles (adresse de la liste publique des OF, carte de la région avec la commune, statut), encadré « C'est ton organisme ? » (ajouter son site, corriger, retirer : `/contact`), autres centres du département, guides de ville proches, FAQ, sources. JSON-LD `EducationalOrganization` (sans note ni avis). SIRET jamais affiché.
+- **Page région** : bandeau photo et chiffres, « À connaître en premier » (cartes), carte de la région (`carteSvg` de l'annuaire, nombre d'organismes par commune, 14 communes au plus) et pastilles par département (`.zs-deps`), listes par département (lignes `.rg-list` de l'annuaire) vers les fiches, permis en section sombre, guides de ville, autres régions, FAQ.
+- **Sitemap** : bloc `FORMATIONS-CENTRES` réécrit à chaque passage. Images de partage : une par page (281).
+- **Site des centres** : pas encore de source (le site venait de Google, retiré). Piste : fiche organisme QuiForme des Carif-Oref, ou ajout par l'organisme lui-même via « C'est ton organisme ? ».
+
 ## Reste à faire
 
 - Nouvelle-Aquitaine (arrêté du 30 juin 2026, tableau scanné illisible), Bourgogne-Franche-Comté et Hauts-de-France (recueils entièrement scannés) ; lignes « à vérifier » (beaucoup de CCI).
-- Premiers secours (Croix-Rouge, Protection civile, associations agréées).
+- Premiers secours : export Carif-Oref de la certification « Premiers secours citoyen » (Certif Info 118243) trop gros pour la page de recherche (délai dépassé, puis erreur 503 le 14/12/2026) : relancer région par région quand le site répond.
 - Passer le relevé sur main avec un passage mensuel programmé (aujourd'hui sur la branche, lancé à la main).
 - Demander un jeton de l'API Offre Info des Carif-Oref (plus propre que l'export par navigateur).
