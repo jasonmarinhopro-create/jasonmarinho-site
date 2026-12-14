@@ -80,7 +80,15 @@ for (const [region, x] of Object.entries(index.regions)) {
   }
   if (!meilleur) { sortie.regions[region] = { source: null, centres: [], a_verifier: [] }; console.log(`${region} : aucune liste lisible`); continue }
   const { d: doc, r: { centres, douteux } } = meilleur
-  sortie.regions[region] = { source: { url: doc.url, page: doc.page, intitule: doc.texte, sha256: doc.sha256, ocr: !!doc.ocr, recueil: !!doc.recueil }, centres: [...centres.values()].sort((a, b) => a.code_postal.localeCompare(b.code_postal)), a_verifier: douteux }
+  // Arrêtés qui modifient la liste retenue (ajouts) : leurs organismes s'ajoutent
+  const modifs = []
+  for (const d of eligibles) {
+    if (d === doc || !/modifiant/i.test((d.entete || []).join(' '))) continue
+    const r = analyser(readFileSync(path.join(TEXTES, d.fichier), 'utf8').split('\n'))
+    for (const [k, v] of r.centres) if (!centres.has(k)) centres.set(k, { ...v, ajoute_par: d.url })
+    modifs.push({ url: d.url, entete: (d.entete || []).slice(0, 3), ajouts: r.centres.size })
+  }
+  sortie.regions[region] = { source: { url: doc.url, page: doc.page, intitule: doc.texte, sha256: doc.sha256, ocr: !!doc.ocr, recueil: !!doc.recueil, entete: (doc.entete || []).slice(0, 4), modifications: modifs }, centres: [...centres.values()].sort((a, b) => a.code_postal.localeCompare(b.code_postal)), a_verifier: douteux }
   total += centres.size; aVerif += douteux.length
   console.log(`${region} : ${centres.size} organisme(s) retrouvé(s), ${douteux.length} ligne(s) à vérifier`)
 }

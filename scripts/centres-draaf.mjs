@@ -84,6 +84,17 @@ const SUJET = /hygi[eè]ne|restauration commerciale|organismes de formation auto
 const DOC = /\.(pdf|xlsx?|ods|odt|docx?)(\?|$)/i
 const LISTE = /liste|arr[eê]t|autoris|organismes|dispensateur|_of_|of_|habilit/i
 
+// OCR de tableaux : plusieurs mises en page essayées, on garde le texte qui contient le plus de codes postaux
+const cps = t => (t.match(/\b\d{5}\b/g) || []).length
+function meilleurOcr(imgs) {
+  let best = ''
+  for (const psm of ['6', '4', '11']) {
+    const t = imgs.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', psm], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+    if (cps(t) > cps(best)) best = t
+  }
+  return best
+}
+
 async function region(slug, host) {
   const base = `https://${host}/`
   const res = { region: slug, site: base, pages: [], documents: [], erreurs: [] }
@@ -129,7 +140,26 @@ async function region(slug, host) {
       if (/\.pdf$/i.test(nom)) {
         texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
         // PDF scanné (image seule) : reconnaissance de caractères, 25 pages au plus
-        if (d.recueil) {
+        if (d.recueil && texte.replace(/\s/g, '').length < 2000) {
+          // Recueil entièrement scanné : sommaire lu par OCR (8 premières pages), puis pages de l'arrêté
+          execFileSync('pdftoppm', ['-r', '200', '-l', '8', '-png', brut, `${brut}-s`])
+          const som = execFileSync('bash', ['-c', `ls ${brut}-s*.png 2>/dev/null | sort`]).toString().trim().split('\n').filter(Boolean)
+          const lignesSom = som.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n').split('\n')
+          let cible = -1
+          for (let i = 0; i < lignesSom.length && cible < 0; i++) {
+            if (!/hygi[eè]ne alimentaire/i.test(lignesSom[i])) continue
+            const m = lignesSom.slice(i, i + 5).join(' ').match(/Page\s*(\d{1,4})/i)
+            if (m) cible = Number(m[1])
+          }
+          d.page_recueil = cible > 0 ? cible : null
+          texte = ''
+          if (cible > 0) {
+            execFileSync('pdftoppm', ['-r', '300', '-f', String(cible), '-l', String(cible + 8), '-png', brut, `${brut}-r`])
+            const imgs = execFileSync('bash', ['-c', `ls ${brut}-r*.png 2>/dev/null | sort`]).toString().trim().split('\n').filter(Boolean)
+            texte = meilleurOcr(imgs)
+            d.ocr = imgs.length
+          }
+        } else if (d.recueil) {
           // Recueil : on suit le sommaire (« … hygiène alimentaire … Page N »), sinon on cherche la page de l'arrêté
           const pages = texte.split('\f')
           let debut = -1
@@ -147,17 +177,14 @@ async function region(slug, host) {
           if (debut >= 0 && (texte.match(/\b\d{5}\b/g) || []).length < 8) {
             execFileSync('pdftoppm', ['-r', '300', '-f', String(debut + 1), '-l', String(debut + 9), '-png', brut, `${brut}-r`])
             const imgs = execFileSync('bash', ['-c', `ls ${brut}-r*.png 2>/dev/null | sort`]).toString().trim().split('\n').filter(Boolean)
-            texte = imgs.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+            texte = meilleurOcr(imgs)
             d.ocr = imgs.length
           }
         }
         if (!d.recueil && texte.replace(/\s/g, '').length < 200) {
           execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
           const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
-          const ocr = psm => pages.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', psm], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
-          texte = ocr('6')
-          // Tableau mal lu (peu de codes postaux) : mise en page automatique avec détection de l'orientation
-          if ((texte.match(/\b\d{5}\b/g) || []).length < 8) { const t2 = ocr('1'); if ((t2.match(/\b\d{5}\b/g) || []).length > (texte.match(/\b\d{5}\b/g) || []).length) texte = t2 }
+          texte = meilleurOcr(pages)
           d.ocr = pages.length
         }
       }

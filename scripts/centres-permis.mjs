@@ -1,0 +1,44 @@
+// Offres « Permis d'exploitation pour les loueurs de chambres d'hôtes »
+// (certification n° 87833, habilitation du ministère de l'Intérieur) déclarées
+// dans le catalogue public des Carif-Oref (intercariforef.org), 14/12/2026.
+// Lancé par le workflow « Centres de formation » (site non joignable depuis
+// l'environnement de Claude). Données publiques d'organismes ; journal : nombres.
+//   node scripts/centres-permis.mjs explorer   (structure des pages, pour écrire le relevé)
+//   node scripts/centres-permis.mjs            (relevé des offres)
+import { writeFileSync, mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const DIR = path.join(ROOT, 'data/centres-formation')
+const CERTIF = 'https://www.intercariforef.org/formations/permis-dexploitation-pour-les-loueurs-de-chambres-dhotes/certification-87833.html'
+const mode = process.argv[2] || 'releve'
+const pause = ms => new Promise(r => setTimeout(r, ms))
+async function get(url) {
+  for (let essai = 1; essai <= 4; essai++) {
+    await pause(600)
+    try {
+      const r = await fetch(url, { cache: 'no-store', headers: { 'user-agent': 'Mozilla/5.0 (compatible; releve-formations)' } })
+      if (r.status >= 500 && essai < 4) { await pause(1500 * essai); continue }
+      return { status: r.status, url: r.url, html: await r.text() }
+    } catch (e) { if (essai === 4) return { status: 0, url, html: '' }; await pause(1500 * essai) }
+  }
+}
+const decode = s => s.replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;/g, '’').replace(/&nbsp;/g, ' ').replace(/&eacute;/g, 'é').replace(/&egrave;/g, 'è').replace(/&agrave;/g, 'à').replace(/&ocirc;/g, 'ô').replace(/&quot;/g, '"')
+const texte = html => decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr|dt|dd|span)>/gi, '\n').replace(/<[^>]+>/g, ' ')).split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
+const liens = (html, base) => [...html.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m => { try { return { url: new URL(decode(m[1]), base).href, texte: texte(m[2]).join(' ') } } catch { return null } }).filter(Boolean)
+const rediger = s => s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]').replace(/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b/g, '[tél]')
+
+mkdirSync(DIR, { recursive: true })
+const c = await get(CERTIF)
+if (c.status !== 200) { console.error(`Page de la certification : HTTP ${c.status}`); process.exit(1) }
+const offres = [...new Map(liens(c.html, CERTIF).filter(l => /\/formation-[\w-]+\.html$/.test(l.url)).map(l => [l.url, l])).values()]
+const pagesSuiv = liens(c.html, CERTIF).filter(l => /page=|p=\d|suivant/i.test(`${l.url} ${l.texte}`)).map(l => l.url)
+console.log(`Offres sur la page de la certification : ${offres.length}, liens de pagination : ${pagesSuiv.length}`)
+
+if (mode === 'explorer') {
+  const ex = { releve: new Date().toISOString().slice(0, 10), certification: CERTIF, texte_certif: texte(c.html).slice(0, 220).map(rediger), offres: offres.slice(0, 60), pagination: pagesSuiv.slice(0, 20), exemples: [] }
+  for (const o of offres.slice(0, 2)) { const r = await get(o.url); ex.exemples.push({ url: o.url, statut: r.status, texte: texte(r.html).slice(0, 260).map(rediger), liens_organisme: liens(r.html, o.url).filter(l => /organisme-/.test(l.url)).slice(0, 5) }) }
+  writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
+  console.log('Écrit data/centres-formation/permis-explorer.json')
+}

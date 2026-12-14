@@ -36,7 +36,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -- $(head -1 .github/centres-trigger)
-          if [ "$1" = "draaf" ]; then node scripts/centres-draaf.mjs "${2:-}" && node scripts/centres-rapprocher.mjs; elif [ "$1" = "rapprocher" ]; then node scripts/centres-rapprocher.mjs; elif [ "$1" = "notes" ]; then node scripts/centres-notes-google.mjs "--max=${2:-170}"; else node scripts/centres-formation.mjs "$1"; fi
+          if [ "$1" = "draaf" ]; then node scripts/centres-draaf.mjs "${2:-}" && node scripts/centres-rapprocher.mjs; elif [ "$1" = "rapprocher" ]; then node scripts/centres-rapprocher.mjs; elif [ "$1" = "permis" ]; then node scripts/centres-permis.mjs "${2:-releve}"; elif [ "$1" = "notes" ]; then node scripts/centres-notes-google.mjs "--max=${2:-170}"; else node scripts/centres-formation.mjs "$1"; fi
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"
