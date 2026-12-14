@@ -41,11 +41,6 @@
           "date": null
         },
         {
-          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/la-mention-fait-maison-en-restauration-commerciale-a871.html",
-          "titre": "La mention &laquo; fait maison &raquo; en restauration commerciale",
-          "date": null
-        },
-        {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
           "titre": "Quels sont les organismes de formation autorisés dont le siège social se situe en région Auvergne-Rh&ocirc;ne-Alpes ?",
           "date": null
@@ -53,6 +48,11 @@
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
           "titre": "Introduire des produits bio et locaux en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/la-mention-fait-maison-en-restauration-commerciale-a871.html",
+          "titre": "La mention &laquo; fait maison &raquo; en restauration commerciale",
           "date": null
         }
       ],
@@ -218,13 +218,12 @@
           "url": "http://media.bioconvergence.org/filer_public/98/2e/982e2139-5fb3-42ab-9829-8c14ae6de0bb/capitalisation-recueil_def.pdf",
           "texte": "ici",
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
-          "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
-          "octets": 114,
-          "debut_octets": "<!DOCTYP",
-          "extraction": "Error: Command failed: pdftotext -layout /tmp/auvergne-rhone-alpes-capitalisation-recueil_def.pdf -\nSyntax Warning: May "
+          "statut": 0
         }
       ],
-      "erreurs": [],
+      "erreurs": [
+        "page 0"
+      ],
       "nouveaux": 0
     },
     "provence-alpes-cote-d-azur": {
@@ -560,7 +559,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 1
+      "nouveaux": 0
     },
     "grand-est": {
       "region": "grand-est",
@@ -838,8 +837,8 @@
           "url": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
           "texte": "2-hygiène alimentaire - liste des organismes de formation",
           "page": "https://draaf.occitanie.agriculture.gouv.fr/formation-en-hygiene-alimentaire-r1689.html",
-          "sha256": "5494177034f6e575ad13cf739afa00f845cc2a3959f32a4e0a4330fd873d4a76",
-          "octets": 38976,
+          "sha256": "0c8f53c823545f89650c947552d7f1e52753d57a5e3d21325a8b001944eace2f",
+          "octets": 38650,
           "debut_octets": "<!DOCTYP",
           "entete": [],
           "fichier": "occitanie/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html.txt",

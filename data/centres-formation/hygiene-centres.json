@@ -19,7 +19,16 @@
           "ARRÊTÉ PORTANT PUBLICATION DE LA LISTE DES ORGANISMES DE FORMATION AUTORISÉS À",
           "METTRE EN ŒUVRE L'ACTION DE FORMATION SPÉCIFIQUE EN MATIÈRE D'HYGIÈNE ALIMENTAIRE"
         ],
-        "modifications": [
+        "listes_lues": [
+          {
+            "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+            "entete": [
+              "Lempdes, le 1 1 FEV. 2026",
+              "ARRÊTE n° 2026/02-15",
+              "ARRÊTÉ PORTANT PUBLICATION DE LA LISTE DES ORGANISMES DE FORMATION AUTORISÉS À"
+            ],
+            "organismes": 51
+          },
           {
             "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf",
             "entete": [
@@ -27,7 +36,16 @@
               "ARRÊTE n° 2026/06-36",
               "MODIFIANT L'ARRÊTÉ N° 2026/02-15 DU 11 FÉVRIER 2026 PORTANT PUBLICATION"
             ],
-            "ajouts": 2
+            "organismes": 2
+          },
+          {
+            "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+            "entete": [
+              "Liste récapitulative des organismes de formation autorisés à mettre en œuvre",
+              "l'action de formation spécifique en matière d'hygiène alimentaire adaptée",
+              "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
+            ],
+            "organismes": 58
           }
         ]
       },
@@ -39,7 +57,20 @@
           "code_postal": "01000",
           "ville": "BOURG EN BRESSE",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "LSG ACADEMIE",
+          "siret": "95096966700019",
+          "adresse": "8 PL DE LA GARE",
+          "code_postal": "01120",
+          "ville": "LA BOISSE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "H.S.A. CONSEIL ET FORMATION",
@@ -48,7 +79,9 @@
           "code_postal": "01750",
           "ville": "REPLONGES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ESRP La Mothe ASSOCIATION MARIE ANGE CARLOTTI",
@@ -57,7 +90,9 @@
           "code_postal": "03190",
           "ville": "LOUROUX HODEMENT",
           "confiance": 80,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "LEXOM",
@@ -66,7 +101,20 @@
           "code_postal": "07000",
           "ville": "PRIVAS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "POLLEN SCOP",
+          "siret": "43907656300170",
+          "adresse": "555  CHEMIN DES TRAVERSES ZONE D'ACTIVITE DU VINOBRE",
+          "code_postal": "07200",
+          "ville": "LACHAPELLE SOUS AUBENAS",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "AGRO CONSULT' SUD",
@@ -75,7 +123,9 @@
           "code_postal": "07400",
           "ville": "ALBA LA ROMAINE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "QHSE CONCEPT",
@@ -84,7 +134,9 @@
           "code_postal": "15100",
           "ville": "ST FLOUR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ALORS FORMATION",
@@ -93,7 +145,9 @@
           "code_postal": "26000",
           "ville": "VALENCE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "Madame SELOME CECILE ATINSOUNON",
@@ -102,7 +156,9 @@
           "code_postal": "26400",
           "ville": "CREST",
           "confiance": 75,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "FAC'HYGIENE",
@@ -111,7 +167,9 @@
           "code_postal": "26700",
           "ville": "PIERRELATTE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "TDMR",
@@ -120,7 +178,9 @@
           "code_postal": "38100",
           "ville": "GRENOBLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "LABOQUALI",
@@ -129,7 +189,9 @@
           "code_postal": "38240",
           "ville": "MEYLAN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "FC2A",
@@ -138,7 +200,9 @@
           "code_postal": "38400",
           "ville": "ST MARTIN D HERES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "MMS CONSEIL",
@@ -147,7 +211,9 @@
           "code_postal": "38480",
           "ville": "PRESSINS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ECOLE NATIONALE SUPERIEURE D'ARCHITECTURE DE SAINT-ETIENNE",
@@ -156,7 +222,20 @@
           "code_postal": "42000",
           "ville": "ST ETIENNE",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "ESC'AL FORMATION",
+          "siret": "82946839600025",
+          "adresse": "36 rue du Mont",
+          "code_postal": "42100",
+          "ville": "ST ETIENNE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "CELSIUS",
@@ -165,7 +244,9 @@
           "code_postal": "42160",
           "ville": "ANDREZIEUX BOUTHEON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "FOREZ INSERTION FORMATION CONSEIL",
@@ -174,7 +255,9 @@
           "code_postal": "42300",
           "ville": "ROANNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "MIRADO COMPETENCES",
@@ -183,7 +266,9 @@
           "code_postal": "42300",
           "ville": "ROANNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "JRT FORMATION",
@@ -192,7 +277,9 @@
           "code_postal": "42380",
           "ville": "ABOEN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "CENTRE NATIONAL DE FORMATIONS",
@@ -201,7 +288,9 @@
           "code_postal": "42390",
           "ville": "VILLARS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "WESFORD CLERMONT-FERRAND",
@@ -210,7 +299,9 @@
           "code_postal": "63000",
           "ville": "CLERMONT FERRAND",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "C.R.E.F.A.D. AUVERGNE",
@@ -219,7 +310,9 @@
           "code_postal": "63000",
           "ville": "CLERMONT FERRAND",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "SARL H C CONSEIL",
@@ -228,7 +321,9 @@
           "code_postal": "63000",
           "ville": "CLERMONT FERRAND",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "LECOMPTE-PIMPY JEAN-CHARLES",
@@ -238,7 +333,8 @@
           "ville": "CLERMONT FERRAND",
           "confiance": 100,
           "personne_physique": false,
-          "ajoute_par": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf"
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf",
+          "arrete": "ARRÊTE n° 2026/06-36"
         },
         {
           "nom": "PERFHOMME CLERMONT-FERRAND",
@@ -247,7 +343,20 @@
           "code_postal": "63100",
           "ville": "CLERMONT FERRAND",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "PB RG CONSEIL ET FORMATION",
+          "siret": "48784185000034",
+          "adresse": "147, rue champfleuri",
+          "code_postal": "63100",
+          "ville": "CLERMONT FERRAND",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "FORMATIONS ET CONSEILS",
@@ -256,7 +365,9 @@
           "code_postal": "63300",
           "ville": "THIERS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "TERANA",
@@ -265,7 +376,20 @@
           "code_postal": "63370",
           "ville": "LEMPDES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "CETRA PRO",
+          "siret": "90095709300025",
+          "adresse": "11 ROUTE DE BASSE-COMBELLE (LA COMBELLE)",
+          "code_postal": "63570",
+          "ville": "AUZAT LA COMBELLE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "REFORMATION",
@@ -274,7 +398,9 @@
           "code_postal": "69001",
           "ville": "LYON 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "LYON FORMATIONS",
@@ -283,7 +409,9 @@
           "code_postal": "69002",
           "ville": "LYON 02",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "RHB CONSULTANTS",
@@ -292,7 +420,9 @@
           "code_postal": "69002",
           "ville": "LYON 02",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "AIDORESTO",
@@ -301,7 +431,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "B ET D CONSULTING - FORMASSUR",
@@ -310,7 +442,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "DEVICTIO",
@@ -319,7 +453,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "BUSINESS FORMATION CONSEIL LYON",
@@ -328,7 +464,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "OPTIMIZ CONSULTING",
@@ -337,7 +475,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "CAP SERVICES",
@@ -346,7 +486,9 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "KADEMY",
@@ -355,7 +497,20 @@
           "code_postal": "69003",
           "ville": "LYON 03",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "OBJECTIF P.E.",
+          "siret": "75129048700030",
+          "adresse": "232 rue Paul Bert",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "INTELIXA",
@@ -364,7 +519,9 @@
           "code_postal": "69009",
           "ville": "LYON 09",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ASSOCIATION POLE PIXEL",
@@ -373,7 +530,9 @@
           "code_postal": "69100",
           "ville": "VILLEURBANNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "NOVALEC SODEX FORMATION",
@@ -382,7 +541,9 @@
           "code_postal": "69100",
           "ville": "VILLEURBANNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "VGC",
@@ -391,7 +552,20 @@
           "code_postal": "69100",
           "ville": "VILLEURBANNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
+        },
+        {
+          "nom": "ELYCOOP",
+          "siret": "42985163700034",
+          "adresse": "26 RUE EMILE DECORPS Pole Pixel Bat B",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/liste_of_hya_internet.pdf",
+          "arrete": "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026"
         },
         {
           "nom": "DES SAVEURS ET DES AILES",
@@ -400,7 +574,9 @@
           "code_postal": "69120",
           "ville": "VAULX EN VELIN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "BEL&JI SERVICES",
@@ -409,7 +585,9 @@
           "code_postal": "69320",
           "ville": "FEYZIN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ODEO CONSEIL EN FORMATION",
@@ -418,7 +596,9 @@
           "code_postal": "69500",
           "ville": "BRON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "GRAINES DE SOL",
@@ -427,7 +607,9 @@
           "code_postal": "69600",
           "ville": "OULLINS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "IDOINE TRANSACTION CONSEIL",
@@ -436,7 +618,9 @@
           "code_postal": "69630",
           "ville": "CHAPONOST",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ACOSET",
@@ -445,7 +629,9 @@
           "code_postal": "69730",
           "ville": "GENAY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ECOLE DES COMPETENCES",
@@ -454,7 +640,9 @@
           "code_postal": "69800",
           "ville": "ST PRIEST",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "AT GROUP",
@@ -463,7 +651,9 @@
           "code_postal": "69800",
           "ville": "ST PRIEST",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "TCI RHONE-ALPES",
@@ -472,7 +662,9 @@
           "code_postal": "73230",
           "ville": "BARBY",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "OURAGAN FORMATION",
@@ -481,7 +673,9 @@
           "code_postal": "74000",
           "ville": "ANNECY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "ENILV ECOLE NATIONALE DES INDUSTRIES DU LAIT ET VIANDES",
@@ -490,7 +684,9 @@
           "code_postal": "74800",
           "ville": "LA ROCHE SUR FORON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         },
         {
           "nom": "SP FORMATION CONSEIL",
@@ -499,7 +695,9 @@
           "code_postal": "74940",
           "ville": "ANNECY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_11_arrete.pdf",
+          "arrete": "Lempdes, le 1 1 FEV. 2026"
         }
       ],
       "a_verifier": [
@@ -904,23 +1102,148 @@
           "candidats": []
         },
         {
-          "code_postal": "69008",
-          "texte_lu": "AOUANE YACINE 69008 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "38440",
-          "texte_lu": "38440 SAINT-JEAN-DE-BOURNAY",
-          "candidats": []
-        },
-        {
-          "code_postal": "69800",
-          "texte_lu": "ARTE 69800 SAINT PRIEST",
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
           "candidats": []
         },
         {
           "code_postal": "63370",
           "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01310",
+          "texte_lu": "CHEMIN 01310 BUELLAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "74150",
+          "texte_lu": "DI CARO CINDY / Alpes Hygiène Formation 74150 RUMILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "ph le: pin ‘né 42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69110",
+          "texte_lu": "és di À dé 2 69110 SAINTE FOY LES LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01310",
+          "texte_lu": "01310 BUELLAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "74150",
+          "texte_lu": "74150 RUMILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "ERP POATIERS 42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69110",
+          "texte_lu": "PRESTATIME 69110 SAINTE FOY LES LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01310",
+          "texte_lu": "01310 BUELLAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "74150",
+          "texte_lu": "74150 RUMILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69110",
+          "texte_lu": "69110 SAINTE FOY LES LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42380",
+          "texte_lu": "A2CF Services 42380 LATOURETTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "ACI PERFORMANCE 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "07260",
+          "texte_lu": "SSoc 9 07260 JOYEUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69680",
+          "texte_lu": "69680 CHASSIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "ALM GROUP 69120 VAUX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "74650",
+          "texte_lu": "ANTEO RESTAURATION 74650 CHAVANOD",
+          "candidats": []
+        },
+        {
+          "code_postal": "69008",
+          "texte_lu": "69008 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38440",
+          "texte_lu": "VALLON-BONNEVAUX 38440 SAINT-JEAN-DE-BOURNAY",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
           "candidats": []
         },
         {
@@ -940,12 +1263,17 @@
         },
         {
           "code_postal": "38400",
-          "texte_lu": "ES 38400 SAINT MARTIN D'HERES",
+          "texte_lu": "38400 SAINT MARTIN D'HERES",
           "candidats": []
         },
         {
           "code_postal": "74000",
-          "texte_lu": "L roens 74000 ANNECY",
+          "texte_lu": "SE 7% 74000 ANNECY",
+          "candidats": []
+        },
+        {
+          "code_postal": "07000",
+          "texte_lu": "CCI ARDECHE 07000 PRIVAS",
           "candidats": []
         },
         {
@@ -960,32 +1288,42 @@
         },
         {
           "code_postal": "38000",
-          "texte_lu": "CCI FORMATION-CFA IMT-1$CO 38000 GRENOBLE",
+          "texte_lu": "CI FO ONC $co 38000 GRENOBLE",
           "candidats": []
         },
         {
           "code_postal": "43750",
-          "texte_lu": "SAUMARTELEIRE 43750 VALS-PRES-LE-PUY",
+          "texte_lu": "CCI HAUTE LOIRE 43750 VALS-PRES-LE-PUY",
+          "candidats": []
+        },
+        {
+          "code_postal": "03000",
+          "texte_lu": "CCIT DE L'ALLIER - DELEGATION MOULINS 03000 MOULINS",
           "candidats": []
         },
         {
           "code_postal": "38880",
-          "texte_lu": "CENTRE AFRAT 38880 AUTRANS-MEAUDRE EN VERCORS",
+          "texte_lu": "SNL EESNONE 38880 AUTRANS MEAUDRE EN VERCORS",
           "candidats": []
         },
         {
           "code_postal": "63370",
-          "texte_lu": "ET DE PROMOTION AGRICOLE - Lempdes 63370 LEPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "63570",
-          "texte_lu": "GETRA PRO {63570 AUZAT LA COMBELLE",
+          "texte_lu": "ET DE PROMOTION AGRICOLE - Lempdes 63370 LEMPDES",
           "candidats": []
         },
         {
           "code_postal": "63370",
-          "texte_lu": "16B Rue Aimé Rudel -- BP 45 - 63370 LEMPDES",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01310",
+          "texte_lu": "CHOKRI CHLAIBI 01310 BUELLAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "74150",
+          "texte_lu": "PES Ty 74150 RUMILLY",
           "candidats": []
         },
         {
@@ -995,27 +1333,22 @@
         },
         {
           "code_postal": "26700",
-          "texte_lu": "FACRNSIRNE 26700 PIERRELATTE",
+          "texte_lu": "PAG 'NRGNENE 26700 PIERRELATTE",
           "candidats": []
         },
         {
           "code_postal": "38400",
-          "texte_lu": "FERA 38400 SAINT MARTIN D'HERES",
+          "texte_lu": "FCZA 38400 SAINT MARTIN D'HERES",
           "candidats": []
         },
         {
           "code_postal": "63370",
-          "texte_lu": "FOOD MOOD ACADEMY 63370 LEPDES",
+          "texte_lu": "FOOD MOOD ACADEMY 63370 LEMPDES",
           "candidats": []
         },
         {
           "code_postal": "69800",
-          "texte_lu": "FORMA GRIRE 69800 SAINT-PRIEST",
-          "candidats": []
-        },
-        {
-          "code_postal": "69600",
-          "texte_lu": "RAMNES RE #Q 69600 OULLINS PIERRE BENITE",
+          "texte_lu": "FORMA QHRC 69800 SAINT-PRIEST",
           "candidats": []
         },
         {
@@ -1029,47 +1362,38 @@
           "candidats": []
         },
         {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
           "code_postal": "38100",
           "texte_lu": "GRETA DE GRENOBLE 38100 GRENOBLE",
           "candidats": []
         },
         {
           "code_postal": "38307",
-          "texte_lu": "GRETA NORD ISERE 38307 BOURGOIN JALLIEU",
+          "texte_lu": "CCE RONEENC 38307 BOURGOIN JALLIEU",
           "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "16B Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "63100",
-          "texte_lu": "HOTTESERVICES63 | 63100 CLERMONT-FERRAND",
-          "candidats": [
-            "HOTTESERVICES63",
-            "PB RG CONSEIL ET FORMATION",
-            "PERFHOMME CLERMONT-FERRAND"
-          ]
         },
         {
           "code_postal": "69290",
-          "texte_lu": "69290 ST GENIS LES OLLIERES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "MBITS : 69003 LYON",
+          "texte_lu": "HUTTOPIA 69290 ST GENIS LES OLLIERES",
           "candidats": []
         },
         {
           "code_postal": "03000",
-          "texte_lu": "l'Allier IF103 | 03000 AVERMES",
+          "texte_lu": "l'Allier 1F1 03 03000 AVERMES",
           "candidats": []
         },
         {
           "code_postal": "69130",
-          "texte_lu": "69130 ECULLY",
+          "texte_lu": "DEVELOPPEMENT 69130 ECULLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "38240",
+          "texte_lu": "LABSQUAN 38240 MEYLAN",
           "candidats": []
         },
         {
@@ -1078,43 +1402,43 @@
           "candidats": []
         },
         {
-          "code_postal": "01600",
-          "texte_lu": "SALAKO (HOUNKONNOU) DJONA 01600 MASSIEUX",
+          "code_postal": "07000",
+          "texte_lu": "22 O1 07000 PRIVA",
           "candidats": []
         },
         {
           "code_postal": "43200",
-          "texte_lu": "43200 YSSINGEAUX",
+          "texte_lu": "TECHNOLOGIQUE, ET PROFESSIONNEL 43200 VSSINGEAUX",
           "candidats": []
         },
         {
           "code_postal": "42000",
-          "texte_lu": "SEM ARRERETT 42000 SAINT-ETIENNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "38430",
-          "texte_lu": "MGX CONTRÔLE 38430 MOIRANS",
+          "texte_lu": "LYV ACADEMY 42000 SAINT-ETIENNE",
           "candidats": []
         },
         {
           "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "38430",
+          "texte_lu": "FR CONIROIE 38430 MOIRANS",
           "candidats": []
         },
         {
           "code_postal": "38480",
-          "texte_lu": "PER RNANE 38480 PRESSINS",
+          "texte_lu": "FINS CONSEIL 38480 PRESSINS",
           "candidats": []
         },
         {
           "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
+          "texte_lu": "MY FORMA 69100 VILLEURBANNE",
           "candidats": []
         },
         {
           "code_postal": "69007",
-          "texte_lu": "69007 LYON",
+          "texte_lu": "NINKASI ENTREPRISES 69007 LYON",
           "candidats": []
         },
         {
@@ -1129,22 +1453,12 @@
         },
         {
           "code_postal": "69009",
-          "texte_lu": "Lg SAS 69009 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "ES LL (69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "62500",
-          "texte_lu": "ODEO CONSEIL EN FORMATION 62500 BRON",
+          "texte_lu": "GA SRE 69009 LYON",
           "candidats": []
         },
         {
           "code_postal": "69120",
-          "texte_lu": "VTEUR 69120 VAUX EN VELIN _ —",
+          "texte_lu": "OFELIA 69120 VAUX EN VELIN",
           "candidats": []
         },
         {
@@ -1159,7 +1473,12 @@
         },
         {
           "code_postal": "69100",
-          "texte_lu": "Sr CHRETIENS 69100 VILLEURBANNE",
+          "texte_lu": "OPUS FORMATION 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69110",
+          "texte_lu": "PRES AIME 69110 SAINTE FOY LES LYON",
           "candidats": []
         },
         {
@@ -1169,7 +1488,7 @@
         },
         {
           "code_postal": "74200",
-          "texte_lu": "PRONECER 74200 THONON-LES-BAINS",
+          "texte_lu": "AOLECOIR 74200 THONON-LES-BAINS",
           "candidats": []
         },
         {
@@ -1179,12 +1498,17 @@
         },
         {
           "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "03400",
+          "texte_lu": "SAS SYLTIE GESTION 03400 YZEURE",
           "candidats": []
         },
         {
           "code_postal": "69006",
-          "texte_lu": "SGI SERVICE ET CONSEILS 69006 LYON",
+          "texte_lu": "SGTS C CONSEILS 69006 LYON",
           "candidats": []
         },
         {
@@ -1198,58 +1522,33 @@
           "candidats": []
         },
         {
-          "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
           "code_postal": "69320",
-          "texte_lu": "AA ME 69320 FEYZIN",
+          "texte_lu": "WAY UP 69320 FEYZIN",
           "candidats": []
         },
         {
           "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel — BP 45 … 63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
           "candidats": []
         },
         {
           "code_postal": "42380",
-          "texte_lu": "42380 LATOURETTE",
+          "texte_lu": "A2CF Services 42380 LATOURETTE",
           "candidats": []
         },
         {
           "code_postal": "69001",
-          "texte_lu": "69001 LYON",
+          "texte_lu": "ACFAL FORMATION 69001 LYON",
           "candidats": []
         },
         {
           "code_postal": "69100",
           "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69730",
-          "texte_lu": "69730 GENAY",
           "candidats": []
         },
         {
           "code_postal": "07400",
           "texte_lu": "07400 ALBA LA ROMAINE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
           "candidats": []
         },
         {
@@ -1268,6 +1567,11 @@
           "candidats": []
         },
         {
+          "code_postal": "26000",
+          "texte_lu": "26000 VALLENCE",
+          "candidats": []
+        },
+        {
           "code_postal": "74650",
           "texte_lu": "74650 CHAVANOD",
           "candidats": []
@@ -1283,353 +1587,18 @@
           "candidats": []
         },
         {
-          "code_postal": "03190",
-          "texte_lu": "03190 HAUT BOCAGE",
-          "candidats": []
-        },
-        {
-          "code_postal": "26400",
-          "texte_lu": "26400 CREST",
-          "candidats": []
-        },
-        {
           "code_postal": "63370",
-          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370",
+          "texte_lu": "16B Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
           "candidats": []
         },
         {
           "code_postal": "42600",
-          "texte_lu": "42600 PRECIEUX",
+          "texte_lu": "CAMPUS AGRONOVA 42600 PRECIEUX",
           "candidats": []
         },
         {
           "code_postal": "07500",
           "texte_lu": "07500 GUILHERAND-GRANGES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "74600",
-          "texte_lu": "74600 ANNECY",
-          "candidats": []
-        },
-        {
-          "code_postal": "38400",
-          "texte_lu": "38400 SAINT MARTIN D'HERES",
-          "candidats": []
-        },
-        {
-          "code_postal": "74000",
-          "texte_lu": "74000 ANNECY",
-          "candidats": []
-        },
-        {
-          "code_postal": "26000",
-          "texte_lu": "26000 VALENCE",
-          "candidats": []
-        },
-        {
-          "code_postal": "15000",
-          "texte_lu": "15000 AURILLAC",
-          "candidats": []
-        },
-        {
-          "code_postal": "38000",
-          "texte_lu": "38000 GRENOBLE",
-          "candidats": []
-        },
-        {
-          "code_postal": "43750",
-          "texte_lu": "43750 VALS-PRES-LE-PUY",
-          "candidats": []
-        },
-        {
-          "code_postal": "38880",
-          "texte_lu": "38880 AUTRANS-MEAUDRE EN VERCORS",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "63370 LEPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "42390",
-          "texte_lu": "42390 VILLARDS",
-          "candidats": []
-        },
-        {
-          "code_postal": "63570",
-          "texte_lu": "63570 AUZAT LA COMBELLE",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "01960",
-          "texte_lu": "01960 PERRONAS",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "63370 LEPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "42300",
-          "texte_lu": "42300 ROANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69800",
-          "texte_lu": "69800 SAINT-PRIEST",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69570",
-          "texte_lu": "69570 DARDILLY",
-          "candidats": []
-        },
-        {
-          "code_postal": "42100",
-          "texte_lu": "42100 SAINT-ETIENNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "38100",
-          "texte_lu": "38100 GRENOBLE",
-          "candidats": []
-        },
-        {
-          "code_postal": "38307",
-          "texte_lu": "38307 BOURGOIN JALLIEU",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "16B Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
-          "candidats": []
-        },
-        {
-          "code_postal": "01750",
-          "texte_lu": "01750 REPLONGES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69290",
-          "texte_lu": "69290 ST GENIS LES OLLIERES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "03000",
-          "texte_lu": "[03000 AVERMES",
-          "candidats": []
-        },
-        {
-          "code_postal": "69130",
-          "texte_lu": "69130 ECULLY",
-          "candidats": []
-        },
-        {
-          "code_postal": "69009",
-          "texte_lu": "69009 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "42380",
-          "texte_lu": "42380 ABOEN",
-          "candidats": []
-        },
-        {
-          "code_postal": "38240",
-          "texte_lu": "38240 MEYLAN",
-          "candidats": []
-        },
-        {
-          "code_postal": "01600",
-          "texte_lu": "01600 TREVOUX",
-          "candidats": []
-        },
-        {
-          "code_postal": "74800",
-          "texte_lu": "74800 LA ROCHE SUR FORON",
-          "candidats": []
-        },
-        {
-          "code_postal": "07000",
-          "texte_lu": "07000 PRIVA",
-          "candidats": []
-        },
-        {
-          "code_postal": "01600",
-          "texte_lu": "01600 MASSIEUX",
-          "candidats": []
-        },
-        {
-          "code_postal": "43200",
-          "texte_lu": "43200 YSSINGEAUX",
-          "candidats": []
-        },
-        {
-          "code_postal": "42000",
-          "texte_lu": "42000 SAINT-ETIENNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "38430",
-          "texte_lu": "38430 MOIRANS",
-          "candidats": []
-        },
-        {
-          "code_postal": "42300",
-          "texte_lu": "42300 ROANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEM és",
-          "candidats": []
-        },
-        {
-          "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69007",
-          "texte_lu": "69007 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "38330",
-          "texte_lu": "38330 MONTBONNOT ST MARTIN",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69009",
-          "texte_lu": "69009 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69120",
-          "texte_lu": "69120 VAUX EN VELIN",
-          "candidats": []
-        },
-        {
-          "code_postal": "01250",
-          "texte_lu": "01250 CEYZERIAT",
-          "candidats": []
-        },
-        {
-          "code_postal": "69120",
-          "texte_lu": "69120 VAULX EN VELIN",
-          "candidats": []
-        },
-        {
-          "code_postal": "69003",
-          "texte_lu": "69003 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "26000",
-          "texte_lu": "26000 VALENCE",
-          "candidats": []
-        },
-        {
-          "code_postal": "74200",
-          "texte_lu": "74200 THONON-LES-BAINS",
-          "candidats": []
-        },
-        {
-          "code_postal": "69780",
-          "texte_lu": "69780 MOINS",
-          "candidats": []
-        },
-        {
-          "code_postal": "15100",
-          "texte_lu": "15100 SAINT-FLOUR",
-          "candidats": []
-        },
-        {
-          "code_postal": "69001",
-          "texte_lu": "69001 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "69006",
-          "texte_lu": "69006 LYON",
-          "candidats": []
-        },
-        {
-          "code_postal": "74940",
-          "texte_lu": "74940 ANNECY",
-          "candidats": []
-        },
-        {
-          "code_postal": "38100",
-          "texte_lu": "38100 GRENOBLE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69760",
-          "texte_lu": "69760 LIMONEST",
-          "candidats": []
-        },
-        {
-          "code_postal": "26600",
-          "texte_lu": "26600 TAIN L'HERMITAGE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69100",
-          "texte_lu": "69100 VILLEURBANNE",
-          "candidats": []
-        },
-        {
-          "code_postal": "69320",
-          "texte_lu": "69320 FEYZIN",
-          "candidats": []
-        },
-        {
-          "code_postal": "63370",
-          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
           "candidats": []
         }
       ]
@@ -1648,7 +1617,17 @@
           "organismes de formation autorisés à mettre en",
           "matière d'hygiène alimentaire adaptée à"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+            "entete": [
+              "R93-2026-07-24-00023",
+              "Arrêté portant publication de la liste des",
+              "organismes de formation autorisés à mettre en"
+            ],
+            "organismes": 46
+          }
+        ]
       },
       "centres": [
         {
@@ -1658,7 +1637,9 @@
           "code_postal": "04000",
           "ville": "DIGNE LES BAINS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "MOSAIQUE",
@@ -1667,7 +1648,9 @@
           "code_postal": "04130",
           "ville": "VOLX",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CIBC ALPES PROVENCE",
@@ -1676,7 +1659,9 @@
           "code_postal": "05000",
           "ville": "GAP",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AIRCONSULTEAM FORMATION",
@@ -1685,7 +1670,9 @@
           "code_postal": "06000",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "STUDIO GENTILE",
@@ -1694,7 +1681,9 @@
           "code_postal": "06000",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ALTEA COMPETENCES",
@@ -1703,7 +1692,9 @@
           "code_postal": "06000",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AGORA DES METIERS",
@@ -1712,7 +1703,9 @@
           "code_postal": "06000",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "RHREFLEX",
@@ -1721,7 +1714,9 @@
           "code_postal": "06200",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AVALYS",
@@ -1730,7 +1725,9 @@
           "code_postal": "06200",
           "ville": "NICE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "JMB FORMATION SARL",
@@ -1739,7 +1736,9 @@
           "code_postal": "06560",
           "ville": "VALBONNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "Monsieur JOSEPH CARDONE",
@@ -1748,7 +1747,9 @@
           "code_postal": "06600",
           "ville": "ANTIBES",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CONVERGENCE FORMATION",
@@ -1757,7 +1758,9 @@
           "code_postal": "06600",
           "ville": "ANTIBES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "LIAM",
@@ -1766,7 +1769,9 @@
           "code_postal": "06600",
           "ville": "ANTIBES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "VIKARIA",
@@ -1775,7 +1780,9 @@
           "code_postal": "06640",
           "ville": "ST JEANNET",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FORMATION SPECIFIQUE",
@@ -1784,7 +1791,9 @@
           "code_postal": "13001",
           "ville": "MARSEILLE 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "TRAINING GROUP",
@@ -1793,7 +1802,9 @@
           "code_postal": "13001",
           "ville": "MARSEILLE 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FRANCE FORMATION GROUPE",
@@ -1802,7 +1813,9 @@
           "code_postal": "13001",
           "ville": "MARSEILLE 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ACTION DE FORMATION",
@@ -1811,7 +1824,9 @@
           "code_postal": "13001",
           "ville": "MARSEILLE 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "EPICTETE JURIS",
@@ -1820,7 +1835,9 @@
           "code_postal": "13001",
           "ville": "MARSEILLE 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "SAS MANDYBEN",
@@ -1829,7 +1846,9 @@
           "code_postal": "13006",
           "ville": "MARSEILLE 06",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "BRUNO DUMONTET",
@@ -1838,7 +1857,9 @@
           "code_postal": "13007",
           "ville": "MARSEILLE 07",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "Monsieur HEITHEM KHODJA",
@@ -1847,7 +1868,9 @@
           "code_postal": "13007",
           "ville": "MARSEILLE 07",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION PROVENCE-ALPES-COTE D'AZUR",
@@ -1856,7 +1879,9 @@
           "code_postal": "13008",
           "ville": "MARSEILLE 08",
           "confiance": 63,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "GRETA MARSEILLE MEDITERRANEE",
@@ -1865,7 +1890,9 @@
           "code_postal": "13010",
           "ville": "MARSEILLE 10",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ASS FORMATION POUR COOPERATION PROMOTION PROF MEDITERRANEENNE",
@@ -1874,7 +1901,9 @@
           "code_postal": "13013",
           "ville": "MARSEILLE 13",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "SARL FORM'ACTIONS CONSULTING",
@@ -1883,7 +1912,9 @@
           "code_postal": "13013",
           "ville": "MARSEILLE 13",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "I.F.T.E. AIX",
@@ -1892,7 +1923,9 @@
           "code_postal": "13090",
           "ville": "AIX EN PROVENCE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "SAS ANGLAIS@AIX-EN-PROVENCE",
@@ -1901,7 +1934,9 @@
           "code_postal": "13100",
           "ville": "AIX EN PROVENCE",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ETABLISSEMENT PUBLIC LOCAL D'ENSEIGNEMENT ET DE FORMATION PROFESSIONNELLE AGRICOLES DE SAINT REMY DE PROVENCE",
@@ -1910,7 +1945,9 @@
           "code_postal": "13210",
           "ville": "ST REMY DE PROVENCE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "VOXIA RESTAURATION",
@@ -1919,7 +1956,9 @@
           "code_postal": "13400",
           "ville": "AUBAGNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FRANCE CONCEPT FORMATION",
@@ -1928,7 +1967,9 @@
           "code_postal": "13500",
           "ville": "MARTIGUES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "NEXAVIM",
@@ -1937,7 +1978,9 @@
           "code_postal": "83000",
           "ville": "TOULON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "E-FRANCE FORMATION",
@@ -1946,7 +1989,9 @@
           "code_postal": "83000",
           "ville": "TOULON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CRC",
@@ -1955,7 +2000,9 @@
           "code_postal": "83130",
           "ville": "LA GARDE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "THIERRY MORRA",
@@ -1964,7 +2011,9 @@
           "code_postal": "83140",
           "ville": "SIX FOURS LES PLAGES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "RHREFLEX 83",
@@ -1973,7 +2022,9 @@
           "code_postal": "83160",
           "ville": "LA VALETTE DU VAR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "BHYOQUAL SERVICE",
@@ -1982,7 +2033,9 @@
           "code_postal": "83160",
           "ville": "LA VALETTE DU VAR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CENTURION PARTNERS",
@@ -1991,7 +2044,9 @@
           "code_postal": "83160",
           "ville": "LA VALETTE DU VAR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "APPRENDRE COMPRENDRE ENTREPRENDRE FORMATION CONSEILS",
@@ -2000,7 +2055,9 @@
           "code_postal": "83270",
           "ville": "SAINT CYR SUR MER",
           "confiance": 75,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ETABLISSEMENT PUBLIC LOCAL D'ENSEIGNEMENT ET DE FORMATION PROFESSIONNELLE AGRICOLES",
@@ -2009,7 +2066,9 @@
           "code_postal": "83400",
           "ville": "HYERES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AE SAINT MAXIMIN",
@@ -2018,7 +2077,9 @@
           "code_postal": "83470",
           "ville": "ST MAXIMIN LA STE BAUME",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "PERSPECTYS",
@@ -2027,7 +2088,9 @@
           "code_postal": "83500",
           "ville": "LA SEYNE SUR MER",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "Madame ALEXANDRA carpentier formation",
@@ -2036,7 +2099,9 @@
           "code_postal": "83640",
           "ville": "PLAN D AUPS STE BAUME",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AGENCE CONSILIO FORMATIONS",
@@ -2045,7 +2110,9 @@
           "code_postal": "83740",
           "ville": "LA CADIERE D AZUR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CHAMBRE COMMERCE ET INDUSTRIE D'AVIGNON ET DE VAUCLUSE",
@@ -2054,7 +2121,9 @@
           "code_postal": "84000",
           "ville": "AVIGNON",
           "confiance": 60,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "NRH APT",
@@ -2063,7 +2132,9 @@
           "code_postal": "84400",
           "ville": "APT",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         }
       ],
       "a_verifier": [
@@ -2418,7 +2489,16 @@
           "des organismes de formation, dont le siège social se",
           "d'hygiène alimentaire adaptée à l'activité des"
         ],
-        "modifications": [
+        "listes_lues": [
+          {
+            "url": "https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/irecontenu/telechargement/139247/1015354/file/recueil-r75-2026-210-recueil-des-actes-administratifs.pdf",
+            "entete": [
+              "R7/75-2026-06-30-00007",
+              "Arrêté du 30 juin 2026 portant publication de la liste",
+              "des organismes de formation, dont le siège social se"
+            ],
+            "organismes": 0
+          },
           {
             "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf",
             "entete": [
@@ -2426,12 +2506,18 @@
               "portant publication de la liste des organismes de formation, dont le siège social se situe en Nouvelle-",
               "Aquitaine, autorisés à mettre en œuvre l'action de formation spécifique en matière d'hygiène alimentaire"
             ],
-            "ajouts": 0
+            "organismes": 0
           }
         ]
       },
       "centres": [],
-      "a_verifier": []
+      "a_verifier": [
+        {
+          "code_postal": "32350",
+          "texte_lu": "35 Fes 5 n 32350 3",
+          "candidats": []
+        }
+      ]
     },
     "grand-est": {
       "source": {
@@ -2447,7 +2533,17 @@
           "formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de",
           "Vu le décret n°2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+            "entete": [
+              "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |",
+              "portant publication de la liste des organismes de formation autorisés à mettre en œuvre l'action de",
+              "formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de"
+            ],
+            "organismes": 18
+          }
+        ]
       },
       "centres": [
         {
@@ -2457,7 +2553,9 @@
           "code_postal": "51100",
           "ville": "REIMS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "FOOD'N CO LEARNING",
@@ -2466,7 +2564,9 @@
           "code_postal": "51100",
           "ville": "REIMS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "ALIM'CONSEIL",
@@ -2475,7 +2575,9 @@
           "code_postal": "51300",
           "ville": "VITRY LE FRANCOIS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "ROK CONSEIL",
@@ -2484,7 +2586,9 @@
           "code_postal": "54280",
           "ville": "BRIN SUR SEILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "AGRO BIO",
@@ -2493,7 +2597,9 @@
           "code_postal": "54500",
           "ville": "VANDOEUVRE LES NANCY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "QUALI'FORMATION",
@@ -2502,7 +2608,9 @@
           "code_postal": "57000",
           "ville": "METZ",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "CRYSTAL COMPETENCES",
@@ -2511,7 +2619,9 @@
           "code_postal": "57000",
           "ville": "METZ",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "BS CONSEIL",
@@ -2520,7 +2630,9 @@
           "code_postal": "57670",
           "ville": "INSMING",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "GAMMA CONSULTING",
@@ -2529,7 +2641,9 @@
           "code_postal": "67100",
           "ville": "STRASBOURG",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "ALG CONSEIL",
@@ -2538,7 +2652,9 @@
           "code_postal": "67140",
           "ville": "BERNARDVILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "STRASFORMA",
@@ -2547,7 +2663,9 @@
           "code_postal": "67200",
           "ville": "STRASBOURG",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "AG CONSEIL",
@@ -2556,7 +2674,9 @@
           "code_postal": "67300",
           "ville": "SCHILTIGHEIM",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "CHAMBRE DE METIERS D'ALSACE",
@@ -2565,7 +2685,9 @@
           "code_postal": "67300",
           "ville": "SCHILTIGHEIM",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "ASK RH",
@@ -2574,7 +2696,9 @@
           "code_postal": "67850",
           "ville": "HERRLISHEIM",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "TALENCIA FORMATION",
@@ -2583,7 +2707,9 @@
           "code_postal": "68000",
           "ville": "COLMAR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "BK AMBITIONS",
@@ -2592,7 +2718,9 @@
           "code_postal": "68110",
           "ville": "ILLZACH",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "FIH 88 FORMATION",
@@ -2601,7 +2729,9 @@
           "code_postal": "88000",
           "ville": "EPINAL",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         },
         {
           "nom": "FYO GRAND-EST",
@@ -2610,7 +2740,9 @@
           "code_postal": "88210",
           "ville": "SENONES",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "arrete": "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |"
         }
       ],
       "a_verifier": [
@@ -3025,214 +3157,6 @@
           "code_postal": "55200",
           "texte_lu": "55200 COMMERCY",
           "candidats": []
-        },
-        {
-          "code_postal": "67370",
-          "texte_lu": "67370 WIWERSHEIM",
-          "candidats": []
-        },
-        {
-          "code_postal": "54000",
-          "texte_lu": "54000 NANCY",
-          "candidats": []
-        },
-        {
-          "code_postal": "68200",
-          "texte_lu": "68200 MULHOUSE",
-          "candidats": []
-        },
-        {
-          "code_postal": "57200",
-          "texte_lu": "57200 FRAUENBERG",
-          "candidats": []
-        },
-        {
-          "code_postal": "67100",
-          "texte_lu": "67100 STRASBOURG",
-          "candidats": []
-        },
-        {
-          "code_postal": "54520",
-          "texte_lu": "54520 LAXOU",
-          "candidats": []
-        },
-        {
-          "code_postal": "51100",
-          "texte_lu": "51100 REIMS",
-          "candidats": []
-        },
-        {
-          "code_postal": "67300",
-          "texte_lu": "67300 SCHILTIGHEIM",
-          "candidats": []
-        },
-        {
-          "code_postal": "67100",
-          "texte_lu": "67100 STRASBOURG",
-          "candidats": []
-        },
-        {
-          "code_postal": "54500",
-          "texte_lu": "54500 VANDOEUVRE-LES-NANCY",
-          "candidats": []
-        },
-        {
-          "code_postal": "68260",
-          "texte_lu": "68260 KINGERSHEIM",
-          "candidats": []
-        },
-        {
-          "code_postal": "67140",
-          "texte_lu": "67140 BERNARDVILLÉ",
-          "candidats": []
-        },
-        {
-          "code_postal": "51000",
-          "texte_lu": "51000 Châlons-en-Champagne",
-          "candidats": []
-        },
-        {
-          "code_postal": "68400",
-          "texte_lu": "68400 RIEDISHEIM",
-          "candidats": []
-        },
-        {
-          "code_postal": "67200",
-          "texte_lu": "67200 STRASBOURG",
-          "candidats": []
-        },
-        {
-          "code_postal": "54000",
-          "texte_lu": "54000 NANCY",
-          "candidats": []
-        },
-        {
-          "code_postal": "57070",
-          "texte_lu": "57070 METZ",
-          "candidats": []
-        },
-        {
-          "code_postal": "68890",
-          "texte_lu": "68890 REGUISHEIM",
-          "candidats": []
-        },
-        {
-          "code_postal": "67100",
-          "texte_lu": "67100 STRASBOURG",
-          "candidats": []
-        },
-        {
-          "code_postal": "57070",
-          "texte_lu": "57070 METZ",
-          "candidats": []
-        },
-        {
-          "code_postal": "57070",
-          "texte_lu": "57070 METZ",
-          "candidats": []
-        },
-        {
-          "code_postal": "57000",
-          "texte_lu": "57000 METZ",
-          "candidats": []
-        },
-        {
-          "code_postal": "67400",
-          "texte_lu": "67400 ILLKIRCH-GRAFFENSTADEN",
-          "candidats": []
-        },
-        {
-          "code_postal": "10000",
-          "texte_lu": "10000 TROYES",
-          "candidats": []
-        },
-        {
-          "code_postal": "54520",
-          "texte_lu": "54520 LAXOU",
-          "candidats": []
-        },
-        {
-          "code_postal": "68200",
-          "texte_lu": "68200 MULHOUSE",
-          "candidats": [
-            "EP ORIENTATION ET FORMATION",
-            "EP ORIENTATION ET FORMATION NT"
-          ]
-        },
-        {
-          "code_postal": "54220",
-          "texte_lu": "54220 MALZEVILLE",
-          "candidats": []
-        },
-        {
-          "code_postal": "68100",
-          "texte_lu": "68100 MULHOUSE",
-          "candidats": []
-        },
-        {
-          "code_postal": "57160",
-          "texte_lu": "57160 CHÂTEL-SAINT-GERMAIN",
-          "candidats": []
-        },
-        {
-          "code_postal": "54570",
-          "texte_lu": "54570 FOUG",
-          "candidats": []
-        },
-        {
-          "code_postal": "88000",
-          "texte_lu": "88000 ÉPINAL",
-          "candidats": []
-        },
-        {
-          "code_postal": "51100",
-          "texte_lu": "51100 REIMS",
-          "candidats": []
-        },
-        {
-          "code_postal": "54180",
-          "texte_lu": "54180 HEILLECOURT",
-          "candidats": []
-        },
-        {
-          "code_postal": "88210",
-          "texte_lu": "88210 SENONES",
-          "candidats": []
-        },
-        {
-          "code_postal": "67100",
-          "texte_lu": "67100 STRASBOURG",
-          "candidats": []
-        },
-        {
-          "code_postal": "54000",
-          "texte_lu": "54000 NANCY",
-          "candidats": []
-        },
-        {
-          "code_postal": "68000",
-          "texte_lu": "68000 COLMAR",
-          "candidats": []
-        },
-        {
-          "code_postal": "10000",
-          "texte_lu": "10000 TROYES",
-          "candidats": []
-        },
-        {
-          "code_postal": "68000",
-          "texte_lu": "68000 COLMAR",
-          "candidats": []
-        },
-        {
-          "code_postal": "10300",
-          "texte_lu": "10300 MACEY",
-          "candidats": []
-        },
-        {
-          "code_postal": "57050",
-          "texte_lu": "57050 METZ",
-          "candidats": []
         }
       ]
     },
@@ -3250,7 +3174,17 @@
           "Vu le décret n°2025-922 du 06 septembre 2025 modifiant l'article D.233-12 du code rural et de la pêche maritime.",
           "Vu le règlement (CE) n° 852/2004 du parlement européen et du conseil du 29 avril 2004 relatif à l'hygiène des denrées"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf",
+            "entete": [
+              "complétant l'arrêté, en date du 27 juin 2024, portant publication de la liste des organismes de",
+              "formation autorises à mettre en œuvre l’action de formation spécifique en matière d'hygiène",
+              "Vu le décret n°2025-922 du 06 septembre 2025 modifiant l'article D.233-12 du code rural et de la pêche maritime."
+            ],
+            "organismes": 3
+          }
+        ]
       },
       "centres": [
         {
@@ -3260,7 +3194,9 @@
           "code_postal": "29250",
           "ville": "ST POL DE LEON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf",
+          "arrete": "complétant l'arrêté, en date du 27 juin 2024, portant publication de la liste des organismes de"
         },
         {
           "nom": "Madame SANDRINE BABAK",
@@ -3269,7 +3205,9 @@
           "code_postal": "35000",
           "ville": "RENNES",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf",
+          "arrete": "complétant l'arrêté, en date du 27 juin 2024, portant publication de la liste des organismes de"
         },
         {
           "nom": "LC FORMATION BRETAGNE",
@@ -3278,7 +3216,9 @@
           "code_postal": "35160",
           "ville": "LE VERGER",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf",
+          "arrete": "complétant l'arrêté, en date du 27 juin 2024, portant publication de la liste des organismes de"
         }
       ],
       "a_verifier": [
@@ -3488,7 +3428,17 @@
           "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité",
           "Vu le décret 2025-922 du 6 février 2025 relatif à la demande d'autorisation à la mise en œuvre de la"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+            "entete": [
+              "ARRETE DU ÎER JUILLET 2026",
+              "portant publication de la liste des organismes de formation autorisés à mettre en œuvre",
+              "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité"
+            ],
+            "organismes": 38
+          }
+        ]
       },
       "centres": [
         {
@@ -3498,7 +3448,9 @@
           "code_postal": "09100",
           "ville": "PAMIERS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CODINA OLIVIER",
@@ -3507,7 +3459,9 @@
           "code_postal": "09300",
           "ville": "VILLENEUVE D OLMES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "ACTION CONSEIL FORMATION",
@@ -3516,7 +3470,9 @@
           "code_postal": "11000",
           "ville": "CARCASSONNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "PLATEFORME AUDOISE DE MUTUALISATIONDES SIAE",
@@ -3525,7 +3481,9 @@
           "code_postal": "11000",
           "ville": "CARCASSONNE",
           "confiance": 75,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "SAS OC ASSIST",
@@ -3534,7 +3492,9 @@
           "code_postal": "11600",
           "ville": "VILLEGAILHENC",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "ODHYS CONSEIL SARL",
@@ -3543,7 +3503,9 @@
           "code_postal": "12000",
           "ville": "RODEZ",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GRETA MIDI PYRENEES NORD",
@@ -3552,7 +3514,9 @@
           "code_postal": "12000",
           "ville": "RODEZ",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CONSEIL DEPARTEMENTAL DU GARD - LABORATOIRE DEPARTEMENTAL D'ANALYSES DU GARD",
@@ -3561,7 +3525,9 @@
           "code_postal": "30023",
           "ville": "NIMES",
           "confiance": 71,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "POUR REUSSIR OBJECTIVEMENT",
@@ -3570,7 +3536,9 @@
           "code_postal": "30100",
           "ville": "ALES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "ARTS FORMATIONS",
@@ -3579,7 +3547,9 @@
           "code_postal": "30580",
           "ville": "BROUZET LES ALES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GROUPEMENT DE COOPERATION SOCIALE ET MEDICO-SOCIALE AVITALICE",
@@ -3588,7 +3558,9 @@
           "code_postal": "30660",
           "ville": "GALLARGUES LE MONTUEUX",
           "confiance": 83,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CATALYSE",
@@ -3597,7 +3569,9 @@
           "code_postal": "31100",
           "ville": "TOULOUSE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "SARL SOCSA AGROALIMENTAIRE",
@@ -3606,7 +3580,9 @@
           "code_postal": "31240",
           "ville": "L UNION",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "VEHA CONSEIL SASU",
@@ -3615,7 +3591,9 @@
           "code_postal": "31410",
           "ville": "NOE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CFA GRAND SUD",
@@ -3624,7 +3602,9 @@
           "code_postal": "31520",
           "ville": "RAMONVILLE ST AGNE",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "SINCEO SANTE SAS",
@@ -3633,7 +3613,9 @@
           "code_postal": "31520",
           "ville": "RAMONVILLE ST AGNE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "D-CISIF SAS",
@@ -3642,7 +3624,9 @@
           "code_postal": "31600",
           "ville": "MURET",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "EMBAL-MAG INSTITUT",
@@ -3651,7 +3635,9 @@
           "code_postal": "31790",
           "ville": "ST SAUVEUR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CCI FORMATION GERS",
@@ -3660,7 +3646,9 @@
           "code_postal": "32000",
           "ville": "AUCH",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CEFAQ",
@@ -3669,7 +3657,9 @@
           "code_postal": "32720",
           "ville": "BARCELONNE DU GERS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "ALVEA FORMATION SARL",
@@ -3678,7 +3668,9 @@
           "code_postal": "34000",
           "ville": "MONTPELLIER",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GRETA CFA MONTPELLIER LITTORAL",
@@ -3687,7 +3679,9 @@
           "code_postal": "34000",
           "ville": "MONTPELLIER",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CERTISURE FORMATION",
@@ -3696,7 +3690,9 @@
           "code_postal": "34120",
           "ville": "PEZENAS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "ECO FORMATION",
@@ -3705,7 +3701,9 @@
           "code_postal": "34300",
           "ville": "AGDE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GROUPEMENT DES FORMATEURS LIBERAUX",
@@ -3714,7 +3712,9 @@
           "code_postal": "34400",
           "ville": "LUNEL VIEL",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "PURPLE CAMPUS",
@@ -3723,7 +3723,9 @@
           "code_postal": "34470",
           "ville": "PEROLS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GRETA CFA HERAULT OUEST",
@@ -3732,7 +3734,9 @@
           "code_postal": "34500",
           "ville": "BEZIERS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "LEADER FORMATION ACADEMY",
@@ -3741,7 +3745,9 @@
           "code_postal": "34670",
           "ville": "BAILLARGUES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "INSTITUT DES METIERS NETWORK",
@@ -3750,7 +3756,9 @@
           "code_postal": "34970",
           "ville": "LATTES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CHAMBRE D'AGRICULTURE DE LA LOZERE",
@@ -3759,7 +3767,9 @@
           "code_postal": "48000",
           "ville": "MENDE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "YOU-FORMA SARL",
@@ -3768,7 +3778,9 @@
           "code_postal": "65000",
           "ville": "TARBES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "TIME MANAGEMENT",
@@ -3777,7 +3789,9 @@
           "code_postal": "65200",
           "ville": "BAGNERES DE BIGORRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "GRETA - CFA DE L'AUDE ET DES PYRENEES ORIENTALES",
@@ -3786,7 +3800,9 @@
           "code_postal": "66000",
           "ville": "PERPIGNAN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "FORMATION PLUS MEDITERRANEE",
@@ -3795,7 +3811,9 @@
           "code_postal": "66000",
           "ville": "PERPIGNAN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "DBD FORMATION & CONSULTING",
@@ -3804,7 +3822,9 @@
           "code_postal": "66330",
           "ville": "CABESTANY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "CAP'FORMATIONS",
@@ -3813,7 +3833,9 @@
           "code_postal": "81100",
           "ville": "CASTRES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "SAS MTS PRO",
@@ -3822,7 +3844,9 @@
           "code_postal": "82000",
           "ville": "MONTAUBAN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         },
         {
           "nom": "EPLEFPA DU TARN ET GARONNE",
@@ -3831,7 +3855,9 @@
           "code_postal": "82000",
           "ville": "MONTAUBAN",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "arrete": "ARRETE DU ÎER JUILLET 2026"
         }
       ],
       "a_verifier": [
@@ -4234,131 +4260,6 @@
           "code_postal": "34190",
           "texte_lu": "SCIC IFAD Place Jules Ferry 34190 |GANGES ler juillet 2026 |[e-mail]",
           "candidats": []
-        },
-        {
-          "code_postal": "34200",
-          "texte_lu": "LYCEE DE LA MER PAUL BOUSQUET Rue des cormorans BP 476 34200 |SETE îer juillet 2026 [e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34200",
-          "texte_lu": "RODRIGUEZ MICHEL / MRFORMACONSEIL 266 Chemin du Rouquier 34200 |SETE îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34230",
-          "texte_lu": "LITTORAL FORMATION 42 Route de l'Apparition 34230 |ST BAUZILLE DE LA SYLVE ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34430",
-          "texte_lu": "FORMABELLE EIRL PIETROBELLI 27 allée Jean-Monnet 34430 |SAINT JEAN DE VEDAS er juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34630",
-          "texte_lu": "EMALTY FORMATION 6 boulevard de la Lisse 34630 | SAINT THIBERY îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34700",
-          "texte_lu": "ALIMSAFE 1 rue des quatre Coins 34700 |[ST-JEAN-DE-LA-BLAQUIÈRE [ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34800",
-          "texte_lu": "ACSENTYS 5 allée de la clairette 34800 |CEYRAS îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "34980",
-          "texte_lu": "ARNAUD SANDRINE - SANHY FORMATION 250 Chemin des Peyridisses 34980 |COMBAILLAUX îer juillet 2026 {[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "46000",
-          "texte_lu": "CHAMBRE D'AGRICULTURE OÙ LOT 430 avenue Jean Jaures 46000 |CAHORS îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "46000",
-          "texte_lu": "LABORATOIRE L & M 182 quai Cavagnac 46000 |CAHORS er juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "46000",
-          "texte_lu": "rue St Ambroise 46000 |CAHORS ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "46100",
-          "texte_lu": "MP FORMATION 641 chemin du Grial 46100 |FIGEAC îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "46400",
-          "texte_lu": "46400 |ST CERE îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "48120",
-          "texte_lu": "SISTER CONCEPT FORMATION 2 Lieu-dit les Faux 48120 |ST ALBAN SUR LIMAGNOLE ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "48200",
-          "texte_lu": "CFPPA DE LA LOZERE Civergols 48200 [SAINT-CHELY-D'APCHER ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "65000",
-          "texte_lu": "10 bis rue du IV septembre 65000 | TARBES îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "66000",
-          "texte_lu": "66000 |PERPIGNAN er juillet 2026 |ccecchinat renees-orientales.chambagri.fr",
-          "candidats": []
-        },
-        {
-          "code_postal": "66100",
-          "texte_lu": "AAAA&FORMATIONS 33 Rue Alphonse Laveran 66100 |PERPIGNAN fer juillet 2026 \\|[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "66200",
-          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "66200",
-          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "81000",
-          "texte_lu": "CHAMBRE D'AGRICULTURE DU TARN 96 Rue des Agriculteurs 81000 |ALBI Îer juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "81000",
-          "texte_lu": "ACFC Avenue Albert Thomas 81000 |ALBI er juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "81120",
-          "texte_lu": "QUALIFORM - SIEURAC 15 Route des Terres Blanches | 81120 |SIEURAC 1er juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "82300",
-          "texte_lu": "CAMPOY KARINE 18 Rue Saint Exupéry 82300 [CAUSSADE ler juillet 2026 |[e-mail]",
-          "candidats": []
-        },
-        {
-          "code_postal": "66200",
-          "texte_lu": "Route d'Alénya 66200 Théza",
-          "candidats": []
         }
       ]
     },
@@ -4376,7 +4277,17 @@
           "de formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements",
           "Vu le décret n° 2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+            "entete": [
+              "Arrêté n° 2026 / DRAAF / 48",
+              "portant publication de la liste des organismes de formation autorisés à mettre en œuvre l'action",
+              "de formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements"
+            ],
+            "organismes": 7
+          }
+        ]
       },
       "centres": [
         {
@@ -4386,7 +4297,9 @@
           "code_postal": "44303",
           "ville": "NANTES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "HENRIMAN FORMATION",
@@ -4395,7 +4308,9 @@
           "code_postal": "44339",
           "ville": "NANTES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "EPLEFPA NANTES TERRE ATLANTIQUE",
@@ -4404,7 +4319,9 @@
           "code_postal": "44817",
           "ville": "ST HERBLAIN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "CALISSENS P.S",
@@ -4413,7 +4330,9 @@
           "code_postal": "44840",
           "ville": "LES SORINIERES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION DES PAYS DE LA LOIRE",
@@ -4422,7 +4341,9 @@
           "code_postal": "44980",
           "ville": "STE LUCE SUR LOIRE",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "ARKSOS FORMATION",
@@ -4431,7 +4352,9 @@
           "code_postal": "49300",
           "ville": "CHOLET",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         },
         {
           "nom": "OGEC SAINTE CATHERINE",
@@ -4440,7 +4363,9 @@
           "code_postal": "72000",
           "ville": "LE MANS",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "arrete": "Arrêté n° 2026 / DRAAF / 48"
         }
       ],
       "a_verifier": [
@@ -4829,7 +4754,17 @@
           "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité",
           "VU larrêté du 5 février 2024 portant nomination d'un directeur régional de l'alimentation, de l'agriculture"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+            "entete": [
+              "Arrêté préfectoral",
+              "Publication de la liste des organismes de formation autorisés à mettre en oeuvre",
+              "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité"
+            ],
+            "organismes": 12
+          }
+        ]
       },
       "centres": [
         {
@@ -4839,7 +4774,9 @@
           "code_postal": "14000",
           "ville": "CAEN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION NORMANDIE",
@@ -4848,7 +4785,9 @@
           "code_postal": "14074",
           "ville": "CAEN",
           "confiance": 80,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "ARRFIS  IRTS NORMANDIE CAEN",
@@ -4857,7 +4796,9 @@
           "code_postal": "14204",
           "ville": "HEROUVILLE ST CLAIR",
           "confiance": 75,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "Monsieur FLORENT LEFEBVRE",
@@ -4866,7 +4807,9 @@
           "code_postal": "14210",
           "ville": "GAVRUS",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "2 ALY'S",
@@ -4875,7 +4818,9 @@
           "code_postal": "14500",
           "ville": "VIRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "CCI  TERRITORIALE CAEN NORMANDIE",
@@ -4884,7 +4829,9 @@
           "code_postal": "14911",
           "ville": "ST CONTEST",
           "confiance": 75,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "GRETA Portes Normandes",
@@ -4893,7 +4840,9 @@
           "code_postal": "27031",
           "ville": "EVREUX",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "GAILLON FORMATIONS",
@@ -4902,7 +4851,9 @@
           "code_postal": "27600",
           "ville": "GAILLON",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "GRETA COTES NORMANDES",
@@ -4911,7 +4862,9 @@
           "code_postal": "50000",
           "ville": "ST LO",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "IRFA FORMATION",
@@ -4920,7 +4873,9 @@
           "code_postal": "61250",
           "ville": "DAMIGNY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "RIFAL FORMATION",
@@ -4929,7 +4884,9 @@
           "code_postal": "76230",
           "ville": "ISNEAUVILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         },
         {
           "nom": "MEAT ACADEMIE",
@@ -4938,7 +4895,9 @@
           "code_postal": "76440",
           "ville": "FORGES LES EAUX",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "arrete": "Arrêté préfectoral"
         }
       ],
       "a_verifier": [
@@ -5271,31 +5230,7 @@
       ]
     },
     "hauts-de-france": {
-      "source": {
-        "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_23_novembre_2022.pdf",
-        "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
-        "intitule": "arrete du 23 novembre 2022 (pdf - 131 kio)",
-        "sha256": "143b101e6ffbea19b57abb72b867e816a17ae75fbccd220dfa29ad9ec51ebfdc",
-        "ocr": true,
-        "recueil": false,
-        "entete": [
-          "6 décembre 2022           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 21 sur 142",
-          "Décrets, arrêtés, circulaires",
-          "Arrêté du 23 novembre 2022 modifiant quatre arrêtés relatifs",
-          "Vu l’arrêté du 5 octobre 2011 relatif au cahier des charges de la formation spécifique en matière d’hygiène"
-        ],
-        "modifications": [
-          {
-            "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_13_juin_2016_cle8d56a6.pdf",
-            "entete": [
-              "29 juin 2016             JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                Texte 34 sur 130",
-              "Décrets, arrêtés, circulaires",
-              "Arrêté du 13 juin 2016 modifiant l’arrêté du 5 octobre 2011 relatif au cahier des charges de la"
-            ],
-            "ajouts": 0
-          }
-        ]
-      },
+      "source": null,
       "centres": [],
       "a_verifier": []
     },
@@ -5313,7 +5248,26 @@
           "organismes de formation autorisés à mettre en",
           "matière d'hygiène alimentaire adaptée à"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+            "entete": [
+              "IDF-2026-07-28-00001",
+              "Arrêté portant publication de la liste des",
+              "organismes de formation autorisés à mettre en"
+            ],
+            "organismes": 43
+          },
+          {
+            "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+            "entete": [
+              "N°IDF-050-2026-02",
+              "PUBLIÉ LE 25 FÉVRIER 2026",
+              "IDF-2026-02-01-00001 - Arrêté portant publication de la liste des"
+            ],
+            "organismes": 63
+          }
+        ]
       },
       "centres": [
         {
@@ -5323,7 +5277,20 @@
           "code_postal": "75001",
           "ville": "PARIS 01",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "MAMA ACADEMY",
+          "siret": "90812031400012",
+          "adresse": "10 RUE DE PENTHIEVRE",
+          "code_postal": "75008",
+          "ville": "PARIS 08",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "FORMATION FRANCE",
@@ -5332,7 +5299,9 @@
           "code_postal": "75009",
           "ville": "PARIS 09",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ETOILES.ACADEMY",
@@ -5341,7 +5310,9 @@
           "code_postal": "75009",
           "ville": "PARIS 09",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CFA CCIA",
@@ -5350,7 +5321,20 @@
           "code_postal": "75010",
           "ville": "PARIS 10",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "L'ESSENTIEL EST DANS LA FORMATION",
+          "siret": "51935563000012",
+          "adresse": "32 BD DE STRASBOURG CS 30108",
+          "code_postal": "75010",
+          "ville": "PARIS 10",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "PARIS BY L'AS",
@@ -5359,7 +5343,9 @@
           "code_postal": "75011",
           "ville": "PARIS 11",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ECOLE DES PARENTS ET DES EDUCATEURS D'ILE DE FRANCE",
@@ -5368,7 +5354,9 @@
           "code_postal": "75011",
           "ville": "PARIS",
           "confiance": 60,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "CFA FRANCE",
@@ -5377,7 +5365,9 @@
           "code_postal": "75012",
           "ville": "PARIS 12",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "3.14 ACADEMY",
@@ -5386,7 +5376,42 @@
           "code_postal": "75012",
           "ville": "PARIS 12",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION ILE DE FRANCE , CMAR IDF",
+          "siret": "13002797200012",
+          "adresse": "72-74 rue de Reuilly",
+          "code_postal": "75012",
+          "ville": "PARIS 12",
+          "confiance": 75,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "AS COMPETENCES",
+          "siret": "91899583800011",
+          "adresse": "61 RUE DE LYON",
+          "code_postal": "75012",
+          "ville": "PARIS 12",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "BOUTIQUES DE GESTION PARIS ILE DE FRANCE",
+          "siret": "32250551200077",
+          "adresse": "36 ALLÉE VIVALDI",
+          "code_postal": "75012",
+          "ville": "PARIS 12",
+          "confiance": 60,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "GROUPE LOGIS HOTELS",
@@ -5395,7 +5420,20 @@
           "code_postal": "75013",
           "ville": "PARIS 13",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "PARIS FORMATION",
+          "siret": "94979264200017",
+          "adresse": "2  RUE DU COLONEL DOMINE",
+          "code_postal": "75013",
+          "ville": "PARIS 13",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "DATAO FORMATION",
@@ -5404,7 +5442,20 @@
           "code_postal": "75015",
           "ville": "PARIS 15",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "LE CORDON BLEU",
+          "siret": "58211586100053",
+          "adresse": "13-15 Quai André Citroën",
+          "code_postal": "75015",
+          "ville": "PARIS 15",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "AKREATOR FORMATIONS",
@@ -5413,7 +5464,9 @@
           "code_postal": "75016",
           "ville": "PARIS 16",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FONDS DE DOTATION SOURCE DE JOIE",
@@ -5422,7 +5475,9 @@
           "code_postal": "75017",
           "ville": "PARIS 17",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "BD-ACADEMY",
@@ -5431,7 +5486,20 @@
           "code_postal": "75017",
           "ville": "PARIS 17",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "INSTITUT DE FORMATION ET DE COMPETENCES",
+          "siret": "93842274800013",
+          "adresse": "2  RUE FRANCOEUR",
+          "code_postal": "75018",
+          "ville": "PARIS 18",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "YOUCEF KHODJA SABRINA",
@@ -5440,7 +5508,31 @@
           "code_postal": "75019",
           "ville": "PARIS 19",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "IDF FORMATION",
+          "siret": "91083136100019",
+          "adresse": "11 RUE FERDINAND GAMBON",
+          "code_postal": "75020",
+          "ville": "PARIS 20",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "INAA FORMATION & CONSEIL",
+          "siret": "91819992800014",
+          "adresse": "4 ALL JEAN PAUL SARTRE",
+          "code_postal": "77186",
+          "ville": "NOISIEL",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "ARCANES FORMATION",
@@ -5449,7 +5541,9 @@
           "code_postal": "77340",
           "ville": "PONTAULT COMBAULT",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ALTERNANCE SEINE ET MARNE",
@@ -5458,7 +5552,9 @@
           "code_postal": "77700",
           "ville": "SERRIS",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FAER FORMATION CONSEIL",
@@ -5467,7 +5563,20 @@
           "code_postal": "77700",
           "ville": "CHESSY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "PRO ETUDES",
+          "siret": "84805701400039",
+          "adresse": "4 RUE LOUIS BLERIOT",
+          "code_postal": "78130",
+          "ville": "LES MUREAUX",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "R.Y.E. FRANCE",
@@ -5476,7 +5585,9 @@
           "code_postal": "78310",
           "ville": "MAUREPAS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ALYDRINE",
@@ -5485,7 +5596,9 @@
           "code_postal": "78410",
           "ville": "FLINS SUR SEINE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "PARENTHESE & SAVOIRS",
@@ -5494,7 +5607,9 @@
           "code_postal": "78700",
           "ville": "CONFLANS STE HONORINE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "AZ AF FORMATIONS ET CONSEILS",
@@ -5503,7 +5618,9 @@
           "code_postal": "78955",
           "ville": "CARRIERES SOUS POISSY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "ADOCA",
@@ -5512,7 +5629,20 @@
           "code_postal": "91080",
           "ville": "COURCOURONNES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "HORIZONS",
+          "siret": "42826196000036",
+          "adresse": "10 Chemin du Larris POLE ECONOMIE SOLIDAIRE",
+          "code_postal": "91150",
+          "ville": "ETAMPES",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "FORM'ALACARTE",
@@ -5521,7 +5651,9 @@
           "code_postal": "91360",
           "ville": "EPINAY SUR ORGE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "GLD ACADEMY",
@@ -5530,7 +5662,9 @@
           "code_postal": "92000",
           "ville": "NANTERRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "NANTERRE 2O",
@@ -5539,7 +5673,9 @@
           "code_postal": "92000",
           "ville": "NANTERRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "MENTORE",
@@ -5548,7 +5684,53 @@
           "code_postal": "92110",
           "ville": "CLICHY",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "CITY FORMATION ACADEMY",
+          "siret": "98485628600013",
+          "adresse": "99  AV ACHILLE PERETTI",
+          "code_postal": "92200",
+          "ville": "NEUILLY SUR SEINE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "AS FORMATION NEUILLY",
+          "siret": "84047370600017",
+          "adresse": "151 Avenue Achile Peretti",
+          "code_postal": "92200",
+          "ville": "NEUILLY SUR SEINE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "PARIS NORD FOOD FORMATION",
+          "siret": "98228320200017",
+          "adresse": "14 RUE BEFFROY",
+          "code_postal": "92200",
+          "ville": "NEUILLY SUR SEINE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "DIGIVODA",
+          "siret": "48834744400033",
+          "adresse": "5  RUE JULES BARBIER",
+          "code_postal": "92290",
+          "ville": "CHATENAY MALABRY",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "AGENCE B&B FORMATIONS",
@@ -5557,7 +5739,9 @@
           "code_postal": "92300",
           "ville": "LEVALLOIS PERRET",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "DECIDEOM ILE-DE-FRANCE",
@@ -5566,7 +5750,9 @@
           "code_postal": "92300",
           "ville": "LEVALLOIS PERRET",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "OXYFORMATION",
@@ -5575,7 +5761,20 @@
           "code_postal": "92300",
           "ville": "LEVALLOIS PERRET",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "PERFORMAT WEB",
+          "siret": "78867421600023",
+          "adresse": "120  RUE JEAN JAURES",
+          "code_postal": "92300",
+          "ville": "LEVALLOIS PERRET",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "AFAP FORMATION",
@@ -5584,7 +5783,9 @@
           "code_postal": "92370",
           "ville": "CHAVILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "APAVE EXPLOITATION FRANCE",
@@ -5593,7 +5794,20 @@
           "code_postal": "92400",
           "ville": "COURBEVOIE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "IACOMY",
+          "siret": "95100576800019",
+          "adresse": "15 RUE EDOUARD MANET",
+          "code_postal": "92600",
+          "ville": "ASNIERES SUR SEINE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "AFPA ENTREPRISES",
@@ -5602,7 +5816,9 @@
           "code_postal": "93100",
           "ville": "MONTREUIL",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "DREAM ACADEMY",
@@ -5611,7 +5827,20 @@
           "code_postal": "93110",
           "ville": "ROSNY SOUS BOIS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "LA NATIONALE DU LOGEMENT",
+          "siret": "84209895600050",
+          "adresse": "5  RUE DE LISBONNE",
+          "code_postal": "93110",
+          "ville": "ROSNY SOUS BOIS",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "TRANS-COMPETENCES",
@@ -5620,7 +5849,31 @@
           "code_postal": "93120",
           "ville": "LA COURNEUVE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "IFEH",
+          "siret": "38513207100049",
+          "adresse": "9 AVENUE DE ROSNY",
+          "code_postal": "93130",
+          "ville": "NOISY LE SEC",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "CENTRE HOSPITALIER GENERAL DE ST DENIS",
+          "siret": "26930101600144",
+          "adresse": "2  RUE DU DR DELAFONTAINE",
+          "code_postal": "93200",
+          "ville": "ST DENIS",
+          "confiance": 67,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "AGRO QUALITY CONSULTING FRANCE",
@@ -5629,7 +5882,20 @@
           "code_postal": "93240",
           "ville": "STAINS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "QUICK SERVICES",
+          "siret": "87980474800033",
+          "adresse": "45 AVENUE VICTOR HUGO PARC DES PORTES DE PARIS   BAT 264",
+          "code_postal": "93300",
+          "ville": "AUBERVILLIERS",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "E-FORMATION FRANCE",
@@ -5638,7 +5904,20 @@
           "code_postal": "93500",
           "ville": "PANTIN",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "RCV EXPERT",
+          "siret": "91069702800025",
+          "adresse": "41 AVENUE DE LATTRE DE TASSIGNY",
+          "code_postal": "93800",
+          "ville": "EPINAY SUR SEINE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "DAFSI FORMATION",
@@ -5647,7 +5926,20 @@
           "code_postal": "94000",
           "ville": "CRETEIL",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "SAD'S FORMATION",
+          "siret": "53361371700024",
+          "adresse": "78 RUE GARIBALDI",
+          "code_postal": "94100",
+          "ville": "ST MAUR DES FOSSES",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "FSPIS",
@@ -5656,7 +5948,9 @@
           "code_postal": "94140",
           "ville": "ALFORTVILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "HC.ACADEMY",
@@ -5665,7 +5959,31 @@
           "code_postal": "94160",
           "ville": "ST MANDE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "BUSINESS K CONCEPT",
+          "siret": "89226668500049",
+          "adresse": "2  RUE DU NOUVEAU BERCY",
+          "code_postal": "94220",
+          "ville": "CHARENTON LE PONT",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "CENTRE NATIONAL DE FORMATION EN SECURITE ET ENVIRONNEMENT",
+          "siret": "48237930200037",
+          "adresse": "7  PL HENRI IV",
+          "code_postal": "94220",
+          "ville": "CHARENTON LE PONT",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "SUPER CONSEILS ET FORMATIONS",
@@ -5674,7 +5992,31 @@
           "code_postal": "94240",
           "ville": "L HAY LES ROSES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "SAFE TO EAT",
+          "siret": "94914091700020",
+          "adresse": "AVENUE DE L'EUROPE CENTRE D AFFAIRES 6 EME ETAGE TOUR EU",
+          "code_postal": "94320",
+          "ville": "THIAIS",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "PERFORMHANCE",
+          "siret": "90791919500012",
+          "adresse": "5 ter AV CELINA",
+          "code_postal": "94500",
+          "ville": "CHAMPIGNY SUR MARNE",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "ALL BLUE FAMILY",
@@ -5683,7 +6025,9 @@
           "code_postal": "95170",
           "ville": "DEUIL LA BARRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         },
         {
           "nom": "FRANCE ACADEMY",
@@ -5692,7 +6036,42 @@
           "code_postal": "95200",
           "ville": "SARCELLES",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
+        },
+        {
+          "nom": "G-FORMA",
+          "siret": "93983567400010",
+          "adresse": "27  BOULEVARD DU 11 NOVEMBRE 1918",
+          "code_postal": "95220",
+          "ville": "HERBLAY",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "SK EVOLUTION",
+          "siret": "88159410500010",
+          "adresse": "2 PLACE AUGUSTE RENOIR",
+          "code_postal": "95230",
+          "ville": "SOISY SOUS MONTMORENCY",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
+        },
+        {
+          "nom": "ACTION",
+          "siret": "53418175500016",
+          "adresse": "20 ALLEE ERIDAN",
+          "code_postal": "95350",
+          "ville": "ST BRICE SOUS FORET",
+          "confiance": 100,
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "arrete": "PUBLIÉ LE 25 FÉVRIER 2026"
         },
         {
           "nom": "SILINE NUTRILAB",
@@ -5701,7 +6080,9 @@
           "code_postal": "95400",
           "ville": "ARNOUVILLE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "arrete": "Arrêté portant publication de la liste des"
         }
       ],
       "a_verifier": [
@@ -6118,23 +6499,86 @@
           "candidats": []
         },
         {
-          "code_postal": "75004",
-          "texte_lu": "Ile-de-France BZH Formations 891 410 136 00016 75004 PARIS 24/07/2026",
+          "code_postal": "94120",
+          "texte_lu": "Ile-de-France           AFTER ALL                                          80 428 175 600 028              94120                      01/02/",
           "candidats": []
         },
         {
-          "code_postal": "75010",
-          "texte_lu": "lle-de-France CCID Paris 13 001 727 000 054 75010 PARIS 24/07/2026",
+          "code_postal": "77420",
+          "texte_lu": "Ile-de-France                                              82 422 814 200 108                              77420                      01/02/",
           "candidats": []
         },
         {
-          "code_postal": "92150",
-          "texte_lu": "Ile-de-France CFCT 92 IDF 845 406 891 00026 | 92150 | SURESNES 24/07/2026",
+          "code_postal": "93240",
+          "texte_lu": "Ile-de-France                                              82 422 814 200 025                              93240   STAINS             01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "75019",
+          "texte_lu": "Ile-de-France           ALIM’AUDIT                                          913 386 223 00014              75019   PARIS              01/02/",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France EN CONSEIL FORMATION  NUISIBLES | 932 926 412 00015 75008 PARIS AURENER",
+          "texte_lu": "Ile-de-France           ARCHIPEL                                           33 825 742 100 028              75008   PARIS              01/02/",
+          "candidats": [
+            "CA  FRANCE",
+            "SF FRANCE",
+            "ST FRANCE"
+          ]
+        },
+        {
+          "code_postal": "75002",
+          "texte_lu": "Ile-de-France           ASFOREST                                           30 497 431 400 011              75002   PARIS              01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "94500",
+          "texte_lu": "Ile-de-France            BEKA FORMATION                                     889 870 887 00029              94500                     01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "92110",
+          "texte_lu": "Ile-de-France            BK SERVICES                                       82 001 073 400 052              92110   CLICHY            01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "78600",
+          "texte_lu": "Ile-de-France            BOUCHARD GUILLAUME                                 851 489 435 00012              78600   MAISONS-LAFITTE   01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75001",
+          "texte_lu": "Ile-de-France            BRIGHT FORMATION                                   837 512 763 00017              75001   PARIS             01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75004",
+          "texte_lu": "Ile-de-France            BZH Formations                                     891 410 136 00016              75004   PARIS             01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75002",
+          "texte_lu": "Ile-de-France            CCID Paris                                        13 001 727 000 195              75002   Paris             01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75012",
+          "texte_lu": "Ile-de-France            CERTIFCOM                                         88 147 325 000 010              75012   PARIS             01/02/2",
+          "candidats": [
+            "CE CONSEIL",
+            "CERTIFCOM",
+            "BOUTIQUES DE GESTION PARIS ILE DE FRANCE"
+          ]
+        },
+        {
+          "code_postal": "92150",
+          "texte_lu": "Ile-de-France            CFCT 92 IDF                                        845 406 891 00026              92150   SURESNES          01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France                                                               982 926 412 00015              75008   PARIS             01/02/2",
           "candidats": [
             "5A Conseil",
             "AD CONSEIL ET FORMATION",
@@ -6143,22 +6587,17 @@
         },
         {
           "code_postal": "91350",
-          "texte_lu": "Ile-de-France CFP GPS 892 172172000177 | 91350 | GRIGNY 24/07/2026",
+          "texte_lu": "Ile-de-France            CFP GPS                                            892 172 172 00017              91350   GRIGNY            01/02/2",
           "candidats": []
         },
         {
           "code_postal": "95270",
-          "texte_lu": "Ile-de-France ROUES 48 815 005 300 038 95270 BELLEFONTAINE",
-          "candidats": []
-        },
-        {
-          "code_postal": "92600",
-          "texte_lu": "Ile-de-France CSF FORMATION 910 967 165 00036 92600 ASNIERE-SUR-SENE | 24/07/2026",
+          "texte_lu": "Ile-de-France                                                              48 815 005 300 038              95270   BELLEFONTAINE        01/0",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France CTRE LOCAL ACTION QUALITÉ ÎLE-DE:-| ,59 294 303 00022 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France                                                               409 294 303 00022              75008   PARIS                01/0",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -6166,47 +6605,43 @@
           ]
         },
         {
-          "code_postal": "93000",
-          "texte_lu": "Ile-de-France DARMYN SUZAN 528 056 435 00019 93000 BOBIGNY 24/07/2026",
-          "candidats": []
-        },
-        {
-          "code_postal": "75012",
-          "texte_lu": "Ile-de-France DY QUALITE 877 686 121 00030 75012 PARIS 24/07/2026",
-          "candidats": [
-            "3.14 ACADEMY",
-            "AS COMPETENCES",
-            "ECOLE DU VIN DE FRANCE"
-          ]
-        },
-        {
           "code_postal": "91000",
-          "texte_lu": "lle-de-F ECOLE DES COMPETENCES 38 396 835 00010 91000 EVRY: ÉAURIENES",
+          "texte_lu": "Ile-de-France            ECOLE DES COMPETENCES                              938 396 835 00010              91000                        01/0",
           "candidats": []
         },
         {
           "code_postal": "94380",
-          "texte_lu": "Ile-de-France EDULAB FORMATION 934 572 579 00019 94380 PONNEUIESUR- 24/07/2028",
+          "texte_lu": "Ile-de-France            EDULAB FORMATION                                   934 572 579 00019              94380                        01/0",
           "candidats": []
         },
         {
           "code_postal": "94240",
-          "texte_lu": "lle-de-France EDUSTAR 894 166 867 00024 94240 L'HAY-LES-ROSES | 24/07/2026",
+          "texte_lu": "Ile-de-France            EDUSTAR                                            894 166 867 00024              94240   L’HAY-LES-ROSES      01/0",
           "candidats": []
         },
         {
           "code_postal": "75005",
-          "texte_lu": "Ile-de-France ENVOGUE FORMATION 898 620 117 00017 75005 |PARIS |24/07/2026",
+          "texte_lu": "Ile-de-France            ENVOGUE FORMATION                                  898 620 117 00017              75005   PARIS                01/0",
           "candidats": []
         },
         {
           "code_postal": "93240",
-          "texte_lu": "Ile-de-France E-PROD FORMATION 893 081 919 00019 | 93240 | STAINS 24/07/2026",
+          "texte_lu": "Ile-de-France            E-PROD FORMATION                                   893 081 919 00019              93240   STAINS               01/0",
+          "candidats": []
+        },
+        {
+          "code_postal": "95530",
+          "texte_lu": "Ile-de-France            ERGONEO                                           89 778 888 100 018              95530                     01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "92390",
+          "texte_lu": "Ile-de-France            EX-HYG                                             518 061 726 00023              92390                        01/0",
           "candidats": []
         },
         {
           "code_postal": "95200",
-          "texte_lu": "Ile-de-France F C A Formation Conseil Audit 789 634 896 00011 | 95200 | SARCELLES 24/07/2026",
+          "texte_lu": "Ile-de-France            F C A Formation Conseil Audit                      789 634 896 00011              95200   SARCELLES            01/0",
           "candidats": [
             "BH CONSEIL",
             "CENTRE CONSEIL FORMATION",
@@ -6215,27 +6650,27 @@
         },
         {
           "code_postal": "77170",
-          "texte_lu": "Ile-de-France L'INSERTION  SOCIOCULTURELLE  ET| 818 371 304 00036 77170 ROBERT",
-          "candidats": []
-        },
-        {
-          "code_postal": "92110",
-          "texte_lu": "Ile-de-France FM DYNAMIQUE 937 688 364 00010 | 92110 | CLICHY 24/07/2026",
+          "texte_lu": "Ile-de-France            L’INSERTION    SOCIOCULTURELLE   ET 818 371 304 00036                             77170                        01/0",
           "candidats": []
         },
         {
           "code_postal": "75016",
-          "texte_lu": "lle-de-France FONDATION APPRENTIS D'AUTEUIL 775 688 799 00011 75016 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            FONDATION APPRENTIS D’AUTEUIL                      775 688 799 00011              75016   PARIS                01/0",
+          "candidats": []
+        },
+        {
+          "code_postal": "94120",
+          "texte_lu": "Ile-de-France            Fondation INFA                                    78 574 029 101 020              94120   Fontenay-sous-Bois   01/0",
           "candidats": []
         },
         {
           "code_postal": "75001",
-          "texte_lu": "lle-de-France FORMATOR 990 662 587 00015 75001 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            FORMATOR                                           990 662 587 00015              75001   PARIS             01/02/2",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "lle-de-France FOX GRH — FOX PARTNERS 853 760 841 00017 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            FOX GRH – FOX PARTNERS                             853 760 841 00017              75008   PARIS             01/02/2",
           "candidats": [
             "CA  FRANCE",
             "C.E.S.A.M.E.S. INSTITUT",
@@ -6244,79 +6679,90 @@
         },
         {
           "code_postal": "93200",
-          "texte_lu": "Ile-de-France GEPSA INSTITUT 810 403 709 00027 | 93200 | SAINT-DENIS 24/07/2026",
+          "texte_lu": "Ile-de-France            GEPSA INSTITUT                                     810 403 709 00027              93200   SAINT-DENIS       01/02/2",
           "candidats": []
         },
         {
           "code_postal": "93300",
-          "texte_lu": "Ile-de-France GRETA 93 199 312 729 00023 | 93300 | AUBERVILLIERS 24/07/2026",
-          "candidats": []
-        },
-        {
-          "code_postal": "91100",
-          "texte_lu": "Ile-de-France GRETA DE L'ESSONNE 199 106 204 00027 | 91100 | CORBEIL-ESSONNE | 24/07/2026",
+          "texte_lu": "Ile-de-France            GRETA 93                                           199 312 729 00023              93300   AUBERVILLIERS     01/02/2",
           "candidats": []
         },
         {
           "code_postal": "95200",
-          "texte_lu": "Ile-de-France HM FORMATION 751 286 642 00028 | 95200 | SARCELLES 24/07/2026",
+          "texte_lu": "Ile-de-France            HM FORMATION                                       751 286 642 00028              95200   SARCELLES         01/02/2",
           "candidats": []
         },
         {
+          "code_postal": "94000",
+          "texte_lu": "Ile-de-France            IN 3 M FORMA                                       918 306 341 00028              94000   CRETEIL           01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "92100",
+          "texte_lu": "Ile-de-France            INFREP Boulogne                                    324 419 282 01373              92100                     01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "93270",
+          "texte_lu": "Ile-de-France            INSERTEK                                           924 078 819 00019              93270   SEVRAN            01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75011",
+          "texte_lu": "Ile-de-France            KALISTYA                                           980 462 279 00012              75011   PARIS             01/02/2",
+          "candidats": [
+            "KALISTYA",
+            "PARIS BY L'AS",
+            "ECOLE DES PARENTS ET DES EDUCATEURS D'ILE DE FRANCE"
+          ]
+        },
+        {
+          "code_postal": "92270",
+          "texte_lu": "Ile-de-France            L&RH                                               795 019 025 00027              92270   BOIS-COLOMBES     01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75012",
+          "texte_lu": "Ile-de-France            L’ECOLE DES GOURMETS                               529 547 689 00016              75012   PARIS             01/02/2",
+          "candidats": [
+            "ECOLE DU VIN DE FRANCE",
+            "LENAIN ECOLE DES GOURMETS",
+            "BOUTIQUES DE GESTION PARIS ILE DE FRANCE"
+          ]
+        },
+        {
           "code_postal": "93120",
-          "texte_lu": "Ile-de-France LES FORMATIONS MEUNIER 892 355 843 00012 | 93120 |LACOURNEUVE  |24/07/2026",
+          "texte_lu": "Ile-de-France            LES FORMATIONS MEUNIER                             892 355 843 00012              93120   LA COURNEUVE      01/02/2",
           "candidats": []
         },
         {
           "code_postal": "77500",
-          "texte_lu": "Ile-de-France En 197 709 223 00014 77500 CHELLES",
+          "texte_lu": "Ile-de-France                                                               197 709 223 00014              77500   CHELLES           01/02/2",
           "candidats": []
         },
         {
           "code_postal": "95880",
-          "texte_lu": "Ile-de-France LYCEE POLYVALENT GUSTAVE MONOD 200 061 166 00050 95880 EE mbinsé 24/07/2026",
+          "texte_lu": "Ile-de-France            LYCEE POLYVALENT GUSTAVE MONOD                     200 061 166 00050              95880                     01/02/2",
           "candidats": []
         },
         {
           "code_postal": "94500",
-          "texte_lu": "Ile-de-France LYCEE POLYVALENT LANGEVIN WALLON | 199 401 134 00028 94500 sil SUR JÉSOTESES",
+          "texte_lu": "Ile-de-France            LYCEE POLYVALENT LANGEVIN WALLON                   199 401 134 00028              94500                     01/02/2",
           "candidats": []
         },
         {
           "code_postal": "78640",
-          "texte_lu": "lle-de-France DES TECHNIQUES HABITAT ET 197 825 870 00052 78640 FREDERIC",
+          "texte_lu": "Ile-de-France                                                197 825 870 00052                             78640                     01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "92100",
+          "texte_lu": "Ile-de-France            MB INSTITUT+                                       921 202 503 00030              92100                     01/02/2",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France MAITRISE AVENIR 331 790 659 00048 75008 PARIS 24/07/2026",
-          "candidats": [
-            "MAITRISE   AVENIR",
-            "MAMA ACADEMY",
-            "1923 ACADEMY"
-          ]
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "Ile-de-France MAMA ACADEMY 908 120 314 00012 75008 PARIS 24/07/2026",
-          "candidats": [
-            "MAITRISE   AVENIR",
-            "MAMA ACADEMY",
-            "1923 ACADEMY"
-          ]
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "lle-de-France MAZOUZ JESSY 504 091 554 00031 75008 PARIS 24/07/2026",
-          "candidats": [
-            "MAITRISE   AVENIR",
-            "MAMA ACADEMY",
-            "1923 ACADEMY"
-          ]
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "lle-de-France ME FORMATION 920 888 955 00019 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            ME FORMATION                                       920 888 955 00019              75008   PARIS             01/02/2",
           "candidats": [
             "CA  FRANCE",
             "C.E.S.A.M.E.S. INSTITUT",
@@ -6325,7 +6771,7 @@
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France MINDFORMA 939 384 871 00017 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            MINDFORMA                                          939 384 871 00017              75008   PARIS             01/02/2",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -6334,7 +6780,7 @@
         },
         {
           "code_postal": "75008",
-          "texte_lu": "lle-de-France MYDEV 891 872 244 00035 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            MYDEV                                              891 872 244 00035              75008   PARIS             01/02/2",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -6343,27 +6789,60 @@
         },
         {
           "code_postal": "78120",
-          "texte_lu": "Ile-de-France Se FRANCAIS DE FORMATION EN | 959 729 236 00014 78120 SONCHAMP Ur",
-          "candidats": []
-        },
-        {
-          "code_postal": "95800",
-          "texte_lu": "lle-de-France SILLIKER 303 434 591 00630 95800 CERGY 24/07/2026",
-          "candidats": []
-        },
-        {
-          "code_postal": "94100",
-          "texte_lu": "Ile-de-France SKOOLEO 904 788 759 00010 94100 SAINT-MAUR-DES- | 24/07/2026",
-          "candidats": []
-        },
-        {
-          "code_postal": "77550",
-          "texte_lu": "lle-de-France SP AUDITS 919 484 352 00019 77550 MOISSY-CRAMAYEL | 24/07/2026",
+          "texte_lu": "Ile-de-France                                                               950 729 236 00014              78120   SONCHAMP          01/02/2",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France STELO FORMATION 315 131 698 00047 75008 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            QUALITOP CONSULTING                                890 251 291 00013              75008   PARIS              01/02/",
+          "candidats": [
+            "613 CONSULTING",
+            "CA  FRANCE",
+            "DC CONSULTING SAS"
+          ]
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France            REA FORMATION                                      920 624 079 00017              75008   PARIS              01/02/",
+          "candidats": [
+            "CA  FRANCE",
+            "REA FORMATION",
+            "SF FRANCE"
+          ]
+        },
+        {
+          "code_postal": "75010",
+          "texte_lu": "Ile-de-France            RHIZOMES FORMATION                                 891 118 523 00010              75010   PARIS              01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "77700",
+          "texte_lu": "Ile-de-France            SASU MULTI FORMA                                   828 770 065 00039              77700   CHESSY             01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "77200",
+          "texte_lu": "Ile-de-France            SIAF FORMATION                                     980 775 787 00016              77200   TORCY              01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "95800",
+          "texte_lu": "Ile-de-France            SILLIKER                                           303 434 591 00630              95800   CERGY              01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "94100",
+          "texte_lu": "Ile-de-France            SKOOLEO                                            904 788 759 00010              94100                      01/02/",
+          "candidats": []
+        },
+        {
+          "code_postal": "77550",
+          "texte_lu": "Ile-de-France            SP AUDITS                                          919 484 352 00019              77550   MOISSY-CRAMAYEL 01/02/202",
+          "candidats": []
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France            STELO FORMATION                                    315 131 698 00047              75008   PARIS              01/02/",
           "candidats": [
             "CA  FRANCE",
             "QW CONSEILS",
@@ -6371,21 +6850,22 @@
           ]
         },
         {
-          "code_postal": "92600",
-          "texte_lu": "Ile-de-France STUDIO FORMATION 989 360 227 00031 92600 AE ins 24/07/2026",
-          "candidats": [
-            "LE STUDIO",
-            "WE TALENT"
-          ]
-        },
-        {
           "code_postal": "94250",
-          "texte_lu": "Ile-de-France TALENT UP FORMATIONS 940 786 445 00012 | 94250 | GENTILLY 24/07/2026",
+          "texte_lu": "Ile-de-France            TALENT UP FORMATIONS                               940 786 445 00012              94250   GENTILLY          01/02/2",
           "candidats": []
         },
         {
+          "code_postal": "75007",
+          "texte_lu": "Ile-de-France            UMIH FORMATION SAS                                 918 500 547 00016              75007   PARIS             01/02/2",
+          "candidats": [
+            "OR  ACADEMY ",
+            "UMIH FORMATION",
+            "ORIFF-PL Ile de France"
+          ]
+        },
+        {
           "code_postal": "75012",
-          "texte_lu": "lle-de-France WATT ELSE TRAINING 843 571 506 00024 75012 PARIS 24/07/2026",
+          "texte_lu": "Ile-de-France            WATT ELSE TRAINING                                 843 571 506 00024              75012   PARIS             01/02/2",
           "candidats": [
             "3.14 ACADEMY",
             "AK CONSULTING",
@@ -6394,13 +6874,27 @@
         },
         {
           "code_postal": "94270",
-          "texte_lu": "Ile-de-France RESTAU 812 748 440 00037 94270 BICETRE",
+          "texte_lu": "Ile-de-France                                                               812 748 440 00037              94270                    01/02/20",
           "candidats": []
         },
         {
           "code_postal": "92230",
-          "texte_lu": "Ile-de-France WORK FREE 914 417 340 00017 | 92230 | GENEVILLIERS 24/07/2026",
+          "texte_lu": "Ile-de-France            WORK FREE                                          914 417 340 00017              92230   GENEVILLIERS      01/02/2",
           "candidats": []
+        },
+        {
+          "code_postal": "94700",
+          "texte_lu": "Ile-de-France            2N FORMATION GALAI SANDRINE                        881 476 147 00015              94700   MAISONS-ALFORT    01/02/2",
+          "candidats": []
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France            2V177                                              948 447 065 00012              75008   PARIS             01/02/2",
+          "candidats": [
+            "2V177",
+            "CA  FRANCE",
+            "SF FRANCE"
+          ]
         }
       ]
     },
@@ -6418,7 +6912,17 @@
           "œuvre l’action de formation spécifique en matière d'hygiène alimentaire adaptée à",
           "Vu l'arrêté du 12 février 2024 relatif au cahier des charges de la formation spécifique en"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+            "entete": [
+              "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<.",
+              "Portant publication de la liste des organismes de formation autorisés à mettre en",
+              "œuvre l’action de formation spécifique en matière d'hygiène alimentaire adaptée à"
+            ],
+            "organismes": 7
+          }
+        ]
       },
       "centres": [
         {
@@ -6428,7 +6932,9 @@
           "code_postal": "20090",
           "ville": "AJACCIO",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "Monsieur DAVID RISTORI",
@@ -6437,7 +6943,9 @@
           "code_postal": "20129",
           "ville": "BASTELICACCIA",
           "confiance": 67,
-          "personne_physique": true
+          "personne_physique": true,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "TERRAZZONI ALEXANDRE CONSEIL FORMATION",
@@ -6446,7 +6954,9 @@
           "code_postal": "20137",
           "ville": "PORTO VECCHIO",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "FORMATION CORHSE",
@@ -6455,7 +6965,9 @@
           "code_postal": "20212",
           "ville": "BUSTANICO",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "BALAGNE FORMATION",
@@ -6464,7 +6976,9 @@
           "code_postal": "20220",
           "ville": "L ILE ROUSSE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "CONSEIL FORMATION DEVELOPPEMENT",
@@ -6473,7 +6987,9 @@
           "code_postal": "20250",
           "ville": "CORTE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         },
         {
           "nom": "GRETA DE LA HAUTE CORSE",
@@ -6482,7 +6998,9 @@
           "code_postal": "20600",
           "ville": "BASTIA",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "arrete": "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<."
         }
       ],
       "a_verifier": [
@@ -6557,7 +7075,17 @@
           "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation",
           "spécifique en matière d'hygiène alimentaire adaptée à l'activité des"
         ],
-        "modifications": []
+        "listes_lues": [
+          {
+            "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+            "entete": [
+              "portant publication de la liste des organismes de formation autorisés à mettre",
+              "en œuvre l'action de formation spécifique en matière d'hygiène alimentaire",
+              "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
+            ],
+            "organismes": 6
+          }
+        ]
       },
       "centres": [
         {
@@ -6567,7 +7095,9 @@
           "code_postal": "37270",
           "ville": "ATHEE SUR CHER",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         },
         {
           "nom": "SOVIGRO",
@@ -6576,7 +7106,9 @@
           "code_postal": "37540",
           "ville": "ST CYR SUR LOIRE",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         },
         {
           "nom": "GK FORMATION & CONSULTING",
@@ -6585,7 +7117,9 @@
           "code_postal": "41000",
           "ville": "BLOIS",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         },
         {
           "nom": "FEUILLETTE FORMATION",
@@ -6594,7 +7128,9 @@
           "code_postal": "41260",
           "ville": "LA CHAUSSEE ST VICTOR",
           "confiance": 100,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         },
         {
           "nom": "Chambre de Métiers et de l'Artisanat de Région CVDL",
@@ -6603,7 +7139,9 @@
           "code_postal": "45000",
           "ville": "ORLEANS",
           "confiance": 80,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         },
         {
           "nom": "QUALIRIS CENTRE VAL DE LOIRE",
@@ -6612,7 +7150,9 @@
           "code_postal": "45100",
           "ville": "ORLEANS",
           "confiance": 67,
-          "personne_physique": false
+          "personne_physique": false,
+          "source": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "arrete": "VU l'arrêté du 12 février 2024 relatif au cahier des charges de la formation"
         }
       ],
       "a_verifier": [
