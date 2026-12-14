@@ -1,359 +1,65 @@
 {
   "outils": [
     {
-      "url": "https://www.intercariforef.org/outils/donnees",
+      "url": "https://api-offreinfo.intercariforef.org/docs",
       "statut": 200,
+      "brut": "\n<!DOCTYPE html>\n<html>\n<head>\n            <meta charset=\"UTF-8\">\n        <title>API Offre Info</title>\n\n                <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/swagger-ui/swagger-ui.css\">\n        <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/style.css\">\n    \n    <style>\n        #swagger-ui .topbar {\n            display: block;\n            background: none;\n            padding: 0;\n        }\n\n        #swagger-ui .topbar .topbar-wrapper > :not(.dark-mode-toggle) {\n            display: none;\n        }\n\n        #swagger-ui .topbar .dark-mode-toggle {\n            position: fixed;\n            top: 35px;\n            left: 40px;\n            z-index: 102;\n            margin: 0;\n            transform: translateY(-50%);\n        }\n    </style>\n\n                    <script id=\"swagger-data\" type=\"application/json\">{\"spec\":{\"openapi\":\"3.0.0\",\"info\":{\"title\":\"API Offre Info\",\"description\":\"\\u003Cimg src=\\\"https://www.intercariforef.org/sites/default/files/logo-rco.png\\\"\\u003E\\n\\n**API de recherche et consultation des offres de formation.**\\n\\nBienvenue sur l'API d\\u00e9velopp\\u00e9e par le R\\u00e9seau des Carif-Oref sur demande de l\\u2019\\u00c9tat (d\\u00e9cret n\\u00b0 2021-792 du 22 juin 2021).\\n\\nL'utilisation de l\\u2019API, implique l'acceptation des conditions suivantes :\\n- L'API est destin\\u00e9e \\u00e0 un public professionnel : collectivit\\u00e9, administration, entreprise, association. Un num\\u00e9ro Siret est \\u00e0 indiquer lors de la demande de jeton d'acc\\u00e8s.\\n- Chaque demande d'acc\\u00e8s doit \\u00eatre accompagn\\u00e9e d'une description du projet dans lequel les donn\\u00e9es de l'API seront utilis\\u00e9es, ainsi que du mod\\u00e8le \\u00e9conomique associ\\u00e9.\\n- La r\\u00e9utilisation des donn\\u00e9es de l'API pour faire de la prospection est interdite.\\n- L'acc\\u00e8s est fourni gratuitement,\\n- Les identifiants d'acc\\u00e8s et les donn\\u00e9es obtenues depuis l'API ne doivent en aucun cas \\u00eatre communiqu\\u00e9es \\u00e0 des tiers.\\n- En cas de publication ou d'affichage de donn\\u00e9es issues de l'API, le logo RCO doit imp\\u00e9rativement figurer sur les supports.\\n- Toute anomalie ou dysfontionnement constat\\u00e9 doit \\u00eatre signal\\u00e9e \\u00e0 RCO afin de contribuer \\u00e0 l'am\\u00e9lioration du service.\\n- Toute forme de commercialisation des donn\\u00e9es est strictement interdite.\\n- Des conditions d\\u2019utilisation compl\\u00e9mentaires peuvent \\u00eatre d\\u00e9finies dans le [contrat d\\u2019interface](/contrat_interface.pdf).\\n\\nEn cas de non-respect de l'une de ces conditions ou si le SIRET transmis devient inactif, RCO se r\\u00e9serve le droit de suspendre ou de retirer l\\u2019acc\\u00e8s \\u00e0 l\\u2019API.\\nPar ailleurs, RCO se r\\u00e9serve la possibilit\\u00e9 de modifier les pr\\u00e9sentes conditions d\\u2019utilisation \\u00e0 tout moment, en fonction de l\\u2019\\u00e9volution de ses besoins ou de ses services.\\n\\n**Authentification requise** \\u2014 Toutes les routes n\\u00e9cessitent le header `Authorization: Bearer \\u003Cvotre_token\\u003E`.\\nContactez [api-offreinfo@intercariforef.org](mailto:api-offreinfo@intercariforef.org) pour en obtenir un.\\n\\n\\ud83d\\udcc4 **[T\\u00e9l\\u00e9charger le contrat d\\u2019interface (PDF)](/contrat_interface.pdf)** \\u2014 param\\u00e8tres, champs retourn\\u00e9s, codes d\\u2019erreur et historique des versions.\\n\",\"version\":\"1.0.0\"},\"paths\":{\"/offre/{id}\":{\"get\":{\"tags\":[\"Offre\"],\"summary\":\"D\\u00e9tail d'une offre par ID\",\"description\":\"Retourne le d\\u00e9tail complet d'une session de formation \\u00e0 partir de son identifiant.\",\"operationId\":\"get_api_offre_by_id\",\"parameters\":[{\"name\":\"id\",\"in\":\"path\",\"description\":\"Identifiant (ex: 17_1719017_LO1830530GE1830530)\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"name\":\"fields\",\"in\":\"query\",\"description\":\"Un ou plusieurs noms de champs s\\u00e9par\\u00e9s par des virgules pour restreindre les champs renvoy\\u00e9s (ex: intitule_formation,recrutements) \\u2014 `id` est toujours inclus. Par d\\u00e9faut, tous les champs sont renvoy\\u00e9s.\",\"required\":false,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"D\\u00e9tail de la session de formation\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/SessionOffre\"}}}},\"401\":{\"description\":\"Token manquant ou invalide\"},\"404\":{\"description\":\"Offre introuvable\"},\"422\":{\"description\":\"Nom de champ fields inconnu\"},\"429\":{\"description\":\"Trop de requ\\u00eates \\u2014 limite : 10 req/s par token\"}}}},\"/offre\":{\"get\":{\"tags\":[\"Offre\"],\"summary\":\"Sessions d'une formation par num\\u00e9ro de formation ou num\\u00e9ro d'action\",\"description\":\"Retourne toutes les sessions associ\\u00e9es \\u00e0 un num\\u00e9ro de formation et/ou un num\\u00e9ro d'action. Au moins un des deux param\\u00e8tres est requis ; si les deux sont fournis, ils sont combin\\u00e9s (ET).\",\"operationId\":\"get_api_offre_by_numero\",\"parameters\":[{\"name\":\"numero_formation\",\"in\":\"query\",\"description\":\"Num\\u00e9ro de formation (ex: 17_17190)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"numero_action\",\"in\":\"query\",\"description\":\"Num\\u00e9ro d'action (ex: 17_1719017)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"fields\",\"in\":\"query\",\"description\":\"Un ou plusieurs noms de champs s\\u00e9par\\u00e9s par des virgules pour restreindre les champs renvoy\\u00e9s (ex: intitule_formation,recrutements) \\u2014 `id` est toujours inclus. Par d\\u00e9faut, tous les champs sont renvoy\\u00e9s.\",\"required\":false,\"schema\":{\"type\":\"string\"}}],\"responses\":{\"200\":{\"description\":\"Sessions de formation\",\"content\":{\"application/json\":{\"schema\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/SessionOffre\"}}}}},\"400\":{\"description\":\"Aucun des param\\u00e8tres numero_formation ou numero_action fourni\"},\"401\":{\"description\":\"Token manquant ou invalide\"},\"404\":{\"description\":\"Aucune session trouv\\u00e9e\"},\"422\":{\"description\":\"Nom de champ fields inconnu\"},\"429\":{\"description\":\"Trop de requ\\u00eates \\u2014 limite : 10 req/s par token\"}}}},\"/recherche\":{\"get\":{\"tags\":[\"Recherche\"],\"summary\":\"Recherche de formations\",\"description\":\"Recherche full-text et/ou filtr\\u00e9e sur les sessions de formation. Retourne une liste pagin\\u00e9e.\",\"operationId\":\"get_api_recherche\",\"parameters\":[{\"name\":\"q\",\"in\":\"query\",\"description\":\"Recherche full-text sur l'intitul\\u00e9, l'objectif et le contenu\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"formacode\",\"in\":\"query\",\"description\":\"Un ou plusieurs codes Formacode s\\u00e9par\\u00e9s par des virgules \\u2014 OR entre les valeurs (ex: 32054,32055)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"rome\",\"in\":\"query\",\"description\":\"Un ou plusieurs codes ROME s\\u00e9par\\u00e9s par des virgules \\u2014 OR entre les valeurs (ex: M1801,M1802)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"certifinfo\",\"in\":\"query\",\"description\":\"Un ou plusieurs codes Certif Info s\\u00e9par\\u00e9s par des virgules \\u2014 OR entre les valeurs (ex: 119221,76449)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"codes_operator\",\"in\":\"query\",\"description\":\"Op\\u00e9rateur logique entre les groupes formacode, rome et certifinfo lorsque plusieurs sont fournis : AND (d\\u00e9faut, comportement historique : chaque groupe est filtr\\u00e9 ind\\u00e9pendamment, ET natif entre eux) ou OR (union de tous les groupes fournis, ex: formacode IN(...) OR certifinfo IN(...))\",\"required\":false,\"schema\":{\"type\":\"string\",\"default\":\"AND\",\"enum\":[\"AND\",\"OR\"]}},{\"name\":\"departement\",\"in\":\"query\",\"description\":\"Filtre par code d\\u00e9partement (ex: 54)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"region\",\"in\":\"query\",\"description\":\"Filtre par code r\\u00e9gion. Accepte les anciens codes r\\u00e9gionaux (pr\\u00e9-2016) qui sont automatiquement convertis vers le code actuel (ex: 42 \\u2192 44 Grand Est).\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"clpe\",\"in\":\"query\",\"description\":\"Filtre par code CLPE (Comit\\u00e9 Local Pour l'Emploi), au format CLPExxxxx (xxxxx : 5 chiffres, ex: CLPE63003)\",\"required\":false,\"schema\":{\"type\":\"string\",\"pattern\":\"^CLPE[0-9]{5}$\"}},{\"name\":\"siret\",\"in\":\"query\",\"description\":\"SIRET de l'organisme responsable : 14 chiffres, espaces tol\\u00e9r\\u00e9s (ex: 77567227200019)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"etat_recrutement\",\"in\":\"query\",\"description\":\"\\u00c9tat du recrutement : 1=Ouvert, 2=Ferm\\u00e9, 3=Suspendu\",\"required\":false,\"schema\":{\"type\":\"integer\",\"enum\":[1,2,3]}},{\"name\":\"certifiante\",\"in\":\"query\",\"description\":\"Filtre sur le caract\\u00e8re certifiant de la formation\",\"required\":false,\"schema\":{\"type\":\"boolean\"}},{\"name\":\"conventionnement\",\"in\":\"query\",\"description\":\"Filtre sur le conventionnement de la formation (LHEO \\u003Cconventionnement\\u003E)\",\"required\":false,\"schema\":{\"type\":\"boolean\"}},{\"name\":\"modalites_enseignement\",\"in\":\"query\",\"description\":\"Filtre par modalit\\u00e9 d'enseignement (0=pr\\u00e9sentiel, 1=mixte, 2=distanciel)\",\"required\":false,\"schema\":{\"type\":\"integer\",\"enum\":[0,1,2]}},{\"name\":\"code_financeur\",\"in\":\"query\",\"description\":\"Un ou plusieurs codes financeur s\\u00e9par\\u00e9s par des virgules \\u2014 OR entre les valeurs (ex: 1,2)\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"date_debut\",\"in\":\"query\",\"description\":\"Filtre les sessions dont la date de d\\u00e9but est sup\\u00e9rieure ou \\u00e9gale \\u00e0 cette date (format YYYY-MM-DD)\",\"required\":false,\"schema\":{\"type\":\"string\",\"format\":\"date\"}},{\"name\":\"date_fin\",\"in\":\"query\",\"description\":\"Filtre les sessions dont la date de fin est inf\\u00e9rieure ou \\u00e9gale \\u00e0 cette date (format YYYY-MM-DD)\",\"required\":false,\"schema\":{\"type\":\"string\",\"format\":\"date\"}},{\"name\":\"fields\",\"in\":\"query\",\"description\":\"Un ou plusieurs noms de champs s\\u00e9par\\u00e9s par des virgules pour restreindre les champs renvoy\\u00e9s dans chaque r\\u00e9sultat (ex: intitule_formation,organisme_responsable) \\u2014 `id` est toujours inclus. Par d\\u00e9faut, tous les champs sont renvoy\\u00e9s.\",\"required\":false,\"schema\":{\"type\":\"string\"}},{\"name\":\"page\",\"in\":\"query\",\"required\":false,\"schema\":{\"type\":\"integer\",\"default\":1,\"minimum\":1}},{\"name\":\"limit\",\"in\":\"query\",\"description\":\"Nombre de r\\u00e9sultats par page (max: 1000)\",\"required\":false,\"schema\":{\"type\":\"integer\",\"default\":100,\"maximum\":1000,\"minimum\":1}}],\"responses\":{\"200\":{\"description\":\"R\\u00e9sultats de la recherche\",\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"total\":{\"description\":\"Nombre total de r\\u00e9sultats\",\"type\":\"integer\"},\"page\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"results\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/SessionRecherche\"}}},\"type\":\"object\"}}}},\"400\":{\"description\":\"Aucun crit\\u00e8re de recherche fourni (au moins un de q, formacode, rome, certifinfo, departement, region, clpe, siret est requis)\"},\"401\":{\"description\":\"Token manquant ou invalide\"},\"422\":{\"description\":\"Param\\u00e8tre invalide (q \\u003C 3 caract\\u00e8res, code formacode/ROME/Certif Info \\u003C 5 caract\\u00e8res, code CLPE hors format CLPExxxxx, SIRET hors 14 chiffres, nom de champ fields inconnu)\"},\"429\":{\"description\":\"Trop de requ\\u00eates \\u2014 limite : 10 req/s par token\"}}}}},\"components\":{\"schemas\":{\"SessionOffre\":{\"title\":\"SessionOffre\",\"required\":[\"id\",\"numero_formation\",\"numero_action\",\"numero_session\",\"intitule_formation\",\"objectif_formation\",\"contenu_formation\",\"resultat_attendus\",\"parcours_de_formation\",\"objectif_general_formation\",\"certifiante\",\"modalites_enseignement\",\"modalites_entrees_sorties\",\"conditions_specifiques\",\"prise_en_charge_frais_possible\",\"code_niveau_entree\",\"code_public_vise\",\"etat_recrutement\",\"date_debut\",\"date_fin\",\"organisme_responsable\",\"contact_formation\",\"code_formacode\"],\"properties\":{\"id\":{\"description\":\"Identifiant unique\",\"type\":\"string\",\"example\":\"17_1719017_LO1830530GE1830530\"},\"numero_formation\":{\"type\":\"string\",\"example\":\"17_17190\"},\"numero_action\":{\"type\":\"string\",\"example\":\"17_LO1830530\"},\"numero_session\":{\"type\":\"string\",\"example\":\"GE1830530\"},\"url_formation\":{\"description\":\"URL de la formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"url_action\":{\"description\":\"URL de l'action de formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"url_session\":{\"description\":\"URL de la session de formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"intitule_formation\":{\"type\":\"string\",\"example\":\"Executive MBA\"},\"objectif_formation\":{\"description\":\"Objectif p\\u00e9dagogique (peut contenir du HTML)\",\"type\":\"string\"},\"contenu_formation\":{\"description\":\"Contenu d\\u00e9taill\\u00e9 (peut contenir du HTML)\",\"type\":\"string\"},\"resultat_attendus\":{\"type\":\"string\",\"example\":\"titre dipl\\u00f4me homologu\\u00e9\"},\"parcours_de_formation\":{\"description\":\"Type de parcours (1=continu, 2=modulaire\\u2026)\",\"type\":\"integer\",\"example\":1},\"objectif_general_formation\":{\"description\":\"Objectif g\\u00e9n\\u00e9ral (1=Acquisition, 2=Perfectionnement\\u2026)\",\"type\":\"integer\",\"example\":1},\"positionnement\":{\"description\":\"Positionnement (1=Avec, 2=Sans)\",\"type\":\"integer\",\"example\":1,\"nullable\":true},\"certifiante\":{\"type\":\"boolean\",\"example\":true},\"conventionnement\":{\"type\":\"boolean\",\"example\":false,\"nullable\":true},\"extra_contrat_apprentissage\":{\"type\":\"boolean\",\"example\":false,\"nullable\":true},\"extra_contrat_professionnalisation\":{\"type\":\"boolean\",\"example\":false,\"nullable\":true},\"modalites_enseignement\":{\"type\":\"integer\",\"example\":1},\"modalites_entrees_sorties\":{\"type\":\"boolean\"},\"modalites_alternance\":{\"type\":\"string\",\"example\":\"Pas en alternance\",\"nullable\":true},\"modalites_recrutement\":{\"type\":\"string\",\"nullable\":true},\"conditions_specifiques\":{\"description\":\"Conditions sp\\u00e9cifiques d'admission\",\"type\":\"string\"},\"detail_conditions_prise_en_charge\":{\"description\":\"D\\u00e9tail des conditions de prise en charge\",\"type\":\"string\",\"nullable\":true},\"niveau_entree_obligatoire\":{\"description\":\"Niveau d'entr\\u00e9e obligatoire (true) ou indicatif (false)\",\"type\":\"boolean\",\"nullable\":true},\"prise_en_charge_frais_possible\":{\"description\":\"Prise en charge des frais possible\",\"type\":\"boolean\"},\"prix_horaire_TTC\":{\"description\":\"Prix horaire TTC\",\"type\":\"string\",\"example\":\"12.50\",\"nullable\":true},\"prix_total_TTC\":{\"description\":\"Prix total TTC\",\"type\":\"string\",\"example\":\"6875.00\",\"nullable\":true},\"duree_indicative\":{\"description\":\"Dur\\u00e9e indicative (texte libre)\",\"type\":\"string\",\"example\":\"12 mois\",\"nullable\":true},\"rythme_formation\":{\"description\":\"Rythme de la formation en alternance\",\"type\":\"string\",\"nullable\":true},\"duree_conventionnee\":{\"description\":\"Dur\\u00e9e de la convention (en mois)\",\"type\":\"integer\",\"example\":12,\"nullable\":true},\"duree_cycle\":{\"description\":\"Dur\\u00e9e d'un cycle (nb jours/semaines)\",\"type\":\"integer\",\"example\":5,\"nullable\":true},\"code_modalite_pedagogique\":{\"description\":\"Codes modalit\\u00e9 p\\u00e9dagogique\",\"type\":\"array\",\"items\":{\"type\":\"integer\"},\"nullable\":true},\"frais_restants\":{\"description\":\"Frais restants \\u00e0 la charge du stagiaire\",\"type\":\"string\",\"nullable\":true},\"nombre_heures_centre\":{\"type\":\"string\",\"example\":\"550\",\"nullable\":true},\"nombre_heures_entreprise\":{\"type\":\"string\",\"example\":\"0\",\"nullable\":true},\"nombre_heures_total\":{\"type\":\"integer\",\"example\":550,\"nullable\":true},\"code_niveau_entree\":{\"type\":\"integer\",\"example\":3},\"code_niveau_sortie\":{\"type\":\"integer\",\"example\":7,\"nullable\":true},\"info_public_vise\":{\"description\":\"Public vis\\u00e9 (champ texte)\",\"type\":\"string\",\"nullable\":true},\"code_public_vise\":{\"description\":\"Codes publics vis\\u00e9s\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"10001\",\"10002\"]},\"cycles\":{\"description\":\"Cycles de la session\",\"type\":\"array\",\"items\":{\"properties\":{\"type_cycle\":{\"type\":\"integer\",\"example\":1},\"annee_cycle\":{\"type\":\"integer\",\"example\":2025},\"effectif_minimal\":{\"type\":\"integer\",\"nullable\":true},\"capacite_simultanee\":{\"type\":\"integer\",\"nullable\":true},\"capacite_cumulee\":{\"type\":\"integer\",\"nullable\":true},\"type_alternance\":{\"type\":\"integer\",\"nullable\":true},\"unite_rythme_alternance\":{\"type\":\"integer\",\"nullable\":true},\"unites_entreprise\":{\"type\":\"integer\",\"nullable\":true},\"unites_centre\":{\"type\":\"integer\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"recrutements\":{\"description\":\"Recrutements associ\\u00e9s \\u00e0 la session\",\"type\":\"array\",\"items\":{\"properties\":{\"numero\":{\"type\":\"string\",\"nullable\":true},\"modalite_recrutement\":{\"type\":\"integer\",\"nullable\":true},\"code_perimetre_recrutement\":{\"type\":\"integer\",\"nullable\":true},\"infos_perimetre_recrutement\":{\"type\":\"string\",\"nullable\":true},\"a_distance\":{\"type\":\"boolean\",\"nullable\":true},\"denomination\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne1\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne2\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne3\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"portable1\":{\"type\":\"string\",\"nullable\":true},\"portable2\":{\"type\":\"string\",\"nullable\":true},\"portable3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"nb_places\":{\"type\":\"integer\",\"nullable\":true},\"debut\":{\"type\":\"string\",\"format\":\"date-time\",\"nullable\":true},\"fin\":{\"type\":\"string\",\"format\":\"date-time\",\"nullable\":true},\"heure_debut\":{\"type\":\"string\",\"nullable\":true},\"heure_fin\":{\"type\":\"string\",\"nullable\":true},\"commentaire\":{\"type\":\"string\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"modalites_inscription\":{\"description\":\"Modalit\\u00e9s d'inscription renseign\\u00e9es\",\"type\":\"boolean\",\"nullable\":true},\"periode_inscription_debut\":{\"description\":\"D\\u00e9but de la p\\u00e9riode d'inscription\",\"type\":\"string\",\"format\":\"date\",\"nullable\":true},\"periode_inscription_fin\":{\"description\":\"Fin de la p\\u00e9riode d'inscription\",\"type\":\"string\",\"format\":\"date\",\"nullable\":true},\"code_perimetre_recrutement\":{\"description\":\"P\\u00e9rim\\u00e8tre g\\u00e9ographique de recrutement (0=non d\\u00e9fini, 1=local\\u20266=international)\",\"type\":\"integer\",\"example\":2,\"nullable\":true},\"etat_recrutement\":{\"description\":\"1=Ouvert, 2=Ferm\\u00e9, 3=Suspendu\",\"type\":\"integer\",\"enum\":[1,2,3]},\"date_debut\":{\"type\":\"string\",\"format\":\"date\"},\"date_fin\":{\"type\":\"string\",\"format\":\"date\"},\"datecrea\":{\"type\":\"string\",\"format\":\"date\",\"nullable\":true},\"datemaj\":{\"type\":\"string\",\"format\":\"date\",\"nullable\":true},\"organisme_responsable\":{\"description\":\"Organisme responsable structur\\u00e9 avec contacts et coordonn\\u00e9es\",\"required\":[\"numero_activite\",\"siret\",\"nom\",\"raison_sociale\",\"contact\",\"coordonnees\"],\"properties\":{\"numero_activite\":{\"type\":\"string\"},\"siret\":{\"type\":\"string\"},\"nom\":{\"type\":\"string\"},\"raison_sociale\":{\"type\":\"string\"},\"renseignement_specifiques\":{\"type\":\"string\",\"nullable\":true},\"potentiel\":{\"type\":\"string\",\"nullable\":true},\"code_uai\":{\"type\":\"string\",\"nullable\":true},\"contact\":{\"type\":\"array\",\"items\":{\"properties\":{\"type_contact\":{\"type\":\"integer\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"portable1\":{\"type\":\"string\",\"nullable\":true},\"portable2\":{\"type\":\"string\",\"nullable\":true},\"portable3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"}},\"coordonnees\":{\"properties\":{\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"portable1\":{\"type\":\"string\",\"nullable\":true},\"portable2\":{\"type\":\"string\",\"nullable\":true},\"portable3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"}},\"type\":\"object\"},\"organisme_formateur\":{\"description\":\"Organismes formateurs structur\\u00e9s avec leurs contacts\",\"type\":\"array\",\"items\":{\"properties\":{\"siret\":{\"type\":\"string\",\"nullable\":true},\"raison_sociale\":{\"type\":\"string\",\"nullable\":true},\"code_uai\":{\"type\":\"string\",\"nullable\":true},\"contacts\":{\"type\":\"array\",\"items\":{\"properties\":{\"type_contact\":{\"type\":\"integer\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"denomination\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne1\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne2\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne3\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"telfixe\":{\"type\":\"string\",\"nullable\":true},\"portable\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"}}},\"type\":\"object\"},\"nullable\":true},\"lieu_formation\":{\"description\":\"Lieu de formation structur\\u00e9\",\"properties\":{\"siret\":{\"type\":\"string\",\"nullable\":true},\"code_uai\":{\"type\":\"string\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"denomination\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne1\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne2\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne3\":{\"type\":\"string\",\"nullable\":true},\"adresse_ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\",\"nullable\":true},\"restauration\":{\"description\":\"Restauration disponible\",\"type\":\"string\",\"nullable\":true},\"hebergement\":{\"description\":\"H\\u00e9bergement disponible\",\"type\":\"string\",\"nullable\":true},\"transport\":{\"description\":\"Transport disponible\",\"type\":\"string\",\"nullable\":true},\"acces_handicapes\":{\"description\":\"Accessibilit\\u00e9 pour les personnes handicap\\u00e9es\",\"type\":\"string\",\"nullable\":true},\"equipement\":{\"description\":\"\\u00c9quipements requis ou fournis\",\"type\":\"array\",\"items\":{\"properties\":{\"type_equipement\":{\"type\":\"integer\",\"example\":1},\"cout_indicatif_equipement\":{\"type\":\"integer\",\"nullable\":true},\"commentaire\":{\"type\":\"string\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"contact_formation\":{\"description\":\"Contact formation structur\\u00e9\",\"properties\":{\"type_contact\":{\"type\":\"integer\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"adresse\":{\"properties\":{\"denomination\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true}},\"type\":\"object\",\"nullable\":true},\"telfixe\":{\"type\":\"string\",\"nullable\":true},\"portable\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"},\"contact_session\":{\"description\":\"Contact session structur\\u00e9\",\"properties\":{\"type_contact\":{\"type\":\"integer\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"adresse\":{\"properties\":{\"denomination\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true}},\"type\":\"object\",\"nullable\":true},\"telfixe\":{\"type\":\"string\",\"nullable\":true},\"portable\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\",\"nullable\":true},\"adresse_inscription\":{\"description\":\"Adresse d'inscription structur\\u00e9e\",\"properties\":{\"denomination\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"ligne4\":{\"type\":\"string\",\"nullable\":true},\"codepostal\":{\"type\":\"string\",\"nullable\":true},\"ville\":{\"type\":\"string\",\"nullable\":true},\"departement\":{\"type\":\"string\",\"nullable\":true},\"code_insee_commune\":{\"type\":\"string\",\"nullable\":true},\"region\":{\"type\":\"string\",\"nullable\":true},\"pays\":{\"type\":\"string\",\"nullable\":true},\"latitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true},\"longitude\":{\"type\":\"number\",\"format\":\"double\",\"nullable\":true}},\"type\":\"object\",\"nullable\":true},\"code_formacode\":{\"description\":\"Codes Formacode\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"32054\"]},\"code_rome\":{\"description\":\"Codes ROME\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"M1801\"],\"nullable\":true},\"code_nsf\":{\"description\":\"Codes NSF (Nomenclature des Sp\\u00e9cialit\\u00e9s de Formation)\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"200\"],\"nullable\":true},\"certification\":{\"description\":\"Certifications (RNCP, CertifInfo, RS)\",\"type\":\"array\",\"items\":{\"properties\":{\"code_rncp\":{\"type\":\"string\",\"example\":\"RNCP35526\",\"nullable\":true},\"code_certifinfo\":{\"type\":\"string\",\"example\":\"47983\",\"nullable\":true},\"code_rs\":{\"type\":\"string\",\"example\":\"RS5000\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"blocs_competences\":{\"description\":\"Blocs de comp\\u00e9tences\",\"type\":\"array\",\"items\":{\"properties\":{\"code_diplome\":{\"type\":\"string\",\"nullable\":true},\"code_rncp\":{\"type\":\"string\",\"nullable\":true},\"code_bloc\":{\"type\":\"string\",\"nullable\":true},\"libelle_bloc\":{\"type\":\"string\",\"nullable\":true},\"validation_bloc\":{\"description\":\"0=Partielle, 1=Totale, 2=Mixte\",\"type\":\"integer\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"session_reference_certification\":{\"description\":\"R\\u00e9f\\u00e9rentiels de certification de la session\",\"type\":\"array\",\"items\":{\"properties\":{\"code_diplome\":{\"type\":\"string\",\"nullable\":true},\"code_rncp\":{\"type\":\"string\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"organisme_financeur\":{\"description\":\"Organismes financeurs avec codes normalis\\u00e9s (1=R\\u00e9gion, 2=P\\u00f4le Emploi\\u2026)\",\"type\":\"array\",\"items\":{\"properties\":{\"code_financeur\":{\"type\":\"integer\",\"example\":2},\"nb_places_financee\":{\"type\":\"integer\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"financeur_info_public_vise\":{\"description\":\"Public vis\\u00e9 par le financeur\",\"type\":\"string\",\"nullable\":true},\"code_clpe\":{\"description\":\"Code du CLPE du lieu de formation\",\"type\":\"string\",\"example\":\"CLPE63003\",\"nullable\":true},\"libelle_clpe\":{\"description\":\"Libell\\u00e9 du CLPE du lieu de formation\",\"type\":\"string\",\"example\":\"Riom Limagne Combrailles\",\"nullable\":true}},\"type\":\"object\"},\"SessionRecherche\":{\"title\":\"SessionRecherche\",\"required\":[\"id\",\"numero_formation\",\"numero_action\",\"numero_session\",\"intitule_formation\",\"modalites_enseignement\",\"modalites_entrees_sorties\",\"code_niveau_entree\",\"parcours_de_formation\",\"objectif_general_formation\",\"certifiante\",\"etat_recrutement\",\"date_debut\",\"date_fin\",\"organisme_responsable\",\"code_formacode\",\"code_public_vise\"],\"properties\":{\"id\":{\"description\":\"Identifiant unique Solr\",\"type\":\"string\",\"example\":\"17_1719017_LO1830530GE1830530\"},\"numero_formation\":{\"type\":\"string\",\"example\":\"17_17190\"},\"numero_action\":{\"type\":\"string\",\"example\":\"17_LO1830530\"},\"numero_session\":{\"type\":\"string\",\"example\":\"GE1830530\"},\"url_formation\":{\"description\":\"URL de la formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"url_action\":{\"description\":\"URL de l'action de formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"url_session\":{\"description\":\"URL de la session de formation (LHEO)\",\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"intitule_formation\":{\"type\":\"string\",\"example\":\"Executive MBA\"},\"modalites_enseignement\":{\"type\":\"integer\",\"example\":1},\"modalites_entrees_sorties\":{\"description\":\"Entr\\u00e9es/sorties permanentes\",\"type\":\"boolean\",\"example\":false},\"nombre_heures_total\":{\"type\":\"integer\",\"example\":550,\"nullable\":true},\"code_niveau_entree\":{\"type\":\"integer\",\"example\":3},\"code_niveau_sortie\":{\"type\":\"integer\",\"example\":7,\"nullable\":true},\"parcours_de_formation\":{\"description\":\"Type de parcours (1=continu, 2=modulaire\\u2026)\",\"type\":\"integer\",\"example\":1},\"objectif_general_formation\":{\"description\":\"Objectif g\\u00e9n\\u00e9ral (1=Acquisition, 2=Perfectionnement\\u2026)\",\"type\":\"integer\",\"example\":1},\"positionnement\":{\"description\":\"Positionnement (1=Avec, 2=Sans)\",\"type\":\"integer\",\"example\":1,\"nullable\":true},\"certifiante\":{\"type\":\"boolean\",\"example\":true},\"etat_recrutement\":{\"description\":\"1=Ouvert, 2=Ferm\\u00e9, 3=Suspendu\",\"type\":\"integer\",\"enum\":[1,2,3]},\"date_debut\":{\"type\":\"string\",\"format\":\"date\",\"example\":\"2025-09-01\"},\"date_fin\":{\"type\":\"string\",\"format\":\"date\",\"example\":\"2026-06-30\"},\"organisme_responsable\":{\"description\":\"Organisme responsable structur\\u00e9 avec contacts et coordonn\\u00e9es\",\"required\":[\"numero_activite\",\"siret\",\"nom\",\"raison_sociale\",\"contact\",\"coordonnees\"],\"properties\":{\"numero_activite\":{\"type\":\"string\"},\"siret\":{\"type\":\"string\"},\"nom\":{\"type\":\"string\"},\"raison_sociale\":{\"type\":\"string\"},\"renseignement_specifiques\":{\"type\":\"string\",\"nullable\":true},\"potentiel\":{\"type\":\"string\",\"nullable\":true},\"code_uai\":{\"type\":\"string\",\"nullable\":true},\"contact\":{\"type\":\"array\",\"items\":{\"properties\":{\"type_contact\":{\"type\":\"integer\",\"nullable\":true},\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"portable1\":{\"type\":\"string\",\"nullable\":true},\"portable2\":{\"type\":\"string\",\"nullable\":true},\"portable3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"}},\"coordonnees\":{\"properties\":{\"civilite\":{\"type\":\"string\",\"nullable\":true},\"nom\":{\"type\":\"string\",\"nullable\":true},\"prenom\":{\"type\":\"string\",\"nullable\":true},\"ligne1\":{\"type\":\"string\",\"nullable\":true},\"ligne2\":{\"type\":\"string\",\"nullable\":true},\"ligne3\":{\"type\":\"string\",\"nullable\":true},\"telfixe1\":{\"type\":\"string\",\"nullable\":true},\"telfixe2\":{\"type\":\"string\",\"nullable\":true},\"telfixe3\":{\"type\":\"string\",\"nullable\":true},\"portable1\":{\"type\":\"string\",\"nullable\":true},\"portable2\":{\"type\":\"string\",\"nullable\":true},\"portable3\":{\"type\":\"string\",\"nullable\":true},\"courriel\":{\"type\":\"string\",\"format\":\"email\",\"nullable\":true},\"urlweb1\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb2\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true},\"urlweb3\":{\"type\":\"string\",\"format\":\"uri\",\"nullable\":true}},\"type\":\"object\"}},\"type\":\"object\"},\"code_formacode\":{\"description\":\"Codes Formacode\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"32054\"]},\"code_rome\":{\"description\":\"Codes ROME\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"M1801\"],\"nullable\":true},\"certification\":{\"description\":\"Certifications (RNCP, CertifInfo, RS)\",\"type\":\"array\",\"items\":{\"properties\":{\"code_rncp\":{\"type\":\"string\",\"example\":\"RNCP35526\",\"nullable\":true},\"code_certifinfo\":{\"type\":\"string\",\"example\":\"47983\",\"nullable\":true},\"code_rs\":{\"type\":\"string\",\"example\":\"RS5000\",\"nullable\":true}},\"type\":\"object\"},\"nullable\":true},\"code_nsf\":{\"description\":\"Codes NSF (Nomenclature des Sp\\u00e9cialit\\u00e9s de Formation)\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"200\"],\"nullable\":true},\"code_public_vise\":{\"description\":\"Codes publics vis\\u00e9s\",\"type\":\"array\",\"items\":{\"type\":\"string\"},\"example\":[\"10001\",\"10002\"]},\"info_public_vise\":{\"description\":\"Public vis\\u00e9 (champ texte)\",\"type\":\"string\",\"nullable\":true},\"code_clpe\":{\"description\":\"Code du CLPE du lieu de formation\",\"type\":\"string\",\"example\":\"CLPE63003\",\"nullable\":true},\"libelle_clpe\":{\"description\":\"Libell\\u00e9 du CLPE du lieu de formation\",\"type\":\"string\",\"example\":\"Riom Limagne Combrailles\",\"nullable\":true}},\"type\":\"object\"}},\"securitySchemes\":{\"ApiToken\":{\"type\":\"http\",\"scheme\":\"bearer\"}}},\"security\":[{\"ApiToken\":[]}],\"tags\":[{\"name\":\"Offre\"},{\"name\":\"Recherche\"}]}}</script>\n    </head>\n<body>\n            <svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"swagger-ui-logos\">\n            <defs>\n                <symbol viewBox=\"0 0 20 20\" id=\"unlocked\">\n                    <path d=\"M15.8 8H14V5.6C14 2.703 12.665 1 10 1 7.334 1 6 2.703 6 5.6V6h2v-.801C8 3.754 8.797 3 10 3c1.203 0 2 .754 2 2.199V8H4c-.553 0-1 .646-1 1.199V17c0 .549.428 1.139.951 1.307l1.197.387C5.672 18.861 6.55 19 7.1 19h5.8c.549 0 1.428-.139 1.951-.307l1.196-.387c.524-.167.953-.757.953-1.306V9.199C17 8.646 16.352 8 15.8 8z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 20 20\" id=\"locked\">\n                    <path d=\"M15.8 8H14V5.6C14 2.703 12.665 1 10 1 7.334 1 6 2.703 6 5.6V8H4c-.553 0-1 .646-1 1.199V17c0 .549.428 1.139.951 1.307l1.197.387C5.672 18.861 6.55 19 7.1 19h5.8c.549 0 1.428-.139 1.951-.307l1.196-.387c.524-.167.953-.757.953-1.306V9.199C17 8.646 16.352 8 15.8 8zM12 8H8V5.199C8 3.754 8.797 3 10 3c1.203 0 2 .754 2 2.199V8z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 20 20\" id=\"close\">\n                    <path d=\"M14.348 14.849c-.469.469-1.229.469-1.697 0L10 11.819l-2.651 3.029c-.469.469-1.229.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697.469-.469 1.228-.469 1.697 0L10 8.183l2.651-3.031c.469-.469 1.228-.469 1.697 0 .469.469.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 20 20\" id=\"large-arrow\">\n                    <path d=\"M13.25 10L6.109 2.58c-.268-.27-.268-.707 0-.979.268-.27.701-.27.969 0l7.83 7.908c.268.271.268.709 0 .979l-7.83 7.908c-.268.271-.701.27-.969 0-.268-.269-.268-.707 0-.979L13.25 10z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 20 20\" id=\"large-arrow-down\">\n                    <path d=\"M17.418 6.109c.272-.268.709-.268.979 0s.271.701 0 .969l-7.908 7.83c-.27.268-.707.268-.979 0l-7.908-7.83c-.27-.268-.27-.701 0-.969.271-.268.709-.268.979 0L10 13.25l7.418-7.141z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 24 24\" id=\"jump-to\">\n                    <path d=\"M19 7v4H5.83l3.58-3.59L8 6l-6 6 6 6 1.41-1.41L5.83 13H21V7z\"></path>\n                </symbol>\n                <symbol viewBox=\"0 0 24 24\" id=\"expand\">\n                    <path d=\"M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z\"></path>\n                </symbol>\n            </defs>\n        </svg>\n        \n            <header>\n                            <a id=\"logo\" href=\"https://github.com/nelmio/NelmioApiDocBundle\">\n                    <img src=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/logo.png\" alt=\"NelmioApiDocBundle\">\n                </a>\n                    </header>\n    \n            <div id=\"swagger-ui\" class=\"api-platform\"></div>\n    \n            <script src=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/swagger-ui/swagger-ui-bundle.js\"></script>\n        <script src=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/swagger-ui/swagger-ui-standalone-preset.js\"></script>\n    \n    <script src=\"https://cdn.jsdelivr.net/gh/nelmio/NelmioApiDocBundle/public/init-swagger-ui.js\"></script>\n\n            <script type=\"text/javascript\">\n            window.onload = () => {\n                loadSwaggerUI([]);\n            };\n        </script>\n    </body>\n</html>\n",
       "texte": [
-        "France compétences",
-        "Agefiph",
-        "Recherche",
-        "Nous contacter",
-        "LinkedIn - Ouvre dans un nouvel onglet",
-        "YouTube - Ouvre dans un nouvel onglet",
-        "Accueil",
-        "Je recherche des données",
-        "Je recherche des données",
-        "Tous les outils RCO liés aux données emploi-formation.",
-        "Bienvenue sur la page d'accès aux outils nationaux traitant des données pour l'analyse emploi-formation sur les territoires.",
-        "Trois entrées à votre disposition :",
-        "la datavisualisation Octopilot facilite l'identification l'identification des enjeux autour d'un métier et les pistes d'action (orientation, attractivité, formation) ;",
-        "les tableaux de bord thématiques exposent des données emploi-formation sur des problématiques précises ;",
-        "l'entrepôt de données Octopilot centralise en un lieu unique, l'ensemble des données statistiques et référentiels indispensables à l'analyse emploi-formation ;",
-        "Pour en savoir plus sur les outils proposés par RCO, visitez notre page Présentation des outils .",
-        "Datavisualisation Octopilot",
-        "Identifiez les écarts entre besoins en emploi et personnes formées",
-        "En savoir plus",
-        "Tableaux de bord thématiques",
-        "Accédez aux tableaux de bord emploi-formation",
-        "En savoir plus",
-        "Accès à l’entrepôt de données",
-        "Consultez ou extrayez des données selon votre profil",
-        "En savoir plus",
-        "Nous contacter",
-        "LinkedIn - Ouvre dans un nouvel onglet",
-        "YouTube - Ouvre dans un nouvel onglet",
-        "Flux RSS - Ouvre dans un nouvel onglet",
-        "Nos missions",
-        "Qui sommes-nous?",
-        "Nos missions",
-        "Notre gouvernance",
-        "Notre organisation",
-        "Notre actualité",
-        "Nos outils",
-        "Présentation des outils",
-        "Je recherche un organisme de formation",
-        "Je recherche une certification",
-        "Je recherche une formation",
-        "Je recherche des données",
-        "Je recherche des ressources",
-        "Outils pour développeurs",
-        "Notre réseau",
-        "Le réseau des Carif-Oref",
-        "Leurs missions",
-        "Référencement de l'offre de formation",
-        "Référencement des plateaux techniques",
-        "Leurs actualités",
-        "Nos collaborations",
-        "Onemev",
-        "OPCO",
-        "France compétences",
-        "Agefiph",
-        "©2026 · Association Intercariforef · Réseau des Carif-Oref · Tous droits réservés",
-        "Conditions générales d'utilisation",
-        "Mentions légales",
-        "Accessibilité : totalement conforme"
+        "API Offre Info"
       ],
       "liens": [
         {
-          "url": "https://www.intercariforef.org/",
+          "url": "https://github.com/nelmio/NelmioApiDocBundle",
           "texte": ""
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
-          "texte": "Je recherche un organisme de formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
-          "texte": "Je recherche une certification"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
-          "texte": "Je recherche une formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees",
-          "texte": "Je recherche des données"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/ressources",
-          "texte": "Je recherche des ressources"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/developpeurs",
-          "texte": "Outils pour développeurs"
-        },
-        {
-          "url": "https://www.intercariforef.org/recherche",
-          "texte": "Recherche"
-        },
-        {
-          "url": "https://www.intercariforef.org/",
-          "texte": "Accueil"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees/dataviz-octopilot",
-          "texte": "En savoir plus"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees/tableaux-de-bord",
-          "texte": "En savoir plus"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees/entrepot",
-          "texte": "En savoir plus"
-        },
-        {
-          "url": "https://www.intercariforef.org/",
-          "texte": ""
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
-          "texte": "Je recherche un organisme de formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
-          "texte": "Je recherche une certification"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
-          "texte": "Je recherche une formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees",
-          "texte": "Je recherche des données"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/ressources",
-          "texte": "Je recherche des ressources"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/developpeurs",
-          "texte": "Outils pour développeurs"
-        },
-        {
-          "url": "https://www.intercariforef.org/cgu",
-          "texte": "Conditions générales d'utilisation"
-        },
-        {
-          "url": "https://www.intercariforef.org/mentions-legales",
-          "texte": "Mentions légales"
-        },
-        {
-          "url": "https://www.intercariforef.org/accessibilite",
-          "texte": "Accessibilité : totalement conforme"
         }
       ]
     },
     {
-      "url": "https://www.intercariforef.org/outils/developpeurs",
-      "statut": 200,
+      "url": "https://api-offreinfo.intercariforef.org/docs-json",
+      "statut": 404,
+      "brut": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"robots\" content=\"noindex,nofollow,noarchive\" />\n    <title>An Error Occurred: Not Found</title>\n    <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>❌</text></svg>\" />\n    <style>body { background-color: #fff; color: #222; font: 16px/1.5 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; margin: 0; }\n.container { margin: 30px; max-width: 600px; }\nh1 { color: #dc3545; font-size: 24px; }\nh2 { font-size: 18px; }</style>\n</head>\n<body>\n<div class=\"container\">\n    <h1>Oops! An Error Occurred</h1>\n    <h2>The server returned a \"404 Not Found\".</h2>\n\n    <p>\n        Something is broken. Please let us know what you were doing when this error occurred.\n        We will fix it as soon as possible. Sorry for any inconvenience caused.\n    </p>\n</div>\n</body>\n</html>",
       "texte": [
-        "France compétences",
-        "Agefiph",
-        "Recherche",
-        "Nous contacter",
-        "LinkedIn - Ouvre dans un nouvel onglet",
-        "YouTube - Ouvre dans un nouvel onglet",
-        "Accueil",
-        "Outils pour développeurs",
-        "Outils pour développeurs",
-        "Bienvenue sur la page d'accès aux outils nationaux dédiés aux développeurs.",
-        "Six entrées à votre disposition :",
-        "l'API de QuiForme, le référentiel des établissements de formation et des centres de formation des apprentis ;",
-        "l'API de Certif Info, un référentiel national de certifications ;",
-        "l'API d'Offre Info, la base de l'offre de formation professionnelle, continue et en apprentissage ;",
-        "l'API du Kit apprentissage, la table de passage qui fait le lien entre le code diplôme de l'Éducation nationale et le code RNCP de France compétences ;",
-        "l'accès au catalogue complet des formations en apprentissage ;",
-        "l'accès au site de Lhéo, le Langage harmonisé d'échange d'informations sur l'offre de formation.",
-        "Pour en savoir plus sur les outils proposés par RCO, visitez notre page Présentation des outils .",
-        "API QuiForme",
-        "Accédez à la documentation complète de l’API de QuiForme pour les développeurs",
-        "Aller vers la documentation - Ouvre dans un nouvel onglet",
-        "API Certif Info",
-        "Accédez à la documentation complète de l’API de Certif Info pour les développeurs",
-        "Aller vers la documentation - Ouvre dans un nouvel onglet",
-        "API Offre Info",
-        "Accédez à la documentation complète de l’API d’Offre Info pour les développeurs",
-        "Aller vers la documentation - Ouvre dans un nouvel onglet",
-        "API Kit apprentissage",
-        "Accédez à la documentation complète de l’API du Kit apprentissage pour les développeurs",
-        "Aller vers la documentation - Ouvre dans un nouvel onglet",
-        "API Catalogue apprentissage",
-        "Accédez à la documentation complète de l’API du catalogue apprentissage",
-        "Aller vers la documentation - Ouvre dans un nouvel onglet",
-        "Lhéo",
-        "Consultez le site de référence du Langage harmonisé d’échange d’informations sur l’offre de formation",
-        "Aller vers le site - Ouvre dans un nouvel onglet",
-        "Nous contacter",
-        "LinkedIn - Ouvre dans un nouvel onglet",
-        "YouTube - Ouvre dans un nouvel onglet",
-        "Flux RSS - Ouvre dans un nouvel onglet",
-        "Nos missions",
-        "Qui sommes-nous?",
-        "Nos missions",
-        "Notre gouvernance",
-        "Notre organisation",
-        "Notre actualité",
-        "Nos outils",
-        "Présentation des outils",
-        "Je recherche un organisme de formation",
-        "Je recherche une certification",
-        "Je recherche une formation",
-        "Je recherche des données",
-        "Je recherche des ressources",
-        "Outils pour développeurs",
-        "Notre réseau",
-        "Le réseau des Carif-Oref",
-        "Leurs missions",
-        "Référencement de l'offre de formation",
-        "Référencement des plateaux techniques",
-        "Leurs actualités",
-        "Nos collaborations",
-        "Onemev",
-        "OPCO",
-        "France compétences",
-        "Agefiph",
-        "©2026 · Association Intercariforef · Réseau des Carif-Oref · Tous droits réservés",
-        "Conditions générales d'utilisation",
-        "Mentions légales",
-        "Accessibilité : totalement conforme"
+        "An Error Occurred: Not Found",
+        "❌ \" />",
+        "Oops! An Error Occurred",
+        "The server returned a \"404 Not Found\".",
+        "Something is broken. Please let us know what you were doing when this error occurred.",
+        "We will fix it as soon as possible. Sorry for any inconvenience caused."
       ],
-      "liens": [
-        {
-          "url": "https://www.intercariforef.org/",
-          "texte": ""
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
-          "texte": "Je recherche un organisme de formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
-          "texte": "Je recherche une certification"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
-          "texte": "Je recherche une formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees",
-          "texte": "Je recherche des données"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/ressources",
-          "texte": "Je recherche des ressources"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/developpeurs",
-          "texte": "Outils pour développeurs"
-        },
-        {
-          "url": "https://www.intercariforef.org/recherche",
-          "texte": "Recherche"
-        },
-        {
-          "url": "https://www.intercariforef.org/",
-          "texte": "Accueil"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://api-quiforme-v2.intercariforef.org/docs",
-          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://api-certifinfo.intercariforef.org/docs",
-          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://api-offreinfo.intercariforef.org/docs",
-          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://api-kit-apprentissage.intercariforef.org/docs",
-          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://catalogue-apprentissage.intercariforef.org/api/docs",
-          "texte": "Aller vers la documentation - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://lheo.gouv.fr/",
-          "texte": "Aller vers le site - Ouvre dans un nouvel onglet"
-        },
-        {
-          "url": "https://www.intercariforef.org/",
-          "texte": ""
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/presentation",
-          "texte": "Présentation des outils"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-quiforme",
-          "texte": "Je recherche un organisme de formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
-          "texte": "Je recherche une certification"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
-          "texte": "Je recherche une formation"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/donnees",
-          "texte": "Je recherche des données"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/ressources",
-          "texte": "Je recherche des ressources"
-        },
-        {
-          "url": "https://www.intercariforef.org/outils/developpeurs",
-          "texte": "Outils pour développeurs"
-        },
-        {
-          "url": "https://www.intercariforef.org/cgu",
-          "texte": "Conditions générales d'utilisation"
-        },
-        {
-          "url": "https://www.intercariforef.org/mentions-legales",
-          "texte": "Mentions légales"
-        },
-        {
-          "url": "https://www.intercariforef.org/accessibilite",
-          "texte": "Accessibilité : totalement conforme"
-        }
-      ]
+      "liens": []
+    },
+    {
+      "url": "https://api-offreinfo.intercariforef.org/openapi.json",
+      "statut": 500,
+      "brut": "<html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+      "texte": [
+        "500 Internal Server Error",
+        "500 Internal Server Error",
+        "nginx"
+      ],
+      "liens": []
+    },
+    {
+      "url": "https://api-offreinfo.intercariforef.org/swagger.json",
+      "statut": 500,
+      "brut": "<html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+      "texte": [
+        "500 Internal Server Error",
+        "500 Internal Server Error",
+        "nginx"
+      ],
+      "liens": []
+    },
+    {
+      "url": "https://api-offreinfo.intercariforef.org/docs/openapi.json",
+      "statut": 500,
+      "brut": "<html>\r\n<head><title>500 Internal Server Error</title></head>\r\n<body>\r\n<center><h1>500 Internal Server Error</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+      "texte": [
+        "500 Internal Server Error",
+        "500 Internal Server Error",
+        "nginx"
+      ],
+      "liens": []
     }
   ],
   "releve": "2026-12-14",
