@@ -35,7 +35,7 @@
     'padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.12);',
     'font-family:Outfit,Outfit Fallback,sans-serif;color:#0F1A0D;animation:jmcIn .45s ease both;}',
     '@keyframes jmcIn{from{opacity:.01;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}',
-    '#jm-cookie h3{font-family:'Outfit','Outfit Fallback',sans-serif;margin:0 0 6px;font-size:15px;font-weight:600;}',
+    '#jm-cookie h3{font-family:Outfit,\'Outfit Fallback\',sans-serif;margin:0 0 6px;font-size:15px;font-weight:600;}',
     '#jm-cookie p{margin:0 0 14px;font-size:13px;color:#5A6B57;line-height:1.55;}',
     '#jm-cookie p a{color:#004C3F;text-decoration:underline;}',
     '.jm-cookie-acts{display:flex;gap:8px;flex-wrap:wrap;}',
