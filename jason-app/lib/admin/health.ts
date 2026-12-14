@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261214_215_pros_non_revendiques.sql', what: 'Fiches non revendiquées : pros listés sur les pages de ville, revendication et retrait', table: 'pros_non_revendiques', column: 'claim_token' },
   { file: '20261209_212_relance_fiche.sql', what: 'Admin Pros : date du dernier rappel « fiche incomplète »', table: 'cleaners', column: 'relance_fiche_at' },
   { file: '20261208_211_messages_a_envoyer.sql', what: 'Messages à envoyer : séquence par moment et messages marqués envoyés', table: 'message_sends', column: 'reservation_key' },
   { file: '20261206_209_relance_avis_parrainage.sql', what: 'Relance des hôtes à 48 h, avis vérifiés des pros, parrainage entre pros', table: 'avis_pros', column: 'pro_id' },

@@ -542,7 +542,70 @@ Belle saison à vous !`,
       },
     ],
   },
+  ...(['photographe', 'menage', 'depannage'] as const).map(revendication),
 ]
+
+/**
+ * Fiches non revendiquées (14/12/2026, Jason : « un beau mail rassurant avec
+ * la signature et ma tête »). Déclencheur manuel : les contacts y entrent par
+ * l'op `revendication_preparer`, et rien ne part tant que Jason n'a pas activé
+ * la séquence (installée en pause). Deux e-mails au plus (J0, J+7), boutons
+ * `[Libellé](lien)` et lien discret `[[Libellé]](lien)` (textToHtml).
+ * Faits : fiche gratuite, première demande offerte, sans commission
+ * (offre du 06/12/2026) ; seules les informations publiques sont affichées
+ * (lib/revendication, docs/claude/fiches-non-revendiquees.md).
+ */
+function revendication(audience: 'photographe' | 'menage' | 'depannage'): PlaybookSequence {
+  const liste = { photographe: 'photographes et vidéastes', menage: 'équipes de ménage', depannage: 'pros du dépannage et de la maintenance' }[audience]
+  const contenu = audience === 'photographe' ? 'vos photos et vidéos, une présentation, votre zone' : 'des photos, une présentation, votre zone d\'intervention'
+  return {
+    key: `revendication_${audience}`,
+    nom: `Fiche à revendiquer : ${liste}`,
+    audience,
+    description: 'Prévient le pro que sa fiche (informations publiques seulement) est sur la page de sa ville, avec un bouton pour la compléter gratuitement et un lien pour la retirer. 2 e-mails sur 7 jours.',
+    trigger: 'manuel',
+    steps: [
+      {
+        delay_days: 0,
+        subject: 'Votre entreprise sur Guidhôte{ à ville}',
+        body: `Bonjour {prenom},
+
+Je vous préviens en toute transparence : j'ai ajouté {entreprise} à la liste des ${liste}{ de ville} sur Guidhôte, le guide que j'ai créé pour aider les hôtes de location courte durée à trouver des pros de confiance près de chez eux.
+
+Seules des informations publiques y figurent : le nom de votre entreprise, votre activité et votre ville. Pas de photo, pas d'avis, pas de prix, pas de coordonnées : rien n'est inventé.
+
+Cette fiche est la vôtre. Vous pouvez la compléter gratuitement (${contenu}) pour recevoir les demandes des hôtes en direct, sans commission. La première demande vous est offerte.
+
+[Compléter ma fiche gratuitement]({lien_fiche})
+
+Vous préférez ne pas y figurer ? Aucun souci : un clic suffit, elle disparaît tout de suite, sans justification.
+
+[[Retirer ma fiche]]({lien_retrait})
+
+Une question ? Répondez simplement à ce message, ou appelez-moi au ${OUTREACH_PHONE}.
+
+Belle journée,`,
+      },
+      {
+        delay_days: 7,
+        subject: 'Votre entreprise sur Guidhôte{ à ville}',
+        body: `Bonjour {prenom},
+
+Une seule relance, au cas où mon message serait passé inaperçu : la fiche {entreprise}{ à ville} attend toujours votre choix.
+
+La compléter est gratuit et sans engagement :
+
+[Compléter ma fiche]({lien_fiche})
+
+Ou la retirer en un clic :
+
+[[Retirer ma fiche]]({lien_retrait})
+
+Je ne vous écrirai plus à ce sujet. Merci pour votre temps,`,
+      },
+    ],
+  }
+}
 
 /**
  * Corrections à appliquer aussi aux séquences déjà installées en base

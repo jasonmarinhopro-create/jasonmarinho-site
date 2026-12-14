@@ -223,3 +223,20 @@ describe('réponses « stop » et « non merci »', () => {
     expect(replyNewText('Ok\n> cité')).toBe('Ok')
   })
 })
+
+describe('boutons dans un e-mail (fiches à revendiquer, 14/12/2026)', () => {
+  it('bouton vert, lien discret, version texte lisible', async () => {
+    const { textToHtml, buttonsToText } = await import('./engine')
+    const body = 'Bonjour,\n\n[Compléter ma fiche](https://app.guidhote.fr/fiche-pro/abc)\n\n[[Retirer ma fiche]](https://app.guidhote.fr/fiche-pro/abc?retirer=1)'
+    const html = textToHtml(body, 'pied')
+    expect(html).toContain('background:#004C3F')
+    expect(html).toContain('>Compléter ma fiche</a>')
+    expect(html).toContain('href="https://app.guidhote.fr/fiche-pro/abc?retirer=1" style="color:#6b7a72')
+    expect(html).not.toContain('[')
+    expect(buttonsToText(body)).toBe('Bonjour,\n\nCompléter ma fiche : https://app.guidhote.fr/fiche-pro/abc\n\nRetirer ma fiche : https://app.guidhote.fr/fiche-pro/abc?retirer=1')
+  })
+  it('un lien dans une phrase reste un paragraphe normal', async () => {
+    const { textToHtml } = await import('./engine')
+    expect(textToHtml('Voir [ici](https://a.fr) merci', 'p')).toContain('<p style="margin:0 0 14px;">Voir [ici]')
+  })
+})

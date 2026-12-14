@@ -22,7 +22,7 @@ describe('séquences proposées', () => {
       expect(all).not.toMatch(/—/)
       expect(all).not.toMatch(/\p{Extended_Pictographic}/u)
       const vars = Array.from(all.matchAll(/\{(?:[^{}]*\s)?([a-z_]+)\}/g)).map(m => m[1])
-      for (const v of vars) expect(['prenom', 'nom', 'entreprise', 'ville']).toContain(v)
+      for (const v of vars) expect(['prenom', 'nom', 'entreprise', 'ville', 'lien_fiche', 'lien_retrait']).toContain(v)
       // Rendu sans aucune variable : pas de « {  } » ni d'espace avant une virgule
       const bare = renderTemplate(all, {})
       expect(bare).not.toMatch(/[{}]/)

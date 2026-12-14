@@ -17,6 +17,7 @@ import { untrustedText, UNTRUSTED_ACCEPT_ENCODING } from '@/lib/security/untrust
 import 'server-only'
 import { bestEmail, extractEmails, type Audience } from './engine'
 import { takePlacesCall } from '@/lib/google/places-budget'
+import { extraireSirets } from '@/lib/revendication/rules'
 
 export interface FoundContact {
   audience: Audience
@@ -174,6 +175,31 @@ async function fetchPage(url: URL): Promise<string> {
     const text = await untrustedText(res)
     return text.slice(0, 600_000)
   } catch { return '' }
+}
+
+/**
+ * SIRET publiés par le pro sur son propre site (accueil, puis mentions
+ * légales) : fiches non revendiquées, 14/12/2026. 4 pages au plus.
+ */
+export async function findSiretOnSite(site: string): Promise<{ sirets: string[]; checked: number }> {
+  const base = safeUrl(site)
+  if (!base) return { sirets: [], checked: 0 }
+  const home = await fetchPage(base)
+  let sirets = extraireSirets(home)
+  let checked = 1
+  if (!sirets.length) {
+    const linked = Array.from(home.matchAll(/href=["']([^"'#]*(?:mentions|legal|cgv|conditions)[^"'#]*)["']/gi)).map(m => m[1])
+    const candidates = Array.from(new Set([...linked, '/mentions-legales', '/mentions-legales/']))
+    for (const path of candidates.slice(0, 3)) {
+      let u: URL
+      try { u = new URL(path, base) } catch { continue }
+      if (u.hostname !== base.hostname) continue
+      sirets = extraireSirets(await fetchPage(u))
+      checked++
+      if (sirets.length) break
+    }
+  }
+  return { sirets: sirets.slice(0, 2), checked }
 }
 
 /** Cherche une adresse e-mail sur la page d'accueil puis les pages contact et mentions légales. */

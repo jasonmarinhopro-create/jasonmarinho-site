@@ -102,6 +102,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 | `passage-2027.md` | **Préparé le 19/11/2026** : passage des pages datées 2026 à 2027 (206 pages par famille, `scripts/rapport-annee.mjs`), réglage `ANNEE_TARIFS` de la taxe de séjour, calendrier de la bascule de janvier |
 | `design-site.md` | **Écrit le 14/12/2026** : design de toute nouvelle page du site vitrine, modèle de l'accueil (conteneur 1 240 px, sections alternées, cartes, chiffres en grand, en-tête en deux colonnes, apparition au défilement), à lire avant d'en créer une |
 | `formations-obligatoires.md` | **Ouvert le 14/12/2026** : guide public des formations obligatoires pour hôtes (`/formations-obligatoires-hote`, groupe « Apprendre », pas dans Annuaires), faits vérifiés et sources, référencement gratuit des centres de formation, pages région et département à venir |
+| `fiches-non-revendiquees.md` | **Ouvert le 14/12/2026** : pros pas encore inscrits listés en lignes sur les pages de ville (Paris, Lyon, Nice), cadre CNIL / SIRENE / Google vérifié, page « C'est vous ? » (revendiquer ou retirer), e-mails de revendication en pause jusqu'à l'accord de Jason |
 
 Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 

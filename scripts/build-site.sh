@@ -22,6 +22,8 @@ node scripts/inject-formations-blog.mjs
 node scripts/inject-liens-services.mjs
 node scripts/build-accueil-annuaire.mjs
 node scripts/inject-photos-villes.mjs
+# Pros pas encore inscrits, en lignes sur les pages de ville (14/12/2026, docs/claude/fiches-non-revendiquees.md)
+node scripts/inject-pros-non-revendiques.mjs
 node scripts/inject-blog-covers.mjs
 # Images de partage dans le style de l'accueil (img/partage, 24/11/2026)
 node scripts/inject-images-partage.mjs

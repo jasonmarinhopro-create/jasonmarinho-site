@@ -1073,6 +1073,7 @@ function page(cfg, placesN) {
       d.portfolioUrl = st.portfolioUrl; d.videoUrl = st.videoUrl;
     }
     var pr = String(st.parrain || '').trim().toLowerCase(); if (/^[a-z0-9]{6,12}$/.test(pr)) d.parrain = pr;
+    var rv = revendicationJeton(); if (rv) d.revendication = rv;
     return d;
   }
   // Parrainage entre pros (06/12/2026) : ?parrain=<code> gardé 30 jours dans le navigateur
@@ -1085,6 +1086,17 @@ function page(cfg, placesN) {
     } catch (e) { return ''; }
   }
   parrainCode();
+  // Fiche non revendiquée (14/12/2026) : ?revendication=<jeton reçu par e-mail> gardé 30 jours
+  function revendicationJeton(){
+    var re = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    try {
+      var q = (new URLSearchParams(location.search).get('revendication') || '').toLowerCase();
+      if (re.test(q)) { localStorage.setItem('jm_revendication', JSON.stringify({ t: q, at: Date.now() })); return q; }
+      var v = JSON.parse(localStorage.getItem('jm_revendication') || 'null');
+      return v && re.test(v.t) && Date.now() - v.at < 30 * 864e5 ? v.t : '';
+    } catch (e) { return ''; }
+  }
+  revendicationJeton();
   function sendingScreen(title, sub, pct){
     fh.hidden = true; ff.innerHTML = '';
     fb.innerHTML = '<div class="sending"><i class="ph-bold ph-spinner"></i><h2 class="q">' + title + '</h2><p class="sub" style="margin:0">' + sub + '</p>' + (pct != null ? '<div class="pbar"><span style="width:' + pct + '%"></span></div>' : '') + '</div>';

@@ -18,6 +18,7 @@ import { placesUsage } from '@/lib/google/places-budget'
 import type { Audience } from '@/lib/outreach/engine'
 import { allRows } from '@/lib/supabase/all-rows'
 import { parisToday } from '@/lib/stripe/deposit-window'
+import { etatRevendication, importerVille, preparerEnvois } from '@/lib/revendication/service'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -35,7 +36,7 @@ const hostOf = (u: string) => { try { return new URL(/^https?:\/\//i.test(u) ? u
 
 export async function POST(req: Request) {
   if (!authorized(req)) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
-  const body = await req.json().catch(() => ({})) as { candidats?: unknown; op?: string; audience?: Audience; query?: string; ville?: string; audiences?: Audience[]; daily_cap?: number; force?: boolean; send_only?: boolean; relaunch?: boolean; jours?: number }
+  const body = await req.json().catch(() => ({})) as { candidats?: unknown; op?: string; audience?: Audience; query?: string; ville?: string; audiences?: Audience[]; daily_cap?: number; force?: boolean; send_only?: boolean; relaunch?: boolean; jours?: number; limite?: number; essai?: boolean; villes?: string[] }
   const db = getServiceClient()
   try {
     switch (body.op) {
@@ -83,7 +84,19 @@ export async function POST(req: Request) {
         // Textes du playbook recopiés dans les séquences installées (nombres seulement)
         return NextResponse.json({ ok: true, ...(await syncPlaybookSequences(db)) })
       }
-      default: return NextResponse.json({ error: 'op inconnue (status, import, import_osm, import_candidats, activate, test, run, fix_texts, sync_playbook)' }, { status: 400 })
+      // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : nombres seulement
+      case 'revendication_etat': return NextResponse.json({ ok: true, ...(await etatRevendication(db)) })
+      case 'revendication_import': {
+        if (!body.ville || body.ville.length > 60) return NextResponse.json({ error: 'ville manquante' }, { status: 400 })
+        return NextResponse.json({ ok: true, essai: !!body.essai, ...(await importerVille(db, body.ville, { limite: body.limite, essai: !!body.essai })) })
+      }
+      case 'revendication_preparer': {
+        // Installe les séquences qui manquent (en pause) puis y inscrit les pros des fiches visibles.
+        // N'envoie rien : seule une séquence activée par Jason part.
+        const installees = await installPlaybookSequences(db)
+        return NextResponse.json({ ok: true, sequences_installees: installees, ...(await preparerEnvois(db, { villes: body.villes })) })
+      }
+      default: return NextResponse.json({ error: 'op inconnue (status, import, import_osm, import_candidats, activate, test, run, fix_texts, sync_playbook, revendication_etat, revendication_import, revendication_preparer)' }, { status: 400 })
     }
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message.slice(0, 300) : 'erreur' }, { status: 500 })

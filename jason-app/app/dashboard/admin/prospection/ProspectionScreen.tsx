@@ -4,8 +4,10 @@
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import ProspectionView from './ProspectionView'
 import type { ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
+import FichesCard from './FichesCard'
+import type { EtatRevendication } from '@/lib/revendication/service'
 
-export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[] }) {
+export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[]; fiches?: EtatRevendication | null }) {
   const { stats, settings, config, sequences } = props
   const running = sequences.filter(s => s.enabled).length
   const inProgress = sequences.reduce((n, s) => n + s.counts.en_cours, 0)
@@ -36,6 +38,7 @@ export default function ProspectionScreen(props: { sequences: SequenceRow[]; con
           </div>
         }
       />
+      {props.fiches?.migration && <FichesCard etat={props.fiches} />}
       <ProspectionView sequences={props.sequences} contacts={props.contacts} settings={settings} config={config} today={props.today} sends={props.sends} />
     </div>
   )

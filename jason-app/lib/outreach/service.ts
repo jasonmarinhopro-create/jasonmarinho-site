@@ -9,7 +9,7 @@ import { logger } from '@/lib/logger'
 import { allRows } from '@/lib/supabase/all-rows'
 import {
   afterSend, complianceFooter, guessFirstName, isoWeekday, renderTemplate, replySubject, scheduleStep,
-  textToHtml, DEFAULT_SIGNATURE, SIGNATURE_PHOTO_URL, normalizeTag, emailSiteMatch, FORMAL_AUDIENCES, LEGACY_DEFAULT_SIGNATURE, CLOSED_STAGES, normalizeMessageId, uniqueProDomains, isFormalText, type Audience, type Source, type Stage,
+  textToHtml, buttonsToText, DEFAULT_SIGNATURE, SIGNATURE_PHOTO_URL, normalizeTag, emailSiteMatch, FORMAL_AUDIENCES, LEGACY_DEFAULT_SIGNATURE, CLOSED_STAGES, normalizeMessageId, uniqueProDomains, isFormalText, type Audience, type Source, type Stage,
 } from './engine'
 import { isPermanentAddressError, outreachConfig, scanInbox, sendOutreachMail } from './mailer'
 import { PLAYBOOK } from './playbook'
@@ -17,6 +17,8 @@ import { checkSpf } from './spf'
 import { checkMx, type MxVerdict } from './mx'
 import { classifyError, clampCeiling, decideWarmup, pushLog, WARMUP, type WarmupDecision, type WarmupLogEntry, type WarmupStats } from './warmup'
 import { shortenProspectionLinks } from '@/lib/acquisition/rules'
+import { fichesDesContacts } from '@/lib/revendication/fiches-contacts'
+import { ficheVars, isRevendicationSequence } from '@/lib/revendication/rules'
 
 /** Liens courts suivis dans les e-mails envoyés à partir de ce moment (aperçu fidèle des anciens) */
 const SHORT_LINKS_SINCE = '2026-10-11T00:00:00Z'
@@ -479,7 +481,7 @@ async function sendDue(db: Db, settings: Settings, today: string, started: numbe
   let remaining = Math.max(0, settings.daily_cap - (sentToday ?? 0))
   if (!remaining) { summary.skipped = 'Plafond du jour atteint'; return }
 
-  const { data: seqs } = await db.from('outreach_sequences').select('id, enabled, repeat_after_days, max_repeats, then_sequence_id, end_stage')
+  const { data: seqs } = await db.from('outreach_sequences').select('id, enabled, repeat_after_days, max_repeats, then_sequence_id, end_stage, playbook_key')
   const seqMap = new Map((seqs ?? []).map(s => [s.id, s]))
   const enabledIds = (seqs ?? []).filter(s => s.enabled).map(s => s.id)
   if (!enabledIds.length) { summary.skipped = 'Aucune séquence active'; return }
@@ -499,6 +501,9 @@ async function sendDue(db: Db, settings: Settings, today: string, started: numbe
   const blocked = new Set((supp ?? []).map(s => s.email_norm))
   const { data: prior } = await db.from('outreach_sends').select('contact_id').in('contact_id', contactIds).eq('status', 'envoye')
   const alreadyWritten = new Set((prior ?? []).map(p => p.contact_id))
+  // Fiches non revendiquées (14/12/2026) : liens de l'e-mail, et plus de relance
+  // une fois la fiche retirée ou revendiquée
+  const fiches = await fichesDesContacts(db, contactIds)
   const signature = settings.signature?.trim() || DEFAULT_SIGNATURE
   const photo = settings.signature_photo ? SIGNATURE_PHOTO_URL : null
   const mxCache = new Map<string, MxVerdict>()
@@ -535,14 +540,19 @@ async function sendDue(db: Db, settings: Settings, today: string, started: numbe
       continue
     }
 
-    const vars = { prenom: guessFirstName(c.prenom, c.nom), nom: c.nom, entreprise: c.entreprise, ville: c.ville }
+    const fiche = fiches.get(c.id)
+    if (isRevendicationSequence(seq.playbook_key) && fiche?.statut !== 'visible') {
+      await db.from('outreach_enrollments').update({ status: 'arretee', stop_reason: fiche ? `fiche_${fiche.statut}` : 'fiche', updated_at: new Date().toISOString() }).eq('id', e.id)
+      continue
+    }
+    const vars = { prenom: guessFirstName(c.prenom, c.nom), nom: c.nom, entreprise: c.entreprise, ville: c.ville, ...ficheVars(fiche) }
     const inThread = step.same_thread && !!e.thread_message_id && e.next_step > 0
     const baseSubject = renderTemplate(step.subject, vars)
     const subject = inThread ? replySubject(e.thread_subject || baseSubject) : baseSubject
     const urls = unsubscribeUrls(c.unsubscribe_token)
     const footer = complianceFooter({ source: c.source as Source, firstMessage: !alreadyWritten.has(c.id), unsubscribeUrl: urls.page, formal: FORMAL_AUDIENCES.includes(c.audience as Audience) })
     const bodyText = shortenProspectionLinks(renderTemplate(step.body, vars).trim())
-    const text = `${bodyText}\n\n${signature}`
+    const text = `${buttonsToText(bodyText)}\n\n${signature}`
     if (Date.now() - started + 5_000 > budget) { summary.more = true; break }
     // Verrou : un autre passage (relance, bouton, cron, workflow) a pu lire la même file.
     // 1. un e-mail déjà parti pour cette étape de ce parcours n'est jamais renvoyé ;
@@ -611,12 +621,12 @@ export async function sendTest(stepSubject: string, stepBody: string, settings: 
   const formal = isFormalText(stepBody)
   const cfg = outreachConfig()
   if (!cfg) return { ok: false, error: 'Boîte d\'envoi non configurée (variables OUTREACH_SMTP_*).' }
-  const vars = { prenom: 'Marie', nom: 'Dupont', entreprise: 'Studio Lumière', ville: 'Lyon' }
+  const vars = { prenom: 'Marie', nom: 'Dupont', entreprise: 'Studio Lumière', ville: 'Lyon', ...ficheVars({ nom: 'Studio Lumière', claim_token: '00000000-0000-0000-0000-000000000000' }) }
   const urls = unsubscribeUrls('00000000-0000-0000-0000-000000000000')
   const footer = complianceFooter({ source: 'google', firstMessage: true, unsubscribeUrl: urls.page, formal })
   const signature = settings.signature?.trim() || DEFAULT_SIGNATURE
   const bodyText = shortenProspectionLinks(renderTemplate(stepBody, vars).trim())
-  const text = `${bodyText}\n\n${signature}`
+  const text = `${buttonsToText(bodyText)}\n\n${signature}`
   try {
     await sendOutreachMail(cfg, {
       to: cfg.fromEmail, subject: `[Essai] ${renderTemplate(stepSubject, vars)}`,
@@ -643,7 +653,8 @@ export async function renderSentEmail(db: Db, sendId: string): Promise<{ to: str
   ])
   if (!step) return { to: send.email, subject: send.subject, sent_at: send.sent_at, html: '', text: '(étape supprimée depuis l\'envoi)', edited: true }
   const { count: before } = await db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('contact_id', send.contact_id).eq('status', 'envoye').lt('sent_at', send.sent_at)
-  const vars = { prenom: guessFirstName(c?.prenom ?? null, c?.nom ?? null), nom: c?.nom ?? null, entreprise: c?.entreprise ?? null, ville: c?.ville ?? null }
+  const fiche = (await fichesDesContacts(db, [send.contact_id])).get(send.contact_id)
+  const vars = { prenom: guessFirstName(c?.prenom ?? null, c?.nom ?? null), nom: c?.nom ?? null, entreprise: c?.entreprise ?? null, ville: c?.ville ?? null, ...ficheVars(fiche) }
   const urls = unsubscribeUrls(c?.unsubscribe_token ?? '00000000-0000-0000-0000-000000000000')
   const footer = complianceFooter({ source: (c?.source ?? 'manuel') as Source, firstMessage: !before, unsubscribeUrl: urls.page, formal: FORMAL_AUDIENCES.includes(c?.audience as Audience) })
   const signature = settings.signature?.trim() || DEFAULT_SIGNATURE
@@ -652,7 +663,7 @@ export async function renderSentEmail(db: Db, sendId: string): Promise<{ to: str
   return {
     to: send.email, subject: send.subject, sent_at: send.sent_at,
     html: textToHtml(bodyText, footer, signature, settings.signature_photo ? SIGNATURE_PHOTO_URL : null),
-    text: `${bodyText}\n\n${signature}\n\n--\n${footer}`,
+    text: `${buttonsToText(bodyText)}\n\n${signature}\n\n--\n${footer}`,
     edited: !!step.updated_at && new Date(step.updated_at).getTime() > new Date(send.sent_at).getTime(),
   }
 }

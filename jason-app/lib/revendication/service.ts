@@ -1,0 +1,255 @@
+// Fiches non revendiquées (14/12/2026, accord de Jason) : import, retrait,
+// revendication, inscription dans la séquence d'e-mails, état.
+// Cadre : docs/claude/fiches-non-revendiquees.md. Réponses en nombres
+// seulement (journaux des workflows publics) : jamais de nom ni d'adresse.
+import 'server-only'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { activiteCoherente, interrogerSirene } from '@/lib/pros/identite'
+import { findSiretOnSite } from '@/lib/outreach/sources'
+import { enroll, stopEnrollments, suppress } from '@/lib/outreach/service'
+import { slugifyCity } from '@/lib/visibility/city-page'
+import type { ProKind } from '@/lib/pros/metiers'
+import { contactEligible, lireIdentifiant, METIER_AUDIENCE, nomAffiche, type StatutFiche } from './rules'
+
+type Db = SupabaseClient<any, 'public', any>
+
+export interface FicheNonRevendiquee {
+  id: string
+  metier: ProKind
+  nom: string
+  ville: string
+  ville_slug: string
+  site_web: string | null
+  statut: StatutFiche
+  public_id: string
+  claim_token: string
+  outreach_contact_id: string | null
+  collecte_at: string
+  source_detail: string | null
+}
+
+const COLS = 'id, metier, nom, ville, ville_slug, site_web, statut, public_id, claim_token, outreach_contact_id, collecte_at, source_detail'
+const pause = (ms: number) => new Promise(r => setTimeout(r, ms))
+
+/** Séquences d'e-mails par audience (clés de playbook.ts) */
+export const SEQUENCE_REVENDICATION: Record<string, string> = {
+  photographe: 'revendication_photographe',
+  menage: 'revendication_menage',
+  depannage: 'revendication_depannage',
+}
+
+// ─── Lecture ────────────────────────────────────────────────────────────────
+
+export async function chercherFiche(db: Db, raw: string): Promise<{ fiche: FicheNonRevendiquee; parJeton: boolean } | null> {
+  const id = lireIdentifiant(raw)
+  if (!id) return null
+  const { data } = await db.from('pros_non_revendiques').select(COLS)
+    .eq(id.kind === 'jeton' ? 'claim_token' : 'public_id', id.value).maybeSingle()
+  return data ? { fiche: data as FicheNonRevendiquee, parJeton: id.kind === 'jeton' } : null
+}
+
+/** Identifiants encore visibles d'une ville (lu par les pages de ville pour masquer tout de suite une fiche retirée) */
+export async function idsVisibles(db: Db, villeSlug: string): Promise<string[]> {
+  const { data, error } = await db.from('pros_non_revendiques').select('public_id').eq('ville_slug', villeSlug).eq('statut', 'visible').limit(500)
+  if (error) throw new Error(error.message)
+  return (data ?? []).map(r => r.public_id as string)
+}
+
+// ─── Retrait (droit d'opposition) ───────────────────────────────────────────
+
+/**
+ * Retrait immédiat, sans justification. Depuis le lien de l'e-mail
+ * (`email`), c'est le pro : opposition à tout e-mail de prospection, gardée
+ * pour toujours. Depuis la page (`page`) : fiche retirée, relances de la
+ * fiche arrêtées. Dans les deux cas, le SIREN n'est plus jamais réimporté.
+ */
+export async function retirerFiche(db: Db, ficheId: string, origine: 'email' | 'page' | 'admin'): Promise<boolean> {
+  const { data: f } = await db.from('pros_non_revendiques').select('id, siret, statut, outreach_contact_id').eq('id', ficheId).maybeSingle()
+  if (!f) return false
+  if (f.statut === 'visible') {
+    const { error } = await db.from('pros_non_revendiques')
+      .update({ statut: 'retire', retire_at: new Date().toISOString(), retrait_origine: origine, updated_at: new Date().toISOString() })
+      .eq('id', f.id).eq('statut', 'visible')
+    if (error) throw new Error(error.message)
+  }
+  await db.from('pros_non_revendiques_retraits').upsert({ siren: String(f.siret).slice(0, 9) }, { onConflict: 'siren', ignoreDuplicates: true })
+  if (f.outreach_contact_id) {
+    if (origine === 'email') {
+      const { data: c } = await db.from('outreach_contacts').select('email').eq('id', f.outreach_contact_id).maybeSingle()
+      if (c?.email) await suppress(db, c.email, 'desinscrit')
+    } else {
+      await stopEnrollments(db, [f.outreach_contact_id], 'fiche_retiree')
+    }
+  }
+  return true
+}
+
+// ─── Import d'une ville ─────────────────────────────────────────────────────
+
+export interface BilanImport {
+  ville: string
+  contacts: number
+  deja_en_fiche: number
+  a_traiter: number
+  traites: number
+  reste: number
+  sans_siret: number
+  ferme: number
+  diffusion_partielle: number
+  activite_autre: number
+  insee_indisponible: number
+  deja_retire_ou_inscrit: number
+  ajoutes: number
+}
+
+/**
+ * Pros d'une ville déjà trouvés par la prospection (site et e-mail publiés
+ * par le pro). Une fiche n'est créée que si le site du pro publie un SIRET
+ * actif, en diffusion complète à l'INSEE, d'une activité cohérente avec le
+ * métier, jamais retiré, et sans compte pro existant. `limite` contacts par
+ * appel (le workflow rappelle tant que `reste` > 0). `essai` : rien n'est écrit.
+ */
+export async function importerVille(db: Db, villeNom: string, opts: { limite?: number; essai?: boolean } = {}): Promise<BilanImport> {
+  const villeSlug = slugifyCity(villeNom)
+  const apiKey = process.env.INSEE_API_KEY
+  if (!apiKey) throw new Error('INSEE_API_KEY absente : import impossible')
+  const b: BilanImport = { ville: villeSlug, contacts: 0, deja_en_fiche: 0, a_traiter: 0, traites: 0, reste: 0, sans_siret: 0, ferme: 0, diffusion_partielle: 0, activite_autre: 0, insee_indisponible: 0, deja_retire_ou_inscrit: 0, ajoutes: 0 }
+
+  const { data: contacts, error } = await db.from('outreach_contacts')
+    .select('id, audience, email, email_norm, nom, entreprise, ville, site_web, stage')
+    .in('audience', Object.keys(METIER_AUDIENCE)).ilike('ville', villeNom.replace(/[%_\\,]/g, '\\$&'))
+    .not('site_web', 'is', null).not('email', 'is', null).limit(1000)
+  if (error) throw new Error(error.message)
+  const dansVille = (contacts ?? []).filter(c => slugifyCity(c.ville ?? '') === villeSlug)
+  b.contacts = dansVille.length
+
+  const emails = dansVille.map(c => c.email_norm).filter(Boolean) as string[]
+  const { data: supp } = emails.length ? await db.from('outreach_suppressions').select('email_norm').in('email_norm', emails) : { data: [] }
+  const bloques = new Set((supp ?? []).map(s => s.email_norm))
+  const { data: existantes, error: e2 } = await db.from('pros_non_revendiques').select('outreach_contact_id').in('outreach_contact_id', dansVille.map(c => c.id))
+  if (e2) throw new Error(e2.message)
+  const dejaFiche = new Set((existantes ?? []).map(r => r.outreach_contact_id))
+  b.deja_en_fiche = dejaFiche.size
+
+  const file = dansVille.filter(c => !dejaFiche.has(c.id) && contactEligible(c, bloques.has(c.email_norm)))
+  b.a_traiter = file.length
+  const lot = file.slice(0, Math.max(1, Math.min(opts.limite ?? 8, 20)))
+  b.reste = file.length - lot.length
+
+  for (const c of lot) {
+    b.traites++
+    const metier = METIER_AUDIENCE[c.audience]
+    const nom = nomAffiche(c.entreprise, c.nom)
+    if (!nom) { b.sans_siret++; continue }
+    const { sirets } = await findSiretOnSite(c.site_web!)
+    if (!sirets.length) {
+      b.sans_siret++
+      // Contact vu sans SIRET : marqué pour ne pas refaire la recherche à chaque passage
+      if (!opts.essai) await db.from('pros_non_revendiques').insert({ metier, nom, ville: villeNom, ville_slug: villeSlug, siret: `x${c.id.replace(/-/g, '').slice(0, 13)}`, site_web: c.site_web, outreach_contact_id: c.id, statut: 'retire', retrait_origine: 'sans_siret', source_detail: 'Aucun SIRET publié sur le site' })
+      continue
+    }
+    let ajoute = false
+    let motif: keyof BilanImport = 'sans_siret'
+    for (const siret of sirets) {
+      const siren = siret.slice(0, 9)
+      const [{ data: retrait }, { data: compte }, { data: memeSiret }] = await Promise.all([
+        db.from('pros_non_revendiques_retraits').select('siren').eq('siren', siren).maybeSingle(),
+        db.from('pro_identifiants').select('valeur').eq('type', 'siret').eq('valeur', siret).maybeSingle(),
+        db.from('pros_non_revendiques').select('id').eq('metier', metier).eq('siret', siret).maybeSingle(),
+      ])
+      if (retrait || compte || memeSiret) { motif = 'deja_retire_ou_inscrit'; continue }
+      await pause(400) // API Sirene : 30 requêtes par minute
+      const r = await interrogerSirene(siret, apiKey)
+      if (r.statut === 'non_diffusible') { motif = 'diffusion_partielle'; continue }
+      if (r.statut !== 'ok') { motif = r.statut === 'introuvable' ? 'ferme' : 'insee_indisponible'; continue }
+      if (!r.infos.actif) { motif = 'ferme'; continue }
+      if (r.infos.diffusionPartielle) { motif = 'diffusion_partielle'; continue }
+      if (activiteCoherente(metier, r.infos.naf) === false) { motif = 'activite_autre'; continue }
+      if (!opts.essai) {
+        const { error: e3 } = await db.from('pros_non_revendiques').insert({
+          metier, nom, ville: villeNom, ville_slug: villeSlug, siret, site_web: c.site_web, outreach_contact_id: c.id,
+          source: 'site_sirene', source_detail: 'Site du professionnel et répertoire SIRENE (INSEE)',
+        })
+        if (e3) { motif = 'deja_retire_ou_inscrit'; continue }
+      }
+      ajoute = true
+      break
+    }
+    if (ajoute) b.ajoutes++
+    else (b[motif] as number)++
+  }
+  return b
+}
+
+// ─── E-mails ────────────────────────────────────────────────────────────────
+
+/**
+ * Inscrit les pros des fiches visibles dans la séquence « revendication » de
+ * leur audience. N'envoie rien : seules les séquences actives partent, et
+ * elles sont installées en pause (Jason les active après avoir relu l'e-mail).
+ * Jamais un contact qui a déjà un parcours en cours ou qui a reçu un e-mail
+ * dans les 21 derniers jours.
+ */
+export async function preparerEnvois(db: Db, opts: { villes?: string[] } = {}): Promise<{ fiches: number; inscrits: number; ecartes_recents: number; sequences_absentes: number }> {
+  let q = db.from('pros_non_revendiques').select('outreach_contact_id, ville_slug').eq('statut', 'visible').not('outreach_contact_id', 'is', null)
+  if (opts.villes?.length) q = q.in('ville_slug', opts.villes.map(slugifyCity))
+  const { data: fiches, error } = await q
+  if (error) throw new Error(error.message)
+  const ids = (fiches ?? []).map(f => f.outreach_contact_id as string)
+  const out = { fiches: ids.length, inscrits: 0, ecartes_recents: 0, sequences_absentes: 0 }
+  if (!ids.length) return out
+  const [{ data: contacts }, { data: actifs }, { data: seqs }] = await Promise.all([
+    db.from('outreach_contacts').select('id, audience, last_contacted_at').in('id', ids),
+    db.from('outreach_enrollments').select('contact_id').in('contact_id', ids).eq('status', 'en_cours'),
+    db.from('outreach_sequences').select('id, playbook_key').in('playbook_key', Object.values(SEQUENCE_REVENDICATION)),
+  ])
+  const enCours = new Set((actifs ?? []).map(a => a.contact_id))
+  const seqParCle = new Map((seqs ?? []).map(s => [s.playbook_key as string, s.id as string]))
+  const limite = Date.now() - 21 * 86_400_000
+  const parSeq = new Map<string, string[]>()
+  for (const c of contacts ?? []) {
+    if (enCours.has(c.id) || (c.last_contacted_at && new Date(c.last_contacted_at).getTime() > limite)) { out.ecartes_recents++; continue }
+    const seq = seqParCle.get(SEQUENCE_REVENDICATION[c.audience])
+    if (!seq) { out.sequences_absentes++; continue }
+    parSeq.set(seq, [...(parSeq.get(seq) ?? []), c.id])
+  }
+  for (const [seq, cids] of Array.from(parSeq)) out.inscrits += await enroll(db, seq, cids)
+  return out
+}
+
+// ─── État (admin et workflow) ───────────────────────────────────────────────
+
+export interface EtatRevendication {
+  migration: boolean
+  visibles: number
+  revendiquees: number
+  retirees: number
+  sans_siret: number
+  par_ville: Array<{ ville: string; visibles: number }>
+  sequences: Array<{ cle: string; active: boolean; envoyes: number; en_cours: number }>
+}
+
+export async function etatRevendication(db: Db): Promise<EtatRevendication> {
+  const { data, error } = await db.from('pros_non_revendiques').select('ville_slug, statut, retrait_origine').limit(5000)
+  if (error) return { migration: false, visibles: 0, revendiquees: 0, retirees: 0, sans_siret: 0, par_ville: [], sequences: [] }
+  const rows = data ?? []
+  const parVille = new Map<string, number>()
+  for (const r of rows) if (r.statut === 'visible') parVille.set(r.ville_slug, (parVille.get(r.ville_slug) ?? 0) + 1)
+  const { data: seqs } = await db.from('outreach_sequences').select('id, playbook_key, enabled').in('playbook_key', Object.values(SEQUENCE_REVENDICATION))
+  const sequences = await Promise.all((seqs ?? []).map(async s => {
+    const [{ count: envoyes }, { count: enCours }] = await Promise.all([
+      db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('sequence_id', s.id).eq('status', 'envoye'),
+      db.from('outreach_enrollments').select('id', { count: 'exact', head: true }).eq('sequence_id', s.id).eq('status', 'en_cours'),
+    ])
+    return { cle: s.playbook_key as string, active: !!s.enabled, envoyes: envoyes ?? 0, en_cours: enCours ?? 0 }
+  }))
+  return {
+    migration: true,
+    visibles: rows.filter(r => r.statut === 'visible').length,
+    revendiquees: rows.filter(r => r.statut === 'revendique').length,
+    retirees: rows.filter(r => r.statut === 'retire' && r.retrait_origine !== 'sans_siret').length,
+    sans_siret: rows.filter(r => r.retrait_origine === 'sans_siret').length,
+    par_ville: Array.from(parVille, ([ville, visibles]) => ({ ville, visibles })).sort((a, b) => b.visibles - a.visibles),
+    sequences,
+  }
+}

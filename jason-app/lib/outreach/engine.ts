@@ -280,9 +280,34 @@ export function signatureToHtml(signature: string, photoUrl?: string | null): st
     + `<td valign="top" style="${font}">${text}</td></tr></table>`
 }
 
+/**
+ * Bouton dans un e-mail (14/12/2026, fiches à revendiquer) : un paragraphe
+ * qui ne contient que `[Libellé](https://…)` devient un bouton vert ;
+ * `[[Libellé]](https://…)` devient un simple lien gris. Dans la version
+ * texte, « Libellé : https://… ».
+ */
+const BUTTON_RE = /^\[(\[)?([^\[\]\n]{2,60})\]?\]\((https:\/\/[^\s)]+)\)$/
+
+export function buttonsToText(text: string): string {
+  return text.split(/\n{2,}/).map(b => {
+    const m = b.trim().match(BUTTON_RE)
+    return m ? `${m[2]} : ${m[3]}` : b
+  }).join('\n\n')
+}
+
+function buttonHtml(label: string, url: string, discret: boolean): string {
+  const l = escapeHtml(label), u = escapeHtml(url)
+  if (discret) return `<p style="margin:0 0 14px;"><a href="${u}" style="color:#6b7a72;font-size:13.5px;text-decoration:underline;">${l}</a></p>`
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 18px;border-collapse:separate;"><tr>`
+    + `<td style="border-radius:10px;background:#004C3F;"><a href="${u}" style="display:inline-block;padding:13px 22px;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">${l}</a></td></tr></table>`
+}
+
 export function textToHtml(text: string, footer: string, signature?: string, photoUrl?: string | null): string {
   const para = (block: string) => linkify(escapeHtml(block)).replace(/\n/g, '<br>')
-  const body = text.trim().split(/\n{2,}/).map(b => `<p style="margin:0 0 14px;">${para(b)}</p>`).join('')
+  const body = text.trim().split(/\n{2,}/).map(b => {
+    const m = b.trim().match(BUTTON_RE)
+    return m ? buttonHtml(m[2], m[3], !!m[1]) : `<p style="margin:0 0 14px;">${para(b)}</p>`
+  }).join('')
   const sig = signature?.trim() ? signatureToHtml(signature, photoUrl) : ''
   const foot = footer.trim().split(/\n/).map(l => para(l)).join('<br>')
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.6;color:#1f2a24;">${body}${sig}<p style="margin:22px 0 0;font-size:12px;color:#6b7a72;">${foot}</p></div>`

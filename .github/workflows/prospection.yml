@@ -16,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, boite (relire 14 jours de réponses), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées)'
+        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, boite (relire 14 jours de réponses), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées), fiches_* (fiches non revendiquées : etat, essai = import à blanc, importer, preparer = inscription dans la séquence en pause, rien envoyé)'
         required: true
         default: etat
         type: choice
-        options: [etat, essai, importer, importer_osm, activer, envoyer, boite, corriger_textes, synchroniser_textes]
+        options: [etat, essai, importer, importer_osm, activer, envoyer, boite, corriger_textes, synchroniser_textes, fiches_etat, fiches_essai, fiches_importer, fiches_preparer]
       audiences:
         description: 'Audiences (menage, photographe, séparées par des virgules)'
         required: false
@@ -72,6 +72,24 @@ jobs:
               echo "Photo de signature : $(curl -s -o /dev/null -w '%{http_code} %{content_type}' https://guidhote.fr/signature-jason.jpg)" ;;
             essai)
               call '{"op":"test"}' | jq . ;;
+            # Fiches non revendiquées (14/12/2026) : villes du champ « villes » (Paris,Lyon,Nice pour l'essai)
+            fiches_etat)
+              call '{"op":"revendication_etat"}' | jq . ;;
+            fiches_essai|fiches_importer)
+              essai=false; [ "$OP" = fiches_essai ] && essai=true
+              echo "$VILLES" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | while IFS= read -r v; do
+                [ -z "$v" ] && continue
+                for i in $(seq 1 30); do
+                  r=$(call "$(jq -nc --arg v "$v" --argjson e "$essai" '{op:"revendication_import",ville:$v,limite:8,essai:$e}')")
+                  echo "$r" | jq -c .
+                  reste=$(echo "$r" | jq -r '.reste // 0')
+                  # À blanc : un seul lot par ville (rien n'est écrit, la file ne baisse pas)
+                  if [ "$essai" = true ] || [ "$reste" = 0 ] || [ "$(echo "$r" | jq -r '.ok')" != true ]; then break; fi
+                  sleep 3
+                done
+              done ;;
+            fiches_preparer)
+              call "$(jq -nc --arg v "$VILLES" '{op:"revendication_preparer",villes:($v|split(",")|map(gsub("^ +| +$";"")))}')" | jq . ;;
             activer)
               AUD_JSON=$(echo "$AUDIENCES" | jq -Rc 'split(",") | map(gsub("^\\s+|\\s+$";""))')
               call "$(jq -nc --argjson a "$AUD_JSON" --arg cap "$PLAFOND" '{op:"activate",audiences:$a,daily_cap:($cap|tonumber)}')" | jq . ;;
