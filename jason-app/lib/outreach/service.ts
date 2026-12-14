@@ -17,7 +17,7 @@ import { checkSpf } from './spf'
 import { checkMx, type MxVerdict } from './mx'
 import { classifyError, clampCeiling, decideWarmup, pushLog, WARMUP, type WarmupDecision, type WarmupLogEntry, type WarmupStats } from './warmup'
 import { shortenProspectionLinks } from '@/lib/acquisition/rules'
-import { fichesDesContacts } from '@/lib/revendication/fiches-contacts'
+import { entretenirFiches, fichesDesContacts, programmerExpiration } from '@/lib/revendication/fiches-contacts'
 import { ficheVars, isRevendicationSequence } from '@/lib/revendication/rules'
 
 /** Liens courts suivis dans les e-mails envoyés à partir de ce moment (aperçu fidèle des anciens) */
@@ -426,6 +426,7 @@ export async function runOutreach(db: Db, opts: { budgetMs?: number; force?: boo
       summary.bounces = inbox.bounces
     } catch (e) { log.error('lecture de la boîte', e) }
     try { summary.signups = await syncSignups(db) } catch (e) { log.error('inscriptions', e) }
+    try { await entretenirFiches(db) } catch (e) { log.error('fiches non revendiquées', e) }
     // Montée en charge : une fois par jour d'envoi, après la lecture des rebonds
     if (settings.send_days.includes(isoWeekday(today))) {
       try {
@@ -582,6 +583,8 @@ async function sendDue(db: Db, settings: Settings, today: string, started: numbe
         inReplyTo: inThread ? e.thread_message_id : null, unsubscribeUrl: urls.page, oneClickUrl: urls.oneClick,
       })
       await db.from('outreach_sends').insert({ enrollment_id: e.id, contact_id: c.id, sequence_id: e.sequence_id, step_position: e.next_step, email: c.email, subject, message_id: messageId, status: 'envoye' })
+      // Fiche non revendiquée : retrait automatique 14 jours après le premier e-mail (annoncé dans l'e-mail)
+      if (isRevendicationSequence(seq.playbook_key) && e.next_step === 0) await programmerExpiration(db, c.id).catch(() => {})
       alreadyWritten.add(c.id)
       summary.sent++
       remaining--

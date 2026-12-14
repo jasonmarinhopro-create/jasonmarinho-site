@@ -647,3 +647,19 @@ export const CITY_PICKS_JS = `<script>
   });
 })();
 </script>`
+
+/**
+ * Bouton « Voir plus » des annuaires (14/12/2026, accord de Jason) : 12 cartes,
+ * puis toutes d'un clic. Toutes restent dans le HTML (référencement). Une
+ * recherche, un filtre ou une adresse avec paramètres (?ville=…) affichent
+ * tout, pour que les filtres restent justes. Pas de pages numérotées
+ * (adresses en double).
+ */
+export const VOIR_PLUS_PAR = 12
+export function avecVoirPlus(html) {
+  if (html.includes('data-voir-plus') || !html.includes('</body>')) return html
+  const bloc = `<style>.grid.vp-lim>.card.pc:nth-child(n+${VOIR_PLUS_PAR + 1}){display:none!important}.vp-more{display:flex;justify-content:center;margin:24px 0 0}.vp-more button{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:12px;border:1px solid rgba(0,76,63,.2);background:#fff;color:#004C3F;font-family:Outfit,"Outfit Fallback",sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}.vp-more button:hover{background:#E8F1EC}</style>
+<script data-voir-plus>(function(){var c=document.querySelector(".grid>.card.pc");if(!c)return;var g=c.parentNode,n=g.querySelectorAll(":scope>.card.pc").length;if(n<=${VOIR_PLUS_PAR}||location.search)return;g.classList.add("vp-lim");var w=document.createElement("div");w.className="vp-more";var b=document.createElement("button");b.type="button";b.innerHTML="Voir les "+(n-${VOIR_PLUS_PAR})+" autres <i class=\\"ph-bold ph-caret-down\\"></i>";w.appendChild(b);g.parentNode.insertBefore(w,g.nextSibling);function tout(){g.classList.remove("vp-lim");if(w.parentNode)w.parentNode.removeChild(w)}b.addEventListener("click",tout);document.addEventListener("input",tout);document.addEventListener("change",tout);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".filters-apply,.filters-clear,[data-city],[data-ville]"))tout()})})();</script>
+`
+  return html.replace('</body>', `${bloc}</body>`)
+}

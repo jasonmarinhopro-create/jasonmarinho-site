@@ -571,17 +571,17 @@ function revendication(audience: 'photographe' | 'menage' | 'depannage'): Playbo
         subject: 'Votre entreprise sur Guidhôte{ à ville}',
         body: `Bonjour {prenom},
 
-Je vous préviens en toute transparence : j'ai ajouté {entreprise} à la liste des ${liste}{ de ville} sur Guidhôte, le guide que j'ai créé pour aider les hôtes de location courte durée à trouver des pros de confiance.
+Je vous préviens en toute transparence : j'ai ajouté {entreprise} à la liste des ${liste}{ de ville} sur Guidhôte, le guide que j'ai créé pour les hôtes de location courte durée.
 
-Seules des informations publiques y figurent : nom, activité et ville. Rien n'est inventé.
+Seules des informations publiques y figurent (nom, activité, ville), rien d'inventé.
 
-Cette fiche est la vôtre, et vous avez le choix :
+Cette fiche est la vôtre, deux choix :
 - La compléter gratuitement (${contenu}) pour recevoir les demandes des hôtes, sans commission. La première vous est offerte.
 - Ou, si mon projet vous parle et que vous voulez le soutenir, prendre l'offre Fondateur : réservée aux 20 premiers, 39,98 € par an, prix bloqué à vie (au lieu de 79,98 €).
 
 [Voir ma fiche et choisir]({lien_fiche})
 
-Vous préférez ne pas y figurer ? Un clic suffit, elle disparaît tout de suite.
+Pas intéressé ? Vous n'avez rien à faire : sans action de votre part, la fiche sera retirée automatiquement d'ici deux semaines. Ou tout de suite :
 
 [[Retirer ma fiche]]({lien_retrait})
 
@@ -600,7 +600,7 @@ La compléter est gratuit et sans engagement. Et si vous voulez soutenir le proj
 
 [Voir ma fiche]({lien_fiche})
 
-Ou la retirer en un clic :
+Sans action de votre part, elle sera retirée automatiquement sous 7 jours. Ou tout de suite, en un clic :
 
 [[Retirer ma fiche]]({lien_retrait})
 

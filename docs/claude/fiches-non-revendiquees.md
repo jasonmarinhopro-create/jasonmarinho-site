@@ -41,3 +41,8 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 1
 
 - Une ligne peut être retirée par n'importe qui depuis la page (pas de jeton) : choix assumé (opposition simple). Si des retraits abusifs apparaissent, demander une confirmation par l'e-mail du site.
 - Une inscription payante abandonnée avant le paiement marque déjà la ligne « revendiquée ».
+
+## Retrait automatique et « Voir plus » (14/12/2026, accord de Jason)
+
+- **Retrait automatique** (migration `20261214_217`, colonne `expire_le`) : posée à l'envoi du **premier** e-mail de revendication = envoi + 14 jours (`programmerExpiration`, `sendDue`). Annoncé dans les e-mails : 1er « sans action de votre part, la fiche sera retirée automatiquement d'ici deux semaines », relance (J+7) « sous 7 jours ». Passée la date, la fiche n'est plus montrée (site : `fetchNonRevendiquees` ; app : `idsVisibles`), puis `entretenirFiches` (chaque passage de la prospection) la passe en `retire` / `expire` et met son SIREN dans `pros_non_revendiques_retraits` (jamais réimportée). Fiche sans parcours de revendication depuis 30 jours (aucun e-mail possible, contact qui avait déjà répondu en prospection) : expirée aussi. Colonne absente : le site relit sans le filtre (aucune fiche perdue pendant la migration).
+- **« Voir plus »** (`avecVoirPlus`, `scripts/lib/annuaire-hote.mjs`) : annuaires et pages région / département, 12 cartes puis « Voir les N autres ». Toutes les cartes restent dans le HTML ; une recherche, un filtre ou une adresse avec paramètres affichent tout. Pas de pages numérotées (adresses en double).

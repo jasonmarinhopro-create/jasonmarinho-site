@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { injectProsIntoVillePages, villeGuide, zoneCarte } from './lib/inject-ville-pros.mjs'
 import { proReseauxLinks, proReseauxHtml, instaHandle } from './lib/pro-reseaux.mjs'
 import { adminOwnedIds } from './lib/admin-owned.mjs'
+import { avecVoirPlus } from './lib/annuaire-hote.mjs'
 import { ANNUAIRES, cityCoverage, searchWords, prixDes, heroInnerHtml, emptyHtml, guideHtml, faqHtml, faqJsonLd, villesGuidesHtml, joinLineHtml, demandeBandHtml, proCardHtml, cardLieu, CARD_PHOTOS_MAX, ANNUAIRE_CSS, CITY_PICKS_JS, citySuggestHtml } from './lib/annuaire-hote.mjs'
 import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, galleryHtml, formulesHtml, derouleHtml, stickyBarHtml, VITRINE_CSS, VITRINE_JS, telHtml, clientelesHtml } from './lib/fiche-vitrine.mjs'
 import { CLIENTELES, readClienteles } from './lib/pro-clienteles.mjs'
@@ -890,7 +891,7 @@ async function main() {
   console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
 
 
-  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'depannage')).join('')), 'utf8')
+  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), avecVoirPlus(buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'depannage')).join(''))), 'utf8')
 
   fs.writeFileSync(path.join(ROOT, 'sitemap-depannage.xml'), sitemapAvec(buildSitemap(items), regionPages.indexables), 'utf8')
 

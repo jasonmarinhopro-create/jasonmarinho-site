@@ -50,7 +50,8 @@ export async function chercherFiche(db: Db, raw: string): Promise<{ fiche: Fiche
 
 /** Identifiants encore visibles d'une ville (lu par les pages de ville pour masquer tout de suite une fiche retirée) */
 export async function idsVisibles(db: Db, villeSlug: string): Promise<string[]> {
-  const { data, error } = await db.from('pros_non_revendiques').select('public_id').eq('ville_slug', villeSlug).eq('statut', 'visible').limit(500)
+  const { data, error } = await db.from('pros_non_revendiques').select('public_id').eq('ville_slug', villeSlug).eq('statut', 'visible')
+    .or(`expire_le.is.null,expire_le.gt.${new Date().toISOString()}`).limit(500)
   if (error) throw new Error(error.message)
   return (data ?? []).map(r => r.public_id as string)
 }

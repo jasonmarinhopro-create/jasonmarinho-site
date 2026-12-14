@@ -40,10 +40,11 @@ export const NR_METIERS = {
 export async function fetchNonRevendiquees({ supabaseUrl, serviceKey, kind }) {
   if (!supabaseUrl || !serviceKey) return []
   try {
-    const res = await fetch(`${supabaseUrl}/rest/v1/pros_non_revendiques?metier=eq.${kind}&statut=eq.visible&select=nom,ville,ville_slug,public_id&order=nom.asc&limit=2000`, {
-      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
-      signal: AbortSignal.timeout(20_000),
-    })
+    const base = `${supabaseUrl}/rest/v1/pros_non_revendiques?metier=eq.${kind}&statut=eq.visible&select=nom,ville,ville_slug,public_id&order=nom.asc&limit=2000`
+    const get = url => fetch(url, { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` }, signal: AbortSignal.timeout(20_000) })
+    // Fiches expirées (retrait automatique, migration 217) écartées ; colonne absente : lecture sans ce filtre
+    let res = await get(`${base}&or=(expire_le.is.null,expire_le.gt.${encodeURIComponent(new Date().toISOString())})`)
+    if (res.status === 400) res = await get(base)
     if (!res.ok) { console.log(`[non-revendiquees] ${kind} : lecture impossible (${res.status})`); return [] }
     const rows = await res.json()
     return Array.isArray(rows) ? rows.filter(r => r.nom && r.ville && /^[0-9a-f]{12}$/.test(r.public_id)) : []
