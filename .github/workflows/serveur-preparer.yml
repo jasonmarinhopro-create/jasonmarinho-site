@@ -47,6 +47,7 @@ jobs:
         run: |
           node deploy/serveur/ovh-dns.mjs guidhote.fr:@,www,app guidehote.fr:@,www jasonmarinho.com:@,www,app
           node deploy/serveur/ovh-dns.mjs --fichier deploy/serveur/dns/*.json
+          node deploy/serveur/ovh-dns.mjs --lister jasonmarinho.com
 
       - name: Connexion SSH
         if: steps.secrets.outputs.ssh == '1'
