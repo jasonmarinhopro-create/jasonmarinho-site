@@ -1,6 +1,8 @@
 # Relevé des centres de formation (permis d'exploitation, hygiène, premiers
 # secours) pour /formations-obligatoires-hote (14/12/2026). Push de
-# .github/centres-trigger sur claude/** : 1re ligne = le mode (« explorer »).
+# .github/centres-trigger sur claude/** : 1re ligne = le mode (« explorer »,
+# « catalogue », « certifs », ou « draaf [régions] » pour les listes officielles
+# des organismes autorisés à la formation hygiène).
 # Le résultat (données publiques) est enregistré dans la branche.
 name: Centres de formation
 
@@ -20,8 +22,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Outils de lecture (PDF, tableurs)
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q pandas openpyxl odfpy xlrd
       - name: Relever
-        run: node scripts/centres-formation.mjs "$(head -1 .github/centres-trigger)"
+        run: |
+          set -- $(head -1 .github/centres-trigger)
+          if [ "$1" = "draaf" ]; then node scripts/centres-draaf.mjs "${2:-}"; else node scripts/centres-formation.mjs "$1"; fi
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"

@@ -1,0 +1,137 @@
+// Listes officielles des organismes autorisés à la formation hygiène alimentaire
+// en restauration commerciale, région par région (14/12/2026). Depuis le décret
+// n° 2025-922 du 6 septembre 2025, chaque préfet de région autorise les organismes
+// et la DRAAF publie la liste au moins deux fois par an. Ce script retrouve la
+// dernière liste sur le site de chaque DRAAF, la télécharge et en extrait le texte
+// dans data/centres-formation/draaf/. Lancé par le workflow « Centres de formation »
+// (l'environnement de Claude ne joint pas ces sites). Journal : nombres seulement.
+//   node scripts/centres-draaf.mjs [slug-region,...]
+//   node scripts/centres-draaf.mjs --a-blanc
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = path.join(ROOT, 'data/centres-formation/draaf')
+const args = process.argv.slice(2)
+const aBlanc = args.includes('--a-blanc')
+const choix = (args.find(a => !a.startsWith('--')) || '').split(',').filter(Boolean)
+
+export const REGIONS = {
+  'auvergne-rhone-alpes': 'draaf.auvergne-rhone-alpes.agriculture.gouv.fr',
+  'provence-alpes-cote-d-azur': 'draaf.paca.agriculture.gouv.fr',
+  'nouvelle-aquitaine': 'draaf.nouvelle-aquitaine.agriculture.gouv.fr',
+  'grand-est': 'draaf.grand-est.agriculture.gouv.fr',
+  'bretagne': 'draaf.bretagne.agriculture.gouv.fr',
+  'occitanie': 'draaf.occitanie.agriculture.gouv.fr',
+  'pays-de-la-loire': 'draaf.pays-de-la-loire.agriculture.gouv.fr',
+  'normandie': 'draaf.normandie.agriculture.gouv.fr',
+  'hauts-de-france': 'draaf.hauts-de-france.agriculture.gouv.fr',
+  'ile-de-france': 'driaaf.ile-de-france.agriculture.gouv.fr',
+  'corse': 'draaf.corse.agriculture.gouv.fr',
+  'bourgogne-franche-comte': 'draaf.bourgogne-franche-comte.agriculture.gouv.fr',
+  'centre-val-de-loire': 'draaf.centre-val-de-loire.agriculture.gouv.fr',
+}
+
+const pause = ms => new Promise(r => setTimeout(r, ms))
+async function fetchRetry(url, binaire = false) {
+  for (let essai = 1; essai <= 4; essai++) {
+    await pause(500)
+    try {
+      const r = await fetch(url, { cache: 'no-store', headers: { 'user-agent': 'Mozilla/5.0 (compatible; releve-formations)' }, redirect: 'follow' })
+      if (r.status >= 500 && essai < 4) { await pause(1500 * essai); continue }
+      return { status: r.status, url: r.url, body: binaire ? Buffer.from(await r.arrayBuffer()) : await r.text() }
+    } catch (e) {
+      if (essai === 4) return { status: 0, url, body: null, erreur: String(e).slice(0, 160) }
+      await pause(1500 * essai)
+    }
+  }
+}
+
+const decode = s => s.replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;/g, '’').replace(/&eacute;/g, 'é').replace(/&egrave;/g, 'è').replace(/&agrave;/g, 'à').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+function liens(html, base) {
+  const out = []
+  for (const m of html.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    try { out.push({ url: new URL(decode(m[1]), base).href, texte: decode(m[2]) }) } catch { /* lien invalide */ }
+  }
+  return out
+}
+const SUJET = /hygi[eè]ne|restauration commerciale/i
+const DOC = /\.(pdf|xlsx?|ods|odt|docx?)(\?|$)/i
+const LISTE = /liste|arr[eê]t|autoris|organismes|dispensateur|_of_|of_|habilit/i
+
+async function region(slug, host) {
+  const base = `https://${host}/`
+  const res = { region: slug, site: base, pages: [], documents: [], erreurs: [] }
+  // 1. Pages du site qui parlent de la formation (moteur de recherche SPIP)
+  const candidates = new Map()
+  for (const q of ['hygiène alimentaire restauration commerciale', 'formation hygiène alimentaire', 'restauration commerciale']) {
+    const r = await fetchRetry(`${base}spip.php?page=recherche&recherche=${encodeURIComponent(q)}`)
+    if (r.status !== 200 || !r.body) { res.erreurs.push(`recherche ${r.status}`); continue }
+    for (const l of liens(r.body, base)) if (l.url.startsWith(base) && SUJET.test(l.texte) && !DOC.test(l.url) && !/recherche=/.test(l.url)) candidates.set(l.url, l.texte)
+  }
+  // 2. Documents liés depuis ces pages (et une page plus loin si elle parle du sujet)
+  const vus = new Set()
+  const file = [...candidates.entries()].slice(0, 8)
+  while (file.length && vus.size < 14) {
+    const [u, titre] = file.shift()
+    if (vus.has(u)) continue
+    vus.add(u)
+    const r = await fetchRetry(u)
+    if (r.status !== 200 || !r.body) { res.erreurs.push(`page ${r.status}`); continue }
+    const date = (r.body.match(/(?:mis[e]? à jour|publi[ée]+|modifi[ée]+)[^0-9]{0,40}(\d{1,2}[\/ .-](?:\d{1,2}|[a-zéû]+)[\/ .-]\d{4})/i) || [])[1] || null
+    res.pages.push({ url: u, titre, date })
+    for (const l of liens(r.body, u)) {
+      if (DOC.test(l.url) && (LISTE.test(l.texte) || LISTE.test(l.url)) && !res.documents.some(d => d.url === l.url)) res.documents.push({ url: l.url, texte: l.texte, page: u })
+      else if (l.url.startsWith(base) && SUJET.test(l.texte) && !DOC.test(l.url) && !vus.has(l.url) && file.length < 10) file.push([l.url, l.texte])
+    }
+  }
+  // 3. Téléchargement et texte des documents (les plus récents d'abord, 8 au plus)
+  const annee = d => Math.max(0, ...((`${d.url} ${d.texte}`).match(/20\d\d/g) || []).map(Number))
+  res.documents.sort((a, b) => annee(b) - annee(a))
+  const dossier = path.join(OUT, slug)
+  mkdirSync(dossier, { recursive: true })
+  for (const d of res.documents.slice(0, 8)) {
+    const r = await fetchRetry(d.url, true)
+    if (r.status !== 200 || !r.body) { d.statut = r.status; continue }
+    d.sha256 = createHash('sha256').update(r.body).digest('hex')
+    d.octets = r.body.length
+    const nom = decodeURIComponent(new URL(d.url).pathname.split('/').pop()).replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 90)
+    const brut = path.join('/tmp', `${slug}-${nom}`)
+    writeFileSync(brut, r.body)
+    try {
+      let texte = ''
+      if (/\.pdf$/i.test(nom)) texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
+      else if (/\.(xlsx?|ods)$/i.test(nom)) texte = execFileSync('python3', ['-c', 'import sys,pandas as p\nfor n,f in p.read_excel(sys.argv[1],sheet_name=None).items():\n print("## "+str(n));print(f.to_csv(sep="|",index=False))', brut], { maxBuffer: 64e6 }).toString()
+      else if (/\.(docx?|odt)$/i.test(nom)) { execFileSync('libreoffice', ['--headless', '--convert-to', 'txt:Text', '--outdir', '/tmp', brut]); texte = readFileSync(brut.replace(/\.[^.]+$/, '.txt'), 'utf8') }
+      d.fichier = `${slug}/${nom}.txt`
+      d.lignes = texte.split('\n').length
+      writeFileSync(path.join(OUT, d.fichier), texte)
+    } catch (e) { d.extraction = String(e).slice(0, 120) }
+  }
+  return res
+}
+
+const cibles = Object.entries(REGIONS).filter(([s]) => !choix.length || choix.includes(s))
+if (aBlanc) { console.log(`À blanc : ${cibles.length} région(s), rien de lu`); process.exit(0) }
+mkdirSync(OUT, { recursive: true })
+const indexF = path.join(OUT, 'index.json')
+const ancien = existsSync(indexF) ? JSON.parse(readFileSync(indexF, 'utf8')) : { regions: {} }
+const index = { releve: new Date().toISOString().slice(0, 10), regions: { ...ancien.regions } }
+let docs = 0, changes = 0
+for (const [slug, host] of cibles) {
+  const r = await region(slug, host)
+  const avant = new Set((ancien.regions[slug]?.documents ?? []).map(d => d.sha256).filter(Boolean))
+  r.nouveaux = r.documents.filter(d => d.sha256 && !avant.has(d.sha256)).length
+  // Jamais d'état vide publié sur erreur : on garde l'ancien relevé de la région
+  if (!r.documents.length && ancien.regions[slug]?.documents?.length) { ancien.regions[slug].derniere_erreur = r.erreurs; continue }
+  index.regions[slug] = r
+  docs += r.documents.filter(d => d.fichier).length
+  changes += r.nouveaux
+  console.log(`${slug} : ${r.pages.length} page(s), ${r.documents.length} document(s), ${r.nouveaux} nouveau(x), ${r.erreurs.length} erreur(s)`)
+}
+if (!docs && !Object.keys(ancien.regions).length) { console.error('Aucun document lu, rien d\'écrit'); process.exit(1) }
+writeFileSync(indexF, JSON.stringify(index, null, 2) + '\n')
+console.log(`Total : ${docs} document(s) lus, ${changes} nouveau(x) ou modifié(s)`)
