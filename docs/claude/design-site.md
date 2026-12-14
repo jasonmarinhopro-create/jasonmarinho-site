@@ -29,11 +29,12 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 - **Moins de paragraphes, plus de cartes** : une idée = une carte avec icône, titre court, 1 ou 2 phrases, pastilles de faits (durée, validité).
 - **Un petit outil** quand le sujet s'y prête (questions oui / non qui donnent un résultat immédiat).
 - **Apparition en fondu au défilement** : classe `.rv`, activée seulement si le JavaScript tourne (`html.rvjs`), sinon le contenu reste visible ; respecter `prefers-reduced-motion`.
-- **Sources** : en petites pastilles « Source » sous chaque bloc (`.sc`, nom du site, lien), et la liste complète repliée en bas de la FAQ. Les sources restent obligatoires, mais ne doivent pas alourdir la page.
+- **Sources** : en petites pastilles « Source » sous chaque bloc (`a.sc`, jamais `.sc` seul, nom du site, lien), et la liste complète repliée en bas de la FAQ. Les sources restent obligatoires, mais ne doivent pas alourdir la page.
 - **FAQ** : en deux colonnes (titre à gauche, questions à droite), bouton `+` rond qui tourne à l'ouverture.
 
 ## Pièges
 
+- **Menu : ses réglages sont communs à tout le site** (`nav.js`) et aucune page ne doit pouvoir les modifier. `nav.js` pose sur `nav#nav` des classes d'état : `sc` (menu défilé, vert), `nv-light` (blanc), `open`, `mob-lock`, `n-boot`. Ne jamais nommer une classe de page ainsi : les pastilles Source s'écrivent `a.sc` (jamais `.sc` seul), un bloc de lecture `.lect`. Le 14/12/2026, `.sc i` rendait l'icône de « Mon espace » invisible sur les pages Formations obligatoires, et `.sc{max-width:460px}` réduisait le menu à 460 px sur les pages Audit de fiche Google et Analyse d'annonce. Contrôle : `scripts/verifier-polices.mjs` (CI).
 - Icônes Phosphor : seules les variantes regular (`ph`), bold (`ph-bold`) et light existent sur le site. **Pas de `ph-fill`** (l'icône ne s'affiche pas).
 - `scripts/build-phosphor-subset.mjs` réécrit plus de 1 000 pages en local : ne pas le commiter, la mise en ligne le relance.
 - Grilles en `repeat(n,minmax(0,1fr))` qui passent à 2 puis 1 colonne (1100 et 640 px), voir `responsive.md`.
