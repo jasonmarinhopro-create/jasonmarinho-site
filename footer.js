@@ -113,7 +113,7 @@
 
       '.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,40px)}',
       '.ft-cat{display:flex;flex-direction:column;gap:13px}',
-      '.ft-cat-t{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,213,107,.78);margin:0 0 4px}',
+      '.ft-cat-t{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,213,107,.78);margin:0 0 4px}',
       '.ft-cat a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14.5px;line-height:1.55;width:fit-content;position:relative;transition:color .2s}',
       '.ft-cat a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:#FFD56B;transition:width .22s}',
       '.ft-cat a:hover{color:#fff}',
