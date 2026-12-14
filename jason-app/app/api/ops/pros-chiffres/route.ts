@@ -57,13 +57,16 @@ export async function GET(req: NextRequest) {
   const fromCity = fiches.filter(v => internalReferrerPath(v.referrer) === path).length
 
   // ── Google (16 mois d'historique) ──
-  const url = `${SITE_ORIGIN}${path}`
+  // ?domaine=ancien : historique Google de jasonmarinho.com (avant la bascule du 13/12/2026)
+  const ancien = req.nextUrl.searchParams.get('domaine') === 'ancien'
+  const site = ancien ? 'sc-domain:jasonmarinho.com' : undefined // ancien-domaine : historique Search Console
+  const url = ancien ? `https://jasonmarinho.com${path}` : `${SITE_ORIGIN}${path}` // ancien-domaine
   let google: Record<string, unknown> = { erreur: null }
   try {
     const end = addDays(today, -2)
     const [daily, queries] = await Promise.all([
-      gscQuery({ startDate: '2026-01-01', endDate: end, dimensions: ['date'], page: { op: 'equals', value: url } }),
-      gscQuery({ startDate: addDays(end, -27), endDate: end, dimensions: ['query'], page: { op: 'equals', value: url }, rowLimit: 200 }),
+      gscQuery({ startDate: '2026-01-01', endDate: end, dimensions: ['date'], page: { op: 'equals', value: url }, site }),
+      gscQuery({ startDate: addDays(end, -27), endDate: end, dimensions: ['query'], page: { op: 'equals', value: url }, rowLimit: 200, site }),
     ])
     const months: Record<string, { clics: number; affichages: number }> = {}
     for (const r of daily) {

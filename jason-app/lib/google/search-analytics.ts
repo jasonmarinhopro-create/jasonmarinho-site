@@ -26,16 +26,18 @@ export interface GscQuery {
   /** Filtre sur la page : égale à (exact) ou contient (contains) */
   page?: { op: 'equals' | 'contains'; value: string }
   rowLimit?: number
+  /** Propriété Search Console (par défaut guidhote.fr) ; « sc-domain:jasonmarinho.com » pour l'historique d'avant le 13/12/2026 */
+  site?: string
 }
 
-const ENDPOINT = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SEARCH_CONSOLE_SITE_URL)}/searchAnalytics/query`
+const endpoint = (site?: string) => `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site || SEARCH_CONSOLE_SITE_URL)}/searchAnalytics/query`
 
 async function queryOnce(q: GscQuery): Promise<GscRow[]> {
   const token = await getAccessToken()
   const out: GscRow[] = []
   const limit = Math.min(q.rowLimit ?? 25_000, 25_000)
   for (let startRow = 0; startRow < 100_000; startRow += limit) {
-    const r = await fetch(ENDPOINT, {
+    const r = await fetch(endpoint(q.site), {
       method: 'POST',
       // Toujours une réponse fraîche (le cache de données de Next a déjà resservi des jetons périmés, 29/09/2026)
       cache: 'no-store',
