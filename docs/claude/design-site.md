@@ -37,6 +37,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 - `scripts/build-phosphor-subset.mjs` réécrit plus de 1 000 pages en local : ne pas le commiter, la mise en ligne le relance.
 - Grilles en `repeat(n,minmax(0,1fr))` qui passent à 2 puis 1 colonne (1100 et 640 px), voir `responsive.md`.
 - Ne jamais mettre deux cartes côte à côte dans la moitié d'une grille à deux colonnes : texte écrasé (vu le 14/12/2026).
+- **Bande de chiffres qui chevauche l'en-tête** (`margin-top:-44px`) : la section qui la contient doit avoir `display:flow-root` (ou un `padding-top`). Sinon la marge négative « traverse » la section (fusion des marges) : c'est toute la bande crème qui remonte sur l'en-tête et les cartes paraissent collées pile au bord, sans chevauchement (pages « Formations obligatoires », 14/12/2026, remarque de Jason : « les blocs en haut sont collés »). Vérifier en mesurant : bas de l'en-tête moins haut des cartes = 44 px, haut de la section = bas de l'en-tête.
 
 ## Vérifier avant de pousser
 
