@@ -5,7 +5,10 @@
 // Les résultats sont chargés en JavaScript : un simple téléchargement ne les voit pas.
 const puppeteer = require('puppeteer-core')
 const fs = require('fs')
-const URL0 = 'https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833'
+// CERTIF : numéro Certif Info (87833 permis chambres d'hôtes par défaut, 118243 premiers secours citoyen)
+const CERTIF = process.env.CERTIF || '87833'
+const SORTIE = process.env.SORTIE || '/tmp/centres-permis'
+const URL0 = `https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=${CERTIF}`
 
 async function main() {
   const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] })
@@ -30,7 +33,7 @@ async function main() {
   const texte = (await p.evaluate(() => document.body.innerText)).split('\n').filter(Boolean).slice(0, 80)
   // Export officiel de la recherche (bouton « Exporter en CSV ») : toutes les sessions d'un coup
   await p.goto(URL0, { waitUntil: 'networkidle2', timeout: 90000 })
-  const dl = '/tmp/centres-permis-export'
+  const dl = `${SORTIE}-export`
   fs.mkdirSync(dl, { recursive: true })
   const cdp = await p.target().createCDPSession()
   await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dl })
@@ -44,8 +47,8 @@ async function main() {
       if (f && !/crdownload/.test(f)) csv = fs.readFileSync(`${dl}/${f}`)
     }
   }
-  if (csv) fs.writeFileSync('/tmp/centres-permis-export.csv', csv)
-  fs.writeFileSync('/tmp/centres-permis-offres.json', JSON.stringify({ offres: [...offres.values()], xhr: xhr.slice(0, 40), texte, export_csv: csv ? csv.toString().split('\n').length : 0 }, null, 2))
+  if (csv) fs.writeFileSync(`${SORTIE}-export.csv`, csv)
+  fs.writeFileSync(`${SORTIE}-offres.json`, JSON.stringify({ offres: [...offres.values()], xhr: xhr.slice(0, 40), texte, export_csv: csv ? csv.toString().split('\n').length : 0 }, null, 2))
   console.log(`Navigateur : ${offres.size} fiche(s) d'offre trouvée(s), export CSV : ${csv ? csv.toString().split('\n').length + ' ligne(s)' : 'absent'}`)
   await b.close()
 }

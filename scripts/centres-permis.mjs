@@ -70,7 +70,7 @@ if (mode === 'explorer') {
 if (mode === 'releve') {
   const fsm = await import('node:fs')
   let brut
-  try { brut = fsm.readFileSync('/tmp/centres-permis-export.csv') } catch { console.error('Export CSV absent : rien d\'écrit'); process.exit(1) }
+  try { brut = fsm.readFileSync(process.env.EXPORT || '/tmp/centres-permis-export.csv') } catch { console.error('Export CSV absent : rien d\'écrit'); process.exit(1) }
   const t0 = brut.toString('utf8')
   const t = (t0.includes('�') ? brut.toString('latin1') : t0).replace(/^﻿/, '')
   const coupe = l => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ';' && !q) { out.push(cur); cur = '' } else cur += ch } out.push(cur); return out.map(x => x.trim()) }
@@ -124,6 +124,6 @@ if (mode === 'releve') {
     })
   }
   sortie.sort((a, b) => b.sessions - a.sessions)
-  fsm.writeFileSync(path.join(DIR, 'permis-centres.json'), JSON.stringify({ releve: new Date().toISOString().slice(0, 10), source: { titre: 'Catalogue public des Carif-Oref, recherche par certification (Certif Info n° 87833), export CSV', url: 'https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833' }, certification: { titre: "Permis d'exploitation pour les loueurs de chambres d'hôtes", certificateur: "Ministère de l'Intérieur", url: CERTIF }, organismes: sortie }, null, 2) + '\n')
-  console.log(`Permis : ${sessions.length} session(s), ${sortie.length} organisme(s), ${sortie.filter(o => o.siret).length} avec SIRET`)
+  fsm.writeFileSync(path.join(DIR, process.env.SORTIE_JSON || 'permis-centres.json'), JSON.stringify({ releve: new Date().toISOString().slice(0, 10), source: { titre: 'Catalogue public des Carif-Oref, recherche par certification (Certif Info n° 87833), export CSV', url: 'https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833' }, certification: { titre: "Permis d'exploitation pour les loueurs de chambres d'hôtes", certificateur: "Ministère de l'Intérieur", url: CERTIF }, organismes: sortie }, null, 2) + '\n')
+  console.log(`${process.env.SORTIE_JSON || 'permis'} : ${sessions.length} session(s), ${sortie.length} organisme(s), ${sortie.filter(o => o.siret).length} avec SIRET`)
 }
