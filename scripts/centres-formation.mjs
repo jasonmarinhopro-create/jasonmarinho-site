@@ -4,6 +4,7 @@
 // Données publiques seulement (organismes, formations, lieux), écrites dans
 // data/centres-formation/. Le journal du workflow n'affiche que des nombres.
 //   node scripts/centres-formation.mjs explorer
+//   node scripts/centres-formation.mjs catalogue  (offre Mon Compte Formation + prix réellement payés)
 //   node scripts/centres-formation.mjs --a-blanc explorer   (sans réseau, pour tester)
 import { writeFileSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
@@ -75,12 +76,61 @@ async function explorer() {
   return out
 }
 
-const res = mode === 'explorer' ? await explorer() : null
+
+// Offre de formation Mon Compte Formation (Caisse des Dépôts, Licence Ouverte) :
+// une ligne par formation et par département, avec organisme, SIRET, heures, frais.
+const OFFRE = 'moncompteformation_catalogueformation'
+const ENGAGEES = 'moncompteformation_formations_engagees'
+const CHOIX = [
+  ['permis', /permis d.exploitation/i, ['"permis d\'exploitation"', '"chambres d\'hôtes"', '"chambres d\'hotes"']],
+  ['hygiene', /hygi[eè]ne alimentaire|restauration commerciale/i, ['"hygiène alimentaire"', '"restauration commerciale"']],
+  ['secours', /premiers secours|secours civiques|psc/i, ['"premiers secours"', '"secours civiques"', '"PSC1"']],
+]
+const CHAMPS = ['nom_of', 'siret', 'code_departement', 'nom_departement', 'code_region', 'nom_region', 'numero_formation', 'intitule_formation',
+  'intitule_certification', 'code_inventaire', 'code_rncp', 'nombre_heures_total_min', 'nombre_heures_total_max', 'frais_ttc_tot_min',
+  'frais_ttc_tot_max', 'frais_ttc_tot_mean', 'nb_session_active', 'nb_session_a_distance', 'date_extract']
+const q = s => encodeURIComponent(s)
+const litt = s => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
+
+async function catalogue() {
+  const meta = await get(`${CDC}/catalog/datasets/${OFFRE}`)
+  const out = { releve: new Date().toISOString().slice(0, 10), mode, source: { jeu: OFFRE, modifie: meta.json?.metas?.default?.modified ?? null, url: `https://opendata.caissedesdepots.fr/explore/dataset/${OFFRE}/` }, certifications: {}, offres: {}, prix_payes: {}, erreurs: [] }
+  for (const [sujet, re, termes] of CHOIX) {
+    // 1. Certifications trouvées par la recherche, avec leur nombre d'offres
+    const certs = new Map()
+    for (const t of termes) {
+      const r = await get(`${CDC}/catalog/datasets/${OFFRE}/records?where=${q(t)}&select=${q('intitule_certification, code_inventaire, code_rncp, count(*) as n')}&group_by=${q('intitule_certification, code_inventaire, code_rncp')}&limit=100`)
+      if (r.status !== 200) { out.erreurs.push(`${sujet} ${t} : ${r.status} ${(r.text ?? JSON.stringify(r.json ?? '')).slice(0, 200)}`); continue }
+      for (const c of r.json.results ?? []) certs.set(`${c.intitule_certification}|${c.code_inventaire ?? ''}|${c.code_rncp ?? ''}`, c)
+    }
+    const toutes = [...certs.values()].sort((a, b) => b.n - a.n)
+    const gardees = toutes.filter(c => re.test(c.intitule_certification ?? ''))
+    out.certifications[sujet] = { trouvees: toutes, gardees: gardees.map(c => c.intitule_certification) }
+    // 2. Toutes les offres des certifications gardées
+    out.offres[sujet] = []
+    for (const c of gardees) {
+      const r = await get(`${CDC}/catalog/datasets/${OFFRE}/exports/json?where=${q(`intitule_certification = ${litt(c.intitule_certification)}`)}&select=${q(CHAMPS.join(', '))}`)
+      if (r.status !== 200 || !Array.isArray(r.json)) { out.erreurs.push(`${sujet} export ${c.intitule_certification} : ${r.status}`); continue }
+      out.offres[sujet].push(...r.json)
+    }
+    // 3. Prix réellement payés (formations engagées), par certification et par année
+    out.prix_payes[sujet] = []
+    for (const c of gardees) {
+      const r = await get(`${CDC}/catalog/datasets/${ENGAGEES}/records?where=${q(`intitule_certification = ${litt(c.intitule_certification)}`)}&select=${q('annee_validation, sum(nb_dossiers) as dossiers, sum(montant_engage) as montant, avg(duree_moyenne) as duree')}&group_by=annee_validation&limit=20`)
+      if (r.status !== 200) { out.erreurs.push(`${sujet} prix ${c.intitule_certification} : ${r.status} ${(r.text ?? JSON.stringify(r.json ?? '')).slice(0, 200)}`); continue }
+      out.prix_payes[sujet].push({ certification: c.intitule_certification, par_annee: r.json.results ?? [] })
+    }
+  }
+  return out
+}
+
+const res = mode === 'explorer' ? await explorer() : mode === 'catalogue' ? await catalogue() : null
 if (!res) { console.error(`Mode inconnu : ${mode}`); process.exit(1) }
 
-const nbJeux = res.cdc.jeux?.length ?? 0
-const nbDg = Object.values(res.datagouv).reduce((n, l) => n + l.length, 0)
-console.log(`Jeux Caisse des Dépôts : ${nbJeux}, jeux data.gouv.fr : ${nbDg}, erreurs : ${res.erreurs.length}`)
+const nbJeux = mode === 'explorer' ? (res.cdc.jeux?.length ?? 0) : Object.values(res.offres).reduce((n, l) => n + l.length, 0)
+const nbDg = mode === 'explorer' ? Object.values(res.datagouv).reduce((n, l) => n + l.length, 0) : 0
+if (mode === 'explorer') console.log(`Jeux Caisse des Dépôts : ${nbJeux}, jeux data.gouv.fr : ${nbDg}, erreurs : ${res.erreurs.length}`)
+else console.log(`Offres : ${Object.entries(res.offres).map(([k, l]) => `${k} ${l.length}`).join(', ')}, erreurs : ${res.erreurs.length}`)
 if (aBlanc) { console.log('À blanc : rien d\'écrit'); process.exit(0) }
 // Jamais d'état vide publié sur erreur : on échoue et on garde l'existant
 if (!nbJeux && !nbDg) { console.error('Aucune donnée lue, rien d\'écrit'); process.exit(1) }
