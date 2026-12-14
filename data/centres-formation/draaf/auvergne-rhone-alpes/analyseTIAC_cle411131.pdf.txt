@@ -1,0 +1,324 @@
+                         Analyse
+                                                                                                      CENTRE D’ÉTUDES
+                                                                                                      ET DE PROSPECTIVE
+                                                                                                      —        13
+                                                                                                       n° 56 - Avril 20
+
+
+
+
+Toxi-infections alimentaires,
+évolution des modes de vie et production alimentaire
+
+Longtemps perçu comme un fléau naturel, le risque alimentaire sanitaire est aujourd’hui considéré comme
+inacceptable, compte tenu des progrès sanitaires, du développement des techniques de conservation
+des aliments et de la mise en place de procédures de surveillance de plus en plus fines. Les exigences
+des consommateurs se sont élevées du fait des améliorations techniques et de la survenue, au cours de
+ces dernières années, de crises alimentaires spectaculaires, dont les principales n’étaient pourtant pas
+causées par des agents responsables de toxi-infections. Cette note dresse un panorama des principaux
+facteurs d’intoxication alimentaire depuis 1960 et met en évidence l’impact des modifications des modes
+de production et des modes de vie sur l’incidence de ces risques. S’il y a aujourd’hui plus d’incidents
+constatés, cela est lié à un meilleur signalement et non à une augmentation du risque alimentaire, qui
+tend à diminuer depuis cinquante ans1.
+
+
+
+ L
+         e domaine alimentaire reste à l’ori-   peuvent être liés à certains substrats ali-       d’analyse aux autorités sanitaires, en l’oc-
+         gine de craintes chez les consom-      mentaires (comme le cholestérol) ou à l’ac-       currence l’Agence régionale de santé, et
+         mateurs. Cependant la mise en          cumulation dans l’organisme de certains           donne lieu à un suivi précis, par un dispo-
+         place et l’amélioration continue de    contaminants environnementaux (traces             sitif de surveillance co-géré par les Agences
+réseaux de surveillance et d’agences d’éva-     de métaux lourds par exemple), pouvant            régionales de santé et les Directions dépar-
+luation ont permis de parvenir à une meil-      induire des maladies métaboliques. Cette          tementales chargées de la protection des
+leure connaissance et évaluation du risque      note ne prend en compte que les risques           populations.
+prenant en compte l’ensemble des paramè-        infectieux, du premier type.                         Le dernier rapport annuel sur les zoo-
+
+                                                1 - Les risques alimentaires
+tres, tels que le niveau d’exposition et la                                                       noses et les épidémies d’origine alimen-
+
+                                                    infectieux à court ou moyen terme :
+caractérisation des dangers. Les différents                                                       taire de l’Autorité européenne de sécurité
+
+                                                    point sur la situation actuelle
+réseaux de surveillance fournissent des                                                           des aliments (EFSA) et du Centre euro-
+données sur certains dangers biologiques                                                          péen de contrôle des maladies (ECDC),
+et l’Agence nationale de sécurité sanitaire                                                       publié en mars 2012 4, met en évidence
+de l’alimentation, de l’environnement et           Les dangers responsables des intoxications     les tendances en matière d’intoxications
+du travail (ANSES), placée sous la tutelle      alimentaires sont multiples : bactériens,         alimentaires à l’échelon européen. Les
+de plusieurs ministères, contribue à assu-      viraux, ou parasitaires. Certaines maladies       contaminations liées aux salmonelles conti-
+rer la sécurité sanitaire alimentaire en se     d’origine alimentaire sont réglementées et        nuent à baisser pour la sixième année
+basant sur une expertise scientifique indé-     doivent faire l’objet d’une déclaration quand     consécutive (grâce à des programmes de
+pendante. L’European food safety authority      elles sont diagnostiquées. C’est le cas notam-    lutte énergiques mis en place par l’UE, dont
+(EFSA) joue ce rôle au niveau communau-         ment de la listériose, du botulisme, de la fiè-   un destiné aux poules pondeuses, les œufs
+taire. Cela permet aux autorités compéten-      vre typhoïde (aujourd’hui considérée en           étant parmi les principaux vecteurs de
+tes de prendre de manière concertée les         France comme « maladie exotique »2), de           salmonelles). Les infections liées à cam-
+décisions relatives à la gestion du risque      l’hépatite A et des toxi-infections alimentai-    pylobacter augmentent, elles, depuis
+qui peuvent être de nature préventive           res collectives. Ce dispositif permet d’assu-     2005. Campylobacter spp thermotolérant
+(surveillance ou contrôle plus renforcé),       rer un suivi de ces maladies et d’en connaître    est déjà la première cause d’intoxications
+curative (retrait-rappel de produits) ou cor-   la prévalence (avec toutefois une marge d’er-
+rective (toute mesure destinée à corriger       reur liée à la sous-déclaration et la nécessité
+la cause du problème quand la source            de réévaluer l’exposition).                       1. Je tiens à remercier Julien Fosse, chef du bureau
+                                                                                                  de l’appui scientifique et technique, à la Direction
+contaminante a été identifiée).                    Une toxi-infection alimentaire collective      générale de l’alimentation, pour sa relecture de
+  On peut distinguer plusieurs types de         (TIAC) est définie comme l’apparition d’au        versions antérieures de cette note et pour ses
+                                                                                                  précieux conseils.
+risques : les intoxications alimentaires à      moins deux cas groupés similaires d’un            2. Maladie dont l’agent infectieux est absent du
+court ou moyen terme, liées à la consom-        même ensemble de symptômes, dont on               territoire.
+mation d’un aliment contaminé précis et         peut rapporter la cause à une même ori-           3 . h t t p : / / w w w. i n v s . s a n t e . f r / D o s s i e r s -
+                                                                                                  thematiques/Maladies-infectieuses/Maladies-a-
+dont l’évolution est le plus souvent rapide,    gine alimentaire. La déclaration3 est faite       declaration-obligatoire/
+et des risques à plus long terme, qui           par le médecin traitant ou le laboratoire         4. http://www.efsa.europa.eu/fr/press/news/120308.htm
+
+LES PUBLICATIONS DU SERVICE DE LA STATISTIQUE ET DE LA PROSPECTIVE – CENTRE D’ÉTUDES ET DE PROSPECTIVE
+alimentaires aux États-Unis et au Royaume-                                                    l’INSERM avancent des chiffres sensible-                                                ment dans la transmission d’agents infec-
+Uni. Des mesures accrues contre le risque                                                     ment plus élevés, variant entre 100 et 200                                              tieux pathogènes peut être passif si l’ali-
+campylobacter pourraient être envisagées                                                      selon les années, dont environ le tiers dû                                              ment n’est qu’un véhicule du contaminant,
+à l’échelon européen. Les cas humains de                                                      à Listeria monocytogenes. Un rapport du                                                 ou actif si l’aliment est le siège d’une mul-
+contaminations par les Escherichia coli toxi-                                                 Sénat de 2004 estime le nombre de décès                                                 tiplication pathogène ou d’une production
+nogènes sont aussi en augmentation. Les                                                       annuels liés à des TIAC à 1605. Par compa-                                              de toxines. Dans ce dernier cas, deux fac-
+rapports confirment également la diminu-                                                      raison, on estime6 le nombre de morts rela-                                             teurs favorisent particulièrement cette mul-
+tion des cas de listériose. La lutte contre                                                   tives à des causes alimentaires à 15 000                                                tiplication : le temps écoulé entre la
+cette contamination alimentaire fait égale-                                                   par an environ dans les années 1950. Il est                                             préparation et la consommation ainsi que
+ment l’objet de l’attention des pouvoirs                                                      donc indéniable que le nombre de décès                                                  la température relativement élevée de
+publics ainsi que d’une étude actuellement                                                    suite à une intoxication alimentaire a très                                             conservation. L’origine de la contamination
+en cours au niveau de l’EFSA.                                                                 fortement diminué depuis 50 ans. Cette                                                  est variable : les denrées, qu’elles soient
+   À l’échelon européen, sur 51 maladies qui                                                  tendance se poursuit : le rapport InVS-                                                 animales ou végétales, peuvent être conta-
+font l’objet d’une surveillance par l’European                                                AFSSA sur la morbidité et la mortalité liées                                            minées en amont, au niveau de la produc-
+centre for disease prevention and control                                                     aux maladies infectieuses d’origine alimen-                                             tion primaire9, ou plus en aval à l’un des
+(ECDC), 13 sont d’origine strictement ali-                                                    taire7 montre en effet une diminution du                                                stades de la préparation ou de la commer-
+mentaire. Au niveau mondial, l’organisation                                                   nombre de décès liés à une intoxication ali-                                            cialisation. Ce dernier type de contamina-
+mondiale de la santé (OMS) a mis en place                                                     mentaire depuis les années 2000.                                                        tion peut se faire par contact (mains
+en 2008 une surveillance des maladies d’ori-                                                     Après déclaration obligatoire, le principe                                           souillées) ou par l’eau (y compris sous
+gine alimentaire, dont font partie les TIAC,                                                  de l’enquête alimentaire permet d’identi-                                               forme de vapeur ou de glace) Les données
+à travers le réseau international de sécurité                                                 fier l’aliment incriminé, de le retirer du cir-                                         de l’InVS10 montrent que le facteur contri-
+sanitaire des aliments (INFOSAN).                                                             cuit commercial et si nécessaire de faire                                               butif le plus fréquemment identifié en
+   L’augmentation du nombre de cas consta-                                                    un rappel des produits. Parallèlement au                                                restauration collective est l’utilisation
+tée depuis 2006 est due à une amélioration                                                    dispositif de déclaration obligatoire,                                                  d’équipement mal entretenu ou inadéquat,
+du dispositif de déclaration des TIAC qui                                                     l’Institut de veille sanitaire a mis en place                                           alors qu’en restauration familiale, c’est la
+a bénéficié d’importants efforts effectués                                                    un suivi de certaines maladies d’origine                                                rupture de la chaine du froid et l’utilisa-
+par les réseaux sanitaires (DGAL, InVS,                                                       alimentaire non soumises à déclaration sys-                                             tion de matières premières contaminées.
+DGS et centres nationaux de référence)                                                        tématique, par des réseaux médicaux ou                                                  Enfin, la saisonnalité joue un rôle. La sai-
+entre 2004 et 2006. Elle ne correspond pas                                                    hospitaliers. C’est notamment le cas du                                                 son chaude est marquée par une augmen-
+à une augmentation des cas réels, qui,                                                        syndrome hémolytique et urémique chez                                                   tation des foyers à salmonelles, toxines
+selon le rapport de l’InVS, ont plutôt ten-                                                   les jeunes de moins de 15 ans. Cette mala-                                              staphylococciques et bacillus cereus : en
+dance à baisser. L’infléchissement de la                                                      die, liée à la présence de germes de type                                               effet, ces germes se développent facilement
+courbe en 2009-2010 est lié au fait qu’à                                                      Escherichia coli shiga toxinogène et identi-                                            dans des plats consommés sans cuisson
+dater de ce moment, les déclarations de                                                       fiée pour la première fois en 1982, fait l’ob-                                          préalable (mayonnaise, charcuteries) ou
+TIAC jugées imprécises n’ont plus été                                                         jet d’un suivi depuis 1996 en raison de sa                                              autres préparations à risques (crèmes ou
+comptabilisées au niveau de l’INVS, suite                                                     gravité (c’est la principale cause d’insuffi-                                           mousses à base d’œufs), conservées à tem-
+à une orientation donnée par la                                                               sance rénale aigüe chez les moins de 3 ans)8.                                           pérature ambiante à l’occasion de repas de
+Commission européenne. Les données de                                                            Les TIAC peuvent survenir après un                                                   plein air. L’hiver est marqué par une aug-
+la déclaration obligatoire pour 2010 men-                                                     repas familial ou après un repas hors foyer                                             mentation des contaminations par les noro-
+tionnent 1 032 foyers et 9 901 personnes                                                      (cantines scolaires, restaurants d’entre-                                               virus, liée à une consommation importante
+malades dont l’une est décédée. Selon                                                         prise, maisons de retraite, banquets). On                                               de fruits de mer.
+
+                                                                                                                                                                                      2 - Évolutions sociétales depuis
+l’InVS, le nombre global de décès imputa-                                                     parle alors de collectivité fermée. Une TIAC
+
+                                                                                                                                                                                          1960 et incidence sur les types
+bles à une TIAC pour l’ensemble de la                                                         peut aussi se présenter comme une série
+
+                                                                                                                                                                                          d’intoxications alimentaires
+période comprise entre 1996 et 2005 était                                                     de cas groupés, sans repas commun, si elle
+de 45 en tout. Cependant, le chiffre réel de                                                  est liée à une contamination alimentaire
+
+                                                                                                                                                                                      Évolution des systèmes de
+décès liés à une toxi-infection alimentaire                                                   en amont d’une denrée commercialisée en
+
+                                                                                                                                                                                      production et de la réglementation
+est obligatoirement plus élevé puisque les                                                    grande ou moyenne distribution. On parle
+cas individuels ne sont pas déclarés, d’une                                                   alors de collectivité ouverte. Dans ce
+part, et que la déclaration n’est pas exhaus-                                                 deuxième cas le nombre de malades est
+tive, d’autre part. Les statistiques de                                                       beaucoup plus important. Le rôle de l’ali-                                                Les systèmes de production alimentaire
+                                                                                                                                                                                      se sont industrialisés depuis la fin des
+                                                                                                                                                                                      années 1960. En élevages intensifs (porcins
+                                                                                                                                                                                      et volailles généralement), cette évolution
+  Figure 1 - Évolution du nombre de foyers de TIAC déclarés en France                                                                                                                 a donné lieu à une concentration et une pro-
+             entre 1987 et 2010                                                                                                                                                       miscuité animale importante, de nature à
+                                                                                                                                                                                      favoriser des contaminations microbiennes
+     1 400                            Nombre de foyers de Tiac déclarés en France, 1987-2010
+     1 200
+     1 000
+                                                                                                                                                                                      5. http://www.senat.fr/rap/r96-196/r96-19618.html
+        800                                                                                                                                                                           6. Chiffre cité dans l’ouvrage « La guerre alimentaire
+        600                                                                                                                                                                           a commencé » de D.Brodin
+                                                                                                                                                                                      7. http://www.invs.sante.fr/publications/2004/inf_
+        400                                                                                                                                                                           origine_alimentaire/inf_origine_alimentaire.pdf
+        200                                                                                                                                                                           8. http://www.invs.sante.fr/publications/2006/shu_
+                                                                                                                                                                                      1996_2003/shu_1996_2003.pdf
+          0                                                                                                                                                                           9. Voir l’article 3 alinéa 17 du réglement 178/2002
+              1987   1988   1989   1990   1991   1992   1993   1994   1995   1996   1997   1998   1999   2000   2001   2002   2003   2004   2005   2006   2007   2008   2009   2010
+                                                                                                                                                                                      http://eurlex.europa.eu/LexUriServ/LexUriServ.do?
+                                                                                                                                                                                      uri=OJ:L:2002:031:0001:0024:FR:PDF
+
+Source : surveillance des toxi-infections alimentaires collectives, données de la déclaration obligatoire 2011, InVS
+                                                                                                                                                                                      10. http://www.invs.sante.fr/fr/content/download/
+                                                                                                                                                                                      36247/175238/version/2/file/tiac_donnees_2010.pdf
+
+
+2 ■ CENTRE D’ÉTUDES ET DE PROSPECTIVE Analyse N° 56 - Avril 2013
+Tableau des principaux contaminants alimentaires infectieux :
+
+                                                                                                                               Type d’aliments le plus souvent
+        Agent causal             Fréquence de toxi infections           Incubation                    Symptômes
+                                                                                                                                   incriminés lors de TIAC
+
+ Bactéries
+ Salmonelles                      Fréquent                       6 à 72 heures               Symptômes digestifs               Viandes, œufs et autres
+                                                                 15 à 30 jours pour S. Typhi
+ Campylobacter spp                Fréquent                       4 jours                     Symptômes digestifs               Viandes de volaille et de porc
+ thermotolérant
+ Staphylococcus aureus            Moyennement fréquent           1 à 2 heures                 Nausées, douleurs                Produits à base d’œufs ou de lait
+                                                                                              abdominales aiguës
+ Bacillus cereus                  Moyennement fréquent           1 à 24 heures                Symptômes digestifs              Aliments cuisinés conservés à
+                                                                                                                               température ambiante, végétaux
+ Clostridium perfringens          Moyennement fréquent           6 à 24 heures                Symptômes digestifs              Aliments contaminés conservés
+                                                                                                                               à température ambiante
+ Listeria monocytogenes           Peu fréquent                   15 - 30 jours                Listériose néo natale ou         Lait, viande
+                                                                                              syndromes nerveux
+                                                                                              de type méningites
+ Escherichia coli                 Peu fréquent                   24 - 48 heures               Symptômes digestifs              Viande ou lait crus, végétaux
+ shigatoxinogène                                                                              syndrome hémolytique             souillés, jus de fruits
+                                                                                              et urémique
+ Clostridium Botulinum            Rare                           12 à 36 heures               Botulisme, signes nerveux,       Conserves artisanales charcuteries
+ Virus alimentaires
+ Norovirus                        Fréquent                       Quelques heures              Symptômes digestifs              Fruits de mer ou contamination
+                                                                                                                               inter humaine
+ Parasites
+ Toxoplasma gondii                Peu fréquent                   Quelques semaines            Toxoplasmose congénitale         Viande crue ou peu cuite
+                                                                                              chez la femme enceinte
+ Contaminants de l’environnement
+ Algues flagellées               Moyennement fréquent            Quelques heures              Symptômes digestifs              Fruits de mer
+ productrices de phytotoxines                                                                 ou nerveux
+
+Source : Tableau réalisé par l’auteure à partir du fascicule JO n° 1487 du 19 avril 1988 sur les toxi infections alimentaires collectives.
+Fréquent : plus de 1 000 foyers par an Moyennement fréquent : entre 500 et 1 000 foyers par an Peu fréquent : entre 50 et 500 foyers par an
+Rare : moins de 50 foyers par an
+
+communautaires. Simultanément ont été                  place des mesures adaptées axées sur les               possible ») qui est un des principes de base
+adoptées des réglementations rigoureuses               bonnes pratiques d’hygiène et les princi-              de la protection contre les rayonnements
+relatives à l’inspection sanitaire et                  pes de gestion sanitaire visant à identifier           ionisants peut être adapté à l’aspect ali-
+qualitative des animaux vivants et de leurs            les points critiques en cours de fabrication           mentaire. Il met en avant la santé publique
+denrées, impliquant des mesures de contrô-             (HACCP : Hazard Analysis Critical Control              tout en prenant en compte d’autres critè-
+les strictes de la part des services vétéri-           Point). Les professionnels de la chaine ali-           res tels que l’accès à une alimentation
+naires. En parallèle, au niveau de la                  mentaire sont de plus en plus organisés                variée et les intérêts de la filière.
+
+                                                                                                              Évolution des modes de vie et des
+transformation secondaire, les améliora-               pour réaliser des auto-contrôles sanitaires
+
+                                                                                                              goûts des consommateurs
+tions en termes d’hygiène et de maîtrise               des denrées. La responsabilisation accrue
+de la température ont considérablement                 dans le circuit de la maitrise sanitaire est
+amélioré les conditions de fabrication des             un élément phare. Une autre évolution
+industries agro-alimentaires. Ainsi, les               importante est que le recours au principe                Les modifications des modes de vie
+durées de vie des denrées sont aujourd’hui             de précaution s’est stabilisé. Ce principe,            depuis 50 ans ont entrainé une évolution
+normées. Pour les denrées très périssables,            inscrit dans le droit constitutionnel pour             de la consommation alimentaire qui a
+susceptibles d’induire des effets cliniques            les risques environnementaux, a été mobi-              contribué à une évolution des intoxications
+négatifs chez le consommateur, une norme               lisé pour les risques alimentaires, surtout            alimentaires constatées, à la fois en ce qui
+stricte est appliquée : c’est la date limite de        après les crises de l’encéphalopathie spon-            concerne les circonstances et les germes
+consommation (DLC). Cette notion est géné-             giforme bovine (ESB) de 1996 et 2001. Il               impliqués.
+ralement bien intégrée par le consomma-                stipule que « l’absence de certitudes,                   Au cours de la deuxième moitié du
+teur mais il ne perçoit pas toujours                   compte tenu des connaissances scientifi-               XXe siècle, la population est devenue de plus
+suffisamment son propre rôle dans le res-              ques et techniques du moment, ne doit pas              en plus citadine et les liens avec l’origine
+pect de la DLC, qui implique une tempéra-              retarder l’adoption de mesures effectives
+ture ad hoc et ne s’applique qu’au produit             et proportionnées visant à prévenir un ris-
+non entamé. L’autre norme est plus souple              que de dommages graves et irréversibles                11. Le règlement 178/2002 établissant les principes
+(date limite d’utilisation optimale) et corres-        à l’environnement à un coût économique-                généraux et les prescriptions générales de la législa-
+pond aux garanties de qualité organolepti-             ment acceptable » et s’applique donc dans              tion alimentaire, appelé « Food law » ; le règlement
+que du produit.                                        des situations d’incertitude sur la nature             852/2004 relative à l’hygiène des denrées alimentai-
+                                                                                                              res ; le règlement 853/2004 relatif aux denrées d’ori-
+   Depuis 2002, c’est une nouvelle régle-              et l’amplitude du risque. Actuellement la              gine animale, le règlement 882/2004 relatif aux
+mentation, prise au niveau communautaire,              très grande majorité des risques alimen-               contrôles officiels ; le règlement 183/2005 établissant
+le « Paquet hygiène »11, qui a remplacé les            taires infectieux étant connus, c’est une              des exigences en matière d’hygiène des aliments pour
+réglementations nationales. Il appartient              logique de prévention qui prévaut. Le prin-            animaux.
+                                                                                                              12. http://www.actu-environnement.com/ae/
+désormais aux professionnels de la chaîne              cipe ALARA12 (as low as reasonably achie-              dictionnaire_environnement/definition/principe_alara.
+alimentaire de démontrer qu’ils ont mis en             vable soit « aussi bas que raisonnablement             php4
+
+
+                                                                                             CENTRE D’ÉTUDES ET DE PROSPECTIVE Analyse N° 56 - Avril 2013 ■ 3
+des aliments se sont distendus.                       Le goût des consommateurs pour les pro-             voirs publics que des consommateurs. Mais
+L’implantation des supermarchés a pro-              duits transformés artisanaux ou « faits mai-          on peut supposer que la maîtrise de ce ris-
+gressé en même temps que l’habitude du              son » peut aussi comporter certains risques           que continuera à progresser, notamment
+« plein de courses » hebdomadaire des               quand les modes de préparation ne sont                avec un recours plus fréquent au système
+ménages, pratique facilitée par la généra-          pas maitrisés. Les produits végétaux bio-             de déclaration des TIAC. Même si une
+lisation de l’équipement en matériel de             logiques peuvent également générer des                connaissance totalement exhaustive des
+réfrigération (à partir des années 1950) et         risques. Cela a été le cas de graines ger-            incidents d’origine alimentaire n’est pas
+de congélation (à partir des années 1975-           mées à l’origine de contaminations à                  encore réalisée et peut sembler irréaliste,
+80). Si cet équipement a été un grand atout         Escherichia coli.                                     il est indéniable que le dispositif est de plus
+
+                                                    La perception du risque
+pour la salubrité des denrées, il a pu avoir                                                              en plus fonctionnel.
+
+                                                    alimentaire
+aussi un effet négatif lié à un stockage                                                                     La première exigence des consomma-
+important avec une gestion de consomma-                                                                   teurs vis-à-vis de leur alimentation est
+tion parfois inadaptée, accrue encore par                                                                 qu’elle soit sécurisée sur le plan sanitaire.
+une fausse impression de sécurité, d’au-               Selon le bulletin du CREDOC sur le baro-           Néanmoins, une fois cette exigence satis-
+tant que certains germes adaptés au froid           mètre de la perception de l’alimentation de           faite, certains consommateurs souhaiteront
+survivent et peuvent se multiplier aux tem-         septembre 201114, les Français estiment               devenir davantage acteurs de leur alimen-
+pératures de réfrigération13. Les modes de          globalement que l’information reçue en cas            tation. Cet état d’esprit constitue un proces-
+préparation des repas ont également évo-            de crise sanitaire est suffisante. Pour la            sus d’appropriation du produit, processus
+lué et avec eux les facteurs d’apparition           majorité d’entre eux, les risques sanitai-            qui suit plusieurs critères, parmi lesquels
+des TIAC. Au cours de la décennie 1960, la          res alimentaires ne sont pas plus nom-                peut figurer parfois une certaine prise de
+tendance est à la cuisine familiale, plats          breux mais mieux connus du fait d’une                 risque. C’est pourquoi il paraît inadapté,
+mijotés en sauce parfois réchauffés avec            surveillance plus attentive. À ce jour, les           tant pour l’intérêt des filières que pour la
+plusieurs passages en températures criti-           risques alimentaires liés aux pesticides,             diversité gastronomique, d’interdire globa-
+ques et desserts traditionnels à base de lait,      aux organismes génétiquement modifiés                 lement, sauf risque avéré, une catégorie
+de sucre et d’œuf souvent conservés à tem-          et aux contaminants de l’environnement                d’aliments.
+pérature ambiante. Ces plats étaient un ter-        semblent plus redoutés que les risques ali-              L’information des consommateurs peut
+rain propice pour les germes toxinogènes.           mentaires infectieux. Lors de la crise de             se faire à travers l’étiquetage des produits
+Cependant ces TIAC restaient limitées à             l’ESB, l’anxiété alimentaire apparaissait             ou par la diffusion de conseils nutrition-
+l’environnement familial et ne faisaient            plus aigüe. Au cours des États généraux de            nels, comme cela est le cas déjà pour
+que rarement l’objet d’une déclaration.             l’alimentation qui s’étaient tenus de sep-            Listeria monocytogenes : des campagnes de
+   L’activité professionnelle croissante des        tembre à décembre 2000, le sociologue                 prévention sont également régulièrement
+femmes et l’augmentation des temps de               Jean-Louis Lambert avait noté que « c’était           menées par les autorités de santé en lien
+transport domicile-travail ont conduit à une        dans le système alimentaire le plus sécuri-           avec les autorités en charge de l’alimenta-
+diminution du temps consacré à la prépa-            taire de toute l’histoire de l’humanité qu’il         tion. Les femmes enceintes ou allaitantes
+ration des repas et au recours aux produits         y avait de plus en plus de populations                savent qu’elles doivent, pour se prémunir
+transformés, surtout ceux à base de viande          inquiètes ». Un des écueils serait que le             contre certains risques, éviter des aliments
+qui peuvent être porteurs de contaminants           consommateur néglige les nombreux fac-                comme la viande crue ou insuffisamment
+alimentaires de types salmonelle. La fré-           teurs qui concourent au renforcement de               cuite, le lait cru ou les fruits de mer. Les
+quence des Campylobacter spp. thermoto-             la sécurité pour se concentrer sur la par-            parents de jeunes enfants sont informés
+lérants le plus souvent associée à la viande        tie faible, c’est-à-dire la survenue d’inci-          des risques du lait cru et des viandes non
+de volaille, tend également à augmenter.            dents, souvent médiatisés.                            cuites à cœur. Il est important que les
+Une contamination liée à ce type de pro-               Le souci des liens entre alimentation et           autres types de consommateurs fragiles
+duit touchera beaucoup plus de malades à            santé est toujours présent mais a évolué :            (personnes immunodéprimées, personnes
+travers une collectivité ouverte. Le déve-          la plupart des consommateurs veillent à               âgées) puissent, sur ces bases, adapter leur
+loppement de la restauration hors foyer             éviter certaines maladies alimentaires, cer-          alimentation à leur état de santé.
+s’est accompagné de la croissance de cer-           tains cherchent de plus à se prémunir
+taines TIAC comme celles à Bacillus cereus,         contre des maladies via une alimentation                                       Madeleine Lesage
+devenue la troisième cause d’intoxications          appropriée. D’autres consommateurs per-                          Chargée de mission Alimentation,
+alimentaires en France. Cette TIAC est sou-         çoivent un risque devant des produits trop                                santé, risques sanitaires
+vent liée à des plats préparés maintenus à          transformés dans lesquels ils ne retrou-                         Centre d’études et de prospective
+une température d’environ 50°.                      vent plus les aliments d’origine : produits
+   L’évolution des préférences alimentaires         que le sociologue Claude Fischler15 a qua-
+joue également un grand rôle. L’attrait crois-      lifié d’ « objets comestibles non identifiés ».
+sant pour les fruits de mer consommés crus                                                                Ministère de l’Agriculture, de l’Agroalimentaire
+a induit différentes contaminations, essen-                              **                               et de la Forêt
+                                                                                                          Secrétariat Général
+                                                                                                          Service de la statistique et de la prospective
+tiellement d’origine virale (norovirus, virus                             *
+de l’hépatite A et, plus rarement, vibrions           On peut noter, en conclusion, une ten-              Centre d’études et de prospective
+                                                                                                          12 rue Henri Rol-Tanguy
+                                                                                                          TSA 70007
+non cholériques) ou d’origine planctonique          dance lourde à l’amélioration continue des
+(phycotoxines flagellés). Ces denrées très          dispositifs de connaissance et de gestion             93555 MONTREUIL SOUS BOIS Cedex
+sensibles font l’objet d’une surveillance par-      du risque alimentaire infectieux. Les préoc-          Tél. : 01 49 55 85 05
+                                                                                                          Sites Internet : www.agreste.agriculture.gouv.fr
+                                                                                                                           www.agriculture.gouv.fr
+ticulièrement attentive par deux réseaux mis        cupations liées à ce risque seront en effet
+en place par l’Institut français pour l’exploi-     toujours présentes, tant au niveau des pou-
+tation de la mer (IFREMER). La tendance aux                                                               Directrice de la publication : Béatrice Sédillot
+
+                                                                                                          Rédacteur en chef : Bruno Hérault
+consommations en mode cru d’aliments habi-          13. http://www.ecosociosystemes.fr/environnement_
+tuellement cuits (viandes ou poissons) ne           bacterien.html                                        Mel : bruno.herault@agriculture.gouv.fr
+permet pas l’étape de traitement thermique          14. http://alimentation.gouv.fr/IMG/pdf/Baro_         Tél. : 01 49 55 85 75
+                                                    alimentation_2011_cle0287ff.pdf
+à plus de 70° des germes de type salmonelle         15. http://www.persee.fr/web/revues/home/             Composition : SSP Beauvais
+ou Escherichia coli lors de la cuisson.             prescript/article/comm_0588-8018_1979_num_31_1_1477   Dépôt légal : À parution © 2013
+
+
+4 ■ CENTRE D’ÉTUDES ET DE PROSPECTIVE Analyse N° 56 - Avril 2013
+
