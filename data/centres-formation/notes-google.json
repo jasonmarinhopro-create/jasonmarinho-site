@@ -1201,6 +1201,189 @@
       "avis": 0,
       "introuvable": true,
       "releve": "2026-12-14"
+    },
+    "permis:EUROPROFORMATION": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:CCIT Portes de Normandie": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "84289175600012": {
+      "nom_google": "CCI Haute-Loire",
+      "note": 4.2,
+      "avis": 24,
+      "fiche": "https://maps.google.com/?cid=9047394074663416467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.hauteloire.cci.fr/",
+      "place_id": "ChIJGUKJ5U369UcRk3JJy_nMjn0",
+      "releve": "2026-12-14"
+    },
+    "permis:AKTIVEO Formation SAS / UMIH Formation SAS": {
+      "nom_google": "UMIH Formation La Rochelle devient AKTIVEO Formation",
+      "note": 5,
+      "avis": 3,
+      "fiche": "https://maps.google.com/?cid=14559809495649005532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.aktiveoformation.fr/",
+      "place_id": "ChIJvxfVU75TAUgR3K-EWZjVDso",
+      "releve": "2026-12-14"
+    },
+    "permis:Aktiveo Formation SAS / UMIH Formation SAS": {
+      "nom_google": "UMIH Formation Nantes devient AKTIVEO Formation",
+      "note": 4.7,
+      "avis": 6,
+      "fiche": "https://maps.google.com/?cid=6793203718354363089&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.aktiveoformation.fr/",
+      "place_id": "ChIJ48t9ubvuBUgR0eJfN8pORl4",
+      "releve": "2026-12-14"
+    },
+    "permis:Asforest": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:Training Group": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:FORMATION SPECIFIQUE FS": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:ASFOREST Grand Ouest": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "18733001400072": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:OAF SASU": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:AKTIVEO FORMATION (anciennement UMIH Formation)": {
+      "nom_google": "UMIH Formation devient AKTIVEO Formation",
+      "note": 4,
+      "avis": 35,
+      "fiche": "https://maps.google.com/?cid=1817732144114320421&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.aktiveoformation.fr/",
+      "place_id": "ChIJv4GN7eBv5kcRJUS-GsHhORk",
+      "releve": "2026-12-14"
+    },
+    "permis:Umih formation": {
+      "nom_google": "UMIH 84",
+      "note": 4.3,
+      "avis": 11,
+      "fiche": "https://maps.google.com/?cid=16549369888353591054&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "http://www.umih84.fr/",
+      "place_id": "ChIJh3OYeojrtRIRDp_cKzssq-U",
+      "releve": "2026-12-14"
+    },
+    "permis:H & C Conseil _ site de Montpellier": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:H & C Conseil _ site de Perpignan": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:Académie Lax": {
+      "nom_google": "Académie Lax formation professionnelle",
+      "note": null,
+      "avis": 0,
+      "fiche": "https://maps.google.com/?cid=5517452238706278557&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "http://www.academielax.com/",
+      "place_id": "ChIJFyVG9ApusBIRnYBFEZTtkUw",
+      "releve": "2026-12-14"
+    },
+    "permis:Campus XIIe Avenue": {
+      "nom_google": "Campus XIIe Avenue",
+      "note": 4.5,
+      "avis": 2,
+      "fiche": "https://maps.google.com/?cid=10703067911048628469&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.campus12avenue.fr/",
+      "place_id": "ChIJgapUbWo-RIQR9YjvzI7viJQ",
+      "releve": "2026-12-14"
+    },
+    "permis:Objectif PE (OPE)": {
+      "nom_google": "Objectif PE",
+      "note": 4.9,
+      "avis": 143,
+      "fiche": "https://maps.google.com/?cid=7702764680298066985&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.objectifpe.fr/?utm_source=gmb",
+      "place_id": "ChIJcYToBHvq9EcRKXSXbaq35Wo",
+      "releve": "2026-12-14"
+    },
+    "permis:Chez Grand Mere": {
+      "nom_google": "Chez Grand Mere",
+      "note": null,
+      "avis": 0,
+      "fiche": "https://maps.google.com/?cid=16860837627561335033&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": null,
+      "place_id": "ChIJ6xo06CWcuhIR-VhVXn26_ek",
+      "releve": "2026-12-14"
+    },
+    "permis:OAF": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "permis:CCI Pôle Formation CENTHOR": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "88770342900027": {
+      "nom_google": "Formapi Bourg-en-Bresse",
+      "note": 4,
+      "avis": 1,
+      "fiche": "https://maps.google.com/?cid=13132554905952427894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://www.formapibourgenbresse.com/?utm_source=google&utm_medium=wix_google_business_profile&utm_campaign=9273426832866835605",
+      "place_id": "ChIJn0WqPjFT80cRdp-bkhs1QLY",
+      "releve": "2026-12-14"
+    },
+    "95096966700019": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "97802739900010": {
+      "note": null,
+      "avis": 0,
+      "introuvable": true,
+      "releve": "2026-12-14"
+    },
+    "51086927400066": {
+      "nom_google": "Groupe Lexom",
+      "note": 4.6,
+      "avis": 295,
+      "fiche": "https://maps.google.com/?cid=69013307410632081&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "site": "https://lexom.fr/",
+      "place_id": "ChIJL-xWcPE6tRIRkU38yDwv9QA",
+      "releve": "2026-12-14"
     }
   }
 }
