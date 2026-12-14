@@ -1,0 +1,747 @@
+{
+  "releve": "2026-12-14",
+  "regions": {
+    "auvergne-rhone-alpes": {
+      "region": "auvergne-rhone-alpes",
+      "site": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r336.html",
+          "titre": "Hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
+          "titre": "Demande d’autorisation à dispenser des formations en hygiène alimentaire en restauration commerciale en Auvergne-Rh&ocirc;ne-Alpes",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/reduire-le-gaspillage-alimentaire-en-restauration-commerciale-a2434.html",
+          "titre": "R&Eacute;DUIRE LE GASPILLAGE ALIMENTAIRE EN RESTAURATION COMMERCIALE",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/autres-restauration-commerciale-r1724.html",
+          "titre": "Autres : restauration commerciale, sécurité sanitaire...",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/pourquoi-et-comment-limiter-toutes-les-sources-de-gaspillage-en-restauration-r372.html",
+          "titre": "Pourquoi et comment limiter toutes les sources de gaspillage en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/en-restauration-commerciale-lors-des-evenements-culturels-ou-sportifs-r519.html",
+          "titre": "Restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/des-informations-et-des-recommandations-pour-l-hygiene-alimentaire-a-la-maison-a675.html",
+          "titre": "Des informations et des recommandations pour l’hygiène alimentaire \"à la maison\"",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
+          "titre": "Introduire des produits bio et locaux en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/la-mention-fait-maison-en-restauration-commerciale-a871.html",
+          "titre": "La mention &laquo; fait maison &raquo; en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/responsabilite-sanitaire-et-hygiene-r376.html",
+          "titre": "Responsabilité sanitaire et hygiène",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_annexe_i_ha_demande_autorisation.pdf",
+          "texte": "la demande d’autorisation à dispenser la formation",
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
+          "sha256": "830475eae77f84c22050c0b7b08b202e01c24f8e29ac635777bd553b8ff4ee65",
+          "octets": 463861,
+          "fichier": "auvergne-rhone-alpes/2025_annexe_i_ha_demande_autorisation.pdf.txt",
+          "lignes": 51
+        }
+      ],
+      "erreurs": [
+        "page 0"
+      ],
+      "nouveaux": 1
+    },
+    "provence-alpes-cote-d-azur": {
+      "region": "provence-alpes-cote-d-azur",
+      "site": "https://draaf.paca.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.paca.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a4619.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.paca.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-r244.html",
+          "titre": "La formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.paca.agriculture.gouv.fr/changement-du-dispositif-de-formation-hygiene-alimentaire-au-1er-janvier-2023-a3482.html",
+          "titre": "Changement du dispositif de formation &laquo; hygiène alimentaire &raquo; au 1er janvier 2023",
+          "date": null
+        }
+      ],
+      "documents": [],
+      "erreurs": [],
+      "nouveaux": 0
+    },
+    "nouvelle-aquitaine": {
+      "region": "nouvelle-aquitaine",
+      "site": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
+          "titre": "Restauration commerciale - Formation \"Hygiène alimentaire\" ACTUALIT&Eacute;S",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/evolution-de-la-formation-specifique-en-matiere-d-hygiene-alimentaire-adaptee-a-a2624.html",
+          "titre": "&Eacute;volution de la formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/guide-de-bonnes-pratiques-d-hygiene-des-associations-d-aide-alimentaire-a129.html",
+          "titre": "Guide de bonnes pratiques d’hygiène des associations d’aide alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/protocole-d-hygiene-chantier-et-transport-dans-le-cadre-de-la-lutte-contre-le-a3905.html",
+          "titre": "Protocole d’hygiène chantier et transport dans le cadre de la lutte contre le nématode du pin",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restaurateurs-formations-a-l-hygiene-alimentaire-a1062.html",
+          "titre": "Restaurateurs : formations à l’hygiène alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/les-guides-de-bonnes-pratiques-d-hygiene-gbph-a1059.html",
+          "titre": "Les Guides de Bonnes Pratiques d’Hygiène (GBPH)",
+          "date": null
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-r220.html",
+          "titre": "Restauration commerciale - Formation \"Hygiène (&hellip;)",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf",
+          "texte": "fixé par l’arr&ecirc;té du 30 juin 2026",
+          "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
+          "sha256": "a6f6f319b14fd6c7d2a5555ea9d1dc9a32f8d54801bbc3f9cb96d6d7f48149dc",
+          "octets": 5363596,
+          "fichier": "nouvelle-aquitaine/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/arrete_12fev2024-cahier_des_charges-of_hyg_alim.pdf",
+          "texte": "Arr&ecirc;té 12fev2024 version en vigueur cahier des charges OF hyg alim",
+          "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
+          "sha256": "59ebf1f5818418c7eae1e53bd63d2f475f4d1230a5fa84cef979c7ad65f2456d",
+          "octets": 167367,
+          "fichier": "nouvelle-aquitaine/arrete_12fev2024-cahier_des_charges-of_hyg_alim.pdf.txt",
+          "lignes": 248
+        },
+        {
+          "url": "http://agriculture.gouv.fr/sites/minagri/files/liste_gbph_francais_publies_avril2016.pdf",
+          "texte": "Liste des guides validés",
+          "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/les-guides-de-bonnes-pratiques-d-hygiene-gbph-a1059.html",
+          "sha256": "099af42f251c14f968f12beec8e2e35f64995526e165af67ea27db27bab35f8d",
+          "octets": 83332,
+          "fichier": "nouvelle-aquitaine/liste_gbph_francais_publies_avril2016.pdf.txt",
+          "lignes": 244
+        },
+        {
+          "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/arrete_25nov2011-liste_des_diplomes_hyg_en_restauration_commerciale.pdf",
+          "texte": "Arr&ecirc;té 25nov2011 liste des diplomes hyg en restauration commerciale (PDF - 97.6 ko)",
+          "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
+          "sha256": "04f8020e963cae40d6cbfbfb6187d0c5aa371f0eea57005f56c45bd3df370372",
+          "octets": 99985,
+          "fichier": "nouvelle-aquitaine/arrete_25nov2011-liste_des_diplomes_hyg_en_restauration_commerciale.pdf.txt",
+          "lignes": 142
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 4
+    },
+    "grand-est": {
+      "region": "grand-est",
+      "site": "https://draaf.grand-est.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.grand-est.agriculture.gouv.fr/hygiene-alimentaire-a242.html",
+          "titre": "Hygiène alimentaire",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.grand-est.agriculture.gouv.fr/IMG/pdf/arreteprefectoral2026_277.pdf",
+          "texte": "Arr&ecirc;té régional organismes de formation en hygiène alimentaire (pdf - 1.7 Mio)",
+          "page": "https://draaf.grand-est.agriculture.gouv.fr/hygiene-alimentaire-a242.html",
+          "sha256": "b518ec6e772b516f6ffeb37c0e37c5d1921a838e494e9d0ad18e073c37654c68",
+          "octets": 1745853,
+          "fichier": "grand-est/arreteprefectoral2026_277.pdf.txt",
+          "lignes": 1
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 1
+    },
+    "bretagne": {
+      "region": "bretagne",
+      "site": "https://draaf.bretagne.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
+          "titre": "La formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.bretagne.agriculture.gouv.fr/les-guides-de-bonnes-pratiques-d-hygiene-a319.html",
+          "titre": "Les Guides de Bonnes Pratiques d’Hygiène",
+          "date": null
+        },
+        {
+          "url": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-r56.html",
+          "titre": "La formation à l’hygiène alimentaire en (&hellip;)",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf",
+          "texte": "Télécharger l’arr&ecirc;té du 22 juillet 2026 (pdf - 476.7 kio)",
+          "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
+          "sha256": "a61f5d1976b305142d1b315ebc0a002ae0379dc4e3898bcb38b78356e20550f7",
+          "octets": 488141,
+          "fichier": "bretagne/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/demande_d_autorisation_a_dispenser_la_formation.pdf",
+          "texte": "Télécharger la Demande d’autorisation à dispenser la formation (pdf - 99.2 kio)",
+          "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
+          "sha256": "5506ddf581dd9a8a41e357f1b5d1a3b7f74bdc18a56f13521279781a47bf616c",
+          "octets": 101572,
+          "fichier": "bretagne/demande_d_autorisation_a_dispenser_la_formation.pdf.txt",
+          "lignes": 43
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 2
+    },
+    "occitanie": {
+      "region": "occitanie",
+      "site": "https://draaf.occitanie.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/formation-continue-apprentissage-vae-r15.html",
+          "titre": "ACADED - Hygiène alimentaire - Installation agricole - Apprentissage - Formation continue - VAE",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
+          "titre": "2-hygiène alimentaire - liste des organismes de formation",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/formation-en-hygiene-alimentaire-r1689.html",
+          "titre": "HYGIENE ALIMENTAIRE : formation",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/conseils-en-matiere-d-hygiene-alimentaire-r1442.html",
+          "titre": "Conseils en matière d’hygiène alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a33.html",
+          "titre": "Livret d’information des professionnels sur l’hygiène alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
+          "titre": "Livret d’information des professionnels sur l’hygiène alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/recommandations-de-l-anses-en-matiere-d-hygiene-alimentaire-a-la-maison-a8667.html",
+          "titre": "Recommandations de l’ANSES en matière d’hygiène alimentaire à la maison",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/un-nouveau-cahier-des-charges-pour-le-secteur-de-la-restauration-commerciale-a3509.html",
+          "titre": "Un nouveau cahier des charges pour le secteur de la restauration commerciale &laquo; biologique &raquo;",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/guide-de-bonnes-pratiques-d-hygiene-pour-les-consommateurs-a271.html",
+          "titre": "Guide de bonnes pratiques d’hygiène pour les consommateurs",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf",
+          "texte": "2026 07 01 arrete hygiene alimentaire liste organismes (pdf - 1.5 Mio)",
+          "page": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
+          "sha256": "2430ead6d9f75adcde45a445c7851867506ef8bdfa0a6baa92eb3c71decf9982",
+          "octets": 1550331,
+          "fichier": "occitanie/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf.txt",
+          "lignes": 1
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 1
+    },
+    "pays-de-la-loire": {
+      "region": "pays-de-la-loire",
+      "site": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
+          "titre": "Hygiène alimentaire en restauration commerciale : des changements importants au 1er mai 2024",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
+          "titre": "Hygiène alimentaire en restauration commerciale : Dispensateurs de formation",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
+          "titre": "Hygiène alimentaire en restauration commerciale : actualisation au 23 juillet 2026 de la liste des organismes de formation autorisés en Pays de la Loire",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-un-nouveau-decret-a2052.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale : un nouveau décret",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
+          "titre": "L’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/foire-aux-questions-hygiene-alimentaire-en-restauration-commerciale-a2190.html",
+          "titre": "Foire aux questions \"Hygiène alimentaire en restauration commerciale\"",
+          "date": null
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-m72.html?lang=fr",
+          "titre": "hygiène alimentaire",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20260723_arrete_ha_pdll__signe.pdf",
+          "texte": "Télécharger l’arr&ecirc;té n&deg;2026-DRAAF-48 du 23 juillet 2026 portant publication de la liste des organismes de formation autorisés à mettre en oeuvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale dans les Pays de la Loire (pdf - 1.6 Mio)",
+          "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
+          "sha256": "eafa9c3f12077231be98d1069ffa4a89cb558bd69f37ea6a747acebe301995fb",
+          "octets": 1643965,
+          "fichier": "pays-de-la-loire/20260723_arrete_ha_pdll__signe.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20250701_modification_de_l_arrete_du12_fevrier_2024_formation_d_hygiene_alimentaire_legifrance.pdf",
+          "texte": "Télécharger l’arr&ecirc;té du 12 février 2024 modifié au 01 juillet 2025 relatif au cahier des charges de la formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale (pdf - 189.5 kio)",
+          "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
+          "sha256": "7227419e049cfd7dc2beb7b39a7aa87c84a25dad921028387741e6b612398281",
+          "octets": 194005,
+          "fichier": "pays-de-la-loire/20250701_modification_de_l_arrete_du12_fevrier_2024_formation_d_hygiene_alimentaire_legifr.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20240719_arrete_ha_pdll__signe-2.pdf",
+          "texte": "Arr&ecirc;té 2024/DRAAF/30 du 19 juillet 2024 (pdf - 654.7 kio)",
+          "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
+          "sha256": "91e0e4dfd961ed0e59f244e562ab9061d68ec2bda8283c4ee42a94a674ba91c2",
+          "octets": 670417,
+          "fichier": "pays-de-la-loire/20240719_arrete_ha_pdll__signe-2.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/docx/formation_hygiene_alimentaire_demande_autorisation.docx",
+          "texte": "formation hygiene alimentaire demande autorisation (docx - 35.1 kio)",
+          "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
+          "sha256": "aea2c9dc68ea4f376f29260e941e65d35230e21dbf64deb147121e51185e40ee",
+          "octets": 35892,
+          "extraction": "Error: spawnSync libreoffice ENOENT"
+        }
+      ],
+      "erreurs": [
+        "page 404"
+      ],
+      "nouveaux": 4
+    },
+    "normandie": {
+      "region": "normandie",
+      "site": "https://draaf.normandie.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-r889.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20260626-arrete_hygalim-draaf-normandie.pdf",
+          "texte": "R28-2026-06-26-00002- Arr&ecirc;té du 26 juin 2026 portant publication de la liste des organismes de formation autorisés à mettre en oeuvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale (pdf - 1.6 Mio)",
+          "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
+          "sha256": "093bab481e3fad2e17a41a3d25c9bdcfa95ee66c5e77c2d58bed44deef3b27ae",
+          "octets": 1706965,
+          "fichier": "normandie/20260626-arrete_hygalim-draaf-normandie.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20251110-demande-aurtorisation.pdf",
+          "texte": "Demande autorisation à dispenser la formation (pdf - 426.7 kio)",
+          "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
+          "sha256": "4e1bb5c977d3d570a117642ea222fcead421147b86e309311ffd6d2b750a2b36",
+          "octets": 436965,
+          "fichier": "normandie/20251110-demande-aurtorisation.pdf.txt",
+          "lignes": 49
+        },
+        {
+          "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20240221-arrete_du_12_fevrier_2024-1-.pdf",
+          "texte": "Arrete du 12 fevrier 2024 (pdf - 257.4 kio)",
+          "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
+          "sha256": "02e073a4be18d2be3b7ae03a0ba8af139ef5e119eb927ddc1a4577b22899eff8",
+          "octets": 263528,
+          "fichier": "normandie/20240221-arrete_du_12_fevrier_2024-1-.pdf.txt",
+          "lignes": 292
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 3
+    },
+    "hauts-de-france": {
+      "region": "hauts-de-france",
+      "site": "https://draaf.hauts-de-france.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_12_fevrier_2024.pdf",
+          "texte": "arr&ecirc;té du 12 février 2024",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
+          "octets": 162116,
+          "fichier": "hauts-de-france/arrete_du_12_fevrier_2024.pdf.txt",
+          "lignes": 248
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_12_fevrier_2024-3.pdf",
+          "texte": "arr&ecirc;té du 12 février 2024",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
+          "octets": 162116,
+          "fichier": "hauts-de-france/arrete_du_12_fevrier_2024-3.pdf.txt",
+          "lignes": 248
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_12_fevrier_2024-4.pdf",
+          "texte": "arrete du 12 fevrier 2024 4 (pdf - 158.3 kio)",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
+          "octets": 162116,
+          "fichier": "hauts-de-france/arrete_du_12_fevrier_2024-4.pdf.txt",
+          "lignes": 248
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_23_novembre_2022.pdf",
+          "texte": "arrete du 23 novembre 2022 (pdf - 131 kio)",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "143b101e6ffbea19b57abb72b867e816a17ae75fbccd220dfa29ad9ec51ebfdc",
+          "octets": 134140,
+          "fichier": "hauts-de-france/arrete_du_23_novembre_2022.pdf.txt",
+          "lignes": 55
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_13_juin_2016_cle8d56a6.pdf",
+          "texte": "arr&ecirc;té du 13 juin 2016",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "47cfa3aeb8c23eb910d1bfad648d1030ef7a687b6e99a525a1400406d88a8463",
+          "octets": 128150,
+          "fichier": "hauts-de-france/arrete_13_juin_2016_cle8d56a6.pdf.txt",
+          "lignes": 38
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_25_novembre_2011_cle4c1516.pdf",
+          "texte": "arr&ecirc;té du 25 novembre 2011",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "c799890dcf01e3101355e42dbe89b43f380dfd226ef432af9e117ebb8220a3ef",
+          "octets": 104735,
+          "fichier": "hauts-de-france/arrete_du_25_novembre_2011_cle4c1516.pdf.txt",
+          "lignes": 142
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/demande_d_autorisationhygalim.pdf",
+          "texte": "demande d’autorisation",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "02b7df041cdc247635d58a34b4f375db4759ac69e71c2341ab28b20eb9885eaf",
+          "octets": 125579,
+          "fichier": "hauts-de-france/demande_d_autorisationhygalim.pdf.txt",
+          "lignes": 38
+        },
+        {
+          "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/engagementdispensateurhygalim.pdf",
+          "texte": "lettre d’engagement",
+          "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
+          "sha256": "0616c7a5ebec610d1eb72c7e8fec0e11491281cd0b527510260816214457dbe2",
+          "octets": 126683,
+          "fichier": "hauts-de-france/engagementdispensateurhygalim.pdf.txt",
+          "lignes": 37
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 8
+    },
+    "ile-de-france": {
+      "region": "ile-de-france",
+      "site": "https://driaaf.ile-de-france.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-a390.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration",
+          "date": null
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/guide-de-bonnes-pratiques-d-hygiene-de-la-distribution-de-produits-alimentaires-a1088.html",
+          "titre": "Guide de bonnes pratiques d’hygiène de la distribution de produits alimentaires par les organismes caritatifs",
+          "date": null
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/societes-de-restauration-collective-en-gestion-concedee-en-restauration-a1111.html",
+          "titre": "Sociétés de restauration collective en gestion concédée, en restauration commerciale et approvisionnements de proximité",
+          "date": null
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/hygiene-alimentaire-r247.html",
+          "titre": "Hygiène alimentaire",
+          "date": null
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-r313.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
+          "texte": "Arr&ecirc;té n&deg; IDF-2026-07-28-00001 portant publication de la liste des organismes de formation autorisés à mettre en &oelig;uvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale &ndash; 28 juillet 2026 (pdf - 11.3 Mio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "c9babed46bc25a905d065cec0671c3354bdf55afc9577e9333d06382e0f4bd2b",
+          "octets": 11894554,
+          "fichier": "ile-de-france/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+          "texte": "Arr&ecirc;té n&deg; IDF-2026-02-01-00001 portant publication de la liste des organismes de formation autorisés à mettre en &oelig;uvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale &ndash; 1er février 2026 - Abrogé (pdf - 311.3 kio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "c651479196bcf5e6b4e7a6e229c44a914b83ce594cd68069c92e35d36e259d54",
+          "octets": 318731,
+          "fichier": "ile-de-france/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf.txt",
+          "lignes": 480
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/recueil-idf-030-2025-04-recueil-des-actes-administratifs-special_du_11.04.2025-122-127-1.pdf",
+          "texte": "Arr&ecirc;té n&deg; IDF-2025-04-03-00009 portant publication de la liste des organismes de formation autorisés à mettre en oeuvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale - Abrogé - 03 avril 2025 (pdf - 4.2 Mio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "5c978b69db122f56bb0c013fb83baeac6d3b9729981f43dabc610825939b96d0",
+          "octets": 4366586,
+          "fichier": "ile-de-france/recueil-idf-030-2025-04-recueil-des-actes-administratifs-special_du_11.04.2025-122-127-1.p.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0007_periode_mai.pdf",
+          "texte": "Arr&ecirc;té n&deg; 2024-0007 portant publication de la liste des organismes de formation autorisés à mettre en oeuvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale - 15 juillet 2024 - Abrogé (pdf - 162 kio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "36aca53668fe9c1ca33f47cd1cd6bc446a8bc0a8e3b4ca5ed280d977a0c9c2ad",
+          "octets": 165878,
+          "fichier": "ile-de-france/arrete_2024-0007_periode_mai.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0006_periode_transitoire.pdf",
+          "texte": "Arr&ecirc;té 2024-0006 &Icirc;le-de-France portant publication de la liste des organismes de formation autorisés à mettre en oeuvre l’action de formation spécifique en matière d’hygiène alimentaire en restauration commerciale - Abrogé (pdf - 133.6 kio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "3fe1ecf5e2d978162732c59d85362ad0eeb1340332263975a605771c35865815",
+          "octets": 136842,
+          "fichier": "ile-de-france/arrete_2024-0006_periode_transitoire.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf",
+          "texte": "Liste des organismes de formation enregistrés en &Icirc;le-de-France valable jusqu’au 30 avril 2024 - Abrogé (pdf - 961.7 kio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "533cf03faf9b478be75122d1bda040c48addbe07ab2f25379bf8ee443f5acf2d",
+          "octets": 984817,
+          "fichier": "ile-de-france/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf.txt",
+          "lignes": 1780
+        },
+        {
+          "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/Guide_de_bonnes_pratiques_d_hygiene_des_associations_d_aide_alimentaire_cle45c982.pdf",
+          "texte": "Guide de bonnes pratiques d’hygiène de la distribution de produits alimentaires par les organismes caritatifs (pdf - 2.2 Mio)",
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/guide-de-bonnes-pratiques-d-hygiene-de-la-distribution-de-produits-alimentaires-a1088.html",
+          "sha256": "abda03fa6a3f770e45838070fb35e5e62870c43118e55a7d0163d0880091eca2",
+          "octets": 2287122,
+          "fichier": "ile-de-france/Guide_de_bonnes_pratiques_d_hygiene_des_associations_d_aide_alimentaire_cle45c982.pdf.txt",
+          "lignes": 6338
+        }
+      ],
+      "erreurs": [
+        "page 0"
+      ],
+      "nouveaux": 7
+    },
+    "corse": {
+      "region": "corse",
+      "site": "https://draaf.corse.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "titre": "Formation en hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/hygiene-alimentaire-r323.html",
+          "titre": "Hygiène alimentaire",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd.pdf",
+          "texte": "Arr&ecirc;té du 26 octobre 2026 publication liste des organismes autorises à mettre en oeuvre en matiere d hygiene alimentaire 1 (pdf - 1 Mio)",
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "0ab6e8b67641ddb382572e92b06f0b84b2db25777a553bdda5069a6d5878f7ec",
+          "octets": 1080847,
+          "fichier": "corse/arrete_signe_srfd.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd-2.pdf",
+          "texte": "Arr&ecirc;té du 26 octobre 2026 publication liste des organismes autorises à mettre en oeuvre en matiere d hygiene alimentaire 1 (pdf - 1 Mio)",
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "0ab6e8b67641ddb382572e92b06f0b84b2db25777a553bdda5069a6d5878f7ec",
+          "octets": 1080847,
+          "fichier": "corse/arrete_signe_srfd-2.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/liste_des_diplomes_hygiene_en_restauration_commerciale.pdf",
+          "texte": "liste arr&ecirc;tée par le ministère de l’agriculture",
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "c799890dcf01e3101355e42dbe89b43f380dfd226ef432af9e117ebb8220a3ef",
+          "octets": 104735,
+          "fichier": "corse/liste_des_diplomes_hygiene_en_restauration_commerciale.pdf.txt",
+          "lignes": 142
+        },
+        {
+          "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/annexe_1_demande_d_autorisation_a_dispenser_la_foramtion.pdf",
+          "texte": "Modèle de demande d’autorisation",
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "111005384737ca8495a8505320bdb0a6b746150bdf438c3a9e7bca6124ee2cae",
+          "octets": 407005,
+          "fichier": "corse/annexe_1_demande_d_autorisation_a_dispenser_la_foramtion.pdf.txt",
+          "lignes": 41
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 4
+    },
+    "bourgogne-franche-comte": {
+      "region": "bourgogne-franche-comte",
+      "site": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-r723.html",
+          "titre": "Formation à l’hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/cette-demarche-s-adresse-aux-organismes-de-a3734.html",
+          "titre": "Démarche pour l’enregistrement des organismes de formation souhaitant délivrer les formations hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/le-gaspillage-alimentaire-dans-la-restauration-commerciale-a3332.html",
+          "titre": "Le gaspillage alimentaire dans la restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/limiter-le-gaspillage-en-restauration-commerciale-r160.html",
+          "titre": "Limiter le gaspillage en restauration commerciale",
+          "date": null
+        }
+      ],
+      "documents": [],
+      "erreurs": [],
+      "nouveaux": 0
+    },
+    "centre-val-de-loire": {
+      "region": "centre-val-de-loire",
+      "site": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/",
+      "pages": [
+        {
+          "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1988.html",
+          "titre": "Formation en Hygiène Alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
+          "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/les-controles-paquet-hygiene-en-production-vegetale-a1537.html",
+          "titre": "Les contr&ocirc;les &laquo; paquet hygiène &raquo; en production végétale",
+          "date": null
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/arrete_26_344_du_22_octobre_2026.pdf",
+          "texte": "Arreté 26 344 du 22 octobre 2026 (pdf - 1.3 Mio)",
+          "page": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1988.html",
+          "sha256": "7e492fbb0b069b6a84c25e19a96ac175d7ef1626f9684545ebe0876ee1a3acaa",
+          "octets": 1322186,
+          "fichier": "centre-val-de-loire/arrete_26_344_du_22_octobre_2026.pdf.txt",
+          "lignes": 1
+        }
+      ],
+      "erreurs": [],
+      "nouveaux": 1
+    }
+  }
+}
