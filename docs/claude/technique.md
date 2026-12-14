@@ -636,3 +636,11 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - `GuideLinks` est toujours un `.jm-block`. Sans `flow`, posé après le conteneur de la page (qui finit par 48 px) : `marginTop: -38` ramène l'écart à 10 px. Avec `flow`, posé dans la colonne de blocs. Jamais dans un layout (il s'affichait avant la page).
 - Téléphone, barre du bas : toute barre fixée au-dessus devient une carte à 8 px d'elle avec une encoche autour du « + » (`globals.css`, `.fv-sticky` et classe `.jm-notch` réutilisable). Jason : « essaie toujours que ça épouse le + au maximum ».
 - La bande de 8 px sous la carte de l'en-tête reste transparente (choix de Jason du 01/12) ; seuls les éléments collants qui laissaient voir un jour (calendrier) ont été corrigés.
+
+## Droits des fonctions perdus au déménagement à Paris (14/12/2026)
+
+- Alertes Advisors 0028 / 0029 signalées par Jason : les 37 fonctions `SECURITY DEFINER` de `public` étaient appelables par `anon` et `authenticated` (`/rest/v1/rpc/...` avec la clé publique). Cause : le déménagement de la base à Paris (07/12) a recréé les fonctions avec les droits par défaut de Supabase ; les retraits des migrations 064, 120, 200 et 201 étaient perdus.
+- Migration `20261214_214` : EXECUTE retiré à `public`, `anon` et `authenticated` sur toutes ces fonctions, accordé à `service_role` ; `authenticated` garde seulement `is_admin()` (règles d'accès) et `increment_copy_count` (bouton Copier des modèles, client du membre). Les autres sont appelées par le serveur (clé service), pg_cron ou des déclencheurs. Essai à blanc avant (transaction annulée).
+- Droits par défaut : `alter default privileges for role postgres in schema public revoke execute on functions from public, anon`. **Une nouvelle fonction appelée par le client d'un membre doit avoir son `grant execute ... to authenticated` explicite ; une fonction appelée sans session (anon) aussi, à justifier.**
+- Advisors 0003 : règles `message_sends_own` et `message_moments_own` en `(select auth.uid())`.
+- Après tout futur déménagement ou restauration de la base : relancer les Advisors (sécurité et performance).
