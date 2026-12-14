@@ -187,7 +187,7 @@ async function region(slug, host) {
             d.ocr = imgs.length
           }
         }
-        if (!d.recueil && (texte.replace(/\s/g, '').length < 200 || cps(texte) < 3)) {
+        if (!d.recueil && (texte.replace(/\s/g, '').length < 200 || (cps(texte) < 3 && /liste|arr[eê]t|publication/i.test(`${d.url} ${d.texte}`) && !/decret|instruction|cahier|guide|demande|mod[eè]le|engagement|12_?fev/i.test(d.url)))) {
           execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
           const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
           texte = `${texte}\n\f\n${meilleurOcr(pages)}`
