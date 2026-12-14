@@ -109,7 +109,7 @@ async function region(slug, host) {
         texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
         // PDF scanné (image seule) : reconnaissance de caractères, 25 pages au plus
         if (texte.replace(/\s/g, '').length < 200) {
-          execFileSync('pdftoppm', ['-r', '200', '-l', '25', '-png', brut, `${brut}-p`])
+          execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
           const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
           texte = pages.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
           d.ocr = pages.length

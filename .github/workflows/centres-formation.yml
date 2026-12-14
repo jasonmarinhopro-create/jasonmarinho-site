@@ -29,7 +29,7 @@ jobs:
       - name: Relever
         run: |
           set -- $(head -1 .github/centres-trigger)
-          if [ "$1" = "draaf" ]; then node scripts/centres-draaf.mjs "${2:-}"; else node scripts/centres-formation.mjs "$1"; fi
+          if [ "$1" = "draaf" ]; then node scripts/centres-draaf.mjs "${2:-}" && node scripts/centres-rapprocher.mjs; elif [ "$1" = "rapprocher" ]; then node scripts/centres-rapprocher.mjs; else node scripts/centres-formation.mjs "$1"; fi
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"
