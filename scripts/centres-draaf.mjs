@@ -130,9 +130,17 @@ async function region(slug, host) {
         texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
         // PDF scanné (image seule) : reconnaissance de caractères, 25 pages au plus
         if (d.recueil) {
-          // Recueil : pages de l'arrêté de publication de la liste, et les 8 suivantes au plus
+          // Recueil : on suit le sommaire (« … hygiène alimentaire … Page N »), sinon on cherche la page de l'arrêté
           const pages = texte.split('\f')
-          const debut = pages.findIndex(pg => /hygi[eè]ne alimentaire/i.test(pg) && /organismes de formation (autoris|enregistr)/i.test(pg) && /arr[eê]t/i.test(pg))
+          let debut = -1
+          const som = pages.slice(0, 20).join('\n').split('\n')
+          for (let i = 0; i < som.length && debut < 0; i++) {
+            if (!/hygi[eè]ne alimentaire/i.test(som[i])) continue
+            const m = som.slice(i, i + 5).join(' ').match(/Page\s*(\d{1,4})/i)
+            if (m && Number(m[1]) > 1 && Number(m[1]) <= pages.length) debut = Number(m[1]) - 1
+          }
+          if (debut < 0) debut = pages.findIndex((pg, i) => i > 3 && /hygi[eè]ne alimentaire/i.test(pg) && /organismes|\bOF\b/i.test(pg) && /Article/i.test(pg))
+          d.page_recueil = debut < 0 ? null : debut + 1
           texte = debut < 0 ? '' : pages.slice(debut, debut + 9).join('\f')
           d.pages_gardees = debut < 0 ? 0 : Math.min(9, pages.length - debut)
           // Annexe scannée dans le recueil : reconnaissance de caractères sur ces pages seulement
@@ -157,6 +165,8 @@ async function region(slug, host) {
       else if (/\.(docx?|odt)$/i.test(nom)) { execFileSync('libreoffice', ['--headless', '--convert-to', 'txt:Text', '--outdir', '/tmp', brut]); texte = readFileSync(brut.replace(/\.[^.]+$/, '.txt'), 'utf8') }
       // Pas d'e-mail ni de téléphone dans ce qui est gardé
       texte = texte.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]').replace(/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b/g, '[tél]')
+      // En-tête de l'arrêté (numéro, date, objet) pour vérifier qu'on lit la liste la plus récente
+      d.entete = texte.split('\n').map(l => l.trim()).filter(l => l.length > 6 && /arr[eê]t|publication|liste|organismes|hygi[eè]ne|fait [àa]|\b20\d\d\b/i.test(l)).slice(0, 12).map(l => l.slice(0, 160))
       d.fichier = `${slug}/${nom}.txt`
       d.lignes = texte.split('\n').length
       mkdirSync(path.join(TEXTES, slug), { recursive: true })
