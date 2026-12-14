@@ -73,6 +73,18 @@ async function enregistrements(fichier) {
 const zonesOvh = new Set(await ovh('GET', '/domain/zone'))
 const absente = (zone) => { if (zonesOvh.has(zone)) return false; console.log(`${zone} : zone pas encore créée chez OVH, sautée`); return true }
 
+// Republier une zone (sa version servie par les serveurs OVH) : --rafraichir jasonmarinho.com
+const iR = process.argv.indexOf('--rafraichir')
+if (iR > 0) {
+  for (const zone of process.argv.slice(iR + 1)) {
+    if (absente(zone)) continue
+    console.log(zone, 'état :', JSON.stringify(await ovh('GET', `/domain/zone/${zone}/status`)))
+    await ovh('POST', `/domain/zone/${zone}/refresh`)
+    console.log(zone, ': zone republiée')
+  }
+  process.exit(0)
+}
+
 // Lecture seule : node ovh-dns.mjs --lister jasonmarinho.com (données DNS publiques)
 const iL = process.argv.indexOf('--lister')
 if (iL > 0) {
