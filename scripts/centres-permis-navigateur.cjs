@@ -11,7 +11,7 @@ const SORTIE = process.env.SORTIE || '/tmp/centres-permis'
 const URL0 = `https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=${CERTIF}`
 
 async function main() {
-  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] })
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'], protocolTimeout: 400000 })
   const p = await b.newPage()
   const xhr = []
   p.on('response', r => {
@@ -19,6 +19,16 @@ async function main() {
     if (/api|offre|recherche|json/i.test(u) && !/\.(js|css|png|svg|woff2?)(\?|$)/.test(u)) xhr.push(`${r.status()} ${u.slice(0, 200)}`)
   })
   p.setDefaultTimeout(240000)
+  if (process.env.FORMULAIRE) {
+    // Exploration : champs du formulaire de recherche (pour filtrer par région)
+    await p.goto('https://www.intercariforef.org/outils/recherche-offreinfo/formations/', { waitUntil: 'domcontentloaded', timeout: 240000 })
+    await new Promise(r => setTimeout(r, 8000))
+    const champs = await p.$$eval('form input, form select', es => es.map(e => ({ tag: e.tagName, name: e.name, type: e.type, options: e.tagName === 'SELECT' ? [...e.options].slice(0, 40).map(o => `${o.value}=${o.textContent.trim()}`) : undefined })))
+    fs.writeFileSync(`${SORTIE}-formulaire.json`, JSON.stringify({ url: p.url(), champs }, null, 2))
+    console.log(`Navigateur : ${champs.length} champ(s) de formulaire`)
+    await b.close()
+    return
+  }
   await p.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 240000 })
   await new Promise(r => setTimeout(r, 15000))
   const offres = new Map()
