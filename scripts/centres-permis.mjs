@@ -65,3 +65,64 @@ if (mode === 'explorer') {
   writeFileSync(path.join(DIR, 'permis-explorer.json'), JSON.stringify(ex, null, 2) + '\n')
   console.log('Écrit data/centres-formation/permis-explorer.json')
 }
+
+// ── Relevé : export officiel de la recherche (une ligne par session) ──
+if (mode === 'releve') {
+  const fsm = await import('node:fs')
+  let brut
+  try { brut = fsm.readFileSync('/tmp/centres-permis-export.csv') } catch { console.error('Export CSV absent : rien d\'écrit'); process.exit(1) }
+  const t0 = brut.toString('utf8')
+  const t = (t0.includes('�') ? brut.toString('latin1') : t0).replace(/^﻿/, '')
+  const coupe = l => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ';' && !q) { out.push(cur); cur = '' } else cur += ch } out.push(cur); return out.map(x => x.trim()) }
+  const lignes = t.split(/\r?\n/).filter(Boolean).map(coupe)
+  const tete = lignes[0].map(h => h.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase())
+  const col = re => tete.findIndex(h => re.test(h))
+  const C = { titre: col(/^INTITULE/), dep: col(/DEPARTEMENT/), ville: col(/^VILLE/), debut: col(/^DEBUT/), fin: col(/^FIN/), org: col(/ORGANISME/), form: col(/N. FORMATION/), action: col(/N. ACTION/), session: col(/N. SESSION/) }
+  if (C.org < 0 || C.dep < 0) { console.error('Colonnes inattendues dans l\'export'); process.exit(1) }
+  const sessions = lignes.slice(1).filter(r => r[C.org])
+  // Liste publique des organismes de formation (ministère du Travail) pour le SIRET
+  const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim()
+  const VIDES = new Set(['SAS', 'SARL', 'SA', 'EURL', 'SASU', 'ASSOCIATION', 'FORMATION', 'FORMATIONS', 'CENTRE', 'DE', 'DES', 'DU', 'LA', 'LE', 'LES', 'ET', 'EN', 'AU', 'AUX', 'D', 'L'])
+  const mots = s => norm(s).split(' ').filter(m => m.length >= 3 && !VIDES.has(m))
+  let parDep = new Map()
+  try {
+    const r = await fetch('https://www.monactiviteformation.emploi.gouv.fr/mon-activite-formation/public/listePubliqueOF?format=csv', { cache: 'no-store' })
+    const txt = await r.text()
+    const ls = txt.split(/\r?\n/).filter(Boolean)
+    const cut = l => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ';' && !q) { out.push(cur); cur = '' } else cur += ch } out.push(cur); return out }
+    const th = cut(ls[0])
+    const ci = re => th.findIndex(h => re.test(h))
+    const O = { nom: ci(/denomination/i), siret: ci(/siret/i), cp: ci(/code.?postal/i), ville: ci(/ville|commune/i), voie: ci(/voie|adresse/i) }
+    for (const l of ls.slice(1)) { const r2 = cut(l); const cp = (r2[O.cp] || '').trim().padStart(5, '0'); const dep = cp.startsWith('97') ? cp.slice(0, 3) : cp.slice(0, 2); if (!parDep.has(dep)) parDep.set(dep, []); parDep.get(dep).push({ nom: r2[O.nom], siret: r2[O.siret], cp, ville: r2[O.ville], voie: r2[O.voie] }) }
+  } catch { parDep = new Map() }
+  const organismes = new Map()
+  for (const r of sessions) {
+    const nom = r[C.org]
+    if (!organismes.has(nom)) organismes.set(nom, { nom, lieux: new Map(), formations: new Set(), sessions: 0, periodes: [] })
+    const o = organismes.get(nom)
+    const dep = (r[C.dep] || '').padStart(2, '0')
+    o.lieux.set(`${dep}|${r[C.ville]}`, { departement: dep, ville: r[C.ville] })
+    o.formations.add(r[C.form])
+    o.sessions++
+    o.periodes.push([r[C.debut], r[C.fin]])
+    o.intitule = o.intitule || r[C.titre]
+  }
+  const sortie = []
+  for (const o of organismes.values()) {
+    const lieux = [...o.lieux.values()]
+    // SIRET : même nom (au moins 60 % des mots) dans un des départements des sessions, un seul candidat
+    const mn = mots(o.nom)
+    const cands = lieux.flatMap(l => parDep.get(l.departement) || []).map(x => { const mx = new Set(mots(x.nom)); const ok = mn.filter(m => mx.has(m)).length; return { x, part: mn.length ? ok / mn.length : 0, inv: mx.size ? ok / mx.size : 0 } }).filter(c => c.part >= 0.6 && c.inv >= 0.5).sort((a, b) => b.part + b.inv - a.part - a.inv)
+    const sirets = new Set(cands.filter(c => c.part + c.inv === (cands[0]?.part + cands[0]?.inv)).map(c => c.x.siret))
+    const of = cands.length && sirets.size === 1 ? cands[0].x : null
+    sortie.push({
+      nom: o.nom, intitule: o.intitule, lieux, sessions: o.sessions,
+      formations: [...o.formations].map(n => ({ numero: n, fiche: `https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=${encodeURIComponent(n)}` })),
+      siret: of?.siret ?? null, nom_officiel: of?.nom ?? null, adresse: of ? `${of.voie || ''} ${of.cp} ${of.ville || ''}`.trim() : null,
+      personne_physique: /^(MONSIEUR|MADAME|M\.|MME)\b/i.test(of?.nom || o.nom),
+    })
+  }
+  sortie.sort((a, b) => b.sessions - a.sessions)
+  fsm.writeFileSync(path.join(DIR, 'permis-centres.json'), JSON.stringify({ releve: new Date().toISOString().slice(0, 10), source: { titre: 'Catalogue public des Carif-Oref, recherche par certification (Certif Info n° 87833), export CSV', url: 'https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833' }, certification: { titre: "Permis d'exploitation pour les loueurs de chambres d'hôtes", certificateur: "Ministère de l'Intérieur", url: CERTIF }, organismes: sortie }, null, 2) + '\n')
+  console.log(`Permis : ${sessions.length} session(s), ${sortie.length} organisme(s), ${sortie.filter(o => o.siret).length} avec SIRET`)
+}
