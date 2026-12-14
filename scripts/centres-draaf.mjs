@@ -26,6 +26,7 @@ const choix = (args.find(a => !a.startsWith('--')) || '').split(',').filter(Bool
 // l'arrêté « organismes de formation autorisés … hygiène alimentaire » sont gardées.
 export const EXTRA = {
   'auvergne-rhone-alpes': { pages: ['https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r336.html', 'https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/Hygiene-alimentaire-en'] },
+  'nouvelle-aquitaine': { recueils: ['https://www.prefectures-regions.gouv.fr/nouvelle-aquitaine/irecontenu/telechargement/139247/1015354/file/recueil-r75-2026-210-recueil-des-actes-administratifs.pdf'] },
   'provence-alpes-cote-d-azur': { recueils: ['https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/142260/1034204/file/Recueil-r93-2026-179_4 novembre 2026.pdf', 'https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf'] },
   'bourgogne-franche-comte': { recueils: ['https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/142156/1033508/file/recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf', 'https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/141665/1030186/file/recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf', 'https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/135308/990465/file/recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf'] },
   'hauts-de-france': { recueils: ['https://www.prefectures-regions.gouv.fr/hauts-de-france/irecontenu/telechargement/141315/1027944/file/Recueil n°388 du 28 septembre 2026.pdf', 'https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/137854/1006710/file/Recueil n°200 du 20 mai 2026 .pdf'] },
@@ -49,6 +50,15 @@ export const REGIONS = {
 
 const pause = ms => new Promise(r => setTimeout(r, ms))
 async function fetchRetry(url, binaire = false) {
+  const r = await fetchUne(encodeURI(decodeURI(url)), binaire)
+  // Recueils des préfectures : la même pièce répond parfois avec ou sans le nom de la région dans l'adresse
+  if (r.status === 404 && /prefectures-regions\.gouv\.fr/.test(url)) {
+    const alt = /\.gouv\.fr\/[a-z-]+\/irecontenu/.test(url) ? url.replace(/\.gouv\.fr\/[a-z-]+\/irecontenu/, '.gouv.fr/irecontenu') : null
+    if (alt) { const r2 = await fetchUne(encodeURI(decodeURI(alt)), binaire); if (r2.status === 200) return r2 }
+  }
+  return r
+}
+async function fetchUne(url, binaire) {
   for (let essai = 1; essai <= 4; essai++) {
     await pause(500)
     try {
@@ -70,7 +80,7 @@ function liens(html, base) {
   }
   return out
 }
-const SUJET = /hygi[eè]ne|restauration commerciale/i
+const SUJET = /hygi[eè]ne|restauration commerciale|organismes de formation autoris/i
 const DOC = /\.(pdf|xlsx?|ods|odt|docx?)(\?|$)/i
 const LISTE = /liste|arr[eê]t|autoris|organismes|dispensateur|_of_|of_|habilit/i
 
@@ -125,6 +135,13 @@ async function region(slug, host) {
           const debut = pages.findIndex(pg => /hygi[eè]ne alimentaire/i.test(pg) && /organismes de formation (autoris|enregistr)/i.test(pg) && /arr[eê]t/i.test(pg))
           texte = debut < 0 ? '' : pages.slice(debut, debut + 9).join('\f')
           d.pages_gardees = debut < 0 ? 0 : Math.min(9, pages.length - debut)
+          // Annexe scannée dans le recueil : reconnaissance de caractères sur ces pages seulement
+          if (debut >= 0 && (texte.match(/\b\d{5}\b/g) || []).length < 8) {
+            execFileSync('pdftoppm', ['-r', '300', '-f', String(debut + 1), '-l', String(debut + 9), '-png', brut, `${brut}-r`])
+            const imgs = execFileSync('bash', ['-c', `ls ${brut}-r*.png 2>/dev/null | sort`]).toString().trim().split('\n').filter(Boolean)
+            texte = imgs.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+            d.ocr = imgs.length
+          }
         }
         if (!d.recueil && texte.replace(/\s/g, '').length < 200) {
           execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
