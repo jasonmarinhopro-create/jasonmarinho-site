@@ -28,8 +28,25 @@ async function main() {
     await Promise.all([p.waitForNetworkIdle({ timeout: 30000 }).catch(() => null), suivant[0].click()])
   }
   const texte = (await p.evaluate(() => document.body.innerText)).split('\n').filter(Boolean).slice(0, 80)
-  fs.writeFileSync('/tmp/centres-permis-offres.json', JSON.stringify({ offres: [...offres.values()], xhr: xhr.slice(0, 40), texte }, null, 2))
-  console.log(`Navigateur : ${offres.size} fiche(s) d'offre trouvée(s), ${xhr.length} appel(s) réseau notés`)
+  // Export officiel de la recherche (bouton « Exporter en CSV ») : toutes les sessions d'un coup
+  await p.goto(URL0, { waitUntil: 'networkidle2', timeout: 90000 })
+  const dl = '/tmp/centres-permis-export'
+  fs.mkdirSync(dl, { recursive: true })
+  const cdp = await p.target().createCDPSession()
+  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dl })
+  const bouton = (await p.$$('a, button')).length ? await p.evaluateHandle(() => [...document.querySelectorAll('a, button')].find(e => /exporter en csv/i.test(e.innerText))) : null
+  let csv = null
+  if (bouton && (await bouton.evaluate(e => !!e))) {
+    await bouton.evaluate(e => e.click())
+    for (let i = 0; i < 60 && !csv; i++) {
+      await new Promise(r => setTimeout(r, 1000))
+      const f = fs.readdirSync(dl).find(n => /\.csv$/i.test(n))
+      if (f && !/crdownload/.test(f)) csv = fs.readFileSync(`${dl}/${f}`)
+    }
+  }
+  if (csv) fs.writeFileSync('/tmp/centres-permis-export.csv', csv)
+  fs.writeFileSync('/tmp/centres-permis-offres.json', JSON.stringify({ offres: [...offres.values()], xhr: xhr.slice(0, 40), texte, export_csv: csv ? csv.toString().split('\n').length : 0 }, null, 2))
+  console.log(`Navigateur : ${offres.size} fiche(s) d'offre trouvée(s), export CSV : ${csv ? csv.toString().split('\n').length + ' ligne(s)' : 'absent'}`)
   await b.close()
 }
 
