@@ -15,9 +15,21 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'data/centres-formation/draaf')
+// Textes lus : hors du dépôt (public), seulement pour le rapprochement du même passage
+export const TEXTES = '/tmp/centres-textes'
 const args = process.argv.slice(2)
 const aBlanc = args.includes('--a-blanc')
 const choix = (args.find(a => !a.startsWith('--')) || '').split(',').filter(Boolean)
+
+// Pages de départ et recueils des actes administratifs (préfecture de région) quand
+// la DRAAF ne met pas la liste en lien direct. Recueil : seules les pages de
+// l'arrêté « organismes de formation autorisés … hygiène alimentaire » sont gardées.
+export const EXTRA = {
+  'auvergne-rhone-alpes': { pages: ['https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r336.html', 'https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/Hygiene-alimentaire-en'] },
+  'provence-alpes-cote-d-azur': { recueils: ['https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/142260/1034204/file/Recueil-r93-2026-179_4 novembre 2026.pdf', 'https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf'] },
+  'bourgogne-franche-comte': { recueils: ['https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/142156/1033508/file/recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf', 'https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/141665/1030186/file/recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf', 'https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/135308/990465/file/recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf'] },
+  'hauts-de-france': { recueils: ['https://www.prefectures-regions.gouv.fr/hauts-de-france/irecontenu/telechargement/141315/1027944/file/Recueil n°388 du 28 septembre 2026.pdf', 'https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/137854/1006710/file/Recueil n°200 du 20 mai 2026 .pdf'] },
+}
 
 export const REGIONS = {
   'auvergne-rhone-alpes': 'draaf.auvergne-rhone-alpes.agriculture.gouv.fr',
@@ -66,7 +78,7 @@ async function region(slug, host) {
   const base = `https://${host}/`
   const res = { region: slug, site: base, pages: [], documents: [], erreurs: [] }
   // 1. Pages du site qui parlent de la formation (moteur de recherche SPIP)
-  const candidates = new Map()
+  const candidates = new Map((EXTRA[slug]?.pages ?? []).map(u => [u, 'Hygiène alimentaire en restauration commerciale']))
   for (const q of ['hygiène alimentaire restauration commerciale', 'formation hygiène alimentaire', 'restauration commerciale']) {
     const r = await fetchRetry(`${base}spip.php?page=recherche&recherche=${encodeURIComponent(q)}`)
     if (r.status !== 200 || !r.body) { res.erreurs.push(`recherche ${r.status}`); continue }
@@ -84,18 +96,17 @@ async function region(slug, host) {
     const date = (r.body.match(/(?:mis[e]? à jour|publi[ée]+|modifi[ée]+)[^0-9]{0,40}(\d{1,2}[\/ .-](?:\d{1,2}|[a-zéû]+)[\/ .-]\d{4})/i) || [])[1] || null
     res.pages.push({ url: u, titre, date })
     for (const l of liens(r.body, u)) {
-      if (DOC.test(l.url) && SUJET.test(titre + ' ' + r.body.slice(0, 4000)) && !res.documents.some(d => d.url === l.url)) res.documents.push({ url: l.url, texte: l.texte, page: u })
+      if ((DOC.test(l.url) || /\/IMG\/|liste des organismes/i.test(`${l.url} ${l.texte}`)) && SUJET.test(titre + ' ' + r.body.slice(0, 4000)) && !res.documents.some(d => d.url === l.url)) res.documents.push({ url: l.url, texte: l.texte, page: u })
       else if (l.url.startsWith(base) && SUJET.test(l.texte) && !DOC.test(l.url) && !vus.has(l.url) && file.length < 10) file.push([l.url, l.texte])
     }
   }
+  for (const u of EXTRA[slug]?.recueils ?? []) res.documents.unshift({ url: u, texte: `Recueil des actes administratifs : ${decodeURIComponent(u.split('/').pop())}`, page: null, recueil: true })
   // 3. Téléchargement et texte des documents (les plus récents d'abord, 8 au plus)
   // Priorité : listes et arrêtés de publication récents ; formulaires, guides et textes généraux en dernier
   const annee = d => Math.max(0, ...((`${d.url} ${d.texte}`).match(/20\d\d/g) || []).map(Number))
   const score = d => { const t = `${d.url} ${d.texte}`; return annee(d) + (LISTE.test(t) ? 3 : 0) + (/publication|liste des (of|organismes)/i.test(t) ? 3 : 0) - (/demande|mod[eè]le|engagement|guide|dipl[oô]me|cahier|bilan|attestation|gaspillage|gbph/i.test(t) ? 10 : 0) }
-  res.documents.sort((a, b) => score(b) - score(a))
-  const dossier = path.join(OUT, slug)
-  mkdirSync(dossier, { recursive: true })
-  for (const d of res.documents.slice(0, 8)) {
+  res.documents.sort((a, b) => (b.recueil ? 1 : 0) - (a.recueil ? 1 : 0) || score(b) - score(a))
+  for (const d of res.documents.slice(0, 10)) {
     const r = await fetchRetry(d.url, true)
     if (r.status !== 200 || !r.body) { d.statut = r.status; continue }
     d.sha256 = createHash('sha256').update(r.body).digest('hex')
@@ -108,18 +119,31 @@ async function region(slug, host) {
       if (/\.pdf$/i.test(nom)) {
         texte = execFileSync('pdftotext', ['-layout', brut, '-'], { maxBuffer: 64e6 }).toString()
         // PDF scanné (image seule) : reconnaissance de caractères, 25 pages au plus
-        if (texte.replace(/\s/g, '').length < 200) {
+        if (d.recueil) {
+          // Recueil : pages de l'arrêté de publication de la liste, et les 8 suivantes au plus
+          const pages = texte.split('\f')
+          const debut = pages.findIndex(pg => /hygi[eè]ne alimentaire/i.test(pg) && /organismes de formation (autoris|enregistr)/i.test(pg) && /arr[eê]t/i.test(pg))
+          texte = debut < 0 ? '' : pages.slice(debut, debut + 9).join('\f')
+          d.pages_gardees = debut < 0 ? 0 : Math.min(9, pages.length - debut)
+        }
+        if (!d.recueil && texte.replace(/\s/g, '').length < 200) {
           execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
           const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
-          texte = pages.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', '6'], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+          const ocr = psm => pages.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', psm], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+          texte = ocr('6')
+          // Tableau mal lu (peu de codes postaux) : mise en page automatique avec détection de l'orientation
+          if ((texte.match(/\b\d{5}\b/g) || []).length < 8) { const t2 = ocr('1'); if ((t2.match(/\b\d{5}\b/g) || []).length > (texte.match(/\b\d{5}\b/g) || []).length) texte = t2 }
           d.ocr = pages.length
         }
       }
       else if (/\.(xlsx?|ods)$/i.test(nom)) texte = execFileSync('python3', ['-c', 'import sys,pandas as p\nfor n,f in p.read_excel(sys.argv[1],sheet_name=None).items():\n print("## "+str(n));print(f.to_csv(sep="|",index=False))', brut], { maxBuffer: 64e6 }).toString()
       else if (/\.(docx?|odt)$/i.test(nom)) { execFileSync('libreoffice', ['--headless', '--convert-to', 'txt:Text', '--outdir', '/tmp', brut]); texte = readFileSync(brut.replace(/\.[^.]+$/, '.txt'), 'utf8') }
+      // Pas d'e-mail ni de téléphone dans ce qui est gardé
+      texte = texte.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail]').replace(/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b/g, '[tél]')
       d.fichier = `${slug}/${nom}.txt`
       d.lignes = texte.split('\n').length
-      writeFileSync(path.join(OUT, d.fichier), texte)
+      mkdirSync(path.join(TEXTES, slug), { recursive: true })
+      writeFileSync(path.join(TEXTES, d.fichier), texte)
     } catch (e) { d.extraction = String(e).slice(0, 120) }
   }
   return res

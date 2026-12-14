@@ -6,6 +6,7 @@
 // Écrit data/centres-formation/hygiene-centres.json. Journal : nombres seulement.
 //   node scripts/centres-rapprocher.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+const TEXTES = '/tmp/centres-textes' // écrit par scripts/centres-draaf.mjs dans le même passage
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -45,29 +46,41 @@ console.log(`Liste publique des OF : ${rangs.length} organismes, ${parCp.size} c
 
 // 2. Arrêtés régionaux les plus récents
 const index = JSON.parse(readFileSync(path.join(DIR, 'draaf/index.json'), 'utf8'))
+const BRUIT = /DRAAF|DRIAAF|DREETS|Adresse postale|Si[eè]ge ?:|Site (de )?[A-Z]|pr[ée]fecture|t[ée]l[ée]recours|tribunal administratif/i
 const EXCLU = /decret|instruction|12_?fev|cahier|demande|engagement|gbph|guide|note_de_service|livret|bda_|diplome|scenario|annexe|presentation|protocole|gaspillage|ddcspp/i
 const sortie = { releve: new Date().toISOString().slice(0, 10), source_of: { titre: 'Liste publique des organismes de formation (ministère du Travail)', url: 'https://www.data.gouv.fr/fr/datasets/582c8978c751df788ec0bb7e/' }, regions: {} }
-let total = 0, aVerif = 0
-for (const [region, x] of Object.entries(index.regions)) {
-  const doc = (x.documents || []).find(d => d.fichier && !EXCLU.test(d.url) && /arr[eê]t|liste/i.test(`${d.url} ${d.texte}`) && (d.lignes || 0) > 30)
-  if (!doc) { sortie.regions[region] = { source: null, centres: [], a_verifier: [] }; continue }
-  const lignes = readFileSync(path.join(DIR, 'draaf', doc.fichier), 'utf8').split('\n')
+function analyser(lignes) {
   const centres = new Map(), douteux = []
   lignes.forEach((l, i) => {
+    if (BRUIT.test(l)) return
     for (const m of l.matchAll(/\b(\d{5})\b/g)) {
       const cp = m[1]
       if (!parCp.has(cp)) continue
-      const zone = [lignes[i - 1] || '', l, lignes[i + 1] || ''].join(' ')
+      const zone = [lignes[i - 2] || '', lignes[i - 1] || '', l, lignes[i + 1] || '', lignes[i + 2] || ''].join(' ')
       const mz = new Set(mots(zone))
       const cands = parCp.get(cp).map(r => { const mn = mots(r[C.nom]); const ok = mn.filter(w => mz.has(w)).length; return { r, ok, part: mn.length ? ok / mn.length : 0 } }).filter(c => c.ok >= 1 && c.part >= 0.6).sort((a, b) => b.part - a.part || b.ok - a.ok)
-      const siretsDistincts = new Set(cands.filter(c => c.part === cands[0]?.part).map(c => c.r[C.siret]))
+      const siretsDistincts = new Set(cands.filter(c => c.part === cands[0]?.part && c.ok === cands[0]?.ok).map(c => c.r[C.siret]))
       if (cands.length && siretsDistincts.size === 1) {
-        const r = cands[0].r
-        centres.set(r[C.siret], { nom: r[C.nom].trim(), siret: r[C.siret], adresse: C.voie >= 0 ? (r[C.voie] || '').trim() : '', code_postal: cp, ville: C.ville >= 0 ? (r[C.ville] || '').trim() : '', confiance: Math.round(cands[0].part * 100) })
+        const r = cands[0].r, nom = r[C.nom].trim()
+        if (!centres.has(r[C.siret])) centres.set(r[C.siret], { nom, siret: r[C.siret], adresse: C.voie >= 0 ? (r[C.voie] || '').trim() : '', code_postal: cp, ville: C.ville >= 0 ? (r[C.ville] || '').trim() : '', confiance: Math.round(cands[0].part * 100), personne_physique: /^(MONSIEUR|MADAME|M\.|MME)\b/i.test(nom) })
       } else if (l.trim().length > 8) douteux.push({ code_postal: cp, texte_lu: l.trim().slice(0, 140), candidats: cands.slice(0, 3).map(c => c.r[C.nom]) })
     }
   })
-  sortie.regions[region] = { source: { url: doc.url, page: doc.page, intitule: doc.texte, sha256: doc.sha256, ocr: !!doc.ocr }, centres: [...centres.values()].sort((a, b) => a.code_postal.localeCompare(b.code_postal)), a_verifier: douteux }
+  return { centres, douteux }
+}
+let total = 0, aVerif = 0
+for (const [region, x] of Object.entries(index.regions)) {
+  // Document le plus récent qui donne au moins 5 organismes ; sinon le meilleur
+  const eligibles = (x.documents || []).filter(d => d.fichier && existsSync(path.join(TEXTES, d.fichier)) && !EXCLU.test(d.url.replace(/Recueil.*$/i, '')) && (d.recueil || /arr[eê]t|liste/i.test(`${d.url} ${d.texte}`)) && (d.lignes || 0) > 30)
+  let meilleur = null
+  for (const d of eligibles) {
+    const r = analyser(readFileSync(path.join(TEXTES, d.fichier), 'utf8').split('\n'))
+    if (!meilleur || r.centres.size > meilleur.r.centres.size) meilleur = { d, r }
+    if (r.centres.size >= 5) { meilleur = { d, r }; break }
+  }
+  if (!meilleur) { sortie.regions[region] = { source: null, centres: [], a_verifier: [] }; console.log(`${region} : aucune liste lisible`); continue }
+  const { d: doc, r: { centres, douteux } } = meilleur
+  sortie.regions[region] = { source: { url: doc.url, page: doc.page, intitule: doc.texte, sha256: doc.sha256, ocr: !!doc.ocr, recueil: !!doc.recueil }, centres: [...centres.values()].sort((a, b) => a.code_postal.localeCompare(b.code_postal)), a_verifier: douteux }
   total += centres.size; aVerif += douteux.length
   console.log(`${region} : ${centres.size} organisme(s) retrouvé(s), ${douteux.length} ligne(s) à vérifier`)
 }
