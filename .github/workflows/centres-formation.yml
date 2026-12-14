@@ -1,0 +1,31 @@
+# Relevé des centres de formation (permis d'exploitation, hygiène, premiers
+# secours) pour /formations-obligatoires-hote (14/12/2026). Push de
+# .github/centres-trigger sur claude/** : 1re ligne = le mode (« explorer »).
+# Le résultat (données publiques) est enregistré dans la branche.
+name: Centres de formation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/centres-trigger']
+
+permissions:
+  contents: write
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Relever
+        run: node scripts/centres-formation.mjs "$(head -1 .github/centres-trigger)"
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/centres-formation
+          git commit -m "data: relevé des centres de formation" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
