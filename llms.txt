@@ -61,6 +61,8 @@ Jason Marinho est un expert en location courte durée (LCD) basé en France. Il 
 
 ## Ressources gratuites
 
+- [Formations obligatoires pour hôtes](https://guidhote.fr/formations-obligatoires-hote): Permis d'exploitation, hygiène pour la table d'hôtes, premiers secours, incendie : ce qui est obligatoire, durée, validité, sources officielles
+- [Permis d'exploitation chambres d'hôtes](https://guidhote.fr/formations-obligatoires-hote/permis-exploitation-chambres-hotes): Formation de 7 heures, valable 10 ans, obligatoire pour servir de l'alcool en chambres d'hôtes
 - [Gabarits de messages](https://guidhote.fr/services/gabarits-messages): Templates de messages pour hôtes (check-in, check-out, relances...)
 
 ## Simulateurs gratuits

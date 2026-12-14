@@ -30,7 +30,7 @@ const COLONNES = [
     ['/chiffres', 'La visibilité en chiffres'],
   ], plus: ['https://app.guidhote.fr/ouverture', 'Mon espace pro →'] },
   { titre: 'Ressources', liens: [
-    ['/blog', 'Blog LCD'], ['/services/guides-lcd', 'Guides LCD'], ['/services/formations', 'Formations'],
+    ['/blog', 'Blog LCD'], ['/services/guides-lcd', 'Guides LCD'], ['/services/formations', 'Formations'], ['/formations-obligatoires-hote', 'Formations obligatoires'],
     ['/services/actualites', 'Actualités LCD'], ['/services/entre-hotes', 'Questions & réponses'], ['/lexique-lcd', 'Lexique LCD'],
     ['/partenaires', 'Partenaires'], ['/sos-hote', 'SOS Hôte (urgences)'],
   ] },

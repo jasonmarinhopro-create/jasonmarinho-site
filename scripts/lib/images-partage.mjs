@@ -61,6 +61,7 @@ function rubrique(f) {
   if (f.startsWith('qui-suis-je')) return ['Qui suis-je', 'Co-fondateur de Driing']
   if (f.startsWith('photographe-hotel')) return ['Photographe pour hôtel', 'Contact direct, sans commission']
   if (f.startsWith('pour-qui')) return ['Pour qui', 'Pros, formations et outils pour la LCD']
+  if (f.startsWith('formations-obligatoires-hote')) return ['Formations obligatoires', 'Le guide des hôtes, sources officielles']
   if (f.startsWith('sos-hote')) return ['SOS hôte', 'Le guide d’urgence des hôtes']
   if (f.startsWith('tarifs')) return ['Tarifs', 'Pros, formations et outils pour la LCD']
   if (f.startsWith('investir')) return ['Investir en LCD', 'Pros, formations et outils pour la LCD']

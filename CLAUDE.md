@@ -99,6 +99,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 | `responsive.md` | **Ouvert le 20/11/2026** : règles responsive (grilles `minmax(0,1fr)`, tableaux, textes longs, `.dash-main` qui coupe), outil d'audit `scripts/audit-responsive.mjs` (site en local, dashboard par le workflow « Audit responsive » en lecture seule), état des lieux et liste à suivre pour toute nouveauté |
 | `formations.md` | **Refonte du 23/11/2026** : format des leçons (blocs `:::bref`, `:::quiz`, `:::action`…), questions, actions avec rappel, révision à 7 jours, attestation, gabarit testé, faits vérifiés (frais Airbnb 15,5 %), état de la conversion des formations |
 | `passage-2027.md` | **Préparé le 19/11/2026** : passage des pages datées 2026 à 2027 (206 pages par famille, `scripts/rapport-annee.mjs`), réglage `ANNEE_TARIFS` de la taxe de séjour, calendrier de la bascule de janvier |
+| `formations-obligatoires.md` | **Ouvert le 14/12/2026** : guide public des formations obligatoires pour hôtes (`/formations-obligatoires-hote`, groupe « Apprendre », pas dans Annuaires), faits vérifiés et sources, référencement gratuit des centres de formation, pages région et département à venir |
 
 Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 

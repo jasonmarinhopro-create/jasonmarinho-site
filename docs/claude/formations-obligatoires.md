@@ -1,0 +1,34 @@
+# Formations obligatoires pour hôtes (chantier ouvert le 14/12/2026)
+
+Partie de la documentation interne (index : CLAUDE.md à la racine).
+
+## Décisions de Jason (14/12/2026)
+
+- **Pas dans « Annuaires »** : les annuaires sont réservés aux pros qui travaillent pour l'hôte (photo, ménage, dépannage, un jour conciergeries). Les formations vont dans le groupe **« Apprendre »** du menu (`nav.js`, ordinateur et mobile), sous « Formations LCD », et dans la colonne « Ressources » du pied de page (`scripts/lib/footer-html.mjs`, puis `node scripts/build-footer.mjs`).
+- **Adresse** : `/formations-obligatoires-hote` (page principale) et une fiche par formation dessous. Distincte de `/services/formations` (les formations de Jason dans l'app).
+- **Centres de formation** : référencement **gratuit**, sans affiliation, pour la visibilité et la crédibilité du projet. Pas de Gîtes de France. Oui aux CCI, à l'UMIH, aux chambres d'agriculture, à la Croix-Rouge et à la Protection civile, aux organismes privés agréés. Chercher un maximum de centres fiables, bien notés sur Google. **Règle : rien sans source officielle** (liste de préfecture, DRAAF, Carif-Oref, site de l'organisme). Les contacter plus tard (vouvoiement, accord de Jason avant tout envoi).
+- **Pages par région, puis par département** : d'accord, à condition d'avoir des informations réelles (pas de page vide).
+
+## Pages en ligne
+
+- `formations-obligatoires-hote/index.html` : tableau récapitulatif, « Suis-je concerné ? », permis, hygiène, premiers secours, incendie, où se former, financement, FAQ (FAQPage + BreadcrumbList).
+- `formations-obligatoires-hote/permis-exploitation-chambres-hotes/index.html` : la fiche du permis.
+- Générées une fois par un script de session (pas de générateur dans le dépôt) : on les modifie à la main.
+- Images de partage : rubrique « Formations obligatoires » ajoutée dans `scripts/lib/images-partage.mjs`.
+
+## Faits vérifiés (recherche du 14/12/2026)
+
+L'environnement de Claude ne joint pas economie.gouv.fr, service-public.fr ni legifrance.gouv.fr (ENOTFOUND) : faits relevés dans les extraits de recherche web. À relire page par page si un workflow ou un navigateur peut les ouvrir.
+
+- **Permis d'exploitation « loueur de chambres d'hôtes »** : obligatoire pour servir de l'alcool (hébergement ou table d'hôtes) ; 7 heures en une journée ; valable 10 ans ; mise à jour des connaissances pour le prolonger (durée de 6 h citée pour les permis en général, non confirmée pour les chambres d'hôtes : ne pas l'écrire) ; Cerfa 14407 ; il faut aussi la petite licence restaurant ou la licence restaurant ; boissons sans alcool libres. Organismes agréés par arrêté du ministre de l'Intérieur pour 5 ans, listes publiées par chaque préfecture (pas de liste nationale). Aucun prix officiel. Sources : economie.gouv.fr « chambre-hotes-regles », Code de la santé publique R3332-4 et suivants, entreprises.gouv.fr, préfecture de Meurthe-et-Moselle (agrément), liste de Haute-Corse.
+- **Hygiène alimentaire (14 h minimum, décret 2011-731)** : table d'hôtes dispensée si elle remplit toutes les conditions (complément de l'hébergement, menu unique et produits du terroir, table familiale, couverts limités à la capacité d'hébergement). Organismes enregistrés par la DRAAF (répertoire « ROFHYA » par région). Aucune durée de validité trouvée. Instruction DGAL 2026-185 du 03/04/2026 pas encore lue.
+- **Premiers secours (PSC, ex-PSC1)** : conseillé, aucune obligation trouvée ; environ une journée ; associations agréées de sécurité civile et organismes publics habilités par le préfet. Prix : sources contradictoires, ne rien afficher.
+- **Incendie** : jusqu'à 15 personnes, règles des habitations ; au-delà, ERP de 5e catégorie ; chambre d'hôtes = 5 chambres et 15 personnes au plus ; aucune formation obligatoire trouvée.
+- **Financement** : CPF si la formation est sur Mon Compte Formation ; FAF pour les indépendants (le fonds dépend de l'activité, aucun texte trouvé qui rattache le loueur de chambres d'hôtes à un fonds précis). Les OPCO financent les salariés, pas les hôtes.
+
+## Suite (ordre validé par Jason)
+
+1. Fait le 14/12/2026 : page principale, fiche permis, menu, pied de page, sitemap, llms.txt, images de partage.
+2. Fiches hygiène, premiers secours, incendie ; liens depuis `/pour-qui/chambres-dhotes`, `/pour-qui/gites` et les articles du blog cités.
+3. Relevé des centres : listes de préfecture (permis), DRAAF (hygiène), Carif-Oref, CCI, UMIH Formation, chambres d'agriculture, Croix-Rouge, Protection civile. Les sites officiels ne répondent pas depuis l'environnement de Claude : passer par un workflow GitHub (comme la taxe de séjour) ou ouvrir le réseau. Notes Google : Google Places, sous le plafond de 900 appels par mois (`takePlacesCall`).
+4. Pages région (13 en métropole) puis département (seulement avec 2 ou 3 centres vérifiés au moins) ; e-mail de référencement aux centres, avec l'accord de Jason.
