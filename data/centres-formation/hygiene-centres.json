@@ -27,7 +27,7 @@
               "ARRÊTE n° 2026/06-36",
               "MODIFIANT L'ARRÊTÉ N° 2026/02-15 DU 11 FÉVRIER 2026 PORTANT PUBLICATION"
             ],
-            "ajouts": 1
+            "ajouts": 2
           }
         ]
       },
@@ -42,6 +42,51 @@
           "personne_physique": false
         },
         {
+          "nom": "H.S.A. CONSEIL ET FORMATION",
+          "siret": "97802739900010",
+          "adresse": "4  CLOS DU PRE DE L'ETANG",
+          "code_postal": "01750",
+          "ville": "REPLONGES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ESRP La Mothe ASSOCIATION MARIE ANGE CARLOTTI",
+          "siret": "83508624000016",
+          "adresse": "La Mothe  LOUROUX HODEMENT",
+          "code_postal": "03190",
+          "ville": "LOUROUX HODEMENT",
+          "confiance": 80,
+          "personne_physique": false
+        },
+        {
+          "nom": "LEXOM",
+          "siret": "51086927400066",
+          "adresse": "155 AV RENE PRIVAT",
+          "code_postal": "07000",
+          "ville": "PRIVAS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "AGRO CONSULT' SUD",
+          "siret": "79336822600015",
+          "adresse": "PLACE DU CHATEAU 115",
+          "code_postal": "07400",
+          "ville": "ALBA LA ROMAINE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "QHSE CONCEPT",
+          "siret": "50187658500016",
+          "adresse": "VILLAGE D'ENTREPRISES ZA DU ROZIER-COREN",
+          "code_postal": "15100",
+          "ville": "ST FLOUR",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "ALORS FORMATION",
           "siret": "84094101700047",
           "adresse": "40 RUE FERDINAND DE LESSEPS",
@@ -51,11 +96,38 @@
           "personne_physique": false
         },
         {
+          "nom": "Madame SELOME CECILE ATINSOUNON",
+          "siret": "90295573100010",
+          "adresse": "28  RUE DES 3 CAPITAINES",
+          "code_postal": "26400",
+          "ville": "CREST",
+          "confiance": 75,
+          "personne_physique": true
+        },
+        {
           "nom": "FAC'HYGIENE",
           "siret": "51455755200015",
           "adresse": "13 ALLEE PIERRE LOTI",
           "code_postal": "26700",
           "ville": "PIERRELATTE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "TDMR",
+          "siret": "94930949600030",
+          "adresse": "34 T AVENUE MARIE REYNOARD",
+          "code_postal": "38100",
+          "ville": "GRENOBLE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "LABOQUALI",
+          "siret": "81248125700036",
+          "adresse": "17 B CHE DE LA DHUY",
+          "code_postal": "38240",
+          "ville": "MEYLAN",
           "confiance": 100,
           "personne_physique": false
         },
@@ -96,6 +168,42 @@
           "personne_physique": false
         },
         {
+          "nom": "FOREZ INSERTION FORMATION CONSEIL",
+          "siret": "79080053600068",
+          "adresse": "2 RUE DU MOULIN PAILLASSON",
+          "code_postal": "42300",
+          "ville": "ROANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "MIRADO COMPETENCES",
+          "siret": "98307220800025",
+          "adresse": "1  RUE FRANCOIS POUTIGNAT",
+          "code_postal": "42300",
+          "ville": "ROANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "JRT FORMATION",
+          "siret": "84386691400016",
+          "adresse": "228 PLACE DES TILLEULS",
+          "code_postal": "42380",
+          "ville": "ABOEN",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CENTRE NATIONAL DE FORMATIONS",
+          "siret": "91484777700028",
+          "adresse": "17  AVENUE DE L'INDUSTRIE",
+          "code_postal": "42390",
+          "ville": "VILLARS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "WESFORD CLERMONT-FERRAND",
           "siret": "51941211800043",
           "adresse": "20 RUE BARRIERE DE JAUDE CARRE JAUDE",
@@ -108,6 +216,15 @@
           "nom": "C.R.E.F.A.D. AUVERGNE",
           "siret": "34963817100034",
           "adresse": "65 BOULEVARD COTE BLATIN L'ECHAPPEE BELLE",
+          "code_postal": "63000",
+          "ville": "CLERMONT FERRAND",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "SARL H C CONSEIL",
+          "siret": "42924994900075",
+          "adresse": "6 PLACE DE REGENSBURG",
           "code_postal": "63000",
           "ville": "CLERMONT FERRAND",
           "confiance": 100,
@@ -142,6 +259,24 @@
           "personne_physique": false
         },
         {
+          "nom": "TERANA",
+          "siret": "13002163700017",
+          "adresse": "20 RUE AIME RUDEL - BP 42 SITE DE MARMILHAT",
+          "code_postal": "63370",
+          "ville": "LEMPDES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "REFORMATION",
+          "siret": "90386038500017",
+          "adresse": "4 RUE DE LA REPUBLIQUE",
+          "code_postal": "69001",
+          "ville": "LYON 01",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "LYON FORMATIONS",
           "siret": "80523524900036",
           "adresse": "01 PLACE GENSOUL",
@@ -156,6 +291,15 @@
           "adresse": "18 rue des remparts d'Ainay",
           "code_postal": "69002",
           "ville": "LYON 02",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "AIDORESTO",
+          "siret": "89534079200012",
+          "adresse": "129 RUE SERVIENT TOUR PART DIEU",
+          "code_postal": "69003",
+          "ville": "LYON 03",
           "confiance": 100,
           "personne_physique": false
         },
@@ -187,6 +331,24 @@
           "personne_physique": false
         },
         {
+          "nom": "OPTIMIZ CONSULTING",
+          "siret": "97802591400018",
+          "adresse": "12  RUE DE LA PART-DIEU",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CAP SERVICES",
+          "siret": "40263675700039",
+          "adresse": "11 RUE DUPHOT",
+          "code_postal": "69003",
+          "ville": "LYON 03",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "KADEMY",
           "siret": "93961592800016",
           "adresse": "12  RUE DE LA PART-DIEU",
@@ -196,9 +358,36 @@
           "personne_physique": false
         },
         {
+          "nom": "INTELIXA",
+          "siret": "98334803800016",
+          "adresse": "5  RUE DE JERICHO",
+          "code_postal": "69009",
+          "ville": "LYON 09",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ASSOCIATION POLE PIXEL",
+          "siret": "81305050700017",
+          "adresse": "24  RUE EMILE DECORPS",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "NOVALEC SODEX FORMATION",
           "siret": "96050555000033",
           "adresse": "72 RUE D'ALSACE",
+          "code_postal": "69100",
+          "ville": "VILLEURBANNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "VGC",
+          "siret": "52878441600018",
+          "adresse": "6 RUE PIERRE JOSEPH PROUDHON",
           "code_postal": "69100",
           "ville": "VILLEURBANNE",
           "confiance": 100,
@@ -250,11 +439,11 @@
           "personne_physique": false
         },
         {
-          "nom": "AT GROUP",
-          "siret": "49307135100016",
-          "adresse": "1 IMP EDISON TD SPORT MANAGEMENT",
-          "code_postal": "69800",
-          "ville": "ST PRIEST",
+          "nom": "ACOSET",
+          "siret": "48784286600039",
+          "adresse": "662 RUE DES JONCHERES BATIMENT I",
+          "code_postal": "69730",
+          "ville": "GENAY",
           "confiance": 100,
           "personne_physique": false
         },
@@ -262,6 +451,15 @@
           "nom": "ECOLE DES COMPETENCES",
           "siret": "95239522600014",
           "adresse": "48 RUE DU DAUPHINE",
+          "code_postal": "69800",
+          "ville": "ST PRIEST",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "AT GROUP",
+          "siret": "49307135100016",
+          "adresse": "1 IMP EDISON TD SPORT MANAGEMENT",
           "code_postal": "69800",
           "ville": "ST PRIEST",
           "confiance": 100,
@@ -284,9 +482,736 @@
           "ville": "ANNECY",
           "confiance": 100,
           "personne_physique": false
+        },
+        {
+          "nom": "ENILV ECOLE NATIONALE DES INDUSTRIES DU LAIT ET VIANDES",
+          "siret": "19740927900019",
+          "adresse": "212 AV ANATOLE FRANCE CS30141",
+          "code_postal": "74800",
+          "ville": "LA ROCHE SUR FORON",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "SP FORMATION CONSEIL",
+          "siret": "89317296500020",
+          "adresse": "5  RUE DU BULLOZ ANNECY LE VIEUX",
+          "code_postal": "74940",
+          "ville": "ANNECY",
+          "confiance": 100,
+          "personne_physique": false
         }
       ],
       "a_verifier": [
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel — BP 45 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42380",
+          "texte_lu": "RER FARISES 42380 LATOURETTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69001",
+          "texte_lu": "ACFAL FORMATION ; 69001 LYON |",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "ons énisisitiouns 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "07260",
+          "texte_lu": "AIME ASSOCIATION 07260 IOYEUSE .",
+          "candidats": []
+        },
+        {
+          "code_postal": "69680",
+          "texte_lu": "| ALERTIS FORMATION 69680 CHASSIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "DEMMRERE 69120 VAUX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "74650",
+          "texte_lu": "ANTEO RESTAURATION 74650 CHAVANOD",
+          "candidats": []
+        },
+        {
+          "code_postal": "69008",
+          "texte_lu": "ASNANE VASISE _— . _____|69008 LYON Ce",
+          "candidats": []
+        },
+        {
+          "code_postal": "38440",
+          "texte_lu": "VALLON-BONNEVAUX 38440 SAINT-JEAN-DE-BOURNAY",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "AIN 1 | 69800 SAINT PRIEST |",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42600",
+          "texte_lu": "CAMPUS AGRONOVA 42600 PRECIEUX |",
+          "candidats": []
+        },
+        {
+          "code_postal": "07500",
+          "texte_lu": "CAP snnhaemns CONSEIL 07500 GUILHERAND-GRANGES ”",
+          "candidats": []
+        },
+        {
+          "code_postal": "74600",
+          "texte_lu": "74600 ANNECY .",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "74000",
+          "texte_lu": "[74000 ANNECY _",
+          "candidats": []
+        },
+        {
+          "code_postal": "26000",
+          "texte_lu": "CCI DROME 26000 VALENCE ;",
+          "candidats": []
+        },
+        {
+          "code_postal": "15000",
+          "texte_lu": "CCI DU CANTAL - LE CAMPUS 15000 AURILLAC",
+          "candidats": []
+        },
+        {
+          "code_postal": "38000",
+          "texte_lu": "CCI FORMATION-CFA sise (38000 GRENOBLE |",
+          "candidats": []
+        },
+        {
+          "code_postal": "43750",
+          "texte_lu": "a ___|43750 VALS-PRES-LE-PUY Fr",
+          "candidats": []
+        },
+        {
+          "code_postal": "42160",
+          "texte_lu": "ÉRSIVS 42160 ANDREZIEUX-BOUTHEON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38880",
+          "texte_lu": "CENTRE APRAT 38880 AUTRANS-MEAUDRE EN VERCORS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "ET DE PROMOTION AGRICOLE - Lempdes 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63570",
+          "texte_lu": "PEMMNDE | : [63570 AUZAT LA COMBELLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01960",
+          "texte_lu": "| : 01960 PERRONAS -",
+          "candidats": []
+        },
+        {
+          "code_postal": "26700",
+          "texte_lu": "FAGEETOIÈNE 26700 PIERRELATTE |",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "FOOD MOOD ACADEMY 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "FORMA QHRE . 69800 SAINT-PRIEST ——",
+          "candidats": []
+        },
+        {
+          "code_postal": "69600",
+          "texte_lu": "POMNESRE 70 69600 OULLINS PIERRE BENITE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69570",
+          "texte_lu": "CREVER 69570 DARDILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "LYCEE GENERAL HONORE D'URFE 42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38100",
+          "texte_lu": "GRETA DE GRENOBLE : 38100 GRENOBLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38307",
+          "texte_lu": "GRÈTA dé , ___ [38307 BOURGOIN JALLIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69290",
+          "texte_lu": "HS TOPE 69290 ST GENIS LES OLLIERES —",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "MOEE 69003 1voN",
+          "candidats": []
+        },
+        {
+          "code_postal": "03000",
+          "texte_lu": "l'Allier 1F103 : 03000 AVERMES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69130",
+          "texte_lu": "69130 ECULLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "RASEMN 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38240",
+          "texte_lu": "AEPAUAS! 38240 MEYLAN on …",
+          "candidats": []
+        },
+        {
+          "code_postal": "07000",
+          "texte_lu": "su di 07000 PRIVA |",
+          "candidats": []
+        },
+        {
+          "code_postal": "01600",
+          "texte_lu": "SALAKO (HOUNKONNOU) DJONA 01600 MASSIEUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "43200",
+          "texte_lu": "TECHNOLOGIQUE, ET PROFESSIONNEL 43200 NO AUS",
+          "candidats": []
+        },
+        {
+          "code_postal": "42000",
+          "texte_lu": "SEM AGAMENT 42000 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38430",
+          "texte_lu": "MGX CONTRÔLE 38430 MOIRANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "38480",
+          "texte_lu": "CARS 38480 PRESSINS E———_- Net",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "MF FREMA 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69007",
+          "texte_lu": "NINKASI ENTREPRISES 69007 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38330",
+          "texte_lu": "ALPRECO 38330 MONTBONNOT ST MARTIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "NOVINSTITU 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69009",
+          "texte_lu": "Lg sie 69009 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "SRSTIER, A 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "62500",
+          "texte_lu": "ODEO PNR EMA CEMATEN 62500 BRON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "MEEUS 69120 VAUX EN VELIN —",
+          "candidats": []
+        },
+        {
+          "code_postal": "01250",
+          "texte_lu": "01250 CEYZERIAT",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "OPLURIEL FORMATION 69120 VAULX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "PER CARMEN 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "74200",
+          "texte_lu": "PRORECER 74200 THONON-LES-BAINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "69780",
+          "texte_lu": "PURITY INVEST 69780 MOINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69006",
+          "texte_lu": "SGI SERVICE ET CONSEILS 69006 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38100",
+          "texte_lu": "RAS 38100 GRENOBLE rie",
+          "candidats": []
+        },
+        {
+          "code_postal": "69760",
+          "texte_lu": "PHARES 69760 LIMONEST",
+          "candidats": []
+        },
+        {
+          "code_postal": "26600",
+          "texte_lu": "SNIÉL TRANS 26600 TAIN L'HERMITAGE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69320",
+          "texte_lu": "AA ME 69320 FEYZIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel — BP 45 … 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42380",
+          "texte_lu": "RESF SAVE 42380 LATOURETTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69001",
+          "texte_lu": "69001 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "ACI PERFORMANCE 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "07260",
+          "texte_lu": "AIME ASSOCIATION 07260 JOYEUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "62680",
+          "texte_lu": "ALERTIS FORMATION 62680 CHASSIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "ALM GROUP 69120 VAUX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "74650",
+          "texte_lu": "ANTEO RESTAURATION 74650 CHAVANOD",
+          "candidats": []
+        },
+        {
+          "code_postal": "69008",
+          "texte_lu": "AOUANE YACINE 69008 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38440",
+          "texte_lu": "38440 SAINT-JEAN-DE-BOURNAY",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "ARTE 69800 SAINT PRIEST",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "42600",
+          "texte_lu": "CAMPUS AGRONOVA 42600 PRECIEUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "07500",
+          "texte_lu": "CAP FORMATION CONSEIL 07500 GUILHERAND-GRANGES",
+          "candidats": []
+        },
+        {
+          "code_postal": "74600",
+          "texte_lu": "74600 ANNECY",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "ES 38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "74000",
+          "texte_lu": "L roens 74000 ANNECY",
+          "candidats": []
+        },
+        {
+          "code_postal": "26000",
+          "texte_lu": "CCI DROME 26000 VALENCE",
+          "candidats": []
+        },
+        {
+          "code_postal": "15000",
+          "texte_lu": "CCI DU CANTAL - LE CAMPUS 15000 AURILLAC",
+          "candidats": []
+        },
+        {
+          "code_postal": "38000",
+          "texte_lu": "CCI FORMATION-CFA IMT-1$CO 38000 GRENOBLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "43750",
+          "texte_lu": "SAUMARTELEIRE 43750 VALS-PRES-LE-PUY",
+          "candidats": []
+        },
+        {
+          "code_postal": "38880",
+          "texte_lu": "CENTRE AFRAT 38880 AUTRANS-MEAUDRE EN VERCORS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "ET DE PROMOTION AGRICOLE - Lempdes 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63570",
+          "texte_lu": "GETRA PRO {63570 AUZAT LA COMBELLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel -- BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "01960",
+          "texte_lu": "01960 PERRONAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "26700",
+          "texte_lu": "FACRNSIRNE 26700 PIERRELATTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38400",
+          "texte_lu": "FERA 38400 SAINT MARTIN D'HERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "FOOD MOOD ACADEMY 63370 LEPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69800",
+          "texte_lu": "FORMA GRIRE 69800 SAINT-PRIEST",
+          "candidats": []
+        },
+        {
+          "code_postal": "69600",
+          "texte_lu": "RAMNES RE #Q 69600 OULLINS PIERRE BENITE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69570",
+          "texte_lu": "GRETA CFA HRA 69570 DARDILLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "42100",
+          "texte_lu": "(LYCEE GENERAL HONORE D'URFE) 42100 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38100",
+          "texte_lu": "GRETA DE GRENOBLE 38100 GRENOBLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38307",
+          "texte_lu": "GRETA NORD ISERE 38307 BOURGOIN JALLIEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "16B Rue Aimé Rudel — BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "63100",
+          "texte_lu": "HOTTESERVICES63 | 63100 CLERMONT-FERRAND",
+          "candidats": [
+            "HOTTESERVICES63",
+            "PB RG CONSEIL ET FORMATION",
+            "PERFHOMME CLERMONT-FERRAND"
+          ]
+        },
+        {
+          "code_postal": "69290",
+          "texte_lu": "69290 ST GENIS LES OLLIERES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "MBITS : 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "03000",
+          "texte_lu": "l'Allier IF103 | 03000 AVERMES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69130",
+          "texte_lu": "69130 ECULLY",
+          "candidats": []
+        },
+        {
+          "code_postal": "01600",
+          "texte_lu": "LE 96 TIERS LIEU 01600 TREVOUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "01600",
+          "texte_lu": "SALAKO (HOUNKONNOU) DJONA 01600 MASSIEUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "43200",
+          "texte_lu": "43200 YSSINGEAUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "42000",
+          "texte_lu": "SEM ARRERETT 42000 SAINT-ETIENNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "38430",
+          "texte_lu": "MGX CONTRÔLE 38430 MOIRANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "38480",
+          "texte_lu": "PER RNANE 38480 PRESSINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69007",
+          "texte_lu": "69007 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "38330",
+          "texte_lu": "ALPRECO 38330 MONTBONNOT ST MARTIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "NOVINSTITU 69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69009",
+          "texte_lu": "Lg SAS 69009 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69003",
+          "texte_lu": "ES LL (69003 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "62500",
+          "texte_lu": "ODEO CONSEIL EN FORMATION 62500 BRON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "VTEUR 69120 VAUX EN VELIN _ —",
+          "candidats": []
+        },
+        {
+          "code_postal": "01250",
+          "texte_lu": "01250 CEYZERIAT",
+          "candidats": []
+        },
+        {
+          "code_postal": "69120",
+          "texte_lu": "OPLURIEL FORMATION 69120 VAULX EN VELIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "Sr CHRETIENS 69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "26000",
+          "texte_lu": "26000 VALENCE",
+          "candidats": []
+        },
+        {
+          "code_postal": "74200",
+          "texte_lu": "PRONECER 74200 THONON-LES-BAINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "69780",
+          "texte_lu": "PURITY INVEST 69780 MOINS",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
+        {
+          "code_postal": "69006",
+          "texte_lu": "SGI SERVICE ET CONSEILS 69006 LYON",
+          "candidats": []
+        },
+        {
+          "code_postal": "69760",
+          "texte_lu": "THIS-IS-US 69760 LIMONEST",
+          "candidats": []
+        },
+        {
+          "code_postal": "26600",
+          "texte_lu": "URIEL FORMATIONS 26600 TAIN L'HERMITAGE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69100",
+          "texte_lu": "69100 VILLEURBANNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "69320",
+          "texte_lu": "AA ME 69320 FEYZIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "63370",
+          "texte_lu": "168 Rue Aimé Rudel - BP 45 - 63370 LEMPDES",
+          "candidats": []
+        },
         {
           "code_postal": "63370",
           "texte_lu": "168 Rue Aimé Rudel — BP 45 … 63370 LEMPDES",
@@ -1485,10 +2410,10 @@
         "page": null,
         "intitule": "Recueil des actes administratifs : recueil-r75-2026-210-recueil-des-actes-administratifs.pdf",
         "sha256": "94995540626b05a1e95e5ec32c7328b0fc797d497b54ea564a07c6616ac45953",
-        "ocr": false,
+        "ocr": true,
         "recueil": true,
         "entete": [
-          "R75-2026-06-30-00007",
+          "R7/75-2026-06-30-00007",
           "Arrêté du 30 juin 2026 portant publication de la liste",
           "des organismes de formation, dont le siège social se",
           "d'hygiène alimentaire adaptée à l'activité des"
@@ -1517,7 +2442,7 @@
         "ocr": true,
         "recueil": false,
         "entete": [
-          "ARRÊTÉ PRÉFECTORAL N° 2026 / 277",
+          "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |",
           "portant publication de la liste des organismes de formation autorisés à mettre en œuvre l'action de",
           "formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de",
           "Vu le décret n°2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la"
@@ -1529,6 +2454,15 @@
           "nom": "ADJAN CONSULTING",
           "siret": "82981605700030",
           "adresse": "74  RUE DOCTEUR LEMOINE",
+          "code_postal": "51100",
+          "ville": "REIMS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "FOOD'N CO LEARNING",
+          "siret": "90886476200020",
+          "adresse": "26 RUE BUIRETTE",
           "code_postal": "51100",
           "ville": "REIMS",
           "confiance": 100,
@@ -1553,8 +2487,26 @@
           "personne_physique": false
         },
         {
+          "nom": "AGRO BIO",
+          "siret": "43496991100081",
+          "adresse": "7, RUE DU BOIS DE LA CHAMPELLE",
+          "code_postal": "54500",
+          "ville": "VANDOEUVRE LES NANCY",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "QUALI'FORMATION",
           "siret": "94807316800015",
+          "adresse": "86 RUE AUX ARENES",
+          "code_postal": "57000",
+          "ville": "METZ",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CRYSTAL COMPETENCES",
+          "siret": "94273117500017",
           "adresse": "86 RUE AUX ARENES",
           "code_postal": "57000",
           "ville": "METZ",
@@ -1571,11 +2523,38 @@
           "personne_physique": false
         },
         {
+          "nom": "GAMMA CONSULTING",
+          "siret": "83334677800016",
+          "adresse": "33 A ROUTE DE LA FEDERATION",
+          "code_postal": "67100",
+          "ville": "STRASBOURG",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ALG CONSEIL",
+          "siret": "82496601400030",
+          "adresse": "21   ANDLAUERWEG",
+          "code_postal": "67140",
+          "ville": "BERNARDVILLE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "STRASFORMA",
           "siret": "94154396900013",
           "adresse": "91 ROUTE DES ROMAINS",
           "code_postal": "67200",
           "ville": "STRASBOURG",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "AG CONSEIL",
+          "siret": "89455325400026",
+          "adresse": "16 AV DE L EUROPE BATIMENT SXB1",
+          "code_postal": "67300",
+          "ville": "SCHILTIGHEIM",
           "confiance": 100,
           "personne_physique": false
         },
@@ -1614,9 +2593,404 @@
           "ville": "ILLZACH",
           "confiance": 100,
           "personne_physique": false
+        },
+        {
+          "nom": "FIH 88 FORMATION",
+          "siret": "50494797900010",
+          "adresse": "32 André Vitu St",
+          "code_postal": "88000",
+          "ville": "EPINAL",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "FYO GRAND-EST",
+          "siret": "94809864500039",
+          "adresse": "39 RUE DE LA REPUBLIQUE",
+          "code_postal": "88210",
+          "ville": "SENONES",
+          "confiance": 67,
+          "personne_physique": false
         }
       ],
       "a_verifier": [
+        {
+          "code_postal": "55800",
+          "texte_lu": "0$- CONSO 55800 REVIGNY-SUR-ORNAIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "51000",
+          "texte_lu": "re Les 51000 CHALONS-EN-CHAMPAGNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "s Fe 57070 METZ",
+          "candidats": [
+            "ISEAH FC",
+            "SAS ISEAH FORMATION"
+          ]
+        },
+        {
+          "code_postal": "10700",
+          "texte_lu": "| 10700 TROUANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "54700",
+          "texte_lu": "EG GES 54700 NORROY-LES-PONT-A-MOUSSON",
+          "candidats": []
+        },
+        {
+          "code_postal": "67400",
+          "texte_lu": "ERRRE TERRE EESRUENSE 67400 ILLKIRCH-GRAFFENSTADEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "55200",
+          "texte_lu": "55200 COMMERCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "67370",
+          "texte_lu": "MULTI FORMAT GRAND EST 67370 WIWERSHEIM",
+          "candidats": []
+        },
+        {
+          "code_postal": "54000",
+          "texte_lu": "RÉSEAU ONE 54000 NANCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "54280",
+          "texte_lu": "EG GENE | 54280 BRIN-SUR-SEILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "68200",
+          "texte_lu": "SAS KEDI FORMATION 68200 MULHOUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57200",
+          "texte_lu": "SERVICE 1 57200 FRAUENBERG",
+          "candidats": []
+        },
+        {
+          "code_postal": "67100",
+          "texte_lu": "STRAFORMATION 67100 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "67200",
+          "texte_lu": "STRASFORME . 67200 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "54520",
+          "texte_lu": "VE UP 54520 LAXOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "67100",
+          "texte_lu": "67100 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "67100",
+          "texte_lu": "EUROMETROPOLE 67100 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "MOSELLE 57070 METZ |",
+          "candidats": []
+        },
+        {
+          "code_postal": "67400",
+          "texte_lu": "| PROFESS HOTELIER 67400 ILLKIRCH-GRAFFENSTADEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "10000",
+          "texte_lu": "DEPARTEMENT DE L'AUBE 10000 TROYES",
+          "candidats": []
+        },
+        {
+          "code_postal": "54520",
+          "texte_lu": "EESC DE MEURTHE ET MOSELLE 54520 LAXOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "68200",
+          "texte_lu": "EP ORIENTATION ET FORMATION NT 68200 MULHOUSE",
+          "candidats": [
+            "EP ORIENTATION ET FORMATION",
+            "EP ORIENTATION ET FORMATION NT"
+          ]
+        },
+        {
+          "code_postal": "54220",
+          "texte_lu": "FORMATION PROFESSIONNELLE 54220 MALZEVILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "68100",
+          "texte_lu": "EUROFORMATION - CONSULTANCE 68100 MULHOUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57160",
+          "texte_lu": "POMPES | 57160 CHÂTEL-SAINT-GERMAIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "54570",
+          "texte_lu": "FACIL INFO LORRAINE 54570 FOUG",
+          "candidats": []
+        },
+        {
+          "code_postal": "51100",
+          "texte_lu": "FOUR N CO LEARNING 51100 REIMS |",
+          "candidats": []
+        },
+        {
+          "code_postal": "54180",
+          "texte_lu": "| FORM ARE 54180 HEILLECOURT",
+          "candidats": []
+        },
+        {
+          "code_postal": "54000",
+          "texte_lu": "LA VIE 54000 NANCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "68000",
+          "texte_lu": "GRETA ALSACE SUD 68000 COLMAR",
+          "candidats": []
+        },
+        {
+          "code_postal": "10000",
+          "texte_lu": "GRETA SUD CHAMPAGNE 10000 TROYES",
+          "candidats": []
+        },
+        {
+          "code_postal": "68000",
+          "texte_lu": "HT RHIN 68000 COLMAR",
+          "candidats": []
+        },
+        {
+          "code_postal": "10300",
+          "texte_lu": "GROUPE AXONE 10300 MACEY",
+          "candidats": []
+        },
+        {
+          "code_postal": "57050",
+          "texte_lu": "57050 METZ",
+          "candidats": []
+        },
+        {
+          "code_postal": "55800",
+          "texte_lu": "OS - CONSO 55800 REVIGNY-SUR-ORNAIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "51000",
+          "texte_lu": "XIS FORMATIO 51000 CHALONS-EN-CHAMPAGNE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "‘ € 57070 METZ",
+          "candidats": [
+            "ISEAH FC",
+            "SAS ISEAH FORMATION"
+          ]
+        },
+        {
+          "code_postal": "10700",
+          "texte_lu": "10700 TROUANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "54700",
+          "texte_lu": "LANDES 54700 NORROY-LES-PONT-A-MOUSSON",
+          "candidats": []
+        },
+        {
+          "code_postal": "67400",
+          "texte_lu": "SEE FOR PA RLERUUEE ERRRERER 67400 ILLKIRCH-GRAFFENSTADEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "55200",
+          "texte_lu": "55200 COMMERCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "67370",
+          "texte_lu": "MULTI FORMAT GRAND EST 67370 WIWERSHEIM",
+          "candidats": []
+        },
+        {
+          "code_postal": "54000",
+          "texte_lu": "RESEAU ONE 54000 NANCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "68200",
+          "texte_lu": "SAS KEDI FORMATION 68200 MULHOUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57200",
+          "texte_lu": "SERVICE ! 57200 FRAUENBERG",
+          "candidats": []
+        },
+        {
+          "code_postal": "54520",
+          "texte_lu": "FRE ME 54520 LAXOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "51100",
+          "texte_lu": "PSE 51100 REIMS",
+          "candidats": []
+        },
+        {
+          "code_postal": "67100",
+          "texte_lu": "67100 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "68260",
+          "texte_lu": "ALFRED FORMATION 68260 KINGERSHEIM",
+          "candidats": []
+        },
+        {
+          "code_postal": "51000",
+          "texte_lu": "A ORMATIONS INTERPRO 51000 Châlons-en-Champagne",
+          "candidats": []
+        },
+        {
+          "code_postal": "67850",
+          "texte_lu": "SEM 67850 HERRLISHEIM",
+          "candidats": []
+        },
+        {
+          "code_postal": "65400",
+          "texte_lu": "ACTOMANUA 65400 REDISHEM",
+          "candidats": []
+        },
+        {
+          "code_postal": "54000",
+          "texte_lu": "CBCONSULTING 54000 NANCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "| CCI CAMPUS MOSELLE 57070 METZ",
+          "candidats": []
+        },
+        {
+          "code_postal": "68890",
+          "texte_lu": "“PRESS 68890 REGUISHEIM",
+          "candidats": []
+        },
+        {
+          "code_postal": "67100",
+          "texte_lu": "EUROMETROPOLE 67100 STRASBOURG",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "57070 METZ",
+          "candidats": []
+        },
+        {
+          "code_postal": "57070",
+          "texte_lu": "MOSELLE 57070 METZ",
+          "candidats": []
+        },
+        {
+          "code_postal": "67400",
+          "texte_lu": "PROFESS HOTELIER 67400 ILLKIRCH-GRAFFENSTADEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "10000",
+          "texte_lu": "DEPARTEMENT DE L'AUBE 10000 TROYES",
+          "candidats": []
+        },
+        {
+          "code_postal": "54520",
+          "texte_lu": "EESC DE MEURTHE ET MOSELLE 54520 LAXOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "68200",
+          "texte_lu": "EP ORIENTATION ET FORMATION NT 68200 MULHOUSE",
+          "candidats": [
+            "EP ORIENTATION ET FORMATION",
+            "EP ORIENTATION ET FORMATION NT"
+          ]
+        },
+        {
+          "code_postal": "54220",
+          "texte_lu": "FORMATION PROFESSIONNELLE 54220 MALZEVILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "68100",
+          "texte_lu": "EUROFORMATION - CONSULTANCE 68100 MULHOUSE",
+          "candidats": []
+        },
+        {
+          "code_postal": "57160",
+          "texte_lu": "EXCELLENCE 57160 CHÂTEL-SAINT-GERMAIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "54570",
+          "texte_lu": "FACIL INFO LORRAINE 54570 FOUG",
+          "candidats": []
+        },
+        {
+          "code_postal": "54180",
+          "texte_lu": "nine 54180 HEILLECOURT",
+          "candidats": []
+        },
+        {
+          "code_postal": "54000",
+          "texte_lu": "LA VIE 54000 NANCY",
+          "candidats": []
+        },
+        {
+          "code_postal": "68000",
+          "texte_lu": "GRETA ALSACE SUD 68000 COLMAR",
+          "candidats": []
+        },
+        {
+          "code_postal": "10000",
+          "texte_lu": "GRETA SUD CHAMPAGNE 10000 TROYES",
+          "candidats": []
+        },
+        {
+          "code_postal": "68000",
+          "texte_lu": "HT RHIN 68000 COLMAR",
+          "candidats": []
+        },
+        {
+          "code_postal": "10300",
+          "texte_lu": "GROUPE AXONE 10300 MACEY",
+          "candidats": []
+        },
+        {
+          "code_postal": "57050",
+          "texte_lu": "HCR-ACADEMY 57050 METZ",
+          "candidats": []
+        },
         {
           "code_postal": "55800",
           "texte_lu": "55800 REVIGNY-SUR-ORNAIN",
@@ -1972,6 +3346,131 @@
           "code_postal": "56400",
           "texte_lu": "COMPETENCES EXPERT 56400 BRECH [tél]",
           "candidats": []
+        },
+        {
+          "code_postal": "29238",
+          "texte_lu": "CHAMBRE DE COMMERCE ET 29238 BREST CEDEX [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "35170",
+          "texte_lu": "L'ARTISANAT DE RÉGION 35170 BRUZ [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "D'ARMOR 22 22000 SAINT-BRIEUC [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "29900",
+          "texte_lu": "HELENE FLAMENT CONSEILS 29900 CONCARNEAU [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "22440",
+          "texte_lu": "LABOCEA 22440 PLOUFRAGAN [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "35000",
+          "texte_lu": "SR ANEUE 35000 RENNES",
+          "candidats": []
+        },
+        {
+          "code_postal": "56321",
+          "texte_lu": "GRETA CFA BRETAGNE SUD 56 56321 LORIENT CEDEX [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "22490",
+          "texte_lu": "SARL AMAROK 22490 PLESLIN TRIGAVOU [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31002",
+          "texte_lu": "GRETA CFA B 5 rue ile de Bréhat CS 31002 [e-mail] 30/05/2024",
+          "candidats": []
+        },
+        {
+          "code_postal": "29196",
+          "texte_lu": "Te du 29196 QUIMPER CEDEX [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "56400",
+          "texte_lu": "ENTREPRISE, 56400 AURAY [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "56400",
+          "texte_lu": "COMPETENCES EXPERT 56400 BRECH [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "29238",
+          "texte_lu": "29238 BREST CEDEX",
+          "candidats": []
+        },
+        {
+          "code_postal": "35170",
+          "texte_lu": "35170 BRUZ",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "22000 SAINT-BRIEUC",
+          "candidats": []
+        },
+        {
+          "code_postal": "29900",
+          "texte_lu": "29900 CONCARNEAU",
+          "candidats": []
+        },
+        {
+          "code_postal": "22440",
+          "texte_lu": "22440 PLOUFRAGAN",
+          "candidats": []
+        },
+        {
+          "code_postal": "35000",
+          "texte_lu": "35000 RENNES",
+          "candidats": []
+        },
+        {
+          "code_postal": "56321",
+          "texte_lu": "56321 LORIENT CEDEX",
+          "candidats": []
+        },
+        {
+          "code_postal": "22490",
+          "texte_lu": "22490 PLESLIN TRIGAVOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "31002",
+          "texte_lu": "5 rue ile de Bréhat CS 31002",
+          "candidats": []
+        },
+        {
+          "code_postal": "29196",
+          "texte_lu": "29196 QUIMPER CEDEX",
+          "candidats": []
+        },
+        {
+          "code_postal": "56400",
+          "texte_lu": "56400 AURAY",
+          "candidats": []
+        },
+        {
+          "code_postal": "35650",
+          "texte_lu": "35650 LE RHEU",
+          "candidats": []
+        },
+        {
+          "code_postal": "56400",
+          "texte_lu": "56400 BRECH",
+          "candidats": []
         }
       ]
     },
@@ -1984,7 +3483,7 @@
         "ocr": true,
         "recueil": false,
         "entete": [
-          "ARRETE DU 1ER JUILLET 2026",
+          "ARRETE DU ÎER JUILLET 2026",
           "portant publication de la liste des organismes de formation autorisés à mettre en œuvre",
           "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité",
           "Vu le décret 2025-922 du 6 février 2025 relatif à la demande d'autorisation à la mise en œuvre de la"
@@ -1993,11 +3492,65 @@
       },
       "centres": [
         {
+          "nom": "BIOQUAL  SAS",
+          "siret": "35202787400028",
+          "adresse": "ZA DE PIC 23  RUE H. FABRE",
+          "code_postal": "09100",
+          "ville": "PAMIERS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CODINA OLIVIER",
+          "siret": "52104022000035",
+          "adresse": "CHEMIN DE LA BERNIASSE",
+          "code_postal": "09300",
+          "ville": "VILLENEUVE D OLMES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "ACTION CONSEIL FORMATION",
           "siret": "82100697000031",
           "adresse": "1140 BD DENIS PAPIN",
           "code_postal": "11000",
           "ville": "CARCASSONNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "PLATEFORME AUDOISE DE MUTUALISATIONDES SIAE",
+          "siret": "78883621100029",
+          "adresse": "1 B RUE LOUIS PERGAUD BAT PROVENCE",
+          "code_postal": "11000",
+          "ville": "CARCASSONNE",
+          "confiance": 75,
+          "personne_physique": false
+        },
+        {
+          "nom": "SAS OC ASSIST",
+          "siret": "82417213400010",
+          "adresse": "22 hameau du Levant",
+          "code_postal": "11600",
+          "ville": "VILLEGAILHENC",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ODHYS CONSEIL SARL",
+          "siret": "90247364400018",
+          "adresse": "22 RUE HENRI DUNANT",
+          "code_postal": "12000",
+          "ville": "RODEZ",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GRETA MIDI PYRENEES NORD",
+          "siret": "19120024500022",
+          "adresse": "5 AVENUE DU MARECHAL JOFFRE LYCEE MONTEIL",
+          "code_postal": "12000",
+          "ville": "RODEZ",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2011,6 +3564,60 @@
           "personne_physique": false
         },
         {
+          "nom": "POUR REUSSIR OBJECTIVEMENT",
+          "siret": "94398226400013",
+          "adresse": "49 AVENUE GASTON RIBOT",
+          "code_postal": "30100",
+          "ville": "ALES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ARTS FORMATIONS",
+          "siret": "92939344500010",
+          "adresse": "247  ROUTE DU MONT BOUQUET La Clare",
+          "code_postal": "30580",
+          "ville": "BROUZET LES ALES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GROUPEMENT DE COOPERATION SOCIALE ET MEDICO-SOCIALE AVITALICE",
+          "siret": "88807211300010",
+          "adresse": "7 AV DE LA FONTANISSE",
+          "code_postal": "30660",
+          "ville": "GALLARGUES LE MONTUEUX",
+          "confiance": 83,
+          "personne_physique": false
+        },
+        {
+          "nom": "CATALYSE",
+          "siret": "40765437500093",
+          "adresse": "130 RUE HENRI DESBALS",
+          "code_postal": "31100",
+          "ville": "TOULOUSE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "SARL SOCSA AGROALIMENTAIRE",
+          "siret": "50529910700019",
+          "adresse": "11 RUE ARIANE",
+          "code_postal": "31240",
+          "ville": "L UNION",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "VEHA CONSEIL SASU",
+          "siret": "81799823000012",
+          "adresse": "195 CHEMIN DE MORONCAZAL",
+          "code_postal": "31410",
+          "ville": "NOE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "CFA GRAND SUD",
           "siret": "94075422900018",
           "adresse": "14  AVENUE DE L'EUROPE VILLA CARMEL PARC TECHNOLOGIQUE DU CA",
@@ -2020,11 +3627,38 @@
           "personne_physique": false
         },
         {
+          "nom": "SINCEO SANTE SAS",
+          "siret": "89390149600016",
+          "adresse": "3 RUE ARIANE BATIMENT A NAPACENTER",
+          "code_postal": "31520",
+          "ville": "RAMONVILLE ST AGNE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "D-CISIF SAS",
           "siret": "85219972800027",
           "adresse": "1 RUE JEAN BAPTISTE ARTIGUES",
           "code_postal": "31600",
           "ville": "MURET",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "EMBAL-MAG INSTITUT",
+          "siret": "89534461200018",
+          "adresse": "178 CHE DE L'HOBIT",
+          "code_postal": "31790",
+          "ville": "ST SAUVEUR",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CCI FORMATION GERS",
+          "siret": "78803676200037",
+          "adresse": "10 RUE DIDEROT",
+          "code_postal": "32000",
+          "ville": "AUCH",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2038,11 +3672,119 @@
           "personne_physique": false
         },
         {
+          "nom": "ALVEA FORMATION SARL",
+          "siret": "48893354000053",
+          "adresse": "1101 AVENUE DE LA MER 2E ETAGE- RAYMOND DUGRAND",
+          "code_postal": "34000",
+          "ville": "MONTPELLIER",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GRETA CFA MONTPELLIER LITTORAL",
+          "siret": "19340042100023",
+          "adresse": "717 AV JEAN MERMOZ",
+          "code_postal": "34000",
+          "ville": "MONTPELLIER",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CERTISURE FORMATION",
+          "siret": "84982992400026",
+          "adresse": "8 rue Alfred Maurel ,",
+          "code_postal": "34120",
+          "ville": "PEZENAS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "ECO FORMATION",
+          "siret": "89184850900032",
+          "adresse": "4 BOULEVARD DES VOLCANS",
+          "code_postal": "34300",
+          "ville": "AGDE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GROUPEMENT DES FORMATEURS LIBERAUX",
+          "siret": "94337447000012",
+          "adresse": "97 PLACE DU 14 JUILLET",
+          "code_postal": "34400",
+          "ville": "LUNEL VIEL",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "PURPLE CAMPUS",
+          "siret": "89079142900016",
+          "adresse": "99 Impasse Adam Smith",
+          "code_postal": "34470",
+          "ville": "PEROLS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GRETA CFA HERAULT OUEST",
+          "siret": "19340011600029",
+          "adresse": "17 AVENUE MARTYRS DE LA RESISTANCE BP 745",
+          "code_postal": "34500",
+          "ville": "BEZIERS",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "LEADER FORMATION ACADEMY",
+          "siret": "95294456900013",
+          "adresse": "8  ALL DE BAZEILLES LES RESIDENCES DU BERANGE",
+          "code_postal": "34670",
+          "ville": "BAILLARGUES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "INSTITUT DES METIERS NETWORK",
+          "siret": "81272495300029",
+          "adresse": "260 RUE DU PUECH RADIER ZA DU PUECH RADIER",
+          "code_postal": "34970",
+          "ville": "LATTES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CHAMBRE D'AGRICULTURE DE LA LOZERE",
+          "siret": "18480001900020",
+          "adresse": "25 AVENUE FOCH",
+          "code_postal": "48000",
+          "ville": "MENDE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
           "nom": "YOU-FORMA SARL",
           "siret": "93131389400012",
           "adresse": "124  AVENUE DU REGIMENT DE BIGORRE",
           "code_postal": "65000",
           "ville": "TARBES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "TIME MANAGEMENT",
+          "siret": "98267820300018",
+          "adresse": "33  AV GENERAL LECLERC PARC D'ACTIVITE D SOULE",
+          "code_postal": "65200",
+          "ville": "BAGNERES DE BIGORRE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GRETA - CFA DE L'AUDE ET DES PYRENEES ORIENTALES",
+          "siret": "19660014200059",
+          "adresse": "RUE CHARLES BLANC",
+          "code_postal": "66000",
+          "ville": "PERPIGNAN",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2054,9 +3796,565 @@
           "ville": "PERPIGNAN",
           "confiance": 100,
           "personne_physique": false
+        },
+        {
+          "nom": "DBD FORMATION & CONSULTING",
+          "siret": "90956456900012",
+          "adresse": "3 RUE ALBERT EINSTEIN",
+          "code_postal": "66330",
+          "ville": "CABESTANY",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "CAP'FORMATIONS",
+          "siret": "93086802100013",
+          "adresse": "ROUTE DE NAVES",
+          "code_postal": "81100",
+          "ville": "CASTRES",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "SAS MTS PRO",
+          "siret": "75012184000037",
+          "adresse": "375 avenue d'Espagne",
+          "code_postal": "82000",
+          "ville": "MONTAUBAN",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "EPLEFPA DU TARN ET GARONNE",
+          "siret": "19820559300017",
+          "adresse": "1915 ROUTE DE BORDEAUX",
+          "code_postal": "82000",
+          "ville": "MONTAUBAN",
+          "confiance": 67,
+          "personne_physique": false
         }
       ],
       "a_verifier": [
+        {
+          "code_postal": "09000",
+          "texte_lu": "2, rue Jean Moulin 09000 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11100",
+          "texte_lu": "10 avenue du Champ de Mars | 11100 [NARBONNE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11300",
+          "texte_lu": "FERRANTE EVA 2 La Gare 11300 ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11400",
+          "texte_lu": "EPLEFPA DE CASTELNAUDARY 935 Av Laënnec 11400 |CASTELNAUDARY 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "11800",
+          "texte_lu": "CHAMBRE D'AGRICULTURE DE L'AUDE 11800 |TREBES ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "12850",
+          "texte_lu": "341 rue des Métiers 12850 |ONET-LE-CHATEAU îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30000",
+          "texte_lu": "a 30000 Îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30250",
+          "texte_lu": "NOVEM 1 Rue du Temple 30250 |AUBAIS 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "1 904 avenue du MAréchal juin | 30900 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "EDS 65 Rue du Moulin Vedel 30900 [NIMES 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "31000",
+          "texte_lu": "2 Rue d'Alsace Lorraine 31000 | TOULOUSE ler juillet 2026 |formation@toulouse,cci.fr",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "LA MAISON DES ENTREPRENEURS éiè 31100 [TOULOUSE îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "LA SOURCE PACS CEA ENATTE 31100 [TOULOUSE ter juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "32 Rue de Lisie 31100 [TOULOUSE 1er juillet 2026 |[e-mail] |",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "IFCDIS 3 Rue Louis Courtois de Viçose] 31100 |TOULOUSE 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "MICHEL CONDOMITTI 59 Rue Nicolas-Louis 31100 [TOULOUSE ter juillet 2026 |[e-mail] |",
+          "candidats": []
+        },
+        {
+          "code_postal": "31170",
+          "texte_lu": "AVENTUM 22 avenue du Louron 31170 |COLOMIERS îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31200",
+          "texte_lu": "55 boulevarde l'embouchure | 31200 [TOULOUSE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31290",
+          "texte_lu": "OFPS OCCITANIE 31290 |VALLEGUE 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31300",
+          "texte_lu": "e ; 31300 [TOULOUSE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31880",
+          "texte_lu": "LAVANDIER MARJOLAINE 10 chemin de la Tuilerie 31880 |LA SALVETAT SAINT GILLES [er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "32550",
+          "texte_lu": "1 avenue de la République 32550 |PAVIE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34080",
+          "texte_lu": "SODEVA 534 Rue Marius Petipa 34080 | MONTPELLIER 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34110",
+          "texte_lu": "CLEAN FORMATION 21 avenue Emile Zola 34110 |FRONTIGNAN er juillet 2026 {|[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34190",
+          "texte_lu": "SCIC IFAD Place Jules Ferry 34190 |GANGES 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "54200",
+          "texte_lu": "LYCEE DE LA MER PAUL BOUSQUET Rue des cormorans BP 476 54200 SETE îer juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34200",
+          "texte_lu": "RODRIGUEZ MICHEL / MRFORMACONSEIL 266 Chemin du Rouquier 34200 |SETE Îer juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34230",
+          "texte_lu": "LITTORAL FORMATION 42 Route de l'Apparition 34230 |ST BAUZILLE DE LA SYLVE ler juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34630",
+          "texte_lu": "EMALTY FORMATION Gboulevard dela use | 34630 /sainr rHigey ter juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34700",
+          "texte_lu": "ALIMSAFE 1 rue des quatre Coins 34700 [ST-JEAN-DE-LA-BLAQUIÈRE [er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "32800",
+          "texte_lu": "ACSENTYS S allée de l clirette 32800 |cevras ter juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "34980",
+          "texte_lu": "ARNAUD SANDRINE - SANHY FORMATION [250 Chemin des Peyridisses 34980 |[COMBAILLAUX er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "46000",
+          "texte_lu": "LABORATOIRE L & M 182 quai Cavagnac 46000 |CAHORS 1er juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "46000",
+          "texte_lu": "rue St Ambroise 46000 |CAHORS ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46400",
+          "texte_lu": "46400 |ST CERE er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "48120",
+          "texte_lu": "SISTER CONCEPT FORMATION 2 Lieu-dit les Faux 48120 |ST ALBAN SUR LIMAGNOLE ler juillet 2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "65000",
+          "texte_lu": "10 bis rue du IV septembre 65000 | TARBES îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66000",
+          "texte_lu": "EPS Aee 66000 |PERPIGNAN ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66100",
+          "texte_lu": "AAAA&FORMATIONS 33 Rue Alphonse Laveran 66100 |PERPIGNAN îer juillet 2026 \\|[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66200",
+          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66200",
+          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "81120",
+          "texte_lu": "QUALIFORM - SIEURAC 15 Route des Terres Blanches | 81120 |SIEURAC 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "82300",
+          "texte_lu": "CAMPOY KARINE 18 Rue Saint Exupéry 82300 [CAUSSADE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "09000",
+          "texte_lu": "2, rue Jean Moulin 09000 |FOIX 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "09000",
+          "texte_lu": "J8 FORMATIONS 10 Résidence du Souleillan 09000 |FERRIERES-SUR-ARIEGE ‘er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11100",
+          "texte_lu": "10 avenue du Champ de Mars | 11100 [NARBONNE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11200",
+          "texte_lu": "TORT HYGIENE 36 rue du Languedoc 11200 |LEZIGNAN CORBIERES îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11300",
+          "texte_lu": "FERRANTE EVA 2 La Gare 11300 . îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11400",
+          "texte_lu": "EPLEFPA DE CASTELNAUDARY 935 Av Laënnec 11400 |CASTELNAUDARY ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11700",
+          "texte_lu": "H & H CONSEIL 9 bis rue du Barri 11700 |DOUZENS er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "11800",
+          "texte_lu": "CHAMBRE D'AGRICULTURE DE L'AUDE Sautes-le-bas 11800 |TREBES îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "12850",
+          "texte_lu": "EPLEFPA DE RODEZ-LA-ROQUE Route d'Espalion 12850 |ONET LE CHÂTEAU îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "12850",
+          "texte_lu": "341 rue des Métiers 12850 |ONET-LE-CHATEAU îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30000",
+          "texte_lu": "#4 30000 |NIMES îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30100",
+          "texte_lu": "CHAMBRE DES METIERS ET DE L'ARTISANAT  |Pist oasis - 75 impasse des 30100 lALES fer juillet 2026 | tone df",
+          "candidats": []
+        },
+        {
+          "code_postal": "30140",
+          "texte_lu": "FORMATION STRATEGIQUE 215, chemin du Réservoir 30140 |BAGARD 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30250",
+          "texte_lu": "NOVEM 1 Rue du Temple 30250 |AUBAIS Îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "CONTRAST 539, avenue Jean Prouvé 30900 |NIMES er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "1 904 avenue du MAréchal juin | 30900 |NIMES 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "EDS 65 rue du moulin Vedel 30900 [NIMES Îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "GRETA du GARD 17 Rue Dhuoda 30900 |NIMES ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "30900",
+          "texte_lu": "EDS 65 Rue du Moulin Vedel 30900 [NIMES îer juillet 2026 [|[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31000",
+          "texte_lu": "2 Rue d'Alsace Lorraine 31000 | TOULOUSE ler juillet 2026 |formation@toulouse,cci.fr",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "32 Rue de Lisie 31100 [TOULOUSE 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "IFCDIS 3 Rue Louis Courtois de Viçose] 31100 |TOULOUSE 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31100",
+          "texte_lu": "MICHEL CONDOMITTI 59 Rue Nicolas-Louis 31100 [TOULOUSE ter juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31140",
+          "texte_lu": "LABORATOIRE DEPARTEMENTAL EVA 76 chemin Boudou 31140 |LAUNAGUET îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31170",
+          "texte_lu": "AVENTUM 22 avenue du Louron 31170 |COLOMIERS îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31200",
+          "texte_lu": "55 boulevarde l'embouchure | 31200 [TOULOUSE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31290",
+          "texte_lu": "OFPS OCCITANIE 6 Lotissement Laoujole 31290 |VALLEGUE 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31300",
+          "texte_lu": "e ; 31300 [TOULOUSE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "31880",
+          "texte_lu": "LAVANDIER MARJOLAINE 10 chemin de la Tuilerie 31880 |LA SALVETAT SAINT GILLES [er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "32550",
+          "texte_lu": "1 avenue de la République 32550 |PAVIE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34000",
+          "texte_lu": "SUCCESS BUSINESS SCHOOL 80 Rue Isabelle Eberhardt 34000 | MONTPELLIER îer juillet 2026 |didier.delabreæsuccessbusinessschoo!l.com",
+          "candidats": []
+        },
+        {
+          "code_postal": "34070",
+          "texte_lu": "LAB-COMMERCES 7 Rue de l'Opale 34070 [MONTPELLIER îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34080",
+          "texte_lu": "SODEVA 534 Rue Marius Petipa 34080 | MONTPELLIER 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34090",
+          "texte_lu": "CHR-FORMATION 522 Avenue d'Occitanie 34090 | MONTPELLIER ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34110",
+          "texte_lu": "CLEAN FORMATION 21 avenue Emile Zola 34110 |FRONTIGNAN er juillet 2026 {|[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34130",
+          "texte_lu": "BIOFAQ LABORATOIRES 491 rue Charles Nungesser 34130 |MAUGUIO fer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34190",
+          "texte_lu": "SCIC IFAD Place Jules Ferry 34190 |GANGES ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34200",
+          "texte_lu": "LYCEE DE LA MER PAUL BOUSQUET Rue des cormorans BP 476 34200 |SETE îer juillet 2026 [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34200",
+          "texte_lu": "RODRIGUEZ MICHEL / MRFORMACONSEIL 266 Chemin du Rouquier 34200 |SETE îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34230",
+          "texte_lu": "LITTORAL FORMATION 42 Route de l'Apparition 34230 |ST BAUZILLE DE LA SYLVE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34430",
+          "texte_lu": "FORMABELLE EIRL PIETROBELLI 27 allée Jean-Monnet 34430 |SAINT JEAN DE VEDAS er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34630",
+          "texte_lu": "EMALTY FORMATION 6 boulevard de la Lisse 34630 | SAINT THIBERY îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34700",
+          "texte_lu": "ALIMSAFE 1 rue des quatre Coins 34700 |[ST-JEAN-DE-LA-BLAQUIÈRE [ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34800",
+          "texte_lu": "ACSENTYS 5 allée de la clairette 34800 |CEYRAS îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "34980",
+          "texte_lu": "ARNAUD SANDRINE - SANHY FORMATION 250 Chemin des Peyridisses 34980 |COMBAILLAUX îer juillet 2026 {[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46000",
+          "texte_lu": "CHAMBRE D'AGRICULTURE OÙ LOT 430 avenue Jean Jaures 46000 |CAHORS îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46000",
+          "texte_lu": "LABORATOIRE L & M 182 quai Cavagnac 46000 |CAHORS er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46000",
+          "texte_lu": "rue St Ambroise 46000 |CAHORS ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46100",
+          "texte_lu": "MP FORMATION 641 chemin du Grial 46100 |FIGEAC îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "46400",
+          "texte_lu": "46400 |ST CERE îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "48120",
+          "texte_lu": "SISTER CONCEPT FORMATION 2 Lieu-dit les Faux 48120 |ST ALBAN SUR LIMAGNOLE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "48200",
+          "texte_lu": "CFPPA DE LA LOZERE Civergols 48200 [SAINT-CHELY-D'APCHER ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "65000",
+          "texte_lu": "10 bis rue du IV septembre 65000 | TARBES îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66000",
+          "texte_lu": "66000 |PERPIGNAN er juillet 2026 |ccecchinat renees-orientales.chambagri.fr",
+          "candidats": []
+        },
+        {
+          "code_postal": "66100",
+          "texte_lu": "AAAA&FORMATIONS 33 Rue Alphonse Laveran 66100 |PERPIGNAN fer juillet 2026 \\|[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66200",
+          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "66200",
+          "texte_lu": "CFPPA PYRENEES ROUSSILLON Route d'Alénya 66200 Théza | 66200 |THEZA îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "81000",
+          "texte_lu": "CHAMBRE D'AGRICULTURE DU TARN 96 Rue des Agriculteurs 81000 |ALBI Îer juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "81000",
+          "texte_lu": "ACFC Avenue Albert Thomas 81000 |ALBI er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "81120",
+          "texte_lu": "QUALIFORM - SIEURAC 15 Route des Terres Blanches | 81120 |SIEURAC 1er juillet 2026 |[e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "82300",
+          "texte_lu": "CAMPOY KARINE 18 Rue Saint Exupéry 82300 [CAUSSADE ler juillet 2026 |[e-mail]",
+          "candidats": []
+        },
         {
           "code_postal": "66200",
           "texte_lu": "Route d'Alénya 66200 Théza",
@@ -2258,6 +4556,262 @@
           "code_postal": "53380",
           "texte_lu": "59 + Formatian'eaneall 53380 SAINT HILAIRE DU MAINE",
           "candidats": []
+        },
+        {
+          "code_postal": "44350",
+          "texte_lu": "AH Formation 44350 GUÉRANDE",
+          "candidats": []
+        },
+        {
+          "code_postal": "24350",
+          "texte_lu": "AMALYS Formations 24350 GUERANDE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49006",
+          "texte_lu": "CCI du Maine et Loire 49006 ANGERS Cedex 01",
+          "candidats": []
+        },
+        {
+          "code_postal": "49240",
+          "texte_lu": "CFC Les Buissonnets 49240 AVRILLÉ",
+          "candidats": []
+        },
+        {
+          "code_postal": "72700",
+          "texte_lu": "CFPPA La Germinière 72700 ROUILLON",
+          "candidats": []
+        },
+        {
+          "code_postal": "85210",
+          "texte_lu": "85210 STE HERMINE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49300",
+          "texte_lu": "CREADIS Formation 49300 CHOLET",
+          "candidats": []
+        },
+        {
+          "code_postal": "44310",
+          "texte_lu": "DEUE 44310 LA LIMOUZINIÈRE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49124",
+          "texte_lu": "49124 ST BARTHÉLÉMY D'ANJOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "60117",
+          "texte_lu": "EPLEFPA CFPPA Nantes Terre Atlantique CS 60117",
+          "candidats": []
+        },
+        {
+          "code_postal": "44323",
+          "texte_lu": "44323 NANTES",
+          "candidats": []
+        },
+        {
+          "code_postal": "85600",
+          "texte_lu": "FA 85600 MONTAIGU-VENDEE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49370",
+          "texte_lu": "sninisemesenss 49370 VAL D'ERDRE AUXENCE",
+          "candidats": []
+        },
+        {
+          "code_postal": "72000",
+          "texte_lu": "GRETA-CFA du Maine 72000 LE MANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "85000",
+          "texte_lu": "SERA | 85000 LA ROCHE SUR YON",
+          "candidats": []
+        },
+        {
+          "code_postal": "44339",
+          "texte_lu": "FERPANA ET 44339 NANTES Cedex 3",
+          "candidats": []
+        },
+        {
+          "code_postal": "49001",
+          "texte_lu": "49001 ANGERS Cedex 01",
+          "candidats": []
+        },
+        {
+          "code_postal": "85160",
+          "texte_lu": "La mie Caline Académie - SAS Monts Fournils 85160 SAINT JEAN DE MONTS",
+          "candidats": []
+        },
+        {
+          "code_postal": "85260",
+          "texte_lu": "EMRRNENNT TER 85260 LES BROUZILS",
+          "candidats": []
+        },
+        {
+          "code_postal": "49220",
+          "texte_lu": "49220 LION D'ANGERS",
+          "candidats": []
+        },
+        {
+          "code_postal": "44600",
+          "texte_lu": "Men formateur 44600 SAINT NAZAIRE",
+          "candidats": [
+            "BLUELAB SAINT-NAZAIRE",
+            "HALBIS SAINT NAZAIRE"
+          ]
+        },
+        {
+          "code_postal": "44338",
+          "texte_lu": "RE-TRAVAIL OUEST 44338 NANTES Cedex 3",
+          "candidats": []
+        },
+        {
+          "code_postal": "53380",
+          "texte_lu": "$G+ Formation et Consell 53380 SAINT HILAIRE DU MAINE",
+          "candidats": []
+        },
+        {
+          "code_postal": "44350",
+          "texte_lu": "44350 GUÉRANDE",
+          "candidats": []
+        },
+        {
+          "code_postal": "44350",
+          "texte_lu": "44350 GUERANDE",
+          "candidats": []
+        },
+        {
+          "code_postal": "44840",
+          "texte_lu": "44840 LES SORINIÈRES",
+          "candidats": []
+        },
+        {
+          "code_postal": "49006",
+          "texte_lu": "49006 ANGERS Cedex 01",
+          "candidats": []
+        },
+        {
+          "code_postal": "72000",
+          "texte_lu": "72000 LE MANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "49240",
+          "texte_lu": "49240 AVRILLÉ",
+          "candidats": []
+        },
+        {
+          "code_postal": "72700",
+          "texte_lu": "72700 ROUILLON",
+          "candidats": []
+        },
+        {
+          "code_postal": "44980",
+          "texte_lu": "44980 SAINTE-LUCE-SUR-LOIRE",
+          "candidats": []
+        },
+        {
+          "code_postal": "85210",
+          "texte_lu": "85210 STE HERMINE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49300",
+          "texte_lu": "49300 CHOLET",
+          "candidats": []
+        },
+        {
+          "code_postal": "44310",
+          "texte_lu": "44310 LA LIMOUZINIÈRE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49124",
+          "texte_lu": "49124 ST BARTHÉLÉMY D'ANJOU",
+          "candidats": []
+        },
+        {
+          "code_postal": "44817",
+          "texte_lu": "44817 ST HERBLAIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "44323",
+          "texte_lu": "44323 NANTES",
+          "candidats": []
+        },
+        {
+          "code_postal": "85600",
+          "texte_lu": "85600 MONTAIGU-VENDEE",
+          "candidats": []
+        },
+        {
+          "code_postal": "49370",
+          "texte_lu": "49370 VAL D'ERDRE AUXENCE",
+          "candidats": []
+        },
+        {
+          "code_postal": "72000",
+          "texte_lu": "72000 LE MANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "85000",
+          "texte_lu": "85000 LA ROCHE SUR YON",
+          "candidats": []
+        },
+        {
+          "code_postal": "44339",
+          "texte_lu": "44339 NANTES Cedex 3",
+          "candidats": []
+        },
+        {
+          "code_postal": "49001",
+          "texte_lu": "49001 ANGERS Cedex 01",
+          "candidats": []
+        },
+        {
+          "code_postal": "85160",
+          "texte_lu": "85160 SAINT JEAN DE MONTS",
+          "candidats": []
+        },
+        {
+          "code_postal": "85260",
+          "texte_lu": "85260 LES BROUZILS",
+          "candidats": []
+        },
+        {
+          "code_postal": "49220",
+          "texte_lu": "49220 LION D'ANGERS",
+          "candidats": []
+        },
+        {
+          "code_postal": "44600",
+          "texte_lu": "44600 SAINT NAZAIRE",
+          "candidats": [
+            "BLUELAB SAINT-NAZAIRE",
+            "HALBIS SAINT NAZAIRE"
+          ]
+        },
+        {
+          "code_postal": "44303",
+          "texte_lu": "44303 NANTES",
+          "candidats": []
+        },
+        {
+          "code_postal": "44338",
+          "texte_lu": "44338 NANTES Cedex 3",
+          "candidats": []
+        },
+        {
+          "code_postal": "53380",
+          "texte_lu": "53380 SAINT HILAIRE DU MAINE",
+          "candidats": []
         }
       ]
     },
@@ -2338,6 +4892,15 @@
           "adresse": "2, RUE PIERRE SEMARD BP 3126",
           "code_postal": "27031",
           "ville": "EVREUX",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GAILLON FORMATIONS",
+          "siret": "81378982300016",
+          "adresse": "11 rue de Gailloncel",
+          "code_postal": "27600",
+          "ville": "GAILLON",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2471,6 +5034,239 @@
           "code_postal": "76660",
           "texte_lu": "76660 BURES-EN-BRAY Stéphanie DUTILLOY",
           "candidats": []
+        },
+        {
+          "code_postal": "50120",
+          "texte_lu": "50120 CHERBOURG EN COTENTIN Samuel HULARD",
+          "candidats": []
+        },
+        {
+          "code_postal": "27270",
+          "texte_lu": "27270 LA CHAPPELLE GAUTHIER Guy BUSSON",
+          "candidats": []
+        },
+        {
+          "code_postal": "14500",
+          "texte_lu": "14500 VIRE NORMANDIE Anne SUQUET",
+          "candidats": []
+        },
+        {
+          "code_postal": "27220",
+          "texte_lu": "27220 LA BOISSIERE Cyril DELAMARRE",
+          "candidats": []
+        },
+        {
+          "code_postal": "27400",
+          "texte_lu": "27400 LOUVIERS Muriel GUILLAUME",
+          "candidats": []
+        },
+        {
+          "code_postal": "76420",
+          "texte_lu": "76420 BIHOREL Tiffany LESTROUBAC",
+          "candidats": []
+        },
+        {
+          "code_postal": "27000",
+          "texte_lu": "27000 EvreuxEVREUX Sandrine LE FLOCH",
+          "candidats": []
+        },
+        {
+          "code_postal": "76230",
+          "texte_lu": "76230 ISNEAUVILLE Stéphanie LESEUR",
+          "candidats": []
+        },
+        {
+          "code_postal": "76230",
+          "texte_lu": "76230 ISNEAUVILLE Stéphanie LESEUR",
+          "candidats": []
+        },
+        {
+          "code_postal": "76190",
+          "texte_lu": "76190 YVETOT [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "76130",
+          "texte_lu": "76130 MONT SAINT AIGNAN Guillaume RIDEL",
+          "candidats": []
+        },
+        {
+          "code_postal": "14000",
+          "texte_lu": "14000 CAEN Angélique MARTIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "14100",
+          "texte_lu": "14100 GLOS Jean-Christophe OMONT",
+          "candidats": []
+        },
+        {
+          "code_postal": "76000",
+          "texte_lu": "76000 ROUEN Leïla DJIRIDI",
+          "candidats": []
+        },
+        {
+          "code_postal": "27600",
+          "texte_lu": "27600 SAINT AUBIN SUR GAILLON Delphine DELAUNAY",
+          "candidats": [
+            "GAILLON FORMATIONS",
+            "LIC FORMATION"
+          ]
+        },
+        {
+          "code_postal": "61160",
+          "texte_lu": "61160 TRUN Marie SANSON",
+          "candidats": []
+        },
+        {
+          "code_postal": "76200",
+          "texte_lu": "76200 DIEPPE Sandrine PETIT",
+          "candidats": []
+        },
+        {
+          "code_postal": "76660",
+          "texte_lu": "76660 BURES-EN-BRAY Stéphanie DUTILLOY",
+          "candidats": []
+        },
+        {
+          "code_postal": "14500",
+          "texte_lu": "14500 VIRE NORMANDIE",
+          "candidats": []
+        },
+        {
+          "code_postal": "50120",
+          "texte_lu": "50120 CHERBOURG EN COTENTIN",
+          "candidats": []
+        },
+        {
+          "code_postal": "27270",
+          "texte_lu": "27270 LA CHAPPELLE GAUTHIER",
+          "candidats": []
+        },
+        {
+          "code_postal": "14500",
+          "texte_lu": "14500 VIRE NORMANDIE",
+          "candidats": []
+        },
+        {
+          "code_postal": "27220",
+          "texte_lu": "27220 LA BOISSIERE",
+          "candidats": []
+        },
+        {
+          "code_postal": "27400",
+          "texte_lu": "27400 LOUVIERS",
+          "candidats": []
+        },
+        {
+          "code_postal": "76420",
+          "texte_lu": "76420 BIHOREL",
+          "candidats": []
+        },
+        {
+          "code_postal": "14911",
+          "texte_lu": "14911 CAEN Cedex 9",
+          "candidats": []
+        },
+        {
+          "code_postal": "27000",
+          "texte_lu": "27000 EvreuxEVREUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "76230",
+          "texte_lu": "76230 ISNEAUVILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "76230",
+          "texte_lu": "76230 ISNEAUVILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "14074",
+          "texte_lu": "14074 CAEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "76190",
+          "texte_lu": "76190 YVETOT",
+          "candidats": []
+        },
+        {
+          "code_postal": "50000",
+          "texte_lu": "50000 SAINT-LO CEDEX",
+          "candidats": []
+        },
+        {
+          "code_postal": "50000",
+          "texte_lu": "50000 SAINT-LO",
+          "candidats": []
+        },
+        {
+          "code_postal": "27031",
+          "texte_lu": "27031 EVREUX Cedex",
+          "candidats": []
+        },
+        {
+          "code_postal": "76130",
+          "texte_lu": "76130 MONT SAINT AIGNAN",
+          "candidats": []
+        },
+        {
+          "code_postal": "14000",
+          "texte_lu": "14000 CAEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "61250",
+          "texte_lu": "61250 DAMIGNY",
+          "candidats": []
+        },
+        {
+          "code_postal": "14204",
+          "texte_lu": "14204 HEROUVILLE-SAINT-CLAIR Cedex",
+          "candidats": []
+        },
+        {
+          "code_postal": "14100",
+          "texte_lu": "14100 GLOS",
+          "candidats": []
+        },
+        {
+          "code_postal": "76000",
+          "texte_lu": "76000 ROUEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "76440",
+          "texte_lu": "76440 FORGES-LES-EAUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "61160",
+          "texte_lu": "61160 TRUN",
+          "candidats": []
+        },
+        {
+          "code_postal": "14000",
+          "texte_lu": "14000 CAEN",
+          "candidats": []
+        },
+        {
+          "code_postal": "76200",
+          "texte_lu": "76200 DIEPPE",
+          "candidats": []
+        },
+        {
+          "code_postal": "76230",
+          "texte_lu": "76230 ISMEAUVILLE",
+          "candidats": []
+        },
+        {
+          "code_postal": "76660",
+          "texte_lu": "76660 BURES-EN-BRAY",
+          "candidats": []
         }
       ]
     },
@@ -2480,7 +5276,7 @@
         "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
         "intitule": "arrete du 23 novembre 2022 (pdf - 131 kio)",
         "sha256": "143b101e6ffbea19b57abb72b867e816a17ae75fbccd220dfa29ad9ec51ebfdc",
-        "ocr": false,
+        "ocr": true,
         "recueil": false,
         "entete": [
           "6 décembre 2022           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 21 sur 142",
@@ -2505,29 +5301,19 @@
     },
     "ile-de-france": {
       "source": {
-        "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
+        "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
         "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
-        "intitule": "Arr&ecirc;té n&deg; IDF-2026-02-01-00001 portant publication de la liste des organismes de formation autorisés à mettre en &oelig;uvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale &ndash; 1er février 2026 - Abrogé (pdf - 311.3 kio)",
-        "sha256": "c651479196bcf5e6b4e7a6e229c44a914b83ce594cd68069c92e35d36e259d54",
-        "ocr": false,
+        "intitule": "Arr&ecirc;té n&deg; IDF-2026-07-28-00001 portant publication de la liste des organismes de formation autorisés à mettre en &oelig;uvre l’action de formation spécifique en matière d’hygiène alimentaire adaptée à l’activité des établissements de restauration commerciale &ndash; 28 juillet 2026 (pdf - 11.3 Mio)",
+        "sha256": "c9babed46bc25a905d065cec0671c3354bdf55afc9577e9333d06382e0f4bd2b",
+        "ocr": true,
         "recueil": false,
         "entete": [
-          "N°IDF-050-2026-02",
-          "PUBLIÉ LE 25 FÉVRIER 2026",
-          "IDF-2026-02-01-00001 - Arrêté portant publication de la liste des",
-          "organismes de formation autorisés à mettre en oeuvre l'action de"
+          "IDF-2026-07-28-00001",
+          "Arrêté portant publication de la liste des",
+          "organismes de formation autorisés à mettre en",
+          "matière d'hygiène alimentaire adaptée à"
         ],
-        "modifications": [
-          {
-            "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf",
-            "entete": [
-              "IDF-2026-07-28-00001",
-              "Arrêté portant publication de la liste des",
-              "organismes de formation autorisés à mettre en"
-            ],
-            "ajouts": 0
-          }
-        ]
+        "modifications": []
       },
       "centres": [
         {
@@ -2536,15 +5322,6 @@
           "adresse": "229 RUE SAINT HONORE",
           "code_postal": "75001",
           "ville": "PARIS 01",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "MAMA ACADEMY",
-          "siret": "90812031400012",
-          "adresse": "10 RUE DE PENTHIEVRE",
-          "code_postal": "75008",
-          "ville": "PARIS 08",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2567,9 +5344,9 @@
           "personne_physique": false
         },
         {
-          "nom": "L'ESSENTIEL EST DANS LA FORMATION",
-          "siret": "51935563000012",
-          "adresse": "32 BD DE STRASBOURG CS 30108",
+          "nom": "CFA CCIA",
+          "siret": "90115828700028",
+          "adresse": "27 RUE D'ENGHIEN",
           "code_postal": "75010",
           "ville": "PARIS 10",
           "confiance": 100,
@@ -2585,45 +5362,36 @@
           "personne_physique": false
         },
         {
-          "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION ILE DE FRANCE , CMAR IDF",
-          "siret": "13002797200012",
-          "adresse": "72-74 rue de Reuilly",
-          "code_postal": "75012",
-          "ville": "PARIS 12",
-          "confiance": 75,
+          "nom": "ECOLE DES PARENTS ET DES EDUCATEURS D'ILE DE FRANCE",
+          "siret": "78471870200037",
+          "adresse": "5 IMPASSE DU BON SECOURS",
+          "code_postal": "75011",
+          "ville": "PARIS",
+          "confiance": 60,
           "personne_physique": false
         },
         {
-          "nom": "AS COMPETENCES",
-          "siret": "91899583800011",
-          "adresse": "61 RUE DE LYON",
+          "nom": "CFA FRANCE",
+          "siret": "91812606100038",
+          "adresse": "61  RUE DE LYON",
           "code_postal": "75012",
           "ville": "PARIS 12",
           "confiance": 100,
           "personne_physique": false
         },
         {
-          "nom": "BOUTIQUES DE GESTION PARIS ILE DE FRANCE",
-          "siret": "32250551200077",
-          "adresse": "36 ALLÉE VIVALDI",
+          "nom": "3.14 ACADEMY",
+          "siret": "91920885000017",
+          "adresse": "8 RUE ABEL",
           "code_postal": "75012",
           "ville": "PARIS 12",
-          "confiance": 60,
+          "confiance": 100,
           "personne_physique": false
         },
         {
           "nom": "GROUPE LOGIS HOTELS",
           "siret": "78436091900020",
           "adresse": "83 Avenue d'Italie",
-          "code_postal": "75013",
-          "ville": "PARIS 13",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "PARIS FORMATION",
-          "siret": "94979264200017",
-          "adresse": "2  RUE DU COLONEL DOMINE",
           "code_postal": "75013",
           "ville": "PARIS 13",
           "confiance": 100,
@@ -2639,11 +5407,11 @@
           "personne_physique": false
         },
         {
-          "nom": "LE CORDON BLEU",
-          "siret": "58211586100053",
-          "adresse": "13-15 Quai André Citroën",
-          "code_postal": "75015",
-          "ville": "PARIS 15",
+          "nom": "AKREATOR FORMATIONS",
+          "siret": "79054901800030",
+          "adresse": "3 RUE DE L'ARIOSTE",
+          "code_postal": "75016",
+          "ville": "PARIS 16",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2666,38 +5434,11 @@
           "personne_physique": false
         },
         {
-          "nom": "INSTITUT DE FORMATION ET DE COMPETENCES",
-          "siret": "93842274800013",
-          "adresse": "2  RUE FRANCOEUR",
-          "code_postal": "75018",
-          "ville": "PARIS 18",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
           "nom": "YOUCEF KHODJA SABRINA",
           "siret": "81113896500025",
           "adresse": "118-130 AVENUE JEAN JAURES FORQUALIM",
           "code_postal": "75019",
           "ville": "PARIS 19",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "IDF FORMATION",
-          "siret": "91083136100019",
-          "adresse": "11 RUE FERDINAND GAMBON",
-          "code_postal": "75020",
-          "ville": "PARIS 20",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "INAA FORMATION & CONSEIL",
-          "siret": "91819992800014",
-          "adresse": "4 ALL JEAN PAUL SARTRE",
-          "code_postal": "77186",
-          "ville": "NOISIEL",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2725,15 +5466,6 @@
           "adresse": "3  PLACE OCTOGONALE",
           "code_postal": "77700",
           "ville": "CHESSY",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "PRO ETUDES",
-          "siret": "84805701400039",
-          "adresse": "4 RUE LOUIS BLERIOT",
-          "code_postal": "78130",
-          "ville": "LES MUREAUX",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2783,20 +5515,20 @@
           "personne_physique": false
         },
         {
-          "nom": "HORIZONS",
-          "siret": "42826196000036",
-          "adresse": "10 Chemin du Larris POLE ECONOMIE SOLIDAIRE",
-          "code_postal": "91150",
-          "ville": "ETAMPES",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
           "nom": "FORM'ALACARTE",
           "siret": "50890422400047",
           "adresse": "46 RUE PIERRE BROSSOLETTE",
           "code_postal": "91360",
           "ville": "EPINAY SUR ORGE",
+          "confiance": 100,
+          "personne_physique": false
+        },
+        {
+          "nom": "GLD ACADEMY",
+          "siret": "95092055300019",
+          "adresse": "333 AV GEORGES CLEMENCEAU",
+          "code_postal": "92000",
+          "ville": "NANTERRE",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2810,38 +5542,11 @@
           "personne_physique": false
         },
         {
-          "nom": "CITY FORMATION ACADEMY",
-          "siret": "98485628600013",
-          "adresse": "99  AV ACHILLE PERETTI",
-          "code_postal": "92200",
-          "ville": "NEUILLY SUR SEINE",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "AS FORMATION NEUILLY",
-          "siret": "84047370600017",
-          "adresse": "151 Avenue Achile Peretti",
-          "code_postal": "92200",
-          "ville": "NEUILLY SUR SEINE",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "PARIS NORD FOOD FORMATION",
-          "siret": "98228320200017",
-          "adresse": "14 RUE BEFFROY",
-          "code_postal": "92200",
-          "ville": "NEUILLY SUR SEINE",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "DIGIVODA",
-          "siret": "48834744400033",
-          "adresse": "5  RUE JULES BARBIER",
-          "code_postal": "92290",
-          "ville": "CHATENAY MALABRY",
+          "nom": "MENTORE",
+          "siret": "98058399100024",
+          "adresse": "6  RUE DES BATELIERS BUREAU 3",
+          "code_postal": "92110",
+          "ville": "CLICHY",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2873,11 +5578,11 @@
           "personne_physique": false
         },
         {
-          "nom": "PERFORMAT WEB",
-          "siret": "78867421600023",
-          "adresse": "120  RUE JEAN JAURES",
-          "code_postal": "92300",
-          "ville": "LEVALLOIS PERRET",
+          "nom": "AFAP FORMATION",
+          "siret": "94925073200011",
+          "adresse": "1122 AV ROGER SALENGRO",
+          "code_postal": "92370",
+          "ville": "CHAVILLE",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2891,15 +5596,6 @@
           "personne_physique": false
         },
         {
-          "nom": "IACOMY",
-          "siret": "95100576800019",
-          "adresse": "15 RUE EDOUARD MANET",
-          "code_postal": "92600",
-          "ville": "ASNIERES SUR SEINE",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
           "nom": "AFPA ENTREPRISES",
           "siret": "82409268800012",
           "adresse": "3, rue Franklin",
@@ -2909,9 +5605,9 @@
           "personne_physique": false
         },
         {
-          "nom": "LA NATIONALE DU LOGEMENT",
-          "siret": "84209895600050",
-          "adresse": "5  RUE DE LISBONNE",
+          "nom": "DREAM ACADEMY",
+          "siret": "89515340100024",
+          "adresse": "1 Rue des Polyanthas",
           "code_postal": "93110",
           "ville": "ROSNY SOUS BOIS",
           "confiance": 100,
@@ -2927,24 +5623,6 @@
           "personne_physique": false
         },
         {
-          "nom": "IFEH",
-          "siret": "38513207100049",
-          "adresse": "9 AVENUE DE ROSNY",
-          "code_postal": "93130",
-          "ville": "NOISY LE SEC",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "CENTRE HOSPITALIER GENERAL DE ST DENIS",
-          "siret": "26930101600144",
-          "adresse": "2  RUE DU DR DELAFONTAINE",
-          "code_postal": "93200",
-          "ville": "ST DENIS",
-          "confiance": 67,
-          "personne_physique": false
-        },
-        {
           "nom": "AGRO QUALITY CONSULTING FRANCE",
           "siret": "47892652000030",
           "adresse": "AVENUE COLONEL ROL TANGUY  BAT  FOXTROT",
@@ -2954,29 +5632,20 @@
           "personne_physique": false
         },
         {
-          "nom": "QUICK SERVICES",
-          "siret": "87980474800033",
-          "adresse": "45 AVENUE VICTOR HUGO PARC DES PORTES DE PARIS   BAT 264",
-          "code_postal": "93300",
-          "ville": "AUBERVILLIERS",
+          "nom": "E-FORMATION FRANCE",
+          "siret": "90935174400042",
+          "adresse": "35 AVENUE EDOUARD VAILLANT",
+          "code_postal": "93500",
+          "ville": "PANTIN",
           "confiance": 100,
           "personne_physique": false
         },
         {
-          "nom": "RCV EXPERT",
-          "siret": "91069702800025",
-          "adresse": "41 AVENUE DE LATTRE DE TASSIGNY",
-          "code_postal": "93800",
-          "ville": "EPINAY SUR SEINE",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "SAD'S FORMATION",
-          "siret": "53361371700024",
-          "adresse": "78 RUE GARIBALDI",
-          "code_postal": "94100",
-          "ville": "ST MAUR DES FOSSES",
+          "nom": "DAFSI FORMATION",
+          "siret": "90368758000014",
+          "adresse": "20 AV DU GEN PIERRE BILLOTTE",
+          "code_postal": "94000",
+          "ville": "CRETEIL",
           "confiance": 100,
           "personne_physique": false
         },
@@ -2999,47 +5668,11 @@
           "personne_physique": false
         },
         {
-          "nom": "BUSINESS K CONCEPT",
-          "siret": "89226668500049",
-          "adresse": "2  RUE DU NOUVEAU BERCY",
-          "code_postal": "94220",
-          "ville": "CHARENTON LE PONT",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "CENTRE NATIONAL DE FORMATION EN SECURITE ET ENVIRONNEMENT",
-          "siret": "48237930200037",
-          "adresse": "7  PL HENRI IV",
-          "code_postal": "94220",
-          "ville": "CHARENTON LE PONT",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
           "nom": "SUPER CONSEILS ET FORMATIONS",
           "siret": "83298738200039",
           "adresse": "8 B RUE DENIS PAPIN",
           "code_postal": "94240",
           "ville": "L HAY LES ROSES",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "SAFE TO EAT",
-          "siret": "94914091700020",
-          "adresse": "AVENUE DE L'EUROPE CENTRE D AFFAIRES 6 EME ETAGE TOUR EU",
-          "code_postal": "94320",
-          "ville": "THIAIS",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "PERFORMHANCE",
-          "siret": "90791919500012",
-          "adresse": "5 ter AV CELINA",
-          "code_postal": "94500",
-          "ville": "CHAMPIGNY SUR MARNE",
           "confiance": 100,
           "personne_physique": false
         },
@@ -3062,33 +5695,6 @@
           "personne_physique": false
         },
         {
-          "nom": "G-FORMA",
-          "siret": "93983567400010",
-          "adresse": "27  BOULEVARD DU 11 NOVEMBRE 1918",
-          "code_postal": "95220",
-          "ville": "HERBLAY",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "SK EVOLUTION",
-          "siret": "88159410500010",
-          "adresse": "2 PLACE AUGUSTE RENOIR",
-          "code_postal": "95230",
-          "ville": "SOISY SOUS MONTMORENCY",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
-          "nom": "ACTION",
-          "siret": "53418175500016",
-          "adresse": "20 ALLEE ERIDAN",
-          "code_postal": "95350",
-          "ville": "ST BRICE SOUS FORET",
-          "confiance": 100,
-          "personne_physique": false
-        },
-        {
           "nom": "SILINE NUTRILAB",
           "siret": "87973204800019",
           "adresse": "7  RUE DU COLONEL DRIANT",
@@ -3100,86 +5706,435 @@
       ],
       "a_verifier": [
         {
-          "code_postal": "94120",
-          "texte_lu": "Ile-de-France           AFTER ALL                                          80 428 175 600 028              94120                      01/02/",
+          "code_postal": "21210",
+          "texte_lu": "1 >, 19 = > Su 21210 |wl-|ÿ di",
           "candidats": []
         },
         {
-          "code_postal": "77420",
-          "texte_lu": "Ile-de-France                                              82 422 814 200 108                              77420                      01/02/",
+          "code_postal": "91000",
+          "texte_lu": "9202/20/b2 SIHVd L00S2 91000 ZbS 00S 8L6 SYS NOILVNHO1A O3AILLHY eou14-8p-e1|",
           "candidats": []
         },
         {
-          "code_postal": "93240",
-          "texte_lu": "Ile-de-France                                              82 422 814 200 025                              93240   STAINS             01/02/",
+          "code_postal": "61000",
+          "texte_lu": "9202/20/2 | L3HHAd-SIOTIVAZT| 00826 | 61000 16€ p6/ 0E6 SNOILVNWHO1 988 3ON39V eoue14-8p-81|",
           "candidats": []
         },
         {
-          "code_postal": "75019",
-          "texte_lu": "Ile-de-France           ALIM’AUDIT                                          913 386 223 00014              75019   PARIS              01/02/",
+          "code_postal": "21000",
+          "texte_lu": "9202/20/+2 TINHLNON| 0016 | 21000 889 260 »z8 S3SIHd3HLNI Vd14v eou14-2p-e1|",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "9202/20/p2 SIHVd LLOGZ 82000 SG £6L 22 03:4V eoue14-8p-21|",
+          "candidats": []
+        },
+        {
+          "code_postal": "92000",
+          "texte_lu": "9202/20/+2 be” 08016 92000 SEZ SP9 02S voOdv eoue1-p-e1]",
+          "candidats": []
+        },
+        {
+          "code_postal": "91000",
+          "texte_lu": "9202/20/+2 19203 91000 SGZ L8L PES JHVS NOLLOV eoue1-p-e1]",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/20/b2 SIHVd 80052 21000 590 2h 86 LLVAR eou14-8p-01|",
+          "candidats": []
+        },
+        {
+          "code_postal": "92000",
+          "texte_lu": "9202/20/P2 SIHVd 6002 92000 PEL 082 028 VHLS3130 eoue1J-8p-e||",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/10#2|  SIHvd| 60052 61000 802 SL0 286 NOILVAONNI 1LidvO eoue14-ep-e||",
+          "candidats": []
+        },
+        {
+          "code_postal": "19000",
+          "texte_lu": "9202/20/v2 SIHVd L10SZ 19000 S9L LSE S6b NOLLVNHO: 4 13 9 eoue1J-8p-eI|",
+          "candidats": []
+        },
+        {
+          "code_postal": "91000",
+          "texte_lu": "2202/L0/v2 SIHVd +002 91000 9EL OL 168 suoNEU10 HZS eoue1J-8p-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/20/p2z |  ALLAYT-SNOSIVN 00982 21000 SEP 68 198 INNVTINO AHYHONOB eoue1J-8p-eI|",
+          "candidats": []
+        },
+        {
+          "code_postal": "29000",
+          "texte_lu": "0202/L0/v2 SIHVd L10SZ 29000 #12 196 10S NOILVNHO1 ANS 3N18 eoue1J-8p-e||",
+          "candidats": []
+        },
+        {
+          "code_postal": "29000",
+          "texte_lu": "9202/10/2 | L3HH3d-SIOTIVAZT| 00826 | 29000 28€ 021 p8€ NOLLVNHO 3SIHONVEHA ANVHLH38 sou14-ep-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "62000",
+          "texte_lu": "cozowel “ans rh 006b6 62000 288 0/8 688 NOILLVNHO1 VH38 eoue14-ep-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "0202/10/02 0 SS682 61000 28 £9+ zS6 S'I3SNO9 13 SNOILVNHO1 AV ZV eoue1-ep-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/20/v2 3I0A38H4N09 00p26 21000 819 698 06 3ONVHA NOILLVLIO TX3 AVav eoue13-ep-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "9202/20/v2 SNI14 01p82 22000 990 ES9 28 ANIHGATV eoue13-ep-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "szozuowel  “HNS-1NANNOG 08€+6 61000 6/5 2/S p£6 NOILVNHO1 8v1n3 eoue1J-8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "01000",
+          "texte_lu": "PRROTEORISS 00016 01000 SE8 96€ 8E6 S30N313dN09 $3Q 31093 eou1J-8p-e||",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202//0/P2 SIHvd SLOGZ 61000 201 886 £e6 NOILVNHO1 OVLVa eoue1-8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/+2 AN9I808 000€6 61000 SE+ 990 829 NVZNS NAWHVQ sou: -8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "e202//0/v2 SIHvd 80062 22000 60€ +62 60+ | gx aUVNO NOILOY 1V001 HO sou: -8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "51000",
+          "texte_lu": "| seneuoe DE 51000 962 868 86 | ANSOVOVNOLVAMOSAUO|  suurepal",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "nié 21082 21000 246 260 OT | Lys] 1uv,1 3Q 13 SHALLAN 30 IHENVHO Fear ePrel",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/L0/P2 ANDIHO|  OSEIS | 21000 221 2/1 268 Sd9 449 eoue14-8p-21|",
+          "candidats": []
+        },
+        {
+          "code_postal": "31000",
+          "texte_lu": "9202/20/v2 ae RIRE 31000 C1 906 286 | SHIgISINN NOILVNHOA TASNOD AN1O etais",
+          "candidats": []
+        },
+        {
+          "code_postal": "92000",
+          "texte_lu": "9202/20/b2 SANSIUNS| 05/26 | 92000 168 90p Sp8 Qi 26 1949 eoue14-2p-21|",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "9202/L0/#2|  SIkvd| 010SZ 82000 282 8SL 106 vI99 v40 eoue14-2p-e1|",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "9202/20/r2 SATIIOUVS| 00296 | 82000 2p9 982 192 NOILVNHO1 WH eoue1-ep-el",
+          "candidats": []
+        },
+        {
+          "code_postal": "02000",
+          "texte_lu": "geozzowz|  SIHVd ELOSZ 02000 616 09€ +82 S13L0H S1901 341049 eou.4-p-8I|",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "9202/20/42 | ANNOSS3-138HOD| 00116 | 22000 #02 901 661 ANNOSS 2.1 30 V1IHO eoue14-8p-e1",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/L0/v2 SHHILNVN 00026 61000 ESS 026 0S6 AN3QVOY 19 eou.4-8p-8I|",
+          "candidats": []
+        },
+        {
+          "code_postal": "01000",
+          "texte_lu": "D RC 01000 29 SE 6€6 VNHO4-9 soue.4-8p-el]",
+          "candidats": []
+        },
+        {
+          "code_postal": "22000",
+          "texte_lu": "9202/20/P2 SINAG-INIVS| 0026 | 22000 60/ £0p 018 ANLILSNI VSd39 eoue14-8p-8II",
+          "candidats": []
+        },
+        {
+          "code_postal": "11000",
+          "texte_lu": "9202/L0/v2 3TIALHOATV 0p1p6 11000 290 p6€ 206 SidS4 eou14-p-eI|",
+          "candidats": []
+        },
+        {
+          "code_postal": "02000",
+          "texte_lu": "9202/L0/v2 SIH3INDIOO 01E82 02000 918 8/9 €08 dNOH9.VNHO1 eou14-p-e1]",
+          "candidats": []
+        },
+        {
+          "code_postal": "12000",
+          "texte_lu": "2202/10/v2 SIHVd 21062 12000 20 0€ 62S | 310r 3Q 30HNOS NOI1Y1OQ 3Q SANO4 eou.4-8p-8I|",
+          "candidats": []
+        },
+        {
+          "code_postal": "01000",
+          "texte_lu": "9202/L0/F2 AHO1O| 01126 | 01000 »9€ 889 e6 ANOINYNAQ WA eue14-9p-21|",
+          "candidats": []
+        },
+        {
+          "code_postal": "92000",
+          "texte_lu": "AINOD UE 02122 92000 #0E 1€ 818 |13  3T113HNL1N90I90S  NOILHASNI.1 eouB14-p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/v2 ASS3HO 0022 61000 106 998 686 713SN09 NOILLYNHO A H3V4 eou.4-8p-8I|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/P2 SNIVLS| ObZ€6 | 61000 616 180 £68 NOLLVNHO1 dOHd-3 eou1J-8p-8l|",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "9207/L0/#2|  SIkvd| 02052 82000 8p8 296 168 SHNIN3HdIHLNZ S3Q LNHVE 31 eouB14-ep-e||",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "AIDE SIHvd 010SZ 21000 0€9 SE 61S NOILVWHO1 v1 SNVQ 153 TALLN3SS3.1 eoue14-8p-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "91000",
+          "texte_lu": "9202/20/P2 SIHVd 210SZ 91000 689 2PS 629 SLANHNO9 $3Q 310931 eoue1-8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/v2 SIHVd 210SZ 61000 985 S08 886 O9VS3 eoue1-8p-8||",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/L0/+2 NVOHVO-AHAIT| 06186 | 61000 /p9 98 629 SATVY eouei4-2p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/P2 NVHA3S 02266 61000 618 80 pz6 HALH3SNI eoue14-8p-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "9202/20/Z 1131349 000p6 82000 LDE 90€ 816 | VNWHOINENI eouei-8p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/P2 SIHVd 0202 61000 19€ LES 016 NOILVNHO: 4 sou14-ep-8l|",
+          "candidats": []
+        },
+        {
+          "code_postal": "81000",
+          "texte_lu": "9202/10/2 | L3HH3d-SIOTIVAZT|  00€26 | 81000 »9/ 901 £66 NOILVNHOAAXO eoueiJ-ep-el|",
+          "candidats": []
+        },
+        {
+          "code_postal": "12000",
+          "texte_lu": "9202/10/2 | L3HHAd-SIOTIVAZT| 00826 | 12000 ppp 00€ 88€ ONIdIOH 80 eoue14-ep-e1|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202/20/+2 SIHVd 8002 61000 SS6 888 026 NOLLVWHO1 3W eou14-ep-eI|",
+          "candidats": []
+        },
+        {
+          "code_postal": "06000",
+          "texte_lu": "9202/L0/v2 “ANDO 1NOE _ ouæ | 06000 605 202 126 +INLILSNI 8 eoue14-2p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "12000",
+          "texte_lu": "9202/L0/v2 SIHVd 8002 12000 pSS L60 0S ASSar ZNOZVN eoue1J-8p-8I",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/L0/v2 SIHVd 8002 21000 LE 021 806 ANZOVOY VNVA eoue1J-8p-8II",
+          "candidats": []
+        },
+        {
+          "code_postal": "25000",
+          "texte_lu": "-LNIVS-SHAITIIA 0y98z 25000 048 888 261 | 13 SI0N3I9S S2Q SHAILAN S3Q 23947 huis.",
+          "candidats": []
+        },
+        {
+          "code_postal": "82000",
+          "texte_lu": "moinwel “Héé HET 006p6 82000 PEL LOY 661 | NOTIVM NIAZONVT LNZTVAA TOd 33947 eouei-ep-e1]",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9207/20#2| ZANANHNOOVI|  OZ1E6 | 21000 £p8 SSE 268 HAINNIN SNOILVNHO1 $37 eouei4-8p-8l|",
+          "candidats": []
+        },
+        {
+          "code_postal": "91000",
+          "texte_lu": "__ s2020w2|  nzinzouv) 0016 | 91000 261 608 686 |\" aanomo viiszu|  soueurepren",
+          "candidats": []
+        },
+        {
+          "code_postal": "92000",
+          "texte_lu": "9202/20/PZ SIHVd 61052 92000 996 SL LIS VNIHVS VrAOHM 130NOA sou14-ep-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "26000",
+          "texte_lu": "9202/20/v2 NNIN3EN 37 NAS 26000 0Pp 82 CI | LOn - 301AuaS IVIANON - SOLSIHBIM bus",
+          "candidats": []
+        },
+        {
+          "code_postal": "91000",
+          "texte_lu": "9202/20/P2 SATIIOUVS| 00296 | 91000 596 Sp9 016 AN3QYOY HOLOIA eoue14-8p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "01000",
+          "texte_lu": "9202//0/P2 SIHVd 10062 01000 201 291 268 NOLLVNHO1 3NOGN3A eouei4-8p-81|",
+          "candidats": []
+        },
+        {
+          "code_postal": "21000",
+          "texte_lu": "9202/20/PZ ATIIN3O|  OG26 | 21000 Spr 984 0v6 SNOILVWHO: df LN3TVL eoue1-2p-21|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "920z/20/rz | TIAVWVHO-ASSION 0SSZL 61000 2SE r8+ 616 SLIANY dS sou14-ep-8l|",
+          "candidats": []
+        },
+        {
+          "code_postal": "01000",
+          "texte_lu": "9202/L0/v2 RER os | 01000 GO! p6S 188 NOLLN1OA3 HS eoue1-8p-e1|",
+          "candidats": []
+        },
+        {
+          "code_postal": "61000",
+          "texte_lu": "9202//0/P2 ATIANONEY 00S6 61000 8+0 2E2 6/8 aVIHLAN ANITIS eouei-8p-e1|",
+          "candidats": []
+        },
+        {
+          "code_postal": "94700",
+          "texte_lu": "Ile-de-France 2N FORMATION GALAI SANDRINE 881 476 147 00015 94700 MAISONS-ALFORT",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France           ARCHIPEL                                           33 825 742 100 028              75008   PARIS              01/02/",
+          "texte_lu": "Ile-de-France 2V177 948 447 065 00012 75008 PARIS 24/07/2026",
           "candidats": [
+            "2V177",
             "CA  FRANCE",
-            "SF FRANCE",
-            "ST FRANCE"
+            "SF FRANCE"
+          ]
+        },
+        {
+          "code_postal": "77420",
+          "texte_lu": "Ile-de-France PROFESSIONNELLE DES ADULTES 82 422 814 200 108 77420 MARNE 24/07/2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "75007",
+          "texte_lu": "Ile-de-France AKTIVEO FORMATION SAS 918 500 547 00016 75007 PARIS 24/07/2026",
+          "candidats": [
+            "AKTIVEO FORMATION SAS",
+            "TH CONSULTING",
+            "ORIFF-PL Ile de France"
+          ]
+        },
+        {
+          "code_postal": "75019",
+          "texte_lu": "Ile-de-France ALIM'AUDIT 913 386 223 00014 75019 PARIS 24/07/2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France ARCHIPEL 33 825 742 100 028 75008 PARIS 24/07/2026",
+          "candidats": [
+            "5A Conseil",
+            "AD CONSEIL ET FORMATION",
+            "CA  FRANCE"
           ]
         },
         {
           "code_postal": "75002",
-          "texte_lu": "Ile-de-France           ASFOREST                                           30 497 431 400 011              75002   PARIS              01/02/",
+          "texte_lu": "Ile-de-France ASFOREST 30 497 431 400 011 75002 PARIS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "94500",
-          "texte_lu": "Ile-de-France            BEKA FORMATION                                     889 870 887 00029              94500                     01/02/2",
+          "texte_lu": "Ile-de-France BEKA FORMATION 889 870 887 00029 94500 (APE SUR Fe",
           "candidats": []
         },
         {
           "code_postal": "92110",
-          "texte_lu": "Ile-de-France            BK SERVICES                                       82 001 073 400 052              92110   CLICHY            01/02/2",
+          "texte_lu": "Ile-de-France BK SERVICES 82 001 073400 052[ 92110 | CLICHY 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "78600",
-          "texte_lu": "Ile-de-France            BOUCHARD GUILLAUME                                 851 489 435 00012              78600   MAISONS-LAFITTE   01/02/2",
+          "texte_lu": "Ile-de-France BOUCHARD GUILLAUME 851 489 435 00012 78600 MAISONS-LAFITTE | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75001",
-          "texte_lu": "Ile-de-France            BRIGHT FORMATION                                   837 512 763 00017              75001   PARIS             01/02/2",
+          "texte_lu": "Ile-de-France BRIGHT FORMATION 837 512 763 00017 75001 PARIS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75004",
-          "texte_lu": "Ile-de-France            BZH Formations                                     891 410 136 00016              75004   PARIS             01/02/2",
+          "texte_lu": "Ile-de-France BZH Formations 891 410 136 00016 75004 PARIS 24/07/2026",
           "candidats": []
         },
         {
-          "code_postal": "75002",
-          "texte_lu": "Ile-de-France            CCID Paris                                        13 001 727 000 195              75002   Paris             01/02/2",
+          "code_postal": "75010",
+          "texte_lu": "lle-de-France CCID Paris 13 001 727 000 054 75010 PARIS 24/07/2026",
           "candidats": []
-        },
-        {
-          "code_postal": "75012",
-          "texte_lu": "Ile-de-France            CERTIFCOM                                         88 147 325 000 010              75012   PARIS             01/02/2",
-          "candidats": [
-            "CE CONSEIL",
-            "CERTIFCOM",
-            "BOUTIQUES DE GESTION PARIS ILE DE FRANCE"
-          ]
         },
         {
           "code_postal": "92150",
-          "texte_lu": "Ile-de-France            CFCT 92 IDF                                        845 406 891 00026              92150   SURESNES          01/02/2",
+          "texte_lu": "Ile-de-France CFCT 92 IDF 845 406 891 00026 | 92150 | SURESNES 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France                                                               982 926 412 00015              75008   PARIS             01/02/2",
+          "texte_lu": "Ile-de-France EN CONSEIL FORMATION  NUISIBLES | 932 926 412 00015 75008 PARIS AURENER",
           "candidats": [
             "5A Conseil",
             "AD CONSEIL ET FORMATION",
@@ -3188,17 +6143,22 @@
         },
         {
           "code_postal": "91350",
-          "texte_lu": "Ile-de-France            CFP GPS                                            892 172 172 00017              91350   GRIGNY            01/02/2",
+          "texte_lu": "Ile-de-France CFP GPS 892 172172000177 | 91350 | GRIGNY 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "95270",
-          "texte_lu": "Ile-de-France                                                              48 815 005 300 038              95270   BELLEFONTAINE        01/0",
+          "texte_lu": "Ile-de-France ROUES 48 815 005 300 038 95270 BELLEFONTAINE",
+          "candidats": []
+        },
+        {
+          "code_postal": "92600",
+          "texte_lu": "Ile-de-France CSF FORMATION 910 967 165 00036 92600 ASNIERE-SUR-SENE | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France                                                               409 294 303 00022              75008   PARIS                01/0",
+          "texte_lu": "Ile-de-France CTRE LOCAL ACTION QUALITÉ ÎLE-DE:-| ,59 294 303 00022 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -3206,43 +6166,47 @@
           ]
         },
         {
+          "code_postal": "93000",
+          "texte_lu": "Ile-de-France DARMYN SUZAN 528 056 435 00019 93000 BOBIGNY 24/07/2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "75012",
+          "texte_lu": "Ile-de-France DY QUALITE 877 686 121 00030 75012 PARIS 24/07/2026",
+          "candidats": [
+            "3.14 ACADEMY",
+            "AS COMPETENCES",
+            "ECOLE DU VIN DE FRANCE"
+          ]
+        },
+        {
           "code_postal": "91000",
-          "texte_lu": "Ile-de-France            ECOLE DES COMPETENCES                              938 396 835 00010              91000                        01/0",
+          "texte_lu": "lle-de-F ECOLE DES COMPETENCES 38 396 835 00010 91000 EVRY: ÉAURIENES",
           "candidats": []
         },
         {
           "code_postal": "94380",
-          "texte_lu": "Ile-de-France            EDULAB FORMATION                                   934 572 579 00019              94380                        01/0",
+          "texte_lu": "Ile-de-France EDULAB FORMATION 934 572 579 00019 94380 PONNEUIESUR- 24/07/2028",
           "candidats": []
         },
         {
           "code_postal": "94240",
-          "texte_lu": "Ile-de-France            EDUSTAR                                            894 166 867 00024              94240   L’HAY-LES-ROSES      01/0",
+          "texte_lu": "lle-de-France EDUSTAR 894 166 867 00024 94240 L'HAY-LES-ROSES | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75005",
-          "texte_lu": "Ile-de-France            ENVOGUE FORMATION                                  898 620 117 00017              75005   PARIS                01/0",
+          "texte_lu": "Ile-de-France ENVOGUE FORMATION 898 620 117 00017 75005 |PARIS |24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "93240",
-          "texte_lu": "Ile-de-France            E-PROD FORMATION                                   893 081 919 00019              93240   STAINS               01/0",
-          "candidats": []
-        },
-        {
-          "code_postal": "95530",
-          "texte_lu": "Ile-de-France            ERGONEO                                           89 778 888 100 018              95530                     01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "92390",
-          "texte_lu": "Ile-de-France            EX-HYG                                             518 061 726 00023              92390                        01/0",
+          "texte_lu": "Ile-de-France E-PROD FORMATION 893 081 919 00019 | 93240 | STAINS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "95200",
-          "texte_lu": "Ile-de-France            F C A Formation Conseil Audit                      789 634 896 00011              95200   SARCELLES            01/0",
+          "texte_lu": "Ile-de-France F C A Formation Conseil Audit 789 634 896 00011 | 95200 | SARCELLES 24/07/2026",
           "candidats": [
             "BH CONSEIL",
             "CENTRE CONSEIL FORMATION",
@@ -3251,27 +6215,27 @@
         },
         {
           "code_postal": "77170",
-          "texte_lu": "Ile-de-France            L’INSERTION    SOCIOCULTURELLE   ET 818 371 304 00036                             77170                        01/0",
+          "texte_lu": "Ile-de-France L'INSERTION  SOCIOCULTURELLE  ET| 818 371 304 00036 77170 ROBERT",
+          "candidats": []
+        },
+        {
+          "code_postal": "92110",
+          "texte_lu": "Ile-de-France FM DYNAMIQUE 937 688 364 00010 | 92110 | CLICHY 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75016",
-          "texte_lu": "Ile-de-France            FONDATION APPRENTIS D’AUTEUIL                      775 688 799 00011              75016   PARIS                01/0",
-          "candidats": []
-        },
-        {
-          "code_postal": "94120",
-          "texte_lu": "Ile-de-France            Fondation INFA                                    78 574 029 101 020              94120   Fontenay-sous-Bois   01/0",
+          "texte_lu": "lle-de-France FONDATION APPRENTIS D'AUTEUIL 775 688 799 00011 75016 PARIS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75001",
-          "texte_lu": "Ile-de-France            FORMATOR                                           990 662 587 00015              75001   PARIS             01/02/2",
+          "texte_lu": "lle-de-France FORMATOR 990 662 587 00015 75001 PARIS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France            FOX GRH – FOX PARTNERS                             853 760 841 00017              75008   PARIS             01/02/2",
+          "texte_lu": "lle-de-France FOX GRH — FOX PARTNERS 853 760 841 00017 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "C.E.S.A.M.E.S. INSTITUT",
@@ -3280,90 +6244,79 @@
         },
         {
           "code_postal": "93200",
-          "texte_lu": "Ile-de-France            GEPSA INSTITUT                                     810 403 709 00027              93200   SAINT-DENIS       01/02/2",
+          "texte_lu": "Ile-de-France GEPSA INSTITUT 810 403 709 00027 | 93200 | SAINT-DENIS 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "93300",
-          "texte_lu": "Ile-de-France            GRETA 93                                           199 312 729 00023              93300   AUBERVILLIERS     01/02/2",
+          "texte_lu": "Ile-de-France GRETA 93 199 312 729 00023 | 93300 | AUBERVILLIERS 24/07/2026",
+          "candidats": []
+        },
+        {
+          "code_postal": "91100",
+          "texte_lu": "Ile-de-France GRETA DE L'ESSONNE 199 106 204 00027 | 91100 | CORBEIL-ESSONNE | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "95200",
-          "texte_lu": "Ile-de-France            HM FORMATION                                       751 286 642 00028              95200   SARCELLES         01/02/2",
+          "texte_lu": "Ile-de-France HM FORMATION 751 286 642 00028 | 95200 | SARCELLES 24/07/2026",
           "candidats": []
-        },
-        {
-          "code_postal": "94000",
-          "texte_lu": "Ile-de-France            IN 3 M FORMA                                       918 306 341 00028              94000   CRETEIL           01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "92100",
-          "texte_lu": "Ile-de-France            INFREP Boulogne                                    324 419 282 01373              92100                     01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "93270",
-          "texte_lu": "Ile-de-France            INSERTEK                                           924 078 819 00019              93270   SEVRAN            01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "75011",
-          "texte_lu": "Ile-de-France            KALISTYA                                           980 462 279 00012              75011   PARIS             01/02/2",
-          "candidats": [
-            "KALISTYA",
-            "PARIS BY L'AS",
-            "ECOLE DES PARENTS ET DES EDUCATEURS D'ILE DE FRANCE"
-          ]
-        },
-        {
-          "code_postal": "92270",
-          "texte_lu": "Ile-de-France            L&RH                                               795 019 025 00027              92270   BOIS-COLOMBES     01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "75012",
-          "texte_lu": "Ile-de-France            L’ECOLE DES GOURMETS                               529 547 689 00016              75012   PARIS             01/02/2",
-          "candidats": [
-            "ECOLE DU VIN DE FRANCE",
-            "LENAIN ECOLE DES GOURMETS",
-            "BOUTIQUES DE GESTION PARIS ILE DE FRANCE"
-          ]
         },
         {
           "code_postal": "93120",
-          "texte_lu": "Ile-de-France            LES FORMATIONS MEUNIER                             892 355 843 00012              93120   LA COURNEUVE      01/02/2",
+          "texte_lu": "Ile-de-France LES FORMATIONS MEUNIER 892 355 843 00012 | 93120 |LACOURNEUVE  |24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "77500",
-          "texte_lu": "Ile-de-France                                                               197 709 223 00014              77500   CHELLES           01/02/2",
+          "texte_lu": "Ile-de-France En 197 709 223 00014 77500 CHELLES",
           "candidats": []
         },
         {
           "code_postal": "95880",
-          "texte_lu": "Ile-de-France            LYCEE POLYVALENT GUSTAVE MONOD                     200 061 166 00050              95880                     01/02/2",
+          "texte_lu": "Ile-de-France LYCEE POLYVALENT GUSTAVE MONOD 200 061 166 00050 95880 EE mbinsé 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "94500",
-          "texte_lu": "Ile-de-France            LYCEE POLYVALENT LANGEVIN WALLON                   199 401 134 00028              94500                     01/02/2",
+          "texte_lu": "Ile-de-France LYCEE POLYVALENT LANGEVIN WALLON | 199 401 134 00028 94500 sil SUR JÉSOTESES",
           "candidats": []
         },
         {
           "code_postal": "78640",
-          "texte_lu": "Ile-de-France                                                197 825 870 00052                             78640                     01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "92100",
-          "texte_lu": "Ile-de-France            MB INSTITUT+                                       921 202 503 00030              92100                     01/02/2",
+          "texte_lu": "lle-de-France DES TECHNIQUES HABITAT ET 197 825 870 00052 78640 FREDERIC",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France            ME FORMATION                                       920 888 955 00019              75008   PARIS             01/02/2",
+          "texte_lu": "Ile-de-France MAITRISE AVENIR 331 790 659 00048 75008 PARIS 24/07/2026",
+          "candidats": [
+            "MAITRISE   AVENIR",
+            "MAMA ACADEMY",
+            "1923 ACADEMY"
+          ]
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "Ile-de-France MAMA ACADEMY 908 120 314 00012 75008 PARIS 24/07/2026",
+          "candidats": [
+            "MAITRISE   AVENIR",
+            "MAMA ACADEMY",
+            "1923 ACADEMY"
+          ]
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "lle-de-France MAZOUZ JESSY 504 091 554 00031 75008 PARIS 24/07/2026",
+          "candidats": [
+            "MAITRISE   AVENIR",
+            "MAMA ACADEMY",
+            "1923 ACADEMY"
+          ]
+        },
+        {
+          "code_postal": "75008",
+          "texte_lu": "lle-de-France ME FORMATION 920 888 955 00019 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "C.E.S.A.M.E.S. INSTITUT",
@@ -3372,7 +6325,7 @@
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France            MINDFORMA                                          939 384 871 00017              75008   PARIS             01/02/2",
+          "texte_lu": "Ile-de-France MINDFORMA 939 384 871 00017 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -3381,7 +6334,7 @@
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France            MYDEV                                              891 872 244 00035              75008   PARIS             01/02/2",
+          "texte_lu": "lle-de-France MYDEV 891 872 244 00035 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "SF FRANCE",
@@ -3390,60 +6343,27 @@
         },
         {
           "code_postal": "78120",
-          "texte_lu": "Ile-de-France                                                               950 729 236 00014              78120   SONCHAMP          01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "Ile-de-France            QUALITOP CONSULTING                                890 251 291 00013              75008   PARIS              01/02/",
-          "candidats": [
-            "613 CONSULTING",
-            "CA  FRANCE",
-            "DC CONSULTING SAS"
-          ]
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "Ile-de-France            REA FORMATION                                      920 624 079 00017              75008   PARIS              01/02/",
-          "candidats": [
-            "CA  FRANCE",
-            "REA FORMATION",
-            "SF FRANCE"
-          ]
-        },
-        {
-          "code_postal": "75010",
-          "texte_lu": "Ile-de-France            RHIZOMES FORMATION                                 891 118 523 00010              75010   PARIS              01/02/",
-          "candidats": []
-        },
-        {
-          "code_postal": "77700",
-          "texte_lu": "Ile-de-France            SASU MULTI FORMA                                   828 770 065 00039              77700   CHESSY             01/02/",
-          "candidats": []
-        },
-        {
-          "code_postal": "77200",
-          "texte_lu": "Ile-de-France            SIAF FORMATION                                     980 775 787 00016              77200   TORCY              01/02/",
+          "texte_lu": "Ile-de-France Se FRANCAIS DE FORMATION EN | 959 729 236 00014 78120 SONCHAMP Ur",
           "candidats": []
         },
         {
           "code_postal": "95800",
-          "texte_lu": "Ile-de-France            SILLIKER                                           303 434 591 00630              95800   CERGY              01/02/",
+          "texte_lu": "lle-de-France SILLIKER 303 434 591 00630 95800 CERGY 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "94100",
-          "texte_lu": "Ile-de-France            SKOOLEO                                            904 788 759 00010              94100                      01/02/",
+          "texte_lu": "Ile-de-France SKOOLEO 904 788 759 00010 94100 SAINT-MAUR-DES- | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "77550",
-          "texte_lu": "Ile-de-France            SP AUDITS                                          919 484 352 00019              77550   MOISSY-CRAMAYEL 01/02/202",
+          "texte_lu": "lle-de-France SP AUDITS 919 484 352 00019 77550 MOISSY-CRAMAYEL | 24/07/2026",
           "candidats": []
         },
         {
           "code_postal": "75008",
-          "texte_lu": "Ile-de-France            STELO FORMATION                                    315 131 698 00047              75008   PARIS              01/02/",
+          "texte_lu": "Ile-de-France STELO FORMATION 315 131 698 00047 75008 PARIS 24/07/2026",
           "candidats": [
             "CA  FRANCE",
             "QW CONSEILS",
@@ -3451,22 +6371,21 @@
           ]
         },
         {
-          "code_postal": "94250",
-          "texte_lu": "Ile-de-France            TALENT UP FORMATIONS                               940 786 445 00012              94250   GENTILLY          01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "75007",
-          "texte_lu": "Ile-de-France            UMIH FORMATION SAS                                 918 500 547 00016              75007   PARIS             01/02/2",
+          "code_postal": "92600",
+          "texte_lu": "Ile-de-France STUDIO FORMATION 989 360 227 00031 92600 AE ins 24/07/2026",
           "candidats": [
-            "OR  ACADEMY ",
-            "UMIH FORMATION",
-            "ORIFF-PL Ile de France"
+            "LE STUDIO",
+            "WE TALENT"
           ]
         },
         {
+          "code_postal": "94250",
+          "texte_lu": "Ile-de-France TALENT UP FORMATIONS 940 786 445 00012 | 94250 | GENTILLY 24/07/2026",
+          "candidats": []
+        },
+        {
           "code_postal": "75012",
-          "texte_lu": "Ile-de-France            WATT ELSE TRAINING                                 843 571 506 00024              75012   PARIS             01/02/2",
+          "texte_lu": "lle-de-France WATT ELSE TRAINING 843 571 506 00024 75012 PARIS 24/07/2026",
           "candidats": [
             "3.14 ACADEMY",
             "AK CONSULTING",
@@ -3475,27 +6394,13 @@
         },
         {
           "code_postal": "94270",
-          "texte_lu": "Ile-de-France                                                               812 748 440 00037              94270                    01/02/20",
+          "texte_lu": "Ile-de-France RESTAU 812 748 440 00037 94270 BICETRE",
           "candidats": []
         },
         {
           "code_postal": "92230",
-          "texte_lu": "Ile-de-France            WORK FREE                                          914 417 340 00017              92230   GENEVILLIERS      01/02/2",
+          "texte_lu": "Ile-de-France WORK FREE 914 417 340 00017 | 92230 | GENEVILLIERS 24/07/2026",
           "candidats": []
-        },
-        {
-          "code_postal": "94700",
-          "texte_lu": "Ile-de-France            2N FORMATION GALAI SANDRINE                        881 476 147 00015              94700   MAISONS-ALFORT    01/02/2",
-          "candidats": []
-        },
-        {
-          "code_postal": "75008",
-          "texte_lu": "Ile-de-France            2V177                                              948 447 065 00012              75008   PARIS             01/02/2",
-          "candidats": [
-            "2V177",
-            "CA  FRANCE",
-            "SF FRANCE"
-          ]
         }
       ]
     },
@@ -3589,6 +6494,46 @@
         {
           "code_postal": "20137",
           "texte_lu": "20137 PORTO VECCHIO Tel [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "20290",
+          "texte_lu": "CCI Formation Corsica 20290 BORGO [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "20137",
+          "texte_lu": "20137 PORTO VECCHIO Tel [tél]",
+          "candidats": []
+        },
+        {
+          "code_postal": "20290",
+          "texte_lu": "20290 BORGO",
+          "candidats": []
+        },
+        {
+          "code_postal": "20250",
+          "texte_lu": "Lieu-dit Baliccio 20250 CORTE",
+          "candidats": []
+        },
+        {
+          "code_postal": "20137",
+          "texte_lu": "20137 PORTO VECCHIO",
+          "candidats": []
+        },
+        {
+          "code_postal": "20220",
+          "texte_lu": "20220 Ile Rousse",
+          "candidats": []
+        },
+        {
+          "code_postal": "20600",
+          "texte_lu": "20600 BASTIA",
+          "candidats": []
+        },
+        {
+          "code_postal": "20137",
+          "texte_lu": "20137 PORTO VECCHIO",
           "candidats": []
         }
       ]
@@ -3714,6 +6659,126 @@
         {
           "code_postal": "37170",
           "texte_lu": "37170 CHAMBRAY LES TOURS [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "28130",
+          "texte_lu": "28130 HANCHES [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "45000",
+          "texte_lu": "REGION CENTRE-VAL DE 45000 ORLEANS [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "45600",
+          "texte_lu": "45600 LION-EN-SULLIAS [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "37100",
+          "texte_lu": "37100 TOURS",
+          "candidats": []
+        },
+        {
+          "code_postal": "45000",
+          "texte_lu": "STAGE'UP- 45000 ORLEANS [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "45160",
+          "texte_lu": "45160 OLIVET [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "28300",
+          "texte_lu": "28300 LEVES [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "36000",
+          "texte_lu": "DE L'INDRE 36000 CHATEAUROUX [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "45650",
+          "texte_lu": "45650 SAINT JEAN LE BLANC [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "37170",
+          "texte_lu": "37170 CHAMBRAY LES TOURS [e-mail]",
+          "candidats": []
+        },
+        {
+          "code_postal": "28130",
+          "texte_lu": "28130 HANCHES",
+          "candidats": []
+        },
+        {
+          "code_postal": "45000",
+          "texte_lu": "45000 ORLEANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "45600",
+          "texte_lu": "45600 LION-EN-SULLIAS",
+          "candidats": []
+        },
+        {
+          "code_postal": "37100",
+          "texte_lu": "37100 TOURS",
+          "candidats": []
+        },
+        {
+          "code_postal": "45000",
+          "texte_lu": "45000 ORLEANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "45160",
+          "texte_lu": "45160 OLIVET",
+          "candidats": []
+        },
+        {
+          "code_postal": "37540",
+          "texte_lu": "37540 SAINT-CYR-SUR-LOIR",
+          "candidats": []
+        },
+        {
+          "code_postal": "28300",
+          "texte_lu": "28300 LEVES",
+          "candidats": []
+        },
+        {
+          "code_postal": "37270",
+          "texte_lu": "37270 ATHEE SUR CHER",
+          "candidats": []
+        },
+        {
+          "code_postal": "45100",
+          "texte_lu": "45100 ORLEANS",
+          "candidats": []
+        },
+        {
+          "code_postal": "36000",
+          "texte_lu": "36000 CHATEAUROUX",
+          "candidats": []
+        },
+        {
+          "code_postal": "41260",
+          "texte_lu": "41260 LA CHAUSSEE SAINT",
+          "candidats": []
+        },
+        {
+          "code_postal": "45650",
+          "texte_lu": "45650 SAINT JEAN LE BLANC",
+          "candidats": []
+        },
+        {
+          "code_postal": "37170",
+          "texte_lu": "37170 CHAMBRAY LES TOURS",
           "candidats": []
         }
       ]

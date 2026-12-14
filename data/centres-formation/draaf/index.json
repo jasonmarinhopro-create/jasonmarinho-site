@@ -41,6 +41,11 @@
           "date": null
         },
         {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/la-mention-fait-maison-en-restauration-commerciale-a871.html",
+          "titre": "La mention &laquo; fait maison &raquo; en restauration commerciale",
+          "date": null
+        },
+        {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
           "titre": "Quels sont les organismes de formation autorisés dont le siège social se situe en région Auvergne-Rh&ocirc;ne-Alpes ?",
           "date": null
@@ -48,11 +53,6 @@
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
           "titre": "Introduire des produits bio et locaux en restauration commerciale",
-          "date": null
-        },
-        {
-          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/la-mention-fait-maison-en-restauration-commerciale-a871.html",
-          "titre": "La mention &laquo; fait maison &raquo; en restauration commerciale",
           "date": null
         }
       ],
@@ -63,6 +63,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
           "sha256": "6cdf915a8178720e264f858692decb7dea6560c2399c953902da45943583d37a",
           "octets": 1094250,
+          "debut_octets": "%PDF-1.4",
           "ocr": 8,
           "entete": [
             "Lempdes, le 1 1 FEV. 2026",
@@ -79,7 +80,7 @@
             "Annexe de l'arrêté n° 2026/02-15 du 11 février 2026"
           ],
           "fichier": "auvergne-rhone-alpes/2025_11_arrete.pdf.txt",
-          "lignes": 1095
+          "lignes": 2010
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/hya_lai_2026_arrete.pdf",
@@ -87,6 +88,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
           "sha256": "b2c064e68959d9dc5b026b6a3fb45627edd0daaa0d4b9e7bce85e83e001ef537",
           "octets": 279500,
+          "debut_octets": "%PDF-1.4",
           "ocr": 3,
           "entete": [
             "Lempdes, le {2 JUIN 2026",
@@ -103,7 +105,7 @@
             "spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de restauration"
           ],
           "fichier": "auvergne-rhone-alpes/hya_lai_2026_arrete.pdf.txt",
-          "lignes": 69
+          "lignes": 338
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/2025_annexe_i_ha_demande_autorisation.pdf",
@@ -111,6 +113,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
           "sha256": "830475eae77f84c22050c0b7b08b202e01c24f8e29ac635777bd553b8ff4ee65",
           "octets": 463861,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Demande d’autorisation à dispenser la formation « Hygiène alimentaire en établissement de",
             "Décret n° 2025-922 du 6 septembre 2025 modifiant l’article D.233-12 du code rural et de la pêche maritime",
@@ -130,6 +133,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
           "sha256": "27058aed2c8ec51d250e073c967b74812c7207c094f0e8c594bb624db29710e6",
           "octets": 639588,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "« Hygiène alimentaire en établissement de restauration commerciale »",
             "Décret n° 2025-922 du 6 septembre 2025 modifiant l’article D.233-12 du code rural et de la pêche maritime",
@@ -147,6 +151,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/reduire-le-gaspillage-alimentaire-en-restauration-commerciale-a2434.html",
           "sha256": "ec5a65afe1e7b29cfe901f16a9b3efaae8b5e25fce56fcd18200632542fd8e00",
           "octets": 8833709,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "Réaliser une feuille de marché (une liste de courses)",
             "Arrêté du 21 décembre 2009 relatif aux règles sanitaires applicables",
@@ -163,6 +168,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/quels-sont-les-organismes-de-formation-habilites-dont-le-siege-social-est-en-a495.html",
           "sha256": "50f714c709f3e13e304b6a5186c6dce186c95afdaeea9638707e0bb451f9b03d",
           "octets": 1296440,
+          "debut_octets": "%PDF-1.7",
           "ocr": 6,
           "entete": [
             "Liste récapitulative des organismes de formation autorisés à mettre en œuvre",
@@ -170,11 +176,16 @@
             "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026",
             "modifié par l'arrêté préfectoral n° 2026/06-36 du 12 juin 2026",
             "Mise à jour le 17/06/2026",
-            "DI CARO CINDY / Alpes Hygiène Formation",
-            "FAC'HYGIENE"
+            "DI CARO CINDY / Alpes Hygiène Formation | Ile des érables",
+            "Liste récapitulative des organismes de formation autorisés à mettre en œuvre",
+            "l'action de formation spécifique en matière d'hygiène alimentaire adaptée",
+            "conformément à l'arrêté préfectoral n° 2026/02-15 du 11 février 2026",
+            "modifié par l'arrêté préfectoral n° 2026/06-36 du 12 juin 2026",
+            "Mise à jour le 17/06/2026",
+            "DI CARO CINDY / Alpes Hygiène Formation"
           ],
           "fichier": "auvergne-rhone-alpes/liste_of_hya_internet.pdf.txt",
-          "lignes": 597
+          "lignes": 1812
         },
         {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/annexe_iii_ha_scenario_pedagogique.pdf",
@@ -182,6 +193,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
           "sha256": "29cf2c89c7a37f0c4013cd7045de6cdffa3f27335a772f794e8a620d110fc1d3",
           "octets": 363960,
+          "debut_octets": "%PDF-1.7",
           "entete": [],
           "fichier": "auvergne-rhone-alpes/annexe_iii_ha_scenario_pedagogique.pdf.txt",
           "lignes": 31
@@ -192,6 +204,7 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
           "sha256": "61712a4ae6664dc9e3f2575dce9ca0c59079330a25c465bad7ac9405e98e28a5",
           "octets": 276742,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "En 2014, près de 9 Français sur 10 consomment du",
             "2013) et 6 sur 10 régulièrement.                                  pourquoi et comment ?",
@@ -207,12 +220,11 @@
           "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
           "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
           "octets": 114,
+          "debut_octets": "<!DOCTYP",
           "extraction": "Error: Command failed: pdftotext -layout /tmp/auvergne-rhone-alpes-capitalisation-recueil_def.pdf -\nSyntax Warning: May "
         }
       ],
-      "erreurs": [
-        "page 0"
-      ],
+      "erreurs": [],
       "nouveaux": 0
     },
     "provence-alpes-cote-d-azur": {
@@ -243,6 +255,7 @@
           "recueil": true,
           "sha256": "e556e1922719778a72df7c1bd243c61f9f6bd3f326abd04d2f63809e48195c89",
           "octets": 15331783,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": 32,
           "pages_gardees": 9,
           "entete": [
@@ -269,6 +282,7 @@
           "recueil": true,
           "sha256": "f6e22fbbfa3f6ad9f6d2ea91a556364c3ca1ec900bd1a20a915997de67a81776",
           "octets": 16941523,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -281,6 +295,7 @@
           "page": "https://draaf.paca.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a4619.html",
           "sha256": "12959c624bd6a09bfe58e802e7f9566a8ca078218fbef9ef71172fb637b4d4a0",
           "octets": 145435,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "7 septembre 2025          JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                    Texte 63 sur 115",
             "Décrets, arrêtés, circulaires",
@@ -350,24 +365,26 @@
           "recueil": true,
           "sha256": "94995540626b05a1e95e5ec32c7328b0fc797d497b54ea564a07c6616ac45953",
           "octets": 3424792,
+          "debut_octets": "%PDF-1.5",
           "page_recueil": 3,
           "pages_gardees": 9,
+          "ocr": 9,
           "entete": [
-            "R75-2026-06-30-00007",
+            "R7/75-2026-06-30-00007",
             "Arrêté du 30 juin 2026 portant publication de la liste",
             "des organismes de formation, dont le siège social se",
             "d'hygiène alimentaire adaptée à l'activité des",
-            "DRAAF NOUVELLE-AQUITAINE - R75-2026-06-30-00007 - Arrêté du 30 juin 2026 portant publication de la liste des organismes de formation,",
-            "dont le siège social se situe en Nouvelle-Aquitaine, autorisés à mettre en oeuvre l'action de formation spécifique en matière d'hygiène alimentaire   3",
-            "DRAAF NOUVELLE-AQUITAINE - R75-2026-06-30-00007 - Arrêté du 30 juin 2026 portant publication de la liste des organismes de formation,",
-            "dont le siège social se situe en Nouvelle-Aquitaine, autorisés à mettre en oeuvre l'action de formation spécifique en matière d'hygiène alimentaire   4",
-            "DRAAF NOUVELLE-AQUITAINE - R75-2026-06-30-00007 - Arrêté du 30 juin 2026 portant publication de la liste des organismes de formation,",
-            "dont le siège social se situe en Nouvelle-Aquitaine, autorisés à mettre en oeuvre l'action de formation spécifique en matière d'hygiène alimentaire   5",
-            "DRAAF NOUVELLE-AQUITAINE - R75-2026-06-30-00007 - Arrêté du 30 juin 2026 portant publication de la liste des organismes de formation,",
-            "dont le siège social se situe en Nouvelle-Aquitaine, autorisés à mettre en oeuvre l'action de formation spécifique en matière d'hygiène alimentaire   6"
+            "DRAAF NOUVELLE-AQUITAINE - R75-2026-06-30-00007 - Arrêté du 30 juin 2026 portant publication de la liste des organismes de formation, 3",
+            "dont le siège social se situe en Nouvelle-Aquitaine, autorisés à mettre en oeuvre l'action de formation spécifique en matière d'hygiène alimentaire",
+            "Arrêté du 30 juin 2026 :",
+            "portant publication de la liste des organismes de formation, dont le siège social se situe en Nouvelle-",
+            "Aquitaine, autorisés à mettre en œuvre l'action de formation spécifique en matière d’hygiène alimentaire",
+            "Vu le décret n°2025-922 du 6 septembre 2025 modifiant l’article D. 233-12 du code rural et de la pêche ma-",
+            "Vu l'arrêté du 12 février 2024 relatif au cahier des charges de la formation spécifique en matière d'hygiène",
+            "Vu l'arrêté préfectoral 18 mai 2026 portant délégation de signature en matière d'administration générale à"
           ],
           "fichier": "nouvelle-aquitaine/recueil-r75-2026-210-recueil-des-actes-administratifs.pdf.txt",
-          "lignes": 33
+          "lignes": 2423
         },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf",
@@ -375,6 +392,7 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
           "sha256": "a6f6f319b14fd6c7d2a5555ea9d1dc9a32f8d54801bbc3f9cb96d6d7f48149dc",
           "octets": 5363596,
+          "debut_octets": "%PDF-1.7",
           "ocr": 8,
           "entete": [
             "Arrêté du 30 juin 2026",
@@ -391,7 +409,7 @@
             "de restauration commerciale est fixée comme suit, en annexe du présent arrêté."
           ],
           "fichier": "nouvelle-aquitaine/r75-2026-06-30-00007_arrete_liste_des_of_au_30-06-26.pdf.txt",
-          "lignes": 785
+          "lignes": 2450
         },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/instruction_technique_dgal_2026-185_-03avril2026.pdf",
@@ -399,6 +417,7 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
           "sha256": "482c1f0147395ea643945059fa32471966194430af1755421b3a98f181a6ebd9",
           "octets": 594138,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "distribution                                                        DGAL/SDSSA/2026-185",
             "75 732 PARIS CEDEX 15                                                      03/04/2026",
@@ -422,6 +441,7 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/protocole-d-hygiene-chantier-et-transport-dans-le-cadre-de-la-lutte-contre-le-a3905.html",
           "sha256": "06c5f3c9428bdf63a3abcbaab3be75a15b5a5a28846e9a2146f5bbe3d5b2c83e",
           "octets": 161085,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "FICHE N°24                               PROTOCOLE D’HYGIENE CHANTIER ET TRANSPORT",
             "Version N°2 du 03/12/2025                                            NOMBRE DE PAGES 1/2",
@@ -446,6 +466,7 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
           "sha256": "59ebf1f5818418c7eae1e53bd63d2f475f4d1230a5fa84cef979c7ad65f2456d",
           "octets": 167367,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "21 février 2024           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 23 sur 81",
             "Décrets, arrêtés, circulaires",
@@ -469,6 +490,7 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
           "sha256": "d7d871bccee08fbf0e0ba8ad571e6f5735585cba457e4fc21fcce5ef190aeae5",
           "octets": 38506,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "Le 23 février 2016",
             "JORF n°0147 du 26 juin 2011",
@@ -490,7 +512,26 @@
           "url": "http://agriculture.gouv.fr/sites/minagri/files/liste_gbph_francais_publies_avril2016.pdf",
           "texte": "Liste des guides validés",
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/les-guides-de-bonnes-pratiques-d-hygiene-gbph-a1059.html",
-          "statut": 0
+          "sha256": "099af42f251c14f968f12beec8e2e35f64995526e165af67ea27db27bab35f8d",
+          "octets": 83332,
+          "debut_octets": "%PDF-1.6",
+          "ocr": 4,
+          "entete": [
+            "(Avril 2016)",
+            "Glacier - fabricant monovalent        mars 2000      2ème édition     5904             CNGF (5)",
+            "Restaurateur               novembre 2015 3ème édition        5905             CGAD (6)",
+            "Filière vin               janvier 2000    2ème édition     5909",
+            "Cafétérias                  mars 2002      1ere édition     5911            SNRPO (16)",
+            "septembre 2000 1ere édition         5913             SNFS (11)",
+            "Malterie                  octobre 2000    1ere édition     5914         Malteurs de France",
+            "Emballage en matière plastique décembre 2000          1ere édition     5915      CSEMP (12) UNITES (13)",
+            "décembre 2000      1ere édition     5916            UNPJF (14)",
+            "Brasserie                 octobre 2000    1ere édition     5917        Brasseurs de France",
+            "Chocolaterie-Confiserie           octobre 2000    1ere édition     5918             CGAD (6)",
+            "Poissonnier détaillant          février 2001    1ere édition     5919             CGAD (6)"
+          ],
+          "fichier": "nouvelle-aquitaine/liste_gbph_francais_publies_avril2016.pdf.txt",
+          "lignes": 578
         },
         {
           "url": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/arrete_25nov2011-liste_des_diplomes_hyg_en_restauration_commerciale.pdf",
@@ -498,6 +539,8 @@
           "page": "https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/restauration-commerciale-formation-hygiene-alimentaire-actualites-a3882.html",
           "sha256": "04f8020e963cae40d6cbfbfb6187d0c5aa371f0eea57005f56c45bd3df370372",
           "octets": 99985,
+          "debut_octets": "%PDF-1.3",
+          "ocr": 3,
           "entete": [
             "23 décembre 2011            JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                               Texte 55 sur 130",
             "Décrets, arrêtés, circulaires",
@@ -513,11 +556,11 @@
             "LISTE DES DIPLÔMES ET TITRES À FINALITÉ PROFESSIONNELLE DE NIVEAU V ET SUPÉRIEURS,"
           ],
           "fichier": "nouvelle-aquitaine/arrete_25nov2011-liste_des_diplomes_hyg_en_restauration_commerciale.pdf.txt",
-          "lignes": 142
+          "lignes": 632
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 1
     },
     "grand-est": {
       "region": "grand-est",
@@ -536,9 +579,10 @@
           "page": "https://draaf.grand-est.agriculture.gouv.fr/hygiene-alimentaire-a242.html",
           "sha256": "b518ec6e772b516f6ffeb37c0e37c5d1921a838e494e9d0ad18e073c37654c68",
           "octets": 1745853,
+          "debut_octets": "%PDF-1.4",
           "ocr": 5,
           "entete": [
-            "ARRÊTÉ PRÉFECTORAL N° 2026 / 277",
+            "ARRÊTÉ PRÉFECTORAL N° 2026 / 277 |",
             "portant publication de la liste des organismes de formation autorisés à mettre en œuvre l'action de",
             "formation spécifique en matière d'hygiène alimentaire adaptée à l’activité des établissements de",
             "Vu le décret n°2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la",
@@ -549,10 +593,10 @@
             "Article 1” : La liste des organismes de formation autorisés à mettre en œuvre l'action de formation",
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de restauration",
             "commerciale est fixée comme suit, en annexe du présent arrêté.",
-            "Article 3 : L'arrêté préfectoral N° 2026 / 017 du 2 février 2026 est abrogé."
+            "| Article 3 : L'arrêté préfectoral N° 2026 / 017 du 2 février 2026 est abrogé."
           ],
           "fichier": "grand-est/arreteprefectoral2026_277.pdf.txt",
-          "lignes": 506
+          "lignes": 992
         }
       ],
       "erreurs": [],
@@ -585,6 +629,7 @@
           "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
           "sha256": "a61f5d1976b305142d1b315ebc0a002ae0379dc4e3898bcb38b78356e20550f7",
           "octets": 488141,
+          "debut_octets": "%PDF-1.4",
           "ocr": 2,
           "entete": [
             "complétant l'arrêté, en date du 27 juin 2024, portant publication de la liste des organismes de",
@@ -601,7 +646,7 @@
             "ANNEXE-modifiée le 22 juillet 2026 : liste des organismes de formation autorisés à mettre en œuvre, l'action de"
           ],
           "fichier": "bretagne/arrete_prefectoral_du_22-07-2026_modifiant_27-06-2024.pdf.txt",
-          "lignes": 101
+          "lignes": 620
         },
         {
           "url": "https://draaf.bretagne.agriculture.gouv.fr/IMG/pdf/scenario_pedagogique.pdf",
@@ -609,6 +654,7 @@
           "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
           "sha256": "b144d09528cc8bec739f0060c4ba1cc3ae2f070ca899be37028e8182a5fc0356",
           "octets": 334475,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "NB : en application de l’arrêté du 12 février 2024, La formation doit prévoir une période de deux heures minimum par période de sept",
             "- les conditions de multiplication, de survie et de destruction des micro-organismes :",
@@ -632,6 +678,7 @@
           "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
           "sha256": "5506ddf581dd9a8a41e357f1b5d1a3b7f74bdc18a56f13521279781a47bf616c",
           "octets": 101572,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Demande d’autorisation à dispenser la formation « Hygiène alimentaire en",
             "Arrêté du 12 février 2024",
@@ -648,6 +695,7 @@
           "page": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
           "sha256": "66558769f23af2fc3d2d683292d803108a84937565b2f7e453b092d774a24ee3",
           "octets": 142013,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Engagement du dispensateur de la formation « Hygiène alimentaire en",
             "Arrêté du 12 février 2024",
@@ -682,11 +730,6 @@
           "date": null
         },
         {
-          "url": "https://draaf.occitanie.agriculture.gouv.fr/conseils-en-matiere-d-hygiene-alimentaire-r1442.html",
-          "titre": "Conseils en matière d’hygiène alimentaire",
-          "date": null
-        },
-        {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "titre": "Livret d’information des professionnels sur l’hygiène alimentaire",
           "date": null
@@ -697,13 +740,18 @@
           "date": null
         },
         {
-          "url": "https://draaf.occitanie.agriculture.gouv.fr/recommandations-de-l-anses-en-matiere-d-hygiene-alimentaire-a-la-maison-a8667.html",
-          "titre": "Recommandations de l’ANSES en matière d’hygiène alimentaire à la maison",
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/conseils-en-matiere-d-hygiene-alimentaire-r1442.html",
+          "titre": "Conseils en matière d’hygiène alimentaire",
           "date": null
         },
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/un-nouveau-cahier-des-charges-pour-le-secteur-de-la-restauration-commerciale-a3509.html",
           "titre": "Un nouveau cahier des charges pour le secteur de la restauration commerciale &laquo; biologique &raquo;",
+          "date": null
+        },
+        {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/recommandations-de-l-anses-en-matiere-d-hygiene-alimentaire-a-la-maison-a8667.html",
+          "titre": "Recommandations de l’ANSES en matière d’hygiène alimentaire à la maison",
           "date": null
         },
         {
@@ -719,9 +767,10 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
           "sha256": "2430ead6d9f75adcde45a445c7851867506ef8bdfa0a6baa92eb3c71decf9982",
           "octets": 1550331,
+          "debut_octets": "%PDF-1.7",
           "ocr": 6,
           "entete": [
-            "ARRETE DU 1ER JUILLET 2026",
+            "ARRETE DU ÎER JUILLET 2026",
             "portant publication de la liste des organismes de formation autorisés à mettre en œuvre",
             "l'action de formation spécifique en matière d'hygiène alimentaire adaptée à l'activité",
             "Vu le décret 2025-922 du 6 février 2025 relatif à la demande d'autorisation à la mise en œuvre de la",
@@ -732,10 +781,10 @@
             "comme suit, en annexe du présent arrêté.",
             "Le directeur régional de la DRAAF Occitanie est chargé de l'exécution du présent arrêté, qui sera publié sur",
             "Fait à Toulouse, le 26 juin 2026",
-            "Arrêté du 1er juillet 2026 : ANNEXE"
+            "DRAAF Occitanie Arrêté du 1er juillet 2026 : ANNEXE Page : 1/4"
           ],
           "fichier": "occitanie/2026-07-01_arrete_hygiene_alimentaire_liste_organismes.pdf.txt",
-          "lignes": 1690
+          "lignes": 2262
         },
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/livret_hygiene_aliments_2012_complet_cle4ed8b5.pdf",
@@ -743,6 +792,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "d8c0ece359cbd6ee6d1d3d2b87010feea9034cc70d0cbe7a1d2a4090d6dd422a",
           "octets": 4542847,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "2                            « L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012",
             "Hygiène du personnel                                  10",
@@ -766,6 +816,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/guide-de-bonnes-pratiques-d-hygiene-pour-les-consommateurs-a271.html",
           "sha256": "2815f7537ed62bb07a4344d82b161f5c537a82887f1be91c426fae5175c85517",
           "octets": 2720819,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "d’hygiène à destination",
             "les principes des guides de bonnes pratiques d’hygiène et a fait l’objet",
@@ -787,8 +838,9 @@
           "url": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
           "texte": "2-hygiène alimentaire - liste des organismes de formation",
           "page": "https://draaf.occitanie.agriculture.gouv.fr/formation-en-hygiene-alimentaire-r1689.html",
-          "sha256": "0c8f53c823545f89650c947552d7f1e52753d57a5e3d21325a8b001944eace2f",
-          "octets": 38650,
+          "sha256": "5494177034f6e575ad13cf739afa00f845cc2a3959f32a4e0a4330fd873d4a76",
+          "octets": 38976,
+          "debut_octets": "<!DOCTYP",
           "entete": [],
           "fichier": "occitanie/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html.txt",
           "lignes": 1
@@ -799,6 +851,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "9aa7eb1fb103a5a7b9f2fb45479fafc15f673deded1c876b23eaef3c64db1884",
           "octets": 6955,
+          "debut_octets": "%PDF-1.4",
           "entete": [],
           "fichier": "occitanie/ddcspp_lr_cle84c726.pdf.txt",
           "lignes": 55
@@ -809,6 +862,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "7cf1cd01b1b5f078bb5bcee057bc3bc0e36b6988ceef5bd1c78996ab046cd93f",
           "octets": 1440612,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "2                            « L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012",
             "liste des directions départementales en charge de la protection des populations en languedoc-roussillon :"
@@ -822,6 +876,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "b430762e8ea5f3bc02b7bd06139eb4966bb227085f2ce1416b398c5f0ff179c0",
           "octets": 484379,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "« L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012",
             "mise en œuvre de bonnes pratiques d’hygiène, et notamment :",
@@ -836,6 +891,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "7f7a8b3ba54942c4fc874b60f6b896ccd86253693b4199a3056b8a2ce23aad00",
           "octets": 487444,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "« L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012",
             "« L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012"
@@ -849,6 +905,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "f3da4b730ce1f8d28972cad37ae916d8cf61a8a360f464b25568e768b689e779",
           "octets": 598242,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "« L’hygiène des aliments » - DRAAF et DD‘CS’PP de Languedoc-Roussillon - Edition 2012",
             "contaminés                micro-organismes pathogènes ou des substances toxiques ou étrangères.",
@@ -865,6 +922,7 @@
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "sha256": "6338dc870f868a8d9d6adbd73776ac9adfc929e10b390ae546e80e3d14668c22",
           "octets": 379205,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "hygiène du personnel",
             "d’hygiène                  sous condition",
@@ -912,7 +970,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 1
     },
     "pays-de-la-loire": {
       "region": "pays-de-la-loire",
@@ -924,13 +982,13 @@
           "date": null
         },
         {
-          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
-          "titre": "Hygiène alimentaire en restauration commerciale : Dispensateurs de formation",
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
+          "titre": "Hygiène alimentaire en restauration commerciale : actualisation au 23 juillet 2026 de la liste des organismes de formation autorisés en Pays de la Loire",
           "date": null
         },
         {
-          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
-          "titre": "Hygiène alimentaire en restauration commerciale : actualisation au 23 juillet 2026 de la liste des organismes de formation autorisés en Pays de la Loire",
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
+          "titre": "Hygiène alimentaire en restauration commerciale : Dispensateurs de formation",
           "date": null
         },
         {
@@ -939,13 +997,13 @@
           "date": null
         },
         {
-          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
-          "titre": "L’hygiène alimentaire en restauration commerciale",
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/foire-aux-questions-hygiene-alimentaire-en-restauration-commerciale-a2190.html",
+          "titre": "Foire aux questions \"Hygiène alimentaire en restauration commerciale\"",
           "date": null
         },
         {
-          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/foire-aux-questions-hygiene-alimentaire-en-restauration-commerciale-a2190.html",
-          "titre": "Foire aux questions \"Hygiène alimentaire en restauration commerciale\"",
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
+          "titre": "L’hygiène alimentaire en restauration commerciale",
           "date": null
         },
         {
@@ -961,6 +1019,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
           "sha256": "eafa9c3f12077231be98d1069ffa4a89cb558bd69f37ea6a747acebe301995fb",
           "octets": 1643965,
+          "debut_octets": "%PDF-1.4",
           "ocr": 6,
           "entete": [
             "Arrêté n° 2026 / DRAAF / 48",
@@ -977,7 +1036,7 @@
             "l'exécution du présent arrêté, qui sera publié sur le site internet de la DRAAF Pays de la Loire"
           ],
           "fichier": "pays-de-la-loire/20260723_arrete_ha_pdll__signe.pdf.txt",
-          "lignes": 152
+          "lignes": 740
         },
         {
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
@@ -985,6 +1044,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
           "sha256": "51cba95a4df651769c8d1c4174ecc573f9e60e5e267c40d4e35825cbb4d81eed",
           "octets": 41600,
+          "debut_octets": "<!DOCTYP",
           "entete": [],
           "fichier": "pays-de-la-loire/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html.txt",
           "lignes": 1
@@ -995,6 +1055,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
           "sha256": "91e0e4dfd961ed0e59f244e562ab9061d68ec2bda8283c4ee42a94a674ba91c2",
           "octets": 670417,
+          "debut_octets": "%PDF-1.4",
           "ocr": 2,
           "entete": [
             "Arrêté n° 2024 / DRAAF / 30",
@@ -1011,7 +1072,7 @@
             "À Nantes, le 1 9 JUIL. 2024"
           ],
           "fichier": "pays-de-la-loire/20240719_arrete_ha_pdll__signe-2.pdf.txt",
-          "lignes": 89
+          "lignes": 370
         },
         {
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/bda_c24-168_a20240159_societe_eloce_dec.pdf",
@@ -1019,6 +1080,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
           "sha256": "d87b35e58226f1bae504f2fd6acebd165cca631d4a9443fe247020309435386b",
           "octets": 177293,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Séance du 26 mai 2025",
             "Décision du 1er juillet 2025",
@@ -1042,6 +1104,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-dispensateurs-de-formation-a1983.html",
           "sha256": "7227419e049cfd7dc2beb7b39a7aa87c84a25dad921028387741e6b612398281",
           "octets": 194005,
+          "debut_octets": "%PDF-1.7",
           "entete": [],
           "fichier": "pays-de-la-loire/20250701_modification_de_l_arrete_du12_fevrier_2024_formation_d_hygiene_alimentaire_legifr.txt",
           "lignes": 1
@@ -1052,6 +1115,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
           "sha256": "a0c945639c4eb422d868cda35021141e447885e2463e298401bc466efb9c89ea",
           "octets": 36842,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
@@ -1060,6 +1124,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
           "sha256": "aea2c9dc68ea4f376f29260e941e65d35230e21dbf64deb147121e51185e40ee",
           "octets": 35892,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
@@ -1068,6 +1133,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
           "sha256": "7385e459cb043ec9371b28cf4d0d4123e283bed031669a9564cf5afe6b86c913",
           "octets": 36168,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
@@ -1076,6 +1142,7 @@
           "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-des-changements-importants-au-a1781.html",
           "sha256": "85982532154e9e7c0de2bc41b8c31c920a07380bcf33f969e76c52a0c40a7fcf",
           "octets": 36599,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         }
       ],
@@ -1106,6 +1173,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "093bab481e3fad2e17a41a3d25c9bdcfa95ee66c5e77c2d58bed44deef3b27ae",
           "octets": 1706965,
+          "debut_octets": "%PDF-1.4",
           "ocr": 6,
           "entete": [
             "Arrêté préfectoral",
@@ -1122,7 +1190,7 @@
             "restauration commerciale est fixée comme suit, en annexe du présent arrêté."
           ],
           "fichier": "normandie/20260626-arrete_hygalim-draaf-normandie.pdf.txt",
-          "lignes": 214
+          "lignes": 1102
         },
         {
           "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20240221-arrete_du_12_fevrier_2024-1-.pdf",
@@ -1130,6 +1198,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "02e073a4be18d2be3b7ae03a0ba8af139ef5e119eb927ddc1a4577b22899eff8",
           "octets": 263528,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "Arrêté du 12 février 2024 relatif au cahier des charges de la formation...                        https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049171606",
             "Arrêté du 12 février 2024 relatif au cahier des charges de la formation spécifique en",
@@ -1153,6 +1222,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "69cc400908097264b07ee447be5014a209e27056eedee49838e4573463a2d5fa",
           "octets": 245860,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "DGER/SDPFE/2024-207",
             "29/03/2024",
@@ -1176,6 +1246,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "e3a9ae48c7f9798163defee1f25fd82ce3baf846678f70720410485b626ab631",
           "octets": 320582,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Décret n° 2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la p...             https://www.legifrance.gouv.fr/jorf/id/JORFTEXT0000",
             "Décret n° 2025-922 du 6 septembre 2025 modifiant l'article D. 233-12 du code rural et de la pêche maritime",
@@ -1199,6 +1270,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "29cf2c89c7a37f0c4013cd7045de6cdffa3f27335a772f794e8a620d110fc1d3",
           "octets": 363960,
+          "debut_octets": "%PDF-1.7",
           "entete": [],
           "fichier": "normandie/20251110-scenario_pedagogique.pdf.txt",
           "lignes": 31
@@ -1209,6 +1281,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "4e1bb5c977d3d570a117642ea222fcead421147b86e309311ffd6d2b750a2b36",
           "octets": 436965,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Demande d’autorisation à dispenser la formation « Hygiène alimentaire en",
             "Arrêté du 12 février 2024 relatif au cahier des charges de la formation spécifique en matière",
@@ -1227,6 +1300,7 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "6274ed0392aa91cef96dfbbe10ad616c1bbad48be5de7c0f484219f9e13f029e",
           "octets": 630824,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Engagement du dispensateur de la formation « Hygiène alimentaire en",
             "Arrêté du 12 février 2024 relatif au cahier des charges de la formation spécifique en matière",
@@ -1244,16 +1318,24 @@
           "page": "https://draaf.normandie.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a825.html",
           "sha256": "df039dc3d2e5b23adf4436feef52aefc163c65a8d1a4d741c9c8463142db1680",
           "octets": 574750,
+          "debut_octets": "%PDF-1.7",
           "ocr": 1,
           "entete": [
             "Bilan pédagogique des actions de formation relatives à l'hygiène alimentaire des",
             "(Cf Décret n°2025-922 du 6 septembre 2025 modifiant l’article D.233-12 du code rural et de la pêche",
             "Référence de l'arrêté d'enregistrement de l'organisme de formation :",
             "Je souhaite le retrait de mon organisme de formation de la liste diffusée au public :",
-            "Je m'engage à utiliser la dénomination « formation spécifique en matière d'hygiène alimentaire adaptée"
+            "Je m'engage à utiliser la dénomination « formation spécifique en matière d'hygiène alimentaire adaptée",
+            "Bilan pédagogique des actions de formation relatives à l'hygiène alimentaire des",
+            "(Cf Décret n°2025-922 du 6 septembre 2025 modifiant l’article D.233-12 du code rural et de la pêche",
+            "Référence de l'arrêté d'enregistrement de l'organisme de formation :",
+            "Je souhaite le retrait de mon organisme de formation de la liste diffusée au public :",
+            "Je m'engage à utiliser la dénomination « formation spécifique en matière d'hygiène alimentaire adaptée",
+            "Bilan pédagogique des actions de formation relatives à l'hygiène alimentaire des",
+            "(Cf Décret n°2025-922 du 6 septembre 2025 modifiant l’article D.233-12 du code rural et de la pêche"
           ],
           "fichier": "normandie/20251103-bilanhygalim.pdf.txt",
-          "lignes": 47
+          "lignes": 205
         }
       ],
       "erreurs": [],
@@ -1277,6 +1359,7 @@
           "recueil": true,
           "sha256": "6c4fbd63c9e2e8dd37fd16391510566ca8785b664375e76147f90c01d3c250c6",
           "octets": 11013920,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -1290,6 +1373,7 @@
           "recueil": true,
           "sha256": "c7948391acac70ecf488f4400d9193954a70e722edbb0d1b9471954e8e3fbe81",
           "octets": 19801169,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -1302,6 +1386,7 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
           "octets": 162116,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "21 février 2024           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 23 sur 81",
             "Décrets, arrêtés, circulaires",
@@ -1325,6 +1410,7 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
           "octets": 162116,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "21 février 2024           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 23 sur 81",
             "Décrets, arrêtés, circulaires",
@@ -1348,6 +1434,7 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "e6b047fa5f611c520b17d7b9b2b849a1f292b9cb2e3b5cef280404a6614cf573",
           "octets": 162116,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "21 février 2024           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 23 sur 81",
             "Décrets, arrêtés, circulaires",
@@ -1371,6 +1458,7 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "f8adcdd2664c1028cb223ec5b9b2533b13ef3696c19e8227a2880dd5c9fb0978",
           "octets": 149371,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "7 septembre 2025          JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                    Texte 63 sur 115",
             "Décrets, arrêtés, circulaires",
@@ -1394,6 +1482,8 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "143b101e6ffbea19b57abb72b867e816a17ae75fbccd220dfa29ad9ec51ebfdc",
           "octets": 134140,
+          "debut_octets": "%PDF-1.6",
+          "ocr": 1,
           "entete": [
             "6 décembre 2022           JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                     Texte 21 sur 142",
             "Décrets, arrêtés, circulaires",
@@ -1409,7 +1499,7 @@
             "Art. 2. – Le III de l’article 3 de l’arrêté du 14 janvier 2022 relatif aux habilitations ou enregistrements des"
           ],
           "fichier": "hauts-de-france/arrete_du_23_novembre_2022.pdf.txt",
-          "lignes": 55
+          "lignes": 161
         },
         {
           "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/instruction_technique_du_29_03_2024.pdf",
@@ -1417,6 +1507,7 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "501e63bc191ff393c00180324fbc433ff77fe9ace4476f0fed1adfdc997805e3",
           "octets": 236966,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "DGER/SDPFE/2024-207",
             "29/03/2024",
@@ -1440,6 +1531,8 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "47cfa3aeb8c23eb910d1bfad648d1030ef7a687b6e99a525a1400406d88a8463",
           "octets": 128150,
+          "debut_octets": "%PDF-1.6",
+          "ocr": 1,
           "entete": [
             "29 juin 2016             JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                Texte 34 sur 130",
             "Décrets, arrêtés, circulaires",
@@ -1451,10 +1544,11 @@
             "« Toute personne qui réalise des prestations de formation est mentionnée par la direction concernée sur une liste",
             "diffusable pour consultation par le public. Le maintien sur cette liste est subordonné au respect des conditions",
             "Art. 2. – Le directeur général de l’enseignement et de la recherche est chargé de l’exécution du présent arrêté,",
-            "Fait le 13 juin 2016."
+            "Fait le 13 juin 2016.",
+            "29 juin 2016 JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE Texte 34 sur 130"
           ],
           "fichier": "hauts-de-france/arrete_13_juin_2016_cle8d56a6.pdf.txt",
-          "lignes": 38
+          "lignes": 77
         },
         {
           "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_25_novembre_2011_cle4c1516.pdf",
@@ -1462,6 +1556,8 @@
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
           "sha256": "c799890dcf01e3101355e42dbe89b43f380dfd226ef432af9e117ebb8220a3ef",
           "octets": 104735,
+          "debut_octets": "%PDF-1.3",
+          "ocr": 3,
           "entete": [
             "23 décembre 2011            JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                               Texte 55 sur 130",
             "Décrets, arrêtés, circulaires",
@@ -1477,7 +1573,7 @@
             "LISTE DES DIPLÔMES ET TITRES À FINALITÉ PROFESSIONNELLE DE NIVEAU V ET SUPÉRIEURS,"
           ],
           "fichier": "hauts-de-france/arrete_du_25_novembre_2011_cle4c1516.pdf.txt",
-          "lignes": 142
+          "lignes": 632
         },
         {
           "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/decretrestaurationcommercialejuin11_cle4d5ebb_cle0da8b2.pdf",
@@ -1555,6 +1651,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "c9babed46bc25a905d065cec0671c3354bdf55afc9577e9333d06382e0f4bd2b",
           "octets": 11894554,
+          "debut_octets": "%PDF-1.7",
           "ocr": 11,
           "entete": [
             "IDF-2026-07-28-00001",
@@ -1571,7 +1668,7 @@
             "La liste des organismes de formation autorisés à mettre en œuvre l’action de formation spécifique en"
           ],
           "fichier": "ile-de-france/arrete_idf-2026-07-28-00001-hygiene_alimentaire.pdf.txt",
-          "lignes": 957
+          "lignes": 4327
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf",
@@ -1579,6 +1676,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "c651479196bcf5e6b4e7a6e229c44a914b83ce594cd68069c92e35d36e259d54",
           "octets": 318731,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "N°IDF-050-2026-02",
             "PUBLIÉ LE 25 FÉVRIER 2026",
@@ -1602,6 +1700,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "5c978b69db122f56bb0c013fb83baeac6d3b9729981f43dabc610825939b96d0",
           "octets": 4366586,
+          "debut_octets": "%PDF-1.7",
           "entete": [],
           "fichier": "ile-de-france/recueil-idf-030-2025-04-recueil-des-actes-administratifs-special_du_11.04.2025-122-127-1.p.txt",
           "lignes": 1
@@ -1612,6 +1711,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "36aca53668fe9c1ca33f47cd1cd6bc446a8bc0a8e3b4ca5ed280d977a0c9c2ad",
           "octets": 165878,
+          "debut_octets": "%PDF-1.4",
           "ocr": 3,
           "entete": [
             "Arrêté n° 2024-0007 portant publication de la liste des organismes de formation autorisés à",
@@ -1628,7 +1728,7 @@
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de"
           ],
           "fichier": "ile-de-france/arrete_2024-0007_periode_mai.pdf.txt",
-          "lignes": 169
+          "lignes": 1041
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0006_periode_transitoire.pdf",
@@ -1636,6 +1736,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "3fe1ecf5e2d978162732c59d85362ad0eeb1340332263975a605771c35865815",
           "octets": 136842,
+          "debut_octets": "%PDF-1.4",
           "ocr": 3,
           "entete": [
             "Arrêté n° 2024-0006 portant publication de la liste des organismes de formation autorisés à",
@@ -1648,10 +1749,11 @@
             "spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de",
             "restauration commerciale est fixée comme suit, en annexe du présent arrêté.",
             "est chargé de l'exécution du présent arrêté.",
-            "Fait à Paris, le 26 juin 2024"
+            "Fait à Paris, le 26 juin 2024",
+            "Arrêté n° 2024-0006 portant publication de la liste des organismes de formation autorisés à"
           ],
           "fichier": "ile-de-france/arrete_2024-0006_periode_transitoire.pdf.txt",
-          "lignes": 368
+          "lignes": 957
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf",
@@ -1659,6 +1761,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "533cf03faf9b478be75122d1bda040c48addbe07ab2f25379bf8ee443f5acf2d",
           "octets": 984817,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "Liste des organismes de formation enregistrés en Ile de France 01/02/2024",
             "Liste des organismes de formation enregistrés en Ile de France 01/02/2024",
@@ -1682,6 +1785,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "12959c624bd6a09bfe58e802e7f9566a8ca078218fbef9ef71172fb637b4d4a0",
           "octets": 145435,
+          "debut_octets": "%PDF-1.6",
           "entete": [],
           "fichier": "ile-de-france/decret_no2025-922_du_6_septembre_2025_modifiant_l_article_d.233-12_du_code_rural_et_de_la_.txt",
           "lignes": 1
@@ -1692,6 +1796,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "232b222568948b73afb7911d1c8fdbf2fd8946d302709bc78f70a95ba2c48525",
           "octets": 119744,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "9 juillet 2025         JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                             Texte 88 sur 131",
             "Décision no 493547 du 1er juillet 2025",
@@ -1708,6 +1813,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "4b3b4e6f1a9fb8f17143b13af4880bfaacf881da729fb7d5c5cb8a5d24eee252",
           "octets": 331002,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Arrêté du 12 février 2024 relatif au cahier des charges de la for...           https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049171606",
             "Arrêté du 12 février 2024 relatif au cahier des charges de la formation",
@@ -1731,6 +1837,7 @@
           "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
           "sha256": "e12413a6172067c5a80b296bd78a03254fa2b89598d01e885fb7a1447ed7b767",
           "octets": 244270,
+          "debut_octets": "%PDF-1.4",
           "entete": [
             "DGER/SDPFE/2024-207",
             "29/03/2024",
@@ -1796,6 +1903,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "0ab6e8b67641ddb382572e92b06f0b84b2db25777a553bdda5069a6d5878f7ec",
           "octets": 1080847,
+          "debut_octets": "%PDF-1.4",
           "ocr": 4,
           "entete": [
             "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<.",
@@ -1812,7 +1920,7 @@
             "Article 2°: l’abrogation de l’arrêté R20-2025-06-18-00001 du 19 juin 2025 portant modification"
           ],
           "fichier": "corse/arrete_signe_srfd.pdf.txt",
-          "lignes": 107
+          "lignes": 504
         },
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/arrete_signe_srfd-2.pdf",
@@ -1820,6 +1928,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "0ab6e8b67641ddb382572e92b06f0b84b2db25777a553bdda5069a6d5878f7ec",
           "octets": 1080847,
+          "debut_octets": "%PDF-1.4",
           "ocr": 4,
           "entete": [
             "Arrêté préfectoral n° A£o.£o26. 10.G'occvden date EST octobre &2<.",
@@ -1836,7 +1945,7 @@
             "Article 2°: l’abrogation de l’arrêté R20-2025-06-18-00001 du 19 juin 2025 portant modification"
           ],
           "fichier": "corse/arrete_signe_srfd-2.pdf.txt",
-          "lignes": 107
+          "lignes": 504
         },
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/decret_no_2025-922_du_6_septembre_2025.pdf",
@@ -1844,6 +1953,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "12959c624bd6a09bfe58e802e7f9566a8ca078218fbef9ef71172fb637b4d4a0",
           "octets": 145435,
+          "debut_octets": "%PDF-1.6",
           "entete": [
             "7 septembre 2025          JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                                    Texte 63 sur 115",
             "Décrets, arrêtés, circulaires",
@@ -1867,6 +1977,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "798ad0d0b9e35d2fdf8f6fa018cdb9ffc03ccfcde37942a1ff8a826abd4dd08d",
           "octets": 56843,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "Tél : [tél] / 84.94 / 46.84                                                      Date: 30 janvier 2012",
             "Objet : Obligation de formation en matière d'hygiène alimentaire adaptée à l'activité des établissements",
@@ -1890,6 +2001,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "da68be4a63998cfc45639f13fe33547c2be0b6b45581961941aba2a402d9c4d6",
           "octets": 360397,
+          "debut_octets": "%PDF-1.5",
           "entete": [
             "JORF n°0147 du 26 juin 2011",
             "Décret n° 2011-731 du 24 juin 2011 relatif à l’obligation de formation en matière d’hygiène",
@@ -1913,6 +2025,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "f52cea94d5fb9cba43d7d6e4e722209ab5919a73e36bcebcd5aefc68ad557474",
           "octets": 13286,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
@@ -1921,6 +2034,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "18f25fca3f2d93d588212b2726939eb8dc3eb1c91ddf6e0da3d9b6a5f4703020",
           "octets": 288692,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Dans le cadre des fonctions et activités liées à l’hygiène alimentaire, décrivez une ou des"
           ],
@@ -1933,6 +2047,8 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "c799890dcf01e3101355e42dbe89b43f380dfd226ef432af9e117ebb8220a3ef",
           "octets": 104735,
+          "debut_octets": "%PDF-1.3",
+          "ocr": 3,
           "entete": [
             "23 décembre 2011            JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE                               Texte 55 sur 130",
             "Décrets, arrêtés, circulaires",
@@ -1948,7 +2064,7 @@
             "LISTE DES DIPLÔMES ET TITRES À FINALITÉ PROFESSIONNELLE DE NIVEAU V ET SUPÉRIEURS,"
           ],
           "fichier": "corse/liste_des_diplomes_hygiene_en_restauration_commerciale.pdf.txt",
-          "lignes": 142
+          "lignes": 632
         },
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/annexe_1_demande_d_autorisation_a_dispenser_la_foramtion.pdf",
@@ -1956,6 +2072,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "111005384737ca8495a8505320bdb0a6b746150bdf438c3a9e7bca6124ee2cae",
           "octets": 407005,
+          "debut_octets": "%PDF-1.7",
           "entete": [
             "Demande d’autorisation à dispenser la formation « Hygiène alimentaire en",
             "Arrêté du 12 février 2024",
@@ -1974,6 +2091,7 @@
           "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
           "sha256": "3e618f46e58869e0cf5ec2a0ca70d78d0e11615f6a915b63d22ec654d214821f",
           "octets": 12872,
+          "debut_octets": "PK......",
           "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
@@ -2028,6 +2146,7 @@
           "recueil": true,
           "sha256": "17e14863b20b4012fcd26038142da50441c0ba5387921252c12a951532ac632b",
           "octets": 8063143,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -2041,6 +2160,7 @@
           "recueil": true,
           "sha256": "ede2e3d61dc3bc75a8839de9ea1cc08d42b4889f29b15a036ba5bf9815dd3a97",
           "octets": 2930296,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -2054,6 +2174,7 @@
           "recueil": true,
           "sha256": "8abe9c7af4d61c3b44da7d67d69cb8aa4cf76a86983f410dbfe409ee01504972",
           "octets": 2193009,
+          "debut_octets": "%PDF-1.7",
           "page_recueil": null,
           "pages_gardees": 0,
           "entete": [],
@@ -2086,6 +2207,7 @@
           "page": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1988.html",
           "sha256": "7e492fbb0b069b6a84c25e19a96ac175d7ef1626f9684545ebe0876ee1a3acaa",
           "octets": 1322186,
+          "debut_octets": "%PDF-1.4",
           "ocr": 4,
           "entete": [
             "portant publication de la liste des organismes de formation autorisés à mettre",
@@ -2102,7 +2224,7 @@
             "ARTICLE 3: L'arrêté préfectoral N° CVL R 24-2026-02-03-00001 portant"
           ],
           "fichier": "centre-val-de-loire/arrete_26_344_du_22_octobre_2026.pdf.txt",
-          "lignes": 122
+          "lignes": 643
         },
         {
           "url": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/IMG/pdf/20220512-presentation-phppv.pdf",
@@ -2110,10 +2232,24 @@
           "page": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/les-controles-paquet-hygiene-en-production-vegetale-a1537.html",
           "sha256": "f6ac07a70cc5bd8b7a71142a60c4fca31edfaab7db50a91b086807d746de95b0",
           "octets": 3690380,
+          "debut_octets": "%PDF-1.5",
           "ocr": 25,
-          "entete": [],
+          "entete": [
+            "PAQUET HYGIENE EN PRODUCTION",
+            "2.Déroulé du contrôle g.Pratiques d'hygiène à la récolte ou",
+            "h.Pratiques d'hygiène lors du stockage",
+            ". Pratiques d'hygiène lors du",
+            "d.Propreté de l'eau d'irrigation j. Pratiques d'hygiène lors du transport",
+            "+ Définition de l'hygiène : mesures et conditions nécessaires pour maîtriser les dangers et garantir",
+            "| . Règles générales d’hygiène Règles spécifiques d'hygiène",
+            "* Règlement n° 178/2002 « Food law »",
+            "* Règlement n° 178/2002 « Food law »",
+            "+ Règlement n°852/2004 :",
+            "d'hygiène",
+            "+ Règles générales d'hygiène pour la production primaire => annexe |"
+          ],
           "fichier": "centre-val-de-loire/20220512-presentation-phppv.pdf.txt",
-          "lignes": 1
+          "lignes": 715
         }
       ],
       "erreurs": [],
