@@ -11,6 +11,11 @@
           "date": null
         },
         {
+          "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/Hygiene-alimentaire-en",
+          "titre": "Hygiène alimentaire en restauration commerciale",
+          "date": null
+        },
+        {
           "url": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/demande-d-autorisation-a-dispenser-des-formations-en-hygiene-alimentaire-en-a5443.html",
           "titre": "Demande d’autorisation à dispenser des formations en hygiène alimentaire en restauration commerciale en Auvergne-Rh&ocirc;ne-Alpes",
           "date": null
@@ -132,13 +137,14 @@
         {
           "url": "http://media.bioconvergence.org/filer_public/98/2e/982e2139-5fb3-42ab-9829-8c14ae6de0bb/capitalisation-recueil_def.pdf",
           "texte": "ici",
-          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html"
+          "page": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/introduire-des-produits-bio-et-locaux-en-restauration-commerciale-a715.html",
+          "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
+          "octets": 114,
+          "extraction": "Error: Command failed: pdftotext -layout /tmp/auvergne-rhone-alpes-capitalisation-recueil_def.pdf -\nSyntax Warning: May "
         }
       ],
-      "erreurs": [
-        "page 0"
-      ],
-      "nouveaux": 0
+      "erreurs": [],
+      "nouveaux": 1
     },
     "provence-alpes-cote-d-azur": {
       "region": "provence-alpes-cote-d-azur",
@@ -162,6 +168,28 @@
       ],
       "documents": [
         {
+          "url": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/139850/1018998/file/recueil-r93-2026-109_29 juillet 2026.pdf",
+          "texte": "Recueil des actes administratifs : recueil-r93-2026-109_29 juillet 2026.pdf",
+          "page": null,
+          "recueil": true,
+          "sha256": "e556e1922719778a72df7c1bd243c61f9f6bd3f326abd04d2f63809e48195c89",
+          "octets": 15331783,
+          "pages_gardees": 9,
+          "fichier": "provence-alpes-cote-d-azur/recueil-r93-2026-109_29_juillet_2026.pdf.txt",
+          "lignes": 166
+        },
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/provence-alpes-cote-dazur/irecontenu/telechargement/142260/1034204/file/Recueil-r93-2026-179_4 novembre 2026.pdf",
+          "texte": "Recueil des actes administratifs : Recueil-r93-2026-179_4 novembre 2026.pdf",
+          "page": null,
+          "recueil": true,
+          "sha256": "f6e22fbbfa3f6ad9f6d2ea91a556364c3ca1ec900bd1a20a915997de67a81776",
+          "octets": 16941523,
+          "pages_gardees": 0,
+          "fichier": "provence-alpes-cote-d-azur/Recueil-r93-2026-179_4_novembre_2026.pdf.txt",
+          "lignes": 1
+        },
+        {
           "url": "https://draaf.paca.agriculture.gouv.fr/IMG/pdf/decret_no2025-922_du_6_septembre_2025-2.pdf",
           "texte": "décret n&deg;2025-922 du 6 septembre 2025, modifiant l’article D.233-12 du code rural et de la p&ecirc;che maritime",
           "page": "https://draaf.paca.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a4619.html",
@@ -172,7 +200,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 2
     },
     "nouvelle-aquitaine": {
       "region": "nouvelle-aquitaine",
@@ -401,12 +429,12 @@
           "date": null
         },
         {
-          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a33.html",
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
           "titre": "Livret d’information des professionnels sur l’hygiène alimentaire",
           "date": null
         },
         {
-          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a33.html",
           "titre": "Livret d’information des professionnels sur l’hygiène alimentaire",
           "date": null
         },
@@ -456,6 +484,15 @@
           "lignes": 3207
         },
         {
+          "url": "https://draaf.occitanie.agriculture.gouv.fr/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html",
+          "texte": "2-hygiène alimentaire - liste des organismes de formation",
+          "page": "https://draaf.occitanie.agriculture.gouv.fr/formation-en-hygiene-alimentaire-r1689.html",
+          "sha256": "5494177034f6e575ad13cf739afa00f845cc2a3959f32a4e0a4330fd873d4a76",
+          "octets": 38976,
+          "fichier": "occitanie/2-hygiene-alimentaire-liste-des-organismes-de-formation-a9207.html.txt",
+          "lignes": 1
+        },
+        {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/ddcspp_lr_cle84c726.pdf",
           "texte": "coordonnées des DD’CS’PP de la région Languedoc-Roussillon",
           "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
@@ -503,7 +540,11 @@
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/livret_sanitaire-hygiene_du_personnel_cle0a9c88.pdf",
           "texte": "Hygiène du personnel",
-          "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html"
+          "page": "https://draaf.occitanie.agriculture.gouv.fr/livret-d-information-des-professionnels-sur-l-hygiene-alimentaire-a270.html",
+          "sha256": "6338dc870f868a8d9d6adbd73776ac9adfc929e10b390ae546e80e3d14668c22",
+          "octets": 379205,
+          "fichier": "occitanie/livret_sanitaire-hygiene_du_personnel_cle0a9c88.pdf.txt",
+          "lignes": 63
         },
         {
           "url": "https://draaf.occitanie.agriculture.gouv.fr/IMG/pdf/livret_sanitaire-auto-controles_cle4de197.pdf",
@@ -537,7 +578,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 2
     },
     "pays-de-la-loire": {
       "region": "pays-de-la-loire",
@@ -589,6 +630,15 @@
           "ocr": 6,
           "fichier": "pays-de-la-loire/20260723_arrete_ha_pdll__signe.pdf.txt",
           "lignes": 152
+        },
+        {
+          "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html",
+          "texte": "Hygiène alimentaire en restauration commerciale : actualisation au 23 juillet 2026 de la liste des organismes de formation autorisés en Pays de la (&hellip;)",
+          "page": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/hygiene-alimentaire-en-restauration-commerciale-r133.html",
+          "sha256": "51cba95a4df651769c8d1c4174ecc573f9e60e5e267c40d4e35825cbb4d81eed",
+          "octets": 41600,
+          "fichier": "pays-de-la-loire/hygiene-alimentaire-en-restauration-commerciale-actualisation-au-23-juillet-a1832.html.txt",
+          "lignes": 1
         },
         {
           "url": "https://draaf.pays-de-la-loire.agriculture.gouv.fr/IMG/pdf/20240719_arrete_ha_pdll__signe-2.pdf",
@@ -654,7 +704,7 @@
       "erreurs": [
         "page 404"
       ],
-      "nouveaux": 0
+      "nouveaux": 1
     },
     "normandie": {
       "region": "normandie",
@@ -762,6 +812,24 @@
       ],
       "documents": [
         {
+          "url": "https://www.prefectures-regions.gouv.fr/irecontenu/telechargement/137854/1006710/file/Recueil n°200 du 20 mai 2026 .pdf",
+          "texte": "Recueil des actes administratifs : Recueil n°200 du 20 mai 2026 .pdf",
+          "page": null,
+          "recueil": true,
+          "sha256": "6c4fbd63c9e2e8dd37fd16391510566ca8785b664375e76147f90c01d3c250c6",
+          "octets": 11013920,
+          "pages_gardees": 0,
+          "fichier": "hauts-de-france/Recueil_n_200_du_20_mai_2026_.pdf.txt",
+          "lignes": 1
+        },
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/hauts-de-france/irecontenu/telechargement/141315/1027944/file/Recueil n°388 du 28 septembre 2026.pdf",
+          "texte": "Recueil des actes administratifs : Recueil n°388 du 28 septembre 2026.pdf",
+          "page": null,
+          "recueil": true,
+          "statut": 404
+        },
+        {
           "url": "https://draaf.hauts-de-france.agriculture.gouv.fr/IMG/pdf/arrete_du_12_fevrier_2024.pdf",
           "texte": "arr&ecirc;té du 12 février 2024",
           "page": "https://draaf.hauts-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a81.html",
@@ -865,7 +933,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 1
     },
     "ile-de-france": {
       "region": "ile-de-france",
@@ -939,7 +1007,7 @@
           "octets": 165878,
           "ocr": 3,
           "fichier": "ile-de-france/arrete_2024-0007_periode_mai.pdf.txt",
-          "lignes": 169
+          "lignes": 393
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_2024-0006_periode_transitoire.pdf",
@@ -949,7 +1017,7 @@
           "octets": 136842,
           "ocr": 3,
           "fichier": "ile-de-france/arrete_2024-0006_periode_transitoire.pdf.txt",
-          "lignes": 166
+          "lignes": 300
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/liste_des_organismes_de_formation_enregistres_en_ile-de-france-_feveier_2024.pdf",
@@ -981,12 +1049,20 @@
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/2024_02_12_am_cdc_formation_ha.pdf",
           "texte": "L’arr&ecirc;té du 12 février 2024 (pdf - 323.2 kio)",
-          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html"
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "4b3b4e6f1a9fb8f17143b13af4880bfaacf881da729fb7d5c5cb8a5d24eee252",
+          "octets": 331002,
+          "fichier": "ile-de-france/2024_02_12_am_cdc_formation_ha.pdf.txt",
+          "lignes": 395
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/2024-207_final.pdf",
           "texte": "L’instruction technique DGER/SDPFE/2024-207 du 29/03/2024 (pdf - 238.5 kio)",
-          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html"
+          "page": "https://driaaf.ile-de-france.agriculture.gouv.fr/formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a71.html",
+          "sha256": "e12413a6172067c5a80b296bd78a03254fa2b89598d01e885fb7a1447ed7b767",
+          "octets": 244270,
+          "fichier": "ile-de-france/2024-207_final.pdf.txt",
+          "lignes": 405
         },
         {
           "url": "https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/docx/scenario_pedagogique.docx",
@@ -1012,7 +1088,7 @@
       "erreurs": [
         "page 0"
       ],
-      "nouveaux": 0
+      "nouveaux": 2
     },
     "corse": {
       "region": "corse",
@@ -1106,12 +1182,19 @@
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/pdf/annexe_1_demande_d_autorisation_a_dispenser_la_foramtion.pdf",
           "texte": "Modèle de demande d’autorisation",
-          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html"
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "111005384737ca8495a8505320bdb0a6b746150bdf438c3a9e7bca6124ee2cae",
+          "octets": 407005,
+          "fichier": "corse/annexe_1_demande_d_autorisation_a_dispenser_la_foramtion.pdf.txt",
+          "lignes": 41
         },
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/docx/annexe_4_bilan_pedagogique-1.docx",
           "texte": "Annexe 4 bilan pédagogique",
-          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html"
+          "page": "https://draaf.corse.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1858.html",
+          "sha256": "3e618f46e58869e0cf5ec2a0ca70d78d0e11615f6a915b63d22ec654d214821f",
+          "octets": 12872,
+          "extraction": "Error: spawnSync libreoffice ENOENT"
         },
         {
           "url": "https://draaf.corse.agriculture.gouv.fr/IMG/docx/annexe_ii_lettre_d_engagement_formation_hygiene_alimentaire-2.docx",
@@ -1130,7 +1213,7 @@
         }
       ],
       "erreurs": [],
-      "nouveaux": 0
+      "nouveaux": 2
     },
     "bourgogne-franche-comte": {
       "region": "bourgogne-franche-comte",
@@ -1157,7 +1240,29 @@
           "date": null
         }
       ],
-      "documents": [],
+      "documents": [
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/135308/990465/file/recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf",
+          "texte": "Recueil des actes administratifs : recueil-bfc-2026-022-recueil-des-actes-administratifs.pdf",
+          "page": null,
+          "recueil": true,
+          "statut": 404
+        },
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/141665/1030186/file/recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf",
+          "texte": "Recueil des actes administratifs : recueil-bfc-2026-162-recueil-des-actes-administratifs.pdf",
+          "page": null,
+          "recueil": true,
+          "statut": 404
+        },
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/irecontenu/telechargement/142156/1033508/file/recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf",
+          "texte": "Recueil des actes administratifs : recueil-bfc-2026-171-recueil-des-actes-administratifs.pdf",
+          "page": null,
+          "recueil": true,
+          "statut": 404
+        }
+      ],
       "erreurs": [],
       "nouveaux": 0
     },
