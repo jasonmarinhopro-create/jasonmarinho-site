@@ -1,155 +1,407 @@
 {
   "releve": "2026-12-14",
   "certification": "https://www.intercariforef.org/formations/permis-dexploitation-pour-les-loueurs-de-chambres-dhotes/certification-87833.html",
-  "texte_certif": [
-    "Permis d’exploitation pour les loueurs de chambres d’hôtes — Habilitation | Réseau des Carif-Oref",
-    "Aller au contenu principal",
-    "Nos missions",
-    "Qui sommes-nous ?",
-    "Nos missions",
-    "Notre gouvernance",
-    "Notre organisation",
-    "Notre actualité",
-    "Nos outils",
-    "Présentation des outils",
-    "Je recherche un organisme de formation",
-    "Je recherche une certification",
-    "Je recherche une formation",
-    "Je recherche des données",
-    "Je recherche des ressources",
-    "Outils pour développeurs",
-    "Notre réseau",
-    "Le réseau des Carif-Oref",
-    "Leurs missions",
-    "Référencement de l'offre de formation",
-    "Référencement des plateaux techniques",
-    "Leurs actualités",
-    "Nos collaborations",
-    "Onemev",
-    "OPCO",
-    "France compétences",
-    "Agefiph",
-    "Recherche",
-    "Nous contacter",
-    "LinkedIn - Ouvre dans un nouvel onglet",
-    "YouTube - Ouvre dans un nouvel onglet",
-    "Accueil",
-    "Je recherche une certification",
-    "Rechercher un titre ou une certification",
-    "Titre ou certification",
-    "Permis d’exploitation pour les loueurs de chambres d’hôtes",
-    "Habilitation",
-    "Code Certif Info N°87833",
-    "&laquo;",
-    "Retour aux résultats",
-    "Nouvelle recherche",
-    "Type de titre / certification",
-    "Habilitation",
-    "Qualification",
-    "Niveau de qualification",
-    "Sans équivalence de niveau",
-    "Sortie",
-    "Sans niveau spécifique",
-    "Certificateur",
-    "Ministère de l’intérieur",
-    "Pour en savoir plus",
-    "Consulter la source",
-    "(nouvelle fenêtre)",
-    "Session de l'examen",
-    "Première session",
-    "NC",
-    "Dernière session",
-    "NC",
-    "Domaine de formation (Formacode® V14)",
-    "42766 : Gestion hôtel restaurant bar",
-    "Groupes formation emploi (GFE)",
-    "S : Hôtellerie, tourisme, loisirs",
-    "Accessibilité selon les modalités",
-    "Accessibilité selon les modalités de formation",
-    "Formation initiale",
-    "Formation continue",
-    "Apprentissage",
-    "Contrat de pro.",
-    "VAE",
-    "Demande indiv.",
-    "NC",
-    "NC",
-    "NC",
-    "NC",
-    "NC",
-    "NC",
-    "Textes officiels",
-    "Arrêté du 22/07/2011",
-    "+",
-    "−",
-    "Publication",
-    "24/07/2011",
-    "Descriptif",
-    "Arrêté du 22 juillet 2011 fixant le programme et l’organisation des formations requises pour l’obtention des attestations prévues à l’article R. 3332-4-1 du code de la santé publique",
-    "Code NOR",
-    "IOCD1115752A",
-    "Journal Officiel",
-    "Consulter le JO",
-    "(nouvelle fenêtre)",
-    "Création",
-    "✓",
-    "Décret du 22/07/2011",
-    "+",
-    "−",
-    "Publication",
-    "24/07/2011",
-    "Descriptif",
-    "Décret n° 2011-869 du 22 juillet 2011 relatif aux formations délivrées pour l’exploitation d’un débit de boissons à consommer sur place et pour la vente entre 22 heures et 8 heures de boissons alcooliques à emporter",
-    "Code NOR",
-    "IOCD1109587D",
-    "Journal Officiel",
-    "Consulter le JO",
-    "(nouvelle fenêtre)",
-    "Création",
-    "✓",
-    "Informations mises à jour le",
-    "02/03/2016",
-    "par Certif Info.",
-    "Actions disponibles",
-    "Rechercher les formations",
-    "(nouvelle fenêtre)",
-    "Imprimer",
-    "Système d'information documentaire développé en étroite collaboration entre le réseau Carif-Oref et l'Onisep.",
-    "Nous contacter",
-    "LinkedIn - Ouvre dans un nouvel onglet",
-    "YouTube - Ouvre dans un nouvel onglet",
-    "Flux RSS - Ouvre dans un nouvel onglet",
-    "Nos missions",
-    "Qui sommes-nous?",
-    "Nos missions",
-    "Notre gouvernance",
-    "Notre organisation",
-    "Notre actualité",
-    "Nos outils",
-    "Présentation des outils",
-    "Je recherche un organisme de formation",
-    "Je recherche une certification",
-    "Je recherche une formation",
-    "Je recherche des données",
-    "Je recherche des ressources",
-    "Outils pour développeurs",
-    "Notre réseau",
-    "Le réseau des Carif-Oref",
-    "Leurs missions",
-    "Référencement de l'offre de formation",
-    "Référencement des plateaux techniques",
-    "Leurs actualités",
-    "Nos collaborations",
-    "Onemev",
-    "OPCO",
-    "France compétences",
-    "Agefiph",
-    "©2026 · Association Intercariforef · Réseau des Carif-Oref · Tous droits réservés",
-    "Conditions générales d'utilisation",
-    "Mentions légales",
-    "Accessibilité : totalement conforme"
-  ],
+  "recherche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833",
+  "premiere_page": {
+    "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833",
+    "statut": 200,
+    "texte": [
+      "Recherche de formations | Réseau des Carif-Oref",
+      "Aller au contenu principal",
+      "Nos missions",
+      "Qui sommes-nous ?",
+      "Nos missions",
+      "Notre gouvernance",
+      "Notre organisation",
+      "Notre actualité",
+      "Nos outils",
+      "Présentation des outils",
+      "Je recherche un organisme de formation",
+      "Je recherche une certification",
+      "Je recherche une formation",
+      "Je recherche des données",
+      "Je recherche des ressources",
+      "Outils pour développeurs",
+      "Notre réseau",
+      "Le réseau des Carif-Oref",
+      "Leurs missions",
+      "Référencement de l'offre de formation",
+      "Référencement des plateaux techniques",
+      "Leurs actualités",
+      "Nos collaborations",
+      "Onemev",
+      "OPCO",
+      "France compétences",
+      "Agefiph",
+      "Recherche",
+      "Nous contacter",
+      "LinkedIn - Ouvre dans un nouvel onglet",
+      "YouTube - Ouvre dans un nouvel onglet",
+      "Accueil",
+      "Je recherche une formation",
+      "Rechercher une formation",
+      "Rechercher une formation",
+      "513 998 sessions de formation référencées",
+      "Mots-clés",
+      "Un intitulé de formation, un Formacode, un ID de formation, d’action ou un Siret",
+      "Région",
+      "Indifférent",
+      "Filtrer les options",
+      "Auvergne-Rhône-Alpes",
+      "[54 195]",
+      "Bourgogne-Franche-Comté",
+      "[19 894]",
+      "Bretagne",
+      "[23 541]",
+      "Centre-Val de Loire",
+      "[18 046]",
+      "Corse",
+      "[2 394]",
+      "Formation à distance (toute région)",
+      "[41 916]",
+      "Grand-Est",
+      "[32 645]",
+      "Guadeloupe",
+      "[2 902]",
+      "Guyane",
+      "[3 266]",
+      "Hauts-de-France",
+      "[37 207]",
+      "La Réunion",
+      "[6 648]",
+      "Martinique",
+      "[2 531]",
+      "Mayotte",
+      "[379]",
+      "Normandie",
+      "[20 574]",
+      "Nouvelle-Aquitaine",
+      "[66 957]",
+      "Nouvelle-Calédonie",
+      "[53]",
+      "Occitanie",
+      "[41 750]",
+      "Pays-de-la-Loire",
+      "[25 443]",
+      "Provence-Alpes-Côte d’Azur",
+      "[44 356]",
+      "Saint-Barthélemy",
+      "[69]",
+      "Saint-Martin",
+      "[124]",
+      "Île-de-France",
+      "[69 104]",
+      "Localisation",
+      "Distance",
+      "Indifférent 0.5km 1km 2km 5km 10km 15km 20km 50km",
+      "Voir la carte interactive",
+      "Masquer la carte interactive",
+      "Afficher les filtres",
+      "Masquer les filtres",
+      "Référentiels",
+      "Certif Info",
+      "Filtrer par : Certif Info",
+      "&times;",
+      "Filtrer les options",
+      "▼",
+      "Bac + 5 et plus",
+      "[19 664]",
+      "▼",
+      "Autre certification (bac + 5 et plus)",
+      "[46]",
+      "Diplôme d’ostéopathe",
+      "[21]",
+      "Diplôme propre aux écoles d’architecture (DPEA) architecture navale",
+      "[2]",
+      "Diplôme propre aux écoles d’architecture (DPEA) scénographe",
+      "[1]",
+      "Diplôme supérieur de gestion et de comptabilité",
+      "[2]",
+      "Executive MBA",
+      "[3]",
+      "Fiscalité, droit des affaires, conseil et gestion d’entreprise",
+      "[3]",
+      "Formation du danseur",
+      "[1]",
+      "Gestion et conception de site web et création vidéographique",
+      "[4]",
+      "International business",
+      "[5]",
+      "Management et stratégies financières",
+      "[2]",
+      "Manager de la solidarité internationale et de l’action sociale",
+      "[1]",
+      "Programme ISEG marketing et communication school",
+      "[1]",
+      "▼",
+      "Autre certification de niveau 7",
+      "[853]",
+      "Affaires internationales et développement",
+      "[7]",
+      "Avocat (certificat d’aptitude à la profession d’avocat – CAPA)",
+      "[21]",
+      "Brevet de capitaine",
+      "[1]",
+      "Brevet de chef mécanicien",
+      "[6]",
+      "Certificat d’aptitude aux fonctions de professeur de danse discipline danse classique",
+      "[2]",
+      "Certificat d’aptitude aux fonctions de professeur de danse discipline danse contemporaine",
+      "[2]",
+      "Certificat d’aptitude aux fonctions de professeur de danse discipline danse jazz",
+      "[2]",
+      "Certificat d’aptitude aux fonctions de professeur de musique",
+      "[4]",
+      "Certificat de capacité d’orthophoniste",
+      "[8]",
+      "Certificat de capacité d’orthophoniste",
+      "[87]",
+      "Contrôle, audit, reporting financier",
+      "[16]",
+      "Designer concepteur de projet",
+      "[2]",
+      "Diplôme arts et techniques du théâtre parcours administration du spectacle vivant",
+      "[2]",
+      "Diplôme arts et techniques du théâtre parcours atelier costume",
+      "[1]",
+      "Diplôme arts et techniques du théâtre parcours conception costume",
+      "[1]"
+    ],
+    "liens": [
+      {
+        "url": "https://www.intercariforef.org/",
+        "texte": ""
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/qui-sommes-nous",
+        "texte": "Qui sommes-nous ?"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/sept-missions",
+        "texte": "Nos missions"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/gouvernance",
+        "texte": "Notre gouvernance"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/organisation",
+        "texte": "Notre organisation"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/notre-actualite",
+        "texte": "Notre actualité"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/presentation",
+        "texte": "Présentation des outils"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+        "texte": "Je recherche un organisme de formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+        "texte": "Je recherche une certification"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+        "texte": "Je recherche une formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/donnees",
+        "texte": "Je recherche des données"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/ressources",
+        "texte": "Je recherche des ressources"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/developpeurs",
+        "texte": "Outils pour développeurs"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/le-reseau-des-carif-oref",
+        "texte": "Le réseau des Carif-Oref"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/missions",
+        "texte": "Leurs missions"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/referencement-offre-formation",
+        "texte": "Référencement de l'offre de formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/referencement-plateaux-technique",
+        "texte": "Référencement des plateaux techniques"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/actualites",
+        "texte": "Leurs actualités"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/onemev",
+        "texte": "Onemev"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/opco",
+        "texte": "OPCO"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/france-competences",
+        "texte": "France compétences"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/agefiph",
+        "texte": "Agefiph"
+      },
+      {
+        "url": "https://www.intercariforef.org/recherche",
+        "texte": "Recherche"
+      },
+      {
+        "url": "https://www.intercariforef.org/contact",
+        "texte": "Nous contacter"
+      },
+      {
+        "url": "https://www.linkedin.com/company/reseau-des-carif-oref/",
+        "texte": "LinkedIn - Ouvre dans un nouvel onglet"
+      },
+      {
+        "url": "https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw",
+        "texte": "YouTube - Ouvre dans un nouvel onglet"
+      },
+      {
+        "url": "https://www.intercariforef.org/",
+        "texte": "Accueil"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+        "texte": "Je recherche une formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/",
+        "texte": "Réinitialiser la recherche"
+      },
+      {
+        "url": "https://www.intercariforef.org/",
+        "texte": ""
+      },
+      {
+        "url": "https://www.intercariforef.org/contact",
+        "texte": "Nous contacter"
+      },
+      {
+        "url": "https://www.linkedin.com/company/reseau-des-carif-oref/",
+        "texte": "LinkedIn - Ouvre dans un nouvel onglet"
+      },
+      {
+        "url": "https://www.youtube.com/channel/UCnwhHXozMM_71o14kfCYhLw",
+        "texte": "YouTube - Ouvre dans un nouvel onglet"
+      },
+      {
+        "url": "https://www.intercariforef.org/rss.xml",
+        "texte": "Flux RSS - Ouvre dans un nouvel onglet"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/qui-sommes-nous",
+        "texte": "Qui sommes-nous?"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/sept-missions",
+        "texte": "Nos missions"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/gouvernance",
+        "texte": "Notre gouvernance"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/organisation",
+        "texte": "Notre organisation"
+      },
+      {
+        "url": "https://www.intercariforef.org/missions/notre-actualite",
+        "texte": "Notre actualité"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/presentation",
+        "texte": "Présentation des outils"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-quiforme",
+        "texte": "Je recherche un organisme de formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-certifinfo",
+        "texte": "Je recherche une certification"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo",
+        "texte": "Je recherche une formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/donnees",
+        "texte": "Je recherche des données"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/ressources",
+        "texte": "Je recherche des ressources"
+      },
+      {
+        "url": "https://www.intercariforef.org/outils/developpeurs",
+        "texte": "Outils pour développeurs"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/le-reseau-des-carif-oref",
+        "texte": "Le réseau des Carif-Oref"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/missions",
+        "texte": "Leurs missions"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/referencement-offre-formation",
+        "texte": "Référencement de l'offre de formation"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/referencement-plateaux-technique",
+        "texte": "Référencement des plateaux techniques"
+      },
+      {
+        "url": "https://www.intercariforef.org/reseau/actualites",
+        "texte": "Leurs actualités"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/onemev",
+        "texte": "Onemev"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/opco",
+        "texte": "OPCO"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/france-competences",
+        "texte": "France compétences"
+      },
+      {
+        "url": "https://www.intercariforef.org/collaborations/agefiph",
+        "texte": "Agefiph"
+      },
+      {
+        "url": "https://www.intercariforef.org/cgu",
+        "texte": "Conditions générales d'utilisation"
+      },
+      {
+        "url": "https://www.intercariforef.org/mentions-legales",
+        "texte": "Mentions légales"
+      },
+      {
+        "url": "https://www.intercariforef.org/accessibilite",
+        "texte": "Accessibilité : totalement conforme"
+      }
+    ]
+  },
   "offres": [],
-  "pagination": [],
   "exemples": []
 }
