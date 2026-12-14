@@ -6,9 +6,7 @@
     "cdg1"
   ],
   "git": {
-    "deploymentEnabled": {
-      "claude/**": false
-    }
+    "deploymentEnabled": false
   },
   "cleanUrls": true,
   "trailingSlash": false,
