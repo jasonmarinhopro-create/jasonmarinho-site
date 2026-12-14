@@ -84,15 +84,20 @@ const SUJET = /hygi[eè]ne|restauration commerciale|organismes de formation auto
 const DOC = /\.(pdf|xlsx?|ods|odt|docx?)(\?|$)/i
 const LISTE = /liste|arr[eê]t|autoris|organismes|dispensateur|_of_|of_|habilit/i
 
-// OCR de tableaux : plusieurs mises en page essayées, on garde le texte qui contient le plus de codes postaux
-const cps = t => (t.match(/\b\d{5}\b/g) || []).length
+// OCR de tableaux : chaque réglage lit des lignes différentes, on les garde tous
+// (le rapprochement par SIRET élimine doublons et erreurs). Page en paysage :
+// essais tournés à 90° et 270° si presque aucun « code postal + ville » n'est lu.
+const cps = t => (t.match(/\b\d{5}\s+[A-ZÉÈÊ][A-Za-zÀ-ÿ'’ -]{2,}/g) || []).length
 function meilleurOcr(imgs) {
-  let best = ''
-  for (const psm of ['6', '4', '11']) {
-    const t = imgs.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', psm], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
-    if (cps(t) > cps(best)) best = t
+  const lire = (liste, psm) => liste.map(pg => execFileSync('tesseract', [pg, '-', '-l', 'fra', '--psm', psm], { maxBuffer: 64e6 }).toString()).join('\n\f\n')
+  const variantes = ['6', '4', '11'].map(psm => lire(imgs, psm))
+  if (Math.max(...variantes.map(cps)) < 5) {
+    for (const angle of [90, 270]) {
+      const tournees = imgs.map(pg => { const o = pg.replace(/\.png$/, `-r${angle}.png`); execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).rotate(int(sys.argv[3]),expand=True).save(sys.argv[2])', pg, o, String(angle)]); return o })
+      variantes.push(lire(tournees, '6'))
+    }
   }
-  return best
+  return variantes.filter(v => cps(v) > 0).join('\n\f\n') || variantes[0]
 }
 
 async function region(slug, host) {
@@ -132,6 +137,7 @@ async function region(slug, host) {
     if (r.status !== 200 || !r.body) { d.statut = r.status; continue }
     d.sha256 = createHash('sha256').update(r.body).digest('hex')
     d.octets = r.body.length
+    d.debut_octets = r.body.subarray(0, 8).toString('latin1').replace(/[^\x20-\x7e]/g, '.')
     const nom = decodeURIComponent(new URL(d.url).pathname.split('/').pop()).replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 90)
     const brut = path.join('/tmp', `${slug}-${nom}`)
     writeFileSync(brut, r.body)
@@ -174,17 +180,17 @@ async function region(slug, host) {
           texte = debut < 0 ? '' : pages.slice(debut, debut + 9).join('\f')
           d.pages_gardees = debut < 0 ? 0 : Math.min(9, pages.length - debut)
           // Annexe scannée dans le recueil : reconnaissance de caractères sur ces pages seulement
-          if (debut >= 0 && (texte.match(/\b\d{5}\b/g) || []).length < 8) {
+          if (debut >= 0 && cps(texte) < 5) {
             execFileSync('pdftoppm', ['-r', '300', '-f', String(debut + 1), '-l', String(debut + 9), '-png', brut, `${brut}-r`])
             const imgs = execFileSync('bash', ['-c', `ls ${brut}-r*.png 2>/dev/null | sort`]).toString().trim().split('\n').filter(Boolean)
             texte = meilleurOcr(imgs)
             d.ocr = imgs.length
           }
         }
-        if (!d.recueil && texte.replace(/\s/g, '').length < 200) {
+        if (!d.recueil && (texte.replace(/\s/g, '').length < 200 || cps(texte) < 3)) {
           execFileSync('pdftoppm', ['-r', '300', '-l', '25', '-png', brut, `${brut}-p`])
           const pages = execFileSync('bash', ['-c', `ls ${brut}-p*.png | sort`]).toString().trim().split('\n').filter(Boolean)
-          texte = meilleurOcr(pages)
+          texte = `${texte}\n\f\n${meilleurOcr(pages)}`
           d.ocr = pages.length
         }
       }

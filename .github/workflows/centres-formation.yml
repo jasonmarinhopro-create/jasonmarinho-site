@@ -27,7 +27,7 @@ jobs:
       - name: Outils de lecture (PDF, tableurs)
         run: |
           sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-fra tesseract-ocr-osd >/dev/null
-          pip install -q pandas openpyxl odfpy xlrd
+          pip install -q pandas openpyxl odfpy xlrd pillow
       - name: Relever
         env:
           # Seulement pour le mode « notes » (Google Places, compteur mensuel en base)
