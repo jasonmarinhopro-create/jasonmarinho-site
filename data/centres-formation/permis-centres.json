@@ -219,7 +219,7 @@
       "siret": "32826156500027",
       "nom_officiel": "THIERRY MORRA",
       "adresse": "43 CHEMIN DE LA GARDIOLE 83140 SIX FOURS LES PLAGES",
-      "personne_physique": false
+      "personne_physique": true
     },
     {
       "nom": "CCI Formation Haute-Loire",
@@ -715,7 +715,7 @@
       "siret": "44034008100031",
       "nom_officiel": "YAHIAOUI AKIM",
       "adresse": "00000",
-      "personne_physique": false
+      "personne_physique": true
     },
     {
       "nom": "Objectif PE (OPE)",
