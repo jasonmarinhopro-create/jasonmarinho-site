@@ -154,7 +154,8 @@ jobs:
           echo "Pages HTML : $(find . -name '*.html' -not -path './node_modules/*' -not -path './jason-app/*' | wc -l)"
           # Garde-fou : « noindex » permis seulement sur les pages privées ou légales connues
           autorises='^\./(404|mentions-legales|cgvu|politique-de-confidentialite)\.html$|^\./(ma-demande|mon-compte)/|/exemple-fiche/|/inscription/confirmation/'
-          interdits=$(grep -rlis --include='*.html' 'name="robots"[^>]*noindex' . --exclude-dir=node_modules --exclude-dir=jason-app --exclude-dir=.git | grep -Ev "$autorises" || true)
+          # Fiches non revendiquées (marqueur data-fiche-non-revendiquee) : noindex voulu, pages presque vides
+          interdits=$(grep -rlis --include='*.html' 'name="robots"[^>]*noindex' . --exclude-dir=node_modules --exclude-dir=jason-app --exclude-dir=.git | grep -Ev "$autorises" | while read -r f; do grep -q 'data-fiche-non-revendiquee' "$f" || echo "$f"; done || true)
           if [ -n "$interdits" ]; then echo "::error::noindex sur des pages publiques : $(echo "$interdits" | head -5 | tr '\n' ' ')($(echo "$interdits" | wc -l) pages)"; exit 1; fi
           # Base des pays DB-IP (mois en cours, sinon le précédent) ; sans elle, pas de pays
           for m in "$(date -u +%Y-%m)" "$(date -u -d '-1 month' +%Y-%m)"; do

@@ -20,6 +20,8 @@ import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, gal
 import { CLIENTELES, readClienteles } from './lib/pro-clienteles.mjs'
 import { secteurHtml, SECTEUR_CSS, SECTEUR_JS } from './lib/secteur.mjs'
 import { fetchAvis, avisSectionHtml, avisJsonLd, jsonLd, badgeAvis, avisCarte, AVIS_CSS } from './lib/avis.mjs'
+const deVilleNr = v => /^Le\s/.test(v) ? `du ${v.slice(3)}` : /^Les\s/.test(v) ? `des ${v.slice(4)}` : /^[AEIOUYÉÈÂH]/i.test(v) ? `d’${v}` : `de ${v}`
+import { fetchNonRevendiquees, ecrireFiches, carteAnnuaireHtml, carteVille } from './lib/non-revendiquees.mjs'
 import { ficheV3Html, ficheV3Js, FICHE_V3_CSS, telHref, v3Prix } from './lib/fiche-v3.mjs'
 import { nomAffiche, initiales, aVille, deVille, prixDepuis, zoneFact, trustFact, briefHtml, zoneCardHtml, workLinksHtml, contactFormHtml, CONTACT_JS, SIGNATURE_CSS } from './lib/fiche-signature.mjs'
 import { jsonLdMere, MERES } from './lib/fil-ariane.mjs'
@@ -379,10 +381,10 @@ ${SECTEUR_JS}
 `
 }
 
-export function buildAnnuaireListPage(items) {
+export function buildAnnuaireListPage(items, extraCards = '') {
   const cfg = ANNUAIRES.menage
   const { byPro, counts } = cityCoverage(ROOT, cfg.prefix, items)
-  const itemsHtml = items.length === 0
+  const itemsHtml = items.length === 0 && !extraCards
     ? emptyHtml(cfg)
     : `<div class="grid">${items.map(c => {
         const displayName = nomAffiche(c.pseudo || c.full_name)
@@ -405,7 +407,7 @@ export function buildAnnuaireListPage(items) {
           tarif: tarifLine,
           photos, logoUrl: c.logo_url, alt: `Photo de ${displayName}`,
         })
-      }).join('')}</div>`
+      }).join('')}${extraCards}</div>`
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -928,7 +930,12 @@ async function main() {
   })
   console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
 
-  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items), 'utf8')
+  // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : même carte, même fiche
+  const nrRows = await fetchNonRevendiquees({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'cleaner' })
+  const nr = ecrireFiches({ root: ROOT, kind: 'cleaner', rows: nrRows, prisSlugs: [...items.map(x => x.slug), ...RESERVED_DIRS],
+    guideFor: r => (g => g ? { href: g.href, label: `Le guide ménage ${deVilleNr(g.label ?? r.ville)}` } : null)(villeGuide(ROOT, 'menage-lcd', r.ville, null)) })
+  if (nr.length) console.log(`[build-cleaners] ${nr.length} fiche(s) non revendiquée(s)`)
+  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'cleaner')).join('')), 'utf8')
 
   fs.writeFileSync(path.join(ROOT, 'sitemap-menages.xml'), sitemapAvec(buildSitemap(items), regionPages.indexables), 'utf8')
 
@@ -937,7 +944,7 @@ async function main() {
     root: ROOT,
     prefix: 'menage-lcd',
     metier: 'équipe ménage LCD',
-    pros: items.map(c => ({
+    pros: [...items.map(c => ({
       avis: avisCarte(c.__avis),
       ville: c.ville,
       zone: c.zone_couverte,
@@ -953,7 +960,7 @@ async function main() {
       prix: (pr => pr.devis ? null : pr.v)(v3Prix(c.formules, c.tarif_forfait_min, c.tarif_forfait_max)),
       unite: 'le ménage',
       tags: [c.equipe_type ? EQUIPE_LABELS[c.equipe_type] : null, ...(c.prestations || []).map(x => PRESTATIONS_LABELS[x] || x)].filter(Boolean),
-    })),
+    })), ...nr.map(r => carteVille(r, 'cleaner'))],
   })
   console.log(`[build-cleaners] ${villesEnrichies} page(s) ville enrichie(s)`)
 

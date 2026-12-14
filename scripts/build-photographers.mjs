@@ -22,6 +22,8 @@ import { CLIENTELES, readClienteles } from './lib/pro-clienteles.mjs'
 import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, heroVideoHtml, videoLink, galleryHtml, formulesHtml, derouleHtml, stickyBarHtml, VITRINE_CSS, VITRINE_JS, telHtml, clientelesHtml } from './lib/fiche-vitrine.mjs'
 import { secteurHtml, SECTEUR_CSS, SECTEUR_JS } from './lib/secteur.mjs'
 import { fetchAvis, avisSectionHtml, avisJsonLd, jsonLd, badgeAvis, avisCarte, AVIS_CSS } from './lib/avis.mjs'
+const deVilleNr = v => /^Le\s/.test(v) ? `du ${v.slice(3)}` : /^Les\s/.test(v) ? `des ${v.slice(4)}` : /^[AEIOUYÉÈÂH]/i.test(v) ? `d’${v}` : `de ${v}`
+import { fetchNonRevendiquees, ecrireFiches, carteAnnuaireHtml, carteVille } from './lib/non-revendiquees.mjs'
 import { ficheV3Html, ficheV3Js, FICHE_V3_CSS, telHref, v3Prix } from './lib/fiche-v3.mjs'
 import { nomAffiche, initiales, aVille, deVille, prixDepuis, zoneFact, trustFact, briefHtml, zoneCardHtml, workLinksHtml, contactFormHtml, CONTACT_JS, SIGNATURE_CSS } from './lib/fiche-signature.mjs'
 import { jsonLdMere, MERES } from './lib/fil-ariane.mjs'
@@ -418,10 +420,10 @@ function filtersSectionsHtml(items) {
       </div>`
 }
 
-export function buildAnnuaireListPage(items) {
+export function buildAnnuaireListPage(items, extraCards = '') {
   const cfg = ANNUAIRES.photographe
   const { byPro, counts } = cityCoverage(ROOT, cfg.prefix, items)
-  const itemsHtml = items.length === 0
+  const itemsHtml = items.length === 0 && !extraCards
     ? emptyHtml(cfg)
     : `<div class="grid">${[...items].sort((a, b) => ((a.tier === 'gratuit') - (b.tier === 'gratuit')) || completude(b) - completude(a)).map(p => {
         const displayName = nomAffiche(p.pseudo || p.full_name)
@@ -442,7 +444,7 @@ export function buildAnnuaireListPage(items) {
           tarif, tarifSuffix: des ? '' : 'la séance',
           photos, logoUrl: p.logo_url, alt: `Logement ${metier === 'video' ? 'filmé' : 'photographié'} par ${displayName}`,
         })
-      }).join('')}</div>`
+      }).join('')}${extraCards}</div>`
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -938,7 +940,12 @@ async function main() {
   })
   console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
 
-  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items), 'utf8')
+  // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : même carte, même fiche
+  const nrRows = await fetchNonRevendiquees({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'photographer' })
+  const nr = ecrireFiches({ root: ROOT, kind: 'photographer', rows: nrRows, prisSlugs: [...items.map(x => x.slug), ...RESERVED_DIRS],
+    guideFor: r => (g => g ? { href: g.href, label: `Le guide photo ${deVilleNr(g.label ?? r.ville)}` } : null)(villeGuide(ROOT, 'photographe-lcd', r.ville, null)) })
+  if (nr.length) console.log(`[build-photographers] ${nr.length} fiche(s) non revendiquée(s)`)
+  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'photographer')).join('')), 'utf8')
 
   // Sitemap dédié
   fs.writeFileSync(path.join(ROOT, 'sitemap-photographes.xml'), sitemapAvec(buildSitemap(items), regionPages.indexables), 'utf8')
@@ -948,7 +955,7 @@ async function main() {
     root: ROOT,
     prefix: 'photographe-lcd',
     metier: 'photographe LCD',
-    pros: items.map(p => ({
+    pros: [...items.map(p => ({
       avis: avisCarte(p.__avis),
       ville: p.ville,
       zone: p.zone_couverte,
@@ -964,7 +971,7 @@ async function main() {
       prix: (pr => pr.devis ? null : pr.v)(v3Prix(p.formules, p.tarif_min, p.tarif_max)),
       unite: 'la séance',
       tags: [metierLabel(readMetier(p.metier)), ...readOptions(p.options).map(k => OPTIONS_VISUELLES.find(o => o.key === k)?.label)].filter(Boolean),
-    })),
+    })), ...nr.map(r => carteVille(r, 'photographer'))],
   })
   console.log(`[build-photographers] ${villesEnrichies} page(s) ville enrichie(s)`)
 
