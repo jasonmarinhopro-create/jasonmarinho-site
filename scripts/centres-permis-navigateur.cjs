@@ -18,9 +18,11 @@ async function main() {
     const u = r.url()
     if (/api|offre|recherche|json/i.test(u) && !/\.(js|css|png|svg|woff2?)(\?|$)/.test(u)) xhr.push(`${r.status()} ${u.slice(0, 200)}`)
   })
-  await p.goto(URL0, { waitUntil: 'networkidle2', timeout: 90000 })
+  p.setDefaultTimeout(240000)
+  await p.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 240000 })
+  await new Promise(r => setTimeout(r, 15000))
   const offres = new Map()
-  for (let page = 1; page <= 40; page++) {
+  for (let page = 1; page <= (process.env.PAGES ? Number(process.env.PAGES) : 40); page++) {
     await new Promise(r => setTimeout(r, 2500))
     const liens = await p.$$eval('a[href]', as => as.map(a => ({ url: a.href, texte: a.innerText.trim().replace(/\s+/g, ' ') })))
     const avant = offres.size
@@ -32,7 +34,8 @@ async function main() {
   }
   const texte = (await p.evaluate(() => document.body.innerText)).split('\n').filter(Boolean).slice(0, 80)
   // Export officiel de la recherche (bouton « Exporter en CSV ») : toutes les sessions d'un coup
-  await p.goto(URL0, { waitUntil: 'networkidle2', timeout: 90000 })
+  await p.goto(URL0, { waitUntil: 'domcontentloaded', timeout: 240000 })
+  await new Promise(r => setTimeout(r, 15000))
   const dl = `${SORTIE}-export`
   fs.mkdirSync(dl, { recursive: true })
   const cdp = await p.target().createCDPSession()
@@ -41,7 +44,7 @@ async function main() {
   let csv = null
   if (bouton && (await bouton.evaluate(e => !!e))) {
     await bouton.evaluate(e => e.click())
-    for (let i = 0; i < 60 && !csv; i++) {
+    for (let i = 0; i < 180 && !csv; i++) {
       await new Promise(r => setTimeout(r, 1000))
       const f = fs.readdirSync(dl).find(n => /\.csv$/i.test(n))
       if (f && !/crdownload/.test(f)) csv = fs.readFileSync(`${dl}/${f}`)
