@@ -1,11 +1,28 @@
 {
+  "export_csv": {
+    "lignes": 143,
+    "entete": "﻿INTITULÉ;\"N° DÉPARTEMENT\";VILLE;DÉBUT;FIN;\"ORGANISME RESPONSABLE\";\"N° FORMATION\";\"N° ACTION\";\"N° SESSION\";FINANCEUR;\"DIFFUSION CATALOGUE APPRENTISSAGE\";\"TRANSMIS À FRANCE TRAVAIL\"",
+    "exemples": [
+      "\"Permis d'exploitation pour les loueurs de chambres d'hôtes - Table d'hôtes\";69;\"Lyon 3e\";01/11/2026;31/12/2029;\"Objectif PE (OPE)\";03_241242837F;03_2557323S;2557323S;\"Bénéficiaire de l'action, Entreprise\";FAUX;FAUX",
+      "\"Permis d'exploitation pour les loueurs de chambres d'hôtes\";73;\"Le Bourget-du-Lac\";01/04/2026;31/03/2027;\"Chambre De Commerce Et D'Industrie De La Savoie\";03_251265511F;03_2673236S;2673236S;\"Bénéficiaire de l'action\";FAUX;FAUX",
+      "\"Permis d'exploitation pour les loueurs de chambres d'hôtes\";73;Albertville;01/04/2026;31/03/2027;\"Chambre De Commerce Et D'Industrie De La Savoie\";03_251265511F;03_2673237S;2673237S;\"Bénéficiaire de l'action\";FAUX;FAUX"
+    ]
+  },
   "navigateur": {
     "xhr": [
       "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833",
       "200 https://www.intercariforef.org/assets/data/offreinfo-regions-G8yv-ZN.json",
       "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833&_token=csrf-token",
       "200 https://www.intercariforef.org/assets/data/offreinfo-regions-G8yv-ZN.json",
-      "204 https://matomo.intercariforef.org/matomo.php?action_name=Recherche%20de%20formations%20%7C%20R%C3%A9seau%20des%20Carif-Oref&idsite=1&rec=1&r=016980&h=18&m=0&s=44&url=https%3A%2F%2Fwww.intercariforef.o"
+      "204 https://matomo.intercariforef.org/matomo.php?action_name=Recherche%20de%20formations%20%7C%20R%C3%A9seau%20des%20Carif-Oref&idsite=1&rec=1&r=887188&h=18&m=2&s=6&url=https%3A%2F%2Fwww.intercariforef.or",
+      "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833",
+      "200 https://www.intercariforef.org/assets/data/offreinfo-regions-G8yv-ZN.json",
+      "204 https://matomo.intercariforef.org/matomo.php?action_name=Recherche%20de%20formations%20%7C%20R%C3%A9seau%20des%20Carif-Oref&idsite=1&rec=1&r=787465&h=18&m=2&s=10&url=https%3A%2F%2Fwww.intercariforef.o",
+      "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833&_token=csrf-token",
+      "200 https://www.intercariforef.org/assets/data/offreinfo-regions-G8yv-ZN.json",
+      "204 https://matomo.intercariforef.org/matomo.php?action_name=Recherche%20de%20formations%20%7C%20R%C3%A9seau%20des%20Carif-Oref&idsite=1&rec=1&r=326007&h=18&m=2&s=10&url=https%3A%2F%2Fwww.intercariforef.o",
+      "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833&_token=csrf-token&exportcsvglobal=1",
+      "200 https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=87833&_token=csrf-token&exportcsvglobal=1"
     ],
     "texte": [
       "Recherche de formations | Réseau des Carif-Oref",
