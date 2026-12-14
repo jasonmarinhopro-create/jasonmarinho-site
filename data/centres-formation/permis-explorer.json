@@ -1,4 +1,217 @@
 {
+  "formulaire": {
+    "statut": 200,
+    "champs": [
+      {
+        "tag": "input",
+        "name": "q",
+        "type": "text",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "region",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "localisation",
+        "type": "text",
+        "value": null
+      },
+      {
+        "tag": "select",
+        "name": "distance",
+        "type": null,
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "certifinfo",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "certification",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "formacode",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "rome",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "modalites_enseignement",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "departement",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "date_debut",
+        "type": "date",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "date_fin",
+        "type": "date",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "modalites_es",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "duree",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "conventionne",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "dispositif",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "financeurs",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "niveau_entree",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "niveau_sortie",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "public",
+        "type": "hidden",
+        "value": null
+      },
+      {
+        "tag": "input",
+        "name": "_token",
+        "type": "hidden",
+        "value": "csrf-token"
+      }
+    ],
+    "selects": [
+      {
+        "name": "distance",
+        "options": [
+          "=Indifférent",
+          "0.5=0.5km",
+          "1=1km",
+          "2=2km",
+          "5=5km",
+          "10=10km",
+          "15=15km",
+          "20=20km",
+          "50=50km"
+        ]
+      }
+    ],
+    "totaux": [
+      "513 998 sessions de formation référencées",
+      "G1205 - Personnel d’attractions ou de structures de loisirs"
+    ],
+    "data_attrs": [
+      "data-fr-scheme=\"system\"",
+      "data-turbo-track=\"reload\"",
+      "data-auto-submit=\"true\"",
+      "data-component=\"AutocompleteField\"",
+      "data-api-endpoint=\"/ajax/offreinfo/suggestions\"",
+      "data-min-chars=\"3\"",
+      "data-debounce=\"250\"",
+      "data-target=\"region-dropdown\"",
+      "data-trigger-for=\"region\"",
+      "data-placeholder=\"Indifférent\"",
+      "data-field-id=\"region\"",
+      "data-level=\"0\"",
+      "data-value=\"Auvergne-Rhône-Alpes\"",
+      "data-tree-value=\"Auvergne-Rhône-Alpes\"",
+      "data-value=\"Bourgogne-Franche-Comté\"",
+      "data-tree-value=\"Bourgogne-Franche-Comté\"",
+      "data-value=\"Bretagne\"",
+      "data-tree-value=\"Bretagne\"",
+      "data-value=\"Centre-Val de Loire\"",
+      "data-tree-value=\"Centre-Val de Loire\"",
+      "data-value=\"Corse\"",
+      "data-tree-value=\"Corse\"",
+      "data-value=\"Formation à distance (toute région)\"",
+      "data-tree-value=\"Formation à distance (toute région)\"",
+      "data-value=\"Grand-Est\"",
+      "data-tree-value=\"Grand-Est\"",
+      "data-value=\"Guadeloupe\"",
+      "data-tree-value=\"Guadeloupe\"",
+      "data-value=\"Guyane\"",
+      "data-tree-value=\"Guyane\"",
+      "data-value=\"Hauts-de-France\"",
+      "data-tree-value=\"Hauts-de-France\"",
+      "data-value=\"La Réunion\"",
+      "data-tree-value=\"La Réunion\"",
+      "data-value=\"Martinique\"",
+      "data-tree-value=\"Martinique\"",
+      "data-value=\"Mayotte\"",
+      "data-tree-value=\"Mayotte\"",
+      "data-value=\"Normandie\"",
+      "data-tree-value=\"Normandie\"",
+      "data-value=\"Nouvelle-Aquitaine\"",
+      "data-tree-value=\"Nouvelle-Aquitaine\"",
+      "data-value=\"Nouvelle-Calédonie\"",
+      "data-tree-value=\"Nouvelle-Calédonie\"",
+      "data-value=\"Occitanie\"",
+      "data-tree-value=\"Occitanie\"",
+      "data-value=\"Pays-de-la-Loire\"",
+      "data-tree-value=\"Pays-de-la-Loire\"",
+      "data-value=\"Provence-Alpes-Côte d&#039;Azur\"",
+      "data-tree-value=\"Provence-Alpes-Côte d&#039;Azur\"",
+      "data-value=\"Saint-Barthélemy\"",
+      "data-tree-value=\"Saint-Barthélemy\"",
+      "data-value=\"Saint-Martin\"",
+      "data-tree-value=\"Saint-Martin\"",
+      "data-value=\"Île-de-France\"",
+      "data-tree-value=\"Île-de-France\"",
+      "data-api-endpoint=\"/ajax/communes/suggestions\"",
+      "data-target=\"hidden-filters\"",
+      "data-target=\"hidden-filters-map\"",
+      "data-map-url=\"/assets/data/offreinfo-regions-G8yv-ZN.json\""
+    ]
+  },
   "export_csv": null,
   "navigateur": null,
   "outils": [],
