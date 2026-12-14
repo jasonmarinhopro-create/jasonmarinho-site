@@ -119,7 +119,8 @@ if (mode === 'releve') {
       nom: o.nom, intitule: o.intitule, lieux, sessions: o.sessions,
       formations: [...o.formations].map(n => ({ numero: n, fiche: `https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=${encodeURIComponent(n)}` })),
       siret: of?.siret ?? null, nom_officiel: of?.nom ?? null, adresse: of ? `${of.voie || ''} ${of.cp} ${of.ville || ''}`.trim() : null,
-      personne_physique: /^(MONSIEUR|MADAME|M\.|MME)\b/i.test(of?.nom || o.nom),
+      // Formateur à son nom : civilité, ou nom officiel de deux mots qui reprend le nom du catalogue
+      personne_physique: /^(MONSIEUR|MADAME|M\.|MME)\b/i.test(of?.nom || o.nom) || (!!of && norm(of.nom).split(' ').length === 2 && norm(o.nom).split(' ').length === 2),
     })
   }
   sortie.sort((a, b) => b.sessions - a.sessions)

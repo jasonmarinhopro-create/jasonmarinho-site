@@ -34,7 +34,7 @@ async function reserver() {
 }
 async function chercher(c) {
   for (let essai = 1; essai <= 3; essai++) {
-    const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': CLE, 'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount,places.googleMapsUri,places.websiteUri' }, body: JSON.stringify({ textQuery: `${c.nom} ${c.adresse} ${c.code_postal} ${c.ville}`, languageCode: 'fr', regionCode: 'FR', pageSize: 3 }) })
+    const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': CLE, 'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount,places.googleMapsUri,places.websiteUri' }, body: JSON.stringify({ textQuery: `${c.nom} ${c.adresse} ${c.code_postal} ${c.ville}`.replace(/\s+/g, ' ').trim(), languageCode: 'fr', regionCode: 'FR', pageSize: 3 }) })
     if (r.ok) return (await r.json()).places ?? []
     if (r.status < 500) throw new Error(`Places HTTP ${r.status}`)
     await pause(2000 * essai)
@@ -45,7 +45,11 @@ async function chercher(c) {
 const centres = JSON.parse(readFileSync(path.join(DIR, 'hygiene-centres.json'), 'utf8'))
 const ancien = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { notes: {} }
 const notes = { ...ancien.notes }
-const aFaire = Object.values(centres.regions).flatMap(x => x.centres).filter(c => !c.personne_physique && !notes[c.siret])
+const hygiene = Object.values(centres.regions).flatMap(x => x.centres).filter(c => !c.personne_physique).map(c => ({ ...c, cle: c.siret }))
+// Organismes du permis d'exploitation (catalogue Carif-Oref) : clé SIRET si connu, sinon le nom ; recherche par nom et première ville
+const permisF = path.join(DIR, 'permis-centres.json')
+const permis = existsSync(permisF) ? JSON.parse(readFileSync(permisF, 'utf8')).organismes.filter(o => !o.personne_physique).map(o => { const l = o.lieux.find(x => x.ville) || {}; return { nom: o.nom_officiel || o.nom, adresse: '', code_postal: '', departement: l.departement, ville: l.ville || '', cle: o.siret || `permis:${o.nom}` } }) : []
+const aFaire = [...permis, ...hygiene].filter((c, i, a) => a.findIndex(x => x.cle === c.cle) === i && !notes[c.cle])
 console.log(`Centres à noter : ${aFaire.length} (plafond de ce passage : ${MAX})`)
 if (aBlanc) process.exit(0)
 if (!CLE || !SB || !SRK) { console.error('Clés absentes : arrêt sans appel'); process.exit(1) }
@@ -56,8 +60,8 @@ for (const c of aFaire.slice(0, MAX)) {
   appels++
   const places = await chercher(c)
   const mc = mots(c.nom)
-  const bon = places.find(p => (p.formattedAddress || '').includes(c.code_postal) && mc.length && mc.filter(m => new Set(mots(p.displayName?.text)).has(m)).length / mc.length >= 0.5)
-  notes[c.siret] = bon
+  const bon = places.find(p => (c.code_postal ? (p.formattedAddress || '').includes(c.code_postal) : new RegExp(`\\b${c.departement}\\d{3}\\b`).test(p.formattedAddress || '')) && mc.length && mc.filter(m => new Set(mots(p.displayName?.text)).has(m)).length / mc.length >= 0.5)
+  notes[c.cle] = bon
     ? { nom_google: bon.displayName?.text ?? null, note: bon.rating ?? null, avis: bon.userRatingCount ?? 0, fiche: bon.googleMapsUri ?? null, site: bon.websiteUri ?? null, place_id: bon.id, releve: new Date().toISOString().slice(0, 10) }
     : { note: null, avis: 0, introuvable: true, releve: new Date().toISOString().slice(0, 10) }
   if (bon) trouves++
