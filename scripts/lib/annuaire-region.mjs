@@ -225,7 +225,7 @@ function loadCitiesData(root) {
   return Object.fromEntries(new Function('return ' + s.slice(open, s.indexOf('];', open) + 1))().map(c => [c.slug, c]))
 }
 
-function zonePage({ t, kind, buildList, zone, pros, proches, villes, villesProches, counts, cities, chemin, sousZones, communes = [], extra = '' }) {
+function zonePage({ t, kind, buildList, zone, pros, proches, villes, villesProches, counts, cities, chemin, sousZones, communes = [], extra = '', nrCartes = '' }) {
   const { url, nom, en, de } = zone
   const title = t.title(en)
   const fullTitle = `${title} · Guidhôte`.length <= 60 ? `${title} · Guidhôte` : title
@@ -256,7 +256,8 @@ function zonePage({ t, kind, buildList, zone, pros, proches, villes, villesProch
   const tourisme = zone.insee ? tourismeSection(zone.commune ? zone.en : de, 'COM', zone.insee) : zone.depCode ? tourismeSection(de, 'DEP', zone.depCode) : tourismeSection(de, 'REG', zone.regionCode)
   const sections = [villesHtml, extra, tourisme, marcheSection(de, lieuVilles, cities, kind), calendrierSection(de, lieuVilles, kind), conseilsSection(t, lieuVilles), reglesSection(de, lieuVilles), taxeSection(de, lieuVilles), faq.html, `<style>${ZONE_CSS}</style>`].join('\n')
 
-  let html = buildList(liste)
+  // Fiches non revendiquées de la zone (14/12/2026) : mêmes cartes que l'annuaire, après les pros
+  let html = buildList(liste, nrCartes)
   html = html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
@@ -336,7 +337,10 @@ export const cheminDepartementPage = (kind, regionNom, depNom) => `${TEXTES[kind
  * Écrit les pages région (13) et département (96) d'un annuaire.
  * @returns {{ ecrites: number, indexables: string[] }} adresses pour le sitemap
  */
-export function writeRegionPages({ root, kind, items, buildList, counts = new Map(), skipSlugs = new Set() }) {
+export function writeRegionPages({ root, kind, items, buildList, counts = new Map(), skipSlugs = new Set(), nonRevendiquees = [] }) {
+  // Fiches non revendiquées : { ville, html } ; département déduit de la ville (même règle que les pros)
+  const nrDeps = nonRevendiquees.map(f => ({ html: f.html, deps: departementsDePro({ ville: f.ville, zone_couverte: null, villes_couvertes: [] }).deps }))
+  const nrDans = codes => nrDeps.filter(f => [...f.deps].some(d => codes.includes(d))).map(f => f.html).join('')
   const t = TEXTES[kind]
   const cities = loadCitiesData(root)
   const villesDuMetier = villesRegistre().filter(v => v.pays === 'FR' && v.pages[kind])
@@ -363,7 +367,7 @@ export function writeRegionPages({ root, kind, items, buildList, counts = new Ma
     const { html } = zonePage({
       t, kind, buildList, cities, counts, chemin: chRegion, sousZones,
       zone: { url: rUrl, nom: reg.nom, en: enRegion(reg.nom), de: deRegion(reg.nom), regionCode: reg.code, depCode: null },
-      pros: rPros, proches: rPros.length ? [] : plusProches(rCentre, items, centres), villes: rVilles, villesProches: rProches,
+      pros: rPros, proches: rPros.length ? [] : plusProches(rCentre, items, centres), villes: rVilles, villesProches: rProches, nrCartes: nrDans(reg.deps),
     })
     write(root, rUrl, html); urls.push(rUrl)
 
@@ -381,7 +385,7 @@ export function writeRegionPages({ root, kind, items, buildList, counts = new Ma
       const { html: dHtml } = zonePage({
         t, kind, buildList, cities, counts, chemin: [...chRegion, { nom: d.nom, url: dUrl }],
         zone: { url: dUrl, nom: d.nom, en: enDep(d.code, d.nom), de: deDep(d.code, d.nom), regionCode: reg.code, depCode: d.code },
-        pros: dPros, proches: dPros.length ? [] : plusProches(d.c, items, centres), villes: dVilles, villesProches: dProches,
+        pros: dPros, proches: dPros.length ? [] : plusProches(d.c, items, centres), villes: dVilles, villesProches: dProches, nrCartes: nrDans([d.code]),
         communes: dCommunes,
       })
       write(root, dUrl, dHtml); urls.push(dUrl)

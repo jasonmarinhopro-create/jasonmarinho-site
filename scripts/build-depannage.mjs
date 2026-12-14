@@ -873,22 +873,23 @@ async function main() {
 
   const villesAnn = new Map(loadCities().map(c => [c.slug, c.ann]))
 
+  // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : même carte, même fiche
+  const nrRows = await fetchNonRevendiquees({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'depannage' })
+  const nr = ecrireFiches({ root: ROOT, kind: 'depannage', rows: nrRows, prisSlugs: [...items.map(x => x.slug), ...RESERVED_DIRS],
+    guideFor: r => (g => g ? { href: g.href, label: `Le guide dépannage ${deVilleNr(g.label ?? r.ville)}` } : null)(villeGuide(ROOT, 'depannage-lcd', r.ville, null)) })
+  if (nr.length) console.log(`[build-depannage] ${nr.length} fiche(s) non revendiquée(s)`)
   const regionPages = writeRegionPages({
 
     root: ROOT, kind: 'depannage', items, buildList: buildAnnuaireListPage, counts: regionCounts,
 
     annonces: slug => villesAnn.get(slug) ?? null, skipSlugs: new Set(items.map(p => p.slug)),
+    nonRevendiquees: nr.map(r => ({ ville: r.ville, html: carteAnnuaireHtml(r, 'depannage') })),
 
   })
 
   console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
 
 
-  // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : même carte, même fiche
-  const nrRows = await fetchNonRevendiquees({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'depannage' })
-  const nr = ecrireFiches({ root: ROOT, kind: 'depannage', rows: nrRows, prisSlugs: [...items.map(x => x.slug), ...RESERVED_DIRS],
-    guideFor: r => (g => g ? { href: g.href, label: `Le guide dépannage ${deVilleNr(g.label ?? r.ville)}` } : null)(villeGuide(ROOT, 'depannage-lcd', r.ville, null)) })
-  if (nr.length) console.log(`[build-depannage] ${nr.length} fiche(s) non revendiquée(s)`)
   fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'depannage')).join('')), 'utf8')
 
   fs.writeFileSync(path.join(ROOT, 'sitemap-depannage.xml'), sitemapAvec(buildSitemap(items), regionPages.indexables), 'utf8')

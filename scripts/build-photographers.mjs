@@ -934,17 +934,18 @@ async function main() {
   const regionCfg = ANNUAIRES.photographe
   const { counts: regionCounts } = cityCoverage(ROOT, regionCfg.prefix, items)
   const villesAnn = new Map(loadCities().map(c => [c.slug, c.ann]))
-  const regionPages = writeRegionPages({
-    root: ROOT, kind: 'photographe', items, buildList: buildAnnuaireListPage, counts: regionCounts,
-    annonces: slug => villesAnn.get(slug) ?? null, skipSlugs: new Set(items.map(p => p.slug)),
-  })
-  console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
-
   // Fiches non revendiquées (14/12/2026, docs/claude/fiches-non-revendiquees.md) : même carte, même fiche
   const nrRows = await fetchNonRevendiquees({ supabaseUrl: SUPABASE_URL, serviceKey: SERVICE_KEY, kind: 'photographer' })
   const nr = ecrireFiches({ root: ROOT, kind: 'photographer', rows: nrRows, prisSlugs: [...items.map(x => x.slug), ...RESERVED_DIRS],
     guideFor: r => (g => g ? { href: g.href, label: `Le guide photo ${deVilleNr(g.label ?? r.ville)}` } : null)(villeGuide(ROOT, 'photographe-lcd', r.ville, null)) })
   if (nr.length) console.log(`[build-photographers] ${nr.length} fiche(s) non revendiquée(s)`)
+  const regionPages = writeRegionPages({
+    root: ROOT, kind: 'photographe', items, buildList: buildAnnuaireListPage, counts: regionCounts,
+    annonces: slug => villesAnn.get(slug) ?? null, skipSlugs: new Set(items.map(p => p.slug)),
+    nonRevendiquees: nr.map(r => ({ ville: r.ville, html: carteAnnuaireHtml(r, 'photographer') })),
+  })
+  console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
+
   fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'photographer')).join('')), 'utf8')
 
   // Sitemap dédié
