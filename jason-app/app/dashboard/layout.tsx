@@ -213,6 +213,10 @@ async function MenuLiveLoader({ menuPromise, pathname, profile, onboardingOff, s
   // Une erreur ici laisse seulement les compteurs à zéro : jamais la page
   try {
   const timer = perfTimer('menu ' + pathname)
+  // Pastille du QG (admins seulement, gardée 30 min, lib/admin/qg-count.ts),
+  // lancée tout de suite : avant, elle attendait la fin du menu (en série).
+  // Calculée sur toute page : la bascule Hôte | Admin ne recharge pas le cadre.
+  const qgPromise = profile.role === 'admin' ? getQgCount().catch(() => undefined) : Promise.resolve(undefined)
   const menu = await menuPromise
   const emptyOnboarding = { totalDone: 1, totalSteps: 1, tracks: [] as Array<{ key: string; doneSteps: Set<string> }> }
   const trackInput = {
@@ -264,9 +268,7 @@ async function MenuLiveLoader({ menuPromise, pathname, profile, onboardingOff, s
   const contratsTodo = !spaces.host ? 0
     : menu ? contractTodoCount(contractTodos(menu.contracts, parisToday()))
     : await loadContractTodoCount(profile.userId)
-  // Pastille du QG (admins seulement, gardée 15 min, lib/admin/qg-count.ts).
-  // Calculée sur toute page : la bascule Hôte | Admin ne recharge pas le cadre.
-  const qgCount = profile.role === 'admin' ? await getQgCount().catch(() => undefined) : undefined
+  const qgCount = await qgPromise
   timer.mark(onboardingOff ? 'menu et cloche' : 'menu, cloche et parcours')
   timer.done()
 

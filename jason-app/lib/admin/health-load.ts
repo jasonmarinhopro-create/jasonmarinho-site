@@ -327,10 +327,16 @@ async function workflowsCheck(): Promise<HealthCheck> {
 
 async function migrationsCheck(): Promise<HealthCheck> {
   const db = getServiceClient()
-  const results = await Promise.all(MIGRATION_PROBES.map(async p => {
-    const { error } = await db.from(p.table).select(p.column).limit(1)
-    return { p, missing: !!error && isMissingRelation(error.code), error: error && !isMissingRelation(error.code) ? error.message : null }
-  }))
+  // Une seule lecture (fonction sante_colonnes_absentes, migration 218) ;
+  // repli sonde par sonde tant que la fonction manque ou en cas d'erreur.
+  const rpc = await db.rpc('sante_colonnes_absentes' as never, { p: MIGRATION_PROBES.map(p => ({ t: p.table, c: p.column })) } as never)
+  const absentes = !rpc.error && Array.isArray(rpc.data) ? new Set(rpc.data as string[]) : null
+  const results = absentes
+    ? MIGRATION_PROBES.map(p => ({ p, missing: absentes.has(`${p.table}.${p.column}`), error: null as string | null }))
+    : await Promise.all(MIGRATION_PROBES.map(async p => {
+      const { error } = await db.from(p.table).select(p.column).limit(1)
+      return { p, missing: !!error && isMissingRelation(error.code), error: error && !isMissingRelation(error.code) ? error.message : null }
+    }))
   const missing = results.filter(r => r.missing)
   const items: HealthItem[] = missing.map(r => ({ label: r.p.file, detail: r.p.what, level: 'warn' as const }))
   for (const r of results.filter(x => x.error)) items.push({ label: r.p.file, detail: `vérification impossible : ${r.error!.slice(0, 80)}`, level: 'unknown' })

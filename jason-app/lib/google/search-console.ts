@@ -44,9 +44,18 @@ export async function connectedAt(): Promise<string | null> {
 
 let cachedToken: { token: string; expiresAt: number } | null = null
 
+// Une seule demande de jeton à la fois (15/12/2026) : la page Visibilité lance
+// 6 lectures Google en même temps ; sans jeton en mémoire, chacune relisait
+// google_oauth_tokens et redemandait un jeton à Google.
+let pendingToken: Promise<string> | null = null
+
 export async function getAccessToken(): Promise<string> {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) return cachedToken.token
+  if (!pendingToken) pendingToken = fetchAccessToken().finally(() => { pendingToken = null })
+  return pendingToken
+}
 
+async function fetchAccessToken(): Promise<string> {
   const db = serviceClient()
   const { data } = await db.from('google_oauth_tokens').select('refresh_token').eq('service', SERVICE_KEY).maybeSingle()
   if (!data) throw new SearchConsoleAuthError('non connecté')
