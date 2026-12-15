@@ -10,7 +10,7 @@ import { storageUsage } from '@/lib/pros/fiche-vitrine-server'
 import { stripe } from '@/lib/stripe/client'
 import { depositActBefore, parisToday } from '@/lib/stripe/deposit-window'
 import {
-  type HealthCheck, type HealthItem, type HealthLevel, type StripeAccountInfo, type WorkflowRun,
+  type HealthCheck, type HealthItem, type HealthLevel, type StripeAccountInfo, type WorkflowRun, type WatchedWorkflow,
   MIGRATION_PROBES, WATCHED_WORKFLOWS, freeQuotaCheck, envHealth, isMissingRelation, stripeAccountIssues, workflowHealth, worst,
   serverHealthCheck, parseMeminfo, encryptionKeyValid,
 } from './health'
@@ -267,23 +267,42 @@ async function emailsCheck(): Promise<HealthCheck[]> {
 
 // ── Tâches automatiques ──────────────────────────────────────────────────
 
+// Mémoire de 15 min dans le processus, au lieu du cache de données de Next
+// (`next.revalidate`) : sur le serveur, ce cache gardait une réponse vieille de
+// deux jours quand GitHub refusait la relecture (60 appels par heure sans jeton,
+// partagés par l'adresse du serveur). Avec le jeton Actions de l'app, la limite
+// passe à 5 000 par heure ; un échec s'affiche au lieu d'une donnée périmée.
+const RUNS_TTL_MS = 15 * 60_000
+const runsMemo = new Map<string, { at: number; runs: WorkflowRun[] }>()
+
+async function workflowRuns(w: WatchedWorkflow): Promise<WorkflowRun[]> {
+  const hit = runsMemo.get(w.path)
+  if (hit && Date.now() - hit.at < RUNS_TTL_MS) return hit.runs
+  const file = w.path.split('/').pop()
+  const token = process.env.GITHUB_DISPATCH_TOKEN
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/runs?per_page=10`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'guidhote-admin',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(6000),
+  })
+  if (r.status === 404) return []
+  if (!r.ok) throw new Error(`GitHub ${r.status}`)
+  const json = await r.json() as { workflow_runs?: Array<{ path: string; status: string; conclusion: string | null; created_at: string }> }
+  const runs = (json.workflow_runs ?? []).map(x => ({ path: w.path, status: x.status, conclusion: x.conclusion, createdAt: x.created_at }))
+  runsMemo.set(w.path, { at: Date.now(), runs })
+  return runs
+}
+
 async function workflowsCheck(): Promise<HealthCheck> {
   try {
     // Une requête par tâche (10 derniers passages, toutes branches : un passage
     // lancé à la main ou depuis une branche de travail agit aussi sur la vraie
     // base), gardée 15 min en cache : l'API GitHub sans jeton accepte 60 appels par heure.
-    const lists = await Promise.all(WATCHED_WORKFLOWS.map(async w => {
-      const file = w.path.split('/').pop()
-      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/runs?per_page=10`, {
-        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'jasonmarinho-admin' },
-        next: { revalidate: 900 },
-        signal: AbortSignal.timeout(6000),
-      })
-      if (r.status === 404) return [] as WorkflowRun[]
-      if (!r.ok) throw new Error(`GitHub ${r.status}`)
-      const json = await r.json() as { workflow_runs?: Array<{ path: string; status: string; conclusion: string | null; created_at: string }> }
-      return (json.workflow_runs ?? []).map(x => ({ path: w.path, status: x.status, conclusion: x.conclusion, createdAt: x.created_at }))
-    }))
+    const lists = await Promise.all(WATCHED_WORKFLOWS.map(w => workflowRuns(w)))
     const runs = lists.flat()
     const now = new Date()
     const items = WATCHED_WORKFLOWS.map(w => ({ ...workflowHealth(w, runs, now), href: `https://github.com/${REPO}/actions/workflows/${w.path.split('/').pop()}` }))
