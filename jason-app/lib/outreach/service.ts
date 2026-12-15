@@ -487,11 +487,18 @@ async function sendDue(db: Db, settings: Settings, today: string, started: numbe
   const enabledIds = (seqs ?? []).filter(s => s.enabled).map(s => s.id)
   if (!enabledIds.length) { summary.skipped = 'Aucune séquence active'; return }
 
-  const { data: due } = await db.from('outreach_enrollments')
-    .select('id, sequence_id, contact_id, next_step, loop_count, thread_message_id, thread_subject')
-    .eq('status', 'en_cours').lte('next_send_on', today).in('sequence_id', enabledIds)
-    .order('next_send_on').order('created_at').limit(remaining * 2)
-  if (!due?.length) return
+  // Fiches à revendiquer d'abord (15/12/2026, Jason : « passe-les en priorité, les autres attendront ») :
+  // leurs e-mails prennent le plafond du jour en premier, la prospection prend les places restantes.
+  const prioIds = (seqs ?? []).filter(x => x.enabled && isRevendicationSequence(x.playbook_key)).map(x => x.id)
+  const autresIds = enabledIds.filter(id => !prioIds.includes(id))
+  const cols = 'id, sequence_id, contact_id, next_step, loop_count, thread_message_id, thread_subject'
+  const dueDe = async (ids: string[], n: number) => ids.length && n > 0
+    ? ((await db.from('outreach_enrollments').select(cols).eq('status', 'en_cours').lte('next_send_on', today).in('sequence_id', ids)
+      .order('next_send_on').order('created_at').limit(n)).data ?? [])
+    : []
+  const duePrio = await dueDe(prioIds, remaining * 2)
+  const due = [...duePrio, ...(await dueDe(autresIds, remaining * 2 - duePrio.length))]
+  if (!due.length) return
 
   const stepsCache = new Map<string, Array<{ position: number; delay_days: number; subject: string; body: string; same_thread: boolean }>>()
   const contactIds = Array.from(new Set(due.map(d => d.contact_id)))

@@ -7,7 +7,7 @@ import { parisToday } from '@/lib/stripe/deposit-window'
 import { loadSettings, warmupStats, warmupStatsFrom } from '@/lib/outreach/service'
 import { decideWarmup, WARMUP, type WarmupStats } from '@/lib/outreach/warmup'
 import ProspectionScreen from './ProspectionScreen'
-import { etatRevendication } from '@/lib/revendication/service'
+import { fichesAdmin } from '@/lib/revendication/service'
 import type { ContactRow, SendRow, SequenceRow, SettingsRow, Stats, StepRow, WarmupView } from './shared'
 
 const SEQ_COLS = 'id, nom, audience, description, trigger, trigger_stage, enabled, stop_on_reply, repeat_after_days, max_repeats, then_sequence_id, end_stage, position'
@@ -96,8 +96,8 @@ export default async function ProspectionPage() {
     warmup: warmupViewFrom(warmSettings, today, warmLive),
   }
 
-  // Fiches non revendiquées (14/12/2026) : carte masquée tant que la migration 215 manque
-  const fiches = await etatRevendication(db).catch(() => null)
+  // Fiches non revendiquées (onglet « Fiches », 15/12/2026) : rien tant que la migration 215 manque
+  const fiches = await fichesAdmin(db, { today, dayStart, plafond: settingsRow.daily_cap }).catch(() => null)
   const placesTs = usage && !usage.error ? usage.items.find(i => i.sku === 'text_search_enterprise') : null
   const placesUsed = placesTs ? { used: placesTs.used, cap: placesTs.cap, free: placesTs.free } : null
 

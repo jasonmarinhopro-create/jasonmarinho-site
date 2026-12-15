@@ -3,6 +3,7 @@
 // Cadre : docs/claude/fiches-non-revendiquees.md. Réponses en nombres
 // seulement (journaux des workflows publics) : jamais de nom ni d'adresse.
 import 'server-only'
+import { allRows } from '@/lib/supabase/all-rows'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { activiteCoherente, interrogerSirene } from '@/lib/pros/identite'
 import { findSiretOnSite } from '@/lib/outreach/sources'
@@ -259,5 +260,96 @@ export async function etatRevendication(db: Db): Promise<EtatRevendication> {
     sans_siret: rows.filter(r => String(r.retrait_origine ?? '').startsWith('ecarte_') || r.retrait_origine === 'sans_siret').length,
     par_ville: Array.from(parVille, ([ville, visibles]) => ({ ville, visibles })).sort((a, b) => b.visibles - a.visibles),
     sequences,
+  }
+}
+
+// ─── Onglet « Fiches » de l'admin (15/12/2026, Jason : « bien séparer les deux
+// pour avoir un aperçu de ce qui se passe ») ─────────────────────────────────
+
+export interface FicheAdminRow {
+  id: string
+  nom: string
+  metier: ProKind
+  ville: string
+  statut: StatutFiche
+  origine: string | null
+  collecte_at: string
+  expire_le: string | null
+  email1_at: string | null
+  relance_at: string | null
+  stage: string | null
+}
+
+export interface FichesAdmin {
+  migration: boolean
+  /** E-mails partis aujourd'hui (heure de Paris), fiches et prospection séparées */
+  aujourdhui: { fiches: number; prospection: number; plafond: number }
+  /** E-mails dus aujourd'hui ou en retard, pas encore partis */
+  attente: { fiches: number; prospection: number }
+  compteurs: { visibles: number; revendiquees: number; retirees_par_le_pro: number; retirees_auto: number; ecartees: number }
+  sequences: Array<{ cle: string; active: boolean }>
+  fiches: FicheAdminRow[]
+}
+
+export async function fichesAdmin(db: Db, opts: { today: string; dayStart: string; plafond: number }): Promise<FichesAdmin> {
+  const vide: FichesAdmin = { migration: false, aujourdhui: { fiches: 0, prospection: 0, plafond: opts.plafond }, attente: { fiches: 0, prospection: 0 }, compteurs: { visibles: 0, revendiquees: 0, retirees_par_le_pro: 0, retirees_auto: 0, ecartees: 0 }, sequences: [], fiches: [] }
+  const { rows, error } = await allRows<Record<string, unknown>>((from, to) => db.from('pros_non_revendiques')
+    .select('id, nom, metier, ville, statut, retrait_origine, collecte_at, expire_le, outreach_contact_id').order('collecte_at', { ascending: false }).order('id').range(from, to), 20_000)
+  if (error) return vide
+  const ecarte = (o: unknown) => typeof o === 'string' && (o.startsWith('ecarte_') || o === 'sans_siret')
+  const utiles = rows.filter(r => !ecarte(r.retrait_origine))
+
+  const { data: seqs } = await db.from('outreach_sequences').select('id, playbook_key, enabled')
+  const revIds = (seqs ?? []).filter(x => String(x.playbook_key ?? '').startsWith('revendication_')).map(x => x.id as string)
+  const autresActives = (seqs ?? []).filter(x => x.enabled && !revIds.includes(x.id as string)).map(x => x.id as string)
+  const revActives = (seqs ?? []).filter(x => x.enabled && revIds.includes(x.id as string)).map(x => x.id as string)
+
+  const compte = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0
+  const [envRev, envTout, dusRev, dusAutres] = await Promise.all([
+    revIds.length ? compte(db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', opts.dayStart).in('sequence_id', revIds)) : 0,
+    compte(db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', opts.dayStart)),
+    revActives.length ? compte(db.from('outreach_enrollments').select('id', { count: 'exact', head: true }).eq('status', 'en_cours').lte('next_send_on', opts.today).in('sequence_id', revActives)) : 0,
+    autresActives.length ? compte(db.from('outreach_enrollments').select('id', { count: 'exact', head: true }).eq('status', 'en_cours').lte('next_send_on', opts.today).in('sequence_id', autresActives)) : 0,
+  ])
+
+  // Dates des e-mails de chaque fiche (1er e-mail et relance)
+  const contactIds = utiles.map(r => r.outreach_contact_id).filter(Boolean) as string[]
+  const envois = new Map<string, { e1: string | null; e2: string | null }>()
+  for (let i = 0; i < contactIds.length && revIds.length; i += 200) {
+    const { data } = await db.from('outreach_sends').select('contact_id, step_position, sent_at').eq('status', 'envoye').in('sequence_id', revIds).in('contact_id', contactIds.slice(i, i + 200))
+    for (const s of data ?? []) {
+      const cur = envois.get(s.contact_id as string) ?? { e1: null, e2: null }
+      if (s.step_position === 0) cur.e1 = s.sent_at as string; else cur.e2 = s.sent_at as string
+      envois.set(s.contact_id as string, cur)
+    }
+  }
+  const stages = new Map<string, string>()
+  for (let i = 0; i < contactIds.length; i += 200) {
+    const { data } = await db.from('outreach_contacts').select('id, stage').in('id', contactIds.slice(i, i + 200))
+    for (const c of data ?? []) stages.set(c.id as string, c.stage as string)
+  }
+
+  return {
+    migration: true,
+    aujourdhui: { fiches: envRev, prospection: envTout - envRev, plafond: opts.plafond },
+    attente: { fiches: dusRev, prospection: dusAutres },
+    compteurs: {
+      visibles: utiles.filter(r => r.statut === 'visible').length,
+      revendiquees: utiles.filter(r => r.statut === 'revendique').length,
+      retirees_par_le_pro: utiles.filter(r => r.statut === 'retire' && r.retrait_origine !== 'expire').length,
+      retirees_auto: utiles.filter(r => r.statut === 'retire' && r.retrait_origine === 'expire').length,
+      ecartees: rows.length - utiles.length,
+    },
+    sequences: (seqs ?? []).filter(x => revIds.includes(x.id as string)).map(x => ({ cle: x.playbook_key as string, active: !!x.enabled })),
+    fiches: utiles.map(r => {
+      const cid = r.outreach_contact_id as string | null
+      const e = cid ? envois.get(cid) : undefined
+      return {
+        id: r.id as string, nom: r.nom as string, metier: r.metier as ProKind, ville: r.ville as string,
+        statut: r.statut as StatutFiche, origine: (r.retrait_origine as string | null) ?? null,
+        collecte_at: r.collecte_at as string, expire_le: (r.expire_le as string | null) ?? null,
+        email1_at: e?.e1 ?? null, relance_at: e?.e2 ?? null, stage: cid ? stages.get(cid) ?? null : null,
+      }
+    }),
   }
 }

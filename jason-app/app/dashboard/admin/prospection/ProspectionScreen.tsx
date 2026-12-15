@@ -4,10 +4,9 @@
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import ProspectionView from './ProspectionView'
 import type { ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
-import FichesCard from './FichesCard'
-import type { EtatRevendication } from '@/lib/revendication/service'
+import type { FichesAdmin } from '@/lib/revendication/service'
 
-export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[]; fiches?: EtatRevendication | null }) {
+export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[]; fiches?: FichesAdmin | null }) {
   const { stats, settings, config, sequences } = props
   const running = sequences.filter(s => s.enabled).length
   const inProgress = sequences.reduce((n, s) => n + s.counts.en_cours, 0)
@@ -29,6 +28,7 @@ export default function ProspectionScreen(props: { sequences: SequenceRow[]; con
             </div>
             <div style={bar}><div style={{ ...barFill, width: `${Math.min(100, (stats.sentToday / Math.max(1, settings.daily_cap)) * 100)}%` }} /></div>
             {dueReminders > 0 && <Row k="Rappels à faire" v={`${dueReminders}`} warn />}
+            {props.fiches?.migration && <Row k="Dont fiches à revendiquer" v={`${props.fiches.aujourdhui.fiches} envoyés, ${props.fiches.attente.fiches} en attente`} />}
             <Row k="Envoyés sur 7 jours" v={`${stats.sent7}`} />
             <Row k="Réponses sur 30 jours" v={`${stats.replies30}${rate !== null ? ` (${rate} %)` : ''}`} />
             <Row k="Séquences en marche" v={`${running}, ${inProgress} personne${inProgress > 1 ? 's' : ''} dedans`} />
@@ -38,8 +38,7 @@ export default function ProspectionScreen(props: { sequences: SequenceRow[]; con
           </div>
         }
       />
-      {props.fiches?.migration && <FichesCard etat={props.fiches} />}
-      <ProspectionView sequences={props.sequences} contacts={props.contacts} settings={settings} config={config} today={props.today} sends={props.sends} />
+      <ProspectionView sequences={props.sequences} contacts={props.contacts} settings={settings} config={config} today={props.today} sends={props.sends} fiches={props.fiches ?? null} />
     </div>
   )
 }
