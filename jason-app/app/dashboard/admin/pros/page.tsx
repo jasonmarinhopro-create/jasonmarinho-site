@@ -62,6 +62,20 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
   // demandes ni du carnet clients. Une source en panne laisse la fiche sans ce détail.
   type Contact = { pro: string; created_at: string; source_url: string | null; status: string | null }
   const everyone = [...pros, ...demo]
+  // Dernière relance « fiche incomplète » (migration 212 ; absente : rien d'affiché)
+  const incompletes = everyone.filter(p => p.etat === 'incomplete')
+  // Lue en même temps que l'activité (avant : une vague de plus, après)
+  const relances = !incompletes.length ? Promise.resolve() : Promise.all(KINDS.map(async kind => {
+      const ids = incompletes.filter(p => p.kind === kind).map(p => p.id)
+      if (!ids.length) return
+      const { data, error } = await db.from(METIERS[kind].table).select('id, relance_fiche_at').in('id', ids)
+      if (error) return
+      for (const r of (data ?? []) as Array<{ id: string; relance_fiche_at: string | null }>) {
+        const p = incompletes.find(x => x.kind === kind && x.id === String(r.id))
+        if (p) p.relanceAt = r.relance_fiche_at
+      }
+    })).then(() => {})
+
   const [contacts, clients, documents, seen] = await Promise.all([
     Promise.all(KINDS.map(async kind => {
       const M = METIERS[kind]
@@ -75,23 +89,9 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
       db.from('pro_documents').select('owner_kind, owner_id, kind, created_at').order('id').range(from, to)),
     loadMemberActivity(everyone.map(p => p.userId).filter((v): v is string => !!v)).catch(() => new Map()),
   ])
+  await relances
   timer.mark('activite')
   timer.done()
-
-  // Dernière relance « fiche incomplète » (migration 212 ; absente : rien d'affiché)
-  const incompletes = everyone.filter(p => p.etat === 'incomplete')
-  if (incompletes.length) {
-    await Promise.all(KINDS.map(async kind => {
-      const ids = incompletes.filter(p => p.kind === kind).map(p => p.id)
-      if (!ids.length) return
-      const { data, error } = await db.from(METIERS[kind].table).select('id, relance_fiche_at').in('id', ids)
-      if (error) return
-      for (const r of (data ?? []) as Array<{ id: string; relance_fiche_at: string | null }>) {
-        const p = incompletes.find(x => x.kind === kind && x.id === String(r.id))
-        if (p) p.relanceAt = r.relance_fiche_at
-      }
-    }))
-  }
 
   const byPro = new Map<string, Contact[]>()
   contacts.forEach(list => list?.forEach(c => byPro.set(c.pro, [...(byPro.get(c.pro) ?? []), c])))
