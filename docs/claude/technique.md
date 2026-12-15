@@ -644,3 +644,9 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - Droits par défaut : `alter default privileges for role postgres in schema public revoke execute on functions from public, anon`. **Une nouvelle fonction appelée par le client d'un membre doit avoir son `grant execute ... to authenticated` explicite ; une fonction appelée sans session (anon) aussi, à justifier.**
 - Advisors 0003 : règles `message_sends_own` et `message_moments_own` en `(select auth.uid())`.
 - Après tout futur déménagement ou restauration de la base : relancer les Advisors (sécurité et performance).
+
+## E-mails de l'app bloqués après la bascule (13 au 15/12/2026)
+
+- **Cause** : la clé Resend de l'app (nommée « Supabase » chez Resend) n'avait le droit d'envoyer que depuis jasonmarinho.com. Après la bascule, chaque envoi depuis `@guidhote.fr` était refusé (403 « This API key is not authorized to send emails from guidhote.fr »). Seule la route du mot de passe oublié le notait dans `app_errors` ; les autres envois échouaient en silence. Aucune inscription ni demande d'hôte pendant ces deux jours, donc rien de perdu d'important.
+- **Correction** : nouvelle clé `guidhote-serveur` (Sending access, tous les domaines), rangée par Jason dans le secret `RESEND_API_KEY` de l'environnement GitHub « guidhote ». Le workflow « Guidhôte : mise en ligne » ne lisait pas ce secret : la clé venait de la recopie des variables Vercel. Le secret est maintenant passé à `env-ligne.mjs`, et le fichier GitHub gagne sur la recopie Vercel.
+- **Règle** : une variable recopiée depuis Vercel ne se change plus dans Vercel. Pour la remplacer, l'ajouter aux secrets GitHub et à la liste de `env-ligne.mjs` dans le workflow. Après un changement de domaine d'envoi, vérifier par un vrai envoi (route `/api/send-reset-email` sur une adresse de Jason, puis la liste des e-mails chez Resend), jamais seulement l'état du domaine.
