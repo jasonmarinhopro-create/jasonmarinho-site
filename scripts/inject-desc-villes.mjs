@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { descPhoto, descMenage, descDepannage } from './lib/desc-pros-villes.mjs'
+import { CIBLES } from './data/seo-villes-cibles.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CHECK = process.argv.includes('--check')
@@ -34,7 +35,8 @@ for (const c of loadCities()) {
   for (const [pre, fn] of METIERS) {
     const file = path.join(ROOT, pre + c.slug, 'index.html')
     if (!fs.existsSync(file)) continue
-    const d = esc(fn(v))
+    // Pages retravaillées une par une (audit SEO du 14/12/2026)
+    const d = esc(CIBLES[pre + c.slug]?.desc ?? fn(v))
     const html = fs.readFileSync(file, 'utf8')
     if (!/<meta name="description" content="[^"]*">/.test(html)) throw new Error(`Pas de description : ${pre}${c.slug}`)
     const out = html

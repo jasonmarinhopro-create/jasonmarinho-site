@@ -75,7 +75,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 
 **SEO et affiliation**
 - Nouvelle page du site : design selon `docs/claude/design-site.md` (modèle de l'accueil, jamais une colonne étroite de texte seul).
-- Nouvelle page : son image de partage avec `node scripts/build-images-partage.mjs --seul=<page>` (`docs/claude/visibilite-acquisition.md`).
+- Nouvelle page : suivre `docs/claude/checklist-seo-page.md` ; son image de partage avec `node scripts/build-images-partage.mjs --seul=<page>` (`docs/claude/visibilite-acquisition.md`).
 - `<title>` ≤ 60 caractères. Lien affilié : `rel="sponsored noopener"` + mention visible « Lien affilié ». Vérifier qu'une URL interne existe avant de la citer.
 
 ---
@@ -103,6 +103,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 | `design-site.md` | **Écrit le 14/12/2026** : design de toute nouvelle page du site vitrine, modèle de l'accueil (conteneur 1 240 px, sections alternées, cartes, chiffres en grand, en-tête en deux colonnes, apparition au défilement), à lire avant d'en créer une |
 | `formations-obligatoires.md` | **Ouvert le 14/12/2026** : guide public des formations obligatoires pour hôtes (`/formations-obligatoires-hote`, groupe « Apprendre », pas dans Annuaires), faits vérifiés et sources, référencement gratuit des centres de formation, pages région et département à venir |
 | `fiches-non-revendiquees.md` | **Ouvert le 14/12/2026** : pros pas encore inscrits listés en lignes sur les pages de ville (Paris, Lyon, Nice), cadre CNIL / SIRENE / Google vérifié, page « C'est vous ? » (revendiquer ou retirer), e-mails de revendication en pause jusqu'à l'accord de Jason |
+| `checklist-seo-page.md` | **Écrit le 15/12/2026** (audit SEO du 14/12) : checklist SEO à suivre pour toute nouvelle page du site (titre, description, canonical, h1, données structurées, images, sitemap, liens entrants dans le texte, contenu propre, contrôles après mise en ligne) |
 
 Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 

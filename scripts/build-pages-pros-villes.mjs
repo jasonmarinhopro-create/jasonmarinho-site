@@ -29,6 +29,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ANNUAIRES } from './lib/annuaire-hote.mjs'
 import { descPhoto, descMenage, descDepannage } from './lib/desc-pros-villes.mjs'
+import { CIBLES } from './data/seo-villes-cibles.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -397,7 +398,9 @@ function buildPhotographePage(v) {
   </div>
 </section>
 `
-  return pageShell({ title, desc: descPhoto(v), canonical: url, jsonLd, body })
+  // Titre et description retravaillés page par page (scripts/data/seo-villes-cibles.mjs ; sous-titre : inject-seo-villes-cibles.mjs)
+  const cible = CIBLES[`photographe-lcd-${v.slug}`]
+  return pageShell({ title: cible?.title ?? title, desc: cible?.desc ?? descPhoto(v), canonical: url, jsonLd, body })
 }
 
 // ── PAGE MÉNAGE ─────────────────────────────────────────────────────────────
@@ -523,7 +526,9 @@ function buildMenagePage(v) {
   </div>
 </section>
 `
-  return pageShell({ title, desc: descMenage(v), canonical: url, jsonLd, body })
+  // Titre et description retravaillés page par page (scripts/data/seo-villes-cibles.mjs ; sous-titre : inject-seo-villes-cibles.mjs)
+  const cible = CIBLES[`menage-lcd-${v.slug}`]
+  return pageShell({ title: cible?.title ?? title, desc: cible?.desc ?? descMenage(v), canonical: url, jsonLd, body })
 }
 
 // ── PAGE DÉPANNAGE (31/10/2026, docs/claude/projet-maintenance.md) ───────────

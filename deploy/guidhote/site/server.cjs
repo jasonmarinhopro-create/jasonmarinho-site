@@ -200,6 +200,23 @@ function redirect(res, code, location) {
   res.end(`Redirection vers ${location}`)
 }
 
+// Ancien domaine (jasonmarinho.com, audit SEO du 14/12/2026) : Caddy transmet
+// les adresses hors /api/ avec l'en-tête X-Ancien-Domaine. On calcule ici
+// l'adresse finale sur guidhote.fr (slash final, .html et redirections de
+// vercel.json compris) pour n'envoyer qu'UNE redirection 301, sans chaîne.
+function cibleAncienDomaine(pathname, search, query) {
+  let p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (config.cleanUrls && /\.html$/.test(p)) p = p.replace(/(\/index)?\.html$/, '') || '/'
+  for (const r of redirects) {
+    const m = r.m(p)
+    if (m && hasOk(r.has, query)) {
+      const dest = withQuery(fill(r.destination, m.params), search)
+      return { code: r.permanent === false ? 307 : 301, location: /^https?:\/\//.test(dest) ? dest : 'https://guidhote.fr' + dest }
+    }
+  }
+  return { code: 301, location: 'https://guidhote.fr' + withQuery(p, search) }
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
@@ -207,6 +224,11 @@ const server = http.createServer(async (req, res) => {
     const query = url.searchParams
 
     if (pathname === '/__sante') { res.setHeader('Content-Type', 'text/plain'); return res.end('ok') }
+
+    if (req.headers['x-ancien-domaine'] === '1' && !pathname.startsWith('/api/')) {
+      const { code, location } = cibleAncienDomaine(pathname, url.search, query)
+      return redirect(res, code, location)
+    }
 
     // trailingSlash: false
     if (pathname.length > 1 && pathname.endsWith('/')) return redirect(res, 308, withQuery(pathname.replace(/\/+$/, ''), url.search))

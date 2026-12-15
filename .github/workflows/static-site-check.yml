@@ -64,6 +64,8 @@ jobs:
         run: node scripts/inject-chiffres-villes.mjs --check
       - name: Descriptions des pages pros de ville complètes
         run: node scripts/inject-desc-villes.mjs --check
+      - name: Titres des pages de ville retravaillées à jour
+        run: node scripts/inject-seo-villes-cibles.mjs --check
       - name: Quartiers des pages photographe et ménage à jour
         run: node scripts/inject-quartiers-villes.mjs --check
       - name: FAQ des pages photographe et ménage à jour

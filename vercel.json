@@ -59,7 +59,7 @@
       ]
     },
     {
-      "source": "/(nav|footer|cookie-banner)\\.js",
+      "source": "/(.*)\\.(js|css)",
       "has": [
         {
           "type": "query",

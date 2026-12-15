@@ -99,6 +99,9 @@ const chip = (href, label, current) => current === href
 // Villes mises en avant : les plus grands marchés (nombre d'annonces de CITIES,
 // footer.js), 18 au plus par ligne. La liste complète est sur la page mère.
 export const PAR_LIGNE = 18
+/** Pied de page allégé : grandes villes seulement (audit SEO du 14/12/2026) */
+export const LEGER = false
+export const VILLES_LEGER = 12
 let _ann = null
 export const annonces = slug => {
   if (!_ann) {
@@ -156,12 +159,17 @@ export function zonesLiens(kind) {
 /** Lignes d'un onglet : [titre, [[lien, nom], …], nom du reste (« villes »…)] */
 function lignes(panel) {
   if (panel.liens) {
+    if (LEGER) return [['Comparatifs', panel.liens.filter(([h]) => !h.startsWith('/partenaires/')), 'comparatifs']]
     return [
       ['Comparatifs', panel.liens.filter(([h]) => !h.startsWith('/partenaires/')), 'comparatifs'],
       ['Partenaires', panel.liens.filter(([h]) => h.startsWith('/partenaires/')), 'partenaires'],
     ]
   }
   const z = zonesLiens(panel.kind)
+  // Pied de page allégé (audit SEO du 14/12/2026) : seulement les plus grands
+  // marchés ; départements, régions et liste complète restent sur les pages
+  // mères (liens « Toutes les villes, de A à Z » de chaque onglet).
+  if (LEGER) return [['Grandes villes', z.villes.slice(0, VILLES_LEGER), 'villes']]
   if (panel.kind === 'revenus') return [['En France', z.villes, 'villes'], ['En Europe', z.etranger, 'villes']].filter(([, xs]) => xs.length)
   return [
     ['Par ville', z.villes, 'villes'],

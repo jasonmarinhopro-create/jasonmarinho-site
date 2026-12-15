@@ -29,6 +29,7 @@ L'environnement de Claude ne joint pas economie.gouv.fr, service-public.fr ni le
 ## Suite (ordre validé par Jason)
 
 1. Fait le 14/12/2026 : page principale, fiche permis, menu, pied de page, sitemap, llms.txt, images de partage.
+   Le 15/12/2026 (audit SEO) : liens depuis `/pour-qui/chambres-dhotes`, `/pour-qui/gites` et l’article « chambres d’hôtes ou meublé » (`scripts/inject-formations-obligatoires-liens.mjs`, dans `build-site.sh`), descriptions de la page principale et du permis sous 160 caractères. Les pages région et centre (`build-formations-regions.mjs`) gardent des descriptions de 170 à 300 caractères : à raccourcir dans le générateur.
 2. Fiches hygiène, premiers secours, incendie ; liens depuis `/pour-qui/chambres-dhotes`, `/pour-qui/gites` et les articles du blog cités.
 3. **Relevé des centres, en cours (branche `claude/centres-formation`, workflow « Centres de formation »)** :
    - `scripts/centres-formation.mjs` : catalogue Mon Compte Formation (Caisse des Dépôts). Constat du 14/12/2026 : l'offre CPF actuelle ne contient **ni le permis d'exploitation, ni la formation hygiène de 14 h, ni le PSC** ; seuls les dossiers passés (« formations engagées ») en ont, utiles pour un prix moyen réellement payé.

@@ -20,6 +20,8 @@ node scripts/inject-course-formations.mjs
 node scripts/inject-formations-blog.mjs
 # Liens vers les pages services peu reliées (24/11/2026)
 node scripts/inject-liens-services.mjs
+# Liens vers le guide des formations obligatoires (audit SEO du 14/12/2026)
+node scripts/inject-formations-obligatoires-liens.mjs
 node scripts/build-accueil-annuaire.mjs
 node scripts/inject-photos-villes.mjs
 node scripts/inject-blog-covers.mjs

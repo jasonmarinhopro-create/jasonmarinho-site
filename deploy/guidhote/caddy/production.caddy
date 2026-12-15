@@ -15,6 +15,24 @@
 		lb_try_interval 250ms
 		header_up X-Real-IP {remote_host}
 		header_up -Cf-Connecting-Ip
+		# Réservé à l'ancien domaine (voir proxy_ancien) : jamais transmis depuis l'extérieur
+		header_up -X-Ancien-Domaine
+	}
+}
+
+# Ancien domaine hors /api/ : le serveur du site calcule l'adresse finale sur
+# guidhote.fr (slash final, .html, redirections de vercel.json) et répond une
+# seule 301, sans chaîne (audit SEO du 14/12/2026).
+(proxy_ancien) {
+	reverse_proxy guidhote-site:8080 {
+		transport http {
+			keepalive 30s
+		}
+		lb_try_duration 30s
+		lb_try_interval 250ms
+		header_up X-Real-IP {remote_host}
+		header_up -Cf-Connecting-Ip
+		header_up X-Ancien-Domaine 1
 	}
 }
 
@@ -31,6 +49,11 @@
 }
 
 www.guidhote.fr, guidehote.fr, www.guidehote.fr {
+	redir https://guidhote.fr{uri} 301
+}
+
+# Mêmes domaines en http:// : directement vers https://guidhote.fr, sans passer par https (un seul saut)
+http://www.guidhote.fr, http://guidehote.fr, http://www.guidehote.fr {
 	redir https://guidhote.fr{uri} 301
 }
 
@@ -58,7 +81,12 @@ app.guidhote.fr {
 # Ancien domaine en http:// : directement 301 vers la nouvelle adresse (Google teste
 # http://jasonmarinho.com/ pour le changement d'adresse), sans détour par https.
 http://jasonmarinho.com, http://www.jasonmarinho.com {
-	redir https://guidhote.fr{uri} 301
+	handle /api/* {
+		redir https://{host}{uri} 308
+	}
+	handle {
+		import proxy_ancien
+	}
 }
 
 # Ancien domaine du site : redirection permanente, sans limite de durée
@@ -69,7 +97,7 @@ jasonmarinho.com, www.jasonmarinho.com {
 		import proxy_site
 	}
 	handle {
-		redir https://guidhote.fr{uri} 301
+		import proxy_ancien
 	}
 }
 
