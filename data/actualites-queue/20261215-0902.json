@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Nouveau code APE au 1er janvier 2027 : vérifie le tien sur Sirene",
+    "summary": "Le 1er janvier 2027, la nouvelle nomenclature NAF 2025 remplace l'ancienne et chaque entreprise inscrite à Sirene, micro-entreprises comprises, reçoit un nouveau code APE. Tu n'as aucune démarche à faire, mais ça vaut le coup de regarder ton futur code avec ton numéro SIREN sur sirene.gouv.fr. Si ton activité de photo, de ménage ou de dépannage n'y est pas bien décrite, tu peux demander une rectification. Ce changement ne crée ni nouveau droit ni nouvelle obligation, mais ton code figure sur tes devis et tes factures aux hôtes.",
+    "category": "entreprise",
+    "audience": ["photographe", "menage", "depannage"],
+    "source_url": "https://www.insee.fr/fr/information/8727948",
+    "read_time_minutes": 2
+  },
+  {
+    "title": "Taxe de séjour 2027 : les tarifs de ta commune s'appliquent dès le 1er janvier",
+    "summary": "Les communes ont voté avant le 1er juillet les tarifs de taxe de séjour qui s'appliquent à partir du 1er janvier 2027. Certaines les laissent identiques à 2026, d'autres les relèvent jusqu'au plafond, et la taxe additionnelle départementale de 10 % s'ajoute souvent. Consulte la délibération de ta commune ou le barème officiel avant de mettre à jour ton annonce et ton site de réservation directe, pour afficher le bon montant à tes voyageurs.",
+    "category": "communes",
+    "audience": ["hote"],
+    "source_url": "https://www.economie.gouv.fr/particuliers/taxe-sejour-tarifs",
+    "read_time_minutes": 2
+  }
+]
