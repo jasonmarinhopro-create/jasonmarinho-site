@@ -33,20 +33,29 @@ export interface OutreachConfig {
   imapPort: number
 }
 
+/**
+ * Variable d'environnement sans espace ni retour à la ligne parasite
+ * (15/12/2026 : depuis le serveur OVH, OUTREACH_FROM_EMAIL finissait par « \n » ;
+ * le garde-fou SPF cherchait « jasonmarinho.com\n » et retenait tous les envois).
+ * Le mot de passe ne perd que les retours à la ligne de début et de fin.
+ */
+const envVal = (name: string): string | undefined => process.env[name]?.trim() || undefined
+const envPass = (name: string): string | undefined => process.env[name]?.replace(/^[\r\n]+|[\r\n]+$/g, '') || undefined
+
 export function outreachConfig(): OutreachConfig | null {
-  const smtpHost = process.env.OUTREACH_SMTP_HOST
-  const user = process.env.OUTREACH_SMTP_USER
-  const pass = process.env.OUTREACH_SMTP_PASS
+  const smtpHost = envVal('OUTREACH_SMTP_HOST')
+  const user = envVal('OUTREACH_SMTP_USER')
+  const pass = envPass('OUTREACH_SMTP_PASS')
   if (!smtpHost || !user || !pass) return null
   return {
     smtpHost,
-    smtpPort: Number(process.env.OUTREACH_SMTP_PORT) || 465,
+    smtpPort: Number(envVal('OUTREACH_SMTP_PORT')) || 465,
     user,
     pass,
-    fromEmail: process.env.OUTREACH_FROM_EMAIL || user,
-    fromName: process.env.OUTREACH_FROM_NAME || 'Jason Marinho',
-    imapHost: process.env.OUTREACH_IMAP_HOST || smtpHost.replace(/^smtp\./i, 'imap.'),
-    imapPort: Number(process.env.OUTREACH_IMAP_PORT) || 993,
+    fromEmail: envVal('OUTREACH_FROM_EMAIL') || user,
+    fromName: envVal('OUTREACH_FROM_NAME') || 'Jason Marinho',
+    imapHost: envVal('OUTREACH_IMAP_HOST') || smtpHost.replace(/^smtp\./i, 'imap.'),
+    imapPort: Number(envVal('OUTREACH_IMAP_PORT')) || 993,
   }
 }
 

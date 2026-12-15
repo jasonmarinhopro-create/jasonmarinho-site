@@ -22,7 +22,7 @@ export function spfAllows(records: string[], smtpHost: string): boolean {
 }
 
 export async function checkSpf(fromEmail: string, smtpHost: string): Promise<{ ok: boolean; domain: string; record: string | null }> {
-  const domain = fromEmail.split('@')[1]?.toLowerCase() ?? ''
+  const domain = fromEmail.trim().split('@')[1]?.trim().toLowerCase() ?? ''
   try {
     const txt = (await dns.resolveTxt(domain)).map(chunks => chunks.join(''))
     return { ok: spfAllows(txt, smtpHost), domain, record: txt.find(r => /^v=spf1\b/i.test(r)) ?? null }
