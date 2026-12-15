@@ -14,6 +14,17 @@
       "titre": "Permis d'exploitation pour les loueurs de chambres d'hôtes",
       "certificateur": "Ministère de l'Intérieur",
       "url": "https://www.intercariforef.org/formations/permis-dexploitation-pour-les-loueurs-de-chambres-dhotes/certification-87833.html"
+    },
+    "carif_releve": {
+      "date": "2026-12-14",
+      "psc": {
+        "titre": "Catalogue public des Carif-Oref, export CSV par région",
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243"
+      },
+      "hygiene": {
+        "titre": "Catalogue public des Carif-Oref, export CSV par région",
+        "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=116399"
+      }
     }
   },
   "regions": {
@@ -239,7 +250,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000174736/14_SE_0001078030/SE_0001078030",
+            "site": null,
+            "nom_catalogue": "Arcanes Formation",
+            "sessions": 1,
+            "villes": [
+              "Pontault-Combault"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "AS COMPETENCES",
@@ -539,7 +562,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000265978/14_SE_0001875891/SE_0001875891",
+            "site": null,
+            "nom_catalogue": "FAER FORMATION CONSEIL",
+            "sessions": 1,
+            "villes": [
+              "Champs-sur-Marne"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "FONDS DE DOTATION SOURCE DE JOIE",
@@ -569,7 +604,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000165684/14_SE_0001527380/SE_0001527380",
+            "site": null,
+            "nom_catalogue": "Form'Alacarte",
+            "sessions": 2,
+            "villes": [
+              "Épinay-sur-Orge"
+            ],
+            "prochaine": "2026-12-29",
+            "permanente": false,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "FORMATION FRANCE",
@@ -734,7 +781,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000129974/14_SE_0002316518/SE_0002316518",
+            "site": null,
+            "nom_catalogue": "IFEH",
+            "sessions": 1,
+            "villes": [
+              "Noisy-le-Sec"
+            ],
+            "prochaine": "2026-12-28",
+            "permanente": false,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "INAA FORMATION & CONSEIL",
@@ -749,7 +808,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000273033/14_SE_0001940603/SE_0001940603",
+            "site": null,
+            "nom_catalogue": "INAA Formation & Conseil",
+            "sessions": 10,
+            "villes": [
+              "Noisiel"
+            ],
+            "prochaine": "2026-12-18",
+            "permanente": false,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "INSTITUT DE FORMATION ET DE COMPETENCES",
@@ -1147,6 +1218,12 @@
           "villes": [
             "Paris 2e"
           ],
+          "lieux": [
+            {
+              "departement": "75",
+              "ville": "Paris 2e"
+            }
+          ],
           "sessions": 4,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_251301825F",
           "siret": null,
@@ -1154,13 +1231,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000187292/14_SE_0001529860/SE_0001529860",
+            "site": null,
+            "nom_catalogue": "Asforest",
+            "sessions": 1,
+            "villes": [
+              "Paris 2e"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les débits de boissons et Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "AKTIVEO FORMATION (anciennement UMIH Formation)",
           "nom_catalogue": "AKTIVEO FORMATION (anciennement UMIH Formation)",
           "villes": [
             "Paris 7e"
+          ],
+          "lieux": [
+            {
+              "departement": "75",
+              "ville": "Paris 7e"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=14_AF_0000176094",
@@ -1169,7 +1264,52 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000176094/14_SE_0001127198/SE_0001127198",
+            "site": null,
+            "nom_catalogue": "AKTIVEO FORMATION (anciennement UMIH Formation)",
+            "sessions": 2,
+            "villes": [
+              "Paris 7e"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes délivrant des boissons alcooliques"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "Croix blanche 78",
+          "villes": [
+            "Plaisir"
+          ],
+          "lieux": [
+            {
+              "departement": "78",
+              "ville": "Plaisir"
+            }
+          ],
+          "sessions": 3,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/14_AF_0000233766/14_SE_0001855103/SE_0001855103",
+            "site": null,
+            "nom_catalogue": "Croix blanche 78",
+            "sessions": 3,
+            "villes": [
+              "Plaisir"
+            ],
+            "prochaine": "2026-12-15",
+            "permanente": false,
+            "intitule": "Premiers secours citoyen"
+          }
         }
       ]
     },
@@ -1284,7 +1424,40 @@
         }
       ],
       "page_draaf": "https://draaf.centre-val-de-loire.agriculture.gouv.fr/formation-en-hygiene-alimentaire-en-restauration-commerciale-a1988.html",
-      "permis": []
+      "permis": [],
+      "psc": [
+        {
+          "nom": "ESS 37 Ecole de secours et de sauvetage",
+          "villes": [
+            "Tours"
+          ],
+          "lieux": [
+            {
+              "departement": "37",
+              "ville": "Tours"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/07_2586628F/07_736593S/736593S",
+            "site": null,
+            "nom_catalogue": "ESS 37 Ecole de secours et de sauvetage",
+            "sessions": 1,
+            "villes": [
+              "Tours"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers secours citoyen"
+          }
+        }
+      ]
     },
     "bourgogne-franche-comte": {
       "code": "27",
@@ -1302,7 +1475,8 @@
       "hygiene": [],
       "sources_hygiene": [],
       "page_draaf": null,
-      "permis": []
+      "permis": [],
+      "psc": []
     },
     "normandie": {
       "code": "28",
@@ -1358,7 +1532,19 @@
             "hygiene"
           ],
           "type": "GRETA (Éducation nationale)",
-          "mis_en_avant": true
+          "mis_en_avant": true,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/04_2456381F/04_572505S/572505S",
+            "site": null,
+            "nom_catalogue": "GRETA Côtes Normandes (Siège)",
+            "sessions": 1,
+            "villes": [
+              "Coutances"
+            ],
+            "prochaine": null,
+            "permanente": false,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "GRETA Portes Normandes",
@@ -1506,6 +1692,52 @@
             "Lisieux",
             "Caen"
           ],
+          "lieux": [
+            {
+              "departement": "50",
+              "ville": "Saint-Lô"
+            },
+            {
+              "departement": "50",
+              "ville": "Saint-Pair-sur-Mer"
+            },
+            {
+              "departement": "76",
+              "ville": "Le Havre"
+            },
+            {
+              "departement": "61",
+              "ville": "Valframbert"
+            },
+            {
+              "departement": "61",
+              "ville": "La Lande-Patry"
+            },
+            {
+              "departement": "50",
+              "ville": "Cherbourg-en-Cotentin"
+            },
+            {
+              "departement": "14",
+              "ville": "Saint-Contest"
+            },
+            {
+              "departement": "76",
+              "ville": "Rouen"
+            },
+            {
+              "departement": "27",
+              "ville": "Évreux"
+            },
+            {
+              "departement": "14",
+              "ville": "Lisieux"
+            },
+            {
+              "departement": "14",
+              "ville": "Caen"
+            }
+          ],
           "sessions": 23,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=04_A820438",
           "siret": null,
@@ -1513,7 +1745,29 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/04_A820438/04_480368S/480368S",
+            "site": null,
+            "nom_catalogue": "CCIT Portes de Normandie",
+            "sessions": 21,
+            "villes": [
+              "Saint-Lô",
+              "Saint-Pair-sur-Mer",
+              "Le Havre",
+              "Valframbert",
+              "La Lande-Patry",
+              "Cherbourg-en-Cotentin",
+              "Saint-Contest",
+              "Rouen",
+              "Évreux",
+              "Lisieux",
+              "Caen"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "AKTIVEO Formation SAS / UMIH Formation SAS",
@@ -1525,6 +1779,28 @@
             "Agneaux",
             "Pont-l'Évêque"
           ],
+          "lieux": [
+            {
+              "departement": "27",
+              "ville": "Évreux"
+            },
+            {
+              "departement": "14",
+              "ville": "Saint-Contest"
+            },
+            {
+              "departement": "76",
+              "ville": "Rouen"
+            },
+            {
+              "departement": "50",
+              "ville": "Agneaux"
+            },
+            {
+              "departement": "14",
+              "ville": "Pont-l'Évêque"
+            }
+          ],
           "sessions": 9,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=02_202201107173",
           "siret": null,
@@ -1532,9 +1808,26 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/04_A835104/04_551419S/551419S",
+            "site": null,
+            "nom_catalogue": "AKTIVEO Formation SAS / UMIH Formation SAS",
+            "sessions": 5,
+            "villes": [
+              "Évreux",
+              "Saint-Contest",
+              "Rouen",
+              "Agneaux",
+              "Pont-l'Évêque"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         }
-      ]
+      ],
+      "psc": []
     },
     "hauts-de-france": {
       "code": "32",
@@ -1578,6 +1871,100 @@
             "Lens",
             "Dunkerque"
           ],
+          "lieux": [
+            {
+              "departement": "80",
+              "ville": "Amiens"
+            },
+            {
+              "departement": "62",
+              "ville": "Calais"
+            },
+            {
+              "departement": "62",
+              "ville": "Bruay-la-Buissière"
+            },
+            {
+              "departement": "62",
+              "ville": "Boulogne-sur-Mer"
+            },
+            {
+              "departement": "59",
+              "ville": "Villeneuve-d'Ascq"
+            },
+            {
+              "departement": "59",
+              "ville": "Valenciennes"
+            },
+            {
+              "departement": "59",
+              "ville": "Tourcoing"
+            },
+            {
+              "departement": "02",
+              "ville": "Soissons"
+            },
+            {
+              "departement": "59",
+              "ville": "Marcq-en-Barœul"
+            },
+            {
+              "departement": "59",
+              "ville": "Maubeuge"
+            },
+            {
+              "departement": "02",
+              "ville": "Saint-Quentin"
+            },
+            {
+              "departement": "59",
+              "ville": "Lille"
+            },
+            {
+              "departement": "59",
+              "ville": "Roubaix"
+            },
+            {
+              "departement": "60",
+              "ville": "Beauvais"
+            },
+            {
+              "departement": "60",
+              "ville": "Creil"
+            },
+            {
+              "departement": "59",
+              "ville": "Cambrai"
+            },
+            {
+              "departement": "59",
+              "ville": "Douai"
+            },
+            {
+              "departement": "59",
+              "ville": "Wattrelos"
+            },
+            {
+              "departement": "60",
+              "ville": "Compiègne"
+            },
+            {
+              "departement": "62",
+              "ville": "Arras"
+            },
+            {
+              "departement": "62",
+              "ville": "Liévin"
+            },
+            {
+              "departement": "62",
+              "ville": "Lens"
+            },
+            {
+              "departement": "59",
+              "ville": "Dunkerque"
+            }
+          ],
           "sessions": 46,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=20_1518129",
           "siret": null,
@@ -1585,7 +1972,214 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/20_1518129/20_285025S/285025S",
+            "site": null,
+            "nom_catalogue": "EUROPROFORMATION",
+            "sessions": 46,
+            "villes": [
+              "Amiens",
+              "Calais",
+              "Bruay-la-Buissière",
+              "Boulogne-sur-Mer",
+              "Villeneuve-d'Ascq",
+              "Valenciennes",
+              "Tourcoing",
+              "Soissons",
+              "Marcq-en-Barœul",
+              "Maubeuge",
+              "Saint-Quentin",
+              "Lille",
+              "Roubaix",
+              "Beauvais",
+              "Creil",
+              "Cambrai",
+              "Douai",
+              "Wattrelos",
+              "Compiègne",
+              "Arras",
+              "Liévin",
+              "Lens",
+              "Dunkerque"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "SC Formation Prévention Secours",
+          "villes": [
+            "Valenciennes"
+          ],
+          "lieux": [
+            {
+              "departement": "59",
+              "ville": "Valenciennes"
+            }
+          ],
+          "sessions": 21,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/20_1241770/20_403674S/403674S",
+            "site": null,
+            "nom_catalogue": "SC Formation Prévention Secours",
+            "sessions": 21,
+            "villes": [
+              "Valenciennes"
+            ],
+            "prochaine": "2026-12-16",
+            "permanente": false,
+            "intitule": "PSC1 - PSC : Prévention Secours Civique de niveau 1 - Premiers Secours Citoyens"
+          }
+        },
+        {
+          "nom": "Croix-Rouge Compétence Hauts-de-France -  Centre Régional de Formation Professionnelle",
+          "villes": [
+            "Tourcoing",
+            "Amiens",
+            "Arras",
+            "Béthune",
+            "Dechy",
+            "Lamorlaye",
+            "Lens",
+            "Saint-Quentin"
+          ],
+          "lieux": [
+            {
+              "departement": "59",
+              "ville": "Tourcoing"
+            },
+            {
+              "departement": "80",
+              "ville": "Amiens"
+            },
+            {
+              "departement": "62",
+              "ville": "Arras"
+            },
+            {
+              "departement": "62",
+              "ville": "Béthune"
+            },
+            {
+              "departement": "59",
+              "ville": "Dechy"
+            },
+            {
+              "departement": "60",
+              "ville": "Lamorlaye"
+            },
+            {
+              "departement": "62",
+              "ville": "Lens"
+            },
+            {
+              "departement": "02",
+              "ville": "Saint-Quentin"
+            }
+          ],
+          "sessions": 17,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/20_1261725/20_729372S/729372S",
+            "site": null,
+            "nom_catalogue": "Croix-Rouge Compétence Hauts-de-France -  Centre Régional de Formation Professionnelle",
+            "sessions": 17,
+            "villes": [
+              "Tourcoing",
+              "Amiens",
+              "Arras",
+              "Béthune",
+              "Dechy",
+              "Lamorlaye",
+              "Lens",
+              "Saint-Quentin"
+            ],
+            "prochaine": "2027-02-16",
+            "permanente": false,
+            "intitule": "Premiers secours citoyen (ex psc1)"
+          }
+        },
+        {
+          "nom": "Association  Protection Civile Nord",
+          "villes": [
+            "Tourcoing",
+            "Halluin",
+            "Téteghem-Coudekerque-Village",
+            "Ferrière-la-Grande",
+            "Roubaix",
+            "Cambrai",
+            "Douai"
+          ],
+          "lieux": [
+            {
+              "departement": "59",
+              "ville": "Tourcoing"
+            },
+            {
+              "departement": "59",
+              "ville": "Halluin"
+            },
+            {
+              "departement": "59",
+              "ville": "Téteghem-Coudekerque-Village"
+            },
+            {
+              "departement": "59",
+              "ville": "Ferrière-la-Grande"
+            },
+            {
+              "departement": "59",
+              "ville": "Roubaix"
+            },
+            {
+              "departement": "59",
+              "ville": "Cambrai"
+            },
+            {
+              "departement": "59",
+              "ville": "Douai"
+            }
+          ],
+          "sessions": 10,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/20_1317001/20_384497S/384497S",
+            "site": null,
+            "nom_catalogue": "Association  Protection Civile Nord",
+            "sessions": 10,
+            "villes": [
+              "Tourcoing",
+              "Halluin",
+              "Téteghem-Coudekerque-Village",
+              "Ferrière-la-Grande",
+              "Roubaix",
+              "Cambrai",
+              "Douai"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Prévention et Secours citoyens"
+          }
         }
       ]
     },
@@ -1894,6 +2488,24 @@
             "Nancy",
             "Metz"
           ],
+          "lieux": [
+            {
+              "departement": "68",
+              "ville": "Mulhouse"
+            },
+            {
+              "departement": "51",
+              "ville": "Reims"
+            },
+            {
+              "departement": "54",
+              "ville": "Nancy"
+            },
+            {
+              "departement": "57",
+              "ville": "Metz"
+            }
+          ],
           "sessions": 4,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=01_GE298919",
           "siret": null,
@@ -1901,9 +2513,25 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/01_GE298919/01_GE1293493/GE1293493",
+            "site": null,
+            "nom_catalogue": "Training Group",
+            "sessions": 4,
+            "villes": [
+              "Mulhouse",
+              "Reims",
+              "Nancy",
+              "Metz"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation"
+          }
         }
-      ]
+      ],
+      "psc": []
     },
     "pays-de-la-loire": {
       "code": "52",
@@ -2042,6 +2670,32 @@
             "Saint-Nazaire",
             "Le Mans"
           ],
+          "lieux": [
+            {
+              "departement": "44",
+              "ville": "Nantes"
+            },
+            {
+              "departement": "85",
+              "ville": "La Roche-sur-Yon"
+            },
+            {
+              "departement": "49",
+              "ville": "Angers"
+            },
+            {
+              "departement": "53",
+              "ville": "Laval"
+            },
+            {
+              "departement": "44",
+              "ville": "Saint-Nazaire"
+            },
+            {
+              "departement": "72",
+              "ville": "Le Mans"
+            }
+          ],
           "sessions": 6,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=21_266340",
           "siret": null,
@@ -2049,7 +2703,24 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_266340/21_266340/266340",
+            "site": null,
+            "nom_catalogue": "Aktiveo Formation SAS / UMIH Formation SAS",
+            "sessions": 6,
+            "villes": [
+              "Nantes",
+              "La Roche-sur-Yon",
+              "Angers",
+              "Laval",
+              "Saint-Nazaire",
+              "Le Mans"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes delivrant des boissons alcooliques"
+          }
         },
         {
           "nom": "ASFOREST Grand Ouest",
@@ -2059,6 +2730,20 @@
             "Saint-Nazaire",
             "Cholet"
           ],
+          "lieux": [
+            {
+              "departement": "44",
+              "ville": "Saint-Herblain"
+            },
+            {
+              "departement": "44",
+              "ville": "Saint-Nazaire"
+            },
+            {
+              "departement": "49",
+              "ville": "Cholet"
+            }
+          ],
           "sessions": 3,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=21_268684",
           "siret": null,
@@ -2066,7 +2751,153 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_268684/21_268684/268684",
+            "site": null,
+            "nom_catalogue": "ASFOREST Grand Ouest",
+            "sessions": 3,
+            "villes": [
+              "Saint-Herblain",
+              "Saint-Nazaire",
+              "Cholet"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "Croix-Rouge Française CRFP - Pays de la Loire - Nantes",
+          "villes": [
+            "Nantes",
+            "Le Mans"
+          ],
+          "lieux": [
+            {
+              "departement": "44",
+              "ville": "Nantes"
+            },
+            {
+              "departement": "72",
+              "ville": "Le Mans"
+            }
+          ],
+          "sessions": 2,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_271019/21_271019/271019",
+            "site": null,
+            "nom_catalogue": "Croix-Rouge Française CRFP - Pays de la Loire - Nantes",
+            "sessions": 2,
+            "villes": [
+              "Nantes",
+              "Le Mans"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers secours citoyen - PSC"
+          }
+        },
+        {
+          "nom": "Orio Littoral Santé",
+          "villes": [
+            "Rezé"
+          ],
+          "lieux": [
+            {
+              "departement": "44",
+              "ville": "Rezé"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_292164/21_292164/292164",
+            "site": null,
+            "nom_catalogue": "Orio Littoral Santé",
+            "sessions": 1,
+            "villes": [
+              "Rezé"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers secours citoyen - PSC"
+          }
+        },
+        {
+          "nom": "Derouet Formation",
+          "villes": [
+            "Lys-Haut-Layon"
+          ],
+          "lieux": [
+            {
+              "departement": "49",
+              "ville": "Lys-Haut-Layon"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_298288/21_298288/298288",
+            "site": null,
+            "nom_catalogue": "Derouet Formation",
+            "sessions": 1,
+            "villes": [
+              "Lys-Haut-Layon"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers secours citoyen - PSC"
+          }
+        },
+        {
+          "nom": "Protection Civile de Loire Atlantique",
+          "villes": [
+            "Nantes"
+          ],
+          "lieux": [
+            {
+              "departement": "44",
+              "ville": "Nantes"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/21_275023/21_275023/275023",
+            "site": null,
+            "nom_catalogue": "Protection Civile de Loire Atlantique",
+            "sessions": 1,
+            "villes": [
+              "Nantes"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers secours citoyen - PSC"
+          }
         }
       ]
     },
@@ -2119,7 +2950,164 @@
         }
       ],
       "page_draaf": "https://draaf.bretagne.agriculture.gouv.fr/la-formation-a-l-hygiene-alimentaire-en-restauration-commerciale-a919.html",
-      "permis": []
+      "permis": [],
+      "psc": [
+        {
+          "nom": "NAUTISURF ST MALO",
+          "villes": [
+            "Saint-Malo"
+          ],
+          "lieux": [
+            {
+              "departement": "35",
+              "ville": "Saint-Malo"
+            }
+          ],
+          "sessions": 21,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/06_1603376F/06_2390230S/2390230S",
+            "site": null,
+            "nom_catalogue": "NAUTISURF ST MALO",
+            "sessions": 21,
+            "villes": [
+              "Saint-Malo"
+            ],
+            "prochaine": "2027-02-20",
+            "permanente": false,
+            "intitule": "Premiers Secours Citoyen - PSC"
+          }
+        },
+        {
+          "nom": "CDF FNMNS 22",
+          "villes": [
+            "Lannion"
+          ],
+          "lieux": [
+            {
+              "departement": "22",
+              "ville": "Lannion"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/06_26193670F/06_2171903S/2171903S",
+            "site": null,
+            "nom_catalogue": "CDF FNMNS 22",
+            "sessions": 1,
+            "villes": [
+              "Lannion"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers Secours Citoyen"
+          }
+        },
+        {
+          "nom": "CROIX ROUGE COMPETENCE RENNES",
+          "villes": [
+            "Rennes"
+          ],
+          "lieux": [
+            {
+              "departement": "35",
+              "ville": "Rennes"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/06_26199196F/06_2216887S/2216887S",
+            "site": null,
+            "nom_catalogue": "CROIX ROUGE COMPETENCE RENNES",
+            "sessions": 1,
+            "villes": [
+              "Rennes"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers Secours Citoyen - (PSC)"
+          }
+        },
+        {
+          "nom": "CROIX ROUGE COMPETENCE BREST",
+          "villes": [
+            "Brest"
+          ],
+          "lieux": [
+            {
+              "departement": "29",
+              "ville": "Brest"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/06_26199198F/06_2216889S/2216889S",
+            "site": null,
+            "nom_catalogue": "CROIX ROUGE COMPETENCE BREST",
+            "sessions": 1,
+            "villes": [
+              "Brest"
+            ],
+            "prochaine": null,
+            "permanente": false,
+            "intitule": "Premiers Secours Citoyen - (PSC)"
+          }
+        },
+        {
+          "nom": "ATOUT FORMATION",
+          "villes": [
+            "Vannes"
+          ],
+          "lieux": [
+            {
+              "departement": "56",
+              "ville": "Vannes"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/06_25173094F/06_2023459S/2023459S",
+            "site": null,
+            "nom_catalogue": "ATOUT FORMATION",
+            "sessions": 1,
+            "villes": [
+              "Vannes"
+            ],
+            "prochaine": null,
+            "permanente": false,
+            "intitule": "Premiers secours citoyen - (PSC)"
+          }
+        }
+      ]
     },
     "nouvelle-aquitaine": {
       "code": "75",
@@ -2149,6 +3137,16 @@
             "La Rochelle",
             "Dax"
           ],
+          "lieux": [
+            {
+              "departement": "17",
+              "ville": "La Rochelle"
+            },
+            {
+              "departement": "40",
+              "ville": "Dax"
+            }
+          ],
           "sessions": 9,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=02_202201107173",
           "siret": null,
@@ -2156,7 +3154,102 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/02_202201107173/02_00623567/00623567",
+            "site": null,
+            "nom_catalogue": "AKTIVEO Formation SAS / UMIH Formation SAS",
+            "sessions": 2,
+            "villes": [
+              "La Rochelle",
+              "Dax"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation des loueurs de chambre d'hôte"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "CROIX-ROUGE COMPETENCE - CRFP/PREQUAL",
+          "villes": [
+            "Bègles",
+            "Limoges",
+            "Angoulême",
+            "Rochefort"
+          ],
+          "lieux": [
+            {
+              "departement": "33",
+              "ville": "Bègles"
+            },
+            {
+              "departement": "87",
+              "ville": "Limoges"
+            },
+            {
+              "departement": "16",
+              "ville": "Angoulême"
+            },
+            {
+              "departement": "17",
+              "ville": "Rochefort"
+            }
+          ],
+          "sessions": 4,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/02_201708023465/02_00636228/00636228",
+            "site": null,
+            "nom_catalogue": "CROIX-ROUGE COMPETENCE - CRFP/PREQUAL",
+            "sessions": 4,
+            "villes": [
+              "Bègles",
+              "Limoges",
+              "Angoulême",
+              "Rochefort"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers Secours Citoyen (PSC)"
+          }
+        },
+        {
+          "nom": "UDSP 64",
+          "villes": [
+            "Pau"
+          ],
+          "lieux": [
+            {
+              "departement": "64",
+              "ville": "Pau"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/02_202105090670/02_00721658/00721658",
+            "site": null,
+            "nom_catalogue": "UDSP 64",
+            "sessions": 1,
+            "villes": [
+              "Pau"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Formation Initiale PSC : Prévention et Secours Citoyen"
+          }
         }
       ]
     },
@@ -2387,7 +3480,20 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_625745/15_1074161S/1074161S",
+            "site": null,
+            "nom_catalogue": "CATALYSE",
+            "sessions": 2,
+            "villes": [
+              "Séméac",
+              "Toulouse"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "CEFAQ",
@@ -2612,7 +3718,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_729480/15_1437198/1437198",
+            "site": null,
+            "nom_catalogue": "Formation des Pro - Pour Réussir Objectivement",
+            "sessions": 2,
+            "villes": [
+              "Alès"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Formation spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de restauration commerciale"
+          }
         },
         {
           "nom": "PURPLE CAMPUS",
@@ -2627,7 +3745,29 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_688677/15_1059367S/1059367S",
+            "site": null,
+            "nom_catalogue": "Purple Campus Occitanie",
+            "sessions": 15,
+            "villes": [
+              "Tarbes",
+              "Perpignan",
+              "Marguerittes",
+              "Narbonne",
+              "Montpellier",
+              "Mende",
+              "Mazamet",
+              "Castres",
+              "Carcassonne",
+              "Béziers",
+              "Albi"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Se former à l'hygiène alimentaire en restauration commerciale"
+          }
         },
         {
           "nom": "SARL SOCSA AGROALIMENTAIRE",
@@ -2750,6 +3890,12 @@
           "villes": [
             "Mende"
           ],
+          "lieux": [
+            {
+              "departement": "48",
+              "ville": "Mende"
+            }
+          ],
           "sessions": 9,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=02_202201107173",
           "siret": null,
@@ -2757,13 +3903,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_637361/15_1452693/1452693",
+            "site": null,
+            "nom_catalogue": "AKTIVEO Formation SAS / UMIH Formation SAS",
+            "sessions": 2,
+            "villes": [
+              "Mende"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes - PELCH"
+          }
         },
         {
           "nom": "H & C Conseil _ site de Montpellier",
           "nom_catalogue": "H & C Conseil _ site de Montpellier",
           "villes": [
             "Montpellier"
+          ],
+          "lieux": [
+            {
+              "departement": "34",
+              "ville": "Montpellier"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=15_407563",
@@ -2772,13 +3936,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_407563/15_1422558/1422558",
+            "site": null,
+            "nom_catalogue": "H & C Conseil _ site de Montpellier",
+            "sessions": 1,
+            "villes": [
+              "Montpellier"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Le permis d'exploitation relatif à la formation des loueurs de chambres d'hotes delivrant  des boissons alcooliques"
+          }
         },
         {
           "nom": "H & C Conseil _ site de Perpignan",
           "nom_catalogue": "H & C Conseil _ site de Perpignan",
           "villes": [
             "Cabestany"
+          ],
+          "lieux": [
+            {
+              "departement": "66",
+              "ville": "Cabestany"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=15_407566",
@@ -2787,13 +3969,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_407566/15_1422943/1422943",
+            "site": null,
+            "nom_catalogue": "H & C Conseil _ site de Perpignan",
+            "sessions": 1,
+            "villes": [
+              "Cabestany"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation mention loueur de chambres d'hôtes"
+          }
         },
         {
           "nom": "Académie Lax",
           "nom_catalogue": "Académie Lax",
           "villes": [
             "Perpignan"
+          ],
+          "lieux": [
+            {
+              "departement": "66",
+              "ville": "Perpignan"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=15_440141",
@@ -2802,13 +4002,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_440141/15_1456296/1456296",
+            "site": null,
+            "nom_catalogue": "Académie Lax",
+            "sessions": 2,
+            "villes": [
+              "Perpignan"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "Campus XIIe Avenue",
           "nom_catalogue": "Campus XIIe Avenue",
           "villes": [
             "Rodez"
+          ],
+          "lieux": [
+            {
+              "departement": "12",
+              "ville": "Rodez"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=15_659365",
@@ -2817,13 +4035,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_659365/15_1426167/1426167",
+            "site": null,
+            "nom_catalogue": "Campus XIIe Avenue",
+            "sessions": 2,
+            "villes": [
+              "Rodez"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "Chez Grand Mere",
           "nom_catalogue": "Chez Grand Mere",
           "villes": [
             "Le Perthus"
+          ],
+          "lieux": [
+            {
+              "departement": "66",
+              "ville": "Le Perthus"
+            }
           ],
           "sessions": 1,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=15_26519389F",
@@ -2832,7 +4068,83 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_26519389F/15_989698S/989698S",
+            "site": null,
+            "nom_catalogue": "Chez Grand Mere",
+            "sessions": 1,
+            "villes": [
+              "Le Perthus"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "Centre de Formation Prévention Secourisme Incendie",
+          "villes": [
+            "Montpellier"
+          ],
+          "lieux": [
+            {
+              "departement": "34",
+              "ville": "Montpellier"
+            }
+          ],
+          "sessions": 2,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_560324/15_1087931S/1087931S",
+            "site": null,
+            "nom_catalogue": "Centre de Formation Prévention Secourisme Incendie",
+            "sessions": 2,
+            "villes": [
+              "Montpellier"
+            ],
+            "prochaine": null,
+            "permanente": false,
+            "intitule": "Premiers Secours Citoyen - PSC (ex PSC1)"
+          }
+        },
+        {
+          "nom": "Formapack",
+          "villes": [
+            "Labège"
+          ],
+          "lieux": [
+            {
+              "departement": "31",
+              "ville": "Labège"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": null,
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/15_26559175F/15_1134679S/1134679S",
+            "site": null,
+            "nom_catalogue": "Formapack",
+            "sessions": 1,
+            "villes": [
+              "Labège"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Premiers Secours Citoyen (PSC, anciennement PSC1)"
+          }
         }
       ]
     },
@@ -3032,7 +4344,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_241219691F/03_2795250S/2795250S",
+            "site": null,
+            "nom_catalogue": "Celsius",
+            "sessions": 1,
+            "villes": [
+              "Andrézieux-Bouthéon"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale"
+          }
         },
         {
           "nom": "CENTRE NATIONAL DE FORMATIONS",
@@ -3047,7 +4371,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_2210874F/03_2549569S/2549569S",
+            "site": null,
+            "nom_catalogue": "Centre National de Formations",
+            "sessions": 1,
+            "villes": [
+              "Villars"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale - HACCP"
+          }
         },
         {
           "nom": "CETRA PRO",
@@ -3452,7 +4788,20 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_251263718F/03_2761152S/2761152S",
+            "site": null,
+            "nom_catalogue": "Novalec Sodex Formation",
+            "sessions": 2,
+            "villes": [
+              "Villeurbanne",
+              "Chambéry"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale - Formation spécifique en matière d'hygiène alimentaire adaptée à l'activité des établissements de restauration commerciale"
+          }
         },
         {
           "nom": "OBJECTIF P.E.",
@@ -3497,7 +4846,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_251268817F/03_2300159S/2300159S",
+            "site": null,
+            "nom_catalogue": "Optimiz Consulting",
+            "sessions": 1,
+            "villes": [
+              "Lyon 3e"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale - HACCP"
+          }
         },
         {
           "nom": "OURAGAN FORMATION",
@@ -3617,7 +4978,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_241246874F/03_2454786S/2454786S",
+            "site": null,
+            "nom_catalogue": "H & C Conseil",
+            "sessions": 4,
+            "villes": [
+              "Clermont-Ferrand"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale - HACCP"
+          }
         },
         {
           "nom": "SP FORMATION CONSEIL",
@@ -3662,7 +5035,19 @@
             "hygiene"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_2211579F/03_2586477S/2586477S",
+            "site": null,
+            "nom_catalogue": "TDMR",
+            "sessions": 1,
+            "villes": [
+              "Grenoble"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Hygiène alimentaire dans les établissements de restauration commerciale HACCP"
+          }
         },
         {
           "nom": "TERANA",
@@ -3730,6 +5115,12 @@
           "villes": [
             "Vals-près-le-Puy"
           ],
+          "lieux": [
+            {
+              "departement": "43",
+              "ville": "Vals-près-le-Puy"
+            }
+          ],
           "sessions": 10,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_2100728F",
           "siret": "84289175600012",
@@ -3737,7 +5128,19 @@
             "permis"
           ],
           "type": "Chambre de commerce (CCI)",
-          "mis_en_avant": true
+          "mis_en_avant": true,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_2100728F/03_2505404S/2505404S",
+            "site": null,
+            "nom_catalogue": "CCI Formation Haute-Loire",
+            "sessions": 10,
+            "villes": [
+              "Vals-près-le-Puy"
+            ],
+            "prochaine": "2026-12-17",
+            "permanente": false,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "Asforest",
@@ -3747,6 +5150,20 @@
             "Chambéry",
             "Annecy"
           ],
+          "lieux": [
+            {
+              "departement": "69",
+              "ville": "Lyon 2e"
+            },
+            {
+              "departement": "73",
+              "ville": "Chambéry"
+            },
+            {
+              "departement": "74",
+              "ville": "Annecy"
+            }
+          ],
           "sessions": 4,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_251301825F",
           "siret": null,
@@ -3754,7 +5171,21 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_251301825F/03_2492726S/2492726S",
+            "site": null,
+            "nom_catalogue": "Asforest",
+            "sessions": 3,
+            "villes": [
+              "Lyon 2e",
+              "Chambéry",
+              "Annecy"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "CHAMBRE DE COMMERCE ET D'INDUSTRIE DE LA SAVOIE",
@@ -3763,6 +5194,16 @@
             "Le Bourget-du-Lac",
             "Albertville"
           ],
+          "lieux": [
+            {
+              "departement": "73",
+              "ville": "Le Bourget-du-Lac"
+            },
+            {
+              "departement": "73",
+              "ville": "Albertville"
+            }
+          ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_251265511F",
           "siret": "18733001400072",
@@ -3770,13 +5211,32 @@
             "permis"
           ],
           "type": "Chambre de commerce (CCI)",
-          "mis_en_avant": true
+          "mis_en_avant": true,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_251265511F/03_2673236S/2673236S",
+            "site": null,
+            "nom_catalogue": "Chambre De Commerce Et D'Industrie De La Savoie",
+            "sessions": 2,
+            "villes": [
+              "Le Bourget-du-Lac",
+              "Albertville"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "OAF SASU",
           "nom_catalogue": "OAF SASU",
           "villes": [
             "Lyon 9e"
+          ],
+          "lieux": [
+            {
+              "departement": "69",
+              "ville": "Lyon 9e"
+            }
           ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_231170163F",
@@ -3785,13 +5245,31 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_231170163F/03_2445848S/2445848S",
+            "site": null,
+            "nom_catalogue": "OAF SASU",
+            "sessions": 2,
+            "villes": [
+              "Lyon 9e"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes"
+          }
         },
         {
           "nom": "Objectif PE (OPE)",
           "nom_catalogue": "Objectif PE (OPE)",
           "villes": [
             "Lyon 3e"
+          ],
+          "lieux": [
+            {
+              "departement": "69",
+              "ville": "Lyon 3e"
+            }
           ],
           "sessions": 1,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=03_241242837F",
@@ -3800,7 +5278,52 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_241242837F/03_2557323S/2557323S",
+            "site": null,
+            "nom_catalogue": "Objectif PE (OPE)",
+            "sessions": 1,
+            "villes": [
+              "Lyon 3e"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation pour les loueurs de chambres d'hôtes - Table d'hôtes"
+          }
+        }
+      ],
+      "psc": [
+        {
+          "nom": "Croix-Rouge Compétence Auvergne-Rhône-Alpes",
+          "villes": [
+            "Saint-Étienne"
+          ],
+          "lieux": [
+            {
+              "departement": "42",
+              "ville": "Saint-Étienne"
+            }
+          ],
+          "sessions": 1,
+          "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243",
+          "siret": null,
+          "type": "Association ou service de secours",
+          "formations": [
+            "psc"
+          ],
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/03_261365603F/03_2848681S/2848681S",
+            "site": null,
+            "nom_catalogue": "Croix-Rouge Compétence Auvergne-Rhône-Alpes",
+            "sessions": 1,
+            "villes": [
+              "Saint-Étienne"
+            ],
+            "prochaine": "2027-01-01",
+            "permanente": true,
+            "intitule": "Premiers secours citoyen"
+          }
         }
       ]
     },
@@ -4449,6 +5972,16 @@
             "Avignon",
             "Toulon"
           ],
+          "lieux": [
+            {
+              "departement": "84",
+              "ville": "Avignon"
+            },
+            {
+              "departement": "83",
+              "ville": "Toulon"
+            }
+          ],
           "sessions": 2,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=24_150926",
           "siret": null,
@@ -4456,9 +5989,23 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/24_150926/24_1380727/451543",
+            "site": null,
+            "nom_catalogue": "Umih formation",
+            "sessions": 2,
+            "villes": [
+              "Avignon",
+              "Toulon"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation mention loueur de chambres d'hôtes"
+          }
         }
-      ]
+      ],
+      "psc": []
     },
     "corse": {
       "code": "94",
@@ -4577,6 +6124,24 @@
             "Ajaccio",
             "Bonifacio"
           ],
+          "lieux": [
+            {
+              "departement": "2B",
+              "ville": "Lucciana"
+            },
+            {
+              "departement": "2B",
+              "ville": "Bastia"
+            },
+            {
+              "departement": "2A",
+              "ville": "Ajaccio"
+            },
+            {
+              "departement": "2A",
+              "ville": "Bonifacio"
+            }
+          ],
           "sessions": 4,
           "fiche": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/?q=09_94F2602315",
           "siret": null,
@@ -4584,9 +6149,25 @@
             "permis"
           ],
           "type": null,
-          "mis_en_avant": false
+          "mis_en_avant": false,
+          "carif": {
+            "url": "https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/09_94F2602315/09_94F2602315/1888400",
+            "site": null,
+            "nom_catalogue": "FORMATION SPECIFIQUE FS",
+            "sessions": 4,
+            "villes": [
+              "Lucciana",
+              "Bastia",
+              "Ajaccio",
+              "Bonifacio"
+            ],
+            "prochaine": null,
+            "permanente": true,
+            "intitule": "Permis d'exploitation d'un débit de boissons"
+          }
         }
-      ]
+      ],
+      "psc": []
     }
   }
 }

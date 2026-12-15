@@ -63,7 +63,9 @@ Jason Marinho est un expert en location courte durée (LCD) basé en France. Il 
 
 - [Formations obligatoires pour hôtes](https://guidhote.fr/formations-obligatoires-hote): Permis d'exploitation, hygiène pour la table d'hôtes, premiers secours, incendie : ce qui est obligatoire, durée, validité, sources officielles
 - [Permis d'exploitation chambres d'hôtes](https://guidhote.fr/formations-obligatoires-hote/permis-exploitation-chambres-hotes): Formation de 7 heures, valable 10 ans, obligatoire pour servir de l'alcool en chambres d'hôtes
-- Centres de formation par région (organismes autorisés pour la formation hygiène par arrêté du préfet de région, organismes du permis d'exploitation chambres d'hôtes au catalogue des Carif-Oref, notes Google) : https://guidhote.fr/formations-obligatoires-hote/<région>, par exemple [Occitanie](https://guidhote.fr/formations-obligatoires-hote/occitanie) et [Île-de-France](https://guidhote.fr/formations-obligatoires-hote/ile-de-france)
+- [Payer sa formation avec le CPF](https://guidhote.fr/formations-obligatoires-hote/financer-avec-le-cpf): droits (500 € par an, 5 000 € au plus), participation de 150 €, retraite, d'après service-public.gouv.fr
+- [Fonds d'assurance formation](https://guidhote.fr/formations-obligatoires-hote/fonds-assurance-formation): Agefice, FAFCEA, Vivéa, FIF-PL selon le code NAF, contribution à la formation professionnelle, demande 1 mois avant
+- Centres de formation par région (organismes autorisés pour la formation hygiène par arrêté du préfet de région, organismes du permis d'exploitation et des premiers secours au catalogue des Carif-Oref, une fiche par centre avec le lien vers ses sessions) : https://guidhote.fr/formations-obligatoires-hote/<région>, par exemple [Occitanie](https://guidhote.fr/formations-obligatoires-hote/occitanie) et [Île-de-France](https://guidhote.fr/formations-obligatoires-hote/ile-de-france)
 - [Gabarits de messages](https://guidhote.fr/services/gabarits-messages): Templates de messages pour hôtes (check-in, check-out, relances...)
 
 ## Simulateurs gratuits

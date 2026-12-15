@@ -84,9 +84,57 @@ for (const rg of regionsGeo) {
   for (const c of centres) marquer(c, permisSirets.has(c.siret) || permisNoms.has(cleNom(c.nom)))
   const sources = [...new Set(centres.map(c => c.source).filter(Boolean))].map(u => ({ url: u, date: dateDe(u, libelles.get(u) || ''), page: h.source?.page || null }))
   const deps = new Set(rg.deps)
-  const orgPermis = permis.organismes.filter(o => !o.personne_physique && !PERSONNES.has(o.siret) && o.lieux.some(l => deps.has(l.departement))).map(o => ({ nom: o.nom_officiel || o.nom, nom_catalogue: o.nom, villes: o.lieux.filter(l => deps.has(l.departement)).map(l => l.ville).filter(Boolean), sessions: o.sessions, fiche: o.formations[0]?.fiche || permis.source.url, siret: o.siret || null, formations: ['permis'] }))
+  const orgPermis = permis.organismes.filter(o => !o.personne_physique && !PERSONNES.has(o.siret) && o.lieux.some(l => deps.has(l.departement))).map(o => ({ nom: o.nom_officiel || o.nom, nom_catalogue: o.nom, villes: o.lieux.filter(l => deps.has(l.departement)).map(l => l.ville).filter(Boolean), lieux: o.lieux.filter(l => deps.has(l.departement)), sessions: o.sessions, fiche: o.formations[0]?.fiche || permis.source.url, siret: o.siret || null, formations: ['permis'] }))
   for (const o of orgPermis) marquer(o, centres.some(c => (o.siret && c.siret === o.siret) || cleNom(c.nom) === cleNom(o.nom) || cleNom(c.nom) === cleNom(o.nom_catalogue)))
   sortie.regions[s] = { code: rg.code, nom: rg.nom, deps: rg.deps, hygiene: centres.sort((a, b) => (b.mis_en_avant - a.mis_en_avant) || a.nom.localeCompare(b.nom, 'fr')), sources_hygiene: sources, page_draaf: h.source?.page || null, permis: orgPermis }
 }
+// ── Sessions déclarées au catalogue public des Carif-Oref (relevé par région du 14/12/2026 :
+// scripts/centres-carif-regions.cjs, centres-carif.mjs, centres-carif-pages.cjs). Donne à chaque
+// organisme le lien direct vers sa formation, ses lieux et ses prochaines dates.
+const carif = n => { try { return JSON.parse(readFileSync(path.join(ROOT, 'data/centres-formation', `carif-${n}.json`), 'utf8')) } catch { return null } }
+const auj = new Date().toISOString().slice(0, 10)
+const iso = d => { const m = String(d || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : '' }
+const sessionsDe = (o, deps) => {
+  const lieux = o.lieux.filter(l => !deps || deps.has(l.departement))
+  const futures = o.offres.filter(x => iso(x.fin) >= auj)
+  const prochaine = futures.map(x => iso(x.debut)).filter(d => d >= auj).sort()[0] || null
+  const permanente = futures.some(x => iso(x.debut) < auj || (Date.parse(iso(x.fin)) - Date.parse(iso(x.debut))) > 90 * 864e5)
+  // Lien de la session sur le site des Carif-Oref : /formations/sessions/<formation>/<action>/<session>
+  // (forme relevée sur la page de résultats le 14/12/2026), session à venir ou en cours d'abord
+  const best = futures.sort((x, y) => iso(x.debut).localeCompare(iso(y.debut)))[0] || o.offres[0]
+  const url = best?.form && best?.action && best?.session ? `https://www.intercariforef.org/outils/recherche-offreinfo/formations/sessions/${best.form}/${best.action}/${best.session}` : null
+  return { url, site: o.site || null, nom_catalogue: o.nom, sessions: o.sessions, villes: [...new Set(lieux.map(l => l.ville).filter(Boolean))], prochaine, permanente, intitule: o.offres[0]?.titre || null }
+}
+const STOP = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'formation', 'formations', 'centre', 'sas', 'sarl', 'sasu', 'eurl', 'sa', 'au', 'aux', 'pour', 'france'])
+const toks = n => new Set((n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 1 && !STOP.has(w)))
+function proche(a, b) {
+  const A = toks(a), B = toks(b)
+  const commun = [...A].filter(w => B.has(w))
+  return A.size > 0 && B.size > 0 && (2 * commun.length) / (A.size + B.size) >= 0.7 && commun.join('').length >= 4
+}
+const regionDe = nom => slug(nom.replace(/ d Azur$/, ' d’Azur'))
+const cH = carif(116399), cP = carif(87833), cS = carif(118243)
+let lies = 0
+const journal = []
+for (const [s, r] of Object.entries(sortie.regions)) {
+  const deps = new Set(r.deps)
+  for (const c of r.hygiene) {
+    const o = (cH?.organismes || []).find(x => x.lieux.some(l => l.departement === c.departement) && proche(c.nom, x.nom))
+    if (o) { c.carif = sessionsDe(o, deps); lies++; journal.push(`${c.nom} = ${o.nom}`) }
+  }
+  for (const p of r.permis) {
+    const o = (cP?.organismes || []).find(x => slug(x.nom) === slug(p.nom_catalogue) && x.lieux.some(l => deps.has(l.departement)))
+    if (o) p.carif = sessionsDe(o, deps)
+  }
+  // Premiers secours citoyen (Certif Info 118243) : seulement les offres qui sont bien la
+  // formation PSC (pas les cursus longs qui l'incluent comme module)
+  r.psc = (cS?.organismes || []).filter(o => o.lieux.some(l => deps.has(l.departement)) && o.offres.some(x => /secours/i.test(x.titre))).map(o => {
+    const sx = sessionsDe(o, deps)
+    return { nom: o.nom, villes: sx.villes, lieux: o.lieux.filter(l => deps.has(l.departement)), sessions: o.sessions, fiche: o.offre_url || `https://www.intercariforef.org/outils/recherche-offreinfo/formations/?certifinfo=118243`, siret: null, type: typeDe(o.nom) || (/croix.rouge|protection civile|secours|udsp|pompiers/i.test(o.nom) ? 'Association ou service de secours' : null), formations: ['psc'], carif: sx }
+  })
+}
+sortie.sources_generales.carif_releve = { date: cS?.releve || null, psc: cS?.source || null, hygiene: cH?.source || null }
+writeFileSync('/tmp/claude-0/s/216618187575/scratchpad/rapprochements.txt', journal.join('\n') + '\n')
+console.log(`Carif : ${lies} centres hygiène reliés à leurs sessions, ${Object.values(sortie.regions).reduce((a, r) => a + r.psc.length, 0)} organismes premiers secours`)
 writeFileSync(path.join(ROOT, 'data/centres-formation/publication.json'), JSON.stringify(sortie, null, 2) + '\n')
-for (const [s, r] of Object.entries(sortie.regions)) console.log(`${s} : ${r.hygiene.length} hygiène (${r.hygiene.filter(c => c.mis_en_avant).length} en avant), ${r.permis.length} permis, sources ${r.sources_hygiene.map(x => x.date).join(' / ')}`)
+for (const [s, r] of Object.entries(sortie.regions)) console.log(`${s} : ${r.psc.length} psc, ${r.hygiene.length} hygiène (${r.hygiene.filter(c => c.mis_en_avant).length} en avant), ${r.permis.length} permis, sources ${r.sources_hygiene.map(x => x.date).join(' / ')}`)

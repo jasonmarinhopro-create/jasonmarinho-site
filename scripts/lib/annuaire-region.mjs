@@ -125,7 +125,7 @@ export function carteSvg(regionCode, depCode, villes, kind, counts) {
   return `<svg viewBox="-10 -10 ${W + 20} ${H + 20}" style="width:100%;height:auto;display:block" role="img" aria-label="Carte : ${esc(reg.nom)} et ses villes">`
     + shapes.map(({ d, pts: r }) => `<path d="M${r.map(P).join('L')}Z" fill="${d.code === depCode ? '#C9E3D6' : '#EAF2EE'}" stroke="#004C3F" stroke-opacity="${d.code === depCode ? '.7' : '.3'}" stroke-width="${d.code === depCode ? 1.6 : 1}"/>`).join('')
     + pts.map(({ v, xy: [x, y], n }) => {
-      const gauche = pts.some(o => o.v !== v && o.xy[0] > x && o.xy[0] - x < 70 && Math.abs(o.xy[1] - y) < 20)
+      const gauche = x > W - 150 || pts.some(o => o.v !== v && o.xy[0] > x && o.xy[0] - x < 70 && Math.abs(o.xy[1] - y) < 20)
       return `<a href="${v.pages[kind]}"><circle cx="${x}" cy="${y}" r="${n ? 9 : 6}" fill="#004C3F"/>`
         + (n ? `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-family="Outfit,Outfit Fallback,sans-serif" font-size="10" font-weight="700" fill="#FFD56B">${n}</text>` : `<circle cx="${x}" cy="${y}" r="2.5" fill="#FFD56B"/>`)
         + `<text x="${gauche ? x - 13 : x + 13}" y="${y + 5}" text-anchor="${gauche ? 'end' : 'start'}" font-family="Outfit,Outfit Fallback,sans-serif" font-size="15" font-weight="600" fill="#0F1A0D" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(v.nom)}</text></a>`
