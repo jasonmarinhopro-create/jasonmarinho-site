@@ -66,6 +66,8 @@ jobs:
         run: node scripts/inject-desc-villes.mjs --check
       - name: Titres des pages de ville retravaillées à jour
         run: node scripts/inject-seo-villes-cibles.mjs --check
+      - name: Blocs pratiques des pages de ville à jour
+        run: node scripts/inject-pratique-villes.mjs --check
       - name: Quartiers des pages photographe et ménage à jour
         run: node scripts/inject-quartiers-villes.mjs --check
       - name: FAQ des pages photographe et ménage à jour
