@@ -71,4 +71,111 @@ export const PRATIQUE = {
     ],
     verifie: 'décembre 2026',
   },
+  'menage-lcd-paris': {
+    label: 'Tri et déchets à Paris',
+    titre: 'Le tri des déchets <em>à Paris</em>, ce que ton équipe doit savoir',
+    intro: 'Le dernier geste d’un turnover, c’est vider les poubelles. À Paris, chaque immeuble a ses bacs de couleur, et un voyageur de passage ne sait pas lequel prendre : c’est à toi et à ton équipe de ménage de rattraper le tri.',
+    cartes: [
+      { icone: 'recycle', titre: 'Bac jaune', html: 'Tous les <strong>papiers et emballages</strong>, bien vidés et <strong>en vrac</strong>. Pas besoin de les laver, les bouchons et couvercles sont acceptés.' },
+      { icone: 'wine', titre: 'Bac blanc ou colonne à verre', html: 'Bouteilles, bocaux et pots en verre, bien vidés, sans les laver, <strong>en vrac et pas dans un sac</strong>. Pas de bac blanc dans l’immeuble : Paris compte <strong>plus de 1 000 colonnes à verre</strong>, une tous les 150 m. Verres à boire, vaisselle et miroirs n’y vont pas.' },
+      { icone: 'trash', titre: 'Borne marron, bac vert ou gris', html: 'Déchets alimentaires dans la <strong>borne marron</strong>. Tout le reste dans le <strong>bac vert ou gris</strong>, dans un sac fermé. Un dépôt sur le trottoir est interdit et puni d’une amende de <strong>135 à 1 500 euros</strong> ; pour un objet encombrant, la Ville propose une <strong>collecte gratuite au pied de l’immeuble</strong>, sur rendez-vous (paris.fr ou le 39 75).' },
+    ],
+    conseilsTitre: 'Ce que ça change pour le ménage à Paris',
+    conseils: [
+      '<strong>Repérer les bacs une fois pour toutes :</strong> local poubelles, cour ou rue, chaque immeuble est différent. Note dans tes consignes où se trouvent le bac jaune, le bac blanc ou la colonne à verre la plus proche.',
+      '<strong>Les bouteilles, pas dans un sac :</strong> un sac de bouteilles vides se vide en vrac dans le bac blanc ou la colonne. Ça fait partie du turnover, à prévoir dans le temps facturé.',
+      '<strong>Un vieux matelas ou un appareil en panne :</strong> jamais sur le trottoir. Prends rendez-vous pour la collecte gratuite des encombrants ou passe par une déchèterie avant le prochain check-in.',
+    ],
+    modele: 'Pour le tri : papiers et emballages vides en vrac dans le bac jaune, bouteilles et bocaux en verre dans le bac blanc ou la colonne à verre (sans sac), restes de repas dans la borne marron si l’immeuble en a une, le reste dans le bac vert ou gris. Merci de ton aide !',
+    sources: [
+      { label: 'Ville de Paris : guide du tri', url: 'https://cdn.paris.fr/paris/2025/02/25/guidedutri-2024-hd-roh2.pdf' },
+    ],
+    verifie: 'décembre 2026',
+  },
+  'menage-lcd-marseille': {
+    label: 'Tri et déchets à Marseille',
+    titre: 'Le tri des déchets <em>à Marseille</em>, ce que ton équipe doit savoir',
+    intro: 'Le dernier geste d’un turnover, c’est vider les poubelles. La Métropole Aix-Marseille-Provence a simplifié le tri, mais un voyageur de passage ne connaît pas les règles : c’est à toi et à ton équipe de ménage de rattraper le tri.',
+    cartes: [
+      { icone: 'recycle', titre: 'Emballages et papiers', html: 'Tous les emballages (bouteilles, pots, barquettes, films, sachets, cartons, briques) et les papiers dans les <strong>points de collecte jaunes</strong> : <strong>en vrac, bien vidés, pliés ou compactés, sans les rincer</strong>.' },
+      { icone: 'wine', titre: 'Le verre', html: 'Bouteilles, pots, bocaux et flacons en verre : <strong>bien vidés, sans couvercle</strong>, sans les rincer, dans les points de collecte du verre. Vaisselle et verres à boire vont avec les ordures ménagères.' },
+      { icone: 'trash', titre: 'Ordures et restes de repas', html: 'Ordures ménagères <strong>dans des sacs fermés de 30 litres maximum</strong>, bac à sortir <strong>après 19 h</strong>. Restes de repas et petits déchets verts : borne déchets alimentaires ou composteur, selon le type de logement.' },
+    ],
+    conseilsTitre: 'Ce que ça change pour le ménage à Marseille',
+    conseils: [
+      '<strong>Le bon horaire :</strong> un bac sorti trop tôt après un check-out du matin attend toute la journée dans la rue. L’équipe le laisse au local et le sort après 19 h, ou le confie au gardien.',
+      '<strong>Des sacs de 30 litres :</strong> prévois-en dans le logement. Un grand sac de 50 ou 100 litres plein après un séjour en famille ne respecte pas la règle.',
+      '<strong>Les bouteilles de l’été :</strong> en haute saison, le passage au point verre fait partie du turnover, à prévoir dans le temps facturé.',
+    ],
+    modele: 'Pour le tri : emballages et papiers en vrac et bien vidés dans le bac jaune, bouteilles et bocaux sans couvercle au point de collecte du verre, le reste dans un sac fermé de 30 litres maximum. Merci de ton aide !',
+    sources: [
+      { label: 'Métropole Aix-Marseille-Provence : mémo du tri 2025', url: 'https://dechets.ampmetropole.fr/wp-content/uploads/2025/09/2025_2.3_02_r3flexe_flyer_memo-tri-illustration_BD.pdf' },
+    ],
+    verifie: 'décembre 2026',
+  },
+  'menage-lcd-bordeaux': {
+    label: 'Tri et déchets à Bordeaux',
+    titre: 'Le tri des déchets <em>à Bordeaux</em>, ce que ton équipe doit savoir',
+    intro: 'Le dernier geste d’un turnover, c’est vider les poubelles. À Bordeaux, la poubelle de tri est verte ou jaune et le verre a ses propres bornes : un voyageur de passage ne le sait pas, c’est à toi et à ton équipe de ménage de rattraper le tri.',
+    cartes: [
+      { icone: 'recycle', titre: 'Poubelle verte ou jaune', html: 'Tous les <strong>papiers et emballages</strong> (carton, métal, plastique) : <strong>vidés, non lavés, avec leur bouchon et surtout en vrac</strong>, pas dans un sac.' },
+      { icone: 'wine', titre: 'Le verre', html: 'Bouteilles, pots et bocaux dans les <strong>bornes à verre bleues ou vertes</strong>. La vaisselle et le verre cassé vont dans la poubelle noire.' },
+      { icone: 'trash', titre: 'Poubelle noire et encombrants', html: 'Le reste en sacs dans la <strong>poubelle noire</strong>. Encombrants et gros déchets : les <strong>centres de recyclage</strong> de la Métropole. Une question : le numéro vert déchets <strong>0800 22 21 20</strong>.' },
+    ],
+    conseilsTitre: 'Ce que ça change pour le ménage à Bordeaux',
+    conseils: [
+      '<strong>Vider les sacs de tri en vrac :</strong> beaucoup de voyageurs mettent leurs emballages dans un sac fermé. L’équipe les vide dans la poubelle verte ou jaune, sinon le sac part avec les déchets refusés.',
+      '<strong>Les bouteilles après les grosses semaines :</strong> le passage à la borne à verre fait partie du turnover, à prévoir dans le temps facturé.',
+      '<strong>Un meuble ou un électroménager à remplacer :</strong> direction le centre de recyclage, à organiser avec ton équipe avant le prochain check-in.',
+    ],
+    modele: 'Pour le tri : papiers et emballages vides en vrac dans la poubelle verte ou jaune (pas dans un sac), bouteilles et bocaux dans la borne à verre, le reste en sac dans la poubelle noire. Merci de ton aide !',
+    sources: [
+      { label: 'Ville de Bordeaux : la collecte des poubelles', url: 'https://www.bordeaux.fr/tout-ce-quil-faut-savoir-sur-la-collecte-des-poubelles-a-bordeaux' },
+      { label: 'Bordeaux Métropole : guide du nouvel habitant 2026', url: 'https://www.bordeaux-metropole.fr/sites/MET-BXMETRO-DRUPAL/files/2026-07/guide_nouvel_habitant_03072026.pdf' },
+    ],
+    verifie: 'décembre 2026',
+  },
+  'menage-lcd-nantes': {
+    label: 'Tri et déchets à Nantes',
+    titre: 'Le tri des déchets <em>à Nantes</em>, ce que ton équipe doit savoir',
+    intro: 'Le dernier geste d’un turnover, c’est vider les poubelles. Piège nantais : le bac bleu n’est pas celui du tri, c’est celui des ordures ménagères. Un voyageur de passage ne peut pas le deviner, c’est à toi et à ton équipe de ménage de rattraper le tri.',
+    cartes: [
+      { icone: 'recycle', titre: 'Bac jaune : le recyclable', html: 'Depuis 2021, <strong>tous les emballages</strong> vont dans le bac jaune dans les 24 communes de la métropole : flacons, pots de yaourt, barquettes, films, boîtes, canettes, capsules, ainsi que les papiers, journaux et cartons.' },
+      { icone: 'trash', titre: 'Bac bleu : les ordures', html: 'Le <strong>bac bleu reçoit les déchets ménagers</strong> : papier absorbant, cotons-tiges, couches, vaisselle jetable, rasoirs, litière. Restes de repas, épluchures et marc de café : <strong>composteur</strong>.' },
+      { icone: 'wine', titre: 'Le verre, en journée', html: 'Bouteilles, pots, bocaux et flacons dans les <strong>colonnes à verre</strong>. Par respect pour le voisinage, le dépôt est autorisé <strong>entre 8 h et 21 h</strong>.' },
+    ],
+    conseilsTitre: 'Ce que ça change pour le ménage à Nantes',
+    conseils: [
+      '<strong>Expliquer le bac bleu :</strong> dans la plupart des villes, le bleu sert au tri. À Nantes, c’est l’inverse. Une phrase dans le livret d’accueil évite que les emballages finissent avec les ordures.',
+      '<strong>Le verre avant 21 h :</strong> un check-out tardif ou un ménage du soir ne permet pas toujours de passer à la colonne. L’équipe garde les bouteilles et les dépose au passage suivant, en journée.',
+      '<strong>Les gros cartons :</strong> les cartons de livraison volumineux vont en déchèterie, pas dans le bac jaune.',
+    ],
+    modele: 'Pour le tri : à Nantes, le bac jaune est pour tous les emballages et les papiers, le bac bleu pour les ordures ménagères. Les bouteilles et bocaux vont dans la colonne à verre, entre 8 h et 21 h. Merci de ton aide !',
+    sources: [
+      { label: 'Nantes Métropole : trier ses déchets chez soi', url: 'https://metropole.nantes.fr/mes-services-mon-quotidien/trier-ses-dechets-chez-soi' },
+    ],
+    verifie: 'décembre 2026',
+  },
+  'menage-lcd-montpellier': {
+    label: 'Tri et déchets à Montpellier',
+    titre: 'Le tri des déchets <em>à Montpellier</em>, ce que ton équipe doit savoir',
+    intro: 'Le dernier geste d’un turnover, c’est vider les poubelles. La Métropole de Montpellier trie en quatre flux, avec un bac qui change pour les biodéchets : un voyageur de passage ne le sait pas, c’est à toi et à ton équipe de ménage de rattraper le tri.',
+    cartes: [
+      { icone: 'recycle', titre: 'Emballages et papiers', html: 'Tous les emballages et tous les papiers <strong>en vrac</strong> dans le sac jaune, le bac jaune ou les <strong>points d’apport volontaire jaunes</strong>, vidés mais sans les rincer. Des emballages emboîtés ne se séparent plus au centre de tri.' },
+      { icone: 'wine', titre: 'Le verre', html: 'Bouteilles, pots et bocaux, <strong>sans bouchon</strong>, vidés sans les rincer, dans les <strong>points d’apport volontaire verts</strong>. Verres de table, vaisselle et vitrage vont dans le bac gris.' },
+      { icone: 'trash', titre: 'Biodéchets et bac gris', html: 'Les biodéchets : le <strong>bac orange est progressivement remplacé par le bac brun</strong> et les points d’apport biodéchets. Le reste dans le <strong>bac gris</strong>. Encombrants : l’une des <strong>20 déchèteries</strong> de la Métropole. Numéro gratuit : <strong>0 800 88 11 77</strong>.' },
+    ],
+    conseilsTitre: 'Ce que ça change pour le ménage à Montpellier',
+    conseils: [
+      '<strong>Le bac des biodéchets change :</strong> orange ou brun selon le quartier. Vérifie celui de l’immeuble et écris-le dans tes consignes, l’équipe et les voyageurs gagnent du temps.',
+      '<strong>Vider les sacs de tri en vrac :</strong> un sac fermé d’emballages dans le bac jaune risque de partir avec les refus. L’équipe le vide en vrac.',
+      '<strong>Les bouteilles de l’été :</strong> en haute saison, le passage au point verre fait partie du turnover, à prévoir dans le temps facturé.',
+    ],
+    modele: 'Pour le tri : emballages et papiers en vrac dans le bac jaune, bouteilles et bocaux sans bouchon au point verre, restes de repas dans le bac des biodéchets de l’immeuble, le reste dans le bac gris. Merci de ton aide !',
+    sources: [
+      { label: 'Ville de Montpellier : mémo du tri', url: 'https://www.montpellier.fr/sites/default/files/2024-12/memo_du_tri.pdf' },
+      { label: 'Montpellier Méditerranée Métropole : guide du tri', url: 'https://montpellier.fr/sites/default/files/2025-01/GUIDE%20DU%20TRI.pdf' },
+    ],
+    verifie: 'décembre 2026',
+  },
 }
