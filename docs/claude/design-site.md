@@ -45,3 +45,19 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 ## Vérifier avant de pousser
 
 Captures à **1920, 1280 et 390 px** (pleine page et écran par écran), aucun défilement de côté (`scrollWidth` égal à la largeur), contenu visible jusqu'en bas, outils interactifs cliqués une fois sans erreur.
+
+## Règle de mise en page commune (15/12/2026)
+
+Jason : « une seule règle de mise en page pour tout le site », avec les **pages ménage par ville** comme référence (`menage-lcd-nantes`), l'accueil pour le reste (couleurs, cartes, polices). Exemple du problème : `devenir-hote-airbnb-rouen` avait le fil d'Ariane à 18 px sous le menu (caché sous le menu sur téléphone), et un en-tête plus à gauche que le corps (en-tête 1 100 px avec marges dehors, corps 1 100 px avec marges dedans : 60 px d'écart).
+
+**Mesures (toutes les pages intérieures)** : variables dans `/mise-en-page.css`.
+- Conteneur : `max-width:1100px`, marges de côté `clamp(20px,5vw,48px)` comprises (texte de 1 004 px à 1 920 px). En-tête et corps dans le **même** conteneur : même bord gauche (458 px à 1 920, 138 px à 1 280, 20 px à 390).
+- Place du menu : `body{padding-top:64px}` (nav.js prolonge le premier bandeau jusqu'en haut). Fil d'Ariane à 72 px sous le menu à 1 920 et 1 280, 48 px à 390.
+- Bandeau d'en-tête : `padding:clamp(48px,7vw,80px) 0 clamp(44px,6vw,64px)`. Sections : `clamp(44px,6vw,68px)` en haut et en bas, fin trait `rgba(0,76,63,.09)` entre deux sections sur même fond.
+- Titres : h1 Fraunces 400 `clamp(30px,4.5vw,48px)`, h2 Fraunces 400 `clamp(22px,2.8vw,30px)`. Paragraphes 15 px, interligne 1,8, largeur de lecture 760 px au plus.
+
+**Comment l'appliquer** : jamais en recopiant le CSS dans une page. `node scripts/inject-mise-en-page.mjs` relie les pages de chaque famille activée (`FAMILLES`) à `/mise-en-page.css?v=<empreinte>` (dernière ligne du `<head>`, `data-mep`) et pose `class="pg pg-<famille>"` sur `<body>` ; `--seul=<dossier>` pour une page, `--check` pour la CI. Les règles propres à une famille (ses noms de classes : `.hero-in`, `main`…) vivent dans `/mise-en-page.css`, préfixées par `body.pg-<famille>`. Relancer après tout générateur qui réécrit ces pages.
+
+**État** : page pilote `devenir-hote-airbnb-rouen` (famille `guide`) mesurée identique à `menage-lcd-nantes` à 1 920 / 1 280 / 390 px, en attente de l'accord de Jason avant les autres familles.
+
+**Écarts relevés le 15/12/2026** (bord gauche du h1 / du corps à 1 920 px, largeur du texte, fil d'Ariane sous le menu) : ménage, photographe, dépannage 458/458, 1 004, 72 (référence) ; guides devenir-hôte 410/470, 980-1 100, 18 (-16 sur téléphone) ; régions 458/450, 1 020, 72 ; accueil et formations obligatoires 380, 1 160, 64 ; services, partenaires, calculateurs 470, 980, sans fil ou 112 ; pour-qui, SOS hôte, qui suis-je 420, 1 080, 112 ; comparatifs 400/476, 1 120, 90 ; annuaires 450/479, 1 020 ; lexique 500/560, 920/800, 88 ; articles du blog 580/410, 760/640 ; pages légales 620, 680. Titres h1 de 42 à 64 px, h2 de 20 à 46 px selon la famille.

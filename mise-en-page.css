@@ -1,0 +1,33 @@
+/* Mise en page commune du site (15/12/2026, Jason : « une seule règle de mise en page pour
+   tout le site »). Modèle : les pages ménage par ville (menage-lcd-nantes). Règle écrite dans
+   docs/claude/design-site.md, « Règle de mise en page commune ».
+   Chargée en dernier dans le <head> par scripts/inject-mise-en-page.mjs, qui pose aussi sur
+   <body> la classe pg et celle de la famille (pg-guide…). Les règles d'une famille ne
+   s'appliquent qu'à ses pages : rien ne change sur une page sans ces classes. */
+:root{
+  --pg-max:1100px;                    /* largeur du conteneur, marges de côté comprises */
+  --pg-px:clamp(20px,5vw,48px);       /* marge de côté du conteneur */
+  --pg-nav:64px;                      /* place du menu au-dessus du premier bandeau */
+  --pg-hero-t:clamp(48px,7vw,80px);   /* haut du bandeau d'en-tête (sous la place du menu) */
+  --pg-hero-b:clamp(44px,6vw,64px);   /* bas du bandeau d'en-tête */
+  --pg-sec:clamp(44px,6vw,68px);      /* haut et bas de chaque section */
+  --pg-txt:760px;                     /* largeur de lecture d'un paragraphe */
+  --pg-h1:clamp(30px,4.5vw,48px);
+  --pg-h2:clamp(22px,2.8vw,30px);
+  --pg-line:1px solid rgba(0,76,63,.09);
+}
+
+/* Toutes les pages : le premier bandeau commence sous le menu (nav.js le prolonge jusqu'en haut) */
+body.pg{padding-top:var(--pg-nav)}
+
+/* Guides « Devenir hôte » par ville (devenir-hote-airbnb-*) : en-tête et corps dans le même
+   conteneur, donc le même bord gauche ; espacements et titres des pages ménage. */
+body.pg-guide .hero{padding:var(--pg-hero-t) 0 var(--pg-hero-b);margin:0}
+body.pg-guide .hero-in{max-width:var(--pg-max);margin:0 auto;padding:0 var(--pg-px)}
+body.pg-guide .breadcrumb{margin-bottom:22px}
+body.pg-guide .hero h1{font-size:var(--pg-h1);font-weight:400;line-height:1.1;letter-spacing:-.5px;margin:0 0 16px}
+body.pg-guide main{max-width:var(--pg-max);margin:0 auto;padding:0 var(--pg-px) var(--pg-sec)}
+body.pg-guide main>section[id]{margin:0;padding:var(--pg-sec) 0}
+body.pg-guide main>section[id]~section[id]{border-top:var(--pg-line)}
+body.pg-guide main>section[id]>h2{font-size:var(--pg-h2);line-height:1.2;letter-spacing:-.3px;margin:0 0 14px}
+body.pg-guide main>section[id]>p{font-size:15px;line-height:1.8;max-width:var(--pg-txt)}
