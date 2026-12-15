@@ -66,3 +66,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-13 · fiscalite · PLF 2027 : le Sénat vote une surtaxe régionale sur la taxe de séjour (https://selectra.info/finance/actualites/marche/taxe-sejour-surtaxe-regionale-30-pourcent-senat)
 - 2026-12-13 · entreprise · Mention TVA sur tes factures : le code de référence change au 1er janvier 2027 · pour photographe, menage, depannage (https://www.impots.gouv.fr/professionnel/questions/je-suis-micro-entrepreneur-ou-la-tete-dune-micro-entreprise-ai-je-des)
 - 2026-12-14 · marche · Airbnb hiver 2026-2027 : la Vendée en tête des recherches hivernales (https://www.parisselectbook.com/2026/12/10/airbnb-place-la-vendee-devant-les-alpes-cette-region-francaise-domine-les-recherches-hivernales/)
+- 2026-12-15 · entreprise · Nouveau code APE au 1er janvier 2027 : vérifie le tien sur Sirene · pour photographe, menage, depannage (https://www.insee.fr/fr/information/8727948)
