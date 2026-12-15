@@ -4,10 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-14 10:39 UTC.
+Mis à jour le 2026-12-15 06:59 UTC.
 
 - 2026-12-15 · stories (4 écrans) · stories-menage-fetes-equipe · FB - · IG - · stories FB pending IG pending · « Stories : Du 23 au 31 décembre, le ménage se joue maintenant / Tes créneaux par écrit / La check-list spéciale »
-- 2026-12-14 · carrousel · cloture-2026-ranger-papiers · FB pending · IG pending · stories FB pending IG pending · « Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures gagnées au printemps. »
+- 2026-12-14 · carrousel · cloture-2026-ranger-papiers · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures gagnées au printemps. »
 - 2026-12-13 · reel · megeve-saison-ski · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Megève ? La saison de ski commence. »
 - 2026-12-12 · stories (4 écrans) · stories-creux-janvier · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Après les fêtes, janvier se vide / Trois réglages dès cette semaine / Relance tes anciens voyageurs  »
 - 2026-12-11 · carrousel · pros-offre-gratuit-ou-fondateur · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant deux façons d’entrer dans l’an »
