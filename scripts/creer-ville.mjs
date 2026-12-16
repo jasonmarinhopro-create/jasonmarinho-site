@@ -111,6 +111,7 @@ run('scripts/inject-fil-ariane.mjs')
 run('scripts/inject-chiffres-villes.mjs')
 run('scripts/inject-photos-villes.mjs')
 run('scripts/build-footer.mjs')
+run('scripts/inject-mise-en-page.mjs') // mise en page commune (15/12/2026)
 const { count, problems } = checkVilles()
 if (problems.length) { console.error(problems.join('\n')); process.exit(1) }
 console.log(`\n${city.name} créée : 3 pages, ${count} villes en tout. Reste à lancer les tests de l'app (npx vitest run) et à relire les pages.`)

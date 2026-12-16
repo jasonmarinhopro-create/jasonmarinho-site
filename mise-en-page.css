@@ -1,9 +1,9 @@
 /* Mise en page commune du site (15/12/2026, Jason : « une seule règle de mise en page pour
    tout le site »). Modèle : les pages ménage par ville (menage-lcd-nantes). Règle écrite dans
    docs/claude/design-site.md, « Règle de mise en page commune ».
-   Chargée en dernier dans le <head> par scripts/inject-mise-en-page.mjs, qui pose aussi sur
-   <body> la classe pg et celle de la famille (pg-guide…). Les règles d'une famille ne
-   s'appliquent qu'à ses pages : rien ne change sur une page sans ces classes. */
+   Chargée en dernier dans le <head> par scripts/inject-mise-en-page.mjs (lancé aussi par
+   scripts/build-site.sh), qui pose sur <body> la classe pg et celle de la famille (pg-guide,
+   pg-blog…). Rien ne change sur une page sans la classe pg (l'accueil garde son format). */
 :root{
   --pg-max:1100px;                    /* largeur du conteneur, marges de côté comprises */
   --pg-px:clamp(20px,5vw,48px);       /* marge de côté du conteneur */
@@ -14,20 +14,67 @@
   --pg-txt:760px;                     /* largeur de lecture d'un paragraphe */
   --pg-h1:clamp(30px,4.5vw,48px);
   --pg-h2:clamp(22px,2.8vw,30px);
+  --pg-p:16px;                        /* texte courant (norme de lisibilité, téléphone compris) */
   --pg-line:1px solid rgba(0,76,63,.09);
+  --pg-on-dark:rgba(255,255,255,.78); /* petits textes sur fond vert : contraste AA */
 }
 
-/* Toutes les pages : le premier bandeau commence sous le menu (nav.js le prolonge jusqu'en haut) */
+/* 1. Place du menu : le premier bandeau commence sous le menu (nav.js le prolonge jusqu'en haut) */
 body.pg{padding-top:var(--pg-nav)}
 
-/* Guides « Devenir hôte » par ville (devenir-hote-airbnb-*) : en-tête et corps dans le même
-   conteneur, donc le même bord gauche ; espacements et titres des pages ménage. */
-body.pg-guide .hero{padding:var(--pg-hero-t) 0 var(--pg-hero-b);margin:0}
-body.pg-guide .hero-in{max-width:var(--pg-max);margin:0 auto;padding:0 var(--pg-px)}
-body.pg-guide .breadcrumb{margin-bottom:22px}
-body.pg-guide .hero h1{font-size:var(--pg-h1);font-weight:400;line-height:1.1;letter-spacing:-.5px;margin:0 0 16px}
-body.pg-guide main{max-width:var(--pg-max);margin:0 auto;padding:0 var(--pg-px) var(--pg-sec)}
-body.pg-guide main>section[id]{margin:0;padding:var(--pg-sec) 0}
-body.pg-guide main>section[id]~section[id]{border-top:var(--pg-line)}
-body.pg-guide main>section[id]>h2{font-size:var(--pg-h2);line-height:1.2;letter-spacing:-.3px;margin:0 0 14px}
-body.pg-guide main>section[id]>p{font-size:15px;line-height:1.8;max-width:var(--pg-txt)}
+/* 2. Un seul conteneur : 1 100 px, mêmes marges, pour l'en-tête et pour le corps.
+   Bandeaux d'en-tête connus : .hero .art-hero .hero-band .blog-hero .t-hero ; conteneurs
+   intérieurs connus : .hero-in .h-inner .t-in .s-in .wrap .container .art-hero-in .apl-in .fx-wrap */
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero){padding-left:0;padding-right:0;padding-top:var(--pg-hero-t);margin-bottom:0}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero):not(:has(+ .facts)){padding-bottom:var(--pg-hero-b)}
+body.pg :is(.hero,.hero-band) :is(.hero,.hero-band){padding:0}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>:is(.hero-in,.h-inner,.t-in,.s-in,.wrap,.container,.art-hero-in,div:not([class])),
+body.pg .s-in,
+body.pg :is(section,header,main)>:is(.wrap,.container,.apl-in),
+body.pg .aller-plus-loin>.apl-in,
+body.pg .art-body,
+body.pg article.art,
+body.pg>section:not([class]),
+body.pg-villes .villes-section>div,
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)){
+  max-width:var(--pg-max);margin-left:auto;margin-right:auto;padding-left:var(--pg-px);padding-right:var(--pg-px);box-sizing:border-box
+}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>:is(.h-inner,.t-in){padding-top:0;padding-bottom:0}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>*>h1{max-width:none}
+/* en-tête sans conteneur intérieur (titre posé directement dedans) */
+body.pg :is(.hero,.t-hero):has(> h1){padding-left:var(--pg-px);padding-right:var(--pg-px)}
+/* un conteneur dans un conteneur n'ajoute pas de seconde marge */
+body.pg :is(.s-in,.wrap,.container,.art-body,article.art,.hero-in) :is(.s-in,.wrap,.container,.fx-wrap),
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)) :is(.s-in,.wrap,.container,.fx-wrap){padding-left:0;padding-right:0;max-width:none}
+/* section pleine largeur : les marges sont dans son conteneur */
+body.pg section.sec,body.pg .aller-plus-loin{padding-left:0;padding-right:0}
+/* corps posé directement dans <main> : sections espacées comme les pages ménage */
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)){padding-top:0;padding-bottom:var(--pg-sec)}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec))>section[id]{margin:0;padding:var(--pg-sec) 0}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec))>section[id]~section[id]{border-top:var(--pg-line)}
+body.pg main>section[id]>p{max-width:var(--pg-txt)}
+body.pg :is(.art-body,article.art){padding-top:var(--pg-sec);padding-bottom:var(--pg-sec)}
+body.pg :is(.art-body,article.art)>:not(h1,.brd,nav){max-width:var(--pg-txt)}
+
+/* 3. Mêmes espacements entre sections */
+body.pg section.sec{padding-top:var(--pg-sec);padding-bottom:var(--pg-sec)}
+
+/* 4. Fil d'Ariane : 72 px sous le menu (ordinateur), lisible sur le vert */
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero) :is([aria-label^="Fil d"],.brd,.breadcrumb,.crumb,.hero-brd,.h-brd){margin-top:0;margin-bottom:22px;color:var(--pg-on-dark)}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero) :is([aria-label^="Fil d"],.brd,.breadcrumb,.crumb,.hero-brd,.h-brd) a{color:#fff}
+/* en-tête en deux colonnes : la colonne du fil d'Ariane part du haut (sinon il descend avec la carte voisine) */
+body.pg :is(.hero-in,.wrap,.container)>div:has(> :is([aria-label^="Fil d"],.breadcrumb,.crumb,.brd)){align-self:start}
+
+/* 5. Mêmes titres */
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero) h1,body.pg :is(main,article.art)>h1{font-size:var(--pg-h1);font-weight:400;line-height:1.1;letter-spacing:-.5px}
+body.pg :is(.s-in,.wrap,.container,main,.art-body,article.art,main>section,.s-in>div,.wrap>div,.wrap>.rv)>h2:not(footer *):not(#cookie-banner *),
+body.pg h2:is(.h2,.art-h2,.cat-h){font-size:var(--pg-h2);line-height:1.2;letter-spacing:-.3px}
+
+/* 6. Texte courant à 16 px */
+body.pg :is(.sec,.art-body,article.art,main>section,.s-in,.wrap,main)>p,
+body.pg :is(.sec,.s-in,.wrap)>div>p:not([class]),
+body.pg .art-body>:is(ul,ol)>li,
+body.pg main>section>:is(ul,ol)>li{font-size:var(--pg-p);line-height:1.75}
+
+/* 7. Petits textes sur fond vert (chiffres de l'en-tête) lisibles */
+body.pg .hero :is(.stat-l,.lbl2,.hero-stat-lbl,.hs-l){color:var(--pg-on-dark)}

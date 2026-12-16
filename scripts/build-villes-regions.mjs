@@ -8,6 +8,7 @@
 // Gabarit et styles repris des pages de ville (photographe-lcd-rennes).
 // Idempotent, sans données en ligne :
 //   node scripts/build-villes-regions.mjs [--check]
+import { avecMiseEnPage } from './lib/mise-en-page.mjs'
 import { descSeo } from './lib/seo-texte.mjs'
 import { cle as cleImage, DOSSIER as DOSSIER_IMAGES } from './lib/images-partage.mjs'
 import fs from 'node:fs'
@@ -68,11 +69,11 @@ function page(reg, villes, cities, tpl) {
   const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 
   const villesHtml = `<section class="villes-section" id="villes" style="background:#fff;padding:clamp(40px,5vw,64px) 0">
-  <div style="max-width:1100px;margin:0 auto;padding:0 clamp(16px,5vw,40px)">
+  <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
     <div class="rg-grid">
       <div>
         <span class="lbl dk">Les guides</span>
-        <h2 style="font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:6px 0 8px">Les villes <em style="color:var(--g)">${esc(de)}</em></h2>
+        <h2 style="font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(22px,2.8vw,30px);margin:6px 0 8px">Les villes <em style="color:var(--g)">${esc(de)}</em></h2>
         <p style="color:var(--tm);margin:0">Réglementation locale, numéro d’enregistrement, taxe de séjour, saisons et repères du marché : un guide complet par ville.</p>
         <div class="rg-list">
           ${villes.map(v => `<a href="${v.pages.hote}"><i class="ph-bold ph-map-pin"></i><span class="rg-v">${esc(v.nom)}${v.departement.nom !== v.nom ? ` <small>${esc(v.departement.nom)}</small>` : ''}</span>${cities[v.slug] ? `<span class="rg-a">${esc(cities[v.slug].ann)}</span>` : ''}<i class="ph-bold ph-arrow-right"></i></a>`).join('\n          ')}
@@ -154,7 +155,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
     // La photo d'en-tête est posée ensuite par inject-photos-villes.mjs : on la garde
     const photo = (cur.match(/<!-- PHOTO-VILLE:START -->[\s\S]*?<!-- PHOTO-VILLE:END -->\n?/) || [''])[0]
-    const voulu = photo ? html.replace(/(<header class="hero">\n?)/, `$1${photo}`) : html
+    // Mise en page commune (/mise-en-page.css, 15/12/2026)
+    const voulu = avecMiseEnPage(photo ? html.replace(/(<header class="hero">\n?)/, `$1${photo}`) : html, `${url.slice(1)}/index.html`)
     if (cur === voulu) continue
     changed++
     if (!check) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, voulu) }
