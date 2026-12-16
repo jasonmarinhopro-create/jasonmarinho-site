@@ -26,7 +26,6 @@ body.pg{padding-top:var(--pg-nav)}
    Bandeaux d'en-tête connus : .hero .art-hero .hero-band .blog-hero .t-hero ; conteneurs
    intérieurs connus : .hero-in .h-inner .t-in .s-in .wrap .container .art-hero-in .apl-in .fx-wrap */
 body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero){padding-left:0;padding-right:0;padding-top:var(--pg-hero-t);margin-bottom:0}
-body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero):not(:has(+ .facts)){padding-bottom:var(--pg-hero-b)}
 body.pg :is(.hero,.hero-band) :is(.hero,.hero-band){padding:0}
 body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>:is(.hero-in,.h-inner,.t-in,.s-in,.wrap,.container,.art-hero-in,div:not([class])),
 body.pg .s-in,
@@ -36,7 +35,7 @@ body.pg .art-body,
 body.pg article.art,
 body.pg>section:not([class]),
 body.pg-villes .villes-section>div,
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)){
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))){
   max-width:var(--pg-max);margin-left:auto;margin-right:auto;padding-left:var(--pg-px);padding-right:var(--pg-px);box-sizing:border-box
 }
 body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>:is(.h-inner,.t-in){padding-top:0;padding-bottom:0}
@@ -45,13 +44,13 @@ body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>*>h1{max-width:none}
 body.pg :is(.hero,.t-hero):has(> h1){padding-left:var(--pg-px);padding-right:var(--pg-px)}
 /* un conteneur dans un conteneur n'ajoute pas de seconde marge */
 body.pg :is(.s-in,.wrap,.container,.art-body,article.art,.hero-in) :is(.s-in,.wrap,.container,.fx-wrap),
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)) :is(.s-in,.wrap,.container,.fx-wrap){padding-left:0;padding-right:0;max-width:none}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))) :is(.s-in,.wrap,.container,.fx-wrap){padding-left:0;padding-right:0;max-width:none}
 /* section pleine largeur : les marges sont dans son conteneur */
 body.pg section.sec,body.pg .aller-plus-loin{padding-left:0;padding-right:0}
 /* corps posé directement dans <main> : sections espacées comme les pages ménage */
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec)){padding-top:0;padding-bottom:var(--pg-sec)}
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec))>section[id]{margin:0;padding:var(--pg-sec) 0}
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec))>section[id]~section[id]{border-top:var(--pg-line)}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))){padding-top:0;padding-bottom:var(--pg-sec)}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]{margin:0;padding:var(--pg-sec) 0}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]~section[id]{border-top:var(--pg-line)}
 body.pg main>section[id]>p{max-width:var(--pg-txt)}
 body.pg :is(.art-body,article.art){padding-top:var(--pg-sec);padding-bottom:var(--pg-sec)}
 body.pg :is(.art-body,article.art)>:not(h1,.brd,nav){max-width:var(--pg-txt)}
