@@ -1,0 +1,24 @@
+{
+  "slug": "check-in-tardif-plan-b",
+  "format": "reel",
+  "public": "hotes",
+  "photo": "pexels:keypad door lock night",
+  "musique": "calme",
+  "slides": [
+    { "type": "couverture", "kicker": "Arrivées", "titre": "Ton voyageur arrive à *23 h* : tu fais comment ?", "sous_titre": "4 façons de l'accueillir sans te déplacer." },
+    { "type": "point", "titre": "La boîte à *clés*", "texte": "Une clé, un code par voyageur, qui expire à la fin du séjour. Simple, et ça marche même sans Wi-Fi." },
+    { "type": "point", "titre": "La serrure *connectée*", "texte": "Plus de clé du tout : un code envoyé avant l'arrivée, et un journal des entrées." },
+    { "type": "point", "titre": "Le commerçant *voisin*", "texte": "Un café ou une boulangerie garde la clé. Rassurant, mais rarement ouvert après 21 h." },
+    { "type": "point", "titre": "L'accueil par un *tiers*", "texte": "Quelqu'un reçoit ton voyageur à ta place. Le plus humain, mais le coût pèse sur un séjour court." },
+    { "type": "astuce", "kicker": "Astuce", "titre": "Toujours un *plan B*", "texte": "Batterie vide ou Wi-Fi coupé à 23 h : garde une clé de secours et dis au voyageur comment la récupérer." }
+  ],
+  "legende": "Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives se multiplient.\n\nBoîte à clés, serrure connectée, commerçant voisin ou accueil par un tiers : chaque solution a ses limites, surtout après 21 h.\n\nCe qui fait la différence, c'est le plan B. Une clé de secours, et une consigne claire envoyée avant l'arrivée.\n\nTon dernier voyageur est arrivé à quelle heure ?",
+  "hashtags": ["#airbnb", "#locationcourteduree", "#checkin", "#hoteairbnb", "#selfcheckin"],
+  "lien": "https://guidhote.fr/blog/check-in-tardif-4-solutions-sans-cles",
+  "story": {
+    "texte": "Batterie vide à 23 h : *ton plan B* est prêt ?",
+    "frames": [
+      { "type": "question", "titre": "Ton dernier voyageur est arrivé *à quelle heure* ?" }
+    ]
+  }
+}

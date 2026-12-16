@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-familles-noel-equipement",
+  "jour": "2026-12-17",
+  "photo": "pexels:family children holiday apartment",
+  "frames": [
+    { "type": "point", "titre": "Les vacances de Noël, ce sont *des familles*", "texte": "Et beaucoup d'annonces ne sont pas pensées pour elles." },
+    { "type": "liste", "titre": "Ce que les parents *cherchent*", "items": ["Un lit parapluie de qualité", "Une chaise haute", "Une vaisselle incassable pour les enfants"] },
+    { "type": "astuce", "kicker": "Astuce", "titre": "Montre-le dans ton *annonce*", "texte": "Coche l'équipement et ajoute une photo dédiée : les parents filtrent leurs recherches avec." },
+    { "type": "question", "titre": "Tu as un lit bébé dans ton logement : *oui ou non* ?" }
+  ]
+}
