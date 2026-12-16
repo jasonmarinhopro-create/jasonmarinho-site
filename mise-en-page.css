@@ -56,7 +56,10 @@ body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is
 /* section pleine largeur : les marges sont dans son conteneur */
 body.pg section.sec,body.pg .aller-plus-loin{padding-left:0;padding-right:0}
 /* corps posé directement dans <main> : sections espacées comme les pages ménage */
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))){padding-top:0;padding-bottom:var(--pg-sec)}
+/* haut à 0 seulement quand le corps commence par une section (guides) : ailleurs (annuaires,
+   pages légales) la page garde son espace sous l'en-tête (Jason, 16/12/2026 : cartes collées) */
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))):has(> section[id]:first-child){padding-top:0}
+body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))){padding-bottom:var(--pg-sec)}
 body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]{margin:0;padding:var(--pg-sec) 0}
 body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]~section[id]{border-top:var(--pg-line)}
 body.pg main>section[id]>p{max-width:var(--pg-txt)}

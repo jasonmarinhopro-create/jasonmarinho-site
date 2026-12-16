@@ -385,6 +385,9 @@ ${SECTEUR_JS}
 export function buildAnnuaireListPage(items, extraCards = '') {
   const cfg = ANNUAIRES.menage
   const { byPro, counts } = cityCoverage(ROOT, cfg.prefix, items)
+  // Recherche, Filtres et « Pas le temps de chercher » dès qu'il y a des cartes, fiches non
+  // revendiquées comprises (Jason, 16/12/2026 : le dépannage n'avait que ses fiches non revendiquées)
+  const avecOutils = items.length > 0 || !!extraCards
   const itemsHtml = items.length === 0 && !extraCards
     ? emptyHtml(cfg)
     : `<div class="grid">${items.map(c => {
@@ -573,7 +576,7 @@ ${jsonLdMere('menage')}
   </div>
 </header>
 
-${items.length > 0 ? `<div class="tools-row">
+${avecOutils ? `<div class="tools-row">
   <div class="search-bar">
     <i class="ph-bold ph-map-pin search-ico" aria-hidden="true"></i>
     <input type="text" id="pro-search" placeholder="Où est ton logement ? Lyon, Annecy, Biarritz…" autocomplete="off" aria-label="Rechercher une équipe de ménage par ville">
@@ -652,7 +655,7 @@ ${demandeBandHtml(cfg)}
 
 <main class="main">
 ${itemsHtml}
-${items.length > 0 ? `<div class="search-empty" id="search-empty">
+${avecOutils ? `<div class="search-empty" id="search-empty">
   <div class="search-empty-ico"><i class="ph-bold ph-map-trifold"></i></div>
   <h3>Pas encore d'équipe à «<span id="search-empty-q"></span>»</h3>
   <p>L’annuaire grandit chaque semaine. Décris ton besoin : ta demande partira aux pros de ta zone. Le <a href="#villes">guide de ta ville</a> te donne aussi les tarifs constatés.</p>
@@ -670,7 +673,7 @@ ${items.length > 0 ? `<div class="search-empty" id="search-empty">
 </section>
 </main>
 
-${items.length > 0 ? `<script>
+${avecOutils ? `<script>
 (function(){
   function norm(s){ return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').trim() }
   var input      = document.getElementById('pro-search')
@@ -834,7 +837,7 @@ ${villesGuidesHtml(cfg, loadCities(), counts)}
   <strong>Comment ça marche.</strong> Tu cliques sur une équipe, tu regardes ses formules et ses prestations, et tu lui envoies une demande depuis sa fiche. Aucune commission, aucun intermédiaire : le devis, les passages et le paiement se règlent directement entre vous.
 </div>
 ${joinLineHtml(cfg)}
-${items.length > 0 ? CITY_PICKS_JS : ''}
+${avecOutils ? CITY_PICKS_JS : ''}
 
 <script defer src="/footer.js"></script>
 <script src="/cookie-banner.js" defer></script>
