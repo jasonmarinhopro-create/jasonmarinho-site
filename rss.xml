@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Photographe LCD : 6 règles pour remplir ton agenda de janvier avec les hôtes qui refont leur annonce 2027</title>
+      <link>https://guidhote.fr/blog/photographe-lcd-6-regles-remplir-agenda-janvier-hotes-annonce-2027</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/photographe-lcd-6-regles-remplir-agenda-janvier-hotes-annonce-2027</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Janvier est calme pour beaucoup de photographes. 6 règles pour proposer aux hôtes un shooting de rafraîchissement d&apos;annonce avant la saison 2027.</description>
+      <category>Ressources</category>
+    </item>
     <item>
       <title>Avis Airbnb 2026 en LCD : 6 règles pour relire ta saison et en tirer 3 chantiers pour 2027</title>
       <link>https://guidhote.fr/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 02 Sep 2026 08:00:00 GMT</pubDate>
       <description>Heure bleue, éclairage en couches, trépied, retouche légère : 6 techniques pour des photos de crépuscule qui font ressortir ton annonce Airbnb.</description>
       <category>Visibilité</category>
-    </item>
-    <item>
-      <title>Réception de colis voyageurs en LCD : 6 règles pour gérer les livraisons pendant un séjour sans galère</title>
-      <link>https://guidhote.fr/blog/reception-colis-voyageurs-lcd-6-regles-livraisons-sejour</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/reception-colis-voyageurs-lcd-6-regles-livraisons-sejour</guid>
-      <pubDate>Mon, 31 Aug 2026 08:00:00 GMT</pubDate>
-      <description>Commandes en ligne, courses, valise retardée : 6 règles pour organiser la réception des colis de tes voyageurs en LCD sans t&apos;y épuiser.</description>
-      <category>Expérience</category>
     </item>
   </channel>
 </rss>
