@@ -4462,7 +4462,7 @@
   <!-- ── Blog ── -->
   <url>
     <loc>https://guidhote.fr/blog</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -4486,7 +4486,7 @@
   </url>
   <url>
     <loc>https://guidhote.fr/blog/categorie/ressources</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -4519,6 +4519,12 @@
     <lastmod>2025-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://guidhote.fr/blog/photographe-lcd-6-regles-remplir-agenda-janvier-hotes-annonce-2027</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://guidhote.fr/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027</loc>
