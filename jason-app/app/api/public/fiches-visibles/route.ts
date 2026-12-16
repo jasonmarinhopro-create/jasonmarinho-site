@@ -5,7 +5,7 @@
 // courts seulement, aucun nom. En cas d'erreur : 503, et la page garde ses lignes.
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
-import { idsVisibles } from '@/lib/revendication/service'
+import { idsVisibles, tousIdsVisibles } from '@/lib/revendication/service'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -26,7 +26,13 @@ export async function OPTIONS(req: Request) {
 
 export async function GET(req: Request) {
   const h = headers(req.headers.get('origin'))
-  const ville = new URL(req.url).searchParams.get('ville') ?? ''
+  const sp = new URL(req.url).searchParams
+  // ?tout=1 : tous les identifiants (annuaires, pages région et de ville)
+  if (sp.get('tout') === '1') {
+    try { return NextResponse.json({ visibles: await tousIdsVisibles(getServiceClient()) }, { headers: h }) }
+    catch { return NextResponse.json({ error: 'indisponible' }, { status: 503, headers: { ...h, 'Cache-Control': 'no-store' } }) }
+  }
+  const ville = sp.get('ville') ?? ''
   if (!/^[a-z0-9-]{2,60}$/.test(ville)) return NextResponse.json({ error: 'ville' }, { status: 400, headers: h })
   try {
     return NextResponse.json({ visibles: await idsVisibles(getServiceClient(), ville) }, { headers: h })

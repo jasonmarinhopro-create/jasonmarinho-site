@@ -24,7 +24,7 @@ import { vitrinePhotos, photoLimitFromViews, heroActionsHtml, heroCoverHtml, her
 import { secteurHtml, SECTEUR_CSS, SECTEUR_JS } from './lib/secteur.mjs'
 import { fetchAvis, avisSectionHtml, avisJsonLd, jsonLd, badgeAvis, avisCarte, AVIS_CSS } from './lib/avis.mjs'
 const deVilleNr = v => /^Le\s/.test(v) ? `du ${v.slice(3)}` : /^Les\s/.test(v) ? `des ${v.slice(4)}` : /^[AEIOUYÉÈÂH]/i.test(v) ? `d’${v}` : `de ${v}`
-import { fetchNonRevendiquees, ecrireFiches, carteAnnuaireHtml, carteVille } from './lib/non-revendiquees.mjs'
+import { fetchNonRevendiquees, ecrireFiches, carteAnnuaireHtml, carteVille, avecMasquage } from './lib/non-revendiquees.mjs'
 import { ficheV3Html, ficheV3Js, FICHE_V3_CSS, telHref, v3Prix } from './lib/fiche-v3.mjs'
 import { nomAffiche, initiales, aVille, deVille, prixDepuis, zoneFact, trustFact, briefHtml, zoneCardHtml, workLinksHtml, contactFormHtml, CONTACT_JS, SIGNATURE_CSS } from './lib/fiche-signature.mjs'
 import { jsonLdMere, MERES } from './lib/fil-ariane.mjs'
@@ -947,7 +947,7 @@ async function main() {
   })
   console.log(`[zones] ${regionPages.ecrites} page(s) région et département`)
 
-  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), avecVoirPlus(buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'photographer')).join(''))), 'utf8')
+  fs.writeFileSync(path.join(FICHES_DIR, 'index.html'), avecMasquage(avecVoirPlus(buildAnnuaireListPage(items, nr.map(r => carteAnnuaireHtml(r, 'photographer')).join('')))), 'utf8')
 
   // Sitemap dédié
   fs.writeFileSync(path.join(ROOT, 'sitemap-photographes.xml'), sitemapAvec(buildSitemap(items), regionPages.indexables), 'utf8')

@@ -14,6 +14,7 @@
 // Appelé par build-photographers / build-cleaners / build-depannage à chaque
 // déploiement, après le nettoyage des dossiers de fiches.
 import { avecVoirPlus } from './annuaire-hote.mjs'
+import { avecMasquage } from './non-revendiquees.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -258,7 +259,7 @@ function zonePage({ t, kind, buildList, zone, pros, proches, villes, villesProch
   const sections = [villesHtml, extra, tourisme, marcheSection(de, lieuVilles, cities, kind), calendrierSection(de, lieuVilles, kind), conseilsSection(t, lieuVilles), reglesSection(de, lieuVilles), taxeSection(de, lieuVilles), faq.html, `<style>${ZONE_CSS}</style>`].join('\n')
 
   // Fiches non revendiquées de la zone (14/12/2026) : mêmes cartes que l'annuaire, après les pros
-  let html = avecVoirPlus(buildList(liste, nrCartes))
+  let html = avecMasquage(avecVoirPlus(buildList(liste, nrCartes)))
   html = html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)

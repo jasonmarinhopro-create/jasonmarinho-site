@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { VILLES as VILLES_REGISTRE } from '../data/registre-geo.mjs'
+import { MASQUAGE_JS } from './non-revendiquees.mjs'
 
 const START = '<!-- annuaire-live:start -->'
 const END = '<!-- annuaire-live:end -->'
@@ -139,7 +140,7 @@ export function injectProsIntoVillePages({ root, prefix, metier, pluriel = `${me
         : `<span class="vp-av">${escHtml(ini)}</span>`
       const tags = (p.tags || []).filter(Boolean).slice(0, 3)
       return `
-      <a class="vp-card" href="${escHtml(p.url)}">
+      <a class="vp-card" href="${escHtml(p.url)}"${p.publicId ? ` data-fiche-non-revendiquee="${escHtml(p.publicId)}"` : ''}>
         <span class="vp-ph${p.photo ? '' : ' empty'}"${p.photo ? ` style="background-image:url('${escHtml(p.photo)}')"` : ''}>${p.photo ? '' : `<i class="ph-bold ${cfg.icon}"></i>`}</span>
         ${av}
         <span class="vp-b">
@@ -179,6 +180,7 @@ export function injectProsIntoVillePages({ root, prefix, metier, pluriel = `${me
     </div>
   </div>
 </section>
+${list.some(p => p.publicId) ? MASQUAGE_JS : ''}
 ${END}`
 
     let html = fs.readFileSync(file, 'utf8')

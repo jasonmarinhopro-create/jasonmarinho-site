@@ -49,6 +49,14 @@ export async function chercherFiche(db: Db, raw: string): Promise<{ fiche: Fiche
   return data ? { fiche: data as FicheNonRevendiquee, parJeton: id.kind === 'jeton' } : null
 }
 
+/** Tous les identifiants encore visibles (annuaires et pages de ville : masquage immédiat d'une fiche retirée) */
+export async function tousIdsVisibles(db: Db): Promise<string[]> {
+  const { data, error } = await db.from('pros_non_revendiques').select('public_id').eq('statut', 'visible')
+    .or(`expire_le.is.null,expire_le.gt.${new Date().toISOString()}`).limit(5000)
+  if (error) throw new Error(error.message)
+  return (data ?? []).map(r => r.public_id as string)
+}
+
 /** Identifiants encore visibles d'une ville (lu par les pages de ville pour masquer tout de suite une fiche retirée) */
 export async function idsVisibles(db: Db, villeSlug: string): Promise<string[]> {
   const { data, error } = await db.from('pros_non_revendiques').select('public_id').eq('ville_slug', villeSlug).eq('statut', 'visible')

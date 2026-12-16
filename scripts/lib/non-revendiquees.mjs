@@ -26,6 +26,17 @@ const slugify = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀
 const initiales = name => String(name || '').split(/\s+/).filter(w => /^\p{L}/u.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?'
 const aVille = v => /^Les\s/.test(v) ? `aux ${v.slice(4)}` : /^Le\s/.test(v) ? `au ${v.slice(3)}` : `à ${v}`
 
+/**
+ * Masque tout de suite les cartes des fiches retirées (annuaires, pages région
+ * et département, pages de ville) : le HTML ne les perd qu'à la mise en ligne
+ * suivante (16/12/2026, Jason : « je l'ai retirée il y a 2 min, elle est toujours là »).
+ * Sans réponse de l'app : rien ne bouge.
+ */
+export const MASQUAGE_JS = `<script data-nr-masque>(function(){var els=document.querySelectorAll("[${MARQUEUR}]");if(!els.length||!window.fetch)return;fetch("${APP}/api/public/fiches-visibles?tout=1").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.visibles||!d.visibles.indexOf)return;var n=0;els.forEach(function(e){if(e.tagName==="BODY")return;if(d.visibles.indexOf(e.getAttribute("${MARQUEUR}"))===-1){e.parentNode.removeChild(e);n++}});if(!n)return;var g=document.querySelector(".grid.vp-lim"),b=document.querySelector(".vp-more button");if(g&&b){var reste=g.querySelectorAll(":scope>.card.pc").length-12;if(reste<=0){g.classList.remove("vp-lim");b.parentNode.parentNode.removeChild(b.parentNode)}else b.firstChild.nodeValue="Voir les "+reste+" autres "}}).catch(function(){})})();</script>`
+export function avecMasquage(html) {
+  return html.includes('data-nr-masque') || !html.includes(MARQUEUR) || !html.includes('</body>') ? html : html.replace('</body>', `${MASQUAGE_JS}\n</body>`)
+}
+
 /** Réglages par métier (adresses et libellés des 3 annuaires) */
 export const NR_METIERS = {
   photographer: { dir: 'photographes', annuaire: '/annuaires/photographes', annuaireLabel: 'Tous les photographes et vidéastes', crumb: 'Photographes et vidéastes LCD', role: 'Photographe ou vidéaste', demande: 'photographe', icon: 'ph-camera', guide: 'Le guide photo' },
@@ -83,7 +94,7 @@ export function carteVille(r, kind) {
   return {
     ville: r.ville, zone: null, villes: [], url: `${m.annuaire}/${r.slug}`,
     name: r.nom, initials: initiales(r.nom), photo: null, logo: null,
-    tags: [m.role], prix: null, etiquette: 'Fiche non revendiquée', avis: null,
+    tags: [m.role], prix: null, etiquette: 'Fiche non revendiquée', avis: null, publicId: r.public_id,
   }
 }
 
