@@ -27,6 +27,14 @@ body.pg{padding-top:var(--pg-nav)}
    intérieurs connus : .hero-in .h-inner .t-in .s-in .wrap .container .art-hero-in .apl-in .fx-wrap */
 body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero){padding-left:0;padding-right:0;padding-top:var(--pg-hero-t);margin-bottom:0}
 body.pg :is(.hero,.hero-band) :is(.hero,.hero-band){padding:0}
+/* Bas de l'en-tête : le même partout (64 px sous le dernier élément, 44 sur téléphone), et
+   plus de hauteur imposée (plein écran sur Formations, 560 px sur Guides LCD : Jason, 16/12/2026).
+   Sauf quand un bloc remonte sur le bandeau (.facts, .stats-strip, .t-body, main.wrap) : la page
+   garde alors son propre bas, sinon le texte passe sous le bloc (simulateurs, 16/12/2026). */
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero){min-height:0}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero):not(:has(+ :is(.facts,.stats-strip,.t-body,main.wrap), + main > .facts:first-child)){padding-bottom:var(--pg-hero-b)}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero):not(:has(+ :is(.facts,.stats-strip,.t-body,main.wrap), + main > .facts:first-child))>*:not(figure){padding-bottom:0;margin-bottom:0}
+body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero):not(:has(+ :is(.facts,.stats-strip,.t-body,main.wrap), + main > .facts:first-child))>*>:last-child{margin-bottom:0}
 body.pg :is(.hero,.art-hero,.hero-band,.blog-hero,.t-hero)>:is(.hero-in,.h-inner,.t-in,.s-in,.wrap,.container,.art-hero-in,div:not([class])),
 body.pg .s-in,
 body.pg :is(section,header,main)>:is(.wrap,.container,.apl-in),
@@ -77,3 +85,6 @@ body.pg main>section>:is(ul,ol)>li{font-size:var(--pg-p);line-height:1.75}
 
 /* 7. Petits textes sur fond vert (chiffres de l'en-tête) lisibles */
 body.pg .hero :is(.stat-l,.lbl2,.hero-stat-lbl,.hs-l){color:var(--pg-on-dark)}
+
+/* 8. Code promo long dans une carte d'en-tête (Indy : PREMIERMOIS se coupait en deux, 16/12/2026) */
+body.pg .cp-code strong.long{white-space:nowrap;font-size:clamp(1.05rem,1.7vw,1.3rem)}
