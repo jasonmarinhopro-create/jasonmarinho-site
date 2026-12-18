@@ -7,7 +7,7 @@ describe('toAdminPro', () => {
   it('fiche active mais incomplète : « incomplete » avec ce qui manque', () => {
     const p = toAdminPro('cleaner', { ...base, tier: 'gratuit', stripe_subscription_status: null, fiche_complete: false, dispense_fiche_complete: false, bio: '', prenom: 'A', nom: 'B', telephone_e164: '+33600000000', siret_verifie_at: '2026-12-09', logo_url: null, portfolio_photos: [] })
     expect(p.etat).toBe('incomplete')
-    expect(p.manques).toEqual(['une photo ou ton logo', 'une présentation (20 caractères au moins)'])
+    expect(p.manques).toEqual(['au moins une photo de ton travail', 'une présentation (20 caractères au moins)'])
     expect(prosKpis([p], 'tous').incompletes).toBe(1)
     expect(prosKpis([p], 'tous').enLigne).toBe(0)
   })
