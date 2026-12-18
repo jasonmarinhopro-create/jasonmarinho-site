@@ -4,12 +4,12 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-18 15:55 UTC.
+Mis à jour le 2026-12-18 16:09 UTC.
 
 - 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB pending IG pending · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
 - 2026-12-18 · carrousel · wifi-fetes-connexion · FB pending · IG pending · stories FB pending IG pending · « Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de films à regarder le soir. Le Wi-F »
 - 2026-12-17 · stories (4 écrans) · stories-familles-noel-equipement · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Les vacances de Noël, ce sont des familles / Ce que les parents cherchent / Montre-le dans ton annon »
-- 2026-12-16 · reel · check-in-tardif-plan-b · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives se multiplient. »
+- 2026-12-16 · reel · check-in-tardif-plan-b · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives se multiplient. »
 - 2026-12-15 · stories (4 écrans) · stories-menage-fetes-equipe · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Du 23 au 31 décembre, le ménage se joue maintenant / Tes créneaux par écrit / La check-list spéciale »
 - 2026-12-14 · carrousel · cloture-2026-ranger-papiers · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures gagnées au printemps. »
 - 2026-12-13 · reel · megeve-saison-ski · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Megève ? La saison de ski commence. »
@@ -57,7 +57,7 @@ Mis à jour le 2026-12-18 15:55 UTC.
 - 2026-11-03 · stories (4 écrans) · stories-messages-voyageurs-automatiser · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Tu tapes encore chaque message à la main ? / Les moments à programmer / Relis tes instructions comme »
 - 2026-11-01 · carrousel · epingle-pros-annuaire · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · « Photographe, vidéaste, équipe de ménage, plombier, électricien, serrurier ou multiservices : les hôtes Airbnb  »
 - 2026-11-01 · carrousel · epingle-trouver-un-pro · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · « Un shooting avant la saison, une équipe de ménage fiable, un plombier la veille d’une arrivée : trouver le bon »
-- 2026-11-01 · carrousel · epingle-hotes-jason-marinho · FB published 0 j'aime 0 comm. · IG published 5 j'aime 0 comm. · « Tu loues en courte durée ? Voici tout ce que tu trouves sur jasonmarinho.com. »
+- 2026-11-01 · carrousel · epingle-hotes-jason-marinho · FB published 0 j'aime 0 comm. · IG published 6 j'aime 0 comm. · « Tu loues en courte durée ? Voici tout ce que tu trouves sur jasonmarinho.com. »
 - 2026-11-02 · carrousel · depannage-numero-que-l-hote-appelle · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Quand le chauffe-eau lâche la veille d’une arrivée, un hôte appelle celui qu’il connaît déjà. »
 - 2026-11-01 · reel · chamonix-hiver-hote · FB published 0 j'aime 0 comm. · IG published 6 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Chamonix ? La saison de ski arrive vite. »
 - 2026-10-31 · stories (4 écrans) · stories-menage-lcd-turnover · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Ménage LCD ≠ ménage classique / Ce qu’un hôte attend / Affiche ton SIRET et ta RC pro / Ton équipe e »
