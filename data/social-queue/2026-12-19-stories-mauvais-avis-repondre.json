@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-mauvais-avis-repondre",
+  "jour": "2026-12-19",
+  "photo": "pexels:smartphone reading message worried",
+  "frames": [
+    { "type": "point", "titre": "3 étoiles et un commentaire qui pique : *ne réponds pas* tout de suite", "texte": "Ta réponse est publique et reste en ligne. Laisse passer 12 à 24 heures, puis relis l'avis à tête reposée." },
+    { "type": "liste", "kicker": "La structure", "titre": "Une réponse en *4 temps*", "items": ["Remercier, même pour un avis négatif", "Reconnaître ce qui est juste", "Expliquer calmement les faits", "Rassurer sur la suite"] },
+    { "type": "astuce", "kicker": "À garder en tête", "titre": "Tu écris pour les *prochains* voyageurs", "texte": "Pas pour celui qui est parti. 3 à 5 phrases, sans ironie ni détail privé." },
+    { "type": "question", "titre": "Tu as déjà répondu à un avis *à chaud* ?" }
+  ]
+}
