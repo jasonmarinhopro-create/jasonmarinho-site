@@ -4,8 +4,9 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-17 23:35 UTC.
+Mis à jour le 2026-12-18 10:39 UTC.
 
+- 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB pending IG pending · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
 - 2026-12-18 · carrousel · wifi-fetes-connexion · FB pending · IG pending · stories FB pending IG pending · « Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de films à regarder le soir. Le Wi-F »
 - 2026-12-17 · stories (4 écrans) · stories-familles-noel-equipement · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Les vacances de Noël, ce sont des familles / Ce que les parents cherchent / Montre-le dans ton annon »
 - 2026-12-16 · reel · check-in-tardif-plan-b · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives se multiplient. »
