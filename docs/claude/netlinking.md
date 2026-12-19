@@ -28,3 +28,11 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert apr�
 
 Relever chaque mois la note de guidhote.fr et des concurrents avec `public-domain-rating-free` (gratuit) et noter ici la date et les chiffres.
 - 19/12/2026 : guidhote.fr 0, jasonmarinho.com 0, driing.co 40.
+
+## Textes prêts
+
+Réutilisations data.gouv.fr et e-mails (partenaires, presse, centres de formation, pros, conciergeries) : `netlinking-emails.md`.
+
+## Badge des pros (19/12/2026)
+
+Le badge (`badge/*.svg`) affiche encore « JM Jason Marinho » en 240 x 72 sur fond vert foncé. Proposition envoyée à Jason : 3 versions Guidhôte plus discrètes (claire 140 x 44, sombre 140 x 44, mini 132 x 28), en attente de son choix.
