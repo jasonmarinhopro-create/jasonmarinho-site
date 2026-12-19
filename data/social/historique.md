@@ -4,8 +4,9 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-18 23:39 UTC.
+Mis à jour le 2026-12-19 10:40 UTC.
 
+- 2026-12-20 · reel · hotel-devis-shooting-5-postes · FB pending · IG pending · stories FB pending IG pending · « Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. »
 - 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB pending IG pending · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
 - 2026-12-18 · carrousel · wifi-fetes-connexion · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de films à regarder le soir. Le Wi-F »
 - 2026-12-17 · stories (4 écrans) · stories-familles-noel-equipement · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Les vacances de Noël, ce sont des familles / Ce que les parents cherchent / Montre-le dans ton annon »
