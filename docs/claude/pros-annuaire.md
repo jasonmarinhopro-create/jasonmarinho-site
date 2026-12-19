@@ -273,3 +273,5 @@ Demande de Jason du 06/12/2026, migration `20261206_209_relance_avis_parrainage.
 ## Recherche et « Pas le temps de chercher » dès qu'il y a des cartes (16/12/2026)
 
 Jason : l'annuaire dépannage n'avait ni la barre de recherche ni le panneau « Pas le temps de chercher », pas cohérent avec photographes et ménage. Cause : `buildAnnuaireListPage` (dans `build-photographers.mjs`, `build-cleaners.mjs`, `build-depannage.mjs`) ne les affichait que s'il y avait au moins un pro inscrit, et le dépannage n'avait que des fiches non revendiquées. Désormais `avecOutils = items.length > 0 || !!extraCards` : recherche, Filtres, panneau et message « Personne pour l'instant à … » dès qu'il y a des cartes, fiches non revendiquées comprises (elles portent déjà `data-search`). Les trois générateurs restent identiques sur ce point.
+
+- **« Membre fondateur » retiré des fiches publiques (19/12/2026, Jason : « tu peux retirer la partie membre fondateur »)** : l'étiquette restait dans les badges de `build-photographers.mjs`, `build-cleaners.mjs` et `build-depannage.mjs` (champ `tier`), enlevée des trois.

@@ -5,7 +5,7 @@
 // diffuse sa fiche lui-même (carte de visite, Instagram, devis…).
 
 import { useEffect, useRef, useState } from 'react'
-import { ShareNetwork, Copy, Check, DownloadSimple, QrCode } from '@phosphor-icons/react/dist/ssr'
+import { ShareNetwork, Copy, Check, DownloadSimple, QrCode, Code } from '@phosphor-icons/react/dist/ssr'
 
 interface Props {
   /** URL publique complète de la fiche (guidhote.fr/annuaires/…/slug) */
@@ -14,9 +14,11 @@ interface Props {
   displayName: string
   /** En tête de Ma fiche (03/11/2026) : lien et boutons d'abord, QR code sur demande */
   compact?: boolean
+  /** Ma fiche (19/12/2026) : bouton « Badge pour ton site » à côté du QR code, qui ouvre le panneau du badge (#badge-site) */
+  badgeHref?: string
 }
 
-export default function ShareFicheBlock({ url, displayName, compact }: Props) {
+export default function ShareFicheBlock({ url, displayName, compact, badgeHref }: Props) {
   const [copied, setCopied] = useState(false)
   const [showQr, setShowQr] = useState(false)
   const popRef = useRef<HTMLDivElement>(null)
@@ -91,6 +93,7 @@ export default function ShareFicheBlock({ url, displayName, compact }: Props) {
         <div ref={popRef} style={{ position: 'relative', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button onClick={share} style={s.primaryBtn}><ShareNetwork size={13} weight="bold" /> Partager</button>
           <button onClick={() => setShowQr(v => !v)} style={{ ...s.ghostBtn, ...(showQr ? { border: '1px solid var(--accent-border-2)', color: 'var(--accent-text)' } : null) }} aria-expanded={showQr}><QrCode size={13} weight="bold" /> QR code</button>
+          {badgeHref && <a href={badgeHref} style={{ ...s.ghostBtn, textDecoration: 'none' }}><Code size={13} weight="bold" /> Badge pour ton site</a>}
           {/* Panneau flottant : ouvrir le QR ne change plus la hauteur des cartes voisines */}
           <div role="dialog" aria-label="QR code de ta fiche" style={{ ...s.qrPop, display: showQr ? 'flex' : 'none' }}>
             <div style={s.qrWrap}><div ref={qrContainerRef} style={{ lineHeight: 0 }} /></div>

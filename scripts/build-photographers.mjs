@@ -298,7 +298,7 @@ ${ficheV3Html({
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/photographes', label: 'Photographes et vidéastes LCD' }, { label: displayName }],
   badges: [
     badgeAvis(p.__avis),
-    p.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
+    // « Membre fondateur » retiré des fiches publiques (19/12/2026, Jason)
     p.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${p.reco_count} hôte${p.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     p.specialite ? { icon: 'ph-sparkle', label: p.specialite } : null,
     { icon: 'ph-handshake', label: 'Sans commission' },

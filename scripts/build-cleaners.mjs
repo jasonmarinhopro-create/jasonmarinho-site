@@ -319,7 +319,7 @@ ${ficheV3Html({
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/menage', label: 'Équipes de ménage LCD' }, { label: displayName }],
   badges: [
     badgeAvis(c.__avis),
-    c.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
+    // « Membre fondateur » retiré des fiches publiques (19/12/2026, Jason)
     c.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandée par ${c.reco_count} hôte${c.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     c.assurance_rc_pro ? { icon: 'ph-shield-check', label: 'Assurance RC pro' } : null,
     delaiLabel ? { icon: 'ph-lightning', label: delaiLabel } : null,

@@ -6,13 +6,30 @@
 // un lien de plus depuis un site local. Version texte pour Instagram, une fiche
 // Google ou une signature d'e-mail.
 
-import { useRef, useState } from 'react'
-import { Code, Copy, Check, TextAa } from '@phosphor-icons/react/dist/ssr'
+import { useEffect, useRef, useState } from 'react'
+import { Code, Copy, Check, TextAa, X } from '@phosphor-icons/react/dist/ssr'
 import { badgeHtml, badgeImage, badgeTexte, BADGE_VARIANTES, type BadgeMetier, type BadgeVariante } from '@/lib/pros/badge'
 
 export default function BadgeSiteCard({ metier, ficheUrl, nom }: { metier: BadgeMetier; ficheUrl: string; nom: string }) {
   const [copie, setCopie] = useState<'html' | 'texte' | null>(null)
   const [variante, setVariante] = useState<BadgeVariante>('clair')
+  // Fermé par défaut (19/12/2026) : s'ouvre avec le bouton « Badge pour ton site » (#badge-site)
+  const [ouvert, setOuvert] = useState(false)
+  const ancreRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    function lireAncre() {
+      if (window.location.hash !== '#badge-site') return
+      setOuvert(true)
+      requestAnimationFrame(() => ancreRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    }
+    lireAncre()
+    window.addEventListener('hashchange', lireAncre)
+    return () => window.removeEventListener('hashchange', lireAncre)
+  }, [])
+  function fermer() {
+    setOuvert(false)
+    history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
   const htmlRef = useRef<HTMLTextAreaElement>(null)
   const texteRef = useRef<HTMLTextAreaElement>(null)
   let html = '', texte = ''
@@ -32,6 +49,8 @@ export default function BadgeSiteCard({ metier, ficheUrl, nom }: { metier: Badge
   }
 
   return (
+    <div id="badge-site" ref={ancreRef} style={{ scrollMarginTop: 'calc(var(--header-h, 64px) + 16px)' }}>
+    {ouvert && (
     <div style={s.card}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 260px', minWidth: 0 }}>
@@ -40,6 +59,7 @@ export default function BadgeSiteCard({ metier, ficheUrl, nom }: { metier: Badge
             Colle ce code sur ton site, dans le pied de page ou la page « À propos ». Les hôtes qui te découvrent chez toi voient que tu es référencé, et ce lien aide ta fiche à se faire connaître de Google.
           </p>
         </div>
+        <button type="button" onClick={fermer} style={s.ghostBtn} aria-label="Fermer le badge"><X size={13} weight="bold" /> Fermer</button>
       </div>
 
       <p style={s.label} id={`badge-choix-${metier}`}>Choisis ta version</p>
@@ -74,6 +94,8 @@ export default function BadgeSiteCard({ metier, ficheUrl, nom }: { metier: Badge
       <p style={{ ...s.hint, margin: '10px 0 0' }}>
         Pas de site ? La version texte se colle dans ta bio Instagram, ta fiche Google ou ta signature d&apos;e-mail.
       </p>
+    </div>
+    )}
     </div>
   )
 }
