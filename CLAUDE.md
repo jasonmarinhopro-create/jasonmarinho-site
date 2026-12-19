@@ -105,6 +105,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 | `formations-obligatoires.md` | **Ouvert le 14/12/2026** : guide public des formations obligatoires pour hôtes (`/formations-obligatoires-hote`, groupe « Apprendre », pas dans Annuaires), faits vérifiés et sources, référencement gratuit des centres de formation, pages région et département à venir |
 | `fiches-non-revendiquees.md` | **Ouvert le 14/12/2026** : pros pas encore inscrits listés en lignes sur les pages de ville (Paris, Lyon, Nice), cadre CNIL / SIRENE / Google vérifié, page « C'est vous ? » (revendiquer ou retirer), e-mails de revendication en pause jusqu'à l'accord de Jason |
 | `checklist-seo-page.md` | **Écrit le 15/12/2026** (audit SEO du 14/12) : checklist SEO à suivre pour toute nouvelle page du site (titre, description, canonical, h1, données structurées, images, sitemap, liens entrants dans le texte, contenu propre, contrôles après mise en ligne) |
+| `netlinking.md` | **Ouvert le 19/12/2026** : liens vers guidhote.fr (note Ahrefs 0 contre 40 à 90 chez les concurrents), plan en 7 étapes (Driing, data.gouv.fr, partenaires, presse locale, centres de formation, badge des pros, conciergeries), Semrush et Ahrefs en gratuit (seule la note d'autorité est lisible), suivi mensuel |
 
 Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 
