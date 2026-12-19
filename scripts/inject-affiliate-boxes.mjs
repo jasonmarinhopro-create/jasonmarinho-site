@@ -90,6 +90,13 @@ const jd2mTu = box('jd2m-tu',
   btn(JD2M, 'Voir les offres JD2M'),
   "Lien affilié : si tu souscris via ce lien, JD2M me verse une commission, sans aucun surcoût pour toi. <a href=\"/partenaires/jd2m\" style=\"color:#004c3f\">Voir l'offre JD2M en détail, limites comprises</a>.")
 
+// JD2M, article LMNP 2027 (19/12/2026) : lien de suivi demandé par JD2M (e-mail Affilae d'Amandine) vers leur page LMNP 2027, sans prix
+const JD2M_2027 = 'https://www.jedeclaremonmeuble.com/lmnp-2027/?utm_content=244&utm_source=affilae&utm_campaign=partenariat&ae=244'
+const jd2m2027 = box('jd2m-2027',
+  "<strong>Ton bien est-il concerné par le plafond ?</strong> JD2M (Jedeclaremonmeuble.com), spécialiste de la comptabilité LMNP, tient à jour une page sur le LMNP en 2027 avec ses propres calculs. À lire comme l'avis d'un professionnel du régime réel, qui vend ses services de comptabilité.",
+  btn(JD2M_2027, 'Lire le point de JD2M'),
+  "Lien affilié : si tu souscris via ce lien, JD2M me verse une commission, sans aucun surcoût pour toi. <a href=\"/partenaires/jd2m\" style=\"color:#004c3f\">Voir l'offre JD2M en détail, limites comprises</a>.")
+
 // Keobiz : jamais de prix (sources contradictoires au 27/10/2026, « sur devis »)
 const keobizNote = "Lien affilié : si tu deviens client via ce lien, Keobiz me verse une commission, sans aucun surcoût pour toi (tu as au contraire 1 mois offert). <a href=\"/partenaires/keobiz\" style=\"color:#004c3f\">Voir l'offre Keobiz en détail, limites comprises</a>."
 const keobizTu = box('keobiz-tu',
@@ -194,6 +201,7 @@ const PLACEMENTS = [
   ['blog/regime-reel-vs-micro-bic-decision-2026/index.html', 'jd2m-tu', '<h2 class="art-h2">4. Comment basculer en régime réel', jd2mTu],
   // Keobiz après Indy et JD2M (même ancre, placé ensuite)
   ['blog/regime-reel-vs-micro-bic-decision-2026/index.html', 'keobiz-tu', '<h2 class="art-h2">4. Comment basculer en régime réel', keobizTu],
+  ['blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel/index.html', 'jd2m-2027', '<h2 class="art-h2">Ce qu\'il faut retenir', jd2m2027],
   ['blog/declarer-lmnp-sans-expert-comptable-decla-fr/index.html', 'jd2m-tu', '<h2 class="art-h2">5. Les limites : quand ce n\'est pas fait pour toi', jd2mTu],
   ['blog/lmnp-vs-lmp-changement-2026-impact/index.html', 'indy-tu', '<h2 class="art-h2">4. Optimiser sa fiscalité LCD en 2026', indyTu],
   ['blog/lmnp-vs-lmp-changement-2026-impact/index.html', 'keobiz-tu', '<h2 class="art-h2">4. Optimiser sa fiscalité LCD en 2026', keobizTu],

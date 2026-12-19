@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>LMNP 2027 : 5 changements pour ton meublé de tourisme au réel</title>
+      <link>https://guidhote.fr/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Budget 2027 adopté : amortissement plafonné à 1,5 % et 5 000 € par an pour les meublés de tourisme au réel, report supprimé. Ce qui change et quoi faire.</description>
+      <category>Fiscalité</category>
+    </item>
     <item>
       <title>Saint-Valentin en LCD : 6 règles pour remplir le week-end du 14 février 2027</title>
       <link>https://guidhote.fr/blog/saint-valentin-lcd-6-regles-remplir-week-end-14-fevrier-2027</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 07 Sep 2026 08:00:00 GMT</pubDate>
       <description>Type, capacité, cycles courts, emplacement, règles d&apos;usage : 6 critères pour installer un lave-linge ou un sèche-linge et attirer les séjours longs.</description>
       <category>Expérience</category>
-    </item>
-    <item>
-      <title>Robot aspirateur en location courte durée : 6 critères pour choisir un modèle qui tient entre 2 séjours</title>
-      <link>https://guidhote.fr/blog/robot-aspirateur-lcd-6-criteres-choisir-modele-entre-sejours</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/robot-aspirateur-lcd-6-criteres-choisir-modele-entre-sejours</guid>
-      <pubDate>Fri, 04 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Autonomie, station de vidage, cartographie, cheveux, bruit, SAV : 6 critères pour choisir un robot aspirateur qui suit le rythme de tes turnovers.</description>
-      <category>Ressources</category>
     </item>
   </channel>
 </rss>
