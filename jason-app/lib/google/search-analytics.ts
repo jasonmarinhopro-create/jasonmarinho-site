@@ -8,6 +8,10 @@
 import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { getAccessToken, SEARCH_CONSOLE_SITE_URL, SearchConsoleAuthError } from './search-console'
+import { fusionnerProprietes, versAncienDomaine } from './gsc-merge'
+
+/** Propriété de l'historique d'avant la bascule du 13/12/2026 */
+export const ANCIENNE_PROPRIETE = 'sc-domain:jasonmarinho.com' // ancien-domaine
 
 export type GscDimension = 'date' | 'query' | 'page' | 'device' | 'country'
 
@@ -26,7 +30,7 @@ export interface GscQuery {
   /** Filtre sur la page : égale à (exact) ou contient (contains) */
   page?: { op: 'equals' | 'contains'; value: string }
   rowLimit?: number
-  /** Propriété Search Console (par défaut guidhote.fr) ; « sc-domain:jasonmarinho.com » pour l'historique d'avant le 13/12/2026 */
+  /** Propriété Search Console seule ; par défaut, guidhote.fr et l'ancienne propriété additionnées (voir gscQuery) */
   site?: string
 }
 
@@ -71,9 +75,31 @@ async function queryOnce(q: GscQuery): Promise<GscRow[]> {
  * Requête gardée 6 h en cache (les chiffres de Google ne changent qu'une
  * fois par jour). Une erreur n'est jamais mise en cache.
  */
-export async function gscQuery(q: GscQuery): Promise<GscRow[]> {
+function cachedQuery(q: GscQuery): Promise<GscRow[]> {
   const key = JSON.stringify(q)
   return unstable_cache(() => queryOnce(q), ['gsc-v1', key], { revalidate: 6 * 3600, tags: ['gsc'] })()
+}
+
+/**
+ * Sans `site` : guidhote.fr ET l'ancienne propriété jasonmarinho.com,
+ * additionnées (19/12/2026, Jason : historique perdu après la bascule du
+ * 13/12/2026 sur l'admin et les statistiques des pros). Les adresses de
+ * l'ancien domaine sont réécrites sur guidhote.fr, le filtre de page est
+ * traduit pour l'ancienne propriété. Ancienne propriété en panne : guidhote.fr
+ * seul (jamais d'erreur pour elle). Avec `site` : cette propriété seule.
+ */
+export async function gscQuery(q: GscQuery): Promise<GscRow[]> {
+  if (q.site) return cachedQuery(q)
+  const ancienQ: GscQuery = {
+    ...q,
+    site: ANCIENNE_PROPRIETE,
+    ...(q.page ? { page: { op: q.page.op, value: versAncienDomaine(q.page.value) } } : {}),
+  }
+  const [nouveau, ancien] = await Promise.all([
+    cachedQuery({ ...q, site: SEARCH_CONSOLE_SITE_URL }),
+    cachedQuery(ancienQ).catch(() => [] as GscRow[]),
+  ])
+  return fusionnerProprietes(nouveau, ancien, q.dimensions.indexOf('page'), q.rowLimit)
 }
 
 export type GscResult<T> = { ok: true; data: T } | { ok: false; error: string; auth: boolean }

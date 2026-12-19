@@ -6,6 +6,7 @@
 import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { gscQuery } from '@/lib/google/search-analytics'
+import { SEARCH_CONSOLE_SITE_URL } from '@/lib/google/search-console'
 import { loadVisits } from '@/lib/visibility/load'
 import { getServiceClient } from '@/lib/supabase/service'
 import { parisToday } from '@/lib/stripe/deposit-window'
@@ -81,7 +82,7 @@ async function compute(): Promise<{ stats: PublicStatsFull; complete: boolean }>
   ])
   const googleP = (async () => {
     const [neuf, ancien] = await Promise.all([
-      lireGoogle(),
+      lireGoogle(SEARCH_CONSOLE_SITE_URL),
       lireGoogle(ANCIEN_SITE).catch(() => { complete = false; return null }),
     ])
     const both = <K extends 0 | 1 | 2 | 3>(i: K, pageKeys: number[]) => mergeGscRows(ancien ? [ancien[i], neuf[i]] : [neuf[i]], pageKeys)
