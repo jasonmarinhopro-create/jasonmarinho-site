@@ -146,3 +146,12 @@ vérification cherchait `-<slug>/` dans les adresses des médias, et trouvait
 `…-stories-lyon-fete-des-lumieres/` (stories du 12/11). `publish-queue.mjs`
 compare maintenant le slug exact après la date du dossier (`sameSlug`,
 `/auto/AAAA-MM-JJ-<slug>/`).
+
+## Refonte visuelle en trois thèmes (19/12/2026)
+
+Jason (captures d'une story et d'un carrousel) : « pas du tout moderne, ça ne fait pas sérieux ». Trois directions proposées en aperçu, Jason choisit A : « mille fois mieux », et « n'hésite pas à faire des changements de temps en temps » avec B et C.
+- `scripts/social/templates.mjs` réécrit : champ `theme` du fichier (`editorial` par défaut, `carte`, `magazine`), validé par `spec.mjs` (posts et stories). Mêmes exports qu'avant (`slideHtml`, `storyFrameHtml`, `storyHtml`…), `render.mjs` inchangé (animations `data-in`, barres `data-bar`, zoom `data-kb`).
+- Éditorial : fond #F6F5F1, Outfit 600, `*mot*` surligné jaune (#F2BE3D, jaune du logo), listes 01 / 02 sur filets, barre de progression, chiffre sur vert, question et couverture `style: "jaune"` sur jaune. Sur jaune, logo au toit blanc (`scripts/social/marque/guidhote-logo-sur-jaune.svg`, sinon le toit jaune disparaît).
+- Carte : fond vert tramé, carte blanche, pastilles et lignes numérotées. Magazine : photo en haut (couverture, ou écran avec `photo`), Fraunces, étiquette jaune.
+- Texte courant : `*mot*` en gras (plus d'italique jaune dans les paragraphes). Stories : ni barre ni compteur (Instagram a les siens). Reel : marges pour les boutons à droite et la légende en bas (200 / 150 / 400 / 90 px).
+- Tests : `lib/social/templates.test.ts` passe chaque type d'écran dans les trois thèmes (carrousel, Reel, story, story d'annonce).
