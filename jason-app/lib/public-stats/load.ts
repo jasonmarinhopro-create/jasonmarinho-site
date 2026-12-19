@@ -13,7 +13,7 @@ import { GSC_LAG_DAYS, addDays } from '@/lib/visibility/rules'
 import { CITY_PAGE_SLUGS, INTL_CITY_PAGES, anyCitySlugOf, cityLabel } from '@/lib/visibility/city-page'
 import { adminUserIds, splitDemo } from '@/lib/pros/demo'
 import {
-  CITY_TOTALS_MIN_IMPRESSIONS, NO_HOST_GUIDE, videoSummary, cityStats, cityPageRanks, countVisitors, firstPageQueries, isProCityPage, monthlySeries,
+  CITY_TOTALS_MIN_IMPRESSIONS, NO_HOST_GUIDE, mergeGscRows, videoSummary, cityStats, cityPageRanks, countVisitors, firstPageQueries, isProCityPage, monthlySeries,
   pageFull, pathOf, prosByCity, type Audience, type CityRank, type CityStats, type PageFull, type PairRow, type PublicQuery, type MonthPoint,
 } from './rules'
 
@@ -68,14 +68,24 @@ async function compute(): Promise<{ stats: PublicStatsFull; complete: boolean }>
   const monthsStart = `${addDays(end, -185).slice(0, 7)}-01`
   let complete = true
 
+  // Deux propriétés Search Console additionnées (19/12/2026, Jason : « la page
+  // chiffres est cassée ») : depuis la bascule du 13/12/2026, guidhote.fr
+  // n'a que les jours d'après ; l'historique est resté sur jasonmarinho.com.
+  // L'ancienne propriété en panne ne casse pas la page (guidhote.fr seul).
+  const ANCIEN_SITE = 'sc-domain:jasonmarinho.com' // ancien-domaine : historique Search Console
+  const lireGoogle = (site?: string) => Promise.all([
+    gscQuery({ startDate: start, endDate: end, dimensions: ['page'], rowLimit: 5000, site }),
+    gscQuery({ startDate: prevStart, endDate: prevEnd, dimensions: ['page'], rowLimit: 5000, site }),
+    gscQuery({ startDate: start, endDate: end, dimensions: ['query', 'page'], rowLimit: 25000, site }),
+    gscQuery({ startDate: monthsStart, endDate: end, dimensions: ['date'], site }),
+  ])
   const googleP = (async () => {
-    const [pages, prevPages, pairs, days] = await Promise.all([
-      gscQuery({ startDate: start, endDate: end, dimensions: ['page'], rowLimit: 5000 }),
-      gscQuery({ startDate: prevStart, endDate: prevEnd, dimensions: ['page'], rowLimit: 5000 }),
-      gscQuery({ startDate: start, endDate: end, dimensions: ['query', 'page'], rowLimit: 25000 }),
-      gscQuery({ startDate: monthsStart, endDate: end, dimensions: ['date'] }),
+    const [neuf, ancien] = await Promise.all([
+      lireGoogle(),
+      lireGoogle(ANCIEN_SITE).catch(() => { complete = false; return null }),
     ])
-    return { pages, prevPages, pairs, days }
+    const both = <K extends 0 | 1 | 2 | 3>(i: K, pageKeys: number[]) => mergeGscRows(ancien ? [ancien[i], neuf[i]] : [neuf[i]], pageKeys)
+    return { pages: both(0, [0]), prevPages: both(1, [0]), pairs: both(2, [1]), days: both(3, []) }
   })().catch(() => { complete = false; return null })
 
   const visitsP = (async () => {
@@ -215,9 +225,9 @@ const cachedFull = unstable_cache(async () => {
   const r = await compute()
   if (!r.complete) throw new Error('incomplet')
   return r.stats
-}, ['public-stats-v8'], { revalidate: 6 * 3600, tags: ['public-stats'] })
+}, ['public-stats-v9'], { revalidate: 6 * 3600, tags: ['public-stats'] })
 
-const cachedPartial = unstable_cache(async () => (await compute()).stats, ['public-stats-partial-v6'], { revalidate: 3600, tags: ['public-stats'] })
+const cachedPartial = unstable_cache(async () => (await compute()).stats, ['public-stats-partial-v7'], { revalidate: 3600, tags: ['public-stats'] })
 
 export async function loadPublicStats(): Promise<PublicStatsFull> {
   try {
