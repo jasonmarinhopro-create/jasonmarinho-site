@@ -75,3 +75,10 @@ Pas compris : photos (un photographe de l'annuaire, payé par le client), ménag
 5. **Plus tard** : signature de la lettre de mission avec la signature en ligne existante (`app/sign/[token]`), paiement en 2 fois via Stripe (déjà en place pour les pros), rappels automatiques par Web Push (déjà en place), guides avec captures pour ajouter un co-hôte.
 
 Réutilisé de l'app : sidebar et mode admin, blocs `.jm-block`, signature en ligne des contrats, Stripe, Web Push, fiche logement et calendrier iCal du client, annuaire des photographes, formations.
+
+## Suite (20/12/2026, retour de Jason)
+
+- Jason garde l'étude. Pas de code pour l'instant : on attend un client sérieux, puis étape 1 (à la main).
+- 150 €/mois jugé un peu cher. Piste : un suivi plus léger (1 visio + messages, environ 1 h 30 par mois) vers 90 €/mois, ou des séances à l'unité.
+- Repère donné à Jason par 2 personnes qui font déjà ce métier : environ 1 500 € pour un accompagnement complet (contenu exact à leur demander).
+- Idée à garder : mettre ces personnes en relation plutôt que tout faire soi-même. Un annuaire à part attendra d'en avoir assez (5 à 10). En attendant, la page « Accompagnement » du dashboard peut présenter l'offre de Jason et, quand ses places sont prises, ces personnes.
