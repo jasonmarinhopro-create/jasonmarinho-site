@@ -548,6 +548,27 @@ Object.assign(PRATIQUE, {
     conseil: '<strong>Côté artisan :</strong> pour une urgence ponctuelle avec un vieil utilitaire, le Pass 24 h suffit. Au-delà de 24 jours par an, il faut un véhicule autorisé.',
     sources: [{ label: 'Métropole Rouen Normandie : la ZFE-m en détail (mars 2026)', url: 'https://zfe.metropole-rouen-normandie.fr/sites/default/files/2026-03/ZFEm_detail_V20260309_0.pdf' }] }),
 })
+// Lot 2 des pages dépannage (20/12/2026, Jason : « continue les pages dépannage des autres villes »)
+Object.assign(PRATIQUE, {
+  'depannage-lcd-montpellier': zfe({ de: 'à Montpellier',
+    intro: 'À Montpellier, la zone à faibles émissions s’applique jour et nuit, et elle couvre toute la Métropole depuis l’été 2026. Les utilitaires ont été visés avant les voitures.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Utilitaires : Crit’Air 3 exclus depuis 2024', html: 'La zone est en vigueur depuis le <strong>1er juillet 2022</strong>, <strong>24 h sur 24 et 7 jours sur 7</strong>. L’exclusion des <strong>Crit’Air 3</strong> a commencé le <strong>1er janvier 2024 pour les utilitaires légers</strong> et les poids lourds, un an avant les voitures.' },
+      { icone: 'calendar-x', titre: 'Toute la Métropole depuis juillet 2026', html: 'Phase 1 : Montpellier et 10 communes autour. Phase 2, depuis le <strong>1er juillet 2026</strong> : <strong>toutes les communes de la Métropole</strong>. Une infraction coûte <strong>68 euros</strong> pour un utilitaire léger.' },
+      { icone: 'clock', titre: 'Pass 52 jours et dérogations', html: 'Un <strong>Pass 52 jours</strong> ouvre la zone à tout véhicule, quelle que soit sa vignette, 52 jours par année civile. Une dérogation existe pour les <strong>véhicules professionnels aménagés</strong> (aménagement inscrit sur la carte grise), et des aides aident à changer d’utilitaire.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> un utilitaire atelier aménagé peut entrer dans la dérogation des véhicules professionnels. Sinon, le Pass 52 jours couvre une activité occasionnelle dans la zone.',
+    sources: [{ label: 'Ville de Montpellier : circuler dans la zone à faibles émissions', url: 'https://www.montpellier.fr/en/daily-life/living-here/moving-around/I%27m-moving-around-in-my-car/turning-around-in-the-low-emissions-zone' }] }),
+  'depannage-lcd-nice': zfe({ de: 'à Nice',
+    intro: 'Bonne nouvelle pour les dépannages à Nice : la zone à faibles émissions du centre ne vise que les véhicules lourds. L’utilitaire de l’artisan peut venir.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Seuls les poids lourds visés', html: 'Dans la zone, seuls sont interdits les <strong>poids lourds de plus de 3,5 tonnes, bus et autocars Crit’Air 4, 5 ou non classés</strong>. Les autres véhicules, <strong>utilitaires légers compris</strong>, circulent librement.' },
+      { icone: 'calendar-x', titre: 'Le centre-ville', html: 'La zone couvre le centre de Nice, de la <strong>Promenade des Anglais</strong> et du quai des États-Unis jusqu’aux boulevards qui le bordent. La carte détaillée est publiée par la Ville.' },
+      { icone: 'clock', titre: 'Vignette et amende', html: 'La <strong>vignette Crit’Air</strong> reste obligatoire dans le périmètre (3,81 euros port compris sur le site officiel). Le non-respect des restrictions peut coûter <strong>68 euros</strong>.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> avec un utilitaire léger, rien ne change pour intervenir dans le centre, à condition d’avoir la vignette collée. Un camion de plus de 3,5 tonnes ancien, lui, reste interdit.',
+    sources: [{ label: 'Ville de Nice : circuler dans la ZFE, vignette Crit’Air', url: 'https://www.nice.fr/demarches/circuler-dans-la-zfe-vignette-critair/' }] }),
+})
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
