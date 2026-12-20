@@ -1,11 +1,65 @@
 [
  {
-  "titre": "File:Bordeaux Porte Cailhau R04.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Bordeaux_Porte_Cailhau_R04.jpg/500px-Bordeaux_Porte_Cailhau_R04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Porte_Cailhau_R04.jpg",
-  "w": 3928,
-  "h": 2756,
+  "titre": "File:Bordeaux Saint-Bruno R02.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bordeaux_Saint-Bruno_R02.jpg/500px-Bordeaux_Saint-Bruno_R02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Saint-Bruno_R02.jpg",
+  "w": 3408,
+  "h": 2520,
   "licence": "CC BY-SA 3.0",
   "auteur": "Marc Ryckaert (MJJR)"
+ },
+ {
+  "titre": "File:Bordeaux Mériadeck R02.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bordeaux_M%C3%A9riadeck_R02.jpg/500px-Bordeaux_M%C3%A9riadeck_R02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_M%C3%A9riadeck_R02.jpg",
+  "w": 3832,
+  "h": 2596,
+  "licence": "CC BY 3.0",
+  "auteur": "Marc Ryckaert (MJJR)"
+ },
+ {
+  "titre": "File:Citadis 402 Bordeaux 3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Citadis_402_Bordeaux_3.jpg/500px-Citadis_402_Bordeaux_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Citadis_402_Bordeaux_3.jpg",
+  "w": 4650,
+  "h": 2665,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "kallerna"
+ },
+ {
+  "titre": "File:Bordeaux - Église Notre-Dame - Grille du chœur sud - Assomption de la Vierge (Jean Moreau).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Bordeaux_-_%C3%89glise_Notre-Dame_-_Grille_du_ch%C5%93ur_sud_-_Assomption_de_la_Vierge_%28Jean_Moreau%29.jpg/500px-Bordeaux_-_%C3%89glise_Notre-Dame_-_Grille_du_ch%C5%93ur_sud_-_Assomption_de_la_Vierge_%28Jean_Moreau%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_-_%C3%89glise_Notre-Dame_-_Grille_du_ch%C5%93ur_sud_-_Assomption_de_la_Vierge_(Jean_Moreau).jpg",
+  "w": 6240,
+  "h": 4109,
+  "licence": "CC0",
+  "auteur": "Romainbehar"
+ },
+ {
+  "titre": "File:Bordeaux Grosse Horloge Face Nord 6.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Bordeaux_Grosse_Horloge_Face_Nord_6.jpg/500px-Bordeaux_Grosse_Horloge_Face_Nord_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Grosse_Horloge_Face_Nord_6.jpg",
+  "w": 4107,
+  "h": 3289,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Zairon"
+ },
+ {
+  "titre": "File:Bordeaux Grosse Horloge Cloche 3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bordeaux_Grosse_Horloge_Cloche_3.jpg/500px-Bordeaux_Grosse_Horloge_Cloche_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Grosse_Horloge_Cloche_3.jpg",
+  "w": 4270,
+  "h": 3437,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Zairon"
+ },
+ {
+  "titre": "File:13-Bordeaux - porte Saint-Eloi (4).JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/13-Bordeaux_-_porte_Saint-Eloi_%284%29.JPG/500px-13-Bordeaux_-_porte_Saint-Eloi_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:13-Bordeaux_-_porte_Saint-Eloi_(4).JPG",
+  "w": 4608,
+  "h": 3456,
+  "licence": "CC BY 3.0",
+  "auteur": "Image details Casio EX ZR1000 Orikrin1998 CC-BY-3.0"
  }
 ]
