@@ -1,0 +1,167 @@
+// Page entreprise LinkedIn de Guidhôte (20/12/2026, demande de Jason : 3 posts
+// par semaine). API « Community Management » de LinkedIn (accès demandé le
+// 20/12/2026) : OAuth 2.0 de l'administrateur de la page, puis publication au
+// nom de l'organisation (urn:li:organization:…) par l'API Posts.
+// Docs : learn.microsoft.com/linkedin/marketing/community-management/shares/posts-api
+// Variables : LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET (secrets GitHub,
+// recopiés sur le serveur par « Guidhôte : mise en ligne »), LINKEDIN_SCOPES
+// et LINKEDIN_API_VERSION facultatives.
+
+const AUTH = 'https://www.linkedin.com/oauth/v2'
+const API = 'https://api.linkedin.com/rest'
+
+/** Permissions demandées : publier et lire les posts de la page, trouver les pages administrées. */
+export const LINKEDIN_SCOPES = (process.env.LINKEDIN_SCOPES ?? 'rw_organization_admin r_organization_social w_organization_social').split(/\s+/).filter(Boolean)
+
+/**
+ * Version de l'API (en-tête LinkedIn-Version, AAAAMM) : LinkedIn publie une
+ * version par mois et retire les plus anciennes après un an environ. On vise
+ * le mois d'il y a deux mois, toujours disponible.
+ */
+export function apiVersion(now = new Date()): string {
+  if (process.env.LINKEDIN_API_VERSION) return process.env.LINKEDIN_API_VERSION
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1))
+  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`
+}
+
+function clientId(): string {
+  const id = process.env.LINKEDIN_CLIENT_ID
+  if (!id) throw new Error('LINKEDIN_CLIENT_ID manquant')
+  return id
+}
+
+export function buildLinkedInAuthorizeUrl(redirectUri: string, state: string): string {
+  const p = new URLSearchParams({ response_type: 'code', client_id: clientId(), redirect_uri: redirectUri, state, scope: LINKEDIN_SCOPES.join(' ') })
+  return `${AUTH}/authorization?${p}`
+}
+
+export async function exchangeLinkedInCode(code: string, redirectUri: string): Promise<{ accessToken: string; expiresIn: number; refreshToken: string | null; refreshExpiresIn: number | null }> {
+  const secret = process.env.LINKEDIN_CLIENT_SECRET
+  if (!secret) throw new Error('LINKEDIN_CLIENT_SECRET manquant')
+  const res = await fetch(`${AUTH}/accessToken`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: redirectUri, client_id: clientId(), client_secret: secret }),
+    cache: 'no-store',
+  })
+  const json = await res.json().catch(() => ({})) as Record<string, unknown>
+  if (!res.ok || typeof json.access_token !== 'string') throw new Error(`LinkedIn : échange du code refusé (${res.status} ${String(json.error_description ?? json.error ?? '')})`)
+  return {
+    accessToken: json.access_token,
+    expiresIn: Number(json.expires_in ?? 0),
+    refreshToken: typeof json.refresh_token === 'string' ? json.refresh_token : null,
+    refreshExpiresIn: json.refresh_token_expires_in ? Number(json.refresh_token_expires_in) : null,
+  }
+}
+
+/** Jeton renouvelé (seulement si LinkedIn a fourni un refresh_token à l'application). */
+export async function refreshLinkedInToken(refreshToken: string): Promise<{ accessToken: string; expiresIn: number; refreshToken: string | null }> {
+  const res = await fetch(`${AUTH}/accessToken`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refreshToken, client_id: clientId(), client_secret: process.env.LINKEDIN_CLIENT_SECRET ?? '' }),
+    cache: 'no-store',
+  })
+  const json = await res.json().catch(() => ({})) as Record<string, unknown>
+  if (!res.ok || typeof json.access_token !== 'string') throw new Error(`LinkedIn : renouvellement refusé (${res.status})`)
+  return { accessToken: json.access_token, expiresIn: Number(json.expires_in ?? 0), refreshToken: typeof json.refresh_token === 'string' ? json.refresh_token : null }
+}
+
+function headers(token: string, extra: Record<string, string> = {}): Record<string, string> {
+  return { Authorization: `Bearer ${token}`, 'LinkedIn-Version': apiVersion(), 'X-Restli-Protocol-Version': '2.0.0', ...extra }
+}
+
+async function api(token: string, path: string, init: RequestInit = {}): Promise<Response> {
+  const res = await fetch(`${API}${path}`, { ...init, headers: headers(token, (init.headers ?? {}) as Record<string, string>), cache: 'no-store' })
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    throw new Error(`LinkedIn ${init.method ?? 'GET'} ${path.split('?')[0]} : ${res.status} ${text.slice(0, 300)}`)
+  }
+  return res
+}
+
+/** Pages dont le membre connecté est administrateur. */
+export async function getAdministeredOrganizations(token: string): Promise<Array<{ id: string; name: string }>> {
+  const res = await api(token, '/organizationAcls?q=roleAssignee&role=ADMINISTRATOR&state=APPROVED')
+  const json = await res.json() as { elements?: Array<{ organization?: string; organizationTarget?: string }> }
+  const ids = [...new Set((json.elements ?? []).map(e => (e.organization ?? e.organizationTarget ?? '').split(':').pop() ?? '').filter(Boolean))]
+  const out: Array<{ id: string; name: string }> = []
+  for (const id of ids) {
+    let name = `Page ${id}`
+    try {
+      const org = await (await api(token, `/organizations/${id}`)).json() as { localizedName?: string }
+      if (org.localizedName) name = org.localizedName
+    } catch { /* nom facultatif */ }
+    out.push({ id, name })
+  }
+  return out
+}
+
+/**
+ * Texte d'un post : LinkedIn lit le champ « commentary » au format « little
+ * text », où ( ) [ ] { } < > @ | ~ _ * \ et # ont un sens (mentions, hashtags).
+ * On échappe tout sauf les # placés en tête d'un mot (vrais hashtags).
+ */
+export function escapeLittleText(text: string): string {
+  return String(text)
+    .replace(/[\\()[\]{}<>@|~_*]/g, c => `\\${c}`)
+    .replace(/#(?![\p{L}\p{N}])/gu, '\\#')
+}
+
+/** Envoie une image (URL publique) à LinkedIn et renvoie son urn:li:image. */
+async function uploadImage(token: string, owner: string, url: string): Promise<string> {
+  const init = await (await api(token, '/images?action=initializeUpload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ initializeUploadRequest: { owner } }),
+  })).json() as { value?: { uploadUrl?: string; image?: string } }
+  const uploadUrl = init.value?.uploadUrl
+  const image = init.value?.image
+  if (!uploadUrl || !image) throw new Error('LinkedIn : envoi d’image non initialisé')
+  const file = await fetch(url, { cache: 'no-store' })
+  if (!file.ok) throw new Error(`Image introuvable (${file.status}) : ${url}`)
+  const bytes = Buffer.from(await file.arrayBuffer())
+  const put = await fetch(uploadUrl, { method: 'PUT', headers: { Authorization: `Bearer ${token}` }, body: bytes, cache: 'no-store' })
+  if (!put.ok) throw new Error(`LinkedIn : envoi d’image refusé (${put.status})`)
+  return image
+}
+
+/** Corps de la requête /rest/posts (pur, testé). */
+export function buildLinkedInPost(author: string, body: string, images: string[], altTexts: string[] = []): Record<string, unknown> {
+  const post: Record<string, unknown> = {
+    author,
+    commentary: escapeLittleText(body),
+    visibility: 'PUBLIC',
+    distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
+    lifecycleState: 'PUBLISHED',
+    isReshareDisabledByAuthor: false,
+  }
+  if (images.length === 1) post.content = { media: { id: images[0], altText: altTexts[0] ?? '' } }
+  else if (images.length > 1) post.content = { multiImage: { images: images.map((id, i) => ({ id, altText: altTexts[i] ?? '' })) } }
+  return post
+}
+
+/** Publie un post (texte, image ou carrousel d'images) au nom de la page. Renvoie l'urn du post. */
+export async function publishToLinkedIn(organizationId: string, token: string, content: { body: string; mediaUrls: string[] }): Promise<string> {
+  const author = `urn:li:organization:${organizationId}`
+  const media = content.mediaUrls.filter(u => !/\.(mp4|mov)(\?|$)/i.test(u))
+  if (media.length !== content.mediaUrls.length) throw new Error('LinkedIn : vidéo pas encore prise en charge (image ou carrousel seulement)')
+  if (media.length > 20) throw new Error('LinkedIn : 20 images au plus')
+  const images: string[] = []
+  for (const url of media) images.push(await uploadImage(token, author, url))
+  const res = await api(token, '/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildLinkedInPost(author, content.body, images)) })
+  const id = res.headers.get('x-restli-id') ?? res.headers.get('x-linkedin-id')
+  if (!id) throw new Error('LinkedIn : post créé sans identifiant')
+  return id
+}
+
+/** J'aime et commentaires d'un post. */
+export async function getLinkedInPostStats(postUrn: string, token: string): Promise<{ likeCount: number; commentCount: number }> {
+  const json = await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}`)).json() as {
+    likesSummary?: { totalLikes?: number }; commentsSummary?: { aggregatedTotalComments?: number; totalFirstLevelComments?: number }
+  }
+  return {
+    likeCount: json.likesSummary?.totalLikes ?? 0,
+    commentCount: json.commentsSummary?.aggregatedTotalComments ?? json.commentsSummary?.totalFirstLevelComments ?? 0,
+  }
+}

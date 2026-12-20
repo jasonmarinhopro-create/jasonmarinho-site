@@ -1,0 +1,50 @@
+import { describe, it, expect } from 'vitest'
+import { apiVersion, escapeLittleText, buildLinkedInPost } from './linkedin'
+import { linkedinSlot, checkLinkedIn, linkedinCaption } from '../../../scripts/social/spec.mjs'
+
+describe('LinkedIn : API', () => {
+  it('version de l’API : le mois d’il y a deux mois', () => {
+    expect(apiVersion(new Date('2026-12-20T10:00:00Z'))).toBe('202610')
+    expect(apiVersion(new Date('2027-01-05T10:00:00Z'))).toBe('202611')
+  })
+  it('échappe les caractères réservés mais garde les hashtags', () => {
+    expect(escapeLittleText('Taxe (2026) : 1,70 € @mairie #airbnb #')).toBe('Taxe \\(2026\\) : 1,70 € \\@mairie #airbnb \\#')
+    expect(escapeLittleText('a_b *c*')).toBe('a\\_b \\*c\\*')
+  })
+  it('une image en media, plusieurs en multiImage', () => {
+    const one = buildLinkedInPost('urn:li:organization:1', 'Texte', ['urn:li:image:a'])
+    expect(one.content).toEqual({ media: { id: 'urn:li:image:a', altText: '' } })
+    const many = buildLinkedInPost('urn:li:organization:1', 'Texte', ['urn:li:image:a', 'urn:li:image:b'])
+    expect((many.content as { multiImage: { images: unknown[] } }).multiImage.images).toHaveLength(2)
+    expect(buildLinkedInPost('urn:li:organization:1', 'Texte', []).content).toBeUndefined()
+    expect(one.visibility).toBe('PUBLIC')
+  })
+})
+
+const spec = {
+  reseau: 'linkedin', slug: 'test-linkedin', format: 'carrousel', public: 'hotes',
+  slides: [{ type: 'couverture', titre: 'Titre' }, { type: 'point', titre: 'Un' }, { type: 'point', titre: 'Deux' }],
+  legende: 'Une légende assez longue pour passer la validation des posts.',
+  hashtags: ['#airbnb'], lien: 'https://guidhote.fr/blog/x',
+  sources: [{ titre: 'Service-Public.fr', url: 'https://www.service-public.fr/x' }],
+}
+
+describe('LinkedIn : file de la routine', () => {
+  it('créneaux mardi, mercredi, jeudi à 8 h UTC', () => {
+    expect(linkedinSlot(new Date('2026-12-20T10:00:00Z')).toISOString()).toBe('2026-12-22T08:00:00.000Z')
+    expect(linkedinSlot(new Date('2026-12-20T10:00:00Z'), ['2026-12-22']).toISOString()).toBe('2026-12-23T08:00:00.000Z')
+    expect(linkedinSlot(new Date('2026-12-24T07:00:00Z'), []).toISOString()).toBe('2026-12-29T08:00:00.000Z')
+  })
+  it('sources obligatoires', () => {
+    expect(checkLinkedIn(spec)).toEqual([])
+    expect(checkLinkedIn({ ...spec, sources: [] }).join()).toMatch(/sources/)
+    expect(checkLinkedIn({ ...spec, sources: [{ titre: 'X', url: 'http://x' }] }).join()).toMatch(/url https/)
+    expect(checkLinkedIn({ ...spec, format: 'reel' }).join()).toMatch(/carrousel ou photo/)
+  })
+  it('texte publié : légende, lien suivi, sources, hashtags', () => {
+    const t = linkedinCaption(spec)
+    expect(t).toContain('utm_source=linkedin')
+    expect(t).toContain('Sources :\n- Service-Public.fr : https://www.service-public.fr/x')
+    expect(t.endsWith('#airbnb')).toBe(true)
+  })
+})

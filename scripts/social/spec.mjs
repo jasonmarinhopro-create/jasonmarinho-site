@@ -143,3 +143,46 @@ export function nextSlot(now, takenDays = []) {
   while (taken.has(d.toISOString().slice(0, 10)) || !POST_DAYS.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1)
   return d
 }
+
+// ── LinkedIn (20/12/2026, Jason : 3 posts par semaine, tout sourcé) ──────────
+// Fichier `"reseau": "linkedin"` : carrousel (images) ou photo, sans story.
+// Créneau : mardi, mercredi, jeudi à 8 h UTC (9 h à Paris en hiver).
+export const LINKEDIN_DAYS = [2, 3, 4]
+export const LINKEDIN_HOUR_UTC = 8
+
+/** Prochain créneau LinkedIn libre, à au moins 2 h d'ici. */
+export function linkedinSlot(now, takenDays = []) {
+  const taken = new Set(takenDays)
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), LINKEDIN_HOUR_UTC))
+  if (d.getTime() - now.getTime() < 2 * 3600_000) d.setUTCDate(d.getUTCDate() + 1)
+  while (taken.has(d.toISOString().slice(0, 10)) || !LINKEDIN_DAYS.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1)
+  return d
+}
+
+/** Vérification d'un post LinkedIn : règles communes, plus des sources obligatoires. */
+export function checkLinkedIn(spec, opts = {}) {
+  const errs = checkSpec(spec, opts).filter(e => !e.startsWith('légende trop longue'))
+  if (spec.reseau !== 'linkedin') errs.push('reseau : "linkedin"')
+  if (!['carrousel', 'photo'].includes(spec.format)) errs.push('LinkedIn : format carrousel ou photo')
+  if (spec.story !== undefined && spec.story !== false) errs.push('LinkedIn : pas de story ("story" absent ou false)')
+  const legende = String(spec.legende ?? '')
+  if (legende.length > 2600) errs.push('légende LinkedIn trop longue (2 600 caractères, sources ajoutées ensuite)')
+  const src = spec.sources
+  if (!Array.isArray(src) || src.length < 1 || src.length > 6) errs.push('sources : 1 à 6 sources { "titre", "url" } (obligatoires sur LinkedIn)')
+  else src.forEach((x, i) => {
+    if (!x || typeof x.titre !== 'string' || !x.titre.trim()) errs.push(`source ${i + 1} : titre manquant`)
+    if (!x || !/^https:\/\/[^\s]+$/.test(String(x.url ?? ''))) errs.push(`source ${i + 1} : url https manquante`)
+  })
+  return errs
+}
+
+/** Texte publié sur LinkedIn : légende, lien suivi, sources, hashtags. */
+export function linkedinCaption(spec) {
+  const sources = (spec.sources ?? []).map(x => `- ${x.titre.trim()} : ${x.url}`).join('\n')
+  return [
+    String(spec.legende).trim(),
+    spec.lien ? `À lire : ${trackedLink(spec.lien, spec.slug, 'linkedin')}` : '',
+    sources ? `Sources :\n${sources}` : '',
+    (spec.hashtags ?? []).join(' '),
+  ].filter(Boolean).join('\n\n')
+}

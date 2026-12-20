@@ -68,6 +68,10 @@ et pages utiles au passage.
 4. **Refus** : si `data/social/refusees/` contient un fichier récent (moins de
    3 jours) que tu n'as pas encore corrigé, lis le motif (`.txt`) et dépose
    une version corrigée avec un nouveau slug.
+5. **LinkedIn** (depuis le 20/12/2026, voir « LinkedIn ») : 3 posts par
+   semaine, **mardi, mercredi, jeudi** à 9 h (Paris). Les lundis, mardis et
+   mercredis, dépose le post LinkedIn du lendemain s'il n'est pas déjà dans
+   `historique.md` (colonne « LinkedIn ») ni dans `data/social-queue/`.
 
 ## Publics et piliers
 
@@ -343,6 +347,64 @@ pas le créneau de tes stories du jour. Dans l'historique : lignes
 un métier revient souvent, c'est un sujet de post (un manque de pros, par
 exemple).
 
+## LinkedIn (page entreprise Guidhôte, 20/12/2026)
+
+Demande de Jason : « 3 par semaine », et « toutes les informations doivent
+être sourcées, c'est la réputation qui compte ». Rythme choisi : LinkedIn
+conseille au moins un post par jour ouvré pour une page
+(business.linkedin.com, bonnes pratiques des pages) ; on commence à 3 posts
+vérifiés plutôt que 5 moyens.
+
+- **Public** : hôtes qui louent sérieusement (plusieurs logements, conciergeries,
+  investisseurs), pros de l'annuaire, hôtels et résidences. Ton plus posé
+  qu'Instagram, toujours le tutoiement et le « je » de Jason.
+- **Sujets** : réglementation et fiscalité de la location courte durée
+  (numéro d'enregistrement, taxe de séjour, déclarations), chiffres officiels
+  du secteur, méthodes de gestion, outils de Guidhôte (seulement ce que décrit
+  le site). Un sujet par post, jamais un sujet publié sur LinkedIn il y a moins
+  de 45 jours.
+- **Sources obligatoires** : champ `sources`, 1 à 6 sources
+  `{ "titre", "url" }`, de préférence officielles (service-public.fr,
+  legifrance.gouv.fr, impots.gouv.fr, economie.gouv.fr, insee.fr, base DGFiP
+  de la taxe de séjour, centre d'aide Airbnb ou Booking pour leurs règles).
+  Chaque chiffre, date ou règle du post doit venir d'une de ces sources :
+  ouvre la page et vérifie avant d'écrire. Une page du blog de Guidhôte n'est
+  pas une source (c'est le `lien`). Doute : pas de post.
+- **Fichier** : `data/social-queue/AAAA-MM-JJ-linkedin-<slug>.json`, avec
+  `"reseau": "linkedin"`, `format` `carrousel` (3 à 9 diapositives, le mieux
+  sur LinkedIn pour une méthode) ou `photo`, `slides` (mêmes types et thèmes
+  qu'au-dessus), `legende` (600 à 1 500 caractères : une première ligne qui
+  accroche, des paragraphes courts, une question à la fin), `hashtags` (3 à
+  5), `lien` (une page de guidhote.fr), `sources`. Pas de Reel, pas de
+  story. Le texte publié est assemblé tout seul : légende, « À lire » avec
+  le lien suivi, « Sources : » avec la liste, hashtags.
+- **Avant la connexion de la page** dans l'admin, le fichier attend dans la
+  file sans être perdu (notice « en attente de la page LinkedIn ») : n'en
+  dépose pas plus de 3 d'avance.
+- **Rapport du dimanche** : une ligne par post LinkedIn (j'aime et
+  commentaires, colonne LinkedIn de `historique.md`).
+
+```json
+{
+  "reseau": "linkedin",
+  "slug": "linkedin-numero-enregistrement",
+  "format": "carrousel",
+  "public": "hotes",
+  "slides": [
+    { "type": "couverture", "kicker": "Réglementation", "titre": "…", "sous_titre": "…" },
+    { "type": "chiffre", "kicker": "Le chiffre", "valeur": "…", "label": "…", "source": "Service-public.fr" },
+    { "type": "liste", "titre": "…", "items": ["…", "…", "…"] },
+    { "type": "question", "titre": "…" }
+  ],
+  "legende": "Première ligne qui accroche.\n\nParagraphes courts.\n\nEt toi, … ?",
+  "hashtags": ["#locationcourteduree", "#airbnb", "#reglementation"],
+  "lien": "https://guidhote.fr/blog/<slug>",
+  "sources": [
+    { "titre": "Service-Public.fr, meublé de tourisme", "url": "https://www.service-public.fr/…" }
+  ]
+}
+```
+
 ## Rapport du dimanche
 
 Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
@@ -369,7 +431,7 @@ est périmé). Commit `docs(social): rapport JJ/MM/AAAA` et push.
 - Fichiers que tu peux créer ou modifier : `data/social-queue/*.json` (posts
   et réponses),
   `data/social/rapports/*.md`, `data/social/APPRENTISSAGES.md`. Rien d'autre.
-- Au plus par passage : un post et deux fichiers de stories (aujourd'hui et
-  demain). Doute sur un fait : pas de post plutôt qu'un post faux.
+- Au plus par passage : un post, deux fichiers de stories (aujourd'hui et
+  demain) et un post LinkedIn. Doute sur un fait : pas de post plutôt qu'un post faux.
 - JSON valide avant de pousser (pas de virgule finale, guillemets échappés).
 - Ne supprime jamais une publication.

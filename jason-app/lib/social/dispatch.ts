@@ -4,7 +4,8 @@
 // code, pour ne jamais avoir deux logiques de publication qui divergent.
 
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
-import { decryptToken } from '@/lib/security/crypto'
+import { decryptToken, encryptToken } from '@/lib/security/crypto'
+import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats } from '@/lib/social/linkedin'
 import { publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
@@ -71,6 +72,8 @@ export async function dispatchPost(postId: string): Promise<void> {
       let externalId: string
       if (target.platform === 'facebook') {
         externalId = await publishToFacebook(account.external_account_id, accessToken, content)
+      } else if (target.platform === 'linkedin') {
+        externalId = await publishToLinkedIn(account.external_account_id, await linkedinToken(db, account), content)
       } else if (target.platform === 'instagram') {
         externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
       } else if (storyNetwork(target.platform)) {
@@ -136,6 +139,30 @@ export async function dispatchPost(postId: string): Promise<void> {
   const failed = results.length - succeeded
   const finalStatus = stillProcessing > 0 ? 'scheduled' : failed === 0 ? 'done' : succeeded === 0 ? 'failed' : 'partial'
   await db.from('social_posts').update({ status: finalStatus }).eq('id', postId)
+}
+
+/**
+ * Jeton LinkedIn (valable 60 jours) : renouvelé avec le refresh_token si
+ * LinkedIn en a fourni un et que le jeton expire dans moins de 7 jours ;
+ * sinon le jeton stocké (l'admin reconnecte la page avant l'échéance).
+ */
+async function linkedinToken(db: ReturnType<typeof serviceClient>, account: { id: string; access_token: string; refresh_token?: string | null; token_expires_at?: string | null }): Promise<string> {
+  const token = decryptToken(account.access_token)
+  const soon = account.token_expires_at && new Date(account.token_expires_at).getTime() - Date.now() < 7 * 86_400_000
+  if (!soon || !account.refresh_token) return token
+  try {
+    const r = await refreshLinkedInToken(decryptToken(account.refresh_token))
+    await db.from('social_accounts').update({
+      access_token: encryptToken(r.accessToken),
+      ...(r.refreshToken ? { refresh_token: encryptToken(r.refreshToken) } : {}),
+      token_expires_at: new Date(Date.now() + r.expiresIn * 1000).toISOString(),
+      updated_at: new Date().toISOString(),
+    }).eq('id', account.id)
+    return r.accessToken
+  } catch (err) {
+    log.warn('renouvellement LinkedIn échoué, jeton actuel utilisé', { err: err instanceof Error ? err.message : String(err) })
+    return token
+  }
 }
 
 /** Réseau d'une cible story (facebook_story → facebook), sinon null */

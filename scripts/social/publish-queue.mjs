@@ -16,7 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkSpec, checkStories, captions, nextSlot, storySlot } from './spec.mjs'
+import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption } from './spec.mjs'
 import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
@@ -132,6 +132,36 @@ async function publishOne(file) {
   return { slug: spec.slug, format: spec.format, slot: slot.toISOString(), images: media.length + story.length }
 }
 
+/**
+ * Post LinkedIn (20/12/2026) : rendu comme un carrousel, publié par la page
+ * entreprise. Tant qu'aucune page LinkedIn n'est connectée dans l'admin, le
+ * fichier reste dans la file (rien n'est programmé ni perdu).
+ */
+async function publishLinkedIn(file) {
+  const spec = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const errs = checkLinkedIn(spec, { exists: p => fs.existsSync(path.join(ROOT, p)) })
+  if (errs.length) throw new Error(errs.join(' ; '))
+  const accounts = await rest('social_accounts?select=id&platform=eq.linkedin&status=eq.active')
+  if (!accounts.length) return { slug: spec.slug, format: spec.format, slot: 'en attente de la page LinkedIn (non connectée)', images: 0, keep: true }
+  const recent = await rest(`social_posts?select=media_urls&created_at=gte.${new Date(Date.now() - 45 * 86400000).toISOString()}`)
+  if (recent.some(p => (p.media_urls ?? []).some(u => sameSlug(u, spec.slug)))) return { slug: spec.slug, format: spec.format, slot: 'déjà programmé', images: 0, skipped: true }
+  await photos(spec)
+  const out = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', 'social-'))
+  const dir = `auto/${new Date().toISOString().slice(0, 10)}-${spec.slug}`
+  const media = []
+  for (const f of await renderFeed(spec, out)) media.push(await upload(f, `${dir}/${path.basename(f)}`))
+  const [admin] = await rest('profiles?select=id&role=eq.admin&limit=1')
+  const upcoming = await rest(`social_posts?select=scheduled_at&status=eq.scheduled&platforms=cs.{linkedin}&scheduled_at=gte.${new Date().toISOString()}`)
+  const slot = spec.maintenant ? new Date(Date.now() + 60000) : linkedinSlot(new Date(), upcoming.map(p => String(p.scheduled_at).slice(0, 10)))
+  const body = linkedinCaption(spec)
+  const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
+    created_by: admin.id, body, media_urls: media, platforms: ['linkedin'], scheduled_at: slot.toISOString(), status: 'scheduled',
+  }) })
+  await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{ post_id: post.id, platform: 'linkedin', status: 'pending', body_override: null }]) })
+  fs.rmSync(out, { recursive: true, force: true })
+  return { slug: spec.slug, format: spec.format, slot: slot.toISOString(), images: media.length }
+}
+
 /** Série de stories d'un jour sans post (fichier « format": "stories" ») */
 async function publishStories(file) {
   return publishStoriesSpec(JSON.parse(fs.readFileSync(file, 'utf8')))
@@ -217,7 +247,8 @@ async function writeHistory() {
     const t = p.social_post_targets ?? []
     const st = pf => { const x = t.find(y => y.platform === pf); return x ? `${x.status}${x.status === 'published' ? ` ${x.like_count ?? 0} j'aime ${x.comment_count ?? 0} comm.` : ''}` : '-' }
     const story = t.some(y => y.platform.endsWith('_story')) ? ` · stories FB ${st('facebook_story')} IG ${st('instagram_story')}` : ''
-    return `- ${String(p.scheduled_at || p.created_at).slice(0, 10)} · ${fmt(p)} · ${slugOf(p)} · FB ${st('facebook')} · IG ${st('instagram')}${story} · « ${firstLine(p.body).replace(/\|/g, '/')} »`
+    const li = (p.platforms ?? []).includes('linkedin') ? ` · LinkedIn ${st('linkedin')}` : ''
+    return `- ${String(p.scheduled_at || p.created_at).slice(0, 10)} · ${fmt(p)} · ${slugOf(p)} · FB ${st('facebook')} · IG ${st('instagram')}${story}${li} · « ${firstLine(p.body).replace(/\|/g, '/')} »`
   })
   const count = s => comments.filter(c => c.reply_status === s).length
   const md = `# Historique des publications réseaux sociaux
@@ -271,10 +302,12 @@ if (process.argv[2] !== 'historique') {
       continue
     }
     try {
-      const isStories = JSON.parse(fs.readFileSync(file, 'utf8'))?.format === 'stories'
-      const r = isStories ? await publishStories(file) : await publishOne(file)
-      console.log(`::notice title=${isStories ? 'Stories programmées' : 'Publication programmée'}::${r.slug} (${r.format ?? 'stories'}, ${r.images} média) le ${r.slot}`)
-      fs.rmSync(file)
+      const head = JSON.parse(fs.readFileSync(file, 'utf8'))
+      const isStories = head?.format === 'stories'
+      const isLinkedIn = head?.reseau === 'linkedin'
+      const r = isLinkedIn ? await publishLinkedIn(file) : isStories ? await publishStories(file) : await publishOne(file)
+      console.log(`::notice title=${isLinkedIn ? 'LinkedIn programmé' : isStories ? 'Stories programmées' : 'Publication programmée'}::${r.slug} (${r.format ?? 'stories'}, ${r.images} média) le ${r.slot}`)
+      if (!r.keep) fs.rmSync(file)
     } catch (err) {
       failed++
       if (isTransient(err)) {

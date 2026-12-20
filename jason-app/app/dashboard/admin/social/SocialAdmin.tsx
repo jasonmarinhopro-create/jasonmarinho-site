@@ -111,6 +111,8 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const router = useRouter()
   const metaConnected = searchParams.get('meta_connected')
   const metaError = searchParams.get('meta_error')
+  const linkedinConnected = searchParams.get('linkedin_connected')
+  const linkedinError = searchParams.get('linkedin_error')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const defaultPlatforms = IMPLEMENTED_PLATFORMS.filter(p => accounts.some(a => a.platform === p && a.status === 'active'))
@@ -405,6 +407,38 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
                 <ArrowClockwise size={13} /> Reconnecter (rafraîchir les permissions)
               </a>
             )}
+            {(() => {
+              // Page entreprise LinkedIn (20/12/2026) : jeton de 60 jours, date de fin affichée
+              const meta = PLATFORM_META.linkedin
+              const list = byPlatform('linkedin')
+              const exp = list[0]?.token_expires_at ? new Date(list[0].token_expires_at) : null
+              const days = exp ? Math.round((exp.getTime() - Date.now()) / 86_400_000) : null
+              return (
+                <>
+                  <div style={s.accountRow}>
+                    <span style={{ color: meta.color, display: 'flex' }}><meta.Icon size={18} weight="fill" /></span>
+                    <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {list.length === 0
+                        ? <span style={{ color: 'var(--text-muted)' }}>LinkedIn : non connecté</span>
+                        : list.map(a => a.display_name ?? a.external_account_id).join(', ')}
+                    </span>
+                    {list.map(account => (
+                      <button key={account.id} onClick={() => disconnect(account.id)} disabled={isPending} style={s.iconBtn} title="Déconnecter LinkedIn">
+                        <X size={13} />
+                      </button>
+                    ))}
+                  </div>
+                  {days !== null && (
+                    <span style={{ fontSize: 12, color: days < 10 ? 'var(--danger-text)' : 'var(--text-3)' }}>
+                      Accès LinkedIn valable {days > 0 ? `encore ${days} jour${days > 1 ? 's' : ''}` : 'expiré'} : reconnecte la page avant l’échéance.
+                    </span>
+                  )}
+                  <a href="/api/social/connect/linkedin" style={list.length === 0 ? s.connectBtn : s.reconnectLink}>
+                    {list.length === 0 ? <><Plus size={15} /> Connecter la page LinkedIn</> : <><ArrowClockwise size={13} /> Reconnecter LinkedIn</>}
+                  </a>
+                </>
+              )
+            })()}
             <div style={s.asideSep} />
             <div style={s.asideLabel}>Prochaine publication</div>
             {nextPost ? (
@@ -429,6 +463,12 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
       {metaConnected && (
         <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>Compte Meta connecté.</div>
+      )}
+      {linkedinConnected && (
+        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>Page LinkedIn connectée.</div>
+      )}
+      {linkedinError && (
+        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion LinkedIn : {decodeURIComponent(linkedinError)}</div>
       )}
       {metaError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Meta : {decodeURIComponent(metaError)}</div>

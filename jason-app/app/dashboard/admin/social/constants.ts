@@ -16,5 +16,5 @@ export const PLATFORM_META: Record<string, { label: string; Icon: React.ElementT
 export const TARGET_STATUS_LABEL: Record<string, string> = {
   pending: 'En attente', publishing: 'En cours', published: 'Publié', failed: 'Échec',
 }
-export const IMPLEMENTED_PLATFORMS = ['facebook', 'instagram']
+export const IMPLEMENTED_PLATFORMS = ['facebook', 'instagram', 'linkedin']
 export const ALL_PLATFORMS = ['instagram', 'facebook', 'pinterest', 'x', 'linkedin']
