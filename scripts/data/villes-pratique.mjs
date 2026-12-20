@@ -418,6 +418,75 @@ Object.assign(PRATIQUE, {
     intro: 'À Angers, le château et ses tours sont l’image de la ville. C’est aussi un domaine national : son image ne se réutilise pas librement dans une annonce de location.',
     conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire avant la séance. Sans elle, montre plutôt le quartier et les rues autour du logement.' }),
 })
+// Bâtiments et œuvres récents des grandes villes (20/12/2026, Jason : « continue
+// les pages photographe des autres villes »). Auteurs et dates lus sur les
+// sites officiels (musées, offices de tourisme, métropoles). Une œuvre de
+// l'année N reste protégée au moins jusqu'en N + 70 (70 ans après la mort de
+// l'auteur, mort forcément après la création) : seule année écrite quand la
+// date de création est confirmée.
+function recent({ de, titre, intro, carte, conseil, sources }) {
+  return {
+    label: `Règles photo ${de}`,
+    titre,
+    intro,
+    cartes: [carte, CARTE_ANNONCE, CARTE_RECENT],
+    conseilsTitre: `Ce que ça change pour ta séance photo ${de}`,
+    conseils: [
+      '<strong>Le logement d’abord :</strong> une annonce se loue sur ses pièces, sa lumière et sa vue. Le monument se cite dans le texte (« à 10 minutes à pied de… »), sans démarche à faire.',
+      conseil,
+      '<strong>En parler avant la séance :</strong> dis au photographe ce que tu veux montrer. S’il faut une autorisation, elle se demande avant, jamais après la mise en ligne.',
+    ],
+    sources: [...sources, SRC_70ANS],
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'photographe-lcd-marseille': recent({ de: 'à Marseille',
+    titre: 'Mucem et ombrière : <em>ce que ta photo peut montrer</em>',
+    intro: 'Le Vieux-Port, le Mucem et son fort : à Marseille, l’envie de mettre la vue la plus connue dans l’annonce est forte. Deux de ces repères sont des œuvres récentes, protégées par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: 'Deux œuvres de 2013', html: 'Le <strong>Mucem</strong> (bâtiment J4, Rudy Ricciotti avec Roland Carta, inauguré en 2013) et l’<strong>ombrière du Vieux-Port</strong> (Norman Foster, inaugurée en mars 2013) sont protégés <strong>au moins jusqu’en 2083</strong>. En faire le sujet d’une photo d’annonce demande l’accord de leurs auteurs.' },
+    conseil: '<strong>Le Vieux-Port autrement :</strong> les quais, les bateaux et la lumière du port se montrent sans démarche. Évite seulement de cadrer l’ombrière ou le Mucem comme sujet principal.',
+    sources: [
+      { label: 'Mucem : l’architecture du Mucem', url: 'https://mucem.org/en/the-architecture-of-the-mucem/' },
+      { label: 'Office de tourisme de Marseille : l’ombrière du Vieux-Port', url: 'https://www.marseille-tourisme.com/decouvrez-marseille/culture-et-patrimoine/ombriere-du-vieux-port-marseille-1er-fr-2799687/' },
+    ] }),
+  'photographe-lcd-metz': recent({ de: 'à Metz',
+    titre: 'Le Centre Pompidou-Metz : <em>ce que ta photo peut montrer</em>',
+    intro: 'Son grand toit blanc est devenu une image de Metz. C’est une œuvre récente, protégée par le droit d’auteur de ses architectes.',
+    carte: { icone: 'buildings', titre: 'Un bâtiment de 2010', html: 'Le <strong>Centre Pompidou-Metz</strong>, conçu par <strong>Shigeru Ban et Jean de Gastines</strong> et inauguré en 2010, reste protégé <strong>au moins jusqu’en 2080</strong>. En faire le sujet d’une photo d’annonce demande l’accord de ses auteurs.' },
+    conseil: '<strong>La cathédrale et la vieille ville :</strong> la pierre de Jaumont et les rues du centre se montrent sans démarche. Le toit du Centre Pompidou se cite dans le texte.',
+    sources: [{ label: 'Centre Pompidou-Metz : l’architecture', url: 'https://www.centrepompidou-metz.fr/en/unique-architecture' }] }),
+  'photographe-lcd-nantes': recent({ de: 'à Nantes',
+    titre: 'Le Grand Éléphant : <em>ce que ta photo peut montrer</em>',
+    intro: 'Le Grand Éléphant des Machines de l’île attire les voyageurs à Nantes. C’est une œuvre d’artistes, protégée par le droit d’auteur, comme un bâtiment récent.',
+    carte: { icone: 'buildings', titre: 'Une œuvre de 2007', html: 'Le <strong>Grand Éléphant</strong>, imaginé par <strong>François Delarozière et Pierre Orefice</strong>, émerveille Nantes depuis 2007 : il reste protégé <strong>au moins jusqu’en 2077</strong>. Bon à savoir : ses voyages sont arrêtés pour maintenance du 2 novembre 2026 au 26 février 2027.' },
+    conseil: '<strong>L’île de Nantes autrement :</strong> les quais, les grues et les hangars se montrent sans démarche. L’éléphant se cite dans le texte de l’annonce.',
+    sources: [
+      { label: 'Les Machines de l’île : le projet artistique', url: 'https://www.lesmachines-nantes.fr/en/the-project/the-artistic-project/' },
+      { label: 'Nantes Métropole : le Grand Éléphant en maintenance', url: 'https://metropole.nantes.fr/actualites/le-grand-elephant-se-retire-pour-quatre-mois-de-maintenance' },
+    ] }),
+  'photographe-lcd-lyon': recent({ de: 'à Lyon',
+    titre: 'Le musée des Confluences : <em>ce que ta photo peut montrer</em>',
+    intro: 'Entre cristal et nuage, le musée des Confluences est devenu une image du Lyon moderne. C’est une œuvre récente, protégée par le droit d’auteur de ses architectes.',
+    carte: { icone: 'buildings', titre: 'Un bâtiment contemporain', html: 'Le <strong>musée des Confluences</strong> a été conçu par l’agence autrichienne <strong>Coop Himmelb(l)au</strong>, sa seule réalisation française. Bâtiment contemporain, il est protégé par le droit d’auteur : en faire le sujet d’une photo d’annonce demande l’accord de ses auteurs.' },
+    conseil: '<strong>Le Vieux-Lyon et les quais :</strong> les façades Renaissance, les traboules et les quais de Saône se montrent sans démarche. Le musée se cite dans le texte.',
+    sources: [{ label: 'Ville de Lyon : le musée des Confluences', url: 'https://www.lyon.fr/lieu/musees/musee-des-confluences' }] }),
+  'photographe-lcd-nimes': recent({ de: 'à Nîmes',
+    titre: 'Arènes et musée de la Romanité : <em>ce que ta photo peut montrer</em>',
+    intro: 'À Nîmes, deux bâtiments se font face : les arènes romaines et le musée de la Romanité. Le premier est libre de droits, le second est une œuvre récente, protégée par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: '2 000 ans d’écart', html: 'Le <strong>musée de la Romanité</strong>, conçu par <strong>Elizabeth de Portzamparc</strong> en réponse aux arènes, est protégé par le droit d’auteur : en faire le sujet d’une photo d’annonce demande son accord. Les <strong>arènes</strong>, elles, sont depuis longtemps dans le domaine public.' },
+    conseil: '<strong>Les arènes, oui :</strong> une vue sur l’amphithéâtre romain se montre sans démarche. Cadre-la sans faire du musée vitré le sujet de la photo.',
+    sources: [{ label: 'Musée de la Romanité : la conception du musée', url: 'https://museedelaromanite.fr/?p=2196' }] }),
+})
+// Bordeaux en attente : la photo de ville (img/villes/bordeaux.webp) montre le miroir d'eau.
+export const PRATIQUE_EN_ATTENTE = {
+  'photographe-lcd-bordeaux': recent({ de: 'à Bordeaux',
+    titre: 'Le miroir d’eau : <em>ce que ta photo peut montrer</em>',
+    intro: 'La place de la Bourse qui se reflète dans le miroir d’eau, c’est l’image de Bordeaux. La place date du XVIIIe siècle, mais le miroir d’eau est une œuvre récente, protégée par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: 'Le miroir d’eau, 2006', html: 'Le <strong>miroir d’eau</strong>, livré en 2006, est l’œuvre du paysagiste <strong>Michel Corajoud</strong>, mort en octobre 2014 : il reste protégé <strong>au moins jusqu’en 2084</strong>. Une photo d’annonce centrée sur lui demande l’accord des ayants droit.' },
+    conseil: '<strong>Les quais et les façades :</strong> la pierre blonde, les quais et les rues du centre se montrent sans démarche. Garde le reflet du miroir d’eau pour tes souvenirs.',
+    sources: [{ label: 'Batiweb : le concepteur du miroir d’eau de Bordeaux est décédé (30/10/2014)', url: 'https://www.batiweb.com/actualites/architecture/le-concepteur-du-miroir-d-eau-a-bordeaux-est-decede-25322' }] }),
+}
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
