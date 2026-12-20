@@ -622,6 +622,15 @@ Object.assign(PRATIQUE, {
     conseil: '<strong>Côté artisan :</strong> si tes interventions passent par le centre-ville, c’est l’abonnement « urgence » qu’il te faut, l’itinérant ne couvre pas le centre.',
     sources: [{ label: 'Ville d’Amiens : règlements de distribution des abonnements de stationnement 2026', url: 'https://www.amiens.fr/Media/Images/Vivre-a-Amiens/Mobilite/Reglements-de-distribution-des-abonnements-de-stationnements_2026' }] }),
 })
+PRATIQUE['depannage-lcd-metz'] = stationnement({ de: 'à Metz',
+  intro: 'À Metz, la Ville garde un tarif de stationnement à la journée pour les artisans qui interviennent sur des chantiers. Le stationnement sur voirie a changé d’exploitant au 1er janvier 2026.',
+  cartes: [
+    { icone: 'clock', titre: '10 euros la journée', html: 'Le <strong>tarif journalier artisans</strong> est de <strong>10 euros</strong>, pour les artisans des codes <strong>NAF 43.2, 43.3 et 43.9</strong> (installation électrique et de plomberie, finitions, autres travaux spécialisés) qui interviennent sur des chantiers.' },
+    { icone: 'warning-circle', titre: 'Inscription chaque année', html: 'Il faut <strong>s’inscrire auprès de Metz Stationnement</strong>, le délégataire, avec un <strong>extrait D1 de moins de 3 mois</strong> (ou la carte annuelle de la Chambre des métiers) et la carte grise au nom de l’entreprise, à renouveler chaque année.' },
+    { icone: 'calendar-x', titre: 'Sinon : 30 euros', html: 'Sans paiement, le <strong>forfait post-stationnement est de 30 euros</strong>. Il ne couvre qu’une durée limitée selon la zone : <strong>2 h 30 en zone A</strong>, jusqu’à 10 heures dans les zones les plus éloignées.' },
+  ],
+  conseil: '<strong>Côté artisan messin :</strong> pour une journée d’intervention en centre-ville, le tarif artisans à 10 euros coûte bien moins qu’un forfait post-stationnement, qui ne couvre en plus que 2 h 30 en zone A.',
+  sources: [{ label: 'Ville de Metz : décision tarifaire du stationnement payant (publiée le 13/01/2026)', url: 'https://metz.fr/fichiers/2026/01/13/Decision_Tarifaire_Stationnement_Payant_date.pdf' }] })
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'

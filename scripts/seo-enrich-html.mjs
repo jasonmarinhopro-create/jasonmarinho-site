@@ -34,7 +34,7 @@ const ROOT = path.resolve(path.dirname(__filename), '..')
 // le schema déclarait 200x200 alors que le fichier était 1600x1600 →
 // Google peut ignorer le mismatch.
 const ORG_SCHEMA = `<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://instagram.com/jason_marinho","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
+{"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
 </script>`
 
 const MANIFEST_LINK = `<link rel="manifest" href="/manifest.json">`
