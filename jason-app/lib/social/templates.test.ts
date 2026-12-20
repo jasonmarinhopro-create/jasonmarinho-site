@@ -57,3 +57,11 @@ describe('typographie des visuels (19/11/2026)', () => {
     expect(fr('1 000 €')).toBe('1 000 €')
   })
 })
+
+describe('contraste des visuels (20/12/2026)', () => {
+  it('le bloc astuce garde un texte foncé, même sur photo', () => {
+    const html = storyFrameHtml({ format: 'stories', photo: 'img/x.jpg' }, [{ type: 'astuce', titre: 'Les *droits*', texte: 'Texte' }], 0)
+    expect(html).toContain('class="s photo"')
+    expect(html).toContain('.s .box,.s .box h2{color:#0E1A14}')
+  })
+})

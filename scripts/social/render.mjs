@@ -62,6 +62,40 @@ async function load(page, srv, html) {
   srv.set(assertNoBlank(html))
   await page.goto(`${srv.base}/__slide`, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
+  const bad = await page.evaluate(lowContrast)
+  if (bad.length) throw new Error(`Visuel refusé : texte illisible sur son fond (${bad.join(' ; ')})`)
+}
+
+/**
+ * Lisibilité (20/12/2026, story publiée blanc sur blanc) : chaque texte visible
+ * est comparé à la couleur de son fond (le premier parent qui en a une ; un
+ * parent qui porte une photo `.bg` compte comme sombre). Contraste minimal 3:1
+ * (WCAG, grands textes). Exécuté dans la page : pas d'import.
+ */
+export function lowContrast() {
+  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number)
+  const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
+    .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0)
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05) }
+  const bgOf = el => {
+    for (let e = el; e; e = e.parentElement) {
+      if ([...e.children].some(c => c.classList?.contains('bg'))) return [14, 26, 20]
+      const c = rgb(getComputedStyle(e).backgroundColor)
+      if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c.slice(0, 3)
+    }
+    return [255, 255, 255]
+  }
+  const out = []
+  for (const el of document.querySelectorAll('.s *')) {
+    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+    if (!own) continue
+    const st = getComputedStyle(el)
+    if (st.visibility === 'hidden' || st.display === 'none' || Number(st.opacity) === 0) continue
+    // mark : surlignage dessiné en dégradé, on juge le texte sur le fond du parent
+    const r = ratio(rgb(st.color).slice(0, 3), bgOf(el))
+    if (r < 3) out.push(`« ${el.textContent.trim().slice(0, 40)} » ${r.toFixed(1)}:1`)
+  }
+  return out
 }
 
 /** Carrousel ou photo simple : une image par diapositive. */

@@ -150,6 +150,11 @@ ol li>span:first-child{font-size:${f.tall ? 30 : 26}px;font-weight:600;color:#00
 .yellow .kick{color:#0E1A14}.yellow .kick::before{background:#fff}
 .yellow mark{background:linear-gradient(transparent 58%,#fff 58%,#fff 92%,transparent 92%)}
 .yellow .foot{border-color:rgba(14,26,20,.18)}
+/* Le bloc astuce reste blanc sur tous les fonds : son texte garde l'encre
+   (20/12/2026, story « droits d'utilisation » publiée blanc sur blanc sur photo) */
+.s .box,.s .box h2{color:#0E1A14}
+.s .box .txt{color:#2E3B33}
+.s .box mark{background:linear-gradient(transparent 58%,#F2BE3D 58%,#F2BE3D 92%,transparent 92%)}
 `
 function editorial(slide, c) {
   const { i, total, f, mode, spec } = c
