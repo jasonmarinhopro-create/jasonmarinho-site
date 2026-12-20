@@ -569,6 +569,59 @@ Object.assign(PRATIQUE, {
     conseil: '<strong>Côté artisan :</strong> avec un utilitaire léger, rien ne change pour intervenir dans le centre, à condition d’avoir la vignette collée. Un camion de plus de 3,5 tonnes ancien, lui, reste interdit.',
     sources: [{ label: 'Ville de Nice : circuler dans la ZFE, vignette Crit’Air', url: 'https://www.nice.fr/demarches/circuler-dans-la-zfe-vignette-critair/' }] }),
 })
+// Pages dépannage sans zone à faibles émissions (20/12/2026, Jason : « bloc stationnement ») :
+// stationnement des artisans en intervention, d'après les pages et règlements officiels.
+function stationnement({ de, intro, cartes, conseil, sources }) {
+  return {
+    label: `Stationner ${de}`,
+    titre: `Stationner pour intervenir : <em>les règles ${de}</em>`,
+    intro,
+    cartes,
+    conseilsTitre: `Ce que ça change pour un dépannage ${de}`,
+    conseils: [
+      '<strong>Côté hôte :</strong> le stationnement de l’artisan se retrouve souvent sur la facture. Demande-lui avant s’il a un abonnement professionnel, et indique dans tes consignes le parking ou la place la plus proche.',
+      conseil,
+      '<strong>Garder les justificatifs :</strong> les tarifs professionnels se demandent avec un Kbis ou un extrait D1 et la carte grise au nom de l’entreprise. Mieux vaut les avoir prêts avant le premier chantier.',
+    ],
+    sources,
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'depannage-lcd-bordeaux': stationnement({ de: 'à Bordeaux',
+    intro: 'À Bordeaux, une journée de stationnement au tarif visiteur peut coûter cher en zone rouge. Depuis le 1er janvier 2026, tous les artisans de la Gironde ont droit au tarif professionnel.',
+    cartes: [
+      { icone: 'clock', titre: '1,60 euro par jour', html: 'Le tarif professionnel est de <strong>1,60 euro par jour</strong> ou <strong>32 euros par mois</strong>, contre <strong>jusqu’à 39 euros par jour</strong> au tarif visiteur en zone rouge. Le stationnement est payant <strong>de 9 h à 19 h, du lundi au samedi</strong>.' },
+      { icone: 'calendar-x', titre: 'Itinérants : toute la ville', html: 'Les artisans <strong>itinérants girondins</strong> ont un droit valable <strong>dans toute la ville</strong>, à condition que leur code NAF figure dans la liste de la Ville (par exemple l’électricité, la plomberie et le chauffage). Ouvert à toute la Gironde depuis le 1er janvier 2026.' },
+      { icone: 'warning-circle', titre: 'La démarche', html: 'Demande en ligne sur <strong>monstationnement.bordeaux.fr</strong> : droit accordé <strong>sous trois jours</strong> après étude du dossier. Ou au service stationnement de la Cité municipale, 4 rue Claude-Bonnier, du lundi au vendredi de 9 h à 17 h.' },
+    ],
+    conseil: '<strong>Côté artisan girondin :</strong> si tu interviens souvent à Bordeaux, l’abonnement au mois se rembourse en quelques jours de stationnement visiteur évités. Fais la demande avant l’intervention, pas le jour même.',
+    sources: [
+      { label: 'Ville de Bordeaux : le stationnement pour les professionnels (mis à jour le 29/10/2026)', url: 'https://www.bordeaux.fr/le-stationnement-pour-les-professionnels-a-bordeaux' },
+      { label: 'Ville de Bordeaux : le tarif professionnel s’élargit aux artisans girondins', url: 'https://www.bordeaux.fr/le-mag/le-tarif-de-stationnement-evolue-et-selargit-pour-les-artisans-girondins' },
+    ] }),
+  'depannage-lcd-nantes': stationnement({ de: 'à Nantes',
+    intro: 'À Nantes, un dépannage rapide se gare sur une place payante. Pour des travaux prévus entre deux saisons, la Métropole permet de réserver un emplacement devant le logement.',
+    cartes: [
+      { icone: 'calendar-x', titre: 'Réserver 14 jours avant', html: 'Particuliers et professionnels peuvent <strong>réserver un emplacement pour travaux</strong>, démarche payante. La demande se fait <strong>au moins 14 jours à l’avance</strong>, par formulaire envoyé à autorisation.stationnement@nantesmetropole.fr.' },
+      { icone: 'warning-circle', titre: 'Panneaux 48 h avant', html: 'Les panneaux d’interdiction de stationner se posent <strong>au moins 48 heures avant</strong> les travaux (hors dimanches et jours fériés), puis une attestation est envoyée à la police municipale. C’est ce qui permet d’enlever un véhicule gênant.' },
+      { icone: 'clock', titre: 'Le jour J', html: 'La plaque du véhicule autorisé s’enregistre à l’horodateur (ticket « autorisations spéciales ») ou sur l’application <strong>PayByPhone</strong>, code <strong>44035</strong>. Des conditions préférentielles existent aussi pour les professionnels.' },
+    ],
+    conseil: '<strong>Côté hôte :</strong> pour une rénovation entre deux réservations (salle de bains, cuisine), bloque la date avec l’artisan au moins trois semaines avant pour avoir l’emplacement réservé.',
+    sources: [
+      { label: 'Nantes Métropole : réserver un stationnement pour travaux (mis à jour le 20/08/2026)', url: 'https://metropole.nantes.fr/stationnement-demenagement' },
+      { label: 'Nantes Métropole : stationner dans la rue', url: 'https://metropole.nantes.fr/stationner-rues' },
+    ] }),
+  'depannage-lcd-amiens': stationnement({ de: 'à Amiens',
+    intro: 'Amiens prévoit un abonnement de stationnement pensé pour les entreprises qui interviennent en urgence : exactement le cas d’un dépannage entre deux voyageurs.',
+    cartes: [
+      { icone: 'warning-circle', titre: 'Abonnement « urgence »', html: 'Réservé aux véhicules des <strong>sociétés qui interviennent pour des travaux d’urgence</strong>, il ouvre <strong>tous les secteurs payants, centre-ville compris</strong> : <strong>500 euros par an</strong> ou <strong>130 euros pour 3 mois</strong>.' },
+      { icone: 'calendar-x', titre: 'Abonnement « itinérant »', html: 'Pour les artisans qui se garent un peu partout dans la journée : <strong>350 euros par an</strong> ou <strong>90 euros pour 3 mois</strong>, valable sur les secteurs résidentiels, <strong>centre-ville non compris</strong>. Jusqu’à 5 véhicules par société.' },
+      { icone: 'clock', titre: 'Les justificatifs', html: 'Les codes APE admis et les pièces à fournir sont en annexe du règlement 2026 de la Ville. Un véhicule personnel utilisé pour le travail doit avoir une <strong>assurance à usage professionnel</strong>.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> si tes interventions passent par le centre-ville, c’est l’abonnement « urgence » qu’il te faut, l’itinérant ne couvre pas le centre.',
+    sources: [{ label: 'Ville d’Amiens : règlements de distribution des abonnements de stationnement 2026', url: 'https://www.amiens.fr/Media/Images/Vivre-a-Amiens/Mobilite/Reglements-de-distribution-des-abonnements-de-stationnements_2026' }] }),
+})
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
