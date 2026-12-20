@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { manquesFiche, etatVisibilite, liste } from './fiche-visible'
 
 const complete = {
-  logo_url: 'x.jpg', portfolio_photos: [], bio: 'Une présentation assez longue.', ville: 'Nantes',
+  logo_url: 'x.jpg', portfolio_photos: ['a.jpg'], bio: 'Une présentation assez longue.', ville: 'Nantes',
   prenom: 'Lea', nom: 'Martin', telephone_e164: '+33612345678', siret_verifie_at: '2026-12-06', dispense_fiche_complete: false, fiche_complete: true,
 }
 
@@ -12,8 +12,11 @@ describe('fiche visible', () => {
     expect(etatVisibilite(complete)).toEqual({ etat: 'visible' })
   })
   it('fiche incomplète : invisible avec la liste de ce qui manque', () => {
-    const f = { ...complete, logo_url: null, bio: 'court', siret_verifie_at: null, fiche_complete: false }
-    expect(etatVisibilite(f)).toEqual({ etat: 'invisible', manques: ['une photo ou ton logo', 'une présentation (20 caractères au moins)', 'ton SIRET vérifié'] })
+    const f = { ...complete, logo_url: null, portfolio_photos: [], bio: 'court', siret_verifie_at: null, fiche_complete: false }
+    expect(etatVisibilite(f)).toEqual({ etat: 'invisible', manques: ['au moins une photo de ton travail', 'une présentation (20 caractères au moins)', 'ton SIRET vérifié'] })
+  })
+  it('un logo seul ne suffit pas (18/12/2026)', () => {
+    expect(manquesFiche({ ...complete, logo_url: 'x.jpg', portfolio_photos: [] })).toEqual(['au moins une photo de ton travail'])
   })
   it('une photo du portfolio suffit sans logo', () => {
     expect(manquesFiche({ ...complete, logo_url: '', portfolio_photos: ['a.jpg'] })).toEqual([])

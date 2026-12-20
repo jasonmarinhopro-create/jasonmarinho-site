@@ -294,7 +294,7 @@ ${ficheV3Html({
   crumbs: [{ href: '/', label: 'Accueil' }, { href: '/annuaires/depannage', label: 'Dépannage LCD' }, { label: displayName }],
   badges: [
     badgeAvis(c.__avis),
-    c.tier === 'fondateur' ? { icon: 'ph-seal-check', label: 'Membre fondateur' } : null,
+    // « Membre fondateur » retiré des fiches publiques (19/12/2026, Jason)
     c.reco_count > 0 ? { icon: 'ph-heart', label: `Recommandé par ${c.reco_count} hôte${c.reco_count > 1 ? 's' : ''}`, tone: 'reco' } : null,
     delaiLabel ? { icon: 'ph-lightning', label: delaiLabel } : null,
     (c.disponibilites || []).includes('urgence') ? { icon: 'ph-siren', label: 'Urgences acceptées' } : null,

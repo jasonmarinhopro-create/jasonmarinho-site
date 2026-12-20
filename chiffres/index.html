@@ -656,7 +656,8 @@ a.dm-city:hover{border-color:var(--g)}
     var X = function(i){ return N > 1 ? 4 + i * (92 / (N - 1)) : 50; };          // en % de la largeur
     var Y = function(v){ return 8 + (1 - v / max) * 84; };                          // en % de la hauteur
     var pts = months.map(function(m, i){ return [X(i) * W / 100, Y(m.impressions) * H / 100]; });
-    var full = months.filter(function(m){ return !m.partial; }).length;
+    // Que le mois en cours (19/12/2026, bascule de domaine) : on le trace quand même, sans planter la page
+    var full = months.filter(function(m){ return !m.partial; }).length || N;
     var line = function(a){ return a.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' '); };
     var solid = pts.slice(0, full), dash = full < N ? pts.slice(full - 1) : [];
     var area = line(solid) + ' L' + solid[solid.length - 1][0].toFixed(1) + ' ' + H + ' L' + solid[0][0].toFixed(1) + ' ' + H + ' Z';
@@ -1234,6 +1235,7 @@ a.dm-city:hover{border-color:var(--g)}
       var ctr = $('[data-f="ctr"]'); if (ctr && g.impressions) ctr.textContent = 'soit ' + pf.format(g.clicks / g.impressions * 100) + ' % des affichages';
       chart(g.months);
       var u = $('[data-upd]'); if (u) u.textContent = 'Google : du ' + dateFr(g.start) + ' au ' + dateFr(g.end) + ' (2 jours de retard chez Google)';
+      var u3 = $('[data-upd]'); if (u3) u3.textContent += '. Le site s’appelait jasonmarinho.com jusqu’au 13 décembre 2026 : ses chiffres Google sont additionnés à ceux de guidhote.fr, page par page.'; // ancien-domaine : historique Google gardé exprès
     } else {
       ['[data-k="imp"]','[data-k="clk"]','[data-f="first"]','[data-f="pages"]','[data-f="ctr"]'].forEach(function(s){ setNum(s, '–'); });
       var u2 = $('[data-upd]'); if (u2) u2.textContent = 'Chiffres de Google indisponibles pour le moment';

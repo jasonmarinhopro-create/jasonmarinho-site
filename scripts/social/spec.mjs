@@ -48,6 +48,8 @@ export function checkStories(spec, { exists = (_p) => true } = {}) {
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
   if (!photoOk(spec.photo, exists)) errs.push('photo introuvable (img/… ou pexels:…)')
+  // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
+  if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')
   // Demande reçue (19/11/2026) : publiée au prochain passage, hors calendrier
   if (spec.maintenant !== undefined && spec.maintenant !== true) errs.push('maintenant : true ou absent')
   return errs
@@ -95,6 +97,8 @@ export function checkSpec(spec, { exists = (_p) => true } = {}) {
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
   if (spec.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
+  // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
+  if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')
   // Post validé par Jason à publier tout de suite (posts épinglés du 01/11/2026), hors calendrier
   if (spec.maintenant !== undefined && spec.maintenant !== true) errs.push('maintenant : true ou absent')
   // Musique du Reel (render.mjs, musiqueDuReel) : une piste de data/social/musique ou false

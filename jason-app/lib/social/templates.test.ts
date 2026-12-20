@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { storyFrameHtml, slideHtml, normalizeSlides, assertNoBlank, SIZES } from '../../../scripts/social/templates.mjs'
+import { storyFrameHtml, slideHtml, storyHtml, normalizeSlides, assertNoBlank, SIZES, THEMES, themeOf } from '../../../scripts/social/templates.mjs'
 
 // 27/10/2026 : les stories du jour affichaient « undefined » à la place du
 // numéro des écrans « point ». Chaque type d'écran, avec ses seuls champs
@@ -20,13 +20,29 @@ describe('visuels des réseaux sociaux', () => {
     expect(storyFrameHtml({ format: 'stories' }, frames, 0)).toContain('>01<small>')
     expect(storyFrameHtml({ format: 'stories' }, frames, 2)).toContain('>02<small>')
   })
-  it('aucun type d’écran ne laisse passer undefined, en story comme en carrousel', () => {
-    for (let i = 0; i < minimal.length; i++) {
-      expect(() => assertNoBlank(storyFrameHtml({ format: 'stories' }, minimal, i))).not.toThrow()
+  it('aucun type d’écran ne laisse passer undefined, dans chaque thème, en story, carrousel et Reel', () => {
+    for (const theme of THEMES) {
+      for (let i = 0; i < minimal.length; i++) {
+        expect(() => assertNoBlank(storyFrameHtml({ format: 'stories', theme }, minimal, i))).not.toThrow()
+      }
+      const spec = { format: 'carrousel', theme, slides: minimal }
+      const slides = normalizeSlides(spec)
+      for (let i = 0; i < slides.length; i++) {
+        expect(() => assertNoBlank(slideHtml(spec, slides, i, SIZES.feed))).not.toThrow()
+        expect(() => assertNoBlank(slideHtml({ ...spec, format: 'reel' }, slides, i, SIZES.reel, { reel: true }))).not.toThrow()
+      }
+      expect(() => assertNoBlank(storyHtml(spec, '/__cover'))).not.toThrow()
     }
-    const spec = { format: 'carrousel', slides: minimal }
+  })
+  it('thème éditorial par défaut, valeur inconnue ramenée au défaut', () => {
+    expect(themeOf({})).toBe('editorial')
+    expect(themeOf({ theme: 'carte' })).toBe('carte')
+    expect(themeOf({ theme: 'autre' })).toBe('editorial')
+  })
+  it('le Reel a ses barres de progression animées', () => {
+    const spec = { format: 'reel', slides: minimal.slice(0, 3) }
     const slides = normalizeSlides(spec)
-    for (let i = 0; i < slides.length; i++) expect(() => assertNoBlank(slideHtml(spec, slides, i, SIZES.feed))).not.toThrow()
+    for (const theme of THEMES) expect(slideHtml({ ...spec, theme }, slides, 1, SIZES.reel, { reel: true })).toContain('data-bar="1"')
   })
   it('le garde-fou refuse un visuel avec undefined', () => {
     expect(() => assertNoBlank('<style>.a{}</style><h2>undefined</h2>')).toThrow(/undefined/)

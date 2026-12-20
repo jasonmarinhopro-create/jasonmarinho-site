@@ -137,9 +137,20 @@ post « hôtes » sur un outil de l'app peut rappeler que Découverte est gratui
   une question à la communauté.
 
 La diapositive de fin (logo Guidhôte, « Lien en bio », guidhote.fr) est ajoutée
-toute seule. Le visuel suit la charte du site (vert, jaune, crème, Fraunces,
-Outfit, icône Guidhôte) : tu ne choisis que le texte et, si tu veux, une photo de
-fond pour la couverture.
+toute seule. Tu ne choisis que le texte, les photos et, si tu veux, le thème.
+
+**Thèmes visuels (19/12/2026, Jason : « mille fois mieux »)**, champ `theme` :
+- `"editorial"` (par défaut, sans le champ) : clair, gros titres en
+  sans-serif, le mot entre `*étoiles*` surligné en jaune, listes numérotées
+  sur filets, chiffres sur fond vert, question sur fond jaune. **C'est le
+  style de la marque : la grande majorité des posts.**
+- `"carte"` : fond vert profond, contenu dans une carte blanche façon
+  application. Bien pour un post sur un outil de l'app ou une méthode.
+- `"magazine"` : photo en haut, texte en dessous, titres en Fraunces. Bien
+  pour une ville ou un sujet très visuel ; mets alors une `photo` sur 2 ou 3
+  diapositives (sinon elles passent en texte seul).
+Jason : « n'hésite pas à faire des changements de temps en temps ». Un post
+sur quatre environ en `carte` ou `magazine`, jamais deux de suite.
 
 ## Règles d'écriture (non négociables)
 
@@ -225,7 +236,7 @@ tirets, unique ; jamais un slug déjà présent dans l'historique).
   Sans le champ : une des quatre, choisie d'après le slug. Pistes originales
   de la marque, aucune mention à faire.
 - `"style": "jaune"` sur la `couverture` (sans photo) : fond jaune de la
-  marque, titre vert. À alterner avec les couvertures photo, pour que le
+  marque, titre noir. À alterner avec les couvertures photo, pour que le
   profil ne soit pas une suite d'images vertes.
 - `lien` : une page du site qui existe (prends-la dans `llms.txt`).
 - `story` (depuis le 24/10/2026, demande de Jason) : chaque post part avec

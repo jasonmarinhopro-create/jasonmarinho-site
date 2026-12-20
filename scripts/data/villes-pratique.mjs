@@ -308,5 +308,189 @@ Object.assign(PRATIQUE, {
     modele: 'Pour le tri : emballages et papiers en vrac, vidés et pliés au point de collecte jaune, bouteilles et bocaux sans couvercle au conteneur à verre, le reste en sac fermé de 30 litres maximum. Merci de ton aide !',
     sources: [{ label: 'Métropole Aix-Marseille-Provence : mémo du tri 2025', url: 'https://dechets.ampmetropole.fr/wp-content/uploads/2025/09/2025_2.3_02_r3flexe_flyer_memo-tri-illustration_BD.pdf' }] }),
 })
+
+// Lot 4 (20/12/2026, Jason : « continue les pages ménage des villes restantes »)
+Object.assign(PRATIQUE, {
+  'menage-lcd-versailles': tri({ de: 'à Versailles',
+    intro: INTRO('à Versailles', 'À Versailles, les bacs ne se sortent pas la veille : Versailles Grand Parc fixe un créneau d’une demi-heure le soir de la collecte.'),
+    emballages: ['Emballages et papiers', 'Tous les emballages en plastique, en métal et en carton, et les papiers : <strong>vidés, en vrac et non imbriqués</strong>. Collecte le <strong>mardi et le jeudi</strong> à Versailles.'],
+    verre: ['Le verre', 'Bouteilles, pots, bocaux et flacons <strong>vidés, en vrac, sans sac, sans couvercle ni bouchon</strong>. Vaisselle, faïence, verres à boire, porcelaine, miroirs et ampoules n’y vont pas.'],
+    reste: ['Ordures : un créneau précis', 'Ordures <strong>en sacs fermés</strong>, collectées le lundi, le mercredi et le vendredi. À Versailles, les bacs se sortent <strong>entre 19 h et 19 h 30 le jour de la collecte</strong> et se rentrent <strong>avant 9 h le lendemain</strong>.'],
+    conseils: ['<strong>Le créneau de 19 h :</strong> un ménage du matin ne peut pas sortir les bacs. Prévois qui les sort le soir (toi, un voisin, la gardienne) et qui les rentre avant 9 h.', '<strong>Rien à côté des bacs :</strong> un sac posé au sol en dehors du créneau reste sur le trottoir jusqu’au passage suivant. L’équipe garde les sacs en trop au local.', SACS_VRAC],
+    modele: 'Pour le tri : emballages et papiers vidés et en vrac dans le bac de tri, bouteilles et bocaux sans bouchon au conteneur à verre, ordures en sacs fermés. Merci de ne rien déposer dehors : les bacs se sortent seulement le soir de la collecte, entre 19 h et 19 h 30.',
+    sources: [{ label: 'Versailles Grand Parc : guide du tri 2024', url: 'https://www.versaillesgrandparc.fr/fileadmin/user_upload/gestion_doc/Publications/Publications_2023/Guide_du_tri_2024.pdf' }] }),
+  'menage-lcd-brest': tri({ de: 'à Brest',
+    intro: INTRO('à Brest', 'À Brest, la poubelle des ordures a un couvercle bordeaux : une couleur qu’un voyageur ne connaît pas.'),
+    emballages: ['Couvercle jaune', 'Tous les emballages (métal, carton, briques, plastique) et tous les papiers : <strong>en vrac, non lavés mais bien vidés, pas emboîtés</strong> l’un dans l’autre, dans la poubelle à couvercle jaune ou le conteneur à bandeau jaune.'],
+    verre: ['Le verre', 'Bouteilles, bocaux, pots et <strong>flacons de parfum</strong>, en vrac, non lavés mais bien vidés, dans les <strong>conteneurs à bandeau vert</strong>.'],
+    reste: ['Couvercle bordeaux : les ordures', 'Litière, lingettes, mouchoirs, couches : <strong>dans un sac bien fermé</strong>, poubelle à couvercle bordeaux. Les restes de repas ont des <strong>points de collecte</strong> dans les quartiers denses, installés peu à peu par la métropole.'],
+    conseils: ['<strong>Nommer les couleurs :</strong> jaune pour le tri, bordeaux pour les ordures, bandeau vert pour le verre. Écris-le tel quel dans le livret.', '<strong>Repérer le point le plus proche :</strong> Brest métropole publie une carte des points d’apport (emballages, verre, restes de repas). Note l’adresse du plus proche dans tes consignes.', SACS_VRAC],
+    modele: 'Pour le tri : à Brest, emballages et papiers en vrac dans la poubelle à couvercle jaune, bouteilles et bocaux au conteneur à bandeau vert, le reste en sac fermé dans la poubelle à couvercle bordeaux. Merci de ton aide !',
+    sources: [{ label: 'Brest métropole : trier ses déchets (mis à jour le 20/10/2026)', url: 'https://brest.fr/gerer-mon-quotidien/dechets/trier-ses-dechets' }] }),
+  'menage-lcd-poitiers': tri({ de: 'à Poitiers',
+    intro: INTRO('à Poitiers', 'Dans le centre-ville de Poitiers, les restes de repas ont leurs propres bornes, avec des sacs kraft fournis par Grand Poitiers.'),
+    emballages: ['Bac jaune', 'Tous les emballages et tous les papiers : <strong>en vrac, non lavés mais bien vidés, pas emboîtés</strong> l’un dans l’autre.'],
+    verre: ['Le verre', 'Emballages en verre <strong>en vrac, non lavés, bien vidés, sans bouchon ni couvercle</strong>, au conteneur à verre.'],
+    reste: ['Bac noir et restes de repas', 'Ordures <strong>dans un sac bien fermé</strong>, bac noir. Restes de repas : composteur, ou dans le centre-ville de Poitiers <strong>bornes de dépôt</strong>, avec <strong>sacs kraft et bioseau</strong> fournis par Grand Poitiers.'],
+    conseils: ['<strong>Un bioseau dans la cuisine :</strong> si ton logement est dans le centre, demande le kit (bioseau et sacs kraft) et indique la borne la plus proche dans le livret.', '<strong>Vider le bioseau à chaque départ :</strong> les restes de repas sentent vite. L’équipe le vide à la borne pendant le turnover.', SACS_VRAC],
+    modele: 'Pour le tri : emballages et papiers en vrac dans le bac jaune, bouteilles et bocaux sans bouchon au conteneur à verre, restes de repas dans le bioseau (sac kraft), le reste en sac fermé dans le bac noir. Merci de ton aide !',
+    sources: [
+      { label: 'Grand Poitiers : emballages, papiers, ordures et restes alimentaires', url: 'https://grandpoitiers.fr/mes-dechets/consignes-de-tri/emballages-papiers-ordures-menageres-restes-alimentaires' },
+      { label: 'Grand Poitiers : tri du verre (page des professionnels)', url: 'https://www.grandpoitiers.fr/mes-dechets/dechets-des-professionnels/tri-et-mode-de-collecte-des-dechets-professionnels' },
+    ] }),
+  'menage-lcd-roanne': tri({ de: 'à Roanne',
+    intro: INTRO('à Roanne', 'À Roanne, les colonnes à verre récompensent le tri : chaque dépôt rapporte des points.'),
+    emballages: ['Bac jaune ou point tri', 'Papiers, cartonnettes, briques, emballages en acier, en aluminium et en plastique : <strong>en vrac, sans sac et bien vidés</strong>, sans imbriquer les matières. Inutile de les laver.'],
+    verre: ['Le verre qui rapporte', 'Bouteilles, pots, bocaux et <strong>flacons de parfum</strong> dans les colonnes à verre. Roannais Agglomération les a équipées du dispositif <strong>Cliiink</strong> : chaque dépôt rapporte des points, convertibles en bons d’achat ou en dons.'],
+    reste: ['Encombrants sur appel', 'Les encombrants (mobilier, vaisselle, objets divers) sont <strong>ramassés sur rendez-vous à domicile, gratuitement</strong> : numéro vert <strong>0 800 00 08 56</strong>. Questions sur le tri : <strong>0 800 17 34 50</strong>.'],
+    conseils: ['<strong>Cliiink pour toi ou tes voyageurs :</strong> l’équipe qui dépose le verre peut cumuler les points sur ton compte. Une ligne dans le livret peut aussi le proposer aux voyageurs.', '<strong>Le canapé fatigué part sur appel :</strong> pas besoin de camionnette, la collecte vient au logement sur rendez-vous.', SACS_VRAC],
+    modele: 'Pour le tri : emballages et papiers en vrac, sans sac et bien vidés dans le bac jaune, bouteilles et bocaux à la colonne à verre la plus proche. Merci de ton aide !',
+    sources: [{ label: 'Roannais Agglomération : mémo du tri', url: 'https://www.aggloroanne.fr/fileadmin/Aggloroanne.fr/3_Au_quotidien/Dechets/Tri/2023_MEMO_TRI-roannais-agglomeration.pdf' }] }),
+  'menage-lcd-les-sables-d-olonne': tri({ de: 'aux Sables-d’Olonne',
+    intro: INTRO('aux Sables-d’Olonne', 'Aux Sables-d’Olonne, le bac jaune ne reçoit que les emballages : papiers et verre partent aux conteneurs.'),
+    emballages: ['Bac jaune : les emballages', 'Emballages en plastique (sacs et films compris), en métal et en carton : <strong>non lavés mais vidés, en vrac, non imbriqués</strong>. Les <strong>grands sacs opaques</strong> qui protègent le bac sont interdits : le bac peut ne pas être collecté.'],
+    verre: ['Verre et papiers aux conteneurs', 'Bouteilles, bocaux, flacons et pots vidés, et les papiers, aux <strong>points d’apport volontaire</strong>. Dépôt de verre <strong>interdit entre 23 h et 7 h</strong>, pour le calme du voisinage.'],
+    reste: ['Ordures en sacs', 'Les ordures sont <strong>obligatoirement en sacs</strong> dans le bac, jamais en vrac. Objet coupant ou ampoule cassée : bien emballé avant de le jeter.'],
+    conseils: ['<strong>Pas de sac dans le bac jaune :</strong> l’habitude de doubler le bac avec un grand sac poubelle fait refuser la collecte. Laisse un panier ou un cabas pour vider le tri en vrac.', '<strong>Le verre avant 23 h :</strong> un départ tardif ou un ménage du soir ne permet pas toujours de passer au conteneur. L’équipe garde les bouteilles pour le lendemain.', VERRE_TURNOVER],
+    modele: 'Pour le tri : emballages en vrac et sans sac dans le bac jaune, papiers et bouteilles aux conteneurs (pas de verre entre 23 h et 7 h), ordures en sacs fermés dans le bac. Merci de ton aide !',
+    sources: [{ label: 'Les Sables d’Olonne Agglomération : règlement de collecte', url: 'https://lsoagglo.fr/media/reglement_de_collecte_des_dechets_menagers_et_assimiles.pdf' }] }),
+  'menage-lcd-menton': tri({ de: 'à Menton',
+    intro: INTRO('à Menton', 'À Menton, la Communauté de la Riviera Française collecte le tri en sacs jaunes translucides dans certains secteurs, en bacs ailleurs.'),
+    emballages: ['Sacs ou bacs jaunes', 'Papiers-journaux et emballages <strong>vidés et non imbriqués</strong>, mis tels quels dans les <strong>sacs jaunes translucides</strong> (remis gratuitement aux ménages des secteurs concernés) ou dans les bacs à couvercle jaune. Dans un autre sac, ils ne sont pas collectés.'],
+    verre: ['Le verre, jamais la nuit', 'Bouteilles, bocaux et pots dans les <strong>colonnes à verre</strong>. Dépôt <strong>interdit entre 22 h et 7 h</strong>. Du verre jeté avec les ordures n’est pas ramassé.'],
+    reste: ['Rien au pied des colonnes', 'Tout dépôt de déchet ou d’encombrant à côté des conteneurs est <strong>strictement interdit</strong> et traité comme un abandon sur la voie publique. Encombrants : déchèterie ou dépôt-relais de la Communauté.'],
+    conseils: ['<strong>Les bons sacs :</strong> vérifie si ton secteur est en sacs jaunes et, si oui, laisse-en un rouleau dans le logement. Un emballage dans un sac noir n’est pas trié.', '<strong>Le verre avant 22 h :</strong> les bouteilles d’un dîner se déposent le lendemain. L’équipe les emporte pendant le turnover de jour.', VERRE_TURNOVER],
+    modele: 'Pour le tri : papiers et emballages vidés, en vrac dans le sac ou le bac jaune, bouteilles et bocaux à la colonne à verre (jamais entre 22 h et 7 h), rien au pied des conteneurs. Merci de ton aide !',
+    sources: [{ label: 'Communauté de la Riviera Française : règlement de collecte 2022', url: 'https://www.riviera-francaise.fr/wp-content/uploads/2025/02/reglement-collecte-2022.pdf' }] }),
+  'menage-lcd-sete': tri({ de: 'à Sète',
+    intro: INTRO('à Sète', 'Sète agglopôle méditerranée fixe des horaires aussi bien pour sortir les bacs que pour les conteneurs de rue.'),
+    emballages: ['Tri en vrac', 'Le tri se dépose <strong>en vrac</strong> dans les bacs ou points d’apport, <strong>sans empiler ni imbriquer</strong> les déchets les uns dans les autres.'],
+    verre: ['Le verre, en colonnes', 'Bouteilles, pots et bocaux, <strong>uniquement dans les colonnes à verre</strong>. Les plats de cuisine en verre (type Arcopal) et la vaisselle n’y vont pas.'],
+    reste: ['Des horaires à respecter', 'Bacs et sacs individuels sortis <strong>la veille de la collecte, à partir de 20 h</strong>, rentrés au plus vite après. Conteneurs de rue : dépôt <strong>de préférence entre 6 h et 22 h</strong>. Ordures en <strong>sacs fermés et étanches</strong>.'],
+    conseils: ['<strong>Sortir le bac à partir de 20 h :</strong> après un ménage de l’après-midi, l’équipe laisse le bac au local. Prévois qui le sort le soir.', '<strong>Rien au pied des conteneurs :</strong> le règlement interdit tout dépôt au sol. Un conteneur plein se signale, on ne laisse pas le sac à côté.', VERRE_TURNOVER],
+    modele: 'Pour le tri : emballages et papiers en vrac dans le bac ou le conteneur de tri, bouteilles et bocaux à la colonne à verre, ordures en sacs fermés. Merci de déposer aux conteneurs entre 6 h et 22 h !',
+    sources: [{ label: 'Sète agglopôle méditerranée : règlement de collecte (décembre 2025)', url: 'https://www.agglopole.fr/wp-content/uploads/2026/01/Reglement-de-collecte-des-dechets-menagers-et-assimiles.pdf' }] }),
+})
+// Pages photographe (20/12/2026, Jason : « pages photographe ») : domaines
+// nationaux (code du patrimoine, art. L621-42) et droit d'auteur des
+// bâtiments récents. Sources lues en entier : page « Les domaines nationaux »
+// du ministère de la Culture (liste des décrets, règle de l'image) et fiche
+// de la Banque des Territoires (70 ans, exemple de la pyramide du Louvre).
+const SRC_DOMAINES = { label: 'Ministère de la Culture : les domaines nationaux (liste et usage de l’image)', url: 'https://www.culture.gouv.fr/thematiques/monuments-sites/monuments-historiques-sites-patrimoniaux/les-monuments-historiques/les-domaines-nationaux' }
+const SRC_70ANS = { label: 'Banque des Territoires : droit d’auteur et image d’un bâtiment', url: 'https://www.banquedesterritoires.fr/est-il-legalement-possible-de-proteger-le-droit-dauteur-le-droit-limage-dune-tour-geree-et' }
+const CARTE_ANNONCE = { icone: 'camera', titre: 'Une annonce, c’est commercial', html: 'Une annonce sert à louer : c’est un <strong>usage commercial</strong>. Les exemptions prévues (service public, fins culturelles, pédagogiques, de recherche, d’information) <strong>ne la couvrent pas</strong>.' }
+const CARTE_RECENT = { icone: 'image', titre: 'Les bâtiments récents aussi', html: 'Un bâtiment qui présente un caractère artistique reste protégé par le droit d’auteur <strong>jusqu’à 70 ans après la mort de son architecte</strong>. En faire le sujet d’une photo commerciale demande l’accord des ayants droit.' }
+function domaine({ de, ville, monument, decret, intro, conseil }) {
+  return {
+    label: `Règles photo ${de}`,
+    titre: `${monument} : <em>ce que ta photo peut montrer</em>`,
+    intro,
+    cartes: [
+      { icone: 'bank', titre: `${monument} : domaine national`, html: `${monument} fait partie des <strong>domaines nationaux</strong> (${decret}). L’utilisation <strong>à des fins commerciales</strong> de l’image de ses bâtiments est soumise à l’<strong>autorisation préalable de son gestionnaire</strong>, parfois assortie de conditions financières.` },
+      CARTE_ANNONCE,
+      CARTE_RECENT,
+    ],
+    conseilsTitre: `Ce que ça change pour ta séance photo ${de}`,
+    conseils: [
+      '<strong>Le logement d’abord :</strong> une annonce se loue sur ses pièces, sa lumière et sa vue. Garde le monument pour le texte (« à 5 minutes à pied de… »), sans démarche à faire.',
+      conseil,
+      '<strong>En parler avant la séance :</strong> dis au photographe ce que tu veux montrer. S’il faut une autorisation, elle se demande avant, jamais après la mise en ligne.',
+    ],
+    sources: [SRC_DOMAINES, SRC_70ANS],
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'photographe-lcd-pau': domaine({ de: 'à Pau', monument: 'Le château de Pau', decret: 'décret n° 2017-720 du 2 mai 2017, « Domaine de Pau »',
+    intro: 'À Pau, le château et le boulevard des Pyrénées attirent l’œil, et l’envie de les mettre dans l’annonce. Le domaine de Pau est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>La vue sur les Pyrénées :</strong> le panorama des montagnes depuis le logement se montre sans démarche. Le château dans les photos de l’annonce demande l’autorisation de son gestionnaire.' }),
+  'photographe-lcd-strasbourg': domaine({ de: 'à Strasbourg', monument: 'Le palais du Rhin', decret: 'décret n° 2017-720 du 2 mai 2017',
+    intro: 'À Strasbourg, le quartier impérial (la Neustadt) séduit les voyageurs. Son palais du Rhin est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>Le quartier plutôt que le palais :</strong> les rues, les façades du logement et la vue depuis tes fenêtres se montrent sans démarche. Le palais dans les photos de l’annonce demande l’autorisation de son gestionnaire.' }),
+})
+// Versailles et Angers : posés le 20/12/2026 après changement de la photo d'en-tête
+// (le château, domaine national, y figurait) : cathédrale Saint-Louis, place du Ralliement.
+Object.assign(PRATIQUE, {
+  'photographe-lcd-versailles': domaine({ de: 'à Versailles', monument: 'Le château de Versailles', decret: 'décret n° 2024-472 du 24 mai 2024',
+    intro: 'Un logement à Versailles, c’est souvent la tentation d’une photo du château dans l’annonce. Le domaine du château est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire du domaine avant la séance. Sans elle, mieux vaut ne pas mettre le château dans les photos de l’annonce.' }),
+  'photographe-lcd-angers': domaine({ de: 'à Angers', monument: 'Le château d’Angers', decret: 'décret n° 2017-720 du 2 mai 2017',
+    intro: 'À Angers, le château et ses tours sont l’image de la ville. C’est aussi un domaine national : son image ne se réutilise pas librement dans une annonce de location.',
+    conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire avant la séance. Sans elle, montre plutôt le quartier et les rues autour du logement.' }),
+})
+// Bâtiments et œuvres récents des grandes villes (20/12/2026, Jason : « continue
+// les pages photographe des autres villes »). Auteurs et dates lus sur les
+// sites officiels (musées, offices de tourisme, métropoles). Une œuvre de
+// l'année N reste protégée au moins jusqu'en N + 70 (70 ans après la mort de
+// l'auteur, mort forcément après la création) : seule année écrite quand la
+// date de création est confirmée.
+function recent({ de, titre, intro, carte, conseil, sources }) {
+  return {
+    label: `Règles photo ${de}`,
+    titre,
+    intro,
+    cartes: [carte, CARTE_ANNONCE, CARTE_RECENT],
+    conseilsTitre: `Ce que ça change pour ta séance photo ${de}`,
+    conseils: [
+      '<strong>Le logement d’abord :</strong> une annonce se loue sur ses pièces, sa lumière et sa vue. Le monument se cite dans le texte (« à 10 minutes à pied de… »), sans démarche à faire.',
+      conseil,
+      '<strong>En parler avant la séance :</strong> dis au photographe ce que tu veux montrer. S’il faut une autorisation, elle se demande avant, jamais après la mise en ligne.',
+    ],
+    sources: [...sources, SRC_70ANS],
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'photographe-lcd-marseille': recent({ de: 'à Marseille',
+    titre: 'Mucem et ombrière : <em>ce que ta photo peut montrer</em>',
+    intro: 'Le Vieux-Port, le Mucem et son fort : à Marseille, l’envie de mettre la vue la plus connue dans l’annonce est forte. Deux de ces repères sont des œuvres récentes, protégées par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: 'Deux œuvres de 2013', html: 'Le <strong>Mucem</strong> (bâtiment J4, Rudy Ricciotti avec Roland Carta, inauguré en 2013) et l’<strong>ombrière du Vieux-Port</strong> (Norman Foster, inaugurée en mars 2013) sont protégés <strong>au moins jusqu’en 2083</strong>. En faire le sujet d’une photo d’annonce demande l’accord de leurs auteurs.' },
+    conseil: '<strong>Le Vieux-Port autrement :</strong> les quais, les bateaux et la lumière du port se montrent sans démarche. Évite seulement de cadrer l’ombrière ou le Mucem comme sujet principal.',
+    sources: [
+      { label: 'Mucem : l’architecture du Mucem', url: 'https://mucem.org/en/the-architecture-of-the-mucem/' },
+      { label: 'Office de tourisme de Marseille : l’ombrière du Vieux-Port', url: 'https://www.marseille-tourisme.com/decouvrez-marseille/culture-et-patrimoine/ombriere-du-vieux-port-marseille-1er-fr-2799687/' },
+    ] }),
+  'photographe-lcd-metz': recent({ de: 'à Metz',
+    titre: 'Le Centre Pompidou-Metz : <em>ce que ta photo peut montrer</em>',
+    intro: 'Son grand toit blanc est devenu une image de Metz. C’est une œuvre récente, protégée par le droit d’auteur de ses architectes.',
+    carte: { icone: 'buildings', titre: 'Un bâtiment de 2010', html: 'Le <strong>Centre Pompidou-Metz</strong>, conçu par <strong>Shigeru Ban et Jean de Gastines</strong> et inauguré en 2010, reste protégé <strong>au moins jusqu’en 2080</strong>. En faire le sujet d’une photo d’annonce demande l’accord de ses auteurs.' },
+    conseil: '<strong>La cathédrale et la vieille ville :</strong> la pierre de Jaumont et les rues du centre se montrent sans démarche. Le toit du Centre Pompidou se cite dans le texte.',
+    sources: [{ label: 'Centre Pompidou-Metz : l’architecture', url: 'https://www.centrepompidou-metz.fr/en/unique-architecture' }] }),
+  'photographe-lcd-nantes': recent({ de: 'à Nantes',
+    titre: 'Le Grand Éléphant : <em>ce que ta photo peut montrer</em>',
+    intro: 'Le Grand Éléphant des Machines de l’île attire les voyageurs à Nantes. C’est une œuvre d’artistes, protégée par le droit d’auteur, comme un bâtiment récent.',
+    carte: { icone: 'buildings', titre: 'Une œuvre de 2007', html: 'Le <strong>Grand Éléphant</strong>, imaginé par <strong>François Delarozière et Pierre Orefice</strong>, émerveille Nantes depuis 2007 : il reste protégé <strong>au moins jusqu’en 2077</strong>. Bon à savoir : ses voyages sont arrêtés pour maintenance du 2 novembre 2026 au 26 février 2027.' },
+    conseil: '<strong>L’île de Nantes autrement :</strong> les quais, les grues et les hangars se montrent sans démarche. L’éléphant se cite dans le texte de l’annonce.',
+    sources: [
+      { label: 'Les Machines de l’île : le projet artistique', url: 'https://www.lesmachines-nantes.fr/en/the-project/the-artistic-project/' },
+      { label: 'Nantes Métropole : le Grand Éléphant en maintenance', url: 'https://metropole.nantes.fr/actualites/le-grand-elephant-se-retire-pour-quatre-mois-de-maintenance' },
+    ] }),
+  'photographe-lcd-lyon': recent({ de: 'à Lyon',
+    titre: 'Le musée des Confluences : <em>ce que ta photo peut montrer</em>',
+    intro: 'Entre cristal et nuage, le musée des Confluences est devenu une image du Lyon moderne. C’est une œuvre récente, protégée par le droit d’auteur de ses architectes.',
+    carte: { icone: 'buildings', titre: 'Un bâtiment contemporain', html: 'Le <strong>musée des Confluences</strong> a été conçu par l’agence autrichienne <strong>Coop Himmelb(l)au</strong>, sa seule réalisation française. Bâtiment contemporain, il est protégé par le droit d’auteur : en faire le sujet d’une photo d’annonce demande l’accord de ses auteurs.' },
+    conseil: '<strong>Le Vieux-Lyon et les quais :</strong> les façades Renaissance, les traboules et les quais de Saône se montrent sans démarche. Le musée se cite dans le texte.',
+    sources: [{ label: 'Ville de Lyon : le musée des Confluences', url: 'https://www.lyon.fr/lieu/musees/musee-des-confluences' }] }),
+  'photographe-lcd-nimes': recent({ de: 'à Nîmes',
+    titre: 'Arènes et musée de la Romanité : <em>ce que ta photo peut montrer</em>',
+    intro: 'À Nîmes, deux bâtiments se font face : les arènes romaines et le musée de la Romanité. Le premier est libre de droits, le second est une œuvre récente, protégée par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: '2 000 ans d’écart', html: 'Le <strong>musée de la Romanité</strong>, conçu par <strong>Elizabeth de Portzamparc</strong> en réponse aux arènes, est protégé par le droit d’auteur : en faire le sujet d’une photo d’annonce demande son accord. Les <strong>arènes</strong>, elles, sont depuis longtemps dans le domaine public.' },
+    conseil: '<strong>Les arènes, oui :</strong> une vue sur l’amphithéâtre romain se montre sans démarche. Cadre-la sans faire du musée vitré le sujet de la photo.',
+    sources: [{ label: 'Musée de la Romanité : la conception du musée', url: 'https://museedelaromanite.fr/?p=2196' }] }),
+})
+// Bordeaux : posé le 20/12/2026 après changement de la photo de ville (le miroir d'eau y figurait).
+Object.assign(PRATIQUE, {
+  'photographe-lcd-bordeaux': recent({ de: 'à Bordeaux',
+    titre: 'Le miroir d’eau : <em>ce que ta photo peut montrer</em>',
+    intro: 'La place de la Bourse qui se reflète dans le miroir d’eau, c’est l’image de Bordeaux. La place date du XVIIIe siècle, mais le miroir d’eau est une œuvre récente, protégée par le droit d’auteur.',
+    carte: { icone: 'buildings', titre: 'Le miroir d’eau, 2006', html: 'Le <strong>miroir d’eau</strong>, livré en 2006, est l’œuvre du paysagiste <strong>Michel Corajoud</strong>, mort en octobre 2014 : il reste protégé <strong>au moins jusqu’en 2084</strong>. Une photo d’annonce centrée sur lui demande l’accord des ayants droit.' },
+    conseil: '<strong>Les quais et les façades :</strong> la pierre blonde, les quais et les rues du centre se montrent sans démarche. Garde le reflet du miroir d’eau pour tes souvenirs.',
+    sources: [{ label: 'Batiweb : le concepteur du miroir d’eau de Bordeaux est décédé (30/10/2014)', url: 'https://www.batiweb.com/actualites/architecture/le-concepteur-du-miroir-d-eau-a-bordeaux-est-decede-25322' }] }),
+})
+// Paris : le Louvre en plus du drone et de la tour Eiffel
+PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
+PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
+PRATIQUE['photographe-lcd-paris'].cartes.push({ icone: 'bank', titre: 'Louvre : domaine national', html: 'Le palais du Louvre et le jardin des Tuileries sont un <strong>domaine national</strong> : l’usage commercial de leur image demande l’<strong>autorisation du gestionnaire</strong>. La <strong>pyramide</strong> (1989) reste en plus protégée par le droit d’auteur de son architecte, mort en 2019, <strong>jusqu’en 2089</strong>.' })
+PRATIQUE['photographe-lcd-paris'].sources.push(SRC_DOMAINES, SRC_70ANS)
 // Avignon : la 2e carte parle des papiers, pas du verre
 PRATIQUE['menage-lcd-avignon'].cartes[1].icone = 'newspaper'

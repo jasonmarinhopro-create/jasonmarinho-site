@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  mergeGscRows,
   audienceOf, cityPageRanks, cityStats, countVisitors, firstPageQueries, groupByQuery, isProCityPage, monthlySeries,
   CITY_TOTALS_MIN_IMPRESSIONS, type PairRow,
 } from './rules'
@@ -183,5 +184,34 @@ describe('cityPageRanks', () => {
     expect(r.photographe[1].query).toBe('photographe airbnb lyon')
     expect(r.menage.map(x => x.path)).toEqual(['/menage-lcd-cannes'])
     expect(r.hote.map(x => x.path)).toEqual(['/devenir-hote-airbnb-strasbourg'])
+  })
+})
+
+describe('mergeGscRows', () => {
+  it('additionne les deux domaines page par page, place pondérée', () => {
+    const ancien = [{ keys: ['https://jasonmarinho.com/menage-lcd-lyon'], clicks: 2, impressions: 100, ctr: 0.02, position: 8 }]
+    const nouveau = [
+      { keys: ['https://guidhote.fr/menage-lcd-lyon/'], clicks: 1, impressions: 300, ctr: 0, position: 4 },
+      { keys: ['https://guidhote.fr/'], clicks: 0, impressions: 10, ctr: 0, position: 20 },
+    ]
+    const out = mergeGscRows([ancien, nouveau], [0])
+    const lyon = out.find(r => r.keys[0] === '/menage-lcd-lyon')!
+    expect(lyon.impressions).toBe(400)
+    expect(lyon.clicks).toBe(3)
+    expect(lyon.position).toBe(5)
+    expect(out.find(r => r.keys[0] === '/')!.impressions).toBe(10)
+  })
+  it('additionne les jours sans toucher aux clés qui ne sont pas des pages', () => {
+    const a = [{ keys: ['2026-12-10'], clicks: 1, impressions: 50, ctr: 0, position: 10 }]
+    const b = [{ keys: ['2026-12-10'], clicks: 0, impressions: 5, ctr: 0, position: 30 }, { keys: ['2026-12-15'], clicks: 2, impressions: 40, ctr: 0, position: 7 }]
+    const out = mergeGscRows([a, b])
+    expect(out).toHaveLength(2)
+    expect(out.find(r => r.keys[0] === '2026-12-10')!.impressions).toBe(55)
+  })
+  it('garde la recherche telle quelle et fusionne sur (recherche, page)', () => {
+    const a = [{ keys: ['photographe airbnb nice', 'https://jasonmarinho.com/photographe-lcd-nice'], clicks: 0, impressions: 9, ctr: 0, position: 6 }]
+    const b = [{ keys: ['photographe airbnb nice', 'https://guidhote.fr/photographe-lcd-nice'], clicks: 1, impressions: 3, ctr: 0, position: 6 }]
+    const out = mergeGscRows([a, b], [1])
+    expect(out).toEqual([{ keys: ['photographe airbnb nice', '/photographe-lcd-nice'], clicks: 1, impressions: 12, ctr: 1 / 12, position: 6 }])
   })
 })

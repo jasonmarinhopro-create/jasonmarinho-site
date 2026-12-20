@@ -9,7 +9,6 @@ export const PHOTOS_VILLES = {
   'avignon': 30037003,
   'bayonne': 12069411,
   'biarritz': 11843489,
-  'bordeaux': 17356595,
   'brest': 8013898,
   'caen': 17276266,
   'cannes': 38606077,
@@ -40,7 +39,6 @@ export const PHOTOS_VILLES = {
   'strasbourg': 12336578,
   'toulouse': 30753301,
   'vannes': 32574447,
-  'versailles': 15546889,
 }
 export const pexelsUrl = id => `https://www.pexels.com/photo/${id}/`
 
@@ -54,8 +52,18 @@ export const PHOTOS_COMMONS = {
     "licence": "CC BY 2.5"
   },
   "angers": {
-    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Angers,_South_view_20170611_1.jpg",
-    "auteur": "DXR",
+    "page": "https://commons.wikimedia.org/wiki/File:Angers_-_Tramway_-_Place_du_Ralliement.jpg",
+    "auteur": "Émeric",
+    "licence": "CC BY-SA 3.0"
+  },
+  "bordeaux": {
+    "page": "https://commons.wikimedia.org/wiki/File:13-Bordeaux_-_porte_Saint-Eloi_(4).JPG",
+    "auteur": "Orikrin1998",
+    "licence": "CC BY 3.0"
+  },
+  "versailles": {
+    "page": "https://commons.wikimedia.org/wiki/File:Versailles_Cath%C3%A9drale_Saint-Louis_Giebel.jpg",
+    "auteur": "Zairon",
     "licence": "CC BY-SA 4.0"
   },
   "barcelone": {

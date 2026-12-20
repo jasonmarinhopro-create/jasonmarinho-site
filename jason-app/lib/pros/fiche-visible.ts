@@ -20,7 +20,8 @@ const plein = (s: string | null | undefined) => !!String(s ?? '').trim()
 /** Points manquants, dans l'ordre où le pro les règle dans Ma fiche. */
 export function manquesFiche(f: FicheIdentiteRow): string[] {
   const m: string[] = []
-  if (!plein(f.logo_url) && !(f.portfolio_photos?.length)) m.push('une photo ou ton logo')
+  // Une photo de son travail (18/12/2026) : le logo seul ne suffit plus (migration 218)
+  if (!(f.portfolio_photos?.length)) m.push('au moins une photo de ton travail')
   if (String(f.bio ?? '').trim().length < 20) m.push('une présentation (20 caractères au moins)')
   if (!plein(f.ville)) m.push('ta ville')
   if (!plein(f.prenom) || !plein(f.nom)) m.push('ton prénom et ton nom')

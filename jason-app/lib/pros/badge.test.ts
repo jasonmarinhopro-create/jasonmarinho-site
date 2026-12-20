@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { badgeHtml, badgeMetier, badgeTexte, isFicheUrl } from './badge'
+import { badgeHtml, badgeImage, badgeMetier, badgeTexte, isFicheUrl } from './badge'
 
 const FICHE = 'https://guidhote.fr/annuaires/photographes/jean-dupont-lyon'
 
@@ -24,7 +24,7 @@ describe('badge du site des pros', () => {
     const html = badgeHtml('photographe', FICHE, 'Jean Dupont')
     expect(html).toContain(`href="${FICHE}"`)
     expect(html).toContain('src="https://guidhote.fr/badge/photographe.svg"')
-    expect(html).toContain('width="240" height="72"')
+    expect(html).toContain('width="140" height="44"')
     expect(html).toContain("title=\"Jean Dupont sur l'annuaire Guidhôte\"")
     expect(html).not.toContain('nofollow')
   })
@@ -46,6 +46,14 @@ describe('badge du site des pros', () => {
 
   it('donne une version texte avec l’adresse de la fiche', () => {
     expect(badgeTexte(FICHE)).toBe(`Retrouve-moi sur l'annuaire Guidhôte : ${FICHE}`)
+  })
+
+  it('propose une version sombre et une mini, à leur taille', () => {
+    expect(badgeImage('menage', 'sombre')).toBe('https://guidhote.fr/badge/menage-sombre.svg')
+    const mini = badgeHtml('photographe', FICHE, 'Jean', 'mini')
+    expect(mini).toContain('src="https://guidhote.fr/badge/photographe-mini.svg"')
+    expect(mini).toContain('width="132" height="28"')
+    expect(badgeHtml('depannage', 'https://guidhote.fr/annuaires/depannage/a-b', 'A', 'sombre')).toContain('width="140" height="44"')
   })
 
   it('garde un titre par défaut sans nom', () => {

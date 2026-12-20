@@ -319,3 +319,36 @@ export function cityRequestTally(rows: Array<{ metier: string; created_at: strin
   const dates = rows.map(r => r.created_at).sort()
   return { total: rows.length, parMetier, premiere: dates[0] ?? null }
 }
+
+/**
+ * Additionne les lignes Search Console de plusieurs propriétés (19/12/2026) :
+ * l'historique de jasonmarinho.com (ancien-domaine, avant la bascule du
+ * 13/12/2026) et guidhote.fr. Les adresses de page deviennent des chemins
+ * (les deux domaines ont les mêmes pages), les lignes de même clé sont
+ * additionnées, la place est pondérée par les affichages.
+ * `pageKeys` : positions des clés qui sont des adresses de page.
+ */
+export function mergeGscRows<T extends { keys: string[]; clicks: number; impressions: number; position: number }>(
+  lists: T[][],
+  pageKeys: number[] = [],
+): Array<{ keys: string[]; clicks: number; impressions: number; ctr: number; position: number }> {
+  const m = new Map<string, { keys: string[]; clicks: number; impressions: number; posSum: number }>()
+  for (const list of lists) {
+    for (const r of list) {
+      const keys = r.keys.map((k, i) => (pageKeys.includes(i) ? pathOf(k) : k))
+      const id = JSON.stringify(keys)
+      const v = m.get(id) ?? { keys, clicks: 0, impressions: 0, posSum: 0 }
+      v.clicks += r.clicks
+      v.impressions += r.impressions
+      v.posSum += r.position * r.impressions
+      m.set(id, v)
+    }
+  }
+  return [...m.values()].map(v => ({
+    keys: v.keys,
+    clicks: v.clicks,
+    impressions: v.impressions,
+    ctr: v.impressions > 0 ? v.clicks / v.impressions : 0,
+    position: v.impressions > 0 ? v.posSum / v.impressions : 0,
+  }))
+}
