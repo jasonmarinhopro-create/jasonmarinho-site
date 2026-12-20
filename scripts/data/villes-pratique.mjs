@@ -487,6 +487,67 @@ Object.assign(PRATIQUE, {
     conseil: '<strong>Les quais et les façades :</strong> la pierre blonde, les quais et les rues du centre se montrent sans démarche. Garde le reflet du miroir d’eau pour tes souvenirs.',
     sources: [{ label: 'Batiweb : le concepteur du miroir d’eau de Bordeaux est décédé (30/10/2014)', url: 'https://www.batiweb.com/actualites/architecture/le-concepteur-du-miroir-d-eau-a-bordeaux-est-decede-25322' }] }),
 })
+// Pages dépannage (20/12/2026, Jason : « continue les pages dépannage des
+// villes ») : zones à faibles émissions et utilitaires des artisans. Les ZFE
+// restent en vigueur (suppression censurée par le Conseil constitutionnel le
+// 21/05/2026). Règles lues sur les documents officiels de chaque métropole.
+function zfe({ de, intro, cartes, conseil, sources }) {
+  return {
+    label: `Circuler ${de}`,
+    titre: `Zone à faibles émissions : <em>l’utilitaire de l’artisan ${de}</em>`,
+    intro,
+    cartes,
+    conseilsTitre: `Ce que ça change pour un dépannage ${de}`,
+    conseils: [
+      '<strong>Côté hôte :</strong> en urgence, demande à l’artisan si son utilitaire peut entrer dans la zone. Un camion trop ancien, c’est une intervention qui tarde ou un surcoût de transport.',
+      conseil,
+      '<strong>La vignette Crit’Air, toujours :</strong> elle est obligatoire pour circuler dans une zone à faibles émissions. Elle se commande sur le site officiel certificat-air.gouv.fr.',
+    ],
+    sources,
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'depannage-lcd-paris': zfe({ de: 'à Paris',
+    intro: 'Un dégât des eaux un mardi matin, et l’artisan doit venir en utilitaire. À Paris et dans toute la zone à l’intérieur de l’A86, la zone à faibles émissions de la Métropole du Grand Paris s’applique en semaine.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Crit’Air 3 à 5 et non classés', html: 'À l’intérieur de l’<strong>A86</strong> (A86 exclue), les véhicules <strong>Crit’Air 3, 4, 5 et non classés</strong> ne peuvent pas rouler. La restriction aux Crit’Air 3 date du 1er janvier 2025.' },
+      { icone: 'clock', titre: 'Utilitaires : en semaine, de 8 h à 20 h', html: 'Pour les <strong>utilitaires légers</strong>, la restriction s’applique <strong>du lundi au vendredi, de 8 h à 20 h</strong>, hors jours fériés. Le soir et le week-end, ils circulent.' },
+      { icone: 'calendar-x', titre: 'Pass et dérogations', html: 'Un <strong>Pass ZFE 24 h</strong> et des <strong>dérogations pour les professionnels</strong> se demandent sur la plateforme de la Métropole du Grand Paris. La Ville de Paris annonçait une période sans sanction jusqu’à fin 2026.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> avec un utilitaire Crit’Air 3, une intervention le soir après 20 h ou le samedi reste possible. Pour la semaine, demande un Pass ZFE ou une dérogation professionnelle.',
+    sources: [{ label: 'Ville de Paris : la zone à faibles émissions métropolitaine (mise à jour du 30/12/2025)', url: 'https://www.paris.fr/zfe' }] }),
+  'depannage-lcd-lyon': zfe({ de: 'à Lyon',
+    intro: 'À Lyon, la zone à faibles émissions s’applique jour et nuit : un utilitaire trop ancien ne peut ni y circuler ni s’y garer.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Crit’Air 0, 1 ou 2 seulement', html: 'Depuis le <strong>1er janvier 2025</strong>, seuls les véhicules <strong>Crit’Air 0, 1 ou 2</strong> peuvent <strong>circuler et stationner</strong> dans la zone : Lyon (sauf port Édouard-Herriot et Saint-Rambert), Caluire-et-Cuire, et Bron, Vénissieux, Villeurbanne à l’intérieur du périphérique Laurent-Bonnevay.' },
+      { icone: 'clock', titre: 'Dérogations pour les pros', html: 'Exemples de la Métropole : <strong>« Petit rouleur »</strong> (52 jours d’accès par an), <strong>horaires décalés</strong> entre 21 h et 6 h pour un Crit’Air 3, valable jusqu’au 31 décembre 2027. Demande sur zfe.grandlyon.com.' },
+      { icone: 'calendar-x', titre: 'Aides au changement', html: 'Les microentreprises, PME et associations de la Métropole peuvent être aidées pour renouveler leur utilitaire, <strong>jusqu’à 14 000 euros par véhicule</strong>. Des conseillers de la CCI et de la CMA accompagnent les artisans.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> la dérogation « Petit rouleur » couvre une activité occasionnelle dans la zone. Au-delà, l’aide de la Métropole peut financer un utilitaire plus récent.',
+    sources: [{ label: 'Métropole de Lyon : la ZFE pour les professionnels (2026)', url: 'https://zfe.grandlyon.com/app/uploads/2026/03/Flyer-ZFE_PRO-2026.pdf' }] }),
+  'depannage-lcd-strasbourg': zfe({ de: 'à Strasbourg',
+    intro: 'Dans l’Eurométropole de Strasbourg, la zone à faibles émissions concerne aussi les utilitaires. Son calendrier vient de bouger pour les Crit’Air 3.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Crit’Air 4 et 5 interdits', html: 'Les véhicules <strong>Crit’Air 5 et 4</strong> sont déjà interdits dans la zone. Chaque nouvelle interdiction est précédée d’<strong>une année pédagogique</strong>, sans amende.' },
+      { icone: 'calendar-x', titre: 'Crit’Air 3 : report d’un an', html: 'L’interdiction des <strong>Crit’Air 3</strong>, prévue au <strong>1er janvier 2027</strong>, ne s’appliquera pas à cette date : l’Eurométropole a annoncé le 8 octobre 2026 un report d’un an.' },
+      { icone: 'clock', titre: 'Utilitaires compris', html: 'La zone vise tous les véhicules à moteur : voitures, <strong>utilitaires légers</strong>, poids lourds, bus et deux-roues. La vignette Crit’Air doit être collée sur le pare-brise.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> un utilitaire Crit’Air 3 circule encore en 2027. C’est le bon moment pour préparer son remplacement, avant l’échéance repoussée.',
+    sources: [
+      { label: 'Eurométropole de Strasbourg : la ZFE-m', url: 'https://www.strasbourg.eu/fr/la-zfe-m' },
+      { label: 'Eurométropole de Strasbourg : report de l’interdiction des Crit’Air 3 (08/10/2026)', url: 'https://www.strasbourg.eu/fr/-/zfe-vers-un-report-de-l-interdiction-des-crit-air-3' },
+    ] }),
+  'depannage-lcd-rouen': zfe({ de: 'à Rouen',
+    intro: 'À Rouen et dans 12 communes autour, la zone à faibles émissions s’applique jour et nuit, aux utilitaires comme aux voitures.',
+    cartes: [
+      { icone: 'prohibit', titre: 'Crit’Air 4, 5 et non classés', html: 'Les véhicules <strong>non classés, Crit’Air 5 et 4</strong> ne peuvent ni circuler ni stationner dans la zone, <strong>24 h sur 24 et 7 jours sur 7</strong>. Les Crit’Air 3 restent autorisés.' },
+      { icone: 'calendar-x', titre: 'Pass ZFE 24 h, gratuit', html: 'Un <strong>Pass ZFE-m 24 h</strong>, gratuit, ouvre la zone à n’importe quel véhicule pour une journée, <strong>24 fois au plus par année civile</strong>. Il se demande en ligne et ne dispense pas de la vignette.' },
+      { icone: 'clock', titre: '68 euros par jour', html: 'Circuler sans vignette ou avec une vignette non autorisée coûte <strong>68 euros</strong> pour un utilitaire léger, une seule fois par jour. La Métropole prévoit un contrôle automatisé.' },
+    ],
+    conseil: '<strong>Côté artisan :</strong> pour une urgence ponctuelle avec un vieil utilitaire, le Pass 24 h suffit. Au-delà de 24 jours par an, il faut un véhicule autorisé.',
+    sources: [{ label: 'Métropole Rouen Normandie : la ZFE-m en détail (mars 2026)', url: 'https://zfe.metropole-rouen-normandie.fr/sites/default/files/2026-03/ZFEm_detail_V20260309_0.pdf' }] }),
+})
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
