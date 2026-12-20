@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-20 20:12 UTC.
+Mis à jour le 2026-12-20 20:47 UTC.
 
 - 2026-12-21 · carrousel · remise-semaine-3-pieges · FB pending · IG pending · stories FB pending IG pending · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
 - 2026-12-20 · reel · hotel-devis-shooting-5-postes · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. »
