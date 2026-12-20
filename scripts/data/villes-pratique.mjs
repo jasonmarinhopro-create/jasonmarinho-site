@@ -371,5 +371,57 @@ Object.assign(PRATIQUE, {
     modele: 'Pour le tri : emballages et papiers en vrac dans le bac ou le conteneur de tri, bouteilles et bocaux à la colonne à verre, ordures en sacs fermés. Merci de déposer aux conteneurs entre 6 h et 22 h !',
     sources: [{ label: 'Sète agglopôle méditerranée : règlement de collecte (décembre 2025)', url: 'https://www.agglopole.fr/wp-content/uploads/2026/01/Reglement-de-collecte-des-dechets-menagers-et-assimiles.pdf' }] }),
 })
+// Pages photographe (20/12/2026, Jason : « pages photographe ») : domaines
+// nationaux (code du patrimoine, art. L621-42) et droit d'auteur des
+// bâtiments récents. Sources lues en entier : page « Les domaines nationaux »
+// du ministère de la Culture (liste des décrets, règle de l'image) et fiche
+// de la Banque des Territoires (70 ans, exemple de la pyramide du Louvre).
+const SRC_DOMAINES = { label: 'Ministère de la Culture : les domaines nationaux (liste et usage de l’image)', url: 'https://www.culture.gouv.fr/thematiques/monuments-sites/monuments-historiques-sites-patrimoniaux/les-monuments-historiques/les-domaines-nationaux' }
+const SRC_70ANS = { label: 'Banque des Territoires : droit d’auteur et image d’un bâtiment', url: 'https://www.banquedesterritoires.fr/est-il-legalement-possible-de-proteger-le-droit-dauteur-le-droit-limage-dune-tour-geree-et' }
+const CARTE_ANNONCE = { icone: 'camera', titre: 'Une annonce, c’est commercial', html: 'Une annonce sert à louer : c’est un <strong>usage commercial</strong>. Les exemptions prévues (service public, fins culturelles, pédagogiques, de recherche, d’information) <strong>ne la couvrent pas</strong>.' }
+const CARTE_RECENT = { icone: 'image', titre: 'Les bâtiments récents aussi', html: 'Un bâtiment qui présente un caractère artistique reste protégé par le droit d’auteur <strong>jusqu’à 70 ans après la mort de son architecte</strong>. En faire le sujet d’une photo commerciale demande l’accord des ayants droit.' }
+function domaine({ de, ville, monument, decret, intro, conseil }) {
+  return {
+    label: `Règles photo ${de}`,
+    titre: `${monument} : <em>ce que ta photo peut montrer</em>`,
+    intro,
+    cartes: [
+      { icone: 'bank', titre: `${monument} : domaine national`, html: `${monument} fait partie des <strong>domaines nationaux</strong> (${decret}). L’utilisation <strong>à des fins commerciales</strong> de l’image de ses bâtiments est soumise à l’<strong>autorisation préalable de son gestionnaire</strong>, parfois assortie de conditions financières.` },
+      CARTE_ANNONCE,
+      CARTE_RECENT,
+    ],
+    conseilsTitre: `Ce que ça change pour ta séance photo ${de}`,
+    conseils: [
+      '<strong>Le logement d’abord :</strong> une annonce se loue sur ses pièces, sa lumière et sa vue. Garde le monument pour le texte (« à 5 minutes à pied de… »), sans démarche à faire.',
+      conseil,
+      '<strong>En parler avant la séance :</strong> dis au photographe ce que tu veux montrer. S’il faut une autorisation, elle se demande avant, jamais après la mise en ligne.',
+    ],
+    sources: [SRC_DOMAINES, SRC_70ANS],
+    verifie: 'décembre 2026',
+  }
+}
+Object.assign(PRATIQUE, {
+  'photographe-lcd-pau': domaine({ de: 'à Pau', monument: 'Le château de Pau', decret: 'décret n° 2017-720 du 2 mai 2017, « Domaine de Pau »',
+    intro: 'À Pau, le château et le boulevard des Pyrénées attirent l’œil, et l’envie de les mettre dans l’annonce. Le domaine de Pau est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>La vue sur les Pyrénées :</strong> le panorama des montagnes depuis le logement se montre sans démarche. Le château dans les photos de l’annonce demande l’autorisation de son gestionnaire.' }),
+  'photographe-lcd-strasbourg': domaine({ de: 'à Strasbourg', monument: 'Le palais du Rhin', decret: 'décret n° 2017-720 du 2 mai 2017',
+    intro: 'À Strasbourg, le quartier impérial (la Neustadt) séduit les voyageurs. Son palais du Rhin est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>Le quartier plutôt que le palais :</strong> les rues, les façades du logement et la vue depuis tes fenêtres se montrent sans démarche. Le palais dans les photos de l’annonce demande l’autorisation de son gestionnaire.' }),
+})
+// En attente (20/12/2026) : la photo d'en-tête de ces deux pages (img/villes/<slug>.webp)
+// montre le château, domaine national. À poser après changement de la photo.
+export const PRATIQUE_EN_ATTENTE = {
+  'photographe-lcd-versailles': domaine({ de: 'à Versailles', monument: 'Le château de Versailles', decret: 'décret n° 2024-472 du 24 mai 2024',
+    intro: 'Un logement à Versailles, c’est souvent la tentation d’une photo du château dans l’annonce. Le domaine du château est un domaine national : son image ne se réutilise pas librement pour louer.',
+    conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire du domaine avant la séance. Sans elle, mieux vaut ne pas mettre le château dans les photos de l’annonce.' }),
+  'photographe-lcd-angers': domaine({ de: 'à Angers', monument: 'Le château d’Angers', decret: 'décret n° 2017-720 du 2 mai 2017',
+    intro: 'À Angers, le château et ses tours sont l’image de la ville. C’est aussi un domaine national : son image ne se réutilise pas librement dans une annonce de location.',
+    conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire avant la séance. Sans elle, montre plutôt le quartier et les rues autour du logement.' }),
+}
+// Paris : le Louvre en plus du drone et de la tour Eiffel
+PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
+PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
+PRATIQUE['photographe-lcd-paris'].cartes.push({ icone: 'bank', titre: 'Louvre : domaine national', html: 'Le palais du Louvre et le jardin des Tuileries sont un <strong>domaine national</strong> : l’usage commercial de leur image demande l’<strong>autorisation du gestionnaire</strong>. La <strong>pyramide</strong> (1989) reste en plus protégée par le droit d’auteur de son architecte, mort en 2019, <strong>jusqu’en 2089</strong>.' })
+PRATIQUE['photographe-lcd-paris'].sources.push(SRC_DOMAINES, SRC_70ANS)
 // Avignon : la 2e carte parle des papiers, pas du verre
 PRATIQUE['menage-lcd-avignon'].cartes[1].icone = 'newspaper'
