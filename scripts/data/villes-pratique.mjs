@@ -478,15 +478,15 @@ Object.assign(PRATIQUE, {
     conseil: '<strong>Les arènes, oui :</strong> une vue sur l’amphithéâtre romain se montre sans démarche. Cadre-la sans faire du musée vitré le sujet de la photo.',
     sources: [{ label: 'Musée de la Romanité : la conception du musée', url: 'https://museedelaromanite.fr/?p=2196' }] }),
 })
-// Bordeaux en attente : la photo de ville (img/villes/bordeaux.webp) montre le miroir d'eau.
-export const PRATIQUE_EN_ATTENTE = {
+// Bordeaux : posé le 20/12/2026 après changement de la photo de ville (le miroir d'eau y figurait).
+Object.assign(PRATIQUE, {
   'photographe-lcd-bordeaux': recent({ de: 'à Bordeaux',
     titre: 'Le miroir d’eau : <em>ce que ta photo peut montrer</em>',
     intro: 'La place de la Bourse qui se reflète dans le miroir d’eau, c’est l’image de Bordeaux. La place date du XVIIIe siècle, mais le miroir d’eau est une œuvre récente, protégée par le droit d’auteur.',
     carte: { icone: 'buildings', titre: 'Le miroir d’eau, 2006', html: 'Le <strong>miroir d’eau</strong>, livré en 2006, est l’œuvre du paysagiste <strong>Michel Corajoud</strong>, mort en octobre 2014 : il reste protégé <strong>au moins jusqu’en 2084</strong>. Une photo d’annonce centrée sur lui demande l’accord des ayants droit.' },
     conseil: '<strong>Les quais et les façades :</strong> la pierre blonde, les quais et les rues du centre se montrent sans démarche. Garde le reflet du miroir d’eau pour tes souvenirs.',
     sources: [{ label: 'Batiweb : le concepteur du miroir d’eau de Bordeaux est décédé (30/10/2014)', url: 'https://www.batiweb.com/actualites/architecture/le-concepteur-du-miroir-d-eau-a-bordeaux-est-decede-25322' }] }),
-}
+})
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
