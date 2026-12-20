@@ -98,3 +98,26 @@ ${groupes.map((g, i) => `<div class="bc-g" data-bp="${g.k}"${i ? ' hidden' : ''}
     console.warn('build-derniers-articles : repères absents de index.html, accueil inchangé')
   }
 }
+
+// ── Page « lien en bio » (/bio, 20/12/2026) : les 3 derniers articles, en cartes qui défilent ──
+{
+  const bioF = join(ROOT, 'bio', 'index.html')
+  const re = /<!-- BIO-ARTICLES -->[\s\S]*?<!-- \/BIO-ARTICLES -->/
+  const html = existsSync(bioF) ? readFileSync(bioF, 'utf8') : ''
+  if (html && re.test(html) && articles.length >= 3) {
+    const cover = u => {
+      const slug = u.replace(/^\/blog\//, '').replace(/\/$/, '')
+      for (const f of [`${slug}-600.webp`, `${slug}.webp`]) if (existsSync(join(ROOT, 'img', 'blog', f))) return `/img/blog/${f}`
+      return null
+    }
+    const cartes = articles.slice(0, 3).map(a => {
+      const img = cover(a.u)
+      const n = lecture(a.u)
+      return `<a class="art" href="${a.u}">${img ? `<img src="${img}" alt="" width="600" height="315" loading="lazy" decoding="async">` : ''}<span class="in"><b>${esc(a.t)}</b><span>${n ? `${n} min de lecture` : a.d}</span></span></a>`
+    }).join('\n')
+    writeFileSync(bioF, html.replace(re, () => `<!-- BIO-ARTICLES -->\n<div class="arts">\n${cartes}\n</div>\n<!-- /BIO-ARTICLES -->`))
+    console.log('build-derniers-articles : page bio à jour')
+  } else if (html) {
+    console.warn('build-derniers-articles : repères ou articles absents, page bio inchangée')
+  }
+}

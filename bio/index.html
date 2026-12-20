@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guidhôte : pros, outils et guides pour ta location</title>
+<meta name="description" content="Tous les liens de Guidhôte : trouver un photographe, une équipe de ménage ou un dépanneur, gérer ta location gratuitement, guides de ville et articles.">
+<link rel="canonical" href="https://guidhote.fr/bio">
+<meta name="theme-color" content="#004C3F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guidhôte">
+<meta property="og:url" content="https://guidhote.fr/bio">
+<meta property="og:title" content="Guidhôte : ta location courte durée, bien entourée">
+<meta property="og:description" content="Des pros près de chez toi, des outils gratuits pour gérer ta location et des guides pour chaque ville. Gratuit, sans commission.">
+<meta property="og:image" content="https://guidhote.fr/img/partage/bio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/marque/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/outfit-normal-300-latin.woff2" crossorigin>
+<style>
+:root{--g:#004C3F;--gd:#003329;--nuit:#0B1F1A;--or:#F2BE3D;--creme:#F1EFE6;--td:#0F1A0D;--tl:#4A5A47;--tf:#6B7A68;--bd:#E3E8E0;--chip:#EEF3EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;color:var(--td);background:var(--creme);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{max-width:520px;margin:0 auto;padding:0 0 40px}
+/* En-tête */
+.top{position:relative;overflow:hidden;background:var(--g);color:#fff;text-align:center;padding:34px 22px 78px;border-radius:0 0 30px 30px}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.top::before{width:240px;height:240px;right:-90px;top:-110px}
+.top::after{width:180px;height:180px;left:-80px;bottom:-90px}
+.top>*{position:relative}
+.logo{display:block;width:172px;height:auto;margin:0 auto 22px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:29px;line-height:1.15;letter-spacing:-.4px}
+h1 em{font-style:italic;color:var(--or)}
+.sub{margin:12px auto 0;max-width:400px;font-size:15.5px;color:rgba(255,255,255,.82)}
+.par{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.88)}
+.par img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+/* Les trois portes */
+.portes{display:grid;gap:12px;margin:-52px 16px 0;position:relative}
+.porte{display:flex;align-items:center;gap:14px;padding:20px 18px 20px 20px;border-radius:20px;background:#fff;border:1px solid var(--bd);box-shadow:0 10px 30px -14px rgba(0,51,41,.28);transition:transform .15s}
+.porte:active{transform:scale(.985)}
+.porte .txt{flex:1;min-width:0}
+.eyb{display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--g)}
+.porte b{display:block;margin-top:4px;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;color:var(--td)}
+.porte .txt>span:last-child{display:block;margin-top:5px;font-size:14px;color:var(--tl)}
+.fl{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff}
+.fl svg{width:18px;height:18px}
+.porte.or{background:var(--nuit);border-color:var(--nuit)}
+.porte.or .eyb{color:var(--or)}
+.porte.or b{color:var(--creme)}
+.porte.or .txt>span:nth-child(3){color:rgba(241,239,230,.72)}
+.porte.or .fl{background:var(--or);color:var(--nuit)}
+.porte.or .txt>.metiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.metiers a{display:block;padding:11px 6px;border-radius:12px;background:var(--or);color:var(--nuit);font-size:14px;font-weight:600;text-align:center}
+.metiers a:active{transform:scale(.97)}
+/* Sections */
+.sec{margin:30px 16px 0}
+.sec h2{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:11.5px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--tf)}
+.sec h2 i{width:7px;height:7px;border-radius:50%;background:var(--or)}
+.liste{border-radius:20px;background:#fff;border:1px solid var(--bd);overflow:hidden}
+.ligne{display:flex;align-items:center;gap:14px;padding:15px 16px}
+.ligne+.ligne{border-top:1px solid var(--bd)}
+.ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--chip);color:var(--g)}
+.ic svg{width:21px;height:21px}
+.ligne .txt{flex:1;min-width:0}
+.ligne b{display:block;font-weight:500;font-size:15.5px;color:var(--td)}
+.ligne .txt span{display:block;margin-top:1px;font-size:13.5px;color:var(--tf)}
+.ch{flex:none;width:18px;height:18px;color:#9AA89A}
+/* Articles */
+.arts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.arts::-webkit-scrollbar{display:none}
+.art{flex:0 0 76%;scroll-snap-align:start;border-radius:18px;background:#fff;border:1px solid var(--bd);overflow:hidden;display:flex;flex-direction:column}
+.art img{display:block;flex:none;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#E4E8E0}
+.art .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.art b{font-weight:500;font-size:15px;line-height:1.35}
+.art span{margin-top:auto;font-size:12.5px;color:var(--tf)}
+/* Moi */
+.moi{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--bd)}
+.moi img{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover}
+.moi p{font-size:14.5px;color:var(--tl)}
+.moi p b{color:var(--td);font-weight:500}
+.moi-liens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.moi-liens a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:14px;background:#fff;border:1px solid var(--bd);font-weight:500;font-size:14.5px}
+/* Pied */
+.res{display:flex;justify-content:center;gap:12px;margin:30px 0 0}
+.res a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--bd);color:var(--g)}
+.res svg{width:21px;height:21px}
+.pied{margin-top:18px;text-align:center;font-size:13px;color:var(--tf)}
+.pied a{display:inline-block;font-weight:600;color:var(--g);font-size:15px;margin-bottom:4px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* Ordinateur : la même colonne, posée au centre, sur fond sombre */
+@media (min-width:640px){
+  body{background:var(--nuit)}
+  .page{margin:40px auto;border-radius:32px;background:var(--creme);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+  .top{border-radius:0 0 30px 30px}
+  .art{flex-basis:46%}
+  .porte:hover,.ligne:hover,.art:hover,.moi-liens a:hover{border-color:#C9D6CB}
+  .ligne:hover{background:#FAFBF8}
+  .porte:hover{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="top">
+  <img class="logo" src="/marque/guidhote-logo-blanc.svg" alt="Guidhôte" width="172" height="45">
+  <h1>Ta location courte durée, <em>bien entourée</em>.</h1>
+  <p class="sub">Des pros près de chez toi, des outils gratuits pour gérer ta location et des guides pour chaque ville. Gratuit, sans commission.</p>
+  <span class="par"><img src="/jason-marinho.webp" alt="" width="28" height="28">Par Jason, co-fondateur de Driing</span>
+</header>
+
+<div class="portes">
+  <a class="porte" href="/l/bio-trouver-un-pro">
+    <span class="txt"><span class="eyb">Je cherche un pro</span><b>Photo, ménage, dépannage</b><span>Dis ce qu’il te faut et où : les 3 pros les plus proches te répondent en direct.</span></span>
+    <span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="porte" href="/l/bio-espace-hote">
+    <span class="txt"><span class="eyb">Je suis hôte</span><b>Gérer ma location</b><span>Planning ménage, contrats signés en ligne, fiches de police. Gratuit, sans carte bancaire.</span></span>
+    <span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <div class="porte or">
+    <span class="txt"><span class="eyb">Je suis un pro</span><b>Recevoir des demandes d’hôtes</b><span>Ta fiche dans l’annuaire, les demandes de ta zone, sans commission. Ton métier :</span>
+    <span class="metiers"><a href="/l/bio-devenir-photo">Photographe</a><a href="/l/bio-devenir-menage">Ménage</a><a href="/l/bio-devenir-depannage">Dépannage</a></span></span>
+  </div>
+</div>
+
+<section class="sec">
+  <h2><i></i>Les annuaires</h2>
+  <div class="liste">
+    <a class="ligne" href="/l/bio-annuaire-photo">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span class="txt"><b>Photographes et vidéastes</b><span>Des photos qui font cliquer sur ton annonce</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ligne" href="/l/bio-annuaire-menage">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span>
+      <span class="txt"><b>Équipes de ménage</b><span>Passages réguliers entre deux séjours</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ligne" href="/l/bio-annuaire-depannage">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span>
+      <span class="txt"><b>Dépannage et maintenance</b><span>Fuites, pannes, serrures, petits travaux</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2><i></i>À lire en ce moment</h2>
+<!-- BIO-ARTICLES -->
+<div class="arts">
+<a class="art" href="/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel"><img src="/img/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><span class="in"><b>LMNP 2027 : 5 changements pour ton meublé de tourisme au réel</b><span>7 min de lecture</span></span></a>
+<a class="art" href="/blog/saint-valentin-lcd-6-regles-remplir-week-end-14-fevrier-2027"><img src="/img/blog/saint-valentin-lcd-6-regles-remplir-week-end-14-fevrier-2027-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><span class="in"><b>Saint-Valentin en LCD : 6 règles pour remplir le week-end du 14 février 2027</b><span>7 min de lecture</span></span></a>
+<a class="art" href="/blog/photographe-lcd-6-regles-remplir-agenda-janvier-hotes-annonce-2027"><img src="/img/blog/photographe-lcd-6-regles-remplir-agenda-janvier-hotes-annonce-2027-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><span class="in"><b>Photographe LCD : 6 règles pour remplir ton agenda de janvier avec les hôtes qui refont leur annonce 2027</b><span>7 min de lecture</span></span></a>
+</div>
+<!-- /BIO-ARTICLES -->
+</section>
+
+<section class="sec">
+  <h2><i></i>Pour les hôtes</h2>
+  <div class="liste">
+    <a class="ligne" href="/l/bio-guides-villes">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+      <span class="txt"><b>Le guide de ta ville</b><span>Règles, taxe de séjour et prix, ville par ville</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ligne" href="/l/bio-simulateurs">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4"/></svg></span>
+      <span class="txt"><b>Les simulateurs</b><span>Revenus, impôts, rentabilité, taxe de séjour</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ligne" href="/l/bio-formations-obligatoires">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c3 2 7 2 10 0v-4.5"/></svg></span>
+      <span class="txt"><b>Formations obligatoires</b><span>Repas, alcool, hygiène : ce qu’il faut pour servir chez toi</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="ligne" href="/l/bio-partenaires">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 8h20v4H2zM12 20V8M12 8H8.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zM12 8h3.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/></svg></span>
+      <span class="txt"><b>Partenaires et codes promo</b><span>Les outils que je recommande aux hôtes</span></span>
+      <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2><i></i>Qui est derrière</h2>
+  <div class="moi">
+    <img src="/jason-marinho.webp" alt="Jason" width="58" height="58" loading="lazy">
+    <p><b>Je suis Jason.</b> Je loue en courte durée depuis 4 ans et je suis co-fondateur de Driing. Quand tu m’écris, c’est moi qui réponds.</p>
+  </div>
+  <div class="moi-liens">
+    <a href="/l/bio-qui-suis-je">Mon histoire</a>
+    <a href="/l/bio-contact">M’écrire</a>
+  </div>
+</section>
+
+<nav class="res" aria-label="Mes réseaux">
+  <a href="https://instagram.com/jason_marinho" rel="me noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://www.facebook.com/jasonmarinholcd" rel="me noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg></a>
+  <a href="https://www.linkedin.com/in/jason-driing-location-sanscommission" rel="me noopener" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5h-3V20h3zM5 4a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 5 4zm4.5 4.5V20h3v-6c0-1.6.3-3 2.2-3s1.9 1.8 1.9 3.1V20h3v-6.6c0-3.2-.7-5.2-4.4-5.2-1.8 0-3 1-3.4 1.9h-.1V8.5z"/></svg></a>
+</nav>
+
+<footer class="pied">
+  <a href="/l/bio-site">guidhote.fr</a><br>
+  Ta location courte durée, bien entourée
+</footer>
+
+</main>
+<script>
+/* Visite comptée comme sur le reste du site (nav.js), sans le menu : même
+   session, même provenance (réseau du lien suivi), même point d'entrée. */
+(function(){try{
+  var sid=sessionStorage.getItem('jm_sid');
+  if(!sid){sid='v_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('jm_sid',sid)}
+  var p=new URLSearchParams(location.search),fb=p.get('fbclid');
+  var src=p.get('utm_source')||(fb?'facebook':''),med=p.get('utm_medium')||(fb?'social':''),camp=p.get('utm_campaign')||'';
+  var vid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'v'+Date.now()+Math.random().toString(36).slice(2);
+  var acq=null;try{acq=JSON.parse(sessionStorage.getItem('jm_acq')||'null')}catch(e){}
+  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname.toLowerCase():''}catch(e){}
+  if(/(^|\.)guidhote\.fr$/.test(ref))ref='';
+  if(!acq||(src&&!acq.source)){acq={source:src,medium:med,campaign:camp,ref:ref,landing:location.pathname,at:new Date().toISOString()};try{sessionStorage.setItem('jm_acq',JSON.stringify(acq))}catch(e){}}
+  var b=JSON.stringify({visit_id:vid,session_id:sid,path:location.pathname,referrer:document.referrer||'',utm_source:src,utm_medium:med,utm_campaign:camp});
+  if(navigator.sendBeacon)navigator.sendBeacon('/api/track/visit',new Blob([b],{type:'application/json'}));
+  else fetch('/api/track/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});
+}catch(e){}})();
+</script>
+</body>
+</html>

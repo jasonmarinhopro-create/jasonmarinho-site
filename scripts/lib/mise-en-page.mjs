@@ -14,6 +14,7 @@ export const HORS_SITE = new Set(['jason-app', 'node_modules', 'docs', 'scripts'
 export function familleDe(rel) {
   rel = rel.replace(/\\/g, '/').replace(/^\.?\//, '')
   if (rel === 'index.html') return null
+  if (rel === 'bio/index.html') return null // page « lien en bio » : sa propre colonne, ni menu ni mise en page commune
   const seg = rel.split('/')[0]
   if (/^(photographe|menage|depannage)-lcd-/.test(seg)) return 'pros'
   if (seg.startsWith('devenir-hote-airbnb-')) return 'guide'

@@ -72,7 +72,7 @@ export type LinkChannel =
   | 'facebook_groupe' | 'facebook_page' | 'google_fiche' | 'instagram' | 'linkedin' | 'tiktok' | 'youtube'
   | 'whatsapp' | 'email' | 'signature' | 'prospection' | 'qr' | 'autre'
   | 'prive_instagram' | 'prive_facebook' | 'prive_linkedin' | 'prive_whatsapp'
-  | 'groupe_sortie'
+  | 'groupe_sortie' | 'bio'
 
 export const LINK_CHANNELS: Array<{ key: LinkChannel; label: string; source: string; medium: string }> = [
   { key: 'facebook_groupe', label: 'Groupe Facebook', source: 'facebook', medium: 'groupe' },
@@ -93,6 +93,9 @@ export const LINK_CHANNELS: Array<{ key: LinkChannel; label: string; source: str
   { key: 'prive_whatsapp', label: 'Message WhatsApp ou SMS', source: 'whatsapp', medium: 'prive' },
   // Clics « Rejoindre » d'un groupe Facebook depuis l'app (07/11/2026) : sortie, pas une visite du site
   { key: 'groupe_sortie', label: 'Groupe Facebook ouvert depuis l’app', source: 'app', medium: 'sortie' },
+  // Boutons de la page « lien en bio » (guidhote.fr/bio, 20/12/2026) : le réseau d'arrivée est
+  // déjà gardé par la visite (lien instagram, facebook-page…), ici on compte le bouton choisi.
+  { key: 'bio', label: 'Bouton de la page bio', source: 'bio', medium: 'bouton' },
   { key: 'autre', label: 'Autre', source: 'lien', medium: 'autre' },
 ]
 
@@ -151,13 +154,34 @@ const PRIVATE_LINKS = PRIVATE_AUDIENCES.flatMap(a => PRIVATE_PLATFORMS.map(p => 
  * la page Provenance s'ils manquent ; la redirection /l/<code> les connaît
  * aussi sans la base (un e-mail de prospection ne doit jamais mener nulle part).
  */
+/** Page « lien en bio » (guidhote.fr/bio) : les liens des réseaux y mènent, chaque bouton y est compté. */
+const BIO = `${SITE}/bio`
+export const BIO_LINKS: Array<{ code: string; label: string; channel: LinkChannel; destination: string }> = ([
+  ['bio-trouver-un-pro', 'Je cherche un pro', `${SITE}/trouver-un-pro`],
+  ['bio-espace-hote', 'Je suis hôte : créer mon espace', 'https://app.guidhote.fr/auth/register?role=host'],
+  ['bio-devenir-photo', 'Je suis photographe', `${SITE}/devenir-photographe-lcd`],
+  ['bio-devenir-menage', 'Je fais du ménage', `${SITE}/devenir-prestataire-menage-lcd`],
+  ['bio-devenir-depannage', 'Je fais du dépannage', `${SITE}/devenir-prestataire-depannage-lcd`],
+  ['bio-annuaire-photo', 'Annuaire des photographes', `${SITE}/annuaires/photographes`],
+  ['bio-annuaire-menage', 'Annuaire du ménage', `${SITE}/annuaires/menage`],
+  ['bio-annuaire-depannage', 'Annuaire du dépannage', `${SITE}/annuaires/depannage`],
+  ['bio-guides-villes', 'Guides de ville', `${SITE}/services/guides-lcd`],
+  ['bio-simulateurs', 'Simulateurs', `${SITE}/services/simulateurs`],
+  ['bio-formations-obligatoires', 'Formations obligatoires', `${SITE}/formations-obligatoires-hote`],
+  ['bio-partenaires', 'Partenaires et codes promo', `${SITE}/partenaires`],
+  ['bio-qui-suis-je', 'Mon histoire', `${SITE}/qui-suis-je`],
+  ['bio-contact', 'M’écrire', `${SITE}/contact`],
+  ['bio-site', 'Site guidhote.fr', HOME],
+] as const).map(([code, label, destination]) => ({ code, label: `Page bio : ${label}`, channel: 'bio' as LinkChannel, destination }))
+export const isBioChannel = (channel: string) => channel === 'bio'
+
 export const BUILTIN_LINKS: Array<{ code: string; label: string; channel: LinkChannel; destination: string; where?: string }> = [
   { code: 'fiche-google', label: 'Fiche Google (site web de la fiche)', channel: 'google_fiche', destination: HOME, where: 'À coller dans le champ « Site web » de ta fiche Google (Google Business Profile).' },
-  { code: 'facebook-page', label: 'Page Facebook', channel: 'facebook_page', destination: HOME, where: 'Dans la section « Site web » de ta page Facebook et dans tes publications.' },
-  { code: 'instagram', label: 'Bio Instagram', channel: 'instagram', destination: HOME, where: 'Dans le lien de ta bio Instagram.' },
-  { code: 'linkedin', label: 'Profil LinkedIn', channel: 'linkedin', destination: HOME, where: 'Dans la section « Coordonnées » ou « Site web » de ton profil LinkedIn.' },
-  { code: 'tiktok', label: 'Bio TikTok', channel: 'tiktok', destination: HOME, where: 'Dans le lien de ta bio TikTok.' },
-  { code: 'youtube', label: 'Chaîne YouTube', channel: 'youtube', destination: HOME, where: 'Dans les liens de ta chaîne et la description de tes vidéos.' },
+  { code: 'facebook-page', label: 'Page Facebook', channel: 'facebook_page', destination: BIO, where: 'Dans la section « Site web » de ta page Facebook et dans tes publications.' },
+  { code: 'instagram', label: 'Bio Instagram', channel: 'instagram', destination: BIO, where: 'Dans le lien de ta bio Instagram.' },
+  { code: 'linkedin', label: 'Profil LinkedIn', channel: 'linkedin', destination: BIO, where: 'Dans la section « Coordonnées » ou « Site web » de ton profil LinkedIn.' },
+  { code: 'tiktok', label: 'Bio TikTok', channel: 'tiktok', destination: BIO, where: 'Dans le lien de ta bio TikTok.' },
+  { code: 'youtube', label: 'Chaîne YouTube', channel: 'youtube', destination: BIO, where: 'Dans les liens de ta chaîne et la description de tes vidéos.' },
   { code: 'signature', label: 'Signature de tes e-mails', channel: 'signature', destination: HOME, where: 'Dans la signature de tes e-mails (Gmail, Outlook).' },
   { code: 'qr-code', label: 'QR code (affiches, cartes de visite)', channel: 'qr', destination: HOME, where: 'Pour un QR code sur tes affiches, flyers et cartes de visite.' },
   { code: 'photo-exemple', label: 'Prospection photographes : exemple de fiche', channel: 'prospection', destination: `${SITE}/annuaires/photographes/exemple-fiche` },
@@ -173,6 +197,7 @@ export const BUILTIN_LINKS: Array<{ code: string; label: string; channel: LinkCh
   { code: 'hote-contrats', label: 'Prospection hôtes : contrats en ligne', channel: 'prospection', destination: `${SITE}/services/contrats` },
   { code: 'hote-inscription', label: 'Prospection hôtes : inscription', channel: 'prospection', destination: 'https://app.guidhote.fr/auth/register?role=host' },
   ...PRIVATE_LINKS,
+  ...BIO_LINKS,
 ]
 
 /**

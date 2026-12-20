@@ -4,7 +4,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import { AMBER, BROWN, PINK, tint } from '../_ui/theme'
-import { BUILTIN_LINKS, LINK_DESTINATIONS, channelOf, isPrivateChannel, type AcqKind } from '@/lib/acquisition/rules'
+import { BUILTIN_LINKS, LINK_DESTINATIONS, channelOf, isBioChannel, isPrivateChannel, type AcqKind } from '@/lib/acquisition/rules'
 import { SPACE_LABEL } from '@/lib/acquisition/report'
 import type { ChannelKey } from '@/lib/acquisition/traffic'
 import type { ProvenanceData } from '@/lib/acquisition/load'
@@ -234,7 +234,8 @@ function Resultats({ data, periodLabel }: { data: ProvenanceData; periodLabel: s
 // ── Liens suivis ──
 
 function Liens({ data, periodLabel }: { data: ProvenanceData; periodLabel: string }) {
-  const active = data.report.links.filter(l => !l.archived && l.channel !== 'prospection' && !isPrivateChannel(l.channel))
+  const active = data.report.links.filter(l => !l.archived && l.channel !== 'prospection' && !isPrivateChannel(l.channel) && !isBioChannel(l.channel))
+  const bio = data.report.links.filter(l => !l.archived && isBioChannel(l.channel))
   const prospection = data.report.links.filter(l => !l.archived && l.channel === 'prospection')
   const prives = data.report.links.filter(l => !l.archived && isPrivateChannel(l.channel))
   const archived = data.report.links.filter(l => l.archived)
@@ -263,6 +264,12 @@ function Liens({ data, periodLabel }: { data: ProvenanceData; periodLabel: strin
           <p style={s.text}>Pas encore de lien. Crée le premier ci-dessus, puis colle-le dans ton prochain post de groupe Facebook.</p>
         ) : (
           <ul style={s.list}>{active.map(l => <LinkRowView key={l.id} l={l} />)}</ul>
+        )}
+        {bio.length > 0 && (
+          <details>
+            <summary style={s.more}>Boutons de la page bio ({bio.length}, guidhote.fr/bio, un clic compté par bouton)</summary>
+            <ul style={s.list}>{bio.map(l => <LinkRowView key={l.id} l={l} />)}</ul>
+          </details>
         )}
         {prospection.length > 0 && (
           <details>
