@@ -47,6 +47,7 @@ export function checkStories(spec, { exists = (_p) => true } = {}) {
   const all = JSON.stringify(spec)
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
+  if (/\b(réponds|écris|contacte|rejoins|suis|dis)-nous\b/i.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
   if (!photoOk(spec.photo, exists)) errs.push('photo introuvable (img/… ou pexels:…)')
   // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
   if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')
@@ -96,6 +97,8 @@ export function checkSpec(spec, { exists = (_p) => true } = {}) {
   const all = JSON.stringify(spec)
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
+  // Jason travaille seul (06/12/2026) : « réponds-moi », jamais « réponds-nous »
+  if (/\b(réponds|écris|contacte|rejoins|suis|dis)-nous\b/i.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
   if (spec.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
   // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
   if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')

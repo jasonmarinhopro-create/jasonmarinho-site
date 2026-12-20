@@ -1,0 +1,26 @@
+{
+  "slug": "remise-semaine-3-pieges",
+  "format": "carrousel",
+  "public": "hotes",
+  "theme": "carte",
+  "photo": "pexels:laptop cozy apartment winter",
+  "slides": [
+    { "type": "couverture", "kicker": "Revenus", "titre": "Remise à la semaine : *3 pièges* qui mangent ta marge", "sous_titre": "Janvier arrive, les séjours longs aussi. Règle-la avant." },
+    { "type": "point", "titre": "Pourquoi un séjour long *rapporte*", "texte": "Sept nuits, c'est un seul ménage, un seul check-in, un seul changement de linge. Ton coût par nuit baisse : tu peux faire une remise et rester rentable." },
+    { "type": "chiffre", "kicker": "Exemple", "valeur": "48,5 €", "label": "de marge par nuit sur 7 nuits à -15 %, contre 44,5 € sur un séjour court (90 € la nuit, 25 € de coûts par nuit, 35 € de ménage)", "source": "Calcul détaillé sur guidhote.fr" },
+    { "type": "point", "titre": "Piège 1 : les remises qui *s'additionnent*", "texte": "Semaine, réservation anticipée, dernière minute : mises bout à bout, elles peuvent dépasser 30 %. Vérifie qu'elles ne se cumulent pas par accident." },
+    { "type": "point", "titre": "Piège 2 : la remise au mois *trop forte*", "texte": "Trop bas, ton logement passe pour du low-cost. Les attentes changent, et les avis avec." },
+    { "type": "point", "titre": "Piège 3 : la même remise *toute l'année*", "texte": "En haute saison, tu n'en as pas besoin. Coupe-la pendant tes mois de pic, remets-la quand le calendrier se vide." },
+    { "type": "astuce", "kicker": "Avant janvier", "titre": "Pars de *tes coûts*, pas de l'habitude", "texte": "Ménage, linge, énergie, commission : calcule ce que te coûte une nuit, puis choisis le pourcentage. Pas l'inverse." }
+  ],
+  "legende": "Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer.\n\nPourtant un séjour long coûte moins cher à gérer : un ménage, un check-in, un linge. Bien réglée, la remise remplit janvier sans faire fondre ta marge. Mal réglée, elle se cumule avec les autres et tu loues à perte.\n\nLe calcul complet et la grille par type de logement sont sur le site.\n\nTa remise à la semaine, elle est activée en ce moment : oui ou non ?",
+  "hashtags": ["#airbnb", "#locationcourteduree", "#hoteairbnb", "#tarification", "#lmnp"],
+  "lien": "https://guidhote.fr/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer",
+  "story": {
+    "texte": "Ta remise à la semaine te fait *gagner* ou *perdre* ?",
+    "frames": [
+      { "type": "chiffre", "kicker": "Exemple", "valeur": "48,5 €", "label": "de marge par nuit sur 7 nuits à -15 %, contre 44,5 € sur un séjour court", "source": "Calcul détaillé sur guidhote.fr" },
+      { "type": "question", "titre": "Ta remise semaine est *activée* en ce moment ?", "texte": "Oui ou non : réponds-moi en message" }
+    ]
+  }
+}
