@@ -10,5 +10,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Marne_vue_depuis_quai_Grande_%C3%8Ele_Meaux_3.jpg",
   "licence": "CC BY-SA 4.0",
   "auteur": "Chabe01"
+ },
+ "versailles": {
+  "titre": "File:Versailles Cathédrale Saint-Louis Giebel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Versailles_Cath%C3%A9drale_Saint-Louis_Giebel.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Zairon"
+ },
+ "angers": {
+  "titre": "File:Angers - Tramway - Place du Ralliement.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Angers_-_Tramway_-_Place_du_Ralliement.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Émeric"
  }
 }
