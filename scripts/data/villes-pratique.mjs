@@ -408,16 +408,16 @@ Object.assign(PRATIQUE, {
     intro: 'À Strasbourg, le quartier impérial (la Neustadt) séduit les voyageurs. Son palais du Rhin est un domaine national : son image ne se réutilise pas librement pour louer.',
     conseil: '<strong>Le quartier plutôt que le palais :</strong> les rues, les façades du logement et la vue depuis tes fenêtres se montrent sans démarche. Le palais dans les photos de l’annonce demande l’autorisation de son gestionnaire.' }),
 })
-// En attente (20/12/2026) : la photo d'en-tête de ces deux pages (img/villes/<slug>.webp)
-// montre le château, domaine national. À poser après changement de la photo.
-export const PRATIQUE_EN_ATTENTE = {
+// Versailles et Angers : posés le 20/12/2026 après changement de la photo d'en-tête
+// (le château, domaine national, y figurait) : cathédrale Saint-Louis, place du Ralliement.
+Object.assign(PRATIQUE, {
   'photographe-lcd-versailles': domaine({ de: 'à Versailles', monument: 'Le château de Versailles', decret: 'décret n° 2024-472 du 24 mai 2024',
     intro: 'Un logement à Versailles, c’est souvent la tentation d’une photo du château dans l’annonce. Le domaine du château est un domaine national : son image ne se réutilise pas librement pour louer.',
     conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire du domaine avant la séance. Sans elle, mieux vaut ne pas mettre le château dans les photos de l’annonce.' }),
   'photographe-lcd-angers': domaine({ de: 'à Angers', monument: 'Le château d’Angers', decret: 'décret n° 2017-720 du 2 mai 2017',
     intro: 'À Angers, le château et ses tours sont l’image de la ville. C’est aussi un domaine national : son image ne se réutilise pas librement dans une annonce de location.',
     conseil: '<strong>Si tu tiens au château en photo :</strong> demande l’autorisation au gestionnaire avant la séance. Sans elle, montre plutôt le quartier et les rues autour du logement.' }),
-}
+})
 // Paris : le Louvre en plus du drone et de la tour Eiffel
 PRATIQUE['photographe-lcd-paris'].titre = 'Drone, tour Eiffel, Louvre : <em>les règles à Paris</em>'
 PRATIQUE['photographe-lcd-paris'].intro = 'Trois idées reviennent souvent pour une annonce parisienne : une vue aérienne de l’immeuble, la tour Eiffel illuminée et le Louvre. Les trois ont des règles propres, à connaître avant de réserver ta séance.'
