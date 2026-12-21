@@ -68,6 +68,8 @@ et pages utiles au passage.
 4. **Refus** : si `data/social/refusees/` contient un fichier récent (moins de
    3 jours) que tu n'as pas encore corrigé, lis le motif (`.txt`) et dépose
    une version corrigée avec un nouveau slug.
+6. **Threads** (depuis le 22/12/2026, voir « Threads ») : le post du
+   prochain jour ouvré, s'il manque.
 5. **LinkedIn** (depuis le 20/12/2026, voir « LinkedIn ») : 3 posts par
    semaine, **mardi, mercredi, jeudi** à 9 h (Paris). Les lundis, mardis et
    mercredis, dépose le post LinkedIn du lendemain s'il n'est pas déjà dans
@@ -411,17 +413,54 @@ vérifiés plutôt que 5 moyens.
 
 ## Threads (compte Guidhôte, 22/12/2026)
 
-Rien à déposer en plus : quand le compte Threads est connecté, chaque post
-Facebook et Instagram (carrousel, photo, Reel) part aussi sur Threads à la
-même heure, en version courte (500 caractères au plus, lien cliquable suivi,
-sans hashtags : `threadsCaption` dans `scripts/social/spec.mjs`). La légende
-est coupée par paragraphes entiers : **mets l'essentiel dans le premier
-paragraphe**. Pour un texte propre à Threads, ajoute `"legende_threads"`
-(450 caractères au plus, sans hashtags ni lien, le lien est ajouté tout seul).
-Les stories ne vont pas sur Threads.
-- **Réponses Threads** : elles arrivent avec les autres commentaires
-  (`reseau: "threads"`). Mêmes règles de réponse ; 500 caractères au plus.
-- **Rapport du dimanche** : ajoute les j'aime et réponses Threads de chaque post.
+**Le rôle de chaque réseau** (Jason, 22/12 : « que chaque réseau social a
+son propre objectif ») :
+- **Instagram et Facebook** : apprendre en images (carrousels, Reels,
+  stories), la communauté des hôtes.
+- **LinkedIn** : la crédibilité, des posts sourcés pour les pros, les
+  conciergeries et les investisseurs.
+- **Pinterest** : des visites durables vers le blog, par la recherche.
+- **Threads** : **la conversation**. Jason en direct, en « je » : questions
+  aux hôtes, avis tranchés, coulisses de Guidhôte, astuces en trois lignes.
+  Pas une copie d'Instagram : Meta indique que le contenu pensé pour Threads
+  marche mieux que le contenu repris d'un autre réseau, et que ce qui lance
+  une conversation est le plus recommandé ; les réponses font près de la
+  moitié des vues (Social Media Today et Agorapulse, d'après Meta).
+
+**Calendrier** : un post **chaque jour ouvré à 8 h 30** (Paris, heure
+d'hiver). À chaque passage, si le post Threads du prochain jour ouvré manque
+(ni dans `historique.md`, colonne « Threads », ni dans
+`data/social-queue/`), dépose-le. Thème du jour :
+- **lundi** : une question ouverte aux hôtes (« Vous faites comment pour… ? ») ;
+- **mardi** : une coulisse de Guidhôte (ce que je construis, un chiffre réel
+  de `guidhote.fr/chiffres` lu dans `historique.md` ou un rapport, jamais inventé) ;
+- **mercredi** : un avis tranché ou une idée reçue démontée (chiffre ou
+  règle : source officielle obligatoire, sinon pas de chiffre) ;
+- **jeudi** : une astuce express, trois lignes, applicable le jour même ;
+- **vendredi** : un sondage en texte (« A ou B ? ») ou un retour d'expérience.
+
+**Écriture** : texte seul, 500 caractères au plus lien compris (idéal :
+150 à 300). Première phrase forte, une seule idée, ton direct et simple, une
+question à la fin le plus souvent. Pas de hashtag (un seul sujet `#` toléré),
+pas d'emoji, pas de tiret cadratin, « je » jamais « nous ». Lien vers
+guidhote.fr **un post sur trois au plus** (les autres sans lien : la
+conversation d'abord).
+
+**Fichier** : `data/social-queue/AAAA-MM-JJ-threads-<slug>.json` :
+```json
+{ "reseau": "threads", "slug": "veille-de-noel-menage", "pilier": "question",
+  "texte": "Hôtes : la veille de Noël, vous gardez le ménage pour vous ou vous le confiez à votre équipe ? Moi je bloque la nuit du 24 pour souffler. Et vous ?" }
+```
+Champs permis : `reseau`, `slug`, `texte`, `lien` (facultatif, guidhote.fr),
+`pilier`, `maintenant`. Vérifié par `checkThreads` (`scripts/social/spec.mjs`).
+Tant que le compte n'est pas connecté, le fichier attend dans la file.
+
+**Réponses Threads** : elles arrivent avec les autres commentaires
+(`reseau: "threads"`). Réponds à toutes celles qui appellent une réponse,
+en relançant la conversation (une question en retour), 500 caractères au plus.
+
+**Rapport du dimanche** : j'aime et réponses de chaque post Threads, le
+thème qui fait le plus parler, et une décision pour la semaine.
 
 ## Rapport du dimanche
 
@@ -473,6 +512,6 @@ est périmé). Commit `docs(social): rapport JJ/MM/AAAA` et push.
   et réponses),
   `data/social/rapports/*.md`, `data/social/APPRENTISSAGES.md`. Rien d'autre.
 - Au plus par passage : un post, deux fichiers de stories (aujourd'hui et
-  demain) et un post LinkedIn. Doute sur un fait : pas de post plutôt qu'un post faux.
+  demain), un post LinkedIn et un post Threads. Doute sur un fait : pas de post plutôt qu'un post faux.
 - JSON valide avant de pousser (pas de virgule finale, guillemets échappés).
 - Ne supprime jamais une publication.

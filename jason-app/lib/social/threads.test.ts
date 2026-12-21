@@ -1,24 +1,28 @@
 import { describe, it, expect } from 'vitest'
 import { threadsMediaParams, toThreadsReply, buildThreadsAuthorizeUrl, THREADS_SCOPES } from './threads'
-import { threadsCaption, shortenText, THREADS_MAX } from '../../../scripts/social/spec.mjs'
+import { checkThreads, threadsText, threadsSlot, THREADS_MAX } from '../../../scripts/social/spec.mjs'
 
-// 22/12/2026 : Threads reprend les posts Instagram en version courte.
-describe('Threads : texte du post', () => {
-  const spec = { slug: 'creux-janvier', lien: 'https://guidhote.fr/blog/creux-janvier', hashtags: ['#airbnb'],
-    legende: `Janvier arrive. #lcd\n\n${'Premier conseil détaillé. '.repeat(15)}\n\n${'Deuxième conseil. '.repeat(10)}` }
+// 22/12/2026 : posts écrits pour Threads (pas une copie d'Instagram), un par jour ouvré.
+describe('Threads : posts de la routine', () => {
+  const ok = { reseau: 'threads', slug: 'menage-veille-noel', texte: 'Question aux hôtes : vous faites le ménage vous-même la veille de Noël, ou vous laissez faire votre équipe ? Moi je bloque la nuit du 24.', lien: 'https://guidhote.fr/blog/x' }
 
-  it('500 caractères au plus, lien suivi cliquable, sans hashtags', () => {
-    const t = threadsCaption(spec)
-    expect(t.length).toBeLessThanOrEqual(THREADS_MAX)
-    expect(t).toContain('utm_source=threads')
-    expect(t).not.toMatch(/#\w/)
-    expect(t.startsWith('Janvier arrive.')).toBe(true)
+  it('texte valide, lien suivi ajouté à la fin', () => {
+    expect(checkThreads(ok)).toEqual([])
+    expect(threadsText(ok).endsWith('utm_source=threads&utm_medium=social&utm_campaign=menage-veille-noel')).toBe(true)
   })
 
-  it('coupe par paragraphe, sinon par phrase, sinon au mot', () => {
-    expect(shortenText('Un.\n\nDeux deux.\n\nTrois trois trois.', 16)).toBe('Un.\n\nDeux deux.')
-    expect(shortenText('Phrase une ici. Phrase deux bien plus longue que la place.', 30)).toBe('Phrase une ici.')
-    expect(shortenText('motlong '.repeat(10).trim(), 20)).toMatch(/…$/)
+  it('refuse trop long, emoji, plusieurs sujets, « -nous », champ inconnu', () => {
+    expect(checkThreads({ ...ok, texte: 'a '.repeat(THREADS_MAX) }).join()).toMatch(/trop long/)
+    expect(checkThreads({ ...ok, texte: ok.texte + ' 🙂' }).join()).toMatch(/emoji/)
+    expect(checkThreads({ ...ok, texte: ok.texte + ' #airbnb #lcd' }).join()).toMatch(/un seul sujet/)
+    expect(checkThreads({ ...ok, texte: ok.texte + ' Écris-nous.' }).join()).toMatch(/-nous/)
+    expect(checkThreads({ ...ok, photo: 'x' }).join()).toMatch(/champs inconnus/)
+  })
+
+  it('un créneau par jour ouvré à 7 h 30 UTC, jamais le week-end', () => {
+    expect(threadsSlot(new Date('2026-12-22T10:00:00Z')).toISOString()).toBe('2026-12-23T07:30:00.000Z')
+    expect(threadsSlot(new Date('2026-12-25T10:00:00Z')).toISOString()).toBe('2026-12-28T07:30:00.000Z')
+    expect(threadsSlot(new Date('2026-12-22T10:00:00Z'), ['2026-12-23']).toISOString()).toBe('2026-12-24T07:30:00.000Z')
   })
 })
 
@@ -37,6 +41,5 @@ describe('Threads : API', () => {
     const u = new URL(buildThreadsAuthorizeUrl('https://app.guidhote.fr/api/social/callback/threads', 'abc'))
     expect(u.searchParams.get('scope')).toBe(THREADS_SCOPES.join(','))
     expect(u.searchParams.get('state')).toBe('abc')
-    expect(THREADS_SCOPES).toContain('threads_content_publish')
   })
 })

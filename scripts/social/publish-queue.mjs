@@ -16,7 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkSpec, checkStories, captions, threadsCaption, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption } from './spec.mjs'
+import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText } from './spec.mjs'
 import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
@@ -122,17 +122,6 @@ async function publishOne(file) {
     { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null },
     { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram },
   ]) })
-  // Threads (22/12/2026) : même post, texte court (500 caractères, lien cliquable),
-  // seulement si le compte Threads est connecté. Reel : la vidéo ; sinon les images.
-  const threads = await rest('social_accounts?select=id&platform=eq.threads&status=eq.active').catch(() => [])
-  if (threads.length) {
-    await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{
-      post_id: post.id, platform: 'threads', status: 'pending', body_override: threadsCaption(spec),
-      media_override: spec.format === 'reel' ? [media[0]] : media,
-    }]) })
-    await rest(`social_posts?id=eq.${post.id}`, { method: 'PATCH', body: JSON.stringify({ platforms: ['facebook', 'instagram', 'threads'] }) })
-      .catch(err => console.log(`::warning title=Threads::${err.message}`))
-  }
   // Cibles story à part : si la migration 160 manque, le post part quand même
   if (story.length) {
     await rest('social_post_targets', { method: 'POST', body: JSON.stringify(['facebook_story', 'instagram_story'].map(platform => (
@@ -297,6 +286,29 @@ if (process.argv[2] === 'demandes') {
   console.log(`Stories de demande programmées : ${n}`)
   process.exit(0)
 }
+/**
+ * Post Threads (22/12/2026) : texte écrit pour Threads, sans visuel. Tant que
+ * le compte Threads n'est pas connecté, le fichier reste dans la file.
+ */
+async function publishThreads(file) {
+  const spec = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const errs = checkThreads(spec)
+  if (errs.length) throw new Error(errs.join(' ; '))
+  const accounts = await rest('social_accounts?select=id&platform=eq.threads&status=eq.active')
+  if (!accounts.length) return { slug: spec.slug, format: 'texte', slot: 'en attente du compte Threads (non connecté)', images: 0, keep: true }
+  const body = threadsText(spec)
+  const recent = await rest(`social_posts?select=body,scheduled_at&platforms=cs.{threads}&created_at=gte.${new Date(Date.now() - 45 * 86400000).toISOString()}`)
+  if (recent.some(p => p.body === body)) return { slug: spec.slug, format: 'texte', slot: 'déjà programmé', images: 0, skipped: true }
+  const [admin] = await rest('profiles?select=id&role=eq.admin&limit=1')
+  const now = new Date().toISOString()
+  const slot = spec.maintenant ? new Date(Date.now() + 60000) : threadsSlot(new Date(), recent.filter(p => p.scheduled_at >= now).map(p => String(p.scheduled_at).slice(0, 10)))
+  const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
+    created_by: admin.id, body, media_urls: [], platforms: ['threads'], scheduled_at: slot.toISOString(), status: 'scheduled',
+  }) })
+  await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{ post_id: post.id, platform: 'threads', status: 'pending', body_override: null }]) })
+  return { slug: spec.slug, format: 'texte', slot: slot.toISOString(), images: 0 }
+}
+
 if (process.argv[2] !== 'historique') {
   const files = fs.existsSync(QUEUE) ? fs.readdirSync(QUEUE).filter(f => f.endsWith('.json')).sort() : []
   for (const f of files) {
@@ -316,8 +328,9 @@ if (process.argv[2] !== 'historique') {
       const head = JSON.parse(fs.readFileSync(file, 'utf8'))
       const isStories = head?.format === 'stories'
       const isLinkedIn = head?.reseau === 'linkedin'
-      const r = isLinkedIn ? await publishLinkedIn(file) : isStories ? await publishStories(file) : await publishOne(file)
-      console.log(`::notice title=${isLinkedIn ? 'LinkedIn programmé' : isStories ? 'Stories programmées' : 'Publication programmée'}::${r.slug} (${r.format ?? 'stories'}, ${r.images} média) le ${r.slot}`)
+      const isThreads = head?.reseau === 'threads'
+      const r = isThreads ? await publishThreads(file) : isLinkedIn ? await publishLinkedIn(file) : isStories ? await publishStories(file) : await publishOne(file)
+      console.log(`::notice title=${isThreads ? 'Threads programmé' : isLinkedIn ? 'LinkedIn programmé' : isStories ? 'Stories programmées' : 'Publication programmée'}::${r.slug} (${r.format ?? 'stories'}, ${r.images} média) le ${r.slot}`)
       if (!r.keep) fs.rmSync(file)
     } catch (err) {
       failed++

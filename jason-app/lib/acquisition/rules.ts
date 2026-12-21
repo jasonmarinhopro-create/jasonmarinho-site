@@ -69,7 +69,7 @@ export function acquisitionFromParams(p: { get(name: string): string | null }): 
 // ── Liens suivis ──
 
 export type LinkChannel =
-  | 'facebook_groupe' | 'facebook_page' | 'google_fiche' | 'instagram' | 'linkedin' | 'tiktok' | 'youtube'
+  | 'facebook_groupe' | 'facebook_page' | 'google_fiche' | 'instagram' | 'linkedin' | 'threads' | 'tiktok' | 'youtube'
   | 'whatsapp' | 'email' | 'signature' | 'prospection' | 'qr' | 'autre'
   | 'prive_instagram' | 'prive_facebook' | 'prive_linkedin' | 'prive_whatsapp'
   | 'groupe_sortie' | 'bio'
@@ -80,6 +80,7 @@ export const LINK_CHANNELS: Array<{ key: LinkChannel; label: string; source: str
   { key: 'google_fiche', label: 'Fiche Google', source: 'google', medium: 'fiche' },
   { key: 'instagram', label: 'Instagram', source: 'instagram', medium: 'social' },
   { key: 'linkedin', label: 'LinkedIn', source: 'linkedin', medium: 'social' },
+  { key: 'threads', label: 'Threads', source: 'threads', medium: 'social' },
   { key: 'tiktok', label: 'TikTok', source: 'tiktok', medium: 'social' },
   { key: 'youtube', label: 'YouTube', source: 'youtube', medium: 'social' },
   { key: 'whatsapp', label: 'WhatsApp', source: 'whatsapp', medium: 'message' },
@@ -180,6 +181,7 @@ export const BUILTIN_LINKS: Array<{ code: string; label: string; channel: LinkCh
   { code: 'facebook-page', label: 'Page Facebook', channel: 'facebook_page', destination: BIO, where: 'Dans la section « Site web » de ta page Facebook et dans tes publications.' },
   { code: 'instagram', label: 'Bio Instagram', channel: 'instagram', destination: BIO, where: 'Dans le lien de ta bio Instagram.' },
   { code: 'linkedin', label: 'Profil LinkedIn', channel: 'linkedin', destination: BIO, where: 'Dans la section « Coordonnées » ou « Site web » de ton profil LinkedIn.' },
+  { code: 'threads', label: 'Bio Threads', channel: 'threads', destination: BIO, where: 'Dans le lien de ta bio Threads.' },
   { code: 'tiktok', label: 'Bio TikTok', channel: 'tiktok', destination: BIO, where: 'Dans le lien de ta bio TikTok.' },
   { code: 'youtube', label: 'Chaîne YouTube', channel: 'youtube', destination: BIO, where: 'Dans les liens de ta chaîne et la description de tes vidéos.' },
   { code: 'signature', label: 'Signature de tes e-mails', channel: 'signature', destination: HOME, where: 'Dans la signature de tes e-mails (Gmail, Outlook).' },

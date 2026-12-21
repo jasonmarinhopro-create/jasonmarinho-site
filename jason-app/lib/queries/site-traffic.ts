@@ -17,7 +17,7 @@ export const CHANNEL_LABELS: Record<Channel, string> = {
 
 const SEARCH_HOSTS = ['google.', 'bing.', 'yahoo.', 'duckduckgo.', 'qwant.', 'ecosia.']
 const SOCIAL_HOSTS = ['facebook.', 'instagram.', 'tiktok.', 'linkedin.', 'twitter.', 'x.com', 't.co', 'pinterest.', 'threads.net', 'reddit.']
-const SOCIAL_UTM_SOURCES = ['facebook', 'instagram', 'tiktok', 'linkedin', 'twitter', 'x', 'pinterest']
+const SOCIAL_UTM_SOURCES = ['facebook', 'instagram', 'tiktok', 'linkedin', 'threads', 'twitter', 'x', 'pinterest']
 
 /** Classe une visite en canal d'acquisition à partir du referrer + UTM. */
 export function classifyChannel(referrer: string | null, utmSource: string | null, utmMedium: string | null): Channel {

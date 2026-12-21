@@ -34,22 +34,25 @@ const FORMAT_META: Record<PostFormat, { label: string; Icon: typeof FilmStrip }>
 
 // Créneaux tenus par le community manager (heure de Paris, data/social/CONSIGNES.md)
 // jour : 0 = dimanche … 6 = samedi
-const SLOTS: Array<{ kind: 'meta' | 'stories' | 'linkedin'; days: number[]; hour: string; label: string }> = [
+const SLOTS: Array<{ kind: Kind; days: number[]; hour: string; label: string }> = [
+  { kind: 'threads', days: [1, 2, 3, 4, 5], hour: '08:30', label: 'Post Threads' },
   { kind: 'linkedin', days: [2, 3, 4], hour: '09:00', label: 'Post LinkedIn' },
   { kind: 'stories', days: [0, 1, 2, 3, 4, 5, 6], hour: '12:00', label: 'Stories' },
-  { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Post Facebook, Instagram et Threads' },
+  { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Post Facebook et Instagram' },
 ]
 
 const parisDay = (d: Date) => d.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }) // AAAA-MM-JJ
 const parisTime = (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' })
 const firstLine = (b: string) => b.split('\n').find(l => l.trim()) ?? ''
 
-function kindOf(p: SocialPostRow): 'meta' | 'stories' | 'linkedin' {
+type Kind = 'meta' | 'stories' | 'linkedin' | 'threads'
+function kindOf(p: SocialPostRow): Kind {
   if (p.platforms.includes('linkedin')) return 'linkedin'
+  if (p.platforms.includes('threads') && !p.platforms.includes('facebook')) return 'threads'
   if (!p.platforms.includes('facebook') && !p.platforms.includes('instagram')) return 'stories'
   return 'meta'
 }
-const kindNetworks = (k: 'meta' | 'stories' | 'linkedin'): Network[] => k === 'linkedin' ? ['linkedin'] : k === 'stories' ? ['facebook', 'instagram'] : ['facebook', 'instagram', 'threads']
+const kindNetworks = (k: Kind): Network[] => k === 'linkedin' ? ['linkedin'] : k === 'threads' ? ['threads'] : ['facebook', 'instagram']
 
 /** Rendu sobre d'un Markdown simple (titres, puces, paragraphes), sans HTML injecté. */
 function MiniMd({ text }: { text: string }) {

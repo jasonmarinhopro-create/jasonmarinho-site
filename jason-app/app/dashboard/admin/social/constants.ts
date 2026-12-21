@@ -28,7 +28,7 @@ export const NETWORKS: Network[] = ['facebook', 'instagram', 'threads', 'linkedi
 export const NETWORK_RHYTHM: Record<Network, string> = {
   facebook: '4 posts par semaine à 18 h, stories chaque jour à midi',
   instagram: '4 posts par semaine à 18 h, stories chaque jour à midi',
-  threads: 'Les posts Instagram en version courte, lien cliquable, à 18 h',
+  threads: 'Un post écrit pour Threads chaque jour de semaine à 8 h 30, pour lancer la conversation',
   linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
 }
 export const networkOf = (platform: string): Network | null =>

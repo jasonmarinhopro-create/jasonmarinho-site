@@ -47,7 +47,7 @@ export function checkStories(spec, { exists = (_p) => true } = {}) {
   const all = JSON.stringify(spec)
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
-  if (/\b(réponds|écris|contacte|rejoins|suis|dis)-nous\b/i.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
+  if (/(^|[^\p{L}])(réponds|écris|contacte|rejoins|suis|dis)-nous(?![\p{L}])/iu.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
   if (!photoOk(spec.photo, exists)) errs.push('photo introuvable (img/… ou pexels:…)')
   // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
   if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')
@@ -98,7 +98,7 @@ export function checkSpec(spec, { exists = (_p) => true } = {}) {
   if (all.includes('—')) errs.push('tiret cadratin interdit')
   if (EMOJI.test(all)) errs.push('emoji interdit')
   // Jason travaille seul (06/12/2026) : « réponds-moi », jamais « réponds-nous »
-  if (/\b(réponds|écris|contacte|rejoins|suis|dis)-nous\b/i.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
+  if (/(^|[^\p{L}])(réponds|écris|contacte|rejoins|suis|dis)-nous(?![\p{L}])/iu.test(all)) errs.push('« -nous » interdit : Jason parle en « je » (réponds-moi, écris-moi)')
   if (spec.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
   // Thème visuel (19/12/2026) : editorial par défaut, carte ou magazine pour varier
   if (spec.theme !== undefined && !['editorial', 'carte', 'magazine'].includes(spec.theme)) errs.push('theme : editorial, carte ou magazine')
@@ -123,28 +123,49 @@ export function trackedLink(lien, slug, network) {
 }
 
 /**
- * Texte Threads (22/12/2026) : 500 caractères au plus, lien cliquable suivi,
- * sans hashtags. La légende est raccourcie par paragraphes entiers, sinon à la
- * dernière phrase complète, sinon au dernier mot (avec « … »).
+ * Threads (22/12/2026) : posts propres à Threads, pas une copie d'Instagram
+ * (Meta : le contenu pensé pour Threads marche mieux que le contenu repris
+ * d'un autre réseau, et ce qui lance une conversation est le plus recommandé).
+ * Texte d'abord : une idée, une question ou un avis, 500 caractères au plus
+ * lien compris. Un post par jour ouvré, à 8 h 30 (heure d'hiver de Paris).
  */
 export const THREADS_MAX = 500
-export function shortenText(text, max) {
-  const t = String(text ?? '').trim()
-  if (t.length <= max) return t
-  const paras = t.split(/\n\s*\n/)
-  let out = ''
-  for (const p of paras) { const next = out ? `${out}\n\n${p}` : p; if (next.length > max) break; out = next }
-  if (out) return out
-  const cut = t.slice(0, max)
-  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '))
-  if (end > max * 0.4) return cut.slice(0, end + 1)
-  return cut.slice(0, cut.lastIndexOf(' ', max - 1)).replace(/[\s,;:]+$/, '') + '…'
+export const THREADS_DAYS = [1, 2, 3, 4, 5]
+export const THREADS_HOUR_UTC = 7
+export const THREADS_MINUTE = 30
+
+/** Prochain créneau Threads libre, à au moins 2 h d'ici. */
+export function threadsSlot(now, takenDays = []) {
+  const taken = new Set(takenDays)
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), THREADS_HOUR_UTC, THREADS_MINUTE))
+  if (d.getTime() - now.getTime() < 2 * 3600_000) d.setUTCDate(d.getUTCDate() + 1)
+  while (taken.has(d.toISOString().slice(0, 10)) || !THREADS_DAYS.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1)
+  return d
 }
-export function threadsCaption(spec) {
-  const base = String(spec.legende_threads || spec.legende_facebook || spec.legende).replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]+\n/g, '\n').trim()
+
+/** Texte publié : le texte de la routine, puis le lien suivi s'il y en a un. */
+export function threadsText(spec) {
   const link = spec.lien ? trackedLink(spec.lien, spec.slug, 'threads') : ''
-  const room = THREADS_MAX - (link ? link.length + 2 : 0)
-  return [shortenText(base, room), link].filter(Boolean).join('\n\n')
+  return [String(spec.texte ?? '').trim(), link].filter(Boolean).join('\n\n')
+}
+
+/** Vérification d'un post Threads. */
+export function checkThreads(spec) {
+  const errs = []
+  if (spec?.reseau !== 'threads') errs.push('reseau : "threads"')
+  if (!/^[a-z0-9-]{3,80}$/.test(spec?.slug ?? '')) errs.push('slug : minuscules, chiffres et tirets')
+  const texte = String(spec?.texte ?? '').trim()
+  if (texte.length < 40) errs.push('texte trop court (40 caractères au moins)')
+  if (threadsText(spec).length > THREADS_MAX) errs.push(`texte trop long : ${THREADS_MAX} caractères au plus, lien compris`)
+  if ((texte.match(/#[\p{L}\p{N}_]+/gu) ?? []).length > 1) errs.push('un seul sujet (#) au plus sur Threads')
+  const all = JSON.stringify(spec)
+  if (all.includes('—')) errs.push('tiret cadratin interdit')
+  if (EMOJI.test(all)) errs.push('emoji interdit')
+  if (/(^|[^\p{L}])(réponds|écris|contacte|rejoins|suis|dis)-nous(?![\p{L}])/iu.test(all)) errs.push('« -nous » interdit : Jason parle en « je »')
+  if (spec?.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
+  const extra = Object.keys(spec ?? {}).filter(k => !['reseau', 'slug', 'texte', 'lien', 'pilier', 'maintenant'].includes(k))
+  if (extra.length) errs.push(`champs inconnus : ${extra.join(', ')}`)
+  return errs
 }
 
 /** Légendes : Facebook avec le lien cliquable, Instagram avec « lien en bio ». */
