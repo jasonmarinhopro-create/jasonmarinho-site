@@ -34,6 +34,76 @@ export const NETWORK_RHYTHM: Record<Network, string> = {
 export const networkOf = (platform: string): Network | null =>
   platform === 'facebook_story' ? 'facebook' : platform === 'instagram_story' ? 'instagram'
     : (NETWORKS as string[]).includes(platform) ? platform as Network : null
-/** Un post concerne-t-il ce réseau (post ou stories) ? */
-export const postOnNetwork = (platforms: string[], net: Network | 'tous') =>
-  net === 'tous' || platforms.some(p => networkOf(p) === net)
+/** Un post concerne-t-il ces réseaux (post ou stories) ? */
+export const postOnNetwork = (platforms: string[], net: Network | Network[] | 'tous') =>
+  net === 'tous' || platforms.some(p => { const n = networkOf(p); return !!n && (Array.isArray(net) ? net.includes(n) : n === net) })
+
+// Espaces de la page (22/12/2026, refonte demandée par Jason : une carte par
+// réseau sur l'accueil, le détail au clic). Facebook et Instagram ensemble :
+// mêmes posts, même compte Meta.
+export type Space = 'meta' | 'threads' | 'linkedin' | 'pinterest'
+export const SPACE_ORDER: Space[] = ['meta', 'threads', 'linkedin', 'pinterest']
+export const SPACES: Record<Space, {
+  label: string
+  icons: string[]
+  networks: Network[]
+  utm: string[]
+  connect: string | null
+  perWeek: number
+  unit: string
+  short: string
+  rhythm: string
+  objective: string
+  consignes: string[]
+}> = {
+  meta: {
+    label: 'Facebook + Instagram', icons: ['facebook', 'instagram'], networks: ['facebook', 'instagram'], utm: ['facebook', 'instagram'],
+    connect: '/api/social/connect/meta', perWeek: 4, unit: 'posts', short: '4 posts par semaine et des stories',
+    rhythm: '4 posts par semaine à 18 h, des stories chaque jour à midi',
+    objective: 'Apprendre en images : carrousels, Reels et stories pour la communauté des hôtes.',
+    consignes: [
+      'Posts le lundi, le mercredi, le vendredi et le dimanche à 18 h, avec leurs stories.',
+      'Stories les autres jours à midi.',
+      'Trois styles visuels : Éditorial par défaut, Carte ou Magazine environ un post sur quatre.',
+      'Chaque visuel est refusé si un texte est peu lisible sur son fond.',
+      'Réponse à chaque commentaire qui appelle une réponse, au passage de 11 h 37.',
+    ],
+  },
+  threads: {
+    label: 'Threads', icons: ['threads'], networks: ['threads'], utm: ['threads'],
+    connect: '/api/social/connect/threads', perWeek: 5, unit: 'posts', short: '1 post chaque jour de semaine',
+    rhythm: '1 post écrit pour Threads chaque jour de semaine à 8 h 30',
+    objective: 'La conversation : questions aux hôtes, avis tranchés, coulisses de Guidhôte.',
+    consignes: [
+      'Lundi : une question ouverte aux hôtes. Mardi : une coulisse de Guidhôte.',
+      'Mercredi : un avis tranché, sourcé s’il cite un chiffre. Jeudi : une astuce en trois lignes. Vendredi : un sondage A ou B.',
+      'Texte seul, 500 caractères au plus, une question à la fin le plus souvent.',
+      'Un lien vers guidhote.fr un post sur trois au plus.',
+      'Réponse aux réponses, en relançant la conversation.',
+    ],
+  },
+  linkedin: {
+    label: 'LinkedIn', icons: ['linkedin'], networks: ['linkedin'], utm: ['linkedin'],
+    connect: '/api/social/connect/linkedin', perWeek: 3, unit: 'posts', short: '3 posts sourcés par semaine',
+    rhythm: '3 posts sourcés par semaine, mardi, mercredi et jeudi à 9 h',
+    objective: 'La crédibilité : des posts sourcés pour les pros, les conciergeries et les investisseurs.',
+    consignes: [
+      'Publication sur la page Guidhôte seulement, jamais sur une autre page.',
+      'Chaque post cite de 1 à 6 sources, officielles de préférence, sinon il est refusé.',
+      'Carrousel ou photo, le lien vers guidhote.fr et la liste des sources à la fin.',
+      'Accès à renouveler tous les 2 mois : un bouton Reconnecter apparaît avant l’échéance.',
+    ],
+  },
+  pinterest: {
+    label: 'Pinterest', icons: ['pinterest'], networks: [], utm: ['pinterest'],
+    connect: null, perWeek: 5, unit: 'épingles', short: '1 épingle chaque jour de semaine',
+    rhythm: '1 épingle par jour de semaine, publiée par le flux RSS',
+    objective: 'Des visites durables vers le blog, par la recherche.',
+    consignes: [
+      'Une épingle par jour ouvré : la photo de l’article et une accroche courte, texte foncé sur fond clair.',
+      'Le flux rss-pinterest.xml ne contient que les épingles dont la date est arrivée.',
+      'Chaque nouvel article du blog passe en tête de la file.',
+      'Les visites venues de Pinterest sont comptées sur le site ; les vues se lisent dans Pinterest Analytics.',
+    ],
+  },
+}

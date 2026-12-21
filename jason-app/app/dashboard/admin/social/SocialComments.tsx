@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { ArrowBendDownRight, Clock, ArrowsClockwise, PencilSimpleLine, PaperPlaneTilt, ChatsCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { PLATFORM_META, type Network } from './constants'
-import type { SocialCommentRow } from './SocialAutopilot'
+import type { SocialCommentRow } from './SocialHome'
 
 type Filter = 'tous' | 'attente' | 'envoye' | 'ignore' | 'echec'
 
@@ -31,9 +31,9 @@ const FILTERS: Array<[Filter, string, (c: SocialCommentRow) => boolean]> = [
 
 const fmtParis = (iso: string) => new Date(iso).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
-export default function SocialComments({ comments, net }: { comments: SocialCommentRow[]; net: Network | 'tous' }) {
+export default function SocialComments({ comments, net }: { comments: SocialCommentRow[]; net: Network[] }) {
   const [filter, setFilter] = useState<Filter>('tous')
-  const onNet = comments.filter(c => net === 'tous' || c.platform === net)
+  const onNet = comments.filter(c => (net as string[]).includes(c.platform))
   const shown = onNet.filter(FILTERS.find(f => f[0] === filter)![2])
 
   return (
@@ -42,7 +42,7 @@ export default function SocialComments({ comments, net }: { comments: SocialComm
       <section className="jm-block" style={{ padding: 0, overflow: 'hidden' }}>
         <ol className="cm-steps">
           {[
-            [ArrowsClockwise, 'Relevés', 'deux fois par jour, sous les posts des trois dernières semaines, sur les trois réseaux'],
+            [ArrowsClockwise, 'Relevés', 'deux fois par jour, sous les posts des trois dernières semaines, sur ce réseau'],
             [PencilSimpleLine, 'Réponse écrite', 'par le community manager à son passage de 11 h 37, avec les règles de la marque'],
             [PaperPlaneTilt, 'Publiée', 'en public sous le commentaire, au nom de la page, dans la foulée'],
           ].map(([Icon, title, desc], i) => {
@@ -60,7 +60,7 @@ export default function SocialComments({ comments, net }: { comments: SocialComm
 
       <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <h2 style={st.title}><ChatsCircle size={17} /> Commentaires{net !== 'tous' ? ` ${PLATFORM_META[net].label}` : ''}</h2>
+          <h2 style={st.title}><ChatsCircle size={17} /> Commentaires</h2>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {FILTERS.map(([key, label, f]) => {
               const n = onNet.filter(f).length

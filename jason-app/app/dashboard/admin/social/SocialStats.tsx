@@ -30,9 +30,9 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
   posts: SocialPostRow[]
   onRefreshAll: () => void
   refreshing: boolean
-  net: Network | 'tous'
+  net: Network[]
 }) {
-  const nets = NETWORKS.filter(n => net === 'tous' || n === net)
+  const nets = NETWORKS.filter(n => net.includes(n))
   const [hover, setHover] = useState<number | null>(null)
 
   const s = useMemo(() => {
@@ -77,7 +77,7 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
       <InlineStyle css={CSS} />
       <section className="jm-block" style={st.col}>
         <div style={st.head}>
-          <h2 style={st.title}><ChartBar size={17} /> Statistiques{net !== 'tous' ? ` ${PLATFORM_META[net].label}` : ''}</h2>
+          <h2 style={st.title}><ChartBar size={17} /> Statistiques</h2>
           <button type="button" onClick={onRefreshAll} disabled={refreshing} className="ss-btn">
             <ArrowClockwise size={13} /> {refreshing ? 'Actualisation…' : 'Actualiser maintenant'}
           </button>

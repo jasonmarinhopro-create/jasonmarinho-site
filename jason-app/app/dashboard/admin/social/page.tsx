@@ -3,8 +3,9 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/admin/require-admin'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import SocialAdmin, { type SocialAccountRow, type SocialPostRow } from './SocialAdmin'
-import type { SocialCommentRow } from './SocialAutopilot'
+import type { SocialCommentRow } from './SocialHome'
 import { loadCmDocs } from '@/lib/social/cm-docs'
+import { allRows } from '@/lib/supabase/all-rows'
 
 export const metadata = { title: 'Réseaux sociaux, Admin' }
 export const dynamic = 'force-dynamic'
@@ -23,14 +24,15 @@ export default async function SocialAdminPage() {
     { auth: { autoRefreshToken: false, persistSession: false } },
   )
 
-  const [{ data: accounts }, { data: posts }, { data: targets }, { data: cadence }, { data: comments }, cmDocs] = await Promise.all([
+  const since30 = new Date(Date.now() - 30 * 86_400_000).toISOString()
+  const [{ data: accounts }, { data: posts }, { data: targets }, { data: cadence }, { data: comments }, cmDocs, visitRows] = await Promise.all([
     admin.from('social_accounts')
       .select('id, platform, external_account_id, display_name, status, token_expires_at, created_at')
       .order('created_at', { ascending: true }),
     admin.from('social_posts')
-      .select('id, body, media_urls, platforms, scheduled_at, status, created_at')
+      .select('id, body, media_urls, platforms, scheduled_at, status, created_at, updated_at')
       .order('created_at', { ascending: false })
-      .limit(50),
+      .limit(120),
     admin.from('social_post_targets')
       .select('id, post_id, platform, status, external_post_id, error, published_at, body_override, like_count, comment_count, stats_updated_at'),
     admin.from('social_cadence').select('weekdays, time_of_day').limit(1).maybeSingle(),
@@ -40,7 +42,13 @@ export default async function SocialAdminPage() {
       .order('created_at', { ascending: false })
       .limit(60),
     loadCmDocs(),
+    // Visites du site venues des réseaux (liens suivis utm_source), 30 derniers jours
+    allRows<{ utm_source: string | null; utm_campaign: string | null; created_at: string }>((from, to) => admin.from('site_visits')
+      .select('utm_source, utm_campaign, created_at').in('utm_source', ['facebook', 'instagram', 'threads', 'linkedin', 'pinterest'])
+      .gte('created_at', since30).order('id').range(from, to), 20_000).then(r => r.rows).catch(() => []),
   ])
+  const visits = ((visitRows ?? []) as Array<{ utm_source: string | null; utm_campaign: string | null; created_at: string }>)
+    .map(v => ({ source: v.utm_source ?? '', campaign: v.utm_campaign ?? '', at: v.created_at }))
 
   const targetsByPost = new Map<string, typeof targets>()
   for (const t of targets ?? []) {
@@ -63,6 +71,8 @@ export default async function SocialAdminPage() {
         comments={(comments ?? []) as SocialCommentRow[]}
         cmReport={cmDocs.report}
         cmLearnings={cmDocs.learnings}
+        pins={cmDocs.pins}
+        visits={visits}
       />
     </div>
   )

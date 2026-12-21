@@ -5,9 +5,13 @@
 const REPO = 'jasonmarinhopro-create/jasonmarinho-site'
 const RAW = `https://raw.githubusercontent.com/${REPO}/main`
 
+export interface PinRow { slug: string; day: string; accroche: string; sous: string }
+
 export interface CmDocs {
   report: { date: string; text: string } | null
   learnings: string | null
+  /** Épingles Pinterest planifiées (data/pinterest/calendrier.json + accroches.json, 22/12/2026) */
+  pins: PinRow[]
 }
 
 async function text(url: string): Promise<string | null> {
@@ -18,10 +22,20 @@ async function text(url: string): Promise<string | null> {
 }
 
 export async function loadCmDocs(): Promise<CmDocs> {
-  const [listRaw, learnings] = await Promise.all([
+  const [listRaw, learnings, calRaw, accRaw] = await Promise.all([
     text(`https://api.github.com/repos/${REPO}/contents/data/social/rapports?ref=main`),
     text(`${RAW}/data/social/APPRENTISSAGES.md`),
+    text(`${RAW}/data/pinterest/calendrier.json`),
+    text(`${RAW}/data/pinterest/accroches.json`),
   ])
+  let pins: PinRow[] = []
+  try {
+    const cal = JSON.parse(calRaw ?? '{}') as Record<string, string>
+    const acc = (JSON.parse(accRaw ?? '{}') as { ordre?: Array<{ slug: string; accroche: string; sous: string }> }).ordre ?? []
+    const by = new Map(acc.map(a => [a.slug, a]))
+    pins = Object.entries(cal).map(([slug, day]) => ({ slug, day, accroche: by.get(slug)?.accroche ?? slug.replace(/-/g, ' '), sous: by.get(slug)?.sous ?? '' }))
+      .sort((a, b) => a.day.localeCompare(b.day))
+  } catch { /* fichiers illisibles : pas d'épingle affichée */ }
   let report: CmDocs['report'] = null
   try {
     const files = (JSON.parse(listRaw ?? '[]') as Array<{ name: string }>)
@@ -32,5 +46,5 @@ export async function loadCmDocs(): Promise<CmDocs> {
       if (body) report = { date: last.slice(0, 10), text: body }
     }
   } catch { /* liste illisible : pas de rapport affiché */ }
-  return { report, learnings }
+  return { report, learnings, pins }
 }

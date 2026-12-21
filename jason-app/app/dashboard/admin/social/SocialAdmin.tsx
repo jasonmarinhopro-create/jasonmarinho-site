@@ -7,7 +7,6 @@ import {
   Plus, ArrowClockwise, X, CheckCircle, XCircle, Clock, UploadSimple, ImageSquare,
   Heart, ChatCircle, CalendarBlank, PencilSimple, Check, ShareNetwork, PaperPlaneTilt, ChartBar, ChatsCircle, Robot, Trash, Rows,
 } from '@phosphor-icons/react/dist/ssr'
-import SocialHeader from './SocialHeader'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { nextDispatchRun } from '@/lib/social/dispatch-time'
 import { createSocialPost, updateSocialPost, retrySocialPost, deleteScheduledPost, disconnectSocialAccount, uploadSocialMedia, refreshPostStats, refreshAllStats, setSocialCadence, markTargetPublished, markTargetFailed } from './actions'
@@ -15,8 +14,10 @@ import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import SocialStats from './SocialStats'
 import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
-import SocialAutopilot, { type SocialCommentRow } from './SocialAutopilot'
-import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, NETWORKS, postOnNetwork, type Network } from './constants'
+import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
+import { SpaceHeader, SpaceConsignes, PinterestSpace, spaceTabs, type SpaceTab } from './SocialSpace'
+import type { PinRow } from '@/lib/social/cm-docs'
+import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, SPACES, SPACE_ORDER, postOnNetwork, type Space } from './constants'
 
 export interface SocialAccountRow {
   id: string
@@ -100,13 +101,15 @@ export interface SocialPostRow {
   targets: SocialPostTargetRow[]
 }
 
-export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings }: {
+export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings, pins, visits }: {
   accounts: SocialAccountRow[]
   posts: SocialPostRow[]
   cadence: CadenceConfig | null
   comments: SocialCommentRow[]
   cmReport: { date: string; text: string } | null
   cmLearnings: string | null
+  pins: PinRow[]
+  visits: VisitRow[]
 }) {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -132,8 +135,13 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
   const [editingPostId, setEditingPostId] = useState<string | null>(null)
-  const [view, setView] = useState<'autopilot' | 'publications' | 'comments' | 'stats'>('autopilot')
-  const [net, setNet] = useState<Network | 'tous'>('tous')
+  // Espace ouvert (?reseau=meta|threads|linkedin|pinterest), sinon l'accueil
+  const spaceParam = searchParams.get('reseau') as Space | null
+  const space: Space | null = spaceParam && (SPACE_ORDER as string[]).includes(spaceParam) ? spaceParam : null
+  const [tab, setTab] = useState<SpaceTab>('stats')
+  useEffect(() => { if (space) setTab(spaceTabs(space)[0][0]) }, [space])
+  const openSpace = (sp: Space | null) => router.push(sp ? `/dashboard/admin/social?reseau=${sp}` : '/dashboard/admin/social')
+  const spaceNets = space ? SPACES[space].networks : []
   // Écrire un post à la main : replié par défaut, le community manager publie tout seul
   const [showComposer, setShowComposer] = useState(false)
 
@@ -162,20 +170,9 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   useEffect(() => { setMounted(true) }, [])
   const upcomingAll = posts.filter(p => p.status === 'scheduled')
     .sort((x, y) => (x.scheduled_at ?? '').localeCompare(y.scheduled_at ?? ''))
-  const upcoming = upcomingAll.filter(p => postOnNetwork(p.platforms, net))
-  const history = posts.filter(p => p.status !== 'scheduled' && postOnNetwork(p.platforms, net))
-  const nextPost = upcomingAll[0] ?? null
-  // Chiffres de l'en-tête : prochain départ, programmées, réactions et réponses sur 30 jours
-  const monthAgo = Date.now() - 30 * 86_400_000
-  const comments30 = comments.filter(c => new Date(c.created_at).getTime() > monthAgo)
-  const waitingComments = comments.filter(c => c.reply_status === 'nouveau' || c.reply_status === 'a_envoyer').length
-  const figures = {
-    next: mounted && nextPost?.scheduled_at ? new Date(nextPost.scheduled_at).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : null,
-    scheduled: upcomingAll.length,
-    engagement30: posts.flatMap(p => p.targets).filter(t => t.status === 'published' && t.published_at && new Date(t.published_at).getTime() > monthAgo)
-      .reduce((n, t) => n + (t.like_count ?? 0) + (t.comment_count ?? 0), 0),
-    answered30: `${comments30.filter(c => c.reply_status === 'envoye').length} / ${comments30.length}`,
-  }
+  const upcoming = upcomingAll.filter(p => postOnNetwork(p.platforms, spaceNets))
+  const history = posts.filter(p => p.status !== 'scheduled' && postOnNetwork(p.platforms, spaceNets))
+  const waitingComments = comments.filter(c => (spaceNets as string[]).includes(c.platform) && (c.reply_status === 'nouveau' || c.reply_status === 'a_envoyer')).length
 
   // Calculé seulement dans le navigateur : il dépend de l'heure courante et du
   // fuseau (serveur Vercel en UTC, navigateur à Paris). Calculé aussi au rendu
@@ -250,7 +247,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   }
 
   function startEdit(post: SocialPostRow) {
-    setView('publications')
+    setTab('publications')
     setShowComposer(true)
     setEditingPostId(post.id)
     setBody(post.body)
@@ -379,7 +376,6 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'var(--font-outfit), sans-serif' }}>
       <InlineStyle css={NAV_CSS} />
-      <SocialHeader accounts={accounts} figures={figures} onDisconnect={disconnect} busy={isPending} />
 
       {(metaConnected || linkedinConnected || threadsConnected) && (
         <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
@@ -394,45 +390,25 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion LinkedIn : {decodeURIComponent(linkedinError)}</div>
       )}
 
-      {/* Onglets et filtre par réseau, communs à toute la page */}
-      <nav className="jm-block soc-nav" aria-label="Sections">
-        <div className="soc-tabs" role="tablist">
-          {([
-            ['autopilot', 'Pilote automatique', Robot],
-            ['publications', 'Publications', Rows],
-            ['comments', 'Commentaires', ChatsCircle],
-            ['stats', 'Statistiques', ChartBar],
-          ] as const).map(([key, label, Icon]) => (
-            <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)} className={`soc-tab${view === key ? ' on' : ''}`}>
-              <Icon size={16} weight={view === key ? 'fill' : 'regular'} /> <span>{label}</span>
-              {key === 'comments' && waitingComments > 0 && <span className="soc-badge">{waitingComments}</span>}
-            </button>
-          ))}
-        </div>
-        <div className="soc-filter" role="group" aria-label="Réseau">
-          {(['tous', ...NETWORKS] as const).map(n => {
-            const meta = n === 'tous' ? null : PLATFORM_META[n]
-            return (
-              <button key={n} type="button" onClick={() => setNet(n)} className={`soc-chip${net === n ? ' on' : ''}`} aria-pressed={net === n}>
-                {meta ? <meta.Icon size={14} weight="fill" style={{ color: net === n ? undefined : meta.color }} /> : null}
-                {meta ? meta.label : 'Tous'}
-              </button>
-            )
-          })}
-        </div>
-      </nav>
-
-      {view === 'autopilot' && (
-        <SocialAutopilot posts={posts} comments={comments} report={cmReport} learnings={cmLearnings} net={net} />
+      {!space && (
+        <SocialHome posts={posts} comments={comments} accounts={accounts} report={cmReport} visits={visits} pins={pins} onOpen={openSpace} />
       )}
 
-      {view === 'stats' && (
-        <SocialStats posts={posts} onRefreshAll={refreshAll} refreshing={isPending} net={net} />
+      {space && (
+        <SpaceHeader space={space} accounts={accounts} tab={tab} onTab={setTab} onBack={() => openSpace(null)} onDisconnect={disconnect} busy={isPending} waiting={waitingComments} />
       )}
 
-      {view === 'comments' && <SocialComments comments={comments} net={net} />}
+      {space && tab === 'stats' && (
+        <SocialStats posts={posts} onRefreshAll={refreshAll} refreshing={isPending} net={spaceNets} />
+      )}
 
-      {view === 'publications' && (
+      {space && tab === 'comments' && <SocialComments comments={comments} net={spaceNets} />}
+
+      {space && tab === 'consignes' && <SpaceConsignes space={space} learnings={cmLearnings} />}
+
+      {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} />}
+
+      {space && tab === 'publications' && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div className="jm-block" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' as const }}>
         <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.55, flex: '1 1 320px' }}>
