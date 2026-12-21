@@ -21,6 +21,7 @@ const CONNECT: Record<Network, string> = {
   facebook: '/api/social/connect/meta',
   instagram: '/api/social/connect/meta',
   linkedin: '/api/social/connect/linkedin',
+  threads: '/api/social/connect/threads',
 }
 
 export default function SocialHeader({ accounts, figures, onDisconnect, busy }: {
@@ -37,7 +38,7 @@ export default function SocialHeader({ accounts, figures, onDisconnect, busy }: 
         <div style={{ minWidth: 0, flex: '1 1 380px' }}>
           <h1 style={st.h1}>Réseaux sociaux</h1>
           <p style={st.sub}>
-            Ton community manager publie, répond aux commentaires et fait le point chaque dimanche, sur Facebook, Instagram et LinkedIn.
+            Ton community manager publie, répond aux commentaires et fait le point chaque dimanche, sur Facebook, Instagram, Threads et LinkedIn.
             Tout ce qui est programmé se modifie ou se supprime avant son départ.
           </p>
         </div>
@@ -99,8 +100,9 @@ export default function SocialHeader({ accounts, figures, onDisconnect, busy }: 
 }
 
 const CSS = `
-.soc-nets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:980px){.soc-nets{grid-template-columns:minmax(0,1fr)}}
+.soc-nets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:1280px){.soc-nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.soc-nets{grid-template-columns:minmax(0,1fr)}}
 .soc-net{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border-radius:14px;background:var(--tile-bg);border:1px solid var(--line-soft);overflow:hidden;min-width:0}
 .soc-net::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--net)}
 `

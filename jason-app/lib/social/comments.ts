@@ -1,4 +1,4 @@
-// Commentaires Facebook / Instagram (24/10/2026) et LinkedIn (21/12/2026), réponses publiques.
+// Commentaires Facebook / Instagram (24/10/2026), LinkedIn (21/12/2026) et Threads (22/12/2026), réponses publiques.
 // Circuit : syncComments() relève les commentaires des posts récents (et le
 // webhook en ajoute au fil de l'eau) → la routine « Community manager » écrit
 // la réponse dans social_comments (reply_status = 'a_envoyer') → sendReplies()
@@ -10,11 +10,12 @@ import { decryptToken } from '@/lib/security/crypto'
 import { listFacebookComments, listInstagramComments, replyToComment } from '@/lib/social/meta'
 import { cleanReply, isOwnComment, isOwnReply, isPostGone } from '@/lib/social/comment-rules'
 import { listLinkedInComments, replyToLinkedInComment, GUIDHOTE_LINKEDIN_ORG, isAccountFor } from '@/lib/social/linkedin'
+import { listThreadsReplies, replyToThreads } from '@/lib/social/threads'
 import { logger } from '@/lib/logger'
 
 const log = logger('lib/social/comments')
 
-type Platform = 'facebook' | 'instagram' | 'linkedin'
+type Platform = 'facebook' | 'instagram' | 'linkedin' | 'threads'
 
 export interface StoredComment {
   platform: Platform
@@ -49,7 +50,7 @@ export async function syncComments(): Promise<{ posts: number; added: number; er
   const db = serviceClient()
   const since = new Date(Date.now() - 21 * 86_400_000).toISOString()
   const [{ data: targets }, accounts, { data: sentRows }] = await Promise.all([
-    db.from('social_post_targets').select('platform, external_post_id').in('platform', ['facebook', 'instagram', 'linkedin']).eq('status', 'published').gte('published_at', since).not('external_post_id', 'is', null),
+    db.from('social_post_targets').select('platform, external_post_id').in('platform', ['facebook', 'instagram', 'linkedin', 'threads']).eq('status', 'published').gte('published_at', since).not('external_post_id', 'is', null),
     activeAccounts(),
     // Nos réponses envoyées : elles reviennent dans la relève sans auteur sur Facebook
     db.from('social_comments').select('reply_external_id, reply_text').eq('reply_status', 'envoye').gte('created_at', since).limit(1000),
@@ -66,6 +67,7 @@ export async function syncComments(): Promise<{ posts: number; added: number; er
       const token = decryptToken(account.access_token)
       const list = t.platform === 'facebook' ? await listFacebookComments(t.external_post_id, token)
         : t.platform === 'linkedin' ? await listLinkedInComments(t.external_post_id, token)
+        : t.platform === 'threads' ? await listThreadsReplies(t.external_post_id, token)
         : await listInstagramComments(t.external_post_id, token)
       const fresh = list.filter(c => c.text.trim() && !isOwnComment(c, account) && !isOwnReply(c, sent))
       added += await storeComments(fresh.map(c => ({ platform: t.platform, commentId: c.commentId, parentId: c.parentId, postExternalId: t.external_post_id, text: c.text, authorName: c.authorName, createdAt: c.createdAt })))
@@ -99,7 +101,9 @@ export async function sendReplies(): Promise<{ sent: number; failed: number; ski
     try {
       const id = r.platform === 'linkedin'
         ? await replyToLinkedInComment(GUIDHOTE_LINKEDIN_ORG, decryptToken(account.access_token), r.post_external_id ?? '', r.comment_id, text)
-        : await replyToComment(r.platform, r.comment_id, decryptToken(account.access_token), text)
+        : r.platform === 'threads'
+          ? await replyToThreads(account.external_account_id, decryptToken(account.access_token), r.comment_id, text)
+          : await replyToComment(r.platform, r.comment_id, decryptToken(account.access_token), text)
       await db.from('social_comments').update({ reply_status: 'envoye', reply_text: text, reply_external_id: id, replied_at: new Date().toISOString(), reply_error: null }).eq('id', r.id)
       sent++
     } catch (err) {

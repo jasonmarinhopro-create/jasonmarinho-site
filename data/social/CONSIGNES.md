@@ -409,6 +409,20 @@ vérifiés plutôt que 5 moyens.
 }
 ```
 
+## Threads (compte Guidhôte, 22/12/2026)
+
+Rien à déposer en plus : quand le compte Threads est connecté, chaque post
+Facebook et Instagram (carrousel, photo, Reel) part aussi sur Threads à la
+même heure, en version courte (500 caractères au plus, lien cliquable suivi,
+sans hashtags : `threadsCaption` dans `scripts/social/spec.mjs`). La légende
+est coupée par paragraphes entiers : **mets l'essentiel dans le premier
+paragraphe**. Pour un texte propre à Threads, ajoute `"legende_threads"`
+(450 caractères au plus, sans hashtags ni lien, le lien est ajouté tout seul).
+Les stories ne vont pas sur Threads.
+- **Réponses Threads** : elles arrivent avec les autres commentaires
+  (`reseau: "threads"`). Mêmes règles de réponse ; 500 caractères au plus.
+- **Rapport du dimanche** : ajoute les j'aime et réponses Threads de chaque post.
+
 ## Rapport du dimanche
 
 Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,

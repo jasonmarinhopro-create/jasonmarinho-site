@@ -122,6 +122,31 @@ export function trackedLink(lien, slug, network) {
   return u.toString()
 }
 
+/**
+ * Texte Threads (22/12/2026) : 500 caractères au plus, lien cliquable suivi,
+ * sans hashtags. La légende est raccourcie par paragraphes entiers, sinon à la
+ * dernière phrase complète, sinon au dernier mot (avec « … »).
+ */
+export const THREADS_MAX = 500
+export function shortenText(text, max) {
+  const t = String(text ?? '').trim()
+  if (t.length <= max) return t
+  const paras = t.split(/\n\s*\n/)
+  let out = ''
+  for (const p of paras) { const next = out ? `${out}\n\n${p}` : p; if (next.length > max) break; out = next }
+  if (out) return out
+  const cut = t.slice(0, max)
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '))
+  if (end > max * 0.4) return cut.slice(0, end + 1)
+  return cut.slice(0, cut.lastIndexOf(' ', max - 1)).replace(/[\s,;:]+$/, '') + '…'
+}
+export function threadsCaption(spec) {
+  const base = String(spec.legende_threads || spec.legende_facebook || spec.legende).replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]+\n/g, '\n').trim()
+  const link = spec.lien ? trackedLink(spec.lien, spec.slug, 'threads') : ''
+  const room = THREADS_MAX - (link ? link.length + 2 : 0)
+  return [shortenText(base, room), link].filter(Boolean).join('\n\n')
+}
+
 /** Légendes : Facebook avec le lien cliquable, Instagram avec « lien en bio ». */
 export function captions(spec) {
   const tags = (spec.hashtags ?? []).join(' ')

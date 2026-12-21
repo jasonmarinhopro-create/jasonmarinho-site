@@ -16,7 +16,7 @@ import type { SocialPostRow } from './SocialAdmin'
 
 export interface SocialCommentRow {
   id: string
-  platform: 'facebook' | 'instagram' | 'linkedin'
+  platform: 'facebook' | 'instagram' | 'linkedin' | 'threads'
   text: string
   reply_text: string | null
   reply_status: 'nouveau' | 'a_envoyer' | 'envoye' | 'ignore' | 'echec'
@@ -37,7 +37,7 @@ const FORMAT_META: Record<PostFormat, { label: string; Icon: typeof FilmStrip }>
 const SLOTS: Array<{ kind: 'meta' | 'stories' | 'linkedin'; days: number[]; hour: string; label: string }> = [
   { kind: 'linkedin', days: [2, 3, 4], hour: '09:00', label: 'Post LinkedIn' },
   { kind: 'stories', days: [0, 1, 2, 3, 4, 5, 6], hour: '12:00', label: 'Stories' },
-  { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Post Facebook et Instagram' },
+  { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Post Facebook, Instagram et Threads' },
 ]
 
 const parisDay = (d: Date) => d.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }) // AAAA-MM-JJ
@@ -49,7 +49,7 @@ function kindOf(p: SocialPostRow): 'meta' | 'stories' | 'linkedin' {
   if (!p.platforms.includes('facebook') && !p.platforms.includes('instagram')) return 'stories'
   return 'meta'
 }
-const kindNetworks = (k: 'meta' | 'stories' | 'linkedin'): Network[] => k === 'linkedin' ? ['linkedin'] : ['facebook', 'instagram']
+const kindNetworks = (k: 'meta' | 'stories' | 'linkedin'): Network[] => k === 'linkedin' ? ['linkedin'] : k === 'stories' ? ['facebook', 'instagram'] : ['facebook', 'instagram', 'threads']
 
 /** Rendu sobre d'un Markdown simple (titres, puces, paragraphes), sans HTML injecté. */
 function MiniMd({ text }: { text: string }) {

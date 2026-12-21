@@ -1,5 +1,5 @@
 import {
-  FacebookLogo, InstagramLogo, PinterestLogo, LinkedinLogo, XLogo,
+  FacebookLogo, InstagramLogo, PinterestLogo, LinkedinLogo, XLogo, ThreadsLogo,
 } from '@phosphor-icons/react/dist/ssr'
 
 // Couleurs de la marque, pas celles des plateformes (pas de bleu Facebook ni
@@ -10,23 +10,25 @@ export const PLATFORM_META: Record<string, { label: string; Icon: React.ElementT
   pinterest: { label: 'Pinterest', Icon: PinterestLogo, color: '#C2344A' },
   x:         { label: 'X',         Icon: XLogo,         color: 'var(--text)' },
   linkedin:  { label: 'LinkedIn',  Icon: LinkedinLogo,  color: '#6E5446' },
+  threads:   { label: 'Threads',   Icon: ThreadsLogo,   color: '#0E1A14' },
 }
 
 // Statuts d'une cible, en clair
 export const TARGET_STATUS_LABEL: Record<string, string> = {
   pending: 'En attente', publishing: 'En cours', published: 'Publié', failed: 'Échec',
 }
-export const IMPLEMENTED_PLATFORMS = ['facebook', 'instagram', 'linkedin']
-export const ALL_PLATFORMS = ['instagram', 'facebook', 'pinterest', 'x', 'linkedin']
+export const IMPLEMENTED_PLATFORMS = ['facebook', 'instagram', 'linkedin', 'threads']
+export const ALL_PLATFORMS = ['instagram', 'facebook', 'threads', 'pinterest', 'x', 'linkedin']
 
 // Réseaux affichés (21/12/2026, refonte avec LinkedIn) : rythme de publication
 // tenu par le community manager (data/social/CONSIGNES.md) et réseau « racine »
 // des stories (facebook_story → facebook).
-export type Network = 'facebook' | 'instagram' | 'linkedin'
-export const NETWORKS: Network[] = ['facebook', 'instagram', 'linkedin']
+export type Network = 'facebook' | 'instagram' | 'threads' | 'linkedin'
+export const NETWORKS: Network[] = ['facebook', 'instagram', 'threads', 'linkedin']
 export const NETWORK_RHYTHM: Record<Network, string> = {
   facebook: '4 posts par semaine à 18 h, stories chaque jour à midi',
   instagram: '4 posts par semaine à 18 h, stories chaque jour à midi',
+  threads: 'Les posts Instagram en version courte, lien cliquable, à 18 h',
   linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
 }
 export const networkOf = (platform: string): Network | null =>

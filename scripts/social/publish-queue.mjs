@@ -16,7 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption } from './spec.mjs'
+import { checkSpec, checkStories, captions, threadsCaption, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption } from './spec.mjs'
 import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
@@ -122,6 +122,17 @@ async function publishOne(file) {
     { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null },
     { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram },
   ]) })
+  // Threads (22/12/2026) : même post, texte court (500 caractères, lien cliquable),
+  // seulement si le compte Threads est connecté. Reel : la vidéo ; sinon les images.
+  const threads = await rest('social_accounts?select=id&platform=eq.threads&status=eq.active').catch(() => [])
+  if (threads.length) {
+    await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{
+      post_id: post.id, platform: 'threads', status: 'pending', body_override: threadsCaption(spec),
+      media_override: spec.format === 'reel' ? [media[0]] : media,
+    }]) })
+    await rest(`social_posts?id=eq.${post.id}`, { method: 'PATCH', body: JSON.stringify({ platforms: ['facebook', 'instagram', 'threads'] }) })
+      .catch(err => console.log(`::warning title=Threads::${err.message}`))
+  }
   // Cibles story à part : si la migration 160 manque, le post part quand même
   if (story.length) {
     await rest('social_post_targets', { method: 'POST', body: JSON.stringify(['facebook_story', 'instagram_story'].map(platform => (
@@ -247,7 +258,7 @@ async function writeHistory() {
     const t = p.social_post_targets ?? []
     const st = pf => { const x = t.find(y => y.platform === pf); return x ? `${x.status}${x.status === 'published' ? ` ${x.like_count ?? 0} j'aime ${x.comment_count ?? 0} comm.` : ''}` : '-' }
     const story = t.some(y => y.platform.endsWith('_story')) ? ` · stories FB ${st('facebook_story')} IG ${st('instagram_story')}` : ''
-    const li = (p.platforms ?? []).includes('linkedin') ? ` · LinkedIn ${st('linkedin')}` : ''
+    const li = ((p.platforms ?? []).includes('linkedin') ? ` · LinkedIn ${st('linkedin')}` : '') + ((p.platforms ?? []).includes('threads') ? ` · Threads ${st('threads')}` : '')
     return `- ${String(p.scheduled_at || p.created_at).slice(0, 10)} · ${fmt(p)} · ${slugOf(p)} · FB ${st('facebook')} · IG ${st('instagram')}${story}${li} · « ${firstLine(p.body).replace(/\|/g, '/')} »`
   })
   const count = s => comments.filter(c => c.reply_status === s).length

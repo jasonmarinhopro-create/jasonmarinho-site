@@ -8,6 +8,7 @@ import { decryptToken, encryptToken } from '@/lib/security/crypto'
 import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor } from '@/lib/social/linkedin'
 export { isAccountFor }
 import { publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
+import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
 
@@ -75,6 +76,10 @@ export async function dispatchPost(postId: string): Promise<void> {
         externalId = await publishToFacebook(account.external_account_id, accessToken, content)
       } else if (target.platform === 'linkedin') {
         externalId = await publishToLinkedIn(account.external_account_id, await linkedinToken(db, account), content)
+      } else if (target.platform === 'threads') {
+        // Version courte du post (body_override) ; media_override : visuels propres à Threads
+        const media = (target.media_override as string[] | null)?.length ? target.media_override as string[] : content.mediaUrls
+        externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: media }, target.pending_media_id ?? null)
       } else if (target.platform === 'instagram') {
         externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
       } else if (storyNetwork(target.platform)) {
@@ -122,8 +127,9 @@ export async function dispatchPost(postId: string): Promise<void> {
       // Instagram a expiré mais garde le conteneur en traitement en arrière-
       // plan : on le conserve pour que le prochain "Réessayer" le réutilise
       // au lieu de repartir de zéro et retomber sur le même délai.
-      const pendingMediaId = err instanceof InstagramMediaTimeoutError ? err.creationId : null
-      const retry = err instanceof InstagramMediaTimeoutError && isRecent(post.scheduled_at as string | null)
+      const timeout = err instanceof InstagramMediaTimeoutError || err instanceof ThreadsMediaTimeoutError
+      const pendingMediaId = timeout ? (err as { creationId: string }).creationId : null
+      const retry = timeout && isRecent(post.scheduled_at as string | null)
       if (retry) stillProcessing++
       else log.error('publication échouée', { postId, platform: target.platform, err: message })
       const { error: writeErr } = await db.from('social_post_targets').update({
@@ -162,6 +168,25 @@ async function linkedinToken(db: ReturnType<typeof serviceClient>, account: { id
     return r.accessToken
   } catch (err) {
     log.warn('renouvellement LinkedIn échoué, jeton actuel utilisé', { err: err instanceof Error ? err.message : String(err) })
+    return token
+  }
+}
+
+/** Jeton Threads (60 jours) : prolongé quand il expire dans moins de 7 jours. */
+async function threadsToken(db: ReturnType<typeof serviceClient>, account: { id: string; access_token: string; token_expires_at?: string | null }): Promise<string> {
+  const token = decryptToken(account.access_token)
+  const soon = account.token_expires_at && new Date(account.token_expires_at).getTime() - Date.now() < 7 * 86_400_000
+  if (!soon) return token
+  try {
+    const r = await refreshThreadsToken(token)
+    await db.from('social_accounts').update({
+      access_token: encryptToken(r.accessToken),
+      token_expires_at: new Date(Date.now() + r.expiresIn * 1000).toISOString(),
+      updated_at: new Date().toISOString(),
+    }).eq('id', account.id)
+    return r.accessToken
+  } catch (err) {
+    log.warn('renouvellement Threads échoué, jeton actuel utilisé', { err: err instanceof Error ? err.message : String(err) })
     return token
   }
 }
@@ -240,7 +265,11 @@ async function refreshTargetStats(
       ? await getFacebookPostInsights(target.external_post_id, accessToken)
       : target.platform === 'instagram'
         ? await getInstagramMediaInsights(target.external_post_id, accessToken)
-        : null
+        : target.platform === 'linkedin'
+          ? await getLinkedInPostStats(target.external_post_id, accessToken)
+          : target.platform === 'threads'
+            ? await getThreadsPostStats(target.external_post_id, accessToken)
+            : null
     if (!insights) return false
     await db.from('social_post_targets').update({
       like_count: insights.likeCount,

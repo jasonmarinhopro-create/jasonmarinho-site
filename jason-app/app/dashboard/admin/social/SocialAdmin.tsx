@@ -20,7 +20,7 @@ import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABE
 
 export interface SocialAccountRow {
   id: string
-  platform: 'facebook' | 'instagram' | 'linkedin'
+  platform: 'facebook' | 'instagram' | 'linkedin' | 'threads'
   external_account_id: string
   display_name: string | null
   status: 'active' | 'expired' | 'revoked'
@@ -114,6 +114,8 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const metaError = searchParams.get('meta_error')
   const linkedinConnected = searchParams.get('linkedin_connected')
   const linkedinError = searchParams.get('linkedin_error')
+  const threadsConnected = searchParams.get('threads_connected')
+  const threadsError = searchParams.get('threads_error')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const defaultPlatforms = IMPLEMENTED_PLATFORMS.filter(p => accounts.some(a => a.platform === p && a.status === 'active'))
@@ -379,11 +381,14 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       <InlineStyle css={NAV_CSS} />
       <SocialHeader accounts={accounts} figures={figures} onDisconnect={disconnect} busy={isPending} />
 
-      {(metaConnected || linkedinConnected) && (
-        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
+      {(metaConnected || linkedinConnected || threadsConnected) && (
+        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
       )}
       {metaError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Meta : {decodeURIComponent(metaError)}</div>
+      )}
+      {threadsError && (
+        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Threads : {decodeURIComponent(threadsError)}</div>
       )}
       {linkedinError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion LinkedIn : {decodeURIComponent(linkedinError)}</div>
