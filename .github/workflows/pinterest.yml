@@ -1,0 +1,51 @@
+# Épingles Pinterest (21/12/2026) : à chaque nouvel article du blog, l'image
+# verticale de l'épingle (img/pinterest/<slug>.jpg) et le flux
+# rss-pinterest.xml, que Pinterest lit pour publier tout seul (publication
+# automatique du compte pro Guidhôte). Puis remise en ligne du site, un push
+# fait avec le jeton du workflow ne relançant pas « Guidhôte : mise en ligne ».
+name: "Pinterest : épingles"
+
+on:
+  push:
+    branches: [main]
+    paths: ['blog/articles-data.mjs', 'scripts/pinterest/**']
+  workflow_dispatch:
+
+concurrency: { group: pinterest-epingles, cancel-in-progress: false }
+permissions: { contents: write, actions: write }
+
+jobs:
+  epingles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Chromium
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+
+      - name: Épingles et flux
+        env: { NODE_PATH: /tmp/pw/node_modules }
+        run: node scripts/pinterest/build-epingles.mjs
+
+      - name: Enregistrer et remettre le site en ligne
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/save && cp -r img/pinterest /tmp/save/ && cp rss-pinterest.xml /tmp/save/
+          for i in 1 2 3; do
+            git fetch -q origin main && git checkout -q -f -B pins origin/main
+            mkdir -p img && rm -rf img/pinterest && cp -r /tmp/save/pinterest img/ && cp /tmp/save/rss-pinterest.xml .
+            git add -A img/pinterest rss-pinterest.xml
+            if git diff --staged --quiet; then echo "Rien de nouveau."; exit 0; fi
+            git commit -q -m "chore: épingles Pinterest à jour"
+            if git push -q origin HEAD:main; then
+              gh workflow run guidhote-mise-en-ligne.yml --ref main -f cible=site -f raison="Épingles Pinterest" || echo "::warning::mise en ligne non lancée (elle passera au prochain push ou à 2 h 41)"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
