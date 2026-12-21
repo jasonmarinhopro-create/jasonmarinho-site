@@ -432,6 +432,18 @@ Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
    chiffre du mois s'il te manque. Si un sujet marche, propose de le
    remonter dans `data/pinterest/accroches.json` (ordre) ; ne modifie pas
    ce fichier toi-même sans l'accord de Jason.
+   **Rappels Pinterest à faire à Jason** (il a demandé qu'on les lui
+   rappelle, 21/12/2026) :
+   - le 1er dimanche de chaque mois : lui demander une capture de Pinterest
+     Analytics (vues, clics, enregistrements du mois) et l'analyser ;
+   - à partir du rapport du 17/01/2027 (environ 20 épingles publiées) :
+     proposer le découpage en 3 tableaux, chacun avec son flux, en gardant
+     5 épingles par semaine au total (Fiscalité et réglementation LCD ;
+     Remplir son calendrier Airbnb ; Ménage, pannes et accueil voyageurs),
+     d'après les clics par sujet. Tableau actuel : « Location courte
+     durée : conseils d'hôte » (description et couverture « Vague de
+     froid » faites le 21/12). Une fois le découpage accepté, retire ce
+     rappel.
 5. Décisions pour la semaine qui vient (format, piliers, accroches) : 3 au
    plus, concrètes.
 6. Ce dont tu as besoin de Jason (une permission Meta, une photo, une
