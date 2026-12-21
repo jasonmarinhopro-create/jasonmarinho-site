@@ -3,12 +3,17 @@
 # rss-pinterest.xml, que Pinterest lit pour publier tout seul (publication
 # automatique du compte pro Guidhôte). Puis remise en ligne du site, un push
 # fait avec le jeton du workflow ne relançant pas « Guidhôte : mise en ligne ».
+# Refonte du 21/12/2026 : photo de l'article et accroche courte, et diffusion
+# d'une épingle par jour ouvré (data/pinterest/calendrier.json) : chaque matin
+# du lundi au vendredi, l'épingle du jour entre dans le flux.
 name: "Pinterest : épingles"
 
 on:
   push:
     branches: [main]
     paths: ['blog/articles-data.mjs', 'scripts/pinterest/**']
+  schedule:
+    - cron: '10 5 * * 1-5'
   workflow_dispatch:
 
 concurrency: { group: pinterest-epingles, cancel-in-progress: false }
@@ -28,18 +33,18 @@ jobs:
 
       - name: Épingles et flux
         env: { NODE_PATH: /tmp/pw/node_modules }
-        run: node scripts/pinterest/build-epingles.mjs
+        run: node scripts/pinterest/build-epingles.mjs --planifier
 
       - name: Enregistrer et remettre le site en ligne
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/save && cp -r img/pinterest /tmp/save/ && cp rss-pinterest.xml /tmp/save/
+          mkdir -p /tmp/save && cp -r img/pinterest /tmp/save/ && cp rss-pinterest.xml data/pinterest/calendrier.json /tmp/save/
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B pins origin/main
-            mkdir -p img && rm -rf img/pinterest && cp -r /tmp/save/pinterest img/ && cp /tmp/save/rss-pinterest.xml .
-            git add -A img/pinterest rss-pinterest.xml
+            mkdir -p img && rm -rf img/pinterest && cp -r /tmp/save/pinterest img/ && cp /tmp/save/rss-pinterest.xml . && cp /tmp/save/calendrier.json data/pinterest/
+            git add -A img/pinterest rss-pinterest.xml data/pinterest/calendrier.json
             if git diff --staged --quiet; then echo "Rien de nouveau."; exit 0; fi
             git commit -q -m "chore: épingles Pinterest à jour"
             if git push -q origin HEAD:main; then

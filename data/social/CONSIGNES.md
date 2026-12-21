@@ -421,9 +421,20 @@ Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
 2. Meilleure et moins bonne publication, et pourquoi selon toi (accroche,
    format, sujet, heure).
 3. Commentaires : reçus, répondus, ignorés, échecs.
-4. Décisions pour la semaine qui vient (format, piliers, accroches) : 3 au
+4. Pinterest (depuis le 21/12/2026, une épingle par jour ouvré, voir
+   `data/pinterest/calendrier.json`) : le dimanche seulement, une lecture
+   Supabase de plus est permise :
+   `select utm_campaign, count(*) visites, count(distinct session_id) sessions from site_visits where utm_source = 'pinterest' and created_at > now() - interval '7 days' group by 1 order by 2 desc`.
+   Note les épingles diffusées dans la semaine, les visites venues de
+   Pinterest par épingle (`utm_campaign` = l'article), les sujets qui
+   amènent du monde et ceux qui n'amènent personne. Les vues (impressions)
+   ne sont lisibles que dans Pinterest Analytics : demande à Jason le
+   chiffre du mois s'il te manque. Si un sujet marche, propose de le
+   remonter dans `data/pinterest/accroches.json` (ordre) ; ne modifie pas
+   ce fichier toi-même sans l'accord de Jason.
+5. Décisions pour la semaine qui vient (format, piliers, accroches) : 3 au
    plus, concrètes.
-5. Ce dont tu as besoin de Jason (une permission Meta, une photo, une
+6. Ce dont tu as besoin de Jason (une permission Meta, une photo, une
    validation), s'il y a lieu.
 
 Puis mets à jour `data/social/APPRENTISSAGES.md` : ce qui marche, ce qui ne

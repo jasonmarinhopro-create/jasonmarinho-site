@@ -242,3 +242,7 @@ Pousse sur la branche de la session (une branche `claude/...`) : le workflow
 ## Image de partage (24/11/2026)
 
 Après la génération et la photo de couverture, créer la carte de partage de l'article : `node scripts/build-images-partage.mjs --seul=blog/<slug>/index.html` (Playwright est installé dans les sessions cloud), puis committer `img/partage/blog--<slug>.jpg`. Ce dossier est accepté par le workflow « Auto-merge articles blog » (corrigé le 30/11/2026 : avant, l'image bloquait la publication sans erreur visible). Si la commande échoue, l'article garde sa photo de couverture comme image de partage : ne pas bloquer la publication.
+
+## Épingle Pinterest (21/12/2026)
+
+Chaque nouvel article devient une épingle Pinterest (photo de l'article et accroche courte), diffusée le premier jour ouvré libre. Si tu publies un article, ajoute en tête de `ordre` dans `data/pinterest/accroches.json` une ligne `{ "slug": "…", "accroche": "…", "sous": "…" }` : accroche de 4 mots environ (30 caractères au plus), sous-titre de 48 caractères au plus, tutoiement, sans emoji ni tiret cadratin. Sans cette ligne, l'accroche est tirée du titre, en moins bien.
