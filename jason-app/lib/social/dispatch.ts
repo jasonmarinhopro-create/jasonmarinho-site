@@ -5,7 +5,8 @@
 
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
-import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats } from '@/lib/social/linkedin'
+import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor } from '@/lib/social/linkedin'
+export { isAccountFor }
 import { publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
@@ -55,7 +56,7 @@ export async function dispatchPost(postId: string): Promise<void> {
     }
     // Les stories passent par le compte du réseau (facebook_story → facebook)
     const network = storyNetwork(target.platform) ?? target.platform
-    const account = (accounts ?? []).find(a => a.platform === network)
+    const account = (accounts ?? []).find(a => isAccountFor(a, network))
     if (!account) {
       const { error: writeErr } = await db.from('social_post_targets')
         .update({ status: 'failed', error: 'Aucun compte connecté pour cette plateforme' })
@@ -228,10 +229,10 @@ export async function dispatchDuePosts(): Promise<{ processed: number; remaining
 async function refreshTargetStats(
   db: ReturnType<typeof serviceClient>,
   target: { id: string; platform: string; external_post_id: string | null },
-  accounts: Array<{ platform: string; access_token: string }>,
+  accounts: Array<{ platform: string; access_token: string; external_account_id: string }>,
 ): Promise<boolean> {
   if (!target.external_post_id) return false
-  const account = accounts.find(a => a.platform === target.platform)
+  const account = accounts.find(a => isAccountFor(a, target.platform))
   if (!account) return false
   try {
     const accessToken = decryptToken(account.access_token)

@@ -18,3 +18,20 @@ export const TARGET_STATUS_LABEL: Record<string, string> = {
 }
 export const IMPLEMENTED_PLATFORMS = ['facebook', 'instagram', 'linkedin']
 export const ALL_PLATFORMS = ['instagram', 'facebook', 'pinterest', 'x', 'linkedin']
+
+// Réseaux affichés (21/12/2026, refonte avec LinkedIn) : rythme de publication
+// tenu par le community manager (data/social/CONSIGNES.md) et réseau « racine »
+// des stories (facebook_story → facebook).
+export type Network = 'facebook' | 'instagram' | 'linkedin'
+export const NETWORKS: Network[] = ['facebook', 'instagram', 'linkedin']
+export const NETWORK_RHYTHM: Record<Network, string> = {
+  facebook: '4 posts par semaine à 18 h, stories chaque jour à midi',
+  instagram: '4 posts par semaine à 18 h, stories chaque jour à midi',
+  linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
+}
+export const networkOf = (platform: string): Network | null =>
+  platform === 'facebook_story' ? 'facebook' : platform === 'instagram_story' ? 'instagram'
+    : (NETWORKS as string[]).includes(platform) ? platform as Network : null
+/** Un post concerne-t-il ce réseau (post ou stories) ? */
+export const postOnNetwork = (platforms: string[], net: Network | 'tous') =>
+  net === 'tous' || platforms.some(p => networkOf(p) === net)

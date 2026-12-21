@@ -8,6 +8,20 @@
 // et LINKEDIN_API_VERSION facultatives.
 
 const AUTH = 'https://www.linkedin.com/oauth/v2'
+
+/**
+ * Seule page où l'on publie : Guidhôte (21/12/2026, Jason : « je ne veux que
+ * des publications sur la page Guidhôte, pas celle de Driing », à laquelle son
+ * compte a aussi accès). La connexion n'enregistre que cette page.
+ */
+export const GUIDHOTE_LINKEDIN_ORG = process.env.LINKEDIN_ORGANIZATION_ID ?? '86240472'
+export const isGuidhotePage = (org: { id: string; name?: string | null }) =>
+  org.id === GUIDHOTE_LINKEDIN_ORG
+
+/** Compte utilisé pour un réseau : sur LinkedIn, toujours la page Guidhôte (jamais Driing). */
+export function isAccountFor(a: { platform: string; external_account_id: string }, platform: string): boolean {
+  return a.platform === platform && (platform !== 'linkedin' || a.external_account_id === GUIDHOTE_LINKEDIN_ORG)
+}
 const API = 'https://api.linkedin.com/rest'
 
 /** Permissions demandées : publier et lire les posts de la page, trouver les pages administrées. */
@@ -164,4 +178,60 @@ export async function getLinkedInPostStats(postUrn: string, token: string): Prom
     likeCount: json.likesSummary?.totalLikes ?? 0,
     commentCount: json.commentsSummary?.aggregatedTotalComments ?? json.commentsSummary?.totalFirstLevelComments ?? 0,
   }
+}
+
+export interface LinkedInComment {
+  commentId: string
+  parentId: string | null
+  text: string
+  authorName: string | null
+  /** Identifiant de la page pour un commentaire d'organisation (comparé au compte), urn sinon */
+  authorId: string | null
+  createdAt: string | null
+}
+
+/** Pur, testé : un élément de /socialActions/{urn}/comments en commentaire stocké. */
+export function toLinkedInComment(e: {
+  $URN?: string; commentUrn?: string; actor?: string; message?: { text?: string }; created?: { time?: number }; parentComment?: string
+}, parentId: string | null = null): LinkedInComment | null {
+  const commentId = e.$URN ?? e.commentUrn
+  if (!commentId) return null
+  const actor = e.actor ?? null
+  return {
+    commentId,
+    parentId: e.parentComment ?? parentId,
+    text: e.message?.text ?? '',
+    authorName: null,
+    authorId: actor ? actor.replace(/^urn:li:organization:/, '') : null,
+    createdAt: e.created?.time ? new Date(e.created.time).toISOString() : null,
+  }
+}
+
+/** Commentaires d'un post (et leurs réponses, un niveau), du plus récent au plus ancien. */
+export async function listLinkedInComments(postUrn: string, token: string): Promise<LinkedInComment[]> {
+  type El = Parameters<typeof toLinkedInComment>[0] & { commentsSummary?: { aggregatedTotalComments?: number } }
+  const top = await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}/comments?count=50`)).json() as { elements?: El[] }
+  const out: LinkedInComment[] = []
+  for (const e of top.elements ?? []) {
+    const c = toLinkedInComment(e)
+    if (!c) continue
+    out.push(c)
+    if ((e.commentsSummary?.aggregatedTotalComments ?? 0) > 0) {
+      try {
+        const sub = await (await api(token, `/socialActions/${encodeURIComponent(c.commentId)}/comments?count=50`)).json() as { elements?: El[] }
+        for (const r of sub.elements ?? []) { const x = toLinkedInComment(r, c.commentId); if (x) out.push(x) }
+      } catch { /* réponses facultatives */ }
+    }
+  }
+  return out
+}
+
+/** Répond au nom de la page sous un commentaire. Renvoie l'urn de la réponse. */
+export async function replyToLinkedInComment(organizationId: string, token: string, postUrn: string, commentUrn: string, text: string): Promise<string> {
+  const res = await api(token, `/socialActions/${encodeURIComponent(commentUrn)}/comments`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ actor: `urn:li:organization:${organizationId}`, object: postUrn, parentComment: commentUrn, message: { text } }),
+  })
+  return res.headers.get('x-restli-id') ?? ((await res.json().catch(() => ({}))) as { $URN?: string }).$URN ?? 'ok'
 }

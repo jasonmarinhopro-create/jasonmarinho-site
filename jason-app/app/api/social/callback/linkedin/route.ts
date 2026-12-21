@@ -8,7 +8,7 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
-import { exchangeLinkedInCode, getAdministeredOrganizations } from '@/lib/social/linkedin'
+import { exchangeLinkedInCode, getAdministeredOrganizations, isGuidhotePage } from '@/lib/social/linkedin'
 import { encryptToken } from '@/lib/security/crypto'
 import { logger } from '@/lib/logger'
 import { publicOrigin } from '@/lib/http/public-origin'
@@ -38,8 +38,9 @@ export async function GET(req: NextRequest) {
 
   try {
     const tok = await exchangeLinkedInCode(code, `${APP_URL}/api/social/callback/linkedin`)
-    const orgs = await getAdministeredOrganizations(tok.accessToken)
-    if (!orgs.length) return fail('Aucune page entreprise dont tu es administrateur')
+    // Seule la page Guidhôte est enregistrée (Jason administre aussi Driing : jamais de publication dessus)
+    const orgs = (await getAdministeredOrganizations(tok.accessToken)).filter(isGuidhotePage)
+    if (!orgs.length) return fail('La page Guidhôte n’apparaît pas parmi les pages dont tu es administrateur')
     const db = serviceClient()
     const expires = tok.expiresIn ? new Date(Date.now() + tok.expiresIn * 1000).toISOString() : null
     for (const org of orgs) {

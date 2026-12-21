@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261221_219_social_comments_linkedin.sql', what: 'Commentaires LinkedIn de la page Guidhôte (pas de colonne nouvelle : vérifier qu’un commentaire LinkedIn s’enregistre)', table: 'social_comments', column: 'platform' },
   { file: '20261218_218_photo_obligatoire.sql', what: 'Fiche complète : une photo obligatoire, le logo seul ne suffit plus (pas de colonne nouvelle, vérifier une fiche avec logo sans photo)', table: 'photographers', column: 'fiche_complete' },
   { file: '20261214_217_fiches_expiration.sql', what: 'Fiches non revendiquées : retrait automatique 14 jours après le premier e-mail', table: 'pros_non_revendiques', column: 'expire_le' },
   { file: '20261214_215_pros_non_revendiques.sql', what: 'Fiches non revendiquées : pros listés sur les pages de ville, revendication et retrait', table: 'pros_non_revendiques', column: 'claim_token' },

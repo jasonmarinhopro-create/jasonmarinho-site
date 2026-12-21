@@ -7,7 +7,8 @@ import {
   Plus, ArrowClockwise, X, CheckCircle, XCircle, Clock, UploadSimple, ImageSquare,
   Heart, ChatCircle, CalendarBlank, PencilSimple, Check, ShareNetwork, PaperPlaneTilt, ChartBar, ChatsCircle, Robot, Trash, Rows,
 } from '@phosphor-icons/react/dist/ssr'
-import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
+import SocialHeader from './SocialHeader'
+import InlineStyle from '@/components/ui/InlineStyle'
 import { nextDispatchRun } from '@/lib/social/dispatch-time'
 import { createSocialPost, updateSocialPost, retrySocialPost, deleteScheduledPost, disconnectSocialAccount, uploadSocialMedia, refreshPostStats, refreshAllStats, setSocialCadence, markTargetPublished, markTargetFailed } from './actions'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
@@ -15,11 +16,11 @@ import SocialStats from './SocialStats'
 import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import SocialAutopilot, { type SocialCommentRow } from './SocialAutopilot'
-import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL } from './constants'
+import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, NETWORKS, postOnNetwork, type Network } from './constants'
 
 export interface SocialAccountRow {
   id: string
-  platform: 'facebook' | 'instagram'
+  platform: 'facebook' | 'instagram' | 'linkedin'
   external_account_id: string
   display_name: string | null
   status: 'active' | 'expired' | 'revoked'
@@ -130,6 +131,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const [isPending, startTransition] = useTransition()
   const [editingPostId, setEditingPostId] = useState<string | null>(null)
   const [view, setView] = useState<'autopilot' | 'publications' | 'comments' | 'stats'>('autopilot')
+  const [net, setNet] = useState<Network | 'tous'>('tous')
   // Écrire un post à la main : replié par défaut, le community manager publie tout seul
   const [showComposer, setShowComposer] = useState(false)
 
@@ -154,17 +156,28 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
     setScheduledAt(`${scheduledDate || todayDateValue()}T${t}`)
   }
 
-  const upcoming = posts.filter(p => p.status === 'scheduled')
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
+  const upcomingAll = posts.filter(p => p.status === 'scheduled')
     .sort((x, y) => (x.scheduled_at ?? '').localeCompare(y.scheduled_at ?? ''))
-  const history = posts.filter(p => p.status !== 'scheduled')
-  const nextPost = upcoming[0] ?? null
-  const publishedCount = posts.filter(p => p.status === 'done' || p.status === 'partial').length
+  const upcoming = upcomingAll.filter(p => postOnNetwork(p.platforms, net))
+  const history = posts.filter(p => p.status !== 'scheduled' && postOnNetwork(p.platforms, net))
+  const nextPost = upcomingAll[0] ?? null
+  // Chiffres de l'en-tête : prochain départ, programmées, réactions et réponses sur 30 jours
+  const monthAgo = Date.now() - 30 * 86_400_000
+  const comments30 = comments.filter(c => new Date(c.created_at).getTime() > monthAgo)
+  const waitingComments = comments.filter(c => c.reply_status === 'nouveau' || c.reply_status === 'a_envoyer').length
+  const figures = {
+    next: mounted && nextPost?.scheduled_at ? new Date(nextPost.scheduled_at).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : null,
+    scheduled: upcomingAll.length,
+    engagement30: posts.flatMap(p => p.targets).filter(t => t.status === 'published' && t.published_at && new Date(t.published_at).getTime() > monthAgo)
+      .reduce((n, t) => n + (t.like_count ?? 0) + (t.comment_count ?? 0), 0),
+    answered30: `${comments30.filter(c => c.reply_status === 'envoye').length} / ${comments30.length}`,
+  }
 
   // Calculé seulement dans le navigateur : il dépend de l'heure courante et du
   // fuseau (serveur Vercel en UTC, navigateur à Paris). Calculé aussi au rendu
   // serveur, le texte différait et React levait l'erreur #425.
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => { setMounted(true) }, [])
   const freeSlot = mounted && cadence ? nextFreeSlot(cadence, upcoming.map(p => p.scheduled_at!).filter(Boolean)) : null
 
   function applyFreeSlot() {
@@ -362,145 +375,61 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: 'var(--font-outfit), sans-serif' }}>
-      <HubHero
-        eyebrowIcon={<ShareNetwork size={14} weight="bold" />}
-        eyebrow="Admin · Réseaux sociaux"
-        title={<>Ton community manager, <HeroEm>en pilote automatique</HeroEm></>}
-        desc="Un post tous les deux jours sur Facebook et Instagram (Reel, carrousel ou photo, aux couleurs du site), des réponses aux commentaires, un rapport chaque dimanche. Tu gardes la main : tout post programmé se modifie ou se supprime avant son départ."
-        steps={[
-          ['Publie', 'un jour sur deux, vers 18 h'],
-          ['Répond', 'aux commentaires, deux fois par jour'],
-          ['Rend compte', 'chaque dimanche soir'],
-        ]}
-        aside={
-          <div style={{ ...heroCard, gap: 12, flex: '1 1 100%', minWidth: 0 }}>
-            <div style={s.asideLabel}>Tes comptes</div>
-            {(['facebook', 'instagram'] as const).map(platform => {
-              const meta = PLATFORM_META[platform]
-              const list = byPlatform(platform)
-              return (
-                <div key={platform} style={s.accountRow}>
-                  <span style={{ color: meta.color, display: 'flex' }}><meta.Icon size={18} weight="fill" /></span>
-                  <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {list.length === 0
-                      ? <span style={{ color: 'var(--text-muted)' }}>{meta.label} : non connecté</span>
-                      : list.map(a => a.display_name ?? a.external_account_id).join(', ')}
-                  </span>
-                  {list.map(account => (
-                    <button key={account.id} onClick={() => disconnect(account.id)} disabled={isPending} style={s.iconBtn} title={`Déconnecter ${meta.label}`}>
-                      <X size={13} />
-                    </button>
-                  ))}
-                </div>
-              )
-            })}
-            {(byPlatform('facebook').length === 0 || byPlatform('instagram').length === 0) ? (
-              <a href="/api/social/connect/meta" style={s.connectBtn}>
-                <Plus size={15} /> Connecter Facebook / Instagram
-              </a>
-            ) : (
-              // Relancer l'OAuth rafraîchit les permissions (ex : nouvelles
-              // permissions ajoutées côté Meta, comme pages_manage_metadata) :
-              // le token stocké n'embarque que celles accordées à la connexion.
-              <a href="/api/social/connect/meta" style={s.reconnectLink}>
-                <ArrowClockwise size={13} /> Reconnecter (rafraîchir les permissions)
-              </a>
-            )}
-            {(() => {
-              // Page entreprise LinkedIn (20/12/2026) : jeton de 60 jours, date de fin affichée
-              const meta = PLATFORM_META.linkedin
-              const list = byPlatform('linkedin')
-              const exp = list[0]?.token_expires_at ? new Date(list[0].token_expires_at) : null
-              const days = exp ? Math.round((exp.getTime() - Date.now()) / 86_400_000) : null
-              return (
-                <>
-                  <div style={s.accountRow}>
-                    <span style={{ color: meta.color, display: 'flex' }}><meta.Icon size={18} weight="fill" /></span>
-                    <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {list.length === 0
-                        ? <span style={{ color: 'var(--text-muted)' }}>LinkedIn : non connecté</span>
-                        : list.map(a => a.display_name ?? a.external_account_id).join(', ')}
-                    </span>
-                    {list.map(account => (
-                      <button key={account.id} onClick={() => disconnect(account.id)} disabled={isPending} style={s.iconBtn} title="Déconnecter LinkedIn">
-                        <X size={13} />
-                      </button>
-                    ))}
-                  </div>
-                  {days !== null && (
-                    <span style={{ fontSize: 12, color: days < 10 ? 'var(--danger-text)' : 'var(--text-3)' }}>
-                      Accès LinkedIn valable {days > 0 ? `encore ${days} jour${days > 1 ? 's' : ''}` : 'expiré'} : reconnecte la page avant l’échéance.
-                    </span>
-                  )}
-                  <a href="/api/social/connect/linkedin" style={list.length === 0 ? s.connectBtn : s.reconnectLink}>
-                    {list.length === 0 ? <><Plus size={15} /> Connecter la page LinkedIn</> : <><ArrowClockwise size={13} /> Reconnecter LinkedIn</>}
-                  </a>
-                </>
-              )
-            })()}
-            <div style={s.asideSep} />
-            <div style={s.asideLabel}>Prochaine publication</div>
-            {nextPost ? (
-              <div style={{ fontSize: 13.5, color: 'var(--text)', lineHeight: 1.45 }}>
-                <strong>{nextPost.scheduled_at ? fmtParis(new Date(nextPost.scheduled_at)) : ''}</strong>
-                {nextPost.scheduled_at && (
-                  <div style={{ fontSize: 12, color: '#8A5A12' }}>part au passage du {fmtParis(nextDispatchRun(new Date(nextPost.scheduled_at)))}</div>
-                )}
-                <div style={{ fontSize: 12.5, color: 'var(--text-3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {nextPost.body || '(image seule)'}
-                </div>
-              </div>
-            ) : (
-              <span style={{ fontSize: 13, color: 'var(--text-3)' }}>Rien de programmé</span>
-            )}
-            <span style={{ fontSize: 12, color: 'var(--text-3)' }}>
-              {upcoming.length} programmée{upcoming.length > 1 ? 's' : ''} · {publishedCount} publiée{publishedCount > 1 ? 's' : ''}
-            </span>
-          </div>
-        }
-      />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'var(--font-outfit), sans-serif' }}>
+      <InlineStyle css={NAV_CSS} />
+      <SocialHeader accounts={accounts} figures={figures} onDisconnect={disconnect} busy={isPending} />
 
-      {metaConnected && (
-        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>Compte Meta connecté.</div>
-      )}
-      {linkedinConnected && (
-        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>Page LinkedIn connectée.</div>
-      )}
-      {linkedinError && (
-        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion LinkedIn : {decodeURIComponent(linkedinError)}</div>
+      {(metaConnected || linkedinConnected) && (
+        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
       )}
       {metaError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Meta : {decodeURIComponent(metaError)}</div>
       )}
+      {linkedinError && (
+        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion LinkedIn : {decodeURIComponent(linkedinError)}</div>
+      )}
 
-      {/* Onglets */}
-      <div style={s.tabRow}>
-        {([
-          ['autopilot', 'Pilote automatique', Robot],
-          ['publications', 'Publications', Rows],
-          ['comments', 'Commentaires', ChatsCircle],
-          ['stats', 'Statistiques', ChartBar],
-        ] as const).map(([key, label, Icon]) => (
-          <button key={key} type="button" onClick={() => setView(key)} style={{ ...s.tabBtn, ...(view === key ? s.tabBtnActive : {}) }}>
-            <Icon size={15} weight={view === key ? 'fill' : 'regular'} /> {label}
-          </button>
-        ))}
-      </div>
+      {/* Onglets et filtre par réseau, communs à toute la page */}
+      <nav className="jm-block soc-nav" aria-label="Sections">
+        <div className="soc-tabs" role="tablist">
+          {([
+            ['autopilot', 'Pilote automatique', Robot],
+            ['publications', 'Publications', Rows],
+            ['comments', 'Commentaires', ChatsCircle],
+            ['stats', 'Statistiques', ChartBar],
+          ] as const).map(([key, label, Icon]) => (
+            <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)} className={`soc-tab${view === key ? ' on' : ''}`}>
+              <Icon size={16} weight={view === key ? 'fill' : 'regular'} /> <span>{label}</span>
+              {key === 'comments' && waitingComments > 0 && <span className="soc-badge">{waitingComments}</span>}
+            </button>
+          ))}
+        </div>
+        <div className="soc-filter" role="group" aria-label="Réseau">
+          {(['tous', ...NETWORKS] as const).map(n => {
+            const meta = n === 'tous' ? null : PLATFORM_META[n]
+            return (
+              <button key={n} type="button" onClick={() => setNet(n)} className={`soc-chip${net === n ? ' on' : ''}`} aria-pressed={net === n}>
+                {meta ? <meta.Icon size={14} weight="fill" style={{ color: net === n ? undefined : meta.color }} /> : null}
+                {meta ? meta.label : 'Tous'}
+              </button>
+            )
+          })}
+        </div>
+      </nav>
 
       {view === 'autopilot' && (
-        <SocialAutopilot posts={posts} comments={comments} report={cmReport} learnings={cmLearnings} />
+        <SocialAutopilot posts={posts} comments={comments} report={cmReport} learnings={cmLearnings} net={net} />
       )}
 
       {view === 'stats' && (
-        <SocialStats posts={posts} onRefreshAll={refreshAll} refreshing={isPending} />
+        <SocialStats posts={posts} onRefreshAll={refreshAll} refreshing={isPending} net={net} />
       )}
 
-      {view === 'comments' && <SocialComments comments={comments} />}
+      {view === 'comments' && <SocialComments comments={comments} net={net} />}
 
       {view === 'publications' && (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' as const }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="jm-block" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' as const }}>
         <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.55, flex: '1 1 320px' }}>
           Tout ce qui est programmé et publié, par le community manager ou par toi.
         </p>
@@ -514,7 +443,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       {showComposer && (
       <div style={s.mainGrid} className="jm-social-grid">
         {/* Composeur */}
-        <section style={s.card} className="jm-social-card">
+        <section style={s.card} className="jm-block jm-social-card">
           <h2 style={s.cardTitle}>{editingPostId ? 'Modifier la publication programmée' : 'Créer une publication'}</h2>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' as const }}>
@@ -715,7 +644,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
               <Clock size={13} style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
                 Les posts programmés partent au passage automatique de chaque matin : celui-ci partira le{' '}
-                <strong>{fmtParis(nextDispatchRun(new Date(scheduledAt)))}</strong> (heure de Paris), dans l&apos;heure qui suit.
+                <strong>{fmtParis(nextDispatchRun(new Date(scheduledAt)))}</strong> (heure de Paris), dans le quart d&apos;heure qui suit.
               </span>
             </p>
           )}
@@ -734,7 +663,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
         {/* Aperçu + historique */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <section style={s.card} className="jm-social-card">
+          <section style={s.card} className="jm-block jm-social-card">
             <h2 style={s.cardTitle}>Aperçu</h2>
             {platforms.length === 0 ? (
               <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Sélectionne un réseau pour voir l'aperçu.</p>
@@ -825,7 +754,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       )}
 
       <div style={s.mainGrid} className="jm-social-grid">
-          <section style={s.card} className="jm-social-card">
+          <section style={s.card} className="jm-block jm-social-card">
             <h2 style={s.cardTitle}>À venir ({upcoming.length})</h2>
             {upcoming.length === 0 ? (
               <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Rien de programmé.</p>
@@ -836,7 +765,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
             )}
           </section>
 
-          <section style={s.card} className="jm-social-card">
+          <section style={s.card} className="jm-block jm-social-card">
             <h2 style={s.cardTitle}>Publiées récemment</h2>
             {history.length === 0 ? (
               <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Aucun post pour le moment.</p>
@@ -1016,22 +945,37 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
   )
 }
 
+// Barre des onglets et filtre par réseau (21/12/2026)
+const NAV_CSS = `
+.soc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px !important}
+.soc-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--tile-bg);overflow-x:auto;max-width:100%}
+.soc-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-radius:9px;background:transparent;color:var(--text-2);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.soc-tab:hover{color:var(--text)}
+.soc-tab.on{background:var(--panel-bg);color:var(--accent-text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.soc-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-text);color:var(--panel-bg);font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.soc-filter{display:flex;gap:6px;flex-wrap:wrap}
+.soc-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-soft);background:transparent;color:var(--text-2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.soc-chip:hover{border-color:var(--accent-text)}
+.soc-chip.on{background:var(--accent-text);border-color:var(--accent-text);color:var(--panel-bg)}
+@media (max-width:640px){.soc-tab span{display:none}.soc-tab{padding:10px 12px}}
+`
+
 const s: Record<string, any> = {
   // minWidth 0 : sans lui, une ligne longue (date, badges) élargissait la
   // carte au-delà de l'écran sur téléphone (24/10/2026)
+  // Blocs blancs de la règle « Trois blocs » (21/12/2026) : la classe jm-block
+  // donne fond, bordure et marges ; ici seulement la disposition
   card: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 14, padding: 20, minWidth: 0,
-    display: 'flex', flexDirection: 'column', gap: 14,
+    minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14,
   },
   cardTitle: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 17, margin: 0,
+    margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3,
   },
   banner: (color: string, bg: string) => ({
     padding: '10px 14px', borderRadius: 10, fontSize: 13.5, color, background: bg,
   }),
   mainGrid: {
-    display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)', gap: 20,
+    display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)', gap: 10, alignItems: 'start',
   },
   // Pas de borderBottom partagé ici : une fine ligne grise sous tous les
   // onglets se confondait visuellement avec le soulignement coloré de

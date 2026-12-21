@@ -381,8 +381,12 @@ vérifiés plutôt que 5 moyens.
 - **Avant la connexion de la page** dans l'admin, le fichier attend dans la
   file sans être perdu (notice « en attente de la page LinkedIn ») : n'en
   dépose pas plus de 3 d'avance.
+- **Commentaires LinkedIn** (depuis le 21/12/2026) : relevés et publiés comme
+  ceux de Meta (`reseau: "linkedin"` dans le fichier chiffré), réponse au nom
+  de la page Guidhôte, ton posé, une source si tu cites un fait.
 - **Rapport du dimanche** : une ligne par post LinkedIn (j'aime et
-  commentaires, colonne LinkedIn de `historique.md`).
+  commentaires, colonne LinkedIn de `historique.md`), et une décision LinkedIn
+  pour la semaine qui vient.
 
 ```json
 {

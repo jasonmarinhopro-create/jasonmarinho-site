@@ -1,22 +1,22 @@
 'use client'
 
-// Onglet « Pilote automatique » (24/10/2026) : ce que fait la routine
-// « Community manager » (posts programmés, résultats par format,
-// commentaires et réponses, rapport du dimanche, règles du moment).
-// Jason : « tu peux te servir de la partie réseaux sociaux dans le dashboard
-// pour afficher des informations, entre les stats, les prochains posts prévus
-// et tout ».
+// Onglet « Pilote automatique » (24/10/2026, refait le 21/12/2026 avec
+// LinkedIn). Ce que fait la routine « Community manager » : les 7 prochains
+// jours réseau par réseau (posts, stories, LinkedIn, créneaux encore libres),
+// les résultats des 30 derniers jours par réseau, le rapport du dimanche et
+// les règles du moment. Règle des blocs (docs/claude/conventions.md).
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Robot, CalendarBlank, Heart, ChatCircle, FileText, Lightbulb, FilmStrip, Images, ImageSquare } from '@phosphor-icons/react/dist/ssr'
-import { postFormat, autoSlug, coverOf, statsByFormat, type PostFormat } from '@/lib/social/autopilot'
-import { nextDispatchRun } from '@/lib/social/dispatch-time'
-import { PLATFORM_META } from './constants'
+import { CalendarBlank, Heart, ChatCircle, FileText, Lightbulb, FilmStrip, Images, ImageSquare, Sparkle, ClockCountdown } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { postFormat, coverOf, type PostFormat } from '@/lib/social/autopilot'
+import { PLATFORM_META, NETWORKS, networkOf, postOnNetwork, type Network } from './constants'
 import type { SocialPostRow } from './SocialAdmin'
 
 export interface SocialCommentRow {
   id: string
-  platform: 'facebook' | 'instagram'
+  platform: 'facebook' | 'instagram' | 'linkedin'
   text: string
   reply_text: string | null
   reply_status: 'nouveau' | 'a_envoyer' | 'envoye' | 'ignore' | 'echec'
@@ -32,8 +32,24 @@ const FORMAT_META: Record<PostFormat, { label: string; Icon: typeof FilmStrip }>
   texte: { label: 'Texte', Icon: FileText },
 }
 
-const fmtParis = (iso: string) => new Date(iso).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+// Créneaux tenus par le community manager (heure de Paris, data/social/CONSIGNES.md)
+// jour : 0 = dimanche … 6 = samedi
+const SLOTS: Array<{ kind: 'meta' | 'stories' | 'linkedin'; days: number[]; hour: string; label: string }> = [
+  { kind: 'linkedin', days: [2, 3, 4], hour: '09:00', label: 'Post LinkedIn' },
+  { kind: 'stories', days: [0, 1, 2, 3, 4, 5, 6], hour: '12:00', label: 'Stories' },
+  { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Post Facebook et Instagram' },
+]
+
+const parisDay = (d: Date) => d.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }) // AAAA-MM-JJ
+const parisTime = (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' })
 const firstLine = (b: string) => b.split('\n').find(l => l.trim()) ?? ''
+
+function kindOf(p: SocialPostRow): 'meta' | 'stories' | 'linkedin' {
+  if (p.platforms.includes('linkedin')) return 'linkedin'
+  if (!p.platforms.includes('facebook') && !p.platforms.includes('instagram')) return 'stories'
+  return 'meta'
+}
+const kindNetworks = (k: 'meta' | 'stories' | 'linkedin'): Network[] => k === 'linkedin' ? ['linkedin'] : ['facebook', 'instagram']
 
 /** Rendu sobre d'un Markdown simple (titres, puces, paragraphes), sans HTML injecté. */
 function MiniMd({ text }: { text: string }) {
@@ -42,125 +58,178 @@ function MiniMd({ text }: { text: string }) {
       {text.split('\n').map((line, i) => {
         const l = line.trimEnd()
         if (!l.trim()) return null
-        if (/^#{1,3}\s/.test(l)) return <strong key={i} style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 15, fontWeight: 500, marginTop: 6 }}>{l.replace(/^#+\s/, '')}</strong>
+        if (/^#{1,3}\s/.test(l)) return <strong key={i} style={{ fontSize: 14, fontWeight: 700, marginTop: 8, color: 'var(--text)' }}>{l.replace(/^#+\s/, '')}</strong>
+        if (/^\|/.test(l)) return null
         const bullet = /^\s*(-|\d+\.)\s/.test(l)
-        return <p key={i} style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--text-2)', paddingLeft: bullet ? 12 : 0 }}>{bullet ? '· ' : ''}{l.replace(/^\s*(-|\d+\.)\s/, '').replace(/\*\*|`/g, '')}</p>
+        return <p key={i} style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: 'var(--text-2)', paddingLeft: bullet ? 14 : 0, position: 'relative' }}>
+          {bullet && <span style={{ position: 'absolute', left: 2, color: 'var(--accent-text)' }}>·</span>}
+          {l.replace(/^\s*(-|\d+\.)\s/, '').replace(/\*\*|`/g, '')}
+        </p>
       })}
     </div>
   )
 }
 
-export default function SocialAutopilot({ posts, comments, report, learnings }: {
+export default function SocialAutopilot({ posts, comments, report, learnings, net }: {
   posts: SocialPostRow[]
   comments: SocialCommentRow[]
   report: { date: string; text: string } | null
   learnings: string | null
+  net: Network | 'tous'
 }) {
-  const auto = posts.filter(p => autoSlug(p.media_urls))
-  const now = Date.now()
-  const upcoming = auto.filter(p => p.status === 'scheduled' && p.scheduled_at).sort((a, b) => (a.scheduled_at! < b.scheduled_at! ? -1 : 1))
-  const published = auto.filter(p => p.targets.some(t => t.status === 'published'))
-  const byFormat = statsByFormat(published)
-  const engagement = published.reduce((n, p) => n + p.targets.reduce((m, t) => m + (t.like_count ?? 0) + (t.comment_count ?? 0), 0), 0)
-  const month = comments.filter(c => now - new Date(c.created_at).getTime() < 30 * 86_400_000)
-  const answered = month.filter(c => c.reply_status === 'envoye').length
+  // Dates et heures de Paris : calculées dans le navigateur seulement (sinon écart serveur / client)
+  const [now, setNow] = useState<Date | null>(null)
+  useEffect(() => { setNow(new Date()) }, [])
+
+  const scheduled = posts.filter(p => p.status === 'scheduled' && p.scheduled_at && postOnNetwork(p.platforms, net))
+  const days = now ? Array.from({ length: 7 }, (_, i) => new Date(now.getTime() + i * 86_400_000)) : []
+  const slotsShown = SLOTS.filter(sl => net === 'tous' || kindNetworks(sl.kind).includes(net))
+
+  // Résultats des 30 derniers jours, réseau par réseau
+  const monthAgo = (now?.getTime() ?? 0) - 30 * 86_400_000
+  const results = NETWORKS.filter(n => net === 'tous' || n === net).map(n => {
+    const targets = posts.flatMap(p => p.targets).filter(t => t.platform === n && t.status === 'published' && t.published_at && new Date(t.published_at).getTime() > monthAgo)
+    const likes = targets.reduce((s, t) => s + (t.like_count ?? 0), 0)
+    const coms = targets.reduce((s, t) => s + (t.comment_count ?? 0), 0)
+    const c = comments.filter(x => x.platform === n && new Date(x.created_at).getTime() > monthAgo)
+    return { n, posts: targets.length, likes, coms, per: targets.length ? Math.round(((likes + coms) / targets.length) * 10) / 10 : 0, answered: c.filter(x => x.reply_status === 'envoye').length, received: c.length }
+  })
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={st.intro}>
-        <Robot size={22} weight="duotone" style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
-        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--text-2)' }}>
-          Le community manager passe chaque jour à 8 h 37 et 19 h 37. Un post tous les deux jours (Reel, carrousel ou photo), publié vers 18 h,
-          réponses aux commentaires envoyées vers 10 h et 21 h, rapport le dimanche soir. Un post programmé peut être modifié ou supprimé dans l’onglet Publications avant son départ ; les commentaires et réponses sont dans l’onglet Commentaires.
-        </p>
-      </div>
-
-      <div style={st.tileRow}>
-        <div style={st.tile}><span style={st.tileValue}>{upcoming[0]?.scheduled_at ? fmtParis(nextDispatchRun(new Date(upcoming[0].scheduled_at)).toISOString()) : 'Rien'}</span><span style={st.tileLabel}>Prochain départ</span></div>
-        <div style={st.tile}><span style={st.tileValue}>{published.length}</span><span style={st.tileLabel}>Posts automatiques publiés</span></div>
-        <div style={st.tile}><span style={st.tileValue}>{published.length ? Math.round((engagement / published.length) * 10) / 10 : 0}</span><span style={st.tileLabel}>J’aime + commentaires par post</span></div>
-        <div style={st.tile}><span style={st.tileValue}>{answered} / {month.length}</span><span style={st.tileLabel}>Commentaires répondus (30 jours)</span></div>
-      </div>
-
-      <div style={st.grid}>
-        <section style={st.card}>
-          <h3 style={st.cardTitle}><CalendarBlank size={17} /> Programmés</h3>
-          {upcoming.length === 0 ? <p style={st.empty}>Aucun post en attente. Le prochain est préparé au passage du matin, un jour sur deux.</p> : upcoming.map(p => <PostLine key={p.id} post={p} when={p.scheduled_at!} />)}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <InlineStyle css={CSS} />
+      <div className="jm-cols2">
+        <section className="jm-block" style={st.col}>
+          <div style={st.head}>
+            <h2 style={st.title}><CalendarBlank size={17} /> Les 7 prochains jours</h2>
+            <span style={st.hint}>heure de Paris</span>
+          </div>
+          {!now ? <p style={st.empty}>Chargement…</p> : (
+            <ol className="ap-days">
+              {days.map((d, i) => {
+                const key = parisDay(d)
+                const dow = new Date(`${key}T12:00:00Z`).getUTCDay()
+                const items = scheduled.filter(p => parisDay(new Date(p.scheduled_at!)) === key).sort((a, b) => a.scheduled_at!.localeCompare(b.scheduled_at!))
+                const free = slotsShown.filter(sl => sl.days.includes(dow) && !items.some(p => kindOf(p) === sl.kind))
+                  // créneau du jour déjà passé : rien à montrer
+                  .filter(sl => i > 0 || parisTime(now.toISOString()) < sl.hour)
+                return (
+                  <li key={key} className="ap-day">
+                    <div className="ap-date">
+                      <span className="ap-dow">{i === 0 ? 'Aujourd’hui' : i === 1 ? 'Demain' : d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long' })}</span>
+                      <span className="ap-dm">{d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' })}</span>
+                    </div>
+                    <div className="ap-items">
+                      {items.length === 0 && free.length === 0 && <span style={st.quiet}>Rien de prévu</span>}
+                      {items.map(p => <AgendaItem key={p.id} post={p} />)}
+                      {free.length > 0 && (
+                        <div className="ap-frees" title="Préparé la veille par le community manager">
+                          {free.map(sl => (
+                            <span key={sl.kind} className="ap-free"><ClockCountdown size={13} /><strong>{sl.hour.replace(':00', ' h')}</strong> {sl.label}</span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
         </section>
 
-        <section style={st.card}>
-          <h3 style={st.cardTitle}><Heart size={17} /> Résultats par format</h3>
-          {byFormat.length === 0 ? <p style={st.empty}>Les chiffres arrivent après les premières publications (mis à jour à 7 h 50 et 19 h 15).</p> : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {byFormat.map(f => {
-                const M = FORMAT_META[f.format]
+        <div style={st.col}>
+          <section className="jm-block" style={st.col}>
+            <h2 style={st.title}><Heart size={17} /> 30 derniers jours</h2>
+            <div className="ap-res">
+              {results.map(r => {
+                const meta = PLATFORM_META[r.n]
                 return (
-                  <div key={f.format} style={st.row}>
-                    <M.Icon size={16} style={{ color: 'var(--accent-text)' }} />
-                    <strong style={{ fontSize: 13, flex: 1 }}>{M.label}</strong>
-                    <span style={st.meta}>{f.posts} post{f.posts > 1 ? 's' : ''}</span>
-                    <span style={st.meta}><Heart size={12} /> {f.likes}</span>
-                    <span style={st.meta}><ChatCircle size={12} /> {f.comments}</span>
-                    <span style={{ ...st.meta, fontWeight: 700, color: 'var(--text)' }}>{f.perPost} / post</span>
+                  <div key={r.n} className="ap-res-row" style={{ ['--net' as string]: meta.color }}>
+                    <span className="ap-res-ic"><meta.Icon size={17} weight="fill" /></span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text)' }}>{meta.label}</div>
+                      <div style={st.small}>{r.posts} publication{r.posts > 1 ? 's' : ''} · {r.answered} / {r.received} commentaire{r.received > 1 ? 's' : ''} répondu{r.answered > 1 ? 's' : ''}</div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <div style={st.big}>{r.per.toLocaleString('fr-FR')}</div>
+                      <div style={st.small}>réactions / post</div>
+                    </div>
                   </div>
                 )
               })}
             </div>
-          )}
-          {published.length > 0 && (
-            <>
-              <div style={st.sub}>Dernières publications</div>
-              {published.slice(0, 5).map(p => <PostLine key={p.id} post={p} when={p.targets.find(t => t.published_at)?.published_at ?? p.created_at} stats />)}
-            </>
-          )}
-        </section>
+            <p style={st.note}>Les créneaux en pointillés sont préparés la veille par le community manager. <Sparkle size={13} weight="fill" style={{ color: 'var(--accent-text)', verticalAlign: -2 }} /> Chiffres relevés automatiquement deux fois par jour. Sur LinkedIn, chaque post cite ses sources.</p>
+          </section>
+
+          <section className="jm-block" style={st.col}>
+            <h2 style={st.title}><Lightbulb size={17} /> Règles du moment</h2>
+            {learnings ? <div style={st.scroll}><MiniMd text={learnings} /></div> : <p style={st.empty}>Indisponible pour l’instant.</p>}
+          </section>
+        </div>
       </div>
 
-      <div style={st.grid}>
-        <section style={st.card}>
-          <h3 style={st.cardTitle}><FileText size={17} /> Rapport de la semaine{report ? ` (${new Date(report.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })})` : ''}</h3>
-          {report ? <MiniMd text={report.text} /> : <p style={st.empty}>Le premier rapport arrive dimanche soir.</p>}
-        </section>
-        <section style={st.card}>
-          <h3 style={st.cardTitle}><Lightbulb size={17} /> Règles du moment</h3>
-          {learnings ? <MiniMd text={learnings} /> : <p style={st.empty}>Indisponible pour l’instant.</p>}
-        </section>
-      </div>
+      <section className="jm-block" style={st.col}>
+        <h2 style={st.title}><FileText size={17} /> Rapport de la semaine{report ? ` du ${new Date(report.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}` : ''}</h2>
+        {report ? <div className="ap-report"><MiniMd text={report.text} /></div> : <p style={st.empty}>Le premier rapport arrive dimanche.</p>}
+      </section>
     </div>
   )
 }
 
-function PostLine({ post, when, stats }: { post: SocialPostRow; when: string; stats?: boolean }) {
+function AgendaItem({ post }: { post: SocialPostRow }) {
   const cover = coverOf(post.media_urls)
+  const kind = kindOf(post)
   const M = FORMAT_META[postFormat(post.media_urls)]
+  const nets = [...new Set(post.platforms.map(networkOf).filter((x): x is Network => !!x))]
   return (
-    <div style={st.row}>
-      {cover && <div style={st.thumb}><Image src={cover} alt="" fill sizes="48px" style={{ objectFit: 'cover' }} /></div>}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <span style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{firstLine(post.body)}</span>
-        <span style={st.meta}><M.Icon size={12} /> {M.label} · {fmtParis(when)}</span>
+    <div className="ap-item">
+      <span className="ap-time">{parisTime(post.scheduled_at!)}</span>
+      {cover && <span className="ap-thumb"><Image src={cover} alt="" fill sizes="44px" style={{ objectFit: 'cover' }} /></span>}
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {kind === 'stories' ? firstLine(post.body).replace(/^Stories\s*:\s*/, '').split(' / ')[0] : firstLine(post.body)}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-3)' }}>
+          {nets.map(n => { const m = PLATFORM_META[n]; return <m.Icon key={n} size={13} weight="fill" style={{ color: m.color }} /> })}
+          <span>{kind === 'stories' ? `Stories · ${post.media_urls.length} écrans` : M.label}</span>
+        </div>
       </div>
-      {stats && post.targets.filter(t => t.status === 'published').map(t => {
-        const meta = PLATFORM_META[t.platform]
-        return meta ? <span key={t.id} style={st.meta}><meta.Icon size={12} weight="fill" style={{ color: meta.color }} /> {t.like_count ?? 0} <Heart size={11} /> {t.comment_count ?? 0} <ChatCircle size={11} /></span> : null
-      })}
     </div>
   )
 }
+
+const CSS = `
+.ap-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ap-day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.ap-day:first-child{border-top:0;padding-top:4px}
+.ap-date{display:flex;flex-direction:column;gap:2px}
+.ap-dow{font-size:13.5px;font-weight:700;color:var(--text);text-transform:capitalize}
+.ap-dm{font-size:12px;color:var(--text-3)}
+.ap-items{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ap-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--tile-bg);min-width:0}
+.ap-time{font-size:12.5px;font-weight:700;color:var(--accent-text);font-variant-numeric:tabular-nums;width:40px;flex-shrink:0}
+.ap-thumb{position:relative;width:36px;height:45px;border-radius:7px;overflow:hidden;flex-shrink:0}
+.ap-frees{display:flex;flex-wrap:wrap;gap:6px}
+.ap-free{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px dashed var(--line-soft);font-size:12px;color:var(--text-3)}
+.ap-free strong{color:var(--text-2)}
+.ap-res{display:flex;flex-direction:column;gap:8px}
+.ap-res-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--tile-bg);min-width:0}
+.ap-res-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--panel-bg);color:var(--net);flex-shrink:0}
+.ap-report{columns:2 340px;column-gap:32px}
+.ap-report > div{display:block}
+.ap-report > div > *{break-inside:avoid;margin-bottom:6px !important;display:block}
+@media (max-width:640px){.ap-day{grid-template-columns:minmax(0,1fr);gap:8px}}
+`
 
 const st: Record<string, React.CSSProperties> = {
-  intro: { display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 16px', borderRadius: 12, background: 'var(--accent-bg)', border: '1px solid var(--border)' },
-  tileRow: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 14 },
-  tile: { display: 'flex', flexDirection: 'column', gap: 4, padding: '16px 18px', borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)' },
-  tileValue: { fontFamily: 'var(--font-fraunces), serif', fontSize: 22, color: 'var(--text)' },
-  tileLabel: { fontSize: 12, color: 'var(--text-muted)' },
-  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 20, alignItems: 'start' },
-  card: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: 20, display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 },
-  cardTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 17, fontWeight: 500, margin: 0, display: 'flex', alignItems: 'center', gap: 8 },
-  sub: { fontSize: 11.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--text-muted)', marginTop: 6 },
-  row: { display: 'flex', alignItems: 'center', gap: 10, padding: '9px 11px', borderRadius: 10, background: 'var(--bg-2)', border: '1px solid var(--border)', minWidth: 0 },
-  thumb: { position: 'relative', width: 44, height: 55, borderRadius: 7, overflow: 'hidden', flexShrink: 0, border: '1px solid var(--border)' },
-  meta: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--text-3)', flexShrink: 0 },
-  chip: { fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 999, flexShrink: 0 },
+  col: { display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 },
+  head: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
+  title: { margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8 },
+  hint: { fontSize: 12, color: 'var(--text-3)' },
+  quiet: { fontSize: 12.5, color: 'var(--text-3)', padding: '8px 0' },
+  small: { fontSize: 12, color: 'var(--text-3)' },
+  big: { fontFamily: 'var(--font-fraunces), serif', fontSize: 22, fontWeight: 500, color: 'var(--text)', lineHeight: 1.1 },
+  note: { margin: 0, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 },
+  scroll: { maxHeight: 360, overflowY: 'auto', paddingRight: 4 },
   empty: { margin: 0, fontSize: 13, color: 'var(--text-3)', lineHeight: 1.55 },
 }

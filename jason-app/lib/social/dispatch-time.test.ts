@@ -1,22 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { nextDispatchRun } from './dispatch-time'
+import { nextDispatchRun, nextFixedDispatchRun } from './dispatch-time'
 
-describe('nextDispatchRun', () => {
+describe('nextDispatchRun (pg_cron toutes les 15 minutes)', () => {
+  it('un post prévu à 9 h part au passage de 9 h', () => {
+    expect(nextDispatchRun(new Date('2026-12-22T08:00:00Z')).toISOString()).toBe('2026-12-22T08:00:00.000Z')
+  })
+  it('entre deux passages : le quart d’heure suivant', () => {
+    expect(nextDispatchRun(new Date('2026-12-22T08:01:00Z')).toISOString()).toBe('2026-12-22T08:15:00.000Z')
+  })
+})
+
+describe('nextFixedDispatchRun (filets de secours)', () => {
   it('un post prévu à 18 h (Paris) part au passage du workflow de 17 h 05 UTC', () => {
-    expect(nextDispatchRun(new Date('2026-09-28T16:00:00Z')).toISOString()).toBe('2026-09-28T17:05:00.000Z')
-    expect(nextDispatchRun(new Date('2026-10-24T17:00:00Z')).toISOString()).toBe('2026-10-24T17:05:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-09-28T16:00:00Z')).toISOString()).toBe('2026-09-28T17:05:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-10-24T17:00:00Z')).toISOString()).toBe('2026-10-24T17:05:00.000Z')
   })
   it('un post prévu en soirée part le lendemain à 7 h UTC', () => {
-    expect(nextDispatchRun(new Date('2026-09-28T19:00:00Z')).toISOString()).toBe('2026-09-29T07:00:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-09-28T19:00:00Z')).toISOString()).toBe('2026-09-29T07:00:00.000Z')
   })
   it('un post prévu avant le passage part le jour même', () => {
-    expect(nextDispatchRun(new Date('2026-09-28T05:30:00Z')).toISOString()).toBe('2026-09-28T07:00:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-09-28T05:30:00Z')).toISOString()).toBe('2026-09-28T07:00:00.000Z')
   })
   it('pile à l’heure du passage : ce passage-là', () => {
-    expect(nextDispatchRun(new Date('2026-09-28T07:00:00Z')).toISOString()).toBe('2026-09-28T07:00:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-09-28T07:00:00Z')).toISOString()).toBe('2026-09-28T07:00:00.000Z')
   })
   it('fin de mois : passage au mois suivant', () => {
-    expect(nextDispatchRun(new Date('2026-09-30T20:00:00Z')).toISOString()).toBe('2026-10-01T07:00:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-09-30T20:00:00Z')).toISOString()).toBe('2026-10-01T07:00:00.000Z')
   })
 })
 
@@ -45,6 +54,6 @@ describe('cron social-dispatch', () => {
     expect(extra).toEqual(VERCEL_EXTRA_UTC.map(([h, m]) => `${m} ${h} * * *`).sort())
   })
   it('des stories prévues à 11 h UTC partent à 11 h 05', async () => {
-    expect(nextDispatchRun(new Date('2026-10-26T11:00:00Z')).toISOString()).toBe('2026-10-26T11:05:00.000Z')
+    expect(nextFixedDispatchRun(new Date('2026-10-26T11:00:00Z')).toISOString()).toBe('2026-10-26T11:05:00.000Z')
   })
 })

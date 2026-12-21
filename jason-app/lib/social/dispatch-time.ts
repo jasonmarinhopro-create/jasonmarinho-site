@@ -18,8 +18,20 @@ export const WORKFLOW_DISPATCH_UTC: Array<[number, number]> = [[17, 5], [17, 50]
 // Crons Vercel en plus de celui de 7 h (vercel.json, « ?midi=1 » et « ?soir=1 »)
 export const VERCEL_EXTRA_UTC: Array<[number, number]> = [[11, 5], [17, 5]]
 
-/** Premier passage (cron Vercel ou workflow) à partir de l'heure prévue (incluse) */
-export function nextDispatchRun(scheduled: Date, hourUtc = SOCIAL_DISPATCH_HOUR_UTC): Date {
+// Depuis le 18/11/2026 (migrations 194 et 213), pg_cron appelle la publication
+// toutes les 15 minutes dès qu'un post est dû : c'est le passage qui compte,
+// les autres restent des filets de secours (21/12/2026 : l'écran annonçait
+// 12 h 05 pour un post LinkedIn de 9 h, qui part en réalité avant 9 h 15).
+export const PG_CRON_EVERY_MIN = 15
+
+/** Premier passage à partir de l'heure prévue (incluse) : le quart d'heure de pg_cron. */
+export function nextDispatchRun(scheduled: Date): Date {
+  const step = PG_CRON_EVERY_MIN * 60_000
+  return new Date(Math.ceil(scheduled.getTime() / step) * step)
+}
+
+/** Ancien calcul (crons fixes seulement), gardé pour les tests des horaires de secours */
+export function nextFixedDispatchRun(scheduled: Date, hourUtc = SOCIAL_DISPATCH_HOUR_UTC): Date {
   const slots: Array<[number, number]> = [[hourUtc, 0], ...VERCEL_EXTRA_UTC, ...WORKFLOW_DISPATCH_UTC]
   for (let day = 0; day < 2; day++) {
     const runs = slots

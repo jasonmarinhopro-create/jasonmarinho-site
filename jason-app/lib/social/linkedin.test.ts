@@ -48,3 +48,21 @@ describe('LinkedIn : file de la routine', () => {
     expect(t.endsWith('#airbnb')).toBe(true)
   })
 })
+
+describe('LinkedIn : page Guidhôte seulement, commentaires', async () => {
+  const { toLinkedInComment, isGuidhotePage, GUIDHOTE_LINKEDIN_ORG, isAccountFor } = await import('./linkedin')
+  it('seule la page Guidhôte est retenue, jamais Driing', () => {
+    expect(isGuidhotePage({ id: GUIDHOTE_LINKEDIN_ORG })).toBe(true)
+    expect(isGuidhotePage({ id: '71933830', name: 'Driing' })).toBe(false)
+    expect(isAccountFor({ platform: 'linkedin', external_account_id: '71933830' }, 'linkedin')).toBe(false)
+    expect(isAccountFor({ platform: 'linkedin', external_account_id: GUIDHOTE_LINKEDIN_ORG }, 'linkedin')).toBe(true)
+    expect(isAccountFor({ platform: 'facebook', external_account_id: '1' }, 'facebook')).toBe(true)
+  })
+  it('commentaire LinkedIn : urn, texte, date, auteur page reconnu', () => {
+    const c = toLinkedInComment({ $URN: 'urn:li:comment:(urn:li:activity:1,2)', actor: `urn:li:organization:${GUIDHOTE_LINKEDIN_ORG}`, message: { text: 'Merci' }, created: { time: Date.UTC(2026, 11, 21) } })
+    expect(c?.commentId).toBe('urn:li:comment:(urn:li:activity:1,2)')
+    expect(c?.authorId).toBe(GUIDHOTE_LINKEDIN_ORG)
+    expect(c?.createdAt).toBe('2026-12-21T00:00:00.000Z')
+    expect(toLinkedInComment({})).toBeNull()
+  })
+})

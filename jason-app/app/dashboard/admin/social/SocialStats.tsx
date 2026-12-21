@@ -1,15 +1,18 @@
 'use client'
 
+// Onglet « Statistiques » (refait le 21/12/2026 avec LinkedIn) : chiffres des
+// publications (posts, pas les stories) sur Facebook, Instagram et LinkedIn,
+// filtrés par le réseau choisi en haut de la page. J'aime et commentaires
+// relevés automatiquement (cron social-ops ?do=stats) ou à la demande.
+
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
-import {
-  ArrowClockwise, CheckCircle, XCircle, Clock, CalendarBlank,
-  Heart, ChatCircle, TrendUp,
-} from '@phosphor-icons/react/dist/ssr'
-import { PLATFORM_META, IMPLEMENTED_PLATFORMS } from './constants'
-import type { SocialPostRow } from './SocialAdmin'
+import { ArrowClockwise, Heart, ChatCircle, TrendUp, ChartBar, Trophy } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { PLATFORM_META, NETWORKS, type Network } from './constants'
+import type { SocialPostRow, SocialPostTargetRow } from './SocialAdmin'
 
-const WEEK_COUNT = 8
+const WEEK_COUNT = 10
 
 function mondayOf(d: Date): Date {
   const x = new Date(d)
@@ -19,298 +22,192 @@ function mondayOf(d: Date): Date {
   return x
 }
 
-interface WeekBucket {
-  start: Date
-  label: string
-  facebook: number
-  instagram: number
-}
+const eng = (t: SocialPostTargetRow) => (t.like_count ?? 0) + (t.comment_count ?? 0)
+const thumbOf = (p: SocialPostRow) => p.media_urls.find(u => !/\.mp4(\?|$)/i.test(u)) ?? null
+const firstLine = (b: string) => b.split('\n').find(l => l.trim()) ?? ''
 
-function useStats(posts: SocialPostRow[]) {
-  return useMemo(() => {
-    const allTargets = posts.flatMap(p => p.targets)
-    const publishedTargets = allTargets.filter(t => t.status === 'published')
-    const failedTargets = allTargets.filter(t => t.status === 'failed')
-    const totalLikes = publishedTargets.reduce((sum, t) => sum + (t.like_count ?? 0), 0)
-    const totalComments = publishedTargets.reduce((sum, t) => sum + (t.comment_count ?? 0), 0)
-    const attempted = publishedTargets.length + failedTargets.length
-    const successRate = attempted > 0 ? Math.round((publishedTargets.length / attempted) * 100) : null
-
-    const byPlatform = IMPLEMENTED_PLATFORMS.map(platform => {
-      const pub = publishedTargets.filter(t => t.platform === platform)
-      const fail = failedTargets.filter(t => t.platform === platform)
-      return {
-        platform,
-        published: pub.length,
-        failed: fail.length,
-        likes: pub.reduce((s, t) => s + (t.like_count ?? 0), 0),
-        comments: pub.reduce((s, t) => s + (t.comment_count ?? 0), 0),
-      }
-    })
-
-    const currentMonday = mondayOf(new Date())
-    const weeks: WeekBucket[] = []
-    for (let i = WEEK_COUNT - 1; i >= 0; i--) {
-      const start = new Date(currentMonday)
-      start.setDate(start.getDate() - i * 7)
-      weeks.push({ start, label: start.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), facebook: 0, instagram: 0 })
-    }
-    for (const t of publishedTargets) {
-      if (!t.published_at) continue
-      const wk = mondayOf(new Date(t.published_at)).getTime()
-      const bucket = weeks.find(w => w.start.getTime() === wk)
-      if (!bucket) continue
-      if (t.platform === 'facebook') bucket.facebook++
-      else if (t.platform === 'instagram') bucket.instagram++
-    }
-
-    const topPosts = posts
-      .map(post => ({ post, engagement: post.targets.reduce((s, t) => s + (t.like_count ?? 0) + (t.comment_count ?? 0), 0) }))
-      .filter(x => x.engagement > 0)
-      .sort((a, b) => b.engagement - a.engagement)
-      .slice(0, 5)
-
-    const statusCounts = {
-      done: posts.filter(p => p.status === 'done').length,
-      partial: posts.filter(p => p.status === 'partial').length,
-      failed: posts.filter(p => p.status === 'failed').length,
-      scheduled: posts.filter(p => p.status === 'scheduled').length,
-    }
-
-    return { totalLikes, totalComments, successRate, byPlatform, weeks, topPosts, statusCounts, totalPosts: posts.length }
-  }, [posts])
-}
-
-export default function SocialStats({ posts, onRefreshAll, refreshing }: {
+export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
   posts: SocialPostRow[]
   onRefreshAll: () => void
   refreshing: boolean
+  net: Network | 'tous'
 }) {
-  const stats = useStats(posts)
-  const [hoveredWeek, setHoveredWeek] = useState<number | null>(null)
+  const nets = NETWORKS.filter(n => net === 'tous' || n === net)
+  const [hover, setHover] = useState<number | null>(null)
 
-  const maxWeekTotal = Math.max(1, ...stats.weeks.map(w => w.facebook + w.instagram))
-  const chartH = 120
-  // Créneau de 56 px : l'étiquette « 17 août » tient sous sa barre sans
-  // chevaucher la voisine ; marge à gauche pour ne pas couper la première.
-  const barW = 26
-  const gap = 30
-  const padX = 16
-  const chartW = padX * 2 + stats.weeks.length * (barW + gap) - gap
-  const readoutWeek = stats.weeks[hoveredWeek ?? stats.weeks.length - 1]
+  const s = useMemo(() => {
+    const feed = posts.flatMap(p => p.targets.map(t => ({ t, p }))).filter(x => (nets as string[]).includes(x.t.platform))
+    const pub = feed.filter(x => x.t.status === 'published')
+    const fail = feed.filter(x => x.t.status === 'failed')
+    const likes = pub.reduce((n, x) => n + (x.t.like_count ?? 0), 0)
+    const comments = pub.reduce((n, x) => n + (x.t.comment_count ?? 0), 0)
+    const byNet = nets.map(n => {
+      const list = pub.filter(x => x.t.platform === n)
+      const l = list.reduce((k, x) => k + (x.t.like_count ?? 0), 0)
+      const c = list.reduce((k, x) => k + (x.t.comment_count ?? 0), 0)
+      const failed = fail.filter(x => x.t.platform === n).length
+      const best = [...list].sort((a, b) => eng(b.t) - eng(a.t))[0]
+      return { n, posts: list.length, likes: l, comments: c, per: list.length ? Math.round(((l + c) / list.length) * 10) / 10 : 0, failed, best: best && eng(best.t) > 0 ? best : null }
+    })
+    const monday = mondayOf(new Date())
+    const weeks = Array.from({ length: WEEK_COUNT }, (_, i) => {
+      const start = new Date(monday)
+      start.setDate(start.getDate() - (WEEK_COUNT - 1 - i) * 7)
+      return { start, label: start.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), counts: Object.fromEntries(nets.map(n => [n, 0])) as Record<Network, number> }
+    })
+    for (const x of pub) {
+      if (!x.t.published_at) continue
+      const w = weeks.find(w => w.start.getTime() === mondayOf(new Date(x.t.published_at!)).getTime())
+      if (w) w.counts[x.t.platform as Network]++
+    }
+    const top = posts
+      .map(p => ({ p, ts: p.targets.filter(t => t.status === 'published' && (nets as string[]).includes(t.platform)) }))
+      .map(x => ({ ...x, e: x.ts.reduce((n, t) => n + eng(t), 0) }))
+      .filter(x => x.e > 0)
+      .sort((a, b) => b.e - a.e)
+      .slice(0, 6)
+    return { pub: pub.length, failed: fail.length, likes, comments, per: pub.length ? Math.round(((likes + comments) / pub.length) * 10) / 10 : 0, byNet, weeks, top }
+  }, [posts, net]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const max = Math.max(1, ...s.weeks.map(w => nets.reduce((n, k) => n + w.counts[k], 0)))
+  const shown = s.weeks[hover ?? s.weeks.length - 1]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <button type="button" onClick={onRefreshAll} disabled={refreshing} style={st.refreshBtn}>
-          <ArrowClockwise size={13} /> {refreshing ? 'Actualisation…' : 'Actualiser tous les likes/commentaires'}
-        </button>
-      </div>
-
-      {/* Tuiles de synthèse */}
-      <div style={st.tileRow}>
-        <div style={st.tile}>
-          <span style={st.tileValue}>{stats.totalPosts}</span>
-          <span style={st.tileLabel}>Publications au total</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <InlineStyle css={CSS} />
+      <section className="jm-block" style={st.col}>
+        <div style={st.head}>
+          <h2 style={st.title}><ChartBar size={17} /> Statistiques{net !== 'tous' ? ` ${PLATFORM_META[net].label}` : ''}</h2>
+          <button type="button" onClick={onRefreshAll} disabled={refreshing} className="ss-btn">
+            <ArrowClockwise size={13} /> {refreshing ? 'Actualisation…' : 'Actualiser maintenant'}
+          </button>
         </div>
-        <div style={st.tile}>
-          <span style={st.tileValue}>{stats.successRate === null ? '0 %' : `${stats.successRate} %`}</span>
-          <span style={st.tileLabel}>Taux de réussite</span>
+        <div className="jm-strip">
+          <div><span style={st.kNum}>{s.pub}</span><span style={st.kLbl}>Publications en ligne{s.failed ? ` · ${s.failed} échec${s.failed > 1 ? 's' : ''}` : ''}</span></div>
+          <div><span style={st.kNum}>{s.likes.toLocaleString('fr-FR')}</span><span style={st.kLbl}>J’aime</span></div>
+          <div><span style={st.kNum}>{s.comments.toLocaleString('fr-FR')}</span><span style={st.kLbl}>Commentaires</span></div>
+          <div><span style={st.kNum}>{s.per.toLocaleString('fr-FR')}</span><span style={st.kLbl}>Réactions par publication</span></div>
         </div>
-        <div style={st.tile}>
-          <span style={st.tileValue}>{stats.totalLikes.toLocaleString('fr-FR')}</span>
-          <span style={st.tileLabel}>Likes cumulés</span>
-        </div>
-        <div style={st.tile}>
-          <span style={st.tileValue}>{stats.totalComments.toLocaleString('fr-FR')}</span>
-          <span style={st.tileLabel}>Commentaires cumulés</span>
-        </div>
-      </div>
-
-      {/* Répartition des statuts */}
-      <div style={st.statusRow}>
-        <span style={{ ...st.statusChip, color: 'var(--accent-text)' }}><CheckCircle size={14} weight="fill" /> {plural(stats.statusCounts.done, 'publiée')}</span>
-        <span style={{ ...st.statusChip, color: '#B7791F' }}><CheckCircle size={14} weight="fill" /> {plural(stats.statusCounts.partial, 'partielle')}</span>
-        <span style={{ ...st.statusChip, color: 'var(--danger-text)' }}><XCircle size={14} weight="fill" /> {plural(stats.statusCounts.failed, 'échouée')}</span>
-        <span style={{ ...st.statusChip, color: 'var(--text-muted)' }}><CalendarBlank size={14} /> {plural(stats.statusCounts.scheduled, 'programmée')}</span>
-      </div>
-
-      {/* Graphique hebdomadaire */}
-      <section style={st.card}>
-        <h2 style={st.cardTitle}>Publications par semaine</h2>
-        {maxWeekTotal <= 1 && stats.weeks.every(w => w.facebook + w.instagram === 0) ? (
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Pas encore assez de publications pour un graphique.</p>
-        ) : (
-          <>
-            <div style={{ display: 'flex', gap: 14, fontSize: 12, color: 'var(--text-2)' }}>
-              {IMPLEMENTED_PLATFORMS.map(p => (
-                <span key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 2, background: PLATFORM_META[p].color, display: 'inline-block' }} />
-                  {PLATFORM_META[p].label}
-                </span>
-              ))}
-            </div>
-            <div style={{ overflowX: 'auto' as const }}>
-              <svg width={chartW} height={chartH + 24} role="img" aria-label="Publications par semaine, Facebook et Instagram">
-                {stats.weeks.map((w, i) => {
-                  const total = w.facebook + w.instagram
-                  const scale = chartH / maxWeekTotal
-                  const fbH = w.facebook * scale
-                  const igH = w.instagram * scale
-                  const x = padX + i * (barW + gap)
-                  const baseline = chartH
-                  const fbY = baseline - fbH
-                  const hasGap = fbH > 0 && igH > 0
-                  const igY = fbY - (hasGap ? 2 : 0) - igH
-                  const igRoundTop = igH > 0
-                  const fbRoundTop = igH === 0 && fbH > 0
-                  const r = 4
-                  return (
-                    <g key={w.start.getTime()}
-                      onMouseEnter={() => setHoveredWeek(i)}
-                      onMouseLeave={() => setHoveredWeek(null)}
-                      style={{ cursor: total > 0 ? 'pointer' : 'default' }}
-                    >
-                      {/* zone de survol, plus large que la barre */}
-                      <rect x={x - gap / 2} y={0} width={barW + gap} height={chartH + 24} fill="transparent" />
-                      {fbH > 0 && (
-                        fbRoundTop
-                          ? <>
-                              <rect x={x} y={fbY} width={barW} height={Math.min(r, fbH)} rx={r} fill={PLATFORM_META.facebook.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />
-                              {fbH > r && <rect x={x} y={fbY + r} width={barW} height={fbH - r} fill={PLATFORM_META.facebook.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />}
-                            </>
-                          : <rect x={x} y={fbY} width={barW} height={fbH} fill={PLATFORM_META.facebook.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />
-                      )}
-                      {igH > 0 && (
-                        igRoundTop
-                          ? <>
-                              <rect x={x} y={igY} width={barW} height={Math.min(r, igH)} rx={r} fill={PLATFORM_META.instagram.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />
-                              {igH > r && <rect x={x} y={igY + r} width={barW} height={igH - r} fill={PLATFORM_META.instagram.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />}
-                            </>
-                          : <rect x={x} y={igY} width={barW} height={igH} fill={PLATFORM_META.instagram.color} opacity={hoveredWeek === null || hoveredWeek === i ? 1 : 0.35} />
-                      )}
-                      <text x={x + barW / 2} y={chartH + 16} textAnchor="middle" fontSize={10} fill="var(--text-muted)">{w.label}</text>
-                    </g>
-                  )
-                })}
-              </svg>
-            </div>
-            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-2)' }}>
-              Semaine du <strong>{readoutWeek.label}</strong> : {readoutWeek.facebook} Facebook · {readoutWeek.instagram} Instagram
-            </p>
-          </>
-        )}
       </section>
 
-      {/* Par réseau */}
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${stats.byPlatform.length}, 1fr)`, gap: 14 }}>
-        {stats.byPlatform.map(({ platform, published, failed, likes, comments }) => {
-          const meta = PLATFORM_META[platform]
+      <div className="ss-nets" style={{ gridTemplateColumns: `repeat(${s.byNet.length}, minmax(0, 1fr))` }}>
+        {s.byNet.map(b => {
+          const meta = PLATFORM_META[b.n]
           return (
-            <section key={platform} style={st.card}>
-              <h2 style={{ ...st.cardTitle, display: 'flex', alignItems: 'center', gap: 8, color: meta.color }}>
-                <meta.Icon size={17} weight="fill" style={{ color: meta.color }} /> {meta.label}
-              </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13 }}>
-                <span>{published} publiée{published > 1 ? 's' : ''}{failed > 0 ? ` · ${failed} échec${failed > 1 ? 's' : ''}` : ''}</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, color: 'var(--text-2)' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Heart size={13} weight="fill" /> {likes.toLocaleString('fr-FR')}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><ChatCircle size={13} weight="fill" /> {comments.toLocaleString('fr-FR')}</span>
-                </span>
+            <section key={b.n} className="jm-block ss-net" style={{ ['--net' as string]: meta.color }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span className="ss-ic"><meta.Icon size={18} weight="fill" /></span>
+                <h3 style={{ ...st.title, fontSize: 15 }}>{meta.label}</h3>
               </div>
+              <div className="ss-figs">
+                <div><b>{b.posts}</b><span>posts</span></div>
+                <div><b>{b.likes}</b><span>j’aime</span></div>
+                <div><b>{b.comments}</b><span>comm.</span></div>
+                <div><b>{b.per.toLocaleString('fr-FR')}</b><span>par post</span></div>
+              </div>
+              {b.best ? (
+                <div className="ss-best">
+                  <Trophy size={14} weight="fill" style={{ color: '#B7791F', flexShrink: 0 }} />
+                  <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{firstLine(b.best.p.body)}</span>
+                  <span style={{ fontWeight: 700, color: 'var(--text)' }}>{eng(b.best.t)}</span>
+                </div>
+              ) : <p style={st.empty}>{b.posts ? 'Pas encore de réaction.' : 'Pas encore de publication.'}</p>}
+              {b.failed > 0 && <span style={{ fontSize: 12, color: 'var(--danger-text)' }}>{b.failed} publication{b.failed > 1 ? 's' : ''} en échec</span>}
             </section>
           )
         })}
       </div>
 
-      {/* Top publications */}
-      <section style={st.card}>
-        <h2 style={st.cardTitle}><TrendUp size={16} style={{ verticalAlign: -2 }} /> Meilleures publications</h2>
-        {stats.topPosts.length === 0 ? (
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Pas encore de statistiques d'engagement : publie, puis actualise les stats.</p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {stats.topPosts.map(({ post, engagement }) => {
-              const thumb = post.media_urls.find(u => !/\.mp4(\?|$)/i.test(u)) ?? post.media_urls[0]
-              const likes = post.targets.reduce((s, t) => s + (t.like_count ?? 0), 0)
-              const comments = post.targets.reduce((s, t) => s + (t.comment_count ?? 0), 0)
+      <div className="jm-cols2">
+        <section className="jm-block" style={st.col}>
+          <h2 style={st.title}><TrendUp size={17} /> Publications par semaine</h2>
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+            {nets.map(n => (
+              <span key={n} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-2)' }}>
+                <span style={{ width: 10, height: 10, borderRadius: 3, background: PLATFORM_META[n].color }} /> {PLATFORM_META[n].label}
+              </span>
+            ))}
+          </div>
+          <div className="ss-chart" role="img" aria-label="Publications par semaine et par réseau">
+            {s.weeks.map((w, i) => {
+              const total = nets.reduce((n, k) => n + w.counts[k], 0)
               return (
-                <div key={post.id} style={st.topRow}>
-                  {thumb && (
-                    <div style={st.topThumb}>
-                      <Image src={thumb} alt="" fill sizes="40px" style={{ objectFit: 'cover' }} />
-                    </div>
-                  )}
-                  <p style={st.topBody}>{post.body || <em style={{ color: 'var(--text-muted)' }}>(image seule)</em>}</p>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    {post.targets.filter(t => t.status === 'published').map(t => {
-                      const meta = PLATFORM_META[t.platform]
-                      return meta ? <meta.Icon key={t.id} size={13} weight="fill" style={{ color: meta.color }} /> : null
-                    })}
+                <div key={w.start.getTime()} className={`ss-col${hover === i ? ' on' : ''}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+                  <div className="ss-stack" style={{ height: `${(total / max) * 100}%` }}>
+                    {nets.map(n => w.counts[n] ? <span key={n} style={{ flex: w.counts[n], background: PLATFORM_META[n].color }} /> : null)}
                   </div>
-                  <span style={st.topStats}>
-                    <Heart size={12} weight="fill" /> {likes} <ChatCircle size={12} weight="fill" style={{ marginLeft: 6 }} /> {comments}
-                  </span>
+                  <span className="ss-lbl">{w.label}</span>
                 </div>
               )
             })}
           </div>
-        )}
-      </section>
+          <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-2)' }}>
+            Semaine du <strong>{shown.label}</strong> : {nets.map(n => `${shown.counts[n]} ${PLATFORM_META[n].label}`).join(' · ')}
+          </p>
+        </section>
+
+        <section className="jm-block" style={st.col}>
+          <h2 style={st.title}><Trophy size={17} /> Meilleures publications</h2>
+          {s.top.length === 0 ? <p style={st.empty}>Les meilleures publications apparaîtront dès les premières réactions.</p> : (
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {s.top.map(({ p, ts, e }, i) => {
+                const th = thumbOf(p)
+                return (
+                  <div key={p.id} className="ss-top">
+                    <span className="ss-rank">{i + 1}</span>
+                    {th ? <span className="ss-th"><Image src={th} alt="" fill sizes="40px" style={{ objectFit: 'cover' }} /></span> : null}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text)' }}>{firstLine(p.body) || 'Image seule'}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--text-3)' }}>
+                        {ts.map(t => { const m = PLATFORM_META[t.platform]; return m ? <span key={t.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><m.Icon size={12} weight="fill" style={{ color: m.color }} />{eng(t)}</span> : null })}
+                      </div>
+                    </div>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, color: 'var(--text-2)' }}>
+                      <Heart size={12} weight="fill" /> {ts.reduce((n, t) => n + (t.like_count ?? 0), 0)} <ChatCircle size={12} weight="fill" style={{ marginLeft: 4 }} /> {ts.reduce((n, t) => n + (t.comment_count ?? 0), 0)}
+                    </span>
+                    <span className="ss-score">{e}</span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
+const CSS = `
+.ss-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;background:transparent;border:1px solid var(--line-soft);color:var(--text-2);cursor:pointer}
+.ss-btn:hover{border-color:var(--accent-text);color:var(--accent-text)}
+.ss-nets{display:grid;gap:10px}
+@media (max-width:980px){.ss-nets{grid-template-columns:minmax(0,1fr) !important}}
+.ss-net{display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.ss-net::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--net)}
+.ss-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--tile-bg);color:var(--net)}
+.ss-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-soft);border-radius:12px;overflow:hidden}
+.ss-figs > div{background:var(--tile-bg);padding:10px 12px;display:flex;flex-direction:column}
+.ss-figs b{font-family:var(--font-fraunces),serif;font-weight:500;font-size:20px;color:var(--text);line-height:1.2}
+.ss-figs span{font-size:11.5px;color:var(--text-3)}
+.ss-best{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);padding:8px 10px;border-radius:10px;background:var(--tile-bg);min-width:0}
+.ss-chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:6px}
+.ss-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:default}
+.ss-stack{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:7px 7px 3px 3px;overflow:hidden;min-height:2px;background:var(--line-soft);transition:opacity .15s}
+.ss-chart:hover .ss-col:not(.on) .ss-stack{opacity:.4}
+.ss-lbl{font-size:10.5px;color:var(--text-3);white-space:nowrap}
+.ss-top{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);min-width:0}
+.ss-top:first-child{border-top:0;padding-top:0}
+.ss-rank{width:22px;font-family:var(--font-fraunces),serif;font-size:16px;color:var(--text-3);text-align:center;flex-shrink:0}
+.ss-th{position:relative;width:36px;height:45px;border-radius:7px;overflow:hidden;flex-shrink:0}
+.ss-score{min-width:34px;text-align:center;font-weight:700;font-size:13px;color:var(--accent-text);background:var(--accent-bg);border-radius:999px;padding:3px 8px;flex-shrink:0}
+@media (max-width:640px){.ss-lbl{display:none}}
+`
 
-const st: Record<string, any> = {
-  refreshBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-    padding: '7px 13px', borderRadius: 8, fontSize: 12.5, fontWeight: 600,
-    background: 'var(--bg-2)', border: '1px solid var(--border)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit',
-  },
-  tileRow: {
-    display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14,
-  },
-  tile: {
-    display: 'flex', flexDirection: 'column', gap: 4,
-    padding: '16px 18px', borderRadius: 12,
-    background: 'var(--surface)', border: '1px solid var(--border)',
-  },
-  tileValue: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 26, color: 'var(--text)',
-  },
-  tileLabel: {
-    fontSize: 12, color: 'var(--text-muted)',
-  },
-  statusRow: {
-    display: 'flex', gap: 16, flexWrap: 'wrap' as const, fontSize: 12.5, fontWeight: 600,
-  },
-  statusChip: {
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-  },
-  card: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 14, padding: 20,
-    display: 'flex', flexDirection: 'column', gap: 12,
-  },
-  cardTitle: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 17, margin: 0,
-  },
-  topRow: {
-    display: 'flex', alignItems: 'center', gap: 10,
-    padding: '8px 10px', borderRadius: 9,
-    background: 'var(--bg-2)', border: '1px solid var(--border)',
-  },
-  topThumb: {
-    position: 'relative' as const, width: 36, height: 36, borderRadius: 6, overflow: 'hidden',
-    flexShrink: 0, border: '1px solid var(--border)',
-  },
-  topBody: {
-    flex: 1, minWidth: 0, margin: 0, fontSize: 13,
-    overflow: 'hidden', textOverflow: 'ellipsis' as const, whiteSpace: 'nowrap' as const,
-  },
-  topStats: {
-    display: 'inline-flex', alignItems: 'center', fontSize: 12, color: 'var(--text-2)', flexShrink: 0, gap: 3,
-  },
+const st: Record<string, React.CSSProperties> = {
+  col: { display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 },
+  head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
+  title: { margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 8 },
+  kNum: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 24, lineHeight: 1.2, color: 'var(--text)' },
+  kLbl: { fontSize: 12.5, color: 'var(--text-3)' },
+  empty: { margin: 0, fontSize: 13, color: 'var(--text-3)', lineHeight: 1.55 },
 }
