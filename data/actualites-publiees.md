@@ -70,3 +70,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-18 · plateformes · Vrbo limite les corvées de départ et fixe des horaires dès février 2027 · pour menage (https://skift.com/2026/12/10/vrbo-follows-airbnb-with-limits-on-checkout-chores-and-guest-penalties/)
 - 2026-12-20 · communes · Mise à jour Nice : le plafond de meublés passerait de 691 à 365 en 2027 (https://www.petitesaffiches.fr/politique,104/a-nice-le-nombre-d-autorisations,48342.html)
 - 2026-12-20 · entreprise · Tu lances ton activité en janvier : demande l'ACRE dans les 60 jours · pour photographe, menage, depannage (https://www.service-public.gouv.fr/particuliers/vosdroits/F11677)
+- 2026-12-22 · communes · Paris durcit la compensation pour transformer un logement en meublé touristique (https://www.paris.fr/pages/meubles-de-tourisme-durcissement-de-la-regle-de-compensation-pour-rendre-les-logements-aux-parisiens-37674)
