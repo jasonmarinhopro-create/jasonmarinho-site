@@ -9,7 +9,7 @@ import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccoun
 export { isAccountFor }
 import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
-import { sendToMakeYouTube } from '@/lib/social/youtube'
+import { sendToMakeYouTube, getYouTubeStats, isYouTubeId } from '@/lib/social/youtube'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
 
@@ -276,6 +276,23 @@ async function refreshTargetStats(
   accounts: Array<{ platform: string; access_token: string; external_account_id: string }>,
 ): Promise<boolean> {
   if (!target.external_post_id) return false
+  if (target.platform === 'youtube') {
+    // Short publié par Make : vues lues avec la clé d'API publique, sans compte connecté
+    const key = process.env.YOUTUBE_API_KEY
+    if (!key || !isYouTubeId(target.external_post_id)) return false
+    try {
+      const s = (await getYouTubeStats([target.external_post_id], key)).get(target.external_post_id)
+      if (!s) return false
+      await db.from('social_post_targets').update({
+        like_count: s.likeCount, comment_count: s.commentCount, view_count: s.viewCount,
+        stats_updated_at: new Date().toISOString(),
+      }).eq('id', target.id)
+      return true
+    } catch (err) {
+      log.error('refresh stats échoué', { platform: 'youtube', err: err instanceof Error ? err.message : String(err) })
+      return false
+    }
+  }
   const account = accounts.find(a => isAccountFor(a, target.platform))
   if (!account) return false
   try {

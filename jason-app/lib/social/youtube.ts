@@ -36,3 +36,28 @@ export async function sendToMakeYouTube(webhook: string, videoUrl: string, body:
   try { const j = JSON.parse(text) as { id?: string }; if (j.id) return j.id } catch { /* « Accepted » : envoi en cours chez Make */ }
   return 'make'
 }
+
+/**
+ * Statistiques publiques des vidéos (22/12/2026) : videos.list avec une simple
+ * clé d'API (secret YOUTUBE_API_KEY), 1 unité de quota par appel, jusqu'à 50
+ * vidéos à la fois. Lecture seule : ni OAuth ni audit de Google.
+ */
+export async function getYouTubeStats(ids: string[], key: string): Promise<Map<string, { viewCount: number; likeCount: number; commentCount: number }>> {
+  const out = new Map<string, { viewCount: number; likeCount: number; commentCount: number }>()
+  const valid = ids.filter(isYouTubeId)
+  for (let i = 0; i < valid.length; i += 50) {
+    const qs = new URLSearchParams({ part: 'statistics', id: valid.slice(i, i + 50).join(','), key })
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${qs}`, { cache: 'no-store' })
+    if (!res.ok) throw new Error(`YouTube statistiques : HTTP ${res.status}`)
+    const j = await res.json() as { items?: Array<{ id: string; statistics?: { viewCount?: string; likeCount?: string; commentCount?: string } }> }
+    for (const it of j.items ?? []) {
+      out.set(it.id, { viewCount: Number(it.statistics?.viewCount ?? 0), likeCount: Number(it.statistics?.likeCount ?? 0), commentCount: Number(it.statistics?.commentCount ?? 0) })
+    }
+  }
+  return out
+}
+
+/** Identifiant de vidéo YouTube (11 caractères), et non « make » ou « Accepted ». */
+export function isYouTubeId(id: string | null | undefined): id is string {
+  return !!id && /^[A-Za-z0-9_-]{11}$/.test(id)
+}

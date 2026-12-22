@@ -39,6 +39,7 @@ export interface SocialPostTargetRow {
   published_at: string | null
   body_override: string | null
   like_count: number | null
+  view_count?: number | null
   comment_count: number | null
   stats_updated_at: string | null
 }

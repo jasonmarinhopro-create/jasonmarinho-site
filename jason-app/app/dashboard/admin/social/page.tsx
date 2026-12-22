@@ -34,7 +34,7 @@ export default async function SocialAdminPage() {
       .order('created_at', { ascending: false })
       .limit(120),
     admin.from('social_post_targets')
-      .select('id, post_id, platform, status, external_post_id, error, published_at, body_override, like_count, comment_count, stats_updated_at'),
+      .select('id, post_id, platform, status, external_post_id, error, published_at, body_override, like_count, comment_count, view_count, stats_updated_at'),
     admin.from('social_cadence').select('weekdays, time_of_day').limit(1).maybeSingle(),
     // Commentaires relevés et réponses du community manager (migration 155 ; table absente : liste vide)
     admin.from('social_comments')

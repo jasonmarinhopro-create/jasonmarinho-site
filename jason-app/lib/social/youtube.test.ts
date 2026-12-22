@@ -11,3 +11,13 @@ describe('YouTube', () => {
     expect(m.description).toContain('Le détail.')
   })
 })
+
+import { isYouTubeId } from './youtube'
+describe('isYouTubeId', () => {
+  it('accepte un identifiant de 11 caractères, refuse le reste', () => {
+    expect(isYouTubeId('uVtBt8A5rc8')).toBe(true)
+    expect(isYouTubeId('make')).toBe(false)
+    expect(isYouTubeId('Accepted')).toBe(false)
+    expect(isYouTubeId(null)).toBe(false)
+  })
+})

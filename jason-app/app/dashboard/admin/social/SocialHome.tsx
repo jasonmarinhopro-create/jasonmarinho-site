@@ -104,7 +104,7 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
   const v30 = visits.filter(v => cfg.utm.includes(v.source)).length
   if (space === 'pinterest') {
     const out = pins.filter(p => p.day <= today && !p.projected)
-    return { week: out.filter(p => new Date(`${p.day}T12:00:00`).getTime() >= monday).length, reactions: null, comments: null, answered: true, visits: v30, total: out.length, planned: pins.length - out.length }
+    return { week: out.filter(p => new Date(`${p.day}T12:00:00`).getTime() >= monday).length, reactions: null, views: null, comments: null, answered: true, visits: v30, total: out.length, planned: pins.length - out.length }
   }
   const pub = posts.flatMap(p => p.targets.map(t => ({ p, t })))
     .filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && x.t.published_at)
@@ -114,6 +114,7 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
   return {
     week: feedWeek.size,
     reactions: recent.reduce((n, x) => n + (x.t.like_count ?? 0), 0),
+    views: recent.reduce((n, x) => n + (x.t.view_count ?? 0), 0),
     comments: coms.length,
     answered: coms.every(c => c.reply_status === 'envoye' || c.reply_status === 'ignore'),
     visits: v30, total: null as number | null, planned: null as number | null,
@@ -202,7 +203,9 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                   <div><small>Épingles diffusées</small><b>{f?.total ?? '–'}</b>{f ? <em>{f.planned} à venir</em> : null}</div>
                   <div><small>Vues</small><b className="soft">dans Pinterest</b></div>
                 </> : <>
-                  <div><small>Réactions 30 j</small><b>{f?.reactions ?? '–'}</b></div>
+                  {space === 'youtube'
+                    ? <div><small>Vues 30 j</small><b>{f?.views ?? '–'}</b></div>
+                    : <div><small>Réactions 30 j</small><b>{f?.reactions ?? '–'}</b></div>}
                   <div><small>Commentaires 30 j</small><b>{f?.comments ?? '–'}</b>{f && (f.comments ?? 0) > 0 && f.answered && <em>tous traités</em>}</div>
                 </>}
                 <div><small>Cette semaine</small><b>{week} / {cfg.perWeek}</b></div>
