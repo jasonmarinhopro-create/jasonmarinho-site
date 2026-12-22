@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { weekRows, weekDays, levelFor, barHeights, nextIncome } from './host-hub'
+import { weekRows, weekDays, levelFor, barHeights, nextIncome , freeRanges, rangeLabel } from './host-hub'
 
 describe('weekRows', () => {
   const today = '2026-12-22'
@@ -58,5 +58,26 @@ describe('barHeights et nextIncome', () => {
       { date: '2026-12-28', brut: 450 }, { date: '2026-12-24', brut: 50, horsRevenus: true },
     ], '2026-12-22')).toEqual({ amount: 450, date: '2026-12-28' })
     expect(nextIncome([], '2026-12-22')).toBeNull()
+  })
+})
+
+describe('freeRanges', () => {
+  const stays = [
+    { logement: 'Studio', arrivee: '2026-12-22', depart: '2026-12-25' },
+    { logement: 'studio ', arrivee: '2026-12-28', depart: '2027-01-02' },
+    { logement: 'Autre', arrivee: '2026-12-25', depart: '2026-12-28' },
+  ]
+  it('donne les périodes libres du logement demandé', () => {
+    expect(freeRanges(stays, 'Studio', '2026-12-22', 14)).toEqual([
+      { from: '2026-12-25', to: '2026-12-28' },
+      { from: '2027-01-02', to: '2027-01-05' },
+    ])
+  })
+  it('rien de libre : liste vide', () => {
+    expect(freeRanges(stays, 'Studio', '2026-12-22', 3)).toEqual([])
+  })
+  it('écrit la période en français', () => {
+    expect(rangeLabel('2026-12-25', '2026-12-28')).toBe('du 25 au 28 décembre')
+    expect(rangeLabel('2026-12-28', '2027-01-01')).toBe('du 28 décembre au 1er janvier')
   })
 })

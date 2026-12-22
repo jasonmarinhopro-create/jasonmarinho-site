@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Brain, CheckCircle, XCircle, ArrowRight } from '@phosphor-icons/react/dist/ssr'
+import { Brain, CheckCircle, XCircle, ArrowRight, Play } from '@phosphor-icons/react/dist/ssr'
 import { reviewLessonQuestion } from '@/app/dashboard/formations/actions'
 import type { RevisionQuestion } from '@/lib/formations/revision'
 
@@ -80,34 +80,59 @@ export default function RevisionQuiz({ questions, variant = 'card', next = null,
 }
 
 // Suite du bloc une fois les questions faites (ou sans question à revoir) :
-// le score, la date des prochaines questions et la leçon à reprendre.
+// le score en anneau, la date des prochaines questions et la leçon à reprendre.
 function HubIdle({ answered, good, next, nextDue }: { answered: number; good: number; next: { title: string; href: string } | null; nextDue: string | null }) {
+  const R = 30
+  const C = 2 * Math.PI * R
+  const part = answered > 0 ? good / answered : 1
+  const due = nextDue ? new Date(nextDue) : null
+  const fmt = (o: Intl.DateTimeFormatOptions) => due!.toLocaleDateString('fr-FR', { ...o, timeZone: 'Europe/Paris' })
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {answered > 0 ? (
-        <p style={s.big}>{good} bonne{good > 1 ? 's' : ''} réponse{good > 1 ? 's' : ''} sur {answered}{good === answered ? ', bien retenu.' : '.'}</p>
-      ) : (
-        <p style={s.big}>Les petites questions de tes leçons reviennent ici 7 jours plus tard.</p>
-      )}
-      <p style={s.p}>
-        {nextDue
-          ? <>Tes prochaines questions arrivent <b style={{ color: 'var(--text)' }}>{dueLabel(nextDue)}</b>. Se les reposer quelques jours après est l&apos;un des moyens les plus sûrs de retenir.</>
-          : <>Réponds aux questions à la fin de tes leçons : elles reviendront ici pour t&apos;aider à les retenir.</>}
-      </p>
-      {next && (
-        <Link prefetch={false} href={next.href} style={s.next}>
-          <span style={{ minWidth: 0 }}><span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)' }}>En attendant</span>{next.title}</span>
-          <ArrowRight size={14} weight="bold" style={{ flexShrink: 0 }} />
-        </Link>
-      )}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <span style={{ position: 'relative', width: 72, height: 72, flexShrink: 0 }}>
+          <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden>
+            <circle cx="36" cy="36" r={R} fill="none" stroke="var(--tile-bg)" strokeWidth="7" />
+            <circle cx="36" cy="36" r={R} fill="none" stroke={answered > 0 ? 'var(--accent-text)' : '#FFD56B'} strokeWidth="7" strokeLinecap="round"
+              strokeDasharray={`${C * (answered > 0 ? part : 0.25)} ${C}`} transform="rotate(-90 36 36)" />
+          </svg>
+          <span style={s.ringTxt}>{answered > 0 ? `${good}/${answered}` : <Brain size={24} weight="duotone" />}</span>
+        </span>
+        <span style={{ minWidth: 0 }}>
+          <span style={s.big}>{answered === 0 ? 'Ta mémoire travaille' : good === answered ? 'Sans faute, bravo !' : good > 0 ? 'Bien joué, on continue' : 'On les reverra ensemble'}</span>
+          <span style={{ ...s.p, display: 'block', marginTop: 4 }}>
+            {answered > 0 ? 'Se reposer une question quelques jours après aide à la retenir.' : 'Les questions de tes leçons reviennent ici 7 jours plus tard.'}
+          </span>
+        </span>
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        {due && (
+          <span style={s.due}>
+            <span style={s.dueDate}><b style={s.dueDay}>{fmt({ day: 'numeric' })}</b>{fmt({ month: 'short' }).replace('.', '')}</span>
+            <span><span style={s.sub}>Prochaines questions</span><b style={{ fontSize: 13.5, color: 'var(--text)' }}>{dueLabel(nextDue!)}</b></span>
+          </span>
+        )}
+        {next && (
+          <Link prefetch={false} href={next.href} style={s.next}>
+            <span style={s.play}><Play size={14} weight="fill" /></span>
+            <span style={{ minWidth: 0, flex: 1 }}><span style={{ display: 'block', fontSize: 12, color: 'rgba(255,255,255,.65)', fontWeight: 400 }}>En attendant</span>{next.title}</span>
+            <ArrowRight size={14} weight="bold" style={{ flexShrink: 0 }} />
+          </Link>
+        )}
+      </div>
     </div>
   )
 }
 
 const s: Record<string, React.CSSProperties> = {
   hub: { display: 'flex', flexDirection: 'column', gap: '12px', marginTop: 4 },
-  big: { fontFamily: 'var(--font-fraunces), serif', fontSize: 19, lineHeight: 1.3, color: 'var(--text)', margin: 0 },
-  next: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '11px 14px', borderRadius: 12, background: 'var(--tile-bg)', color: 'var(--text)', textDecoration: 'none', fontSize: 14, fontWeight: 600 },
+  big: { display: 'block', fontFamily: 'var(--font-fraunces), serif', fontSize: 19, lineHeight: 1.3, color: 'var(--text)', margin: 0 },
+  next: { flex: '2 1 220px', display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', borderRadius: 14, background: 'linear-gradient(150deg,#0A5A4A,#00332A)', color: '#fff', textDecoration: 'none', fontSize: 14, fontWeight: 600 },
+  play: { width: 32, height: 32, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', background: '#FFD56B', color: '#3A2C00' },
+  due: { flex: '1 1 180px', display: 'flex', alignItems: 'center', gap: 11, padding: '11px 14px', borderRadius: 14, background: 'var(--tile-bg)' },
+  dueDate: { width: 42, flexShrink: 0, textAlign: 'center', borderRadius: 10, padding: '4px 0', background: 'var(--surface)', fontSize: 10.5, color: 'var(--accent-text)' },
+  dueDay: { display: 'block', fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 18, lineHeight: 1.1 },
+  ringTxt: { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: 19, color: 'var(--accent-text)' },
   card: { background: 'var(--surface)', border: '1px solid var(--line-soft)', borderRadius: 'var(--card-radius)', padding: 'var(--card-pad)', display: 'flex', flexDirection: 'column', gap: '12px' },
   head: { display: 'flex', gap: '12px', alignItems: 'center' },
   ico: { width: '36px', height: '36px', borderRadius: '11px', background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'grid', placeItems: 'center', flexShrink: 0 },

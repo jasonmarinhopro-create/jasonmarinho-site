@@ -6,10 +6,10 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowRight, ArrowUpRight, Check, Broom, Camera, Wrench, FacebookLogo, GoogleLogo, CalendarCheck, UploadSimple, Signature, Wallet, ShieldCheck, IdentificationCard } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, ArrowUpRight, Check, Broom, Camera, Wrench, FacebookLogo, GoogleLogo, CalendarCheck, UploadSimple, Scales, Globe, MapPin, TrendUp, Newspaper, Signature, Wallet, ShieldCheck, IdentificationCard } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { CountUp } from './admin/HubClient'
-import { WeekLanes, MonthColumns } from './HostHubClient'
+import { WeekLanes, MonthColumns, type QuickAdd } from './HostHubClient'
 import MesPlateformesWidget from './MesPlateformesWidget'
 import type { WeekRow } from '@/lib/home/host-hub'
 
@@ -38,43 +38,79 @@ function shortDate(iso: string | null): string {
   return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
 }
 
+const NEWS_CATEGORY: Record<string, string> = {
+  reglementation: 'Réglementation', fiscalite: 'Fiscalité', juridique: 'Juridique', plateformes: 'Plateformes',
+  marche: 'Marché', outils: 'Outils', gites: 'Gîtes et meublés', 'chambres-hotes': 'Chambres d\u2019hôtes',
+  conciergerie: 'Conciergeries', 'reservation-directe': 'Réservation directe', communes: 'Communes', driing: 'Driing',
+}
+const NEWS_ICON: Record<string, ReactNode> = {
+  reglementation: <Scales size={16} weight="bold" />, juridique: <Scales size={16} weight="bold" />,
+  fiscalite: <Wallet size={16} weight="bold" />, plateformes: <Globe size={16} weight="bold" />,
+  communes: <MapPin size={16} weight="bold" />, marche: <TrendUp size={16} weight="bold" />,
+}
+
 function NewsCard({ news, lastSeen, i }: { news: HomeNews[]; lastSeen: string; i: number }) {
+  const [first, ...rest] = news
+  const dateOf = (n: HomeNews) => n.published_at ?? n.created_at
+  const fresh = (n: HomeNews) => (dateOf(n) ?? '') > lastSeen
   return (
     <section className="hh-c hh-a-news hh-link" style={{ ['--i' as string]: i }}>
       <Link href="/dashboard/actualites" prefetch={false} className="hh-cover" aria-label="S’informer : toutes les actualités" />
       <Lab>S&apos;informer</Lab>
-      {news.length === 0 ? (
+      {!first ? (
         <p className="hh-note">Les nouveautés qui comptent pour les hôtes (règles, fiscalité, plateformes) s&apos;affichent ici.</p>
       ) : (
-        <div className="hh-news">
-          {news.map(n => {
-            const date = n.published_at ?? n.created_at
-            const fresh = (date ?? '') > lastSeen
-            return (
-              <Link key={n.id} href={`/dashboard/actualites#actu-${n.id}`} prefetch={false} className="hh-int">
-                <small>{shortDate(date)}{fresh && <b>Nouveau</b>}</small>{n.title}
-              </Link>
-            )
-          })}
-        </div>
+        <>
+          <Link href={`/dashboard/actualites#actu-${first.id}`} prefetch={false} className="hh-int hh-une">
+            <span className="hh-une-top">
+              <span className="hh-une-ic">{NEWS_ICON[first.category ?? ''] ?? <Newspaper size={16} weight="bold" />}</span>
+              {NEWS_CATEGORY[first.category ?? ''] ?? 'Actualité'} · {shortDate(dateOf(first))}
+              {fresh(first) && <b>Nouveau</b>}
+            </span>
+            <strong>{first.title}</strong>
+            <span className="hh-une-go">Lire <ArrowRight size={12} weight="bold" /></span>
+          </Link>
+          <div className="hh-news">
+            {rest.map(n => {
+              const d = new Date(dateOf(n) ?? Date.now())
+              return (
+                <Link key={n.id} href={`/dashboard/actualites#actu-${n.id}`} prefetch={false} className="hh-int">
+                  <span className="hh-date-t">
+                    <strong>{d.toLocaleDateString('fr-FR', { day: 'numeric', timeZone: 'Europe/Paris' })}</strong>
+                    {d.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'Europe/Paris' }).replace('.', '')}
+                  </span>
+                  <span className="hh-tx">{n.title}<small>{NEWS_CATEGORY[n.category ?? ''] ?? 'Actualité'}{fresh(n) ? ' · Nouveau' : ''}</small></span>
+                </Link>
+              )
+            })}
+          </div>
+        </>
       )}
     </section>
   )
 }
 
 function ProCard({ i }: { i: number }) {
+  const trades = [
+    { metier: 'menage', title: 'Ménage et linge', hint: 'Entre deux voyageurs', icon: <Broom size={18} weight="duotone" /> },
+    { metier: 'photographe', title: 'Photo et vidéo', hint: 'Des photos qui font réserver', icon: <Camera size={18} weight="duotone" /> },
+    { metier: 'depannage', title: 'Dépannage', hint: 'Plomberie, serrure, électricité', icon: <Wrench size={18} weight="duotone" /> },
+  ]
   return (
-    <a href={PRO_URL} target="_blank" rel="noopener noreferrer" className="hh-c hh-a-pro" style={{ ['--i' as string]: i }}>
-      <Lab>Trouver un pro</Lab>
-      <div className="hh-ct">Un pro pour ton logement</div>
-      <p className="hh-note">Décris ton besoin, les pros de ton secteur te répondent.</p>
-      <div className="hh-chips">
-        <span className="hh-chip"><Broom size={13} weight="bold" />Ménage et linge</span>
-        <span className="hh-chip"><Camera size={13} weight="bold" />Photo et vidéo</span>
-        <span className="hh-chip"><Wrench size={13} weight="bold" />Dépannage</span>
+    <section className="hh-c hh-a-pro" style={{ ['--i' as string]: i }}>
+      <Lab go={false}>Trouver un pro</Lab>
+      <div className="hh-ct">Qui peut t&apos;aider ?</div>
+      <div className="hh-trades">
+        {trades.map(t => (
+          <a key={t.metier} href={`${PRO_URL}&metier=${t.metier}`} target="_blank" rel="noopener noreferrer">
+            <span className="hh-trade-ic">{t.icon}</span>
+            <span className="hh-tx">{t.title}<small>{t.hint}</small></span>
+            <ArrowUpRight size={14} weight="bold" className="hh-trade-go" />
+          </a>
+        ))}
       </div>
-      <span className="hh-cta l">Faire une demande <ArrowUpRight size={13} weight="bold" /></span>
-    </a>
+      <p className="hh-small">Ta demande part aux pros de ton secteur.</p>
+    </section>
   )
 }
 
@@ -93,9 +129,10 @@ export function HostHub(p: {
   todos: HubTodo[]; todosMore: number
   formation: HubFormation | null; level: { name: string; next: string | null; remaining: number }; suggestions: HubFormation[]
   days: string[]; rows: WeekRow[]; hiddenRows: number; today: string; weekEmpty: boolean
+  quickAdd: QuickAdd
   revision: ReactNode
   news: HomeNews[]; lastSeen: string
-  joinedGroups: number; groupNames: string[]
+  voyageurs: ReactNode
   months: HubMonth[]; yearTotal: number; year: string; bestMonth: string | null
 }) {
   const hasTodo = p.todos.length > 0
@@ -160,8 +197,8 @@ export function HostHub(p: {
       <FormationCard f={p.formation} level={p.level} suggestions={hasTodo ? [] : p.suggestions} i={2} />
 
       <section className="hh-c hh-a-week" style={{ ['--i' as string]: 3 }}>
-        <Lab go={false}>Ma semaine{p.weekEmpty ? '' : ' · survole un séjour pour le détail'}</Lab>
-        <WeekLanes days={p.days} rows={p.rows} today={p.today} />
+        <Lab go={false}>Ma semaine · clique sur un jour pour ajouter ou modifier</Lab>
+        <WeekLanes days={p.days} rows={p.rows} today={p.today} add={p.quickAdd} />
         <div className="hh-legend">
           <span style={{ ['--c' as string]: '#004C3F' }}>réservation directe</span>
           <span style={{ ['--c' as string]: '#2E7A66' }}>Airbnb</span>
@@ -180,21 +217,10 @@ export function HostHub(p: {
 
       <NewsCard news={p.news} lastSeen={p.lastSeen} i={5} />
 
-      <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-c hh-a-voy" style={{ ['--i' as string]: 6 }}>
-        <Lab>Trouver des voyageurs</Lab>
-        <div className="hh-ct">{p.joinedGroups > 0 ? 'Publie tes dates libres' : 'Trouve des voyageurs en direct'}</div>
-        <p className="hh-note">Dans les groupes Facebook de voyageurs, sans commission.</p>
-        {p.joinedGroups > 0 && (
-          <>
-            <div className="hh-faces">
-              {p.groupNames.slice(0, 3).map((n, k) => <span key={k}>{n.replace(/[^A-Za-zÀ-ÿ ]/g, '').trim().slice(0, 2).toUpperCase() || 'G'}</span>)}
-              {p.joinedGroups > 3 && <span>+{p.joinedGroups - 3}</span>}
-            </div>
-            <p className="hh-note" style={{ marginTop: 0 }}>{p.joinedGroups} groupe{pl(p.joinedGroups)} rejoint{pl(p.joinedGroups)}</p>
-          </>
-        )}
-        <span className="hh-cta l">{p.joinedGroups > 0 ? 'Publier mes dates' : 'Découvrir les groupes'}</span>
-      </Link>
+      <section className="hh-c hh-a-voy" style={{ ['--i' as string]: 6 }}>
+        <Lab go={false}>Trouver des voyageurs</Lab>
+        {p.voyageurs}
+      </section>
 
       <ProCard i={7} />
 
@@ -363,14 +389,14 @@ export function NewHostHub(p: {
 
 const HH_CSS = `
 .hh-grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));
- grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy pro pro" "fin fin fin fin"}
-.hh-grid.has-todo{grid-template-areas:"hero hero todo todo" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy pro pro" "fin fin fin fin"}
+ grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy voy pro" "fin fin fin fin"}
+.hh-grid.has-todo{grid-template-areas:"hero hero todo todo" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy voy pro" "fin fin fin fin"}
 .hh-grid.is-new{grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "voy voy pro pro" "news news fin fin"}
 .hh-a-hero{grid-area:hero}.hh-a-todo{grid-area:todo}.hh-a-learn{grid-area:learn}.hh-a-week{grid-area:week}.hh-a-rev{grid-area:rev}
 .hh-a-news{grid-area:news}.hh-a-voy{grid-area:voy}.hh-a-pro{grid-area:pro}.hh-a-fin{grid-area:fin}
 @media (max-width:1100px){
- .hh-grid,.hh-grid.has-todo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "todo todo" "learn learn" "week week" "rev rev" "news news" "voy pro" "fin fin"}
- .hh-grid:not(.has-todo){grid-template-areas:"hero hero" "learn learn" "week week" "rev rev" "news news" "voy pro" "fin fin"}
+ .hh-grid,.hh-grid.has-todo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "todo todo" "learn learn" "week week" "rev rev" "news news" "voy voy" "pro pro" "fin fin"}
+ .hh-grid:not(.has-todo){grid-template-areas:"hero hero" "learn learn" "week week" "rev rev" "news news" "voy voy" "pro pro" "fin fin"}
  .hh-grid.is-new{grid-template-areas:"hero hero" "learn learn" "week week" "voy voy" "pro news" "fin fin"}
 }
 @media (max-width:700px){
@@ -386,6 +412,7 @@ a.hh-c:focus-visible,.hh-cover:focus-visible,.hh-c a:focus-visible,.hh-c button:
 @keyframes hhUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hh-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .hh-int{position:relative;z-index:2}
+.hh-c.hh-a-week{overflow:visible;z-index:3}
 .hh-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;color:var(--text-3)}
 .hh-go{width:26px;height:26px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tile-bg);color:var(--accent-text);transition:background .25s,color .25s,transform .25s}
 a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:var(--panel-bg);transform:rotate(-45deg)}
@@ -454,11 +481,52 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-tr{display:block;height:6px;border-radius:9px;background:var(--tile-bg);margin-top:10px;overflow:hidden;max-width:260px}
 .hh-tr i{background:var(--accent-text)}
 .hh-lvl{margin-top:14px}.hh-lvl:hover{color:var(--accent-text)}
-.hh-news{display:flex;flex-direction:column;margin-top:8px}
-.hh-news a{display:block;padding:10px 0;border-top:1px solid var(--line-soft);color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
+.hh-une{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:16px;border-radius:16px;text-decoration:none;color:#fff;
+ background:radial-gradient(120% 100% at 100% 0%,rgba(255,213,107,.34),transparent 60%),linear-gradient(150deg,#0A5A4A,#00332A);transition:transform .25s}
+.hh-une:hover{transform:translateY(-2px)}
+.hh-une-top{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.75);flex-wrap:wrap}
+.hh-une-top b{color:#3A2C00;background:#FFD56B;padding:1px 7px;border-radius:6px;font-weight:600}
+.hh-une-ic{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);color:#FFD56B}
+.hh-une strong{font-family:var(--font-fraunces),serif;font-weight:400;font-size:18px;line-height:1.3}
+.hh-une-go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#FFD56B}
+.hh-news{display:flex;flex-direction:column;margin-top:6px}
+.hh-news a{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft);color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
 .hh-news a:first-child{border-top:none}.hh-news a:hover{color:var(--accent-text)}
-.hh-news small{display:block;font-size:11.5px;color:var(--text-3);margin-bottom:3px}
-.hh-news small b{color:#7A5A00;background:rgba(255,213,107,.4);padding:1px 6px;border-radius:6px;font-weight:600;margin-left:6px}
+.hh-date-t{width:44px;flex-shrink:0;border-radius:11px;background:var(--tile-bg);color:var(--accent-text);text-align:center;font-size:10.5px;padding:5px 0;text-transform:lowercase}
+.hh-date-t strong{display:block;font-family:var(--font-fraunces),serif;font-weight:400;font-size:18px;line-height:1.1}
+.hh-trades{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.hh-trades a{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;background:var(--tile-bg);color:var(--text);text-decoration:none;font-size:14px;transition:transform .25s,background .25s,color .25s}
+.hh-trades a:hover{transform:translateX(3px);background:#004C3F;color:#fff}
+.hh-trades a:hover small{color:rgba(255,255,255,.72)}
+.hh-trades a:hover .hh-trade-ic{background:#FFD56B;color:#3A2C00}
+.hh-trade-ic{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--panel-bg);color:var(--accent-text);transition:background .25s,color .25s}
+.hh-trade-go{flex-shrink:0;opacity:.6}
+.hh-voyg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;margin-top:12px}
+.hh-how{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:how}
+.hh-how li{counter-increment:how;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text-2)}
+.hh-how li::before{content:counter(how);width:24px;height:24px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(255,213,107,.4);color:#5C4400}
+.hh-post{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hh-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.hh-tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer}
+.hh-tabs button.on{background:#004C3F;border:1px solid #004C3F;color:#fff}
+.hh-area{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.hh-area:focus{outline:2px solid var(--accent-text);outline-offset:1px}
+.hh-free,.hh-groups{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text-3)}
+.hh-free button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent-text) 45%,transparent);background:transparent;color:var(--accent-text);cursor:pointer}
+.hh-free button:hover{background:var(--accent-bg)}
+.hh-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hh-actions .hh-cta{margin-top:0;border:none;font-family:inherit;cursor:pointer}
+.hh-groups a{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 10px;border-radius:999px;background:var(--tile-bg);color:var(--accent-text);font-weight:600;text-decoration:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hh-day{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:transparent;cursor:pointer;padding:0;border-radius:8px}
+.hh-day:hover,.hh-day.on,.hh-day:focus-visible{background:color-mix(in srgb,var(--accent-text) 10%,transparent);color:var(--accent-text)}
+.hh-menu{position:absolute;bottom:calc(100% + 4px);z-index:8;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:14px;background:var(--panel-bg);border:1px solid var(--panel-border);box-shadow:0 18px 40px -16px rgba(0,40,30,.45);white-space:nowrap}
+.hh-menu strong{font-size:12px;color:var(--text-3);padding:2px 8px 6px;font-weight:600}
+.hh-menu button,.hh-menu a{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;padding:8px;border:none;border-radius:9px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer;text-align:left}
+.hh-menu button:hover,.hh-menu a:hover{background:var(--accent-bg);color:var(--accent-text)}
+@media (max-width:700px){
+ .hh-voyg{grid-template-columns:minmax(0,1fr)}
+ .hh-menu{left:auto !important;right:0 !important}
+}
 .hh-faces{display:flex;margin:12px 0 6px}.hh-faces span{width:30px;height:30px;border-radius:50%;border:2px solid var(--panel-bg);margin-left:-8px;background:var(--accent-bg);color:var(--accent-text);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}.hh-faces span:first-child{margin-left:0}
 .hh-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px}
 .hh-et{font-family:var(--font-fraunces),serif;font-weight:400;font-size:19px;line-height:1.25}

@@ -222,6 +222,16 @@ export default function CalendrierView({
     }
   }, [])
 
+  // ?date=AAAA-MM-JJ (semaine de l'Accueil) : ouvre ce mois, ce jour et son panneau
+  useEffect(() => {
+    const d = searchParams?.get('date')
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return
+    setYear(Number(d.slice(0, 4)))
+    setMonth(Number(d.slice(5, 7)) - 1)
+    setSelected(d)
+    setDrawerOpen(true)
+  }, [searchParams])
+
   // Auto-refresh quand l'utilisateur revient sur l'onglet ou la fenêtre.
   // Effet pseudo-realtime : si un nouveau séjour iCal a été synchronisé
   // depuis Airbnb/Booking pendant que l'utilisateur était ailleurs, il

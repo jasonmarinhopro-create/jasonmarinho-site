@@ -12,6 +12,8 @@ import { contractTodos } from '@/lib/contracts/todo'
 import ReviewPrompt from './ReviewPrompt'
 import RevisionCard from '@/components/formations/RevisionCard'
 import { buildRevenueLines, totaux as finTotaux, buildOccupation, occupationMensuelle, canalOf as financeCanal } from '@/lib/finances/engine'
+import FindGuests from './FindGuests'
+import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
 import { weekRows, weekDays, levelFor, barHeights, nextIncome, type StayCanal } from '@/lib/home/host-hub'
 import { HostHub, NewHostHub, type HubFormation, type HubTodo, type HubMonth } from './HostHub'
 import OnboardingTour from './OnboardingTour'
@@ -671,8 +673,12 @@ export default async function DashboardPage() {
     ? buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, in6)
     : await loadHostMenageSlots(supabase, userId, today, in6).catch(() => [])
   const doneToday = new Set((todayMenageItems ?? []).filter(m => m.done).map(m => m.label.trim().toLowerCase()))
+  const hubStays = occupations.map(o => ({ id: o.id, logement: o.logement_nom, arrivee: o.date_arrivee, depart: o.date_depart, label: o.label, canal: o.canal }))
+  // Voyageurs connus, pour ajouter une réservation depuis la semaine
+  const { data: voyageursRaw } = await supabase.from('voyageurs').select('id, prenom, nom, email, telephone').eq('user_id', userId).order('prenom')
+  const quickVoyageurs = (voyageursRaw ?? []) as VoyageurOption[]
   const week = weekRows(
-    occupations.map(o => ({ id: o.id, logement: o.logement_nom, arrivee: o.date_arrivee, depart: o.date_depart, label: o.label, canal: o.canal })),
+    hubStays,
     (logementsAll ?? []).map(l => l.nom ?? '').filter(Boolean),
     weekMenageSlots.map(m => ({ date: m.date, logement: m.logementName, time: m.startTime ?? '', done: m.date === today && doneToday.has(m.logementName.trim().toLowerCase()) })),
     today,
@@ -728,7 +734,14 @@ export default async function DashboardPage() {
           <RevisionCard userId={userId} variant="hub" next={formation ? { title: formation.inProgress ? `Reprendre : ${formation.title}` : `Commencer : ${formation.title}`, href: `/dashboard/formations/${formation.slug}` } : null} />
         </Suspense>}
         news={latestNews} lastSeen={lastSeenNews}
-        joinedGroups={joinedCount} groupNames={joinedGroups.map(g => String(g.name ?? '')).filter(Boolean)}
+        quickAdd={{
+          logements: (logementsAll ?? []).flatMap(l => (l.id && l.nom ? [{ id: l.id, nom: l.nom }] : [])),
+          voyageurs: quickVoyageurs,
+        }}
+        voyageurs={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
+          <FindGuests userId={userId} today={today} stays={hubStays} joinedCount={joinedCount}
+            groups={[...joinedGroups].sort((a, b) => (b.members_count ?? 0) - (a.members_count ?? 0)).slice(0, 3).map(g => ({ name: String(g.name), url: String(g.url) }))} />
+        </Suspense>}
         months={months} yearTotal={revenuYTD} year={yearPfx} bestMonth={best ? MONTHS_FULL[best.m].toLowerCase() : null}
       />
       {/* Demande d'avis Google : une ligne discrète en bas, une fois, dès qu'un contrat est signé */}

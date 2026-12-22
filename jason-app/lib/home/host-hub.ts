@@ -125,3 +125,35 @@ export function nextIncome(lines: Array<{ date: string; brut: number; horsRevenu
     .sort((a, b) => a.date.localeCompare(b.date))[0]
   return next ? { amount: next.brut, date: next.date } : null
 }
+
+/**
+ * Dates libres d'un logement dans les prochains jours, d'après les séjours
+ * connus : périodes d'au moins une nuit, `to` étant le jour du départ.
+ */
+export function freeRanges(
+  stays: Array<{ logement: string | null; arrivee: string; depart: string | null }>,
+  logement: string, today: string, horizon = 45, max = 3,
+): Array<{ from: string; to: string }> {
+  const mine = stays.filter(s => norm(s.logement) === norm(logement))
+  const busy = (d: string) => mine.some(s => s.arrivee <= d && d < (s.depart ?? addDays(s.arrivee, 1)))
+  const out: Array<{ from: string; to: string }> = []
+  let from: string | null = null
+  for (let i = 0; i <= horizon && out.length < max; i++) {
+    const d = addDays(today, i)
+    const free = i < horizon && !busy(d)
+    if (free && !from) from = d
+    if (!free && from) { out.push({ from, to: d }); from = null }
+  }
+  return out
+}
+
+/** « du 3 au 7 janvier » (dates AAAA-MM-JJ) */
+export function rangeLabel(from: string, to: string): string {
+  const fmt = (d: string, month: boolean) => {
+    const dt = new Date(`${d}T12:00:00Z`)
+    const day = dt.getUTCDate()
+    const label = day === 1 ? '1er' : String(day)
+    return month ? `${label} ${dt.toLocaleDateString('fr-FR', { month: 'long', timeZone: 'UTC' })}` : label
+  }
+  return `du ${fmt(from, from.slice(0, 7) !== to.slice(0, 7))} au ${fmt(to, true)}`
+}
