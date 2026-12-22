@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'etat (lecture seule)'
+        description: 'etat (lecture seule), appel, ou boites (test de connexion des boîtes, ne lit aucun e-mail)'
         default: etat
         required: false
       methode: { description: 'appel : GET, POST, PUT, DELETE', default: GET, required: false }
@@ -66,4 +66,13 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
+        if: inputs.operation != 'boites'
         run: python scripts/ovh/mails.py "$OP"
+      - name: Boîtes de l'onglet Mails
+        if: inputs.operation == 'boites'
+        env:
+          MAIL_GUIDHOTE_PASS: ${{ secrets.MAIL_GUIDHOTE_PASS }}
+          MAIL_JASON_PASS: ${{ secrets.MAIL_JASON_PASS }}
+          OUTREACH_SMTP_PASS: ${{ secrets.OUTREACH_SMTP_PASS }}
+          OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
+        run: python scripts/ovh/boites.py
