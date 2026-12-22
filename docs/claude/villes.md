@@ -2,6 +2,8 @@
 
 Partie de la documentation interne (index : CLAUDE.md à la racine). Notes détaillées, dans l'ordre où elles ont été écrites.
 
+- 22/12/2026 : second bloc « Repères locaux » sur les 192 pages ménage, photographe, dépannage (eau, pluie, gel, ensoleillement, catastrophes naturelles, données nationales officielles). Détails et règles : `contenu-local-pages-ville.md`.
+
 ## Pages de ville à un pas de la première page (17/10/2026)
 
 - Demande de Jason : « pousser les pages de ville qui sont presque en première page (places 4 à 20) : contenu local, liens depuis le blog et les guides hôtes ». Relevé : route `/api/ops/seo-chiffres` → `villes_proches` (pages `photographe-lcd-` / `menage-lcd-` / `devenir-hote-airbnb-` en place moyenne 4 à 20, avec leurs 3 premières recherches), annotations « Villes proches … » du workflow « Chiffres d'usage » (GitHub garde 10 annotations par étape : les guides hôtes n'y tiennent pas, ils se lisent dans « A un pas de la 1re page »). Constat du 18/09 au 15/10/2026 : ménage (Cannes 72 affichages place 8, Rennes, Montpellier, Caen, Annecy, La Rochelle, Strasbourg…), photographe (Lyon, Strasbourg, Toulouse, Paris…), guides vus sur « taxe de séjour <ville> » (Strasbourg 151 affichages place 6, Arcachon, Menton, Troyes, La Rochelle, Chamonix, Biarritz).

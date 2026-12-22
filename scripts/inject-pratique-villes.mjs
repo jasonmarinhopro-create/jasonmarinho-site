@@ -50,6 +50,7 @@ for (const [page, p] of Object.entries(PRATIQUE)) {
   const sans = base.replace(RE, '')
   let out
   if (sans.includes('<!-- QUARTIERS:END -->')) out = sans.replace(/<!-- QUARTIERS:END -->\n?/, m => m.endsWith('\n') ? m + bloc(p) : m + '\n' + bloc(p))
+  else if (sans.includes('<!-- REPERES:START -->')) out = sans.replace('<!-- REPERES:START -->', bloc(p) + '<!-- REPERES:START -->')
   else if (sans.includes('<!-- CHIFFRES-VILLE:START -->')) out = sans.replace('<!-- CHIFFRES-VILLE:START -->', bloc(p) + '<!-- CHIFFRES-VILLE:START -->')
   else throw new Error(`Point d'insertion introuvable : ${page}`)
   if (out === html) continue
