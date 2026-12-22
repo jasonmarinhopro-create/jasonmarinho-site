@@ -21,6 +21,7 @@ import 'server-only'
 import nodemailer, { type Transporter } from 'nodemailer'
 import { ImapFlow, type MessageStructureObject } from 'imapflow'
 import { bouncedAddresses, classifyReply, isBounceSender, matchReply, messageIdsOf } from './engine'
+import { replyExcerpt } from './relance'
 
 export interface OutreachConfig {
   smtpHost: string
@@ -122,6 +123,8 @@ export interface InboxScan {
   folders: string[]
   /** Nature des réponses courtes (« stop » = opposition, « non » = pas intéressé), par adresse du contact */
   kinds: Map<string, 'stop' | 'non' | 'reponse'>
+  /** Extrait de la dernière réponse lue (texte nouveau, sans la citation) et son objet, par adresse du contact */
+  texts: Map<string, { text: string; subject: string; at: Date }>
 }
 
 /** Première partie texte d'un message (texte brut de préférence, sinon HTML). */
@@ -165,7 +168,7 @@ async function replyText(client: ImapFlow, uid: number): Promise<string> {
  */
 export async function scanInbox(
   cfg: OutreachConfig, since: Date, known: Set<string>,
-  opts: { byThread?: Map<string, string>; byDomain?: Map<string, string>; max?: number } = {},
+  opts: { byThread?: Map<string, string>; byDomain?: Map<string, string>; max?: number; maxTexts?: number } = {},
 ): Promise<InboxScan> {
   const byThread = opts.byThread ?? new Map<string, string>()
   const byDomain = opts.byDomain ?? new Map<string, string>()
@@ -179,6 +182,7 @@ export async function scanInbox(
   })
   const replies = new Map<string, Date>()
   const kinds = new Map<string, 'stop' | 'non' | 'reponse'>()
+  const texts = new Map<string, { text: string; subject: string; at: Date }>()
   const bounces = new Set<string>()
   const matchedBy = { adresse: 0, fil: 0, domaine: 0 }
   let unmatched = 0
@@ -196,7 +200,7 @@ export async function scanInbox(
       const lock = await client.getMailboxLock(folder)
       try {
         const bounceUids: number[] = []
-        const replyUids: Array<{ uid: number; email: string }> = []
+        const replyUids: Array<{ uid: number; email: string; subject: string; at: Date }> = []
         for await (const msg of client.fetch({ since }, { uid: true, envelope: true, internalDate: true, headers: ['auto-submitted', 'x-autoreply', 'x-autorespond', 'precedence', 'in-reply-to', 'references'] })) {
           if (++scanned > max) break
           const fromObj = msg.envelope?.from?.[0]
@@ -220,13 +224,17 @@ export async function scanInbox(
           }
           const when = msg.internalDate instanceof Date ? msg.internalDate : new Date()
           if (!replies.has(match.email)) { replies.set(match.email, when); matchedBy[match.how]++ }
-          replyUids.push({ uid: msg.uid, email: match.email })
+          replyUids.push({ uid: msg.uid, email: match.email, subject: msg.envelope?.subject ?? '', at: when })
         }
         // Texte des réponses (30 au plus par dossier) : « stop » l'emporte sur tout le reste
-        for (const r of replyUids.slice(0, 30)) {
+        // Les plus récentes d'abord (les relances du même contact gardent sa dernière réponse)
+        for (const r of replyUids.slice(-(opts.maxTexts ?? 30)).reverse()) {
           if (kinds.get(r.email) === 'stop') continue
+          const raw = await replyText(client, r.uid)
+          const excerpt = replyExcerpt(raw)
+          if (excerpt && !texts.has(r.email)) texts.set(r.email, { text: excerpt, subject: r.subject.slice(0, 200), at: r.at })
           // Plusieurs messages du même contact : « stop » l'emporte, puis une vraie réponse, puis « non »
-          const kind = classifyReply(await replyText(client, r.uid))
+          const kind = classifyReply(raw)
           const prev = kinds.get(r.email)
           if (kind === 'stop' || !prev || (prev === 'non' && kind === 'reponse')) kinds.set(r.email, kind)
         }
@@ -243,5 +251,5 @@ export async function scanInbox(
   } finally {
     await client.logout().catch(() => null)
   }
-  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds }
+  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds, texts }
 }

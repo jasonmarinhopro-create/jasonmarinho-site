@@ -408,13 +408,13 @@ export async function sendTestEmail(subject: string, body: string): Promise<Res<
 }
 
 export async function contactHistory(contactId: string): Promise<Res<{
-  sends: Array<{ subject: string; sent_at: string; status: string; error: string | null; sequence_id: string | null }>
+  sends: Array<{ id: string; subject: string; sent_at: string; status: string; error: string | null; sequence_id: string | null }>
   enrollments: Array<{ sequence_id: string; status: string; stop_reason: string | null; next_step: number; next_send_on: string | null; loop_count: number }>
 }>> {
   return wrap(async () => {
     const db = await requireAdmin()
     const [{ data: sends }, { data: enrollments }] = await Promise.all([
-      db.from('outreach_sends').select('subject, sent_at, status, error, sequence_id').eq('contact_id', contactId).order('sent_at', { ascending: false }).limit(30),
+      db.from('outreach_sends').select('id, subject, sent_at, status, error, sequence_id').eq('contact_id', contactId).order('sent_at', { ascending: false }).limit(30),
       db.from('outreach_enrollments').select('sequence_id, status, stop_reason, next_step, next_send_on, loop_count').eq('contact_id', contactId).order('created_at', { ascending: false }),
     ])
     return { sends: sends ?? [], enrollments: enrollments ?? [] }
@@ -428,5 +428,44 @@ export async function sentEmailPreview(sendId: string): Promise<Res<NonNullable<
     const mail = await renderSentEmail(db, sendId)
     if (!mail) throw new Error('Envoi introuvable.')
     return mail
+  })
+}
+
+// ─── Liens vers guidhote.fr (backlinks, 22/12/2026) ─────────────────────────
+// Suivi seulement : aucun e-mail n'est envoyé d'ici, Jason écrit depuis sa boîte.
+
+const LIEN_STATUTS = ['a_contacter', 'contacte', 'a_repondu', 'lien_obtenu', 'refuse', 'ecarte'] as const
+type LienStatut = typeof LIEN_STATUTS[number]
+const clip = (v: unknown, n: number) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null
+
+export async function saveBacklink(input: { id: string; statut?: LienStatut; notes?: string | null; lien_url?: string | null }): Promise<Res> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    const patch: Record<string, unknown> = { updated_at: new Date().toISOString() }
+    if (input.statut) {
+      if (!LIEN_STATUTS.includes(input.statut)) throw new Error('Statut inconnu.')
+      patch.statut = input.statut
+      if (input.statut === 'contacte') patch.contacte_le = parisToday()
+    }
+    if (input.notes !== undefined) patch.notes = clip(input.notes, 2000)
+    if (input.lien_url !== undefined) patch.lien_url = clip(input.lien_url, 500)
+    const { error } = await db.from('backlink_cibles').update(patch).eq('id', input.id)
+    if (error) throw new Error(error.message)
+    revalidatePath(PATH)
+  })
+}
+
+export async function addBacklink(input: { nom: string; domaine: string; url?: string; email?: string; angle?: string; categorie?: string }): Promise<Res<{ id: string }>> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    const domaine = (input.domaine || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '')
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domaine)) throw new Error('Domaine invalide (ex. exemple.fr).')
+    const nom = clip(input.nom, 120) ?? domaine
+    const email = clip(input.email, 200)
+    if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) throw new Error('E-mail invalide.')
+    const { data, error } = await db.from('backlink_cibles').insert({ nom, domaine, url: clip(input.url, 500), email, angle: clip(input.angle, 500), categorie: clip(input.categorie, 40) ?? 'autre' }).select('id').single()
+    if (error) throw new Error(/duplicate|unique/i.test(error.message) ? 'Ce site est déjà dans la liste.' : error.message)
+    revalidatePath(PATH)
+    return { id: data.id as string }
   })
 }

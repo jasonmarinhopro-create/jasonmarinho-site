@@ -27,8 +27,10 @@ export interface Chemin {
   aContacter: number
   /** Ont reçu au moins un e-mail (ou sont plus loin dans le chemin) */
   contactes: number
-  /** Ont répondu, quelle que soit la suite */
+  /** Ont vraiment répondu (ni « stop », ni « non merci ») : A répondu, Intéressé, Inscrit, Client */
   repondu: number
+  /** Ont répondu « non merci » (Pas intéressé avec une réponse) */
+  nonMerci: number
   /** Fiche créée (Inscrit) ou client */
   gagnes: number
   clients: number
@@ -41,13 +43,15 @@ const APRES_CONTACT: Stage[] = ['contacte', 'a_repondu', 'interesse', 'inscrit',
 const A_REPONDU: Stage[] = ['a_repondu', 'interesse', 'inscrit', 'client']
 
 export function chemin(contacts: ContactLite[], metier: Metier): Chemin {
-  const c: Chemin = { aTrouver: 0, aContacter: 0, contactes: 0, repondu: 0, gagnes: 0, clients: 0, desinscrits: 0, sansSuite: 0 }
+  const c: Chemin = { aTrouver: 0, aContacter: 0, contactes: 0, repondu: 0, nonMerci: 0, gagnes: 0, clients: 0, desinscrits: 0, sansSuite: 0 }
   for (const x of contacts) {
     if (x.audience !== metier) continue
     if (x.stage === 'a_trouver') c.aTrouver++
     if (x.stage === 'a_contacter') c.aContacter++
     if (x.last_contacted_at || APRES_CONTACT.includes(x.stage)) c.contactes++
-    if (x.replied_at || A_REPONDU.includes(x.stage)) c.repondu++
+    // Un « stop » ou un « non merci » écrit aussi replied_at : ce n'est pas une réponse (revue du 22/12/2026)
+    if (A_REPONDU.includes(x.stage)) c.repondu++
+    if (x.stage === 'pas_interesse' && x.replied_at) c.nonMerci++
     if (x.stage === 'inscrit' || x.stage === 'client') c.gagnes++
     if (x.stage === 'client') c.clients++
     if (x.stage === 'desinscrit') c.desinscrits++
@@ -107,7 +111,7 @@ export function etatGeneral(i: EtatInput): { niveau: Niveau; titre: string; deta
   return { niveau: 'ok', titre: 'Tout fonctionne', detail: `${partis}, ${erreurs}.` }
 }
 
-export type Cible = 'contacts_repondu' | 'sources' | 'sequences' | 'fiches' | 'envoi'
+export type Cible = 'reponses' | 'liens' | 'sources' | 'sequences' | 'fiches' | 'envoi'
 export interface Conseil {
   id: string
   niveau: 'premier' | 'ensuite' | 'decision' | 'info'
@@ -124,6 +128,8 @@ export interface ConseilsInput {
   paused: boolean
   /** null : migration des fiches absente */
   fiches: { visibles: number; revendiquees: number; sequencesActives: boolean } | null
+  /** Sites pour les liens (onglet Liens), null : migration 221 absente */
+  liens?: { aContacter: number; contactes: number; obtenus: number } | null
 }
 
 const nb = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')
@@ -137,17 +143,17 @@ export function conseils(i: ConseilsInput): Conseil[] {
   if (!i.configured) out.push({ id: 'boite', niveau: 'premier', titre: 'Branche la boîte d’envoi', texte: 'Sans elle, aucun e-mail ne part : contacts et séquences attendent.', action: { label: 'Envois et boîte', cible: 'envoi' } })
   else if (i.paused) out.push({ id: 'pause', niveau: 'premier', titre: 'Les envois sont en pause', texte: 'Plus aucune relance ne part. Lève la pause quand tu veux reprendre.', action: { label: 'Envois et boîte', cible: 'envoi' } })
 
-  // 1. Des gens ont répondu sans aller plus loin : c'est là que se gagnent les clients
-  const suite = [...ms].sort((a, b) => b.c.sansSuite - a.c.sansSuite)[0]
-  if (suite && suite.c.sansSuite >= 3) {
-    const lab = METIER_LABEL[suite.m]
+  // 1. Des gens ont répondu sans aller plus loin : c'est là que se gagnent les clients (un conseil par métier)
+  const suites = [...ms].filter(x => x.c.sansSuite >= 3).sort((a, b) => b.c.sansSuite - a.c.sansSuite)
+  suites.forEach((x, k) => {
+    const lab = METIER_LABEL[x.m]
     out.push({
-      id: 'suite', niveau: 'premier',
-      titre: `Rappelle les ${suite.c.sansSuite} ${lab.pluriel} qui t'ont répondu`,
-      texte: `${plur(suite.c.repondu, 'réponse')}, ${plur(suite.c.gagnes, 'fiche ou client', 'fiches ou clients')} : le blocage n'est pas l'envoi, c'est la suite. Un appel ou un e-mail perso convertit mieux qu'une relance automatique.`,
-      action: { label: `Voir les ${suite.c.sansSuite} contacts`, cible: 'contacts_repondu', metier: suite.m },
+      id: `suite-${x.m}`, niveau: k === 0 ? 'premier' : 'ensuite',
+      titre: `Réponds aux ${x.c.sansSuite} ${lab.pluriel} qui t'ont répondu`,
+      texte: `${plur(x.c.repondu, 'réponse')}, ${plur(x.c.gagnes, 'fiche ou client', 'fiches ou clients')} : le blocage n'est pas l'envoi, c'est la suite. Pour chacun, je te montre ce qu'il a reçu, sa réponse et une relance prête à envoyer.`,
+      action: { label: 'Voir les réponses', cible: 'reponses', metier: x.m },
     })
-  }
+  })
 
   // 2. Réserve basse : d'abord le métier qui répond le mieux
   const meilleur = Math.max(0, ...ms.map(x => x.taux ?? 0))
@@ -180,7 +186,12 @@ export function conseils(i: ConseilsInput): Conseil[] {
       : { id: 'fiches', niveau: 'decision', titre: `${plur(i.fiches.visibles, 'fiche prête', 'fiches prêtes')}, e-mails en pause`, texte: `${plur(i.fiches.revendiquees, 'fiche revendiquée', 'fiches revendiquées')} sans aucun e-mail. Ce sont des pros déjà visibles sur le site : le message est plus simple à accepter qu'une prospection classique. Rien ne part sans ton accord.`, action: { label: 'Relire les e-mails', cible: 'sequences' } })
   }
 
-  // 5. Rappels
+  // 5. Liens vers guidhote.fr : quelques e-mails par semaine, écrits par Jason
+  if (i.liens && i.liens.aContacter > 0) {
+    out.push({ id: 'liens', niveau: i.liens.contactes ? 'info' : 'ensuite', titre: `${plur(i.liens.aContacter, 'site')} à contacter pour des liens`, texte: `L'autorité de guidhote.fr est à 0 : chaque lien d'un site du même univers aide Google à te faire confiance. ${i.liens.obtenus ? `${plur(i.liens.obtenus, 'lien obtenu', 'liens obtenus')} pour l'instant. ` : ''}Trois ou quatre e-mails par semaine suffisent, un e-mail prêt t'attend pour chaque site.`, action: { label: 'Ouvrir les liens', cible: 'liens' } })
+  }
+
+  // 6. Rappels
   if (i.configured && i.cap >= i.ceiling) {
     out.push({ id: 'plafond', niveau: 'info', titre: `Ne monte pas au-dessus de ${i.ceiling}`, texte: `La boîte Hostinger compte tes propres messages dans ses ${BOITE_PAR_JOUR} par jour. Pour envoyer plus, il faudrait un 2e domaine avec 2 ou 3 boîtes (payant, à décider).` })
   }

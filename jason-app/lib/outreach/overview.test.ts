@@ -3,7 +3,7 @@ import { chemin, conseils, etatGeneral, raisonPlafond, pct, type ContactLite, ty
 import type { Stage } from './engine'
 
 const c = (audience: ContactLite['audience'], stage: Stage, extra: Partial<ContactLite> = {}): ContactLite => ({ audience, stage, last_contacted_at: null, replied_at: null, ...extra })
-const ch = (p: Partial<Chemin>): Chemin => ({ aTrouver: 0, aContacter: 0, contactes: 0, repondu: 0, gagnes: 0, clients: 0, desinscrits: 0, sansSuite: 0, ...p })
+const ch = (p: Partial<Chemin>): Chemin => ({ aTrouver: 0, aContacter: 0, contactes: 0, repondu: 0, nonMerci: 0, gagnes: 0, clients: 0, desinscrits: 0, sansSuite: 0, ...p })
 // Chiffres de Jason au 22/12/2026
 const chemins = {
   photographe: ch({ aContacter: 1493, contactes: 257, repondu: 25, gagnes: 1, clients: 1, desinscrits: 13, sansSuite: 24 }),
@@ -18,11 +18,11 @@ describe('chemin', () => {
       c('photographe', 'contacte', { last_contacted_at: 'x' }),
       c('photographe', 'a_repondu', { last_contacted_at: 'x', replied_at: 'y' }),
       c('photographe', 'client', { last_contacted_at: 'x', replied_at: 'y' }),
-      c('photographe', 'desinscrit', { last_contacted_at: 'x' }),
+      c('photographe', 'desinscrit', { last_contacted_at: 'x', replied_at: 'y' }),
       c('photographe', 'pas_interesse', { last_contacted_at: 'x', replied_at: 'y' }),
       c('menage', 'contacte'), c('hote', 'contacte'),
     ], 'photographe')
-    expect(r).toEqual({ aTrouver: 1, aContacter: 1, contactes: 5, repondu: 3, gagnes: 1, clients: 1, desinscrits: 1, sansSuite: 1 })
+    expect(r).toEqual({ aTrouver: 1, aContacter: 1, contactes: 5, repondu: 2, nonMerci: 1, gagnes: 1, clients: 1, desinscrits: 1, sansSuite: 1 })
   })
   it('pct', () => { expect(pct(25, 257)).toBe(10); expect(pct(1, 0)).toBeNull() })
 })
@@ -51,9 +51,10 @@ describe('conseils', () => {
   const list = conseils({ chemins, cap: 50, ceiling: 50, configured: true, paused: false, fiches: { visibles: 119, revendiquees: 1, sequencesActives: false } })
   const ids = list.map(x => x.id)
   it('relance des réponses sans suite, sur le métier qui en a le plus', () => {
-    const s = list.find(x => x.id === 'suite')!
+    const s = list.find(x => x.id === 'suite-photographe')!
     expect(s.niveau).toBe('premier')
     expect(s.titre).toContain('24 photographes')
+    expect(list.find(x => x.id === 'suite-menage')!.niveau).toBe('ensuite')
     expect(s.action?.metier).toBe('photographe')
   })
   it('réserve dépannage en premier (meilleur taux, réserve basse)', () => {

@@ -51,6 +51,9 @@ export interface ContactRow {
   replied_at: string | null
   created_at: string
   active_sequence_id: string | null
+  /** Extrait de la dernière réponse et son objet (migration 221) */
+  reply_excerpt?: string | null
+  reply_subject?: string | null
 }
 export interface SendRow { id: string; contact_id: string | null; sequence_id: string | null; step_position: number | null; email: string; subject: string; status: 'envoye' | 'erreur'; error: string | null; sent_at: string }
 export interface Stats { sentToday: number; sent7: number; sent30: number; errors7: number; replies30: number; contacted30: number }
@@ -118,4 +121,12 @@ export const ui: Record<string, React.CSSProperties> = {
 export function stagePill(stage: Stage): React.CSSProperties {
   const c = STAGE_COLOR[stage]
   return { ...ui.pill, color: c, borderColor: tint(c, 35), background: tint(c, 10) }
+}
+
+/** Site visé pour un lien vers guidhote.fr (table backlink_cibles, migration 221) */
+export interface BacklinkRow {
+  id: string; nom: string; domaine: string; url: string | null; categorie: string; angle: string | null
+  email: string | null; contact_url: string | null; dr: number | null
+  statut: 'a_contacter' | 'contacte' | 'a_repondu' | 'lien_obtenu' | 'refuse' | 'ecarte'
+  lien_url: string | null; notes: string | null; contacte_le: string | null; relance_le: string | null
 }

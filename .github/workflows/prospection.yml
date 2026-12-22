@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, boite (relire 14 jours de réponses), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées), fiches_* (fiches non revendiquées : etat, essai = import à blanc, importer, preparer = inscription dans la séquence en pause, rien envoyé)'
+        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, boite (relire 60 jours de réponses et garder leur texte), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées), fiches_* (fiches non revendiquées : etat, essai = import à blanc, importer, preparer = inscription dans la séquence en pause, rien envoyé)'
         required: true
         default: etat
         type: choice
@@ -96,7 +96,7 @@ jobs:
             envoyer)
               call '{"op":"run"}' | jq . ;;
             boite)
-              r=$(call '{"op":"boite","jours":14}'); echo "$r" | jq .
+              r=$(call '{"op":"boite","jours":60}'); echo "$r" | jq .
               echo "::notice title=Boîte relue::$(echo "$r" | jq -c .)" ;;
             synchroniser_textes)
               r=$(call '{"op":"sync_playbook"}'); echo "$r" | jq .

@@ -8,9 +8,8 @@
 // Données chargées par page.tsx (service role après vérification du rôle admin).
 
 import { useState } from 'react'
-import { SquaresFour, AddressBook, Gear, PaperPlaneTilt, SealCheck, CheckCircle, WarningCircle, XCircle, EnvelopeSimple, Lightning, MagnifyingGlass } from '@phosphor-icons/react/dist/ssr'
+import { SquaresFour, AddressBook, Gear, PaperPlaneTilt, SealCheck, CheckCircle, WarningCircle, XCircle, EnvelopeSimple, Lightning, MagnifyingGlass, LinkSimple } from '@phosphor-icons/react/dist/ssr'
 import { etatGeneral, METIERS, METIER_LABEL, type Cible, type Metier } from '@/lib/outreach/overview'
-import type { Stage } from '@/lib/outreach/engine'
 import SequencesTab from './SequencesTab'
 import ContactsTab from './ContactsTab'
 import SourcesTab from './SourcesTab'
@@ -18,10 +17,12 @@ import SettingsTab from './SettingsTab'
 import EnvoisTab from './EnvoisTab'
 import FichesTab from './FichesTab'
 import OverviewTab from './OverviewTab'
+import RepliesPanel from './RepliesPanel'
+import BacklinksTab from './BacklinksTab'
 import type { FichesAdmin } from '@/lib/revendication/service'
-import type { ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
+import type { BacklinkRow, ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
 
-type Tab = 'apercu' | 'fiches' | 'envois' | 'contacts' | 'reglages'
+type Tab = 'apercu' | 'fiches' | 'envois' | 'contacts' | 'liens' | 'reglages'
 type SubTab = 'envoi' | 'sequences' | 'sources'
 
 const TABS: Array<{ key: Tab; label: string; Icon: React.ElementType }> = [
@@ -29,6 +30,7 @@ const TABS: Array<{ key: Tab; label: string; Icon: React.ElementType }> = [
   { key: 'fiches', label: 'Fiches à revendiquer', Icon: SealCheck },
   { key: 'envois', label: 'Envois', Icon: PaperPlaneTilt },
   { key: 'contacts', label: 'Contacts', Icon: AddressBook },
+  { key: 'liens', label: 'Liens', Icon: LinkSimple },
   { key: 'reglages', label: 'Réglages', Icon: Gear },
 ]
 const SUBS: Array<{ key: SubTab; label: string; Icon: React.ElementType; sub: string }> = [
@@ -38,16 +40,18 @@ const SUBS: Array<{ key: SubTab; label: string; Icon: React.ElementType; sub: st
 ]
 /** Onglets où « Tous les métiers » a un sens ; ailleurs on travaille sur un métier à la fois. */
 const TOUS_OK: Tab[] = ['apercu', 'fiches', 'envois']
+/** Onglets sans métier (sites pour les liens) */
+const SANS_METIER: Tab[] = ['liens']
 
-export default function ProspectionView({ sequences, contacts, settings, config, today, sends = [], fiches = null, stats }: {
-  sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; today: string; sends?: SendRow[]; fiches?: FichesAdmin | null; stats: Stats
+export default function ProspectionView({ sequences, contacts, settings, config, today, sends = [], fiches = null, stats, backlinks = null }: {
+  sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; today: string; sends?: SendRow[]; fiches?: FichesAdmin | null; stats: Stats; backlinks?: BacklinkRow[] | null
 }) {
   const [tab, setTab] = useState<Tab>('apercu')
   const [sub, setSub] = useState<SubTab>('envoi')
   const [metier, setMetier] = useState<Metier | 'tous'>('tous')
   const [dernier, setDernier] = useState<Metier>('photographe')
-  // Lien d'un conseil vers les contacts d'une étape : la clé force un nouvel affichage
-  const [focus, setFocus] = useState<{ stage: Stage; n: number } | null>(null)
+  // Lien d'un conseil vers les réponses à traiter : ouvre la première
+  const [focusReplies, setFocusReplies] = useState(false)
 
   const tousOk = TOUS_OK.includes(tab)
   const actif: Metier = metier === 'tous' ? dernier : metier
@@ -55,7 +59,8 @@ export default function ProspectionView({ sequences, contacts, settings, config,
 
   function go(cible: Cible, m?: Metier) {
     if (m) choisir(m)
-    if (cible === 'contacts_repondu') { setFocus({ stage: 'a_repondu', n: Date.now() }); setTab('contacts') }
+    if (cible === 'reponses') { setFocusReplies(true); setTab('contacts') }
+    else if (cible === 'liens') setTab('liens')
     else if (cible === 'fiches') setTab('fiches')
     else { setSub(cible === 'sources' ? 'sources' : cible === 'sequences' ? 'sequences' : 'envoi'); setTab('reglages') }
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -88,28 +93,30 @@ export default function ProspectionView({ sequences, contacts, settings, config,
             {TABS.map(t => {
               const on = tab === t.key
               return (
-                <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => setTab(t.key)} style={{ ...s.tab, ...(on ? s.tabOn : {}) }}>
+                <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => { setTab(t.key); setFocusReplies(false) }} style={{ ...s.tab, ...(on ? s.tabOn : {}) }}>
                   <t.Icon size={15} weight={on ? 'fill' : 'bold'} /> {t.label}
                   {t.key === 'fiches' && visibles > 0 && <span style={s.n}>{visibles}</span>}
                 </button>
               )
             })}
           </div>
-          <div style={s.chips} role="radiogroup" aria-label="Métier">
+          {!SANS_METIER.includes(tab) && <div style={s.chips} role="radiogroup" aria-label="Métier">
             <span style={{ fontSize: 12, color: 'var(--text-3)', marginRight: 2 }}>Métier</span>
             {tousOk && <button type="button" role="radio" aria-checked={metier === 'tous'} onClick={() => choisir('tous')} style={{ ...s.chip, ...(metier === 'tous' ? s.chipOn : {}) }}>Tous</button>}
             {METIERS.map(m => {
               const on = tousOk ? metier === m : actif === m
               return <button key={m} type="button" role="radio" aria-checked={on} onClick={() => choisir(m)} style={{ ...s.chip, ...(on ? s.chipOn : {}) }}>{METIER_LABEL[m].court}</button>
             })}
-          </div>
+          </div>}
         </div>
       </section>
 
-      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} />}
-      {tab === 'fiches' && <FichesTab audience={metier} data={fiches} />}
+      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} backlinks={backlinks} />}
+      {tab === 'fiches' && <FichesTab audience={metier} data={fiches} contacts={contacts} />}
       {tab === 'envois' && <EnvoisTab audience={metier} sends={sends} contacts={contacts} sequences={sequences} dailyCap={settings.daily_cap} />}
-      {tab === 'contacts' && <ContactsTab key={focus?.n ?? 0} audience={actif} contacts={contacts} sequences={sequences} today={today} initialStage={focus?.stage} />}
+      {tab === 'contacts' && <RepliesPanel audience={actif} contacts={contacts} openFirst={focusReplies} />}
+      {tab === 'contacts' && <ContactsTab audience={actif} contacts={contacts} sequences={sequences} today={today} />}
+      {tab === 'liens' && <BacklinksTab rows={backlinks} />}
       {tab === 'reglages' && (
         <>
           <section className="jm-block" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 16px' }}>

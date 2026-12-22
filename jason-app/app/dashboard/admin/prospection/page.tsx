@@ -8,7 +8,7 @@ import { loadSettings, warmupStats, warmupStatsFrom } from '@/lib/outreach/servi
 import { decideWarmup, WARMUP, type WarmupStats } from '@/lib/outreach/warmup'
 import ProspectionScreen from './ProspectionScreen'
 import { fichesAdmin } from '@/lib/revendication/service'
-import type { ContactRow, SendRow, SequenceRow, SettingsRow, Stats, StepRow, WarmupView } from './shared'
+import type { BacklinkRow, ContactRow, SendRow, SequenceRow, SettingsRow, Stats, StepRow, WarmupView } from './shared'
 
 const SEQ_COLS = 'id, nom, audience, description, trigger, trigger_stage, enabled, stop_on_reply, repeat_after_days, max_repeats, then_sequence_id, end_stage, position'
 const CONTACT_COLS = 'id, audience, email, prenom, nom, entreprise, ville, departement, site_web, telephone, instagram, source, source_detail, stage, notes, tags, last_contacted_at, replied_at, created_at'
@@ -88,7 +88,14 @@ export default async function ProspectionPage() {
     })
     return { trigger_tag: null, ...sq, steps: st, counts: { en_cours: c.en_cours, terminee: c.terminee, arretee: c.arretee }, atStep: st.map((_, i) => c.atStep[i] ?? 0), stepStats } as SequenceRow
   })
-  const contactRows: ContactRow[] = (contacts ?? []).map(c => ({ next_action: null, next_action_on: null, ...c, tags: (c.tags as string[] | null) ?? [], active_sequence_id: activeByContact.get(c.id) ?? null }) as unknown as ContactRow)
+  // Texte des réponses (migration 221) et sites pour les liens : rien si la migration manque
+  const [replyRes, linksRes] = await Promise.all([
+    allRows<{ id: string; reply_excerpt: string | null; reply_subject: string | null }>((from, to) => db.from('outreach_contacts').select('id, reply_excerpt, reply_subject').not('reply_excerpt', 'is', null).order('id').range(from, to) as never, 5_000).catch(() => ({ rows: [], error: null })),
+    db.from('backlink_cibles').select('id, nom, domaine, url, categorie, angle, email, contact_url, dr, statut, lien_url, notes, contacte_le, relance_le').order('dr', { ascending: false, nullsFirst: false }).order('nom'),
+  ])
+  const replyById = new Map((replyRes.error ? [] : replyRes.rows).map(r => [r.id, r]))
+  const backlinks = linksRes.error ? null : (linksRes.data ?? []) as BacklinkRow[]
+  const contactRows: ContactRow[] = (contacts ?? []).map(c => ({ next_action: null, next_action_on: null, ...c, tags: (c.tags as string[] | null) ?? [], active_sequence_id: activeByContact.get(c.id) ?? null, reply_excerpt: replyById.get(c.id)?.reply_excerpt ?? null, reply_subject: replyById.get(c.id)?.reply_subject ?? null }) as unknown as ContactRow)
   const cfg = outreachConfig()
   const settingsRow: SettingsRow = {
     daily_cap: settings?.daily_cap ?? 25, send_days: settings?.send_days ?? [1, 2, 3, 4, 5], paused: settings?.paused ?? false,
@@ -111,6 +118,7 @@ export default async function ProspectionPage() {
       config={{ configured: !!cfg, from: cfg?.fromEmail ?? null, host: cfg?.smtpHost ?? null, placesKey: !!process.env.GOOGLE_PLACES_API_KEY, placesUsed }}
       stats={stats}
       fiches={fiches}
+      backlinks={backlinks}
     />
   )
 }

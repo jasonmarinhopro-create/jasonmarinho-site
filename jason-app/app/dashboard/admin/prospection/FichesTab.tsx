@@ -8,11 +8,12 @@
 // Cadre : docs/claude/fiches-non-revendiquees.md.
 
 import { useMemo, useState } from 'react'
-import { SealCheck, PaperPlaneTilt, HourglassMedium, Trash, MagnifyingGlass } from '@phosphor-icons/react/dist/ssr'
+import { SealCheck, PaperPlaneTilt, HourglassMedium, Trash, MagnifyingGlass, CaretDown, CaretRight, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 import type { Audience } from '@/lib/outreach/engine'
 import type { FichesAdmin, FicheAdminRow } from '@/lib/revendication/service'
 import { AMBER, tint } from '../_ui/theme'
-import { ui } from './shared'
+import { ui, displayName, type ContactRow } from './shared'
+import { rechercheGmail } from '@/lib/outreach/relance'
 
 const METIER_AUD: Record<FicheAdminRow['metier'], Audience> = { photographer: 'photographe', cleaner: 'menage', depannage: 'depannage' }
 const METIER_LABEL: Record<FicheAdminRow['metier'], string> = { photographer: 'Photographe', cleaner: 'Ménage', depannage: 'Dépannage' }
@@ -29,8 +30,10 @@ function etat(f: FicheAdminRow): { label: string; color: string } {
   return { label: 'E-mail en attente', color: AMBER }
 }
 
-export default function FichesTab({ audience, data }: { audience: Audience | 'tous'; data: FichesAdmin | null }) {
+export default function FichesTab({ audience, data, contacts = [] }: { audience: Audience | 'tous'; data: FichesAdmin | null; contacts?: ContactRow[] }) {
   const [filtre, setFiltre] = useState<Filtre>('toutes')
+  const [open, setOpen] = useState<string | null>(null)
+  const contactById = useMemo(() => new Map(contacts.map(c => [c.id, c])), [contacts])
   const [q, setQ] = useState('')
   const fiches = useMemo(() => (data?.fiches ?? []).filter(f => audience === 'tous' || METIER_AUD[f.metier] === audience), [data, audience])
   const liste = useMemo(() => {
@@ -101,8 +104,12 @@ export default function FichesTab({ audience, data }: { audience: Audience | 'to
             {liste.slice(0, 300).map(f => {
               const e = etat(f)
               const fin = f.statut === 'visible' && f.expire_le ? date(f.expire_le) : null
+              const ct = f.contact_id ? contactById.get(f.contact_id) : undefined
+              const on = open === f.id
               return (
-                <div key={f.id} style={s.row}>
+                <div key={f.id} style={{ borderTop: '1px solid var(--border)' }}>
+                <button type="button" onClick={() => setOpen(on ? null : f.id)} aria-expanded={on} style={{ ...s.row, borderTop: 'none', width: '100%', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit', textAlign: 'left' }}>
+                  {on ? <CaretDown size={13} weight="bold" style={{ color: 'var(--text-3)' }} /> : <CaretRight size={13} weight="bold" style={{ color: 'var(--text-3)' }} />}
                   <div style={{ minWidth: 0, flex: '1 1 220px' }}>
                     <div style={s.nom}>{f.nom}</div>
                     <div style={s.meta}>{METIER_LABEL[f.metier]} · {f.ville}</div>
@@ -113,6 +120,21 @@ export default function FichesTab({ audience, data }: { audience: Audience | 'to
                     {f.relance_at && <span>Relance {date(f.relance_at)}</span>}
                     {fin && <span><Trash size={12} weight="bold" /> retrait auto {fin}</span>}
                   </div>
+                </button>
+                {on && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '0 2px 14px 25px' }}>
+                    <p style={{ ...ui.sub, fontSize: 13 }}>
+                      {ct ? <>Contact : <strong style={{ color: 'var(--text)' }}>{displayName(ct)}</strong>{ct.email ? ` · ${ct.email}` : ''}{ct.telephone ? ` · ${ct.telephone}` : ''}</> : 'Pas de contact de prospection relié.'}
+                      {f.statut === 'visible' && !f.email1_at ? ' · aucun e-mail envoyé pour cette fiche.' : ''}
+                    </p>
+                    {ct?.reply_excerpt && <p style={{ ...ui.sub, fontSize: 13, whiteSpace: 'pre-wrap', background: 'var(--tile-bg)', padding: '8px 10px', borderRadius: 10 }}>Sa réponse : {ct.reply_excerpt}</p>}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {f.public_id && <a href={`/fiche-pro/${f.public_id}`} target="_blank" rel="noopener noreferrer" style={ui.btnGhost}><ArrowSquareOut size={13} weight="bold" /> Page « C&apos;est vous ? »</a>}
+                      {f.site_web && <a href={f.site_web.startsWith('http') ? f.site_web : `https://${f.site_web}`} target="_blank" rel="noopener noreferrer" style={ui.btnGhost}><ArrowSquareOut size={13} weight="bold" /> Son site</a>}
+                      {ct?.email && <a href={rechercheGmail(ct.email)} target="_blank" rel="noopener noreferrer" style={ui.btnGhost}><MagnifyingGlass size={13} weight="bold" /> Échanges dans Gmail</a>}
+                    </div>
+                  </div>
+                )}
                 </div>
               )
             })}

@@ -11,13 +11,13 @@ import { CaretRight, PauseCircle, CheckCircle } from '@phosphor-icons/react/dist
 import InlineStyle from '@/components/ui/InlineStyle'
 import { BOITE_PAR_JOUR, METIERS, METIER_LABEL, chemin, conseils, pct, raisonPlafond, type Cible, type Conseil, type Metier } from '@/lib/outreach/overview'
 import type { FichesAdmin, FicheAdminRow } from '@/lib/revendication/service'
-import type { ContactRow, MailConfig, SettingsRow, Stats } from './shared'
+import type { BacklinkRow, ContactRow, MailConfig, SettingsRow, Stats } from './shared'
 
 const FICHE_METIER: Record<FicheAdminRow['metier'], Metier> = { photographer: 'photographe', cleaner: 'menage', depannage: 'depannage' }
 // Espace fine insécable de fr-FR absente de la police : espace insécable simple
 const fr = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')
 
-export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo }: {
+export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo, backlinks = null }: {
   metier: Metier | 'tous'
   contacts: ContactRow[]
   stats: Stats
@@ -25,6 +25,7 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
   config: MailConfig
   fiches: FichesAdmin | null
   onGo: (cible: Cible, metier?: Metier) => void
+  backlinks?: BacklinkRow[] | null
 }) {
   const chemins = useMemo(() => Object.fromEntries(METIERS.map(m => [m, chemin(contacts, m)])) as Record<Metier, ReturnType<typeof chemin>>, [contacts])
   const shown = metier === 'tous' ? METIERS : [metier]
@@ -50,6 +51,7 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
   const liste = conseils({
     chemins, cap: settings.daily_cap, ceiling, configured: config.configured, paused: settings.paused,
     fiches: fichesOk ? { visibles, revendiquees, sequencesActives: fichesActives } : null,
+    liens: backlinks ? { aContacter: backlinks.filter(b => b.statut === 'a_contacter').length, contactes: backlinks.filter(b => b.statut !== 'a_contacter' && b.statut !== 'ecarte').length, obtenus: backlinks.filter(b => b.statut === 'lien_obtenu').length } : null,
   }).filter(c => metier === 'tous' || !c.action?.metier || c.action.metier === metier)
 
   const contactes = shown.reduce((n, m) => n + chemins[m].contactes, 0)

@@ -1,0 +1,118 @@
+// Relance proposée à un pro qui a répondu (22/12/2026, Jason : « les 25
+// photographes qui t'ont répondu, c'est toujours délicat, je suis un peu
+// perdu »). Règles pures, testées : on lit le sens de la réponse (prix,
+// question, accord, « plus tard », refus poli) et on propose un brouillon que
+// Jason relit, modifie et envoie lui-même depuis sa boîte. Rien ne part tout seul.
+// Vouvoiement (règle des e-mails de prospection), faits de l'offre du 06/12/2026.
+
+import { replyNewText, type Audience } from './engine'
+
+const SITE = 'https://guidhote.fr'
+const INSCRIPTION: Partial<Record<Audience, string>> = {
+  photographe: `${SITE}/annuaires/photographes/inscription?utm_source=prospection&utm_campaign=relance_photo`,
+  menage: `${SITE}/annuaires/menage/inscription?utm_source=prospection&utm_campaign=relance_menage`,
+  depannage: `${SITE}/annuaires/depannage/inscription?utm_source=prospection&utm_campaign=relance_depannage`,
+}
+const OFFRE = 'La fiche peut se créer gratuitement, et la première demande d’hôte est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, bloqué à vie, au lieu de 79,98 €.'
+
+export type SensReponse = 'prix' | 'question' | 'oui' | 'plus_tard' | 'non' | 'inconnu'
+
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
+/** Sens probable d'une réponse, à partir de son texte (vide = inconnu). */
+export function sensReponse(texte: string | null | undefined): SensReponse {
+  const t = fold(texte ?? '').replace(/\s+/g, ' ').trim()
+  if (!t) return 'inconnu'
+  if (/\b(pas interess|non merci|ne suis pas|ne sommes pas|aucun interet|pas pour moi|pas besoin)/.test(t)) return 'non'
+  if (/\b(prix|tarif|combien|cout|payant|gratuit|abonnement|commission|€|euros?)\b/.test(t)) return 'prix'
+  if (/\b(plus tard|pas le temps|rappel|en ce moment|actuellement|janvier|fevrier|printemps|apres les fetes|debut d.annee|l.an prochain)/.test(t)) return 'plus_tard'
+  if (/\b(pourquoi pas|avec plaisir|volontiers|je veux bien|d.accord|ca m.interesse)\b/.test(t)) return 'oui'
+  if (/\?|\bcomment\b|\bpourquoi\b|\bc.est quoi\b|\bqu.est.ce\b/.test(t)) return 'question'
+  if (/\b(oui|ok|interess)/.test(t)) return 'oui'
+  return 'inconnu'
+}
+
+export const SENS_LABEL: Record<SensReponse, string> = {
+  prix: 'Demande le prix',
+  question: 'Pose une question',
+  oui: 'Plutôt partant',
+  plus_tard: 'Plus tard',
+  non: 'Refus poli',
+  inconnu: 'Réponse à relire',
+}
+
+export interface RelanceInput {
+  prenom: string | null
+  audience: Audience
+  ville: string | null
+  texteReponse: string | null
+  /** Objet du dernier e-mail envoyé, pour répondre dans le même fil */
+  objet: string | null
+  joursDepuisReponse: number | null
+}
+
+/** Brouillon de relance : objet et texte, à relire avant envoi. */
+export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: string; texte: string; conseil: string } {
+  const sens = sensReponse(i.texteReponse)
+  const bonjour = `Bonjour${i.prenom ? ` ${i.prenom}` : ''},`
+  const lien = INSCRIPTION[i.audience] ?? SITE
+  const aVille = i.ville ? ` à ${i.ville}` : ''
+  const objet = i.objet ? (/^re\s*:/i.test(i.objet) ? i.objet : `Re: ${i.objet}`) : 'Votre fiche sur Guidhôte'
+  const tard = (i.joursDepuisReponse ?? 0) > 7
+  const excuse = tard ? 'Pardon pour le délai de ma réponse. ' : ''
+  const fin = 'Bonne journée,\nJason'
+
+  let corps: string
+  let conseil: string
+  switch (sens) {
+    case 'prix':
+      corps = `${excuse}Merci pour votre réponse. Pour le prix, c'est simple : ${OFFRE}\n\nIl n'y a aucune commission : les hôtes vous contactent en direct et vous fixez vos tarifs.\n\nLe lien pour créer la fiche : ${lien}\n\nSi vous préférez, je peux aussi vous appeler cinq minutes pour vous montrer une fiche. Quel moment vous arrange ?`
+      conseil = 'Il demande le prix : réponds vite et simplement, puis propose un appel.'
+      break
+    case 'question':
+      corps = `${excuse}Merci pour votre message et votre question.\n\n[Réponds ici à sa question en une ou deux phrases.]\n\nPour faire court : Guidhôte aide les hôtes de location courte durée${aVille} à trouver des pros de confiance. Votre fiche vous sert de vitrine, les hôtes vous contactent en direct, sans commission. ${OFFRE}\n\nLe lien pour créer la fiche : ${lien}\n\nLe plus simple serait peut-être d'en parler cinq minutes au téléphone. Quel moment vous arrange ?`
+      conseil = 'Il pose une question : réponds-y d’abord (ligne entre crochets), puis propose un appel.'
+      break
+    case 'oui':
+      corps = `${excuse}Merci, avec plaisir. Voici le lien pour créer votre fiche, cela prend deux minutes : ${lien}\n\n${OFFRE}\n\nUne fois la fiche en ligne, dites-le-moi : je la relis avec vous pour qu'elle donne envie aux hôtes${aVille}.`
+      conseil = 'Il est partant : envoie le lien tout de suite. Ou passe-le en « Intéressé » : la séquence « de l’intérêt à la fiche » lui enverra le lien automatiquement si elle est active.'
+      break
+    case 'plus_tard':
+      corps = `${excuse}Merci pour votre réponse, je comprends tout à fait. Je vous propose de revenir vers vous un peu plus tard.\n\nEn attendant, la fiche peut se créer gratuitement en deux minutes, le jour où vous le souhaitez : ${lien}`
+      conseil = 'Il dit plus tard : envoie ce mot court, puis note un rappel à la date qu’il a donnée.'
+      break
+    case 'non':
+      corps = `${excuse}Merci d'avoir pris le temps de me répondre, c'est noté. Je ne vous relancerai pas.\n\nSi un jour vous cherchez plus de clients parmi les hôtes${aVille}, la fiche reste gratuite : ${lien}`
+      conseil = 'Refus poli : un merci court suffit, puis passe-le en « Pas intéressé ».'
+      break
+    default:
+      corps = `${excuse}Merci pour votre réponse.\n\n[Réagis ici à ce qu'il t'a écrit.]\n\nPour rappel, votre fiche sur Guidhôte vous sert de vitrine auprès des hôtes${aVille}, qui vous contactent en direct, sans commission. ${OFFRE}\n\nLe lien : ${lien}\n\nVoulez-vous qu'on en parle cinq minutes au téléphone ?`
+      conseil = 'Le texte de sa réponse n’a pas encore été relu par l’app : ouvre-la dans ta boîte, puis adapte la ligne entre crochets.'
+  }
+  return { sens, objet, texte: `${bonjour}\n\n${corps}\n\n${fin}`, conseil }
+}
+
+/** Lien Gmail qui ouvre un brouillon prêt (destinataire, objet, texte). */
+export function lienGmail(to: string, objet: string, texte: string): string {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(objet)}&body=${encodeURIComponent(texte)}`
+}
+
+/** Recherche Gmail des échanges avec cette adresse. */
+export function rechercheGmail(email: string): string {
+  return `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(`from:${email} OR to:${email}`)}`
+}
+
+/**
+ * Extrait gardé d'une réponse : texte nouveau seulement (sans notre message
+ * cité ni la ligne « Le … a écrit »), lignes vides resserrées, 1 200 caractères au plus.
+ */
+export function replyExcerpt(raw: string): string {
+  const t = replyNewText(raw)
+    .split(/\r?\n/)
+    .filter(l => !/^(le|on) .{4,120}(a écrit|wrote)\s*:?\s*$/i.test(l.trim()))
+    .join('\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+  return t.length > 1200 ? `${t.slice(0, 1200).trimEnd()}…` : t
+}

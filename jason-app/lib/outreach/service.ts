@@ -351,7 +351,7 @@ async function autoEnroll(db: Db, today: string, dailyCap: number): Promise<numb
   return n
 }
 
-export interface InboxResult { replies: number; optOuts: number; notInterested: number; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
+export interface InboxResult { replies: number; optOuts: number; notInterested: number; texts?: number; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
 
 /**
  * Réponses et rebonds. `sinceDays` relit une fenêtre plus large (workflow
@@ -379,7 +379,7 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
     : settings.last_imap_check
       ? new Date(Math.max(new Date(settings.last_imap_check).getTime() - 36 * 3600_000, Date.now() - 10 * 86400_000))
       : new Date(Date.now() - 3 * 86400_000)
-  const scan = await scanInbox(cfg, since, new Set(byEmail.keys()), { byThread, byDomain: uniqueProDomains(byEmail.keys()) })
+  const scan = await scanInbox(cfg, since, new Set(byEmail.keys()), { byThread, byDomain: uniqueProDomains(byEmail.keys()), ...(opts.sinceDays ? { max: 1500, maxTexts: 150 } : {}) })
   let replies = 0, optOuts = 0, notInterested = 0
   for (const [email, when] of Array.from(scan.replies.entries())) {
     const c = byEmail.get(email)
@@ -396,9 +396,20 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
     if (kind === 'non') notInterested++
     else replies++
   }
+  // Texte de la dernière réponse (22/12/2026), pour savoir quoi répondre : gardé
+  // même si le contact a déjà avancé dans le chemin. Colonnes de la migration 221 :
+  // sans elles, l'écriture échoue sans rien casser.
+  let texts = 0
+  for (const [email, t] of Array.from(scan.texts.entries())) {
+    const c = byEmail.get(email)
+    if (!c) continue
+    const { error } = await db.from('outreach_contacts').update({ reply_excerpt: t.text, reply_subject: t.subject || null }).eq('id', c.id)
+    if (error) break
+    texts++
+  }
   for (const email of scan.bounces) await suppress(db, email, 'rebond')
   await db.from('outreach_settings').update({ last_imap_check: new Date().toISOString() }).eq('id', 1)
-  return { replies, optOuts, notInterested, bounces: scan.bounces.length, scanned: scan.scanned, matchedBy: scan.matchedBy, unmatched: scan.unmatched, folders: scan.folders }
+  return { replies, optOuts, notInterested, texts, bounces: scan.bounces.length, scanned: scan.scanned, matchedBy: scan.matchedBy, unmatched: scan.unmatched, folders: scan.folders }
 }
 
 /**

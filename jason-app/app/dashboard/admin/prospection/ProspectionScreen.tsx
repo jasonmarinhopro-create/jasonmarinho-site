@@ -2,13 +2,13 @@
 // page.tsx. Conteneur des pages du dashboard (règle « Trois blocs »).
 
 import ProspectionView from './ProspectionView'
-import type { ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
+import type { BacklinkRow, ContactRow, MailConfig, SendRow, SequenceRow, SettingsRow, Stats } from './shared'
 import type { FichesAdmin } from '@/lib/revendication/service'
 
-export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[]; fiches?: FichesAdmin | null }) {
+export default function ProspectionScreen(props: { sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; stats: Stats; today: string; sends: SendRow[]; fiches?: FichesAdmin | null; backlinks?: BacklinkRow[] | null }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '20px var(--dash-page-px) 48px', width: '100%', boxSizing: 'border-box' }}>
-      <ProspectionView sequences={props.sequences} contacts={props.contacts} settings={props.settings} config={props.config} today={props.today} sends={props.sends} fiches={props.fiches ?? null} stats={props.stats} />
+      <ProspectionView sequences={props.sequences} contacts={props.contacts} settings={props.settings} config={props.config} today={props.today} sends={props.sends} fiches={props.fiches ?? null} stats={props.stats} backlinks={props.backlinks ?? null} />
     </div>
   )
 }

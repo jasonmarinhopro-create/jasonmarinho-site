@@ -40,8 +40,10 @@ export default function EnvoisTab({ audience, sends, contacts, sequences, dailyC
     const byContact = new Map<string, SendRow[]>()
     for (const s of mine) if (s.status === 'envoye' && s.contact_id) byContact.set(s.contact_id, [...(byContact.get(s.contact_id) ?? []), s])
     for (const [cid, list] of Array.from(byContact.entries())) {
-      const replied = contactById.get(cid)?.replied_at
-      if (!replied) continue
+      const ct = contactById.get(cid)
+      const replied = ct?.replied_at
+      // « Stop » et « non merci » ne sont pas des réponses (revue du 22/12/2026)
+      if (!replied || ct?.stage === 'desinscrit' || ct?.stage === 'pas_interesse') continue
       const before = list.filter(s => s.sent_at <= replied).sort((a, b) => b.sent_at.localeCompare(a.sent_at))
       if (before[0]) ids.add(before[0].id)
     }

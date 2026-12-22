@@ -286,6 +286,10 @@ export interface FicheAdminRow {
   email1_at: string | null
   relance_at: string | null
   stage: string | null
+  /** Page « C'est vous ? » (/fiche-pro/<public_id>) */
+  public_id: string | null
+  site_web: string | null
+  contact_id: string | null
 }
 
 export interface FichesAdmin {
@@ -302,7 +306,7 @@ export interface FichesAdmin {
 export async function fichesAdmin(db: Db, opts: { today: string; dayStart: string; plafond: number }): Promise<FichesAdmin> {
   const vide: FichesAdmin = { migration: false, aujourdhui: { fiches: 0, prospection: 0, plafond: opts.plafond }, attente: { fiches: 0, prospection: 0 }, compteurs: { visibles: 0, revendiquees: 0, retirees_par_le_pro: 0, retirees_auto: 0, ecartees: 0 }, sequences: [], fiches: [] }
   const { rows, error } = await allRows<Record<string, unknown>>((from, to) => db.from('pros_non_revendiques')
-    .select('id, nom, metier, ville, statut, retrait_origine, collecte_at, expire_le, outreach_contact_id').order('collecte_at', { ascending: false }).order('id').range(from, to), 20_000)
+    .select('id, nom, metier, ville, statut, retrait_origine, collecte_at, expire_le, outreach_contact_id, public_id, site_web').order('collecte_at', { ascending: false }).order('id').range(from, to), 20_000)
   if (error) return vide
   const ecarte = (o: unknown) => typeof o === 'string' && (o.startsWith('ecarte_') || o === 'sans_siret')
   const utiles = rows.filter(r => !ecarte(r.retrait_origine))
@@ -357,6 +361,7 @@ export async function fichesAdmin(db: Db, opts: { today: string; dayStart: strin
         statut: r.statut as StatutFiche, origine: (r.retrait_origine as string | null) ?? null,
         collecte_at: r.collecte_at as string, expire_le: (r.expire_le as string | null) ?? null,
         email1_at: e?.e1 ?? null, relance_at: e?.e2 ?? null, stage: cid ? stages.get(cid) ?? null : null,
+        public_id: (r.public_id as string | null) ?? null, site_web: (r.site_web as string | null) ?? null, contact_id: cid,
       }
     }),
   }
