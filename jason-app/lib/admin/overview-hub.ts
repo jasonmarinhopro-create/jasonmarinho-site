@@ -55,8 +55,11 @@ export function socialWeek(posts: Array<{ scheduled_at: string | null; status: s
 /** Inscrits dont on ne connaît pas l'origine (canal « Sans origine ») */
 export function unknownOrigin(sources: Array<{ key: string; count: number }>): { unknown: number; total: number; known: Array<{ key: string; count: number }> } {
   const total = sources.reduce((s, x) => s + x.count, 0)
-  const unknown = sources.filter(x => x.key === 'sans').reduce((s, x) => s + x.count, 0)
-  return { unknown, total, known: sources.filter(x => x.key !== 'sans') }
+  // « Accès direct » compté aussi (22/12/2026) : on sait la première page,
+  // pas d'où la personne venait ; « Sans origine » = rien du tout
+  const isUnknown = (k: string) => k === 'sans' || k === 'direct'
+  const unknown = sources.filter(x => isUnknown(x.key)).reduce((s, x) => s + x.count, 0)
+  return { unknown, total, known: sources.filter(x => !isUnknown(x.key)) }
 }
 
 /** Les partenaires les plus cliqués sur 30 jours, avec leur nom lisible */

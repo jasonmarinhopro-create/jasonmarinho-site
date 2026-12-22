@@ -838,7 +838,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
   }
 
   // ── Envoi : la fiche, puis les photos une par une, puis le paiement ──
-  function acq(){ try { return window.__jmAcq || JSON.parse(sessionStorage.getItem('jm_acq') || 'null'); } catch (e) { return null; } }
+  function acq(){ try { return window.__jmAcq || JSON.parse(localStorage.getItem('jm_acq') || sessionStorage.getItem('jm_acq') || 'null'); } catch (e) { return null; } }
   function payload(){
     var zone = st.rayon ? st.ville.trim() + ' + ' + st.rayon + ' km' : '';
     var d = { t: t0, website: document.getElementById('website').value, acq: acq(),

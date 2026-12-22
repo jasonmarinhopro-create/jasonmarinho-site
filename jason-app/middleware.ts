@@ -204,6 +204,8 @@ export async function middleware(request: NextRequest) {
       } else if (path.startsWith('/dashboard/ma-fiche-menage')) {
         url.searchParams.set('as', 'menage')
       }
+      // Provenance posée par le site (acq_*, 22/12/2026) : suit jusqu'à la connexion
+      request.nextUrl.searchParams.forEach((v, k) => { if (k.startsWith('acq_')) url.searchParams.set(k, v) })
       return NextResponse.redirect(url)
     }
     // Mode admin resté actif sur l'appareil (cookie posé par Sidebar.tsx) :

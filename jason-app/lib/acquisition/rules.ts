@@ -4,8 +4,9 @@
 //
 // Chaîne : un lien court guidhote.fr/l/<code> (créé dans l'admin) mène à
 // la page voulue avec utm_source / utm_medium / utm_campaign=<code>. nav.js
-// garde le point d'entrée de la visite (sessionStorage, le temps de l'onglet)
-// et l'ajoute aux liens vers l'inscription de l'app ; les formulaires pros du
+// garde le point d'entrée de la visite (localStorage, 30 jours depuis le
+// 22/12/2026 : avant, le temps de l'onglet, et une personne revenue plus tard
+// passait en « accès direct ») et l'ajoute aux liens vers l'app ; les formulaires pros du
 // site l'envoient directement. À l'inscription, il est écrit dans
 // profiles.acquisition. Seul le point d'entrée est gardé, jamais le parcours.
 import { sourceOf, type SourceKind } from '@/lib/visibility/rules'
@@ -64,6 +65,34 @@ export function acquisitionFromParams(p: { get(name: string): string | null }): 
     medium: g('utm_medium') || (g('fbclid') ? 'social' : ''),
     campaign: g('utm_campaign'),
   })
+}
+
+/** Durée pendant laquelle le navigateur garde le point d'entrée (22/12/2026) */
+export const ACQ_MAX_AGE_DAYS = 30
+
+const known = (a: Acquisition | null) => !!(a && (a.source || a.ref))
+
+/** Provenance gardée encore valable (moins de 30 jours) ; null sinon */
+export function freshAcquisition(a: Acquisition | null, now: Date): Acquisition | null {
+  if (!a) return null
+  const t = a.at ? Date.parse(a.at) : NaN
+  if (Number.isNaN(t) || now.getTime() - t > ACQ_MAX_AGE_DAYS * 86_400_000) return null
+  return a
+}
+
+/**
+ * Faut-il remplacer la provenance gardée par celle de cette visite ? Première
+ * origine connue gardée 30 jours, sauf : rien de gardé (ou trop vieux), une
+ * origine connue qui remplace une arrivée sans origine, une campagne (lien
+ * suivi) qui remplace une provenance sans campagne.
+ */
+export function shouldReplaceAcquisition(prev: Acquisition | null, next: Acquisition | null, now: Date): boolean {
+  if (!next) return false
+  const p = freshAcquisition(prev, now)
+  if (!p) return true
+  if (known(next) && !known(p)) return true
+  if (next.campaign && !p.campaign) return true
+  return false
 }
 
 // ── Liens suivis ──

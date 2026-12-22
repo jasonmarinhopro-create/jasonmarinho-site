@@ -33,8 +33,8 @@ describe('Vue d’ensemble (cartes)', () => {
     expect(w[5]).toMatchObject({ done: 1, failed: 2, today: false })
   })
   it('origine inconnue', () => {
-    expect(unknownOrigin([{ key: 'sans', count: 9 }, { key: 'instagram', count: 2 }, { key: 'ia', count: 1 }]))
-      .toEqual({ unknown: 9, total: 12, known: [{ key: 'instagram', count: 2 }, { key: 'ia', count: 1 }] })
+    expect(unknownOrigin([{ key: 'direct', count: 6 }, { key: 'sans', count: 1 }, { key: 'instagram', count: 2 }, { key: 'ia', count: 1 }]))
+      .toEqual({ unknown: 7, total: 10, known: [{ key: 'instagram', count: 2 }, { key: 'ia', count: 1 }] })
   })
   it('partenaires les plus cliqués, noms lisibles', () => {
     expect(topPartners([{ partner: 'indy', count: 4 }, { partner: 'driing', count: 8 }, { partner: 'lodgify', count: 3 }, { partner: 'jd2m', count: 2 }, { partner: '', count: 9 }]))

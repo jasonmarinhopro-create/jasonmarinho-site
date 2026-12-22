@@ -4,6 +4,7 @@ import { metierParSlug } from '@/lib/pros/metiers'
 import { Suspense, useState, useEffect, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { captureAcquisition } from '@/lib/acquisition/client'
 import Link from 'next/link'
 import InstallAppLink from '@/components/pwa/InstallAppLink'
 import {
@@ -118,6 +119,9 @@ export default function LoginPage({ google = false }: { google?: boolean }) {
 
 function LoginWithParams({ google }: { google: boolean }) {
   const searchParams = useSearchParams()
+  // Provenance (22/12/2026) : un lien du site vers l'app (accueil, simulateurs)
+  // passe par la connexion avant « Créer un compte » ; acq_* gardés ici.
+  useEffect(() => { captureAcquisition(searchParams) }, [searchParams])
   return <LoginInner google={google} asParam={searchParams?.get('as') ?? ''} googleFail={searchParams?.get('google') === 'echec'} sansCompte={searchParams?.get('google') === 'sans-compte'} />
 }
 

@@ -1399,26 +1399,38 @@
        (source, campagne, site d'origine, première page), gardé le temps de
        l'onglet. Ajouté aux liens vers l'inscription de l'app et envoyé par les
        formulaires d'inscription des pros. Jamais le parcours sur le site. */
+    /* 22/12/2026 : gardé 30 jours (localStorage) au lieu du temps de l'onglet :
+       une personne venue par Google qui revient plus tard en tapant l'adresse
+       passait en « accès direct ». Mêmes règles que shouldReplaceAcquisition
+       (jason-app/lib/acquisition/rules.ts) : première origine connue gardée,
+       remplacée par une origine connue si l'ancienne n'en avait pas, ou par un
+       lien suivi (campagne). */
+    var ACQ_MAX = 30 * 86400000;
     var acq = null;
-    try { acq = JSON.parse(sessionStorage.getItem('jm_acq') || 'null'); } catch (err) { acq = null; }
+    try { acq = JSON.parse(localStorage.getItem('jm_acq') || sessionStorage.getItem('jm_acq') || 'null'); } catch (err) { acq = null; }
+    if (acq && !(acq.at && Date.now() - Date.parse(acq.at) <= ACQ_MAX)) acq = null;
     var refHost = '';
     try { refHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (err) { refHost = ''; }
     if (/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(refHost)) refHost = ''; // ancien-domaine
+    var saveAcq = function (a) { try { localStorage.setItem('jm_acq', JSON.stringify(a)); } catch (err) { /* stockage refusé */ } };
     /* Arrivée depuis l'app (choix du profil sur la page d'inscription) : la provenance suit */
     if (params.get('acq_t')) {
       acq = { source: params.get('acq_s') || '', medium: params.get('acq_m') || '', campaign: params.get('acq_c') || '', ref: params.get('acq_r') || '', landing: params.get('acq_l') || '', at: params.get('acq_t') };
-      try { sessionStorage.setItem('jm_acq', JSON.stringify(acq)); } catch (err) { /* stockage refusé */ }
-    } else if (!acq || (utmSource && !acq.source)) {
-      acq = { source: utmSource, medium: utmMedium, campaign: utmCampaign, ref: refHost, landing: window.location.pathname, at: new Date().toISOString() };
-      try { sessionStorage.setItem('jm_acq', JSON.stringify(acq)); } catch (err) { /* stockage refusé */ }
+      saveAcq(acq);
+    } else {
+      var nextAcq = { source: utmSource, medium: utmMedium, campaign: utmCampaign, ref: refHost, landing: window.location.pathname, at: new Date().toISOString() };
+      var knownNext = !!(utmSource || refHost), knownPrev = !!(acq && (acq.source || acq.ref));
+      if (!acq || (knownNext && !knownPrev) || (utmCampaign && !acq.campaign)) { acq = nextAcq; saveAcq(acq); }
     }
     window.__jmAcq = acq;
     document.addEventListener('click', function (e) {
       try {
-        var a = e.target && e.target.closest ? e.target.closest('a[href*="app.guidhote.fr/auth/register"]') : null;
+        /* Tous les liens vers l'app (22/12/2026 : accueil, simulateurs et
+           connexion mènent aussi à « Créer un compte »), sauf ses API */
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="app.guidhote.fr"]') : null;
         if (!a || !acq) return;
         var u = new URL(a.href);
-        if (u.searchParams.has('acq_t')) return;
+        if (u.hostname !== 'app.guidhote.fr' || u.pathname.indexOf('/api/') === 0 || u.searchParams.has('acq_t')) return;
         [['acq_s', 'source'], ['acq_m', 'medium'], ['acq_c', 'campaign'], ['acq_r', 'ref'], ['acq_l', 'landing'], ['acq_t', 'at']].forEach(function (p) {
           if (acq[p[1]]) u.searchParams.set(p[0], acq[p[1]]);
         });

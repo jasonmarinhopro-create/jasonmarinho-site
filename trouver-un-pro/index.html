@@ -615,7 +615,7 @@ details.more a{color:var(--g)}
   }
 
   // ── Envoi ──
-  function acq(){ try { return JSON.parse(sessionStorage.getItem('jm_acq') || 'null'); } catch (e) { return null; } }
+  function acq(){ try { return JSON.parse(localStorage.getItem('jm_acq') || sessionStorage.getItem('jm_acq') || 'null'); } catch (e) { return null; } }
   function message(){
     var lines = [];
     if (st.details.length) lines.push('Détails : ' + st.details.join(', '));
