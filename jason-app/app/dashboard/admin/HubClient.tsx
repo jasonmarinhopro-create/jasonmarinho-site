@@ -25,7 +25,8 @@ export function CountUp({ value, delay = 350 }: { value: number; delay?: number 
     const id = window.setTimeout(() => { raf.current = requestAnimationFrame(tick) }, delay)
     return () => { window.clearTimeout(id); cancelAnimationFrame(raf.current) }
   }, [value, delay])
-  return <>{shown.toLocaleString('fr-FR')}</>
+  // Espace insécable normale : la fine (U+202F) n'existe pas dans Fraunces
+  return <>{shown.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')}</>
 }
 
 export function LivePages({ pages }: { pages: string[] }) {

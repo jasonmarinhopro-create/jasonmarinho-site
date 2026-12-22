@@ -73,9 +73,11 @@ interface Props {
   periodLabel: string
   /** Choix de la période, placé dans la barre d'outils */
   periodPicker?: React.ReactNode
+  /** Ouvre l'import CSV à l'arrivée (lien « Importer mes recettes » de l'Accueil) */
+  openImport?: boolean
 }
 
-export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker }: Props) {
+export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker, openImport = false }: Props) {
   const [filter, setFilter] = useState<Filter>('tout')
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(PAGE)
@@ -83,7 +85,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   const { confirm: ask, dialog } = useConfirm()
   const [selKey, setSelKey] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow } | { kind: 'import' }>(null)
+  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow } | { kind: 'import' }>(openImport ? { kind: 'import' } : null)
   // « Saisir un revenu » du bouton + de la barre du bas (?new=revenu)
   useOpenFromUrl('revenu', () => setModal({ kind: 'revenu' }))
   const [error, setError] = useState<string | null>(null)

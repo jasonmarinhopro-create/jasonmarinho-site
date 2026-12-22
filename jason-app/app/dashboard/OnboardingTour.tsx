@@ -67,7 +67,7 @@ export const DASHBOARD_HOME_STEPS: TourStep[] = [
     id: 'done',
     targetSelector: null,
     title: "Tu as la carte. Bonne route",
-    body: "La carte « Démarrage » de l'Accueil te guide en 3 étapes, et une visite guidée se lance à ta première visite des pages clés, relançable via « Comment ça marche ? » en haut de chaque page.",
+    body: "La grande carte verte de l'Accueil te guide pour démarrer, et une visite guidée se lance à ta première visite des pages clés, relançable via « Comment ça marche ? » en haut de chaque page.",
   },
 ]
 
