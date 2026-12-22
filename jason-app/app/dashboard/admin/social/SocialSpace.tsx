@@ -5,17 +5,18 @@
 // reconnecter), puis les onglets du réseau seul : statistiques, publications,
 // commentaires, consignes. Pinterest a ses propres onglets (épingles, consignes).
 
-import { ArrowLeft, ArrowClockwise, Plus, X, ChartBar, Rows, ChatsCircle, ListChecks, PushPin, CheckCircle, WarningCircle } from '@phosphor-icons/react/dist/ssr'
+import { ArrowLeft, ArrowClockwise, Plus, X, ChartBar, Rows, ChatsCircle, ListChecks, PushPin, FilmSlate, CheckCircle, WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import type { PinRow } from '@/lib/social/cm-docs'
+import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, SPACES, SPACE_WEEK, SPACE_FACTS, type Space } from './constants'
 import { SpaceIcons, parisDay, type VisitRow } from './SocialHome'
 import type { SocialAccountRow } from './SocialAdmin'
 
-export type SpaceTab = 'stats' | 'publications' | 'comments' | 'consignes' | 'epingles'
+export type SpaceTab = 'stats' | 'publications' | 'comments' | 'consignes' | 'epingles' | 'videos'
 
 export function spaceTabs(space: Space): Array<[SpaceTab, string, typeof ChartBar]> {
   if (space === 'pinterest') return [['epingles', 'Épingles', PushPin], ['consignes', 'Consignes', ListChecks]]
+  if (space === 'youtube') return [['videos', 'Vidéos', FilmSlate], ['stats', 'Statistiques', ChartBar], ['publications', 'Shorts', Rows], ['consignes', 'Consignes', ListChecks]]
   return [['stats', 'Statistiques', ChartBar], ['publications', 'Publications', Rows], ['comments', 'Commentaires', ChatsCircle], ['consignes', 'Consignes', ListChecks]]
 }
 
@@ -46,7 +47,7 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
         </div>
         <div className="sp-accs">
           {space === 'youtube' ? (
-            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Connecté par Make (scénario « Guidhôte : Short YouTube »)</span>
+            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Connecté par Make</span>
           ) : space === 'pinterest' ? (
             <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branché au tableau « Location courte durée : conseils d’hôte »</span>
           ) : <>
@@ -139,7 +140,7 @@ export function SpaceConsignes({ space, learnings }: { space: Space; learnings: 
             )
           })}
         </div>
-        {space !== 'pinterest' && <p style={st.note}>Commentaires : relevés deux fois par jour, réponses écrites au passage de 11 h 37 et publiées dans la foulée.</p>}
+        {space !== 'pinterest' && space !== 'youtube' && <p style={st.note}>Commentaires : relevés deux fois par jour, réponses écrites au passage de 11 h 37 et publiées dans la foulée.</p>}
       </section>
 
       <div className="jm-cols2">
@@ -175,6 +176,63 @@ export function SpaceConsignes({ space, learnings }: { space: Space; learnings: 
             ))}
           </div>
         ) : <p style={st.note}>Indisponible pour l’instant.</p>}
+      </section>
+    </div>
+  )
+}
+
+// Formats de la chaîne. Une règle : ne jamais annoncer comme actif ce qui ne tourne pas encore.
+const YT_FORMATS = [
+  { nom: 'Le guide', duree: '3 à 8 minutes', role: 'Répond à une question de A à Z. C’est lui qui amène des visites : son lien est cliquable.', cadence: '1 par semaine, le jeudi à 18 h', etat: 'Pilote à valider', on: false },
+  { nom: 'L’extrait', duree: 'moins d’une minute', role: 'Le moment le plus fort du guide, en vertical, qui renvoie vers la vidéo entière.', cadence: '1 par semaine, le samedi à 11 h', etat: 'Suit le guide', on: false },
+  { nom: 'Le Reel en Short', duree: '15 à 40 secondes', role: 'Fait découvrir la chaîne, sans travail en plus.', cadence: '2 par semaine à 18 h', etat: 'Actif', on: true },
+]
+const YT_ETAPES: Array<[string, string]> = [
+  ['La question', 'Une question que les hôtes tapent vraiment, prise dans le programme.'],
+  ['Le script', 'Écrit à partir de sources officielles, chiffres recalculés.'],
+  ['La voix', 'La tienne, ou une voix de synthèse. Elle donne le rythme.'],
+  ['Les écrans', 'Animés aux couleurs de Guidhôte, contrôlés avant rendu.'],
+  ['La mise en ligne', 'Titre, miniature, chapitres et sources, par Make.'],
+]
+
+export function YoutubeVideos({ videos }: { videos: VideoRow[] }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <section className="jm-block" style={st.col}>
+        <h2 style={st.title}>Les trois formats de la chaîne</h2>
+        <div className="sp-boards" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
+          {YT_FORMATS.map(f => (
+            <div key={f.nom} className="sp-board">
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}><b>{f.nom}</b><span className={`sh-pill ${f.on ? 'ok' : 'warn'}`} style={st.pill}>{f.etat}</span></div>
+              <span style={{ ...st.note, color: 'var(--text-2)' }}>{f.role}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent-text)', marginTop: 'auto' }}>{f.cadence}</span>
+              <span style={st.note}>{f.duree}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="jm-block" style={st.col}>
+        <h2 style={st.title}>Comment une vidéo est fabriquée</h2>
+        <ol className="yt-etapes">{YT_ETAPES.map(([t, d], i) => <li key={t}><span className="sp-num">{i + 1}</span><b>{t}</b><span>{d}</span></li>)}</ol>
+      </section>
+      <section className="jm-block" style={st.col}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+          <h2 style={st.title}>Le programme des guides</h2>
+          <span style={st.note}>dans l’ordre de production</span>
+        </div>
+        {videos.length === 0 ? <p style={st.note}>Programme indisponible pour l’instant.</p> : (
+          <ol className="yt-prog">
+            {videos.map(v => (
+              <li key={v.slug}>
+                <div style={{ minWidth: 0, flex: '1 1 320px' }}>
+                  <b>{v.titre}</b>
+                  <span style={{ ...st.note, display: 'block', marginTop: 3 }}>Recherche visée : « {v.question} »{v.note ? `. ${v.note}` : ''}</span>
+                </div>
+                <span className={`sh-pill ${v.etat === 'pilote' || v.etat === 'en_ligne' || v.etat === 'programmee' ? 'ok' : v.etat === 'attente' ? 'warn' : 'off'}`} style={st.pill}>{v.etatLabel}{v.duree ? ` · ${v.duree}` : ''}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
     </div>
   )
@@ -277,6 +335,14 @@ const CSS = `
 .sp-gcard p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .sp-gcard.main p{font-size:15px;font-weight:600}
 .sp-glabel{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.75}
+.yt-etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){.yt-etapes{grid-template-columns:minmax(0,1fr)}}
+.yt-etapes li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--tile-bg);font-size:13px;line-height:1.45;color:var(--text-2)}
+.yt-etapes b{font-size:14px;color:var(--text);margin-top:4px}
+.yt-prog{list-style:none;margin:0;padding:0}
+.yt-prog li{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line-soft)}
+.yt-prog li:first-child{border-top:0;padding-top:0}
+.yt-prog b{font-size:14px;font-weight:600;color:var(--text)}
 .sp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 @media (max-width:860px){.sp-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sp-day{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--tile-bg);min-height:110px}
@@ -314,6 +380,7 @@ const st: Record<string, React.CSSProperties> = {
   sub: { margin: '4px 0 0', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
   col: { display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 },
   title: { margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)' },
+  pill: { display: 'inline-flex', alignItems: 'center', fontSize: 12, fontWeight: 600, padding: '4px 10px', borderRadius: 999, whiteSpace: 'nowrap' },
   note: { margin: 0, fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.5 },
   kNum: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 24, lineHeight: 1.2, color: 'var(--text)' },
   kLbl: { fontSize: 12.5, color: 'var(--text-3)' },

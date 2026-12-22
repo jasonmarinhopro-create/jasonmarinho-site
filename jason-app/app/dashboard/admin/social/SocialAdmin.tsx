@@ -15,8 +15,8 @@ import SocialStats from './SocialStats'
 import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
-import { SpaceHeader, SpaceConsignes, PinterestSpace, spaceTabs, type SpaceTab } from './SocialSpace'
-import type { PinRow } from '@/lib/social/cm-docs'
+import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, spaceTabs, type SpaceTab } from './SocialSpace'
+import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, SPACES, SPACE_ORDER, postOnNetwork, type Space } from './constants'
 
 export interface SocialAccountRow {
@@ -102,7 +102,7 @@ export interface SocialPostRow {
   targets: SocialPostTargetRow[]
 }
 
-export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings, pins, visits }: {
+export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings, pins, videos, visits }: {
   accounts: SocialAccountRow[]
   posts: SocialPostRow[]
   cadence: CadenceConfig | null
@@ -110,6 +110,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   cmReport: { date: string; text: string } | null
   cmLearnings: string | null
   pins: PinRow[]
+  videos: VideoRow[]
   visits: VisitRow[]
 }) {
   const searchParams = useSearchParams()
@@ -413,6 +414,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
       {space && tab === 'consignes' && <SpaceConsignes space={space} learnings={cmLearnings} />}
 
+      {space === 'youtube' && tab === 'videos' && <YoutubeVideos videos={videos} />}
       {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} />}
 
       {space && tab === 'publications' && (

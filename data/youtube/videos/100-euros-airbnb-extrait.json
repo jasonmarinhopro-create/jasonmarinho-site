@@ -1,0 +1,23 @@
+{
+  "slug": "100-euros-airbnb-extrait",
+  "format": "short",
+  "extrait_de": "100-euros-airbnb",
+  "titre": "Airbnb : le piège de l’impôt que tu ne vois pas",
+  "voix": { "sid": 5, "vitesse": 1.02 },
+  "musique": "elan",
+  "silence_fin": 1.2,
+  "barre": { "total": 250, "unite": "€", "coupes": [
+    { "nom": "Airbnb", "montant": 46.5 }, { "nom": "Ménage", "montant": 65 }, { "nom": "Impôt", "montant": 51.8 }
+  ] },
+  "scenes": [
+    { "type": "accroche", "chapitre": "L’accroche", "fond": "vert", "de": 100, "vers": 43, "unite": "€",
+      "avant_label": "Prix affiché, par nuit", "apres_label": "Ce qu’il te reste, par nuit", "suite": [],
+      "dit": ["Cent euros la nuit sur Airbnb. || 100 € la nuit sur Airbnb.", "Dans cet exemple, il t'en reste quarante-trois. || Dans cet exemple, il t'en reste 43."] },
+    { "type": "etapes", "chapitre": "Le piège", "barre": 3, "coupe_au": 4, "deja": 2, "titre": "Le piège, c’est *l’impôt*",
+      "etapes": [{ "a": 1, "nom": "Payé par le voyageur", "val": "250 €", "fort": true }, { "a": 2, "nom": "Abattement de 30 %", "val": "− 75 €" }, { "a": 3, "nom": "Impôt et prélèvements", "val": "× 29,6 %" }, { "a": 4, "nom": "Impôt", "val": "51,80 €", "total": true }],
+      "source": "Micro-BIC, art. 50-0 du CGI ; LFSS 2026, art. 12. Meublé non classé, tranche à 11 %",
+      "dit": ["Commission, ménage : ça, tu le sais déjà.", "Mais au micro-BIC, l'impôt se calcule sur ce que le voyageur a payé, pas sur ce que tu as reçu.", "Tu retires trente pour cent. || Tu retires 30 %.", "Tu appliques onze pour cent d'impôt, et 18,6 pour cent de prélèvements sociaux. || Tu appliques 11 % d'impôt et 18,6 % de prélèvements sociaux.", "Encore cinquante et un euros quatre-vingts qui partent. || Encore 51,80 € qui partent."] },
+    { "type": "fin", "chapitre": "La suite", "fond": "vert", "titre": "4 façons d’en *garder plus*", "bouton": "La vidéo entière est sur la chaîne", "question": "Et toi, il te reste combien ?",
+      "dit": ["Il y a quatre façons d'en garder plus. || Il y a 4 façons d'en garder plus.", "Elles sont dans la vidéo entière, sur la chaîne."] }
+  ]
+}

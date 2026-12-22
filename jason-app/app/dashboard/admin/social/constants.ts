@@ -109,14 +109,18 @@ export const SPACES: Record<Space, {
   youtube: {
     label: 'YouTube', icons: ['youtube'], networks: ['youtube'], utm: ['youtube'],
     connect: null, perWeek: 2, unit: 'Shorts', short: '2 Shorts par semaine',
-    rhythm: 'Les Reels publiés aussi en Shorts, 2 par semaine à 18 h',
-    objective: 'Être trouvé sur YouTube et dans Google : les Shorts, puis des vidéos pratiques plus longues.',
-    audience: 'Les hôtes et futurs hôtes qui cherchent une réponse en vidéo (taxe de séjour, ménage, annonce, réglementation).',
-    measure: 'Les vues et les abonnés de la chaîne, puis les visites du site venues de YouTube.',
+    rhythm: '2 Shorts par semaine tirés des Reels ; les vidéos longues démarrent après validation du pilote',
+    objective: 'Répondre en vidéo à la question qu’un hôte tape dans YouTube ou Google.',
+    audience: 'Celui qui se lance ou débute, seul devant une question précise : combien il me reste, comment je déclare, qu’est-ce que j’ai le droit de faire.',
+    measure: 'Sur les vidéos longues : la durée regardée, puis les clics vers le site (seul endroit où le lien se clique). Sur les Shorts : les vues.',
     consignes: [
-      'Chaque Reel de la semaine part aussi en Short sur la chaîne, à la même heure, par Make (scénario « Guidhôte : Short YouTube »).',
-      'Titre tiré de la première ligne, description avec le lien du site (non cliquable dans un Short) et #Shorts.',
-      'Plus tard : des vidéos longues pratiques, où le lien de la description est cliquable.',
+      'Guides (dès que le pilote est validé) : une vidéo répond à une seule question. La réponse arrive dans les 10 premières secondes, le détail ensuite.',
+      'Chaque chiffre vient d’une source, affichée à l’écran. Un exemple inventé est annoncé comme un exemple.',
+      'La voix donne le rythme : chaque élément apparaît quand il est prononcé, rien ne défile pour décorer.',
+      'Miniature : trois éléments au plus, lisible sur un téléphone, et la même promesse que la vidéo.',
+      'Description avec les chapitres, les sources et le lien suivi vers le simulateur ou l’article.',
+      'Les Reels de la semaine partent aussi en Shorts, à la même heure, par Make.',
+      'Une règle qui change (téléservice, plafonds) : la vidéo attend, ou elle est refaite.',
     ],
   },
   pinterest: {
@@ -170,8 +174,9 @@ export const SPACE_FACTS: Record<Space, Array<{ text: string; source: string; ur
     { text: 'LinkedIn conseille aux pages entreprise de publier au moins une fois par jour ouvré. Je démarre à 3 posts par semaine, tous sourcés, pour garder la qualité.', source: 'LinkedIn', url: 'https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices1' },
   ],
   youtube: [
-    { text: 'YouTube compte 49 millions de visiteurs uniques par mois en France (août 2025).', source: 'Médiamétrie', url: 'https://www.mediametrie.fr/system/files/2025-09/C1-O-COM%202025%2009%2023%20CP%20Audience%20Internet%20Global%20Ao%C3%BBt%202025.pdf' },
-    { text: 'Google affiche un bloc « vidéos courtes » dans ses résultats : un Short peut ramener des visiteurs depuis la recherche.', source: 'Ahrefs', url: 'https://ahrefs.com/fr/blog/seo-shorts-reels/' },
+    { text: 'Les premières secondes décident de tout : plusieurs guides de rétention situent le départ des spectateurs dans les 10 à 15 premières secondes. D’où la réponse donnée d’entrée.', source: 'Descript', url: 'https://www.descript.com/blog/article/audience-retention-on-youtube' },
+    { text: 'Sur 10,2 millions de chaînes, celles qui publient 12 fois par mois ou plus voient leurs vues croître de 2,18 % par mois, contre 0,53 % pour celles qui publient moins d’une fois par mois (Shorts et vidéos longues confondus). C’est une corrélation, pas une garantie.', source: 'vidIQ, juillet 2026', url: 'https://vidiq.com/research/youtube-upload-frequency-study/' },
+    { text: 'Depuis juillet 2025, YouTube écarte de la monétisation les vidéos produites en série et sans apport. Un script écrit pour les hôtes, des calculs vérifiés et une vraie voix font la différence.', source: 'TechCrunch', url: 'https://techcrunch.com/2025/07/09/youtube-prepares-crackdown-on-mass-produced-and-repetitive-videos-as-concern-over-ai-slop-grows' },
     { text: 'Les liens dans les Shorts ne sont plus cliquables depuis le 31/08/2023 : les visites du site viendront surtout des vidéos longues.', source: 'YouTube', url: 'https://yt.be/help/links' },
   ],
   pinterest: [

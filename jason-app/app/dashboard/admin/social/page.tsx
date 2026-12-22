@@ -72,6 +72,7 @@ export default async function SocialAdminPage() {
         cmReport={cmDocs.report}
         cmLearnings={cmDocs.learnings}
         pins={cmDocs.pins}
+        videos={cmDocs.videos}
         visits={visits}
       />
     </div>

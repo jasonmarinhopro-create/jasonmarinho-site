@@ -9,11 +9,23 @@ const RAW = `https://raw.githubusercontent.com/${REPO}/main`
 
 export type PinRow = PinPlan
 
+/** Vidéo longue du programme YouTube (data/youtube/programme.json, 22/12/2026). */
+export interface VideoRow { slug: string; titre: string; question: string; etat: string; etatLabel: string; duree?: string; note?: string }
+
+/** Programme des vidéos ; fichier absent ou abîmé : liste vide. */
+export function parseVideos(raw: string | null): VideoRow[] {
+  try {
+    const d = JSON.parse(raw ?? '{}') as { etats?: Record<string, string>; videos?: Array<Omit<VideoRow, 'etatLabel'>> }
+    return (d.videos ?? []).filter(v => v.slug && v.titre).map(v => ({ ...v, etatLabel: d.etats?.[v.etat] ?? v.etat }))
+  } catch { return [] }
+}
+
 export interface CmDocs {
   report: { date: string; text: string } | null
   learnings: string | null
   /** Épingles Pinterest planifiées (data/pinterest/calendrier.json + accroches.json, 22/12/2026) */
   pins: PinRow[]
+  videos: VideoRow[]
 }
 
 async function text(url: string): Promise<string | null> {
@@ -24,11 +36,12 @@ async function text(url: string): Promise<string | null> {
 }
 
 export async function loadCmDocs(): Promise<CmDocs> {
-  const [listRaw, learnings, calRaw, accRaw] = await Promise.all([
+  const [listRaw, learnings, calRaw, accRaw, vidRaw] = await Promise.all([
     text(`https://api.github.com/repos/${REPO}/contents/data/social/rapports?ref=main`),
     text(`${RAW}/data/social/APPRENTISSAGES.md`),
     text(`${RAW}/data/pinterest/calendrier.json`),
     text(`${RAW}/data/pinterest/accroches.json`),
+    text(`${RAW}/data/youtube/programme.json`),
   ])
   let pins: PinRow[] = []
   try {
@@ -47,5 +60,5 @@ export async function loadCmDocs(): Promise<CmDocs> {
       if (body) report = { date: last.slice(0, 10), text: body }
     }
   } catch { /* liste illisible : pas de rapport affiché */ }
-  return { report, learnings, pins }
+  return { report, learnings, pins, videos: parseVideos(vidRaw) }
 }
