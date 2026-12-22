@@ -108,7 +108,7 @@ export const s: Record<string, CSSProperties> = {
   errBox: { margin: 12, padding: '10px 12px', borderRadius: 12, background: 'rgba(179,65,46,.08)', color: '#8E3324', fontSize: 13 },
   okBox: { margin: '0 0 12px', padding: '10px 12px', borderRadius: 12, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13, fontWeight: 600 },
   att: { display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 },
-  file: { display: 'flex', gap: 10, alignItems: 'center', border: '1px solid var(--line-soft)', borderRadius: 12, padding: '8px 10px', background: '#fff', minWidth: 0, maxWidth: '100%' },
+  file: { display: 'flex', gap: 10, alignItems: 'center', border: '1px solid var(--line-soft)', borderRadius: 12, padding: '8px 10px', background: 'var(--panel-bg)', minWidth: 0, maxWidth: '100%' },
   fileIcon: { width: 40, height: 40, borderRadius: 8, background: 'var(--bg)', display: 'grid', placeItems: 'center', flexShrink: 0 },
   link: { border: 'none', background: 'transparent', color: 'var(--accent-text)', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, padding: 0, textDecoration: 'none' },
   from: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', fontSize: 13, color: 'var(--text-3)' },

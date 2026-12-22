@@ -14,13 +14,14 @@ import {
   UsersThree, SignOut, X, Gear, ShieldCheck, Heartbeat, EnvelopeSimple, Users, BookOpen, Newspaper, ListChecks,
   FacebookLogo, CaretDown, ChartBar, CalendarBlank, Heart,
   ChatsCircle, Calculator, Camera, Sparkle, Tray, AddressBook,
-  CaretDoubleLeft, CaretDoubleRight, UserCircle, CreditCard, Question, ArrowUpRight, Star,
+  CaretDoubleLeft, SidebarSimple, UserCircle, CreditCard, Question, ArrowUpRight, Star,
   ChartLineUp, HouseLine, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
   Broom, Wrench, Check, Plus, ChatText, ArrowLeft, Receipt, Binoculars, PresentationChart,
   Handshake, Moon, Sun, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
 import { useTheme } from '@/components/ThemeProvider'
 import JmLogo from '@/components/JmLogo'
+import RailTip from '@/components/layout/RailTip'
 import PropertySelector from '@/components/layout/PropertySelector'
 import type { PropertyLite } from '@/lib/queries/active-property'
 import { signOutHere } from '@/lib/supabase/client'
@@ -513,7 +514,9 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         prefetch={prefetchFor(href)}
         onClick={(e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)) setClickedHref(href); onClose?.() }}
         className={active ? 'jm-nav-item jm-nav-item--active' : 'jm-nav-item'}
-        title={collapsed ? label : undefined}
+        aria-label={collapsed ? `${label}${count ? ` (${count})` : ''}` : undefined}
+        data-tip={collapsed ? label : undefined}
+        data-tip-plus={collapsed ? (count ? `${count} à traiter` : notifDot ? 'du neuf' : undefined) : undefined}
         style={{
           ...styles.navItem,
           ...(active ? styles.navItemActive : {}),
@@ -521,9 +524,10 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         }}
       >
         <div style={{ position: 'relative', flexShrink: 0, display: 'flex' }}>
-          <Icon size={18} weight={active ? 'fill' : 'regular'} />
-          {(notifDot || (collapsed && !!count && count > 0)) && !active && <span style={styles.notifDot} />}
+          <Icon size={collapsed ? 20 : 18} weight={active ? 'fill' : 'regular'} />
+          {notifDot && !active && <span style={collapsed ? { ...styles.notifDot, background: 'var(--accent-text)' } : styles.notifDot} />}
         </div>
+        {collapsed && !!count && count > 0 && <span className="jm-rail-n" aria-hidden>{count > 99 ? '99+' : count}</span>}
         {/* Une seule ligne (30/11/2026) : « Contrats & paiements » + compteur passait sur deux lignes */}
         {!collapsed && <span style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>}
         {/* Compteur (demandes pas encore ouvertes) : à la place du point actif */}
@@ -565,12 +569,13 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             - Réduit : logo centré en haut + bouton chevron centré en-dessous
             Ça garantit que le bouton reste TOUJOURS visible pour permettre
             de ré-étendre la sidebar. */}
-        <div style={{ ...styles.logoWrap, ...(collapsed ? { flexDirection: 'column' as const, gap: '8px', padding: '14px 8px 12px' } : {}) }}>
+        <div style={{ ...styles.logoWrap, ...(collapsed ? { flexDirection: 'column' as const, gap: '8px', padding: '10px 6px 6px', borderBottom: 'none' } : {}) }}>
           {collapsed ? (
-            // Mode réduit : juste l'icône du logo, pas de texte, centré
-            <a href="https://guidhote.fr" title="Guidhôte" style={{ display: 'flex', textDecoration: 'none' }}>
-              <JmLogo size={34} adaptive />
-            </a>
+            // Menu réduit (22/12/2026) : le logo devient, au survol, le bouton qui rouvre le menu
+            <button type="button" className="jm-rail-logo" onClick={toggleCollapsed} aria-label="Agrandir le menu" data-tip="Agrandir le menu">
+              <span className="jm-rail-mark"><JmLogo size={34} adaptive /></span>
+              <span className="jm-rail-open"><SidebarSimple size={21} /></span>
+            </button>
           ) : (
             <a href="https://guidhote.fr" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flex: 1, minWidth: 0 }}>
               {/* Icône et nom Guidhôte (13/12/2026) */}
@@ -582,14 +587,14 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             </a>
           )}
           {/* Bouton collapse (desktop uniquement — mobile utilise le close X) */}
-          {!onClose && (
+          {!onClose && !collapsed && (
             <button
               onClick={toggleCollapsed}
               style={styles.collapseBtn}
-              title={collapsed ? 'Étendre le menu' : 'Réduire le menu'}
-              aria-label={collapsed ? 'Étendre la sidebar' : 'Réduire la sidebar'}
+              title="Réduire le menu"
+              aria-label="Réduire le menu"
             >
-              {collapsed ? <CaretDoubleRight size={15} weight="bold" /> : <CaretDoubleLeft size={15} weight="bold" />}
+              <CaretDoubleLeft size={15} weight="bold" />
             </button>
           )}
           {onClose && (
@@ -602,27 +607,19 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         {/* Bascule Hôte | Admin (18/11/2026, maquette validée par Jason, comme
             le « mode test » de Stripe) : un clic, toujours visible, dans le
             cadre. Comptes admin seulement (profile.role === 'admin', 2 comptes) ;
-            rien n'est rendu pour les autres. Menu réduit : une seule icône. */}
+            rien n'est rendu pour les autres. Menu réduit : deux icônes. */}
         {isAdmin && (collapsed ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 2px' }}>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={adminMode}
-              onClick={toggleAdminMode}
-              onPointerEnter={prefetchAdminTarget}
-              onFocus={prefetchAdminTarget}
-              title={adminMode ? 'Revenir en mode hôte' : 'Passer en mode admin'}
-              aria-label={adminMode ? 'Revenir en mode hôte' : 'Passer en mode admin'}
-              style={{
-                ...styles.adminIconBtn,
-                border: adminMode ? '1px solid var(--accent-text)' : '1px solid var(--panel-border)',
-                background: adminMode ? 'var(--accent-text)' : 'transparent',
-                color: adminMode ? 'var(--bg)' : 'var(--nav-item)',
-              }}
-            >
-              <Gear size={16} weight={adminMode ? 'fill' : 'regular'} />
-            </button>
+          <div role="radiogroup" aria-label="Mode d'affichage" className="jm-rail-mode" onPointerEnter={prefetchAdminTarget}>
+            <span aria-hidden style={{ transform: adminMode ? 'translateY(100%)' : 'none' }} />
+            {([
+              { admin: false, label: proRole || investorMode ? 'Mon espace' : 'Mode hôte', Icon: proRole ? PRO_ICONS[proRole] : investorMode ? ChartLineUp : HouseSimple },
+              { admin: true, label: 'Mode admin', Icon: ShieldCheck },
+            ]).map(o => (
+              <button key={o.label} type="button" role="radio" aria-checked={adminMode === o.admin} aria-label={o.label} data-tip={o.label}
+                onClick={() => { if (adminMode !== o.admin) toggleAdminMode() }}>
+                <o.Icon size={18} weight={adminMode === o.admin ? 'fill' : 'regular'} />
+              </button>
+            ))}
           </div>
         ) : (
           <div role="radiogroup" aria-label="Mode d'affichage" style={styles.modeSeg} onPointerEnter={prefetchAdminTarget} onTouchStart={prefetchAdminTarget}>
@@ -655,7 +652,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         ))}
 
         {/* Navigation */}
-        <nav style={styles.nav} ref={navRef}>
+        <nav style={collapsed ? { ...styles.nav, padding: '8px 6px' } : styles.nav} ref={navRef}>
           {navHl && <span aria-hidden className="jm-nav-hl" style={{ top: navHl.top, left: navHl.left, width: navHl.width, height: navHl.height }} />}
           {investorMode ? (
             /* Sidebar dédiée à l'espace investisseur — détachée de l'hôte.
@@ -721,8 +718,9 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
               ]
               return (
                 <div>
-                  {groups.map(g => (
+                  {groups.map((g, i) => (
                     <div key={g.label}>
+                      {collapsed && i > 0 && <div style={{ height: 12 }} />}
                       {!collapsed && g.label && <div style={styles.sectionLabel}>{g.label}</div>}
                       <div style={styles.navSection}>{g.items}</div>
                     </div>
@@ -739,6 +737,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             <>
               {navGroups.map((group, i) => (
                 <div key={i}>
+                  {collapsed && i > 0 && <div style={{ height: 12 }} />}
                   {group.label && !collapsed && (
                     <div style={styles.sectionLabel}>{group.label}</div>
                   )}
@@ -773,8 +772,6 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                   le header "Mode admin" au-dessus + le bouton retour hote
                   suffisent a signaler le contexte. Pas la peine de dupliquer.
                   En mode reduit on garde juste une fine ligne pour separer. */}
-              {collapsed && <div style={{ height: '1px', background: 'var(--nav-border)', margin: '4px 8px 10px' }} />}
-
               {adminGroups.map(g => {
                 const open = !g.collapsible || contentOpen || g.items.some(i => pathname?.startsWith(i.href))
                 return (
@@ -787,7 +784,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                     ) : (
                       <div style={styles.sectionLabel}>{g.label}</div>
                     ))}
-                    {collapsed && g.key !== 'pilotage' && <div style={{ height: '1px', background: 'var(--nav-border)', margin: '6px 8px' }} />}
+                    {collapsed && g.key !== 'pilotage' && <div style={{ height: 12 }} />}
                     {(open || collapsed) && (
                       <div style={styles.navSection}>
                         {g.items.map(({ href, label, Icon, activeMatch, countKey }) => (
@@ -826,7 +823,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             ouvre un menu plus large que la colonne (300 px, il déborde sur la
             page comme les menus de compte de Linear, Notion ou Vercel). Le
             mode admin est la bascule « Hôte | Admin » sous le logo. */}
-        <div ref={userMenuRef} style={styles.userWrap}>
+        <div ref={userMenuRef} style={collapsed ? { ...styles.userWrap, padding: '8px 6px' } : styles.userWrap}>
           {userMenuOpen && (
             <div style={{
               ...styles.userMenu,
@@ -940,7 +937,8 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             style={{ ...styles.userCard, justifyContent: collapsed ? 'center' : 'flex-start', flex: 1, minWidth: 0 }}
             aria-haspopup="menu"
             aria-expanded={userMenuOpen}
-            title={collapsed ? `${userName || 'Mon compte'} · ${userPlanLabel || 'Découverte'}` : undefined}
+            aria-label={collapsed ? 'Mon compte' : undefined}
+            data-tip={collapsed ? userName || 'Mon compte' : undefined}
           >
             <div style={styles.userAvatar}>
               {userName ? (userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)) : <UserCircle size={18} />}
@@ -961,15 +959,18 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             <button
               type="button"
               onClick={toggleTheme}
-              style={styles.themeBtn}
+              style={collapsed ? { ...styles.themeBtn, width: 44, height: 40, border: 'none', borderRadius: 13 } : styles.themeBtn}
+              className={collapsed ? 'jm-rail-btn' : undefined}
+              data-tip={collapsed ? (theme === 'light' ? 'Mode sombre' : 'Mode clair') : undefined}
               aria-label={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
-              title={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
+              title={collapsed ? undefined : theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
             >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+              {theme === 'light' ? <Moon size={collapsed ? 20 : 16} /> : <Sun size={collapsed ? 20 : 16} />}
             </button>
           )}
           </div>
         </div>
+        {collapsed && <RailTip />}
       </aside>
     </>
   )
@@ -1215,11 +1216,6 @@ const styles: Record<string, React.CSSProperties> = {
     flex: 1, height: 28, borderRadius: 8, border: 'none',
     fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
     transition: 'color .25s ease',
-  },
-  adminIconBtn: {
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-    width: 34, height: 34, borderRadius: 9, cursor: 'pointer',
-    transition: 'background 0.15s, color 0.15s, border 0.15s',
   },
   userMenuHead: {
     display: 'flex', alignItems: 'center', gap: '10px',

@@ -24,6 +24,9 @@ interface Props {
  * Le choix est persisté côté serveur via POST /api/me/active-property
  * puis on rafraîchit la page pour que toutes les queries se réappliquent.
  */
+// Menu réduit : même carré que les autres icônes
+const RAIL: React.CSSProperties = { width: 44, height: 44, padding: 0, margin: '0 auto', justifyContent: 'center', background: 'transparent', border: 'none', borderRadius: 13 }
+
 export default function PropertySelector({ allProperties, currentId, collapsed = false }: Props) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -52,8 +55,8 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   // /dashboard/logements?new=1. Reste discret et utile.
   if (allProperties.length === 0) {
     return (
-      <div style={styles.wrap}>
-        <Link prefetch={false} href="/dashboard/logements?new=1" style={{ ...styles.trigger, cursor: 'pointer', textDecoration: 'none' }} title="Ajouter un logement">
+      <div style={collapsed ? { ...styles.wrap, margin: '8px 0' } : styles.wrap}>
+        <Link prefetch={false} href="/dashboard/logements?new=1" style={{ ...styles.trigger, cursor: 'pointer', textDecoration: 'none', ...(collapsed ? RAIL : null) }} className={collapsed ? 'jm-rail-btn' : undefined} aria-label={collapsed ? 'Ajouter un logement' : undefined} data-tip={collapsed ? 'Ajouter un logement' : undefined} title={collapsed ? undefined : 'Ajouter un logement'}>
           <span style={styles.ico}><House size={15} weight="duotone" /></span>
           {!collapsed && (
             <span style={styles.info}>
@@ -113,7 +116,7 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   }
 
   return (
-    <div ref={wrapRef} style={styles.wrap}>
+    <div ref={wrapRef} style={collapsed ? { ...styles.wrap, margin: '8px 0' } : styles.wrap}>
       {open && (
         <div style={styles.dropdown} role="menu">
           {/* Tous les logements (vue agrégée) — visible uniquement si plusieurs */}
@@ -161,10 +164,12 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
       <button
         type="button"
         onClick={() => interactive && setOpen(v => !v)}
-        style={{ ...styles.trigger, cursor: interactive ? 'pointer' : 'default', justifyContent: collapsed ? 'center' : 'flex-start' }}
+        style={{ ...styles.trigger, cursor: interactive ? 'pointer' : 'default', justifyContent: collapsed ? 'center' : 'flex-start', ...(collapsed ? RAIL : null) }}
+        className={collapsed ? 'jm-rail-btn' : undefined}
+        aria-label={collapsed ? `Logement : ${label}` : undefined}
+        data-tip={collapsed ? `Logement : ${label}` : undefined}
         aria-haspopup={interactive ? 'menu' : undefined}
         aria-expanded={open}
-        title={collapsed ? `Logement : ${label}` : undefined}
       >
         <span style={styles.ico}><House size={15} weight="duotone" /></span>
         {!collapsed && (
