@@ -109,12 +109,12 @@ export const SPACES: Record<Space, {
   youtube: {
     label: 'YouTube', icons: ['youtube'], networks: ['youtube'], utm: ['youtube'],
     connect: null, perWeek: 2, unit: 'Shorts', short: '2 Shorts par semaine',
-    rhythm: '2 Shorts par semaine tirés des Reels ; les vidéos longues démarrent après validation du pilote',
+    rhythm: 'Un guide par semaine le jeudi à 18 h, et 2 Shorts tirés des Reels',
     objective: 'Répondre en vidéo à la question qu’un hôte tape dans YouTube ou Google.',
     audience: 'Celui qui se lance ou débute, seul devant une question précise : combien il me reste, comment je déclare, qu’est-ce que j’ai le droit de faire.',
     measure: 'Sur les vidéos longues : la durée regardée, puis les clics vers le site (seul endroit où le lien se clique). Sur les Shorts : les vues.',
     consignes: [
-      'Guides (dès que le pilote est validé) : une vidéo répond à une seule question. La réponse arrive dans les 10 premières secondes, le détail ensuite.',
+      'Une vidéo répond à une seule question. La réponse arrive dans les 10 premières secondes, le détail ensuite.',
       'Chaque chiffre vient d’une source, affichée à l’écran. Un exemple inventé est annoncé comme un exemple.',
       'La voix donne le rythme : chaque élément apparaît quand il est prononcé, rien ne défile pour décorer.',
       'Miniature : trois éléments au plus, lisible sur un téléphone, et la même promesse que la vidéo.',
@@ -156,7 +156,10 @@ export const SPACE_WEEK: Record<Space, Array<{ days: number[]; hour: string; lab
     { days: [5], hour: '8 h 30', label: 'Sondage natif', strong: true },
   ],
   linkedin: [{ days: [2, 3, 4], hour: '9 h', label: 'Post sourcé', strong: true }],
-  youtube: [{ days: [1, 3, 5, 7], hour: '18 h', label: 'Short (si le post est un Reel)', strong: true }],
+  youtube: [
+    { days: [4], hour: '18 h', label: 'Le guide de la semaine', strong: true },
+    { days: [1, 3, 5, 7], hour: '18 h', label: 'Short (si le post est un Reel)' },
+  ],
   pinterest: [{ days: [1, 2, 3, 4, 5], hour: 'matin', label: 'Épingle', strong: true }],
 }
 

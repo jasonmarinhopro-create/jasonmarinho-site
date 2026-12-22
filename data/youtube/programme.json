@@ -1,13 +1,77 @@
 {
-  "etats": { "pilote": "Pilote prêt", "a_ecrire": "À écrire", "programmee": "Programmée", "en_ligne": "En ligne", "attente": "En attente" },
+  "etats": {
+    "pilote": "Pilote prêt",
+    "a_ecrire": "À écrire",
+    "programmee": "Programmée",
+    "en_ligne": "En ligne",
+    "attente": "En attente"
+  },
   "videos": [
-    { "slug": "100-euros-airbnb", "titre": "Airbnb : sur 100 € la nuit, combien il te reste vraiment ?", "question": "combien rapporte un Airbnb", "etat": "pilote", "duree": "3 min 10" },
-    { "slug": "taxe-de-sejour", "titre": "Taxe de séjour : qui la collecte, combien, et ce que tu dois faire", "question": "taxe de séjour Airbnb comment ça marche", "etat": "a_ecrire" },
-    { "slug": "declarer-revenus", "titre": "Déclarer ses revenus Airbnb : la bonne case, sans se tromper", "question": "comment déclarer revenus Airbnb", "etat": "a_ecrire" },
-    { "slug": "menage-entre-deux-voyageurs", "titre": "Ménage entre deux voyageurs : l’ordre qui évite les oublis", "question": "ménage Airbnb check-list", "etat": "a_ecrire" },
-    { "slug": "prix-minimum", "titre": "Fixer son prix minimum : le calcul en 4 chiffres", "question": "quel prix mettre sur Airbnb", "etat": "a_ecrire" },
-    { "slug": "premiere-annonce", "titre": "Ta première annonce Airbnb, ligne par ligne", "question": "créer une annonce Airbnb", "etat": "a_ecrire" },
-    { "slug": "classement-meuble", "titre": "Meublé classé : est-ce que ça vaut le coup pour toi ?", "question": "classement meublé de tourisme", "etat": "a_ecrire" },
-    { "slug": "numero-enregistrement", "titre": "Numéro d’enregistrement : ce que tu dois faire maintenant", "question": "numéro d’enregistrement Airbnb", "etat": "attente", "note": "Dès l’ouverture du téléservice national" }
+    {
+      "slug": "100-euros-airbnb",
+      "titre": "100 € la nuit sur Airbnb : combien il te reste vraiment ?",
+      "question": "combien rapporte un Airbnb",
+      "etat": "programmee",
+      "duree": "3 min 10",
+      "ton": "pose",
+      "date": "2026-12-23",
+      "youtube_id": "e5_h_PSsi_w"
+    },
+    {
+      "slug": "taxe-de-sejour",
+      "titre": "Taxe de séjour : qui la collecte, combien, et ce que tu dois faire",
+      "question": "taxe de séjour Airbnb comment ça marche",
+      "etat": "a_ecrire",
+      "ton": "pose",
+      "date": "2027-01-07"
+    },
+    {
+      "slug": "declarer-revenus",
+      "titre": "Déclarer ses revenus Airbnb : la bonne case, sans se tromper",
+      "question": "comment déclarer revenus Airbnb",
+      "etat": "a_ecrire",
+      "ton": "pose",
+      "date": "2027-01-14"
+    },
+    {
+      "slug": "menage-entre-deux-voyageurs",
+      "titre": "Ménage entre deux voyageurs : l’ordre qui évite les oublis",
+      "question": "ménage Airbnb check-list",
+      "etat": "a_ecrire",
+      "ton": "enjoue",
+      "date": "2027-01-21"
+    },
+    {
+      "slug": "prix-minimum",
+      "titre": "Fixer son prix minimum : le calcul en 4 chiffres",
+      "question": "quel prix mettre sur Airbnb",
+      "etat": "a_ecrire",
+      "ton": "enjoue",
+      "date": "2027-01-28"
+    },
+    {
+      "slug": "premiere-annonce",
+      "titre": "Ta première annonce Airbnb, ligne par ligne",
+      "question": "créer une annonce Airbnb",
+      "etat": "a_ecrire",
+      "ton": "enjoue",
+      "date": "2027-02-04"
+    },
+    {
+      "slug": "classement-meuble",
+      "titre": "Meublé classé : est-ce que ça vaut le coup pour toi ?",
+      "question": "classement meublé de tourisme",
+      "etat": "a_ecrire",
+      "ton": "pose",
+      "date": "2027-02-11"
+    },
+    {
+      "slug": "numero-enregistrement",
+      "titre": "Numéro d’enregistrement : ce que tu dois faire maintenant",
+      "question": "numéro d’enregistrement Airbnb",
+      "etat": "attente",
+      "note": "Dès l’ouverture du téléservice national",
+      "ton": "pose"
+    }
   ]
 }

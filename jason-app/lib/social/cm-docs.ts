@@ -10,7 +10,7 @@ const RAW = `https://raw.githubusercontent.com/${REPO}/main`
 export type PinRow = PinPlan
 
 /** Vidéo longue du programme YouTube (data/youtube/programme.json, 22/12/2026). */
-export interface VideoRow { slug: string; titre: string; question: string; etat: string; etatLabel: string; duree?: string; note?: string }
+export interface VideoRow { slug: string; titre: string; question: string; etat: string; etatLabel: string; duree?: string; note?: string; date?: string; ton?: string; youtube_id?: string }
 
 /** Programme des vidéos ; fichier absent ou abîmé : liste vide. */
 export function parseVideos(raw: string | null): VideoRow[] {

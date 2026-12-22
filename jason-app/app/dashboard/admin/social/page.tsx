@@ -44,7 +44,7 @@ export default async function SocialAdminPage() {
     loadCmDocs(),
     // Visites du site venues des réseaux (liens suivis utm_source), 30 derniers jours
     allRows<{ utm_source: string | null; utm_campaign: string | null; created_at: string }>((from, to) => admin.from('site_visits')
-      .select('utm_source, utm_campaign, created_at').in('utm_source', ['facebook', 'instagram', 'threads', 'linkedin', 'pinterest'])
+      .select('utm_source, utm_campaign, created_at').in('utm_source', ['facebook', 'instagram', 'threads', 'linkedin', 'pinterest', 'youtube'])
       .gte('created_at', since30).order('id').range(from, to), 20_000).then(r => r.rows).catch(() => []),
   ])
   const visits = ((visitRows ?? []) as Array<{ utm_source: string | null; utm_campaign: string | null; created_at: string }>)

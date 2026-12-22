@@ -234,20 +234,6 @@ function moteur() {
   window.aller(0)
 }
 
-/** Miniature 1280 x 720 : trois éléments au plus, lisible à 160 px de large. */
-export function pageMiniature(v, photo) {
-  const m = v.miniature
-  return assertNoBlank(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>@import url('/fonts/site-fonts.css');
-*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;font-family:'Outfit',sans-serif;background:#004C3F;color:#fff;position:relative}
-.ph{position:absolute;right:0;top:0;bottom:0;width:600px;background:url('${photo}') center/cover;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
-.t{position:absolute;left:58px;top:50px;font-weight:600;letter-spacing:-3px;line-height:1}
-.a{font-size:92px;position:relative;display:inline-block}.a::after{content:'';position:absolute;left:-8px;right:-8px;top:52%;height:12px;background:#F2BE3D;transform:rotate(-4deg)}
-.g{font-size:330px;letter-spacing:-16px;line-height:.92;color:#F2BE3D;margin-top:26px}
-.b{font-size:74px;letter-spacing:-2px;margin-top:22px}
-img{position:absolute;right:34px;top:32px;height:44px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}</style></head><body>
-<div class="ph"></div><div class="t"><div class="a">${esc(m.haut)}</div><div class="g">${esc(m.grand)}</div><div class="b">${esc(fr(m.bas))}</div></div><img src="/marque/guidhote-logo-blanc.svg" alt=""></body></html>`)
-}
-
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 /** Chapitres pour la description : le premier à 0:00, trois au moins, 10 s chacun (règles de YouTube). */
 export const chapitres = (v, temps) => v.scenes.map((s, i) => `${mmss(i ? temps.scenes[i].debut : 0)} ${fr(s.chapitre).replace(/\u00A0|\u202F/g, ' ')}`)

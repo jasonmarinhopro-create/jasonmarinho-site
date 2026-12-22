@@ -1,0 +1,20 @@
+{
+  "enjoue": {
+    "nom": "Enjoué",
+    "usage": "Le ton de base des vidéos",
+    "conseil": "Souris en parlant, ça s’entend. Exagère un peu, comme si tu racontais une bonne nouvelle à un ami.",
+    "texte": "Salut, c'est Jason ! Aujourd'hui, j'ai une super nouvelle pour toi. Tu vois ton calendrier vide en janvier ? Eh bien, on va le remplir ensemble ! Et tu vas voir, c'est beaucoup plus simple que ce que tu imagines. Trois réglages, dix minutes, et c'est parti !"
+  },
+  "pose": {
+    "nom": "Posé",
+    "usage": "Les sujets sérieux : impôts, règles, déclarations",
+    "conseil": "Prends ton temps, marque les points. Tu expliques à quelqu'un qui s’inquiète un peu.",
+    "texte": "On va prendre les choses dans l'ordre, tranquillement. D'abord, regarde ce que le voyageur a payé. Ensuite, retire la commission. Et seulement après, on parle des impôts. Si tu suis ces trois étapes, tu ne peux pas te tromper, et tu dormiras beaucoup mieux."
+  },
+  "complice": {
+    "nom": "Complice",
+    "usage": "Les Shorts et les astuces",
+    "conseil": "Rapproche-toi du micro et parle un peu plus vite, comme un secret qu’on partage.",
+    "texte": "Je vais te dire un truc que peu d'hôtes font. Avant de baisser ton prix, regarde d'abord ta durée minimum de séjour. Tu bloques peut-être des réservations sans le savoir ! Change ce petit réglage, attends deux jours, et reviens me dire ce qui s'est passé."
+  }
+}

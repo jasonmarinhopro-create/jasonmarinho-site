@@ -4,17 +4,7 @@ Refais le calcul avec tes chiffres (gratuit) :
 https://guidhote.fr/services/simulateurs/rentabilite-location-courte-duree?utm_source=youtube&utm_medium=video&utm_campaign=100-euros-airbnb
 
 Chapitres
-0:00 Où part ton argent
-0:12 L’exemple : 2 nuits à 100 €
-0:30 La commission Airbnb
-0:52 Le ménage et le linge
-1:06 Le piège de l’impôt
-1:35 Ce qu’il te reste
-1:51 1. Allonger les séjours
-2:07 2. Faire classer ton meublé
-2:24 3. Calculer ton prix à l’envers
-2:36 4. La réservation directe
-2:55 Refais le calcul
+{{CHAPITRES}}
 
 L'exemple : 2 nuits à 100 €, 50 € de ménage facturés, 65 € de ménage et de linge payés, meublé non classé au micro-BIC (moins de 15 000 € de recettes), location non professionnelle, tranche d'impôt à 11 %, pas de numéro de TVA. Ne sont pas comptés : crédit, charges, assurance, taxe foncière. La taxe de séjour est à part.
 

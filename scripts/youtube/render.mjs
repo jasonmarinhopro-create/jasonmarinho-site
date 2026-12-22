@@ -1,7 +1,7 @@
 // Rendu d'une vidéo longue YouTube (22/12/2026) : page pilotée image par
 // image (templates.mjs), 4 navigateurs en parallèle, voix de voix.py, musique
 // de la marque très basse, son à -14 LUFS (niveau de YouTube).
-//   node scripts/youtube/render.mjs <video.json> <dossier avec voix.wav et temps.json> [--apercu] [--photo=/img/…]
+//   node scripts/youtube/render.mjs <video.json> <dossier avec voix.wav et temps.json> [--apercu]
 // --apercu : une image par scène, sans vidéo.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -10,7 +10,7 @@ import http from 'node:http'
 import { execFileSync, spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-import { pageVideo, pageMiniature, chapitres, srt } from './templates.mjs'
+import { pageVideo, chapitres, srt } from './templates.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const FPS = 30
@@ -19,8 +19,7 @@ const [fichier, dossier, ...opts] = process.argv.slice(2)
 const v = JSON.parse(fs.readFileSync(fichier, 'utf8'))
 const court = v.format === 'short', W = court ? 1080 : 1920, H = court ? 1920 : 1080
 const temps = JSON.parse(fs.readFileSync(path.join(dossier, 'temps.json'), 'utf8'))
-const photo = opts.find(o => o.startsWith('--photo='))?.slice(8) ?? v.miniature?.photo ?? ''
-const pages = { '/__video': pageVideo(v, temps), ...(v.miniature ? { '/__mini': pageMiniature(v, photo) } : {}) }
+const pages = { '/__video': pageVideo(v, temps) }
 
 const srv = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0])
@@ -51,7 +50,6 @@ try {
     }, [i, W, H]))
     if (opts.includes('--apercu')) await p.screenshot({ path: path.join(dossier, `scene-${String(i + 1).padStart(2, '0')}.png`) })
   }
-  if (v.miniature) await (await ouvre(b, '/__mini', 1280, 720)).screenshot({ path: path.join(dossier, 'miniature.png') })
   await b.close()
   if (soucis.length) { console.error(soucis.join('\n')); process.exitCode = 1 }
   fs.writeFileSync(path.join(dossier, 'chapitres.txt'), chapitres(v, temps).join('\n') + '\n')

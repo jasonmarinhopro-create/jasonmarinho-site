@@ -15,7 +15,8 @@ import SocialStats from './SocialStats'
 import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
-import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, spaceTabs, type SpaceTab } from './SocialSpace'
+import SocialVoix, { usePrises } from './SocialVoix'
+import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, YoutubeTopos, spaceTabs, type SpaceTab } from './SocialSpace'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, SPACES, SPACE_ORDER, postOnNetwork, type Space } from './constants'
 
@@ -141,6 +142,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const spaceParam = searchParams.get('reseau') as Space | null
   const space: Space | null = spaceParam && (SPACE_ORDER as string[]).includes(spaceParam) ? spaceParam : null
   const [tab, setTab] = useState<SpaceTab>('stats')
+  const voix = usePrises(space === 'youtube')
   useEffect(() => { if (space) setTab(spaceTabs(space)[0][0]) }, [space])
   const openSpace = (sp: Space | null) => router.push(sp ? `/dashboard/admin/social?reseau=${sp}` : '/dashboard/admin/social')
   const spaceNets = space ? SPACES[space].networks : []
@@ -414,7 +416,9 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
       {space && tab === 'consignes' && <SpaceConsignes space={space} learnings={cmLearnings} />}
 
-      {space === 'youtube' && tab === 'videos' && <YoutubeVideos videos={videos} />}
+      {space === 'youtube' && tab === 'videos' && <YoutubeVideos videos={videos} tonsPrets={voix.prises ? voix.prises.map(p => p.ton) : null} onVoix={() => setTab('voix')} />}
+      {space === 'youtube' && tab === 'voix' && <SocialVoix prises={voix.prises} erreur={voix.erreur} onChange={voix.recharger} />}
+      {space === 'youtube' && tab === 'topos' && <YoutubeTopos />}
       {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} />}
 
       {space && tab === 'publications' && (

@@ -11,4 +11,9 @@ for i,sc in enumerate(json.load(open(video,encoding='utf-8'))['scenes']):
         k=f'{i+1:02d}-{j+1:02d}'; f=f'{sortie}/jason/{k}.wav'
         if (seul and k not in seul) or (not seul and os.path.exists(f)): continue
         txt=re.sub(r'\bDriing\b','Dring',b.partition(' || ')[0])
-        w,sr=m.generate_voice_clone(text=txt,language='French',voice_clone_prompt=pr); sf.write(f,w[0],sr); print(k,round(len(w[0])/sr,1),round(time.time()-t0),flush=True)
+        # Débit normal : 10 à 23 caractères par seconde ; en dehors, le modèle a répété ou coupé : on refait
+        for essai in range(4):
+            w,sr=m.generate_voice_clone(text=txt,language='French',voice_clone_prompt=pr); debit=len(txt)/(len(w[0])/sr)
+            if 10<=debit<=23: break
+            print(k,'refaite',round(debit),flush=True)
+        sf.write(f,w[0],sr); print(k,round(len(w[0])/sr,1),round(time.time()-t0),flush=True)
