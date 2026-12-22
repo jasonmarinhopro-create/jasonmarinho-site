@@ -7,6 +7,7 @@
 // ne sont plus dans l'interface (0 contact, Driing à part) ; leurs données restent.
 // Données chargées par page.tsx (service role après vérification du rôle admin).
 
+import type { EchangeRow } from '@/lib/outreach/echanges'
 import { useState } from 'react'
 import { SquaresFour, AddressBook, Gear, PaperPlaneTilt, SealCheck, CheckCircle, WarningCircle, XCircle, EnvelopeSimple, Lightning, MagnifyingGlass, LinkSimple } from '@phosphor-icons/react/dist/ssr'
 import { etatGeneral, METIERS, METIER_LABEL, type Cible, type Metier } from '@/lib/outreach/overview'
@@ -43,8 +44,8 @@ const TOUS_OK: Tab[] = ['apercu', 'fiches', 'envois']
 /** Onglets sans métier (sites pour les liens) */
 const SANS_METIER: Tab[] = ['liens']
 
-export default function ProspectionView({ sequences, contacts, settings, config, today, sends = [], fiches = null, stats, backlinks = null }: {
-  sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; today: string; sends?: SendRow[]; fiches?: FichesAdmin | null; stats: Stats; backlinks?: BacklinkRow[] | null
+export default function ProspectionView({ sequences, contacts, settings, config, today, sends = [], fiches = null, stats, backlinks = null, echanges = null }: {
+  sequences: SequenceRow[]; contacts: ContactRow[]; settings: SettingsRow; config: MailConfig; today: string; sends?: SendRow[]; fiches?: FichesAdmin | null; stats: Stats; backlinks?: BacklinkRow[] | null; echanges?: EchangeRow[] | null
 }) {
   const [tab, setTab] = useState<Tab>('apercu')
   const [sub, setSub] = useState<SubTab>('envoi')
@@ -111,7 +112,7 @@ export default function ProspectionView({ sequences, contacts, settings, config,
         </div>
       </section>
 
-      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} backlinks={backlinks} />}
+      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} backlinks={backlinks} echanges={echanges} />}
       {tab === 'fiches' && <FichesTab audience={metier} data={fiches} contacts={contacts} />}
       {tab === 'envois' && <EnvoisTab audience={metier} sends={sends} contacts={contacts} sequences={sequences} dailyCap={settings.daily_cap} />}
       {tab === 'contacts' && <RepliesPanel audience={actif} contacts={contacts} openFirst={focusReplies} />}
