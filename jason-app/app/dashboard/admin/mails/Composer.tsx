@@ -1,6 +1,8 @@
 'use client'
 
 // Écriture d'un e-mail (nouveau, réponse, transfert) et affichage isolé du HTML reçu.
+import { useTheme } from '@/components/ThemeProvider'
+import { emailSimple } from '@/lib/mail/pure'
 import { useMemo, useRef, useState } from 'react'
 import { Paperclip, PaperPlaneTilt, X } from '@phosphor-icons/react/dist/ssr'
 import { humanSize, type MailAccountId } from '@/lib/mail/pure'
@@ -30,12 +32,16 @@ export interface Draft {
 export function MailHtml({ html, images }: { html: string; images: boolean }) {
   const ref = useRef<HTMLIFrameElement>(null)
   const [h, setH] = useState(80)
+  // Mode sombre : un e-mail simple prend les couleurs de l'app, un e-mail mis en
+  // page (fonds, tableaux) garde sa feuille blanche, sinon il devient illisible
+  const { theme } = useTheme()
+  const sombre = theme !== 'light', enSombre = sombre && emailSimple(html)
   const doc = useMemo(() => {
     const csp = `default-src 'none'; style-src 'unsafe-inline' https: http:; font-src https: data:; img-src data: ${images ? 'https: http:' : ''}`
-    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%}</style></head><body>${html}</body></html>`
-  }, [html, images])
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%}${enSombre ? 'body,body *{color:#DDE6E1!important}body a{color:#F5CB62!important}' : ''}</style></head><body>${html}</body></html>`
+  }, [html, images, enSombre])
   const fit = () => { const d = ref.current?.contentDocument; if (d?.body) setH(Math.min(6000, Math.max(24, d.documentElement.scrollHeight + 8))) }
-  return <iframe ref={ref} title="Contenu de l'e-mail" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" srcDoc={doc} onLoad={fit} style={{ width: '100%', height: h, border: 'none', display: 'block', background: '#fff' }} />
+  return <iframe ref={ref} title="Contenu de l'e-mail" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" srcDoc={doc} onLoad={fit} style={{ width: '100%', height: h, border: 'none', display: 'block', background: enSombre ? 'transparent' : '#fff', ...(sombre && !enSombre ? { padding: 12, borderRadius: 12, boxSizing: 'content-box', width: 'calc(100% - 24px)' } : null) }} />
 }
 
 export function Composer({ d, setD, slots, modeles, sending, onSend, onFrom, onCancel }: {
@@ -88,7 +94,7 @@ export function Composer({ d, setD, slots, modeles, sending, onSend, onFrom, onC
             {modeles.map(m => <option key={m.id} value={m.id}>{m.titre}</option>)}
           </select>
           <button type="button" aria-pressed={d.withSig} onClick={() => set({ withSig: !d.withSig })} style={d.withSig ? s.chipOn : s.chip}>Signature</button>
-          {total > 20 * 1024 * 1024 && <span style={{ fontSize: 12, color: '#B3412E' }}>20 Mo au plus</span>}
+          {total > 20 * 1024 * 1024 && <span style={{ fontSize: 12, color: 'var(--ton-rouge)' }}>20 Mo au plus</span>}
         </div>
         <button type="button" onClick={onSend} disabled={sending} title="Ctrl + Entrée" style={{ ...s.btnP, opacity: sending ? 0.6 : 1 }}>{sending ? 'Envoi…' : <><PaperPlaneTilt size={16} weight="bold" />Envoyer</>}</button>
       </div>

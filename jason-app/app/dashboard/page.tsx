@@ -329,7 +329,7 @@ export default async function DashboardPage() {
   const learnerLevel =
     totalLessonsDone === 0 ? null :
     totalLessonsDone < 10 ? { label: 'Apprenti', color: '#2563eb' } :
-    totalLessonsDone < 30 ? { label: 'Praticien', color: '#15803d' } :
+    totalLessonsDone < 30 ? { label: 'Praticien', color: 'var(--ton-vert)' } :
     totalLessonsDone < 60 ? { label: 'Expert', color: 'var(--accent-text)' } :
                             { label: 'Maître', color: '#7c3aed' }
 

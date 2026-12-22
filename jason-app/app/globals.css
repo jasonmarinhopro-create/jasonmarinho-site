@@ -37,19 +37,20 @@
   --radius-lg:    18px;
 
   /* ── DARK THEME (default) ── */
-  /* Sombre « vert profond » (18/11/2026, Jason : « beaucoup plus dans ma DA ») :
-   * le vert du logo (#004C3F) assombri, au lieu du noir. Menu (--shell-bg)
-   * un cran plus foncé que la page (--bg). Le mode AMOLED reste noir. */
-  --bg:           #03302A;
-  --shell-bg:     #00241D;
-  --panel-border: rgba(255,255,255,0.08);
-  --bg-2:         #05372F;
-  --bg-3:         #083F36;
+  /* Sombre « vert nuit » (22/12/2026, version A choisie par Jason : « garder ce
+   * vert très sympa », pas de noir). Page très sombre (--frame-bg), blocs plus
+   * clairs (--shell-bg / --panel-bg), champs et ligne choisie en creux (--bg),
+   * teintes neutres au lieu de fonds jaunâtres. Le mode AMOLED reste noir. */
+  --bg:           #0F2822;
+  --shell-bg:     #14302A;
+  --panel-border: rgba(255,255,255,0.10);
+  --bg-2:         #1D3D35;
+  --bg-3:         #27493F;
 
-  --surface:      rgba(255,255,255,0.04);
-  --surface-2:    rgba(255,255,255,0.07);
-  --border:       rgba(255,255,255,0.08);
-  --border-2:     rgba(255,255,255,0.14);
+  --surface:      rgba(255,255,255,0.05);
+  --surface-2:    rgba(255,255,255,0.09);
+  --border:       rgba(255,255,255,0.13);
+  --border-2:     rgba(255,255,255,0.22);
 
   /* Floating surface — fond OPAQUE pour modals/popovers/tooltips/menus.
    * --surface est transparent (4 %) parce que les cartes du dashboard
@@ -57,59 +58,59 @@
    * Mais pour un élément FLOTTANT au-dessus de contenu arbitraire (popover
    * calendrier, onboarding, dropdown), un fond transparent rend le contenu
    * illisible. Toujours utiliser --floating-surface pour ces cas. */
-  --floating-surface: #053A31;
-  --floating-border:  rgba(255,255,255,0.12);
+  --floating-surface: #1F4138;
+  --floating-border:  rgba(255,255,255,0.16);
 
-  --text:         #f0f4ff;
+  --text:         #F1F5F2;
   --text-2:       rgba(240,244,255,0.62);
   --text-3:       rgba(240,244,255,0.38);
   --text-muted:   rgba(240,244,255,0.24);
 
   /* Nav (sidebar + header) */
-  --nav-bg:       rgba(0,51,42,0.98);
+  --nav-bg:       rgba(20,48,42,0.98);
   --nav-border:   rgba(255,255,255,0.06);
-  --nav-item:     rgba(240,244,255,0.94);
+  --nav-item:     #C3D0CA;
   --nav-active-bg: rgba(99,214,131,0.1);
   --nav-active-border: rgba(99,214,131,0.18);
   --nav-active-color: #63D683;
   --nav-admin-color: rgba(99,214,131,0.55);
 
   /* Accent text, yellow on dark, forest green on light */
-  --accent-text: #FFD56B;
+  --accent-text: #F5CB62;
 
   /* Accent tinted backgrounds (yellow-tinted on dark) */
-  --accent-bg:        rgba(255,213,107,0.07);
-  --accent-bg-2:      rgba(255,213,107,0.12);
-  --accent-border:    rgba(255,213,107,0.18);
-  --accent-border-2:  rgba(255,213,107,0.25);
+  --accent-bg:        rgba(255,255,255,0.07);
+  --accent-bg-2:      rgba(245,203,98,0.15);
+  --accent-border:    rgba(255,255,255,0.16);
+  --accent-border-2:  rgba(245,203,98,0.38);
 
   /* Card shadow */
   --card-shadow:  none;
 
   /* Input autofill */
-  --autofill-bg:  #053A31;
-  --autofill-text: #f0f4ff;
+  --autofill-bg:  #1F4138;
+  --autofill-text: #F1F5F2;
 }
 
 /* ── LIGHT THEME ── */
 [data-theme="light"] {
   /* 18/11/2026 : fond neutre (gris à peine teinté de vert) au lieu du vert
    * clair ; le vert de la marque reste pour l'actif, les boutons, les chiffres. */
-  --bg:           #F7F8F6;
+  --bg:           #F1F5F2;
   --bg-2:         #EDF0EC;
   --bg-3:         #E1E6E0;
   --shell-bg:     #ECEEEA;
-  --panel-border: rgba(16,40,32,0.09);
+  --panel-border: rgba(0,60,48,0.15);
 
   --surface:      #FFFFFF;
   --surface-2:    #F7F9F7;
-  --border:       rgba(0,76,63,0.14);
+  --border:       rgba(0,76,63,0.20);
   --border-2:     rgba(0,76,63,0.26);
 
   --floating-surface: #FFFFFF;
   --floating-border:  rgba(0,76,63,0.18);
 
-  --text:         #0B1D0F;
+  --text:         #0B1D16;
   --text-2:       rgba(11,29,15,0.72);
   --text-3:       rgba(11,29,15,0.52);
   --text-muted:   rgba(11,29,15,0.40);
@@ -117,7 +118,7 @@
   /* Nav */
   --nav-bg:       #FFFFFF;
   --nav-border:   rgba(0,76,63,0.10);
-  --nav-item:     rgba(11,29,15,0.56);
+  --nav-item:     #3F4F47;
   --nav-active-bg: rgba(0,76,63,0.10);
   --nav-active-border: rgba(0,76,63,0.22);
   --nav-active-color: #005A4A;
@@ -365,14 +366,30 @@ html.theme-switching *:not(.no-theme-transition)::after {
 :root {
   /* 30/11/2026 (Jason : « à la place des écrits en gris sur la partie sombre,
      mets du blanc pour que ça ressorte ») : textes secondaires plus clairs. */
-  --text-2:     rgba(240,244,255,0.90);
-  --text-3:     rgba(240,244,255,0.74);
-  --text-muted: rgba(240,244,255,0.64);
+  /* 22/12/2026 : trois niveaux nets sur le vert nuit (contraste mesuré par
+     lib/nav/theme-contraste.test.ts, 4,5 au moins sur tous les fonds). */
+  --text-2:     #C9D5CF;
+  --text-3:     #A6B8B0;
+  --text-muted: #A0B2AA;
+  /* Tons de texte (ambre, brun, rose, rouge) : à utiliser au lieu d'une couleur
+     en dur, illisible en sombre (Jason : « le 7 marron »). */
+  --ton-ambre-fonce: #FFC46B;
+  --ton-ambre: #F0B45A;
+  --ton-brun:  #D3B8A8;
+  --ton-rose:  #F09BC6;
+  --ton-rouge: #FF9C8A;
+  --ton-vert:  #7FD6A4;
 }
 [data-theme="light"] {
-  --text-2:     rgba(11,29,15,0.82);
-  --text-3:     rgba(11,29,15,0.68);
-  --text-muted: rgba(11,29,15,0.62);
+  --text-2:     #35453D;
+  --text-3:     #54635B;
+  --text-muted: #5A6961;
+  --ton-ambre-fonce: #8A5A12;
+  --ton-ambre: #8F5D11;
+  --ton-brun:  #6E5446;
+  --ton-rose:  #AD3573;
+  --ton-rouge: #B3412E;
+  --ton-vert:  #2A704A;
 }
 [data-theme="amoled"] {
   --text-2:     rgba(255,255,255,0.90);
@@ -1731,7 +1748,7 @@ a { color: inherit; }
 /* Variante broadcast @tous : rouge pour signaler 'notif à tous' (visible
    et un peu plus alarmant qu'un mention individuel). */
 .cn-mention-all {
-  color: #b45309;
+  color: var(--ton-ambre-fonce);
   background: rgba(217,119,6,0.10);
   border-color: rgba(217,119,6,0.30);
 }
@@ -1987,9 +2004,9 @@ html.jm-calm .fade-up {
   --card-radius: 16px;
   --inner-radius: 10px;
   --row-pad: 12px;
-  --line-soft: rgba(255,255,255,0.07);
+  --line-soft: rgba(255,255,255,0.10);
 }
-[data-theme="light"] { --line-soft: rgba(0,76,63,0.09); }
+[data-theme="light"] { --line-soft: rgba(0,60,48,0.13); }
 [data-theme="amoled"] { --line-soft: rgba(255,255,255,0.09); }
 @media (max-width: 768px) {
   :root { --card-pad: 16px; }
@@ -2068,8 +2085,8 @@ html.jm-calm .fade-up {
  * Dans le bloc de contenu, plus de cartes : sections à plat (.jm-flat).
  * Maquette : https://claude.ai/artifact/BF6LGs8vSz4DEFupMvxML1
  * ═════════════════════════════════════════════════════════════════════ */
-:root { --frame-bg: var(--bg); --panel-bg: var(--shell-bg); --tile-bg: #072d26; }
-[data-theme="light"] { --frame-bg: #EEF4EF; --panel-bg: #FFFFFF; --tile-bg: #F5F8F6; }
+:root { --frame-bg: #0B211C; --panel-bg: var(--shell-bg); --tile-bg: #1D3D35; }
+[data-theme="light"] { --frame-bg: #E6EDE8; --panel-bg: #FFFFFF; --tile-bg: #F5F8F6; }
 [data-theme="amoled"] { --frame-bg: #000000; --panel-bg: #0a0a0a; --tile-bg: #121212; }
 .dash-layout { background: var(--frame-bg) !important; }
 .dash-header { background: var(--frame-bg) !important; }

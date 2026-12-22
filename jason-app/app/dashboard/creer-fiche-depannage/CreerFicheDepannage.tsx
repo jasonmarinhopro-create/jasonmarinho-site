@@ -142,7 +142,7 @@ function Row({ children }: { children: React.ReactNode }) {
 function Field({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) {
   return (
     <label style={s.field}>
-      <span style={s.lbl}>{label}{required && <span style={{ color: '#dc2626' }}> *</span>}</span>
+      <span style={s.lbl}>{label}{required && <span style={{ color: 'var(--danger)' }}> *</span>}</span>
       {children}
       {hint && <span style={s.hint}>{hint}</span>}
     </label>
@@ -156,7 +156,7 @@ const s: Record<string, React.CSSProperties> = {
   titleEm: { color: 'var(--accent-text)', fontStyle: 'italic', fontWeight: 300 },
   sub: { fontSize: 13.5, color: 'var(--text-muted)', margin: '8px 0 0', lineHeight: 1.6 },
   pricingBox: { display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, marginBottom: 18, color: 'var(--text-2)' },
-  err: { padding: '12px 14px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.22)', borderRadius: 8, color: '#dc2626', fontSize: 13, marginBottom: 14 },
+  err: { padding: '12px 14px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.22)', borderRadius: 8, color: 'var(--danger)', fontSize: 13, marginBottom: 14 },
   form: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: 'clamp(18px, 2.5vw, 26px)', display: 'flex', flexDirection: 'column' as const, gap: 14 },
   row: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14 },
   field: { display: 'flex', flexDirection: 'column' as const, gap: 6 },

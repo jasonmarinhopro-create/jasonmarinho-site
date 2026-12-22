@@ -64,22 +64,22 @@ export default function OffreIdentite({ value, onChange, placesRestantes, champ 
 
       <div style={s.row}>
         <label style={s.field}>
-          <span style={s.lbl}>Prénom <span style={{ color: '#dc2626' }}>*</span></span>
+          <span style={s.lbl}>Prénom <span style={{ color: 'var(--danger)' }}>*</span></span>
           <input value={value.prenom} onChange={e => set('prenom', e.target.value)} required maxLength={60} autoComplete="given-name" placeholder="Marie" style={{ ...s.input, ...enErreur('prenom') }} />
         </label>
         <label style={s.field}>
-          <span style={s.lbl}>Nom <span style={{ color: '#dc2626' }}>*</span></span>
+          <span style={s.lbl}>Nom <span style={{ color: 'var(--danger)' }}>*</span></span>
           <input value={value.nom} onChange={e => set('nom', e.target.value)} required maxLength={80} autoComplete="family-name" placeholder="Dupont" style={{ ...s.input, ...enErreur('nom') }} />
         </label>
       </div>
       <div style={s.row}>
         <label style={s.field}>
-          <span style={s.lbl}>Téléphone <span style={{ color: '#dc2626' }}>*</span></span>
+          <span style={s.lbl}>Téléphone <span style={{ color: 'var(--danger)' }}>*</span></span>
           <input type="tel" value={value.telephone} onChange={e => set('telephone', e.target.value)} required maxLength={30} autoComplete="tel" placeholder="06 12 34 56 78" style={{ ...s.input, ...enErreur('telephone') }} />
           <span style={s.hint}>Un numéro ne sert qu&apos;à un seul compte.</span>
         </label>
         <label style={s.field}>
-          <span style={s.lbl}>SIRET <span style={{ color: '#dc2626' }}>*</span></span>
+          <span style={s.lbl}>SIRET <span style={{ color: 'var(--danger)' }}>*</span></span>
           <input value={value.siret} onChange={e => set('siret', e.target.value)} required maxLength={20} inputMode="numeric" placeholder="14 chiffres" style={{ ...s.input, ...enErreur('siret') }} />
           <span style={s.hint}>Vérifié auprès de l&apos;INSEE. Pour une entreprise individuelle, le prénom et le nom doivent être ceux du registre.</span>
         </label>

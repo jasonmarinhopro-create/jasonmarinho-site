@@ -109,7 +109,7 @@ function Box({ title, rows, base, impot, note, highlight, disabled, disabledText
         <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-fraunces), serif', fontSize: 18 }}>{eur(impot)}</strong>
       </div>
       {disabled && disabledText && <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--text-3)' }}>{disabledText}</p>}
-      {warning && <p style={{ margin: '8px 0 0', fontSize: 12, color: '#B7791F', lineHeight: 1.5 }}>{warning}</p>}
+      {warning && <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--ton-ambre)', lineHeight: 1.5 }}>{warning}</p>}
       {note && <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 }}>{note}</p>}
     </div>
   )

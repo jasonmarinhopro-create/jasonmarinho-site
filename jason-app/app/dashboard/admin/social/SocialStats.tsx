@@ -107,7 +107,7 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
               </div>
               {b.best ? (
                 <div className="ss-best">
-                  <Trophy size={14} weight="fill" style={{ color: '#B7791F', flexShrink: 0 }} />
+                  <Trophy size={14} weight="fill" style={{ color: 'var(--ton-ambre)', flexShrink: 0 }} />
                   <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{firstLine(b.best.p.body)}</span>
                   <span style={{ fontWeight: 700, color: 'var(--text)' }}>{eng(b.best.t)}</span>
                 </div>

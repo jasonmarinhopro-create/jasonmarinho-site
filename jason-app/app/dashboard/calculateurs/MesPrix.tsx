@@ -289,7 +289,7 @@ function LogementPricingCard({ logement, startsOpen }: { logement: LogementPrefi
 // ─────────────────────────────────────────────────────────────────────
 function PriceInput({ label, color, value, onChange, hint }: { label: string; color: string; value: string; onChange: (v: string) => void; hint: string }) {
   return (
-    <div style={{ ...s.priceField, borderColor: value ? color + '55' : 'var(--border)' }}>
+    <div style={{ ...s.priceField, borderColor: value ? `color-mix(in srgb, ${color} 33%, transparent)` : 'var(--border)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <span style={{ ...s.priceDot, background: color }} />
         <span style={s.priceLabel}>{label}</span>
@@ -393,11 +393,11 @@ function MarketComparison({ logement, draft }: { logement: LogementPrefill; draf
     if (Math.abs(diff) < 5) return { text: 'Dans la moyenne', color: 'var(--success-1)' }
     if (diff > 0) return {
       text: `+${diff}% au-dessus`,
-      color: diff > 30 ? 'var(--danger)' : '#d97706',
+      color: diff > 30 ? 'var(--danger)' : 'var(--ton-ambre)',
     }
     return {
       text: `${diff}% en dessous`,
-      color: diff < -30 ? 'var(--danger)' : '#d97706',
+      color: diff < -30 ? 'var(--danger)' : 'var(--ton-ambre)',
     }
   }
 
@@ -491,7 +491,7 @@ const s: Record<string, React.CSSProperties> = {
   cardTitle: { fontSize: '15px', fontWeight: 600, color: 'var(--text)', overflow: 'hidden' as const, textOverflow: 'ellipsis' as const, whiteSpace: 'nowrap' as const },
   cardMeta: { fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '2px' },
   badgeOk: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 9px', borderRadius: '999px', background: 'rgba(16,185,129,0.12)', color: 'var(--success-1)', fontSize: '11px', fontWeight: 600 },
-  badgeWarn: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 9px', borderRadius: '999px', background: 'rgba(217,119,6,0.12)', color: '#d97706', fontSize: '11px', fontWeight: 600 },
+  badgeWarn: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 9px', borderRadius: '999px', background: 'rgba(217,119,6,0.12)', color: 'var(--ton-ambre)', fontSize: '11px', fontWeight: 600 },
 
   cardBody: { padding: '18px 20px 20px', borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column' as const, gap: '22px' },
 
@@ -520,7 +520,7 @@ const s: Record<string, React.CSSProperties> = {
   compareValue: { fontSize: '22px', fontFamily: 'var(--font-fraunces), serif', fontWeight: 600, color: 'var(--text)', letterSpacing: '-0.5px', lineHeight: 1.1 },
   compareDiff: { fontSize: '12px', fontWeight: 600, marginTop: '2px' },
   compareSource: { fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' },
-  recoBox: { display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '12px 14px', background: 'rgba(217,119,6,0.08)', border: '1px solid rgba(217,119,6,0.2)', borderRadius: '10px', fontSize: '13px', color: '#d97706', lineHeight: 1.55, fontWeight: 500 },
+  recoBox: { display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '12px 14px', background: 'rgba(217,119,6,0.08)', border: '1px solid rgba(217,119,6,0.2)', borderRadius: '10px', fontSize: '13px', color: 'var(--ton-ambre)', lineHeight: 1.55, fontWeight: 500 },
 
   matrixWrap: { overflowX: 'auto' as const },
   matrix: { width: '100%', borderCollapse: 'collapse' as const, fontSize: '13px' },

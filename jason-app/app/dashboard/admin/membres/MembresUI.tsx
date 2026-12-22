@@ -262,12 +262,12 @@ export default function MembresUI({ members, monthlyRevenue, nowMs, initialFilte
         {[
           { filter: 'all',          icon: <Users size={16} />,                     value: members.length,     label: 'hôtes',         color: 'var(--text)' },
           { filter: 'standard',     icon: <Star size={16} weight="fill" />,        value: totalStandard,      label: 'Standard',      color: 'var(--accent-text)' },
-          { filter: 'driing',       icon: <Lightning size={16} weight="fill" />,   value: totalDriing,        label: 'Driing',        color: '#B7791F' },
+          { filter: 'driing',       icon: <Lightning size={16} weight="fill" />,   value: totalDriing,        label: 'Driing',        color: 'var(--ton-ambre)' },
           { filter: 'actif',        icon: <Pulse size={16} weight="fill" />,       value: totalActifs,        label: 'vus cette semaine', color: 'var(--accent-text)' },
-          { filter: 'tiede',        icon: <Bell size={16} weight="fill" />,        value: totalTiedes,        label: 'à relancer',    color: '#B7791F' },
+          { filter: 'tiede',        icon: <Bell size={16} weight="fill" />,        value: totalTiedes,        label: 'à relancer',    color: 'var(--ton-ambre)' },
           { filter: 'sans-logement', icon: <House size={16} weight="fill" />,      value: totalSansLogement,  label: 'sans logement', color: '#A4502A' },
-          { filter: 'investor',     icon: <Briefcase size={16} weight="fill" />,   value: totalInvestors,     label: 'investisseurs', color: '#6E5446' },
-          { filter: 'pro',          icon: <Camera size={16} weight="fill" />,      value: totalPros,          label: 'aussi pros',    color: '#B83A7C' },
+          { filter: 'investor',     icon: <Briefcase size={16} weight="fill" />,   value: totalInvestors,     label: 'investisseurs', color: 'var(--ton-brun)' },
+          { filter: 'pro',          icon: <Camera size={16} weight="fill" />,      value: totalPros,          label: 'aussi pros',    color: 'var(--ton-rose)' },
         ].map(({ filter: f, icon, value, label, color }) => {
           const active = f !== null && filterPlan === f && f !== 'all'
           return (
@@ -810,19 +810,19 @@ const s: Record<string, React.CSSProperties> = {
   contribChip: {
     display: 'inline-flex', alignItems: 'center', gap: '5px',
     fontSize: '11px', fontWeight: 600, padding: '3px 9px', borderRadius: '100px',
-    background: 'color-mix(in srgb, #B83A7C 10%, transparent)', color: '#B83A7C',
+    background: 'color-mix(in srgb, #B83A7C 10%, transparent)', color: 'var(--ton-rose)',
     border: '1px solid color-mix(in srgb, #B83A7C 22%, transparent)',
   },
   investorChip: {
     display: 'inline-flex', alignItems: 'center', gap: '5px',
     fontSize: '11px', fontWeight: 600, padding: '3px 9px', borderRadius: '100px',
-    background: 'color-mix(in srgb, #6E5446 10%, transparent)', color: '#6E5446',
+    background: 'color-mix(in srgb, #6E5446 10%, transparent)', color: 'var(--ton-brun)',
     border: '1px solid color-mix(in srgb, #6E5446 25%, transparent)',
   },
   photographerChip: {
     display: 'inline-flex', alignItems: 'center', gap: '5px',
     fontSize: '11px', fontWeight: 600, padding: '3px 9px', borderRadius: '100px',
-    background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: '#B7791F',
+    background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: 'var(--ton-ambre)',
     border: '1px solid color-mix(in srgb, #B7791F 25%, transparent)',
   },
   depannageChip: {

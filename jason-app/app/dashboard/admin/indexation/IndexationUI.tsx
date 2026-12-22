@@ -96,10 +96,10 @@ function isAuthError(message: string | null): boolean {
 function statusBadge(p: PageStatus): { label: string; color: string; bg: string } {
   if (p.httpStatus && p.httpStatus >= 400) return { label: `Page ${p.httpStatus}`, color: 'var(--danger-text)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)' }
   if (!p.lastCheckedAt) return { label: 'Jamais vérifiée', color: 'var(--text-muted)', bg: 'var(--surface)' }
-  if (isUnknown(p)) return { label: 'Erreur de vérification', color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 10%, transparent)' }
+  if (isUnknown(p)) return { label: 'Erreur de vérification', color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 10%, transparent)' }
   if (p.indexed) return { label: 'Indexée', color: 'var(--accent-text)', bg: 'rgba(74,222,128,0.10)' }
   const label = (p.coverageState && COVERAGE_LABELS[p.coverageState]) || p.coverageState || 'Pas indexée'
-  return { label, color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 10%, transparent)' }
+  return { label, color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 10%, transparent)' }
 }
 
 export default function IndexationUI({ pages: serverPages, fetchError, lastChecked, apiConfigured, connectedAt = null }: {
@@ -302,7 +302,7 @@ export default function IndexationUI({ pages: serverPages, fetchError, lastCheck
               { label: 'Indexées', n: indexed.length, color: 'var(--accent-text)' },
               { label: 'À soumettre', n: aSoumettre.length, color: 'var(--text)' },
               { label: 'Demandées, en attente de Google', n: notIndexed.length - aSoumettre.length, color: 'var(--text-2)' },
-              { label: 'Statut inconnu (erreur)', n: live.filter(isUnknown).length, color: '#B7791F' },
+              { label: 'Statut inconnu (erreur)', n: live.filter(isUnknown).length, color: 'var(--ton-ambre)' },
               { label: 'Jamais vérifiées', n: neverChecked.length, color: 'var(--text-muted)' },
             ].filter(r => r.n > 0 || r.label === 'Indexées').map(r => (
               <div key={r.label} style={s.asideRow}>
@@ -349,7 +349,7 @@ export default function IndexationUI({ pages: serverPages, fetchError, lastCheck
 
       {showReconnect && (
         <div style={s.warnBox}>
-          <Warning size={18} weight="fill" style={{ color: '#B7791F', flexShrink: 0, marginTop: '1px' }} />
+          <Warning size={18} weight="fill" style={{ color: 'var(--ton-ambre)', flexShrink: 0, marginTop: '1px' }} />
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' as const }}>
             <span style={{ fontSize: '13px', color: 'var(--text-2)', lineHeight: 1.55, flex: '1 1 420px' }}>
               <strong style={{ color: 'var(--text)' }}>La connexion à Google Search Console a expiré.</strong>{' '}
@@ -470,7 +470,7 @@ export default function IndexationUI({ pages: serverPages, fetchError, lastCheck
                     Vérifiée {fmtDateTime(p.lastCheckedAt)}
                     {p.lastmod && <> · modifiée {fmtDate(p.lastmod)}</>}
                     {submittedAt && <span style={{ color: 'var(--accent-text)' }}> · demandée le {fmtDate(submittedAt)}</span>}
-                    {p.error && <span style={{ color: '#B7791F' }}> · {isStaleAuth(p) ? 'à revérifier (erreur d’avant ta reconnexion)' : isAuthError(p.error) ? 'connexion Google expirée, statut non vérifié' : p.error}</span>}
+                    {p.error && <span style={{ color: 'var(--ton-ambre)' }}> · {isStaleAuth(p) ? 'à revérifier (erreur d’avant ta reconnexion)' : isAuthError(p.error) ? 'connexion Google expirée, statut non vérifié' : p.error}</span>}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }} className="jm-idx-actions">

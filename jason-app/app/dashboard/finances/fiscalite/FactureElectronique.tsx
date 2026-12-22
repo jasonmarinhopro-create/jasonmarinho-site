@@ -14,7 +14,7 @@ import { TIIME_URL, INDY_URL } from '@/lib/pros/invoicing-partners'
 import { ui } from '../_ui/ui'
 
 const STORE = 'jm-facture-electronique-v1'
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 
 const TVA_OPTIONS: Array<{ value: TvaStatus; label: string; hint: string }> = [
   { value: 'exonere', label: 'Non, exonérée', hint: 'meublé sans services' },

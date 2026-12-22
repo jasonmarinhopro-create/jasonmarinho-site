@@ -83,7 +83,7 @@ export default function SuggestionsAdmin({ initialSuggestions }: { initialSugges
       <div style={s.kpiRow}>
         <Kpi label="Total" value={stats.total} color="var(--text)" icon={<Lightbulb size={16} weight="duotone" />} />
         <Kpi label="Formations" value={stats.formations} color="var(--accent-text)" icon={<GraduationCap size={16} weight="duotone" />} />
-        <Kpi label="Partenaires" value={stats.partenaires} color="#6E5446" icon={<Handshake size={16} weight="duotone" />} />
+        <Kpi label="Partenaires" value={stats.partenaires} color="var(--ton-brun)" icon={<Handshake size={16} weight="duotone" />} />
         <Kpi label="7 derniers jours" value={stats.last7days} color="var(--accent-text)" icon={<Lightbulb size={16} weight="duotone" />}
           hint={stats.last7days > 0 ? `${stats.last7days} récent${stats.last7days > 1 ? 'es' : 'e'}` : 'rien de récent'}
         />
@@ -94,7 +94,7 @@ export default function SuggestionsAdmin({ initialSuggestions }: { initialSugges
         <div style={s.filterRow}>
           <FilterChip active={filter === 'all'} onClick={() => setFilter('all')} label="Toutes" count={stats.total} />
           <FilterChip active={filter === 'formation'} onClick={() => setFilter('formation')} label="Formations" count={stats.formations} color="var(--accent-text)" />
-          <FilterChip active={filter === 'partenaire'} onClick={() => setFilter('partenaire')} label="Partenaires" count={stats.partenaires} color="#6E5446" />
+          <FilterChip active={filter === 'partenaire'} onClick={() => setFilter('partenaire')} label="Partenaires" count={stats.partenaires} color="var(--ton-brun)" />
         </div>
         <div style={s.searchWrap}>
           <MagnifyingGlass size={13} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
@@ -210,7 +210,7 @@ const s: Record<string, React.CSSProperties> = {
   rowHead: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' as const, justifyContent: 'space-between' },
   typeTag: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 10px', borderRadius: '999px', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.3px', textTransform: 'uppercase' as const, border: '1px solid' },
   typeFormation: { background: 'var(--accent-bg)', color: 'var(--accent-text)', borderColor: 'var(--accent-border)' },
-  typePartenaire: { background: 'color-mix(in srgb, #6E5446 10%, transparent)', color: '#6E5446', borderColor: 'color-mix(in srgb, #6E5446 22%, transparent)' },
+  typePartenaire: { background: 'color-mix(in srgb, #6E5446 10%, transparent)', color: 'var(--ton-brun)', borderColor: 'color-mix(in srgb, #6E5446 22%, transparent)' },
   metaCol: { display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' as const, marginLeft: 'auto' },
   metaItem: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: 'var(--text-2)' },
   metaDate: { fontSize: '11.5px', color: 'var(--text-3)' },

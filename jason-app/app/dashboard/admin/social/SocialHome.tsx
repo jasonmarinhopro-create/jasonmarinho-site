@@ -373,7 +373,7 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle, onOpen }
             <button type="button" className="sh-best sh-click" onClick={() => onOpen(best.p)} title="Voir la publication">
               <span className="sh-best-im">{bestCover ? <Image src={bestCover} alt="" fill sizes="120px" style={{ objectFit: 'cover' }} /> : <span className="sh-aa">Aa</span>}</span>
               <span style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ ...st.itemTitle, whiteSpace: 'normal' }}><Trophy size={13} weight="fill" style={{ color: '#B7791F', marginRight: 6, verticalAlign: -2 }} />{firstLine(best.p.body)}</span>
+                <span style={{ ...st.itemTitle, whiteSpace: 'normal' }}><Trophy size={13} weight="fill" style={{ color: 'var(--ton-ambre)', marginRight: 6, verticalAlign: -2 }} />{firstLine(best.p.body)}</span>
                 <Nets list={netsOf(best.p)} sub={subOf(best.p)} />
                 <span style={{ fontSize: 13, color: 'var(--text)' }}><b>{best.likes}</b> j’aime · <b>{best.coms}</b> commentaire{best.coms > 1 ? 's' : ''}</span>
               </span>
@@ -407,7 +407,7 @@ const CSS = `
 .sh-state span,.sh-state li{font-size:12.5px;color:var(--text-2)}
 .sh-state ul{margin:2px 0 0;padding-left:16px}
 .sh-state.ok{background:var(--accent-bg);color:var(--accent-text)}
-.sh-state.warn{background:rgba(242,190,61,.18);color:#8A5A00}
+.sh-state.warn{background:rgba(242,190,61,.18);color:var(--ton-ambre-fonce)}
 .sh-state.error{background:var(--danger-bg);color:var(--danger-text)}
 .sh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .sh-card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel-bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;border:1px solid transparent;transition:border-color .15s,transform .15s}
@@ -416,7 +416,7 @@ const CSS = `
 .sh-card-top{display:flex;gap:12px;align-items:center;min-width:0}
 .sh-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .sh-pill.ok{background:var(--accent-bg);color:var(--accent-text)}
-.sh-pill.warn{background:rgba(242,190,61,.2);color:#8A5A00}
+.sh-pill.warn{background:rgba(242,190,61,.2);color:var(--ton-ambre-fonce)}
 .sh-pill.err{background:var(--danger-bg);color:var(--danger-text)}
 .sh-pill.off{background:var(--tile-bg);color:var(--text-3)}
 .sh-prog{height:6px;border-radius:9px;background:var(--tile-bg);overflow:hidden}

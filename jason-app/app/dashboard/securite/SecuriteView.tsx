@@ -37,7 +37,7 @@ export interface UpcomingGuest {
 }
 
 const RED = 'var(--danger)'
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 
 const ARNAQUES: Array<{ titre: string; comment: string; reflexe: string; source?: { label: string; url: string } }> = [
   {

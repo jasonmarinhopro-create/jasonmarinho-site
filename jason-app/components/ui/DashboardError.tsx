@@ -156,7 +156,7 @@ export default function DashboardError({ error, reset, label }: Props) {
 }
 
 function Ligne({ icone, nom, valeur, etat, dernier }: { icone: React.ReactNode; nom: string; valeur: string; etat: 'ok' | 'attente' | 'ko'; dernier?: boolean }) {
-  const couleur = etat === 'ok' ? 'var(--accent-text)' : etat === 'ko' ? '#b7791f' : 'var(--text-3)'
+  const couleur = etat === 'ok' ? 'var(--accent-text)' : etat === 'ko' ? 'var(--ton-ambre)' : 'var(--text-3)'
   return (
     <li style={{ ...s.ligne, borderBottom: dernier ? 'none' : '1px solid var(--border)' }}>
       <span style={{ display: 'inline-flex', color: 'var(--accent-text)', flexShrink: 0 }}>{icone}</span>

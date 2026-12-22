@@ -123,7 +123,7 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
                     <Step label="Fiche ou client" n={c.gagnes} note={c.clients ? `dont ${c.clients} client${c.clients > 1 ? 's' : ''}` : undefined} end />
                   </div>
                   <p style={st.out}>
-                    Sortis : {c.desinscrits ? <b style={{ color: '#8A5A12' }}>{fr(c.desinscrits)} désinscrit{c.desinscrits > 1 ? 's' : ''}</b> : '0 désinscrit'}
+                    Sortis : {c.desinscrits ? <b style={{ color: 'var(--ton-ambre-fonce)' }}>{fr(c.desinscrits)} désinscrit{c.desinscrits > 1 ? 's' : ''}</b> : '0 désinscrit'}
                     {c.desinscrits && c.contactes ? ` (${pct(c.desinscrits, c.contactes)} %)` : ''}
                     {c.sansSuite ? ` · ${c.sansSuite} réponse${c.sansSuite > 1 ? 's' : ''} sans fiche pour l'instant` : ''}
                     {c.aTrouver ? ` · ${fr(c.aTrouver)} sans e-mail` : ''}
@@ -155,8 +155,8 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
                 </div>
               ) : (
                 <div style={st.notice}>
-                  <PauseCircle size={18} weight="fill" style={{ color: '#B7791F', flexShrink: 0 }} />
-                  <span><strong style={{ color: '#8A5A12' }}>E-mails en pause</strong>, ils attendent ton accord. Rien ne part tant que tu ne les as pas activés.</span>
+                  <PauseCircle size={18} weight="fill" style={{ color: 'var(--ton-ambre)', flexShrink: 0 }} />
+                  <span><strong style={{ color: 'var(--ton-ambre-fonce)' }}>E-mails en pause</strong>, ils attendent ton accord. Rien ne part tant que tu ne les as pas activés.</span>
                 </div>
               )}
               <button type="button" onClick={() => onGo('fiches')} style={st.btn}>Voir les fiches <CaretRight size={13} weight="bold" /></button>
@@ -230,7 +230,7 @@ function Echanges({ contacts, rows, metier }: { contacts: ContactRow[]; rows: Ec
 }
 
 const NIVEAU: Record<Conseil['niveau'], { label: string; color: string }> = {
-  premier: { label: 'À faire en premier', color: '#8A5A12' },
+  premier: { label: 'À faire en premier', color: 'var(--ton-ambre-fonce)' },
   ensuite: { label: 'Ensuite', color: 'var(--accent-text)' },
   decision: { label: 'Ta décision', color: 'var(--accent-text)' },
   info: { label: 'Bon à savoir', color: 'var(--text-3)' },
@@ -252,7 +252,7 @@ function Step({ label, n, note, end, warn }: { label: string; n: number | string
   return (
     <div style={{ ...st.step, ...(end ? { background: 'var(--accent-bg)' } : {}) }}>
       <small style={st.stepK}>{label}</small>
-      <span><b style={{ fontSize: 18, fontWeight: 700, color: warn ? '#8A5A12' : end ? 'var(--accent-text)' : 'var(--text)' }}>{typeof n === 'number' ? fr(n) : n}</b>{note && <em style={st.stepNote}>{note}</em>}</span>
+      <span><b style={{ fontSize: 18, fontWeight: 700, color: warn ? 'var(--ton-ambre-fonce)' : end ? 'var(--accent-text)' : 'var(--text)' }}>{typeof n === 'number' ? fr(n) : n}</b>{note && <em style={st.stepNote}>{note}</em>}</span>
     </div>
   )
 }
@@ -286,7 +286,7 @@ const st: Record<string, React.CSSProperties> = {
   mh: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' },
   tag: { fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 999 },
   tagOk: { background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  tagAm: { background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: '#8A5A12' },
+  tagAm: { background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre-fonce)' },
   step: { background: 'var(--tile-bg)', borderRadius: 10, padding: '9px 11px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 },
   stepK: { fontSize: 11.5, fontWeight: 600, color: 'var(--text-3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
   stepNote: { fontStyle: 'normal', fontSize: 11.5, color: 'var(--text-3)', marginLeft: 5 },

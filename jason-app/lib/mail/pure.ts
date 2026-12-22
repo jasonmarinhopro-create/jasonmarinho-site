@@ -170,3 +170,9 @@ export const MODELES: Array<{ id: string; titre: string; texte: string }> = [
   { id: 'appel', titre: 'Proposer un appel', texte: 'Bonjour,\n\nLe plus simple serait peut-être d\'en parler cinq minutes par téléphone. Quel moment vous arrange cette semaine ?\n\nBonne journée,' },
   { id: 'membre', titre: 'Réponse à un hôte (tutoiement)', texte: 'Bonjour,\n\nMerci pour ton message. \n\nN\'hésite pas si tu as d\'autres questions, je suis là pour t\'aider.\n\nBonne journée,' },
 ]
+
+/** E-mail sans mise en page (ni fond, ni tableau, ni feuille de style) : il peut
+ *  prendre les couleurs du mode sombre sans devenir illisible. */
+export function emailSimple(html: string): boolean {
+  return !/<(table|style|font)\b|\bbgcolor\s*=|background(-color|-image)?\s*:/i.test(html)
+}

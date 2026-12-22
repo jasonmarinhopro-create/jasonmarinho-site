@@ -51,10 +51,10 @@ const PROFILE_DEFS: Record<Exclude<ProfileFilter, 'all'>, {
   bg: string
 }> = {
   commun:       { label: 'Essentiels · pour tous', icon: <Sparkle   size={13} weight="fill" />, color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  gites:        { label: 'Gîtes · EI ou SASU',     icon: <HouseLine size={13} weight="fill" />, color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  chambres:     { label: "Chambres d'hôtes",       icon: <Coffee    size={13} weight="fill" />, color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  conciergerie: { label: 'Conciergeries',          icon: <Buildings size={13} weight="fill" />, color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
-  direct:       { label: 'Réservation directe',    icon: <Handshake size={13} weight="fill" />, color: '#2F7D52', bg: 'rgba(47,158,91,0.12)' },
+  gites:        { label: 'Gîtes · EI ou SASU',     icon: <HouseLine size={13} weight="fill" />, color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  chambres:     { label: "Chambres d'hôtes",       icon: <Coffee    size={13} weight="fill" />, color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  conciergerie: { label: 'Conciergeries',          icon: <Buildings size={13} weight="fill" />, color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
+  direct:       { label: 'Réservation directe',    icon: <Handshake size={13} weight="fill" />, color: 'var(--ton-vert)', bg: 'rgba(47,158,91,0.12)' },
 }
 
 const GUIDE_CARDS: GuideCard[] = [
@@ -139,7 +139,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'commun-channel-managers',
     profile: 'commun',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <Stack size={22} weight="fill" />,
     title: 'Channel managers & outils',
     subtitle: 'Mutualiser calendriers, prix, messages',
@@ -158,7 +158,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'commun-avis',
     profile: 'commun',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <Star size={22} weight="fill" />,
     title: 'Avis & e-réputation',
     subtitle: 'La clé de ta crédibilité, toutes plateformes confondues',
@@ -198,7 +198,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'gites-statut',
     profile: 'gites',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <Scales size={22} weight="fill" />,
     title: 'Statut juridique : EI ou SASU ?',
     subtitle: 'Choisir la bonne structure selon ton projet',
@@ -274,7 +274,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'gites-permis',
     profile: 'gites',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <IdentificationBadge size={22} weight="fill" />,
     title: 'Permis de louer & changement d\'usage',
     subtitle: 'Les pièges des grandes villes et zones tendues',
@@ -314,7 +314,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'gites-rentabilite',
     profile: 'gites',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <Calculator size={22} weight="fill" />,
     title: 'Calculer la rentabilité d\'un bien',
     subtitle: 'Avant d\'acheter, mesurer le cash-flow réel',
@@ -335,7 +335,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'chambres-regles',
     profile: 'chambres',
-    iconColor: '#B83A7C', iconBg: 'rgba(244,114,182,0.14)',
+    iconColor: 'var(--ton-rose)', iconBg: 'rgba(244,114,182,0.14)',
     icon: <Gavel size={22} weight="fill" />,
     title: 'Les règles légales des chambres d\'hôtes',
     subtitle: 'Les obligations que beaucoup ignorent',
@@ -356,7 +356,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'chambres-fiscalite',
     profile: 'chambres',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <CurrencyEur size={22} weight="fill" />,
     title: "Fiscalité spécifique chambres d'hôtes",
     subtitle: 'Différente du meublé de tourisme classique',
@@ -396,7 +396,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'chambres-haccp',
     profile: 'chambres',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <ForkKnife size={22} weight="fill" />,
     title: 'HACCP & hygiène alimentaire (petit-déj)',
     subtitle: 'Servir un petit-déjeuner = obligations sanitaires',
@@ -439,7 +439,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'conciergerie-hoguet',
     profile: 'conciergerie',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <Scales size={22} weight="fill" />,
     title: "Loi Hoguet : quand s'applique-t-elle ?",
     subtitle: 'La question que toute conciergerie doit se poser',
@@ -461,7 +461,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'conciergerie-statut',
     profile: 'conciergerie',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <Briefcase size={22} weight="fill" />,
     title: 'Statuts recommandés & TVA',
     subtitle: 'Choisir la bonne structure pour scaler',
@@ -496,7 +496,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'conciergerie-equipe',
     profile: 'conciergerie',
-    iconColor: '#B83A7C', iconBg: 'rgba(244,114,182,0.14)',
+    iconColor: 'var(--ton-rose)', iconBg: 'rgba(244,114,182,0.14)',
     icon: <UserGear size={22} weight="fill" />,
     title: 'URSSAF, équipe ménage & sous-traitance',
     subtitle: 'Recruter et déclarer correctement',
@@ -530,7 +530,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'conciergerie-scaler',
     profile: 'conciergerie',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <ChartLineUp size={22} weight="fill" />,
     title: 'Scaler de 5 à 30 mandats',
     subtitle: 'Industrialiser sans casser la qualité',
@@ -569,7 +569,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'direct-assurance',
     profile: 'direct',
-    iconColor: '#B83A7C', iconBg: 'rgba(244,114,182,0.14)',
+    iconColor: 'var(--ton-rose)', iconBg: 'rgba(244,114,182,0.14)',
     icon: <ShieldCheck size={22} weight="fill" />,
     title: "Assurance : pas d'AirCover hors Airbnb",
     subtitle: 'La protection que tu dois assurer toi-même',
@@ -587,7 +587,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'direct-visibilite',
     profile: 'direct',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <Megaphone size={22} weight="fill" />,
     title: 'Se rendre visible sans Airbnb',
     subtitle: 'Les canaux pour remplir ton calendrier en direct',
@@ -666,7 +666,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'direct-conversion',
     profile: 'direct',
-    iconColor: '#B7791F', iconBg: 'rgba(255,213,107,0.20)',
+    iconColor: 'var(--ton-ambre)', iconBg: 'rgba(255,213,107,0.20)',
     icon: <ChatCircleText size={22} weight="fill" />,
     title: 'Convertir tes voyageurs plateforme → direct',
     subtitle: 'La stratégie pour s\'affranchir des commissions',
@@ -689,7 +689,7 @@ const GUIDE_CARDS: GuideCard[] = [
   {
     id: 'direct-fidelisation',
     profile: 'direct',
-    iconColor: '#6E5446', iconBg: 'rgba(139,109,94,0.14)',
+    iconColor: 'var(--ton-brun)', iconBg: 'rgba(139,109,94,0.14)',
     icon: <EnvelopeSimple size={22} weight="fill" />,
     title: 'Fidéliser : email, parrainage, séjours longs',
     subtitle: 'La résa directe se construit sur le temps long',
@@ -710,7 +710,7 @@ const GUIDE_CARDS: GuideCard[] = [
 
 const RULE_STYLES: Record<RuleType, { color: string; bg: string }> = {
   // Point d'attention en ambre (avant : rouge, lu comme une alerte partout)
-  warn: { color: '#B7791F', bg: 'rgba(255,213,107,0.16)' },
+  warn: { color: 'var(--ton-ambre)', bg: 'rgba(255,213,107,0.16)' },
   ok:   { color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
   info: { color: 'var(--text-2)', bg: 'var(--surface-2)' },
 }
@@ -733,7 +733,7 @@ function GuideCardItem({ card }: { card: GuideCard }) {
       data-profile={card.profile}
       data-search={searchText}
     >
-      <div style={{ ...s.profileBadge, color: profileDef.color, background: profileDef.bg, borderColor: `${profileDef.color}40` }}>
+      <div style={{ ...s.profileBadge, color: profileDef.color, background: profileDef.bg, borderColor: `color-mix(in srgb, ${profileDef.color} 25%, transparent)` }}>
         {profileDef.icon}
         {profileDef.label}
       </div>

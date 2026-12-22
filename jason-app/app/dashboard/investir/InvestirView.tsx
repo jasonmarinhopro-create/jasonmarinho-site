@@ -114,7 +114,7 @@ export default function InvestirView({ projects, firstName }: { projects: Invest
           <ArrowRight size={16} weight="bold" style={{ color: 'var(--text-3)' }} />
         </Link>
         <Link href="/dashboard/investir/comparateur" style={s.toolCard} className="quick-hover">
-          <div style={{ ...s.toolIcon, background: 'rgba(255,213,107,0.22)', color: '#8A5A12' }}><MapPin size={20} weight="fill" /></div>
+          <div style={{ ...s.toolIcon, background: 'rgba(255,213,107,0.22)', color: 'var(--ton-ambre-fonce)' }}><MapPin size={20} weight="fill" /></div>
           <div style={s.toolBody}>
             <div style={s.toolTitle}>Comparer les villes</div>
             <div style={s.toolDesc}>Prix moyen, occupation, potentiel et réglementation, ville par ville.</div>
@@ -122,7 +122,7 @@ export default function InvestirView({ projects, firstName }: { projects: Invest
           <ArrowRight size={16} weight="bold" style={{ color: 'var(--text-3)' }} />
         </Link>
         <Link href="/dashboard/investir/simulateurs" style={s.toolCard} className="quick-hover">
-          <div style={{ ...s.toolIcon, background: 'color-mix(in srgb, #6E5446 14%, transparent)', color: '#6E5446' }}><Calculator size={20} weight="fill" /></div>
+          <div style={{ ...s.toolIcon, background: 'color-mix(in srgb, #6E5446 14%, transparent)', color: 'var(--ton-brun)' }}><Calculator size={20} weight="fill" /></div>
           <div style={s.toolBody}>
             <div style={s.toolTitle}>Simuler la rentabilité et la fiscalité</div>
             <div style={s.toolDesc}>Rentabilité nette, micro-BIC ou réel en LMNP : teste ton scénario d&apos;achat.</div>

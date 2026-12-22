@@ -5,8 +5,8 @@ import type { CSSProperties, ReactNode } from 'react'
 export const COLORS = {
   revenus: 'var(--accent-text)',
   aVenir: 'rgba(47,158,91,0.35)',
-  commissions: '#B7791F',
-  charges: '#C2410C',
+  commissions: 'var(--ton-ambre)',
+  charges: 'var(--ton-rouge)',
   neutre: 'var(--text-3)',
 }
 

@@ -39,16 +39,16 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 const DEPOSIT_LABELS: Record<string, { label: string; color: string; bg: string }> = {
   pending:  { label: 'En attente de paiement', color: 'var(--text-2)', bg: 'var(--bg-2)' },
   held:     { label: 'Carte bloquée, rien n’a été débité', color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  captured: { label: 'Somme retenue',           color: '#8A5A12', bg: 'rgba(255,213,107,0.08)' },
+  captured: { label: 'Somme retenue',           color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.08)' },
   released: { label: 'Libérée : rien n’a été prélevé', color: 'var(--text-2)', bg: 'var(--bg-2)' },
-  expired:  { label: 'Expirée : la carte n’est plus bloquée', color: '#8A5A12', bg: 'color-mix(in srgb, #B7791F 10%, transparent)' },
+  expired:  { label: 'Expirée : la carte n’est plus bloquée', color: 'var(--ton-ambre-fonce)', bg: 'color-mix(in srgb, #B7791F 10%, transparent)' },
   failed:   { label: 'Échec paiement',           color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 8%, transparent)' },
 }
 
 const PAYMENT_LABELS: Record<string, { label: string; color: string; bg: string }> = {
   pending:  { label: 'En attente de paiement', color: 'var(--text-2)', bg: 'var(--bg-2)' },
   paid:     { label: 'Réglé',                color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  refunded: { label: 'Remboursé',              color: '#8A5A12', bg: 'rgba(255,213,107,0.08)' },
+  refunded: { label: 'Remboursé',              color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.08)' },
   failed:   { label: 'Échec paiement',          color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 8%, transparent)' },
 }
 
@@ -227,7 +227,7 @@ export default function DepositModal({ contract, hostIban, hostBic, onClose }: P
                 Paiement de la réservation
               </p>
               <div style={{ ...amountBox, borderColor: 'rgba(255,213,107,0.25)', background: 'rgba(255,213,107,0.06)' }}>
-                <p style={{ ...amountLabel, color: '#8A5A12' }}>Loyer total</p>
+                <p style={{ ...amountLabel, color: 'var(--ton-ambre-fonce)' }}>Loyer total</p>
                 <p style={amountValue}>{paymentAmount.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} €</p>
               </div>
               {paymentStatusMeta && (
@@ -335,7 +335,7 @@ export default function DepositModal({ contract, hostIban, hostBic, onClose }: P
 
               {done === 'captured' && (
                 <div style={successBox}>
-                  <strong style={{ color: '#8A5A12' }}>Somme retenue</strong>
+                  <strong style={{ color: 'var(--ton-ambre-fonce)' }}>Somme retenue</strong>
                   <p style={{ ...hint, margin: '4px 0 0' }}>{fmt(keepValue)} € versés sur ton compte Stripe{keepValue < depositAmount ? ', le reste est libéré' : ''}. {contract.locataire_prenom} a reçu un e-mail.</p>
                 </div>
               )}
@@ -353,7 +353,7 @@ export default function DepositModal({ contract, hostIban, hostBic, onClose }: P
                 <p style={hint}>Le blocage a été levé : le voyageur n&apos;a rien payé.</p>
               )}
               {longStay && depositStatus !== 'captured' && depositStatus !== 'released' && (
-                <p style={{ ...hint, color: '#8A5A12' }}>
+                <p style={{ ...hint, color: 'var(--ton-ambre-fonce)' }}>
                   <Warning size={13} weight="fill" style={{ verticalAlign: '-2px', marginRight: '5px' }} />
                   Séjour de plus de 4 nuits : la carte ne reste bloquée qu&apos;environ 7 jours, elle sera débloquée avant l&apos;état des lieux de sortie. Pour ce séjour, une caution par virement est plus sûre.
                 </p>
@@ -516,7 +516,7 @@ const captureBtn: React.CSSProperties = {
   background: 'rgba(255,213,107,0.12)',
   border: '1px solid rgba(255,213,107,0.3)',
   borderRadius: '12px',
-  fontSize: '14px', fontWeight: 600, color: '#8A5A12',
+  fontSize: '14px', fontWeight: 600, color: 'var(--ton-ambre-fonce)',
   cursor: 'pointer',
 }
 

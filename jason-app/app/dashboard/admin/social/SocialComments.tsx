@@ -124,7 +124,7 @@ const CSS = `
 .cm-net{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;flex-shrink:0}
 .cm-state{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px}
 .cm-state.ok{background:var(--accent-bg);color:var(--accent-text)}
-.cm-state.wait{background:rgba(242,190,61,.2);color:#8A5A00}
+.cm-state.wait{background:rgba(242,190,61,.2);color:var(--ton-ambre-fonce)}
 .cm-state.off{background:var(--panel-bg);color:var(--text-3)}
 .cm-state.err{background:var(--danger-bg);color:var(--danger-text)}
 .cm-bubble{margin:0;align-self:flex-start;max-width:92%;background:var(--panel-bg);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}

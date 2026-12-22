@@ -188,7 +188,7 @@ export default function SOSModal({ open, onClose, plan }: Props) {
                   <div style={{
                     ...s.cardIcon,
                     background: sc.urgency === 'high' ? 'rgba(220,38,38,0.10)' : 'rgba(217,119,6,0.10)',
-                    color: sc.urgency === 'high' ? 'var(--danger)' : '#b45309',
+                    color: sc.urgency === 'high' ? 'var(--danger)' : 'var(--ton-ambre-fonce)',
                   }}>
                     <Icon size={20} weight="bold" />
                   </div>

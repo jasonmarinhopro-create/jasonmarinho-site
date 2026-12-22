@@ -41,25 +41,25 @@ const CATEGORY_TO_TIMING: Record<string, TimingBucket> = {
 }
 
 const TIMING_BUCKETS: { value: TimingBucket | 'all'; label: string; color: string; bg: string }[] = [
-  { value: 'avant-arrivee',  label: "Avant l'arrivée",   color: '#B7791F', bg: 'rgba(255,213,107,0.12)' },
-  { value: 'pendant-sejour', label: 'Pendant le séjour', color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 10%, transparent)'   },
+  { value: 'avant-arrivee',  label: "Avant l'arrivée",   color: 'var(--ton-ambre)', bg: 'rgba(255,213,107,0.12)' },
+  { value: 'pendant-sejour', label: 'Pendant le séjour', color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 10%, transparent)'   },
   { value: 'apres-depart',   label: 'Après le départ',   color: '#C2344A', bg: 'color-mix(in srgb, #C2344A 10%, transparent)'  },
 ]
 
 const CATEGORIES = [
-  { value: 'confirmation', label: 'Confirmation',   color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { value: 'confirmation', label: 'Confirmation',   color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { value: 'checkin',      label: 'Check-in',       color: 'var(--accent-text)', bg: 'rgba(74,222,128,0.12)'  },
-  { value: 'checkout',     label: 'Check-out',      color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)'  },
-  { value: 'bienvenue',    label: 'Bienvenue',      color: '#B7791F', bg: 'rgba(252,211,77,0.12)'  },
-  { value: 'avis',         label: 'Avis',           color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { value: 'checkout',     label: 'Check-out',      color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)'  },
+  { value: 'bienvenue',    label: 'Bienvenue',      color: 'var(--ton-ambre)', bg: 'rgba(252,211,77,0.12)'  },
+  { value: 'avis',         label: 'Avis',           color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { value: 'probleme',     label: 'Problème',       color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 12%, transparent)' },
   { value: 'extra',        label: 'Extra',          color: 'var(--accent-text)', bg: 'color-mix(in srgb, var(--accent-text) 12%, transparent)'  },
-  { value: 'upsell',       label: 'Upsell',         color: '#B7791F', bg: 'rgba(255,213,107,0.12)' },
+  { value: 'upsell',       label: 'Upsell',         color: 'var(--ton-ambre)', bg: 'rgba(255,213,107,0.12)' },
   { value: 'securite',     label: 'Sécurité',       color: 'var(--text-3)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
-  { value: 'conciergerie', label: 'Conciergerie',   color: '#B83A7C', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
-  { value: 'saisonnier',   label: 'Saisonnier',     color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)'  },
+  { value: 'conciergerie', label: 'Conciergerie',   color: 'var(--ton-rose)', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
+  { value: 'saisonnier',   label: 'Saisonnier',     color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)'  },
   { value: 'airbnb',       label: 'Airbnb',         color: '#C2344A', bg: 'color-mix(in srgb, #C2344A 12%, transparent)' },
-  { value: 'facebook',     label: 'Groupe Facebook', color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { value: 'facebook',     label: 'Groupe Facebook', color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { value: 'autre',        label: 'Autre',          color: 'var(--text-3)', bg: 'color-mix(in srgb, #6E5446 10%, transparent)'  },
 ]
 
@@ -491,7 +491,7 @@ export default function GabaritsAdmin({ templates: initialTemplates }: { templat
                             </span>
                           )}
                           {t.corps_en && (
-                            <span style={{ fontSize: '10px', padding: '1px 6px', borderRadius: '4px', background: 'color-mix(in srgb, #B7791F 8%, transparent)', color: '#B7791F', border: '1px solid color-mix(in srgb, #B7791F 20%, transparent)' }}>
+                            <span style={{ fontSize: '10px', padding: '1px 6px', borderRadius: '4px', background: 'color-mix(in srgb, #B7791F 8%, transparent)', color: 'var(--ton-ambre)', border: '1px solid color-mix(in srgb, #B7791F 20%, transparent)' }}>
                               EN
                             </span>
                           )}

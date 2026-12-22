@@ -18,20 +18,20 @@ import {
 
 // Icônes Phosphor (avant : emojis), couleurs de la marque
 const TYPE_OPTIONS: { value: IncidentType; label: string; Icon: React.ElementType; color: string }[] = [
-  { value: 'linge_tache',         label: 'Linge taché',         Icon: Bed,            color: '#B83A7C' },
-  { value: 'casse',               label: 'Casse, objet brisé',  Icon: Hammer,         color: '#B7791F' },
-  { value: 'salete',              label: 'Saleté',              Icon: Broom,          color: '#6E5446' },
+  { value: 'linge_tache',         label: 'Linge taché',         Icon: Bed,            color: 'var(--ton-rose)' },
+  { value: 'casse',               label: 'Casse, objet brisé',  Icon: Hammer,         color: 'var(--ton-ambre)' },
+  { value: 'salete',              label: 'Saleté',              Icon: Broom,          color: 'var(--ton-brun)' },
   { value: 'degradation',         label: 'Dégradation',         Icon: WarningOctagon, color: 'var(--danger)' },
   { value: 'vol',                 label: 'Vol',                 Icon: Siren,          color: 'var(--danger)' },
-  { value: 'retard_restitution',  label: 'Départ en retard',    Icon: Clock,          color: '#B7791F' },
-  { value: 'plainte_voisin',      label: 'Plainte d\'un voisin', Icon: SpeakerSlash,   color: '#6E5446' },
+  { value: 'retard_restitution',  label: 'Départ en retard',    Icon: Clock,          color: 'var(--ton-ambre)' },
+  { value: 'plainte_voisin',      label: 'Plainte d\'un voisin', Icon: SpeakerSlash,   color: 'var(--ton-brun)' },
   { value: 'autre',               label: 'Autre',               Icon: NotePencil,     color: 'var(--text-3)' },
 ]
 
 const STATUT_OPTIONS: { value: IncidentStatut; label: string; color: string; bg: string }[] = [
   { value: 'ouvert',     label: 'Ouvert',         color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 12%, transparent)' },
   { value: 'resolu',     label: 'Résolu',         color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'rembourse',  label: 'Remboursé',      color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
+  { value: 'rembourse',  label: 'Remboursé',      color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
   { value: 'annule',     label: 'Annulé',         color: 'var(--text-3)', bg: 'var(--surface-2)' },
 ]
 

@@ -253,11 +253,11 @@ const s: Record<string, React.CSSProperties> = {
   },
   savedBtn: {
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '9px',
-    border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.1)', color: '#10b981',
+    border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.1)', color: 'var(--ton-vert)',
     fontSize: '12.5px', fontWeight: 600, cursor: 'default', fontFamily: 'inherit', whiteSpace: 'nowrap',
   },
   errText: { fontSize: '12px', color: 'var(--danger)', margin: '8px 0 0' },
-  savedText: { fontSize: '11.5px', color: '#10b981', margin: '8px 0 0' },
+  savedText: { fontSize: '11.5px', color: 'var(--ton-vert)', margin: '8px 0 0' },
   grid2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' },
   label: { display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-2)', marginBottom: '5px' },
   hint: { fontWeight: 400, color: 'var(--text-muted)', fontStyle: 'italic' },

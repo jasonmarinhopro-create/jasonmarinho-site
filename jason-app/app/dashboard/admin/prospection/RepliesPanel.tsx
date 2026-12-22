@@ -19,7 +19,7 @@ import { changeStage, contactHistory, envoyerReponse, marquerRepondu, sentEmailP
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { displayName, type ContactRow } from './shared'
 
-const AMB = '#8A5A12'
+const AMB = 'var(--ton-ambre-fonce)'
 const days = (iso: string | null) => iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000) : null
 
 const GROUPES: Array<{ etat: EtatEchange; titre: string; aide: string }> = [

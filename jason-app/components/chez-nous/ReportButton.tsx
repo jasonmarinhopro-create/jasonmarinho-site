@@ -65,7 +65,7 @@ export default function ReportButton({ postId, replyId }: Props) {
 
             {submitted ? (
               <div style={s.success}>
-                <Check size={28} weight="bold" color="#10b981" />
+                <Check size={28} weight="bold" color="var(--ton-vert)" />
                 <p style={{ margin: '10px 0 0', fontSize: '14px', color: 'var(--text)' }}>Merci, signalement envoyé.</p>
                 <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>L'admin sera prévenu.</p>
               </div>

@@ -33,7 +33,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(next)
     const root = document.documentElement
     // Barre d'état du téléphone : même couleur que le fond de la page
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#03302A' : next === 'amoled' ? '#000000' : '#F7F8F6')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0B211C' : next === 'amoled' ? '#000000' : '#E6EDE8')
     try { localStorage.setItem('theme', next) } catch {}
     // 30/11/2026 (Jason : « effets bizarres, pas fluide » sur Trouver des
     // voyageurs et Partenaires) : les fonds en dégradé ne peuvent pas fondre

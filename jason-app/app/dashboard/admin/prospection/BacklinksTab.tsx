@@ -16,7 +16,7 @@ import type { BacklinkRow, ContactRow } from './shared'
 
 type Statut = BacklinkRow['statut']
 const STATUTS = Object.keys(LIEN_STATUT_LABEL) as Statut[]
-const COLOR: Record<Statut, string> = { a_contacter: 'var(--text-2)', contacte: '#8A5A12', a_repondu: '#8A5A12', lien_obtenu: 'var(--accent-text)', refuse: 'var(--text-3)', sans_reponse: 'var(--text-3)', ecarte: 'var(--text-3)' }
+const COLOR: Record<Statut, string> = { a_contacter: 'var(--text-2)', contacte: 'var(--ton-ambre-fonce)', a_repondu: 'var(--ton-ambre-fonce)', lien_obtenu: 'var(--accent-text)', refuse: 'var(--text-3)', sans_reponse: 'var(--text-3)', ecarte: 'var(--text-3)' }
 
 export default function BacklinksTab({ rows, contacts = [] }: { rows: BacklinkRow[] | null; contacts?: ContactRow[] }) {
   const contactById = useMemo(() => new Map(contacts.map(c => [c.id, c])), [contacts])

@@ -21,11 +21,11 @@ export const GROUP_ORDER: NotifGroup[] = ['reservations', 'paiements', 'voyageur
 
 export const GROUP_META: Record<NotifGroup, { label: string; color: string }> = {
   reservations: { label: 'Réservations', color: 'var(--accent-text)' },
-  paiements:    { label: 'Contrats & paiements', color: '#B7791F' },
-  voyageurs:    { label: 'Voyageurs', color: '#2F7D52' },
-  menage:       { label: 'Ménage', color: '#B83A7C' },
-  compte:       { label: 'Compte & réglages', color: '#6E5446' },
-  questions:    { label: 'Questions & réponses', color: '#9A5B13' },
+  paiements:    { label: 'Contrats & paiements', color: 'var(--ton-ambre)' },
+  voyageurs:    { label: 'Voyageurs', color: 'var(--ton-vert)' },
+  menage:       { label: 'Ménage', color: 'var(--ton-rose)' },
+  compte:       { label: 'Compte & réglages', color: 'var(--ton-brun)' },
+  questions:    { label: 'Questions & réponses', color: 'var(--ton-ambre-fonce)' },
   nouveautes:   { label: 'Nouveautés de l\'app', color: 'var(--accent-text)' },
 }
 

@@ -118,7 +118,7 @@ export default async function EmailsPage({ searchParams }: { searchParams?: { ap
                     <td style={td}>{l.label}</td>
                     <td style={tdNum}>{nf(l.envoyes)}</td>
                     <td style={tdNum}>{nf(l.remis)}</td>
-                    <td style={{ ...tdNum, color: l.rejetes ? '#8A5A12' : 'var(--text)' }}>{nf(l.rejetes)}</td>
+                    <td style={{ ...tdNum, color: l.rejetes ? 'var(--ton-ambre-fonce)' : 'var(--text)' }}>{nf(l.rejetes)}</td>
                     <td style={tdNum}>{l.tauxClic === null ? <span style={{ color: 'var(--text-3)' }}>non suivi</span> : <>{nf(l.clics)} <span style={{ color: 'var(--text-3)' }}>({l.tauxClic} %)</span></>}</td>
                     <td style={td}>{l.topBouton ? `${l.topBouton.bouton.replace(/-/g, ' ')} (${l.topBouton.clics})` : '-'}</td>
                   </tr>
@@ -202,7 +202,7 @@ function Row({ k, v, warn }: { k: string; v: React.ReactNode; warn?: boolean }) 
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13px', padding: '4px 0', borderTop: '1px solid var(--border)' }}>
       <span style={{ color: 'var(--text-3)' }}>{k}</span>
-      <strong style={{ color: warn ? '#8A5A12' : 'var(--text)', textAlign: 'right' }}>{v}</strong>
+      <strong style={{ color: warn ? 'var(--ton-ambre-fonce)' : 'var(--text)', textAlign: 'right' }}>{v}</strong>
     </div>
   )
 }

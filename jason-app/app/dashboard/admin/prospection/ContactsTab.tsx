@@ -199,7 +199,7 @@ export default function ContactsTab({ audience, contacts, sequences, today, init
                   {c.entreprise && c.nom && c.nom !== c.entreprise && <span style={{ fontSize: '12.5px', color: 'var(--text-3)' }}>{c.nom}</span>}
                 </span>
                 <span style={s.rowMeta}>
-                  {c.email ? <><EnvelopeSimple size={12} /> {c.email}</> : <span style={{ color: '#8A5A12' }}>E-mail à trouver{c.site_web ? '' : ' (pas de site)'}</span>}
+                  {c.email ? <><EnvelopeSimple size={12} /> {c.email}</> : <span style={{ color: 'var(--ton-ambre-fonce)' }}>E-mail à trouver{c.site_web ? '' : ' (pas de site)'}</span>}
                   {c.ville && <> · {c.ville}{c.departement ? ` (${c.departement})` : ''}</>}
                   {c.active_sequence_id && <> · <Rocket size={12} /> {seqName(c.active_sequence_id)}</>}
                 </span>
@@ -428,8 +428,8 @@ const s: Record<string, React.CSSProperties> = {
   tagBox: { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 4px 3px 10px', borderRadius: '11px', border: '1px solid var(--border)', background: 'var(--bg)' },
   tagInput: { border: 'none', background: 'transparent', padding: '5px 0', fontSize: '13px', color: 'var(--text)', fontFamily: 'inherit', outline: 'none', width: '120px' },
   tagBtn: { padding: '5px 9px', borderRadius: '8px', border: 'none', background: 'var(--surface)', color: 'var(--accent-text)', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' },
-  tagChip: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: tint(AMBER, 12), color: '#8A5A12' },
-  tagX: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, borderRadius: 9, border: 'none', background: 'transparent', color: '#8A5A12', cursor: 'pointer', padding: 0 },
+  tagChip: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: tint(AMBER, 12), color: 'var(--ton-ambre-fonce)' },
+  tagX: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, borderRadius: 9, border: 'none', background: 'transparent', color: 'var(--ton-ambre-fonce)', cursor: 'pointer', padding: 0 },
   tagField: { flex: '1 1 140px', minWidth: '120px', border: 'none', borderBottom: '1px dashed var(--border)', background: 'transparent', padding: '5px 2px', fontSize: '13px', color: 'var(--text)', fontFamily: 'inherit', outline: 'none' },
   metaBox: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '14px', background: 'var(--bg)', border: '1px solid var(--border)' },
   metaTitle: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 800, color: 'var(--text)' },

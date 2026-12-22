@@ -32,10 +32,10 @@ type BuiltIn = {
 
 const BUILTIN: BuiltIn[] = [
   { key: 'airbnb',  label: 'Airbnb',  color: '#E0475B', bg: 'rgba(224,71,91,0.10)',  icon: <House size={18} weight="duotone" />,              placeholder: 'https://www.airbnb.fr/hosting/reservations' },
-  { key: 'booking', label: 'Booking', color: '#B7791F', bg: 'rgba(217,119,6,0.10)',  icon: <BookOpen size={18} weight="duotone" />,           placeholder: 'https://admin.booking.com/extranet_ng/manage/messaging' },
+  { key: 'booking', label: 'Booking', color: 'var(--ton-ambre)', bg: 'rgba(217,119,6,0.10)',  icon: <BookOpen size={18} weight="duotone" />,           placeholder: 'https://admin.booking.com/extranet_ng/manage/messaging' },
   { key: 'driing',  label: 'Driing',  color: 'var(--accent-text)', bg: 'var(--accent-bg)', icon: <Bell size={18} weight="duotone" />,         placeholder: 'https://driing.com/hote/messages' },
   { key: 'vrbo',    label: 'Vrbo',    color: '#8B6D5E', bg: 'rgba(139,109,94,0.12)', icon: <GlobeHemisphereWest size={18} weight="duotone" />, placeholder: 'https://www.vrbo.com/hosting' },
-  { key: 'abritel', label: 'Abritel', color: '#8A5A12', bg: 'rgba(255,213,107,0.18)', icon: <Storefront size={18} weight="duotone" />,         placeholder: 'https://admin.abritel.fr' },
+  { key: 'abritel', label: 'Abritel', color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.18)', icon: <Storefront size={18} weight="duotone" />,         placeholder: 'https://admin.abritel.fr' },
   { key: 'gmb',     label: 'Fiche Google', color: 'var(--accent-text)', bg: 'var(--accent-bg)', icon: <MapPin size={18} weight="duotone" />,   placeholder: 'https://business.google.com/dashboard' },
 ]
 

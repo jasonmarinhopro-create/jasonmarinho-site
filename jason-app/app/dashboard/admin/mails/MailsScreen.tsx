@@ -363,7 +363,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
           <button type="button" role="switch" aria-checked={alerte} onClick={basculerAlertes} style={alerte ? s.chipOn : s.chip}><Bell size={14} weight={alerte ? 'fill' : 'regular'} />{alerte ? 'Alertes activées' : 'Me prévenir des nouveaux e-mails'}</button>
           {alerte && <Link href="/dashboard/notifications" style={{ ...s.link, fontSize: 12.5 }}>Régler mes appareils</Link>}
           {gmail && (gmail.erreur
-            ? <span style={{ color: '#B3412E' }}>Réponses écrites depuis Gmail : {gmail.erreur}.</span>
+            ? <span style={{ color: 'var(--ton-rouge)' }}>Réponses écrites depuis Gmail : {gmail.erreur}.</span>
             : <span>{gmail.okAt ? <>Réponses écrites depuis Gmail : vérifiées <RelativeTime iso={gmail.okAt} /></> : 'Réponses écrites depuis Gmail : première vérification dans quelques minutes'}</span>)}
         </div>
         {slots.some(x => !x.connected) && <Branchement slots={slots} compact />}
@@ -582,7 +582,7 @@ function Ligne({ c, w, on, menu, brouillon, slot, onOpen }: { c: Conversation; w
           {c.hasAtt && <Paperclip size={12} style={{ marginRight: 4, verticalAlign: -1 }} />}{c.subject}
         </span>
         <span style={{ ...s.tags, marginTop: 6 }}>
-          {brouillon && <span style={{ ...s.tg, color: '#B3412E' }}>Brouillon</span>}
+          {brouillon && <span style={{ ...s.tg, color: 'var(--ton-rouge)' }}>Brouillon</span>}
           {prete && <span style={{ ...s.tgG, gap: 4 }}><Lightning size={11} weight="fill" />{prete === 'relance' ? 'Relance prête' : 'Réponse prête'}</span>}
           {etat && <span style={{ ...s.tg, ...(aMoi ? { color: 'var(--text)' } : {}) }}>{etat}</span>}
           {w && <span style={s.tgG}>{w.label}</span>}

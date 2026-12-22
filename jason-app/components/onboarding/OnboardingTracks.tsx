@@ -560,7 +560,7 @@ const s: Record<string, React.CSSProperties> = {
   },
   tipIcon: {
     width: '20px', height: '20px', borderRadius: '6px', flexShrink: 0,
-    background: 'rgba(255,213,107,0.3)', color: '#8A5A12',
+    background: 'rgba(255,213,107,0.3)', color: 'var(--ton-ambre-fonce)',
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
   },
   tipText: { flex: 1 },

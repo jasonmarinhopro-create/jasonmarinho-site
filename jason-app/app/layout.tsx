@@ -57,9 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Couleur de la barre d'état du téléphone = fond de la page (01/12/2026,
             Jason : « commencer tout en haut avec un rectangle dans la bonne
             couleur »). Mise à jour par le script ci-dessous et ThemeProvider. */}
-        <meta name="theme-color" content="#F7F8F6" />
+        <meta name="theme-color" content="#E6EDE8" />
         {/* Anti-flash script: applies stored theme before React hydrates */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'||t==='amoled')document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#03302A':t==='amoled'?'#000000':'#F7F8F6');if(localStorage.getItem('sidebar-collapsed')==='true')document.documentElement.style.setProperty('--sidebar-w','68px');}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'||t==='amoled')document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0B211C':t==='amoled'?'#000000':'#E6EDE8');if(localStorage.getItem('sidebar-collapsed')==='true')document.documentElement.style.setProperty('--sidebar-w','68px');}catch(e){}` }} />
         {/* Proposition d'installation (Android, Chrome, Edge) gardée pour le bouton « Installer l'app » */}
         <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
       </head>

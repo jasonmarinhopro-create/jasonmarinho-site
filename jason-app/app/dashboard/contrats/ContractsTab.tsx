@@ -19,7 +19,7 @@ type StatusFilter = 'tous' | 'en_attente' | 'signe' | 'annule'
 type PeriodFilter = 'tous' | 'a-venir' | 'ce-mois' | 'passes'
 
 // Couleurs de la marque uniquement (pas de bleu ni de gris-bleu)
-const AMBER = '#8A5A12'
+const AMBER = 'var(--ton-ambre-fonce)'
 const AMBER_BG = 'rgba(255,213,107,0.18)'
 const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
   en_attente: { label: 'À signer',  color: AMBER, bg: AMBER_BG },

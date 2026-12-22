@@ -4,8 +4,8 @@ import { Warning, ArrowSquareOut, CheckCircle, Clock } from '@phosphor-icons/rea
 import { getCountry } from '@/lib/countries'
 import { nationaliteName } from '@/lib/nationalites'
 
-const AMBER = '#B7791F'
-const AMBER_DARK = '#8A5A12'
+const AMBER = 'var(--ton-ambre)'
+const AMBER_DARK = 'var(--ton-ambre-fonce)'
 
 type Props = {
   /** Pays du logement (ISO-2) */

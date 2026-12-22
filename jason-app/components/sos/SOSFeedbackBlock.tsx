@@ -128,7 +128,7 @@ export default function SOSFeedbackBlock({ scenario, channel }: Props) {
 
             {success ? (
               <div style={s.successWrap}>
-                <CheckCircle size={48} weight="fill" style={{ color: '#059669', marginBottom: '12px' }} />
+                <CheckCircle size={48} weight="fill" style={{ color: 'var(--ton-vert)', marginBottom: '12px' }} />
                 <h4 style={s.successTitle}>Merci !</h4>
                 <p style={s.successText}>
                   Ton retour a bien été enregistré. Jason le relira et l&apos;intégrera si pertinent

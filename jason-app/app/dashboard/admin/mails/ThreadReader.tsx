@@ -208,7 +208,7 @@ function Pieces({ m }: { m: ThreadMessage }) {
               {img
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={pieceUrl(m.acc, m.path, m.uid, a.index, true)} alt="" loading="lazy" style={{ width: 54, height: 40, objectFit: 'cover', borderRadius: 8, flexShrink: 0, background: 'var(--bg)' }} />
-                : <span style={s.fileIcon}>{pdf ? <FilePdf size={20} color="#B3412E" /> : <FileIcon size={20} />}</span>}
+                : <span style={s.fileIcon}>{pdf ? <FilePdf size={20} color="var(--ton-rouge)" /> : <FileIcon size={20} />}</span>}
               <span style={{ minWidth: 0 }}><span style={{ ...s.ell, display: 'block', fontSize: 12.5, fontWeight: 700 }}>{a.filename}</span><span style={{ fontSize: 11.5, color: 'var(--text-3)' }}>{humanSize(a.size)}</span></span>
             </a>
             <a href={pieceUrl(m.acc, m.path, m.uid, a.index, false)} style={{ ...s.link, fontSize: 12 }}>Télécharger</a>

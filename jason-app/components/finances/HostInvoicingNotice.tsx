@@ -23,7 +23,7 @@ interface Props {
 export default function HostInvoicingNotice({ tone = 'app', proClient = false }: Props) {
   const c = tone === 'dark'
     ? { bg: '#0f2018', border: '#1e3d2f', text: '#f0ebe1', text2: '#a5c4b0', accent: '#63D683', amber: '#FFD56B', card: 'rgba(255,255,255,0.03)' }
-    : { bg: 'var(--surface)', border: 'var(--border)', text: 'var(--text)', text2: 'var(--text-2)', accent: 'var(--accent-text)', amber: '#8A5A12', card: 'var(--surface-2)' }
+    : { bg: 'var(--surface)', border: 'var(--border)', text: 'var(--text)', text2: 'var(--text-2)', accent: 'var(--accent-text)', amber: 'var(--ton-ambre-fonce)', card: 'var(--surface-2)' }
 
   const row = (ok: boolean, title: string, text: string) => (
     <li style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>

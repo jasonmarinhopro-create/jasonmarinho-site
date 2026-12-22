@@ -70,9 +70,9 @@ function statusOf(v: Voyageur): Status | null {
 const BADGE: Record<Status | 'nat', React.CSSProperties> = {
   signale: { background: 'var(--danger-bg)', color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 30%, transparent)' },
   bloque: { background: 'var(--bg-2)', color: 'var(--text-3)', borderColor: 'var(--border-2)' },
-  fidele: { background: 'rgba(255,213,107,0.18)', color: '#8A5A12', borderColor: 'rgba(183,121,31,0.30)' },
+  fidele: { background: 'rgba(255,213,107,0.18)', color: 'var(--ton-ambre-fonce)', borderColor: 'rgba(183,121,31,0.30)' },
   recurrent: { background: 'var(--accent-bg)', color: 'var(--accent-text)', borderColor: 'var(--accent-border)' },
-  nat: { background: 'rgba(255,213,107,0.14)', color: '#8A5A12', borderColor: 'rgba(183,121,31,0.30)' },
+  nat: { background: 'rgba(255,213,107,0.14)', color: 'var(--ton-ambre-fonce)', borderColor: 'rgba(183,121,31,0.30)' },
 }
 const BADGE_LABEL: Record<Status, string> = { signale: 'Signalé', bloque: 'Bloqué', fidele: 'Fidèle', recurrent: 'Récurrent' }
 const BADGE_ICON: Record<Status, React.ReactNode> = {
@@ -545,7 +545,7 @@ export default function VoyageursView({ voyageurs, tableReady, pendingDeclaratio
                             <div style={s.tileMeta}>
                               {v.nationalite
                                 ? <span title={COUNTRIES.find(c => c.code === v.nationalite)?.name ?? v.nationalite}>{COUNTRIES.find(c => c.code === v.nationalite)?.name ?? v.nationalite}</span>
-                                : <span style={{ color: noNat ? '#B7791F' : 'var(--text-3)' }}>Nationalité inconnue</span>}
+                                : <span style={{ color: noNat ? 'var(--ton-ambre)' : 'var(--text-3)' }}>Nationalité inconnue</span>}
                             </div>
                           </div>
                         </div>
@@ -623,7 +623,7 @@ export default function VoyageursView({ voyageurs, tableReady, pendingDeclaratio
                                 <div style={{ ...s.tableAvatar, background: color }}>{initials}</div>
                                 <div style={{ minWidth: 0 }}>
                                   <div style={{ fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap' }}>{v.prenom} {v.nom}</div>
-                                  <div style={{ fontSize: 12, color: noNat ? '#B7791F' : 'var(--text-3)' }}>{v.nationalite ? (COUNTRIES.find(c => c.code === v.nationalite)?.name ?? v.nationalite) : 'Nationalité inconnue'}</div>
+                                  <div style={{ fontSize: 12, color: noNat ? 'var(--ton-ambre)' : 'var(--text-3)' }}>{v.nationalite ? (COUNTRIES.find(c => c.code === v.nationalite)?.name ?? v.nationalite) : 'Nationalité inconnue'}</div>
                                 </div>
                               </div>
                             </td>
@@ -979,7 +979,7 @@ const s: Record<string, React.CSSProperties> = {
   declCount: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '20px', height: '20px',
     padding: '0 6px', borderRadius: '999px', fontSize: '11px', fontWeight: 700,
-    background: 'color-mix(in srgb, #B7791F 30%, transparent)', color: '#B7791F',
+    background: 'color-mix(in srgb, #B7791F 30%, transparent)', color: 'var(--ton-ambre)',
   },
   toolbar: {
     display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
@@ -1282,7 +1282,7 @@ const s: Record<string, React.CSSProperties> = {
   // Tag chip dans la liste
   natBadge: {
     display: 'inline-flex', alignItems: 'center', gap: '4px',
-    background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: '#8A5A12',
+    background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: 'var(--ton-ambre-fonce)',
     border: '1px solid color-mix(in srgb, #B7791F 30%, transparent)',
     borderRadius: '100px', padding: '2px 7px',
     fontSize: '11px', fontWeight: 600,

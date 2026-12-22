@@ -252,7 +252,7 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
 function Kpi({ label, value, warn }: { label: string; value: number; warn?: boolean }) {
   return (
     <div style={s.kpi}>
-      <div style={{ ...s.kpiValue, color: warn ? '#d97706' : 'var(--text)' }}>{value}</div>
+      <div style={{ ...s.kpiValue, color: warn ? 'var(--ton-ambre)' : 'var(--text)' }}>{value}</div>
       <div style={s.kpiLabel}>{label}</div>
     </div>
   )
@@ -314,7 +314,7 @@ const s: Record<string, React.CSSProperties> = {
   name: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 14.5, fontWeight: 600, color: 'var(--text)' },
   badgeTight: {
     display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999,
-    fontSize: 11, fontWeight: 600, color: '#d97706', background: 'rgba(217,119,6,0.12)',
+    fontSize: 11, fontWeight: 600, color: 'var(--ton-ambre)', background: 'rgba(217,119,6,0.12)',
   },
   badgeLate: {
     display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999,
@@ -331,12 +331,12 @@ const s: Record<string, React.CSSProperties> = {
   },
   doneBtn: {
     display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 9,
-    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: '#10b981',
+    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: 'var(--ton-vert)',
     fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
   },
   doneTeam: {
     display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 9,
-    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: '#10b981',
+    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: 'var(--ton-vert)',
     fontSize: 12.5, fontWeight: 700, textDecoration: 'none',
   },
   photos: { display: 'inline-flex', alignItems: 'center', gap: 3, marginLeft: 4, fontWeight: 600 },

@@ -102,17 +102,17 @@ export default function DriingAdmin({ initialMembers }: { initialMembers: Member
       {/* KPIs */}
       <div style={s.kpiRow}>
         <Kpi label="Total demandes" value={stats.total} color="var(--text)" icon={<User size={16} weight="duotone" />} />
-        <Kpi label="En attente" value={stats.pending} color="#B7791F" icon={<Clock size={16} weight="duotone" />}
+        <Kpi label="En attente" value={stats.pending} color="var(--ton-ambre)" icon={<Clock size={16} weight="duotone" />}
           hint={stats.waitingLong > 0 ? `${stats.waitingLong} attendent > 7 j` : undefined}
         />
         <Kpi label="Confirmés" value={stats.confirmed} color="var(--accent-text)" icon={<CheckCircle size={16} weight="duotone" />} />
-        <Kpi label="Driing actifs" value={stats.confirmed} color="#B7791F" icon={<Crown size={16} weight="duotone" />} />
+        <Kpi label="Driing actifs" value={stats.confirmed} color="var(--ton-ambre)" icon={<Crown size={16} weight="duotone" />} />
       </div>
 
       {/* Filtres + recherche */}
       <div style={s.toolbar}>
         <div style={s.filterRow}>
-          <FilterChip active={filter === 'pending'} onClick={() => setFilter('pending')} label="En attente" count={stats.pending} color="#B7791F" />
+          <FilterChip active={filter === 'pending'} onClick={() => setFilter('pending')} label="En attente" count={stats.pending} color="var(--ton-ambre)" />
           <FilterChip active={filter === 'confirmed'} onClick={() => setFilter('confirmed')} label="Confirmés" count={stats.confirmed} color="var(--accent-text)" />
           <FilterChip active={filter === 'all'} onClick={() => setFilter('all')} label="Tous" count={stats.total} />
         </div>
@@ -142,7 +142,7 @@ export default function DriingAdmin({ initialMembers }: { initialMembers: Member
           return (
             <div key={m.id} style={s.row}>
               <div style={s.rowMain}>
-                <div style={{ ...s.avatar, background: isPending ? 'color-mix(in srgb, #B7791F 12%, transparent)' : 'color-mix(in srgb, #B7791F 12%, transparent)', color: isPending ? '#B7791F' : '#B7791F' }}>
+                <div style={{ ...s.avatar, background: isPending ? 'color-mix(in srgb, #B7791F 12%, transparent)' : 'color-mix(in srgb, #B7791F 12%, transparent)', color: isPending ? 'var(--ton-ambre)' : 'var(--ton-ambre)' }}>
                   {(m.full_name || m.email).slice(0, 1).toUpperCase()}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -159,11 +159,11 @@ export default function DriingAdmin({ initialMembers }: { initialMembers: Member
                 </div>
                 <div style={s.statusCell}>
                   {isPending ? (
-                    <span style={{ ...s.badge, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: '#B7791F', border: '1px solid color-mix(in srgb, #B7791F 22%, transparent)' }}>
+                    <span style={{ ...s.badge, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre)', border: '1px solid color-mix(in srgb, #B7791F 22%, transparent)' }}>
                       En attente
                     </span>
                   ) : (
-                    <span style={{ ...s.badge, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: '#B7791F', border: '1px solid color-mix(in srgb, #B7791F 22%, transparent)' }}>
+                    <span style={{ ...s.badge, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre)', border: '1px solid color-mix(in srgb, #B7791F 22%, transparent)' }}>
                       <Crown size={11} weight="fill" /> Driing
                     </span>
                   )}
@@ -255,7 +255,7 @@ const s: Record<string, React.CSSProperties> = {
   cellPrimary: { fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px', wordBreak: 'break-word' as const },
   cellSub: { fontSize: '12px', color: 'var(--text-2)', wordBreak: 'break-word' as const },
   cellMeta: { fontSize: '11px', color: 'var(--text-3)', marginTop: '3px' },
-  warnTag: { color: '#B7791F', fontWeight: 600 },
+  warnTag: { color: 'var(--ton-ambre)', fontWeight: 600 },
   stripeTag: { color: 'var(--accent-text)', fontWeight: 600 },
   statusCell: { flexShrink: 0 },
   badge: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 9px', borderRadius: '999px', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.3px', textTransform: 'uppercase' as const },

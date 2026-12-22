@@ -374,7 +374,7 @@ const CSS = `
 .sp-pin img{width:54px;height:81px;border-radius:8px;object-fit:cover;flex-shrink:0}
 .sp-head .sh-pill,.sp-accs .sh-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .sh-pill.ok{background:var(--accent-bg);color:var(--accent-text)}
-.sh-pill.warn{background:rgba(242,190,61,.2);color:#8A5A00}
+.sh-pill.warn{background:rgba(242,190,61,.2);color:var(--ton-ambre-fonce)}
 .sh-pill.off{background:var(--tile-bg);color:var(--text-3)}
 .sh-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .sh-ul li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:var(--text)}

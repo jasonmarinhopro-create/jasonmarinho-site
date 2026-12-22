@@ -125,6 +125,6 @@ const s: Record<string, React.CSSProperties> = {
   },
   warn: {
     display: 'flex', gap: 10, padding: '12px 14px', borderRadius: 12, fontSize: 13, lineHeight: 1.55,
-    background: 'rgba(255,213,107,0.16)', border: '1px solid rgba(183,121,31,0.3)', color: '#8A5A12',
+    background: 'rgba(255,213,107,0.16)', border: '1px solid rgba(183,121,31,0.3)', color: 'var(--ton-ambre-fonce)',
   },
 }

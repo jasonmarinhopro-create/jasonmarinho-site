@@ -4,8 +4,8 @@
 import { TrendUp, TrendDown } from '@phosphor-icons/react/dist/ssr'
 import { placeLabel } from '@/lib/visibility/rules'
 
-export const AMBER = '#B7791F'
-export const AMBER_DARK = '#8A5A12'
+export const AMBER = 'var(--ton-ambre)'
+export const AMBER_DARK = 'var(--ton-ambre-fonce)'
 
 export function StatCard({ icon, title, subtitle, right, children, id, style }: {
   icon?: React.ReactNode; title: string; subtitle?: React.ReactNode; right?: React.ReactNode; children: React.ReactNode; id?: string; style?: React.CSSProperties
@@ -95,7 +95,7 @@ export function PctPill({ pct, size = 'md' }: { pct: number | null; size?: 'sm' 
       fontSize: size === 'sm' ? 11 : 12, fontWeight: 700, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums',
       color: up ? 'var(--accent-text)' : AMBER_DARK,
       background: up ? 'var(--accent-bg)' : 'rgba(255,213,107,0.22)',
-      border: up ? '1px solid var(--accent-border)' : `1px solid ${AMBER}55`,
+      border: up ? '1px solid var(--accent-border)' : `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)`,
     }}>
       {up ? <TrendUp size={12} weight="bold" /> : <TrendDown size={12} weight="bold" />}
       {up ? '+' : ''}{pct} %

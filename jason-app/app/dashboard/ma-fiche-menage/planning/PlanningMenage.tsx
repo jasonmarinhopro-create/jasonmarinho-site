@@ -33,7 +33,7 @@ const STEPS = [
   { title: 'Il t’envoie le lien', desc: 'Par SMS, WhatsApp ou email.' },
   { title: 'Tu le colles ici', desc: 'Une seule fois : ses ménages se mettent à jour tout seuls.' },
 ]
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 
 function dayLabel(date: string, today: string): string {
   const d = new Date(date + 'T12:00:00')
@@ -376,7 +376,7 @@ const s: Record<string, React.CSSProperties> = {
   meta: { display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 4 },
   metaItem: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, color: 'var(--text-2)' },
   doneBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: 'var(--accent-text)', whiteSpace: 'nowrap' },
-  rushBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, color: '#8A5A12', background: 'rgba(255,213,107,0.22)', border: '1px solid rgba(183,121,31,0.30)', padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap' },
+  rushBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, color: 'var(--ton-ambre-fonce)', background: 'rgba(255,213,107,0.22)', border: '1px solid rgba(183,121,31,0.30)', padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap' },
   address: { display: 'flex', width: 'fit-content', alignItems: 'center', gap: 5, fontSize: 12.5, color: 'var(--accent-text)', marginTop: 8, textDecoration: 'none' },
   notes: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55, marginTop: 6 },
   thumbs: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 },

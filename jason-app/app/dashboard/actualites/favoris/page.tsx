@@ -8,17 +8,17 @@ export const metadata = { title: 'Mes favoris, Actualités LCD' }
 // Mêmes couleurs que la page Actualités (couleurs de la marque, sans bleu ni violet)
 const CAT_COLORS: Record<string, { color: string; bg: string; label: string }> = {
   reglementation:        { color: 'var(--accent-text)', bg: 'var(--accent-bg)', label: 'Réglementation' },
-  fiscalite:             { color: '#8A5A12', bg: 'rgba(255,213,107,0.20)', label: 'Fiscalité' },
+  fiscalite:             { color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)', label: 'Fiscalité' },
   juridique:             { color: 'var(--accent-text)', bg: 'var(--accent-bg)', label: 'Juridique' },
-  gites:                 { color: '#8A5A12', bg: 'rgba(255,213,107,0.20)', label: 'Gîtes & Meublés' },
-  'chambres-hotes':      { color: '#B83A7C', bg: 'rgba(244,114,182,0.14)', label: "Chambres d'hôtes" },
-  conciergerie:          { color: '#6E5446', bg: 'rgba(139,109,94,0.14)', label: 'Conciergeries' },
+  gites:                 { color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)', label: 'Gîtes & Meublés' },
+  'chambres-hotes':      { color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)', label: "Chambres d'hôtes" },
+  conciergerie:          { color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)', label: 'Conciergeries' },
   'reservation-directe': { color: 'var(--accent-text)', bg: 'var(--accent-bg)', label: 'Réserv. directe' },
-  marche:                { color: '#B83A7C', bg: 'rgba(244,114,182,0.14)', label: 'Marché' },
-  communes:              { color: '#6E5446', bg: 'rgba(139,109,94,0.14)', label: 'Communes & Villes' },
+  marche:                { color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)', label: 'Marché' },
+  communes:              { color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)', label: 'Communes & Villes' },
   plateformes:           { color: '#C2344A', bg: 'rgba(224,71,91,0.10)', label: 'Plateformes OTA' },
   outils:                { color: 'var(--accent-text)', bg: 'var(--accent-bg)', label: 'Outils & Tech' },
-  general:               { color: '#6E5446', bg: 'rgba(139,109,94,0.14)', label: 'Général' },
+  general:               { color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)', label: 'Général' },
 }
 
 function formatDate(iso: string | null) {

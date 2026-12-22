@@ -295,14 +295,14 @@ export default function ReservationsView({
                 <div style={s.asideTitle}>À compléter</div>
                 {todoCounts.voyageur > 0 && (
                   <button type="button" onClick={() => showTodo('voyageur')} style={s.todoRow}>
-                    <UserPlus size={15} color="#B7791F" />
+                    <UserPlus size={15} color="var(--ton-ambre)" />
                     <span style={{ flex: 1 }}><strong>{todoCounts.voyageur}</strong> réservation{todoCounts.voyageur > 1 ? 's' : ''} Airbnb ou Booking sans voyageur</span>
                     <CaretRight size={13} color="var(--text-3)" />
                   </button>
                 )}
                 {todoCounts.contrat > 0 && (
                   <button type="button" onClick={() => showTodo('contrat')} style={s.todoRow}>
-                    <FileText size={15} color="#B7791F" />
+                    <FileText size={15} color="var(--ton-ambre)" />
                     <span style={{ flex: 1 }}><strong>{todoCounts.contrat}</strong> réservation{todoCounts.contrat > 1 ? 's' : ''} directe{todoCounts.contrat > 1 ? 's' : ''} sans contrat</span>
                     <CaretRight size={13} color="var(--text-3)" />
                   </button>
@@ -485,7 +485,7 @@ function ResaCard({ r, today, onClick }: { r: Reservation; today: string; onClic
           {fmtDate(r.date_arrivee, { weekday: 'short', day: 'numeric', month: 'short' })} au {fmtDate(r.date_depart, { weekday: 'short', day: 'numeric', month: 'short' })} · {n} nuit{n > 1 ? 's' : ''}
         </div>
         <div style={c.metaRow}>
-          <span style={{ ...c.badge, color: platform.color, borderColor: `${platform.color}55` }}>
+          <span style={{ ...c.badge, color: `color-mix(in srgb, ${platform.color} 60%, var(--text))`, borderColor: `color-mix(in srgb, ${platform.color} 33%, transparent)` }}>
             <span style={{ ...c.dot, background: platform.color }} />{platform.label}
           </span>
           {status !== 'upcoming' && <span style={{ ...c.badge, color: st.color, borderColor: 'var(--border-2)' }}>{st.label}</span>}
@@ -693,13 +693,13 @@ function ReservationDrawer({ r, today, logementId, onClose, onAttachGuest }: {
                 {r.contract_status && (
                   <div style={d.block}>
                     <div style={d.blockLbl}>Contrat</div>
-                    <div style={{ ...d.blockVal, fontSize: 15, color: r.contract_status === 'signe' ? 'var(--accent-text)' : '#8A5A12' }}>{prettyContractStatus(r.contract_status)}</div>
+                    <div style={{ ...d.blockVal, fontSize: 15, color: r.contract_status === 'signe' ? 'var(--accent-text)' : 'var(--ton-ambre-fonce)' }}>{prettyContractStatus(r.contract_status)}</div>
                   </div>
                 )}
                 {r.payment_status && (
                   <div style={d.block}>
                     <div style={d.blockLbl}>Loyer en ligne</div>
-                    <div style={{ ...d.blockVal, fontSize: 15, color: r.payment_status === 'paid' ? 'var(--accent-text)' : r.payment_status === 'failed' ? 'var(--danger)' : '#8A5A12' }}>{prettyPaymentStatus(r.payment_status)}</div>
+                    <div style={{ ...d.blockVal, fontSize: 15, color: r.payment_status === 'paid' ? 'var(--accent-text)' : r.payment_status === 'failed' ? 'var(--danger)' : 'var(--ton-ambre-fonce)' }}>{prettyPaymentStatus(r.payment_status)}</div>
                   </div>
                 )}
               </div>
@@ -877,7 +877,7 @@ const c: Record<string, React.CSSProperties> = {
   line: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--text-2)', minWidth: 0 },
   metaRow: { display: 'flex', flexWrap: 'wrap' as const, gap: 5, marginTop: 2 },
   badge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, padding: '2px 8px', borderRadius: 999, border: '1px solid', background: 'transparent', whiteSpace: 'nowrap' },
-  badgeTodo: { color: '#8A5A12', background: 'rgba(255,213,107,0.16)', borderColor: 'rgba(183,121,31,0.30)' },
+  badgeTodo: { color: 'var(--ton-ambre-fonce)', background: 'rgba(255,213,107,0.16)', borderColor: 'rgba(183,121,31,0.30)' },
   dot: { width: 7, height: 7, borderRadius: '50%', display: 'inline-block' },
   montant: { fontFamily: 'var(--font-fraunces), serif', fontSize: 16, color: 'var(--accent-text)', whiteSpace: 'nowrap', flexShrink: 0 },
 }

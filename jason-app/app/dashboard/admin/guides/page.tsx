@@ -21,10 +21,10 @@ const PROFILES: {
   bg: string
   Icon: React.ElementType
 }[] = [
-  { id: 'gites',        label: 'Gîtes',               desc: 'Logement entier · EI ou SASU',           color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)',   Icon: HouseLine },
-  { id: 'chambres',     label: "Chambres d'hôtes",     desc: 'PDJ obligatoire · Présence propriétaire', color: '#B83A7C', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)',   Icon: Coffee },
-  { id: 'conciergerie', label: 'Conciergeries',        desc: 'Prestation de services · Multi-biens',   color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 12%, transparent)',   Icon: Buildings },
-  { id: 'direct',       label: 'Réservation directe',  desc: 'Sans Airbnb · Contrats & paiements',     color: '#2F7D52', bg: 'color-mix(in srgb, #2F7D52 12%, transparent)',   Icon: Handshake },
+  { id: 'gites',        label: 'Gîtes',               desc: 'Logement entier · EI ou SASU',           color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)',   Icon: HouseLine },
+  { id: 'chambres',     label: "Chambres d'hôtes",     desc: 'PDJ obligatoire · Présence propriétaire', color: 'var(--ton-rose)', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)',   Icon: Coffee },
+  { id: 'conciergerie', label: 'Conciergeries',        desc: 'Prestation de services · Multi-biens',   color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)',   Icon: Buildings },
+  { id: 'direct',       label: 'Réservation directe',  desc: 'Sans Airbnb · Contrats & paiements',     color: 'var(--ton-vert)', bg: 'color-mix(in srgb, #2F7D52 12%, transparent)',   Icon: Handshake },
 ]
 
 const GUIDE_CARDS: {
@@ -36,21 +36,21 @@ const GUIDE_CARDS: {
   bg: string
 }[] = [
   // Gîtes
-  { id: 'gites-statut',        profile: 'gites',        title: 'Statut juridique : EI ou SASU ?',                   Icon: Scales,       color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { id: 'gites-statut',        profile: 'gites',        title: 'Statut juridique : EI ou SASU ?',                   Icon: Scales,       color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { id: 'gites-fiscalite',     profile: 'gites',        title: 'Classement & impact fiscal (loi Le Meur 2025)',      Icon: CurrencyEur,  color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { id: 'gites-obligations',   profile: 'gites',        title: 'Obligations légales du gîte',                       Icon: ClipboardText, color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
+  { id: 'gites-obligations',   profile: 'gites',        title: 'Obligations légales du gîte',                       Icon: ClipboardText, color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
   // Chambres
-  { id: 'chambres-regles',     profile: 'chambres',     title: 'Les règles légales strictes (loi 2006)',             Icon: Gavel,        color: '#B83A7C', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
-  { id: 'chambres-fiscalite',  profile: 'chambres',     title: "Fiscalité spécifique chambres d'hôtes",             Icon: CurrencyEur,  color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { id: 'chambres-regles',     profile: 'chambres',     title: 'Les règles légales strictes (loi 2006)',             Icon: Gavel,        color: 'var(--ton-rose)', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
+  { id: 'chambres-fiscalite',  profile: 'chambres',     title: "Fiscalité spécifique chambres d'hôtes",             Icon: CurrencyEur,  color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { id: 'chambres-plateformes',profile: 'chambres',     title: 'Canaux de réservation adaptés',                     Icon: Globe,        color: 'var(--accent-text)', bg: 'color-mix(in srgb, var(--accent-text) 12%, transparent)' },
   // Conciergeries
-  { id: 'concierge-hoguet',    profile: 'conciergerie', title: "Loi Hoguet : quand s'applique-t-elle ?",            Icon: Scales,       color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
-  { id: 'concierge-statut',    profile: 'conciergerie', title: 'Statuts recommandés & TVA',                         Icon: Briefcase,    color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { id: 'concierge-hoguet',    profile: 'conciergerie', title: "Loi Hoguet : quand s'applique-t-elle ?",            Icon: Scales,       color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { id: 'concierge-statut',    profile: 'conciergerie', title: 'Statuts recommandés & TVA',                         Icon: Briefcase,    color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
   { id: 'concierge-contrats',  profile: 'conciergerie', title: 'Contrats & tarification',                           Icon: FileText,     color: 'var(--accent-text)', bg: 'color-mix(in srgb, var(--accent-text) 12%, transparent)' },
   // Direct
   { id: 'direct-contrat',      profile: 'direct',       title: 'Contrat obligatoire sans plateforme',               Icon: FileText,     color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { id: 'direct-assurance',    profile: 'direct',       title: "Assurance : pas d'AirCover hors Airbnb",            Icon: ShieldCheck,  color: '#B83A7C', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
-  { id: 'direct-visibilite',   profile: 'direct',       title: 'Se rendre visible sans Airbnb',                     Icon: Megaphone,    color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
+  { id: 'direct-assurance',    profile: 'direct',       title: "Assurance : pas d'AirCover hors Airbnb",            Icon: ShieldCheck,  color: 'var(--ton-rose)', bg: 'color-mix(in srgb, #B83A7C 12%, transparent)' },
+  { id: 'direct-visibilite',   profile: 'direct',       title: 'Se rendre visible sans Airbnb',                     Icon: Megaphone,    color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)' },
 ]
 
 export default async function AdminGuidesPage() {

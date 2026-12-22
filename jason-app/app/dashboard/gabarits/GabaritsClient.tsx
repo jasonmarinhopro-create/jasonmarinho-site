@@ -80,7 +80,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 // Couleurs de la marque (DA 01/10/2026) : vert, ambre, brun. Plus de bleu
 // ni de rose saumon.
 const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, transparent)`
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 const BROWN = '#8B6D5E'
 const SECTION_CONFIG: Record<TimingBucket, { label: string; hint: string; color: string; bg: string; border: string; icon: React.ElementType }> = {
   'avant-arrivee':  { label: "Avant l'arrivée",  hint: 'Confirmation, instructions, accès',       color: 'var(--accent-text)', bg: 'var(--accent-bg)', border: 'var(--accent-border)', icon: CalendarCheck },

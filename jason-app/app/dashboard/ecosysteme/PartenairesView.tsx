@@ -167,7 +167,7 @@ export default function PartenairesView({
       {/* ── Offres : affiliation, parrainage, réduction membre (toujours signalées) ── */}
       <div style={styles.sectionWrap} className="fade-up">
         <div style={styles.sectionLabel}>
-          <Sparkle size={13} weight="fill" color="#15803d" />
+          <Sparkle size={13} weight="fill" color="var(--ton-vert)" />
           Offres pour les membres
           <span style={styles.sectionCount}>{PARTNER_OFFERS.length + additionalPartners.length}</span>
         </div>
@@ -596,7 +596,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'inline-flex', alignItems: 'center', gap: '4px',
     fontSize: '10px', fontWeight: 700, letterSpacing: '0.4px',
     padding: '3px 9px', borderRadius: '100px',
-    background: 'rgba(21,128,61,0.14)', color: '#15803d',
+    background: 'rgba(21,128,61,0.14)', color: 'var(--ton-vert)',
     border: '1px solid rgba(21,128,61,0.32)',
   },
   advantageBox: {
@@ -606,14 +606,14 @@ const styles: Record<string, React.CSSProperties> = {
   },
   advantageLabel: {
     fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px',
-    textTransform: 'uppercase' as const, color: '#15803d',
+    textTransform: 'uppercase' as const, color: 'var(--ton-vert)',
   },
   advantageText: { fontSize: '13px', color: 'var(--text)', fontWeight: 500 },
   promoCode: {
     display: 'inline-block', alignSelf: 'flex-start' as const,
     padding: '3px 10px', borderRadius: '7px',
     fontFamily: 'monospace', fontSize: '12px', fontWeight: 700,
-    background: 'rgba(21,128,61,0.14)', color: '#15803d',
+    background: 'rgba(21,128,61,0.14)', color: 'var(--ton-vert)',
     border: '1px dashed rgba(21,128,61,0.32)',
     marginTop: '4px',
   },

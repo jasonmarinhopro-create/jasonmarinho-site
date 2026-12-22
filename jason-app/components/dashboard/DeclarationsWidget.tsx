@@ -153,7 +153,7 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
                   </a>
                 )}
                 <button onClick={() => copyRecap(d)} style={s.ghostBtn} title="Copier les infos du voyageur">
-                  {copiedId === d.id ? <Check size={12} weight="bold" color="#10b981" /> : <Copy size={12} weight="bold" />}
+                  {copiedId === d.id ? <Check size={12} weight="bold" color="var(--ton-vert)" /> : <Copy size={12} weight="bold" />}
                   {copiedId === d.id ? 'Copié' : 'Infos'}
                 </button>
                 <button onClick={() => done(d.id)} style={s.doneBtn} title="Marquer comme déclarée">
@@ -247,7 +247,7 @@ const s: Record<string, React.CSSProperties> = {
     display: 'inline-flex', alignItems: 'center', gap: '4px',
     padding: '6px 10px', borderRadius: '8px',
     background: 'rgba(16,185,129,0.10)', border: '1px solid rgba(16,185,129,0.30)',
-    color: '#10b981', fontSize: '12px', fontWeight: 600,
+    color: 'var(--ton-vert)', fontSize: '12px', fontWeight: 600,
     cursor: 'pointer', fontFamily: 'inherit',
   },
   ignoreBtn: {

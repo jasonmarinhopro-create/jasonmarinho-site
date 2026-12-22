@@ -807,7 +807,7 @@ export default function ContractModal({ sejour, voyageur, bailleur, logements = 
                     <p style={{ fontSize: '11px', color: 'var(--text-2)', margin: '6px 0 0', lineHeight: 1.5 }}>
                       Par carte, le lien de caution part au voyageur 2 jours avant l&apos;arrivée : une carte ne reste bloquée qu&apos;environ 7 jours.
                       {holdMayExpireBeforeCheckout(form.date_arrivee, form.date_depart) && (
-                        <strong style={{ color: '#8A5A12' }}> Séjour de plus de 4 nuits : la carte sera débloquée avant ton état des lieux de sortie, préfère une caution par virement.</strong>
+                        <strong style={{ color: 'var(--ton-ambre-fonce)' }}> Séjour de plus de 4 nuits : la carte sera débloquée avant ton état des lieux de sortie, préfère une caution par virement.</strong>
                       )}
                     </p>
                   )}

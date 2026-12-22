@@ -20,7 +20,7 @@ import type { ContractRow } from './types'
 
 const DepositModal = dynamic(() => import('../voyageurs/[id]/DepositModal'), { ssr: false })
 
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 
 const fmtDay = (iso: string | null) => iso
   ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -361,7 +361,7 @@ const s: Record<string, React.CSSProperties> = {
   },
   badgeHeld: { color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
   badgeWait: { color: 'var(--text-2)', background: 'var(--surface-2)', border: '1px solid var(--border)' },
-  badgeWarn: { color: '#8A5A12', background: 'rgba(255,213,107,0.16)', border: '1px solid rgba(183,121,31,0.3)' },
+  badgeWarn: { color: 'var(--ton-ambre-fonce)', background: 'rgba(255,213,107,0.16)', border: '1px solid rgba(183,121,31,0.3)' },
   badgeOk: { color: 'var(--accent-text)', background: 'transparent', border: '1px solid var(--accent-border)' },
   when: { display: 'flex', flexDirection: 'column', gap: 2, fontSize: 13, minWidth: 0, flex: '1 1 180px' },
   whenSub: { fontSize: 12, color: 'var(--text-3)' },
@@ -373,7 +373,7 @@ const s: Record<string, React.CSSProperties> = {
   },
   btnKeep: {
     display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 10,
-    background: 'var(--surface)', color: '#8A5A12', border: '1px solid rgba(183,121,31,0.35)',
+    background: 'var(--surface)', color: 'var(--ton-ambre-fonce)', border: '1px solid rgba(183,121,31,0.35)',
     fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
   },
   btnGhost: {

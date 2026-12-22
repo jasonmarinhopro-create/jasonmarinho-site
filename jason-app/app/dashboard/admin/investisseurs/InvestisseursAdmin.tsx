@@ -44,8 +44,8 @@ export interface InvestorRow {
   last_seen_at: string | null
 }
 
-const BROWN = '#6E5446'
-const AMBER = '#B7791F'
+const BROWN = 'var(--ton-brun)'
+const AMBER = 'var(--ton-ambre)'
 const RUST = '#A4502A'
 const tint = (c: string, pct = 12) => `color-mix(in srgb, ${c} ${pct}%, transparent)`
 const LEVEL = {

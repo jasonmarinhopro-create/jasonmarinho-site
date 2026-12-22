@@ -33,8 +33,8 @@ import { parseZone } from '@/lib/pros/zone'
 import { thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
 import { locateCommunes } from '@/app/dashboard/pros-geo-actions'
 
-const AMBER = '#B7791F'
-const AMBER_DARK = '#8A5A12'
+const AMBER = 'var(--ton-ambre)'
+const AMBER_DARK = 'var(--ton-ambre-fonce)'
 
 // Statuts Stripe en clair (avant : valeur brute « past_due », « incomplete »…)
 const STRIPE_LABELS: Record<string, string> = {
@@ -585,9 +585,9 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
 }
 
 const em: React.CSSProperties = { fontStyle: 'italic', color: 'var(--accent-text)', fontWeight: 300 }
-const adminBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 16px', background: 'rgba(255,213,107,0.14)', border: `1px solid ${AMBER}55`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 14 }
+const adminBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 16px', background: 'rgba(255,213,107,0.14)', border: `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 14 }
 const errBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--danger-bg)', border: '1px solid var(--danger-border)', borderRadius: 12, fontSize: 13, color: 'var(--danger-text)', marginBottom: 14 }
-const warnBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'rgba(255,213,107,0.18)', border: `1px solid ${AMBER}55`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 14 }
+const warnBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'rgba(255,213,107,0.18)', border: `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 14 }
 const okBanner: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 12, fontSize: 13, color: 'var(--accent-text)', marginBottom: 14 }
 const payBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 16px', borderRadius: 12, border: 'none', background: '#FFD56B', color: '#003329', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', minHeight: 44 }
 const subCard: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, padding: '18px 20px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 16 }

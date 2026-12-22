@@ -8,9 +8,9 @@ import { PRICES, isPaidPro, proAnnualPrice } from '@/lib/admin/revenue'
 import type { MemberProSpace } from '@/lib/admin/member-profile'
 import { METIERS } from '@/lib/pros/metiers'
 
-const AMBER = '#B7791F'
-const PINK = '#B83A7C'
-const BROWN = '#6E5446'
+const AMBER = 'var(--ton-ambre)'
+const PINK = 'var(--ton-rose)'
+const BROWN = 'var(--ton-brun)'
 
 const FICHE: Record<string, string> = {
   active: 'En ligne', pending: 'À valider', pending_payment: 'En attente de paiement',

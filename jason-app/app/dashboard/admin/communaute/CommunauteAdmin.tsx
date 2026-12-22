@@ -302,7 +302,7 @@ export default function CommunauteAdmin({ groups: initialGroups }: { groups: Gro
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
                       {isFb
-                        ? <FacebookLogo size={18} color="#6E5446" />
+                        ? <FacebookLogo size={18} color="var(--ton-brun)" />
                         : <WhatsappLogo size={18} color="#25D366" />}
                     </div>
 

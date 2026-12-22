@@ -18,22 +18,22 @@ const PAGE_SIZE = 24
 const CATEGORIES = [
   { value: 'all',                 label: 'Tout',                color: 'var(--text-2)', bg: 'var(--border)' },
   { value: 'reglementation',      label: 'Réglementation',      color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'fiscalite',           label: 'Fiscalité',           color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'fiscalite',           label: 'Fiscalité',           color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
   { value: 'juridique',           label: 'Juridique',           color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
   { value: 'plateformes',         label: 'Plateformes OTA',     color: '#C2344A', bg: 'rgba(224,71,91,0.10)' },
-  { value: 'marche',              label: 'Marché',              color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'marche',              label: 'Marché',              color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
   { value: 'outils',              label: 'Outils & Tech',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'gites',               label: 'Gîtes & Meublés',     color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  { value: 'chambres-hotes',      label: "Chambres d'hôtes",    color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  { value: 'conciergerie',        label: 'Conciergeries',       color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'gites',               label: 'Gîtes & Meublés',     color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'chambres-hotes',      label: "Chambres d'hôtes",    color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'conciergerie',        label: 'Conciergeries',       color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
   { value: 'reservation-directe', label: 'Réserv. directe',    color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'communes',            label: 'Communes & Villes',   color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
-  { value: 'driing',              label: 'Driing',              color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'communes',            label: 'Communes & Villes',   color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'driing',              label: 'Driing',              color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
   // Actualités des pros (17/10/2026)
   { value: 'photo-video',         label: 'Photo & vidéo',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'menage',              label: 'Ménage',              color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  { value: 'entreprise',          label: 'Ton entreprise',      color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  { value: 'general',             label: 'Général',             color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'menage',              label: 'Ménage',              color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'entreprise',          label: 'Ton entreprise',      color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'general',             label: 'Général',             color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
 ]
 
 // Bandeau selon l'espace (hôte, photographe / vidéaste, équipe de ménage)
@@ -95,7 +95,7 @@ function deadlineLabel(deadlineDate: string) {
   if (days === 0) return { label: "Aujourd'hui", color: 'var(--danger)', urgent: true }
   if (days === 1) return { label: 'Demain', color: 'var(--danger)', urgent: true }
   if (days <= 7) return { label: `Dans ${days} jours`, color: 'var(--danger)', urgent: true }
-  if (days <= 30) return { label: `Dans ${days} jours`, color: '#B7791F', urgent: false }
+  if (days <= 30) return { label: `Dans ${days} jours`, color: 'var(--ton-ambre)', urgent: false }
   if (days <= 90) return { label: `Dans ${days} jours`, color: 'var(--accent-text)', urgent: false }
   const dl2 = new Date(deadlineDate + 'T12:00:00')
   return { label: dl2.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), color: 'var(--accent-text)', urgent: false }
@@ -458,7 +458,7 @@ export default function ActualitesView({
           {upcomingDeadlines.length > 0 && (
             <section style={s.deadlineSection} className="fade-up">
               <div style={s.sectionHead}>
-                <Hourglass size={14} weight="fill" color="#B7791F" />
+                <Hourglass size={14} weight="fill" color="var(--ton-ambre)" />
                 <span style={s.sectionLabel}>Échéances à venir</span>
               </div>
               <div style={s.deadlineGrid}>

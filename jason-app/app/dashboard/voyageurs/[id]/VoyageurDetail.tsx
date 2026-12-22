@@ -120,7 +120,7 @@ const CONTRAT_LABELS: Record<string, { label: string; color: string; bg: string 
   signe:       { label: 'Signé',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
   en_attente:  { label: 'En attente',  color: 'var(--accent-text)', bg: 'var(--accent-bg-2)' },
   non_requis:  { label: 'Non requis',  color: 'var(--text-muted)', bg: 'var(--surface-2)' },
-  nouveau:     { label: 'Nouveau',     color: '#6E5446', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
+  nouveau:     { label: 'Nouveau',     color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
 }
 
 const CHECKLIST_PHASES = [
@@ -731,9 +731,9 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     if (isFlagged) {
       statut = { label: 'Signalé', color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)', border: 'color-mix(in srgb, var(--danger) 30%, transparent)' }
     } else if (totalCA >= 5000 || nbSejours >= 5) {
-      statut = { label: 'VIP', color: '#8A5A12', bg: 'rgba(255,213,107,0.22)', border: 'rgba(183,121,31,0.35)' }
+      statut = { label: 'VIP', color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.22)', border: 'rgba(183,121,31,0.35)' }
     } else if (nbSejours >= 4) {
-      statut = { label: 'Fidèle', color: '#8A5A12', bg: 'rgba(255,213,107,0.16)', border: 'rgba(183,121,31,0.30)' }
+      statut = { label: 'Fidèle', color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.16)', border: 'rgba(183,121,31,0.30)' }
     } else if (nbSejours >= 2) {
       statut = { label: 'Récurrent', color: 'var(--accent-text)', bg: 'var(--accent-bg)', border: 'var(--accent-border)' }
     } else {
@@ -1693,7 +1693,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
                 Complété le {new Date(voyageur.checkin_completed_at).toLocaleDateString('fr-FR')}
               </span>
             ) : voyageur.checkin_sent_at ? (
-              <span style={{ fontSize: '11px', fontWeight: 600, color: '#B7791F' }}>
+              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ton-ambre)' }}>
                 En attente du voyageur
               </span>
             ) : null}
@@ -1809,7 +1809,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
                   }}>
                     <strong style={{ color: 'var(--text)' }}>{c.prenom} {c.nom}</strong>
                     {age !== null && (
-                      <span style={{ color: age < 15 ? '#B7791F' : 'var(--text-muted)' }}>
+                      <span style={{ color: age < 15 ? 'var(--ton-ambre)' : 'var(--text-muted)' }}>
                         {age} an{age > 1 ? 's' : ''}{age < 15 ? ' · enfant' : ''}
                       </span>
                     )}
@@ -1828,7 +1828,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
             </div>
           )}
           {voyageur.checkin_completed_at && checkinCompanions.length === 0 && (
-            <p style={{ fontSize: '11.5px', color: '#B7791F', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: '11.5px', color: 'var(--ton-ambre)', margin: 0, lineHeight: 1.5 }}>
               {typeof voyageur.checkin_expected_count === 'number' && voyageur.checkin_expected_count > 1
                 ? `Check-in complété SANS accompagnant alors que ${voyageur.checkin_expected_count} voyageurs étaient attendus : renvoie-lui le lien pour compléter le reste du groupe.`
                 : <>Check-in complété SANS accompagnant : {voyageur.prenom} a déclaré voyager seul.
@@ -2026,7 +2026,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
                             <button type="button" role="menuitem" style={s.kebabItem} onClick={() => { setMenuSejourId(null); openEditSejour(sj) }}>
                               <Pencil size={15} /> Modifier le séjour
                             </button>
-                            <button type="button" role="menuitem" style={{ ...s.kebabItem, color: '#8A5A12' }} onClick={() => { setMenuSejourId(null); handleCancelSejour(sj.id) }}>
+                            <button type="button" role="menuitem" style={{ ...s.kebabItem, color: 'var(--ton-ambre-fonce)' }} onClick={() => { setMenuSejourId(null); handleCancelSejour(sj.id) }}>
                               <Prohibit size={15} /> Annuler le séjour (garde l&apos;historique)
                             </button>
                           </>
@@ -2274,7 +2274,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
             </div>
             {reportSuccess ? (
               <div style={{ padding: '32px 24px', textAlign: 'center' }}>
-                <div style={{ marginBottom: '12px' }}>{reportModal === 'positive' ? <Star size={40} weight="fill" color="#B7791F" /> : <CheckCircle size={40} weight="fill" color="var(--accent-text)" />}</div>
+                <div style={{ marginBottom: '12px' }}>{reportModal === 'positive' ? <Star size={40} weight="fill" color="var(--ton-ambre)" /> : <CheckCircle size={40} weight="fill" color="var(--accent-text)" />}</div>
                 <p style={{ fontSize: '15px', color: 'var(--text-2)', margin: 0 }}>
                   {reportModal === 'positive'
                     ? 'Témoignage envoyé. Merci pour ton retour !'

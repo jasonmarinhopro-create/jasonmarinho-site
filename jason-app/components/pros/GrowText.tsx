@@ -38,7 +38,7 @@ export default function GrowText({ value, onChange, max, style, oneLine = true, 
         style={{ ...style, resize: 'none', overflow: 'hidden', lineHeight: 1.45, display: 'block', width: '100%', boxSizing: 'border-box' }}
       />
       {counter && (
-        <span aria-live="polite" style={{ alignSelf: 'flex-end', fontSize: 11.5, fontVariantNumeric: 'tabular-nums', color: left <= 10 ? '#B7791F' : 'var(--text-muted)' }}>
+        <span aria-live="polite" style={{ alignSelf: 'flex-end', fontSize: 11.5, fontVariantNumeric: 'tabular-nums', color: left <= 10 ? 'var(--ton-ambre)' : 'var(--text-muted)' }}>
           {left <= 0 ? 'Maximum atteint' : `${left} caractère${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}`}
         </span>
       )}

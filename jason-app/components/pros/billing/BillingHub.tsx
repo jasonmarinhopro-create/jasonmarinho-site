@@ -215,7 +215,7 @@ function Info2({ k, v, warn }: { k: string; v: string; warn?: boolean }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
       <span style={{ color: 'var(--text-muted)', flexShrink: 0 }}>{k}</span>
-      <span style={{ color: warn ? '#B7791F' : 'var(--text)', fontWeight: 600, textAlign: 'right' as const, overflowWrap: 'anywhere' }}>{v}</span>
+      <span style={{ color: warn ? 'var(--ton-ambre)' : 'var(--text)', fontWeight: 600, textAlign: 'right' as const, overflowWrap: 'anywhere' }}>{v}</span>
     </div>
   )
 }
@@ -239,7 +239,7 @@ const s: Record<string, React.CSSProperties> = {
   searchInput: { border: 'none', outline: 'none', background: 'transparent', fontSize: 13.5, color: 'var(--text)', width: '100%' },
   list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
   row: { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 10px', borderRadius: 12, textDecoration: 'none', color: 'inherit', borderBottom: '1px solid var(--border)' },
-  kindIcon: { width: 38, height: 38, borderRadius: 11, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: '#B7791F', flexShrink: 0 },
+  kindIcon: { width: 38, height: 38, borderRadius: 11, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre)', flexShrink: 0 },
   rowTitle: { display: 'block', fontWeight: 700, fontSize: 14.5, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   rowSub: { display: 'block', fontSize: 12.5, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   rowDate: { fontSize: 12.5, color: 'var(--text-muted)', whiteSpace: 'nowrap' },

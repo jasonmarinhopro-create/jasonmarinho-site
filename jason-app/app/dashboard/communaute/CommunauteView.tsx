@@ -354,7 +354,7 @@ export default function CommunauteView({
             <div style={s.coverageBar}><div style={{ ...s.coverageFill, width: `${coveragePct}%` }} /></div>
           </div>
           <div>
-            <span style={{ ...s.reachVal, color: unexploitedReach > 0 ? '#b7791f' : 'var(--text)' }}>
+            <span style={{ ...s.reachVal, color: unexploitedReach > 0 ? 'var(--ton-ambre)' : 'var(--text)' }}>
               {unexploitedReach > 0 ? `+${fmtNum(unexploitedReach)}` : '0'}
             </span>
             <span style={s.reachLbl}>encore à atteindre</span>

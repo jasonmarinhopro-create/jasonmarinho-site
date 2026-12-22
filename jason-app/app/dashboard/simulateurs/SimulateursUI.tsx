@@ -516,7 +516,7 @@ export function CalculateurPrix({ logements }: { logements: LogementPrefill[] })
             <span style={{ fontWeight: 600, color: 'var(--text)' }}>
               {fmtEur(res.marketAdr)}
               {Math.abs(diffPct) >= 2 && (
-                <span style={{ marginLeft: '8px', fontSize: '11.5px', color: diffPct >= 0 ? 'var(--accent-text)' : '#B7791F' }}>
+                <span style={{ marginLeft: '8px', fontSize: '11.5px', color: diffPct >= 0 ? 'var(--accent-text)' : 'var(--ton-ambre)' }}>
                   {diffPct >= 0 ? '+' : ''}{diffPct} %
                 </span>
               )}

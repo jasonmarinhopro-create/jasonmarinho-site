@@ -180,7 +180,7 @@ export default function SignalementsAdmin({
           fontSize: '13px', color: 'var(--text)', lineHeight: 1.55,
         }}>
           <Warning size={18} weight="fill" style={{
-            color: diagnostic.kind === 'empty' ? '#6E5446' : 'var(--danger-text)',
+            color: diagnostic.kind === 'empty' ? 'var(--ton-brun)' : 'var(--danger-text)',
             flexShrink: 0, marginTop: '1px',
           }} />
           <div>
@@ -197,7 +197,7 @@ export default function SignalementsAdmin({
       {/* KPIs */}
       <div style={s.kpiRow}>
         <Kpi label="Total" value={stats.total} color="var(--text)" />
-        <Kpi label="En attente" value={stats.pending} color="#B7791F" />
+        <Kpi label="En attente" value={stats.pending} color="var(--ton-ambre)" />
         <Kpi label="Validés" value={stats.validated} color="var(--accent-text)" />
         <Kpi label="Identifiants suspects" value={stats.suspiciousIdentifiers} color={stats.suspiciousIdentifiers > 0 ? 'var(--danger)' : 'var(--text-muted)'}
           hint={stats.suspiciousIdentifiers > 0 ? 'point ou espace en fin : clique sur Normaliser' : 'aucun'}
@@ -208,7 +208,7 @@ export default function SignalementsAdmin({
       <div style={s.toolbar}>
         <div style={s.filterRow}>
           <FilterChip active={filter === 'all'}        onClick={() => setFilter('all')}        label="Tout"        count={stats.total} />
-          <FilterChip active={filter === 'pending'}    onClick={() => setFilter('pending')}    label="En attente"  count={stats.pending} color="#B7791F" />
+          <FilterChip active={filter === 'pending'}    onClick={() => setFilter('pending')}    label="En attente"  count={stats.pending} color="var(--ton-ambre)" />
           <FilterChip active={filter === 'validated'}  onClick={() => setFilter('validated')}  label="Validés"     count={stats.validated} color="var(--accent-text)" />
         </div>
         <div style={s.searchWrap}>
@@ -354,7 +354,7 @@ function ReportRow({
             <div style={s.cardSub}>
               <span style={{ ...s.identifier, ...(isSuspect ? { color: 'var(--danger)' } : {}) }}>
                 {r.identifier}
-                {isSuspect && <Warning size={12} weight="fill" color="#B7791F" style={{ marginLeft: 4, verticalAlign: '-1px' }} aria-label="Identifiant terminé par un point ou une espace" />}
+                {isSuspect && <Warning size={12} weight="fill" color="var(--ton-ambre)" style={{ marginLeft: 4, verticalAlign: '-1px' }} aria-label="Identifiant terminé par un point ou une espace" />}
               </span>
               <span style={{ color: 'var(--text-muted)' }}> · {r.identifier_type ?? 'phone'}</span>
             </div>
@@ -368,7 +368,7 @@ function ReportRow({
             ...s.badge,
             ...(r.is_validated
               ? { background: 'color-mix(in srgb, var(--accent-text) 10%, transparent)', color: 'var(--accent-text)', borderColor: 'color-mix(in srgb, var(--accent-text) 20%, transparent)' }
-              : { background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: '#B7791F', borderColor: 'color-mix(in srgb, #B7791F 20%, transparent)' }),
+              : { background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: 'var(--ton-ambre)', borderColor: 'color-mix(in srgb, #B7791F 20%, transparent)' }),
           }}>
             {r.is_validated ? 'Validé' : 'En attente'}
           </span>

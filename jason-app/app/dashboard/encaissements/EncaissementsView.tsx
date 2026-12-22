@@ -141,7 +141,7 @@ export default function EncaissementsView({ summary, impayes, scopeNote, embedde
       {!summary.hasAccount && (
         <div style={s.banner}>
           <div style={s.bannerIcon} aria-hidden="true">
-            <Warning size={20} weight="duotone" color="#B7791F" />
+            <Warning size={20} weight="duotone" color="var(--ton-ambre)" />
           </div>
           <div style={{ flex: 1 }}>
             <div style={s.bannerTitle}>Compte Stripe non configuré</div>
@@ -158,7 +158,7 @@ export default function EncaissementsView({ summary, impayes, scopeNote, embedde
       {summary.hasAccount && !isOnboarded && (
         <div style={s.banner}>
           <div style={s.bannerIcon} aria-hidden="true">
-            <Clock size={20} weight="duotone" color="#B7791F" />
+            <Clock size={20} weight="duotone" color="var(--ton-ambre)" />
           </div>
           <div style={{ flex: 1 }}>
             <div style={s.bannerTitle}>Inscription Stripe à terminer</div>
@@ -232,7 +232,7 @@ export default function EncaissementsView({ summary, impayes, scopeNote, embedde
       {impayes.length > 0 && (
         <section style={s.section}>
           <h2 style={s.sectionTitle}>
-            <Warning size={18} weight="fill" color="#B7791F" /> Paiements à relancer
+            <Warning size={18} weight="fill" color="var(--ton-ambre)" /> Paiements à relancer
           </h2>
           <p style={s.sectionDesc}>
             Séjours dont l'arrivée est dans 7 jours ou moins (ou passée) et dont le paiement en ligne n'est pas encaissé.
@@ -350,7 +350,7 @@ export default function EncaissementsView({ summary, impayes, scopeNote, embedde
                         {fmtEur(p.amount)}
                       </td>
                       <td style={s.td}>
-                        <span style={{ ...s.statusPill, color: status.color, borderColor: status.color + '33' }}>
+                        <span style={{ ...s.statusPill, color: status.color, borderColor: `color-mix(in srgb, ${status.color} 20%, transparent)` }}>
                           {p.status === 'paid' && <CheckCircle size={11} weight="fill" />}
                           {p.status === 'failed' && <Warning size={11} weight="fill" />}
                           {(p.status === 'in_transit' || p.status === 'pending') && <Clock size={11} weight="fill" />}
@@ -403,7 +403,7 @@ function StatBox({ label, value, sub, icon, accent, tone }: {
     }}>
       <div style={s.statHead}>
         <span style={s.statLabel}>{label}</span>
-        <span aria-hidden="true" style={{ ...s.statIcon, ...(accent ? { color: 'var(--accent-text)' } : {}), ...(isWarning ? { color: '#B7791F' } : {}) }}>
+        <span aria-hidden="true" style={{ ...s.statIcon, ...(accent ? { color: 'var(--accent-text)' } : {}), ...(isWarning ? { color: 'var(--ton-ambre)' } : {}) }}>
           {icon}
         </span>
       </div>
@@ -562,7 +562,7 @@ const s: Record<string, React.CSSProperties> = {
   soonBadge: {
     fontSize: '10.5px', fontWeight: 700, padding: '2px 8px',
     borderRadius: '999px', background: 'rgba(255,213,107,0.2)',
-    color: '#8A5A12', border: '1px solid rgba(255,213,107,0.45)',
+    color: 'var(--ton-ambre-fonce)', border: '1px solid rgba(255,213,107,0.45)',
     letterSpacing: '0.2px',
   },
 

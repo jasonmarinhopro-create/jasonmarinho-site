@@ -212,7 +212,7 @@ const itemAtMark: React.CSSProperties = {
 const itemBroadcastBadge: React.CSSProperties = {
   ...itemAtMark,
   background: 'rgba(217,119,6,0.12)',
-  color: '#b45309',
+  color: 'var(--ton-ambre-fonce)',
   borderColor: 'rgba(217,119,6,0.30)',
 }
 

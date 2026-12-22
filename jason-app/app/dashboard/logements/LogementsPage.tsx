@@ -475,7 +475,7 @@ export default function LogementsPage({ logements: initial }: Props) {
                       return (
                         <button key={m} type="button" onClick={() => { setFilter(on ? 'all' : `manque:${m}`) }}
                           style={{ ...asideRow, ...(on ? asideRowOn : {}) }}>
-                          <Icon size={15} weight="duotone" color="#B7791F" />
+                          <Icon size={15} weight="duotone" color="var(--ton-ambre)" />
                           <span style={{ flex: 1, textAlign: 'left' }}><strong style={{ color: 'var(--text)' }}>{n}</strong> {MANQUE_LABELS[m][n > 1 ? 1 : 0]}</span>
                           <ArrowRight size={13} color="var(--text-muted)" />
                         </button>
@@ -814,7 +814,7 @@ export default function LogementsPage({ logements: initial }: Props) {
                     <div style={practicalRow}>
                       {(l.heure_arrivee || l.heure_depart) && (
                         <div style={practicalItem}>
-                          <Clock size={12} color="#6E5446" />
+                          <Clock size={12} color="var(--ton-brun)" />
                           <span style={practicalText}>
                             {l.heure_arrivee && <>Arrivée {l.heure_arrivee}</>}
                             {l.heure_arrivee && l.heure_depart && ' · '}
@@ -1035,7 +1035,7 @@ export default function LogementsPage({ logements: initial }: Props) {
                               padding: '8px 6px', borderRadius: '8px',
                               background: selected ? 'color-mix(in srgb, #B7791F 14%, transparent)' : 'var(--surface)',
                               border: `1px solid ${selected ? 'color-mix(in srgb, #B7791F 40%, transparent)' : 'var(--border)'}`,
-                              color: selected ? '#B7791F' : 'var(--text-2)',
+                              color: selected ? 'var(--ton-ambre)' : 'var(--text-2)',
                               fontSize: '12px', fontWeight: 600,
                               cursor: 'pointer', fontFamily: 'inherit',
                             }}
@@ -1692,7 +1692,7 @@ const practicalItem: React.CSSProperties = {
 }
 
 const practicalText: React.CSSProperties = {
-  fontSize: '11px', color: '#6E5446', fontWeight: 500,
+  fontSize: '11px', color: 'var(--ton-brun)', fontWeight: 500,
 }
 
 const copyChipStyle: React.CSSProperties = {
@@ -1909,7 +1909,7 @@ const proprietaireBadge: React.CSSProperties = {
   display: 'inline-block',
   fontSize: '9px', fontWeight: 700, letterSpacing: '0.5px',
   textTransform: 'uppercase' as const,
-  color: '#B7791F',
+  color: 'var(--ton-ambre)',
   background: 'color-mix(in srgb, #B7791F 10%, transparent)',
   border: '1px solid color-mix(in srgb, #B7791F 25%, transparent)',
   padding: '2px 7px', borderRadius: '6px',
@@ -1951,7 +1951,7 @@ const typeChip: React.CSSProperties = {
 
 const starChip: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: '1px',
-  background: 'rgba(255,213,107,0.2)', color: '#8A5A12',
+  background: 'rgba(255,213,107,0.2)', color: 'var(--ton-ambre-fonce)',
   border: '1px solid color-mix(in srgb, #B7791F 25%, transparent)',
   borderRadius: '6px', padding: '3px 6px',
 }

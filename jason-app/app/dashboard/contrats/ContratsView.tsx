@@ -22,7 +22,7 @@ import type { VoyageurOption } from '../logements/[id]/QuickSejourModal'
 
 const QuickSejourModal = dynamic(() => import('../logements/[id]/QuickSejourModal'), { ssr: false })
 
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 
 function fmtShort(iso: string | null): string {
   if (!iso) return '-'
@@ -441,7 +441,7 @@ const s: Record<string, React.CSSProperties> = {
   },
   tabOn: { color: 'var(--accent-text)', borderBottom: '2px solid var(--accent-text)' },
   tabBadge: {
-    minWidth: 20, height: 20, padding: '0 6px', borderRadius: 999, background: 'rgba(255,213,107,0.3)', color: '#8A5A12',
+    minWidth: 20, height: 20, padding: '0 6px', borderRadius: 999, background: 'rgba(255,213,107,0.3)', color: 'var(--ton-ambre-fonce)',
     fontSize: 11.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
   },
 }

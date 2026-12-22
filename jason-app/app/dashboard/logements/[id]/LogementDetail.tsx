@@ -27,9 +27,9 @@ import { updateLogement, type LogementIcalFeedStatus } from '../actions'
 
 const QuickSejourModal = dynamic(() => import('./QuickSejourModal'), { ssr: false })
 
-const AMBER = '#B7791F'
-const AMBER_DARK = '#8A5A12'
-const BROWN = '#6E5446'
+const AMBER = 'var(--ton-ambre)'
+const AMBER_DARK = 'var(--ton-ambre-fonce)'
+const BROWN = 'var(--ton-brun)'
 
 /** Textarea avec onglets FR / PT / EN pour les textes libres (description,
  *  clauses) : le sélecteur de langue du contrat ne peut pas traduire un
@@ -618,7 +618,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
 
   type Contact = { key: string; role: string; Icon: React.ElementType; color: string; name: string; tel: string | null }
   const contacts: Contact[] = []
-  if (l.contact_menage_nom) contacts.push({ key: 'menage', role: 'Ménage', Icon: Broom, color: '#B83A7C', name: l.contact_menage_nom, tel: l.contact_menage_tel })
+  if (l.contact_menage_nom) contacts.push({ key: 'menage', role: 'Ménage', Icon: Broom, color: 'var(--ton-rose)', name: l.contact_menage_nom, tel: l.contact_menage_tel })
   if (l.contact_urgence_nom) contacts.push({ key: 'urgence', role: 'Urgence', Icon: Warning, color: 'var(--danger)', name: l.contact_urgence_nom, tel: l.contact_urgence_tel })
   if (l.telephone) contacts.push({ key: 'logement', role: 'Logement', Icon: House, color: 'var(--accent-text)', name: 'Téléphone du logement', tel: l.telephone })
 

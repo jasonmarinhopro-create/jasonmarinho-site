@@ -254,7 +254,7 @@ export default function SOSFeedbackAdmin({ items: initial }: { items: FeedbackIt
 
 function statusStyle(status: FeedbackItem['status']): React.CSSProperties {
   const map: Record<FeedbackItem['status'], React.CSSProperties> = {
-    pending: { background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: '#8A5A12', borderColor: 'color-mix(in srgb, #B7791F 25%, transparent)' },
+    pending: { background: 'color-mix(in srgb, #B7791F 10%, transparent)', color: 'var(--ton-ambre-fonce)', borderColor: 'color-mix(in srgb, #B7791F 25%, transparent)' },
     approved: { background: 'color-mix(in srgb, var(--accent-text) 10%, transparent)', color: 'var(--accent-text)', borderColor: 'color-mix(in srgb, var(--accent-text) 25%, transparent)' },
     rejected: { background: 'color-mix(in srgb, var(--danger) 10%, transparent)', color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 25%, transparent)' },
     done: { background: 'var(--accent-bg)', color: 'var(--accent-text)', borderColor: 'var(--accent-border)' },

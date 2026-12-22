@@ -197,7 +197,7 @@ export default function ProStatsView({ data, basePath, previewId }: { data: ProS
         <div style={s.takeaways}>
           {d.takeaways.map(t => (
             <div key={t.title} style={{ ...s.takeaway, ...(t.tone === 'ok' ? s.takeawayOk : s.takeawayTip) }}>
-              <span style={{ ...s.takeawayIcon, ...(t.tone === 'ok' ? {} : { color: AMBER_DARK, background: 'rgba(255,213,107,0.25)', border: `1px solid ${AMBER}55` }) }}>
+              <span style={{ ...s.takeawayIcon, ...(t.tone === 'ok' ? {} : { color: AMBER_DARK, background: 'rgba(255,213,107,0.25)', border: `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)` }) }}>
                 {t.tone === 'ok' ? <CheckCircle size={18} weight="fill" /> : <Lightbulb size={18} weight="fill" />}
               </span>
               <div style={{ minWidth: 0 }}>
@@ -466,14 +466,14 @@ export function CityPageCard({ d }: { d: ProStatsData }) {
 const s: Record<string, React.CSSProperties> = {
   vTag: { marginLeft: 8, fontSize: 10.5, fontWeight: 700, letterSpacing: '.3px', textTransform: 'uppercase', color: 'var(--accent-text)', background: 'var(--accent-bg)', borderRadius: 999, padding: '1px 7px' },
   wrap: { padding: 'clamp(16px, 3vw, 44px)', width: '100%', minWidth: 0 },
-  adminBanner: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 16px', background: 'rgba(255,213,107,0.14)', border: `1px solid ${AMBER}55`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 18 },
+  adminBanner: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 16px', background: 'rgba(255,213,107,0.14)', border: `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)`, borderRadius: 12, fontSize: 13, color: AMBER_DARK, marginBottom: 18 },
   asideLabel: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: 0.4 },
   periodRow: { display: 'grid', gridTemplateColumns: 'minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr)', gap: 6 },
   periodBtn: { textAlign: 'center', padding: '8px 6px', borderRadius: 10, fontSize: 13, fontWeight: 600, textDecoration: 'none', color: 'var(--text-2)', border: '1px solid var(--border)', background: 'var(--bg)', whiteSpace: 'nowrap' },
   periodOn: { color: 'var(--bg)', background: 'var(--accent-text)', border: '1px solid var(--accent-text)' },
   pdfBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', marginTop: 4 },
   heroLink: { fontSize: 13.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'underline', textUnderlineOffset: 3 },
-  offline: { fontSize: 13.5, color: AMBER_DARK, background: 'rgba(255,213,107,0.18)', border: `1px solid ${AMBER}55`, borderRadius: 10, padding: '8px 12px' },
+  offline: { fontSize: 13.5, color: AMBER_DARK, background: 'rgba(255,213,107,0.18)', border: `1px solid color-mix(in srgb, ${AMBER} 33%, transparent)`, borderRadius: 10, padding: '8px 12px' },
 
   overview: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: 'clamp(14px, 2vw, 22px)', minWidth: 0 },
   tiles: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 10, marginBottom: 22 },
@@ -512,7 +512,7 @@ const s: Record<string, React.CSSProperties> = {
   takeaways: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 12 },
   takeaway: { display: 'flex', gap: 12, alignItems: 'flex-start', padding: '16px 16px', borderRadius: 14, minWidth: 0 },
   takeawayOk: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
-  takeawayTip: { background: 'rgba(255,213,107,0.10)', border: `1px solid ${AMBER}40` },
+  takeawayTip: { background: 'rgba(255,213,107,0.10)', border: `1px solid color-mix(in srgb, ${AMBER} 25%, transparent)` },
   takeawayIcon: { width: 34, height: 34, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--accent-text)', background: 'var(--surface)', border: '1px solid var(--accent-border)' },
   takeawayTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 16.5, color: 'var(--text)', marginBottom: 4 },
   takeawayText: { fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.6, margin: 0 },

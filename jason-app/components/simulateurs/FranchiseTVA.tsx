@@ -99,7 +99,7 @@ export default function FranchiseTVA({ accountStats }: { accountStats?: AccountS
           <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.7px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px' }}>Verdict</div>
           <div style={{
             fontFamily: 'var(--font-fraunces), serif', fontSize: '24px', fontWeight: 500,
-            color: result.verdictTone === 'alert' ? 'var(--danger)' : result.verdictTone === 'success' ? 'var(--accent-text)' : '#B7791F',
+            color: result.verdictTone === 'alert' ? 'var(--danger)' : result.verdictTone === 'success' ? 'var(--accent-text)' : 'var(--ton-ambre)',
             letterSpacing: '-0.01em', lineHeight: 1.2,
           }}>{result.verdict}</div>
           <div style={{ fontSize: '13px', color: 'var(--text-2)', marginTop: '4px', lineHeight: 1.5 }}>{result.verdictSub}</div>

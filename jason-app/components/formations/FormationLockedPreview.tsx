@@ -93,7 +93,7 @@ export default function FormationLockedPreview(props: Props) {
           <ul style={s.objectifsList}>
             {props.objectifs.map((obj, i) => (
               <li key={i} style={s.objectifItem}>
-                <Check size={13} weight="bold" color="#10b981" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <Check size={13} weight="bold" color="var(--ton-vert)" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <span>{obj}</span>
               </li>
             ))}

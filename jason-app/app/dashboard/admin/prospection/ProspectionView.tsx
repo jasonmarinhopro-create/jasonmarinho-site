@@ -138,7 +138,7 @@ export default function ProspectionView({ sequences, contacts, settings, config,
   )
 }
 
-const AMB = '#B7791F'
+const AMB = 'var(--ton-ambre)'
 const s = {
   top: { display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'flex-start' },
   h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 30, lineHeight: 1.15, color: 'var(--text)' },
@@ -153,6 +153,6 @@ const s = {
   chip: { padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--surface)', fontSize: 13, fontWeight: 700, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit' },
   chipOn: { border: '1px solid var(--accent-text)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
   ok: { box: { background: 'var(--accent-bg)' }, icon: { color: 'var(--accent-text)', flexShrink: 0 }, text: { color: 'var(--accent-text)' } },
-  warn: { box: { background: `color-mix(in srgb, ${AMB} 10%, transparent)` }, icon: { color: AMB, flexShrink: 0 }, text: { color: '#8A5A12' } },
+  warn: { box: { background: `color-mix(in srgb, ${AMB} 10%, transparent)` }, icon: { color: AMB, flexShrink: 0 }, text: { color: 'var(--ton-ambre-fonce)' } },
   err: { box: { background: 'color-mix(in srgb, var(--danger) 9%, transparent)' }, icon: { color: 'var(--danger)', flexShrink: 0 }, text: { color: 'var(--danger)' } },
 } satisfies Record<string, React.CSSProperties | Record<string, React.CSSProperties>>

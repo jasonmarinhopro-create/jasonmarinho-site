@@ -41,7 +41,7 @@ export default function ViewsTrend({ trend, metier, style, compact }: { trend: T
         </div>
         <div style={{ fontSize: 12.5, color: 'var(--text-2)', textAlign: 'right', maxWidth: 220 }}>
           {delta != null && trend.samePeriod ? (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: up ? 'var(--accent-text)' : '#B7791F', fontWeight: 600 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: up ? 'var(--accent-text)' : 'var(--ton-ambre)', fontWeight: 600 }}>
               {up ? <TrendUp size={14} /> : <TrendDown size={14} />} {up ? '+' : ''}{delta} % {trend.samePeriod.label} ({trend.samePeriod.views})
             </span>
           ) : trend.samePeriod ? (

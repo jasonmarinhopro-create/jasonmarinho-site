@@ -140,7 +140,7 @@ export const f: Record<string, React.CSSProperties> = {
 function stripeBanner(type: 'success' | 'pending' | 'error'): React.CSSProperties {
   const c = {
     success: { bg: 'var(--success-bg)', border: 'var(--success-border)', color: 'var(--success-1)' },
-    pending: { bg: 'rgba(217,119,6,0.10)', border: 'rgba(217,119,6,0.28)', color: '#b45309' },
+    pending: { bg: 'rgba(217,119,6,0.10)', border: 'rgba(217,119,6,0.28)', color: 'var(--ton-ambre-fonce)' },
     error:   { bg: 'rgba(239,68,68,0.08)',   border: 'rgba(239,68,68,0.2)',   color: 'var(--danger)' },
   }[type]
   return {
@@ -392,7 +392,7 @@ export default function ProfilForm({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#d97706', flexShrink: 0 }} />
-                <span style={{ fontSize: '13px', color: '#b45309', fontWeight: 600 }}>Onboarding incomplet</span>
+                <span style={{ fontSize: '13px', color: 'var(--ton-ambre-fonce)', fontWeight: 600 }}>Onboarding incomplet</span>
               </div>
               <button onClick={handleStripeConnect} disabled={stripeLoading} style={addBtn('var(--accent-text)', 'var(--accent-bg)', 'var(--accent-border)')}>
                 {stripeLoading ? 'Chargement…' : 'Finaliser mon compte Stripe →'}

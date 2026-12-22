@@ -7,7 +7,7 @@ import { FISCAL_PARAMS_2026 } from '@/lib/lcd/fiscal-params'
 import { s, fmtEur } from './_shared'
 import InlineStyle from '@/components/ui/InlineStyle'
 
-const AMBER = '#B7791F'
+const AMBER = 'var(--ton-ambre)'
 const AMBER_BG = 'rgba(255,213,107,0.14)'
 const AMBER_BORDER = 'rgba(183,121,31,0.35)'
 
@@ -132,7 +132,7 @@ export default function FiscalLCD({ accountStats }: { accountStats?: AccountStat
               <br />Limite légale d&apos;activité : 5 chambres et 15 voyageurs simultanés
               (art. L.324-3 du Code du tourisme).
               {ca > 50000 && (
-                <><br /><strong style={{ color: '#B7791F' }}>Si tes charges réelles dépassent 50 % du CA,
+                <><br /><strong style={{ color: 'var(--ton-ambre)' }}>Si tes charges réelles dépassent 50 % du CA,
                   le régime réel sera probablement plus avantageux que le micro-BIC.</strong></>
               )}
             </div>

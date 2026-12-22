@@ -2,8 +2,8 @@ import { STATUS_LABEL, type DisplayStatus } from '@/lib/pros/billing'
 
 // Couleurs des statuts, aux couleurs de la marque (vert, ambre, brun, rouille)
 const GREEN = 'var(--accent-text)'
-const AMBER = '#B7791F'
-const BROWN = '#6E5446'
+const AMBER = 'var(--ton-ambre)'
+const BROWN = 'var(--ton-brun)'
 const RUST = '#B4462F'
 const MUTED = 'var(--text-muted)'
 

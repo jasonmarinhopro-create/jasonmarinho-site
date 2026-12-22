@@ -39,10 +39,10 @@ export interface HostView {
   feed?: Array<{ label: string; at: string }>
 }
 
-const AMBER = '#B7791F'
-const BROWN = '#6E5446'
+const AMBER = 'var(--ton-ambre)'
+const BROWN = 'var(--ton-brun)'
 const RUST = '#A4502A'
-const PINK = '#B83A7C'
+const PINK = 'var(--ton-rose)'
 const tint = (c: string, pct = 12) => `color-mix(in srgb, ${c} ${pct}%, transparent)`
 
 export const LEVEL: Record<'actif' | 'tiede' | 'endormi', { label: string; short: string; color: string }> = {

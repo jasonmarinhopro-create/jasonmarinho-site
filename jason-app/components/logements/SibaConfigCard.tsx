@@ -145,7 +145,7 @@ const s: Record<string, React.CSSProperties> = {
     borderRadius: '999px', padding: '2px 8px',
   },
   badgeTodo: {
-    fontSize: '10.5px', fontWeight: 700, color: '#8A5A12',
+    fontSize: '10.5px', fontWeight: 700, color: 'var(--ton-ambre-fonce)',
     background: 'color-mix(in srgb, #B7791F 12%, transparent)',
     border: '1px solid color-mix(in srgb, #B7791F 30%, transparent)',
     borderRadius: '999px', padding: '2px 8px',

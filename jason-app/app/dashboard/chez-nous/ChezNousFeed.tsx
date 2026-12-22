@@ -725,7 +725,7 @@ function CategoryChip({ id, label, emoji, color, bg, active, sort, search }: {
         ...s.catLink,
         color,
         background: active ? bg : 'transparent',
-        borderColor: active ? `${color}55` : 'var(--border)',
+        borderColor: active ? `color-mix(in srgb, ${color} 33%, transparent)` : 'var(--border)',
         ['--cat-color' as string]: color,
         ['--cat-bg' as string]:    bg,
       }}
@@ -1122,7 +1122,7 @@ const s: Record<string, React.CSSProperties> = {
   required: { color: 'var(--danger)', fontWeight: 700, marginLeft: '2px' },
   helper: { fontSize: '11px', color: 'var(--text-muted)', margin: 0 },
   helperRequired: {
-    fontSize: '12px', color: '#b45309',
+    fontSize: '12px', color: 'var(--ton-ambre-fonce)',
     background: 'rgba(217,119,6,0.08)',
     border: '1px solid rgba(217,119,6,0.20)',
     borderRadius: '8px',

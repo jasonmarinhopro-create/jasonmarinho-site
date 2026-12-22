@@ -84,12 +84,12 @@ export default function ScenarioContent({ content }: Props) {
             <Clock
               size={18}
               weight="fill"
-              style={{ color: content.delayBox.type === 'urgent' ? 'var(--danger)' : '#b45309', flexShrink: 0, marginTop: '2px' }}
+              style={{ color: content.delayBox.type === 'urgent' ? 'var(--danger)' : 'var(--ton-ambre-fonce)', flexShrink: 0, marginTop: '2px' }}
             />
             <div>
               <div style={{
                 ...s.delayLabel,
-                color: content.delayBox.type === 'urgent' ? 'var(--danger)' : '#b45309',
+                color: content.delayBox.type === 'urgent' ? 'var(--danger)' : 'var(--ton-ambre-fonce)',
               }}>
                 {content.delayBox.label}
               </div>
@@ -162,14 +162,14 @@ export default function ScenarioContent({ content }: Props) {
 
           {/* Prévention */}
           <div style={{ ...s.section, ...s.preventionSection }}>
-            <h2 style={{ ...s.sectionTitle, color: '#059669' }}>
+            <h2 style={{ ...s.sectionTitle, color: 'var(--ton-vert)' }}>
               <Shield size={18} weight="fill" style={{ display: 'inline-block', verticalAlign: '-3px', marginRight: '6px' }} />
               Pour que ça ne se reproduise plus
             </h2>
             <ul style={s.preventionList}>
               {content.prevention.map((item, i) => (
                 <li key={i} style={s.preventionItem}>
-                  <span style={{ ...s.bullet, color: '#059669' }}>✓</span>
+                  <span style={{ ...s.bullet, color: 'var(--ton-vert)' }}>✓</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -241,7 +241,7 @@ const s: Record<string, React.CSSProperties> = {
   verifBadgeStale: {
     background: 'rgba(217,119,6,0.08)',
     border: '1px solid rgba(217,119,6,0.30)',
-    color: '#b45309',
+    color: 'var(--ton-ambre-fonce)',
   },
 
   reassurance: {

@@ -23,10 +23,10 @@ type ProfileFilter = 'all' | 'commun' | 'gites' | 'chambres' | 'conciergerie' | 
 // La version complète avec icônes vit dans GuideCards.tsx.
 const PROFILE_DEFS: Record<Exclude<ProfileFilter, 'all'>, { color: string; bg: string }> = {
   commun:       { color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  gites:        { color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  chambres:     { color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  conciergerie: { color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
-  direct:       { color: '#2F7D52', bg: 'rgba(47,158,91,0.12)' },
+  gites:        { color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  chambres:     { color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  conciergerie: { color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
+  direct:       { color: 'var(--ton-vert)', bg: 'rgba(47,158,91,0.12)' },
 }
 
 const FILTER_TABS: { id: ProfileFilter; label: string; Icon: React.ElementType | null }[] = [
@@ -181,7 +181,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
             <div style={s.parcoursLabel}>Par où commencer ?</div>
             <div style={s.parcoursList}>
               <button onClick={() => handleFilter('gites')} style={s.parcoursCard}>
-                <span style={{ ...s.parcoursIcon, background: 'rgba(255,213,107,0.20)', color: '#8A5A12' }}>
+                <span style={{ ...s.parcoursIcon, background: 'rgba(255,213,107,0.20)', color: 'var(--ton-ambre-fonce)' }}>
                   <HouseLine size={18} weight="fill" />
                 </span>
                 <div>
@@ -190,7 +190,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
                 </div>
               </button>
               <button onClick={() => handleFilter('direct')} style={s.parcoursCard}>
-                <span style={{ ...s.parcoursIcon, background: 'rgba(47,158,91,0.12)', color: '#2F7D52' }}>
+                <span style={{ ...s.parcoursIcon, background: 'rgba(47,158,91,0.12)', color: 'var(--ton-vert)' }}>
                   <Handshake size={18} weight="fill" />
                 </span>
                 <div>
@@ -199,7 +199,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
                 </div>
               </button>
               <button onClick={() => handleFilter('conciergerie')} style={s.parcoursCard}>
-                <span style={{ ...s.parcoursIcon, background: 'rgba(139,109,94,0.14)', color: '#6E5446' }}>
+                <span style={{ ...s.parcoursIcon, background: 'rgba(139,109,94,0.14)', color: 'var(--ton-brun)' }}>
                   <Buildings size={18} weight="fill" />
                 </span>
                 <div>
@@ -245,7 +245,7 @@ export default function GuideUI({ guideCards, cardCount }: GuideUIProps) {
                 ...s.filterTab,
                 ...(isActive ? {
                   background: def ? def.bg : 'rgba(0,76,63,0.15)',
-                  borderColor: def ? `${def.color}70` : 'var(--accent-text)',
+                  borderColor: def ? `color-mix(in srgb, ${def.color} 44%, transparent)` : 'var(--accent-text)',
                   color: def ? def.color : 'var(--accent-text)',
                 } : {}),
               }}

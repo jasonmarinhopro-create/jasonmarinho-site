@@ -88,14 +88,14 @@ const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 const formatReach = (n: number) => n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace('.', ',')} M` : n >= 1_000 ? `${Math.round(n / 1_000)} k` : String(n)
 
 const PLAN_CFG: Record<string, { label: string; color: string; bg: string; perYear: number }> = {
-  driing:     { label: 'Membre Driing', color: '#B7791F', bg: 'color-mix(in srgb, #B7791F 12%, transparent)', perYear: 0 },
+  driing:     { label: 'Membre Driing', color: 'var(--ton-ambre)', bg: 'color-mix(in srgb, #B7791F 12%, transparent)', perYear: 0 },
   standard:   { label: 'Standard',      color: 'var(--accent-text)', bg: 'var(--accent-bg)', perYear: 19.98 },
   decouverte: { label: 'Découverte',    color: 'var(--text-3)',      bg: 'var(--surface-2)', perYear: 0 },
 }
 
 const LEVEL = {
   actif:   { label: 'Vu cette semaine', color: '#2F9E5B' },
-  tiede:   { label: 'À relancer', color: '#B7791F' },
+  tiede:   { label: 'À relancer', color: 'var(--ton-ambre)' },
   endormi: { label: 'Plus vu depuis 30 jours', color: '#A4502A' },
 } as const
 
@@ -105,7 +105,7 @@ const STEP_ICON: Record<JourneyStep['key'], typeof House> = {
 }
 const STATE_STYLE: Record<JourneyStep['state'], { color: string; bg: string; border: string; label: string }> = {
   fait:     { color: 'var(--accent-text)', bg: 'var(--accent-bg)', border: '1px solid var(--accent-border-2)', label: 'Fait' },
-  en_cours: { color: '#B7791F', bg: 'rgba(255,213,107,0.14)', border: '1px solid rgba(255,213,107,0.45)', label: 'En cours' },
+  en_cours: { color: 'var(--ton-ambre)', bg: 'rgba(255,213,107,0.14)', border: '1px solid rgba(255,213,107,0.45)', label: 'En cours' },
   probleme: { color: '#A4502A', bg: 'color-mix(in srgb, #A4502A 9%, transparent)', border: '1px solid color-mix(in srgb, #A4502A 35%, transparent)', label: 'Problème' },
   a_faire:  { color: 'var(--text-muted)', bg: 'var(--surface)', border: '1px dashed var(--border-2)', label: 'À faire' },
 }
@@ -169,7 +169,7 @@ export default function MembreDetailUI({
               <span style={{ ...s.pill, background: `color-mix(in srgb, ${level.color} 13%, transparent)`, color: level.color }}>
                 <i style={{ width: 6, height: 6, borderRadius: 99, background: level.color, display: 'inline-block' }} /> {level.label}
               </span>
-              {profile.role === 'admin' && <span style={{ ...s.pill, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: '#B7791F' }}>Admin</span>}
+              {profile.role === 'admin' && <span style={{ ...s.pill, background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre)' }}>Admin</span>}
             </div>
             <div style={s.emailRow}>
               <a href={`mailto:${profile.email}`} style={s.emailLink}><EnvelopeSimple size={13} /> {profile.email}</a>
@@ -187,7 +187,7 @@ export default function MembreDetailUI({
                   </span>
                 )
               })}
-              {profile.is_investor && <span style={{ ...s.pill, background: 'color-mix(in srgb, #6E5446 12%, transparent)', color: '#6E5446' }}><Briefcase size={11} weight="fill" /> Investisseur</span>}
+              {profile.is_investor && <span style={{ ...s.pill, background: 'color-mix(in srgb, #6E5446 12%, transparent)', color: 'var(--ton-brun)' }}><Briefcase size={11} weight="fill" /> Investisseur</span>}
               {newsletter && <span style={{ ...s.pill, background: 'var(--surface)', color: 'var(--text-3)', border: '1px solid var(--border)' }}>Lettre Le Check-in</span>}
             </div>
           </div>
@@ -259,7 +259,7 @@ export default function MembreDetailUI({
 
           {journey.blocage ? (
             <div style={s.blocker}>
-              <Warning size={20} weight="fill" style={{ color: '#B7791F', flexShrink: 0, marginTop: 1 }} />
+              <Warning size={20} weight="fill" style={{ color: 'var(--ton-ambre)', flexShrink: 0, marginTop: 1 }} />
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text)' }}>Ce qui peut bloquer</div>
                 <div style={{ fontSize: 13, color: 'var(--text-2)', marginTop: 2 }}>{journey.blocage.message}</div>
@@ -387,12 +387,12 @@ function HostModules({ u }: { u: HostUsage }) {
           <Metric label="Réservations importées" n={u.reservationsImportees} />
           <Metric label="Événements ajoutés" n={u.evenements.n} last={u.evenements.last} />
         </Module>
-        <Module icon={<UsersThree size={16} weight="duotone" />} title="Réservations et voyageurs" color="#6E5446">
+        <Module icon={<UsersThree size={16} weight="duotone" />} title="Réservations et voyageurs" color="var(--ton-brun)">
           <Metric label="Séjours avec montant" n={u.sejours.n} last={u.sejours.last} />
           <Metric label="Fiches voyageurs" n={u.voyageurs.n} last={u.voyageurs.last} />
           <Metric label="Déclarations de voyageurs" n={u.declarations.n} last={u.declarations.last} />
         </Module>
-        <Module icon={<FileText size={16} weight="duotone" />} title="Contrats et paiements" color="#B7791F">
+        <Module icon={<FileText size={16} weight="duotone" />} title="Contrats et paiements" color="var(--ton-ambre)">
           <Metric label="Contrats" n={u.contrats.n} last={u.contrats.last} hint={u.contrats.n > 0 ? `${u.contrats.signes} signé${u.contrats.signes > 1 ? 's' : ''}` : null} />
           <Metric
             label="Paiements en ligne"
@@ -429,7 +429,7 @@ function Formations({ formations }: { formations: UserFormation[] }) {
         {formations.length > 0 && (
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <span style={{ ...s.pill, background: 'var(--accent-bg)', color: 'var(--accent-text)' }}>{done} terminée{done > 1 ? 's' : ''}</span>
-            <span style={{ ...s.pill, background: 'rgba(255,213,107,0.16)', color: '#B7791F' }}>{doing} en cours</span>
+            <span style={{ ...s.pill, background: 'rgba(255,213,107,0.16)', color: 'var(--ton-ambre)' }}>{doing} en cours</span>
             {todo > 0 && <span style={{ ...s.pill, background: 'var(--surface-2)', color: 'var(--text-3)' }}>{todo} pas commencée{todo > 1 ? 's' : ''}</span>}
             <span style={{ ...s.pill, background: 'var(--surface-2)', color: 'var(--text-2)' }}>{avg} % en moyenne</span>
           </div>
@@ -446,7 +446,7 @@ function Formations({ formations }: { formations: UserFormation[] }) {
               return (
                 <div key={uf.id} style={s.formItem}>
                   <span style={{ ...s.formIcon, background: fini ? 'var(--accent-bg)' : 'rgba(255,213,107,0.14)' }}>
-                    {fini ? <Check size={14} weight="bold" color="var(--accent-text)" /> : <GraduationCap size={14} color="#B7791F" />}
+                    {fini ? <Check size={14} weight="bold" color="var(--accent-text)" /> : <GraduationCap size={14} color="var(--ton-ambre)" />}
                   </span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={uf.formation?.title ?? ''}>{uf.formation?.title ?? 'Formation inconnue'}</div>
@@ -555,10 +555,10 @@ function Community({ stats, groups, audits, notifications }: { stats: MemberStat
           <summary style={{ fontSize: 12.5, color: 'var(--text-3)', cursor: 'pointer' }}>Détail des groupes et des audits</summary>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
             {groups.map(g => (
-              <div key={g.id} style={s.detailRow}><FacebookLogo size={13} weight="fill" color="#6E5446" /><span style={{ flex: 1 }}>{g.name ?? 'Groupe sans nom'}</span><span style={{ color: 'var(--text-muted)' }}>{formatReach(g.member_count ?? 0)}</span></div>
+              <div key={g.id} style={s.detailRow}><FacebookLogo size={13} weight="fill" color="var(--ton-brun)" /><span style={{ flex: 1 }}>{g.name ?? 'Groupe sans nom'}</span><span style={{ color: 'var(--text-muted)' }}>{formatReach(g.member_count ?? 0)}</span></div>
             ))}
             {audits.map(a => (
-              <div key={a.id} style={s.detailRow}><MagnifyingGlass size={13} color="#B7791F" /><span style={{ flex: 1 }}>{a.business_name ?? 'Sans nom'} · {dateShort(a.started_at)}</span><span style={{ color: 'var(--text-muted)' }}>{a.completed_at ? `${a.score_global}/100` : 'Brouillon'}</span></div>
+              <div key={a.id} style={s.detailRow}><MagnifyingGlass size={13} color="var(--ton-ambre)" /><span style={{ flex: 1 }}>{a.business_name ?? 'Sans nom'} · {dateShort(a.started_at)}</span><span style={{ color: 'var(--text-muted)' }}>{a.completed_at ? `${a.score_global}/100` : 'Brouillon'}</span></div>
             ))}
           </div>
         </details>
@@ -577,7 +577,7 @@ function Investor({ projects }: { projects: InvestorProject[] }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {projects.map(p => (
             <div key={p.id} style={s.detailRow}>
-              <FolderOpen size={14} color="#6E5446" weight="fill" />
+              <FolderOpen size={14} color="var(--ton-brun)" weight="fill" />
               <span style={{ flex: 1, minWidth: 0 }}>
                 <strong style={{ color: 'var(--text)' }}>{p.nom}</strong>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--text-3)', flexWrap: 'wrap', marginTop: 2 }}>

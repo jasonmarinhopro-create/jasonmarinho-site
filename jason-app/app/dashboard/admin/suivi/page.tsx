@@ -147,7 +147,7 @@ export default async function SuiviPage() {
                 <span style={st.stepL}>{e.label}</span>
                 <span style={st.track}><i style={{ ...st.fill, width: `${(e.n / max) * 100}%`, background: fort ? '#E0A800' : 'var(--accent-text)' }} /></span>
                 <span style={st.stepN}>{nf(e.n)}</span>
-                <span style={{ ...st.stepP, color: fort ? '#B7791F' : 'var(--text-3)' }}>{prev === null ? '' : part(e.n, prev)}</span>
+                <span style={{ ...st.stepP, color: fort ? 'var(--ton-ambre)' : 'var(--text-3)' }}>{prev === null ? '' : part(e.n, prev)}</span>
               </li>
             )
           })}

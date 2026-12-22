@@ -240,7 +240,7 @@ function MiniMap({ center, km, placed }: { center: CommunePos | null; km: number
               <li key={x.name} style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                 <span style={{ ...num, ...(inside ? {} : numOut) }}>{i + 1}</span>
                 <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text)' }}>{x.name}</span>
-                <span style={{ color: inside ? 'var(--text-3)' : '#8A5A12', whiteSpace: 'nowrap' }}>{Math.round(x.d)} km</span>
+                <span style={{ color: inside ? 'var(--text-3)' : 'var(--ton-ambre-fonce)', whiteSpace: 'nowrap' }}>{Math.round(x.d)} km</span>
               </li>
             )
           })}

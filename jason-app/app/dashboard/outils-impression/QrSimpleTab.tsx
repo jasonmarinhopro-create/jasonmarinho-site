@@ -1139,7 +1139,7 @@ const s: Record<string, React.CSSProperties> = {
   },
   permError: {
     fontSize: '12px',
-    color: '#dc2626',
+    color: 'var(--danger)',
     margin: 0,
   },
   permResult: {

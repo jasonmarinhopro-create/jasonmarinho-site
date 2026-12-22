@@ -526,7 +526,7 @@ const s: Record<string, React.CSSProperties> = {
   pill: { marginLeft: 'auto', fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 999, background: 'var(--accent-bg-2)', color: 'var(--accent-text)', whiteSpace: 'nowrap' },
   pillYellow: { background: 'rgba(255,213,107,.28)', color: 'var(--text)' },
   preview: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' },
-  warn: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#8a5a00' },
+  warn: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--ton-ambre-fonce)' },
   notice: { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', borderRadius: 12, background: 'var(--accent-bg)', fontSize: 13, color: 'var(--text-2)', marginBottom: 4 },
   linkBtn: { display: 'inline-flex', alignItems: 'center', gap: 5, background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, color: 'var(--accent-text)' },
   listFoot: { marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-3)' },

@@ -86,7 +86,7 @@ export default function AbonnementView({ isAdmin, isDriing, isStandard, isDecouv
                 <>
                   <div style={styles.asidePrice}>19,98 € <span style={styles.priceLabel}>/ an TTC, à vie</span> <span style={styles.priceStrike}>38,98 €</span></div>
                   <span style={styles.seatBar}><span style={{ ...styles.seatFill, width: `${founderPct}%` }} /></span>
-                  <div style={{ fontSize: 12.5, color: founderUrgent ? '#B7791F' : 'var(--text-2)', fontWeight: founderUrgent ? 700 : 500 }}>
+                  <div style={{ fontSize: 12.5, color: founderUrgent ? 'var(--ton-ambre)' : 'var(--text-2)', fontWeight: founderUrgent ? 700 : 500 }}>
                     Plus que {founderRemaining} place{founderRemaining > 1 ? 's' : ''} sur {FOUNDER_TOTAL_SEATS}
                   </div>
                 </>
@@ -162,7 +162,7 @@ export default function AbonnementView({ isAdmin, isDriing, isStandard, isDecouv
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ ...styles.planName, color: 'var(--accent-text)' }}>Membre Driing</div>
-                  <Star size={18} color="#B7791F" weight="fill" />
+                  <Star size={18} color="var(--ton-ambre)" weight="fill" />
                 </div>
                 <p style={styles.planDesc}>Accès complet à la plateforme, aux formations et à la communauté privée Driing.</p>
                 <div style={styles.featureList}>
@@ -264,7 +264,7 @@ export default function AbonnementView({ isAdmin, isDriing, isStandard, isDecouv
                       fontSize: '12.5px',
                       fontWeight: 600,
                       lineHeight: 1.4,
-                      color: founderExhausted ? 'var(--text-2)' : founderUrgent ? '#8A5A12' : 'var(--accent-text)',
+                      color: founderExhausted ? 'var(--text-2)' : founderUrgent ? 'var(--ton-ambre-fonce)' : 'var(--accent-text)',
                     }}>
                       <LockKey size={14} weight="fill" />
                       {founderExhausted ? (
@@ -360,7 +360,7 @@ export default function AbonnementView({ isAdmin, isDriing, isStandard, isDecouv
             {!isDriing && (
               <>
                 <div style={{ ...styles.sectionLabel, marginTop: '8px' }} className="fade-up">
-                  <Star size={12} color="#B7791F" weight="fill" />
+                  <Star size={12} color="var(--ton-ambre)" weight="fill" />
                   Inclus avec Driing
                 </div>
                 <div style={styles.driingRow} className="fade-up d2">
@@ -449,7 +449,7 @@ const styles: Record<string, React.CSSProperties> = {
   priceLabel: { fontSize: 'var(--t-sm)', color: 'var(--text-muted)' },
   priceStrike: { fontSize: 'var(--t-xs)', color: 'var(--text-muted)', textDecoration: 'line-through', marginLeft: 'var(--s-1)' },
 
-  fmPill: { display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(255,213,107,0.1)', border: '1px solid rgba(255,213,107,0.25)', color: '#8A5A12', fontSize: '10px', fontWeight: 700, letterSpacing: '0.3px', padding: '3px 9px', borderRadius: '100px' },
+  fmPill: { display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(255,213,107,0.1)', border: '1px solid rgba(255,213,107,0.25)', color: 'var(--ton-ambre-fonce)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.3px', padding: '3px 9px', borderRadius: '100px' },
   fmDot: { width: '4px', height: '4px', borderRadius: '50%', background: '#B7791F', flexShrink: 0 },
 
   /* Admin banner */

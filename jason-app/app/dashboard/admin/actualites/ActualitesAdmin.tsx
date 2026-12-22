@@ -25,21 +25,21 @@ interface Actualite {
 // Même palette que la page Actualités côté hôte (ActualitesView.tsx)
 const CATEGORIES = [
   { value: 'reglementation',      label: 'Réglementation',      color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'fiscalite',           label: 'Fiscalité',           color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'fiscalite',           label: 'Fiscalité',           color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
   { value: 'juridique',           label: 'Juridique',           color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
   { value: 'plateformes',         label: 'Plateformes OTA',     color: '#C2344A', bg: 'rgba(224,71,91,0.10)' },
-  { value: 'marche',              label: 'Marché',              color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'marche',              label: 'Marché',              color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
   { value: 'outils',              label: 'Outils & Tech',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'gites',               label: 'Gîtes & Meublés',     color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  { value: 'chambres-hotes',      label: "Chambres d'hôtes",    color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  { value: 'conciergerie',        label: 'Conciergeries',       color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'gites',               label: 'Gîtes & Meublés',     color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'chambres-hotes',      label: "Chambres d'hôtes",    color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'conciergerie',        label: 'Conciergeries',       color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
   { value: 'reservation-directe', label: 'Réserv. directe',     color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'communes',            label: 'Communes & Villes',   color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
-  { value: 'driing',              label: 'Driing',              color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'communes',            label: 'Communes & Villes',   color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'driing',              label: 'Driing',              color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
   { value: 'photo-video',         label: 'Photo & vidéo',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  { value: 'menage',              label: 'Ménage',              color: '#B83A7C', bg: 'rgba(244,114,182,0.14)' },
-  { value: 'entreprise',          label: 'Ton entreprise',      color: '#8A5A12', bg: 'rgba(255,213,107,0.20)' },
-  { value: 'general',             label: 'Général',             color: '#6E5446', bg: 'rgba(139,109,94,0.14)' },
+  { value: 'menage',              label: 'Ménage',              color: 'var(--ton-rose)', bg: 'rgba(244,114,182,0.14)' },
+  { value: 'entreprise',          label: 'Ton entreprise',      color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
+  { value: 'general',             label: 'Général',             color: 'var(--ton-brun)', bg: 'rgba(139,109,94,0.14)' },
 ]
 
 function getCat(value: string) {
@@ -255,7 +255,7 @@ export default function ActualitesAdmin({ articles }: { articles: Actualite[] })
           <span style={s.statLbl}>publiés</span>
         </div>
         <div style={s.statChip}>
-          <span style={{ ...s.statNum, color: '#B7791F' }}>{articles.length - publishedCount}</span>
+          <span style={{ ...s.statNum, color: 'var(--ton-ambre)' }}>{articles.length - publishedCount}</span>
           <span style={s.statLbl}>brouillons</span>
         </div>
 
@@ -356,13 +356,13 @@ export default function ActualitesAdmin({ articles }: { articles: Actualite[] })
                                 onClick={() => handleToggle(article.id, article.is_published)}
                                 disabled={isPending}
                                 title={article.is_published ? 'Dépublier' : 'Publier'}
-                                style={{ ...s.iconBtn, color: article.is_published ? '#B7791F' : 'var(--accent-text)' }}
+                                style={{ ...s.iconBtn, color: article.is_published ? 'var(--ton-ambre)' : 'var(--accent-text)' }}
                               >
                                 {article.is_published ? <EyeSlash size={15} /> : <Eye size={15} />}
                               </button>
                               <button
                                 onClick={() => setEditingId(article.id)}
-                                style={{ ...s.iconBtn, color: '#6E5446' }}
+                                style={{ ...s.iconBtn, color: 'var(--ton-brun)' }}
                                 title="Modifier"
                               >
                                 <PencilSimple size={15} />
