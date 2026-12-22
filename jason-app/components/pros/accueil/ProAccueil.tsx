@@ -138,22 +138,24 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const showDevis = docs.length === 0 || statuts.some(d => d.st === 'en_attente' || d.st === 'brouillon')
 
   const fichePart = showFiche ? (
-    <section {...card('fiche', isNew && kind === 'cleaner' ? 2 : 1)}>
+    <section {...card('fiche pa-card-center', isNew && kind === 'cleaner' ? 2 : 1)}>
       <Lab>Ma fiche</Lab>
-      <div className="hh-ring">
-        <svg width="64" height="64" viewBox="0 0 76 76" aria-hidden>
-          <circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile-bg)" strokeWidth="8" />
-          {jauge.pct > 0 && <circle cx="38" cy="38" r="32" fill="none" stroke="var(--accent-text)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${(201 * jauge.pct) / 100} 201`} transform="rotate(-90 38 38)" />}
-        </svg>
-        <div><strong>{jauge.pct} %</strong><span>complète</span></div>
+      <div className="pa-done">
+        <div className="pa-dial" role="img" aria-label={`Fiche complète à ${jauge.pct} %`}>
+          <svg viewBox="0 0 76 76" aria-hidden>
+            <circle cx="38" cy="38" r="33" fill="none" stroke="var(--tile-bg)" strokeWidth="6" />
+            {jauge.pct > 0 && <circle cx="38" cy="38" r="33" fill="none" stroke="var(--accent-text)" strokeWidth="6" strokeLinecap="round" strokeDasharray={`${(207 * jauge.pct) / 100} 207`} transform="rotate(-90 38 38)" />}
+          </svg>
+          <strong>{jauge.pct} %</strong>
+        </div>
+        {jauge.next && (
+          <>
+            <div className="hh-ct">{jauge.next.label}</div>
+            <Link href={`${base}#${jauge.next.anchor}`} prefetch={false} className="hh-cta g hh-int">Compléter ma fiche <ArrowRight size={13} weight="bold" /></Link>
+          </>
+        )}
+        {todo.length > 1 && <p className="hh-small">Encore {todo.length - 1} étape{pl(todo.length - 1)} ensuite</p>}
       </div>
-      {jauge.next && (
-        <>
-          <div className="hh-ct">{jauge.next.label}</div>
-          <Link href={`${base}#${jauge.next.anchor}`} prefetch={false} className="hh-cta g hh-int">Ajouter <ArrowRight size={13} weight="bold" /></Link>
-        </>
-      )}
-      {todo.length > 1 && <p className="hh-small">Ensuite : {todo.filter(p => p.key !== jauge.next?.key).slice(0, 2).map(p => p.label.toLowerCase()).join(', ')}</p>}
     </section>
   ) : null
 
@@ -245,14 +247,18 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
       <Lab>Mes devis</Lab>
       {docs.length > 0 ? (
         <>
-          <div className="pa-money"><b>{eur(acceptedTotal)}</b><span>acceptés</span></div>
+          <div className="pa-money">
+            {acceptedTotal > 0 ? <><b>{eur(acceptedTotal)}</b><span>acceptés</span></>
+              : pendingTotal > 0 ? <><b>{eur(pendingTotal)}</b><span>en attente de réponse</span></>
+              : <><b>{docs.length}</b><span>devis à envoyer</span></>}
+          </div>
           <div className="pa-split" aria-hidden>
             {acceptedTotal > 0 && <i style={{ flex: acceptedTotal, background: 'var(--accent-text)' }} />}
             {pendingTotal > 0 && <i style={{ flex: pendingTotal, background: '#FFD56B' }} />}
           </div>
           <div className="pa-leg">
-            <span style={{ ['--c' as string]: 'var(--accent-text)' }}>Acceptés {eur(acceptedTotal)}</span>
-            <span style={{ ['--c' as string]: '#FFD56B' }}>En attente {eur(pendingTotal)}</span>
+            {acceptedTotal > 0 && <span style={{ ['--c' as string]: 'var(--accent-text)' }}>Acceptés {eur(acceptedTotal)}</span>}
+            {pendingTotal > 0 && <span style={{ ['--c' as string]: '#FFD56B' }}>En attente {eur(pendingTotal)}</span>}
           </div>
           <div className="hh-list">
             {lastDocs.map(d => {

@@ -173,6 +173,7 @@ export function MonthColumns({ months }: { months: Array<{ label: string; full: 
 }
 
 export type PostLogement = {
+  lien?: string | null
   id: string
   nom: string
   /** Texte de départ : post enregistré, sinon le premier modèle */
@@ -212,6 +213,27 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
     setSaved('ok')
   }
 
+  const hasLink = !!l.lien && text.includes(l.lien)
+  const chips = (
+    <div className="hh-free">
+      <span>Ajoute :</span>
+      {l.free.map(f => (
+        <button key={f} type="button" onClick={() => set(`${text.trimEnd()}\nDisponible ${f}.`)}><Plus size={11} weight="bold" /> {f}</button>
+      ))}
+      {l.lien && !hasLink && (
+        <button type="button" onClick={() => set(text.includes('[LIEN_ANNONCE_DRIING]') ? text.replace(/\[LIEN_ANNONCE_DRIING\]/g, l.lien!) : `${text.trimEnd()}\nRéserver en direct : ${l.lien}`)}><Plus size={11} weight="bold" /> Le lien de mon annonce</button>
+      )}
+      {!l.lien && (
+        <Link href={l.id ? `/dashboard/logements/${l.id}` : '/dashboard/logements'} prefetch={false}><Plus size={11} weight="bold" /> Le lien de mon annonce</Link>
+      )}
+    </div>
+  )
+  const saveButton = (
+    <button type="button" className="hh-cta l" onClick={save} disabled={saved === 'saving'}>
+      <FloppyDisk size={14} weight="bold" />{saved === 'ok' ? 'Enregistré' : saved === 'saving' ? 'Enregistrement…' : saved === 'error' ? 'Réessayer' : 'Enregistrer'}
+    </button>
+  )
+
   if (!started) {
     return (
       <div className="hh-post">
@@ -232,25 +254,31 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
           ))}
         </div>
       )}
-      {editing
-        ? <textarea className="hh-area" value={text} onChange={e => set(e.target.value)} rows={8} autoFocus aria-label="Texte à publier dans les groupes" />
-        : <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le texte"><span>{text}</span></button>}
-      {l.free.length > 0 && (
-        <div className="hh-free">
-          <span>Ajoute tes dates libres :</span>
-          {l.free.map(f => (
-            <button key={f} type="button" onClick={() => set(`${text.trimEnd()}\nDisponible ${f}.`)}><Plus size={11} weight="bold" /> {f}</button>
-          ))}
-        </div>
+      <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le texte"><span>{text}</span></button>
+      {chips}
+      {!l.lien && (
+        <p className="hh-small">Pas encore de page de réservation ? <a href="https://www.driing.co/?utm_source=guidhote.fr&utm_medium=app&utm_campaign=accueil" target="_blank" rel="noopener noreferrer">Crée la tienne sur Driing</a> (je suis co-fondateur).</p>
       )}
       {text.includes('[') && <p className="hh-small">Remplace les passages entre crochets par tes informations.</p>}
       <div className="hh-actions">
         <button type="button" className="hh-cta g" onClick={copy}>{copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le texte'}</button>
-        {!editing && <button type="button" className="hh-cta l" onClick={() => setEditing(true)}><PencilSimple size={14} weight="bold" /> Modifier</button>}
-        {(editing || text !== l.text) && <button type="button" className="hh-cta l" onClick={save} disabled={saved === 'saving'}>
-          <FloppyDisk size={14} weight="bold" />{saved === 'ok' ? 'Enregistré' : saved === 'saving' ? 'Enregistrement…' : saved === 'error' ? 'Réessayer' : 'Enregistrer'}
-        </button>}
+        <button type="button" className="hh-cta l" onClick={() => setEditing(true)}><PencilSimple size={14} weight="bold" /> Modifier</button>
+        {text !== l.text && !editing && saveButton}
       </div>
+      {editing && createPortal(
+        <div className="hh-modal" onClick={() => setEditing(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Modifier mon texte" onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') setEditing(false) }}>
+            <h3>Mon texte</h3>
+            <textarea className="hh-area" value={text} onChange={e => set(e.target.value)} rows={11} autoFocus aria-label="Texte à publier dans les groupes" />
+            {chips}
+            <div className="hh-actions">
+              <button type="button" className="hh-cta g" onClick={async () => { await save(); setEditing(false) }} disabled={saved === 'saving'}><FloppyDisk size={14} weight="bold" />{saved === 'saving' ? 'Enregistrement…' : 'Enregistrer'}</button>
+              <button type="button" className="hh-cta l" onClick={() => setEditing(false)}>Fermer</button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
       {groups.length > 0 && (
         <div className="hh-groups">
           <span>Tes groupes :</span>

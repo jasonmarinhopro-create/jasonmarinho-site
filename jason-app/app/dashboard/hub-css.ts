@@ -124,7 +124,8 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-area{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
 .hh-area:focus{outline:2px solid var(--accent-text);outline-offset:1px}
 .hh-free,.hh-groups{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text-3)}
-.hh-free button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent-text) 45%,transparent);background:transparent;color:var(--accent-text);cursor:pointer}
+.hh-free a{text-decoration:none}.hh-small a{color:var(--accent-text);font-weight:600}
+.hh-free button,.hh-free a{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent-text) 45%,transparent);background:transparent;color:var(--accent-text);cursor:pointer}
 .hh-free button:hover{background:var(--accent-bg)}
 .hh-actions{display:flex;gap:8px;flex-wrap:wrap}
 .hh-actions .hh-cta{margin-top:0;border:none;font-family:inherit;cursor:pointer}
@@ -236,8 +237,13 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-preview span{padding:8px 12px;min-width:0}.hh-preview b{display:block;font-size:13px}
 .hh-compose .hh-tabs{margin-top:10px}
 .pa-clients .hh-actions,.pa-clients .hh-groups{margin-top:10px}
-.pa-hero.hh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;min-height:0;padding:22px 24px}
-.pa-hero .hh-h1{font-size:34px}.pa-hero .hh-live{margin-top:12px}.pa-hero .hh-hstats b{font-size:26px}
+.pa-hero.hh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:stretch;min-height:0;padding:18px}
+.pa-hero .hh-hero-top{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:6px 10px}
+.pa-hero .hh-date{font-size:14px}.pa-hero .hh-h1{font-size:44px;margin:0}.pa-hero .hh-live{margin:0}
+.pa-hero .hh-hstats a{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pa-hero .hh-hstats small{font-size:13px}.pa-hero .hh-hstats b{font-size:40px;line-height:1;margin:0}
+.pa-hero .hh-hstats i{white-space:normal}
+.pa-hero .pa-link{display:flex;flex-direction:column;justify-content:center}
 .pa-link{position:relative;z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px;min-width:0}
 .pa-link-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:rgba(255,255,255,.7)}
 .pa-link-top a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
@@ -276,4 +282,12 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
  .hh-blk{font-size:0 !important}.hh-blk b{font-size:9px}
  .hh-trades{grid-template-columns:minmax(0,1fr)}.hh-trades a{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px}
 }
+.pa-card-center{display:flex;flex-direction:column}
+.pa-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding-top:12px}
+.pa-done .hh-ct,.pa-done .hh-small,.pa-done .hh-cta{margin:0}
+.pa-dial{position:relative;width:112px;height:112px}.pa-dial svg{width:100%;height:100%}
+.pa-dial strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-fraunces),serif;font-weight:300;font-size:27px}
+.hh-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,26,17,.45)}
+.hh-modal>div{width:min(560px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:var(--floating-surface,#fff);color:var(--text);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px -20px rgba(0,26,17,.45)}
+.hh-modal h3{margin:0;font-family:var(--font-fraunces),serif;font-weight:400;font-size:21px}
 `

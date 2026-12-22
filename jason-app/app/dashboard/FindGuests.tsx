@@ -32,6 +32,7 @@ export default async function FindGuests({ userId, stays, today, groups, joinedC
       id: l.id,
       nom: l.nom ?? 'Mon logement',
       postId: post?.id ?? null,
+      lien: driing || l.lien_site_direct || null,
       text: post?.content ?? (driing ? template.replace(/\[LIEN_ANNONCE_DRIING\]/g, driing) : template),
       free: l.nom ? freeRanges(stays, l.nom, today).map(r => rangeLabel(r.from, r.to)) : [],
     }
@@ -42,9 +43,9 @@ export default async function FindGuests({ userId, stays, today, groups, joinedC
       <div>
         <div className="hh-ct" style={{ marginTop: 0 }}>Remplis tes dates libres sans commission</div>
         <ol className="hh-how">
-          <li>Ajuste ton texte, il est déjà écrit</li>
+          <li>Ajuste ton texte</li>
           <li>Copie-le</li>
-          <li>Colle-le dans un groupe de voyageurs</li>
+          <li>Colle-le</li>
         </ol>
         <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-note hh-int">
           {joinedCount > 0 ? `${joinedCount} groupe${joinedCount > 1 ? 's' : ''} rejoint${joinedCount > 1 ? 's' : ''} : tout voir` : 'Découvrir les groupes'}
