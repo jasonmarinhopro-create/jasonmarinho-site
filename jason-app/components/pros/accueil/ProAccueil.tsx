@@ -3,6 +3,7 @@
 // la place de chiffres à zéro. Aucune fonction inventée : chaque carte mène à
 // une page qui existe.
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check, ArrowUpRight } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
@@ -23,12 +24,14 @@ import { getProfile } from '@/lib/queries/profile'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'
 import { forAudience } from '@/lib/actualites/audience'
 import { badgeMetier } from '@/lib/pros/badge'
+import { isLegacyPhoto, thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
 import { groupsFor, groupOpenUrl, clientSearches, proPostTemplates, ficheShareUrl } from '@/lib/pros/groupes-clients'
 import { getCachedCommunityGroups } from '@/lib/queries/cache'
 import { loadProWeek, type ProWeekSlot } from '@/lib/menage/pro-week'
 import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { ViewsColumns, FicheLink, ClientComposer } from './ProAccueilClient'
+import ViewSources from './ViewSources'
 
 const eur = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} €`
 const pl = (n: number) => (n > 1 ? 's' : '')
@@ -78,7 +81,9 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const places = groups.length ? groups : clientSearches(m.slug as never, ville || null).slice(0, 2).map(x => ({ name: x.label, url: x.url }))
   const news = forAudience(allNews, m.slug as never).slice(0, 3)
   const clics = (Number(fiche.portfolio_clicks_count ?? fiche.site_clicks_count) || 0) + (Number(fiche.instagram_clicks_count) || 0)
-  const photo = Array.isArray(fiche.portfolio_photos) && typeof fiche.portfolio_photos[0] === 'string' ? fiche.portfolio_photos[0] : null
+  // La fiche garde des chemins de stockage, pas des adresses (comme Ma fiche)
+  const firstPhoto = (Array.isArray(fiche.portfolio_photos) ? fiche.portfolio_photos.map(String) : []).find(x => !isLegacyPhoto(x))
+  const photo = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
   const badge = badgeMetier(m.slug === 'menage' ? 'ménage' : m.slug === 'depannage' ? 'dépannage' : 'photographe')
   const v = viewsWindow(views.daily)
   const vues14 = v.last7 + v.prev7
@@ -126,43 +131,34 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
 
   // ── Cartes ──
   let i = 1
-  const card = (area: string) => ({ className: `hh-c pa-${area}`, style: { ['--i' as string]: i++ } })
+  const card = (area: string, span: 1 | 2 | 4) => ({ className: `hh-c pa-${area} pa-s${span}`, style: { ['--i' as string]: i++ } })
+  // Une fiche complète n'a plus rien à demander : sa carte disparaît. Un devis
+  // ne reste affiché que tant qu'il attend une réponse (ou avant le premier).
+  const showFiche = todo.length > 0
+  const showDevis = docs.length === 0 || statuts.some(d => d.st === 'en_attente' || d.st === 'brouillon')
 
-  const fichePart = (
-    <section {...card('fiche')}>
-      <Lab>{todo.length ? `Compléter ma fiche · ${todo.length} étape${pl(todo.length)}` : 'Ma fiche'}</Lab>
-      {isNew && todo.length > 0 ? (
-        <div className="hh-list">
-          {done.slice(0, 2).map(p => (
-            <div key={p.key} className="hh-row hh-done"><span className="hh-ic ok"><Check size={14} weight="bold" /></span><span className="hh-tx">{p.label}</span></div>
-          ))}
-          {todo.slice(0, 3).map((p, k) => (
-            <Link key={p.key} href={`${base}#${p.anchor}`} prefetch={false} className="hh-row">
-              <span className={`hh-ic${k === 0 ? ' y' : ''}`}>{done.slice(0, 2).length + k + 1}</span>
-              <span className="hh-tx">{p.label}{k === 0 && <small>{p.hint}</small>}</span>
-              {k === 0 && <span className="hh-btn">Ajouter</span>}
-            </Link>
-          ))}
-        </div>
-      ) : (
+  const fichePart = showFiche ? (
+    <section {...card('fiche', isNew && kind === 'cleaner' ? 2 : 1)}>
+      <Lab>Ma fiche</Lab>
+      <div className="hh-ring">
+        <svg width="64" height="64" viewBox="0 0 76 76" aria-hidden>
+          <circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile-bg)" strokeWidth="8" />
+          {jauge.pct > 0 && <circle cx="38" cy="38" r="32" fill="none" stroke="var(--accent-text)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${(201 * jauge.pct) / 100} 201`} transform="rotate(-90 38 38)" />}
+        </svg>
+        <div><strong>{jauge.pct} %</strong><span>complète</span></div>
+      </div>
+      {jauge.next && (
         <>
-          <div className="hh-ring">
-            <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden>
-              <circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile-bg)" strokeWidth="7" />
-              <circle cx="38" cy="38" r="32" fill="none" stroke="var(--accent-text)" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${(201 * jauge.pct) / 100} 201`} transform="rotate(-90 38 38)" />
-            </svg>
-            <div><strong>{jauge.pct} %</strong><span>complète</span></div>
-          </div>
-          <Link href={jauge.next ? `${base}#${jauge.next.anchor}` : base} prefetch={false} className="hh-note hh-int">
-            {jauge.next ? <>Prochaine étape : <b>{jauge.next.label.toLowerCase()}</b>. {jauge.next.hint}</> : 'Tout ce que les hôtes regardent est là.'}
-          </Link>
+          <div className="hh-ct">{jauge.next.label}</div>
+          <Link href={`${base}#${jauge.next.anchor}`} prefetch={false} className="hh-cta g hh-int">Ajouter <ArrowRight size={13} weight="bold" /></Link>
         </>
       )}
+      {todo.length > 1 && <p className="hh-small">Ensuite : {todo.filter(p => p.key !== jauge.next?.key).slice(0, 2).map(p => p.label.toLowerCase()).join(', ')}</p>}
     </section>
-  )
+  ) : null
 
   const demandesPart = (
-    <section {...card('dem')}>
+    <section {...card('dem', 2)}>
       <Lab>{contacts.length ? 'Demandes reçues' : 'Décrocher tes premières demandes'}</Lab>
       {contacts.length > 0 ? (
         <div className="hh-list">
@@ -203,7 +199,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const avisPart = (
-    <section {...card('avis')}>
+    <section {...card('avis', showFiche ? 1 : 2)}>
       <Lab>Avis</Lab>
       {note ? (
         <>
@@ -226,16 +222,26 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const vuesPart = (
-    <section {...card('vis')}>
-      <Lab>Qui voit ta fiche · 14 jours</Lab>
-      <div className="hh-big">{vues14}<small>vue{pl(vues14)}</small></div>
-      <ViewsColumns days={v.days} />
-      <Link href={`${base}/statistiques`} prefetch={false} className="hh-note hh-int">Voir d&apos;où ils viennent <ArrowRight size={12} weight="bold" /></Link>
+    <section {...card('vis', 4)}>
+      <Lab>Qui voit ta fiche</Lab>
+      <div className="pa-views">
+        <div>
+          <div className="hh-big">{vues14}<small>vue{pl(vues14)} en 14 jours</small></div>
+          <ViewsColumns days={v.days} />
+        </div>
+        <div>
+          <div className="pa-sub">D&apos;où ils viennent, sur 30 jours</div>
+          <Suspense fallback={<p className="hh-note">Chargement…</p>}>
+            <ViewSources metier={m.slug as never} fiche={fiche as never} db={getServiceClient()} />
+          </Suspense>
+          <Link href={`${base}/statistiques`} prefetch={false} className="hh-note hh-int">Toutes mes statistiques <ArrowRight size={12} weight="bold" /></Link>
+        </div>
+      </div>
     </section>
   )
 
   const devisPart = (
-    <section {...card('devis')}>
+    <section {...card('devis', kind === 'cleaner' ? 2 : 1)}>
       <Lab>Mes devis</Lab>
       {docs.length > 0 ? (
         <>
@@ -274,7 +280,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const clientsPart = (
-    <section {...card('clients')}>
+    <section {...card('clients', 2)}>
       <Lab>Trouver des clients</Lab>
       <ClientComposer
         templates={proPostTemplates(m.slug as never, { prenom, ville, lien: postUrl })}
@@ -287,13 +293,13 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const newsPart = (
-    <NewsCard news={news} lastSeen={profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'} i={i++} href={`${base}/actualites`} className="pa-newsc" empty="Les nouveautés de ton métier s’affichent ici." />
+    <NewsCard news={news} lastSeen={profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'} i={i++} href={`${base}/actualites`} className={`pa-newsc pa-s${kind !== 'cleaner' && showDevis && !isNew ? 1 : 2}`} empty="Les nouveautés de ton métier s’affichent ici." />
   )
 
   return (
     <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <InlineStyle css={HH_CSS} />
-      <div className={`hh-grid pa-grid ${kind === 'cleaner' ? 'pa-menage' : 'pa-pro'}${isNew ? ' pa-new' : ''}`}>
+      <div className={`hh-grid pa-grid`}>
         <section className="hh-c hh-hero pa-hero" style={{ ['--i' as string]: 0 }}>
           <div className="hh-hero-top">
             <div className="hh-date">{dateLabel}</div>
@@ -308,9 +314,9 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
             : <div className="pa-link" id="partager"><div className="pa-link-top"><span>Ta fiche publique</span></div><p className="hh-lead" style={{ marginTop: 8, fontSize: 13 }}>Ton lien à partager apparaît ici dès que ta fiche est en ligne.</p></div>}
         </section>
 
-        {kind === 'cleaner' ? (
-          <>
-            <section {...card('today')}>
+        {!isNew && vuesPart}
+        {kind === 'cleaner' && (
+          <section {...card('today', 2)}>
               <Lab>Aujourd&apos;hui</Lab>
               {todaySlots.length > 0 ? (
                 <div className="hh-tl">
@@ -328,16 +334,14 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
                   <Link href={`${base}/planning`} prefetch={false} className="hh-cta l hh-int">{planningVide ? 'Coller un lien de planning' : 'Ouvrir Mes ménages'}</Link>
                 </>
               )}
-            </section>
-            {demandesPart}
-            {!isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
-            {clientsPart}{newsPart}{devisPart}
-            {isNew ? fichePart : <>{vuesPart}{avisPart}{fichePart}</>}
-          </>
-        ) : isNew ? (
-          <>{demandesPart}{clientsPart}{devisPart}{fichePart}{newsPart}</>
+          </section>
+        )}
+        {demandesPart}
+        {kind === 'cleaner' && !isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
+        {isNew ? (
+          <>{clientsPart}{kind === 'cleaner' ? <>{newsPart}{devisPart}{fichePart}</> : <>{devisPart}{fichePart}{newsPart}</>}</>
         ) : (
-          <>{demandesPart}{fichePart}{avisPart}{vuesPart}{devisPart}{clientsPart}{newsPart}</>
+          <>{fichePart}{avisPart}{clientsPart}{showDevis && devisPart}{newsPart}</>
         )}
       </div>
     </div>
@@ -351,7 +355,7 @@ function Lab({ children }: { children: React.ReactNode }) {
 function WeekAgenda({ slots, today, href, i }: { slots: ProWeekSlot[]; today: string; href: string; i: number }) {
   const days = Array.from({ length: 7 }, (_, k) => addDaysIso(today, k))
   return (
-    <section className="hh-c pa-week" style={{ ['--i' as string]: i }}>
+    <section className="hh-c pa-week pa-s4" style={{ ['--i' as string]: i }}>
       <Lab>Ma semaine · {slots.length} ménage{pl(slots.length)}</Lab>
       <div className="hh-agenda">
         <div />

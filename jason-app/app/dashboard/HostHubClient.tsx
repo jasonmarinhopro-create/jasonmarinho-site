@@ -253,7 +253,7 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
       </div>
       {groups.length > 0 && (
         <div className="hh-groups">
-          <span>Puis colle-le dans :</span>
+          <span>Tes groupes :</span>
           {groups.map(g => (
             <a key={g.url} href={g.url} target="_blank" rel="noopener noreferrer">{g.name} <ArrowUpRight size={12} weight="bold" /></a>
           ))}

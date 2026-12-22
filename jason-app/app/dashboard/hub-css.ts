@@ -113,7 +113,7 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-trades a:hover .hh-trade-ic{background:#FFD56B;color:#3A2C00}
 .hh-trade-ic{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--panel-bg);color:var(--accent-text);transition:background .25s,color .25s}
 .hh-trade-go{flex-shrink:0;opacity:.6}
-.hh-voyg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;margin-top:12px}
+.hh-voyg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.hh-voyg>div:first-child{flex:1 1 200px;min-width:0}.hh-voyg .hh-ct{font-size:17px}.hh-voyg>.hh-post{flex:999 1 260px;margin-top:0}
 .hh-how{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:how}
 .hh-how li{counter-increment:how;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text-2)}
 .hh-how li::before{content:counter(how);width:24px;height:24px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(255,213,107,.4);color:#5C4400}
@@ -136,7 +136,6 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-menu button,.hh-menu a{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;padding:8px;border:none;border-radius:9px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer;text-align:left}
 .hh-menu button:hover,.hh-menu a:hover{background:var(--accent-bg);color:var(--accent-text)}
 @media (max-width:700px){
- .hh-voyg{grid-template-columns:minmax(0,1fr)}
  .hh-menu{left:auto !important;right:0 !important}
 }
 .hh-faces{display:flex;margin:12px 0 6px}.hh-faces span{width:30px;height:30px;border-radius:50%;border:2px solid var(--panel-bg);margin-left:-8px;background:var(--accent-bg);color:var(--accent-text);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}.hh-faces span:first-child{margin-left:0}
@@ -233,7 +232,7 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-compose{border:1px solid var(--panel-border);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 10px 24px -18px rgba(0,60,45,.4)}
 .hh-compose .hh-fb{margin-top:10px}
 .hh-preview{display:flex;margin-top:10px;border:1px solid var(--panel-border);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text);font-size:12px}
-.hh-preview i{width:72px;flex-shrink:0;background:linear-gradient(135deg,#7FB3A3,#004C3F) center/cover}
+.hh-preview i{width:72px;flex-shrink:0;position:relative;background:linear-gradient(135deg,#7FB3A3,#004C3F)}.hh-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hh-preview span{padding:8px 12px;min-width:0}.hh-preview b{display:block;font-size:13px}
 .hh-compose .hh-tabs{margin-top:10px}
 .pa-clients .hh-actions,.pa-clients .hh-groups{margin-top:10px}
@@ -258,21 +257,20 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .pa-sheet{width:150px;margin:14px auto 0;background:#fff;border:1px solid #E9ECEA;border-radius:8px;padding:12px;transform:rotate(-3deg);box-shadow:0 10px 22px -12px rgba(0,60,45,.4)}
 .pa-sheet i{display:block;height:6px;border-radius:4px;background:#E9ECEA;margin-bottom:7px}.pa-sheet i:first-child{width:55%;background:#004C3F}.pa-sheet i:last-child{width:40%;margin:0 0 0 auto;background:#FFD56B}
 .pa-center{text-align:center}.pa-center .hh-cta{margin-top:12px}
-.hh-grid.pa-pro{grid-template-areas:"hero hero hero hero" "dem dem fiche avis" "vis vis devis devis" "clients clients news news"}
-.hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero hero hero" "dem dem clients clients" "devis fiche news news"}
-.hh-grid.pa-menage{grid-template-areas:"hero hero hero hero" "today today dem dem" "week week week week" "clients clients news news" "devis devis vis vis" "avis avis fiche fiche"}
-.hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero hero hero" "today today dem dem" "clients clients news news" "devis devis fiche fiche"}
-.pa-hero{grid-area:hero}.pa-dem{grid-area:dem}.pa-fiche{grid-area:fiche}.pa-avis{grid-area:avis}.pa-vis{grid-area:vis}.pa-devis{grid-area:devis}.pa-clients{grid-area:clients}.pa-today{grid-area:today}.pa-week{grid-area:week}.pa-newsc{grid-area:news}
+.hh-grid.pa-grid{grid-template-areas:none;grid-auto-flow:row dense}
+.pa-hero,.pa-s4{grid-column:1/-1}.pa-s2{grid-column:span 2}.pa-s1{grid-column:span 1}
+.pa-views{display:flex;flex-wrap:wrap;gap:28px}.pa-views>div:first-child{flex:2 1 380px;min-width:0}.pa-views>div:last-child{flex:1 1 220px;min-width:0}
+.pa-sub{font-size:12.5px;color:var(--text-3);margin-top:14px}
+.pa-src{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+.pa-src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pa-src b{font-variant-numeric:tabular-nums}
+.pa-src i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--tile-bg);overflow:hidden}.pa-src u{display:block;height:100%;border-radius:9px;background:var(--accent-text)}
 @media (max-width:1100px){
  .pa-hero.hh-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pa-hero .hh-hstats{grid-column:1/-1;order:3}
- .hh-grid.pa-pro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "dem dem" "fiche avis" "vis vis" "devis devis" "clients clients" "news news"}
- .hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero" "dem dem" "clients clients" "devis fiche" "news news"}
- .hh-grid.pa-menage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "today today" "dem dem" "week week" "clients clients" "news news" "devis devis" "vis vis" "avis fiche"}
- .hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero" "today today" "dem dem" "clients clients" "news news" "devis fiche"}
+ .hh-grid.pa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
- .hh-grid.pa-grid.pa-grid.pa-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
- .hh-grid.pa-grid>*{grid-area:auto}
+ .hh-grid.pa-grid.pa-grid.pa-grid{grid-template-columns:minmax(0,1fr)}
+ .hh-grid.pa-grid>*{grid-column:auto}
  .pa-hero.hh-hero{grid-template-columns:minmax(0,1fr)}.pa-hero .hh-hstats{order:0}
  .hh-agenda{grid-template-columns:30px repeat(7,minmax(0,1fr)) !important}
  .hh-blk{font-size:0 !important}.hh-blk b{font-size:9px}

@@ -105,7 +105,7 @@ export function ClientComposer({ templates, author, ficheUrl, ficheTitle, photo,
               : <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le message"><span>{text}</span></button>}
             {ficheUrl && (
               <a className="hh-preview" href={ficheUrl} target="_blank" rel="noopener noreferrer">
-                <i style={photo ? { backgroundImage: `url("${encodeURI(photo)}")` } : undefined} />
+                <i>{photo && <img src={photo} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />}</i>
                 <span><b>{ficheTitle}</b>guidhote.fr</span>
               </a>
             )}
