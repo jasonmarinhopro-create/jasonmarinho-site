@@ -23,7 +23,7 @@ import { NewsCard } from '@/app/dashboard/HostHub'
 import { getProfile } from '@/lib/queries/profile'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'
 import { forAudience } from '@/lib/actualites/audience'
-import { badgeMetier } from '@/lib/pros/badge'
+import { badgeMetier, isFicheUrl } from '@/lib/pros/badge'
 import { isLegacyPhoto, thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
 import { groupsFor, groupOpenUrl, clientSearches, proPostTemplates, ficheShareUrl } from '@/lib/pros/groupes-clients'
 import { getCachedCommunityGroups } from '@/lib/queries/cache'
@@ -84,7 +84,10 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   // La fiche garde des chemins de stockage, pas des adresses (comme Ma fiche)
   const firstPhoto = (Array.isArray(fiche.portfolio_photos) ? fiche.portfolio_photos.map(String) : []).find(x => !isLegacyPhoto(x))
   const photo = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
-  const badge = badgeMetier(m.slug === 'menage' ? 'ménage' : m.slug === 'depannage' ? 'dépannage' : 'photographe')
+  const metierBadge = badgeMetier(m.slug === 'menage' ? 'ménage' : m.slug === 'depannage' ? 'dépannage' : 'photographe')
+  const badge = metierBadge && shareUrl && isFicheUrl(shareUrl)
+    ? { metier: metierBadge, nom: String(fiche.pseudo || fiche.full_name || '').trim(), site: siteHost(String(fiche.portfolio_url || fiche.site_url || '')) }
+    : null
   const v = viewsWindow(views.daily)
   const vues14 = v.last7 + v.prev7
 
@@ -208,11 +211,13 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
               <span className="hh-tx">Envoie ta fiche aux hôtes que tu connais<small>WhatsApp, e-mail ou lien à copier</small></span>
               <span className="hh-btn">Partager</span>
             </Link>
-            <Link href={`${base}#badge-site`} prefetch={false} className="hh-row">
-              <span className="hh-ic">3</span>
-              <span className="hh-tx">Mets le badge Guidhôte sur ton site<small>il mène à ta fiche et à tes avis</small></span>
-              <span className="hh-btn">Copier</span>
-            </Link>
+            {badge && (
+              <a href="#badge" className="hh-row">
+                <span className="hh-ic">3</span>
+                <span className="hh-tx">Mets le badge Guidhôte sur ton site<small>il mène à ta fiche et à tes avis</small></span>
+                <span className="hh-btn">Voir</span>
+              </a>
+            )}
           </div>
         </>
       )}
@@ -349,7 +354,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
             </div>
           )}
           {shareUrl
-            ? <FicheLink url={shareUrl} badgeHref={badge ? `${base}#badge-site` : null} />
+            ? <FicheLink url={shareUrl} badge={badge} />
             : <div className="pa-link" id="partager"><div className="pa-link-top"><span>Ta fiche publique</span></div><p className="hh-lead" style={{ marginTop: 8, fontSize: 13 }}>Ton lien à partager apparaît ici dès que ta fiche est en ligne.</p></div>}
         </section>
 
@@ -384,6 +389,12 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
       </div>
     </div>
   )
+}
+
+/** « https://www.monsite.fr/page » → « monsite.fr », pour l'aperçu du badge */
+function siteHost(u: string): string | null {
+  const h = u.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0]
+  return h.includes('.') ? h : null
 }
 
 function Lab({ children }: { children: React.ReactNode }) {

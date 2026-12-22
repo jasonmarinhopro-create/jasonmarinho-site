@@ -8,7 +8,6 @@
 import ClientelesFields from '@/components/pros/ClientelesFields'
 import { readClienteles, type Clientele } from '@/lib/pros/clienteles'
 import Link from 'next/link'
-import FicheOverview from '@/components/pros/atelier/FicheOverview'
 import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
 import { useEffect, useMemo, useState } from 'react'
@@ -72,7 +71,6 @@ type Pro = {
 
 interface Props {
   pro: Pro
-  kpis: { views: number; contacts: number; clics: number; daysActive: number }
   isAdminPreview?: boolean
   adminSlot?: React.ReactNode
   /** Retour de Stripe Checkout (?paid=1 / ?canceled=1) */
@@ -150,7 +148,7 @@ function sectionOfError(msg: string): string | undefined {
   return undefined
 }
 
-export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
+export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
   const serverDraft = readDraft<State>(pro.fiche_draft)
   const [baseline, setBaseline] = useState<State>(() => stateFrom(pro))
   const [st, setSt] = useState<State>(() => mergeDraftState(stateFrom(pro), serverDraft?.state ?? null))
@@ -547,7 +545,6 @@ export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, ad
         statusLabel={statusLabel}
         isActive={isActive}
         publicUrl={publicUrl}
-        stats={[[kpis.views, 'vues'], [kpis.contacts, 'demandes'], [kpis.clics, 'clics']]}
         headerActions={<>
           {isAdminPreview && isPending && !subRunning && (
             <button type="button" onClick={handlePreviewPay} disabled={payBusy} style={payBtn}><CreditCard size={15} weight="bold" /> {payBusy ? 'Ouverture…' : 'Voir sa page de paiement'}</button>
@@ -557,7 +554,7 @@ export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, ad
           )}
         </>}
         banners={banners}
-        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={displayName} adminSlot={isAdminPreview ? adminSlot : null} metier="dépannage" />}
+        overview={isAdminPreview && adminSlot ? <div style={{ marginBottom: 18 }}>{adminSlot}</div> : null}
         sections={sections}
         active={active}
         onActive={setActive}

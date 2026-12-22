@@ -5,7 +5,6 @@
 // brouillon : lib/pros/fiche-draft.ts. Les champs, leurs vérifications et ce
 // qui part sur la fiche publique sont ceux d'avant (actions.ts).
 import Link from 'next/link'
-import FicheOverview from '@/components/pros/atelier/FicheOverview'
 import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
 import { useEffect, useMemo, useState } from 'react'
@@ -71,7 +70,6 @@ type Photographer = {
 
 interface Props {
   photographer: Photographer
-  kpis: { views: number; contacts: number; clics: number; daysActive: number }
   isAdminPreview?: boolean
   adminSlot?: React.ReactNode
   /** Retour de Stripe Checkout (?paid=1 / ?canceled=1) */
@@ -134,7 +132,7 @@ function sectionOfError(msg: string): string | undefined {
 
 const SPECIALITES = ['Intérieurs LCD', 'Intérieurs + drone extérieur', 'Intérieurs + vidéo / Reels', 'Vidéo de visite du logement', 'Visite virtuelle Matterport 3D', 'Hôtels et gîtes de charme', 'Architecture + mise en scène']
 
-export default function MaFichePhotographe({ photographer, kpis, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
+export default function MaFichePhotographe({ photographer, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
   const serverDraft = readDraft<State>(photographer.fiche_draft)
   const [baseline, setBaseline] = useState<State>(() => stateFrom(photographer))
   const [st, setSt] = useState<State>(() => mergeDraftState(stateFrom(photographer), serverDraft?.state ?? null))
@@ -494,7 +492,6 @@ export default function MaFichePhotographe({ photographer, kpis, isAdminPreview 
         statusLabel={statusLabel}
         isActive={isActive}
         publicUrl={publicUrl}
-        stats={[[kpis.views, 'vues'], [kpis.contacts, 'demandes'], [kpis.clics, 'clics']]}
         headerActions={<>
           {isAdminPreview && isPending && !subRunning && (
             <button type="button" onClick={handlePreviewPay} disabled={payBusy} style={payBtn}><CreditCard size={15} weight="bold" /> {payBusy ? 'Ouverture…' : 'Voir sa page de paiement'}</button>
@@ -504,7 +501,7 @@ export default function MaFichePhotographe({ photographer, kpis, isAdminPreview 
           )}
         </>}
         banners={banners}
-        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={f.full_name || photographer.full_name} adminSlot={isAdminPreview ? adminSlot : null} metier="photographe" />}
+        overview={isAdminPreview && adminSlot ? <div style={{ marginBottom: 18 }}>{adminSlot}</div> : null}
         sections={sections}
         active={active}
         onActive={setActive}

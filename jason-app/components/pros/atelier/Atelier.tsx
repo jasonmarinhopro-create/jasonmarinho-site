@@ -47,7 +47,6 @@ export interface AtelierProps {
   statusLabel: string
   isActive: boolean
   publicUrl: string | null
-  stats: Array<[number, string]>
   headerActions?: ReactNode
   banners?: ReactNode
   /** Lien de la fiche et statistiques, sous l'en-tête (FicheOverview) */
@@ -207,13 +206,6 @@ export default function Atelier(p: AtelierProps) {
             </div>
           </div>
         </div>
-        {!p.overview && (
-          <div style={a.stats}>
-            {p.stats.map(([v, l]) => (
-              <div key={l} style={a.stat}><span style={a.statV}>{v}</span><span style={a.statL}>{l}</span></div>
-            ))}
-          </div>
-        )}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           {p.headerActions}
           {p.isActive && p.publicUrl && (
@@ -387,10 +379,6 @@ const a: Record<string, React.CSSProperties> = {
   pill: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 11px', borderRadius: 999, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 12.5, fontWeight: 600 },
   pillWait: { background: 'var(--warning-bg)', color: 'var(--warning-text)' },
   pillDot: { width: 7, height: 7, borderRadius: '50%' },
-  stats: { display: 'flex', gap: 8, flexWrap: 'wrap' },
-  stat: { display: 'flex', alignItems: 'baseline', gap: 6, padding: '8px 12px', borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)' },
-  statV: { fontFamily: 'var(--font-fraunces), serif', fontSize: 19, color: 'var(--text)' },
-  statL: { fontSize: 12, color: 'var(--text-3)' },
   viewBtn: { display: 'inline-flex', alignItems: 'center', gap: 7, padding: '11px 16px', borderRadius: 12, border: '1px solid var(--accent-border)', background: 'var(--surface)', color: 'var(--accent-text)', textDecoration: 'none', fontSize: 14, fontWeight: 600, minHeight: 44, boxSizing: 'border-box' },
   cols: { display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'flex-start' },
   colRail: { flex: '1 1 250px', maxWidth: 290, minWidth: 0, position: 'sticky', top: 84 },

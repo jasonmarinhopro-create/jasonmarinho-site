@@ -10,10 +10,10 @@ export type BadgeMetier = 'photographe' | 'menage' | 'depannage'
 // Marinho » de 240 x 72 était « trop en avant »). Images générées par
 // scripts/build-badges.mjs ; la claire garde l'adresse de l'ancien badge.
 export type BadgeVariante = 'clair' | 'sombre' | 'mini'
-export const BADGE_VARIANTES: Record<BadgeVariante, { suffixe: string; largeur: number; hauteur: number; nom: string; usage: string }> = {
-  clair: { suffixe: '', largeur: 140, hauteur: 44, nom: 'Claire', usage: 'pour un site à fond clair' },
-  sombre: { suffixe: '-sombre', largeur: 140, hauteur: 44, nom: 'Sombre', usage: 'pour un site à fond foncé' },
-  mini: { suffixe: '-mini', largeur: 132, hauteur: 28, nom: 'Mini', usage: 'à côté des mentions légales' },
+export const BADGE_VARIANTES: Record<BadgeVariante, { suffixe: string; largeur: number; hauteur: number; nom: string }> = {
+  clair: { suffixe: '', largeur: 140, hauteur: 44, nom: 'Clair' },
+  sombre: { suffixe: '-sombre', largeur: 140, hauteur: 44, nom: 'Sombre' },
+  mini: { suffixe: '-mini', largeur: 132, hauteur: 28, nom: 'Mini' },
 }
 
 /** Adresse de l'image d'un badge */
@@ -22,12 +22,6 @@ export function badgeImage(metier: BadgeMetier, variante: BadgeVariante = 'clair
 }
 
 const SITE = 'https://guidhote.fr'
-
-export const BADGE_LABELS: Record<BadgeMetier, string> = {
-  photographe: 'Photographe et vidéaste Airbnb',
-  menage: 'Équipe de ménage Airbnb',
-  depannage: 'Dépannage et maintenance Airbnb',
-}
 
 /** « photographe », « ménage », « dépannage » (prop metier de FicheOverview) → clé du badge */
 export function badgeMetier(metier: string): BadgeMetier | null {
@@ -48,13 +42,28 @@ export function isFicheUrl(url: string): boolean {
   } catch { return false }
 }
 
-/** Code HTML à coller sur le site du pro : l'image du badge, liée à sa fiche */
+/** Image PNG servie par l'app (même adresse, donc téléchargeable d'un clic) */
+export function badgePng(metier: BadgeMetier, variante: BadgeVariante = 'clair'): string {
+  return `/badge/${metier}${BADGE_VARIANTES[variante].suffixe}.png`
+}
+
+/**
+ * Code HTML à coller sur le site du pro : l'image du badge, liée à sa fiche.
+ * Le texte de l'image tient lieu de texte du lien pour Google : le nom du pro
+ * et la marque, jamais de mots-clés. Un même texte à mots-clés répété sur
+ * plusieurs sites est classé lien abusif (« keyword-rich links embedded in
+ * widgets », règles de Google relues le 22/12/2026).
+ */
 export function badgeHtml(metier: BadgeMetier, ficheUrl: string, nom: string, variante: BadgeVariante = 'clair'): string {
   if (!isFicheUrl(ficheUrl)) throw new Error('Adresse de fiche invalide')
-  const label = BADGE_LABELS[metier]
-  const ref = metier === 'menage' ? 'référencée' : 'référencé'
-  const titre = nom.trim() ? `${nom.trim()} sur l'annuaire Guidhôte` : "Ma fiche sur l'annuaire Guidhôte"
-  return `<a href="${attr(ficheUrl)}" title="${attr(titre)}"><img src="${badgeImage(metier, variante)}" alt="${attr(`${label} ${ref} sur l'annuaire Guidhôte`)}" width="${BADGE_VARIANTES[variante].largeur}" height="${BADGE_VARIANTES[variante].hauteur}" loading="lazy" style="border:0"></a>`
+  const { largeur, hauteur } = BADGE_VARIANTES[variante]
+  return `<a href="${attr(ficheUrl)}"><img src="${badgeImage(metier, variante)}" alt="${attr(nom.trim() ? `${nom.trim()} sur Guidhôte` : 'Ma fiche sur Guidhôte')}" width="${largeur}" height="${hauteur}" loading="lazy" style="border:0"></a>`
+}
+
+/** E-mail prêt à envoyer à la personne qui gère le site du pro */
+export function badgeMailto(html: string): string {
+  const corps = `Bonjour,\n\nPeux-tu ajouter ce badge sur mon site, par exemple sur la page « À propos » ou « Contact » ? Voici le code à coller :\n\n${html}\n\nMerci !`
+  return `mailto:?subject=${encodeURIComponent('Un badge à ajouter sur mon site')}&body=${encodeURIComponent(corps)}`
 }
 
 /** Version texte, pour Instagram, une fiche Google ou une signature d'e-mail */

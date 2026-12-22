@@ -69,20 +69,12 @@ export default async function Page({ searchParams }: PageProps) {
   }
 
   timer.done()
-  const createdAt = new Date(cleaner.created_at)
-  const daysActive = Math.max(1, Math.floor((Date.now() - createdAt.getTime()) / 86400000))
 
   return (
     <>
       <FicheVisibilite fiche={cleaner} />
       <MaFicheMenage
         cleaner={cleaner}
-        kpis={{
-          views: cleaner.views_count ?? 0,
-          contacts: cleaner.contacts_count ?? 0,
-          clics: (cleaner.site_clicks_count ?? 0) + (cleaner.instagram_clicks_count ?? 0),
-          daysActive,
-        }}
         isAdminPreview={isAdminPreview}
         paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
         adminSlot={isAdminPreview ? (

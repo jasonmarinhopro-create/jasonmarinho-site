@@ -2,9 +2,14 @@
 
 // Parties vivantes de l'Accueil des pros : vues jour par jour avec infobulle,
 // et lien de la fiche à copier ou envoyer.
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import dynamic from 'next/dynamic'
 import { Copy, Check, WhatsappLogo, EnvelopeSimple, QrCode, Code, ArrowUpRight, Plus, PencilSimple } from '@phosphor-icons/react/dist/ssr'
+
+import type { BadgeMetier } from '@/lib/pros/badge'
+
+const BadgeDialog = dynamic(() => import('./BadgeDialog'), { ssr: false })
 
 export function ViewsColumns({ days }: { days: Array<{ day: string; views: number }> }) {
   const [on, setOn] = useState<number | null>(null)
@@ -35,12 +40,24 @@ async function copyText(t: string) {
 }
 
 /** Lien de la fiche publique dans le bandeau de l'accueil (déplacé de Ma fiche) */
-export function FicheLink({ url, badgeHref }: { url: string; badgeHref: string | null }) {
+export function FicheLink({ url, badge }: { url: string; badge: { metier: BadgeMetier; nom: string; site: string | null } | null }) {
   const [copied, setCopied] = useState(false)
   const [qr, setQr] = useState(false)
+  const [bdg, setBdg] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const code = useRef<{ download: (o: { name: string; extension: 'png' }) => Promise<void> } | null>(null)
   const msg = `Voici ma fiche : ${url}`
+  // « Mets le badge sur ton site » (carte des premières demandes) mène à #badge
+  useEffect(() => {
+    const lire = () => { if (window.location.hash === '#badge') setBdg(true) }
+    lire()
+    window.addEventListener('hashchange', lire)
+    return () => window.removeEventListener('hashchange', lire)
+  }, [])
+  const fermerBadge = useCallback(() => {
+    setBdg(false)
+    if (window.location.hash === '#badge') history.replaceState(history.state, '', window.location.pathname + window.location.search)
+  }, [])
   useEffect(() => {
     if (!qr) return
     let off = false
@@ -68,8 +85,9 @@ export function FicheLink({ url, badgeHref }: { url: string; badgeHref: string |
         <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={18} weight="bold" /> WhatsApp</a>
         <a href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={18} weight="bold" /> E-mail</a>
         <button type="button" onClick={() => setQr(true)}><QrCode size={18} weight="bold" /> QR code</button>
-        {badgeHref && <a href={badgeHref}><Code size={18} weight="bold" /> Badge pour ton site</a>}
+        {badge && <button type="button" onClick={() => setBdg(true)}><Code size={18} weight="bold" /> Badge pour ton site</button>}
       </div>
+      {bdg && badge && <BadgeDialog metier={badge.metier} ficheUrl={url} nom={badge.nom} site={badge.site} onClose={fermerBadge} />}
       {qr && createPortal(
         <div className="hh-modal" onClick={() => setQr(false)}>
           <div className="pa-qrbox" role="dialog" aria-modal="true" aria-label="QR code de ma fiche" onClick={e => e.stopPropagation()}>

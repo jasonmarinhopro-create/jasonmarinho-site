@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { badgeHtml, badgeImage, badgeMetier, badgeTexte, isFicheUrl } from './badge'
+import { existsSync, readFileSync } from 'node:fs'
+import { badgeHtml, badgeImage, badgeMailto, badgeMetier, badgePng, badgeTexte, isFicheUrl } from './badge'
 
 const FICHE = 'https://guidhote.fr/annuaires/photographes/jean-dupont-lyon'
 
@@ -25,17 +26,32 @@ describe('badge du site des pros', () => {
     expect(html).toContain(`href="${FICHE}"`)
     expect(html).toContain('src="https://guidhote.fr/badge/photographe.svg"')
     expect(html).toContain('width="140" height="44"')
-    expect(html).toContain("title=\"Jean Dupont sur l'annuaire Guidhôte\"")
+    expect(html).toContain('alt="Jean Dupont sur Guidhôte"')
+    // Pas de mots-clés dans le texte du lien (règles de Google sur les badges)
+    expect(html).not.toMatch(/airbnb|photographe et|annuaire Guid/i)
     expect(html).not.toContain('nofollow')
   })
 
-  it('accorde « référencée » pour une équipe de ménage', () => {
-    expect(badgeHtml('menage', 'https://guidhote.fr/annuaires/menage/eclat-paris', 'Éclat')).toContain('Équipe de ménage Airbnb référencée')
+  it('accorde « référencée » pour une équipe de ménage, dans l’image', () => {
+    expect(readFileSync('../badge/menage.svg', 'utf8')).toContain('aria-label="Référencée sur Guidhôte"')
+    expect(readFileSync('../badge/photographe.svg', 'utf8')).toContain('aria-label="Référencé sur Guidhôte"')
+  })
+
+  it('a une image PNG à télécharger pour chaque version', () => {
+    for (const m of ['photographe', 'menage', 'depannage'] as const)
+      for (const v of ['clair', 'sombre', 'mini'] as const) expect(existsSync(`public${badgePng(m, v)}`)).toBe(true)
+  })
+
+  it('prépare l’e-mail pour la personne qui gère le site', () => {
+    const html = badgeHtml('photographe', FICHE, 'Jean Dupont')
+    const lien = badgeMailto(html)
+    expect(lien.startsWith('mailto:?subject=')).toBe(true)
+    expect(decodeURIComponent(lien)).toContain(html)
   })
 
   it('échappe le nom du pro', () => {
     const html = badgeHtml('depannage', 'https://guidhote.fr/annuaires/depannage/a-b', 'A "B" <C>')
-    expect(html).toContain('title="A &quot;B&quot; &lt;C&gt; sur')
+    expect(html).toContain('alt="A &quot;B&quot; &lt;C&gt; sur')
     expect(html).not.toContain('<C>')
   })
 
@@ -56,7 +72,7 @@ describe('badge du site des pros', () => {
     expect(badgeHtml('depannage', 'https://guidhote.fr/annuaires/depannage/a-b', 'A', 'sombre')).toContain('width="140" height="44"')
   })
 
-  it('garde un titre par défaut sans nom', () => {
-    expect(badgeHtml('photographe', FICHE, '  ')).toContain("title=\"Ma fiche sur l'annuaire Guidhôte\"")
+  it('garde un texte par défaut sans nom', () => {
+    expect(badgeHtml('photographe', FICHE, '  ')).toContain('alt="Ma fiche sur Guidhôte"')
   })
 })
