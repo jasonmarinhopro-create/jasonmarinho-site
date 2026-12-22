@@ -1,0 +1,356 @@
+// Accueil des pros en grille (22/12/2026, maquettes validées par Jason), même
+// style que l'accueil hôte. Un compte tout neuf reçoit des actions à faire à
+// la place de chiffres à zéro. Aucune fonction inventée : chaque carte mène à
+// une page qui existe.
+import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { ArrowRight, Check, ArrowUpRight } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { HH_CSS } from '@/app/dashboard/hub-css'
+import { createClient } from '@/lib/supabase/server'
+import { getServiceClient } from '@/lib/supabase/service'
+import { getAuthIdentity } from '@/lib/supabase/auth-user'
+import { getViewsTrendCached } from '@/lib/pros/views-cached'
+import { chargerDemandesRecues } from '@/lib/pros/demandes-recues'
+import { avisDuPro } from '@/lib/avis/serveur'
+import { resumeAvis, noteFr } from '@/lib/avis/affichage'
+import { getProOwnerForPage, loadDocuments } from '@/lib/pros/billing-server'
+import { displayStatus } from '@/lib/pros/billing'
+import { completude } from '@/lib/pros/completude'
+import { completudeDeFiche, viewsWindow, agendaPos, heureFr } from '@/lib/pros/accueil'
+import { groupsFor } from '@/lib/pros/groupes-clients'
+import { getCachedCommunityGroups } from '@/lib/queries/cache'
+import { loadProWeek, type ProWeekSlot } from '@/lib/menage/pro-week'
+import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
+import { METIERS, type ProKind } from '@/lib/pros/metiers'
+import { ViewsColumns, ShareFiche } from './ProAccueilClient'
+
+const eur = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} €`
+const pl = (n: number) => (n > 1 ? 's' : '')
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+const STATUT: Record<string, string> = { nouvelle: 'Nouvelle', repondue: 'Répondue', devis_envoye: 'Devis envoyé', gagnee: 'Gagnée', perdue: 'Perdue' }
+
+export default async function ProAccueil({ kind }: { kind: ProKind }) {
+  const m = METIERS[kind]
+  const user = await getAuthIdentity()
+  if (!user) redirect(`/auth/login?as=${m.slug}`)
+  const { data } = await getServiceClient().from(m.table).select('*').eq('user_id', user.id).maybeSingle()
+  const fiche = data as Record<string, unknown> | null
+  if (!fiche) redirect(m.espace)
+
+  const supabase = await createClient()
+  const proId = String(fiche.id)
+  const today = parisToday()
+  const [views, demandes, avis, owner, allGroups, week] = await Promise.all([
+    getViewsTrendCached(kind, proId),
+    chargerDemandesRecues(supabase, kind, proId),
+    avisDuPro(kind, proId),
+    getProOwnerForPage(kind),
+    getCachedCommunityGroups(),
+    kind === 'cleaner' ? loadProWeek(today, addDaysIso(today, 6)).catch(() => ({ clients: 0, slots: [] as ProWeekSlot[] })) : Promise.resolve(null),
+  ])
+  const docs = owner ? (await loadDocuments(kind, owner)).docs.filter(d => d.kind === 'devis') : []
+
+  const online = fiche.status === 'active' && fiche.is_public !== false
+  const shareUrl = online && fiche.slug ? `https://guidhote.fr${m.fiche(String(fiche.slug))}` : null
+  const ville = String(fiche.ville ?? '').trim()
+  const prenom = String(fiche.pseudo || fiche.full_name || '').trim().split(/\s+/)[0] ?? ''
+  const jauge = completude(completudeDeFiche(m.slug as never, fiche), m.slug as never)
+  const todo = jauge.points.filter(p => !p.done)
+  const done = jauge.points.filter(p => p.done)
+  const contacts = demandes.contacts
+  const nouvelles = contacts.filter(c => c.status === 'nouvelle').length
+  const duMois = contacts.filter(c => c.created_at.slice(0, 7) === today.slice(0, 7)).length
+  const publies = avis.filter(a => a.statut !== 'retire')
+  const note = resumeAvis(publies.map(a => a.note))
+  const groupCount = groupsFor(allGroups, m.slug as never).length
+  const v = viewsWindow(views.daily)
+  const vues14 = v.last7 + v.prev7
+
+  const statuts = docs.map(d => ({ st: displayStatus(d, today), total: d.total_ttc, month: d.issue_date?.slice(0, 7) }))
+  const acceptes = statuts.filter(d => d.st === 'accepte')
+  const attente = statuts.filter(d => d.st === 'en_attente')
+
+  const slots = week?.slots ?? []
+  const todaySlots = slots.filter(s => s.date === today)
+  const nextSlot = todaySlots.find(s => !s.done)
+
+  const isNew = contacts.length === 0 && publies.length === 0 && docs.length === 0 && slots.length === 0 && vues14 === 0
+  const planningVide = kind === 'cleaner' && (week?.clients ?? 0) === 0
+  const dateRaw = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
+  const dateLabel = dateRaw.charAt(0).toUpperCase() + dateRaw.slice(1)
+  const base = m.espace
+
+  const live = kind === 'cleaner' && todaySlots.length > 0
+    ? <><b>{todaySlots.length} ménage{pl(todaySlots.length)}</b> aujourd&apos;hui{nextSlot ? <>, le prochain à <em>{heureFr(nextSlot.start)}, {nextSlot.logement}</em></> : ', tout est fait'}</>
+    : nouvelles > 0
+      ? <><b>{nouvelles} demande{pl(nouvelles)}</b> attend{nouvelles > 1 ? 'ent' : ''} ta réponse</>
+      : v.last7 > 0
+        ? <>Ta fiche a été vue <b>{v.last7} fois</b> cette semaine</>
+        : null
+
+  const stats = isNew
+    ? [
+        { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base },
+        { k: 'Ta fiche', v: online ? 'En ligne' : 'Hors ligne', s: online ? (ville ? `dans l’annuaire, à ${ville}` : 'dans l’annuaire') : 'à finaliser', href: base },
+        { k: 'Premières vues', v: 'bientôt', s: 'comptées jour par jour', href: `${base}/statistiques` },
+      ]
+    : [
+        kind === 'cleaner'
+          ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : 'colle un lien de planning', href: `${base}/planning` }
+          : { k: 'Vues, 7 jours', v: String(v.last7), s: v.prev7 > 0 ? `${v.prev7} la semaine d’avant` : 'sur ta fiche', href: `${base}/statistiques` },
+        { k: 'Demandes ce mois', v: String(duMois), s: nouvelles > 0 ? `${nouvelles} à traiter` : 'rien à traiter', href: `${base}/demandes` },
+        acceptes.length > 0
+          ? { k: 'Devis acceptés', v: eur(acceptes.reduce((a, d) => a + d.total, 0)), s: `${acceptes.length} devis`, href: `${base}/devis` }
+          : kind === 'cleaner'
+            ? { k: 'Vues de ta fiche', v: String(v.last7), s: 'sur 7 jours', href: `${base}/statistiques` }
+            : { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base },
+      ]
+
+  const heroStep = planningVide ? { href: `${base}/planning`, label: 'Coller un lien de planning' }
+    : todo.length ? { href: `${base}#${jauge.next?.anchor ?? ''}`, label: 'Compléter ma fiche' }
+    : null
+
+  // ── Cartes ──
+  let i = 1
+  const card = (area: string) => ({ className: `hh-c pa-${area}`, style: { ['--i' as string]: i++ } })
+
+  const fichePart = (
+    <section {...card('fiche')}>
+      <Lab>{todo.length ? `Compléter ma fiche · ${todo.length} étape${pl(todo.length)}` : 'Ma fiche'}</Lab>
+      {isNew && todo.length > 0 ? (
+        <div className="hh-list">
+          {done.slice(0, 2).map(p => (
+            <div key={p.key} className="hh-row hh-done"><span className="hh-ic ok"><Check size={14} weight="bold" /></span><span className="hh-tx">{p.label}</span></div>
+          ))}
+          {todo.slice(0, 3).map((p, k) => (
+            <Link key={p.key} href={`${base}#${p.anchor}`} prefetch={false} className="hh-row">
+              <span className={`hh-ic${k === 0 ? ' y' : ''}`}>{done.slice(0, 2).length + k + 1}</span>
+              <span className="hh-tx">{p.label}{k === 0 && <small>{p.hint}</small>}</span>
+              {k === 0 && <span className="hh-btn">Ajouter</span>}
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="hh-ring">
+            <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden>
+              <circle cx="38" cy="38" r="32" fill="none" stroke="var(--tile-bg)" strokeWidth="7" />
+              <circle cx="38" cy="38" r="32" fill="none" stroke="var(--accent-text)" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${(201 * jauge.pct) / 100} 201`} transform="rotate(-90 38 38)" />
+            </svg>
+            <div><strong>{jauge.pct} %</strong><span>complète</span></div>
+          </div>
+          <Link href={jauge.next ? `${base}#${jauge.next.anchor}` : base} prefetch={false} className="hh-note hh-int">
+            {jauge.next ? <>Prochaine étape : <b>{jauge.next.label.toLowerCase()}</b>. {jauge.next.hint}</> : 'Tout ce que les hôtes regardent est là.'}
+          </Link>
+        </>
+      )}
+    </section>
+  )
+
+  const demandesPart = (
+    <section {...card('dem')}>
+      <Lab>{contacts.length ? 'Demandes reçues' : 'Décrocher tes premières demandes'}</Lab>
+      {contacts.length > 0 ? (
+        <div className="hh-list">
+          {contacts.slice(0, 3).map(c => (
+            <Link key={c.id} href={`${base}/demandes`} prefetch={false} className="hh-row">
+              <span className={`hh-ic${c.status === 'nouvelle' ? ' y' : ''}`}>{(c.verrouillee ? c.apercu?.ville : c.contact_name)?.trim().charAt(0).toUpperCase() || 'H'}</span>
+              <span className="hh-tx">
+                {c.verrouillee ? `${c.apercu?.besoin ?? 'Demande'}${c.apercu?.ville ? ` · ${c.apercu.ville}` : ''}` : c.contact_name || 'Un hôte'}
+                <small>{shortDay(c.created_at)} · {c.verrouillee ? 'à débloquer' : STATUT[c.status] ?? c.status}</small>
+              </span>
+              <span className="hh-btn">{c.status === 'nouvelle' ? 'Répondre' : 'Voir'}</span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p className="hh-note">Pas encore de demande : c&apos;est normal les premières semaines. Voici de quoi aller chercher la première.</p>
+          <div className="hh-list">
+            <Link href={`${base}/trouver-des-clients`} prefetch={false} className="hh-row">
+              <span className="hh-ic y">1</span>
+              <span className="hh-tx">Publie dans les groupes Facebook<small>{groupCount > 0 ? `${groupCount} groupes, messages prêts à copier` : 'messages prêts à copier'}</small></span>
+              <span className="hh-btn">Voir</span>
+            </Link>
+            <Link href={`${base}#partager`} prefetch={false} className="hh-row">
+              <span className="hh-ic">2</span>
+              <span className="hh-tx">Envoie ta fiche aux hôtes que tu connais<small>WhatsApp, e-mail ou lien à copier</small></span>
+              <span className="hh-btn">Partager</span>
+            </Link>
+            <Link href={`${base}#partager`} prefetch={false} className="hh-row">
+              <span className="hh-ic">3</span>
+              <span className="hh-tx">Mets le badge Guidhôte sur ton site<small>il mène à ta fiche et à tes avis</small></span>
+              <span className="hh-btn">Copier</span>
+            </Link>
+          </div>
+        </>
+      )}
+    </section>
+  )
+
+  const avisPart = (
+    <section {...card('avis')}>
+      <Lab>Avis</Lab>
+      {note ? (
+        <>
+          <div className="hh-big">{noteFr(note.moyenne)}<small><span className="hh-stars">★★★★★</span> {note.nombre} avis</small></div>
+          {publies.find(a => a.commentaire) && (
+            <>
+              <p className="hh-quote">« {String(publies.find(a => a.commentaire)!.commentaire).slice(0, 140)} »</p>
+            </>
+          )}
+          <Link href={`${base}/avis`} prefetch={false} className="hh-cta l hh-int">Voir mes avis</Link>
+        </>
+      ) : (
+        <>
+          <div className="hh-ct">Ton premier avis arrive après ta première mission</div>
+          <p className="hh-note">Après une mission obtenue par une demande d&apos;hôte, je demande son avis à l&apos;hôte. Pour décrocher cette première mission, partage ta fiche :</p>
+          {shareUrl ? <ShareFiche url={shareUrl} /> : <p className="hh-note">Ton lien s&apos;affichera ici dès que ta fiche sera en ligne.</p>}
+        </>
+      )}
+    </section>
+  )
+
+  const vuesPart = (
+    <section {...card('vis')}>
+      <Lab>Qui voit ta fiche · 14 jours</Lab>
+      <div className="hh-big">{vues14}<small>vue{pl(vues14)}</small></div>
+      <ViewsColumns days={v.days} />
+      <Link href={`${base}/statistiques`} prefetch={false} className="hh-note hh-int">Voir d&apos;où ils viennent <ArrowRight size={12} weight="bold" /></Link>
+    </section>
+  )
+
+  const devisPart = (
+    <section {...card('devis')}>
+      <Lab>Mes devis</Lab>
+      {docs.length > 0 ? (
+        <>
+          <div className="hh-big">{docs.length}<small>devis</small></div>
+          <p className="hh-note">{acceptes.length} accepté{pl(acceptes.length)}, {attente.length} en attente</p>
+          <Link href={`${base}/devis`} prefetch={false} className="hh-cta l hh-int">Voir mes devis</Link>
+        </>
+      ) : (
+        <>
+          <div className="hh-ct">Ton premier devis en 2 minutes</div>
+          <p className="hh-note">Envoyé par lien, le client l&apos;accepte en ligne.</p>
+          <Link href={`${base}/devis/nouveau`} prefetch={false} className="hh-cta l hh-int">Créer un devis</Link>
+        </>
+      )}
+    </section>
+  )
+
+  const clientsPart = (
+    <Link href={`${base}/trouver-des-clients`} prefetch={false} {...card('clients')}>
+      <Lab>Trouver des clients</Lab>
+      <div className="hh-ct">{groupCount > 0 ? `${groupCount} groupes à explorer` : 'Les groupes d’hôtes'}</div>
+      <p className="hh-note">Des messages prêts à copier, avec le lien de ta fiche.</p>
+      <span className="hh-cta l">Publier <ArrowUpRight size={13} weight="bold" /></span>
+    </Link>
+  )
+
+  return (
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
+      <InlineStyle css={HH_CSS} />
+      <div className={`hh-grid pa-grid ${kind === 'cleaner' ? 'pa-menage' : 'pa-pro'}${isNew ? ' pa-new' : ''}`}>
+        <section className="hh-c hh-hero pa-hero" style={{ ['--i' as string]: 0 }}>
+          <div className="hh-hero-top">
+            <div className="hh-date">{dateLabel}</div>
+            <h1 className="hh-h1">{isNew ? 'Bienvenue' : 'Bonjour'}{prenom ? <> <em>{prenom}</em></> : null}</h1>
+            {isNew
+              ? <p className="hh-lead">{kind === 'cleaner'
+                  ? 'Ici, tes ménages s’organisent tout seuls : colle le lien de planning d’un hôte et tu vois les départs de ses logements, sans rien recopier.'
+                  : `${online ? 'Ta fiche est en ligne dans l’annuaire. ' : ''}Plus elle est complète, plus les hôtes te contactent.`}</p>
+              : live && <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{live}</span></div>}
+          </div>
+          <div className="hh-hero-bottom">
+            <div className="hh-hstats">
+              {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
+            </div>
+            <Link href={base} prefetch={false} className="hh-goal">Ta fiche est complète à {jauge.pct} %<span className="hh-bar"><i style={{ width: `${jauge.pct}%` }} /></span></Link>
+            {isNew && heroStep && <Link href={heroStep.href} prefetch={false} className="hh-cta y" style={{ marginTop: 16 }}>{heroStep.label} <ArrowRight size={14} weight="bold" /></Link>}
+          </div>
+        </section>
+
+        {kind === 'cleaner' ? (
+          <>
+            <section {...card('today')}>
+              <Lab>Aujourd&apos;hui</Lab>
+              {todaySlots.length > 0 ? (
+                <div className="hh-tl">
+                  {todaySlots.slice(0, 5).map(s => (
+                    <Link key={s.id} href={`${base}/planning`} prefetch={false} className={s.done ? 'done' : s.id === nextSlot?.id ? 'now' : undefined}>
+                      <b>{heureFr(s.start)} · {s.logement}</b> · {s.client}
+                      <small>{s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : `Jusqu’à ${heureFr(s.end)}`}{s.adresse ? ` · ${s.adresse}` : ''}</small>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div className="hh-ct">{planningVide ? 'Ton planning se remplit tout seul' : 'Pas de ménage aujourd’hui'}</div>
+                  <p className="hh-note">{planningVide ? 'Demande à un hôte son lien de planning ménage et colle-le : ses départs s’affichent ici, à la bonne heure.' : 'Les prochains départs sont dans ta semaine.'}</p>
+                  <Link href={`${base}/planning`} prefetch={false} className="hh-cta l hh-int">{planningVide ? 'Coller un lien de planning' : 'Ouvrir Mes ménages'}</Link>
+                </>
+              )}
+            </section>
+            {!planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
+            {demandesPart}
+            {isNew ? <>{fichePart}{avisPart}</> : <>{avisPart}{fichePart}{vuesPart}{devisPart}{clientsPart}</>}
+          </>
+        ) : isNew ? (
+          <>{fichePart}{demandesPart}{avisPart}</>
+        ) : (
+          <>{demandesPart}{fichePart}{avisPart}{vuesPart}{devisPart}{clientsPart}</>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Lab({ children }: { children: React.ReactNode }) {
+  return <div className="hh-lab">{children}</div>
+}
+
+function WeekAgenda({ slots, today, href, i }: { slots: ProWeekSlot[]; today: string; href: string; i: number }) {
+  const days = Array.from({ length: 7 }, (_, k) => addDaysIso(today, k))
+  return (
+    <section className="hh-c pa-week" style={{ ['--i' as string]: i }}>
+      <Lab>Ma semaine · {slots.length} ménage{pl(slots.length)}</Lab>
+      <div className="hh-agenda">
+        <div />
+        {days.map(d => {
+          const dt = new Date(`${d}T12:00:00Z`)
+          return <div key={d} className={`hh-gh${d === today ? ' on' : ''}`}>{dt.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}<b>{dt.getUTCDate()}</b></div>
+        })}
+        <div className="hh-hours">{[9, 11, 13, 15, 17, 19].map(h => <span key={h} style={{ top: `${((h - 8) / 12) * 100}%` }}>{h} h</span>)}</div>
+        {days.map(d => {
+          const mine = slots.filter(s => s.date === d)
+          return (
+            <div key={d} className={`hh-acol${d === today ? ' on' : ''}`}>
+              {mine.length === 0 && <span className="libre">libre</span>}
+              {mine.map((s, k) => {
+                const p = agendaPos(s.start, s.end)
+                // Deux ménages à la même heure : côte à côte
+                const same = mine.filter(x => x.start === s.start)
+                const w = 100 / same.length
+                return (
+                  <Link key={s.id} href={href} prefetch={false}
+                    className={`hh-blk${s.done ? ' done' : s.sameDay ? ' tight' : ''}`}
+                    style={{ top: `${p.top}%`, height: `${p.height}%`, left: `${same.indexOf(s) * w}%`, width: `${w}%`, animationDelay: `${0.5 + k * 0.05}s` }}
+                    title={`${heureFr(s.start)} · ${s.logement} · ${s.client}${s.adresse ? ` · ${s.adresse}` : ''}`}>
+                    <b>{heureFr(s.start)}</b>{s.logement}
+                  </Link>
+                )
+              })}
+            </div>
+          )
+        })}
+      </div>
+      <div className="hh-legend">
+        <span style={{ ['--c' as string]: '#7FB3A3' }}>fait</span>
+        <span style={{ ['--c' as string]: '#004C3F' }}>à faire</span>
+        <span style={{ ['--c' as string]: '#E0A800' }}>arrivée le jour même</span>
+      </div>
+    </section>
+  )
+}

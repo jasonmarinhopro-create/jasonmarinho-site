@@ -439,6 +439,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
     // "Ma fiche" reste active sur /demandes (les 2 items allumes).
     '/dashboard/ma-fiche-photographe',
     // Bas du menu des pros (06/12/2026) : Parrainage et Mes avis
+    ...KINDS.map(k => `${METIERS[k].espace}/accueil`),
     ...KINDS.flatMap(k => [`${METIERS[k].espace}/parrainage`, `${METIERS[k].espace}/avis`]),
     '/dashboard/ma-fiche-photographe/demandes',
     '/dashboard/ma-fiche-photographe/clients',
@@ -702,6 +703,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
               const veille = true
               const groups: Array<{ label: string; items: React.ReactNode }> = [
                 ...(proRole === 'cleaner' ? [{ label: 'Au quotidien', items: <NavItem href={`${base}/planning`} label="Mes ménages" Icon={CalendarCheck} /> }] : []),
+                { label: '', items: <NavItem href={`${base}/accueil`} label="Accueil" Icon={HouseSimple} /> },
                 { label: 'Ma vitrine', items: <>
                   <NavItem href={base} label="Ma fiche" Icon={PRO_ICONS[proRole]} />
                   <NavItem href={`${base}/statistiques`} label="Mes statistiques" Icon={PresentationChart} />
@@ -721,7 +723,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                 <div>
                   {groups.map(g => (
                     <div key={g.label}>
-                      {!collapsed && <div style={styles.sectionLabel}>{g.label}</div>}
+                      {!collapsed && g.label && <div style={styles.sectionLabel}>{g.label}</div>}
                       <div style={styles.navSection}>{g.items}</div>
                     </div>
                   ))}

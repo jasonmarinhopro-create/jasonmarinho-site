@@ -87,8 +87,8 @@ export async function getPostLoginPathAction(): Promise<string> {
     const hasCleaner = !!cl
 
     // Si le user n'a qu'un seul espace pro et pas de logements → direct
-    if (!hasLogements && hasPhoto && !hasCleaner) return '/dashboard/ma-fiche-photographe'
-    if (!hasLogements && hasCleaner && !hasPhoto) return '/dashboard/ma-fiche-menage'
+    if (!hasLogements && hasPhoto && !hasCleaner) return '/dashboard/ma-fiche-photographe/accueil'
+    if (!hasLogements && hasCleaner && !hasPhoto) return '/dashboard/ma-fiche-menage/accueil'
     // Sinon (hôte, ou multi-espaces) → dashboard hôte par défaut
     return '/dashboard'
   } catch {
