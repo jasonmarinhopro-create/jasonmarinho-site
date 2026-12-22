@@ -69,6 +69,8 @@ async function rest(pathq, init = {}) {
 // adresse. À la même adresse, navigateurs et réseaux gardaient l'ancienne image
 // en cache (cache-control d'un an), Jason voyait encore l'ancien surlignage.
 const RUN = Date.now().toString(36)
+// Shorts YouTube : à passer à true une fois l'audit Google accepté (22/12/2026)
+const YOUTUBE_ACTIF = false
 /** Cibles d'une publication ; sans la colonne options (migration 221 pas encore passée), sans elle. */
 async function insertTargets(rows) {
   try { return await rest('social_post_targets', { method: 'POST', body: JSON.stringify(rows) }) } catch (err) {
@@ -137,7 +139,9 @@ async function publishOne(file) {
     { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram, options: null },
   ])
   // YouTube (22/12/2026) : le Reel part aussi en Short sur la chaîne, si elle est connectée
-  if (spec.format === 'reel') {
+  // En pause tant que Google n'a pas validé le projet (audit des services d'API YouTube) :
+  // avant l'audit, les vidéos envoyées par l'API restent privées et verrouillées.
+  if (spec.format === 'reel' && YOUTUBE_ACTIF) {
     const yt = await rest('social_accounts?select=id&platform=eq.youtube&status=eq.active').catch(() => [])
     if (yt.length) {
       const desc = [String(spec.legende).trim(), spec.lien ? `À lire : ${spec.lien}` : '', '#Shorts #locationcourteduree #airbnb'].filter(Boolean).join('\n\n')

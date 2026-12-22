@@ -114,7 +114,8 @@ export const SPACES: Record<Space, {
     audience: 'Les hôtes et futurs hôtes qui cherchent une réponse en vidéo (taxe de séjour, ménage, annonce, réglementation).',
     measure: 'Les vues et les abonnés de la chaîne, puis les visites du site venues de YouTube.',
     consignes: [
-      'Chaque Reel de la semaine part aussi en Short sur la chaîne, à la même heure.',
+      'En pause jusqu’à l’accord de Google (audit des services d’API YouTube) : sans lui, les vidéos envoyées restent privées et verrouillées.',
+      'Ensuite, chaque Reel de la semaine partira aussi en Short sur la chaîne, à la même heure.',
       'Titre tiré de la première ligne, description avec le lien du site (non cliquable dans un Short) et #Shorts.',
       'Tant que Google n’a pas validé le projet, les vidéos envoyées restent privées.',
       'Plus tard : des vidéos longues pratiques, où le lien de la description est cliquable.',
