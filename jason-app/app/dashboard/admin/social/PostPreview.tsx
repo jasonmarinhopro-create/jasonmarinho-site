@@ -8,6 +8,8 @@
 import { useEffect, useState } from 'react'
 import { X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
+import { estGuide } from '@/lib/social/autopilot'
+import { isYouTubeId } from '@/lib/social/youtube'
 import { PLATFORM_META } from './constants'
 import type { SocialPostRow } from './SocialAdmin'
 
@@ -28,7 +30,12 @@ export default function PostPreview({ post, onClose }: { post: SocialPostRow; on
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [onClose])
   const when = post.scheduled_at ? new Date(post.scheduled_at).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : 'sans date'
-  const media = post.media_urls
+  // Guide YouTube : la vidéo se lit ici, sa couverture sert d'affiche
+  const guide = estGuide(post.media_urls)
+  const affiche = post.media_urls.find(u => !isVideo(u))
+  const media = guide && post.media_urls.some(isVideo) ? post.media_urls.filter(isVideo) : post.media_urls
+  const yt = post.targets.find(t => t.platform === 'youtube' && t.status === 'published' && isYouTubeId(t.external_post_id))?.external_post_id
+  const attend = guide && post.status === 'scheduled'
   const cur = tabs[Math.min(tab, tabs.length - 1)]
 
   return (
@@ -38,7 +45,7 @@ export default function PostPreview({ post, onClose }: { post: SocialPostRow; on
         <div className="pp-head">
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{when.charAt(0).toUpperCase() + when.slice(1)}</div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{stories && !texts.length ? 'Stories' : 'Publication'}{media.length > 1 ? ` · ${media.length} visuels` : ''}</div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{stories && !texts.length ? 'Stories' : guide ? 'Guide YouTube' : 'Publication'}{media.length > 1 ? ` · ${media.length} visuels` : ''}</div>
           </div>
           <button type="button" className="pp-x" onClick={onClose} aria-label="Fermer"><X size={18} /></button>
         </div>
@@ -46,7 +53,7 @@ export default function PostPreview({ post, onClose }: { post: SocialPostRow; on
         {media.length > 0 && (
           <div className="pp-media">
             {media.map((u, i) => isVideo(u)
-              ? <video key={i} src={u} controls playsInline preload="metadata" />
+              ? <video key={i} src={u} poster={affiche} controls playsInline preload="metadata" />
               // eslint-disable-next-line @next/next/no-img-element
               : <img key={i} src={u} alt={`Visuel ${i + 1}`} loading="lazy" />)}
           </div>
@@ -62,10 +69,11 @@ export default function PostPreview({ post, onClose }: { post: SocialPostRow; on
                 })}
               </div>
             )}
-            <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{PLATFORM_META[cur.platform]?.label ?? cur.platform} · {STATUS[cur.status] ?? cur.status}{cur.error ? ` · ${cur.error}` : ''}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{PLATFORM_META[cur.platform]?.label ?? cur.platform} · {attend ? 'Déjà chez YouTube, sort à l’heure prévue' : STATUS[cur.status] ?? cur.status}{cur.error ? ` · ${cur.error}` : ''}</div>
             <p className="pp-body">{cur.text}</p>
           </div>
         )}
+        {yt && <a href={attend ? `https://studio.youtube.com/video/${yt}/edit` : `https://youtu.be/${yt}`} target="_blank" rel="noopener" style={{ alignSelf: 'flex-start', fontSize: 13.5, fontWeight: 600, color: 'var(--accent-text)' }}>{attend ? 'Ouvrir dans YouTube Studio' : 'Voir sur YouTube'}</a>}
         <p className="pp-note">Une retouche ? Demande-la à Claude dans la conversation, avant l’heure de départ.</p>
       </div>
     </div>

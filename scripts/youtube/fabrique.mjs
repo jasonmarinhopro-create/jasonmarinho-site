@@ -91,7 +91,7 @@ async function publier(slug, dir) {
   try {
     const j = async (t, b) => (await api(`/rest/v1/${t}`, { method: 'POST', headers: { 'content-type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(b) }, 1)).json()
     const [admin] = await (await api('/rest/v1/profiles?select=id&role=eq.admin&limit=1')).json()
-    const [post] = await j('social_posts', { created_by: admin.id, body: v.titre, media_urls: [thumb_url], platforms: ['youtube'], scheduled_at: v.publication, status: 'scheduled' })
+    const [post] = await j('social_posts', { created_by: admin.id, body: v.titre, media_urls: [video_url, thumb_url], platforms: ['youtube'], scheduled_at: v.publication, status: 'scheduled' })
     await j('social_post_targets', { post_id: post.id, platform: 'youtube', status: 'published', external_post_id: id, published_at: v.publication })
   } catch (e) { console.log(`::warning title=Suivi admin::${e.message}`) }
   console.log('programmée')

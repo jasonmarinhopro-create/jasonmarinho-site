@@ -17,7 +17,7 @@ export type SpaceTab = 'stats' | 'publications' | 'comments' | 'consignes' | 'ep
 
 export function spaceTabs(space: Space): Array<[SpaceTab, string, typeof ChartBar]> {
   if (space === 'pinterest') return [['epingles', 'Épingles', PushPin], ['consignes', 'Consignes', ListChecks]]
-  if (space === 'youtube') return [['videos', 'Vidéos', FilmSlate], ['voix', 'Ma voix', Microphone], ['stats', 'Statistiques', ChartBar], ['publications', 'Shorts', Rows], ['topos', 'Comprendre', Lightbulb], ['consignes', 'Consignes', ListChecks]]
+  if (space === 'youtube') return [['videos', 'Vidéos', FilmSlate], ['voix', 'Ma voix', Microphone], ['stats', 'Statistiques', ChartBar], ['publications', 'Publications', Rows], ['topos', 'Comprendre', Lightbulb], ['consignes', 'Consignes', ListChecks]]
   return [['stats', 'Statistiques', ChartBar], ['publications', 'Publications', Rows], ['comments', 'Commentaires', ChatsCircle], ['consignes', 'Consignes', ListChecks]]
 }
 

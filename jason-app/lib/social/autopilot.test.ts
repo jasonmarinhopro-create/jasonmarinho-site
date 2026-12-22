@@ -24,3 +24,16 @@ describe('pilote automatique des réseaux', () => {
     expect(res[1]).toMatchObject({ posts: 1, likes: 7, comments: 1, perPost: 8 })
   })
 })
+
+describe('YouTube dans l’agenda', () => {
+  it('distingue un Reel, un Short seul, un guide et des stories', async () => {
+    const { kindOf, estGuide, dejaSorti } = await import('./autopilot')
+    expect(kindOf({ platforms: ['facebook', 'instagram', 'youtube'] })).toBe('meta')
+    expect(kindOf({ platforms: ['youtube'] })).toBe('youtube')
+    expect(kindOf({ platforms: ['facebook_story', 'instagram_story'] })).toBe('stories')
+    expect(kindOf({ platforms: ['threads'] })).toBe('threads')
+    expect(estGuide(['https://x/auto/youtube-100-euros-airbnb/abc/video.mp4'])).toBe(true)
+    expect(estGuide(['https://x/auto/2026-12-22-menage/abc/reel.mp4'])).toBe(false)
+    expect(dejaSorti('2026-12-23T17:00:00Z', Date.parse('2026-12-22T17:00:00Z'))).toBe(false)
+  })
+})

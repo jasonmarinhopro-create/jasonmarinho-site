@@ -13,6 +13,23 @@ export function postFormat(mediaUrls: string[] | null | undefined): PostFormat {
   return m.length ? 'photo' : 'texte'
 }
 
+/** Vidéo longue de la chaîne YouTube (dossier auto/youtube-<slug>/, scripts/youtube/fabrique.mjs). */
+export const estGuide = (mediaUrls: string[] | null | undefined) => (mediaUrls ?? []).some(u => u.includes('/auto/youtube-'))
+
+export type PostKind = 'meta' | 'stories' | 'linkedin' | 'threads' | 'youtube'
+
+/** Famille d'un post pour l'agenda : un Reel qui part aussi en Short reste « meta ». */
+export function kindOf(p: { platforms: string[] }): PostKind {
+  if (p.platforms.includes('linkedin')) return 'linkedin'
+  if (p.platforms.includes('facebook') || p.platforms.includes('instagram')) return 'meta'
+  if (p.platforms.includes('threads')) return 'threads'
+  if (p.platforms.includes('youtube')) return 'youtube'
+  return 'stories'
+}
+
+/** Date passée : un guide déjà chez YouTube mais programmé n'est pas encore sorti. */
+export const dejaSorti = (publishedAt: string | null | undefined, now: number) => !!publishedAt && new Date(publishedAt).getTime() <= now
+
 /** Slug du sujet pour un post de la routine (dossier auto/AAAA-MM-JJ-<slug>/), sinon null. */
 export function autoSlug(mediaUrls: string[] | null | undefined): string | null {
   for (const u of mediaUrls ?? []) {

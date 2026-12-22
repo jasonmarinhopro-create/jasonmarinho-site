@@ -37,7 +37,7 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
 
   const s = useMemo(() => {
     const feed = posts.flatMap(p => p.targets.map(t => ({ t, p }))).filter(x => (nets as string[]).includes(x.t.platform))
-    const pub = feed.filter(x => x.t.status === 'published')
+    const pub = feed.filter(x => x.t.status === 'published' && !(x.t.published_at && new Date(x.t.published_at).getTime() > Date.now()))
     const fail = feed.filter(x => x.t.status === 'failed')
     const likes = pub.reduce((n, x) => n + (x.t.like_count ?? 0), 0)
     const comments = pub.reduce((n, x) => n + (x.t.comment_count ?? 0), 0)

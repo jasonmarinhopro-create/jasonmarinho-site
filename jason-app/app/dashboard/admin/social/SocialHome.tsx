@@ -11,9 +11,9 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { CaretRight, CheckCircle, WarningCircle, XCircle, FilmStrip, Images, ImageSquare, FileText, ClockCountdown, Trophy } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { postFormat, coverOf, type PostFormat } from '@/lib/social/autopilot'
+import { postFormat, coverOf, kindOf, estGuide, dejaSorti, type PostFormat, type PostKind } from '@/lib/social/autopilot'
 import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
-import type { PinRow } from '@/lib/social/cm-docs'
+import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
 import type { SocialPostRow, SocialAccountRow } from './SocialAdmin'
 import PostPreview, { PinPreview } from './PostPreview'
@@ -38,8 +38,7 @@ const FORMAT_META: Record<PostFormat, { label: string; Icon: typeof FilmStrip }>
 }
 
 // Créneaux tenus par le community manager (heure de Paris, data/social/CONSIGNES.md), 0 = dimanche
-type Kind = 'meta' | 'stories' | 'linkedin' | 'threads'
-const SLOTS: Array<{ kind: Kind; days: number[]; hour: string; label: string }> = [
+const SLOTS: Array<{ kind: PostKind; days: number[]; hour: string; label: string }> = [
   { kind: 'threads', days: [1, 2, 3, 4, 5], hour: '08:30', label: 'Threads' },
   { kind: 'linkedin', days: [2, 3, 4], hour: '09:00', label: 'LinkedIn' },
   { kind: 'stories', days: [2, 4], hour: '12:00', label: 'Stories' },
@@ -53,12 +52,6 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const firstLine = (b: string) => (b.split('\n').find(l => l.trim()) ?? '').replace(/^Stories\s*:\s*/, '').split(' / ')[0]
 const PIN_IMG = (slug: string) => `https://guidhote.fr/img/pinterest/${slug}.jpg`
 
-export function kindOf(p: { platforms: string[] }): Kind {
-  if (p.platforms.includes('linkedin')) return 'linkedin'
-  if (p.platforms.includes('threads') && !p.platforms.includes('facebook')) return 'threads'
-  if (!p.platforms.includes('facebook') && !p.platforms.includes('instagram')) return 'stories'
-  return 'meta'
-}
 const isFeed = (p: SocialPostRow) => kindOf(p) !== 'stories'
 
 /** Rendu sobre d'un Markdown simple (titres, puces, paragraphes), sans HTML injecté. */
@@ -107,7 +100,7 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
     return { week: out.filter(p => new Date(`${p.day}T12:00:00`).getTime() >= monday).length, reactions: null, views: null, comments: null, answered: true, visits: v30, total: out.length, planned: pins.length - out.length }
   }
   const pub = posts.flatMap(p => p.targets.map(t => ({ p, t })))
-    .filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && x.t.published_at)
+    .filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && dejaSorti(x.t.published_at, now.getTime()))
   const feedWeek = new Set(pub.filter(x => isFeed(x.p) && new Date(x.t.published_at!).getTime() >= monday).map(x => x.p.id))
   const recent = pub.filter(x => new Date(x.t.published_at!).getTime() > monthAgo)
   const coms = comments.filter(c => (cfg.networks as string[]).includes(c.platform) && new Date(c.created_at).getTime() > monthAgo)
@@ -121,13 +114,14 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
   }
 }
 
-export default function SocialHome({ posts, comments, accounts, report, visits, pins, onOpen }: {
+export default function SocialHome({ posts, comments, accounts, report, visits, pins, videos, onOpen }: {
   posts: SocialPostRow[]
   comments: SocialCommentRow[]
   accounts: SocialAccountRow[]
   report: { date: string; text: string } | null
   visits: VisitRow[]
   pins: PinRow[]
+  videos: VideoRow[]
   onOpen: (s: Space) => void
 }) {
   // Dates et heures de Paris : calculées dans le navigateur seulement (sinon écart serveur / client)
@@ -143,6 +137,10 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
   const todayPosts = posts.filter(p => p.scheduled_at && parisDay(new Date(p.scheduled_at)) === today && p.status !== 'draft')
     .sort((a, b) => a.scheduled_at!.localeCompare(b.scheduled_at!))
   const todayPin = pins.find(p => p.day === today)
+  // Guides YouTube du programme pas encore envoyés à la chaîne
+  const guides = videos.filter(v => v.date && !v.youtube_id && v.etat !== 'attente' && v.date >= today).sort((a, b) => a.date!.localeCompare(b.date!))
+  const horizon = now ? parisDay(new Date(now.getTime() + 6 * 86_400_000)) : ''
+  const guideApres = now ? guides.find(v => v.date! > horizon) : undefined
   const days = now ? Array.from({ length: 6 }, (_, i) => new Date(now.getTime() + (i + 1) * 86_400_000)) : []
   const scheduled = posts.filter(p => p.status === 'scheduled' && p.scheduled_at)
 
@@ -245,6 +243,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
               const items = scheduled.filter(p => parisDay(new Date(p.scheduled_at!)) === key).sort((a, b) => a.scheduled_at!.localeCompare(b.scheduled_at!))
               const free = SLOTS.filter(sl => sl.days.includes(dow) && !items.some(p => kindOf(p) === sl.kind))
               const pin = pins.find(p => p.day === key)
+              const guide = guides.find(v => v.date === key)
               return (
                 <li key={key} className="sh-day">
                   <div className="sh-date">
@@ -269,13 +268,15 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                         {free.map(sl => <span key={sl.kind} className="sh-free"><ClockCountdown size={13} /><strong>{hourLabel(sl.hour)}</strong> {sl.label}, préparé la veille</span>)}
                       </div>
                     )}
-                    {items.length === 0 && free.length === 0 && !pin && <span style={st.small}>Rien de prévu</span>}
+                    {guide && <div className="sh-frees"><span className="sh-free"><ClockCountdown size={13} /><strong>18 h</strong> Guide YouTube en préparation : {guide.titre}</span></div>}
+                    {items.length === 0 && free.length === 0 && !pin && !guide && <span style={st.small}>Rien de prévu</span>}
                   </div>
                 </li>
               )
             })}
           </ol>
         )}
+        {guideApres && <p style={st.small}>Prochain guide YouTube : {new Date(`${guideApres.date}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })} à 18 h, « {guideApres.titre} »</p>}
       </section>
 
       <WeekReport posts={posts} visits={visits} pins={pins} report={report} now={now} full={fullReport} onToggle={() => setFullReport(x => !x)} onOpen={setPreview} />
@@ -293,7 +294,7 @@ function Nets({ list, sub }: { list: string[]; sub: string }) {
 }
 
 const netsOf = (p: SocialPostRow) => [...new Set(p.platforms.map(networkOf).filter((x): x is Network => !!x))]
-const subOf = (p: SocialPostRow) => kindOf(p) === 'stories' ? `Stories · ${p.media_urls.length} écran${p.media_urls.length > 1 ? 's' : ''}` : FORMAT_META[postFormat(p.media_urls)].label
+const subOf = (p: SocialPostRow) => kindOf(p) === 'stories' ? `Stories · ${p.media_urls.length} écran${p.media_urls.length > 1 ? 's' : ''}` : estGuide(p.media_urls) ? 'Guide YouTube' : kindOf(p) === 'youtube' ? 'Short' : FORMAT_META[postFormat(p.media_urls)].label
 
 function statusPill(p: SocialPostRow) {
   const t = hourLabel(parisTime(p.scheduled_at!))
@@ -338,7 +339,7 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle, onOpen }
     const cfg = SPACES[space]
     const v = visits.filter(x => cfg.utm.includes(x.source) && new Date(x.at).getTime() > since).length
     if (space === 'pinterest') return { space, posts: pins.filter(p => p.day <= today && !p.projected && new Date(`${p.day}T12:00:00`).getTime() > since).length, reactions: null as number | null, visits: v }
-    const pub = posts.flatMap(p => p.targets.map(t => ({ p, t }))).filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && x.t.published_at && new Date(x.t.published_at).getTime() > since)
+    const pub = posts.flatMap(p => p.targets.map(t => ({ p, t }))).filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && dejaSorti(x.t.published_at, now?.getTime() ?? 0) && new Date(x.t.published_at!).getTime() > since)
     return { space, posts: new Set(pub.filter(x => isFeed(x.p)).map(x => x.p.id)).size, reactions: pub.reduce((n, x) => n + (x.t.like_count ?? 0) + (x.t.comment_count ?? 0), 0), visits: v }
   })
   const best = posts

@@ -31,7 +31,7 @@ export const NETWORK_RHYTHM: Record<Network, string> = {
   instagram: '4 posts par semaine à 18 h, stories le mardi et le jeudi',
   threads: 'Un post écrit pour Threads chaque jour de semaine à 8 h 30, pour lancer la conversation',
   linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
-  youtube: 'Les Reels en Shorts, 2 par semaine',
+  youtube: '1 guide et 2 Shorts par semaine',
 }
 export const networkOf = (platform: string): Network | null =>
   platform === 'facebook_story' ? 'facebook' : platform === 'instagram_story' ? 'instagram'
@@ -108,7 +108,7 @@ export const SPACES: Record<Space, {
   },
   youtube: {
     label: 'YouTube', icons: ['youtube'], networks: ['youtube'], utm: ['youtube'],
-    connect: null, perWeek: 2, unit: 'Shorts', short: '2 Shorts par semaine',
+    connect: null, perWeek: 3, unit: 'vidéos', short: '1 guide et 2 Shorts par semaine',
     rhythm: 'Un guide par semaine le jeudi à 18 h, et 2 Shorts tirés des Reels',
     objective: 'Répondre en vidéo à la question qu’un hôte tape dans YouTube ou Google.',
     audience: 'Celui qui se lance ou débute, seul devant une question précise : combien il me reste, comment je déclare, qu’est-ce que j’ai le droit de faire.',

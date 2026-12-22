@@ -16,6 +16,8 @@ import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
 import SocialVoix, { usePrises } from './SocialVoix'
+import PostPreview from './PostPreview'
+import { estGuide } from '@/lib/social/autopilot'
 import SocialComprendre from './SocialComprendre'
 import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, spaceTabs, type SpaceTab } from './SocialSpace'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
@@ -402,7 +404,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       )}
 
       {!space && (
-        <SocialHome posts={posts} comments={comments} accounts={accounts} report={cmReport} visits={visits} pins={pins} onOpen={openSpace} />
+        <SocialHome posts={posts} comments={comments} accounts={accounts} report={cmReport} visits={visits} pins={pins} videos={videos} onOpen={openSpace} />
       )}
 
       {space && (
@@ -811,6 +813,9 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
   const { confirm, dialog } = useConfirm()
+  const [voir, setVoir] = useState(false)
+  // Vidéo longue déjà envoyée à YouTube avec sa date : elle se gère dans YouTube Studio
+  const guide = estGuide(post.media_urls)
 
   async function run(action: () => Promise<{ error?: string }>) {
     setBusy(true)
@@ -825,9 +830,10 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
   return (
     <div style={s.postRow}>
       {dialog}
+      {voir && <PostPreview post={post} onClose={() => setVoir(false)} />}
       <div style={{ display: 'flex', gap: 10 }}>
         {thumb && (
-          <div style={s.postThumb}>
+          <div style={{ ...s.postThumb, cursor: 'pointer' }} onClick={() => setVoir(true)}>
             <Image src={thumb} alt="" fill sizes="48px" style={{ objectFit: 'cover' }} />
           </div>
         )}
@@ -836,7 +842,8 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
             <p style={{ margin: 0, fontSize: 13.5, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' as const, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const }}>
               {post.body || <em style={{ color: 'var(--text-muted)' }}>(image seule)</em>}
             </p>
-            {post.status === 'scheduled' && (
+            <button type="button" onClick={() => setVoir(true)} style={s.smallBtn}>Voir</button>
+            {post.status === 'scheduled' && !guide && (
               <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
                 {/* Une série de stories se refait par la routine, pas dans le formulaire */}
                 {!post.platforms.every(p => p.endsWith('_story')) && (
@@ -878,7 +885,7 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
                   <span title={t.error ?? undefined} style={{ ...s.targetPill, color: statusColor }}>
                     {meta && <meta.Icon size={12} weight="fill" style={{ color: meta.color }} />}
                     <StatusIcon size={12} weight="fill" />
-                    {story ? 'Story · ' : ''}{TARGET_STATUS_LABEL[t.status] ?? t.status}
+                    {story ? 'Story · ' : ''}{guide && post.status === 'scheduled' ? 'Chez YouTube, sort à l’heure prévue' : TARGET_STATUS_LABEL[t.status] ?? t.status}
                   </span>
                   {t.status === 'pending' && (
                     <button
@@ -889,7 +896,7 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
                       <Check size={11} />
                     </button>
                   )}
-                  {t.status === 'published' && (
+                  {t.status === 'published' && !guide && (
                     <button
                       onClick={() => run(() => onMarkFailed(t.id))} disabled={isDisabled}
                       style={{ ...s.iconBtn, width: 'auto', padding: '0 6px' }}
