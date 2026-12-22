@@ -38,7 +38,12 @@ export function checkReplies(list) {
   if (!Array.isArray(list)) return { ok, errs: ['le fichier doit contenir une liste'] }
   for (const [i, r] of list.entries()) {
     if (!/^[0-9a-f-]{36}$/.test(r?.id ?? '')) { errs.push(`réponse ${i + 1} : id invalide`); continue }
-    if (r.action === 'ignorer') { ok.push({ id: r.id, action: 'ignorer' }); continue }
+    if (r.action === 'ignorer') {
+      // Raison courte (22/12/2026) : affichée dans l'admin, jamais le texte du commentaire
+      const raison = String(r.raison ?? '').trim().slice(0, 120)
+      if (/—/.test(raison) || /\p{Extended_Pictographic}/u.test(raison)) { errs.push(`réponse ${i + 1} : raison sans tiret cadratin ni emoji`); continue }
+      ok.push({ id: r.id, action: 'ignorer', raison: raison || null }); continue
+    }
     const t = String(r.texte ?? '').trim()
     if (r.action !== 'repondre' || !t) errs.push(`réponse ${i + 1} : action « repondre » avec un texte, ou « ignorer »`)
     else if (t.length > 600) errs.push(`réponse ${i + 1} : 600 caractères au plus`)
@@ -83,7 +88,7 @@ export async function appliquer(file) {
   const { ok, errs } = checkReplies(JSON.parse(fs.readFileSync(file, 'utf8')))
   let n = 0
   for (const r of ok) {
-    const patch = r.action === 'ignorer' ? { reply_status: 'ignore' } : { reply_status: 'a_envoyer', reply_text: r.texte }
+    const patch = r.action === 'ignorer' ? { reply_status: 'ignore', reply_error: r.raison ? `Pas de réponse : ${r.raison}` : null } : { reply_status: 'a_envoyer', reply_text: r.texte }
     const res = await rest(`social_comments?id=eq.${r.id}&reply_status=eq.nouveau`, { method: 'PATCH', body: JSON.stringify(patch) })
     n += res?.length ?? 0
   }

@@ -9,7 +9,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { nextDispatchRun } from '@/lib/social/dispatch-time'
-import { createSocialPost, updateSocialPost, retrySocialPost, deleteScheduledPost, disconnectSocialAccount, uploadSocialMedia, refreshPostStats, refreshAllStats, setSocialCadence, markTargetPublished, markTargetFailed } from './actions'
+import { createSocialPost, updateSocialPost, retrySocialPost, deleteScheduledPost, disconnectSocialAccount, uploadSocialMedia, refreshPostStats, refreshAllStats, setSocialCadence, markTargetPublished, markTargetFailed, dismissFailedTargets } from './actions'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import SocialStats from './SocialStats'
 import SocialComments from './SocialComments'
@@ -343,6 +343,12 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
   async function removePost(postId: string) {
     const result = await deleteScheduledPost(postId)
+    router.refresh()
+    return result
+  }
+
+  async function dismissFailed(postId: string) {
+    const result = await dismissFailedTargets(postId)
     router.refresh()
     return result
   }
@@ -741,7 +747,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
               <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Rien de programmé.</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {upcoming.map(post => <PostCard key={post.id} post={post} onRetry={retry} onEdit={startEdit} onRefreshStats={refreshStats} onMarkPublished={markPublished} onMarkFailed={markFailed} onDelete={removePost} disabled={isPending} />)}
+                {upcoming.map(post => <PostCard key={post.id} post={post} onRetry={retry} onEdit={startEdit} onRefreshStats={refreshStats} onMarkPublished={markPublished} onMarkFailed={markFailed} onDelete={removePost} onDismiss={dismissFailed} disabled={isPending} />)}
               </div>
             )}
           </section>
@@ -752,7 +758,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
               <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Aucun post pour le moment.</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 480, overflowY: 'auto' as const }}>
-                {history.map(post => <PostCard key={post.id} post={post} onRetry={retry} onEdit={startEdit} onRefreshStats={refreshStats} onMarkPublished={markPublished} onMarkFailed={markFailed} onDelete={removePost} disabled={isPending} />)}
+                {history.map(post => <PostCard key={post.id} post={post} onRetry={retry} onEdit={startEdit} onRefreshStats={refreshStats} onMarkPublished={markPublished} onMarkFailed={markFailed} onDelete={removePost} onDismiss={dismissFailed} disabled={isPending} />)}
               </div>
             )}
           </section>
@@ -773,7 +779,8 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   )
 }
 
-function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMarkFailed, onDelete, disabled }: {
+function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMarkFailed, onDelete, onDismiss, disabled }: {
+  onDismiss: (id: string) => Promise<{ error?: string }>
   post: SocialPostRow
   onRetry: (id: string) => Promise<{ error?: string }>
   onDelete: (id: string) => Promise<{ error?: string }>
@@ -841,6 +848,14 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
               <button onClick={() => run(() => onRetry(post.id))} disabled={isDisabled} style={s.smallBtn}>
                 <ArrowClockwise size={13} />
                 {busy ? '...' : post.status === 'publishing' ? 'Relancer' : 'Réessayer'}
+              </button>
+            )}
+            {(post.status === 'failed' || post.status === 'partial') && (
+              <button
+                onClick={async () => { if (await confirm({ title: 'Retirer cet échec ?', message: 'Trop tard pour relancer : l’échec disparaît de la liste et des statistiques. Ce qui a été publié sur les autres réseaux reste.', confirmLabel: 'C’est vu' })) run(() => onDismiss(post.id)) }}
+                disabled={isDisabled} style={s.smallBtn} title="Trop tard pour relancer : retirer l’échec"
+              >
+                <Check size={13} /> C’est vu
               </button>
             )}
           </div>

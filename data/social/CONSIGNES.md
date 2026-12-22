@@ -323,7 +323,11 @@ Pour chaque commentaire, décide :
 - **Répondre** (la plupart) : `{ "id": "…", "action": "repondre", "texte": "…" }`
 - **Ignorer** (spam, insulte, emoji seul sans texte, commentaire d'un concurrent,
   réponse entre deux personnes qui ne te concerne pas) :
-  `{ "id": "…", "action": "ignorer" }`
+  `{ "id": "…", "action": "ignorer", "raison": "spam" }`. La raison (120
+  caractères au plus, une catégorie, jamais le texte du commentaire : le
+  fichier est public) s'affiche dans l'admin : « spam », « emoji seul »,
+  « message d'un concurrent », « échange entre deux personnes », « déjà
+  répondu ailleurs ».
 
 Dépose la liste dans `data/social-queue/reponses-AAAA-MM-JJ-HHMM.json` (un
 tableau JSON), commit `feat(social): réponses JJ/MM/AAAA` et push, comme un

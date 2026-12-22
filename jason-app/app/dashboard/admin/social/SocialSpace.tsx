@@ -8,8 +8,8 @@
 import { ArrowLeft, ArrowClockwise, Plus, X, ChartBar, Rows, ChatsCircle, ListChecks, PushPin, CheckCircle, WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import type { PinRow } from '@/lib/social/cm-docs'
-import { PLATFORM_META, SPACES, type Space } from './constants'
-import { SpaceIcons, MiniMd, parisDay, type VisitRow } from './SocialHome'
+import { PLATFORM_META, SPACES, SPACE_WEEK, SPACE_FACTS, type Space } from './constants'
+import { SpaceIcons, parisDay, type VisitRow } from './SocialHome'
 import type { SocialAccountRow } from './SocialAdmin'
 
 export type SpaceTab = 'stats' | 'publications' | 'comments' | 'consignes' | 'epingles'
@@ -79,18 +79,91 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
   )
 }
 
+const DAYS = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.']
+
+/** Sections d'APPRENTISSAGES.md (titres ##) avec leurs puces, pour des cartes lisibles. */
+export function learningSections(md: string): Array<{ title: string; items: string[] }> {
+  const out: Array<{ title: string; items: string[] }> = []
+  for (const block of md.split(/\n(?=##\s)/).slice(1)) {
+    const [head, ...lines] = block.split('\n')
+    const items: string[] = []
+    for (const l of lines) {
+      const m = /^\s*-\s+(.*)$/.exec(l)
+      if (m) items.push(m[1].trim())
+      else if (l.trim() && items.length && /^\s{2,}\S/.test(l)) items[items.length - 1] += ` ${l.trim()}`
+    }
+    out.push({ title: head.replace(/^##\s*/, '').trim(), items: items.map(x => x.replace(/`/g, '')) })
+  }
+  return out.filter(x => x.items.length)
+}
+
+function RichItem({ text }: { text: string }) {
+  // « Sujet : suite » : le sujet en gras
+  const m = /^([^:]{3,40}) : (.*)$/.exec(text.replace(/\*\*/g, ''))
+  return m ? <><b>{m[1]}</b> : {m[2]}</> : <>{text.replace(/\*\*/g, '')}</>
+}
+
 export function SpaceConsignes({ space, learnings }: { space: Space; learnings: string | null }) {
   const cfg = SPACES[space]
+  const week = SPACE_WEEK[space]
+  const facts = SPACE_FACTS[space]
+  const sections = learnings ? learningSections(learnings) : []
   return (
-    <div className="jm-cols2">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <section className="jm-block" style={st.col}>
-        <h2 style={st.title}>Ce que fait le pilote automatique</h2>
-        <ul className="sh-ul">{cfg.consignes.map((c, i) => <li key={i}>{c}</li>)}</ul>
-        <p style={st.note}>Consignes complètes du community manager : data/social/CONSIGNES.md.</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+          <h2 style={st.title}>La semaine type</h2>
+          <span style={st.note}>heure de Paris · préparé la veille par le community manager</span>
+        </div>
+        <div className="sp-week">
+          {DAYS.map((d, k) => {
+            const slots = week.filter(w => w.days.includes(k + 1))
+            return (
+              <div key={d} className={`sp-day${slots.length ? '' : ' empty'}`}>
+                <span className="sp-dname">{d}</span>
+                {slots.length ? slots.map((w, n) => (
+                  <span key={n} className={`sp-slot${w.strong ? ' strong' : ''}`}><b>{w.hour}</b>{w.label}</span>
+                )) : <span className="sp-rest">Repos</span>}
+              </div>
+            )
+          })}
+        </div>
+        {space !== 'pinterest' && <p style={st.note}>Commentaires : relevés deux fois par jour, réponses écrites au passage de 11 h 37 et publiées dans la foulée.</p>}
       </section>
+
+      <div className="jm-cols2">
+        <section className="jm-block" style={st.col}>
+          <h2 style={st.title}>Ce que fait le pilote automatique</h2>
+          <ol className="sp-steps">{cfg.consignes.map((c, i) => <li key={i}><span className="sp-num">{i + 1}</span><span>{c}</span></li>)}</ol>
+        </section>
+        <section className="jm-block" style={st.col}>
+          <h2 style={st.title}>Le savais-tu ?</h2>
+          <div className="sp-facts">
+            {facts.map((f, i) => (
+              <div key={i} className="sp-fact">
+                <p>{f.text}</p>
+                <a href={f.url} target="_blank" rel="noopener">Source : {f.source}</a>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
       <section className="jm-block" style={st.col}>
-        <h2 style={st.title}>Règles du moment</h2>
-        {learnings ? <div style={{ maxHeight: 420, overflowY: 'auto', paddingRight: 4 }}><MiniMd text={learnings} /></div> : <p style={st.note}>Indisponible pour l’instant.</p>}
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
+          <h2 style={st.title}>Ce que j’apprends semaine après semaine</h2>
+          <span style={st.note}>mis à jour chaque dimanche, tous réseaux</span>
+        </div>
+        {sections.length ? (
+          <div className="sp-learn">
+            {sections.map(sec => (
+              <div key={sec.title} className="sp-lcard">
+                <div className="sp-ltitle">{sec.title}</div>
+                <ul className="sh-ul">{sec.items.map((it, i) => <li key={i}><RichItem text={it} /></li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ) : <p style={st.note}>Indisponible pour l’instant.</p>}
       </section>
     </div>
   )
@@ -156,6 +229,27 @@ const CSS = `
 .sp-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--tile-bg);color:var(--text);text-decoration:none}
 .sp-btn:hover{color:var(--accent-text)}
 .sp-pins{display:flex;flex-direction:column;gap:10px}
+.sp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:860px){.sp-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp-day{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--tile-bg);min-height:110px}
+.sp-day.empty{background:transparent;border:1.5px dashed var(--line-soft)}
+.sp-dname{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text-3)}
+.sp-slot{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:var(--panel-bg);font-size:12.5px;color:var(--text-2);line-height:1.3}
+.sp-slot b{font-size:13px;color:var(--accent-text)}
+.sp-slot.strong{background:var(--accent-bg)}
+.sp-slot.strong{color:var(--text)}
+.sp-rest{font-size:12px;color:var(--text-3)}
+.sp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sp-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--tile-bg);font-size:13.5px;line-height:1.5;color:var(--text)}
+.sp-num{width:24px;height:24px;border-radius:50%;background:var(--accent-text);color:var(--panel-bg);font-size:12px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.sp-facts{display:flex;flex-direction:column;gap:10px}
+.sp-fact{padding:14px 16px;border-radius:14px;background:rgba(242,190,61,.14);border-left:4px solid #F2BE3D}
+.sp-fact p{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--text)}
+.sp-fact a{font-size:12px;font-weight:600;color:var(--accent-text)}
+.sp-learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sp-learn{grid-template-columns:minmax(0,1fr)}}
+.sp-lcard{padding:16px 18px;border-radius:14px;background:var(--tile-bg);display:flex;flex-direction:column;gap:10px;min-width:0}
+.sp-ltitle{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-text)}
 .sp-pin{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;background:var(--tile-bg)}
 .sp-pin img{width:54px;height:81px;border-radius:8px;object-fit:cover;flex-shrink:0}
 .sp-head .sh-pill,.sp-accs .sh-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap}

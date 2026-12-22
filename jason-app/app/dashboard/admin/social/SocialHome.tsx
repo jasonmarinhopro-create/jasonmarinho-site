@@ -16,7 +16,7 @@ import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
 import type { PinRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
 import type { SocialPostRow, SocialAccountRow } from './SocialAdmin'
-import PostPreview from './PostPreview'
+import PostPreview, { PinPreview } from './PostPreview'
 
 export interface SocialCommentRow {
   id: string
@@ -133,6 +133,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
   const [now, setNow] = useState<Date | null>(null)
   const [fullReport, setFullReport] = useState(false)
   const [preview, setPreview] = useState<SocialPostRow | null>(null)
+  const [pinPreview, setPinPreview] = useState<PinRow | null>(null)
   useEffect(() => { setNow(new Date()) }, [])
 
   const health = now ? socialHealth(posts, accounts, ['facebook', 'instagram', 'threads', 'linkedin'], now) : null
@@ -148,6 +149,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <InlineStyle css={CSS} />
       {preview && <PostPreview post={preview} onClose={() => setPreview(null)} />}
+      {pinPreview && <PinPreview pin={pinPreview} onClose={() => setPinPreview(null)} />}
 
       <section className="jm-block sh-head">
         <div style={{ minWidth: 0, flex: '1 1 320px' }}>
@@ -216,14 +218,14 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
           <div className="sh-today">
             {todayPosts.map(p => <TodayCard key={p.id} post={p} onOpen={() => setPreview(p)} />)}
             {todayPin && (
-              <div className="sh-tc">
+              <button type="button" className="sh-tc sh-click" onClick={() => setPinPreview(todayPin)} title="Voir l’épingle">
                 <div className="sh-tc-im">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={PIN_IMG(todayPin.slug)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                   <span className={`sh-pill ${todayPin.projected ? 'off' : 'ok'} sh-tc-badge`}>{todayPin.projected ? 'Prévue ce matin' : 'Dans le flux Pinterest'}</span>
                 </div>
                 <div className="sh-tc-bd"><div style={st.itemTitle}>{todayPin.accroche}</div><Nets list={['pinterest']} sub="Épingle" /></div>
-              </div>
+              </button>
             )}
           </div>
         )}
@@ -248,7 +250,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                   <div className="sh-items">
                     {items.map(p => <AgendaItem key={p.id} post={p} onOpen={() => setPreview(p)} />)}
                     {pin && (
-                      <div className="sh-item">
+                      <button type="button" className="sh-item sh-click" onClick={() => setPinPreview(pin)} title="Voir l’épingle">
                         <span className="sh-time">matin</span>
                         <span className="sh-thumb">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -256,7 +258,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                         </span>
                         <div style={{ flex: 1, minWidth: 0 }}><div style={st.itemTitle}>{pin.accroche}</div><Nets list={['pinterest']} sub="Épingle" /></div>
                         <span className="sh-pill off">{pin.projected ? 'Prévue' : 'Planifiée'}</span>
-                      </div>
+                      </button>
                     )}
                     {free.length > 0 && (
                       <div className="sh-frees" title="Préparé la veille par le community manager">
@@ -272,7 +274,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
         )}
       </section>
 
-      <WeekReport posts={posts} visits={visits} pins={pins} report={report} now={now} full={fullReport} onToggle={() => setFullReport(x => !x)} />
+      <WeekReport posts={posts} visits={visits} pins={pins} report={report} now={now} full={fullReport} onToggle={() => setFullReport(x => !x)} onOpen={setPreview} />
     </div>
   )
 }
@@ -323,8 +325,8 @@ function AgendaItem({ post, onOpen }: { post: SocialPostRow; onOpen: () => void 
   )
 }
 
-function WeekReport({ posts, visits, pins, report, now, full, onToggle }: {
-  posts: SocialPostRow[]; visits: VisitRow[]; pins: PinRow[]; report: { date: string; text: string } | null; now: Date | null; full: boolean; onToggle: () => void
+function WeekReport({ posts, visits, pins, report, now, full, onToggle, onOpen }: {
+  posts: SocialPostRow[]; visits: VisitRow[]; pins: PinRow[]; report: { date: string; text: string } | null; now: Date | null; full: boolean; onToggle: () => void; onOpen: (p: SocialPostRow) => void
 }) {
   const since = (now?.getTime() ?? 0) - 7 * 86_400_000
   const today = now ? parisDay(now) : ''
@@ -351,7 +353,7 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle }: {
         <span style={st.small}>{report ? `écrit le ${new Date(`${report.date}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}` : 'le premier arrive dimanche'}</span>
       </div>
       <div className="sh-rp">
-        <div>
+        <div className="sh-rt">
           <div className="sh-h3">Les 7 derniers jours</div>
           <table className="sh-tbl">
             <thead><tr><th>Réseau</th><th>Posts</th><th>Réactions</th><th>Visites</th></tr></thead>
@@ -360,23 +362,26 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle }: {
             ))}</tbody>
           </table>
         </div>
-        <div>
+        <div className="sh-rt">
           <div className="sh-h3">Meilleure publication</div>
           {best ? (
-            <div className="sh-best">
-              {bestCover && <div className="sh-best-im"><Image src={bestCover} alt="" fill sizes="(max-width: 980px) 100vw, 33vw" style={{ objectFit: 'cover' }} /></div>}
-              <div style={{ padding: '10px 12px' }}>
-                <div style={st.itemTitle}><Trophy size={13} weight="fill" style={{ color: '#B7791F', marginRight: 6, verticalAlign: -2 }} />{firstLine(best.p.body)}</div>
-                <Nets list={netsOf(best.p)} sub={`${subOf(best.p)} · ${best.likes} j’aime · ${best.coms} commentaire${best.coms > 1 ? 's' : ''}`} />
-              </div>
-            </div>
-          ) : <p style={st.empty}>Pas encore de réaction cette semaine.</p>}
+            <button type="button" className="sh-best sh-click" onClick={() => onOpen(best.p)} title="Voir la publication">
+              <span className="sh-best-im">{bestCover ? <Image src={bestCover} alt="" fill sizes="120px" style={{ objectFit: 'cover' }} /> : <span className="sh-aa">Aa</span>}</span>
+              <span style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <span style={{ ...st.itemTitle, whiteSpace: 'normal' }}><Trophy size={13} weight="fill" style={{ color: '#B7791F', marginRight: 6, verticalAlign: -2 }} />{firstLine(best.p.body)}</span>
+                <Nets list={netsOf(best.p)} sub={subOf(best.p)} />
+                <span style={{ fontSize: 13, color: 'var(--text)' }}><b>{best.likes}</b> j’aime · <b>{best.coms}</b> commentaire{best.coms > 1 ? 's' : ''}</span>
+              </span>
+            </button>
+          ) : <p style={st.empty}>Pas encore de réaction cette semaine : la meilleure publication apparaîtra ici.</p>}
         </div>
-        <div>
+        <div className="sh-rt">
           <div className="sh-h3">Ce que je change</div>
-          {hl.decisions.length ? <ul className="sh-ul">{hl.decisions.map((d, i) => <li key={i}>{d}</li>)}</ul> : <p style={st.empty}>Rien de nouveau cette semaine.</p>}
-          <div className="sh-h3" style={{ marginTop: 16 }}>Besoin de toi</div>
-          {hl.besoins.length ? <ul className="sh-ul">{hl.besoins.map((d, i) => <li key={i}>{d}</li>)}</ul> : <p style={st.empty}>Rien cette semaine.</p>}
+          {hl.decisions.length ? <ul className="sh-ul">{hl.decisions.map((d, i) => <li key={i}>{d}</li>)}</ul> : <p style={st.empty}>Rien de nouveau : je garde le cap de la semaine dernière.</p>}
+        </div>
+        <div className="sh-rt">
+          <div className="sh-h3">Besoin de toi</div>
+          {hl.besoins.length ? <ul className="sh-ul">{hl.besoins.map((d, i) => <li key={i}>{d}</li>)}</ul> : <p style={st.empty}>Rien cette semaine : tout tourne sans toi.</p>}
         </div>
       </div>
       {report && (
@@ -441,15 +446,16 @@ const CSS = `
 .sh-time{font-size:12.5px;font-weight:700;color:var(--accent-text);font-variant-numeric:tabular-nums;width:52px;flex-shrink:0}
 .sh-thumb{position:relative;width:40px;height:40px;border-radius:9px;overflow:hidden;flex-shrink:0;background:var(--line-soft);display:grid;place-items:center;color:var(--text-3)}
 .sh-aa{display:grid;place-items:center;width:100%;height:100%;background:#0E1A14;color:#fff;font-family:var(--font-fraunces),serif;font-size:14px}
-.sh-rp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
-@media (max-width:1100px){.sh-rp{grid-template-columns:minmax(0,1fr)}}
+.sh-rp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sh-rp{grid-template-columns:minmax(0,1fr)}}
+.sh-rt{background:var(--tile-bg);border-radius:14px;padding:16px 18px;min-width:0}
 .sh-h3{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
 .sh-tbl{width:100%;border-collapse:collapse;font-size:13px;color:var(--text)}
 .sh-tbl th{font-size:12px;font-weight:600;color:var(--text-3);text-align:right;padding:6px 4px}
-.sh-tbl td{padding:8px 4px;border-top:1px solid var(--line-soft);text-align:right}
+.sh-tbl td{padding:7px 4px;border-top:1px solid var(--line-soft);text-align:right}
 .sh-tbl th:first-child,.sh-tbl td:first-child{text-align:left}
-.sh-best{border-radius:12px;overflow:hidden;background:var(--tile-bg)}
-.sh-best-im{position:relative;height:130px}
+.sh-best{display:flex;gap:14px;align-items:center;width:100%;border-radius:12px;background:var(--panel-bg);padding:10px}
+.sh-best-im{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;flex-shrink:0;display:block}
 .sh-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .sh-ul li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:var(--text)}
 .sh-ul li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:#F2BE3D}

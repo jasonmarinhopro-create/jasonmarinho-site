@@ -107,3 +107,41 @@ export const SPACES: Record<Space, {
     ],
   },
 }
+
+// Semaine type et faits sourcés de chaque espace (onglet Consignes, 22/12/2026,
+// Jason : « plus visuel, que je comprenne bien, et apprendre des choses »).
+// jour : 1 = lundi … 7 = dimanche
+export const SPACE_WEEK: Record<Space, Array<{ days: number[]; hour: string; label: string; strong?: boolean }>> = {
+  meta: [
+    { days: [1, 3, 5, 7], hour: '18 h', label: 'Post et ses stories', strong: true },
+    { days: [2, 4, 6], hour: '12 h', label: 'Stories' },
+  ],
+  threads: [
+    { days: [1], hour: '8 h 30', label: 'Question aux hôtes', strong: true },
+    { days: [2], hour: '8 h 30', label: 'Coulisses', strong: true },
+    { days: [3], hour: '8 h 30', label: 'Avis tranché', strong: true },
+    { days: [4], hour: '8 h 30', label: 'Astuce express', strong: true },
+    { days: [5], hour: '8 h 30', label: 'Sondage A ou B', strong: true },
+  ],
+  linkedin: [{ days: [2, 3, 4], hour: '9 h', label: 'Post sourcé', strong: true }],
+  pinterest: [{ days: [1, 2, 3, 4, 5], hour: 'matin', label: 'Épingle', strong: true }],
+}
+
+export const SPACE_FACTS: Record<Space, Array<{ text: string; source: string; url: string }>> = {
+  meta: [
+    { text: 'D’après Adam Mosseri, le patron d’Instagram, trois signaux comptent le plus : le temps de visionnage, les j’aime et les partages en message, rapportés au nombre de personnes touchées.', source: 'Social Media Today', url: 'https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/' },
+    { text: 'Toujours selon lui, le taux de partage en message est ce qui suit le mieux la portée d’une publication : un post qu’on envoie à un ami va plus loin qu’un post qu’on aime.', source: 'Social Media Today', url: 'https://www.socialmediatoday.com/news/instagram-chief-post-share-rates-key-driver-reach/716540/' },
+  ],
+  threads: [
+    { text: 'Sur Threads, les réponses font près de la moitié des vues : participer aux conversations des autres compte autant que publier.', source: 'Social Media Today, d’après Meta', url: 'https://www.socialmediatoday.com/news/meta-shares-tips-grow-threads-presence/730488/' },
+    { text: 'Meta indique que le contenu pensé pour Threads marche mieux que le contenu repris d’un autre réseau, et que ce qui lance une conversation est le plus recommandé.', source: 'Agorapulse, d’après Meta', url: 'https://www.agorapulse.com/blog/instagram/threads-strategy/' },
+  ],
+  linkedin: [
+    { text: 'LinkedIn conseille aux pages entreprise de publier au moins une fois par jour ouvré. Je démarre à 3 posts par semaine, tous sourcés, pour garder la qualité.', source: 'LinkedIn', url: 'https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices1' },
+  ],
+  pinterest: [
+    { text: 'Pinterest conseille le format vertical 2:3 (1000 x 1500 pixels) et un texte court, lisible sur téléphone.', source: 'Pinterest Business', url: 'https://business.pinterest.com/creative-best-practices' },
+    { text: 'En France, l’audience de Pinterest est à 67 % féminine.', source: 'Pinterest Business', url: 'https://business.pinterest.com/fr/audience/' },
+    { text: 'Un flux RSS peut créer jusqu’à 200 épingles par jour, les plus anciennes d’abord : d’où mon flux qui n’en montre qu’une par jour ouvré.', source: 'Aide Pinterest', url: 'https://help.pinterest.com/en-gb/node/1616' },
+  ],
+}

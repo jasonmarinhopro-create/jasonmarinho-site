@@ -75,9 +75,9 @@ export default function PostPreview({ post, onClose }: { post: SocialPostRow; on
 const CSS = `
 .pp-back{position:fixed;inset:0;z-index:1000;background:rgba(14,26,20,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .pp-box{background:var(--panel-bg);border-radius:18px;width:min(760px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.pp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pp-head{flex-shrink:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .pp-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tile-bg);color:var(--text);flex-shrink:0}
-.pp-media{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pp-media{flex-shrink:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .pp-media img,.pp-media video{height:340px;max-width:100%;border-radius:12px;scroll-snap-align:start;flex-shrink:0;background:var(--tile-bg);object-fit:contain}
 .pp-text{display:flex;flex-direction:column;gap:8px}
 .pp-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -87,3 +87,37 @@ const CSS = `
 .pp-note{margin:0;font-size:12.5px;color:var(--text-3)}
 @media (max-width:640px){.pp-media img,.pp-media video{height:260px}}
 `
+
+/** Aperçu d'une épingle Pinterest (image, accroche, article). */
+export function PinPreview({ pin, onClose }: { pin: { slug: string; day: string; accroche: string; sous: string; projected?: boolean }; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  const day = new Date(`${pin.day}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
+  return (
+    <div className="pp-back" role="dialog" aria-modal="true" aria-label="Aperçu de l’épingle" onClick={onClose}>
+      <InlineStyle css={CSS} />
+      <div className="pp-box" style={{ width: 'min(560px,100%)' }} onClick={e => e.stopPropagation()}>
+        <div className="pp-head">
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{day.charAt(0).toUpperCase() + day.slice(1)} · {pin.projected ? 'date prévue' : 'dans le flux Pinterest'}</div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>Épingle Pinterest</div>
+          </div>
+          <button type="button" className="pp-x" onClick={onClose} aria-label="Fermer"><X size={18} /></button>
+        </div>
+        <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`https://guidhote.fr/img/pinterest/${pin.slug}.jpg`} alt="" style={{ width: 220, maxWidth: '100%', aspectRatio: '2 / 3', objectFit: 'cover', borderRadius: 12, background: 'var(--tile-bg)', flexShrink: 0 }} />
+          <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)' }}>{pin.accroche}</div>
+            {pin.sous && <div style={{ fontSize: 14, color: 'var(--text-2)' }}>{pin.sous}</div>}
+            <a href={`https://guidhote.fr/blog/${pin.slug}`} target="_blank" rel="noopener" style={{ alignSelf: 'flex-start', marginTop: 6, fontSize: 13, fontWeight: 600, color: 'var(--accent-text)' }}>Voir l’article</a>
+          </div>
+        </div>
+        <p className="pp-note">{pin.projected ? 'Date prévue : un nouvel article du blog passe devant et décale la suite d’un jour.' : 'Pinterest lit le flux et publie l’épingle dans les 24 heures.'}</p>
+      </div>
+    </div>
+  )
+}

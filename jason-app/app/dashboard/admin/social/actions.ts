@@ -310,3 +310,24 @@ export async function setSocialCadence(input: { weekdays: number[]; timeOfDay: s
     return { error: err instanceof Error ? err.message : 'Erreur inattendue.' }
   }
 }
+
+/**
+ * « C'est vu » sur une publication en échec trop ancienne pour être relancée
+ * (22/12/2026, Jason) : les cibles en échec sont retirées, le reste du post
+ * (réseaux publiés) est gardé. Sans aucune cible publiée, le post est supprimé.
+ */
+export async function dismissFailedTargets(postId: string): Promise<{ success?: boolean; error?: string }> {
+  try {
+    await requireAdmin()
+    const db = adminClient()
+    const { error } = await db.from('social_post_targets').delete().eq('post_id', postId).eq('status', 'failed')
+    if (error) return { error: error.message }
+    const { data: rest } = await db.from('social_post_targets').select('status').eq('post_id', postId)
+    if (!rest?.length) await db.from('social_posts').delete().eq('id', postId).in('status', ['failed', 'partial'])
+    else if (rest.every(t => t.status === 'published')) await db.from('social_posts').update({ status: 'done' }).eq('id', postId)
+    revalidatePath('/dashboard/admin/social')
+    return { success: true }
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : 'Erreur inattendue.' }
+  }
+}

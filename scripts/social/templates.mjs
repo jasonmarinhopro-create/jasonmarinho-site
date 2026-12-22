@@ -128,13 +128,14 @@ ol li>span:first-child{font-size:${f.tall ? 30 : 26}px;font-weight:600;color:#00
 .arrow{width:64px;height:64px;border-radius:50%;background:#0E1A14;color:#F6F5F1;display:grid;place-items:center;font-size:30px}
 /* Fond photo */
 .photo{color:#fff}
-.photo .bg::after{background:linear-gradient(180deg,rgba(8,20,15,.4) 0%,rgba(8,20,15,0) 28%,rgba(8,20,15,.55) 56%,rgba(8,20,15,.94) 100%)}
-.photo .bg.soft::after{background:linear-gradient(180deg,rgba(8,20,15,.7) 0%,rgba(8,20,15,.62) 45%,rgba(8,20,15,.92) 100%)}
+.photo .bg::after{background:linear-gradient(180deg,rgba(8,20,15,.55) 0%,rgba(8,20,15,.3) 26%,rgba(8,20,15,.72) 52%,rgba(8,20,15,.96) 100%)}
+.photo h1,.photo h2,.photo .txt,.photo .sub,.photo li{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.photo .bg.soft::after{background:linear-gradient(180deg,rgba(8,20,15,.8) 0%,rgba(8,20,15,.74) 45%,rgba(8,20,15,.95) 100%)}
 .photo .prog i{background:rgba(255,255,255,.3)}.photo .prog i.on,.photo .prog i b{background:#F2BE3D}
 .photo .kick{color:#F2BE3D}.photo .kick::before{background:#fff}
 .photo .txt,.photo .sub{color:rgba(255,255,255,.88)}
 .photo .num{color:#F2BE3D}
-.photo mark{background:linear-gradient(transparent 60%,rgba(242,190,61,.95) 60%,rgba(242,190,61,.95) 92%,transparent 92%)}
+.photo mark{background:#F2BE3D;color:#0E1A14;padding:0 .14em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
 .photo ol,.photo ol li{border-color:rgba(255,255,255,.22)}.photo ol li>span:first-child{color:#F2BE3D}
 .photo .foot{border-color:rgba(255,255,255,.25)}.photo .arrow{background:#F2BE3D;color:#0E1A14}
 /* Fond vert */
@@ -142,7 +143,7 @@ ol li>span:first-child{font-size:${f.tall ? 30 : 26}px;font-weight:600;color:#00
 .green .prog i{background:rgba(255,255,255,.2)}.green .prog i.on,.green .prog i b{background:#F2BE3D}
 .green .kick{color:#F2BE3D}.green .kick::before{background:#fff}
 .green .sub,.green .txt{color:rgba(255,255,255,.85)}
-.green mark{background:linear-gradient(transparent 60%,rgba(242,190,61,.9) 60%,rgba(242,190,61,.9) 92%,transparent 92%)}
+.green mark{background:#F2BE3D;color:#0E1A14;padding:0 .14em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .green .foot{border-color:rgba(255,255,255,.2)}.green .arrow{background:#F2BE3D;color:#003329}
 /* Fond jaune */
 .yellow{background:#F2BE3D}
@@ -367,7 +368,7 @@ function pageHtml(spec, slide, i, total, size, mode) {
   // Photo d'un écran autre que la couverture (éditorial : l'écran passe sur la photo, assombrie)
   let s = render(slide, { spec, i, total, f, mode })
   if (theme === 'editorial' && slide.type !== 'couverture' && slide.photo && !s.bg) {
-    s = { ...s, cls: 'photo', bg: slide.photo, soft: true, html: s.html.replace(LOGO.clair, LOGO.blanc) }
+    s = { ...s, cls: 'photo', bg: slide.photo, soft: true, html: s.html.replace(LOGO.clair, LOGO.blanc).replace(LOGO.jaune, LOGO.blanc) }
   }
   const bg = s.bg ? `<div class="bg${s.soft ? ' soft' : ''}" data-kb style="background-image:url('${url(s.bg)}')"></div>` : ''
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${BASE(f)}${css(f)}</style></head><body><div class="s ${s.cls}">${bg}${s.html}</div></body></html>`
@@ -416,7 +417,7 @@ export function storyHtml(spec, coverSrc) {
 .card{align-self:center;width:700px;height:875px;border-radius:${theme === 'magazine' ? 0 : 36}px;overflow:hidden;box-shadow:0 50px 90px rgba(0,0,0,.45)}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 h2{${titleFont};font-size:88px;line-height:1.04}
-mark{background:linear-gradient(transparent 60%,rgba(242,190,61,.9) 60%,rgba(242,190,61,.9) 92%,transparent 92%);color:inherit;padding:0 4px}
+mark{background:#F2BE3D;color:#0E1A14;padding:0 .14em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h2 i{font-style:italic;font-weight:400;color:#F2BE3D}
 .go{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:500;color:#F2BE3D}
 .go i{font-size:40px}
