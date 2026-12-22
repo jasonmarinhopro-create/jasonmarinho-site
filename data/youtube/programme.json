@@ -1,7 +1,7 @@
 {
   "etats": { "pilote": "Pilote prêt", "a_ecrire": "À écrire", "programmee": "Programmée", "en_ligne": "En ligne", "attente": "En attente" },
   "videos": [
-    { "slug": "100-euros-airbnb", "titre": "Airbnb : sur 100 € la nuit, combien il te reste vraiment ?", "question": "combien rapporte un Airbnb", "etat": "pilote", "duree": "3 min 20" },
+    { "slug": "100-euros-airbnb", "titre": "Airbnb : sur 100 € la nuit, combien il te reste vraiment ?", "question": "combien rapporte un Airbnb", "etat": "pilote", "duree": "3 min 10" },
     { "slug": "taxe-de-sejour", "titre": "Taxe de séjour : qui la collecte, combien, et ce que tu dois faire", "question": "taxe de séjour Airbnb comment ça marche", "etat": "a_ecrire" },
     { "slug": "declarer-revenus", "titre": "Déclarer ses revenus Airbnb : la bonne case, sans se tromper", "question": "comment déclarer revenus Airbnb", "etat": "a_ecrire" },
     { "slug": "menage-entre-deux-voyageurs", "titre": "Ménage entre deux voyageurs : l’ordre qui évite les oublis", "question": "ménage Airbnb check-list", "etat": "a_ecrire" },
