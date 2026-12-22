@@ -75,4 +75,5 @@ jobs:
           MAIL_JASON_PASS: ${{ secrets.MAIL_JASON_PASS }}
           OUTREACH_SMTP_PASS: ${{ secrets.OUTREACH_SMTP_PASS }}
           OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
+          OUTREACH_FROM_EMAIL: ${{ secrets.OUTREACH_FROM_EMAIL }}
         run: python scripts/ovh/boites.py
