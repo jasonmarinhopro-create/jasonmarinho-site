@@ -48,7 +48,14 @@ jobs:
 
       - name: ffmpeg
         if: steps.v.outputs.slug != ''
-        run: sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -c svtav1
+        # Miroir apt parfois bloqué (22/12/2026) : délai par essai, trois essais
+        timeout-minutes: 12
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout -k 10 90 apt-get -qq -o Acquire::http::Timeout=20 update >/dev/null && sudo timeout -k 10 120 apt-get -qq -o Acquire::http::Timeout=20 install -y ffmpeg >/dev/null; then break; fi
+            echo "essai $i sans réponse"; sleep 5
+          done
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -c svtav1
 
       - name: Prise de voix (stockage privé)
         id: voix
