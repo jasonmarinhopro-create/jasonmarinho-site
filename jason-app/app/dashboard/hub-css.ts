@@ -113,10 +113,6 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-trades a:hover .hh-trade-ic{background:#FFD56B;color:#3A2C00}
 .hh-trade-ic{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--panel-bg);color:var(--accent-text);transition:background .25s,color .25s}
 .hh-trade-go{flex-shrink:0;opacity:.6}
-.hh-voyg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.hh-voyg>div:first-child{flex:1 1 200px;min-width:0}.hh-voyg .hh-ct{font-size:17px}.hh-voyg>.hh-post{flex:999 1 260px;margin-top:0}
-.hh-how{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:how}
-.hh-how li{counter-increment:how;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text-2)}
-.hh-how li::before{content:counter(how);width:24px;height:24px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(255,213,107,.4);color:#5C4400}
 .hh-post{display:flex;flex-direction:column;gap:10px;min-width:0;margin-top:12px}
 .hh-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .hh-tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer}
@@ -242,7 +238,7 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .pa-hero .hh-date{font-size:14px}.pa-hero .hh-h1{font-size:44px;margin:0}.pa-hero .hh-live{margin:0}
 .pa-hero .hh-hstats a{display:flex;flex-direction:column;justify-content:center;gap:8px}
 .pa-hero .hh-hstats small{font-size:13px}.pa-hero .hh-hstats b{font-size:40px;line-height:1;margin:0}
-.pa-hero .hh-hstats i{white-space:normal}
+.pa-hero .hh-hstats i{white-space:normal}.pa-hero .hh-hstats b.mot{font-size:clamp(18px,1.8vw,30px);line-height:1.25;white-space:normal}
 .pa-hero .pa-link{display:flex;flex-direction:column;justify-content:center}
 .pa-link{position:relative;z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px;min-width:0}
 .pa-link-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:rgba(255,255,255,.7)}
@@ -290,4 +286,13 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,26,17,.45)}
 .hh-modal>div{width:min(560px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:var(--floating-surface,#fff);color:var(--text);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px -20px rgba(0,26,17,.45)}
 .hh-modal h3{margin:0;font-family:var(--font-fraunces),serif;font-weight:400;font-size:21px}
+.hh-a-pro{display:flex;flex-direction:column}
+.hh-a-pro .hh-trades{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.hh-a-pro .hh-trades a{min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
+.hh-a-pro .hh-trade-go{position:static;margin-left:auto}
+.pa-hero .hh-hstats{background:rgba(255,255,255,.14)}
+.pa-hero .hh-hstats a{background:#00493c}.pa-hero .hh-hstats a:hover{background:#005545}
+.pa-cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;min-width:0}
+.pa-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:800px){.pa-cols{display:flex;flex-direction:column}.pa-col{display:contents}.pa-cols .pa-today{order:1}.pa-cols .pa-dem{order:2}.pa-cols .pa-fiche{order:3}.pa-cols .pa-avis{order:4}.pa-cols .pa-clients{order:5}.pa-cols .pa-devis{order:6}.pa-cols .pa-newsc{order:7}}
 `

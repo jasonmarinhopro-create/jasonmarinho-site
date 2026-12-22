@@ -137,8 +137,32 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const showFiche = todo.length > 0
   const showDevis = docs.length === 0 || statuts.some(d => d.st === 'en_attente' || d.st === 'brouillon')
 
+  // L'avis va dans la colonne la moins remplie
+  const avisLeft = showFiche && showDevis
+  const todayPart = (
+    <section {...card('today', 2)}>
+      <Lab>Aujourd&apos;hui</Lab>
+      {todaySlots.length > 0 ? (
+        <div className="hh-tl">
+          {todaySlots.slice(0, 5).map(s => (
+            <Link key={s.id} href={`${base}/planning`} prefetch={false} className={s.done ? 'done' : s.id === nextSlot?.id ? 'now' : undefined}>
+              <b>{heureFr(s.start)} · {s.logement}</b> · {s.client}
+              <small>{s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : `Jusqu’à ${heureFr(s.end)}`}{s.adresse ? ` · ${s.adresse}` : ''}</small>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="hh-ct">{planningVide ? 'Ton planning se remplit tout seul' : 'Pas de ménage aujourd’hui'}</div>
+          <p className="hh-note">{planningVide ? 'Demande à un hôte son lien de planning ménage et colle-le : ses départs s’affichent ici, à la bonne heure.' : 'Les prochains départs sont dans ta semaine.'}</p>
+          <Link href={`${base}/planning`} prefetch={false} className="hh-cta l hh-int">{planningVide ? 'Coller un lien de planning' : 'Ouvrir Mes ménages'}</Link>
+        </>
+      )}
+    </section>
+  )
+
   const fichePart = showFiche ? (
-    <section {...card('fiche pa-card-center', isNew && kind === 'cleaner' ? 2 : 1)}>
+    <section {...card('fiche pa-card-center', 1)}>
       <Lab>Ma fiche</Lab>
       <div className="pa-done">
         <div className="pa-dial" role="img" aria-label={`Fiche complète à ${jauge.pct} %`}>
@@ -201,7 +225,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const avisPart = (
-    <section {...card('avis', showFiche ? 1 : 2)}>
+    <section {...card('avis', 1)}>
       <Lab>Avis</Lab>
       {note ? (
         <>
@@ -243,7 +267,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const devisPart = (
-    <section {...card('devis', kind === 'cleaner' ? 2 : 1)}>
+    <section {...card('devis', 1)}>
       <Lab>Mes devis</Lab>
       {docs.length > 0 ? (
         <>
@@ -299,7 +323,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   )
 
   const newsPart = (
-    <NewsCard news={news} lastSeen={profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'} i={i++} href={`${base}/actualites`} className={`pa-newsc pa-s${kind !== 'cleaner' && showDevis && !isNew ? 1 : 2}`} empty="Les nouveautés de ton métier s’affichent ici." />
+    <NewsCard news={news} lastSeen={profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'} i={i++} href={`${base}/actualites`} className={`pa-newsc${isNew ? ' pa-s4' : ''}`} empty="Les nouveautés de ton métier s’affichent ici." />
   )
 
   return (
@@ -313,7 +337,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
             <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{live}</span></div>
           </div>
           <div className="hh-hstats">
-            {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
+            {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b className={/^\d/.test(st.v) ? undefined : 'mot'}>{st.v}</b><i>{st.s}</i></Link>)}
           </div>
           {shareUrl
             ? <FicheLink url={shareUrl} badgeHref={badge ? `${base}#badge-site` : null} />
@@ -321,34 +345,22 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
         </section>
 
         {!isNew && vuesPart}
-        {kind === 'cleaner' && (
-          <section {...card('today', 2)}>
-              <Lab>Aujourd&apos;hui</Lab>
-              {todaySlots.length > 0 ? (
-                <div className="hh-tl">
-                  {todaySlots.slice(0, 5).map(s => (
-                    <Link key={s.id} href={`${base}/planning`} prefetch={false} className={s.done ? 'done' : s.id === nextSlot?.id ? 'now' : undefined}>
-                      <b>{heureFr(s.start)} · {s.logement}</b> · {s.client}
-                      <small>{s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : `Jusqu’à ${heureFr(s.end)}`}{s.adresse ? ` · ${s.adresse}` : ''}</small>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <>
-                  <div className="hh-ct">{planningVide ? 'Ton planning se remplit tout seul' : 'Pas de ménage aujourd’hui'}</div>
-                  <p className="hh-note">{planningVide ? 'Demande à un hôte son lien de planning ménage et colle-le : ses départs s’affichent ici, à la bonne heure.' : 'Les prochains départs sont dans ta semaine.'}</p>
-                  <Link href={`${base}/planning`} prefetch={false} className="hh-cta l hh-int">{planningVide ? 'Coller un lien de planning' : 'Ouvrir Mes ménages'}</Link>
-                </>
-              )}
-          </section>
-        )}
-        {demandesPart}
         {kind === 'cleaner' && !isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
-        {isNew ? (
-          <>{clientsPart}{kind === 'cleaner' ? <>{newsPart}{devisPart}{fichePart}</> : <>{devisPart}{fichePart}{newsPart}</>}</>
-        ) : (
-          <>{fichePart}{avisPart}{clientsPart}{showDevis && devisPart}{newsPart}</>
-        )}
+        <div className="pa-cols">
+          <div className="pa-col">
+            {kind === 'cleaner' && todayPart}
+            {demandesPart}
+            {clientsPart}
+            {!isNew && avisLeft && avisPart}
+          </div>
+          <div className="pa-col">
+            {fichePart}
+            {showDevis && devisPart}
+            {!isNew && !avisLeft && avisPart}
+            {!isNew && newsPart}
+          </div>
+        </div>
+        {isNew && newsPart}
       </div>
     </div>
   )

@@ -9,7 +9,8 @@ import { getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import { freeRanges, rangeLabel, type HubStayIn } from '@/lib/home/host-hub'
 import { PostEditor, type PostLogement } from './HostHubClient'
 
-export default async function FindGuests({ userId, stays, today, groups, joinedCount }: {
+export default async function FindGuests({ author, userId, stays, today, groups, joinedCount }: {
+  author: string
   userId: string
   stays: HubStayIn[]
   today: string
@@ -39,19 +40,11 @@ export default async function FindGuests({ userId, stays, today, groups, joinedC
   })
 
   return (
-    <div className="hh-voyg">
-      <div>
-        <div className="hh-ct" style={{ marginTop: 0 }}>Remplis tes dates libres sans commission</div>
-        <ol className="hh-how">
-          <li>Ajuste ton texte</li>
-          <li>Copie-le</li>
-          <li>Colle-le</li>
-        </ol>
-        <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-note hh-int">
-          {joinedCount > 0 ? `${joinedCount} groupe${joinedCount > 1 ? 's' : ''} rejoint${joinedCount > 1 ? 's' : ''} : tout voir` : 'Découvrir les groupes'}
-        </Link>
-      </div>
-      <PostEditor logements={logements} groups={groups} empty={rows.length === 0 && posts.length === 0} />
-    </div>
+    <>
+      <PostEditor author={author} logements={logements} groups={groups} empty={rows.length === 0 && posts.length === 0} />
+      <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-note hh-int">
+        {joinedCount > 0 ? `${joinedCount} groupe${joinedCount > 1 ? 's' : ''} rejoint${joinedCount > 1 ? 's' : ''} : tout voir` : 'Découvrir les groupes'}
+      </Link>
+    </>
   )
 }

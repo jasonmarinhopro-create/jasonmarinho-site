@@ -739,7 +739,7 @@ export default async function DashboardPage() {
           voyageurs: quickVoyageurs,
         }}
         voyageurs={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
-          <FindGuests userId={userId} today={today} stays={hubStays} joinedCount={joinedCount}
+          <FindGuests author={firstName || 'Toi'} userId={userId} today={today} stays={hubStays} joinedCount={joinedCount}
             groups={[...joinedGroups].sort((a, b) => (b.members_count ?? 0) - (a.members_count ?? 0)).slice(0, 3).map(g => ({ name: String(g.name), url: String(g.url) }))} />
         </Suspense>}
         months={months} yearTotal={revenuYTD} year={yearPfx} bestMonth={best ? MONTHS_FULL[best.m].toLowerCase() : null}

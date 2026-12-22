@@ -184,7 +184,7 @@ export type PostLogement = {
 }
 
 /** Texte à publier dans les groupes, modifiable et copiable depuis l'Accueil */
-export function PostEditor({ logements, groups, empty }: { logements: PostLogement[]; groups: Array<{ name: string; url: string }>; empty?: boolean }) {
+export function PostEditor({ author, logements, groups, empty }: { author: string; logements: PostLogement[]; groups: Array<{ name: string; url: string }>; empty?: boolean }) {
   const [started, setStarted] = useState(!empty)
   const [editing, setEditing] = useState(false)
   const [sel, setSel] = useState(0)
@@ -237,7 +237,7 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
   if (!started) {
     return (
       <div className="hh-post">
-        <div className="hh-fb ghost" aria-hidden><i /><i /><i /></div>
+        <div className="hh-compose" aria-hidden><div className="hh-who"><span className="hh-av">{author.charAt(0).toUpperCase()}</span><div><b>{author}</b><small>Ta future publication</small></div></div><div className="hh-fb ghost"><i /><i /><i /></div></div>
         <div className="hh-actions">
           <button type="button" className="hh-cta g" onClick={() => setStarted(true)}><Plus size={14} weight="bold" /> Créer mon message Facebook</button>
         </div>
@@ -254,14 +254,23 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
           ))}
         </div>
       )}
-      <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le texte"><span>{text}</span></button>
+      <div className="hh-compose">
+        <div className="hh-who"><span className="hh-av">{author.charAt(0).toUpperCase()}</span><div><b>{author}</b><small>Ton message, prêt à coller</small></div></div>
+        <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le texte"><span>{text}</span></button>
+        {l.lien && (
+          <a className="hh-preview" href={l.lien} target="_blank" rel="noopener noreferrer">
+            <i />
+            <span><b>{l.nom}</b>{l.lien.replace(/^https?:\/\/(www\.)?/i, '').split(/[/?#]/)[0]}</span>
+          </a>
+        )}
+      </div>
       {chips}
       {!l.lien && (
         <p className="hh-small">Pas encore de page de réservation ? <a href="https://www.driing.co/?utm_source=guidhote.fr&utm_medium=app&utm_campaign=accueil" target="_blank" rel="noopener noreferrer">Crée la tienne sur Driing</a> (je suis co-fondateur).</p>
       )}
       {text.includes('[') && <p className="hh-small">Remplace les passages entre crochets par tes informations.</p>}
       <div className="hh-actions">
-        <button type="button" className="hh-cta g" onClick={copy}>{copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le texte'}</button>
+        <button type="button" className="hh-cta g" onClick={copy}>{copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le message'}</button>
         <button type="button" className="hh-cta l" onClick={() => setEditing(true)}><PencilSimple size={14} weight="bold" /> Modifier</button>
         {text !== l.text && !editing && saveButton}
       </div>
@@ -281,7 +290,7 @@ export function PostEditor({ logements, groups, empty }: { logements: PostLogeme
       )}
       {groups.length > 0 && (
         <div className="hh-groups">
-          <span>Tes groupes :</span>
+          <span>Puis colle-le dans :</span>
           {groups.map(g => (
             <a key={g.url} href={g.url} target="_blank" rel="noopener noreferrer">{g.name} <ArrowUpRight size={12} weight="bold" /></a>
           ))}
