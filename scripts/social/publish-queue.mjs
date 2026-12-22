@@ -70,7 +70,7 @@ async function rest(pathq, init = {}) {
 // en cache (cache-control d'un an), Jason voyait encore l'ancien surlignage.
 const RUN = Date.now().toString(36)
 // Shorts YouTube par Make (22/12/2026) : true une fois le scénario Make testé et le secret MAKE_YOUTUBE_WEBHOOK posé
-const YOUTUBE_ACTIF = false
+const YOUTUBE_ACTIF = true
 /** Cibles d'une publication ; sans la colonne options (migration 221 pas encore passée), sans elle. */
 async function insertTargets(rows) {
   try { return await rest('social_post_targets', { method: 'POST', body: JSON.stringify(rows) }) } catch (err) {

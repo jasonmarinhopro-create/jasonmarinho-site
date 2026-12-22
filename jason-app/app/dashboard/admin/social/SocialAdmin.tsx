@@ -118,8 +118,6 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const linkedinConnected = searchParams.get('linkedin_connected')
   const linkedinError = searchParams.get('linkedin_error')
   const threadsConnected = searchParams.get('threads_connected')
-  const youtubeConnected = searchParams.get('youtube_connected')
-  const youtubeError = searchParams.get('youtube_error')
   const threadsError = searchParams.get('threads_error')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -385,14 +383,11 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'var(--font-outfit), sans-serif' }}>
       <InlineStyle css={NAV_CSS} />
 
-      {(metaConnected || linkedinConnected || threadsConnected || youtubeConnected) && (
-        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{youtubeConnected ? 'Chaîne YouTube connectée.' : threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
+      {(metaConnected || linkedinConnected || threadsConnected) && (
+        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
       )}
       {metaError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Meta : {decodeURIComponent(metaError)}</div>
-      )}
-      {youtubeError && (
-        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion YouTube : {decodeURIComponent(youtubeError)}</div>
       )}
       {threadsError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Threads : {decodeURIComponent(threadsError)}</div>

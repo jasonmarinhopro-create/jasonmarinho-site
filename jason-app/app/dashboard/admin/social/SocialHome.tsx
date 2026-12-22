@@ -176,6 +176,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
           const days = exp && now ? Math.floor((new Date(exp).getTime() - now.getTime()) / 86_400_000) : null
           const missing = cfg.networks.filter(n => !accs.some(a => a.platform === n))
           const status = space === 'pinterest' ? { cls: 'ok', text: 'Flux RSS branché' }
+            : space === 'youtube' ? { cls: 'ok', text: 'Connecté par Make' }
             : missing.length === cfg.networks.length ? { cls: 'off', text: 'Non connecté' }
             : missing.length ? { cls: 'warn', text: `${PLATFORM_META[missing[0]].label} non connecté` }
             : days !== null && days < 10 ? { cls: 'warn', text: days < 0 ? 'Accès expiré' : `Accès : ${days} jour${days > 1 ? 's' : ''}` }

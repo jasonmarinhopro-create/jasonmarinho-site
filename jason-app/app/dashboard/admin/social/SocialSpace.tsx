@@ -45,7 +45,9 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
           </div>
         </div>
         <div className="sp-accs">
-          {space === 'pinterest' ? (
+          {space === 'youtube' ? (
+            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Connecté par Make (scénario « Guidhôte : Short YouTube »)</span>
+          ) : space === 'pinterest' ? (
             <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branché au tableau « Location courte durée : conseils d’hôte »</span>
           ) : <>
             {cfg.networks.map(n => {
