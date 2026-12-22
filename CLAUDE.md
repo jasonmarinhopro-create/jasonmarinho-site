@@ -74,7 +74,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 - Aucun e-mail envoyé à des tiers (pros, membres) sans l'accord de Jason.
 
 **SEO et affiliation**
-- Mise en page commune (15-16/12/2026, toutes les pages sauf l'accueil) : conteneur 1 100 px, en-tête et corps au même bord, espacements et titres des pages ménage, texte 16 px, via `/mise-en-page.css` et `scripts/inject-mise-en-page.mjs` (lancé au build), jamais recopiée dans une page (`docs/claude/design-site.md`).
+- **Mise en page commune (toutes les pages sauf l'accueil, 15-22/12/2026)** : un seul cadre, celui de l'accueil (1 240 px, marges 40 px), menu aligné dessus, espacements et titres des pages ménage, texte 16 px, paragraphes 760 px au plus, via `/mise-en-page.css` + `scripts/inject-mise-en-page.mjs` (lancé au build) ; jamais de largeur propre ni de règle recopiée dans une page. **Lire « Avant de créer ou modifier une page du site » dans `docs/claude/design-site.md` avant toute nouvelle page.**
 - Nouvelle page du site : design selon `docs/claude/design-site.md` (modèle de l'accueil, jamais une colonne étroite de texte seul).
 - Nouvelle page : suivre `docs/claude/checklist-seo-page.md` ; son image de partage avec `node scripts/build-images-partage.mjs --seul=<page>` (`docs/claude/visibilite-acquisition.md`).
 - `<title>` ≤ 60 caractères. Lien affilié : `rel="sponsored noopener"` + mention visible « Lien affilié ». Vérifier qu'une URL interne existe avant de la citer.

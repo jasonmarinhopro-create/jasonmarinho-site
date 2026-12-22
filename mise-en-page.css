@@ -5,8 +5,8 @@
    scripts/build-site.sh), qui pose sur <body> la classe pg et celle de la famille (pg-guide,
    pg-blog…). Rien ne change sur une page sans la classe pg (l'accueil garde son format). */
 :root{
-  --pg-max:1100px;                    /* largeur du conteneur, marges de côté comprises */
-  --pg-px:clamp(20px,5vw,48px);       /* marge de côté du conteneur */
+  --pg-max:1240px;                    /* largeur du conteneur, marges comprises (= accueil, menu aligné dessus, 22/12/2026) */
+  --pg-px:clamp(20px,5vw,40px);       /* marge de côté du conteneur (40 px comme l'accueil) */
   --pg-nav:64px;                      /* place du menu au-dessus du premier bandeau */
   --pg-hero-t:clamp(48px,7vw,80px);   /* haut du bandeau d'en-tête (sous la place du menu) */
   --pg-hero-b:clamp(44px,6vw,64px);   /* bas du bandeau d'en-tête */
@@ -95,3 +95,24 @@ body.pg .hero :is(.stat-l,.lbl2,.hero-stat-lbl,.hs-l){color:var(--pg-on-dark)}
 
 /* 8. Code promo long dans une carte d'en-tête (Indy : PREMIERMOIS se coupait en deux, 16/12/2026) */
 body.pg .cp-code strong.long{white-space:nowrap;font-size:clamp(1.05rem,1.7vw,1.3rem)}
+
+/* 9. Cadre de 1 240 px partout (22/12/2026, Jason : « un seul style », menu et contenu alignés).
+   Blocs qui avaient leur propre largeur de 1 100 px dans la page (générateurs, injections, anciennes
+   pages) : ils prennent le cadre commun. Dans un conteneur, ils n'ajoutent pas de marge. */
+body.pg :is(.cv-wrap,.cv,.rl-wrap,.disclaimer,.villes-section,.preview-section,.guide-section,.other-cats,.trust-inner,.rel-grid,.contact-grid,.zs,.join-box,main.main){max-width:var(--pg-max)}
+body.pg :is(.cv,.rl-wrap,.disclaimer,.villes-section,.preview-section,.guide-section,.other-cats,.contact-grid,main.main),
+body.pg .cv-wrap:not(main .cv-wrap){padding-left:var(--pg-px);padding-right:var(--pg-px);box-sizing:border-box}
+body.pg [style*="max-width:1100px"]{max-width:var(--pg-max)!important}
+body.pg [style*="max-width:1100px"][style*="margin:0 auto;padding:"]{padding-left:var(--pg-px)!important;padding-right:var(--pg-px)!important}
+body.pg :is(.s-in,.wrap,.container,.art-body,article.art,main) [style*="max-width:1100px"][style*="margin:0 auto;padding:"]{padding-left:0!important;padding-right:0!important}
+
+/* 10. Retours à la ligne : pas de mot seul sur la dernière ligne d'un titre ou d'un paragraphe */
+body.pg :is(h1,h2,h3){text-wrap:balance}
+body.pg :is(p,li,.lead){text-wrap:pretty}
+/* texte d'introduction de l'en-tête : la largeur de lecture commune (760 px) */
+body.pg :is(.hero,.art-hero,.t-hero) .lead{max-width:var(--pg-txt)}
+
+/* ligne « chiffres » des pages de ville : au bord du cadre (elle était décalée de 4 px) */
+body.pg .cv-l{margin-left:0;margin-right:0}
+/* bloc « Repères du marché » des annuaires : déjà dans le cadre, pas de seconde marge (+40 px avant) */
+body.pg main.main .zs{padding-left:0;padding-right:0}

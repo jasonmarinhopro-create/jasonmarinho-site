@@ -552,7 +552,9 @@
       /* Responsive */
       /* Proposition A (10/11/2026, Jason : « grossir un peu la barre, moins de vide entre les extrémités ») :
          ordinateur seulement, la barre mobile ne change pas */
-      '@media(min-width:961px){nav#nav{height:64px;max-width:1180px;border-radius:20px;padding:0 10px}.n-sig{width:auto;height:36px}.n-sig{margin-left:12px}.n-links{margin:0 auto}}',
+      /* Menu aligné sur le cadre des pages (22/12/2026) : le logo part du bord des titres, le dernier
+         bouton finit au bord droit du contenu (cadre 1 240 px, marges 40 px, voir mise-en-page.css). */
+      '@media(min-width:961px){nav#nav{height:64px;width:calc(100% - 58px);max-width:1182px;border-radius:20px;padding:0 10px}.n-sig{width:auto;height:36px}.n-sig{margin-left:0}.n-links{margin:0 auto}}',
       '@media(min-width:1180px){.n-link,.n-btn{font-size:15px;padding:8px 13px}}',
       /* Écrans étroits d'ordinateur : la barre débordait déjà à 980 px (bouton « Commencer » coupé) */
       '@media(min-width:961px) and (max-width:1099px){.n-links{gap:0}.n-link,.n-btn{padding:6px 8px}}',
@@ -1666,5 +1668,37 @@
       });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pose); else pose();
+  } catch (e) { /* fail-silent */ }
+}());
+
+/* Espaces insécables du français (22/12/2026, Jason : « vérifie les NBSP, les sauts à la ligne »).
+   Sur 414 pages, un « : », « ? », « % » ou « € » se retrouvait seul en début de ligne. Les textes
+   viennent de dizaines de générateurs : la correction se fait ici, à l'affichage, sur toutes les
+   pages, sans toucher au HTML (ni au contenu, ni aux contrôles des injections). Espace insécable
+   avant ; ! ? % : » €, après « et entre les milliers (3 900). Pas d'espace fine (U+202F) : absente
+   des polices du site, elle s'affichait sans largeur (« 71% »). */
+(function () {
+  try {
+    var SAUT = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|NOSCRIPT|TEMPLATE)$/;
+    function fixe(t) {
+      return t
+        .replace(/ ([;!?%])/g, '\u00A0$1')
+        .replace(/ ([:»€])/g, '\u00A0$1')
+        .replace(/« /g, '«\u00A0')
+        .replace(/(\d) (\d{3})(?!\d)/g, '$1\u00A0$2');
+    }
+    function passe(racine) {
+      var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n, a = [];
+      while ((n = tw.nextNode())) {
+        var p = n.parentNode;
+        if (!p || SAUT.test(p.nodeName) || p.isContentEditable) continue;
+        if (/ [;!?%:»€]|« |\d \d{3}/.test(n.nodeValue)) a.push(n);
+      }
+      for (var i = 0; i < a.length; i++) { var v = fixe(a[i].nodeValue); if (v !== a[i].nodeValue) a[i].nodeValue = v; }
+    }
+    function lance() { passe(document.body); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lance); else lance();
+    /* contenus ajoutés ensuite (cartes des annuaires, résultats) : une seconde passe après le chargement */
+    window.addEventListener('load', function () { setTimeout(lance, 300); });
   } catch (e) { /* fail-silent */ }
 }());
