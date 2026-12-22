@@ -1,0 +1,12 @@
+{
+  "format": "stories",
+  "slug": "stories-fiche-technique-logement",
+  "jour": "2026-12-22",
+  "photo": "pexels:vanne eau robinet plomberie",
+  "frames": [
+    { "type": "couverture", "titre": "Une fuite pendant les fêtes : ton artisan trouve *la vanne* en combien de temps ?", "sous_titre": "Une page dans le placard technique change tout." },
+    { "type": "liste", "kicker": "La fiche d'une page", "titre": "Ce qu'elle doit dire", "items": ["Où sont la vanne d'arrêt et le disjoncteur", "Le modèle et l'âge du chauffe-eau et de la chaudière", "Le code de la boîte à clés ou de l'immeuble", "Des photos des installations, prises avant le premier pépin"] },
+    { "type": "astuce", "kicker": "Astuce", "titre": "Elle sert aussi au *ménage*", "texte": "Ton équipe repère souvent la première la fuite ou l'ampoule grillée. Avec la fiche, elle sait quoi couper." },
+    { "type": "question", "titre": "Ta vanne d'arrêt, tu sais *où elle est* ? Oui ou non ?" }
+  ]
+}
