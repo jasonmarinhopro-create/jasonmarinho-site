@@ -2,6 +2,7 @@
 // la RLS de la migration 122 limite tout au pro connecté).
 
 import 'server-only'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { getAuthIdentity, getAuthUser } from '@/lib/supabase/auth-user'
 import { METIERS, KINDS, type Metier } from './metiers'
@@ -71,8 +72,9 @@ export function normalizeDoc(d: Record<string, unknown>): ProDocument {
 }
 
 /** Infos du pro pour ses devis, enregistrées, sinon pré-remplies depuis la fiche */
-export async function loadBillingProfile(kind: ProKind, owner: ProOwner): Promise<{ profile: BillingProfile; saved: boolean }> {
-  const db = await createClient()
+export async function loadBillingProfile(kind: ProKind, owner: ProOwner, lecteur?: SupabaseClient): Promise<{ profile: BillingProfile; saved: boolean }> {
+  // `lecteur` : service role de la vue admin (lib/pros/apercu.ts), filtré sur ce pro
+  const db = lecteur ?? await createClient()
   const { data, error } = await db.from('pro_billing_profiles').select(PROFILE_COLUMNS)
     .eq('owner_kind', kind).eq('owner_id', owner.proId).maybeSingle()
   if (data && !error) {

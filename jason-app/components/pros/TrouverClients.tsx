@@ -166,7 +166,7 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
             </div>
           )}
           {hiddenCount > 0 && (
-            <button type="button" onClick={() => setShowHidden(v => !v)} style={{ ...st.linkBtn, alignSelf: 'flex-start' }}>
+            <button type="button" data-apercu-ok onClick={() => setShowHidden(v => !v)} style={{ ...st.linkBtn, alignSelf: 'flex-start' }}>
               {showHidden ? 'Cacher les groupes masqués' : `Voir les ${hiddenCount} groupe${hiddenCount > 1 ? 's' : ''} masqué${hiddenCount > 1 ? 's' : ''}`}
             </button>
           )}
@@ -183,12 +183,12 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
             </div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {templates.map(t => (
-                <button key={t.key} type="button" onClick={() => setTplKey(t.key)} style={{ ...st.chip, ...(t.key === tpl?.key ? st.chipOn : {}) }}>{t.title}</button>
+                <button key={t.key} type="button" data-apercu-ok onClick={() => setTplKey(t.key)} style={{ ...st.chip, ...(t.key === tpl?.key ? st.chipOn : {}) }}>{t.title}</button>
               ))}
             </div>
             <textarea readOnly value={tpl?.text ?? ''} style={st.text} aria-label="Message à publier" />
             <p style={{ margin: 0, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 }}>Remplace ce qui est entre crochets avant de publier. Les visites venues de ce lien comptent dans tes statistiques.</p>
-            <button type="button" onClick={copy} style={st.copy}>
+            <button type="button" data-apercu-ok onClick={copy} style={st.copy}>
               {copied ? <><Check size={15} weight="bold" /> Copié</> : <><Copy size={15} /> Copier le message</>}
             </button>
           </div>

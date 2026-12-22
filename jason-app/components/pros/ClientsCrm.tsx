@@ -209,14 +209,14 @@ export default function ClientsCrm({ clients: initial, onCreate, onUpdate, onDel
             <div style={s.search}>
               <MagnifyingGlass size={15} color="var(--text-3)" />
               <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Nom, téléphone, ville…" style={s.searchInput} aria-label="Rechercher un client" />
-              {q && <button type="button" onClick={() => setQ('')} style={s.clear} aria-label="Effacer"><X size={13} /></button>}
+              {q && <button type="button" data-apercu-ok onClick={() => setQ('')} style={s.clear} aria-label="Effacer"><X size={13} /></button>}
             </div>
             <div style={s.chips} role="group" aria-label="Filtrer par statut">
               {(['tous', ...STATUT_ORDER] as const).map(f => {
                 const on = filtre === f
                 const n = f === 'tous' ? clients.length : counts[f]
                 return (
-                  <button key={f} type="button" onClick={() => setFiltre(f)} aria-pressed={on} style={{ ...s.chip, ...(on ? s.chipOn : null) }}>
+                  <button key={f} type="button" data-apercu-ok onClick={() => setFiltre(f)} aria-pressed={on} style={{ ...s.chip, ...(on ? s.chipOn : null) }}>
                     {f === 'tous' ? 'Tous' : STATUT_META[f].plural} <span style={{ opacity: 0.7 }}>{n}</span>
                   </button>
                 )
@@ -232,7 +232,7 @@ export default function ClientsCrm({ clients: initial, onCreate, onUpdate, onDel
                 const m = metaOf(c.statut)
                 return (
                   <div key={c.id} className="crm-card" style={s.card}>
-                    <button type="button" onClick={() => setPanel({ mode: 'view', id: c.id })} style={s.cardMain} aria-label={`Ouvrir la fiche de ${c.nom}`}>
+                    <button type="button" data-apercu-ok onClick={() => setPanel({ mode: 'view', id: c.id })} style={s.cardMain} aria-label={`Ouvrir la fiche de ${c.nom}`}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <span style={{ ...s.avatar, color: m.color, background: m.bg }}>{initials(c.nom)}</span>
                         <span style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: 1 }}>
@@ -313,7 +313,7 @@ function ClientPanel({ title, onClose, children }: { title: string; onClose: () 
       <aside role="dialog" aria-modal="true" aria-label={title} className="crm-panel" style={s.panel}>
         <div style={s.panelHead}>
           <h2 style={s.panelTitle}>{title}</h2>
-          <button type="button" onClick={onClose} style={s.close} aria-label="Fermer"><X size={16} weight="bold" /></button>
+          <button type="button" data-apercu-ok onClick={onClose} style={s.close} aria-label="Fermer"><X size={16} weight="bold" /></button>
         </div>
         <div style={{ padding: '18px 20px 28px' }}>{children}</div>
       </aside>

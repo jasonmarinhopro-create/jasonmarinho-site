@@ -1,3 +1,4 @@
+import ApercuPro from '@/components/pros/apercu/ApercuPro'
 import { redirect } from 'next/navigation'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import { createClient } from '@/lib/supabase/server'
@@ -14,7 +15,9 @@ const DAYS_AHEAD = 13
 // Places Fondateur de l'annuaire ménage (même quota que creer-fiche-menage/actions.ts)
 const FOUNDER_QUOTA = 20
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams?: { id?: string } }) {
+  // Vue admin (?id=) : noms et messages masqués
+  if (searchParams?.id) return <ApercuPro kind="cleaner" id={searchParams.id} page="planning" />
   const user = await getAuthIdentity()
   if (!user) redirect('/auth/login?as=menage')
 

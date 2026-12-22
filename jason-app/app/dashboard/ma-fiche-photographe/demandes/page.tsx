@@ -1,3 +1,4 @@
+import ApercuPro from '@/components/pros/apercu/ApercuPro'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
@@ -9,7 +10,9 @@ import { updateContactStatus, updateContactNotes, deleteContact, addClientFromCo
 export const metadata = { title: 'Demandes reçues, Photographe' }
 export const dynamic = 'force-dynamic'
 
-export default async function Page({ searchParams }: { searchParams?: { debloque?: string } }) {
+export default async function Page({ searchParams }: { searchParams?: { id?: string; debloque?: string } }) {
+  // Vue admin (?id=) : noms et messages masqués
+  if (searchParams?.id) return <ApercuPro kind="photographer" id={searchParams.id} page="demandes" />
   const user = await getAuthIdentity()
   if (!user) redirect('/auth/login?as=photographe')
 

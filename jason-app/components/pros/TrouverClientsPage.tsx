@@ -3,6 +3,8 @@
 // groupes de son métier. Client utilisateur : la RLS limite la lecture à sa
 // propre fiche et à ses adhésions ; la liste des groupes vient du cache public.
 import { redirect } from 'next/navigation'
+import type { FicheApercu } from '@/lib/pros/apercu'
+import { getServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import { getCachedCommunityGroups } from '@/lib/queries/cache'
@@ -10,15 +12,17 @@ import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { ficheShareUrl, groupsFor } from '@/lib/pros/groupes-clients'
 import TrouverClients from './TrouverClients'
 
-export default async function TrouverClientsPage({ kind }: { kind: ProKind }) {
+export default async function TrouverClientsPage({ kind, apercu }: { kind: ProKind; apercu?: FicheApercu }) {
   const m = METIERS[kind]
   const user = await getAuthIdentity()
   if (!user) redirect(`/auth/login?as=${m.slug}`)
 
-  const supabase = await createClient()
+  // Vue admin : fiche et groupes de ce pro (accès vérifié par ApercuPro)
+  const supabase = apercu ? getServiceClient() : await createClient()
+  const userId = apercu ? apercu.user_id ?? '00000000-0000-0000-0000-000000000000' : user.id
   const [proRes, memRes, allGroups] = await Promise.all([
-    supabase.from(m.table).select('id, slug, ville, pseudo, full_name, status, is_public').eq('user_id', user.id).maybeSingle(),
-    supabase.from('user_community_memberships').select('group_id, status').eq('user_id', user.id),
+    supabase.from(m.table).select('id, slug, ville, pseudo, full_name, status, is_public').eq(apercu ? 'id' : 'user_id', apercu ? apercu.id : user.id).maybeSingle(),
+    supabase.from('user_community_memberships').select('group_id, status').eq('user_id', userId),
     getCachedCommunityGroups(),
   ])
   const pro = proRes.data as { id: string; slug: string | null; ville: string | null; pseudo: string | null; full_name: string | null; status: string | null; is_public: boolean | null } | null

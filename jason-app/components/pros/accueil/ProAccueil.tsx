@@ -15,6 +15,7 @@ import { getViewsTrendCached } from '@/lib/pros/views-cached'
 import { chargerDemandesRecues } from '@/lib/pros/demandes-recues'
 import { avisDuPro } from '@/lib/avis/serveur'
 import { resumeAvis, noteFr } from '@/lib/avis/affichage'
+import { contactsApercu, docsApercu, type FicheApercu } from '@/lib/pros/apercu'
 import { getProOwnerForPage, loadDocuments } from '@/lib/pros/billing-server'
 import { displayStatus } from '@/lib/pros/billing'
 import { completude } from '@/lib/pros/completude'
@@ -39,12 +40,13 @@ const shortDay = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { da
 const DOC: Record<string, string> = { brouillon: 'Brouillon', en_attente: 'En attente', accepte: 'Accepté', refuse: 'Refusé', expire: 'Expiré' }
 const STATUT: Record<string, string> = { nouvelle: 'Nouvelle', repondue: 'Répondue', devis_envoye: 'Devis envoyé', gagnee: 'Gagnée', perdue: 'Perdue' }
 
-export default async function ProAccueil({ kind }: { kind: ProKind }) {
+export default async function ProAccueil({ kind, apercu }: { kind: ProKind; apercu?: FicheApercu }) {
   const m = METIERS[kind]
   const user = await getAuthIdentity()
   if (!user) redirect(`/auth/login?as=${m.slug}`)
-  const { data } = await getServiceClient().from(m.table).select('*').eq('user_id', user.id).maybeSingle()
-  const fiche = data as Record<string, unknown> | null
+  // Vue admin : la fiche vient d'ApercuPro, qui a vérifié l'accès ; tout ce qui
+  // concerne les hôtes est masqué (lib/pros/masque.ts).
+  const fiche = apercu ?? (await getServiceClient().from(m.table).select('*').eq('user_id', user.id).maybeSingle()).data as Record<string, unknown> | null
   if (!fiche) redirect(m.espace)
 
   const supabase = await createClient()
@@ -52,15 +54,15 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const today = parisToday()
   const [views, demandes, avis, owner, allGroups, week, profile, allNews] = await Promise.all([
     getViewsTrendCached(kind, proId),
-    chargerDemandesRecues(supabase, kind, proId),
+    apercu ? contactsApercu(kind, proId).then(contacts => ({ contacts })) : chargerDemandesRecues(supabase, kind, proId),
     avisDuPro(kind, proId),
-    getProOwnerForPage(kind),
+    apercu ? null : getProOwnerForPage(kind),
     getCachedCommunityGroups(),
-    kind === 'cleaner' ? loadProWeek(today, addDaysIso(today, 6)).catch(() => ({ clients: 0, slots: [] as ProWeekSlot[] })) : Promise.resolve(null),
+    kind === 'cleaner' ? loadProWeek(today, addDaysIso(today, 6), apercu ? { apercuUserId: apercu.user_id ?? '' } : undefined).catch(() => ({ clients: 0, slots: [] as ProWeekSlot[] })) : Promise.resolve(null),
     getProfile(),
     getCachedPublishedActualites(),
   ])
-  const docsRaw = owner ? (await loadDocuments(kind, owner)).docs.filter(d => d.kind === 'devis') : []
+  const docsRaw = (apercu ? await docsApercu(kind, proId) : owner ? (await loadDocuments(kind, owner)).docs : []).filter(d => d.kind === 'devis')
   const docs = docsRaw
 
   const online = fiche.status === 'active' && fiche.is_public !== false

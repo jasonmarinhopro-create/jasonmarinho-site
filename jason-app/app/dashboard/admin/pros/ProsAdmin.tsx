@@ -295,7 +295,7 @@ function Card({ p, onOpen, showKind }: { p: AdminPro; onOpen: () => void; showKi
         {p.slug && p.etat === 'active'
           ? <a href={`${SITE}${M.fiche(p.slug)}`} target="_blank" rel="noopener noreferrer" style={s.cardAction}><ArrowSquareOut size={14} weight="bold" /> Voir la fiche</a>
           : <span style={{ ...s.cardAction, color: 'var(--text-3)', cursor: 'default' }} title="La fiche n’est pas en ligne"><EyeSlash size={14} /> Hors ligne</span>}
-        <Link prefetch={false} href={`${M.espace}?id=${p.id}`} style={{ ...s.cardAction, borderLeft: '1px solid var(--border)' }}><UserCircle size={14} weight="bold" /> Son espace</Link>
+        <Link prefetch={false} href={`${M.espace}/accueil?id=${p.id}`} style={{ ...s.cardAction, borderLeft: '1px solid var(--border)' }}><UserCircle size={14} weight="bold" /> Son espace</Link>
       </div>
     </div>
   )
@@ -473,7 +473,7 @@ function Panel({ p, demo, onClose, onChange, onRemove }: {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={s.panelSection}>Ouvrir</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <Link prefetch={false} href={`${M.espace}?id=${p.id}`} style={s.btn}><UserCircle size={15} weight="bold" /> Son espace</Link>
+              <Link prefetch={false} href={`${M.espace}/accueil?id=${p.id}`} style={s.btn}><UserCircle size={15} weight="bold" /> Son espace</Link>
               {p.etat === 'active' && <Link prefetch={false} href={`${M.espace}/statistiques?id=${p.id}`} style={s.btn}><PresentationChart size={15} weight="bold" /> Statistiques</Link>}
               {p.slug && p.etat === 'active' && !demo && <a href={`${SITE}${M.fiche(p.slug)}`} target="_blank" rel="noopener noreferrer" style={s.btn}><ArrowSquareOut size={15} weight="bold" /> Fiche en ligne</a>}
             </div>

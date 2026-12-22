@@ -14,7 +14,7 @@ import BillingHub from './BillingHub'
 import DocumentEditor from './DocumentEditor'
 
 const FICHE = Object.fromEntries(KINDS.map(k => [k, METIERS[k].espace])) as Record<ProKind, string>
-const GUIDE = Object.fromEntries(KINDS.map(k => [k, `${METIERS[k].espace}/facturation`])) as Record<ProKind, string>
+export const GUIDE = Object.fromEntries(KINDS.map(k => [k, `${METIERS[k].espace}/facturation`])) as Record<ProKind, string>
 const LOGIN = Object.fromEntries(KINDS.map(k => [k, `/auth/login?as=${METIERS[k].slug}`])) as Record<ProKind, string>
 
 export async function BillingHubPage({ kind }: { kind: ProKind }) {

@@ -110,7 +110,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
           <div style={s.toolbar}>
             <div style={s.chips}>
               {chips.map(([f, l]) => (
-                <button key={f} onClick={() => setFilter(f)} style={{ ...s.chip, ...(filter === f ? s.chipOn : {}) }}>
+                <button key={f} data-apercu-ok onClick={() => setFilter(f)} style={{ ...s.chip, ...(filter === f ? s.chipOn : {}) }}>
                   {l} <span style={s.chipCount}>{count(f)}</span>
                 </button>
               ))}

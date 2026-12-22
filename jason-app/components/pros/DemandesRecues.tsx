@@ -215,7 +215,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
                   </div>
                   <div style={s.rowBody}>
                     <p style={s.lockText}>
-                      {c.deblocable
+                      {/* message : vide pour le pro, rempli seulement en vue admin (masque.ts) */}
+                      {c.message ? c.message : c.deblocable
                         ? 'Les coordonnées et le message de l’hôte s’affichent ici dès que tu prends l’abonnement.'
                         : 'Cette demande ne peut plus être débloquée : elle a plus de 30 jours, ou l’hôte a trouvé son pro.'}
                     </p>
@@ -233,7 +234,7 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
             const email = c.contact_email ?? ''
             return (
               <div key={c.id} style={{ ...s.row, border: `1px solid ${c.status === 'nouvelle' ? STATUS_META.nouvelle.border : 'var(--border)'}` }}>
-                <button onClick={() => setOpenId(open ? null : c.id)} style={s.rowHead}>
+                <button data-apercu-ok onClick={() => setOpenId(open ? null : c.id)} style={s.rowHead}>
                   <div style={{ flex: 1, minWidth: 0, textAlign: 'left' as const }}>
                     <div style={s.rowName}>
                       {c.contact_name || 'Hôte'}

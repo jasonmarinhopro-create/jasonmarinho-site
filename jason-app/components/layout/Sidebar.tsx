@@ -667,27 +667,6 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                 <NavItem href="/dashboard/investir/simulateurs" label="Rentabilité & fiscalité" Icon={Calculator} />
               </div>
             </div>
-          ) : proRole && isAdmin && searchParams?.get('id') ? (
-            /* Aperçu admin de la fiche d'un pro (?id=). Avant (04/10/2026) : le
-               menu pro affichait « Demandes reçues » / « Mes clients » qui
-               menaient à la fiche de l'admin lui-même. Depuis le 17/11/2026,
-               l'aperçu montre un « Suivi d'activité » (statuts et nombres,
-               jamais le contenu des demandes ni l'identité des clients). */
-            <div>
-              {!collapsed && <div style={styles.sectionLabel}>Aperçu admin</div>}
-              <div style={styles.navSection}>
-                <NavItem
-                  href={`${METIERS[proRole].espace}?id=${encodeURIComponent(searchParams.get('id') ?? '')}`}
-                  label="Fiche du pro"
-                  Icon={PRO_ICONS[proRole]}
-                />
-                <NavItem
-                  href={`/dashboard/admin/${proRole === 'photographer' ? 'photographes' : METIERS[proRole].slug}`}
-                  label={proRole === 'photographer' ? 'Tous les photographes' : proRole === 'cleaner' ? 'Toutes les équipes' : 'Tous les pros du dépannage'}
-                  Icon={ArrowLeft}
-                />
-              </div>
-            </div>
           ) : proRole ? (
             /* Menu des pros (17/10/2026, proposition validée par Jason) : blocs
                titrés comme l'espace hôte. Ménage : « Au quotidien » (planning)
@@ -696,24 +675,36 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                sur les actualités du métier). */
             (() => {
               const base = METIERS[proRole].espace
+              // Vue admin de l'espace d'un pro (?id=, 22/12/2026) : le même menu
+              // que le pro, chaque lien garde ?id= (sinon il mènerait à la fiche
+              // de l'admin). Les pages masquent noms et messages (ApercuPro).
+              const apercu = isAdmin ? searchParams?.get('id') ?? null : null
+              const q = apercu ? `?id=${encodeURIComponent(apercu)}` : ''
               // Actualités : les 3 métiers (dépannage depuis le 31/10/2026). Idées supprimée le 18/11/2026.
               const veille = true
               const groups: Array<{ label: string; items: React.ReactNode }> = [
-                ...(proRole === 'cleaner' ? [{ label: 'Au quotidien', items: <NavItem href={`${base}/planning`} label="Mes ménages" Icon={CalendarCheck} /> }] : []),
-                { label: '', items: <NavItem href={`${base}/accueil`} label="Accueil" Icon={HouseSimple} /> },
+                ...(apercu ? [{ label: 'Vue admin', items: (
+                  <NavItem
+                    href={`/dashboard/admin/${proRole === 'photographer' ? 'photographes' : METIERS[proRole].slug}`}
+                    label={proRole === 'photographer' ? 'Tous les photographes' : proRole === 'cleaner' ? 'Toutes les équipes' : 'Tous les pros du dépannage'}
+                    Icon={ArrowLeft}
+                  />
+                ) }] : []),
+                ...(proRole === 'cleaner' ? [{ label: 'Au quotidien', items: <NavItem href={`${base}/planning${q}`} label="Mes ménages" Icon={CalendarCheck} /> }] : []),
+                { label: '', items: <NavItem href={`${base}/accueil${q}`} label="Accueil" Icon={HouseSimple} /> },
                 { label: 'Ma vitrine', items: <>
-                  <NavItem href={base} label="Ma fiche" Icon={PRO_ICONS[proRole]} />
-                  <NavItem href={`${base}/statistiques`} label="Mes statistiques" Icon={PresentationChart} />
+                  <NavItem href={`${base}${q}`} label="Ma fiche" Icon={PRO_ICONS[proRole]} />
+                  <NavItem href={`${base}/statistiques${q}`} label="Mes statistiques" Icon={PresentationChart} />
                 </> },
                 { label: 'Mes clients', items: <>
                   {/* Groupes Facebook où trouver des clients (07/11/2026, comme « Trouver des voyageurs » des hôtes) */}
-                  <NavItem href={`${base}/trouver-des-clients`} label="Trouver des clients" Icon={Megaphone} />
-                  <NavItem href={`${base}/demandes`} label="Demandes reçues" Icon={Tray} count={proNav?.demandes[proRole] ?? 0} />
-                  <NavItem href={`${base}/clients`} label="Mes clients" Icon={AddressBook} />
-                  <NavItem href={`${base}/devis`} label="Devis" Icon={Receipt} />
+                  <NavItem href={`${base}/trouver-des-clients${q}`} label="Trouver des clients" Icon={Megaphone} />
+                  <NavItem href={`${base}/demandes${q}`} label="Demandes reçues" Icon={Tray} count={apercu ? 0 : proNav?.demandes[proRole] ?? 0} />
+                  <NavItem href={`${base}/clients${q}`} label="Mes clients" Icon={AddressBook} />
+                  <NavItem href={`${base}/devis${q}`} label="Devis" Icon={Receipt} />
                 </> },
                 ...(veille ? [{ label: 'Rester informé', items: <>
-                  <NavItem href={`${base}/actualites`} label="Actualités" Icon={Newspaper} notifDot={(proNewActus as Record<string, boolean>)[proRole] ?? false} />
+                  <NavItem href={`${base}/actualites${q}`} label="Actualités" Icon={Newspaper} notifDot={!apercu && ((proNewActus as Record<string, boolean>)[proRole] ?? false)} />
                 </> }] : []),
               ]
               return (
@@ -800,13 +791,12 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         </nav>
 
         {/* Bas du menu des pros (06/12/2026, Jason, comme sur Driing) : juste
-            au-dessus du profil. Pas en aperçu admin (?id=) : ces liens
-            mèneraient à la fiche de l'admin. */}
-        {proRole && !(isAdmin && searchParams?.get('id')) && (
+            au-dessus du profil. En vue admin, ils gardent ?id=. */}
+        {proRole && (
           <div style={{ padding: '6px 12px 4px', borderTop: '1px solid var(--nav-border)', flex: 'none' }}>
             <div style={styles.navSection}>
-              <NavItem href={`${METIERS[proRole].espace}/parrainage`} label="Parrainage" Icon={Gift} />
-              <NavItem href={`${METIERS[proRole].espace}/avis`} label="Mes avis" Icon={SealCheck} />
+              <NavItem href={`${METIERS[proRole].espace}/parrainage${isAdmin && searchParams?.get('id') ? `?id=${encodeURIComponent(searchParams.get('id') ?? '')}` : ''}`} label="Parrainage" Icon={Gift} />
+              <NavItem href={`${METIERS[proRole].espace}/avis${isAdmin && searchParams?.get('id') ? `?id=${encodeURIComponent(searchParams.get('id') ?? '')}` : ''}`} label="Mes avis" Icon={SealCheck} />
             </div>
           </div>
         )}
