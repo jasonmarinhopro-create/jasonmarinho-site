@@ -4,9 +4,11 @@
 // jointes, passe par la route /api/admin/mails/envoyer : pas de limite de taille).
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
-import { accountsFromEnv, analyseTri, appliquerTri, conversation, listMail, moveTo, quotas, readMail, setFlag, type FolderKey, type ListResult, type MailMessage, type MailRow, type Quota, type TriBoite } from '@/lib/mail/imap'
+import { accountsFromEnv, analyseTri, appliquerTri, loadEnvelopes, moveTo, olderOfThread, quotas, readThread, setFlag, type BoxKey, type ListResult, type Quota, type ThreadMessage, type TriBoite } from '@/lib/mail/imap'
+import { buildConversations, htmlToText, maDerniereReponse, type Conversation } from '@/lib/mail/threads'
 import { whoIs, type WhoTag } from '@/lib/mail/contacts'
-import { proposerRelance } from '@/lib/outreach/relance'
+import { proposerRappel, proposerRelance } from '@/lib/outreach/relance'
+import { renderSentEmail } from '@/lib/outreach/service'
 import type { MailAccountId } from '@/lib/mail/pure'
 import type { Audience } from '@/lib/outreach/engine'
 
@@ -25,46 +27,84 @@ async function wrap<T>(fn: () => Promise<T>): Promise<Res<T>> {
 }
 
 const ACCS: MailAccountId[] = ['guidhote', 'contact_jm', 'jason_jm']
-const FOLDERS: FolderKey[] = ['inbox', 'traiter', 'sent', 'pj', 'auto', 'junk', 'trash', 'starred']
+const BOXES: BoxKey[] = ['main', 'junk', 'trash']
 const accOk = (a: string): a is MailAccountId => (ACCS as string[]).includes(a)
 const cleanPath = (p: string) => { if (!p || p.length > 200 || /[\r\n]/.test(p)) throw new Error('Dossier invalide.'); return p }
 const cleanUids = (u: number[]) => { const x = u.filter(n => Number.isInteger(n) && n > 0).slice(0, 500); if (!x.length) throw new Error('Aucun message.'); return x }
 
-export async function listMails(input: { accounts: string[]; folder: string; q: string; unread: boolean; page: number }): Promise<Res<ListResult & { who: Record<string, WhoTag> }>> {
+const mesAdresses = () => accountsFromEnv().map(a => a.email.toLowerCase())
+
+export interface Listed { conversations: Conversation[]; who: Record<string, WhoTag>; errors: ListResult['errors'] }
+
+/** Les conversations d'un coup ; la page les range (à répondre, à relancer, pros…) sans rappeler le serveur. */
+export async function listConversations(input: { accounts: string[]; box: string; q: string }): Promise<Res<Listed>> {
   return wrap(async () => {
     const db = await requireAdmin()
-    const folder = (FOLDERS as string[]).includes(input.folder) ? input.folder as FolderKey : 'inbox'
-    const res = await listMail({ accounts: input.accounts.filter(accOk), folder, q: String(input.q ?? ''), unread: !!input.unread, page: Math.max(0, Math.min(50, input.page | 0)) })
-    const emails = res.rows.flatMap(r => (folder === 'sent' ? r.to : [r.fromAddr ?? '']))
-    return { ...res, who: await whoIs(db, emails) }
+    const box = (BOXES as string[]).includes(input.box) ? input.box as BoxKey : 'main'
+    const { msgs, errors } = await loadEnvelopes({ accounts: input.accounts.filter(accOk), box, q: String(input.q ?? '') })
+    const conversations = buildConversations(msgs, mesAdresses()).slice(0, 400)
+    const adresses = conversations.filter(c => !c.automated).map(c => c.other.address ?? '')
+    const [a, b] = await Promise.all([whoIs(db, adresses.slice(0, 300)), whoIs(db, adresses.slice(300))])
+    return { conversations, who: { ...a, ...b }, errors }
   })
 }
 
+/** E-mail automatique de la prospection, replacé dans l'échange (il n'est pas dans « Envoyés »). */
+export interface ProspectionMail { id: string; date: string; subject: string; text: string }
+
 export interface Opened {
-  message: MailMessage
-  thread: MailRow[]
+  messages: ThreadMessage[]
+  prospection: ProspectionMail[]
   who: WhoTag | null
-  proposition: { objet: string; texte: string; conseil: string } | null
+  proposition: { genre: 'reponse' | 'relance'; objet: string; texte: string; conseil: string | null } | null
 }
 
-export async function openMail(acc: string, path: string, uid: number): Promise<Res<Opened>> {
+export async function openConversation(input: { acc: string; address: string | null; subject: string; items: Array<{ acc: string; path: string; uid: number; box: 'in' | 'sent' }> }): Promise<Res<Opened>> {
   return wrap(async () => {
     const db = await requireAdmin()
-    if (!accOk(acc)) throw new Error('Boîte inconnue.')
-    const message = await readMail(acc, cleanPath(path), cleanUids([uid])[0])
-    const mine = new Set(accountsFromEnv().map(a => a.email.toLowerCase()))
-    const other = message.from.address && !mine.has(message.from.address) ? message.from.address : (message.to.find(t => !mine.has(t)) ?? null)
-    const [thread, tags] = await Promise.all([
-      other ? conversation(acc, other).catch(() => []) : Promise.resolve([]),
-      other ? whoIs(db, [other]) : Promise.resolve({} as Record<string, WhoTag>),
+    if (!accOk(input.acc)) throw new Error('Boîte inconnue.')
+    const items = input.items.slice(-30).map(i => {
+      if (!accOk(i.acc)) throw new Error('Boîte inconnue.')
+      return { acc: i.acc, path: cleanPath(i.path), uid: cleanUids([i.uid])[0], box: i.box === 'sent' ? 'sent' as const : 'in' as const }
+    })
+    const address = input.address ? String(input.address).slice(0, 200) : null
+    const [older, tags] = await Promise.all([
+      address ? olderOfThread(input.acc, address, String(input.subject ?? '')).catch(() => []) : Promise.resolve([]),
+      address ? whoIs(db, [address]) : Promise.resolve({} as Record<string, WhoTag>),
     ])
-    const who = other ? tags[other] ?? null : null
+    const vus = new Set(items.map(i => `${i.acc}|${i.path}|${i.uid}`))
+    const extra = older.filter(m => !vus.has(`${m.acc}|${m.path}|${m.uid}`)).map(m => ({ acc: m.acc, path: m.path, uid: m.uid, box: m.box }))
+    const lus = await readThread([...extra, ...items].slice(-40))
+    const ids = new Set<string>()
+    const messages = lus.filter(m => !m.messageId || (!ids.has(m.messageId) && !!ids.add(m.messageId)))
+    if (!messages.length) throw new Error('Message introuvable (déplacé ou supprimé ?).')
+    const who = address ? Object.values(tags)[0] ?? null : null
+
+    let prospection: ProspectionMail[] = []
+    if (who?.contactId) {
+      const { data } = await db.from('outreach_sends').select('id, message_id, sent_at').eq('contact_id', who.contactId).eq('status', 'envoye').not('sequence_id', 'is', null).order('sent_at', { ascending: false }).limit(6)
+      const rendus = await Promise.all((data ?? []).filter(x => !x.message_id || !ids.has(x.message_id)).map(async x => {
+        const r = await renderSentEmail(db, x.id).catch(() => null)
+        return r ? { id: x.id as string, date: new Date(r.sent_at).toISOString(), subject: r.subject, text: r.text.split('\n\n--\n')[0].trim() } : null
+      }))
+      prospection = rendus.filter((x): x is ProspectionMail => !!x)
+    }
+
+    // Réponse ou relance proposée, à relire : seulement pour un pro de la prospection
     let proposition: Opened['proposition'] = null
     if (who?.kind === 'pro' && who.audience && ['a_repondu', 'interesse'].includes(who.stage ?? '')) {
-      const p = proposerRelance({ prenom: who.prenom ?? null, audience: who.audience as Audience, ville: who.ville ?? null, texteReponse: message.text, objet: message.subject, joursDepuisReponse: 0 })
-      proposition = { objet: p.objet, texte: p.texte, conseil: p.conseil }
+      const recus = messages.filter(m => m.box === 'in')
+      const last = messages[messages.length - 1], lastIn = recus[recus.length - 1]
+      const moi = maDerniereReponse({ lastFromMe: last.box === 'sent', lastDate: last.date, lastInDate: lastIn?.date ?? null } as Conversation, who)
+      const base = { prenom: who.prenom ?? null, audience: who.audience as Audience, ville: who.ville ?? null, objet: last.subject }
+      const jours = moi ? Math.floor((Date.now() - new Date(moi).getTime()) / 86400_000) : null
+      if (jours !== null && jours >= 5) proposition = { genre: 'relance', ...proposerRappel({ ...base, joursDepuisMaReponse: jours }), conseil: null }
+      else if (jours === null && lastIn) {
+        const p = proposerRelance({ ...base, texteReponse: lastIn.main || (lastIn.html ? htmlToText(lastIn.html) : ''), joursDepuisReponse: 0 })
+        proposition = { genre: 'reponse', objet: p.objet, texte: p.texte, conseil: p.conseil }
+      }
     }
-    return { message, thread, who, proposition }
+    return { messages, prospection, who, proposition }
   })
 }
 

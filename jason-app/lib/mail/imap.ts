@@ -7,9 +7,8 @@ import { ImapFlow, type FetchMessageObject, type FetchQueryObject, type MessageS
 import nodemailer from 'nodemailer'
 import MailComposer from 'nodemailer/lib/mail-composer'
 import PostalMime from 'postal-mime'
+import { baseSubject, htmlToText, snippet, splitQuoted, splitQuotedHtml, type EnvMsg } from './threads'
 import { isAutomated, isBounceFrom, mailAccounts, normEmail, plainToHtml, TRI, type MailAccountConfig, type MailAccountId } from './pure'
-
-export type FolderKey = 'inbox' | 'traiter' | 'sent' | 'pj' | 'auto' | 'junk' | 'trash' | 'starred'
 
 export interface MailRow {
   acc: MailAccountId
@@ -136,19 +135,6 @@ const AUTOMATED_Q: SearchObject = {
     { from: 'noreply' }, { from: 'no-reply' }, { from: 'mailer-daemon' }, { from: 'notification' },
   ],
 }
-/** Critères de recherche : une liste combinée en « ET » (chaque critère cherché, puis les UID croisés). */
-function criteria(folder: FolderKey, q: string, unread: boolean): SearchObject[] {
-  const parts: SearchObject[] = []
-  if (folder === 'traiter') parts.push({ seen: false }, { not: AUTOMATED_Q })
-  if (folder === 'auto') parts.push(AUTOMATED_Q)
-  if (folder === 'pj') parts.push({ header: { 'content-type': 'multipart/mixed' } })
-  if (folder === 'starred') parts.push({ flagged: true })
-  if (unread && folder !== 'traiter') parts.push({ seen: false })
-  const t = q.trim().slice(0, 100)
-  if (t) parts.push({ or: [{ from: t }, { to: t }, { subject: t }, { body: t }] })
-  return parts.length ? parts : [{ all: true }]
-}
-
 async function searchAll(c: ImapFlow, parts: SearchObject[]): Promise<number[]> {
   let acc: Set<number> | null = null as Set<number> | null
   for (const p of parts) {
@@ -194,45 +180,7 @@ function toRow(acc: MailAccountId, path: string, m: FetchMessageObject): MailRow
 }
 const FETCH_LIST: FetchQueryObject = { uid: true, envelope: true, flags: true, size: true, internalDate: true, bodyStructure: true, headers: ['list-unsubscribe', 'auto-submitted', 'precedence'] }
 
-/** Les plus récents d'un dossier (par UID décroissant), `limit` au plus. */
-async function latest(c: ImapFlow, acc: MailAccountId, path: string, query: SearchObject | SearchObject[], limit: number): Promise<MailRow[]> {
-  const lock = await c.getMailboxLock(path)
-  try {
-    const uids = await searchAll(c, Array.isArray(query) ? query : [query])
-    if (!uids.length) return []
-    const pick = uids.slice(-limit)
-    const rows: MailRow[] = []
-    for await (const m of c.fetch(pick, FETCH_LIST, { uid: true })) rows.push(toRow(acc, path, m))
-    return rows
-  } finally { lock.release() }
-}
-
-export const PAGE = 40
-
-export interface ListResult { rows: MailRow[]; more: boolean; errors: Array<{ acc: MailAccountId; message: string }> }
-
-/** Liste réunie de plusieurs boîtes, triée par date, page par page. */
-export async function listMail(opts: { accounts: MailAccountId[]; folder: FolderKey; q: string; unread: boolean; page: number }): Promise<ListResult> {
-  const accs = accountsFromEnv().filter(a => opts.accounts.includes(a.id))
-  const need = (opts.page + 1) * PAGE + 1
-  const errors: ListResult['errors'] = []
-  const all = (await Promise.all(accs.map(async a => {
-    try {
-      return await withImap(a, async c => {
-        const special: Special = opts.folder === 'sent' ? 'sent' : opts.folder === 'trash' ? 'trash' : opts.folder === 'junk' ? 'junk' : 'inbox'
-        const path = await folderPath(c, special)
-        if (!path) return []
-        return latest(c, a.id, path, criteria(opts.folder, opts.q, opts.unread), need)
-      })
-    } catch (e) {
-      errors.push({ acc: a.id, message: e instanceof Error ? e.message.slice(0, 160) : 'connexion impossible' })
-      return []
-    }
-  }))).flat()
-  all.sort((x, y) => (y.date ?? '').localeCompare(x.date ?? ''))
-  const start = opts.page * PAGE
-  return { rows: all.slice(start, start + PAGE), more: all.length > start + PAGE, errors }
-}
+export interface ListResult { errors: Array<{ acc: MailAccountId; message: string }> }
 
 // ── Lecture d'un message ─────────────────────────────────────────────────
 export interface MailAttachment { index: number; filename: string; mimeType: string; size: number; inline: boolean }
@@ -265,40 +213,131 @@ function byteLen(content: ArrayBuffer | Uint8Array | string): number {
   return typeof content === 'string' ? Buffer.byteLength(content) : content.byteLength
 }
 
-export async function readMail(accId: MailAccountId, path: string, uid: number): Promise<MailMessage> {
-  const a = getAccount(accId)
-  return withImap(a, async c => {
-    const { source, flags } = await rawSource(c, path, uid)
+/** Lit et décode un message ; un message reçu passe en « lu ». */
+async function parseMessage(c: ImapFlow, accId: MailAccountId, path: string, uid: number): Promise<MailMessage> {
+  const { source, flags } = await rawSource(c, path, uid)
+  if (!flags.has('\\Seen')) {
     const lock = await c.getMailboxLock(path)
-    try { if (!flags.has('\\Seen')) await c.messageFlagsAdd(String(uid), ['\\Seen'], { uid: true }) } finally { lock.release() }
-    const p = await PostalMime.parse(source)
-    let html = p.html ?? null
-    // Images intégrées (cid:) remplacées par leur contenu, pour l'aperçu
-    if (html) {
-      for (const att of p.attachments) {
-        const cid = att.contentId?.replace(/^<|>$/g, '')
-        if (!cid || byteLen(att.content) > MAX_INLINE_IMG || !/^image\//.test(att.mimeType)) continue
-        html = html.split(`cid:${cid}`).join(`data:${att.mimeType};base64,${bufToBase64(att.content)}`)
-      }
+    try { await c.messageFlagsAdd(String(uid), ['\\Seen'], { uid: true }) } finally { lock.release() }
+  }
+  const p = await PostalMime.parse(source)
+  let html = p.html ?? null
+  // Images intégrées (cid:) remplacées par leur contenu, pour l'aperçu
+  if (html) {
+    for (const att of p.attachments) {
+      const cid = att.contentId?.replace(/^<|>$/g, '')
+      if (!cid || byteLen(att.content) > MAX_INLINE_IMG || !/^image\//.test(att.mimeType)) continue
+      html = html.split(`cid:${cid}`).join(`data:${att.mimeType};base64,${bufToBase64(att.content)}`)
     }
-    const addr = (x?: { address?: string } | null) => normEmail(x?.address) || null
-    return {
-      acc: accId, path, uid,
-      subject: p.subject || '(sans objet)',
-      date: p.date ? new Date(p.date).toISOString() : null,
-      from: { name: p.from?.name || null, address: addr(p.from) },
-      to: (p.to ?? []).map(t => addr(t)).filter((x): x is string => !!x),
-      cc: (p.cc ?? []).map(t => addr(t)).filter((x): x is string => !!x),
-      replyTo: addr(p.replyTo?.[0]),
-      messageId: p.messageId ?? null,
-      references: [...(p.references?.split(/\s+/) ?? []), ...(p.messageId ? [p.messageId] : [])].filter(Boolean).slice(-20),
-      html, text: p.text ?? null,
-      attachments: p.attachments.map((att, index) => ({
-        index, filename: att.filename || `piece-${index + 1}`, mimeType: att.mimeType, size: byteLen(att.content),
-        inline: att.disposition === 'inline' && !!att.contentId && /^image\//.test(att.mimeType),
-      })),
-      flagged: flags.has('\\Flagged'),
+  }
+  const addr = (x?: { address?: string } | null) => normEmail(x?.address) || null
+  return {
+    acc: accId, path, uid,
+    subject: p.subject || '(sans objet)',
+    date: p.date ? new Date(p.date).toISOString() : null,
+    from: { name: p.from?.name || null, address: addr(p.from) },
+    to: (p.to ?? []).map(t => addr(t)).filter((x): x is string => !!x),
+    cc: (p.cc ?? []).map(t => addr(t)).filter((x): x is string => !!x),
+    replyTo: addr(p.replyTo?.[0]),
+    messageId: p.messageId ?? null,
+    references: [...(p.references?.split(/\s+/) ?? []), ...(p.messageId ? [p.messageId] : [])].filter(Boolean).slice(-20),
+    html, text: p.text ?? null,
+    attachments: p.attachments.map((att, index) => ({
+      index, filename: att.filename || `piece-${index + 1}`, mimeType: att.mimeType, size: byteLen(att.content),
+      inline: att.disposition === 'inline' && !!att.contentId && /^image\//.test(att.mimeType),
+    })),
+    flagged: flags.has('\\Flagged'),
+  }
+}
+
+export async function readMail(accId: MailAccountId, path: string, uid: number): Promise<MailMessage> {
+  return withImap(getAccount(accId), c => parseMessage(c, accId, path, uid))
+}
+
+/** Message d'une conversation : la partie écrite, séparée de l'historique cité. */
+export interface ThreadMessage extends MailMessage { box: 'in' | 'sent'; main: string; mainHtml: string | null; hasQuoted: boolean; apercu: string }
+
+export async function readThread(items: Array<{ acc: MailAccountId; path: string; uid: number; box: 'in' | 'sent' }>): Promise<ThreadMessage[]> {
+  const byAcc = new Map<MailAccountId, typeof items>()
+  for (const i of items) byAcc.set(i.acc, [...(byAcc.get(i.acc) ?? []), i])
+  const all = await Promise.all([...byAcc].map(([accId, list]) => withImap(getAccount(accId), async c => {
+    const out: ThreadMessage[] = []
+    for (const i of list) {
+      // Un message déplacé entre-temps ne doit pas empêcher de lire les autres
+      const m = await parseMessage(c, accId, i.path, i.uid).catch(() => null)
+      if (!m) continue
+      const h = m.html ? splitQuotedHtml(m.html) : null
+      const t = splitQuoted(m.text ?? (m.html ? htmlToText(m.html) : ''))
+      out.push({ ...m, box: i.box, main: t.main, mainHtml: h ? h.main : null, hasQuoted: h ? h.quoted : !!t.quoted, apercu: snippet(h ? htmlToText(h.main) : t.main) })
     }
+    return out
+  })))
+  for (const accId of byAcc.keys()) forgetEnvelopes(accId)
+  return all.flat().sort((x, y) => (x.date ?? '').localeCompare(y.date ?? ''))
+}
+
+// ── En-têtes des conversations ───────────────────────────────────────────
+export type BoxKey = 'main' | 'junk' | 'trash'
+const FETCH_ENV: FetchQueryObject = { ...FETCH_LIST, headers: ['list-unsubscribe', 'auto-submitted', 'precedence', 'references'] }
+const ENV_CACHE = new Map<string, { at: number; msgs: EnvMsg[] }>()
+const ENV_TTL = 45_000
+function forgetEnvelopes(accId: MailAccountId) { for (const k of ENV_CACHE.keys()) if (k.startsWith(`${accId}|`)) ENV_CACHE.delete(k) }
+
+async function envelopes(c: ImapFlow, accId: MailAccountId, path: string, box: 'in' | 'sent', query: SearchObject, limit: number): Promise<EnvMsg[]> {
+  const lock = await c.getMailboxLock(path)
+  try {
+    const uids = await searchAll(c, [query])
+    if (!uids.length) return []
+    const out: EnvMsg[] = []
+    for await (const m of c.fetch(uids.slice(-limit), FETCH_ENV, { uid: true })) {
+      // Une ligne References longue est repliée sur plusieurs lignes
+      const refs = (m.headers?.toString('utf8').replace(/\r?\n[ \t]+/g, ' ').match(/^references:\s*(.+)$/im)?.[1] ?? '').match(/<[^<>\s]+>/g) ?? []
+      out.push({ ...toRow(accId, path, m), box, messageId: m.envelope?.messageId || null, inReplyTo: m.envelope?.inReplyTo || null, references: refs.slice(-20) })
+    }
+    return out
+  } finally { lock.release() }
+}
+
+/** En-têtes récents (reçus et envoyés) pour bâtir les conversations. Gardés 45 s. */
+export async function loadEnvelopes(opts: { accounts: MailAccountId[]; box: BoxKey; q: string }): Promise<{ msgs: EnvMsg[]; errors: ListResult['errors'] }> {
+  const accs = accountsFromEnv().filter(a => opts.accounts.includes(a.id))
+  const errors: ListResult['errors'] = []
+  const t = opts.q.trim().slice(0, 100)
+  const query: SearchObject = t ? { or: [{ from: t }, { to: t }, { subject: t }, { body: t }] } : { all: true }
+  const msgs = (await Promise.all(accs.map(async a => {
+    const key = `${a.id}|${opts.box}|${t}`
+    const hit = ENV_CACHE.get(key)
+    if (hit && Date.now() - hit.at < ENV_TTL) return hit.msgs
+    try {
+      const got = await withImap(a, async c => {
+        if (opts.box !== 'main') {
+          const path = await folderPath(c, opts.box)
+          return path ? envelopes(c, a.id, path, 'in', query, 100) : []
+        }
+        const inbox = await envelopes(c, a.id, 'INBOX', 'in', query, 300)
+        const sentPath = await folderPath(c, 'sent')
+        return [...inbox, ...(sentPath ? await envelopes(c, a.id, sentPath, 'sent', query, 200) : [])]
+      })
+      if (ENV_CACHE.size > 60) ENV_CACHE.clear()
+      ENV_CACHE.set(key, { at: Date.now(), msgs: got })
+      return got
+    } catch (e) {
+      errors.push({ acc: a.id, message: e instanceof Error ? e.message.slice(0, 160) : 'connexion impossible' })
+      return []
+    }
+  }))).flat()
+  return { msgs, errors }
+}
+
+/** Messages plus anciens du même échange (même personne, même objet), au-delà de la liste chargée. */
+export async function olderOfThread(accId: MailAccountId, address: string, subject: string): Promise<EnvMsg[]> {
+  const addr = normEmail(address), base = baseSubject(subject)
+  if (!addr || base.length < 4) return []
+  return withImap(getAccount(accId), async c => {
+    const inbox = await envelopes(c, accId, 'INBOX', 'in', { from: addr }, 30)
+    const sentPath = await folderPath(c, 'sent')
+    const sent = sentPath ? await envelopes(c, accId, sentPath, 'sent', { to: addr }, 30) : []
+    return [...inbox, ...sent].filter(m => baseSubject(m.subject) === base)
   })
 }
 
@@ -314,19 +353,6 @@ export async function readAttachment(accId: MailAccountId, path: string, uid: nu
   })
 }
 
-/** Échange avec une adresse : reçus et envoyés de la même boîte, du plus ancien au plus récent. */
-export async function conversation(accId: MailAccountId, address: string): Promise<MailRow[]> {
-  const a = getAccount(accId)
-  const addr = normEmail(address)
-  if (!addr) return []
-  return withImap(a, async c => {
-    const inbox = await latest(c, accId, 'INBOX', { from: addr }, 8)
-    const sentPath = await folderPath(c, 'sent')
-    const sent = sentPath ? await latest(c, accId, sentPath, { to: addr }, 8) : []
-    return [...inbox, ...sent].sort((x, y) => (x.date ?? '').localeCompare(y.date ?? '')).slice(-12)
-  })
-}
-
 // ── Actions ──────────────────────────────────────────────────────────────
 export async function setFlag(accId: MailAccountId, path: string, uids: number[], flag: '\\Seen' | '\\Flagged', on: boolean): Promise<void> {
   const a = getAccount(accId)
@@ -337,6 +363,7 @@ export async function setFlag(accId: MailAccountId, path: string, uids: number[]
       else await c.messageFlagsRemove(uids.join(','), [flag], { uid: true })
     } finally { lock.release() }
   })
+  forgetEnvelopes(accId)
 }
 
 export async function moveTo(accId: MailAccountId, path: string, uids: number[], dest: 'trash' | 'archive' | 'inbox'): Promise<void> {
@@ -347,6 +374,7 @@ export async function moveTo(accId: MailAccountId, path: string, uids: number[],
     const lock = await c.getMailboxLock(path)
     try { await c.messageMove(uids.join(','), target, { uid: true }) } finally { lock.release() }
   })
+  forgetEnvelopes(accId)
 }
 
 // ── Envoi ────────────────────────────────────────────────────────────────
@@ -382,6 +410,7 @@ export async function sendMail(o: Outgoing): Promise<{ messageId: string }> {
     const sent = await folderPath(c, 'sent', true)
     if (sent) await c.append(sent, raw, ['\\Seen'])
   }).catch(() => null)
+  forgetEnvelopes(o.from)
   return { messageId }
 }
 
@@ -442,6 +471,7 @@ export async function analyseTri(): Promise<TriBoite[]> {
 /** Met à la corbeille une catégorie du tri (recalculée ici, jamais les messages étoilés). */
 export async function appliquerTri(accId: MailAccountId, kind: 'automatiques' | 'rebonds'): Promise<number> {
   const a = getAccount(accId)
+  forgetEnvelopes(accId)
   return withImap(a, async c => {
     const trash = await folderPath(c, 'trash', true)
     if (!trash) return 0
