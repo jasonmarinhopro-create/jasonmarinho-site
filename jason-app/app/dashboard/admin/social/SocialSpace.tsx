@@ -188,14 +188,6 @@ const YT_FORMATS = [
   { nom: 'L’extrait', duree: 'moins d’une minute', role: 'Le moment le plus fort du guide, en vertical, qui renvoie vers la vidéo entière.', cadence: '1 par semaine, le samedi à 11 h', etat: 'Suit le guide', on: false },
   { nom: 'Le Reel en Short', duree: '15 à 40 secondes', role: 'Fait découvrir la chaîne, sans travail en plus.', cadence: '2 par semaine à 18 h', etat: 'Actif', on: true },
 ]
-const YT_ETAPES: Array<[string, string]> = [
-  ['La question', 'Une question que les hôtes tapent vraiment, prise dans le programme.'],
-  ['Le script', 'Écrit à partir de sources officielles, chiffres recalculés.'],
-  ['La voix', 'La tienne, reproduite à partir de tes enregistrements. Elle donne le rythme.'],
-  ['Les écrans', 'Animés aux couleurs de Guidhôte, contrôlés avant rendu.'],
-  ['La mise en ligne', 'Titre, miniature, chapitres et sources, par Make.'],
-]
-
 const jourCourt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
 
 export function YoutubeVideos({ videos, tonsPrets, onVoix }: { videos: VideoRow[]; tonsPrets: string[] | null; onVoix: () => void }) {
@@ -247,32 +239,6 @@ export function YoutubeVideos({ videos, tonsPrets, onVoix }: { videos: VideoRow[
         </div>
       </section>
     </div>
-  )
-}
-
-// Topos (22/12/2026, Jason : « n'hésite pas à me faire des petits topos, je connais pas tout »).
-// Une idée par carte, en mots simples ; aucun chiffre sans source.
-const YT_TOPOS: Array<{ q: string; r: string; pour: string }> = [
-  { q: 'Pourquoi YouTube, et pas seulement Instagram ?', r: 'Un post Instagram vit quelques jours. Une vidéo qui répond à une question continue d’être trouvée par ceux qui la tapent, des mois plus tard, sur YouTube comme dans Google.', pour: 'Chaque guide répond à une recherche précise, affichée dans le calendrier.' },
-  { q: 'Comment YouTube choisit-il une vidéo à montrer ?', r: 'Il regarde deux choses : est-ce que les gens cliquent quand ils voient la miniature, et est-ce qu’ils restent ensuite. L’une sans l’autre ne suffit pas.', pour: 'La miniature et le titre font cliquer, les 10 premières secondes font rester.' },
-  { q: 'À quoi servent le titre et la miniature ?', r: 'La miniature attrape l’œil, le titre donne la raison de cliquer. S’ils disent la même chose, tu perds une chance de convaincre.', pour: 'Sur ta première vidéo : la miniature montre qui se sert, le titre pose la question.' },
-  { q: 'C’est quoi, les chapitres ?', r: 'Les minutages écrits dans la description. Ils découpent la vidéo en parties, qu’on peut ouvrir directement, et YouTube comprend mieux de quoi elle parle.', pour: 'Ils sont créés tout seuls à partir de la voix.' },
-  { q: 'C’est quoi, un lien suivi ?', r: 'Un lien normal avec une petite étiquette au bout, « vient de YouTube, vidéo 100 € ». Quand quelqu’un clique, tes statistiques savent d’où il arrive.', pour: 'Chaque vidéo a son étiquette : tu sauras laquelle amène des visites.' },
-  { q: 'Pourquoi dire que la voix est synthétique ?', r: 'YouTube demande de le déclarer quand un logiciel fait parler une vraie personne, même si c’est toi. Ne pas le faire peut valoir un avertissement.', pour: 'C’est coché à l’envoi, et la description précise que la voix est la tienne.' },
-  { q: 'Pourquoi des Shorts en plus ?', r: 'Ils touchent des gens qui ne te connaissent pas, mais leur lien ne se clique pas. Le Short fait découvrir, le guide amène sur le site.', pour: 'Chaque guide aura son extrait vertical qui renvoie vers lui.' },
-  { q: 'Quels chiffres regarder au début ?', r: 'Pas les vues : elles seront basses, c’est normal sur une jeune chaîne. Regarde la durée regardée et les commentaires. Si les gens restent, les vues viendront.', pour: 'Au bout de 4 ou 5 vidéos, je te dirai quels sujets garder.' },
-]
-
-export function YoutubeTopos() {
-  return (
-    <section className="jm-block" style={st.col}>
-      <h2 style={st.title}>YouTube, expliqué simplement</h2>
-      <div className="yt-topos">
-        {YT_TOPOS.map(t => <article key={t.q}><h3>{t.q}</h3><p>{t.r}</p><p className="pour">{t.pour}</p></article>)}
-      </div>
-      <h2 style={{ ...st.title, marginTop: 6 }}>Comment une vidéo est fabriquée</h2>
-      <ol className="yt-etapes">{YT_ETAPES.map(([t, d], i) => <li key={t}><span className="sp-num">{i + 1}</span><b>{t}</b><span>{d}</span></li>)}</ol>
-    </section>
   )
 }
 
@@ -373,22 +339,12 @@ const CSS = `
 .sp-gcard p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .sp-gcard.main p{font-size:15px;font-weight:600}
 .sp-glabel{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.75}
-.yt-etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media (max-width:1000px){.yt-etapes{grid-template-columns:minmax(0,1fr)}}
-.yt-etapes li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--tile-bg);font-size:13px;line-height:1.45;color:var(--text-2)}
-.yt-etapes b{font-size:14px;color:var(--text);margin-top:4px}
 .yt-todo{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .yt-cta{appearance:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#F2BE3D;color:#0E1A14;font-size:14px;font-weight:700}
 .yt-cta:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .yt-date{flex:0 0 130px;font-size:13.5px;font-weight:600;color:var(--accent-text)}
 .yt-date small{display:block;font-size:12px;font-weight:400;color:var(--text-3)}
 .yt-lien{font-size:13px;font-weight:600;color:var(--accent-text)}
-.yt-topos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:900px){.yt-topos{grid-template-columns:minmax(0,1fr)}}
-.yt-topos article{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:14px;background:var(--tile-bg)}
-.yt-topos h3{margin:0;font-family:inherit;font-size:15px;font-weight:700;color:var(--text);line-height:1.35}
-.yt-topos p{margin:0;font-size:14px;line-height:1.55;color:var(--text-2)}
-.yt-topos .pour{margin-top:auto;font-weight:600;color:var(--accent-text)}
 .yt-prog{list-style:none;margin:0;padding:0}
 .yt-prog li{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line-soft)}
 .yt-prog li:first-child{border-top:0;padding-top:0}

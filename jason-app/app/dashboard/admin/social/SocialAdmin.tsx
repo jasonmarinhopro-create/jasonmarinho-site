@@ -16,7 +16,8 @@ import SocialComments from './SocialComments'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
 import SocialVoix, { usePrises } from './SocialVoix'
-import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, YoutubeTopos, spaceTabs, type SpaceTab } from './SocialSpace'
+import SocialComprendre from './SocialComprendre'
+import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, spaceTabs, type SpaceTab } from './SocialSpace'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABEL, SPACES, SPACE_ORDER, postOnNetwork, type Space } from './constants'
 
@@ -418,7 +419,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
 
       {space === 'youtube' && tab === 'videos' && <YoutubeVideos videos={videos} tonsPrets={voix.prises ? voix.prises.map(p => p.ton) : null} onVoix={() => setTab('voix')} />}
       {space === 'youtube' && tab === 'voix' && <SocialVoix prises={voix.prises} erreur={voix.erreur} onChange={voix.recharger} />}
-      {space === 'youtube' && tab === 'topos' && <YoutubeTopos />}
+      {space === 'youtube' && tab === 'topos' && <SocialComprendre videos={videos} />}
       {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} />}
 
       {space && tab === 'publications' && (

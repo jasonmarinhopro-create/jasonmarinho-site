@@ -1,0 +1,116 @@
+{
+  "slug": "100-euros-airbnb",
+  "verifie": "2026-12-22",
+  "essentiel": [
+    "Trois morceaux partent avant toi : la commission d’Airbnb, le ménage et l’impôt.",
+    "Le piège : au micro-BIC, l’impôt se calcule sur ce que le voyageur a payé, pas sur ce que tu as reçu.",
+    "Dans l’exemple, 100 € affichés laissent 43 €. Avec d’autres chiffres, le résultat change : c’est un exemple, pas une moyenne."
+  ],
+  "calcul": [
+    ["Le voyageur paie 2 nuits à 100 € et 50 € de ménage", "250,00 €"],
+    ["Commission Airbnb : 18,6 % de 250 €", "- 46,50 €"],
+    ["Équipe de ménage (50 €), linge et produits (15 €)", "- 65,00 €"],
+    ["Impôt : 29,6 % de 175 €", "- 51,80 €"],
+    ["Il reste, soit 43 € la nuit", "86,70 €"]
+  ],
+  "points": [
+    {
+      "titre": "La taxe de séjour n’est pas ton argent",
+      "simple": "C’est une taxe votée par la commune et payée par le voyageur, par personne et par nuit. Quand la réservation et le paiement passent par une plateforme comme Airbnb, c’est elle qui la collecte et la reverse à la commune.",
+      "exemple": "Elle s’ajoute aux 250 € du séjour. Elle ne fait que passer, donc elle n’est pas dans la barre de la vidéo.",
+      "attention": "En réservation directe, c’est à toi de la demander au voyageur et de la reverser à la commune.",
+      "sources": [{ "nom": "economie.gouv.fr, les obligations des hébergeurs", "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs" }]
+    },
+    {
+      "titre": "La commission Airbnb : 15,5 %, ou 18,6 % avec la TVA",
+      "simple": "Avant, l’hôte et le voyageur payaient chacun des frais. Depuis le 13 octobre 2026 en Europe, tout est à la charge de l’hôte : 15,5 %. Airbnb te facture un service, donc la TVA de 20 % s’ajoute à ces frais si tu n’as pas de numéro de TVA.",
+      "exemple": "15,5 % × 1,20 = 18,6 %. Sur 250 €, cela fait 46,50 €. Les frais de ménage sont compris dans la base.",
+      "attention": "Un hôte qui a donné son numéro de TVA à Airbnb voit 15,5 % sur son relevé : il déclare lui-même la TVA. Si on te dit « moi c’est 15,5 », c’est souvent pour ça.",
+      "sources": [
+        { "nom": "Airbnb, simplification des frais de service", "url": "https://www.airbnb.com/resources/hosting-homes/a/simplifying-service-fees-on-airbnb-771" },
+        { "nom": "Airbnb, combien paient les hôtes", "url": "https://www.airbnb.com/resources/hosting-homes/a/how-much-does-airbnb-charge-hosts-288" }
+      ]
+    },
+    {
+      "titre": "Le micro-BIC : l’impôt sur ce que le voyageur a payé",
+      "simple": "Louer un meublé, c’est une activité commerciale pour l’impôt : tes revenus sont des BIC. Au régime micro, tu déclares tes recettes brutes et l’État retire un pourcentage fixe, l’abattement, qui remplace toutes tes charges. Tu ne peux donc déduire ni la commission, ni le ménage, ni le crédit.",
+      "exemple": "Tu as reçu 203,50 € d’Airbnb, mais tu déclares 250 €. L’abattement de 30 % s’applique dessus : 175 € imposables.",
+      "attention": "Les textes officiels parlent du « total des loyers acquis ». Je n’en ai pas trouvé qui cite la commission d’une plateforme mot pour mot. L’autre choix est le régime réel : tu déduis tes vraies charges, avec une comptabilité à tenir.",
+      "sources": [
+        { "nom": "BOFiP, location en meublé, régime fiscal", "url": "https://bofip.impots.gouv.fr/bofip/3610-PGP.html/identifiant=BOI-BIC-CHAMP-40-20-20200205" },
+        { "nom": "impots.gouv.fr, les régimes d’imposition", "url": "https://www.impots.gouv.fr/particulier/les-regimes-dimposition" }
+      ]
+    },
+    {
+      "titre": "Abattement : 30 % ou 50 %, selon le classement",
+      "simple": "Un meublé de tourisme non classé a 30 % d’abattement, jusqu’à 15 000 € de recettes par an. Un meublé classé a 50 %, jusqu’à 83 600 € pour les recettes de 2026. Au-dessus du plafond, tu passes au régime réel.",
+      "exemple": "Sur 250 € : 175 € imposables si tu n’es pas classé, 125 € si tu l’es.",
+      "attention": "Beaucoup d’articles donnent encore les anciens taux (50 % et 71 %). Ils ont changé avec la loi du 19 novembre 2024.",
+      "sources": [{ "nom": "impots.gouv.fr, meublé de tourisme, le nouveau régime", "url": "https://www.impots.gouv.fr/particulier/questions/je-suis-proprietaire-dune-location-meublee-de-tourisme-quel-est-le-nouveau" }]
+    },
+    {
+      "titre": "Deux prélèvements s’additionnent : ta tranche et les 18,6 %",
+      "simple": "Sur la partie imposable, tu paies d’abord l’impôt sur le revenu, au taux de ta tranche : 0, 11, 30, 41 ou 45 %. Puis les prélèvements sociaux, 18,6 % pour un loueur non professionnel, même si tu ne paies pas d’impôt sur le revenu.",
+      "exemple": "11 % + 18,6 % = 29,6 %. Sur 175 €, cela fait 51,80 €. Dans la tranche à 30 %, ce serait 85,05 €, et il ne resterait que 27 € par nuit.",
+      "attention": "Il y a deux fois 18,6 % dans la vidéo, et c’est un hasard : l’un est la commission avec TVA, l’autre les prélèvements sociaux (17,2 % avant la loi de financement de la sécurité sociale pour 2026).",
+      "sources": [
+        { "nom": "service-public.gouv.fr, prélèvements sociaux", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329" },
+        { "nom": "service-public.gouv.fr, tranches de l’impôt", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419" }
+      ]
+    },
+    {
+      "titre": "Ce que les 43 € ne comptent pas",
+      "simple": "Le crédit, l’assurance, l’électricité, la taxe foncière, les réparations : tout cela sort encore de ta poche. Les 43 € sont ce qui reste après la commission, le ménage et l’impôt, pas ton bénéfice.",
+      "exemple": "Avec 600 € de charges fixes par mois, il faut 14 nuits à 43 € juste pour les couvrir.",
+      "attention": "Au-delà de 23 000 € de recettes par an en courte durée, les cotisations sociales de l’Urssaf remplacent en principe les prélèvements sociaux : le calcul de la vidéo ne vaut plus.",
+      "sources": [{ "nom": "service-public.gouv.fr, cotisations sur la location meublée", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34102" }]
+    },
+    {
+      "titre": "Levier 1 : allonger les séjours",
+      "simple": "Le ménage est un coût par séjour, pas par nuit. Plus le voyageur reste, plus ce coût se dilue.",
+      "exemple": "4 nuits : 450 € payés, moins 83,70 € de commission, 65 € de ménage et 93,24 € d’impôt. Il reste 208,06 €, soit 52 € la nuit au lieu de 43.",
+      "attention": "Une durée minimum trop longue peut laisser des nuits vides. À régler selon la saison et ton calendrier.",
+      "sources": []
+    },
+    {
+      "titre": "Levier 2 : faire classer ton meublé",
+      "simple": "Le classement donne de 1 à 5 étoiles, après la visite d’un organisme accrédité. Il est facultatif, payant, et vaut 5 ans. Ce n’est pas la même chose que les étoiles d’Airbnb, qui sont les avis des voyageurs.",
+      "exemple": "Sur le séjour de la vidéo, l’impôt passe de 51,80 € à 37 €, donc 14,80 € de gagnés.",
+      "attention": "Compare le prix de la visite avec ce que tu économises en un an. Avec très peu de locations, cela peut ne pas valoir le coup.",
+      "sources": [
+        { "nom": "Atout France, le classement", "url": "https://www.classement.atout-france.fr" },
+        { "nom": "Légifrance, code du tourisme, articles D324-2 et suivants", "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006175549" }
+      ]
+    },
+    {
+      "titre": "Levier 3 : calculer ton prix à l’envers",
+      "simple": "Après 18,6 % de commission, il te reste 81,4 % du prix affiché. Pour savoir combien afficher, tu divises par 0,814. Ajouter 18,6 % au prix ne suffit pas, car la commission se calcule sur le prix final.",
+      "exemple": "Pour recevoir 100 € : 100 ÷ 0,814 = 122,85 €, arrondis à 123 €. Avec 118,60 €, tu ne recevrais que 96,54 €.",
+      "attention": "Ces 100 € sont avant ménage et avant impôt.",
+      "sources": []
+    },
+    {
+      "titre": "Levier 4 : la réservation directe",
+      "simple": "Sans plateforme, pas de commission de plateforme. En échange, c’est toi qui gères le contrat, le paiement, la caution et la taxe de séjour. Les voyageurs déjà venus sont les plus faciles à convaincre.",
+      "exemple": "Sur le séjour de la vidéo, cela représente jusqu’à 46,50 €, avant les frais de paiement.",
+      "attention": "Airbnb interdit de demander ou d’accepter une réservation ou un paiement en dehors de sa plateforme pour un voyageur trouvé chez eux. Ne le propose donc jamais dans sa messagerie : fais-toi connaître par tes propres canaux (site, réseaux, bouche-à-oreille). Et dis toujours que tu es co-fondateur de Driing.",
+      "sources": [{ "nom": "Airbnb, conditions de service pour l’Europe, 2026", "url": "https://assets.airbnb.com/help/2026_Terms_of_Service_for_European_Users_-_French.pdf" }]
+    }
+  ],
+  "mots": [
+    ["LMNP", "Loueur en meublé non professionnel. Le cas de la plupart des hôtes : recettes de 23 000 € au plus par an, ou inférieures aux autres revenus du foyer."],
+    ["BIC", "Bénéfices industriels et commerciaux : la case de l’impôt où vont les revenus d’un meublé."],
+    ["Micro-BIC", "Le régime simplifié : tu déclares tes recettes, l’abattement remplace tes charges."],
+    ["Abattement", "La part de tes recettes qui n’est pas imposée."],
+    ["Tranche d’impôt", "Le taux appliqué à tes derniers euros gagnés, pas à tout ton revenu."],
+    ["Prélèvements sociaux", "CSG, CRDS et prélèvement de solidarité, en plus de l’impôt sur le revenu."],
+    ["Autoliquidation", "Déclarer soi-même la TVA d’un fournisseur étranger, au lieu de la lui payer."]
+  ],
+  "questions": [
+    ["Pourquoi tu dis 18,6 % alors qu’Airbnb annonce 15,5 % ?", "Parce que 15,5 % est le taux hors TVA. Sans numéro de TVA, les 20 % s’ajoutent, ce qui donne 18,6 %."],
+    ["Je peux déduire la commission de ce que je déclare ?", "Pas au micro-BIC : l’abattement est censé couvrir toutes les charges. Au régime réel, oui, c’est une charge."],
+    ["Et si je ne suis pas imposable ?", "Tu ne paies pas d’impôt sur le revenu, mais les prélèvements sociaux de 18,6 % restent dus. Sur l’exemple : 32,55 € au lieu de 51,80 €."],
+    ["Le régime réel, c’est mieux ?", "Cela dépend de tes charges. S’il y a un crédit, des travaux ou beaucoup de frais, il faut comparer les deux, idéalement avec un comptable."],
+    ["Ton calcul marche pour une location à l’année ?", "Non. Un bail d’habitation meublé a 50 % d’abattement, et pas de commission de plateforme."]
+  ]
+}

@@ -46,11 +46,22 @@ Modèle à suivre : `data/youtube/videos/100-euros-airbnb.json` et son
   hypothèses, `Sources`, « La voix est la mienne, reproduite par synthèse vocale. »,
   la question, 3 mots-dièse.
 
+### La fiche « Comprendre » (obligatoire)
+`data/youtube/fiches/<slug>.json`, modèle `100-euros-airbnb.json` : elle apprend le
+sujet à Jason, pas YouTube. Il n'est ni comptable ni juriste. **Un point par idée de la
+vidéo**, sans en sauter : `simple` (l'explication en mots de tous les jours, le pourquoi
+de la règle), `exemple` (le calcul ou un cas concret), `attention` (limite, piège, ce qui
+n'est pas sûr), `sources` (nom et adresse, officielles de préférence ; liste vide
+seulement pour un calcul). Plus `essentiel` (2 ou 3 phrases), `calcul` (facultatif,
+étapes et montants), `mots` (chaque sigle ou mot technique) et `questions` (ce qu'un
+spectateur peut demander en commentaire, avec la réponse). Les chiffres sont les mêmes
+que dans la vidéo. Sans fiche valable, la vidéo n'est pas fabriquée.
+
 ## 4. Contrôler
 ```
-node --input-type=module -e "import{controleVideo}from'./scripts/youtube/spec.mjs';import fs from'fs';const s=process.argv[1];console.log(controleVideo(JSON.parse(fs.readFileSync('data/youtube/videos/'+s+'.json')),fs.readFileSync('data/youtube/videos/'+s+'.description.txt','utf8')))" <slug>
+node --input-type=module -e "import{controleVideo,controleFiche}from'./scripts/youtube/spec.mjs';import fs from'fs';const s=process.argv[1],j=d=>JSON.parse(fs.readFileSync('data/youtube/'+d+'/'+s+'.json'));console.log(controleVideo(j('videos'),fs.readFileSync('data/youtube/videos/'+s+'.description.txt','utf8')),controleFiche(j('fiches'),s))" <slug>
 ```
-La liste doit être vide. Puis rendre la miniature
+Les deux listes doivent être vides. Puis rendre la miniature
 (`node scripts/youtube/miniature/rendu.cjs data/youtube/videos/<slug>.json /tmp/m.jpg`)
 et la regarder : lisible en tout petit, tête qui ne cache pas une lettre utile.
 

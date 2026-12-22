@@ -34,3 +34,23 @@ export function controleVideo(v, description, now = new Date()) {
   }
   return e
 }
+
+/** Fiche « Comprendre » (data/youtube/fiches/<slug>.json) : le sujet expliqué à Jason, point par point, avec les sources. */
+export function controleFiche(f, slug) {
+  if (!f) return ['fiche Comprendre absente (data/youtube/fiches)']
+  const e = [], texte = JSON.stringify(f)
+  if (f.slug !== slug) e.push('fiche : slug différent')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.verifie ?? '')) e.push('fiche : date de vérification absente')
+  if (!Array.isArray(f.essentiel) || f.essentiel.length < 2) e.push('fiche : au moins 2 phrases dans essentiel')
+  if (!Array.isArray(f.points) || f.points.length < 4) e.push('fiche : au moins 4 points')
+  for (const [i, p] of (f.points ?? []).entries()) {
+    if (!p.titre || !p.simple || !p.exemple) e.push(`fiche, point ${i + 1} : titre, simple et exemple attendus`)
+    if (!Array.isArray(p.sources)) e.push(`fiche, point ${i + 1} : sources attendues (liste vide si simple calcul)`)
+    for (const s of p.sources ?? []) if (!s.nom || !/^https:\/\//.test(s.url ?? '')) e.push(`fiche, point ${i + 1} : source sans nom ou sans adresse https`)
+  }
+  if (!(f.points ?? []).some(p => p.sources?.length)) e.push('fiche : aucune source')
+  for (const k of ['mots', 'questions']) if (!Array.isArray(f[k]) || f[k].length < 3 || f[k].some(x => !Array.isArray(x) || x.length !== 2)) e.push(`fiche : au moins 3 paires dans ${k}`)
+  if (/—/.test(texte)) e.push('fiche : tiret cadratin')
+  if (/\p{Extended_Pictographic}/u.test(texte)) e.push('fiche : emoji')
+  return e
+}

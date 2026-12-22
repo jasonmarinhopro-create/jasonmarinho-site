@@ -10,7 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { controleVideo } from './spec.mjs'
+import { controleVideo, controleFiche } from './spec.mjs'
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 const H = { apikey: KEY, Authorization: `Bearer ${KEY}` }
@@ -36,7 +36,8 @@ function suivante() {
   const prets = fs.readdirSync('data/youtube/videos').filter(f => f.endsWith('.json')).map(f => lire(`data/youtube/videos/${f}`))
     .filter(v => v.publication && !faites.has(v.slug) && Date.parse(v.publication) > now).sort((a, b) => a.publication.localeCompare(b.publication))
   if (!prets.length) return
-  const v = prets[0], errs = controleVideo(v, desc(v.slug))
+  const v = prets[0], fiche = `data/youtube/fiches/${v.slug}.json`
+  const errs = [...controleVideo(v, desc(v.slug)), ...controleFiche(fs.existsSync(fiche) ? lire(fiche) : null, v.slug)]
   if (errs.length) throw new Error(`${v.slug} refusée : ${errs.join(' ; ')}`)
   console.log(v.slug)
 }
