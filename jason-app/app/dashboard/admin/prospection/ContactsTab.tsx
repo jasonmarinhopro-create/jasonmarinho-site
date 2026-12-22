@@ -23,10 +23,10 @@ const PAGE = 80
 
 const VIEW_KEY = 'prospection-contacts-view'
 
-export default function ContactsTab({ audience, contacts, sequences, today }: { audience: Audience; contacts: ContactRow[]; sequences: SequenceRow[]; today: string }) {
+export default function ContactsTab({ audience, contacts, sequences, today, initialStage }: { audience: Audience; contacts: ContactRow[]; sequences: SequenceRow[]; today: string; initialStage?: Stage }) {
   const { confirm, dialog } = useConfirm()
   const [q, setQ] = useState('')
-  const [stage, setStage] = useState<Stage | 'tous'>('tous')
+  const [stage, setStage] = useState<Stage | 'tous'>(initialStage ?? 'tous')
   const [tagFilter, setTagFilter] = useState('')
   const [view, setView] = useState<'liste' | 'pipeline'>('pipeline')
   const [bulkTag, setBulkTag] = useState('')
@@ -38,7 +38,7 @@ export default function ContactsTab({ audience, contacts, sequences, today }: { 
   const [bulkSeq, setBulkSeq] = useState('')
 
   // Vue choisie gardée sur cet appareil
-  useEffect(() => { try { const v = localStorage.getItem(VIEW_KEY); if (v === 'liste' || v === 'pipeline') setView(v) } catch { /* stockage indisponible */ } }, [])
+  useEffect(() => { if (initialStage) { setView('liste'); return } try { const v = localStorage.getItem(VIEW_KEY); if (v === 'liste' || v === 'pipeline') setView(v) } catch { /* stockage indisponible */ } }, [initialStage])
   const chooseView = (v: 'liste' | 'pipeline') => { setView(v); try { localStorage.setItem(VIEW_KEY, v) } catch { /* stockage indisponible */ } }
 
   const mine = useMemo(() => contacts.filter(c => c.audience === audience), [contacts, audience])

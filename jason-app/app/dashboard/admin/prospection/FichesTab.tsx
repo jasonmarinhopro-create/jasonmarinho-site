@@ -29,10 +29,10 @@ function etat(f: FicheAdminRow): { label: string; color: string } {
   return { label: 'E-mail en attente', color: AMBER }
 }
 
-export default function FichesTab({ audience, data }: { audience: Audience; data: FichesAdmin | null }) {
+export default function FichesTab({ audience, data }: { audience: Audience | 'tous'; data: FichesAdmin | null }) {
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const [q, setQ] = useState('')
-  const fiches = useMemo(() => (data?.fiches ?? []).filter(f => METIER_AUD[f.metier] === audience), [data, audience])
+  const fiches = useMemo(() => (data?.fiches ?? []).filter(f => audience === 'tous' || METIER_AUD[f.metier] === audience), [data, audience])
   const liste = useMemo(() => {
     const t = q.trim().toLowerCase()
     return fiches.filter(f => {
@@ -48,9 +48,6 @@ export default function FichesTab({ audience, data }: { audience: Audience; data
   if (!data?.migration) {
     return <div style={ui.card}><p style={ui.sub}>Les fiches non revendiquées ne sont pas encore prêtes (migration 215 à appliquer).</p></div>
   }
-  if (audience === 'hote') {
-    return <div style={ui.card}><p style={ui.sub}>Pas de fiches pour les hôtes : choisis Photographes, Équipes de ménage ou Dépannage.</p></div>
-  }
 
   const { aujourdhui: a, attente, compteurs: c } = data
   const parVille = new Map<string, number>()
@@ -61,20 +58,20 @@ export default function FichesTab({ audience, data }: { audience: Audience; data
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 10 }}>
         <section style={ui.card}>
-          <div style={s.k}><PaperPlaneTilt size={14} weight="bold" />Aujourd&apos;hui, toutes audiences</div>
+          <div style={s.k}><PaperPlaneTilt size={14} weight="bold" />Aujourd&apos;hui, tous métiers</div>
           <div style={s.big}>{a.fiches + a.prospection}<small style={s.small}> / {a.plafond} e-mails</small></div>
           <div style={s.bar}><div style={{ ...s.fill, width: `${Math.min(100, (a.fiches / Math.max(1, a.plafond)) * 100)}%` }} /><div style={{ ...s.fill2, width: `${Math.min(100, (a.prospection / Math.max(1, a.plafond)) * 100)}%` }} /></div>
           <p style={s.line}><span style={s.dot} /> {a.fiches} e-mail{a.fiches > 1 ? 's' : ''} de fiches <span style={{ ...s.dot, background: tint('var(--text-3)', 45) }} /> {a.prospection} de prospection</p>
           <p style={ui.sub}>Plafond partagé : les fiches passent en premier, la prospection prend les places restantes.</p>
         </section>
         <section style={ui.card}>
-          <div style={s.k}><HourglassMedium size={14} weight="bold" />En attente d&apos;envoi, toutes audiences</div>
+          <div style={s.k}><HourglassMedium size={14} weight="bold" />En attente d&apos;envoi, tous métiers</div>
           <div style={s.big}>{attente.fiches}<small style={s.small}> e-mails de fiches</small></div>
           <p style={s.line}>{attente.prospection} e-mail{attente.prospection > 1 ? 's' : ''} de prospection attendent derrière.</p>
           <p style={ui.sub}>Séquences : {data.sequences.length ? data.sequences.map(x => `${({ revendication_photographe: 'Photographes', revendication_menage: 'Ménage', revendication_depannage: 'Dépannage' } as Record<string, string>)[x.cle] ?? x.cle} ${x.active ? 'active' : 'en pause'}`).join(', ') : 'pas encore installées'}.</p>
         </section>
         <section style={ui.card}>
-          <div style={s.k}><SealCheck size={14} weight="bold" />Résultats, toutes audiences</div>
+          <div style={s.k}><SealCheck size={14} weight="bold" />Résultats, tous métiers</div>
           <div style={s.grid4}>
             <div><b style={s.n}>{c.visibles}</b><span style={s.l}>visibles</span></div>
             <div><b style={s.n}>{c.revendiquees}</b><span style={s.l}>revendiquées</span></div>
@@ -87,7 +84,7 @@ export default function FichesTab({ audience, data }: { audience: Audience; data
 
       <section style={ui.card}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-          <h3 style={ui.cardTitle}>Fiches {audience === 'photographe' ? 'des photographes' : audience === 'menage' ? 'des équipes de ménage' : 'du dépannage'}</h3>
+          <h3 style={ui.cardTitle}>{audience === 'tous' ? 'Toutes les fiches' : `Fiches ${audience === 'photographe' ? 'des photographes' : audience === 'menage' ? 'des équipes de ménage' : 'du dépannage'}`}</h3>
           <label style={{ position: 'relative', minWidth: 0, flex: '0 1 260px' }}>
             <MagnifyingGlass size={14} style={{ position: 'absolute', left: 10, top: 11, color: 'var(--text-3)' }} />
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Nom ou ville" aria-label="Chercher une fiche" style={{ ...ui.input, paddingLeft: 30 }} />

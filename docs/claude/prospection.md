@@ -67,3 +67,11 @@ Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencen
 - **Offre** : 2e e-mail des premiers contacts = fiche gratuite (première demande offerte) + Fondateur 39,98 € / an à vie pour les 20 premiers, au lieu de 79,98 € ; e-mails « de l'intérêt à la fiche » = les deux chemins ; relances de saison = « la fiche peut se créer gratuitement » ; hôtes = Découverte gratuite, Standard 19,98 € à vie pour les 50 premiers puis 38,98 €.
 - **Séquences en base** : resynchronisées par le workflow Prospection, opération `synchroniser_textes` (op `sync_playbook`).
 
+
+## Refonte de la page admin (22/12/2026, Jason : « je m'y perds », 4 audiences x 6 onglets)
+
+- **Hôtes retirés de l'interface** (0 contact, se mélangerait avec Driing). Aucune donnée supprimée : les contacts et séquences `hote` restent en base, simplement plus affichés.
+- **5 onglets** : Vue d'ensemble, Fiches à revendiquer, Envois, Contacts, Réglages. Réglages contient trois sous-onglets : Envois et boîte (ancien Réglages), Séquences, Trouver des contacts.
+- **Le métier est un filtre** dans l'en-tête (`ProspectionView.tsx`). « Tous » existe sur Vue d'ensemble, Fiches et Envois ; Contacts, Séquences et Trouver des contacts travaillent sur un métier à la fois (le dernier choisi, photographes par défaut).
+- **Vue d'ensemble** (`OverviewTab.tsx`, calculs purs testés dans `lib/outreach/overview.ts`) : voyant d'état (`etatGeneral`), aujourd'hui (e-mails partis / plafond, boîte Hostinger sur 100, raison du plafond en clair `raisonPlafond`, taux de réponse), chemin par métier (`chemin` : à contacter, contactés, ont répondu, fiche ou client, désinscrits, réponses sans suite), fiches à revendiquer (par métier, état des e-mails), conseils (`conseils` : réponses sans suite à rappeler, réserve basse sous 40, premier e-mail à revoir si plus de désinscrits que de réponses, fiches = décision de Jason, rappels plafond et réserve). Chaque conseil mène au bon onglet (« Voir les N contacts » ouvre Contacts en liste, filtré sur « A répondu »).
+- Plus de bandeau `AdminHero` : conteneur et blocs `.jm-block` de la règle « Trois blocs ». Les contenus des anciens onglets n'ont pas été refaits.

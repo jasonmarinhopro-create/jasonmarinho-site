@@ -20,7 +20,7 @@ const dayKey = (iso: string) => parisDayOf(iso)
 const dayLabel = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
 
 export default function EnvoisTab({ audience, sends, contacts, sequences, dailyCap }: {
-  audience: Audience; sends: SendRow[]; contacts: ContactRow[]; sequences: SequenceRow[]; dailyCap: number
+  audience: Audience | 'tous'; sends: SendRow[]; contacts: ContactRow[]; sequences: SequenceRow[]; dailyCap: number
 }) {
   const [status, setStatus] = useState<'tous' | 'envoye' | 'erreur' | 'repondu'>('tous')
   const [open, setOpen] = useState<SendRow | null>(null)
@@ -31,7 +31,7 @@ export default function EnvoisTab({ audience, sends, contacts, sequences, dailyC
   // Envois de l'audience choisie
   const mine = useMemo(() => sends.filter(s => {
     const c = s.contact_id ? contactById.get(s.contact_id) : null
-    return c ? c.audience === audience : false
+    return c ? (audience === 'tous' ? c.audience !== 'hote' : c.audience === audience) : false
   }), [sends, contactById, audience])
 
   // Réponse attribuée au dernier e-mail envoyé avant la date de réponse
@@ -81,7 +81,7 @@ export default function EnvoisTab({ audience, sends, contacts, sequences, dailyC
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={s.stats}>
         {/* Chiffres de l'audience choisie ; le plafond, lui, vaut pour toutes les audiences */}
-        <Stat label={`Aujourd'hui · ${AUDIENCES[audience].plural}`} value={`${sentToday}`} sub={`plafond de ${dailyCap} par jour, toutes audiences`} />
+        <Stat label={audience === 'tous' ? 'Aujourd’hui · tous métiers' : `Aujourd'hui · ${AUDIENCES[audience].plural}`} value={`${sentToday}`} sub={`plafond de ${dailyCap} par jour, tous métiers`} />
         <Stat label="Envoyés (30 jours)" value={`${ok.length}`} sub={`${contacted} contact${contacted > 1 ? 's' : ''}`} />
         <Stat label="Ont répondu" value={`${replied}`} sub={contacted ? `${Math.round((replied / contacted) * 100)} % des contactés` : 'pas encore d’envoi'} accent />
         <Stat label="Erreurs" value={`${errors}`} sub={errors ? 'adresse refusée ou boîte indisponible' : 'aucune'} warn={errors > 0} />

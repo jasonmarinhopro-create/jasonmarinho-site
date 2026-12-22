@@ -181,7 +181,7 @@ export default function SequencesTab({ audience, sequences, contacts }: { audien
         </div>
         {!list.length && (
           <div style={{ ...ui.card, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <p style={ui.sub}>Aucune séquence pour cette audience. J&apos;en ai préparé pour les photographes, les équipes de ménage et les hôtes : elles s&apos;installent en pause, tu les relis avant de les lancer.</p>
+            <p style={ui.sub}>Aucune séquence pour cette audience. J&apos;en ai préparé pour les photographes, les équipes de ménage et le dépannage : elles s&apos;installent en pause, tu les relis avant de les lancer.</p>
             <button type="button" onClick={install} disabled={busy === 'install'} style={ui.btn}><Sparkle size={14} weight="fill" /> Installer les séquences proposées</button>
           </div>
         )}
