@@ -11,6 +11,10 @@ describe('mailAccounts', () => {
   })
   it('liste toujours les 3 emplacements', () => {
     expect(accountSlots({}).map(s => s.email)).toEqual(['contact@guidhote.fr', 'contact@jasonmarinho.com', 'jason@jasonmarinho.com'])
+    // La prospection passe par jason@ : une seule entrée, avec le mot de passe le plus récent
+    const env = { OUTREACH_SMTP_HOST: 'smtp.hostinger.com', OUTREACH_SMTP_USER: 'Jason@jasonmarinho.com', OUTREACH_SMTP_PASS: 'ancien', MAIL_JASON_PASS: 'nouveau' }
+    expect(accountSlots(env).map(s => s.email)).toEqual(['contact@guidhote.fr', 'jason@jasonmarinho.com'])
+    expect(mailAccounts(env).map(a => [a.id, a.pass])).toEqual([['contact_jm', 'nouveau']])
   })
 })
 

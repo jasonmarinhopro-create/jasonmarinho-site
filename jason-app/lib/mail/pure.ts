@@ -30,12 +30,20 @@ export const SIGNATURE_JM = 'Jason Marinho\nEntrepreneur\n06 30 21 25 92\nguidho
 export interface AccountSlot { id: MailAccountId; email: string; label: string; color: string; secret: string }
 
 /** Les 3 boîtes prévues, branchées ou non (la page dit lesquelles attendent leur mot de passe). */
+// 22/12/2026 : la boîte de la prospection (OUTREACH_SMTP_USER) est en fait
+// jason@jasonmarinho.com. Dans ce cas, une seule entrée pour cette boîte.
+const prospectionUser = (env: Env) => normEmail(val(env, 'OUTREACH_SMTP_USER')) || 'contact@jasonmarinho.com'
+const jasonUser = (env: Env) => normEmail(val(env, 'MAIL_JASON_USER')) || 'jason@jasonmarinho.com'
+const memeBoite = (env: Env) => prospectionUser(env) === jasonUser(env)
+
 export function accountSlots(env: Env): AccountSlot[] {
-  return [
+  const pu = prospectionUser(env)
+  const slots: AccountSlot[] = [
     { id: 'guidhote', email: val(env, 'MAIL_GUIDHOTE_USER') || 'contact@guidhote.fr', label: 'contact@guidhote.fr', color: '#004C3F', secret: 'MAIL_GUIDHOTE_PASS' },
-    { id: 'contact_jm', email: val(env, 'OUTREACH_FROM_EMAIL') || val(env, 'OUTREACH_SMTP_USER') || 'contact@jasonmarinho.com', label: 'contact@jasonmarinho.com', color: '#D9A21B', secret: 'OUTREACH_SMTP_PASS' },
-    { id: 'jason_jm', email: val(env, 'MAIL_JASON_USER') || 'jason@jasonmarinho.com', label: 'jason@jasonmarinho.com', color: '#6E5446', secret: 'MAIL_JASON_PASS' },
+    { id: 'contact_jm', email: pu, label: pu, color: '#D9A21B', secret: memeBoite(env) ? 'OUTREACH_SMTP_PASS et MAIL_JASON_PASS' : 'OUTREACH_SMTP_PASS' },
   ]
+  if (!memeBoite(env)) slots.push({ id: 'jason_jm', email: jasonUser(env), label: jasonUser(env), color: '#6E5446', secret: 'MAIL_JASON_PASS' })
+  return slots
 }
 
 /** Boîtes branchées : celles dont le mot de passe est présent. */
@@ -49,7 +57,9 @@ export function mailAccounts(env: Env): MailAccountConfig[] {
     smtpHost: val(env, 'MAIL_GUIDHOTE_SMTP_HOST') || 'smtp.mail.ovh.net', smtpPort: 465,
     user: slots[0].email, pass: g, fromName: 'Jason Marinho, Guidhôte', signature: SIGNATURE_GUIDHOTE,
   })
-  const cHost = val(env, 'OUTREACH_SMTP_HOST'), cUser = val(env, 'OUTREACH_SMTP_USER'), cPass = pass(env, 'OUTREACH_SMTP_PASS')
+  const cHost = val(env, 'OUTREACH_SMTP_HOST'), cUser = val(env, 'OUTREACH_SMTP_USER')
+  // Même boîte que jason@ : le mot de passe le plus récent (MAIL_JASON_PASS) d'abord
+  const cPass = (memeBoite(env) ? pass(env, 'MAIL_JASON_PASS') : '') || pass(env, 'OUTREACH_SMTP_PASS')
   if (cHost && cUser && cPass) out.push({
     ...slotBase(slots[1]),
     imapHost: val(env, 'OUTREACH_IMAP_HOST') || cHost.replace(/^smtp\./i, 'imap.'), imapPort: Number(val(env, 'OUTREACH_IMAP_PORT')) || 993,
@@ -57,7 +67,7 @@ export function mailAccounts(env: Env): MailAccountConfig[] {
     user: cUser, pass: cPass, fromName: val(env, 'OUTREACH_FROM_NAME') || 'Jason Marinho', signature: SIGNATURE_JM,
   })
   const j = pass(env, 'MAIL_JASON_PASS')
-  if (j) out.push({
+  if (j && slots[2]) out.push({
     ...slotBase(slots[2]),
     imapHost: val(env, 'MAIL_JASON_IMAP_HOST') || 'imap.hostinger.com', imapPort: 993,
     smtpHost: val(env, 'MAIL_JASON_SMTP_HOST') || 'smtp.hostinger.com', smtpPort: 465,
