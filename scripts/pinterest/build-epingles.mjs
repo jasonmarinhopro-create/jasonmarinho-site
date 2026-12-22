@@ -32,7 +32,7 @@ const FEED_MAX = 30
 // mots-clés, Tailwind) : un flux par tableau. Les épingles diffusées à partir de
 // BOARDS_FROM vont dans le flux de leur tableau ; rss-pinterest.xml (tableau
 // « Location courte durée : conseils d'hôte ») garde seulement les plus anciennes.
-export const BOARDS_FROM = '2026-12-23'
+export const BOARDS_FROM = '2026-12-22'
 export const BOARDS = [
   { key: 'calendrier', nom: 'Remplir son calendrier Airbnb', description: 'Prix, saisons, annonce, avis et réservation directe : les conseils pour remplir ta location courte durée toute l’année.', categories: ['revenus', 'visibilite'] },
   { key: 'accueil', nom: 'Accueil voyageurs et expérience Airbnb', description: 'Check-in, équipement, déco, imprévus et avis 5 étoiles : bien accueillir tes voyageurs en location saisonnière.', categories: ['experience'] },

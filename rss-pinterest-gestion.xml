@@ -6,7 +6,16 @@
     <atom:link href="https://guidhote.fr/rss-pinterest-gestion.xml" rel="self" type="application/rss+xml"/>
     <description>Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 07:00:00 GMT</lastBuildDate>
-
+    <lastBuildDate>Tue, 22 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Synchronisation iCal en LCD : 6 règles pour éviter la double réservation entre Airbnb, Booking</title>
+      <link>https://guidhote.fr/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking</link>
+      <guid isPermaLink="false">guidhote-pin-synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Flux iCal, calendrier central, battement entre séjours, synchronisation à la main : 6 règles pour éviter la double réservation entre Airbnb et Booking. Guide gratuit sur guidhote.fr.</description>
+      <category>Automatisation</category>
+      <enclosure url="https://guidhote.fr/img/pinterest/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking.jpg" length="141608" type="image/jpeg"/>
+      <media:content url="https://guidhote.fr/img/pinterest/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
   </channel>
 </rss>
