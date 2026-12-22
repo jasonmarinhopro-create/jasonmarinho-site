@@ -404,9 +404,7 @@ const CSS = `
 .sh-state.ok{background:var(--accent-bg);color:var(--accent-text)}
 .sh-state.warn{background:rgba(242,190,61,.18);color:#8A5A00}
 .sh-state.error{background:var(--danger-bg);color:var(--danger-text)}
-.sh-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:1280px){.sh-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.sh-cards{grid-template-columns:minmax(0,1fr)}}
+.sh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .sh-card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel-bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;border:1px solid transparent;transition:border-color .15s,transform .15s}
 .sh-card:hover{border:1px solid var(--accent-text);transform:translateY(-1px)}
 .sh-card:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}

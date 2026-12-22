@@ -1,5 +1,5 @@
 import {
-  FacebookLogo, InstagramLogo, PinterestLogo, LinkedinLogo, XLogo, ThreadsLogo,
+  FacebookLogo, InstagramLogo, PinterestLogo, LinkedinLogo, XLogo, ThreadsLogo, YoutubeLogo,
 } from '@phosphor-icons/react/dist/ssr'
 
 // Couleurs de la marque, pas celles des plateformes (pas de bleu Facebook ni
@@ -11,6 +11,7 @@ export const PLATFORM_META: Record<string, { label: string; Icon: React.ElementT
   x:         { label: 'X',         Icon: XLogo,         color: 'var(--text)' },
   linkedin:  { label: 'LinkedIn',  Icon: LinkedinLogo,  color: '#6E5446' },
   threads:   { label: 'Threads',   Icon: ThreadsLogo,   color: '#0E1A14' },
+  youtube:   { label: 'YouTube',   Icon: YoutubeLogo,   color: '#B3261E' },
 }
 
 // Statuts d'une cible, en clair
@@ -23,13 +24,14 @@ export const ALL_PLATFORMS = ['instagram', 'facebook', 'threads', 'pinterest', '
 // Réseaux affichés (21/12/2026, refonte avec LinkedIn) : rythme de publication
 // tenu par le community manager (data/social/CONSIGNES.md) et réseau « racine »
 // des stories (facebook_story → facebook).
-export type Network = 'facebook' | 'instagram' | 'threads' | 'linkedin'
-export const NETWORKS: Network[] = ['facebook', 'instagram', 'threads', 'linkedin']
+export type Network = 'facebook' | 'instagram' | 'threads' | 'linkedin' | 'youtube'
+export const NETWORKS: Network[] = ['facebook', 'instagram', 'threads', 'linkedin', 'youtube']
 export const NETWORK_RHYTHM: Record<Network, string> = {
   facebook: '4 posts par semaine à 18 h, stories le mardi et le jeudi',
   instagram: '4 posts par semaine à 18 h, stories le mardi et le jeudi',
   threads: 'Un post écrit pour Threads chaque jour de semaine à 8 h 30, pour lancer la conversation',
   linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
+  youtube: 'Les Reels en Shorts, 2 par semaine',
 }
 export const networkOf = (platform: string): Network | null =>
   platform === 'facebook_story' ? 'facebook' : platform === 'instagram_story' ? 'instagram'
@@ -41,8 +43,8 @@ export const postOnNetwork = (platforms: string[], net: Network | Network[] | 't
 // Espaces de la page (22/12/2026, refonte demandée par Jason : une carte par
 // réseau sur l'accueil, le détail au clic). Facebook et Instagram ensemble :
 // mêmes posts, même compte Meta.
-export type Space = 'meta' | 'threads' | 'linkedin' | 'pinterest'
-export const SPACE_ORDER: Space[] = ['meta', 'threads', 'linkedin', 'pinterest']
+export type Space = 'meta' | 'threads' | 'linkedin' | 'youtube' | 'pinterest'
+export const SPACE_ORDER: Space[] = ['meta', 'threads', 'linkedin', 'youtube', 'pinterest']
 export const SPACES: Record<Space, {
   label: string
   icons: string[]
@@ -104,6 +106,20 @@ export const SPACES: Record<Space, {
       'Accès à renouveler tous les 2 mois : un bouton Reconnecter apparaît avant l’échéance.',
     ],
   },
+  youtube: {
+    label: 'YouTube', icons: ['youtube'], networks: ['youtube'], utm: ['youtube'],
+    connect: '/api/social/connect/youtube', perWeek: 2, unit: 'Shorts', short: '2 Shorts par semaine',
+    rhythm: 'Les Reels publiés aussi en Shorts, 2 par semaine à 18 h',
+    objective: 'Être trouvé sur YouTube et dans Google : les Shorts, puis des vidéos pratiques plus longues.',
+    audience: 'Les hôtes et futurs hôtes qui cherchent une réponse en vidéo (taxe de séjour, ménage, annonce, réglementation).',
+    measure: 'Les vues et les abonnés de la chaîne, puis les visites du site venues de YouTube.',
+    consignes: [
+      'Chaque Reel de la semaine part aussi en Short sur la chaîne, à la même heure.',
+      'Titre tiré de la première ligne, description avec le lien du site (non cliquable dans un Short) et #Shorts.',
+      'Tant que Google n’a pas validé le projet, les vidéos envoyées restent privées.',
+      'Plus tard : des vidéos longues pratiques, où le lien de la description est cliquable.',
+    ],
+  },
   pinterest: {
     label: 'Pinterest', icons: ['pinterest'], networks: [], utm: ['pinterest'],
     connect: null, perWeek: 5, unit: 'épingles', short: '1 épingle chaque jour de semaine',
@@ -137,6 +153,7 @@ export const SPACE_WEEK: Record<Space, Array<{ days: number[]; hour: string; lab
     { days: [5], hour: '8 h 30', label: 'Sondage natif', strong: true },
   ],
   linkedin: [{ days: [2, 3, 4], hour: '9 h', label: 'Post sourcé', strong: true }],
+  youtube: [{ days: [1, 3, 5, 7], hour: '18 h', label: 'Short (si le post est un Reel)', strong: true }],
   pinterest: [{ days: [1, 2, 3, 4, 5], hour: 'matin', label: 'Épingle', strong: true }],
 }
 
@@ -152,6 +169,11 @@ export const SPACE_FACTS: Record<Space, Array<{ text: string; source: string; ur
   ],
   linkedin: [
     { text: 'LinkedIn conseille aux pages entreprise de publier au moins une fois par jour ouvré. Je démarre à 3 posts par semaine, tous sourcés, pour garder la qualité.', source: 'LinkedIn', url: 'https://business.linkedin.com/marketing-solutions/linkedin-pages/best-practices1' },
+  ],
+  youtube: [
+    { text: 'YouTube compte 49 millions de visiteurs uniques par mois en France (août 2025).', source: 'Médiamétrie', url: 'https://www.mediametrie.fr/system/files/2025-09/C1-O-COM%202025%2009%2023%20CP%20Audience%20Internet%20Global%20Ao%C3%BBt%202025.pdf' },
+    { text: 'Google affiche un bloc « vidéos courtes » dans ses résultats : un Short peut ramener des visiteurs depuis la recherche.', source: 'Ahrefs', url: 'https://ahrefs.com/fr/blog/seo-shorts-reels/' },
+    { text: 'Les liens dans les Shorts ne sont plus cliquables depuis le 31/08/2023 : les visites du site viendront surtout des vidéos longues.', source: 'YouTube', url: 'https://yt.be/help/links' },
   ],
   pinterest: [
     { text: 'Pinterest conseille le format vertical 2:3 (1000 x 1500 pixels) et un texte court, lisible sur téléphone.', source: 'Pinterest Business', url: 'https://business.pinterest.com/creative-best-practices' },

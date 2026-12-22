@@ -136,6 +136,15 @@ async function publishOne(file) {
     { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null, options: c.fbComment ? { first_comment: c.fbComment } : null },
     { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram, options: null },
   ])
+  // YouTube (22/12/2026) : le Reel part aussi en Short sur la chaîne, si elle est connectée
+  if (spec.format === 'reel') {
+    const yt = await rest('social_accounts?select=id&platform=eq.youtube&status=eq.active').catch(() => [])
+    if (yt.length) {
+      const desc = [String(spec.legende).trim(), spec.lien ? `À lire : ${spec.lien}` : '', '#Shorts #locationcourteduree #airbnb'].filter(Boolean).join('\n\n')
+      await insertTargets([{ post_id: post.id, platform: 'youtube', status: 'pending', body_override: desc, options: null }])
+      await rest(`social_posts?id=eq.${post.id}`, { method: 'PATCH', body: JSON.stringify({ platforms: ['facebook', 'instagram', 'youtube'] }) }).catch(() => {})
+    }
+  }
   // Cibles story à part : si la migration 160 manque, le post part quand même
   if (story.length) {
     await rest('social_post_targets', { method: 'POST', body: JSON.stringify(['facebook_story', 'instagram_story'].map(platform => (

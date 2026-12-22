@@ -9,6 +9,7 @@ import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccoun
 export { isAccountFor }
 import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
+import { uploadYouTubeShort, refreshYouTubeToken, getYouTubeStats } from '@/lib/social/youtube'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
 
@@ -80,6 +81,11 @@ export async function dispatchPost(postId: string): Promise<void> {
         // Version courte du post (body_override) ; media_override : visuels propres à Threads
         const media = (target.media_override as string[] | null)?.length ? target.media_override as string[] : content.mediaUrls
         externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: media }, target.pending_media_id ?? null, (target.options ?? null) as { topic_tag?: string; poll?: string[] } | null)
+      } else if (target.platform === 'youtube') {
+        // Short : la vidéo verticale du Reel (body_override : titre et description)
+        const video = content.mediaUrls.find(u => /\.mp4(\?|$)/i.test(u))
+        if (!video) throw new Error('YouTube : pas de vidéo dans ce post')
+        externalId = await uploadYouTubeShort(await youtubeToken(db, account), video, content.body)
       } else if (target.platform === 'instagram') {
         externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
       } else if (storyNetwork(target.platform)) {
@@ -182,6 +188,15 @@ async function linkedinToken(db: ReturnType<typeof serviceClient>, account: { id
   }
 }
 
+/** Jeton YouTube (1 heure) : renouvelé avec le jeton de renouvellement dès qu'il expire dans moins de 5 minutes. */
+async function youtubeToken(db: ReturnType<typeof serviceClient>, account: { id: string; access_token: string; refresh_token?: string | null; token_expires_at?: string | null }): Promise<string> {
+  const exp = account.token_expires_at ? new Date(account.token_expires_at).getTime() : 0
+  if (exp - Date.now() > 5 * 60_000 || !account.refresh_token) return decryptToken(account.access_token)
+  const r = await refreshYouTubeToken(decryptToken(account.refresh_token))
+  await db.from('social_accounts').update({ access_token: encryptToken(r.accessToken), token_expires_at: new Date(Date.now() + r.expiresIn * 1000).toISOString(), updated_at: new Date().toISOString() }).eq('id', account.id)
+  return r.accessToken
+}
+
 /** Jeton Threads (60 jours) : prolongé quand il expire dans moins de 7 jours. */
 async function threadsToken(db: ReturnType<typeof serviceClient>, account: { id: string; access_token: string; token_expires_at?: string | null }): Promise<string> {
   const token = decryptToken(account.access_token)
@@ -279,7 +294,9 @@ async function refreshTargetStats(
           ? await getLinkedInPostStats(target.external_post_id, accessToken)
           : target.platform === 'threads'
             ? await getThreadsPostStats(target.external_post_id, accessToken)
-            : null
+            : target.platform === 'youtube'
+              ? await getYouTubeStats(target.external_post_id, await youtubeToken(db, account as unknown as Parameters<typeof youtubeToken>[1]))
+              : null
     if (!insights) return false
     await db.from('social_post_targets').update({
       like_count: insights.likeCount,
