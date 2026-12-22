@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { parseFiche } from './fiche'
+import { insecables, parseFiche } from './fiche'
 
 describe('parseFiche', () => {
   it('lit chaque fiche du dépôt sans rien perdre', () => {
     const dir = '../data/youtube/fiches'
     for (const f of readdirSync(dir)) {
-      const raw = readFileSync(`${dir}/${f}`, 'utf8'), brut = JSON.parse(raw), lue = parseFiche(raw)
+      const raw = readFileSync(`${dir}/${f}`, 'utf8'), brut = JSON.parse(insecables(raw)), lue = parseFiche(raw)
       expect(lue?.slug).toBe(f.replace('.json', ''))
       expect(lue).toEqual({ calcul: [], ...brut })
     }

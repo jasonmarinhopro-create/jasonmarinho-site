@@ -76,11 +76,15 @@ function FicheVue({ f, v }: { f: Fiche; v?: VideoRow }) {
             <li key={p.titre}>
               <span className="fc-num">{i + 1}</span>
               <div className="fc-corps">
-                <h3>{p.titre}</h3>
-                <p>{p.simple}</p>
-                {p.exemple && <p className="fc-ex"><b>Exemple</b>{p.exemple}</p>}
-                {p.attention && <p className="fc-att"><Warning size={16} weight="fill" aria-hidden /><span>{p.attention}</span></p>}
-                {p.sources.length > 0 && <p className="fc-src">{p.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener">{s.nom} <ArrowSquareOut size={13} aria-hidden /></a>)}</p>}
+                <div>
+                  <h3>{p.titre}</h3>
+                  <p>{p.simple}</p>
+                  {p.sources.length > 0 && <p className="fc-src">{p.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener">{s.nom} <ArrowSquareOut size={13} aria-hidden /></a>)}</p>}
+                </div>
+                <div>
+                  {p.exemple && <p className="fc-ex"><b>Exemple</b>{p.exemple}</p>}
+                  {p.attention && <p className="fc-att"><Warning size={16} weight="fill" aria-hidden /><span>{p.attention}</span></p>}
+                </div>
               </div>
             </li>
           ))}
@@ -120,7 +124,9 @@ const CSS = `
 .fc-points li{display:flex;gap:16px;padding:22px 0;border-top:1px solid var(--border)}
 .fc-points li:first-child{border-top:0;padding-top:4px}
 .fc-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tile-bg);font-size:14px;font-weight:700;color:var(--accent-text)}
-.fc-corps{min-width:0;max-width:820px;display:flex;flex-direction:column;gap:10px}
+.fc-corps{min-width:0;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;align-items:start}
+.fc-corps>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:1000px){.fc-corps{grid-template-columns:minmax(0,1fr)}}
 .fc-corps h3{margin:3px 0 0;font-family:inherit;font-size:17px;font-weight:700;line-height:1.35;color:var(--text)}
 .fc-corps p{margin:0;font-size:15px;line-height:1.6;color:var(--text-2)}
 .fc-corps .fc-ex{padding:12px 16px;border-radius:12px;background:var(--tile-bg);color:var(--text)}

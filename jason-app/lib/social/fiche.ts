@@ -17,10 +17,13 @@ const paires = (x: unknown): Array<[string, string]> =>
 
 export const estSlugVideo = (s: unknown): s is string => typeof s === 'string' && /^[a-z0-9-]{3,60}$/.test(s)
 
+/** Espaces insécables : « », %, € et la ponctuation double ne passent pas seuls à la ligne. */
+export const insecables = (t: string) => t.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+
 /** Fiche absente ou abîmée : null. Seules les sources en https sont gardées. */
 export function parseFiche(raw: string | null): Fiche | null {
   try {
-    const d = JSON.parse(raw ?? '') as Partial<Fiche>
+    const d = JSON.parse(insecables(raw ?? '')) as Partial<Fiche>
     const points = (Array.isArray(d.points) ? d.points : []).filter(p => p?.titre && p.simple)
       .map(p => ({ ...p, sources: (Array.isArray(p.sources) ? p.sources : []).filter(s => s?.nom && /^https:\/\//.test(s.url)) }))
     if (!estSlugVideo(d.slug) || !points.length) return null
