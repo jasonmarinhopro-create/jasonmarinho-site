@@ -12,17 +12,17 @@
       "titre": "100 € la nuit sur Airbnb : combien il te reste vraiment ?",
       "question": "combien rapporte un Airbnb",
       "etat": "programmee",
-      "duree": "3 min 10",
-      "ton": "pose",
+      "duree": "3 min",
+      "ton": "enjoue",
       "date": "2026-12-23",
-      "youtube_id": "e5_h_PSsi_w"
+      "youtube_id": "CK8tyLXlEFs"
     },
     {
       "slug": "taxe-de-sejour",
       "titre": "Taxe de séjour : qui la collecte, combien, et ce que tu dois faire",
       "question": "taxe de séjour Airbnb comment ça marche",
       "etat": "a_ecrire",
-      "ton": "pose",
+      "ton": "enjoue",
       "date": "2027-01-07"
     },
     {
@@ -30,7 +30,7 @@
       "titre": "Déclarer ses revenus Airbnb : la bonne case, sans se tromper",
       "question": "comment déclarer revenus Airbnb",
       "etat": "a_ecrire",
-      "ton": "pose",
+      "ton": "enjoue",
       "date": "2027-01-14"
     },
     {
@@ -62,7 +62,7 @@
       "titre": "Meublé classé : est-ce que ça vaut le coup pour toi ?",
       "question": "classement meublé de tourisme",
       "etat": "a_ecrire",
-      "ton": "pose",
+      "ton": "enjoue",
       "date": "2027-02-11"
     },
     {
@@ -71,7 +71,7 @@
       "question": "numéro d’enregistrement Airbnb",
       "etat": "attente",
       "note": "Dès l’ouverture du téléservice national",
-      "ton": "pose"
+      "ton": "enjoue"
     }
   ]
 }
