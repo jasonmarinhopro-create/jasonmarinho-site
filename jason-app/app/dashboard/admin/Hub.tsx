@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { CountUp, LivePages } from './HubClient'
+import { CountUp, LivePages, TrafficColumns, SocialDays } from './HubClient'
 import { trendText, initials, socialWeek, unknownOrigin, topPartners, healthTiles, pendingItems, pct } from '@/lib/admin/overview-hub'
 import type { MemberSpace, SpaceSummary } from '@/lib/admin/members-cockpit'
 import type { TodayData } from '@/lib/acquisition/traffic'
@@ -178,11 +178,20 @@ export function SanteCard({ checks }: { checks: HealthCheck[] | null }) {
 // ── Trafic et Google ──────────────────────────────────────────────────────
 export function TraficCard({ week, month }: { week: AudienceSide | null; month: AudienceSide | null }) {
   const days = week ? week.series.slice(-7) : []
-  const max = Math.max(1, ...days.map(d => d.visitors))
   const origin = month ? unknownOrigin(month.signupSources) : null
   const labels = new Map((month?.signupSources ?? []).map(s => [s.key, s.label]))
+  const cols = days.map((d, i) => {
+    const dt = new Date(`${d.date}T12:00:00Z`)
+    return {
+      key: d.date,
+      short: dt.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', ''),
+      full: (t => t.charAt(0).toUpperCase() + t.slice(1))(dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' })),
+      visitors: d.visitors, prev: d.prev, signups: d.signups, today: i === days.length - 1,
+    }
+  })
   return (
-    <Link prefetch={false} href="/dashboard/admin/provenance" className="ov-c ov-trafic" style={v(5)}>
+    <div className="ov-c ov-link ov-trafic" style={v(5)}>
+      <Link prefetch={false} href="/dashboard/admin/provenance" className="ov-cover" aria-label="Ouvrir Trafic et Google" />
       <div style={{ minWidth: 0 }}>
         <Head label="Trafic et Google" />
         <div className="ov-big">{week ? <CountUp value={week.visitors} /> : '–'}<small>visiteurs, 7 jours</small></div>
@@ -197,17 +206,8 @@ export function TraficCard({ week, month }: { week: AudienceSide | null; month: 
           </div>
         )}
       </div>
-      {days.length > 0 && (
-        <div className="ov-cols" aria-label="Visiteurs des 7 derniers jours">
-          {days.map((d, i) => (
-            <div key={d.date} title={`${nf(d.visitors)} visiteurs`}>
-              <b className={i === days.length - 1 ? 'today' : undefined} style={{ height: `${Math.max(4, (d.visitors / max) * 100)}%`, animationDelay: `${0.7 + i * 0.07}s` }} />
-              <span>{new Date(`${d.date}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </Link>
+      {cols.length > 0 && <TrafficColumns days={cols} />}
+    </div>
   )
 }
 
@@ -265,27 +265,18 @@ export function SocialCard({ extras, now }: { extras: OverviewExtras; now: Date 
   const done = week?.reduce((s, d) => s + d.done, 0) ?? 0
   const failed = week?.reduce((s, d) => s + d.failed, 0) ?? 0
   return (
-    <Link prefetch={false} href="/dashboard/admin/social" className="ov-c ov-social" style={v(8)}>
+    <div className="ov-c ov-link ov-social" style={v(8)}>
+      <Link prefetch={false} href="/dashboard/admin/social" className="ov-cover" aria-label="Ouvrir Réseaux sociaux" />
       <Head label="Réseaux sociaux · 7 derniers jours" />
-      {week ? (
-        <>
-          <div className="ov-week">
-            {week.map(d => (
-              <div key={d.day} className={d.today ? 'today' : undefined}>
-                {d.short}<b>{d.num}</b>
-                <span className="ov-pips">{d.done === 0 ? <i className="none" /> : Array.from({ length: Math.min(d.done, 3) }, (_, k) => <i key={k} className={d.failed > k ? 'ko' : undefined} />)}</span>
-              </div>
-            ))}
-          </div>
-          <div className="ov-note">{pl(done, 'publication')} en 7 jours{failed > 0 ? `, ${pl(failed, 'échec')} à regarder` : ', sans erreur'}</div>
-        </>
-      ) : <div className="ov-note">Publications indisponibles pour l’instant</div>}
-    </Link>
+      {week
+        ? <SocialDays week={week} summary={`${pl(done, 'publication')} en 7 jours${failed > 0 ? `, ${pl(failed, 'échec')} à regarder` : ', sans erreur'}`} />
+        : <div className="ov-note">Publications indisponibles pour l’instant</div>}
+    </div>
   )
 }
 
 // ── Partenaires ───────────────────────────────────────────────────────────
-export function PartenairesCard({ clicks }: { clicks: { total: number; byPartner: Array<{ partner: string; count: number }> } }) {
+export function PartenairesCard({ clicks, earningsSlot }: { clicks: { total: number; byPartner: Array<{ partner: string; count: number }> }; earningsSlot?: React.ReactNode }) {
   const top = topPartners(clicks.byPartner)
   const max = Math.max(1, ...top.map(t => t.count))
   return (
@@ -303,7 +294,20 @@ export function PartenairesCard({ clicks }: { clicks: { total: number; byPartner
           ))}
         </div>
       )}
+      {earningsSlot}
     </Link>
+  )
+}
+
+/** Gains de l'affiliation, en petit sous la liste (22/12/2026, Jason : « savoir si je gagne de l'argent ou pas, en très discret ») */
+export function PartnerEarnings({ earnings }: { earnings: { earnedCents: number; pendingCents: number } | null }) {
+  if (!earnings) return null
+  const e = (c: number) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })
+  return (
+    <div className="ov-earn">
+      {earnings.earnedCents > 0 ? `${e(earnings.earnedCents)} gagnés en tout` : 'Aucune commission pour l’instant'}
+      {earnings.pendingCents > 0 ? ` · ${e(earnings.pendingCents)} en attente` : ''}
+    </div>
   )
 }
 
@@ -329,13 +333,15 @@ const HUB_CSS = `
  color:var(--text);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
  animation:ovUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms);
  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-a.ov-c:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,60,45,.45);border-color:color-mix(in srgb,var(--accent-text) 30%,transparent)}
-a.ov-c:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+a.ov-c:hover,.ov-link:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,60,45,.45);border-color:color-mix(in srgb,var(--accent-text) 30%,transparent)}
+a.ov-c:focus-visible,.ov-cover:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 @keyframes ovUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ov-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ov-int{position:relative;z-index:2}
 .ov-skel{min-height:190px;animation:none;opacity:.6}
 .ov-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;color:var(--text-3)}
 .ov-go{width:26px;height:26px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tile-bg);color:var(--accent-text);transition:background .25s,color .25s,transform .25s}
-a.ov-c:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transform:rotate(-45deg)}
+a.ov-c:hover .ov-go,.ov-link:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transform:rotate(-45deg)}
 .ov-big{font-family:var(--font-fraunces),serif;font-weight:300;font-size:44px;line-height:1;margin-top:14px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ov-big small{font-family:var(--font-outfit),sans-serif;font-size:13px;color:var(--text-3);margin-left:6px;letter-spacing:0}
 .ov-big-s{font-size:36px}
@@ -403,10 +409,17 @@ a.ov-c:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transfor
 .ov-chip{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--tile-bg);color:var(--text-2)}
 .ov-chip.w{background:rgba(255,213,107,.3);color:#7A5A00;font-weight:600}
 .ov-cols{display:flex;align-items:flex-end;gap:8px;height:130px;align-self:end}
-.ov-cols > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
-.ov-cols b{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#2E7A66,#004C3F);transform-origin:bottom;animation:ovRise .9s cubic-bezier(.2,.8,.2,1) both}
+.ov-cols > button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0;position:relative;border-radius:8px}
+.ov-cols > button:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.ov-cols b{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#2E7A66,#004C3F);transform-origin:bottom;animation:ovRise .9s cubic-bezier(.2,.8,.2,1) both;transition:filter .2s,opacity .2s}
 .ov-cols b.today{background:linear-gradient(180deg,#FFE08F,#FFD56B)}
-.ov-cols span{font-size:11px;color:var(--text-3)}
+.ov-cols:hover b{opacity:.55}.ov-cols > button.on b{opacity:1;filter:brightness(1.15)}
+.ov-dl{font-size:11px;color:var(--text-3)}
+.ov-tip{position:absolute;top:0;left:calc(100% + 6px);z-index:3;min-width:132px;padding:9px 11px;border-radius:12px;background:#00261F;color:#fff;font-size:12px;line-height:1.45;text-align:left;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);pointer-events:none;animation:ovRot .18s ease both;white-space:nowrap}
+.ov-tip.r{left:auto;right:calc(100% + 6px)}
+.ov-tip strong{display:block;font-weight:600;margin-bottom:2px}
+.ov-tip span{display:block}
+.ov-tip em{display:block;font-style:normal;color:rgba(255,255,255,.6)}
 @keyframes ovRise{from{transform:scaleY(0)}to{transform:none}}
 
 .ov-pros{grid-area:pros}
@@ -424,16 +437,27 @@ a.ov-c:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transfor
 
 .ov-social{grid-area:social}
 .ov-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
-.ov-week > div{border-radius:12px;background:var(--tile-bg);padding:10px 4px;text-align:center;font-size:11.5px;color:var(--text-3);min-width:0}
+.ov-week > button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;background:var(--tile-bg);padding:10px 4px;text-align:center;font-size:11.5px;color:var(--text-3);min-width:0;border:1.5px solid transparent;transition:border-color .2s,transform .2s}
+.ov-week > button:hover{transform:translateY(-2px);border:1.5px solid color-mix(in srgb,var(--accent-text) 35%,transparent)}
+.ov-week > button:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.ov-week > button.sel{border:1.5px solid var(--accent-text)}
 .ov-week b{display:block;font-family:var(--font-fraunces),serif;font-weight:400;font-size:18px;color:var(--text);margin-top:2px}
-.ov-week > div.today{background:#004C3F;color:rgba(255,255,255,.7)}
-.ov-week > div.today b{color:#fff}
+.ov-week > button.today{background:#004C3F;color:rgba(255,255,255,.7)}
+.ov-week > button.today b{color:#fff}
+.ov-week > button.today.sel{border:1.5px solid #FFD56B}
 .ov-pips{display:flex;justify-content:center;gap:3px;margin-top:6px;height:6px}
 .ov-pips i{width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
 .ov-pips i.ko{background:var(--danger-text)}
 .ov-pips i.none{background:transparent;border:1.5px solid var(--line-soft)}
-.ov-week > div.today .ov-pips i{background:#FFD56B}
-
+.ov-week > button.today .ov-pips i{background:#FFD56B}
+.ov-daylist{margin-top:10px;animation:ovRot .25s ease both}
+.ov-post{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12.5px}
+.ov-post:first-child{border-top:none}
+.ov-pt{flex:0 0 40px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.ov-px{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2)}
+.ov-px b{font-weight:600;color:var(--text)}
+.ov-ps{flex-shrink:0;font-size:11.5px;color:var(--accent-text)}
+.ov-ps.ko{color:var(--danger-text)}.ov-ps.partiel{color:#9A7300}.ov-ps.prevu{color:var(--text-3)}
 .ov-parts{grid-area:parts}
 .ov-plist{margin-top:12px}
 .ov-plist > div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:13.5px}
@@ -441,6 +465,7 @@ a.ov-c:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transfor
 .ov-m{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--tile-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent-text)}
 .ov-pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov-plist .ov-tr{flex:0 0 90px;margin:0 0 0 auto}
+.ov-earn{margin-top:10px;font-size:12px;color:var(--text-3)}
 .ov-n{flex:0 0 28px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text-2)}
 
 @media (max-width:1100px){.ov-bento{grid-template-columns:repeat(2,minmax(0,1fr));
@@ -451,7 +476,7 @@ a.ov-c:hover .ov-go{background:var(--accent-text);color:var(--panel-bg);transfor
  .ov-hero{padding:22px;min-height:0}.ov-h1{font-size:34px}
  .ov-hstats b{font-size:24px}.ov-hstats > a{padding:12px}
  .ov-trafic{grid-template-columns:minmax(0,1fr)}
- .ov-week{gap:4px}.ov-week > div{padding:8px 2px}
+ .ov-week{gap:4px}.ov-week > button{padding:8px 2px}.ov-tip{min-width:118px}
  .ov-dots{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}.ov-dots i{height:16px}
 }
 @media (prefers-reduced-motion:reduce){.ov-bento *,.ov-bento{animation:none!important;transition:none!important}}

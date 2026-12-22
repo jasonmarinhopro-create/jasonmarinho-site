@@ -6,8 +6,11 @@ import { getProfile } from '@/lib/queries/profile'
 import { Suspense, cache } from 'react'
 import { loadCockpitTraffic } from '@/lib/acquisition/load'
 import { OverviewUnavailable } from './Cockpit'
-import { HubGrid, HubHero, HeroLive, HeroVisitors, VentesCard, QgCard, HotesCard, SanteCard, TraficCard, ProsCard, ProspectionCard, SocialCard, PartenairesCard, HubSkeleton } from './Hub'
+import { HubGrid, HubHero, HeroLive, HeroVisitors, VentesCard, QgCard, HotesCard, SanteCard, TraficCard, ProsCard, ProspectionCard, SocialCard, PartenairesCard, PartnerEarnings, HubSkeleton } from './Hub'
 import { getOverviewExtras } from '@/lib/admin/overview-extras'
+import { affiliateEarnings } from '@/lib/admin/overview-hub'
+import { getAffilaeOverview } from '@/lib/affiliation/affilae'
+import { getPartnerStackOverview } from '@/lib/affiliation/partnerstack'
 import { getActivation } from '@/lib/admin/activation'
 import { loadHealth } from '@/lib/admin/health-load'
 import { buildMemberSpaces, type CockpitProfile } from '@/lib/admin/members-cockpit'
@@ -200,7 +203,7 @@ export default async function AdminPage() {
         <ProsCard stats={stats} />
         <Suspense fallback={<HubSkeleton area="prosp" />}><ProspectionSection /></Suspense>
         <Suspense fallback={<HubSkeleton area="social" />}><SocialSection /></Suspense>
-        <PartenairesCard clicks={overview.affiliateClicks} />
+        <PartenairesCard clicks={overview.affiliateClicks} earningsSlot={<Suspense fallback={null}><EarningsSection /></Suspense>} />
       </HubGrid>
     </div>
   )
@@ -242,6 +245,18 @@ async function HotesSection({ spaces }: { spaces: Parameters<typeof HotesCard>[0
   let a: Awaited<ReturnType<typeof getActivation>> | null = null
   try { a = await getActivation() } catch { a = null }
   return <HotesCard spaces={spaces} activation={a} />
+}
+// Gains de l'affiliation (Affilae, PartnerStack : appels externes gardés
+// 10 min) : diffusés à part, la carte s'affiche sans les attendre.
+async function EarningsSection() {
+  const [aff, ps] = await Promise.all([
+    getAffilaeOverview().catch(() => null),
+    getPartnerStackOverview().catch(() => null),
+  ])
+  return <PartnerEarnings earnings={affiliateEarnings(
+    aff?.state === 'ok' ? aff.summary.totals : null,
+    ps?.state === 'ok' ? ps.summary.totals : null,
+  )} />
 }
 async function SanteSection() {
   let checks: Awaited<ReturnType<typeof loadHealth>>['checks'] | null = null

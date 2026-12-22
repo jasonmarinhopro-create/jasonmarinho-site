@@ -10,7 +10,7 @@ export interface OverviewExtras {
   outreachSent7: number | null
   outreachErrors7: number | null
   outreachRunning: number | null
-  socialPosts: Array<{ scheduled_at: string | null; status: string }> | null
+  socialPosts: Array<{ scheduled_at: string | null; status: string; platforms?: string[] | null; body?: string | null }> | null
   demandesOpen: number | null
 }
 
@@ -25,7 +25,7 @@ const load = unstable_cache(async (): Promise<OverviewExtras> => {
     db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', week),
     db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'erreur').gte('sent_at', week),
     db.from('outreach_enrollments').select('id', { count: 'exact', head: true }).eq('status', 'en_cours'),
-    db.from('social_posts').select('scheduled_at, status').gte('scheduled_at', socialFrom).lte('scheduled_at', socialTo).limit(300),
+    db.from('social_posts').select('scheduled_at, status, platforms, body').gte('scheduled_at', socialFrom).lte('scheduled_at', socialTo).limit(300),
     db.from('demandes_hotes').select('id', { count: 'exact', head: true }).is('admin_done_at', null),
   ])
   const value: OverviewExtras = {
@@ -38,7 +38,7 @@ const load = unstable_cache(async (): Promise<OverviewExtras> => {
   // Une lecture manquante : rendu quand même, mais pas gardé en cache
   if (sent.error || errors.error || running.error || social.error || demandes.error) throw new IncompleteRead(value)
   return value
-}, ['admin-overview-extras-v1'], { revalidate: 300, tags: ['admin-overview'] })
+}, ['admin-overview-extras-v2'], { revalidate: 300, tags: ['admin-overview'] })
 
 export async function getOverviewExtras(): Promise<OverviewExtras> {
   try {

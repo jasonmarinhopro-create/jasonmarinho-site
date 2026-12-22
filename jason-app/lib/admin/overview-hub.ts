@@ -35,21 +35,53 @@ export function lastSevenDays(now: Date): Array<{ day: string; short: string; nu
   return out
 }
 
-export interface SocialDay { day: string; short: string; num: number; done: number; failed: number; today: boolean }
+export interface SocialPostLine { time: string; platforms: string; excerpt: string; status: 'ok' | 'ko' | 'partiel' | 'prevu' }
+export interface SocialDay { day: string; short: string; num: number; done: number; failed: number; today: boolean; posts: SocialPostLine[] }
 
-/** Publications des 7 derniers jours, jour par jour */
-export function socialWeek(posts: Array<{ scheduled_at: string | null; status: string }>, now: Date): SocialDay[] {
+const PLATFORM: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', threads: 'Threads', pinterest: 'Pinterest', tiktok: 'TikTok', youtube: 'YouTube', x: 'X' }
+const platformName = (p: string) => PLATFORM[p.toLowerCase()] ?? (p.charAt(0).toUpperCase() + p.slice(1))
+
+/** Début du texte d'une publication, sur une ligne, coupé au mot */
+export function excerpt(body: string | null | undefined, max = 80): string {
+  const t = (body ?? '').replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max)
+  const sp = cut.lastIndexOf(' ')
+  return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,.;:!?]+$/, '')}…`
+}
+
+const parisTime = (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
+
+/** Publications des 7 derniers jours, jour par jour, avec le détail de chacune */
+export function socialWeek(posts: Array<{ scheduled_at: string | null; status: string; platforms?: string[] | null; body?: string | null }>, now: Date): SocialDay[] {
   const days = lastSevenDays(now)
   const today = days[days.length - 1].day
   return days.map(d => {
-    const mine = posts.filter(p => p.scheduled_at && parisDayOf(p.scheduled_at) === d.day)
+    const mine = posts.filter(p => p.scheduled_at && parisDayOf(p.scheduled_at) === d.day && p.status !== 'draft')
+      .sort((a, b) => (a.scheduled_at! < b.scheduled_at! ? -1 : 1))
     return {
       ...d,
       done: mine.filter(p => p.status === 'done' || p.status === 'partial').length,
       failed: mine.filter(p => p.status === 'failed' || p.status === 'partial').length,
       today: d.day === today,
+      posts: mine.map(p => ({
+        time: parisTime(p.scheduled_at!),
+        platforms: (p.platforms ?? []).map(platformName).join(', '),
+        excerpt: excerpt(p.body),
+        status: p.status === 'done' ? 'ok' : p.status === 'failed' ? 'ko' : p.status === 'partial' ? 'partiel' : 'prevu',
+      })),
     }
   })
+}
+
+/** Ce que l'affiliation a rapporté (Affilae + PartnerStack) : validé ou payé, et en attente ; null si rien n'est lisible */
+export function affiliateEarnings(...sources: Array<{ byStatus: Record<'en_attente' | 'validee' | 'refusee' | 'payee', number> } | null>): { earnedCents: number; pendingCents: number } | null {
+  const ok = sources.filter((s): s is NonNullable<typeof s> => !!s)
+  if (!ok.length) return null
+  return {
+    earnedCents: ok.reduce((t, s) => t + s.byStatus.validee + s.byStatus.payee, 0),
+    pendingCents: ok.reduce((t, s) => t + s.byStatus.en_attente, 0),
+  }
 }
 
 /** Inscrits dont on ne connaît pas l'origine (canal « Sans origine ») */

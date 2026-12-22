@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { trendText, initials, lastSevenDays, socialWeek, unknownOrigin, topPartners, healthTiles, pendingItems, pct } from './overview-hub'
+import { trendText, initials, lastSevenDays, socialWeek, excerpt, affiliateEarnings, unknownOrigin, topPartners, healthTiles, pendingItems, pct } from './overview-hub'
 import type { HealthCheck } from './health'
 
 describe('Vue d’ensemble (cartes)', () => {
@@ -31,6 +31,17 @@ describe('Vue d’ensemble (cartes)', () => {
     ], new Date('2026-12-22T12:00:00Z'))
     expect(w[6]).toMatchObject({ day: '2026-12-22', done: 1, failed: 0, today: true })
     expect(w[5]).toMatchObject({ done: 1, failed: 2, today: false })
+    expect(w[5].posts.map(p => [p.time, p.status])).toEqual([['10:00', 'partiel'], ['18:00', 'ko']])
+  })
+  it('détail d’une publication : réseaux et début du texte', () => {
+    const w = socialWeek([{ scheduled_at: '2026-12-22T08:30:00Z', status: 'done', platforms: ['facebook', 'linkedin'], body: 'Bonjour\n\nles hôtes' }], new Date('2026-12-22T12:00:00Z'))
+    expect(w[6].posts[0]).toEqual({ time: '09:30', platforms: 'Facebook, LinkedIn', excerpt: 'Bonjour les hôtes', status: 'ok' })
+    expect(excerpt('un deux trois quatre cinq six', 15)).toBe('un deux trois…')
+  })
+  it('gains de l’affiliation : validé ou payé, en attente à part, refusé exclu', () => {
+    const st = (en_attente: number, validee: number, refusee: number, payee: number) => ({ byStatus: { en_attente, validee, refusee, payee } })
+    expect(affiliateEarnings(st(500, 3000, 900, 10000), null, st(0, 0, 0, 500))).toEqual({ earnedCents: 13500, pendingCents: 500 })
+    expect(affiliateEarnings(null, null)).toBeNull()
   })
   it('origine inconnue', () => {
     expect(unknownOrigin([{ key: 'direct', count: 6 }, { key: 'sans', count: 1 }, { key: 'instagram', count: 2 }, { key: 'ia', count: 1 }]))
