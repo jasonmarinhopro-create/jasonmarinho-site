@@ -4,11 +4,11 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-22 01:16 UTC.
+Mis à jour le 2026-12-22 01:25 UTC.
 
+- 2026-12-22 · photo · threads-boite-a-cles-ou-accueil · FB - · IG - · Threads pending · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
 - 2026-12-22 · stories (4 écrans) · stories-fiche-technique-logement · FB - · IG - · stories FB pending IG pending · « Stories : Une fuite pendant les fêtes : ton artisan trouve la vanne en combien de temps ? / Ce qu'elle doit di »
 - 2026-12-22 · carrousel · linkedin-fiche-police-voyageurs-etrangers · FB - · IG - · LinkedIn pending · « Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir une fiche individuelle de poli »
-- 2026-12-22 · texte · (manuel) · FB - · IG - · Threads pending · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
 - 2026-12-21 · carrousel · remise-semaine-3-pieges · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
 - 2026-12-20 · reel · hotel-devis-shooting-5-postes · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. »
 - 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
