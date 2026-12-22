@@ -42,9 +42,6 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
-          METHODE: ${{ inputs.methode }}
-          CHEMIN: ${{ inputs.chemin }}
-          DONNEES: ${{ inputs.donnees }}
         run: python scripts/ovh/mails.py "$OP"
 
   ovh-env:
@@ -69,7 +66,4 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
-          METHODE: ${{ inputs.methode }}
-          CHEMIN: ${{ inputs.chemin }}
-          DONNEES: ${{ inputs.donnees }}
         run: python scripts/ovh/mails.py "$OP"

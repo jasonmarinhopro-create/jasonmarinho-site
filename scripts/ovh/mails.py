@@ -90,9 +90,12 @@ if __name__ == '__main__':
     if op == 'etat':
         etat(c)
     elif op == 'appel':
-        m = (os.environ.get('METHODE') or 'GET').upper()
-        chemin = os.environ['CHEMIN']
-        donnees = json.loads(os.environ['DONNEES']) if os.environ.get('DONNEES') else None
+        # Lu dans l'événement et non en variables : GitHub affiche les variables d'une étape dans le journal public.
+        ev = json.load(open(os.environ['GITHUB_EVENT_PATH'])).get('inputs') or {} if os.environ.get('GITHUB_EVENT_PATH') else {}
+        m = (ev.get('methode') or os.environ.get('METHODE') or 'GET').upper()
+        chemin = ev.get('chemin') or os.environ['CHEMIN']
+        brut = ev.get('donnees') or os.environ.get('DONNEES')
+        donnees = json.loads(brut) if brut else None
         if m != 'GET' and not chemin.startswith(('/email/', '/domain/', '/v2/zimbra/')):
             sys.exit('écriture refusée hors e-mails et domaines')
         try:
