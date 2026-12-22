@@ -1,0 +1,31 @@
+name: 'OVH : e-mails'
+
+# E-mails de guidhote.fr chez OVH (boîte Zimbra, alias, redirections, DNS), par l'API.
+# Lancement à la main seulement. Journal public : jamais d'adresse extérieure ni de secret.
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'etat (lecture seule)'
+        default: etat
+        required: false
+
+permissions: { contents: read }
+concurrency: { group: ovh-mails, cancel-in-progress: false }
+
+jobs:
+  ovh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet ovh==1.2.0
+      - name: OVH
+        env:
+          OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
+          OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
+          OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
+          OP: ${{ inputs.operation }}
+        run: python scripts/ovh/mails.py "$OP"
