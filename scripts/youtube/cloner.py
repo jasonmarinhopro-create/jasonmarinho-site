@@ -1,7 +1,14 @@
-import torch,time,soundfile as sf,sys
+"""Narration avec la voix clonée : une phrase = un fichier jason/<scène>-<phrase>.wav (repris par voix.py)."""
+import json,os,re,sys,time,torch,numpy as np,soundfile as sf
 from qwen_tts import Qwen3TTSModel
-torch.set_num_threads(4)
-t=time.time(); m=Qwen3TTSModel.from_pretrained('models/qwen',device_map='cpu',dtype=torch.float32); print('charge',time.time()-t)
-ref,txt=sys.argv[1],open(sys.argv[2]).read().strip()
-t=time.time(); w,sr=m.generate_voice_clone(text="Tu affiches ton logement à cent euros la nuit sur Airbnb. Dans cet exemple, il t'en reste quarante-trois.",language='French',ref_audio=ref,ref_text=txt)
-sf.write('clone.wav',w[0],sr); print('gen',time.time()-t,'pour',len(w[0])/sr,'s')
+video,sortie,modele,ref,reftxt=sys.argv[1:6]; torch.set_num_threads(4); torch.manual_seed(7)
+m=Qwen3TTSModel.from_pretrained(modele,device_map='cpu',dtype=torch.bfloat16 if '17' in modele else torch.float32)
+pr=m.create_voice_clone_prompt(ref_audio=ref,ref_text=open(reftxt,encoding='utf-8').read().strip())
+os.makedirs(sortie+'/jason',exist_ok=True); t0=time.time()
+seul=set(sys.argv[6].split(',')) if len(sys.argv)>6 else None
+for i,sc in enumerate(json.load(open(video,encoding='utf-8'))['scenes']):
+    for j,b in enumerate(sc['dit']):
+        k=f'{i+1:02d}-{j+1:02d}'; f=f'{sortie}/jason/{k}.wav'
+        if (seul and k not in seul) or (not seul and os.path.exists(f)): continue
+        txt=re.sub(r'\bDriing\b','Dring',b.partition(' || ')[0])
+        w,sr=m.generate_voice_clone(text=txt,language='French',voice_clone_prompt=pr); sf.write(f,w[0],sr); print(k,round(len(w[0])/sr,1),round(time.time()-t0),flush=True)

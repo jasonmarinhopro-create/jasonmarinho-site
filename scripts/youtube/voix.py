@@ -61,6 +61,9 @@ def main():
                 x, s2 = sf.read(perso, dtype='float32')
                 x = x if x.ndim == 1 else x.mean(axis=1)
                 if s2 != sr: x = np.interp(np.arange(0, len(x), s2 / sr), np.arange(len(x)), x).astype(np.float32)
+                # Même niveau d'une phrase à l'autre (mesuré sur la parole, pas sur les silences)
+                parle = x[np.abs(x) > 0.02]
+                if len(parle): x = np.clip(x * (0.12 / np.sqrt((parle ** 2).mean())), -0.98, 0.98)
             else:
                 # Phrase déjà synthétisée avec la même voix : reprise telle quelle
                 sid, vitesse, etapes = voix.get('sid', 5), voix.get('vitesse', 1.0), voix.get('etapes', 12)
