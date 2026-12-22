@@ -4,11 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-21 23:49 UTC.
+Mis à jour le 2026-12-22 00:41 UTC.
 
-- 2026-12-22 · carrousel · linkedin-fiche-police-voyageurs-etrangers · FB - · IG - · LinkedIn pending · « Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir une fiche individuelle de poli »
-- 2026-12-22 · stories (4 écrans) · stories-fiche-technique-logement · FB - · IG - · stories FB pending IG pending · « Stories : Une fuite pendant les fêtes : ton artisan trouve la vanne en combien de temps ? / Ce qu'elle doit di »
-- 2026-12-21 · carrousel · remise-semaine-3-pieges · FB published 0 j'aime 0 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
+- 2026-12-22 · texte · (manuel) · FB - · IG - · Threads pending · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
+- 2026-12-21 · carrousel · remise-semaine-3-pieges · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
 - 2026-12-20 · reel · hotel-devis-shooting-5-postes · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. »
 - 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
 - 2026-12-18 · carrousel · wifi-fetes-connexion · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de films à regarder le soir. Le Wi-F »
@@ -24,7 +23,7 @@ Mis à jour le 2026-12-21 23:49 UTC.
 - 2026-12-08 · stories (4 écrans) · stories-menage-reims-fiche-gratuite · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Un hôte cherche une équipe de ménage à Reims / Ta fiche, gratuite / 39,98 € TTC par an, bloqué à vie »
 - 2026-12-07 · photo · photographe-statistiques-fiche · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? »
 - 2026-12-06 · carrousel · linge-draps-impeccables · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Le linge, c’est la première chose que ton voyageur touche, et souvent la première chose qu’il commente. »
-- 2026-12-06 · stories (3 écrans) · stories-avis-message-depart · FB - · IG - · stories FB published 0 j'aime 0 comm. IG failed · « Stories : Ton voyageur est parti : c’est maintenant que se joue l’avis / Court et personnel / Tu envoies un me »
+- 2026-12-06 · stories (3 écrans) · stories-avis-message-depart · FB - · IG - · stories FB published 0 j'aime 0 comm. IG - · « Stories : Ton voyageur est parti : c’est maintenant que se joue l’avis / Court et personnel / Tu envoies un me »
 - 2026-12-03 · stories demande (4 écrans) · demande-c309e46b · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Une équipe de ménage recherchée à Reims / Ce qu’il faut / Pas encore d’équipes de ménage dans le sec »
 - 2026-12-03 · stories (4 écrans) · stories-consommables-rupture · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Plus de papier toilette à 22 h, et l’avis tombe / Toujours deux séjours d’avance / Une liste à part  »
 - 2026-12-02 · reel · lyon-fete-des-lumieres · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. »
@@ -74,7 +73,7 @@ Mis à jour le 2026-12-21 23:49 UTC.
 - 2026-10-25 · reel · basse-saison-4-reglages · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « La basse saison commence. Ton calendrier, lui, n’a pas à se vider. »
 - 2026-10-25 · stories (3 écrans) · stories-photographe-hotel-4-points · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Avant le shooting, cale ces 4 points / Les droits d’utilisation / Tes photos actuelles, tu sais où t »
 - 2026-10-24 · carrousel · photographe-hotel-4-points · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · « Un hôtel ne se photographie pas comme un studio Airbnb. »
-- 2026-09-07 · carrousel · (manuel) · FB published 0 j'aime 0 comm. · IG failed · « Ce que j’aurais aimé savoir plus tôt. »
+- 2026-09-07 · carrousel · (manuel) · FB published 0 j'aime 0 comm. · IG - · « Ce que j’aurais aimé savoir plus tôt. »
 - 2026-09-06 · carrousel · (manuel) · FB published 0 j'aime 0 comm. · IG published 5 j'aime 1 comm. · « Direct, sans blabla. »
 - 2026-09-04 · photo · (manuel) · FB published 0 j'aime 0 comm. · IG published 5 j'aime 0 comm. · « Si tu dois retenir qu’une chose, retiens celle là. »
 - 2026-08-23 · carrousel · (manuel) · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · « Gabarits de messages voyageurs, prêts à l’emploi »
