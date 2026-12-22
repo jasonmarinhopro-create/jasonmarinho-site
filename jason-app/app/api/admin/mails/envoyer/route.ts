@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { isAdminRequest } from '@/lib/mail/admin-guard'
 import { readAttachment, readMail, sendMail, type OutgoingAttachment } from '@/lib/mail/imap'
 import { normEmail, parseRecipients, type MailAccountId } from '@/lib/mail/pure'
+import { estRappel } from '@/lib/outreach/echanges'
+import { noterEchanges } from '@/lib/outreach/service'
 import { getServiceClient } from '@/lib/supabase/service'
 
 export const dynamic = 'force-dynamic'
@@ -58,11 +60,12 @@ export async function POST(req: NextRequest) {
     // Prospection : « tu lui as répondu », et l'envoi compte dans le plafond de la boîte de prospection
     const db = getServiceClient()
     const now = new Date().toISOString()
-    const { data: contacts } = await db.from('outreach_contacts').select('id, email, email_norm, stage').in('email_norm', [...to, ...cc].map(normEmail))
-    for (const c of (contacts ?? []) as Array<{ id: string; email: string; email_norm: string; stage: string }>) {
+    const { data: contacts } = await db.from('outreach_contacts').select('id, email, email_norm, stage, my_reply_at, last_reply_at, replied_at').in('email_norm', [...to, ...cc].map(normEmail))
+    for (const c of (contacts ?? []) as Array<{ id: string; email: string; email_norm: string; stage: string; my_reply_at: string | null; last_reply_at: string | null; replied_at: string | null }>) {
       const patch: Record<string, string> = { last_contacted_at: now, updated_at: now }
-      if (['a_repondu', 'interesse'].includes(c.stage)) Object.assign(patch, { my_reply_at: now, rappel_at: now })
+      if (['a_repondu', 'interesse'].includes(c.stage)) Object.assign(patch, { my_reply_at: now }, estRappel(c) ? { rappel_at: now } : {})
       await db.from('outreach_contacts').update(patch).eq('id', c.id)
+      await noterEchanges(db, [{ contact_id: c.id, sens: 'envoye', at: now }])
       if (from === 'contact_jm') await db.from('outreach_sends').insert({ contact_id: c.id, email: c.email, subject, message_id: messageId || null, status: 'envoye' })
     }
     return NextResponse.json({ ok: true })

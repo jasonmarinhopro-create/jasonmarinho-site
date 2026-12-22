@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261222_227_prospection_journal_echanges.sql', what: 'Prospection : journal des échanges avec les pros (statistiques de réponse et de relance)', table: 'outreach_echanges', column: 'sens' },
   { file: '20261222_221_prospection_reponses_liens.sql', what: 'Prospection : texte des réponses des pros et liste des sites pour les liens (backlinks)', table: 'backlink_cibles', column: 'statut' },
   { file: '20261222_223_reponses_de_jason_liens_auto.sql', what: 'Prospection : qui a écrit en dernier (réponses de Jason) et liens vers guidhote.fr en automatique', table: 'backlink_cibles', column: 'email_cherche_le' },
   { file: '20261221_219_social_comments_linkedin.sql', what: 'Commentaires LinkedIn de la page Guidhôte (pas de colonne nouvelle : vérifier qu’un commentaire LinkedIn s’enregistre)', table: 'social_comments', column: 'platform' },
@@ -195,7 +196,10 @@ export const WATCHED_WORKFLOWS: WatchedWorkflow[] = [
 
 export function workflowHealth(w: WatchedWorkflow, runs: WorkflowRun[], now: Date): HealthItem {
   const mine = runs.filter(r => r.path === w.path).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  const last = mine.find(r => r.status === 'completed')
+  // Un passage annulé (remplacé par un envoi plus récent, 22/12/2026 : la mise
+  // en ligne annulée par le push suivant s'affichait « en échec ») ou sauté
+  // ne dit rien de l'état : on regarde le dernier vraiment terminé.
+  const last = mine.find(r => r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped')
   if (!last) return { label: w.label, detail: 'aucun passage récent', level: 'warn' }
   const ageH = (now.getTime() - new Date(last.createdAt).getTime()) / 3_600_000
   const when = ageH < 1 ? 'il y a moins d\'une heure' : ageH < 48 ? `il y a ${Math.round(ageH)} h` : `il y a ${Math.round(ageH / 24)} jours`

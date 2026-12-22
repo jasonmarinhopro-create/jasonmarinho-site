@@ -10,6 +10,7 @@ import { useMemo } from 'react'
 import { CaretRight, PauseCircle, CheckCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { BOITE_PAR_JOUR, METIERS, METIER_LABEL, chemin, conseils, pct, raisonPlafond, type Cible, type Conseil, type Metier } from '@/lib/outreach/overview'
+import { dureeCourte, statsEchanges, type EchangeRow, type StatsEchanges } from '@/lib/outreach/echanges'
 import type { FichesAdmin, FicheAdminRow } from '@/lib/revendication/service'
 import type { BacklinkRow, ContactRow, MailConfig, SettingsRow, Stats } from './shared'
 
@@ -17,7 +18,7 @@ const FICHE_METIER: Record<FicheAdminRow['metier'], Metier> = { photographer: 'p
 // Espace fine insécable de fr-FR absente de la police : espace insécable simple
 const fr = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')
 
-export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo, backlinks = null }: {
+export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo, backlinks = null, echanges = null }: {
   metier: Metier | 'tous'
   contacts: ContactRow[]
   stats: Stats
@@ -26,6 +27,7 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
   fiches: FichesAdmin | null
   onGo: (cible: Cible, metier?: Metier) => void
   backlinks?: BacklinkRow[] | null
+  echanges?: EchangeRow[] | null
 }) {
   const chemins = useMemo(() => Object.fromEntries(METIERS.map(m => [m, chemin(contacts, m)])) as Record<Metier, ReturnType<typeof chemin>>, [contacts])
   const shown = metier === 'tous' ? METIERS : [metier]
@@ -163,6 +165,8 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
         </section>
       </div>
 
+      {echanges && <Echanges contacts={contacts} rows={echanges} metier={metier} />}
+
       <section className="jm-block" style={st.col}>
         <div style={st.headRow}><h2 style={st.title}>Ce que je te conseille</h2><span style={st.small}>calculé sur tes chiffres à chaque ouverture</span></div>
         {!liste.length ? <p style={st.empty}>Rien de particulier : tout suit son cours.</p> : (
@@ -172,6 +176,56 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
         )}
       </section>
     </>
+  )
+}
+
+const s1 = (n: number) => (n > 1 ? 's' : '')
+
+/** Tes échanges avec les pros : délai de réponse, suites, relances, messages avant une fiche. */
+function Echanges({ contacts, rows, metier }: { contacts: ContactRow[]; rows: EchangeRow[]; metier: Metier | 'tous' }) {
+  const total = useMemo(() => statsEchanges(contacts, rows, metier === 'tous' ? METIERS : [metier]), [contacts, rows, metier])
+  const par = useMemo(() => (metier === 'tous' ? METIERS.map(m => [m, statsEchanges(contacts, rows, [m])] as [Metier, StatsEchanges]) : []), [contacts, rows, metier])
+  return (
+    <section className="jm-block" style={st.col}>
+      <div style={st.headRow}><h2 style={st.title}>Tes échanges avec les pros</h2><span style={st.small}>tes messages écrits à la main, sans les e-mails automatiques</span></div>
+      {!total.pros ? <p style={st.empty}>Aucun pro ne t&apos;a encore écrit.</p> : (
+        <>
+          <div className="jm-strip">
+            <div>
+              <small style={st.k}>Tu réponds en</small>
+              <b style={st.big}>{dureeCourte(total.delaiH)}</b>
+              <p style={st.p}>{total.reponses ? `délai habituel. ${total.sous24} réponse${s1(total.sous24)} sur ${total.reponses} en moins de 24 h` : 'pas encore de réponse de ta part'}</p>
+            </div>
+            <div>
+              <small style={st.k}>Ont réécrit après ta réponse</small>
+              <b style={st.big}>{total.reecrit}<em style={st.of}> / {total.repondus}</em></b>
+              <p style={st.p}>{total.repondus - total.reecrit > 0 ? `${total.repondus - total.reecrit} n'${total.repondus - total.reecrit > 1 ? 'ont' : 'a'} plus donné de nouvelles` : 'tout le monde a donné suite'}</p>
+            </div>
+            <div>
+              <small style={st.k}>Relancés, puis revenus</small>
+              <b style={st.big}>{total.relances ? total.revenus : '–'}{total.relances > 0 && <em style={st.of}> / {total.relances}</em>}</b>
+              <p style={st.p}>{total.relances ? `dont ${total.relancesGagnes} avec une fiche` : 'aucune relance écrite à la main pour l\'instant'}</p>
+            </div>
+            <div>
+              <small style={st.k}>Messages par pro inscrit</small>
+              <b style={st.big}>{total.messagesParInscrit === null ? '–' : total.messagesParInscrit.toLocaleString('fr-FR')}</b>
+              <p style={st.p}>{total.inscrits ? `en moyenne, sur ${total.inscrits} inscrit${s1(total.inscrits)}` : 'aucun pro qui t\'a écrit n\'a encore de fiche'}{total.inscritsSansEcrire ? `. ${total.inscritsSansEcrire} inscrit${s1(total.inscritsSansEcrire)} sans t'avoir écrit` : ''}</p>
+            </div>
+          </div>
+          {par.map(([m, x]) => (
+            <div key={m} style={{ paddingTop: 14, borderTop: '1px solid var(--line-soft)' }}>
+              <div style={st.mh}><strong style={{ fontSize: 14, color: 'var(--text)' }}>{METIER_LABEL[m].court}</strong><span style={st.small}>{x.pros} pro{s1(x.pros)} t&apos;{x.pros > 1 ? 'ont' : 'a'} écrit</span></div>
+              <div className="pv-path">
+                <Step label="Tu réponds en" n={dureeCourte(x.delaiH)} />
+                <Step label="Ont réécrit" n={x.reecrit} note={`sur ${x.repondus}`} />
+                <Step label="Relancés, revenus" n={x.relances ? x.revenus : '–'} note={x.relances ? `sur ${x.relances}` : undefined} />
+                <Step label="Avec une fiche" n={x.inscrits} note={`sur ${x.pros}`} end />
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+    </section>
   )
 }
 
@@ -194,11 +248,11 @@ function Advice({ c, onGo }: { c: Conseil; onGo: (cible: Cible, metier?: Metier)
   )
 }
 
-function Step({ label, n, note, end, warn }: { label: string; n: number; note?: string; end?: boolean; warn?: boolean }) {
+function Step({ label, n, note, end, warn }: { label: string; n: number | string; note?: string; end?: boolean; warn?: boolean }) {
   return (
     <div style={{ ...st.step, ...(end ? { background: 'var(--accent-bg)' } : {}) }}>
       <small style={st.stepK}>{label}</small>
-      <span><b style={{ fontSize: 18, fontWeight: 700, color: warn ? '#8A5A12' : end ? 'var(--accent-text)' : 'var(--text)' }}>{fr(n)}</b>{note && <em style={st.stepNote}>{note}</em>}</span>
+      <span><b style={{ fontSize: 18, fontWeight: 700, color: warn ? '#8A5A12' : end ? 'var(--accent-text)' : 'var(--text)' }}>{typeof n === 'number' ? fr(n) : n}</b>{note && <em style={st.stepNote}>{note}</em>}</span>
     </div>
   )
 }

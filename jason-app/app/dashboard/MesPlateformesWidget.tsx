@@ -50,7 +50,7 @@ function urlForKey(data: PlatformLinksData, key: BuiltInKey): string | null {
   }
 }
 
-export default function MesPlateformesWidget({ initialData, variant = 'card' }: { initialData: PlatformLinksData; variant?: 'card' | 'kpi' }) {
+export default function MesPlateformesWidget({ initialData, variant = 'card' }: { initialData: PlatformLinksData; variant?: 'card' | 'kpi' | 'hero' }) {
   const [data, setData] = useState<PlatformLinksData>(initialData)
   const [editOpen, setEditOpen] = useState(false)
 
@@ -62,6 +62,35 @@ export default function MesPlateformesWidget({ initialData, variant = 'card' }: 
   // Case « Mes messageries » en haut de l'Accueil (05/12/2026, maquette v3
   // validée par Jason) : même forme que Prochaine arrivée et Revenus, une
   // rangée de pastilles qui ouvrent chacune sa messagerie, « + » pour régler.
+  // Grande carte verte de l'Accueil en grille (22/12/2026) : pastilles nommées
+  // sur fond vert, « + » pour régler ; une seule invitation si rien n'est réglé.
+  if (variant === 'hero') {
+    return (
+      <div style={s.heroWrap} data-tour="plateformes">
+        <span style={s.heroRow}>
+          {activeBuiltIn.map(b => (
+            <a key={b.key} href={urlForKey(data, b.key)!} target="_blank" rel="noopener noreferrer" title={`Ouvrir ${b.label}`} style={s.heroPill} className="hh-pill">
+              <i style={s.heroDot} />{b.label}
+            </a>
+          ))}
+          {customs.map((c, i) => (
+            <a key={`custom-${i}`} href={c.url} target="_blank" rel="noopener noreferrer" title={`Ouvrir ${c.label}`} style={s.heroPill} className="hh-pill">
+              <i style={{ ...s.heroDot, background: '#B7E4D6' }} />{c.label}
+            </a>
+          ))}
+          <button type="button" onClick={() => setEditOpen(true)} style={total === 0 ? s.heroAddWide : s.heroAdd} className="hh-pill"
+            aria-label={total === 0 ? 'Ajouter mes messageries' : 'Modifier mes messageries'} title={total === 0 ? 'Ajouter' : 'Modifier'}>
+            {total === 0 ? <><Plus size={13} weight="bold" /> Ajouter mes messageries Airbnb, Booking, Driing</> : <PencilSimple size={13} weight="bold" />}
+          </button>
+        </span>
+        {total > 0 && <span style={s.heroS}>Un clic ouvre ta messagerie</span>}
+        {editOpen && (
+          <EditPlatformsModal initial={data} onClose={() => setEditOpen(false)} onSaved={(newData) => { setData(newData); setEditOpen(false) }} />
+        )}
+      </div>
+    )
+  }
+
   if (variant === 'kpi') {
     return (
       <div style={s.kpi} data-tour="plateformes">
@@ -320,6 +349,13 @@ function EditPlatformsModal({
 // ─── Styles ────────────────────────────────────────────────────────────
 
 const s: Record<string, React.CSSProperties> = {
+  heroWrap: { display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 },
+  heroRow: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+  heroPill: { display: 'inline-flex', alignItems: 'center', gap: 7, height: 34, padding: '0 13px', borderRadius: 999, background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.16)', color: '#fff', fontSize: 13, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' },
+  heroDot: { width: 7, height: 7, borderRadius: '50%', background: '#FFD56B', flexShrink: 0 },
+  heroAdd: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: 999, background: 'transparent', border: '1px dashed rgba(255,255,255,0.35)', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' },
+  heroAddWide: { display: 'inline-flex', alignItems: 'center', gap: 7, height: 34, padding: '0 14px', borderRadius: 999, background: 'transparent', border: '1px dashed rgba(255,255,255,0.35)', color: 'rgba(255,255,255,0.85)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
+  heroS: { fontSize: 12, color: 'rgba(255,255,255,0.55)' },
   kpi: { display: 'flex', flexDirection: 'column', gap: 4, padding: '12px 16px', borderRadius: 12, background: 'var(--tile-bg)', border: '1px solid var(--line-soft)', minWidth: 0 },
   kpiK: { fontSize: 12, color: 'var(--text-3)' },
   kpiRow: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, margin: '2px 0' },

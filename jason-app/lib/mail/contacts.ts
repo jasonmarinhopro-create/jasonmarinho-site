@@ -14,6 +14,7 @@ export interface WhoTag {
   ville?: string | null
   replySubject?: string | null
   lastContactedAt?: string | null
+  myReplyAt?: string | null
 }
 
 const METIER: Record<string, string> = { photographe: 'Photographe', menage: 'Ménage', depannage: 'Dépannage', hote: 'Hôte', autre: 'Contact' }
@@ -27,7 +28,7 @@ export async function whoIs(db: SupabaseClient, emails: string[]): Promise<Recor
   const out: Record<string, WhoTag> = {}
   if (!list.length) return out
   const [contacts, profiles, photos, menage] = await Promise.all([
-    db.from('outreach_contacts').select('id, email_norm, audience, stage, prenom, ville, tags, reply_subject, last_contacted_at').in('email_norm', list),
+    db.from('outreach_contacts').select('id, email_norm, audience, stage, prenom, ville, tags, reply_subject, last_contacted_at, my_reply_at').in('email_norm', list),
     db.from('profiles').select('email').in('email', list),
     db.from('photographers').select('email, ville').in('email', list),
     db.from('cleaners').select('email, ville').in('email', list),
@@ -40,15 +41,15 @@ export async function whoIs(db: SupabaseClient, emails: string[]): Promise<Recor
       if (r.email) out[normEmail(r.email)] = { kind: 'inscrit', label: `${metier} inscrit${r.ville ? ` · ${r.ville}` : ''}`, ville: r.ville }
     }
   }
-  for (const r of (contacts.data ?? []) as Array<{ id: string; email_norm: string; audience: string; stage: string; prenom: string | null; ville: string | null; tags: string[] | null; reply_subject?: string | null; last_contacted_at: string | null }>) {
+  for (const r of (contacts.data ?? []) as Array<{ id: string; email_norm: string; audience: string; stage: string; prenom: string | null; ville: string | null; tags: string[] | null; reply_subject?: string | null; last_contacted_at: string | null; my_reply_at?: string | null }>) {
     const isLien = (r.tags ?? []).includes('liens')
     const prev = out[r.email_norm]
-    if (prev?.kind === 'inscrit' && !isLien) { Object.assign(prev, { contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom }); continue }
+    if (prev?.kind === 'inscrit' && !isLien) { Object.assign(prev, { contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom, myReplyAt: r.my_reply_at ?? null }); continue }
     out[r.email_norm] = {
       kind: isLien ? 'lien' : 'pro',
       label: isLien ? 'Lien · site partenaire' : `${METIER[r.audience] ?? 'Contact'}${r.ville ? ` · ${r.ville}` : ''}`,
       contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom, ville: r.ville,
-      replySubject: r.reply_subject ?? null, lastContactedAt: r.last_contacted_at,
+      replySubject: r.reply_subject ?? null, lastContactedAt: r.last_contacted_at, myReplyAt: r.my_reply_at ?? null,
     }
   }
   return out

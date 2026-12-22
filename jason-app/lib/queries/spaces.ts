@@ -91,7 +91,7 @@ export const getUserSpaces = cache(async (): Promise<SpacesResult> => {
     spaces.push({
       key: 'photographer',
       label: 'Photo & vidéo',
-      href: '/dashboard/ma-fiche-photographe',
+      href: '/dashboard/ma-fiche-photographe/accueil',
       subtitle: ph!.pseudo || ph!.full_name,
       active: true,
     })
@@ -100,7 +100,7 @@ export const getUserSpaces = cache(async (): Promise<SpacesResult> => {
     spaces.push({
       key: 'cleaner',
       label: 'Équipe ménage',
-      href: '/dashboard/ma-fiche-menage',
+      href: '/dashboard/ma-fiche-menage/accueil',
       subtitle: cl!.pseudo || cl!.full_name,
       active: true,
     })
@@ -109,7 +109,7 @@ export const getUserSpaces = cache(async (): Promise<SpacesResult> => {
     spaces.push({
       key: 'depannage',
       label: 'Dépannage',
-      href: '/dashboard/ma-fiche-depannage',
+      href: '/dashboard/ma-fiche-depannage/accueil',
       subtitle: dp!.pseudo || dp!.full_name,
       active: true,
     })

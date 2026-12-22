@@ -275,3 +275,8 @@ Demande de Jason du 06/12/2026, migration `20261206_209_relance_avis_parrainage.
 Jason : l'annuaire dépannage n'avait ni la barre de recherche ni le panneau « Pas le temps de chercher », pas cohérent avec photographes et ménage. Cause : `buildAnnuaireListPage` (dans `build-photographers.mjs`, `build-cleaners.mjs`, `build-depannage.mjs`) ne les affichait que s'il y avait au moins un pro inscrit, et le dépannage n'avait que des fiches non revendiquées. Désormais `avecOutils = items.length > 0 || !!extraCards` : recherche, Filtres, panneau et message « Personne pour l'instant à … » dès qu'il y a des cartes, fiches non revendiquées comprises (elles portent déjà `data-search`). Les trois générateurs restent identiques sur ce point.
 
 - **« Membre fondateur » retiré des fiches publiques (19/12/2026, Jason : « tu peux retirer la partie membre fondateur »)** : l'étiquette restait dans les badges de `build-photographers.mjs`, `build-cleaners.mjs` et `build-depannage.mjs` (champ `tier`), enlevée des trois.
+
+## Accueil des pros en grille (22/12/2026, maquettes validées par Jason)
+
+- `/dashboard/ma-fiche-{photographe,menage,depannage}/accueil` : page d’atterrissage du pro (connexion, sélecteur d’espace, menu « Accueil », 1er onglet du téléphone ; Ma fiche passe dans « Plus »). Composant unique `components/pros/accueil/ProAccueil.tsx`, calculs `lib/pros/accueil.ts`, semaine ménage `lib/menage/pro-week.ts`, styles partagés avec l’accueil hôte `app/dashboard/hub-css.ts`.
+- Compte tout neuf : actions à la place des zéros (compléter la fiche, groupes, partage, badge, lien de planning). Pas de « demandes ouvertes à parcourir » : cette fonction n’existe pas, ne pas la promettre.

@@ -6,6 +6,7 @@ import { placesUsage } from '@/lib/google/places-budget'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { loadSettings, warmupStats, warmupStatsFrom } from '@/lib/outreach/service'
 import { decideWarmup, WARMUP, type WarmupStats } from '@/lib/outreach/warmup'
+import type { EchangeRow } from '@/lib/outreach/echanges'
 import ProspectionScreen from './ProspectionScreen'
 import { fichesAdmin } from '@/lib/revendication/service'
 import type { BacklinkRow, ContactRow, SendRow, SequenceRow, SettingsRow, Stats, StepRow, WarmupView } from './shared'
@@ -91,12 +92,14 @@ export default async function ProspectionPage() {
     return { trigger_tag: null, ...sq, steps: st, counts: { en_cours: c.en_cours, terminee: c.terminee, arretee: c.arretee }, atStep: st.map((_, i) => c.atStep[i] ?? 0), stepStats } as SequenceRow
   })
   // Texte des réponses (migration 221) et sites pour les liens : rien si la migration manque
-  const [replyRes, linksRes] = await Promise.all([
+  const [replyRes, linksRes, echRes] = await Promise.all([
     allRows<ReplyCols>((from, to) => db.from('outreach_contacts').select('id, reply_excerpt, reply_subject, last_reply_at, my_reply_at, rappel_at').or('reply_excerpt.not.is.null,my_reply_at.not.is.null').order('id').range(from, to) as never, 5_000)
       .then(r => r.error ? allRows<ReplyCols>((from, to) => db.from('outreach_contacts').select('id, reply_excerpt, reply_subject').not('reply_excerpt', 'is', null).order('id').range(from, to) as never, 5_000) : r)
       .catch(() => ({ rows: [] as ReplyCols[], error: null })),
     db.from('backlink_cibles').select('id, nom, domaine, url, categorie, angle, email, contact_url, dr, statut, outreach_contact_id, lien_url, notes, contacte_le, relance_le').order('dr', { ascending: false, nullsFirst: false }).order('nom')
       .then(r => r.error ? db.from('backlink_cibles').select('id, nom, domaine, url, categorie, angle, email, contact_url, dr, statut, lien_url, notes, contacte_le, relance_le').order('dr', { ascending: false, nullsFirst: false }).order('nom') : r),
+    // Journal des échanges (migration 227) : null si elle manque
+    allRows<EchangeRow>((from, to) => db.from('outreach_echanges').select('contact_id, sens, at').order('id').range(from, to) as never, 20_000).catch(() => ({ rows: [] as EchangeRow[], error: { message: 'absent' } })),
   ])
   const replyById = new Map((replyRes.error ? [] : replyRes.rows).map(r => [r.id, r]))
   const backlinks = linksRes.error ? null : (linksRes.data ?? []) as BacklinkRow[]
@@ -124,6 +127,7 @@ export default async function ProspectionPage() {
       stats={stats}
       fiches={fiches}
       backlinks={backlinks}
+      echanges={echRes.error ? null : echRes.rows}
     />
   )
 }

@@ -5,7 +5,7 @@
 //
 // Choix de Jason : hôtes = Accueil, Calendrier, +, Formations, Plus
 // (Contrats passe dans « Plus », avec un point quand il y a quelque chose à
-// traiter) ; pros = Ma fiche, Demandes, +, Mes ménages ou Mes clients, Plus ;
+// traiter) ; pros = Accueil, Demandes, +, Mes ménages ou Mes clients, Plus ;
 // investisseurs = Accueil, Villes, + (Estimer un bien), Rentabilité, Plus.
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 
@@ -99,7 +99,7 @@ export function mobileNav(pathname: string, opts: {
     return {
       space,
       tabs: [
-        { href: base, label: 'Ma fiche', icon: 'fiche', match: [base], exact: true },
+        { href: `${base}/accueil`, label: 'Accueil', icon: 'home', match: [`${base}/accueil`] },
         { href: `${base}/demandes`, label: 'Demandes', icon: 'demandes', match: [`${base}/demandes`], count: opts.demandes?.[space.pro] ?? 0 },
         fourth,
       ],
@@ -216,6 +216,8 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
     const base = METIERS[space.pro].espace
     return {
       main: [
+        // Ma fiche : l'Accueil a pris sa place dans la barre (22/12/2026)
+        { href: base, label: 'Ma fiche', icon: 'compte' },
         { href: `${base}/statistiques`, label: 'Mes statistiques', icon: 'stats' },
         { href: `${base}/trouver-des-clients`, label: 'Trouver des clients', icon: 'trouver' },
         ...(space.pro === 'cleaner' ? [{ href: `${base}/clients`, label: 'Mes clients', icon: 'clients' as const }] : []),

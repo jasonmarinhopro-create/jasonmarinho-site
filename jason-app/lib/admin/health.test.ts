@@ -58,6 +58,13 @@ describe('workflowHealth', () => {
   const backup = WATCHED_WORKFLOWS.find(w => w.label === 'Sauvegarde de la base')!
   const prosp = WATCHED_WORKFLOWS.find(w => w.weekdaysOnly)!
   const now = new Date('2026-10-07T10:00:00Z') // mercredi
+  it('un passage annulé par un envoi plus récent ne compte pas comme un échec', () => {
+    const r = workflowHealth(backup, [
+      { path: backup.path, status: 'completed', conclusion: 'cancelled', createdAt: '2026-10-07T09:30:00Z' },
+      { path: backup.path, status: 'completed', conclusion: 'success', createdAt: '2026-10-07T02:17:00Z' },
+    ], now)
+    expect(r.level).toBe('ok')
+  })
   it('réussi récemment : ok', () => {
     const r = workflowHealth(backup, [{ path: backup.path, status: 'completed', conclusion: 'success', createdAt: '2026-10-07T02:17:00Z' }], now)
     expect(r.level).toBe('ok')

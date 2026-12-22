@@ -7,7 +7,7 @@ import JournalView, { type JournalRow } from './JournalView'
 const FREQUENCE_LABEL = { mensuelle: 'Chaque mois', trimestrielle: 'Chaque trimestre', annuelle: 'Chaque année' } as const
 
 
-export default function JournalContent({ data, searchParams }: { data: FinanceData; searchParams: { periode?: string } }) {
+export default function JournalContent({ data, searchParams }: { data: FinanceData; searchParams: { periode?: string; importer?: string } }) {
   const period = periodOf(parsePeriod(searchParams.periode), data.today)
 
   const rows: JournalRow[] = [
@@ -88,6 +88,7 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
         defaultLogement={data.scope.logement?.nom ?? (logementNoms.length === 1 ? logementNoms[0] : '')}
         showLogement={!data.scope.logement}
         periodLabel={period.label}
+        openImport={searchParams.importer === '1'}
       />
     </div>
   )

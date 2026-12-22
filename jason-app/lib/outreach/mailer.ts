@@ -129,6 +129,8 @@ export interface InboxScan {
   lastIn: Map<string, { at: Date; messageId: string | null }>
   /** Dernière réponse écrite à la main par Jason (dossier Envoyés, sans en-tête de désinscription) */
   mine: Map<string, Date>
+  /** Tous les messages rattachés, dans les deux sens (journal des échanges) */
+  echanges: Array<{ email: string; sens: 'recu' | 'envoye'; at: Date }>
   /** Messages lus dans le dossier Envoyés (null : dossier introuvable) */
   sentScanned: number | null
 }
@@ -191,6 +193,7 @@ export async function scanInbox(
   const texts = new Map<string, { text: string; subject: string; at: Date }>()
   const lastIn = new Map<string, { at: Date; messageId: string | null }>()
   const mine = new Map<string, Date>()
+  const echanges: InboxScan['echanges'] = []
   let sentScanned: number | null = null
   let sentFolder: string | null = null
   const bounces = new Set<string>()
@@ -236,6 +239,7 @@ export async function scanInbox(
           }
           const when = msg.internalDate instanceof Date ? msg.internalDate : new Date()
           if (!replies.has(match.email)) { replies.set(match.email, when); matchedBy[match.how]++ }
+          echanges.push({ email: match.email, sens: 'recu', at: when })
           const prevIn = lastIn.get(match.email)
           if (!prevIn || prevIn.at < when) lastIn.set(match.email, { at: when, messageId: msg.envelope?.messageId ?? null })
           replyUids.push({ uid: msg.uid, email: match.email, subject: msg.envelope?.subject ?? '', at: when })
@@ -277,6 +281,7 @@ export async function scanInbox(
           for (const to of [...(msg.envelope?.to ?? []), ...(msg.envelope?.cc ?? [])]) {
             const addr = (to.address ?? '').toLowerCase()
             if (!known.has(addr)) continue
+            echanges.push({ email: addr, sens: 'envoye', at: when })
             const prev = mine.get(addr)
             if (!prev || prev < when) mine.set(addr, when)
           }
@@ -288,5 +293,5 @@ export async function scanInbox(
   } finally {
     await client.logout().catch(() => null)
   }
-  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds, texts, lastIn, mine, sentScanned }
+  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds, texts, lastIn, mine, echanges, sentScanned }
 }

@@ -37,7 +37,7 @@ describe('mobileNav', () => {
   })
   it('pros : 4e onglet selon le métier et pastille des demandes', () => {
     const m = mobileNav('/dashboard/ma-fiche-menage', { demandes: { cleaner: 3 } })!
-    expect(m.tabs.map(t => t.label)).toEqual(['Ma fiche', 'Demandes', 'Mes ménages'])
+    expect(m.tabs.map(t => t.label)).toEqual(['Accueil', 'Demandes', 'Mes ménages'])
     expect(m.tabs[1].count).toBe(3)
     expect(mobileNav('/dashboard/ma-fiche-depannage')!.tabs[2].label).toBe('Mes clients')
     expect(m.actions[0].href).toBe('/dashboard/ma-fiche-menage/devis/nouveau')
@@ -58,9 +58,9 @@ describe('activeTab', () => {
     expect(activeTab(host, '/dashboard/formations/optimiser-annonce-airbnb')).toBe(2)
     expect(activeTab(host, '/dashboard/contrats')).toBe(3)
   })
-  it('pros : Ma fiche seulement sur sa page, ses sous-pages ailleurs', () => {
+  it('pros : Accueil sur sa page, Demandes et Clients sur les leurs', () => {
     const pro = mobileNav('/dashboard/ma-fiche-photographe')!
-    expect(activeTab(pro, '/dashboard/ma-fiche-photographe')).toBe(0)
+    expect(activeTab(pro, '/dashboard/ma-fiche-photographe/accueil')).toBe(0)
     expect(activeTab(pro, '/dashboard/ma-fiche-photographe/demandes')).toBe(1)
     expect(activeTab(pro, '/dashboard/ma-fiche-photographe/devis')).toBe(3)
   })

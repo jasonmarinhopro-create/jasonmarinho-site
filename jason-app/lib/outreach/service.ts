@@ -11,6 +11,7 @@ import {
   afterSend, complianceFooter, guessFirstName, isoWeekday, renderTemplate, replySubject, scheduleStep,
   textToHtml, buttonsToText, DEFAULT_SIGNATURE, SIGNATURE_PHOTO_URL, normalizeTag, emailSiteMatch, FORMAL_AUDIENCES, LEGACY_DEFAULT_SIGNATURE, CLOSED_STAGES, normalizeMessageId, uniqueProDomains, isFormalText, type Audience, type Source, type Stage,
 } from './engine'
+import { estRappel, type EchangeRow } from './echanges'
 import { isPermanentAddressError, outreachConfig, scanInbox, sendOutreachMail } from './mailer'
 import { PLAYBOOK } from './playbook'
 import { checkSpf } from './spf'
@@ -351,6 +352,12 @@ async function autoEnroll(db: Db, today: string, dailyCap: number): Promise<numb
   return n
 }
 
+/** Journal des échanges (migration 227), pour les statistiques. Sans la table : rien, l'envoi et la lecture continuent. */
+export async function noterEchanges(db: Db, rows: EchangeRow[]): Promise<void> {
+  if (!rows.length) return
+  await db.from('outreach_echanges').upsert(rows, { onConflict: 'contact_id,sens,at', ignoreDuplicates: true })
+}
+
 export interface InboxResult { replies: number; optOuts: number; notInterested: number; texts?: number; mine?: number; sentScanned?: number | null; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
 
 /**
@@ -418,6 +425,7 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
     if (t) texts++
     if (m) mineFound++
   }
+  await noterEchanges(db, scan.echanges.flatMap(e => { const c = byEmail.get(e.email); return c ? [{ contact_id: c.id, sens: e.sens, at: e.at.toISOString() }] : [] }))
   for (const email of scan.bounces) await suppress(db, email, 'rebond')
   await db.from('outreach_settings').update({ last_imap_check: new Date().toISOString() }).eq('id', 1)
   return { replies, optOuts, notInterested, texts, mine: mineFound, sentScanned: scan.sentScanned, bounces: scan.bounces.length, scanned: scan.scanned, matchedBy: scan.matchedBy, unmatched: scan.unmatched, folders: scan.folders }
@@ -778,7 +786,7 @@ export async function sendManualReply(db: Db, contactId: string, subject: string
   if (!cfg) throw new Error('Boîte d\'envoi non configurée.')
   const text = body.trim()
   if (text.length < 20) throw new Error('Le message est trop court.')
-  const { data: c, error } = await db.from('outreach_contacts').select('id, email, email_norm, stage, source, audience, unsubscribe_token, last_reply_message_id').eq('id', contactId).maybeSingle()
+  const { data: c, error } = await db.from('outreach_contacts').select('id, email, email_norm, stage, source, audience, unsubscribe_token, last_reply_message_id, my_reply_at, last_reply_at, replied_at').eq('id', contactId).maybeSingle()
   if (error || !c) throw new Error(error?.message ?? 'Contact introuvable.')
   if (!c.email || ['desinscrit', 'invalide'].includes(c.stage)) throw new Error('Ce contact ne doit plus recevoir d\'e-mail.')
   const { data: supp } = await db.from('outreach_suppressions').select('email_norm').eq('email_norm', c.email_norm).limit(1)
@@ -798,5 +806,6 @@ export async function sendManualReply(db: Db, contactId: string, subject: string
   })
   const now = new Date().toISOString()
   await db.from('outreach_sends').insert({ contact_id: c.id, email: c.email, subject: subj, message_id: messageId, status: 'envoye' })
-  await db.from('outreach_contacts').update({ my_reply_at: now, rappel_at: now, last_contacted_at: now, updated_at: now }).eq('id', c.id)
+  await db.from('outreach_contacts').update({ my_reply_at: now, ...(estRappel(c) ? { rappel_at: now } : {}), last_contacted_at: now, updated_at: now }).eq('id', c.id)
+  await noterEchanges(db, [{ contact_id: c.id, sens: 'envoye', at: now }])
 }

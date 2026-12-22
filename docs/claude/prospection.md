@@ -84,3 +84,10 @@ Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencen
 - **Fiches à revendiquer** : chaque ligne s'ouvre (contact relié, sa réponse, page « C'est vous ? » `/fiche-pro/<public_id>`, son site, échanges Gmail). Pas d'ajout de fiches (Jason, 22/12 : « touche pas pour le moment »).
 - **Onglet Liens** (`BacklinksTab.tsx`, table `backlink_cibles`, migration 221) : sites qui pourraient faire un lien vers guidhote.fr, triés par autorité Ahrefs, statut (à contacter → lien obtenu), notes, adresse du lien obtenu, ajout à la main, e-mail proposé par type de site (`lib/outreach/liens.ts`, vouvoiement). L'« idée de proposition » reste une note pour Jason, hors e-mail. 40 sites insérés par la migration (recherche web du 22/12, autorité Ahrefs gratuite), sans e-mail dans le dépôt public : 4 ont un e-mail publié (Eldorado Immobilier, Investissement-Locatif.com, Hospitality ON, Tendance Hôtellerie), à saisir depuis leur page contact. Aucun envoi sans l'accord de Jason.
 - **Dépannage** : passage de la réserve du 22/12 (20 villes) : 16 contacts ajoutés, 23 « À contacter ». OpenStreetMap trouve peu de dépanneurs avec un site : prévoir d'autres sources.
+
+## Statistiques des échanges (22/12/2026, demande de Jason)
+
+- Bloc « Tes échanges avec les pros » de la Vue d'ensemble : délai médian de réponse, pros qui réécrivent, relances à la main et retours, messages par pro inscrit, en tout et par métier. Calcul pur et testé : `lib/outreach/echanges.ts`.
+- **Journal `outreach_echanges`** (migration 227) : contact, sens (`recu` / `envoye`), date. Jamais de texte. Rempli par `noterEchanges` : lecture de la boîte (`handleInbox`, reçus et « Envoyés »), onglet Mails, bouton « Envoyer » des réponses. Les séquences automatiques n'y sont pas.
+- **Relance** = Jason réécrit 24 h ou plus après son propre message, sans nouvelles entre les deux. `rappel_at` n'est posé que dans ce cas (`estRappel`) : avant, une première réponse était prise pour un rappel et le pro n'était plus proposé à la relance.
+- Les réponses écrites depuis Gmail ne sont pas vues : rattrapage fait à la main le 22/12/2026.

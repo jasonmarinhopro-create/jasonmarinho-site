@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'etat (lecture seule), appel, ou boites (test de connexion des boîtes, ne lit aucun e-mail)'
+        description: 'etat (lecture seule), appel, boites (test de connexion des boîtes, ne lit aucun e-mail), gmail_essai ou gmail_copier (réponses écrites depuis Gmail recopiées dans Envoyés, rien envoyé)'
         default: etat
         required: false
       methode: { description: 'appel : GET, POST, PUT, DELETE', default: GET, required: false }
@@ -66,7 +66,7 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
-        if: inputs.operation != 'boites'
+        if: inputs.operation != 'boites' && !startsWith(inputs.operation, 'gmail_')
         run: python scripts/ovh/mails.py "$OP"
       - name: Boîtes de l'onglet Mails
         if: inputs.operation == 'boites'
@@ -77,3 +77,11 @@ jobs:
           OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
           OUTREACH_FROM_EMAIL: ${{ secrets.OUTREACH_FROM_EMAIL }}
         run: python scripts/ovh/boites.py
+      - name: Réponses écrites depuis Gmail
+        if: startsWith(inputs.operation, 'gmail_')
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          MAIL_JASON_PASS: ${{ secrets.MAIL_JASON_PASS }}
+          OP: ${{ inputs.operation }}
+        run: python scripts/ovh/importer_gmail.py "${OP#gmail_}"

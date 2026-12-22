@@ -4,38 +4,38 @@ import { forAudience } from '@/lib/actualites/audience'
 import { getUserSpaces } from '@/lib/queries/spaces'
 import { redirect } from 'next/navigation'
 import { perfTimer } from '@/lib/perf/server-timing'
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { ArrowRight, CalendarBlank } from '@phosphor-icons/react/dist/ssr'
-import { cardHead, cardTitle, cardLink, row, rowFirst, rowMain, rowLabel, rowSub } from '@/lib/ui/surface'
-import InlineStyle from '@/components/ui/InlineStyle'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
-import { type SetupStep } from './SetupChecklist'
-import { SKIP_CALENDAR_KEY } from './StartCard'
-import SkipStepButton from './SkipStepButton'
-import { nextStep } from '@/lib/home/next-step'
-import NewHostHome from './NewHostHome'
-import MesPlateformesWidget from './MesPlateformesWidget'
-import TodayBoard, { type TodayItem, type TodayAction } from './TodayBoard'
 import { loadHostMenageSlots, buildHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
 import { loadHomeState } from '@/lib/home/home-state'
 import { contractTodos } from '@/lib/contracts/todo'
 import ReviewPrompt from './ReviewPrompt'
 import RevisionCard from '@/components/formations/RevisionCard'
-import { buildRevenueLines, totaux as finTotaux } from '@/lib/finances/engine'
-import DeclarationsWidget from '@/components/dashboard/DeclarationsWidget'
+import { buildRevenueLines, totaux as finTotaux, buildOccupation, occupationMensuelle, canalOf as financeCanal } from '@/lib/finances/engine'
+import FindGuests from './FindGuests'
+import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
+import { weekRows, weekDays, levelFor, barHeights, nextIncome, type StayCanal } from '@/lib/home/host-hub'
+import { HostHub, NewHostHub, type HubFormation, type HubTodo, type HubMonth } from './HostHub'
 import OnboardingTour from './OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { samePeriodLastMonth, pctChange } from '@/lib/finances/month-compare'
 import { getCachedCommunityGroups, getCachedPublishedActualites, getCachedPublishedFormations, type CachedFormation } from '@/lib/queries/cache'
-import { NewsCards, FeaturedFormation, TravelersCard, ProCard, type FeaturedFormationData } from './HomeCards'
 import { groupsFor } from '@/lib/pros/groupes-clients'
 // CategoryId retiré (utilisé uniquement par ChezNousWidget, désormais dans /entre-hotes)
 
 function getGreeting() {
   const h = parseInt(new Intl.DateTimeFormat('fr-FR', { hour: 'numeric', hour12: false, timeZone: 'Europe/Paris' }).format(new Date()))
   return h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour'
+}
+
+type TodayItem = { key: string; label: string; sub?: string | null; done?: boolean }
+type TodayAction = { key: 'signer' | 'loyer' | 'caution' | 'declarations'; count: number; href: string; names: string[] }
+
+// Canal d'un séjour saisi pour la semaine en lignes (même lecture que Mes finances)
+function canalOf(p: string | null | undefined): StayCanal {
+  const c = financeCanal(p)
+  return c === 'driing' ? 'direct' : c === 'vrbo' ? 'autre' : c
 }
 
 function addDays(date: string, n: number) {
@@ -50,10 +50,6 @@ function fmtShort(d: string) {
   const MONTHS = ['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc']
   const [, m, day] = d.split('-')
   return `${parseInt(day)} ${MONTHS[parseInt(m) - 1]}`
-}
-// Montant exact (avant : « 3 k€ » pour 2 840 €, trop approximatif en tête de page)
-function fmtEur(n: number) {
-  return `${Math.round(n).toLocaleString('fr-FR')} €`
 }
 // Mois (AAAA-MM) relatif à la date du jour à Paris
 function monthPrefix(today: string, offset = 0) {
@@ -92,6 +88,7 @@ export default async function DashboardPage() {
   // 2 h du matin, l'accueil affichait encore les arrivées de la veille).
   const today    = parisToday()
   const in7      = addDays(today, 7)
+  const in14     = addDays(today, 14)
   const monthPfx = monthPrefix(today, 0)
   const prevMPfx = monthPrefix(today, -1)
   const yearPfx  = today.slice(0, 4)
@@ -403,6 +400,7 @@ export default async function DashboardPage() {
     date_depart: string | null
     logement_nom: string | null
     label: string
+    canal: StayCanal
     contract?: typeof allC[0]
   }
   const dedupKey = (date: string | null | undefined, log: string | null | undefined) =>
@@ -427,6 +425,7 @@ export default async function DashboardPage() {
       date_depart: c.date_depart ?? null,
       logement_nom: c.logement_nom,
       label: `${c.locataire_prenom ?? ''} ${c.locataire_nom ?? ''}`.trim() || (c.logement_nom ?? 'Réservation'),
+      canal: 'direct',
       contract: c,
     })
   }
@@ -445,6 +444,7 @@ export default async function DashboardPage() {
       date_depart: s.date_depart,
       logement_nom: s.logement,
       label: vName || s.logement || 'Séjour',
+      canal: canalOf(s.contrat_plateforme),
     })
   }
   // Réservations Airbnb/Booking/Vrbo : logement + plateforme nommés, départ =
@@ -469,6 +469,7 @@ export default async function DashboardPage() {
       date_depart: r.dateDepart,
       logement_nom: r.logementName,
       label: r.label,
+      canal: r.platform === 'airbnb' ? 'airbnb' : r.platform === 'booking' ? 'booking' : 'autre',
     })
   }
 
@@ -490,27 +491,6 @@ export default async function DashboardPage() {
   const upcomingReservationsCount = occupations.filter(o => o.date_arrivee > today).length
   const pastReservationsCount = occupations.filter(o => o.date_arrivee < today).length
 
-  // ── Prochains événements (14 jours) : arrivées + départs fusionnés et triés
-  // Maintenant alimenté par TOUTES les sources (occupations) au lieu de
-  // contracts seulement → la widget "Calendrier serein" ne ment plus quand
-  // une résa Airbnb arrive dans les 14j.
-  const in14 = addDays(today, 14)
-  type UpcomingEvent = { date: string; type: 'arrival' | 'departure'; contract: typeof allC[0] | undefined; occ: Occ }
-  const upcomingEventsRaw: UpcomingEvent[] = []
-  for (const o of occupations) {
-    if (o.date_arrivee >= today && o.date_arrivee <= in14) {
-      upcomingEventsRaw.push({ date: o.date_arrivee, type: 'arrival', contract: o.contract, occ: o })
-    }
-    if (o.date_depart && o.date_depart >= today && o.date_depart <= in14) {
-      upcomingEventsRaw.push({ date: o.date_depart, type: 'departure', contract: o.contract, occ: o })
-    }
-  }
-  upcomingEventsRaw.sort((a, b) =>
-    a.date === b.date ? (a.type === 'arrival' ? -1 : 1) : a.date.localeCompare(b.date)
-  )
-  const upcomingEvents = upcomingEventsRaw.slice(0, 7)
-  const upcomingArrivals14 = upcomingEventsRaw.filter(e => e.type === 'arrival').length
-
   // Date label relatif : 0=Aujourd'hui, 1=Demain, 2-6=jour, 7+=date
   const DAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
   function relDate(d: string) {
@@ -524,52 +504,6 @@ export default async function DashboardPage() {
     }
     return fmtShort(d)
   }
-
-  // ── Actions à traiter
-  // Compte les vraies tâches en attente pour les arrivées imminentes (≤7j) :
-  // contrat non signé, paiement en attente, instructions/code d'accès non
-  // envoyé, ménage non planifié. Couvre les contracts (vraies checklists)
-  // + ajoute une alerte "instructions à envoyer" pour les arrivées
-  // synchronisées iCal (sans contrat lié, on ne peut pas tracker en base
-  // mais on rappelle quand même l'action).
-  const unsignedContracts = allC.filter(c => {
-    const cl = (c.checklist_status as Record<string, boolean>) ?? {}
-    return !cl.contrat_signe && c.date_arrivee >= today
-  })
-  // Comme deriveImpayes() (page Encaissements) : ne compte que les paiements
-  // en retard ou dont l'arrivée est imminente (≤7j), sinon un contrat payable
-  // dans plusieurs semaines se retrouvait affiché comme "action urgente" sur
-  // le dashboard alors qu'il n'apparaissait nulle part dans "à relancer".
-  const pendingPayments = allC.filter(c =>
-    c.stripe_payment_enabled && c.stripe_payment_status !== 'paid' && c.date_arrivee <= in7
-  )
-  // Instructions non envoyées pour les contrats avec arrivée < 7j.
-  const pendingInstructions = allC.filter(c => {
-    const cl = (c.checklist_status as Record<string, boolean>) ?? {}
-    return !cl.instructions_envoyees
-      && c.date_arrivee >= today
-      && c.date_arrivee <= in7
-  })
-  // Ménage non planifié pour les contrats avec arrivée < 7j.
-  const pendingMenage = allC.filter(c => {
-    const cl = (c.checklist_status as Record<string, boolean>) ?? {}
-    return !cl.menage_planifie
-      && c.date_arrivee >= today
-      && c.date_arrivee <= in7
-  })
-  const actionsCount =
-    unsignedContracts.length
-    + pendingPayments.length
-    + pendingInstructions.length
-    + pendingMenage.length
-  // La pill "N action(s) à traiter" pointait toujours vers Encaissements,
-  // même quand ce qui la déclenchait n'avait rien à voir (contrat non signé,
-  // ménage non planifié) — dead-end pour l'hôte. Route vers la bonne page
-  // selon la priorité réelle.
-  const actionsHref =
-    unsignedContracts.length > 0 ? '/dashboard/contrats'
-    : pendingPayments.length > 0 ? '/dashboard/contrats'
-    : '/dashboard/calendrier'
 
   // ── KPIs financiers : même moteur que Mes finances (lib/finances/engine.ts).
   // Un séjour compte à sa date d'arrivée, revenus = arrivées jusqu'à
@@ -597,11 +531,6 @@ export default async function DashboardPage() {
     ? Math.min(100, Math.round((revenuYTD / objectifAnnuel) * 100))
     : null
 
-  // % attendu à cette date dans l'année (jour de l'année / 365)
-  const startOfYear = new Date(now.getFullYear(), 0, 1)
-  const dayOfYear = Math.floor((now.getTime() - startOfYear.getTime()) / 86_400_000) + 1
-  const expectedPct = Math.round((dayOfYear / 365) * 100)
-
   // ── Revenu prévisionnel : résas confirmées à venir, peu importe le statut
   // de paiement (le KPI "à attendre/encaisser dans les semaines/mois"). Couvre
   // les contracts saisis + les séjours du carnet voyageurs avec un montant.
@@ -611,11 +540,6 @@ export default async function DashboardPage() {
   const revenuPrevisionnel = finLines
     .filter(l => !l.horsRevenus && l.date > today)
     .reduce((acc, l) => acc + l.brut, 0)
-
-  const planLabel = profile?.role === 'admin' ? 'Administrateur'
-    : profile?.plan === 'driing' ? 'Membre Driing'
-    : profile?.plan === 'standard' ? 'Standard'
-    : 'Découverte'
 
   // ─── Onboarding checklist : détecte si tu démarres ou pas ──────────────
   const hasLogement = (logCount ?? 0) > 0
@@ -628,71 +552,9 @@ export default async function DashboardPage() {
   ;(cnAuthorsResult.data ?? []).forEach(a => {
     cnAuthors[a.id] = { full_name: a.full_name, pseudo: a.pseudo }
   })
-  // Checklist de démarrage : orientée vers ce que l'app apporte en plus
-  // d'Airbnb/Booking et d'un logiciel de gestion (contrat signé + caution,
-  // planning ménage automatique), pas vers la saisie manuelle.
-  const setupSteps: SetupStep[] = [
-    {
-      key: 'account', label: 'Ton compte est créé',
-      desc: 'Tu fais partie de la communauté Guidhôte',
-      done: true, ctaLabel: '', ctaHref: '', durationLabel: '',
-    },
-    {
-      key: 'logement', label: 'Ajouter ton premier logement',
-      desc: 'Adresse, capacité, règles : tous les outils se préremplissent ensuite avec tes vraies infos',
-      done: hasLogement, ctaLabel: 'Ajouter', ctaHref: '/dashboard/logements',
-      durationLabel: '3 min',
-    },
-    {
-      key: 'calendrier', label: 'Connecter ton calendrier Airbnb ou Booking',
-      desc: 'Colle le lien iCal de l’annonce dans la fiche logement : tes réservations arrivent toutes seules, et les ménages se planifient automatiquement',
-      done: (icalFeedCount ?? 0) > 0, ctaLabel: 'Connecter', ctaHref: '/dashboard/logements',
-      durationLabel: '2 min',
-    },
-    {
-      key: 'contrat', label: 'Envoyer ton premier contrat à signer',
-      desc: 'Pour une réservation directe : contrat signé en ligne (FR, PT, EN), caution bloquée par carte, facture. Ajoute le voyageur puis crée le contrat depuis sa fiche',
-      done: hasContract, ctaLabel: 'Commencer', ctaHref: '/dashboard/voyageurs',
-      durationLabel: '5 min',
-    },
-    {
-      key: 'menage', label: 'Envoyer le planning ménage à ton équipe',
-      desc: 'Un lien d’agenda à ajouter sur son téléphone : chaque départ devient un créneau ménage, mis à jour automatiquement',
-      done: !!icalTokenRow?.ical_token, ctaLabel: 'Partager', ctaHref: '/dashboard/calendrier/menage',
-      durationLabel: '1 min',
-    },
-    // Step "prix" : visible UNIQUEMENT si l'hôte a au moins 1 logement.
-    ...(hasLogement ? [{
-      key: 'prix', label: 'Définir tes prix par plateforme',
-      desc: 'Stratégie tarifaire Airbnb / Booking / Direct + saisonnalité',
-      done: (pricingCount ?? 0) > 0,
-      ctaLabel: 'Configurer',
-      ctaHref: '/dashboard/calculateurs#mes-prix',
-      durationLabel: '2 min',
-    }] : []),
-    {
-      key: 'objectif', label: 'Définir ton objectif annuel',
-      desc: 'Dans « Mes finances », pour voir où tu en es par rapport à ton plan de vol',
-      done: hasObjectif, ctaLabel: 'Définir', ctaHref: '/dashboard/finances/revenus',
-      durationLabel: '1 min',
-    },
-  ]
-
   // Nouvel hôte (ni logement ni réservation) : la checklist de démarrage suffit,
   // pas de colonnes de zéros (« Aucune arrivée », « 0 € », « Calendrier serein »).
   const isNewHost = !hasLogement && occupations.length === 0
-  // Étape calendrier passée par l'hôte (carte Démarrage, 19/11/2026)
-  const calendarSkipped = completedSteps.includes(SKIP_CALENDAR_KEY)
-
-  // ── Bloc « À faire aujourd'hui » ────────────────────────────────────
-  const occLabel = (o: Occ) => ({
-    key: o.id,
-    label: o.contract ? [o.contract.locataire_prenom, o.contract.locataire_nom].filter(Boolean).join(' ') || o.label : o.label,
-    sub: o.contract?.logement_nom ?? o.logement_nom,
-  })
-  const todayArrivalItems: TodayItem[] = todayArrivals.map(occLabel)
-  const todayDepartureItems: TodayItem[] = todayDepartures.map(occLabel)
-
   timer.mark('requêtes')
   const menageToday = await menageTodayPromise
   timer.mark('ménages du jour')
@@ -724,281 +586,169 @@ export default async function DashboardPage() {
     { key: 'declarations', href: '/dashboard/voyageurs/declarations', count: (pendingDeclarations ?? []).length, names: (pendingDeclarations ?? []).map(d => d.voyageur_nom) },
   ]
 
-  // Nouvel inscrit sans logement ni réservation (19/11/2026) : Accueil dédié,
-  // un seul bouton (ajouter son logement), pas de tableau de zéros.
+  const inboxData = {
+    inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
+    inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
+    inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
+    inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
+    inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
+    inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
+    custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
+  }
+  const dateRaw = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
+  const dateLabel = dateRaw.charAt(0).toUpperCase() + dateRaw.slice(1)
+  const level = levelFor(totalLessonsDone)
+  const publishedFormations = await getCachedPublishedFormations().catch(() => [] as CachedFormation[])
+  const startedSlugs = new Set(ufLearn.map(uf => (Array.isArray(uf.formations) ? uf.formations[0] : uf.formations)?.slug).filter(Boolean))
+  const toHub = (f: CachedFormation): HubFormation => ({ slug: f.slug, title: f.title, duration: f.duration ?? null, completed: 0, total: f.lessons_count ?? null, inProgress: false })
+  const notStarted = pickFormations(publishedFormations.filter(f => !startedSlugs.has(f.slug))).map(toHub)
+  const days7 = weekDays(today)
+
+  // Nouvel inscrit sans logement ni réservation : Accueil en grille « compte
+  // tout neuf » (22/12/2026), chaque carte propose une action, aucun zéro.
   if (isNewHost) {
-    // « Complète ton profil » (05/12/2026) : ce qui remplit les contrats et factures
-    const { data: pf } = await supabase.from('profiles')
-      .select('full_name, adresse, stripe_onboarding_complete, iban, paypal_me, entreprise_numero')
-      .eq('id', userId).maybeSingle()
-      .then(r => r, () => ({ data: null }))
-    const profileItems = [
-      { label: 'Prénom et nom', hint: 'Sur tes contrats', done: !!(pf?.full_name ?? profile?.full_name)?.trim() },
-      { label: 'Adresse', hint: '1 minute', done: !!pf?.adresse?.trim() },
-      { label: 'Recevoir les paiements', hint: 'Stripe, IBAN ou PayPal', done: !!(pf?.stripe_onboarding_complete || pf?.iban?.trim() || pf?.paypal_me?.trim()) },
-      { label: 'SIRET et mention TVA', hint: 'Pour tes factures', done: !!pf?.entreprise_numero?.trim() },
-    ]
     return (
       <div style={s.page} className="dash-page">
-        {/* Nouvel inscrit : pas de visite automatique, un seul geste à faire (ajouter son logement) */}
         <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} autoStart={false} />
-        <NewHostHome
-          firstName={firstName}
-          profileItems={profileItems}
-          news={allCachedNews.slice(0, 3)}
-          lastSeenNews={lastSeenNews}
+        <NewHostHub
+          greeting={getGreeting()} firstName={firstName} dateLabel={dateLabel} inbox={inboxData}
+          steps={[
+            { label: 'Ajouter mon logement', hint: '2 minutes', href: '/dashboard/logements', done: hasLogement },
+            { label: 'Connecter mon calendrier Airbnb ou Booking', hint: '2 minutes', href: '/dashboard/logements', done: icalFeedCount > 0 },
+            { label: 'Installer l\u2019app sur mon téléphone', hint: '1 minute', href: '/dashboard/aide', done: completedSteps.includes('install_app') },
+          ]}
+          starter={notStarted} level={level}
+          days={days7} today={today}
+          groupsCount={communityGroups.length}
+          news={latestNews} lastSeen={lastSeenNews}
         />
       </div>
     )
   }
 
-  // Résumé de la journée : bandeau (ordinateur) et en-tête court (téléphone)
-  const daySummary = (() => {
-            const ta = todayArrivals.length
-            const td = todayDepartures.length
-            const ac = activeStays.length
-            if (isNewHost) return 'Bienvenue dans ton espace. Suis la liste ci-dessus pour démarrer : chaque étape prend quelques minutes.'
-            if (ta > 0 || td > 0) {
-              const parts = []
-              if (ta > 0) parts.push(`${ta} arrivée${pl(ta)} aujourd'hui`)
-              if (td > 0) parts.push(`${td} départ${pl(td)} aujourd'hui`)
-              if (actionsCount > 0) parts.push(`${actionsCount} action${pl(actionsCount)} à traiter`)
-              return parts.join(' · ')
-            }
-            if (actionsCount > 0) {
-              return `${actionsCount} action${pl(actionsCount)} à traiter${weekArrivals.length > 0 ? ` · ${weekArrivals.length} arrivée${pl(weekArrivals.length)} cette semaine` : ''}`
-            }
-            if (weekArrivals.length > 0) return `Aucune arrivée aujourd'hui · ${weekArrivals.length} prévue${pl(weekArrivals.length)} cette semaine`
-            if (ac > 0) return `${ac} séjour${pl(ac)} en cours. Tout est en ordre.`
-            return 'Aucun séjour prévu cette semaine. Profite de ce calme pour préparer la suite.'
-          })()
-
-  // « Ton prochain pas » et état de la journée (Accueil du 30/11/2026)
-  const hero = nextStep(setupSteps, {
-    calendarSkipped,
-    formation: formationInProgressData
-      ? { title: formationInProgressData.title, href: `/dashboard/formations/${formationInProgressData.slug}`, completed: formationInProgressData.completedCount, total: formationInProgressData.lessonsCount }
-      : null,
-    joinedGroups: joinedCount,
-  })
-  const hasToday = !isNewHost && (todayArrivalItems.length + todayDepartureItems.length + (todayMenageItems?.length ?? 0) + todayActions.filter(a => a.count > 0).length) > 0
-
-  // Accueil du 05/12/2026 : prochaine arrivée, mois en toutes lettres, formation mise en avant
+  // ── Accueil en grille (maquette 4 validée par Jason le 22/12/2026) ──────
   const nextArrival = occupations
-    .filter(o => o.date_arrivee >= today)
+    .filter(o => o.date_arrivee > today)
     .sort((a, b) => a.date_arrivee.localeCompare(b.date_arrivee))[0] ?? null
-  const monthLabel = (() => {
-    const m = new Date(`${monthPfx}-15T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', timeZone: 'Europe/Paris' })
-    return /^[aeiouyh]/i.test(m) ? `d'${m}` : `de ${m}`
+  const live = (() => {
+    const at = (o: Occ) => o.logement_nom && o.logement_nom !== o.label ? <> au <em>{o.logement_nom}</em></> : null
+    if (todayArrivals.length > 0) {
+      const o = todayArrivals[0]
+      const more = todayArrivals.length - 1
+      return <>Aujourd&apos;hui : <b>{o.label}</b> arrive{at(o)}{more > 0 ? ` et ${more} autre${pl(more)}` : ''}</>
+    }
+    if (todayDepartures.length > 0) {
+      const o = todayDepartures[0]
+      return <>Aujourd&apos;hui : départ de <b>{o.label}</b>{at(o)}{todayDepartures.length > 1 ? ` et ${todayDepartures.length - 1} autre${pl(todayDepartures.length - 1)}` : ''}</>
+    }
+    if (activeStays.length > 0) return <>{activeStays.length} séjour{pl(activeStays.length)} en cours, tout est en ordre</>
+    if (nextArrival) return <>Prochaine arrivée : <b>{nextArrival.label}</b>, <em>{relDate(nextArrival.date_arrivee).toLowerCase()}</em></>
+    return <>Aucune arrivée prévue pour l&apos;instant</>
   })()
-  const publishedFormations = await getCachedPublishedFormations().catch(() => [] as CachedFormation[])
-  const featured: FeaturedFormationData | null = (() => {
+
+  // À faire : seulement ce qui attend vraiment (contrats, loyers, cautions,
+  // déclarations, ménages du jour pas encore faits). Vide = la carte disparaît.
+  const TODO_TXT: Record<string, { label: string; cta: string }> = {
+    signer: { label: 'Contrat à faire signer', cta: 'Envoyer' },
+    loyer: { label: 'Loyer en attente', cta: 'Relancer' },
+    caution: { label: 'Caution à libérer', cta: 'Libérer' },
+    declarations: { label: 'Déclaration voyageur à faire', cta: 'Remplir' },
+  }
+  const allTodos: HubTodo[] = [
+    ...todayActions.filter(a => a.count > 0).map(a => ({
+      key: a.key, label: a.count > 1 ? `${TODO_TXT[a.key].label} (${a.count})` : TODO_TXT[a.key].label,
+      sub: a.names.slice(0, 2).join(', ') + (a.names.length > 2 ? ` et ${a.names.length - 2} autre${pl(a.names.length - 2)}` : ''),
+      href: a.href, cta: TODO_TXT[a.key].cta, urgent: a.key === 'signer' || a.key === 'declarations',
+    })),
+    ...(todayMenageItems ?? []).filter(m => !m.done).map(m => ({
+      key: `menage:${m.key}`, label: `Ménage aujourd'hui : ${m.label}`, sub: m.sub ? `à ${String(m.sub).replace(':', ' h ')}` : 'à planifier',
+      href: '/dashboard/calendrier/menage', cta: 'Voir',
+    })),
+  ]
+  const todos = allTodos.slice(0, 3)
+
+  // Semaine en lignes : séjours de toutes les sources + ménages calculés
+  const in6 = addDays(today, 6)
+  const weekMenageSlots = home
+    ? buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, in6)
+    : await loadHostMenageSlots(supabase, userId, today, in6).catch(() => [])
+  const doneToday = new Set((todayMenageItems ?? []).filter(m => m.done).map(m => m.label.trim().toLowerCase()))
+  const hubStays = occupations.map(o => ({ id: o.id, logement: o.logement_nom, arrivee: o.date_arrivee, depart: o.date_depart, label: o.label, canal: o.canal }))
+  // Voyageurs connus, pour ajouter une réservation depuis la semaine
+  const { data: voyageursRaw } = await supabase.from('voyageurs').select('id, prenom, nom, email, telephone').eq('user_id', userId).order('prenom')
+  const quickVoyageurs = (voyageursRaw ?? []) as VoyageurOption[]
+  const week = weekRows(
+    hubStays,
+    (logementsAll ?? []).map(l => l.nom ?? '').filter(Boolean),
+    weekMenageSlots.map(m => ({ date: m.date, logement: m.logementName, time: m.startTime ?? '', done: m.date === today && doneToday.has(m.logementName.trim().toLowerCase()) })),
+    today,
+  )
+  const weekEmpty = week.rows.every(r => r.bars.length === 0 && r.menages.length === 0)
+
+  // Formation : celle en cours, sinon la prochaine conseillée
+  const formation: HubFormation | null = (() => {
     if (formationInProgressData) {
       const meta = publishedFormations.find(f => f.slug === formationInProgressData.slug)
       return {
-        slug: formationInProgressData.slug, title: formationInProgressData.title,
-        level: meta?.level ?? null, duration: meta?.duration ?? null,
-        completed: formationInProgressData.completedCount, total: formationInProgressData.lessonsCount ?? meta?.lessons_count ?? null,
-        inProgress: true,
+        slug: formationInProgressData.slug, title: formationInProgressData.title, duration: meta?.duration ?? null,
+        completed: formationInProgressData.completedCount, total: formationInProgressData.lessonsCount ?? meta?.lessons_count ?? null, inProgress: true,
       }
     }
-    const started = new Set(ufLearn.map(uf => (Array.isArray(uf.formations) ? uf.formations[0] : uf.formations)?.slug).filter(Boolean))
-    const next = pickFormations(publishedFormations.filter(f => !started.has(f.slug)))[0]
-    return next ? { slug: next.slug, title: next.title, level: next.level, duration: next.duration, completed: 0, total: next.lessons_count, inProgress: false } : null
+    return notStarted[0] ?? null
   })()
+  const suggestions = notStarted.filter(f => f.slug !== formation?.slug).slice(0, 2)
+
+  // Finances : revenus encaissés mois par mois (même moteur que Mes finances)
+  const MONTHS_FULL = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre']
+  const MONTHS_SHORT = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc']
+  const monthVals = MONTHS_FULL.map((_, m) => {
+    const ym = `${yearPfx}-${String(m + 1).padStart(2, '0')}`
+    const t = finTotaux(finLines, [], [], `${ym}-01`, monthEnd(ym), today)
+    return { ym, value: t.revenus, upcoming: t.aVenir }
+  })
+  const heights = barHeights(monthVals.map(v => Math.max(v.value, v.upcoming)))
+  const months: HubMonth[] = monthVals.map((v, m) => ({
+    label: MONTHS_SHORT[m], full: MONTHS_FULL[m], value: v.value, upcoming: v.upcoming, height: heights[m],
+    current: v.ym === monthPfx, future: v.ym > monthPfx,
+  }))
+  const best = monthVals.reduce((acc, v, m) => (v.value > (acc?.v ?? 0) ? { m, v: v.value } : acc), null as null | { m: number; v: number })
+
+  const occStays = buildOccupation(finLines, icalResas)
+  const occupationMois = occupationMensuelle(occStays, [monthPfx], Math.max(1, logCount), today)[0]?.occupation ?? null
+  const prevMonthName = new Date(`${prevMPfx}-15T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', timeZone: 'UTC' })
+  const upcomingLines = finLines.filter(l => !l.horsRevenus && l.date > today)
 
   return (
-    <>
-      <div style={s.page} className="dash-page">
-        <InlineStyle css={HOME_MOBILE_CSS} />
-
-        {/* ── Visite guidée : 1ère visite uniquement (DB + localStorage) */}
-        <OnboardingTour
-          userId={userId}
-          initiallyDone={completedSteps.includes('tour:home')}
-        />
-
-        {/* ── Accueil du 05/12/2026 (maquette v3 validée par Jason : « C'est
-              parfait ! on retrouve une cohérence ») : bonjour et 3 cases
-              (prochaine arrivée, revenus du mois, messageries), Aujourd'hui sur
-              toute la largeur, puis 3 blocs à bandeau (formation, voyageurs,
-              pro) et les actualités. Le prochain pas en haut ne reste que pour
-              les étapes de démarrage pas encore faites. */}
-        <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <header style={s.hello}>
-          <div style={{ minWidth: 0 }}>
-            <h1 style={s.helloTitle}>{getGreeting()}{firstName ? <>, <em style={{ color: 'var(--accent-text)' }}>{firstName}</em></> : null}</h1>
-            <p style={s.helloSub}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}</p>
-          </div>
-        </header>
-
-        {hero.kind === 'setup' && (
-        <div style={s.hero} aria-label="Ton prochain pas">
-          <div style={{ minWidth: 0 }}>
-            <span style={s.heroKicker}>Ton prochain pas{hero.duration ? ` · ${hero.duration}` : ''}</span>
-            <h2 style={s.heroTitle}>{hero.title}</h2>
-            <p style={s.heroDesc}>{hero.desc}</p>
-            {hero.kind === 'setup' && (
-              <div style={s.heroPath} aria-label={`${hero.done} étape${pl(hero.done)} sur ${hero.total}`}>
-                {Array.from({ length: hero.total }, (_, i) => (
-                  <i key={i} style={{ ...s.heroSeg, background: i < hero.done ? 'var(--accent-text)' : 'var(--line-soft)' }} />
-                ))}
-                <span style={s.heroPathTxt}>{hero.done} étape{pl(hero.done)} sur {hero.total}</span>
-              </div>
-            )}
-          </div>
-          <div style={s.heroActions}>
-            <Link href={hero.href} prefetch={false} style={s.heroCta}>{hero.ctaLabel} <ArrowRight size={14} weight="bold" /></Link>
-            {hero.skippable && <SkipStepButton stepKey={SKIP_CALENDAR_KEY} />}
-          </div>
-        </div>
-        )}
-
-        <div className="home-kpis">
-          <Link href="/dashboard/calendrier" prefetch={false} style={s.kp}>
-            <span style={s.kpK}>Prochaine arrivée</span>
-            <span style={s.kpV}>{nextArrival ? relDate(nextArrival.date_arrivee) : 'Aucune'}</span>
-            <span style={s.kpS}>{nextArrival ? [nextArrival.label, nextArrival.logement_nom].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') : 'Pas de réservation à venir'}</span>
-          </Link>
-          <Link href="/dashboard/finances" prefetch={false} style={s.kp}>
-            <span style={s.kpK}>Revenus {monthLabel}</span>
-            <span style={s.kpV}>{fmtEur(revenusThisMois)}</span>
-            <span style={s.kpS}>
-              {ecartMois !== null
-                ? <><b style={{ color: ecartMois >= 0 ? 'var(--accent-text)' : '#B42318' }}>{ecartMois >= 0 ? '+' : ''}{ecartMois} %</b> sur la même période</>
-                : 'Airbnb, Booking et direct'}
-            </span>
-          </Link>
-          <MesPlateformesWidget
-            variant="kpi"
-            initialData={{
-              inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
-              inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
-              inbox_vrbo_url:    platformLinksRaw?.inbox_vrbo_url    ?? null,
-              inbox_abritel_url: platformLinksRaw?.inbox_abritel_url ?? null,
-              inbox_driing_url:  platformLinksRaw?.inbox_driing_url  ?? null,
-              inbox_gmb_url:     platformLinksRaw?.inbox_gmb_url     ?? null,
-              custom_platform_links: platformLinksRaw?.custom_platform_links ?? [],
-            }}
-          />
-        </div>
-        </section>
-
-        {/* Aujourd'hui sur toute la largeur : à faire à gauche, 14 jours à droite */}
-        {/* Blocs séparés (05/12/2026, Jason : « essaye de faire plusieurs blocs ») :
-            Aujourd'hui et déclarations à gauche ; à droite les 14 prochains
-            jours puis la question de révision mise en avant. */}
-        <div className="home-today">
-          <div className="jm-block jm-flat home-t-today"><div className="jm-secs">
-            {/* Aujourd'hui : la journée, ou une ligne calme s'il n'y a rien */}
-            {hasToday ? (
-              <TodayBoard
-                arrivals={todayArrivalItems}
-                departures={todayDepartureItems}
-                menages={todayMenageItems}
-                actions={todayActions}
-              />
-            ) : (
-              <section aria-label="Aujourd'hui">
-                <div style={cardHead}><h2 style={cardTitle}>Aujourd&apos;hui</h2></div>
-                <div style={{ ...rowFirst, color: 'var(--text-3)' }}>
-                  <CalendarBlank size={18} style={{ flexShrink: 0 }} />
-                  <span style={rowMain}>
-                    <span style={{ ...rowLabel, color: 'var(--text-2)', fontWeight: 500 }}>Rien de prévu aujourd&apos;hui</span>
-                    <span style={rowSub}>Tes arrivées, départs et ménages s&apos;afficheront ici.</span>
-                  </span>
-                </div>
-              </section>
-            )}
-            {/* Déclarations voyageurs obligatoires (SIBA, fiche police…) */}
-            <DeclarationsWidget declarations={(pendingDeclarations ?? []).slice(0, 5)} />
-          </div></div>
-          {/* Révision des formations : questions répondues il y a 7 jours (rien
-              sinon). À droite sous les 14 jours (ordinateur), juste après
-              Aujourd'hui (téléphone) : Jason, 05/12/2026 */}
-          <div className="home-rev"><Suspense fallback={null}><RevisionCard userId={userId} /></Suspense></div>
-          <div className="jm-block jm-flat home-t-next"><div className="jm-secs">
-            {/* Les 14 prochains jours : ordinateur seulement, et seulement s'il y a quelque chose */}
-            {upcomingEvents.length > 0 ? (
-              <section aria-label="Les 14 prochains jours">
-                <div style={cardHead}>
-                  <h2 style={cardTitle}>Les 14 prochains jours</h2>
-                  <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
-                </div>
-                {upcomingEvents.map((e, i) => {
-                  const c = e.contract
-                  const o = e.occ
-                  const isArr = e.type === 'arrival'
-                  const traveler = c
-                    ? [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ')
-                    : (o.source === 'sejour' || o.source === 'ical' ? o.label : '')
-                  const logementLabel = c?.logement_nom ?? o.logement_nom ?? (o.source === 'ical' ? 'Synchro plateforme' : 'Logement')
-                  return (
-                    <Link key={`${o.id}_${e.type}_${i}`} href="/dashboard/calendrier" style={i === 0 ? rowFirst : row}>
-                      <span style={{ width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: isArr ? 'var(--accent-text)' : '#B7791F' }} />
-                      <span style={{ width: 86, flexShrink: 0, fontSize: 13, color: 'var(--text-3)' }}>{relDate(e.date)}</span>
-                      <span style={rowMain}>
-                        <span style={rowLabel}>{logementLabel}</span>
-                        <span style={rowSub}>{isArr ? 'Arrivée' : 'Départ'}{traveler ? ` · ${traveler}` : ''}</span>
-                      </span>
-                    </Link>
-                  )
-                })}
-              </section>
-            ) : (
-              <section aria-label="Les 14 prochains jours">
-                <div style={cardHead}>
-                  <h2 style={cardTitle}>Les 14 prochains jours</h2>
-                  <Link href="/dashboard/calendrier" style={cardLink}>Calendrier</Link>
-                </div>
-                <div style={{ ...rowFirst, color: 'var(--text-3)' }}>
-                  <CalendarBlank size={18} style={{ flexShrink: 0 }} />
-                  <span style={rowMain}><span style={{ ...rowLabel, color: 'var(--text-2)', fontWeight: 500 }}>Rien de prévu pour l&apos;instant</span></span>
-                </div>
-              </section>
-            )}
-          </div></div>
-        </div>
-
-        {/* Trois blocs à bandeau, même hauteur */}
-        <div className="home-row3">
-          {featured && <div className="jm-block"><FeaturedFormation f={featured} /></div>}
-          <div className="jm-block"><TravelersCard joined={joinedCount} names={joinedGroups.map(g => String(g.name ?? '')).filter(Boolean)} /></div>
-          <div className="jm-block"><ProCard /></div>
-        </div>
-
-        {/* Actualités en cartes : les 3 premières du fil (épinglées puis plus récentes) */}
-        {latestNews.length > 0 && (
-          <div className="jm-block">
-            <NewsCards news={latestNews} lastSeen={lastSeenNews} />
-          </div>
-        )}
-
-        {/* Demande d'avis Google : une ligne discrète en bas, une fois, dès
-            qu'un contrat est signé (29/11/2026, Jason : « super moche ») */}
-        {(contracts ?? []).some((c: { statut?: string }) => c.statut === 'signe') && <ReviewPrompt />}
-
-      </div>
-    </>
+    <div style={s.page} className="dash-page">
+      <OnboardingTour userId={userId} initiallyDone={completedSteps.includes('tour:home')} />
+      <HostHub
+        greeting={getGreeting()} firstName={firstName} dateLabel={dateLabel} live={live}
+        inbox={inboxData}
+        encaisse={revenusThisMois} ecartMois={ecartMois} monthName={prevMonthName} nextIncome={nextIncome(finLines, today)}
+        aVenir={revenuPrevisionnel} aVenirCount={Math.max(upcomingLines.filter(l => l.kind !== 'saisie').length, upcomingReservationsCount)} occupation={occupationMois}
+        objectif={objectifPct !== null ? { pct: objectifPct, year: yearPfx } : null}
+        todos={todos} todosMore={allTodos.length - todos.length}
+        formation={formation} level={level} suggestions={suggestions}
+        days={days7} rows={week.rows} hiddenRows={week.hidden} today={today} weekEmpty={weekEmpty}
+        revision={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
+          <RevisionCard userId={userId} variant="hub" next={formation ? { title: formation.inProgress ? `Reprendre : ${formation.title}` : `Commencer : ${formation.title}`, href: `/dashboard/formations/${formation.slug}` } : null} />
+        </Suspense>}
+        news={latestNews} lastSeen={lastSeenNews}
+        quickAdd={{
+          logements: (logementsAll ?? []).flatMap(l => (l.id && l.nom ? [{ id: l.id, nom: l.nom }] : [])),
+          voyageurs: quickVoyageurs,
+        }}
+        voyageurs={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
+          <FindGuests userId={userId} today={today} stays={hubStays} joinedCount={joinedCount}
+            groups={[...joinedGroups].sort((a, b) => (b.members_count ?? 0) - (a.members_count ?? 0)).slice(0, 3).map(g => ({ name: String(g.name), url: String(g.url) }))} />
+        </Suspense>}
+        months={months} yearTotal={revenuYTD} year={yearPfx} bestMonth={best ? MONTHS_FULL[best.m].toLowerCase() : null}
+      />
+      {/* Demande d'avis Google : une ligne discrète en bas, une fois, dès qu'un contrat est signé */}
+      {(contracts ?? []).some((c: { statut?: string }) => c.statut === 'signe') && <ReviewPrompt />}
+    </div>
   )
 }
-
-// Accueil allégé (29/11/2026) : deux colonnes au-delà de 1100 px, chiffres
-// en 4 cartes (2 par ligne sur téléphone) ; .home-d = ordinateur seulement.
-const HOME_MOBILE_CSS = `
-.home-kpis { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 900px) { .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-kpis > :last-child { grid-column: 1 / -1; } }
-.home-today { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "today" "rev" "next"; align-items: start; }
-.home-t-today { grid-area: today; }
-.home-t-next { grid-area: next; }
-.home-rev { grid-area: rev; min-width: 0; }
-.home-rev:empty { display: none; }
-.home-rev .jm-card { background: linear-gradient(180deg, var(--accent-bg), var(--panel-bg) 70%) !important; border: 1px solid var(--accent-border) !important; border-radius: 18px !important; padding: 24px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05); }
-@media (max-width: 768px) { .home-rev .jm-card { padding: 16px !important; border-radius: 16px !important; } }
-@media (min-width: 1000px) { .home-today { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "today next" "today rev"; grid-template-rows: auto 1fr; } }
-.home-row3 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .home-row3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
-`
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 

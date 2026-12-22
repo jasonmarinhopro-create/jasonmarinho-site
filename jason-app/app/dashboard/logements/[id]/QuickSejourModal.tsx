@@ -37,13 +37,15 @@ interface Props {
    * pour rattacher le voyageur (déclaration, carnet). Mes réservations, sept. 2026.
    */
   platform?: 'airbnb' | 'booking' | 'vrbo'
+  /** Sans contrat : rester sur la page (ajout depuis l'Accueil) au lieu d'ouvrir la fiche voyageur. */
+  onSaved?: () => void
 }
 
 const PLATFORM_NAMES = { airbnb: 'Airbnb', booking: 'Booking', vrbo: 'Vrbo' } as const
 
 type Mode = 'existing' | 'new'
 
-export default function QuickSejourModal({ logementNom: fixedLogementNom, logements = [], voyageurs, onClose, contractOnly = false, defaults, platform }: Props) {
+export default function QuickSejourModal({ logementNom: fixedLogementNom, logements = [], voyageurs, onClose, contractOnly = false, defaults, platform, onSaved }: Props) {
   const router = useRouter()
   const [mode, setMode] = useState<Mode>(voyageurs.length > 0 ? 'existing' : 'new')
   const [search, setSearch] = useState('')
@@ -171,6 +173,9 @@ export default function QuickSejourModal({ logementNom: fixedLogementNom, logeme
 
       if (withContract) {
         router.push(`/dashboard/voyageurs/${voyageurId}?contract=${sejourRes.id}`)
+      } else if (onSaved) {
+        onSaved()
+        router.refresh()
       } else {
         router.push(`/dashboard/voyageurs/${voyageurId}`)
       }
