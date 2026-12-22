@@ -18,7 +18,7 @@ import { resumeAvis, noteFr } from '@/lib/avis/affichage'
 import { getProOwnerForPage, loadDocuments } from '@/lib/pros/billing-server'
 import { displayStatus } from '@/lib/pros/billing'
 import { completude } from '@/lib/pros/completude'
-import { completudeDeFiche, viewsWindow, agendaPos, heureFr } from '@/lib/pros/accueil'
+import { completudeDeFiche, viewsWindow, heureFr } from '@/lib/pros/accueil'
 import { NewsCard } from '@/app/dashboard/HostHub'
 import { getProfile } from '@/lib/queries/profile'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'
@@ -113,17 +113,11 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const acceptedTotal = acceptes.reduce((a, d) => a + d.total, 0)
   const pendingTotal = attente.reduce((a, d) => a + d.total, 0)
   const stats = [
-    isNew
-      ? { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base }
-      : kind === 'cleaner'
+    kind === 'cleaner'
         ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : 'colle un lien de planning', href: `${base}/planning` }
         : { k: 'Demandes ce mois', v: String(duMois), s: nouvelles > 0 ? `${nouvelles} à traiter` : 'rien à traiter', href: `${base}/demandes` },
-    isNew
-      ? { k: 'Ta fiche', v: online ? 'En ligne' : 'Hors ligne', s: online ? 'dans l’annuaire' : 'à finaliser', href: base }
-      : { k: 'Clics sur tes liens', v: String(clics), s: 'depuis ta fiche', href: `${base}/statistiques` },
-    isNew
-      ? { k: 'Premières vues', v: 'Bientôt', s: 'comptées jour par jour', href: `${base}/statistiques` }
-      : acceptes.length
+    { k: 'Clics sur tes liens', v: String(clics), s: 'depuis ta fiche', href: `${base}/statistiques` },
+    acceptes.length
         ? { k: 'Devis acceptés', v: eur(acceptedTotal), s: `${acceptes.length} devis`, href: `${base}/devis` }
         : { k: 'Vues, 7 jours', v: String(v.last7), s: 'sur ta fiche', href: `${base}/statistiques` },
   ]
@@ -247,7 +241,19 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
     </section>
   )
 
-  const vuesPart = (
+  const vuesPart = isNew ? (
+    <section {...card('vis', 4)}>
+      <Lab>Qui voit ta fiche</Lab>
+      <div className="pa-soon">
+        <div className="pa-soon-bars" aria-hidden>{[34, 52, 28, 66, 44, 78, 58, 88, 62, 72, 48, 84, 68, 96].map((h, k) => <i key={k} style={{ height: `${h}%` }} />)}</div>
+        <div>
+          <div className="hh-ct">Tes visites s’afficheront ici</div>
+          <p className="hh-note">Chaque fois qu’un hôte ouvre ta fiche, la visite est comptée, jour par jour. Tu verras aussi d’où il vient : Google, l’annuaire, Facebook ou ton lien partagé.</p>
+          <a href="#partager" className="hh-cta g hh-int">Partager ma fiche</a>
+        </div>
+      </div>
+    </section>
+  ) : (
     <section {...card('vis', 4)}>
       <Lab>Qui voit ta fiche</Lab>
       <div className="pa-views">
@@ -330,21 +336,23 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
     <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <InlineStyle css={HH_CSS} />
       <div className={`hh-grid pa-grid`}>
-        <section className="hh-c hh-hero pa-hero" style={{ ['--i' as string]: 0 }}>
+        <section className={`hh-c hh-hero pa-hero${isNew ? ' is-new' : ''}`} style={{ ['--i' as string]: 0 }}>
           <div className="hh-hero-top">
             <div className="hh-date">{dateLabel}</div>
             <h1 className="hh-h1">{isNew ? 'Bienvenue' : 'Bonjour'}{prenom ? <> <em>{prenom}</em></> : null}</h1>
             <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{live}</span></div>
           </div>
-          <div className="hh-hstats">
-            {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b className={/^\d/.test(st.v) ? undefined : 'mot'}>{st.v}</b><i>{st.s}</i></Link>)}
-          </div>
+          {!isNew && (
+            <div className="hh-hstats">
+              {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
+            </div>
+          )}
           {shareUrl
             ? <FicheLink url={shareUrl} badgeHref={badge ? `${base}#badge-site` : null} />
             : <div className="pa-link" id="partager"><div className="pa-link-top"><span>Ta fiche publique</span></div><p className="hh-lead" style={{ marginTop: 8, fontSize: 13 }}>Ton lien à partager apparaît ici dès que ta fiche est en ligne.</p></div>}
         </section>
 
-        {!isNew && vuesPart}
+        {vuesPart}
         {kind === 'cleaner' && !isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
         <div className="pa-cols">
           <div className="pa-col">
@@ -375,32 +383,23 @@ function WeekAgenda({ slots, today, href, i }: { slots: ProWeekSlot[]; today: st
   return (
     <section className="hh-c pa-week pa-s4" style={{ ['--i' as string]: i }}>
       <Lab>Ma semaine · {slots.length} ménage{pl(slots.length)}</Lab>
-      <div className="hh-agenda">
-        <div />
+      <div className="pa-days">
         {days.map(d => {
           const dt = new Date(`${d}T12:00:00Z`)
-          return <div key={d} className={`hh-gh${d === today ? ' on' : ''}`}>{dt.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}<b>{dt.getUTCDate()}</b></div>
-        })}
-        <div className="hh-hours">{[9, 11, 13, 15, 17, 19].map(h => <span key={h} style={{ top: `${((h - 8) / 12) * 100}%` }}>{h} h</span>)}</div>
-        {days.map(d => {
-          const mine = slots.filter(s => s.date === d)
+          const mine = slots.filter(x => x.date === d).sort((x, y) => x.start.localeCompare(y.start))
           return (
-            <div key={d} className={`hh-acol${d === today ? ' on' : ''}`}>
-              {mine.length === 0 && <span className="libre">libre</span>}
-              {mine.map((s, k) => {
-                const p = agendaPos(s.start, s.end)
-                // Deux ménages à la même heure : côte à côte
-                const same = mine.filter(x => x.start === s.start)
-                const w = 100 / same.length
-                return (
-                  <Link key={s.id} href={href} prefetch={false}
-                    className={`hh-blk${s.done ? ' done' : s.sameDay ? ' tight' : ''}`}
-                    style={{ top: `${p.top}%`, height: `${p.height}%`, left: `${same.indexOf(s) * w}%`, width: `${w}%`, animationDelay: `${0.5 + k * 0.05}s` }}
-                    title={`${heureFr(s.start)} · ${s.logement} · ${s.client}${s.adresse ? ` · ${s.adresse}` : ''}`}>
-                    <b>{heureFr(s.start)}</b>{s.logement}
+            <div key={d} className={`pa-day${d === today ? ' on' : ''}${mine.length ? '' : ' free'}`}>
+              <div className="pa-dh"><span>{d === today ? 'Aujourd’hui' : dt.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span><b>{dt.getUTCDate()}</b></div>
+              <div className="pa-jobs">
+                {mine.length === 0 && <span className="pa-libre">libre</span>}
+                {mine.slice(0, 3).map(x => (
+                  <Link key={x.id} href={href} prefetch={false} className={`pa-job${x.done ? ' done' : x.sameDay ? ' tight' : ''}`}
+                    title={`${heureFr(x.start)} · ${x.logement} · ${x.client}${x.adresse ? ` · ${x.adresse}` : ''}`}>
+                    <b>{heureFr(x.start)}</b><span>{x.logement}</span>
                   </Link>
-                )
-              })}
+                ))}
+                {mine.length > 3 && <Link href={href} prefetch={false} className="pa-more">et {mine.length - 3} de plus</Link>}
+              </div>
             </div>
           )
         })}
