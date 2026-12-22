@@ -144,6 +144,8 @@ portée : le mot-clé principal va dans **la première phrase de la légende**
 
 ## Formats (alterne : jamais deux fois le même format de suite)
 
+**YouTube** (chaîne Guidhôte connectée le 22/12/2026) : chaque Reel part aussi en Short, tout seul (titre = première ligne de la légende : qu'elle soit claire et contienne le mot-clé, 90 caractères au plus). Rien à déposer en plus.
+
 **Audit du 22/12/2026** : sur Facebook, Meta montre de plus en plus de Reels
 (25 % de Reels du jour en plus fin 2025) ; sur Instagram, les Reels touchent
 le plus de monde et les carrousels engagent le plus. Donc **2 Reels sur les
