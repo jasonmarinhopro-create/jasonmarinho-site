@@ -1,0 +1,24 @@
+{
+  "slug": "menage-trois-logements-samedi",
+  "format": "reel",
+  "public": "pros",
+  "photo": "pexels:femme de ménage fait le lit",
+  "musique": "elan",
+  "slides": [
+    { "type": "couverture", "kicker": "Équipes de ménage", "titre": "3 logements à rendre le *même samedi* ?", "sous_titre": "Tout se joue avant samedi." },
+    { "type": "point", "titre": "Le plus *tendu* d'abord", "texte": "Classe tes logements selon l'heure d'arrivée, pas selon la distance." },
+    { "type": "point", "titre": "Un *kit* par logement", "texte": "Linge et consommables préparés la veille, étiquetés, rangés dans l'ordre." },
+    { "type": "point", "titre": "Une *heure de sortie*", "texte": "Fixe-la pour chaque logement, et garde 30 minutes de marge avant le dernier." },
+    { "type": "point", "titre": "Une photo, *un message*", "texte": "Le logement est prêt ? L'hôte le sait avant même de te le demander." },
+    { "type": "astuce", "kicker": "Pour ton équipe", "titre": "Ta fiche *gratuite* sur Guidhôte", "texte": "Les hôtes de ta zone peuvent t'y trouver. Ta première demande est offerte." }
+  ],
+  "legende": "Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de prendre la route.\n\nCommence par celui dont le voyageur arrive le plus tôt. Prépare un kit par logement la veille. Fixe une heure de sortie pour chacun, avec 30 minutes de marge avant le dernier. Et envoie une photo à l'hôte dès que c'est prêt.\n\nTu cherches de nouveaux hôtes ? Ta fiche dans l'annuaire Guidhôte est gratuite, sans carte bancaire, et ta première demande est offerte. Il reste aussi des places au tarif Fondateur : 39,98 € TTC par an, bloqué à vie.\n\nEnvoie ce Reel à la personne qui fait équipe avec toi. Ton record, c'est combien de logements dans la même journée ?",
+  "hashtags": ["#menageairbnb", "#locationcourteduree", "#conciergerie"],
+  "lien": "https://guidhote.fr/pour-qui/menage",
+  "story": {
+    "texte": "Trois ménages, une seule journée : *la méthode*",
+    "frames": [
+      { "type": "question", "titre": "Ton record : *combien de logements* dans la même journée ?", "texte": "Réponds-moi avec un chiffre." }
+    ]
+  }
+}
