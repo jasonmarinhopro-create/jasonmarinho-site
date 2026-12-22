@@ -37,6 +37,13 @@ describe('summarizeAffilae', () => {
     expect(s.totals.clicks).toBeNull()
   })
 
+  it('lit une vraie conversion Indy : commissionTotal, programme et demande de paiement dans events', () => {
+    const vraie = (o: object) => ({ advertiser: '5e3c32d7acb4603ec9da8e33', amount: 0, payoutKind: 'fixed', status: 'accepted', commissionTotal: 1000, createdAt: '2026-11-08T10:00:00.000Z', events: [{ partnership: { id: 'p2' }, commission: 1000, paymentRequest: { id: 'r1' } }], ...o })
+    const s = summarizeAffilae({ partnerships, clicks: null, conversions: { conversions: { data: [vraie({}), vraie({ commissionTotal: 3500, amount: 9900, events: [{ partnership: { id: 'p2' } }] })] } } })
+    expect(s.programs[0]).toMatchObject({ name: 'Indy', conversions: 2, commissionCents: 4500 })
+    expect(s.totals.byStatus).toEqual({ en_attente: 0, validee: 3500, refusee: 0, payee: 1000 })
+  })
+
   it('tolère une réponse vide ou inattendue', () => {
     expect(listData(null, 'x')).toEqual([])
     expect(listData({ data: [{ a: 1 }] }, 'x')).toEqual([{ a: 1 }])

@@ -74,7 +74,7 @@ const load = unstable_cache(async (): Promise<AffilaeOverview> => {
   // Réponse incomplète : pas gardée en cache, le prochain affichage réessaie
   if (missing.length) throw Object.assign(new Error('partiel'), { partial: { partnerships, conversions, clicks, missing } })
   return { state: 'ok', summary: summarizeAffilae({ partnerships, conversions, clicks }), fetchedAt: new Date().toISOString(), missing: [] }
-}, ['affilae-overview-v2'], { revalidate: 600, tags: ['affilae'] })
+}, ['affilae-overview-v3'], { revalidate: 600, tags: ['affilae'] })
 
 /** Vue d'ensemble Affilae, relue au plus toutes les 10 minutes (réussites seulement) */
 export async function getAffilaeOverview(): Promise<AffilaeOverview> {

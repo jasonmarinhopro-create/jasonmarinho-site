@@ -406,6 +406,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
         proNewActus={proNav?.newActus}
         onSignOut={handleSignOut}
         qgCount={live?.qgCount ?? 0}
+        mailCount={live?.mailCount ?? 0}
         hasLogement={allProperties ? allProperties.length > 0 : undefined}
         demandes={proNav?.demandes}
       />

@@ -6,11 +6,12 @@ import { getProfile } from '@/lib/queries/profile'
 import { Suspense, cache } from 'react'
 import { loadCockpitTraffic } from '@/lib/acquisition/load'
 import { OverviewUnavailable } from './Cockpit'
-import { HubGrid, HubHero, HeroLive, HeroVisitors, VentesCard, QgCard, HotesCard, SanteCard, TraficCard, ProsCard, ProspectionCard, SocialCard, PartenairesCard, PartnerEarnings, HubSkeleton } from './Hub'
+import { HubGrid, HubHero, HeroLive, HeroVisitors, MailsCard, VentesCard, QgCard, HotesCard, SanteCard, TraficCard, ProsCard, ProspectionCard, SocialCard, PartenairesCard, PartnerEarnings, HubSkeleton } from './Hub'
 import { getOverviewExtras } from '@/lib/admin/overview-extras'
 import { affiliateEarnings } from '@/lib/admin/overview-hub'
 import { getAffilaeOverview } from '@/lib/affiliation/affilae'
 import { getPartnerStackOverview } from '@/lib/affiliation/partnerstack'
+import { lireResume } from '@/lib/mail/resume'
 import { getActivation } from '@/lib/admin/activation'
 import { loadHealth } from '@/lib/admin/health-load'
 import { buildMemberSpaces, type CockpitProfile } from '@/lib/admin/members-cockpit'
@@ -195,6 +196,7 @@ export default async function AdminPage() {
           liveSlot={<Suspense fallback={<div className="ov-live"><span className="ov-pulse off" />Trafic en direct…</div>}><LiveSection /></Suspense>}
           visitorsSlot={<Suspense fallback={<HeroVisitors week={null} />}><VisitorsSection /></Suspense>}
         />
+        <Suspense fallback={<HubSkeleton area="mails" />}><MailsSection /></Suspense>
         <VentesCard stats={stats} />
         <Suspense fallback={<HubSkeleton area="qg" />}><QgSection stats={stats} /></Suspense>
         <Suspense fallback={<HubSkeleton area="hotes" />}><HotesSection spaces={overview.memberSpaces} /></Suspense>
@@ -231,6 +233,9 @@ async function VisitorsSection() {
 async function TraficSection() {
   const t = await cockpitTraffic()
   return <TraficCard week={t?.audience.week ?? null} month={t?.audience.month ?? null} />
+}
+async function MailsSection() {
+  return <MailsCard resume={await lireResume()} />
 }
 async function QgSection({ stats }: { stats: Parameters<typeof QgCard>[0]['stats'] }) {
   return <QgCard stats={stats} extras={await extras()} />

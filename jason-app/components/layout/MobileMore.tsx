@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
+  EnvelopeSimple, Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
   UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
   CaretDown, SlidersHorizontal, SignOut, DeviceMobile, Moon, SquaresFour, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase, Star, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
@@ -28,7 +28,7 @@ const ICONS: Record<MoreIcon, Icon> = {
   reservations: ListChecks, finances: ChartBar, outils: Calculator, trouver: Megaphone, partenaires: Handshake,
   compte: UserCircle, abonnement: CreditCard, aide: Question, stats: PresentationChart, clients: AddressBook,
   devis: Receipt, estimer: ChartLineUp, formations: GraduationCap,
-  hotes: UsersThree, pros: Briefcase, investisseurs: Coins, prospection: PaperPlaneTilt, social: ShareNetwork,
+  mails: EnvelopeSimple, hotes: UsersThree, pros: Briefcase, investisseurs: Coins, prospection: PaperPlaneTilt, social: ShareNetwork,
   ventes: ChartLineUp, sante: Heartbeat, parrainage: Gift, avis: SealCheck,
 }
 const SPACE_ICONS: Record<UserSpace['key'], Icon> = { host: HouseSimple, photographer: Camera, cleaner: Sparkle, depannage: Wrench, investor: Briefcase }

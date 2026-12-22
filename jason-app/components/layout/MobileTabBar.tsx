@@ -51,7 +51,8 @@ function opensKeyboard(el: EventTarget | null): boolean {
   return false
 }
 
-export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, pathnameForPreview, userName, planLabel, spaces, isAdmin, hasNewActualites, proNewActus, onSignOut, qgCount = 0 }: {
+export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, pathnameForPreview, userName, planLabel, spaces, isAdmin, hasNewActualites, proNewActus, onSignOut, qgCount = 0, mailCount = 0 }: {
+  mailCount?: number
   qgCount?: number
   userName?: string
   planLabel?: string
@@ -73,7 +74,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
   const [keyboard, setKeyboard] = useState(false)
   const [preview, setPreview] = useState(false)
 
-  const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes, qgCount }), [pathname, contratsTodo, hasLogement, demandes, qgCount])
+  const nav = useMemo(() => mobileNav(pathname, { contratsTodo, hasLogement, demandes, qgCount, mailCount }), [pathname, contratsTodo, hasLogement, demandes, qgCount, mailCount])
   // Pastille qui part dès le toucher (01/12/2026, Jason : « le petit smooth de
   // l'ordinateur »), sans attendre la page suivante
   const [tapped, setTapped] = useState<number | null>(null)
@@ -125,7 +126,7 @@ export default function MobileTabBar({ contratsTodo = 0, hasLogement, demandes, 
       <MobileMore
         open={more}
         onClose={() => setMore(false)}
-        sections={moreSections(nav.space, { contratsTodo, hasNewActualites, proNewActus: nav.space.kind === 'pro' ? !!proNewActus?.[nav.space.pro] : false })}
+        sections={moreSections(nav.space, { contratsTodo, mailCount, hasNewActualites, proNewActus: nav.space.kind === 'pro' ? !!proNewActus?.[nav.space.pro] : false })}
         userName={userName}
         planLabel={planLabel}
         spaces={spaces}

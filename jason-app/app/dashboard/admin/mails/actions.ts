@@ -9,6 +9,7 @@ import { buildConversations, htmlToText, maDerniereReponse, type Conversation } 
 import { whoIs, type WhoTag } from '@/lib/mail/contacts'
 import { proposerRappel, proposerRelance } from '@/lib/outreach/relance'
 import { renderSentEmail } from '@/lib/outreach/service'
+import { garderResume } from '@/lib/mail/resume'
 import type { MailAccountId } from '@/lib/mail/pure'
 import type { Audience } from '@/lib/outreach/engine'
 
@@ -45,7 +46,9 @@ export async function listConversations(input: { accounts: string[]; box: string
     const conversations = buildConversations(msgs, mesAdresses()).slice(0, 400)
     const adresses = conversations.filter(c => !c.automated).map(c => c.other.address ?? '')
     const [a, b] = await Promise.all([whoIs(db, adresses.slice(0, 300)), whoIs(db, adresses.slice(300))])
-    return { conversations, who: { ...a, ...b }, errors }
+    const who = { ...a, ...b }
+    if (box === 'main' && !input.q && !errors.length && accountsFromEnv().every(x => input.accounts.includes(x.id))) garderResume(conversations, who)
+    return { conversations, who, errors }
   })
 }
 

@@ -17,6 +17,8 @@ export type MenuLiveValue = {
   showOnboarding: boolean
   /** Admins : éléments à traiter dans le QG (pastille du menu, cache 15 min) */
   qgCount?: number
+  /** Admin : conversations à répondre (onglet Mails) */
+  mailCount?: number
 }
 
 let current: MenuLiveValue | null = null

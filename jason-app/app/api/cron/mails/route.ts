@@ -4,10 +4,10 @@
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { createNotification } from '@/lib/notifications/create'
-import { accountsFromEnv, loadEnvelopes, nonLusRecents } from '@/lib/mail/imap'
+import { accountsFromEnv, nonLusRecents } from '@/lib/mail/imap'
 import { copierReponsesGmail, gmailBranche } from '@/lib/mail/gmail'
 import { aSignaler, MAX_ALERTES, momentResume, texteAlerte, texteResume } from '@/lib/mail/alertes'
-import { buildConversations, inView } from '@/lib/mail/threads'
+import { rafraichirResume } from '@/lib/mail/resume'
 import { whoIs } from '@/lib/mail/contacts'
 import { noterMaReponse } from '@/lib/outreach/service'
 
@@ -39,6 +39,9 @@ export async function GET(req: Request) {
   }
   await db.from('admin_mail_etat').update(etat).eq('id', 1)
 
+  // Résumé pour l'accueil de l'admin et les pastilles du menu
+  const resume = await rafraichirResume()
+
   // 2. Qui prévenir : les admins qui ont activé leurs alertes, et eux seuls
   const { data: abonnes } = await db.from('admin_mail_alertes').select('user_id, profiles!inner(role)').eq('actif', true).eq('profiles.role', 'admin')
   const ids = (abonnes ?? []).map(a => a.user_id as string)
@@ -64,12 +67,8 @@ export async function GET(req: Request) {
       const { data: fait } = await db.from('notifications').select('recipient_id').in('recipient_id', ids).eq('dedup_key', `admin_mail_resume:${jour}`)
       const reste = ids.filter(id => !(fait ?? []).some(f => f.recipient_id === id))
       if (reste.length) {
-        const { msgs: tous, errors } = await loadEnvelopes({ accounts: comptes.map(a => a.id), box: 'main', q: '' })
-        const convs = buildConversations(tous, mine)
-        const w = await whoIs(db, convs.filter(c => !c.automated).map(c => c.other.address ?? '').slice(0, 300))
-        const n = (k: 'repondre' | 'relancer') => convs.filter(c => inView(c, k, c.other.address ? w[c.other.address] : undefined)).length
-        // Une boîte illisible donnerait un compte faux : on réessaie au passage suivant
-        const t = errors.length ? null : texteResume(n('repondre'), n('relancer'))
+        // Boîte illisible (null) : on réessaie au passage suivant
+        const t = resume ? texteResume(resume.aRepondre, resume.aRelancer) : null
         if (t) for (const id of reste) await createNotification({ recipientId: id, category: 'system', type: 'admin_mail_resume', ...t, ctaLabel: 'Ouvrir', ctaHref: '/dashboard/admin/mails', dedupKey: `admin_mail_resume:${jour}`, expiresAt: new Date(Date.now() + 2 * 86400_000) })
       }
     }

@@ -91,5 +91,8 @@ describe('moreSections (menu Plus compact)', () => {
   it('admin : les utilisateurs dans un groupe replié', async () => {
     const { moreSections } = await import('./mobile-tabs')
     expect(moreSections({ kind: 'admin' }).others?.label).toBe('Utilisateurs')
+    // Mails en premier, avec le nombre à répondre (22/12/2026, Jason : « sur le menu, je ne la trouve pas »)
+    expect(moreSections({ kind: 'admin' }, { mailCount: 4 }).main[0]).toMatchObject({ label: 'Mails', count: 4 })
+    expect(mobileNav('/dashboard/admin', { mailCount: 4 })!.plusDot).toBe(true)
   })
 })

@@ -8,6 +8,7 @@ import type { TodayData } from '@/lib/acquisition/traffic'
 import type { AudienceSide } from '@/lib/acquisition/audience'
 import type { HealthCheck, HealthLevel } from '@/lib/admin/health'
 import type { OverviewExtras } from '@/lib/admin/overview-extras'
+import type { ResumeMails } from '@/lib/mail/resume-pure'
 import type { Activation } from '@/lib/admin/activation-rules'
 
 // Vue d'ensemble de l'admin (22/12/2026, maquette 4 validée par Jason : « là
@@ -94,6 +95,36 @@ export function HeroVisitors({ week }: { week: AudienceSide | null }) {
       <b>{week ? <CountUp value={week.visitors} /> : '–'}</b>
       <i>{week ? trendText(week.visitors, week.prevVisitors) : 'indisponible'}</i>
     </Link>
+  )
+}
+
+// ── Mails (22/12/2026, Jason : « quand j'ouvre tout en haut, je peux cliquer tout de suite dessus ») ──
+const jourMail = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }) : '')
+export function MailsCard({ resume }: { resume: ResumeMails | null }) {
+  return (
+    <section className="ov-c ov-mails ov-link" style={v(1)} aria-label="Mails">
+      <Link prefetch={false} href="/dashboard/admin/mails" className="ov-cover" aria-label="Ouvrir mes mails" />
+      <Head label="Mails" />
+      {!resume ? <div className="ov-note">Les boîtes ne répondent pas pour l’instant. Ouvre l’onglet pour réessayer.</div> : (
+        <>
+          <div className="ov-mtop">
+            <div className="ov-big"><CountUp value={resume.aRepondre} /><small>à répondre</small></div>
+            {resume.aRelancer > 0 && <div className="ov-big ov-big-s"><CountUp value={resume.aRelancer} /><small>à relancer</small></div>}
+          </div>
+          {resume.lignes.length === 0 ? <div className="ov-note">Tu as répondu à tout le monde</div> : (
+            <div className="ov-mlist">
+              {resume.lignes.map(l => (
+                <Link prefetch={false} key={l.href + l.nom} href={l.href} className="ov-int">
+                  <span className="ov-m">{l.nom.trim().charAt(0).toUpperCase()}</span>
+                  <span className="ov-mt"><b>{l.nonLu && <i className="ov-ydot" />}{l.nom}</b><span>{[l.etiquette, l.objet].filter(Boolean).join(' · ')}</span></span>
+                  <span className="ov-md">{jourMail(l.date)}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </section>
   )
 }
 
@@ -328,7 +359,7 @@ export function HubGrid({ children }: { children: React.ReactNode }) {
 const HUB_CSS = `
 .ov-bento{--ov-yellow:#FFD56B;--ov-green-soft:#7FB3A3;--ov-green-mid:#2E7A66;--ov-ok:#CFE6DA;--ov-warn:#F6DE97;--ov-alert:#F2C4C4;
  display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));
- grid-template-areas:"hero hero ventes qg" "hero hero hotes sante" "trafic trafic pros prosp" "social social parts parts"}
+ grid-template-areas:"hero hero mails mails" "hero hero qg ventes" "hotes sante pros prosp" "trafic trafic social social" "parts parts parts parts"}
 .ov-c{display:block;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;padding:20px;min-width:0;position:relative;overflow:hidden;
  color:var(--text);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
  animation:ovUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms);
@@ -373,6 +404,15 @@ a.ov-c:hover .ov-go,.ov-link:hover .ov-go{background:var(--accent-text);color:va
 .ov-okdot{width:17px;height:17px;border-radius:50%;background:#7CE0B5;color:#00261F;display:inline-flex;align-items:center;justify-content:center}
 .ov-todo{color:#FFD56B;font-weight:600}
 
+.ov-mails{grid-area:mails}
+.ov-mtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 26px}
+.ov-mlist{margin-top:12px}
+.ov-mlist a{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft);color:var(--text);text-decoration:none;font-size:13.5px}
+.ov-mlist a:hover b{color:var(--accent-text)}
+.ov-mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ov-mt b{font-weight:600;display:flex;align-items:center;gap:7px}
+.ov-mt > span{font-size:12.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-md{flex-shrink:0;font-size:12px;color:var(--text-3)}
 .ov-ventes{grid-area:ventes}
 .ov-seg{display:flex;gap:2px;height:8px;border-radius:9px;overflow:hidden;margin-top:16px;background:var(--tile-bg)}
 .ov-seg i,.ov-tr i{display:block;height:100%;transform-origin:left;animation:ovGrow 1.1s .7s cubic-bezier(.2,.8,.2,1) both}
@@ -468,10 +508,11 @@ a.ov-c:hover .ov-go,.ov-link:hover .ov-go{background:var(--accent-text);color:va
 .ov-earn{margin-top:10px;font-size:12px;color:var(--text-3)}
 .ov-n{flex:0 0 28px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text-2)}
 
+@media (min-width:1101px){.ov-plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}.ov-plist > div{border-top:none}}
 @media (max-width:1100px){.ov-bento{grid-template-columns:repeat(2,minmax(0,1fr));
- grid-template-areas:"hero hero" "ventes qg" "hotes sante" "trafic trafic" "pros prosp" "social social" "parts parts"}}
+ grid-template-areas:"hero hero" "mails mails" "qg ventes" "hotes sante" "trafic trafic" "pros prosp" "social social" "parts parts"}}
 @media (max-width:700px){
- .ov-bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "qg" "ventes" "hotes" "trafic" "pros" "prosp" "sante" "social" "parts"}
+ .ov-bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "mails" "qg" "ventes" "hotes" "trafic" "pros" "prosp" "sante" "social" "parts"}
  .ov-c{padding:16px;border-radius:16px}
  .ov-hero{padding:22px;min-height:0}.ov-h1{font-size:34px}
  .ov-hstats b{font-size:24px}.ov-hstats > a{padding:12px}

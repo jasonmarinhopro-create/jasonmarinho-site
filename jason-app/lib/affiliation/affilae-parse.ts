@@ -4,8 +4,10 @@
 // ({ partnerships: { data: [...] } }, trackingId = numéro d'affilié, stats.clicks.total),
 // conversions.list?affiliateProfile= ({ conversions: { total, data } }),
 // clicks.list ({ clicks: { total, data: [{ partnershipName, date }] } }).
-// Les champs d'une conversion n'ont pas encore été vus (aucune vente) :
-// lecture tolérante, montants en centimes (règle de l'API).
+// Conversion réelle vue le 22/12/2026 (2 ventes Indy, affichées 0 € jusque-là) :
+// commissionTotal = ma commission en centimes, amount = panier du client (0 pour
+// une inscription), events[].partnership.id = le programme, events[].paymentRequest
+// = commission mise dans une demande de paiement.
 
 type Obj = Record<string, unknown>
 
@@ -119,9 +121,12 @@ export function summarizeAffilae(input: { partnerships: unknown; conversions: un
   const recent: AffilaeSummary['recent'] = []
 
   for (const c of convs) {
-    const amount = cents(pick(c, ['commission', 'publisherCommission', 'commissionAmount', 'reward', 'amount']))
-    const status = conversionStatus(pick(c, ['status', 'state']))
-    const pid = pick(c, ['partnership.id', 'partnership', 'partnershipId'])
+    const events = Array.isArray(c.events) ? c.events.filter(isObj) : []
+    // Jamais « amount » : c'est le panier du client, pas la commission
+    const amount = cents(pick(c, ['commissionTotal', 'commission', 'publisherCommission', 'commissionAmount', 'reward']))
+    const lu = conversionStatus(pick(c, ['status', 'state']))
+    const status = lu === 'validee' && events.length > 0 && events.every(e => isObj(e.paymentRequest)) ? 'payee' : lu
+    const pid = pick(c, ['partnership.id', 'partnership', 'partnershipId']) ?? (events[0] && pick(events[0], ['partnership.id']))
     const cName = pick(c, ['partnershipName', 'program.name', 'partnership.name', 'advertiserName'])
     const row = programs.find(p => (typeof pid === 'string' && p.id === pid) || (typeof cName === 'string' && p.name === cName))
     if (row) { row.conversions++; row.commissionCents += amount; row.byStatus[status] += amount }

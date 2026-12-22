@@ -64,6 +64,7 @@ export function mobileNav(pathname: string, opts: {
   hasLogement?: boolean
   demandes?: Partial<Record<ProKind, number>>
   qgCount?: number
+  mailCount?: number
 } = {}): MobileNav | null {
   const space = mobileSpace(pathname)
   if (!space) return null
@@ -84,7 +85,7 @@ export function mobileNav(pathname: string, opts: {
         { href: '/dashboard/admin/pros', label: 'Pros', hint: 'Fiches et demandes', icon: 'pros' },
         { href: '/dashboard/admin/investisseurs', label: 'Investisseurs', hint: 'Projets et budgets', icon: 'investisseurs' },
       ],
-      plusDot: false,
+      plusDot: (opts.mailCount ?? 0) > 0,
       center: 'users',
       centerMatch: ['/dashboard/admin/membres', '/dashboard/admin/pros', '/dashboard/admin/investisseurs', '/dashboard/admin/photographes', '/dashboard/admin/menage', '/dashboard/admin/depannage'],
       sheetTitle: 'Voir les utilisateurs',
@@ -168,7 +169,7 @@ export function activeTab(nav: MobileNav, pathname: string): number {
 // ── Menu « Plus » (01/12/2026, maquette validée par Jason : fenêtre compacte
 // collée à la barre, au lieu de la page plein écran du 29/11) : les pages
 // principales visibles, le reste dans deux groupes repliés (autres pages, compte).
-export type MoreIcon = 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
+export type MoreIcon = 'mails' | 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
   | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations' | 'parrainage' | 'avis'
 export interface MoreItem { href: string; label: string; icon: MoreIcon; count?: number; dot?: boolean }
 export interface MoreMenu {
@@ -191,10 +192,11 @@ export function groupHasNews(items: MoreItem[]): boolean {
   return items.some(i => i.dot || (i.count ?? 0) > 0)
 }
 
-export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; hasNewActualites?: boolean; proNewActus?: boolean } = {}): MoreMenu {
+export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; hasNewActualites?: boolean; proNewActus?: boolean; mailCount?: number } = {}): MoreMenu {
   if (space.kind === 'admin') {
     return {
       main: [
+        { href: '/dashboard/admin/mails', label: 'Mails', icon: 'mails', count: opts.mailCount ?? 0 },
         { href: '/dashboard/admin/visibilite', label: 'Trafic & SEO', icon: 'trouver' },
         { href: '/dashboard/admin/prospection', label: 'Prospection', icon: 'prospection' },
         { href: '/dashboard/admin/social', label: 'Réseaux sociaux', icon: 'social' },

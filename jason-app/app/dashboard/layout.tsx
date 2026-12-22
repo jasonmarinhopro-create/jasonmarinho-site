@@ -30,6 +30,7 @@ import LastSeenPing from '@/components/layout/LastSeenPing'
 import LessonReturnPill from '@/components/formations/LessonReturnPill'
 import { perfTimer } from '@/lib/perf/server-timing'
 import { ADMIN_MODE_COOKIE } from '@/lib/admin-mode'
+import { resumeConnu } from '@/lib/mail/resume-etat'
 import { getQgCount } from '@/lib/admin/qg-count'
 
 function planToLabel(plan: 'decouverte' | 'standard' | 'driing', role: string): string {
@@ -274,7 +275,7 @@ async function MenuLiveLoader({ menuPromise, pathname, profile, onboardingOff, s
 
   return (
     <>
-      <MenuLivePush value={{ proNav, contratsTodo, appNotifUnread, chezNousUnread, showOnboarding, qgCount }} />
+      <MenuLivePush value={{ proNav, contratsTodo, appNotifUnread, chezNousUnread, showOnboarding, qgCount, mailCount: profile.role === 'admin' ? resumeConnu()?.aRepondre ?? 0 : 0 }} />
       {showOnboarding && (
         <OnboardingTracks
           pinnedTrack={profile.onboarding_pinned_track}

@@ -15,7 +15,7 @@ import TrendChart from './TrendChart'
 // clic n'est pas une vente.
 
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
-const STATUS_LABEL: Record<ConversionStatus, string> = { en_attente: 'En attente', validee: 'Validée', refusee: 'Refusée', payee: 'Payée' }
+const STATUS_LABEL: Record<ConversionStatus, string> = { en_attente: 'En attente', validee: 'Validée', refusee: 'Refusée', payee: 'En paiement ou payée' }
 const plural = (n: number, one: string, many = `${one}s`) => `${fmtInt(n)} ${n > 1 ? many : one}`
 const pctText = (p: number | null) => (p === null ? '–' : `${String(p).replace('.', ',')} %`)
 

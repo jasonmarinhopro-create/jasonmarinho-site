@@ -146,7 +146,7 @@ const navGroups: Array<{ label: string | null; items: NavItemDef[] }> = [
 // Sidebar admin segmentée (29/09/2026, demande de Jason : « ça commence à
 // faire beaucoup ») : 4 blocs titrés. « Contenu » est replié par défaut
 // (ouvert automatiquement quand on est sur une de ses pages).
-type AdminItem = { href: string; label: string; Icon: React.ElementType; activeMatch?: string[]; countKey?: 'qg' }
+type AdminItem = { href: string; label: string; Icon: React.ElementType; activeMatch?: string[]; countKey?: 'qg' | 'mails' }
 // Menu admin regroupé (18/11/2026, maquette validée par Jason : « je commence
 // à en avoir partout ») : 9 entrées au lieu de 19. Les pages d'un même sujet
 // ont des onglets (AdminSectionTabs, app/dashboard/admin/layout.tsx) ; toutes
@@ -158,7 +158,7 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
     key: 'pilotage', label: 'Pilotage', items: [
       { href: '/dashboard/admin',             label: 'Vue d\'ensemble', Icon: Gear },
       // Mails (22/12/2026) : contact@guidhote.fr (OVH) et jasonmarinho.com (Hostinger) au même endroit
-      { href: '/dashboard/admin/mails',       label: 'Mails',           Icon: EnvelopeSimple },
+      { href: '/dashboard/admin/mails',       label: 'Mails',           Icon: EnvelopeSimple, countKey: 'mails' },
       // QG : demandes d'hôtes, Driing, signalements et suggestions ; pastille = à traiter
       { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg', activeMatch: ['/dashboard/admin/qg', '/dashboard/admin/suivi'] },
       // État de santé : paiements, cautions, Stripe, iCal, e-mails, tâches, migrations
@@ -791,7 +791,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                     {(open || collapsed) && (
                       <div style={styles.navSection}>
                         {g.items.map(({ href, label, Icon, activeMatch, countKey }) => (
-                          <NavItem key={href} href={href} label={label} Icon={Icon} activeMatch={activeMatch} count={countKey === 'qg' ? live?.qgCount ?? 0 : undefined} />
+                          <NavItem key={href} href={href} label={label} Icon={Icon} activeMatch={activeMatch} count={countKey === 'qg' ? live?.qgCount ?? 0 : countKey === 'mails' ? live?.mailCount ?? 0 : undefined} />
                         ))}
                       </div>
                     )}
