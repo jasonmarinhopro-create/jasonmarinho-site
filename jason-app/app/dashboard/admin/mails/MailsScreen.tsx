@@ -18,8 +18,8 @@ export interface SlotView { id: MailAccountId; email: string; label: string; col
 type Modele = { id: string; titre: string; texte: string }
 
 const FOLDERS: Array<{ key: FolderKey; label: string }> = [
-  { key: 'traiter', label: 'À traiter' },
   { key: 'inbox', label: 'Reçus' },
+  { key: 'traiter', label: 'Non lus à traiter' },
   { key: 'starred', label: 'Suivis' },
   { key: 'sent', label: 'Envoyés' },
   { key: 'pj', label: 'Pièces jointes' },
@@ -59,7 +59,7 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
   const { confirm, dialog } = useConfirm()
 
   const [scope, setScope] = useState<'all' | MailAccountId>('all')
-  const [folder, setFolder] = useState<FolderKey>('traiter')
+  const [folder, setFolder] = useState<FolderKey>('inbox')
   const [q, setQ] = useState('')
   const [qInput, setQInput] = useState('')
   const [unread, setUnread] = useState(false)
@@ -257,9 +257,12 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
             <input value={qInput} onChange={e => setQInput(e.target.value)} placeholder="Chercher un nom, une adresse, un mot de l'objet ou du texte" style={s.searchIn} />
             {qInput && <button type="button" aria-label="Effacer" onClick={() => { setQInput(''); setQ('') }} style={s.iconBtn}><X size={14} /></button>}
           </label>
+          <span style={s.filters}>
+          <span style={s.filtersL}>Filtrer</span>
           <button type="button" onClick={() => setUnread(v => !v)} style={unread ? s.chipOn : s.chip}>Non lus{unreadCount && !unread ? ` ${unreadCount}` : ''}</button>
           <button type="button" onClick={() => setOnlyAtt(v => !v)} style={onlyAtt ? s.chipOn : s.chip}>Avec pièce jointe</button>
           <button type="button" onClick={() => setOnlyPros(v => !v)} style={onlyPros ? s.chipOn : s.chip}>Pros</button>
+          </span>
         </form>
         {slots.some(x => !x.connected) && <Branchement slots={slots} compact />}
       </section>
@@ -273,6 +276,7 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
               <span style={s.fl}><i style={{ ...s.dot, background: b.color }} />{b.email}</span>
             </button>
           ))}
+          <div className="mails-ttl" style={s.sep} />
           <div style={s.ttl} className="mails-ttl">Dossiers</div>
           {FOLDERS.map(f => (
             <button key={f.key} type="button" onClick={() => { setFolder(f.key); closeReader() }} style={folder === f.key ? s.fOn : s.f} className={['traiter', 'inbox'].includes(f.key) ? '' : 'mails-hide-m'}>
@@ -287,10 +291,29 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
         </nav>
 
         <div className="mails-col mails-list">
+          <div style={s.listHead}>
+            <span style={{ minWidth: 0 }}>
+              <b style={{ fontSize: 14, color: 'var(--text)' }}>{FOLDERS.find(f => f.key === folder)?.label}</b>
+              <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 1, ...s.ell }}>
+                {scope === 'all' ? 'Toutes les boîtes' : slotOf(scope)?.email}{!loading ? ` · ${shown.length}${more ? '+' : ''} e-mail${shown.length > 1 ? 's' : ''}` : ''}{q ? ` · « ${q} »` : ''}
+              </span>
+            </span>
+            <button type="button" aria-label="Actualiser la liste" title="Actualiser" onClick={() => load(0)} disabled={loading} style={s.iconBtn}><ArrowClockwise size={16} /></button>
+          </div>
           {err && <p style={s.errBox}>{err}</p>}
           {boxErrors.map(b => <p key={b.acc} style={s.errBox}>{slotOf(b.acc)?.email} : connexion impossible ({b.message}).</p>)}
-          {!loading && !shown.length && !err && <p style={s.empty}>{folder === 'traiter' ? 'Rien à traiter : tout est lu.' : 'Aucun e-mail ici.'}</p>}
-          {shown.map(r => {
+          {!loading && !shown.length && !err && (
+            <div style={s.emptyBox}>
+              <EnvelopeSimple size={26} color="var(--text-3)" />
+              <b style={{ color: 'var(--text)', fontSize: 14 }}>{folder === 'traiter' ? 'Rien à traiter' : 'Aucun e-mail ici'}</b>
+              <span>{folder === 'traiter' ? 'Tous les e-mails reçus sont déjà lus.' : q || unread || onlyAtt || onlyPros ? 'Essaie sans filtre ou avec une autre recherche.' : 'Choisis un autre dossier ou une autre boîte.'}</span>
+              {folder === 'traiter' && <button type="button" onClick={() => setFolder('inbox')} style={s.link}>Voir tous les reçus</button>}
+            </div>
+          )}
+          {loading && page === 0 && Array.from({ length: 6 }, (_, i) => (
+            <div key={i} style={s.skel}><span style={{ ...s.skelDot }} /><span style={{ flex: 1 }}><span style={{ ...s.skelBar, width: '55%' }} /><span style={{ ...s.skelBar, width: '85%', marginTop: 8 }} /></span></div>
+          ))}
+          {!(loading && page === 0) && shown.map(r => {
             const other = folder === 'sent' ? r.to[0] ?? null : r.fromAddr
             const tag = other ? who[other] : undefined
             const on = sel?.acc === r.acc && sel.uid === r.uid && sel.path === r.path
@@ -315,14 +338,21 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
               </button>
             )
           })}
-          {loading && <p style={s.empty}>Chargement des boîtes…</p>}
+          {loading && page > 0 && <p style={s.empty}>Chargement…</p>}
           {more && !loading && <button type="button" onClick={() => load(page + 1)} style={{ ...s.btn, margin: 14 }}>Charger plus</button>}
         </div>
 
         <div className="mails-col mails-read">
           {readerOpen && <div className="mails-show-m" style={{ marginBottom: 12 }}><button type="button" onClick={closeReader} style={s.btn}><ArrowLeft size={15} />Retour</button></div>}
           {sendMsg && <p style={sendMsg.ok ? s.okBox : s.errBox}>{sendMsg.text}</p>}
-          {!readerOpen && !sendMsg && <p style={s.empty}><EnvelopeSimple size={28} color="var(--text-3)" /><br />Choisis un e-mail à lire, ou écris-en un.</p>}
+          {!readerOpen && !sendMsg && (
+            <div style={{ ...s.emptyBox, marginTop: 40 }}>
+              <EnvelopeSimple size={30} color="var(--text-3)" />
+              <b style={{ color: 'var(--text)', fontSize: 14 }}>Aucun e-mail ouvert</b>
+              <span>Choisis un e-mail dans la liste, ou écris-en un nouveau.</span>
+              <button type="button" onClick={startNew} style={{ ...s.btn, marginTop: 6 }}><PencilSimple size={15} weight="bold" />Écrire</button>
+            </div>
+          )}
           {sel && opening && <p style={s.empty}>Ouverture du message…</p>}
           {sel && openErr && <p style={s.errBox}>{openErr}</p>}
           {opened && <Reader o={opened} slots={slots} images={images} setImages={setImages} act={act} onReply={() => startReply('reply')} onForward={() => startReply('forward')} openRow={open} hasDraft={!!draft} />}
@@ -585,6 +615,14 @@ const s: Record<string, CSSProperties> = {
   top: { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'space-between', alignItems: 'flex-start' },
   btn: { ...btnBase, border: '1px solid var(--accent-border)', background: 'var(--surface)', color: 'var(--accent-text)' },
   btnP: { ...btnBase, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: '#fff' },
+  filters: { display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', paddingLeft: 12, borderLeft: '1px solid var(--line-soft)' },
+  filtersL: { fontSize: 12, fontWeight: 700, color: 'var(--text-3)' },
+  sep: { height: 1, background: 'var(--line-soft)', margin: '12px 8px 4px' },
+  listHead: { position: 'sticky', top: 0, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '12px 16px', background: 'var(--panel-bg, #fff)', borderBottom: '1px solid var(--line-soft)' },
+  emptyBox: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', margin: 16, padding: '26px 18px', borderRadius: 14, border: '1px dashed var(--line-soft)', background: 'var(--bg)', fontSize: 13, color: 'var(--text-3)', lineHeight: 1.45 },
+  skel: { display: 'flex', gap: 12, padding: '16px', boxShadow: 'inset 0 -1px 0 var(--line-soft)' },
+  skelDot: { width: 36, height: 36, borderRadius: '50%', background: 'var(--bg)', flexShrink: 0 },
+  skelBar: { display: 'block', height: 10, borderRadius: 6, background: 'var(--bg)' },
   searchRow: { display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--line-soft)' },
   search: { flex: '1 1 260px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--accent-border)', borderRadius: 12, padding: '8px 12px', background: 'var(--bg)' },
   searchIn: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, fontFamily: 'inherit', color: 'var(--text)' },

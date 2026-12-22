@@ -1184,9 +1184,12 @@ a { color: inherit; }
 /* Cohérence responsive du dashboard sur écrans très larges (4K, 5K, ultra-wide).
    Sans cette limite, le contenu s'étire sur toute la largeur → cartes petites
    avec beaucoup de vide, mauvaise lisibilité. On cap à 1720px et on centre. */
+/* 22/12/2026 (Jason) : 1 720 px laissait une bande vide entre le menu réduit
+   et les blocs sur un écran de 1 920 px (l'en-tête, lui, allait jusqu'au bord).
+   Les pages sont en pleine largeur : la limite ne sert plus qu'aux très grands écrans. */
 @media (min-width: 1920px) {
   .dash-main > * {
-    max-width: 1720px;
+    max-width: 2400px;
     margin-left: auto;
     margin-right: auto;
   }
