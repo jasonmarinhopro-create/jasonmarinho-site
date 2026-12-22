@@ -60,7 +60,7 @@ export default {
           'Paiement annuel : 10 % de remise',
           'Tarif fixe à vie, sans frais de dossier ni caution, d\'après Les Tricolores',
         ] },
-        { type: 'p', text: 'Avec le code GUIDHOTE11, tu retires 11 % de plus, en mensuel comme en annuel. Exemple pour la formule Essentiel à Victor Hugo : 178,80 € HT par an en mensuel sans code, 143,22 € HT en annuel avec le code, soit 11,94 € HT par mois. <a href="/code-promo-les-tricolores" style="color:var(--g);font-weight:500">Le calcul du code GUIDHOTE11</a>.' },
+        { type: 'p', text: 'Avec le code GUIDHOTE11, tu retires 11 % en mensuel. En annuel, les 10 % de l\'annuel et les 11 % du code s\'additionnent : 21 % de moins. Exemple pour la formule Essentiel à Victor Hugo : 178,80 € HT par an en mensuel sans code, 141,25 € HT en annuel avec le code, soit 11,77 € HT par mois. <a href="/code-promo-les-tricolores" style="color:var(--g);font-weight:500">Le calcul du code GUIDHOTE11</a>.' },
         { type: 'tip', text: "Additionne les deux postes pour comparer : l'abonnement de domiciliation, et la CFE de la commune de l'adresse. Une adresse un peu plus chère dans une commune à CFE basse peut revenir moins cher sur l'année." },
       ],
     },

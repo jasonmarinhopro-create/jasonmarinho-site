@@ -129,11 +129,11 @@ const legalplaceMenage = box('legalplace-menage',
 const TRICOLORES = 'https://www.lestricolores.fr/?ae=420'
 const TRICO_MENTION = 'Lien affilié : si tu souscris via ce lien, Les Tricolores me verse une commission, sans aucun surcoût pour toi. <a href="/code-promo-les-tricolores" style="color:inherit;text-decoration:underline">Conditions du code GUIDHOTE11</a>.'
 const tricoloresTu = box('tricolores-tu',
-  "<strong>Une adresse de siège sans donner la tienne :</strong> si tu crées ta société depuis chez toi, Les Tricolores domicilie ton entreprise à Paris ou dans une autre grande ville, dès 14,90 € HT par mois, avec un tarif fixe à vie. Ton courrier est scanné si tu veux. Avec le <strong>code GUIDHOTE11</strong>, tu as 11 % de réduction, en plus des 10 % du paiement annuel.",
+  "<strong>Une adresse de siège sans donner la tienne :</strong> si tu crées ta société depuis chez toi, Les Tricolores domicilie ton entreprise à Paris ou dans une autre grande ville, dès 14,90 € HT par mois, avec un tarif fixe à vie. Ton courrier est scanné si tu veux. Avec le <strong>code GUIDHOTE11</strong>, tu as 11 % de réduction, et 21 % en paiement annuel (10 % + 11 %).",
   btn(TRICOLORES, 'Voir les adresses et les formules'),
   TRICO_MENTION)
 const tricoloresParis = box('tricolores-paris',
-  "<strong>Ton adresse à Paris avec 11 % de réduction :</strong> Les Tricolores domicilie ta société à Victor Hugo, Bastille, Parc Monceau ou Arc de Triomphe, dès 14,90 € HT par mois, sans frais de dossier et avec un tarif fixe à vie. Saisis le <strong>code GUIDHOTE11</strong> au paiement.",
+  "<strong>Ton adresse à Paris avec 11 % de réduction :</strong> Les Tricolores domicilie ta société à Victor Hugo, Bastille, Parc Monceau ou Arc de Triomphe, dès 14,90 € HT par mois, sans frais de dossier et avec un tarif fixe à vie. Saisis le <strong>code GUIDHOTE11</strong> au paiement : -11 %, et -21 % en annuel.",
   btn(TRICOLORES, 'Domicilier mon entreprise à Paris'),
   TRICO_MENTION)
 
