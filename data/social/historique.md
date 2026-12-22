@@ -4,9 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-22 17:29 UTC.
+Mis à jour le 2026-12-22 22:30 UTC.
 
-- 2026-12-23 · photo · (manuel) · FB - · IG - · « 100 € la nuit sur Airbnb : combien il te reste vraiment ? »
+- 2026-12-23 · reel · menage-trois-logements-samedi · FB - · IG - · « Ménage Airbnb : trois logements à rendre le même samedi, la méthode »
+- 2026-12-23 · reel · (manuel) · FB - · IG - · « 100 € la nuit sur Airbnb : combien il te reste vraiment ? »
 - 2026-12-23 · texte · (manuel) · FB - · IG - · Threads pending · « Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas pour aider le voyageur. »
 - 2026-12-23 · reel · menage-trois-logements-samedi · FB pending · IG pending · stories FB pending IG pending · « Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de prendre la route. »
 - 2026-12-23 · carrousel · linkedin-revenus-transmis-plateformes · FB - · IG - · LinkedIn pending · « Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif de tes locations en courte duré »
