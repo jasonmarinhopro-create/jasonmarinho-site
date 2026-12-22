@@ -16,7 +16,9 @@ describe('Threads : posts de la routine', () => {
     expect(checkThreads({ ...ok, texte: ok.texte + ' 🙂' }).join()).toMatch(/emoji/)
     expect(checkThreads({ ...ok, texte: ok.texte + ' #airbnb #lcd' }).join()).toMatch(/un seul sujet/)
     expect(checkThreads({ ...ok, texte: ok.texte + ' Écris-nous.' }).join()).toMatch(/-nous/)
-    expect(checkThreads({ ...ok, photo: 'x' }).join()).toMatch(/champs inconnus/)
+    expect(checkThreads({ ...ok, image: 'x' }).join()).toMatch(/champs inconnus/)
+    expect(checkThreads({ ...ok, photo: 'pexels:cle' }).join()).toMatch(/photo seulement avec un visuel/)
+    expect(checkThreads({ ...ok, visuel: { titre: 'Un titre *clé*' }, photo: 'pexels:boite a cles' })).toEqual([])
   })
 
   it('un créneau par jour ouvré à 7 h 30 UTC, jamais le week-end', () => {
