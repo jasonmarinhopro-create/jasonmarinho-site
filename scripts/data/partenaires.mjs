@@ -189,8 +189,9 @@ export const OUTILS = [
   },
   {
     nom: 'Les Tricolores', mono: 'T', couleur: '#1D3A8A', cats: ['juridique'],
-    badge: 'affilie', offre: 'Domiciliation en ligne',
-    desc: 'Une adresse de siège pour ta société ou ta conciergerie, courrier scanné. Création de société en option.',
+    // Code GUIDHOTE11 (23/12/2026) : -11 %, en plus des 10 % de l'annuel (/code-promo-les-tricolores)
+    badge: 'affilie', offre: '-11 % avec GUIDHOTE11',
+    desc: 'Domiciliation à Paris dès 14,90 € HT par mois, tarif fixe à vie, courrier scanné. Ton adresse personnelle reste privée.',
     liens: [
       { label: 'Voir les formules', href: TRICOLORES, sponsored: true },
       { label: "Voir l'offre", href: '/partenaires/les-tricolores' },

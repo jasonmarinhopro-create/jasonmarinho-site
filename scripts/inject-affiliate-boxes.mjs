@@ -124,12 +124,18 @@ const legalplaceMenage = box('legalplace-menage',
   LP_MENTION)
 
 // Les Tricolores (Affilae, numéro d'affilié 420, 13/12/2026) : domiciliation en ligne.
-// Jamais de prix ni de liste d'adresses (sources tierces non concordantes).
+// Code GUIDHOTE11 (-11 %, créé par Les Tricolores le 23/12/2026) ; prix relevés sur
+// lestricolores.fr en décembre 2026 (docs/claude/seo-partenaires.md).
 const TRICOLORES = 'https://www.lestricolores.fr/?ae=420'
+const TRICO_MENTION = 'Lien affilié : si tu souscris via ce lien, Les Tricolores me verse une commission, sans aucun surcoût pour toi. <a href="/code-promo-les-tricolores" style="color:inherit;text-decoration:underline">Conditions du code GUIDHOTE11</a>.'
 const tricoloresTu = box('tricolores-tu',
-  "<strong>Une adresse de siège sans donner la tienne :</strong> si tu crées ta société depuis chez toi, Les Tricolores domicilie ton entreprise en ligne. Tu as une adresse de siège pour tes statuts, et ton courrier est scanné. La création ou le transfert de siège sont proposés en option.",
-  btn(TRICOLORES, 'Voir les formules de domiciliation'),
-  "Lien affilié : si tu souscris via ce lien, Les Tricolores me verse une commission, sans aucun surcoût pour toi. Compare les formules et les adresses proposées avant de choisir : LegalPlace propose aussi la domiciliation.")
+  "<strong>Une adresse de siège sans donner la tienne :</strong> si tu crées ta société depuis chez toi, Les Tricolores domicilie ton entreprise à Paris ou dans une autre grande ville, dès 14,90 € HT par mois, avec un tarif fixe à vie. Ton courrier est scanné si tu veux. Avec le <strong>code GUIDHOTE11</strong>, tu as 11 % de réduction, en plus des 10 % du paiement annuel.",
+  btn(TRICOLORES, 'Voir les adresses et les formules'),
+  TRICO_MENTION)
+const tricoloresParis = box('tricolores-paris',
+  "<strong>Ton adresse à Paris avec 11 % de réduction :</strong> Les Tricolores domicilie ta société à Victor Hugo, Bastille, Parc Monceau ou Arc de Triomphe, dès 14,90 € HT par mois, sans frais de dossier et avec un tarif fixe à vie. Saisis le <strong>code GUIDHOTE11</strong> au paiement.",
+  btn(TRICOLORES, 'Domicilier mon entreprise à Paris'),
+  TRICO_MENTION)
 
 const tiimeTu = box('tiime-tu',
   "<strong>Facturer simplement avec Tiime :</strong> devis et factures illimités, factures électroniques conformes à la réforme (Tiime est plateforme agréée), le tout dans l'offre gratuite, sans carte bancaire. Le compte pro et les notes de frais sont dans les offres payantes.",
@@ -190,6 +196,7 @@ const PLACEMENTS = [
   ['blog/creer-conciergerie-airbnb-2025/index.html', 'tricolores-tu', '<h2 class="art-h2">Étape 2 : Trouver ses premiers clients', tricoloresTu],
   ['blog/creer-conciergerie-airbnb-2025/index.html', 'keobiz-societe', '<h2 class="art-h2">Étape 2 : Trouver ses premiers clients', keobizSociete],
   ['blog/creer-societe-conciergerie-en-ligne-legalplace-2026/index.html', 'tricolores-tu', '<h2 class="art-h2">6. Juste après la création</h2>', tricoloresTu],
+  ['blog/domiciliation-entreprise-paris-cfe/index.html', 'tricolores-paris', '<h2 class="art-h2">5. Les démarches, de la signature au Kbis</h2>', tricoloresParis],
   ['blog/devenir-prestataire-menage-airbnb-se-lancer/index.html', 'legalplace-menage', '<h2 class="art-h2">Fixer tes tarifs sans te brader', legalplaceMenage],
   ['comparatif-indy-tiime-henrri/index.html', 'indy-vous', '</section>\n\n<section id="tiime">', indyVous],
   ['comparatif-indy-tiime-henrri/index.html', 'tiime-vous', '</section>\n\n<section id="henrri">', tiimeVous],

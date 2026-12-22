@@ -399,9 +399,9 @@ export const PARTNER_SEO: Array<{ key: string; name: string; paths: string[]; ma
   },
   {
     key: 'lestricolores', name: 'Les Tricolores',
-    paths: ['/partenaires/les-tricolores'],
-    match: /les-tricolores/,
-    targets: ['les tricolores', 'les tricolores avis', 'domiciliation conciergerie', 'domiciliation entreprise en ligne', 'domicilier sa societe'],
+    paths: ['/partenaires/les-tricolores', '/code-promo-les-tricolores', '/les-tricolores-prix', '/les-tricolores-avis', '/comparatif-domiciliation-domicile-bureau', '/blog/domiciliation-entreprise-paris-cfe'],
+    match: /les-tricolores|domiciliation/,
+    targets: ['les tricolores', 'les tricolores avis', 'code promo les tricolores', 'les tricolores prix', 'domiciliation paris', 'domiciliation a paris', 'adresse a paris', 'cfe paris', 'domiciliation conciergerie', 'domicilier sa societe'],
   },
   {
     key: 'payfit', name: 'PayFit',

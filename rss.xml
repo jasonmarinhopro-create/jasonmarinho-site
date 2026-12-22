@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Domiciliation à Paris : une adresse à Paris et une CFE au plus bas pour ta conciergerie</title>
+      <link>https://guidhote.fr/blog/domiciliation-entreprise-paris-cfe</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/domiciliation-entreprise-paris-cfe</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Domiciliation à Paris pour ta conciergerie ou ta société de location saisonnière : CFE minimum de 399 € de base, règles, prix d&apos;une adresse à Paris.</description>
+      <category>Conciergerie</category>
+    </item>
     <item>
       <title>Gel et dégât des eaux en LCD : 6 réflexes pour protéger ton logement pendant une vague de froid</title>
       <link>https://guidhote.fr/blog/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid</link>
@@ -398,14 +406,6 @@
       <pubDate>Fri, 11 Sep 2026 08:00:00 GMT</pubDate>
       <description>Coupure de courant, box en panne, fuite ou chauffe-eau en panne pendant un séjour : 7 réflexes pour protéger ton voyageur, ton logement et tes avis.</description>
       <category>Expérience</category>
-    </item>
-    <item>
-      <title>Co-hôte Airbnb : 6 règles pour ajouter un co-hôte à ton annonce sans risque juridique ni fiscal en 2026</title>
-      <link>https://guidhote.fr/blog/co-hote-airbnb-6-regles-ajouter-cohote-annonce-sans-risque-2026</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/co-hote-airbnb-6-regles-ajouter-cohote-annonce-sans-risque-2026</guid>
-      <pubDate>Wed, 09 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Rôle, autorisations, rémunération, contrat, fiscalité, sortie : 6 règles pour ajouter un co-hôte à ton annonce Airbnb en 2026 sans mauvaise surprise.</description>
-      <category>Conciergerie</category>
     </item>
   </channel>
 </rss>
