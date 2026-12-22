@@ -5,7 +5,7 @@
 // (22/12/2026, Jason : « quand il y a plein d'échanges, c'est pas du tout clair »).
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Archive, ArrowBendUpLeft, ArrowBendUpRight, ArrowLeft, Check, File as FileIcon, FilePdf, Lightning, Paperclip, Star, Trash } from '@phosphor-icons/react/dist/ssr'
+import { Archive, ArrowBendUpLeft, ArrowBendUpRight, ArrowLeft, Binoculars, Check, DotsThreeVertical, EnvelopeSimple, File as FileIcon, FilePdf, Lightning, Paperclip, Star, ThumbsDown, ThumbsUp, Trash } from '@phosphor-icons/react/dist/ssr'
 import { humanSize } from '@/lib/mail/pure'
 import type { ThreadMessage } from '@/lib/mail/imap'
 import type { Conversation } from '@/lib/mail/threads'
@@ -26,6 +26,9 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
 }) {
   const flow = useRef<HTMLDivElement>(null)
   const lastRef = useRef<HTMLDivElement>(null)
+  const repRef = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const [menu, setMenu] = useState(false)
   const [openKeys, setOpenKeys] = useState<Set<string>>(new Set())
   const [showAll, setShowAll] = useState(false)
 
@@ -46,16 +49,27 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
     const lastIn = [...items].reverse().find(i => i.kind === 'mail' && i.m.box === 'in')
     if (lastIn) next.add(lastIn.key)
     setOpenKeys(next); setShowAll(false)
-    requestAnimationFrame(() => { const f = flow.current, l = lastRef.current; if (f && l) f.scrollTop = Math.max(0, l.offsetTop - f.offsetTop - 60) })
+    requestAnimationFrame(() => { const f = flow.current, l = lastRef.current; if (f && l) f.scrollTop = Math.max(0, l.offsetTop - 60) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [o, count])
 
-  // En écrivant, le message auquel je réponds reste visible au-dessus
+  // La réponse s'écrit à la suite de la conversation, comme sur Gmail : à son
+  // ouverture elle est entière à l'écran, le message auquel je réponds au-dessus
   const ecrit = !!composer
   useEffect(() => {
     if (!ecrit) return
-    requestAnimationFrame(() => { const f = flow.current, l = lastRef.current; if (f && l) f.scrollTop = l.offsetTop - f.offsetTop - 8 })
+    requestAnimationFrame(() => {
+      const f = flow.current, r = repRef.current
+      if (f && r) f.scrollTop = Math.min(r.offsetTop - 12, r.offsetTop + r.offsetHeight - f.clientHeight + 16)
+    })
   }, [ecrit])
+  useEffect(() => {
+    if (!menu) return
+    const clic = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenu(false) }
+    const echap = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    document.addEventListener('mousedown', clic); document.addEventListener('keydown', echap)
+    return () => { document.removeEventListener('mousedown', clic); document.removeEventListener('keydown', echap) }
+  }, [menu])
 
   const toggle = (k: string) => setOpenKeys(v => { const n = new Set(v); if (n.has(k)) n.delete(k); else n.add(k); return n })
   // Long échange : le premier et les trois derniers, le reste derrière un bouton
@@ -71,9 +85,10 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
           <button type="button" aria-label="Retour à la liste" onClick={onBack} className="mails-show-t" style={{ ...s.iconBtn, padding: 6, marginLeft: -6 }}><ArrowLeft size={18} /></button>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, fontFamily: 'inherit', lineHeight: 1.3, overflowWrap: 'anywhere' }}>{conv.subject}</h2>
-            <div style={{ fontSize: 13, color: 'var(--text-3)', marginTop: 3, overflowWrap: 'anywhere' }}>
-              {conv.other.name ? `${conv.other.name} · ` : ''}{conv.other.address} · via {slots.find(x => x.id === conv.acc)?.email}
+            <h2 style={{ margin: 0, fontSize: 17, fontWeight: 700, fontFamily: 'inherit', lineHeight: 1.3, overflowWrap: 'anywhere' }}>{conv.subject}</h2>
+            <div style={{ fontSize: 13, color: 'var(--text-3)', marginTop: 3, overflowWrap: 'anywhere' }} title={`Reçu sur ${slots.find(x => x.id === conv.acc)?.email}`}>
+              <span style={{ color: 'var(--text-2)', fontWeight: 600 }}>{conv.other.name || conv.other.address}</span>
+              {who && ` · ${who.label}`}{who?.stage && STAGE[who.stage] && who.kind !== 'membre' && ` · ${STAGE[who.stage]}`}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 2, flexShrink: 0 }}>
@@ -84,21 +99,30 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
                 <button type="button" onClick={() => act('archive')} style={{ ...s.iconBtn, padding: 8 }} title="Archiver : traité, je le range" aria-label="Archiver"><Archive size={18} /></button>
                 <button type="button" onClick={() => act('trash')} style={{ ...s.iconBtn, padding: 8 }} title="Corbeille" aria-label="Corbeille"><Trash size={18} /></button>
               </>}
+            <div ref={menuRef} style={{ position: 'relative' }}>
+              <button type="button" onClick={() => setMenu(v => !v)} aria-expanded={menu} aria-haspopup="menu" title="Plus d'actions" aria-label="Plus d'actions" style={{ ...s.iconBtn, padding: 8 }}><DotsThreeVertical size={18} weight="bold" /></button>
+              {menu && (
+                <div role="menu" className="mails-menu" style={s.menu} onClick={() => setMenu(false)}>
+                  {pro && who.stage !== 'interesse' && <button type="button" role="menuitem" onClick={() => onStage('interesse')} style={s.menuItem}><ThumbsUp size={16} />Marquer intéressé</button>}
+                  {pro && who.stage !== 'pas_interesse' && <button type="button" role="menuitem" onClick={() => onStage('pas_interesse')} style={s.menuItem}><ThumbsDown size={16} />Marquer pas intéressé</button>}
+                  <button type="button" role="menuitem" onClick={() => act('unread')} style={s.menuItem}><EnvelopeSimple size={16} />Marquer non lu</button>
+                  {o && <button type="button" role="menuitem" onClick={onForward} style={s.menuItem}><ArrowBendUpRight size={16} />Transférer</button>}
+                  {who?.contactId && <Link role="menuitem" href="/dashboard/admin/prospection" style={s.menuItem}><Binoculars size={16} />Voir dans Prospection</Link>}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-        {etat && !ecrit && <p style={{ margin: '10px 0 0', fontSize: 13.5, fontWeight: 600, color: toAnswer ? 'var(--accent-text)' : 'var(--text-2)' }}>{etat}</p>}
-        {!ecrit && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 10 }}>
-          {who && <span style={s.tgG}>{who.label}</span>}
-          {who?.stage && STAGE[who.stage] && who.kind !== 'membre' && <span style={['a_repondu', 'interesse'].includes(who.stage) ? s.tgG : s.tg}>{STAGE[who.stage]}</span>}
-          {pro && who.stage !== 'interesse' && <button type="button" onClick={() => onStage('interesse')} style={s.mini}>Marquer intéressé</button>}
-          {pro && who.stage !== 'pas_interesse' && <button type="button" onClick={() => onStage('pas_interesse')} style={s.mini}>Pas intéressé</button>}
-          {toAnswer && <button type="button" onClick={() => act('dejaRepondu')} style={s.mini}><Check size={12} weight="bold" />J&apos;ai déjà répondu</button>}
-          <button type="button" onClick={() => act('unread')} style={s.mini}>Marquer non lu</button>
-          {who?.contactId && <Link href="/dashboard/admin/prospection" style={{ ...s.link, fontSize: 12, marginLeft: 4 }}>Voir dans Prospection</Link>}
-        </div>}
+        {etat && !ecrit && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 12px', marginTop: 8, fontSize: 13, color: toAnswer ? 'var(--accent-text)' : 'var(--text-2)' }}>
+            <span style={{ fontWeight: 600 }}>{etat}</span>
+            {toAnswer && <button type="button" onClick={() => act('dejaRepondu')} style={s.mini}><Check size={12} weight="bold" />J&apos;ai déjà répondu</button>}
+          </div>
+        )}
       </header>
 
-      <div ref={flow} style={s.flow}>
+      <div ref={flow} data-defile style={s.flow}>
+       <div style={s.fil}>
         {opening && [0, 1, 2].map(i => <div key={i} style={{ ...s.bubble, padding: 16 }}><span style={{ ...s.skelBar, width: '35%' }} /><span style={{ ...s.skelBar, width: '80%', marginTop: 10 }} /></div>)}
         {error && <p style={{ ...s.errBox, margin: 0 }}>{error}</p>}
         {items.map((it, i) => {
@@ -117,24 +141,28 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
             </div>
           )
         })}
+        {o && composer && <div ref={repRef}>{composer}</div>}
+       </div>
       </div>
 
-      {o && (composer
-        ? <div style={{ borderTop: '1px solid var(--accent-border)', background: 'var(--panel-bg, #fff)', flexShrink: 0, maxHeight: '72%', overflowY: 'auto' }}>{composer}</div>
-        : (
-          <footer style={s.foot}>
-            {o.proposition && (
-              <button type="button" onClick={onSuggest} style={s.prop}>
-                <Lightning size={15} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span style={{ minWidth: 0 }}><b>{o.proposition.genre === 'relance' ? 'Relance proposée' : 'Réponse proposée'}</b>{o.proposition.conseil ? ` : ${o.proposition.conseil}` : ' : sans nouvelles depuis ta dernière réponse.'} <span style={{ color: 'var(--accent-text)', fontWeight: 700 }}>Relire et envoyer</span></span>
-              </button>
-            )}
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-              <button type="button" onClick={onReply} style={s.fakeInput}><ArrowBendUpLeft size={16} /><span style={s.ell}>Répondre à {nom}…</span></button>
-              <button type="button" onClick={onForward} style={s.btn}><ArrowBendUpRight size={16} weight="bold" />Transférer</button>
-            </div>
-          </footer>
-        ))}
+      {o && !composer && (
+        <footer style={s.foot}>
+          <div style={{ maxWidth: 760, margin: '0 auto' }}>
+            {o.proposition ? (
+              <>
+                <div style={{ display: 'flex', gap: 8, fontSize: 13, lineHeight: 1.45, color: 'var(--text-2)' }}>
+                  <Lightning size={15} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><b style={{ color: 'var(--text)' }}>{o.proposition.genre === 'relance' ? `Une relance est prête pour ${nom}.` : `Une réponse est prête pour ${nom}.`}</b> Rien ne part sans toi.</span>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                  <button type="button" onClick={onSuggest} style={s.btnP}>Relire et envoyer</button>
+                  <button type="button" onClick={onReply} style={s.btn}><ArrowBendUpLeft size={16} weight="bold" />Écrire moi-même</button>
+                </div>
+              </>
+            ) : <button type="button" onClick={onReply} style={{ ...s.fakeInput, width: '100%' }}><ArrowBendUpLeft size={16} /><span style={s.ell}>Répondre à {nom}…</span></button>}
+          </div>
+        </footer>
+      )}
     </>
   )
 }

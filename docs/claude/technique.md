@@ -693,3 +693,9 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - **Ne jamais écrire un brun, un ambre ou un vert foncé en dur pour un texte** (« le 7 marron » était illisible en sombre) : `--ton-ambre-fonce`, `--ton-ambre`, `--ton-brun`, `--ton-rose`, `--ton-rouge`, `--ton-vert`. Une variable ne se colle pas à une opacité (`${c}55`) : utiliser `color-mix(in srgb, ${c} 33%, transparent)`. Exceptions : e-mails, affiches, aperçus de fiches (fond toujours blanc) et couleurs du calendrier (hexadécimal exigé).
 - `lib/nav/theme-contraste.test.ts` vérifie 4,5 de contraste au moins sur tous les fonds, dans les deux modes.
 - Mails : un e-mail simple prend les couleurs du mode sombre, un e-mail mis en page garde une feuille blanche (`emailSimple`, `lib/mail/pure.ts`).
+
+## Onglet Mails : mise en page (22/12/2026, retours de Jason)
+
+- **Trois blocs séparés** (classement, liste, conversation), 6 px entre eux, en-tête d'une seule ligne (titre, résumé, recherche, Écrire). Alertes, Gmail et place des boîtes sont en bas de page.
+- **Une seule étiquette par ligne** dans la liste (brouillon, réponse prête ou à répondre) ; le reste en texte gris. Les actions rares d'une conversation sont dans le menu « ⋮ ».
+- **La réponse s'écrit à la suite de la conversation** (`Composer` dans le fil, `data-defile`) : jamais une fenêtre à part avec son propre défilement. La zone de texte grandit seule, largeur de lecture 760 px au plus.

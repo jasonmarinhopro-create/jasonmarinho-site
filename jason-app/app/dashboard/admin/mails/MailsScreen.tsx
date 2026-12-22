@@ -5,7 +5,7 @@
 // les vrais serveurs. Les e-mails sont montrés en conversations, classées toutes
 // seules (à répondre, à relancer, pros, membres, sites partenaires, notifications).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowBendUpLeft, ArrowClockwise, ArrowUUpLeft, Bell, Broom, ClockCountdown, EnvelopeSimple, Handshake, HourglassMedium, House, Lightning, LinkSimple, MagnifyingGlass, Paperclip, PaperPlaneTilt, PencilSimple, Star, Trash, Tray, WarningCircle, X } from '@phosphor-icons/react/dist/ssr'
+import { ArrowBendUpLeft, ArrowClockwise, ArrowUUpLeft, Bell, Broom, CaretDown, ClockCountdown, EnvelopeSimple, Handshake, HourglassMedium, House, Lightning, LinkSimple, MagnifyingGlass, Paperclip, PaperPlaneTilt, PencilSimple, Star, Trash, Tray, WarningCircle, X } from '@phosphor-icons/react/dist/ssr'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import Link from 'next/link'
 import RelativeTime from '@/components/ui/RelativeTime'
@@ -28,18 +28,18 @@ const GROUPES: Array<{ titre: string; items: Array<{ key: Menu; label: string; I
   { titre: 'À faire', items: [
     { key: 'repondre', label: 'À répondre', Icon: ArrowBendUpLeft, aide: 'Le dernier mot est à l\'autre personne.' },
     { key: 'relancer', label: 'À relancer', Icon: ClockCountdown, aide: 'Tu as répondu il y a 5 jours ou plus, sans nouvelles.' },
+    { key: 'attente', label: 'En attente', Icon: HourglassMedium, aide: 'Tu as écrit en dernier.' },
   ] },
-  { titre: 'Classés tout seuls', items: [
-    { key: 'tous', label: 'Toutes les conversations', Icon: Tray, aide: 'Tout, sauf les notifications.' },
+  { titre: 'Dossiers', items: [
+    { key: 'tous', label: 'Tous les e-mails', Icon: Tray, aide: 'Tout, sauf les notifications.' },
     { key: 'pros', label: 'Pros', Icon: Handshake, aide: 'Photographes, ménage, dépannage.' },
     { key: 'membres', label: 'Membres', Icon: House, aide: 'Les personnes qui ont un compte Guidhôte.' },
     { key: 'liens', label: 'Sites partenaires', Icon: LinkSimple, aide: 'Affiliation (Indy, Affilae…) et sites contactés pour un lien.' },
     { key: 'auto', label: 'Notifications', Icon: Bell, aide: 'Alertes, lettres et messages automatiques.' },
-  ] },
-  { titre: 'Autres', items: [
-    { key: 'attente', label: 'En attente de réponse', Icon: HourglassMedium, aide: 'Tu as écrit en dernier.' },
-    { key: 'suivis', label: 'Suivis', Icon: Star, aide: 'Marqués d\'une étoile.' },
     { key: 'envoyes', label: 'Envoyés', Icon: PaperPlaneTilt, aide: 'Les conversations où tu as écrit.' },
+  ] },
+  { titre: 'Plus', items: [
+    { key: 'suivis', label: 'Suivis', Icon: Star, aide: 'Marqués d\'une étoile.' },
     { key: 'junk', label: 'Indésirables', Icon: WarningCircle, aide: 'Classés par la boîte elle-même.' },
     { key: 'trash', label: 'Corbeille', Icon: Trash, aide: '' },
   ] },
@@ -82,6 +82,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
   const [triBusy, setTriBusy] = useState(false)
   const [triMsg, setTriMsg] = useState<string | null>(null)
   const [alerte, setAlerte] = useState(alertes)
+  const [plus, setPlus] = useState(false)
   const aOuvrir = useRef(ouvrir)
   const reqId = useRef(0)
   const openId = useRef(0)
@@ -128,6 +129,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
   const shown = liste.slice(0, limit)
   const actuel = TOUS_MENUS.find(m => m.key === menu)
   const readerOpen = !!sel || newOpen
+  const plusOuvert = plus || !!GROUPES[2].items.find(m => m.key === menu)
 
   function choisir(m: Menu) { setMenu(m); setLimit(60); setSel(null); setNewOpen(false); if (q) { setQ(''); setQInput('') } }
 
@@ -337,7 +339,8 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
     )
   }
 
-  const composer = draft && <Composer d={draft} setD={setDraft} slots={connected} modeles={modeles} sending={sending} onSend={send} onFrom={changeFrom} onCancel={() => { setDraft(() => null); if (newOpen) setNewOpen(false) }} />
+  const composer = draft && <Composer d={draft} setD={setDraft} slots={connected} modeles={modeles} sending={sending} onSend={send} onFrom={changeFrom} onCancel={() => { setDraft(() => null); if (newOpen) setNewOpen(false) }}
+    nom={opened?.who?.prenom || sel?.other.name || sel?.other.address || undefined} conseil={opened?.proposition?.conseil} />
   const resume = loading && !convs.length ? 'Lecture des boîtes…'
     : box !== 'main' || q ? `${connected.length} boîtes réunies`
     : `${counts.repondre ? `${counts.repondre} à répondre` : 'Aucune réponse en attente de ta part'}${counts.relancer ? `, ${counts.relancer} à relancer` : ''}.`
@@ -347,38 +350,34 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
       {dialog}
       <InlineStyle css={CSS} />
       <section className="jm-block mails-top">
-        <div style={{ ...s.top, alignItems: 'center' }}>
-          <div style={{ minWidth: 0 }}>
+        <div style={{ ...s.top, alignItems: 'center', gap: '10px 14px' }}>
+          <div style={{ minWidth: 0, display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '0 12px', marginRight: 'auto' }}>
             <h1 style={s.h1}>Mails</h1>
             <p style={s.sub}>{resume}</p>
           </div>
-          <form onSubmit={e => { e.preventDefault(); setQ(qInput.trim()); setSel(null) }} className="mails-search" style={{ ...s.search, flex: '1 1 280px', maxWidth: 620 }}>
+          <form onSubmit={e => { e.preventDefault(); setQ(qInput.trim()); setSel(null) }} className="mails-search" style={{ ...s.search, flex: '0 1 300px', padding: '7px 12px' }}>
             <MagnifyingGlass size={16} color="var(--text-3)" />
-            <input value={qInput} onChange={e => setQInput(e.target.value)} placeholder="Chercher un nom, une adresse, un mot" aria-label="Chercher dans les e-mails" style={s.searchIn} />
-            {qInput && <button type="button" aria-label="Effacer" onClick={() => { setQInput(''); setQ('') }} style={s.iconBtn}><X size={14} /></button>}
+            <input value={qInput} onChange={e => setQInput(e.target.value)} placeholder="Chercher" aria-label="Chercher un nom, une adresse, un mot" style={s.searchIn} />
+            {qInput && <button type="button" aria-label="Effacer" onClick={() => { setQInput(''); setQ('') }} style={{ ...s.iconBtn, padding: 2 }}><X size={14} /></button>}
           </form>
-          <button type="button" onClick={nouveau} style={s.btnP}><PencilSimple size={16} weight="bold" />Écrire</button>
+          <button type="button" onClick={nouveau} style={{ ...s.btnP, padding: '8px 15px' }}><PencilSimple size={16} weight="bold" />Écrire</button>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12, fontSize: 12.5, color: 'var(--text-3)' }}>
-          <button type="button" role="switch" aria-checked={alerte} onClick={basculerAlertes} style={alerte ? s.chipOn : s.chip}><Bell size={14} weight={alerte ? 'fill' : 'regular'} />{alerte ? 'Alertes activées' : 'Me prévenir des nouveaux e-mails'}</button>
-          {alerte && <Link href="/dashboard/notifications" style={{ ...s.link, fontSize: 12.5 }}>Régler mes appareils</Link>}
-          {gmail && (gmail.erreur
-            ? <span style={{ color: 'var(--ton-rouge)' }}>Réponses écrites depuis Gmail : {gmail.erreur}.</span>
-            : <span>{gmail.okAt ? <>Réponses écrites depuis Gmail : vérifiées <RelativeTime iso={gmail.okAt} /></> : 'Réponses écrites depuis Gmail : première vérification dans quelques minutes'}</span>)}
-        </div>
+        {gmail?.erreur && <p style={{ margin: '8px 0 0', fontSize: 12.5, color: 'var(--ton-rouge)' }}>Réponses écrites depuis Gmail : {gmail.erreur}.</p>}
         {slots.some(x => !x.connected) && <Branchement slots={slots} compact />}
       </section>
 
       {toast && <div role="status" style={{ ...(toast.ok ? s.okBox : s.errBox), ...s.toast }}>{toast.text}</div>}
 
-      <section className="jm-block mails-grid" data-reader={readerOpen ? '1' : '0'} style={{ padding: 0, overflow: 'hidden' }}>
-        <nav className="mails-col mails-boxes" aria-label="Classement">
+      <div className="mails-grid" data-reader={readerOpen ? '1' : '0'}>
+        <nav className="jm-block mails-col mails-boxes" aria-label="Classement">
           {GROUPES.map((g, i) => (
             <div key={g.titre} className="mails-hide-m" style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {i > 0 && <div style={{ ...s.sep, margin: '8px 8px 2px' }} />}
-              <div style={s.ttl}>{g.titre}</div>
-              {g.items.map(({ key, label, Icon }) => {
-                const n = counts[key]
+              {g.titre === 'Plus'
+                ? <button type="button" onClick={() => setPlus(v => !v)} aria-expanded={plusOuvert} style={{ ...s.f, minHeight: 32, color: 'var(--text-3)' }}><span style={{ ...s.fl, gap: 9 }}><CaretDown size={14} weight="bold" style={{ flexShrink: 0, margin: '0 1px', transform: plusOuvert ? 'none' : 'rotate(-90deg)' }} />Plus</span></button>
+                : <div style={s.ttl}>{g.titre}</div>}
+              {(g.titre !== 'Plus' || plusOuvert) && g.items.map(({ key, label, Icon }) => {
+                const n = key === 'attente' ? 0 : counts[key]
                 return (
                   <button key={key} type="button" onClick={() => choisir(key)} aria-current={menu === key ? 'page' : undefined} style={{ ...(menu === key ? s.fOn : s.f), minHeight: 34 }}>
                     <span style={{ ...s.fl, gap: 9 }}><Icon size={16} weight={menu === key ? 'fill' : 'regular'} style={{ flexShrink: 0 }} /><span style={s.ell}>{label}</span></span>
@@ -409,19 +408,13 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
           </div>
         </nav>
 
-        <div className="mails-col mails-list">
-          <div style={{ ...s.listHead, flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-              <span style={{ minWidth: 0 }}>
-                <b style={{ fontSize: 14, color: 'var(--text)' }}>{q ? `Résultats pour « ${q} »` : actuel?.label}</b>
-                <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 1 }}>{q ? `${liste.length} conversation${liste.length > 1 ? 's' : ''}` : actuel?.aide}</span>
-              </span>
-              <button type="button" aria-label="Actualiser la liste" title="Actualiser" onClick={() => load()} disabled={loading} style={s.iconBtn}><ArrowClockwise size={16} /></button>
-            </div>
-            <div style={{ display: 'flex', gap: 6 }}>
-              <button type="button" aria-pressed={unread} onClick={() => setUnread(v => !v)} style={{ ...(unread ? s.chipOn : s.chip), padding: '4px 10px', fontSize: 12 }}>Non lus</button>
-              <button type="button" aria-pressed={onlyAtt} onClick={() => setOnlyAtt(v => !v)} style={{ ...(onlyAtt ? s.chipOn : s.chip), padding: '4px 10px', fontSize: 12 }}>Avec pièce jointe</button>
-            </div>
+        <div className="jm-block mails-col mails-list">
+          <div style={{ ...s.listHead, padding: '10px 10px 10px 16px' }} title={q ? undefined : actuel?.aide}>
+            <b style={{ ...s.ell, fontSize: 15, color: 'var(--text)', flex: 1 }}>{q ? `« ${q} »` : actuel?.label} <span style={{ fontWeight: 500, color: 'var(--text-3)', fontSize: 13 }}>{loading && !convs.length ? '' : liste.length}</span></b>
+            <select aria-label="Filtrer la liste" value={unread ? 'nonlus' : onlyAtt ? 'pj' : ''} onChange={e => { setUnread(e.target.value === 'nonlus'); setOnlyAtt(e.target.value === 'pj') }} style={{ ...(unread || onlyAtt ? s.chipOn : s.chipSel), padding: '4px 8px', fontSize: 12, flexShrink: 0, width: unread ? 100 : onlyAtt ? 146 : 76 }}>
+              <option value="">Tout</option><option value="nonlus">Non lus</option><option value="pj">Avec pièce jointe</option>
+            </select>
+            <button type="button" aria-label="Actualiser la liste" title="Actualiser" onClick={() => load()} disabled={loading} style={s.iconBtn}><ArrowClockwise size={16} /></button>
           </div>
           {err && <p style={s.errBox}>{err}</p>}
           {boxErrors.map(b => <p key={b.acc} style={s.errBox}>{slotOf(b.acc)?.email} : connexion impossible ({b.message}).</p>)}
@@ -440,26 +433,18 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
           {liste.length > limit && <button type="button" onClick={() => setLimit(l => l + 60)} style={{ ...s.btn, margin: 14 }}>Voir plus</button>}
         </div>
 
-        <div className="mails-col mails-read">
+        <div className="jm-block mails-col mails-read">
           {!readerOpen && (
             <div style={{ ...s.emptyBox, margin: 'auto', border: 'none', background: 'transparent' }}>
               <EnvelopeSimple size={30} color="var(--text-3)" />
               <b style={{ color: 'var(--text)', fontSize: 14 }}>Aucune conversation ouverte</b>
               <span>Choisis-en une dans la liste.</span>
-              <ul style={{ margin: '14px 0 0', padding: 0, listStyle: 'none', display: 'grid', gap: 10, maxWidth: 400, textAlign: 'left', fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' }}>
-                {([[ArrowBendUpLeft, 'À répondre', 'la personne a écrit en dernier et je ne trouve aucune réponse de toi.'], [ClockCountdown, 'À relancer', 'tu as répondu il y a 5 jours ou plus, sans nouvelles.'], [Lightning, 'Réponse prête', 'pour un pro de la prospection qui t\'a écrit, un texte t\'attend en bas de la conversation. Rien ne part sans toi.']] as const).map(([I, t, d]) => (
-                  <li key={t} style={{ display: 'flex', gap: 10 }}><I size={16} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} /><span><b style={{ color: 'var(--text)' }}>{t}</b> : {d}</span></li>
-                ))}
-              </ul>
             </div>
           )}
           {newOpen && draft && (
-            <div style={{ overflowY: 'auto' }}>
-              <div style={{ ...s.head, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <button type="button" aria-label="Retour" onClick={fermer} className="mails-show-t" style={{ ...s.iconBtn, padding: 6 }}><ArrowUUpLeft size={18} /></button>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, fontFamily: 'inherit' }}>Nouvel e-mail</h2>
-              </div>
-              {composer}
+            <div data-defile style={s.flow}>
+              <button type="button" onClick={fermer} className="mails-show-t" style={{ ...s.link, alignItems: 'center', gap: 6, marginBottom: 10 }}><ArrowUUpLeft size={16} />Retour</button>
+              <div style={s.fil}>{composer}</div>
             </div>
           )}
           {sel && !newOpen && (
@@ -467,11 +452,18 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
               onReply={() => ecrire('reply')} onForward={() => ecrire('forward')} onSuggest={() => ecrire('reply', true)} act={act} onStage={changerEtape} onBack={fermer} />
           )}
         </div>
-      </section>
+      </div>
 
       <div className="jm-cols2 mails-bottom" style={s.cols2}>
         <section className="jm-block">
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+          <h2 style={cardTitle}>Alertes et Gmail</h2>
+          <p style={s.cs}>Une notification quand une personne t&apos;écrit, pour toi seulement.</p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button type="button" role="switch" aria-checked={alerte} onClick={basculerAlertes} style={alerte ? s.chipOn : s.chip}><Bell size={14} weight={alerte ? 'fill' : 'regular'} />{alerte ? 'Alertes activées' : 'Me prévenir des nouveaux e-mails'}</button>
+            {alerte && <Link href="/dashboard/notifications" style={s.link}>Régler mes appareils</Link>}
+          </div>
+          {gmail && !gmail.erreur && <p style={{ ...s.small, margin: '10px 0 0' }}>{gmail.okAt ? <>Réponses écrites depuis Gmail : vérifiées <RelativeTime iso={gmail.okAt} /></> : 'Réponses écrites depuis Gmail : première vérification dans quelques minutes'}</p>}
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 22 }}>
             <h2 style={cardTitle}>Place dans les boîtes</h2>
             <button type="button" aria-label="Actualiser" onClick={() => { setQuotas(null); loadQuotas().then(r => r.ok && setQuotas(r.data)) }} style={s.iconBtn}><ArrowClockwise size={15} /></button>
           </div>
@@ -563,7 +555,8 @@ function Ligne({ c, w, on, menu, brouillon, slot, onOpen }: { c: Conversation; w
   const moi = maDerniereReponse(c, w)
   const depuis = moi ? age(moi) : null
   const aMoi = aRepondre(c, w)
-  const etat = c.automated ? null : aMoi ? `Attend ta réponse${c.lastInDate && age(c.lastInDate) ? ` depuis ${age(c.lastInDate)} j` : ''}` : depuis !== null && inView(c, 'relancer', w) ? `Sans nouvelles depuis ${depuis} j` : depuis !== null ? 'Tu as répondu' : null
+  // Une seule étiquette par ligne : ce qu'il y a à faire, sinon rien
+  const attente = c.automated ? null : aMoi ? (c.lastInDate && age(c.lastInDate) ? `Attend depuis ${age(c.lastInDate)} j` : null) : depuis !== null && inView(c, 'relancer', w) ? `Sans nouvelles depuis ${depuis} j` : null
   const prete = menu === 'junk' || menu === 'trash' ? null : propositionPrete(c, w)
   return (
     <button type="button" className="mails-row" onClick={onOpen} style={{ ...s.row, padding: '12px 14px', ...(on ? s.rowOn : {}) }}>
@@ -581,13 +574,12 @@ function Ligne({ c, w, on, menu, brouillon, slot, onOpen }: { c: Conversation; w
           {c.flagged && <Star size={13} weight="fill" color="#D9A21B" style={{ marginRight: 4, verticalAlign: -1 }} />}
           {c.hasAtt && <Paperclip size={12} style={{ marginRight: 4, verticalAlign: -1 }} />}{c.subject}
         </span>
-        <span style={{ ...s.tags, marginTop: 6 }}>
-          {brouillon && <span style={{ ...s.tg, color: 'var(--ton-rouge)' }}>Brouillon</span>}
-          {prete && <span style={{ ...s.tgG, gap: 4 }}><Lightning size={11} weight="fill" />{prete === 'relance' ? 'Relance prête' : 'Réponse prête'}</span>}
-          {etat && <span style={{ ...s.tg, ...(aMoi ? { color: 'var(--text)' } : {}) }}>{etat}</span>}
-          {w && <span style={s.tgG}>{w.label}</span>}
-          {w?.stage && w.kind !== 'membre' && ['interesse', 'pas_interesse', 'inscrit', 'client', 'desinscrit'].includes(w.stage) && <span style={s.tg}>{STAGE[w.stage]}</span>}
-          {slot && <i title={slot.email} style={{ ...s.dot, background: slot.color, margin: 0, alignSelf: 'center' }} />}
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 5, fontSize: 12, color: 'var(--text-3)' }}>
+          {slot && <i title={slot.email} style={{ ...s.dot, width: 7, height: 7, background: slot.color, margin: 0 }} />}
+          <span style={{ ...s.ell, flex: 1 }}>{[w?.label, attente ?? (w?.stage && w.kind !== 'membre' && ['interesse', 'pas_interesse', 'inscrit', 'client', 'desinscrit'].includes(w.stage) ? STAGE[w.stage] : null)].filter(Boolean).join(' · ') || c.other.address}</span>
+          {brouillon ? <span style={{ ...s.tg, color: 'var(--ton-rouge)' }}>Brouillon</span>
+            : prete ? <span style={{ ...s.tgG, gap: 4 }}><Lightning size={11} weight="fill" />{prete === 'relance' ? 'Relance prête' : 'Réponse prête'}</span>
+            : aMoi && menu !== 'repondre' ? <span style={s.tg}>À répondre</span> : null}
         </span>
       </span>
     </button>

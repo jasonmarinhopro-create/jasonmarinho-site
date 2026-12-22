@@ -19,11 +19,13 @@ export const pieceUrl = (acc: string, path: string, uid: number, i: number, voir
 
 
 export const CSS = `
-.mails-grid{display:grid;grid-template-columns:230px minmax(0,350px) minmax(0,1fr);height:calc(100dvh - 206px);min-height:520px}
-.mails-col{min-width:0;min-height:0;border-right:1px solid var(--line-soft)}
-.mails-col:last-child{border-right:none}
-.mails-boxes{padding:12px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
-.mails-list{overflow-y:auto}
+/* Trois blocs bien séparés (Jason, 22/12/2026 : « j'arrive pas à voir la différence entre les blocs ») */
+.mails-grid{display:grid;grid-template-columns:212px minmax(0,340px) minmax(0,1fr);gap:6px;height:calc(100dvh - 146px);min-height:520px}
+.mails-col.jm-block{min-width:0;min-height:0;padding:0;overflow:hidden}
+.mails-top.jm-block{padding:10px 12px 10px 20px}
+.mails-menu>button:hover{background:var(--bg)!important}
+.mails-col.mails-boxes{padding:10px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+.mails-col.mails-list{overflow-y:auto}
 .mails-read{display:flex;flex-direction:column}
 .mails-search{transition:background-color .15s}
 .mails-search:focus-within{background:var(--panel-bg,#fff)!important}
@@ -39,8 +41,9 @@ export const CSS = `
 }
 @media (max-width:768px){
 .mails-grid{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
-.mails-col{border-right:none}
-.mails-boxes{padding:12px;border-bottom:1px solid var(--line-soft)}
+.mails-col.mails-boxes{padding:10px}
+.mails-top.jm-block{padding:12px 14px}
+.mails-top form{order:3;flex-basis:100%!important;max-width:none!important}
 .mails-hide-m{display:none!important}
 .mails-show-m{display:flex}
 .mails-show-t{display:inline-flex!important}
@@ -59,21 +62,26 @@ const btnBase: CSSProperties = { display: 'inline-flex', alignItems: 'center', g
 export const s: Record<string, CSSProperties> = {
   count: { fontSize: 11.5, fontWeight: 800, padding: '1px 8px', borderRadius: 999, background: 'var(--bg)', color: 'var(--text-3)', flexShrink: 0 },
   countOn: { fontSize: 11.5, fontWeight: 800, padding: '1px 8px', borderRadius: 999, background: 'var(--accent-text)', color: 'var(--bg)', flexShrink: 0 },
-  head: { padding: '14px 20px 12px', borderBottom: '1px solid var(--line-soft)' },
-  flow: { flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 20px 18px', background: 'var(--frame-bg, var(--bg))', display: 'flex', flexDirection: 'column', gap: 8 },
+  head: { flexShrink: 0, padding: '14px 20px 12px', borderBottom: '1px solid var(--line-soft)' },
+  flow: { position: 'relative', flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 16px 16px', background: 'var(--bg)' },
+  // Largeur de lecture : les lignes ne s'étirent pas sur un grand écran
+  fil: { maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 8 },
+  reponse: { border: '1.5px solid var(--accent-text)', borderRadius: 16, background: 'var(--panel-bg, #fff)', marginTop: 8, boxShadow: '0 8px 24px rgba(0,0,0,.10)' },
+  repTete: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 10px 10px 16px' },
+  menu: { position: 'absolute', right: 0, top: 'calc(100% + 4px)', zIndex: 5, minWidth: 220, padding: 6, borderRadius: 14, background: 'var(--floating-surface, var(--panel-bg))', border: '1px solid var(--floating-border, var(--line-soft))', boxShadow: '0 12px 32px rgba(0,0,0,.18)', display: 'flex', flexDirection: 'column', gap: 1 },
+  menuItem: { display: 'flex', alignItems: 'center', gap: 9, minHeight: 36, padding: '7px 10px', borderRadius: 10, border: 'none', background: 'transparent', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, color: 'var(--text)', cursor: 'pointer', textAlign: 'left', textDecoration: 'none' },
   bubble: { border: '1px solid var(--line-soft)', borderRadius: 14, background: 'var(--panel-bg, #fff)', minWidth: 0 },
   bubbleMe: { borderLeft: '3px solid var(--accent-text)' },
   bubbleHead: { display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 14px', border: 'none', background: 'transparent', fontFamily: 'inherit', color: 'var(--text)', textAlign: 'left', cursor: 'pointer', minWidth: 0 },
   bubbleBody: { padding: '2px 14px 14px' },
   toast: { position: 'fixed', left: '50%', bottom: 24, transform: 'translateX(-50%)', zIndex: 120, margin: 0, maxWidth: 'calc(100vw - 32px)', padding: '12px 18px', background: 'var(--panel-bg, #fff)', border: '1px solid var(--accent-border)', boxShadow: '0 10px 30px rgba(0,0,0,.16)' },
   mini: { ...chipBase, padding: '3px 10px', fontSize: 11.5, gap: 4, background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--line-soft)' },
-  prop: { display: 'flex', gap: 8, width: '100%', padding: '9px 14px', marginBottom: 10, borderRadius: 12, border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', fontFamily: 'inherit', fontSize: 13, lineHeight: 1.45, color: 'var(--text-2)', textAlign: 'left', cursor: 'pointer' },
   older: { alignSelf: 'center', ...chipBase, background: 'var(--panel-bg, #fff)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
-  foot: { borderTop: '1px solid var(--line-soft)', padding: '12px 20px', background: 'var(--panel-bg, #fff)' },
+  foot: { flexShrink: 0, borderTop: '1px solid var(--line-soft)', padding: '12px 16px', background: 'var(--panel-bg, #fff)' },
   fakeInput: { flex: '1 1 150px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, padding: '11px 16px', borderRadius: 999, border: '1px solid var(--accent-border)', background: 'var(--bg)', color: 'var(--text-3)', fontSize: 14, fontFamily: 'inherit', cursor: 'text', textAlign: 'left' },
   text: { whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.6, color: 'var(--text)', overflowWrap: 'anywhere' },
-  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 30, lineHeight: 1.15, color: 'var(--text)' },
-  sub: { margin: '4px 0 0', fontSize: 14, color: 'var(--text-2)' },
+  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 24, lineHeight: 1.15, color: 'var(--text)' },
+  sub: { margin: 0, fontSize: 13.5, color: 'var(--text-2)' },
   top: { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'space-between', alignItems: 'flex-start' },
   btn: { ...btnBase, border: '1px solid var(--accent-border)', background: 'var(--surface)', color: 'var(--accent-text)' },
   btnP: { ...btnBase, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)' },
@@ -102,7 +110,6 @@ export const s: Record<string, CSSProperties> = {
   r2: { display: 'block', fontSize: 13.5, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
   ell: { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 },
   time: { fontSize: 12, color: 'var(--text-3)', flexShrink: 0 },
-  tags: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 7 },
   tg: tagBase,
   tgG: { ...tagBase, background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
   errBox: { margin: 12, padding: '10px 12px', borderRadius: 12, background: 'rgba(179,65,46,.08)', color: '#8E3324', fontSize: 13 },
@@ -111,15 +118,13 @@ export const s: Record<string, CSSProperties> = {
   file: { display: 'flex', gap: 10, alignItems: 'center', border: '1px solid var(--line-soft)', borderRadius: 12, padding: '8px 10px', background: 'var(--panel-bg)', minWidth: 0, maxWidth: '100%' },
   fileIcon: { width: 40, height: 40, borderRadius: 8, background: 'var(--bg)', display: 'grid', placeItems: 'center', flexShrink: 0 },
   link: { border: 'none', background: 'transparent', color: 'var(--accent-text)', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, padding: 0, textDecoration: 'none' },
-  from: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', fontSize: 13, color: 'var(--text-3)' },
   sel: { padding: '5px 10px', borderRadius: 10, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontWeight: 700, fontSize: 13, border: '1px solid var(--accent-border)', fontFamily: 'inherit', maxWidth: '100%' },
-  field: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderBottom: '1px solid var(--line-soft)' },
+  field: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderBottom: '1px solid var(--line-soft)' },
   fieldL: { fontSize: 13, color: 'var(--text-3)', width: 44, flexShrink: 0 },
   fieldIn: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, fontFamily: 'inherit', color: 'var(--text)' },
-  sugg: { padding: '8px 14px 0', fontSize: 12, fontWeight: 700, color: 'var(--accent-text)' },
-  sig: { margin: '0 14px 12px', padding: '0 14px 12px', borderRadius: 12, background: '#fff', border: '1px solid var(--line-soft)' },
-  ta: { display: 'block', width: '100%', border: 'none', outline: 'none', resize: 'vertical', padding: '12px 14px', fontSize: 14, lineHeight: 1.55, fontFamily: 'inherit', color: 'var(--text)', background: 'transparent', minHeight: 130 },
-  cb: { position: 'sticky', bottom: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--line-soft)', background: 'var(--bg)' },
+  sig: { margin: '0 16px 12px', padding: '0 14px 12px', borderRadius: 12, background: '#fff', border: '1px solid var(--line-soft)' },
+  ta: { display: 'block', width: '100%', border: 'none', outline: 'none', resize: 'none', overflow: 'hidden', padding: '14px 16px', fontSize: 15, lineHeight: 1.6, fontFamily: 'inherit', color: 'var(--text)', background: 'transparent', minHeight: 130 },
+  cb: { position: 'sticky', bottom: -16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 12px 10px 16px', borderTop: '1px solid var(--line-soft)', background: 'var(--panel-bg, #fff)', borderRadius: '0 0 15px 15px' },
   cols2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 10 },
   cs: { fontSize: 13, color: 'var(--text-2)', margin: '4px 0 14px', lineHeight: 1.5 },
   small: { fontSize: 13, color: 'var(--text-3)', margin: '6px 0' },
