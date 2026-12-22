@@ -195,7 +195,10 @@ export const WATCHED_WORKFLOWS: WatchedWorkflow[] = [
 
 export function workflowHealth(w: WatchedWorkflow, runs: WorkflowRun[], now: Date): HealthItem {
   const mine = runs.filter(r => r.path === w.path).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  const last = mine.find(r => r.status === 'completed')
+  // Un passage annulé (remplacé par un envoi plus récent, 22/12/2026 : la mise
+  // en ligne annulée par le push suivant s'affichait « en échec ») ou sauté
+  // ne dit rien de l'état : on regarde le dernier vraiment terminé.
+  const last = mine.find(r => r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped')
   if (!last) return { label: w.label, detail: 'aucun passage récent', level: 'warn' }
   const ageH = (now.getTime() - new Date(last.createdAt).getTime()) / 3_600_000
   const when = ageH < 1 ? 'il y a moins d\'une heure' : ageH < 48 ? `il y a ${Math.round(ageH)} h` : `il y a ${Math.round(ageH / 24)} jours`
