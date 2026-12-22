@@ -107,7 +107,7 @@ export function mobileNav(pathname: string, opts: {
       actions: [
         { href: `${base}/devis/nouveau`, label: 'Nouveau devis', hint: 'Envoyé par lien', icon: 'devis' },
         { href: `${base}/clients?new=1`, label: 'Ajouter un client', hint: 'Dans ton carnet', icon: 'client' },
-        { href: `${base}#partager`, label: 'Partager ma fiche', hint: 'Le lien à envoyer', icon: 'partager' },
+        { href: `${base}/accueil#partager`, label: 'Partager ma fiche', hint: 'Le lien à envoyer', icon: 'partager' },
         { href: `${base}/statistiques`, label: 'Mes statistiques', hint: 'Vues et demandes', icon: 'stats' },
       ],
       plusDot: false,

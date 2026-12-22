@@ -11,7 +11,6 @@ import Link from 'next/link'
 import FicheOverview from '@/components/pros/atelier/FicheOverview'
 import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
-import type { ViewsTrend as ViewsTrendData } from '@/lib/pros/views'
 import { useEffect, useMemo, useState } from 'react'
 import { Images, Tag, Wrench, Clock, MapPin, PencilSimpleLine, ListNumbers, LinkSimple, UserCircle, CreditCard, Warning, CheckCircle, Star, UploadSimple, Trash, Phone, Check, InstagramLogo } from '@phosphor-icons/react/dist/ssr'
 import { publishFiche, saveFicheDraft, createCustomerPortalSession, resumeFichePayment, uploadDepannageLogo, deleteDepannageLogo, prepareFichePhotos, addFichePhotos, removeFichePhoto, moveFichePhoto, publishFichePhotos } from './actions'
@@ -75,9 +74,6 @@ interface Props {
   pro: Pro
   kpis: { views: number; contacts: number; clics: number; daysActive: number }
   isAdminPreview?: boolean
-  viewsTrend?: ViewsTrendData
-  /** Carte « Tes statistiques » (chargée à part par la page) */
-  statsSlot?: React.ReactNode
   adminSlot?: React.ReactNode
   /** Retour de Stripe Checkout (?paid=1 / ?canceled=1) */
   paymentNotice?: 'paid' | 'canceled' | null
@@ -154,7 +150,7 @@ function sectionOfError(msg: string): string | undefined {
   return undefined
 }
 
-export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, viewsTrend, statsSlot, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
+export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
   const serverDraft = readDraft<State>(pro.fiche_draft)
   const [baseline, setBaseline] = useState<State>(() => stateFrom(pro))
   const [st, setSt] = useState<State>(() => mergeDraftState(stateFrom(pro), serverDraft?.state ?? null))
@@ -561,7 +557,7 @@ export default function MaFicheDepannage({ pro, kpis, isAdminPreview = false, vi
           )}
         </>}
         banners={banners}
-        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={displayName} statsSlot={statsSlot} adminSlot={isAdminPreview ? adminSlot : null} viewsTrend={viewsTrend} metier="dépannage" />}
+        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={displayName} adminSlot={isAdminPreview ? adminSlot : null} metier="dépannage" />}
         sections={sections}
         active={active}
         onActive={setActive}

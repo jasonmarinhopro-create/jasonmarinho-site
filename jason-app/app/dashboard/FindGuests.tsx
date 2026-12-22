@@ -38,20 +38,12 @@ export default async function FindGuests({ userId, stays, today, groups, joinedC
   })
 
   return (
-    <div className="hh-voyg">
-      <div>
-        <div className="hh-ct" style={{ marginTop: 0 }}>Remplis tes dates libres sans commission</div>
-        <ol className="hh-how">
-          <li>Ajuste ton annonce, elle est déjà écrite</li>
-          <li>Copie le texte</li>
-          <li>Colle-le dans un groupe Facebook de voyageurs</li>
-        </ol>
-        <p className="hh-note">
-          {joinedCount > 0 ? `${joinedCount} groupe${joinedCount > 1 ? 's' : ''} rejoint${joinedCount > 1 ? 's' : ''}.` : 'Tu n’as pas encore indiqué de groupe rejoint.'}
-        </p>
-        <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-cta l">{joinedCount > 0 ? 'Tous mes groupes' : 'Découvrir les groupes'}</Link>
-      </div>
-      <PostEditor logements={logements} groups={groups} />
-    </div>
+    <>
+      <div className="hh-ct">Remplis tes dates libres sans commission</div>
+      <PostEditor logements={logements} groups={groups} empty={rows.length === 0 && posts.length === 0} />
+      <Link href="/dashboard/visibilite/facebook" prefetch={false} className="hh-note hh-int">
+        {joinedCount > 0 ? `${joinedCount} groupe${joinedCount > 1 ? 's' : ''} rejoint${joinedCount > 1 ? 's' : ''} : tout voir` : 'Découvrir les groupes de voyageurs'}
+      </Link>
+    </>
   )
 }

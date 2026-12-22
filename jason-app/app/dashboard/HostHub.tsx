@@ -50,19 +50,21 @@ const NEWS_ICON: Record<string, ReactNode> = {
   communes: <MapPin size={16} weight="bold" />, marche: <TrendUp size={16} weight="bold" />,
 }
 
-function NewsCard({ news, lastSeen, i }: { news: HomeNews[]; lastSeen: string; i: number }) {
+export function NewsCard({ news, lastSeen, i, href = '/dashboard/actualites', className = 'hh-a-news', empty = 'Les nouveautés qui comptent pour les hôtes (règles, fiscalité, plateformes) s’affichent ici.' }: {
+  news: HomeNews[]; lastSeen: string; i: number; href?: string; className?: string; empty?: string
+}) {
   const [first, ...rest] = news
   const dateOf = (n: HomeNews) => n.published_at ?? n.created_at
   const fresh = (n: HomeNews) => (dateOf(n) ?? '') > lastSeen
   return (
-    <section className="hh-c hh-a-news hh-link" style={{ ['--i' as string]: i }}>
-      <Link href="/dashboard/actualites" prefetch={false} className="hh-cover" aria-label="S’informer : toutes les actualités" />
+    <section className={`hh-c hh-link ${className}`} style={{ ['--i' as string]: i }}>
+      <Link href={href} prefetch={false} className="hh-cover" aria-label="S’informer : toutes les actualités" />
       <Lab>S&apos;informer</Lab>
       {!first ? (
-        <p className="hh-note">Les nouveautés qui comptent pour les hôtes (règles, fiscalité, plateformes) s&apos;affichent ici.</p>
+        <p className="hh-note">{empty}</p>
       ) : (
         <>
-          <Link href={`/dashboard/actualites#actu-${first.id}`} prefetch={false} className="hh-int hh-une">
+          <Link href={`${href}#actu-${first.id}`} prefetch={false} className="hh-int hh-une">
             <span className="hh-une-top">
               <span className="hh-une-ic">{NEWS_ICON[first.category ?? ''] ?? <Newspaper size={16} weight="bold" />}</span>
               {NEWS_CATEGORY[first.category ?? ''] ?? 'Actualité'} · {shortDate(dateOf(first))}
@@ -75,7 +77,7 @@ function NewsCard({ news, lastSeen, i }: { news: HomeNews[]; lastSeen: string; i
             {rest.map(n => {
               const d = new Date(dateOf(n) ?? Date.now())
               return (
-                <Link key={n.id} href={`/dashboard/actualites#actu-${n.id}`} prefetch={false} className="hh-int">
+                <Link key={n.id} href={`${href}#actu-${n.id}`} prefetch={false} className="hh-int">
                   <span className="hh-date-t">
                     <strong>{d.toLocaleDateString('fr-FR', { day: 'numeric', timeZone: 'Europe/Paris' })}</strong>
                     {d.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'Europe/Paris' }).replace('.', '')}
@@ -91,7 +93,7 @@ function NewsCard({ news, lastSeen, i }: { news: HomeNews[]; lastSeen: string; i
   )
 }
 
-function ProCard({ i }: { i: number }) {
+export function ProCard({ i }: { i: number }) {
   const trades = [
     { metier: 'menage', title: 'Ménage et linge', hint: 'Entre deux voyageurs', icon: <Broom size={18} weight="duotone" /> },
     { metier: 'photographe', title: 'Photo et vidéo', hint: 'Des photos qui font réserver', icon: <Camera size={18} weight="duotone" /> },

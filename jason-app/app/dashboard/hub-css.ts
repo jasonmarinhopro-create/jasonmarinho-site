@@ -1,8 +1,8 @@
 // Styles des accueils en grille (hôte et pros). CSS constant, injecté par InlineStyle.
 export const HH_CSS = `
 .hh-grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));
- grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy voy pro" "fin fin fin fin"}
-.hh-grid.has-todo{grid-template-areas:"hero hero todo todo" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy voy pro" "fin fin fin fin"}
+ grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy pro pro" "fin fin fin fin"}
+.hh-grid.has-todo{grid-template-areas:"hero hero todo todo" "hero hero learn learn" "week week week week" "rev rev news news" "voy voy pro pro" "fin fin fin fin"}
 .hh-grid.is-new{grid-template-areas:"hero hero learn learn" "hero hero learn learn" "week week week week" "voy voy pro pro" "news news fin fin"}
 .hh-a-hero{grid-area:hero}.hh-a-todo{grid-area:todo}.hh-a-learn{grid-area:learn}.hh-a-week{grid-area:week}.hh-a-rev{grid-area:rev}
 .hh-a-news{grid-area:news}.hh-a-voy{grid-area:voy}.hh-a-pro{grid-area:pro}.hh-a-fin{grid-area:fin}
@@ -106,9 +106,9 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-news a:first-child{border-top:none}.hh-news a:hover{color:var(--accent-text)}
 .hh-date-t{width:44px;flex-shrink:0;border-radius:11px;background:var(--tile-bg);color:var(--accent-text);text-align:center;font-size:10.5px;padding:5px 0;text-transform:lowercase}
 .hh-date-t strong{display:block;font-family:var(--font-fraunces),serif;font-weight:400;font-size:18px;line-height:1.1}
-.hh-trades{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.hh-trades a{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;background:var(--tile-bg);color:var(--text);text-decoration:none;font-size:14px;transition:transform .25s,background .25s,color .25s}
-.hh-trades a:hover{transform:translateX(3px);background:#004C3F;color:#fff}
+.hh-trades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.hh-trades a{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:14px;min-height:150px;justify-content:space-between;position:relative;border-radius:14px;background:var(--tile-bg);color:var(--text);text-decoration:none;font-size:14px;transition:transform .25s,background .25s,color .25s}
+.hh-trades a:hover{transform:translateY(-3px);background:#004C3F;color:#fff}
 .hh-trades a:hover small{color:rgba(255,255,255,.72)}
 .hh-trades a:hover .hh-trade-ic{background:#FFD56B;color:#3A2C00}
 .hh-trade-ic{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--panel-bg);color:var(--accent-text);transition:background .25s,color .25s}
@@ -117,7 +117,7 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-how{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:how}
 .hh-how li{counter-increment:how;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text-2)}
 .hh-how li::before{content:counter(how);width:24px;height:24px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(255,213,107,.4);color:#5C4400}
-.hh-post{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hh-post{display:flex;flex-direction:column;gap:10px;min-width:0;margin-top:12px}
 .hh-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .hh-tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer}
 .hh-tabs button.on{background:#004C3F;border:1px solid #004C3F;color:#fff}
@@ -198,23 +198,6 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
  .hh-pulse::after{display:none}
  .hh-c,.hh-cta{transition:none}
 }
-.hh-grid.pa-pro{grid-template-areas:"hero hero dem dem" "hero hero fiche avis" "vis vis devis clients"}
-.hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero fiche fiche" "hero hero fiche fiche" "dem dem avis avis"}
-.hh-grid.pa-menage{grid-template-areas:"hero hero today today" "hero hero dem dem" "week week week week" "avis avis fiche fiche" "vis vis devis clients"}
-.hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero today today" "hero hero today today" "dem dem fiche fiche" "dem dem avis avis"}
-.pa-hero{grid-area:hero}.pa-dem{grid-area:dem}.pa-fiche{grid-area:fiche}.pa-avis{grid-area:avis}.pa-vis{grid-area:vis}.pa-devis{grid-area:devis}.pa-clients{grid-area:clients}.pa-today{grid-area:today}.pa-week{grid-area:week}
-@media (max-width:1100px){
- .hh-grid.pa-pro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "dem dem" "fiche avis" "vis vis" "devis clients"}
- .hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero" "fiche fiche" "dem dem" "avis avis"}
- .hh-grid.pa-menage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "today today" "dem dem" "week week" "avis fiche" "vis vis" "devis clients"}
- .hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero" "today today" "dem dem" "fiche fiche" "avis avis"}
-}
-@media (max-width:700px){
- .hh-grid.pa-grid.pa-grid.pa-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
- .hh-hstats i{white-space:normal !important}
- .hh-agenda{grid-template-columns:30px repeat(7,minmax(0,1fr)) !important}
- .hh-blk{font-size:0 !important}.hh-blk b{font-size:9px}
-}
 .hh-ic.ok{background:var(--accent-bg);color:var(--accent-text)}
 .hh-done .hh-tx{color:var(--text-3);text-decoration:line-through}
 .hh-ring{display:flex;align-items:center;gap:14px;margin-top:14px}
@@ -241,4 +224,58 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-blk b{display:block;font-size:11px}
 .hh-blk.done{background:#7FB3A3;color:#00261F}
 .hh-blk.tight{background:#FFD56B;color:#3A2C00}
+.hh-trade-go{position:absolute;top:14px;right:14px}
+.hh-fb{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:14px;border:1px solid var(--panel-border);background:var(--tile-bg);color:var(--text);cursor:text}
+.hh-fb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hh-fb.ghost{cursor:default}.hh-fb i{display:block;height:8px;border-radius:5px;background:var(--line-soft);margin:6px 0}.hh-fb i:nth-child(2){width:82%}.hh-fb i:nth-child(3){width:55%}
+.hh-who{display:flex;gap:10px;align-items:center;font-size:13.5px}.hh-who small{display:block;font-size:11.5px;color:var(--text-3)}
+.hh-av{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#004C3F;color:#FFD56B;display:flex;align-items:center;justify-content:center;font-weight:600}
+.hh-compose{border:1px solid var(--panel-border);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 10px 24px -18px rgba(0,60,45,.4)}
+.hh-compose .hh-fb{margin-top:10px}
+.hh-preview{display:flex;margin-top:10px;border:1px solid var(--panel-border);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text);font-size:12px}
+.hh-preview i{width:72px;flex-shrink:0;background:linear-gradient(135deg,#7FB3A3,#004C3F) center/cover}
+.hh-preview span{padding:8px 12px;min-width:0}.hh-preview b{display:block;font-size:13px}
+.hh-compose .hh-tabs{margin-top:10px}
+.pa-clients .hh-actions,.pa-clients .hh-groups{margin-top:10px}
+.pa-hero.hh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;min-height:0;padding:22px 24px}
+.pa-hero .hh-h1{font-size:34px}.pa-hero .hh-live{margin-top:12px}.pa-hero .hh-hstats b{font-size:26px}
+.pa-link{position:relative;z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px;min-width:0}
+.pa-link-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:rgba(255,255,255,.7)}
+.pa-link-top a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.pa-url{display:flex;gap:8px;align-items:center;background:#fff;color:#47524D;border-radius:10px;padding:5px 5px 5px 11px;margin-top:8px;font-size:12.5px}
+.pa-url span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pa-url button{flex:none;display:inline-flex;align-items:center;gap:5px;font:inherit;font-weight:600;border:none;border-radius:8px;padding:7px 12px;background:#FFD56B;color:#3A2C00;cursor:pointer}
+.pa-minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pa-minis a,.pa-minis button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:none;background:rgba(255,255,255,.13);color:#fff;text-decoration:none;cursor:pointer}
+.pa-minis a:hover,.pa-minis button:hover{background:rgba(255,255,255,.24)}
+.pa-qr{margin-top:10px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px;color:#47524D;font-size:12px}
+.pa-qr button{font:inherit;font-weight:600;border:none;border-radius:8px;padding:7px 11px;background:#004C3F;color:#fff;cursor:pointer}
+.pa-money{display:flex;align-items:baseline;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pa-money b{font-family:var(--font-fraunces),serif;font-weight:300;font-size:38px;line-height:1}.pa-money span{font-size:13px;color:var(--text-3)}
+.pa-split{display:flex;gap:3px;height:10px;margin:14px 0 8px;border-radius:99px;overflow:hidden;background:var(--tile-bg)}.pa-split i{display:block;height:100%}
+.pa-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}.pa-leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.pa-st{flex:none;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-bg);color:var(--accent-text)}.pa-st.w{background:rgba(255,213,107,.35);color:var(--text)}
+.pa-sheet{width:150px;margin:14px auto 0;background:#fff;border:1px solid #E9ECEA;border-radius:8px;padding:12px;transform:rotate(-3deg);box-shadow:0 10px 22px -12px rgba(0,60,45,.4)}
+.pa-sheet i{display:block;height:6px;border-radius:4px;background:#E9ECEA;margin-bottom:7px}.pa-sheet i:first-child{width:55%;background:#004C3F}.pa-sheet i:last-child{width:40%;margin:0 0 0 auto;background:#FFD56B}
+.pa-center{text-align:center}.pa-center .hh-cta{margin-top:12px}
+.hh-grid.pa-pro{grid-template-areas:"hero hero hero hero" "dem dem fiche avis" "vis vis devis devis" "clients clients news news"}
+.hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero hero hero" "dem dem clients clients" "devis fiche news news"}
+.hh-grid.pa-menage{grid-template-areas:"hero hero hero hero" "today today dem dem" "week week week week" "clients clients news news" "devis devis vis vis" "avis avis fiche fiche"}
+.hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero hero hero" "today today dem dem" "clients clients news news" "devis devis fiche fiche"}
+.pa-hero{grid-area:hero}.pa-dem{grid-area:dem}.pa-fiche{grid-area:fiche}.pa-avis{grid-area:avis}.pa-vis{grid-area:vis}.pa-devis{grid-area:devis}.pa-clients{grid-area:clients}.pa-today{grid-area:today}.pa-week{grid-area:week}.pa-newsc{grid-area:news}
+@media (max-width:1100px){
+ .pa-hero.hh-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pa-hero .hh-hstats{grid-column:1/-1;order:3}
+ .hh-grid.pa-pro{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "dem dem" "fiche avis" "vis vis" "devis devis" "clients clients" "news news"}
+ .hh-grid.pa-pro.pa-new{grid-template-areas:"hero hero" "dem dem" "clients clients" "devis fiche" "news news"}
+ .hh-grid.pa-menage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "today today" "dem dem" "week week" "clients clients" "news news" "devis devis" "vis vis" "avis fiche"}
+ .hh-grid.pa-menage.pa-new{grid-template-areas:"hero hero" "today today" "dem dem" "clients clients" "news news" "devis fiche"}
+}
+@media (max-width:700px){
+ .hh-grid.pa-grid.pa-grid.pa-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+ .hh-grid.pa-grid>*{grid-area:auto}
+ .pa-hero.hh-hero{grid-template-columns:minmax(0,1fr)}.pa-hero .hh-hstats{order:0}
+ .hh-agenda{grid-template-columns:30px repeat(7,minmax(0,1fr)) !important}
+ .hh-blk{font-size:0 !important}.hh-blk b{font-size:9px}
+ .hh-trades{grid-template-columns:minmax(0,1fr)}.hh-trades a{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px}
+}
 `

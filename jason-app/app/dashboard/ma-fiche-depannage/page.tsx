@@ -5,12 +5,9 @@ import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import { getProfile } from '@/lib/queries/profile'
 import { perfTimer } from '@/lib/perf/server-timing'
 import MaFicheDepannage from './MaFicheDepannage'
-import type { ViewsTrend } from '@/lib/pros/views'
-import { getViewsTrendCached } from '@/lib/pros/views-cached'
 import { Suspense } from 'react'
 import FicheVisibilite from '@/components/pros/FicheVisibilite'
 import { SuiviActivitePanel } from '@/components/pros/SuiviActivite'
-import { ProStatsTeaser, StatsTeaserSkeleton } from '@/components/pros/stats/StatsTeaser'
 
 export const metadata = { title: 'Ma fiche dépannage' }
 export const dynamic = 'force-dynamic'
@@ -36,15 +33,9 @@ export default async function Page({ searchParams }: PageProps) {
   const isAdminPreview = !!previewId && isAdmin
 
   let pro: any = null
-  let viewsTrend: ViewsTrend | undefined
   if (isAdminPreview) {
-    // Aperçu admin : fiche et vues du mois en même temps (l'id est connu)
-    const [{ data }, trend] = await Promise.all([
-      admin.from('depannage_pros').select('*').eq('id', previewId).maybeSingle(),
-      getViewsTrendCached('depannage', previewId!),
-    ])
+    const { data } = await admin.from('depannage_pros').select('*').eq('id', previewId).maybeSingle()
     pro = data
-    viewsTrend = trend
   } else {
     const { data } = await admin
       .from('depannage_pros')
@@ -78,8 +69,6 @@ export default async function Page({ searchParams }: PageProps) {
     )
   }
 
-  if (!viewsTrend) viewsTrend = await getViewsTrendCached('depannage', pro.id)
-  timer.mark('vues du mois')
   timer.done()
   const createdAt = new Date(pro.created_at)
   const daysActive = Math.max(1, Math.floor((Date.now() - createdAt.getTime()) / 86400000))
@@ -97,12 +86,6 @@ export default async function Page({ searchParams }: PageProps) {
         }}
         isAdminPreview={isAdminPreview}
         paymentNotice={isAdminPreview ? null : sp?.paid ? 'paid' : sp?.canceled ? 'canceled' : null}
-        viewsTrend={viewsTrend}
-        statsSlot={
-          <Suspense fallback={<StatsTeaserSkeleton />}>
-            <ProStatsTeaser metier="depannage" fiche={pro} db={admin} isAdminPreview={isAdminPreview} />
-          </Suspense>
-        }
         adminSlot={isAdminPreview ? (
           <Suspense fallback={null}>
             <SuiviActivitePanel kind="depannage" proId={pro.id} />

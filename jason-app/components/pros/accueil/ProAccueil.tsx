@@ -18,16 +18,22 @@ import { getProOwnerForPage, loadDocuments } from '@/lib/pros/billing-server'
 import { displayStatus } from '@/lib/pros/billing'
 import { completude } from '@/lib/pros/completude'
 import { completudeDeFiche, viewsWindow, agendaPos, heureFr } from '@/lib/pros/accueil'
-import { groupsFor } from '@/lib/pros/groupes-clients'
+import { NewsCard } from '@/app/dashboard/HostHub'
+import { getProfile } from '@/lib/queries/profile'
+import { getCachedPublishedActualites } from '@/lib/queries/cache'
+import { forAudience } from '@/lib/actualites/audience'
+import { badgeMetier } from '@/lib/pros/badge'
+import { groupsFor, groupOpenUrl, clientSearches, proPostTemplates, ficheShareUrl } from '@/lib/pros/groupes-clients'
 import { getCachedCommunityGroups } from '@/lib/queries/cache'
 import { loadProWeek, type ProWeekSlot } from '@/lib/menage/pro-week'
 import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
-import { ViewsColumns, ShareFiche } from './ProAccueilClient'
+import { ViewsColumns, FicheLink, ClientComposer } from './ProAccueilClient'
 
 const eur = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} €`
 const pl = (n: number) => (n > 1 ? 's' : '')
 const shortDay = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+const DOC: Record<string, string> = { brouillon: 'Brouillon', en_attente: 'En attente', accepte: 'Accepté', refuse: 'Refusé', expire: 'Expiré' }
 const STATUT: Record<string, string> = { nouvelle: 'Nouvelle', repondue: 'Répondue', devis_envoye: 'Devis envoyé', gagnee: 'Gagnée', perdue: 'Perdue' }
 
 export default async function ProAccueil({ kind }: { kind: ProKind }) {
@@ -41,18 +47,22 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const supabase = await createClient()
   const proId = String(fiche.id)
   const today = parisToday()
-  const [views, demandes, avis, owner, allGroups, week] = await Promise.all([
+  const [views, demandes, avis, owner, allGroups, week, profile, allNews] = await Promise.all([
     getViewsTrendCached(kind, proId),
     chargerDemandesRecues(supabase, kind, proId),
     avisDuPro(kind, proId),
     getProOwnerForPage(kind),
     getCachedCommunityGroups(),
     kind === 'cleaner' ? loadProWeek(today, addDaysIso(today, 6)).catch(() => ({ clients: 0, slots: [] as ProWeekSlot[] })) : Promise.resolve(null),
+    getProfile(),
+    getCachedPublishedActualites(),
   ])
-  const docs = owner ? (await loadDocuments(kind, owner)).docs.filter(d => d.kind === 'devis') : []
+  const docsRaw = owner ? (await loadDocuments(kind, owner)).docs.filter(d => d.kind === 'devis') : []
+  const docs = docsRaw
 
   const online = fiche.status === 'active' && fiche.is_public !== false
   const shareUrl = online && fiche.slug ? `https://guidhote.fr${m.fiche(String(fiche.slug))}` : null
+  const postUrl = online ? ficheShareUrl(m.slug as never, (fiche.slug as string | null) ?? null) : null
   const ville = String(fiche.ville ?? '').trim()
   const prenom = String(fiche.pseudo || fiche.full_name || '').trim().split(/\s+/)[0] ?? ''
   const jauge = completude(completudeDeFiche(m.slug as never, fiche), m.slug as never)
@@ -63,7 +73,13 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const duMois = contacts.filter(c => c.created_at.slice(0, 7) === today.slice(0, 7)).length
   const publies = avis.filter(a => a.statut !== 'retire')
   const note = resumeAvis(publies.map(a => a.note))
-  const groupCount = groupsFor(allGroups, m.slug as never).length
+  const groups = groupsFor(allGroups, m.slug as never).slice(0, 2).map(g => ({ name: g.name, url: groupOpenUrl(g.id, m.slug as never) }))
+  // Sans groupe classé pour ce métier : des recherches Facebook autour de sa ville
+  const places = groups.length ? groups : clientSearches(m.slug as never, ville || null).slice(0, 2).map(x => ({ name: x.label, url: x.url }))
+  const news = forAudience(allNews, m.slug as never).slice(0, 3)
+  const clics = (Number(fiche.portfolio_clicks_count ?? fiche.site_clicks_count) || 0) + (Number(fiche.instagram_clicks_count) || 0)
+  const photo = Array.isArray(fiche.portfolio_photos) && typeof fiche.portfolio_photos[0] === 'string' ? fiche.portfolio_photos[0] : null
+  const badge = badgeMetier(m.slug === 'menage' ? 'ménage' : m.slug === 'depannage' ? 'dépannage' : 'photographe')
   const v = viewsWindow(views.daily)
   const vues14 = v.last7 + v.prev7
 
@@ -85,31 +101,28 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
     ? <><b>{todaySlots.length} ménage{pl(todaySlots.length)}</b> aujourd&apos;hui{nextSlot ? <>, le prochain à <em>{heureFr(nextSlot.start)}, {nextSlot.logement}</em></> : ', tout est fait'}</>
     : nouvelles > 0
       ? <><b>{nouvelles} demande{pl(nouvelles)}</b> attend{nouvelles > 1 ? 'ent' : ''} ta réponse</>
-      : v.last7 > 0
-        ? <>Ta fiche a été vue <b>{v.last7} fois</b> cette semaine</>
-        : null
+      : online
+        ? <>Ta fiche est en ligne{ville ? ` à ${ville}` : ''}</>
+        : <>Ta fiche n&apos;est pas encore en ligne</>
 
-  const stats = isNew
-    ? [
-        { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base },
-        { k: 'Ta fiche', v: online ? 'En ligne' : 'Hors ligne', s: online ? (ville ? `dans l’annuaire, à ${ville}` : 'dans l’annuaire') : 'à finaliser', href: base },
-        { k: 'Premières vues', v: 'bientôt', s: 'comptées jour par jour', href: `${base}/statistiques` },
-      ]
-    : [
-        kind === 'cleaner'
-          ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : 'colle un lien de planning', href: `${base}/planning` }
-          : { k: 'Vues, 7 jours', v: String(v.last7), s: v.prev7 > 0 ? `${v.prev7} la semaine d’avant` : 'sur ta fiche', href: `${base}/statistiques` },
-        { k: 'Demandes ce mois', v: String(duMois), s: nouvelles > 0 ? `${nouvelles} à traiter` : 'rien à traiter', href: `${base}/demandes` },
-        acceptes.length > 0
-          ? { k: 'Devis acceptés', v: eur(acceptes.reduce((a, d) => a + d.total, 0)), s: `${acceptes.length} devis`, href: `${base}/devis` }
-          : kind === 'cleaner'
-            ? { k: 'Vues de ta fiche', v: String(v.last7), s: 'sur 7 jours', href: `${base}/statistiques` }
-            : { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base },
-      ]
-
-  const heroStep = planningVide ? { href: `${base}/planning`, label: 'Coller un lien de planning' }
-    : todo.length ? { href: `${base}#${jauge.next?.anchor ?? ''}`, label: 'Compléter ma fiche' }
-    : null
+  const acceptedTotal = acceptes.reduce((a, d) => a + d.total, 0)
+  const pendingTotal = attente.reduce((a, d) => a + d.total, 0)
+  const stats = [
+    isNew
+      ? { k: 'Fiche complète', v: `${jauge.pct} %`, s: todo.length ? `${todo.length} étape${pl(todo.length)} restante${pl(todo.length)}` : 'tout est rempli', href: base }
+      : kind === 'cleaner'
+        ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : 'colle un lien de planning', href: `${base}/planning` }
+        : { k: 'Demandes ce mois', v: String(duMois), s: nouvelles > 0 ? `${nouvelles} à traiter` : 'rien à traiter', href: `${base}/demandes` },
+    isNew
+      ? { k: 'Ta fiche', v: online ? 'En ligne' : 'Hors ligne', s: online ? 'dans l’annuaire' : 'à finaliser', href: base }
+      : { k: 'Clics sur tes liens', v: String(clics), s: 'depuis ta fiche', href: `${base}/statistiques` },
+    isNew
+      ? { k: 'Premières vues', v: 'Bientôt', s: 'comptées jour par jour', href: `${base}/statistiques` }
+      : acceptes.length
+        ? { k: 'Devis acceptés', v: eur(acceptedTotal), s: `${acceptes.length} devis`, href: `${base}/devis` }
+        : { k: 'Vues, 7 jours', v: String(v.last7), s: 'sur ta fiche', href: `${base}/statistiques` },
+  ]
+  const lastDocs = [...docsRaw].sort((a, b) => String(b.issue_date).localeCompare(String(a.issue_date))).slice(0, 2)
 
   // ── Cartes ──
   let i = 1
@@ -170,15 +183,15 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
           <div className="hh-list">
             <Link href={`${base}/trouver-des-clients`} prefetch={false} className="hh-row">
               <span className="hh-ic y">1</span>
-              <span className="hh-tx">Publie dans les groupes Facebook<small>{groupCount > 0 ? `${groupCount} groupes, messages prêts à copier` : 'messages prêts à copier'}</small></span>
+              <span className="hh-tx">Publie dans les groupes Facebook<small>ton message est prêt à copier</small></span>
               <span className="hh-btn">Voir</span>
             </Link>
-            <Link href={`${base}#partager`} prefetch={false} className="hh-row">
+            <Link href="#partager" prefetch={false} className="hh-row">
               <span className="hh-ic">2</span>
               <span className="hh-tx">Envoie ta fiche aux hôtes que tu connais<small>WhatsApp, e-mail ou lien à copier</small></span>
               <span className="hh-btn">Partager</span>
             </Link>
-            <Link href={`${base}#partager`} prefetch={false} className="hh-row">
+            <Link href={`${base}#badge-site`} prefetch={false} className="hh-row">
               <span className="hh-ic">3</span>
               <span className="hh-tx">Mets le badge Guidhôte sur ton site<small>il mène à ta fiche et à tes avis</small></span>
               <span className="hh-btn">Copier</span>
@@ -206,7 +219,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
         <>
           <div className="hh-ct">Ton premier avis arrive après ta première mission</div>
           <p className="hh-note">Après une mission obtenue par une demande d&apos;hôte, je demande son avis à l&apos;hôte. Pour décrocher cette première mission, partage ta fiche :</p>
-          {shareUrl ? <ShareFiche url={shareUrl} /> : <p className="hh-note">Ton lien s&apos;affichera ici dès que ta fiche sera en ligne.</p>}
+          <a href="#partager" className="hh-cta l hh-int">Partager ma fiche</a>
         </>
       )}
     </section>
@@ -226,27 +239,55 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
       <Lab>Mes devis</Lab>
       {docs.length > 0 ? (
         <>
-          <div className="hh-big">{docs.length}<small>devis</small></div>
-          <p className="hh-note">{acceptes.length} accepté{pl(acceptes.length)}, {attente.length} en attente</p>
-          <Link href={`${base}/devis`} prefetch={false} className="hh-cta l hh-int">Voir mes devis</Link>
+          <div className="pa-money"><b>{eur(acceptedTotal)}</b><span>acceptés</span></div>
+          <div className="pa-split" aria-hidden>
+            {acceptedTotal > 0 && <i style={{ flex: acceptedTotal, background: 'var(--accent-text)' }} />}
+            {pendingTotal > 0 && <i style={{ flex: pendingTotal, background: '#FFD56B' }} />}
+          </div>
+          <div className="pa-leg">
+            <span style={{ ['--c' as string]: 'var(--accent-text)' }}>Acceptés {eur(acceptedTotal)}</span>
+            <span style={{ ['--c' as string]: '#FFD56B' }}>En attente {eur(pendingTotal)}</span>
+          </div>
+          <div className="hh-list">
+            {lastDocs.map(d => {
+              const st = displayStatus(d, today)
+              return (
+                <Link key={d.id} href={`${base}/devis`} prefetch={false} className="hh-row">
+                  <span className="hh-ic">{d.client_name?.trim().charAt(0).toUpperCase() || 'D'}</span>
+                  <span className="hh-tx">{d.client_name || 'Devis sans nom'}<small>{d.issue_date ? `${shortDay(d.issue_date)} · ` : ''}{eur(d.total_ttc)}</small></span>
+                  <span className={`pa-st${st === 'accepte' ? '' : ' w'}`}>{DOC[st] ?? st}</span>
+                </Link>
+              )
+            })}
+          </div>
+          <Link href={`${base}/devis/nouveau`} prefetch={false} className="hh-cta l hh-int">Nouveau devis</Link>
         </>
       ) : (
-        <>
-          <div className="hh-ct">Ton premier devis en 2 minutes</div>
+        <div className="pa-center">
+          <div className="pa-sheet" aria-hidden><i /><i /><i /><i /><i /></div>
+          <div className="hh-ct">Crée ton premier devis</div>
           <p className="hh-note">Envoyé par lien, le client l&apos;accepte en ligne.</p>
-          <Link href={`${base}/devis/nouveau`} prefetch={false} className="hh-cta l hh-int">Créer un devis</Link>
-        </>
+          <Link href={`${base}/devis/nouveau`} prefetch={false} className="hh-cta g hh-int">Créer mon premier devis</Link>
+        </div>
       )}
     </section>
   )
 
   const clientsPart = (
-    <Link href={`${base}/trouver-des-clients`} prefetch={false} {...card('clients')}>
+    <section {...card('clients')}>
       <Lab>Trouver des clients</Lab>
-      <div className="hh-ct">{groupCount > 0 ? `${groupCount} groupes à explorer` : 'Les groupes d’hôtes'}</div>
-      <p className="hh-note">Des messages prêts à copier, avec le lien de ta fiche.</p>
-      <span className="hh-cta l">Publier <ArrowUpRight size={13} weight="bold" /></span>
-    </Link>
+      <ClientComposer
+        templates={proPostTemplates(m.slug as never, { prenom, ville, lien: postUrl })}
+        author={prenom || 'Toi'} ficheUrl={postUrl} photo={photo}
+        ficheTitle={`${String(fiche.pseudo || fiche.full_name || 'Ma fiche')}${ville ? `, ${ville}` : ''}`}
+        groups={places} startEmpty={isNew}
+      />
+      <Link href={`${base}/trouver-des-clients`} prefetch={false} className="hh-note hh-int">Tous les groupes <ArrowRight size={12} weight="bold" /></Link>
+    </section>
+  )
+
+  const newsPart = (
+    <NewsCard news={news} lastSeen={profile?.last_seen_actualites_at ?? '1970-01-01T00:00:00Z'} i={i++} href={`${base}/actualites`} className="pa-newsc" empty="Les nouveautés de ton métier s’affichent ici." />
   )
 
   return (
@@ -257,19 +298,14 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
           <div className="hh-hero-top">
             <div className="hh-date">{dateLabel}</div>
             <h1 className="hh-h1">{isNew ? 'Bienvenue' : 'Bonjour'}{prenom ? <> <em>{prenom}</em></> : null}</h1>
-            {isNew
-              ? <p className="hh-lead">{kind === 'cleaner'
-                  ? 'Ici, tes ménages s’organisent tout seuls : colle le lien de planning d’un hôte et tu vois les départs de ses logements, sans rien recopier.'
-                  : `${online ? 'Ta fiche est en ligne dans l’annuaire. ' : ''}Plus elle est complète, plus les hôtes te contactent.`}</p>
-              : live && <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{live}</span></div>}
+            <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{live}</span></div>
           </div>
-          <div className="hh-hero-bottom">
-            <div className="hh-hstats">
-              {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
-            </div>
-            <Link href={base} prefetch={false} className="hh-goal">Ta fiche est complète à {jauge.pct} %<span className="hh-bar"><i style={{ width: `${jauge.pct}%` }} /></span></Link>
-            {isNew && heroStep && <Link href={heroStep.href} prefetch={false} className="hh-cta y" style={{ marginTop: 16 }}>{heroStep.label} <ArrowRight size={14} weight="bold" /></Link>}
+          <div className="hh-hstats">
+            {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
           </div>
+          {shareUrl
+            ? <FicheLink url={shareUrl} badgeHref={badge ? `${base}#badge-site` : null} />
+            : <div className="pa-link" id="partager"><div className="pa-link-top"><span>Ta fiche publique</span></div><p className="hh-lead" style={{ marginTop: 8, fontSize: 13 }}>Ton lien à partager apparaît ici dès que ta fiche est en ligne.</p></div>}
         </section>
 
         {kind === 'cleaner' ? (
@@ -293,14 +329,15 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
                 </>
               )}
             </section>
-            {!planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
             {demandesPart}
-            {isNew ? <>{fichePart}{avisPart}</> : <>{avisPart}{fichePart}{vuesPart}{devisPart}{clientsPart}</>}
+            {!isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
+            {clientsPart}{newsPart}{devisPart}
+            {isNew ? fichePart : <>{vuesPart}{avisPart}{fichePart}</>}
           </>
         ) : isNew ? (
-          <>{fichePart}{demandesPart}{avisPart}</>
+          <>{demandesPart}{clientsPart}{devisPart}{fichePart}{newsPart}</>
         ) : (
-          <>{demandesPart}{fichePart}{avisPart}{vuesPart}{devisPart}{clientsPart}</>
+          <>{demandesPart}{fichePart}{avisPart}{vuesPart}{devisPart}{clientsPart}{newsPart}</>
         )}
       </div>
     </div>

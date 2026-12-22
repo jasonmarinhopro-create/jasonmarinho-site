@@ -10,7 +10,6 @@ import Link from 'next/link'
 import FicheOverview from '@/components/pros/atelier/FicheOverview'
 import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
-import type { ViewsTrend as ViewsTrendData } from '@/lib/pros/views'
 import { useEffect, useMemo, useState } from 'react'
 import { Images, Tag, Sparkle, UsersThree, MapPin, PencilSimpleLine, ListNumbers, LinkSimple, UserCircle, CreditCard, Warning, CheckCircle, Star, ShieldCheck, UploadSimple, Trash, Phone, Check, Info, InstagramLogo } from '@phosphor-icons/react/dist/ssr'
 import { publishFiche, saveFicheDraft, createCustomerPortalSession, resumeFichePayment, uploadCleanerLogo, deleteCleanerLogo, prepareFichePhotos, addFichePhotos, removeFichePhoto, moveFichePhoto, publishFichePhotos } from './actions'
@@ -73,9 +72,6 @@ interface Props {
   cleaner: Cleaner
   kpis: { views: number; contacts: number; clics: number; daysActive: number }
   isAdminPreview?: boolean
-  viewsTrend?: ViewsTrendData
-  /** Carte « Tes statistiques » (chargée à part par la page) */
-  statsSlot?: React.ReactNode
   adminSlot?: React.ReactNode
   /** Retour de Stripe Checkout (?paid=1 / ?canceled=1) */
   paymentNotice?: 'paid' | 'canceled' | null
@@ -153,7 +149,7 @@ function sectionOfError(msg: string): string | undefined {
   return undefined
 }
 
-export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, viewsTrend, statsSlot, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
+export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, adminSlot, paymentNotice = null, locate = locateCommunes }: Props) {
   const serverDraft = readDraft<State>(cleaner.fiche_draft)
   const [baseline, setBaseline] = useState<State>(() => stateFrom(cleaner))
   const [st, setSt] = useState<State>(() => mergeDraftState(stateFrom(cleaner), serverDraft?.state ?? null))
@@ -577,7 +573,7 @@ export default function MaFicheMenage({ cleaner, kpis, isAdminPreview = false, v
           )}
         </>}
         banners={banners}
-        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={displayName} statsSlot={statsSlot} adminSlot={isAdminPreview ? adminSlot : null} viewsTrend={viewsTrend} metier="ménage" />}
+        overview={<FicheOverview publicUrl={publicUrl} isActive={isActive} displayName={displayName} adminSlot={isAdminPreview ? adminSlot : null} metier="ménage" />}
         sections={sections}
         active={active}
         onActive={setActive}

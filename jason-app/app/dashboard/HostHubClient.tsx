@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { Plus, CalendarBlank, Copy, Check, FloppyDisk, ArrowUpRight } from '@phosphor-icons/react/dist/ssr'
+import { PencilSimple, Plus, CalendarBlank, Copy, Check, FloppyDisk, ArrowUpRight } from '@phosphor-icons/react/dist/ssr'
 import type { WeekRow, StayCanal } from '@/lib/home/host-hub'
 import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
 import { saveFacebookPost } from './communaute/actions'
@@ -183,7 +183,9 @@ export type PostLogement = {
 }
 
 /** Texte à publier dans les groupes, modifiable et copiable depuis l'Accueil */
-export function PostEditor({ logements, groups }: { logements: PostLogement[]; groups: Array<{ name: string; url: string }> }) {
+export function PostEditor({ logements, groups, empty }: { logements: PostLogement[]; groups: Array<{ name: string; url: string }>; empty?: boolean }) {
+  const [started, setStarted] = useState(!empty)
+  const [editing, setEditing] = useState(false)
   const [sel, setSel] = useState(0)
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [ids, setIds] = useState<Record<string, string>>({})
@@ -210,6 +212,17 @@ export function PostEditor({ logements, groups }: { logements: PostLogement[]; g
     setSaved('ok')
   }
 
+  if (!started) {
+    return (
+      <div className="hh-post">
+        <div className="hh-fb ghost" aria-hidden><i /><i /><i /></div>
+        <div className="hh-actions">
+          <button type="button" className="hh-cta g" onClick={() => setStarted(true)}><Plus size={14} weight="bold" /> Créer mon message Facebook</button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="hh-post">
       {logements.length > 1 && (
@@ -219,7 +232,9 @@ export function PostEditor({ logements, groups }: { logements: PostLogement[]; g
           ))}
         </div>
       )}
-      <textarea className="hh-area" value={text} onChange={e => set(e.target.value)} rows={7} aria-label="Texte à publier dans les groupes" />
+      {editing
+        ? <textarea className="hh-area" value={text} onChange={e => set(e.target.value)} rows={8} autoFocus aria-label="Texte à publier dans les groupes" />
+        : <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le texte"><span>{text}</span></button>}
       {l.free.length > 0 && (
         <div className="hh-free">
           <span>Ajoute tes dates libres :</span>
@@ -231,9 +246,10 @@ export function PostEditor({ logements, groups }: { logements: PostLogement[]; g
       {text.includes('[') && <p className="hh-small">Remplace les passages entre crochets par tes informations.</p>}
       <div className="hh-actions">
         <button type="button" className="hh-cta g" onClick={copy}>{copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le texte'}</button>
-        <button type="button" className="hh-cta l" onClick={save} disabled={saved === 'saving'}>
+        {!editing && <button type="button" className="hh-cta l" onClick={() => setEditing(true)}><PencilSimple size={14} weight="bold" /> Modifier</button>}
+        {(editing || text !== l.text) && <button type="button" className="hh-cta l" onClick={save} disabled={saved === 'saving'}>
           <FloppyDisk size={14} weight="bold" />{saved === 'ok' ? 'Enregistré' : saved === 'saving' ? 'Enregistrement…' : saved === 'error' ? 'Réessayer' : 'Enregistrer'}
-        </button>
+        </button>}
       </div>
       {groups.length > 0 && (
         <div className="hh-groups">

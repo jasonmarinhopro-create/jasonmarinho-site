@@ -2,8 +2,8 @@
 
 // Parties vivantes de l'Accueil des pros : vues jour par jour avec infobulle,
 // et lien de la fiche à copier ou envoyer.
-import { useState } from 'react'
-import { Copy, Check, WhatsappLogo, EnvelopeSimple } from '@phosphor-icons/react/dist/ssr'
+import { useRef, useState } from 'react'
+import { Copy, Check, WhatsappLogo, EnvelopeSimple, QrCode, Code, ArrowUpRight, Plus, PencilSimple } from '@phosphor-icons/react/dist/ssr'
 
 export function ViewsColumns({ days }: { days: Array<{ day: string; views: number }> }) {
   const [on, setOn] = useState<number | null>(null)
@@ -29,21 +29,102 @@ export function ViewsColumns({ days }: { days: Array<{ day: string; views: numbe
   )
 }
 
-export function ShareFiche({ url }: { url: string }) {
+async function copyText(t: string) {
+  try { await navigator.clipboard.writeText(t); return true } catch { return false }
+}
+
+/** Lien de la fiche publique dans le bandeau de l'accueil (déplacé de Ma fiche) */
+export function FicheLink({ url, badgeHref }: { url: string; badgeHref: string | null }) {
   const [copied, setCopied] = useState(false)
+  const [qr, setQr] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const code = useRef<{ download: (o: { name: string; extension: 'png' }) => Promise<void> } | null>(null)
   const msg = `Voici ma fiche : ${url}`
+  async function toggleQr() {
+    if (qr) { setQr(false); return }
+    setQr(true)
+    const { default: QRCodeStyling } = await import('qr-code-styling')
+    if (!box.current) return
+    const q = new QRCodeStyling({ width: 112, height: 112, data: url, dotsOptions: { color: '#003329', type: 'rounded' }, cornersSquareOptions: { color: '#003329' }, qrOptions: { errorCorrectionLevel: 'M' } })
+    box.current.innerHTML = ''
+    q.append(box.current)
+    code.current = q
+  }
   return (
-    <div className="hh-int">
-      <div className="hh-url">
+    <div className="pa-link" id="partager">
+      <div className="pa-link-top"><span>Ta fiche publique</span><a href={url} target="_blank" rel="noopener noreferrer">Voir <ArrowUpRight size={12} weight="bold" /></a></div>
+      <div className="pa-url">
         <span>{url.replace(/^https:\/\//, '')}</span>
-        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2500) } catch {} }}>
+        <button type="button" onClick={async () => { if (await copyText(url)) { setCopied(true); setTimeout(() => setCopied(false), 2500) } }}>
           {copied ? <Check size={13} weight="bold" /> : <Copy size={13} weight="bold" />}{copied ? 'Copié' : 'Copier'}
         </button>
       </div>
-      <div className="hh-chips">
-        <a className="hh-cta l" href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={14} weight="bold" /> WhatsApp</a>
-        <a className="hh-cta l" href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={14} weight="bold" /> E-mail</a>
+      <div className="pa-minis">
+        <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={13} weight="bold" /> WhatsApp</a>
+        <a href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={13} weight="bold" /> E-mail</a>
+        <button type="button" onClick={toggleQr} aria-expanded={qr}><QrCode size={13} weight="bold" /> QR code</button>
+        {badgeHref && <a href={badgeHref}><Code size={13} weight="bold" /> Badge pour ton site</a>}
+      </div>
+      <div className="pa-qr" style={{ display: qr ? 'flex' : 'none' }}>
+        <div ref={box} style={{ lineHeight: 0 }} />
+        <div>Scanné avec un téléphone, il ouvre ta fiche.<br /><button type="button" style={{ marginTop: 8 }} onClick={() => code.current?.download({ name: 'qr-ma-fiche', extension: 'png' })}>Télécharger</button></div>
       </div>
     </div>
+  )
+}
+
+/** Message prêt à publier dans les groupes, présenté comme une publication */
+export function ClientComposer({ templates, author, ficheUrl, ficheTitle, photo, groups, startEmpty }: {
+  templates: Array<{ key: string; title: string; text: string }>
+  author: string; ficheUrl: string | null; ficheTitle: string; photo: string | null
+  groups: Array<{ name: string; url: string }>; startEmpty: boolean
+}) {
+  const [started, setStarted] = useState(!startEmpty)
+  const [sel, setSel] = useState(0)
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
+  const [editing, setEditing] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const t = templates[sel]
+  const text = drafts[t.key] ?? t.text
+  return (
+    <>
+      {!started ? (
+        <>
+          <div className="hh-compose" aria-hidden><div className="hh-who"><span className="hh-av">{author.charAt(0).toUpperCase()}</span><div><b>{author}</b><small>Ta future publication</small></div></div><div className="hh-fb ghost"><i /><i /><i /></div></div>
+          <div className="hh-actions"><button type="button" className="hh-cta g" onClick={() => setStarted(true)}><Plus size={14} weight="bold" /> Créer mon message Facebook</button></div>
+        </>
+      ) : (
+        <>
+          <div className="hh-tabs" style={{ marginTop: 12 }}>
+            {templates.map((x, i) => <button key={x.key} type="button" aria-pressed={i === sel} className={i === sel ? 'on' : undefined} onClick={() => setSel(i)}>{x.title}</button>)}
+          </div>
+          <div className="hh-compose">
+            <div className="hh-who"><span className="hh-av">{author.charAt(0).toUpperCase()}</span><div><b>{author}</b><small>Ton message, prêt à coller</small></div></div>
+            {editing
+              ? <textarea className="hh-area" style={{ marginTop: 10 }} rows={9} autoFocus value={text} onChange={e => setDrafts(d => ({ ...d, [t.key]: e.target.value }))} aria-label="Ton message" />
+              : <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le message"><span>{text}</span></button>}
+            {ficheUrl && (
+              <a className="hh-preview" href={ficheUrl} target="_blank" rel="noopener noreferrer">
+                <i style={photo ? { backgroundImage: `url("${encodeURI(photo)}")` } : undefined} />
+                <span><b>{ficheTitle}</b>guidhote.fr</span>
+              </a>
+            )}
+          </div>
+          {text.includes('[') && <p className="hh-small">Remplace les passages entre crochets avant de publier.</p>}
+          <div className="hh-actions">
+            <button type="button" className="hh-cta g" onClick={async () => { if (await copyText(text)) { setCopied(true); setTimeout(() => setCopied(false), 2500) } }}>
+              {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le message'}
+            </button>
+            <button type="button" className="hh-cta l" onClick={() => setEditing(v => !v)}><PencilSimple size={14} weight="bold" /> {editing ? 'Terminer' : 'Modifier'}</button>
+          </div>
+        </>
+      )}
+      {groups.length > 0 && (
+        <div className="hh-groups">
+          <span>Puis colle-le dans :</span>
+          {groups.map(g => <a key={g.url} href={g.url} target="_blank" rel="noopener noreferrer">{g.name} <ArrowUpRight size={12} weight="bold" /></a>)}
+        </div>
+      )}
+    </>
   )
 }
