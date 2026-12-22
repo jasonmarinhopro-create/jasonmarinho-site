@@ -9,9 +9,12 @@ on:
         description: 'etat (lecture seule)'
         default: etat
         required: false
+      methode: { description: 'appel : GET, POST, PUT, DELETE', default: GET, required: false }
+      chemin: { description: 'appel : chemin de l API OVH', default: '', required: false }
+      donnees: { description: 'appel : corps JSON', default: '', required: false }
       environnement:
         description: 'aucun (secrets du dépôt) ou guidhote'
-        default: aucun
+        default: guidhote
         required: false
 
 permissions: { contents: read }
@@ -39,6 +42,9 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
+          METHODE: ${{ inputs.methode }}
+          CHEMIN: ${{ inputs.chemin }}
+          DONNEES: ${{ inputs.donnees }}
         run: python scripts/ovh/mails.py "$OP"
 
   ovh-env:
@@ -63,4 +69,7 @@ jobs:
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
           OP: ${{ inputs.operation }}
+          METHODE: ${{ inputs.methode }}
+          CHEMIN: ${{ inputs.chemin }}
+          DONNEES: ${{ inputs.donnees }}
         run: python scripts/ovh/mails.py "$OP"

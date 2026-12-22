@@ -21,7 +21,7 @@ on:
   # (comme le faisait Vercel) ; la documentation seule ne déclenche rien.
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md']
+    paths-ignore: ['docs/**', '**.md', 'scripts/ovh/**', '.github/workflows/ovh-mails.yml']
 
 concurrency: { group: guidhote-mise-en-ligne, cancel-in-progress: false }
 permissions: { contents: read, packages: write }

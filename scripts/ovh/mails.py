@@ -7,6 +7,8 @@ Dépôt public : le journal n'affiche jamais de mot de passe ni d'adresse extér
 (Gmail perso…) : seules les adresses de nos domaines apparaissent en clair.
 
   python scripts/ovh/mails.py etat        lecture seule : boîtes, alias, redirections, DNS
+  python scripts/ovh/mails.py appel       un appel précis (METHODE, CHEMIN, DONNEES en variables) :
+                                          sert à explorer puis à appliquer, réponse masquée
 """
 import json, os, re, sys, time
 import ovh
@@ -87,5 +89,17 @@ if __name__ == '__main__':
     c = client()
     if op == 'etat':
         etat(c)
+    elif op == 'appel':
+        m = (os.environ.get('METHODE') or 'GET').upper()
+        chemin = os.environ['CHEMIN']
+        donnees = json.loads(os.environ['DONNEES']) if os.environ.get('DONNEES') else None
+        if m != 'GET' and not chemin.startswith(('/email/', '/domain/', '/v2/zimbra/')):
+            sys.exit('écriture refusée hors e-mails et domaines')
+        try:
+            r = c.call(m, chemin, donnees) if m != 'GET' else c.get(chemin)
+            print(masque(json.dumps(r, ensure_ascii=False, default=str, indent=1))[:20000])
+        except ovh.exceptions.APIError as e:
+            print(f'ERREUR {type(e).__name__} : {masque(str(e))[:400]}')
+            sys.exit(1)
     else:
         sys.exit(f'opération inconnue : {op}')
