@@ -91,22 +91,25 @@ console.log(`\n=== Partenariats (${parts.length}) ===`)
 for (const p of parts) {
   console.log(`   id=${p.id} statut=${p.status} trackingId=${p.trackingId} advertiser=${p.advertiser} clés=${Object.keys(p).join(',')}`)
 }
-const extra = [
-  `/publisher/conversions.list?affiliateProfile=${profileId}`,
-  `/publisher/payments.list?affiliateProfile=${profileId}`,
-  ...parts.map(p => `/publisher/programs.list?id=${p.program}`),
-  ...parts.map(p => `/publisher/programs.get?id=${p.program}`),
-]
-// Clé « stats » du partenariat actif : noms des champs seulement
-for (const p of parts) if (p.stats) console.log(`   stats(${p.status}) : ${shape(p.stats).join(' | ').slice(0, 600)}`)
-// Paramètre ae du lien cliqué (numéro d'affilié, public dans tous les liens)
-const clicks = (await tryRoute(B + '/publisher/clicks.list', H)).json?.clicks?.data ?? []
-for (const c of clicks) {
-  try { const u = new URL(c.landingPage); console.log(`   clic : ${u.hostname}${u.pathname} ae=${u.searchParams.get('ae')} utm_source=${u.searchParams.get('utm_source')} partenariat=${c.partnershipName}`) } catch { console.log('   clic : landingPage illisible') }
+// ── Conversions (22/12/2026, première vente Indy) : champs et cohérence, jamais de montant ──
+const conv = (await tryRoute(`${B}/publisher/conversions.list?affiliateProfile=${profileId}`, H)).json?.conversions?.data ?? []
+console.log(`\n=== Conversions (${conv.length}) ===`)
+const unite = n => typeof n !== 'number' ? typeof n : n === 0 ? 'zéro' : Number.isInteger(n) ? (n >= 1000 ? 'entier, 1000 ou plus' : 'entier, moins de 1000') : 'décimal'
+for (const c of conv) {
+  console.log(`   ${c.status} verrouillée=${c.isLocked} payoutKind=${c.payoutKind} amount=${unite(c.amount)} commissionTotal=${unite(c.commissionTotal)}`)
+  for (const line of shape(c.events, 'events', 0)) console.log('      ' + line)
+  for (const line of shape(Object.fromEntries(Object.entries(c).filter(([k]) => !['events'].includes(k)).slice(24)))) console.log('      ' + line)
 }
-for (const route of extra) {
-  await new Promise(r => setTimeout(r, 1500)) // limite de débit d'Affilae
+for (const p of parts) {
+  const aff = p.stats?.commissions?.eur?.aff
+  if (!aff) continue
+  const mine = conv.filter(c => c.advertiser === p.advertiser)
+  const somme = l => l.reduce((t, c) => t + (c.commissionTotal ?? 0), 0)
+  console.log(`   ${p.trackingId} : stats.total_amount ${unite(aff.total_amount)}, stats.total ${unite(aff.total)}, égal à la somme des commissionTotal : ${somme(mine) === aff.total_amount} (hors refusées : ${somme(mine.filter(c => c.status !== 'refused')) === aff.total_amount}), rapport ${(aff.total_amount / (somme(mine) || 1)).toFixed(2)}`)
+}
+for (const route of ['/publisher/payments.list', '/publisher/invoices.list', '/publisher/payouts.list', '/publisher/commissions.list?affiliateProfile=' + profileId]) {
+  await new Promise(r => setTimeout(r, 1200))
   const res = await tryRoute(B + route, H)
-  console.log(`\n--- ${route.replace(profileId ?? '§', '<profil>')} -> HTTP ${res.status} (${res.len ?? 0} octets)`)
+  console.log(`\n--- ${route.replace(profileId ?? '§', '<profil>')} -> HTTP ${res.status}`)
   if (res.json) for (const line of shape(res.json).slice(0, 45)) console.log('   ' + line)
 }
