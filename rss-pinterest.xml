@@ -6,7 +6,7 @@
     <atom:link href="https://guidhote.fr/rss-pinterest.xml" rel="self" type="application/rss+xml"/>
     <description>Réglementation, taxe de séjour, ménage, déco, réservation directe : les guides pratiques de Guidhôte pour les hôtes en location courte durée.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:00:00 GMT</lastBuildDate>
     <item>
       <title>Gel et dégât des eaux en LCD : 6 réflexes pour protéger ton logement pendant une vague de froid</title>
       <link>https://guidhote.fr/blog/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid</link>
@@ -16,6 +16,16 @@
       <category>Expérience</category>
       <enclosure url="https://guidhote.fr/img/pinterest/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid.jpg" length="181849" type="image/jpeg"/>
       <media:content url="https://guidhote.fr/img/pinterest/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+    <item>
+      <title>Réveillon du 31 décembre en LCD : 7 règles pour cadrer la soirée dans ton logement et éviter dégâts</title>
+      <link>https://guidhote.fr/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement</link>
+      <guid isPermaLink="false">guidhote-pin-reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Fête interdite, caution doublée, voyageur vérifié, voisins prévenus, capteur de bruit, départ cadré : 7 règles pour sécuriser le réveillon en LCD. Guide gratuit sur guidhote.fr.</description>
+      <category>Expérience</category>
+      <enclosure url="https://guidhote.fr/img/pinterest/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement.jpg" length="187783" type="image/jpeg"/>
+      <media:content url="https://guidhote.fr/img/pinterest/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
     </item>
   </channel>
 </rss>
