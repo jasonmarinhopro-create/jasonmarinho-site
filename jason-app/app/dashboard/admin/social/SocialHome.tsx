@@ -204,10 +204,10 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                   {space === 'youtube'
                     ? <div><small>Vues 30 j</small><b>{f?.views ?? '–'}</b></div>
                     : <div><small>Réactions 30 j</small><b>{f?.reactions ?? '–'}</b></div>}
-                  <div><small>Commentaires 30 j</small><b>{f?.comments ?? '–'}</b>{f && (f.comments ?? 0) > 0 && f.answered && <em>tous traités</em>}</div>
+                  <div><small>Commentaires 30&nbsp;j</small><b>{f?.comments ?? '–'}</b>{f && (f.comments ?? 0) > 0 && f.answered && <em>tous traités</em>}</div>
                 </>}
                 <div><small>Cette semaine</small><b>{week} / {cfg.perWeek}</b></div>
-                <div><small>Visites du site 30 j</small><b>{f?.visits ?? '–'}</b></div>
+                <div><small>Visites du site 30&nbsp;j</small><b>{f?.visits ?? '–'}</b></div>
               </div>
             </button>
           )
