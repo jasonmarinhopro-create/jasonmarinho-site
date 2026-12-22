@@ -1,0 +1,62 @@
+{
+  "reseau": "linkedin",
+  "slug": "linkedin-fiche-police-voyageurs-etrangers",
+  "format": "carrousel",
+  "public": "hotes",
+  "slides": [
+    {
+      "type": "couverture",
+      "kicker": "Réglementation",
+      "titre": "Voyageurs étrangers : la *fiche de police* vaut aussi pour ton meublé",
+      "sous_titre": "Une obligation simple, souvent oubliée en location courte durée."
+    },
+    {
+      "type": "point",
+      "titre": "Qui est *concerné*",
+      "texte": "Toute personne qui loue un hébergement touristique, professionnelle ou non : meublé de tourisme, chambre d'hôtes, gîte rural, hôtel, camping. Pas les locations de locaux nus."
+    },
+    {
+      "type": "point",
+      "titre": "Quels *voyageurs*",
+      "texte": "Tout client qui n'est pas de nationalité française, y compris les ressortissants de l'Union européenne. Les enfants de moins de 15 ans peuvent figurer sur la fiche de l'adulte qui les accompagne."
+    },
+    {
+      "type": "liste",
+      "kicker": "Sur la fiche",
+      "titre": "Remplie et signée *dès l'arrivée*",
+      "items": [
+        "Nom, prénoms, date et lieu de naissance",
+        "Nationalité et domicile habituel",
+        "Téléphone mobile et adresse e-mail",
+        "Dates d'arrivée et de départ prévue"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "kicker": "Conservation",
+      "valeur": "6 mois",
+      "label": "C'est la durée pendant laquelle tu gardes la fiche. Tu ne l'envoies pas : tu la remets seulement si la police ou la gendarmerie la demande.",
+      "source": "Service-Public.fr"
+    },
+    {
+      "type": "astuce",
+      "kicker": "Bon à savoir",
+      "titre": "Le voyageur *refuse* de la remplir ?",
+      "texte": "Tu peux lui refuser la location. Et les informations ne se communiquent à personne d'autre que les services qui la demandent."
+    }
+  ],
+  "legende": "Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir une fiche individuelle de police, même dans un appartement loué sur Airbnb ou Booking.\n\nBeaucoup d'hôtes pensent que la fiche de police ne concerne que les hôtels. Service-Public est clair : elle vaut pour toute personne qui loue un hébergement touristique, à titre professionnel ou non, meublé de tourisme compris.\n\nCe qu'il faut retenir :\n- tout client qui n'est pas français est concerné, Union européenne comprise ;\n- les enfants de moins de 15 ans peuvent figurer sur la fiche de l'adulte qui les accompagne ;\n- le voyageur la remplit et la signe dès son arrivée ;\n- tu la conserves 6 mois, et tu ne la transmets que si la police ou la gendarmerie te la demande ;\n- si le voyageur refuse, tu peux refuser la location.\n\nLe plus simple, c'est de collecter ces informations avant l'arrivée, avec le reste du check-in. Dans l'espace membre Guidhôte, l'app prépare la fiche pré-remplie en PDF à partir des informations du voyageur, et tu la re-télécharges à tout moment si on te la demande.\n\nEt toi, tu fais remplir la fiche sur place ou avant l'arrivée ?",
+  "hashtags": [
+    "#locationcourteduree",
+    "#airbnb",
+    "#meubledetourisme",
+    "#reglementation"
+  ],
+  "lien": "https://guidhote.fr/services/declarations-voyageurs",
+  "sources": [
+    {
+      "titre": "Service-Public.fr (Entreprendre), qui doit faire remplir une fiche individuelle de police à un touriste étranger",
+      "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F33458"
+    }
+  ]
+}

@@ -65,7 +65,12 @@ async function rest(pathq, init = {}) {
   }
 }
 
-async function upload(file, dest) {
+// Un dossier par passage (22/12/2026) : un visuel redessiné porte une nouvelle
+// adresse. À la même adresse, navigateurs et réseaux gardaient l'ancienne image
+// en cache (cache-control d'un an), Jason voyait encore l'ancien surlignage.
+const RUN = Date.now().toString(36)
+async function upload(file, dest0) {
+  const dest = dest0.replace(/^(auto\/[^/]+)\//, `$1/${RUN}/`)
   const res = await fetch(`${URL_}/storage/v1/object/${BUCKET}/${dest}`, {
     method: 'POST',
     cache: 'no-store',
