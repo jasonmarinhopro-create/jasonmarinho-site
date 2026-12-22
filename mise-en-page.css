@@ -61,7 +61,11 @@ body.pg section.sec,body.pg .aller-plus-loin{padding-left:0;padding-right:0}
 body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))):has(> section[id]:first-child){padding-top:0}
 body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero]))){padding-bottom:var(--pg-sec)}
 body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]{margin:0;padding:var(--pg-sec) 0}
-body.pg main:not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]~section[id]{border-top:var(--pg-line)}
+/* Bandes pleine largeur qui alternent blanc et crème, comme les pages ménage (Jason, 22/12/2026 :
+   « encore de la marge à gauche et à droite » sur les pages partenaires et comparatifs). Le fond
+   déborde du conteneur sans bouger le texte (ombre de 100vmax coupée en haut et en bas). */
+body.pg main:not(.main):not(.fx):not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]{background:#FDFCF9;box-shadow:0 0 0 100vmax #FDFCF9;clip-path:inset(0 -100vmax)}
+body.pg main:not(.main):not(.fx):not(:has(> section > :is(.s-in,.wrap), > div > .s-in, > .sec, > :is(.hero,.t-hero,.az,header,.fx-top,[class*=hero])))>section[id]:nth-of-type(even){background:#F7F5F0;box-shadow:0 0 0 100vmax #F7F5F0}
 body.pg main>section[id]>p{max-width:var(--pg-txt)}
 body.pg :is(.art-body,article.art){padding-top:var(--pg-sec);padding-bottom:var(--pg-sec)}
 body.pg :is(.art-body,article.art)>:not(h1,.brd,nav){max-width:var(--pg-txt)}

@@ -63,6 +63,10 @@
          le script plus bas). Finit à 64 px du haut comme l'ancienne barre : rien ne bouge dans les pages. */
       'nav#nav{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 clamp(14px,2vw,22px);position:fixed;top:8px;left:0;right:0;margin:0 auto;width:calc(100% - 2 * clamp(8px,2.5vw,32px));max-width:1440px;z-index:200;animation:navIn .25s ease both;background:var(--gd);border:1px solid rgba(255,213,107,.1);border-radius:18px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:background .3s,border-color .3s,box-shadow .3s}',
       'nav#nav.sc{box-shadow:0 12px 34px rgba(0,0,0,.28)}',
+      /* Liens du menu jamais soulignés par le style d'une page (22/12/2026, Jason : sur les pages
+         partenaires et comparatifs, la règle « li a:not([class]) » soulignait tout le menu Ressources).
+         L'id l'emporte sur les règles des pages ; le soulignement voulu au survol des articles suit. */
+      'nav#nav a,#mob a{text-decoration:none}',
       /* Ouverture de page (10/11/2026, Jason : « un zoom pas très beau sur le menu à l'ouverture ») :
          la barre reste invisible et sans transition tant que sa couleur (verte ou blanche) n'est pas
          choisie ; elle apparaît ensuite une seule fois, déjà dans la bonne couleur. */
@@ -192,7 +196,7 @@
       '.n-mega .n-res-hd a.n-res-all i{font-size:11px}',
       '.n-res-arts{display:flex;flex-direction:column;min-height:150px}',
       '.n-mega .n-res-arts a{align-items:flex-start;gap:10px;padding:8px 0;border-radius:0;border-top:1px solid rgba(0,51,41,.14);color:var(--gd);font-size:13px;line-height:1.35;white-space:normal}',
-      '.n-mega .n-res-arts a:hover{background:transparent;color:var(--gd);text-decoration:underline;text-underline-offset:3px}',
+      'nav#nav .n-mega .n-res-arts a:hover{background:transparent;color:var(--gd);text-decoration:underline;text-underline-offset:3px}',
       '.n-res-arts small{flex-shrink:0;width:46px;font-size:11px;font-weight:600;opacity:.62;padding-top:1px}',
       '.n-res-arts span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       '.n-res-skel{height:34px;border-top:1px solid rgba(0,51,41,.14);display:flex;align-items:center}',
