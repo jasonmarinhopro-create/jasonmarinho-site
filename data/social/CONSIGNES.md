@@ -132,6 +132,15 @@ Deux façons d'entrer, et une seule est temporaire. Chiffres exacts, rien d'autr
 « pros » finit par une ligne sur la fiche gratuite et le tarif Fondateur, et un
 post « hôtes » sur un outil de l'app peut rappeler que Découverte est gratuite.
 
+## Hashtags (Instagram, depuis le 19/12/2025)
+
+Instagram limite à **5 hashtags** par post et par Reel (annonce d'Adam
+Mosseri, Blog du Modérateur, 19/12/2025) : mets-en **3 précis** (le sujet,
+la ville, « locationcourteduree » ou « airbnb »), jamais plus de 5 (refusé
+par la vérification). Ils servent à classer le post, pas à gagner de la
+portée : le mot-clé principal va dans **la première phrase de la légende**
+(la recherche Instagram et Google lisent les légendes).
+
 ## Formats (alterne : jamais deux fois le même format de suite)
 
 - **Reel** (vidéo verticale animée, 15 à 30 s) : 3 à 6 scènes, une idée par
@@ -380,8 +389,8 @@ vérifiés plutôt que 5 moyens.
   `"reseau": "linkedin"`, `format` `carrousel` (3 à 9 diapositives, le mieux
   sur LinkedIn pour une méthode) ou `photo`, `slides` (mêmes types et thèmes
   qu'au-dessus), `legende` (600 à 1 500 caractères : une première ligne qui
-  accroche, des paragraphes courts, une question à la fin), `hashtags` (3 à
-  5), `lien` (une page de guidhote.fr), `sources`. Pas de Reel, pas de
+  accroche, des paragraphes courts, une question à la fin), `hashtags` (2 ou
+  3 : ils n'apportent plus de portée sur LinkedIn), `lien` (une page de guidhote.fr), `sources`. Pas de Reel, pas de
   story. Le texte publié est assemblé tout seul : légende, « À lire » avec
   le lien suivi, « Sources : » avec la liste, hashtags.
 - **Avant la connexion de la page** dans l'admin, le fichier attend dans la
@@ -407,7 +416,7 @@ vérifiés plutôt que 5 moyens.
     { "type": "question", "titre": "…" }
   ],
   "legende": "Première ligne qui accroche.\n\nParagraphes courts.\n\nEt toi, … ?",
-  "hashtags": ["#locationcourteduree", "#airbnb", "#reglementation"],
+  "hashtags": ["#locationcourteduree", "#airbnb"],
   "lien": "https://guidhote.fr/blog/<slug>",
   "sources": [
     { "titre": "Service-Public.fr, meublé de tourisme", "url": "https://www.service-public.fr/…" }

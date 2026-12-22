@@ -108,7 +108,8 @@ export function checkSpec(spec, { exists = (_p) => true } = {}) {
   if (spec.musique !== undefined && spec.musique !== false && !MUSIQUES.includes(spec.musique)) errs.push(`musique : ${MUSIQUES.join(', ')} ou false`)
   if (!photoOk(spec.photo, exists)) errs.push('photo introuvable (img/… ou pexels:…)')
   const tags = spec.hashtags ?? []
-  if (!Array.isArray(tags) || tags.length > 8 || tags.some(t => !/^#[\p{L}\p{N}_]{2,40}$/u.test(t))) errs.push('hashtags : 8 au plus, de la forme #mot')
+  // Instagram limite à 5 hashtags par post depuis le 19/12/2025 (annonce d'Adam Mosseri)
+  if (!Array.isArray(tags) || tags.length > 5 || tags.some(t => !/^#[\p{L}\p{N}_]{2,40}$/u.test(t))) errs.push('hashtags : 5 au plus (limite Instagram), de la forme #mot')
   return errs
 }
 
