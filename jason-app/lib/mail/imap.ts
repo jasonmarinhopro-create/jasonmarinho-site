@@ -36,14 +36,61 @@ export function getAccount(id: string): MailAccountConfig {
   return a
 }
 
-async function withImap<T>(acc: MailAccountConfig, fn: (c: ImapFlow) => Promise<T>): Promise<T> {
-  const c = new ImapFlow({
-    host: acc.imapHost, port: acc.imapPort, secure: acc.imapPort === 993,
-    auth: { user: acc.user, pass: acc.pass }, logger: false,
-    connectionTimeout: 15_000, greetingTimeout: 10_000, socketTimeout: 60_000,
-  })
-  await c.connect()
-  try { return await fn(c) } finally { await c.logout().catch(() => c.close()) }
+// Connexions gardées ouvertes (22/12/2026, Jason : « c'est un peu lent ») :
+// une par boîte, réutilisée tant qu'elle sert, fermée après 4 minutes sans
+// usage. Ouvrir une connexion (TLS + identification) prenait l'essentiel du
+// temps de chaque clic. Les opérations d'une même boîte passent à la file.
+interface Pooled { c: ImapFlow; queue: Promise<unknown>; timer?: ReturnType<typeof setTimeout> }
+const POOL = new Map<string, Pooled>()
+const CONNECTING = new Map<string, Promise<Pooled>>()
+const IDLE_MS = 4 * 60_000
+
+function poolKey(acc: MailAccountConfig) { return `${acc.id}|${acc.user}|${acc.imapHost}` }
+function drop(key: string, p?: Pooled) {
+  const cur = POOL.get(key)
+  if (!cur || (p && cur !== p)) return
+  POOL.delete(key)
+  if (cur.timer) clearTimeout(cur.timer)
+  cur.c.logout().catch(() => cur.c.close())
+}
+async function getPooled(acc: MailAccountConfig): Promise<Pooled> {
+  const key = poolKey(acc)
+  const have = POOL.get(key)
+  if (have?.c.usable) return have
+  if (have) drop(key, have)
+  const pending = CONNECTING.get(key)
+  if (pending) return pending
+  const job = (async () => {
+    const c = new ImapFlow({
+      host: acc.imapHost, port: acc.imapPort, secure: acc.imapPort === 993,
+      auth: { user: acc.user, pass: acc.pass }, logger: false,
+      connectionTimeout: 15_000, greetingTimeout: 10_000, socketTimeout: 5 * 60_000,
+    })
+    c.on('error', () => drop(key))
+    c.on('close', () => { if (POOL.get(key)?.c === c) POOL.delete(key) })
+    await c.connect()
+    const p: Pooled = { c, queue: Promise.resolve() }
+    POOL.set(key, p)
+    return p
+  })()
+  CONNECTING.set(key, job)
+  try { return await job } finally { CONNECTING.delete(key) }
+}
+
+async function withImap<T>(acc: MailAccountConfig, fn: (c: ImapFlow) => Promise<T>, retry = true): Promise<T> {
+  const key = poolKey(acc)
+  const p = await getPooled(acc)
+  const run = p.queue.then(() => fn(p.c))
+  p.queue = run.catch(() => null)
+  if (p.timer) clearTimeout(p.timer)
+  p.timer = setTimeout(() => drop(key, p), IDLE_MS)
+  try {
+    return await run
+  } catch (e) {
+    // Connexion coupée entre deux clics (le serveur ferme les connexions inactives) : un nouvel essai
+    if (retry && !p.c.usable) { drop(key, p); return withImap(acc, fn, false) }
+    throw e
+  }
 }
 
 // ── Dossiers ─────────────────────────────────────────────────────────────
@@ -63,12 +110,21 @@ function findFolder(list: ListResponse[], kind: Special): string | null {
   const byName = list.find(f => s.name.test(f.name) || s.name.test(f.path.split(/[./]/).pop() ?? ''))
   return byName?.path ?? null
 }
-async function folderPath(c: ImapFlow, kind: Special, create = false): Promise<string | null> {
+const FOLDERS = new WeakMap<ImapFlow, { at: number; list: ListResponse[] }>()
+async function folderList(c: ImapFlow): Promise<ListResponse[]> {
+  const f = FOLDERS.get(c)
+  if (f && Date.now() - f.at < 10 * 60_000) return f.list
   const list = await c.list()
+  FOLDERS.set(c, { at: Date.now(), list })
+  return list
+}
+async function folderPath(c: ImapFlow, kind: Special, create = false): Promise<string | null> {
+  const list = await folderList(c)
   const p = findFolder(list, kind)
   if (p || !create) return p
   const name = kind === 'archive' ? 'Archive' : kind === 'trash' ? 'Trash' : 'Sent'
   await c.mailboxCreate(name).catch(() => null)
+  FOLDERS.delete(c)
   return name
 }
 
