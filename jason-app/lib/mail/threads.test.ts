@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aRepondre, baseSubject, buildConversations, htmlToText, inView, snippet, splitQuoted, splitQuotedHtml, type EnvMsg } from './threads'
+import { aRepondre, baseSubject, buildConversations, htmlToText, inView, propositionPrete, snippet, splitQuoted, splitQuotedHtml, type EnvMsg } from './threads'
 
 const ME = ['jason@jasonmarinho.com', 'contact@guidhote.fr']
 let n = 0
@@ -76,5 +76,26 @@ describe('texte cité', () => {
     expect(htmlToText('<style>a{}</style><p>Bonjour&nbsp;Jason</p><p>Oui</p>')).toBe('Bonjour Jason\nOui')
     expect(snippet('a  b\nc', 10)).toBe('a b c')
     expect(baseSubject('RE: Tr: Fwd: Photos  Lyon')).toBe('photos lyon')
+  })
+})
+
+describe('déjà répondu, sans copie dans l\'échange', () => {
+  const m = (o: Partial<EnvMsg>): EnvMsg => ({ acc: 'guidhote', path: 'INBOX', uid: 1, box: 'in', date: '2026-12-10T10:00:00.000Z', fromName: 'Ana', fromAddr: 'ana@x.fr', to: ['contact@guidhote.fr'], subject: 'Question', seen: true, flagged: false, hasAtt: false, size: 1, automated: false, messageId: null, inReplyTo: null, references: [], ...o })
+  const mine = ['contact@guidhote.fr']
+  it('réponse à la même personne sous un autre objet', () => {
+    const envoi = m({ uid: 2, box: 'sent', path: 'Sent', fromAddr: 'contact@guidhote.fr', to: ['ana@x.fr'], subject: 'Autre sujet', date: '2026-12-11T10:00:00.000Z' })
+    const q = (e: EnvMsg) => buildConversations([m({}), e], mine).find(c => c.subject === 'Question')!
+    expect(aRepondre(q(envoi))).toBe(false)
+    // Écrit avant son message : c'est bien à moi de répondre
+    expect(aRepondre(q({ ...envoi, date: '2026-12-09T10:00:00.000Z' }))).toBe(true)
+  })
+  it('message marqué « répondu » dans la boîte', () => {
+    expect(aRepondre(buildConversations([m({ answered: true })], mine)[0])).toBe(false)
+  })
+  it('proposition : seulement un pro qui m\'a répondu', () => {
+    const c = buildConversations([m({})], mine)[0]
+    expect(propositionPrete(c, { kind: 'pro', stage: 'a_repondu' })).toBe('reponse')
+    expect(propositionPrete(c, { kind: 'pro', stage: 'a_repondu', myReplyAt: '2026-12-10T12:00:00Z' }, Date.parse('2026-12-20'))).toBe('relance')
+    expect(propositionPrete(c, { kind: 'membre' })).toBeNull()
   })
 })

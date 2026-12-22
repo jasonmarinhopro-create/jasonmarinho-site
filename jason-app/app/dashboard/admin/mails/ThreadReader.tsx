@@ -18,9 +18,9 @@ type Item = { kind: 'mail'; key: string; date: string | null; m: ThreadMessage }
 
 const cleDe = (m: ThreadMessage) => `${m.acc}|${m.path}|${m.uid}`
 
-export default function ThreadReader({ conv, o, opening, error, slots, toAnswer, inTrash, composer, onReply, onForward, onSuggest, act, onStage, onBack }: {
+export default function ThreadReader({ conv, o, opening, error, slots, toAnswer, etat, inTrash, composer, onReply, onForward, onSuggest, act, onStage, onBack }: {
   conv: Conversation; o: Opened | null; opening: boolean; error: string | null; slots: SlotView[]
-  toAnswer: boolean; inTrash: boolean; composer: React.ReactNode
+  toAnswer: boolean; etat: string | null; inTrash: boolean; composer: React.ReactNode
   onReply: () => void; onForward: () => void; onSuggest: () => void
   act: (k: ThreadAct) => void; onStage: (st: 'interesse' | 'pas_interesse') => void; onBack: () => void
 }) {
@@ -86,12 +86,13 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
               </>}
           </div>
         </div>
+        {etat && !ecrit && <p style={{ margin: '10px 0 0', fontSize: 13.5, fontWeight: 600, color: toAnswer ? 'var(--accent-text)' : 'var(--text-2)' }}>{etat}</p>}
         {!ecrit && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 10 }}>
           {who && <span style={s.tgG}>{who.label}</span>}
-          {who?.stage && STAGE[who.stage] && who.kind !== 'membre' && <span style={['a_repondu', 'interesse'].includes(who.stage) ? s.tgY : s.tg}>{STAGE[who.stage]}</span>}
+          {who?.stage && STAGE[who.stage] && who.kind !== 'membre' && <span style={['a_repondu', 'interesse'].includes(who.stage) ? s.tgG : s.tg}>{STAGE[who.stage]}</span>}
           {pro && who.stage !== 'interesse' && <button type="button" onClick={() => onStage('interesse')} style={s.mini}>Marquer intéressé</button>}
           {pro && who.stage !== 'pas_interesse' && <button type="button" onClick={() => onStage('pas_interesse')} style={s.mini}>Pas intéressé</button>}
-          {pro && toAnswer && <button type="button" onClick={() => act('dejaRepondu')} style={s.mini}><Check size={12} weight="bold" />J&apos;ai déjà répondu</button>}
+          {toAnswer && <button type="button" onClick={() => act('dejaRepondu')} style={s.mini}><Check size={12} weight="bold" />J&apos;ai déjà répondu</button>}
           <button type="button" onClick={() => act('unread')} style={s.mini}>Marquer non lu</button>
           {who?.contactId && <Link href="/dashboard/admin/prospection" style={{ ...s.link, fontSize: 12, marginLeft: 4 }}>Voir dans Prospection</Link>}
         </div>}
@@ -124,7 +125,7 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
           <footer style={s.foot}>
             {o.proposition && (
               <button type="button" onClick={onSuggest} style={s.prop}>
-                <Lightning size={15} weight="fill" color="#D9A21B" style={{ flexShrink: 0, marginTop: 2 }} />
+                <Lightning size={15} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span style={{ minWidth: 0 }}><b>{o.proposition.genre === 'relance' ? 'Relance proposée' : 'Réponse proposée'}</b>{o.proposition.conseil ? ` : ${o.proposition.conseil}` : ' : sans nouvelles depuis ta dernière réponse.'} <span style={{ color: 'var(--accent-text)', fontWeight: 700 }}>Relire et envoyer</span></span>
               </button>
             )}
@@ -144,7 +145,7 @@ function dateLongue(iso: string | null) {
 }
 
 function Bubble({ m, open, onToggle }: { m: ThreadMessage; open: boolean; onToggle: () => void }) {
-  const [images, setImages] = useState(false)
+  const [images, setImages] = useState(m.box === 'sent')
   const [quoted, setQuoted] = useState(false)
   const me = m.box === 'sent'
   const pieces = m.attachments.filter(a => !a.inline)
@@ -153,7 +154,7 @@ function Bubble({ m, open, onToggle }: { m: ThreadMessage; open: boolean; onTogg
   return (
     <article style={{ ...s.bubble, ...(me ? s.bubbleMe : {}) }}>
       <button type="button" onClick={onToggle} aria-expanded={open} style={s.bubbleHead}>
-        <span style={{ ...s.av, width: 30, height: 30, fontSize: 11.5, background: me ? 'var(--accent-text)' : '#6E5446' }}>{me ? 'JM' : initiales(m.from.name, m.from.address)}</span>
+        <span style={{ ...s.av, width: 30, height: 30, fontSize: 11.5, background: me ? '#004C3F' : '#6E5446' }}>{me ? 'JM' : initiales(m.from.name, m.from.address)}</span>
         <span style={{ minWidth: 0, flex: 1 }}>
           <b style={{ display: 'block', fontSize: 13.5, ...s.ell }}>{nom}</b>
           <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text-3)', ...s.ell }}>{open ? `à ${[...m.to, ...m.cc].join(', ')}` : m.apercu || '(message vide)'}</span>

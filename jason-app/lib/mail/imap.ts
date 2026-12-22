@@ -21,6 +21,7 @@ export interface MailRow {
   subject: string
   seen: boolean
   flagged: boolean
+  answered?: boolean
   hasAtt: boolean
   size: number
   automated: boolean
@@ -168,6 +169,7 @@ function toRow(acc: MailAccountId, path: string, m: FetchMessageObject): MailRow
     subject: m.envelope?.subject || '(sans objet)',
     seen: m.flags?.has('\\Seen') ?? false,
     flagged: m.flags?.has('\\Flagged') ?? false,
+    answered: m.flags?.has('\\Answered') ?? false,
     hasAtt: hasAttachment(m.bodyStructure),
     size: m.size ?? 0,
     automated: isAutomated({
@@ -365,7 +367,7 @@ export async function readAttachment(accId: MailAccountId, path: string, uid: nu
 }
 
 // ── Actions ──────────────────────────────────────────────────────────────
-export async function setFlag(accId: MailAccountId, path: string, uids: number[], flag: '\\Seen' | '\\Flagged', on: boolean): Promise<void> {
+export async function setFlag(accId: MailAccountId, path: string, uids: number[], flag: '\\Seen' | '\\Flagged' | '\\Answered', on: boolean): Promise<void> {
   const a = getAccount(accId)
   await withImap(a, async c => {
     const lock = await c.getMailboxLock(path)
@@ -393,7 +395,7 @@ export interface OutgoingAttachment { filename: string; contentType: string; con
 export interface Outgoing {
   from: MailAccountId
   to: string[]; cc: string[]
-  subject: string; text: string
+  subject: string; text: string; html?: string
   inReplyTo?: string | null; references?: string[]
   attachments: OutgoingAttachment[]
 }
@@ -404,7 +406,7 @@ export async function sendMail(o: Outgoing): Promise<{ messageId: string }> {
   const mail = new MailComposer({
     from: { name: a.fromName, address: a.email },
     to: o.to, cc: o.cc.length ? o.cc : undefined,
-    subject: o.subject, text: o.text, html: plainToHtml(o.text),
+    subject: o.subject, text: o.text, html: o.html || plainToHtml(o.text),
     inReplyTo: o.inReplyTo || undefined,
     references: o.references?.length ? o.references.join(' ') : undefined,
     attachments: o.attachments.map(x => ({ filename: x.filename, contentType: x.contentType, content: x.content })),

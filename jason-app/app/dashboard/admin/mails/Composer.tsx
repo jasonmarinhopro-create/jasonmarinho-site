@@ -4,9 +4,10 @@
 import { useMemo, useRef, useState } from 'react'
 import { Paperclip, PaperPlaneTilt, X } from '@phosphor-icons/react/dist/ssr'
 import { humanSize, type MailAccountId } from '@/lib/mail/pure'
+import { signatureHtml } from '@/lib/mail/signature'
 import { s } from './mails-ui'
 
-export interface SlotView { id: MailAccountId; email: string; label: string; color: string; secret: string; connected: boolean; signature: string }
+export interface SlotView { id: MailAccountId; email: string; label: string; color: string; secret: string; connected: boolean }
 export type Modele = { id: string; titre: string; texte: string }
 
 export interface Draft {
@@ -16,6 +17,8 @@ export interface Draft {
   subject: string; text: string
   /** Message précédent, ajouté sous le texte à l'envoi (jamais dans la zone de saisie) */
   quote: string | null; withQuote: boolean
+  /** Signature ajoutée à l'envoi, montrée en aperçu sous le texte */
+  withSig: boolean
   inReplyTo: string | null; references: string[]
   forward: string | null
   files: File[]
@@ -58,6 +61,11 @@ export function Composer({ d, setD, slots, modeles, sending, onSend, onFrom, onC
       <textarea value={d.text} onChange={e => set({ text: e.target.value, suggested: false })} rows={d.quote ? 7 : 12} autoFocus={!!d.to} style={{ ...s.ta, resize: 'none', maxHeight: '34vh' }} aria-label="Message"
         onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onSend() } }}
         onFocus={e => { if (!d.touched) { e.target.setSelectionRange(d.suggested ? e.target.value.length : 0, d.suggested ? e.target.value.length : 0); e.target.scrollTop = 0; set({ touched: true }) } }} />
+      {d.withSig && d.from && (
+        <div style={s.sig}>
+          <MailHtml html={signatureHtml(d.from, slots.find(x => x.id === d.from)?.email ?? '')} images />
+        </div>
+      )}
       {d.quote && (
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 14px 10px', fontSize: 12.5, color: 'var(--text-3)', cursor: 'pointer' }}>
           <input type="checkbox" checked={d.withQuote} onChange={e => set({ withQuote: e.target.checked })} />{d.mode === 'forward' ? 'Joindre le message transféré' : 'Joindre le message précédent sous ma réponse'}
@@ -75,10 +83,11 @@ export function Composer({ d, setD, slots, modeles, sending, onSend, onFrom, onC
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <input ref={fileRef} type="file" multiple hidden onChange={e => { const fs = Array.from(e.target.files ?? []); set({ files: [...d.files, ...fs] }); e.target.value = '' }} />
           <button type="button" onClick={() => fileRef.current?.click()} style={s.chip}><Paperclip size={14} /> Joindre un fichier</button>
-          <select value="" onChange={e => { const m = modeles.find(x => x.id === e.target.value); if (m) set({ text: `${m.texte}${d.text.startsWith('\n') ? '' : '\n'}${d.text}`, suggested: false }) }} style={s.chipSel} aria-label="Modèles">
+          <select value="" onChange={e => { const m = modeles.find(x => x.id === e.target.value); if (m) set({ text: `${m.texte}${d.text.trim() ? `\n\n${d.text}` : ''}`, suggested: false }) }} style={s.chipSel} aria-label="Modèles">
             <option value="">Modèles</option>
             {modeles.map(m => <option key={m.id} value={m.id}>{m.titre}</option>)}
           </select>
+          <button type="button" aria-pressed={d.withSig} onClick={() => set({ withSig: !d.withSig })} style={d.withSig ? s.chipOn : s.chip}>Signature</button>
           {total > 20 * 1024 * 1024 && <span style={{ fontSize: 12, color: '#B3412E' }}>20 Mo au plus</span>}
         </div>
         <button type="button" onClick={onSend} disabled={sending} title="Ctrl + Entrée" style={{ ...s.btnP, opacity: sending ? 0.6 : 1 }}>{sending ? 'Envoi…' : <><PaperPlaneTilt size={16} weight="bold" />Envoyer</>}</button>

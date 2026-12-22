@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { isAdminRequest } from '@/lib/mail/admin-guard'
 import { readAttachment, readMail, sendMail, type OutgoingAttachment } from '@/lib/mail/imap'
-import { normEmail, parseRecipients, type MailAccountId } from '@/lib/mail/pure'
+import { corpsEmail, mailAccounts, normEmail, parseRecipients, type MailAccountId } from '@/lib/mail/pure'
+import { signatureHtml, signatureTexte } from '@/lib/mail/signature'
 import { estRappel } from '@/lib/outreach/echanges'
 import { noterEchanges } from '@/lib/outreach/service'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -26,8 +27,14 @@ export async function POST(req: NextRequest) {
     if (!to.length) throw new Error('Ajoute au moins un destinataire valide.')
     if (to.length + cc.length > 20) throw new Error('20 destinataires au plus.')
     const subject = String(fd.get('subject') ?? '').trim().slice(0, 250) || '(sans objet)'
-    const text = String(fd.get('text') ?? '').replace(/\r/g, '')
-    if (text.trim().length < 2) throw new Error('Le message est vide.')
+    const message = String(fd.get('text') ?? '').replace(/\r/g, '')
+    const quote = String(fd.get('quote') ?? '').replace(/\r/g, '') || null
+    const adresse = mailAccounts(process.env).find(a => a.id === from)?.email ?? ''
+    const { text, html } = corpsEmail({
+      message, quote,
+      signature: fd.get('signature') === '1' && adresse ? { texte: signatureTexte(from as MailAccountId, adresse), html: signatureHtml(from as MailAccountId, adresse) } : null,
+    })
+    if (message.trim().length < 2 && !quote && !fd.get('forward')) throw new Error('Le message est vide.')
     const inReplyTo = String(fd.get('inReplyTo') ?? '').slice(0, 300) || null
     const references = String(fd.get('references') ?? '').split(/\s+/).filter(r => /^<[^<>\s]+>$/.test(r)).slice(-20)
 
@@ -55,7 +62,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const { messageId } = await sendMail({ from: from as MailAccountId, to, cc, subject, text, inReplyTo, references, attachments })
+    const { messageId } = await sendMail({ from: from as MailAccountId, to, cc, subject, text, html, inReplyTo, references, attachments })
 
     // Prospection : « tu lui as répondu », et l'envoi compte dans le plafond de la boîte de prospection
     const db = getServiceClient()

@@ -17,15 +17,12 @@ export interface MailAccountConfig {
   user: string
   pass: string
   fromName: string
-  signature: string
 }
 
 type Env = Record<string, string | undefined>
 const val = (env: Env, k: string) => env[k]?.trim() || undefined
 const pass = (env: Env, k: string) => env[k]?.replace(/^[\r\n]+|[\r\n]+$/g, '') || undefined
 
-export const SIGNATURE_GUIDHOTE = 'Jason Marinho\nGuidhôte\ncontact@guidhote.fr\nguidhote.fr'
-export const SIGNATURE_JM = 'Jason Marinho\nEntrepreneur\n06 30 21 25 92\nguidhote.fr'
 
 export interface AccountSlot { id: MailAccountId; email: string; label: string; color: string; secret: string }
 
@@ -55,7 +52,7 @@ export function mailAccounts(env: Env): MailAccountConfig[] {
     ...slotBase(slots[0]),
     imapHost: val(env, 'MAIL_GUIDHOTE_IMAP_HOST') || 'imap.mail.ovh.net', imapPort: 993,
     smtpHost: val(env, 'MAIL_GUIDHOTE_SMTP_HOST') || 'smtp.mail.ovh.net', smtpPort: 465,
-    user: slots[0].email, pass: g, fromName: 'Jason Marinho, Guidhôte', signature: SIGNATURE_GUIDHOTE,
+    user: slots[0].email, pass: g, fromName: 'Jason Marinho, Guidhôte',
   })
   const cHost = val(env, 'OUTREACH_SMTP_HOST'), cUser = val(env, 'OUTREACH_SMTP_USER')
   // Même boîte que jason@ : le mot de passe le plus récent (MAIL_JASON_PASS) d'abord
@@ -64,14 +61,14 @@ export function mailAccounts(env: Env): MailAccountConfig[] {
     ...slotBase(slots[1]),
     imapHost: val(env, 'OUTREACH_IMAP_HOST') || cHost.replace(/^smtp\./i, 'imap.'), imapPort: Number(val(env, 'OUTREACH_IMAP_PORT')) || 993,
     smtpHost: cHost, smtpPort: Number(val(env, 'OUTREACH_SMTP_PORT')) || 465,
-    user: cUser, pass: cPass, fromName: val(env, 'OUTREACH_FROM_NAME') || 'Jason Marinho', signature: SIGNATURE_JM,
+    user: cUser, pass: cPass, fromName: val(env, 'OUTREACH_FROM_NAME') || 'Jason Marinho',
   })
   const j = pass(env, 'MAIL_JASON_PASS')
   if (j && slots[2]) out.push({
     ...slotBase(slots[2]),
     imapHost: val(env, 'MAIL_JASON_IMAP_HOST') || 'imap.hostinger.com', imapPort: 993,
     smtpHost: val(env, 'MAIL_JASON_SMTP_HOST') || 'smtp.hostinger.com', smtpPort: 465,
-    user: slots[2].email, pass: j, fromName: 'Jason Marinho', signature: SIGNATURE_JM,
+    user: slots[2].email, pass: j, fromName: 'Jason Marinho',
   })
   return out
 }
@@ -127,6 +124,20 @@ export function plainToHtml(text: string): string {
   const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const linked = esc.replace(/\bhttps?:\/\/[^\s<]+/g, u => `<a href="${u}">${u}</a>`)
   return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">${linked.replace(/\n/g, '<br>')}</div>`
+}
+
+/** Corps envoyé : message, signature, puis message précédent replié sous la citation (texte et HTML). */
+export function corpsEmail(o: { message: string; signature: { texte: string; html: string } | null; quote: string | null }): { text: string; html: string } {
+  const message = o.message.trimEnd()
+  const text = [message, o.signature && `-- \n${o.signature.texte}`, o.quote].filter(Boolean).join('\n\n')
+  let html = message ? plainToHtml(message) : ''
+  if (o.signature) html += o.signature.html
+  if (o.quote) {
+    const [intro, ...lignes] = o.quote.split('\n')
+    const inner = (t: string) => plainToHtml(t).replace(/^<div[^>]*>|<\/div>$/g, '')
+    html += `<div class="gmail_quote" style="margin-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#6b7a72">${inner(intro)}<blockquote style="margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid #dfe5e1">${inner(lignes.map(l => l.replace(/^> ?/, '')).join('\n'))}</blockquote></div>`
+  }
+  return { text, html }
 }
 
 /** Taille lisible : 340 Ko, 2,1 Mo, 0,4 Go. */

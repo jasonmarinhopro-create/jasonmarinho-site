@@ -545,6 +545,10 @@ em { font-style: italic; color: var(--accent); }
 }
 /* Les boutons custom peuvent désactiver le ring s'ils en ont déjà un */
 .no-ring:focus-visible { box-shadow: none; }
+/* Champs de saisie : jamais d'anneau vert (22/12/2026, Jason, déjà signalé
+   avant : « un liseré vert dégueulasse »). Le curseur et la bordure de la case
+   suffisent ; test dans lib/mail/signature.test.ts. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible { box-shadow: none; }
 
 /* ═════════════════════════════════════════════════════════════════════
  * SELECTION ACCENT — couleur d'accent au lieu du bleu système
@@ -781,7 +785,6 @@ em { font-style: italic; color: var(--accent); }
 .input-field:focus {
   border-color: var(--accent);
   background: var(--surface-2);
-  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 /* Invalid state — :user-invalid (et non :invalid) pour NE PAS rougir un
  * champ vierge ou pré-rempli par l'autofill du navigateur avant toute
@@ -1558,7 +1561,6 @@ a { color: inherit; }
 .filter-search-wrap:focus-within {
   border-color: var(--accent-border);
   background: var(--accent-bg);
-  box-shadow: 0 0 0 1px var(--accent-border), 0 8px 24px -10px var(--accent-border-2);
 }
 
 /* Même idée pour les champs de formulaire "icône + input nu" (voir
@@ -1571,7 +1573,6 @@ a { color: inherit; }
 }
 .form-input-wrap:focus-within {
   border-color: var(--accent-border-2);
-  box-shadow: 0 0 0 3px var(--accent-bg-2);
 }
 
 /* Hero "Parcours d'apprentissage", layout mobile empilé */
@@ -1766,7 +1767,7 @@ a { color: inherit; }
   input.amount-input { font-size: 28px !important; }
 }
 .amount-box { transition: border 0.15s, box-shadow 0.15s; }
-.amount-box:focus-within { border: 1px solid var(--accent-border-2) !important; box-shadow: var(--ring); }
+.amount-box:focus-within { border: 1px solid var(--accent-border-2) !important; }
 /* Choix en 4 colonnes (fréquence, type de revenu), 2 × 2 sur téléphone */
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 @media (max-width: 520px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
@@ -2160,6 +2161,12 @@ html.jm-calm .jm-page-in { animation: none !important; }
 html.jm-calm .jm-nav-hl { transition: none !important; }
 /* Bascule clair / sombre : fondu de toute la page (ThemeProvider, View Transitions) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+/* Au clic sur le bouton (22/12/2026, Jason) : le nouveau thème part du bouton et
+   se propage en cercle sur toute la page. --tx, --ty, --tr : ThemeProvider. */
+html.theme-reveal::view-transition-old(root) { animation: none; }
+html.theme-reveal::view-transition-new(root) { mix-blend-mode: normal; animation: theme-reveal .75s cubic-bezier(.45,.05,.2,1) both; }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--tx) var(--ty)); } to { clip-path: circle(var(--tr) at var(--tx) var(--ty)); } }
+html.theme-reveal *, html.theme-reveal *::before, html.theme-reveal *::after { transition: none !important; }
 
 /* Journal des finances (30/11/2026, version B) : lignes cliquables, panneau de
  * détail à droite (en bas de l'écran sous 1100 px). */

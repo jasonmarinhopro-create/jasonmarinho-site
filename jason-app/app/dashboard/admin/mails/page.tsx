@@ -18,10 +18,10 @@ export default async function MailsPage({ searchParams }: { searchParams?: { m?:
   ])
   const m = typeof searchParams?.m === 'string' ? searchParams.m.slice(0, 300) : null
   const branchees = new Map(mailAccounts(process.env).map(a => [a.id, a]))
-  // Jamais de mot de passe vers la page : adresse, couleur, état et signature seulement
+  // Jamais de mot de passe vers la page : adresse, couleur et état seulement
   const slots: SlotView[] = accountSlots(process.env).map(s => ({
     id: s.id, email: s.email, label: s.label, color: s.color, secret: s.secret,
-    connected: branchees.has(s.id), signature: branchees.get(s.id)?.signature ?? '',
+    connected: branchees.has(s.id),
   }))
   return (
     <div style={{ padding: '20px var(--dash-page-px) 48px' }}>

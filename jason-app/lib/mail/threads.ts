@@ -10,7 +10,7 @@ export interface EnvMsg {
   fromName: string | null; fromAddr: string | null
   to: string[]
   subject: string
-  seen: boolean; flagged: boolean; hasAtt: boolean; size: number; automated: boolean
+  seen: boolean; flagged: boolean; answered?: boolean; hasAtt: boolean; size: number; automated: boolean
   messageId: string | null; inReplyTo: string | null; references: string[]
 }
 
@@ -27,6 +27,10 @@ export interface Conversation {
   flagged: boolean
   hasAtt: boolean
   automated: boolean
+  /** Ma dernière réponse à cette personne dans un autre échange (autre objet) */
+  moiAilleurs?: string | null
+  /** Dernier message reçu marqué « répondu » (webmail, ou « J'ai déjà répondu ») */
+  dejaRepondu?: boolean
 }
 
 /** Objet sans « Re: », « Tr: », « Fwd: », pour rapprocher les messages d'un même échange. */
@@ -103,14 +107,19 @@ export function buildConversations(input: EnvMsg[], mineList: string[]): Convers
       flagged: msgs.some(m => m.flagged),
       hasAtt: msgs.some(m => m.hasAtt),
       automated: received.length > 0 && received.every(m => m.automated),
+      dejaRepondu: !!lastIn?.answered,
     })
   }
+  // Répondu à la même personne dans un autre échange (nouvel objet) : ça compte
+  const ecrit = new Map<string, string>()
+  for (const c of out) for (const m of c.msgs) if (m.box === 'sent' && m.date) for (const t of m.to) if (m.date > (ecrit.get(t) ?? '')) ecrit.set(t, m.date)
+  for (const c of out) c.moiAilleurs = (c.other.address && ecrit.get(c.other.address)) || null
   return out.sort((a, b) => (b.lastDate ?? '').localeCompare(a.lastDate ?? ''))
 }
 
 export type ViewKey = 'repondre' | 'relancer' | 'attente' | 'tous' | 'pros' | 'membres' | 'liens' | 'auto' | 'suivis' | 'envoyes'
 
-export interface WhoLite { kind: 'pro' | 'membre' | 'lien' | 'inscrit'; myReplyAt?: string | null; stage?: string }
+export interface WhoLite { kind: 'pro' | 'membre' | 'lien' | 'inscrit' | 'partenaire'; myReplyAt?: string | null; stage?: string }
 
 /** Étapes où il n'y a plus rien à relancer ni à répondre d'urgence. */
 const CLOS = ['pas_interesse', 'desinscrit', 'invalide']
@@ -119,10 +128,9 @@ export const RELANCE_JOURS = 5
 
 /** Date de ma dernière réponse, dans la boîte ou ailleurs (Gmail, noté par la prospection). */
 export function maDerniereReponse(c: Conversation, who?: WhoLite): string | null {
-  const ici = c.lastFromMe ? c.lastDate : null
-  const ailleurs = who?.myReplyAt && (!c.lastInDate || at(who.myReplyAt) >= at(c.lastInDate)) ? who.myReplyAt : null
-  if (ici && ailleurs) return at(ici) > at(ailleurs) ? ici : ailleurs
-  return ici ?? ailleurs
+  const dates = [c.lastFromMe ? c.lastDate : null, who?.myReplyAt, c.moiAilleurs, c.dejaRepondu ? c.lastInDate : null]
+    .filter((d): d is string => !!d && (!c.lastInDate || at(d) >= at(c.lastInDate)))
+  return dates.length ? dates.reduce((a, b) => (at(b) > at(a) ? b : a)) : null
 }
 // Supabase écrit « +00:00 », les e-mails « Z » : comparer des instants, pas du texte
 const at = (iso: string) => new Date(iso).getTime()
@@ -148,11 +156,17 @@ export function inView(c: Conversation, view: ViewKey, who?: WhoLite, now = Date
     case 'tous': return !c.automated && received
     case 'pros': return !c.automated && (who?.kind === 'pro' || who?.kind === 'inscrit')
     case 'membres': return !c.automated && who?.kind === 'membre'
-    case 'liens': return !c.automated && who?.kind === 'lien'
+    case 'liens': return !c.automated && (who?.kind === 'lien' || who?.kind === 'partenaire')
     case 'auto': return c.automated
     case 'suivis': return c.flagged
     case 'envoyes': return c.msgs.some(m => m.box === 'sent')
   }
+}
+
+/** Une réponse déjà rédigée attend dans cette conversation (seulement les pros de la prospection qui m'ont écrit). */
+export function propositionPrete(c: Conversation, who?: WhoLite, now = Date.now()): 'reponse' | 'relance' | null {
+  if (who?.kind !== 'pro' || !['a_repondu', 'interesse'].includes(who.stage ?? '')) return null
+  return aRepondre(c, who) ? 'reponse' : inView(c, 'relancer', who, now) ? 'relance' : null
 }
 
 // ── Texte cité ───────────────────────────────────────────────────────────

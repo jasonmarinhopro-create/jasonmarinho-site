@@ -3,9 +3,10 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { normEmail } from './pure'
+import { partenaireDe } from './partenaires'
 
 export interface WhoTag {
-  kind: 'pro' | 'membre' | 'lien' | 'inscrit'
+  kind: 'pro' | 'membre' | 'lien' | 'inscrit' | 'partenaire'
   label: string
   contactId?: string
   stage?: string
@@ -27,12 +28,18 @@ export async function whoIs(db: SupabaseClient, emails: string[]): Promise<Recor
   const list = [...new Set(emails.map(normEmail).filter(e => e.includes('@')))].slice(0, 300)
   const out: Record<string, WhoTag> = {}
   if (!list.length) return out
-  const [contacts, profiles, photos, menage] = await Promise.all([
+  const [contacts, profiles, photos, menage, cibles] = await Promise.all([
     db.from('outreach_contacts').select('id, email_norm, audience, stage, prenom, ville, tags, reply_subject, last_contacted_at, my_reply_at').in('email_norm', list),
     db.from('profiles').select('email').in('email', list),
     db.from('photographers').select('email, ville').in('email', list),
     db.from('cleaners').select('email, ville').in('email', list),
+    db.from('backlink_cibles').select('nom, domaine').limit(500),
   ])
+  // Affiliation et sites des liens, reconnus à leur nom de domaine
+  for (const e of list) {
+    const nom = partenaireDe(e, (cibles.data ?? []) as Array<{ nom: string; domaine: string }>)
+    if (nom) out[e] = { kind: 'partenaire', label: `Partenaire · ${nom}` }
+  }
   for (const r of (profiles.data ?? []) as Array<{ email: string | null }>) {
     if (r.email) out[normEmail(r.email)] = { kind: 'membre', label: 'Membre' }
   }

@@ -5,14 +5,14 @@
 // les vrais serveurs. Les e-mails sont montrés en conversations, classées toutes
 // seules (à répondre, à relancer, pros, membres, sites partenaires, notifications).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowBendUpLeft, ArrowClockwise, ArrowUUpLeft, Bell, Broom, ClockCountdown, EnvelopeSimple, Handshake, HourglassMedium, House, LinkSimple, MagnifyingGlass, Paperclip, PaperPlaneTilt, PencilSimple, Star, Trash, Tray, WarningCircle, X } from '@phosphor-icons/react/dist/ssr'
+import { ArrowBendUpLeft, ArrowClockwise, ArrowUUpLeft, Bell, Broom, ClockCountdown, EnvelopeSimple, Handshake, HourglassMedium, House, Lightning, LinkSimple, MagnifyingGlass, Paperclip, PaperPlaneTilt, PencilSimple, Star, Trash, Tray, WarningCircle, X } from '@phosphor-icons/react/dist/ssr'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import Link from 'next/link'
 import RelativeTime from '@/components/ui/RelativeTime'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { cardTitle } from '@/lib/ui/surface'
 import { defaultFrom, humanSize, lignesTri, quoteText, replySubject, type MailAccountId } from '@/lib/mail/pure'
-import { aRepondre, htmlToText, inView, maDerniereReponse, type Conversation, type EnvMsg, type ViewKey } from '@/lib/mail/threads'
+import { aRepondre, htmlToText, inView, maDerniereReponse, propositionPrete, type Conversation, type EnvMsg, type ViewKey } from '@/lib/mail/threads'
 import type { Quota, TriBoite } from '@/lib/mail/imap'
 import type { WhoTag } from '@/lib/mail/contacts'
 import { changeStage, marquerRepondu } from '../prospection/actions'
@@ -33,7 +33,7 @@ const GROUPES: Array<{ titre: string; items: Array<{ key: Menu; label: string; I
     { key: 'tous', label: 'Toutes les conversations', Icon: Tray, aide: 'Tout, sauf les notifications.' },
     { key: 'pros', label: 'Pros', Icon: Handshake, aide: 'Photographes, ménage, dépannage.' },
     { key: 'membres', label: 'Membres', Icon: House, aide: 'Les personnes qui ont un compte Guidhôte.' },
-    { key: 'liens', label: 'Sites partenaires', Icon: LinkSimple, aide: 'Les sites contactés pour obtenir un lien.' },
+    { key: 'liens', label: 'Sites partenaires', Icon: LinkSimple, aide: 'Affiliation (Indy, Affilae…) et sites contactés pour un lien.' },
     { key: 'auto', label: 'Notifications', Icon: Bell, aide: 'Alertes, lettres et messages automatiques.' },
   ] },
   { titre: 'Autres', items: [
@@ -160,8 +160,6 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
 
   function fermer() { openId.current++; setSel(null); setNewOpen(false) }
 
-  const signature = (acc: MailAccountId | '') => { const x = acc ? slotOf(acc)?.signature : ''; return x ? `\n\n${x}` : '' }
-
   function ecrire(mode: 'reply' | 'forward', suggere = false) {
     if (!opened || !sel) return
     const mine = new Set(slots.map(x => x.email.toLowerCase()))
@@ -176,7 +174,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
     setDrafts(all => ({ ...all, [sel.key]: {
       mode, from, to: mode === 'reply' ? to ?? '' : '', cc: '', showCc: false,
       subject: replySubject(ref.subject, mode),
-      text: `${prop?.texte ?? ''}${signature(from)}`,
+      text: prop?.texte ?? '', withSig: true,
       quote: texte ? quoteText(texte, ref.box === 'sent' ? 'Jason Marinho' : (ref.from.name || ref.from.address || 'Votre correspondant'), ref.date) : null, withQuote: true,
       inReplyTo: mode === 'reply' ? ref.messageId : null,
       references: mode === 'reply' ? ref.references : [],
@@ -188,28 +186,23 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
   function nouveau() {
     const from = (scope !== 'all' && slotOf(scope)?.connected ? scope : connected[0]?.id) ?? ''
     openId.current++; setSel(null); setNewOpen(true); setToast(null)
-    setDrafts(all => (all.nouveau ? all : { ...all, nouveau: { mode: 'new', from, to: '', cc: '', showCc: false, subject: '', text: signature(from), quote: null, withQuote: false, inReplyTo: null, references: [], forward: null, files: [], suggested: false } }))
+    setDrafts(all => (all.nouveau ? all : { ...all, nouveau: { mode: 'new', from, to: '', cc: '', showCc: false, subject: '', text: '', withSig: true, quote: null, withQuote: false, inReplyTo: null, references: [], forward: null, files: [], suggested: false } }))
   }
 
   function changeFrom(next: MailAccountId) {
-    setDraft(d => {
-      if (!d) return d
-      const oldSig = d.from ? slotOf(d.from)?.signature : ''
-      const newSig = slotOf(next)?.signature ?? ''
-      return { ...d, from: next, text: oldSig && newSig && d.text.includes(oldSig) ? d.text.replace(oldSig, newSig) : d.text }
-    })
+    setDraft(d => (d ? { ...d, from: next } : d))
   }
 
   async function send() {
     if (!draft || !draftKey || sending) return
     if (!draft.from) { setToast({ ok: false, text: 'Choisis l\'adresse d\'envoi.' }); return }
-    const sig = slotOf(draft.from)?.signature ?? ''
-    if (!draft.text.replace(sig, '').trim() && draft.mode !== 'forward') { setToast({ ok: false, text: 'Ton message est vide.' }); return }
+    if (!draft.text.trim() && draft.mode !== 'forward') { setToast({ ok: false, text: 'Ton message est vide.' }); return }
     setSending(true); setToast(null)
     const from = draft.from, cle = draftKey
-    const text = draft.quote && draft.withQuote ? `${draft.text.trimEnd()}\n\n${draft.quote}` : draft.text
     const fd = new FormData()
-    fd.set('from', from); fd.set('to', draft.to); fd.set('cc', draft.cc); fd.set('subject', draft.subject); fd.set('text', text)
+    fd.set('from', from); fd.set('to', draft.to); fd.set('cc', draft.cc); fd.set('subject', draft.subject); fd.set('text', draft.text)
+    if (draft.withSig) fd.set('signature', '1')
+    if (draft.quote && draft.withQuote) fd.set('quote', draft.quote)
     if (draft.inReplyTo) fd.set('inReplyTo', draft.inReplyTo)
     if (draft.references.length) fd.set('references', draft.references.join(' '))
     if (draft.forward) fd.set('forward', draft.forward)
@@ -273,8 +266,17 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
     }
     if (kind === 'dejaRepondu') {
       const w = whoOf(c), adr = c.other.address
-      if (!w?.contactId || !adr) return
       const now = new Date().toISOString()
+      if (!w?.contactId || !adr) {
+        // Pas un pro de la prospection : le dernier message reçu est marqué « répondu » dans la boîte
+        const last = [...c.msgs].reverse().find(m => m.box === 'in' && m.uid > 0)
+        if (!last) return
+        const maj = (x: Conversation) => (x.key === c.key ? { ...x, dejaRepondu: true } : x)
+        setSel(maj(c)); setConvs(p => p.map(maj)); setToast({ ok: true, text: 'Noté : tu as déjà répondu.' })
+        const r = await flagMails(last.acc, last.path, [last.uid], 'answered', true)
+        if (!r.ok) { setConvs(avant); setSel(c); setToast({ ok: false, text: r.error }) }
+        return
+      }
       setWho(p => ({ ...p, [adr]: { ...w, myReplyAt: now } }))
       setToast({ ok: true, text: 'Noté : tu as déjà répondu.' })
       const r = await marquerRepondu(w.contactId)
@@ -350,7 +352,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
             <h1 style={s.h1}>Mails</h1>
             <p style={s.sub}>{resume}</p>
           </div>
-          <form onSubmit={e => { e.preventDefault(); setQ(qInput.trim()); setSel(null) }} style={{ ...s.search, flex: '1 1 280px', maxWidth: 620 }}>
+          <form onSubmit={e => { e.preventDefault(); setQ(qInput.trim()); setSel(null) }} className="mails-search" style={{ ...s.search, flex: '1 1 280px', maxWidth: 620 }}>
             <MagnifyingGlass size={16} color="var(--text-3)" />
             <input value={qInput} onChange={e => setQInput(e.target.value)} placeholder="Chercher un nom, une adresse, un mot" aria-label="Chercher dans les e-mails" style={s.searchIn} />
             {qInput && <button type="button" aria-label="Effacer" onClick={() => { setQInput(''); setQ('') }} style={s.iconBtn}><X size={14} /></button>}
@@ -444,6 +446,11 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
               <EnvelopeSimple size={30} color="var(--text-3)" />
               <b style={{ color: 'var(--text)', fontSize: 14 }}>Aucune conversation ouverte</b>
               <span>Choisis-en une dans la liste.</span>
+              <ul style={{ margin: '14px 0 0', padding: 0, listStyle: 'none', display: 'grid', gap: 10, maxWidth: 400, textAlign: 'left', fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' }}>
+                {([[ArrowBendUpLeft, 'À répondre', 'la personne a écrit en dernier et je ne trouve aucune réponse de toi.'], [ClockCountdown, 'À relancer', 'tu as répondu il y a 5 jours ou plus, sans nouvelles.'], [Lightning, 'Réponse prête', 'pour un pro de la prospection qui t\'a écrit, un texte t\'attend en bas de la conversation. Rien ne part sans toi.']] as const).map(([I, t, d]) => (
+                  <li key={t} style={{ display: 'flex', gap: 10 }}><I size={16} weight="bold" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} /><span><b style={{ color: 'var(--text)' }}>{t}</b> : {d}</span></li>
+                ))}
+              </ul>
             </div>
           )}
           {newOpen && draft && (
@@ -456,7 +463,7 @@ export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = f
             </div>
           )}
           {sel && !newOpen && (
-            <ThreadReader key={sel.key} conv={sel} o={opened} opening={opening} error={openErr} slots={slots} toAnswer={aRepondre(sel, whoOf(sel))} inTrash={box !== 'main'} composer={composer}
+            <ThreadReader key={sel.key} conv={sel} o={opened} opening={opening} error={openErr} slots={slots} toAnswer={aRepondre(sel, whoOf(sel))} etat={box === 'main' ? etatDe(sel, whoOf(sel)) : null} inTrash={box !== 'main'} composer={composer}
               onReply={() => ecrire('reply')} onForward={() => ecrire('forward')} onSuggest={() => ecrire('reply', true)} act={act} onStage={changerEtape} onBack={fermer} />
           )}
         </div>
@@ -531,16 +538,36 @@ function Branchement({ slots, compact }: { slots: SlotView[]; compact?: boolean 
   )
 }
 
+const age = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400_000)
+
+/** Où en est cette conversation, en une phrase. */
+function etatDe(c: Conversation, w?: WhoTag): string | null {
+  if (c.automated) return null
+  if (aRepondre(c, w)) return `À toi de répondre : dernier message reçu ${quandPhrase(c.lastInDate)}.`
+  const moi = maDerniereReponse(c, w)
+  if (!moi) return null
+  const ici = c.lastFromMe && c.lastDate === moi
+  const marque = c.dejaRepondu && moi === c.lastInDate
+  if (marque) return 'Marquée comme déjà répondue.'
+  return `Tu as répondu ${quandPhrase(moi)}${ici ? '' : ' dans un autre échange'}.${inView(c, 'relancer', w) ? ' Sans nouvelles depuis : tu peux relancer.' : ''}`
+}
+const quandPhrase = (iso: string | null) => {
+  if (!iso) return ''
+  const n = quand(iso)
+  return n.includes(':') ? `aujourd'hui à ${n}` : n === 'Hier' ? 'hier' : `le ${new Date(iso).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`
+}
+
 /** Une conversation dans la liste : qui, sujet, où on en est. */
 function Ligne({ c, w, on, menu, brouillon, slot, onOpen }: { c: Conversation; w?: WhoTag; on: boolean; menu: Menu; brouillon: boolean; slot?: SlotView; onOpen: () => void }) {
   const gras = c.unread > 0
   const moi = maDerniereReponse(c, w)
-  const jours = moi ? Math.floor((Date.now() - new Date(moi).getTime()) / 86400_000) : null
-  const etat = c.automated ? null : aRepondre(c, w) ? 'À répondre' : jours !== null && inView(c, 'relancer', w) ? `Sans nouvelles depuis ${jours} j` : jours !== null ? 'Tu as répondu' : null
-  const chaud = etat && (etat === 'À répondre' || etat.startsWith('Sans'))
+  const depuis = moi ? age(moi) : null
+  const aMoi = aRepondre(c, w)
+  const etat = c.automated ? null : aMoi ? `Attend ta réponse${c.lastInDate && age(c.lastInDate) ? ` depuis ${age(c.lastInDate)} j` : ''}` : depuis !== null && inView(c, 'relancer', w) ? `Sans nouvelles depuis ${depuis} j` : depuis !== null ? 'Tu as répondu' : null
+  const prete = menu === 'junk' || menu === 'trash' ? null : propositionPrete(c, w)
   return (
     <button type="button" className="mails-row" onClick={onOpen} style={{ ...s.row, padding: '12px 14px', ...(on ? s.rowOn : {}) }}>
-      <span style={{ ...s.av, background: c.automated ? '#b9c4bd' : w?.kind === 'membre' ? 'var(--accent-text)' : w ? '#6E5446' : '#8a9a8f' }}>{initiales(c.other.name, c.other.address)}</span>
+      <span style={{ ...s.av, background: c.automated ? '#b9c4bd' : w?.kind === 'membre' ? '#004C3F' : w ? '#6E5446' : '#8a9a8f' }}>{initiales(c.other.name, c.other.address)}</span>
       <span style={{ minWidth: 0, flex: 1 }}>
         <span style={s.r1}>
           <span style={{ display: 'flex', gap: 6, alignItems: 'baseline', minWidth: 0 }}>
@@ -556,7 +583,8 @@ function Ligne({ c, w, on, menu, brouillon, slot, onOpen }: { c: Conversation; w
         </span>
         <span style={{ ...s.tags, marginTop: 6 }}>
           {brouillon && <span style={{ ...s.tg, color: '#B3412E' }}>Brouillon</span>}
-          {etat && !(menu === 'repondre' && etat === 'À répondre') && <span style={chaud ? s.tgY : s.tg}>{etat}</span>}
+          {prete && <span style={{ ...s.tgG, gap: 4 }}><Lightning size={11} weight="fill" />{prete === 'relance' ? 'Relance prête' : 'Réponse prête'}</span>}
+          {etat && <span style={{ ...s.tg, ...(aMoi ? { color: 'var(--text)' } : {}) }}>{etat}</span>}
           {w && <span style={s.tgG}>{w.label}</span>}
           {w?.stage && w.kind !== 'membre' && ['interesse', 'pas_interesse', 'inscrit', 'client', 'desinscrit'].includes(w.stage) && <span style={s.tg}>{STAGE[w.stage]}</span>}
           {slot && <i title={slot.email} style={{ ...s.dot, background: slot.color, margin: 0, alignSelf: 'center' }} />}

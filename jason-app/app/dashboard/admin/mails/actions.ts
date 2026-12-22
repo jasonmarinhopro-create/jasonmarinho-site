@@ -111,11 +111,11 @@ export async function openConversation(input: { acc: string; address: string | n
   })
 }
 
-export async function flagMails(acc: string, path: string, uids: number[], flag: 'seen' | 'flagged', on: boolean): Promise<Res<null>> {
+export async function flagMails(acc: string, path: string, uids: number[], flag: 'seen' | 'flagged' | 'answered', on: boolean): Promise<Res<null>> {
   return wrap(async () => {
     await requireAdmin()
     if (!accOk(acc)) throw new Error('Boîte inconnue.')
-    await setFlag(acc, cleanPath(path), cleanUids(uids), flag === 'seen' ? '\\Seen' : '\\Flagged', !!on)
+    await setFlag(acc, cleanPath(path), cleanUids(uids), flag === 'seen' ? '\\Seen' : flag === 'answered' ? '\\Answered' : '\\Flagged', !!on)
     return null
   })
 }

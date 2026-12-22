@@ -25,6 +25,8 @@ export const CSS = `
 .mails-boxes{padding:12px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
 .mails-list{overflow-y:auto}
 .mails-read{display:flex;flex-direction:column}
+.mails-search{transition:background-color .15s}
+.mails-search:focus-within{background:var(--panel-bg,#fff)!important}
 .mails-row:hover{background:var(--bg)!important}
 .mails-show-m{display:none}
 .mails-show-t{display:none!important}
@@ -56,7 +58,7 @@ const btnBase: CSSProperties = { display: 'inline-flex', alignItems: 'center', g
 
 export const s: Record<string, CSSProperties> = {
   count: { fontSize: 11.5, fontWeight: 800, padding: '1px 8px', borderRadius: 999, background: 'var(--bg)', color: 'var(--text-3)', flexShrink: 0 },
-  countOn: { fontSize: 11.5, fontWeight: 800, padding: '1px 8px', borderRadius: 999, background: '#F2BE3D', color: '#3d2f05', flexShrink: 0 },
+  countOn: { fontSize: 11.5, fontWeight: 800, padding: '1px 8px', borderRadius: 999, background: 'var(--accent-text)', color: 'var(--bg)', flexShrink: 0 },
   head: { padding: '14px 20px 12px', borderBottom: '1px solid var(--line-soft)' },
   flow: { flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 20px 18px', background: 'var(--frame-bg, var(--bg))', display: 'flex', flexDirection: 'column', gap: 8 },
   bubble: { border: '1px solid var(--line-soft)', borderRadius: 14, background: 'var(--panel-bg, #fff)', minWidth: 0 },
@@ -65,7 +67,7 @@ export const s: Record<string, CSSProperties> = {
   bubbleBody: { padding: '2px 14px 14px' },
   toast: { position: 'fixed', left: '50%', bottom: 24, transform: 'translateX(-50%)', zIndex: 120, margin: 0, maxWidth: 'calc(100vw - 32px)', padding: '12px 18px', background: 'var(--panel-bg, #fff)', border: '1px solid var(--accent-border)', boxShadow: '0 10px 30px rgba(0,0,0,.16)' },
   mini: { ...chipBase, padding: '3px 10px', fontSize: 11.5, gap: 4, background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--line-soft)' },
-  prop: { display: 'flex', gap: 8, width: '100%', padding: '9px 14px', marginBottom: 10, borderRadius: 12, border: '1px solid rgba(242,190,61,.45)', background: 'rgba(242,190,61,.12)', fontFamily: 'inherit', fontSize: 13, lineHeight: 1.45, color: 'var(--text-2)', textAlign: 'left', cursor: 'pointer' },
+  prop: { display: 'flex', gap: 8, width: '100%', padding: '9px 14px', marginBottom: 10, borderRadius: 12, border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', fontFamily: 'inherit', fontSize: 13, lineHeight: 1.45, color: 'var(--text-2)', textAlign: 'left', cursor: 'pointer' },
   older: { alignSelf: 'center', ...chipBase, background: 'var(--panel-bg, #fff)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
   foot: { borderTop: '1px solid var(--line-soft)', padding: '12px 20px', background: 'var(--panel-bg, #fff)' },
   fakeInput: { flex: '1 1 150px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, padding: '11px 16px', borderRadius: 999, border: '1px solid var(--accent-border)', background: 'var(--bg)', color: 'var(--text-3)', fontSize: 14, fontFamily: 'inherit', cursor: 'text', textAlign: 'left' },
@@ -74,7 +76,7 @@ export const s: Record<string, CSSProperties> = {
   sub: { margin: '4px 0 0', fontSize: 14, color: 'var(--text-2)' },
   top: { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'space-between', alignItems: 'flex-start' },
   btn: { ...btnBase, border: '1px solid var(--accent-border)', background: 'var(--surface)', color: 'var(--accent-text)' },
-  btnP: { ...btnBase, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: '#fff' },
+  btnP: { ...btnBase, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)' },
   sep: { height: 1, background: 'var(--line-soft)', margin: '12px 8px 4px' },
   listHead: { position: 'sticky', top: 0, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '12px 16px', background: 'var(--panel-bg, #fff)', borderBottom: '1px solid var(--line-soft)' },
   emptyBox: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', margin: 16, padding: '26px 18px', borderRadius: 14, border: '1px dashed var(--line-soft)', background: 'var(--bg)', fontSize: 13, color: 'var(--text-3)', lineHeight: 1.45 },
@@ -103,7 +105,6 @@ export const s: Record<string, CSSProperties> = {
   tags: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 7 },
   tg: tagBase,
   tgG: { ...tagBase, background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
-  tgY: { ...tagBase, background: 'rgba(242,190,61,.18)', color: '#7A5A0A', border: '1px solid rgba(242,190,61,.4)' },
   errBox: { margin: 12, padding: '10px 12px', borderRadius: 12, background: 'rgba(179,65,46,.08)', color: '#8E3324', fontSize: 13 },
   okBox: { margin: '0 0 12px', padding: '10px 12px', borderRadius: 12, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13, fontWeight: 600 },
   att: { display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 },
@@ -115,9 +116,10 @@ export const s: Record<string, CSSProperties> = {
   field: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderBottom: '1px solid var(--line-soft)' },
   fieldL: { fontSize: 13, color: 'var(--text-3)', width: 44, flexShrink: 0 },
   fieldIn: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, fontFamily: 'inherit', color: 'var(--text)' },
-  sugg: { padding: '8px 14px 0', fontSize: 12, fontWeight: 700, color: '#7A5A0A' },
+  sugg: { padding: '8px 14px 0', fontSize: 12, fontWeight: 700, color: 'var(--accent-text)' },
+  sig: { margin: '0 14px 12px', padding: '0 14px 12px', borderRadius: 12, background: '#fff', border: '1px solid var(--line-soft)' },
   ta: { display: 'block', width: '100%', border: 'none', outline: 'none', resize: 'vertical', padding: '12px 14px', fontSize: 14, lineHeight: 1.55, fontFamily: 'inherit', color: 'var(--text)', background: 'transparent', minHeight: 130 },
-  cb: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--line-soft)', background: 'var(--bg)' },
+  cb: { position: 'sticky', bottom: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--line-soft)', background: 'var(--bg)' },
   cols2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 10 },
   cs: { fontSize: 13, color: 'var(--text-2)', margin: '4px 0 14px', lineHeight: 1.5 },
   small: { fontSize: 13, color: 'var(--text-3)', margin: '6px 0' },

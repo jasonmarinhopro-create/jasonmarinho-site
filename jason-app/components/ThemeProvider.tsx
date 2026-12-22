@@ -8,8 +8,8 @@ type Theme = 'dark' | 'light' | 'amoled'
 
 interface ThemeCtx {
   theme: Theme
-  /** Bascule clair ↔ sombre */
-  toggleTheme: () => void
+  /** Bascule clair ↔ sombre ; avec le clic, le thème se propage depuis le bouton */
+  toggleTheme: (e?: React.MouseEvent<HTMLElement>) => void
   /** Setter direct pour les UI qui exposent les 3 options */
   setTheme: (t: Theme) => void
 }
@@ -29,7 +29,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (stored === 'light' || stored === 'dark' || stored === 'amoled') setThemeState(stored)
   }, [])
 
-  function applyTheme(next: Theme) {
+  function applyTheme(next: Theme, depuis?: HTMLElement) {
     setThemeState(next)
     const root = document.documentElement
     // Barre d'état du téléphone : même couleur que le fond de la page
@@ -41,9 +41,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     // bloc (View Transitions) quand le navigateur sait le faire ; sinon,
     // ancien fondu des couleurs (html.theme-switching, globals.css).
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<unknown> } }
     if (doc.startViewTransition && !reduce) {
-      doc.startViewTransition(() => { root.setAttribute('data-theme', next) })
+      if (depuis) {
+        // Cercle qui part du centre du bouton jusqu'au coin le plus éloigné
+        const r = depuis.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
+        root.style.setProperty('--tx', `${x}px`)
+        root.style.setProperty('--ty', `${y}px`)
+        root.style.setProperty('--tr', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`)
+        root.classList.add('theme-reveal')
+      }
+      const t = doc.startViewTransition(() => { root.setAttribute('data-theme', next) })
+      const fin = () => root.classList.remove('theme-reveal')
+      t.finished.then(fin, fin)
       return
     }
     root.classList.add('theme-switching')
@@ -51,15 +61,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.setTimeout(() => root.classList.remove('theme-switching'), 300)
   }
 
-  function toggleTheme() {
+  function toggleTheme(e?: React.MouseEvent<HTMLElement>) {
     // Deux modes proposés : clair ↔ sombre. AMOLED (noir pur) reste pris en
     // charge pour les comptes qui l'avaient déjà, mais n'est plus dans le
     // cycle : quasi identique au sombre, il rendait le bouton confus.
-    applyTheme(theme === 'light' ? 'dark' : 'light')
+    applyTheme(theme === 'light' ? 'dark' : 'light', e?.currentTarget.querySelector<HTMLElement>('.jm-more-sw') ?? e?.currentTarget)
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: applyTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: t => applyTheme(t) }}>
       {children}
     </ThemeContext.Provider>
   )
