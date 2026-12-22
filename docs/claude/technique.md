@@ -659,3 +659,12 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - **Menu (admins)** : la pastille du QG (`getQgCount`, jusqu'à ~20 lectures quand son cache de 30 min expire) attendait la fin du menu ; elle part dès le début de `MenuLiveLoader`. Rien de changé pour les membres (déjà une seule lecture `menu_state`).
 - **Santé** : les 58 sondes de migrations (une lecture chacune, à chaque expiration du cache d'une heure) passent en une lecture : fonction `sante_colonnes_absentes(jsonb)` (migration `20261215_218`, service_role seulement), repli sonde par sonde si elle manque.
 - **Visibilité** : 6 lectures Google en même temps sans jeton en mémoire relisaient chacune `google_oauth_tokens` et redemandaient un jeton : une seule demande partagée (`getAccessToken`).
+
+## E-mails de guidhote.fr chez OVH (22/12/2026)
+
+- **Une seule boîte** : contact@guidhote.fr, Zimbra Starter offerte avec le domaine (1 emplacement gratuit par domaine ; celui de guidehote.fr reste vide exprès). Mot de passe connu de Jason seul.
+- **Redirections** (offre « redirect » de chaque domaine, API v1 `/email/domain/{d}/redirection`) : jason@, notifications@, contrats@, noreply@guidhote.fr et contact@, jason@guidehote.fr → contact@guidhote.fr. Une redirection et une boîte ne peuvent pas porter la même adresse (création de la boîte refusée tant que la redirection existait).
+- **DNS** (zone OVH lue le 22/12) : MX mx0-3.mail.ovh.net, SPF `include:mx.ovh.com`, DKIM OVH (ovhmo-selector-1/2), Resend (`resend._domainkey`, sous-domaine `send`), Brevo (brevo1/2), DMARC p=none. Rien à changer.
+- **Outil** : workflow « OVH : e-mails » (`.github/workflows/ovh-mails.yml`, à la main, environnement `guidhote` où sont `OVH_APPLICATION_KEY/_SECRET/OVH_CONSUMER_KEY`, droits `/email/*` et `/domain/*` seulement) et `scripts/ovh/mails.py` : `etat` (lecture seule) ou `appel` (méthode, chemin, corps JSON lus dans l'événement, pas en variables, pour rester hors du journal public ; adresses extérieures masquées). La nouvelle Zimbra est sur l'API v2 (`/v2/zimbra/*`), non accordée à ces clés : nouveau jeton à créer si on doit toucher à la boîte elle-même (alias, transfert).
+- **Gmail** arrête « Consulter d'autres comptes » (POP) au plus tard en janvier 2027 : jason@jasonmarinho.com (Hostinger) ne sera plus relevé dans le Gmail de Jason. Prévu : onglet « Mails » dans l'admin (IMAP des boîtes OVH et Hostinger), maquette d'abord. jasonmarinho.com reste chez Hostinger pour la prospection.
+- Dossier pour Jason : « Mes e-mails Guidhôte chez OVH » (Claude Docs).
