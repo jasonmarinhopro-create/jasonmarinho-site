@@ -9,7 +9,7 @@ import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccoun
 export { isAccountFor }
 import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
-import { uploadYouTubeShort, refreshYouTubeToken, getYouTubeStats } from '@/lib/social/youtube'
+import { uploadYouTubeShort, refreshYouTubeToken, getYouTubeStats, sendToMakeYouTube } from '@/lib/social/youtube'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
 
@@ -58,7 +58,9 @@ export async function dispatchPost(postId: string): Promise<void> {
     }
     // Les stories passent par le compte du réseau (facebook_story → facebook)
     const network = storyNetwork(target.platform) ?? target.platform
-    const account = (accounts ?? []).find(a => isAccountFor(a, network))
+    // YouTube par Make (22/12/2026) : pas de compte dans social_accounts, Make tient la connexion
+    const viaMake = target.platform === 'youtube' && !!process.env.MAKE_YOUTUBE_WEBHOOK
+    const account = viaMake ? { id: 'make', platform: 'youtube', external_account_id: 'make', access_token: '' } as unknown as NonNullable<typeof accounts>[number] : (accounts ?? []).find(a => isAccountFor(a, network))
     if (!account) {
       const { error: writeErr } = await db.from('social_post_targets')
         .update({ status: 'failed', error: 'Aucun compte connecté pour cette plateforme' })
@@ -67,7 +69,7 @@ export async function dispatchPost(postId: string): Promise<void> {
       return false
     }
     try {
-      const accessToken = decryptToken(account.access_token)
+      const accessToken = viaMake ? '' : decryptToken(account.access_token)
       const content = {
         body: (target.body_override as string | null) || (post.body as string),
         mediaUrls: (post.media_urls ?? []) as string[],
@@ -85,7 +87,9 @@ export async function dispatchPost(postId: string): Promise<void> {
         // Short : la vidéo verticale du Reel (body_override : titre et description)
         const video = content.mediaUrls.find(u => /\.mp4(\?|$)/i.test(u))
         if (!video) throw new Error('YouTube : pas de vidéo dans ce post')
-        externalId = await uploadYouTubeShort(await youtubeToken(db, account), video, content.body)
+        externalId = viaMake
+          ? await sendToMakeYouTube(process.env.MAKE_YOUTUBE_WEBHOOK!, video, content.body)
+          : await uploadYouTubeShort(await youtubeToken(db, account), video, content.body)
       } else if (target.platform === 'instagram') {
         externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
       } else if (storyNetwork(target.platform)) {

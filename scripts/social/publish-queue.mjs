@@ -69,7 +69,7 @@ async function rest(pathq, init = {}) {
 // adresse. À la même adresse, navigateurs et réseaux gardaient l'ancienne image
 // en cache (cache-control d'un an), Jason voyait encore l'ancien surlignage.
 const RUN = Date.now().toString(36)
-// Shorts YouTube : à passer à true une fois l'audit Google accepté (22/12/2026)
+// Shorts YouTube par Make (22/12/2026) : true une fois le scénario Make testé et le secret MAKE_YOUTUBE_WEBHOOK posé
 const YOUTUBE_ACTIF = false
 /** Cibles d'une publication ; sans la colonne options (migration 221 pas encore passée), sans elle. */
 async function insertTargets(rows) {
@@ -141,9 +141,9 @@ async function publishOne(file) {
   // YouTube (22/12/2026) : le Reel part aussi en Short sur la chaîne, si elle est connectée
   // En pause tant que Google n'a pas validé le projet (audit des services d'API YouTube) :
   // avant l'audit, les vidéos envoyées par l'API restent privées et verrouillées.
+  // Envoi par Make (la connexion YouTube est tenue par Make, pas dans social_accounts)
   if (spec.format === 'reel' && YOUTUBE_ACTIF) {
-    const yt = await rest('social_accounts?select=id&platform=eq.youtube&status=eq.active').catch(() => [])
-    if (yt.length) {
+    {
       const desc = [String(spec.legende).trim(), spec.lien ? `À lire : ${spec.lien}` : '', '#Shorts #locationcourteduree #airbnb'].filter(Boolean).join('\n\n')
       await insertTargets([{ post_id: post.id, platform: 'youtube', status: 'pending', body_override: desc, options: null }])
       await rest(`social_posts?id=eq.${post.id}`, { method: 'PATCH', body: JSON.stringify({ platforms: ['facebook', 'instagram', 'youtube'] }) }).catch(() => {})

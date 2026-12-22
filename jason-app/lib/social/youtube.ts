@@ -87,3 +87,23 @@ export async function getYouTubeStats(videoId: string, token: string): Promise<{
   const s = r.items?.[0]?.statistics
   return { likeCount: Number(s?.likeCount ?? 0), commentCount: Number(s?.commentCount ?? 0) }
 }
+
+/**
+ * Envoi par Make (22/12/2026) : l'application YouTube de Make est validée par
+ * Google, les Shorts sortent en public sans audit. Le scénario « Guidhôte :
+ * Short YouTube » reçoit l'adresse de la vidéo, la télécharge, l'envoie sur la
+ * chaîne et répond l'identifiant de la vidéo (ou « Accepted » si l'envoi dure).
+ */
+export async function sendToMakeYouTube(webhook: string, videoUrl: string, body: string): Promise<string> {
+  const { title, description } = youtubeMeta(body)
+  const res = await fetch(webhook, {
+    method: 'POST', cache: 'no-store',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ video_url: videoUrl, title, description, file_name: 'short.mp4' }),
+    signal: AbortSignal.timeout(170_000),
+  })
+  const text = await res.text()
+  if (!res.ok) throw new Error(`Make ${res.status} : ${text.slice(0, 200)}`)
+  try { const j = JSON.parse(text) as { id?: string }; if (j.id) return j.id } catch { /* « Accepted » : envoi en cours chez Make */ }
+  return 'make'
+}
