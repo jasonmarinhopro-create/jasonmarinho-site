@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-22 01:25 UTC.
+Mis à jour le 2026-12-22 02:05 UTC.
 
 - 2026-12-22 · photo · threads-boite-a-cles-ou-accueil · FB - · IG - · Threads pending · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
 - 2026-12-22 · stories (4 écrans) · stories-fiche-technique-logement · FB - · IG - · stories FB pending IG pending · « Stories : Une fuite pendant les fêtes : ton artisan trouve la vanne en combien de temps ? / Ce qu'elle doit di »
