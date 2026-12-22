@@ -2,14 +2,21 @@
 
 // Parties vivantes de l'Accueil des pros : vues jour par jour avec infobulle,
 // et lien de la fiche à copier ou envoyer.
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useCallback, useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { Copy, Check, WhatsappLogo, EnvelopeSimple, QrCode, Code, ArrowUpRight, Plus, PencilSimple } from '@phosphor-icons/react/dist/ssr'
 
 import type { BadgeMetier } from '@/lib/pros/badge'
 
 const BadgeDialog = dynamic(() => import('./BadgeDialog'), { ssr: false })
+const QrDialog = dynamic(() => import('./QrDialog'), { ssr: false })
+const WhatsappDialog = dynamic(() => import('./MessageDialog').then(m => m.WhatsappDialog), { ssr: false })
+const EmailDialog = dynamic(() => import('./MessageDialog').then(m => m.EmailDialog), { ssr: false })
+
+/** Ce qu'il faut pour présenter la fiche dans les fenêtres de partage */
+export interface PartagePro { metier: BadgeMetier; url: string; nom: string; ville: string | null; photo: string | null }
+type Fenetre = 'whatsapp' | 'email' | 'qr' | 'badge'
+const FENETRES: Fenetre[] = ['whatsapp', 'email', 'qr', 'badge']
 
 export function ViewsColumns({ days }: { days: Array<{ day: string; views: number }> }) {
   const [on, setOn] = useState<number | null>(null)
@@ -40,38 +47,24 @@ async function copyText(t: string) {
 }
 
 /** Lien de la fiche publique dans le bandeau de l'accueil (déplacé de Ma fiche) */
-export function FicheLink({ url, badge }: { url: string; badge: { metier: BadgeMetier; nom: string; site: string | null } | null }) {
+export function FicheLink({ pro, badge }: { pro: PartagePro; badge: { site: string | null } | null }) {
+  const { url } = pro
   const [copied, setCopied] = useState(false)
-  const [qr, setQr] = useState(false)
-  const [bdg, setBdg] = useState(false)
-  const box = useRef<HTMLDivElement>(null)
-  const code = useRef<{ download: (o: { name: string; extension: 'png' }) => Promise<void> } | null>(null)
-  const msg = `Voici ma fiche : ${url}`
-  // « Mets le badge sur ton site » (carte des premières demandes) mène à #badge
+  const [ouverte, setOuverte] = useState<Fenetre | null>(null)
+  // Les cartes de l'accueil ouvrent une fenêtre par l'adresse : #whatsapp, #badge…
   useEffect(() => {
-    const lire = () => { if (window.location.hash === '#badge') setBdg(true) }
+    const lire = () => {
+      const h = window.location.hash.slice(1) as Fenetre
+      if (FENETRES.includes(h)) setOuverte(h)
+    }
     lire()
     window.addEventListener('hashchange', lire)
     return () => window.removeEventListener('hashchange', lire)
   }, [])
-  const fermerBadge = useCallback(() => {
-    setBdg(false)
-    if (window.location.hash === '#badge') history.replaceState(history.state, '', window.location.pathname + window.location.search)
+  const fermer = useCallback(() => {
+    setOuverte(null)
+    if (FENETRES.includes(window.location.hash.slice(1) as Fenetre)) history.replaceState(history.state, '', window.location.pathname + window.location.search)
   }, [])
-  useEffect(() => {
-    if (!qr) return
-    let off = false
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setQr(false) }
-    window.addEventListener('keydown', esc)
-    import('qr-code-styling').then(({ default: QRCodeStyling }) => {
-      if (off || !box.current) return
-      const q = new QRCodeStyling({ width: 600, height: 600, data: url, margin: 8, dotsOptions: { color: '#003329', type: 'rounded' }, cornersSquareOptions: { color: '#003329' }, qrOptions: { errorCorrectionLevel: 'M' } })
-      box.current.innerHTML = ''
-      q.append(box.current)
-      code.current = q
-    })
-    return () => { off = true; window.removeEventListener('keydown', esc) }
-  }, [qr, url])
   return (
     <div className="pa-link" id="partager">
       <div className="pa-link-top"><span>Ta fiche publique</span><a href={url} target="_blank" rel="noopener noreferrer">Voir <ArrowUpRight size={12} weight="bold" /></a></div>
@@ -82,26 +75,15 @@ export function FicheLink({ url, badge }: { url: string; badge: { metier: BadgeM
         </button>
       </div>
       <div className="pa-minis">
-        <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={18} weight="bold" /> WhatsApp</a>
-        <a href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={18} weight="bold" /> E-mail</a>
-        <button type="button" onClick={() => setQr(true)}><QrCode size={18} weight="bold" /> QR code</button>
-        {badge && <button type="button" onClick={() => setBdg(true)}><Code size={18} weight="bold" /> Badge pour ton site</button>}
+        <button type="button" onClick={() => setOuverte('whatsapp')}><WhatsappLogo size={18} weight="bold" /> WhatsApp</button>
+        <button type="button" onClick={() => setOuverte('email')}><EnvelopeSimple size={18} weight="bold" /> E-mail</button>
+        <button type="button" onClick={() => setOuverte('qr')}><QrCode size={18} weight="bold" /> QR code</button>
+        {badge && <button type="button" onClick={() => setOuverte('badge')}><Code size={18} weight="bold" /> Badge pour ton site</button>}
       </div>
-      {bdg && badge && <BadgeDialog metier={badge.metier} ficheUrl={url} nom={badge.nom} site={badge.site} onClose={fermerBadge} />}
-      {qr && createPortal(
-        <div className="hh-modal" onClick={() => setQr(false)}>
-          <div className="pa-qrbox" role="dialog" aria-modal="true" aria-label="QR code de ma fiche" onClick={e => e.stopPropagation()}>
-            <h3>Mon QR code</h3>
-            <div ref={box} className="pa-qrimg" />
-            <p className="hh-small">Scanné avec un téléphone, il ouvre ta fiche.</p>
-            <div className="hh-actions">
-              <button type="button" className="hh-cta g" autoFocus onClick={() => code.current?.download({ name: 'qr-ma-fiche', extension: 'png' })}>Télécharger</button>
-              <button type="button" className="hh-cta l" onClick={() => setQr(false)}>Fermer</button>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+      {ouverte === 'whatsapp' && <WhatsappDialog pro={pro} onClose={fermer} />}
+      {ouverte === 'email' && <EmailDialog pro={pro} onClose={fermer} />}
+      {ouverte === 'qr' && <QrDialog pro={pro} onClose={fermer} />}
+      {ouverte === 'badge' && badge && <BadgeDialog metier={pro.metier} ficheUrl={url} nom={pro.nom} site={badge.site} onClose={fermer} />}
     </div>
   )
 }

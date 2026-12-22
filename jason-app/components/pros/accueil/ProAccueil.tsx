@@ -85,9 +85,10 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const firstPhoto = (Array.isArray(fiche.portfolio_photos) ? fiche.portfolio_photos.map(String) : []).find(x => !isLegacyPhoto(x))
   const photo = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
   const metierBadge = badgeMetier(m.slug === 'menage' ? 'ménage' : m.slug === 'depannage' ? 'dépannage' : 'photographe')
-  const badge = metierBadge && shareUrl && isFicheUrl(shareUrl)
-    ? { metier: metierBadge, nom: String(fiche.pseudo || fiche.full_name || '').trim(), site: siteHost(String(fiche.portfolio_url || fiche.site_url || '')) }
+  const partage = metierBadge && shareUrl
+    ? { metier: metierBadge, url: shareUrl, nom: String(fiche.pseudo || fiche.full_name || '').trim(), ville: ville || null, photo }
     : null
+  const badge = shareUrl && isFicheUrl(shareUrl) ? { site: siteHost(String(fiche.portfolio_url || fiche.site_url || '')) } : null
   const v = viewsWindow(views.daily)
   const vues14 = v.last7 + v.prev7
 
@@ -206,11 +207,11 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
               <span className="hh-tx">Publie dans les groupes Facebook<small>ton message est prêt à copier</small></span>
               <span className="hh-btn">Voir</span>
             </Link>
-            <Link href="#partager" prefetch={false} className="hh-row">
+            <a href={partage ? '#whatsapp' : '#partager'} className="hh-row">
               <span className="hh-ic">2</span>
               <span className="hh-tx">Envoie ta fiche aux hôtes que tu connais<small>WhatsApp, e-mail ou lien à copier</small></span>
-              <span className="hh-btn">Partager</span>
-            </Link>
+              <span className="hh-btn">Envoyer</span>
+            </a>
             {badge && (
               <a href="#badge" className="hh-row">
                 <span className="hh-ic">3</span>
@@ -353,8 +354,8 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
               {stats.map(st => <Link key={st.k} href={st.href} prefetch={false}><small>{st.k}</small><b>{st.v}</b><i>{st.s}</i></Link>)}
             </div>
           )}
-          {shareUrl
-            ? <FicheLink url={shareUrl} badge={badge} />
+          {partage
+            ? <FicheLink pro={partage} badge={badge} />
             : <div className="pa-link" id="partager"><div className="pa-link-top"><span>Ta fiche publique</span></div><p className="hh-lead" style={{ marginTop: 8, fontSize: 13 }}>Ton lien à partager apparaît ici dès que ta fiche est en ligne.</p></div>}
         </section>
 

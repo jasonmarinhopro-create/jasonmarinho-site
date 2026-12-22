@@ -59,7 +59,7 @@ export function StatsTeaserCard({ data, href }: { data: ProStatsData | null; hre
 // affiché, même à 0, pour que le pro voie que ses publications sont comptées.
 const SHORT: Record<string, string> = {
   interne: 'Annuaire', direct: 'Lien direct', google: 'Google', facebook: 'Facebook', instagram: 'Instagram',
-  'autre-reseau': 'Autres réseaux', 'e-mail': 'E-mail', ia: 'IA', 'autre-moteur': 'Autres moteurs', 'autre-site': 'Autres sites',
+  whatsapp: 'WhatsApp', qr: 'QR code', 'autre-reseau': 'Autres réseaux', 'e-mail': 'E-mail', ia: 'IA', 'autre-moteur': 'Autres moteurs', 'autre-site': 'Autres sites',
 }
 
 function Provenance({ sources }: { sources: Array<{ key: string; count: number }> }) {

@@ -36,7 +36,7 @@ export const CHANNEL_ORDER: ChannelKey[] = ['facebook', 'instagram', 'google', '
 
 const KIND_TO_CHANNEL: Record<SourceKind, ChannelKey> = {
   facebook: 'facebook', google: 'google', ia: 'ia', 'e-mail': 'email',
-  instagram: 'instagram', 'autre-reseau': 'autres', 'autre-site': 'autres', 'autre-moteur': 'autres',
+  instagram: 'instagram', whatsapp: 'autres', qr: 'autres', 'autre-reseau': 'autres', 'autre-site': 'autres', 'autre-moteur': 'autres',
   direct: 'direct', interne: 'direct',
 }
 
@@ -74,6 +74,8 @@ function sourceName(v: TrafficVisit, links: LinkMap): string {
   if (s.kind === 'google') return 'Google'
   if (s.kind === 'facebook') return 'Facebook'
   if (s.kind === 'instagram') return 'Instagram'
+  if (s.kind === 'whatsapp') return 'WhatsApp'
+  if (s.kind === 'qr') return 'QR code'
   if (s.kind === 'direct' || s.kind === 'interne') return 'Accès direct'
   if (s.kind === 'e-mail') return v.utm_source === 'prospection' ? 'E-mail de prospection' : 'E-mail'
   return (s.site ?? 'Autre site').replace(/^www\./, '')

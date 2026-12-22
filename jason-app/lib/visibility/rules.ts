@@ -346,7 +346,7 @@ export interface VisitRow {
 }
 
 export type SourceKind =
-  | 'google' | 'autre-moteur' | 'ia' | 'facebook' | 'instagram' | 'autre-reseau'
+  | 'google' | 'autre-moteur' | 'ia' | 'facebook' | 'instagram' | 'whatsapp' | 'autre-reseau' | 'qr'
   | 'e-mail' | 'direct' | 'interne' | 'autre-site'
 
 export const SOURCE_LABEL: Record<SourceKind, string> = {
@@ -355,9 +355,11 @@ export const SOURCE_LABEL: Record<SourceKind, string> = {
   ia: 'Envoyé par une IA',
   facebook: 'Depuis Facebook',
   instagram: 'Depuis Instagram',
+  whatsapp: 'Depuis WhatsApp',
   'autre-reseau': 'Autre réseau social',
+  qr: 'En scannant un QR code',
   'e-mail': 'Depuis un e-mail',
-  direct: 'Venus directement (lien partagé, favori, QR code)',
+  direct: 'Venus directement (lien partagé, favori)',
   interne: 'Depuis une autre page de guidhote.fr',
   'autre-site': 'Depuis un autre site',
 }
@@ -397,8 +399,11 @@ export function sourceOf(v: Pick<VisitRow, 'referrer' | 'utm_source' | 'utm_medi
   }
   if (src === 'facebook' || src === 'fb' || /(^|\.)facebook\.com$|(^|\.)fb\.com$|^m\.facebook\.com$|^l\.facebook\.com$|^lm\.facebook\.com$/.test(host)) return { kind: 'facebook', site: host || 'facebook.com', ai: null }
   if (src === 'instagram' || /(^|\.)instagram\.com$/.test(host)) return { kind: 'instagram', site: host || 'instagram.com', ai: null }
-  if (['linkedin', 'tiktok', 'pinterest', 'twitter', 'x', 'youtube', 'whatsapp'].includes(src) || /(^|\.)(linkedin\.com|lnkd\.in|tiktok\.com|pinterest\.[a-z.]+|twitter\.com|t\.co|x\.com|youtube\.com|whatsapp\.com)$/.test(host)) return { kind: 'autre-reseau', site: host || src, ai: null }
-  if (medium === 'email' || medium === 'e-mail' || src === 'prospection' || src === 'newsletter' || /mail\.|webmail|outlook\.live\.com$/.test(host)) return { kind: 'e-mail', site: host || src || null, ai: null }
+  // WhatsApp et QR code à part (22/12/2026) : liens des fenêtres de partage de l'Accueil des pros
+  if (src === 'whatsapp' || /(^|\.)whatsapp\.com$/.test(host)) return { kind: 'whatsapp', site: host || src, ai: null }
+  if (src === 'qr') return { kind: 'qr', site: null, ai: null }
+  if (['linkedin', 'tiktok', 'pinterest', 'twitter', 'x', 'youtube'].includes(src) || /(^|\.)(linkedin\.com|lnkd\.in|tiktok\.com|pinterest\.[a-z.]+|twitter\.com|t\.co|x\.com|youtube\.com)$/.test(host)) return { kind: 'autre-reseau', site: host || src, ai: null }
+  if (medium === 'email' || medium === 'e-mail' || ['prospection', 'newsletter', 'email', 'signature'].includes(src) || /mail\.|webmail|outlook\.live\.com$/.test(host)) return { kind: 'e-mail', site: host || src || null, ai: null }
   if (/(^|\.)google\.[a-z.]+$/.test(host) || src === 'google') return { kind: 'google', site: 'google', ai: null }
   if (/(^|\.)(bing\.com|duckduckgo\.com|qwant\.com|ecosia\.org|yahoo\.[a-z.]+|yandex\.[a-z.]+|search\.brave\.com|startpage\.com)$/.test(host)) return { kind: 'autre-moteur', site: host, ai: null }
   if (/(^|\.)(guidhote\.fr|jasonmarinho\.com)$/.test(host)) return { kind: 'interne', site: null, ai: null } // ancien-domaine
@@ -618,7 +623,7 @@ export function proTakeaways(i: ProTakeawayInput): Takeaway[] {
   } else if (i.googleQueries > 0 && i.googleFirstPage > 0) {
     out.push({ title: 'Google te met en avant', tone: 'ok', text: `Ta fiche sort en première page sur ${i.googleFirstPage} recherche${i.googleFirstPage > 1 ? 's' : ''}. Garde-la à jour : Google favorise les pages vivantes.` })
   }
-  if (i.visitors >= 5 && src('facebook') + src('instagram') + src('autre-reseau') === 0) {
+  if (i.visitors >= 5 && src('facebook') + src('instagram') + src('whatsapp') + src('autre-reseau') === 0) {
     out.push({ title: 'Les groupes Facebook d\'hôtes', tone: 'tip', text: 'Aucune visite ne vient encore des réseaux sociaux. Partage ta fiche dans les groupes d\'hôtes et de conciergeries de ta région : c\'est là qu\'ils cherchent un pro.' })
   }
   if (i.mobilePct !== null && i.mobilePct >= 50) {

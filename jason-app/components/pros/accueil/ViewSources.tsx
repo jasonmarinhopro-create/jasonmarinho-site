@@ -7,7 +7,7 @@ import type { ProMetier } from '@/lib/visibility/pro-stats'
 
 const LABEL: Record<string, string> = {
   interne: 'Annuaire Guidhôte', direct: 'Lien direct', google: 'Google', facebook: 'Facebook', instagram: 'Instagram',
-  'autre-reseau': 'Autres réseaux', 'e-mail': 'E-mail', ia: 'Assistants IA', 'autre-moteur': 'Autres moteurs', 'autre-site': 'Autres sites',
+  whatsapp: 'WhatsApp', qr: 'QR code', 'autre-reseau': 'Autres réseaux', 'e-mail': 'E-mail', ia: 'Assistants IA', 'autre-moteur': 'Autres moteurs', 'autre-site': 'Autres sites',
 }
 
 export function SourceBars({ sources }: { sources: Array<{ key: string; count: number }> }) {
