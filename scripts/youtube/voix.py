@@ -60,7 +60,10 @@ def main():
             if os.path.exists(perso):
                 x, s2 = sf.read(perso, dtype='float32')
                 x = x if x.ndim == 1 else x.mean(axis=1)
-                if s2 != sr: x = np.interp(np.arange(0, len(x), s2 / sr), np.arange(len(x)), x).astype(np.float32)
+                if s2 != sr:
+                    # Vrai filtre : une simple interpolation ajoutait un voile métallique dans les aigus (22/12/2026)
+                    from scipy.signal import resample_poly
+                    g = np.gcd(sr, s2); x = resample_poly(x, sr // g, s2 // g).astype(np.float32)
                 # Même niveau d'une phrase à l'autre (mesuré sur la parole, pas sur les silences)
                 parle = x[np.abs(x) > 0.02]
                 if len(parle): x = np.clip(x * (0.12 / np.sqrt((parle ** 2).mean())), -0.98, 0.98)

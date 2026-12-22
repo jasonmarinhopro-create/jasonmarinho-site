@@ -45,14 +45,16 @@ function suivante() {
 async function voix(slug, dir) {
   const v = lire(fichier(slug)), textes = lire('jason-app/lib/social/voix-textes.json')
   // Le ton demandé, sinon un autre ton enregistré ; aucune prise : la vidéo attend
-  for (const ton of [v.ton, ...Object.keys(textes).filter(t => t !== v.ton)]) {
+  const voulu = textes[process.env.TON] ? process.env.TON : v.ton
+  for (const ton of [voulu, ...Object.keys(textes).filter(t => t !== voulu)]) {
     const l = await (await api('/storage/v1/object/list/voix-privee', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prefix: `${ton}/`, limit: 1, sortBy: { column: 'name', order: 'desc' } }) })).json()
     if (!l.length) continue
     fs.mkdirSync(dir, { recursive: true })
     const brut = path.join(dir, 'prise.bin')
     fs.writeFileSync(brut, Buffer.from(await (await api(`/storage/v1/object/voix-privee/${ton}/${l[0].name}`)).arrayBuffer()))
-    // Mono 24 kHz, silences de bord retirés, niveau ramené à -20 LUFS
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', brut, '-ac', '1', '-ar', '24000', '-af', 'highpass=f=70,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-20:TP=-2', '-ar', '24000', path.join(dir, 'ref.wav')])
+    // Débruitée, bords coupés, niveau fixe, 24 kHz (le journal ne donne que des niveaux)
+    console.error(`ton : ${ton}`)
+    execFileSync('python3', ['scripts/youtube/nettoyer.py', 'prise', brut, path.join(dir, 'ref.wav')], { stdio: ['ignore', 2, 2] })
     fs.writeFileSync(path.join(dir, 'ref.txt'), textes[ton].texte)
     fs.rmSync(brut); console.log('prete'); return
   }
@@ -78,7 +80,7 @@ async function publier(slug, dir) {
   const video_url = await envoyer(mp4, `auto/youtube-${slug}/${run}/video.mp4`, 'video/mp4')
   const thumb_url = await envoyer(path.join(dir, 'miniature.jpg'), `auto/youtube-${slug}/${run}/cover.jpg`, 'image/jpeg')
   const description = desc(slug).replace('{{CHAPITRES}}', fs.readFileSync(path.join(dir, 'chapitres.txt'), 'utf8').trim())
-  if (process.env.ESSAI === 'true') { console.log(`essai : ${(fs.statSync(mp4).size / 1e6).toFixed(1)} Mo, ${Math.round(duree)} s, rien envoyé à YouTube`); return }
+  if (process.env.ESSAI === 'true') { console.log(`essai : ${(fs.statSync(mp4).size / 1e6).toFixed(1)} Mo, ${Math.round(duree)} s, rien envoyé à YouTube, dossier ${run}`); console.log(fs.readFileSync(path.join(dir, 'chapitres.txt'), 'utf8')); return }
   // Un seul envoi, jamais rejoué : un deuxième créerait un doublon sur la chaîne
   const r = await fetch(process.env.MAKE_YOUTUBE_WEBHOOK, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'content-type': 'application/json' }, body: JSON.stringify({ video_url, thumb_url, file_name: `${slug}.mp4`, title: v.titre, description, privacy: 'private', publish_at: new Date(v.publication).toISOString(), synthetic: true }) })
   const id = JSON.parse(await r.text().catch(() => '{}') || '{}').id

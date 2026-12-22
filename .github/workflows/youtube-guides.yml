@@ -18,12 +18,15 @@ on:
         description: 'Essai : tout fabriquer sans envoyer à YouTube'
         type: boolean
         default: true
+      ton:
+        description: 'Ton de la voix (vide : celui de la vidéo)'
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: youtube-guides
+  group: youtube-guides${{ inputs.essai && inputs.ton || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -33,6 +36,7 @@ jobs:
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DEEP_FILTER: /tmp/deep-filter
       ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai }}
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +64,12 @@ jobs:
       - name: Prise de voix (stockage privé)
         id: voix
         if: steps.v.outputs.slug != ''
-        run: echo "etat=$(node scripts/youtube/fabrique.mjs voix '${{ steps.v.outputs.slug }}' "$RUNNER_TEMP/voix")" >> "$GITHUB_OUTPUT"
+        env: { TON: '${{ inputs.ton }}' }
+        run: |
+          curl -sL --retry 5 -o "$DEEP_FILTER" https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl
+          echo "70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da  $DEEP_FILTER" | sha256sum -c --quiet && chmod +x "$DEEP_FILTER"
+          pip install -q numpy soundfile
+          echo "etat=$(node scripts/youtube/fabrique.mjs voix '${{ steps.v.outputs.slug }}' "$RUNNER_TEMP/voix")" >> "$GITHUB_OUTPUT"
 
       # Essai sans prise enregistrée : voix de synthèse, pour vérifier la chaîne
       - name: Outils
@@ -68,7 +77,7 @@ jobs:
         id: outils
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts sherpa-onnx soundfile
+          pip install -q qwen-tts sherpa-onnx soundfile scipy librosa
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
           mkdir -p "$RUNNER_TEMP/m" && curl -sL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C "$RUNNER_TEMP/m"
           echo ok=1 >> "$GITHUB_OUTPUT"
@@ -84,6 +93,9 @@ jobs:
           python scripts/youtube/cloner.py 'data/youtube/videos/${{ steps.v.outputs.slug }}.json' "$RUNNER_TEMP/out" "$RUNNER_TEMP/qwen17" "$RUNNER_TEMP/voix/ref.wav" "$RUNNER_TEMP/voix/ref.txt" 2>&1 | grep -E '^[0-9]{2}-|Error|refaite' || true
           N=$(node -p "JSON.parse(require('fs').readFileSync('data/youtube/videos/${{ steps.v.outputs.slug }}.json','utf8')).scenes.reduce((n,s)=>n+s.dit.length,0)")
           [ "$(ls "$RUNNER_TEMP/out/jason" | wc -l)" = "$N" ] || { echo "::error::Phrases manquantes"; exit 1; }
+          python scripts/youtube/nettoyer.py phrases "$RUNNER_TEMP/out/jason"
+          curl -sL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$RUNNER_TEMP/m"
+          python scripts/youtube/controler.py 'data/youtube/videos/${{ steps.v.outputs.slug }}.json' "$RUNNER_TEMP/out" "$RUNNER_TEMP/m/sherpa-onnx-whisper-small" 2>&1 | grep -vi warn
 
       - name: Montage et miniature
         if: steps.outils.outputs.ok == '1'
