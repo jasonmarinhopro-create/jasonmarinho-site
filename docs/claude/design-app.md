@@ -1,0 +1,70 @@
+# Design de l'app : le style « accueil en cartes »
+
+Écrit le 22/12/2026, à partir du code des accueils que Jason a validés le même jour (« le style, il est parfait », « c'est exactement ça que j'attendais »). **À lire avant de créer ou de refaire une page du dashboard ou de l'admin.** Le site vitrine a son propre guide : `design-site.md`. Largeur, marges et vérifications : `conventions.md`, « Trois blocs », et `responsive.md`.
+
+## Modèles à ouvrir
+
+| Page | Code |
+|---|---|
+| Accueil hôte | `app/dashboard/HostHub.tsx`, `HostHubClient.tsx` |
+| Accueil des pros | `components/pros/accueil/ProAccueil.tsx` |
+| Vue d'ensemble admin | `app/dashboard/admin/Hub.tsx`, `HubClient.tsx` (`HUB_CSS`, classes `ov-`) |
+| Réseaux sociaux | `app/dashboard/admin/social/SocialHome.tsx` |
+
+**Styles partagés côté hôte et pros** : `HH_CSS` dans `app/dashboard/hub-css.ts` (classes `hh-`), injecté par `InlineStyle`. Une nouvelle page le réutilise ; elle ne recopie pas ses règles.
+
+## Principes
+
+1. **Une carte = une idée = un lien.** Un titre court, un chiffre ou une phrase, puis la page de détail.
+2. **Des tailles différentes.** La taille dit l'importance : une grande carte verte, puis des moyennes et des petites (`grid-template-areas`).
+3. **La carte verte est unique**, en haut à gauche. Elle porte le plus important de la page et une seule action jaune.
+4. **Ce qui est fait disparaît.** « À faire » n'existe que s'il y a quelque chose, et la place est reprise par une autre carte. Jamais de trou dans la grille.
+5. **Jamais de « 0 » seul.** Compte neuf : une phrase et un premier geste, pas des chiffres vides.
+6. **Montrer avant d'écrire** : barre, anneau, colonnes, pastilles. Le détail vient au survol, au clavier et au toucher.
+7. **Agir sur place** quand c'est possible (copier, ajouter, répondre).
+
+## Mesures
+
+- **Grille** : 4 colonnes `minmax(0,1fr)`, `gap: 10px` ; 2 colonnes sous 1 100 px ; 1 colonne sous 700 px.
+- **Carte `.hh-c`** : fond `var(--panel-bg)`, bord `1px solid var(--panel-border)`, rayon 20 px, marge intérieure 20 px. Une carte cliquable monte de 3 px au survol.
+- **Carte verte `.hh-hero`** : dégradé `#0A5A4A`, `#004C3F`, `#00261F`, halo jaune en haut à droite, cercles très légers en bas à droite. Marge 30 px (22 sur téléphone).
+- **Dans la carte verte** : titre Fraunces 300 de 44 px (34 sur téléphone), un mot en italique jaune ; trois chiffres en bas (`.hh-hstats`).
+- **Étiquette de carte `.hh-lab`** : 12,5 px, graisse 500, `var(--text-3)`, **sans majuscules**, avec la flèche ronde `.hh-go` si la carte est un lien.
+- **Titre dans une carte `.hh-ct`** : Fraunces 400, 19 px. **Grand chiffre `.hh-big`** : Fraunces 300, 44 px. Texte 13 à 14 px (Outfit).
+- **Boutons `.hh-cta`** : arrondis complets, 13,5 px. Jaune `.y` pour l'action principale, vert `.g`, clair `.l`. Pastilles : `.hh-chip`.
+
+## Couleurs
+
+- Vert sapin `#004C3F`, jaune `#FFD56B` (texte `#3A2C00` dessus), dégradé de colonnes `#2E7A66` vers `#004C3F`. Partout ailleurs, les variables du thème (`--text`, `--text-2`, `--text-3`, `--tile-bg`, `--accent-text`).
+- Le jaune signale **une** chose : l'action principale, aujourd'hui, ou ce qui attend.
+- Jamais de bleu ni de violet. Rouge : seulement une vraie panne.
+- **En attente de Jason (22/12/2026)** : retouche des couleurs du mode sombre et du mode clair pour toute l'app, proposée dans la conversation « Refonte de la page Prospection ». Utiliser les variables du thème, pour en profiter sans rien refaire.
+
+## Animations
+
+Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, chiffres qui montent (`CountUp`). Tout est coupé par `prefers-reduced-motion`.
+
+## Ce que Jason a refusé
+
+- Pages « très longues », suites de listes, blocs tous identiques.
+- Phrase de résumé en tête de page et mini-courbes (« horribles »).
+- Couleurs hors de la marque, liseré vert autour des champs.
+- Cartes de hauteurs différentes sur une même ligne, grands vides blancs dans une carte.
+- Chiffres vides sur un compte neuf.
+
+## Méthode
+
+1. Maquettes d'abord (1280 et 390 px, données inventées), accord de Jason, puis code.
+2. Calculs dans `lib/`, purs et testés ; la page ne fait que lire et afficher.
+3. Contrôle à 1920, 1280 et 390 px, en clair et en sombre, avec un compte plein **et** un compte neuf.
+
+## État des pages
+
+| Page | Nouveau style |
+|---|---|
+| Accueil hôte, accueils des pros, Vue d'ensemble admin | Fait |
+| Réseaux sociaux, Prospection (admin) | Refaites le 22/12, avec leurs propres composants |
+| **Formations** (`/dashboard/formations`) | À faire, voir ci-dessous |
+| Autres pages | À faire, une par une, avec l'accord de Jason |
+
+**Formations, relevé du 22/12/2026** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.
