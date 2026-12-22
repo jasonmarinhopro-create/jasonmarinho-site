@@ -54,6 +54,8 @@ export const SPACES: Record<Space, {
   short: string
   rhythm: string
   objective: string
+  audience: string
+  measure: string
   consignes: string[]
 }> = {
   meta: {
@@ -61,6 +63,8 @@ export const SPACES: Record<Space, {
     connect: '/api/social/connect/meta', perWeek: 4, unit: 'posts', short: '4 posts par semaine et des stories',
     rhythm: '4 posts par semaine à 18 h, des stories chaque jour à midi',
     objective: 'Apprendre en images : carrousels, Reels et stories pour la communauté des hôtes.',
+    audience: 'Les hôtes qui débutent ou se perfectionnent, et les pros (ménage, photo, dépannage) qu’ils cherchent.',
+    measure: 'Les partages et les enregistrements, les commentaires, puis les visites du site venues d’Instagram et de Facebook.',
     consignes: [
       'Posts le lundi, le mercredi, le vendredi et le dimanche à 18 h, avec leurs stories.',
       'Stories les autres jours à midi.',
@@ -74,10 +78,12 @@ export const SPACES: Record<Space, {
     connect: '/api/social/connect/threads', perWeek: 5, unit: 'posts', short: '1 post chaque jour de semaine',
     rhythm: '1 post écrit pour Threads chaque jour de semaine à 8 h 30',
     objective: 'La conversation : questions aux hôtes, avis tranchés, coulisses de Guidhôte.',
+    audience: 'Les hôtes qui aiment échanger entre pairs, et ceux qui découvrent la location courte durée.',
+    measure: 'Les réponses à chaque post (le vrai signal sur Threads), les j’aime, puis les visites du site.',
     consignes: [
       'Lundi : une question ouverte aux hôtes. Mardi : une coulisse de Guidhôte.',
       'Mercredi : un avis tranché, sourcé s’il cite un chiffre. Jeudi : une astuce en trois lignes. Vendredi : un sondage A ou B.',
-      'Texte seul, 500 caractères au plus, une question à la fin le plus souvent.',
+      'Texte court, 500 caractères au plus, une question à la fin le plus souvent ; une image environ un post sur deux (les posts avec image font plus réagir que le texte seul).',
       'Un lien vers guidhote.fr un post sur trois au plus.',
       'Réponse aux réponses, en relançant la conversation.',
     ],
@@ -87,6 +93,8 @@ export const SPACES: Record<Space, {
     connect: '/api/social/connect/linkedin', perWeek: 3, unit: 'posts', short: '3 posts sourcés par semaine',
     rhythm: '3 posts sourcés par semaine, mardi, mercredi et jeudi à 9 h',
     objective: 'La crédibilité : des posts sourcés pour les pros, les conciergeries et les investisseurs.',
+    audience: 'Les conciergeries, les investisseurs, les pros de l’immobilier et les hôtes qui gèrent plusieurs logements.',
+    measure: 'Les réactions et commentaires de pros, les partages, puis les visites et inscriptions venues de LinkedIn.',
     consignes: [
       'Publication sur la page Guidhôte seulement, jamais sur une autre page.',
       'Chaque post cite de 1 à 6 sources, officielles de préférence, sinon il est refusé.',
@@ -99,6 +107,8 @@ export const SPACES: Record<Space, {
     connect: null, perWeek: 5, unit: 'épingles', short: '1 épingle chaque jour de semaine',
     rhythm: '1 épingle par jour de semaine, publiée par le flux RSS',
     objective: 'Des visites durables vers le blog, par la recherche.',
+    audience: 'Les personnes qui préparent un projet de location ou d’aménagement et cherchent des guides (en France, surtout des femmes).',
+    measure: 'Les visites du site par épingle, et chaque mois les vues et enregistrements dans Pinterest Analytics.',
     consignes: [
       'Une épingle par jour ouvré : la photo de l’article et une accroche courte, texte foncé sur fond clair.',
       'Le flux rss-pinterest.xml ne contient que les épingles dont la date est arrivée.',
@@ -134,6 +144,7 @@ export const SPACE_FACTS: Record<Space, Array<{ text: string; source: string; ur
   ],
   threads: [
     { text: 'Sur Threads, les réponses font près de la moitié des vues : participer aux conversations des autres compte autant que publier.', source: 'Social Media Today, d’après Meta', url: 'https://www.socialmediatoday.com/news/meta-shares-tips-grow-threads-presence/730488/' },
+    { text: 'Threads est pensé pour le texte, mais d’après les données de Buffer, les posts avec image y font environ 60 % de réactions de plus que le texte seul.', source: 'Buffer', url: 'https://buffer.com/resources/threads-stats/' },
     { text: 'Meta indique que le contenu pensé pour Threads marche mieux que le contenu repris d’un autre réseau, et que ce qui lance une conversation est le plus recommandé.', source: 'Agorapulse, d’après Meta', url: 'https://www.agorapulse.com/blog/instagram/threads-strategy/' },
   ],
   linkedin: [

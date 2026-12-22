@@ -149,6 +149,13 @@ export function threadsText(spec) {
   return [String(spec.texte ?? '').trim(), link].filter(Boolean).join('\n\n')
 }
 
+/** Spécification du visuel d'un post Threads : une image au format des photos (4:5), thème éditorial. */
+export function threadsVisualSpec(spec) {
+  if (!spec?.visuel) return null
+  return { slug: spec.slug, format: 'photo', theme: 'editorial', ...(spec.photo ? { photo: spec.photo } : {}), legende: spec.texte, story: false,
+    slides: [{ type: 'couverture', kicker: spec.visuel.kicker, titre: spec.visuel.titre, sous_titre: spec.visuel.sous_titre }] }
+}
+
 /** Vérification d'un post Threads. */
 export function checkThreads(spec) {
   const errs = []
@@ -163,7 +170,14 @@ export function checkThreads(spec) {
   if (EMOJI.test(all)) errs.push('emoji interdit')
   if (/(^|[^\p{L}])(réponds|écris|contacte|rejoins|suis|dis)-nous(?![\p{L}])/iu.test(all)) errs.push('« -nous » interdit : Jason parle en « je »')
   if (spec?.lien && !/^https:\/\/(app\.)?guidhote\.fr(\/|$)/.test(spec.lien)) errs.push('le lien doit pointer vers guidhote.fr')
-  const extra = Object.keys(spec ?? {}).filter(k => !['reseau', 'slug', 'texte', 'lien', 'pilier', 'maintenant'].includes(k))
+  // Visuel facultatif (22/12/2026) : les posts avec image font plus réagir que le texte seul sur Threads (Buffer)
+  if (spec?.visuel !== undefined) {
+    const v = spec.visuel
+    if (!v || typeof v !== 'object' || !String(v.titre ?? '').trim()) errs.push('visuel : { "titre": …, "kicker"?: …, "sous_titre"?: … }')
+    else if (String(v.titre).replace(/\*/g, '').length > 70) errs.push('visuel : titre de 70 caractères au plus')
+    if (spec.photo !== undefined && !/^(pexels:.{3,80}|img\/.+\.(jpe?g|png|webp))$/.test(String(spec.photo))) errs.push('photo : pexels:<recherche> ou img/…')
+  } else if (spec?.photo !== undefined) errs.push('photo seulement avec un visuel')
+  const extra = Object.keys(spec ?? {}).filter(k => !['reseau', 'slug', 'texte', 'lien', 'pilier', 'maintenant', 'visuel', 'photo'].includes(k))
   if (extra.length) errs.push(`champs inconnus : ${extra.join(', ')}`)
   return errs
 }

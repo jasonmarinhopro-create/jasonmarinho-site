@@ -80,8 +80,14 @@ export function lowContrast() {
   const bgOf = el => {
     for (let e = el; e; e = e.parentElement) {
       if ([...e.children].some(c => c.classList?.contains('bg'))) return [14, 26, 20]
-      const c = rgb(getComputedStyle(e).backgroundColor)
+      const cs = getComputedStyle(e)
+      const c = rgb(cs.backgroundColor)
       if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c.slice(0, 3)
+      // Surlignage dessiné en dégradé (mark) : la couleur pleine du dégradé est le fond du texte
+      if (e.tagName === 'MARK' && /gradient/.test(cs.backgroundImage)) {
+        const solid = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(rgb).find(x => x.length === 3 || x[3] > 0.5)
+        if (solid) return solid.slice(0, 3)
+      }
     }
     return [255, 255, 255]
   }

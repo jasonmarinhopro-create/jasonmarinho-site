@@ -111,6 +111,15 @@ export function SpaceConsignes({ space, learnings }: { space: Space; learnings: 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <section className="jm-block" style={st.col}>
+        <h2 style={st.title}>L’objectif de ce réseau</h2>
+        <div className="sp-goal">
+          <div className="sp-gcard main"><span className="sp-glabel">Ce que je vise</span><p>{cfg.objective}</p></div>
+          <div className="sp-gcard"><span className="sp-glabel">Pour qui</span><p>{cfg.audience}</p></div>
+          <div className="sp-gcard"><span className="sp-glabel">Ce que je regarde</span><p>{cfg.measure}</p></div>
+        </div>
+      </section>
+
+      <section className="jm-block" style={st.col}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
           <h2 style={st.title}>La semaine type</h2>
           <span style={st.note}>heure de Paris · préparé la veille par le community manager</span>
@@ -229,6 +238,13 @@ const CSS = `
 .sp-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--tile-bg);color:var(--text);text-decoration:none}
 .sp-btn:hover{color:var(--accent-text)}
 .sp-pins{display:flex;flex-direction:column;gap:10px}
+.sp-goal{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+@media (max-width:900px){.sp-goal{grid-template-columns:minmax(0,1fr)}}
+.sp-gcard{padding:16px 18px;border-radius:14px;background:var(--tile-bg);min-width:0}
+.sp-gcard.main{background:var(--accent-text);color:var(--panel-bg)}
+.sp-gcard p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.sp-gcard.main p{font-size:15px;font-weight:600}
+.sp-glabel{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.75}
 .sp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 @media (max-width:860px){.sp-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sp-day{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--tile-bg);min-height:110px}

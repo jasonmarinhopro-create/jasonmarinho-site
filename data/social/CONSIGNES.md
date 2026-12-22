@@ -456,7 +456,17 @@ conversation d'abord).
   "texte": "Hôtes : la veille de Noël, vous gardez le ménage pour vous ou vous le confiez à votre équipe ? Moi je bloque la nuit du 24 pour souffler. Et vous ?" }
 ```
 Champs permis : `reseau`, `slug`, `texte`, `lien` (facultatif, guidhote.fr),
-`pilier`, `maintenant`. Vérifié par `checkThreads` (`scripts/social/spec.mjs`).
+`pilier`, `maintenant`, `visuel` et `photo` (facultatifs, voir plus bas).
+
+**Visuel** (22/12/2026) : Threads est pensé pour le texte, mais les posts
+avec image y font environ 60 % de réactions de plus que le texte seul
+(Buffer, buffer.com/resources/threads-stats). Mets un visuel **un post sur
+deux environ**, surtout l'astuce du jeudi et l'avis du mercredi :
+`"visuel": { "kicker": "Astuce", "titre": "Ton titre avec *un mot clé*" }`
+(titre de 70 caractères au plus) et, si tu veux une photo,
+`"photo": "pexels:<recherche précise>"`. Le visuel est rendu comme une photo
+du fil (thème éditorial, contraste vérifié). La question et la conversation
+restent dans le texte. Vérifié par `checkThreads` (`scripts/social/spec.mjs`).
 Tant que le compte n'est pas connecté, le fichier attend dans la file.
 
 **Réponses Threads** : elles arrivent avec les autres commentaires

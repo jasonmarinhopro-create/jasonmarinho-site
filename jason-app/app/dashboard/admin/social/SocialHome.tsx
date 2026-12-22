@@ -289,7 +289,7 @@ function Nets({ list, sub }: { list: string[]; sub: string }) {
 }
 
 const netsOf = (p: SocialPostRow) => [...new Set(p.platforms.map(networkOf).filter((x): x is Network => !!x))]
-const subOf = (p: SocialPostRow) => kindOf(p) === 'stories' ? `Stories · ${p.media_urls.length} écrans` : FORMAT_META[postFormat(p.media_urls)].label
+const subOf = (p: SocialPostRow) => kindOf(p) === 'stories' ? `Stories · ${p.media_urls.length} écran${p.media_urls.length > 1 ? 's' : ''}` : FORMAT_META[postFormat(p.media_urls)].label
 
 function statusPill(p: SocialPostRow) {
   const t = hourLabel(parisTime(p.scheduled_at!))
@@ -305,7 +305,7 @@ function TodayCard({ post, onOpen }: { post: SocialPostRow; onOpen: () => void }
   return (
     <button type="button" className="sh-tc sh-click" onClick={onOpen} title="Voir la publication">
       <div className="sh-tc-im">
-        {cover ? <Image src={cover} alt="" fill sizes="(max-width: 980px) 100vw, 33vw" style={{ objectFit: 'cover' }} /> : <div className="sh-tc-txt">{firstLine(post.body)}</div>}
+        {cover ? <Image src={cover} alt="" fill sizes="176px" style={{ objectFit: 'cover' }} /> : <div className="sh-tc-txt">{firstLine(post.body)}</div>}
         <span className="sh-tc-badge">{statusPill(post)}</span>
       </div>
       <div className="sh-tc-bd"><div style={st.itemTitle}>{firstLine(post.body)}</div><Nets list={netsOf(post)} sub={subOf(post)} /></div>
@@ -424,13 +424,14 @@ const CSS = `
 .sh-kpis b{font-size:18px;color:var(--text)}
 .sh-kpis b.soft{font-size:13px;font-weight:600;color:var(--text-3)}
 .sh-kpis em{font-style:normal;font-size:11px;font-weight:600;color:var(--accent-text);margin-left:6px}
-.sh-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:980px){.sh-today{grid-template-columns:minmax(0,1fr)}}
-.sh-tc{border-radius:14px;overflow:hidden;background:var(--tile-bg);display:flex;flex-direction:column;min-width:0}
-.sh-tc-im{position:relative;height:160px;background:var(--line-soft)}
-.sh-tc-txt{position:absolute;inset:0;background:#0E1A14;color:#fff;padding:48px 18px 18px;font-family:var(--font-fraunces),serif;font-size:18px;line-height:1.3;overflow:hidden}
-.sh-tc-badge{position:absolute;top:10px;left:10px}
-.sh-tc-bd{padding:12px 14px}
+.sh-today{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.sh-tc{border-radius:14px;overflow:hidden;background:var(--tile-bg);display:flex;flex-direction:column;width:176px;flex:0 0 176px;scroll-snap-align:start}
+.sh-tc-im{position:relative;height:176px;background:var(--line-soft)}
+.sh-tc-txt{position:absolute;inset:0;background:#0E1A14;color:#fff;padding:44px 14px 14px;font-family:var(--font-fraunces),serif;font-size:14.5px;line-height:1.3;overflow:hidden}
+.sh-tc-badge{position:absolute;top:8px;left:8px}
+.sh-tc-badge .sh-pill,.sh-tc-badge.sh-pill{font-size:11px;padding:3px 8px}
+.sh-tc-bd{padding:10px 12px}
+.sh-tc-bd > div:first-child{white-space:normal !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12.5px !important;line-height:1.35}
 .sh-click:hover{box-shadow:0 0 0 2px var(--accent-text)}
 .sh-click:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .sh-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}

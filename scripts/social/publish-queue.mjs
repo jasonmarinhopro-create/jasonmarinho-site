@@ -16,7 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText } from './spec.mjs'
+import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText, threadsVisualSpec } from './spec.mjs'
 import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
@@ -299,14 +299,24 @@ async function publishThreads(file) {
   const body = threadsText(spec)
   const recent = await rest(`social_posts?select=body,scheduled_at&platforms=cs.{threads}&created_at=gte.${new Date(Date.now() - 45 * 86400000).toISOString()}`)
   if (recent.some(p => p.body === body)) return { slug: spec.slug, format: 'texte', slot: 'déjà programmé', images: 0, skipped: true }
+  // Visuel facultatif : une image rendue comme une photo du fil (thème éditorial)
+  let media = []
+  const vis = threadsVisualSpec(spec)
+  if (vis) {
+    await photos(vis)
+    const out = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', 'social-'))
+    const dir = `auto/${new Date().toISOString().slice(0, 10)}-threads-${spec.slug}`
+    for (const f of await renderFeed(vis, out)) media.push(await upload(f, `${dir}/${path.basename(f)}`))
+    fs.rmSync(out, { recursive: true, force: true })
+  }
   const [admin] = await rest('profiles?select=id&role=eq.admin&limit=1')
   const now = new Date().toISOString()
   const slot = spec.maintenant ? new Date(Date.now() + 60000) : threadsSlot(new Date(), recent.filter(p => p.scheduled_at >= now).map(p => String(p.scheduled_at).slice(0, 10)))
   const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
-    created_by: admin.id, body, media_urls: [], platforms: ['threads'], scheduled_at: slot.toISOString(), status: 'scheduled',
+    created_by: admin.id, body, media_urls: media, platforms: ['threads'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
   await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{ post_id: post.id, platform: 'threads', status: 'pending', body_override: null }]) })
-  return { slug: spec.slug, format: 'texte', slot: slot.toISOString(), images: 0 }
+  return { slug: spec.slug, format: media.length ? 'photo' : 'texte', slot: slot.toISOString(), images: media.length }
 }
 
 if (process.argv[2] !== 'historique') {
