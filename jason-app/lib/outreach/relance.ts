@@ -60,7 +60,8 @@ export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: st
   const objet = i.objet ? (/^re\s*:/i.test(i.objet) ? i.objet : `Re: ${i.objet}`) : 'Votre fiche sur Guidhôte'
   const tard = (i.joursDepuisReponse ?? 0) > 7
   const excuse = tard ? 'Pardon pour le délai de ma réponse. ' : ''
-  const fin = 'Bonne journée,\nJason'
+  // La signature de la boîte s'ajoute à l'envoi
+  const fin = 'Bonne journée,'
 
   let corps: string
   let conseil: string
@@ -92,6 +93,24 @@ export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: st
   return { sens, objet, texte: `${bonjour}\n\n${corps}\n\n${fin}`, conseil }
 }
 
+/**
+ * Rappel à un pro à qui Jason a déjà répondu, resté sans nouvelles (22/12/2026, Jason :
+ * « j'ai répondu à tout le monde, refais encore un rappel, mais à checker »). Court,
+ * dans le même fil, une seule fois : Jason le relit puis l'envoie d'un clic.
+ */
+export function proposerRappel(i: { prenom: string | null; audience: Audience; ville: string | null; objet: string | null; joursDepuisMaReponse: number | null }): { objet: string; texte: string } {
+  const bonjour = `Bonjour${i.prenom ? ` ${i.prenom}` : ''},`
+  const lien = INSCRIPTION[i.audience] ?? SITE
+  const objet = i.objet ? (/^re\s*:/i.test(i.objet) ? i.objet : `Re: ${i.objet}`) : 'Votre fiche sur Guidhôte'
+  const quand = (i.joursDepuisMaReponse ?? 0) >= 14 ? 'il y a quelques semaines' : 'il y a quelques jours'
+  const aVille = i.ville ? ` à ${i.ville}` : ''
+  const texte = `${bonjour}\n\nJe me permets de revenir vers vous après mon message d’${quand}.`
+  return {
+    objet,
+    texte: `${texte}\n\nAvez-vous eu le temps d'y jeter un œil ? La fiche se crée gratuitement en deux minutes, et les hôtes${aVille} vous contactent ensuite en direct, sans commission : ${lien}\n\nSi ce n'est pas le bon moment, dites-le-moi simplement, je ne vous relancerai pas. Et si vous préférez en parler, je peux vous appeler cinq minutes.\n\nBonne journée,`,
+  }
+}
+
 /** Lien Gmail qui ouvre un brouillon prêt (destinataire, objet, texte). */
 export function lienGmail(to: string, objet: string, texte: string): string {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(objet)}&body=${encodeURIComponent(texte)}`
@@ -115,4 +134,25 @@ export function replyExcerpt(raw: string): string {
     .replace(/\n{3,}/g, '\n\n')
     .trim()
   return t.length > 1200 ? `${t.slice(0, 1200).trimEnd()}…` : t
+}
+
+/** Jours d'attente après la réponse de Jason avant de proposer un rappel */
+export const RAPPEL_APRES_JOURS = 5
+/** Jours sans nouvelles après le rappel avant de proposer de clore */
+export const CLORE_APRES_JOURS = 10
+
+export type EtatEchange = 'a_repondre' | 'rappel' | 'attente' | 'sans_nouvelles'
+
+/**
+ * Qui doit écrire (22/12/2026) : « à répondre » si le pro a écrit en dernier,
+ * « rappel » si Jason a répondu il y a 5 jours ou plus sans nouvelles (une fois),
+ * « sans nouvelles » 10 jours après le rappel, sinon « en attente ».
+ */
+export function etatEchange(c: { last_reply_at?: string | null; replied_at?: string | null; my_reply_at?: string | null; rappel_at?: string | null }, now = new Date()): EtatEchange {
+  const lui = c.last_reply_at ?? c.replied_at ?? null
+  const moi = c.my_reply_at ?? null
+  if (!moi || (lui && lui > moi)) return 'a_repondre'
+  const jours = (iso: string) => (now.getTime() - new Date(iso).getTime()) / 86_400_000
+  if (c.rappel_at && (!lui || c.rappel_at > lui)) return jours(c.rappel_at) >= CLORE_APRES_JOURS ? 'sans_nouvelles' : 'attente'
+  return jours(moi) >= RAPPEL_APRES_JOURS ? 'rappel' : 'attente'
 }

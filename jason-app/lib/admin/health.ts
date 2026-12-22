@@ -94,6 +94,7 @@ export interface MigrationProbe {
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
   { file: '20261222_221_prospection_reponses_liens.sql', what: 'Prospection : texte des réponses des pros et liste des sites pour les liens (backlinks)', table: 'backlink_cibles', column: 'statut' },
+  { file: '20261222_223_reponses_de_jason_liens_auto.sql', what: 'Prospection : qui a écrit en dernier (réponses de Jason) et liens vers guidhote.fr en automatique', table: 'backlink_cibles', column: 'email_cherche_le' },
   { file: '20261221_219_social_comments_linkedin.sql', what: 'Commentaires LinkedIn de la page Guidhôte (pas de colonne nouvelle : vérifier qu’un commentaire LinkedIn s’enregistre)', table: 'social_comments', column: 'platform' },
   { file: '20261222_220_social_threads.sql', what: 'Compte et réponses Threads (pas de colonne nouvelle : vérifier que le compte Threads s’enregistre)', table: 'social_accounts', column: 'platform' },
   { file: '20261222_221_social_target_options.sql', what: 'Lien en premier commentaire, sujet et sondage Threads', table: 'social_post_targets', column: 'options' },

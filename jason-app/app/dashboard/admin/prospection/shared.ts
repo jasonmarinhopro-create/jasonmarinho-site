@@ -54,6 +54,10 @@ export interface ContactRow {
   /** Extrait de la dernière réponse et son objet (migration 221) */
   reply_excerpt?: string | null
   reply_subject?: string | null
+  /** Dernier message du contact, dernière réponse de Jason, rappel envoyé (migration 223) */
+  last_reply_at?: string | null
+  my_reply_at?: string | null
+  rappel_at?: string | null
 }
 export interface SendRow { id: string; contact_id: string | null; sequence_id: string | null; step_position: number | null; email: string; subject: string; status: 'envoye' | 'erreur'; error: string | null; sent_at: string }
 export interface Stats { sentToday: number; sent7: number; sent30: number; errors7: number; replies30: number; contacted30: number }
@@ -127,6 +131,7 @@ export function stagePill(stage: Stage): React.CSSProperties {
 export interface BacklinkRow {
   id: string; nom: string; domaine: string; url: string | null; categorie: string; angle: string | null
   email: string | null; contact_url: string | null; dr: number | null
-  statut: 'a_contacter' | 'contacte' | 'a_repondu' | 'lien_obtenu' | 'refuse' | 'ecarte'
+  statut: 'a_contacter' | 'contacte' | 'a_repondu' | 'lien_obtenu' | 'refuse' | 'sans_reponse' | 'ecarte'
+  outreach_contact_id?: string | null
   lien_url: string | null; notes: string | null; contacte_le: string | null; relance_le: string | null
 }

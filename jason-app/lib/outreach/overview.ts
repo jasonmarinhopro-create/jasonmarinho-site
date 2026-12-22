@@ -129,7 +129,7 @@ export interface ConseilsInput {
   /** null : migration des fiches absente */
   fiches: { visibles: number; revendiquees: number; sequencesActives: boolean } | null
   /** Sites pour les liens (onglet Liens), null : migration 221 absente */
-  liens?: { aContacter: number; contactes: number; obtenus: number } | null
+  liens?: { aContacter: number; contactes: number; obtenus: number; repondus?: number } | null
 }
 
 const nb = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')
@@ -187,8 +187,10 @@ export function conseils(i: ConseilsInput): Conseil[] {
   }
 
   // 5. Liens vers guidhote.fr : quelques e-mails par semaine, écrits par Jason
-  if (i.liens && i.liens.aContacter > 0) {
-    out.push({ id: 'liens', niveau: i.liens.contactes ? 'info' : 'ensuite', titre: `${plur(i.liens.aContacter, 'site')} à contacter pour des liens`, texte: `L'autorité de guidhote.fr est à 0 : chaque lien d'un site du même univers aide Google à te faire confiance. ${i.liens.obtenus ? `${plur(i.liens.obtenus, 'lien obtenu', 'liens obtenus')} pour l'instant. ` : ''}Trois ou quatre e-mails par semaine suffisent, un e-mail prêt t'attend pour chaque site.`, action: { label: 'Ouvrir les liens', cible: 'liens' } })
+  if (i.liens && (i.liens.repondus ?? 0) > 0) {
+    out.push({ id: 'liens', niveau: 'premier', titre: `${plur(i.liens.repondus ?? 0, 'site a répondu', 'sites ont répondu')} pour un lien`, texte: `Les e-mails partent tout seuls, mais une réponse mérite la tienne : un site qui accepte de citer guidhote.fr aide Google à te faire confiance.`, action: { label: 'Voir les réponses', cible: 'liens' } })
+  } else if (i.liens && i.liens.aContacter + i.liens.contactes > 0) {
+    out.push({ id: 'liens', niveau: 'info', titre: 'Liens vers guidhote.fr : en automatique', texte: `${plur(i.liens.contactes, 'site contacté', 'sites contactés')}, ${plur(i.liens.aContacter, 'en file', 'en file')}, ${plur(i.liens.obtenus, 'lien obtenu', 'liens obtenus')}. Deux sites par jour d'envoi, une relance à 7 jours, rien à faire de ton côté.`, action: { label: 'Ouvrir les liens', cible: 'liens' } })
   }
 
   // 6. Rappels

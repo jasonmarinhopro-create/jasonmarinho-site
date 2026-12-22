@@ -6,7 +6,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
-import { enroll, installPlaybookSequences, loadSettings, renderSentEmail, onTagsAdded, runOutreach, sendTest, setStage, stopEnrollments, type RunSummary } from '@/lib/outreach/service'
+import { enroll, installPlaybookSequences, loadSettings, renderSentEmail, sendManualReply, onTagsAdded, runOutreach, sendTest, setStage, stopEnrollments, type RunSummary } from '@/lib/outreach/service'
 import { relaunchOutreach } from '@/lib/outreach/relaunch'
 import { searchGooglePlaces, searchSirene, findEmailOnSite, type FoundContact } from '@/lib/outreach/sources'
 import { cleanTag, mergeTags, normalizeTag, type Audience, type Stage } from '@/lib/outreach/engine'
@@ -432,9 +432,9 @@ export async function sentEmailPreview(sendId: string): Promise<Res<NonNullable<
 }
 
 // ─── Liens vers guidhote.fr (backlinks, 22/12/2026) ─────────────────────────
-// Suivi seulement : aucun e-mail n'est envoyé d'ici, Jason écrit depuis sa boîte.
+// Les envois sont automatiques (lib/outreach/liens-auto.ts) ; ici : corrections à la main.
 
-const LIEN_STATUTS = ['a_contacter', 'contacte', 'a_repondu', 'lien_obtenu', 'refuse', 'ecarte'] as const
+const LIEN_STATUTS = ['a_contacter', 'contacte', 'a_repondu', 'lien_obtenu', 'refuse', 'sans_reponse', 'ecarte'] as const
 type LienStatut = typeof LIEN_STATUTS[number]
 const clip = (v: unknown, n: number) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null
 
@@ -467,5 +467,26 @@ export async function addBacklink(input: { nom: string; domaine: string; url?: s
     if (error) throw new Error(/duplicate|unique/i.test(error.message) ? 'Ce site est déjà dans la liste.' : error.message)
     revalidatePath(PATH)
     return { id: data.id as string }
+  })
+}
+
+// ─── Réponses aux pros (22/12/2026) ─────────────────────────────────────────
+
+/** Envoie la réponse ou le rappel relu par Jason, depuis la boîte de prospection, dans le fil. */
+export async function envoyerReponse(contactId: string, subject: string, body: string): Promise<Res> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    await sendManualReply(db, contactId, subject, body)
+    revalidatePath(PATH)
+  })
+}
+
+/** « J'ai déjà répondu » (réponse écrite ailleurs que dans la boîte de prospection). */
+export async function marquerRepondu(contactId: string): Promise<Res> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    const { error } = await db.from('outreach_contacts').update({ my_reply_at: new Date().toISOString() }).eq('id', contactId)
+    if (error) throw new Error(/my_reply_at/.test(error.message) ? 'Migration 223 pas encore appliquée.' : error.message)
+    revalidatePath(PATH)
   })
 }

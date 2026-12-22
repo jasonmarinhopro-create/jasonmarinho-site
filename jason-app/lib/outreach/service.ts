@@ -351,7 +351,7 @@ async function autoEnroll(db: Db, today: string, dailyCap: number): Promise<numb
   return n
 }
 
-export interface InboxResult { replies: number; optOuts: number; notInterested: number; texts?: number; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
+export interface InboxResult { replies: number; optOuts: number; notInterested: number; texts?: number; mine?: number; sentScanned?: number | null; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
 
 /**
  * Réponses et rebonds. `sinceDays` relit une fenêtre plus large (workflow
@@ -399,17 +399,28 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
   // Texte de la dernière réponse (22/12/2026), pour savoir quoi répondre : gardé
   // même si le contact a déjà avancé dans le chemin. Colonnes de la migration 221 :
   // sans elles, l'écriture échoue sans rien casser.
-  let texts = 0
-  for (const [email, t] of Array.from(scan.texts.entries())) {
+  // Qui a écrit en dernier (22/12/2026) : la dernière réponse du contact et la dernière
+  // réponse de Jason (dossier Envoyés). Colonnes des migrations 221 et 222 : sans elles,
+  // l'écriture échoue sans rien casser.
+  let texts = 0, mineFound = 0
+  const emailsToWrite = new Set([...Array.from(scan.texts.keys()), ...Array.from(scan.lastIn.keys()), ...Array.from(scan.mine.keys())])
+  for (const email of Array.from(emailsToWrite)) {
     const c = byEmail.get(email)
     if (!c) continue
-    const { error } = await db.from('outreach_contacts').update({ reply_excerpt: t.text, reply_subject: t.subject || null }).eq('id', c.id)
+    const t = scan.texts.get(email), last = scan.lastIn.get(email), m = scan.mine.get(email)
+    const patch: Record<string, unknown> = {}
+    if (t) { patch.reply_excerpt = t.text; patch.reply_subject = t.subject || null }
+    if (last) { patch.last_reply_at = last.at.toISOString(); patch.last_reply_message_id = last.messageId }
+    if (m) patch.my_reply_at = m.toISOString()
+    let { error } = await db.from('outreach_contacts').update(patch).eq('id', c.id)
+    if (error && t) ({ error } = await db.from('outreach_contacts').update({ reply_excerpt: t.text, reply_subject: t.subject || null }).eq('id', c.id))
     if (error) break
-    texts++
+    if (t) texts++
+    if (m) mineFound++
   }
   for (const email of scan.bounces) await suppress(db, email, 'rebond')
   await db.from('outreach_settings').update({ last_imap_check: new Date().toISOString() }).eq('id', 1)
-  return { replies, optOuts, notInterested, texts, bounces: scan.bounces.length, scanned: scan.scanned, matchedBy: scan.matchedBy, unmatched: scan.unmatched, folders: scan.folders }
+  return { replies, optOuts, notInterested, texts, mine: mineFound, sentScanned: scan.sentScanned, bounces: scan.bounces.length, scanned: scan.scanned, matchedBy: scan.matchedBy, unmatched: scan.unmatched, folders: scan.folders }
 }
 
 /**
@@ -438,6 +449,7 @@ export async function runOutreach(db: Db, opts: { budgetMs?: number; force?: boo
     } catch (e) { log.error('lecture de la boîte', e) }
     try { summary.signups = await syncSignups(db) } catch (e) { log.error('inscriptions', e) }
     try { await entretenirFiches(db) } catch (e) { log.error('fiches non revendiquées', e) }
+    try { const { entretenirLiens } = await import('./liens-auto'); await entretenirLiens(db, settings.send_days) } catch (e) { log.error('liens', e) }
     // Montée en charge : une fois par jour d'envoi, après la lecture des rebonds
     if (settings.send_days.includes(isoWeekday(today))) {
       try {
@@ -754,4 +766,37 @@ export async function syncPlaybookSequences(db: Db): Promise<{ sequences: number
     }
   }
   return out
+}
+
+/**
+ * Rappel écrit par Jason depuis « Réponses à traiter » (22/12/2026) : envoyé de la boîte
+ * de prospection dans le fil de la dernière réponse du contact, après relecture et clic
+ * de Jason. Compté dans le plafond du jour (outreach_sends, sans séquence).
+ */
+export async function sendManualReply(db: Db, contactId: string, subject: string, body: string): Promise<void> {
+  const cfg = outreachConfig()
+  if (!cfg) throw new Error('Boîte d\'envoi non configurée.')
+  const text = body.trim()
+  if (text.length < 20) throw new Error('Le message est trop court.')
+  const { data: c, error } = await db.from('outreach_contacts').select('id, email, email_norm, stage, source, audience, unsubscribe_token, last_reply_message_id').eq('id', contactId).maybeSingle()
+  if (error || !c) throw new Error(error?.message ?? 'Contact introuvable.')
+  if (!c.email || ['desinscrit', 'invalide'].includes(c.stage)) throw new Error('Ce contact ne doit plus recevoir d\'e-mail.')
+  const { data: supp } = await db.from('outreach_suppressions').select('email_norm').eq('email_norm', c.email_norm).limit(1)
+  if (supp?.length) throw new Error('Ce contact s\'est désinscrit.')
+  const settings = await loadSettings(db)
+  const dayStart = parisMidnight(parisToday()).toISOString()
+  const { count } = await db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', dayStart)
+  if ((count ?? 0) >= settings.daily_cap) throw new Error(`Plafond du jour atteint (${settings.daily_cap} e-mails) : réessaie demain.`)
+  const signature = settings.signature?.trim() || DEFAULT_SIGNATURE
+  const photo = settings.signature_photo ? SIGNATURE_PHOTO_URL : null
+  const urls = unsubscribeUrls(c.unsubscribe_token)
+  const footer = complianceFooter({ source: c.source as Source, firstMessage: false, unsubscribeUrl: urls.page, formal: FORMAL_AUDIENCES.includes(c.audience as Audience) })
+  const subj = subject.trim().slice(0, 200) || 'Suite à votre message'
+  const { messageId } = await sendOutreachMail(cfg, {
+    to: c.email, subject: subj, text: `${text}\n\n${signature}\n\n--\n${footer}`, html: textToHtml(text, footer, signature, photo),
+    inReplyTo: c.last_reply_message_id ?? null, unsubscribeUrl: urls.page, oneClickUrl: urls.oneClick,
+  })
+  const now = new Date().toISOString()
+  await db.from('outreach_sends').insert({ contact_id: c.id, email: c.email, subject: subj, message_id: messageId, status: 'envoye' })
+  await db.from('outreach_contacts').update({ my_reply_at: now, rappel_at: now, last_contacted_at: now, updated_at: now }).eq('id', c.id)
 }

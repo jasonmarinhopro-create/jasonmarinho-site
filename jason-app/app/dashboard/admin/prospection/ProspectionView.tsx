@@ -116,7 +116,7 @@ export default function ProspectionView({ sequences, contacts, settings, config,
       {tab === 'envois' && <EnvoisTab audience={metier} sends={sends} contacts={contacts} sequences={sequences} dailyCap={settings.daily_cap} />}
       {tab === 'contacts' && <RepliesPanel audience={actif} contacts={contacts} openFirst={focusReplies} />}
       {tab === 'contacts' && <ContactsTab audience={actif} contacts={contacts} sequences={sequences} today={today} />}
-      {tab === 'liens' && <BacklinksTab rows={backlinks} />}
+      {tab === 'liens' && <BacklinksTab rows={backlinks} contacts={contacts} />}
       {tab === 'reglages' && (
         <>
           <section className="jm-block" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 16px' }}>

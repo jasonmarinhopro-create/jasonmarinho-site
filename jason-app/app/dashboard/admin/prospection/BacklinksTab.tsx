@@ -2,22 +2,24 @@
 
 // Onglet « Liens » d'Admin → Prospection (22/12/2026, Jason : « une prospection
 // supplémentaire pour gagner des backlinks ») : sites qui pourraient faire un
-// lien vers guidhote.fr (table backlink_cibles), triés par autorité Ahrefs, avec
-// un brouillon d'e-mail par site. Jason écrit lui-même depuis sa boîte : rien ne
-// part d'ici. Plan et règles : docs/claude/netlinking.md.
+// lien vers guidhote.fr (table backlink_cibles), triés par autorité Ahrefs.
+// Tout est automatique (Jason, 22/12 : « tu automatises à 100 % ») : adresse
+// cherchée sur le site, 2 sites contactés par jour d'envoi, relance à 7 jours,
+// suivi des réponses (lib/outreach/liens-auto.ts). Ici : voir et corriger.
 
 import { useMemo, useState } from 'react'
-import { CaretDown, CaretRight, EnvelopeSimple, Copy, Check, ArrowSquareOut, Plus } from '@phosphor-icons/react/dist/ssr'
-import { CATEGORIES, LIEN_STATUT_LABEL, proposerMessageLien } from '@/lib/outreach/liens'
-import { lienGmail } from '@/lib/outreach/relance'
+import { CaretDown, CaretRight, ArrowSquareOut, Plus, MagnifyingGlass, Robot } from '@phosphor-icons/react/dist/ssr'
+import { CATEGORIES, LIEN_STATUT_LABEL, LIENS_PAR_JOUR } from '@/lib/outreach/liens'
+import { rechercheGmail } from '@/lib/outreach/relance'
 import { addBacklink, saveBacklink } from './actions'
-import type { BacklinkRow } from './shared'
+import type { BacklinkRow, ContactRow } from './shared'
 
 type Statut = BacklinkRow['statut']
 const STATUTS = Object.keys(LIEN_STATUT_LABEL) as Statut[]
-const COLOR: Record<Statut, string> = { a_contacter: 'var(--text-2)', contacte: '#8A5A12', a_repondu: '#8A5A12', lien_obtenu: 'var(--accent-text)', refuse: 'var(--text-3)', ecarte: 'var(--text-3)' }
+const COLOR: Record<Statut, string> = { a_contacter: 'var(--text-2)', contacte: '#8A5A12', a_repondu: '#8A5A12', lien_obtenu: 'var(--accent-text)', refuse: 'var(--text-3)', sans_reponse: 'var(--text-3)', ecarte: 'var(--text-3)' }
 
-export default function BacklinksTab({ rows }: { rows: BacklinkRow[] | null }) {
+export default function BacklinksTab({ rows, contacts = [] }: { rows: BacklinkRow[] | null; contacts?: ContactRow[] }) {
+  const contactById = useMemo(() => new Map(contacts.map(c => [c.id, c])), [contacts])
   const [list, setList] = useState<BacklinkRow[]>(rows ?? [])
   const [filtre, setFiltre] = useState<Statut | 'tous'>('tous')
   const [open, setOpen] = useState<string | null>(null)
@@ -43,10 +45,14 @@ export default function BacklinksTab({ rows }: { rows: BacklinkRow[] | null }) {
           <h2 style={s.title}>Obtenir des liens vers guidhote.fr</h2>
           <span style={s.small}>autorité Ahrefs de guidhote.fr : 0 (relevé du 19/12)</span>
         </div>
-        <p style={s.p}>Des sites du même univers (médias, logiciels pour hôtes, offices de tourisme, associations) qui pourraient citer tes guides. Pour chacun : une idée de proposition et un e-mail prêt, à envoyer toi-même. Une seule demande utile par site, jamais d&apos;achat ni d&apos;échange de liens.</p>
+        <p style={s.p}>Des sites du même univers (médias, logiciels pour hôtes, offices de tourisme, associations) qui pourraient citer tes guides. Tu n&apos;as rien à faire : je cherche l&apos;adresse publiée sur chaque site, j&apos;écris à {LIENS_PAR_JOUR} sites par jour d&apos;envoi depuis ta boîte de prospection, avec une seule relance 7 jours plus tard, puis je m&apos;arrête. Une demande utile par site, jamais d&apos;achat ni d&apos;échange de liens.</p>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 12, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13, lineHeight: 1.5 }}>
+          <Robot size={16} weight="bold" style={{ flex: '0 0 auto', marginTop: 2 }} />
+          <span>Les réponses arrivent dans ta boîte et s&apos;affichent ici, sur la ligne du site. Les sites sans adresse e-mail publiée (formulaire seulement) passent en « Écarté ».</span>
+        </div>
         <div className="jm-strip">
           <div><small style={s.k}>Sites repérés</small><b style={s.big}>{list.filter(r => r.statut !== 'ecarte').length}</b></div>
-          <div><small style={s.k}>Contactés</small><b style={s.big}>{(counts.get('contacte') ?? 0) + (counts.get('a_repondu') ?? 0)}</b></div>
+          <div><small style={s.k}>Contactés</small><b style={s.big}>{(counts.get('contacte') ?? 0) + (counts.get('a_repondu') ?? 0) + (counts.get('sans_reponse') ?? 0) + (counts.get('refuse') ?? 0) + (counts.get('lien_obtenu') ?? 0)}</b></div>
           <div><small style={s.k}>Ont répondu</small><b style={s.big}>{counts.get('a_repondu') ?? 0}</b></div>
           <div><small style={s.k}>Liens obtenus</small><b style={{ ...s.big, color: 'var(--accent-text)' }}>{counts.get('lien_obtenu') ?? 0}</b></div>
         </div>
@@ -66,21 +72,17 @@ export default function BacklinksTab({ rows }: { rows: BacklinkRow[] | null }) {
         {adding && <AddForm onAdded={r => { setList(l => [r, ...l]); setAdding(false) }} />}
         {!shown.length && <p style={s.p}>Aucun site ici.</p>}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {shown.map(r => <Row key={r.id} r={r} open={open === r.id} onToggle={() => setOpen(open === r.id ? null : r.id)} onPatch={p => patch(r.id, p)} />)}
+          {shown.map(r => <Row key={r.id} r={r} contact={r.outreach_contact_id ? contactById.get(r.outreach_contact_id) : undefined} open={open === r.id} onToggle={() => setOpen(open === r.id ? null : r.id)} onPatch={p => patch(r.id, p)} />)}
         </div>
       </section>
     </>
   )
 }
 
-function Row({ r, open, onToggle, onPatch }: { r: BacklinkRow; open: boolean; onToggle: () => void; onPatch: (p: Partial<BacklinkRow>) => void }) {
-  const msg = proposerMessageLien(r)
-  const [texte, setTexte] = useState<string | null>(null)
+function Row({ r, contact, open, onToggle, onPatch }: { r: BacklinkRow; contact?: ContactRow; open: boolean; onToggle: () => void; onPatch: (p: Partial<BacklinkRow>) => void }) {
   const [notes, setNotes] = useState(r.notes ?? '')
   const [lien, setLien] = useState(r.lien_url ?? '')
-  const [copied, setCopied] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const body = texte ?? msg.texte
 
   async function setStatut(statut: Statut) {
     const prev = r.statut
@@ -108,7 +110,7 @@ function Row({ r, open, onToggle, onPatch }: { r: BacklinkRow; open: boolean; on
       {open && (
         <div className="bl-body">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-            {r.angle && <div><div style={s.lab}>Idée de proposition (à ajouter à ta façon)</div><p style={s.p}>{r.angle}</p></div>}
+            {r.angle && <div><div style={s.lab}>Pourquoi ce site</div><p style={s.p}>{r.angle}</p></div>}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {r.url && <a href={r.url} target="_blank" rel="noopener noreferrer" style={s.ghost}><ArrowSquareOut size={13} weight="bold" /> Page visée</a>}
               {r.contact_url && <a href={r.contact_url} target="_blank" rel="noopener noreferrer" style={s.ghost}><ArrowSquareOut size={13} weight="bold" /> Page contact</a>}
@@ -125,15 +127,16 @@ function Row({ r, open, onToggle, onPatch }: { r: BacklinkRow; open: boolean; on
             <button type="button" onClick={saveNotes} style={{ ...s.ghost, alignSelf: 'flex-start' }}>Enregistrer</button>
             {err && <p style={{ ...s.p, color: 'var(--danger)' }}>{err}</p>}
           </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={s.lab}>E-mail proposé</div>
-            <p style={{ ...s.p, marginBottom: 6 }}>Objet : <strong style={{ color: 'var(--text)' }}>{msg.objet}</strong></p>
-            <textarea value={body} onChange={e => setTexte(e.target.value)} rows={13} aria-label="Texte de l’e-mail" style={s.area} />
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-              {r.email && <a href={lienGmail(r.email, msg.objet, body)} target="_blank" rel="noopener noreferrer" style={s.btn}><EnvelopeSimple size={14} weight="fill" /> Écrire dans Gmail</a>}
-              <button type="button" onClick={() => navigator.clipboard?.writeText(`${msg.objet}\n\n${body}`).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) })} style={s.ghost}>{copied ? <Check size={13} weight="bold" /> : <Copy size={13} weight="bold" />} {copied ? 'Copié' : 'Copier'}</button>
+          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div>
+              <div style={s.lab}>Ce qui est parti</div>
+              <p style={s.p}>
+                {r.email ? <>Adresse trouvée : <strong style={{ color: 'var(--text)' }}>{r.email}</strong>. </> : r.statut === 'a_contacter' ? 'Adresse pas encore cherchée sur le site. ' : ''}
+                {r.contacte_le ? <>Premier e-mail le {new Date(`${r.contacte_le}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}, relance automatique 7 jours plus tard si pas de réponse.</> : r.statut === 'a_contacter' && r.email ? `En file : ${LIENS_PAR_JOUR} sites contactés par jour d’envoi, les mieux notés d’abord.` : ''}
+              </p>
             </div>
-            {!r.email && <p style={{ ...s.small, marginTop: 6 }}>Pas d&apos;e-mail publié : copie le texte et colle-le dans leur formulaire de contact.</p>}
+            {contact?.reply_excerpt && <div><div style={s.lab}>Sa réponse</div><pre style={s.pre}>{contact.reply_excerpt}</pre></div>}
+            {r.email && r.statut !== 'a_contacter' && <a href={rechercheGmail(r.email)} target="_blank" rel="noopener noreferrer" style={{ ...s.ghost, alignSelf: 'flex-start' }}><MagnifyingGlass size={13} weight="bold" /> Voir l&apos;échange</a>}
           </div>
         </div>
       )}
@@ -186,6 +189,7 @@ const s: Record<string, React.CSSProperties> = {
   rowHead: { font: 'inherit', display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 14px', border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--text-2)' },
   dr: { fontSize: 12, fontWeight: 800, padding: '2px 8px', borderRadius: 8, background: 'var(--panel-bg)', color: 'var(--text)' },
   pill: { fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 999, background: 'var(--panel-bg)', whiteSpace: 'nowrap' },
+  pre: { margin: 0, padding: '10px 12px', borderRadius: 10, background: 'var(--panel-bg)', fontFamily: 'inherit', fontSize: 12.5, lineHeight: 1.5, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: 240, overflowY: 'auto' },
   area: { font: 'inherit', width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--panel-bg)', color: 'var(--text)', fontSize: 13, lineHeight: 1.55, resize: 'vertical', textTransform: 'none', letterSpacing: 0, fontWeight: 400 },
   input: { font: 'inherit', padding: '8px 10px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--panel-bg)', color: 'var(--text)', fontSize: 13, minWidth: 0, textTransform: 'none', letterSpacing: 0, fontWeight: 400 },
   btn: { font: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 999, border: 0, background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 13, fontWeight: 700, textDecoration: 'none', cursor: 'pointer' },

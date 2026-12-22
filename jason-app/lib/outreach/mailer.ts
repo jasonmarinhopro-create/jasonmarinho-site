@@ -125,6 +125,12 @@ export interface InboxScan {
   kinds: Map<string, 'stop' | 'non' | 'reponse'>
   /** Extrait de la dernière réponse lue (texte nouveau, sans la citation) et son objet, par adresse du contact */
   texts: Map<string, { text: string; subject: string; at: Date }>
+  /** Dernier message reçu du contact (date et Message-ID, pour répondre dans le même fil) */
+  lastIn: Map<string, { at: Date; messageId: string | null }>
+  /** Dernière réponse écrite à la main par Jason (dossier Envoyés, sans en-tête de désinscription) */
+  mine: Map<string, Date>
+  /** Messages lus dans le dossier Envoyés (null : dossier introuvable) */
+  sentScanned: number | null
 }
 
 /** Première partie texte d'un message (texte brut de préférence, sinon HTML). */
@@ -183,6 +189,10 @@ export async function scanInbox(
   const replies = new Map<string, Date>()
   const kinds = new Map<string, 'stop' | 'non' | 'reponse'>()
   const texts = new Map<string, { text: string; subject: string; at: Date }>()
+  const lastIn = new Map<string, { at: Date; messageId: string | null }>()
+  const mine = new Map<string, Date>()
+  let sentScanned: number | null = null
+  let sentFolder: string | null = null
   const bounces = new Set<string>()
   const matchedBy = { adresse: 0, fil: 0, domaine: 0 }
   let unmatched = 0
@@ -194,6 +204,8 @@ export async function scanInbox(
     const list = await client.list()
     const junk = list.find(f => f.specialUse === '\\Junk' || /^(inbox\.)?(spam|junk|ind[eé]sirables)$/i.test(f.path))
     if (junk) folders.push(junk.path)
+    const sent = list.find(f => f.specialUse === '\\Sent' || /^(inbox\.)?(sent|sent items|sent messages|envoy[ée]s|[ée]l[ée]ments envoy[ée]s)$/i.test(f.path))
+    if (sent) sentFolder = sent.path
   } catch { /* liste des dossiers indisponible : boîte de réception seule */ }
   try {
     for (const folder of folders) {
@@ -224,6 +236,8 @@ export async function scanInbox(
           }
           const when = msg.internalDate instanceof Date ? msg.internalDate : new Date()
           if (!replies.has(match.email)) { replies.set(match.email, when); matchedBy[match.how]++ }
+          const prevIn = lastIn.get(match.email)
+          if (!prevIn || prevIn.at < when) lastIn.set(match.email, { at: when, messageId: msg.envelope?.messageId ?? null })
           replyUids.push({ uid: msg.uid, email: match.email, subject: msg.envelope?.subject ?? '', at: when })
         }
         // Texte des réponses (30 au plus par dossier) : « stop » l'emporte sur tout le reste
@@ -248,8 +262,31 @@ export async function scanInbox(
       }
       if (scanned > max) break
     }
+    // Réponses de Jason (22/12/2026, Jason : « j'ai répondu à tout le monde, tu n'arrives pas
+    // à savoir si moi j'ai répondu ») : dossier Envoyés de la boîte. Les e-mails des
+    // séquences portent un en-tête de désinscription : ils ne comptent pas.
+    if (sentFolder) {
+      sentScanned = 0
+      const lock = await client.getMailboxLock(sentFolder)
+      try {
+        for await (const msg of client.fetch({ since }, { uid: true, envelope: true, internalDate: true, headers: ['list-unsubscribe'] })) {
+          if (++sentScanned > max) break
+          const headers = msg.headers?.toString('utf8') ?? ''
+          if (/list-unsubscribe:/i.test(headers)) continue
+          const when = msg.internalDate instanceof Date ? msg.internalDate : new Date()
+          for (const to of [...(msg.envelope?.to ?? []), ...(msg.envelope?.cc ?? [])]) {
+            const addr = (to.address ?? '').toLowerCase()
+            if (!known.has(addr)) continue
+            const prev = mine.get(addr)
+            if (!prev || prev < when) mine.set(addr, when)
+          }
+        }
+      } finally {
+        lock.release()
+      }
+    }
   } finally {
     await client.logout().catch(() => null)
   }
-  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds, texts }
+  return { replies, bounces: Array.from(bounces), scanned, matchedBy, unmatched, folders, kinds, texts, lastIn, mine, sentScanned }
 }

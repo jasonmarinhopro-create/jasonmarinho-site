@@ -23,6 +23,7 @@ export const LIEN_STATUT_LABEL = {
   a_repondu: 'A répondu',
   lien_obtenu: 'Lien obtenu',
   refuse: 'Refusé',
+  sans_reponse: 'Sans réponse',
   ecarte: 'Écarté',
 } as const
 
@@ -46,5 +47,43 @@ export function proposerMessageLien(c: { categorie: string }): { objet: string; 
   return {
     objet: i.objet,
     texte: `Bonjour,\n\n${PRESENTATION}\n\n${i.demande}\n\nJe reste disponible pour un échange de 15 minutes si c'est plus simple.\n\nBien à vous,\n${SIGNATURE}`,
+  }
+}
+
+// ─── Automatisation (22/12/2026) ────────────────────────────────────────────
+
+/** Nouveaux sites contactés par jour d'envoi : peu, pour rester une démarche choisie */
+export const LIENS_PAR_JOUR = 2
+/** Sites dont on cherche l'adresse e-mail par passage (pages visitées : temps limité) */
+export const LIENS_RECHERCHES_PAR_PASSAGE = 2
+
+/** Domaine racine (exemple.co.uk reste entier, blog.exemple.fr donne exemple.fr). */
+export function domaineRacine(host: string): string {
+  const h = host.toLowerCase().replace(/^www\./, '').replace(/\.$/, '')
+  const parts = h.split('.')
+  if (parts.length <= 2) return h
+  const sld = parts[parts.length - 2]
+  return (sld.length <= 3 && /^(co|com|org|gouv|net|ac)$/.test(sld)) ? parts.slice(-3).join('.') : parts.slice(-2).join('.')
+}
+
+/** Adresse trouvée sur un site : gardée seulement si elle est du domaine du site (pas l'hébergeur ni un tiers). */
+export function emailDuSite(email: string | null, domaine: string): string | null {
+  if (!email) return null
+  const e = email.trim().toLowerCase()
+  const d = e.split('@')[1]
+  if (!d || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return null
+  if (/^(no-?reply|ne-?pas-?repondre|privacy|dpo|rgpd|gdpr|abuse|postmaster|webmaster)@/.test(e)) return null
+  return domaineRacine(d) === domaineRacine(domaine) ? e : null
+}
+
+/** Statut d'un site d'après l'étape de son contact de prospection. null : inchangé. */
+export function statutDepuisStage(stage: string, aRepondu: boolean): 'contacte' | 'a_repondu' | 'refuse' | 'sans_reponse' | 'ecarte' | null {
+  switch (stage) {
+    case 'contacte': return 'contacte'
+    case 'a_repondu': case 'interesse': case 'inscrit': case 'client': return 'a_repondu'
+    case 'pas_interesse': return aRepondu ? 'refuse' : 'sans_reponse'
+    case 'desinscrit': return 'refuse'
+    case 'invalide': return 'ecarte'
+    default: return null
   }
 }

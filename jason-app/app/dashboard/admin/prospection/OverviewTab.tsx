@@ -51,7 +51,7 @@ export default function OverviewTab({ metier, contacts, stats, settings, config,
   const liste = conseils({
     chemins, cap: settings.daily_cap, ceiling, configured: config.configured, paused: settings.paused,
     fiches: fichesOk ? { visibles, revendiquees, sequencesActives: fichesActives } : null,
-    liens: backlinks ? { aContacter: backlinks.filter(b => b.statut === 'a_contacter').length, contactes: backlinks.filter(b => b.statut !== 'a_contacter' && b.statut !== 'ecarte').length, obtenus: backlinks.filter(b => b.statut === 'lien_obtenu').length } : null,
+    liens: backlinks ? { aContacter: backlinks.filter(b => b.statut === 'a_contacter').length, contactes: backlinks.filter(b => b.statut !== 'a_contacter' && b.statut !== 'ecarte').length, obtenus: backlinks.filter(b => b.statut === 'lien_obtenu').length, repondus: backlinks.filter(b => b.statut === 'a_repondu').length } : null,
   }).filter(c => metier === 'tous' || !c.action?.metier || c.action.metier === metier)
 
   const contactes = shown.reduce((n, m) => n + chemins[m].contactes, 0)

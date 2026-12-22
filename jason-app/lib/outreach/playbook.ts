@@ -496,6 +496,45 @@ Si quelque chose vous freine, dites-le-moi ou appelez-moi au ${OUTREACH_PHONE}, 
     ],
   },
 
+  // ─── Liens vers guidhote.fr (22/12/2026) ─────────────────────────────────
+  // Jason : « tu automatises à 100 %, tu contactes les gens avec une petite relance ».
+  // Sites de la table backlink_cibles, inscrits 2 par jour d'envoi (lib/outreach/liens-auto.ts).
+  {
+    key: 'liens_site',
+    nom: 'Liens : proposer Guidhôte à un site',
+    audience: 'autre',
+    description: 'Sites de l\'onglet Liens (médias, logiciels, offices de tourisme), inscrits automatiquement 2 par jour d\'envoi. 2 e-mails sur 7 jours.',
+    trigger: 'manuel',
+    end_stage: 'pas_interesse',
+    steps: [
+      {
+        delay_days: 0,
+        subject: 'Une ressource gratuite pour vos lecteurs hôtes ?',
+        body: `Bonjour {prenom},
+
+Je suis Jason Marinho, hôte et fondateur de Guidhôte (guidhote.fr), un site gratuit pour les hôtes en location courte durée : des guides pour ${VILLES_TOTAL} villes avec la taxe de séjour officielle, des calculateurs et un annuaire de pros (ménage, photo, dépannage).
+
+En parcourant le site{ entreprise}, je me suis dit que ces pages pourraient servir à vos lecteurs ou à vos clients. Si vous avez une page de ressources, un article sur la location courte durée ou un espace partenaires, un lien vers Guidhôte leur serait utile.
+
+Je peux aussi écrire un article pour vous, gratuitement et sans contrepartie, sur le sujet de votre choix : la taxe de séjour 2027, les règles par ville ou comment trouver une équipe de ménage fiable.
+
+Cela vous intéresserait ?`,
+      },
+      {
+        delay_days: 7,
+        subject: 'Une ressource gratuite pour vos lecteurs hôtes ?',
+        same_thread: true,
+        body: `Bonjour {prenom},
+
+Je me permets une petite relance sur mon message de la semaine dernière. Si un lien ou un article invité n'est pas d'actualité pour vous, aucun souci : je ne vous écrirai plus à ce sujet.
+
+Le site, si vous voulez y jeter un œil : https://guidhote.fr
+
+Belle journée,`,
+      },
+    ],
+  },
+
   // ─── Hôtes (gîtes et chambres d'hôtes, DATAtourisme) ─────────────────────
   // En pause tant que Jason ne la lance pas. Les contrats en ligne sont dans
   // l'offre Standard : ne jamais écrire qu'ils sont gratuits.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { sensReponse, proposerRelance, lienGmail } from './relance'
+import { etatEchange, proposerRappel, sensReponse, proposerRelance, lienGmail } from './relance'
 
 describe('sensReponse', () => {
   it.each([
@@ -45,4 +45,29 @@ describe('replyExcerpt', () => {
     expect(replyExcerpt('Oui ça m’intéresse\n\n\n\nLe lun. 15 déc. 2026, Jason a écrit :\n> Bonjour')).toBe('Oui ça m’intéresse')
   })
   it('coupe les réponses longues', () => { expect(replyExcerpt('a'.repeat(2000)).length).toBe(1201) })
+})
+
+describe('proposerRappel', () => {
+  it('court, au vouvoiement, dans le même fil, avec le lien du métier', () => {
+    const r = proposerRappel({ prenom: 'Marie', audience: 'photographe', ville: 'Lyon', objet: 'Vos photos à Lyon', joursDepuisMaReponse: 20 })
+    expect(r.objet).toBe('Re: Vos photos à Lyon')
+    expect(r.texte.startsWith('Bonjour Marie,')).toBe(true)
+    expect(r.texte).toContain('quelques semaines')
+    expect(r.texte).toContain('/annuaires/photographes/inscription')
+    expect(r.texte).not.toMatch(/—|\btu\b|\bnous\b/)
+  })
+})
+
+describe('etatEchange', () => {
+  const now = new Date('2026-12-22T12:00:00Z')
+  it('le pro a écrit en dernier : à répondre', () => {
+    expect(etatEchange({ replied_at: '2026-12-10T09:00:00Z' }, now)).toBe('a_repondre')
+    expect(etatEchange({ last_reply_at: '2026-12-20T09:00:00Z', my_reply_at: '2026-12-15T09:00:00Z' }, now)).toBe('a_repondre')
+  })
+  it('Jason a répondu : attente, puis rappel à 5 jours, puis sans nouvelles 10 jours après le rappel', () => {
+    expect(etatEchange({ last_reply_at: '2026-12-10T09:00:00Z', my_reply_at: '2026-12-20T09:00:00Z' }, now)).toBe('attente')
+    expect(etatEchange({ last_reply_at: '2026-12-10T09:00:00Z', my_reply_at: '2026-12-16T09:00:00Z' }, now)).toBe('rappel')
+    expect(etatEchange({ last_reply_at: '2026-12-01T09:00:00Z', my_reply_at: '2026-12-05T09:00:00Z', rappel_at: '2026-12-15T09:00:00Z' }, now)).toBe('attente')
+    expect(etatEchange({ last_reply_at: '2026-12-01T09:00:00Z', my_reply_at: '2026-12-05T09:00:00Z', rappel_at: '2026-12-10T09:00:00Z' }, now)).toBe('sans_nouvelles')
+  })
 })
