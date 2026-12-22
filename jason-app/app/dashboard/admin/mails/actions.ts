@@ -127,6 +127,18 @@ export async function moveMails(acc: string, path: string, uids: number[], dest:
   })
 }
 
+/** Alertes « nouvel e-mail » : réglage de l'admin connecté, pour lui seul. */
+export async function setAlertes(actif: boolean): Promise<Res<null>> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    const { data: { user } } = await (await createClient()).auth.getUser()
+    if (!user) throw new Error('Non authentifié.')
+    const { error } = await db.from('admin_mail_alertes').upsert({ user_id: user.id, actif: !!actif, updated_at: new Date().toISOString() })
+    if (error) throw new Error('Réglage non enregistré.')
+    return null
+  })
+}
+
 export async function loadQuotas(): Promise<Res<Quota[]>> {
   return wrap(async () => { await requireAdmin(); return quotas() })
 }

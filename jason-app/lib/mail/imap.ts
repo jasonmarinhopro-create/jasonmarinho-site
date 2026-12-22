@@ -76,7 +76,7 @@ async function getPooled(acc: MailAccountConfig): Promise<Pooled> {
   try { return await job } finally { CONNECTING.delete(key) }
 }
 
-async function withImap<T>(acc: MailAccountConfig, fn: (c: ImapFlow) => Promise<T>, retry = true): Promise<T> {
+export async function withImap<T>(acc: MailAccountConfig, fn: (c: ImapFlow) => Promise<T>, retry = true): Promise<T> {
   const key = poolKey(acc)
   const p = await getPooled(acc)
   const run = p.queue.then(() => fn(p.c))
@@ -281,7 +281,7 @@ export type BoxKey = 'main' | 'junk' | 'trash'
 const FETCH_ENV: FetchQueryObject = { ...FETCH_LIST, headers: ['list-unsubscribe', 'auto-submitted', 'precedence', 'references'] }
 const ENV_CACHE = new Map<string, { at: number; msgs: EnvMsg[] }>()
 const ENV_TTL = 45_000
-function forgetEnvelopes(accId: MailAccountId) { for (const k of ENV_CACHE.keys()) if (k.startsWith(`${accId}|`)) ENV_CACHE.delete(k) }
+export function forgetEnvelopes(accId: MailAccountId) { for (const k of ENV_CACHE.keys()) if (k.startsWith(`${accId}|`)) ENV_CACHE.delete(k) }
 
 async function envelopes(c: ImapFlow, accId: MailAccountId, path: string, box: 'in' | 'sent', query: SearchObject, limit: number): Promise<EnvMsg[]> {
   const lock = await c.getMailboxLock(path)
@@ -326,6 +326,17 @@ export async function loadEnvelopes(opts: { accounts: MailAccountId[]; box: BoxK
       return []
     }
   }))).flat()
+  return { msgs, errors }
+}
+
+/** Dossier « Envoyés » d'une boîte (créé s'il manque). */
+export const sentFolder = async (c: ImapFlow): Promise<string> => (await folderPath(c, 'sent', true)) ?? 'Sent'
+
+/** E-mails non lus des dernières 24 h, toutes boîtes, pour les alertes (sans marquer lu). */
+export async function nonLusRecents(): Promise<{ msgs: EnvMsg[]; errors: number }> {
+  let errors = 0
+  const since = new Date(Date.now() - 86400_000)
+  const msgs = (await Promise.all(accountsFromEnv().map(a => withImap(a, c => envelopes(c, a.id, 'INBOX', 'in', { since, seen: false }, 50)).catch(() => { errors++; return [] as EnvMsg[] })))).flat()
   return { msgs, errors }
 }
 

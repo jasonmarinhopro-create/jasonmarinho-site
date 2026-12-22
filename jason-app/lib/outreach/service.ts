@@ -358,6 +358,20 @@ export async function noterEchanges(db: Db, rows: EchangeRow[]): Promise<void> {
   await db.from('outreach_echanges').upsert(rows, { onConflict: 'contact_id,sens,at', ignoreDuplicates: true })
 }
 
+/** Jason a répondu ailleurs que dans l'app (Gmail) : dernière réponse et journal du contact. */
+export async function noterMaReponse(db: Db, emails: string[], at: Date): Promise<void> {
+  const list = Array.from(new Set(emails.map(e => e.toLowerCase()))).slice(0, 20)
+  if (!list.length) return
+  const iso = at.toISOString()
+  const { data } = await db.from('outreach_contacts').select('id, stage, my_reply_at, last_reply_at, replied_at').in('email_norm', list)
+  for (const c of data ?? []) {
+    await noterEchanges(db, [{ contact_id: c.id, sens: 'envoye', at: iso }])
+    if (c.my_reply_at && new Date(c.my_reply_at) >= at) continue
+    const rappel = estRappel(c) && ['a_repondu', 'interesse'].includes(c.stage)
+    await db.from('outreach_contacts').update({ my_reply_at: iso, ...(rappel ? { rappel_at: iso } : {}) }).eq('id', c.id)
+  }
+}
+
 export interface InboxResult { replies: number; optOuts: number; notInterested: number; texts?: number; mine?: number; sentScanned?: number | null; bounces: number; scanned: number; matchedBy: Record<'adresse' | 'fil' | 'domaine', number>; unmatched: number; folders: string[] }
 
 /**

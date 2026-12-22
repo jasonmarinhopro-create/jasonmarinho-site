@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowBendUpLeft, ArrowClockwise, ArrowUUpLeft, Bell, Broom, ClockCountdown, EnvelopeSimple, Handshake, HourglassMedium, House, LinkSimple, MagnifyingGlass, Paperclip, PaperPlaneTilt, PencilSimple, Star, Trash, Tray, WarningCircle, X } from '@phosphor-icons/react/dist/ssr'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
+import Link from 'next/link'
+import RelativeTime from '@/components/ui/RelativeTime'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { cardTitle } from '@/lib/ui/surface'
 import { defaultFrom, humanSize, lignesTri, quoteText, replySubject, type MailAccountId } from '@/lib/mail/pure'
@@ -14,7 +16,7 @@ import { aRepondre, htmlToText, inView, maDerniereReponse, type Conversation, ty
 import type { Quota, TriBoite } from '@/lib/mail/imap'
 import type { WhoTag } from '@/lib/mail/contacts'
 import { changeStage, marquerRepondu } from '../prospection/actions'
-import { applyTri, flagMails, listConversations, loadQuotas, loadTri, moveMails, openConversation, type Opened } from './actions'
+import { applyTri, flagMails, listConversations, loadQuotas, loadTri, moveMails, openConversation, setAlertes, type Opened } from './actions'
 import { Composer, type Draft, type Modele, type SlotView } from './Composer'
 import ThreadReader, { type ThreadAct } from './ThreadReader'
 import { CSS, initiales, quand, s, STAGE } from './mails-ui'
@@ -48,7 +50,7 @@ const VIDE: Partial<Record<Menu, string>> = {
   relancer: 'Personne à relancer pour le moment.',
 }
 
-export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; modeles: Modele[] }) {
+export default function MailsScreen({ slots, modeles, ouvrir = null, alertes = false, gmail = null }: { slots: SlotView[]; modeles: Modele[]; ouvrir?: string | null; alertes?: boolean; gmail?: { okAt: string | null; erreur: string | null } | null }) {
   const connected = useMemo(() => slots.filter(x => x.connected), [slots])
   const slotOf = useCallback((id: MailAccountId) => slots.find(x => x.id === id), [slots])
   const { confirm, dialog } = useConfirm()
@@ -79,6 +81,8 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
   const [tri, setTri] = useState<TriBoite[] | null>(null)
   const [triBusy, setTriBusy] = useState(false)
   const [triMsg, setTriMsg] = useState<string | null>(null)
+  const [alerte, setAlerte] = useState(alertes)
+  const aOuvrir = useRef(ouvrir)
   const reqId = useRef(0)
   const openId = useRef(0)
 
@@ -137,6 +141,23 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
     if (!r.ok) { setOpenErr(r.error); return }
     setOpened(r.data)
   }
+  // Arrivée depuis une notification : la conversation de cet e-mail s'ouvre toute seule
+  useEffect(() => {
+    if (!aOuvrir.current || !convs.length) return
+    const c = convs.find(x => x.msgs.some(m => m.messageId === aOuvrir.current))
+    aOuvrir.current = null
+    if (c) { setMenu('tous'); open(c) } else setToast({ ok: false, text: 'Cet e-mail n\'est plus dans tes reçus (archivé ou supprimé ?).' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [convs])
+
+  async function basculerAlertes() {
+    const on = !alerte
+    setAlerte(on)
+    const r = await setAlertes(on)
+    if (!r.ok) { setAlerte(!on); setToast({ ok: false, text: r.error }); return }
+    setToast({ ok: true, text: on ? 'Alertes activées, pour toi seulement.' : 'Alertes coupées.' })
+  }
+
   function fermer() { openId.current++; setSel(null); setNewOpen(false) }
 
   const signature = (acc: MailAccountId | '') => { const x = acc ? slotOf(acc)?.signature : ''; return x ? `\n\n${x}` : '' }
@@ -335,6 +356,13 @@ export default function MailsScreen({ slots, modeles }: { slots: SlotView[]; mod
             {qInput && <button type="button" aria-label="Effacer" onClick={() => { setQInput(''); setQ('') }} style={s.iconBtn}><X size={14} /></button>}
           </form>
           <button type="button" onClick={nouveau} style={s.btnP}><PencilSimple size={16} weight="bold" />Écrire</button>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12, fontSize: 12.5, color: 'var(--text-3)' }}>
+          <button type="button" role="switch" aria-checked={alerte} onClick={basculerAlertes} style={alerte ? s.chipOn : s.chip}><Bell size={14} weight={alerte ? 'fill' : 'regular'} />{alerte ? 'Alertes activées' : 'Me prévenir des nouveaux e-mails'}</button>
+          {alerte && <Link href="/dashboard/notifications" style={{ ...s.link, fontSize: 12.5 }}>Régler mes appareils</Link>}
+          {gmail && (gmail.erreur
+            ? <span style={{ color: '#B3412E' }}>Réponses écrites depuis Gmail : {gmail.erreur}.</span>
+            : <span>{gmail.okAt ? <>Réponses écrites depuis Gmail : vérifiées <RelativeTime iso={gmail.okAt} /></> : 'Réponses écrites depuis Gmail : première vérification dans quelques minutes'}</span>)}
         </div>
         {slots.some(x => !x.connected) && <Branchement slots={slots} compact />}
       </section>

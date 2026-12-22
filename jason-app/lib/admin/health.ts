@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261222_228_admin_mails_alertes.sql', what: 'Admin Mails : alertes sur le téléphone et recopie des réponses Gmail', table: 'admin_mail_etat', column: 'gmail_ok_at' },
   { file: '20261222_227_prospection_journal_echanges.sql', what: 'Prospection : journal des échanges avec les pros (statistiques de réponse et de relance)', table: 'outreach_echanges', column: 'sens' },
   { file: '20261222_221_prospection_reponses_liens.sql', what: 'Prospection : texte des réponses des pros et liste des sites pour les liens (backlinks)', table: 'backlink_cibles', column: 'statut' },
   { file: '20261222_223_reponses_de_jason_liens_auto.sql', what: 'Prospection : qui a écrit en dernier (réponses de Jason) et liens vers guidhote.fr en automatique', table: 'backlink_cibles', column: 'email_cherche_le' },
