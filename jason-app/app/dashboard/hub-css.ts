@@ -294,5 +294,5 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .pa-hero .hh-hstats a{background:#00493c}.pa-hero .hh-hstats a:hover{background:#005545}
 .pa-cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;min-width:0}
 .pa-col{display:flex;flex-direction:column;gap:10px;min-width:0}
-@media (max-width:800px){.pa-cols{display:flex;flex-direction:column}.pa-col{display:contents}.pa-cols .pa-today{order:1}.pa-cols .pa-dem{order:2}.pa-cols .pa-fiche{order:3}.pa-cols .pa-avis{order:4}.pa-cols .pa-clients{order:5}.pa-cols .pa-devis{order:6}.pa-cols .pa-newsc{order:7}}
+@media (max-width:800px){.pa-cols{display:flex;flex-direction:column;align-items:stretch}.pa-col{display:contents}.pa-cols .pa-today{order:1}.pa-cols .pa-dem{order:2}.pa-cols .pa-fiche{order:3}.pa-cols .pa-avis{order:4}.pa-cols .pa-clients{order:5}.pa-cols .pa-devis{order:6}.pa-cols .pa-newsc{order:7}}
 `
