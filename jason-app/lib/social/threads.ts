@@ -79,8 +79,19 @@ async function waitReady(id: string, token: string, tries = 8): Promise<boolean>
  * Publie un post. `pendingId` : conteneur créé à un passage précédent et encore
  * en traitement (vidéo) ; on le reprend au lieu d'en créer un autre.
  */
-export async function publishToThreads(userId: string, token: string, content: { body: string; mediaUrls: string[] }, pendingId: string | null = null): Promise<string> {
+/** Sujet (un par post) et sondage natif (2 à 4 choix) : paramètres du conteneur. */
+export function threadsExtras(opts: { topic_tag?: string | null; poll?: string[] | null } | null | undefined): Record<string, string> {
+  const out: Record<string, string> = {}
+  const tag = String(opts?.topic_tag ?? '').replace(/[#.&]/g, '').trim().slice(0, 50)
+  if (tag) out.topic_tag = tag
+  const poll = (opts?.poll ?? []).map(x => String(x).trim().slice(0, 25)).filter(Boolean).slice(0, 4)
+  if (poll.length >= 2) out.poll_attachment = JSON.stringify(Object.fromEntries(poll.map((o, i) => [`option_${'abcd'[i]}`, o])))
+  return out
+}
+
+export async function publishToThreads(userId: string, token: string, content: { body: string; mediaUrls: string[] }, pendingId: string | null = null, opts: { topic_tag?: string | null; poll?: string[] | null } | null = null): Promise<string> {
   const text = content.body.slice(0, THREADS_MAX)
+  const extras = threadsExtras(opts)
   let creationId = pendingId
   if (!creationId) {
     const media = content.mediaUrls.slice(0, 20)
@@ -91,10 +102,17 @@ export async function publishToThreads(userId: string, token: string, content: {
         children.push(c.id)
       }
       for (const c of children) if (!(await waitReady(c, token))) throw new Error('Threads : une image du carrousel n’est pas prête')
-      creationId = (await call<{ id: string }>(`${API}/${userId}/threads`, form({ media_type: 'CAROUSEL', children: children.join(','), text, access_token: token }))).id
+      creationId = (await call<{ id: string }>(`${API}/${userId}/threads`, form({ media_type: 'CAROUSEL', children: children.join(','), text, ...(extras.topic_tag ? { topic_tag: extras.topic_tag } : {}), access_token: token }))).id
     } else {
-      const params = media.length ? threadsMediaParams(media[0]) : { media_type: 'TEXT' }
-      creationId = (await call<{ id: string }>(`${API}/${userId}/threads`, form({ ...params, text, access_token: token }))).id
+      const params: Record<string, string> = media.length ? threadsMediaParams(media[0]) : { media_type: 'TEXT' }
+      // Sondage : posts texte seulement ; sujet : tous. Refusés par l'API : on publie sans.
+      const ex = media.length ? (extras.topic_tag ? { topic_tag: extras.topic_tag } : {}) : extras
+      try {
+        creationId = (await call<{ id: string }>(`${API}/${userId}/threads`, form({ ...params, text, ...ex, access_token: token }))).id
+      } catch (err) {
+        if (!Object.keys(ex).length) throw err
+        creationId = (await call<{ id: string }>(`${API}/${userId}/threads`, form({ ...params, text, access_token: token }))).id
+      }
     }
   }
   if (!(await waitReady(creationId, token))) throw new ThreadsMediaTimeoutError(creationId)

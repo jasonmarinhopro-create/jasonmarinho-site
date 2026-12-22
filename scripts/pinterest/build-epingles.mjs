@@ -28,6 +28,18 @@ const CALENDRIER = path.join(ROOT, 'data/pinterest/calendrier.json')
 const SITE = 'https://guidhote.fr'
 const N = 50
 const FEED_MAX = 30
+// Tableaux thématiques (22/12/2026, audit : 5 à 10 tableaux aux noms riches en
+// mots-clés, Tailwind) : un flux par tableau. Les épingles diffusées à partir de
+// BOARDS_FROM vont dans le flux de leur tableau ; rss-pinterest.xml (tableau
+// « Location courte durée : conseils d'hôte ») garde seulement les plus anciennes.
+export const BOARDS_FROM = '2026-12-23'
+export const BOARDS = [
+  { key: 'calendrier', nom: 'Remplir son calendrier Airbnb', description: 'Prix, saisons, annonce, avis et réservation directe : les conseils pour remplir ta location courte durée toute l’année.', categories: ['revenus', 'visibilite'] },
+  { key: 'accueil', nom: 'Accueil voyageurs et expérience Airbnb', description: 'Check-in, équipement, déco, imprévus et avis 5 étoiles : bien accueillir tes voyageurs en location saisonnière.', categories: ['experience'] },
+  { key: 'reglementation', nom: 'Réglementation et fiscalité meublé de tourisme', description: 'Taxe de séjour, déclaration, LMNP, classement, numéro d’enregistrement : les règles de la location meublée de tourisme, sourcées.', categories: ['reglementation', 'fiscalite'] },
+  { key: 'gestion', nom: 'Gestion location courte durée : outils et ménage', description: 'Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.', categories: ['automatisation', 'ressources', 'conciergerie', 'driing'] },
+]
+export const boardOf = categorySlug => BOARDS.find(b => b.categories.includes(categorySlug)) ?? BOARDS[3]
 // Articles publiés après ce jour : prioritaires (nouveaux, absents de la liste écrite à la main)
 const DEPART = '2026-12-21'
 const W = 1000, H = 1500
@@ -122,7 +134,7 @@ h1 span{background:linear-gradient(transparent 64%,#F2BE3D 64%,#F2BE3D 90%,trans
 }
 
 /** Flux RSS 2.0 pour Pinterest : seulement les épingles diffusées, lien suivi, image en enclosure. */
-export function feedXml(list, sizeOf) {
+export function feedXml(list, sizeOf, board = null) {
   const items = list.map(({ a, day }) => {
     const img = `${SITE}/img/pinterest/${a.slug}.jpg`
     const link = `${SITE}/blog/${a.slug}?utm_source=pinterest&utm_medium=social&utm_campaign=${a.slug}`
@@ -142,10 +154,10 @@ export function feedXml(list, sizeOf) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Guidhôte : conseils pour la location courte durée</title>
+    <title>${board ? escXml(`Guidhôte : ${board.nom}`) : 'Guidhôte : conseils pour la location courte durée'}</title>
     <link>${SITE}/blog</link>
-    <atom:link href="${SITE}/rss-pinterest.xml" rel="self" type="application/rss+xml"/>
-    <description>Réglementation, taxe de séjour, ménage, déco, réservation directe : les guides pratiques de Guidhôte pour les hôtes en location courte durée.</description>
+    <atom:link href="${SITE}/${board ? `rss-pinterest-${board.key}.xml` : 'rss-pinterest.xml'}" rel="self" type="application/rss+xml"/>
+    <description>${board ? escXml(board.description) : 'Réglementation, taxe de séjour, ménage, déco, réservation directe : les guides pratiques de Guidhôte pour les hôtes en location courte durée.'}</description>
     <language>fr-FR</language>
     <lastBuildDate>${new Date(last + 'T07:00:00Z').toUTCString()}</lastBuildDate>
 ${items}
@@ -215,8 +227,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (todo.length) await render(todo)
     console.log(`Épingles dessinées : ${todo.length}`)
   }
-  const out = diffusees(cal, today).map(([s, day]) => ({ a: bySlug.get(s), day }))
-    .filter(x => x.a && fs.existsSync(path.join(OUT_DIR, `${x.a.slug}.jpg`))).slice(-FEED_MAX)
-  fs.writeFileSync(FEED, feedXml(out, slug => fs.statSync(path.join(OUT_DIR, `${slug}.jpg`)).size))
+  const all = diffusees(cal, today).map(([s, day]) => ({ a: bySlug.get(s), day }))
+    .filter(x => x.a && fs.existsSync(path.join(OUT_DIR, `${x.a.slug}.jpg`)))
+  const size = slug => fs.statSync(path.join(OUT_DIR, `${slug}.jpg`)).size
+  const out = all.filter(x => x.day < BOARDS_FROM).slice(-FEED_MAX)
+  fs.writeFileSync(FEED, feedXml(out, size))
   console.log(`rss-pinterest.xml : ${out.length} épingle(s) diffusée(s)`)
+  for (const b of BOARDS) {
+    // Toutes les épingles diffusées du thème (aussi celles d avant BOARDS_FROM : une même épingle dans un second tableau est une bonne pratique)
+    const items = all.filter(x => boardOf(x.a.categorySlug) === b).slice(-FEED_MAX)
+    fs.writeFileSync(path.join(ROOT, `rss-pinterest-${b.key}.xml`), feedXml(items, size, b))
+    console.log(`rss-pinterest-${b.key}.xml : ${items.length} épingle(s)`)
+  }
 }

@@ -144,6 +144,14 @@ export function threadsSlot(now, takenDays = []) {
   return d
 }
 
+/** Réglages Threads de la cible : sujet et sondage. */
+export function threadsOptions(spec) {
+  const o = {}
+  if (spec?.sujet) o.topic_tag = String(spec.sujet).trim()
+  if (Array.isArray(spec?.sondage)) o.poll = spec.sondage.map(x => String(x).trim())
+  return Object.keys(o).length ? o : null
+}
+
 /** Texte publié : le texte de la routine, puis le lien suivi s'il y en a un. */
 export function threadsText(spec) {
   const link = spec.lien ? trackedLink(spec.lien, spec.slug, 'threads') : ''
@@ -178,7 +186,14 @@ export function checkThreads(spec) {
     else if (String(v.titre).replace(/\*/g, '').length > 70) errs.push('visuel : titre de 70 caractères au plus')
     if (spec.photo !== undefined && !/^(pexels:.{3,80}|img\/.+\.(jpe?g|png|webp))$/.test(String(spec.photo))) errs.push('photo : pexels:<recherche> ou img/…')
   } else if (spec?.photo !== undefined) errs.push('photo seulement avec un visuel')
-  const extra = Object.keys(spec ?? {}).filter(k => !['reseau', 'slug', 'texte', 'lien', 'pilier', 'maintenant', 'visuel', 'photo'].includes(k))
+  // Sujet (un par post) et sondage natif (22/12/2026, audit Threads)
+  if (spec?.sujet !== undefined && !/^[^#.&]{2,50}$/.test(String(spec.sujet))) errs.push('sujet : 2 à 50 caractères, sans # . ni &')
+  if (spec?.sondage !== undefined) {
+    const o = spec.sondage
+    if (!Array.isArray(o) || o.length < 2 || o.length > 4 || o.some(x => typeof x !== 'string' || !x.trim() || x.length > 25)) errs.push('sondage : 2 à 4 choix de 25 caractères au plus')
+    if (spec.visuel) errs.push('sondage : seulement sur un post sans visuel')
+  }
+  const extra = Object.keys(spec ?? {}).filter(k => !['reseau', 'slug', 'texte', 'lien', 'pilier', 'maintenant', 'visuel', 'photo', 'sujet', 'sondage'].includes(k))
   if (extra.length) errs.push(`champs inconnus : ${extra.join(', ')}`)
   return errs
 }
@@ -188,9 +203,11 @@ export function captions(spec) {
   const tags = (spec.hashtags ?? []).join(' ')
   const fbBase = String(spec.legende_facebook || spec.legende).trim()
   const igBase = String(spec.legende_instagram || spec.legende).trim()
-  const fb = [fbBase, spec.lien ? trackedLink(spec.lien, spec.slug, 'facebook') : '', tags].filter(Boolean).join('\n\n')
+  // 22/12/2026 (audit) : sur Facebook, le lien part en premier commentaire, pas dans la légende
+  const fb = [fbBase, spec.lien ? 'Le lien est en commentaire.' : '', tags].filter(Boolean).join('\n\n')
   const ig = [igBase, spec.lien ? 'Le lien est dans la bio : guidhote.fr' : '', tags].filter(Boolean).join('\n\n')
-  return { facebook: fb, instagram: ig }
+  const fbComment = spec.lien ? `À lire : ${trackedLink(spec.lien, spec.slug, 'facebook')}` : null
+  return { facebook: fb, instagram: ig, fbComment }
 }
 
 /**
@@ -239,11 +256,17 @@ export function checkLinkedIn(spec, opts = {}) {
 
 /** Texte publié sur LinkedIn : légende, lien suivi, sources, hashtags. */
 export function linkedinCaption(spec) {
-  const sources = (spec.sources ?? []).map(x => `- ${x.titre.trim()} : ${x.url}`).join('\n')
+  // 22/12/2026 (audit) : aucun lien dans le post (portée), les sources nommées ; liens en premier commentaire
+  const names = (spec.sources ?? []).map(x => x.titre.trim().replace(/\s*:\s*$/, ''))
   return [
     String(spec.legende).trim(),
-    spec.lien ? `À lire : ${trackedLink(spec.lien, spec.slug, 'linkedin')}` : '',
-    sources ? `Sources :\n${sources}` : '',
-    (spec.hashtags ?? []).join(' '),
+    names.length ? `Sources : ${names.join(' ; ')} (liens en commentaire).` : '',
+    (spec.hashtags ?? []).slice(0, 3).join(' '),
   ].filter(Boolean).join('\n\n')
+}
+
+/** Premier commentaire LinkedIn : le lien suivi vers le site et les liens des sources. */
+export function linkedinFirstComment(spec) {
+  const sources = (spec.sources ?? []).map(x => `- ${x.titre.trim()} : ${x.url}`).join('\n')
+  return [spec.lien ? `À lire : ${trackedLink(spec.lien, spec.slug, 'linkedin')}` : '', sources ? `Sources :\n${sources}` : ''].filter(Boolean).join('\n\n') || null
 }

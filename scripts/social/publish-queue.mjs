@@ -16,7 +16,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText, threadsVisualSpec } from './spec.mjs'
+import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText, threadsVisualSpec, threadsOptions, linkedinFirstComment } from './spec.mjs'
 import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
@@ -69,6 +69,15 @@ async function rest(pathq, init = {}) {
 // adresse. À la même adresse, navigateurs et réseaux gardaient l'ancienne image
 // en cache (cache-control d'un an), Jason voyait encore l'ancien surlignage.
 const RUN = Date.now().toString(36)
+/** Cibles d'une publication ; sans la colonne options (migration 221 pas encore passée), sans elle. */
+async function insertTargets(rows) {
+  try { return await rest('social_post_targets', { method: 'POST', body: JSON.stringify(rows) }) } catch (err) {
+    if (!/options/.test(String(err?.message)) || !rows.some(r => 'options' in r)) throw err
+    console.log('::warning title=Colonne options absente::publication sans premier commentaire ni sondage')
+    return rest('social_post_targets', { method: 'POST', body: JSON.stringify(rows.map(({ options, ...r }) => r)) })
+  }
+}
+
 async function upload(file, dest0) {
   const dest = dest0.replace(/^(auto\/[^/]+)\//, `$1/${RUN}/`)
   const res = await fetch(`${URL_}/storage/v1/object/${BUCKET}/${dest}`, {
@@ -123,10 +132,10 @@ async function publishOne(file) {
   const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
     created_by: admin.id, body: c.facebook, media_urls: media, platforms: ['facebook', 'instagram'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
-  await rest('social_post_targets', { method: 'POST', body: JSON.stringify([
-    { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null },
-    { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram },
-  ]) })
+  await insertTargets([
+    { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null, options: c.fbComment ? { first_comment: c.fbComment } : null },
+    { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram, options: null },
+  ])
   // Cibles story à part : si la migration 160 manque, le post part quand même
   if (story.length) {
     await rest('social_post_targets', { method: 'POST', body: JSON.stringify(['facebook_story', 'instagram_story'].map(platform => (
@@ -162,7 +171,8 @@ async function publishLinkedIn(file) {
   const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
     created_by: admin.id, body, media_urls: media, platforms: ['linkedin'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
-  await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{ post_id: post.id, platform: 'linkedin', status: 'pending', body_override: null }]) })
+  const fc = linkedinFirstComment(spec)
+  await insertTargets([{ post_id: post.id, platform: 'linkedin', status: 'pending', body_override: null, options: fc ? { first_comment: fc } : null }])
   fs.rmSync(out, { recursive: true, force: true })
   return { slug: spec.slug, format: spec.format, slot: slot.toISOString(), images: media.length }
 }
@@ -320,7 +330,7 @@ async function publishThreads(file) {
   const [post] = await rest('social_posts', { method: 'POST', body: JSON.stringify({
     created_by: admin.id, body, media_urls: media, platforms: ['threads'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
-  await rest('social_post_targets', { method: 'POST', body: JSON.stringify([{ post_id: post.id, platform: 'threads', status: 'pending', body_override: null }]) })
+  await insertTargets([{ post_id: post.id, platform: 'threads', status: 'pending', body_override: null, options: threadsOptions(spec) }])
   return { slug: spec.slug, format: media.length ? 'photo' : 'texte', slot: slot.toISOString(), images: media.length }
 }
 

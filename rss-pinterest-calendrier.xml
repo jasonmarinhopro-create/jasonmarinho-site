@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Guidhôte : Remplir son calendrier Airbnb</title>
+    <link>https://guidhote.fr/blog</link>
+    <atom:link href="https://guidhote.fr/rss-pinterest-calendrier.xml" rel="self" type="application/rss+xml"/>
+    <description>Prix, saisons, annonce, avis et réservation directe : les conseils pour remplir ta location courte durée toute l’année.</description>
+    <language>fr-FR</language>
+    <lastBuildDate>Mon, 21 Dec 2026 07:00:00 GMT</lastBuildDate>
+
+  </channel>
+</rss>

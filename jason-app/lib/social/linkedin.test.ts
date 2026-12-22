@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { apiVersion, escapeLittleText, buildLinkedInPost } from './linkedin'
-import { linkedinSlot, checkLinkedIn, linkedinCaption } from '../../../scripts/social/spec.mjs'
+import { linkedinSlot, checkLinkedIn, linkedinCaption, linkedinFirstComment } from '../../../scripts/social/spec.mjs'
 
 describe('LinkedIn : API', () => {
   it('version de l’API : le mois d’il y a deux mois', () => {
@@ -41,11 +41,14 @@ describe('LinkedIn : file de la routine', () => {
     expect(checkLinkedIn({ ...spec, sources: [{ titre: 'X', url: 'http://x' }] }).join()).toMatch(/url https/)
     expect(checkLinkedIn({ ...spec, format: 'reel' }).join()).toMatch(/carrousel ou photo/)
   })
-  it('texte publié : légende, lien suivi, sources, hashtags', () => {
+  it('texte publié sans lien (sources nommées), liens en premier commentaire', () => {
     const t = linkedinCaption(spec)
-    expect(t).toContain('utm_source=linkedin')
-    expect(t).toContain('Sources :\n- Service-Public.fr : https://www.service-public.fr/x')
+    expect(t).not.toMatch(/https?:/)
+    expect(t).toContain('Sources : Service-Public.fr (liens en commentaire).')
     expect(t.endsWith('#airbnb')).toBe(true)
+    const c = linkedinFirstComment(spec)!
+    expect(c).toContain('utm_source=linkedin')
+    expect(c).toContain('Sources :\n- Service-Public.fr : https://www.service-public.fr/x')
   })
 })
 

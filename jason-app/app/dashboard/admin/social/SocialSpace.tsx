@@ -195,6 +195,24 @@ export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: Visit
           <div><span style={{ ...st.kNum, fontSize: 15 }}>Pinterest Analytics</span><span style={st.kLbl}>Vues et enregistrements</span></div>
         </div>
       </section>
+      <section className="jm-block" style={st.col}>
+        <h2 style={st.title}>Tableaux et flux</h2>
+        <p style={st.note}>Chaque tableau lit son propre flux. Dans Pinterest : crée le tableau avec ce nom et cette description, puis Paramètres, Publication automatique, colle l’adresse du flux et choisis le tableau.</p>
+        <div className="sp-boards">
+          {PIN_BOARDS.map(b => (
+            <div key={b.key} className="sp-board">
+              <b>{b.nom}</b>
+              <span style={st.note}>{b.description}</span>
+              <code>https://guidhote.fr/rss-pinterest-{b.key}.xml</code>
+            </div>
+          ))}
+          <div className="sp-board" style={{ opacity: .75 }}>
+            <b>Location courte durée : conseils d’hôte</b>
+            <span style={st.note}>Le premier tableau : il garde ses épingles, les nouvelles vont dans les tableaux thématiques.</span>
+            <code>https://guidhote.fr/rss-pinterest.xml</code>
+          </div>
+        </div>
+      </section>
       <div className="jm-cols2">
         <section className="jm-block" style={st.col}>
           <h2 style={st.title}>Déjà diffusées</h2>
@@ -212,6 +230,14 @@ export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: Visit
     </div>
   )
 }
+
+// Tableaux Pinterest (scripts/pinterest/build-epingles.mjs, BOARDS)
+const PIN_BOARDS = [
+  { key: 'calendrier', nom: 'Remplir son calendrier Airbnb', description: 'Prix, saisons, annonce, avis et réservation directe : les conseils pour remplir ta location courte durée toute l’année.' },
+  { key: 'accueil', nom: 'Accueil voyageurs et expérience Airbnb', description: 'Check-in, équipement, déco, imprévus et avis 5 étoiles : bien accueillir tes voyageurs en location saisonnière.' },
+  { key: 'reglementation', nom: 'Réglementation et fiscalité meublé de tourisme', description: 'Taxe de séjour, déclaration, LMNP, classement, numéro d’enregistrement : les règles de la location meublée de tourisme, sourcées.' },
+  { key: 'gestion', nom: 'Gestion location courte durée : outils et ménage', description: 'Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.' },
+]
 
 function Pin({ p, visits }: { p: PinRow; visits?: number }) {
   return (
@@ -238,6 +264,10 @@ const CSS = `
 .sp-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--tile-bg);color:var(--text);text-decoration:none}
 .sp-btn:hover{color:var(--accent-text)}
 .sp-pins{display:flex;flex-direction:column;gap:10px}
+.sp-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sp-board{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--tile-bg);min-width:0}
+.sp-board b{font-size:14px;color:var(--text)}
+.sp-board code{font-size:12px;color:var(--accent-text);overflow-wrap:anywhere;user-select:all}
 .sp-goal{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 @media (max-width:900px){.sp-goal{grid-template-columns:minmax(0,1fr)}}
 .sp-gcard{padding:16px 18px;border-radius:14px;background:var(--tile-bg);min-width:0}

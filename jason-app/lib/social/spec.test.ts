@@ -43,10 +43,11 @@ describe('fichier de publication des réseaux', () => {
     expect(checkSpec({ ...ok, story: { texte: 'x'.repeat(91) } }).some(e => e.startsWith('story'))).toBe(true)
     expect(checkSpec({ ...ok, story: 'oui' }).some(e => e.startsWith('story'))).toBe(true)
   })
-  it('légendes : lien suivi sur Facebook, lien en bio sur Instagram', () => {
+  it('légendes : lien Facebook en premier commentaire, lien en bio sur Instagram', () => {
     const c = captions(ok)
-    expect(c.facebook).toContain('utm_source=facebook')
-    expect(c.facebook).toContain('utm_campaign=taxe-de-sejour-3-erreurs')
+    expect(c.facebook).not.toContain('https://')
+    expect(c.fbComment).toContain('utm_source=facebook')
+    expect(c.fbComment).toContain('utm_campaign=taxe-de-sejour-3-erreurs')
     expect(c.instagram).not.toContain('https://')
     expect(c.instagram).toContain('lien est dans la bio')
     expect(c.instagram.endsWith('#airbnb #locationcourteduree')).toBe(true)

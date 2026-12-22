@@ -55,10 +55,11 @@ et pages utiles au passage.
      `historique.md`, avec ses stories (`story.texte` + `story.frames`, voir
      plus bas). Si tu le déposes un autre jour, il part au prochain jour de
      post.
-   - **Stories** : **tous les jours**. Les jours de post, ce sont celles du
-     post (rien d'autre à faire). Les autres jours (mardi, jeudi, samedi),
-     dépose un fichier `stories` (voir « Stories des jours sans post ») : il
-     part à 12 h (Paris, 13 h en été).
+   - **Stories** : celles des posts, plus **le mardi et le jeudi** (fichier
+     `stories`, voir « Stories des jours sans post », à 12 h Paris). **Plus de
+     stories le samedi** (audit du 22/12/2026 : les stories sont surtout vues
+     par les abonnés, peu nombreux ; elles coûtent plus qu'elles ne
+     rapportent).
    - **Avance** : regarde aussi le lendemain. S'il manque quelque chose
      demain (post ou stories), prépare-le dès aujourd'hui (`"jour"` pour les
      stories ; un post part toujours au prochain jour de post libre). Ainsi
@@ -142,6 +143,14 @@ portée : le mot-clé principal va dans **la première phrase de la légende**
 (la recherche Instagram et Google lisent les légendes).
 
 ## Formats (alterne : jamais deux fois le même format de suite)
+
+**Audit du 22/12/2026** : sur Facebook, Meta montre de plus en plus de Reels
+(25 % de Reels du jour en plus fin 2025) ; sur Instagram, les Reels touchent
+le plus de monde et les carrousels engagent le plus. Donc **2 Reels sur les
+4 posts de la semaine**, et des carrousels faits pour être **envoyés** :
+liste pratique, chiffres d'une ville, et une phrase du type « envoie-le à
+ton co-hôte » (les partages en message sont un signal fort d'Instagram). Le
+mot-clé principal dans la première phrase de la légende.
 
 - **Reel** (vidéo verticale animée, 15 à 30 s) : 3 à 6 scènes, une idée par
   scène, texte court (une scène se lit en 3 à 5 secondes). Le meilleur pour la
@@ -370,6 +379,10 @@ conseille au moins un post par jour ouvré pour une page
 (business.linkedin.com, bonnes pratiques des pages) ; on commence à 3 posts
 vérifiés plutôt que 5 moyens.
 
+- **Liens** (audit du 22/12/2026) : aucun lien dans le texte du post. Le
+  lien du site et ceux des sources partent tout seuls en **premier
+  commentaire** ; le post nomme seulement les sources (« Sources :
+  Service-Public.fr (liens en commentaire) »). 2 ou 3 hashtags.
 - **Public** : hôtes qui louent sérieusement (plusieurs logements, conciergeries,
   investisseurs), pros de l'annuaire, hôtels et résidences. Ton plus posé
   qu'Instagram, toujours le tutoiement et le « je » de Jason.
@@ -441,7 +454,16 @@ son propre objectif ») :
   moitié des vues (Social Media Today et Agorapulse, d'après Meta).
 
 **Calendrier** : un post **chaque jour ouvré à 8 h 30** (Paris, heure
-d'hiver). À chaque passage, si le post Threads du prochain jour ouvré manque
+d'hiver ; Buffer place le meilleur créneau de Threads le jeudi à 9 h).
+
+**Sujet** (champ `sujet`, un par post, audit du 22/12/2026 : Meta conseille
+d'en mettre un) : toujours l'un de ceux-ci, pour être classé au même endroit :
+`Airbnb`, `Location courte durée`, `Hôtes Airbnb`.
+
+**Sondage natif le vendredi** (champ `sondage`, 2 à 4 choix de 25 caractères
+au plus, sans visuel) : un vote coûte moins d'effort qu'une réponse écrite.
+Ex. `"sondage": ["Boîte à clés", "Accueil en personne"]`, le texte pose la
+question. À chaque passage, si le post Threads du prochain jour ouvré manque
 (ni dans `historique.md`, colonne « Threads », ni dans
 `data/social-queue/`), dépose-le. Thème du jour :
 - **lundi** : une question ouverte aux hôtes (« Vous faites comment pour… ? ») ;
@@ -450,7 +472,7 @@ d'hiver). À chaque passage, si le post Threads du prochain jour ouvré manque
 - **mercredi** : un avis tranché ou une idée reçue démontée (chiffre ou
   règle : source officielle obligatoire, sinon pas de chiffre) ;
 - **jeudi** : une astuce express, trois lignes, applicable le jour même ;
-- **vendredi** : un sondage en texte (« A ou B ? ») ou un retour d'expérience.
+- **vendredi** : un sondage natif (champ `sondage`) ou un retour d'expérience.
 
 **Écriture** : texte seul, 500 caractères au plus lien compris (idéal :
 150 à 300). Première phrase forte, une seule idée, ton direct et simple, une
@@ -465,7 +487,7 @@ conversation d'abord).
   "texte": "Hôtes : la veille de Noël, vous gardez le ménage pour vous ou vous le confiez à votre équipe ? Moi je bloque la nuit du 24 pour souffler. Et vous ?" }
 ```
 Champs permis : `reseau`, `slug`, `texte`, `lien` (facultatif, guidhote.fr),
-`pilier`, `maintenant`, `visuel` et `photo` (facultatifs, voir plus bas).
+`pilier`, `maintenant`, `sujet`, `sondage`, `visuel` et `photo` (facultatifs).
 
 **Visuel** (22/12/2026) : Threads est pensé pour le texte, mais les posts
 avec image y font environ 60 % de réactions de plus que le texte seul

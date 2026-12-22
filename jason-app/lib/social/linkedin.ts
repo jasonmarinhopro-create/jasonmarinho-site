@@ -235,3 +235,13 @@ export async function replyToLinkedInComment(organizationId: string, token: stri
   })
   return res.headers.get('x-restli-id') ?? ((await res.json().catch(() => ({}))) as { $URN?: string }).$URN ?? 'ok'
 }
+
+/** Commentaire de la page sous son propre post (le lien et les sources, 22/12/2026 : liens hors du texte du post). */
+export async function commentOnLinkedInPost(organizationId: string, token: string, postUrn: string, text: string): Promise<string> {
+  const res = await api(token, `/socialActions/${encodeURIComponent(postUrn)}/comments`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ actor: `urn:li:organization:${organizationId}`, object: postUrn, message: { text } }),
+  })
+  return res.headers.get('x-restli-id') ?? 'ok'
+}

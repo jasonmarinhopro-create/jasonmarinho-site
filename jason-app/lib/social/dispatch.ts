@@ -5,9 +5,9 @@
 
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
-import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor } from '@/lib/social/linkedin'
+import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, commentOnLinkedInPost } from '@/lib/social/linkedin'
 export { isAccountFor }
-import { publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
+import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
@@ -79,7 +79,7 @@ export async function dispatchPost(postId: string): Promise<void> {
       } else if (target.platform === 'threads') {
         // Version courte du post (body_override) ; media_override : visuels propres à Threads
         const media = (target.media_override as string[] | null)?.length ? target.media_override as string[] : content.mediaUrls
-        externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: media }, target.pending_media_id ?? null)
+        externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: media }, target.pending_media_id ?? null, (target.options ?? null) as { topic_tag?: string; poll?: string[] } | null)
       } else if (target.platform === 'instagram') {
         externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
       } else if (storyNetwork(target.platform)) {
@@ -104,6 +104,16 @@ export async function dispatchPost(postId: string): Promise<void> {
         externalId = done.join(',')
       } else {
         throw new Error(`Plateforme non supportée pour le moment : ${target.platform}`)
+      }
+      // Lien en premier commentaire (22/12/2026, audit : liens hors du texte du post sur Facebook et LinkedIn)
+      const firstComment = (target.options as { first_comment?: string } | null)?.first_comment
+      if (firstComment && (target.platform === 'facebook' || target.platform === 'linkedin')) {
+        try {
+          if (target.platform === 'facebook') await replyToComment('facebook', externalId, accessToken, firstComment)
+          else await commentOnLinkedInPost(account.external_account_id, await linkedinToken(db, account), externalId, firstComment)
+        } catch (err) {
+          log.warn('premier commentaire non publié', { platform: target.platform, err: err instanceof Error ? err.message : String(err) })
+        }
       }
       const { error: writeErr } = await db.from('social_post_targets').update({
         status: 'published',

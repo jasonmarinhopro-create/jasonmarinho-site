@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Guidhôte : Gestion location courte durée : outils et ménage</title>
+    <link>https://guidhote.fr/blog</link>
+    <atom:link href="https://guidhote.fr/rss-pinterest-gestion.xml" rel="self" type="application/rss+xml"/>
+    <description>Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.</description>
+    <language>fr-FR</language>
+    <lastBuildDate>Mon, 21 Dec 2026 07:00:00 GMT</lastBuildDate>
+
+  </channel>
+</rss>

@@ -26,8 +26,8 @@ export const ALL_PLATFORMS = ['instagram', 'facebook', 'threads', 'pinterest', '
 export type Network = 'facebook' | 'instagram' | 'threads' | 'linkedin'
 export const NETWORKS: Network[] = ['facebook', 'instagram', 'threads', 'linkedin']
 export const NETWORK_RHYTHM: Record<Network, string> = {
-  facebook: '4 posts par semaine à 18 h, stories chaque jour à midi',
-  instagram: '4 posts par semaine à 18 h, stories chaque jour à midi',
+  facebook: '4 posts par semaine à 18 h, stories le mardi et le jeudi',
+  instagram: '4 posts par semaine à 18 h, stories le mardi et le jeudi',
   threads: 'Un post écrit pour Threads chaque jour de semaine à 8 h 30, pour lancer la conversation',
   linkedin: '3 posts sourcés par semaine (mardi, mercredi, jeudi) à 9 h',
 }
@@ -61,13 +61,15 @@ export const SPACES: Record<Space, {
   meta: {
     label: 'Facebook + Instagram', icons: ['facebook', 'instagram'], networks: ['facebook', 'instagram'], utm: ['facebook', 'instagram'],
     connect: '/api/social/connect/meta', perWeek: 4, unit: 'posts', short: '4 posts par semaine et des stories',
-    rhythm: '4 posts par semaine à 18 h, des stories chaque jour à midi',
+    rhythm: '4 posts par semaine à 18 h (dont 2 Reels) avec leurs stories, et des stories le mardi et le jeudi à midi',
     objective: 'Apprendre en images : carrousels, Reels et stories pour la communauté des hôtes.',
     audience: 'Les hôtes qui débutent ou se perfectionnent, et les pros (ménage, photo, dépannage) qu’ils cherchent.',
     measure: 'Les partages et les enregistrements, les commentaires, puis les visites du site venues d’Instagram et de Facebook.',
     consignes: [
       'Posts le lundi, le mercredi, le vendredi et le dimanche à 18 h, avec leurs stories.',
-      'Stories les autres jours à midi.',
+      'Stories aussi le mardi et le jeudi à midi ; plus de stories le samedi (vues surtout par les abonnés).',
+      'Sur Facebook, le lien part en premier commentaire, pas dans la légende (les posts avec lien sont moins montrés).',
+      '2 Reels sur les 4 posts de la semaine ; des carrousels faits pour être envoyés à un co-hôte.',
       'Trois styles visuels : Éditorial par défaut, Carte ou Magazine environ un post sur quatre.',
       'Chaque visuel est refusé si un texte est peu lisible sur son fond.',
       'Réponse à chaque commentaire qui appelle une réponse, au passage de 11 h 37.',
@@ -84,7 +86,7 @@ export const SPACES: Record<Space, {
       'Lundi : une question ouverte aux hôtes. Mardi : une coulisse de Guidhôte.',
       'Mercredi : un avis tranché, sourcé s’il cite un chiffre. Jeudi : une astuce en trois lignes. Vendredi : un sondage A ou B.',
       'Texte court, 500 caractères au plus, une question à la fin le plus souvent ; une image environ un post sur deux (les posts avec image font plus réagir que le texte seul).',
-      'Un lien vers guidhote.fr un post sur trois au plus.',
+      'Un lien vers guidhote.fr un post sur trois au plus ; un sujet par post (Airbnb, Location courte durée, Hôtes Airbnb) ; un vrai sondage le vendredi.',
       'Réponse aux réponses, en relançant la conversation.',
     ],
   },
@@ -98,7 +100,7 @@ export const SPACES: Record<Space, {
     consignes: [
       'Publication sur la page Guidhôte seulement, jamais sur une autre page.',
       'Chaque post cite de 1 à 6 sources, officielles de préférence, sinon il est refusé.',
-      'Carrousel ou photo, le lien vers guidhote.fr et la liste des sources à la fin.',
+      'Carrousel ou photo, sources nommées dans le texte ; le lien du site et ceux des sources en premier commentaire.',
       'Accès à renouveler tous les 2 mois : un bouton Reconnecter apparaît avant l’échéance.',
     ],
   },
@@ -111,6 +113,7 @@ export const SPACES: Record<Space, {
     measure: 'Les visites du site par épingle, et chaque mois les vues et enregistrements dans Pinterest Analytics.',
     consignes: [
       'Une épingle par jour ouvré : la photo de l’article et une accroche courte, texte foncé sur fond clair.',
+      'Quatre tableaux thématiques, un flux chacun : calendrier, accueil voyageurs, réglementation et fiscalité, gestion et ménage.',
       'Le flux rss-pinterest.xml ne contient que les épingles dont la date est arrivée.',
       'Chaque nouvel article du blog passe en tête de la file.',
       'Les visites venues de Pinterest sont comptées sur le site ; les vues se lisent dans Pinterest Analytics.',
@@ -124,14 +127,14 @@ export const SPACES: Record<Space, {
 export const SPACE_WEEK: Record<Space, Array<{ days: number[]; hour: string; label: string; strong?: boolean }>> = {
   meta: [
     { days: [1, 3, 5, 7], hour: '18 h', label: 'Post et ses stories', strong: true },
-    { days: [2, 4, 6], hour: '12 h', label: 'Stories' },
+    { days: [2, 4], hour: '12 h', label: 'Stories' },
   ],
   threads: [
     { days: [1], hour: '8 h 30', label: 'Question aux hôtes', strong: true },
     { days: [2], hour: '8 h 30', label: 'Coulisses', strong: true },
     { days: [3], hour: '8 h 30', label: 'Avis tranché', strong: true },
     { days: [4], hour: '8 h 30', label: 'Astuce express', strong: true },
-    { days: [5], hour: '8 h 30', label: 'Sondage A ou B', strong: true },
+    { days: [5], hour: '8 h 30', label: 'Sondage natif', strong: true },
   ],
   linkedin: [{ days: [2, 3, 4], hour: '9 h', label: 'Post sourcé', strong: true }],
   pinterest: [{ days: [1, 2, 3, 4, 5], hour: 'matin', label: 'Épingle', strong: true }],

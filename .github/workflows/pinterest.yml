@@ -40,11 +40,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/save && cp -r img/pinterest /tmp/save/ && cp rss-pinterest.xml data/pinterest/calendrier.json /tmp/save/
+          mkdir -p /tmp/save && cp -r img/pinterest /tmp/save/ && cp rss-pinterest*.xml data/pinterest/calendrier.json /tmp/save/
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B pins origin/main
-            mkdir -p img && rm -rf img/pinterest && cp -r /tmp/save/pinterest img/ && cp /tmp/save/rss-pinterest.xml . && cp /tmp/save/calendrier.json data/pinterest/
-            git add -A img/pinterest rss-pinterest.xml data/pinterest/calendrier.json
+            mkdir -p img && rm -rf img/pinterest && cp -r /tmp/save/pinterest img/ && cp /tmp/save/rss-pinterest*.xml . && cp /tmp/save/calendrier.json data/pinterest/
+            git add -A img/pinterest rss-pinterest*.xml data/pinterest/calendrier.json
             if git diff --staged --quiet; then echo "Rien de nouveau."; exit 0; fi
             git commit -q -m "chore: épingles Pinterest à jour"
             if git push -q origin HEAD:main; then

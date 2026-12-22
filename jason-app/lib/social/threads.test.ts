@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { threadsMediaParams, toThreadsReply, buildThreadsAuthorizeUrl, THREADS_SCOPES } from './threads'
-import { checkThreads, threadsText, threadsSlot, THREADS_MAX } from '../../../scripts/social/spec.mjs'
+import { threadsMediaParams, toThreadsReply, buildThreadsAuthorizeUrl, THREADS_SCOPES, threadsExtras } from './threads'
+import { checkThreads, threadsText, threadsSlot, threadsOptions, THREADS_MAX } from '../../../scripts/social/spec.mjs'
 
 // 22/12/2026 : posts écrits pour Threads (pas une copie d'Instagram), un par jour ouvré.
 describe('Threads : posts de la routine', () => {
@@ -43,5 +43,17 @@ describe('Threads : API', () => {
     const u = new URL(buildThreadsAuthorizeUrl('https://app.guidhote.fr/api/social/callback/threads', 'abc'))
     expect(u.searchParams.get('scope')).toBe(THREADS_SCOPES.join(','))
     expect(u.searchParams.get('state')).toBe('abc')
+  })
+})
+
+describe('Threads : sujet et sondage', () => {
+  it('validés, convertis en paramètres du conteneur', () => {
+    const base = { reseau: 'threads', slug: 'sondage-menage', texte: 'Ménage entre deux séjours : tu le fais toi-même ou tu le confies ? Je veux savoir.' }
+    expect(checkThreads({ ...base, sujet: 'Airbnb', sondage: ['Moi-même', 'Une équipe'] })).toEqual([])
+    expect(checkThreads({ ...base, sondage: ['Un seul'] }).join()).toMatch(/sondage/)
+    expect(checkThreads({ ...base, sujet: '#airbnb' }).join()).toMatch(/sujet/)
+    const o = threadsOptions({ ...base, sujet: 'Airbnb', sondage: ['Moi-même', 'Une équipe'] })
+    expect(threadsExtras(o)).toEqual({ topic_tag: 'Airbnb', poll_attachment: '{"option_a":"Moi-même","option_b":"Une équipe"}' })
+    expect(threadsExtras(null)).toEqual({})
   })
 })

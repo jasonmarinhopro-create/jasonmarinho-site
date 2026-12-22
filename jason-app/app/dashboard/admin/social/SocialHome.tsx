@@ -42,7 +42,7 @@ type Kind = 'meta' | 'stories' | 'linkedin' | 'threads'
 const SLOTS: Array<{ kind: Kind; days: number[]; hour: string; label: string }> = [
   { kind: 'threads', days: [1, 2, 3, 4, 5], hour: '08:30', label: 'Threads' },
   { kind: 'linkedin', days: [2, 3, 4], hour: '09:00', label: 'LinkedIn' },
-  { kind: 'stories', days: [0, 1, 2, 3, 4, 5, 6], hour: '12:00', label: 'Stories' },
+  { kind: 'stories', days: [2, 4], hour: '12:00', label: 'Stories' },
   { kind: 'meta', days: [0, 1, 3, 5], hour: '18:00', label: 'Facebook et Instagram' },
 ]
 
