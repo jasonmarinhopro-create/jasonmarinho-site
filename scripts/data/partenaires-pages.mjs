@@ -534,10 +534,11 @@ export const PAGES = [
     lead: "Les Tricolores domicilie les entreprises en ligne : une adresse officielle pour le siège de ta société, et ton courrier reçu, classé et scanné pour toi. Les Tricolores a créé pour toi le code GUIDHOTE11 (-11 %). Je le conseille aux conciergeries, aux équipes de ménage et aux prestataires qui créent leur structure depuis chez eux et ne veulent pas afficher leur adresse personnelle.",
     offre: {
       titre: '-11 % avec GUIDHOTE11',
-      sous: 'sur ta domiciliation, en mensuel comme en annuel (en plus des 10 % de l\'annuel)',
+      sous: 'sur ta domiciliation en mensuel, et -21 % en annuel (10 % + 11 %)',
       code: 'GUIDHOTE11',
       pct: '-11 %',
       pctSous: 'sur ta domiciliation',
+      codeTexte: '-11 % en mensuel, -21 % en annuel : les 10 % de l\'annuel et les 11 % du code s\'additionnent. <a href="/code-promo-les-tricolores">Calcul du code</a> · <a href="/les-tricolores-avis">Mon avis sur Les Tricolores</a>',
       points: [
         'Dès 14,90 € HT par mois, 13,26 € HT avec le code',
         'Tarif fixe à vie : le prix de ton contrat ne bouge pas',
@@ -574,7 +575,7 @@ export const PAGES = [
     },
     etapes: [
       { t: "Choisis ton adresse et ta formule", d: "l'adresse, puis Trico Essentiel, Scan ou Premium, en mensuel ou en annuel (10 % de remise)." },
-      { t: "Saisis le code GUIDHOTE11", d: "au paiement : 11 % de moins, qui s'ajoutent à la remise de l'annuel." },
+      { t: "Saisis le code GUIDHOTE11", d: "au paiement : 11 % de moins en mensuel, 21 % en annuel (10 % + 11 %)." },
       { t: "Reçois ton attestation de domiciliation", d: "c'est le justificatif de siège à joindre au dossier de création, ou au transfert si ta société existe déjà." },
       { t: "Crée ou transfère ta société", d: "avec Les Tricolores en option, ou avec le service de création de ton choix. Ton courrier arrive ensuite à ta nouvelle adresse." },
     ],
@@ -592,14 +593,14 @@ export const PAGES = [
     cout: {
       titre: 'Ce que ça coûte <em>avec GUIDHOTE11</em>',
       paras: [
-        "Prix « dès », pour l'adresse la moins chère, relevés sur le site des Tricolores en décembre 2026. En mensuel, le code retire 11 %. En annuel, Les Tricolores retire déjà 10 %, puis le code retire 11 % de plus : jusqu'à environ 20 % de moins au total.",
+        "Prix « dès », pour l'adresse la moins chère, relevés sur le site des Tricolores en décembre 2026. En mensuel, le code retire 11 %. En annuel, les 10 % de Les Tricolores et les 11 % du code s'additionnent : 21 % de moins.",
         'Le prix dépend de l\'adresse : de 14,90 € HT (Victor Hugo, Bastille) à 19,90 € HT (Lyon) par mois en formule Essentiel. <a href="/les-tricolores-prix">Grille complète, adresses et options</a> · <a href="/code-promo-les-tricolores">Calcul du code</a>',
         "Avant de signer, lis le préavis de résiliation dans les conditions générales : le Code de commerce impose un contrat de domiciliation d'au moins 3 mois.",
       ],
       chiffres: [
-        { k: 'Trico Essentiel', s: 'Adresse et réexpédition mensuelle', v: '11,94 €', vs: 'HT/mois en annuel avec le code (14,90 €)' },
-        { k: 'Trico Scan', s: 'Plus le scan quotidien du courrier', v: '15,86 €', vs: 'HT/mois en annuel avec le code (19,80 €)', hot: true },
-        { k: 'Trico Premium', s: 'Réexpédition quotidienne et scan', v: '23,79 €', vs: 'HT/mois en annuel avec le code (29,70 €)' },
+        { k: 'Trico Essentiel', s: 'Adresse et réexpédition mensuelle', v: '11,77 €', vs: 'HT/mois en annuel avec le code (14,90 €)' },
+        { k: 'Trico Scan', s: 'Plus le scan quotidien du courrier', v: '15,64 €', vs: 'HT/mois en annuel avec le code (19,80 €)', hot: true },
+        { k: 'Trico Premium', s: 'Réexpédition quotidienne et scan', v: '23,46 €', vs: 'HT/mois en annuel avec le code (29,70 €)' },
       ],
     },
     limites: [
@@ -613,6 +614,7 @@ export const PAGES = [
       { href: '/les-tricolores-prix', t: 'Les Tricolores : prix 2027', d: 'Les 3 formules, les 11 adresses et les options.' },
       { href: '/les-tricolores-avis', t: 'Mon avis sur Les Tricolores', d: 'Points forts, limites et pour qui.' },
       { href: '/blog/domiciliation-entreprise-paris-cfe', t: 'Domiciliation à Paris et CFE', d: 'Pourquoi une adresse à Paris coûte moins cher en CFE.' },
+      { href: '/les-tricolores-vs-sedomicilier', t: 'Les Tricolores ou SeDomicilier ?', d: 'Le comparatif chiffré, scénario par scénario.' },
       { href: '/comparatif-domiciliation-domicile-bureau', t: 'Domicile, bureau ou domiciliation ?', d: 'Le comparatif pour choisir l\'adresse de ta société.' },
       { href: '/partenaires/legalstart', t: 'Legalstart', d: 'Créer ta société en ligne, avec un expert au téléphone.' },
       { href: '/blog/creer-societe-conciergerie-en-ligne-legalplace-2026', t: 'Créer la structure de ta conciergerie', d: 'Micro, SASU ou EURL, carte G, coûts : le guide complet.' },
@@ -623,7 +625,7 @@ export const PAGES = [
       { q: 'Combien coûte Les Tricolores ?', a: "D'après Les Tricolores, à partir de 14,90 € HT par mois, sans frais de dossier. Le prix dépend de l'adresse choisie et de la formule : le scan quotidien du courrier est inclus à partir de la formule Scan." },
       { q: 'Une conciergerie Airbnb a-t-elle besoin d\'une domiciliation ?', a: "Ce n'est pas obligatoire. Tu peux souvent installer le siège chez toi, si ton bail et ta copropriété le permettent. La domiciliation sert à ne pas afficher ton adresse personnelle sur le Kbis et les factures, ou à contourner une interdiction du bail." },
       { q: 'Faut-il une domiciliation pour louer en LMNP ?', a: "En général non. Si tu loues un meublé en ton nom propre, tu n'as pas de société ni de siège à domicilier. La domiciliation concerne surtout les sociétés : conciergerie, société de ménage, SCI." },
-      { q: 'Existe-t-il un code promo Les Tricolores ?', a: "Oui : GUIDHOTE11, créé par Les Tricolores pour les lecteurs du site. Il retire 11 % sur ta domiciliation. En paiement annuel, il s'ajoute à la remise de 10 % de l'annuel." },
+      { q: 'Existe-t-il un code promo Les Tricolores ?', a: "Oui : GUIDHOTE11, créé par Les Tricolores pour les lecteurs du site. Il retire 11 % sur ta domiciliation. En paiement annuel, il s'additionne à la remise de 10 % : 21 % de moins." },
       { q: 'Le prix de Les Tricolores augmente-t-il chaque année ?', a: "Non, d'après Les Tricolores : le tarif est fixe à vie pour les clients sous contrat. Le prix payé à la signature, code compris, reste le même." },
       { q: 'Les Tricolores ou LegalPlace pour la domiciliation ?', a: "Les deux proposent une adresse de siège et la gestion du courrier. Les Tricolores est spécialisé dans la domiciliation ; LegalPlace la propose à côté de la création de société, avec une réduction JASON15. Compare les adresses disponibles et les prix le jour où tu choisis." },
     ],
