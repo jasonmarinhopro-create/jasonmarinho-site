@@ -16,6 +16,7 @@ import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
 import type { PinRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
 import type { SocialPostRow, SocialAccountRow } from './SocialAdmin'
+import PostPreview from './PostPreview'
 
 export interface SocialCommentRow {
   id: string
@@ -102,8 +103,8 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
   const today = parisDay(now)
   const v30 = visits.filter(v => cfg.utm.includes(v.source)).length
   if (space === 'pinterest') {
-    const out = pins.filter(p => p.day <= today)
-    return { week: out.filter(p => new Date(`${p.day}T12:00:00`).getTime() >= monday).length, reactions: null, comments: null, answered: true, visits: v30, total: out.length, planned: pins.length }
+    const out = pins.filter(p => p.day <= today && !p.projected)
+    return { week: out.filter(p => new Date(`${p.day}T12:00:00`).getTime() >= monday).length, reactions: null, comments: null, answered: true, visits: v30, total: out.length, planned: pins.length - out.length }
   }
   const pub = posts.flatMap(p => p.targets.map(t => ({ p, t })))
     .filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && x.t.published_at)
@@ -131,6 +132,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
   // Dates et heures de Paris : calculées dans le navigateur seulement (sinon écart serveur / client)
   const [now, setNow] = useState<Date | null>(null)
   const [fullReport, setFullReport] = useState(false)
+  const [preview, setPreview] = useState<SocialPostRow | null>(null)
   useEffect(() => { setNow(new Date()) }, [])
 
   const health = now ? socialHealth(posts, accounts, ['facebook', 'instagram', 'threads', 'linkedin'], now) : null
@@ -145,6 +147,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <InlineStyle css={CSS} />
+      {preview && <PostPreview post={preview} onClose={() => setPreview(null)} />}
 
       <section className="jm-block sh-head">
         <div style={{ minWidth: 0, flex: '1 1 320px' }}>
@@ -193,7 +196,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
               <div className="sh-prog"><i style={{ width: `${Math.min(100, (week / cfg.perWeek) * 100)}%` }} /></div>
               <div className="sh-kpis">
                 {space === 'pinterest' ? <>
-                  <div><small>Épingles diffusées</small><b>{f ? `${f.total} / ${f.planned}` : '–'}</b></div>
+                  <div><small>Épingles diffusées</small><b>{f?.total ?? '–'}</b>{f ? <em>{f.planned} à venir</em> : null}</div>
                   <div><small>Vues</small><b className="soft">dans Pinterest</b></div>
                 </> : <>
                   <div><small>Réactions 30 j</small><b>{f?.reactions ?? '–'}</b></div>
@@ -211,13 +214,13 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
         <div style={st.headRow}><h2 style={st.title}>Aujourd’hui</h2><span style={st.small}>heure de Paris</span></div>
         {!now ? <p style={st.empty}>Chargement…</p> : todayPosts.length === 0 && !todayPin ? <p style={st.empty}>Rien de prévu aujourd’hui.</p> : (
           <div className="sh-today">
-            {todayPosts.map(p => <TodayCard key={p.id} post={p} />)}
+            {todayPosts.map(p => <TodayCard key={p.id} post={p} onOpen={() => setPreview(p)} />)}
             {todayPin && (
               <div className="sh-tc">
                 <div className="sh-tc-im">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={PIN_IMG(todayPin.slug)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
-                  <span className="sh-pill ok sh-tc-badge">Dans le flux Pinterest</span>
+                  <span className={`sh-pill ${todayPin.projected ? 'off' : 'ok'} sh-tc-badge`}>{todayPin.projected ? 'Prévue ce matin' : 'Dans le flux Pinterest'}</span>
                 </div>
                 <div className="sh-tc-bd"><div style={st.itemTitle}>{todayPin.accroche}</div><Nets list={['pinterest']} sub="Épingle" /></div>
               </div>
@@ -243,7 +246,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                     <span style={st.small}>{d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' })}</span>
                   </div>
                   <div className="sh-items">
-                    {items.map(p => <AgendaItem key={p.id} post={p} />)}
+                    {items.map(p => <AgendaItem key={p.id} post={p} onOpen={() => setPreview(p)} />)}
                     {pin && (
                       <div className="sh-item">
                         <span className="sh-time">matin</span>
@@ -252,7 +255,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
                           <img src={PIN_IMG(pin.slug)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                         </span>
                         <div style={{ flex: 1, minWidth: 0 }}><div style={st.itemTitle}>{pin.accroche}</div><Nets list={['pinterest']} sub="Épingle" /></div>
-                        <span className="sh-pill off">Planifiée</span>
+                        <span className="sh-pill off">{pin.projected ? 'Prévue' : 'Planifiée'}</span>
                       </div>
                     )}
                     {free.length > 0 && (
@@ -295,28 +298,28 @@ function statusPill(p: SocialPostRow) {
   return <span className="sh-pill off">Part à {t}</span>
 }
 
-function TodayCard({ post }: { post: SocialPostRow }) {
+function TodayCard({ post, onOpen }: { post: SocialPostRow; onOpen: () => void }) {
   const cover = coverOf(post.media_urls)
   return (
-    <div className="sh-tc">
+    <button type="button" className="sh-tc sh-click" onClick={onOpen} title="Voir la publication">
       <div className="sh-tc-im">
         {cover ? <Image src={cover} alt="" fill sizes="(max-width: 980px) 100vw, 33vw" style={{ objectFit: 'cover' }} /> : <div className="sh-tc-txt">{firstLine(post.body)}</div>}
         <span className="sh-tc-badge">{statusPill(post)}</span>
       </div>
       <div className="sh-tc-bd"><div style={st.itemTitle}>{firstLine(post.body)}</div><Nets list={netsOf(post)} sub={subOf(post)} /></div>
-    </div>
+    </button>
   )
 }
 
-function AgendaItem({ post }: { post: SocialPostRow }) {
+function AgendaItem({ post, onOpen }: { post: SocialPostRow; onOpen: () => void }) {
   const cover = coverOf(post.media_urls)
   return (
-    <div className="sh-item">
+    <button type="button" className="sh-item sh-click" onClick={onOpen} title="Voir la publication">
       <span className="sh-time">{hourLabel(parisTime(post.scheduled_at!))}</span>
       <span className="sh-thumb">{cover ? <Image src={cover} alt="" fill sizes="44px" style={{ objectFit: 'cover' }} /> : <span className="sh-aa">Aa</span>}</span>
       <div style={{ flex: 1, minWidth: 0 }}><div style={st.itemTitle}>{firstLine(post.body)}</div><Nets list={netsOf(post)} sub={subOf(post)} /></div>
       <span className="sh-pill off">Programmé</span>
-    </div>
+    </button>
   )
 }
 
@@ -328,7 +331,7 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle }: {
   const rows = SPACE_ORDER.map(space => {
     const cfg = SPACES[space]
     const v = visits.filter(x => cfg.utm.includes(x.source) && new Date(x.at).getTime() > since).length
-    if (space === 'pinterest') return { space, posts: pins.filter(p => p.day <= today && new Date(`${p.day}T12:00:00`).getTime() > since).length, reactions: null as number | null, visits: v }
+    if (space === 'pinterest') return { space, posts: pins.filter(p => p.day <= today && !p.projected && new Date(`${p.day}T12:00:00`).getTime() > since).length, reactions: null as number | null, visits: v }
     const pub = posts.flatMap(p => p.targets.map(t => ({ p, t }))).filter(x => (cfg.networks as string[]).includes(x.t.platform) && x.t.status === 'published' && x.t.published_at && new Date(x.t.published_at).getTime() > since)
     return { space, posts: new Set(pub.filter(x => isFeed(x.p)).map(x => x.p.id)).size, reactions: pub.reduce((n, x) => n + (x.t.like_count ?? 0) + (x.t.comment_count ?? 0), 0), visits: v }
   })
@@ -387,6 +390,7 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle }: {
 }
 
 const CSS = `
+.sh-click{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;transition:box-shadow .15s}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sh-state{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;max-width:560px;flex:0 1 auto}
 .sh-state strong{display:block;font-size:15px}
@@ -422,6 +426,8 @@ const CSS = `
 .sh-tc-txt{position:absolute;inset:0;background:#0E1A14;color:#fff;padding:48px 18px 18px;font-family:var(--font-fraunces),serif;font-size:18px;line-height:1.3;overflow:hidden}
 .sh-tc-badge{position:absolute;top:10px;left:10px}
 .sh-tc-bd{padding:12px 14px}
+.sh-click:hover{box-shadow:0 0 0 2px var(--accent-text)}
+.sh-click:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .sh-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .sh-day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line-soft)}
 .sh-day:first-child{border-top:0;padding-top:4px}

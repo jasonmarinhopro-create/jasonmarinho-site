@@ -64,3 +64,26 @@ export function mondayOf(d: Date): Date {
   x.setDate(x.getDate() - ((x.getDay() + 6) % 7))
   return x
 }
+
+export interface PinPlan { slug: string; day: string; accroche: string; sous: string; projected?: boolean }
+
+/**
+ * Épingles Pinterest : celles du calendrier (diffusées ou du jour), puis la
+ * suite de la liste projetée sur les jours ouvrés suivants (une par jour).
+ * Projection seulement : un nouvel article du blog passe devant.
+ */
+export function planPins(cal: Record<string, string>, ordre: Array<{ slug: string; accroche: string; sous: string }>, exclus: Record<string, string>, today: string, horizon = 30): PinPlan[] {
+  const by = new Map(ordre.map(a => [a.slug, a]))
+  const known = Object.entries(cal).map(([slug, day]) => ({ slug, day, accroche: by.get(slug)?.accroche ?? slug.replace(/-/g, ' '), sous: by.get(slug)?.sous ?? '' }))
+    .sort((a, b) => a.day.localeCompare(b.day))
+  const rest = ordre.filter(o => !cal[o.slug] && !exclus[o.slug]).slice(0, horizon)
+  const last = known.reduce((m, p) => (p.day > m ? p.day : m), '')
+  const d = new Date(`${last && last >= today ? last : today}T12:00:00Z`)
+  if (!(last && last >= today)) d.setUTCDate(d.getUTCDate() - 1) // aujourd'hui sans épingle : la prochaine peut être aujourd'hui
+  const out: PinPlan[] = [...known]
+  for (const o of rest) {
+    do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() === 0 || d.getUTCDay() === 6)
+    out.push({ slug: o.slug, day: d.toISOString().slice(0, 10), accroche: o.accroche, sous: o.sous, projected: true })
+  }
+  return out
+}

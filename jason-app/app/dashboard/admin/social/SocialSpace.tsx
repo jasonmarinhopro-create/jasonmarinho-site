@@ -98,8 +98,8 @@ export function SpaceConsignes({ space, learnings }: { space: Space; learnings: 
 
 export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: VisitRow[] }) {
   const today = parisDay(new Date())
-  const out = pins.filter(p => p.day <= today).reverse()
-  const next = pins.filter(p => p.day > today)
+  const out = pins.filter(p => p.day <= today && !p.projected).reverse()
+  const next = pins.filter(p => !out.includes(p))
   const byPin = new Map<string, number>()
   for (const v of visits) if (v.source === 'pinterest') byPin.set(v.campaign, (byPin.get(v.campaign) ?? 0) + 1)
   const total = [...byPin.values()].reduce((a, b) => a + b, 0)
@@ -120,7 +120,11 @@ export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: Visit
         </section>
         <section className="jm-block" style={st.col}>
           <h2 style={st.title}>Les prochaines</h2>
-          {next.length === 0 ? <p style={st.note}>La prochaine sera choisie demain matin (nouvel article, sinon la suite de la liste).</p> : <div className="sp-pins">{next.slice(0, 8).map(p => <Pin key={p.slug} p={p} />)}</div>}
+          {next.length === 0 ? <p style={st.note}>Plus rien dans la liste : les nouveaux articles du blog seront épinglés au fil de l’eau.</p> : <>
+            <p style={st.note}>Dates prévues, une par jour ouvré. Un nouvel article du blog passe devant et décale la suite d’un jour.</p>
+            <div className="sp-pins">{next.slice(0, 10).map(p => <Pin key={p.slug} p={p} />)}</div>
+            {next.length > 10 && <p style={st.note}>Et {next.length - 10} autres ensuite.</p>}
+          </>}
         </section>
       </div>
     </div>

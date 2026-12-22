@@ -2,10 +2,12 @@
 // dernier rapport du dimanche (data/social/rapports/) et règles du moment
 // (data/social/APPRENTISSAGES.md). Aucun nom de personne dedans (dépôt public).
 
+import { planPins, type PinPlan } from '@/lib/social/hub'
+
 const REPO = 'jasonmarinhopro-create/jasonmarinho-site'
 const RAW = `https://raw.githubusercontent.com/${REPO}/main`
 
-export interface PinRow { slug: string; day: string; accroche: string; sous: string }
+export type PinRow = PinPlan
 
 export interface CmDocs {
   report: { date: string; text: string } | null
@@ -31,10 +33,9 @@ export async function loadCmDocs(): Promise<CmDocs> {
   let pins: PinRow[] = []
   try {
     const cal = JSON.parse(calRaw ?? '{}') as Record<string, string>
-    const acc = (JSON.parse(accRaw ?? '{}') as { ordre?: Array<{ slug: string; accroche: string; sous: string }> }).ordre ?? []
-    const by = new Map(acc.map(a => [a.slug, a]))
-    pins = Object.entries(cal).map(([slug, day]) => ({ slug, day, accroche: by.get(slug)?.accroche ?? slug.replace(/-/g, ' '), sous: by.get(slug)?.sous ?? '' }))
-      .sort((a, b) => a.day.localeCompare(b.day))
+    const acc = JSON.parse(accRaw ?? '{}') as { ordre?: Array<{ slug: string; accroche: string; sous: string }>; exclus?: Record<string, string> }
+    const today = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date())
+    pins = planPins(cal, acc.ordre ?? [], acc.exclus ?? {}, today, 200)
   } catch { /* fichiers illisibles : pas d'épingle affichée */ }
   let report: CmDocs['report'] = null
   try {

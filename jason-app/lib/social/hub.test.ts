@@ -37,3 +37,11 @@ describe('rapport du dimanche', () => {
 it('lundi de la semaine', () => {
   expect(mondayOf(new Date(2026, 11, 27, 15)).getDate()).toBe(21)
 })
+
+import { planPins } from './hub'
+it('épingles : calendrier puis la suite projetée sur les jours ouvrés', () => {
+  const ordre = [{ slug: 'a', accroche: 'A', sous: '' }, { slug: 'b', accroche: 'B', sous: '' }, { slug: 'c', accroche: 'C', sous: '' }, { slug: 'x', accroche: 'X', sous: '' }]
+  const p = planPins({ a: '2026-12-24' }, ordre, { x: 'saison passée' }, '2026-12-24')
+  expect(p.map(x => [x.slug, x.day, !!x.projected])).toEqual([['a', '2026-12-24', false], ['b', '2026-12-25', true], ['c', '2026-12-28', true]])
+  expect(planPins({}, ordre, {}, '2026-12-26')[0].day).toBe('2026-12-28')
+})
