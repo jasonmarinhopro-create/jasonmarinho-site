@@ -1,0 +1,55 @@
+// Qui écrit ? Pastilles de l'onglet Mails (pro de la prospection, membre, site
+// des liens), d'après les tables de l'app. Jamais le contenu des demandes.
+import 'server-only'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { normEmail } from './pure'
+
+export interface WhoTag {
+  kind: 'pro' | 'membre' | 'lien' | 'inscrit'
+  label: string
+  contactId?: string
+  stage?: string
+  audience?: string
+  prenom?: string | null
+  ville?: string | null
+  replySubject?: string | null
+  lastContactedAt?: string | null
+}
+
+const METIER: Record<string, string> = { photographe: 'Photographe', menage: 'Ménage', depannage: 'Dépannage', hote: 'Hôte', autre: 'Contact' }
+export const STAGE_LABEL: Record<string, string> = {
+  a_trouver: 'À trouver', a_contacter: 'À contacter', contacte: 'Contacté', a_repondu: 'A répondu', interesse: 'Intéressé',
+  inscrit: 'Inscrit', client: 'Client', pas_interesse: 'Pas intéressé', desinscrit: 'Désinscrit', invalide: 'Adresse invalide',
+}
+
+export async function whoIs(db: SupabaseClient, emails: string[]): Promise<Record<string, WhoTag>> {
+  const list = [...new Set(emails.map(normEmail).filter(e => e.includes('@')))].slice(0, 300)
+  const out: Record<string, WhoTag> = {}
+  if (!list.length) return out
+  const [contacts, profiles, photos, menage] = await Promise.all([
+    db.from('outreach_contacts').select('id, email_norm, audience, stage, prenom, ville, tags, reply_subject, last_contacted_at').in('email_norm', list),
+    db.from('profiles').select('email').in('email', list),
+    db.from('photographers').select('email, ville').in('email', list),
+    db.from('cleaners').select('email, ville').in('email', list),
+  ])
+  for (const r of (profiles.data ?? []) as Array<{ email: string | null }>) {
+    if (r.email) out[normEmail(r.email)] = { kind: 'membre', label: 'Membre' }
+  }
+  for (const [rows, metier] of [[photos.data, 'Photographe'], [menage.data, 'Ménage']] as const) {
+    for (const r of (rows ?? []) as Array<{ email: string | null; ville: string | null }>) {
+      if (r.email) out[normEmail(r.email)] = { kind: 'inscrit', label: `${metier} inscrit${r.ville ? ` · ${r.ville}` : ''}`, ville: r.ville }
+    }
+  }
+  for (const r of (contacts.data ?? []) as Array<{ id: string; email_norm: string; audience: string; stage: string; prenom: string | null; ville: string | null; tags: string[] | null; reply_subject?: string | null; last_contacted_at: string | null }>) {
+    const isLien = (r.tags ?? []).includes('liens')
+    const prev = out[r.email_norm]
+    if (prev?.kind === 'inscrit' && !isLien) { Object.assign(prev, { contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom }); continue }
+    out[r.email_norm] = {
+      kind: isLien ? 'lien' : 'pro',
+      label: isLien ? 'Lien · site partenaire' : `${METIER[r.audience] ?? 'Contact'}${r.ville ? ` · ${r.ville}` : ''}`,
+      contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom, ville: r.ville,
+      replySubject: r.reply_subject ?? null, lastContactedAt: r.last_contacted_at,
+    }
+  }
+  return out
+}

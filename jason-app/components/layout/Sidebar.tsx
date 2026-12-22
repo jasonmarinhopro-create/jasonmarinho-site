@@ -11,7 +11,7 @@ import { prefetchFor } from '@/lib/nav/prefetch'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
   HouseSimple, GraduationCap, FileText,
-  UsersThree, SignOut, X, Gear, ShieldCheck, Heartbeat, Users, BookOpen, Newspaper, ListChecks,
+  UsersThree, SignOut, X, Gear, ShieldCheck, Heartbeat, EnvelopeSimple, Users, BookOpen, Newspaper, ListChecks,
   FacebookLogo, CaretDown, ChartBar, CalendarBlank, Heart,
   ChatsCircle, Calculator, Camera, Sparkle, Tray, AddressBook,
   CaretDoubleLeft, CaretDoubleRight, UserCircle, CreditCard, Question, ArrowUpRight, Star,
@@ -157,6 +157,8 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
   {
     key: 'pilotage', label: 'Pilotage', items: [
       { href: '/dashboard/admin',             label: 'Vue d\'ensemble', Icon: Gear },
+      // Mails (22/12/2026) : contact@guidhote.fr (OVH) et jasonmarinho.com (Hostinger) au même endroit
+      { href: '/dashboard/admin/mails',       label: 'Mails',           Icon: EnvelopeSimple },
       // QG : demandes d'hôtes, Driing, signalements et suggestions ; pastille = à traiter
       { href: '/dashboard/admin/qg',          label: 'QG demandes',     Icon: ShieldCheck, countKey: 'qg', activeMatch: ['/dashboard/admin/qg', '/dashboard/admin/suivi'] },
       // État de santé : paiements, cautions, Stripe, iCal, e-mails, tâches, migrations
