@@ -131,8 +131,6 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
   const showFiche = todo.length > 0
   const showDevis = docs.length === 0 || statuts.some(d => d.st === 'en_attente' || d.st === 'brouillon')
 
-  // L'avis va dans la colonne la moins remplie
-  const avisLeft = showFiche && showDevis
   const todayPart = (
     <section {...card('today', 2)}>
       <Lab>Aujourd&apos;hui</Lab>
@@ -181,6 +179,7 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
     <section {...card('dem', 2)}>
       <Lab>{contacts.length ? 'Demandes reçues' : 'Décrocher tes premières demandes'}</Lab>
       {contacts.length > 0 ? (
+        <>
         <div className="hh-list">
           {contacts.slice(0, 3).map(c => (
             <Link key={c.id} href={`${base}/demandes`} prefetch={false} className="hh-row">
@@ -193,6 +192,8 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
             </Link>
           ))}
         </div>
+        <Link href={`${base}/demandes`} prefetch={false} className="hh-note hh-int pa-foot">Toutes mes demandes <ArrowRight size={12} weight="bold" /></Link>
+        </>
       ) : (
         <>
           <p className="hh-note">Pas encore de demande : c&apos;est normal les premières semaines. Voici de quoi aller chercher la première.</p>
@@ -354,21 +355,32 @@ export default async function ProAccueil({ kind }: { kind: ProKind }) {
 
         {vuesPart}
         {kind === 'cleaner' && !isNew && !planningVide && <WeekAgenda slots={slots} today={today} href={`${base}/planning`} i={i++} />}
-        <div className="pa-cols">
-          <div className="pa-col">
-            {kind === 'cleaner' && todayPart}
-            {demandesPart}
-            {clientsPart}
-            {!isNew && avisLeft && avisPart}
-          </div>
-          <div className="pa-col">
-            {fichePart}
-            {showDevis && devisPart}
-            {!isNew && !avisLeft && avisPart}
-            {!isNew && newsPart}
-          </div>
-        </div>
-        {isNew && newsPart}
+        {isNew ? (
+          <>
+            <div className="pa-rows">
+              {kind === 'cleaner' && todayPart}
+              {demandesPart}
+              {fichePart}
+              {clientsPart}
+              {showDevis && devisPart}
+            </div>
+            {newsPart}
+          </>
+        ) : (
+          <>
+            <div className="pa-rows">
+              {kind === 'cleaner' && todayPart}
+              {demandesPart}
+              {avisPart}
+              {fichePart}
+              {showDevis && devisPart}
+            </div>
+            <div className="pa-rows">
+              {clientsPart}
+              {newsPart}
+            </div>
+          </>
+        )}
       </div>
     </div>
   )

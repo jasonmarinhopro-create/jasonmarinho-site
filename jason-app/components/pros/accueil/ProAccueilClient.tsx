@@ -2,7 +2,8 @@
 
 // Parties vivantes de l'Accueil des pros : vues jour par jour avec infobulle,
 // et lien de la fiche à copier ou envoyer.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Copy, Check, WhatsappLogo, EnvelopeSimple, QrCode, Code, ArrowUpRight, Plus, PencilSimple } from '@phosphor-icons/react/dist/ssr'
 
 export function ViewsColumns({ days }: { days: Array<{ day: string; views: number }> }) {
@@ -40,16 +41,20 @@ export function FicheLink({ url, badgeHref }: { url: string; badgeHref: string |
   const box = useRef<HTMLDivElement>(null)
   const code = useRef<{ download: (o: { name: string; extension: 'png' }) => Promise<void> } | null>(null)
   const msg = `Voici ma fiche : ${url}`
-  async function toggleQr() {
-    if (qr) { setQr(false); return }
-    setQr(true)
-    const { default: QRCodeStyling } = await import('qr-code-styling')
-    if (!box.current) return
-    const q = new QRCodeStyling({ width: 112, height: 112, data: url, dotsOptions: { color: '#003329', type: 'rounded' }, cornersSquareOptions: { color: '#003329' }, qrOptions: { errorCorrectionLevel: 'M' } })
-    box.current.innerHTML = ''
-    q.append(box.current)
-    code.current = q
-  }
+  useEffect(() => {
+    if (!qr) return
+    let off = false
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setQr(false) }
+    window.addEventListener('keydown', esc)
+    import('qr-code-styling').then(({ default: QRCodeStyling }) => {
+      if (off || !box.current) return
+      const q = new QRCodeStyling({ width: 600, height: 600, data: url, margin: 8, dotsOptions: { color: '#003329', type: 'rounded' }, cornersSquareOptions: { color: '#003329' }, qrOptions: { errorCorrectionLevel: 'M' } })
+      box.current.innerHTML = ''
+      q.append(box.current)
+      code.current = q
+    })
+    return () => { off = true; window.removeEventListener('keydown', esc) }
+  }, [qr, url])
   return (
     <div className="pa-link" id="partager">
       <div className="pa-link-top"><span>Ta fiche publique</span><a href={url} target="_blank" rel="noopener noreferrer">Voir <ArrowUpRight size={12} weight="bold" /></a></div>
@@ -60,15 +65,25 @@ export function FicheLink({ url, badgeHref }: { url: string; badgeHref: string |
         </button>
       </div>
       <div className="pa-minis">
-        <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={13} weight="bold" /> WhatsApp</a>
-        <a href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={13} weight="bold" /> E-mail</a>
-        <button type="button" onClick={toggleQr} aria-expanded={qr}><QrCode size={13} weight="bold" /> QR code</button>
-        {badgeHref && <a href={badgeHref}><Code size={13} weight="bold" /> Badge pour ton site</a>}
+        <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={18} weight="bold" /> WhatsApp</a>
+        <a href={`mailto:?subject=${encodeURIComponent('Ma fiche')}&body=${encodeURIComponent(msg)}`}><EnvelopeSimple size={18} weight="bold" /> E-mail</a>
+        <button type="button" onClick={() => setQr(true)}><QrCode size={18} weight="bold" /> QR code</button>
+        {badgeHref && <a href={badgeHref}><Code size={18} weight="bold" /> Badge pour ton site</a>}
       </div>
-      <div className="pa-qr" style={{ display: qr ? 'flex' : 'none' }}>
-        <div ref={box} style={{ lineHeight: 0 }} />
-        <div>Scanné avec un téléphone, il ouvre ta fiche.<br /><button type="button" style={{ marginTop: 8 }} onClick={() => code.current?.download({ name: 'qr-ma-fiche', extension: 'png' })}>Télécharger</button></div>
-      </div>
+      {qr && createPortal(
+        <div className="hh-modal" onClick={() => setQr(false)}>
+          <div className="pa-qrbox" role="dialog" aria-modal="true" aria-label="QR code de ma fiche" onClick={e => e.stopPropagation()}>
+            <h3>Mon QR code</h3>
+            <div ref={box} className="pa-qrimg" />
+            <p className="hh-small">Scanné avec un téléphone, il ouvre ta fiche.</p>
+            <div className="hh-actions">
+              <button type="button" className="hh-cta g" autoFocus onClick={() => code.current?.download({ name: 'qr-ma-fiche', extension: 'png' })}>Télécharger</button>
+              <button type="button" className="hh-cta l" onClick={() => setQr(false)}>Fermer</button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   )
 }
