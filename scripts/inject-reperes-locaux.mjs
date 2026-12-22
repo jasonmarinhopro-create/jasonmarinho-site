@@ -55,6 +55,18 @@ function phraseEau(v, metier) {
       ? 'Eau parmi les moins calcaires des villes du site : peu d’entartrage à craindre sur le chauffe-eau et la robinetterie.'
       : 'Eau dans la moyenne des villes du site : le chauffe-eau et les mitigeurs s’entartrent avec les années, un contrôle à l’entretien suffit.'
 }
+// Risques naturels de la base Gaspar, regroupés et dits simplement (les risques
+// technologiques, déjà connus des habitants et hors sujet pour un dépannage, sont laissés de côté).
+function risquesNaturels(liste) {
+  const has = l => liste.includes(l)
+  const out = []
+  const inond = [['Par une crue à débordement lent de cours d\'eau', 'débordement de cours d’eau'], ['Par une crue torrentielle ou à montée rapide de cours d\'eau', 'crue rapide'], ['Par ruissellement et coulée de boue', 'ruissellement'], ['Par remontées de nappes naturelles', 'remontées de nappe'], ['Par submersion marine', 'submersion marine'], ['Par lave torrentielle (torrent et talweg)', 'lave torrentielle']].filter(([l]) => has(l)).map(x => x[1])
+  if (has('Inondation') || inond.length) out.push(`inondation${inond.length ? ` (${inond.join(', ')})` : ''}`)
+  const mvt = [['Tassements différentiels', 'tassements des sols'], ['Glissement de terrain', 'glissement de terrain'], ['Eboulement ou chutes de pierres et de blocs', 'chutes de pierres'], ['Affaissements et effondrements d\'origine naturelle (cavités souterraines)', 'cavités souterraines'], ['Affaissements et effondrements d\'origine anthropique (anciennes carrières souterraines, hors mines)', 'anciennes carrières'], ['Recul du trait de côte et de falaises', 'recul du trait de côte'], ['Avancée dunaire', 'avancée des dunes']].filter(([l]) => has(l)).map(x => x[1])
+  if (has('Mouvement de terrain') || mvt.length) out.push(`mouvements de terrain${mvt.length ? ` (${mvt.join(', ')})` : ''}`)
+  for (const [l, t] of [['Tempête et grains (vent)', 'tempête'], ['Neige et pluies verglaçantes', 'neige et verglas'], ['Grêle', 'grêle'], ['Feu de forêt', 'feu de forêt'], ['Avalanche', 'avalanche'], ['Radon', 'radon']]) if (has(l)) out.push(t)
+  return out
+}
 function moisMax(t) { let i = 0; for (let k = 1; k < 12; k++) if (t[k] > t[i]) i = k; return i }
 function moisMin(t) { let i = 0; for (let k = 1; k < 12; k++) if (t[k] < t[i]) i = k; return i }
 
@@ -118,6 +130,22 @@ function contenu(slug, metier, v) {
       const inond = types.some(([t]) => /Inondation/.test(t)), sech = types.some(([t]) => /Sécheresse/.test(t))
       phrases.push(`${inond ? 'Les inondations reviennent dans l’histoire de la commune : un artisan capable d’intervenir vite sur un dégât des eaux (pompage, séchage, électricité) est précieux. ' : ''}${sech ? 'Les arrêtés « sécheresse » signalent des sols argileux qui bougent : des fissures sur les murs ou des portes qui frottent méritent l’avis d’un pro. ' : ''}En cas de sinistre, garde les photos et la facture de l’artisan pour ton assurance.`)
       sources.push(SRC.geo())
+    }
+    // Zone de sismicité (zonage réglementaire, de 1 très faible à 5 forte) et risques naturels recensés
+    if (r?.sismique) {
+      const [z, l] = r.sismique.split(' - ')
+      const libz = { 'TRES FAIBLE': 'très faible', FAIBLE: 'faible', MODEREE: 'modérée', MOYENNE: 'moyenne', FORTE: 'forte' }[l] || l.toLowerCase()
+      cartes.push(carte('house-line', `Zone ${z}`, `de sismicité, ${libz}, sur une échelle de 1 (très faible) à 5 (forte)`))
+      if (!sources.includes(SRC.geo())) sources.push(SRC.geo())
+    }
+    const nat = risquesNaturels(r?.liste || [])
+    if (nat.length) {
+      const conseils = []
+      if (r.liste.includes('Radon')) conseils.push('Le radon, un gaz naturel venu du sol, s’accumule dans les pièces mal aérées : une ventilation entretenue (VMC, grilles d’aération) compte, surtout en rez-de-chaussée.')
+      if (r.liste.includes('Par submersion marine') || r.liste.includes('Recul du trait de côte et de falaises')) conseils.push('Près du littoral, garde le numéro d’un artisan disponible après une tempête (volets, toiture, infiltrations).')
+      if (r.liste.includes('Feu de forêt')) conseils.push('Avec le risque de feu de forêt, le débroussaillage autour d’une maison peut être imposé : renseigne-toi en mairie.')
+      phrases.push(`Risques naturels recensés pour la commune : ${nat.join(', ')}. ${conseils.join(' ')}`.trim())
+      if (!sources.includes(SRC.geo())) sources.push(SRC.geo())
     }
   }
   if (!cartes.length) return null

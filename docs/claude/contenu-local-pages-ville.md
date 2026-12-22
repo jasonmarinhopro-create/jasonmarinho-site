@@ -58,7 +58,7 @@ Statut : **fait** (en ligne sur une partie des villes), **prêt** (source offici
 | Jours de gel par an (canalisations, compteur, purge) | Météo-France, fiches climatologiques | 64 villes | fait (repères locaux) |
 | Besoins de chauffage (degrés jours unifiés) | Météo-France, fiches climatologiques | toutes les villes | prêt |
 | Arrêtés de catastrophe naturelle (inondation, sécheresse et fissures) | Géorisques (API `gaspar/catnat`) | 64 villes | fait (repères locaux) |
-| Liste des risques de la commune, zone de sismicité | Géorisques (`gaspar/risques`, `zonage_sismique`) | 64 villes | relevé, pas encore affiché |
+| Risques naturels recensés pour la commune, zone de sismicité | Géorisques (`gaspar/risques`, `zonage_sismique`) | 64 villes (zone de sismicité : 63, absente pour Paris dans l API) | fait (repères locaux, pages dépannage, 23/12/2026 ; risques technologiques laissés de côté) |
 | Horaires des travaux bruyants | arrêté préfectoral ou municipal | département par département | piste |
 | Ramonage (fréquence obligatoire) | règlement sanitaire départemental | département par département | piste |
 
