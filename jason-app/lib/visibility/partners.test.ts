@@ -35,6 +35,13 @@ describe('partenaires', () => {
     expect(affilaeSalesFor('Shine Facture', two)?.conversions).toBe(5)
     expect(partnerInfo('shine-facture')).toMatchObject({ name: 'Shine Facture', affilae: true })
   })
+  it('JD2M retrouvé sous le nom Affilae « Jedeclaremonmeuble.com », Les Tricolores sous « Premium »', () => {
+    const prog = (id: string, name: string, conversions: number) => ({ ...affilae.summary.programs[0], id, name, conversions })
+    const ov: AffilaeOverview = { ...affilae, summary: { ...affilae.summary, programs: [prog('j', 'Jedeclaremonmeuble.com', 2), prog('t', 'Les Tricolores Premium', 1), prog('s', 'SamBoat FR', 4)] } }
+    expect(affilaeSalesFor('JD2M', ov)?.conversions).toBe(2)
+    expect(affilaeSalesFor('Les Tricolores', ov)?.conversions).toBe(1)
+    expect(affilaeSalesFor('SamBoat', ov)?.conversions).toBe(4)
+  })
   it('Sport Découverte retrouvé malgré les accents et les majuscules du programme Affilae', () => {
     const prog = { ...affilae.summary.programs[0], id: 's', name: 'SPORT DECOUVERTE', conversions: 3 }
     const ov: AffilaeOverview = { ...affilae, summary: { ...affilae.summary, programs: [prog] } }

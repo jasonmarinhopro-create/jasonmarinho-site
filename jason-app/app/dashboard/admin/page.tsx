@@ -5,9 +5,11 @@ import { unstable_cache } from 'next/cache'
 import { getProfile } from '@/lib/queries/profile'
 import { Suspense, cache } from 'react'
 import { loadCockpitTraffic } from '@/lib/acquisition/load'
-import AdminUI from './AdminUI'
-import { AffiliationKpi, MembersBlock, PartnersBlock } from './AdminBlocks'
-import { SiteCard, OverviewUnavailable } from './Cockpit'
+import { OverviewUnavailable } from './Cockpit'
+import { HubGrid, HubHero, HeroLive, HeroVisitors, VentesCard, QgCard, HotesCard, SanteCard, TraficCard, ProsCard, ProspectionCard, SocialCard, PartenairesCard, HubSkeleton } from './Hub'
+import { getOverviewExtras } from '@/lib/admin/overview-extras'
+import { getActivation } from '@/lib/admin/activation'
+import { loadHealth } from '@/lib/admin/health-load'
 import { buildMemberSpaces, type CockpitProfile } from '@/lib/admin/members-cockpit'
 import { allRows } from '@/lib/supabase/all-rows'
 import { computeRevenue, proSpacesByUser, type ProRow } from '@/lib/admin/revenue'
@@ -173,46 +175,78 @@ export default async function AdminPage() {
     )
   }
 
+  const stats = overview.stats
   return (
-    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
       {stale && (
-        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, padding: '11px 16px', borderRadius: 12, background: 'color-mix(in srgb, #FFD56B 18%, var(--surface))', border: '1px solid color-mix(in srgb, #D6A628 40%, transparent)', fontSize: 13.5, color: 'var(--text)' }}>
+        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 16px', borderRadius: 12, background: 'color-mix(in srgb, #FFD56B 18%, var(--surface))', border: '1px solid color-mix(in srgb, #D6A628 40%, transparent)', fontSize: 13.5, color: 'var(--text)' }}>
           <span style={{ width: 8, height: 8, borderRadius: 99, background: '#D6A628', flexShrink: 0 }} />
           La base répond lentement : tu vois les chiffres de la dernière lecture réussie. Ils se mettront à jour tout seuls.
         </div>
       )}
-      <AdminUI
-        todayLabel={new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}
-        firstName={(profile.full_name ?? '').trim().split(/\s+/)[0] ?? ''}
-        stats={overview.stats}
-        memberSpaces={overview.memberSpaces}
-        affiliationSlot={<Suspense fallback={<Skeleton height={96} />}><AffiliationKpi /></Suspense>}
-        siteSlot={<Suspense fallback={<Skeleton height={560} />}><SiteSection /></Suspense>}
-        membersSlot={<Suspense fallback={<Skeleton height={420} />}><MembersBlock spaces={overview.memberSpaces} usage={{ sejours: overview.stats.totalSejours, voyageurs: overview.stats.totalVoyageurs, formations: overview.stats.completedFormations, topFormation: overview.stats.topFormation?.title ?? null }} /></Suspense>}
-        partnersSlot={<Suspense fallback={<Skeleton height={380} />}><PartnersBlock clicks={overview.affiliateClicks} /></Suspense>}
-      />
+      <HubGrid>
+        <HubHero
+          todayLabel={cap(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }))}
+          firstName={(profile.full_name ?? '').trim().split(/\s+/)[0] ?? ''}
+          stats={stats}
+          liveSlot={<Suspense fallback={<div className="ov-live"><span className="ov-pulse off" />Trafic en direct…</div>}><LiveSection /></Suspense>}
+          visitorsSlot={<Suspense fallback={<HeroVisitors week={null} />}><VisitorsSection /></Suspense>}
+        />
+        <VentesCard stats={stats} />
+        <Suspense fallback={<HubSkeleton area="qg" />}><QgSection stats={stats} /></Suspense>
+        <Suspense fallback={<HubSkeleton area="hotes" />}><HotesSection spaces={overview.memberSpaces} /></Suspense>
+        <Suspense fallback={<HubSkeleton area="sante" />}><SanteSection /></Suspense>
+        <Suspense fallback={<HubSkeleton area="trafic" />}><TraficSection /></Suspense>
+        <ProsCard stats={stats} />
+        <Suspense fallback={<HubSkeleton area="prosp" />}><ProspectionSection /></Suspense>
+        <Suspense fallback={<HubSkeleton area="social" />}><SocialSection /></Suspense>
+        <PartenairesCard clicks={overview.affiliateClicks} />
+      </HubGrid>
     </div>
   )
 
 }
 
-// Trafic du site (« Ton site ») : visites de la base gardées 2 minutes
-// (acquisition_base), Google 6 h, diffusé à part comme les blocs membres et
-// partenaires (Affilae et PartnerStack jusqu'à ~2 s sans cache).
-const cockpitTraffic = cache(() => loadCockpitTraffic())
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-async function SiteSection() {
-  try {
-    const t = await cockpitTraffic()
-    return <SiteCard today={t.today} audience={t.audience} gscError={t.gscError} />
-  } catch {
-    return null
-  }
+// Trafic du site : visites de la base gardées 2 minutes (acquisition_base),
+// Google 6 h. Une seule lecture par affichage pour les 3 cartes qui s'en
+// servent (cache de React), diffusées à part comme le reste.
+const cockpitTraffic = cache(async () => {
+  try { return await loadCockpitTraffic() } catch { return null }
+})
+const extras = cache(() => getOverviewExtras())
+
+async function LiveSection() {
+  const t = await cockpitTraffic()
+  return <HeroLive today={t?.today ?? null} />
 }
-
-// Hauteur proche du bloc final : la page ne bouge pas quand il arrive
-function Skeleton({ height }: { height: number }) {
-  return <div className="jm-block" style={{ height }} aria-busy="true" />
+async function VisitorsSection() {
+  const t = await cockpitTraffic()
+  return <HeroVisitors week={t?.audience.week ?? null} />
+}
+async function TraficSection() {
+  const t = await cockpitTraffic()
+  return <TraficCard week={t?.audience.week ?? null} month={t?.audience.month ?? null} />
+}
+async function QgSection({ stats }: { stats: Parameters<typeof QgCard>[0]['stats'] }) {
+  return <QgCard stats={stats} extras={await extras()} />
+}
+async function ProspectionSection() {
+  return <ProspectionCard extras={await extras()} />
+}
+async function SocialSection() {
+  return <SocialCard extras={await extras()} now={new Date()} />
+}
+async function HotesSection({ spaces }: { spaces: Parameters<typeof HotesCard>[0]['spaces'] }) {
+  let a: Awaited<ReturnType<typeof getActivation>> | null = null
+  try { a = await getActivation() } catch { a = null }
+  return <HotesCard spaces={spaces} activation={a} />
+}
+async function SanteSection() {
+  let checks: Awaited<ReturnType<typeof loadHealth>>['checks'] | null = null
+  try { checks = (await loadHealth()).checks } catch { checks = null }
+  return <SanteCard checks={checks} />
 }
 
 type Db = ReturnType<typeof getServiceClient>

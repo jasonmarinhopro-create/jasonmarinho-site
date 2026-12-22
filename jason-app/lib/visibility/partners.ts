@@ -150,12 +150,19 @@ function sessionsPerPath(visits: VisitRow[]): Map<string, number> {
 }
 
 /** Ventes Affilae d'un partenaire, retrouvées par le nom du programme */
+// Noms sous lesquels Affilae présente un programme, quand ils diffèrent du
+// nom affiché sur le site (22/12/2026 : JD2M apparaissait « non suivi »)
+const AFFILAE_ALIASES: Record<string, string[]> = { jd2m: ['jedeclaremonmeuble'] }
+
 export function affilaeSalesFor(name: string, overview: AffilaeOverview | null): PartnerSales | null {
   if (!overview || overview.state !== 'ok') return null
-  const n = norm(name)
   const progs = overview.summary.programs
-  // Nom exact d'abord : « Shine » ne doit pas prendre les ventes de « Shine Facture »
-  const prog = progs.find(p => norm(p.name) === n) ?? progs.find(p => norm(p.name).includes(n) || (n.length > 3 && n.includes(norm(p.name))))
+  const find = (n: string) =>
+    // Nom exact d'abord : « Shine » ne doit pas prendre les ventes de « Shine Facture »
+    progs.find(p => norm(p.name) === n) ?? progs.find(p => norm(p.name).includes(n) || (n.length > 3 && n.includes(norm(p.name))))
+  const n = norm(name)
+  let prog = find(n)
+  for (const alias of AFFILAE_ALIASES[n] ?? []) prog = prog ?? find(alias)
   if (!prog) return null
   return {
     conversions: prog.conversions,
