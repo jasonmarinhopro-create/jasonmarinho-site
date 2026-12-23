@@ -14,7 +14,9 @@ import { PP_CSS } from '@/components/pros/pages-css'
 import { heureFr } from '@/lib/pros/accueil'
 import { addDaysIso } from '@/lib/stripe/deposit-window'
 import { addPlanningLink, annulerMenageTermine, marquerManuel, removePlanningLink, retirerManuel } from './actions'
-import { EnvoyerMessage, FaitFeuille, Feuille, LienForm, MSG_EXPIRE, MSG_LIEN, NoterForm } from './MenagesFenetres'
+import { EnvoyerMessage, FaitFeuille, LienForm, MSG_EXPIRE, MSG_LIEN, NoterForm } from './MenagesFenetres'
+import { Feuille } from '@/components/pros/Feuille'
+import { FEUILLE_CSS } from '@/components/pros/feuille-css'
 import { MN_CSS } from './menages-css'
 
 export interface PlanningClient { linkId: string; hostId: string; label: string; expired: boolean }
@@ -79,7 +81,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
     agir(() => removePlanningLink(c.linkId))
   }
 
-  const css = <><InlineStyle css={HH_CSS} /><InlineStyle css={PP_CSS} /><InlineStyle css={MN_CSS} /></>
+  const css = <><InlineStyle css={HH_CSS} /><InlineStyle css={PP_CSS} /><InlineStyle css={FEUILLE_CSS} /><InlineStyle css={MN_CSS} /></>
   if (unavailable) {
     return <div className="mn">{css}<div className="hh-c"><div className="mn-rien"><Broom size={30} weight="duotone" /> Ton planning ne répond pas pour l’instant. Recharge la page dans quelques minutes.</div></div></div>
   }

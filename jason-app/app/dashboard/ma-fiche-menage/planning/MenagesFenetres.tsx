@@ -3,9 +3,9 @@
 // Fenêtres de « Mes ménages » (feuille qui monte du bas sur téléphone) :
 // terminer un ménage, en noter un à la main, ajouter le planning d'un hôte,
 // demander son lien. Maquettes validées par Jason (23/12/2026).
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useRef, useState } from 'react'
 import { Camera, Check, Copy, PaperPlaneTilt, Plus, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { Feuille } from '@/components/pros/Feuille'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import { createClient } from '@/lib/supabase/client'
 import { compressImage } from '@/lib/images/compress'
@@ -16,30 +16,6 @@ const MAX_PHOTOS = 8
 const LIEN_PLANNING = 'https://app.guidhote.fr/dashboard/calendrier?menage=1'
 export const MSG_LIEN = `Bonjour, pour ne rater aucun ménage, pouvez-vous m’envoyer le lien de votre planning Guidhôte ? Vos départs s’ajouteront ensuite tout seuls à mon agenda.\n\nIl se copie ici, bouton « Copier le lien du planning » :\n${LIEN_PLANNING}`
 export const MSG_EXPIRE = `Bonjour, le lien de votre planning Guidhôte ne marche plus chez moi. Pouvez-vous m’envoyer le nouveau ?\n\nIl se copie ici, bouton « Copier le lien du planning » :\n${LIEN_PLANNING}`
-
-export function Feuille({ titre, onClose, bloque, children }: { titre: ReactNode; onClose: () => void; bloque?: boolean; children: ReactNode }) {
-  const boite = useRef<HTMLDivElement>(null)
-  const fermer = useRef(onClose)
-  fermer.current = () => { if (!bloque) onClose() }
-  useEffect(() => {
-    const avant = document.activeElement as HTMLElement | null
-    boite.current?.focus()
-    const defil = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') fermer.current() }
-    window.addEventListener('keydown', esc)
-    return () => { window.removeEventListener('keydown', esc); document.body.style.overflow = defil; avant?.focus?.() }
-  }, [])
-  return createPortal(
-    <div className="mn-voile" onMouseDown={e => { if (e.target === e.currentTarget) fermer.current() }}>
-      <div ref={boite} tabIndex={-1} className="mn-feuille" role="dialog" aria-modal="true" aria-labelledby="mn-titre">
-        <div className="mn-tete"><h3 id="mn-titre">{titre}</h3><button type="button" onClick={() => fermer.current()}>Fermer</button></div>
-        {children}
-      </div>
-    </div>,
-    document.body,
-  )
-}
 
 /** Message à envoyer : WhatsApp ou copie. Le pro choisit lui-même le destinataire. */
 export function EnvoyerMessage({ texte }: { texte: string }) {

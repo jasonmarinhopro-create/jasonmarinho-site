@@ -6,6 +6,7 @@
 // le numéro (fonction réservée au serveur) passe par le service role, après
 // vérification du propriétaire.
 
+import { devenirClient } from './carnet-server'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -174,7 +175,8 @@ async function ensureClient(kind: ProKind, owner: ProOwner, db: Awaited<ReturnTy
   if (found) return found.id as string
   const { data } = await db.from('pro_clients').insert({
     owner_kind: kind, owner_id: owner.proId, nom: doc.client_name, email: doc.client_email,
-    statut: 'client', notes: doc.client_address ? `Adresse : ${doc.client_address}` : null,
+    // Prospect tant qu'il n'a pas accepté (devenirClient)
+    statut: 'prospect', notes: doc.client_address ? `Adresse : ${doc.client_address}` : null,
   }).select('id').single()
   return (data?.id as string) ?? null
 }
@@ -247,6 +249,7 @@ export async function setDocStatus(kind: ProKind, id: string, status: 'accepte' 
   if (status === 'envoye') Object.assign(patch, { accepted_at: null, accepted_name: null, refused_at: null })
   const { error } = await c.db.from('pro_documents').update(patch).eq('id', id)
   if (error) return { ok: false, error: 'Mise à jour impossible.' }
+  if (status === 'accepte') await devenirClient(kind, c.owner.proId, doc.client_id)
   refresh(kind, id)
   return { ok: true }
 }

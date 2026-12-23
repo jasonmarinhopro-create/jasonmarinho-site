@@ -14,6 +14,9 @@ import 'server-only'
 import { revalidatePath } from 'next/cache'
 import { getServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
+import { MAX_CLIENTS, devenirClient } from './carnet-server'
+import { lireListe } from './carnet'
+import type { ProClient } from '@/components/pros/ClientsCrm'
 import { stripe } from '@/lib/stripe/client'
 import { logger } from '@/lib/logger'
 import { triggerSiteRebuild } from '@/lib/pros/site-rebuild'
@@ -190,6 +193,11 @@ export async function updateContactStatus(kind: ProKind, contactId: string, stat
   if ('error' in target) return { error: target.error }
   const { error } = await getServiceClient().from(m.contactsTable).update({ status }).eq('id', contactId).eq(m.idColumn, target.proId)
   if (error) { log.error('statut de la demande', { err: error.message }); return { error: 'Mise à jour impossible. Réessaie.' } }
+  // Demande gagnée : l'hôte entre tout seul dans « Mes clients »
+  if (status === 'gagnee') {
+    const r = await clientFromContact(kind, contactId, targetId)
+    if (r.id) await devenirClient(kind, target.proId, r.id)
+  }
   revalidateEspace(kind)
   return { success: true }
 }
@@ -275,6 +283,33 @@ export async function deleteClientRow(kind: ProKind, clientId: string, targetId?
   return { success: true }
 }
 
+/** Liste collée : lignes vérifiées à nouveau ici, doublons du carnet écartés */
+export async function importClientRows(kind: ProKind, texte: string, targetId?: string): Promise<{ clients?: ProClient[]; error?: string }> {
+  const target = await resolveTarget(kind, targetId)
+  if ('error' in target) return { error: target.error }
+  const db = getServiceClient()
+  const { data: deja } = await db.from('pro_clients').select('nom, email, telephone').eq('owner_kind', kind).eq('owner_id', target.proId).limit(MAX_CLIENTS)
+  const rows = lireListe(String(texte ?? '').slice(0, 60_000), (deja ?? []) as never).filter(l => !l.doublon)
+  if (!rows.length) return { error: 'Aucun nouveau client dans cette liste.' }
+  if ((deja?.length ?? 0) + rows.length > MAX_CLIENTS) return { error: `Ton carnet garde ${MAX_CLIENTS} clients au plus.` }
+  const { data, error } = await db.from('pro_clients')
+    .insert(rows.map(({ doublon: _d, ...l }) => ({ owner_kind: kind, owner_id: target.proId, ...sanitizeClientInput({ ...l, statut: 'client' }) })))
+    .select('id, nom, email, telephone, ville, logement, statut, notes, created_at')
+  if (error) { log.error('liste de clients', { err: error.message }); return { error: 'Enregistrement impossible. Réessaie.' } }
+  revalidateEspace(kind, '/clients')
+  return { clients: (data ?? []) as unknown as ProClient[] }
+}
+
+/** Le pro vient d'écrire à ce client : il sort de « À recontacter » pour un temps */
+export async function clientRecontacte(kind: ProKind, clientId: string, targetId?: string): Promise<Res> {
+  const target = await resolveTarget(kind, targetId)
+  if ('error' in target) return { error: target.error }
+  const { error } = await getServiceClient().from('pro_clients').update({ recontacte_at: new Date().toISOString() })
+    .eq('id', clientId).eq('owner_kind', kind).eq('owner_id', target.proId)
+  if (error) return { error: 'Enregistrement impossible.' }
+  return { success: true }
+}
+
 /** Demande reçue → client du carnet (dédoublonné par e-mail) */
 export async function clientFromContact(kind: ProKind, contactId: string, targetId?: string): Promise<{ id?: string; already?: boolean; error?: string }> {
   const m = METIERS[kind]
@@ -290,9 +325,13 @@ export async function clientFromContact(kind: ProKind, contactId: string, target
 
   if (contact.contact_email) {
     const { data: existing } = await admin.from('pro_clients').select('id')
-      .eq('owner_kind', kind).eq('owner_id', target.proId).eq('email', contact.contact_email).maybeSingle()
+      .eq('owner_kind', kind).eq('owner_id', target.proId).eq('email', contact.contact_email).limit(1).maybeSingle()
     if (existing) return { id: existing.id as string, already: true }
   }
+
+  const { data: deja } = await admin.from('pro_clients').select('id')
+    .eq('owner_kind', kind).eq('owner_id', target.proId).eq('source_contact_id', contactId).limit(1).maybeSingle()
+  if (deja) return { id: deja.id as string, already: true }
 
   const { data: row, error } = await admin.from('pro_clients').insert({
     owner_kind: kind,

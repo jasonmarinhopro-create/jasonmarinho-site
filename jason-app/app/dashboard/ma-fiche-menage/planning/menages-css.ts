@@ -1,15 +1,9 @@
-// Styles de « Mes ménages » (23/12/2026), en plus de HH_CSS et PP_CSS. CSS
+// Styles de « Mes ménages » (23/12/2026), en plus de HH_CSS, PP_CSS et FEUILLE_CSS
+// (components/pros/feuille-css.ts : boutons, champs, fenêtre). CSS
 // constant, injecté par InlineStyle. Rien à faire glisser sur le côté, boutons
 // de 44 px au moins (règle de Jason pour toutes les pages sur téléphone).
 export const MN_CSS = `
 .mn button{font-family:inherit}
-.mn-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:filter .2s,transform .2s;font-family:inherit}
-.mn-b:hover{filter:brightness(1.05);transform:translateY(-1px)}.mn-b:disabled{opacity:.6;cursor:default;transform:none}
-.mn-b.y{background:#FFD56B;color:#2E2300}.mn-b.g{background:#004C3F;color:#fff}.mn-b.l{background:var(--accent-bg);color:var(--accent-text)}.mn-b.v{background:rgba(255,255,255,.14);color:#fff}
-.mn-b svg{flex-shrink:0}
-.mn-acts{display:flex;gap:8px;flex-wrap:wrap}
-.mn-lien{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:none;background:none;color:var(--text-3);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.mn-lien:hover{color:var(--text)}
-.mn-err{margin:0;padding:12px 14px;border-radius:14px;background:var(--danger-bg);color:var(--danger-text);font-size:14px;line-height:1.45}
 /* Haut de page */
 .mn-hero small{display:block;font-size:14.5px;color:rgba(255,255,255,.82)}
 .mn-hero .hh-h1{margin-top:4px;overflow-wrap:anywhere}
@@ -60,25 +54,12 @@ export const MN_CSS = `
 .mn-plus{flex:1;width:100%;box-sizing:border-box;grid-template-columns:auto auto;justify-content:center;margin-top:10px;background:none;border:2px dashed var(--border)}
 .mn-hero .mn-mot{display:block;width:fit-content;margin-top:12px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:14px;line-height:1.45;color:#fff}
 /* Compte tout neuf */
-.mn-bulle{margin:14px 0 16px;white-space:pre-line;overflow-wrap:anywhere;padding:16px 18px;border-radius:4px 18px 18px 18px;background:#DDF3E1;color:#0B2B1E;font-size:15px;line-height:1.55}
-[data-theme="amoled"] .mn-bulle,:root:not([data-theme="light"]) .mn-bulle{background:#12382B;color:#E8F4EC}
 /* Formulaire et fenêtres */
-.mn-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mn-f .w{grid-column:1/-1}
-.mn-f label,.mn-f .lb{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--text-2);min-width:0}
-.mn-in{width:100%;box-sizing:border-box;min-height:48px;padding:11px 15px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-weight:400;font-size:16px}.mn-in:focus{outline:2px solid var(--accent-text);outline-offset:1px}
-.mn-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border:none;border-radius:14px;background:var(--tile-bg);color:var(--text);font-size:14.5px;text-align:left;cursor:pointer}
-.mn-sw i{width:44px;height:26px;border-radius:99px;background:var(--border);position:relative;flex-shrink:0;transition:background .2s}.mn-sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.mn-sw[aria-checked="true"] i{background:#004C3F}.mn-sw[aria-checked="true"] i::after{left:21px;background:#FFD56B}
-.mn-voile{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,26,17,.5);animation:mnVoile .2s}
-.mn-feuille{width:min(520px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;padding:24px;border-radius:24px;background:var(--floating-surface,var(--panel-bg));color:var(--text);display:grid;gap:16px;box-shadow:0 30px 70px -20px rgba(0,26,17,.5);animation:mnUp .3s cubic-bezier(.2,.8,.2,1);font-family:var(--font-outfit),sans-serif}.mn-feuille:focus{outline:none}
-.mn-feuille h3{margin:0;font-family:var(--font-fraunces),serif;font-weight:400;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
-.mn-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.mn-tete button{flex-shrink:0;min-height:44px;margin:-8px -8px 0 0;padding:0 12px;border:none;border-radius:99px;background:var(--tile-bg);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.mn-feuille p{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-2)}
 .mn-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mn-photos>*{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden}.mn-photos img{width:100%;height:100%;object-fit:cover;display:block}
 .mn-photos button{position:absolute;inset:auto 0 0;min-height:30px;border:none;background:rgba(0,30,22,.72);color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .mn-photos label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #F2B92E;background:color-mix(in srgb,#FFD56B 14%,transparent);cursor:pointer;font-size:13.5px;font-weight:600;text-align:center;box-sizing:border-box}.mn-photos.zero label{grid-column:1/-1;aspect-ratio:auto;min-height:120px;font-size:15.5px}
 .mn-etapes{margin:0;padding:0;list-style:none;display:grid;gap:12px;align-content:center;flex:1;margin-bottom:18px;font-size:14.5px;line-height:1.45;color:var(--text-2)}.mn-etapes li{display:flex;gap:11px}.mn-etapes i{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent-text);font-style:normal;font-size:13px;font-weight:600}
-@keyframes mnVoile{from{opacity:0}}@keyframes mnUp{from{opacity:0;transform:translateY(40px)}}
 @media (max-width:1000px){.mn-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
 .mn-hero.plein .mn-fil{display:none}.mn-hero .mn-acts .mn-b{flex:1 1 auto;min-height:52px;font-size:15.5px;border-radius:17px}.mn-hero .mn-acts .mn-b.y{flex-grow:2}
@@ -86,15 +67,14 @@ export const MN_CSS = `
 .mn-li>li.haut{display:none}.mn-seul{display:block}
 .mn-days{gap:2px}.mn-day{align-items:center;gap:3px;min-height:82px;padding:10px 0 8px;background:none;text-align:center}.mn-day .j b,.mn-day .m{display:none}.mn-day .j i{display:inline;font-style:normal}.mn-day .n{font-size:23px}
 .mn-day .p{display:flex;gap:3px;height:8px;margin-top:3px}.mn-day .p i{width:7px;height:7px;border-radius:50%;background:#7FB3A3}.mn-day .p i.r{background:#F2B92E}
-.mn-feuille .mn-acts .mn-b,.mn-neuf .mn-acts .mn-b{flex:1 1 auto;min-height:50px;font-size:15px}
+.mn-neuf .mn-acts .mn-b{flex:1 1 auto;min-height:50px;font-size:15px}
 }
 @media (max-width:620px){
 .mn-bar{align-items:stretch}.mn-bar .hh-tabs{width:100%}.mn-bar .hh-tabs button{flex:1;min-height:44px;font-size:14px}
 .mn-li>li{grid-template-columns:66px minmax(0,1fr);gap:6px 12px}.mn-li .h{font-size:20px}.mn-li .fin{grid-column:1/-1;align-items:stretch}.mn-li .fin .mn-ok{min-height:32px;padding-left:78px}.mn-li .fin .mn-lien{padding-left:78px}.mn-li .fin .mn-b{min-height:50px;font-size:15.5px;border-radius:16px}.mn-li a.a{padding:12px 0}
 .mn-li b{font-size:16.5px}.mn-li .a{font-size:14.5px}
-.mn-f{grid-template-columns:minmax(0,1fr)}
+
 .mn-colle{border-radius:20px;flex-wrap:wrap;padding:12px 14px}.mn-colle .mn-b{width:100%;border-radius:14px;min-height:50px;font-size:15.5px}
-.mn-voile{align-items:flex-end;padding:0}.mn-feuille{width:100%;max-height:92vh;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
 .mn-tip.pp-tip{flex-wrap:wrap}.mn-tip .mn-b{width:100%}
 }
 @media (max-width:380px){.mn-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}

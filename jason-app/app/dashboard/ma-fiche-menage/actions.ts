@@ -160,3 +160,5 @@ export async function addClientFromContact(contactId: string, targetId?: string)
 export async function createProClient(data: core.ProClientInput, targetId?: string) { return core.createClientRow(K, data, targetId) }
 export async function updateProClient(clientId: string, data: core.ProClientInput, targetId?: string) { return core.updateClientRow(K, clientId, data, targetId) }
 export async function deleteProClient(clientId: string, targetId?: string) { return core.deleteClientRow(K, clientId, targetId) }
+export async function importProClients(texte: string, targetId?: string) { return core.importClientRows(K, texte, targetId) }
+export async function proClientRecontacte(clientId: string, targetId?: string) { return core.clientRecontacte(K, clientId, targetId) }

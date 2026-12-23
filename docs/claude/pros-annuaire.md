@@ -250,6 +250,14 @@ Jason : « les membres mélangent les hôtes et les pros alors qu'il y a une cat
   - **Investisseurs** (`investisseurs/InvestisseursAdmin.tsx`, `page.tsx` passé à `getServiceClient`) : dernier projet de l'estimateur en avant (nom, ville, type avec les libellés de l'estimateur, chambres, prix d'achat, mensualité), nombre de projets et budget total, « Aussi hôte » s'il a un logement, dernière visite (`loadMemberActivity`). Tuiles : investisseurs, projets enregistrés, avec un projet, vus cette semaine, aussi hôtes, sans projet (à part, en pointillés). Panneau : tous ses projets, activité, formule, « Retirer Investisseur » (confirmation).
   - Téléphone : libellés courts sur les fiches (« Fiche », « E-mail ») et pastille d'activité réduite à son point.
 
+## Mes clients : le carnet qui relance (23/12/2026, maquettes validées par Jason, remplace les cartes du 29/11)
+
+- Page commune aux 3 métiers : `components/pros/clients/ClientsPage.tsx` (serveur) + `ClientsCrm.tsx`, fenêtres dans `clients/ClientsFenetres.tsx`, styles `CC_CSS`. `Feuille` et `FEUILLE_CSS` (`components/pros/`) sont partagés avec Mes ménages.
+- Règles testées dans `lib/pros/carnet.ts` : histoire (devis reliés par `client_id`, sinon même e-mail ; demandes ; avis par l'e-mail de la mise en relation), montant accepté, « À recontacter » (devis sans réponse 7 jours, prospect 14 jours, client sans nouvelles 180 jours), liste collée (200 lignes au plus, doublons écartés, vérifiée à nouveau côté serveur).
+- « Relancer / Écrire » ouvre un message prêt (vouvoiement, lien du devis) à envoyer par WhatsApp, SMS, e-mail ou copie : l'app n'envoie rien elle-même. Le clic pose `recontacte_at` (migration 232, page tolérante sans) et la personne sort de la liste (7 jours devis, 30 prospect, 90 client).
+- Remplissage automatique : devis envoyé = prospect ; devis accepté (en ligne ou à la main) = client (`devenirClient`, un fidèle le reste) ; demande « Gagnée » = client ajouté.
+- Téléphone : le client s'ouvre sur son propre écran (bouton retour du téléphone géré), rien à faire glisser. Vue admin : « Client N » et statuts seulement, aucune histoire.
+
 ## Mes clients des pros en cartes (29/11/2026, Jason : « la fiche d'un client est horrible, rends-la comme une card »)
 
 `components/pros/ClientsCrm.tsx` (3 métiers) : grille de cartes (initiales sur la couleur du statut, nom, statut, ville, logement, 2 lignes de notes ; boutons Appeler `tel:`, E-mail `mailto:`, Devis `…/devis/nouveau?client=`), recherche et filtre par statut. Clic = panneau à droite (plein écran sur téléphone, z-index 97/98) : statut changeable d'un toucher, coordonnées cliquables, notes, Modifier (formulaire dans le panneau), Faire un devis, Supprimer. « Ajouter un client » ouvre le même panneau (`?new=1` aussi). Mêmes actions serveur, optimistes avec retour en arrière. Atelier : le message « Enregistré. Ta fiche apparaîtra… » (fiche pas encore en ligne) est retiré (Jason : « pas nécessaire »).

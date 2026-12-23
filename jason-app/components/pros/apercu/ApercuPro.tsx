@@ -24,7 +24,6 @@ type PageApercu = 'accueil' | 'demandes' | 'clients' | 'devis' | 'planning' | 't
 const cadre = (n: React.ReactNode) => <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>{n}</div>
 
 async function contenu(kind: ProKind, page: PageApercu, fiche: FicheApercu) {
-  const metier = kind === 'photographer' ? 'photographe' : kind === 'cleaner' ? 'équipe' : 'pro'
   switch (page) {
     case 'accueil': return <ProAccueil kind={kind} apercu={fiche} />
     case 'trouver-des-clients': return <TrouverClientsPage kind={kind} apercu={fiche} />
@@ -33,7 +32,8 @@ async function contenu(kind: ProKind, page: PageApercu, fiche: FicheApercu) {
       <DemandesRecues contacts={await contactsApercu(kind, fiche.id)} gratuit={fiche.tier === 'gratuit'} onUpdateStatus={lectureSeule} onUpdateNotes={lectureSeule}
         onDelete={lectureSeule} onAddToClients={lectureSeule} espace={METIERS[kind].espace} />)
     case 'clients': return cadre(
-      <ClientsCrm clients={await clientsApercu(kind, fiche.id)} onCreate={lectureSeule} onUpdate={lectureSeule} onDelete={lectureSeule} metier={metier} />)
+      <ClientsCrm clients={await clientsApercu(kind, fiche.id)} docs={[]} demandes={[]} avis={[]} today={parisToday()} espace={METIERS[kind].espace} signature=""
+        onCreate={lectureSeule} onUpdate={lectureSeule} onDelete={lectureSeule} onImport={lectureSeule} onRecontacte={lectureSeule} metier={METIERS[kind].slug as never} />)
     case 'devis': {
       const [docs, { profile, saved }] = await Promise.all([docsApercu(kind, fiche.id), loadBillingProfile(kind, ownerApercu(fiche), getServiceClient())])
       return <BillingHub kind={kind} base={BILLING_BASE[kind]} guideHref={GUIDE[kind]} docs={docs} profile={profile} profileSaved={saved} today={parisToday()} tableMissing={false} />

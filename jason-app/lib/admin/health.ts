@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261223_232_clients_recontactes.sql', what: 'Mes clients : date du dernier message envoyé', table: 'pro_clients', column: 'recontacte_at' },
   { file: '20261223_231_menages_notes_main.sql', what: 'Mes ménages : ménages notés à la main par l’équipe', table: 'menage_manuels', column: 'id' },
   { file: '20261222_229_prospection_proposition_ecrite.sql', what: 'Prospection : réponses écrites d’après tout l’échange', table: 'outreach_contacts', column: 'proposition' },
   { file: '20261222_228_admin_mails_alertes.sql', what: 'Admin Mails : alertes sur le téléphone et recopie des réponses Gmail', table: 'admin_mail_etat', column: 'gmail_ok_at' },
