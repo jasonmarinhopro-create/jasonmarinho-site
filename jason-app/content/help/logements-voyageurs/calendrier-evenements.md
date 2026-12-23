@@ -13,12 +13,12 @@ updatedAt: "2026-09-27"
 
 ## La saisie rapide
 
-En haut du Calendrier, écris en langage courant, par exemple :
+Dans le **Calendrier**, ouvre le menu **…** en haut, puis **Saisie rapide**, et écris en langage courant, par exemple :
 
 - « Ménage Villa demain 10h »
 - « RDV plombier vendredi 14h »
 
-L'app reconnaît la catégorie, le jour et l'heure. Vérifie, puis valide.
+L'app reconnaît la catégorie, le jour et l'heure. Clique sur **Créer** : le calendrier s'ouvre sur ce jour, où tu peux modifier l'événement.
 
 ## Les catégories
 
@@ -33,4 +33,8 @@ Tu n'as pas à créer les ménages un par un : chaque départ devient un crénea
 
 ## Modifier ou supprimer
 
-Clique sur l'événement dans le Calendrier pour le modifier ou le supprimer.
+Clique sur l'événement ou sur son jour dans le Calendrier : à droite (en bas sur téléphone), le crayon le modifie et la corbeille le supprime.
+
+## Choisir plusieurs jours d'un coup
+
+Glisse la souris sur les jours voulus. Au doigt, garde appuyé un instant puis glisse. Le formulaire s'ouvre avec les dates déjà remplies.

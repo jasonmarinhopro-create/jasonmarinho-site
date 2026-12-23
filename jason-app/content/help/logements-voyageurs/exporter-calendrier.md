@@ -8,7 +8,7 @@ updatedAt: "2026-09-27"
 
 ## Récupérer ton lien
 
-Dans le **Calendrier**, clique sur l'icône **Exporter ce calendrier** (le symbole de partage en haut). Génère le lien la première fois, puis copie-le.
+Dans le **Calendrier**, ouvre le menu **…** en haut, puis **Partager mon calendrier**. Crée le lien la première fois, puis copie-le.
 
 > Ce lien est privé : quiconque le possède voit tes réservations. Ne le partage qu'aux outils qui en ont besoin.
 
@@ -26,7 +26,7 @@ N'envoie pas ce lien à ton équipe : il contient toutes tes réservations. Util
 
 ## Le lien a fuité ?
 
-Régénère-le depuis le même panneau : l'ancien lien cesse de fonctionner. Colle le nouveau dans tes agendas.
+Clique sur **Créer un nouveau lien** au même endroit : l'ancien lien cesse de fonctionner. Colle le nouveau dans tes agendas.
 
 ## Ce qui n'y figure pas
 

@@ -8,6 +8,7 @@ import { computeMenageSlots, mergeAutoAndManual, type Occupation, type LogementS
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
 import { icalCalendarDisplay } from '@/lib/ical/calendar-label'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { parisToday } from '@/lib/stripe/deposit-window'
 
 export interface ContractEvent {
   id: string
@@ -19,6 +20,11 @@ export interface ContractEvent {
   date_arrivee: string
   date_depart: string | null
   checklist_status: Record<string, boolean>
+  /** Nom du locataire, sinon celui du voyageur lié */
+  voyageur_label: string | null
+  voyageur_id: string | null
+  montant: number | null
+  platform: string | null
 }
 
 export interface IcalFeed {
@@ -41,11 +47,21 @@ export interface IcalEvent {
   feed_color: string
   /** Airbnb, Booking, Vrbo (déduit de l'URL du flux), sinon null */
   platform_label?: string | null
-  /** Vraie réservation pas encore complétée : logement, dates et plateforme
-   *  pour ouvrir « Compléter la réservation » (le flux ne donne que les dates) */
-  completion?: { logementNom: string | null; dateArrivee: string; dateDepart: string; platform: 'airbnb' | 'booking' | 'vrbo' | null } | null
+}
+
+/** Réservation importée (Airbnb, Booking, Vrbo) : mêmes règles que l'Accueil et
+ *  Mes réservations (lib/ical/display.ts). Le départ est le lendemain de la
+ *  dernière nuit, et les « CLOSED » courts de Booking sont des réservations. */
+export interface IcalStay {
+  id: string
+  label: string
+  logement: string | null
+  date_arrivee: string
+  date_depart: string
+  platform: 'airbnb' | 'booking' | 'vrbo' | null
+  feed_color: string
   /** Un séjour saisi couvre déjà cette réservation (voyageur ajouté) */
-  linked?: boolean
+  linked: boolean
 }
 
 export interface SejourEvent {
@@ -107,7 +123,7 @@ export default async function CalendrierPage() {
       .range(from, to)).then(r => ({ data: r.rows })),
     supabase
       .from('contracts')
-      .select('id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id')
+      .select('id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom')
       .eq('user_id', userId)
       .neq('statut', 'annule')
       .gte('date_depart', since),
@@ -148,21 +164,31 @@ export default async function CalendrierPage() {
   ])
 
   const contractEvents: ContractEvent[] = []
+  const sejourById = new Map((sejoursRaw ?? []).map((s: any) => [s.id as string, s]))
   contracts?.forEach(c => {
     const cl = (c.checklist_status as Record<string, boolean>) ?? {}
+    const linked = c.sejour_id ? sejourById.get(c.sejour_id) : null
+    const v = linked?.voyageurs as { prenom?: string; nom?: string; source?: string } | null | undefined
+    const who = {
+      voyageur_label: [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ').trim()
+        || `${v?.prenom ?? ''} ${v?.nom ?? ''}`.trim() || null,
+      voyageur_id: linked?.voyageur_id ?? null,
+      montant: c.montant_loyer ?? linked?.montant ?? null,
+      platform: v?.source ?? null,
+    }
     if (c.date_arrivee) contractEvents.push({
       id: `arr-${c.id}`, contractId: c.id,
       title: `Arrivée · ${c.logement_nom ?? 'Logement'}`,
       date: c.date_arrivee, type: 'arrivee', logement_nom: c.logement_nom,
       date_arrivee: c.date_arrivee, date_depart: c.date_depart ?? null,
-      checklist_status: cl,
+      checklist_status: cl, ...who,
     })
     if (c.date_depart) contractEvents.push({
       id: `dep-${c.id}`, contractId: c.id,
       title: `Départ · ${c.logement_nom ?? 'Logement'}`,
       date: c.date_depart!, type: 'depart', logement_nom: c.logement_nom,
       date_arrivee: c.date_arrivee ?? '', date_depart: c.date_depart ?? null,
-      checklist_status: cl,
+      checklist_status: cl, ...who,
     })
   })
 
@@ -201,8 +227,6 @@ export default async function CalendrierPage() {
   // reste (voyageur, nationalité, montant) depuis le calendrier. Couverte
   // si un séjour saisi a le même logement et la même arrivée.
   const covered = new Set((sejoursRaw ?? []).map((s: any) => `${s.date_arrivee}|${(s.logement ?? '').trim().toLowerCase()}`))
-  const resaById = new Map(icalReservationsForDisplay((logementsRaw ?? []) as any[], (feeds ?? []) as any[], (icalEventsRaw ?? []) as any[]).map(r => [r.id, r]))
-
   const icalEvents: IcalEvent[] = (icalEventsRaw ?? []).map((e: any) => {
     const feed = e.ical_feeds as { color?: string; url?: string; name?: string } | null
     const disp = icalCalendarDisplay({ title: e.title, feedUrl: feed?.url, feedName: feed?.name, feedColor: feed?.color })
@@ -215,16 +239,16 @@ export default async function CalendrierPage() {
       description: e.description,
       feed_color: disp.color,
       platform_label: disp.platformLabel,
-      ...completionOf(e.id),
     }
   })
 
-  function completionOf(id: string): Pick<IcalEvent, 'completion' | 'linked'> {
-    const r = resaById.get(id)
-    if (!r) return {}
-    if (covered.has(`${r.dateArrivee}|${(r.logementName ?? '').trim().toLowerCase()}`)) return { linked: true }
-    return { completion: { logementNom: r.logementName, dateArrivee: r.dateArrivee, dateDepart: r.dateDepart, platform: r.platform } }
-  }
+  const feedColorOf = new Map(icalEvents.map(e => [e.id, e.feed_color]))
+  const icalStays: IcalStay[] = icalReservationsForDisplay((logementsRaw ?? []) as any[], (feeds ?? []) as any[], (icalEventsRaw ?? []) as any[]).map(r => ({
+    id: r.id, label: r.label, logement: r.logementName,
+    date_arrivee: r.dateArrivee, date_depart: r.dateDepart, platform: r.platform,
+    feed_color: feedColorOf.get(r.id) ?? '',
+    linked: covered.has(`${r.dateArrivee}|${(r.logementName ?? '').trim().toLowerCase()}`),
+  }))
 
   const voyageurOptions: VoyageurOption[] = (voyageursRaw ?? []).map((v: any) => ({
     id: v.id,
@@ -326,6 +350,8 @@ export default async function CalendrierPage() {
         contractEvents={contractEvents}
         icalFeeds={feeds ?? []}
         icalEvents={icalEvents}
+        icalStays={icalStays}
+        today={parisToday()}
         sejourEvents={sejourEvents}
         voyageurOptions={voyageurOptions}
         quickVoyageurs={(voyageursRaw ?? []).map((v: any) => ({ id: v.id, prenom: v.prenom ?? '', nom: v.nom ?? '', email: v.email ?? null, telephone: v.telephone ?? null }))}

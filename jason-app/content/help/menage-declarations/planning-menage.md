@@ -20,7 +20,7 @@ Ajoute un événement **Ménage** dans le Calendrier sur ce logement et ce jour,
 
 ## Envoyer le planning à ton équipe
 
-Dans **Calendrier → Ménage**, carte « Partage ce planning avec ton équipe de ménage » → **Générer le lien** la première fois, puis **Copier le lien**. Envoie-le à ton équipe :
+Dans **Calendrier → Ménage**, clique sur **Créer le lien de l'équipe** la première fois, puis sur **Copier le lien de l'équipe**. Envoie-le à ton équipe :
 
 - **Elle a un compte ménage dans l'app** : elle colle le lien dans son espace, voit ton planning et marque chaque ménage **terminé avec des photos**. Tu reçois une notification
 - **Elle n'a pas de compte** : elle ajoute le lien à l'agenda de son téléphone (Google, Apple). Les créneaux se mettent à jour tout seuls
@@ -41,4 +41,4 @@ Les photos de fin de ménage sont conservées **90 jours**, puis supprimées aut
 
 ## Imprimer ou envoyer par WhatsApp
 
-L'icône balai du Calendrier ouvre le **planning ménage** en version imprimable (PDF) ou à envoyer par WhatsApp, avec les notes par logement.
+Le bouton **PDF, WhatsApp, horaires** en haut de l'onglet Ménage ouvre le planning en version imprimable (PDF) ou à envoyer par WhatsApp, avec les notes par logement. Tu le trouves aussi dans le menu **…** du Calendrier, sous **Partager le planning ménage**.

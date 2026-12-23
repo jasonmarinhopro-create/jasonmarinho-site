@@ -2128,16 +2128,6 @@ html.jm-calm .fade-up {
 .jm-strip > * { background: var(--tile-bg); padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; color: inherit; }
 @media (max-width: 900px) { .jm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jm-strip > * { padding: 14px 16px; } }
 
-/* Calendrier plein bloc (30/11/2026, Jason : « agrandir le calendrier pour
- * qu'il soit justifié avec les autres blocs ») : la carte du calendrier
- * devient le bloc de contenu lui-même (plus de carte dans le bloc blanc). */
-.cal-root { padding: 20px var(--dash-page-px) 10px !important; gap: 10px !important; }
-.cal-layout { background: var(--panel-bg) !important; border: 1px solid var(--panel-border) !important; border-radius: 18px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05); }
-@media (min-width: 769px) {
-  .cal-layout { min-height: calc(100svh - var(--header-h) - 32px) !important; }
-  .cal-side-head { border-top-right-radius: 17px !important; }
-}
-
 /* Animations douces (30/11/2026, Jason : « là c'est sec comme la justice »).
  * Pastille qui glisse sous l'onglet actif de l'en-tête (HubTabBar) ; fondu
  * léger du contenu à chaque changement de page (app/dashboard/template.tsx).

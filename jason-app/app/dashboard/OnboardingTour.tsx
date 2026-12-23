@@ -269,7 +269,7 @@ export const CALENDRIER_STEPS: TourStep[] = [
     id: 'nav',
     targetSelector: '[data-tour="calendrier-monthnav"]',
     title: "Navigue par mois",
-    body: "Flèches gauche / droite pour bouger dans le temps. Clique sur un jour pour saisir un événement directement.",
+    body: "Flèches gauche / droite pour bouger dans le temps. Clique sur un jour pour voir ce qui s'y passe, ou glisse sur plusieurs jours pour ajouter une réservation. Au doigt, garde appuyé puis glisse.",
   },
   {
     id: 'view',
@@ -281,13 +281,13 @@ export const CALENDRIER_STEPS: TourStep[] = [
     id: 'sync',
     targetSelector: '[data-tour="calendrier-ical"]',
     title: "Branche Airbnb + Booking en 30 secondes",
-    body: "Colle l'URL iCal de chaque plateforme dans tes fiches logement. Les réservations apparaissent ici en temps quasi-réel, codées par couleur.",
+    body: "Colle l'URL iCal de chaque plateforme dans tes fiches logement. Les réservations apparaissent ici toutes seules, une couleur par plateforme.",
   },
   {
     id: 'done',
     targetSelector: null,
     title: "Pro tip : la saisie rapide",
-    body: "L'éclair en haut à droite te permet d'écrire \"Ménage demain 10h chez Belleville\" et l'événement se crée. Plus rapide qu'un formulaire.",
+    body: "Dans le menu « … » en haut du calendrier, la saisie rapide te permet d'écrire \"Ménage demain 10h chez Belleville\" et l'événement se crée. Plus rapide qu'un formulaire.",
   },
 ]
 
@@ -304,13 +304,13 @@ export const RESERVATIONS_STEPS: TourStep[] = [
     id: 'kpis',
     targetSelector: '[data-tour="resa-kpis"]',
     title: "Tes chiffres en un coup d'œil",
-    body: "Nombre de réservations, CA sur la période, nuits vendues, prix moyen par nuit. Les chiffres suivent les filtres que tu actives en dessous.",
+    body: "Nombre de réservations, nuits, montant et prix moyen par nuit. Les chiffres suivent la période et les filtres choisis.",
   },
   {
     id: 'filtres',
     targetSelector: '[data-tour="resa-filtres"]',
     title: "Filtre, trie, change de vue",
-    body: "Période, plateforme, logement, recherche par nom ou email. Bascule entre vue cartes (mobile-friendly) et vue tableau (dense, desktop).",
+    body: "Période, plateforme, logement, recherche par nom ou email. Passe de la liste au tableau quand tu veux plus de détails.",
   },
   {
     id: 'drawer',
@@ -322,7 +322,7 @@ export const RESERVATIONS_STEPS: TourStep[] = [
     id: 'done',
     targetSelector: null,
     title: "Et pour en créer une ?",
-    body: "Les réservations naissent dans le Calendrier (saisie manuelle ou sync iCal Airbnb/Booking) et apparaissent ici automatiquement.",
+    body: "Avec le bouton « Nouvelle réservation », ou depuis le Calendrier. Celles d'Airbnb et Booking arrivent toutes seules une fois ton calendrier connecté.",
     cta: { label: 'Ouvrir le calendrier', href: '/dashboard/calendrier' },
   },
 ]

@@ -275,3 +275,16 @@ Retours de Jason (captures iPhone) : « je ne peux toujours pas sélectionner pl
 - **Nouveau compte** : la séquence est active d'office (« Prête dès l'inscription ») ; sans réservation, état vide en 2 étapes (calendrier, fiche du logement) + exemple grisé.
 - **À faire** : les modèles du catalogue contiennent encore des emoji et du vouvoiement (contenu en base, table `templates`).
 - **Corrections du 08/12/2026 (retours de Jason)** : message long (plus de 700 caractères) en texte plus serré, cadre de 420 px (360 px sur téléphone) qui défile, fondu en bas et « Lire tout le message » ; même hauteur pour le champ « Modifier ». Un trou rempli à la main reste un champ du cadre « À compléter » (type `typed`), le champ ne disparaît plus à la première lettre. La langue est un petit choix FR / EN à part (EN grisé si la version n'a pas d'anglais) : les versions ne bougent plus quand on passe de l'une à l'autre.
+
+## Calendrier et Mes réservations, refonte du 23/12/2026
+
+Remplace les notes précédentes sur le bandeau vert, la légende, la liste « À traiter », le popover de séjour et les cartes de réservation.
+
+**Ce que Jason veut sur le Calendrier** (page « beaucoup travaillée », ne pas la refaire sans maquette) : le calendrier prend tout l'écran, aucun gros bloc au-dessus, rien d'écrit deux fois, pas de légende « Direct, Airbnb, Booking », panneau de droite **toujours présent** sur ordinateur avec « Ajouter » en haut à droite, sélection de plusieurs jours en glissant (souris) ou par appui long (doigt), encart « Tes séjours s'affichent tout seuls » qu'on peut fermer (`jm:cal:connect-hidden:v1`).
+
+- `lib/calendar/stays.ts` (testé) : une seule forme `Stay` pour contrat, séjour saisi et réservation importée ; `layoutWeek` place les barres du milieu du jour d'arrivée au milieu du départ, une ligne par logement jusqu'à 4, aucune barre cachée ; `contractTodos` garde les délais de l'ancienne liste « À traiter ».
+- `MonthGrid.tsx` (grille), `StayPanel.tsx` (jour, séjour, suivi en 13 points), `EventForm.tsx` (ajout), `ListView.tsx`. Sous 900 px, le panneau devient une feuille du bas (z-index 99, sous les modales à 100).
+- Les réservations importées viennent de `icalReservationsForDisplay`, comme l'Accueil et Mes réservations : départ = dernière nuit + 1, et un « CLOSED » Booking de 30 nuits ou moins est affiché comme une réservation (avant : jour hachuré).
+- Saisie rapide, partage du calendrier, partage du planning ménage et visite guidée sont dans le menu « … ».
+- **Ménage** : une phrase, deux boutons (l'un sous l'autre sur téléphone), une ligne par ménage.
+- **Mes réservations** : `lib/reservations/stats.ts` (testé). Chaque chiffre une seule fois : la carte verte dit maintenant, les 4 chiffres au-dessus de la liste suivent la période. L'affichage en cartes est supprimé (accord de Jason), le tableau et l'export restent. Entrées vers les contrats gardées : « Contrat à créer », « Créer le contrat », « Contrats et paiements », état du contrat et du loyer.

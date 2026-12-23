@@ -2,9 +2,9 @@
 
 import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
-import {
-  Broom, CheckCircle, Circle, Copy, Check, Lightning, MapPin, Camera, UsersThree, FilePdf, Warning, LinkSimple,
-} from '@phosphor-icons/react/dist/ssr'
+import { Broom, Camera, Check, Copy, FilePdf, Lightning, LinkSimple, MapPin, Warning } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { CANAL_CSS } from '../cal-css'
 import { setMenageDone, generateIcalToken } from '../actions'
 
 export type HostMenageSlot = {
@@ -70,9 +70,8 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
   }, [visible])
 
   const weekEnd = addDays(today, 6)
-  const todayCount = slots.filter(s => s.date === today).length
-  const weekCount = slots.filter(s => s.date >= today && s.date <= weekEnd).length
-  const tightCount = slots.filter(s => s.date >= today && s.date <= weekEnd && s.sameDay).length
+  const week = slots.filter(s => s.date >= today && s.date <= weekEnd)
+  const tight = week.filter(s => s.sameDay).length
   const activeTeams = teams.filter(t => t.active)
 
   const shareUrl = token ? `${appUrl}/api/calendar/menage-feed?token=${token}` : null
@@ -109,240 +108,99 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
   }
 
   return (
-    <div style={s.page}>
-      <div style={s.head}>
-        <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-          <div style={s.eyebrow}><Broom size={14} weight="fill" /> Ménage</div>
-          <h1 style={s.title}>Tes ménages, <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>planifiés tout seuls</em></h1>
-          <p style={s.desc}>
-            Créés automatiquement à chaque départ (Airbnb, Booking, contrats, séjours saisis).
-            Ton équipe voit le même planning et le marque « terminé » avec photos.
-          </p>
-        </div>
-        <Link prefetch={false} href="/dashboard/calendrier?menage=1" style={s.ghostBtn}>
-          <FilePdf size={14} weight="bold" /> PDF, WhatsApp, horaires
-        </Link>
-      </div>
-
-      {/* Grand écran : jours à gauche, compteurs + partage à droite (collant).
-          En dessous de 1200 px : une seule colonne, compteurs en tête. */}
-      <div className="mh-layout">
-        <aside className="mh-side">
-          <div style={s.kpis} className="mh-kpis">
-            <Kpi label="Aujourd'hui" value={todayCount} />
-            <Kpi label="7 prochains jours" value={weekCount} />
-            <Kpi label="Arrivée le jour même" value={tightCount} warn={tightCount > 0} />
-          </div>
-
-          {/* Partage avec l'équipe */}
-          <div style={s.share}>
-            <span style={s.shareIcon}><UsersThree size={18} weight="duotone" /></span>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div style={s.shareTitle}>
-                {activeTeams.length > 0
-                  ? `${activeTeams.map(t => t.name).join(', ')} ${activeTeams.length > 1 ? 'suivent' : 'suit'} ce planning`
-                  : 'Partage ce planning avec ton équipe de ménage'}
-              </div>
-              <div style={s.shareSub}>
-                {shareUrl
-                  ? "Envoie ce lien : elle l'ajoute à son agenda ou le colle dans son espace Guidhôte (gratuit) pour cocher « terminé » et t'envoyer les photos."
-                  : 'Un lien privé, sans compte partagé. Tu peux le régénérer à tout moment pour couper l’accès.'}
-              </div>
-            </div>
+    <div className="jc-vars mh">
+      <InlineStyle css={CANAL_CSS + CSS} />
+      <section className="jm-block">
+        <div className="mh-top">
+          <h1>{week.length > 0 ? `${week.length} ménage${week.length > 1 ? 's' : ''} en 7 jours` : 'Aucun ménage dans les 7 jours'}{tight > 0 && <>, dont <em>{tight} avec une arrivée le jour même</em></>}</h1>
+          <div className="mh-acts">
             {shareUrl ? (
-              <button type="button" onClick={copyLink} style={s.primaryBtn}>
-                {copied ? <><Check size={14} weight="bold" /> Lien copié</> : <><Copy size={14} weight="bold" /> Copier le lien</>}
-              </button>
+              <button type="button" onClick={copyLink} className="jc-cta g">{copied ? <><Check size={15} weight="bold" />Lien copié</> : <><Copy size={15} weight="bold" />Copier le lien de l&apos;équipe</>}</button>
             ) : (
-              <button type="button" onClick={generate} style={s.primaryBtn}>
-                <LinkSimple size={14} weight="bold" /> Générer le lien
-              </button>
+              <button type="button" onClick={generate} className="jc-cta g"><LinkSimple size={15} weight="bold" />Créer le lien de l&apos;équipe</button>
             )}
+            <Link prefetch={false} href="/dashboard/calendrier?menage=1" className="jc-cta l"><FilePdf size={15} weight="bold" />PDF, WhatsApp, horaires</Link>
           </div>
-        </aside>
-
-        <div className="mh-main">
-          {error && <p style={s.error}>{error}</p>}
-
-          {groups.length === 0 ? (
-            <div style={s.empty}>
-              <Broom size={28} weight="duotone" color="var(--accent-text)" />
-              <div style={{ fontWeight: 600, color: 'var(--text)' }}>Aucun ménage dans les 2 prochaines semaines</div>
-              <div>
-                Les ménages apparaissent ici dès qu&apos;un départ est prévu. Connecte ton calendrier Airbnb ou Booking
-                dans le <Link href="/dashboard/calendrier" style={s.link}>Calendrier</Link> pour qu&apos;ils se créent tout seuls.
-              </div>
-            </div>
-          ) : (
-            <div style={s.days}>
-              {groups.map(([date, list]) => (
-                <section key={date}>
-                  <h2 style={{ ...s.dayTitle, ...(date === today ? { color: 'var(--accent-text)' } : {}) }}>
-                    {dayLabel(date, today)} <span style={s.dayCount}>{list.length}</span>
-                  </h2>
-                  <div style={s.list}>
-                    {list.map(slot => {
-                      const done = isDone(slot)
-                      const late = !done && slot.date < today
-                      return (
-                        <div key={slot.id} style={{ ...s.card, ...(done ? s.cardDone : {}), ...(late ? s.cardLate : {}) }}>
-                          <div style={s.time}>
-                            <strong>{slot.startTime}</strong>
-                            <span>{slot.endTime}</span>
-                          </div>
-                          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-                            <div style={s.name}>
-                              {slot.logementName}
-                              {slot.sameDay && (
-                                <span style={s.badgeTight}><Lightning size={11} weight="fill" /> Arrivée le jour même</span>
-                              )}
-                              {late && <span style={s.badgeLate}><Warning size={11} weight="fill" /> Pas marqué fait</span>}
-                            </div>
-                            <div style={s.meta}>
-                              {slot.voyageurSortant && <span>Départ : {slot.voyageurSortant}</span>}
-                              {slot.voyageurEntrant && <span>Arrivée : {slot.voyageurEntrant}</span>}
-                              {slot.adresse && (
-                                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(slot.adresse)}`} target="_blank" rel="noopener noreferrer" style={s.metaLink}>
-                                  <MapPin size={11} weight="fill" /> {slot.adresse}
-                                </a>
-                              )}
-                            </div>
-                            {slot.notes && <div style={s.notes}>{slot.notes}</div>}
-                          </div>
-                          <div style={s.actions}>
-                            {slot.done?.completionId && overrides[slot.id] !== false ? (
-                              <Link href={`/dashboard/menages/${slot.done.completionId}`} style={s.doneTeam}>
-                                <CheckCircle size={14} weight="fill" />
-                                Fait par {slot.done.by}
-                                {slot.done.photos > 0 && <span style={s.photos}><Camera size={12} weight="fill" /> {slot.done.photos}</span>}
-                              </Link>
-                            ) : (
-                              <button type="button" onClick={() => toggle(slot)} style={done ? s.doneBtn : s.todoBtn} aria-pressed={done}>
-                                {done ? <CheckCircle size={14} weight="fill" /> : <Circle size={14} weight="bold" />}
-                                {done ? 'Fait' : 'Marquer fait'}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </section>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
+        <p className="mh-sub">
+          {activeTeams.length > 0 && <><b>{activeTeams.map(t => t.name).join(', ')}</b> {activeTeams.length > 1 ? 'suivent' : 'suit'} ce planning. </>}
+          {shareUrl
+            ? "Envoie ce lien à ton équipe : elle l'ajoute à son agenda, ou le colle dans son espace Guidhôte gratuit pour marquer «\u00a0terminé\u00a0» et t'envoyer les photos."
+            : "Chaque ménage s'ajoute tout seul après un départ. Un lien privé suffit à ton équipe pour suivre le planning."}
+        </p>
+        {error && <p className="jc-err" role="alert" style={{ marginTop: 10 }}>{error}</p>}
+      </section>
 
-      <style>{`
-        .mh-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }
-        .mh-side { order: 0; }
-        .mh-main { order: 1; min-width: 0; }
-        @media (min-width: 1200px) {
-          .mh-layout { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
-          .mh-side { order: 1; position: sticky; top: calc(var(--header-h, 64px) + 16px); }
-          .mh-main { order: 0; }
-          .mh-side .mh-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-        }
-      `}</style>
+      <section className="jm-block">
+        {groups.length === 0 ? (
+          <div className="mh-empty">
+            <Broom size={26} color="var(--accent-text)" />
+            <b>Aucun ménage dans les 2 prochaines semaines</b>
+            <span>Un ménage apparaît ici dès qu&apos;un départ est prévu. Connecte ton calendrier Airbnb ou Booking pour qu&apos;il se crée tout seul.</span>
+            <Link prefetch={false} href="/dashboard/logements" className="jc-cta l">Connecter mon calendrier</Link>
+          </div>
+        ) : groups.map(([date, list]) => (
+          <div className="mh-day" key={date}>
+            <span className={`jc-dt${date === today ? ' now' : ''}`} title={dayLabel(date, today)}>{part(date, { weekday: 'short' })}<b>{Number(date.slice(8))}</b>{part(date, { month: 'short' })}</span>
+            <div>
+              {list.map(slot => {
+                const done = isDone(slot)
+                const late = !done && slot.date < today
+                return (
+                  <div className="mh-row" key={slot.id}>
+                    <span className="mh-h">{hour(slot.startTime)} à {hour(slot.endTime)}</span>
+                    <span className="mh-l"><b>{slot.logementName}</b>
+                      {slot.adresse && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(slot.adresse)}`} target="_blank" rel="noopener noreferrer"><MapPin size={12} />{slot.adresse}</a>}
+                      {slot.notes && <small>{slot.notes}</small>}
+                    </span>
+                    <span className="mh-w">
+                      {[slot.voyageurSortant && `${slot.voyageurSortant} part`, slot.voyageurEntrant && `${slot.voyageurEntrant} arrive`].filter(Boolean).join(', ')}
+                      {slot.sameDay && !done && <span className="jc-tag"><Lightning size={12} weight="fill" />Arrivée le jour même</span>}
+                      {late && <span className="jc-tag"><Warning size={12} weight="fill" />Pas marqué fait</span>}
+                    </span>
+                    {slot.done?.completionId && overrides[slot.id] !== false ? (
+                      <Link href={`/dashboard/menages/${slot.done.completionId}`} className="jc-cta y mh-do"><Check size={14} weight="bold" /><span>Fait par {slot.done.by}</span>{slot.done.photos > 0 && <><Camera size={14} weight="fill" />{slot.done.photos}</>}</Link>
+                    ) : (
+                      <button type="button" onClick={() => toggle(slot)} className={`jc-cta ${done ? 'y' : 'l'} mh-do`} aria-pressed={done}><Check size={14} weight="bold" />{done ? 'Fait' : 'Marquer fait'}</button>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
     </div>
   )
 }
 
-function Kpi({ label, value, warn }: { label: string; value: number; warn?: boolean }) {
-  return (
-    <div style={s.kpi}>
-      <div style={{ ...s.kpiValue, color: warn ? 'var(--ton-ambre)' : 'var(--text)' }}>{value}</div>
-      <div style={s.kpiLabel}>{label}</div>
-    </div>
-  )
-}
+const part = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { ...o, timeZone: 'UTC' })
+const hour = (t: string) => { const [h, m] = t.split(':'); return `${Number(h)} h${m && m !== '00' ? ` ${m}` : ''}` }
 
-const s: Record<string, React.CSSProperties> = {
-  page: { padding: '20px var(--dash-page-px) 40px', width: '100%' },
-  // Même bandeau vert que le Calendrier (DA sept. 2026)
-  head: {
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 20,
-    padding: 'clamp(16px,2.2vw,22px) clamp(18px,2.6vw,28px)', borderRadius: 20,
-    background: 'linear-gradient(135deg, var(--accent-bg) 0%, rgba(99,214,131,0.10) 55%, rgba(255,213,107,0.14) 100%)',
-    border: '1px solid var(--accent-border)',
-  },
-  eyebrow: { display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 4 },
-  title: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(24px,2.6vw,32px)', fontWeight: 400, color: 'var(--text)', margin: '0 0 6px', lineHeight: 1.15, letterSpacing: '-0.4px' },
-  desc: { fontSize: 13.5, color: 'var(--text-2)', margin: 0, lineHeight: 1.6, maxWidth: 640 },
-  ghostBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 10,
-    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text-2)',
-    fontSize: 13, fontWeight: 600, textDecoration: 'none',
-  },
-  kpis: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10, marginBottom: 16 },
-  kpi: { padding: '12px 14px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12 },
-  kpiValue: { fontSize: 22, fontWeight: 700, fontFamily: 'var(--font-fraunces), serif', lineHeight: 1.1 },
-  kpiLabel: { fontSize: 12, color: 'var(--text-3)', marginTop: 2 },
-  share: {
-    display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '14px 16px', marginBottom: 22,
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 14,
-  },
-  shareIcon: {
-    width: 36, height: 36, borderRadius: 10, background: 'var(--surface)', color: 'var(--accent-text)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-  },
-  shareTitle: { fontSize: 14, fontWeight: 600, color: 'var(--text)' },
-  shareSub: { fontSize: 12.5, color: 'var(--text-2)', marginTop: 2, lineHeight: 1.5 },
-  primaryBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10, border: 'none',
-    background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
-  },
-  error: { fontSize: 13, color: 'var(--danger)', margin: '-10px 0 16px' },
-  days: { display: 'flex', flexDirection: 'column', gap: 22 },
-  dayTitle: {
-    display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700, color: 'var(--text-2)',
-    textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px',
-  },
-  dayCount: {
-    fontSize: 11, minWidth: 20, height: 20, padding: '0 6px', borderRadius: 999, background: 'var(--surface)',
-    border: '1px solid var(--border)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-  },
-  list: { display: 'flex', flexDirection: 'column', gap: 8 },
-  card: {
-    display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '12px 14px',
-    background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12,
-  },
-  cardDone: { opacity: 0.75 },
-  cardLate: { borderColor: 'rgba(217,119,6,0.45)' },
-  time: { display: 'flex', flexDirection: 'column', minWidth: 52, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.35 },
-  name: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 14.5, fontWeight: 600, color: 'var(--text)' },
-  badgeTight: {
-    display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999,
-    fontSize: 11, fontWeight: 600, color: 'var(--ton-ambre)', background: 'rgba(217,119,6,0.12)',
-  },
-  badgeLate: {
-    display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 999,
-    fontSize: 11, fontWeight: 600, color: 'var(--danger)', background: 'rgba(220,38,38,0.10)',
-  },
-  meta: { display: 'flex', flexWrap: 'wrap', gap: '4px 12px', fontSize: 12.5, color: 'var(--text-3)', marginTop: 3 },
-  metaLink: { display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--text-3)', textDecoration: 'none' },
-  notes: { fontSize: 12.5, color: 'var(--text-2)', marginTop: 4, fontStyle: 'italic' },
-  actions: { display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' },
-  todoBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 9,
-    border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-2)',
-    fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-  },
-  doneBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 9,
-    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: 'var(--ton-vert)',
-    fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
-  },
-  doneTeam: {
-    display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 9,
-    border: '1px solid rgba(16,185,129,0.35)', background: 'rgba(16,185,129,0.10)', color: 'var(--ton-vert)',
-    fontSize: 12.5, fontWeight: 700, textDecoration: 'none',
-  },
-  photos: { display: 'inline-flex', alignItems: 'center', gap: 3, marginLeft: 4, fontWeight: 600 },
-  empty: {
-    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, textAlign: 'center', padding: '36px 20px',
-    background: 'var(--surface)', border: '1px dashed var(--border)', borderRadius: 14, fontSize: 13.5, color: 'var(--text-3)',
-  },
-  link: { color: 'var(--accent-text)' },
+// Sur téléphone, la phrase puis les deux boutons, chacun sur sa ligne
+// (23/12/2026, Jason : « les boutons tout en haut à droite, c'est cassé »).
+const CSS = `
+.mh{padding:20px var(--dash-page-px) 48px;display:flex;flex-direction:column;gap:10px;color:var(--text);font-size:14px;line-height:1.5}
+.mh-top{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.mh-top h1{flex:1 1 320px;min-width:0;margin:0;font:400 clamp(22px,2vw,26px)/1.25 var(--font-fraunces),serif;letter-spacing:-.2px}
+.mh-top em{font-style:italic;color:var(--accent-text)}
+.mh-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mh-sub{margin:10px 0 0;color:var(--text-2);max-width:820px}.mh-sub b{color:var(--text);font-weight:600}
+.mh-day{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.mh-day:first-child{border-top:none;padding-top:0}.mh-day:last-child{padding-bottom:0}
+.mh-row{display:grid;grid-template-columns:104px minmax(0,1.2fr) minmax(0,1.1fr) minmax(130px,230px);gap:6px 16px;align-items:center;padding:8px 0}
+.mh-row+.mh-row{border-top:1px solid var(--line-soft)}
+.mh-h{color:var(--text-2);font-size:13.5px}.mh-l{overflow-wrap:anywhere}.mh-l b{display:block;font-weight:600}
+.mh-l a{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;color:var(--text-3);text-decoration:none}.mh-l a:hover{text-decoration:underline}.mh-l a svg{flex:none}
+.mh-l small{display:block;font-size:12.5px;color:var(--text-3)}
+.mh-w{color:var(--text-2);font-size:13.5px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}.mh-w .jc-tag{padding:3px 9px}
+.mh-do{justify-self:end;padding:9px 14px;min-width:0}.mh-do span{overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.mh-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 12px;color:var(--text-2)}.mh-empty b{color:var(--text);font-weight:600}.mh-empty span{max-width:460px;margin-bottom:6px}
+@media (max-width:900px){
+ .mh-top h1{flex:1 1 100%}
+ .mh-acts{width:100%;flex-direction:column}.mh-acts .jc-cta{width:100%;box-sizing:border-box;white-space:normal;text-align:center}
+ .mh-day{gap:12px}
+ .mh-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}.mh-row:first-child{padding-top:0}
+ .mh-do{justify-self:start;margin-top:6px}
 }
+`

@@ -26,13 +26,3 @@ export interface LogementLite {
   id: string
   nom: string
 }
-
-// Pas de bleu sur les pages hôte (demande de Jason, sept. 2026), même pour
-// Booking et Vrbo : couleurs chaudes distinctes, le libellé fait le reste.
-export const PLATFORM_META: Record<Platform, { label: string; color: string }> = {
-  airbnb:  { label: 'Airbnb',  color: '#E0475B' },
-  booking: { label: 'Booking', color: '#D97706' },
-  driing:  { label: 'Driing',  color: '#B8860B' },
-  vrbo:    { label: 'Vrbo',    color: '#8B6D5E' },
-  direct:  { label: 'Direct',  color: '#2F9E5B' },
-}
