@@ -11,9 +11,10 @@ import { FacebookLogo, ArrowUpRight, Check, X, MagnifyingGlass, Lightbulb } from
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from '@/app/dashboard/hub-css'
 import { setGroupMembership } from '@/app/dashboard/communaute/actions'
-import { clientSearches, groupOpenUrl, proPostTemplates, type ProMetierSlug } from '@/lib/pros/groupes-clients'
+import { groupOpenUrl, proPostTemplates, type ProMetierSlug } from '@/lib/pros/groupes-clients'
 import { chercherGroupes, filtresDe, tagsDe, trierGroupes } from '@/lib/pros/groupes-liste'
 import { ClientComposer } from './accueil/ProAccueilClient'
+import CarteGroupes from './CarteGroupes'
 import { PP_CSS } from './pages-css'
 
 export interface ProGroup {
@@ -43,7 +44,6 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
   const [memberships, setMemberships] = useState(initialMemberships)
   const [, startTransition] = useTransition()
   const templates = useMemo(() => proPostTemplates(metier, { prenom, ville, lien: ficheUrl }), [metier, prenom, ville, ficheUrl])
-  const searches = clientSearches(metier, ville)
   const tries = useMemo(() => trierGroupes(groups, ville), [groups, ville])
 
   const listes: Record<Onglet, ProGroup[]> = {
@@ -184,12 +184,7 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
         </section>
       </div>
 
-      <section className="hh-c">
-        <div className="hh-ct" style={{ margin: 0 }}>{searches.length ? `D’autres groupes autour de ${ville}` : 'Les groupes de ta ville'}</div>
-        {searches.length ? (
-          <div className="pp-sr">{searches.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label}<ArrowUpRight size={15} weight="bold" /></a>)}</div>
-        ) : <p className="hh-note">Indique ta ville sur ta fiche pour voir les recherches près de chez toi.</p>}
-      </section>
+      <CarteGroupes metier={metier} ville={ville} />
 
       <div className="pp-tip">
         <Lightbulb size={22} weight="fill" />

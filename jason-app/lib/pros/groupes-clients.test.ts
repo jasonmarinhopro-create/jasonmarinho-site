@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { audiencesOf, groupsFor, groupLinkCode, groupOpenUrl, clientSearches, ficheShareUrl, proPostTemplates } from './groupes-clients'
+import { audiencesOf, groupsFor, groupLinkCode, groupOpenUrl, clientSearches, autourDe, ficheShareUrl, proPostTemplates } from './groupes-clients'
 
 describe('groupes des pros', () => {
   it('sans la colonne audiences, un groupe reste réservé aux hôtes', () => {
@@ -27,6 +27,17 @@ describe('groupes des pros', () => {
     const s = clientSearches('photographe', 'Lyon')
     expect(s.map(x => x.label)).toEqual(['airbnb Lyon', 'conciergerie Lyon', 'location saisonnière Lyon', 'cherche photographe Lyon'])
     expect(s[0].url).toBe('https://www.facebook.com/search/groups/?q=airbnb%20Lyon')
+  })
+
+  it('étiquette propre à chaque métier', () => {
+    expect(clientSearches('photographe', 'Lyon').map(x => x.cle)).toEqual(['hotes', 'conciergeries', 'locations', 'metier'])
+    expect(clientSearches('menage', 'Lyon')[3].nom).toBe('Ménage Airbnb')
+    expect(clientSearches('depannage', ' Lyon ')[3].label).toBe('artisan Lyon')
+  })
+
+  it('« autour de » accordé au nom de la ville', () => {
+    expect(['Lyon', 'Annecy', 'Évian', 'Le Mans', 'Les Sables-d’Olonne', 'Lens'].map(autourDe))
+      .toEqual(['de Lyon', 'd’Annecy', 'd’Évian', 'du Mans', 'des Sables-d’Olonne', 'de Lens'])
   })
 
   it('lien de la fiche avec la provenance « groupe Facebook »', () => {

@@ -77,8 +77,22 @@ a.pp-vide{color:var(--accent-text);font-weight:600;font-size:13.5px}a.pp-vide:ho
 .pp button.hh-btn.oui{background:#FFD56B;color:#3A2C00}
 .pp-ga{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .pp-tel{display:none}
-.pp-sr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.pp-sr a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:var(--tile-bg);color:var(--text);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}.pp-sr a:hover{background:var(--accent-bg)}.pp-sr svg{color:var(--accent-text);flex-shrink:0}
+/* Carte des autres groupes : --m-* = teintes du plan */
+.pp-map.hh-c{--m-fond:#E3ECE5;--m-parc:#D3E2D7;--m-rue:#fff;--m-eau:#B9D4CB;--m-nom:#004C3F;padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);min-height:300px}
+[data-theme="amoled"] .pp-map.hh-c{--m-fond:#0B1512;--m-parc:#10211B;--m-rue:#1D332B;--m-eau:#14392F;--m-nom:#F4F1E6}
+.pp-mt{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}.pp-mt .hh-ct{margin:0;font-size:23px;line-height:1.25;overflow-wrap:anywhere}.pp-mt p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2)}
+.pp-mp{position:relative;min-width:0;background:var(--m-fond);overflow:hidden}
+.pp-mf{position:absolute;inset:0;width:100%;height:100%}.pp-mf .parc{fill:var(--m-parc)}.pp-mf .eau{fill:none;stroke:var(--m-eau);stroke-width:22}.pp-mf .rue{fill:none;stroke:var(--m-rue);stroke-width:7;stroke-linecap:round}.pp-mf .cercle{fill:none;stroke:var(--m-nom);stroke-opacity:.17;stroke-width:1.5;stroke-dasharray:4 6}
+.pp-pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;background:#fff;color:#17211E;border-radius:99px;padding:7px 14px 7px 7px;font-size:13.5px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:0 12px 24px -12px rgba(0,60,45,.55);transition:transform .25s,box-shadow .25s;animation:pp-pose .5s cubic-bezier(.2,.9,.3,1.2) backwards}
+.pp-pin i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#004C3F;color:#FFD56B;flex:none}.pp-pin .fl{opacity:.45;transition:transform .25s,opacity .25s}
+.pp-pin:hover,.pp-pin:focus-visible{transform:translate(-50%,calc(-50% - 4px));box-shadow:0 20px 30px -12px rgba(0,60,45,.6)}.pp-pin:hover .fl{opacity:1;transform:translate(2px,-2px)}
+.pp-pin.hotes{left:22%;top:22%}.pp-pin.conciergeries{left:78%;top:22%;animation-delay:.08s}.pp-pin.locations{left:22%;top:79%;animation-delay:.16s}.pp-pin.metier{left:77%;top:79%;animation-delay:.24s;background:#FFD56B;color:#3A2C00}.pp-pin.metier i{background:#3A2C00}
+@keyframes pp-pose{from{opacity:0;transform:translate(-50%,-90%)}}
+.pp-me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}.pp-me>*{pointer-events:auto}
+.pp-me>b{width:16px;height:16px;border-radius:50%;background:#FFD56B;border:4px solid #004C3F;animation:pp-onde 2.6s ease-out infinite}
+@keyframes pp-onde{0%{box-shadow:0 0 0 0 rgba(255,213,107,.75)}70%,100%{box-shadow:0 0 0 22px rgba(255,213,107,0)}}
+.pp button.pp-ml{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:2px 12px;border:none;border-radius:99px;background:none;color:var(--m-nom);font-family:var(--font-fraunces),serif;font-weight:400;font-size:27px;line-height:1.2;cursor:pointer;transition:background .2s}.pp-ml svg{flex:none;opacity:.6}.pp-ml:hover{background:var(--m-rue)}.pp-ml:hover svg{opacity:1}
+.pp-mc{display:flex;align-items:center;gap:4px;width:250px;max-width:100%;padding:7px 7px 7px 18px;border:1px solid var(--border);border-radius:99px;background:var(--panel-bg);box-shadow:0 12px 24px -12px rgba(0,60,45,.55);min-height:46px}
 /* Demandes reçues */
 .pp-inb.hh-c{padding:16px;overflow:visible}
 .pp-inl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);column-gap:16px;list-style:none;margin:12px 0 0;padding:0}
@@ -104,14 +118,17 @@ a.pp-vide{color:var(--accent-text);font-weight:600;font-size:13.5px}a.pp-vide:ho
 .pp-flow i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 9px;border-radius:50%;background:rgba(255,255,255,.12);color:#FFD56B}.pp-flow b{display:block;color:#fff;font-weight:600;font-size:13.5px}
 .pp-w3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .pp-w3 .hh-c{display:flex;flex-direction:column}.pp-w3 .hh-ic{width:44px;height:44px;border-radius:14px}.pp-w3 .hh-note{margin-bottom:16px}.pp-w3 .hh-cta{margin-top:auto;align-self:flex-start}
-@media (max-width:1000px){.pp-kb,.pp-clos{grid-template-columns:minmax(0,1fr)}.pp-sr{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-vide{min-height:60px}}
+@media (max-width:1000px){.pp-kb,.pp-clos{grid-template-columns:minmax(0,1fr)}.pp-vide{min-height:60px}}
 @media (max-width:860px){
  .pp-two,.pp-cl,.pp-hero.hh-hero{grid-template-columns:minmax(0,1fr)}.pp-hero.hh-hero{padding:22px;gap:20px}.pp-hero .hh-h1{font-size:34px}
  .pp-gc{height:auto;min-height:0}.pp-gs{overflow:visible;margin:0;padding:0}.pp-gs.court>li:nth-child(n+7){display:none}.pp-tel{display:inline-flex}
  .pp-inl{display:flex;flex-direction:column}.pp-dt{border-left:none;padding:8px 4px 18px}.pp-dt>div{position:static}.pp-dt.replie{display:none}.pp-head h2{display:none}
  .pp-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  .pp-find input,.pp .hh-area{font-size:16px}
+ .pp-map.hh-c{grid-template-columns:minmax(0,1fr)}.pp-mt{padding:22px 22px 18px}.pp-mp{height:340px}
+}
+@media (max-width:620px){.pp-pin.hotes,.pp-pin.conciergeries,.pp-pin.locations,.pp-pin.metier{left:50%}.pp-pin.hotes{top:11%}.pp-pin.conciergeries{top:27%}.pp-pin.locations{top:74%}.pp-pin.metier{top:90%}.pp button.pp-ml.long{font-size:20px}
 }
 @media (max-width:520px){.pp-bar .pp-find{flex:1 1 100%}.pp-ifo{flex-wrap:nowrap;gap:10px}.pp-g{gap:8px}.pp-fb{display:none}.pp-x{width:28px}.pp-stats>div{padding:12px}.pp-paper{padding:18px}.pp-w3 .hh-cta{align-self:stretch;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.pp-split i{animation:none}.pp-doc,.pp-doc:hover{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.pp-pin,.pp-me>b{animation:none}.pp-pin{transition:none}.pp-split i{animation:none}.pp-doc,.pp-doc:hover{transition:none;transform:none}}
 `

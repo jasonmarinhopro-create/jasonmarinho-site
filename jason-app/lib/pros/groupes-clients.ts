@@ -41,17 +41,32 @@ export function facebookGroupSearchUrl(q: string): string {
   return `https://www.facebook.com/search/groups/?q=${encodeURIComponent(q.trim())}`
 }
 
-/** Recherches Facebook proposées au pro pour trouver les groupes de sa ville */
-export function clientSearches(metier: ProMetierSlug, ville: string | null): Array<{ label: string; url: string }> {
+export interface RechercheGroupe { cle: 'hotes' | 'conciergeries' | 'locations' | 'metier'; nom: string; label: string; url: string }
+
+/** Recherches Facebook proposées au pro pour trouver les groupes d'une ville */
+export function clientSearches(metier: ProMetierSlug, ville: string | null): RechercheGroupe[] {
   const v = (ville ?? '').trim()
   if (!v) return []
-  const metierQ: Record<ProMetierSlug, string> = {
-    photographe: `cherche photographe ${v}`,
-    menage: `ménage airbnb ${v}`,
-    depannage: `artisan ${v}`,
+  const duMetier: Record<ProMetierSlug, [string, string]> = {
+    photographe: ['Cherchent un photographe', `cherche photographe ${v}`],
+    menage: ['Ménage Airbnb', `ménage airbnb ${v}`],
+    depannage: ['Artisans', `artisan ${v}`],
   }
-  return [`airbnb ${v}`, `conciergerie ${v}`, `location saisonnière ${v}`, metierQ[metier]]
-    .map(q => ({ label: q, url: facebookGroupSearchUrl(q) }))
+  const liste: Array<[RechercheGroupe['cle'], string, string]> = [
+    ['hotes', 'Hôtes Airbnb', `airbnb ${v}`],
+    ['conciergeries', 'Conciergeries', `conciergerie ${v}`],
+    ['locations', 'Locations saisonnières', `location saisonnière ${v}`],
+    ['metier', ...duMetier[metier]],
+  ]
+  return liste.map(([cle, nom, q]) => ({ cle, nom, label: q, url: facebookGroupSearchUrl(q) }))
+}
+
+/** « autour … » : de Lyon, d’Annecy, du Mans, des Sables-d’Olonne */
+export function autourDe(ville: string): string {
+  const v = ville.trim()
+  if (/^le /i.test(v)) return `du ${v.slice(3)}`
+  if (/^les /i.test(v)) return `des ${v.slice(4)}`
+  return /^[aeiouyàâéèêëîïôœ]/i.test(v) ? `d’${v}` : `de ${v}`
 }
 
 const SITE = 'https://guidhote.fr'
