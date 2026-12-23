@@ -6,7 +6,7 @@
 // par les hôtes et les ménages notés à la main (lib/menage/manuels.ts).
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
-import { Broom, Camera, Check, CheckCircle, LinkSimple, Lightning, NavigationArrow, Plus, Storefront, Warning, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { ArrowCounterClockwise, Broom, Camera, CaretRight, Check, CheckCircle, Lightning, LinkSimple, NavigationArrow, Plus, Storefront, Trash, Warning, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { HH_CSS } from '@/app/dashboard/hub-css'
@@ -155,7 +155,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
             {prochain.notes && <span className="mn-mot">{prochain.notes}</span>}
             <div className="mn-acts">
               {prochain.date === today && <button type="button" className="mn-b y" onClick={() => setFen({ k: 'fait', slot: prochain })}>{prochain.manuel ? <Check size={18} weight="bold" /> : <Camera size={18} weight="bold" />} C’est fait</button>}
-              {prochain.adresse && <a className="mn-b v" href={carte(prochain.adresse)} target="_blank" rel="noopener noreferrer"><NavigationArrow size={18} weight="bold" /> Itinéraire</a>}
+              {prochain.adresse && <a className="mn-r v" href={carte(prochain.adresse)} target="_blank" rel="noopener noreferrer" aria-label="Itinéraire" title="Itinéraire"><NavigationArrow size={21} weight="bold" /></a>}
               {prochain.date !== today && manuelsOk && <button type="button" className="mn-b y" onClick={() => setFen({ k: 'noter' })}><Plus size={17} weight="bold" /> Noter un ménage</button>}
             </div>
           </div>
@@ -173,8 +173,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
 
       {err && <p className="mn-err" role="alert">{err}</p>}
       {oublies > 0 && jour >= today && (
-        <div className="pp-tip mn-tip"><Warning size={22} weight="duotone" /><div>{oublies === 1 ? 'Un ménage d’hier n’est pas marqué comme fait.' : `${oublies} ménages d’hier ne sont pas marqués comme faits.`}</div>
-          <button type="button" data-apercu-ok className="mn-b y" onClick={() => setJour(addDaysIso(today, -1))}>Voir hier</button></div>
+        <button type="button" data-apercu-ok className="pp-tip mn-tip" onClick={() => setJour(addDaysIso(today, -1))}><Warning size={22} weight="duotone" /><span>{oublies === 1 ? 'Un ménage d’hier n’est pas marqué comme fait.' : `${oublies} ménages d’hier ne sont pas marqués comme faits.`}</span><CaretRight size={18} weight="bold" /></button>
       )}
 
       <section className="hh-c">
@@ -242,10 +241,10 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
                     <div className="fin">
                       {s.done ? <>
                         <span className="mn-ok"><CheckCircle size={19} weight="fill" /> {s.done.byMe ? 'Fait' : 'Coché par ton client'}</span>
-                        {s.done.byMe && <button type="button" className="mn-lien" disabled={pending} onClick={() => annuler(s)}>Annuler</button>}
+                        {s.done.byMe && <button type="button" className="mn-r p" disabled={pending} onClick={() => annuler(s)} aria-label="Annuler « fait »" title="Annuler « fait »"><ArrowCounterClockwise size={18} weight="bold" /></button>}
                       </> : <>
-                        {s.date <= today && <button type="button" className={`mn-b ${s === prochain || s.date < today ? 'g' : 'l'}`} onClick={() => setFen({ k: 'fait', slot: s })}>{s.manuel ? <Check size={17} weight="bold" /> : <Camera size={17} weight="bold" />} C’est fait</button>}
-                        {s.manuel && <button type="button" className="mn-lien" disabled={pending} onClick={() => setFen({ k: 'retirer', slot: s })}>Retirer</button>}
+                        {s.date <= today && <button type="button" className="mn-coche" onClick={() => setFen({ k: 'fait', slot: s })} aria-label={`${s.logementName}, c’est fait`}><i><Check size={20} weight="bold" /></i>Fait ?</button>}
+                        {s.manuel && <button type="button" className="mn-r p" disabled={pending} onClick={() => setFen({ k: 'retirer', slot: s })} aria-label={`Retirer ${s.logementName}`} title="Retirer"><Trash size={18} weight="bold" /></button>}
                       </>}
                     </div>
                   </li>
@@ -271,15 +270,14 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
                       <div><b>{c.label}</b><small>{c.expired ? 'Lien expiré, demande-lui le nouveau' : n ? `${n} ménage${pl(n)} sur deux semaines` : 'Aucun ménage d’ici deux semaines'}</small></div>
                       {c.expired
                         ? <button type="button" className="mn-b l" onClick={() => setFen({ k: 'expire', nom: c.label })}>Écrire</button>
-                        : <button type="button" className="mn-lien" disabled={pending} onClick={() => retirerLien(c)} aria-label={`Retirer le planning de ${c.label}`}>Retirer</button>}
+                        : <button type="button" className="mn-r p" disabled={pending} onClick={() => retirerLien(c)} aria-label={`Retirer le planning de ${c.label}`} title="Retirer"><Trash size={18} weight="bold" /></button>}
                     </li>
                   )
                 })}
               </ul>
             )}
           <div className="mn-pied">
-            <button type="button" onClick={() => setFen({ k: 'lien' })}><LinkSimple size={24} weight="duotone" /><b>Ajouter un planning</b><small>Avec le lien d’un client</small></button>
-            <button type="button" onClick={() => setFen({ k: 'demander' })}><WhatsappLogo size={24} weight="duotone" /><b>Demander un lien</b><small>Le message est déjà écrit</small></button>
+            <button type="button" onClick={() => setFen({ k: 'lien' })}><LinkSimple size={24} weight="duotone" /><b>Ajouter un planning</b><small>Le message pour demander le lien est prêt</small></button>
           </div>
         </section>
       </div>

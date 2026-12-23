@@ -2,8 +2,8 @@
 
 // Fenêtres de « Mes clients » : la fiche (nouveau client ou modification), la
 // liste collée d'un coup, le message prêt à envoyer.
-import { useMemo, useState } from 'react'
-import { ChatText, Check, Copy, Envelope, Plus, UserPlus, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ChatText, Check, Copy, Envelope, PencilSimple, Plus, UserPlus, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Feuille } from '@/components/pros/Feuille'
 import type { ProClient, ProClientInput } from '@/components/pros/ClientsCrm'
 import { lireListe, numeroWhatsapp } from '@/lib/pros/carnet'
@@ -97,25 +97,38 @@ export function EcrireFeuille({ client, depart, sujet, onEnvoi, onClose, envoyer
   const [error, setError] = useState<string | null>(null)
   const [texte, setTexte] = useState(depart)
   const [copie, setCopie] = useState(false)
+  const zone = useRef<HTMLTextAreaElement>(null)
+  // La bulle prend la hauteur du texte
+  useEffect(() => { const z = zone.current; if (z) { z.style.height = 'auto'; z.style.height = `${z.scrollHeight}px` } }, [texte])
   const wa = numeroWhatsapp(client.telephone)
   const t = encodeURIComponent(texte)
+  const copier = async () => {
+    try { await navigator.clipboard.writeText(texte); setCopie(true); onEnvoi(); setTimeout(() => setCopie(false), 2000) } catch { /* copie refusée par le navigateur */ }
+  }
   return (
     <Feuille titre={`Écrire à ${client.nom}`} onClose={onClose} bloque={busy}>
-      <textarea className="mn-in" rows={9} value={texte} onChange={e => setTexte(e.target.value)} aria-label="Ton message" style={{ lineHeight: 1.5 }} />
-      {error && <p className="mn-err" role="alert">{error}</p>}
-      <div className="mn-acts">
-        {envoyer && <button type="button" className="mn-b g" disabled={busy || !texte.trim()} onClick={async () => {
-          setBusy(true); setError(null)
-          const err = await envoyer(texte).catch(() => 'Pas de connexion. Réessaie dans un instant.')
-          if (err) { setError(err); setBusy(false) } else onClose()
-        }}><Envelope size={18} weight="bold" /> {busy ? 'Envoi…' : 'Envoyer l’e-mail'}</button>}
-        {wa && <a className="mn-b g" href={`https://wa.me/${wa}?text=${t}`} target="_blank" rel="noopener noreferrer" onClick={onEnvoi}><WhatsappLogo size={18} weight="bold" /> WhatsApp</a>}
-        {client.telephone && <a className="mn-b l" href={`sms:${telLien(client.telephone)}?&body=${t}`} onClick={onEnvoi}><ChatText size={18} weight="bold" /> SMS</a>}
-        {client.email && !envoyer && <a className={`mn-b ${wa ? 'l' : 'g'}`} href={`mailto:${client.email}?subject=${encodeURIComponent(sujet)}&body=${t}`} onClick={onEnvoi}><Envelope size={18} weight="bold" /> E-mail</a>}
-        <button type="button" className="mn-b l" onClick={async () => {
-          try { await navigator.clipboard.writeText(texte); setCopie(true); onEnvoi(); setTimeout(() => setCopie(false), 2000) } catch { /* copie refusée par le navigateur */ }
-        }}>{copie ? <><Check size={17} weight="bold" /> Copié</> : <><Copy size={17} weight="bold" /> Copier</>}</button>
+      <div className="mn-conv">
+        <textarea ref={zone} rows={6} value={texte} onChange={e => setTexte(e.target.value)} aria-label="Ton message" />
+        <small><PencilSimple size={14} weight="bold" /> Touche le texte pour le changer</small>
       </div>
+      {error && <p className="mn-err" role="alert">{error}</p>}
+      {envoyer ? (
+        <div className="mn-acts" style={{ flexWrap: 'nowrap' }}>
+          <button type="button" className="mn-b g gd" disabled={busy || !texte.trim()} onClick={async () => {
+            setBusy(true); setError(null)
+            const err = await envoyer(texte).catch(() => 'Pas de connexion. Réessaie dans un instant.')
+            if (err) { setError(err); setBusy(false) } else onClose()
+          }}><Envelope size={19} weight="bold" /> {busy ? 'Envoi…' : 'Envoyer l’e-mail'}</button>
+          <button type="button" className="mn-r" style={{ width: 54, height: 54 }} onClick={copier} aria-label={copie ? 'Message copié' : 'Copier le message'} title="Copier">{copie ? <Check size={20} weight="bold" /> : <Copy size={20} weight="bold" />}</button>
+        </div>
+      ) : (
+        <div className="mn-ronds">
+          {wa && <a className="un" href={`https://wa.me/${wa}?text=${t}`} target="_blank" rel="noopener noreferrer" onClick={onEnvoi}><i><WhatsappLogo size={26} weight="bold" /></i>WhatsApp</a>}
+          {client.telephone && <a href={`sms:${telLien(client.telephone)}?&body=${t}`} onClick={onEnvoi}><i><ChatText size={24} weight="bold" /></i>SMS</a>}
+          {client.email && <a className={wa ? undefined : 'un'} href={`mailto:${client.email}?subject=${encodeURIComponent(sujet)}&body=${t}`} onClick={onEnvoi}><i><Envelope size={24} weight="bold" /></i>E-mail</a>}
+          <button type="button" className={client.telephone || client.email ? undefined : 'un'} onClick={copier}><i>{copie ? <Check size={24} weight="bold" /> : <Copy size={24} weight="bold" />}</i>{copie ? 'Copié' : 'Copier'}</button>
+        </div>
+      )}
       {!client.telephone && !client.email && <p>Tu n’as pas encore son numéro ni son e-mail : copie le message, ou ajoute-les à sa fiche.</p>}
     </Feuille>
   )

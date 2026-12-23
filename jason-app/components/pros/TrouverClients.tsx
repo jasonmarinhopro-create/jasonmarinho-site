@@ -57,6 +57,8 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
   const [q, setQ] = useState('')
   const [tag, setTag] = useState<string | null>(null)
   const [tout, setTout] = useState(false)
+  // Cocher ou masquer un groupe : seulement quand on range la liste
+  const [ranger, setRanger] = useState(false)
   const [ouverts, setOuverts] = useState<Record<string, true>>({})
 
   const base = listes[onglet]
@@ -128,7 +130,7 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
         </section>
 
         <section className="hh-c pp-gc">
-          <div className="hh-lab">Où le publier</div>
+          <div className="hh-lab">Où le publier{lignes.length > 0 && onglet !== 'masques' && <button type="button" data-apercu-ok className="pp-lien" aria-pressed={ranger} onClick={() => setRanger(r => !r)}>{ranger ? 'Terminé' : 'Ranger la liste'}</button>}</div>
           {groups.length === 0 ? (
             <div className="pp-vide">Je prépare une sélection de groupes. En attendant, cherche ceux de ta ville juste en dessous.</div>
           ) : (
@@ -157,21 +159,16 @@ export default function TrouverClients({ metier, groups, initialMemberships, pre
                     const infos = [g.members_count > 0 ? `${nb(g.members_count)} membres` : null, ...tagsDe(g).slice(0, 2)].filter(Boolean).join(' · ')
                     return (
                       <li key={g.id} className={`pp-g${idees.length > 0 && i === vus.length ? ' suite' : ''}`}>
-                        <span className={`pp-fb${joint ? ' ok' : ''}`}><FacebookLogo size={19} weight="fill" /></span>
-                        <div title={g.description || undefined}><b>{g.name}</b>{infos && <small>{infos}</small>}</div>
-                        <span className="pp-ga">
-                          {onglet === 'masques' ? (
-                            <button type="button" className="hh-btn" onClick={() => setStatus(g.id, null)}>Remettre</button>
-                          ) : (
-                            <>
-                              {!joint && ouverts[g.id]
-                                ? <button type="button" className="hh-btn oui" onClick={() => setStatus(g.id, 'joined')}><Check size={12} weight="bold" /> J’y suis</button>
-                                : <a className="hh-btn" href={groupOpenUrl(g.id, metier)} target="_blank" rel="noopener noreferrer" onClick={() => setOuverts(o => ({ ...o, [g.id]: true }))}>{joint ? 'Ouvrir' : 'Rejoindre'} <ArrowUpRight size={12} weight="bold" /></a>}
-                              {!joint && !ouverts[g.id] && <button type="button" className="pp-x" onClick={() => setStatus(g.id, 'joined')} aria-label={`Je suis déjà dans ${g.name}`} title="J’y suis déjà"><Check size={14} weight="bold" /></button>}
-                              <button type="button" className="pp-x" onClick={() => setStatus(g.id, joint ? null : 'dismissed')} aria-label={joint ? `Je ne suis plus dans ${g.name}` : `Masquer ${g.name}`} title={joint ? 'Je n’y suis plus' : 'Masquer'}><X size={13} weight="bold" /></button>
-                            </>
-                          )}
-                        </span>
+                        <a className="pp-go" href={groupOpenUrl(g.id, metier)} target="_blank" rel="noopener noreferrer" title={g.description || undefined} onClick={() => setOuverts(o => ({ ...o, [g.id]: true }))}>
+                          <span className={`pp-fb${joint ? ' ok' : ''}`}><FacebookLogo size={19} weight="fill" /></span>
+                          <span className="t"><b>{g.name}</b>{infos && <small>{infos}</small>}</span>
+                          {!ranger && onglet !== 'masques' && !(ouverts[g.id] && !joint) && <ArrowUpRight size={17} weight="bold" />}
+                        </a>
+                        {onglet === 'masques' ? <button type="button" className="hh-btn" onClick={() => setStatus(g.id, null)}>Remettre</button>
+                          : ranger ? <>
+                            {!joint && <button type="button" className="pp-x" onClick={() => setStatus(g.id, 'joined')} aria-label={`Je suis déjà dans ${g.name}`} title="J’y suis déjà"><Check size={18} weight="bold" /></button>}
+                            <button type="button" className="pp-x" onClick={() => setStatus(g.id, joint ? null : 'dismissed')} aria-label={joint ? `Je ne suis plus dans ${g.name}` : `Masquer ${g.name}`} title={joint ? 'Je n’y suis plus' : 'Masquer'}><X size={17} weight="bold" /></button>
+                          </> : ouverts[g.id] && !joint && <button type="button" className="hh-btn oui" onClick={() => setStatus(g.id, 'joined')}><Check size={13} weight="bold" /> J’y suis</button>}
                       </li>
                     )
                   })}

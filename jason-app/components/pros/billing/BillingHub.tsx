@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { Plus, MagnifyingGlass, Check, Bell, Archive, IdentificationCard, Receipt, X } from '@phosphor-icons/react/dist/ssr'
+import { CaretRight, Plus, MagnifyingGlass, Check, Bell, Archive, IdentificationCard, Receipt, X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from '@/app/dashboard/hub-css'
 import { sendDocument } from '@/lib/pros/billing-actions'
@@ -117,7 +117,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
         {st === 'en_attente' && d.client_email ? (
           relances[d.id] === 'ok' ? <span role="status"><Check size={13} weight="bold" style={{ verticalAlign: -2 }} /> Relancé</span>
             : <button type="button" className="hh-btn" onClick={() => setARelancer(d)}><Bell size={13} weight="bold" /> Relancer</button>
-        ) : <span className="hh-btn" aria-hidden>{st === 'brouillon' ? 'Terminer' : 'Ouvrir'}</span>}
+        ) : <CaretRight size={16} weight="bold" color="var(--text-3)" aria-hidden />}
       </div>
     </div>
   )
@@ -131,7 +131,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
           <div className="hh-ct">Mes infos sur les devis</div>
           <span className="hh-note">{missing.length ? `Il manque : ${missing.join(', ')}` : `${sellerDisplayName(profile)} · validité ${profile.quote_validity_days} jours`}</span>
         </div>
-        <button type="button" className="hh-btn" onClick={() => setShowSettings(true)}>{missing.length ? 'Compléter' : 'Modifier'}</button>
+        <button type="button" className="pp-va" onClick={() => setShowSettings(true)} aria-label={missing.length ? 'Compléter mes infos' : 'Modifier mes infos'}><CaretRight size={18} weight="bold" /></button>
       </section>
       <section className="hh-c pp-ifo">
         <span className="hh-ic"><Receipt size={18} weight="bold" /></span>
@@ -139,7 +139,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
           <div className="hh-ct">{profile.has_invoicing_tool ? 'Tes factures' : 'Et pour les factures ?'}</div>
           <span className="hh-note">{profile.has_invoicing_tool ? `Fais-les dans ${nomOutil || 'ton outil habituel'}` : 'Tiime ou Indy, avec une offre gratuite · Liens affiliés'}</span>
         </div>
-        <button type="button" data-apercu-ok className="hh-btn" onClick={() => setFactures(true)}>{profile.has_invoicing_tool ? 'Voir' : 'Choisir'}</button>
+        <button type="button" data-apercu-ok className="pp-va" onClick={() => setFactures(true)} aria-label="Voir les outils de facturation"><CaretRight size={18} weight="bold" /></button>
       </section>
     </div>
   )

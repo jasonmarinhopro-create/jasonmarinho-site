@@ -219,6 +219,8 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-av{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#004C3F;color:#FFD56B;display:flex;align-items:center;justify-content:center;font-weight:600}
 .hh-compose{border:1px solid var(--panel-border);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 10px 24px -18px rgba(0,60,45,.4)}
 .hh-compose .hh-fb{margin-top:10px}
+.hh-autre{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:none;background:none;color:var(--accent-text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}.hh-autre:hover{text-decoration:underline;text-underline-offset:3px}
+.hh-crayon{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border:none;border-radius:50%;background:var(--tile-bg);color:var(--accent-text);cursor:pointer}.hh-crayon:hover{background:#004C3F;color:#FFD56B}
 .hh-preview{display:flex;margin-top:10px;border:1px solid var(--panel-border);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text);font-size:12px}
 .hh-preview i{width:72px;flex-shrink:0;position:relative;background:linear-gradient(135deg,#7FB3A3,#004C3F)}.hh-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hh-preview span{padding:8px 12px;min-width:0}.hh-preview b{display:block;font-size:13px}

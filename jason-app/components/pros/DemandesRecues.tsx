@@ -8,11 +8,12 @@
 
 import Link from 'next/link'
 import { useState, useTransition } from 'react'
-import { Envelope, EnvelopeOpen, ChatCircleText, Star, Check, Copy, Trash, AddressBook, Receipt, Phone, LockSimple, LockSimpleOpen, FacebookLogo, WhatsappLogo, Images } from '@phosphor-icons/react/dist/ssr'
+import { AddressBook, Archive, ChatCircleText, Check, Copy, DotsThree, EnvelopeOpen, FacebookLogo, Images, LockSimple, LockSimpleOpen, NotePencil, PaperPlaneTilt, Phone, Receipt, Star, Trash, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from '@/app/dashboard/hub-css'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FEUILLE_CSS } from './feuille-css'
+import { Feuille } from './Feuille'
 import { EcrireFeuille } from './clients/ClientsFenetres'
 import { messageReponse } from '@/lib/pros/carnet'
 import { PP_CSS } from './pages-css'
@@ -88,6 +89,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
   const [addedIds, setAddedIds] = useState<Record<string, 'ok' | 'deja'>>({})
   const { confirm, dialog } = useConfirm()
   const [reponse, setReponse] = useState<ProContact | null>(null)
+  const [plus, setPlus] = useState<string | null>(null)
+  const [noteOuverte, setNoteOuverte] = useState<string | null>(null)
   const [aConfirmer, setAConfirmer] = useState<string | null>(null)
   const [payMsg, setPayMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [paying, setPaying] = useState(false)
@@ -235,70 +238,69 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
         </>
       )
     }
-    const email = c.contact_email ?? ''
-    // Jamais « Répondue » d'office : on demande au pro s'il a vraiment répondu
-    const repondu = () => { if (c.status === 'nouvelle') setAConfirmer(c.id) }
     const etape = ETAPES.indexOf(c.status)
     const note = notesDraft[c.id] ?? c.pro_notes ?? ''
+    // Une seule grande action, celle du moment ; le reste est dans « Plus »
+    const action = c.status === 'perdue' ? <button type="button" className="mn-b l gd" onClick={() => changeStatus(c.id, 'repondue')}>Reprendre cette demande</button>
+      : c.status === 'repondue' && quoteBase ? <Link className="mn-b g gd" prefetch={false} href={`${quoteBase}/nouveau?contact=${c.id}`}><Receipt size={19} weight="bold" /> Faire un devis</Link>
+      : c.status === 'devis_envoye' ? <button type="button" className="mn-b g gd" onClick={() => changeStatus(c.id, 'gagnee')}><Check size={19} weight="bold" /> C’est gagné</button>
+      : c.status === 'gagnee' ? <Link className="mn-b l gd" prefetch={false} href={`${espace}/clients`}><AddressBook size={19} weight="bold" /> Voir dans mes clients</Link>
+      : <button type="button" className="mn-b g gd" onClick={() => setReponse(c)}><PaperPlaneTilt size={19} weight="bold" /> Répondre</button>
     return (
       <>
-        <div className="pp-head">
-          <h2>{c.contact_name || 'Hôte'}</h2>
-          <div className="hh-chips">
-            {/* mailto ne fait rien sans application de messagerie : l'adresse se copie toujours */}
-            <button type="button" className="hh-chip" title="Copier l’adresse" onClick={async () => {
-              try { await navigator.clipboard.writeText(email) } catch { return }
-              setCopiedId(c.id)
-              setTimeout(() => setCopiedId(id => (id === c.id ? null : id)), 2000)
-              repondu()
-            }}>
-              {copiedId === c.id ? <><Check size={14} weight="bold" /> Adresse copiée</> : <>{email} <Copy size={13} weight="bold" /></>}
-            </button>
-            {c.contact_phone && <a className="hh-chip" href={`tel:${c.contact_phone.replace(/\s/g, '')}`} onClick={repondu}><Phone size={14} weight="bold" /> {c.contact_phone}</a>}
-          </div>
-        </div>
+        <div className="pp-head"><h2>{c.contact_name || 'Hôte'}</h2></div>
         {c.message && <div className="pp-lettre">{c.message}</div>}
-        <div className="hh-actions">
-          <button type="button" className="hh-cta g" onClick={() => setReponse(c)}><Envelope size={15} weight="bold" /> Répondre</button>
-          {quoteBase && <Link className="hh-cta l" prefetch={false} href={`${quoteBase}/nouveau?contact=${c.id}`}><Receipt size={15} weight="bold" /> Faire un devis</Link>}
-          <button type="button" className="hh-cta l" onClick={() => addToClients(c.id)} disabled={!!addedIds[c.id]}>
-            {addedIds[c.id] ? <><Check size={15} weight="bold" /> {addedIds[c.id] === 'deja' ? 'Déjà dans tes clients' : 'Ajouté à tes clients'}</> : <><AddressBook size={15} weight="bold" /> Ajouter à mes clients</>}
-          </button>
-        </div>
-        {aConfirmer === c.id && c.status === 'nouvelle' && (
-          <div className="pp-tip wrap" role="status">
-            <div><b>As-tu envoyé ta réponse ?</b></div>
-            <span className="hh-actions">
-              <button type="button" className="hh-cta g" onClick={() => { changeStatus(c.id, 'repondue'); setAConfirmer(null) }}><Check size={15} weight="bold" /> Oui, c’est fait</button>
-              <button type="button" className="hh-cta l" onClick={() => setAConfirmer(null)}>Pas encore</button>
-            </span>
+        {aConfirmer === c.id && c.status === 'nouvelle' ? (
+          <div className="pp-conf" role="status">
+            <b>As-tu envoyé ta réponse ?</b>
+            <div><button type="button" className="mn-b g" onClick={() => { changeStatus(c.id, 'repondue'); setAConfirmer(null) }}>Oui</button><button type="button" className="mn-b" onClick={() => setAConfirmer(null)}>Pas encore</button></div>
+          </div>
+        ) : (
+          <div className="pp-une">
+            {action}
+            {c.contact_phone && <a className="mn-r" href={`tel:${c.contact_phone.replace(/\(0\)/g, '').replace(/[^\d+]/g, '')}`} aria-label={`Appeler ${c.contact_name || 'cet hôte'}`} title="Appeler" onClick={() => { if (c.status === 'nouvelle') setAConfirmer(c.id) }}><Phone size={21} weight="bold" /></a>}
+            <button type="button" data-apercu-ok className="mn-r" onClick={() => setPlus(c.id)} aria-label="Plus d’actions" title="Plus"><DotsThree size={26} weight="bold" /></button>
           </div>
         )}
-        <div>
-          <div className="hh-lab">
-            {c.status === 'perdue' ? 'Demande perdue' : 'Où tu en es'}
-            <button type="button" className="pp-lien" onClick={async () => {
-              if (c.status === 'perdue') return changeStatus(c.id, 'repondue')
-              if (await confirm({ message: 'Classer cette demande comme perdue ? Tu pourras la reprendre plus tard.', confirmLabel: 'Demande perdue' })) changeStatus(c.id, 'perdue')
-            }}>{c.status === 'perdue' ? 'Reprendre cette demande' : 'Demande perdue ?'}</button>
+        {etape >= 0 && (
+          <div className="pp-av" role="img" aria-label={`Étape ${etape + 1} sur 4 : ${STATUTS[c.status]}`}>
+            <span>{ETAPES.map((e, i) => <i key={e} className={i <= etape ? 'ok' : undefined} />)}</span>{STATUTS[c.status]}
           </div>
-          <div className="pp-step">
-            {ETAPES.map((e, i) => (
-              <button key={e} type="button" aria-pressed={i === etape} className={`${i <= etape ? 'ok' : ''}${i === etape ? ' cur' : ''}`} onClick={() => changeStatus(c.id, e)}>{STATUTS[e]}</button>
-            ))}
-          </div>
-        </div>
-        <textarea className="hh-area" rows={3} value={note} onChange={e => setNotesDraft(d => ({ ...d, [c.id]: e.target.value }))}
-          placeholder="Une note pour toi : montant, date de relance…" aria-label="Note privée" />
-        <div className="hh-lab">
-          {notesDraft[c.id] !== undefined && notesDraft[c.id] !== (c.pro_notes ?? '')
-            ? <button type="button" className="hh-btn" onClick={() => saveNotes(c.id)}>Enregistrer la note</button>
-            : <span role="status">{notesSaved === c.id ? 'Note enregistrée' : 'Toi seul vois cette note'}</span>}
-          <button type="button" className="pp-lien" onClick={() => removeDemande(c.id)}><Trash size={13} weight="bold" /> Supprimer</button>
-        </div>
+        )}
+        {note || noteOuverte === c.id ? (
+          <label className="pp-post">
+            <textarea rows={2} autoFocus={noteOuverte === c.id} value={note} onChange={e => setNotesDraft(d => ({ ...d, [c.id]: e.target.value }))} onBlur={() => { if (notesDraft[c.id] !== undefined && notesDraft[c.id] !== (c.pro_notes ?? '')) saveNotes(c.id); setNoteOuverte(null) }} aria-label="Ta note" placeholder="Rappeler samedi matin…" />
+            <small role="status">{notesSaved === c.id ? 'Enregistrée' : 'Toi seul la vois'}</small>
+          </label>
+        ) : <button type="button" className="pp-post vide" onClick={() => setNoteOuverte(c.id)}><NotePencil size={19} weight="bold" /> Ajouter une note</button>}
       </>
     )
   }
+
+  // Menu « Plus » : tout ce qui n'est pas l'action du moment
+  const choisi = plus ? contacts.find(c => c.id === plus) : undefined
+  const menu = choisi && (
+    <Feuille titre={choisi.contact_name || 'Hôte'} onClose={() => setPlus(null)}>
+      <ul className="mn-men">
+        {choisi.status !== 'nouvelle' && <li><button type="button" onClick={() => { setPlus(null); setReponse(choisi) }}><PaperPlaneTilt size={20} weight="bold" /> Écrire un message</button></li>}
+        {quoteBase && choisi.status !== 'repondue' && <li><Link prefetch={false} href={`${quoteBase}/nouveau?contact=${choisi.id}`}><Receipt size={20} weight="bold" /> Faire un devis</Link></li>}
+        {choisi.contact_email && <li><button type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(choisi.contact_email!) } catch { return }
+          setCopiedId(choisi.id); setTimeout(() => setCopiedId(null), 2000)
+          if (choisi.status === 'nouvelle') setAConfirmer(choisi.id)
+        }}>{copiedId === choisi.id ? <Check size={20} weight="bold" /> : <Copy size={20} weight="bold" />}<span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{copiedId === choisi.id ? 'Adresse copiée' : choisi.contact_email}</span></button></li>}
+        {choisi.status !== 'gagnee' && <li><button type="button" onClick={() => addToClients(choisi.id)} disabled={!!addedIds[choisi.id]}>{addedIds[choisi.id] ? <Check size={20} weight="bold" /> : <AddressBook size={20} weight="bold" />} {addedIds[choisi.id] === 'deja' ? 'Déjà dans tes clients' : addedIds[choisi.id] ? 'Ajouté à tes clients' : 'Ajouter à mes clients'}</button></li>}
+      </ul>
+      <p className="mn-lab">Où tu en es</p>
+      <div className="mn-choix deux">
+        {ETAPES.map(e => <button key={e} type="button" aria-pressed={choisi.status === e} className={choisi.status === e ? 'on' : undefined} onClick={() => { changeStatus(choisi.id, e); setPlus(null) }}>{STATUTS[e]}</button>)}
+      </div>
+      <ul className="mn-men">
+        {choisi.status !== 'perdue' && <li><button type="button" onClick={() => { changeStatus(choisi.id, 'perdue'); setPlus(null) }}><Archive size={20} weight="bold" /> Classer comme perdue</button></li>}
+        <li><button type="button" className="x" onClick={() => { setPlus(null); removeDemande(choisi.id) }}><Trash size={20} weight="bold" /> Supprimer</button></li>
+      </ul>
+    </Feuille>
+  )
 
   return (
     <div className="pp">
@@ -306,6 +308,7 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
       <InlineStyle css={PP_CSS} />
       <InlineStyle css={FEUILLE_CSS} />
       {dialog}
+      {menu}
       {reponse && (
         <EcrireFeuille client={{ nom: reponse.contact_name || 'cet hôte', email: reponse.contact_email, telephone: reponse.contact_phone ?? null }} sujet="Votre demande sur Guidhôte"
           depart={messageReponse(signature)} onEnvoi={() => undefined} onClose={() => { if (reponse.status === 'nouvelle') setAConfirmer(reponse.id); setReponse(null) }} />
@@ -320,11 +323,11 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
       </section>
       {offre}
       <section className="hh-c pp-inb">
-        <div className="hh-tabs" role="group" aria-label="Quelles demandes afficher">
+        {contacts.length > 4 && <div className="hh-tabs" role="group" aria-label="Quelles demandes afficher">
           {FILTRES.filter(([f]) => f === 'toutes' || nombre[f] > 0).map(([f, l]) => (
             <button key={f} type="button" data-apercu-ok aria-pressed={f === actif} className={f === actif ? 'on' : undefined} onClick={() => { setFiltre(f); setCombien(PAR_PAGE); setReplie(false) }}>{l} <span>{nombre[f]}</span></button>
           ))}
-        </div>
+        </div>}
         <ul className="pp-inl" style={{ gridTemplateRows: `repeat(${vus.length + (tri.length > vus.length ? 1 : 0)}, auto) 1fr` }}>
           {vus.map(c => {
             const on = c.id === ouverte?.id

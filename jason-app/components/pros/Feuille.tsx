@@ -4,6 +4,7 @@
 // Styles : FEUILLE_CSS (feuille-css.ts).
 import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { X } from '@phosphor-icons/react/dist/ssr'
 
 export function Feuille({ titre, onClose, bloque, children }: { titre: ReactNode; onClose: () => void; bloque?: boolean; children: ReactNode }) {
   const boite = useRef<HTMLDivElement>(null)
@@ -21,7 +22,7 @@ export function Feuille({ titre, onClose, bloque, children }: { titre: ReactNode
   return createPortal(
     <div className="mn-voile" onMouseDown={e => { if (e.target === e.currentTarget) fermer.current() }}>
       <div ref={boite} tabIndex={-1} className="mn-feuille" role="dialog" aria-modal="true" aria-labelledby="mn-titre">
-        <div className="mn-tete"><h3 id="mn-titre">{titre}</h3><button type="button" onClick={() => fermer.current()}>Fermer</button></div>
+        <div className="mn-tete"><h3 id="mn-titre">{titre}</h3><button type="button" aria-label="Fermer" onClick={() => fermer.current()}><X size={18} weight="bold" /></button></div>
         {children}
       </div>
     </div>,

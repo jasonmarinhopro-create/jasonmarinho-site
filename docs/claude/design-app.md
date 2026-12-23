@@ -73,3 +73,11 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.
+
+## Peu de boutons (Jason, 23/12/2026 : « il y a des boutons de partout, je suis un peu perdu »)
+
+- **Une seule grande action par écran**, celle du moment (Demandes : Répondre, puis Faire un devis, puis C'est gagné). Le reste : icône ronde connue (`.mn-r` : téléphone, itinéraire, crayon, corbeille, toujours `aria-label`) ou menu « Plus » (`Feuille` + `.mn-men`).
+- Une question (« As-tu envoyé ta réponse ? ») **remplace** les boutons, elle ne s'ajoute pas.
+- Une ligne de liste se touche en entier : pas de bouton « Ouvrir » ; une flèche suffit. Trier ou masquer : seulement après « Ranger la liste ».
+- Fenêtres : fermeture par une croix ; message prêt dans une bulle (`.mn-conv`) et icônes avec leur mot dessous (`.mn-ronds`) ; formulaire en lignes à icônes (`.mn-men`) ; jour choisi d'un geste (`.mn-choix`). Note privée : post-it (`.pp-post`), enregistré tout seul.
+- Filtres de liste : seulement au-delà de 4 éléments.

@@ -6,7 +6,7 @@
 // retour ramène à la liste. Calculs dans lib/pros/carnet.ts (testés).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Bell, CaretRight, Check, EnvelopeSimple, House, Hourglass, MagnifyingGlass, AddressBook, Phone, Plus, Receipt, Star, UserPlus, X } from '@phosphor-icons/react/dist/ssr'
+import { PencilSimple, PaperPlaneTilt, ArrowLeft, Bell, CaretRight, Check, EnvelopeSimple, House, Hourglass, MagnifyingGlass, AddressBook, Phone, Plus, Receipt, Star, UserPlus, X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
@@ -210,11 +210,11 @@ export default function ClientsCrm({ clients: initial, docs, demandes, avis, tod
             {recs.map(r => {
               const c = parId.get(r.id)!
               return (
-                <div key={r.id}>
+                <button type="button" key={r.id} onClick={() => setFen({ k: 'ecrire', id: r.id, raison: r.raison, doc: r.doc })}>
                   <span className="cc-av" style={{ background: '#FFD56B', color: '#2E2300' }} aria-hidden="true">{initiale(c.nom)}</span>
-                  <button type="button" data-apercu-ok className="o" onClick={() => ouvrir(r.id)}><b>{c.nom}</b><small>{r.texte}</small></button>
-                  <button type="button" className="mn-b" onClick={() => setFen({ k: 'ecrire', id: r.id, raison: r.raison, doc: r.doc })}>{r.raison === 'devis' ? 'Relancer' : 'Écrire'}</button>
-                </div>
+                  <span className="o"><b>{c.nom}</b><small>{r.texte}</small></span>
+                  <span className="mn-r" title={r.raison === 'devis' ? 'Relancer' : 'Écrire'}><PaperPlaneTilt size={19} weight="bold" aria-label={r.raison === 'devis' ? 'Relancer' : 'Écrire'} /></span>
+                </button>
               )
             })}
           </div>
@@ -246,7 +246,7 @@ export default function ClientsCrm({ clients: initial, docs, demandes, avis, tod
                     <CaretRight className="fl" size={16} weight="bold" aria-hidden />
                   </button>
                   {/* Téléphone : appeler sans ouvrir la fiche */}
-                  {c.telephone && <a className="mn-b" href={lienTel(c.telephone)} aria-label={`Appeler ${c.nom}`}>Appeler</a>}
+                  {c.telephone && <a className="mn-r" href={lienTel(c.telephone)} aria-label={`Appeler ${c.nom}`} title="Appeler"><Phone size={20} weight="bold" /></a>}
                 </li>
               ))}
             </ul>
@@ -286,15 +286,15 @@ function Detail({ c, espace, onRetour, onStatut, onModifier, onEcrire, onNote, o
           {STATUTS.map(([k, t]) => <button key={k} type="button" aria-pressed={c.statut === k} className={c.statut === k ? 'on' : undefined} onClick={() => onStatut(k)}>{t}</button>)}
         </div>
       </div>
-      <div className="mn-acts cc-tri">
-        {c.telephone ? <a className="mn-b g" href={lienTel(c.telephone)}><Phone size={17} weight="bold" /> Appeler</a>
-          : <button type="button" className="mn-b l" onClick={onModifier}><Phone size={17} weight="bold" /> Numéro</button>}
-        <button type="button" className="mn-b l" onClick={onEcrire}><EnvelopeSimple size={17} weight="bold" /> Écrire</button>
-        <Link className="mn-b l" prefetch={false} href={`${espace}/devis/nouveau?client=${c.id}`}><Receipt size={17} weight="bold" /> Devis</Link>
+      <div className="mn-ronds cc-tri">
+        {c.telephone ? <a className="un" href={lienTel(c.telephone)}><i><Phone size={23} weight="bold" /></i>Appeler</a>
+          : <button type="button" onClick={onModifier}><i><Phone size={23} weight="bold" /></i>Numéro</button>}
+        <button type="button" onClick={onEcrire}><i><EnvelopeSimple size={23} weight="bold" /></i>Écrire</button>
+        <Link prefetch={false} href={`${espace}/devis/nouveau?client=${c.id}`}><i><Receipt size={23} weight="bold" /></i>Devis</Link>
       </div>
       <div className="cc-inf"><House size={24} weight="duotone" />
         <div>{l || 'Quel logement ?'}{c.telephone && <small>{c.telephone}</small>}{c.email && <small>{c.email}</small>}{!c.telephone && !c.email && <small>Ajoute son numéro ou son e-mail</small>}</div>
-        <button type="button" className="mn-b" onClick={onModifier}>Modifier</button>
+        <button type="button" className="mn-r" onClick={onModifier} aria-label="Modifier la fiche" title="Modifier"><PencilSimple size={19} weight="bold" /></button>
       </div>
       <div className="cc-hist"><div className="hh-ct">Votre histoire</div>{c.montant > 0 && <em>{euros(c.montant)}</em>}</div>
       <ol className="cc-fil">

@@ -4,7 +4,8 @@
 // terminer un ménage, en noter un à la main, ajouter le planning d'un hôte,
 // demander son lien. Maquettes validées par Jason (23/12/2026).
 import { useEffect, useRef, useState } from 'react'
-import { Camera, Check, Copy, PaperPlaneTilt, Plus, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { CalendarBlank, Camera, Check, Clock, Copy, House, MapPin, PaperPlaneTilt, Plus, Repeat, User, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { addDaysIso } from '@/lib/stripe/deposit-window'
 import { Feuille } from '@/components/pros/Feuille'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 import { createClient } from '@/lib/supabase/client'
@@ -124,13 +125,16 @@ function messageFait(s: PlanningSlot): string {
 
 /** Noter un ménage soi-même (hôte sans Guidhôte) */
 export function NoterForm({ today, jour, onDone }: { today: string; jour?: string; onDone?: () => void }) {
-  const vide = { date: jour && jour >= today ? jour : '', heure: '11:00', logement: '', client: '', adresse: '', hebdo: false }
+  const vide = { date: jour && jour >= today ? jour : today, heure: '11:00', logement: '', client: '', adresse: '', hebdo: false }
   const [f, setF] = useState(vide)
-  const [plus, setPlus] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const set = (x: Partial<typeof f>) => setF(p => ({ ...p, ...x }))
-  const champ: React.CSSProperties = { minHeight: 48, fontSize: 16, borderRadius: 14, background: 'var(--bg)', padding: '11px 14px' }
+  const nu: React.CSSProperties = { minHeight: 42, fontSize: 16, border: 'none', background: 'none', padding: 0, width: 'auto', boxShadow: 'none' }
+  // Une semaine en un geste ; plus loin, le calendrier
+  const jours = Array.from({ length: 7 }, (_, i) => addDaysIso(today, i))
+  const [autre, setAutre] = useState(!jours.includes(vide.date))
+  const mot = (d: string, i: number) => (i === 0 ? 'Auj.' : i === 1 ? 'Demain' : new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '').replace(/^./, x => x.toUpperCase()))
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault()
@@ -144,21 +148,20 @@ export function NoterForm({ today, jour, onDone }: { today: string; jour?: strin
 
   return (
     <form onSubmit={envoyer} style={{ display: 'grid', gap: 14 }}>
-      <div className="mn-f">
-        <div className="lb">Jour<CalendarInput value={f.date} onChange={date => set({ date })} min={today} placeholder="Choisir" ariaLabel="Jour du ménage" style={champ} /></div>
-        <div className="lb">Heure<TimePickerInput value={f.heure} onChange={heure => set({ heure })} style={champ} /></div>
-        <label className="w">Logement<input className="mn-in" value={f.logement} maxLength={120} onChange={e => set({ logement: e.target.value })} placeholder="Par exemple Studio Bellecour" /></label>
-        {plus && <>
-          <label className="w">Adresse<input className="mn-in" value={f.adresse} maxLength={200} onChange={e => set({ adresse: e.target.value })} placeholder="Pour l’itinéraire" /></label>
-          <label className="w">Client<input className="mn-in" value={f.client} maxLength={120} onChange={e => set({ client: e.target.value })} placeholder="Par exemple Paul Girard" /></label>
-        </>}
-        <button type="button" role="switch" aria-checked={f.hebdo} className="mn-sw w" onClick={() => set({ hebdo: !f.hebdo })}>Répéter chaque semaine<i aria-hidden="true" /></button>
+      <div className="mn-choix" role="group" aria-label="Jour du ménage">
+        {jours.map((d, i) => <button key={d} type="button" aria-pressed={!autre && f.date === d} className={!autre && f.date === d ? 'on' : undefined} onClick={() => { setAutre(false); set({ date: d }) }}>{mot(d, i)}<b>{Number(d.slice(8))}</b></button>)}
+        <button type="button" aria-pressed={autre} className={autre ? 'on' : undefined} onClick={() => setAutre(true)}>Autre<CalendarBlank size={22} weight="bold" /></button>
       </div>
+      <ul className="mn-men">
+        {autre && <li><div className="l"><CalendarBlank size={20} weight="bold" /><span>Date</span><CalendarInput value={f.date} onChange={date => set({ date })} min={today} placeholder="Choisir" ariaLabel="Date du ménage" style={nu} /></div></li>}
+        <li><div className="l"><Clock size={20} weight="bold" /><span>Heure</span><TimePickerInput value={f.heure} onChange={heure => set({ heure })} style={nu} /></div></li>
+        <li><label><House size={20} weight="bold" /><input value={f.logement} maxLength={120} onChange={e => set({ logement: e.target.value })} placeholder="Nom du logement" aria-label="Logement" /></label></li>
+        <li><label><MapPin size={20} weight="bold" /><input value={f.adresse} maxLength={200} onChange={e => set({ adresse: e.target.value })} placeholder="Adresse, si tu veux" aria-label="Adresse" /></label></li>
+        <li><label><User size={20} weight="bold" /><input value={f.client} maxLength={120} onChange={e => set({ client: e.target.value })} placeholder="Client, si tu veux" aria-label="Client" /></label></li>
+        <li><button type="button" role="switch" aria-checked={f.hebdo} className="mn-sw" onClick={() => set({ hebdo: !f.hebdo })}><Repeat size={20} weight="bold" /><span>Chaque semaine</span><i aria-hidden="true" /></button></li>
+      </ul>
       {error && <p className="mn-err" role="alert">{error}</p>}
-      <div className="mn-acts">
-        <button type="submit" className="mn-b g" disabled={busy}><Plus size={17} weight="bold" /> {busy ? 'Un instant…' : 'Ajouter ce ménage'}</button>
-        {!plus && <button type="button" className="mn-b l" onClick={() => setPlus(true)}>Adresse et client</button>}
-      </div>
+      <button type="submit" className="mn-b g gd" disabled={busy}>{busy ? 'Un instant…' : 'Ajouter ce ménage'}</button>
     </form>
   )
 }
