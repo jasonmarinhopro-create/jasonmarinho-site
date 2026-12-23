@@ -92,7 +92,7 @@ export default async function ProspectionPage() {
     return { trigger_tag: null, ...sq, steps: st, counts: { en_cours: c.en_cours, terminee: c.terminee, arretee: c.arretee }, atStep: st.map((_, i) => c.atStep[i] ?? 0), stepStats } as SequenceRow
   })
   // Texte des réponses (migration 221) et sites pour les liens : rien si la migration manque
-  const [replyRes, linksRes, echRes] = await Promise.all([
+  const [replyRes, linksRes, echRes, ecrites] = await Promise.all([
     allRows<ReplyCols>((from, to) => db.from('outreach_contacts').select('id, reply_excerpt, reply_subject, last_reply_at, my_reply_at, rappel_at').or('reply_excerpt.not.is.null,my_reply_at.not.is.null').order('id').range(from, to) as never, 5_000)
       .then(r => r.error ? allRows<ReplyCols>((from, to) => db.from('outreach_contacts').select('id, reply_excerpt, reply_subject').not('reply_excerpt', 'is', null).order('id').range(from, to) as never, 5_000) : r)
       .catch(() => ({ rows: [] as ReplyCols[], error: null })),
@@ -100,10 +100,13 @@ export default async function ProspectionPage() {
       .then(r => r.error ? db.from('backlink_cibles').select('id, nom, domaine, url, categorie, angle, email, contact_url, dr, statut, lien_url, notes, contacte_le, relance_le').order('dr', { ascending: false, nullsFirst: false }).order('nom') : r),
     // Journal des échanges (migration 227) : null si elle manque
     allRows<EchangeRow>((from, to) => db.from('outreach_echanges').select('contact_id, sens, at').order('id').range(from, to) as never, 20_000).catch(() => ({ rows: [] as EchangeRow[], error: { message: 'absent' } })),
+    // Réponses écrites (migration 229) : aucune si elle manque
+    db.from('outreach_contacts').select('id, proposition').not('proposition', 'is', null).limit(500),
   ])
   const replyById = new Map((replyRes.error ? [] : replyRes.rows).map(r => [r.id, r]))
+  const ecriteById = new Map(((ecrites.data ?? []) as Array<{ id: string; proposition: unknown }>).map(r => [r.id, r.proposition]))
   const backlinks = linksRes.error ? null : (linksRes.data ?? []) as BacklinkRow[]
-  const contactRows: ContactRow[] = (contacts ?? []).map(c => ({ next_action: null, next_action_on: null, ...c, tags: (c.tags as string[] | null) ?? [], active_sequence_id: activeByContact.get(c.id) ?? null, reply_excerpt: replyById.get(c.id)?.reply_excerpt ?? null, reply_subject: replyById.get(c.id)?.reply_subject ?? null, last_reply_at: replyById.get(c.id)?.last_reply_at ?? null, my_reply_at: replyById.get(c.id)?.my_reply_at ?? null, rappel_at: replyById.get(c.id)?.rappel_at ?? null }) as unknown as ContactRow)
+  const contactRows: ContactRow[] = (contacts ?? []).map(c => ({ next_action: null, next_action_on: null, ...c, tags: (c.tags as string[] | null) ?? [], active_sequence_id: activeByContact.get(c.id) ?? null, reply_excerpt: replyById.get(c.id)?.reply_excerpt ?? null, reply_subject: replyById.get(c.id)?.reply_subject ?? null, last_reply_at: replyById.get(c.id)?.last_reply_at ?? null, my_reply_at: replyById.get(c.id)?.my_reply_at ?? null, rappel_at: replyById.get(c.id)?.rappel_at ?? null, proposition: ecriteById.get(c.id) ?? null }) as unknown as ContactRow)
   const cfg = outreachConfig()
   const settingsRow: SettingsRow = {
     daily_cap: settings?.daily_cap ?? 25, send_days: settings?.send_days ?? [1, 2, 3, 4, 5], paused: settings?.paused ?? false,

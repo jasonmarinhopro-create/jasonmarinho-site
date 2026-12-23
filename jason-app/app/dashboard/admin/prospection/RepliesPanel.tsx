@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CaretDown, CaretRight, Copy, PaperPlaneTilt, MagnifyingGlass, Phone, Globe, Check, CheckCircle } from '@phosphor-icons/react/dist/ssr'
 import { CalendarInput } from '@/components/ui/CalendarInput'
 import RelativeTime from '@/components/ui/RelativeTime'
-import { proposerRelance, proposerRappel, rechercheGmail, etatEchange, SENS_LABEL, RAPPEL_APRES_JOURS, type EtatEchange } from '@/lib/outreach/relance'
+import { proposerRelance, proposerRappel, propositionEcrite, rechercheGmail, etatEchange, SENS_LABEL, RAPPEL_APRES_JOURS, type EtatEchange } from '@/lib/outreach/relance'
 import type { Audience, Stage } from '@/lib/outreach/engine'
 import { changeStage, contactHistory, envoyerReponse, marquerRepondu, sentEmailPreview, updateContactMeta } from './actions'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -98,7 +98,9 @@ function ReplyCard({ c, etat, open, onToggle, onDone }: { c: ContactRow; etat: E
   const relance = proposerRelance({ prenom: c.prenom, audience: c.audience, ville: c.ville, texteReponse: c.reply_excerpt ?? null, objet: c.reply_subject ?? hist?.subject ?? null, joursDepuisReponse: days(c.replied_at) })
   const rappel = proposerRappel({ prenom: c.prenom, audience: c.audience, ville: c.ville, objet: c.reply_subject ?? hist?.subject ?? null, joursDepuisMaReponse: days(c.my_reply_at ?? null) })
   const modeRappel = etat !== 'a_repondre'
-  const reco = modeRappel ? { ...rappel, sens: relance.sens, conseil: etat === 'rappel' ? 'Tu lui as déjà répondu. Un rappel court, une seule fois, dans le même fil : relis-le, puis envoie.' : 'Déjà relancé : si tu veux insister, adapte ce texte.' } : relance
+  const dernier = [c.last_reply_at ?? c.replied_at, c.my_reply_at, c.rappel_at].filter((x): x is string => !!x).sort((a, b) => new Date(a).getTime() - new Date(b).getTime()).pop()
+  const ecrite = propositionEcrite(c.proposition, dernier)
+  const reco = ecrite ? { ...ecrite, sens: relance.sens, conseil: ecrite.conseil ?? '' } : modeRappel ? { ...rappel, sens: relance.sens, conseil: etat === 'rappel' ? 'Tu lui as déjà répondu. Un rappel court, une seule fois, dans le même fil : relis-le, puis envoie.' : 'Déjà relancé : si tu veux insister, adapte ce texte.' } : relance
   const texte = draft ?? reco.texte
   const wait = days(c.replied_at)
 
@@ -190,7 +192,7 @@ function ReplyCard({ c, etat, open, onToggle, onDone }: { c: ContactRow; etat: E
               <p style={{ ...s.p, marginBottom: 6 }}>Objet : <strong style={{ color: 'var(--text)' }}>{reco.objet}</strong></p>
               <textarea value={texte} onChange={e => setDraft(e.target.value)} rows={11} aria-label="Texte de la relance" style={s.area} />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                {c.email && <button type="button" disabled={!!busy} onClick={envoyer} style={s.btn}><PaperPlaneTilt size={14} weight="fill" /> {busy === 'envoi' ? 'Envoi…' : modeRappel ? 'Envoyer le rappel' : 'Envoyer'}</button>}
+                {c.email && <button type="button" disabled={!!busy || !texte.trim()} onClick={envoyer} style={s.btn}><PaperPlaneTilt size={14} weight="fill" /> {busy === 'envoi' ? 'Envoi…' : modeRappel ? 'Envoyer le rappel' : 'Envoyer'}</button>}
                 <button type="button" onClick={() => { navigator.clipboard?.writeText(texte).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) }) }} style={s.ghost}>{copied ? <Check size={13} weight="bold" /> : <Copy size={13} weight="bold" />} {copied ? 'Copié' : 'Copier'}</button>
                 {etat === 'a_repondre' && <button type="button" disabled={!!busy} onClick={dejaRepondu} style={s.ghost}><CheckCircle size={13} weight="bold" /> J&apos;ai déjà répondu</button>}
               </div>

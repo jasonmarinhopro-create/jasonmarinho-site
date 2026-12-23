@@ -58,6 +58,8 @@ export interface ContactRow {
   last_reply_at?: string | null
   my_reply_at?: string | null
   rappel_at?: string | null
+  /** Réponse écrite d'après tout l'échange (migration 229) */
+  proposition?: unknown
 }
 export interface SendRow { id: string; contact_id: string | null; sequence_id: string | null; step_position: number | null; email: string; subject: string; status: 'envoye' | 'erreur'; error: string | null; sent_at: string }
 export interface Stats { sentToday: number; sent7: number; sent30: number; errors7: number; replies30: number; contacted30: number }

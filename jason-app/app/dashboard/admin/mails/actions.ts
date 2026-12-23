@@ -7,7 +7,7 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { accountsFromEnv, analyseTri, appliquerTri, loadEnvelopes, moveTo, olderOfThread, quotas, readThread, setFlag, type BoxKey, type ListResult, type Quota, type ThreadMessage, type TriBoite } from '@/lib/mail/imap'
 import { buildConversations, htmlToText, maDerniereReponse, type Conversation } from '@/lib/mail/threads'
 import { whoIs, type WhoTag } from '@/lib/mail/contacts'
-import { proposerRappel, proposerRelance } from '@/lib/outreach/relance'
+import { proposerRappel, proposerRelance, propositionEcrite, sensReponse } from '@/lib/outreach/relance'
 import { renderSentEmail } from '@/lib/outreach/service'
 import { garderResume } from '@/lib/mail/resume'
 import type { MailAccountId } from '@/lib/mail/pure'
@@ -59,7 +59,7 @@ export interface Opened {
   messages: ThreadMessage[]
   prospection: ProspectionMail[]
   who: WhoTag | null
-  proposition: { genre: 'reponse' | 'relance'; objet: string; texte: string; conseil: string | null } | null
+  proposition: { genre: 'reponse' | 'relance' | 'aucune'; objet: string; texte: string; conseil: string | null } | null
 }
 
 export async function openConversation(input: { acc: string; address: string | null; subject: string; items: Array<{ acc: string; path: string; uid: number; box: 'in' | 'sent' }> }): Promise<Res<Opened>> {
@@ -101,10 +101,17 @@ export async function openConversation(input: { acc: string; address: string | n
       const moi = maDerniereReponse({ lastFromMe: last.box === 'sent', lastDate: last.date, lastInDate: lastIn?.date ?? null } as Conversation, who)
       const base = { prenom: who.prenom ?? null, audience: who.audience as Audience, ville: who.ville ?? null, objet: last.subject }
       const jours = moi ? Math.floor((Date.now() - new Date(moi).getTime()) / 86400_000) : null
-      if (jours !== null && jours >= 5) proposition = { genre: 'relance', ...proposerRappel({ ...base, joursDepuisMaReponse: jours }), conseil: null }
+      // D'abord la réponse écrite d'après tout l'échange (migration 229), si rien n'est arrivé depuis
+      const { data: ecrit } = await db.from('outreach_contacts').select('proposition').eq('id', who.contactId ?? '').maybeSingle()
+      const ecrite = propositionEcrite((ecrit as { proposition?: unknown } | null)?.proposition, last.date)
+      const texteRecu = lastIn ? lastIn.main || (lastIn.html ? htmlToText(lastIn.html) : '') : ''
+      const refus = ['non', 'stop'].includes(sensReponse(texteRecu))
+      if (ecrite && (jours === null || jours >= 5)) proposition = { genre: !ecrite.texte ? 'aucune' : jours === null ? 'reponse' : 'relance', objet: ecrite.objet, texte: ecrite.texte, conseil: ecrite.conseil }
+      else if (jours !== null && jours >= 5 && refus) proposition = { genre: 'aucune', objet: last.subject, texte: '', conseil: 'Il a dit non et tu lui as déjà répondu : pas de relance, passe-le en « Pas intéressé ».' }
+      else if (jours !== null && jours >= 5) proposition = { genre: 'relance', ...proposerRappel({ ...base, joursDepuisMaReponse: jours }), conseil: null }
       else if (jours === null && lastIn) {
-        const p = proposerRelance({ ...base, texteReponse: lastIn.main || (lastIn.html ? htmlToText(lastIn.html) : ''), joursDepuisReponse: 0 })
-        proposition = { genre: 'reponse', objet: p.objet, texte: p.texte, conseil: p.conseil }
+        const p = proposerRelance({ ...base, texteReponse: texteRecu, joursDepuisReponse: 0 })
+        proposition = { genre: p.texte ? 'reponse' : 'aucune', objet: p.objet, texte: p.texte, conseil: p.conseil }
       }
     }
     return { messages, prospection, who, proposition }

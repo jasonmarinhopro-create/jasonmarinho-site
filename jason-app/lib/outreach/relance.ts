@@ -5,7 +5,7 @@
 // Jason relit, modifie et envoie lui-même depuis sa boîte. Rien ne part tout seul.
 // Vouvoiement (règle des e-mails de prospection), faits de l'offre du 06/12/2026.
 
-import { replyNewText, type Audience } from './engine'
+import { classifyReply, replyNewText, type Audience } from './engine'
 
 const SITE = 'https://guidhote.fr'
 const INSCRIPTION: Partial<Record<Audience, string>> = {
@@ -15,7 +15,29 @@ const INSCRIPTION: Partial<Record<Audience, string>> = {
 }
 const OFFRE = 'La fiche peut se créer gratuitement, et la première demande d’hôte est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, bloqué à vie, au lieu de 79,98 €.'
 
-export type SensReponse = 'prix' | 'question' | 'oui' | 'plus_tard' | 'non' | 'inconnu'
+/** Ce que disait le premier e-mail, repris quand on n'a pas de réponse écrite pour lui */
+const CONTEXTE: Partial<Record<Audience, { besoin: string; qui: string }>> = {
+  photographe: { besoin: 'les hôtes Airbnb que j’accompagne me demandent souvent qui appeler pour refaire leurs photos', qui: 'un photographe' },
+  menage: { besoin: 'trouver une équipe de ménage fiable est le premier casse-tête des hôtes que j’accompagne', qui: 'une équipe de ménage' },
+  depannage: { besoin: 'les hôtes que j’accompagne ne savent pas quel artisan appeler quand une panne tombe la veille d’une arrivée', qui: 'un dépanneur' },
+}
+
+/**
+ * Réponse écrite d'après tout l'échange, gardée en base (migration 229).
+ * Texte vide = il ne faut pas répondre, le conseil dit pourquoi.
+ */
+export interface PropositionEcrite { objet: string; texte: string; conseil: string | null; ecrit_le: string }
+
+/** La réponse écrite, seulement si aucun message n'est arrivé ou parti depuis. */
+export function propositionEcrite(p: unknown, dernierMessage: string | null | undefined): PropositionEcrite | null {
+  const x = p as Partial<PropositionEcrite> | null
+  if (!x || typeof x.texte !== 'string' || typeof x.objet !== 'string' || typeof x.ecrit_le !== 'string') return null
+  const le = new Date(x.ecrit_le).getTime()
+  if (!Number.isFinite(le) || (dernierMessage && new Date(dernierMessage).getTime() > le)) return null
+  return { objet: x.objet, texte: x.texte, conseil: x.conseil ?? null, ecrit_le: x.ecrit_le }
+}
+
+export type SensReponse = 'stop' | 'prix' | 'question' | 'oui' | 'plus_tard' | 'non' | 'inconnu'
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
@@ -23,7 +45,8 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 export function sensReponse(texte: string | null | undefined): SensReponse {
   const t = fold(texte ?? '').replace(/\s+/g, ' ').trim()
   if (!t) return 'inconnu'
-  if (/\b(pas interess|non merci|ne suis pas|ne sommes pas|aucun interet|pas pour moi|pas besoin)/.test(t)) return 'non'
+  if (classifyReply(texte ?? '') === 'stop') return 'stop'
+  if (/\b(pas interess|non merci|ne suis pas|ne sommes pas|aucun interet|pas pour moi|pas (vraiment |forcement )?besoin|ne m.? ?int?e?ress?e? pas|pas donner suite)/.test(t)) return 'non'
   if (/\b(prix|tarif|combien|cout|payant|gratuit|abonnement|commission|€|euros?)\b/.test(t)) return 'prix'
   if (/\b(plus tard|pas le temps|rappel|en ce moment|actuellement|janvier|fevrier|printemps|apres les fetes|debut d.annee|l.an prochain)/.test(t)) return 'plus_tard'
   if (/\b(pourquoi pas|avec plaisir|volontiers|je veux bien|d.accord|ca m.interesse)\b/.test(t)) return 'oui'
@@ -33,6 +56,7 @@ export function sensReponse(texte: string | null | undefined): SensReponse {
 }
 
 export const SENS_LABEL: Record<SensReponse, string> = {
+  stop: 'Ne plus écrire',
   prix: 'Demande le prix',
   question: 'Pose une question',
   oui: 'Plutôt partant',
@@ -58,6 +82,9 @@ export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: st
   const lien = INSCRIPTION[i.audience] ?? SITE
   const aVille = i.ville ? ` à ${i.ville}` : ''
   const objet = i.objet ? (/^re\s*:/i.test(i.objet) ? i.objet : `Re: ${i.objet}`) : 'Votre fiche sur Guidhôte'
+  const ctx = CONTEXTE[i.audience]
+  const rappelContexte = ctx ? `Je vous ai écrit parce que ${ctx.besoin}.` : 'Je vous ai écrit parce que j’accompagne des hôtes en location courte durée.'
+  const concept = `${rappelContexte} J'ai donc créé Guidhôte : un hôte qui cherche ${ctx?.qui ?? 'un pro'}${aVille} y décrit son besoin, et vous contacte en direct. Il n'y a aucune commission, vous fixez vos tarifs.`
   const tard = (i.joursDepuisReponse ?? 0) > 7
   const excuse = tard ? 'Pardon pour le délai de ma réponse. ' : ''
   // La signature de la boîte s'ajoute à l'envoi
@@ -66,16 +93,28 @@ export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: st
   let corps: string
   let conseil: string
   switch (sens) {
+    case 'stop':
+      return { sens, objet, texte: '', conseil: 'Il demande de ne plus recevoir d’e-mails : ne réponds pas, passe-le en « Désinscrit » dans Prospection.' }
     case 'prix':
       corps = `${excuse}Merci pour votre réponse. Pour le prix, c'est simple : ${OFFRE}\n\nIl n'y a aucune commission : les hôtes vous contactent en direct et vous fixez vos tarifs.\n\nLe lien pour créer la fiche : ${lien}\n\nSi vous préférez, je peux aussi vous appeler cinq minutes pour vous montrer une fiche. Quel moment vous arrange ?`
       conseil = 'Il demande le prix : réponds vite et simplement, puis propose un appel.'
       break
     case 'question':
-      corps = `${excuse}Merci pour votre message et votre question.\n\n[Réponds ici à sa question en une ou deux phrases.]\n\nPour faire court : Guidhôte aide les hôtes de location courte durée${aVille} à trouver des pros de confiance. Votre fiche vous sert de vitrine, les hôtes vous contactent en direct, sans commission. ${OFFRE}\n\nLe lien pour créer la fiche : ${lien}\n\nLe plus simple serait peut-être d'en parler cinq minutes au téléphone. Quel moment vous arrange ?`
-      conseil = 'Il pose une question : réponds-y d’abord (ligne entre crochets), puis propose un appel.'
+      corps = `${excuse}Merci pour votre message.
+
+${concept}
+
+${OFFRE}
+
+Le lien pour créer la fiche : ${lien}
+
+Si vous préférez en parler, je peux vous appeler cinq minutes. Quel moment vous arrange ?`
+      conseil = 'Il pose une question : vérifie que ce texte y répond bien.'
       break
     case 'oui':
-      corps = `${excuse}Merci, avec plaisir. Voici le lien pour créer votre fiche, cela prend deux minutes : ${lien}\n\n${OFFRE}\n\nUne fois la fiche en ligne, dites-le-moi : je la relis avec vous pour qu'elle donne envie aux hôtes${aVille}.`
+      corps = `${excuse}Merci pour votre réponse. ${concept}
+
+Voici le lien pour créer votre fiche, cela prend deux minutes : ${lien}\n\n${OFFRE}\n\nUne fois la fiche en ligne, dites-le-moi : je la relis avec vous pour qu'elle donne envie aux hôtes${aVille}.`
       conseil = 'Il est partant : envoie le lien tout de suite. Ou passe-le en « Intéressé » : la séquence « de l’intérêt à la fiche » lui enverra le lien automatiquement si elle est active.'
       break
     case 'plus_tard':
@@ -87,8 +126,16 @@ export function proposerRelance(i: RelanceInput): { sens: SensReponse; objet: st
       conseil = 'Refus poli : un merci court suffit, puis passe-le en « Pas intéressé ».'
       break
     default:
-      corps = `${excuse}Merci pour votre réponse.\n\n[Réagis ici à ce qu'il t'a écrit.]\n\nPour rappel, votre fiche sur Guidhôte vous sert de vitrine auprès des hôtes${aVille}, qui vous contactent en direct, sans commission. ${OFFRE}\n\nLe lien : ${lien}\n\nVoulez-vous qu'on en parle cinq minutes au téléphone ?`
-      conseil = 'Le texte de sa réponse n’a pas encore été relu par l’app : ouvre-la dans ta boîte, puis adapte la ligne entre crochets.'
+      corps = `${excuse}Merci pour votre réponse.
+
+${concept}
+
+${OFFRE}
+
+Le lien pour créer la fiche : ${lien}
+
+Voulez-vous qu'on en parle cinq minutes au téléphone ?`
+      conseil = 'Texte général : relis sa réponse et vérifie que celle-ci convient.'
   }
   return { sens, objet, texte: `${bonjour}\n\n${corps}\n\n${fin}`, conseil }
 }

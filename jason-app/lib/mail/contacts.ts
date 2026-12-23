@@ -16,6 +16,8 @@ export interface WhoTag {
   replySubject?: string | null
   lastContactedAt?: string | null
   myReplyAt?: string | null
+  /** Date d'un avis « ne pas répondre » (proposition écrite au texte vide) */
+  sansReponse?: string | null
 }
 
 const METIER: Record<string, string> = { photographe: 'Photographe', menage: 'Ménage', depannage: 'Dépannage', hote: 'Hôte', autre: 'Contact' }
@@ -58,6 +60,11 @@ export async function whoIs(db: SupabaseClient, emails: string[]): Promise<Recor
       contactId: r.id, stage: r.stage, audience: r.audience, prenom: r.prenom, ville: r.ville,
       replySubject: r.reply_subject ?? null, lastContactedAt: r.last_contacted_at, myReplyAt: r.my_reply_at ?? null,
     }
+  }
+  // Avis « ne pas répondre » (migration 229 ; sans elle, rien)
+  const avis = await db.from('outreach_contacts').select('email_norm, proposition').in('email_norm', list).not('proposition', 'is', null)
+  for (const r of (avis.data ?? []) as Array<{ email_norm: string; proposition: { texte?: string; ecrit_le?: string } }>) {
+    if (r.proposition?.texte === '' && out[r.email_norm]) out[r.email_norm].sansReponse = r.proposition.ecrit_le ?? null
   }
   return out
 }

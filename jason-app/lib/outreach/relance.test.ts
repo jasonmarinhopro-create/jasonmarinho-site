@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { etatEchange, proposerRappel, sensReponse, proposerRelance, lienGmail } from './relance'
+import { etatEchange, proposerRappel, sensReponse, proposerRelance, lienGmail, propositionEcrite } from './relance'
 
 describe('sensReponse', () => {
   it.each([
@@ -10,6 +10,10 @@ describe('sensReponse', () => {
     ['Comment ça marche exactement ?', 'question'],
     ['Oui pourquoi pas', 'oui'],
     ['Bien reçu', 'inconnu'],
+    ["Bonsoir, ca ne m intresse pas", 'non'],
+    ["On a pas forcément besoin de ça", 'non'],
+    ["Votre annuaire ne m'intéresse pas", 'non'],
+    ["Merci d'arrêter de m'écrire", 'stop'],
     ['', 'inconnu'],
   ])('%s', (t, sens) => { expect(sensReponse(t)).toBe(sens) })
 })
@@ -69,5 +73,28 @@ describe('etatEchange', () => {
     expect(etatEchange({ last_reply_at: '2026-12-10T09:00:00Z', my_reply_at: '2026-12-16T09:00:00Z' }, now)).toBe('rappel')
     expect(etatEchange({ last_reply_at: '2026-12-01T09:00:00Z', my_reply_at: '2026-12-05T09:00:00Z', rappel_at: '2026-12-15T09:00:00Z' }, now)).toBe('attente')
     expect(etatEchange({ last_reply_at: '2026-12-01T09:00:00Z', my_reply_at: '2026-12-05T09:00:00Z', rappel_at: '2026-12-10T09:00:00Z' }, now)).toBe('sans_nouvelles')
+  })
+})
+
+describe('textes proposés', () => {
+  const base = { prenom: null, ville: 'Lyon', objet: 'x', joursDepuisReponse: 0 }
+  it('jamais de ligne à compléter, et le premier e-mail est rappelé', () => {
+    for (const audience of ['photographe', 'menage', 'depannage'] as const) for (const texteReponse of ['', 'Oui', 'Comment ça marche ?', 'Bien reçu', 'Quel prix ?', 'non merci']) {
+      expect(proposerRelance({ ...base, audience, texteReponse }).texte).not.toMatch(/[[\]]/)
+    }
+    expect(proposerRelance({ ...base, audience: 'photographe', texteReponse: 'Bien reçu' }).texte).toContain('refaire leurs photos')
+  })
+  it('rien à envoyer à qui demande de ne plus écrire', () => {
+    expect(proposerRelance({ ...base, audience: 'menage', texteReponse: "Arrêtez de m'écrire" }).texte).toBe('')
+  })
+})
+
+describe('propositionEcrite', () => {
+  const p = { objet: 'Re: x', texte: 'Bonjour', conseil: null, ecrit_le: '2026-12-22T22:00:00.000Z' }
+  it('gardée tant que rien n’est arrivé depuis', () => { expect(propositionEcrite(p, '2026-12-22T09:00:00+00:00')?.texte).toBe('Bonjour') })
+  it('périmée après un message plus récent, ou mal formée', () => {
+    expect(propositionEcrite(p, '2026-12-23T09:00:00Z')).toBeNull()
+    expect(propositionEcrite(null, null)).toBeNull()
+    expect(propositionEcrite({ texte: 'a' }, null)).toBeNull()
   })
 })

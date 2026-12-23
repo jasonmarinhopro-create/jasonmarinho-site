@@ -119,7 +119,7 @@ export function buildConversations(input: EnvMsg[], mineList: string[]): Convers
 
 export type ViewKey = 'repondre' | 'relancer' | 'attente' | 'tous' | 'pros' | 'membres' | 'liens' | 'auto' | 'suivis' | 'envoyes'
 
-export interface WhoLite { kind: 'pro' | 'membre' | 'lien' | 'inscrit' | 'partenaire'; myReplyAt?: string | null; stage?: string }
+export interface WhoLite { kind: 'pro' | 'membre' | 'lien' | 'inscrit' | 'partenaire'; myReplyAt?: string | null; stage?: string; sansReponse?: string | null }
 
 /** Étapes où il n'y a plus rien à relancer ni à répondre d'urgence. */
 const CLOS = ['pas_interesse', 'desinscrit', 'invalide']
@@ -166,6 +166,7 @@ export function inView(c: Conversation, view: ViewKey, who?: WhoLite, now = Date
 /** Une réponse déjà rédigée attend dans cette conversation (seulement les pros de la prospection qui m'ont écrit). */
 export function propositionPrete(c: Conversation, who?: WhoLite, now = Date.now()): 'reponse' | 'relance' | null {
   if (who?.kind !== 'pro' || !['a_repondu', 'interesse'].includes(who.stage ?? '')) return null
+  if (who.sansReponse && (!c.lastDate || new Date(c.lastDate) <= new Date(who.sansReponse))) return null
   return aRepondre(c, who) ? 'reponse' : inView(c, 'relancer', who, now) ? 'relance' : null
 }
 

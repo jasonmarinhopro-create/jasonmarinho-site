@@ -698,4 +698,5 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 
 - **Trois blocs séparés** (classement, liste, conversation), 6 px entre eux, en-tête d'une seule ligne (titre, résumé, recherche, Écrire). Alertes, Gmail et place des boîtes sont en bas de page.
 - **Une seule étiquette par ligne** dans la liste (brouillon, réponse prête ou à répondre) ; le reste en texte gris. Les actions rares d'une conversation sont dans le menu « ⋮ ».
+- **Retours du 23/12/2026** : fil et pied de page à 940 px, texte à 15 px ; aucune barre de défilement visible dans les colonnes et pas de trait vert sur la ligne ouverte (`.mails-col`, `rowOn`). Réponses proposées : voir « Réponse écrite » dans `prospection.md`.
 - **La réponse s'écrit à la suite de la conversation** (`Composer` dans le fil, `data-defile`) : jamais une fenêtre à part avec son propre défilement. La zone de texte grandit seule, largeur de lecture 760 px au plus.

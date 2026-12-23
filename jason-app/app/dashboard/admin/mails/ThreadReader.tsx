@@ -147,8 +147,13 @@ export default function ThreadReader({ conv, o, opening, error, slots, toAnswer,
 
       {o && !composer && (
         <footer style={s.foot}>
-          <div style={{ maxWidth: 760, margin: '0 auto' }}>
-            {o.proposition ? (
+          <div style={{ maxWidth: 940, margin: '0 auto' }}>
+            {o.proposition?.genre === 'aucune' ? (
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)', flex: '1 1 260px' }}><b style={{ color: 'var(--text)' }}>Pas de réponse à envoyer.</b> {o.proposition.conseil}</span>
+                <button type="button" onClick={onReply} style={s.btn}><ArrowBendUpLeft size={16} weight="bold" />Écrire quand même</button>
+              </div>
+            ) : o.proposition ? (
               <>
                 <div style={{ display: 'flex', gap: 8, fontSize: 13, lineHeight: 1.45, color: 'var(--text-2)' }}>
                   <Lightning size={15} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 2 }} />

@@ -22,6 +22,9 @@ export const CSS = `
 /* Trois blocs bien séparés (Jason, 22/12/2026 : « j'arrive pas à voir la différence entre les blocs ») */
 .mails-grid{display:grid;grid-template-columns:212px minmax(0,340px) minmax(0,1fr);gap:6px;height:calc(100dvh - 146px);min-height:520px}
 .mails-col.jm-block{min-width:0;min-height:0;padding:0;overflow:hidden}
+/* Pas de barre de défilement ni de trait vert (Jason, 22/12/2026) : on défile à la molette ou au doigt */
+.mails-col,.mails-col *{scrollbar-width:none}
+.mails-col::-webkit-scrollbar,.mails-col *::-webkit-scrollbar{display:none}
 .mails-top.jm-block{padding:10px 12px 10px 20px}
 .mails-menu>button:hover{background:var(--bg)!important}
 .mails-col.mails-boxes{padding:10px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
@@ -65,7 +68,7 @@ export const s: Record<string, CSSProperties> = {
   head: { flexShrink: 0, padding: '14px 20px 12px', borderBottom: '1px solid var(--line-soft)' },
   flow: { position: 'relative', flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 16px 16px', background: 'var(--bg)' },
   // Largeur de lecture : les lignes ne s'étirent pas sur un grand écran
-  fil: { maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 8 },
+  fil: { maxWidth: 940, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 8 },
   reponse: { border: '1.5px solid var(--accent-text)', borderRadius: 16, background: 'var(--panel-bg, #fff)', marginTop: 8, boxShadow: '0 8px 24px rgba(0,0,0,.10)' },
   repTete: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 10px 10px 16px' },
   menu: { position: 'absolute', right: 0, top: 'calc(100% + 4px)', zIndex: 5, minWidth: 220, padding: 6, borderRadius: 14, background: 'var(--floating-surface, var(--panel-bg))', border: '1px solid var(--floating-border, var(--line-soft))', boxShadow: '0 12px 32px rgba(0,0,0,.18)', display: 'flex', flexDirection: 'column', gap: 1 },
@@ -79,7 +82,7 @@ export const s: Record<string, CSSProperties> = {
   older: { alignSelf: 'center', ...chipBase, background: 'var(--panel-bg, #fff)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
   foot: { flexShrink: 0, borderTop: '1px solid var(--line-soft)', padding: '12px 16px', background: 'var(--panel-bg, #fff)' },
   fakeInput: { flex: '1 1 150px', minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, padding: '11px 16px', borderRadius: 999, border: '1px solid var(--accent-border)', background: 'var(--bg)', color: 'var(--text-3)', fontSize: 14, fontFamily: 'inherit', cursor: 'text', textAlign: 'left' },
-  text: { whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.6, color: 'var(--text)', overflowWrap: 'anywhere' },
+  text: { whiteSpace: 'pre-wrap', fontSize: 15, lineHeight: 1.65, color: 'var(--text)', overflowWrap: 'anywhere' },
   h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 24, lineHeight: 1.15, color: 'var(--text)' },
   sub: { margin: 0, fontSize: 13.5, color: 'var(--text-2)' },
   top: { display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'space-between', alignItems: 'flex-start' },
@@ -104,7 +107,7 @@ export const s: Record<string, CSSProperties> = {
   dot: { width: 8, height: 8, borderRadius: '50%', display: 'inline-block', marginRight: 8, flexShrink: 0 },
   select: { padding: '7px 10px', borderRadius: 10, border: '1px solid var(--line-soft)', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, background: 'var(--bg)', color: 'var(--text-2)' },
   row: { display: 'flex', gap: 12, padding: '14px 16px', width: '100%', background: 'transparent', border: 'none', boxShadow: 'inset 0 -1px 0 var(--line-soft)', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', color: 'var(--text)' },
-  rowOn: { background: 'var(--accent-bg)', boxShadow: 'inset 3px 0 0 var(--accent-text), inset 0 -1px 0 var(--line-soft)' },
+  rowOn: { background: 'var(--accent-bg)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' },
   av: { width: 36, height: 36, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', color: '#fff', fontWeight: 800, fontSize: 13.5 },
   r1: { display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 14 },
   r2: { display: 'block', fontSize: 13.5, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
