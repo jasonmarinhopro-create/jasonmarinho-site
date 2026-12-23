@@ -10,7 +10,7 @@ updatedAt: "2026-12-23"
 
 **Mes voyageurs** regroupe tous tes voyageurs, avec leurs séjours, leurs contrats et leurs paiements. Quand quelqu'un revient, tu retrouves tout en un clic : c'est la base de la réservation directe.
 
-En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone. Tu choisis la nationalité directement là, et la ligne disparaît.
+En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone. Tu choisis la nationalité directement là, et la ligne disparaît. Si tu ne peux pas agir (un voyageur Airbnb sans e-mail ni téléphone, par exemple), clique sur **Je ne peux pas**, ou sur **C'est fait** si tu t'en es déjà occupé : la ligne ne revient pas. Un voyageur sans contact n'est signalé qu'avant et pendant son séjour.
 
 En dessous, tes voyageurs sont rangés par séjour : sur place, arrivent bientôt, déjà venus, sans séjour. Tu les affiches en **Liste**, en **Cartes** ou en **Tableau**, et l'app retient ton choix sur cet appareil. Clique sur un voyageur pour voir ses contacts, ses séjours et ta note, le modifier ou le supprimer.
 

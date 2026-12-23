@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { syncDeclarationsForVoyageur } from '@/lib/declarations/sync'
+import type { ARegler, ReglerKey } from '@/lib/voyageurs/carnet'
 import { findReports } from '@/lib/securite/lookup'
 import { isPositive, voyageurIdentifiers } from '@/lib/securite/identifiers'
 
@@ -122,6 +123,26 @@ export async function updateVoyageur(id: string, data: VoyageurData): Promise<{ 
   if (data.nationalite) await syncDeclarations(supabase, session.user.id, id)
   revalidatePath('/dashboard/voyageurs')
   revalidatePath(`/dashboard/voyageurs/${id}`)
+  return {}
+}
+
+/** « C'est fait » / « Je ne peux pas vérifier » dans « À régler ». null remet la ligne. */
+export async function setARegler(id: string, key: ReglerKey, value: string | null): Promise<{ error?: string }> {
+  const { supabase, session } = await getSession()
+  if (!session) return { error: 'Non authentifié.' }
+  if (!['contact', 'nationalite', 'signale'].includes(key)) return { error: 'Demande invalide.' }
+
+  const { data: row, error: readErr } = await supabase
+    .from('voyageurs').select('a_regler').eq('id', id).eq('user_id', session.user.id).single()
+  if (readErr || !row) return { error: 'Voyageur introuvable.' }
+  const next = { ...((row.a_regler ?? {}) as ARegler) }
+  if (value) next[key] = value.slice(0, 300)
+  else delete next[key]
+
+  const { error } = await supabase
+    .from('voyageurs').update({ a_regler: next }).eq('id', id).eq('user_id', session.user.id)
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/voyageurs')
   return {}
 }
 

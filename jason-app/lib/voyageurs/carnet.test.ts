@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupByMoment, missingNationality, momentOf, regulars, searchVoyageurs, sortVoyageurs, statusOf, whenLabel, type Voyageur } from './carnet'
+import { flagSeen, todoContact, todoFlagged, todoNationality, groupByMoment, missingNationality, momentOf, regulars, searchVoyageurs, sortVoyageurs, statusOf, whenLabel, type Voyageur } from './carnet'
 
 const T = '2026-12-23'
 const sj = (a: string, d: string, montant: number | null = 100) => ({ id: a, logement: 'Studio', date_arrivee: a, date_depart: d, montant })
@@ -25,6 +25,22 @@ describe('moment du séjour', () => {
     expect(whenLabel([sj('2026-12-28', '2026-12-29')], T)).toEqual({ main: 'Arrive lun. 28 déc.', sub: 'Studio · 1 nuit' })
     expect(whenLabel([sj('2025-07-02', '2025-07-05')], T).main).toBe('Séjour en juillet 2025')
     expect(whenLabel([], T).main).toBe('Pas encore de séjour')
+  })
+})
+
+describe('à régler', () => {
+  const next = [sj('2026-12-28', '2026-12-30')]
+  it('sans contact : seulement avant ou pendant le séjour, jamais une fois passé', () => {
+    expect(todoContact(v('a', { sejours: next }), T)).toBe(true)
+    expect(todoContact(v('a', { sejours: [sj('2025-01-01', '2025-01-03')] }), T)).toBe(false)
+    expect(todoContact(v('a', { sejours: next, telephone: '06' }), T)).toBe(false)
+    expect(todoContact(v('a', { sejours: next, aRegler: { contact: 'impossible' } }), T)).toBe(false)
+  })
+  it('nationalité passée, signalement vu puis nouveau motif', () => {
+    expect(todoNationality(v('a', { sejours: next, aRegler: { nationalite: 'inconnue' } }), T)).toBe(false)
+    const f = v('a', { motifs: ['b', 'a'] }), seen = flagSeen(f)
+    expect(todoFlagged({ ...f, aRegler: { signale: seen } })).toBe(false)
+    expect(todoFlagged({ ...f, motifs: ['a', 'b', 'c'], aRegler: { signale: seen } })).toBe(true)
   })
 })
 

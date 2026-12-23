@@ -13,14 +13,15 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { shiftDay } from '@/lib/calendar/stays'
+import { ignoreDeclaration, markDeclarationDone } from '@/lib/declarations/actions'
 import {
-  DEFAULT_FILTERS, FILTERS, SORTS, STATUS_LABEL, fullName, groupByMoment, initials, isFlagged, missingNationality, momentOf, regulars, searchVoyageurs,
-  sortVoyageurs, sourceLabel, statusOf, totalOf, whenLabel, type FilterKey, type SortKey, type Voyageur,
+  DEFAULT_FILTERS, FILTERS, SORTS, STATUS_LABEL, fullName, groupByMoment, initials, missingNationality, momentOf, regulars, searchVoyageurs,
+  sortVoyageurs, sourceLabel, statusOf, totalOf, whenLabel, flagSeen, todoContact, todoFlagged, todoNationality, type ARegler, type FilterKey, type ReglerKey, type SortKey, type Voyageur,
 } from '@/lib/voyageurs/carnet'
 import { CANAL_CSS } from '../calendrier/cal-css'
 import { RESA_CSS } from '../reservations/resa-css'
-import { euros } from '../reservations/resa'
-import { deleteVoyageur, updateVoyageur } from './actions'
+import { euros, frDate } from '../reservations/resa'
+import { deleteVoyageur, setARegler, updateVoyageur } from './actions'
 import NationaliteInput, { natName } from './NationaliteInput'
 import NewsletterCard from './NewsletterCard'
 import VoyageurForm from './VoyageurForm'
@@ -36,15 +37,17 @@ const s = (n: number) => (n > 1 ? 's' : '')
 /** Couleur de la pastille, toujours la même pour une personne */
 const tone = (id: string) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % 3 }
 
+export type DeclTodo = { id: string; voyageur_nom: string; logement_nom: string | null; date_arrivee: string }
+
 interface Props {
   voyageurs: Voyageur[]
   tableReady: boolean
-  declarations?: { count: number; noms: string[] }
+  declarations?: { count: number; items: DeclTodo[] }
   /** 'YYYY-MM-DD' à Paris, calculé côté serveur (évite l'écart serveur / navigateur) */
   today: string
 }
 
-export default function VoyageursView({ voyageurs: fromServer, tableReady, declarations = { count: 0, noms: [] }, today }: Props) {
+export default function VoyageursView({ voyageurs: fromServer, tableReady, declarations = { count: 0, items: [] }, today }: Props) {
   const router = useRouter()
   // Les contrats ont leur propre page : les anciens liens #contrats y mènent
   useEffect(() => {
@@ -62,6 +65,8 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
   const [form, setForm] = useState<{ id: string | null } | null>(null)
   const [nats, setNats] = useState<Record<string, string>>({})
   const [gone, setGone] = useState<string[]>([])
+  const [passed, setPassed] = useState<Record<string, ARegler>>({})
+  const [declGone, setDeclGone] = useState<string[]>([])
   const [error, setError] = useState('')
   const listRef = useRef<HTMLElement>(null)
   const toolsRef = useRef<HTMLDivElement>(null)
@@ -85,7 +90,7 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
   }, [pop])
 
   // Ce que l'hôte vient de faire s'affiche tout de suite, avant le serveur
-  const voyageurs = useMemo(() => fromServer.filter(v => !gone.includes(v.id)).map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)), [fromServer, gone, nats])
+  const voyageurs = useMemo(() => fromServer.filter(v => !gone.includes(v.id)).map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)).map(v => (passed[v.id] ? { ...v, aRegler: { ...v.aRegler, ...passed[v.id] } } : v)), [fromServer, gone, nats, passed])
 
   const openAdd = useCallback(() => { setOpenId(null); setForm({ id: null }) }, [])
   // « Ajouter un voyageur » du bouton + de la barre du bas (?new=1)
@@ -119,6 +124,20 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
     } catch { undo(`La nationalité de ${fullName(v)} n'a pas été enregistrée. Vérifie ta connexion et réessaie.`) }
   }
 
+  /** Passe une ligne de « À régler » ('' la remet) */
+  async function passer(v: Voyageur, key: ReglerKey, value: string) {
+    const before = passed[v.id]?.[key] ?? v.aRegler?.[key] ?? ''
+    const put = (x: string) => setPassed(p => ({ ...p, [v.id]: { ...p[v.id], [key]: x } }))
+    setError(''); put(value)
+    const undo = () => { put(before); setError("Ce n'est pas passé. Vérifie ta connexion et réessaie.") }
+    try { if ((await setARegler(v.id, key, value || null)).error) undo() } catch { undo() }
+  }
+  async function passerDecl(d: DeclTodo, done: boolean) {
+    setError(''); setDeclGone(x => [...x, d.id])
+    const undo = () => { setDeclGone(x => x.filter(i => i !== d.id)); setError(`La déclaration de ${d.voyageur_nom} n'a pas été mise à jour. Réessaie.`) }
+    try { if ((await (done ? markDeclarationDone(d.id) : ignoreDeclaration(d.id))).error) undo() } catch { undo() }
+  }
+
   async function remove(v: Voyageur) {
     const n = v.sejours.length
     if (!(await confirm({
@@ -145,10 +164,12 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
 
   const isNew = voyageurs.length === 0
   const best = regulars(voyageurs)
-  const noNat = sortVoyageurs(voyageurs.filter(v => missingNationality(v, today)), 'sejour', today)
-  const flagged = voyageurs.filter(isFlagged)
-  const noContact = voyageurs.filter(v => !v.email && !v.telephone)
-  const hasTodo = declarations.count > 0 || noNat.length > 0 || flagged.length > 0 || noContact.length > 0
+  const decls = declarations.items.filter(d => !declGone.includes(d.id))
+  const declCount = declarations.count - (declarations.items.length - decls.length)
+  const noNat = sortVoyageurs(voyageurs.filter(v => todoNationality(v, today)), 'sejour', today)
+  const flagged = voyageurs.filter(todoFlagged)
+  const noContact = sortVoyageurs(voyageurs.filter(v => todoContact(v, today)), 'sejour', today)
+  const hasTodo = declCount > 0 || noNat.length > 0 || flagged.length > 0 || noContact.length > 0
   const opened = openId ? voyageurs.find(v => v.id === openId) ?? null : null
   const editing = form?.id ? voyageurs.find(v => v.id === form.id) ?? null : null
   const shown = matching.slice(0, limit)
@@ -192,24 +213,31 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
         ) : hasTodo && (
           <section className="jr-c">
             <div className="jc-lab">À régler</div>
-            {declarations.count > 0 && (
-              <div className="jc-row"><span className="jc-ic w"><IdentificationCard size={16} /></span>
-                <span className="jc-x">{declarations.count} déclaration{s(declarations.count)} à faire{declarations.noms.length > 0 && <small>{declarations.noms.slice(0, 2).join(declarations.count > 2 ? ', ' : ' et ')}{declarations.count > 2 && ` et ${declarations.count - Math.min(2, declarations.noms.length)} autre${s(declarations.count - Math.min(2, declarations.noms.length))}`}</small>}</span>
-                <Link className="jc-b" href="/dashboard/voyageurs/declarations" aria-label="Ouvrir les déclarations">Ouvrir</Link></div>
-            )}
+            {decls.slice(0, 3).map(d => (
+              <div className="jc-row" key={d.id}><span className="jc-ic w"><IdentificationCard size={16} /></span>
+                <span className="jc-x">Déclaration de {d.voyageur_nom}<small>{[d.logement_nom, `arrivée le ${frDate(d.date_arrivee)}`].filter(Boolean).join(' · ')}</small>
+                  <Passer onDone={() => void passerDecl(d, true)} onSkip={() => void passerDecl(d, false)} skip="Je ne peux pas" /></span>
+                <Link className="jc-b" href="/dashboard/voyageurs/declarations" aria-label={`Ouvrir la déclaration de ${d.voyageur_nom}`}>Ouvrir</Link></div>
+            ))}
+            {declCount > 3 && <Link className="jc-lnk" href="/dashboard/voyageurs/declarations">Voir les {declCount} déclarations</Link>}
             {noNat.slice(0, 3).map(v => (
-              <div className="jc-row" key={v.id}><span className="jc-ic w"><Globe size={16} /></span><span className="jc-x">Nationalité de {fullName(v)}<small>{lower(whenLabel(v.sejours, today).main)}</small></span>
+              <div className="jc-row" key={v.id}><span className="jc-ic w"><Globe size={16} /></span><span className="jc-x">Nationalité de {fullName(v)}<small>{lower(whenLabel(v.sejours, today).main)}</small>
+                <Passer onSkip={() => void passer(v, 'nationalite', 'inconnue')} skip="Je ne la connais pas" /></span>
                 <NationaliteInput className="jv-nat" value={null} ariaLabel={`Nationalité de ${fullName(v)}`} onChange={c => { if (c) void saveNat(v, c) }} /></div>
             ))}
-            {noNat.length > 3 && <button type="button" className="jc-lnk" onClick={() => showFilter('sans-nationalite')}>Voir les {noNat.length} nationalités manquantes</button>}
-            {flagged.length > 0 && (
-              <div className="jc-row"><span className="jc-ic r"><Warning size={16} /></span><span className="jc-x">{flagged.length === 1 ? fullName(flagged[0]) : `${flagged.length} voyageurs signalés`}<small>{flagged.length === 1 ? "signalé par d'autres hôtes" : "par d'autres hôtes"}</small></span>
-                <button type="button" className="jc-b" onClick={() => (flagged.length === 1 ? setOpenId(flagged[0].id) : showFilter('signales'))}>Voir</button></div>
-            )}
-            {noContact.length > 0 && (
-              <div className="jc-row"><span className="jc-ic"><AddressBook size={16} /></span><span className="jc-x">{noContact.length === 1 ? fullName(noContact[0]) : `${noContact.length} voyageurs sans contact`}<small>ni e-mail ni téléphone : impossible à vérifier</small></span>
-                <button type="button" className="jc-b" onClick={() => (noContact.length === 1 ? setForm({ id: noContact[0].id }) : showFilter('sans-contact'))}>Compléter</button></div>
-            )}
+            {noNat.length > 3 && <button type="button" className="jc-lnk" onClick={() => showFilter('sans-nationalite')}>Voir les nationalités manquantes ({noNat.length})</button>}
+            {flagged.slice(0, 3).map(v => (
+              <div className="jc-row" key={v.id}><span className="jc-ic r"><Warning size={16} /></span><span className="jc-x">{fullName(v)}<small>signalé par d&apos;autres hôtes</small>
+                <Passer onSkip={() => void passer(v, 'signale', flagSeen(v))} skip="J'ai vu" /></span>
+                <button type="button" className="jc-b" onClick={() => setOpenId(v.id)}>Voir</button></div>
+            ))}
+            {flagged.length > 3 && <button type="button" className="jc-lnk" onClick={() => showFilter('signales')}>Voir les signalés ({flagged.length})</button>}
+            {noContact.slice(0, 3).map(v => (
+              <div className="jc-row" key={v.id}><span className="jc-ic"><AddressBook size={16} /></span><span className="jc-x">Vérifier {fullName(v)}<small>ni e-mail ni téléphone · {lower(whenLabel(v.sejours, today).main)}</small>
+                <Passer onDone={() => void passer(v, 'contact', 'fait')} onSkip={() => void passer(v, 'contact', 'impossible')} skip="Je ne peux pas" /></span>
+                <button type="button" className="jc-b" onClick={() => setForm({ id: v.id })}>Compléter</button></div>
+            ))}
+            {noContact.length > 3 && <button type="button" className="jc-lnk" onClick={() => showFilter('sans-contact')}>Voir les voyageurs sans contact ({noContact.length})</button>}
           </section>
         )}
       </div>
@@ -283,7 +311,7 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
 
       {opened && !form && (
         <VoyageurSheet v={opened} today={today} tone={tone(opened.id)} onClose={closeSheet}
-          onEdit={() => setForm({ id: opened.id })} onDelete={() => void remove(opened)} onNat={c => void saveNat(opened, c)} />
+          onEdit={() => setForm({ id: opened.id })} onDelete={() => void remove(opened)} onNat={c => void saveNat(opened, c)} onRemettre={k => void passer(opened, k, '')} />
       )}
       {form && (!form.id || editing) && <VoyageurForm key={form.id ?? 'new'} target={editing} onClose={closeForm} />}
     </div>
@@ -291,6 +319,15 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
 }
 
 const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+/** Sortir une ligne de « À régler » sans la remplir */
+function Passer({ onDone, onSkip, skip }: { onDone?: () => void; onSkip: () => void; skip: string }) {
+  return (
+    <span className="jv-do">
+      {onDone && <button type="button" onClick={onDone}><Check size={12} weight="bold" />C&apos;est fait</button>}
+      <button type="button" onClick={onSkip}>{skip}</button>
+    </span>
+  )
+}
 function Pips({ n }: { n: number }) {
   return <span className="jv-pips" aria-hidden>{Array.from({ length: Math.min(n, 6) }, (_, i) => <i key={i} />)}</span>
 }

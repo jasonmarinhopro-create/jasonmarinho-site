@@ -13,7 +13,11 @@ export type Voyageur = {
   sejours: CarnetSejour[]
   /** Motifs des signalements validés (vide = jamais signalé) */
   motifs: string[]
+  /** Ce que l'hôte a passé dans « À régler » (colonne a_regler) */
+  aRegler?: ARegler
 }
+export type ReglerKey = 'contact' | 'nationalite' | 'signale'
+export type ARegler = Partial<Record<ReglerKey, string>>
 
 export const fullName = (v: Pick<Voyageur, 'prenom' | 'nom'>) => `${v.prenom} ${v.nom}`.trim()
 export const initials = (v: Pick<Voyageur, 'prenom' | 'nom'>) => `${v.prenom.trim()[0] ?? ''}${v.nom.trim()[0] ?? ''}`.toUpperCase()
@@ -57,6 +61,13 @@ export function whenLabel(sejours: CarnetSejour[], today: string): { main: strin
 /** Séjour en cours ou à venir mais nationalité inconnue : aucune déclaration ne peut être créée */
 export const missingNationality = (v: Voyageur, today: string) => !v.nationalite && v.sejours.some(x => x.date_depart >= today)
 export const isFlagged = (v: Voyageur) => v.motifs.length > 0
+
+// « À régler » : une ligne passée ne revient pas, sauf un nouveau motif de signalement
+export const flagSeen = (v: Voyageur) => `vu:${[...v.motifs].sort().join(',')}`
+export const todoNationality = (v: Voyageur, today: string) => missingNationality(v, today) && !v.aRegler?.nationalite
+export const todoFlagged = (v: Voyageur) => isFlagged(v) && v.aRegler?.signale !== flagSeen(v)
+/** Vérifier quelqu'un ne sert qu'avant ou pendant son séjour : un voyageur déjà reparti n'est plus demandé */
+export const todoContact = (v: Voyageur, today: string) => !v.email && !v.telephone && !v.aRegler?.contact && v.sejours.some(x => x.date_depart >= today)
 
 // Un seul statut par voyageur, par ordre d'importance
 export type Status = 'signale' | 'bloque' | 'fidele' | 'recurrent'

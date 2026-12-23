@@ -3,7 +3,7 @@ export const RESA_CSS = `
 .jr{padding:20px var(--dash-page-px) 48px;display:flex;flex-direction:column;gap:10px;color:var(--text);font-size:14px;line-height:1.5}
 .jr-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .jr-c{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;padding:20px;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
-.jr-hero{position:relative;overflow:hidden;color:#fff;border:none;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:radial-gradient(120% 90% at 100% 0,rgba(255,213,107,.26),transparent 55%),linear-gradient(155deg,#0A5A4A,#004C3F 45%,#00261F)}
+.jr-hero{position:relative;overflow:hidden;overflow:clip;color:#fff;border:none;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:radial-gradient(120% 90% at 100% 0,rgba(255,213,107,.26),transparent 55%),linear-gradient(155deg,#0A5A4A,#004C3F 45%,#00261F)}
 .jr-hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-200px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02);pointer-events:none}
 .jr-hero>*{position:relative;z-index:1}.jr-hero .k{font-size:13px;color:rgba(255,255,255,.7)}
 .jr-hero h1{font:300 clamp(30px,2.8vw,40px)/1.1 var(--font-fraunces),serif;letter-spacing:-.02em;margin:4px 0 0;color:#fff;overflow-wrap:anywhere}.jr-hero h1 em{color:#FFD56B}

@@ -297,3 +297,5 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - Un clic ouvre le volet (`VoyageurSheet`), puis « Ouvrir la fiche complète » (`[id]`, contrats compris, non refaite). Ajout et modification : `VoyageurForm`, avec le contrôle des signalements avant l'ajout.
 - Compte neuf : « Trois façons de le remplir », dont « Avec une réservation directe » vers Contrats & paiements.
 - Lettre Brevo raccourcie en bas de page, règles dépliables, toujours masquable.
+- **« À régler » se vide toujours (23/12/2026, demande de Jason : « Ricardo Airbnb, j'ai pas son téléphone »)** : chaque ligne a « C'est fait » et / ou « Je ne peux pas » (`voyageurs.a_regler`, migration 233, lue à part ; déclarations : `faite` / `ignoree`). Sans contact : demandé seulement avant ou pendant le séjour. Un signalement vu revient si un nouveau motif arrive.
+- **Visite guidée** : `scrollIntoView` fait défiler l'intérieur d'une carte en `overflow:hidden` (le contenu de la carte verte remontait). Toute carte avec un décor qui dépasse : `overflow:clip` en plus.

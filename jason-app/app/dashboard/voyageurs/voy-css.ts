@@ -14,6 +14,7 @@ export const VOY_CSS = `
 .jr-c .jc-ic.r{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
 .jv-nat input{width:128px;box-sizing:border-box;border:1px solid transparent;border-radius:999px;background:var(--tile-bg);color:var(--accent-text);font:600 13px var(--font-outfit),sans-serif;padding:8px 13px;cursor:pointer}
 .jv-nat input::placeholder{color:var(--accent-text);opacity:1}.jv-nat input:focus{outline:2px solid var(--accent-text);outline-offset:1px;cursor:text}.jc-ev .jv-nat input{background:var(--panel-bg)}
+.jv-do{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px}.jv-do button{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:3px 0;font-size:12.5px;font-weight:600;color:var(--accent-text);cursor:pointer;text-align:left}.jv-do button:hover{text-decoration:underline}
 .jv-srch{display:flex;align-items:center;gap:9px;flex:1 1 260px;min-width:0;background:var(--tile-bg);border-radius:999px;padding:0 6px 0 16px;color:var(--text-3)}
 .jv-srch input{flex:1;min-width:0;border:none;background:none;outline:none;box-shadow:none;padding:11px 0;font:inherit;font-size:16px;color:var(--text)}.jv-srch:focus-within{box-shadow:0 0 0 2px var(--accent-text)}
 .jv-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.jv-chips b{font-weight:500;opacity:.72}
@@ -39,6 +40,7 @@ export const VOY_CSS = `
 .jv-tb .jr-tools{position:relative}
 @media (max-width:1100px){.jv-r{grid-template-columns:42px minmax(0,1.4fr) minmax(0,1.2fr) 84px 78px}.jv-r .jr-mt{display:none}}
 @media (max-width:768px){
+ .jv-do button{padding:7px 0}
  .jv-nat input{width:104px}.jr-hero .jc-acts .jc-cta{padding-left:14px;padding-right:14px}.jv-cn{display:none}
  .jv-tb .jr-tools{width:100%}.jv-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.jv-chips::-webkit-scrollbar{display:none}.jv-chips button{flex:none}
  .jv-r{grid-template-columns:42px minmax(0,1fr) auto;gap:1px 12px;padding:9px 0}.jv-r .jv-av{grid-row:1/3}.jv-r .jv-q{grid-row:1/3;grid-column:3}.jv-r .jv-wh{grid-column:2;font-size:13px;color:var(--text-2)}.jv-r .jv-wh small,.jv-r .jv-sj{display:none}

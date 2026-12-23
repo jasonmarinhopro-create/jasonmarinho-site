@@ -3,13 +3,13 @@
 // Volet d'un voyageur : l'essentiel, puis le bouton vers sa fiche complète.
 import { useEffect } from 'react'
 import Link from 'next/link'
-import { Envelope, Globe, PencilSimple, Phone, Trash, User, X } from '@phosphor-icons/react/dist/ssr'
+import { CheckCircle, Envelope, Globe, PencilSimple, Phone, Trash, User, X } from '@phosphor-icons/react/dist/ssr'
 import { diffDays } from '@/lib/calendar/stays'
-import { fullName, initials, isFlagged, missingNationality, sourceLabel, statusOf, STATUS_LABEL, totalOf, type Voyageur } from '@/lib/voyageurs/carnet'
+import { fullName, initials, isFlagged, missingNationality, sourceLabel, statusOf, STATUS_LABEL, totalOf, type ReglerKey, type Voyageur } from '@/lib/voyageurs/carnet'
 import { euros, frDate } from '../reservations/resa'
 import NationaliteInput, { natName } from './NationaliteInput'
 
-export default function VoyageurSheet({ v, today, tone, onClose, onEdit, onDelete, onNat }: {
+export default function VoyageurSheet({ v, today, tone, onClose, onEdit, onDelete, onNat, onRemettre }: {
   v: Voyageur
   today: string
   tone: number
@@ -17,6 +17,8 @@ export default function VoyageurSheet({ v, today, tone, onClose, onEdit, onDelet
   onEdit: () => void
   onDelete: () => void
   onNat: (code: string) => void
+  /** Remet une ligne passée dans « À régler » */
+  onRemettre: (key: ReglerKey) => void
 }) {
   useEffect(() => {
     // La confirmation de suppression, au-dessus, garde sa propre touche Échap
@@ -52,6 +54,10 @@ export default function VoyageurSheet({ v, today, tone, onClose, onEdit, onDelet
             <div className="jc-row"><span className="jc-ic"><Phone size={16} /></span><span className="jc-x">{v.telephone || <span style={{ color: 'var(--text-3)' }}>Pas de téléphone</span>}</span>
               {v.telephone ? <a className="jc-b" href={`tel:${v.telephone.replace(/\s/g, '')}`}>Appeler</a> : <button type="button" className="jc-b" onClick={onEdit}>Ajouter</button>}</div>
           </div>
+{!v.email && !v.telephone && v.aRegler?.contact && (
+            <div className="jc-row"><span className="jc-ic"><CheckCircle size={16} /></span><span className="jc-x">{v.aRegler.contact === 'fait' ? 'Vérifié par toi' : 'Vérification impossible'}<small>{v.aRegler.contact === 'fait' ? "tu as indiqué que c'est fait" : 'ni e-mail ni téléphone'}</small></span>
+              <button type="button" className="jc-b" onClick={() => onRemettre('contact')}>Remettre à régler</button></div>
+          )}
           {stays.length > 0 && (
             <div>
               <div className="jc-lab" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{stays.length} séjour{stays.length > 1 ? 's' : ''}</span>{stays.length > 1 && total > 0 && <span>{euros(total)} au total</span>}</div>

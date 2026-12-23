@@ -1,7 +1,7 @@
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
-import VoyageursView from './VoyageursView'
-import type { Voyageur } from '@/lib/voyageurs/carnet'
+import VoyageursView, { type DeclTodo } from './VoyageursView'
+import type { ARegler, Voyageur } from '@/lib/voyageurs/carnet'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import OnboardingTour, { VOYAGEURS_STEPS } from '../OnboardingTour'
 import { flaggedVoyageurs } from '@/lib/securite/lookup'
@@ -21,7 +21,7 @@ export default async function VoyageursPage() {
   if (!profile) return null
 
   // Les contrats ont leur page dédiée (/dashboard/contrats).
-  const [voyageursRes, declRes] = await Promise.all([
+  const [voyageursRes, declRes, reglerRes] = await Promise.all([
     supabase
       .from('voyageurs')
       .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, checkin_expected_count, nationalite, updated_at, sejours(id, logement, date_arrivee, date_depart, montant)')
@@ -31,14 +31,16 @@ export default async function VoyageursPage() {
       .is('sejours.annule_at', null)
       .order('updated_at', { ascending: false })
       .limit(500),
-    // Déclarations obligatoires en attente (« À régler » : leur nombre et les premiers noms)
+    // Déclarations obligatoires en attente (« À régler » : leur nombre et les premières)
     supabase
       .from('guest_declarations')
-      .select('voyageur_nom', { count: 'exact' })
+      .select('id, voyageur_nom, logement_nom, date_arrivee', { count: 'exact' })
       .eq('user_id', profile.userId)
       .eq('statut', 'a_faire')
       .order('deadline_at')
-      .limit(2),
+      .limit(20),
+    // À part : tant que la migration 233 manque, la page s'affiche quand même
+    supabase.from('voyageurs').select('id, a_regler').eq('user_id', profile.userId).neq('a_regler', '{}').limit(500),
   ])
   const { data: voyageurs, error } = voyageursRes
 
@@ -51,8 +53,9 @@ export default async function VoyageursPage() {
   // téléphone comparé sous toutes ses formes (06…, +33…). Avant sept. 2026 :
   // numéro comparé tel quel et témoignages positifs comptés comme signalements.
   const flagged = await flaggedVoyageurs(list, t => !isPositive(t))
-  list.forEach(v => { v.motifs = flagged.get(v.id) ?? []; v.sejours = v.sejours ?? [] })
-  const declarations = { count: declRes.count ?? 0, noms: ((declRes.data ?? []) as Array<{ voyageur_nom: string | null }>).map(d => d.voyageur_nom ?? '').filter(Boolean) }
+  const regler = new Map(((reglerRes.data ?? []) as Array<{ id: string; a_regler: ARegler }>).map(r => [r.id, r.a_regler]))
+  list.forEach(v => { v.aRegler = regler.get(v.id) ?? {}; v.motifs = flagged.get(v.id) ?? []; v.sejours = v.sejours ?? [] })
+  const declarations = { count: declRes.count ?? 0, items: (declRes.data ?? []) as DeclTodo[] }
 
   return (
     <>
