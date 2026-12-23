@@ -1,16 +1,16 @@
 // Données de l'espace Formations (calculées côté serveur, page.tsx).
 import type { Signal } from '@/lib/formations/signals'
 
-export type HubTab = 'aujourdhui' | 'catalogue' | 'moi'
+export type HubTab = 'aujourdhui' | 'parcours' | 'catalogue' | 'moi'
 export const HUB_TABS: Array<{ key: HubTab; label: string }> = [
   { key: 'aujourdhui', label: "Aujourd'hui" },
+  { key: 'parcours', label: 'Parcours' },
   { key: 'catalogue', label: 'Formations' },
   { key: 'moi', label: 'Moi' },
 ]
 
-/** Onglet d'après l'adresse. `parcours` (ancien onglet) mène aux formations. */
+/** Onglet d'après l'adresse. */
 export function tabFrom(v: string | null | undefined): HubTab {
-  if (v === 'parcours') return 'catalogue'
   return HUB_TABS.find(t => t.key === v)?.key ?? 'aujourdhui'
 }
 

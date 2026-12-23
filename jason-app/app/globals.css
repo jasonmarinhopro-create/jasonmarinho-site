@@ -1908,14 +1908,13 @@ a { color: inherit; }
      8 px d'elle, avec une encoche ronde autour du « + » (48 px, centré 12 px
      sous le bas de la carte, 6 px d'air). Même forme que la barre de
      sélection du calendrier. Classe .jm-notch pour les prochaines. */
-  html.jm-tabbar-on .fv-sticky, html.jm-tabbar-on .jm-notch {
+  html.jm-tabbar-on .jm-notch {
     left: 16px !important; right: 16px !important; bottom: calc(var(--jm-tabbar-h) + 8px) !important;
     padding: 12px 12px 24px !important; border-radius: 18px !important;
     background: var(--panel-bg, var(--bg)) !important; border: 1px solid var(--panel-border, var(--border)) !important;
     -webkit-mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
     mask: radial-gradient(circle 30.5px at 50% calc(100% + 12px), transparent 30px, #000 30.5px);
   }
-  html.jm-tabbar-on .fv-fiche { padding-bottom: calc(130px + env(safe-area-inset-bottom)) !important; }
 }
 /* Défilement au doigt (29/11/2026, Jason : « l'écran ne veut pas descendre, ou
    avec difficulté ») : overflow-x hidden fait de .dash-main une zone qui

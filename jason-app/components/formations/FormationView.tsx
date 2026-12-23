@@ -26,6 +26,8 @@ import { flatLessons, firstIncomplete, lessonFromParam, percent, quizScore } fro
 import { noteAvecPrix, prixDepuisNote, prixMinimum } from '@/lib/formations/prix-minimum'
 import { couvertureDe } from '@/lib/formations/couvertures'
 import BookCover, { BOOK_CSS } from './BookCover'
+import MarquePages, { MP_CSS } from './MarquePages'
+import { marquePagesDe } from '@/lib/formations/marque-pages'
 import PrixMinimumExercice, { PM_CSS, PRIX_DEPART } from './PrixMinimumExercice'
 import { coverBackground, objectifLabel } from '@/lib/formations/objectifs'
 
@@ -210,7 +212,7 @@ export default function FormationView({
 
   return (
     <div className="fv">
-      <InlineStyle css={CSS + BOOK_CSS + PM_CSS} />
+      <InlineStyle css={CSS + BOOK_CSS + PM_CSS + MP_CSS} />
       {view.kind === 'fiche' && (
         <Fiche
           formation={formation} slug={formationSlug} cover={cover} completed={completed} progress={progress} finished={finished}
@@ -305,6 +307,7 @@ function Fiche(p: {
   const info = useMemo(() => {
     let quiz = 0
     const moduleAction: Record<number, string> = {}
+    const moduleQuiz: Record<number, number> = {}
     let bref: string[] = []
     let firstQuiz: { question: string; options: string[] } | null = null
     f.modules.forEach((m, mi) => m.lessons.forEach((l, li) => {
@@ -312,15 +315,20 @@ function Fiche(p: {
       for (const x of bs) {
         if (x.type === 'quiz') {
           quiz++
+          moduleQuiz[m.id] = (moduleQuiz[m.id] ?? 0) + 1
           if (!firstQuiz && mi === 0 && li === 0) firstQuiz = { question: x.question, options: [x.options.find(o => o.correct)!.text, ...x.options.filter(o => !o.correct).map(o => o.text)].slice(0, 2) }
         }
         if (x.type === 'action') moduleAction[m.id] = x.title
         if (x.type === 'bref' && mi === 0 && li === 0) bref = x.items.slice(0, 3)
       }
     }))
-    return { quiz, moduleAction, bref, firstQuiz: firstQuiz as { question: string; options: string[] } | null }
+    return { quiz, moduleAction, moduleQuiz, bref, firstQuiz: firstQuiz as { question: string; options: string[] } | null }
   }, [f])
   const first = f.modules[0]?.lessons[0]
+  const lecons = f.modules.flatMap(m => m.lessons).map((l, i) => ({
+    id: l.id, titre: l.title, duree: l.duration, numero: i + 1, faite: p.completed.includes(l.id), encours: started && p.resume?.lessonId === l.id,
+  }))
+  const pages = marquePagesDe(p.slug, lecons.map(l => l.id))
 
   const start = () => (p.finished ? p.onLesson(f.modules[0].lessons[0].id) : p.onStart())
   const cta = (
@@ -343,9 +351,10 @@ function Fiche(p: {
                 <BookmarkSimple size={17} weight={p.favorite ? 'fill' : 'bold'} />
               </button>
             </div>
-            <span className="fv-cover-tag">{objectifLabel(p.slug)} · {f.level}</span>
+            <span className="fv-cover-tag">{objectifLabel(p.slug)}<i> · {f.level}</i></span>
             <h1 className="fx-title">{f.title}</h1>
             <p className="fx-lead">{f.description}</p>
+            <p className="fx-mline">{f.duration.replace(/(\d)h(\d)/, '$1 h $2')}, {p.total} leçons, une attestation</p>
             <div className="fx-chips">
               <span><Clock size={14} weight="bold" /> {f.duration}</span>
               <span><BookOpen size={14} weight="bold" /> {p.total} leçons</span>
@@ -393,81 +402,58 @@ function Fiche(p: {
 
       <div className="fx-grid">
         <div className="fx-main">
-          <h1 className="fv-mobile-t">{f.title}</h1>
-
           {p.finished && (
             <button type="button" className="fv-done-banner" onClick={p.onFin}>
               <span className="fv-medal-s"><Trophy size={18} weight="fill" /></span>
-              <span><b>Formation terminée</b><small>{p.score.total > 0 ? `${p.score.good}/${p.score.total} bonnes réponses · ` : ''}Voir le bilan et l&apos;attestation</small></span>
+              <span><b>Formation terminée</b><small>{p.score.total > 0 ? `${p.score.good}/${p.score.total} bonnes réponses. ` : ''}Voir le bilan et l&apos;attestation</small></span>
               <ArrowRight size={16} weight="bold" />
             </button>
           )}
 
-          <section>
+          <section className="fx-box fx-sauras">
             <h2 className="fx-h">Ce que tu sauras faire</h2>
-            <div className="fx-can">
-              {f.objectifs.map((o, i) => (
-                <div key={i} className="fx-can-i" style={{ animationDelay: `${i * 60}ms` }}>
-                  <span className="fx-can-n"><CheckCircle size={20} weight="fill" /></span>
-                  <span>{o}</span>
-                </div>
-              ))}
-            </div>
+            {pages.length > 0
+              ? <MarquePages pages={pages} lecons={lecons} onLecon={p.onLesson} />
+              : <ul className="fx-ul">{f.objectifs.map((o, i) => <li key={i}>{o}</li>)}</ul>}
           </section>
 
-          <section>
-            <h2 className="fx-h">Comment tu vas apprendre</h2>
-            <div className="fx-how">
-              <div><span className="fx-how-ic"><BookOpen size={20} weight="duotone" /></span><b>Lire l&apos;essentiel</b><small>Des leçons courtes qui commencent par « En bref »</small></div>
-              <div><span className="fx-how-ic"><Target size={20} weight="duotone" /></span><b>Vérifier</b><small>{info.quiz > 0 ? `${info.quiz} questions pour ancrer ce que tu lis` : 'Des questions pour ancrer ce que tu lis'}</small></div>
-              <div><span className="fx-how-ic"><Lightning size={20} weight="duotone" /></span><b>Passer à l&apos;action</b><small>{p.actionsTotal > 0 ? `${p.actionsTotal} actions à faire dans l'app` : 'Une action concrète à chaque étape'}</small></div>
-              <div><span className="fx-how-ic"><Certificate size={20} weight="duotone" /></span><b>Ton attestation</b><small>À ton nom, à ajouter à ton profil LinkedIn</small></div>
-            </div>
-          </section>
-
-          <section id="programme" className="fx-anchor">
-            <h2 className="fx-h">Programme <small>{f.modules.length} modules · {p.total} leçons</small></h2>
-            <div className="fx-tl">
-              {f.modules.map(m => {
+          <section id="programme" className="fx-box fx-anchor">
+            <h2 className="fx-h">Programme <small>{p.total} leçons</small></h2>
+            <div className="fx-som">
+              {f.modules.map((m, mi) => {
                 const doneN = m.lessons.filter(l => p.completed.includes(l.id)).length
                 const allDone = doneN === m.lessons.length
                 const isCur = m.id === curModule && !p.finished
-                const isOpen = open === m.id || (open === null && (isCur || (!started && m.id === f.modules[0].id)))
+                const isOpen = open === m.id || (open === null && (isCur || (!started && mi === 0)))
                 const act = info.moduleAction[m.id]
+                const nq = info.moduleQuiz[m.id] ?? 0
                 return (
-                  <div key={m.id} className={`fx-mod${isCur ? ' cur' : ''}${allDone ? ' done' : ''}`}>
-                    <span className="fx-mod-n">{allDone ? <Check size={16} weight="bold" /> : m.id}</span>
-                    <div className="fx-mod-card">
-                      <button type="button" className="fx-mod-h" onClick={() => setOpen(isOpen ? -1 : m.id)} aria-expanded={isOpen}>
-                        <span className="fx-mod-m">
-                          <small className="fx-mod-k">Module {m.id}{isCur ? ' · en cours' : allDone ? ' · terminé' : ''}</small>
-                          <b>{m.title}</b>
-                          <small>{m.lessons.length} leçon{m.lessons.length > 1 ? 's' : ''} · {m.duration}{doneN > 0 && !allDone ? ` · ${doneN} faite${doneN > 1 ? 's' : ''}` : ''}</small>
-                        </span>
-                        <span className="fx-mod-bar" aria-hidden="true"><i style={{ width: `${Math.round((doneN / m.lessons.length) * 100)}%` }} /></span>
-                        <CaretDown size={15} style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .2s', flexShrink: 0 }} />
-                      </button>
-                      {isOpen && (
-                        <div className="fx-mod-l">
-                          {m.lessons.map(l => {
-                            const d = p.completed.includes(l.id)
-                            return (
-                              <button key={l.id} type="button" onClick={() => p.onLesson(l.id)} className={`fx-les${d ? ' d' : ''}`}>
-                                <span className="fx-les-ic">{d ? <Check size={11} weight="bold" /> : <Play size={10} weight="fill" />}</span>
-                                <span style={{ flex: 1, minWidth: 0 }}>{l.title}</span>
-                                <small>{l.duration}</small>
-                              </button>
-                            )
-                          })}
-                        </div>
-                      )}
-                      {act && (
-                        <div className={`fx-mod-act${p.actions[m.id]?.when === 'done' ? ' d' : ''}`}>
-                          <Lightning size={14} weight="fill" />
-                          <span><b>{p.actions[m.id]?.when === 'done' ? 'Action faite' : 'Action du module'}</b> · {act}</span>
-                        </div>
-                      )}
-                    </div>
+                  <div key={m.id} className={`fx-ch${isCur ? ' cur' : ''}`}>
+                    <button type="button" className="fx-ch-h" onClick={() => setOpen(isOpen ? -1 : m.id)} aria-expanded={isOpen}>
+                      <span className="fx-ch-n">{mi + 1}</span>
+                      <span className="fx-ch-m">
+                        <span className="fx-ch-l"><b>{m.title}</b><i /><small>{m.duration}</small></span>
+                        <small className="fx-ch-s">{[
+                          `${m.lessons.length} leçon${m.lessons.length > 1 ? 's' : ''}`,
+                          nq ? `${nq} question${nq > 1 ? 's' : ''}` : '',
+                          act ? '1 action' : '',
+                        ].filter(Boolean).join(', ')}</small>
+                      </span>
+                    </button>
+                    {allDone && <span className="fx-ch-t">Terminé</span>}
+                    {isOpen && (
+                      <div className="fx-ch-o">
+                        {m.lessons.map(l => {
+                          const d = p.completed.includes(l.id)
+                          return (
+                            <button key={l.id} type="button" onClick={() => p.onLesson(l.id)} className={`fx-ch-l${isCur && p.resume?.lessonId === l.id ? ' on' : ''}`}>
+                              <b>{l.title}{d && <Check size={13} weight="bold" aria-label="faite" />}</b><i /><small>{l.duration}</small>
+                            </button>
+                          )
+                        })}
+                        {act && <p>{p.actions[m.id]?.when === 'done' ? 'Action faite' : 'Ton action'} : {act}</p>}
+                      </div>
+                    )}
                   </div>
                 )
               })}
@@ -475,13 +461,14 @@ function Fiche(p: {
           </section>
 
           {p.recommendedNext.length > 0 && (
-            <section>
+            <section className="fx-box">
               <h2 className="fx-h">{p.finished ? 'Pour aller plus loin' : 'Va bien avec'}</h2>
               <div className="fx-next">
                 {p.recommendedNext.slice(0, 3).map(r => (
-                  <Link key={r.slug} href={`/dashboard/formations/${r.slug}`} className="fx-next-c">
-                    <span className="fx-next-cov" style={{ background: coverBackground(r.slug, 0.6) }} />
-                    <span className="fx-next-b"><small>{objectifLabel(r.slug)}</small><b>{r.title}</b>{r.reason && <em>{r.reason}</em>}</span>
+                  <Link key={r.slug} href={`/dashboard/formations/${r.slug}`} title={r.title}>
+                    <BookCover slug={r.slug} titre={r.title} />
+                    <b>{couvertureDe(r.slug).resultat || r.title}</b>
+                    {r.reason && <small>{r.reason}</small>}
                   </Link>
                 ))}
               </div>
@@ -515,17 +502,12 @@ function Fiche(p: {
         </aside>
       </div>
 
-      <div className="fv-sticky">
-        {cta}
-        {ctaSub && <small>{ctaSub}</small>}
-      </div>
     </div>
   )
 }
 
 const FX_CSS = `
-.fx { gap: 26px; }
-@media (max-width: 767px) { .fx { gap: 0; } }
+.fx { gap: 10px; }
 .fx-hero { position: relative; border-radius: 20px; overflow: hidden; min-height: 400px; display: flex; }
 .fx-hero-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,30,24,.78) 0%, rgba(0,30,24,.55) 45%, rgba(0,30,24,.10) 100%); }
 .fx-hero-in { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 32px; align-items: center; padding: 22px clamp(22px, 3vw, 40px) clamp(26px, 3vw, 40px); }
@@ -560,61 +542,44 @@ const FX_CSS = `
 .fx-pv-quiz b { font-size: 13px; line-height: 1.35; }
 .fx-pv-quiz em { font-style: normal; font-size: 12px; padding: 7px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
 .fx-pv-quiz em.on { border: 1.5px solid var(--success-1); background: var(--success-bg); color: var(--text); }
-.fx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
-.fx-main { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
-.fx-main section { display: flex; flex-direction: column; gap: 14px; }
-.fx-h { margin: 0; font-family: var(--font-fraunces), serif; font-weight: 400; font-size: clamp(22px, 2vw, 28px); color: var(--text); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.fx-h small { font-family: inherit; font-size: 13px; color: var(--text-3); font-weight: 500; }
+.fx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 10px; align-items: start; }
+.fx-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fx-box { position: relative; padding: 30px 34px 32px; border-radius: 20px; background: var(--panel-bg); border: 1px solid var(--panel-border); min-width: 0; }
+.fx-h { margin: 0; font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -.01em; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fx-h small { font-family: var(--font-outfit), sans-serif; font-size: 14px; letter-spacing: 0; color: var(--text-3); white-space: nowrap; }
+.fx-mline { display: none; }
+.fv-cover-tag i { font-style: normal; }
 .fx-anchor { scroll-margin-top: calc(var(--header-h) + 16px); }
-.fx-can { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
-.fx-can-i { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); font-size: 14.5px; line-height: 1.5; color: var(--text); animation: fxIn .4s ease both; }
-.fx-can-n { color: var(--success-1); flex-shrink: 0; margin-top: 1px; }
-@keyframes fxIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.fx-how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: h; }
-.fx-how div { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; background: linear-gradient(160deg, var(--surface), var(--bg)); border: 1px solid var(--border); }
-.fx-how div::after { counter-increment: h; content: counter(h); position: absolute; top: 12px; right: 14px; font-family: var(--font-fraunces), serif; font-size: 28px; line-height: 1; color: var(--border); }
-.fx-how-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-bg); color: var(--accent-text); margin-bottom: 4px; }
-.fx-how b { font-size: 14.5px; color: var(--text); }
-.fx-how small { font-size: 12.5px; color: var(--text-3); line-height: 1.45; }
-.fx-tl { display: flex; flex-direction: column; }
-.fx-mod { position: relative; display: flex; gap: 16px; padding-bottom: 14px; }
-.fx-mod::before { content: ""; position: absolute; left: 21px; top: 46px; bottom: 0; width: 2px; background: var(--border); }
-.fx-mod:last-child::before { display: none; }
-.fx-mod.done::before { background: var(--accent-text); }
-.fx-mod-n { width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; font-family: var(--font-fraunces), serif; font-size: 19px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
-.fx-mod.done .fx-mod-n { background: var(--accent-text); border: 1px solid var(--accent-text); color: var(--bg); }
-.fx-mod.cur .fx-mod-n { background: #FFD56B; border: 1px solid #FFD56B; color: #2A2100; box-shadow: 0 0 0 5px rgba(255,213,107,.22); }
-.fx-mod-card { flex: 1; min-width: 0; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; transition: border .15s, box-shadow .15s; }
-.fx-mod-card:hover { border: 1px solid var(--accent-border); }
-.fx-mod.cur .fx-mod-card { border: 1px solid var(--accent-border); box-shadow: 0 18px 36px -28px rgba(0,60,45,.8); }
-.fx-mod-h { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 0; background: none; font: inherit; color: var(--text-2); text-align: left; cursor: pointer; }
-.fx-mod-m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.fx-mod-k { font-size: 10.5px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text) !important; }
-.fx-mod-m b { font-size: 15.5px; color: var(--text); line-height: 1.3; }
-.fx-mod-m small { font-size: 12.5px; color: var(--text-3); }
-.fx-mod-bar { width: 90px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; flex-shrink: 0; }
-.fx-mod-bar i { display: block; height: 100%; background: var(--accent-text); }
-.fx-mod-l { display: flex; flex-direction: column; padding: 0 12px 10px; border-top: 1px solid var(--border); }
-.fx-les { display: flex; gap: 12px; align-items: center; padding: 10px 6px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--text-2); text-align: left; cursor: pointer; border-radius: 10px; }
-.fx-les:hover { background: var(--accent-bg); color: var(--text); }
-.fx-les small { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-.fx-les-ic { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--surface-2); color: var(--text-3); }
-.fx-les.d .fx-les-ic { background: var(--accent-text); color: var(--bg); }
-.fx-mod-act { display: flex; align-items: flex-start; gap: 8px; padding: 10px 16px; font-size: 13px; line-height: 1.45; color: var(--text-2); background: rgba(255,213,107,.10); border-top: 1px dashed rgba(229,181,63,.45); }
-.fx-mod-act svg { color: #E5B53F; flex-shrink: 0; margin-top: 2px; }
-.fx-mod-act b { color: var(--text); }
-.fx-mod-act.d { background: var(--success-bg); }
-.fx-mod-act.d svg { color: var(--success-1); }
-.fx-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.fx-next-c { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); text-decoration: none; transition: transform .2s, box-shadow .2s; }
-.fx-next-c:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgba(0,0,0,.45); }
-.fx-next-cov { display: block; height: 96px; }
-.fx-next-b { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; }
-.fx-next-b small { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
-.fx-next-b b { font-size: 14px; color: var(--text); line-height: 1.3; }
-.fx-next-b em { font-style: normal; font-size: 12px; color: var(--text-3); }
-.fx-side { position: sticky; top: calc(var(--header-h) + 16px); display: flex; flex-direction: column; gap: 14px; }
-.fx-panel { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 24px 48px -36px rgba(0,0,0,.5); }
+.fx-ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.fx-ul li { padding: 12px 0; border-top: 1px solid var(--line-soft); font-size: 16px; line-height: 1.45; }
+.fx-ul li:first-child { border-top: 0; }
+#programme { padding-bottom: 14px; }
+.fx-som { margin-top: 8px; }
+.fx-ch { position: relative; padding: 17px 0; border-top: 1px solid var(--line-soft); }
+.fx-ch:first-child { border-top: 0; }
+.fx-ch.cur::before { content: ""; position: absolute; left: -35px; top: 20px; width: 22px; height: 26px; background: #FFD56B; clip-path: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%); }
+.fx-ch button { width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.fx-ch-h { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: baseline; }
+.fx-ch-n { font-family: var(--font-fraunces), serif; font-size: 19px; color: var(--accent-text); }
+.fx-ch-l { display: flex; align-items: baseline; gap: 10px; }
+.fx-ch-l b { min-width: 0; font-weight: 400; }
+.fx-ch-l i { flex: 1; min-width: 14px; border-bottom: 2px dotted var(--border); transform: translateY(-4px); }
+.fx-ch-l small { font-size: 14px; color: var(--text-3); white-space: nowrap; }
+.fx-ch-h b { font-family: var(--font-fraunces), serif; font-size: 20px; line-height: 1.3; }
+.fx-ch-h:hover b, .fx-ch-o button:hover b { color: var(--accent-text); }
+.fx-ch-s { display: block; margin-top: 3px; padding-right: 96px; font-size: 14px; color: var(--text-3); }
+.fx-ch-t { position: absolute; right: 0; bottom: 14px; transform: rotate(-5deg); padding: 1px 9px; border: 1.5px solid var(--accent-text); border-radius: 5px; color: var(--accent-text); font-size: 13px; font-weight: 600; pointer-events: none; }
+.fx-ch-o { margin: 12px 0 2px 30px; }
+.fx-ch-o button { padding: 8px 0; font-size: 16px; }
+.fx-ch-o .on b { font-weight: 600; color: var(--accent-text); }
+.fx-ch-o svg { margin-left: 7px; color: var(--accent-text); vertical-align: -1px; }
+.fx-ch-o p { margin: 8px 0 0; padding-right: 96px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+.fx-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); gap: 24px 22px; margin-top: 20px; }
+.fx-next a { display: block; min-width: 0; color: var(--text); text-decoration: none; }
+.fx-next a > b { display: block; margin-top: 16px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.fx-next small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--text-3); }
+.fx-side { position: sticky; top: calc(var(--header-h) + 20px); display: flex; flex-direction: column; gap: 14px; }
+.fx-panel { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; border-radius: 20px; background: var(--panel-bg); border: 1px solid var(--panel-border); }
 .fx-ring { --p: 0; position: relative; align-self: center; width: 118px; height: 118px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .fx-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--accent-text) calc(var(--p) * 1%), var(--surface-2) 0); -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 81%); mask: radial-gradient(closest-side, transparent 80%, #000 81%); }
 .fx-ring b { font-family: var(--font-fraunces), serif; font-weight: 500; font-size: 26px; color: var(--text); line-height: 1; }
@@ -633,25 +598,44 @@ const FX_CSS = `
 .fx-cert small { font-size: 11.5px; color: #4A5A54; }
 .fx-cert-seal { position: absolute; right: 14px; bottom: 14px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #3A2A00; background: radial-gradient(circle at 35% 30%, #FFF1C4, #FFD56B 55%, #E5B53F); }
 .fx-mob-only { display: none; }
-@media (max-width: 1180px) { .fx-hero-in { grid-template-columns: minmax(0, 1fr); } .fx-preview { display: none; } .fx-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { .fx-hero-in { grid-template-columns: minmax(0, 1fr); } .fx-preview { display: none; } }
 @media (max-width: 1000px) { .fx-grid { grid-template-columns: minmax(0, 1fr); } .fx-side { position: static; } }
 @media (max-width: 767px) {
-  .fx-hero { border-radius: 0; min-height: 0; }
-  .fx-hero-in { padding: 14px 16px 26px; }
-  .fx-hero-shade { background: rgba(0,30,24,.62); }
-  .fx-title, .fx-cta, .fx-prog { display: none; }
-  .fx-lead { font-size: 14px; -webkit-line-clamp: 2; }
+  .fx-hero { border-radius: 0; min-height: 0; background: linear-gradient(155deg, #0A5A4A 0%, #004C3F 45%, #00261F 100%) !important; }
+  .fx-hero-shade, .fx-lead, .fx-chips, .fx-ghost, .fx-pv-bref, .fx-pv-quiz span, .fv-cover-tag i { display: none; }
+  .fx-hero-in { padding: 18px 20px 0; gap: 0; }
+  .fx-hero-l { gap: 0; }
+  .fx-hero-l .fv-cover-nav { margin-bottom: 22px; }
+  .fx .fv-cover-tag { padding: 0; background: none; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.82); }
+  .fx-title { font-size: 31px; line-height: 1.16; margin-top: 6px; max-width: none; overflow-wrap: break-word; }
+  .fx-mline { display: block; margin: 12px 0 0; font-size: 15px; color: rgba(255,255,255,.88); }
+  .fx-cta { margin-top: 24px; }
+  .fx-ybtn { width: 100%; height: 52px; justify-content: center; padding: 0 20px; box-shadow: none; }
+  .fx-ybtn svg { display: none; }
+  .fx-prog { max-width: none; margin-top: 16px; }
+  .fx-prog-bar { height: 6px; }
+  .fx-preview { display: flex; justify-self: stretch; width: auto; max-width: none; margin: 30px 6px -34px; padding: 18px 18px 56px; gap: 0; border-radius: 20px 20px 0 0; background: var(--panel-bg); animation: none; transform: rotate(1.6deg); box-shadow: 0 -8px 30px rgba(0,0,0,.28); }
+  .fx-pv-k { margin-top: 12px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-3); }
+  .fx-pv-t { margin-top: 2px; font-size: 20px; }
+  .fx-pv-quiz { padding: 0; margin-top: 12px; border: 0; border-radius: 0; gap: 8px; }
+  .fx-pv-quiz b { font-size: 14.5px; font-weight: 400; line-height: 1.5; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .fx-pv-quiz em { font-size: 15px; padding: 9px 14px; border-radius: 12px; background: none; }
   .fx-mob-only { display: grid; }
-  .fx-grid { margin-top: -20px; position: relative; background: var(--bg); border-radius: 22px 22px 0 0; padding: 18px 16px 0; gap: 24px; }
-  .fx-main { gap: 26px; }
-  .fx-side { display: none; }
-  .fx-how { grid-template-columns: minmax(0, 1fr); }
-  .fx-mod-bar { display: none; }
-  .fx-mod { gap: 10px; }
-  .fx-mod-n { width: 36px; height: 36px; font-size: 16px; }
-  .fx-mod::before { left: 17px; top: 38px; }
+  .fx-grid { padding: 16px 16px 0; }
+  .fx-box { padding: 24px 20px 26px; }
+  .fx-h { font-size: 25px; }
+  .fx-panel { display: none; }
+  .fx-cert { margin-top: 6px; }
+  .fx-ch { padding: 16px 0; }
+  .fx-ch.cur::before { left: -21px; width: 12px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+  .fx-ch-h { grid-template-columns: 22px minmax(0, 1fr); }
+  .fx-ch-h b { font-size: 18px; }
+  .fx-ch-o { margin-left: 22px; }
+  .fx-next { display: flex; gap: 14px; overflow-x: auto; margin-right: -20px; padding: 6px 20px 14px 0; scrollbar-width: none; }
+  .fx-next::-webkit-scrollbar { display: none; }
+  .fx-next a { flex: 0 0 150px; }
 }
-@media (prefers-reduced-motion: reduce) { .fx-preview, .fx-can-i { animation: none; } .fx-ybtn, .fx-next-c { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-preview { animation: none; } .fx-ybtn { transition: none; } }
 `
 
 /* ─────────────────────────── Bilan de départ ─────────────────────────── */
@@ -790,48 +774,60 @@ function LessonPlayer(p: {
     p.onNext()
   }
 
+  const couv = couvertureDe(p.formationSlug, p.formationTitle)
+  const gauche = s.kind === 'content'
+    ? { k: p.step === 0 ? `Leçon ${p.lessonIndex + 1} sur ${p.totalLessons}, ${lesson.duration}` : lesson.title, t: p.step === 0 ? lesson.title : (s.title ?? lesson.title) }
+    : s.kind === 'quiz' ? { k: 'Une question', t: s.quiz.question }
+    : s.kind === 'calcul' ? { k: 'À toi de jouer', t: 'Trouve ton prix minimum' }
+    : { k: lesson.title, t: 'À toi de jouer' }
+
   const nextLabel = last ? (p.lessonIndex + 1 >= p.totalLessons ? 'Terminer la formation' : 'Leçon suivante') : s.kind === 'calcul' ? 'Garder ce prix' : 'Continuer'
 
   return (
     <div className="fv-full fv-lesson">
-      <div className="fv-top">
-        <button type="button" className="fv-x" onClick={p.onClose} aria-label="Fermer la leçon"><X size={20} /></button>
+      <article className="lb">
+      <header className="lb-top">
+        <button type="button" className="fv-x" onClick={p.onClose} aria-label="Fermer la leçon"><X size={18} /></button>
+        <b>{couv.titre}</b>
         <span className="fv-prog" role="img" aria-label={`Étape ${p.step + 1} sur ${steps.length}`}>
           {steps.map((_, i) => <i key={i} className={i <= p.step ? 'd' : ''} />)}
         </span>
+        <span className="lb-n" aria-hidden="true">{p.step + 1} sur {steps.length}</span>
         <button type="button" className={`fv-x${bm ? ' on' : ''}`} onClick={toggleBm} aria-label={bm ? 'Retirer des leçons gardées' : 'Garder pour plus tard'} aria-pressed={bm}>
-          <BookmarkSimple size={20} weight={bm ? 'fill' : 'regular'} />
+          <BookmarkSimple size={18} weight={bm ? 'fill' : 'regular'} />
         </button>
-      </div>
+      </header>
 
-        <div className="fv-stage" ref={stageRef}>
+      <div className="lb-in">
+        <div className="lb-g" style={{ background: couv.fond, color: couv.encre }}>
+          <div className="lb-gi">
+            <div className="lb-gt" key={p.step}>
+              <p>{gauche.k}</p>
+              <h1 className={gauche.t.length > 90 ? 'xl' : gauche.t.length > 45 ? 'l' : ''}>{gauche.t}</h1>
+              {s.kind === 'calcul' && <output aria-live="polite">{prixMinimum(calc).total.toLocaleString('fr-FR')} €</output>}
+            </div>
+            <svg viewBox="0 130 300 270" aria-hidden="true" dangerouslySetInnerHTML={{ __html: couv.scene }} />
+            <span className="lb-mini"><BookCover slug={p.formationSlug} titre="" /></span>
+          </div>
+        </div>
+        <i className="lb-pli" aria-hidden="true" />
+        <div className="lb-d">
+        <div className="lb-s" ref={stageRef}>
           <div className="fv-stage-in" key={p.step}>
             {s.kind === 'content' && (
               <>
-                <div>
-                  <p className="fv-sub">{p.step === 0 ? `Leçon ${p.lessonIndex + 1} sur ${p.totalLessons}, ${lesson.duration}` : lesson.title}</p>
-                  <h1 className="fv-h">{p.step === 0 ? lesson.title : (s.title ?? lesson.title)}</h1>
-                </div>
                 <LessonContent blocks={s.blocks} quiz={{}} onAnswer={() => {}} action={null} onAction={() => {}} />
               </>
             )}
 
             {s.kind === 'calcul' && (
               <>
-                <div>
-                  <p className="fv-sub">À toi de jouer</p>
-                  <h1 className="fv-h">Trouve ton prix minimum</h1>
-                </div>
                 <PrixMinimumExercice value={calc} onChange={setCalc} />
               </>
             )}
 
             {s.kind === 'quiz' && (
               <>
-                <div>
-                  <p className="fv-sub">Une question</p>
-                  <h1 className="fv-h fv-h-q">{s.quiz.question}</h1>
-                </div>
                 <div className="fv-opts">
                   {s.quiz.options.map((o, j) => {
                     const cls = !answered ? '' : o.correct ? ' good' : answered.picked === j ? ' bad' : ' dim'
@@ -898,12 +894,15 @@ function LessonPlayer(p: {
           </div>
         </div>
 
-      <div className="fv-foot">
-        <div className="fv-foot-in">
-          {p.step > 0 ? <button type="button" className="fv-back" onClick={() => p.setStep(p.step - 1)}>Retour</button> : <span />}
-          <button type="button" className="fv-go" disabled={!canContinue} onClick={next}>{canContinue ? nextLabel : 'Choisis une réponse'}</button>
+        <footer className="lb-f">
+          <div>
+            {p.step > 0 ? <button type="button" className="fv-back" onClick={() => p.setStep(p.step - 1)}>Retour</button> : <span />}
+            <button type="button" className="fv-go" disabled={!canContinue} onClick={next}>{canContinue ? nextLabel : 'Choisis une réponse'}</button>
+          </div>
+        </footer>
         </div>
       </div>
+      </article>
     </div>
   )
 }
@@ -976,7 +975,6 @@ const CSS = `
 .fv-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 13px 16px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
 .fv-ghost.wide { width: 100%; }
 .fv-muted { font-size: 13px; color: var(--text-3); line-height: 1.5; margin: 0; }
-.fv-sec { display: block; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
 .fv-mini { display: block; height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .fv-mini i { display: block; height: 100%; border-radius: 99px; background: var(--accent-text); transition: width .4s; }
 .fv a:focus-visible, .fv button:focus-visible, .fv input:focus-visible, .fv textarea:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
@@ -989,16 +987,11 @@ const CSS = `
 .fv-round.on { background: #FFD56B; }
 .fv-cover-tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.24); padding: 5px 11px; border-radius: 99px; }
 .fv-cover-t { font-family: var(--font-fraunces), serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; color: #fff; margin: 0; max-width: 18ch; text-shadow: 0 2px 18px rgba(0,0,0,.18); }
-.fv-mobile-t { display: none; }
 .fv-fiche-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.fv-fiche-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .fv-fiche-side { position: sticky; top: calc(var(--header-h) + 16px); }
-.fv-panel { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
 .fv-metas { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
 .fv-metas span { display: inline-flex; align-items: center; gap: 5px; }
 .fv-metas.small { font-size: 12px; gap: 10px; }
-.fv-promise { font-size: 16.5px; line-height: 1.6; color: var(--text-2); margin: 0; max-width: 62ch; }
-.fv-goalcard { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
 .fv-goalrow { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--text-2); }
 .fv-goalrow b { color: var(--text); }
 .fv-done-banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--accent-border); background: var(--accent-bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -1009,24 +1002,19 @@ const CSS = `
 .fv-can { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
 .fv-can li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--text-2); line-height: 1.45; }
 .fv-can li svg { flex-shrink: 0; margin-top: 1px; color: var(--success-1); }
-.fv-mods { display: flex; flex-direction: column; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
 .fv-mod { border-bottom: 1px solid var(--border); }
 .fv-mod:last-child { border-bottom: 0; }
 .fv-mod.cur { background: var(--accent-bg); }
-.fv-mod-h { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; background: none; font: inherit; color: var(--text-2); text-align: left; cursor: pointer; }
 .fv-mod-m { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .fv-mod-m b { font-size: 14.5px; color: var(--text); line-height: 1.3; }
 .fv-mod-m small { font-size: 12px; color: var(--text-3); }
 .fv-nd { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; font-size: 12.5px; color: var(--text-3); box-shadow: inset 0 0 0 2px var(--border); }
 .fv-nd.d { background: var(--accent-text); color: var(--bg); box-shadow: none; }
 .fv-nd.n { color: var(--accent-text); box-shadow: inset 0 0 0 2px var(--accent-text); }
-.fv-mod-l { display: flex; flex-direction: column; padding: 0 12px 10px 54px; }
 .fv-mod-lesson { display: flex; gap: 10px; align-items: center; padding: 9px 4px; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--text-2); text-align: left; cursor: pointer; border-radius: 9px; }
 .fv-mod-lesson small { font-size: 11.5px; color: var(--text-muted); }
 .fv-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--border); color: var(--bg); }
 .fv-dot.d { background: var(--success-1); box-shadow: none; }
-.fv-cov { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; }
-.fv-sticky { display: none; }
 
 /* Plein écran (bilan, leçon) : un seul axe de 680 px pour la barre d'étapes, le texte et le pied (22/12/2026) */
 .fv-full { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) + 10px); background: var(--frame-bg); }
@@ -1040,10 +1028,8 @@ const CSS = `
 .fv-stage { flex: 1; display: flex; justify-content: center; padding: 40px 20px 44px; }
 .fv-stage-in { width: 100%; max-width: 680px; min-width: 0; display: flex; flex-direction: column; gap: 26px; animation: fvStep .3s ease both; }
 .fv-lesson .lc { font-size: 17px; line-height: 1.68; }
-.fv-sub { margin: 0 0 10px; font-size: 14px; color: var(--text-3); }
 .fv-k { font-size: 14px; color: var(--text-3); }
 .fv-h { font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.02em; color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: break-word; }
-.fv-h-q { font-size: clamp(25px, 2.8vw, 34px); line-height: 1.18; }
 .fv-opt { display: block; width: 100%; text-align: left; padding: 17px 20px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--panel-bg); color: var(--text); font: inherit; font-size: 17px; line-height: 1.4; cursor: pointer; transition: border .15s, background .15s; }
 .fv-opt:hover:not(:disabled) { border: 1.5px solid var(--accent-text); }
 .fv-opt:disabled { cursor: default; }
@@ -1063,6 +1049,44 @@ const CSS = `
 .fv-go:disabled { background: var(--surface-2); color: var(--text-3); cursor: default; }
 .fv-art-l { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .fv-art-l a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+
+/* Leçon en livre ouvert (23/12/2026) : à gauche le titre ou la question sur la
+   couverture, à droite le texte ou les réponses. La page de gauche reste à
+   l'écran quand le texte est long. */
+.fv-lesson { padding: 20px var(--dash-page-px); }
+.lb { --lb-h: calc(100svh - var(--header-h) - 30px); flex: 1; display: flex; flex-direction: column; min-height: var(--lb-h); border-radius: 20px; background: var(--panel-bg); box-shadow: 0 0 0 1px var(--panel-border); overflow: clip; }
+.lb-top { position: sticky; top: var(--header-h); z-index: 6; display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 12px; background: var(--panel-bg); border-bottom: 1px solid var(--line-soft); }
+.lb-top > b { font-weight: 600; font-size: 15px; white-space: nowrap; }
+.lb-top .fv-prog { flex: 1; margin: 0 12px; }
+.lb-n { font-size: 14px; color: var(--text-3); white-space: nowrap; }
+.lb-in { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+.lb-g { min-width: 0; }
+.lb-gi { position: sticky; top: calc(var(--header-h) + 65px); display: flex; flex-direction: column; height: calc(var(--lb-h) - 62px); max-height: 100%; overflow: hidden; }
+.lb-gt { flex-shrink: 0; padding: 44px 40px 28px; animation: fvStep .3s ease both; }
+.lb-gt p { margin: 0; font-size: 14.5px; opacity: .78; }
+.lb-gt h1 { margin: 10px 0 0; font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: break-word; }
+.lb-gt h1.l { font-size: clamp(28px, 2.7vw, 38px); line-height: 1.14; }
+.lb-gt h1.xl { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; }
+.lb-gt output { display: block; margin-top: 22px; font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(72px, 7.6vw, 104px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lb-gi > svg { display: block; flex-shrink: 0; width: 100%; height: auto; aspect-ratio: 300/270; margin: auto 0 -2px; overflow: visible; }
+.lb-gi > svg > * { filter: drop-shadow(0 -1px 5px rgba(0,20,15,.28)); }
+.lb-mini { display: none; }
+.lb-mini .bk-t { display: none; }
+.lb-pli { position: absolute; top: 0; bottom: 0; left: calc(100% / 2.18 - 27px); width: 54px; pointer-events: none; z-index: 3; background: linear-gradient(90deg, rgba(0,20,14,0), rgba(0,20,14,.13) 50%, rgba(0,20,14,0)); }
+.lb-d { display: flex; flex-direction: column; min-width: 0; }
+.lb-s { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 44px 46px 28px; }
+.lb-s .fv-stage-in { max-width: 700px; margin: 0 auto; }
+.lb-f { position: sticky; bottom: 0; z-index: 2; padding: 14px 46px 22px; background: var(--panel-bg); }
+.lb-f > div { max-width: 700px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+@media (max-width: 1000px) {
+  .lb-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .lb-pli, .lb-gi > svg { display: none; }
+  .lb-gi { position: static; height: auto; max-height: none; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 18px; padding: 24px 30px; align-items: start; }
+  .lb-gt { padding: 0; }
+  .lb-mini { display: block; }
+  .lb-s { justify-content: flex-start; padding: 30px 30px 24px; }
+  .lb-f { padding: 14px 30px 22px; }
+}
 
 /* Fin */
 .fv-end { padding: 20px var(--dash-page-px) 48px; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
@@ -1088,7 +1112,7 @@ const CSS = `
 .fv-end-s { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; }
 .fv-end-s > span:not(.bk) > b { margin: 8px 0 14px; }
 .fv-end-o { color: var(--accent-text); font-weight: 600; font-size: 14px; }
-.fv-x { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.fv-x { width: 40px; height: 40px; padding: 0; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; border: 0; background: var(--tile-bg); color: var(--text); cursor: pointer; }
 .fv-x.on { color: var(--accent-text); }
 @keyframes fvStep { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 .fv-opts { display: flex; flex-direction: column; gap: 10px; }
@@ -1107,20 +1131,29 @@ const CSS = `
   .fv-fiche-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
-  .fv-fiche { padding: 0 0 calc(110px + env(safe-area-inset-bottom)); gap: 0; }
+  .fv-fiche { padding: 0 0 calc(32px + env(safe-area-inset-bottom)); gap: 0; }
   .fv-cover { border-radius: 0; min-height: 200px; padding: 14px 16px 34px; }
   .fv-cover-t { display: none; }
   .fv-fiche-grid { display: block; margin-top: -20px; position: relative; background: var(--bg); border-radius: 22px 22px 0 0; padding: 18px 16px 0; }
-  .fv-mobile-t { display: block; font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 27px; line-height: 1.12; color: var(--text); margin: 0; }
   .fv-fiche-side { display: none; }
-  .fv-sticky { display: flex; flex-direction: column; gap: 6px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, var(--bg) 30%); }
-  .fv-sticky small { text-align: center; font-size: 12px; color: var(--text-3); }
   .fv-full { position: fixed; inset: 0; z-index: 120; min-height: 0; overflow-y: auto; }
   .fv-top { top: 0; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; }
   .fv-stage { padding: 22px 20px 32px; }
   .fv-lesson .lc { font-size: 16.5px; }
   .fv-foot { margin-top: auto; }
   .fv-full, .fv-top, .fv-foot { background: var(--bg); }
+  .fv-lesson { padding: 0; background: var(--panel-bg); }
+  .lb { min-height: 100%; border-radius: 0; box-shadow: none; overflow: visible; }
+  .lb-top { top: 0; height: auto; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
+  .lb-top > b { display: none; }
+  .lb-top .fv-prog { margin: 0 4px; }
+  .lb-gi { padding: 24px 20px; }
+  .lb-gt h1 { font-size: 30px; }
+  .lb-gt h1.l { font-size: 25px; }
+  .lb-gt h1.xl { font-size: 21px; }
+  .lb-gt output { margin-top: 14px; font-size: 68px; }
+  .lb-s { padding: 24px 20px; }
+  .lb-f { padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); }
   .fv-end { padding: 10px 16px 32px; }
   .fv-end-h { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 20px 26px; }
   .fv-end-c { order: -1; width: 150px; }
@@ -1128,6 +1161,6 @@ const CSS = `
   .fv-end-s { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fv-stage-in, .fv-end-h.go .fv-end-c { animation: none; }
+  .fv-stage-in, .lb-gt, .fv-end-h.go .fv-end-c { animation: none; }
 }
 `

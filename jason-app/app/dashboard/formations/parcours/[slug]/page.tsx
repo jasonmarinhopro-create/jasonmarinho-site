@@ -1,6 +1,6 @@
-// Plus d'onglet Parcours (22/12/2026) : l'ancienne adresse mène à toutes les formations
+// Ancienne page d'un parcours : ouvre l'onglet Parcours sur celui-ci
 import { redirect } from 'next/navigation'
 
-export default function ParcoursSlugPage() {
-  redirect('/dashboard/formations?onglet=catalogue')
+export default function ParcoursSlugPage({ params }: { params: { slug: string } }) {
+  redirect(`/dashboard/formations?onglet=parcours&p=${encodeURIComponent(params.slug)}`)
 }

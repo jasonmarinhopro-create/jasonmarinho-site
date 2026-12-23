@@ -2,21 +2,22 @@
 
 // Espace Formations, la bibliothèque (22/12/2026, maquettes validées par
 // Jason : « l'idée de la bibliothèque avec les livres, c'est génial »).
-// Une formation = un livre en papier découpé. 3 onglets : Aujourd'hui,
-// Formations, Moi. Pas d'icône décorative ni de petite carte à compteur.
+// Une formation = un livre en papier découpé. 4 onglets : Aujourd'hui,
+// Parcours (revenu le 23/12/2026), Formations, Moi. Pas d'icône décorative ni de petite carte à compteur.
 // Changer d'onglet ne recharge pas la page (adresse mise à jour sur place).
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Sun, Books, UserCircle } from '@phosphor-icons/react/dist/ssr'
+import { Sun, Path, Books, UserCircle } from '@phosphor-icons/react/dist/ssr'
 import HubTabBar from '@/components/layout/HubTabBar'
 import InlineStyle from '@/components/ui/InlineStyle'
 import BookCover, { BOOK_CSS } from '@/components/formations/BookCover'
 import { couvertureDe } from '@/lib/formations/couvertures'
+import { PARCOURS, dureeParcours, getParcoursBySlug, parcoursActuel } from '@/lib/formations/parcours'
 import { OBJECTIFS } from '@/lib/formations/objectifs'
 import { HUB_TABS, tabFrom, type HubData, type HubFormation, type HubTab } from './types'
 
-const TAB_ICONS: Record<HubTab, typeof Sun> = { aujourdhui: Sun, catalogue: Books, moi: UserCircle }
+const TAB_ICONS: Record<HubTab, typeof Sun> = { aujourdhui: Sun, parcours: Path, catalogue: Books, moi: UserCircle }
 const hrefOf = (slug: string, id?: number) => `/dashboard/formations/${slug}${id ? `?lecon=${id}` : ''}`
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`
 const paris = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', ...o }).format(new Date(iso))
@@ -63,6 +64,7 @@ export default function FormationsHub({ data, initialTab, revision, suggest }: {
       />
       <div className="fh-body" key={tab}>
         {tab === 'aujourdhui' && <Today data={data} revision={revision} goTab={go} />}
+        {tab === 'parcours' && <Parcours data={data} demande={sp?.get('p') ?? null} />}
         {tab === 'catalogue' && <Catalogue data={data} suggest={suggest} />}
         {tab === 'moi' && <Moi data={data} goTab={go} />}
       </div>
@@ -183,6 +185,86 @@ function Today({ data, revision, goTab }: { data: HubData; revision: React.React
           </Link>
         ))}
         {revision}
+      </div>
+    </>
+  )
+}
+
+/* ───────────────────────── Parcours ───────────────────────── */
+
+const CLE_PARCOURS = 'jm-parcours'
+
+function Parcours({ data, demande }: { data: HubData; demande: string | null }) {
+  const [choisi, setChoisi] = useState<string | null>(demande)
+  // Dernier parcours ouvert, gardé sur cet appareil
+  useEffect(() => {
+    if (demande) return
+    try { setChoisi(window.localStorage.getItem(CLE_PARCOURS)) } catch { /* stockage refusé */ }
+  }, [demande])
+
+  function choisir(slug: string) {
+    setChoisi(slug)
+    try { window.localStorage.setItem(CLE_PARCOURS, slug) } catch { /* stockage refusé */ }
+    window.history.replaceState({}, '', `${window.location.pathname}?onglet=parcours`)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const livres = (slugs: string[]) => slugs.map(s => data.formations.find(f => f.slug === s)).filter((f): f is HubFormation => !!f)
+  const p = getParcoursBySlug(choisi) ?? parcoursActuel(data.formations)
+  const mes = livres(p.formations)
+  const finis = mes.filter(f => f.progress >= 100).length
+  const cur = mes.find(f => f.progress < 100)
+  const etatDe = (f: HubFormation) => f.progress >= 100 ? 'Terminée' : f.done > 0 ? `${f.done} ${f.done > 1 ? 'leçons' : 'leçon'} sur ${f.lessons}` : f.locked ? 'Avec la formule Standard' : f === cur ? 'À commencer' : 'Ensuite'
+
+  return (
+    <>
+      <section className="fh-p fh-g" key={p.slug}>
+        <p className="fh-hero-k">Ton parcours</p>
+        <div className="fh-pa-h">
+          <h1>{p.titre} <em>{p.accent}</em></h1>
+          <p>{finis > 0 ? `${plural(finis, 'livre')} terminé${finis > 1 ? 's' : ''} sur ${mes.length}` : dureeParcours(mes.map(f => f.duration))}</p>
+        </div>
+        <div className="fh-pa-l" style={{ ['--n' as string]: mes.length }}>
+          {mes.map(f => (
+            <Link key={f.slug} href={hrefOf(f.slug)} className={f === cur ? 'on' : ''} title={f.title}>
+              <span className="fh-pa-b"><BookCover slug={f.slug} titre={f.title} /></span>
+              <span className="fh-sr">{f.title} : </span>
+              <span className="fh-pa-s" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, f.progress))}%` }} /></span>
+              <span className="fh-pa-t">{etatDe(f)}</span>
+            </Link>
+          ))}
+        </div>
+        <div className="fh-hero-a">
+          {cur ? (
+            <>
+              <Link href={hrefOf(cur.slug, cur.locked ? undefined : cur.next?.id)} className="fh-y">{cur.locked ? 'Voir la formation' : cur.done > 0 || finis > 0 ? 'Reprendre' : 'Commencer'}</Link>
+              {!cur.locked && cur.next && <span className="fh-pa-n">{cur.next.title}, {cur.next.duration}</span>}
+            </>
+          ) : <span className="fh-pa-n">Bravo, tu as terminé tout ce parcours.</span>}
+        </div>
+      </section>
+
+      <div className="fh-pa-i">
+        <h2 className="fh-h2">Les autres parcours</h2>
+        <p className="fh-m">Change quand tu veux, tes leçons faites restent comptées.</p>
+      </div>
+      <div className="fh-pa-o">
+        {PARCOURS.filter(x => x.slug !== p.slug).map(x => {
+          const l = livres(x.formations)
+          return (
+            <button key={x.slug} type="button" className="fh-p" onClick={() => choisir(x.slug)}>
+              <span className="fh-fan" aria-hidden="true">
+                {l.map((f, i) => {
+                  const d = i - (l.length - 1) / 2
+                  return <span key={f.slug} style={{ transform: `translateY(${Math.abs(d) * 3}px) rotate(${d * 3}deg)`, zIndex: 9 - i }}><BookCover slug={f.slug} titre="" /></span>
+                })}
+              </span>
+              <span className="fh-h2">{x.titre} {x.accent}</span>
+              <span className="fh-pa-p">{x.pour}</span>
+              <span className="fh-m">{dureeParcours(l.map(f => f.duration))}</span>
+            </button>
+          )
+        })}
       </div>
     </>
   )
@@ -373,6 +455,30 @@ const CSS = `
 .fh-nums span { font-size: 14.5px; color: rgba(255,255,255,.82); }
 .fh .fh-add { align-self: start; display: grid; place-items: center; aspect-ratio: 3/4; margin: 0 6px 6px 0; padding: 14px; text-align: center; border: 1.5px dashed var(--border); border-radius: 8px; color: var(--text-2); font-family: var(--font-fraunces), serif; font-size: 18px; line-height: 1.25; }
 .fh .fh-add:hover { border: 1.5px dashed var(--accent-text); color: var(--accent-text); }
+.fh-pa-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
+.fh-pa-h h1 { font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(35px, 4vw, 50px); line-height: 1.07; letter-spacing: -.015em; margin: 10px 0 0; max-width: 13em; }
+.fh-pa-h em { color: #FFD56B; }
+.fh-pa-h p { font-size: 15.5px; color: rgba(255,255,255,.86); padding-bottom: 6px; }
+.fh-pa-l { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 230px)); gap: 26px; margin-top: 34px; }
+.fh-pa-l > a { display: block; min-width: 0; }
+.fh-pa-b { display: block; border-radius: 7px; }
+.fh-pa-l > .on .fh-pa-b { outline: 2px solid #FFD56B; outline-offset: 8px; }
+.fh-pa-l > a:hover .bk { transform: translateY(-4px); }
+.fh-pa-s { display: block; height: 5px; border-radius: 9px; margin-top: 22px; background: rgba(255,255,255,.22); overflow: hidden; }
+.fh-pa-s i { display: block; height: 100%; border-radius: 9px; background: #FFD56B; }
+.fh-pa-t { display: block; margin-top: 9px; font-size: 14.5px; color: rgba(255,255,255,.88); }
+.fh-pa-l > .on .fh-pa-t { color: #FFD56B; font-weight: 600; }
+.fh-pa-n { font-size: 14.5px; color: rgba(255,255,255,.86); }
+.fh-pa-i { padding: 24px 4px 8px; }
+.fh-pa-o { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fh .fh-pa-o > button { display: flex; flex-direction: column; background: var(--panel-bg); border: 1px solid var(--panel-border); padding: 28px 30px; transition: border .2s; }
+.fh .fh-pa-o > button:hover { border: 1px solid var(--accent-text); }
+.fh-fan { display: flex; padding: 6px 0 24px 4px; }
+.fh-fan > span { position: relative; flex: 0 1 104px; min-width: 0; }
+.fh-fan > span + span { margin-left: -34px; }
+.fh-fan .bk-t { display: none; }
+.fh-pa-p { color: var(--text-2); margin-top: 6px; }
+.fh-pa-p + .fh-m { margin-top: 12px; }
 .fh-li { display: block; padding: 12px 0; border-top: 1px solid var(--line-soft); overflow-wrap: anywhere; }
 .fh-h2 + .fh-li { border-top: 0; margin-top: 6px; }
 a.fh-li:hover { color: var(--accent-text); }
@@ -394,6 +500,11 @@ a.fh-li:hover { color: var(--accent-text); }
   .fh-row { display: flex; gap: 14px; overflow-x: auto; margin-right: -20px; padding: 6px 20px 18px 0; scrollbar-width: none; scroll-snap-type: x proximity; }
   .fh-row::-webkit-scrollbar { display: none; }
   .fh-row > *, .fh-row > :nth-child(n+5) { display: block; flex: 0 0 150px; scroll-snap-align: start; }
+  .fh-pa-l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin-top: 26px; }
+  .fh-pa-o { grid-template-columns: minmax(0, 1fr); }
+  .fh .fh-pa-o > button { padding: 22px 20px; }
+  .fh-fan > span { flex: 0 1 84px; }
+  .fh-fan > span + span { margin-left: -28px; }
   .fh-sit { grid-template-columns: minmax(0, 1fr); }
   .fh-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 }
