@@ -1,6 +1,7 @@
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import VoyageursView, { type DeclTodo } from './VoyageursView'
+import { allRows } from '@/lib/supabase/all-rows'
 import { getActiveProperty } from '@/lib/queries/active-property'
 import { scopeOf, voyageursInScope } from '@/lib/logements/scope'
 import LogementChip from '@/components/logements/LogementChip'
@@ -33,23 +34,22 @@ export default async function VoyageursPage() {
 
   // Les contrats ont leur page dédiée (/dashboard/contrats).
   const [voyageursRes, declRes, reglerRes] = await Promise.all([
-    supabase
+    allRows(async (from, to) => await supabase
       .from('voyageurs')
       .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, checkin_expected_count, checkin_sent_at, checkin_completed_at, checkin_companions(id), nationalite, updated_at, sejours(id, logement, date_arrivee, date_depart, montant)')
       .eq('user_id', profile.userId)
       // Filtre la relation IMBRIQUÉE : les séjours annulés sortent des
       // compteurs de la liste (nb séjours, CA cumulé, filtre « À venir »)
       .is('sejours.annule_at', null)
-      .order('updated_at', { ascending: false })
-      .limit(500),
+      .order('updated_at', { ascending: false }).order('id').range(from, to)),
     // Déclarations obligatoires en attente (« À régler » : leur nombre et les premiers noms)
     (scope ? declQuery.ilike('logement_nom', scope.nom.replace(/[%_\\,]/g, '\\$&')) : declQuery)
       .order('deadline_at')
       .limit(20),
     // À part : tant que la migration 233 manque, la page s'affiche quand même
-    supabase.from('voyageurs').select('id, a_regler').eq('user_id', profile.userId).neq('a_regler', '{}').limit(500),
+    allRows(async (from, to) => await supabase.from('voyageurs').select('id, a_regler').eq('user_id', profile.userId).neq('a_regler', '{}').order('id').range(from, to)),
   ])
-  const { data: voyageurs, error } = voyageursRes
+  const { rows: voyageurs, error } = voyageursRes
 
   // Table manquante → affiche quand même la vue (état vide avec message clair)
   if (error && error.code !== '42P01') console.error('[voyageurs]', error.message)
@@ -61,7 +61,7 @@ export default async function VoyageursPage() {
   // téléphone comparé sous toutes ses formes (06…, +33…). Avant sept. 2026 :
   // numéro comparé tel quel et témoignages positifs comptés comme signalements.
   const flagged = await flaggedVoyageurs(list, t => !isPositive(t))
-  const regler = new Map(((reglerRes.data ?? []) as Array<{ id: string; a_regler: ARegler }>).map(r => [r.id, r.a_regler]))
+  const regler = new Map(((reglerRes.rows ?? []) as Array<{ id: string; a_regler: ARegler }>).map(r => [r.id, r.a_regler]))
   list.forEach(v => { v.aRegler = regler.get(v.id) ?? {}; v.motifs = flagged.get(v.id) ?? [] })
   const declarations = { count: declRes.count ?? 0, items: (declRes.data ?? []) as DeclTodo[] }
 

@@ -5,6 +5,7 @@ import ReservationsView from './ReservationsView'
 import OnboardingTour, { RESERVATIONS_STEPS } from '../OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { icalOccupationsForMenage } from '@/lib/menage/ical-occupations'
+import { allRows } from '@/lib/supabase/all-rows'
 import { getActiveProperty } from '@/lib/queries/active-property'
 import { eventIsFor, feedsInScope, inScope, scopeOf } from '@/lib/logements/scope'
 import LogementChip from '@/components/logements/LogementChip'
@@ -41,29 +42,32 @@ export default async function ReservationsPage() {
   const since2y = new Date(Date.now() - 730 * 86_400_000).toISOString().slice(0, 10)
   const since30d = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10)
   const [
-    { data: contracts },
-    { data: sejoursRaw },
+    { rows: contracts },
+    { rows: sejoursRaw },
     { data: logementsRaw },
     { data: events },
     { data: voyageurOptions },
     { data: icalFeeds },
-    { data: icalEvents },
+    { rows: icalEvents },
     active,
   ] = await Promise.all([
-    supabase
+    // Page par page (allRows) : une conciergerie dépasse 1 000 lignes
+    allRows(async (from, to) => await supabase
       .from('contracts')
       .select('id, logement_id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom, locataire_email, locataire_telephone, stripe_payment_status, stripe_payment_enabled')
       .eq('user_id', userId)
       .neq('statut', 'annule')
       .not('date_arrivee', 'is', null)
-      .gte('date_depart', since2y),
-    supabase
+      .gte('date_depart', since2y)
+      .order('id').range(from, to)),
+    allRows(async (from, to) => await supabase
       .from('sejours')
       .select('id, voyageur_id, logement, date_arrivee, date_depart, montant, contrat_statut, contrat_plateforme, voyageurs(prenom, nom, email, telephone, source)')
       .eq('user_id', userId)
       .is('annule_at', null)
       .not('date_arrivee', 'is', null)
-      .gte('date_depart', since2y),
+      .gte('date_depart', since2y)
+      .order('id').range(from, to)),
     // Logements avec settings menage (heure defaut, duree, notes) — necessaires
     // pour computeMenageSlots + le modal Planning menage.
     supabase
@@ -90,12 +94,12 @@ export default async function ReservationsPage() {
     // calendrier (sept. 2026 : absentes de cette page jusqu'ici, alors que
     // l'accueil et le calendrier les affichaient). 12 derniers mois + à venir.
     supabase.from('ical_feeds').select('id, url, name').eq('user_id', userId),
-    supabase
+    allRows(async (from, to) => await supabase
       .from('ical_events')
       .select('id, feed_id, title, description, start_date, end_date')
       .eq('user_id', userId)
       .gte('end_date', new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10))
-      .limit(1000),
+      .order('id').range(from, to)),
     getActiveProperty(),
   ])
 

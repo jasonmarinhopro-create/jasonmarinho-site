@@ -2,6 +2,7 @@ import { getProfile } from '@/lib/queries/profile'
 import { hasStandardAccess } from '@/lib/plans/access'
 import { createClient } from '@/lib/supabase/server'
 import ContratsView from './ContratsView'
+import { allRows } from '@/lib/supabase/all-rows'
 import { getActiveProperty } from '@/lib/queries/active-property'
 import { inScope, scopeOf } from '@/lib/logements/scope'
 import LogementChip from '@/components/logements/LogementChip'
@@ -28,13 +29,12 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
   // l'un après l'autre (12,8 s en médiane sur 14 jours). La fiche voyageur de
   // chaque contrat vient avec le contrat (séjour lié, clé étrangère).
   const today = parisToday()
-  const [{ data }, { data: voyageurOptions }, { data: logementOptions }, { data: payProfile }, { data: upcoming }, active] = await Promise.all([
-    supabase
+  const [{ rows: data }, { data: voyageurOptions }, { data: logementOptions }, { data: payProfile }, { data: upcoming }, active] = await Promise.all([
+    allRows(async (from, to) => await supabase
       .from('contracts')
       .select('id, statut, signature_date, created_at, locataire_prenom, locataire_nom, locataire_email, logement_nom, logement_adresse, date_arrivee, date_depart, montant_loyer, montant_caution, stripe_payment_enabled, stripe_payment_status, stripe_deposit_status, sejour_id, token, modalites_paiement, acompte_percent, logement_id, sejour:sejours(voyageur_id)')
       .eq('user_id', profile.userId)
-      .order('created_at', { ascending: false })
-      .limit(500),
+      .order('created_at', { ascending: false }).order('id').range(from, to)),
     // Pour « Nouvelle réservation directe » (séjour pas encore saisi) :
     // voyageurs existants + logements, même modale que la fiche logement.
     supabase.from('voyageurs').select('id, prenom, nom, email, telephone').eq('user_id', profile.userId).order('updated_at', { ascending: false }).limit(300),
@@ -61,14 +61,14 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
   type Joined = Omit<ContractRow, 'voyageur_id'> & { sejour?: { voyageur_id: string | null } | Array<{ voyageur_id: string | null }> | null }
   const joined = (data ?? []) as unknown as Joined[]
   const voyageurBySejour = new Map<string, string>()
-  const allRows = joined.map(({ sejour, ...c }) => {
+  const tousContrats = joined.map(({ sejour, ...c }) => {
     const sj = Array.isArray(sejour) ? sejour[0] : sejour
     if (c.sejour_id && sj?.voyageur_id) voyageurBySejour.set(c.sejour_id, sj.voyageur_id)
     return c as Omit<ContractRow, 'voyageur_id'>
   })
 
-  const rows = allRows.filter(c => inScope(scope, { logement_id: (c as { logement_id?: string | null }).logement_id, nom: c.logement_nom }))
-  const withContract = new Set(allRows.filter(c => c.statut !== 'annule' && c.sejour_id).map(c => c.sejour_id as string))
+  const rows = tousContrats.filter(c => inScope(scope, { logement_id: (c as { logement_id?: string | null }).logement_id, nom: c.logement_nom }))
+  const withContract = new Set(tousContrats.filter(c => c.statut !== 'annule' && c.sejour_id).map(c => c.sejour_id as string))
   const candidates: ContractCandidate[] = (upcoming ?? [])
     .filter(sj => sj.voyageur_id && !withContract.has(sj.id) && inScope(scope, { nom: sj.logement }))
     .slice(0, 60)
