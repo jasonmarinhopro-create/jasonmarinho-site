@@ -2,6 +2,11 @@
   "_lisez-moi": "Épingles Pinterest (21/12/2026). « ordre » : file de diffusion (une épingle par jour ouvré, du haut vers le bas ; un nouvel article absent de la liste passe devant). « accroche » : 4 mots environ, en gros sur l'image ; « sous » : 48 caractères au plus. « exclus » : articles qui ne seront jamais épinglés (saison passée), avec la raison. Le calendrier réel est dans calendrier.json, écrit par le workflow Pinterest.",
   "ordre": [
     {
+      "slug": "menage-profondeur-lcd-janvier-6-chantiers-equipe-menage",
+      "accroche": "Grand ménage de janvier",
+      "sous": "6 chantiers à confier à ton équipe"
+    },
+    {
       "slug": "gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid",
       "accroche": "Vague de froid",
       "sous": "6 réflexes contre le gel et le dégât des eaux"
