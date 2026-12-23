@@ -12,7 +12,7 @@ export interface RevisionNext { title: string; href: string }
 // variant « hub » (Accueil en grille, 22/12/2026, Jason : « si c'est fait,
 // quelle est la suite de ce bloc-là ? ») : jamais vide. Sans question à revoir,
 // la carte dit quand arrivent les prochaines et propose la leçon suivante.
-export default async function RevisionCard({ userId, variant = 'card', next = null }: { userId: string; variant?: 'card' | 'hub'; next?: RevisionNext | null }) {
+export default async function RevisionCard({ userId, variant = 'card', next = null }: { userId: string; variant?: 'card' | 'hub' | 'livre'; next?: RevisionNext | null }) {
   if (!userId) return null
   const supabase = await createClient()
   const since = new Date(Date.now() - REVISION_DELAY_DAYS * 24 * 3600 * 1000).toISOString()

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { parseLesson } from './blocks'
-import { lessonSteps, stepLabel } from './steps'
+import { lessonSteps, stepLabel, avecExercice } from './steps'
 
 describe('lessonSteps', () => {
   it('bref en 1re étape, une étape par titre, questions puis action à la fin', () => {
@@ -23,5 +23,15 @@ describe('lessonSteps', () => {
   it('titre sans contenu ignoré', () => {
     const s = lessonSteps(parseLesson('## Vide\n## Plein\ntexte'))
     expect(s.map(stepLabel)).toEqual(['Plein'])
+  })
+})
+
+describe('avecExercice', () => {
+  const steps = lessonSteps(parseLesson('## Un\nTexte.\n\n:::quiz\n? Q\n- a\n* b\n= c\n:::'))
+  it("place l'exercice entre le texte et les questions", () => {
+    expect(avecExercice(steps, 'mettre-le-bon-prix-lcd', 1).map(s => s.kind)).toEqual(['content', 'calcul', 'quiz'])
+  })
+  it('ne change pas les autres leçons', () => {
+    expect(avecExercice(steps, 'mettre-le-bon-prix-lcd', 2)).toBe(steps)
   })
 })

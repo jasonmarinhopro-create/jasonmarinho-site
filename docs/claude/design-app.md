@@ -64,7 +64,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 |---|---|
 | Accueil hôte, accueils des pros, Vue d'ensemble admin | Fait |
 | Réseaux sociaux, Prospection (admin) | Refaites le 22/12, avec leurs propres composants |
-| **Formations** (`/dashboard/formations`) | À faire, voir ci-dessous |
+| **Formations** (`/dashboard/formations`) | Fait le 23/12/2026 : bibliothèque de livres en papier découpé, 3 onglets, leçon sur un seul axe (`formations.md`, « La bibliothèque ») |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
-**Formations, relevé du 22/12/2026** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.
+**Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.

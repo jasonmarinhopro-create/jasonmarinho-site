@@ -42,17 +42,17 @@ export default async function AttestationPage({ params }: { params: { slug: stri
   const answers = (answersRes.data ?? []) as Array<{ correct: boolean }>
   const good = answers.filter(a => a.correct).length
   const name = profile.full_name?.trim() || 'Membre Guidhôte'
-  const date = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(uf.completed_at ?? new Date().toISOString()))
+  // Sans date enregistrée (anciennes formations) : pas de date, jamais une fausse
+  const done = uf.completed_at ? new Date(uf.completed_at) : null
+  const date = done && new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' })
+    .format(done)
   const ref = `JM-${String(uf.id).replace(/-/g, '').slice(0, 8).toUpperCase()}`
   // Ajout de la formation dans « Licences et certifications » du profil LinkedIn
-  const done = new Date(uf.completed_at ?? new Date().toISOString())
   const linkedin = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: formation.title,
     organizationName: 'Guidhôte',
-    issueYear: String(done.getUTCFullYear()),
-    issueMonth: String(done.getUTCMonth() + 1),
+    ...(done ? { issueYear: String(done.getUTCFullYear()), issueMonth: String(done.getUTCMonth() + 1) } : {}),
     certId: ref,
   }).toString()
 
@@ -100,7 +100,7 @@ export default async function AttestationPage({ params }: { params: { slug: stri
             <span style={{ fontSize: '11px', color: '#4B5953', borderTop: '1px solid #C9D2CC', paddingTop: '4px' }}>Fondateur, formateur LCD</span>
           </span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '11px', color: '#4B5953' }}>
-            <span>Le {date}</span>
+            {date && <span>Le {date}</span>}
             <span>Référence {ref}</span>
           </span>
         </div>

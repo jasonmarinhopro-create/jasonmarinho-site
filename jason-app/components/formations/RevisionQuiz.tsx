@@ -12,7 +12,8 @@ function dueLabel(iso: string): string {
 
 export default function RevisionQuiz({ questions, variant = 'card', next = null, nextDue = null }: {
   questions: RevisionQuestion[]
-  variant?: 'card' | 'hub'
+  /** livre : bloc de l'espace Formations, sans icône (22/12/2026) */
+  variant?: 'card' | 'hub' | 'livre'
   next?: { title: string; href: string } | null
   nextDue?: string | null
 }) {
@@ -31,9 +32,11 @@ export default function RevisionQuiz({ questions, variant = 'card', next = null,
   }
 
   return (
-    <section style={variant === 'hub' ? s.hub : s.card} className={variant === 'hub' ? undefined : 'jm-card'} aria-label="Révision de tes formations">
+    <section style={variant === 'hub' ? s.hub : variant === 'livre' ? s.livre : s.card} className={variant === 'hub' ? undefined : variant === 'livre' ? 'fh-p' : 'jm-card'} aria-label="Révision de tes formations">
       {variant === 'hub' ? (
         <span style={s.sub}>{done ? (questions.length > 0 ? 'Révision terminée' : 'Rien à revoir aujourd\u2019hui') : `Question ${i + 1} sur ${questions.length} · ${q.formationTitle}`}</span>
+      ) : variant === 'livre' ? (
+        <span style={s.sub}>{done ? `Révision terminée, ${good} bonne${good > 1 ? 's' : ''} réponse${good > 1 ? 's' : ''} sur ${questions.length}` : `À revoir, question ${i + 1} sur ${questions.length} · ${q.formationTitle}`}</span>
       ) : <div style={s.head}>
         <span style={s.ico}><Brain size={18} weight="duotone" /></span>
         <span style={{ flex: 1, minWidth: 0 }}>
@@ -46,7 +49,7 @@ export default function RevisionQuiz({ questions, variant = 'card', next = null,
         <p style={s.p}>Se reposer une question quelques jours plus tard est l&apos;un des moyens les plus sûrs de retenir. Prochaine révision quand tu auras avancé dans tes formations.</p>
       ) : (
         <>
-          <div style={variant === 'hub' ? s.qHub : s.q}>{q.text}</div>
+          <div style={variant === 'hub' ? s.qHub : variant === 'livre' ? { ...s.qHub, fontSize: 22 } : s.q}>{q.text}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
             {q.options.map((o, j) => {
               const show = picked !== null
@@ -126,6 +129,7 @@ function HubIdle({ answered, good, next, nextDue }: { answered: number; good: nu
 
 const s: Record<string, React.CSSProperties> = {
   hub: { display: 'flex', flexDirection: 'column', gap: '12px', marginTop: 4 },
+  livre: { display: 'flex', flexDirection: 'column', gap: 14 },
   big: { display: 'block', fontFamily: 'var(--font-fraunces), serif', fontSize: 19, lineHeight: 1.3, color: 'var(--text)', margin: 0 },
   next: { flex: '2 1 220px', display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', borderRadius: 14, background: 'linear-gradient(150deg,#0A5A4A,#00332A)', color: '#fff', textDecoration: 'none', fontSize: 14, fontWeight: 600 },
   play: { width: 32, height: 32, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', background: '#FFD56B', color: '#3A2C00' },

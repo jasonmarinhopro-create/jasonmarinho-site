@@ -2,6 +2,19 @@
 
 Ouvert le 23/11/2026 : refonte de l'apprentissage validée par Jason (« Oui tu peux tout faire c'est génial ! ») après l'audit du même jour. Lire ce fichier avant de toucher aux formations ou d'en écrire une nouvelle. La check-list « Nouvelle formation » (page du site, Services, compteurs, annonce) reste dans `conventions.md`.
 
+## La bibliothèque (22-23/12/2026, maquettes validées par Jason) : état actuel
+
+Fait foi pour l'espace Formations, la leçon et la fin ; les sections plus bas décrivent les versions précédentes. Maquettes : artefact « Espace Formations, maquettes ». Jason : « l'idée de la bibliothèque avec les livres, c'est génial », « j'adore le papier découpé ».
+
+**Ce que Jason a refusé** : beaucoup de petites cartes, icônes décoratives (« super laides »), grandes photos partout, gros caractères en couverture (« € », « Wi-Fi », « Bonjour »), contenu pas aligné. **Ne pas toucher à la fiche d'une formation** (programme, Reprendre) : elle lui plaît.
+
+- **Un livre par formation** : `lib/formations/couvertures.ts` (titre court de 30 caractères au plus, `resultat` = ce qu'on sait faire à la fin, tiré des objectifs, fond, encre, scène SVG 300 × 400 en formes simples, haut laissé calme pour le titre). Test : chaque formation a son livre ; sinon collines de secours. Affichage : `components/formations/BookCover.tsx` + `BOOK_CSS`. **Nouvelle formation = dessiner son livre.**
+- **3 onglets** `?onglet=aujourdhui|catalogue|moi` (`hub/types.ts`, `tabFrom` ; l'ancien `parcours` mène à Formations). Aujourd'hui : bloc vert (leçon à reprendre, grand livre), Et après (4 livres, 6 dès 1 500 px), repéré dans ton activité, actions prévues, révision (`RevisionCard` variante `livre`). Nouveau membre (aucune leçon faite) : « Calculer ton prix minimum » et 4 situations. Formations : recherche, filtres par objectif, grille. Moi : chiffres réels (jamais un zéro), étagère, notes, leçons gardées, actions faites.
+- **Leçon** : un seul axe de 680 px (barre d'étapes, texte, pied). Plus de colonne de droite ni de bandeau à icône ; explication sous les réponses ; articles liés à la dernière étape.
+- **Exercices** : étape `calcul` ajoutée par `avecExercice` (`steps.ts`, clé `slug:leçon`), sans toucher au contenu en base. Premier : prix minimum (`prix-minimum.ts`, testé, même calcul que la leçon). « Garder ce prix » l'écrit dans la note de la leçon ; Moi et la fin le relisent là.
+- **Dates de fin** : posées une seule fois à 100 %, jamais remplacées. Migration 230 : dates retrouvées dans le journal des leçons ; sans trace, l'attestation n'affiche pas de date.
+- **À faire** : cinq leçons de 3 minutes pour les nouveaux (à faire relire par Jason avant mise en ligne) ; atelier de janvier « Tes prix de 2027 » (ne rien afficher avant que le contenu existe) ; autres exercices.
+
 ## Pourquoi la refonte
 
 Mesuré en base le 23/11/2026 (membres, hors admins) : 15 membres sur 63 avaient ouvert une formation ; 15 des 23 formations « terminées » l'avaient été à moins d'une minute par leçon (bouton « Marquer comme terminé » cliqué sans lire) ; 0 note, 1 commentaire, 1 vote. Le pourcentage terminé ne mesurait pas l'apprentissage.

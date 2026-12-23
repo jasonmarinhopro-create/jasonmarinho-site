@@ -1,6 +1,6 @@
-// Un parcours = un objectif de l'onglet Parcours (23/11/2026)
+// Plus d'onglet Parcours (22/12/2026) : l'ancienne adresse mène à toutes les formations
 import { redirect } from 'next/navigation'
 
-export default function ParcoursSlugPage({ params }: { params: { slug: string } }) {
-  redirect(`/dashboard/formations?onglet=parcours&objectif=${encodeURIComponent(params.slug)}`)
+export default function ParcoursSlugPage() {
+  redirect('/dashboard/formations?onglet=catalogue')
 }

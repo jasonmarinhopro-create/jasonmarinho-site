@@ -275,8 +275,6 @@ export async function updateFormationProgress(
   if (!user) return { error: 'Non authentifié' }
 
   const updateData: Record<string, unknown> = { progress }
-  // Date de fin (écran de fin, attestation) : posée au passage à 100 %
-  if (progress >= 100) updateData.completed_at = new Date().toISOString()
   if (completedLessons !== undefined) {
     updateData.completed_lessons = completedLessons
   }
@@ -290,6 +288,17 @@ export async function updateFormationProgress(
     )
 
   if (error) return { error: error.message }
+
+  // Date de fin (attestation) : posée au passage à 100 %, jamais remplacée
+  // ensuite (22/12/2026 : revoir une leçon ne change plus la date).
+  if (progress >= 100) {
+    await supabase
+      .from('user_formations')
+      .update({ completed_at: new Date().toISOString() })
+      .eq('user_id', user.id)
+      .eq('formation_id', formationId)
+      .is('completed_at', null)
+  }
 
   // Phase 6, Logger la complétion pour le streak/historique
   if (newlyCompletedLessonId !== undefined) {
