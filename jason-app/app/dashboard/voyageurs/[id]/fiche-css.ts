@@ -13,6 +13,7 @@ export const FICHE_CSS = `
 [data-theme="dark"] .jf-big,[data-theme="amoled"] .jf-big{background:rgba(255,255,255,.12);color:#fff}
 .jr-hero.jf-h h1{font-size:clamp(30px,3.6vw,46px);margin:0 0 10px}
 .jf-tags{display:flex;flex-wrap:wrap;gap:6px}.jf-t{display:inline-flex;gap:5px;align-items:center;font-size:12.5px;font-weight:600;line-height:1.4;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}.jf-t.y{background:rgba(255,213,107,.2);color:#FFE7A6}.jf-t.r{background:#B3261E;color:#fff}
+.jf-co1{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-size:14px;color:rgba(255,255,255,.82);user-select:text}.jf-co1 span{overflow-wrap:anywhere;min-width:0}
 .jf-cd{text-align:center;border-radius:24px;background:rgba(0,38,31,.5);padding:16px 26px;font-size:13px;color:rgba(255,255,255,.8);max-width:220px}.jf-cd b{display:block;font:300 52px/1.05 var(--font-fraunces),serif;color:#FFD56B;white-space:nowrap}.jf-cd b.t{font-size:34px}
 [data-theme="dark"] .jf-cd b,[data-theme="amoled"] .jf-cd b{color:#fff}
 .jf-sen{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;background:rgba(0,38,31,.55);border-radius:18px;padding:14px 20px;font-size:15px}.jf-sen span{display:flex;gap:9px;align-items:center;min-width:0;overflow-wrap:anywhere}.jf-sen svg{color:#A9D0C3;flex:none}.jf-sen b{margin-left:auto;font:300 26px/1 var(--font-fraunces),serif}.jf-sen a{color:inherit;text-decoration:none}.jf-sen a:hover{text-decoration:underline}

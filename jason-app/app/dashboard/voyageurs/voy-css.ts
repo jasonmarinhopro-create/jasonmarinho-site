@@ -2,7 +2,7 @@
 // la carte verte, le tableau et le volet viennent de RESA_CSS et CANAL_CSS.
 export const VOY_CSS = `
 .jv-fav{display:flex;flex-direction:column;gap:2px;margin:0 -10px}
-.jv-fav button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:none;border-radius:14px;background:none;color:#fff;font-size:14.5px;text-align:left;cursor:pointer}.jv-fav button:hover{background:rgba(255,255,255,.09)}
+.jv-fav a{text-decoration:none;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:none;border-radius:14px;background:none;color:#fff;font-size:14.5px;text-align:left;cursor:pointer}.jv-fav a:hover{background:rgba(255,255,255,.09)}
 .jv-fav .n{font-size:13px;color:rgba(255,255,255,.75);width:62px;flex:none;text-align:right}
 .jv-pips{display:inline-flex;gap:4px;align-items:center;flex:none}.jv-pips i{width:9px;height:9px;border-radius:50%;background:var(--c-airbnb)}
 [data-theme="dark"] .jv-pips i,[data-theme="amoled"] .jv-pips i{background:var(--c-booking)}.jr .jr-hero .jv-pips i{background:#FFD56B}
@@ -20,8 +20,8 @@ export const VOY_CSS = `
 .jv-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.jv-chips b{font-weight:500;opacity:.72}
 .jv-gh{font:400 21px/1.15 var(--font-fraunces),serif;margin:24px 0 10px}.jv-gh small{font:13px var(--font-outfit),sans-serif;color:var(--text-3);margin-left:8px}
 .jv-r{display:grid;grid-template-columns:42px minmax(0,1.5fr) minmax(0,1.35fr) 96px 92px 78px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line-soft);cursor:pointer}
-.jv-r:hover .jv-nm button,.jv-k:hover .jv-nm button{color:var(--accent-text)}.jv-off{opacity:.65}
-.jv-nm{min-width:0;line-height:1.35}.jv-nm button{border:none;background:none;padding:0;margin-right:8px;color:var(--text);font-size:14px;font-weight:600;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.jv-r:hover .jv-nm a,.jv-k:hover .jv-nm a{color:var(--accent-text)}.jv-off{opacity:.65}.jr-tbl td>a{color:inherit;font-weight:600;text-decoration:none}
+.jv-nm{min-width:0;line-height:1.35}.jv-nm>a,.jv-nm>b{text-decoration:none;margin-right:8px;color:var(--text);font-size:14px;font-weight:600;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .jv-nm small,.jv-wh small{display:block;font-size:12.5px;color:var(--text-3);overflow-wrap:anywhere}.jv-nm small em{font-style:normal;color:var(--jc-amb)}.jv-wh{line-height:1.35;min-width:0}
 .jv-sj{font-size:12.5px;color:var(--text-3);line-height:1.3}.jv-sj .jv-pips{display:flex;margin-bottom:4px}
 .jv-q{display:flex;gap:6px;justify-content:flex-end}.jv-q .jc-ok{background:var(--tile-bg)}.jv-q .jc-ok:hover{background:var(--accent-text)}
@@ -46,5 +46,5 @@ export const VOY_CSS = `
  .jv-r{grid-template-columns:42px minmax(0,1fr) auto;gap:1px 12px;padding:9px 0}.jv-r .jv-av{grid-row:1/3}.jv-r .jv-q{grid-row:1/3;grid-column:3}.jv-r .jv-wh{grid-column:2;font-size:13px;color:var(--text-2)}.jv-r .jv-wh small,.jv-r .jv-sj{display:none}
  .jv-nl{grid-template-columns:auto minmax(0,1fr)}.jv-nl .big{font-size:46px}.jv-nl h2{padding-right:34px;margin:0}.jv-nl .tx{display:contents}.jv-nl p,.jv-nl .ac,.jv-nl details{grid-column:1/3}.jv-nl .ac{padding:0}
 }
-@media (max-width:360px){.jv-tb .jr-tools{flex-wrap:wrap}.jv-fav button{gap:9px}.jv-fav .jv-pips{display:none}}
+@media (max-width:360px){.jv-tb .jr-tools{flex-wrap:wrap}.jv-fav a{gap:9px}.jv-fav .jv-pips{display:none}}
 `

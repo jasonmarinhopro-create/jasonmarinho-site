@@ -11,7 +11,7 @@ import { getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import { MOMENTS, stayKey, type MomentSetting } from '@/lib/messages/sequence'
 import type { MessageCusto } from '@/lib/messages/compose'
 import type { FillLogement } from '@/lib/messages/auto-fill'
-import { momentOf } from '@/lib/voyageurs/carnet'
+import { momentOf, type ARegler } from '@/lib/voyageurs/carnet'
 import type { Suivi } from '@/lib/voyageurs/fiche'
 
 export default async function VoyageurPage({ params }: { params: Promise<{ id: string }> }) {
@@ -64,7 +64,7 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
       .eq('voyageur_id', id)
       .eq('user_id', profile.userId),
     // À part : tant que la migration 233 manque, la fiche s'affiche quand même
-    supabase.from('voyageurs').select('suivi').eq('id', id).eq('user_id', profile.userId).maybeSingle(),
+    supabase.from('voyageurs').select('suivi, a_regler').eq('id', id).eq('user_id', profile.userId).maybeSingle(),
     // Messages d'arrivée et de départ, remplis comme dans « Mes messages »
     supabase.from('logements').select('nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques').eq('user_id', profile.userId),
     supabase.from('message_moments').select('moment, enabled, template_id').eq('user_id', profile.userId),
@@ -88,6 +88,7 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
   // Signalements négatifs validés de la communauté (téléphone sous toutes ses formes)
   const jour = parisToday()
   const suivi = ((suiviRes.data as { suivi?: Suivi } | null)?.suivi ?? {}) as Suivi
+  const sansContact = (suiviRes.data as { a_regler?: ARegler } | null)?.a_regler?.contact ?? null
   const courant = momentOf((sejours ?? []).filter(x => !x.annule_at), jour).sejour
   const esc = (x: string) => x.trim().replace(/[%_\\,]/g, m => `\\${m}`)
   const [flagged, doublesRes, envoisRes] = await Promise.all([
@@ -141,6 +142,7 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
         declarationStatutBySejour={declarationStatutBySejour}
         today={jour}
         suivi={suivi}
+        contactPasse={sansContact}
         messages={messages}
         acces={(accesRes.data ?? []) as FillLogement[]}
         envoyes={(envoisRes.data ?? []).map(e => e.moment as string)}

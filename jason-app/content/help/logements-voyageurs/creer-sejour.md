@@ -21,7 +21,7 @@ En haut de la page, l'encadré **À compléter** compte les réservations à ven
 
 ## Depuis la fiche voyageur
 
-**Mes voyageurs** → clique sur le voyageur → **Ouvrir la fiche complète** → **Ajouter un séjour** : logement, dates d'arrivée et de départ, montant.
+**Mes voyageurs** → clique sur le voyageur → **Ajouter un séjour** : logement, dates d'arrivée et de départ, montant.
 
 ## Réservation Airbnb ou Booking
 

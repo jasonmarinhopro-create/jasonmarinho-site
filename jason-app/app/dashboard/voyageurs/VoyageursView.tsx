@@ -10,7 +10,6 @@ import {
   AddressBook, CalendarBlank, Check, Envelope, Faders, FileText, Globe, IdentificationCard, Link as LinkIcon, MagnifyingGlass, Phone, Plus, PushPin, Question, SortAscending, Star, UsersThree, Warning, X,
 } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
 import { shiftDay } from '@/lib/calendar/stays'
 import { ignoreDeclaration, markDeclarationDone } from '@/lib/declarations/actions'
@@ -21,11 +20,10 @@ import {
 import { CANAL_CSS } from '../calendrier/cal-css'
 import { RESA_CSS } from '../reservations/resa-css'
 import { euros, frDate } from '../reservations/resa'
-import { deleteVoyageur, setARegler, setCheckinExpectedCount, updateVoyageur } from './actions'
+import { setARegler, setCheckinExpectedCount, updateVoyageur } from './actions'
 import NationaliteInput, { natName } from './NationaliteInput'
 import NewsletterCard from './NewsletterCard'
 import VoyageurForm from './VoyageurForm'
-import VoyageurSheet from './VoyageurSheet'
 import { VOY_CSS } from './voy-css'
 
 const FILTERS_LS_KEY = 'jm-voyageurs-filters'
@@ -36,6 +34,8 @@ const VIEWS: { key: View; label: string }[] = [{ key: 'liste', label: 'Liste' },
 const s = (n: number) => (n > 1 ? 's' : '')
 /** Couleur de la pastille, toujours la même pour une personne */
 const tone = (id: string) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % 3 }
+
+const ficheUrl = (v: Voyageur) => `/dashboard/voyageurs/${v.id}`
 
 export type DeclTodo = { id: string; voyageur_nom: string; logement_nom: string | null; date_arrivee: string }
 
@@ -56,7 +56,6 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
   useEffect(() => {
     if (window.location.hash === '#contrats') router.replace('/dashboard/contrats')
   }, [router])
-  const { confirm, dialog: confirmDialog } = useConfirm()
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<'all' | FilterKey>('all')
   const [sortBy, setSortBy] = useState<SortKey>('sejour')
@@ -64,10 +63,8 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
   const [visible, setVisible] = useState<FilterKey[]>(DEFAULT_FILTERS)
   const [pop, setPop] = useState<'tri' | 'filtres' | null>(null)
   const [limit, setLimit] = useState(PAGE)
-  const [openId, setOpenId] = useState<string | null>(null)
   const [form, setForm] = useState<{ id: string | null } | null>(null)
   const [nats, setNats] = useState<Record<string, string>>({})
-  const [gone, setGone] = useState<string[]>([])
   const [passed, setPassed] = useState<Record<string, ARegler>>({})
   const [prevus, setPrevus] = useState<Record<string, number>>({})
   const [declGone, setDeclGone] = useState<string[]>([])
@@ -94,12 +91,11 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
   }, [pop])
 
   // Ce que l'hôte vient de faire s'affiche tout de suite, avant le serveur
-  const voyageurs = useMemo(() => fromServer.filter(v => !gone.includes(v.id)).map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)).map(v => (passed[v.id] ? { ...v, aRegler: { ...v.aRegler, ...passed[v.id] } } : v)).map(v => (prevus[v.id] ? { ...v, checkin_expected_count: prevus[v.id] } : v)), [fromServer, gone, nats, passed, prevus])
+  const voyageurs = useMemo(() => fromServer.map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)).map(v => (passed[v.id] ? { ...v, aRegler: { ...v.aRegler, ...passed[v.id] } } : v)).map(v => (prevus[v.id] ? { ...v, checkin_expected_count: prevus[v.id] } : v)), [fromServer, nats, passed, prevus])
 
-  const openAdd = useCallback(() => { setOpenId(null); setForm({ id: null }) }, [])
+  const openAdd = useCallback(() => setForm({ id: null }), [])
   // « Ajouter un voyageur » du bouton + de la barre du bas (?new=1)
   useOpenFromUrl('1', openAdd)
-  const closeSheet = useCallback(() => setOpenId(null), [])
   const closeForm = useCallback(() => setForm(null), [])
 
   const matching = useMemo(() => {
@@ -150,17 +146,6 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
     try { if ((await (done ? markDeclarationDone(d.id) : ignoreDeclaration(d.id))).error) undo() } catch { undo() }
   }
 
-  async function remove(v: Voyageur) {
-    const n = v.sejours.length
-    if (!(await confirm({
-      title: `Supprimer ${fullName(v)} ?`, confirmLabel: 'Supprimer', danger: true,
-      message: n > 0 ? `Ses ${n} séjour${s(n)} seront aussi supprimé${s(n)}, avec leurs montants dans tes revenus. C'est définitif.` : "C'est définitif.",
-    }))) return
-    setError(''); setOpenId(null); setGone(x => [...x, v.id])
-    const undo = () => { setGone(x => x.filter(i => i !== v.id)); setError(`${fullName(v)} n'a pas été supprimé. Réessaie.`) }
-    try { if ((await deleteVoyageur(v.id)).error) undo() } catch { undo() }
-  }
-
   function startTour() {
     window.history.replaceState(null, '', '/dashboard/voyageurs?tour=1')
     window.dispatchEvent(new CustomEvent('jm-tour-open'))
@@ -185,11 +170,12 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
   const liens = sortVoyageurs(voyageurs.filter(v => todoLien(v, today)), 'sejour', today)
   const arrivees = sortVoyageurs(voyageurs.filter(v => momentOf(v.sejours, today).moment === 'venir'), 'sejour', today).slice(0, 3)
   const hasTodo = trop.length > 0 || liens.length > 0 || declCount > 0 || noNat.length > 0 || flagged.length > 0 || noContact.length > 0
-  const opened = openId ? voyageurs.find(v => v.id === openId) ?? null : null
   const editing = form?.id ? voyageurs.find(v => v.id === form.id) ?? null : null
   const shown = matching.slice(0, limit)
   const groups = sortBy === 'sejour' ? groupByMoment(matching, today, limit) : null
-  const props = { today, onOpen: (v: Voyageur) => setOpenId(v.id) }
+  // Un clic ouvre directement la fiche (Jason, 23/12/2026 : le panneau faisait une étape de trop)
+  const open = (v: Voyageur) => router.push(ficheUrl(v))
+  const props = { today, onOpen: open }
   const renderItems = (items: Voyageur[]) => view === 'cartes'
     ? <div className="jv-ks">{items.map(v => <Carte key={v.id} v={v} {...props} />)}</div>
     : <>{items.map(v => <Ligne key={v.id} v={v} {...props} />)}</>
@@ -197,7 +183,6 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
   return (
     <div className="jc-vars jr">
       <InlineStyle css={CANAL_CSS + RESA_CSS + VOY_CSS} />
-      {confirmDialog}
       <div className="jr-top">
         <section className="jr-c jr-hero">
           {scopeChip}
@@ -207,10 +192,10 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
           {isNew ? <p>Coordonnées, séjours, nationalité : de quoi faire tes déclarations et faire revenir les meilleurs en direct.</p>
             : best.length > 0 ? (
               <div className="jv-fav">{best.slice(0, 3).map((v, i) => (
-                <button type="button" key={v.id} onClick={() => setOpenId(v.id)}>
+                <Link prefetch={false} key={v.id} href={ficheUrl(v)}>
                   <span className={`jv-av b${i}`} aria-hidden>{initials(v)}</span><span className="jc-x" style={{ fontWeight: 600 }}>{fullName(v)}</span>
                   <Pips n={v.sejours.length} /><span className="n">{v.sejours.length} séjours</span>
-                </button>
+                </Link>
               ))}</div>
             ) : <p>Dès qu&apos;un voyageur revient, il s&apos;affiche ici.</p>}
           <div className="jc-acts">
@@ -266,7 +251,7 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
             {flagged.slice(0, 3).map(v => (
               <div className="jc-row" key={v.id}><span className="jc-ic r"><Warning size={16} /></span><span className="jc-x">{fullName(v)}<small>signalé par d&apos;autres hôtes</small>
                 <Passer onSkip={() => void passer(v, 'signale', flagSeen(v))} skip="J'ai vu" /></span>
-                <button type="button" className="jc-b" onClick={() => setOpenId(v.id)}>Voir</button></div>
+                <Link prefetch={false} className="jc-b" href={ficheUrl(v)}>Voir</Link></div>
             ))}
             {flagged.length > 3 && <button type="button" className="jc-lnk" onClick={() => showFilter('signales')}>Voir les signalés ({flagged.length})</button>}
             {noContact.slice(0, 3).map(v => (
@@ -327,8 +312,8 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
                 <tbody>{shown.map(v => {
                   const st = statusOf(v), w = whenLabel(v.sejours, today)
                   return (
-                    <tr key={v.id} onClick={() => setOpenId(v.id)} className={v.bloque ? 'jv-off' : ''}>
-                      <td><button type="button">{fullName(v)}</button><small style={{ display: 'block', color: missingNationality(v, today) ? 'var(--jc-amb)' : 'var(--text-3)' }}>{natName(v.nationalite) || 'Nationalité inconnue'}</small></td>
+                    <tr key={v.id} onClick={() => open(v)} className={v.bloque ? 'jv-off' : ''}>
+                      <td><Nom v={v} /><small style={{ display: 'block', color: missingNationality(v, today) ? 'var(--jc-amb)' : 'var(--text-3)' }}>{natName(v.nationalite) || 'Nationalité inconnue'}</small></td>
                       <td className="jr-hide">{v.email || <span style={{ color: 'var(--text-3)' }}>pas d&apos;e-mail</span>}{v.telephone && <small style={{ display: 'block', color: 'var(--text-3)' }}>{v.telephone}</small>}</td>
                       <td>{w.main}</td><td className="r jv-cn">{v.sejours.length}</td><td className="r">{totalOf(v) > 0 ? euros(totalOf(v)) : ''}</td>
                       <td className="jr-hide">{st ? <Badge st={st} /> : 'Nouveau'}</td>
@@ -346,10 +331,6 @@ export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeCh
 
       {!isNew && <NewsletterCard voyageurs={voyageurs} today={today} />}
 
-      {opened && !form && (
-        <VoyageurSheet v={opened} today={today} tone={tone(opened.id)} onClose={closeSheet}
-          onEdit={() => setForm({ id: opened.id })} onDelete={() => void remove(opened)} onNat={c => void saveNat(opened, c)} onRemettre={k => void passer(opened, k, '')} />
-      )}
       {form && (!form.id || editing) && <VoyageurForm key={form.id ?? 'new'} target={editing} onClose={closeForm} />}
     </div>
   )
@@ -364,6 +345,10 @@ function Passer({ onDone, onSkip, skip }: { onDone?: () => void; onSkip: () => v
       <button type="button" onClick={onSkip}>{skip}</button>
     </span>
   )
+}
+/** Le nom est un vrai lien : nouvel onglet, clavier. Le reste de la ligne ouvre aussi la fiche */
+function Nom({ v }: { v: Voyageur }) {
+  return <Link prefetch={false} href={ficheUrl(v)} onClick={e => e.stopPropagation()}>{fullName(v)}</Link>
 }
 function Pips({ n }: { n: number }) {
   return <span className="jv-pips" aria-hidden>{Array.from({ length: Math.min(n, 6) }, (_, i) => <i key={i} />)}</span>
@@ -391,7 +376,7 @@ function Ligne({ v, today, onOpen }: ItemProps) {
   return (
     <div className={`jv-r${v.bloque ? ' jv-off' : ''}`} onClick={() => onOpen?.(v)}>
       <span className={`jv-av b${tone(v.id)}`} aria-hidden>{initials(v)}</span>
-      <div className="jv-nm"><button type="button" tabIndex={onOpen ? undefined : -1}>{fullName(v)}</button>{st && st !== 'recurrent' && <Badge st={st} />}<Nat v={v} today={today} /></div>
+      <div className="jv-nm">{onOpen ? <Nom v={v} /> : <b>{fullName(v)}</b>}{st && st !== 'recurrent' && <Badge st={st} />}<Nat v={v} today={today} /></div>
       <div className="jv-wh">{w.main}{w.sub && <small>{w.sub}</small>}</div>
       <div className="jv-sj">{n > 1 && <Pips n={n} />}{n > 0 && `${n} séjour${s(n)}`}</div>
       <div className="jr-mt">{totalOf(v) > 0 ? euros(totalOf(v)) : ''}</div>
@@ -404,7 +389,7 @@ function Carte({ v, today, onOpen }: ItemProps) {
   return (
     <article className={`jv-k${v.bloque ? ' jv-off' : ''}`} onClick={() => onOpen?.(v)}>
       <div className="hd"><span className={`jv-av b${tone(v.id)}`} aria-hidden>{initials(v)}</span>
-        <div className="jv-nm"><button type="button">{fullName(v)}</button><Nat v={v} today={today} /></div><Contact v={v} /></div>
+        <div className="jv-nm"><Nom v={v} /><Nat v={v} today={today} /></div><Contact v={v} /></div>
       <div className="jv-wh" style={{ color: momentOf(v.sejours, today).moment === 'passe' ? 'var(--text-2)' : undefined }}>{w.main}{w.sub && <small>{w.sub}</small>}</div>
       {(st || tags.length > 0) && <div className="bg">{st && <Badge st={st} />}{tags.map(t => <span key={t} className="jv-st">{t}</span>)}</div>}
       {(n > 0 || total > 0) && <div className="ft"><span><b>{n}</b>séjour{s(n)}</span>{total > 0 && <span style={{ textAlign: 'right' }}><b>{euros(total)}</b>au total</span>}</div>}

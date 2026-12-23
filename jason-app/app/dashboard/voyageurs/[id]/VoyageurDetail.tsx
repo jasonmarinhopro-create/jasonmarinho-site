@@ -10,7 +10,7 @@ import {
   PenNib, Pencil, Phone, Plus, Prohibit, PushPin, Receipt, ShieldWarning, SignIn, SignOut, Square, Star, Trash, UserPlus, UsersThree, Warning, WhatsappLogo, X,
 } from '@phosphor-icons/react/dist/ssr'
 import {
-  updateVoyageur, addSejour, updateSejour, deleteSejour, cancelSejour, restoreSejour, generateCheckinLink, setCheckinExpectedCount, deleteVoyageur, saveSuivi, reunirVoyageurs,
+  updateVoyageur, addSejour, updateSejour, deleteSejour, cancelSejour, restoreSejour, generateCheckinLink, setCheckinExpectedCount, deleteVoyageur, saveSuivi, reunirVoyageurs, setARegler,
   type VoyageurData, type SejourData,
 } from '../actions'
 import VoyageurForm from '../VoyageurForm'
@@ -265,6 +265,8 @@ interface Props {
   /** 'YYYY-MM-DD' à Paris, calculé côté serveur (évite l'écart serveur / navigateur) */
   today: string
   suivi?: Suivi
+  /** Ligne « sans contact » déjà passée dans « À régler » (« C'est fait » ou « Je ne peux pas ») */
+  contactPasse?: string | null
   /** Modèles, versions et réglages de « Mes messages » */
   messages?: MessageSources
   /** Accès de chaque logement, pour remplir les messages */
@@ -281,7 +283,7 @@ function ageDe(naissance: string | null, today: string): number | null {
   return Number(today.slice(0, 4)) - Number(naissance.slice(0, 4)) - (today.slice(5) < naissance.slice(5, 10) ? 1 : 0)
 }
 
-export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur, logements = [], plan = 'decouverte', checkinCompanions = [], declarationStatutBySejour = {}, today: todayISO, suivi: suiviServeur = {}, messages, acces = [], envoyes: envoyesServeur = [], double = null }: Props) {
+export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur, logements = [], plan = 'decouverte', checkinCompanions = [], declarationStatutBySejour = {}, today: todayISO, suivi: suiviServeur = {}, contactPasse = null, messages, acces = [], envoyes: envoyesServeur = [], double = null }: Props) {
   const isDecouverte = plan === 'decouverte'
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -474,6 +476,13 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     try { if (!(await saveSuivi(voyageur.id, p)).error) return true } catch { /* message ci-dessous */ }
     setSuivi(avant); setErreur(RATE)
     return false
+  }
+
+  const [contactVu, setContactVu] = useState(contactPasse)
+  async function remettreContact() {
+    setErreur(''); setContactVu(null)
+    try { if (!(await setARegler(voyageur.id, 'contact', null)).error) return } catch { /* message ci-dessous */ }
+    setContactVu(contactPasse); setErreur(RATE)
   }
 
   // Messages d'arrivée, de départ et de remerciement
@@ -1082,6 +1091,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
               {source && SOURCE_LABELS[source] && <span className="jf-t">{SOURCE_LABELS[source].label}</span>}
               {dernierBilan && <span className={`jf-t${dernierBilan.avis === 'oui' ? ' y' : ''}`}>{dernierBilan.avis === 'oui' ? 'À revoir avec plaisir' : dernierBilan.avis === 'bof' ? 'À revoir, pourquoi pas' : 'Plutôt non'}</span>}
             </div>
+            {(tel || email) && <div className="jf-co1">{tel && <span>{tel}</span>}{email && <span>{email}</span>}</div>}
           </div>
           {cpt && <div className="jf-cd"><b className={cpt.n.length > 3 ? 't' : ''}>{cpt.n}</b>{cpt.label}</div>}
         </div>
@@ -1202,7 +1212,8 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
           <section className="jr-c">
             <div className="jc-lab">Repères</div>
             <div className={`jf-vi${isFlagged ? ' ko' : email || tel ? '' : ' no'}`}>{isFlagged ? <Warning size={18} weight="fill" /> : email || tel ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}
-              <span className="jc-x">{isFlagged ? "Signalé par d'autres hôtes" : email || tel ? 'Aucun signalement par un hôte' : <>Signalements non vérifiables<small>il faut un e-mail ou un téléphone</small></>}</span>
+              <span className="jc-x">{isFlagged ? "Signalé par d'autres hôtes" : email || tel ? 'Aucun signalement par un hôte' : <>Signalements non vérifiables<small>{contactVu === 'fait' ? "tu as indiqué que c'est fait" : contactVu ? 'tu as indiqué que tu ne peux pas' : 'il faut un e-mail ou un téléphone'}</small></>}</span>
+              {!isFlagged && !email && !tel && contactVu && <button type="button" className="jc-lnk" onClick={() => void remettreContact()}>Remettre à régler</button>}
               {isFlagged ? <Link prefetch={false} className="jc-lnk" href={lienSecurite}>Voir</Link> : !email && !tel && <button type="button" className="jc-lnk" onClick={() => setEditing(true)}>Ajouter</button>}</div>
             <div className={`jf-vi${idVerifie ? '' : ' no'}`}>{idVerifie ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}<span className="jc-x">{idVerifie ? "Pièce d'identité vérifiée" : "Pièce d'identité à vérifier"}</span>
               <button type="button" className="jc-lnk" onClick={() => { setIdVerifie(!idVerifie); persistField({ id_verifie: !idVerifie }, () => setIdVerifie(idVerifie)) }}>{idVerifie ? 'Annuler' : "C'est fait"}</button></div>
