@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
   const admin = await createClient()
   const { data: pro } = await admin
     .from('depannage_pros')
-    .select('id, full_name, pseudo')
+    .select('id, status, is_public')
     .eq('user_id', user.id)
     .maybeSingle()
 
@@ -41,9 +41,9 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
         onUpdateNotes={updateContactNotes}
         onDelete={deleteContact}
         onAddToClients={addClientFromContact}
-        metier="pro"
+        espace="/dashboard/ma-fiche-depannage"
+        enLigne={pro.status === 'active' && pro.is_public !== false}
         quoteBase="/dashboard/ma-fiche-depannage/devis"
-        standalone
       />
     </div>
   )

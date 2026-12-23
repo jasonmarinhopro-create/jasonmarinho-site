@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
   const admin = await createClient()
   const { data: photographer } = await admin
     .from('photographers')
-    .select('id, full_name, pseudo')
+    .select('id, status, is_public')
     .eq('user_id', user.id)
     .maybeSingle()
 
@@ -41,9 +41,9 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
         onUpdateNotes={updateContactNotes}
         onDelete={deleteContact}
         onAddToClients={addClientFromContact}
-        metier="photographe"
+        espace="/dashboard/ma-fiche-photographe"
+        enLigne={photographer.status === 'active' && photographer.is_public !== false}
         quoteBase="/dashboard/ma-fiche-photographe/devis"
-        standalone
       />
     </div>
   )

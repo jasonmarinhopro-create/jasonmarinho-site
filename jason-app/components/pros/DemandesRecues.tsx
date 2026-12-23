@@ -1,10 +1,18 @@
 'use client'
 
+// Page « Demandes reçues » des pros, refaite le 23/12/2026 (maquette validée par
+// Jason) : une boîte de réception. La liste à gauche, la demande ouverte à
+// droite ; sur téléphone, elle s'ouvre sous la ligne touchée (même élément,
+// placé par la grille). Compte neuf : ce qui va se passer, et où aller chercher
+// la première demande.
+
 import Link from 'next/link'
 import { useState, useTransition } from 'react'
-import { Envelope, Tray, CaretDown, CaretUp, NotePencil, Check, Copy, Trash, AddressBook, Receipt, Phone, LockSimple, LockSimpleOpen } from '@phosphor-icons/react/dist/ssr'
-import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
+import { Envelope, EnvelopeOpen, ChatCircleText, Star, Check, Copy, Trash, AddressBook, Receipt, Phone, LockSimple, LockSimpleOpen, FacebookLogo, WhatsappLogo, Images } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { HH_CSS } from '@/app/dashboard/hub-css'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
+import { PP_CSS } from './pages-css'
 
 export interface ProContact {
   id: string
@@ -24,17 +32,21 @@ export interface ProContact {
   deblocable?: boolean
 }
 
-// Couleurs de la marque (DA 28/09/2026) : plus de bleu, violet ni vert menthe
-const mix = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, transparent)`
-const tone = (c: string) => ({ color: c, bg: mix(c, 12), border: mix(c, 30) })
-const STATUS_META: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  nouvelle:     { label: 'Nouvelle',      ...tone('#B83A7C') },
-  repondue:     { label: 'Répondue',      ...tone('#B7791F') },
-  devis_envoye: { label: 'Devis envoyé',  ...tone('#6E5446') },
-  gagnee:       { label: 'Gagnée',        ...tone('var(--accent-text)') },
-  perdue:       { label: 'Perdue',        ...tone('var(--text-3)') },
-}
-const STATUS_ORDER = ['nouvelle', 'repondue', 'devis_envoye', 'gagnee', 'perdue'] as const
+const STATUTS: Record<string, string> = { nouvelle: 'Nouvelle', repondue: 'Répondue', devis_envoye: 'Devis envoyé', gagnee: 'Gagnée', perdue: 'Perdue' }
+const ETAPES = ['nouvelle', 'repondue', 'devis_envoye', 'gagnee']
+const pl = (n: number) => (n > 1 ? 's' : '')
+const jour = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+const PAR_PAGE = 7
+
+type Filtre = 'toutes' | 'traiter' | 'cours' | 'gagnees' | 'perdues' | 'verrou'
+const FILTRES: Array<[Filtre, string, (c: ProContact) => boolean]> = [
+  ['toutes', 'Toutes', () => true],
+  ['traiter', 'À traiter', c => !c.verrouillee && c.status === 'nouvelle'],
+  ['cours', 'En cours', c => !c.verrouillee && (c.status === 'repondue' || c.status === 'devis_envoye')],
+  ['gagnees', 'Gagnées', c => !c.verrouillee && c.status === 'gagnee'],
+  ['perdues', 'Perdues', c => !c.verrouillee && c.status === 'perdue'],
+  ['verrou', 'Verrouillées', c => !!c.verrouillee],
+]
 
 interface Props {
   contacts: ProContact[]
@@ -43,12 +55,12 @@ interface Props {
   onUpdateNotes: (contactId: string, notes: string) => Promise<{ error?: string }>
   onDelete: (contactId: string) => Promise<{ error?: string }>
   onAddToClients: (contactId: string) => Promise<{ id?: string; already?: boolean; error?: string }>
-  /** "photographe" | "équipe" — pour les libellés */
-  metier: string
+  /** Espace du pro (/dashboard/ma-fiche-…), pour les liens du compte neuf */
+  espace: string
+  /** Fiche visible en ligne : on peut proposer d'envoyer son lien */
+  enLigne?: boolean
   /** Base des devis du pro (bouton « Faire un devis ») */
   quoteBase?: string
-  /** true = page dédiée (titre plein format, pas de marge haute) */
-  standalone?: boolean
   /** Fiche en formule gratuite (aperçus verrouillés possibles) */
   gratuit?: boolean
   /** Ouvre le paiement de l'abonnement Standard (79,98 € TTC par an) */
@@ -57,9 +69,13 @@ interface Props {
   debloque?: boolean
 }
 
-export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, metier, standalone = false, quoteBase, gratuit = false, onDebloquer, debloque = false }: Props) {
+export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, espace, enLigne = true, quoteBase, gratuit = false, onDebloquer, debloque = false }: Props) {
   const [contacts, setContacts] = useState(initial)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useState<string | null>(() => (initial.find(c => c.status === 'nouvelle' && !c.verrouillee) ?? initial[0])?.id ?? null)
+  // Téléphone seulement : retoucher la ligne ouverte la referme
+  const [replie, setReplie] = useState(false)
+  const [filtre, setFiltre] = useState<Filtre>('toutes')
+  const [combien, setCombien] = useState(PAR_PAGE)
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({})
   const [notesSaved, setNotesSaved] = useState<string | null>(null)
   const [, startTransition] = useTransition()
@@ -98,8 +114,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
     })
   }
 
-  const nouvelles = contacts.filter(c => c.status === 'nouvelle' && !c.verrouillee).length
-  const countOf = (st: string) => contacts.filter(c => c.status === st && !c.verrouillee).length
+  const nombre = Object.fromEntries(FILTRES.map(([f, , ok]) => [f, contacts.filter(ok).length])) as Record<Filtre, number>
+  const aTraiter = contacts.filter(FILTRES[1][2])
 
   function changeStatus(id: string, status: string) {
     const prev = contacts
@@ -111,357 +127,199 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
   }
 
   function saveNotes(id: string) {
-    const notes = notesDraft[id] ?? ''
+    const notes = notesDraft[id]
+    if (notes === undefined) return
+    const prev = contacts
     setContacts(cs => cs.map(c => (c.id === id ? { ...c, pro_notes: notes } : c)))
     startTransition(async () => {
       const res = await onUpdateNotes(id, notes)
-      if (!res?.error) {
-        setNotesSaved(id)
-        setTimeout(() => setNotesSaved(s => (s === id ? null : s)), 2000)
-      }
+      if (res?.error) { setContacts(prev); return }
+      setNotesDraft(d => {
+        if (d[id] !== notes) return d
+        const next = { ...d }; delete next[id]; return next
+      })
+      setNotesSaved(id)
+      setTimeout(() => setNotesSaved(s => (s === id ? null : s)), 2000)
     })
   }
 
-  return (
-    <section style={{ ...s.wrap, ...(standalone ? { marginTop: 0 } : {}) }}>
-      {dialog}
-      {standalone ? (
-        <HubHero
-          eyebrowIcon={<Tray size={14} weight="fill" />}
-          eyebrow="Demandes reçues"
-          title={<>Les hôtes qui <HeroEm>te contactent</HeroEm></>}
-          desc="Chaque message envoyé depuis ta fiche arrive ici et par email. Réponds, note où tu en es, puis marque le résultat : tu sais toujours qui relancer."
-          steps={[['Réponds', 'par email'], ['Note', 'le devis envoyé'], ['Marque', 'gagnée ou perdue']]}
-          aside={
-            <div style={{ ...heroCard, flex: '1 1 100%', minWidth: 0 }}>
-              <div style={s.asideTitle}>{nouvelles > 0 ? `${nouvelles} nouvelle${nouvelles > 1 ? 's' : ''} demande${nouvelles > 1 ? 's' : ''}` : 'Aucune demande en attente'}</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {STATUS_ORDER.map(st => (
-                  <span key={st} style={s.asideRow}>
-                    <span style={{ width: 8, height: 8, borderRadius: 999, background: STATUS_META[st].color, flexShrink: 0 }} />
-                    <span style={{ flex: 1 }}>{STATUS_META[st].label}</span>
-                    <strong style={{ color: 'var(--text)' }}>{countOf(st)}</strong>
-                  </span>
-                ))}
-              </div>
-            </div>
-          }
-        />
-      ) : (
-      <div style={s.head} className="fade-up">
-        <div>
-          <h2 style={{ ...s.title, ...(standalone ? { fontSize: 'clamp(26px,3vw,38px)' } : {}) }}>
-            Demandes <em style={{ color: 'var(--accent-text)', fontStyle: 'italic' }}>reçues</em>
-          </h2>
-          <p style={s.sub}>
-            Les hôtes qui te contactent via ta fiche arrivent ici (et par email). Suis chaque demande jusqu&apos;au devis&nbsp;: réponds par email, note où tu en es, marque le résultat.
-          </p>
-        </div>
-        {nouvelles > 0 && (
-          <span style={s.newPill}>{nouvelles} nouvelle{nouvelles > 1 ? 's' : ''}</span>
-        )}
+  // Le filtre se vide quand on traite la dernière demande : retour à toutes
+  const actif: Filtre = nombre[filtre] ? filtre : 'toutes'
+  const tri = contacts.filter(FILTRES.find(f => f[0] === actif)![2])
+  const vus = tri.slice(0, combien)
+  const ouverte = vus.find(c => c.id === openId) ?? vus[0]
+  const stats = ([['traiter', 'À traiter'], ['cours', 'En cours'], ['gagnees', 'Gagnées']] as const).filter(([f]) => nombre[f] > 0)
+
+  const offre = debloque ? (
+    <div className="pp-tip">
+      <LockSimpleOpen size={20} weight="bold" />
+      <div>Paiement reçu, merci. Tes demandes se débloquent dans quelques instants : recharge la page si elles sont encore verrouillées.</div>
+    </div>
+  ) : gratuit ? (
+    <div className="pp-tip wrap">
+      <div>
+        <b>{aDebloquer ? `${aDebloquer} demande${pl(aDebloquer)} à débloquer` : 'Formule gratuite'}</b><br />
+        Ta demande offerte arrive en entier, coordonnées comprises. Ensuite, tu reçois un aperçu des demandes de ta zone. Avec l’abonnement à 79,98&nbsp;€ TTC par an, tu débloques les demandes de moins de 30 jours et tu reçois toutes les suivantes en entier.
+        {payMsg && <p role="status" style={{ margin: '6px 0 0', color: payMsg.ok ? 'var(--accent-text)' : 'var(--danger-text)', fontWeight: 600 }}>{payMsg.text}</p>}
       </div>
+      {onDebloquer && (
+        <button type="button" className="hh-cta g" onClick={debloquer} disabled={paying}>
+          <LockSimpleOpen size={14} weight="bold" /> {paying ? 'Ouverture du paiement…' : 'Débloquer pour 79,98 € / an'}
+        </button>
       )}
+    </div>
+  ) : null
 
-      {debloque && (
-        <div style={s.payOk}>
-          <LockSimpleOpen size={18} weight="bold" style={{ flexShrink: 0 }} />
-          <span>Paiement reçu, merci. Tes demandes se débloquent dans quelques instants : recharge la page si elles sont encore verrouillées.</span>
-        </div>
-      )}
-      {gratuit && !debloque && (
-        <div style={s.offre}>
-          <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-            <div style={s.offreTitle}>{aDebloquer ? `${aDebloquer} demande${aDebloquer > 1 ? 's' : ''} à débloquer` : 'Formule gratuite'}</div>
-            <p style={s.offreText}>
-              Ta demande offerte arrive en entier, coordonnées comprises. Ensuite, tu reçois un aperçu des demandes de ta zone. Avec l’abonnement à 79,98&nbsp;€ TTC par an, tu débloques les demandes de moins de 30 jours et tu reçois toutes les suivantes en entier.
-            </p>
-            {payMsg && <p style={{ ...s.offreText, marginTop: 6, color: payMsg.ok ? 'var(--accent-text)' : 'var(--danger-text)', fontWeight: 600 }}>{payMsg.text}</p>}
+  if (contacts.length === 0) {
+    const pistes = [
+      { ic: <FacebookLogo size={21} weight="fill" />, t: 'Publie dans un groupe', d: enLigne ? 'Ton message est prêt, avec le lien de ta fiche.' : 'Ton message est prêt à copier.', b: 'Voir les groupes', h: `${espace}/trouver-des-clients` },
+      ...(enLigne ? [{ ic: <WhatsappLogo size={21} weight="fill" />, t: 'Écris à un hôte que tu connais', d: 'Le message est rédigé, tu choisis à qui l’envoyer.', b: 'Ouvrir WhatsApp', h: `${espace}/accueil#whatsapp` }] : []),
+      { ic: <Images size={21} weight="fill" />, t: enLigne ? 'Complète ta fiche' : 'Mets ta fiche en ligne', d: enLigne ? 'Des photos et des tarifs aident l’hôte à se décider.' : 'C’est depuis ta fiche que les hôtes t’écrivent.', b: 'Ouvrir ma fiche', h: espace },
+    ]
+    return (
+      <div className="pp">
+        <InlineStyle css={HH_CSS} />
+        <InlineStyle css={PP_CSS} />
+        <section className="hh-c hh-hero pp-hero">
+          <div>
+            <h1 className="hh-h1">Ta première <em>demande</em></h1>
+            <p>Quand un hôte t’écrit depuis ta fiche, tu reçois un e-mail et son message s’affiche ici.</p>
           </div>
-          {onDebloquer && (
-            <button onClick={debloquer} disabled={paying} style={{ ...s.replyBtn, border: 'none', cursor: paying ? 'wait' : 'pointer', fontFamily: 'inherit' }}>
-              <LockSimpleOpen size={14} weight="bold" />
-              {paying ? 'Ouverture du paiement…' : 'Débloquer pour 79,98 € / an'}
-            </button>
+          <div className="pp-gl pp-flow">
+            <div><i><EnvelopeOpen size={22} weight="bold" /></i><b>Il t’écrit</b>depuis ta fiche</div>
+            <div><i><ChatCircleText size={22} weight="bold" /></i><b>Tu réponds</b>par e-mail</div>
+            <div><i><Receipt size={22} weight="bold" /></i><b>Ton devis</b>accepté en ligne</div>
+            <div><i><Star size={22} weight="bold" /></i><b>Son avis</b>sur ta fiche</div>
+          </div>
+        </section>
+        {offre}
+        <div className="pp-w3">
+          {pistes.map((p, i) => (
+            <section key={p.h} className="hh-c">
+              <span className={`hh-ic${i ? '' : ' y'}`}>{p.ic}</span>
+              <div className="hh-ct">{p.t}</div>
+              <p className="hh-note">{p.d}</p>
+              <Link href={p.h} prefetch={false} className={`hh-cta ${i ? 'l' : 'g'}`}>{p.b}</Link>
+            </section>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  const detail = (c: ProContact) => {
+    if (c.verrouillee) {
+      const a = c.apercu
+      return (
+        <>
+          <div className="pp-head"><h2>{a ? `${a.besoin} à ${a.ville}` : 'Demande verrouillée'}</h2></div>
+          <div className="hh-chips" style={{ margin: 0 }}>
+            {[a?.type, a?.logement, a?.quand, `Reçue le ${jour(c.created_at)}`].filter(Boolean).map(x => <span key={x} className="hh-chip">{x}</span>)}
+          </div>
+          <div className="pp-lettre">
+            {/* message : vide pour le pro, rempli seulement en vue admin (masque.ts) */}
+            {c.message ? c.message : c.deblocable
+              ? 'Les coordonnées et le message de l’hôte s’affichent ici dès que tu prends l’abonnement.'
+              : 'Cette demande ne peut plus être débloquée : elle a plus de 30 jours, ou l’hôte a trouvé son pro.'}
+          </div>
+          {c.deblocable && onDebloquer && (
+            <div className="hh-actions"><button type="button" className="hh-cta g" onClick={debloquer} disabled={paying}><LockSimpleOpen size={14} weight="bold" /> Débloquer</button></div>
           )}
+        </>
+      )
+    }
+    const email = c.contact_email ?? ''
+    const repondu = () => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }
+    const etape = ETAPES.indexOf(c.status)
+    const note = notesDraft[c.id] ?? c.pro_notes ?? ''
+    return (
+      <>
+        <div className="pp-head">
+          <h2>{c.contact_name || 'Hôte'}</h2>
+          <div className="hh-chips">
+            {/* mailto ne fait rien sans application de messagerie : l'adresse se copie toujours */}
+            <button type="button" className="hh-chip" title="Copier l’adresse" onClick={async () => {
+              try { await navigator.clipboard.writeText(email) } catch { return }
+              setCopiedId(c.id)
+              setTimeout(() => setCopiedId(id => (id === c.id ? null : id)), 2000)
+              repondu()
+            }}>
+              {copiedId === c.id ? <><Check size={14} weight="bold" /> Adresse copiée</> : <>{email} <Copy size={13} weight="bold" /></>}
+            </button>
+            {c.contact_phone && <a className="hh-chip" href={`tel:${c.contact_phone.replace(/\s/g, '')}`} onClick={repondu}><Phone size={14} weight="bold" /> {c.contact_phone}</a>}
+          </div>
         </div>
-      )}
+        {c.message && <div className="pp-lettre">{c.message}</div>}
+        <div className="hh-actions">
+          <a className="hh-cta g" href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Guidhôte')}`} onClick={repondu}><Envelope size={15} weight="bold" /> Répondre</a>
+          {quoteBase && <Link className="hh-cta l" prefetch={false} href={`${quoteBase}/nouveau?contact=${c.id}`}><Receipt size={15} weight="bold" /> Faire un devis</Link>}
+          <button type="button" className="hh-cta l" onClick={() => addToClients(c.id)} disabled={!!addedIds[c.id]}>
+            {addedIds[c.id] ? <><Check size={15} weight="bold" /> {addedIds[c.id] === 'deja' ? 'Déjà dans tes clients' : 'Ajouté à tes clients'}</> : <><AddressBook size={15} weight="bold" /> Ajouter à mes clients</>}
+          </button>
+        </div>
+        <div>
+          <div className="hh-lab">
+            {c.status === 'perdue' ? 'Demande perdue' : 'Où tu en es'}
+            <button type="button" className="pp-lien" onClick={() => changeStatus(c.id, c.status === 'perdue' ? 'repondue' : 'perdue')}>{c.status === 'perdue' ? 'Reprendre cette demande' : 'Demande perdue ?'}</button>
+          </div>
+          <div className="pp-step">
+            {ETAPES.map((e, i) => (
+              <button key={e} type="button" aria-pressed={i === etape} className={`${i <= etape ? 'ok' : ''}${i === etape ? ' cur' : ''}`} onClick={() => changeStatus(c.id, e)}>{STATUTS[e]}</button>
+            ))}
+          </div>
+        </div>
+        <textarea className="hh-area" rows={3} value={note} onChange={e => setNotesDraft(d => ({ ...d, [c.id]: e.target.value }))}
+          placeholder="Une note pour toi : montant, date de relance…" aria-label="Note privée" />
+        <div className="hh-lab">
+          {notesDraft[c.id] !== undefined && notesDraft[c.id] !== (c.pro_notes ?? '')
+            ? <button type="button" className="hh-btn" onClick={() => saveNotes(c.id)}>Enregistrer la note</button>
+            : <span role="status">{notesSaved === c.id ? 'Note enregistrée' : 'Toi seul vois cette note'}</span>}
+          <button type="button" className="pp-lien" onClick={() => removeDemande(c.id)}><Trash size={13} weight="bold" /> Supprimer</button>
+        </div>
+      </>
+    )
+  }
 
-      {contacts.length === 0 ? (
-        <div style={s.empty} className="fade-up">
-          <Tray size={30} color="var(--text-muted)" />
-          <p style={s.emptyTitle}>Aucune demande pour le moment</p>
-          <p style={s.emptyDesc}>
-            Quand un hôte t&apos;écrira depuis ta fiche publique, sa demande apparaîtra ici avec son email et son message, en plus de la notification que tu reçois par email.
-          </p>
+  return (
+    <div className="pp">
+      <InlineStyle css={HH_CSS} />
+      <InlineStyle css={PP_CSS} />
+      {dialog}
+      <section className={`hh-c hh-hero pp-hero${stats.length ? '' : ' seul'}`}>
+        <div>
+          <h1 className="hh-h1">Demandes <em>reçues</em></h1>
+          <p>{aTraiter.length === 1 ? `${aTraiter[0].contact_name || 'Un hôte'} attend ta réponse depuis le ${new Date(aTraiter[0].created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}.`
+            : aTraiter.length ? `${aTraiter.length} hôtes attendent ta réponse.` : 'Aucun hôte n’attend ta réponse.'}</p>
         </div>
-      ) : (
-        <div style={s.list} className="fade-up">
-          {contacts.map(c => {
-            const date = new Date(c.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
-            if (c.verrouillee) {
-              const a = c.apercu
-              return (
-                <div key={c.id} style={{ ...s.row, border: '1px dashed var(--border-2)' }}>
-                  <div style={{ ...s.rowHead, cursor: 'default' }}>
-                    <div style={{ flex: 1, minWidth: 0, textAlign: 'left' as const }}>
-                      <div style={s.rowName}>
-                        <LockSimple size={14} weight="bold" color="var(--text-3)" />
-                        {a ? `${a.besoin} à ${a.ville}` : 'Demande verrouillée'}
-                        <span style={{ ...s.statusPill, color: 'var(--text-3)', background: 'var(--bg-2)', border: '1px solid var(--border)' }}>Verrouillée</span>
-                      </div>
-                      <div style={s.rowMeta}>{[a?.type, a?.logement, a?.quand, `reçue le ${date}`].filter(Boolean).join(' · ')}</div>
-                    </div>
-                  </div>
-                  <div style={s.rowBody}>
-                    <p style={s.lockText}>
-                      {/* message : vide pour le pro, rempli seulement en vue admin (masque.ts) */}
-                      {c.message ? c.message : c.deblocable
-                        ? 'Les coordonnées et le message de l’hôte s’affichent ici dès que tu prends l’abonnement.'
-                        : 'Cette demande ne peut plus être débloquée : elle a plus de 30 jours, ou l’hôte a trouvé son pro.'}
-                    </p>
-                    {c.deblocable && onDebloquer && (
-                      <div><button onClick={debloquer} disabled={paying} style={{ ...s.copyBtn, cursor: paying ? 'wait' : 'pointer' }}>
-                        <LockSimpleOpen size={14} weight="bold" /> Débloquer
-                      </button></div>
-                    )}
-                  </div>
-                </div>
-              )
-            }
-            const meta = STATUS_META[c.status] ?? STATUS_META.nouvelle
-            const open = openId === c.id
-            const email = c.contact_email ?? ''
-            return (
-              <div key={c.id} style={{ ...s.row, border: `1px solid ${c.status === 'nouvelle' ? STATUS_META.nouvelle.border : 'var(--border)'}` }}>
-                <button data-apercu-ok onClick={() => setOpenId(open ? null : c.id)} style={s.rowHead}>
-                  <div style={{ flex: 1, minWidth: 0, textAlign: 'left' as const }}>
-                    <div style={s.rowName}>
-                      {c.contact_name || 'Hôte'}
-                      <span style={{ ...s.statusPill, color: meta.color, background: meta.bg, borderColor: meta.border }}>{meta.label}</span>
-                    </div>
-                    <div style={s.rowMeta}>{email}{c.contact_phone ? ` · ${c.contact_phone}` : ''} · {date}</div>
-                  </div>
-                  {open ? <CaretUp size={15} color="var(--text-muted)" /> : <CaretDown size={15} color="var(--text-muted)" />}
+        {stats.length > 0 && <div className="pp-gl pp-stats">{stats.map(([f, l]) => <div key={f}><small>{l}</small><div className="pp-n">{nombre[f]}</div></div>)}</div>}
+      </section>
+      {offre}
+      <section className="hh-c pp-inb">
+        <div className="hh-tabs" role="group" aria-label="Quelles demandes afficher">
+          {FILTRES.filter(([f]) => f === 'toutes' || nombre[f] > 0).map(([f, l]) => (
+            <button key={f} type="button" data-apercu-ok aria-pressed={f === actif} className={f === actif ? 'on' : undefined} onClick={() => { setFiltre(f); setCombien(PAR_PAGE); setReplie(false) }}>{l} <span>{nombre[f]}</span></button>
+          ))}
+        </div>
+        <ul className="pp-inl" style={{ gridTemplateRows: `repeat(${vus.length + (tri.length > vus.length ? 1 : 0)}, auto) 1fr` }}>
+          {vus.map(c => {
+            const on = c.id === ouverte?.id
+            const titre = c.verrouillee ? (c.apercu ? `${c.apercu.besoin} à ${c.apercu.ville}` : 'Demande verrouillée') : c.contact_name || 'Hôte'
+            return [
+              <li key={c.id} className={`pp-it${on ? ' on' : ''}`}>
+                <button type="button" data-apercu-ok aria-expanded={on} onClick={() => { setReplie(on ? !replie : false); setOpenId(c.id) }}>
+                  <span className="pp-fc">{c.verrouillee ? <LockSimple size={16} weight="bold" /> : titre.trim().charAt(0).toUpperCase()}</span>
+                  <span className="tx"><b>{titre}</b><small>{c.verrouillee ? 'Verrouillée' : STATUTS[c.status] ?? 'Nouvelle'} · {jour(c.created_at)}</small></span>
+                  {c.status === 'nouvelle' && !c.verrouillee && <span className="d" aria-hidden />}
                 </button>
-
-                {open && (
-                  <div style={s.rowBody}>
-                    {c.message && <div style={s.message}>{c.message}</div>}
-
-                    <div style={s.actionsRow}>
-                      <a
-                        href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Guidhôte')}`}
-                        style={s.replyBtn}
-                        onClick={() => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }}
-                      >
-                        <Envelope size={14} weight="bold" />
-                        Répondre par email
-                      </a>
-                      {/* mailto: dépend d'un client mail configuré sur l'appareil —
-                          sur un poste sans app mail il ne se passe RIEN. Le bouton
-                          copier garantit qu'on peut toujours répondre (webmail). */}
-                      <button
-                        onClick={async () => {
-                          try { await navigator.clipboard.writeText(email) } catch { /* http/vieux navigateurs */ }
-                          setCopiedId(c.id)
-                          setTimeout(() => setCopiedId(id => (id === c.id ? null : id)), 2000)
-                          if (c.status === 'nouvelle') changeStatus(c.id, 'repondue')
-                        }}
-                        style={s.copyBtn}
-                      >
-                        {copiedId === c.id ? <><Check size={14} weight="bold" /> Adresse copiée !</> : <><Copy size={14} weight="bold" /> Copier l&apos;adresse</>}
-                      </button>
-                      {c.contact_phone && (
-                        <a
-                          href={`tel:${c.contact_phone.replace(/\s/g, '')}`}
-                          style={s.copyBtn}
-                          onClick={() => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }}
-                        >
-                          <Phone size={14} weight="bold" /> Appeler
-                        </a>
-                      )}
-                      {quoteBase && (
-                        <Link prefetch={false} href={`${quoteBase}/nouveau?contact=${c.id}`} style={s.copyBtn}>
-                          <Receipt size={14} weight="bold" /> Faire un devis
-                        </Link>
-                      )}
-                      <button onClick={() => addToClients(c.id)} style={s.copyBtn} disabled={!!addedIds[c.id]}>
-                        {addedIds[c.id]
-                          ? <><Check size={14} weight="bold" /> {addedIds[c.id] === 'deja' ? 'Déjà dans le carnet' : 'Ajouté au carnet !'}</>
-                          : <><AddressBook size={14} weight="bold" /> Ajouter à mes clients</>}
-                      </button>
-                      <div style={s.statusGroup}>
-                        {STATUS_ORDER.map(st => {
-                          const m = STATUS_META[st]
-                          const active = c.status === st
-                          return (
-                            <button
-                              key={st}
-                              onClick={() => changeStatus(c.id, st)}
-                              style={{
-                                ...s.statusBtn,
-                                ...(active ? { color: m.color, background: m.bg, border: `1px solid ${m.border}`, fontWeight: 700 } : {}),
-                              }}
-                            >
-                              {m.label}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-
-                    <div style={s.notesWrap}>
-                      <label style={s.notesLabel}>
-                        <NotePencil size={13} weight="bold" />
-                        Notes privées (devis, montant, relance…)
-                      </label>
-                      <textarea
-                        value={notesDraft[c.id] ?? c.pro_notes ?? ''}
-                        onChange={e => setNotesDraft(d => ({ ...d, [c.id]: e.target.value }))}
-                        placeholder="Ex : devis 450 € envoyé le 12/07, relancer l'hôte lundi…"
-                        rows={2}
-                        style={s.notesInput}
-                      />
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' as const }}>
-                        <button onClick={() => saveNotes(c.id)} style={s.notesSave}>
-                          {notesSaved === c.id ? <><Check size={13} weight="bold" /> Enregistré</> : 'Enregistrer la note'}
-                        </button>
-                        <button onClick={() => removeDemande(c.id)} style={s.deleteBtn}>
-                          <Trash size={13} weight="bold" />
-                          Supprimer la demande
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )
+              </li>,
+              on && <li key={`${c.id}-detail`} className={`pp-dt${replie ? ' replie' : ''}`}><div>{detail(c)}</div></li>,
+            ]
           })}
-        </div>
-      )}
-    </section>
+          {tri.length > vus.length && (
+            <li className="pp-it" style={{ paddingLeft: 12 }}><button type="button" data-apercu-ok className="pp-more" style={{ width: 'auto', padding: '8px 0' }} onClick={() => setCombien(n => n + 20)}>Voir les demandes plus anciennes</button></li>
+          )}
+        </ul>
+      </section>
+    </div>
   )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  wrap: { marginTop: 28 },
-  head: {
-    display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-    gap: 14, flexWrap: 'wrap' as const, marginBottom: 16,
-  },
-  title: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(20px,2.2vw,26px)',
-    fontWeight: 400, color: 'var(--text)', marginBottom: 4,
-  },
-  sub: { fontSize: 13, color: 'var(--text-3)', lineHeight: 1.6, maxWidth: 560 },
-  newPill: {
-    display: 'inline-flex', alignItems: 'center',
-    padding: '5px 12px', borderRadius: 999, flexShrink: 0,
-    background: STATUS_META.nouvelle.bg, border: `1px solid ${STATUS_META.nouvelle.border}`,
-    color: STATUS_META.nouvelle.color, fontSize: 12, fontWeight: 700,
-  },
-  asideTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 18, color: 'var(--text)', marginBottom: 2 },
-  asideRow: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-2)' },
-  empty: {
-    padding: '36px 24px', textAlign: 'center' as const,
-    background: 'var(--surface)', border: '1px dashed var(--border-2)',
-    borderRadius: 14, display: 'flex', flexDirection: 'column' as const,
-    alignItems: 'center', gap: 8,
-  },
-  emptyTitle: { fontSize: 14.5, fontWeight: 600, color: 'var(--text-2)' },
-  emptyDesc: { fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.65, maxWidth: 440 },
-  list: { display: 'flex', flexDirection: 'column' as const, gap: 10 },
-  row: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 13, overflow: 'hidden',
-  },
-  rowHead: {
-    width: '100%', display: 'flex', alignItems: 'center', gap: 12,
-    padding: '14px 16px', background: 'transparent', border: 'none',
-    cursor: 'pointer', fontFamily: 'inherit',
-  },
-  rowName: {
-    display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' as const,
-    fontSize: 14, fontWeight: 600, color: 'var(--text)',
-  },
-  statusPill: {
-    padding: '2px 9px', borderRadius: 999, border: '1px solid',
-    fontSize: 10.5, fontWeight: 700, letterSpacing: 0.3,
-  },
-  rowMeta: { fontSize: 12, color: 'var(--text-3)', marginTop: 3 },
-  rowBody: {
-    padding: '0 16px 16px',
-    display: 'flex', flexDirection: 'column' as const, gap: 12,
-  },
-  message: {
-    padding: '12px 14px', background: 'var(--bg-2)',
-    border: '1px solid var(--border)', borderRadius: 10,
-    fontSize: 13.5, lineHeight: 1.7, color: 'var(--text-2)',
-    whiteSpace: 'pre-wrap' as const,
-  },
-  actionsRow: { display: 'flex', gap: 10, flexWrap: 'wrap' as const, alignItems: 'center' },
-  replyBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 7,
-    padding: '9px 14px', borderRadius: 9,
-    background: 'var(--accent-text)', color: 'var(--bg)',
-    fontSize: 12.5, fontWeight: 700, textDecoration: 'none',
-  },
-  copyBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 7,
-    padding: '9px 14px', borderRadius: 9,
-    background: 'var(--surface)', border: '1px solid var(--border-2)',
-    color: 'var(--text)', fontSize: 12.5, fontWeight: 600,
-    cursor: 'pointer', fontFamily: 'inherit',
-  },
-  statusGroup: {
-    display: 'inline-flex', flexWrap: 'wrap' as const, gap: 4,
-    padding: 4, background: 'var(--bg-2)',
-    border: '1px solid var(--border)', borderRadius: 10,
-  },
-  statusBtn: {
-    padding: '5px 10px', borderRadius: 7,
-    background: 'transparent', border: '1px solid transparent',
-    color: 'var(--text-3)', fontSize: 11.5, fontWeight: 500,
-    cursor: 'pointer', fontFamily: 'inherit',
-  },
-  notesWrap: { display: 'flex', flexDirection: 'column' as const, gap: 6 },
-  notesLabel: {
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-    fontSize: 11.5, fontWeight: 600, color: 'var(--text-muted)',
-  },
-  notesInput: {
-    width: '100%', padding: '9px 12px', borderRadius: 9,
-    background: 'var(--bg-2)', border: '1px solid var(--border)',
-    color: 'var(--text)', fontSize: 13, fontFamily: 'inherit',
-    resize: 'vertical' as const, boxSizing: 'border-box' as const,
-  },
-  deleteBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-    padding: '7px 12px', borderRadius: 8,
-    background: 'var(--danger-bg)', border: '1px solid var(--danger-border)',
-    color: 'var(--danger-text)', fontSize: 12, fontWeight: 600,
-    cursor: 'pointer', fontFamily: 'inherit',
-  },
-  offre: {
-    display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' as const,
-    padding: '16px 18px', marginBottom: 14, borderRadius: 13,
-    background: 'color-mix(in srgb, #FFD56B 14%, var(--surface))', border: '1px solid color-mix(in srgb, #FFD56B 45%, transparent)',
-  },
-  offreTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 18, color: 'var(--text)', marginBottom: 4 },
-  offreText: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, margin: 0 },
-  payOk: {
-    display: 'flex', alignItems: 'center', gap: 10, padding: '13px 16px', marginBottom: 14, borderRadius: 12,
-    background: 'color-mix(in srgb, var(--accent-text) 10%, var(--surface))', border: '1px solid color-mix(in srgb, var(--accent-text) 30%, transparent)',
-    color: 'var(--text)', fontSize: 13.5, lineHeight: 1.55,
-  },
-  lockText: { fontSize: 13, color: 'var(--text-3)', lineHeight: 1.6, margin: 0 },
-  notesSave: {
-    alignSelf: 'flex-start',
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-    padding: '7px 12px', borderRadius: 8,
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    color: 'var(--text-2)', fontSize: 12, fontWeight: 600,
-    cursor: 'pointer', fontFamily: 'inherit',
-  },
 }

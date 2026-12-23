@@ -1,18 +1,20 @@
 'use client'
 
-// Page « Trouver des clients » des pros (07/11/2026, Jason : « comme avec les
-// hôtes trouver des voyageurs, là c'est trouver des clients »). Même principe
-// que /dashboard/communaute : groupes Facebook où sont les hôtes et les
-// conciergeries (choisis dans l'admin Communauté, colonne audiences), bouton
-// Rejoindre suivi (/api/groupes/ouvrir), « J'y suis » partagé avec les hôtes
-// (user_community_memberships), messages prêts à publier avec le lien de la
-// fiche, et recherche Facebook des groupes de la ville du pro.
+// Page « Trouver des clients » des pros (07/11/2026, refaite le 23/12/2026) :
+// le message prêt à publier d'un côté, les groupes de l'autre. La liste est
+// prévue pour 50 groupes et plus (Jason) : onglets, recherche, filtres, et elle
+// défile dans sa carte, toujours à la hauteur du message.
+// Groupes choisis dans l'admin Communauté (colonne audiences), « Rejoindre »
+// suivi (/api/groupes/ouvrir), « J'y suis » partagé avec les hôtes.
 import { useMemo, useState, useTransition } from 'react'
-import { FacebookLogo, ArrowUpRight, Check, X, Copy, MagnifyingGlass, UsersThree, Info } from '@phosphor-icons/react/dist/ssr'
-import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
+import { FacebookLogo, ArrowUpRight, Check, X, MagnifyingGlass, Lightbulb } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
+import { HH_CSS } from '@/app/dashboard/hub-css'
 import { setGroupMembership } from '@/app/dashboard/communaute/actions'
 import { clientSearches, groupOpenUrl, proPostTemplates, type ProMetierSlug } from '@/lib/pros/groupes-clients'
+import { chercherGroupes, filtresDe, tagsDe, trierGroupes } from '@/lib/pros/groupes-liste'
+import { ClientComposer } from './accueil/ProAccueilClient'
+import { PP_CSS } from './pages-css'
 
 export interface ProGroup {
   id: string
@@ -22,223 +24,177 @@ export interface ProGroup {
   tag: string | null
 }
 
-const fmtNum = (n: number) => n >= 1000 ? `${(n / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })}k` : String(n)
-const parseTags = (t: string | null) => (t ?? '').split(',').map(x => x.trim()).filter(Boolean)
+const nb = (n: number) => n.toLocaleString('fr-FR')
+const pl = (n: number) => (n > 1 ? 's' : '')
+const CHERCHE: Record<ProMetierSlug, string> = { photographe: 'un photographe', menage: 'une équipe de ménage', depannage: 'un artisan' }
+type Onglet = 'mes' | 'rejoindre' | 'masques'
 
-const CSS = `
-.tc-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.tc-aside{position:sticky;top:calc(var(--header-h) + 16px);display:flex;flex-direction:column;gap:14px}
-@media (max-width:1100px){.tc-layout{grid-template-columns:minmax(0,1fr)}.tc-aside{position:static;order:-1}}
-`
-
-const LABEL: Record<ProMetierSlug, { clients: string; desc: string }> = {
-  photographe: { clients: 'hôtes et conciergeries', desc: 'Dans ces groupes, des propriétaires et des conciergeries cherchent un photographe pour leurs annonces. Présente-toi, partage ta fiche et réponds aux demandes.' },
-  menage: { clients: 'hôtes et conciergeries', desc: 'Dans ces groupes, des propriétaires et des conciergeries cherchent une équipe de ménage pour leurs locations. Présente-toi, partage ta fiche et réponds aux demandes.' },
-  depannage: { clients: 'hôtes et conciergeries', desc: 'Dans ces groupes, des propriétaires et des conciergeries cherchent des artisans fiables pour leurs logements. Présente-toi, partage ta fiche et réponds aux demandes.' },
-}
-
-export default function TrouverClients({ metier, groups, initialMemberships, prenom, ville, ficheUrl }: {
+export default function TrouverClients({ metier, groups, initialMemberships, prenom, ville, ficheUrl, nom, titre, photo }: {
   metier: ProMetierSlug
   groups: ProGroup[]
   initialMemberships: Record<string, 'joined' | 'dismissed'>
   prenom: string | null
   ville: string | null
   ficheUrl: string | null
+  nom: string
+  titre: string
+  photo: string | null
 }) {
   const [memberships, setMemberships] = useState(initialMemberships)
   const [, startTransition] = useTransition()
-  const [showHidden, setShowHidden] = useState(false)
   const templates = useMemo(() => proPostTemplates(metier, { prenom, ville, lien: ficheUrl }), [metier, prenom, ville, ficheUrl])
-  const [tplKey, setTplKey] = useState(templates[0]?.key ?? '')
-  const tpl = templates.find(t => t.key === tplKey) ?? templates[0]
-  const [copied, setCopied] = useState(false)
   const searches = clientSearches(metier, ville)
+  const tries = useMemo(() => trierGroupes(groups, ville), [groups, ville])
 
-  const visible = groups.filter(g => showHidden || memberships[g.id] !== 'dismissed')
-  const hiddenCount = groups.filter(g => memberships[g.id] === 'dismissed').length
-  const joined = groups.filter(g => memberships[g.id] === 'joined')
-  const reach = joined.reduce((n, g) => n + (g.members_count || 0), 0)
+  const listes: Record<Onglet, ProGroup[]> = {
+    mes: tries.filter(g => memberships[g.id] === 'joined'),
+    rejoindre: tries.filter(g => !memberships[g.id]),
+    masques: tries.filter(g => memberships[g.id] === 'dismissed'),
+  }
+  // Ordre des deux cartes figé à l'ouverture : elles ne s'échangent pas sous le doigt
+  const [neuf] = useState(listes.mes.length === 0 && groups.length > 0)
+  const [onglet, setOnglet] = useState<Onglet>(neuf ? 'rejoindre' : 'mes')
+  const [q, setQ] = useState('')
+  const [tag, setTag] = useState<string | null>(null)
+  const [tout, setTout] = useState(false)
+  const [ouverts, setOuverts] = useState<Record<string, true>>({})
+
+  const base = listes[onglet]
+  const filtres = base.length > 8 ? filtresDe(base) : []
+  const tagActif = tag && filtres.some(f => f.tag === tag) ? tag : null
+  const vus = chercherGroupes(base, q, tagActif)
+  // Peu de groupes rejoints : la suite de la carte propose les prochains
+  const idees = onglet === 'mes' && base.length < 5 ? listes.rejoindre.slice(0, 6 - base.length) : []
+  const lignes = [...vus.map(g => ({ g, joint: onglet === 'mes' })), ...idees.map(g => ({ g, joint: false }))]
+  const total = listes.mes.length + listes.rejoindre.length
+  const portee = listes.mes.reduce((n, g) => n + (g.members_count || 0), 0)
+
+  const changer = (o: Onglet) => { setOnglet(o); setTag(null); setTout(false) }
 
   function setStatus(id: string, status: 'joined' | 'dismissed' | null) {
-    const before = memberships
-    setMemberships(prev => {
+    const avant = memberships[id]
+    const poser = (s: 'joined' | 'dismissed' | null | undefined) => setMemberships(prev => {
       const next = { ...prev }
-      if (status) next[id] = status; else delete next[id]
+      if (s) next[id] = s; else delete next[id]
       return next
     })
+    poser(status)
     startTransition(async () => {
       const r = await setGroupMembership(id, status)
-      if (r && 'error' in r && r.error) setMemberships(before)
+      if (r && 'error' in r && r.error) poser(avant)
     })
   }
 
-  async function copy() {
-    if (!tpl) return
-    try {
-      await navigator.clipboard.writeText(tpl.text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch { /* presse-papiers refusé : le texte reste sélectionnable */ }
-  }
+  const onglets: Array<[Onglet, string]> = [['mes', 'Mes groupes'], ['rejoindre', 'À rejoindre'], ['masques', 'Masqués']]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20, width: '100%' }}>
-      <InlineStyle css={CSS} />
-      <HubHero
-        eyebrowIcon={<FacebookLogo size={14} weight="fill" />}
-        eyebrow="Groupes Facebook"
-        title={<>Des clients t&apos;attendent, <HeroEm>sans commission</HeroEm></>}
-        desc={LABEL[metier].desc}
-        steps={[
-          ['Rejoins', 'les groupes d’hôtes et de conciergeries'],
-          ['Copie', 'ton message prêt à publier'],
-          ['Publie', 'et réponds aux demandes'],
-        ]}
-        aside={<>
-          <div style={{ ...heroCard, minWidth: 180 }}>
-            <span style={st.heroVal}>{joined.length}<span style={{ fontSize: 18, color: 'var(--text-3)' }}> / {groups.length}</span></span>
-            <span style={st.heroLbl}>groupes rejoints</span>
-          </div>
-          {reach > 0 && (
-            <div style={{ ...heroCard, minWidth: 180 }}>
-              <span style={st.heroVal}>{fmtNum(reach)}</span>
-              <span style={st.heroLbl}>membres dans tes groupes</span>
-            </div>
-          )}
-        </>}
-      />
+    <div className="pp">
+      <InlineStyle css={HH_CSS} />
+      <InlineStyle css={PP_CSS} />
 
-      <div className="tc-layout">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
-          <div style={st.note}>
-            <Info size={16} style={{ flexShrink: 0, marginTop: 1 }} />
-            <span>Lis le règlement de chaque groupe avant de publier : beaucoup limitent la publicité à certains jours. Répondre aux demandes des membres marche souvent mieux qu’une annonce répétée.</span>
-          </div>
-
-          {groups.length === 0 ? (
-            <p style={st.empty}>Les groupes arrivent bientôt. En attendant, cherche ceux de ta ville avec les recherches à droite.</p>
-          ) : (
-            <div className="tc-grid">
-              {visible.map(g => {
-                const isJoined = memberships[g.id] === 'joined'
-                const isDismissed = memberships[g.id] === 'dismissed'
-                const tags = parseTags(g.tag)
-                return (
-                  <div key={g.id} className="glass-card" style={{ ...st.card, opacity: isDismissed ? 0.6 : 1 }}>
-                    <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                      <span style={st.fbIco}><FacebookLogo size={18} weight="fill" color="var(--accent-text)" /></span>
-                      <div style={{ minWidth: 0 }}>
-                        <h3 style={st.name}>{g.name}</h3>
-                        {tags.length > 0 && (
-                          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 5 }}>
-                            {tags.map(t => <span key={t} style={st.tag}>{t}</span>)}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    {g.description && <p style={st.desc}>{g.description}</p>}
-                    {g.members_count > 0 && (
-                      <span style={st.members}><UsersThree size={13} weight="fill" color="var(--accent-text)" /><strong>{fmtNum(g.members_count)}</strong> membres</span>
-                    )}
-                    <div style={st.actions}>
-                      <a href={groupOpenUrl(g.id, metier)} target="_blank" rel="noopener noreferrer" style={st.join}>
-                        Rejoindre <ArrowUpRight size={12} />
-                      </a>
-                      {isDismissed ? (
-                        <button type="button" onClick={() => setStatus(g.id, null)} style={st.ghost}>Remettre</button>
-                      ) : (
-                        <>
-                          <button type="button" onClick={() => setStatus(g.id, isJoined ? null : 'joined')} style={{ ...st.ghost, ...(isJoined ? st.on : {}) }}>
-                            <Check size={12} weight={isJoined ? 'bold' : 'regular'} /> {isJoined ? 'J’y suis' : 'J’y suis ?'}
-                          </button>
-                          {!isJoined && (
-                            <button type="button" onClick={() => setStatus(g.id, 'dismissed')} style={st.x} aria-label="Pas intéressé par ce groupe" title="Pas intéressé">
-                              <X size={11} />
-                            </button>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-          {hiddenCount > 0 && (
-            <button type="button" data-apercu-ok onClick={() => setShowHidden(v => !v)} style={{ ...st.linkBtn, alignSelf: 'flex-start' }}>
-              {showHidden ? 'Cacher les groupes masqués' : `Voir les ${hiddenCount} groupe${hiddenCount > 1 ? 's' : ''} masqué${hiddenCount > 1 ? 's' : ''}`}
-            </button>
-          )}
+      <section className={`hh-c hh-hero pp-hero${total ? '' : ' seul'}`}>
+        <div>
+          <h1 className="hh-h1">Trouver des <em>clients</em></h1>
+          <p>{!total ? 'Des hôtes et des conciergeries se retrouvent dans des groupes Facebook. Ton message est prêt.'
+            : listes.mes.length ? 'Choisis un de tes groupes et publie ton message.'
+            : 'Rejoins un groupe d’hôtes ou de conciergeries. Ton message est déjà prêt.'}</p>
         </div>
-
-        <aside className="tc-aside">
-          <div className="glass-card" style={st.panel}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={st.fbIco}><FacebookLogo size={18} weight="fill" color="var(--accent-text)" /></span>
-              <div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>Ton message prêt à publier</div>
-                <div style={{ fontSize: 12.5, color: 'var(--text-3)' }}>{ficheUrl ? 'Avec le lien de ta fiche' : 'Publie ta fiche pour y mettre son lien'}</div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {templates.map(t => (
-                <button key={t.key} type="button" data-apercu-ok onClick={() => setTplKey(t.key)} style={{ ...st.chip, ...(t.key === tpl?.key ? st.chipOn : {}) }}>{t.title}</button>
-              ))}
-            </div>
-            <textarea readOnly value={tpl?.text ?? ''} style={st.text} aria-label="Message à publier" />
-            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 }}>Remplace ce qui est entre crochets avant de publier. Les visites venues de ce lien comptent dans tes statistiques.</p>
-            <button type="button" data-apercu-ok onClick={copy} style={st.copy}>
-              {copied ? <><Check size={15} weight="bold" /> Copié</> : <><Copy size={15} /> Copier le message</>}
-            </button>
-          </div>
-
-          <div className="glass-card" style={st.panel}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>
-              <MagnifyingGlass size={16} color="var(--accent-text)" /> Les groupes de ta ville
-            </div>
-            {searches.length > 0 ? (
+        {total > 0 && (
+          <div className="pp-gl">
+            {listes.mes.length ? (
               <>
-                <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.5 }}>Ces recherches ouvrent Facebook sur les groupes de {ville} : ceux des hôtes près de chez toi.</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  {searches.map(sr => (
-                    <a key={sr.url} href={sr.url} target="_blank" rel="noopener noreferrer" style={st.search}>
-                      <span>{sr.label}</span><ArrowUpRight size={13} />
-                    </a>
-                  ))}
+                <div className="pp-n">{listes.mes.length}<span>groupe{pl(listes.mes.length)} rejoint{pl(listes.mes.length)} sur {total}</span></div>
+                <div className="pp-split" aria-hidden>
+                  <i style={{ flex: listes.mes.length, background: '#FFD56B' }} />
+                  {listes.rejoindre.length > 0 && <i style={{ flex: listes.rejoindre.length, background: 'rgba(255,255,255,.18)' }} />}
+                </div>
+                <div className="pp-leg">
+                  {portee > 0 && <span>{nb(portee)} membres dans tes groupes</span>}
+                  {listes.rejoindre.length > 0 && <span>{listes.rejoindre.length} à découvrir</span>}
                 </div>
               </>
             ) : (
-              <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.5 }}>Indique ta ville sur ta fiche pour avoir les recherches de groupes près de chez toi.</p>
+              <><div className="pp-n">{total}<span>groupe{pl(total)}</span></div><small>choisi{pl(total)} pour ton métier</small></>
             )}
           </div>
-        </aside>
+        )}
+      </section>
+
+      <div className={`pp-cl${neuf ? ' neuf' : ''}`}>
+        <section className="hh-c pp-msg">
+          <div className="hh-lab">Ton message</div>
+          <ClientComposer templates={templates} author={nom} ficheUrl={ficheUrl} ficheTitle={titre} photo={photo} groups={[]} startEmpty={false} />
+          {!ficheUrl && <p className="hh-small">Mets ta fiche en ligne pour ajouter son lien au message.</p>}
+        </section>
+
+        <section className="hh-c pp-gc">
+          <div className="hh-lab">Où le publier</div>
+          {groups.length === 0 ? (
+            <div className="pp-vide">Je prépare une sélection de groupes. En attendant, cherche ceux de ta ville juste en dessous.</div>
+          ) : (
+            <>
+              <div className="hh-tabs" role="group" aria-label="Quels groupes afficher">
+                {onglets.filter(([o]) => o !== 'masques' || listes.masques.length > 0).map(([o, l]) => (
+                  <button key={o} type="button" data-apercu-ok aria-pressed={o === onglet} className={o === onglet ? 'on' : undefined} onClick={() => changer(o)}>{l}{listes[o].length > 0 && <span> {listes[o].length}</span>}</button>
+                ))}
+              </div>
+              {base.length > 8 && (
+                <label className="pp-find">
+                  <MagnifyingGlass size={15} weight="bold" />
+                  <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Nom, ville, région" aria-label="Chercher un groupe" />
+                </label>
+              )}
+              {filtres.length > 1 && (
+                <div className="pp-tags">
+                  {filtres.map(f => <button key={f.tag} type="button" data-apercu-ok aria-pressed={f.tag === tagActif} className={f.tag === tagActif ? 'on' : undefined} onClick={() => setTag(f.tag === tagActif ? null : f.tag)}>{f.tag}</button>)}
+                </div>
+              )}
+              {lignes.length === 0 ? (
+                <div className="pp-vide">{base.length ? 'Aucun groupe ne correspond.' : 'Tu as fait le tour de la liste.'}</div>
+              ) : (
+                <ul className={`pp-gs${tout ? '' : ' court'}`} tabIndex={0} aria-label="Groupes Facebook">
+                  {lignes.map(({ g, joint }, i) => {
+                    const infos = [g.members_count > 0 ? `${nb(g.members_count)} membres` : null, ...tagsDe(g).slice(0, 2)].filter(Boolean).join(' · ')
+                    return (
+                      <li key={g.id} className={`pp-g${idees.length > 0 && i === vus.length ? ' suite' : ''}`}>
+                        <span className={`pp-fb${joint ? ' ok' : ''}`}><FacebookLogo size={19} weight="fill" /></span>
+                        <div title={g.description || undefined}><b>{g.name}</b>{infos && <small>{infos}</small>}</div>
+                        <span className="pp-ga">
+                          {onglet === 'masques' ? (
+                            <button type="button" className="hh-btn" onClick={() => setStatus(g.id, null)}>Remettre</button>
+                          ) : (
+                            <>
+                              {!joint && ouverts[g.id]
+                                ? <button type="button" className="hh-btn oui" onClick={() => setStatus(g.id, 'joined')}><Check size={12} weight="bold" /> J’y suis</button>
+                                : <a className="hh-btn" href={groupOpenUrl(g.id, metier)} target="_blank" rel="noopener noreferrer" onClick={() => setOuverts(o => ({ ...o, [g.id]: true }))}>{joint ? 'Ouvrir' : 'Rejoindre'} <ArrowUpRight size={12} weight="bold" /></a>}
+                              {!joint && !ouverts[g.id] && <button type="button" className="pp-x" onClick={() => setStatus(g.id, 'joined')} aria-label={`Je suis déjà dans ${g.name}`} title="J’y suis déjà"><Check size={14} weight="bold" /></button>}
+                              <button type="button" className="pp-x" onClick={() => setStatus(g.id, joint ? null : 'dismissed')} aria-label={joint ? `Je ne suis plus dans ${g.name}` : `Masquer ${g.name}`} title={joint ? 'Je n’y suis plus' : 'Masquer'}><X size={13} weight="bold" /></button>
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              {idees.length > 0 && listes.rejoindre.length > idees.length && <button type="button" data-apercu-ok className="pp-more" onClick={() => changer('rejoindre')}>Voir les {listes.rejoindre.length} groupes à rejoindre</button>}
+              {!tout && vus.length > 6 && <button type="button" data-apercu-ok className="pp-more pp-tel" onClick={() => setTout(true)}>Voir les {vus.length - 6} autres groupes</button>}
+            </>
+          )}
+        </section>
+      </div>
+
+      <section className="hh-c">
+        <div className="hh-ct" style={{ margin: 0 }}>{searches.length ? `D’autres groupes autour de ${ville}` : 'Les groupes de ta ville'}</div>
+        {searches.length ? (
+          <div className="pp-sr">{searches.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.label}<ArrowUpRight size={15} weight="bold" /></a>)}</div>
+        ) : <p className="hh-note">Indique ta ville sur ta fiche pour voir les recherches près de chez toi.</p>}
+      </section>
+
+      <div className="pp-tip">
+        <Lightbulb size={22} weight="fill" />
+        <div><b>Réponds aussi aux hôtes qui cherchent {CHERCHE[metier]}.</b> Ça marche souvent mieux qu’une annonce répétée. Lis d’abord le règlement du groupe.</div>
       </div>
     </div>
   )
-}
-
-const st: Record<string, React.CSSProperties> = {
-  heroVal: { fontFamily: 'var(--font-fraunces), serif', fontSize: 34, lineHeight: 1.1, color: 'var(--accent-text)' },
-  heroLbl: { fontSize: 12.5, color: 'var(--text-2)' },
-  note: { display: 'flex', gap: 10, padding: '12px 14px', borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55 },
-  empty: { fontSize: 14, color: 'var(--text-3)', padding: '20px 0' },
-  card: { display: 'flex', flexDirection: 'column', gap: 12, padding: 18, borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--border)', minWidth: 0 },
-  fbIco: { width: 36, height: 36, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
-  name: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontSize: 16, fontWeight: 500, lineHeight: 1.3, color: 'var(--text)' },
-  tag: { fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 99, background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)' },
-  desc: { margin: 0, fontSize: 13, lineHeight: 1.6, color: 'var(--text-2)' },
-  members: { display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start', fontSize: 12.5, color: 'var(--text-2)', padding: '5px 10px', borderRadius: 99, border: '1px solid var(--border)' },
-  actions: { display: 'flex', gap: 8, alignItems: 'center', marginTop: 'auto', flexWrap: 'wrap' },
-  join: { display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 13px', borderRadius: 10, border: '1px solid var(--border-2)', color: 'var(--text)', fontSize: 13, fontWeight: 600, textDecoration: 'none' },
-  ghost: { display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-2)', fontSize: 12.5, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' },
-  on: { border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)', fontWeight: 600 },
-  x: { width: 30, height: 30, borderRadius: 9, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-3)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
-  linkBtn: { background: 'none', border: 'none', padding: 0, color: 'var(--accent-text)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 },
-  panel: { display: 'flex', flexDirection: 'column', gap: 12, padding: 18, borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--border)' },
-  chip: { padding: '6px 11px', borderRadius: 99, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-2)', fontSize: 12.5, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' },
-  chipOn: { border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600 },
-  text: { width: '100%', minHeight: 230, resize: 'vertical', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)', fontSize: 13, lineHeight: 1.6, fontFamily: 'inherit', boxSizing: 'border-box' },
-  copy: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '12px 16px', borderRadius: 12, border: 'none', background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' },
-  search: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--text)', fontSize: 13.5, fontWeight: 500, textDecoration: 'none' },
 }

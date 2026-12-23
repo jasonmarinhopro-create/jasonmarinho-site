@@ -111,13 +111,13 @@ export function ClientComposer({ templates, author, ficheUrl, ficheTitle, photo,
       ) : (
         <>
           <div className="hh-tabs" style={{ marginTop: 12 }}>
-            {templates.map((x, i) => <button key={x.key} type="button" aria-pressed={i === sel} className={i === sel ? 'on' : undefined} onClick={() => setSel(i)}>{x.title}</button>)}
+            {templates.map((x, i) => <button key={x.key} type="button" data-apercu-ok aria-pressed={i === sel} className={i === sel ? 'on' : undefined} onClick={() => setSel(i)}>{x.title}</button>)}
           </div>
           <div className="hh-compose">
             <div className="hh-who"><span className="hh-av">{author.charAt(0).toUpperCase()}</span><div><b>{author}</b><small>Ton message, prêt à coller</small></div></div>
             {editing
               ? <textarea className="hh-area" style={{ marginTop: 10 }} rows={9} autoFocus value={text} onChange={e => setDrafts(d => ({ ...d, [t.key]: e.target.value }))} aria-label="Ton message" />
-              : <button type="button" className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le message"><span>{text}</span></button>}
+              : <button type="button" data-apercu-ok className="hh-fb" onClick={() => setEditing(true)} aria-label="Modifier le message"><span>{text}</span></button>}
             {ficheUrl && (
               <a className="hh-preview" href={ficheUrl} target="_blank" rel="noopener noreferrer">
                 <i>{photo && <img src={photo} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />}</i>
@@ -127,10 +127,10 @@ export function ClientComposer({ templates, author, ficheUrl, ficheTitle, photo,
           </div>
           {text.includes('[') && <p className="hh-small">Remplace les passages entre crochets avant de publier.</p>}
           <div className="hh-actions">
-            <button type="button" className="hh-cta g" onClick={async () => { if (await copyText(text)) { setCopied(true); setTimeout(() => setCopied(false), 2500) } }}>
+            <button type="button" data-apercu-ok className="hh-cta g" onClick={async () => { if (await copyText(text)) { setCopied(true); setTimeout(() => setCopied(false), 2500) } }}>
               {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}{copied ? 'Copié' : 'Copier le message'}
             </button>
-            <button type="button" className="hh-cta l" onClick={() => setEditing(v => !v)}><PencilSimple size={14} weight="bold" /> {editing ? 'Terminer' : 'Modifier'}</button>
+            <button type="button" data-apercu-ok className="hh-cta l" onClick={() => setEditing(v => !v)}><PencilSimple size={14} weight="bold" /> {editing ? 'Terminer' : 'Modifier'}</button>
           </div>
         </>
       )}

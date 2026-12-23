@@ -13,15 +13,18 @@ import { setInvoicingTool } from '@/lib/pros/billing-actions'
 import { TIIME_URL, INDY_URL } from '@/lib/pros/invoicing-partners'
 import type { ProKind } from '@/lib/pros/billing'
 
-export default function InvoicingCard({ kind, hasTool, tool, guideHref, accepted = false, onChange }: {
+export default function InvoicingCard({ kind, hasTool, tool, guideHref, accepted = false, nu = false, onChange }: {
   kind: ProKind
   hasTool: boolean
   tool: string | null
   guideHref: string
   /** Devis accepté : le ton passe à « fais la facture maintenant » */
   accepted?: boolean
+  /** Dans une fenêtre : sans cadre */
+  nu?: boolean
   onChange?: (has: boolean) => void
 }) {
+  const carte = nu ? { ...s.card, background: 'none', border: 'none', padding: 0 } : s.card
   const [has, setHas] = useState(hasTool)
   const [error, setError] = useState('')
   const [pending, start] = useTransition()
@@ -38,7 +41,7 @@ export default function InvoicingCard({ kind, hasTool, tool, guideHref, accepted
 
   if (has) {
     return (
-      <section style={s.card}>
+      <section style={carte}>
         <div style={s.title}><Receipt size={17} weight="bold" color="var(--accent-text)" /> {accepted ? 'Prochaine étape : la facture' : 'Tes factures'}</div>
         <p style={s.text}>
           {accepted ? 'Une fois la prestation faite, ' : 'Quand un devis est accepté, '}
@@ -51,7 +54,7 @@ export default function InvoicingCard({ kind, hasTool, tool, guideHref, accepted
   }
 
   return (
-    <section style={s.card}>
+    <section style={carte}>
       <div style={s.title}><Receipt size={17} weight="bold" color="var(--accent-text)" /> {accepted ? 'Prochaine étape : la facture' : 'Et pour les factures ?'}</div>
       <p style={s.text}>
         Les devis se font ici. La facture, elle, doit passer par une plateforme agréée dès septembre 2027 : autant prendre la bonne tout de suite. Les deux que je recommande ont une offre gratuite.

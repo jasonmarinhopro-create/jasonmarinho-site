@@ -31,7 +31,7 @@ async function contenu(kind: ProKind, page: PageApercu, fiche: FicheApercu) {
     case 'actualites': return <ActualitesScreen audience={METIERS[kind].slug} />
     case 'demandes': return cadre(
       <DemandesRecues contacts={await contactsApercu(kind, fiche.id)} gratuit={fiche.tier === 'gratuit'} onUpdateStatus={lectureSeule} onUpdateNotes={lectureSeule}
-        onDelete={lectureSeule} onAddToClients={lectureSeule} metier={metier} standalone />)
+        onDelete={lectureSeule} onAddToClients={lectureSeule} espace={METIERS[kind].espace} />)
     case 'clients': return cadre(
       <ClientsCrm clients={await clientsApercu(kind, fiche.id)} onCreate={lectureSeule} onUpdate={lectureSeule} onDelete={lectureSeule} metier={metier} />)
     case 'devis': {

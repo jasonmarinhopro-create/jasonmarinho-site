@@ -1,26 +1,46 @@
 'use client'
 
-// Accueil « Devis » des pros (photographes, équipes ménage), 04/10/2026.
-// Décision de Jason : l'app fait les devis (hors réforme de la facture
-// électronique), la facture se fait ensuite dans un outil agréé (Tiime, Indy
-// ou celui du pro, encart InvoicingCard). Chiffres de l'année, liste
-// filtrable, création en un clic, infos du pro remplies une seule fois.
-
-import { useMemo, useState } from 'react'
+// Page « Devis » des pros, 04/10/2026, refaite le 23/12/2026 (maquette validée
+// par Jason) : montant accepté en grand, devis en petites feuilles rangées en
+// trois colonnes (En attente, Acceptés, Brouillons), relance sur la feuille.
+// Décision de Jason : l'app fait les devis, la facture se fait ensuite dans un
+// outil agréé (Tiime, Indy ou celui du pro, InvoicingCard).
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { Plus, MagnifyingGlass, Check, Bell, Archive, IdentificationCard, Receipt, X } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { HH_CSS } from '@/app/dashboard/hub-css'
+import { useConfirm } from '@/components/ui/ConfirmDialog'
+import { sendDocument } from '@/lib/pros/billing-actions'
 import {
-  FileText, Plus, MagnifyingGlass, CaretRight, PencilSimple, ShieldCheck, Lightning,
-} from '@phosphor-icons/react/dist/ssr'
-import HubHero, { HeroEm, heroCard, heroCta } from '@/components/dashboard/HubHero'
-import BillingSettings from './BillingSettings'
-import InvoicingCard from './InvoicingCard'
-import { statusLabel, statusStyle } from './status'
-import {
-  displayStatus, eur, frDate, missingProfileFields, sellerDisplayName, yearStats,
+  displayStatus, missingProfileFields, sellerDisplayName, yearStats,
   type BillingProfile, type DisplayStatus, type ProDocument, type ProKind,
 } from '@/lib/pros/billing'
+import { PP_CSS } from '../pages-css'
+import BillingSettings from './BillingSettings'
+import InvoicingCard from './InvoicingCard'
 
-type Filter = 'tous' | 'en_attente' | 'accepte' | 'brouillon' | 'clos'
+const pl = (n: number) => (n > 1 ? 's' : '')
+const euros = (n: number) => (Number(n) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2 })
+/** Date seule (validité, émission) ou horodatage (acceptation, création) */
+const jour = (iso: string) => new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+const somme = (l: ProDocument[]) => l.reduce((n, d) => n + d.total_ttc, 0)
+const PAR_COLONNE = 2
+
+// Devis d'exemple du compte neuf (montants fictifs, marqué « Exemple »)
+const EXEMPLE: Record<ProKind, Array<[string, number]>> = {
+  photographer: [['Shooting photo du logement', 190], ['Vidéo courte pour les réseaux', 120]],
+  cleaner: [['Ménage de fin de séjour', 55], ['Gestion du linge, 2 lits', 24]],
+  depannage: [['Déplacement', 30], ["Main-d'œuvre, 2 heures", 90]],
+}
+
+type Colonne = 'en_attente' | 'accepte' | 'brouillon'
+const COLONNES: Array<{ k: Colonne; titre: string; point: string; vide: string }> = [
+  { k: 'en_attente', titre: 'En attente', point: '#FFC93C', vide: 'Aucun devis sans réponse' },
+  { k: 'accepte', titre: 'Acceptés', point: '#2E7A66', vide: 'Ton premier devis accepté arrivera ici' },
+  { k: 'brouillon', titre: 'Brouillons', point: 'var(--text-3)', vide: '' },
+]
 
 export default function BillingHub({ kind, base, guideHref, docs, profile: initialProfile, profileSaved, today, tableMissing }: {
   kind: ProKind
@@ -35,220 +55,213 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
   const [profile, setProfile] = useState(initialProfile)
   const [saved, setSaved] = useState(profileSaved)
   const [showSettings, setShowSettings] = useState(false)
-  const [filter, setFilter] = useState<Filter>('tous')
+  const [factures, setFactures] = useState(false)
   const [q, setQ] = useState('')
+  const [tout, setTout] = useState<Partial<Record<Colonne, true>>>({})
+  const [voirClos, setVoirClos] = useState(false)
+  const [relances, setRelances] = useState<Record<string, 'envoi' | 'ok'>>({})
+  const [erreur, setErreur] = useState('')
+  const { confirm, dialog } = useConfirm()
 
   const stats = useMemo(() => yearStats(docs, today), [docs, today])
   const missing = missingProfileFields(saved ? profile : null)
-  const year = today.slice(0, 4)
+  const mot = q.trim().toLowerCase()
+  const rows = useMemo(() => docs
+    .filter(d => !mot || `${d.number ?? ''} ${d.client_name ?? ''} ${d.title ?? ''}`.toLowerCase().includes(mot))
+    .map(d => ({ d, st: displayStatus(d, today) })), [docs, today, mot])
+  const de = (...st: DisplayStatus[]) => rows.filter(r => st.includes(r.st)).map(r => r.d)
+  const clos = de('refuse', 'expire')
+  const brouillons = docs.filter(d => d.status === 'brouillon').length
+  const fermer = useCallback(() => setFactures(false), [])
 
-  const rows = useMemo(() => docs.map(d => ({ d, st: displayStatus(d, today) })), [docs, today])
-  const match = (f: Filter, st: DisplayStatus) =>
-    f === 'tous' || (f === 'clos' ? st === 'refuse' || st === 'expire' : st === f)
-  const filtered = rows.filter(({ d, st }) => {
-    if (!match(filter, st)) return false
-    if (q.trim()) {
-      const hay = `${d.number ?? ''} ${d.client_name ?? ''} ${d.title ?? ''}`.toLowerCase()
-      if (!hay.includes(q.trim().toLowerCase())) return false
-    }
-    return true
-  })
-  const chips: Array<[Filter, string]> = [['tous', 'Tous'], ['en_attente', 'En attente'], ['accepte', 'Acceptés'], ['brouillon', 'Brouillons'], ['clos', 'Refusés ou expirés']]
-  const count = (f: Filter) => rows.filter(r => match(f, r.st)).length
+  async function relancer(d: ProDocument) {
+    if (!(await confirm({ message: `Envoyer un e-mail de relance à ${d.client_name || 'ton client'} pour le devis ${d.number ?? ''} ?`, confirmLabel: 'Relancer' }))) return
+    setErreur('')
+    setRelances(r => ({ ...r, [d.id]: 'envoi' }))
+    const res = await sendDocument(kind, d.id, true).catch(() => ({ ok: false as const, error: 'Connexion impossible. Réessaie.' }))
+    setRelances(r => {
+      const next = { ...r }
+      if (res.ok) next[d.id] = 'ok'; else delete next[d.id]
+      return next
+    })
+    if (!res.ok) setErreur(res.error)
+  }
 
-  if (tableMissing) {
-    return (
-      <div style={s.wrap}>
-        <div style={{ ...s.card, padding: 28 }}>
-          <div style={s.cardTitle}>Les devis arrivent très bientôt</div>
-          <p style={s.muted}>L&apos;outil est prêt, il reste une mise à jour technique à faire de mon côté. Reviens dans quelques heures.</p>
-        </div>
+  const cadre = (n: React.ReactNode) => (
+    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
+      <InlineStyle css={HH_CSS} />
+      <InlineStyle css={PP_CSS} />
+      {dialog}
+      <div className="pp">{n}</div>
+    </div>
+  )
+
+  if (tableMissing) return cadre(
+    <section className="hh-c">
+      <h1 className="hh-ct" style={{ margin: 0 }}>Les devis arrivent très bientôt</h1>
+      <p className="hh-note">L’outil est prêt, il reste une mise à jour technique à faire de mon côté. Reviens dans quelques heures.</p>
+    </section>
+  )
+
+  const feuille = (d: ProDocument, st: DisplayStatus) => (
+    <div key={d.id} className={`pp-doc${st === 'brouillon' ? ' dr' : ''}`}>
+      <small>{d.number ?? 'Pas encore envoyé'}{d.number && d.issue_date ? ` · ${jour(d.issue_date)}` : ''}</small>
+      <Link href={`${base}/${d.id}`} prefetch={false}>{d.client_name || 'Client à renseigner'}</Link>
+      {d.title && <small>{d.title}</small>}
+      <div className="m">{euros(d.total_ttc)}</div>
+      <div className="pp-docf">
+        <span>
+          {st === 'en_attente' ? (d.valid_until ? `Expire le ${jour(d.valid_until)}` : 'Sans réponse')
+            : st === 'accepte' ? (d.accepted_at ? `Accepté le ${jour(d.accepted_at)}` : 'Accepté')
+            : st === 'refuse' ? (d.refused_at ? `Refusé le ${jour(d.refused_at)}` : 'Refusé')
+            : st === 'expire' ? `Expiré le ${jour(d.valid_until!)}` : `Commencé le ${jour(d.created_at)}`}
+        </span>
+        {st === 'en_attente' && d.client_email ? (
+          relances[d.id] === 'ok' ? <span role="status"><Check size={13} weight="bold" style={{ verticalAlign: -2 }} /> Relancé</span>
+            : <button type="button" className="hh-btn" disabled={relances[d.id] === 'envoi'} onClick={() => relancer(d)}><Bell size={13} weight="bold" /> {relances[d.id] === 'envoi' ? 'Envoi…' : 'Relancer'}</button>
+        ) : <span className="hh-btn" aria-hidden>{st === 'brouillon' ? 'Terminer' : 'Ouvrir'}</span>}
       </div>
+    </div>
+  )
+
+  const nomOutil = profile.invoicing_tool
+  const reglages = (
+    <div className="pp-two">
+      <section className="hh-c pp-ifo">
+        <span className={`hh-ic${missing.length ? ' y' : ''}`}><IdentificationCard size={18} weight="bold" /></span>
+        <div>
+          <div className="hh-ct">Mes infos sur les devis</div>
+          <span className="hh-note">{missing.length ? `Il manque : ${missing.join(', ')}` : `${sellerDisplayName(profile)} · validité ${profile.quote_validity_days} jours`}</span>
+        </div>
+        <button type="button" className="hh-btn" onClick={() => setShowSettings(true)}>{missing.length ? 'Compléter' : 'Modifier'}</button>
+      </section>
+      <section className="hh-c pp-ifo">
+        <span className="hh-ic"><Receipt size={18} weight="bold" /></span>
+        <div>
+          <div className="hh-ct">{profile.has_invoicing_tool ? 'Tes factures' : 'Et pour les factures ?'}</div>
+          <span className="hh-note">{profile.has_invoicing_tool ? `Fais-les dans ${nomOutil || 'ton outil habituel'}` : 'Tiime ou Indy, avec une offre gratuite · Liens affiliés'}</span>
+        </div>
+        <button type="button" data-apercu-ok className="hh-btn" onClick={() => setFactures(true)}>{profile.has_invoicing_tool ? 'Voir' : 'Choisir'}</button>
+      </section>
+    </div>
+  )
+
+  const fenetres = (
+    <>
+      {showSettings && <BillingSettings kind={kind} initial={profile} onClose={() => setShowSettings(false)} onSaved={p => { setProfile(p); setSaved(true) }} />}
+      {factures && (
+        <Fenetre onClose={fermer}>
+          <InvoicingCard nu kind={kind} hasTool={profile.has_invoicing_tool} tool={nomOutil} guideHref={guideHref}
+            onChange={has => setProfile(p => ({ ...p, has_invoicing_tool: has }))} />
+        </Fenetre>
+      )}
+    </>
+  )
+
+  if (!docs.length) {
+    const lignes = EXEMPLE[kind]
+    return cadre(
+      <>
+        <section className="hh-c hh-hero pp-hero">
+          <div>
+            <h1 className="hh-h1">Ton premier <em>devis</em></h1>
+            <p>Les prestations de ton métier sont déjà proposées. Ton client reçoit un lien et accepte en ligne.</p>
+            <Link href={`${base}/nouveau`} prefetch={false} className="hh-cta y"><Plus size={15} weight="bold" /> Créer mon premier devis</Link>
+          </div>
+          <div className="pp-paper">
+            <div className="r"><h2>Devis</h2><span>Exemple</span></div>
+            {lignes.map(([l, p]) => <div key={l} className="r l"><span>{l}</span><b>{euros(p)}</b></div>)}
+            <div className="r t"><span>Total</span><b>{euros(lignes.reduce((n, l) => n + l[1], 0))}</b></div>
+            <span className="pp-stamp"><Check size={13} weight="bold" /> Accepté en ligne</span>
+          </div>
+        </section>
+        {reglages}
+        {fenetres}
+      </>
     )
   }
 
-  return (
-    <div style={s.wrap}>
-      <HubHero
-        eyebrowIcon={<FileText size={14} weight="bold" />}
-        eyebrow="Devis"
-        title={<>Tes devis, <HeroEm>prêts en 2 minutes</HeroEm></>}
-        desc="Un devis propre envoyé par e-mail, que ton client accepte en ligne en un clic. Tes prestations habituelles sont proposées, les mentions obligatoires ajoutées pour toi."
-        steps={[
-          ['Crée', 'ton devis à partir de tes prestations'],
-          ['Envoie', 'le lien : ton client l\'accepte en ligne'],
-          ['Facture', 'ensuite dans ton outil de facturation'],
-        ]}
-        aside={
-          <div style={{ ...heroCard, flex: '1 1 100%', minWidth: 0, gap: 12 }}>
-            <div style={s.asideTitle}>En {year}</div>
-            <Stat label="Devis envoyés" value={String(stats.envoyes)} />
-            <Stat label="Acceptés" value={stats.acceptes ? `${eur(stats.montantAccepte)} (${stats.acceptes})` : '0'} strong />
-            <Stat label="En attente de réponse" value={stats.enAttente ? `${eur(stats.montantEnAttente)} (${stats.enAttente})` : 'Aucun'} />
-            {stats.tauxAcceptation !== null && <Stat label="Taux d&apos;acceptation" value={`${stats.tauxAcceptation} %`} />}
-          </div>
-        }
-      >
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 18 }}>
-          <Link href={`${base}/nouveau`} style={heroCta}><Plus size={16} weight="bold" /> Nouveau devis</Link>
+  const grand = stats.montantAccepte > 0 ? { l: `Accepté en ${today.slice(0, 4)}`, n: stats.montantAccepte }
+    : stats.montantEnAttente > 0 ? { l: 'En attente de réponse', n: stats.montantEnAttente } : null
+
+  return cadre(
+    <>
+      <section className={`hh-c hh-hero pp-hero${grand ? '' : ' seul'}`}>
+        <div>
+          <h1 className="hh-h1">Mes <em>devis</em></h1>
+          <p>{stats.enAttente ? `${stats.enAttente} client${pl(stats.enAttente)} ${stats.enAttente > 1 ? 'n’ont' : 'n’a'} pas encore répondu.`
+            : brouillons ? `${brouillons} brouillon${pl(brouillons)} à terminer et à envoyer.` : 'Aucun devis en attente de réponse.'}</p>
+          <Link href={`${base}/nouveau`} prefetch={false} className="hh-cta y"><Plus size={15} weight="bold" /> Nouveau devis</Link>
         </div>
-      </HubHero>
-
-      {missing.length > 0 && (
-        <div style={s.setup}>
-          <span style={s.setupIcon}><Lightning size={18} weight="fill" /></span>
-          <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-            <div style={{ fontWeight: 700, color: 'var(--text)', fontSize: 14.5 }}>Avant ton premier devis, 1 minute de réglages</div>
-            <div style={s.muted}>Il manque {missing.join(', ')}. Ces infos apparaissent sur chaque devis.</div>
+        {grand && (
+          <div className="pp-gl">
+            <small>{grand.l}</small>
+            <div className="pp-n">{euros(grand.n)}</div>
+            <div className="pp-split" aria-hidden>
+              {stats.montantAccepte > 0 && <i style={{ flex: stats.montantAccepte, background: '#7CE0B5' }} />}
+              {stats.montantEnAttente > 0 && <i style={{ flex: stats.montantEnAttente, background: '#FFD56B' }} />}
+            </div>
+            <div className="pp-leg">
+              {stats.acceptes > 0 && <span><i style={{ background: '#7CE0B5' }} />{stats.acceptes} accepté{pl(stats.acceptes)}</span>}
+              {stats.enAttente > 0 && <span><i style={{ background: '#FFD56B' }} />{stats.montantAccepte > 0 ? `${euros(stats.montantEnAttente)} en attente` : `${stats.enAttente} devis envoyé${pl(stats.enAttente)}`}</span>}
+            </div>
           </div>
-          <button onClick={() => setShowSettings(true)} className="btn-primary">Compléter mes infos</button>
+        )}
+      </section>
+
+      <section className="hh-c">
+        <div className="pp-bar">
+          <div className="hh-ct">Où en sont tes devis</div>
+          <label className="pp-find">
+            <MagnifyingGlass size={15} weight="bold" />
+            <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Client, numéro, objet" aria-label="Chercher un devis" />
+          </label>
         </div>
-      )}
-
-      <div style={s.cols}>
-        <section style={{ ...s.card, flex: '999 1 560px', minWidth: 0 }}>
-          <div style={s.toolbar}>
-            <div style={s.chips}>
-              {chips.map(([f, l]) => (
-                <button key={f} data-apercu-ok onClick={() => setFilter(f)} style={{ ...s.chip, ...(filter === f ? s.chipOn : {}) }}>
-                  {l} <span style={s.chipCount}>{count(f)}</span>
-                </button>
-              ))}
-            </div>
-            <label style={s.search}>
-              <MagnifyingGlass size={15} color="var(--text-muted)" />
-              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Client, numéro, objet…" style={s.searchInput} />
-            </label>
-          </div>
-
-          {filtered.length === 0 ? (
-            <div style={s.empty}>
-              <div style={s.emptyIcon}><FileText size={26} /></div>
-              <div style={{ fontWeight: 700, color: 'var(--text)' }}>{docs.length ? 'Rien ici avec ces filtres' : 'Ton premier devis t\'attend'}</div>
-              <div style={s.muted}>{docs.length ? 'Change de filtre ou de recherche.' : 'Choisis tes prestations, ajoute ton client, envoie. Ton client reçoit un lien pour accepter en ligne.'}</div>
-              {!docs.length && <Link href={`${base}/nouveau`} className="btn-primary" style={{ marginTop: 6, textDecoration: 'none' }}><Plus size={15} weight="bold" /> Créer un devis</Link>}
-            </div>
-          ) : (
-            <ul style={s.list}>
-              {filtered.map(({ d, st }) => (
-                <li key={d.id}>
-                  <Link href={`${base}/${d.id}`} style={s.row} className="billing-row">
-                    <span style={s.kindIcon}><FileText size={18} weight="bold" /></span>
-                    <span style={{ flex: '1 1 auto', minWidth: 0 }}>
-                      <span style={s.rowTitle}>{d.client_name || 'Client à renseigner'}</span>
-                      <span style={s.rowSub}>{d.number ?? 'Brouillon'}{d.title ? ` · ${d.title}` : ''}</span>
-                    </span>
-                    <span className="br-date" style={s.rowDate}>{d.issue_date ? frDate(d.issue_date) : frDate(d.created_at.slice(0, 10))}</span>
-                    <span className="br-right" style={s.rowRight}>
-                      <span style={s.rowAmount}>{eur(d.total_ttc)}</span>
-                      <span style={statusStyle(st)}>{statusLabel(st)}</span>
-                    </span>
-                    <CaretRight className="br-chev" size={15} color="var(--text-muted)" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <aside style={s.side}>
-          <section style={s.card}>
-            <div style={s.sideHead}>
-              <div style={s.cardTitle}>Mes infos sur les devis</div>
-              <button onClick={() => setShowSettings(true)} style={s.editBtn}><PencilSimple size={14} weight="bold" /> Modifier</button>
-            </div>
-            {saved ? (
-              <div style={s.infoList}>
-                <Info2 k="Nom" v={sellerDisplayName(profile) || 'À compléter'} />
-                {profile.trade_name && <Info2 k="Nom commercial" v={profile.trade_name} />}
-                <Info2 k="SIRET" v={profile.siret || 'À compléter'} warn={!profile.siret} />
-                <Info2 k="Adresse" v={profile.address || 'À compléter'} warn={!profile.address} />
-                <Info2 k="TVA" v={profile.vat_mode === 'franchise' ? 'Non applicable (franchise)' : `${String(profile.default_vat_rate).replace('.', ',')} %`} />
-                <Info2 k="Validité" v={`${profile.quote_validity_days} jours`} />
+        {erreur && <p className="hh-note" role="alert" style={{ color: 'var(--danger-text)' }}>{erreur}</p>}
+        <div className="pp-kb">
+          {COLONNES.map(({ k, titre, point, vide }) => {
+            const l = de(k)
+            const vus = tout[k] ? l : l.slice(0, PAR_COLONNE)
+            return (
+              <div key={k} className="pp-col">
+                <div className="pp-colh"><i style={{ background: point }} />{titre}{l.length > 0 && <span>{k === 'brouillon' ? l.length : euros(somme(l))}</span>}</div>
+                {vus.map(d => feuille(d, k))}
+                {l.length > vus.length && <button type="button" data-apercu-ok className="pp-more" onClick={() => setTout(t => ({ ...t, [k]: true }))}>{l.length - vus.length > 1 ? `Voir les ${l.length - vus.length} autres` : 'Voir le dernier'}</button>}
+                {k === 'brouillon' && !mot ? <Link href={`${base}/nouveau`} prefetch={false} className="pp-vide"><Plus size={15} weight="bold" /> Nouveau devis</Link>
+                  : !l.length && <div className="pp-vide">{mot ? 'Rien avec cette recherche' : vide}</div>}
               </div>
-            ) : (
-              <p style={s.muted}>Nom, SIRET, adresse et TVA : à remplir une fois, repris sur tous tes devis.</p>
-            )}
-          </section>
+            )
+          })}
+        </div>
+        {clos.length > 0 && (
+          <div className="pp-end">
+            <button type="button" data-apercu-ok className="pp-more" aria-expanded={voirClos} onClick={() => setVoirClos(v => !v)}><Archive size={15} weight="bold" /> {voirClos ? 'Cacher les devis refusés ou expirés' : `${clos.length} devis refusé${pl(clos.length)} ou expiré${pl(clos.length)}`}</button>
+            {voirClos && <div className="pp-clos">{clos.map(d => feuille(d, displayStatus(d, today)))}</div>}
+          </div>
+        )}
+      </section>
+      {reglages}
+      {fenetres}
+    </>
+  )
+}
 
-          <InvoicingCard
-            kind={kind} hasTool={profile.has_invoicing_tool} tool={profile.invoicing_tool} guideHref={guideHref}
-            onChange={has => setProfile(p => ({ ...p, has_invoicing_tool: has }))}
-          />
-
-          <section style={s.card}>
-            <div style={s.cardTitle}><ShieldCheck size={17} weight="bold" color="var(--accent-text)" style={{ verticalAlign: -3, marginRight: 6 }} />Ce que l&apos;outil gère pour toi</div>
-            <ul style={s.tips}>
-              <li>Un numéro par devis, une série par année (D{year}-0001…).</li>
-              <li>Mentions ajoutées selon ton statut : « EI », franchise de TVA, date de validité.</li>
-              <li>Ton client accepte en ligne : date et nom gardés sur le devis, et tu es prévenu.</li>
-              <li>Un devis envoyé ne se modifie plus : duplique-le pour faire une nouvelle version.</li>
-            </ul>
-          </section>
-        </aside>
+function Fenetre({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  const boite = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const avant = document.activeElement as HTMLElement | null
+    boite.current?.focus()
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', esc)
+    return () => { window.removeEventListener('keydown', esc); avant?.focus?.() }
+  }, [onClose])
+  return createPortal(
+    <div className="hh-modal" onClick={onClose}>
+      <div ref={boite} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Outil de facturation" onClick={e => e.stopPropagation()} style={{ outline: 'none', position: 'relative' }}>
+        <button type="button" data-apercu-ok onClick={onClose} aria-label="Fermer" className="hh-cta l" style={{ position: 'absolute', top: 14, right: 14, margin: 0, border: 'none', padding: 9, cursor: 'pointer' }}><X size={15} weight="bold" /></button>
+        {children}
       </div>
-
-      {showSettings && (
-        <BillingSettings kind={kind} initial={profile} onClose={() => setShowSettings(false)} onSaved={p => { setProfile(p); setSaved(true) }} />
-      )}
-      <style>{`
-        .billing-row:hover { background: var(--surface-2, rgba(0,76,63,.04)); }
-        @media (max-width: 640px) {
-          .billing-row .br-date, .billing-row .br-chev { display: none; }
-          .billing-row .br-right { flex-direction: column; align-items: flex-end; gap: 4px; }
-        }
-      `}</style>
-    </div>
+    </div>,
+    document.body
   )
-}
-
-function Stat({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-      <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{label}</span>
-      <span style={{ fontSize: strong ? 18 : 15, fontWeight: 700, color: strong ? 'var(--accent-text)' : 'var(--text)', fontVariantNumeric: 'tabular-nums' }}>{value}</span>
-    </div>
-  )
-}
-
-function Info2({ k, v, warn }: { k: string; v: string; warn?: boolean }) {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
-      <span style={{ color: 'var(--text-muted)', flexShrink: 0 }}>{k}</span>
-      <span style={{ color: warn ? 'var(--ton-ambre)' : 'var(--text)', fontWeight: 600, textAlign: 'right' as const, overflowWrap: 'anywhere' }}>{v}</span>
-    </div>
-  )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: '20px var(--dash-page-px) 48px', width: '100%', display: 'flex', flexDirection: 'column', gap: 20 },
-  asideTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 18, color: 'var(--text)' },
-  setup: { display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '16px 18px', borderRadius: 16, background: 'color-mix(in srgb, #FFD56B 18%, var(--surface))', border: '1px solid color-mix(in srgb, #FFD56B 55%, transparent)' },
-  setupIcon: { width: 38, height: 38, borderRadius: 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-text)', color: 'var(--bg)', flexShrink: 0 },
-  cols: { display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' },
-  side: { flex: '1 1 320px', maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 },
-  card: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 18, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 },
-  cardTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 17, color: 'var(--text)' },
-  muted: { fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.6 },
-  toolbar: { display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' },
-  chips: { display: 'flex', gap: 6, flexWrap: 'wrap' },
-  chip: { padding: '6px 12px', borderRadius: 99, border: '1px solid var(--border)', background: 'transparent', fontSize: 12.5, fontWeight: 600, color: 'var(--text-2)', cursor: 'pointer' },
-  chipCount: { fontSize: 11, fontWeight: 700, marginLeft: 4, opacity: 0.7 },
-  chipOn: { border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  search: { display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg)', flex: '0 1 240px', minWidth: 160 },
-  searchInput: { border: 'none', outline: 'none', background: 'transparent', fontSize: 13.5, color: 'var(--text)', width: '100%' },
-  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
-  row: { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 10px', borderRadius: 12, textDecoration: 'none', color: 'inherit', borderBottom: '1px solid var(--border)' },
-  kindIcon: { width: 38, height: 38, borderRadius: 11, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre)', flexShrink: 0 },
-  rowTitle: { display: 'block', fontWeight: 700, fontSize: 14.5, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  rowSub: { display: 'block', fontSize: 12.5, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  rowDate: { fontSize: 12.5, color: 'var(--text-muted)', whiteSpace: 'nowrap' },
-  rowRight: { display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 },
-  rowAmount: { fontSize: 14.5, fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', minWidth: 84, textAlign: 'right' },
-  empty: { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 6, padding: '34px 16px' },
-  emptyIcon: { width: 56, height: 56, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg)', color: 'var(--accent-text)', marginBottom: 6 },
-  sideHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
-  editBtn: { display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: '1px solid var(--border)', borderRadius: 9, padding: '6px 10px', fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', cursor: 'pointer' },
-  infoList: { display: 'flex', flexDirection: 'column', gap: 8 },
-  tips: { margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55 },
 }
