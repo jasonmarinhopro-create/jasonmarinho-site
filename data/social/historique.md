@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-23 10:40 UTC.
+Mis à jour le 2026-12-23 16:50 UTC.
 
 - 2026-12-24 · photo · threads-test-du-chauffage · FB - · IG - · Threads pending · « Astuce express : invite un ami dans ton logement et demande-lui de monter le chauffage, sans rien lui explique »
 - 2026-12-24 · stories (4 écrans) · stories-petite-attention-arrivee · FB - · IG - · stories FB pending IG pending · « Stories : Une petite attention à l'arrivée, sans gros budget / Simple, et vraiment local / Le détail qui sert  »
