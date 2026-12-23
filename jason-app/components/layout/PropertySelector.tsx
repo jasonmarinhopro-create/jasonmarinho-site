@@ -4,6 +4,8 @@ import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { House, CaretUp, Check, SquaresFour, Gear, Plus } from '@phosphor-icons/react/dist/ssr'
+import LogementPicker from '@/components/logements/LogementPicker'
+import { RECHERCHE_DES } from '@/lib/logements/liste'
 import { chooseLogement, SCOPE_EVENT } from '@/components/logements/scope-client'
 import type { PropertyLite } from '@/lib/queries/active-property'
 
@@ -91,6 +93,8 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   // s'il y a plus d'1 logement (rendu conditionnel dans le dropdown).
   const interactive = true
   const hasMultiple = allProperties.length > 1
+  /** Trop de noms pour une simple liste : recherche et ordre alphabétique */
+  const long = allProperties.length >= RECHERCHE_DES
 
   // Changer de logement laisse sur la page ouverte (23/12/2026, demande de
   // Jason) : elle se recalcule pour ce logement. Seule la fiche d'un logement
@@ -114,7 +118,8 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   return (
     <div ref={wrapRef} style={collapsed ? { ...styles.wrap, margin: '8px 0' } : styles.wrap}>
       {open && (
-        <div style={styles.dropdown} role="menu">
+        <div style={{ ...styles.dropdown, ...(long ? styles.dropdownLong : null) }} role={long ? 'dialog' : 'menu'} aria-label={long ? 'Choisir un logement' : undefined}>
+          {long ? <LogementPicker choices={allProperties} current={isAll ? 'all' : selectedId} onPick={pick} onClose={() => setOpen(false)} /> : <>
           {/* Tous les logements (vue agrégée) — visible uniquement si plusieurs */}
           {hasMultiple && (
             <button
@@ -146,6 +151,7 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
               </button>
             )
           })}
+          </>}
           <div style={styles.divider} />
           <Link href="/dashboard/logements" style={styles.item} onClick={() => setOpen(false)}>
             <span style={styles.itemIco}><Gear size={13} /></span>
@@ -228,6 +234,7 @@ const styles: Record<string, React.CSSProperties> = {
     maxHeight: '320px',
     overflowY: 'auto',
   },
+  dropdownLong: { right: 'auto', width: 'min(320px, calc(100vw - 32px))', maxHeight: 'min(560px, 75vh)', overflowY: 'visible', padding: '10px' },
   item: {
     display: 'flex', alignItems: 'center', gap: '8px',
     width: '100%', padding: '7px 10px',

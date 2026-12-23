@@ -222,6 +222,22 @@ Constat (base, comptes admin exclus) : 6 inscrits sur 63 avec un logement, parco
 - **Restent sur tous les logements, exprès** : lien de l'équipe de ménage, export du calendrier, notifications (le nom du logement y est écrit) ; l'objectif annuel de l'accueil est masqué quand un logement est choisi.
 - `calendar_events.logement_id` est rempli pour les nouveaux ménages, RDV et tâches ; les anciens sont reconnus par leur titre.
 
+### Beaucoup de logements : Planning, Aujourd'hui, recherche (étape 2)
+
+Principe : chaque outil apparaît au nombre de logements où il sert, jamais avant (seuils dans `lib/logements/liste.ts`).
+
+| Logements | Ce qui change |
+|---|---|
+| 0 ou 1 | rien |
+| 2 à 4 | vue **Planning** proposée à côté de Mois et Liste ; Mois reste affiché d'office (une ligne par logement y suffit) |
+| 5 et plus (`BEAUCOUP`) | Planning affiché d'office, avec sa recherche ; onglet **Aujourd'hui** (`/dashboard/calendrier/jour`) |
+| 8 et plus (`RECHERCHE_DES`) | recherche dans le choix du logement (`LogementPicker`, feuille `LogementSheet` au téléphone), derniers ouverts, ordre alphabétique |
+
+- `PlanningView.tsx` + `lib/calendar/planning.ts` (testé) : 14 jours (7 au téléphone), une ligne par logement, groupes par `logements.proprietaire_nom` s'il est rempli, deux séjours en même temps signalés, jours fermés hachurés par logement, jour libre touché = formulaire pré-rempli. Masqué quand un logement est choisi. Un choix de vue gardé sur l'appareil l'emporte sur l'affichage d'office.
+- `calendrier/jour` + `lib/calendar/journee.ts` (testé) : hier, aujourd'hui, demain ; ménages avant une arrivée le jour même en premier ; `?date=…&sejour=clé` ouvre le séjour dans le calendrier.
+- Propriétaire et adresse ne sont pas dans le menu chargé partout : `GET /api/me/active-property`, lu à l'ouverture de la liste. Le champ « Nom du propriétaire » propose ceux déjà saisis et remplit e-mail et téléphone vides, **jamais l'IBAN**.
+- Pas fait : filtrer toutes les pages par propriétaire (`scopeOf` ne connaît qu'un logement).
+
 ## Accueil sur téléphone en cartes courtes (29/11/2026, maquette validée par Jason)
 
 **Remplacé le 29/11/2026 au soir par l'« Accueil allégé »** (même page sur ordinateur et téléphone, plus de `.home-m`) : bonjour + date et résumé, 4 cartes chiffres (encaissés, déjà réservés, objectif, arrivées sur 14 jours ; 2 par ligne sous 900 px), puis colonnes (Aujourd'hui, déclarations, révision, 14 prochains jours sur ordinateur seulement | Reprendre ma formation, Mes plateformes, raccourcis Groupes Facebook / Trouver un pro / Actualités). Bandeau vert HubHero et grille d'actualités retirés de l'Accueil. Règle : `docs/claude/conventions.md`, « Espacements et surfaces ».

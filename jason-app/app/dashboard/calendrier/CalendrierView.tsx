@@ -30,6 +30,8 @@ import ConnectForm from './ConnectForm'
 import { CANAL_CSS, CAL_CSS } from './cal-css'
 import MonthGrid, { type GridItem } from './MonthGrid'
 import ListView from './ListView'
+import PlanningView, { PLAN_CSS } from './PlanningView'
+import { BEAUCOUP, plat } from '@/lib/logements/liste'
 import EventForm, { type FormCat, type FormValues } from './EventForm'
 import { Connect, DayBody, longDay, PanelHead, shortDay, StayBody, SuiviBody, type PanelData, type StayEdit } from './StayPanel'
 
@@ -65,6 +67,8 @@ type View =
   | { t: 'day' | 'connect' }
   | { t: 'stay' | 'suivi'; key: string }
   | { t: 'form'; init: FormInit; editing: CalEvent | null; range: boolean; id: number }
+type Mode = 'month' | 'list' | 'planning'
+const isMode = (v: unknown): v is Mode => v === 'month' || v === 'list' || v === 'planning'
 type Filter = 'all' | 'sejours' | 'menages' | 'rdv-tache' | 'synchro'
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
@@ -104,7 +108,13 @@ export default function CalendrierView({
   const [month, setMonth] = useState(Number(today.slice(5, 7)) - 1)
   const [selected, setSelected] = useState(today)
   const [range, setRange] = useState<{ start: string; end: string } | null>(null)
-  const [mode, setMode] = useState<'month' | 'list'>(searchParams?.get('view') === 'list' ? 'list' : 'month')
+  // Planning : une ligne par logement. Proposé dès 2 logements, affiché d'office
+  // à partir de 5 ; jamais quand un seul logement est affiché.
+  const beaucoup = logementOptions.length >= BEAUCOUP
+  const canPlan = multi && !scope
+  const [picked, setPicked] = useState<Mode>(() => { const v = searchParams?.get('view'); return isMode(v) ? v : beaucoup ? 'planning' : 'month' })
+  const mode: Mode = picked === 'planning' && !canPlan ? 'month' : picked
+  const [planFrom, setPlanFrom] = useState(today)
   const [monthsShown, setMonthsShown] = useState<1 | 2>(1)
   const [phoneMonths, setPhoneMonths] = useState(3)
   const [phone, setPhone] = useState<boolean | null>(null)
@@ -167,11 +177,14 @@ export default function CalendrierView({
     // ?date=AAAA-MM-JJ : semaine de l'Accueil
     const d = searchParams?.get('date')
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
-      setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1); setSelected(d); setView({ t: 'day' }); setSheet(true)
+      setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1); setSelected(d); setPlanFrom(d); setSheet(true)
+      // &sejour=clé : séjour touché sur la page Aujourd'hui
+      const k = searchParams?.get('sejour')
+      setView(k ? { t: 'stay', key: k } : { t: 'day' })
     }
     // ?view= passe avant le dernier choix gardé sur l'appareil
     const v = searchParams?.get('view') ?? read('cal-view-mode')
-    if (v === 'list' || v === 'month') setMode(v)
+    if (isMode(v)) setPicked(v)
   }, [searchParams])
 
   // Synchronisation à l'ouverture si la dernière date de plus de 15 minutes
@@ -237,13 +250,14 @@ export default function CalendrierView({
   ], [contractById, sejours, icalStays])
 
   const q = search.trim().toLowerCase()
-  const match = useCallback((...t: Array<string | null | undefined>) => !q || t.some(x => (x ?? '').toLowerCase().includes(q)), [q])
+  const match = useCallback((...t: Array<string | null | undefined>) => !q || t.some(x => plat(x).includes(plat(q))), [q])
+  const proprio = useMemo(() => new Map(logementOptions.map(l => [normNom(l.nom), l.proprietaire])), [logementOptions])
 
   const stays = useMemo(() => allStays.filter(s => {
     if (filter === 'menages' || filter === 'rdv-tache') return false
     if (s.kind === 'ical' ? hidden.has(feedColor.get(s.key) ?? '') : filter === 'synchro' || hidden.has('internal')) return false
-    return match(s.who, s.logement, CANAL_LABEL[s.canal])
-  }), [allStays, filter, hidden, feedColor, match])
+    return match(s.who, s.logement, CANAL_LABEL[s.canal], proprio.get(normNom(s.logement)))
+  }), [allStays, filter, hidden, feedColor, match, proprio])
 
   const shownEvents = useMemo(() => events.filter(e => {
     const cat = catToDisplay(e.category)
@@ -254,8 +268,8 @@ export default function CalendrierView({
   }), [events, filter, match, nomOf])
 
   const slots = useMemo(
-    () => (filter === 'rdv-tache' || filter === 'synchro' ? [] : menageSlots.filter(m => match(m.logementName, m.voyageurSortant, m.voyageurEntrant))),
-    [menageSlots, filter, match],
+    () => (filter === 'rdv-tache' || filter === 'synchro' ? [] : menageSlots.filter(m => match(m.logementName, m.voyageurSortant, m.voyageurEntrant, proprio.get(normNom(m.logementName))))),
+    [menageSlots, filter, match, proprio],
   )
   const isDone = useCallback((m: MenageSlot) => menageDone(events, m.date, m.logementName, noms, m.logementId), [events, noms])
 
@@ -278,6 +292,13 @@ export default function CalendrierView({
     return m
   }, [slots, shownEvents, isDone])
 
+  const needs = useCallback((s: Stay) => todosOf(s).length > 0 || (s.guestMissing && diffDays(today, s.start) <= 7 && s.end >= today), [todosOf, today])
+  // Jours fermés, logement par logement (dans la vue Mois, tous ensemble)
+  const blockedEvents = useMemo(() => {
+    const nomOfFeed = new Map(icalFeeds.map(f => [f.id, f.logement]))
+    return mode === 'planning' && filter !== 'menages' && filter !== 'rdv-tache' ? icalEvents.filter(e => isBlockedIcalEvent(e.title, e.description)).map(e => ({ ...e, logement: nomOfFeed.get(e.feed_id) ?? null })) : []
+  }, [icalFeeds, icalEvents, mode, filter])
+
   const showConnect = !connectHidden && icalFeeds.length === 0 && allStays.length === 0
 
   const items = useMemo<GridItem[]>(() => {
@@ -285,10 +306,9 @@ export default function CalendrierView({
     const known = new Set(names.map(n => n.trim().toLowerCase()))
     const lane = lanesOf([...logementOptions.map(l => l.nom).filter(n => known.has(n.trim().toLowerCase())), ...names])
     const out: GridItem[] = stays.map(s => {
-      const soon = diffDays(today, s.start) <= 7 && s.end >= today
       return {
         key: s.key, start: s.start, end: s.end, span: 'stay', lane: lane(s.logement), title: s.guestMissing && s.canal !== 'autre' ? CANAL_LABEL[s.canal] : s.who, sub: s.logement, tone: s.canal,
-        todo: todosOf(s).length > 0 || (s.guestMissing && soon), past: s.end < today,
+        todo: needs(s), past: s.end < today,
         hint: [s.who, s.logement, CANAL_LABEL[s.canal], `${shortDay(s.start)} au ${shortDay(s.end)}`, `${nightsOfStay(s)} nuit${nightsOfStay(s) > 1 ? 's' : ''}`].filter(Boolean).join(', '),
         open: { stay: s.key },
       }
@@ -305,7 +325,7 @@ export default function CalendrierView({
       ;[[4, 8, 'direct'], [8, 12, 'airbnb'], [15, 20, 'booking'], [22, 26, 'airbnb']].forEach(([a, b, c], i) => out.push({ key: `ex-${i}`, start: at(a as number), end: at(b as number), span: 'stay', lane: 0, title: 'Exemple', sub: '', tone: c as GridItem['tone'], todo: false, past: false, hint: 'Exemple', open: { day: at(a as number) } }))
     }
     return out
-  }, [stays, allStays, logementOptions, shownEvents, todosOf, today, showConnect, nomOf])
+  }, [stays, allStays, logementOptions, shownEvents, needs, today, showConnect, nomOf])
   const ghost = items.length > 0 && items[0].key.startsWith('ex-')
 
   // ── Ouvrir un jour, un séjour, le formulaire ──────────────────────────────
@@ -538,7 +558,7 @@ export default function CalendrierView({
   }
 
   const setMonths = (n: 1 | 2) => { setMonthsShown(n); save('jm-cal-months', String(n)) }
-  const changeMode = (m: 'month' | 'list') => { setMode(m); save('cal-view-mode', m) }
+  const changeMode = (m: Mode) => { setPicked(m); save('cal-view-mode', m) }
   const step = (n: number) => { const d = addMonths(year, month, n); setYear(d.y); setMonth(d.m) }
   const hideConnect = () => { setConnectHidden(true); save(connectKey, '1') }
   const openConnect = () => { setMenu(null); setRange(null); show({ t: 'connect' }) }
@@ -552,6 +572,10 @@ export default function CalendrierView({
     })
   }
   const startTour = () => { setMenu(null); router.replace('/dashboard/calendrier?tour=1', { scroll: false }); window.dispatchEvent(new CustomEvent('jm-tour-open')) }
+
+  const planDays = phone ? 7 : 14
+  const planTitle = `${shortDay(planFrom)} au ${shortDay(shiftDay(planFrom, planDays - 1))}`
+  const stepPlan = (n: number) => setPlanFrom(d => shiftDay(d, n * 7))
 
   // ── Affichage ─────────────────────────────────────────────────────────────
   const count = phone === false ? monthsShown : phoneMonths
@@ -620,26 +644,32 @@ export default function CalendrierView({
 
   return (
     <div className="jc-vars jc-root">
-      <InlineStyle css={CANAL_CSS + CAL_CSS} />
+      <InlineStyle css={CANAL_CSS + CAL_CSS + PLAN_CSS} />
       {dialog}
       <div className="jc-card">
         <div className="jc-main">
-          <div className="jc-tb" ref={tools}>
-            {mode === 'list' ? <h2 data-tour="calendrier-monthnav" style={{ padding: '7px 0' }}>À venir</h2> : <div className="jc-nav" data-tour="calendrier-monthnav" style={{ display: 'flex', alignItems: 'center' }}>
+          <div className={`jc-tb${canPlan ? ' p3' : ''}`} ref={tools}>
+            {mode === 'list' ? <h2 data-tour="calendrier-monthnav" style={{ padding: '7px 0' }}>À venir</h2> : mode === 'planning' ? <div className="jc-nav" data-tour="calendrier-monthnav" style={{ display: 'flex', alignItems: 'center' }}>
+              <button type="button" className="jc-rb" onClick={() => stepPlan(-1)} aria-label="Semaine précédente"><CaretLeft size={16} weight="bold" /></button>
+              <h2 aria-live="polite">{planTitle}</h2>
+              <button type="button" className="jc-rb" onClick={() => stepPlan(1)} aria-label="Semaine suivante"><CaretRight size={16} weight="bold" /></button>
+            </div> : <div className="jc-nav" data-tour="calendrier-monthnav" style={{ display: 'flex', alignItems: 'center' }}>
               <button type="button" className="jc-rb" onClick={() => step(-1)} aria-label="Mois précédent"><CaretLeft size={16} weight="bold" /></button>
               <h2 aria-live="polite">{MONTHS_FR[month]}{monthsShown === 2 && ` et ${MONTHS_FR[second.m].toLowerCase()}`}<span className={monthsShown === 2 ? 'jc-year' : undefined}> {year}</span></h2>
               <button type="button" className="jc-rb" onClick={() => step(1)} aria-label="Mois suivant"><CaretRight size={16} weight="bold" /></button>
             </div>}
+            {mode === 'planning' && planFrom !== today && <button type="button" className="jc-chip" onClick={() => { setPlanFrom(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>}
             {elsewhere && mode === 'month' && <button type="button" className="jc-chip" onClick={() => { goTo(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>}
             <span className="jc-lg">{scopeChip}</span>
             <span className="jc-sp" />
             <div className="jc-seg" data-tour="calendrier-views" role="group" aria-label="Affichage">
               <button type="button" className={mode === 'month' ? 'on' : ''} aria-pressed={mode === 'month'} onClick={() => changeMode('month')}>Mois</button>
               <button type="button" className={mode === 'list' ? 'on' : ''} aria-pressed={mode === 'list'} onClick={() => changeMode('list')}>Liste</button>
+              {canPlan && <button type="button" className={mode === 'planning' ? 'on' : ''} aria-pressed={mode === 'planning'} onClick={() => changeMode('planning')}>Planning</button>}
             </div>
             {mode === 'month' && (
               <div className="jc-seg jc-n12" role="group" aria-label="Nombre de mois">
-                {([1, 2] as const).map(n => <button key={n} type="button" className={monthsShown === n ? 'on' : ''} aria-label={`${n} mois`} aria-pressed={monthsShown === n} onClick={() => setMonths(n)}>{n === 1 ? '1' : '2 mois'}</button>)}
+                {([1, 2] as const).map(n => <button key={n} type="button" className={monthsShown === n ? 'on' : ''} aria-label={`${n} mois`} aria-pressed={monthsShown === n} onClick={() => setMonths(n)}>{n === 1 ? '1' : <>2<span className="jc-mo"> mois</span></>}</button>)}
               </div>
             )}
             {icalFeeds.length > 0 && iconBtn('sync', 'Synchronisation', <><ArrowsClockwise size={18} style={syncing ? { animation: 'jcSpin .8s linear infinite' } : undefined} /><span className="jc-dot" style={{ position: 'absolute', right: 5, top: 5, background: '#2F9E5B' }} /></>, 'calendrier-ical')}
@@ -699,10 +729,10 @@ export default function CalendrierView({
               <button type="button" className="jc-rb" onClick={() => setQuick(null)} aria-label="Fermer la saisie rapide"><X size={16} weight="bold" /></button>
             </form>
           )}
-          {showSearch && (
+          {(showSearch || (mode === 'planning' && beaucoup)) && (
             <div className="jc-line">
-              <input className="jc-in" autoFocus={!searchParams?.get('logement')} value={search} onChange={e => setSearch(e.target.value)} placeholder="Voyageur, logement…" aria-label="Rechercher dans le calendrier" />
-              <button type="button" className="jc-rb" onClick={() => { setSearch(''); setShowSearch(false) }} aria-label="Effacer la recherche"><X size={16} weight="bold" /></button>
+              <input className="jc-in" autoFocus={showSearch && !searchParams?.get('logement')} value={search} onChange={e => setSearch(e.target.value)} placeholder={mode === 'planning' ? 'Logement, propriétaire, voyageur' : 'Voyageur, logement…'} aria-label="Rechercher dans le calendrier" />
+              {(showSearch || search) && <button type="button" className="jc-rb" onClick={() => { setSearch(''); setShowSearch(false) }} aria-label="Effacer la recherche"><X size={16} weight="bold" /></button>}
             </div>
           )}
           {showConnect && <div className="jc-go-ph">{connect}</div>}
@@ -710,6 +740,19 @@ export default function CalendrierView({
           <div className="jc-scroll">
             {mode === 'list' ? (
               <ListView stays={stays} slots={slots} events={shownEvents} today={today} isDone={isDone} nomOf={nomOf} onStay={openStay} onDay={openDay} />
+            ) : mode === 'planning' ? (
+              <>
+                <div className="jc-plnav">
+                  <button type="button" className="jc-rb" onClick={() => stepPlan(-1)} aria-label="Semaine précédente"><CaretLeft size={16} weight="bold" /></button>
+                  {planTitle}
+                  <button type="button" className="jc-rb" onClick={() => stepPlan(1)} aria-label="Semaine suivante"><CaretRight size={16} weight="bold" /></button>
+                </div>
+                <PlanningView
+                  from={planFrom} days={planDays} today={today} selected={view.t === 'form' ? null : selected} q={q} logements={logementOptions} stays={stays} slots={slots}
+                  blockedEvents={blockedEvents} hidden={hidden} isDone={isDone} needs={needs} onDay={openDay} onStay={openStay}
+                  onFree={(id, d) => { setSelected(d); openForm({ cat: 'sejour', start: d, end: shiftDay(d, 1), ...(id ? { logementId: id } : {}) }) }}
+                />
+              </>
             ) : (
               <>
                 <div className="jc-dow-s" aria-hidden>{DAYS_FR.map(d => <span key={d}>{d}</span>)}</div>

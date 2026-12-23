@@ -9,6 +9,7 @@
 // récents, informations, propriétaire). Chaque carte s'édite sur place ;
 // `#modifier-<carte>` ouvre directement son formulaire.
 
+import ProprietaireInput from '@/components/logements/ProprietaireInput'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import ScopedLink from '@/components/logements/ScopedLink'
@@ -1599,7 +1600,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 }
                 edit={
                   <div style={s.editGrid}>
-                    <Field label="Nom du propriétaire" wide><input style={s.editInput} type="text" value={draftPropNom} onChange={e => setDraftPropNom(e.target.value)} placeholder="Jean Dupont" /></Field>
+                    <Field label="Nom du propriétaire" wide><ProprietaireInput style={s.editInput} value={draftPropNom} onChange={setDraftPropNom} onKnown={p => { if (!draftPropEmail) setDraftPropEmail(p.email); if (!draftPropTel) setDraftPropTel(p.tel) }} /></Field>
                     <Field label="E-mail"><input style={s.editInput} type="email" value={draftPropEmail} onChange={e => setDraftPropEmail(e.target.value)} /></Field>
                     <Field label="Téléphone"><input style={s.editInput} type="tel" value={draftPropTel} onChange={e => setDraftPropTel(e.target.value)} /></Field>
                     <Field label="Honoraires (%)"><input style={s.editInput} type="number" min={0} max={100} value={draftHonoraires ?? ''} onChange={e => setDraftHonoraires(e.target.value ? parseFloat(e.target.value) : null)} placeholder="20" /></Field>

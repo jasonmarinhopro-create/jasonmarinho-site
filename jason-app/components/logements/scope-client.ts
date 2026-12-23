@@ -15,5 +15,20 @@ export async function chooseLogement(id: string): Promise<boolean> {
   }).catch(() => null)
   if (!res?.ok) return false
   announceScope(id)
+  if (id !== 'all') try { localStorage.setItem(RECENTS, JSON.stringify([id, ...recents().filter(x => x !== id)].slice(0, 4))) } catch { /* stockage indisponible */ }
   return true
+}
+
+const RECENTS = 'jm:logements-recents:v1'
+/** Derniers logements choisis sur cet appareil */
+export function recents(): string[] {
+  try { const a = JSON.parse(localStorage.getItem(RECENTS) ?? '[]') as unknown; return Array.isArray(a) ? a.filter((x): x is string => typeof x === 'string') : [] } catch { return [] }
+}
+
+export interface LogementInfo { id: string; adresse: string | null; proprietaire_nom: string | null; proprietaire_email: string | null; proprietaire_telephone: string | null }
+/** Propriétaires et adresses, pour la recherche. Liste vide si la lecture échoue : on cherche alors dans les noms */
+export async function loadInfos(): Promise<LogementInfo[]> {
+  const res = await fetch('/api/me/active-property', { cache: 'no-store' }).catch(() => null)
+  if (!res?.ok) return []
+  return ((await res.json().catch(() => ({}))) as { logements?: LogementInfo[] }).logements ?? []
 }

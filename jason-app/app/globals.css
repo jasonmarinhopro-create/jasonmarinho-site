@@ -2067,6 +2067,9 @@ html.jm-calm .fade-up {
   .jm-htab { padding: 6px 10px; font-size: 13px; }
   .jm-htab svg { display: none; }
 }
+/* Trois onglets sur un petit téléphone : sinon le dernier est coupé par le bouton SOS */
+@media (max-width: 430px) { .jm-htabs:has(.jm-htab:nth-of-type(3)) { gap: 0; }
+  .jm-htabs:has(.jm-htab:nth-of-type(3)) .jm-htab { padding: 6px; font-size: 12.5px; } }
 /* Attente des onglets de l'en-tête (30/11/2026) : même forme que .jm-htabs */
 .jm-htabs-wait { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--bg-2); }
 .jm-htabs-wait i { display: block; width: 108px; height: 31px; border-radius: 9px; }
