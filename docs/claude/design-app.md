@@ -70,6 +70,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | **Calendrier** et **Ménage** (`/dashboard/calendrier`) | Fait le 23/12/2026, maquette validée après trois allers-retours (`espace-hote.md`, « Calendrier et Mes réservations, refonte du 23/12/2026 ») : styles `jc-` dans `calendrier/cal-css.ts` |
 | **Mes réservations** (`/dashboard/reservations`) | Fait le 23/12/2026 : carte verte « Prochaine arrivée », « À compléter », liste placée sur le mois (styles `jr-` dans `reservations/resa-css.ts`) |
 | **Mes voyageurs** (`/dashboard/voyageurs`) | Fait le 23/12/2026 (`espace-hote.md`, « Mes voyageurs, refonte du 23/12/2026 ») : carte verte « reviennent chez toi », « À régler », Liste / Cartes / Tableau, un clic ouvre la fiche (styles `jv-` dans `voyageurs/voy-css.ts`) ; fiche complète `[id]` refaite le même jour (styles `jf-` dans `[id]/fiche-css.ts`, « Fiche complète d'un voyageur ») |
+| **Mes messages** (`/dashboard/gabarits`) | Fait le 24/12/2026 (`espace-hote.md`, « Mes messages, refonte du 24/12/2026 ») : un seul bouton d'envoi et « … », textes modifiés tels que le voyageur les reçoit (styles `me-` dans `gabarits/messages-css.ts`) |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.

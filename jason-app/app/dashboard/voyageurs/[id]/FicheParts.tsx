@@ -5,72 +5,17 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import {
-  Clock, Copy, Envelope, MagicWand, Prohibit, Smiley, SmileyMeh, SmileySad, Star, Users, WhatsappLogo, Check, Bandaids,
+  Clock, MagicWand, Prohibit, Smiley, SmileyMeh, SmileySad, Star, Users, Bandaids,
 } from '@phosphor-icons/react/dist/ssr'
 import { CalendarInput } from '@/components/ui/CalendarInput'
-import { normalizePhone } from '@/lib/security/normalize-identifier'
+import Envoyer from '@/components/messages/Envoyer'
 import { shiftDay } from '@/lib/calendar/stays'
 import {
   AVIS_LABEL, GESTES, POINTS, avisPublic, dansUnAn, dateRappel, finAvisAirbnb, invitation, type Avis, type Bilan, type Geste, type Phase, type Suivi,
 } from '@/lib/voyageurs/fiche'
-import type { Morceau } from '@/lib/messages/compose'
 import { frDate } from '../../reservations/resa'
 
 export const jourLong = (d: string) => frDate(d, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ')
-export const waUrl = (tel: string, texte?: string) => `https://wa.me/${normalizePhone(tel).replace(/\D/g, '')}${texte ? `?text=${encodeURIComponent(texte)}` : ''}`
-
-/** WhatsApp, e-mail ou copier. `texte` peut demander un lien au serveur avant d'ouvrir. */
-export function Envoyer({ tel, email, sujet, plateforme, texte, onSent }: {
-  tel: string | null; email: string | null; sujet: string
-  /** Nom de la plateforme : on y colle le message, c'est le bouton principal */
-  plateforme?: string | null
-  texte: string | (() => Promise<string | null>)
-  onSent?: () => void
-}) {
-  const [copie, setCopie] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [erreur, setErreur] = useState('')
-  async function envoyer(par: 'wa' | 'mail' | 'copie') {
-    if (busy) return
-    setErreur('')
-    // Onglet ouvert au clic : après un appel au serveur, Safari le bloquerait
-    const win = par === 'wa' ? window.open('', '_blank') : null
-    setBusy(true)
-    try {
-      const t = typeof texte === 'string' ? texte : await texte()
-      if (!t) { win?.close(); setErreur("Le lien n'a pas pu être créé. Réessaie."); return }
-      if (par === 'wa') { const u = waUrl(tel!, t); if (win) win.location.href = u; else window.location.href = u }
-      else if (par === 'mail') window.location.href = `mailto:${email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(t)}`
-      else {
-        try { await navigator.clipboard.writeText(t) } catch { setErreur('La copie est bloquée par ton navigateur : sélectionne le texte à la main.'); return }
-        setCopie(true); setTimeout(() => setCopie(false), 2000)
-      }
-      onSent?.()
-    } catch { win?.close(); setErreur("Ce n'est pas passé. Vérifie ta connexion et réessaie.") }
-    finally { setBusy(false) }
-  }
-  const copier = (cl: string) => (
-    <button type="button" key="c" className={`jc-cta ${cl}`} disabled={busy} onClick={() => void envoyer('copie')}>
-      {copie ? <Check size={15} weight="bold" /> : <Copy size={15} />}{copie ? 'Copié' : plateforme ? `Copier pour ${plateforme}` : 'Copier'}</button>
-  )
-  return (
-    <>
-      <div className="jf-w">
-        {plateforme && copier('g')}
-        {tel && <button type="button" className={`jc-cta ${plateforme ? 'l' : 'g'}`} disabled={busy} onClick={() => void envoyer('wa')}><WhatsappLogo size={16} />WhatsApp</button>}
-        {email && <button type="button" className={`jc-cta ${plateforme || tel ? 'l' : 'g'}`} disabled={busy} onClick={() => void envoyer('mail')}><Envelope size={15} />E-mail</button>}
-        {!plateforme && copier(tel || email ? 'l' : 'g')}
-      </div>
-      {erreur && <p className="jc-err" role="alert" style={{ marginTop: 8 }}>{erreur}</p>}
-    </>
-  )
-}
-
-/** Le message prêt : ce que l'app a rempli en vert, ce qui reste en jaune */
-export function Bulle({ morceaux }: { morceaux: Morceau[] }) {
-  return <div className="jf-bu">{morceaux.map((m, i) => m.t === 'text' ? m.v : <mark key={i} className={m.t === 'trou' ? 't' : ''}>{m.v}</mark>)}</div>
-}
-
 const HUMEURS: { key: Avis; Icon: React.ElementType }[] = [{ key: 'oui', Icon: Smiley }, { key: 'bof', Icon: SmileyMeh }, { key: 'non', Icon: SmileySad }]
 
 export function BilanPanel({ prenom, bilan, airbnb, depart, today, onChange, onIncident, onBloquer, merci }: {
@@ -101,7 +46,7 @@ export function BilanPanel({ prenom, bilan, airbnb, depart, today, onChange, onI
               <div className="jf-w"><button type="button" className="jc-cta l" onClick={onIncident}><Bandaids size={15} />Noter un incident</button><button type="button" className="jc-cta l" onClick={onBloquer}><Prohibit size={15} />Bloquer</button></div></>
           ) : airbnb ? (
             fin < today ? <p style={{ margin: 0 }}>Les avis Airbnb sont fermés depuis le {jourLong(fin)}.</p>
-              : <><div className="jc-lab">Ton avis public, prêt à coller</div><div className="jf-bu" style={{ marginBottom: 12 }}>{avis}</div><Envoyer tel={null} email={null} sujet="" plateforme="Airbnb" texte={avis} /></>
+              : <><div className="jc-lab">Ton avis public, prêt à coller</div><div className="jf-bu" style={{ marginBottom: 12 }}>{avis}</div><Envoyer sujet="" plateforme="Airbnb" texte={avis} /></>
           ) : merci}
       </div>
     </>
@@ -178,7 +123,7 @@ export function Revenir({ prenom, sejour, phase, logement, canal, bilan, suivi, 
       </div>
       <div>
         <div className="jf-bu" style={{ marginBottom: 14 }}>{texte}</div>
-        <Envoyer tel={tel} email={email} sujet="Revenir au logement" texte={texte} onSent={() => onSuivi({ invite_le: today, rappel: null })} />
+        <Envoyer prenom={prenom} tel={tel} email={email} sujet="Revenir au logement" texte={texte} onSent={() => onSuivi({ invite_le: today, rappel: null })} />
         <div className="jf-w" style={{ gap: '0 18px', marginTop: 8 }}>
           {rappel ? <button type="button" className="jc-lnk" onClick={() => onSuivi({ rappel: null })}>Rappel le {jourLong(rappel)}, annuler</button>
             : <button type="button" className="jc-lnk" onClick={() => onSuivi({ rappel: prochain })}><Clock size={14} />Me le rappeler le {jourLong(prochain)}</button>}

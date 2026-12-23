@@ -16,7 +16,7 @@ updatedAt: "2026-11-18"
 ## Mes voyageurs
 
 - **Mes voyageurs** : ton carnet de voyageurs et l'accès aux **Déclarations**
-- **Mes messages** : ta séquence de messages voyageurs par logement (instructions d'arrivée, séjour, départ et avis), prête à copier dans Airbnb, Booking ou WhatsApp
+- **Mes messages** : les messages à envoyer aujourd'hui, déjà remplis pour chaque voyageur, et tes textes (arrivée, départ, remerciement et ceux que tu ajoutes)
 - **Contrats & paiements** : ce qui reste à faire signer, à encaisser ou à libérer, puis tous tes contrats
 
 ## Mes chiffres

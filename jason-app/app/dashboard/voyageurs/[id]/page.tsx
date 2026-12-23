@@ -10,6 +10,7 @@ import { isPositive } from '@/lib/securite/identifiers'
 import { getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import { MOMENTS, stayKey, type MomentSetting } from '@/lib/messages/sequence'
 import type { MessageCusto } from '@/lib/messages/compose'
+import { TEXTE_COLS, type TexteHote } from '@/lib/messages/textes'
 import type { FillLogement } from '@/lib/messages/auto-fill'
 import { momentOf, type ARegler } from '@/lib/voyageurs/carnet'
 import type { Suivi } from '@/lib/voyageurs/fiche'
@@ -22,7 +23,7 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
   const supabase = await createClient()
 
   // Phase A : toutes les queries indépendantes en parallèle
-  const [voyageurRes, sejoursRes, authUser, profileDataRes, logementsRes, companionsRes, declarationsRes, suiviRes, accesRes, reglagesRes, custoRes, catalogue] = await Promise.all([
+  const [voyageurRes, sejoursRes, authUser, profileDataRes, logementsRes, companionsRes, declarationsRes, suiviRes, accesRes, reglagesRes, custoRes, catalogue, textesRes] = await Promise.all([
     supabase
       .from('voyageurs')
       .select('id, prenom, nom, email, telephone, nationalite, source, tags, notes, note_privee, id_type, id_url, id_verifie, bloque, bloque_motif, created_at, checkin_token, checkin_sent_at, checkin_completed_at, checkin_signature, checkin_expected_count')
@@ -68,8 +69,9 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
     // Messages d'arrivée et de départ, remplis comme dans « Mes messages »
     supabase.from('logements').select('nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques').eq('user_id', profile.userId),
     supabase.from('message_moments').select('moment, enabled, template_id').eq('user_id', profile.userId),
-    supabase.from('user_template_customizations').select('template_id, content, content_en').eq('user_id', profile.userId),
+    supabase.from('user_template_customizations').select('template_id, content, content_en, content_pt').eq('user_id', profile.userId),
     getCachedTemplatesCatalog(),
+    supabase.from('message_textes').select(TEXTE_COLS).eq('user_id', profile.userId).limit(100),
   ])
 
   const voyageur = voyageurRes.data
@@ -107,6 +109,7 @@ export default async function VoyageurPage({ params }: { params: Promise<{ id: s
   const idsModeles = new Set(modeles.map(m => m.id))
   const messages = {
     templates: modeles, settings: reglages, hostFullName: profile.full_name ?? null,
+    textes: (textesRes.data ?? []) as unknown as TexteHote[],
     customizations: ((custoRes.data ?? []) as MessageCusto[]).filter(c => idsModeles.has(c.template_id)),
   }
   const double = ((doublesRes.data ?? []) as Array<{ id: string; prenom: string; nom: string; sejours: Array<{ date_arrivee: string; annule_at: string | null }> | null }>)

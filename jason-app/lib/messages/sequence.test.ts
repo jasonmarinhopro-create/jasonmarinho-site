@@ -38,6 +38,15 @@ describe('messagesToSend', () => {
   })
 })
 
+describe('messages ajoutés', () => {
+  const s = stay('2026-12-10', '2026-12-13'), ids = (x: StayForMessages, from: 'arrivee' | 'depart', offset: number) => messagesToSend([x], [], new Set(), today, 7, 2, [{ key: 'perso-a', from, offset }]).map(i => i.date)
+  it('arrivent le jour choisi', () => {
+    expect(ids(s, 'arrivee', 1)).toEqual(['2026-12-11'])
+    expect(ids(stay('2026-11-28', '2026-12-02'), 'depart', 7)).toEqual(['2026-12-09'])
+  })
+  it('pas de « lendemain de l’arrivée » pour une seule nuit', () => expect(ids(stay('2026-12-10', '2026-12-11'), 'arrivee', 1)).toEqual([]))
+})
+
 describe('groupByDay', () => {
   it('range les retards dans aujourd’hui', () => {
     const items = messagesToSend([stay('2026-12-10', '2026-12-13')], ALL, new Set(), today, 2)

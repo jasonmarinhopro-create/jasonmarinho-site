@@ -11,29 +11,26 @@ export type Platform = 'airbnb' | 'booking' | 'vrbo' | 'direct'
 
 export interface MomentDef {
   key: MomentKey
-  /** Repère court : J-3, J-1… */
-  short: string
   label: string
+  /** Quand il part, en clair */
+  quand: string
   /** Jour d'envoi : décalage en jours depuis l'arrivée ou le départ */
   from: 'arrivee' | 'depart'
   offset: number
-  /** Titres des modèles du catalogue proposés, le 1er par défaut */
+  /** Modèles du catalogue proposés avant le 24/12/2026, le 1er par défaut (textes déjà choisis par des hôtes) */
   titles: string[]
-  /** Nom court de chaque version, dans l'ordre de `titles` */
-  labels: string[]
   /** Pour la demande d'avis : modèle par plateforme */
   byPlatform?: Partial<Record<Platform, string>>
 }
 
 export const MOMENTS: MomentDef[] = [
-  { key: 'avant-arrivee', short: 'J-3', label: 'Infos avant l’arrivée', from: 'arrivee', offset: -3, titles: ['Message pré-arrivée J-3'], labels: ['Standard'] },
-  { key: 'veille-arrivee', short: 'J-1', label: 'Veille d’arrivée, accès', from: 'arrivee', offset: -1, titles: ['Check-in Boîte à clés', 'Check-in Serrure connectée', 'Check-in Accueil physique'], labels: ['Boîte à clés', 'Serrure connectée', 'Accueil en personne'] },
-  { key: 'arrivee', short: 'Jour J', label: 'Bien arrivé ?', from: 'arrivee', offset: 0, titles: ['Bienvenue Court', 'Bienvenue Complet'], labels: ['Court', 'Complet'] },
-  { key: 'veille-depart', short: 'Veille', label: 'Consignes de départ', from: 'depart', offset: -1, titles: ['Check-out Standard', 'Check-out Flexible', 'Check-out Strict'], labels: ['Standard', 'Souple', 'Heure ferme'] },
+  { key: 'avant-arrivee', label: "Avant l'arrivée", quand: "3 jours avant l'arrivée", from: 'arrivee', offset: -3, titles: ['Message pré-arrivée J-3'] },
+  { key: 'veille-arrivee', label: "Message d'arrivée", quand: "la veille de l'arrivée", from: 'arrivee', offset: -1, titles: ['Check-in Boîte à clés', 'Check-in Serrure connectée', 'Check-in Accueil physique'] },
+  { key: 'arrivee', label: 'Tout va bien ?', quand: "le soir de l'arrivée", from: 'arrivee', offset: 0, titles: ['Bienvenue Court', 'Bienvenue Complet'] },
+  { key: 'veille-depart', label: 'Consignes de départ', quand: 'la veille du départ', from: 'depart', offset: -1, titles: ['Check-out Standard', 'Check-out Flexible', 'Check-out Strict'] },
   {
-    key: 'avis', short: 'J+1', label: 'Demande d’avis', from: 'depart', offset: 1,
+    key: 'avis', label: 'Remerciement', quand: 'le lendemain du départ', from: 'depart', offset: 1,
     titles: ['Demande d\'avis J+1', 'Demande d\'avis Booking', 'Demande d\'avis Google'],
-    labels: ['Airbnb', 'Booking', 'Google'],
     byPlatform: { airbnb: 'Demande d\'avis J+1', booking: 'Demande d\'avis Booking', direct: 'Demande d\'avis Google' },
   },
 ]
@@ -48,14 +45,21 @@ export interface StayForMessages {
   dateArrivee: string
   dateDepart: string
   platform: Platform
+  /** Contact connu : pour envoyer sans recopier */
+  tel?: string | null
+  email?: string | null
 }
+
+/** Message ajouté par l'hôte, avec son jour d'envoi */
+export interface MomentPerso { key: string; from: 'arrivee' | 'depart'; offset: number }
 
 export interface MomentSetting { moment: string; enabled: boolean; template_id: string | null }
 
 export interface MessageItem {
   /** `${stay.key}|${moment}` */
   id: string
-  moment: MomentKey
+  /** Un des 5 moments, ou la clé d'un message ajouté (`perso-…`) */
+  moment: string
   /** Jour d'envoi conseillé (YYYY-MM-DD) */
   date: string
   stay: StayForMessages
@@ -92,6 +96,7 @@ export function messagesToSend(
   today: string,
   horizon = 7,
   lookback = 2,
+  persos: MomentPerso[] = [],
 ): MessageItem[] {
   const min = addDays(today, -lookback)
   const max = addDays(today, horizon)
@@ -99,26 +104,29 @@ export function messagesToSend(
   for (const stay of stays) {
     if (!stay.dateArrivee || !stay.dateDepart || stay.dateDepart <= stay.dateArrivee) continue
     const forStay: MessageItem[] = []
-    for (const key of moments) {
-      const m = MOMENT_BY_KEY[key]
+    for (const m of [...moments.map(k => MOMENT_BY_KEY[k]), ...persos]) {
+      const key: string = m.key
       const date = addDays(m.from === 'arrivee' ? stay.dateArrivee : stay.dateDepart, m.offset)
       if (date < min || date > max) continue
       if (m.from === 'arrivee' && m.offset < 0 && stay.dateArrivee < today) continue
       if (key === 'arrivee' && stay.dateArrivee < addDays(today, -1)) continue
       if (key === 'veille-depart' && (date <= stay.dateArrivee || stay.dateDepart < today)) continue
+      // « Le lendemain de l'arrivée » n'a pas de sens pour une seule nuit
+      if (m.from === 'arrivee' && m.offset > 0 && date >= stay.dateDepart) continue
       const id = `${stay.key}|${key}`
       if (sent.has(id)) continue
       forStay.push({ id, moment: key, date, stay })
     }
     // Un message en retard est remplacé par le suivant déjà dû (pas deux
     // messages d'un coup au même voyageur)
+    forStay.sort((a, b) => a.date.localeCompare(b.date))
     forStay.forEach((it, i) => {
       const later = forStay.slice(i + 1).some(n => n.date <= today)
       if (!(it.date < today && later)) out.push(it)
     })
   }
-  const order = new Map(MOMENTS.map((m, i) => [m.key, i]))
-  return out.sort((a, b) => a.date.localeCompare(b.date) || (order.get(a.moment)! - order.get(b.moment)!) || a.stay.logementNom.localeCompare(b.stay.logementNom))
+  const order = new Map<string, number>(MOMENTS.map((m, i) => [m.key, i]))
+  return out.sort((a, b) => a.date.localeCompare(b.date) || ((order.get(a.moment) ?? 9) - (order.get(b.moment) ?? 9)) || a.stay.logementNom.localeCompare(b.stay.logementNom))
 }
 
 /** Regroupe par jour, les jours passés (en retard) fondus dans aujourd'hui */

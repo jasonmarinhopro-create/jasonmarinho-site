@@ -3,26 +3,28 @@ title: "Mes messages, QR codes et affiches"
 excerpt: "Les messages prêts à copier et les supports à imprimer pour ton logement."
 order: 3
 relatedPages: [/dashboard/gabarits, /dashboard/outils-impression, /dashboard/outils]
-updatedAt: "2026-10-01"
+updatedAt: "2026-12-24"
 ---
 
 ## Mes messages
 
-**Mes messages** (dans le menu, sous Mes voyageurs) : ta séquence de messages voyageurs, rangée par moment du séjour :
+**Mes messages** (dans le menu, sous Mes voyageurs) prépare le bon message pour chaque voyageur, le bon jour. L'app n'envoie rien à ta place : WhatsApp ou ton e-mail s'ouvre avec le texte prêt, et c'est toi qui envoies. Pour Airbnb et Booking, le bouton copie le message, tu n'as plus qu'à le coller.
 
-- **Avant l'arrivée** : confirmation, instructions d'arrivée, accès
-- **Pendant le séjour** : bienvenue, petit souci, extras
-- **Après le départ** : remerciement, demande d'avis
+**À envoyer** : à gauche, les voyageurs à qui écrire aujourd'hui ; à droite, le message déjà rempli. S'il manque une info, comme le mot de passe du Wi-Fi, tape-la dans le message : elle est gardée dans la fiche du logement si tu laisses la case cochée. Le bouton « … » permet d'envoyer par e-mail, de copier, de modifier le texte, de passer en anglais ou d'indiquer que c'est déjà envoyé.
 
-**Une séquence par logement** : choisis le logement en haut de la page. L'adresse, le Wi-Fi, le code d'accès, les horaires et le prénom du prochain voyageur remplacent tout seuls les mots entre crochets quand tu copies. La colonne « Rempli tout seul » montre ce qui manque sur ta fiche logement.
+**Mes textes** : les cinq messages sont déjà écrits.
 
-**Ta version** : « Personnaliser » ouvre ton message. Tu peux l'écrire en **français, anglais et portugais** (onglets de langue) ; déplie le message (flèche) et choisis FR, EN ou PT avant de copier. La fenêtre ne se ferme pas si tu cliques à côté, et l'app te prévient si tu fermes sans enregistrer.
+- **Avant l'arrivée** : 3 jours avant
+- **Message d'arrivée** : la veille de l'arrivée
+- **Tout va bien ?** : le soir de l'arrivée
+- **Consignes de départ** : la veille du départ
+- **Remerciement** : le lendemain du départ
 
-**Ranger** : glisse un message pour changer l'ordre, ou menu « ⋮ » puis « Déplacer vers » pour le changer de moment. L'onglet **Exemples** propose d'autres messages à ajouter.
+Touche un message pour le changer. Les mots en vert changent tout seuls pour chaque voyageur. L'interrupteur sert à ne plus te proposer un message. Dans le message d'arrivée, écris avec tes mots comment on entre dans chaque logement.
 
-Les rappels du calendrier (par exemple « Instructions non envoyées ») ont un bouton **Mes messages** qui ouvre directement la séquence du logement concerné.
+**Ajouter un message** : sous les cinq, « Ajouter un message » crée le tien (où se garer, bonnes adresses…). Tu choisis quand l'app te le propose, ou « Quand j'en ai besoin » : il s'affiche alors dans « Un imprévu ? ».
 
-Copie le message et envoie-le depuis Airbnb, Booking ou WhatsApp. L'app n'envoie pas de message à ta place.
+**Un imprévu ?** : en bas de « À envoyer », des messages pour le Wi-Fi en panne, le bruit, un objet oublié, un départ plus tard. « Voir tous les autres messages » ouvre la liste complète, avec tes favoris et tes versions.
 
 ## QR codes et affiches
 

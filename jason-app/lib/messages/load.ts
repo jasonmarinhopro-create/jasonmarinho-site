@@ -8,6 +8,7 @@ import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { feedsInScope, inScope, type LogementScope } from '@/lib/logements/scope'
 import { addDays, stayKey, type Platform, type StayForMessages, type MomentSetting } from './sequence'
 import type { FillLogement } from './auto-fill'
+import { TEXTE_COLS, type TexteHote } from './textes'
 
 type Supa = Awaited<ReturnType<typeof createClient>>
 
@@ -22,6 +23,8 @@ export interface MessagesData {
   sentThisMonth: number
   hasCalendar: boolean
   tablesReady: boolean
+  /** Textes réécrits et messages ajoutés (vide tant que la migration 234 manque) */
+  textes: TexteHote[]
 }
 
 function normalizePlatform(raw: string | null | undefined): Platform {
@@ -33,17 +36,17 @@ function normalizePlatform(raw: string | null | undefined): Platform {
 }
 
 export async function loadMessagesData(supabase: Supa, userId: string, today: string, scope: LogementScope | null = null): Promise<MessagesData> {
-  const from = addDays(today, -4)
+  const from = addDays(today, -10)
   const to = addDays(today, 12)
   const monthStart = today.slice(0, 8) + '01'
 
-  const [contracts, sejours, logementsRes, feeds, events, settingsRes, sendsRes] = await Promise.all([
+  const [contracts, sejours, logementsRes, feeds, events, settingsRes, sendsRes, textesRes] = await Promise.all([
     supabase.from('contracts')
-      .select('id, logement_nom, date_arrivee, date_depart, locataire_prenom')
+      .select('id, logement_nom, date_arrivee, date_depart, locataire_prenom, locataire_telephone, locataire_email')
       .eq('user_id', userId).neq('statut', 'annule')
       .gte('date_depart', from).lte('date_arrivee', to),
     supabase.from('sejours')
-      .select('id, logement, date_arrivee, date_depart, contrat_plateforme, voyageurs(prenom, source)')
+      .select('id, logement, date_arrivee, date_depart, contrat_plateforme, voyageurs(prenom, source, telephone, email)')
       .eq('user_id', userId).is('annule_at', null)
       .gte('date_depart', from).lte('date_arrivee', to),
     supabase.from('logements')
@@ -56,6 +59,7 @@ export async function loadMessagesData(supabase: Supa, userId: string, today: st
     supabase.from('message_moments').select('moment, enabled, template_id').eq('user_id', userId),
     supabase.from('message_sends').select('reservation_key, moment, sent_at').eq('user_id', userId)
       .gte('sent_at', addDays(today, -40) + 'T00:00:00Z').limit(1000),
+    supabase.from('message_textes').select(TEXTE_COLS).eq('user_id', userId).order('created_at').limit(100),
   ])
 
   const logementsRaw = (logementsRes.data ?? []) as Array<MessagesLogement & { ical_airbnb: string | null; ical_booking: string | null; ical_vrbo: string | null; ical_autre: string | null }>
@@ -64,20 +68,21 @@ export async function loadMessagesData(supabase: Supa, userId: string, today: st
     const prev = byKey.get(s.key)
     if (!prev) { byKey.set(s.key, s); ranks.set(s.key, rank); return }
     // Garde la source la plus riche, complète le prénom s'il manquait
-    if (rank < (ranks.get(s.key) ?? 9)) { byKey.set(s.key, { ...s, prenom: s.prenom ?? prev.prenom }); ranks.set(s.key, rank) }
-    else if (!prev.prenom && s.prenom) byKey.set(s.key, { ...prev, prenom: s.prenom })
+    const complet = (a: StayForMessages, b: StayForMessages) => ({ ...a, prenom: a.prenom ?? b.prenom, tel: a.tel ?? b.tel, email: a.email ?? b.email })
+    if (rank < (ranks.get(s.key) ?? 9)) { byKey.set(s.key, complet(s, prev)); ranks.set(s.key, rank) }
+    else byKey.set(s.key, complet(prev, s))
   }
   const ranks = new Map<string, number>()
 
-  for (const c of (contracts.data ?? []) as Array<{ logement_nom: string | null; date_arrivee: string | null; date_depart: string | null; locataire_prenom: string | null }>) {
+  for (const c of (contracts.data ?? []) as Array<{ logement_nom: string | null; date_arrivee: string | null; date_depart: string | null; locataire_prenom: string | null; locataire_telephone: string | null; locataire_email: string | null }>) {
     if (!c.date_arrivee || !c.date_depart) continue
     const nom = c.logement_nom?.trim() || 'Logement'
-    put({ key: stayKey(nom, c.date_arrivee), prenom: c.locataire_prenom?.trim() || null, logementNom: nom, dateArrivee: c.date_arrivee, dateDepart: c.date_depart, platform: 'direct' }, 0, ranks)
+    put({ key: stayKey(nom, c.date_arrivee), prenom: c.locataire_prenom?.trim() || null, logementNom: nom, dateArrivee: c.date_arrivee, dateDepart: c.date_depart, platform: 'direct', tel: c.locataire_telephone?.trim() || null, email: c.locataire_email?.trim() || null }, 0, ranks)
   }
-  for (const s of (sejours.data ?? []) as unknown as Array<{ logement: string | null; date_arrivee: string | null; date_depart: string | null; contrat_plateforme: string | null; voyageurs: { prenom?: string | null; source?: string | null } | null }>) {
+  for (const s of (sejours.data ?? []) as unknown as Array<{ logement: string | null; date_arrivee: string | null; date_depart: string | null; contrat_plateforme: string | null; voyageurs: { prenom?: string | null; source?: string | null; telephone?: string | null; email?: string | null } | null }>) {
     if (!s.date_arrivee || !s.date_depart) continue
     const nom = s.logement?.trim() || 'Logement'
-    put({ key: stayKey(nom, s.date_arrivee), prenom: s.voyageurs?.prenom?.trim() || null, logementNom: nom, dateArrivee: s.date_arrivee, dateDepart: s.date_depart, platform: normalizePlatform(s.voyageurs?.source ?? s.contrat_plateforme) }, 1, ranks)
+    put({ key: stayKey(nom, s.date_arrivee), prenom: s.voyageurs?.prenom?.trim() || null, logementNom: nom, dateArrivee: s.date_arrivee, dateDepart: s.date_depart, platform: normalizePlatform(s.voyageurs?.source ?? s.contrat_plateforme), tel: s.voyageurs?.telephone?.trim() || null, email: s.voyageurs?.email?.trim() || null }, 1, ranks)
   }
   for (const r of icalReservationsForDisplay(logementsRaw, feeds.data ?? [], events.data ?? [])) {
     const nom = r.logementName?.trim() || 'Logement'
@@ -99,5 +104,6 @@ export async function loadMessagesData(supabase: Supa, userId: string, today: st
     sentThisMonth: sends.filter(s => s.sent_at.slice(0, 10) >= monthStart).length,
     hasCalendar,
     tablesReady,
+    textes: (textesRes.data ?? []) as unknown as TexteHote[],
   }
 }

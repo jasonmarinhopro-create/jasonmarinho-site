@@ -276,6 +276,8 @@ Retours de Jason (captures iPhone) : « je ne peux toujours pas sélectionner pl
 
 ## Messages à envoyer (08/12/2026, maquette validée par Jason : « Parfait on part sur ça »)
 
+**Écran remplacé le 24/12/2026** (section « Mes messages, refonte du 24/12/2026 ») : seuls le moteur et les tables décrits ici servent encore.
+
 `/dashboard/gabarits` ouvre désormais l'onglet « À envoyer » (`MessagesView.tsx`) ; l'ancienne bibliothèque (`GabaritsClient`) est sous « Tous les modèles » (`?vue=modeles`, et tout lien `?cat=` y mène toujours, dont les rappels du calendrier). Pourquoi : Jason n'utilisait pas les modèles ; la page part maintenant des réservations.
 - **Moteur** `lib/messages/sequence.ts` (+ test) : 5 moments fixes (J-3, J-1, Jour J, veille du départ, J+1 avis), chacun relié à des modèles du catalogue par leur titre (versions : boîte à clés / serrure / accueil ; check-out standard / souple / heure ferme ; avis selon la plateforme). `messagesToSend` : 7 jours devant, 2 jours de retard au plus, un message en retard s'efface si un plus récent du même séjour est dû, rien d'avant l'arrivée une fois le voyageur arrivé.
 - **Données** `lib/messages/load.ts` : contrats, séjours (prénom du voyageur), réservations iCal importées (sans prénom : « Voyageur », demandé avant de copier), dédoublonnés par `stayKey` (logement + date d'arrivée).
@@ -318,3 +320,13 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - `voyageurs.suivi` (migration 233) : bilans par séjour, rappel, `jamais`, `distincts`. `fusionner_voyageurs` réunit deux fiches (refus si les deux ont un lien d'arrivée rempli).
 - La note est reprise dans la notification « Arrivée demain ».
 - **Page « Créer mon compte Driing »** : dessinée dans la maquette, **pas codée** (Jason la garde de côté). L'étape Contrat est le seul endroit de la fiche qui mène aux contrats, avec « Ses autres séjours ».
+
+## Mes messages, refonte du 24/12/2026 (maquette validée par Jason)
+
+- **Règles de Jason** : très peu de boutons (un seul bouton d'envoi, le reste derrière « … »), pas de défilement sur le côté sur téléphone, pas de jargon (ni « boîte à clés » ni « serrure à code » : tout le monde n'en a pas), cinq messages et pas plus, l'hôte peut ajouter les siens.
+- **Fichiers** : `gabarits/page.tsx`, `MessagesView` (À envoyer, compte neuf), `Situations` (Un imprévu ? et la liste complète, `?vue=modeles` et `?cat=`), `TextesView` (`?vue=textes`). Partagés avec la fiche voyageur : `components/messages/` (`Envoyer`, `MenuPlus`, `BulleRemplir`, `EditeurMessage`). `GabaritsClient` supprimé ; épingles et rangement à la main abandonnés (accord de Jason, table `user_pinned_templates` laissée en base).
+- **Textes** : les 5 par défaut dans `lib/messages/textes.ts`. Table `message_textes` (migration 234, clé = moment ou `perso-<uuid>`). Priorité : `message_textes`, puis l'ancien modèle si l'hôte l'avait choisi ou réécrit, puis le texte par défaut (`textesDe`, `lib/messages/compose.ts`).
+- **« Comment on entre »** : phrase libre dans `logements.infos_pratiques.acces_instructions`, le code d'accès est ajouté s'il n'y est pas. Même phrase dans toutes les langues.
+- **Ce qui se tape dans un message** se garde dans la fiche du logement (`lib/messages/champs.ts`, `garderInfoLogement`), jamais par-dessus une info déjà écrite. L'envoi est bloqué tant qu'il manque une info.
+- **Éditeur** : contentEditable, les variables sont des `mark[data-v]` non modifiables ; toucher un mot vert replace le curseur après lui (sinon la frappe est bloquée).
+- **Mes voyageurs** : un clic ouvre directement la fiche (plus de panneau à droite) ; « Repères » est devenu « Ses infos ».

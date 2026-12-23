@@ -27,6 +27,7 @@ export const FICHE_CSS = `
 .jf-pa i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:var(--tile-bg);color:var(--text-3);box-shadow:0 0 0 5px var(--panel-bg);transition:box-shadow .15s}
 .jf-pa .ok i{background:var(--c-airbnb);color:#fff}.jf-pa .now i{background:var(--jc-ambbg);color:var(--jc-amb)}.jf-pa .bad i{background:var(--danger);color:#fff}.jf-pa .sel{color:var(--text);font-weight:600}.jf-pa .sel i{box-shadow:0 0 0 3px var(--panel-bg),0 0 0 5px var(--accent-text)}
 .jf-pa small{display:block;font-weight:400;font-size:12px;color:var(--text-3)}
+.jf-pz .me-ed{background:var(--panel-bg)}.jf-pz .me-bu{margin:0;max-width:none}
 .jf-pz{background:var(--tile-bg);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}.jf-pz.solo{grid-template-columns:minmax(0,1fr)}
 .jf-pz h3{font:400 21px/1.25 var(--font-fraunces),serif;margin:0 0 6px}.jf-pz p{margin:0 0 14px;color:var(--text-2);max-width:620px}.jf-pz .jc-cta.l{background:var(--panel-bg)}.jf-pz .jc-lab{margin-bottom:8px}
 .jf-w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

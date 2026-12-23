@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { useState, useTransition, useRef, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
-  ArrowCounterClockwise, ArrowLeft, Broom, CalendarBlank, CaretLeft, CaretRight, ChatCircleText, ChatTeardropText, Check, CheckCircle, CheckSquare, Circle,
+  ArrowCounterClockwise, ArrowLeft, Broom, CalendarBlank, CaretLeft, CaretRight, ChatCircleText, ChatTeardropText, Check, CheckCircle, CheckSquare, Circle, Clock,
   CreditCard, CurrencyEur, DotsThree, DownloadSimple, Envelope, FileText, GoogleLogo, Heart, House, IdentificationCard, Link as LinkIcon, Lock, MapPin, PaperPlaneTilt,
-  PenNib, Pencil, Phone, Plus, Prohibit, PushPin, Receipt, ShieldWarning, SignIn, SignOut, Square, Star, Trash, UserPlus, UsersThree, Warning, WhatsappLogo, X,
+  PenNib, Pencil, Phone, Plus, Prohibit, PushPin, Receipt, ShieldWarning, SignIn, SignOut, Square, Star, Translate, Trash, UserPlus, UsersThree, Warning, WhatsappLogo, X,
 } from '@phosphor-icons/react/dist/ssr'
 import {
   updateVoyageur, addSejour, updateSejour, deleteSejour, cancelSejour, restoreSejour, generateCheckinLink, setCheckinExpectedCount, deleteVoyageur, saveSuivi, reunirVoyageurs, setARegler,
@@ -19,14 +19,20 @@ import { VOY_CSS } from '../voy-css'
 import { CANAL_CSS } from '../../calendrier/cal-css'
 import { RESA_CSS } from '../../reservations/resa-css'
 import { euros, frDate } from '../../reservations/resa'
-import { markMessageSent } from '../../gabarits/messages-actions'
-import { BilanPanel, Bulle, Envoyer, Revenir, jourLong, waUrl } from './FicheParts'
+import { garderInfoLogement, markMessageSent } from '../../gabarits/messages-actions'
+import { BilanPanel, Revenir, jourLong } from './FicheParts'
+import Envoyer, { waUrl } from '@/components/messages/Envoyer'
+import BulleRemplir, { completer } from '@/components/messages/BulleRemplir'
+import EditeurMessage from '@/components/messages/EditeurMessage'
+import { MESSAGES_CSS } from '../../gabarits/messages-css'
 import { FICHE_CSS } from './fiche-css'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { CalendarInput } from '@/components/ui/CalendarInput'
 import { shiftDay } from '@/lib/calendar/stays'
-import { composer, type MessageSources } from '@/lib/messages/compose'
-import { extractVariables, type FillLogement } from '@/lib/messages/auto-fill'
+import { composer, coteDe, remplir, textesDe, valeurs, type MessageSources } from '@/lib/messages/compose'
+import { champDe } from '@/lib/messages/champs'
+import { LANGUES, nomInfo, type Langue } from '@/lib/messages/textes'
+import type { FillLogement } from '@/lib/messages/auto-fill'
 import { stayKey, type MomentKey } from '@/lib/messages/sequence'
 import { ORDRE_KEY, momentOf, sourceLabel } from '@/lib/voyageurs/carnet'
 import {
@@ -486,8 +492,12 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   }
 
   // Messages d'arrivée, de départ et de remerciement
-  const [langue, setLangue] = useState<'fr' | 'en'>('fr')
-  const [brouillon, setBrouillon] = useState<{ moment: MomentKey; langue: 'fr' | 'en'; texte: string } | null>(null)
+  const [langue, setLangue] = useState<Langue>('fr')
+  const [brouillon, setBrouillon] = useState<Record<string, string>>({})
+  const [edite, setEdite] = useState<string | null>(null)
+  const [tape, setTape] = useState<Record<string, string>>({})
+  const [garder, setGarder] = useState(true)
+  const [manque, setManque] = useState('')
   const [envoyes, setEnvoyes] = useState(() => new Set(envoyesServeur))
   async function marquerEnvoye(moment: MomentKey, on: boolean) {
     const sj = momentOf(sejours.filter(x => !x.annule_at), todayISO).sejour
@@ -641,7 +651,6 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   })()
 
   // ─── Vérifications (faits, pas de score inventé) ──
-  const hasSignedContract = activeSejours.some(sj => sj.contrat_statut === 'signe')
   // ─── Timeline d'événements (calculée depuis séjours + contrat) ──
   type TimelineEvent = { date: string; icon: 'annule' | 'signe' | 'envoye' | 'arrivee' | 'depart' | 'ajout'; label: string; subtitle?: string; tone: 'past' | 'today' | 'future' }
   const timeline: TimelineEvent[] = (() => {
@@ -845,11 +854,41 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   const statut = isFlagged ? 'Signalé' : stats.totalCA >= 5000 || stats.nbSejours >= 5 ? 'VIP' : stats.nbSejours >= 4 ? 'Fidèle' : stats.nbSejours >= 2 ? 'Récurrent' : 'Nouveau'
   const numeroSejour = courant ? activeSejours.filter(x => x.date_arrivee <= courant.date_arrivee).length : 0
 
-  const messageDe = (moment: MomentKey, l: 'fr' | 'en') => {
+  /** Un message prêt pour ce séjour : le texte, et le bouton pour l'envoyer (comme dans Mes messages) */
+  const messagePret = (moment: MomentKey) => {
     if (!courant || !messages) return null
     const plat = canal === 'airbnb' || canal === 'booking' ? canal : canal === 'vrbo' || canal === 'abritel' ? 'vrbo' : 'direct'
     const lg = acces.find(x => x.nom.trim().toLowerCase() === nomLogement.toLowerCase()) ?? null
-    return composer(messages, moment, { prenom, logementNom: nomLogement || 'Logement', dateArrivee: courant.date_arrivee, dateDepart: courant.date_depart, platform: plat }, lg, l)
+    const stay = { prenom, logementNom: nomLogement || 'Logement', dateArrivee: courant.date_arrivee, dateDepart: courant.date_depart, platform: plat } as const
+    const m = composer(messages, moment, stay, lg, langue)
+    if (!m) return null
+    const l: Langue = m.langues.includes(langue) ? langue : 'fr', cle = `${moment}|${l}`
+    const brut = brouillon[cle] ?? textesDe(messages, moment, plat)?.[l] ?? '', vals = valeurs(stay, lg, messages.hostFullName, coteDe(messages, moment), l)
+    const morceaux = remplir(brut, vals), trous = [...new Set(morceaux.filter(x => x.t === 'trou').map(x => x.v))]
+    const vides = trous.filter(t => !tape[t]?.trim()), gardables = lg && logementId ? trous.filter(t => champDe(t) && tape[t]?.trim()) : []
+    const fait = envoyes.has(moment)
+    const bulle = edite === moment ? (
+      <div><EditeurMessage key={cle} brut={brut} valeurs={vals} label="Texte du message" onChange={v => setBrouillon(b => ({ ...b, [cle]: v }))} />
+        <p className="me-sub" style={{ margin: '8px 2px 0' }}>Seulement pour {prenom}. Pour tout le monde : <Link prefetch={false} href="/dashboard/gabarits?vue=textes" style={{ color: 'var(--accent-text)' }}>Mes textes</Link>.</p></div>
+    ) : (
+      <div><BulleRemplir morceaux={morceaux} tape={tape} onTape={(k, v) => { setManque(''); setTape(t => ({ ...t, [k]: v })) }} />
+        {gardables.length > 0 && <label className="me-kp"><input type="checkbox" checked={garder} onChange={e => setGarder(e.target.checked)} />Garder pour {nomLogement}</label>}</div>
+    )
+    const envoi = edite === moment ? <div className="me-one"><button type="button" className="jc-cta g" onClick={() => setEdite(null)}><Check size={17} />Terminé</button></div> : (
+      <>
+        <Envoyer key={cle} prenom={prenom} tel={tel} email={email} plateforme={plateforme} sujet={moment === 'avis' ? 'Merci pour votre séjour' : 'Votre séjour'} texte={completer(morceaux, tape)}
+          avant={() => { if (!vides.length) return true; setManque(`Il manque : ${vides.map(nomInfo).join(', ')}. Complète le message, ou retire la ligne avec « … ».`); document.querySelector<HTMLInputElement>('.jf-pz input[data-trou]')?.focus(); return false }}
+          onSent={() => { if (garder && logementId) for (const t of gardables) void garderInfoLogement(logementId, champDe(t)!, tape[t].trim()); void marquerEnvoye(moment, true) }}
+          plus={[
+            { label: 'Modifier le texte', Icon: Pencil, onClick: () => { setManque(''); setEdite(moment) } },
+            ...LANGUES.filter(x => x.key !== l && m.langues.includes(x.key)).map(x => ({ label: x.key === 'fr' ? 'Revenir au français' : `Passer en ${x.nom}`, Icon: Translate, onClick: () => setLangue(x.key) })),
+            ...(fait ? [] : [{ label: "Je l'ai déjà envoyé", Icon: Check, onClick: () => void marquerEnvoye(moment, true) }]),
+          ]} />
+        {manque && vides.length > 0 && <p className="jc-err" role="alert" style={{ margin: '10px 0 0' }}>{manque}</p>}
+        {fait && <div className="me-ok" style={{ marginTop: 12, maxWidth: 420 }}><Check size={17} weight="bold" /><span>Noté comme envoyé</span><button type="button" className="jc-lnk" onClick={() => void marquerEnvoye(moment, false)}>Annuler</button></div>}
+      </>
+    )
+    return { bulle, envoi }
   }
 
   type Etape = { key: EtapeKey; label: string; Icon: React.ElementType; etat: '' | 'ok' | 'now' | 'bad'; sous: string }
@@ -930,26 +969,8 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   }
 
   const blocMessage = (moment: MomentKey, titre: string, texteAide: string) => {
-    const m = messageDe(moment, langue)
-    if (!m) return <><div><h3>{titre}</h3><p>Le modèle de ce message est introuvable. Tu peux en choisir un dans Mes messages.</p><Link className="jc-cta l" href="/dashboard/gabarits">Ouvrir Mes messages</Link></div></>
-    const edite = brouillon?.moment === moment && brouillon.langue === langue ? brouillon.texte : null
-    const texte = edite ?? m.texte, trous = extractVariables(texte), fait = envoyes.has(moment)
-    return (
-      <>
-        <div>
-          <h3>{titre}</h3><p>{texteAide}</p>
-          <div className="jf-w" style={{ marginBottom: 12, gap: '6px 16px' }}>
-            {m.anglais && <span className="jc-seg">{(['fr', 'en'] as const).map(l => <button type="button" key={l} className={langue === l ? 'on' : ''} aria-pressed={langue === l} onClick={() => { setLangue(l); setBrouillon(null) }}>{l === 'fr' ? 'Français' : 'Anglais'}</button>)}</span>}
-            {edite === null ? <button type="button" className="jc-lnk" onClick={() => setBrouillon({ moment, langue, texte: m.texte })}><Pencil size={14} />Modifier le texte</button>
-              : <button type="button" className="jc-lnk" onClick={() => setBrouillon(null)}>Revenir au texte prêt</button>}
-          </div>
-          {trous.length > 0 && <p style={{ fontSize: 13 }}>À compléter avant l&apos;envoi : {trous.join(', ')}.</p>}
-          <Envoyer key={moment} tel={tel} email={email} plateforme={plateforme} sujet={moment === 'avis' ? 'Merci pour votre séjour' : 'Votre séjour'} texte={texte} onSent={() => void marquerEnvoye(moment, true)} />
-          <button type="button" className="jc-lnk" onClick={() => void marquerEnvoye(moment, !fait)}>{fait ? 'Marqué envoyé, annuler' : 'Déjà envoyé'}</button>
-        </div>
-        {edite === null ? <Bulle morceaux={m.morceaux} /> : <textarea className="jf-ta" rows={11} aria-label="Texte du message" value={edite} onChange={e => setBrouillon({ moment, langue, texte: e.target.value })} />}
-      </>
-    )
+    const m = messagePret(moment)
+    return <><div><h3>{titre}</h3><p>{texteAide}</p>{m?.envoi}</div>{m?.bulle}</>
   }
 
   const personnes = (
@@ -975,7 +996,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     </div>
   )
   const envoyerLien = (texte: (url: string) => string) => (
-    <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={async () => { const u = await lienArrivee(); return u ? texte(u) : null }} />
+    <Envoyer prenom={prenom} tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={async () => { const u = await lienArrivee(); return u ? texte(u) : null }} />
   )
   const panneau = (sj: Sejour) => {
     if (etape === 'resa') return (
@@ -999,7 +1020,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
             {g.etat === 'trop' ? <>
               <div className="jf-al"><b>{g.declares - g.attendus} voyageur{g.declares - g.attendus > 1 ? 's' : ''} en trop.</b> {g.declares} personnes déclarées pour {g.attendus} attendue{g.attendus > 1 ? 's' : ''}.</div>
               <h3>Que veux-tu faire ?</h3><p>Demande à {prenom} de confirmer, ou garde le nouveau nombre.</p>
-              <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={messageEnTrop(prenom, g)} />
+              <Envoyer prenom={prenom} tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={messageEnTrop(prenom, g)} />
               <button type="button" className="jc-lnk" onClick={() => persistExpectedCount(g.declares)}><Check size={14} weight="bold" />C&apos;est prévu, garder {g.declares} voyageurs</button>
             </> : g.etat === 'manque' ? <>
               <h3>Il manque {g.attendus - g.declares} personne{g.attendus - g.declares > 1 ? 's' : ''}</h3><p>{prenom} a rempli sa partie le {frDate(voyageur.checkin_completed_at!.slice(0, 10))}. Relance avec le même lien.</p>
@@ -1043,12 +1064,10 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
       ? blocMessage('veille-depart', phase === 'place' ? `${prenom} part ${sj.date_depart === todayISO ? "aujourd'hui" : `le ${frDate(sj.date_depart, { day: 'numeric', month: 'long' })}`}${heure('heure_depart') ? `, avant ${heure('heure_depart')}` : ''}` : 'Les consignes de départ', 'Les consignes sont prêtes, à envoyer la veille du départ.')
       : <div><h3>Départ le {jourLong(sj.date_depart)}</h3><p>Un souci dans le logement ? Note-le ici, avec les photos et le montant.</p><div className="jf-w">{incidentsBtn(sj, 'jc-cta l')}{checklistBtn(sj, 'jc-cta l')}</div></div>
     if (!passe) return <div><h3>Une question, 20 secondes</h3><p style={{ margin: 0 }}>Après le départ, tu dis si tu accueillerais {prenom} à nouveau. {airbnb ? 'Ton avis Airbnb se prépare avec ta réponse.' : 'Le message de remerciement est prêt juste après.'}</p></div>
-    const merci = messageDe('avis', langue)
+    const merci = airbnb ? null : messagePret('avis')
     return <BilanPanel prenom={prenom} bilan={bilan} airbnb={airbnb} depart={sj.date_depart} today={todayISO}
       onChange={b => void patchSuivi({ bilans: { [sj.id]: b } })} onIncident={() => setExpandedIncidentsSejourId(sj.id)} onBloquer={() => setShowBlockDialog(true)}
-      merci={merci ? <><div className="jc-lab">Ton remerciement, avec la demande d&apos;avis</div><div style={{ marginBottom: 12 }}><Bulle morceaux={merci.morceaux} /></div>
-        {merci.trous.length > 0 && <p style={{ fontSize: 13 }}>À compléter après la copie : {merci.trous.join(', ')}.</p>}
-        <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Merci pour votre séjour" texte={merci.texte} onSent={() => void marquerEnvoye('avis', true)} /></> : null} />
+      merci={merci ? <><div className="jc-lab">Ton remerciement, avec la demande d&apos;avis</div><div style={{ marginBottom: 12 }}>{merci.bulle}</div>{merci.envoi}</> : null} />
   }
 
   const revenir = courant && phase && !bloque && !isFlagged ? (
@@ -1061,7 +1080,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
 
   return (
     <div className="jc-vars jr jf">
-      <InlineStyle css={CANAL_CSS + RESA_CSS + VOY_CSS + FICHE_CSS} />
+      <InlineStyle css={CANAL_CSS + RESA_CSS + VOY_CSS + FICHE_CSS + MESSAGES_CSS} />
       {confirmDialog}
 
       <div className="jf-bk">
@@ -1150,7 +1169,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
           {sousSejour(courant)}
           {histo && <div className="jf-ex">{historique}</div>}
           <div className="jf-pa" ref={parcoursRef} role="group" aria-label="Étapes du séjour">{etapes.map(e => (
-            <button type="button" key={e.key} className={`${e.etat}${etape === e.key ? ' sel' : ''}`} aria-pressed={etape === e.key} onClick={() => { setEtapeChoisie(e.key); setBrouillon(null) }}>
+            <button type="button" key={e.key} className={`${e.etat}${etape === e.key ? ' sel' : ''}`} aria-pressed={etape === e.key} onClick={() => { setEtapeChoisie(e.key); setBrouillon({}); setTape({}); setEdite(null) }}>
               <i>{e.etat === 'ok' ? <Check size={18} weight="bold" /> : <e.Icon size={19} />}</i>{e.label}<small>{e.sous}</small></button>
           ))}</div>
           <div key={etape} className={`jf-pz${['resa', 'contrat'].includes(etape) || (etape === 'arr' && !voyageur.notes) || (etape === 'dep' && passe) || (etape === 'avis' && !passe) ? ' solo' : ''}`}>{panneau(courant)}</div>
@@ -1210,22 +1229,19 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
           </section>
 
           <section className="jr-c">
-            <div className="jc-lab">Repères</div>
-            <div className={`jf-vi${isFlagged ? ' ko' : email || tel ? '' : ' no'}`}>{isFlagged ? <Warning size={18} weight="fill" /> : email || tel ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}
-              <span className="jc-x">{isFlagged ? "Signalé par d'autres hôtes" : email || tel ? 'Aucun signalement par un hôte' : <>Signalements non vérifiables<small>{contactVu === 'fait' ? "tu as indiqué que c'est fait" : contactVu ? 'tu as indiqué que tu ne peux pas' : 'il faut un e-mail ou un téléphone'}</small></>}</span>
-              {!isFlagged && !email && !tel && contactVu && <button type="button" className="jc-lnk" onClick={() => void remettreContact()}>Remettre à régler</button>}
-              {isFlagged ? <Link prefetch={false} className="jc-lnk" href={lienSecurite}>Voir</Link> : !email && !tel && <button type="button" className="jc-lnk" onClick={() => setEditing(true)}>Ajouter</button>}</div>
+            <div className="jc-lab jf-w" style={{ justifyContent: 'space-between' }}>Ses infos<button type="button" className="jc-lnk" onClick={() => setEditing(true)}>Modifier</button></div>
+            <div className={`jf-vi${tel ? '' : ' no'}`}><Phone size={18} /><span className="jc-x">{tel ?? 'Pas de téléphone'}</span></div>
+            <div className={`jf-vi${email ? '' : ' no'}`}><Envelope size={18} /><span className="jc-x">{email ?? "Pas d'e-mail"}{!email && !tel && contactVu && <small>{contactVu === 'fait' ? "tu as indiqué que c'est fait" : 'tu as indiqué que tu ne peux pas vérifier'}</small>}</span>
+              {!email && !tel && contactVu && <button type="button" className="jc-lnk" onClick={() => void remettreContact()}>Remettre à régler</button>}</div>
+            <label className="jf-vi"><MapPin size={18} /><span className="jc-x">Origine</span>
+              <select ref={sourceRef} value={source ?? ''} onChange={e => handleSourceChange(e.target.value || null)}><option value="">À préciser</option>{Object.entries(SOURCE_LABELS).map(([k, d]) => <option key={k} value={k}>{d.label}</option>)}</select></label>
             <div className={`jf-vi${idVerifie ? '' : ' no'}`}>{idVerifie ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}<span className="jc-x">{idVerifie ? "Pièce d'identité vérifiée" : "Pièce d'identité à vérifier"}</span>
               <button type="button" className="jc-lnk" onClick={() => { setIdVerifie(!idVerifie); persistField({ id_verifie: !idVerifie }, () => setIdVerifie(idVerifie)) }}>{idVerifie ? 'Annuler' : "C'est fait"}</button></div>
             {idVerifie && <div style={{ padding: '0 0 10px 28px' }}>
               <div className="jf-w" style={{ gap: 5 }}>{(['cni', 'passeport', 'permis', 'autre'] as const).map(t => <button type="button" key={t} className={`jc-chip${idType === t ? ' on' : ''}`} aria-pressed={idType === t} onClick={() => { setIdType(t); persistField({ id_type: t }) }}>{{ cni: 'CNI', passeport: 'Passeport', permis: 'Permis', autre: 'Autre' }[t]}</button>)}</div>
               <input className="jf-url" value={idUrl} onChange={e => setIdUrl(e.target.value)} onBlur={saveIdVerification} placeholder="Lien vers la pièce (facultatif)" aria-label="Lien vers la pièce d'identité" /></div>}
-            <div className={`jf-vi${voyageur.checkin_completed_at ? '' : ' no'}`}>{voyageur.checkin_completed_at ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}<span className="jc-x">{voyageur.checkin_completed_at ? "Lien d'arrivée rempli" : voyageur.checkin_sent_at ? "Lien d'arrivée en attente" : "Lien d'arrivée pas encore envoyé"}</span></div>
-            {hasSignedContract && <div className="jf-vi"><CheckCircle size={18} weight="fill" /><span className="jc-x">Contrat signé</span></div>}
-            <label className="jf-vi"><MapPin size={18} /><span className="jc-x">D&apos;où vient ce voyageur</span>
-              <select ref={sourceRef} value={source ?? ''} onChange={e => handleSourceChange(e.target.value || null)}><option value="">À préciser</option>{Object.entries(SOURCE_LABELS).map(([k, d]) => <option key={k} value={k}>{d.label}</option>)}</select></label>
-            <div className="jf-vi"><Star size={18} /><span className="jc-x">Tes étoiles</span><span className="jf-st">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} className={(notePrivee ?? 0) >= n ? 'on' : ''} aria-label={`${n} étoile${n > 1 ? 's' : ''}`} aria-pressed={notePrivee === n} onClick={() => handleNotePriveeChange(notePrivee === n ? null : n)}><Star size={18} weight={(notePrivee ?? 0) >= n ? 'fill' : 'regular'} /></button>)}</span></div>
-            <div className="jf-vi no"><UserPlus size={18} /><span className="jc-x">Ajouté le {jourLong(voyageur.created_at.slice(0, 10))}</span>{!courant && <button type="button" className="jc-lnk" onClick={() => setHisto(h => !h)}>Historique</button>}</div>
+            <div className="jf-vi"><Star size={18} /><span className="jc-x">Tes étoiles<small>pour toi seul</small></span><span className="jf-st">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} className={(notePrivee ?? 0) >= n ? 'on' : ''} aria-label={`${n} étoile${n > 1 ? 's' : ''}`} aria-pressed={notePrivee === n} onClick={() => handleNotePriveeChange(notePrivee === n ? null : n)}><Star size={18} weight={(notePrivee ?? 0) >= n ? 'fill' : 'regular'} /></button>)}</span></div>
+            {!courant && <div className="jf-vi no"><Clock size={18} /><span className="jc-x">Historique</span><button type="button" className="jc-lnk" onClick={() => setHisto(h => !h)}>{histo ? 'Masquer' : 'Voir'}</button></div>}
             {!courant && histo && historique}
           </section>
         </div>
