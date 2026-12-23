@@ -4,13 +4,16 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-23 00:25 UTC.
+Mis à jour le 2026-12-23 10:40 UTC.
 
+- 2026-12-24 · photo · threads-test-du-chauffage · FB - · IG - · Threads pending · « Astuce express : invite un ami dans ton logement et demande-lui de monter le chauffage, sans rien lui explique »
+- 2026-12-24 · stories (4 écrans) · stories-petite-attention-arrivee · FB - · IG - · stories FB pending IG pending · « Stories : Une petite attention à l'arrivée, sans gros budget / Simple, et vraiment local / Le détail qui sert  »
+- 2026-12-24 · carrousel · linkedin-classement-meuble-abattement · FB - · IG - · LinkedIn pending · « Deux logements identiques, les mêmes recettes, et pourtant pas la même base imposable. La différence : le clas »
 - 2026-12-23 · reel · menage-trois-logements-samedi · FB - · IG - · « Ménage Airbnb : trois logements à rendre le même samedi, la méthode »
 - 2026-12-23 · reel · (manuel) · FB - · IG - · « 100 € la nuit sur Airbnb : combien il te reste vraiment ? »
-- 2026-12-23 · texte · (manuel) · FB - · IG - · Threads pending · « Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas pour aider le voyageur. »
+- 2026-12-23 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas pour aider le voyageur. »
 - 2026-12-23 · reel · menage-trois-logements-samedi · FB pending · IG pending · stories FB pending IG pending · « Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de prendre la route. »
-- 2026-12-23 · carrousel · linkedin-revenus-transmis-plateformes · FB - · IG - · LinkedIn pending · « Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif de tes locations en courte duré »
+- 2026-12-23 · carrousel · linkedin-revenus-transmis-plateformes · FB - · IG - · LinkedIn published 0 j'aime 0 comm. · « Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif de tes locations en courte duré »
 - 2026-12-22 · photo · threads-boite-a-cles-ou-accueil · FB - · IG - · Threads published 0 j'aime 0 comm. · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
 - 2026-12-22 · stories (4 écrans) · stories-fiche-technique-logement · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Une fuite pendant les fêtes : ton artisan trouve la vanne en combien de temps ? / Ce qu'elle doit di »
 - 2026-12-22 · carrousel · linkedin-fiche-police-voyageurs-etrangers · FB - · IG - · LinkedIn published 0 j'aime 0 comm. · « Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir une fiche individuelle de poli »
