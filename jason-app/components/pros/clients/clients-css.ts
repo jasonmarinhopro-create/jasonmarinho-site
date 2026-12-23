@@ -26,6 +26,7 @@ export const CC_CSS = `
 .cc-tabs{margin-top:10px}.cc-tabs button{min-height:36px}.cc-tabs button span{margin-left:4px;opacity:.7}
 .cc-li{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .cc-li button{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:9px 12px;border:none;border-radius:16px;background:none;color:var(--text);text-align:left;cursor:pointer;transition:background .2s}
+.cc-li li{display:flex;align-items:center;min-width:0}.cc-li .fl,.cc-li li>.mn-b{display:none}
 .cc-li button:hover,.cc-li button.on{background:var(--tile-bg)}.cc-li button:hover .cc-av:not(.v){background:var(--panel-bg)}.cc-li button.on .cc-av{background:#004C3F;color:#FFD56B}
 .cc-li .x{flex:1;min-width:0}.cc-li b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px}.cc-li b span,.cc-li small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-li b svg{color:#D69A00;flex-shrink:0}.cc-li small{display:block;font-size:13px;color:var(--text-3)}
 .cc-li em{font-family:var(--font-fraunces),serif;font-style:normal;font-size:17px;white-space:nowrap;color:var(--text)!important}
@@ -62,7 +63,7 @@ export const CC_CSS = `
 .cc-tabs button,.cc-top .hh-tabs button{min-height:44px;font-size:14px;padding:0 15px}
 .cc-top h2{flex:1 1 100%;font-size:30px}.cc-top .hh-tabs{width:100%}.cc-top .hh-tabs button{flex:1;padding:0 8px}
 .cc-det .cc-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cc-tri .mn-b{padding:0 8px;min-height:50px;border-radius:16px;font-size:15px}
-.cc-li button{min-height:68px;padding:10px 4px;border-radius:0;border-top:1px solid var(--line-soft)}.cc-li li:first-child button{border-top:none}.cc-li button.on{background:none}.cc-li button.on .cc-av:not(.v){background:var(--tile-bg);color:var(--accent-text)}
+.cc-li li{border-top:1px solid var(--line-soft)}.cc-li li:first-child{border-top:none}.cc-li button{flex:1;min-width:0;min-height:68px;padding:10px 4px;border-radius:0}.cc-li .fl{display:block;color:var(--text-3);flex-shrink:0}.cc-li li>.mn-b{display:inline-flex;padding:0 14px;background:var(--tile-bg);color:var(--accent-text)}.cc-li li:has(>.mn-b) .fl,.cc-li li:has(>.mn-b) em{display:none}.cc-li button.on{background:none}.cc-li button.on .cc-av:not(.v){background:var(--tile-bg);color:var(--accent-text)}
 .cc-li b{font-size:16px;line-height:1.3}.cc-li b span,.cc-li small,.cc-rec b{white-space:normal;overflow-wrap:anywhere}.cc-li small,.cc-rec small{font-size:14px}.cc-rec b{font-size:15.5px}
 .cc-rec .cc-av{display:none}
 .cc .pp-more{min-height:44px;font-size:15px;justify-content:center;width:100%}

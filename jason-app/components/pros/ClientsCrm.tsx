@@ -6,7 +6,7 @@
 // retour ramène à la liste. Calculs dans lib/pros/carnet.ts (testés).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Bell, Check, EnvelopeSimple, House, Hourglass, MagnifyingGlass, AddressBook, Phone, Plus, Receipt, Star, UserPlus, X } from '@phosphor-icons/react/dist/ssr'
+import { ArrowLeft, Bell, CaretRight, Check, EnvelopeSimple, House, Hourglass, MagnifyingGlass, AddressBook, Phone, Plus, Receipt, Star, UserPlus, X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
@@ -68,6 +68,7 @@ const euros = (n: number) => `${n.toLocaleString('fr-FR', { maximumFractionDigit
 const date = (iso: string) => new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 const initiale = (nom: string) => (nom.match(/\p{L}|\d/u)?.[0] ?? '?').toUpperCase()
 const lieu = (c: ProClient) => [c.logement, c.ville].filter(Boolean).join(', ')
+const lienTel = (t: string) => `tel:${t.replace(/\(0\)/g, '').replace(/[^\d+]/g, '')}`
 const vide = (x?: string) => x?.trim() || null
 const versFiche = (c: ProClient): ProClientInput => ({ nom: c.nom, email: c.email ?? '', telephone: c.telephone ?? '', ville: c.ville ?? '', logement: c.logement ?? '', statut: c.statut, notes: c.notes ?? '' })
 const appliquer = (c: ProClient, f: ProClientInput): ProClient => ({ ...c, nom: f.nom, email: vide(f.email), telephone: vide(f.telephone), ville: vide(f.ville), logement: vide(f.logement), statut: f.statut ?? c.statut, notes: vide(f.notes) })
@@ -143,7 +144,7 @@ export default function ClientsCrm({ clients: initial, docs, demandes, avis, tod
   }
 
   const cible = fen?.k === 'ecrire' ? parId.get(fen.id) : undefined
-  const jeton = fen?.k === 'ecrire' && fen.doc ? docs.find(d => d.id === fen.doc)?.public_token : null
+  const devisCible = fen?.k === 'ecrire' && fen.doc ? docs.find(d => d.id === fen.doc) : undefined
   const fenetres = (
     <>
       {dialog}
@@ -168,7 +169,7 @@ export default function ClientsCrm({ clients: initial, docs, demandes, avis, tod
         return null
       }} />}
       {fen?.k === 'ecrire' && cible && <EcrireFeuille client={cible} sujet={fen.raison === 'devis' ? 'Votre devis' : `Message de ${signature}`}
-        depart={messageClient(fen.raison, cible, metier, signature, jeton ? `https://app.guidhote.fr/doc/${jeton}` : undefined)}
+        depart={messageClient(fen.raison, cible, metier, signature, devisCible && { lien: devisCible.public_token ? `https://app.guidhote.fr/doc/${devisCible.public_token}` : undefined, montant: devisCible.total_ttc, envoye: devisCible.sent_at ?? devisCible.issue_date })}
         onEnvoi={() => recontacte(cible.id)} onClose={() => setFen(null)} />}
     </>
   )
@@ -242,7 +243,10 @@ export default function ClientsCrm({ clients: initial, docs, demandes, avis, tod
                     <span className="x"><b><span>{c.nom}</span>{c.statut === 'fidele' && <Star size={15} weight="fill" aria-label="Fidèle" />}</b>
                       <small>{[c.statut === 'prospect' && 'Prospect', lieu(c) || c.telephone || c.email].filter(Boolean).join(', ') || 'Fiche à compléter'}</small></span>
                     {c.montant > 0 && <em>{euros(c.montant)}</em>}
+                    <CaretRight className="fl" size={16} weight="bold" aria-hidden />
                   </button>
+                  {/* Téléphone : appeler sans ouvrir la fiche */}
+                  {c.telephone && <a className="mn-b" href={lienTel(c.telephone)} aria-label={`Appeler ${c.nom}`}>Appeler</a>}
                 </li>
               ))}
             </ul>
@@ -283,7 +287,7 @@ function Detail({ c, espace, onRetour, onStatut, onModifier, onEcrire, onNote, o
         </div>
       </div>
       <div className="mn-acts cc-tri">
-        {c.telephone ? <a className="mn-b g" href={`tel:${c.telephone.replace(/\(0\)/g, '').replace(/[^\d+]/g, '')}`}><Phone size={17} weight="bold" /> Appeler</a>
+        {c.telephone ? <a className="mn-b g" href={lienTel(c.telephone)}><Phone size={17} weight="bold" /> Appeler</a>
           : <button type="button" className="mn-b l" onClick={onModifier}><Phone size={17} weight="bold" /> Numéro</button>}
         <button type="button" className="mn-b l" onClick={onEcrire}><EnvelopeSimple size={17} weight="bold" /> Écrire</button>
         <Link className="mn-b l" prefetch={false} href={`${espace}/devis/nouveau?client=${c.id}`}><Receipt size={17} weight="bold" /> Devis</Link>

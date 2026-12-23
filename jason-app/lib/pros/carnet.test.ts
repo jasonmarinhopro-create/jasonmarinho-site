@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { aRecontacter, duree, lireListe, messageClient, numeroWhatsapp, suivreClients, type CarnetDoc } from './carnet'
+import { aRecontacter, duree, lireListe, messageClient, messageReponse, numeroWhatsapp, suivreClients, type CarnetDoc } from './carnet'
 
 const T = '2026-12-23'
 const client = (x = {}) => ({ id: 'c1', nom: 'Nadège Roux', email: 'nadege@exemple.fr', telephone: null, ville: null, logement: null, statut: 'client', notes: null, created_at: '2026-12-20T10:00:00Z', ...x })
@@ -39,6 +39,12 @@ describe('messages et numéros', () => {
   it('vouvoie et reprend le logement', () => {
     const m = messageClient('devis', { logement: 'Studio Bellecour' }, 'photographe', 'Marie')
     expect(m).toBe('Bonjour,\n\nAvez-vous pu regarder mon devis pour «\u00a0Studio Bellecour\u00a0» ? Je reste disponible si vous avez une question ou un changement à faire.\n\nMarie')
+  })
+  it('relance : date, montant et lien du devis', () => {
+    const m = messageClient('devis', { logement: null }, 'menage', 'Marie', { lien: 'https://x.fr/doc/1', montant: 450, envoye: '2026-12-11T10:00:00Z' })
+    expect(m).toContain('mon devis du 11 décembre (450 €) ?')
+    expect(m).toContain('Le devis est ici : https://x.fr/doc/1')
+    expect(messageReponse('')).not.toMatch(/\[|undefined/)
   })
   it('numéro WhatsApp', () => {
     expect(numeroWhatsapp('06 12 34 56 78')).toBe('33612345678')

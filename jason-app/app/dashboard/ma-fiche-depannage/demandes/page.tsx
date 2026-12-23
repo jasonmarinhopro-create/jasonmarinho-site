@@ -1,3 +1,4 @@
+import { getProOwnerForPage } from '@/lib/pros/billing-server'
 import ApercuPro from '@/components/pros/apercu/ApercuPro'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -28,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
   if (!pro) redirect('/dashboard/ma-fiche-depannage')
 
   // Aperçus verrouillés compris (offre des pros, 06/12/2026)
-  const { contacts, gratuit } = await chargerDemandesRecues(admin, 'depannage', pro.id)
+  const [{ contacts, gratuit }, owner] = await Promise.all([chargerDemandesRecues(admin, 'depannage', pro.id), getProOwnerForPage('depannage')])
 
   return (
     <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
@@ -41,6 +42,7 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
         onUpdateNotes={updateContactNotes}
         onDelete={deleteContact}
         onAddToClients={addClientFromContact}
+        signature={owner?.displayName ?? ''}
         espace="/dashboard/ma-fiche-depannage"
         enLigne={pro.status === 'active' && pro.is_public !== false}
         quoteBase="/dashboard/ma-fiche-depannage/devis"

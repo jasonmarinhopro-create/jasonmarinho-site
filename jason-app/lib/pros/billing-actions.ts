@@ -221,13 +221,13 @@ export async function finalizeDocument(kind: ProKind, id: string, send: boolean)
   return { ok: true, number, ...(emailError ? { emailError } : {}) }
 }
 
-export async function sendDocument(kind: ProKind, id: string, reminder = false): Promise<Res> {
+export async function sendDocument(kind: ProKind, id: string, reminder = false, message?: string): Promise<Res> {
   const c = await ctx(kind)
   if (!c) return { ok: false, error: 'Session expirée, reconnecte-toi.' }
   const doc = await getDoc(kind, c.owner, c.db, id)
   if (!doc || doc.status === 'brouillon') return { ok: false, error: 'Finalise d\'abord le devis.' }
   const seller = doc.seller ?? (await loadBillingProfile(kind, c.owner)).profile
-  const r = await sendDocumentToClient({ doc, sellerName: seller.trade_name || sellerDisplayName(seller), replyTo: seller.email || c.owner.email, reminder })
+  const r = await sendDocumentToClient({ doc, sellerName: seller.trade_name || sellerDisplayName(seller), replyTo: seller.email || c.owner.email, reminder, message: typeof message === 'string' ? message.slice(0, 3000) : null })
   if (!r.ok) return { ok: false, error: r.error ?? 'Envoi impossible.' }
   await c.db.from('pro_documents').update({ sent_at: new Date().toISOString() }).eq('id', id)
   refresh(kind, id)

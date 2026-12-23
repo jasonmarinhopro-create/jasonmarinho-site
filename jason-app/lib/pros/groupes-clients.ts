@@ -88,9 +88,16 @@ export interface PostTemplate { key: string; title: string; text: string }
  * Messages prêts à publier dans un groupe. Écrits pour les membres du groupe
  * (vouvoiement), sans chiffre ni promesse : le pro complète les crochets.
  */
-export function proPostTemplates(metier: ProMetierSlug, o: { prenom?: string | null; ville?: string | null; lien?: string | null }): PostTemplate[] {
+/** Mois à annoncer : celui en cours jusqu'au 15, le suivant ensuite (heure de Paris) */
+export function moisProchain(d: Date): string {
+  const [a, m, j] = d.toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }).split('-').map(Number)
+  return new Date(Date.UTC(a, m - 1 + (j > 15 ? 1 : 0), 15)).toLocaleDateString('fr-FR', { month: 'long', timeZone: 'UTC' })
+}
+
+export function proPostTemplates(metier: ProMetierSlug, o: { prenom?: string | null; ville?: string | null; lien?: string | null }, today = new Date()): PostTemplate[] {
   const prenom = (o.prenom ?? '').trim() || '[TON PRÉNOM]'
   const ville = (o.ville ?? '').trim() || '[TA VILLE]'
+  const mois = moisProchain(today)
   const lien = o.lien || '[LIEN DE TA FICHE]'
   const t: Record<ProMetierSlug, PostTemplate[]> = {
     photographe: [
@@ -114,7 +121,7 @@ Exemples et tarifs sur ma fiche : ${lien}` },
       { key: 'creneaux', title: 'Créneaux disponibles', text:
 `Bonjour à tous,
 
-Je suis ${prenom}, photographe à ${ville}. J'ai encore des créneaux en [MOIS] pour photographier des locations saisonnières : appartements, maisons, gîtes et chambres d'hôtes.
+Je suis ${prenom}, photographe à ${ville}. J'ai encore des créneaux en ${mois} pour photographier des locations saisonnières : appartements, maisons, gîtes et chambres d'hôtes.
 
 Tout est sur ma fiche (formules, tarifs, exemples) : ${lien}
 
@@ -141,7 +148,7 @@ Prestations et tarifs sur ma fiche : ${lien}` },
       { key: 'renfort', title: 'Renfort de dernière minute', text:
 `Bonjour à tous,
 
-Votre équipe de ménage n'est pas disponible pour un départ et une arrivée le même jour ? J'ai des disponibilités à ${ville} [JOURS ET HORAIRES].
+Votre équipe de ménage n'est pas disponible pour un départ et une arrivée le même jour ? J'ai encore des disponibilités à ${ville}.
 
 Je suis ${prenom}, ménage de locations courte durée. Ma fiche : ${lien}
 
@@ -151,7 +158,7 @@ Je suis ${prenom}, ménage de locations courte durée. Ma fiche : ${lien}
       { key: 'presentation', title: 'Me présenter', text:
 `Bonjour à tous,
 
-Je suis ${prenom}, artisan à ${ville} ([TON MÉTIER : plomberie, électricité, serrurerie…]). J'interviens pour les propriétaires et les conciergeries de locations courte durée, y compris entre deux voyageurs.
+Je suis ${prenom}, artisan à ${ville}. J'interviens pour les propriétaires et les conciergeries de locations courte durée, y compris entre deux voyageurs.
 
 Mes services et ma zone d'intervention sont sur ma fiche :
 ${lien}
@@ -168,7 +175,7 @@ Je suis ${prenom}, artisan à ${ville}, et je travaille avec des hôtes et des c
 
 Conciergeries de ${ville} : vous cherchez un artisan de confiance pour l'entretien et les dépannages de vos logements ?
 
-Je suis ${prenom} ([TON MÉTIER]). Mes services et ma zone d'intervention : ${lien}
+Je suis ${prenom}. Mes services et ma zone d'intervention : ${lien}
 
 Je suis ouvert à un partenariat régulier, écrivez-moi en privé.` },
     ],

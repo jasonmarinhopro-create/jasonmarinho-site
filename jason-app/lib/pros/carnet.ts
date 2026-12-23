@@ -91,15 +91,21 @@ export function aRecontacter(clients: ClientSuivi[], today: string): ARecontacte
 }
 
 /** Message du pro à l'hôte : vouvoiement, à ajuster avant l'envoi */
-export function messageClient(raison: Raison | null, c: Pick<ProClient, 'logement'>, metier: 'photographe' | 'menage' | 'depannage', signature: string, lienDevis?: string): string {
+export function messageClient(raison: Raison | null, c: Pick<ProClient, 'logement'>, metier: 'photographe' | 'menage' | 'depannage', signature: string, devis?: { lien?: string; montant?: number; envoye?: string | null }): string {
   const pour = c.logement ? ` pour «\u00a0${c.logement}\u00a0»` : ''
+  // « mon devis du 11 décembre (450 €) »
+  const quel = [devis?.envoye ? ` du ${new Date(devis.envoye.length === 10 ? `${devis.envoye}T12:00:00Z` : devis.envoye).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}` : '', devis?.montant ? ` (${euros(devis.montant)})` : ''].join('')
   const service = { photographe: 'de nouvelles photos', menage: 'd’un coup de main pour le ménage', depannage: 'd’une intervention' }[metier]
-  const corps = raison === 'devis' ? `avez-vous pu regarder mon devis${pour} ? Je reste disponible si vous avez une question ou un changement à faire.${lienDevis ? `\n\nLe devis est ici : ${lienDevis}` : ''}`
+  const corps = raison === 'devis' ? `avez-vous pu regarder mon devis${quel}${pour} ? Je reste disponible si vous avez une question ou un changement à faire.${devis?.lien ? `\n\nLe devis est ici : ${devis.lien}` : ''}`
     : raison === 'prospect' ? `votre projet${pour} est-il toujours d’actualité ? Je peux vous faire un devis rapidement.`
     : raison === 'ancien' ? `j’espère que tout va bien${pour}. Si vous avez besoin ${service} dans les prochaines semaines, ce sera avec plaisir.`
     : ''
   return `Bonjour,\n\n${corps ? `${corps.charAt(0).toUpperCase()}${corps.slice(1)}` : ''}\n\n${signature}`.trim()
 }
+
+/** Première réponse du pro à une demande reçue : à ajuster avant l'envoi */
+export const messageReponse = (signature: string) =>
+  `Bonjour,\n\nMerci pour votre message. Quelles dates vous arrangeraient ?\n\nDonnez-moi aussi l’adresse et la surface du logement : je vous prépare un devis.\n\n${signature}`.trim()
 
 /** Numéro pour un lien WhatsApp (chiffres, indicatif compris), ou null */
 export function numeroWhatsapp(tel: string | null): string | null {

@@ -11,13 +11,16 @@ import Link from 'next/link'
 import { Plus, MagnifyingGlass, Check, Bell, Archive, IdentificationCard, Receipt, X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from '@/app/dashboard/hub-css'
-import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { sendDocument } from '@/lib/pros/billing-actions'
 import {
   displayStatus, missingProfileFields, sellerDisplayName, yearStats,
   type BillingProfile, type DisplayStatus, type ProDocument, type ProKind,
 } from '@/lib/pros/billing'
 import { PP_CSS } from '../pages-css'
+import { FEUILLE_CSS } from '../feuille-css'
+import { EcrireFeuille } from '../clients/ClientsFenetres'
+import { messageClient } from '@/lib/pros/carnet'
+import { METIERS } from '@/lib/pros/metiers'
 import BillingSettings from './BillingSettings'
 import InvoicingCard from './InvoicingCard'
 
@@ -59,9 +62,9 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
   const [q, setQ] = useState('')
   const [tout, setTout] = useState<Partial<Record<Colonne, true>>>({})
   const [voirClos, setVoirClos] = useState(false)
-  const [relances, setRelances] = useState<Record<string, 'envoi' | 'ok'>>({})
+  const [relances, setRelances] = useState<Record<string, 'ok'>>({})
   const [erreur, setErreur] = useState('')
-  const { confirm, dialog } = useConfirm()
+  const [aRelancer, setARelancer] = useState<ProDocument | null>(null)
 
   const stats = useMemo(() => yearStats(docs, today), [docs, today])
   const missing = missingProfileFields(saved ? profile : null)
@@ -74,24 +77,19 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
   const brouillons = docs.filter(d => d.status === 'brouillon').length
   const fermer = useCallback(() => setFactures(false), [])
 
-  async function relancer(d: ProDocument) {
-    if (!(await confirm({ message: `Envoyer un e-mail de relance à ${d.client_name || 'ton client'} pour le devis ${d.number ?? ''} ?`, confirmLabel: 'Relancer' }))) return
-    setErreur('')
-    setRelances(r => ({ ...r, [d.id]: 'envoi' }))
-    const res = await sendDocument(kind, d.id, true).catch(() => ({ ok: false as const, error: 'Connexion impossible. Réessaie.' }))
-    setRelances(r => {
-      const next = { ...r }
-      if (res.ok) next[d.id] = 'ok'; else delete next[d.id]
-      return next
-    })
-    if (!res.ok) setErreur(res.error)
+  // Le pro voit et ajuste le texte ; l'app envoie l'e-mail avec le bouton du devis
+  async function relancer(d: ProDocument, texte: string): Promise<string | null> {
+    const res = await sendDocument(kind, d.id, true, texte).catch(() => ({ ok: false as const, error: 'Connexion impossible. Réessaie.' }))
+    if (!res.ok) return res.error
+    setRelances(r => ({ ...r, [d.id]: 'ok' }))
+    return null
   }
 
   const cadre = (n: React.ReactNode) => (
     <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
       <InlineStyle css={HH_CSS} />
       <InlineStyle css={PP_CSS} />
-      {dialog}
+      <InlineStyle css={FEUILLE_CSS} />
       <div className="pp">{n}</div>
     </div>
   )
@@ -118,7 +116,7 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
         </span>
         {st === 'en_attente' && d.client_email ? (
           relances[d.id] === 'ok' ? <span role="status"><Check size={13} weight="bold" style={{ verticalAlign: -2 }} /> Relancé</span>
-            : <button type="button" className="hh-btn" disabled={relances[d.id] === 'envoi'} onClick={() => relancer(d)}><Bell size={13} weight="bold" /> {relances[d.id] === 'envoi' ? 'Envoi…' : 'Relancer'}</button>
+            : <button type="button" className="hh-btn" onClick={() => setARelancer(d)}><Bell size={13} weight="bold" /> Relancer</button>
         ) : <span className="hh-btn" aria-hidden>{st === 'brouillon' ? 'Terminer' : 'Ouvrir'}</span>}
       </div>
     </div>
@@ -148,6 +146,11 @@ export default function BillingHub({ kind, base, guideHref, docs, profile: initi
 
   const fenetres = (
     <>
+      {aRelancer && (
+        <EcrireFeuille client={{ nom: aRelancer.client_name || 'ton client', email: aRelancer.client_email, telephone: null }} sujet="Votre devis"
+          depart={messageClient('devis', { logement: null }, METIERS[kind].slug as never, sellerDisplayName(profile), { montant: aRelancer.total_ttc, envoye: aRelancer.sent_at ?? aRelancer.issue_date })}
+          envoyer={t => relancer(aRelancer, t)} onEnvoi={() => undefined} onClose={() => setARelancer(null)} />
+      )}
       {showSettings && <BillingSettings kind={kind} initial={profile} onClose={() => setShowSettings(false)} onSaved={p => { setProfile(p); setSaved(true) }} />}
       {factures && (
         <Fenetre onClose={fermer}>

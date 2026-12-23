@@ -258,6 +258,16 @@ Jason : « les membres mélangent les hôtes et les pros alors qu'il y a une cat
 - Remplissage automatique : devis envoyé = prospect ; devis accepté (en ligne ou à la main) = client (`devenirClient`, un fidèle le reste) ; demande « Gagnée » = client ajouté.
 - Téléphone : le client s'ouvre sur son propre écran (bouton retour du téléphone géré), rien à faire glisser. Vue admin : « Client N » et statuts seulement, aucune histoire.
 
+- Liste gardée plutôt qu'une vue en cartes (essai comparé par 4 testeurs simulés, 23/12/2026 : trois fois plus de défilement, histoire perdue ; Jason d'accord). Téléphone : « Appeler » sur chaque ligne.
+
+## Corrections après l'essai des testeurs simulés (23/12/2026)
+
+- Demandes reçues : « Répondre » ouvre un message prêt (`EcrireFeuille`, vouvoiement). La demande ne passe plus « Répondue » toute seule : à la fermeture, la page demande « As-tu envoyé ta réponse ? ». « Demande perdue ? » demande confirmation.
+- Devis : « Relancer » montre le texte (date et montant du devis), le pro l'ajuste, l'app envoie l'e-mail avec le bouton du devis (`sendDocument(kind, id, true, message)`).
+- Messages Facebook : plus aucun passage entre crochets quand la fiche est connue (testé) ; le mois est calculé (`moisProchain`).
+- Téléphone : boutons de Demandes, Devis et Trouver à 44 px au moins (`PP_CSS`).
+- Pistes suivantes, pas codées : prénom de l'équipe sur chaque ménage, « Je ne peux pas venir », alerte « Vu » quand un planning change, ce que Guidhôte rapporte au pro.
+
 ## Mes clients des pros en cartes (29/11/2026, Jason : « la fiche d'un client est horrible, rends-la comme une card »)
 
 `components/pros/ClientsCrm.tsx` (3 métiers) : grille de cartes (initiales sur la couleur du statut, nom, statut, ville, logement, 2 lignes de notes ; boutons Appeler `tel:`, E-mail `mailto:`, Devis `…/devis/nouveau?client=`), recherche et filtre par statut. Clic = panneau à droite (plein écran sur téléphone, z-index 97/98) : statut changeable d'un toucher, coordonnées cliquables, notes, Modifier (formulaire dans le panneau), Faire un devis, Supprimer. « Ajouter un client » ouvre le même panneau (`?new=1` aussi). Mêmes actions serveur, optimistes avec retour en arrière. Atelier : le message « Enregistré. Ta fiche apparaîtra… » (fiche pas encore en ligne) est retiré (Jason : « pas nécessaire »).

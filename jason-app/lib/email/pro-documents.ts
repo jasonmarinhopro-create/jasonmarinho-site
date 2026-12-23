@@ -24,8 +24,10 @@ function resend() {
 const fromName = (s: string) => s.replace(/["<>\r\n]/g, '').slice(0, 60)
 
 /** Contenu de l'e-mail du devis au client (pur, pour la galerie) */
-export function documentEmail(opts: { doc: Pick<ProDocument, 'number' | 'total_ttc' | 'valid_until' | 'client_name' | 'notes' | 'public_token'>; sellerName: string; reminder?: boolean }): { subject: string; html: string } {
+export function documentEmail(opts: { doc: Pick<ProDocument, 'number' | 'total_ttc' | 'valid_until' | 'client_name' | 'notes' | 'public_token'>; sellerName: string; reminder?: boolean; message?: string | null }): { subject: string; html: string } {
   const { doc, sellerName, reminder } = opts
+  // Texte relu et ajusté par le pro : il remplace la formule toute faite
+  const message = opts.message?.trim()
   const url = docPublicUrl(doc.public_token)
   const subject = reminder ? `Rappel : devis ${doc.number} de ${sellerName}` : `Devis ${doc.number} de ${sellerName}`
   const rows = [
@@ -42,12 +44,11 @@ export function documentEmail(opts: { doc: Pick<ProDocument, 'number' | 'total_t
     footer: `Devis envoyé par ${escHtml(sellerName)} avec l’outil de devis de Guidhôte.<br>Réponds à cet e-mail : ta réponse arrive chez ${escHtml(sellerName)}.`,
     preview: `Devis ${doc.number} : ${eur(doc.total_ttc)}`,
     body: `
-      ${emailP(`Bonjour ${escHtml(doc.client_name ?? '')},`)}
-      ${emailP(intro)}
+      ${message ? emailP(escHtml(message).replace(/\n/g, '<br>')) : `${emailP(`Bonjour ${escHtml(doc.client_name ?? '')},`)}${emailP(intro)}`}
       ${doc.notes && !reminder ? emailP(escHtml(doc.notes).replace(/\n/g, '<br>')) : ''}
       ${emailInfoBlock(rows)}
       ${emailBtn(url, 'Voir et accepter le devis')}
-      ${emailP(`${escHtml(sellerName)}`)}
+      ${message ? '' : emailP(escHtml(sellerName))}
     `,
   })
   return { subject, html }
@@ -58,13 +59,14 @@ export async function sendDocumentToClient(opts: {
   sellerName: string
   replyTo: string | null
   reminder?: boolean
+  message?: string | null
 }): Promise<{ ok: boolean; error?: string }> {
   const r = resend()
   if (!r) return { ok: false, error: 'Envoi d\'e-mails indisponible pour le moment.' }
   const { doc, sellerName, replyTo, reminder } = opts
   if (!doc.client_email) return { ok: false, error: 'Ajoute l\'e-mail du client pour lui envoyer le devis.' }
 
-  const { subject, html } = documentEmail({ doc, sellerName, reminder })
+  const { subject, html } = documentEmail({ doc, sellerName, reminder, message: opts.message })
   try {
     const { error } = await r.emails.send({ tags: emailTags('devis'),
       from: `${fromName(sellerName)} via Guidhôte <${FROM}>`,

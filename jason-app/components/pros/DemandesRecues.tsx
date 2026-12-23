@@ -12,6 +12,9 @@ import { Envelope, EnvelopeOpen, ChatCircleText, Star, Check, Copy, Trash, Addre
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from '@/app/dashboard/hub-css'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
+import { FEUILLE_CSS } from './feuille-css'
+import { EcrireFeuille } from './clients/ClientsFenetres'
+import { messageReponse } from '@/lib/pros/carnet'
 import { PP_CSS } from './pages-css'
 
 export interface ProContact {
@@ -57,6 +60,8 @@ interface Props {
   onAddToClients: (contactId: string) => Promise<{ id?: string; already?: boolean; error?: string }>
   /** Espace du pro (/dashboard/ma-fiche-…), pour les liens du compte neuf */
   espace: string
+  /** Nom au bas de la réponse préparée */
+  signature?: string
   /** Fiche visible en ligne : on peut proposer d'envoyer son lien */
   enLigne?: boolean
   /** Base des devis du pro (bouton « Faire un devis ») */
@@ -69,7 +74,7 @@ interface Props {
   debloque?: boolean
 }
 
-export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, espace, enLigne = true, quoteBase, gratuit = false, onDebloquer, debloque = false }: Props) {
+export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUpdateNotes, onDelete, onAddToClients, espace, signature = '', enLigne = true, quoteBase, gratuit = false, onDebloquer, debloque = false }: Props) {
   const [contacts, setContacts] = useState(initial)
   const [openId, setOpenId] = useState<string | null>(() => (initial.find(c => c.status === 'nouvelle' && !c.verrouillee) ?? initial[0])?.id ?? null)
   // Téléphone seulement : retoucher la ligne ouverte la referme
@@ -82,6 +87,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [addedIds, setAddedIds] = useState<Record<string, 'ok' | 'deja'>>({})
   const { confirm, dialog } = useConfirm()
+  const [reponse, setReponse] = useState<ProContact | null>(null)
+  const [aConfirmer, setAConfirmer] = useState<string | null>(null)
   const [payMsg, setPayMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [paying, setPaying] = useState(false)
 
@@ -229,7 +236,8 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
       )
     }
     const email = c.contact_email ?? ''
-    const repondu = () => { if (c.status === 'nouvelle') changeStatus(c.id, 'repondue') }
+    // Jamais « Répondue » d'office : on demande au pro s'il a vraiment répondu
+    const repondu = () => { if (c.status === 'nouvelle') setAConfirmer(c.id) }
     const etape = ETAPES.indexOf(c.status)
     const note = notesDraft[c.id] ?? c.pro_notes ?? ''
     return (
@@ -251,16 +259,28 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
         </div>
         {c.message && <div className="pp-lettre">{c.message}</div>}
         <div className="hh-actions">
-          <a className="hh-cta g" href={`mailto:${email}?subject=${encodeURIComponent('Re : ta demande via l\'annuaire Guidhôte')}`} onClick={repondu}><Envelope size={15} weight="bold" /> Répondre</a>
+          <button type="button" className="hh-cta g" onClick={() => setReponse(c)}><Envelope size={15} weight="bold" /> Répondre</button>
           {quoteBase && <Link className="hh-cta l" prefetch={false} href={`${quoteBase}/nouveau?contact=${c.id}`}><Receipt size={15} weight="bold" /> Faire un devis</Link>}
           <button type="button" className="hh-cta l" onClick={() => addToClients(c.id)} disabled={!!addedIds[c.id]}>
             {addedIds[c.id] ? <><Check size={15} weight="bold" /> {addedIds[c.id] === 'deja' ? 'Déjà dans tes clients' : 'Ajouté à tes clients'}</> : <><AddressBook size={15} weight="bold" /> Ajouter à mes clients</>}
           </button>
         </div>
+        {aConfirmer === c.id && c.status === 'nouvelle' && (
+          <div className="pp-tip wrap" role="status">
+            <div><b>As-tu envoyé ta réponse ?</b></div>
+            <span className="hh-actions">
+              <button type="button" className="hh-cta g" onClick={() => { changeStatus(c.id, 'repondue'); setAConfirmer(null) }}><Check size={15} weight="bold" /> Oui, c’est fait</button>
+              <button type="button" className="hh-cta l" onClick={() => setAConfirmer(null)}>Pas encore</button>
+            </span>
+          </div>
+        )}
         <div>
           <div className="hh-lab">
             {c.status === 'perdue' ? 'Demande perdue' : 'Où tu en es'}
-            <button type="button" className="pp-lien" onClick={() => changeStatus(c.id, c.status === 'perdue' ? 'repondue' : 'perdue')}>{c.status === 'perdue' ? 'Reprendre cette demande' : 'Demande perdue ?'}</button>
+            <button type="button" className="pp-lien" onClick={async () => {
+              if (c.status === 'perdue') return changeStatus(c.id, 'repondue')
+              if (await confirm({ message: 'Classer cette demande comme perdue ? Tu pourras la reprendre plus tard.', confirmLabel: 'Demande perdue' })) changeStatus(c.id, 'perdue')
+            }}>{c.status === 'perdue' ? 'Reprendre cette demande' : 'Demande perdue ?'}</button>
           </div>
           <div className="pp-step">
             {ETAPES.map((e, i) => (
@@ -284,7 +304,12 @@ export default function DemandesRecues({ contacts: initial, onUpdateStatus, onUp
     <div className="pp">
       <InlineStyle css={HH_CSS} />
       <InlineStyle css={PP_CSS} />
+      <InlineStyle css={FEUILLE_CSS} />
       {dialog}
+      {reponse && (
+        <EcrireFeuille client={{ nom: reponse.contact_name || 'cet hôte', email: reponse.contact_email, telephone: reponse.contact_phone ?? null }} sujet="Votre demande sur Guidhôte"
+          depart={messageReponse(signature)} onEnvoi={() => undefined} onClose={() => { if (reponse.status === 'nouvelle') setAConfirmer(reponse.id); setReponse(null) }} />
+      )}
       <section className={`hh-c hh-hero pp-hero${stats.length ? '' : ' seul'}`}>
         <div>
           <h1 className="hh-h1">Demandes <em>reçues</em></h1>

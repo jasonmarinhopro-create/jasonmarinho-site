@@ -88,20 +88,30 @@ export function CollerFeuille({ clients, depart = '', onClose, onImport }: {
   )
 }
 
-export function EcrireFeuille({ client, depart, sujet, onEnvoi, onClose }: {
-  client: ProClient; depart: string; sujet: string; onEnvoi: () => void; onClose: () => void
+/** Message prêt. `envoyer` : l'app envoie elle-même l'e-mail (relance d'un devis), sinon la messagerie du pro s'ouvre. */
+export function EcrireFeuille({ client, depart, sujet, onEnvoi, onClose, envoyer }: {
+  client: Pick<ProClient, 'nom' | 'email' | 'telephone'>; depart: string; sujet: string; onEnvoi: () => void; onClose: () => void
+  envoyer?: (texte: string) => Promise<string | null>
 }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [texte, setTexte] = useState(depart)
   const [copie, setCopie] = useState(false)
   const wa = numeroWhatsapp(client.telephone)
   const t = encodeURIComponent(texte)
   return (
-    <Feuille titre={`Écrire à ${client.nom}`} onClose={onClose}>
+    <Feuille titre={`Écrire à ${client.nom}`} onClose={onClose} bloque={busy}>
       <textarea className="mn-in" rows={9} value={texte} onChange={e => setTexte(e.target.value)} aria-label="Ton message" style={{ lineHeight: 1.5 }} />
+      {error && <p className="mn-err" role="alert">{error}</p>}
       <div className="mn-acts">
+        {envoyer && <button type="button" className="mn-b g" disabled={busy || !texte.trim()} onClick={async () => {
+          setBusy(true); setError(null)
+          const err = await envoyer(texte).catch(() => 'Pas de connexion. Réessaie dans un instant.')
+          if (err) { setError(err); setBusy(false) } else onClose()
+        }}><Envelope size={18} weight="bold" /> {busy ? 'Envoi…' : 'Envoyer l’e-mail'}</button>}
         {wa && <a className="mn-b g" href={`https://wa.me/${wa}?text=${t}`} target="_blank" rel="noopener noreferrer" onClick={onEnvoi}><WhatsappLogo size={18} weight="bold" /> WhatsApp</a>}
         {client.telephone && <a className="mn-b l" href={`sms:${telLien(client.telephone)}?&body=${t}`} onClick={onEnvoi}><ChatText size={18} weight="bold" /> SMS</a>}
-        {client.email && <a className={`mn-b ${wa ? 'l' : 'g'}`} href={`mailto:${client.email}?subject=${encodeURIComponent(sujet)}&body=${t}`} onClick={onEnvoi}><Envelope size={18} weight="bold" /> E-mail</a>}
+        {client.email && !envoyer && <a className={`mn-b ${wa ? 'l' : 'g'}`} href={`mailto:${client.email}?subject=${encodeURIComponent(sujet)}&body=${t}`} onClick={onEnvoi}><Envelope size={18} weight="bold" /> E-mail</a>}
         <button type="button" className="mn-b l" onClick={async () => {
           try { await navigator.clipboard.writeText(texte); setCopie(true); onEnvoi(); setTimeout(() => setCopie(false), 2000) } catch { /* copie refusée par le navigateur */ }
         }}>{copie ? <><Check size={17} weight="bold" /> Copié</> : <><Copy size={17} weight="bold" /> Copier</>}</button>

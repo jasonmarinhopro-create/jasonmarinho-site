@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { audiencesOf, groupsFor, groupLinkCode, groupOpenUrl, clientSearches, autourDe, ficheShareUrl, proPostTemplates } from './groupes-clients'
+import { audiencesOf, groupsFor, groupLinkCode, groupOpenUrl, clientSearches, autourDe, ficheShareUrl, moisProchain, proPostTemplates } from './groupes-clients'
 
 describe('groupes des pros', () => {
   it('sans la colonne audiences, un groupe reste réservé aux hôtes', () => {
@@ -59,5 +59,16 @@ describe('groupes des pros', () => {
       expect(empty[0].text).toContain('[TON PRÉNOM]')
       expect(empty[0].text).toContain('[LIEN DE TA FICHE]')
     }
+  })
+})
+
+describe('messages prêts à publier', () => {
+  it('aucun passage à remplir quand la fiche est connue', () => {
+    for (const m of ['photographe', 'menage', 'depannage'] as const)
+      for (const t of proPostTemplates(m, { prenom: 'Marie', ville: 'Lyon', lien: 'https://guidhote.fr/x' })) expect(t.text).not.toContain('[')
+  })
+  it('mois annoncé', () => {
+    expect(moisProchain(new Date('2026-12-23T10:00:00Z'))).toBe('janvier')
+    expect(moisProchain(new Date('2026-12-10T10:00:00Z'))).toBe('décembre')
   })
 })
