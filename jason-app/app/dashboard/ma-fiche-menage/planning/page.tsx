@@ -4,6 +4,7 @@ import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { loadHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
+import { joursManuels, type MenageManuel } from '@/lib/menage/manuels'
 import PlanningMenage, { type PlanningClient, type PlanningSlot } from './PlanningMenage'
 import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
 import { founderSeatFilter } from '@/lib/pros/founder-seats'
@@ -14,6 +15,8 @@ export const dynamic = 'force-dynamic'
 const DAYS_AHEAD = 13
 // Places Fondateur de l'annuaire ménage (même quota que creer-fiche-menage/actions.ts)
 const FOUNDER_QUOTA = 20
+
+const cadre = (n: React.ReactNode) => <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>{n}</div>
 
 export default async function Page({ searchParams }: { searchParams?: { id?: string } }) {
   // Vue admin (?id=) : noms et messages masqués
@@ -38,12 +41,14 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
 
   // Liste des plannings : client utilisateur (la RLS limite à ses propres liens).
   const supabase = await createClient()
-  const { data: links, error: linksErr } = await supabase
-    .from('menage_links')
-    .select('id, host_user_id, host_token, label')
-    .order('created_at')
+  const [{ data: links, error: linksErr }, manuelsRes] = await Promise.all([
+    supabase.from('menage_links').select('id, host_user_id, host_token, label').order('created_at'),
+    // Notés à la main (RLS : les siens). Table absente : la fonction reste cachée.
+    supabase.from('menage_manuels').select('id, date, heure, logement, client, adresse, hebdo, fin, faits, exclus')
+      .lte('date', toDate).order('date', { ascending: false }).limit(500),
+  ])
   if (linksErr) {
-    return <PlanningMenage clients={[]} slots={[]} today={today} unavailable />
+    return cadre(<PlanningMenage clients={[]} slots={[]} today={today} unavailable />)
   }
 
   // Les données des hôtes ne sont PAS lisibles par l'équipe via la RLS :
@@ -109,7 +114,14 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
     })
   }))
 
-  const slots = perHost.flat().sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime))
+  const manuels = ((manuelsRes.data ?? []) as Array<MenageManuel & { logement: string; client: string | null; adresse: string | null }>)
+    .flatMap(m => joursManuels(m, fromDate, toDate).map((j): PlanningSlot => ({
+      id: `${m.id}-${j.date}`, hostId: '', clientLabel: m.client ?? '', date: j.date, startTime: m.heure, endTime: '',
+      logementName: m.logement, adresse: m.adresse, notes: null, sameDay: false, prochainCheckIn: null, fraisMenage: null,
+      done: j.done ? { byMe: true, note: null, photoUrls: [] } : null, manuel: { id: m.id, hebdo: m.hebdo },
+    })))
+
+  const slots = [...perHost.flat(), ...manuels].sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime))
 
   const [{ data: ownCleaner }, { count: founderCount }] = await annuaireP
   const cleanerStatus = (ownCleaner?.status as string | undefined) ?? null
@@ -117,9 +129,5 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
     ? null
     : { hasFiche: !!cleanerStatus, founderLeft: Math.max(0, FOUNDER_QUOTA - (founderCount ?? 0)) }
 
-  return (
-    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
-      <PlanningMenage clients={clients} slots={slots} today={today} annuaire={annuaire} />
-    </div>
-  )
+  return cadre(<PlanningMenage clients={clients} slots={slots} today={today} annuaire={annuaire} manuelsOk={!manuelsRes.error} />)
 }

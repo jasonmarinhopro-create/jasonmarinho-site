@@ -10,6 +10,9 @@ export const COLONNES_CONTACTS = 'id, status, created_at'
 export const COLONNES_CLIENTS = 'id, statut, created_at'
 export const COLONNES_DOCS = 'id, kind, number, status, issue_date, valid_until, vat_mode, vat_rate, total_ht, total_tva, total_ttc, sent_at, accepted_at, refused_at, created_at, updated_at'
 
+/** Ménages notés à la main : ni logement, ni client, ni adresse */
+export const COLONNES_MANUELS = 'id, date, heure, hebdo, fin, faits, exclus'
+
 /** « Hôte 3 » : le plus ancien porte le numéro 1, le numéro ne bouge plus ensuite */
 function numeroter<T extends { id: string; created_at: string }>(rows: T[]): Map<string, number> {
   const tri = [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))

@@ -1,21 +1,21 @@
 'use client'
 
-// Espace équipe de ménage : « Mes ménages » des 2 prochaines semaines, tous
-// clients confondus, avec bouton « Terminé » (+ photos, note) qui prévient
-// l'hôte. Les plannings viennent des liens partagés par les hôtes.
-
-import { useMemo, useState, useTransition } from 'react'
-import {
-  Broom, CheckCircle, Camera, MapPin, Clock, Warning, Trash, Plus, LinkSimple,
-  ArrowCounterClockwise, X, CalendarCheck, Lightning, Storefront, ArrowRight,
-} from '@phosphor-icons/react/dist/ssr'
+// « Mes ménages » d'une équipe (refait le 23/12/2026, maquettes validées par
+// Jason) : le prochain ménage en grand, les deux semaines jour par jour, le
+// détail du jour, les plannings des hôtes. Deux sources : les liens partagés
+// par les hôtes et les ménages notés à la main (lib/menage/manuels.ts).
+import { useState, useTransition } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
-import { compressImage } from '@/lib/images/compress'
-import { addPlanningLink, removePlanningLink, preparePhotoUploads, markMenageTermine, annulerMenageTermine } from './actions'
-import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
+import { Broom, Camera, Check, CheckCircle, LinkSimple, Lightning, NavigationArrow, Plus, Storefront, Warning, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
-import { VILLES_TOTAL } from '@/lib/constants/auto-counts'
+import { HH_CSS } from '@/app/dashboard/hub-css'
+import { PP_CSS } from '@/components/pros/pages-css'
+import { heureFr } from '@/lib/pros/accueil'
+import { addDaysIso } from '@/lib/stripe/deposit-window'
+import { addPlanningLink, annulerMenageTermine, marquerManuel, removePlanningLink, retirerManuel } from './actions'
+import { EnvoyerMessage, FaitFeuille, Feuille, LienForm, MSG_EXPIRE, MSG_LIEN, NoterForm } from './MenagesFenetres'
+import { MN_CSS } from './menages-css'
 
 export interface PlanningClient { linkId: string; hostId: string; label: string; expired: boolean }
 export interface PlanningSlot {
@@ -24,385 +24,343 @@ export interface PlanningSlot {
   logementName: string; adresse: string | null; notes: string | null
   sameDay: boolean; prochainCheckIn: string | null; fraisMenage: number | null
   done: { byMe: boolean; note: string | null; photoUrls: string[] } | null
+  /** Noté à la main par l'équipe */
+  manuel?: { id: string; hebdo: boolean }
 }
 
-const MAX_PHOTOS = 8
+type Fenetre = { k: 'fait'; slot: PlanningSlot } | { k: 'retirer'; slot: PlanningSlot } | { k: 'lien' } | { k: 'noter' } | { k: 'demander' } | { k: 'expire'; nom: string }
 
-const STEPS = [
-  { title: 'Ton client ouvre son Calendrier', desc: 'Bouton balai, puis « Copier le lien du planning ».' },
-  { title: 'Il t’envoie le lien', desc: 'Par SMS, WhatsApp ou email.' },
-  { title: 'Tu le colles ici', desc: 'Une seule fois : ses ménages se mettent à jour tout seuls.' },
-]
-const AMBER = 'var(--ton-ambre)'
+const pl = (n: number) => (n > 1 ? 's' : '')
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { ...o, timeZone: 'UTC' })
+const maj = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
+const carte = (adresse: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adresse)}`
 
-function dayLabel(date: string, today: string): string {
-  const d = new Date(date + 'T12:00:00')
-  const t = new Date(today + 'T12:00:00')
-  const diff = Math.round((d.getTime() - t.getTime()) / 86_400_000)
-  const nice = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
-  if (diff === 0) return `Aujourd'hui · ${nice}`
-  if (diff === 1) return `Demain · ${nice}`
-  if (diff === -1) return `Hier · ${nice}`
-  return nice.charAt(0).toUpperCase() + nice.slice(1)
+/** Dernier mot en jaune, comme les autres titres */
+function Nom({ children }: { children: string }) {
+  const mots = children.trim().split(/\s+/)
+  const fin = mots.pop()
+  return <>{mots.join(' ')}{mots.length ? ' ' : ''}<em>{fin}</em></>
 }
 
-// Les actions (markMenageTermine, addPlanningLink…) appellent revalidatePath sur
-// cette page : leur réponse contient déjà le planning à jour, pas de router.refresh().
-export default function PlanningMenage({ clients, slots, today, unavailable = false, annuaire = null }: {
+// Les actions revalident cette page : leur réponse contient déjà le planning à
+// jour, pas de router.refresh().
+export default function PlanningMenage({ clients, slots, today, unavailable = false, annuaire = null, manuelsOk = true }: {
   clients: PlanningClient[]; slots: PlanningSlot[]; today: string; unavailable?: boolean
   /** Équipe pas encore dans l'annuaire : proposer la fiche (null si déjà publiée) */
   annuaire?: { hasFiche: boolean; founderLeft: number } | null
+  /** Faux tant que la table des ménages notés à la main n'existe pas */
+  manuelsOk?: boolean
 }) {
   const [pending, startTransition] = useTransition()
-  const [openId, setOpenId] = useState<string | null>(null)
-  const [files, setFiles] = useState<File[]>([])
-  const [note, setNote] = useState('')
-  const [busy, setBusy] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [linkInput, setLinkInput] = useState('')
-  const [labelInput, setLabelInput] = useState('')
-  const [linkMsg, setLinkMsg] = useState<{ ok: boolean; text: string } | null>(null)
-  const [cancelErr, setCancelErr] = useState<string | null>(null)
+  // Rien aujourd'hui : on ouvre directement sur le prochain jour travaillé
+  const [jour, setJour] = useState(() => (slots.some(s => s.date === today) ? today : slots.find(s => s.date > today && !s.done)?.date ?? today))
+  const [semaine, setSemaine] = useState(() => (jour > addDaysIso(today, 6) ? 1 : 0))
+  const [fen, setFen] = useState<Fenetre | null>(null)
+  const [err, setErr] = useState<string | null>(null)
   const { confirm, dialog } = useConfirm()
+  const fermer = () => setFen(null)
 
-  const byDay = useMemo(() => {
-    const m = new Map<string, PlanningSlot[]>()
-    for (const s of slots) { if (!m.has(s.date)) m.set(s.date, []); m.get(s.date)!.push(s) }
-    return [...m.entries()]
-  }, [slots])
-
-  const weekEnd = new Date(new Date(today + 'T12:00:00').getTime() + 6 * 86_400_000).toISOString().slice(0, 10)
-  const thisWeek = slots.filter(s => s.date >= today && s.date <= weekEnd)
-  const doneWeek = thisWeek.filter(s => s.done).length
-  const todayList = slots.filter(s => s.date === today)
-  const todayLeft = todayList.filter(s => !s.done).length
-  const rushWeek = thisWeek.filter(s => s.sameDay && !s.done).length
-  const lateCount = slots.filter(s => s.date < today && !s.done).length
-  const activeClients = clients.filter(c => !c.expired).length
-  const expiredClients = clients.length - activeClients
-  const todayNice = new Date(today + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
-
-  function openDone(id: string) { setOpenId(id); setFiles([]); setNote(''); setError(null) }
-
-  async function valider(s: PlanningSlot) {
-    setBusy(s.id); setError(null)
-    try {
-      let paths: string[] = []
-      if (files.length) {
-        const prep = await preparePhotoUploads({ hostId: s.hostId, date: s.date, count: files.length })
-        if ('error' in prep) throw new Error(prep.error)
-        const sb = createClient()
-        paths = await Promise.all(prep.uploads.map(async (u, i) => {
-          // 1280 px suffisent pour constater l'état d'une pièce : ~2x plus léger
-          // que 1600 px (stockage Supabase gratuit limité à 1 Go)
-          const blob = await compressImage(files[i], 1280, 0.72)
-          const { error } = await sb.storage.from('menage-photos').uploadToSignedUrl(u.path, u.token, blob, { contentType: 'image/jpeg' })
-          if (error) throw new Error('Une photo n’a pas pu être envoyée. Réessaie avec une connexion plus stable.')
-          return u.path
-        }))
-      }
-      const res = await markMenageTermine({ hostId: s.hostId, date: s.date, logementName: s.logementName, note, photos: paths })
-      if ('error' in res) throw new Error(res.error)
-      setOpenId(null)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Erreur inattendue')
-    } finally {
-      setBusy(null)
-    }
+  const agir = (f: () => Promise<{ ok: true } | { error: string }>) => {
+    setErr(null)
+    startTransition(async () => {
+      const res = await f().catch(() => ({ error: 'Pas de connexion. Réessaie dans un instant.' }))
+      if ('error' in res) setErr(res.error)
+    })
   }
 
   async function annuler(s: PlanningSlot) {
-    if (!(await confirm({ message: 'Annuler « terminé » pour ce ménage ? Les photos envoyées seront supprimées.', confirmLabel: 'Annuler « terminé »', cancelLabel: 'Garder', danger: true }))) return
-    setCancelErr(null)
-    startTransition(async () => {
-      const res = await annulerMenageTermine({ hostId: s.hostId, date: s.date, logementName: s.logementName })
-      if ('error' in res) setCancelErr(res.error)
-    })
-  }
-
-  function ajouterLien() {
-    setLinkMsg(null)
-    startTransition(async () => {
-      const res = await addPlanningLink(linkInput, labelInput)
-      if ('error' in res) { setLinkMsg({ ok: false, text: res.error }); return }
-      setLinkInput(''); setLabelInput('')
-      setLinkMsg({ ok: true, text: 'Planning ajouté.' })
-    })
+    if (s.manuel) return agir(() => marquerManuel(s.manuel!.id, s.date, false))
+    if (!(await confirm({ message: 'Annuler « fait » pour ce ménage ? Les photos envoyées seront supprimées.', confirmLabel: 'Annuler « fait »', cancelLabel: 'Garder', danger: true }))) return
+    agir(() => annulerMenageTermine({ hostId: s.hostId, date: s.date, logementName: s.logementName }))
   }
 
   async function retirerLien(c: PlanningClient) {
     if (!(await confirm({ message: `Retirer le planning de ${c.label} ? Tu pourras le rajouter avec son lien.`, confirmLabel: 'Retirer', danger: true }))) return
-    startTransition(async () => { await removePlanningLink(c.linkId) })
+    agir(() => removePlanningLink(c.linkId))
   }
 
+  const css = <><InlineStyle css={HH_CSS} /><InlineStyle css={PP_CSS} /><InlineStyle css={MN_CSS} /></>
   if (unavailable) {
+    return <div className="mn">{css}<div className="hh-c"><div className="mn-rien"><Broom size={30} weight="duotone" /> Ton planning ne répond pas pour l’instant. Recharge la page dans quelques minutes.</div></div></div>
+  }
+
+  const fenetres = (
+    <>
+      {dialog}
+      {fen?.k === 'fait' && <FaitFeuille slot={fen.slot} onClose={fermer} />}
+      {fen?.k === 'noter' && <Feuille titre="Noter un ménage" onClose={fermer}><NoterForm today={today} jour={jour} onDone={fermer} /></Feuille>}
+      {fen?.k === 'lien' && (
+        <Feuille titre="Ajouter un planning" onClose={fermer}>
+          <p>Une seule fois par client : ses départs deviennent tes ménages, à jour après chaque réservation.</p>
+          <LienForm onDone={fermer} />
+          <button type="button" className="mn-lien" onClick={() => setFen({ k: 'demander' })}>Tu n’as pas encore le lien ? Demande-le</button>
+        </Feuille>
+      )}
+      {(fen?.k === 'demander' || fen?.k === 'expire') && (
+        <Feuille titre={fen.k === 'expire' ? `Demander le nouveau lien à ${fen.nom}` : 'Demander le lien à ton client'} onClose={fermer}>
+          <div className="mn-bulle" style={{ margin: 0 }}>{fen.k === 'expire' ? MSG_EXPIRE : MSG_LIEN}</div>
+          <EnvoyerMessage texte={fen.k === 'expire' ? MSG_EXPIRE : MSG_LIEN} />
+        </Feuille>
+      )}
+      {fen?.k === 'retirer' && (
+        <Feuille titre={`Retirer ${fen.slot.logementName} ?`} onClose={fermer}>
+          {fen.slot.manuel?.hebdo && <p>Ce ménage revient chaque semaine.</p>}
+          <div className="mn-acts">
+            <button type="button" className="mn-b g" onClick={() => { const s = fen.slot; fermer(); agir(() => retirerManuel(s.manuel!.id, s.date, false)) }}>
+              {fen.slot.manuel?.hebdo ? `Seulement le ${fmt(fen.slot.date, { day: 'numeric', month: 'long' })}` : 'Retirer ce ménage'}
+            </button>
+            {fen.slot.manuel?.hebdo && <button type="button" className="mn-b l" onClick={() => { const s = fen.slot; fermer(); agir(() => retirerManuel(s.manuel!.id, s.date, true)) }}>Ce jour et tous les suivants</button>}
+          </div>
+        </Feuille>
+      )}
+    </>
+  )
+
+  if (clients.length === 0 && slots.length === 0) {
     return (
-      <div style={s.empty}>
-        <Broom size={26} color="var(--text-3)" />
-        <div style={s.emptyTitle}>Planning bientôt disponible</div>
-        <div style={s.emptyDesc}>Cette fonctionnalité est en cours d’activation. Reviens dans quelques instants.</div>
+      <div className="pp mn mn-neuf">
+        {css}{fenetres}
+        <Neuf today={today} manuelsOk={manuelsOk} />
+        {annuaire && <Annuaire {...annuaire} />}
       </div>
     )
   }
 
+  const aVenir = slots.filter(s => s.date >= today)
+  const prochain = aVenir.find(s => !s.done) ?? null
+  // À droite : la journée du prochain ménage, puis les suivants (3 lignes)
+  const fil = prochain ? (() => {
+    const debut = aVenir.findIndex(s => s.date === prochain.date)
+    const i = aVenir.indexOf(prochain)
+    return aVenir.slice(Math.max(debut, Math.min(i - 1, aVenir.length - 3)), Math.max(debut, Math.min(i - 1, aVenir.length - 3)) + 3)
+  })() : []
+  const quand = (d: string) => (d === today ? 'aujourd’hui' : d === addDaysIso(today, 1) ? 'demain' : fmt(d, { weekday: 'long', day: 'numeric' }))
+  const jours = Array.from({ length: 7 }, (_, k) => addDaysIso(today, semaine * 7 + k))
+  const duJour = slots.filter(s => s.date === jour)
+  const oublies = slots.filter(s => s.date < today && !s.done).length
+  const titreJour = maj(fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' }))
+
   return (
-    <div>
-      {dialog}
-      <HubHero
-        eyebrowIcon={<Broom size={14} weight="fill" />}
-        eyebrow={`Mes ménages · ${todayNice}`}
-        title={<>Tes ménages, <HeroEm>planifiés tout seuls</HeroEm></>}
-        desc="Les ménages de tes clients sur 2 semaines, calculés à partir de leurs réservations Airbnb, Booking et directes. Quand c’est fini, marque « Terminé » avec quelques photos : ton client est prévenu tout de suite."
-        steps={[['Colle', 'le lien de ton client'], ['Fais', 'le ménage prévu'], ['Marque', '« Terminé » avec photos']]}
-        aside={
-          <div style={{ ...heroCard, flex: '1 1 100%', minWidth: 0 }}>
-            <div style={s.asideTitle}>Aujourd’hui</div>
-            <div style={s.asideBig}>
-              {todayList.length === 0 ? 'Aucun ménage' : todayLeft === 0 ? 'Tout est fait' : `${todayLeft} ménage${todayLeft > 1 ? 's' : ''} à faire`}
-            </div>
-            <div style={s.asideRows}>
-              <span style={s.asideRow}><CalendarCheck size={15} weight="duotone" color="var(--accent-text)" /> <strong>{doneWeek}/{thisWeek.length}</strong>&nbsp;faits sur 7 jours</span>
-              {rushWeek > 0 && <span style={s.asideRow}><Lightning size={15} weight="fill" color={AMBER} /> <strong>{rushWeek}</strong>&nbsp;avec arrivée le jour même</span>}
-              {lateCount > 0 && <span style={s.asideRow}><Warning size={15} weight="fill" color="var(--danger-text)" /> <strong>{lateCount}</strong>&nbsp;d’hier pas encore marqué{lateCount > 1 ? 's' : ''}</span>}
-              <span style={s.asideRow}><LinkSimple size={15} color="var(--accent-text)" /> <strong>{activeClients}</strong>&nbsp;client{activeClients > 1 ? 's' : ''} connecté{activeClients > 1 ? 's' : ''}{expiredClients > 0 ? `, ${expiredClients} lien${expiredClients > 1 ? 's' : ''} expiré${expiredClients > 1 ? 's' : ''}` : ''}</span>
+    <div className="pp mn" aria-busy={pending}>
+      {css}{fenetres}
+      <section className={`hh-c hh-hero pp-hero mn-hero plein${fil.length > 1 ? '' : ' seul'}`}>
+        {prochain ? (
+          <div>
+            <small>Ton prochain ménage, {prochain.date === today ? '' : `${quand(prochain.date)} `}à {heureFr(prochain.startTime)}</small>
+            <h1 className="hh-h1"><Nom>{prochain.logementName}</Nom></h1>
+            {(prochain.clientLabel || prochain.adresse) && <p>{[prochain.clientLabel, prochain.adresse].filter(Boolean).join(' · ')}</p>}
+            {prochain.sameDay && <span className="mn-rush"><Lightning size={17} weight="fill" /> Un voyageur arrive le jour même</span>}
+            {prochain.notes && <span className="mn-mot">{prochain.notes}</span>}
+            <div className="mn-acts">
+              {prochain.date === today && <button type="button" className="mn-b y" onClick={() => setFen({ k: 'fait', slot: prochain })}>{prochain.manuel ? <Check size={18} weight="bold" /> : <Camera size={18} weight="bold" />} C’est fait</button>}
+              {prochain.adresse && <a className="mn-b v" href={carte(prochain.adresse)} target="_blank" rel="noopener noreferrer"><NavigationArrow size={18} weight="bold" /> Itinéraire</a>}
+              {prochain.date !== today && manuelsOk && <button type="button" className="mn-b y" onClick={() => setFen({ k: 'noter' })}><Plus size={17} weight="bold" /> Noter un ménage</button>}
             </div>
           </div>
-        }
-      />
-      {cancelErr && <div style={{ ...s.error, marginBottom: 14 }}><Warning size={13} /> {cancelErr}</div>}
+        ) : (
+          <div>
+            <h1 className="hh-h1">Rien de prévu, <em>profites-en</em></h1>
+            <p>{clients.some(c => !c.expired) ? 'Dès qu’un client reçoit une réservation, le ménage du départ s’affiche ici.' : 'Ajoute le planning d’un client, ou note tes ménages toi-même.'}</p>
+            <div className="mn-acts">
+              <button type="button" className="mn-b y" onClick={() => setFen({ k: manuelsOk ? 'noter' : 'lien' })}><Plus size={17} weight="bold" /> {manuelsOk ? 'Noter un ménage' : 'Ajouter un planning'}</button>
+            </div>
+          </div>
+        )}
+        {fil.length > 1 && <Fil lignes={fil.map(s => ({ id: s.id, jour: s.date === prochain?.date && s.date === today ? '' : maj(fmt(s.date, { weekday: 'short', day: 'numeric' }).replace('.', '')), heure: heureFr(s.startTime), nom: s.logementName, sous: s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : s.adresse ?? s.clientLabel, on: s === prochain, ok: !!s.done, r: s.sameDay }))} />}
+      </section>
 
-      <style>{`
-        .pm-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 24vw, 420px); gap: 24px; align-items: start; }
-        .pm-aside { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
-        .pm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
-        @media (max-width: 1100px) {
-          .pm-grid { grid-template-columns: minmax(0, 1fr); }
-          .pm-aside { position: static; }
-        }
-        @media (max-width: 480px) { .pm-cards { grid-template-columns: minmax(0, 1fr); } }
-      `}</style>
-      <div className="pm-grid">
-        <div style={{ minWidth: 0 }}>
-          {clients.length === 0 ? (
-            <div style={s.onboard}>
-              <Broom size={28} weight="duotone" color="var(--accent-text)" />
-              <div style={s.emptyTitle}>Ajoute le planning de ton premier client</div>
-              <div style={s.emptyDesc}>Dès que tu colles son lien, ses ménages des 2 prochaines semaines apparaissent ici, jour par jour.</div>
-              <ol style={s.steps}>
-                {STEPS.map((step, i) => (
-                  <li key={i} style={s.step}>
-                    <span style={s.stepNum}>{i + 1}</span>
-                    <span><strong style={{ color: 'var(--text)' }}>{step.title}</strong><br />{step.desc}</span>
+      {err && <p className="mn-err" role="alert">{err}</p>}
+      {oublies > 0 && jour >= today && (
+        <div className="pp-tip mn-tip"><Warning size={22} weight="duotone" /><div>{oublies === 1 ? 'Un ménage d’hier n’est pas marqué comme fait.' : `${oublies} ménages d’hier ne sont pas marqués comme faits.`}</div>
+          <button type="button" data-apercu-ok className="mn-b y" onClick={() => setJour(addDaysIso(today, -1))}>Voir hier</button></div>
+      )}
+
+      <section className="hh-c">
+        <div className="pp-bar mn-bar">
+          <div className="hh-ct">Tes deux semaines</div>
+          <div className="hh-tabs">
+            {['Cette semaine', 'La suivante'].map((x, i) => (
+              <button key={x} type="button" data-apercu-ok aria-pressed={semaine === i} className={semaine === i ? 'on' : undefined} onClick={() => {
+                setSemaine(i)
+                const debut = addDaysIso(today, i * 7), fin = addDaysIso(debut, 6)
+                setJour(i === 0 ? today : slots.find(s => s.date >= debut && s.date <= fin)?.date ?? debut)
+              }}>{x}</button>
+            ))}
+          </div>
+        </div>
+        <div className="mn-days">
+          {jours.map(d => {
+            const l = slots.filter(s => s.date === d)
+            const montre = l.length > 3 ? l.slice(0, 2) : l
+            return (
+              <button key={d} type="button" data-apercu-ok aria-pressed={d === jour} className={`mn-day${d === jour ? ' on' : ''}${d === today ? ' auj' : ''}`} onClick={() => setJour(d)}
+                aria-label={`${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}, ${l.length ? `${l.length} ménage${pl(l.length)}` : 'libre'}`}>
+                <span className="j"><b style={{ fontWeight: 'inherit' }}>{maj(fmt(d, { weekday: 'long' }))}</b><i>{maj(fmt(d, { weekday: 'short' }).replace('.', ''))}</i></span>
+                <span className="n">{Number(d.slice(8))}</span>
+                <span className="m">
+                  {montre.map(s => <span key={s.id} className={s.done ? 'ok' : s.sameDay ? 'r' : undefined}>{heureFr(s.startTime)} {s.logementName}</span>)}
+                  {l.length > montre.length && <em>et {l.length - montre.length} autres</em>}
+                  {l.length === 0 && <em>Libre</em>}
+                </span>
+                <span className="p" aria-hidden="true">{l.slice(0, 4).map(s => <i key={s.id} className={!s.done && s.sameDay ? 'r' : undefined} />)}</span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <div className="mn-two">
+        <section className="hh-c" aria-live="polite">
+          <div className="hh-ct" style={{ marginTop: 0 }}>{titreJour}</div>
+          {duJour.length === 0 ? (
+            <div className="mn-rien"><Broom size={34} weight="duotone" color="var(--accent-text)" /><span>Aucun ménage ce jour-là.</span>
+              {manuelsOk && jour >= today && <button type="button" className="mn-b l" onClick={() => setFen({ k: 'noter' })}><Plus size={16} weight="bold" /> En noter un</button>}</div>
+          ) : (
+            <>
+              <ul className="mn-li">
+                {duJour.map(s => (
+                  <li key={s.id} className={s === prochain && !s.manuel ? 'haut' : undefined}>
+                    <div className="h">{heureFr(s.startTime)}{s.endTime && <small>à {heureFr(s.endTime)}</small>}</div>
+                    <div style={{ minWidth: 0 }}>
+                      <b>{s.logementName}</b>
+                      {(s.clientLabel || s.fraisMenage) && <span className="a">{[s.clientLabel, s.fraisMenage ? `${s.fraisMenage} €` : ''].filter(Boolean).join(' · ')}</span>}
+                      {s.adresse && <a className="a" href={carte(s.adresse)} target="_blank" rel="noopener noreferrer">{s.adresse}</a>}
+                      {s.sameDay && !s.done && <span className="rj"><Lightning size={14} weight="fill" /> Arrivée le jour même</span>}
+                      {s.notes && <span className="no">{s.notes}</span>}
+                      {s.done?.note && <span className="a">« {s.done.note} »</span>}
+                      {!!s.done?.photoUrls.length && (
+                        <div className="mn-ph">{s.done.photoUrls.map((u, i) => (
+                          <a key={u} href={u} target="_blank" rel="noopener noreferrer">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={u} alt={`Photo ${i + 1} du ménage`} />
+                          </a>
+                        ))}</div>
+                      )}
+                    </div>
+                    <div className="fin">
+                      {s.done ? <>
+                        <span className="mn-ok"><CheckCircle size={19} weight="fill" /> {s.done.byMe ? 'Fait' : 'Coché par ton client'}</span>
+                        {s.done.byMe && <button type="button" className="mn-lien" disabled={pending} onClick={() => annuler(s)}>Annuler</button>}
+                      </> : <>
+                        {s.date <= today && <button type="button" className={`mn-b ${s === prochain || s.date < today ? 'g' : 'l'}`} onClick={() => setFen({ k: 'fait', slot: s })}>{s.manuel ? <Check size={17} weight="bold" /> : <Camera size={17} weight="bold" />} C’est fait</button>}
+                        {s.manuel && <button type="button" className="mn-lien" disabled={pending} onClick={() => setFen({ k: 'retirer', slot: s })}>Retirer</button>}
+                      </>}
+                    </div>
                   </li>
                 ))}
-              </ol>
-            </div>
-          ) : slots.length === 0 ? (
-            <div style={s.empty}>
-              <Broom size={26} color="var(--text-3)" />
-              <div style={s.emptyTitle}>Aucun ménage prévu d’ici 2 semaines</div>
-              <div style={s.emptyDesc}>Dès qu’un client reçoit une réservation, le ménage du départ apparaît ici.</div>
-            </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-              {byDay.map(([date, list]) => (
-                <section key={date}>
-                  <div style={{ ...s.day, ...(date === today ? { color: 'var(--accent-text)' } : {}) }}>{dayLabel(date, today)}</div>
-                  <div className="pm-cards">
-                    {list.map(slot => (
-                      <article key={slot.id} style={{ ...s.card, ...(slot.done ? s.cardDone : {}) }}>
-                        <div style={s.cardTop}>
-                          <div style={{ minWidth: 0 }}>
-                            <div style={s.logement}>{slot.logementName}</div>
-                            <div style={s.meta}>
-                              <span style={s.metaItem}><Clock size={13} /> {slot.startTime} à {slot.endTime}</span>
-                              <span style={s.metaItem}>{clients.length > 1 ? slot.clientLabel : ''}</span>
-                              {slot.fraisMenage ? <span style={s.metaItem}>{slot.fraisMenage} €</span> : null}
-                            </div>
-                          </div>
-                          {slot.done ? (
-                            <span style={s.doneBadge}><CheckCircle size={14} weight="fill" /> Terminé</span>
-                          ) : slot.sameDay ? (
-                            <span style={s.rushBadge}><Lightning size={13} weight="fill" /> Arrivée le jour même</span>
-                          ) : null}
-                        </div>
-
-                        {slot.adresse && (
-                          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(slot.adresse)}`} target="_blank" rel="noopener noreferrer" style={s.address}>
-                            <MapPin size={13} /> {slot.adresse}
-                          </a>
-                        )}
-                        {slot.notes && <div style={s.notes}>{slot.notes}</div>}
-
-                        {slot.done ? (
-                          <div style={{ marginTop: 10 }}>
-                            {slot.done.note && <div style={s.notes}>« {slot.done.note} »</div>}
-                            {slot.done.photoUrls.length > 0 && (
-                              <div style={s.thumbs}>
-                                {slot.done.photoUrls.map(u => (
-                                  <a key={u} href={u} target="_blank" rel="noopener noreferrer">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={u} alt="Photo du ménage" style={s.thumb} />
-                                  </a>
-                                ))}
-                              </div>
-                            )}
-                            {slot.done.byMe ? (
-                              <button onClick={() => annuler(slot)} disabled={pending} style={s.linkBtn}>
-                                <ArrowCounterClockwise size={13} /> Annuler « terminé »
-                              </button>
-                            ) : !slot.done.photoUrls.length && (
-                              <div style={s.hint}>Coché par ton client.</div>
-                            )}
-                          </div>
-                        ) : openId === slot.id ? (
-                          <div style={s.panel}>
-                            <label style={s.fileLabel}>
-                              <Camera size={16} /> {files.length ? `${files.length} photo${files.length > 1 ? 's' : ''} choisie${files.length > 1 ? 's' : ''}` : 'Ajouter des photos (conseillé)'}
-                              <input type="file" accept="image/*" multiple style={{ display: 'none' }}
-                                onChange={e => setFiles(Array.from(e.target.files ?? []).slice(0, MAX_PHOTOS))} />
-                            </label>
-                            <textarea value={note} onChange={e => setNote(e.target.value)} maxLength={500} rows={2}
-                              placeholder="Un mot pour ton client (optionnel) : linge manquant, casse, produit à racheter…" style={s.textarea} />
-                            {error && <div style={s.error}><Warning size={13} /> {error}</div>}
-                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                              <button onClick={() => valider(slot)} disabled={busy === slot.id} style={s.primary}>
-                                <CheckCircle size={15} weight="fill" /> {busy === slot.id ? 'Envoi…' : 'Valider le ménage'}
-                              </button>
-                              <button onClick={() => setOpenId(null)} disabled={busy === slot.id} style={s.secondary}><X size={13} /> Fermer</button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div style={{ marginTop: 'auto', paddingTop: 12 }}>
-                            <button onClick={() => openDone(slot.id)} style={{ ...s.primary, ...s.primaryFull }}>
-                              <CheckCircle size={15} /> Marquer terminé
-                            </button>
-                          </div>
-                        )}
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
+              </ul>
+              {duJour.length === 1 && duJour[0] === prochain && !prochain.manuel && <p className="hh-note mn-seul">C’est ton seul ménage ce jour-là, tu l’as en haut.</p>}
+              {manuelsOk && jour >= today && <button type="button" className="mn-plus" onClick={() => setFen({ k: 'noter' })}><Plus size={22} weight="bold" /><b>Noter un ménage ce jour-là</b><small>Pour un client sans Guidhôte</small></button>}
+            </>
           )}
-        </div>
+        </section>
 
-        <aside className="pm-aside">
-          {annuaire && <AnnuaireCard {...annuaire} />}
-          {/* ── Plannings des clients ─────────────────────────────────────── */}
-          <section style={s.card}>
-            <div style={s.logement}>Plannings de mes clients</div>
-            <p style={s.sub}>
-              Ton client t’envoie son lien depuis son Calendrier Guidhôte (bouton balai). Colle-le ici une seule fois : ses ménages s’affichent ensuite automatiquement.
-            </p>
-            {clients.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, margin: '12px 0' }}>
-                {clients.map(c => (
-                  <div key={c.linkId} style={s.clientRow}>
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                      <span style={{ fontSize: 14, color: 'var(--text)' }}>{c.label}</span>
-                      {c.expired && <span style={s.expired}>Lien expiré : demande-lui le nouveau</span>}
-                    </span>
-                    <button onClick={() => retirerLien(c)} disabled={pending} style={{ ...s.linkBtn, marginTop: 0, marginLeft: 'auto' }} aria-label={`Retirer ${c.label}`}>
-                      <Trash size={13} />
-                    </button>
-                  </div>
-                ))}
-              </div>
+        <section className="hh-c mn-pl">
+          <div className="hh-ct" style={{ marginTop: 0 }}>Plannings de tes clients</div>
+          {clients.length === 0
+            ? <p className="hh-note">Un client utilise Guidhôte ? Avec son lien, ses départs s’ajoutent ici tout seuls.</p>
+            : (
+              <ul className="mn-cl">
+                {clients.map(c => {
+                  const n = aVenir.filter(s => !s.manuel && s.hostId === c.hostId).length
+                  return (
+                    <li key={c.linkId}>
+                      <span className={`r${c.expired ? ' x' : ''}`} aria-hidden="true">{c.expired ? <LinkSimple size={18} weight="bold" /> : c.label.charAt(0).toUpperCase()}</span>
+                      <div><b>{c.label}</b><small>{c.expired ? 'Lien expiré, demande-lui le nouveau' : n ? `${n} ménage${pl(n)} sur deux semaines` : 'Aucun ménage d’ici deux semaines'}</small></div>
+                      {c.expired
+                        ? <button type="button" className="mn-b l" onClick={() => setFen({ k: 'expire', nom: c.label })}>Écrire</button>
+                        : <button type="button" className="mn-lien" disabled={pending} onClick={() => retirerLien(c)} aria-label={`Retirer le planning de ${c.label}`}>Retirer</button>}
+                    </li>
+                  )
+                })}
+              </ul>
             )}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
-              <label style={s.fieldLabel}>Lien du planning
-                <input value={linkInput} onChange={e => setLinkInput(e.target.value)} placeholder="https://app.guidhote.fr/api/calendar/menage-feed?token=…" style={s.input} />
-              </label>
-              <label style={s.fieldLabel}>Nom du client
-                <input value={labelInput} onChange={e => setLabelInput(e.target.value)} placeholder="Ex : Marie, Studio Vieux-Port" style={s.input} />
-              </label>
-              <button onClick={ajouterLien} disabled={pending || !linkInput.trim()} style={{ ...s.primary, ...s.primaryFull, ...(pending || !linkInput.trim() ? s.primaryDisabled : {}) }}>
-                <Plus size={14} weight="bold" /> Ajouter ce planning
-              </button>
-            </div>
-            {linkMsg && <div style={{ ...s.hint, color: linkMsg.ok ? 'var(--accent-text)' : 'var(--danger-text)' }}>{linkMsg.ok ? <LinkSimple size={12} /> : <Warning size={12} />} {linkMsg.text}</div>}
-          </section>
-          <section style={s.tip}>
-            <div style={{ ...s.logement, fontSize: 14 }}>Bon à savoir</div>
-            <ul style={s.tipList}>
-              <li>Les ménages suivent les réservations Airbnb, Booking et directes de tes clients.</li>
-              <li>« Arrivée le jour même » : des voyageurs arrivent le jour du ménage, à faire en priorité.</li>
-              <li>Les photos sont visibles uniquement par ton client, et conservées 90 jours avant d’être supprimées automatiquement.</li>
-            </ul>
-          </section>
-        </aside>
+          <div className="mn-pied">
+            <button type="button" onClick={() => setFen({ k: 'lien' })}><LinkSimple size={24} weight="duotone" /><b>Ajouter un planning</b><small>Avec le lien d’un client</small></button>
+            <button type="button" onClick={() => setFen({ k: 'demander' })}><WhatsappLogo size={24} weight="duotone" /><b>Demander un lien</b><small>Le message est déjà écrit</small></button>
+          </div>
+        </section>
       </div>
+      {annuaire && <Annuaire {...annuaire} />}
     </div>
   )
 }
 
-// Proposition de fiche dans l'annuaire (05/10/2026) : l'équipe utilise déjà
-// l'app avec ses clients ; d'autres hôtes de sa ville la cherchent.
-function AnnuaireCard({ hasFiche, founderLeft }: { hasFiche: boolean; founderLeft: number }) {
-  const price = founderLeft > 0
-    ? <>39,98 € par an, à vie, pour les <strong>{founderLeft} dernière{founderLeft > 1 ? 's' : ''} place{founderLeft > 1 ? 's' : ''} Fondateur</strong></>
-    : <>79,98 € par an</>
+function Fil({ lignes }: { lignes: Array<{ id: string; jour: string; heure: string; nom: string; sous: string; on: boolean; ok: boolean; r: boolean }> }) {
   return (
-    <section style={{ ...s.card, gap: 8, border: '1px solid var(--accent-border)', background: 'color-mix(in srgb, var(--accent-text) 6%, var(--surface))' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <Storefront size={18} weight="duotone" color="var(--accent-text)" />
-        <div style={s.logement}>Trouve d’autres clients</div>
-      </div>
-      <p style={{ ...s.sub, margin: 0 }}>
-        L’annuaire de Guidhôte et ses guides ménage de {VILLES_TOTAL} villes sont lus par des hôtes qui cherchent une équipe près de chez eux.
-        Avec ta fiche, ils te trouvent et t’écrivent directement : sans commission, les demandes arrivent dans ton espace et par e-mail.
-      </p>
-      <p style={{ ...s.sub, margin: 0 }}>{price}, TVA non applicable.</p>
-      <Link href={hasFiche ? '/dashboard/ma-fiche-menage' : '/dashboard/creer-fiche-menage'} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 10, background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
-        {hasFiche ? 'Terminer ma fiche' : 'Créer ma fiche'} <ArrowRight size={13} weight="bold" />
-      </Link>
-    </section>
+    <ul className="mn-fil">
+      {lignes.map((l, i) => (
+        <li key={l.id} className={l.on ? 'on' : l.ok ? 'ok' : undefined} style={{ ['--n' as string]: i }}>
+          <span className="h">{l.jour && <i>{l.jour}</i>}{l.heure}</span>
+          <div style={{ minWidth: 0 }}><b>{l.nom}</b>{l.sous && <span className="s">{l.sous}</span>}</div>
+          {l.ok ? <CheckCircle size={20} weight="fill" /> : l.r ? <Lightning size={19} weight="fill" /> : null}
+        </li>
+      ))}
+    </ul>
   )
 }
 
-const s: Record<string, React.CSSProperties> = {
-  asideTitle: { fontSize: 12, fontWeight: 700, letterSpacing: '.5px', textTransform: 'uppercase', color: 'var(--text-3)' },
-  asideBig: { fontFamily: 'var(--font-fraunces), serif', fontSize: 24, color: 'var(--text)', lineHeight: 1.2 },
-  asideRows: { display: 'flex', flexDirection: 'column', gap: 7, marginTop: 4 },
-  asideRow: { display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--text-2)', flexWrap: 'wrap' },
-  sub: { fontSize: 13.5, color: 'var(--text-3)', lineHeight: 1.6, maxWidth: 620, margin: '4px 0 0' },
-  day: { fontSize: 12, fontWeight: 700, letterSpacing: '.4px', textTransform: 'uppercase', color: 'var(--text-3)', margin: '0 0 8px' },
-  card: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: '14px 16px', display: 'flex', flexDirection: 'column' },
-  cardDone: { borderColor: 'var(--accent-border)', background: 'var(--accent-bg)' },
-  cardTop: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
-  logement: { fontSize: 15.5, fontWeight: 600, color: 'var(--text)' },
-  meta: { display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 4 },
-  metaItem: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, color: 'var(--text-2)' },
-  doneBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: 'var(--accent-text)', whiteSpace: 'nowrap' },
-  rushBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, color: 'var(--ton-ambre-fonce)', background: 'rgba(255,213,107,0.22)', border: '1px solid rgba(183,121,31,0.30)', padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap' },
-  address: { display: 'flex', width: 'fit-content', alignItems: 'center', gap: 5, fontSize: 12.5, color: 'var(--accent-text)', marginTop: 8, textDecoration: 'none' },
-  notes: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55, marginTop: 6 },
-  thumbs: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 },
-  thumb: { width: 64, height: 64, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--border)' },
-  panel: { display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' },
-  fileLabel: { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, border: '1px dashed var(--border-2)', color: 'var(--text-2)', fontSize: 13.5, cursor: 'pointer', width: 'fit-content' },
-  textarea: { width: '100%', padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontSize: 13.5, fontFamily: 'inherit', resize: 'vertical' },
-  input: { width: '100%', padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontSize: 13.5, fontFamily: 'inherit', minWidth: 0 },
-  // Vert de marque, même bouton que le reste de l'app (heroCta)
-  primary: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 16px', borderRadius: 10, border: '1px solid var(--accent-text)', background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600, fontSize: 13.5, cursor: 'pointer', fontFamily: 'inherit', width: 'fit-content' },
-  primaryFull: { width: '100%', padding: '11px 16px' },
-  primaryDisabled: { opacity: 0.7, cursor: 'not-allowed' },
-  fieldLabel: { display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12, fontWeight: 600, color: 'var(--text-2)' },
-  onboard: { padding: '40px 28px', background: 'var(--surface)', border: '1px dashed var(--border-2)', borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 8 },
-  steps: { listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12, width: '100%', maxWidth: 760, marginTop: 18, textAlign: 'left' },
-  step: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'var(--bg)', border: '1px solid var(--border)', fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.5 },
-  stepNum: { flexShrink: 0, width: 24, height: 24, borderRadius: 999, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg-2)', color: 'var(--accent-text)', fontSize: 12, fontWeight: 700 },
-  tip: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', borderRadius: 14, padding: '14px 16px' },
-  tipList: { margin: '8px 0 0', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.55 },
-  secondary: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-2)', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' },
-  linkBtn: { display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 10, background: 'none', border: 'none', color: 'var(--text-3)', fontSize: 12.5, cursor: 'pointer', padding: 0, fontFamily: 'inherit' },
-  hint: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: 'var(--text-3)', marginTop: 8 },
-  error: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: 'var(--danger-text)' },
-  clientRow: { display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 10, background: 'var(--bg)', border: '1px solid var(--border)' },
-  expired: { fontSize: 11.5, fontWeight: 600, color: 'var(--danger-text)' },
-  empty: { padding: '36px 24px', textAlign: 'center', background: 'var(--surface)', border: '1px dashed var(--border-2)', borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 },
-  emptyTitle: { fontSize: 14.5, fontWeight: 600, color: 'var(--text-2)' },
-  emptyDesc: { fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.65, maxWidth: 440 },
+/** Compte tout neuf : coller un lien, le demander, ou noter soi-même */
+function Neuf({ today, manuelsOk }: { today: string; manuelsOk: boolean }) {
+  const [lien, setLien] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  return (
+    <>
+      <section className="hh-c hh-hero pp-hero mn-hero">
+        <div>
+          <h1 className="hh-h1">Tes ménages, <em>tout seuls</em></h1>
+          <p>Colle le lien d’un client : ses départs deviennent tes ménages, à jour après chaque réservation.</p>
+          <form className="mn-colle" onSubmit={async e => {
+            e.preventDefault()
+            setBusy(true); setError(null)
+            const res = await addPlanningLink(lien, '').catch(() => ({ error: 'Pas de connexion. Réessaie dans un instant.' }))
+            setBusy(false)
+            if ('error' in res) setError(res.error)
+          }}>
+            <LinkSimple size={19} />
+            <input value={lien} onChange={e => setLien(e.target.value)} placeholder="Colle le lien ici" aria-label="Lien du planning de ton client" autoCapitalize="off" autoCorrect="off" />
+            <button type="submit" className="mn-b y" disabled={busy || !lien.trim()}>{busy ? 'Un instant…' : 'Ajouter'}</button>
+          </form>
+          {error && <p className="mn-err" role="alert">{error}</p>}
+        </div>
+        <Fil lignes={[
+          { id: '1', jour: '', heure: '9 h', nom: 'Les Lilas', sous: 'Exemple, déjà fait', on: false, ok: true, r: false },
+          { id: '2', jour: '', heure: '11 h', nom: 'Studio Bellecour', sous: 'Exemple, à faire', on: true, ok: false, r: true },
+          { id: '3', jour: '', heure: '15 h', nom: 'La Perle', sous: 'Exemple', on: false, ok: false, r: false },
+        ]} />
+      </section>
+      <div className={manuelsOk ? 'pp-two' : undefined}>
+        <section className="hh-c" style={{ display: 'flex', flexDirection: 'column' }}>
+          <span className="hh-ic y"><WhatsappLogo size={18} weight="bold" /></span>
+          <div className="hh-ct">Demande le lien à ton client</div>
+          <div className="mn-bulle">{MSG_LIEN}</div>
+          <ol className="mn-etapes">
+            {['Ton client copie son lien en un clic.', 'Il te le renvoie par message.', 'Tu le colles en haut de cette page.'].map((x, i) => <li key={x}><i>{i + 1}</i><span style={{ alignSelf: 'center' }}>{x}</span></li>)}
+          </ol>
+          <EnvoyerMessage texte={MSG_LIEN} />
+        </section>
+        {manuelsOk && (
+          <section className="hh-c">
+            <span className="hh-ic"><Broom size={18} weight="bold" /></span>
+            <div className="hh-ct">Il n’a pas Guidhôte ?</div>
+            <p className="hh-note" style={{ marginBottom: 14 }}>Note ses ménages toi-même. Ils se rangent dans la même semaine que les autres.</p>
+            <NoterForm today={today} />
+          </section>
+        )}
+      </div>
+    </>
+  )
+}
+
+/** L'équipe utilise l'app sans être dans l'annuaire : lui proposer sa fiche (05/10/2026) */
+function Annuaire({ hasFiche, founderLeft }: { hasFiche: boolean; founderLeft: number }) {
+  return (
+    <div className="pp-tip mn-tip">
+      <Storefront size={24} weight="duotone" />
+      <div><b style={{ fontWeight: 600 }}>D’autres hôtes cherchent une équipe près de chez eux.</b> Avec ta fiche dans l’annuaire, ils t’écrivent directement, sans commission.{' '}
+        {founderLeft > 0 ? `39,98 € par an, à vie, pour les ${founderLeft} dernière${pl(founderLeft)} place${pl(founderLeft)} Fondateur` : '79,98 € par an'}, TVA non applicable.</div>
+      <Link href={hasFiche ? '/dashboard/ma-fiche-menage' : '/dashboard/creer-fiche-menage'} className="mn-b g">{hasFiche ? 'Terminer ma fiche' : 'Créer ma fiche'}</Link>
+    </div>
+  )
 }

@@ -45,7 +45,7 @@ async function contenu(kind: ProKind, page: PageApercu, fiche: FicheApercu) {
         <PlanningMenage today={today} annuaire={null}
           clients={w.hotes.map((h, i) => ({ linkId: `h${i + 1}`, hostId: `h${i + 1}`, label: h.label, expired: h.expired }))}
           slots={w.slots.map(s => ({
-            id: s.id, hostId: s.id.split('-')[0], clientLabel: s.client, date: s.date, startTime: s.start, endTime: s.end, logementName: s.logement,
+            id: s.id, hostId: s.manuel ? '' : s.id.split('-')[0], manuel: s.manuel ? { id: s.id, hebdo: false } : undefined, clientLabel: s.client, date: s.date, startTime: s.start, endTime: s.end, logementName: s.logement,
             adresse: null, notes: null, sameDay: s.sameDay, prochainCheckIn: null, fraisMenage: null, done: s.done ? { byMe: false, note: null, photoUrls: [] } : null,
           }))} />)
     }

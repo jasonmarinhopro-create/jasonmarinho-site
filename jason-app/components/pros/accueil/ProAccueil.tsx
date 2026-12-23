@@ -103,7 +103,7 @@ export default async function ProAccueil({ kind, apercu }: { kind: ProKind; aper
   const nextSlot = todaySlots.find(s => !s.done)
 
   const isNew = contacts.length === 0 && publies.length === 0 && docs.length === 0 && slots.length === 0 && vues14 === 0
-  const planningVide = kind === 'cleaner' && (week?.clients ?? 0) === 0
+  const planningVide = kind === 'cleaner' && (week?.clients ?? 0) === 0 && slots.length === 0
   const dateRaw = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
   const dateLabel = dateRaw.charAt(0).toUpperCase() + dateRaw.slice(1)
   const base = m.espace
@@ -120,7 +120,7 @@ export default async function ProAccueil({ kind, apercu }: { kind: ProKind; aper
   const pendingTotal = attente.reduce((a, d) => a + d.total, 0)
   const stats = [
     kind === 'cleaner'
-        ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : 'colle un lien de planning', href: `${base}/planning` }
+        ? { k: 'Ménages, 7 jours', v: String(slots.length), s: week && week.clients > 0 ? `chez ${week.clients} hôte${pl(week.clients)}` : slots.length ? 'notés à la main' : 'colle un lien de planning', href: `${base}/planning` }
         : { k: 'Demandes ce mois', v: String(duMois), s: nouvelles > 0 ? `${nouvelles} à traiter` : 'rien à traiter', href: `${base}/demandes` },
     { k: 'Clics sur tes liens', v: String(clics), s: 'depuis ta fiche', href: `${base}/statistiques` },
     acceptes.length
@@ -144,8 +144,8 @@ export default async function ProAccueil({ kind, apercu }: { kind: ProKind; aper
         <div className="hh-tl">
           {todaySlots.slice(0, 5).map(s => (
             <Link key={s.id} href={`${base}/planning`} prefetch={false} className={s.done ? 'done' : s.id === nextSlot?.id ? 'now' : undefined}>
-              <b>{heureFr(s.start)} · {s.logement}</b> · {s.client}
-              <small>{s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : `Jusqu’à ${heureFr(s.end)}`}{s.adresse ? ` · ${s.adresse}` : ''}</small>
+              <b>{heureFr(s.start)} · {s.logement}</b>{s.client ? ` · ${s.client}` : ''}
+              <small>{s.done ? 'Fait' : s.sameDay ? 'Arrivée le jour même' : s.end ? `Jusqu’à ${heureFr(s.end)}` : 'À faire'}{s.adresse ? ` · ${s.adresse}` : ''}</small>
             </Link>
           ))}
         </div>
@@ -420,7 +420,7 @@ function WeekAgenda({ slots, today, href, i }: { slots: ProWeekSlot[]; today: st
                 {mine.length === 0 && <span className="pa-libre">libre</span>}
                 {mine.slice(0, 3).map(x => (
                   <Link key={x.id} href={href} prefetch={false} className={`pa-job${x.done ? ' done' : x.sameDay ? ' tight' : ''}`}
-                    title={`${heureFr(x.start)} · ${x.logement} · ${x.client}${x.adresse ? ` · ${x.adresse}` : ''}`}>
+                    title={`${heureFr(x.start)} · ${x.logement}${x.client ? ` · ${x.client}` : ''}${x.adresse ? ` · ${x.adresse}` : ''}`}>
                     <b>{heureFr(x.start)}</b><span>{x.logement}</span>
                   </Link>
                 ))}

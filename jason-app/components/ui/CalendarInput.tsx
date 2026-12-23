@@ -263,10 +263,13 @@ export function TimePickerInput({
   value,
   onChange,
   placeholder = 'Heure',
+  style,
 }: {
   value: string
   onChange: (v: string) => void
   placeholder?: string
+  /** Surcharge du style du bouton (taille, fond) */
+  style?: React.CSSProperties
 }) {
   const [open, setOpen] = useState(false)
   const [pos, setPos]   = useState<{ top: number; left: number; width: number } | null>(null)
@@ -319,6 +322,7 @@ export function TimePickerInput({
           fontSize: '13px', color: value ? 'var(--text)' : 'var(--text-muted)',
           cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit',
           transition: 'border-color 0.15s', boxSizing: 'border-box',
+          ...style,
         }}
       >
         <Clock size={15} color="var(--accent-text)" style={{ flexShrink: 0 }} />

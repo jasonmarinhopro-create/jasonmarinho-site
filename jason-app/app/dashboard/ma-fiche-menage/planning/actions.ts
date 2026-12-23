@@ -16,11 +16,19 @@ import { getServiceClient } from '@/lib/supabase/service'
 import { loadHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
 import { applyMenageDone } from '@/lib/menage/done'
 import { createNotification } from '@/lib/notifications/create'
+import { createClient } from '@/lib/supabase/server'
+import { estJourManuel, verifierSaisie, type MenageManuel, type SaisieManuelle } from '@/lib/menage/manuels'
 import { extractPlanningToken } from '@/lib/menage/share-link'
 
 const BUCKET = 'menage-photos'
 const MAX_PHOTOS = 8
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+
+/** Mes ménages et l'Accueil, qui montre la même semaine */
+function rafraichir() {
+  revalidatePath('/dashboard/ma-fiche-menage/planning')
+  revalidatePath('/dashboard/ma-fiche-menage/accueil')
+}
 
 /** Vérifie que l'utilisateur connecté a un lien valide vers cet hôte. */
 async function checkLink(hostId: string) {
@@ -64,7 +72,7 @@ export async function addPlanningLink(input: string, label: string): Promise<{ o
     label: (label ?? '').trim().slice(0, 80) || host.full_name || 'Client',
   }, { onConflict: 'cleaner_user_id,host_user_id' })
   if (error) return { error: error.message }
-  revalidatePath('/dashboard/ma-fiche-menage/planning')
+  rafraichir()
   return { ok: true }
 }
 
@@ -74,7 +82,7 @@ export async function removePlanningLink(linkId: string): Promise<{ ok: true } |
   const { error } = await getServiceClient()
     .from('menage_links').delete().eq('id', linkId).eq('cleaner_user_id', user.id)
   if (error) return { error: error.message }
-  revalidatePath('/dashboard/ma-fiche-menage/planning')
+  rafraichir()
   return { ok: true }
 }
 
@@ -138,7 +146,7 @@ export async function markMenageTermine(input: {
     metadata: { link_label: link.label },
   })
 
-  revalidatePath('/dashboard/ma-fiche-menage/planning')
+  rafraichir()
   return { ok: true }
 }
 
@@ -156,6 +164,63 @@ export async function annulerMenageTermine(input: { hostId: string; date: string
   if (row.photos?.length) await db.storage.from(BUCKET).remove(row.photos)
   await db.from('menage_completions').delete().eq('id', row.id)
   await applyMenageDone(db, input.hostId, { date: input.date, logementName: input.logementName, done: false })
-  revalidatePath('/dashboard/ma-fiche-menage/planning')
+  rafraichir()
+  return { ok: true }
+}
+
+// ── Ménages notés à la main (23/12/2026) ─────────────────────────────────────
+// Client du compte : la RLS limite chaque équipe à ses propres lignes.
+
+const MAX_MANUELS = 1000
+
+export async function noterMenage(input: SaisieManuelle): Promise<{ ok: true } | { error: string }> {
+  const user = await getAuthUser()
+  if (!user) return { error: 'Non authentifié.' }
+  const v = verifierSaisie(input)
+  if ('error' in v) return v
+  const sb = await createClient()
+  const { count } = await sb.from('menage_manuels').select('id', { count: 'exact', head: true })
+  if ((count ?? 0) >= MAX_MANUELS) return { error: 'Tu as déjà noté beaucoup de ménages : retire les plus anciens pour en ajouter.' }
+  const { error } = await sb.from('menage_manuels').insert({
+    cleaner_user_id: user.id, date: v.ok.date, heure: v.ok.heure, logement: v.ok.logement,
+    client: v.ok.client || null, adresse: v.ok.adresse || null, hebdo: v.ok.hebdo,
+  })
+  if (error) return { error: 'Le ménage n’a pas pu être enregistré. Réessaie dans un instant.' }
+  rafraichir()
+  return { ok: true }
+}
+
+async function lireManuel(id: string, date: string) {
+  const user = await getAuthUser()
+  if (!user) return { error: 'Non authentifié.' as const }
+  if (!DATE_RE.test(date)) return { error: 'Date invalide.' as const }
+  const sb = await createClient()
+  const { data } = await sb.from('menage_manuels').select('id, date, heure, hebdo, fin, faits, exclus').eq('id', id).maybeSingle()
+  const m = data as MenageManuel | null
+  if (!m || !estJourManuel(m, date)) return { error: 'Ce ménage n’est plus dans ta liste.' as const }
+  return { sb, m }
+}
+
+export async function marquerManuel(id: string, date: string, fait: boolean): Promise<{ ok: true } | { error: string }> {
+  const r = await lireManuel(id, date)
+  if ('error' in r) return { error: r.error as string }
+  const faits = (r.m.faits ?? []).filter(d => d !== date)
+  const { error } = await r.sb.from('menage_manuels').update({ faits: fait ? [...faits, date] : faits }).eq('id', id)
+  if (error) return { error: 'Enregistrement impossible. Réessaie dans un instant.' }
+  rafraichir()
+  return { ok: true }
+}
+
+/** Retire un ménage. Chaque semaine : ce jour seulement, ou ce jour et tous les suivants. */
+export async function retirerManuel(id: string, date: string, suivants: boolean): Promise<{ ok: true } | { error: string }> {
+  const r = await lireManuel(id, date)
+  if ('error' in r) return { error: r.error as string }
+  const t = r.sb.from('menage_manuels')
+  const veille = new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10)
+  const { error } = !r.m.hebdo || (suivants && date <= r.m.date)
+    ? await t.delete().eq('id', id)
+    : await t.update(suivants ? { fin: veille } : { exclus: [...(r.m.exclus ?? []), date] }).eq('id', id)
+  if (error) return { error: 'Ce ménage n’a pas pu être retiré. Réessaie dans un instant.' }
+  rafraichir()
   return { ok: true }
 }
