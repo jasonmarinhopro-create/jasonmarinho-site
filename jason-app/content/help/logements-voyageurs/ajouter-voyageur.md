@@ -10,7 +10,7 @@ updatedAt: "2026-12-23"
 
 **Mes voyageurs** regroupe tous tes voyageurs, avec leurs séjours, leurs contrats et leurs paiements. Quand quelqu'un revient, tu retrouves tout en un clic : c'est la base de la réservation directe.
 
-En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone. Tu choisis la nationalité directement là, et la ligne disparaît. Si tu ne peux pas agir (un voyageur Airbnb sans e-mail ni téléphone, par exemple), clique sur **Je ne peux pas**, ou sur **C'est fait** si tu t'en es déjà occupé : la ligne ne revient pas. Un voyageur sans contact n'est signalé qu'avant et pendant son séjour.
+En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone, voyageurs en trop, liens d'arrivée à envoyer. Tu choisis la nationalité directement là, et la ligne disparaît. Si tu ne peux pas agir (un voyageur Airbnb sans e-mail ni téléphone, par exemple), clique sur **Je ne peux pas**, ou sur **C'est fait** si tu t'en es déjà occupé : la ligne ne revient pas. Un voyageur sans contact n'est signalé qu'avant et pendant son séjour. Quand tout est réglé, tu vois tes prochaines arrivées avec ta note.
 
 En dessous, tes voyageurs sont rangés par séjour : sur place, arrivent bientôt, déjà venus, sans séjour. Tu les affiches en **Liste**, en **Cartes** ou en **Tableau**, et l'app retient ton choix sur cet appareil. Clique sur un voyageur pour voir ses contacts, ses séjours et ta note, le modifier ou le supprimer.
 
@@ -30,14 +30,29 @@ En dessous, tes voyageurs sont rangés par séjour : sur place, arrivent bientô
 
 Clique sur un voyageur, puis sur **Ouvrir la fiche complète**.
 
-En haut, ses coordonnées et ses chiffres (total des séjours, nombre de séjours, durée moyenne, prochain séjour). En dessous, ses séjours et son historique, et à droite tes notes, ses tags et la carte **Vérifications** : signalement dans la base des hôtes, pièce d'identité vérifiée, check-in en ligne rempli, contrat signé.
+En haut, ses coordonnées, son séjour et le menu **Actions** : modifier la fiche, ajouter un séjour, laisser un témoignage, signaler, bloquer ou supprimer.
 
-Depuis la fiche, tu peux :
+Juste en dessous, **son séjour étape par étape**. Clique sur une étape pour voir quoi faire :
 
-- **Ajouter un séjour** (section Séjours) et **créer son contrat**
-- Suivre les **paiements** (loyer, caution) et émettre la **facture**
-- Noter un **incident** pendant le séjour
+- **Lien d'arrivée** (ou **Fiche de police** pour un voyageur étranger venu d'une plateforme) : tu l'envoies, le voyageur remplit son identité et les personnes qui viennent. S'il y a plus de monde que prévu, la fiche te le dit
+- **Contrat** : le créer, puis suivre le **loyer**, la **caution** et la **facture**
+- **Message d'arrivée** et **Départ** : le message est rempli avec la fiche du logement. Relis-le, modifie-le si besoin, puis envoie-le toi-même par WhatsApp, e-mail ou copie
+- **Bilan** : après le départ, dis si tu l'accueillerais à nouveau. Ta réponse reste privée et prépare ton avis Airbnb ou ton remerciement
+
+**Checklist**, **Incidents** et **Historique** sont à côté du titre. S'il est venu plusieurs fois, tu retrouves aussi **Ses autres séjours**.
+
+**Ta note** t'est rappelée la veille de son arrivée. **Repères** regroupe les signalements, la pièce d'identité, l'origine du voyageur et tes étoiles.
+
+## Le faire revenir
+
+Pour un voyageur venu **en direct**, la fiche prépare une invitation : dates, petit geste, message prêt. Tu peux l'envoyer après le départ, ou demander un rappel. L'app ne vérifie pas que le logement est libre : regarde ton calendrier avant.
+
+Pour un voyageur Airbnb ou Booking, l'invitation n'est pas proposée : Airbnb interdit d'inciter ses voyageurs à réserver ailleurs.
+
+## Deux fiches pour la même personne
+
+Si une autre fiche porte le même nom, l'app te demande si c'est la même personne. **Oui, réunir les fiches** rassemble les séjours, les contrats et les notes, puis supprime l'autre fiche. C'est définitif.
 
 ## Un voyageur à problème ?
 
-Signale-le depuis sa fiche (bouton **Signaler**) ou dans **Sécurité voyageur**. Après vérification, les autres hôtes le retrouveront en cherchant son e-mail, son téléphone ou son nom avant d'accepter une réservation.
+Signale-le depuis sa fiche (**Actions** → **Signaler aux autres hôtes**) ou dans **Sécurité voyageur**. Après vérification, les autres hôtes le retrouveront en cherchant son e-mail, son téléphone ou son nom avant d'accepter une réservation.

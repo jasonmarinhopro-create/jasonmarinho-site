@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  AddressBook, CalendarBlank, Check, Envelope, Faders, FileText, Globe, IdentificationCard, MagnifyingGlass, Phone, Plus, Question, SortAscending, Star, Warning, X,
+  AddressBook, CalendarBlank, Check, Envelope, Faders, FileText, Globe, IdentificationCard, Link as LinkIcon, MagnifyingGlass, Phone, Plus, PushPin, Question, SortAscending, Star, UsersThree, Warning, X,
 } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -16,12 +16,12 @@ import { shiftDay } from '@/lib/calendar/stays'
 import { ignoreDeclaration, markDeclarationDone } from '@/lib/declarations/actions'
 import {
   DEFAULT_FILTERS, FILTERS, SORTS, STATUS_LABEL, fullName, groupByMoment, initials, missingNationality, momentOf, regulars, searchVoyageurs,
-  sortVoyageurs, sourceLabel, statusOf, totalOf, whenLabel, flagSeen, todoContact, todoFlagged, todoNationality, type ARegler, type FilterKey, type ReglerKey, type SortKey, type Voyageur,
+  sortVoyageurs, sourceLabel, statusOf, totalOf, whenLabel, flagSeen, enTrop, todoLien, ORDRE_KEY, todoContact, todoFlagged, todoNationality, type ARegler, type FilterKey, type ReglerKey, type SortKey, type Voyageur,
 } from '@/lib/voyageurs/carnet'
 import { CANAL_CSS } from '../calendrier/cal-css'
 import { RESA_CSS } from '../reservations/resa-css'
 import { euros, frDate } from '../reservations/resa'
-import { deleteVoyageur, setARegler, updateVoyageur } from './actions'
+import { deleteVoyageur, setARegler, setCheckinExpectedCount, updateVoyageur } from './actions'
 import NationaliteInput, { natName } from './NationaliteInput'
 import NewsletterCard from './NewsletterCard'
 import VoyageurForm from './VoyageurForm'
@@ -66,6 +66,7 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
   const [nats, setNats] = useState<Record<string, string>>({})
   const [gone, setGone] = useState<string[]>([])
   const [passed, setPassed] = useState<Record<string, ARegler>>({})
+  const [prevus, setPrevus] = useState<Record<string, number>>({})
   const [declGone, setDeclGone] = useState<string[]>([])
   const [error, setError] = useState('')
   const listRef = useRef<HTMLElement>(null)
@@ -90,7 +91,7 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
   }, [pop])
 
   // Ce que l'hôte vient de faire s'affiche tout de suite, avant le serveur
-  const voyageurs = useMemo(() => fromServer.filter(v => !gone.includes(v.id)).map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)).map(v => (passed[v.id] ? { ...v, aRegler: { ...v.aRegler, ...passed[v.id] } } : v)), [fromServer, gone, nats, passed])
+  const voyageurs = useMemo(() => fromServer.filter(v => !gone.includes(v.id)).map(v => (nats[v.id] && !v.nationalite ? { ...v, nationalite: nats[v.id] } : v)).map(v => (passed[v.id] ? { ...v, aRegler: { ...v.aRegler, ...passed[v.id] } } : v)).map(v => (prevus[v.id] ? { ...v, checkin_expected_count: prevus[v.id] } : v)), [fromServer, gone, nats, passed, prevus])
 
   const openAdd = useCallback(() => { setOpenId(null); setForm({ id: null }) }, [])
   // « Ajouter un voyageur » du bouton + de la barre du bas (?new=1)
@@ -102,6 +103,8 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
     const def = filter === 'all' ? null : FILTERS.find(d => d.key === filter)
     return sortVoyageurs(searchVoyageurs(def ? voyageurs.filter(v => def.test(v, today)) : voyageurs, search), sortBy, today)
   }, [voyageurs, filter, search, sortBy, today])
+  // « Précédent / suivant » de la fiche complète suit l'ordre affiché ici
+  useEffect(() => { try { sessionStorage.setItem(ORDRE_KEY, JSON.stringify(matching.map(v => v.id))) } catch { /* stockage indisponible */ } }, [matching])
   useEffect(() => { setLimit(PAGE) }, [filter, search, sortBy, view])
 
   function pickView(v: View) { setView(v); store(VIEW_LS_KEY, v) }
@@ -131,6 +134,12 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
     setError(''); put(value)
     const undo = () => { put(before); setError("Ce n'est pas passé. Vérifie ta connexion et réessaie.") }
     try { if ((await setARegler(v.id, key, value || null)).error) undo() } catch { undo() }
+  }
+  /** « C'est prévu » : le nombre déclaré devient le nombre attendu */
+  async function garderNombre(v: Voyageur, n: number) {
+    setError(''); setPrevus(x => ({ ...x, [v.id]: n }))
+    const undo = () => { setPrevus(x => { const { [v.id]: _, ...rest } = x; return rest }); setError("Ce n'est pas passé. Vérifie ta connexion et réessaie.") }
+    try { if ((await setCheckinExpectedCount(v.id, n)).error) undo() } catch { undo() }
   }
   async function passerDecl(d: DeclTodo, done: boolean) {
     setError(''); setDeclGone(x => [...x, d.id])
@@ -169,7 +178,10 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
   const noNat = sortVoyageurs(voyageurs.filter(v => todoNationality(v, today)), 'sejour', today)
   const flagged = voyageurs.filter(todoFlagged)
   const noContact = sortVoyageurs(voyageurs.filter(v => todoContact(v, today)), 'sejour', today)
-  const hasTodo = declCount > 0 || noNat.length > 0 || flagged.length > 0 || noContact.length > 0
+  const trop = voyageurs.flatMap(v => { const g = enTrop(v, today); return g ? [{ v, g }] : [] })
+  const liens = sortVoyageurs(voyageurs.filter(v => todoLien(v, today)), 'sejour', today)
+  const arrivees = sortVoyageurs(voyageurs.filter(v => momentOf(v.sejours, today).moment === 'venir'), 'sejour', today).slice(0, 3)
+  const hasTodo = trop.length > 0 || liens.length > 0 || declCount > 0 || noNat.length > 0 || flagged.length > 0 || noContact.length > 0
   const opened = openId ? voyageurs.find(v => v.id === openId) ?? null : null
   const editing = form?.id ? voyageurs.find(v => v.id === form.id) ?? null : null
   const shown = matching.slice(0, limit)
@@ -183,7 +195,7 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
     <div className="jc-vars jr">
       <InlineStyle css={CANAL_CSS + RESA_CSS + VOY_CSS} />
       {confirmDialog}
-      <div className={`jr-top${!isNew && !hasTodo ? ' jv-solo' : ''}`}>
+      <div className="jr-top">
         <section className="jr-c jr-hero">
           {isNew ? <h1>Garde le contact <em>après le séjour</em></h1>
             : best.length > 0 ? <h1>{best.length} voyageur{s(best.length)} <em>{best.length > 1 ? 'reviennent' : 'revient'} chez toi</em></h1>
@@ -210,9 +222,30 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
             <div className="jc-row"><span className="jc-ic"><CalendarBlank size={16} /></span><span className="jc-x">Depuis une réservation Airbnb ou Booking<small>ouvre-la, puis « Ajouter le voyageur »</small></span><Link className="jc-b" href="/dashboard/reservations" aria-label="Ouvrir Mes réservations">Ouvrir</Link></div>
             <div className="jc-row"><span className="jc-ic"><FileText size={16} /></span><span className="jc-x">Avec une réservation directe<small>le voyageur, son séjour et son contrat en une fois</small></span><Link className="jc-b" href="/dashboard/contrats" aria-label="Ouvrir Contrats et paiements">Créer</Link></div>
           </section>
-        ) : hasTodo && (
+        ) : !hasTodo ? (
+          <section className="jr-c">
+            <div className="jc-row"><span className="jc-ic"><Check size={16} weight="bold" /></span><span className="jc-x" style={{ fontWeight: 600 }}>Tout est réglé<small style={{ fontWeight: 400 }}>{arrivees.length > 0 ? (arrivees.length > 1 ? 'tes prochaines arrivées' : 'ta prochaine arrivée') : 'aucune arrivée prévue pour le moment'}</small></span></div>
+            {arrivees.map(v => (
+              <div className="jc-row" key={v.id}><span className={`jv-av b${tone(v.id)}`} aria-hidden>{initials(v)}</span>
+                <span className="jc-x">{fullName(v)}<small>{lower(whenLabel(v.sejours, today).main)}{momentOf(v.sejours, today).sejour?.logement && ` · ${momentOf(v.sejours, today).sejour!.logement}`}</small>
+                  {v.notes && <span className="jv-note"><PushPin size={13} />{v.notes}</span>}</span>
+                <Link className="jc-b" href={`/dashboard/voyageurs/${v.id}`} aria-label={`Ouvrir la fiche de ${fullName(v)}`}>Ouvrir</Link></div>
+            ))}
+            {arrivees.length === 0 && <Link className="jc-lnk" href="/dashboard/calendrier">Voir le calendrier</Link>}
+          </section>
+        ) : (
           <section className="jr-c">
             <div className="jc-lab">À régler</div>
+            {trop.slice(0, 3).map(({ v, g }) => (
+              <div className="jc-row" key={v.id}><span className="jc-ic r"><UsersThree size={16} /></span><span className="jc-x">{g.declares - g.attendus} voyageur{s(g.declares - g.attendus)} en trop chez {fullName(v)}<small>{g.declares} déclarés pour {g.attendus} attendu{s(g.attendus)}</small>
+                <Passer onSkip={() => void garderNombre(v, g.declares)} skip="C'est prévu" /></span>
+                <Link className="jc-b" href={`/dashboard/voyageurs/${v.id}`} aria-label={`Ouvrir la fiche de ${fullName(v)}`}>Voir</Link></div>
+            ))}
+            {liens.slice(0, 3).map(v => (
+              <div className="jc-row" key={v.id}><span className="jc-ic w"><LinkIcon size={16} /></span><span className="jc-x">Lien d&apos;arrivée à envoyer à {fullName(v)}<small>{lower(whenLabel(v.sejours, today).main)}</small>
+                <Passer onSkip={() => void passer(v, 'lien', 'non')} skip="Pas besoin" /></span>
+                <Link className="jc-b" href={`/dashboard/voyageurs/${v.id}`} aria-label={`Envoyer le lien à ${fullName(v)}`}>Envoyer</Link></div>
+            ))}
             {decls.slice(0, 3).map(d => (
               <div className="jc-row" key={d.id}><span className="jc-ic w"><IdentificationCard size={16} /></span>
                 <span className="jc-x">Déclaration de {d.voyageur_nom}<small>{[d.logement_nom, `arrivée le ${frDate(d.date_arrivee)}`].filter(Boolean).join(' · ')}</small>

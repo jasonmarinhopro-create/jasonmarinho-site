@@ -1,6 +1,7 @@
 // Carnet « Mes voyageurs » (23/12/2026) : filtres, statuts, rangement par
 // moment du séjour. Calcul pur, testé dans carnet.test.ts.
 import { diffDays } from '@/lib/calendar/stays'
+import { estPlateforme, groupeOf } from './fiche'
 
 export type CarnetSejour = { id: string; logement: string | null; date_arrivee: string; date_depart: string; montant: number | null }
 export type Voyageur = {
@@ -11,12 +12,16 @@ export type Voyageur = {
   nationalite: string | null
   updated_at: string
   sejours: CarnetSejour[]
+  /** Lien d'arrivée : envoyé, rempli, nombre d'accompagnants déclarés */
+  lien?: { envoye: boolean; rempli: string | null; accompagnants: number }
   /** Motifs des signalements validés (vide = jamais signalé) */
   motifs: string[]
   /** Ce que l'hôte a passé dans « À régler » (colonne a_regler) */
   aRegler?: ARegler
 }
-export type ReglerKey = 'contact' | 'nationalite' | 'signale'
+/** Ordre affiché dans la liste, repris par « précédent / suivant » de la fiche (sessionStorage) */
+export const ORDRE_KEY = 'jm-voyageurs-ordre'
+export type ReglerKey = 'contact' | 'nationalite' | 'signale' | 'lien'
 export type ARegler = Partial<Record<ReglerKey, string>>
 
 export const fullName = (v: Pick<Voyageur, 'prenom' | 'nom'>) => `${v.prenom} ${v.nom}`.trim()
@@ -68,6 +73,19 @@ export const todoNationality = (v: Voyageur, today: string) => missingNationalit
 export const todoFlagged = (v: Voyageur) => isFlagged(v) && v.aRegler?.signale !== flagSeen(v)
 /** Vérifier quelqu'un ne sert qu'avant ou pendant son séjour : un voyageur déjà reparti n'est plus demandé */
 export const todoContact = (v: Voyageur, today: string) => !v.email && !v.telephone && !v.aRegler?.contact && v.sejours.some(x => x.date_depart >= today)
+
+/** Arrive dans les 7 jours, joignable, venu en direct, et le lien d'arrivée n'est pas parti */
+export const todoLien = (v: Voyageur, today: string) => {
+  const { moment, sejour } = momentOf(v.sejours, today)
+  return moment === 'venir' && diffDays(today, sejour!.date_arrivee) <= 7 && !!(v.email || v.telephone) && !estPlateforme((v.source ?? '').toLowerCase())
+    && !!v.lien && !v.lien.envoye && !v.lien.rempli && !v.aRegler?.lien
+}
+/** Plus de personnes déclarées que prévu, séjour à venir ou en cours */
+export const enTrop = (v: Voyageur, today: string) => {
+  if (!v.lien || !v.sejours.some(x => x.date_depart >= today)) return null
+  const g = groupeOf(v.checkin_expected_count, v.lien.rempli, v.lien.accompagnants)
+  return g.etat === 'trop' ? g : null
+}
 
 // Un seul statut par voyageur, par ordre d'importance
 export type Status = 'signale' | 'bloque' | 'fidele' | 'recurrent'

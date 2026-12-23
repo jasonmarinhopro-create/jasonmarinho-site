@@ -93,7 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
-  { file: '20261223_233_voyageurs_a_regler.sql', what: 'Mes voyageurs : « C’est fait » et « Je ne peux pas vérifier » dans « À régler »', table: 'voyageurs', column: 'a_regler' },
+  { file: '20261223_233_voyageurs_a_regler.sql', what: 'Mes voyageurs : « C’est fait » et « Je ne peux pas vérifier » dans « À régler », fiche complète (bilan, rappel, fiches réunies)', table: 'voyageurs', column: 'suivi' },
   { file: '20261223_232_clients_recontactes.sql', what: 'Mes clients : date du dernier message envoyé', table: 'pro_clients', column: 'recontacte_at' },
   { file: '20261223_231_menages_notes_main.sql', what: 'Mes ménages : ménages notés à la main par l’équipe', table: 'menage_manuels', column: 'id' },
   { file: '20261222_229_prospection_proposition_ecrite.sql', what: 'Prospection : réponses écrites d’après tout l’échange', table: 'outreach_contacts', column: 'proposition' },

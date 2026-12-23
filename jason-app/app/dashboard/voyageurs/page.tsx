@@ -24,7 +24,7 @@ export default async function VoyageursPage() {
   const [voyageursRes, declRes, reglerRes] = await Promise.all([
     supabase
       .from('voyageurs')
-      .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, checkin_expected_count, nationalite, updated_at, sejours(id, logement, date_arrivee, date_depart, montant)')
+      .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, checkin_expected_count, checkin_sent_at, checkin_completed_at, checkin_companions(id), nationalite, updated_at, sejours(id, logement, date_arrivee, date_depart, montant)')
       .eq('user_id', profile.userId)
       // Filtre la relation IMBRIQUÉE : les séjours annulés sortent des
       // compteurs de la liste (nb séjours, CA cumulé, filtre « À venir »)
@@ -47,7 +47,8 @@ export default async function VoyageursPage() {
   // Table manquante → affiche quand même la vue (état vide avec message clair)
   if (error && error.code !== '42P01') console.error('[voyageurs]', error.message)
 
-  const list = (voyageurs ?? []) as unknown as Voyageur[]
+  const list = ((voyageurs ?? []) as unknown as Array<Voyageur & { checkin_sent_at: string | null; checkin_completed_at: string | null; checkin_companions: { id: string }[] | null }>)
+    .map(({ checkin_sent_at, checkin_completed_at, checkin_companions, ...v }): Voyageur => ({ ...v, lien: { envoye: !!checkin_sent_at, rempli: checkin_completed_at, accompagnants: checkin_companions?.length ?? 0 } }))
 
   // Badge « Signalé » : signalements négatifs validés de TOUTE la communauté,
   // téléphone comparé sous toutes ses formes (06…, +33…). Avant sept. 2026 :

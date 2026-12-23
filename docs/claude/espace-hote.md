@@ -293,9 +293,19 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 
 - Maquette validée par Jason, avec une correction : **garder la vue en cartes**. Trois vues (Liste par défaut, Cartes, Tableau), choix retenu dans `jm-voyageurs-vue`. Ne pas en supprimer une sans son accord.
 - Calculs purs et testés dans `lib/voyageurs/carnet.ts` : moment du séjour (sur place, à venir, déjà venu, sans séjour), libellés, filtres, statuts, tris, habitués (2 séjours ou plus, sans les signalés ni les bloqués).
-- Carte verte : les 3 plus fidèles. « À régler » : noms des déclarations, nationalité choisie sur place (`NationaliteInput`, 3 lignes au plus puis le filtre), signalés, sans contact. La carte disparaît quand il n'y a rien.
-- Un clic ouvre le volet (`VoyageurSheet`), puis « Ouvrir la fiche complète » (`[id]`, contrats compris, non refaite). Ajout et modification : `VoyageurForm`, avec le contrôle des signalements avant l'ajout.
+- Carte verte : les 3 plus fidèles. « À régler » : noms des déclarations, nationalité choisie sur place (`NationaliteInput`, 3 lignes au plus puis le filtre), signalés, sans contact. Quand il n'y a rien : « Tout est réglé » et les 3 prochaines arrivées avec la note.
+- Un clic ouvre le volet (`VoyageurSheet`), puis « Ouvrir la fiche complète » (`[id]`, contrats compris). Ajout et modification : `VoyageurForm`, avec le contrôle des signalements avant l'ajout.
 - Compte neuf : « Trois façons de le remplir », dont « Avec une réservation directe » vers Contrats & paiements.
 - Lettre Brevo raccourcie en bas de page, règles dépliables, toujours masquable.
 - **« À régler » se vide toujours (23/12/2026, demande de Jason : « Ricardo Airbnb, j'ai pas son téléphone »)** : chaque ligne a « C'est fait » et / ou « Je ne peux pas » (`voyageurs.a_regler`, migration 233, lue à part ; déclarations : `faite` / `ignoree`). Sans contact : demandé seulement avant ou pendant le séjour. Un signalement vu revient si un nouveau motif arrive.
 - **Visite guidée** : `scrollIntoView` fait défiler l'intérieur d'une carte en `overflow:hidden` (le contenu de la carte verte remontait). Toute carte avec un décor qui dépasse : `overflow:clip` en plus.
+
+### Fiche complète d'un voyageur (23/12/2026, maquette validée par Jason)
+
+- Pensée pour **un voyageur qui ne vient qu'une fois** (une ligne de résumé ; les 4 chiffres seulement à partir de 2 séjours). La page suit le séjour : avant, sur place, après, longtemps après (300 jours). Calculs et textes : `lib/voyageurs/fiche.ts` ; messages remplis avec « Mes messages » : `lib/messages/compose.ts` (tous deux testés).
+- 7 étapes : réservation, lien d'arrivée (« Fiche de police » pour un étranger venu d'une plateforme), contrat, message d'arrivée, arrivée, départ, bilan. **La fiche de police reste proposée aussi aux voyageurs Airbnb** : obligation française (Jason).
+- **Jaune trop puissant (Jason)** : invitation en vert d'eau, thème sombre sans jaune (accent `#A9D0C3`), une ou deux touches seulement.
+- Invitation à revenir : seulement si le séjour vient en direct ; origine inconnue, on la demande ; Airbnb et autres plateformes, jamais d'invitation. Textes en « vous », toujours avec une phrase pour refuser, rien ne part tout seul. Rappel : `suivi.rappel`, règle `ruleInvitation`.
+- `voyageurs.suivi` (migration 233) : bilans par séjour, rappel, `jamais`, `distincts`. `fusionner_voyageurs` réunit deux fiches (refus si les deux ont un lien d'arrivée rempli).
+- La note est reprise dans la notification « Arrivée demain ».
+- **Page « Créer mon compte Driing »** : dessinée dans la maquette, **pas codée** (Jason la garde de côté). L'étape Contrat est le seul endroit de la fiche qui mène aux contrats, avec « Ses autres séjours ».

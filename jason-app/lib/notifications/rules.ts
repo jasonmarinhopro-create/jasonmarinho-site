@@ -39,7 +39,7 @@ async function ruleArriveeDemain(userId: string, today: string): Promise<number>
   const tomorrow = addDaysIso(today, 1)
   const [{ data: sejours }, { data: logements }, { data: feeds }, { data: events }] = await Promise.all([
     db.from('sejours')
-      .select('id, logement, date_arrivee, date_depart, voyageur_id, voyageurs(prenom, nom)')
+      .select('id, logement, date_arrivee, date_depart, voyageur_id, voyageurs(prenom, nom, notes)')
       .eq('user_id', userId).is('annule_at', null).eq('date_arrivee', tomorrow),
     db.from('logements').select('nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre').eq('user_id', userId),
     db.from('ical_feeds').select('id, url, name').eq('user_id', userId),
@@ -51,10 +51,13 @@ async function ruleArriveeDemain(userId: string, today: string): Promise<number>
   for (const s of (sejours ?? []) as Array<{ id: string; logement: string | null; date_arrivee: string; date_depart: string | null; voyageur_id: string | null; voyageurs: VoyageurJoin }>) {
     covered.add(normName(s.logement))
     const nom = guestName(s.voyageurs) || 'Ton voyageur'
+    // La note privée ressort au bon moment (promesse de la fiche voyageur)
+    const fiche = Array.isArray(s.voyageurs) ? s.voyageurs[0] : s.voyageurs
+    const note = ((fiche as { notes?: string | null } | null)?.notes ?? '').trim().replace(/\s+/g, ' ')
     if (await createNotification({
       recipientId: userId, category: 'sejour', type: 'arrivee_demain',
       title: `Arrivée demain : ${nom}`,
-      body: `${s.logement ?? 'Ton logement'}${s.date_depart ? `, ${stayLabel(s.date_arrivee, s.date_depart)}` : ''}. Pense à envoyer les infos d'accès et le lien de check-in.`,
+      body: `${s.logement ?? 'Ton logement'}${s.date_depart ? `, ${stayLabel(s.date_arrivee, s.date_depart)}` : ''}. ${note ? `Ta note : ${note.length > 160 ? `${note.slice(0, 160)}…` : note}` : "Pense à envoyer les infos d'accès et le lien d'arrivée."}`,
       ctaLabel: 'Voir la fiche voyageur',
       ctaHref: s.voyageur_id ? `/dashboard/voyageurs/${s.voyageur_id}` : '/dashboard/reservations',
       severity: 'info',
@@ -78,6 +81,27 @@ async function ruleArriveeDemain(userId: string, today: string): Promise<number>
       severity: 'warning',
       dedupKey: `arrivee_demain:ical_${r.id}`,
       expiresAt: endOfDay(addDaysIso(today, 2)),
+    })) created++
+  }
+  return created
+}
+
+// ─── Inviter un voyageur à revenir (rappel posé par l'hôte sur sa fiche) ───
+async function ruleInvitation(userId: string, today: string): Promise<number> {
+  const { data } = await svc().from('voyageurs').select('id, prenom, nom, suivi')
+    .eq('user_id', userId).not('bloque', 'is', true).gte('suivi->>rappel', addDaysIso(today, -3)).lte('suivi->>rappel', today).limit(50)
+  let created = 0
+  for (const v of (data ?? []) as Array<{ id: string; prenom: string; nom: string; suivi: { rappel?: string; jamais?: boolean } | null }>) {
+    if (!v.suivi?.rappel || v.suivi.jamais) continue
+    if (await createNotification({
+      recipientId: userId, category: 'sejour', type: 'invitation_voyageur',
+      title: `Un petit mot à ${v.prenom} ${v.nom} ?`,
+      body: "Tu voulais l'inviter à revenir. Le message est prêt sur sa fiche.",
+      ctaLabel: 'Voir le message',
+      ctaHref: `/dashboard/voyageurs/${v.id}`,
+      severity: 'info',
+      dedupKey: `invitation:${v.id}_${v.suivi.rappel}`,
+      expiresAt: endOfDay(addDaysIso(today, 14)),
     })) created++
   }
   return created
@@ -243,6 +267,7 @@ export interface RulesRunResult {
   plafonds: number
   stripeIncomplete: number
   syncFailed: number
+  invitation: number
   total: number
   durationMs: number
 }
@@ -254,17 +279,18 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
   const safe = async (fn: () => Promise<number>, name: string): Promise<number> => {
     try { return await fn() } catch (e) { console.error(`[rules:${name}]`, e); return 0 }
   }
-  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed] = await Promise.all([
+  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation] = await Promise.all([
     safe(() => ruleArriveeDemain(userId, today), 'arrivee_demain'),
     safe(() => ruleCautionDepart(userId, today), 'caution_depart'),
     safe(() => ruleContratNonSigne(userId, today), 'contrat_non_signe'),
     safe(() => rulePlafondsFiscaux(userId, today), 'plafonds'),
     safe(() => ruleStripeIncomplete(userId, today), 'stripe_incomplete'),
     safe(() => ruleSyncFailed(userId), 'sync_failed'),
+    safe(() => ruleInvitation(userId, today), 'invitation'),
   ])
   return {
-    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed,
-    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed,
+    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation,
+    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed + invitation,
     durationMs: Date.now() - t0,
   }
 }

@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { syncDeclarationsForVoyageur } from '@/lib/declarations/sync'
 import type { ARegler, ReglerKey } from '@/lib/voyageurs/carnet'
+import { cleanSuivi, type Suivi } from '@/lib/voyageurs/fiche'
 import { findReports } from '@/lib/securite/lookup'
 import { isPositive, voyageurIdentifiers } from '@/lib/securite/identifiers'
 
@@ -130,7 +131,7 @@ export async function updateVoyageur(id: string, data: VoyageurData): Promise<{ 
 export async function setARegler(id: string, key: ReglerKey, value: string | null): Promise<{ error?: string }> {
   const { supabase, session } = await getSession()
   if (!session) return { error: 'Non authentifié.' }
-  if (!['contact', 'nationalite', 'signale'].includes(key)) return { error: 'Demande invalide.' }
+  if (!['contact', 'nationalite', 'signale', 'lien'].includes(key)) return { error: 'Demande invalide.' }
 
   const { data: row, error: readErr } = await supabase
     .from('voyageurs').select('a_regler').eq('id', id).eq('user_id', session.user.id).single()
@@ -143,6 +144,39 @@ export async function setARegler(id: string, key: ReglerKey, value: string | nul
     .from('voyageurs').update({ a_regler: next }).eq('id', id).eq('user_id', session.user.id)
   if (error) return { error: error.message }
   revalidatePath('/dashboard/voyageurs')
+  return {}
+}
+
+/** Fiche complète : bilan du séjour, rappel d'invitation, fiches distinctes (colonne suivi) */
+export async function saveSuivi(id: string, patch: Suivi): Promise<{ error?: string }> {
+  const { supabase, session } = await getSession()
+  if (!session) return { error: 'Non authentifié.' }
+
+  const { data: row, error: readErr } = await supabase
+    .from('voyageurs').select('suivi').eq('id', id).eq('user_id', session.user.id).single()
+  if (readErr || !row) return { error: 'Voyageur introuvable.' }
+  const before = (row.suivi ?? {}) as Suivi
+  const p = cleanSuivi(patch)
+  const suivi: Suivi = { ...before, ...p }
+  if (p.bilans) suivi.bilans = { ...before.bilans, ...p.bilans }
+  if (p.distincts) suivi.distincts = [...new Set([...(before.distincts ?? []), ...p.distincts])]
+
+  const { error } = await supabase
+    .from('voyageurs').update({ suivi }).eq('id', id).eq('user_id', session.user.id)
+  if (error) return { error: error.message }
+  revalidatePath(`/dashboard/voyageurs/${id}`)
+  return {}
+}
+
+/** « C'est la même personne » : tout passe sur la fiche gardée, l'autre est supprimée (d'un bloc, en base) */
+export async function reunirVoyageurs(gardeId: string, autreId: string): Promise<{ error?: string }> {
+  const { supabase, session } = await getSession()
+  if (!session) return { error: 'Non authentifié.' }
+  if (gardeId === autreId) return { error: 'Demande invalide.' }
+  const { error } = await supabase.rpc('fusionner_voyageurs', { p_garde: gardeId, p_autre: autreId })
+  if (error) return { error: error.message.includes('deux_checkins') ? 'Les deux fiches ont déjà un lien d\'arrivée rempli : garde-les séparées pour ne perdre aucune déclaration.' : 'Les fiches n\'ont pas été réunies. Réessaie.' }
+  revalidatePath('/dashboard/voyageurs')
+  revalidatePath(`/dashboard/voyageurs/${gardeId}`)
   return {}
 }
 

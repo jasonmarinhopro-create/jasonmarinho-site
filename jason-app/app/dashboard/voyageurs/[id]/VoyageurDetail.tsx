@@ -5,15 +5,33 @@ import Link from 'next/link'
 import { useState, useTransition, useRef, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
-  ArrowLeft, Warning, Plus, X, Pencil, Check,
-  Envelope, Phone, Note, CalendarBlank, House,
-  CurrencyEur, Seal, Link as LinkIcon, ShieldWarning, Star, FileText, Lock,
-  ListChecks, CheckSquare, Square, Bandaids, DownloadSimple,
-  Prohibit, ArrowCounterClockwise, UsersThree,
-  Tag, MapPin, ShieldCheck, ClockCounterClockwise, PaperPlaneTilt, SignIn, SignOut, UserPlus, PenNib, CheckCircle, Circle,
-  DotsThreeVertical, Trash, CreditCard, Receipt,
+  ArrowCounterClockwise, ArrowLeft, Broom, CalendarBlank, CaretLeft, CaretRight, ChatCircleText, ChatTeardropText, Check, CheckCircle, CheckSquare, Circle,
+  CreditCard, CurrencyEur, DotsThree, DownloadSimple, Envelope, FileText, GoogleLogo, Heart, House, IdentificationCard, Link as LinkIcon, Lock, MapPin, PaperPlaneTilt,
+  PenNib, Pencil, Phone, Plus, Prohibit, PushPin, Receipt, ShieldWarning, SignIn, SignOut, Square, Star, Trash, UserPlus, UsersThree, Warning, WhatsappLogo, X,
 } from '@phosphor-icons/react/dist/ssr'
-import { updateVoyageur, addSejour, updateSejour, deleteSejour, cancelSejour, restoreSejour, generateCheckinLink, setCheckinExpectedCount, type VoyageurData, type SejourData } from '../actions'
+import {
+  updateVoyageur, addSejour, updateSejour, deleteSejour, cancelSejour, restoreSejour, generateCheckinLink, setCheckinExpectedCount, deleteVoyageur, saveSuivi, reunirVoyageurs,
+  type VoyageurData, type SejourData,
+} from '../actions'
+import VoyageurForm from '../VoyageurForm'
+import { natName } from '../NationaliteInput'
+import { VOY_CSS } from '../voy-css'
+import { CANAL_CSS } from '../../calendrier/cal-css'
+import { RESA_CSS } from '../../reservations/resa-css'
+import { euros, frDate } from '../../reservations/resa'
+import { markMessageSent } from '../../gabarits/messages-actions'
+import { BilanPanel, Bulle, Envoyer, Revenir, jourLong, waUrl } from './FicheParts'
+import { FICHE_CSS } from './fiche-css'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { CalendarInput } from '@/components/ui/CalendarInput'
+import { shiftDay } from '@/lib/calendar/stays'
+import { composer, type MessageSources } from '@/lib/messages/compose'
+import { extractVariables, type FillLogement } from '@/lib/messages/auto-fill'
+import { stayKey, type MomentKey } from '@/lib/messages/sequence'
+import { ORDRE_KEY, momentOf, sourceLabel } from '@/lib/voyageurs/carnet'
+import {
+  AVIS_LABEL, canalDuSejour, compteur, estDirect, estPlateforme, groupeOf, messageEnTrop, messageLien, messageManque, phaseOf, type Suivi,
+} from '@/lib/voyageurs/fiche'
 import { updateContractChecklist } from '../../calendrier/actions'
 import { reportGuest } from '../../securite/actions'
 import { ALL_INCIDENT_TYPES, POSITIVE_TYPES as POSITIVE_TYPES_LIST } from '@/lib/securite/identifiers'
@@ -21,7 +39,6 @@ import IncidentsPanel from './IncidentsPanel'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import ForeignGuestAlert from '@/components/voyageurs/ForeignGuestAlert'
 import { PLATFORMS, suggestCommission, type PlatformKey } from '@/lib/platforms'
-import { NATIONALITES } from '@/lib/nationalites'
 import dynamic from 'next/dynamic'
 
 const ContractModal = dynamic(() => import('./ContractModal'), { ssr: false })
@@ -100,13 +117,6 @@ type DepositContract = {
   date_depart: string
 }
 
-function avatarColor(name: string) {
-  const palette = ['#2D9A7B', '#B7791F', '#B83A7C', '#D4875A', '#6B8E6B', '#8B6D5E']
-  let h = 0
-  for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h)
-  return palette[Math.abs(h) % palette.length]
-}
-
 function formatDate(d: string) {
   return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 }
@@ -114,13 +124,6 @@ function formatDate(d: string) {
 function nights(arrivee: string, depart: string) {
   const diff = new Date(depart).getTime() - new Date(arrivee).getTime()
   return Math.round(diff / 86400000)
-}
-
-const CONTRAT_LABELS: Record<string, { label: string; color: string; bg: string }> = {
-  signe:       { label: 'Signé',       color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  en_attente:  { label: 'En attente',  color: 'var(--accent-text)', bg: 'var(--accent-bg-2)' },
-  non_requis:  { label: 'Non requis',  color: 'var(--text-muted)', bg: 'var(--surface-2)' },
-  nouveau:     { label: 'Nouveau',     color: 'var(--ton-brun)', bg: 'color-mix(in srgb, #6E5446 12%, transparent)' },
 }
 
 const CHECKLIST_PHASES = [
@@ -178,153 +181,12 @@ function getChecklistPhases(contratPlateforme: string | null | undefined) {
 // Driing + direct mis en avant, hors Gîtes de France.
 const PLATFORM_LABELS = PLATFORMS
 
-const COUNTRIES = NATIONALITES
-
 const EMPTY_SEJOUR: Omit<SejourData, 'voyageur_id'> = {
   logement: '', date_arrivee: '', date_depart: '',
   montant: null, contrat_statut: 'nouveau',
   contrat_date_signature: null, contrat_lien: null,
   contrat_plateforme: null,
   commission_montant: null,
-}
-
-// Aesthetic calendar date picker (popup)
-function CalendarInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const [open, setOpen] = useState(false)
-  const [viewDate, setViewDate] = useState(() => {
-    if (value) return new Date(value + 'T12:00:00')
-    return new Date()
-  })
-  const [popupPos, setPopupPos] = useState<{ top: number; left: number; width: number } | null>(null)
-  const triggerRef = useRef<HTMLButtonElement>(null)
-  const popupRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (value) setViewDate(new Date(value + 'T12:00:00'))
-  }, [value])
-
-  useEffect(() => {
-    if (!open) return
-    function handleClick(e: MouseEvent) {
-      if (
-        triggerRef.current && !triggerRef.current.contains(e.target as Node) &&
-        popupRef.current && !popupRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
-  }, [open])
-
-  function handleOpen() {
-    if (!open && triggerRef.current) {
-      const rect = triggerRef.current.getBoundingClientRect()
-      setPopupPos({ top: rect.bottom + 6, left: rect.left, width: Math.max(rect.width, 280) })
-    }
-    setOpen(o => !o)
-  }
-
-  const selectedDate = value ? new Date(value + 'T12:00:00') : null
-  const year = viewDate.getFullYear()
-  const month = viewDate.getMonth()
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const firstDay = (() => { const d = new Date(year, month, 1).getDay(); return (d + 6) % 7 })()
-  const monthName = viewDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
-  const today = new Date(); today.setHours(0, 0, 0, 0)
-  const displayValue = selectedDate
-    ? selectedDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-    : 'Choisir une date'
-  const DAYS = ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di']
-
-  function selectDay(day: number) {
-    const d = new Date(year, month, day)
-    onChange(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
-    setOpen(false)
-  }
-
-  return (
-    <>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={handleOpen}
-        style={{
-          display: 'flex', alignItems: 'center', gap: '8px', width: '100%',
-          background: 'var(--surface)',
-          border: `1px solid ${open ? 'var(--text-3)' : 'var(--border)'}`,
-          borderRadius: '10px', padding: '10px 12px',
-          fontSize: '14px', color: selectedDate ? 'var(--text)' : 'var(--text-muted)',
-          cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit',
-          transition: 'border-color 0.15s', boxSizing: 'border-box',
-        }}
-      >
-        <CalendarBlank size={14} color="var(--text-muted)" style={{ flexShrink: 0 }} />
-        <span style={{ flex: 1 }}>{displayValue}</span>
-        <span style={{ color: 'var(--text-muted)', fontSize: '9px', marginLeft: '4px' }}>▼</span>
-      </button>
-
-      {open && popupPos && (
-        <div
-          ref={popupRef}
-          style={{
-            position: 'fixed', top: popupPos.top, left: popupPos.left,
-            zIndex: 9999, minWidth: popupPos.width,
-            background: 'var(--surface)', border: '1px solid var(--border)',
-            borderRadius: '16px', padding: '14px 14px 10px',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.7)',
-          }}
-        >
-          {/* Month navigation */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <button type="button" onClick={() => setViewDate(d => new Date(d.getFullYear(), d.getMonth() - 1, 1))} style={calNavBtnStyle}>‹</button>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', textTransform: 'capitalize' as const }}>
-              {monthName}
-            </span>
-            <button type="button" onClick={() => setViewDate(d => new Date(d.getFullYear(), d.getMonth() + 1, 1))} style={calNavBtnStyle}>›</button>
-          </div>
-
-          {/* Weekday headers */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', marginBottom: '2px' }}>
-            {DAYS.map(d => (
-              <div key={d} style={{ textAlign: 'center', fontSize: '10px', fontWeight: 600, color: 'var(--text-3)', padding: '3px 0', letterSpacing: '0.5px' }}>{d}</div>
-            ))}
-          </div>
-
-          {/* Days grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px' }}>
-            {Array.from({ length: firstDay }).map((_, i) => <div key={`e${i}`} style={{ height: '34px' }} />)}
-            {Array.from({ length: daysInMonth }).map((_, i) => {
-              const day = i + 1
-              const d = new Date(year, month, day); d.setHours(0, 0, 0, 0)
-              const isSel = selectedDate ? d.getTime() === selectedDate.getTime() : false
-              const isToday2 = d.getTime() === today.getTime()
-              return (
-                <button key={day} type="button" onClick={() => selectDay(day)} style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  height: '34px', borderRadius: '8px', border: 'none',
-                  fontSize: '13px', fontWeight: isSel ? 700 : 400,
-                  background: isSel ? 'var(--accent-bg-2)' : isToday2 ? 'color-mix(in srgb, var(--accent-text) 10%, transparent)' : 'transparent',
-                  color: isSel ? 'var(--accent-text)' : isToday2 ? 'var(--accent-text)' : 'var(--text-2)',
-                  cursor: 'pointer',
-                  outline: isSel ? '1.5px solid var(--accent-border)' : 'none',
-                  transition: 'background 0.1s',
-                }}>{day}</button>
-              )
-            })}
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
-const calNavBtnStyle: React.CSSProperties = {
-  background: 'var(--surface)', border: '1px solid var(--border)',
-  borderRadius: '8px', color: 'var(--text-2)', fontSize: '18px',
-  width: '32px', height: '32px',
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-  cursor: 'pointer', lineHeight: 1,
 }
 
 type BailleurProfile = {
@@ -401,10 +263,25 @@ interface Props {
   /** Statut guest_declarations ('a_faire' | 'faite' | 'ignoree') par sejour_id */
   declarationStatutBySejour?: Record<string, string>
   /** 'YYYY-MM-DD' à Paris, calculé côté serveur (évite l'écart serveur / navigateur) */
-  today?: string
+  today: string
+  suivi?: Suivi
+  /** Modèles, versions et réglages de « Mes messages » */
+  messages?: MessageSources
+  /** Accès de chaque logement, pour remplir les messages */
+  acces?: FillLogement[]
+  /** Moments déjà marqués envoyés pour le séjour en cours */
+  envoyes?: string[]
+  /** Autre fiche au même nom */
+  double?: { id: string; nom: string; dernier: string | null } | null
 }
 
-export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur, logements = [], plan = 'decouverte', checkinCompanions = [], declarationStatutBySejour = {}, today }: Props) {
+type EtapeKey = 'resa' | 'lien' | 'contrat' | 'msg' | 'arr' | 'dep' | 'avis'
+function ageDe(naissance: string | null, today: string): number | null {
+  if (!naissance || !/^\d{4}-\d{2}-\d{2}/.test(naissance)) return null
+  return Number(today.slice(0, 4)) - Number(naissance.slice(0, 4)) - (today.slice(5) < naissance.slice(5, 10) ? 1 : 0)
+}
+
+export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur, logements = [], plan = 'decouverte', checkinCompanions = [], declarationStatutBySejour = {}, today: todayISO, suivi: suiviServeur = {}, messages, acces = [], envoyes: envoyesServeur = [], double = null }: Props) {
   const isDecouverte = plan === 'decouverte'
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -526,28 +403,16 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     }
   }
 
-  // Profile inline edit
-  const [editingProfile, setEditingProfile] = useState(false)
-  const [profileForm, setProfileForm] = useState({
-    prenom: voyageur.prenom,
-    nom: voyageur.nom,
-    email: voyageur.email ?? '',
-    telephone: voyageur.telephone ?? '',
-    nationalite: voyageur.nationalite ?? null as string | null,
-  })
-  const [profileNatOpen, setProfileNatOpen] = useState(false)
-  const [profileNatSearch, setProfileNatSearch] = useState('')
-  const [profileError, setProfileError] = useState('')
-
   // Notes inline edit
   const [editingNotes, setEditingNotes] = useState(false)
   const [notes, setNotes] = useState(voyageur.notes ?? '')
+  // « Modifier la fiche » change aussi la note
+  useEffect(() => { setNotes(voyageur.notes ?? '') }, [voyageur.notes])
 
   // Phase 4, états locaux pour tags, source, vérification, blocage, note privée
   const [tags, setTags] = useState<string[]>(voyageur.tags ?? [])
   const [tagInput, setTagInput] = useState('')
   const [source, setSource] = useState<string | null>(voyageur.source ?? null)
-  const [nationalite, setNationalite] = useState<string | null>(voyageur.nationalite ?? null)
   const [idVerifie, setIdVerifie] = useState<boolean>(voyageur.id_verifie ?? false)
 
   // ── Check-in en ligne (lien public à envoyer au voyageur)
@@ -556,8 +421,6 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
       ? `${typeof window !== 'undefined' ? window.location.origin : 'https://app.guidhote.fr'}/checkin/${voyageur.checkin_token}`
       : null
   )
-  const [checkinCopied, setCheckinCopied] = useState(false)
-  const [checkinLoading, setCheckinLoading] = useState(false)
   // Nombre de voyageurs attendus (groupe Airbnb à 9 par ex.) : détermine
   // combien de fiches accompagnant sont pré-affichées sur le lien public.
   const [expectedCount, setExpectedCount] = useState<number | ''>(voyageur.checkin_expected_count ?? '')
@@ -572,30 +435,12 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     })
   }
 
-  async function handleCheckinLink() {
-    // Lien déjà connu → copie directe
-    if (checkinUrl) {
-      try {
-        await navigator.clipboard.writeText(checkinUrl)
-        setCheckinCopied(true)
-        setTimeout(() => setCheckinCopied(false), 2000)
-      } catch { /* clipboard bloqué : l'URL reste affichée, copiable à la main */ }
-      return
-    }
-    setCheckinLoading(true)
-    try {
-      const res = await generateCheckinLink(voyageur.id)
-      if (res.url) {
-        setCheckinUrl(res.url)
-        try {
-          await navigator.clipboard.writeText(res.url)
-          setCheckinCopied(true)
-          setTimeout(() => setCheckinCopied(false), 2000)
-        } catch { /* idem */ }
-      }
-    } finally {
-      setCheckinLoading(false)
-    }
+  /** Le lien, créé au premier envoi (il reste ensuite le même) */
+  async function lienArrivee(): Promise<string | null> {
+    if (checkinUrl) return checkinUrl
+    const res = await generateCheckinLink(voyageur.id)
+    if (res.url) setCheckinUrl(res.url)
+    return res.url ?? null
   }
   const [idType, setIdType] = useState<string | null>(voyageur.id_type ?? null)
   const [idUrl, setIdUrl] = useState<string>(voyageur.id_url ?? '')
@@ -604,15 +449,84 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   const [showBlockDialog, setShowBlockDialog] = useState(false)
   const [notePrivee, setNotePrivee] = useState<number | null>(voyageur.note_privee ?? null)
 
-  async function persistField(patch: Partial<VoyageurData>) {
+  const [erreur, setErreur] = useState('')
+  const RATE = "L'enregistrement n'est pas passé. Vérifie ta connexion et réessaie."
+  function persistField(patch: Partial<VoyageurData>, undo?: () => void) {
+    setErreur('')
     startTransition(async () => {
-      await updateVoyageur(voyageur.id, {
-        prenom: voyageur.prenom, nom: voyageur.nom,
-        email: voyageur.email ?? undefined,
-        telephone: voyageur.telephone ?? undefined,
-        notes: voyageur.notes ?? undefined,
-        ...patch,
-      })
+      try {
+        // Seuls le nom et les champs changés partent : le reste n'est pas réécrit
+        const res = await updateVoyageur(voyageur.id, { prenom: voyageur.prenom, nom: voyageur.nom, ...patch })
+        if (res.error) { undo?.(); setErreur(RATE) }
+      } catch { undo?.(); setErreur(RATE) }
+    })
+  }
+
+  // Bilan, invitation, fiches distinctes (colonne suivi)
+  const [suivi, setSuivi] = useState<Suivi>(suiviServeur)
+  // Fiches réunies : les bilans de l'autre fiche arrivent du serveur
+  const recu = JSON.stringify(suiviServeur)
+  useEffect(() => { setSuivi(JSON.parse(recu)) }, [recu])
+  async function patchSuivi(p: Suivi): Promise<boolean> {
+    const avant = suivi
+    setErreur('')
+    setSuivi(x => ({ ...x, ...p, ...(p.bilans ? { bilans: { ...x.bilans, ...p.bilans } } : {}) }))
+    try { if (!(await saveSuivi(voyageur.id, p)).error) return true } catch { /* message ci-dessous */ }
+    setSuivi(avant); setErreur(RATE)
+    return false
+  }
+
+  // Messages d'arrivée, de départ et de remerciement
+  const [langue, setLangue] = useState<'fr' | 'en'>('fr')
+  const [brouillon, setBrouillon] = useState<{ moment: MomentKey; langue: 'fr' | 'en'; texte: string } | null>(null)
+  const [envoyes, setEnvoyes] = useState(() => new Set(envoyesServeur))
+  async function marquerEnvoye(moment: MomentKey, on: boolean) {
+    const sj = momentOf(sejours.filter(x => !x.annule_at), todayISO).sejour
+    if (!sj || envoyes.has(moment) === on) return
+    const put = (v: boolean) => setEnvoyes(prev => { const n = new Set(prev); if (v) n.add(moment); else n.delete(moment); return n })
+    put(on)
+    try { if (!(await markMessageSent(stayKey(sj.logement?.trim() || 'Logement', sj.date_arrivee), moment, on)).error) return } catch { /* message ci-dessous */ }
+    put(!on); setErreur("Le suivi de l'envoi n'a pas été enregistré. Réessaie.")
+  }
+
+  const [etapeChoisie, setEtapeChoisie] = useState<EtapeKey | null>(null)
+  const [editing, setEditing] = useState(false)
+  const [histo, setHisto] = useState(false)
+  const [ajoutTag, setAjoutTag] = useState(false)
+  const [doubleVu, setDoubleVu] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const sourceRef = useRef<HTMLSelectElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const down = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenu(false) }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    document.addEventListener('mousedown', down); document.addEventListener('keydown', key)
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key) }
+  }, [menu])
+  // Précédent / suivant : l'ordre affiché dans la liste, gardé par la page Mes voyageurs
+  const [ordre, setOrdre] = useState<string[]>([])
+  useEffect(() => {
+    try { const o = JSON.parse(sessionStorage.getItem(ORDRE_KEY) ?? '[]'); if (Array.isArray(o)) setOrdre(o) } catch { /* stockage indisponible */ }
+  }, [])
+
+  async function supprimer() {
+    const n = sejours.length
+    if (!(await confirm({
+      title: `Supprimer ${voyageur.prenom} ${voyageur.nom} ?`, confirmLabel: 'Supprimer', danger: true,
+      message: n > 0 ? `${n > 1 ? `Ses ${n} séjours et leurs contrats` : 'Son séjour et le contrat lié'} seront aussi supprimés, avec ${n > 1 ? 'leurs montants' : 'son montant'} dans tes revenus. C'est définitif.` : "C'est définitif.",
+    }))) return
+    setErreur('')
+    try {
+      if ((await deleteVoyageur(voyageur.id)).error) { setErreur(RATE); return }
+      router.push('/dashboard/voyageurs')
+    } catch { setErreur(RATE) }
+  }
+  async function reunir(autreId: string, nom: string) {
+    if (!(await confirm({ title: 'Réunir les deux fiches ?', confirmLabel: 'Réunir', message: `Les séjours, les contrats et les notes de l'autre fiche (${nom}) passent sur celle-ci, puis l'autre fiche est supprimée. On ne peut pas revenir en arrière.` }))) return
+    setErreur('')
+    startTransition(async () => {
+      try { const res = await reunirVoyageurs(voyageur.id, autreId); if (res.error) setErreur(res.error) } catch { setErreur(RATE) }
     })
   }
 
@@ -621,28 +535,28 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     if (!cleaned || tags.includes(cleaned)) return
     const next = [...tags, cleaned]
     setTags(next); setTagInput('')
-    persistField({ tags: next })
+    persistField({ tags: next }, () => setTags(tags))
   }
   function handleRemoveTag(t: string) {
     const next = tags.filter(x => x !== t)
     setTags(next)
-    persistField({ tags: next })
+    persistField({ tags: next }, () => setTags(tags))
   }
   function handleSourceChange(s: string | null) {
     setSource(s)
-    persistField({ source: s })
+    persistField({ source: s }, () => setSource(source))
   }
   function handleNotePriveeChange(n: number | null) {
     setNotePrivee(n)
-    persistField({ note_privee: n })
+    persistField({ note_privee: n }, () => setNotePrivee(notePrivee))
   }
   function handleBlockConfirm() {
     setBloque(true); setShowBlockDialog(false)
-    persistField({ bloque: true, bloque_motif: bloqueMotif || null })
+    persistField({ bloque: true, bloque_motif: bloqueMotif || null }, () => setBloque(false))
   }
   function handleUnblock() {
     setBloque(false); setBloqueMotif('')
-    persistField({ bloque: false, bloque_motif: null })
+    persistField({ bloque: false, bloque_motif: null }, () => { setBloque(true); setBloqueMotif(bloqueMotif) })
   }
   function saveIdVerification() {
     persistField({ id_verifie: idVerifie, id_type: idType, id_url: idUrl || null })
@@ -705,68 +619,20 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     }
   }
 
-  const initials = `${voyageur.prenom[0]}${voyageur.nom[0]}`.toUpperCase()
-  const color = avatarColor(voyageur.prenom + voyageur.nom)
+  const initials = `${voyageur.prenom[0] ?? ''}${voyageur.nom[0] ?? ''}`.toUpperCase()
 
   // ─── Stats voyageur (CA, séjours, durée moyenne, dernière venue, statut auto) ──
-  const todayISO = today ?? new Date().toISOString().slice(0, 10)
   // Les séjours annulés restent visibles (badge) mais sortent des décomptes
   const activeSejours = sejours.filter(s => !s.annule_at)
   const stats = (() => {
     const totalCA = activeSejours.reduce((sum, s) => sum + (s.montant ?? 0), 0)
     const nbSejours = activeSejours.length
     const totalNuits = activeSejours.reduce((sum, s) => sum + nights(s.date_arrivee, s.date_depart), 0)
-    const dureeMoyenne = nbSejours > 0 ? Math.round(totalNuits / nbSejours) : 0
-
-    // Dernière venue = date_depart la plus récente parmi les séjours passés
-    const past = activeSejours.filter(s => s.date_depart < todayISO).sort((a, b) => b.date_depart.localeCompare(a.date_depart))
-    const lastVisit = past[0]?.date_depart ?? null
-
-    // Prochain séjour à venir
-    const upcoming = activeSejours.filter(s => s.date_arrivee >= todayISO).sort((a, b) => a.date_arrivee.localeCompare(b.date_arrivee))
-    const nextStay = upcoming[0] ?? null
-
-    // Statut auto
-    let statut: { label: string; color: string; bg: string; border: string }
-    if (isFlagged) {
-      statut = { label: 'Signalé', color: 'var(--danger)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)', border: 'color-mix(in srgb, var(--danger) 30%, transparent)' }
-    } else if (totalCA >= 5000 || nbSejours >= 5) {
-      statut = { label: 'VIP', color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.22)', border: 'rgba(183,121,31,0.35)' }
-    } else if (nbSejours >= 4) {
-      statut = { label: 'Fidèle', color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.16)', border: 'rgba(183,121,31,0.30)' }
-    } else if (nbSejours >= 2) {
-      statut = { label: 'Récurrent', color: 'var(--accent-text)', bg: 'var(--accent-bg)', border: 'var(--accent-border)' }
-    } else {
-      statut = { label: 'Nouveau', color: 'var(--text-muted)', bg: 'var(--surface)', border: 'var(--border)' }
-    }
-
-    return { totalCA, nbSejours, dureeMoyenne, lastVisit, nextStay, statut }
+    return { totalCA, nbSejours, totalNuits }
   })()
-
-  // ─── Logements fréquentés (pour bouton "Voir le logement") ──
-  const logementsFrequentes = (() => {
-    const counts = new Map<string, number>()
-    activeSejours.forEach(sj => {
-      if (sj.logement) counts.set(sj.logement, (counts.get(sj.logement) ?? 0) + 1)
-    })
-    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1])
-    return sorted.map(([nom, count]) => ({ nom, count, logementId: logements.find(l => l.nom === nom)?.id }))
-  })()
-
-  // Date à utiliser pour le calendrier : prochain à venir, sinon dernier passé
-  const calendrierTargetDate = stats.nextStay?.date_arrivee ?? stats.lastVisit ?? null
 
   // ─── Vérifications (faits, pas de score inventé) ──
   const hasSignedContract = activeSejours.some(sj => sj.contrat_statut === 'signe')
-  const checks: Array<{ ok: boolean; label: string; hint?: string; tone?: 'danger' }> = [
-    isFlagged
-      ? { ok: false, label: 'Signalé par d\'autres hôtes', hint: 'Lis les faits dans Sécurité voyageur', tone: 'danger' }
-      : { ok: !!(voyageur.email || voyageur.telephone), label: voyageur.email || voyageur.telephone ? 'Aucun signalement dans la base des hôtes' : 'Pas vérifiable', hint: voyageur.email || voyageur.telephone ? undefined : 'Ajoute un e-mail ou un téléphone' },
-    { ok: idVerifie, label: 'Pièce d\'identité vérifiée', hint: idVerifie ? undefined : 'Coche la case ci-dessous une fois vérifiée' },
-    { ok: !!voyageur.checkin_completed_at, label: 'Check-in en ligne rempli', hint: voyageur.checkin_completed_at ? undefined : voyageur.checkin_sent_at ? 'Lien envoyé, en attente du voyageur' : 'Envoie-lui le lien ci-dessous' },
-    { ok: hasSignedContract, label: 'Contrat signé', hint: hasSignedContract ? undefined : 'Pour une réservation directe' },
-  ]
-
   // ─── Timeline d'événements (calculée depuis séjours + contrat) ──
   type TimelineEvent = { date: string; icon: 'annule' | 'signe' | 'envoye' | 'arrivee' | 'depart' | 'ajout'; label: string; subtitle?: string; tone: 'past' | 'today' | 'future' }
   const timeline: TimelineEvent[] = (() => {
@@ -836,58 +702,9 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     return events.sort((a, b) => b.date.localeCompare(a.date))
   })()
 
-  function openProfileEdit() {
-    setProfileForm({
-      prenom: voyageur.prenom,
-      nom: voyageur.nom,
-      email: voyageur.email ?? '',
-      telephone: voyageur.telephone ?? '',
-      nationalite: nationalite,
-    })
-    setProfileError('')
-    setProfileNatOpen(false)
-    setProfileNatSearch('')
-    setEditingProfile(true)
-  }
-
-  function saveProfile() {
-    if (!profileForm.prenom.trim() || !profileForm.nom.trim()) {
-      setProfileError('Prénom et nom sont obligatoires.')
-      return
-    }
-    setProfileError('')
-    startTransition(async () => {
-      // Vidage d'un champ optionnel : on envoie null (pas undefined) sinon
-      // supabase-js retire la clé du payload JSON et le champ reste inchangé en base.
-      const data: VoyageurData = {
-        prenom: profileForm.prenom.trim(),
-        nom: profileForm.nom.trim(),
-        email: profileForm.email.trim() || null,
-        telephone: profileForm.telephone.trim() || null,
-        notes: notes.trim() || null,
-        nationalite: profileForm.nationalite,
-      }
-      const res = await updateVoyageur(voyageur.id, data)
-      if (res.error) { setProfileError(res.error); return }
-      setNationalite(profileForm.nationalite)
-      setEditingProfile(false)
-    })
-  }
-
   function saveNotes() {
-    startTransition(async () => {
-      // Save dédié au champ notes : on garde les autres champs intacts en
-      // les relisant depuis le voyageur côté serveur (et null si vraiment vide).
-      const data: VoyageurData = {
-        prenom: voyageur.prenom,
-        nom: voyageur.nom,
-        email: voyageur.email || null,
-        telephone: voyageur.telephone || null,
-        notes: notes.trim() || null,
-      }
-      await updateVoyageur(voyageur.id, data)
-      setEditingNotes(false)
-    })
+    setEditingNotes(false)
+    persistField({ notes: notes.trim() || null }, () => setEditingNotes(true))
   }
 
   function openAddSejour() {
@@ -990,1267 +807,433 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     })
   }
 
-  return (
-    <div style={s.page}>
-      {confirmDialog}
-      <style>{`
-        /* Séjour row : hover lift + border highlight */
-        .jm-sejour-row { transition: border-color var(--d-base) var(--ease-smooth), box-shadow var(--d-base) var(--ease-smooth); }
-        .jm-sejour-row:hover { border-color: var(--border-2); box-shadow: var(--shadow-sm); }
-        /* Boutons d action séjour : hover lift */
-        .jm-sejour-action:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-2); transform: translateY(-1px); }
-        .sejour-actions {
-          display: flex;
-          gap: 6px;
-          align-items: center;
-          flex-wrap: wrap;
-          flex-shrink: 0;
-        }
-        @media (max-width: 1100px) {
-          .voyageur-layout {
-            grid-template-columns: minmax(0, 1fr) !important;
-          }
-          .voyageur-left {
-            position: static !important;
-          }
-        }
-        @media (max-width: 600px) {
-          .sejour-actions {
-            width: 100%;
-            justify-content: flex-start;
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
-            margin-top: 4px;
-          }
-        }
-      `}</style>
+  const historique = timeline.map((ev, i) => (
+    <div className="jf-hi" key={i}><span className={`jc-ic${ev.icon === 'annule' ? ' r' : ''}`}>{ev.icon === 'annule' ? <Prohibit size={15} /> : ev.icon === 'signe' ? <PenNib size={15} /> : ev.icon === 'envoye' ? <PaperPlaneTilt size={15} /> : ev.icon === 'arrivee' ? <SignIn size={15} /> : ev.icon === 'depart' ? <SignOut size={15} /> : <UserPlus size={15} />}</span>
+      <span className="jc-x">{ev.label}<small>{[jourLong(ev.date), ev.subtitle].filter(Boolean).join(' · ')}</small></span></div>
+  ))
+  // ─── Le séjour qui compte aujourd'hui, étape par étape ──
+  const courant = momentOf(activeSejours, todayISO).sejour as unknown as Sejour | null
+  const autres = sejours.filter(x => x.id !== courant?.id)
+  const phase = courant ? phaseOf(courant, todayISO) : null
+  const passe = phase === 'apres' || phase === 'longtemps'
+  const canal = canalDuSejour(courant?.contrat_plateforme, source)
+  const direct = estDirect(canal), airbnb = canal === 'airbnb'
+  const logementId = logements.find(l => l.nom === courant?.logement)?.id
+  const heure = (k: 'heure_arrivee' | 'heure_depart') => logements.find(l => l.nom === courant?.logement)?.[k] ?? null
+  const plateforme = estPlateforme(canal) ? sourceLabel(canal) || SOURCE_LABELS[canal]?.label || 'la plateforme' : null
+  const nationalite = voyageur.nationalite ?? null
+  const paysDe = (sj: Sejour) => (sj.logement ? logements.find(l => l.nom === sj.logement)?.pays : null) ?? 'FR'
+  const fichePolice = !!courant && !!plateforme && !!nationalite && nationalite !== paysDe(courant)
+  const groupe = groupeOf(expectedCount || null, voyageur.checkin_completed_at, checkinCompanions.length)
+  // Le lien est par voyageur : rempli pour un séjour précédent, il est à renvoyer
+  const dernierPasse = activeSejours.filter(x => x.date_depart < (courant?.date_arrivee ?? '')).map(x => x.date_depart).sort().pop()
+  const lienAncien = !!voyageur.checkin_completed_at && !!dernierPasse && voyageur.checkin_completed_at.slice(0, 10) <= dernierPasse
+  const bilan = (courant && suivi.bilans?.[courant.id]) || null
+  const dernierBilan = [...activeSejours].sort((a, b) => b.date_arrivee.localeCompare(a.date_arrivee)).map(x => suivi.bilans?.[x.id]).find(Boolean) ?? null
+  const nomLogement = courant?.logement?.trim() || ''
+  const prenom = voyageur.prenom, nomComplet = `${voyageur.prenom} ${voyageur.nom}`.trim()
+  const tel = voyageur.telephone?.trim() || null, email = voyageur.email?.trim() || null
+  const statut = isFlagged ? 'Signalé' : stats.totalCA >= 5000 || stats.nbSejours >= 5 ? 'VIP' : stats.nbSejours >= 4 ? 'Fidèle' : stats.nbSejours >= 2 ? 'Récurrent' : 'Nouveau'
+  const numeroSejour = courant ? activeSejours.filter(x => x.date_arrivee <= courant.date_arrivee).length : 0
 
-      {/* Back */}
-      <button onClick={() => router.push('/dashboard/voyageurs')} style={s.backBtn} className="fade-up">
-        <ArrowLeft size={16} />
-        Mes voyageurs
-      </button>
+  const messageDe = (moment: MomentKey, l: 'fr' | 'en') => {
+    if (!courant || !messages) return null
+    const plat = canal === 'airbnb' || canal === 'booking' ? canal : canal === 'vrbo' || canal === 'abritel' ? 'vrbo' : 'direct'
+    const lg = acces.find(x => x.nom.trim().toLowerCase() === nomLogement.toLowerCase()) ?? null
+    return composer(messages, moment, { prenom, logementNom: nomLogement || 'Logement', dateArrivee: courant.date_arrivee, dateDepart: courant.date_depart, platform: plat }, lg, l)
+  }
 
-      {/* Flag banner */}
-      {isFlagged && (
-        <div style={s.flagBanner} className="fade-up">
-          <Warning size={18} weight="fill" color="var(--danger)" />
-          <div>
-            <strong>Ce voyageur est signalé par d&apos;autres hôtes.</strong>{' '}
-            Lis les faits avant d&apos;accepter une réservation :{' '}
-            <Link prefetch={false} href={`/dashboard/securite?q=${encodeURIComponent(voyageur.email || voyageur.telephone || `${voyageur.prenom} ${voyageur.nom}`)}`} style={{ color: 'var(--danger)', fontWeight: 600 }}>voir dans Sécurité voyageur</Link>.
-          </div>
-        </div>
-      )}
+  type Etape = { key: EtapeKey; label: string; Icon: React.ElementType; etat: '' | 'ok' | 'now' | 'bad'; sous: string }
+  const etapes: Etape[] = !courant ? [] : (() => {
+    const cs = courant.contrat_statut, arrive = courant.date_arrivee <= todayISO, envoye = envoyes.has('veille-arrivee')
+    const lien = groupe.etat !== 'vide' && !lienAncien
+    return [
+      { key: 'resa', label: 'Réservation', Icon: CalendarBlank, etat: 'ok', sous: `${nights(courant.date_arrivee, courant.date_depart)} nuit${nights(courant.date_arrivee, courant.date_depart) > 1 ? 's' : ''}` },
+      { key: 'lien', label: fichePolice ? 'Fiche de police' : "Lien d'arrivée", Icon: fichePolice ? IdentificationCard : LinkIcon,
+        etat: lien ? (groupe.etat === 'trop' ? 'bad' : groupe.etat === 'manque' ? 'now' : 'ok') : passe ? '' : voyageur.checkin_sent_at || !plateforme || fichePolice ? 'now' : '',
+        sous: lien ? (groupe.etat === 'trop' ? `${groupe.declares - groupe.attendus} en trop` : groupe.etat === 'manque' ? `${groupe.declares} sur ${groupe.attendus}` : fichePolice ? 'remplie' : 'rempli') : passe ? (fichePolice ? 'non remplie' : 'non rempli') : voyageur.checkin_sent_at && !lienAncien ? 'en attente' : plateforme && !fichePolice ? 'facultatif' : 'à envoyer' },
+      { key: 'contrat', label: 'Contrat', Icon: FileText, etat: courant.contrat_plateforme || cs === 'signe' || cs === 'non_requis' ? 'ok' : cs === 'en_attente' ? 'now' : '',
+        sous: courant.contrat_plateforme ? `par ${PLATFORM_LABELS[courant.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}` : cs === 'signe' ? 'signé' : cs === 'non_requis' ? 'non requis' : cs === 'en_attente' ? 'à signer' : passe ? 'aucun' : 'à créer' },
+      { key: 'msg', label: "Message d'arrivée", Icon: ChatCircleText, etat: envoye ? 'ok' : '', sous: envoye ? 'envoyé' : passe ? '' : 'prêt' },
+      { key: 'arr', label: 'Arrivée', Icon: SignIn, etat: arrive ? 'ok' : '', sous: frDate(courant.date_arrivee) },
+      { key: 'dep', label: 'Départ', Icon: SignOut, etat: passe ? 'ok' : phase === 'place' ? 'now' : '', sous: frDate(courant.date_depart) },
+      { key: 'avis', label: 'Bilan', Icon: Star, etat: bilan ? 'ok' : passe ? 'now' : '', sous: bilan ? AVIS_LABEL[bilan.avis].toLowerCase() : passe ? '20 secondes' : 'après le départ' },
+    ]
+  })()
+  const parDefaut: EtapeKey = passe ? 'avis' : phase === 'place' ? 'dep'
+    : (['lien', 'contrat'] as const).find(k => { const e = etapes.find(x => x.key === k); return e?.etat === 'now' || e?.etat === 'bad' }) ?? (envoyes.has('veille-arrivee') ? 'arr' : 'msg')
+  const etape = etapeChoisie ?? parDefaut
+  const parcoursRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = parcoursRef.current, on = box?.querySelector<HTMLElement>('.sel')
+    if (box && on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2
+  }, [etape])
 
-      {/* Profile card.
-          zIndex conditionnel : .fade-up (will-change) et .glass-card
-          (backdrop-filter) créent un contexte d'empilement par carte → les
-          sections suivantes (Notes privées, Tags) peignent AU-DESSUS du
-          dropdown nationalité en position:absolute. Quand le dropdown est
-          ouvert, on remonte toute la carte au-dessus de ses sœurs. */}
-      <div
-        style={{ ...s.profileCard, ...(profileNatOpen ? { position: 'relative' as const, zIndex: 60 } : {}) }}
-        className="fade-up"
-      >
-        <div style={{ ...s.bigAvatar, background: color }}>
-          <span style={s.bigAvatarText}>{initials}</span>
-        </div>
-        <div style={s.profileInfo}>
-          {editingProfile ? (
-            <div style={s.profileEditForm}>
-              <div style={s.profileEditRow}>
-                <div style={s.field}>
-                  <label style={s.label}>Prénom *</label>
-                  <div style={s.inputWrap} className="form-input-wrap">
-                    <input
-                      className="no-ring"
-                      style={s.input} autoFocus
-                      value={profileForm.prenom}
-                      onChange={e => setProfileForm(f => ({ ...f, prenom: e.target.value }))}
-                      placeholder="Jean"
-                    />
-                  </div>
-                </div>
-                <div style={s.field}>
-                  <label style={s.label}>Nom *</label>
-                  <div style={s.inputWrap} className="form-input-wrap">
-                    <input
-                      className="no-ring"
-                      style={s.input}
-                      value={profileForm.nom}
-                      onChange={e => setProfileForm(f => ({ ...f, nom: e.target.value }))}
-                      placeholder="Dupont"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div style={s.profileEditRow}>
-                <div style={s.field}>
-                  <label style={s.label}>E-mail</label>
-                  <div style={s.inputWrap} className="form-input-wrap">
-                    <Envelope size={14} color="var(--text-muted)" />
-                    <input
-                      className="no-ring"
-                      style={s.input} type="email"
-                      value={profileForm.email}
-                      onChange={e => setProfileForm(f => ({ ...f, email: e.target.value }))}
-                      placeholder="jean@email.com"
-                    />
-                  </div>
-                </div>
-                <div style={s.field}>
-                  <label style={s.label}>Téléphone</label>
-                  <div style={s.inputWrap} className="form-input-wrap">
-                    <Phone size={14} color="var(--text-muted)" />
-                    <input
-                      className="no-ring"
-                      style={s.input} type="tel"
-                      value={profileForm.telephone}
-                      onChange={e => setProfileForm(f => ({ ...f, telephone: e.target.value }))}
-                      placeholder="+33 6 12 34 56 78"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div style={s.field}>
-                <label style={s.label}>Nationalité</label>
-                <div style={{ position: 'relative', zIndex: profileNatOpen ? 100 : 'auto' }}>
-                  <button
-                    type="button"
-                    onClick={() => { setProfileNatOpen(o => !o); setProfileNatSearch('') }}
-                    style={{
-                      width: '100%', display: 'flex', alignItems: 'center', gap: '10px',
-                      padding: '9px 12px', borderRadius: '10px', fontFamily: 'inherit',
-                      border: `1px solid ${profileNatOpen ? 'var(--accent-border)' : 'var(--border)'}`,
-                      background: profileNatOpen ? 'var(--accent-bg)' : 'var(--surface)',
-                      cursor: 'pointer', textAlign: 'left' as const, transition: 'all 0.15s',
-                      boxSizing: 'border-box' as const,
-                    }}
-                  >
-                    {profileForm.nationalite ? (
-                      <>
-                        <span style={{
-                          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                          width: '28px', height: '20px', borderRadius: '4px', flexShrink: 0,
-                          background: 'var(--accent-bg-2)', border: '1px solid var(--accent-border)',
-                          fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px',
-                          color: 'var(--accent-text)', fontFamily: 'monospace',
-                        }}>
-                          {profileForm.nationalite}
-                        </span>
-                        <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', flex: 1 }}>
-                          {COUNTRIES.find(c => c.code === profileForm.nationalite)?.name ?? profileForm.nationalite}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={e => { e.stopPropagation(); setProfileForm(f => ({ ...f, nationalite: null })) }}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: '0 2px', display: 'flex' }}
-                        >
-                          <X size={13} />
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <span style={{ fontSize: '13px', color: 'var(--text-muted)', flex: 1 }}>Sélectionner un pays…</span>
-                        <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>▾</span>
-                      </>
-                    )}
-                  </button>
-                  {profileNatOpen && (
-                    <div style={{
-                      position: 'absolute' as const, top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 50,
-                      // --surface est rgba(...,0.04) en mode sombre → invisible.
-                      // --bg-2 est solide dans les deux modes.
-                      background: 'var(--bg-2)', border: '1px solid var(--border-2)',
-                      borderRadius: '12px', boxShadow: '0 12px 36px rgba(0,0,0,0.45)', overflow: 'hidden',
-                    }}>
-                      <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)', background: 'var(--bg-3)' }}>
-                        <input
-                          autoFocus
-                          value={profileNatSearch}
-                          onChange={e => setProfileNatSearch(e.target.value)}
-                          placeholder="Rechercher un pays…"
-                          style={{
-                            width: '100%', padding: '6px 10px', borderRadius: '7px',
-                            border: '1px solid var(--border)', background: 'var(--bg)',
-                            color: 'var(--text)', fontSize: '12.5px', fontFamily: 'inherit', outline: 'none',
-                            boxSizing: 'border-box' as const,
-                          }}
-                        />
-                      </div>
-                      <div style={{ maxHeight: '200px', overflowY: 'auto' as const, background: 'var(--bg-2)' }}>
-                        {COUNTRIES.filter(c =>
-                          c.name.toLowerCase().includes(profileNatSearch.toLowerCase()) ||
-                          c.code.toLowerCase().includes(profileNatSearch.toLowerCase())
-                        ).map(c => {
-                          const active = profileForm.nationalite === c.code
-                          return (
-                            <button
-                              key={c.code}
-                              type="button"
-                              onClick={() => { setProfileForm(f => ({ ...f, nationalite: c.code })); setProfileNatOpen(false); setProfileNatSearch('') }}
-                              style={{
-                                width: '100%', display: 'flex', alignItems: 'center', gap: '10px',
-                                padding: '8px 12px', border: 'none',
-                                background: active ? 'var(--accent-bg)' : 'transparent',
-                                cursor: 'pointer', textAlign: 'left' as const, fontFamily: 'inherit',
-                              }}
-                            >
-                              <span style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                                width: '28px', height: '20px', borderRadius: '4px', flexShrink: 0,
-                                background: active ? 'var(--accent-bg-2)' : 'var(--surface-2)',
-                                border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
-                                fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px',
-                                color: active ? 'var(--accent-text)' : 'var(--text-muted)', fontFamily: 'monospace',
-                              }}>
-                                {c.code}
-                              </span>
-                              <span style={{ fontSize: '13px', color: active ? 'var(--accent-text)' : 'var(--text)', fontWeight: active ? 600 : 400 }}>
-                                {c.name}
-                              </span>
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              {profileError && <p style={s.error}>{profileError}</p>}
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button onClick={() => { setEditingProfile(false); setProfileError('') }} className="btn-ghost">
-                  Annuler
-                </button>
-                <button onClick={saveProfile} className="btn-primary" disabled={isPending}>
-                  <Check size={14} />
-                  {isPending ? 'Enregistrement…' : 'Sauvegarder'}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div style={s.profileNameRow}>
-                <h2 style={s.profileName}>{voyageur.prenom} {voyageur.nom}</h2>
-                {nationalite && (
-                  <span style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '6px',
-                    padding: '3px 10px 3px 6px', borderRadius: '8px',
-                    background: 'var(--accent-bg-2)', border: '1px solid var(--accent-border)',
-                    fontSize: '12px', fontWeight: 600, color: 'var(--accent-text)',
-                  }}>
-                    <span style={{
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                      width: '24px', height: '17px', borderRadius: '3px',
-                      background: 'var(--accent-border)', fontSize: '9px', fontWeight: 700,
-                      letterSpacing: '0.5px', color: 'var(--accent-text)', fontFamily: 'monospace',
-                    }}>{nationalite}</span>
-                    {COUNTRIES.find(c => c.code === nationalite)?.name ?? nationalite}
-                  </span>
-                )}
-                <button onClick={() => openProfileEdit()} style={s.editBtn}>
-                  <Pencil size={14} />
-                  Modifier
-                </button>
-                <button onClick={() => openReportModal('report')} style={s.reportBtn} title="Signaler un incident">
-                  <ShieldWarning size={14} />
-                  Signaler
-                </button>
-                <button onClick={() => openReportModal('positive')} style={s.testimonyBtn} title="Laisser un témoignage positif">
-                  <Star size={14} />
-                  Témoigner
-                </button>
-              </div>
-              <div style={s.contactList}>
-                {voyageur.email ? (
-                  <a href={`mailto:${voyageur.email}`} style={s.contactItem}>
-                    <Envelope size={14} color="var(--text-muted)" />
-                    {voyageur.email}
-                  </a>
-                ) : (
-                  <button onClick={() => openProfileEdit()} style={s.addFieldBtn}>
-                    <Envelope size={14} />
-                    Ajouter un e-mail
-                  </button>
-                )}
-                {voyageur.telephone ? (
-                  <a href={`tel:${voyageur.telephone}`} style={s.contactItem}>
-                    <Phone size={14} color="var(--text-muted)" />
-                    {voyageur.telephone}
-                  </a>
-                ) : (
-                  <button onClick={() => openProfileEdit()} style={s.addFieldBtn}>
-                    <Phone size={14} />
-                    Ajouter un téléphone
-                  </button>
-                )}
-              </div>
-
-              {/* Quick actions communication */}
-              {(voyageur.email || voyageur.telephone) && (
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' as const, justifyContent: 'flex-start', marginTop: '4px' }}>
-                  {voyageur.email && (
-                    <a
-                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(voyageur.email)}&su=${encodeURIComponent(`Bonjour ${voyageur.prenom}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '5px',
-                        padding: '6px 12px', fontSize: '12px', fontWeight: 500,
-                        background: 'var(--accent-bg)', color: 'var(--accent-text)',
-                        border: '1px solid var(--accent-border)', borderRadius: '8px',
-                        textDecoration: 'none' as const,
-                      }}
-                      title="Ouvre Gmail dans un nouvel onglet"
-                    >
-                      <Envelope size={13} weight="fill" />
-                      Envoyer un e-mail
-                    </a>
-                  )}
-                  {voyageur.telephone && (
-                    <a
-                      href={`sms:${voyageur.telephone}`}
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '5px',
-                        padding: '6px 12px', fontSize: '12px', fontWeight: 500,
-                        background: 'var(--surface)', color: 'var(--text-2)',
-                        border: '1px solid var(--border)', borderRadius: '8px',
-                        textDecoration: 'none' as const,
-                      }}
-                    >
-                      <Phone size={13} weight="fill" />
-                      SMS
-                    </a>
-                  )}
-                </div>
-              )}
-
-              {/* Liens inter-modules (calendrier + logement) */}
-              {(calendrierTargetDate || logementsFrequentes.length > 0) && (
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' as const, justifyContent: 'flex-start', marginTop: '4px' }}>
-                  {calendrierTargetDate && (
-                    <Link
-                      href={`/dashboard/calendrier`}
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '5px',
-                        padding: '6px 12px', fontSize: '12px', fontWeight: 500,
-                        background: 'var(--surface)', color: 'var(--text-2)',
-                        border: '1px solid var(--border)', borderRadius: '8px',
-                        textDecoration: 'none' as const,
-                      }}
-                    >
-                      <CalendarBlank size={13} weight="fill" />
-                      Calendrier
-                    </Link>
-                  )}
-                  {logementsFrequentes.length === 1 && logementsFrequentes[0].logementId && (
-                    <Link
-                      href={`/dashboard/logements/${logementsFrequentes[0].logementId}`}
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '5px',
-                        padding: '6px 12px', fontSize: '12px', fontWeight: 500,
-                        background: 'var(--surface)', color: 'var(--text-2)',
-                        border: '1px solid var(--border)', borderRadius: '8px',
-                        textDecoration: 'none' as const,
-                      }}
-                    >
-                      <House size={13} weight="fill" />
-                      {logementsFrequentes[0].nom}
-                    </Link>
-                  )}
-                  {logementsFrequentes.length > 1 && (
-                    <span style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '5px',
-                      padding: '6px 12px', fontSize: '12px', fontWeight: 500,
-                      background: 'var(--surface)', color: 'var(--text-muted)',
-                      border: '1px solid var(--border)', borderRadius: '8px',
-                    }}>
-                      <House size={13} weight="fill" />
-                      {logementsFrequentes.length} logements visités
-                    </span>
-                  )}
-                </div>
-              )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', flexWrap: 'wrap' as const, justifyContent: 'flex-start' }}>
-                <span style={{ ...s.statutBadge, color: stats.statut.color, background: stats.statut.bg, borderColor: stats.statut.border }}>
-                  {stats.statut.label}
-                </span>
-                {bloque && (
-                  <span style={{ ...s.statutBadge, color: 'var(--text-3)', background: 'color-mix(in srgb, var(--text-3) 12%, transparent)', borderColor: 'color-mix(in srgb, var(--text-3) 30%, transparent)' }}>
-                    <Prohibit size={12} weight="bold" /> Bloqué
-                  </span>
-                )}
-                {source && SOURCE_LABELS[source] && (
-                  <span style={{ ...s.statutBadge, color: 'var(--text-2)', background: 'var(--surface-2)', borderColor: 'var(--border)' }}>
-                    {SOURCE_LABELS[source].label}
-                  </span>
-                )}
-                <span style={s.since}>Ajouté le {formatDate(voyageur.created_at)}</span>
-              </div>
-
-              {/* Note privée (étoiles) */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px', justifyContent: 'flex-start' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, letterSpacing: '0.4px', textTransform: 'uppercase' as const }}>
-                  Note
-                </span>
-                <div style={{ display: 'flex', gap: '2px' }}>
-                  {[1, 2, 3, 4, 5].map(n => {
-                    const filled = (notePrivee ?? 0) >= n
-                    return (
-                      <button
-                        key={n} type="button"
-                        onClick={() => handleNotePriveeChange(notePrivee === n ? null : n)}
-                        style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '2px', display: 'flex' }}
-                        title={`${n} étoile${n > 1 ? 's' : ''}`}
-                      >
-                        <Star size={14} weight={filled ? 'fill' : 'regular'} color={filled ? '#B7791F' : 'var(--text-muted)'} />
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Mini-stats voyageur */}
-              {sejours.length > 0 && (
-                <div style={s.voyageurStats}>
-                  <div style={s.voyageurStat}>
-                    <span style={s.voyageurStatLabel}>Total des séjours</span>
-                    <span style={s.voyageurStatValue}>{stats.totalCA.toLocaleString('fr-FR')} €</span>
-                  </div>
-                  <div style={s.voyageurStat}>
-                    <span style={s.voyageurStatLabel}>Séjours</span>
-                    <span style={s.voyageurStatValue}>{stats.nbSejours}</span>
-                  </div>
-                  <div style={s.voyageurStat}>
-                    <span style={s.voyageurStatLabel}>Durée moyenne</span>
-                    <span style={s.voyageurStatValue}>{stats.dureeMoyenne} nuit{stats.dureeMoyenne > 1 ? 's' : ''}</span>
-                  </div>
-                  <div style={s.voyageurStat}>
-                    <span style={s.voyageurStatLabel}>Dernière venue</span>
-                    <span style={s.voyageurStatValue}>{stats.lastVisit ? formatDate(stats.lastVisit) : '-'}</span>
-                  </div>
-                  {stats.nextStay && (
-                    <div style={{ ...s.voyageurStat, gridColumn: 'span 2', background: 'var(--accent-bg)', borderColor: 'var(--accent-border)' }}>
-                      <span style={{ ...s.voyageurStatLabel, color: 'var(--accent-text)' }}>Prochain séjour</span>
-                      <span style={{ ...s.voyageurStatValue, color: 'var(--accent-text)' }}>
-                        {formatDate(stats.nextStay.date_arrivee)}
-                        {stats.nextStay.logement && ` · ${stats.nextStay.logement}`}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
+  /** Contrat, loyer, caution et facture : comme avant, la page Contrats n'est pas touchée */
+  const contratActions = (sj: Sejour, cl: 'jc-lnk' | 'jc-cta l') => sj.contrat_plateforme ? null : isDecouverte ? (
+    <Link href="/dashboard/abonnement#offre-standard" className={cl} title="Contrats disponibles en Standard"><Lock size={14} />Contrat en Standard</Link>
+  ) : (
+    <>
+      <button type="button" className={cl === 'jc-lnk' ? cl : 'jc-cta g'} onClick={() => handleContractClick(sj)} disabled={contractLoading === sj.id}>
+        <FileText size={14} />{contractLoading === sj.id ? '…' : sj.contrat_statut === 'nouveau' ? 'Créer le contrat' : 'Voir le contrat'}</button>
+      {sj.contrat_statut === 'signe' && (
+        <>
+          <button type="button" className={cl} onClick={() => openDepositModal(sj.id)} disabled={depositLoading === sj.id}><CreditCard size={14} />{depositLoading === sj.id ? '…' : 'Loyer et caution'}</button>
+          <button type="button" className={cl} onClick={() => setInvoiceSejour(sj)}><Receipt size={14} />Facture</button>
+          {sj.contrat_lien && (
+            // Le PrintButton sur /sign/[token] détecte ?print=1
+            <button type="button" className={cl} title="Télécharger le contrat signé en PDF" onClick={() => window.open(sj.contrat_lien + (sj.contrat_lien!.includes('?') ? '&' : '?') + 'print=1', '_blank', 'noopener,noreferrer')}><DownloadSimple size={14} />PDF</button>
           )}
+        </>
+      )}
+    </>
+  )
+  const checklistBtn = (sj: Sejour, cl: string) => {
+    const c = checklistData[sj.id], keys = getChecklistPhases(sj.contrat_plateforme).flatMap(p => p.items).map(i => i.key)
+    return <button type="button" className={cl} aria-expanded={expandedSejourId === sj.id} disabled={checklistLoading === sj.id} onClick={() => toggleChecklist(sj.id)}>{checklistLoading === sj.id ? '…' : c ? `Checklist ${keys.filter(k => c.items[k]).length}/${keys.length}` : 'Checklist'}</button>
+  }
+  const incidentsBtn = (sj: Sejour, cl: string) => {
+    const c = incidentCounts[sj.id]
+    return <button type="button" className={cl} style={c?.open ? { color: 'var(--danger)' } : undefined} aria-expanded={expandedIncidentsSejourId === sj.id} onClick={() => setExpandedIncidentsSejourId(expandedIncidentsSejourId === sj.id ? null : sj.id)}>{c?.total ? `Incidents (${c.total})` : 'Incidents'}</button>
+  }
+  /** Ce qui s'ouvre sous un séjour : checklist et incidents */
+  const sousSejour = (sj: Sejour) => {
+    const c = checklistData[sj.id]
+    return (
+      <>
+        {expandedSejourId === sj.id && c && (
+          <div className="jf-ex jf-ck">{getChecklistPhases(sj.contrat_plateforme).map(p => (
+            <div key={p.label}><div className="jc-lab">{p.label}</div>{p.items.map(it => {
+              const on = !!c.items[it.key]
+              return <button type="button" key={it.key} className={on ? 'on' : ''} aria-pressed={on} onClick={() => handleChecklistToggle(sj.id, c.contractId, it.key, !on)}>{on ? <CheckSquare size={18} weight="fill" /> : <Square size={18} />}{it.label}</button>
+            })}</div>
+          ))}</div>
+        )}
+        <IncidentsPanel sejourId={sj.id} voyageurId={voyageur.id} open={expandedIncidentsSejourId === sj.id}
+          onCountChange={(open, total) => setIncidentCounts(prev => ({ ...prev, [sj.id]: { open, total } }))} />
+      </>
+    )
+  }
+  const alerteDeclaration = (sj: Sejour) => {
+    const st = declarationStatutBySejour[sj.id]
+    if (sj.annule_at || st === 'ignoree' || (st !== 'a_faire' && sj.date_depart < shiftDay(todayISO, -30))) return null
+    return <ForeignGuestAlert logementPays={paysDe(sj)} voyageurNationalite={nationalite} dateArrivee={sj.date_arrivee} voyageurNom={nomComplet} declared={st === 'faite'} />
+  }
+
+  const blocMessage = (moment: MomentKey, titre: string, texteAide: string) => {
+    const m = messageDe(moment, langue)
+    if (!m) return <><div><h3>{titre}</h3><p>Le modèle de ce message est introuvable. Tu peux en choisir un dans Mes messages.</p><Link className="jc-cta l" href="/dashboard/gabarits">Ouvrir Mes messages</Link></div></>
+    const edite = brouillon?.moment === moment && brouillon.langue === langue ? brouillon.texte : null
+    const texte = edite ?? m.texte, trous = extractVariables(texte), fait = envoyes.has(moment)
+    return (
+      <>
+        <div>
+          <h3>{titre}</h3><p>{texteAide}</p>
+          <div className="jf-w" style={{ marginBottom: 12, gap: '6px 16px' }}>
+            {m.anglais && <span className="jc-seg">{(['fr', 'en'] as const).map(l => <button type="button" key={l} className={langue === l ? 'on' : ''} aria-pressed={langue === l} onClick={() => { setLangue(l); setBrouillon(null) }}>{l === 'fr' ? 'Français' : 'Anglais'}</button>)}</span>}
+            {edite === null ? <button type="button" className="jc-lnk" onClick={() => setBrouillon({ moment, langue, texte: m.texte })}><Pencil size={14} />Modifier le texte</button>
+              : <button type="button" className="jc-lnk" onClick={() => setBrouillon(null)}>Revenir au texte prêt</button>}
+          </div>
+          {trous.length > 0 && <p style={{ fontSize: 13 }}>À compléter avant l&apos;envoi : {trous.join(', ')}.</p>}
+          <Envoyer key={moment} tel={tel} email={email} plateforme={plateforme} sujet={moment === 'avis' ? 'Merci pour votre séjour' : 'Votre séjour'} texte={texte} onSent={() => void marquerEnvoye(moment, true)} />
+          <button type="button" className="jc-lnk" onClick={() => void marquerEnvoye(moment, !fait)}>{fait ? 'Marqué envoyé, annuler' : 'Déjà envoyé'}</button>
         </div>
+        {edite === null ? <Bulle morceaux={m.morceaux} /> : <textarea className="jf-ta" rows={11} aria-label="Texte du message" value={edite} onChange={e => setBrouillon({ moment, langue, texte: e.target.value })} />}
+      </>
+    )
+  }
+
+  const personnes = (
+    <div>
+      <div className="jc-lab jf-w">
+        {groupe.etat === 'vide' ? 'Voyageurs attendus' : `${groupe.declares} déclaré${groupe.declares > 1 ? 's' : ''}, attendus :`}
+        <input className="jf-num" type="number" min={1} max={20} aria-label="Voyageurs attendus" value={expectedCount} placeholder="1"
+          onChange={e => { const raw = e.target.value; persistExpectedCount(raw === '' ? '' : Math.max(1, Math.min(20, Number(raw)))) }} />
+        {expectedCountSaved && <span style={{ color: 'var(--accent-text)' }}>Enregistré</span>}
+      </div>
+      <div className="jf-gp">
+        <div className={groupe.etat === 'vide' ? 'no' : ''}><i>{initials}</i>{prenom}<small>{groupe.etat === 'vide' ? 'à remplir' : 'reçu'}</small></div>
+        {checkinCompanions.map((c, k) => {
+          const age = ageDe(c.date_naissance, todayISO)
+          return (
+            <div key={c.id} className={groupe.etat === 'trop' && k + 1 >= groupe.attendus ? 'xt' : ''}><i>{`${c.prenom[0] ?? ''}${c.nom[0] ?? ''}`.toUpperCase()}</i>{c.prenom} {c.nom}
+              <small>{[age !== null ? `${age} an${age > 1 ? 's' : ''}${age < 15 ? ', enfant' : ''}` : '', natName(c.nationalite) || ''].filter(Boolean).join(' · ')}</small>
+              <small className={c.id_numero ? '' : 'w'}>{c.id_numero ? 'pièce OK' : 'pièce manquante'}</small><small>{c.signed_at ? 'signé' : 'pas signé'}</small></div>
+          )
+        })}
+        {Array.from({ length: Math.max(0, Math.min(20, typeof expectedCount === 'number' ? expectedCount : 1) - 1 - checkinCompanions.length) }, (_, k) => <div key={k} className="no"><i><Plus size={15} /></i>À remplir</div>)}
+      </div>
+    </div>
+  )
+  const envoyerLien = (texte: (url: string) => string) => (
+    <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={async () => { const u = await lienArrivee(); return u ? texte(u) : null }} />
+  )
+  const panneau = (sj: Sejour) => {
+    if (etape === 'resa') return (
+      <div><h3>{frDate(sj.date_arrivee, { day: 'numeric', month: 'long' })} au {jourLong(sj.date_depart)}</h3>
+        <p>{[sj.logement, sj.montant != null ? euros(sj.montant) : 'montant non renseigné', PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label].filter(Boolean).join(' · ')}</p>
+        <div className="jf-w">
+          <button type="button" className="jc-cta l" onClick={() => openEditSejour(sj)}><Pencil size={14} />Modifier</button>
+          <Link className="jc-cta l" href="/dashboard/calendrier"><CalendarBlank size={14} />Calendrier</Link>
+          {logementId && <Link className="jc-cta l" href={`/dashboard/logements/${logementId}`}><House size={14} />Logement</Link>}
+        </div>
+        <div className="jf-w" style={{ gap: '0 18px', marginTop: 8 }}>
+          <button type="button" className="jc-lnk" onClick={() => handleCancelSejour(sj.id)}>Annuler le séjour</button>
+          <button type="button" className="jc-lnk del" onClick={() => handleDeleteSejour(sj.id)}>Supprimer le séjour</button>
+        </div></div>
+    )
+    if (etape === 'lien') {
+      const g = lienAncien ? { ...groupe, etat: 'vide' as const } : groupe
+      return (
+        <>
+          <div>
+            {g.etat === 'trop' ? <>
+              <div className="jf-al"><b>{g.declares - g.attendus} voyageur{g.declares - g.attendus > 1 ? 's' : ''} en trop.</b> {g.declares} personnes déclarées pour {g.attendus} attendue{g.attendus > 1 ? 's' : ''}.</div>
+              <h3>Que veux-tu faire ?</h3><p>Demande à {prenom} de confirmer, ou garde le nouveau nombre.</p>
+              <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Votre arrivée" texte={messageEnTrop(prenom, g)} />
+              <button type="button" className="jc-lnk" onClick={() => persistExpectedCount(g.declares)}><Check size={14} weight="bold" />C&apos;est prévu, garder {g.declares} voyageurs</button>
+            </> : g.etat === 'manque' ? <>
+              <h3>Il manque {g.attendus - g.declares} personne{g.attendus - g.declares > 1 ? 's' : ''}</h3><p>{prenom} a rempli sa partie le {frDate(voyageur.checkin_completed_at!.slice(0, 10))}. Relance avec le même lien.</p>
+              {envoyerLien(u => messageManque(prenom, g, u))}
+            </> : g.etat === 'ok' ? <>
+              <h3>{g.declares > 1 ? 'Tout le monde est déclaré' : `${prenom} a tout rempli`}</h3>
+              <p>Rempli le {jourLong(voyageur.checkin_completed_at!.slice(0, 10))}.{checkinCompanions.length === 0 && ` ${prenom} a déclaré voyager seul : en cas de groupe, renvoie le lien.`}</p>
+              {envoyerLien(u => messageLien(prenom, u, expectedCount || null))}
+            </> : <>
+              <h3>{fichePolice ? 'La fiche de police, remplie par ton voyageur' : `${prenom} remplit tout, tu n'as rien à taper`}</h3>
+              <p>{lienAncien ? 'Ce lien a été rempli pour un séjour précédent : renvoie-le pour mettre à jour le groupe.' : voyageur.checkin_sent_at ? `Lien créé le ${frDate(voyageur.checkin_sent_at.slice(0, 10))}, pas encore rempli. Tu peux le renvoyer.` : 'Identité et personnes qui viennent. Sa fiche se met à jour toute seule.'}{paysDe(sj) === 'PT' && ' Pour un logement portugais configuré, le boletim part ensuite au SIBA.'}</p>
+              {envoyerLien(u => messageLien(prenom, u, expectedCount || null))}
+              {fichePolice && airbnb && <p style={{ fontSize: 13, margin: '10px 0 0' }}>Pense à annoncer cette fiche dans ton annonce Airbnb : Airbnb demande que le voyageur le sache avant de réserver.</p>}
+            </>}
+            {checkinUrl && <input className="jf-url" readOnly value={checkinUrl} aria-label="Lien d'arrivée" onFocus={e => e.currentTarget.select()} />}
+          </div>
+          <div>{personnes}
+            {/* eslint-disable-next-line @next/next/no-img-element -- data URL, next/image inutile */}
+            {voyageur.checkin_completed_at && voyageur.checkin_signature && <div style={{ marginTop: 12 }}><div className="jc-lab">Signature du voyageur</div><img src={voyageur.checkin_signature} alt="Signature électronique du voyageur" style={{ width: 160, height: 'auto', background: '#fff', borderRadius: 10 }} /></div>}
+          </div>
+        </>
+      )
+    }
+    if (etape === 'contrat') return (
+      <div><h3>{sj.contrat_plateforme ? 'Rien à faire ici' : sj.contrat_statut === 'signe' ? 'Contrat signé' : sj.contrat_statut === 'en_attente' ? 'En attente de sa signature' : sj.contrat_statut === 'non_requis' ? 'Pas de contrat pour ce séjour' : `Le contrat de ${prenom}`}</h3>
+        <p>{sj.contrat_plateforme ? `Contrat et paiement gérés par ${PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}.`
+          : sj.contrat_statut === 'signe' ? `${sj.contrat_date_signature ? `Signé le ${jourLong(sj.contrat_date_signature.slice(0, 10))}. ` : ''}Le loyer, la caution et la facture se gèrent ici.`
+            : 'Contrat, puis loyer, caution et facture. Si une plateforme s\'en occupe, indique-la en modifiant le séjour.'}</p>
+        <div className="jf-w">{contratActions(sj, 'jc-cta l')}</div></div>
+    )
+    if (etape === 'msg') return blocMessage('veille-arrivee', "Le message d'arrivée est prêt", "Rempli avec la fiche du logement. À envoyer la veille de l'arrivée.")
+    if (etape === 'arr') return (
+      <>
+        <div><h3>{sj.date_arrivee <= todayISO ? 'Arrivée le' : ''} {frDate(sj.date_arrivee, { weekday: 'long', day: 'numeric', month: 'long' })}{heure('heure_arrivee') && `, dès ${heure('heure_arrivee')}`}</h3>
+          <p>{sj.date_arrivee > todayISO ? `La veille, tu reçois un rappel${voyageur.notes ? ' avec ta note' : ''}.` : 'Coche ce qui est fait dans la checklist du séjour.'}</p>
+          <div className="jf-w">{checklistBtn(sj, 'jc-cta l')}<Link prefetch={false} className="jc-cta l" href="/dashboard/calendrier?menage=1"><Broom size={15} />Voir le ménage</Link></div></div>
+        {voyageur.notes && <div className="jf-nt"><PushPin size={16} />{voyageur.notes}</div>}
+      </>
+    )
+    if (etape === 'dep') return phase === 'place' || phase === 'avant'
+      ? blocMessage('veille-depart', phase === 'place' ? `${prenom} part ${sj.date_depart === todayISO ? "aujourd'hui" : `le ${frDate(sj.date_depart, { day: 'numeric', month: 'long' })}`}${heure('heure_depart') ? `, avant ${heure('heure_depart')}` : ''}` : 'Les consignes de départ', 'Les consignes sont prêtes, à envoyer la veille du départ.')
+      : <div><h3>Départ le {jourLong(sj.date_depart)}</h3><p>Un souci dans le logement ? Note-le ici, avec les photos et le montant.</p><div className="jf-w">{incidentsBtn(sj, 'jc-cta l')}{checklistBtn(sj, 'jc-cta l')}</div></div>
+    if (!passe) return <div><h3>Une question, 20 secondes</h3><p style={{ margin: 0 }}>Après le départ, tu dis si tu accueillerais {prenom} à nouveau. {airbnb ? 'Ton avis Airbnb se prépare avec ta réponse.' : 'Le message de remerciement est prêt juste après.'}</p></div>
+    const merci = messageDe('avis', langue)
+    return <BilanPanel prenom={prenom} bilan={bilan} airbnb={airbnb} depart={sj.date_depart} today={todayISO}
+      onChange={b => void patchSuivi({ bilans: { [sj.id]: b } })} onIncident={() => setExpandedIncidentsSejourId(sj.id)} onBloquer={() => setShowBlockDialog(true)}
+      merci={merci ? <><div className="jc-lab">Ton remerciement, avec la demande d&apos;avis</div><div style={{ marginBottom: 12 }}><Bulle morceaux={merci.morceaux} /></div>
+        {merci.trous.length > 0 && <p style={{ fontSize: 13 }}>À compléter après la copie : {merci.trous.join(', ')}.</p>}
+        <Envoyer tel={tel} email={email} plateforme={plateforme} sujet="Merci pour votre séjour" texte={merci.texte} onSent={() => void marquerEnvoye('avis', true)} /></> : null} />
+  }
+
+  const revenir = courant && phase && !bloque && !isFlagged ? (
+    <Revenir prenom={prenom} sejour={courant} phase={phase} logement={courant.logement} canal={canal} bilan={dernierBilan} suivi={suivi} today={todayISO} tel={tel} email={email}
+      peutInviter={direct} plateforme={plateforme} onSuivi={p => void patchSuivi(p)} onOrigine={() => { sourceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); sourceRef.current?.focus({ preventScroll: true }) }} />
+  ) : null
+  const rang = ordre.indexOf(voyageur.id)
+  const lienSecurite = `/dashboard/securite?q=${encodeURIComponent(email || tel || nomComplet)}`
+  const cpt = courant ? compteur(courant, todayISO) : null
+
+  return (
+    <div className="jc-vars jr jf">
+      <InlineStyle css={CANAL_CSS + RESA_CSS + VOY_CSS + FICHE_CSS} />
+      {confirmDialog}
+
+      <div className="jf-bk">
+        <Link href="/dashboard/voyageurs"><ArrowLeft size={15} />Mes voyageurs</Link>
+        {rang >= 0 && ordre.length > 1 && (
+          <span className="n">{rang + 1} sur {ordre.length}
+            {[{ id: ordre[rang - 1], l: 'Voyageur précédent', I: CaretLeft }, { id: ordre[rang + 1], l: 'Voyageur suivant', I: CaretRight }].map(({ id, l, I }) => id
+              ? <Link key={l} className="jc-rb" href={`/dashboard/voyageurs/${id}`} aria-label={l} title={l}><I size={16} weight="bold" /></Link>
+              : <span key={l} className="jc-rb" style={{ opacity: .3, cursor: 'default' }} aria-hidden><I size={16} weight="bold" /></span>)}
+          </span>
+        )}
       </div>
 
-      {/* Layout 2 colonnes : séjours à gauche, fiche à droite (1 colonne sous 1100 px) */}
-      <div className="voyageur-layout" style={s.layoutGrid}>
-        <div className="voyageur-left" style={s.leftColumn}>
+      {isFlagged && <div className="jv-al" role="note"><b>Ce voyageur est signalé par d&apos;autres hôtes.</b> Lis les faits avant d&apos;accepter une réservation : <Link prefetch={false} href={lienSecurite} style={{ color: 'var(--danger)', fontWeight: 600 }}>voir dans Sécurité voyageur</Link>.</div>}
+      {erreur && <p className="jc-err" role="alert" style={{ padding: '0 4px' }}>{erreur}</p>}
 
-      {/* Notes */}
-      <div style={s.section} className="fade-up">
-        <div style={s.sectionHeader}>
-          <div style={s.sectionTitle}>
-            <Note size={16} color="var(--accent-text)" />
-            Notes privées
-          </div>
-          {!editingNotes && (
-            <button onClick={() => setEditingNotes(true)} style={s.editBtn}>
-              <Pencil size={14} />
-              Modifier
-            </button>
-          )}
-        </div>
-        {editingNotes ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <textarea
-              value={notes}
-              onChange={e => setNotes(e.target.value)}
-              style={s.notesTextarea}
-              rows={4}
-              placeholder="Préférences, habitudes, informations utiles…"
-              autoFocus
-            />
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-              <button onClick={() => { setNotes(voyageur.notes ?? ''); setEditingNotes(false) }} className="btn-ghost">
-                Annuler
-              </button>
-              <button onClick={saveNotes} className="btn-primary" disabled={isPending}>
-                <Check size={14} />
-                Sauvegarder
-              </button>
+      <section className="jr-c jr-hero jf-h">
+        <div className="in">
+          <span className="jf-big" aria-hidden>{initials}</span>
+          <div style={{ minWidth: 0 }}>
+            <h1>{nomComplet}</h1>
+            <div className="jf-tags">
+              {(isFlagged || numeroSejour > 1) && <span className={`jf-t ${isFlagged ? 'r' : 'y'}`}>{isFlagged ? 'Signalé' : `${numeroSejour}e séjour`}</span>}
+              {!isFlagged && statut !== 'Récurrent' && (statut !== 'Nouveau' || !courant) && <span className="jf-t y">{statut}</span>}
+              {bloque && <span className="jf-t r"><Prohibit size={13} weight="bold" />Bloqué</span>}
+              {nationalite ? <span className="jf-t">{natName(nationalite) || nationalite}</span> : <button type="button" className="jf-t" style={{ border: 'none', cursor: 'pointer' }} onClick={() => setEditing(true)}>Nationalité à renseigner</button>}
+              {source && SOURCE_LABELS[source] && <span className="jf-t">{SOURCE_LABELS[source].label}</span>}
+              {dernierBilan && <span className={`jf-t${dernierBilan.avis === 'oui' ? ' y' : ''}`}>{dernierBilan.avis === 'oui' ? 'À revoir avec plaisir' : dernierBilan.avis === 'bof' ? 'À revoir, pourquoi pas' : 'Plutôt non'}</span>}
             </div>
+          </div>
+          {cpt && <div className="jf-cd"><b className={cpt.n.length > 3 ? 't' : ''}>{cpt.n}</b>{cpt.label}</div>}
+        </div>
+        {courant && (activeSejours.length > 1 ? (
+          <div className="jr-hs">
+            <div><b>{stats.nbSejours}</b>séjours</div><div><b>{stats.totalNuits}</b>nuits</div>
+            <div><b>{euros(stats.totalCA)}</b>au total</div><div><b>{euros(Math.round(stats.totalCA / stats.nbSejours))}</b>par séjour</div>
           </div>
         ) : (
-          <p style={s.notesText}>
-            {notes || <em style={{ color: 'var(--text-muted)' }}>Aucune note pour l&apos;instant.</em>}
-          </p>
-        )}
-      </div>
-
-      {/* ── Tags ── */}
-      <div style={s.section} className="fade-up">
-        <div style={s.sectionHeader}>
-          <div style={s.sectionTitle}>
-            <Tag size={16} color="var(--accent-text)" />
-            Tags
+          <div className="jf-sen">
+            {courant.logement && <span><House size={17} />{logementId ? <Link href={`/dashboard/logements/${logementId}`}>{courant.logement}</Link> : courant.logement}</span>}
+            <span><CalendarBlank size={17} />{frDate(courant.date_arrivee)} au {frDate(courant.date_depart)}</span>
+            {expectedCount ? <span><UsersThree size={17} />{expectedCount} voyageur{expectedCount > 1 ? 's' : ''}</span> : null}
+            {courant.montant != null && <b>{euros(courant.montant)}</b>}
           </div>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: '6px', marginBottom: '8px' }}>
-          {tags.length === 0 ? (
-            <em style={{ color: 'var(--text-muted)', fontSize: '12px' }}>Aucun tag.</em>
-          ) : tags.map(t => (
-            <span key={t} style={{
-              display: 'inline-flex', alignItems: 'center', gap: '4px',
-              fontSize: '11.5px', fontWeight: 600,
-              padding: '4px 4px 4px 10px',
-              background: 'var(--accent-bg)', color: 'var(--accent-text)',
-              border: '1px solid var(--accent-border)', borderRadius: '100px',
-            }}>
-              {t}
-              <button
-                onClick={() => handleRemoveTag(t)}
-                style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit', padding: '0 2px', display: 'flex' }}
-                title="Retirer ce tag"
-              >
-                <X size={11} weight="bold" />
-              </button>
-            </span>
-          ))}
-        </div>
-        <div style={{ display: 'flex', gap: '6px' }}>
-          <input
-            value={tagInput}
-            onChange={(e) => setTagInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddTag(tagInput) } }}
-            placeholder="Famille, Business, VIP, À fidéliser…"
-            style={{
-              // minWidth 0 : sans lui le champ gardait sa largeur par défaut et
-              // poussait « + Ajouter » hors de l'écran à 320 px (20/11/2026)
-              flex: 1, minWidth: 0, padding: '7px 10px', fontSize: '12px',
-              fontFamily: 'inherit', color: 'var(--text)',
-              background: 'var(--surface)',
-              border: '1px solid var(--border)', borderRadius: '8px', outline: 'none',
-            }}
-          />
-          <button
-            onClick={() => handleAddTag(tagInput)}
-            disabled={!tagInput.trim()}
-            style={{
-              padding: '7px 12px', fontSize: '12px', fontWeight: 600, flexShrink: 0, whiteSpace: 'nowrap',
-              background: 'var(--accent-bg)', color: 'var(--accent-text)',
-              border: '1px solid var(--accent-border)', borderRadius: '8px',
-              cursor: tagInput.trim() ? 'pointer' : 'not-allowed',
-              opacity: tagInput.trim() ? 1 : 0.5, fontFamily: 'inherit',
-            }}
-          >
-            + Ajouter
-          </button>
-        </div>
-      </div>
-
-      {/* ── Source d'acquisition ── */}
-      <div style={s.section} className="fade-up">
-        <div style={s.sectionHeader}>
-          <div style={s.sectionTitle}>
-            <MapPin size={16} color="var(--accent-text)" />
-            D&apos;où vient ce voyageur
-          </div>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: '6px' }}>
-          {Object.entries(SOURCE_LABELS).map(([key, def]) => {
-            const selected = source === key
-            return (
-              <button
-                key={key}
-                onClick={() => handleSourceChange(selected ? null : key)}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '5px',
-                  padding: '5px 10px',
-                  fontSize: '11.5px', fontWeight: 500,
-                  background: selected ? 'var(--accent-bg)' : 'var(--surface)',
-                  color: selected ? 'var(--accent-text)' : 'var(--text-2)',
-                  border: `1px solid ${selected ? 'var(--accent-border)' : 'var(--border)'}`,
-                  borderRadius: '100px',
-                  cursor: 'pointer', fontFamily: 'inherit',
-                }}
-              >
-                {def.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* ── Vérification & sécurité ── */}
-      <div style={s.section} className="fade-up">
-        <div style={s.sectionHeader}>
-          <div style={s.sectionTitle}>
-            <ShieldCheck size={16} color="var(--accent-text)" />
-            Vérifications
-          </div>
-        </div>
-
-        {/* Ce qui est vérifié pour ce voyageur */}
-        <ul style={{ listStyle: 'none', margin: '0 0 14px', padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {checks.map(c => (
-            <li key={c.label} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              {c.tone === 'danger'
-                ? <Warning size={17} weight="fill" color="var(--danger)" style={{ flexShrink: 0, marginTop: 1 }} />
-                : c.ok ? <CheckCircle size={17} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0, marginTop: 1 }} />
-                : <Circle size={17} color="var(--text-3)" style={{ flexShrink: 0, marginTop: 1 }} />}
-              <span style={{ minWidth: 0 }}>
-                <span style={{ fontSize: 13.5, fontWeight: 600, color: c.tone === 'danger' ? 'var(--danger)' : c.ok ? 'var(--text)' : 'var(--text-2)' }}>{c.label}</span>
-                {c.hint && <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)' }}>
-                  {c.tone === 'danger'
-                    ? <Link prefetch={false} href={`/dashboard/securite?q=${encodeURIComponent(voyageur.email || voyageur.telephone || `${voyageur.prenom} ${voyageur.nom}`)}`} style={{ color: 'var(--danger)', fontWeight: 600 }}>{c.hint}</Link>
-                    : c.hint}
-                </span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        {/* ID vérifiée */}
-        <div style={{ marginBottom: '12px' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', marginBottom: '8px' }}>
-            <input
-              type="checkbox"
-              checked={idVerifie}
-              onChange={(e) => { setIdVerifie(e.target.checked); persistField({ id_verifie: e.target.checked }) }}
-              style={{ width: '15px', height: '15px', accentColor: 'var(--accent-text)' }}
-            />
-            <span style={{ fontSize: '13px', color: 'var(--text-2)', fontWeight: 500 }}>
-              J&apos;ai vérifié sa pièce d&apos;identité
-            </span>
-            {idVerifie && <Check size={12} weight="bold" color="var(--accent-text)" />}
-          </label>
-
-          {idVerifie && (
-            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '6px', marginLeft: '23px' }}>
-              <div style={{ display: 'flex', gap: '4px' }}>
-                {(['cni', 'passeport', 'permis', 'autre'] as const).map(t => {
-                  const sel = idType === t
-                  const labels = { cni: 'CNI', passeport: 'Passeport', permis: 'Permis', autre: 'Autre' }
-                  return (
-                    <button
-                      key={t}
-                      onClick={() => { setIdType(t); persistField({ id_type: t }) }}
-                      style={{
-                        flex: 1,
-                        padding: '5px 8px',
-                        fontSize: '11px', fontWeight: 500,
-                        background: sel ? 'var(--accent-bg)' : 'var(--surface)',
-                        color: sel ? 'var(--accent-text)' : 'var(--text-2)',
-                        border: `1px solid ${sel ? 'var(--accent-border)' : 'var(--border)'}`,
-                        borderRadius: '7px', cursor: 'pointer', fontFamily: 'inherit',
-                      }}
-                    >
-                      {labels[t]}
-                    </button>
-                  )
-                })}
-              </div>
-              <input
-                value={idUrl}
-                onChange={(e) => setIdUrl(e.target.value)}
-                onBlur={saveIdVerification}
-                placeholder="URL de la pièce (optionnel)"
-                style={{
-                  padding: '7px 10px', fontSize: '12px',
-                  fontFamily: 'inherit', color: 'var(--text)',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)', borderRadius: '7px', outline: 'none',
-                }}
-              />
+        ))}
+        <div className="jf-ct" ref={menuRef}>
+          {tel && <a className="jc-cta y" href={`tel:${tel.replace(/\s/g, '')}`} title={tel}><Phone size={16} weight="bold" />Appeler</a>}
+          {tel && <a className="jc-cta gl" href={waUrl(tel)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsappLogo size={17} /><span>WhatsApp</span></a>}
+          {tel && <a className="jc-cta gl" href={`sms:${tel.replace(/\s/g, '')}`} aria-label="SMS"><ChatTeardropText size={17} /><span>SMS</span></a>}
+          {email && <a className={`jc-cta ${tel ? 'gl' : 'y'}`} href={`mailto:${email}`} title={email} aria-label="E-mail"><Envelope size={17} /><span>E-mail</span></a>}
+          {email && <a className="jc-cta gl gm" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Bonjour ${prenom}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Gmail" title="Ouvre Gmail dans un nouvel onglet"><GoogleLogo size={17} /><span>Gmail</span></a>}
+          {!tel && !email && <button type="button" className="jc-cta y" onClick={() => setEditing(true)}><Plus size={15} weight="bold" />Ajouter un contact</button>}
+          {!tel && !email && airbnb && <a className="jc-cta gl" href="https://www.airbnb.fr/hosting" target="_blank" rel="noopener noreferrer"><ChatCircleText size={17} />Airbnb</a>}
+          <span className="sp" />
+          <button type="button" className="jc-cta gl ac" aria-expanded={menu} aria-label="Actions" onClick={() => setMenu(m => !m)}><DotsThree size={19} weight="bold" /><span>Actions</span></button>
+          {menu && (
+            <div className="jc-pop" style={{ width: 260 }} onClick={() => setMenu(false)}>
+              <button type="button" className="jc-mi" onClick={() => setEditing(true)}><Pencil size={16} />Modifier la fiche</button>
+              {email && <a className="jc-mi" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(`Bonjour ${prenom}`)}`} target="_blank" rel="noopener noreferrer"><GoogleLogo size={16} />Écrire avec Gmail</a>}
+              <button type="button" className="jc-mi" onClick={openAddSejour}><Plus size={16} />Ajouter un séjour</button>
+              <button type="button" className="jc-mi" onClick={() => openReportModal('positive')}><Heart size={16} />Laisser un témoignage</button>
+              <button type="button" className="jc-mi" onClick={() => openReportModal('report')}><Warning size={16} />Signaler aux autres hôtes</button>
+              <button type="button" className="jc-mi" onClick={() => (bloque ? handleUnblock() : setShowBlockDialog(true))}><Prohibit size={16} />{bloque ? 'Débloquer' : 'Bloquer ce voyageur'}</button>
+              <hr /><button type="button" className="jc-mi del" onClick={() => void supprimer()}><Trash size={16} />Supprimer ce voyageur</button>
             </div>
           )}
         </div>
+      </section>
 
-        {/* ── Check-in en ligne (inspiré Partee) ─────────────────────────
-              Lien public à envoyer au voyageur : il remplit lui-même son
-              identité (nationalité, date de naissance, document…) et la
-              fiche + les déclarations obligatoires se mettent à jour. */}
-        <div style={{
-          padding: '12px 14px',
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          borderRadius: '10px',
-          marginBottom: '12px',
-          display: 'flex', flexDirection: 'column' as const, gap: '8px',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' as const }}>
-            <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-2)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <LinkIcon size={13} weight="bold" />
-              Check-in en ligne
-            </span>
-            {voyageur.checkin_completed_at ? (
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent-text)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Check size={11} weight="bold" />
-                Complété le {new Date(voyageur.checkin_completed_at).toLocaleDateString('fr-FR')}
-              </span>
-            ) : voyageur.checkin_sent_at ? (
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ton-ambre)' }}>
-                En attente du voyageur
-              </span>
-            ) : null}
-          </div>
-          <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
-            Envoie ce lien au voyageur : il remplit lui-même son identité (nationalité,
-            date de naissance, pièce d&apos;identité…) : la fiche se met à jour et, pour
-            un logement portugais configuré, le boletim part automatiquement au SIBA.
-          </p>
+      {bloque && <div className="jv-al jf-w"><span style={{ flex: '1 1 220px' }}><b>Voyageur bloqué.</b>{bloqueMotif && ` Motif : ${bloqueMotif}`}</span><button type="button" className="jc-lnk" onClick={handleUnblock}>Débloquer</button></div>}
 
-          {/* Nombre de voyageurs attendus : le lien pré-affiche alors le bon
-              nombre de fiches accompagnant, pour que le groupe entier soit
-              déclaré dès le premier envoi (et pas juste le voyageur principal). */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' as const }}>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-2)', display: 'inline-flex', alignItems: 'center', gap: '5px', fontWeight: 600 }}>
-              <UsersThree size={13} weight="bold" />
-              Voyageurs attendus pour ce séjour
-            </span>
-            <input
-              type="number"
-              min={1}
-              max={20}
-              value={expectedCount}
-              onChange={e => {
-                const raw = e.target.value
-                persistExpectedCount(raw === '' ? '' : Math.max(1, Math.min(20, Number(raw))))
-              }}
-              placeholder="1"
-              style={{
-                width: '56px', padding: '5px 8px', fontSize: '12px',
-                fontFamily: 'inherit', color: 'var(--text)',
-                background: 'var(--bg)', border: '1px solid var(--border)',
-                borderRadius: '7px', outline: 'none',
-              }}
-            />
-            {expectedCountSaved && (
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent-text)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                <Check size={11} weight="bold" /> Enregistré
-              </span>
-            )}
-          </div>
-          {typeof expectedCount === 'number' && expectedCount > 1 && (
-            <p style={{ fontSize: '11.5px', color: 'var(--accent-text)', margin: 0, lineHeight: 1.5 }}>
-              Le lien affichera directement {expectedCount - 1} fiche{expectedCount - 1 > 1 ? 's' : ''} accompagnant
-              à compléter, pour que {voyageur.prenom} comprenne qu&apos;il faut déclarer les {expectedCount} voyageurs
-              du séjour, pas seulement une personne.
-            </p>
-          )}
+      {double && !doubleVu && (
+        <section className="jr-c jf-ri"><span className="jc-ic"><UsersThree size={17} /></span>
+          <span className="x"><strong style={{ fontWeight: 600, color: 'var(--text)' }}>{double.dernier ? `Un séjour existe déjà au nom de ${double.nom} (${frDate(double.dernier, { month: 'long', year: 'numeric' })}).` : `Une autre fiche s'appelle ${double.nom}.`}</strong> C&apos;est la même personne ?</span>
+          <span className="jf-w"><button type="button" className="jc-cta g" disabled={isPending} onClick={() => void reunir(double.id, double.nom)}>Oui, réunir les fiches</button>
+            <button type="button" className="jc-cta l" onClick={() => { setDoubleVu(true); void patchSuivi({ distincts: [double.id] }).then(ok => { if (!ok) setDoubleVu(false) }) }}>Non</button></span></section>
+      )}
 
-          <button
-            onClick={handleCheckinLink}
-            disabled={checkinLoading}
-            style={{
-              alignSelf: 'flex-start',
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              padding: '7px 12px', fontSize: '12px', fontWeight: 600,
-              background: checkinCopied ? 'var(--success-bg, color-mix(in srgb, var(--accent-text) 12%, transparent))' : 'var(--accent-bg)',
-              color: checkinCopied ? 'var(--accent-text)' : 'var(--accent-text)',
-              border: `1px solid ${checkinCopied ? 'color-mix(in srgb, var(--accent-text) 30%, transparent)' : 'var(--accent-border)'}`,
-              borderRadius: '8px', cursor: 'pointer', fontFamily: 'inherit',
-              opacity: checkinLoading ? 0.6 : 1,
-            }}
-          >
-            {checkinCopied
-              ? <><Check size={12} weight="bold" /> Lien copié !</>
-              : checkinLoading
-                ? 'Génération…'
-                : checkinUrl ? <><LinkIcon size={12} weight="bold" /> Copier le lien</> : <><Plus size={12} weight="bold" /> Générer le lien</>}
-          </button>
-          {checkinUrl && (
-            <input
-              readOnly
-              value={checkinUrl}
-              onFocus={e => e.currentTarget.select()}
-              style={{
-                padding: '7px 10px', fontSize: '11px',
-                fontFamily: 'monospace', color: 'var(--text-3)',
-                background: 'var(--bg)',
-                border: '1px solid var(--border)', borderRadius: '7px', outline: 'none',
-                width: '100%', boxSizing: 'border-box' as const,
-              }}
-            />
-          )}
-          {/* Groupe déclaré via le check-in : l'hôte voit qui est déclaré
-              sans avoir à ouvrir le lien public. */}
-          {checkinCompanions.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '5px' }}>
-              <span style={{
-                fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.4px', textTransform: 'uppercase' as const,
-                color: (typeof voyageur.checkin_expected_count === 'number' && checkinCompanions.length + 1 < voyageur.checkin_expected_count)
-                  ? '#B7791F' : 'var(--text-muted)',
-              }}>
-                Groupe déclaré · {checkinCompanions.length + 1} voyageur{checkinCompanions.length + 1 > 1 ? 's' : ''} (dont {voyageur.prenom})
-                {typeof voyageur.checkin_expected_count === 'number' && ` / ${voyageur.checkin_expected_count} attendu${voyageur.checkin_expected_count > 1 ? 's' : ''}`}
-              </span>
-              {checkinCompanions.map(c => {
-                const age = (() => {
-                  if (!c.date_naissance) return null
-                  const d = new Date(c.date_naissance + 'T12:00:00')
-                  if (isNaN(d.getTime())) return null
-                  const now = new Date()
-                  let a = now.getFullYear() - d.getFullYear()
-                  const m = now.getMonth() - d.getMonth()
-                  if (m < 0 || (m === 0 && now.getDate() < d.getDate())) a--
-                  return a
-                })()
-                return (
-                  <div key={c.id} style={{
-                    display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' as const,
-                    fontSize: '12px', color: 'var(--text-2)',
-                    background: 'var(--bg)', border: '1px solid var(--border)',
-                    borderRadius: '8px', padding: '6px 10px',
-                  }}>
-                    <strong style={{ color: 'var(--text)' }}>{c.prenom} {c.nom}</strong>
-                    {age !== null && (
-                      <span style={{ color: age < 15 ? 'var(--ton-ambre)' : 'var(--text-muted)' }}>
-                        {age} an{age > 1 ? 's' : ''}{age < 15 ? ' · enfant' : ''}
-                      </span>
-                    )}
-                    {c.nationalite && <span style={{ color: 'var(--text-muted)' }}>{c.nationalite}</span>}
-                    <span style={{ marginLeft: 'auto', display: 'inline-flex', gap: '8px', fontSize: '11px' }}>
-                      <span style={{ color: c.id_numero ? 'var(--accent-text)' : 'var(--text-muted)' }} title="Pièce d'identité">
-                        {c.id_numero ? 'pièce OK' : 'pièce manquante'}
-                      </span>
-                      <span style={{ color: c.signed_at ? 'var(--accent-text)' : 'var(--text-muted)' }} title="Signature électronique">
-                        {c.signed_at ? 'signé' : 'pas signé'}
-                      </span>
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-          {voyageur.checkin_completed_at && checkinCompanions.length === 0 && (
-            <p style={{ fontSize: '11.5px', color: 'var(--ton-ambre)', margin: 0, lineHeight: 1.5 }}>
-              {typeof voyageur.checkin_expected_count === 'number' && voyageur.checkin_expected_count > 1
-                ? `Check-in complété SANS accompagnant alors que ${voyageur.checkin_expected_count} voyageurs étaient attendus : renvoie-lui le lien pour compléter le reste du groupe.`
-                : <>Check-in complété SANS accompagnant : {voyageur.prenom} a déclaré voyager seul.
-                   S&apos;il vient accompagné, renvoie-lui le lien pour ajouter le reste du groupe.</>}
-            </p>
-          )}
+      {phase === 'longtemps' && revenir}
 
-          {/* Signature électronique du voyageur (preuve du check-in) */}
-          {voyageur.checkin_completed_at && voyageur.checkin_signature && (
-            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '4px' }}>
-              <span style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.4px', textTransform: 'uppercase' as const, color: 'var(--text-muted)' }}>
-                Signature du voyageur
-              </span>
-              {/* eslint-disable-next-line @next/next/no-img-element -- data URL, next/image inutile */}
-              <img
-                src={voyageur.checkin_signature}
-                alt="Signature électronique du voyageur"
-                style={{
-                  width: '160px', height: 'auto',
-                  background: '#fff', borderRadius: '7px',
-                  border: '1px solid var(--border)',
-                }}
-              />
-            </div>
-          )}
-        </div>
+      {courant ? (
+        <section className="jr-c">
+          <div className="jf-hh"><h2>{phase === 'avant' ? 'Son prochain séjour' : phase === 'place' ? 'Son séjour en cours' : 'Son dernier séjour'}</h2>
+            <div>{checklistBtn(courant, 'jc-lnk')}{incidentsBtn(courant, 'jc-lnk')}<button type="button" className="jc-lnk" aria-expanded={histo} onClick={() => setHisto(h => !h)}>Historique</button><button type="button" className="jc-lnk" onClick={openAddSejour}><Plus size={13} weight="bold" />Ajouter un séjour</button></div></div>
+          {sousSejour(courant)}
+          {histo && <div className="jf-ex">{historique}</div>}
+          <div className="jf-pa" ref={parcoursRef} role="group" aria-label="Étapes du séjour">{etapes.map(e => (
+            <button type="button" key={e.key} className={`${e.etat}${etape === e.key ? ' sel' : ''}`} aria-pressed={etape === e.key} onClick={() => { setEtapeChoisie(e.key); setBrouillon(null) }}>
+              <i>{e.etat === 'ok' ? <Check size={18} weight="bold" /> : <e.Icon size={19} />}</i>{e.label}<small>{e.sous}</small></button>
+          ))}</div>
+          <div key={etape} className={`jf-pz${['resa', 'contrat'].includes(etape) || (etape === 'arr' && !voyageur.notes) || (etape === 'dep' && passe) || (etape === 'avis' && !passe) ? ' solo' : ''}`}>{panneau(courant)}</div>
+          {alerteDeclaration(courant) && <div className="jf-ex">{alerteDeclaration(courant)}</div>}
+        </section>
+      ) : (
+        <section className="jr-c" style={{ textAlign: 'center', padding: '34px 20px' }}><CalendarBlank size={30} color="var(--accent-text)" />
+          <h2 className="jf-t2" style={{ margin: '8px 0 6px' }}>Quand vient {prenom} ?</h2><p style={{ margin: '0 0 16px', color: 'var(--text-2)' }}>Ajoute son séjour : le message d&apos;arrivée et les rappels se préparent tout seuls.</p>
+          <button type="button" className="jc-cta g" onClick={openAddSejour}><Plus size={15} weight="bold" />Ajouter un séjour</button></section>
+      )}
 
-        {/* Blocage */}
-        <div style={{ borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
-          {!bloque ? (
-            <button
-              onClick={() => setShowBlockDialog(true)}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '6px',
-                padding: '6px 12px',
-                fontSize: '12px', fontWeight: 500,
-                background: 'color-mix(in srgb, var(--danger) 5%, transparent)',
-                color: 'var(--danger)',
-                border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
-                borderRadius: '8px', cursor: 'pointer', fontFamily: 'inherit',
-              }}
-            >
-              <Prohibit size={13} weight="bold" style={{ verticalAlign: '-2px', marginRight: 4 }} />Bloquer ce voyageur
-            </button>
-          ) : (
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--danger)' }}>
-                  <Prohibit size={13} weight="bold" style={{ verticalAlign: '-2px', marginRight: 4 }} />Voyageur bloqué
-                </span>
-              </div>
-              {bloqueMotif && (
-                <p style={{ fontSize: '12px', color: 'var(--text-2)', margin: '0 0 8px', lineHeight: 1.5 }}>
-                  Motif : {bloqueMotif}
-                </p>
-              )}
-              <button
-                onClick={handleUnblock}
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '11.5px', fontWeight: 500,
-                  background: 'var(--surface)',
-                  color: 'var(--text-2)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '7px', cursor: 'pointer', fontFamily: 'inherit',
-                }}
-              >
-                Débloquer
-              </button>
-            </div>
-          )}
+      {phase !== 'longtemps' && revenir}
 
-          {showBlockDialog && (
-            <div style={{ marginTop: '10px', padding: '12px', background: 'color-mix(in srgb, var(--danger) 6%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 18%, transparent)', borderRadius: '10px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--text-2)', margin: '0 0 8px', lineHeight: 1.5 }}>
-                Bloquer un voyageur ne supprime pas son historique mais l&apos;empêche d&apos;avoir de nouveaux séjours. Donnez un motif (optionnel) :
-              </p>
-              <textarea
-                value={bloqueMotif}
-                onChange={(e) => setBloqueMotif(e.target.value)}
-                placeholder="Dégradation, fraude, comportement inapproprié…"
-                rows={2}
-                style={{
-                  width: '100%', boxSizing: 'border-box' as const,
-                  padding: '7px 10px', fontSize: '12px',
-                  fontFamily: 'inherit', color: 'var(--text)',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)', borderRadius: '7px', outline: 'none',
-                  resize: 'vertical' as const, marginBottom: '8px',
-                }}
-              />
-              <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                <button
-                  onClick={() => { setShowBlockDialog(false); setBloqueMotif('') }}
-                  style={{ padding: '5px 10px', fontSize: '12px', background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--border)', borderRadius: '7px', cursor: 'pointer', fontFamily: 'inherit' }}
-                >
-                  Annuler
-                </button>
-                <button
-                  onClick={handleBlockConfirm}
-                  style={{ padding: '5px 12px', fontSize: '12px', fontWeight: 600, background: 'var(--danger)', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontFamily: 'inherit' }}
-                >
-                  Confirmer le blocage
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-        </div>
-        {/* ─── Colonne droite ─── */}
-        <div style={s.rightColumn}>
-
-      {/* Séjours */}
-      <div style={s.section} className="fade-up">
-        <div style={s.sectionHeader}>
-          <div style={s.sectionTitle}>
-            <CalendarBlank size={16} color="var(--text-3)" />
-            Séjours ({sejours.length})
-          </div>
-          <button onClick={openAddSejour} className="btn-primary" style={{ padding: '7px 14px', fontSize: '13px' }}>
-            <Plus size={14} weight="bold" />
-            Ajouter
-          </button>
-        </div>
-
-        {sejours.length === 0 && (
-          <p style={{ ...s.notesText, textAlign: 'center', padding: '24px 0' }}>
-            <em style={{ color: 'var(--text-muted)' }}>Aucun séjour enregistré.</em>
-          </p>
-        )}
-
-        <div style={s.sejourList}>
-          {sejours.map(sj => {
-            const ct = CONTRAT_LABELS[sj.contrat_statut]
-            const n = nights(sj.date_arrivee, sj.date_depart)
-            const isExpanded = expandedSejourId === sj.id
-            const cl = checklistData[sj.id]
-            const phases = getChecklistPhases(sj.contrat_plateforme)
-            const phaseKeys = phases.flatMap(p => p.items).map(it => it.key)
-            const clTotal = phaseKeys.length
-            const doneCount = cl ? phaseKeys.filter(k => cl.items[k]).length : 0
-            const pct = cl && clTotal > 0 ? Math.round((doneCount / clTotal) * 100) : 0
-            // Détermine le pays du logement de ce séjour (pour l'alerte voyageur étranger)
-            const sejourLogement = sj.logement ? logements.find(l => l.nom === sj.logement) : undefined
-            const sejourLogementPays = sejourLogement?.pays ?? 'FR'
-            const isCancelled = !!sj.annule_at
-
-            return (
-              <div key={sj.id}>
-              <div style={{ ...s.sejourCard, ...(isCancelled ? { opacity: 0.75 } : {}) }} className="jm-sejour-row">
-                {/* Ligne 1 : dates, nuits, état, menu */}
-                <div style={s.sejourTop}>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ ...s.sejourDates, ...(isCancelled ? { textDecoration: 'line-through' } : {}) }}>
-                      {formatDate(sj.date_arrivee)} <span style={{ color: 'var(--text-3)', fontWeight: 400 }}>au</span> {formatDate(sj.date_depart)}
-                    </div>
-                    <div style={s.sejourMeta}>
-                      <span style={s.nightsBadge}>{n} nuit{n > 1 ? 's' : ''}</span>
-                      {sj.logement && <span style={s.metaChip}><House size={12} weight="fill" /> {sj.logement}</span>}
-                      {sj.montant != null && <span style={s.metaChip}><CurrencyEur size={12} /> {sj.montant.toLocaleString('fr-FR')} €</span>}
-                      {isCancelled ? (
-                        <span style={{ ...s.metaChip, color: 'var(--danger)', background: 'color-mix(in srgb, var(--danger) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)' }}>
-                          <Prohibit size={12} /> Annulé le {formatDate(sj.annule_at!.slice(0, 10))}
-                        </span>
-                      ) : (
-                        <span style={{ ...s.metaChip, color: ct.color, background: ct.bg }}>
-                          <Seal size={12} weight="fill" />
-                          {sj.contrat_plateforme && PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]
-                            ? `Contrat ${PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey].label}`
-                            : `Contrat : ${ct.label.toLowerCase()}`}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div style={{ position: 'relative', flexShrink: 0 }} data-sejour-menu>
-                    <button
-                      type="button"
-                      onClick={() => setMenuSejourId(menuSejourId === sj.id ? null : sj.id)}
-                      style={s.kebab}
-                      aria-label="Autres actions du séjour"
-                      aria-expanded={menuSejourId === sj.id}
-                    >
-                      <DotsThreeVertical size={18} weight="bold" />
-                    </button>
-                    {menuSejourId === sj.id && (
-                      <div style={s.kebabMenu} role="menu">
-                        {isCancelled ? (
-                          <button type="button" role="menuitem" style={s.kebabItem} onClick={() => { setMenuSejourId(null); handleRestoreSejour(sj.id) }}>
-                            <ArrowCounterClockwise size={15} /> Rétablir le séjour
-                          </button>
-                        ) : (
-                          <>
-                            <button type="button" role="menuitem" style={s.kebabItem} onClick={() => { setMenuSejourId(null); openEditSejour(sj) }}>
-                              <Pencil size={15} /> Modifier le séjour
-                            </button>
-                            <button type="button" role="menuitem" style={{ ...s.kebabItem, color: 'var(--ton-ambre-fonce)' }} onClick={() => { setMenuSejourId(null); handleCancelSejour(sj.id) }}>
-                              <Prohibit size={15} /> Annuler le séjour (garde l&apos;historique)
-                            </button>
-                          </>
-                        )}
-                        <button type="button" role="menuitem" style={{ ...s.kebabItem, color: 'var(--danger)' }} onClick={() => { setMenuSejourId(null); handleDeleteSejour(sj.id) }}>
-                          <Trash size={15} /> Supprimer définitivement
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Ligne 2 : actions, regroupées par usage */}
-                {isCancelled ? (
-                  <div style={s.sejourActions}>
-                    <button onClick={() => handleRestoreSejour(sj.id)} style={s.actPrimary} title="Rétablir ce séjour (il réintègre le calendrier, le CA et les déclarations)">
-                      <ArrowCounterClockwise size={14} weight="bold" /> Rétablir
-                    </button>
-                  </div>
-                ) : (
-                  <div style={s.sejourActions}>
-                    <div style={s.actGroup}>
-                      {sj.contrat_plateforme ? (
-                        <span style={s.platformNote}>
-                          <Lock size={13} /> Contrat et paiement gérés par {PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}
-                        </span>
-                      ) : isDecouverte ? (
-                        <Link href="/dashboard/abonnement#offre-standard" style={{ ...s.actSecondary, textDecoration: 'none' }} title="Contrats disponibles en Standard">
-                          <Lock size={14} /> Contrat en Standard
-                        </Link>
-                      ) : (
-                        <>
-                          <button
-                            onClick={() => handleContractClick(sj)}
-                            style={s.actPrimary}
-                            disabled={contractLoading === sj.id}
-                          >
-                            <FileText size={14} weight="fill" />
-                            {contractLoading === sj.id ? '…' : sj.contrat_statut === 'nouveau' ? 'Créer le contrat' : 'Voir le contrat'}
-                          </button>
-                          {sj.contrat_statut === 'signe' && (
-                            <>
-                              <button onClick={() => openDepositModal(sj.id)} disabled={depositLoading === sj.id} style={s.actSecondary}>
-                                <CreditCard size={14} /> {depositLoading === sj.id ? '…' : 'Loyer et caution'}
-                              </button>
-                              <button onClick={() => setInvoiceSejour(sj)} style={s.actSecondary}>
-                                <Receipt size={14} /> Facture
-                              </button>
-                              {sj.contrat_lien && (
-                                <button
-                                  onClick={() => {
-                                    // Le PrintButton sur /sign/[token] détecte ?print=1
-                                    const sep = sj.contrat_lien!.includes('?') ? '&' : '?'
-                                    window.open(sj.contrat_lien + sep + 'print=1', '_blank', 'noopener,noreferrer')
-                                  }}
-                                  style={s.actSecondary}
-                                  title="Télécharger le contrat signé en PDF"
-                                >
-                                  <DownloadSimple size={14} /> PDF
-                                </button>
-                              )}
-                            </>
-                          )}
-                        </>
-                      )}
-                    </div>
-                    <div style={s.actGroup}>
-                      <button
-                        onClick={() => toggleChecklist(sj.id)}
-                        disabled={checklistLoading === sj.id}
-                        style={{ ...s.actGhost, ...(isExpanded ? s.actGhostOn : {}) }}
-                        aria-expanded={isExpanded}
-                      >
-                        <ListChecks size={14} />
-                        {checklistLoading === sj.id ? '…' : cl ? `Checklist ${doneCount}/${clTotal}` : 'Checklist'}
-                      </button>
-                      {(() => {
-                        const incExpanded = expandedIncidentsSejourId === sj.id
-                        const counts = incidentCounts[sj.id]
-                        const hasOpen = (counts?.open ?? 0) > 0
-                        const total = counts?.total ?? 0
-                        return (
-                          <button
-                            onClick={() => setExpandedIncidentsSejourId(incExpanded ? null : sj.id)}
-                            style={{
-                              ...s.actGhost,
-                              ...(incExpanded ? s.actGhostOn : {}),
-                              ...(hasOpen ? { color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)' } : {}),
-                            }}
-                            aria-expanded={incExpanded}
-                          >
-                            <Bandaids size={14} />
-                            {total > 0 ? `Incidents · ${total}` : 'Incidents'}
-                          </button>
-                        )
-                      })()}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Alerte légale voyageur étranger (SIBA PT, fiche police FR, etc.)
-                  — pas pour un séjour annulé : plus rien à déclarer. */}
-              {!isCancelled && declarationStatutBySejour[sj.id] !== 'ignoree' && (
-                <ForeignGuestAlert
-                  logementPays={sejourLogementPays}
-                  voyageurNationalite={voyageur.nationalite}
-                  dateArrivee={sj.date_arrivee}
-                  voyageurNom={`${voyageur.prenom} ${voyageur.nom}`}
-                  declared={declarationStatutBySejour[sj.id] === 'faite'}
-                />
-              )}
-
-              {/* ── Checklist panel ────────────────────────────── */}
-              {isExpanded && (
-                <div style={s.clPanel}>
-                  {cl === undefined ? (
-                    <p style={s.clEmpty}>Chargement…</p>
-                  ) : (() => {
-                    const barColor = pct === 100 ? 'var(--accent-text)' : pct >= 50 ? '#B7791F' : 'var(--danger-text)'
-                    return (
-                      <>
-                        {/* Progress bar */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                          <div style={{ flex: 1, height: '5px', background: 'var(--border)', borderRadius: '10px', overflow: 'hidden' }}>
-                            <div style={{ height: '100%', width: `${pct}%`, background: barColor, borderRadius: '10px', transition: 'width 0.3s' }} />
-                          </div>
-                          <span style={{ fontSize: '12px', fontWeight: 600, color: barColor, whiteSpace: 'nowrap' }}>
-                            {doneCount}/{clTotal} complétés
-                          </span>
-                        </div>
-
-                        {/* Phases */}
-                        {phases.map(phase => {
-                          const phaseDone = phase.items.filter(it => cl.items[it.key]).length
-                          return (
-                            <div key={phase.label} style={{ marginBottom: '14px' }}>
-                              <div style={s.clPhaseLabel}>
-                                {phase.label}
-                                <span style={{ ...s.clPhaseBadge, color: phaseDone === phase.items.length ? 'var(--accent-text)' : 'var(--text-muted)' }}>
-                                  {phaseDone}/{phase.items.length}
-                                </span>
-                              </div>
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                                {phase.items.map(it => {
-                                  const checked = !!cl.items[it.key]
-                                  return (
-                                    <button
-                                      key={it.key}
-                                      onClick={() => handleChecklistToggle(sj.id, cl.contractId, it.key, !checked)}
-                                      style={{ ...s.clItem, ...(checked ? s.clItemDone : {}) }}
-                                    >
-                                      {checked
-                                        ? <CheckSquare size={15} color="var(--accent-text)" weight="fill" style={{ flexShrink: 0 }} />
-                                        : <Square size={15} color="var(--text-muted)" style={{ flexShrink: 0 }} />}
-                                      <span style={{ textDecoration: checked ? 'line-through' : 'none', color: checked ? 'var(--text-muted)' : 'var(--text-2)' }}>
-                                        {it.label}
-                                      </span>
-                                    </button>
-                                  )
-                                })}
-                              </div>
-                            </div>
-                          )
-                        })}
-                      </>
-                    )
-                  })()}
-                </div>
-              )}
-
-              {/* ── Incidents panel ────────────────────────────── */}
-              <IncidentsPanel
-                sejourId={sj.id}
-                voyageurId={voyageur.id}
-                open={expandedIncidentsSejourId === sj.id}
-                onCountChange={(open, total) => {
-                  setIncidentCounts(prev => ({ ...prev, [sj.id]: { open, total } }))
-                }}
-              />
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* ── Timeline ── */}
-      {timeline.length > 0 && (
-        <div style={s.section} className="fade-up">
-          <div style={s.sectionHeader}>
-            <div style={s.sectionTitle}>
-              <ClockCounterClockwise size={16} color="var(--accent-text)" />
-              Historique
-            </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '0' }}>
-            {timeline.map((ev, i) => {
-              const opacity = 1
-              const accent = ev.tone === 'past' ? 'var(--text-3)' : 'var(--accent-text)'
+      <div className={`jf-co${autres.length ? '' : ' nw'}`}>
+        {autres.length > 0 && (
+          <div><section className="jr-c">
+            <div className="jf-hh" style={{ marginBottom: 8 }}><h2>{courant ? 'Ses autres séjours' : 'Ses séjours'}</h2></div>
+            {autres.map(sj => {
+              const n = nights(sj.date_arrivee, sj.date_depart), b = suivi.bilans?.[sj.id]
               return (
-                <div key={i} style={{ display: 'flex', gap: '12px', opacity, padding: '8px 0', borderBottom: i < timeline.length - 1 ? '1px dashed var(--border)' : 'none' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: '4px', flexShrink: 0, position: 'relative' as const }}>
-                    <span style={{ width: 28, height: 28, borderRadius: 9, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: ev.tone === 'past' ? 'var(--bg-2)' : 'var(--accent-bg)', color: ev.icon === 'annule' ? 'var(--danger)' : ev.tone === 'past' ? 'var(--text-3)' : 'var(--accent-text)' }}>
-                      {ev.icon === 'annule' ? <Prohibit size={15} /> : ev.icon === 'signe' ? <PenNib size={15} /> : ev.icon === 'envoye' ? <PaperPlaneTilt size={15} /> : ev.icon === 'arrivee' ? <SignIn size={15} /> : ev.icon === 'depart' ? <SignOut size={15} /> : <UserPlus size={15} />}
+                <div key={sj.id} className={`jf-sj${sj.annule_at ? ' off' : ''}`}>
+                  <div className="l">
+                    <span className="jc-dt"><b>{Number(sj.date_arrivee.slice(8, 10))}</b>{frDate(sj.date_arrivee, { month: 'short' })}</span>
+                    <div style={{ minWidth: 0 }}><strong style={{ fontWeight: 600, overflowWrap: 'anywhere', textDecoration: sj.annule_at ? 'line-through' : undefined }}>{sj.logement || 'Logement non précisé'}</strong>
+                      <small>{[`${n} nuit${n > 1 ? 's' : ''}`, `${sj.date_arrivee.slice(0, 4)}`, sj.annule_at ? `annulé le ${jourLong(sj.annule_at.slice(0, 10))}` : sj.date_arrivee > todayISO ? 'à venir' : '', b ? AVIS_LABEL[b.avis].toLowerCase() : '',
+                        sj.annule_at ? '' : sj.contrat_plateforme ? `contrat ${PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label ?? 'plateforme'}` : { signe: 'contrat signé', en_attente: 'contrat en attente', non_requis: 'contrat non requis', nouveau: '' }[sj.contrat_statut]].filter(Boolean).join(' · ')}</small></div>
+                    <span className="m">{sj.montant != null ? euros(sj.montant) : ''}</span>
+                    <span style={{ position: 'relative' }} data-sejour-menu>
+                      <button type="button" className="jc-rb" onClick={() => setMenuSejourId(menuSejourId === sj.id ? null : sj.id)} aria-label="Autres actions du séjour" aria-expanded={menuSejourId === sj.id}><DotsThree size={18} weight="bold" /></button>
+                      {menuSejourId === sj.id && <div className="jc-pop" style={{ width: 250 }} onClick={() => setMenuSejourId(null)}>
+                        {!sj.annule_at && <button type="button" className="jc-mi" onClick={() => openEditSejour(sj)}><Pencil size={15} />Modifier le séjour</button>}
+                        {!sj.annule_at && <button type="button" className="jc-mi" onClick={() => handleCancelSejour(sj.id)}><Prohibit size={15} />Annuler (garde l&apos;historique)</button>}
+                        <button type="button" className="jc-mi del" onClick={() => handleDeleteSejour(sj.id)}><Trash size={15} />Supprimer définitivement</button>
+                      </div>}
                     </span>
                   </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '11px', fontWeight: 600, color: accent, letterSpacing: '0.3px', textTransform: 'uppercase' as const, marginBottom: '2px' }}>
-                      {formatDate(ev.date)}
-                    </div>
-                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 500 }}>{ev.label}</div>
-                    {ev.subtitle && (
-                      <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '1px' }}>{ev.subtitle}</div>
-                    )}
-                  </div>
+                  <div className="a">{sj.annule_at ? <button type="button" className="jc-lnk" onClick={() => handleRestoreSejour(sj.id)}><ArrowCounterClockwise size={14} />Rétablir</button>
+                    : <>{contratActions(sj, 'jc-lnk')}{checklistBtn(sj, 'jc-lnk')}{incidentsBtn(sj, 'jc-lnk')}</>}</div>
+                  {!sj.annule_at && sousSejour(sj)}
+                  {alerteDeclaration(sj)}
                 </div>
               )
             })}
+          </section></div>
+        )}
+        <div>
+          <section className="jr-c jf-pi">
+            <div className="jc-lab"><span><PushPin size={15} />Ta note</span>{!editingNotes && <button type="button" className="jc-lnk" onClick={() => setEditingNotes(true)}>{notes ? 'Modifier' : 'Écrire'}</button>}</div>
+            {editingNotes ? <>
+              <textarea className="jf-ta" style={{ margin: '10px 0', minHeight: 110 }} rows={4} autoFocus aria-label="Ta note" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Arrive tard, a un chien, préfère le lit double…" />
+              <div className="jf-w"><button type="button" className="jc-cta g" disabled={isPending} onClick={saveNotes}>Enregistrer</button><button type="button" className="jc-lnk" onClick={() => { setNotes(voyageur.notes ?? ''); setEditingNotes(false) }}>Annuler</button></div>
+            </> : <><p>{notes || `Ce que tu veux te rappeler de ${prenom}.`}</p><div className="sm">Rappelée la veille de son arrivée. Visible par toi seul.</div></>}
+            <div className="et">{tags.map(t => <span key={t}>{t}<button type="button" aria-label={`Retirer l'étiquette ${t}`} onClick={() => handleRemoveTag(t)}><X size={11} weight="bold" /></button></span>)}
+              {ajoutTag ? <input autoFocus aria-label="Nouvelle étiquette" placeholder="Famille, Vélo…" value={tagInput} onChange={e => setTagInput(e.target.value)} onBlur={() => { handleAddTag(tagInput); setTagInput(''); setAjoutTag(false) }}
+                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleAddTag(tagInput) } if (e.key === 'Escape') { setTagInput(''); setAjoutTag(false) } }} />
+                : <button type="button" className="jc-lnk" style={{ fontSize: 12.5 }} onClick={() => setAjoutTag(true)}>+ étiquette</button>}</div>
+          </section>
+
+          <section className="jr-c">
+            <div className="jc-lab">Repères</div>
+            <div className={`jf-vi${isFlagged ? ' ko' : email || tel ? '' : ' no'}`}>{isFlagged ? <Warning size={18} weight="fill" /> : email || tel ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}
+              <span className="jc-x">{isFlagged ? "Signalé par d'autres hôtes" : email || tel ? 'Aucun signalement par un hôte' : <>Signalements non vérifiables<small>il faut un e-mail ou un téléphone</small></>}</span>
+              {isFlagged ? <Link prefetch={false} className="jc-lnk" href={lienSecurite}>Voir</Link> : !email && !tel && <button type="button" className="jc-lnk" onClick={() => setEditing(true)}>Ajouter</button>}</div>
+            <div className={`jf-vi${idVerifie ? '' : ' no'}`}>{idVerifie ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}<span className="jc-x">{idVerifie ? "Pièce d'identité vérifiée" : "Pièce d'identité à vérifier"}</span>
+              <button type="button" className="jc-lnk" onClick={() => { setIdVerifie(!idVerifie); persistField({ id_verifie: !idVerifie }, () => setIdVerifie(idVerifie)) }}>{idVerifie ? 'Annuler' : "C'est fait"}</button></div>
+            {idVerifie && <div style={{ padding: '0 0 10px 28px' }}>
+              <div className="jf-w" style={{ gap: 5 }}>{(['cni', 'passeport', 'permis', 'autre'] as const).map(t => <button type="button" key={t} className={`jc-chip${idType === t ? ' on' : ''}`} aria-pressed={idType === t} onClick={() => { setIdType(t); persistField({ id_type: t }) }}>{{ cni: 'CNI', passeport: 'Passeport', permis: 'Permis', autre: 'Autre' }[t]}</button>)}</div>
+              <input className="jf-url" value={idUrl} onChange={e => setIdUrl(e.target.value)} onBlur={saveIdVerification} placeholder="Lien vers la pièce (facultatif)" aria-label="Lien vers la pièce d'identité" /></div>}
+            <div className={`jf-vi${voyageur.checkin_completed_at ? '' : ' no'}`}>{voyageur.checkin_completed_at ? <CheckCircle size={18} weight="fill" /> : <Circle size={18} />}<span className="jc-x">{voyageur.checkin_completed_at ? "Lien d'arrivée rempli" : voyageur.checkin_sent_at ? "Lien d'arrivée en attente" : "Lien d'arrivée pas encore envoyé"}</span></div>
+            {hasSignedContract && <div className="jf-vi"><CheckCircle size={18} weight="fill" /><span className="jc-x">Contrat signé</span></div>}
+            <label className="jf-vi"><MapPin size={18} /><span className="jc-x">D&apos;où vient ce voyageur</span>
+              <select ref={sourceRef} value={source ?? ''} onChange={e => handleSourceChange(e.target.value || null)}><option value="">À préciser</option>{Object.entries(SOURCE_LABELS).map(([k, d]) => <option key={k} value={k}>{d.label}</option>)}</select></label>
+            <div className="jf-vi"><Star size={18} /><span className="jc-x">Tes étoiles</span><span className="jf-st">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} className={(notePrivee ?? 0) >= n ? 'on' : ''} aria-label={`${n} étoile${n > 1 ? 's' : ''}`} aria-pressed={notePrivee === n} onClick={() => handleNotePriveeChange(notePrivee === n ? null : n)}><Star size={18} weight={(notePrivee ?? 0) >= n ? 'fill' : 'regular'} /></button>)}</span></div>
+            <div className="jf-vi no"><UserPlus size={18} /><span className="jc-x">Ajouté le {jourLong(voyageur.created_at.slice(0, 10))}</span>{!courant && <button type="button" className="jc-lnk" onClick={() => setHisto(h => !h)}>Historique</button>}</div>
+            {!courant && histo && historique}
+          </section>
+        </div>
+      </div>
+
+      <div className="jf-end"><button type="button" className="jc-lnk del" onClick={() => void supprimer()}><Trash size={14} />Supprimer ce voyageur</button></div>
+
+      {editing && <VoyageurForm target={{ ...voyageur, tags: voyageur.tags ?? null, source, bloque, nationalite, checkin_expected_count: voyageur.checkin_expected_count ?? null, updated_at: '', sejours: [], motifs: [] }} onClose={() => setEditing(false)} />}
+
+      {showBlockDialog && (
+        <div style={s.overlay} onClick={() => setShowBlockDialog(false)}>
+          <div style={s.modalBox} role="dialog" aria-modal="true" aria-label={`Bloquer ${nomComplet}`} onClick={e => e.stopPropagation()}>
+            <div style={s.modalHeader}><h3 style={{ ...s.modalTitle, margin: 0 }}>Bloquer {nomComplet} ?</h3><button type="button" className="jc-rb" onClick={() => setShowBlockDialog(false)} aria-label="Fermer"><X size={16} weight="bold" /></button></div>
+            <div style={s.form}><p style={{ margin: 0, color: 'var(--text-2)' }}>Son historique reste, et la fiche est marquée « Bloqué » dans ton carnet. Tu peux débloquer à tout moment.</p>
+              <label className="jc-f">Motif (facultatif)<textarea className="jf-ta" style={{ minHeight: 80 }} rows={2} value={bloqueMotif} onChange={e => setBloqueMotif(e.target.value)} placeholder="Dégradation, fraude, bruit…" /></label>
+              <div style={s.formActions}><button type="button" className="jc-cta l" onClick={() => { setShowBlockDialog(false); setBloqueMotif('') }}>Annuler</button><button type="button" className="jc-cta" style={{ background: 'var(--danger)', color: '#fff' }} onClick={handleBlockConfirm}>Bloquer</button></div></div>
           </div>
         </div>
       )}
-
-        </div>
-      </div>
 
       {/* Report / Testimony modal */}
       {reportModal && (
@@ -2703,129 +1686,6 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { padding: '20px var(--dash-page-px) 48px', width: '100%' },
-  layoutGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr) minmax(300px, 400px)',
-    gap: '20px',
-    alignItems: 'flex-start',
-  },
-  leftColumn: {
-    display: 'flex', flexDirection: 'column' as const, gap: '16px', minWidth: 0, order: 2,
-  },
-  rightColumn: {
-    display: 'flex', flexDirection: 'column' as const, gap: '16px',
-    minWidth: 0, order: 1,
-  },
-
-  // Stats voyageur
-  voyageurStats: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-    gap: '8px',
-    marginTop: '12px',
-    width: '100%',
-  },
-  voyageurStat: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: '10px', padding: '10px 12px',
-    display: 'flex', flexDirection: 'column' as const, gap: '2px',
-  },
-  voyageurStatLabel: {
-    fontSize: '10px', fontWeight: 600, letterSpacing: '0.4px',
-    textTransform: 'uppercase' as const, color: 'var(--text-muted)',
-  },
-  voyageurStatValue: {
-    fontFamily: 'var(--font-fraunces), serif',
-    fontSize: '17px', fontWeight: 500, color: 'var(--text)',
-    lineHeight: 1.2,
-  },
-  statutBadge: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    fontSize: '11px', fontWeight: 700, letterSpacing: '0.4px',
-    textTransform: 'uppercase' as const,
-    padding: '4px 10px', borderRadius: '100px', border: '1px solid',
-  },
-  backBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px',
-    background: 'none', border: 'none', cursor: 'pointer',
-    fontSize: '13px', color: 'var(--text-3)', marginBottom: '20px',
-    padding: '6px 0', transition: 'color 0.15s',
-  },
-  flagBanner: {
-    display: 'flex', alignItems: 'flex-start', gap: '12px',
-    background: 'color-mix(in srgb, var(--danger) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
-    borderRadius: '12px', padding: '14px 18px',
-    fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.6,
-    marginBottom: '20px',
-  },
-  profileCard: {
-    display: 'flex', flexWrap: 'wrap' as const, alignItems: 'flex-start', gap: '18px 22px',
-    padding: 'clamp(18px,2.6vw,28px)', borderRadius: '20px', marginBottom: '20px',
-    background: 'linear-gradient(135deg, var(--accent-bg) 0%, rgba(99,214,131,0.10) 55%, rgba(255,213,107,0.14) 100%)',
-    border: '1px solid var(--accent-border)',
-  },
-  bigAvatar: {
-    width: '68px', height: '68px', borderRadius: '50%', flexShrink: 0,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-  },
-  bigAvatarText: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: '28px', fontWeight: 600, color: '#fff',
-  },
-  profileInfo: { flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column' as const, alignItems: 'flex-start', gap: '8px' },
-  profileNameRow: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' as const, justifyContent: 'flex-start' },
-  profileName: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(24px,2.6vw,32px)', letterSpacing: '-0.4px',
-    fontWeight: 400, color: 'var(--text)', margin: 0,
-  },
-  profileEditForm: { display: 'flex', flexDirection: 'column' as const, gap: '12px', width: '100%' },
-  profileEditRow: { display: 'flex', gap: '12px', flexWrap: 'wrap' as const },
-  contactList: { display: 'flex', flexWrap: 'wrap' as const, gap: '14px', justifyContent: 'flex-start' },
-  contactItem: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px',
-    fontSize: '13px', color: 'var(--text-2)', textDecoration: 'none',
-  },
-  addFieldBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px',
-    background: 'none', border: '1px dashed var(--border)',
-    borderRadius: '8px', padding: '4px 10px',
-    fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer',
-    transition: 'all 0.15s',
-  },
-  since: { fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' },
-
-  section: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 'var(--r-xl, 18px)', padding: 'clamp(16px, 2.2vw, 22px)', marginBottom: '16px',
-  },
-  sectionHeader: {
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    marginBottom: '14px',
-  },
-  sectionTitle: {
-    display: 'flex', alignItems: 'center', gap: '8px',
-    fontFamily: 'var(--font-fraunces), serif', fontSize: '17px', fontWeight: 500, color: 'var(--text)',
-  },
-  editBtn: {
-    display: 'flex', alignItems: 'center', gap: '5px',
-    background: 'none', border: 'none', cursor: 'pointer',
-    fontSize: '12px', color: 'var(--text-muted)',
-  },
-  reportBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    background: 'color-mix(in srgb, var(--danger) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
-    borderRadius: '8px', padding: '4px 10px',
-    fontSize: '12px', color: 'var(--danger)', cursor: 'pointer',
-    transition: 'all 0.15s',
-  },
-  testimonyBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    background: 'var(--accent-bg)', border: '1px solid color-mix(in srgb, var(--accent-text) 20%, transparent)',
-    borderRadius: '8px', padding: '4px 10px',
-    fontSize: '12px', color: 'var(--accent-text)', cursor: 'pointer',
-    transition: 'all 0.15s',
-  },
-  notesText: { fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7, margin: 0 },
   notesTextarea: {
     width: '100%', boxSizing: 'border-box',
     background: 'var(--bg)', border: '1px solid var(--border)',
@@ -2833,126 +1693,6 @@ const s: Record<string, React.CSSProperties> = {
     fontSize: '14px', color: 'var(--text)',
     fontFamily: 'inherit', resize: 'vertical',
   },
-
-  sejourList: { display: 'flex', flexDirection: 'column', gap: 'var(--s-3)' },
-  sejourCard: {
-    display: 'flex', flexDirection: 'column', gap: '12px',
-    background: 'var(--bg)', border: '1px solid var(--border)',
-    borderRadius: '16px', padding: '14px 16px',
-  },
-  sejourTop: { display: 'flex', alignItems: 'flex-start', gap: '12px' },
-  sejourActions: {
-    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px',
-    paddingTop: '12px', borderTop: '1px solid var(--border)',
-  },
-  actGroup: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' },
-  actPrimary: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 13px', borderRadius: '10px',
-    background: 'var(--accent-text)', color: 'var(--bg)', border: '1px solid var(--accent-text)',
-    fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
-  },
-  actSecondary: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '10px',
-    background: 'var(--surface)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)',
-    fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
-  },
-  actGhost: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 11px', borderRadius: '10px',
-    background: 'transparent', color: 'var(--text-2)', border: '1px solid var(--border)',
-    fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
-  },
-  actGhostOn: { background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
-  platformNote: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: 'var(--text-3)' },
-  kebab: {
-    width: '34px', height: '34px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--surface)',
-    color: 'var(--text-2)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-  },
-  kebabMenu: {
-    position: 'absolute', right: 0, top: 'calc(100% + 6px)', zIndex: 30, minWidth: '250px',
-    background: 'var(--bg-2)', border: '1px solid var(--border-2)', borderRadius: '12px',
-    boxShadow: '0 12px 32px rgba(0,0,0,0.16)', padding: '6px', display: 'flex', flexDirection: 'column',
-  },
-  kebabItem: {
-    display: 'flex', alignItems: 'center', gap: '9px', padding: '10px 10px', borderRadius: '8px', border: 'none',
-    background: 'transparent', color: 'var(--text)', fontSize: '13.5px', fontWeight: 500, cursor: 'pointer',
-    fontFamily: 'inherit', textAlign: 'left',
-  },
-  sejourLeft: { flex: '1 1 260px', minWidth: 0 },
-  sejourDates: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: '17px', fontWeight: 500, color: 'var(--text)',
-    marginBottom: '8px', letterSpacing: '-0.2px',
-  },
-  nightsBadge: {
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-    borderRadius: 'var(--r-pill)', padding: '2px 9px',
-    fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--accent-text)',
-    whiteSpace: 'nowrap', flexShrink: 0,
-  },
-  sejourMeta: { display: 'flex', flexWrap: 'wrap', gap: 'var(--s-2)' },
-  metaChip: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 'var(--r-pill)', padding: '3px 10px',
-    fontSize: 'var(--t-xs)', color: 'var(--text-2)',
-    transition: 'background var(--d-base) var(--ease-smooth)',
-  },
-  sejourActionBtn: {
-    background: 'transparent', border: '1px solid var(--border)', cursor: 'pointer',
-    color: 'var(--text-muted)', padding: '6px', borderRadius: 'var(--r-sm)',
-    transition: 'background var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring)',
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-  },
-  contractBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-    borderRadius: 'var(--r-sm)', padding: '6px 12px',
-    fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--accent-text)',
-    cursor: 'pointer',
-    transition: 'background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring)',
-    flexShrink: 0,
-  },
-  depositBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-    borderRadius: 'var(--r-sm)', padding: '6px 12px',
-    fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--accent-text)',
-    cursor: 'pointer',
-    transition: 'background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring)',
-    flexShrink: 0,
-  },
-  checklistBtn: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px',
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-    borderRadius: 'var(--r-sm)', padding: '6px 12px',
-    fontSize: 'var(--t-xs)', fontWeight: 600, color: 'var(--text-muted)',
-    cursor: 'pointer',
-    transition: 'background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-spring)',
-    flexShrink: 0,
-  },
-  checklistBtnActive: {
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-text)', color: 'var(--accent-text)',
-  },
-  clPanel: {
-    margin: '0 0 8px 0', padding: '18px 20px',
-    background: 'rgba(0,76,63,0.06)', border: '1px solid color-mix(in srgb, var(--accent-text) 12%, transparent)',
-    borderTop: 'none', borderRadius: '0 0 12px 12px',
-  },
-  clEmpty: { fontSize: '13px', color: 'var(--text-muted)', margin: 0, fontStyle: 'italic' },
-  clPhaseLabel: {
-    fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' as const,
-    color: 'var(--text-3)', marginBottom: '6px',
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-  },
-  clPhaseBadge: { fontSize: '10px', fontWeight: 600 },
-  clItem: {
-    display: 'flex', alignItems: 'center', gap: '9px', width: '100%',
-    background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' as const,
-    padding: '5px 6px', borderRadius: '7px', transition: 'background 0.12s',
-    fontSize: '13px',
-  },
-  clItemDone: { background: 'color-mix(in srgb, var(--accent-text) 6%, transparent)' },
-
-  /* Modal */
   overlay: {
     position: 'fixed', inset: 0, zIndex: 300,
     background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(6px)',
@@ -2974,8 +1714,8 @@ const s: Record<string, React.CSSProperties> = {
   },
   modalClose: { background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-3)', padding: '4px' },
   form: { padding: '20px 24px 24px', display: 'flex', flexDirection: 'column', gap: '16px' },
-  formRow: { display: 'flex', gap: '14px' },
-  field: { flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' },
+  formRow: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '14px' },
+  field: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px' },
   label: { fontSize: '12px', fontWeight: 500, color: 'var(--text-2)' },
   inputWrap: {
     display: 'flex', alignItems: 'center', gap: '10px',
