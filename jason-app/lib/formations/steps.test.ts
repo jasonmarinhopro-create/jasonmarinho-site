@@ -20,6 +20,14 @@ describe('lessonSteps', () => {
     const s = lessonSteps(parseLesson('Intro.\n## A\nx\n## B\ny'))
     expect(s.map(stepLabel)).toEqual(['Introduction', 'A', 'B'])
   })
+  it('écran trop long : coupé aux sous-titres, longues listes en paquets', () => {
+    const long = 'Une phrase assez longue pour remplir la page. '.repeat(18)
+    const s = lessonSteps(parseLesson(`## Un\n${long}\n\n### Sous\n${long}`))
+    expect(s.map(stepLabel)).toEqual(['Un', 'Sous'])
+    const cartes = Array.from({ length: 8 }, (_, i) => `**${i + 1}. Champ**\n${long.slice(0, 200)}`).join('\n\n')
+    const c = lessonSteps(parseLesson(`## Les champs\n${cartes}`))
+    expect(c.map(stepLabel)).toEqual(['Les champs', 'Les champs (suite)'])
+  })
   it('titre sans contenu ignoré', () => {
     const s = lessonSteps(parseLesson('## Vide\n## Plein\ntexte'))
     expect(s.map(stepLabel)).toEqual(['Plein'])

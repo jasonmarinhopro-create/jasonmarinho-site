@@ -130,7 +130,7 @@ Avant de te lancer, liste 10 propriétaires que tu pourrais contacter dans ton s
 :::
 
 ## Exercice
-**Exercice pratique :** Réponds aux 4 questions de la slide 5. Par écrit, pas dans ta tête. Les points faibles identifiés maintenant coûtent moins cher à corriger qu'une fois l'activité lancée.
+**Exercice pratique :** Réponds aux 4 questions de cette leçon. Par écrit, pas dans ta tête. Les points faibles identifiés maintenant coûtent moins cher à corriger qu'une fois l'activité lancée.
 
 :::quiz
 ? Comment une conciergerie gagne-t-elle de l'argent ?
@@ -191,7 +191,7 @@ Villes moyennes avec flux pro ET touristique.
 → Repère les annonces Airbnb bien notées
   dans ta zone (ce sont tes cibles)
 → Les propriétaires qui gèrent tout seuls
-  sont tes prospects les plus qualifiés
+  sont les propriétaires les plus intéressés
 
 ÉTAPE 3, Vérifier la concurrence
 → Combien de conciergeries existent
@@ -372,7 +372,7 @@ Quel que soit ton statut :
 DÉMARRAGE MINIMAL (micro-entreprise)
 → Immatriculation : gratuit
 → RC Pro : 200-300€/an
-→ Contrat de gestion (template juridique) : 150-300€
+→ Contrat de gestion (modèle juridique) : 150-300€
 → Communication de base : 200-500€
 → Outils numériques : 0-100€/mois
 TOTAL : ~700 à 1 200€ la première année
@@ -534,7 +534,7 @@ Ce qu'il doit contenir :
 → Responsabilités de chaque partie
 → Conditions en cas de dommages
 
-Ne jamais utiliser un template trouvé
+Ne jamais utiliser un modèle trouvé
 en ligne sans vérification juridique.
 Un mauvais contrat coûte très cher
 en cas de litige.
@@ -591,7 +591,7 @@ bouton: Ouvrir les contrats
 :::
 
 ## Les services d'une conciergerie : de base à premium
-SERVICES CORE (indispensables)
+SERVICES DE BASE (indispensables)
 → Création et optimisation des annonces
 → Gestion du calendrier et des réservations
 → Communication voyageurs (messages, urgences)
@@ -607,10 +607,10 @@ SERVICES INTERMÉDIAIRES
 → Approvisionnement en consommables
 
 SERVICES PREMIUM
-→ Décoration et home staging
+→ Décoration et mise en scène
 → Accueil personnalisé du voyageur
 → Services concierge voyageur (transferts, resto...)
-→ Reporting mensuel détaillé pour le propriétaire
+→ Bilan mensuel détaillé pour le propriétaire
 → Gestion des relations avec la copropriété
 
 ## Choisir son positionnement
@@ -623,11 +623,11 @@ EXEMPLES DE POSITIONNEMENTS DIFFÉRENCIANTS :
 
 "La conciergerie des propriétaires non-résidents"
 → Spécialiste des investisseurs à distance
-→ Reporting mensuel, tranquillité totale
+→ Bilan mensuel, tranquillité totale
 
 "La conciergerie des logements de caractère"
 → Maisons, lofts, biens atypiques
-→ Home staging, photos artistiques, annonces soignées
+→ Mise en scène, photos artistiques, annonces soignées
 
 "La conciergerie tout-en-un du littoral breton"
 → Spécialiste d'une zone géographique précise
@@ -871,7 +871,7 @@ Comment les approcher :
   pas de copier-coller commercial)
 → Ton message idéal : présentation courte,
   une question ouverte sur leur situation,
-  pas de pitch immédiat.
+  ne vends rien tout de suite.
 
 "Bonjour, je développe une conciergerie
 dans la région. Votre logement est
@@ -920,7 +920,7 @@ driing.co/conciergeries-location-courte-duree-france
 
 En t'y inscrivant, tu es visible auprès
 des propriétaires qui cherchent activement
-une conciergerie, des prospects chauds.
+une conciergerie, des propriétaires déjà intéressés.
 
 FORMULE STANDARD : Gratuite
 → Présence sur la carte interactive
@@ -946,7 +946,7 @@ CANAL 4, CONTENU LOCAL (Instagram / LinkedIn)
 
 Instagram : montre ton travail
 → Photos de logements gérés (avec accord)
-→ Avant/après ménage ou home staging
+→ Avant et après le ménage ou la mise en scène
 → Coulisses de la gestion quotidienne
 → Témoignages propriétaires
 
@@ -1016,7 +1016,7 @@ Il cherche 3 choses :
 03. DU REVENU OPTIMISÉ (pas juste maintenu)
     "Je veux gagner plus qu'en gérant seul."
 
-→ Ton pitch doit répondre à ces 3 points.
+→ Ta présentation doit répondre à ces 3 points.
   Pas parler de tes outils.
   Pas de ta carte de visite.
   Répondre aux 3 vraies questions.
@@ -1095,7 +1095,7 @@ Structure minimale de ton contrat de gestion :
 → Commission et modalités de paiement
 → Durée et préavis de résiliation
 → Responsabilités en cas de dommages
-→ Conditions de reporting mensuel
+→ Conditions du bilan mensuel
 
 Avant tout ça : fais valider ton contrat
 par un avocat (voir module 2).
@@ -1106,7 +1106,7 @@ par un avocat (voir module 2).
 
 
 ## Exercice
-**Exercice pratique :** Prépare ton "pitch de 3 minutes" : en 3 minutes, tu dois être capable d'expliquer ce que tu fais, pour qui, et pourquoi ça vaut la commission que tu demandes. Entraîne-toi à voix haute. Ce pitch servira en rendez-vous, au téléphone, et dans ta bio Driing.
+**Exercice pratique :** Prépare ta présentation de 3 minutes : en 3 minutes, tu dois être capable d'expliquer ce que tu fais, pour qui, et pourquoi ça vaut la commission que tu demandes. Entraîne-toi à voix haute. Cette présentation servira en rendez-vous, au téléphone, et dans ta bio Driing.
 
 :::quiz
 ? Que cherche d'abord un propriétaire ?
@@ -1125,7 +1125,7 @@ par un avocat (voir module 2).
 :::
 
 :::action
-titre: Estime le revenu du logement de ton prospect
+titre: Estime le revenu du logement d'un propriétaire
 texte: Arrive au rendez-vous avec une estimation chiffrée du logement.
 lien: /dashboard/calculateurs#revenus
 bouton: Estimer les revenus
@@ -1158,7 +1158,7 @@ C'est souvent une erreur de priorité.
 Un site internet, c'est :
 → 1 000 à 5 000€ de création
 → 200 à 500€/an de maintenance
-→ 3 à 6 mois pour générer du trafic SEO
+→ 3 à 6 mois pour recevoir des visites depuis Google
 → Des compétences techniques à gérer
 
 Et pendant ce temps-là :
@@ -1168,7 +1168,7 @@ Et pendant ce temps-là :
 
 → L'annuaire Driing te donne une présence
   professionnelle immédiate, sans investissement
-  technique ni attente SEO.
+  technique ni attente avant d'apparaître sur Google.
 
 :::astuce
 Au démarrage, une page de présentation claire (services, zone, tarifs, avis, contact) suffit à rassurer un propriétaire. Le site complet viendra quand tu sauras ce que tes clients cherchent vraiment.
@@ -1205,7 +1205,7 @@ Driing ont un point commun : ils cherchent
 ACTIVEMENT une conciergerie.
 
 Ce ne sont pas des visiteurs passifs.
-Ce sont des prospects déjà convaincus
+Ce sont des propriétaires déjà convaincus
 qu'ils ont besoin d'un service.
 
 Ils comparent :
@@ -1214,7 +1214,7 @@ Ils comparent :
 → Le professionnalisme du profil
 → Les logements déjà gérés (preuve sociale)
 
-→ Un profil Driing bien rempli convertit
+→ Un profil Driing bien rempli donne envie
   mieux qu'une page de site mal référencée.
 
 Et si tu as un site internet par la suite :
@@ -1247,7 +1247,7 @@ LINKEDIN
 
 
 ## Exercice
-**Exercice pratique :** Va sur **driing.co/inscription-conciergerie** et crée ou complète ton profil. Utilise le code **JASON2** pour 2 mois offerts sur le Profil Plus. Remplis toutes les sections : nom, zone(s), services, description. Un profil complet est un profil qui convertit.
+**Exercice pratique :** Va sur **driing.co/inscription-conciergerie** et crée ou complète ton profil. Utilise le code **JASON2** pour 2 mois offerts sur le Profil Plus. Remplis toutes les sections : nom, zone(s), services, description. Un profil complet est un profil qui donne envie de réserver.
 
 :::quiz
 ? Pourquoi ne pas commencer par un site internet ?
@@ -1396,7 +1396,7 @@ Au-delà de 12 mois : Scalabilité
 
 
 ## Exercice
-**Exercice pratique :** Crée un template de rapport mensuel maintenant, avant même d'avoir ton premier propriétaire. Ça t'oblige à réfléchir aux données que tu vas suivre. Et quand tu auras ton premier mandat, tu l'enverras dès le premier mois.
+**Exercice pratique :** Crée un modèle de rapport mensuel maintenant, avant même d'avoir ton premier propriétaire. Ça t'oblige à réfléchir aux données que tu vas suivre. Et quand tu auras ton premier mandat, tu l'enverras dès le premier mois.
 
 :::quiz
 ? Que contient un bon rapport mensuel au propriétaire ?
@@ -1479,7 +1479,7 @@ NE PAS ACHETER AVANT D'EN AVOIR BESOIN :
   → Inutile avant de comprendre
     la tarification manuelle
 
-✗ Un CRM sophistiqué
+✗ Un logiciel client sophistiqué
   → Un Google Sheets suffit au démarrage
 
 ✗ Un site internet sur mesure
@@ -1528,7 +1528,7 @@ tu dois avoir ces documents :
 □ Contacts prestataires (ménage, maintenance)
 □ Livret d'accueil digital créé et partagé
 □ Calendrier synchronisé (iCal minimum)
-□ Template de rapport mensuel prêt
+□ Modèle de rapport mensuel prêt
 
 → Ce checklist prend 2-3 heures
   à mettre en place pour chaque nouveau logement.
@@ -1646,12 +1646,12 @@ Photographies professionnelles
 → Coût prestataire : 80-150€
 → Marge : 50-60%
 
-Home staging et aménagement
+Mise en scène et aménagement
 → Conseil ou mise en œuvre
 → Commission sur les achats
   ou forfait conseil
 
-Optimisation SEO de l'annonce
+Référencement de l'annonce
 → Service one-shot à 100-200€
 → Haute valeur perçue, faible coût
 

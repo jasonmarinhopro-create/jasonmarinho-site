@@ -127,7 +127,7 @@ Choisis le réseau où sont tes voyageurs, pas celui que tu préfères.
 :::
 
 ## Exercice
-**Exercice pratique :** Recherche maintenant sur Instagram le hashtag de ta ville suivi de "location" ou "airbnb" (ex : #locationparis, #airbnblyon). Regarde les comptes qui apparaissent. Lesquels semblent attirer des voyageurs ? Note 2-3 éléments qui t'inspirent, ce sont tes premiers benchmarks.
+**Exercice pratique :** Recherche maintenant sur Instagram le hashtag de ta ville suivi de "location" ou "airbnb" (ex : #locationparis, #airbnblyon). Regarde les comptes qui apparaissent. Lesquels semblent attirer des voyageurs ? Note 2-3 éléments qui t'inspirent, ce sont tes premiers modèles.
 
 :::quiz
 ? Quel est le principal intérêt des réseaux sociaux pour un hôte ?
@@ -165,7 +165,7 @@ COMPTE DÉDIÉ AU LOGEMENT (recommandé)
 → Contenu 100% orienté voyageurs
 → Statistiques précises sur ton audience
 → Possibilité de passer en "Compte Pro"
-  (accès aux insights, bouton de contact,
+  (accès aux statistiques, bouton de contact,
    possibilité de faire de la pub)
 
 COMPTE PERSONNEL
@@ -268,7 +268,7 @@ Prépare tes 5 premières publications avant de lancer le compte : un visiteur q
         },
         {
           id: 3,
-          title: "Les groupes Facebook : les fondations d'une présence qui convertit",
+          title: "Les groupes Facebook : les fondations d'une présence qui donne envie de réserver",
           duration: '15 min',
           content: `:::bref
 - Dans les groupes de location, les membres cherchent déjà un logement.
@@ -306,7 +306,7 @@ Des centres d'intérêt proches de ta clientèle : un logement au ski rejoint le
 
 ## Publier efficacement
 
-Un post qui convertit tient en 4 éléments :
+Un post qui donne envie de réserver tient en 4 éléments :
 
 1. **Une accroche claire** : « Studio disponible à Lyon centre du [date] au [date] »
 2. **2 à 3 photos attractives** du logement
@@ -461,7 +461,7 @@ Demande l'accord du voyageur avant de publier son avis ou sa photo, et n'affiche
 :::
 
 ## TYPES 4 ET 5 : Les coulisses et les offres
-TYPE 4, LES COULISSES (behind the scenes)
+TYPE 4, LES COULISSES 
 
 → "Voici comment je prépare le logement
    pour votre arrivée"
@@ -601,7 +601,7 @@ LATER (freemium)
 
 CANVA (freemium)
 → Crée ET programme tes posts
-→ Templates prêts pour Instagram
+→ Modèles prêts pour Instagram
 → Plan gratuit suffisant pour débuter
 
 MÉTHODE SIMPLE SANS OUTIL
@@ -925,7 +925,7 @@ COMMUNAUTÉ ENGAGÉE
 
 02. RÉPONDRE AUX MESSAGES DIRECTS
     Rapidement et chaleureusement.
-    → Un prospect qui te envoie un DM
+    → Un voyageur intéressé t'écrit en message privé
       est à 2 messages d'une réservation.
     → Propose le lien Driing directement.
 
@@ -952,8 +952,8 @@ COMMUNAUTÉ ENGAGÉE
 Répondre aux commentaires des jours plus tard. Une réponse dans la journée montre qu'il y a quelqu'un derrière le compte, comme pour les messages de réservation.
 :::
 
-## Le DM de bienvenue aux nouveaux abonnés
-Chaque nouvel abonné est un prospect potentiel.
+## Le message privé de bienvenue aux nouveaux abonnés
+Chaque nouvel abonné est un voyageur possible.
 
 Message de bienvenue simple et non intrusif :
 
@@ -984,7 +984,7 @@ N'hésitez pas si vous avez des questions !"
 :::
 
 ## Exercice
-**Exercice pratique :** Cette semaine : réponds à tous les commentaires de tes derniers posts, même anciens. Et regarde si tu as des DM non répondus, chacun peut être un prospect. Pour les nouveaux abonnés dont le profil ressemble à un voyageur potentiel : envoie le message de bienvenue de la slide 4 à 3 d'entre eux.
+**Exercice pratique :** Cette semaine : réponds à tous les commentaires de tes derniers posts, même anciens. Et regarde si tu as des messages privés non répondus, chacun peut être un futur voyageur. Pour les nouveaux abonnés dont le profil ressemble à un voyageur potentiel : envoie le message de bienvenue de cette leçon à 3 d'entre eux.
 
 :::quiz
 ? Pourquoi l'engagement compte plus que le nombre d'abonnés ?
@@ -1036,7 +1036,7 @@ LUNDI, 10 MIN : CRÉATION
   pour mercredi ou jeudi
 
 MERCREDI, 5 MIN : ENGAGEMENT
-→ Réponds aux commentaires et DM
+→ Réponds aux commentaires et messages privés
 → Like et commente 3-4 posts
   d'autres comptes de ton secteur
   (visibilité croisée)
@@ -1060,7 +1060,7 @@ Programme tes publications de la semaine en une seule fois avec l'outil de progr
 :::
 
 ## Les statistiques à regarder chaque semaine
-Dans les "Insights" de ton compte
+Dans les « Statistiques » de ton compte
 Instagram Pro :
 
 PORTÉE
@@ -1079,7 +1079,7 @@ CLICS SUR LE LIEN EN BIO
 → Le plus important pour toi.
 → Combien de personnes ont cliqué
   vers ton Driing.
-→ Chaque clic est un prospect potentiel.
+→ Chaque clic est un voyageur possible.
 
 → Regarde une fois par semaine,
   pas une fois par heure.
@@ -1130,11 +1130,11 @@ JOURS 1-7 : LES FONDATIONS
 JOURS 8-30 : LE RYTHME
 □ 2-3 posts par semaine minimum
 □ Stories quotidiennes 5 min/jour
-□ Répondre à tous les commentaires et DM
+□ Répondre à tous les commentaires et messages privés
 □ Tagger les lieux sur chaque post
 
 JOURS 31-60 : LA CROISSANCE
-□ Identifier tes posts qui performent
+□ Identifier tes publications qui marchent
   le mieux → reproduire ce format
 □ Commencer à collaborer avec
   des lieux locaux (restaurant, activité)
@@ -1143,7 +1143,7 @@ JOURS 31-60 : LA CROISSANCE
 JOURS 61-90 : LA CONVERSION
 □ Analyser : y a-t-il des clics sur
   le lien en bio ?
-□ Y a-t-il des DM de voyageurs potentiels ?
+□ Y a-t-il des messages privés de voyageurs potentiels ?
 □ Première réservation via Driing ?
 
 ## Les attentes réalistes
@@ -1151,13 +1151,13 @@ Soyons honnêtes sur ce qu'Instagram peut faire :
 
 RÉSULTATS RÉALISTES À 3 MOIS :
 → 100 à 300 abonnés (si actif)
-→ 2 à 5 DM de voyageurs potentiels
+→ 2 à 5 messages privés de voyageurs potentiels
 → 0 à 2 réservations directes
   (selon ta zone et ton activité)
 
 RÉSULTATS RÉALISTES À 6 MOIS :
 → 300 à 800 abonnés
-→ 5 à 15 DM de voyageurs
+→ 5 à 15 messages privés de voyageurs
 → 2 à 8 réservations directes
 
 RÉSULTATS RÉALISTES À 12 MOIS :
@@ -1194,7 +1194,7 @@ MODULE 2
 
 MODULE 3
 □ Transformer abonnés en réservations
-  via le lien en bio et les DM
+  via le lien en bio et les messages privés
 □ Engager sa communauté pour
   augmenter la portée organique
 

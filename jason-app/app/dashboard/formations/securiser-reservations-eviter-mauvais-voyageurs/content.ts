@@ -140,7 +140,7 @@ Ce que cette question fait :
 :::
 
 ## Exercice
-**Exercice pratique :** Crée un gabarit de message de pré-réservation dans tes outils. Utilise la structure de la slide 5. Envoie-le à chaque nouvelle réservation Booking, et à toute réservation Airbnb qui présente au moins 2 signaux d'alarme. Note les réponses, ou les absences de réponse.
+**Exercice pratique :** Crée un gabarit de message de pré-réservation dans tes outils. Utilise la structure de cette leçon. Envoie-le à chaque nouvelle réservation Booking, et à toute réservation Airbnb qui présente au moins 2 signaux d'alarme. Note les réponses, ou les absences de réponse.
 
 :::quiz
 ? Quelle demande doit attirer ton attention ?
@@ -199,7 +199,7 @@ Sur Airbnb :
 Une fête non déclarée peut générer :
 → Des plaintes de voisins
 → Des dommages importants
-→ Une signalement sur les plateformes
+→ Un signalement sur les plateformes
 → Des amendes en cas d'intervention
   des forces de l'ordre
 
@@ -355,7 +355,7 @@ Et crée l'habitude de prendre des photos horodatées de chaque pièce le matin 
     → Copié-collé ou générique = méfiance.
     → Absent = signal d'alarme.
 
-## La grille de scoring rapide
+## La grille de notation rapide
 Pour chaque réservation, attribue
 des points selon cette grille :
 
@@ -373,7 +373,7 @@ POINTS NÉGATIFS (-)
 -2 : Pas de photo de profil
 -2 : Voyageur local
 -1 : Message absent ou très vague
--1 : Réservation last-minute un vendredi soir
+-1 : Réservation de dernière minute un vendredi soir
 
 INTERPRÉTATION :
 Score ≥ 4 → Accepte sans hésitation
@@ -408,7 +408,7 @@ Ce que le service vérifie :
 
 
 ## Exercice
-**Exercice pratique :** Prends ta dernière réservation acceptée. Passe-la à travers la grille de scoring de la slide 3. Quel score obtient-elle ? Refais l'exercice avec une réservation passée qui s'est mal passée, le score était-il révélateur ? Cette rétroactivité aide à calibrer ton instinct.
+**Exercice pratique :** Prends ta dernière réservation acceptée. Passe-la à travers la grille de notation de cette leçon. Quel score obtient-elle ? Refais l'exercice avec une réservation passée qui s'est mal passée, le score était-il révélateur ? Cette rétroactivité aide à calibrer ton instinct.
 
 :::quiz
 ? Que peut signifier l'avis « voyageur discret » ?
@@ -1086,7 +1086,7 @@ Cordialement,
 :::
 
 ## Exercice
-**Exercice pratique :** Crée un gabarit "Incident nuisances" dans tes outils de messagerie avec le message de la slide 3 adapté à ton logement. Tu ne l'utiliseras peut-être jamais, mais le jour où tu en auras besoin, ne pas avoir à le rédiger à chaud sous le stress sera précieux.
+**Exercice pratique :** Crée un gabarit "Incident nuisances" dans tes outils de messagerie avec le message de cette leçon adapté à ton logement. Tu ne l'utiliseras peut-être jamais, mais le jour où tu en auras besoin, ne pas avoir à le rédiger à chaud sous le stress sera précieux.
 
 :::quiz
 ? Un voisin signale une fête. Quelle est ta première action ?
@@ -1180,7 +1180,7 @@ Cordialement,
 
 
 ## Exercice
-**Exercice pratique :** Crée un gabarit "Dommage post-séjour" dans tes outils avec la structure de la slide 3. Et rappelle-toi : la règle des 14 jours. Configure un rappel dans ton calendrier pour J+13 après chaque check-out, si quelque chose a été constaté et pas encore traité, c'est ton dernier délai.
+**Exercice pratique :** Crée un gabarit "Dommage post-séjour" dans tes outils avec la structure de cette leçon. Et rappelle-toi : la règle des 14 jours. Configure un rappel dans ton calendrier pour J+13 après chaque check-out, si quelque chose a été constaté et pas encore traité, c'est ton dernier délai.
 
 :::quiz
 ? Où contacter le voyageur après un dommage ?
@@ -1302,7 +1302,7 @@ Ou découvre le service de vérification voyageurs :
 ## Exercice
 **L'action finale de la formation :**
 
-Évalue honnêtement ton niveau actuel sur chaque niveau de protection (slides 2) :
+Évalue honnêtement ton niveau actuel sur chaque niveau de protection :
 - Niveau 1 (Prévention) : combien de mesures sur 6 sont en place ?
 - Niveau 2 (Surveillance) : combien sur 3 ?
 - Niveau 3 (Réparation) : combien sur 4 ?

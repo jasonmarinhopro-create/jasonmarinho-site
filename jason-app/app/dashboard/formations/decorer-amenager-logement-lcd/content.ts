@@ -966,7 +966,7 @@ Une affiche d'un artiste du coin, un objet artisanal de la région : le voyageur
 :::
 
 ## Exercice
-**Exercice pratique :** Identifie l'élément waouh que ton logement n'a pas encore. Parmi la liste de la slide 3, lequel correspond le mieux à ta cible et à ton logement ? Commande-le cette semaine. Un seul élément waouh bien choisi peut transformer des avis de 4 étoiles en avis de 5 étoiles.
+**Exercice pratique :** Identifie l'élément waouh que ton logement n'a pas encore. Parmi la liste de cette leçon, lequel correspond le mieux à ta cible et à ton logement ? Commande-le cette semaine. Un seul élément waouh bien choisi peut transformer des avis de 4 étoiles en avis de 5 étoiles.
 
 :::quiz
 ? Qu'est-ce que l'effet waouh ?
@@ -1213,7 +1213,7 @@ MODULE 4
 ## Exercice
 **L'action finale de la formation :**
 
-Fais l'audit complet de la slide 2 maintenant. Coche ce qui est déjà en place. Pour chaque case non cochée : note l'action et son coût estimé. Range les actions dans les 3 catégories (immédiat / fort / moyen terme). Ton logement ne se transforme pas en un jour, mais une action par semaine pendant 2 mois suffit à le rendre mémorable.
+Fais l'audit complet de cette leçon maintenant. Coche ce qui est déjà en place. Pour chaque case non cochée : note l'action et son coût estimé. Range les actions dans les 3 catégories (immédiat / fort / moyen terme). Ton logement ne se transforme pas en un jour, mais une action par semaine pendant 2 mois suffit à le rendre mémorable.
 
 Formation suivante :
 

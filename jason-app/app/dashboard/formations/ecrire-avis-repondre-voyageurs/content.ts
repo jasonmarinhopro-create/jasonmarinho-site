@@ -211,7 +211,7 @@ MÉTHODE 2, Le QR code dans le logement
 Un cadre encadré, posé sur la table :
 "Vous avez aimé votre séjour ?
 Laissez-nous un avis Google"
-+ QR code vers ta fiche GMB.
++ QR code vers ta fiche Google.
 → Discret, efficace, disponible 24h/24.
 
 MÉTHODE 3, Laisser ton avis en premier
@@ -418,7 +418,7 @@ Les remarques constructives (« pensez à sortir les poubelles ») passent mieux
 :::
 
 ## Exercice
-**Exercice pratique :** Pense à ton dernier bon voyageur. Rédige son avis maintenant en 3 phrases en suivant la structure de la slide 3. Si le délai de 14 jours n'est pas dépassé, publie-le. Sinon, conserve ce template, tu t'en serviras pour le prochain.
+**Exercice pratique :** Pense à ton dernier bon voyageur. Rédige son avis maintenant en 3 phrases en suivant la structure de cette leçon. Si le délai de 14 jours n'est pas dépassé, publie-le. Sinon, conserve ce modèle, tu t'en serviras pour le prochain.
 
 :::quiz
 ? Qu'est-ce qui rend un avis voyageur utile ?
@@ -552,7 +552,7 @@ Relis ton avis le lendemain, à froid. S'il contient un adjectif plutôt qu'un f
 :::
 
 ## Exercice
-**Exercice pratique :** Si tu as un voyageur difficile dont tu n'as pas encore laissé l'avis (et que le délai de 14 jours n'est pas dépassé) : rédige-le maintenant avec la structure de la slide 4. Factuel, court, professionnel. Pas plus de 5 lignes.
+**Exercice pratique :** Si tu as un voyageur difficile dont tu n'as pas encore laissé l'avis (et que le délai de 14 jours n'est pas dépassé) : rédige-le maintenant avec la structure de cette leçon. Factuel, court, professionnel. Pas plus de 5 lignes.
 
 :::quiz
 ? Quelle formulation est la bonne ?
@@ -957,7 +957,7 @@ Quand l'avis reste, ta réponse devient ta défense : courte, calme, factuelle. 
 :::
 
 ## Exercice
-**Exercice pratique :** As-tu un avis qui te semble vraiment injuste ou abusif ? Vérifie s'il correspond à l'un des critères de suppression d'Airbnb listés en slide 2. Si oui : prépare tes preuves et lance la contestation. Si non : concentre ton énergie sur la réponse publique et la collecte de nouveaux avis positifs. C'est plus efficace.
+**Exercice pratique :** As-tu un avis qui te semble vraiment injuste ou abusif ? Vérifie s'il correspond à l'un des critères de suppression d'Airbnb listés dans cette leçon. Si oui : prépare tes preuves et lance la contestation. Si non : concentre ton énergie sur la réponse publique et la collecte de nouveaux avis positifs. C'est plus efficace.
 
 :::quiz
 ? Quel avis Airbnb peut-il retirer ?
@@ -1060,7 +1060,7 @@ mais cachent des attentes non comblées.
 Après avoir analysé tes avis,
 classe les améliorations en 3 niveaux :
 
-NIVEAU 1, QUICK WINS (< 50€, 1 journée)
+NIVEAU 1, AMÉLIORATIONS RAPIDES (< 50€, 1 journée)
 → Remplacer un équipement défaillant
 → Acheter des protège-oreilles
 → Améliorer la signalétique
@@ -1294,7 +1294,7 @@ Pour développer ta note Google :
   ou un QR code dans le logement
 → Réponds à chaque avis Google
   (l'algorithme Google le valorise)
-→ Mentionne ton lien GMB dans
+→ Mentionne ton lien d'avis Google dans
   tes messages de fin de séjour
   pour les réservations directes
 
@@ -1340,7 +1340,7 @@ Mets en place ces 3 automatismes cette semaine :
 
 1. **Rappel J+1** dans ton téléphone après chaque check-out → envoyer le message de demande d'avis et laisser ton propre avis sur le voyageur.
 
-2. **QR code GMB** imprimé et encadré dans le logement → visible au check-out.
+2. **QR code vers ta fiche Google** imprimé et encadré dans le logement → visible au check-out.
 
 3. **Analyse mensuelle** : agenda bloqué 30 minutes le premier lundi de chaque mois → relire les avis du mois, noter les mots récurrents, identifier 1 action d'amélioration.
 

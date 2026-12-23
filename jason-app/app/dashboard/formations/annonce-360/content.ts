@@ -200,7 +200,7 @@ Airbnb ne propose pas nativement d'A/B testing où deux versions de ton annonce 
 
 ### Les 5 tests à lancer en premier, par ordre de rentabilité
 
-1. **La photo de couverture.** C'est l'élément qui a le plus d'impact sur le taux de clic pour le moins d'effort. Change-la, note ton CTR avant/après sur 2 semaines.
+1. **La photo de couverture.** C'est l'élément qui a le plus d'impact sur le taux de clic pour le moins d'effort. Change-la, note ton taux de clic avant/après sur 2 semaines.
 2. **Le titre.** Modifier ton titre peut faire varier ton taux de clic de 30 à 60 % à la hausse comme à la baisse. Un titre orienté équipement fonctionne quand l'équipement est ton vrai différenciateur (jacuzzi, vue mer). Un titre orienté localisation fonctionne quand l'emplacement est l'argument principal.
 3. **La première ligne de la description.** C'est ce qui apparaît en aperçu avant que le voyageur ne clique pour lire la suite. Teste une accroche factuelle contre une accroche qui projette une expérience.
 4. **Le prix d'appel** (weekend, semaine courte). Un ajustement de quelques euros peut changer significativement ton taux de conversion sans changer ta rentabilité moyenne.
@@ -262,7 +262,7 @@ bouton: Noter la date
 
 ## Une annonce bien écrite ne suffit pas toujours à convertir
 
-Tu peux avoir une description sans faute, complète, honnête, et pourtant sous-performer une annonce moins soignée mais qui active les bons ressorts de décision. La rédaction et la psychologie de la décision sont deux compétences différentes. Voici les cinq leviers qui, mobilisés avec honnêteté, font réellement pencher une hésitation vers une réservation.
+Tu peux avoir une description sans faute, complète, honnête, et pourtant faire moins bien qu'une annonce moins soignée mais qui active les bons ressorts de décision. La rédaction et la psychologie de la décision sont deux compétences différentes. Voici les cinq leviers qui, mobilisés avec honnêteté, font réellement pencher une hésitation vers une réservation.
 
 ### 1. L'ancrage
 
@@ -392,9 +392,9 @@ Une part croissante de voyageurs ne tape plus "location appartement Bordeaux cen
 
 Ce comportement porte un nom, la **Generative Engine Optimization (GEO)** : l'ensemble des pratiques qui augmentent la probabilité qu'une IA générative cite ton logement quand elle répond à ce type de question.
 
-### En quoi c'est différent du SEO classique
+### En quoi c'est différent du référencement classique
 
-Le SEO classique optimise pour être bien classé dans une liste de résultats que l'utilisateur parcourt lui-même. Le GEO optimise pour être **cité comme source** dans une réponse déjà rédigée par l'IA, que l'utilisateur ne remonte pas nécessairement à la source pour vérifier. Concrètement :
+Le référencement classique optimise pour être bien classé dans une liste de résultats que l'utilisateur parcourt lui-même. Le GEO optimise pour être **cité comme source** dans une réponse déjà rédigée par l'IA, que l'utilisateur ne remonte pas nécessairement à la source pour vérifier. Concrètement :
 
 - Une fiche Airbnb ou Booking n'est **pas indexée** de la même façon qu'une page web classique : les IA génératives ne peuvent généralement pas la citer directement comme source, parce que ces plateformes bloquent l'indexation profonde de leur contenu par les robots IA.
 - **Ta page Driing**, elle, a sa propre URL, indépendante et non verrouillée de la même façon. C'est le terrain sur lequel tu peux effectivement jouer ce jeu-là, sans avoir à construire et maintenir un site perso pour ça, un chantier technique que la grande majorité des hôtes n'ont ni le temps ni l'envie de mener sérieusement. C'est le chantier de la leçon suivante.
@@ -407,7 +407,7 @@ Recherche classique : « location Annecy lac ». Question posée à une IA : « 
 
 Les études sur le sujet montrent que la présence de citations, de statistiques vérifiables et de sources externes dans un contenu peut augmenter sa visibilité dans les réponses d'IA génératives de plus de 40 %. Le terrain est encore largement ouvert dans le secteur LCD en France : très peu d'hôtes ont pensé à soigner leur page Driing pour ça, ce qui signifie qu'agir maintenant capte un avantage que la majorité n'aura pas encore commencé à chercher.
 
-Ce n'est pas un chantier qui remplace le SEO classique ou la présence sur Airbnb et Booking, c'est une couche supplémentaire, spécifiquement sur ton canal direct, qui capte une audience qui ne passe même plus par une recherche traditionnelle.
+Ce n'est pas un chantier qui remplace le référencement classique ou la présence sur Airbnb et Booking, c'est une couche supplémentaire, spécifiquement sur ton canal direct, qui capte une audience qui ne passe même plus par une recherche traditionnelle.
 
 :::quiz
 ? Qu'est-ce qui change avec la recherche par IA ?
@@ -447,7 +447,7 @@ Une IA générative construit sa réponse en cherchant des sources claires, stru
 
 **3. Des chiffres et des faits vérifiables**, plutôt que des adjectifs. "À 8 minutes à pied de la gare" convainc et se cite mieux que "très bien situé". "Capacité 4 personnes, 2 chambres, 65 m²" se cite mieux que "spacieux et confortable". Chaque affirmation vérifiable est une prise que l'IA peut citer avec confiance.
 
-**4. Être mentionné ailleurs.** Une IA pondère davantage une page citée ou liée par d'autres sources externes (office de tourisme local, blog local, presse locale, annuaire spécialisé). Un partenariat local qui pointe vers ta page Driing, ce n'est plus seulement un levier SEO classique, c'est aussi un levier GEO, sans que tu aies besoin d'un site à toi pour en profiter.
+**4. Être mentionné ailleurs.** Une IA pondère davantage une page citée ou liée par d'autres sources externes (office de tourisme local, blog local, presse locale, annuaire spécialisé). Un partenariat local qui pointe vers ta page Driing, ce n'est plus seulement un levier de référencement classique, c'est aussi un levier GEO, sans que tu aies besoin d'un site à toi pour en profiter.
 
 :::astuce
 Écris une courte foire aux questions sur ta page (parking, animaux, distance de la plage) avec des réponses chiffrées : c'est le format qu'une IA reprend le plus facilement.
@@ -501,7 +501,7 @@ bouton: Voir mes voyageurs
 
 ## Une nuance à connaître avant d'y passer du temps
 
-Google Vacation Rentals, Trivago, HomeToGo : ces plateformes de metasearch agrègent des annonces venues de multiples sources et redirigent le voyageur vers le site de réservation d'origine, sans prendre de commission à la manière d'une OTA classique. Elles sont attractives sur le papier, mais il existe une limite structurelle que beaucoup de contenus en ligne passent sous silence.
+Google Vacation Rentals, Trivago, HomeToGo : ces plateformes de metasearch agrègent des annonces venues de multiples sources et redirigent le voyageur vers le site de réservation d'origine, sans prendre de commission comme le ferait une plateforme classique. Elles sont attractives sur le papier, mais il existe une limite structurelle que beaucoup de contenus en ligne passent sous silence.
 
 ### La limite d'accès directe
 
@@ -511,7 +511,7 @@ Ce que ça change concrètement pour toi : **le vrai chantier n'est pas "créer 
 
 ### Trivago et HomeToGo
 
-Ces deux plateformes fonctionnent différemment : elles agrègent principalement du contenu venu des grandes OTA (Airbnb, Booking, Vrbo) plutôt que des sites de réservation directe individuels. Un hôte indépendant y apparaît donc **indirectement**, via sa présence sur Airbnb ou Booking, sans démarche supplémentaire de sa part. Il n'y a pas de fiche à créer ni à optimiser séparément sur ces plateformes pour un hôte individuel.
+Ces deux plateformes fonctionnent différemment : elles agrègent principalement du contenu venu des grandes plateformes (Airbnb, Booking, Vrbo) plutôt que des sites de réservation directe individuels. Un hôte indépendant y apparaît donc **indirectement**, via sa présence sur Airbnb ou Booking, sans démarche supplémentaire de sa part. Il n'y a pas de fiche à créer ni à optimiser séparément sur ces plateformes pour un hôte individuel.
 
 ### Ce que ça signifie pour ta priorité de temps
 

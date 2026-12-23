@@ -8,7 +8,7 @@ export const GMB_FORMATION = {
     'Comprendre la différence entre Google Business Profile et Google Vacation Rentals',
     'Créer et vérifier ta fiche Google Business Profile (si éligible)',
     'Optimiser ta fiche pour apparaître dans le Local Pack',
-    'Collecter des avis Google automatiquement avec des templates prêts',
+    'Collecter des avis Google automatiquement avec des modèles prêts',
     'Générer des réservations directes sans commission Airbnb',
   ],
   modules: [
@@ -19,7 +19,7 @@ export const GMB_FORMATION = {
       lessons: [
         {
           id: 1,
-          title: 'GBP vs Google Vacation Rentals : ne confonds pas les deux',
+          title: 'Fiche Google ou Google Vacation Rentals : ne confonds pas les deux',
           duration: '15 min',
           content: `:::bref
 - Deux systèmes Google différents : la fiche d'établissement (Business Profile) et Google Vacation Rentals.
@@ -33,11 +33,11 @@ La première chose à comprendre, et que la plupart des formations ne disent pas
 
 Les confondre, c'est créer une fiche qui peut être suspendue, ou rater complètement la bonne opportunité.
 
-### Système 1 : Google Business Profile (GBP)
+### Système 1 : Google Business Profile
 
 Anciennement "Google My Business". C'est la fiche d'établissement pour les **entreprises avec une présence physique** : un bureau, un accueil, des horaires.
 
-**Qui peut créer une fiche GBP ?**
+**Qui peut créer une fiche Google ?**
 
 ✅ Conciergeries avec bureau ou espace de travail
 ✅ Gîtes avec accueil physique des voyageurs
@@ -48,13 +48,13 @@ Anciennement "Google My Business". C'est la fiche d'établissement pour les **en
 ❌ Logement individuel sans accueil physique
 ❌ Hôte particulier qui n'a pas d'adresse professionnelle
 
-> Attention : google a officiellement confirmé que les logements vacances individuels sans accueil sont **non-éligibles** à GBP. Des fiches créées malgré cela peuvent être suspendues.
+> Attention : Google a officiellement confirmé que les logements vacances individuels sans accueil sont **non-éligibles** à la fiche Google. Des fiches créées malgré cela peuvent être suspendues.
 
-### Système 2 : Google Vacation Rentals (GVR)
+### Système 2 : Google Vacation Rentals
 
 C'est le **moteur de méta-recherche de Google** pour les hébergements (comme Trivago, mais par Google). Il affiche les locations directement dans Google Search, Maps et Google Travel.
 
-**La différence cruciale :** GVR n'est accessible qu'en passant par un **channel manager partenaire** :
+**La différence cruciale :** Google Vacation Rentals n'est accessible qu'en passant par un **channel manager partenaire** :
 - Lodgify ✓
 - Hostaway ✓
 - Smoobu ✓
@@ -75,11 +75,11 @@ Créer une fiche Google Business Profile pour un appartement sans accueil physiq
 
 | Profil | Outil Google recommandé |
 |--------|------------------------|
-| Conciergerie avec bureau | GBP (fiche d'établissement) |
-| Gîte / chambre d'hôtes avec accueil | GBP (catégorie "Gîte" ou "Chambre d'hôtes") |
-| Appartement LCD individuel | GVR via channel manager |
-| Multi-propriétaire avec structure | GBP pour l'entreprise + GVR pour les biens |
-| Hôte particulier Airbnb uniquement | GVR indirect (Airbnb ≠ partenaire GVR) |
+| Conciergerie avec bureau | Fiche Google |
+| Gîte / chambre d'hôtes avec accueil | Fiche Google (catégorie "Gîte" ou "Chambre d'hôtes") |
+| Appartement LCD individuel | Google Vacation Rentals via channel manager |
+| Multi-propriétaire avec structure | Fiche Google pour l'entreprise, Google Vacation Rentals pour les biens |
+| Hôte particulier Airbnb uniquement | Aucun accès direct (Airbnb n'est pas partenaire de Google) |
 
 :::exemple
 **Cas 1 :** Julie loue un T2 à Lyon, sans accueil sur place. Elle n'a pas droit à une fiche Google Business Profile pour ce logement : sa voie, c'est Google Vacation Rentals, via un outil connecté.
@@ -89,8 +89,8 @@ Créer une fiche Google Business Profile pour un appartement sans accueil physiq
 ### Ce que cette formation couvre
 
 Dans les prochains modules, on travaille les **deux systèmes** :
-- Les modules 2 à 5 → optimiser ta fiche **GBP** (si tu es éligible)
-- Le module 6 → stratégie **GVR** pour les réservations directes (sans commission)
+- Les modules 2 à 5 → optimiser ta fiche **Google** (si tu es éligible)
+- Le module 6 → stratégie **Google Vacation Rentals** pour les réservations directes (sans commission)
 - Le module 7 → mesurer tes résultats et améliorer
 
 :::quiz
@@ -150,7 +150,7 @@ C'est le facteur sur lequel tu as le plus d'impact :
 
 - **Avis Google** : nombre, note, récence (un avis cette semaine > un avis il y a 2 ans)
 - **Activité** : posts réguliers, photos mises à jour, réponses aux avis
-- **Cohérence NAP** : Nom, Adresse, Téléphone **identiques** sur Google, ton site, Pages Jaunes, etc.
+- **Mêmes coordonnées partout** : nom, adresse et téléphone **identiques** sur Google, ton site, Pages Jaunes, etc.
 - **Backlinks** : d'autres sites qui pointent vers le tien (office de tourisme, blogs locaux)
 
 :::chiffres
@@ -206,7 +206,7 @@ bouton: Lancer l'audit
     },
     {
       id: 2,
-      title: 'Créer et vérifier ta fiche GBP',
+      title: 'Créer et vérifier ta fiche Google',
       duration: '30 min',
       lessons: [
         {
@@ -219,7 +219,7 @@ bouton: Lancer l'audit
 - Pendant l'attente, ne modifie pas sans cesse ta fiche.
 :::
 
-## Créer sa fiche GBP : le guide complet 2025
+## Créer ta fiche Google, étape par étape
 
 > Rappel : ce module s'adresse aux conciergeries, gîtes avec accueil, et hébergements avec présence physique. Si tu loues un appartement individuel sans bureau/réception, saute au module 6 (Google Vacation Rentals).
 
@@ -247,7 +247,7 @@ Va sur **business.google.com** et connecte-toi.
 ✅ "Conciergerie Azur Nice"
 ❌ "Conciergerie Airbnb Nice – Location Vacances Pas Cher"
 
-Google suspend les fiches avec du keyword stuffing dans le nom.
+Google suspend les fiches dont le nom est bourré de mots-clés.
 
 **Adresse :** Adresse réelle où tu travailles. Pas une boîte postale, pas une domiciliation commerciale partagée, pas l'adresse d'un des biens gérés.
 
@@ -312,7 +312,7 @@ La fiche n'est pas visible tant qu'elle n'est pas vérifiée. Mais tu peux déj�
 - Les attributs (accessibilité, paiements, services) sont souvent oubliés et pourtant utiles.
 :::
 
-## Les catégories GBP pour la LCD : le guide officiel
+## Quelle catégorie choisir pour ton activité
 
 La catégorie principale détermine dans quelles recherches tu apparais. C'est une des décisions les plus impactantes de ta fiche.
 
@@ -419,14 +419,14 @@ bouton: Ouvrir l'audit
 - Nom, adresse et téléphone doivent être identiques partout sur internet.
 :::
 
-## Remplir ta fiche GBP à 100% : le checklist complet
+## Remplir ta fiche Google à 100 %
 
 Google favorise les fiches **entièrement complètes**. Chaque champ vide = opportunité perdue face à un concurrent qui l'a rempli.
 
 ### Les 10 champs incontournables
 
 **① Nom d'établissement**
-Ton vrai nom, sans keyword stuffing. Max 100 caractères.
+Ton vrai nom, sans mots-clés ajoutés. Max 100 caractères.
 
 **② Adresse / Zone de service**
 Si conciergerie itinérante : définis une zone de service (rayon en km ou liste de villes) plutôt qu'une adresse fixe. Tu peux masquer l'adresse physique si tu travailles depuis chez toi.
@@ -469,13 +469,13 @@ Google t'indique lui-même les champs manquants dans l'interface. Objectif : att
 Garde un document « Mes infos officielles » avec nom, adresse, téléphone et site écrits une fois pour toutes. Tu copies-colles depuis ce document à chaque nouvelle inscription.
 :::
 
-### La cohérence NAP : la règle d'or du SEO local
+### Nom, adresse, téléphone : les mêmes partout
 
-**NAP = Name, Address, Phone (Nom, Adresse, Téléphone)**
+**Ton nom, ton adresse et ton téléphone doivent être écrits pareil partout.**
 
 Ces 3 informations doivent être **exactement identiques** partout :
 - Ta fiche Google
-- Ton site web (footer + page contact)
+- Ton site web (bas de page et page contact)
 - Pages Jaunes, Yelp
 - TripAdvisor
 - Facebook
@@ -609,7 +609,7 @@ bouton: Ouvrir l'audit
 - Ajoute régulièrement des photos réelles : logement, extérieur, équipe, quartier.
 :::
 
-## Les photos GBP : ton premier argument de vente
+## Les photos de ta fiche : ton premier argument de vente
 
 ### Les chiffres qui motivent
 
@@ -656,7 +656,7 @@ C'est la **première image** visible dans la carte Google. Elle doit :
 ### Règles qualité
 
 ✅ Photos prises en journée, lumière naturelle
-✅ Logement rangé, staging soigné
+✅ Logement rangé, mise en scène soignée
 ✅ Légèrement retouchées (luminosité, contraste), mais réalistes
 ✅ Angles larges pour les pièces
 
@@ -718,7 +718,7 @@ bouton: Ouvrir l'audit
       lessons: [
         {
           id: 8,
-          title: 'Obtenir des avis automatiquement (templates à copier)',
+          title: 'Obtenir des avis automatiquement (modèles à copier)',
           duration: '15 min',
           content: `:::bref
 - Les avis Google t'appartiennent et comptent pour ton classement local.
@@ -770,7 +770,7 @@ Génère un QR code depuis ce lien (via qr-code-generator.com). Imprime-le sur :
 **Texte suggéré :**
 > "Votre séjour vous a plu ? Votre avis Google nous aide à accueillir d'autres voyageurs. Merci ! [QR code]"
 
-### Templates de messages (à copier-coller)
+### Modèles de messages (à copier-coller)
 
 **SMS / WhatsApp, 24h après le départ :**
 \`\`\`
@@ -780,7 +780,7 @@ J'espère que ton séjour à [logement/ville] s'est bien passé !
 
 Si tu as eu une bonne expérience, un avis Google m'aiderait vraiment, ça prend 2 minutes et c'est une façon concrète de soutenir les hôtes indépendants 
 
-→ [LIEN COURT GMB]
+→ [LIEN DE TA FICHE GOOGLE]
 
 Merci beaucoup, et à bientôt peut-être !
 [Ton prénom]
@@ -792,7 +792,7 @@ Bonjour [Prénom],
 
 Merci d'avoir choisi mon logement ! Si tu as apprécié ton séjour, je t'invite à laisser aussi un avis Google, très utile pour les hôtes indépendants.
 
-[LIEN COURT GMB]
+[LIEN DE TA FICHE GOOGLE]
 
 À bientôt !
 \`\`\`
@@ -807,7 +807,7 @@ Quel plaisir de t'avoir accueilli(e) à [ville] !
 
 Si tu as apprécié ton séjour, un avis Google m'aiderait énormément à développer mon activité. Il ne faut que 2 minutes.
 
-[LIEN COURT GMB]
+[LIEN DE TA FICHE GOOGLE]
 
 Merci sincèrement !
 [Ton prénom]
@@ -864,7 +864,7 @@ Offrir une réduction ou un cadeau en échange d'un avis. C'est interdit par les
 
 **Objectif :** remercier + mentionner un détail spécifique + inviter à revenir.
 
-**Template avis positif :**
+**Modèle avis positif :**
 \`\`\`
 Merci beaucoup [Prénom] pour cet avis ! 
 
@@ -876,7 +876,7 @@ Au plaisir de vous accueillir à nouveau à [ville] !
 [Ton prénom], [Nom établissement]
 \`\`\`
 
-> **Astuce SEO** : glisse naturellement le nom de ta ville dans les réponses. Ex : "Ravi que votre séjour en appartement à Lyon se soit si bien passé." Ces réponses sont indexées par Google.
+> **Astuce** : glisse naturellement le nom de ta ville dans les réponses. Ex : "Ravi que votre séjour en appartement à Lyon se soit si bien passé." Ces réponses sont indexées par Google.
 
 ### Répondre aux avis négatifs (sans se braquer)
 
@@ -888,7 +888,7 @@ C'est là que beaucoup d'hôtes font des erreurs catastrophiques. La règle abso
 3. Explique si c'est pertinent (sans chercher d'excuses)
 4. Propose une solution ou rassure les futurs voyageurs
 
-**Template avis négatif :**
+**Modèle avis négatif :**
 \`\`\`
 Merci [Prénom] pour votre retour.
 
@@ -981,7 +981,7 @@ bouton: Ouvrir les modèles
 
 Un mini-article publié directement sur ta fiche Google. Visible dans Google Maps et la recherche quand quelqu'un consulte ton profil, sans qu'il soit abonné à quoi que ce soit.
 
-> Attention : **Mise à jour 2024 importante :** La **messagerie directe** (chat) de Google Business Profile a été **supprimée en juillet 2024**. Les hôtes ne peuvent plus échanger de messages via GMB. Les demandes passent maintenant par le téléphone ou ton site web.
+> Attention : **Mise à jour 2024 importante :** La **messagerie directe** (chat) de Google Business Profile a été **supprimée en juillet 2024**. Les hôtes ne peuvent plus échanger de messages sur la fiche Google. Les demandes passent maintenant par le téléphone ou ton site web.
 
 ### Les 4 types de posts
 
@@ -1025,7 +1025,7 @@ plateforme.
 Été 2025 : notre villa Cannes disponible en juillet
 
 4 chambres, piscine, 200m de la plage.
-Réservation directe, sans commission OTA.
+Réservation directe, sans commission de plateforme.
 Places limitées.
 
 [Bouton : Voir les disponibilités]
@@ -1062,7 +1062,7 @@ appartements Saint-Pierre.
 
 ### Recycler le contenu
 
-1 post GMB = 1 story Instagram = 1 message Facebook. Crée une fois, distribue partout.
+1 publication Google = 1 story Instagram = 1 message Facebook. Crée une fois, distribue partout.
 
 :::quiz
 ? Les voyageurs peuvent-ils encore t'écrire par la messagerie de ta fiche Google ?
@@ -1094,15 +1094,15 @@ appartements Saint-Pierre.
 
 ### L'opportunité que Airbnb ne veut pas que tu saches
 
-Airbnb et Vrbo refusent **délibérément** d'intégrer Google Vacation Rentals. Résultat : si tu passes par un channel manager partenaire GVR, tes disponibilités apparaissent dans Google **avant** les résultats Airbnb, pour **0% de commission**.
+Airbnb et Vrbo refusent **délibérément** d'intégrer Google Vacation Rentals. Résultat : si tu passes par un channel manager partenaire Google Vacation Rentals, tes disponibilités apparaissent dans Google **avant** les résultats Airbnb, pour **0% de commission**.
 
 ### Comment ça fonctionne
 
-GVR est un moteur de méta-recherche intégré à Google Search, Maps et Google Travel. Il affiche les disponibilités et les tarifs directement dans Google.
+Google Vacation Rentals est un moteur de méta-recherche intégré à Google Search, Maps et Google Travel. Il affiche les disponibilités et les tarifs directement dans Google.
 
-Pour y apparaître, tu dois passer par un **logiciel de gestion partenaire GVR** :
+Pour y apparaître, tu dois passer par un **logiciel de gestion partenaire Google Vacation Rentals** :
 
-| Channel Manager | Prix indicatif | Lien GVR |
+| Channel Manager | Prix indicatif | Lien Google Vacation Rentals |
 |----------------|---------------|----------|
 | Lodgify | ~30-80€/mois | Oui, partenaire officiel |
 | Hostaway | ~100€+/mois | Oui, partenaire officiel |
@@ -1110,7 +1110,7 @@ Pour y apparaître, tu dois passer par un **logiciel de gestion partenaire GVR**
 | iGMS | ~20€+/mois | Oui, partenaire officiel |
 | Rentals United | Sur devis | Oui, partenaire officiel |
 
-Ces logiciels synchronisent ton calendrier, publient tes disponibilités sur GVR, et redirigent le voyageur vers **ton site de réservation directe**.
+Ces logiciels synchronisent ton calendrier, publient tes disponibilités sur Google Vacation Rentals, et redirigent le voyageur vers **ton site de réservation directe**.
 
 ### Le calcul économique
 
@@ -1128,7 +1128,7 @@ Réservation de 500 € sur Airbnb : avec les frais hôte de 15,5 % (18,6 % TTC 
 ### La stratégie en 5 étapes
 
 1. **Créer un site web direct** avec moteur de réservation (priorité absolue)
-2. **S'abonner à un channel manager** partenaire GVR (Lodgify ou Smoobu pour commencer)
+2. **S'abonner à un channel manager** partenaire Google Vacation Rentals (Lodgify ou Smoobu pour commencer)
 3. **Connecter ton calendrier** Airbnb/Booking pour éviter les doubles réservations
 4. **Proposer un avantage** au voyageur qui réserve en direct :
    - Prix légèrement inférieur (tu peux te le permettre sans commission)
@@ -1184,7 +1184,7 @@ bouton: Comparer mes prix
 - Trente minutes par semaine suffisent pour entretenir ta fiche.
 :::
 
-## Piloter ta fiche GBP avec les bonnes métriques
+## Piloter ta fiche Google avec les bonnes métriques
 
 ### Accéder aux statistiques
 
@@ -1202,7 +1202,7 @@ Dans Google Business Profile → "Voir les statistiques" ou "Performance".
 Combien de fois ta fiche est apparue dans les résultats. Surveille la tendance mois par mois.
 
 **③ Actions des clients**
-- Clics vers ton site web → leads potentiels
+- Clics vers ton site web → voyageurs potentiels
 - Appels téléphoniques → conversions directes
 - Demandes d'itinéraire → forte intention locale
 
@@ -1234,12 +1234,12 @@ Ce mois-ci : 300 vues, 12 clics vers ton site, 4 appels. Le mois prochain, aprè
 **Erreurs de création :**
 
 **① Créer une fiche pour un logement individuel non-éligible**
-Les appartements LCD sans réception physique sont officiellement non-éligibles à GBP. Résultat : suspension possible. Solution : GVR via channel manager ou fiche pour ta conciergerie.
+Les appartements LCD sans réception physique sont officiellement non-éligibles à la fiche Google. Résultat : suspension possible. Solution : Google Vacation Rentals via channel manager ou fiche pour ta conciergerie.
 
 **② Mauvaise catégorie principale**
 "Hôtel" pour un gîte, "Agence immobilière" pour une conciergerie LCD. La catégorie détermine dans quels résultats tu apparais.
 
-**③ Keyword stuffing dans le nom**
+**③ Des mots-clés ajoutés dans le nom**
 "Conciergerie Nice – Location Airbnb – Meilleur Prix Vacances Nice". Google suspend ces fiches.
 
 **④ Adresse non-éligible**
@@ -1259,7 +1259,7 @@ Les fiches avec réponses systématiques ont un meilleur classement. Et les voya
 **⑧ Acheter de faux avis**
 Suspension définitive possible. Les algorithmes de détection de Google sont de plus en plus sophistiqués.
 
-**⑨ Incohérence NAP entre les plateformes**
+**⑨ Nom, adresse ou téléphone différents selon les plateformes**
 Différentes versions de ton nom, adresse ou téléphone sur Google, ton site, Pages Jaunes, TripAdvisor. Brouille les signaux locaux.
 
 **⑩ Ignorer la section Q&A**
@@ -1272,8 +1272,8 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 ## Tes prochaines étapes concrètes
 
 ### Semaine 1-2 : Fondamentaux
-- [ ] Vérifier ton éligibilité (GBP ou GVR ?)
-- [ ] Créer / revendiquer ta fiche GBP
+- [ ] Vérifier ton éligibilité (fiche Google ou Google Vacation Rentals ?)
+- [ ] Créer / revendiquer ta fiche Google
 - [ ] Finaliser la vérification vidéo
 - [ ] Choisir les bonnes catégories
 
@@ -1281,7 +1281,7 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 - [ ] Description 750 caractères optimisée
 - [ ] Services, attributs, Q&A complétés
 - [ ] 20+ photos uploadées
-- [ ] Vérifier la cohérence NAP partout
+- [ ] Vérifier que ton nom, ton adresse et ton téléphone sont les mêmes partout
 
 ### Semaine 5-6 : Avis
 - [ ] Créer ton lien d'avis + QR code
@@ -1295,7 +1295,7 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 
 ### Semaine 9-12 : Réservations directes
 - [ ] Site web avec moteur de réservation
-- [ ] Channel manager partenaire GVR connecté
+- [ ] Channel manager partenaire Google Vacation Rentals connecté
 - [ ] Office de tourisme contacté pour backlink
 - [ ] Calcul de tes économies potentielles en commissions
 

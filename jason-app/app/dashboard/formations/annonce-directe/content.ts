@@ -7,8 +7,8 @@ export const ANNONCE_DIRECTE_FORMATION = {
   objectifs: [
     'Comprendre pourquoi réduire ta dépendance à Airbnb est urgent',
     'Créer une offre différenciante qui justifie de réserver en direct',
-    'Construire un site de réservation directe qui convertit',
-    'Attirer du trafic qualifié via SEO local, Google et les réseaux sociaux',
+    'Construire un site de réservation directe qui donne envie de réserver',
+    'Attirer du trafic qualifié avec le référencement local, Google et les réseaux sociaux',
     'Convertir les visiteurs avec des pages d\'annonce optimisées',
     'Fidéliser tes voyageurs pour des réservations récurrentes sans commission',
   ],
@@ -213,7 +213,7 @@ Proposer en direct exactement le même prix et les mêmes conditions que sur Air
           title: 'Construire une offre de bienvenue qui déclenche la réservation directe',
           duration: '20 min',
           content: `:::bref
-- Une offre de bienvenue simple et claire convertit plus qu'une longue liste d'avantages.
+- Une offre de bienvenue simple et claire marche mieux qu'une longue liste d'avantages.
 - Présente-la au bon moment : après un séjour, lors d'une demande, ou par QR code dans le logement.
 - Une date limite douce pousse à décider sans mettre la pression.
 :::
@@ -346,7 +346,7 @@ Ouvrir un canal direct sans synchroniser tes calendriers. Une même nuit vendue 
           title: 'Créer des pages qui convertissent : structure, textes, photos',
           duration: '25 min',
           content: `:::bref
-- Une page qui convertit suit un ordre précis : photo, galerie, promesse, équipements, disponibilités, avis, questions.
+- Une page qui donne envie de réserver suit un ordre précis : photo, galerie, promesse, équipements, disponibilités, avis, questions.
 - Les disponibilités et le prix doivent être visibles sans faire défiler.
 - Les avis importés rassurent un visiteur qui ne te connaît pas.
 :::
@@ -359,13 +359,13 @@ Une page de réservation directe efficace suit une structure précise. Voici les
 Sur Driing (je suis co-fondateur), la structure de ta page d'annonce est déjà en place : photos, description, disponibilités, avis. Ces 7 blocs te servent à bien la remplir, et te serviront si un jour tu crées ton propre site.
 :::
 
-### Les 7 blocs d'une page qui convertit
+### Les 7 blocs d'une page qui donne envie de réserver
 
 1. **Hero** : photo principale + titre de l'hébergement + localisation
 2. **Galerie** : 8-12 photos dans l'ordre stratégique (salon, cuisine, chambre, extérieur, détails)
-3. **Pitch** : 3-4 phrases qui vendent l'expérience, pas les équipements
+3. **Présentation** : 3-4 phrases qui vendent l'expérience, pas les équipements
 4. **Équipements** : liste claire et exhaustive avec icônes
-5. **Disponibilités et tarifs** : moteur de réservation visible sans scroll
+5. **Disponibilités et tarifs** : moteur de réservation visible tout de suite
 6. **Preuves sociales** : avis importés depuis Airbnb ou Google
 7. **FAQ** : 5-7 questions fréquentes qui lèvent les objections
 
@@ -407,7 +407,7 @@ Affiche tes avis Airbnb sur ta page (en citant la source). Un voyageur qui ne te
 
 ## Paiements directs : Stripe, PayPal et les alternatives
 
-Le système de paiement est un point de friction majeur de la réservation directe. Un mauvais setup = abandons garantis.
+Le système de paiement est un point de friction majeur de la réservation directe. Un paiement mal réglé fait fuir les voyageurs.
 
 ### Stripe : la référence pour les hôtes
 
@@ -465,7 +465,7 @@ bouton: Ouvrir mes contrats
       lessons: [
         {
           id: 8,
-          title: 'SEO local : apparaître sur Google quand les voyageurs cherchent',
+          title: 'Référencement local : apparaître sur Google quand les voyageurs cherchent',
           duration: '15 min',
           content: `:::bref
 - Le référencement local demande du temps et de la technique : ce n'est pas la priorité d'un débutant.
@@ -473,15 +473,15 @@ bouton: Ouvrir mes contrats
 - Titre, description, données structurées et vitesse font la différence.
 :::
 
-## Le SEO local pour les hébergements LCD
+## Le référencement local pour les hébergements LCD
 
-Le SEO local peut apporter des visiteurs gratuits et motivés, mais un site neuf met des mois à apparaître sur Google, et le travail est technique.
+Le référencement local peut apporter des visiteurs gratuits et motivés, mais un site neuf met des mois à apparaître sur Google, et le travail est technique.
 
 :::erreur
-Commencer la réservation directe par un site et du référencement. Pendant des mois, personne ne le trouve. Pour démarrer, mets ton logement sur Driing (je suis co-fondateur), où les voyageurs cherchent déjà, et soigne ta fiche Google si tu y as droit. Le SEO devient utile quand tu as ton propre site et du temps à y consacrer.
+Commencer la réservation directe par un site et du référencement. Pendant des mois, personne ne le trouve. Pour démarrer, mets ton logement sur Driing (je suis co-fondateur), où les voyageurs cherchent déjà, et soigne ta fiche Google si tu y as droit. Le référencement devient utile quand tu as ton propre site et du temps à y consacrer.
 :::
 
-### Les 3 pages SEO indispensables
+### Les 3 pages indispensables
 
 **Page principale** : "Location [type] [ville]", ex. "Location appartement Bordeaux centre"
 **Pages de quartier** : "Location [ville] [quartier]", ex. "Location appartement Bordeaux Saint-Pierre"
@@ -491,10 +491,10 @@ Commencer la réservation directe par un site et du référencement. Pendant des
 Écris une page sur ton quartier (restaurants, plages, transports) : elle répond aux questions que les voyageurs tapent dans Google avant de réserver.
 :::
 
-### Les éléments SEO à optimiser
+### Les éléments à optimiser
 
 - Balise H1 avec mot-clé principal
-- Meta description avec avantage direct + CTA
+- Meta description avec avantage direct + invitation à réserver
 - Données structurées Schema.org (LodgingBusiness)
 - Vitesse de chargement < 2 secondes
 - Version mobile impeccable
@@ -581,7 +581,7 @@ Les réseaux sociaux ne sont pas le canal principal de réservation directe, mai
 
 **Groupes Facebook locaux** : "Voyageurs à [ville]", "Expats [ville]", groupes d'entreprises locales. Présence utile, pas commerciale.
 
-**Partenariats locaux** : office de tourisme, restaurants, activités locales. Un lien depuis leur site = trafic qualifié + SEO.
+**Partenariats locaux** : office de tourisme, restaurants, activités locales. Un lien depuis leur site = trafic qualifié + référencement.
 
 :::exemple
 Publication dans un groupe local : « Disponible du 10 au 14 mai, T2 au centre de Bayonne, 4 personnes. Réservation directe, lien en commentaire. » Une date précise et un lien : la personne sait quoi faire.
@@ -687,7 +687,7 @@ Mets une photo de toi et un prénom sur ta page. Réserver chez une personne ide
 
 ## La séquence email de conversion directe
 
-Un visiteur qui n'a pas réservé n'est pas perdu. Une séquence d'e-mails bien conçue peut convertir une partie des prospects indécis.
+Un visiteur qui n'a pas réservé n'est pas perdu. Une séquence d'e-mails bien conçue peut convertir une partie des voyageurs indécis.
 
 ### La séquence en 3 emails
 
@@ -704,7 +704,7 @@ Un visiteur qui n'a pas réservé n'est pas perdu. Une séquence d'e-mails bien 
 **Email 3, J+10** : "Dernière chance"
 - Expiration de l'offre dans 48h
 - Social proof (X réservations cette semaine)
-- CTA fort
+- Une invitation claire à réserver
 
 :::erreur
 Envoyer des offres à des personnes qui ne te l'ont pas permis. En France, la prospection par e-mail d'un particulier demande son accord préalable ; seuls tes anciens clients peuvent recevoir des offres proches de ce qu'ils ont acheté, avec un lien de désinscription dans chaque message.

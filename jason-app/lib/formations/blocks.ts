@@ -23,7 +23,7 @@
 
 export type Inline = string
 
-export type ListStyle = 'dot' | 'good' | 'bad' | 'arrow'
+export type ListStyle = 'dot' | 'good' | 'bad' | 'arrow' | 'check'
 export type CalloutKind = 'retenir' | 'erreur' | 'exemple' | 'astuce'
 export interface CardBlock {
   type: 'card'
@@ -76,9 +76,89 @@ function isUpperLabel(line: string): boolean {
   return head.length >= 6 && head === head.toUpperCase()
 }
 
-function listStyle(line: string): 'dot' | 'good' | 'bad' | 'arrow' | 'step' | null {
+/* ───────── Anciens textes remis au propre (24/12/2026) ─────────
+ * Jason : « il y a du contenu où c'est pas très clair ». Les leçons d'origine
+ * sont écrites comme des diapositives : titres en MAJUSCULES, phrases coupées
+ * en plein milieu, cases « □ », tableaux alignés avec des espaces. Tout est
+ * remis au propre à l'affichage ; le texte en base ne change pas.
+ */
+const NOMS: Record<string, string> = Object.fromEntries((
+  'CTR ADR AFNOR BIC BNC CA CAF CB CFE CGA CGV CNIL CRM CSG DAC7 DM DPE EI EIRL ERP EURL FAQ GMB GPS HT HDR IA IFI INPI INSEE IR IS J KBIS LCD LMNP LMP MCC NAP OTA PDF PLU PME PMS PV QR RC RGPD RIB SARL SAS SASU SCI SEO SIE SIRET SMS SWOT TTC TVA URSSAF URL USP WC '
+  + 'Airbnb AirCover AirDNA Amazon Beyond Booking Breezeway Canva Driing Facebook Genius Google Guidhôte Hospitable Hostaway iCal IKEA Instagram Jason Leboncoin LinkedIn Linktree Lodgify Maps Meta Noël Nowistay Pâques Pinterest PriceLabs Properly RevPAN Reels Smoobu Stripe Superhost Superhote Swikly TikTok Toussaint Tripadvisor Vrbo WhatsApp Wi-Fi Wifi France Paris Lyon Québec'
+).split(' ').map(w => [w.toUpperCase(), w]))
+
+/** « CHIFFRE 2, ADR (revenu moyen) : » donne « Chiffre 2, ADR (revenu moyen) ». */
+export function sansMajuscules(text: string): string {
+  let premier = true
+  const court = text.replace(/\s*:\s*$/, '')
+  // Une lettre seule (« PROFIL A », « CARTE G ») et « J-7 » restent en majuscules
+  return court.replace(/\([^)]*\)|[A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9-]*/g, (m, pos: number, tout: string) => {
+    if (m.startsWith('(')) return m !== m.toUpperCase() ? m : m.replace(/[A-Za-zÀ-ÿ0-9]+/g, x => NOMS[x] ?? (/^[A-Z]$/.test(x) ? x : x.toLowerCase()))
+    if ((/^[B-Z]$/.test(m) && !/['’]/.test(tout[pos + 1] ?? '')) || (m === 'A' && /(?:PROFIL|OPTION|CAS|SCÉNARIO|MÉTHODE) A\b/.test(court))) return m
+    const mot = m.split('-').some(x => NOMS[x]) || NOMS[m] ? (NOMS[m] ?? m.split('-').map(x => NOMS[x] ?? x.toLowerCase()).join('-'))
+      : m === m.toUpperCase() ? m.toLowerCase() : m
+    const out = premier && /^[a-zà-ÿ]/.test(mot) && mot !== 'iCal' ? mot[0].toUpperCase() + mot.slice(1) : mot
+    premier = false
+    return out
+  }).replace(/\b(loi|Loi) le meur/g, '$1 Le Meur').replace(/early Booking/g, 'early booking')
+    .replace(/(Google|Meta|Beyond|Smart|PriceLabs) (my business|business suite|calendar|pricing|market dashboard)/gi, (_, a, b) => `${a[0].toUpperCase()}${a.slice(1)} ${b.replace(/\b[a-z]/g, (x: string) => x.toUpperCase())}`)
+}
+
+/** Début en majuscules suivi d'une précision : « AJUSTER À LA HAUSSE si : ». */
+function isMixedLabel(line: string): boolean {
+  if (/^[A-Z]{3,5} \([^)]{6,}\)$/.test(line.trim())) return true
+  return /^[A-ZÀ-Ý][A-ZÀ-Ý' ]{7,} (?:si|\([^)]*\))\s*:$/.test(line.trim())
+}
+
+/** Phrase coupée en plein milieu : la ligne suivante la continue. */
+function recoller(lines: string[]): string {
+  let out = ''
+  for (const l of lines) {
+    const suite = out && !/[.!?:;»]$/.test(out) && (/^[a-zà-ÿ(0-9%€«"+]/.test(l) || /(?:,|\s(?:de|du|des|le|la|les|un|une|et|ou|à|au|aux|en|sur|pour|par|avec|ton|ta|tes|que|qui|d'|l'))$/i.test(out))
+    out += (out ? (suite ? ' ' : '\n') : '') + l
+  }
+  return out
+}
+
+const COLONNES = /\S {3,}\S/
+
+/** Tableau écrit avec des espaces : les colonnes suivent celles de la 1re ligne. */
+function tableauAligne(brut: string[]): Extract<Block, { type: 'table' }> | null {
+  const raw = brut.filter(l => !l.startsWith('\0'))
+  const ref = raw.find(l => (l.match(/ {3,}(?=\S)/g) ?? []).length === Math.max(...raw.map(x => (x.match(/ {3,}(?=\S)/g) ?? []).length)))!
+  const debuts = [0, ...Array.from(ref.matchAll(/ {2,}(?=\S)/g)).map(m => m.index! + m[0].length)].filter((v, i, a) => i === 0 || v > a[i - 1])
+  if (debuts.length < 2) return null
+  const lignes = raw.map(l => {
+    // Autant de morceaux que de colonnes : pas besoin de deviner les positions
+    const mots = l.startsWith(' ') ? [] : l.trim().split(/ {2,}/)
+    return mots.length === debuts.length ? mots : debuts.map((d, i) => {
+    const bord = (x: number) => { let y = x; while (y > 0 && y < l.length && l[y - 1] !== ' ') y--
+      // Le mot de la 1re colonne déborde : la suivante commence après lui
+      if (y === 0) { y = x; while (y < l.length && l[y] !== ' ') y++ }
+      return y }
+    return l.slice(i === 0 ? 0 : bord(d), i + 1 < debuts.length ? bord(debuts[i + 1]) : undefined).trim()
+    })
+  })
+  // En-tête sans titre de 1re colonne (« AIRBNB   PRICELABS   BEYOND ») : décalé d'un cran
+  const tete = raw[0].trim().split(/ {2,}/)
+  if (tete.length === debuts.length - 1 && !raw[0].startsWith(' ')) lignes[0] = ['', ...tete]
+  const rows: string[][] = []
+  let n = 0
+  for (const l of brut) {
+    if (l.startsWith('\0')) { if (rows.length) rows[rows.length - 1][0] += ` ${l.slice(1)}`; continue }
+    const c = lignes[n++]
+    if (!c[0] && rows.length) rows[rows.length - 1] = rows[rows.length - 1].map((v, i) => [v, c[i]].filter(Boolean).join(' '))
+    else rows.push(c)
+  }
+  const propre = (x: string) => x.replace(/_{3,}/g, '…')
+  return rows.length < 2 ? null : { type: 'table', headers: rows[0].map(x => (/[a-zà-ÿ]{2}/.test(x) && !/[A-Z]{3}/.test(x) ? x : sansMajuscules(x))), rows: rows.slice(1).map(l => l.map(propre)) }
+}
+
+function listStyle(line: string): ListStyle | 'step' | null {
+  if (/^(?:- )?(?:□|☐|\[ \]) ?/.test(line)) return 'check'
+  if (/^(?:- )?[✅✓] /u.test(line)) return 'good'
+  if (/^(?:- )?✗ /.test(line)) return 'bad'
   if (line.startsWith('- ')) return 'dot'
-  if (line.startsWith('✅ ')) return 'good'
   if (line.startsWith('❌ ')) return 'bad'
   if (line.startsWith('→ ')) return 'arrow'
   if (/^\d+[.)] /.test(line)) return 'step'
@@ -86,7 +166,7 @@ function listStyle(line: string): 'dot' | 'good' | 'bad' | 'arrow' | 'step' | nu
 }
 
 function stripList(line: string): string {
-  return line.replace(/^(- |✅ |❌ |→ |\d+[.)] )/, '').trim()
+  return line.replace(/^((?:- )?(?:□|☐|\[ \]) ?|- [✓✗] |- |✅ |✓ |✗ |❌ |→ |\d+[.)] )/, '').trim()
 }
 
 function parseRich(name: string, body: string[], quizIndex: number): Block | null {
@@ -241,14 +321,57 @@ function boldTitle(line: string): { num: string | null; title: string; note: str
 function isHeading(b: Block): b is Extract<Block, { type: 'h2' | 'h3' }> { return b.type === 'h2' || b.type === 'h3' }
 const EXERCISE_RE = /^(exercice|exercise|a toi de jouer|action immediate|a faire maintenant|ton plan d.action|mise en pratique|passe a la pratique)/
 
-function enrich(input: Block[]): Block[] {
+/** Listes voisines de même style réunies ; une flèche seule est une phrase. */
+function rassembler(input: Block[]): Block[] {
+  const out: Block[] = []
+  for (const b of input) {
+    const last = out[out.length - 1]
+    if (b.type === 'list' && last?.type === 'list' && last.style === b.style) out[out.length - 1] = { ...last, items: [...last.items, ...b.items] }
+    else out.push(b)
+  }
+  return out.map(b => (b.type === 'list' && b.style === 'arrow' && b.items.length === 1 ? { type: 'p', text: b.items[0] } : b))
+}
+
+/** Message type écrit entre guillemets, sur plusieurs paragraphes : une bulle. */
+function messagesCites(input: Block[]): Block[] {
+  const out: Block[] = []
+  for (let i = 0; i < input.length; i++) {
+    const b = input[i]
+    if (b.type === 'p' && /^"(?:Bonjour|Bonsoir|Merci|Cher|Chère)\b/.test(b.text)) {
+      const lines: string[] = []
+      let j = i
+      while (j < input.length && j < i + 16) {
+        const x = input[j]
+        if (x.type === 'p') lines.push(...x.text.split('\n'))
+        else if (x.type === 'list' || x.type === 'steps') lines.push(...x.items)
+        else break
+        if (/"$/.test(lines[lines.length - 1])) break
+        j++
+      }
+      const fin = lines.length ? lines[lines.length - 1] : ''
+      if (/"$/.test(fin) && (lines.length > 1 || fin.length > 90)) {
+        lines[0] = lines[0].slice(1)
+        lines[lines.length - 1] = lines[lines.length - 1].slice(0, -1)
+        out.push({ type: 'message', lines: lines.filter(Boolean) })
+        i = j
+        continue
+      }
+    }
+    out.push(b)
+  }
+  return out
+}
+
+function enrich(brut: Block[]): Block[] {
+  const input = messagesCites(rassembler(brut))
   const out: Block[] = []
   for (let i = 0; i < input.length; i++) {
     const b = input[i]
     const next = input[i + 1]
 
     if (b.type === 'p') {
-      const lines = b.text.split('\n')
+      // « **Exercice pratique :** » : le titre de l'écran le dit déjà
+      const lines = b.text.replace(/^\*\*Exercice(?: pratique)? :\*\*\s*/, '').split('\n')
       const lab = splitLabel(lines[0])
       const kind = lab ? calloutKindOf(lab.label, true) : null
       if (lab && kind) {
@@ -266,7 +389,7 @@ function enrich(input: Block[]): Block[] {
       const pl = /^([A-Za-zÀ-ÿ' ]{3,25}?)\s*:\s+(.+)$/.exec(lines[0])
       const pk = pl ? calloutKindOf(pl[1], true) : null
       if (pl && pk) {
-        out.push({ type: 'callout', kind: pk, title: pl[1].trim(), text: [pl[2], ...lines.slice(1)] })
+        out.push({ type: 'callout', kind: pk, title: pl[1] === pl[1].toUpperCase() ? sansMajuscules(pl[1]) : pl[1].trim(), text: [pl[2], ...lines.slice(1)] })
         continue
       }
       if (/^par exemple\b/i.test(lines[0]) && b.text.length > 60) {
@@ -290,11 +413,32 @@ function enrich(input: Block[]): Block[] {
         out.push({ type: 'card', num: bt.num, title: bt.title, note: bt.note, body, list })
         continue
       }
+      out.push({ type: 'p', text: lines.join('\n') })
+      continue
+    }
+
+    // Intertitre suivi de son texte ou de sa liste : une carte (les rubriques
+    // qui se suivent forment une liste claire). Seul, il devient un titre.
+    if (b.type === 'label') {
+      const c: CardBlock = { type: 'card', num: null, title: b.text, note: '', body: [], list: null }
+      let j = i + 1
+      const p = input[j]
+      if (p?.type === 'p' && !splitLabel(p.text) && !boldTitle(p.text.split('\n')[0])) { c.body = p.text.split('\n'); j++ }
+      const li = input[j]
+      if (li?.type === 'list' || li?.type === 'steps') { c.list = li.type === 'list' ? { style: li.style, items: li.items } : { style: 'step', items: li.items }; j++ }
+      if (j === i + 1) out.push({ type: 'h3', text: b.text, id: headingId(b.text) })
+      else { out.push(c); i = j - 1 }
+      continue
     }
 
     if (b.type === 'list' && next && next.type === 'list' &&
         ((b.style === 'good' && next.style === 'bad') || (b.style === 'bad' && next.style === 'good'))) {
-      out.push({ type: 'compare', good: b.style === 'good' ? b.items : next.items, bad: b.style === 'bad' ? b.items : next.items })
+      const good = b.style === 'good' ? b.items : next.items
+      const bad = b.style === 'bad' ? b.items : next.items
+      // Paires qui se suivent : un seul encadré « À faire / À éviter »
+      const last = out[out.length - 1]
+      if (last?.type === 'compare') { last.good = [...last.good, ...good]; last.bad = [...last.bad, ...bad] }
+      else out.push({ type: 'compare', good, bad })
       i++
       continue
     }
@@ -341,7 +485,7 @@ export function parseLesson(content: string): Block[] {
   let para: string[] = []
   let quizIndex = 0
   const flush = () => {
-    if (para.length) { blocks.push({ type: 'p', text: para.join('\n') }); para = [] }
+    if (para.length) { blocks.push({ type: 'p', text: recoller(para) }); para = [] }
   }
 
   let i = 0
@@ -407,6 +551,45 @@ export function parseLesson(content: string): Block[] {
       continue
     }
 
+    // Tableau aligné avec des espaces
+    if (COLONNES.test(t) && !listStyle(t)) {
+      const rows: string[] = []
+      let j = i
+      let ouverte = false // précision entre parenthèses sous une ligne du tableau
+      while (j < lines.length) {
+        const l = lines[j].trim()
+        if (l && rows.length > 1 && (ouverte || l.startsWith('(')) && !COLONNES.test(l)) { rows.push(`\0${l}`); ouverte = !l.includes(')'); j++; continue }
+        if (!((!l && rows.length && COLONNES.test((lines[j + 1] ?? '').trim()) && !/^TOTAL/.test(lines[j + 1])) || COLONNES.test(lines[j].trim()) || /^\s{6,}\S/.test(lines[j]))) break
+        if (l) rows.push(lines[j].trimEnd())
+        j++
+      }
+      // Une ligne vide avant le total : il fait partie du tableau
+      if (rows.length > 1 && !lines[j]?.trim() && /^TOTAL\b.* {3,}\S/.test(lines[j + 1] ?? '')) { rows.push(lines[j + 1].trimEnd()); j += 2 }
+      const tab = rows.length > 1 ? tableauAligne(rows) : null
+      if (tab) { flush(); blocks.push(tab); i = j; continue }
+    }
+
+    // « 01. TITRE EN MAJUSCULES » puis son texte : carte numérotée
+    const num = /^0?(\d{1,2})[.)] (.+)$/.exec(t)
+    if (num && isUpperLabel(num[2])) {
+      flush()
+      const c: CardBlock = { type: 'card', num: num[1], title: sansMajuscules(num[2]), note: '', body: [], list: null }
+      const texte: string[] = []
+      i++
+      while (i < lines.length && lines[i].trim() && !/^\d+[.)] /.test(lines[i].trim()) && !lines[i].trim().startsWith(':::') && !lines[i].startsWith('#')) {
+        const x = lines[i].trim(); const st = listStyle(x)
+        if (st) {
+          if (!c.list) c.list = { style: st, items: [] }
+          c.list.items.push(stripList(x))
+        } else if (c.list) c.list.items[c.list.items.length - 1] += ' ' + x
+        else texte.push(x)
+        i++
+      }
+      if (texte.length) c.body = recoller(texte).split('\n')
+      blocks.push(c)
+      continue
+    }
+
     const ls = listStyle(t)
     if (ls) {
       flush()
@@ -424,7 +607,7 @@ export function parseLesson(content: string): Block[] {
       continue
     }
 
-    if (isUpperLabel(t) && !t.endsWith('.')) { flush(); blocks.push({ type: 'label', text: t }); i++; continue }
+    if ((isUpperLabel(t) && !t.endsWith('.')) || isMixedLabel(t)) { flush(); blocks.push({ type: 'label', text: sansMajuscules(t) }); i++; continue }
 
     para.push(t)
     i++

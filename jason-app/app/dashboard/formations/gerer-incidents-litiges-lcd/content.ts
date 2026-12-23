@@ -472,7 +472,7 @@ Si refus catégorique, c'est un **drapeau rouge sérieux**. Annule.
 
 **Stockage :** Drive privé ou dashboard chiffré. Détruis 6 mois après le séjour pour respecter le RGPD.
 
-## Le scoring rapide d'un voyageur
+## Noter un voyageur en 1 minute
 
 Après les 7 questions + vérification d'identité, classe ton voyageur :
 
@@ -679,7 +679,7 @@ Les actions à enclencher :
 1. **Note les 8 signaux** sur une fiche à garder près de ton téléphone.
 2. **Demande à 3 voisins** de confiance leur numéro pour qu'ils puissent te signaler des bruits.
 3. **Configure des alertes** sur ton compteur intelligent (notifications de consommation anormale).
-4. Lors du prochain séjour, **applique le scoring de vigilance** systématiquement.
+4. Lors du prochain séjour, **applique cette note de vigilance** systématiquement.
 
 > Un hôte attentif détecte un problème **24 h avant** un hôte distrait.
 
@@ -2098,7 +2098,7 @@ Tu ouvres la demande 16 jours après le départ.
 | **J+2-3** | Capture caution Stripe (si applicable) |
 | **J+5** | Si voyageur conteste : ouverture Resolution Center Airbnb |
 | **J+10** | Si voyageur ne répond pas : ouverture Resolution Center Airbnb |
-| **J+14** | Deadline absolue Resolution Center |
+| **J+14** | Date limite pour le centre de résolution |
 
 > **Ne jamais** rater le délai des 14 jours.
 
@@ -3323,7 +3323,7 @@ Si tout échoue côté Airbnb, tu peux saisir le **médiateur du tourisme**.
 ## Exercice, action immédiate
 
 1. **Bookmark** : *www.mtv.travel* (Médiateur du Tourisme et du Voyage).
-2. **Crée un template** "demande AirCover" avec toutes les sections à remplir.
+2. **Crée un modèle** "demande AirCover" avec toutes les sections à remplir.
 3. **Configure** un rappel à J+10 pour ouvrir AirCover si litige en cours.
 4. **Vérifie** que tu as l'historique complet de tes 5 derniers séjours problématiques (preuves prêtes en cas de besoin futur).
 

@@ -85,7 +85,7 @@ Remise des clés / check-in      _____ h
 Coordination ménage             _____ h
 Mise à jour calendriers         _____ h
 Tarification et prix            _____ h
-Reporting / comptabilité        _____ h
+Suivi et comptabilité        _____ h
 Gestion des incidents           _____ h
 Autres (liste)                 _____ h
 
@@ -116,7 +116,7 @@ PHASE 2 (semaines 3-4)
 
 PHASE 3 (mois 2-3)
 → Tarification dynamique
-→ Reporting automatisé
+→ Bilans automatisés
 
 → Chaque phase te fait gagner
   du temps que tu peux consacrer
@@ -129,7 +129,7 @@ Tout automatiser la même semaine. Si un message part avec un mauvais code d'acc
 :::
 
 ## Exercice
-**Exercice pratique :** Fais l'audit de tes tâches LCD maintenant. Remplis le tableau de la slide 4 honnêtement. Note ton total hebdomadaire. Identifie ta tâche la plus chronophage, c'est là que tu commences dans les leçons suivantes.
+**Exercice pratique :** Fais l'audit de tes tâches LCD maintenant. Remplis le tableau de cette leçon honnêtement. Note ton total hebdomadaire. Identifie ta tâche la plus chronophage, c'est là que tu commences dans les leçons suivantes.
 
 :::quiz
 ? Par quoi commencer l'automatisation ?
@@ -171,7 +171,7 @@ CHANNEL MANAGER
 PMS (Property Management System)
 → Inclut le channel manager + bien plus :
   messagerie automatisée, gestion ménage,
-  facturation, reporting, CRM voyageurs
+  facturation, bilans, fichier voyageurs
 → Centralise toute ton activité
 → Idéal pour : hôtes avec 5+ logements
   ou conciergeries
@@ -350,7 +350,7 @@ Tout ce dont le voyageur a besoin, au bon moment, sans qu'il ait à demander.
 ## Comment configurer les messages automatiques
 AVEC UN PMS / CHANNEL MANAGER :
 → Menu "Automatisation" ou "Messages"
-→ Créer un template pour chaque message
+→ Créer un modèle pour chaque message
 → Définir le déclencheur (J-7, J-1, J+0...)
 → Activer l'envoi automatique
 
@@ -370,7 +370,7 @@ SUR BOOKING :
 POUR DRIING :
 → Les gabarits de messages de la plateforme
   Jason Marinho sont directement réutilisables
-  comme templates dans ton outil d'automatisation.
+  comme modèles dans ton outil d'automatisation.
 
 ## Les questions fréquentes à anticiper dans les messages
 La plupart des questions voyageurs concernent
@@ -487,7 +487,7 @@ NOWISTAY
 
 SUPERHOTE
 → Messagerie automatisée avec règles
-→ Pas d'IA mais templates avancés
+→ Pas d'IA mais modèles avancés
   et déclencheurs précis
 
 → Ces outils ne remplacent pas
@@ -781,7 +781,7 @@ Extrait de checklist : lits faits avec le linge propre, salle de bain sans cheve
 :::
 
 ## Exercice
-**Exercice pratique :** Crée la checklist ménage de ton logement avec les éléments de la slide 4, adaptée à ta configuration. Partage-la avec ton prestataire cette semaine. Et crée un calendrier Google partagé avec lui si ce n'est pas déjà fait, c'est la solution gratuite la plus rapide à mettre en place pour la coordination.
+**Exercice pratique :** Crée la checklist ménage de ton logement avec les éléments de cette leçon, adaptée à ta configuration. Partage-la avec ton prestataire cette semaine. Et crée un calendrier Google partagé avec lui si ce n'est pas déjà fait, c'est la solution gratuite la plus rapide à mettre en place pour la coordination.
 
 :::quiz
 ? Comment éviter d'appeler ton équipe de ménage à chaque séjour ?
@@ -801,7 +801,7 @@ Extrait de checklist : lits faits avec le linge propre, salle de bain sans cheve
         },
         {
           id: 23,
-          title: 'La tarification dynamique : automatiser son pricing',
+          title: 'La tarification dynamique : automatiser ses prix',
           duration: '11 min',
           content: `:::bref
 - Un outil de prix ajuste tes tarifs chaque jour selon la demande.
@@ -941,7 +941,7 @@ bouton: Ouvrir les ménages
 :::
 
 ## Les 5 métriques à suivre chaque semaine
-Tu n'as pas besoin d'un reporting complexe.
+Tu n'as pas besoin d'un suivi complexe.
 5 chiffres suffisent pour piloter ton LCD :
 
 01. TAUX D'OCCUPATION

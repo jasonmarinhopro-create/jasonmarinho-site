@@ -23,10 +23,10 @@ interface FormationRelations {
 const RELATIONS: Record<string, FormationRelations> = {
   'google-my-business-lcd': {
     articles: [
-      { label: 'GMB pour réservations directes', slug: 'google-my-business-reservations-directes-hotes-lcd' },
-      { label: 'GMB : questions/réponses optimiser', slug: 'gmb-questions-reponses-hotes-lcd-optimiser' },
-      { label: 'Formation GMB : contenu', slug: 'formation-google-my-business-lcd-contenu' },
-      { label: 'SEO local hôte LCD', slug: 'seo-local-hote-lcd-google-maps-visibilite' },
+      { label: 'Ta fiche Google pour des réservations directes', slug: 'google-my-business-reservations-directes-hotes-lcd' },
+      { label: 'Les questions et réponses de ta fiche Google', slug: 'gmb-questions-reponses-hotes-lcd-optimiser' },
+      { label: 'Pourquoi se former à la fiche Google', slug: 'formation-google-my-business-lcd-contenu' },
+      { label: 'Apparaître sur Google Maps', slug: 'seo-local-hote-lcd-google-maps-visibilite' },
     ],
     recommendedNext: [
       { slug: 'annonce-directe', reason: 'Construis ton canal direct sans commission' },
@@ -35,10 +35,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'annonce-directe': {
     articles: [
-      { label: 'Driing, alternative directe à Airbnb', slug: 'driing-plateforme-vacances-sans-commissions' },
-      { label: 'Sécuriser le paiement résa directe', slug: 'securiser-paiement-reservation-directe-sans-airbnb' },
-      { label: 'Stripe pour la résa directe', slug: 'stripe-paiement-direct-lcd-mise-en-place' },
-      { label: 'Email marketing & newsletter', slug: 'email-marketing-newsletter-hote-lcd' },
+      { label: 'Driing, la réservation directe sans commission', slug: 'driing-plateforme-vacances-sans-commissions' },
+      { label: 'Sécuriser le paiement sans Airbnb', slug: 'securiser-paiement-reservation-directe-sans-airbnb' },
+      { label: 'Encaisser par carte avec Stripe', slug: 'stripe-paiement-direct-lcd-mise-en-place' },
+      { label: 'Une lettre pour faire revenir tes voyageurs', slug: 'email-marketing-newsletter-hote-lcd' },
     ],
     recommendedNext: [
       { slug: 'google-my-business-lcd', reason: 'Le canal n°1 pour la résa directe locale' },
@@ -49,10 +49,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'tarification-dynamique': {
     articles: [
-      { label: 'Tarification dynamique LCD', slug: 'tarification-dynamique-lcd' },
-      { label: 'Saisonnalité par région 2026', slug: 'saisonnalite-tarif-region-france-lcd-2026' },
-      { label: 'Prix min/max : fourchette tarifaire', slug: 'prix-min-max-airbnb-fourchette-tarifaire' },
-      { label: 'Fixer son prix minimum', slug: 'fixer-prix-minimum-airbnb-lcd' },
+      { label: 'Prix qui changent selon la demande : par où commencer', slug: 'tarification-dynamique-lcd' },
+      { label: 'Les saisons et les prix, région par région', slug: 'saisonnalite-tarif-region-france-lcd-2026' },
+      { label: 'Entre quel prix minimum et maximum louer ?', slug: 'prix-min-max-airbnb-fourchette-tarifaire' },
+      { label: 'Fixer ton prix minimum sans te brader', slug: 'fixer-prix-minimum-airbnb-lcd' },
     ],
     recommendedNext: [
       { slug: 'mettre-le-bon-prix-lcd', reason: 'Méthode complète prix + saisonnalité' },
@@ -61,10 +61,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'mettre-le-bon-prix-lcd': {
     articles: [
-      { label: 'Tarification dynamique LCD', slug: 'tarification-dynamique-lcd' },
-      { label: 'Saisonnalité par région', slug: 'saisonnalite-tarif-region-france-lcd-2026' },
+      { label: 'Prix qui changent selon la demande : par où commencer', slug: 'tarification-dynamique-lcd' },
+      { label: 'Les saisons et les prix, région par région', slug: 'saisonnalite-tarif-region-france-lcd-2026' },
       { label: 'Frais de ménage : combien facturer ?', slug: 'frais-menage-airbnb-combien-facturer-2026' },
-      { label: 'Point mort LCD : calcul rentabilité', slug: 'point-mort-lcd-calcul-rentabilite-hote' },
+      { label: 'Combien de nuits louer pour couvrir tes frais ?', slug: 'point-mort-lcd-calcul-rentabilite-hote' },
     ],
     recommendedNext: [
       { slug: 'tarification-dynamique', reason: 'Automatiser ta tarification' },
@@ -73,9 +73,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'lcd-basse-saison': {
     articles: [
-      { label: 'Séjours longs hors saison', slug: 'sejours-longs-lcd-strategie-revenus-basse-saison' },
-      { label: 'Workation : louer cher hors saison', slug: 'workation-lcd-logement-equiper-louer-cher-hors-saison' },
-      { label: 'Diversifier les revenus LCD', slug: 'diversifier-revenus-lcd-au-dela-nuitees' },
+      { label: 'Les séjours longs pour remplir la basse saison', slug: 'sejours-longs-lcd-strategie-revenus-basse-saison' },
+      { label: 'Équiper ton logement pour le télétravail', slug: 'workation-lcd-logement-equiper-louer-cher-hors-saison' },
+      { label: '7 revenus à ajouter à tes nuitées', slug: 'diversifier-revenus-lcd-au-dela-nuitees' },
     ],
     recommendedNext: [
       { slug: 'tarification-dynamique', reason: 'Adapte ta grille tarifaire' },
@@ -84,11 +84,11 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'optimiser-annonce-airbnb': {
     articles: [
-      { label: 'Algorithme Airbnb 2026', slug: 'algorithme-airbnb-2026-criteres-classement' },
-      { label: 'Photo couverture : 7 critères', slug: 'photo-couverture-airbnb-7-criteres-algo-computer-vision' },
-      { label: 'Optimiser son annonce Airbnb', slug: 'optimiser-annonce-airbnb' },
-      { label: 'Description Airbnb 500 caractères', slug: 'description-airbnb-500-caracteres-convertit-2026' },
-      { label: 'Titre Airbnb optimisé', slug: 'titre-annonce-airbnb-optimiser-clics-visibilite' },
+      { label: 'Ce qui décide de ta place dans les résultats Airbnb', slug: 'algorithme-airbnb-2026-criteres-classement' },
+      { label: 'Bien choisir ta photo de couverture Airbnb', slug: 'photo-couverture-airbnb-7-criteres-algo-computer-vision' },
+      { label: 'Les 8 éléments qui font une bonne annonce Airbnb', slug: 'optimiser-annonce-airbnb' },
+      { label: 'Les 500 premiers caractères de ta description', slug: 'description-airbnb-500-caracteres-convertit-2026' },
+      { label: 'Écrire un titre qui donne envie de cliquer', slug: 'titre-annonce-airbnb-optimiser-clics-visibilite' },
     ],
     recommendedNext: [
       { slug: 'maitriser-booking-com-algorithme-genius', reason: 'Diversifie tes plateformes' },
@@ -98,8 +98,8 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'maitriser-booking-com-algorithme-genius': {
     articles: [
-      { label: 'Airbnb vs Booking : comparatif', slug: 'airbnb-vs-booking-com-location-courte-duree' },
-      { label: 'ChatGPT × Booking : impact hôtes', slug: 'chatgpt-booking-com-impact-hotes-lcd' },
+      { label: 'Airbnb ou Booking : lequel choisir pour ton logement ?', slug: 'airbnb-vs-booking-com-location-courte-duree' },
+      { label: 'ChatGPT dans Booking : ce que ça change pour ton annonce', slug: 'chatgpt-booking-com-impact-hotes-lcd' },
     ],
     recommendedNext: [
       { slug: 'optimiser-annonce-airbnb', reason: 'Optimise aussi ton Airbnb' },
@@ -117,9 +117,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'reseaux-sociaux-lcd': {
     articles: [
-      { label: 'Instagram pour hôtes LCD', slug: 'instagram-hotes-lcd-attirer-voyageurs-reservations-directes' },
-      { label: 'Instagram Reels & TikTok LCD', slug: 'instagram-reels-tiktok-lcd-attirer-voyageurs' },
-      { label: 'Blog hôte LCD : trafic organique', slug: 'blog-hote-lcd-strategie-trafic-organique' },
+      { label: 'Attirer des voyageurs avec Instagram', slug: 'instagram-hotes-lcd-attirer-voyageurs-reservations-directes' },
+      { label: '6 idées de vidéos courtes pour ton logement', slug: 'instagram-reels-tiktok-lcd-attirer-voyageurs' },
+      { label: 'Tenir un blog pour attirer des voyageurs', slug: 'blog-hote-lcd-strategie-trafic-organique' },
     ],
     recommendedNext: [
       { slug: 'annonce-directe', reason: 'Convertis ton audience en résas directes' },
@@ -128,10 +128,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'gerer-lcd-automatisation': {
     articles: [
-      { label: 'Make/Zapier : workflow no-code', slug: 'make-zapier-workflow-airbnb-no-code-debutant' },
-      { label: 'Messages Airbnb : automatiser', slug: 'messages-airbnb-automatiser' },
-      { label: 'Gabarits messages LCD', slug: 'gabarits-messages-lcd-hotes-templates' },
-      { label: 'Scripts check-out automatique', slug: 'scripts-check-out-automatique-lcd' },
+      { label: 'Automatiser tes tâches avec Make ou Zapier', slug: 'make-zapier-workflow-airbnb-no-code-debutant' },
+      { label: 'Les 5 messages Airbnb à automatiser', slug: 'messages-airbnb-automatiser' },
+      { label: 'Des messages prêts à envoyer à tes voyageurs', slug: 'gabarits-messages-lcd-hotes-templates' },
+      { label: '6 messages de départ à programmer', slug: 'scripts-check-out-automatique-lcd' },
     ],
     recommendedNext: [
       { slug: 'livret-accueil-digital', reason: 'Livret d\'accueil digital pour scaler' },
@@ -140,9 +140,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'livret-accueil-digital': {
     articles: [
-      { label: 'Livret d\'accueil digital LCD', slug: 'livret-accueil-digital-creer-location-courte-duree' },
-      { label: 'Signalétique intérieure LCD', slug: 'signaletique-interieure-lcd-reduit-questions' },
-      { label: 'Welcome bag : 12 idées', slug: 'welcome-bag-lcd-12-idees-marquantes-budget' },
+      { label: 'Créer ton livret d\'accueil digital', slug: 'livret-accueil-digital-creer-location-courte-duree' },
+      { label: 'Les affichettes qui évitent les questions', slug: 'signaletique-interieure-lcd-reduit-questions' },
+      { label: '12 idées de cadeaux de bienvenue', slug: 'welcome-bag-lcd-12-idees-marquantes-budget' },
     ],
     recommendedNext: [
       { slug: 'gerer-lcd-automatisation', reason: 'Automatise les messages voyageurs' },
@@ -152,8 +152,8 @@ const RELATIONS: Record<string, FormationRelations> = {
   'securiser-reservations-eviter-mauvais-voyageurs': {
     articles: [
       { label: 'Vérifier un voyageur avant d\'accepter', slug: 'verification-voyageurs-avant-accepter-reservation-lcd' },
-      { label: 'Refacturer un dégât voyageur', slug: 'refacturer-degat-voyageur-airbnb-procedure' },
-      { label: 'Bruit & règlement intérieur', slug: 'bruit-reglement-interieur-lcd-efficace' },
+      { label: 'Se faire rembourser un dégât par le voyageur', slug: 'refacturer-degat-voyageur-airbnb-procedure' },
+      { label: 'Le règlement intérieur qui fait baisser le bruit', slug: 'bruit-reglement-interieur-lcd-efficace' },
     ],
     recommendedNext: [
       { slug: 'fiscalite-reglementation-lcd-france-2026', reason: 'Connais tes obligations légales' },
@@ -162,9 +162,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'decorer-amenager-logement-lcd': {
     articles: [
-      { label: 'Photos avant/après home staging', slug: 'photos-avant-apres-home-staging-lcd' },
-      { label: 'Inventaire logement Airbnb', slug: 'inventaire-logement-airbnb-modele-photos' },
-      { label: 'Travaux énergétiques LCD', slug: 'travaux-energetiques-lcd-aides-maprimerenov-2026' },
+      { label: 'Avant et après : 5 transformations à 200 €', slug: 'photos-avant-apres-home-staging-lcd' },
+      { label: 'L\'inventaire en photos qui te protège des litiges', slug: 'inventaire-logement-airbnb-modele-photos' },
+      { label: 'Travaux et aides pour améliorer ton DPE', slug: 'travaux-energetiques-lcd-aides-maprimerenov-2026' },
     ],
     recommendedNext: [
       { slug: 'optimiser-annonce-airbnb', reason: 'Mets en avant tes nouveaux atouts' },
@@ -172,10 +172,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'fiscalite-reglementation-lcd-france-2026': {
     articles: [
-      { label: 'Réglementation LCD France 2026', slug: 'reglementation-lcd-france-2026' },
-      { label: 'Guide fiscal débutant 2026', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
-      { label: 'Micro-BIC abattement 2026', slug: 'micro-bic-abattement-2026-airbnb' },
-      { label: 'Numéro d\'enregistrement 20 mai 2026', slug: 'numero-enregistrement-lcd-20-mai-2026-demarches' },
+      { label: 'Les règles de la location courte durée en 2026', slug: 'reglementation-lcd-france-2026' },
+      { label: 'Déclarer tes revenus Airbnb quand on débute', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'L\'abattement micro-BIC en 2026', slug: 'micro-bic-abattement-2026-airbnb' },
+      { label: 'Le numéro d\'enregistrement : les démarches', slug: 'numero-enregistrement-lcd-20-mai-2026-demarches' },
     ],
     recommendedNext: [
       { slug: 'declarer-lmnp-seul-decla-fr', reason: 'Tu es au régime réel ? La méthode pour déclarer seul' },
@@ -184,10 +184,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'louer-en-direct-securise': {
     articles: [
-      { label: 'Sécuriser le paiement résa directe', slug: 'securiser-paiement-reservation-directe-sans-airbnb' },
+      { label: 'Sécuriser le paiement sans Airbnb', slug: 'securiser-paiement-reservation-directe-sans-airbnb' },
       { label: 'Vérifier un voyageur avant d\'accepter', slug: 'verification-voyageurs-avant-accepter-reservation-lcd' },
-      { label: 'Driing, alternative directe à Airbnb', slug: 'driing-plateforme-vacances-sans-commissions' },
-      { label: 'Numéro d\'enregistrement 20 mai 2026', slug: 'numero-enregistrement-lcd-20-mai-2026-demarches' },
+      { label: 'Driing, la réservation directe sans commission', slug: 'driing-plateforme-vacances-sans-commissions' },
+      { label: 'Le numéro d\'enregistrement : les démarches', slug: 'numero-enregistrement-lcd-20-mai-2026-demarches' },
     ],
     recommendedNext: [
       { slug: 'annonce-directe', reason: 'Trouver plus de voyageurs en direct' },
@@ -196,10 +196,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'declarer-lmnp-seul-decla-fr': {
     articles: [
-      { label: 'Régime réel vs micro-BIC : la décision 2026', slug: 'regime-reel-vs-micro-bic-decision-2026' },
-      { label: 'LMNP vs LMP : ce qui change en 2026', slug: 'lmnp-vs-lmp-changement-2026-impact' },
-      { label: 'Guide fiscal débutant 2026', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
-      { label: 'Déclarer sa LMNP sans expert-comptable avec décla.fr', slug: 'declarer-lmnp-sans-expert-comptable-decla-fr' },
+      { label: 'Micro-BIC ou régime réel : comment choisir', slug: 'regime-reel-vs-micro-bic-decision-2026' },
+      { label: 'Loueur non professionnel ou professionnel : ce qui change en 2026', slug: 'lmnp-vs-lmp-changement-2026-impact' },
+      { label: 'Déclarer tes revenus Airbnb quand on débute', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'Déclarer ta location meublée seul avec Décla.fr', slug: 'declarer-lmnp-sans-expert-comptable-decla-fr' },
     ],
     recommendedNext: [
       { slug: 'fiscalite-reglementation-lcd-france-2026', reason: 'Le cadre légal complet, loi Le Meur incluse' },
@@ -207,9 +207,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'fiscalite-statut-conciergerie-tourisme': {
     articles: [
-      { label: 'Créer une conciergerie 2025', slug: 'creer-conciergerie-airbnb-2025' },
-      { label: 'Tarif conciergerie 2026', slug: 'tarif-conciergerie-lcd-grille-marche-2026' },
-      { label: 'Modèle contrat mandat', slug: 'contrat-mandat-conciergerie-lcd-modele-clauses' },
+      { label: 'Créer sa conciergerie : les étapes essentielles', slug: 'creer-conciergerie-airbnb-2025' },
+      { label: 'Les tarifs des conciergeries en 2026', slug: 'tarif-conciergerie-lcd-grille-marche-2026' },
+      { label: 'Le contrat de mandat : les 8 clauses à prévoir', slug: 'contrat-mandat-conciergerie-lcd-modele-clauses' },
     ],
     recommendedNext: [
       { slug: 'creer-conciergerie-lcd', reason: 'Méthode complète création' },
@@ -217,10 +217,10 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'creer-conciergerie-lcd': {
     articles: [
-      { label: 'Créer une conciergerie 2025', slug: 'creer-conciergerie-airbnb-2025' },
-      { label: 'Prospection : trouver le 1er mandat', slug: 'prospection-conciergerie-trouver-premier-mandat' },
-      { label: 'Scaler de 5 à 30 mandats', slug: 'scaler-conciergerie-5-30-mandats-process' },
-      { label: 'Recruter et fidéliser une équipe ménage', slug: 'equipe-menage-conciergerie-recruter-fideliser' },
+      { label: 'Créer sa conciergerie : les étapes essentielles', slug: 'creer-conciergerie-airbnb-2025' },
+      { label: 'Décrocher ton premier mandat de conciergerie', slug: 'prospection-conciergerie-trouver-premier-mandat' },
+      { label: 'Passer de 5 à 30 mandats en conciergerie', slug: 'scaler-conciergerie-5-30-mandats-process' },
+      { label: 'Recruter et garder une bonne équipe de ménage', slug: 'equipe-menage-conciergerie-recruter-fideliser' },
     ],
     recommendedNext: [
       { slug: 'fiscalite-statut-conciergerie-tourisme', reason: 'Loi Hoguet, statuts, TVA' },
@@ -238,9 +238,9 @@ const RELATIONS: Record<string, FormationRelations> = {
   },
   'ecrire-avis-repondre-voyageurs': {
     articles: [
-      { label: 'Obtenir des avis 5 étoiles', slug: 'obtenir-avis-5-etoiles-airbnb' },
-      { label: 'Gérer un mauvais avis Airbnb', slug: 'gerer-mauvais-avis-airbnb-reponse-hote' },
-      { label: 'Récupérer après un mauvais avis', slug: 'recuperer-mauvais-avis-airbnb-methode-5-etapes' },
+      { label: 'Obtenir plus d\'avis 5 étoiles sans insister', slug: 'obtenir-avis-5-etoiles-airbnb' },
+      { label: 'Répondre à un mauvais avis sans perdre ta place', slug: 'gerer-mauvais-avis-airbnb-reponse-hote' },
+      { label: 'Se relever après un mauvais avis, en 5 étapes', slug: 'recuperer-mauvais-avis-airbnb-methode-5-etapes' },
     ],
     recommendedNext: [
       { slug: 'optimiser-annonce-airbnb', reason: 'Avis = facteur de classement n°1' },

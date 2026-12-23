@@ -416,7 +416,7 @@ Mauvais exemples :
 
 
 ## Exercice
-**Exercice pratique :** Va sur app.driing.co et crée ton compte maintenant. Rédige ton message de bienvenue selon la structure de la slide 3. Ne passe pas à la leçon suivante sans avoir complété ces deux étapes, c'est la base sur laquelle tout le reste est construit.
+**Exercice pratique :** Va sur app.driing.co et crée ton compte maintenant. Rédige ton message de bienvenue selon la structure de cette leçon. Ne passe pas à la leçon suivante sans avoir complété ces deux étapes, c'est la base sur laquelle tout le reste est construit.
 
 :::quiz
 ? Quel nom de logement est le plus marquant ?
@@ -541,7 +541,7 @@ dans ce livret ou sur [Plateforme]."
 :::
 
 ## Exercice
-**Exercice pratique :** Complète maintenant les 3 sections dans Driing. Prends 20 minutes. Chaque section doit tenir sur un écran de smartphone sans qu'on ait à scroller excessivement. Si une section est trop longue : supprime le superflu. Le voyageur lit vite, sur son téléphone, entre deux activités.
+**Exercice pratique :** Complète maintenant les 3 sections dans Driing. Prends 20 minutes. Chaque section doit tenir sur un écran de smartphone sans trop faire défiler. Si une section est trop longue : supprime le superflu. Le voyageur lit vite, sur son téléphone, entre deux activités.
 
 :::quiz
 ? Comment rédiger l'information d'accès ?
@@ -893,7 +893,7 @@ LE QR CODE DANS LE LOGEMENT :
 
 → La subtilité : on ne demande pas un avis
   5 étoiles. On invite à partager son expérience.
-  C'est différent, et ça convertit mieux.
+  C'est différent, et ça marche mieux.
 
 :::exemple
 « Un mot dans le livre d'or nous fait toujours plaisir, et si vous avez aimé votre séjour, un avis sur la plateforme nous aide énormément. » Une phrase, pas de condition.

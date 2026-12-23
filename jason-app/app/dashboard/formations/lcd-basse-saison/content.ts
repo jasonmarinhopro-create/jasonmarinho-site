@@ -426,7 +426,7 @@ Pour en profiter :
 
 Attention : renforcer la vérification des profils
   pour les réservations J-0/J-1.
-  La clientèle last-minute est globalement
+  La clientèle de dernière minute est globalement
   plus imprévisible.
   → Le service de vérification voyageurs
     de Jason Marinho est particulièrement
@@ -1056,7 +1056,7 @@ SEGMENT 1, Voyageurs d'été
   ou "Profitez du calme de l'intersaison"
 
 SEGMENT 2, Voyageurs déjà venus en hiver
-→ Ce sont tes meilleurs prospects.
+→ Ce sont les plus susceptibles de revenir.
 → Ils savent déjà que c'est agréable
   en basse saison.
 

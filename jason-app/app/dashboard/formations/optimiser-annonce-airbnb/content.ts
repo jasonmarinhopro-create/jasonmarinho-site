@@ -1,7 +1,7 @@
 export const OPTIMISER_ANNONCE_FORMATION = {
   slug: 'optimiser-annonce-airbnb',
   title: 'Optimiser son annonce Airbnb : photos, titre, description, algorithme',
-  description: `L'algorithme Airbnb a changé de logique en 2026. Découvre comment remonter dans les résultats, rédiger un titre qui convertit, des photos qui font cliquer et une description qui vend, sans changer ton logement.`,
+  description: `L'algorithme Airbnb a changé de logique en 2026. Découvre comment remonter dans les résultats, rédiger un titre qui donne envie de réserver, des photos qui font cliquer et une description qui vend, sans changer ton logement.`,
   duration: '2h30',
   level: 'Débutant',
   objectifs: [
@@ -9,7 +9,7 @@ export const OPTIMISER_ANNONCE_FORMATION = {
     'Identifier les signaux qui font monter ou descendre ton annonce',
     `Rédiger un titre optimisé pour l'algorithme et les voyageurs`,
     'Organiser et optimiser ses photos pour maximiser le taux de clic',
-    'Écrire une description qui convertit les visites en réservations',
+    'Écrire une description qui transforme les visites en réservations',
     'Obtenir et maintenir le badge Coup de Cœur Voyageurs',
   ],
   modules: [
@@ -119,7 +119,7 @@ Pour l'obtenir, tu dois avoir :
 Dans ton tableau de bord Airbnb
 (Statistiques), surveille :
 
-CTR (Taux de clic)
+TAUX DE CLIC
 Objectif : > 2%
 Si en dessous : problème de photos
 ou de titre.
@@ -150,7 +150,7 @@ Dans tes statistiques Airbnb, compare chaque mois : vues de l'annonce, taux de c
 :::
 
 ## Exercice
-**Exercice pratique :** Ouvre maintenant tes statistiques Airbnb. Note tes 5 métriques clés : CTR, taux de conversion, taux de réponse, taux d'acceptation, note moyenne. Identifie la métrique la plus faible, c'est là que tu concentres tes efforts dans les leçons suivantes.
+**Exercice pratique :** Ouvre maintenant tes statistiques Airbnb. Note tes 5 métriques clés : taux de clic, taux de conversion, taux de réponse, taux d'acceptation, note moyenne. Identifie la métrique la plus faible, c'est là que tu concentres tes efforts dans les leçons suivantes.
 
 :::quiz
 ? Que cherche d'abord l'algorithme d'Airbnb ?
@@ -227,7 +227,7 @@ Si ton minimum est 3 nuits :
   des recherches (tous les séjours plus courts).
 
 Solution intelligente :
-→ 1 nuit en semaine (pro, last-minute)
+→ 1 nuit en semaine (pro, dernière minute)
 → 2 nuits le weekend (couples, courts séjours)
 → 3-7 nuits en haute saison
   (familles, vacances)
@@ -350,7 +350,7 @@ Ta photo principale est donc
 le seul levier de ton taux de clic.
 
 L'algorithme mesure ce taux de clic.
-Si les voyageurs scrollent sans cliquer,
+Si les voyageurs passent sans cliquer,
 ton annonce descend dans le classement.
 
 → Une mauvaise photo principale peut réduire
@@ -423,13 +423,13 @@ L'avantage d'Airbnb :
 tu peux changer ta photo principale
 à tout moment sans pénalité.
 
-Comment tester quelle photo convertit mieux :
+Comment tester quelle photo marche mieux :
 
 → Change ta photo principale.
 → Attends 2 semaines.
-→ Compare ton CTR (taux de clic)
+→ Compare ton taux de clic
   dans les statistiques Airbnb avant/après.
-→ Garde la version qui performe le mieux.
+→ Garde la version qui marche le mieux.
 
 Airbnb indique dans tes statistiques
 le nombre de vues de ton annonce.
@@ -555,7 +555,7 @@ Airbnb permet d'ajouter une légende
 à chaque photo.
 
 Peu d'hôtes l'utilisent.
-C'est pourtant un levier SEO interne :
+C'est pourtant un levier de référencement interne :
 
 → L'algorithme lit ces légendes pour
   comprendre et classer ton annonce
@@ -583,7 +583,7 @@ Légende faible : « Chambre ». Légende utile : « Chambre au calme côté cou
 :::
 
 ## Exercice
-**Exercice pratique :** Compte tes photos actuelles. Si tu en as moins de 20 : planifie une session photo cette semaine. Si tu en as plus de 20 : réorganise-les selon l'ordre recommandé en slide 3. Et ajoute des légendes à tes 5 meilleures photos, ça prend 10 minutes et améliore ton référencement interne Airbnb.
+**Exercice pratique :** Compte tes photos actuelles. Si tu en as moins de 20 : planifie une session photo cette semaine. Si tu en as plus de 20 : réorganise-les selon l'ordre recommandé dans cette leçon. Et ajoute des légendes à tes 5 meilleures photos, ça prend 10 minutes et améliore ton référencement interne Airbnb.
 
 :::quiz
 ? Combien de photos sont recommandées ?
@@ -676,7 +676,7 @@ Chalet ski in/ski out · Les Arcs ·
 Accès pistes direct
 
 → La localisation précise est essentielle
-  pour le SEO interne Airbnb.
+  pour le référencement interne Airbnb.
   "Paris" est trop vague.
   "Marais", "Oberkampf", "Batignolles"
   te positionnent sur des recherches précises.
@@ -688,7 +688,7 @@ Le second dit le type, l'atout et l'emplacement, ce que le voyageur compare dans
 :::
 
 ## Les mots à utiliser et à éviter
-MOTS QUI PERFORMENT :
+MOTS QUI MARCHENT :
 → Cosy, lumineux, calme, vue, terrasse
 → Fibre, bureau, espace travail
 → Charme, authentique, design
@@ -837,7 +837,7 @@ bouton: Ouvrir mes logements
       lessons: [
         {
           id: 31,
-          title: `La structure d'une description qui convertit`,
+          title: `La structure d'une description qui donne envie de réserver`,
           duration: '12 min',
           content: `:::bref
 - La plupart des descriptions informent sans donner envie.
@@ -845,7 +845,7 @@ bouton: Ouvrir mes logements
 - Commence par ce que le voyageur va vivre, pas par la surface.
 :::
 
-## Ce que la plupart des hôtes écrivent (et pourquoi ça ne convertit pas)
+## Ce que la plupart des hôtes écrivent (et pourquoi ça ne donne pas envie)
 Description type de la plupart des hôtes :
 
 "Bel appartement de 55m², 2 pièces,
@@ -905,7 +905,7 @@ Ta promesse personnelle.
 :::
 
 ## Les mots qui vendent et ceux qui refroidissent
-MOTS QUI CONVERTISSENT :
+MOTS QUI DONNENT ENVIE :
 → "Vous vous sentirez..."
 → "Idéal pour..."
 → "À deux pas de..."
@@ -929,7 +929,7 @@ MOTS QUI REFROIDISSENT :
 
 
 ## Exercice
-**Exercice pratique :** Réécris les 3 premières lignes de ta description selon la structure de la slide 3. Commence par l'expérience, pas par la surface. Montre-les à quelqu'un qui ne connaît pas ton logement, est-ce qu'il a envie d'y aller ? Si oui : publie. Si non : retravaille l'accroche.
+**Exercice pratique :** Réécris les 3 premières lignes de ta description selon la structure de cette leçon. Commence par l'expérience, pas par la surface. Montre-les à quelqu'un qui ne connaît pas ton logement, est-ce qu'il a envie d'y aller ? Si oui : publie. Si non : retravaille l'accroche.
 
 :::quiz
 ? Par quoi commencer ta description ?
@@ -949,7 +949,7 @@ MOTS QUI REFROIDISSENT :
         },
         {
           id: 32,
-          title: `Le SEO interne Airbnb : écrire pour l'algorithme`,
+          title: `Le référencement interne Airbnb : écrire pour l'algorithme`,
           duration: '12 min',
           content: `:::bref
 - L'algorithme lit ta description pour situer ton logement et le relier aux recherches.
@@ -1008,7 +1008,7 @@ CIBLE GÉNÉRALE :
   (rue célèbre, monument, marché, parc)
 
 → Ne JAMAIS bourrer les mots-clés.
-  L'algorithme pénalise le keyword stuffing.
+  L'algorithme pénalise l'accumulation de mots-clés.
   Intègre-les naturellement dans des phrases.
 
 :::astuce
@@ -1136,7 +1136,7 @@ Même règle, ton accueillant.
 :::
 
 ## Exercice
-**Exercice pratique :** Relis ton règlement actuel. Comptes-en les règles. Si tu en as plus de 8-10 : supprime les règles qui ne sont pas vraiment essentielles. Reformule les règles restantes de façon positive quand c'est possible ("Silence demandé après 22h" plutôt que "Interdit de faire du bruit"). Un règlement bienveillant et concis convertit mieux qu'une liste d'interdictions.
+**Exercice pratique :** Relis ton règlement actuel. Comptes-en les règles. Si tu en as plus de 8-10 : supprime les règles qui ne sont pas vraiment essentielles. Reformule les règles restantes de façon positive quand c'est possible ("Silence demandé après 22h" plutôt que "Interdit de faire du bruit"). Un règlement bienveillant et concis marche mieux qu'une liste d'interdictions.
 
 :::quiz
 ? Pourquoi un règlement trop strict nuit-il au classement ?
@@ -1422,7 +1422,7 @@ MODULE 1
 MODULE 2
 □ Choisir et optimiser ta photo principale
 □ Organiser tes photos dans le bon ordre
-□ Ajouter des légendes SEO
+□ Ajouter des légendes avec tes mots-clés
 
 MODULE 3
 □ Rédiger un titre optimisé pour l'algorithme
@@ -1430,8 +1430,8 @@ MODULE 3
 □ Adapter le titre selon la saison
 
 MODULE 4
-□ Structurer une description qui convertit
-□ Intégrer les mots-clés SEO naturellement
+□ Structurer une description qui donne envie de réserver
+□ Intégrer les mots-clés naturellement
 □ Simplifier ton règlement sans perdre
   la protection
 
@@ -1469,7 +1469,7 @@ Formation 5
 * Comparer vues, taux de clic et réservations avant et après
 - Compter tes abonnés
 - Demander à un ami
-= Ces chiffres montrent si l'annonce attire et convertit mieux.
+= Ces chiffres montrent si l'annonce attire et marche mieux.
 :::
 
 :::action

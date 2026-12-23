@@ -5,17 +5,17 @@ export const TARIFICATION_DYNAMIQUE_FORMATION = {
   duration: '2h00',
   level: 'Intermédiaire',
   objectifs: [
-    'Comprendre les 3 métriques clés du revenue management en LCD',
+    'Comprendre les 3 chiffres clés pour fixer tes prix',
     'Calculer son prix minimum et son prix de base',
     'Identifier les facteurs qui font monter ou descendre la demande',
     'Choisir et configurer un outil de tarification dynamique',
-    'Mettre en place les règles essentielles : séjour minimum, last-minute, événements',
+    'Mettre en place les règles essentielles : séjour minimum, dernière minute, événements',
     'Suivre ses performances et ajuster sa stratégie chaque mois',
   ],
   modules: [
     {
       id: 1,
-      title: 'Les bases du revenue management en LCD',
+      title: 'Les bases pour bien fixer tes prix',
       duration: '25 min',
       lessons: [
         {
@@ -98,7 +98,7 @@ TAUX D'OCCUPATION
 → Si > 85% : tu laisses de l'argent -
   tes prix sont trop bas
 
-ADR (Average Daily Rate)
+PRIX MOYEN PAR NUIT (ADR)
 → Revenu moyen par nuit louée
 → = Revenus bruts / Nuits louées
 → En hausse = ta stratégie fonctionne
@@ -259,7 +259,7 @@ FACTEURS QUI FONT MONTER LES PRIX :
   sur ta zone à ces dates
   → Signal que tu peux monter
 
-→ RÉSERVATION AVANCÉE (early booking)
+→ RÉSERVATION AVANCÉE 
   60+ jours à l'avance
   → Tu peux facturer une prime
     pour la garantie de disponibilité
@@ -268,13 +268,13 @@ FACTEURS QUI FONT BAISSER LES PRIX :
 
 → BASSE SAISON
 → DATES NON RÉSERVÉES PROCHES
-  (last-minute discount)
+  (remise de dernière minute)
 → MARCHÉ LOCAL SOUS PRESSION
   Beaucoup de logements disponibles
 
 
 ## Exercice
-**Exercice pratique :** Calcule ton prix minimum maintenant avec la formule de la slide 2. Puis recherche 5 logements comparables sur Airbnb dans ta zone et note leur prix moyen. Ces deux chiffres sont tes premières configurations dans tout outil de tarification dynamique.
+**Exercice pratique :** Calcule ton prix minimum maintenant avec la formule de cette leçon. Puis recherche 5 logements comparables sur Airbnb dans ta zone et note leur prix moyen. Ces deux chiffres sont tes premières configurations dans tout outil de tarification dynamique.
 
 :::quiz
 ? 800 € de charges, 20 nuits louées et 60 € de ménage par séjour d'une nuit : quel plancher ?
@@ -475,7 +475,7 @@ AVEC BEYOND :
 POINT CRITIQUE :
 → Ne connecte PAS Booking directement
   à deux outils différents en même temps.
-→ Choisis un seul outil de pricing
+→ Choisis un seul outil de tarification
   par plateforme pour éviter les conflits.
 
 → Si tu es sur Airbnb et Booking :
@@ -524,7 +524,7 @@ HAUTE SAISON (été, vacances scolaires)
 BASSE SAISON (novembre, janvier, février)
 → Ajuster : "Maximiser l'occupation"
 → Séjour minimum réduit (1-2 nuits)
-→ Activer les remises last-minute
+→ Activer les remises de dernière minute
   (réductions automatiques sur les dates
    non réservées à 3-7 jours)
 
@@ -689,14 +689,14 @@ DERNIÈRE MINUTE (J-3 à J-7)
 → Réduire automatiquement à 1 nuit
   les dates non réservées proches
 → L'outil le gère automatiquement
-  si tu actives les règles last-minute
+  si tu actives les règles de dernière minute
 
 :::astuce
 Minimum plus long en haute saison (3 à 7 nuits selon ta destination), plus court en basse saison. Le minimum suit la demande, comme le prix.
 :::
 
 ## Exercice
-**Exercice pratique :** Regarde ton calendrier des 3 prochains mois. Identifie les nuits orphelines actuelles, des nuits vides entre deux réservations. Si ton outil de pricing ne les gère pas automatiquement, configure dès maintenant un minimum de 1 nuit pour ces dates spécifiques. Chaque nuit orpheline récupérée = revenu pur.
+**Exercice pratique :** Regarde ton calendrier des 3 prochains mois. Identifie les nuits orphelines actuelles, des nuits vides entre deux réservations. Si ton outil de tarification ne les gère pas automatiquement, configure dès maintenant un minimum de 1 nuit pour ces dates spécifiques. Chaque nuit orpheline récupérée = revenu pur.
 
 :::quiz
 ? Une nuit libre est coincée entre deux réservations, avec 3 nuits minimum. Que faire ?
@@ -766,7 +766,7 @@ En début de chaque année (janvier) :
   centre des congrès
 → Note les 10-15 dates les plus impactantes
 
-Puis dans ton outil de pricing :
+Puis dans ton outil de tarification :
 → Bloque ces dates dans ton calendrier
   (ne les vends pas à l'avance au prix normal)
 → Configure des majorations manuelles
@@ -812,7 +812,7 @@ CE QUE VOUS POUVEZ VOIR :
 
 
 ## Exercice
-**Exercice pratique :** Cette semaine : cherche sur Google les 5 événements les plus importants de ta ville pour les 3 prochains mois. Pour chacun : configure une majoration manuelle dans ton outil de pricing (ou dans ton calendrier Airbnb si tu n'as pas encore d'outil). Ne laisse plus jamais passer un pic de demande au prix normal.
+**Exercice pratique :** Cette semaine : cherche sur Google les 5 événements les plus importants de ta ville pour les 3 prochains mois. Pour chacun : configure une majoration manuelle dans ton outil de tarification (ou dans ton calendrier Airbnb si tu n'as pas encore d'outil). Ne laisse plus jamais passer un pic de demande au prix normal.
 
 :::quiz
 ? Où repérer les salons professionnels de ta ville ?
@@ -832,7 +832,7 @@ CE QUE VOUS POUVEZ VOIR :
         },
         {
           id: 23,
-          title: 'Les remises intelligentes : early booking et last-minute',
+          title: 'Les remises intelligentes : réservation anticipée et dernière minute',
           duration: '11 min',
           content: `:::bref
 - Une remise pour réservation anticipée sécurise ton calendrier tôt.
@@ -840,11 +840,11 @@ CE QUE VOUS POUVEZ VOIR :
 - Aucune remise ne doit passer sous ton prix minimum.
 :::
 
-## La remise early booking : inciter à réserver tôt
+## La remise de réservation anticipée : inciter à réserver tôt
 Une réservation confirmée 60 jours à l'avance
 te donne de la visibilité et de la sécurité.
 
-LOGIQUE DE L'EARLY BOOKING :
+LOGIQUE DE LA RÉSERVATION ANTICIPÉE :
 → Tu offres -5 à -10% pour une
   réservation faite 60+ jours à l'avance
 → En échange : revenus sécurisés tôt,
@@ -872,14 +872,14 @@ IMPACT :
 Remise de 8 % pour une réservation faite plus de 90 jours avant l'arrivée : sur 600 €, tu offres 48 €, mais la semaine est vendue et tu peux préparer le reste de la saison sereinement.
 :::
 
-## La remise last-minute : ne pas laisser de nuits vides
+## La remise de dernière minute : ne pas laisser de nuits vides
 La pire situation en LCD :
 une nuit vide la veille pour demain.
 
 C'est 0€ encaissé alors que 75€
 auraient été mieux que rien.
 
-LOGIQUE DU LAST-MINUTE :
+LOGIQUE DE LA DERNIÈRE MINUTE :
 → Si une date n'est pas réservée à J-3,
   baisse automatiquement le prix
   pour la remplir.
@@ -893,14 +893,14 @@ RÈGLES RECOMMANDÉES :
 → J-1 : -15 à -20% sur le prix du jour
 
 OÙ CONFIGURER :
-→ Pricelabs : "Remises last-minute"
+→ Pricelabs : "Remises dernière minute"
   dans les paramètres de tarification
 → Beyond : "Règles de prix proches"
 → Airbnb : "Remise de dernière minute"
   dans les promotions
 
 Attention : toujours avec ton prix minimum
-comme plancher. La remise last-minute
+comme plancher. La remise de dernière minute
 ne doit jamais tomber sous ce seuil.
 
 :::erreur
@@ -929,7 +929,7 @@ SOLUTION :
   être vendue avec le minimum habituel,
   l'outil réduit le minimum à 1-2 nuits.
 → Ces dates se vendent souvent bien
-  en promotion last-minute.
+  en promotion de dernière minute.
 → Active cette règle dans ton outil.
   C'est du revenu récupéré automatiquement.
 
@@ -938,7 +938,7 @@ Une nuit libre entre deux réservations vaut mieux à prix réduit que vide : c'
 :::
 
 ## Exercice
-**Exercice pratique :** Configure maintenant les remises last-minute dans ton outil (ou dans les Promotions Airbnb si tu n'as pas encore de Pricelabs/Beyond). Utilise les taux de la slide 3 : -5% à J-7, -10% à J-3, -15% à J-1. Garde ton prix minimum comme plancher absolu. Ces règles tournent seules et récupèrent des revenus que tu perds actuellement.
+**Exercice pratique :** Configure maintenant les remises de dernière minute dans ton outil (ou dans les Promotions Airbnb si tu n'as pas encore de Pricelabs/Beyond). Utilise les taux de cette leçon : -5% à J-7, -10% à J-3, -15% à J-1. Garde ton prix minimum comme plancher absolu. Ces règles tournent seules et récupèrent des revenus que tu perds actuellement.
 
 :::quiz
 ? Pourquoi offrir une remise de 5 à 10 % pour une réservation 60 jours à l'avance ?
@@ -991,7 +991,7 @@ Cible : 65-75% annuel
 → Si > 85% 2 mois de suite :
   monte le prix de base de 10-15%
 
-CHIFFRE 2, ADR (revenu moyen par nuit louée)
+CHIFFRE 2, PRIX MOYEN PAR NUIT LOUÉE (ADR)
 → En hausse = tu vends mieux
 → En baisse alors que l'occupation monte :
   tu brades trop
@@ -1007,7 +1007,7 @@ CHIFFRE 4, FENÊTRE DE RÉSERVATION MOYENNE
   réservent-ils en moyenne ?
 → Si elle raccourcit : marché qui réserve
   de plus en plus tard → ajuste tes
-  remises last-minute
+  remises de dernière minute
 
 :::exemple
 Octobre : 18 nuits louées sur 31, revenu 1 620 €.
@@ -1022,7 +1022,7 @@ en fonction des signaux du marché.
 
 AJUSTER À LA HAUSSE si :
 → Taux d'occupation > 80% sur 2 mois
-→ Tu as des réservations last-minute
+→ Tu as des réservations de dernière minute
   au prix plein régulièrement
 → Tes concurrents affichent des prix
   significativement plus élevés que toi
@@ -1046,7 +1046,7 @@ RÈGLE PRATIQUE :
 Compare toujours un mois au même mois de l'année précédente, jamais à celui d'avant : la saison change tout.
 :::
 
-## Les outils de benchmarking concurrentiel
+## Les outils pour te comparer aux autres
 Pour savoir si ta stratégie est juste,
 tu as besoin de te comparer
 à tes concurrents.
@@ -1054,14 +1054,14 @@ tu as besoin de te comparer
 PRICELABS MARKET DASHBOARD
 → Voir les taux d'occupation moyens
   de ta zone par mois
-→ Voir les ADR moyens de tes concurrents
+→ Voir les prix moyens par nuit de tes concurrents
 → Comparer ta performance au marché
 
 AIRDNA (outil complémentaire)
 → Données de marché détaillées
 → Estimation de revenus potentiels
   pour n'importe quel logement en France
-→ Utile pour benchmarker ta performance
+→ Utile pour te comparer aux autres logements
 
 MÉTHODE MANUELLE (gratuite)
 → Cherche tes 5 concurrents directs
@@ -1075,7 +1075,7 @@ MÉTHODE MANUELLE (gratuite)
 
 
 ## Exercice
-**Exercice pratique :** Crée maintenant dans ton Google Sheet de pilotage (formation Automatisation) un onglet "Tarification" avec 4 colonnes : Mois | Taux occupation | ADR | RevPAN. Remplis-le avec les 3 derniers mois. Ce tableau simple, mis à jour chaque mois en 5 minutes, te donne tout ce qu'il faut pour piloter ta stratégie.
+**Exercice pratique :** Crée maintenant dans ton Google Sheet de pilotage (formation Automatisation) un onglet "Tarification" avec 4 colonnes : Mois | Taux occupation | Prix moyen par nuit | RevPAN. Remplis-le avec les 3 derniers mois. Ce tableau simple, mis à jour chaque mois en 5 minutes, te donne tout ce qu'il faut pour piloter ta stratégie.
 
 :::quiz
 ? Ton occupation dépasse 85 % deux mois de suite. Que faire ?
@@ -1122,7 +1122,7 @@ Ce qui se passe sans prix minimum :
 
 RÈGLE ABSOLUE :
 → Configure ton prix minimum
-  AVANT d'activer tout outil de pricing.
+  AVANT d'activer tout outil de tarification.
 → Vérifie-le chaque mois.
 → Il doit toujours couvrir :
   charges fixes ramenées à la nuit
@@ -1186,7 +1186,7 @@ Les prix des voisins sont une information, pas une consigne. Ton logement, tes a
 :::
 
 ## Exercice
-**Exercice pratique :** Vérification rapide : ouvre ton outil de pricing ou ton tableau de bord Airbnb. Est-ce que tu as un prix minimum configuré ? Est-il au bon niveau (charges + ménage + marge) ? Si ce n'est pas le cas ou si tu n'es pas sûr : recalcule-le avec la formule de la leçon 1.2 et mets-le à jour maintenant.
+**Exercice pratique :** Vérification rapide : ouvre ton outil de tarification ou ton tableau de bord Airbnb. Est-ce que tu as un prix minimum configuré ? Est-il au bon niveau (charges + ménage + marge) ? Si ce n'est pas le cas ou si tu n'es pas sûr : recalcule-le avec la formule de la leçon 1.2 et mets-le à jour maintenant.
 
 :::quiz
 ? Un outil propose 28 € la nuit alors que ton ménage coûte 50 €. Quelle erreur a été faite ?
@@ -1218,14 +1218,14 @@ Les prix des voisins sont une information, pas une consigne. Ton logement, tes a
 SEMAINE 1, LES FONDATIONS
 □ Calculer son prix minimum
 □ Identifier son prix de base
-  (benchmarking 5 concurrents)
+  (comparer 5 concurrents)
 □ Activer la tarification intelligente Airbnb
    OU s'inscrire à l'essai Pricelabs/Beyond
 
 SEMAINE 2, CONFIGURATION
 □ Connecter ses plateformes à l'outil
 □ Configurer prix minimum + prix de base
-□ Activer les remises last-minute
+□ Activer les remises de dernière minute
 □ Activer la règle des nuits orphelines
 
 SEMAINE 3, STRATÉGIE AVANCÉE
@@ -1283,7 +1283,7 @@ CE QUE VOUS SAVEZ MAINTENANT FAIRE :
 
 MODULE 1
 □ Comprendre les 3 métriques clés :
-  taux d'occupation, ADR, RevPAN
+  taux d'occupation, prix moyen par nuit, RevPAN
 □ Calculer son prix minimum
   et son prix de base
 
@@ -1296,8 +1296,8 @@ MODULE 3
 □ Optimiser la durée minimale de séjour
   selon les périodes
 □ Anticiper et capter les événements locaux
-□ Configurer les remises early booking
-  et last-minute intelligemment
+□ Configurer les remises de réservation anticipée
+  et dernière minute intelligemment
 
 MODULE 4
 □ Suivre les 4 métriques mensuelles
@@ -1314,7 +1314,7 @@ MODULE 4
 ## Exercice
 **L'action finale de la formation :**
 
-Une seule action aujourd'hui : calcule ton prix minimum exact avec la formule du module 1. C'est le chiffre le plus important de toute cette formation. Configure-le dans ton outil de pricing, ou dans les paramètres Airbnb si tu n'as pas encore d'outil spécialisé.
+Une seule action aujourd'hui : calcule ton prix minimum exact avec la formule du module 1. C'est le chiffre le plus important de toute cette formation. Configure-le dans ton outil de tarification, ou dans les paramètres Airbnb si tu n'as pas encore d'outil spécialisé.
 
 Tout le reste peut attendre demain.
 Ce chiffre, non.

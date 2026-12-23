@@ -7,7 +7,7 @@ export const PHOTOGRAPHIE_LCD_FORMATION = {
   objectifs: [
     `Comprendre pourquoi les photos pèsent autant sur les clics et les réservations`,
     `Maîtriser la composition et la lumière naturelle pour photographier ton logement`,
-    `Préparer chaque pièce avec une logique "home staging" professionnelle`,
+    `Préparer chaque pièce avec une logique "mise en scène" professionnelle`,
     `Tirer le meilleur de ton smartphone, sans matériel coûteux`,
     `Photographier les pièces difficiles (salle de bain, petits espaces, contre-jour)`,
     `Retoucher tes photos en 5 minutes avec une app gratuite`,
@@ -60,7 +60,7 @@ Une photo médiocre te coûte chaque mois plus que tu ne le penses.
 
 Et le pire :
 
-> *Plus l'algorithme apprend que ton annonce ne convertit pas, moins il la montre.*
+> *Plus l'algorithme apprend que ton annonce ne donne pas envie, moins il la montre.*
 
 Une mauvaise photo de couverture **ne stagne pas**, elle te fait descendre dans les résultats au fil du temps.
 
@@ -130,7 +130,7 @@ C'est le test que les designers Airbnb utilisent en interne quand ils auditent d
         },
         {
           id: 2,
-          title: `La photo de couverture : ton seul prospect en 1 image`,
+          title: `La photo de couverture : tout se joue en 1 image`,
           duration: '7 min',
           content: `:::bref
 - Une seule photo fait le clic : la couverture.
@@ -156,7 +156,7 @@ Toutes les autres servent à confirmer ou à infirmer la promesse de la premièr
 Appartement avec balcon sur la mer : couverture = le salon ouvert sur la mer, prise depuis le fond de la pièce. Pas la salle de bain refaite, même si elle t'a coûté cher : la couverture vend la promesse.
 :::
 
-## Les 3 critères d'une photo de couverture qui convertit
+## Les 3 critères d'une photo de couverture qui donne envie de réserver
 
 Après avoir audité plus de 4 000 annonces LCD, les meilleures photos de couverture respectent toutes les **3 mêmes critères** :
 
@@ -329,7 +329,7 @@ Sur Airbnb, la grille affiche des photos **paysage**. Une photo verticale sera *
 
 > **Correction :** **toutes** les photos de ton annonce doivent être en mode paysage. Bascule ton téléphone en horizontal avant chaque cliché.
 
-## Le scoring rapide de ton annonce
+## Noter ton annonce en 1 minute
 
 Compte les erreurs que tu as identifiées sur tes photos actuelles :
 
@@ -428,7 +428,7 @@ Voici la hiérarchie d'impact, du plus important au moins important, sur la qual
 |---|---|
 | **Lumière naturelle** | 50 % |
 | **Composition et angle** | 25 % |
-| **Mise en scène** *(home staging)* | 15 % |
+| **Mise en scène** | 15 % |
 | Réglages d'appareil *(HDR, expo)* | 7 % |
 | Matériel utilisé | 3 % |
 
@@ -624,7 +624,7 @@ texte: Vérifie ce que tu as déjà et commande seulement ce qui manque.
       lessons: [
         {
           id: 31,
-          title: `Checklist home staging, 23 points à vérifier`,
+          title: `Checklist de mise en scène, 23 points à vérifier`,
           duration: '12 min',
           content: `:::bref
 - Les belles annonces sont surtout mieux préparées.
@@ -697,7 +697,7 @@ Avant de prendre ta première photo :
 1. **Imprime cette checklist** *(ou note les 23 points sur ton téléphone)*.
 2. **Fais le tour** de ton logement, coche ce qui est OK, note ce qui manque.
 
-> Si tu coches **moins de 18 points sur 23**, tu sais déjà pourquoi tes photos sous-performent. Tu n'as même pas encore besoin de refaire les photos, **range** et **range encore** avant de cliquer.
+> Si tu coches **moins de 18 points sur 23**, tu sais déjà pourquoi tes photos marchent mal. Tu n'as même pas encore besoin de refaire les photos, **range** et **range encore** avant de cliquer.
 
 :::quiz
 ? Qu'est-ce qui distingue les annonces qui font cliquer ?
@@ -1667,7 +1667,7 @@ bouton: Ouvrir mon calendrier
 
 Avant chaque photo, exécute ce **mini-rituel** :
 
-1. **Range et fais le home staging** *(cf. module 3, checklist 23 points)*.
+1. **Range et mets en scène** *(cf. module 3, checklist 23 points)*.
 2. **Allume toutes les lampes.**
 3. **Ouvre tous les rideaux.**
 4. **Vérifie l'heure** *(cf. module 4, leçon 2)*.
@@ -2515,7 +2515,7 @@ Très utile pour **fixer une zone problématique** sans toucher au reste.
 Tu peux avoir **30 superbes photos**. Si la 1ère est mauvaise, le voyageur ne verra jamais les 29 autres.
 
 - Sur **Airbnb**, un voyageur ne regarde souvent que **les premières photos** avant de décider : cliquer sur *« Réserver »* ou retourner aux résultats.
-- Sur **Booking**, il scrolle **3 photos**.
+- Sur **Booking**, il fait défiler **3 photos**.
 - Sur ton **site direct**, c'est entre **2 et 4**.
 
 > Donc tes **5 premières photos** ont **95 % du poids** de conversion.
@@ -2557,7 +2557,7 @@ Les 5 premières photos racontent ton logement à elles seules. Les suivantes se
 
 ## Photos 6 à 15 : approfondissement
 
-Le voyageur intéressé continue à scroller. Ces photos **confirment** la promesse globale :
+Le voyageur intéressé continue à faire défiler. Ces photos **confirment** la promesse globale :
 
 - **Photo 6 :** 2e chambre *(si applicable)*.
 - **Photo 7 :** salle de bain principale *(ou 2e si déjà mise)*.
@@ -2693,7 +2693,7 @@ Mêmes mesures, mêmes conditions.
 
 ### Étape 4, Compare les 2 périodes
 
-| Période | Vues | Clics | CTR |
+| Période | Vues | Clics | Taux de clic |
 |---|---|---|---|
 | **Photo A** | 1000 | 30 | 3 % |
 | **Photo B** | 1000 | 50 | **5 %** |
@@ -2728,14 +2728,14 @@ Mêmes mesures, mêmes conditions.
 
 ### Tu peux NE PAS tester si
 
-- Ta couverture **cartonne déjà** *(CTR > 5 %, calendrier rempli)*.
+- Ta couverture **cartonne déjà** *(taux de clic > 5 %, calendrier rempli)*.
 - Tu n'as **qu'une seule photo** possible *(très petit logement, peu d'options)*.
 
 ## Méthode avancée : tester aussi les photos 2-5
 
 **Ce n'est pas que la photo 1 qui compte.** Si la couverture séduit mais que la photo 2 décevoit, le voyageur quitte.
 
-1. Au bout de 1 mois, regarde tes statistiques : combien de gens ont **commencé à scroller**, combien sont allés **jusqu'à la photo 5**, combien ont **demandé**.
+1. Au bout de 1 mois, regarde tes statistiques : combien de gens ont **commencé à faire défiler**, combien sont allés **jusqu'à la photo 5**, combien ont **demandé**.
 2. Si beaucoup commencent mais peu vont jusqu'au bout, ta **photo 2 ou 3 est faible**. Remplace-la.
 3. **Re-test 14 jours.**
 
@@ -2751,9 +2751,9 @@ Mêmes mesures, mêmes conditions.
 
 ## Le repère de qualité Airbnb
 
-À titre indicatif, voici ce qu'Airbnb considère comme un bon taux de clic *(CTR)* :
+À titre indicatif, voici ce qu'Airbnb considère comme un bon taux de clic :
 
-| CTR | Verdict |
+| Taux de clic | Verdict |
 |---|---|
 | **< 2 %** | Annonce en difficulté, **refonte recommandée**. |
 | **2 à 4 %** | Moyenne du marché, améliorations possibles. |
@@ -2779,7 +2779,7 @@ Mêmes mesures, mêmes conditions.
 - **Mesure l'impact** des nouvelles photos.
 - **Compare** avec la même période l'année précédente *(si données dispo)*.
 
-> Si à 30 jours ton CTR est passé de **3 % à 5 %+**, tu as multiplié tes réservations **par 1,5** sans changer un seul autre paramètre.
+> Si à 30 jours ton taux de clic est passé de **3 % à 5 %+**, tu as multiplié tes réservations **par 1,5** sans changer un seul autre paramètre.
 
 > *Bienvenue dans le club des annonces qui font cliquer.*
 
@@ -2814,7 +2814,7 @@ Bonne séance, et prends ton temps.
 - La météo
 * Les vues et les réservations
 - Le nombre de likes Instagram
-= Ce sont les statistiques de l'annonce qui disent laquelle convertit.
+= Ce sont les statistiques de l'annonce qui disent laquelle marche le mieux.
 :::
 
 :::action

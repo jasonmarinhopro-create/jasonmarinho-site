@@ -13,13 +13,18 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import { rememberLessonReturn } from './LessonReturnPill'
 import { plainText, type Block, type CardBlock } from '@/lib/formations/blocks'
 
+/** Espace insécable avant « : ? ! ; » : la ponctuation ne passe jamais seule à la ligne. */
+export function insecable(s: string): string {
+  return s.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+}
+
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 }
 
 /** Gras, italique et code en ligne ; tout le reste est échappé. */
 export function formatInline(text: string): string {
-  return escapeHtml(text)
+  return escapeHtml(insecable(text))
     .replace(/\*\*([^*]+)\*\*/g, '<strong class="lc-mark">$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em class="lc-em">$1</em>')
     .replace(/\n/g, '<br/>')
@@ -49,6 +54,7 @@ function ItemList({ style, items }: { style: string; items: string[] }) {
         {style === 'good' ? <CheckCircle size={17} weight="fill" color="var(--success-1)" />
           : style === 'bad' ? <XCircle size={17} weight="fill" color="var(--danger)" />
           : style === 'arrow' ? <ArrowRight size={15} weight="bold" color="var(--accent-text)" />
+          : style === 'check' ? <span className="lc-case" />
           : <span className="lc-dot" />}
         <Html text={it} />
       </li>
@@ -124,6 +130,7 @@ function BlockView({ b, quiz, onAnswer, action, onAction, returnLabel }: {
               {b.style === 'good' ? <CheckCircle size={18} weight="fill" color="var(--success-1)" />
                 : b.style === 'bad' ? <XCircle size={18} weight="fill" color="var(--danger)" />
                 : b.style === 'arrow' ? <ArrowRight size={16} weight="bold" color="var(--accent-text)" />
+                : b.style === 'check' ? <span className="lc-case" />
                 : <span className="lc-dot" />}
               <Html text={it} />
             </li>
@@ -156,7 +163,7 @@ function BlockView({ b, quiz, onAnswer, action, onAction, returnLabel }: {
           <pre className="lc-pre">{b.text}</pre>
         </div>
       )
-    case 'card': return <CardView c={b} />
+    case 'card': return <div className="lc-cards"><CardView c={b} /></div>
     case 'cards': return <div className="lc-cards">{b.items.map((c, j) => <CardView key={j} c={c} delay={j} />)}</div>
     case 'compare':
       return (
@@ -301,9 +308,9 @@ function ActionView({ b, state, onAction, returnLabel }: {
 const LC_CSS = `
         .lc { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.75; color: var(--text-2); }
         .lc h2 { font-family: var(--font-fraunces), serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--text); margin: 18px 0 0; scroll-margin-top: 90px; }
-        .lc h3 { font-size: 17px; font-weight: 600; color: var(--text); margin: 8px 0 0; scroll-margin-top: 90px; }
+        .lc h3 { font-family: inherit; font-size: 17px; font-weight: 600; color: var(--text); margin: 8px 0 0; scroll-margin-top: 90px; }
         .lc p { margin: 0; }
-        .lc-label { font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-text); margin-top: 4px; }
+        .lc-label { font-size: 17px; font-weight: 600; color: var(--text); margin-top: 4px; }
         .lc ul, .lc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
         .lc-li { display: flex; gap: 10px; align-items: flex-start; }
         .lc-li svg, .lc-dot { flex-shrink: 0; margin-top: 6px; }
@@ -336,8 +343,9 @@ const LC_CSS = `
         .lc-exemple .lc-callout-t, .lc-exemple svg { color: #FFD56B; }
         [data-theme=light] .lc-exemple .lc-callout-t, [data-theme=light] .lc-exemple svg { color: #8A6A10; }
         .lc-astuce .lc-callout-t, .lc-astuce svg { color: var(--accent-text); }
-        .lc-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-        .lc-fig { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 2px; animation: lcPop .5s ease both; }
+        .lc-case { flex-shrink: 0; width: 17px; height: 17px; margin-top: 6px; border-radius: 5px; border: 1.5px solid var(--accent-text); opacity: .7; }
+        .lc-figs { display: flex; flex-wrap: wrap; gap: 10px; }
+        .lc-fig { flex: 1 1 140px; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 2px; animation: lcPop .5s ease both; }
         .lc-fig strong { font-family: var(--font-fraunces), serif; font-weight: 500; font-size: 30px; line-height: 1.1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
         .lc-fig span { font-size: 13px; color: var(--text-3); line-height: 1.4; }
         .lc-quiz { border: 1.5px solid var(--accent-border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
@@ -369,12 +377,15 @@ const LC_CSS = `
         .lc h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .lc-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; background: var(--accent-text); color: var(--bg); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
         .lc-badge.n { width: 26px; height: 26px; padding: 0; justify-content: center; border-radius: 50%; font-size: 13px; }
-        .lc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; align-items: start; }
-        .lc-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); min-width: 0; animation: lcIn .35s ease both; }
-        .lc-card-n { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #2A2100; background: linear-gradient(150deg, #FFE39A, #FFD56B); box-shadow: 0 6px 14px -8px rgba(229,181,63,.9); }
-        .lc-card-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 15px; line-height: 1.6; }
-        .lc-card-t { font-weight: 700; color: var(--text); font-size: 15.5px; line-height: 1.35; }
-        .lc-card-note { font-weight: 500; color: var(--text-3); font-size: 13px; margin-left: 6px; }
+        /* Rubriques en lignes, une seule colonne : jamais de trou blanc (24/12/2026) */
+        .lc-cards { display: flex; flex-direction: column; }
+        .lc-card { display: flex; gap: 18px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line-soft); min-width: 0; }
+        .lc-card:first-child { border-top: 0; padding-top: 0; }
+        .lc-card:last-child { padding-bottom: 0; }
+        .lc-card-n { flex-shrink: 0; width: 30px; font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 25px; line-height: 1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+        .lc-card-b { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 16px; line-height: 1.6; }
+        .lc-card-t { font-weight: 600; color: var(--text); font-size: 17px; line-height: 1.35; }
+        .lc-card-note { font-weight: 500; color: var(--text-3); font-size: 14px; margin-left: 6px; }
         .lc-card ul, .lc-card ol { gap: 6px; }
         .lc-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
         .lc-col { border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }

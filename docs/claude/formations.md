@@ -132,3 +132,15 @@ Jason : la fiche « ne donne pas du tout envie sur ordinateur », « la partie M
 Conversion : « En bref » (3 points), 2 questions par leçon et une action en fin de module ajoutés au texte existant ; nettoyage (titres `#` en `##`, lignes `---`, émojis, tirets cadratins, mentions « Formation N » en fin de leçon, liens markdown). Le corps des leçons n'a pas été réécrit : les chiffres anciens non sourcés qu'il contient restent à revoir formation par formation.
 
 Identifiants en double corrigés (louer-en-direct-securise, photographie-lcd-smartphone, gerer-incidents-litiges-lcd : les modules 2 et suivants reprenaient 1, 2, 3) : leçons renumérotées 11, 21, 31… et migration `20261124_197_formations_lecons_renumerotees.sql` qui supprime les anciennes lignes de `formation_lessons`. La progression des membres sur le module 1 est conservée.
+
+## Lisibilité des leçons et fin de leçon (24/12/2026)
+
+Demande de Jason : blocs troués, « pour aller plus loin » et « poser une question » peu soignés, dessin de gauche qui bouge, contenu pas toujours clair.
+
+- **Dessin fixe** : au-dessus de 1 000 px, le livre a une hauteur fixe (`--lb-h`), la page de droite `.lb-s` défile seule (`scrollbar-gutter: stable both-edges`) et le dessin est ancré en bas en `position: absolute`. Seul le titre s'anime. Ne jamais redonner une hauteur variable au livre : le dessin grandirait d'une étape à l'autre.
+- **Rubriques en lignes** (`.lc-cards`) : une seule colonne, un filet entre deux, jamais de grille.
+- **Mise au propre à l'affichage** (`lib/formations/blocks.ts`) : titres en majuscules en casse normale (`sansMajuscules`, noms propres dans `NOMS`), phrases coupées recollées, cases « □ », tableaux alignés avec des espaces, messages entre guillemets en bulle. Marche sur le texte de la base sans le modifier.
+- **Écrans trop longs** : `decouper` (`steps.ts`) coupe aux sous-titres au-delà de 1 100 caractères environ, et les listes de plus de 5 rubriques.
+- **Fin de leçon** (`LessonFin.tsx`, `LessonComments.tsx`) : page à part après la dernière étape, avis, cahier à deux onglets (question lisible par les membres, note personnelle), un seul article. Aucune réponse n'est promise : `postLessonComment` ne prévient personne.
+- **Articles liés** (`relations.ts`) : libellés écrits comme de vrais titres, sans sigle.
+- **Vocabulaire** : pas de GBP, GMB, NAP, CTR, pricing, staging, reporting, template, slide, DM, SEO dans les leçons. Les `content.ts` sont corrigés ; l'écran lit la base, donc publier avec le workflow « Publier le contenu des formations » (accord de Jason).

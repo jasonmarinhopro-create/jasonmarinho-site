@@ -63,7 +63,7 @@ Sur Airbnb, la politique d'annulation impacte surtout la conversion (pas le clas
 
 ### Différence 5, Le modèle tarifaire : dégressif vs durée
 
-**Booking aime les tarifs dégressifs conditionnels** : early booking (−15 % si réservé 30 j avant), mobile rate (−10 % si réservé sur l'app), last-minute (−20 % pour les 48 h suivantes). Ces mécaniques sont natives dans l'interface.
+**Booking aime les tarifs dégressifs conditionnels** : réservation anticipée (−15 % si réservé 30 j avant), mobile rate (−10 % si réservé sur l'app), dernière minute (−20 % pour les 48 h suivantes). Ces mécaniques sont natives dans l'interface.
 
 **Airbnb préfère les remises par durée** : −10 % à la semaine, −25 % au mois. C'est sa mécanique principale pour attirer les séjours longs.
 
@@ -201,7 +201,7 @@ bouton: Ouvrir mes logements
     },
     {
       id: 2,
-      title: 'Construire une fiche Booking qui convertit',
+      title: 'Construire une fiche Booking qui donne envie de réserver',
       duration: '30 min',
       lessons: [
         { id: 3, title: 'Les 8 sections obligatoires pour passer le filtre qualité 2026', duration: '15 min', content: `:::bref
@@ -260,7 +260,7 @@ Booking a une liste de ~100 équipements cochables. Les 30 qui influencent le pl
 
 ### 5. Politique de prix et d'annulation
 
-- **Politique d'annulation** : sélectionne parmi les 5 modèles Booking (très souple, souple, modérée, ferme, non remboursable). On détaillera l'impact SEO dans le Module 4.
+- **Politique d'annulation** : sélectionne parmi les 5 modèles Booking (très souple, souple, modérée, ferme, non remboursable). On détaillera l'impact sur le classement dans le Module 4.
 - **Frais additionnels** : taxe de séjour (pré-remplie selon ta commune), frais de ménage (à paramétrer), caution éventuelle.
 - **Petit-déjeuner** : inclus / option / non disponible.
 
@@ -322,7 +322,7 @@ Avant de publier, ouvre ta fiche en tant que voyageur depuis ton téléphone : c
 
 ## Pourquoi ta description Airbnb va flopper sur Booking
 
-Tu peux copier-coller ton annonce Airbnb sur Booking, je l'ai vu faire des dizaines de fois. Résultat : la fiche est techniquement publiée, mais elle sous-performe systématiquement. Parce que les deux plateformes ne lisent pas les mêmes signaux.
+Tu peux copier-coller ton annonce Airbnb sur Booking, je l'ai vu faire des dizaines de fois. Résultat : la fiche est techniquement publiée, mais elle marche moins bien. Parce que les deux plateformes ne lisent pas les mêmes signaux.
 
 ### Le titre : court, factuel, localisé
 
@@ -370,7 +370,7 @@ Sections à inclure **dans cet ordre** :
 6. **Pratique** (check-in, ménage, linge)
 7. **Bon à savoir** (règles, particularités)
 
-**Erreur fréquente** : copier-coller une description Airbnb qui commence par un storytelling personnel ("C'est en 2019 que j'ai acheté cet appartement…"). Sur Booking, c'est contre-productif. Le voyageur cherche du concret.
+**Erreur fréquente** : copier-coller une description Airbnb qui commence par une histoire personnelle ("C'est en 2019 que j'ai acheté cet appartement…"). Sur Booking, c'est contre-productif. Le voyageur cherche du concret.
 
 ### Les photos : l'algorithme Computer Vision de Booking
 
@@ -708,13 +708,13 @@ Booking mesure le temps écoulé entre la réception d'un message voyageur et ta
 - **Moyenne ≤ 2 h** : badge "Répond en général dans l'heure", impact positif fort sur la conversion
 - **2 - 4 h** : badge "Répond en général rapidement", neutre
 - **4 - 24 h** : badge "Répond en général dans la journée", légèrement négatif
-- **> 24 h** : pas de badge, pénalité SEO
+- **> 24 h** : pas de badge, baisse dans le classement
 
 ### Les 3 tactiques pour tenir le délai
 
 **1. Active les notifications push sur mobile**. L'app Booking Pro envoie une alerte dès qu'un message arrive. Réaction instantanée possible.
 
-**2. Utilise les réponses sauvegardées**. Dans l'extranet, section "Messages", tu peux créer des templates. Au moins 5 templates utiles :
+**2. Utilise les réponses sauvegardées**. Dans l'extranet, section "Messages", tu peux créer des modèles. Au moins 5 modèles utiles :
 
 - "Question horaires check-in"
 - "Question parking / accès"
@@ -730,7 +730,7 @@ Prépare des réponses enregistrées dans l'application Booking Pulse pour les q
 
 ### Cas particuliers
 
-**Messages automatiques** : Booking compte les auto-replies comme des réponses humaines uniquement si elles apportent une vraie information (pas "Je vous réponds bientôt"). Un template qui répond à la question courante compte.
+**Messages automatiques** : Booking compte les auto-replies comme des réponses humaines uniquement si elles apportent une vraie information (pas "Je vous réponds bientôt"). Un modèle qui répond à la question courante compte.
 
 **Voyageurs dans une autre langue** : Booking traduit automatiquement les messages. Tu peux répondre en français, le voyageur reçoit en anglais/allemand/espagnol traduit.
 
@@ -760,7 +760,7 @@ Ouvre ton extranet Booking, section "Opportunités" > "Indicateurs de performanc
 - Ignorer les questions
 = Une réponse rapide rassure et améliore ton classement.
 :::` },
-        { id: 8, title: 'Politique d\'annulation souple vs ferme, l\'impact SEO mesuré', duration: '10 min', content: `:::bref
+        { id: 8, title: 'Politique d\'annulation souple vs ferme, l\'impact sur le classement mesuré', duration: '10 min', content: `:::bref
 - Une politique d'annulation ferme coûte cher en classement sur Booking.
 - La souplesse rassure les voyageurs et l'algorithme.
 - Une stratégie hybride : souple en temps normal, plus ferme pendant les pics.
@@ -1133,13 +1133,13 @@ Extérieur : balcon 4 m² orienté sud, table + 2 chaises, plantes aromatiques.
 Pratique : fer à repasser + table, machine à laver + lessive, étendoir, aspirateur, balai.
 Wifi : fibre 450 Mb/s, débit mesuré Speedtest 04/2026, SSID et mot de passe affichés à l'entrée."
 
-Oui c'est long. Oui ça convertit. Et oui, l'IA te remonte.
+Oui c'est long. Oui, ça marche. Et oui, l'IA te remonte.
 
 ### Principe 3, Utiliser les sous-titres sémantiques
 
 L'IA reconnaît les sous-titres (ligne en gras, ou avec majuscules) comme **des signaux forts**. Une description avec sections nommées est mieux comprise qu'un bloc de texte unique.
 
-Template de sections à reprendre dans ta description longue :
+Modèle de sections à reprendre dans ta description longue :
 
 ** Le logement**
 Description pièce par pièce avec superficies, capacités, vues.
@@ -1377,7 +1377,7 @@ Comparatif basé sur mon expérience terrain avec plus de 100 hôtes utilisateur
 
 - Prix : 25 €/mois/logement
 - Forces : interface claire, support FR, très populaire en Europe
-- Faiblesses : tarification dynamique basique (pas de pricing auto avancé)
+- Faiblesses : tarification dynamique basique (pas de prix automatiques avancés)
 - **Pour qui** : petits hôtes 1-5 logements
 
 #### 2. Hospitable (anciennement Smartbnb)
@@ -1405,7 +1405,7 @@ Comparatif basé sur mon expérience terrain avec plus de 100 hôtes utilisateur
 
 - Prix : 10-20 €/mois (le moins cher)
 - Forces : très complet, très flexible, très technique
-- Faiblesses : interface vieillissante, setup complexe
+- Faiblesses : interface vieillissante, mise en route compliquée
 - **Pour qui** : profils techniques, hôtes économes qui n'ont pas peur de bricoler
 
 ### Comment choisir

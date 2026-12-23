@@ -656,7 +656,7 @@ bouton: Ouvrir mon calendrier
 
 ### L'audit gratuit comme porte d'entrée
 
-Utilisé en amont d'un mandat de gestion complet (déjà évoqué comme levier de prospection dans Créer sa conciergerie LCD, mais sans méthode ni outil concret jusqu'ici). Le principe : offrir un audit complet à un propriétaire prospect, sans engagement, pour démontrer une expertise concrète avant de proposer une gestion à la commission.
+Utilisé en amont d'un mandat de gestion complet (déjà évoqué comme levier de prospection dans Créer sa conciergerie LCD, mais sans méthode ni outil concret jusqu'ici). Le principe : offrir un audit complet à un propriétaire intéressé, sans engagement, pour démontrer une expertise concrète avant de proposer une gestion à la commission.
 
 **Avantage** : lève la barrière à l'entrée, un propriétaire hésitant accepte plus facilement un audit gratuit qu'un premier rendez-vous commercial classique.
 
@@ -729,7 +729,7 @@ Un audit techniquement irréprochable peut échouer complètement s'il est mal p
 
 ### Transformer un audit en mandat, sans forcer la main
 
-Si l'objectif est la prospection (leçon précédente), la transition vers un mandat de gestion se fait presque toujours après, pas pendant la restitution de l'audit lui-même. Un audit qui se termine par un pitch commercial immédiat perd la confiance installée dans les 3 premières étapes. Le bon rythme : restitution de l'audit, un délai de quelques jours pour que le propriétaire digère l'information, puis une relance qui propose explicitement la gestion complète, en s'appuyant sur les points faibles identifiés ensemble.
+Si l'objectif est la prospection (leçon précédente), la transition vers un mandat de gestion se fait presque toujours après, pas pendant la restitution de l'audit lui-même. Un audit qui se termine par un discours commercial immédiat perd la confiance installée dans les 3 premières étapes. Le bon rythme : restitution de l'audit, un délai de quelques jours pour que le propriétaire digère l'information, puis une relance qui propose explicitement la gestion complète, en s'appuyant sur les points faibles identifiés ensemble.
 
 > Un audit qui débouche sur un mandat n'est jamais celui qui a le rapport le plus complet. C'est celui dont la restitution a le mieux respecté ces 4 étapes.
 

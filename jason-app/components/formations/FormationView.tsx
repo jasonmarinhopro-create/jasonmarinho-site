@@ -17,8 +17,8 @@ import {
   enrollInFormation, updateFormationProgress, saveLessonNote, toggleLessonBookmark,
   voteLesson, answerLessonQuestion, planModuleAction, saveFormationBilan, toggleFormationFavorite,
 } from '@/app/dashboard/formations/actions'
-import LessonComments from './LessonComments'
-import LessonContent, { formatInline, type ActionWhen } from './LessonContent'
+import LessonFin, { LF_CSS } from './LessonFin'
+import LessonContent, { formatInline, insecable, type ActionWhen } from './LessonContent'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { parseLesson, type Block } from '@/lib/formations/blocks'
 import { avecExercice, lessonSteps, type Step } from '@/lib/formations/steps'
@@ -212,7 +212,7 @@ export default function FormationView({
 
   return (
     <div className="fv">
-      <InlineStyle css={CSS + BOOK_CSS + PM_CSS + MP_CSS} />
+      <InlineStyle css={CSS + BOOK_CSS + PM_CSS + MP_CSS + LF_CSS} />
       {view.kind === 'fiche' && (
         <Fiche
           formation={formation} slug={formationSlug} cover={cover} completed={completed} progress={progress} finished={finished}
@@ -707,7 +707,8 @@ function LessonPlayer(p: {
   const steps = p.steps.length ? p.steps : [{ kind: 'content', title: null, blocks: [] } as Step]
   const s = steps[p.step]
   const last = p.step === steps.length - 1
-  const [tools, setTools] = useState<null | 'notes' | 'question'>(null)
+  // Page de fin de leçon : avis, question, note, article (24/12/2026)
+  const [fin, setFin] = useState(false)
   const [note, setNote] = useState(p.notes[String(lesson.id)] ?? '')
   const [saved, setSaved] = useState(false)
   const [bm, setBm] = useState(p.bookmarked)
@@ -724,7 +725,7 @@ function LessonPlayer(p: {
     let el: HTMLElement | null = stageRef.current
     while (el) { if (el.scrollTop > 0) el.scrollTop = 0; el = el.parentElement }
     window.scrollTo({ top: 0 })
-  }, [p.step])
+  }, [p.step, fin])
 
   // Lien d'action vers Mes prix : le logement de l'hôte déjà choisi
   const actionHref = (href: string | null) => {
@@ -754,7 +755,7 @@ function LessonPlayer(p: {
   }
 
   const answered = s.kind === 'quiz' ? p.quiz[s.quiz.index] : undefined
-  const canContinue = s.kind !== 'quiz' || !!answered
+  const canContinue = fin || s.kind !== 'quiz' || !!answered
 
   function choisir(index: number, j: number, correct: boolean) {
     p.onAnswer(index, j, correct)
@@ -763,25 +764,26 @@ function LessonPlayer(p: {
   }
 
   function next() {
-    if (s.kind === 'calcul' && p.formationId) {
+    if (!fin && s.kind === 'calcul' && p.formationId) {
       const v = noteAvecPrix(note, prixMinimum(calc).total)
       if (timer.current) clearTimeout(timer.current)
       setNote(v); p.onNote(lesson.id, v)
       saveLessonNote({ formationId: p.formationId, moduleId: module.id, lessonId: lesson.id, content: v }).catch(() => null)
     }
     if (!last) { p.setStep(p.step + 1); return }
-    if (p.quizCount === 0) p.onComplete()
+    if (!fin) { if (p.quizCount === 0) p.onComplete(); setFin(true); return }
     p.onNext()
   }
 
   const couv = couvertureDe(p.formationSlug, p.formationTitle)
-  const gauche = s.kind === 'content'
+  const gauche = fin ? { k: `Leçon ${p.lessonIndex + 1} sur ${p.totalLessons}`, t: 'Leçon terminée' }
+    : s.kind === 'content'
     ? { k: p.step === 0 ? `Leçon ${p.lessonIndex + 1} sur ${p.totalLessons}, ${lesson.duration}` : lesson.title, t: p.step === 0 ? lesson.title : (s.title ?? lesson.title) }
     : s.kind === 'quiz' ? { k: 'Une question', t: s.quiz.question }
     : s.kind === 'calcul' ? { k: 'À toi de jouer', t: 'Trouve ton prix minimum' }
     : { k: lesson.title, t: 'À toi de jouer' }
 
-  const nextLabel = last ? (p.lessonIndex + 1 >= p.totalLessons ? 'Terminer la formation' : 'Leçon suivante') : s.kind === 'calcul' ? 'Garder ce prix' : 'Continuer'
+  const nextLabel = fin ? (p.lessonIndex + 1 >= p.totalLessons ? 'Terminer la formation' : 'Leçon suivante') : s.kind === 'calcul' ? 'Garder ce prix' : 'Continuer'
 
   return (
     <div className="fv-full fv-lesson">
@@ -792,7 +794,7 @@ function LessonPlayer(p: {
         <span className="fv-prog" role="img" aria-label={`Étape ${p.step + 1} sur ${steps.length}`}>
           {steps.map((_, i) => <i key={i} className={i <= p.step ? 'd' : ''} />)}
         </span>
-        <span className="lb-n" aria-hidden="true">{p.step + 1} sur {steps.length}</span>
+        <span className="lb-n" aria-hidden="true">{fin ? 'Terminée' : `${p.step + 1} sur ${steps.length}`}</span>
         <button type="button" className={`fv-x${bm ? ' on' : ''}`} onClick={toggleBm} aria-label={bm ? 'Retirer des leçons gardées' : 'Garder pour plus tard'} aria-pressed={bm}>
           <BookmarkSimple size={18} weight={bm ? 'fill' : 'regular'} />
         </button>
@@ -801,10 +803,10 @@ function LessonPlayer(p: {
       <div className="lb-in">
         <div className="lb-g" style={{ background: couv.fond, color: couv.encre }}>
           <div className="lb-gi">
-            <div className="lb-gt" key={p.step}>
+            <div className="lb-gt" key={fin ? 'fin' : p.step}>
               <p>{gauche.k}</p>
-              <h1 className={gauche.t.length > 90 ? 'xl' : gauche.t.length > 45 ? 'l' : ''}>{gauche.t}</h1>
-              {s.kind === 'calcul' && <output aria-live="polite">{prixMinimum(calc).total.toLocaleString('fr-FR')} €</output>}
+              <h1 className={gauche.t.length > 90 ? 'xl' : gauche.t.length > 45 ? 'l' : ''}>{insecable(gauche.t)}</h1>
+              {!fin && s.kind === 'calcul' && <output aria-live="polite">{prixMinimum(calc).total.toLocaleString('fr-FR')} €</output>}
             </div>
             <svg viewBox="0 130 300 270" aria-hidden="true" dangerouslySetInnerHTML={{ __html: couv.scene }} />
             <span className="lb-mini"><BookCover slug={p.formationSlug} titre="" /></span>
@@ -813,20 +815,28 @@ function LessonPlayer(p: {
         <i className="lb-pli" aria-hidden="true" />
         <div className="lb-d">
         <div className="lb-s" ref={stageRef}>
-          <div className="fv-stage-in" key={p.step}>
-            {s.kind === 'content' && (
+          <div className="fv-stage-in" key={fin ? 'fin' : p.step}>
+            {fin && (
+              <LessonFin
+                formationId={p.formationId} lessonId={lesson.id} vote={vote} onVote={setV}
+                note={note} onNote={updateNote} saved={saved}
+                article={p.relatedArticles.length ? p.relatedArticles[p.lessonIndex % p.relatedArticles.length] : null}
+                currentUserId={p.currentUserId} currentUserName={p.currentUserName}
+              />
+            )}
+            {!fin && s.kind === 'content' && (
               <>
                 <LessonContent blocks={s.blocks} quiz={{}} onAnswer={() => {}} action={null} onAction={() => {}} />
               </>
             )}
 
-            {s.kind === 'calcul' && (
+            {!fin && s.kind === 'calcul' && (
               <>
                 <PrixMinimumExercice value={calc} onChange={setCalc} />
               </>
             )}
 
-            {s.kind === 'quiz' && (
+            {!fin && s.kind === 'quiz' && (
               <>
                 <div className="fv-opts">
                   {s.quiz.options.map((o, j) => {
@@ -850,7 +860,7 @@ function LessonPlayer(p: {
               </>
             )}
 
-            {s.kind === 'action' && (
+            {!fin && s.kind === 'action' && (
               <>
                 <LessonContent
                   blocks={[{ ...s.action, href: actionHref(s.action.href) }]}
@@ -862,41 +872,12 @@ function LessonPlayer(p: {
               </>
             )}
 
-            {last && (
-              <div className="fv-tools">
-                {p.done && <span className="fv-done"><CheckCircle size={18} weight="fill" /> Leçon terminée</span>}
-                <div className="fv-tools-row">
-                  <span className="fv-muted">Cette leçon était claire ?</span>
-                  <button type="button" className={`fv-chip${vote === 1 ? ' on' : ''}`} onClick={() => setV(1)}>Oui</button>
-                  <button type="button" className={`fv-chip${vote === -1 ? ' on' : ''}`} onClick={() => setV(-1)}>Pas assez</button>
-                </div>
-                <div className="fv-tools-row">
-                  <button type="button" className={`fv-chip${tools === 'notes' ? ' on' : ''}`} onClick={() => setTools(tools === 'notes' ? null : 'notes')}><NotePencil size={14} /> Mes notes</button>
-                  <button type="button" className={`fv-chip${tools === 'question' ? ' on' : ''}`} onClick={() => setTools(tools === 'question' ? null : 'question')}><ChatCircle size={14} /> Poser une question</button>
-                </div>
-                {p.relatedArticles.length > 0 && (
-                  <div className="fv-art-l">
-                    <span className="fv-muted">Pour aller plus loin</span>
-                    {p.relatedArticles.map(a => <a key={a.slug} href={`https://guidhote.fr/blog/${a.slug}`} target="_blank" rel="noopener noreferrer">{a.label}</a>)}
-                  </div>
-                )}
-                {tools === 'notes' && (
-                  <div className="fv-notes">
-                    <textarea id={`note-${lesson.id}`} value={note} onChange={e => updateNote(e.target.value)} rows={4} placeholder="Une idée à retenir, une chose à faire pour ton logement…" />
-                    {saved && <small className="fv-saved"><Check size={12} weight="bold" /> Enregistré</small>}
-                  </div>
-                )}
-                {tools === 'question' && p.formationId && (
-                  <LessonComments formationId={p.formationId} lessonId={lesson.id} currentUserId={p.currentUserId} defaultDisplayName={p.currentUserName ?? undefined} />
-                )}
-              </div>
-            )}
           </div>
         </div>
 
         <footer className="lb-f">
           <div>
-            {p.step > 0 ? <button type="button" className="fv-back" onClick={() => p.setStep(p.step - 1)}>Retour</button> : <span />}
+            {p.step > 0 || fin ? <button type="button" className="fv-back" onClick={() => (fin ? setFin(false) : p.setStep(p.step - 1))}>Retour</button> : <span />}
             <button type="button" className="fv-go" disabled={!canContinue} onClick={next}>{canContinue ? nextLabel : 'Choisis une réponse'}</button>
           </div>
         </footer>
@@ -1047,44 +1028,47 @@ const CSS = `
 .fv-go, .fv-end-y { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 99px; background: #004C3F; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
 [data-theme=dark] .fv-go, .fv-end-y { background: #FFD56B; color: #3A2C00; }
 .fv-go:disabled { background: var(--surface-2); color: var(--text-3); cursor: default; }
-.fv-art-l { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
-.fv-art-l a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
 
 /* Leçon en livre ouvert (23/12/2026) : à gauche le titre ou la question sur la
    couverture, à droite le texte ou les réponses. La page de gauche reste à
    l'écran quand le texte est long. */
 .fv-lesson { padding: 20px var(--dash-page-px); }
-.lb { --lb-h: calc(100svh - var(--header-h) - 30px); flex: 1; display: flex; flex-direction: column; min-height: var(--lb-h); border-radius: 20px; background: var(--panel-bg); box-shadow: 0 0 0 1px var(--panel-border); overflow: clip; }
-.lb-top { position: sticky; top: var(--header-h); z-index: 6; display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 12px; background: var(--panel-bg); border-bottom: 1px solid var(--line-soft); }
+.lb { --lb-h: max(560px, calc(100svh - var(--header-h) - 30px)); display: flex; flex-direction: column; height: var(--lb-h); border-radius: 20px; background: var(--panel-bg); box-shadow: 0 0 0 1px var(--panel-border); overflow: clip; }
+.lb-top { flex-shrink: 0; z-index: 6; display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 12px; background: var(--panel-bg); border-bottom: 1px solid var(--line-soft); }
 .lb-top > b { font-weight: 600; font-size: 15px; white-space: nowrap; }
 .lb-top .fv-prog { flex: 1; margin: 0 12px; }
 .lb-n { font-size: 14px; color: var(--text-3); white-space: nowrap; }
-.lb-in { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+.lb-in { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
 .lb-g { min-width: 0; }
-.lb-gi { position: sticky; top: calc(var(--header-h) + 65px); display: flex; flex-direction: column; height: calc(var(--lb-h) - 62px); max-height: 100%; overflow: hidden; }
-.lb-gt { flex-shrink: 0; padding: 44px 40px 28px; animation: fvStep .3s ease both; }
+.lb-gi { position: relative; height: 100%; overflow: hidden; }
+.lb-gt { position: relative; z-index: 1; padding: 44px 40px 28px; animation: fvStep .3s ease both; }
 .lb-gt p { margin: 0; font-size: 14.5px; opacity: .78; }
 .lb-gt h1 { margin: 10px 0 0; font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: break-word; }
 .lb-gt h1.l { font-size: clamp(28px, 2.7vw, 38px); line-height: 1.14; }
 .lb-gt h1.xl { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; }
 .lb-gt output { display: block; margin-top: 22px; font-family: var(--font-fraunces), serif; font-weight: 300; font-size: clamp(72px, 7.6vw, 104px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lb-gi > svg { display: block; flex-shrink: 0; width: 100%; height: auto; aspect-ratio: 300/270; margin: auto 0 -2px; overflow: visible; }
+/* Le dessin est ancré en bas : seul le titre change d'une étape à l'autre */
+.lb-gi > svg { position: absolute; left: 0; bottom: -2px; display: block; width: 100%; height: auto; aspect-ratio: 300/270; overflow: visible; }
 .lb-gi > svg > * { filter: drop-shadow(0 -1px 5px rgba(0,20,15,.28)); }
 .lb-mini { display: none; }
 .lb-mini .bk-t { display: none; }
 .lb-pli { position: absolute; top: 0; bottom: 0; left: calc(100% / 2.18 - 27px); width: 54px; pointer-events: none; z-index: 3; background: linear-gradient(90deg, rgba(0,20,14,0), rgba(0,20,14,.13) 50%, rgba(0,20,14,0)); }
-.lb-d { display: flex; flex-direction: column; min-width: 0; }
-.lb-s { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 44px 46px 28px; }
-.lb-s .fv-stage-in { max-width: 700px; margin: 0 auto; }
-.lb-f { position: sticky; bottom: 0; z-index: 2; padding: 14px 46px 22px; background: var(--panel-bg); }
+.lb-d { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.lb-s { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable both-edges; scrollbar-width: thin; scrollbar-color: var(--border) transparent; mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); display: flex; flex-direction: column; padding: 44px 46px 28px; }
+.lb-s .fv-stage-in { max-width: 700px; margin: auto; }
+.lb-f { flex-shrink: 0; z-index: 2; overflow: hidden; scrollbar-gutter: stable both-edges; scrollbar-width: thin; padding: 14px 46px 22px; background: var(--panel-bg); }
 .lb-f > div { max-width: 700px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 @media (max-width: 1000px) {
+  .lb { height: auto; min-height: var(--lb-h); }
+  .lb-top { position: sticky; top: var(--header-h); }
+  .lb-f { position: sticky; bottom: 0; overflow: visible; scrollbar-gutter: auto; }
   .lb-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .lb-pli, .lb-gi > svg { display: none; }
   .lb-gi { position: static; height: auto; max-height: none; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 18px; padding: 24px 30px; align-items: start; }
   .lb-gt { padding: 0; }
   .lb-mini { display: block; }
-  .lb-s { justify-content: flex-start; padding: 30px 30px 24px; }
+  .lb-s { overflow: visible; scrollbar-gutter: auto; mask-image: none; padding: 30px 30px 24px; }
+  .lb-s .fv-stage-in { margin: 0 auto; }
   .lb-f { padding: 14px 30px 22px; }
 }
 
@@ -1117,14 +1101,6 @@ const CSS = `
 @keyframes fvStep { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 .fv-opts { display: flex; flex-direction: column; gap: 10px; }
 .fv-input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; }
-.fv-tools { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-.fv-tools-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.fv-done { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--success-1); }
-.fv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; }
-.fv-chip.on { border: 1px solid var(--accent-border); background: var(--accent-bg); color: var(--accent-text); font-weight: 600; }
-.fv-notes { display: flex; flex-direction: column; gap: 6px; }
-.fv-notes textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; line-height: 1.55; resize: vertical; }
-.fv-saved { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--success-1); font-weight: 600; }
 
 
 @media (max-width: 1000px) {

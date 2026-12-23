@@ -118,22 +118,10 @@ par les plateformes
 ## Ce que la loi ne fait PAS
 Quelques idées reçues à corriger :
 
-✗ La loi Le Meur n'interdit pas la LCD.
-✓ Elle l'encadre plus strictement.
-
-✗ Elle ne s'applique pas qu'à Paris.
-✓ Elle s'applique à tout le territoire français,
-  avec des modulations locales.
-
-✗ Elle ne concerne pas que les investisseurs.
-✓ Elle concerne aussi les particuliers
-  qui louent leur résidence principale
-  pendant leurs vacances.
-
-✗ Elle n'est pas encore pleinement appliquée.
-✓ Elle l'est depuis le 1er janvier 2025
-  pour la fiscalité, et depuis mai 2026
-  pour l'enregistrement généralisé.
+- **Elle n'interdit pas la location courte durée.** Elle l'encadre plus strictement.
+- **Elle ne vise pas que Paris.** Elle s'applique dans toute la France, avec des règles locales.
+- **Elle ne vise pas que les investisseurs.** Elle concerne aussi ceux qui louent leur résidence principale pendant leurs vacances.
+- **Elle est déjà appliquée.** Depuis le 1er janvier 2025 pour la fiscalité, et depuis mai 2026 pour l'enregistrement.
 
 :::retenir
 La loi Le Meur n'interdit pas la location courte durée : elle la déclare, la compte et la taxe davantage. Ta priorité : le numéro d'enregistrement, puis le choix de ton régime fiscal.

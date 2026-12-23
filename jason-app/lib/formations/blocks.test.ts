@@ -1,20 +1,38 @@
 import { describe, it, expect } from 'vitest'
-import { parseLesson, countQuiz, readingMinutes, headingId } from './blocks'
+import { parseLesson, sansMajuscules, countQuiz, readingMinutes, headingId } from './blocks'
 
 describe('parseLesson', () => {
-  it('lignes consécutives : un paragraphe qui garde ses retours à la ligne', () => {
+  it('lignes consécutives : un paragraphe, phrase coupée recollée, vraies lignes gardées', () => {
     const b = parseLesson('45% des propriétaires sous-évaluent\nou surévaluent leurs tarifs.\n\nDeuxième.')
     expect(b).toEqual([
-      { type: 'p', text: '45% des propriétaires sous-évaluent\nou surévaluent leurs tarifs.' },
+      { type: 'p', text: '45% des propriétaires sous-évaluent ou surévaluent leurs tarifs.' },
       { type: 'p', text: 'Deuxième.' },
+    ])
+  })
+
+  it('anciens textes remis au propre', () => {
+    expect(parseLesson('En bref.\nPhoto nette\nCadre large')[0]).toEqual({ type: 'p', text: 'En bref.\nPhoto nette\nCadre large' })
+    expect(sansMajuscules('CHIFFRE 2, ADR (revenu moyen) :')).toBe('Chiffre 2, ADR (revenu moyen)')
+    expect(sansMajuscules('OBTENIR LA CARTE G')).toBe('Obtenir la carte G')
+    expect(sansMajuscules('MESSAGE 2, PRISE DE CONTACT J-7')).toBe('Message 2, prise de contact J-7')
+    expect(parseLesson('CHAMBRE\n□ Lit fait\n□ Placards vides')[0]).toMatchObject({ type: 'card', title: 'Chambre', list: { style: 'check', items: ['Lit fait', 'Placards vides'] } })
+    expect(parseLesson('01. REMISE DES CLÉS (1-3h)\n    Déplacements, attentes...\n    → Automatisable')[0]).toMatchObject({ type: 'card', num: '1', title: 'Remise des clés (1-3h)', body: ['Déplacements, attentes...'], list: { items: ['Automatisable'] } })
+    expect(parseLesson('TYPE            ABATTEMENT    PLAFOND\nLongue durée    50%           83 600€\nNon classé      30%           15 000€')[0]).toEqual({
+      type: 'table', headers: ['Type', 'Abattement', 'Plafond'], rows: [['Longue durée', '50%', '83 600€'], ['Non classé', '30%', '15 000€']],
+    })
+  })
+
+  it('message entre guillemets sur plusieurs paragraphes : une bulle', () => {
+    expect(parseLesson('"Bonjour [Prénom],\n\nTon code est le 1234.\n\nBelle route !"\n\nSuite.')).toEqual([
+      { type: 'message', lines: ['Bonjour [Prénom],', 'Ton code est le 1234.', 'Belle route !'] },
+      { type: 'p', text: 'Suite.' },
     ])
   })
 
   it('titres avec identifiant, intertitre en majuscules', () => {
     const b = parseLesson('## Le piège du prix fixe\nCHARGES FIXES (même si le logement est vide)\nTexte')
     expect(b[0]).toEqual({ type: 'h2', text: 'Le piège du prix fixe', id: 'h-le-piege-du-prix-fixe' })
-    expect(b[1]).toEqual({ type: 'label', text: 'CHARGES FIXES (même si le logement est vide)' })
-    expect(b[2]).toEqual({ type: 'p', text: 'Texte' })
+    expect(b[1]).toMatchObject({ type: 'card', title: 'Charges fixes (même si le logement est vide)', body: ['Texte'] })
   })
 
   it('listes : puces, à faire, flèches avec ligne de suite, étapes', () => {
@@ -22,7 +40,7 @@ describe('parseLesson', () => {
     expect(b).toEqual([
       { type: 'list', style: 'dot', items: ['a', 'b'] },
       { type: 'compare', good: ['oui'], bad: ['non'] },
-      { type: 'list', style: 'arrow', items: ['Toujours plein, mais en basse saison'] },
+      { type: 'p', text: 'Toujours plein, mais en basse saison' },
       { type: 'steps', items: ['un', 'deux'] },
     ])
   })
