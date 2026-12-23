@@ -41,13 +41,16 @@ export type DeclTodo = { id: string; voyageur_nom: string; logement_nom: string 
 
 interface Props {
   voyageurs: Voyageur[]
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom?: string | null
+  scopeChip?: React.ReactNode
   tableReady: boolean
   declarations?: { count: number; items: DeclTodo[] }
   /** 'YYYY-MM-DD' à Paris, calculé côté serveur (évite l'écart serveur / navigateur) */
   today: string
 }
 
-export default function VoyageursView({ voyageurs: fromServer, tableReady, declarations = { count: 0, items: [] }, today }: Props) {
+export default function VoyageursView({ voyageurs: fromServer, scopeNom, scopeChip, tableReady, declarations = { count: 0, items: [] }, today }: Props) {
   const router = useRouter()
   // Les contrats ont leur propre page : les anciens liens #contrats y mènent
   useEffect(() => {
@@ -197,7 +200,8 @@ export default function VoyageursView({ voyageurs: fromServer, tableReady, decla
       {confirmDialog}
       <div className="jr-top">
         <section className="jr-c jr-hero">
-          {isNew ? <h1>Garde le contact <em>après le séjour</em></h1>
+          {scopeChip}
+          {isNew ? (scopeNom ? <h1>Aucun voyageur pour <em>{scopeNom}</em></h1> : <h1>Garde le contact <em>après le séjour</em></h1>)
             : best.length > 0 ? <h1>{best.length} voyageur{s(best.length)} <em>{best.length > 1 ? 'reviennent' : 'revient'} chez toi</em></h1>
               : <h1>{voyageurs.length} voyageur{s(voyageurs.length)} <em>dans ton carnet</em></h1>}
           {isNew ? <p>Coordonnées, séjours, nationalité : de quoi faire tes déclarations et faire revenir les meilleurs en direct.</p>

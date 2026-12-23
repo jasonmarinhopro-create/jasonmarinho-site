@@ -39,7 +39,10 @@ function ficheHref(c: ContractRow): string {
   return c.voyageur_id ? `/dashboard/voyageurs/${c.voyageur_id}` : '/dashboard/voyageurs'
 }
 
-export default function ContratsView({ tab = 'contrats', paiements, contracts, candidates, voyageurs, logements, appUrl, today, stripeReady, hasIban, isFree = false }: {
+export default function ContratsView({ scopeNom, scopeChip, tab = 'contrats', paiements, contracts, candidates, voyageurs, logements, appUrl, today, stripeReady, hasIban, isFree = false }: {
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom?: string | null
+  scopeChip?: React.ReactNode
   tab?: ContratsTab
   /** Contenu de l'onglet Paiements (rendu côté serveur : solde Stripe) */
   paiements?: React.ReactNode
@@ -116,7 +119,7 @@ export default function ContratsView({ tab = 'contrats', paiements, contracts, c
               </div>
             ) : (
               <p style={{ margin: 0, fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5 }}>
-                {contracts.length > 0 ? 'Aucun contrat à relancer, aucun loyer ni caution en attente.' : 'Ton premier contrat apparaîtra ici.'}
+                {contracts.length > 0 ? 'Aucun contrat à relancer, aucun loyer ni caution en attente.' : scopeNom ? `Aucun contrat pour ${scopeNom}.` : 'Ton premier contrat apparaîtra ici.'}
               </p>
             )}
             <div style={s.payBox}>
@@ -134,6 +137,7 @@ export default function ContratsView({ tab = 'contrats', paiements, contracts, c
         }
       >
         <div style={s.ctaRow}>
+          {scopeChip}
           {isFree ? (
             <Link href="/dashboard/abonnement#offre-standard" style={s.freeCta}>
               <Sparkle size={15} weight="fill" /> Créer des contrats avec le Standard
@@ -246,7 +250,7 @@ export default function ContratsView({ tab = 'contrats', paiements, contracts, c
       {tab === 'contrats' && <ContractsTab contracts={contracts} today={today} />}
 
       {quickOpen && (
-        <QuickSejourModal voyageurs={voyageurs} logements={logements} contractOnly onClose={() => setQuickOpen(false)} />
+        <QuickSejourModal voyageurs={voyageurs} logements={logements} contractOnly defaults={scopeNom ? { logementNom: scopeNom } : undefined} onClose={() => setQuickOpen(false)} />
       )}
     </div>
   )

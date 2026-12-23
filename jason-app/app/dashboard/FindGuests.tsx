@@ -7,11 +7,14 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import { freeRanges, rangeLabel, type HubStayIn } from '@/lib/home/host-hub'
+import { normNom } from '@/lib/logements/scope'
 import { PostEditor, type PostLogement } from './HostHubClient'
 
-export default async function FindGuests({ author, userId, stays, today, groups, joinedCount }: {
+export default async function FindGuests({ author, userId, only, stays, today, groups, joinedCount }: {
   author: string
   userId: string
+  /** Logement choisi dans le menu : les séjours reçus ne sont que les siens */
+  only: string | null
   stays: HubStayIn[]
   today: string
   groups: Array<{ name: string; url: string }>
@@ -24,7 +27,8 @@ export default async function FindGuests({ author, userId, stays, today, groups,
     supabase.from('user_facebook_posts').select('id, logement_id, content').eq('user_id', userId),
   ])
   const template = templates.find(t => t.category === 'facebook')?.content ?? ''
-  const rows = (logRes.data ?? []) as Array<{ id: string; nom: string | null; lien_driing: string | null; lien_site_direct: string | null }>
+  const rows = ((logRes.data ?? []) as Array<{ id: string; nom: string | null; lien_driing: string | null; lien_site_direct: string | null }>)
+    .filter(l => !only || normNom(l.nom) === normNom(only))
   const posts = (postsRes.data ?? []) as Array<{ id: string; logement_id: string | null; content: string }>
   const logements: PostLogement[] = (rows.length > 0 ? rows : [{ id: '', nom: '', lien_driing: null, lien_site_direct: null }]).map(l => {
     const post = posts.find(p => p.logement_id === (l.id || null))

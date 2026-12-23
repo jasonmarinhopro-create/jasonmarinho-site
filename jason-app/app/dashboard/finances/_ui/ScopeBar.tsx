@@ -2,14 +2,16 @@
 
 // Choix du logement de « Mes finances » : même réglage que le sélecteur de
 // la sidebar (cookie active-property-id), mais reste sur la page.
-import { useState, useTransition } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { announceScope, chooseLogement } from '@/components/logements/scope-client'
 import { House, Buildings } from '@phosphor-icons/react/dist/ssr'
 
 export default function ScopeBar({ choices, activeId }: { choices: Array<{ id: string; nom: string }>; activeId: string }) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
   const [current, setCurrent] = useState(activeId)
+  useEffect(() => { setCurrent(activeId); announceScope(activeId) }, [activeId])
 
   // Un seul logement : son nom est déjà dans le titre du bandeau
   if (choices.length <= 1) return null
@@ -17,11 +19,7 @@ export default function ScopeBar({ choices, activeId }: { choices: Array<{ id: s
   async function pick(id: string) {
     if (id === current) return
     setCurrent(id)
-    await fetch('/api/me/active-property', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ propertyId: id }),
-    }).catch(() => {})
+    if (!(await chooseLogement(id))) { setCurrent(current); return }
     startTransition(() => router.refresh())
   }
 

@@ -18,6 +18,9 @@ import { weekRows, weekDays, levelFor, barHeights, nextIncome, type StayCanal } 
 import { HostHub, NewHostHub, type HubFormation, type HubTodo, type HubMonth } from './HostHub'
 import OnboardingTour from './OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { getActiveProperty } from '@/lib/queries/active-property'
+import { eventIsFor, feedsInScope, importAlreadyEntered, inScope, scopeOf } from '@/lib/logements/scope'
+import LogementChip from '@/components/logements/LogementChip'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { samePeriodLastMonth, pctChange } from '@/lib/finances/month-compare'
 import { getCachedCommunityGroups, getCachedPublishedActualites, getCachedPublishedFormations, type CachedFormation } from '@/lib/queries/cache'
@@ -112,6 +115,13 @@ export default async function DashboardPage() {
     : null
   timer.mark('accueil')
 
+  // Logement choisi dans le menu (null = tous)
+  const active = await getActiveProperty()
+  const scope = scopeOf(active)
+  const multi = active.allProperties.length > 1
+  const noms = active.allProperties.map(p => p.nom)
+  const slotIn = (m: { logementId: string | null; logementName: string }) => !scope || eventIsFor({ title: m.logementName, logement_id: m.logementId }, scope, noms)
+
   const menageTodayPromise = home
     ? Promise.resolve([
         buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, today),
@@ -147,7 +157,7 @@ export default async function DashboardPage() {
   ] as PromiseSettledResult<unknown>[] : await Promise.allSettled([
     supabase
       .from('contracts')
-      .select('id, logement_nom, date_arrivee, date_depart, statut, checklist_status, montant_loyer, stripe_payment_status, stripe_payment_enabled, stripe_deposit_status, locataire_prenom, locataire_nom, sejour_id')
+      .select('id, logement_id, logement_nom, date_arrivee, date_depart, statut, checklist_status, montant_loyer, stripe_payment_status, stripe_payment_enabled, stripe_deposit_status, locataire_prenom, locataire_nom, sejour_id')
       .eq('user_id', userId)
       .neq('statut', 'annule')
       .order('date_arrivee'),
@@ -256,13 +266,13 @@ export default async function DashboardPage() {
     return r.value as T
   }
 
-  const { data: contracts }       = pick<{ data: any[] | null }>(0, { data: [] })
+  const { data: contractsAll }    = pick<{ data: any[] | null }>(0, { data: [] })
   const { data: logementsAll }    = pick<{ data: Array<{
     id?: string; nom: string | null; ical_airbnb: string | null; ical_booking: string | null; ical_vrbo: string | null; ical_autre: string | null
     prix_airbnb_nuit: number | null; prix_booking_nuit: number | null; prix_direct_nuit: number | null
   }> | null }>(1, { data: [] })
   const allCachedNews             = forAudience(pick<any[]>(2, []), 'hote')
-  const { data: entriesYearAll }  = pick<{ data: any[] | null }>(3, { data: [] })
+  const { data: entriesAll }      = pick<{ data: any[] | null }>(3, { data: [] })
   const { data: objectifData }    = pick<{ data: any | null }>(4, { data: null })
   const communityGroups           = pick<any[]>(5, [])
   const { data: joinedMemberships } = pick<{ data: { group_id: string }[] | null }>(6, { data: [] })
@@ -286,7 +296,7 @@ export default async function DashboardPage() {
     ical_token: string | null
   } | null }>(12, { data: null })
   const { data: icalEventsRaw } = pick<{ data: Array<{ id: string; feed_id: string; title: string; start_date: string; end_date: string | null; description: string | null }> | null }>(13, { data: [] })
-  const { data: pendingDeclarations } = pick<{ data: Array<{
+  const { data: declarationsAll } = pick<{ data: Array<{
     id: string
     voyageur_id: string | null
     voyageur_nom: string
@@ -298,6 +308,13 @@ export default async function DashboardPage() {
   }> | null }>(14, { data: [] })
   const { data: icalFeedsRaw }   = pick<{ data: Array<{ id: string; url: string | null; name: string | null }> | null }>(15, { data: [] })
 
+  // Le logement choisi filtre contrats, revenus, déclarations ; les séjours et
+  // réservations importées le sont plus bas, une fois la liste unifiée faite.
+  const mineC = (c: { logement_id?: string | null; logement_nom: string | null }) => inScope(scope, { logement_id: c.logement_id, nom: c.logement_nom })
+  const contracts = (contractsAll ?? []).filter(mineC)
+  const entriesYearAll = (entriesAll ?? []).filter(mineC)
+  const pendingDeclarations = (declarationsAll ?? []).filter(d => inScope(scope, { nom: d.logement_nom }))
+
   // Valeurs déduites des lectures fusionnées (mêmes règles qu'avant)
   const logCount = (logementsAll ?? []).length
   const pricingCount = (logementsAll ?? []).filter(l => l.prix_airbnb_nuit != null || l.prix_booking_nuit != null || l.prix_direct_nuit != null).length
@@ -306,7 +323,7 @@ export default async function DashboardPage() {
   const platformLinksRaw = profileExtraRaw
   const icalTokenRow = profileExtraRaw ? { ical_token: profileExtraRaw.ical_token } : null
   const caStart = `${prevMPfx < `${yearPfx}-01` ? prevMPfx : yearPfx + '-01'}-01`
-  const sejoursYearRaw = (sejoursAll ?? []).filter(s => Number(s.montant) > 0 && s.date_arrivee >= caStart)
+  const sejoursYearRaw = (sejoursAll ?? []).filter(s => Number(s.montant) > 0 && s.date_arrivee >= caStart && inScope(scope, { nom: s.logement }))
   const sejoursForArrivals = (sejoursAll ?? []).filter((s): s is typeof s & { date_depart: string } => !!s.date_depart)
 
 
@@ -406,19 +423,20 @@ export default async function DashboardPage() {
   const dedupKey = (date: string | null | undefined, log: string | null | undefined) =>
     `${(date ?? '').trim()}|${(log ?? '').trim().toLowerCase()}`
   const seenOcc = new Set<string>()
-  // Dates couvertes par un contract ou un sejour. Les iCal events à ces
-  // dates sont juste le mirror Airbnb/Booking de la même réservation —
-  // on les skip pour éviter le doublon dans "Prochaines arrivées".
-  const datesCoveredByMaster = new Set<string>()
+  // Arrivées déjà saisies (contrat ou séjour) : la réservation importée du même
+  // logement, le même jour, n'est que leur miroir Airbnb/Booking. Un autre
+  // logement qui reçoit ce jour-là reste affiché (23/12/2026).
+  const entered: Array<{ date: string; logement: string | null }> = []
+  const logementNoms = (logementsAll ?? []).map(l => l.nom)
 
-  const occupations: Occ[] = []
-  for (const c of allC) {
+  const allOccupations: Occ[] = []
+  for (const c of contractsAll ?? []) {
     if (!c.date_arrivee) continue
     const k = dedupKey(c.date_arrivee, c.logement_nom)
     if (seenOcc.has(k)) continue
     seenOcc.add(k)
-    datesCoveredByMaster.add(c.date_arrivee)
-    occupations.push({
+    entered.push({ date: c.date_arrivee, logement: c.logement_nom })
+    allOccupations.push({
       id: `contract-${c.id}`,
       source: 'contract',
       date_arrivee: c.date_arrivee,
@@ -434,10 +452,10 @@ export default async function DashboardPage() {
     const k = dedupKey(s.date_arrivee, s.logement)
     if (seenOcc.has(k)) continue
     seenOcc.add(k)
-    datesCoveredByMaster.add(s.date_arrivee)
+    entered.push({ date: s.date_arrivee, logement: s.logement })
     const v = Array.isArray(s.voyageurs) ? s.voyageurs[0] : s.voyageurs
     const vName = v ? `${v.prenom ?? ''} ${v.nom ?? ''}`.trim() : ''
-    occupations.push({
+    allOccupations.push({
       id: `sejour-${s.id}`,
       source: 'sejour',
       date_arrivee: s.date_arrivee,
@@ -455,14 +473,11 @@ export default async function DashboardPage() {
     icalEventsRaw ?? [],
   )
   for (const r of icalResas) {
-    // Si un contract ou un sejour couvre déjà cette date → on skip l'iCal
-    // qui n'est que le miroir Airbnb/Booking de la même résa (sinon
-    // doublon visible dans "Prochaines arrivées").
-    if (datesCoveredByMaster.has(r.dateArrivee)) continue
+    if (importAlreadyEntered({ date: r.dateArrivee, logement: r.logementName }, entered, logementNoms)) continue
     const k = dedupKey(r.dateArrivee, `${r.logementName ?? ''}|${r.label}`)
     if (seenOcc.has(k)) continue
     seenOcc.add(k)
-    occupations.push({
+    allOccupations.push({
       id: `ical-${r.id}`,
       source: 'ical',
       date_arrivee: r.dateArrivee,
@@ -472,6 +487,8 @@ export default async function DashboardPage() {
       canal: r.platform === 'airbnb' ? 'airbnb' : r.platform === 'booking' ? 'booking' : 'autre',
     })
   }
+
+  const occupations = allOccupations.filter(o => inScope(scope, { logement_id: o.contract?.logement_id, nom: o.logement_nom }))
 
   // ── Filtres temporels appliqués à la liste unifiée
   const activeStays = occupations.filter(o =>
@@ -554,7 +571,7 @@ export default async function DashboardPage() {
   })
   // Nouvel hôte (ni logement ni réservation) : la checklist de démarrage suffit,
   // pas de colonnes de zéros (« Aucune arrivée », « 0 € », « Calendrier serein »).
-  const isNewHost = !hasLogement && occupations.length === 0
+  const isNewHost = !hasLogement && allOccupations.length === 0
   timer.mark('requêtes')
   const menageToday = await menageTodayPromise
   timer.mark('ménages du jour')
@@ -563,18 +580,19 @@ export default async function DashboardPage() {
     ? (() => {
         const [slots, { data: comps }, { data: doneEv }] = menageToday
         const doneKeys = new Set((comps ?? []).map(c => menageKey(c.date, c.logement_nom)))
-        return slots.map(sl => {
-          const low = sl.logementName.trim().toLowerCase()
+        return slots.filter(slotIn).map(sl => {
           const done = doneKeys.has(menageKey(sl.date, sl.logementName))
-            || (doneEv ?? []).some(e => (e.title ?? '').toLowerCase().includes(low))
+            || (doneEv ?? []).some(e => eventIsFor(e, { id: sl.logementId, nom: sl.logementName }, noms))
           return { key: sl.id, label: sl.logementName, sub: `${sl.startTime}${sl.sameDay ? ' · arrivée le jour même' : ''}`, done }
         })
       })()
     : null
 
   const cTodos = contractTodos(allC.map(c => ({ ...c, date_arrivee: c.date_arrivee ?? null, date_depart: c.date_depart ?? null })), today)
-  const guest = (c: { locataire_prenom?: string | null; locataire_nom?: string | null }) =>
-    [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ') || 'Locataire'
+  // Tous les logements affichés : le nom du logement suit celui du voyageur
+  const chez = (nom: string | null | undefined) => (multi && !scope && nom ? ` (${nom})` : '')
+  const guest = (c: { locataire_prenom?: string | null; locataire_nom?: string | null; logement_nom?: string | null }) =>
+    ([c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ') || 'Locataire') + chez(c.logement_nom)
   const todayActions: TodayAction[] = [
     // À signer : seulement si l'arrivée approche (14 jours), sinon ce n'est pas « aujourd'hui »
     { key: 'signer', href: '/dashboard/contrats', ...(() => {
@@ -583,7 +601,7 @@ export default async function DashboardPage() {
     })() },
     { key: 'loyer', href: '/dashboard/contrats', count: cTodos.loyerEnAttente.length, names: cTodos.loyerEnAttente.map(guest) },
     { key: 'caution', href: '/dashboard/contrats', count: cTodos.cautionALiberer.length + cTodos.cautionExpiree.length, names: [...cTodos.cautionALiberer, ...cTodos.cautionExpiree].map(guest) },
-    { key: 'declarations', href: '/dashboard/voyageurs/declarations', count: (pendingDeclarations ?? []).length, names: (pendingDeclarations ?? []).map(d => d.voyageur_nom) },
+    { key: 'declarations', href: '/dashboard/voyageurs/declarations', count: (pendingDeclarations ?? []).length, names: pendingDeclarations.map(d => d.voyageur_nom + chez(d.logement_nom)) },
   ]
 
   const inboxData = {
@@ -642,7 +660,7 @@ export default async function DashboardPage() {
       return <>Aujourd&apos;hui : départ de <b>{o.label}</b>{at(o)}{todayDepartures.length > 1 ? ` et ${todayDepartures.length - 1} autre${pl(todayDepartures.length - 1)}` : ''}</>
     }
     if (activeStays.length > 0) return <>{activeStays.length} séjour{pl(activeStays.length)} en cours, tout est en ordre</>
-    if (nextArrival) return <>Prochaine arrivée : <b>{nextArrival.label}</b>, <em>{relDate(nextArrival.date_arrivee).toLowerCase()}</em></>
+    if (nextArrival) return <>Prochaine arrivée : <b>{nextArrival.label}</b>{multi && !scope && nextArrival.logement_nom !== nextArrival.label ? <> au {nextArrival.logement_nom}</> : null}, <em>{relDate(nextArrival.date_arrivee).toLowerCase()}</em></>
     return <>Aucune arrivée prévue pour l&apos;instant</>
   })()
 
@@ -669,9 +687,9 @@ export default async function DashboardPage() {
 
   // Semaine en lignes : séjours de toutes les sources + ménages calculés
   const in6 = addDays(today, 6)
-  const weekMenageSlots = home
+  const weekMenageSlots = (home
     ? buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, in6)
-    : await loadHostMenageSlots(supabase, userId, today, in6).catch(() => [])
+    : await loadHostMenageSlots(supabase, userId, today, in6).catch(() => [])).filter(slotIn)
   const doneToday = new Set((todayMenageItems ?? []).filter(m => m.done).map(m => m.label.trim().toLowerCase()))
   const hubStays = occupations.map(o => ({ id: o.id, logement: o.logement_nom, arrivee: o.date_arrivee, depart: o.date_depart, label: o.label, canal: o.canal }))
   // Voyageurs connus, pour ajouter une réservation depuis la semaine
@@ -679,7 +697,7 @@ export default async function DashboardPage() {
   const quickVoyageurs = (voyageursRaw ?? []) as VoyageurOption[]
   const week = weekRows(
     hubStays,
-    (logementsAll ?? []).map(l => l.nom ?? '').filter(Boolean),
+    scope ? [scope.nom] : (logementsAll ?? []).map(l => l.nom ?? '').filter(Boolean),
     weekMenageSlots.map(m => ({ date: m.date, logement: m.logementName, time: m.startTime ?? '', done: m.date === today && doneToday.has(m.logementName.trim().toLowerCase()) })),
     today,
   )
@@ -713,8 +731,8 @@ export default async function DashboardPage() {
   }))
   const best = monthVals.reduce((acc, v, m) => (v.value > (acc?.v ?? 0) ? { m, v: v.value } : acc), null as null | { m: number; v: number })
 
-  const occStays = buildOccupation(finLines, icalResas)
-  const occupationMois = occupationMensuelle(occStays, [monthPfx], Math.max(1, logCount), today)[0]?.occupation ?? null
+  const occStays = buildOccupation(finLines, icalResas.filter(r => inScope(scope, { nom: r.logementName })))
+  const occupationMois = occupationMensuelle(occStays, [monthPfx], scope ? 1 : Math.max(1, logCount), today)[0]?.occupation ?? null
   const prevMonthName = new Date(`${prevMPfx}-15T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', timeZone: 'UTC' })
   const upcomingLines = finLines.filter(l => !l.horsRevenus && l.date > today)
 
@@ -726,6 +744,8 @@ export default async function DashboardPage() {
         inbox={inboxData}
         encaisse={revenusThisMois} ecartMois={ecartMois} monthName={prevMonthName} nextIncome={nextIncome(finLines, today)}
         aVenir={revenuPrevisionnel} aVenirCount={Math.max(upcomingLines.filter(l => l.kind !== 'saisie').length, upcomingReservationsCount)} occupation={occupationMois}
+        scopeNom={scope?.nom ?? null} scopeChip={<LogementChip onGreen />}
+        noCalendar={!!scope && feedsInScope(scope, logementsAll ?? [], icalFeedsRaw ?? []).length === 0}
         objectif={objectifPct !== null ? { pct: objectifPct, year: yearPfx } : null}
         todos={todos} todosMore={allTodos.length - todos.length}
         formation={formation} level={level} suggestions={suggestions}
@@ -739,7 +759,7 @@ export default async function DashboardPage() {
           voyageurs: quickVoyageurs,
         }}
         voyageurs={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
-          <FindGuests author={firstName || 'Toi'} userId={userId} today={today} stays={hubStays} joinedCount={joinedCount}
+          <FindGuests author={firstName || 'Toi'} userId={userId} today={today} only={scope?.nom ?? null} stays={hubStays} joinedCount={joinedCount}
             groups={[...joinedGroups].sort((a, b) => (b.members_count ?? 0) - (a.members_count ?? 0)).slice(0, 3).map(g => ({ name: String(g.name), url: String(g.url) }))} />
         </Suspense>}
         months={months} yearTotal={revenuYTD} year={yearPfx} bestMonth={best ? MONTHS_FULL[best.m].toLowerCase() : null}

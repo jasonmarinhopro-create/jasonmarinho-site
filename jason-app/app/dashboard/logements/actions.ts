@@ -7,6 +7,49 @@ import { createClient } from '@/lib/supabase/server'
 import { getProfile } from '@/lib/queries/profile'
 import { syncLogementIcalUrls } from '@/lib/ical/sync'
 import { invalidateDashboardPrefill } from '@/lib/lcd/dashboard-prefill'
+import { normNom } from '@/lib/logements/scope'
+import { normalizeIcalUrl } from '@/lib/menage/ical-occupations'
+import { feedsToUnplug, icalColumnOf, icalUrlError, linkOwner, ICAL_COLUMNS, ICAL_COLUMN_LABEL } from '@/lib/ical/links'
+
+type Supa = Awaited<ReturnType<typeof createClient>>
+interface LogementRow { id: string; nom: string | null; ical_airbnb: string | null; ical_booking: string | null; ical_vrbo: string | null; ical_autre: string | null }
+
+const mesLogements = async (supabase: Supa, userId: string): Promise<LogementRow[] | null> => {
+  const { data, error } = await supabase.from('logements').select('id, nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre').eq('user_id', userId)
+  return error ? null : (data ?? []) as LogementRow[]
+}
+
+// Le nom relie séjours, contrats et ménages à leur logement : deux fiches du
+// même nom mélangeraient leurs réservations (23/12/2026).
+const nomPris = (nom: string, logements: LogementRow[], exceptId?: string) =>
+  logements.some(l => l.id !== exceptId && normNom(l.nom) === normNom(nom))
+    ? `Tu as déjà un logement « ${nom.trim()} ». Donne-lui un nom différent pour ne pas mélanger leurs réservations.` : null
+
+/** Liens iCal nouveaux ou changés : valides, et reliés à un seul logement */
+function liensRefuses(data: Partial<LogementData>, logements: LogementRow[], current?: LogementRow): string | null {
+  const seen = new Set<string>()
+  for (const c of ICAL_COLUMNS) {
+    const url = data[c]?.trim()
+    if (!url) continue
+    const k = normalizeIcalUrl(url)
+    if (current && normalizeIcalUrl(current[c]) === k) { seen.add(k); continue }
+    const bad = icalUrlError(url)
+    if (bad) return bad
+    if (seen.has(k)) return 'Le même lien est écrit deux fois.'
+    seen.add(k)
+    const owner = linkOwner(url, logements, current?.id)
+    if (owner) return `Ce lien ${ICAL_COLUMN_LABEL[c] === 'autre' ? '' : `${ICAL_COLUMN_LABEL[c]} `}est déjà relié à « ${owner.nom ?? 'un autre logement'} ». Chaque logement a son propre lien.`
+  }
+  return null
+}
+
+/** Débranche les flux dont le lien vient de quitter les fiches (leurs réservations partent avec) */
+async function debrancher(supabase: Supa, userId: string, removed: Array<string | null | undefined>, apres: LogementRow[]) {
+  if (!removed.some(Boolean)) return
+  const { data: feeds } = await supabase.from('ical_feeds').select('id, url').eq('user_id', userId)
+  const ids = feedsToUnplug((feeds ?? []) as Array<{ id: string; url: string | null }>, removed, apres).map(f => f.id)
+  if (ids.length > 0) await supabase.from('ical_feeds').delete().eq('user_id', userId).in('id', ids)
+}
 
 export type LogementData = {
   // Identité
@@ -139,9 +182,14 @@ export async function createLogement(data: LogementData): Promise<{ error?: stri
   if (!profile) return { error: 'Non authentifié.' }
 
   const supabase = await createClient()
+  const logements = await mesLogements(supabase, profile.userId)
+  if (!logements) return { error: 'Connexion difficile. Réessaie dans un instant.' }
+  const refus = nomPris(data.nom, logements) ?? liensRefuses(data, logements)
+  if (refus) return { error: refus }
+
   const { data: row, error } = await supabase
     .from('logements')
-    .insert({ ...data, user_id: profile.userId })
+    .insert({ ...data, nom: data.nom.trim(), user_id: profile.userId })
     .select('id')
     .single()
 
@@ -166,25 +214,32 @@ export async function createLogement(data: LogementData): Promise<{ error?: stri
   return { id: row.id }
 }
 
-export async function updateLogement(id: string, data: Partial<LogementData>): Promise<{ error?: string }> {
+const ICAL_LABELS = { airbnb: 'le calendrier Airbnb', booking: 'le calendrier Booking', vrbo: 'le calendrier Vrbo', autre: 'le calendrier' } as const
+
+export async function updateLogement(id: string, data: Partial<LogementData>): Promise<{ error?: string; warning?: string }> {
+  let warning: string | undefined
   const profile = await getProfile()
   if (!profile) return { error: 'Non authentifié.' }
 
   const supabase = await createClient()
 
+  const logements = await mesLogements(supabase, profile.userId)
+  const current = logements?.find(l => l.id === id)
+  if (!logements || !current) return { error: 'Logement introuvable. Recharge la page.' }
+
   // Le nom du logement est la CLÉ de liaison de toute l'app (séjours,
   // contrats, déclarations, revenus, charges sont reliés par nom, pas par
   // id). Avant un renommage, on capture l'ancien nom pour propager.
-  let oldNom: string | null = null
+  const oldNom: string | null = typeof data.nom === 'string' ? current.nom : null
   if (typeof data.nom === 'string') {
-    const { data: cur } = await supabase
-      .from('logements')
-      .select('nom')
-      .eq('id', id)
-      .eq('user_id', profile.userId)
-      .maybeSingle()
-    oldNom = cur?.nom ?? null
+    data = { ...data, nom: data.nom.trim() }
+    if (normNom(data.nom) !== normNom(oldNom)) {
+      const pris = nomPris(data.nom!, logements, id)
+      if (pris) return { error: pris }
+    }
   }
+  const refus = liensRefuses(data, logements, current)
+  if (refus) return { error: refus }
 
   const { error } = await supabase
     .from('logements')
@@ -207,6 +262,7 @@ export async function updateLogement(id: string, data: Partial<LogementData>): P
       supabase.from('guest_declarations').update({ logement_nom: newNom }).eq('user_id', uid).eq('logement_nom', oldNom),
       supabase.from('revenus_entries').update({ logement_nom: newNom }).eq('user_id', uid).eq('logement_nom', oldNom),
       supabase.from('revenus_charges').update({ logement_nom: newNom }).eq('user_id', uid).eq('logement_nom', oldNom),
+      supabase.from('calendar_events').update({ title: `Ménage · ${newNom}` }).eq('user_id', uid).eq('category', 'menage').eq('title', `Ménage · ${oldNom}`),
     ])
     // Libellés des feeds iCal (« Airbnb — Ancien Nom ») — cosmétique, best-effort
     try {
@@ -235,29 +291,24 @@ export async function updateLogement(id: string, data: Partial<LogementData>): P
   const touchesIcal =
     'ical_airbnb' in data || 'ical_booking' in data || 'ical_vrbo' in data || 'ical_autre' in data
   if (touchesIcal) {
-    // Re-fetch le logement pour avoir le nom + l'ensemble des URLs (data ne contient
-    // que les champs modifiés)
-    const { data: full } = await supabase
-      .from('logements')
-      .select('nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre')
-      .eq('id', id)
-      .eq('user_id', profile.userId)
-      .single()
-    if (full) {
-      await syncLogementIcalUrls(supabase, profile.userId, full.nom, {
-        ical_airbnb: full.ical_airbnb,
-        ical_booking: full.ical_booking,
-        ical_vrbo: full.ical_vrbo,
-        ical_autre: full.ical_autre,
-      })
-      revalidatePath('/dashboard/calendrier')
-    }
+    const next: LogementRow = { ...current, nom: newNom ?? current.nom }
+    for (const c of ICAL_COLUMNS) if (c in data) next[c] = data[c]?.trim() || null
+    // Lien retiré ou remplacé : son flux s'arrête aussi (avant, ses
+    // réservations restaient dans le calendrier pour toujours)
+    const changed = ICAL_COLUMNS.filter(c => normalizeIcalUrl(next[c]) !== normalizeIcalUrl(current[c]))
+    await debrancher(supabase, profile.userId, changed.map(c => current[c]), logements.map(l => (l.id === id ? next : l)))
+    const res = await syncLogementIcalUrls(supabase, profile.userId, next.nom ?? 'Logement', next)
+    // Un lien nouveau illisible : le dire, au lieu de laisser croire que c'est relié
+    const bad = res.problems.find(p => changed.some(c => normalizeIcalUrl(next[c]) === normalizeIcalUrl(p.url)))
+    if (bad) warning = `Lien enregistré, mais ${ICAL_LABELS[bad.source]} n'a pas pu être lu (${bad.message.replace(/\.$/, '')}). Vérifie que tu as copié tout le lien.`
+    revalidatePath('/dashboard/calendrier')
+    revalidatePath('/dashboard')
   }
 
   revalidatePath('/dashboard/logements')
   revalidatePath(`/dashboard/logements/${id}`)
   await invalidateDashboardPrefill(profile.userId)
-  return {}
+  return warning ? { warning } : {}
 }
 
 // ─── Sync iCal d'un logement (appelé depuis la fiche détail) ────────────────
@@ -365,6 +416,7 @@ export async function deleteLogement(id: string): Promise<{ error?: string }> {
   if (!profile) return { error: 'Non authentifié.' }
 
   const supabase = await createClient()
+  const logements = await mesLogements(supabase, profile.userId)
   const { error } = await supabase
     .from('logements')
     .delete()
@@ -372,6 +424,9 @@ export async function deleteLogement(id: string): Promise<{ error?: string }> {
     .eq('user_id', profile.userId)
 
   if (error) return { error: error.message }
+  // Ses calendriers s'arrêtent avec lui
+  const gone = logements?.find(l => l.id === id)
+  if (logements && gone) await debrancher(supabase, profile.userId, ICAL_COLUMNS.map(c => gone[c]), logements.filter(l => l.id !== id))
   // Le logement supprimé était le logement actif : retour à « Tous les logements »
   const cookieStore = await cookies()
   if (cookieStore.get(ACTIVE_PROPERTY_COOKIE)?.value === id) {
@@ -382,6 +437,72 @@ export async function deleteLogement(id: string): Promise<{ error?: string }> {
   revalidateTag(`logements:${profile.userId}`)
   await invalidateDashboardPrefill(profile.userId)
   return {}
+}
+
+// ─── Connecter / débrancher un calendrier depuis la page Calendrier ─────────
+
+/** Relie un lien iCal à un logement : écrit sur sa fiche, puis première lecture.
+ *  Un lien illisible n'est pas gardé. */
+export async function connectIcal(logementId: string, rawUrl: string): Promise<{ error: string } | { nom: string; synced: number }> {
+  const profile = await getProfile()
+  if (!profile) return { error: 'Non authentifié.' }
+  const url = String(rawUrl ?? '').trim()
+  const bad = icalUrlError(url)
+  if (bad) return { error: bad }
+
+  const supabase = await createClient()
+  const logements = await mesLogements(supabase, profile.userId)
+  const l = logements?.find(x => x.id === logementId)
+  if (!logements || !l) return { error: 'Choisis un logement.' }
+  if (linkOwner(url, [l])) return { error: 'Ce calendrier est déjà relié à ce logement.' }
+  const owner = linkOwner(url, logements, l.id)
+  if (owner) return { error: `Ce lien est déjà relié à « ${owner.nom ?? 'un autre logement'} ». Chaque logement a son propre lien.` }
+
+  const own = icalColumnOf(url)
+  const col = !l[own] ? own : null
+  if (!col) return { error: own === 'ical_autre'
+    ? 'Ce logement a déjà un autre calendrier de ce type. Débranche-le d\'abord.'
+    : `Un calendrier ${ICAL_COLUMN_LABEL[own]} est déjà relié à ce logement. Débranche-le d'abord pour le remplacer.` }
+
+  const { error } = await supabase.from('logements').update({ [col]: url, updated_at: new Date().toISOString() }).eq('id', l.id).eq('user_id', profile.userId)
+  if (error) return { error: "Le calendrier n'a pas pu être relié. Réessaie." }
+  const res = await syncLogementIcalUrls(supabase, profile.userId, l.nom ?? 'Logement', { [col]: url })
+  if (res.problems.length > 0) {
+    await supabase.from('logements').update({ [col]: null }).eq('id', l.id).eq('user_id', profile.userId)
+    await debrancher(supabase, profile.userId, [url], logements)
+    return { error: `Ce lien n'a pas pu être lu (${res.problems[0].message.replace(/\.$/, '')}). Vérifie que tu as copié tout le lien.` }
+  }
+  revalidateIcal(l.id)
+  return { nom: l.nom ?? 'Logement', synced: res.synced }
+}
+
+/** Débranche un flux : retire son lien de la fiche, puis le flux et ses réservations importées */
+export async function disconnectIcal(feedId: string): Promise<{ error?: string }> {
+  const profile = await getProfile()
+  if (!profile) return { error: 'Non authentifié.' }
+  const supabase = await createClient()
+  const [{ data: feed }, logements] = await Promise.all([
+    supabase.from('ical_feeds').select('id, url').eq('id', feedId).eq('user_id', profile.userId).maybeSingle(),
+    mesLogements(supabase, profile.userId),
+  ])
+  if (!feed || !logements) return { error: 'Calendrier introuvable. Recharge la page.' }
+  const k = normalizeIcalUrl(feed.url)
+  for (const l of logements) {
+    const cols = ICAL_COLUMNS.filter(c => k && normalizeIcalUrl(l[c]) === k)
+    if (cols.length === 0) continue
+    const { error } = await supabase.from('logements').update(Object.fromEntries(cols.map(c => [c, null]))).eq('id', l.id).eq('user_id', profile.userId)
+    if (error) return { error: "Le calendrier n'a pas été débranché. Réessaie." }
+    revalidatePath(`/dashboard/logements/${l.id}`)
+  }
+  const { error } = await supabase.from('ical_feeds').delete().eq('id', feed.id).eq('user_id', profile.userId)
+  if (error) return { error: "Le calendrier n'a pas été débranché. Réessaie." }
+  revalidateIcal()
+  return {}
+}
+
+function revalidateIcal(logementId?: string) {
+  for (const p of ['/dashboard', '/dashboard/calendrier', '/dashboard/calendrier/menage', '/dashboard/reservations', '/dashboard/logements']) revalidatePath(p)
+  if (logementId) revalidatePath(`/dashboard/logements/${logementId}`)
 }
 
 // ─── Stratégie tarifaire (prix par plateforme + saisonnalité) ──────────

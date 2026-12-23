@@ -40,6 +40,8 @@ updatedAt: "2026-11-18"
 
 Il n'y a pas d'entrée « Mes logements » dans le menu : utilise le **sélecteur de logement** en bas du menu. Il permet de choisir le logement affiché, et **Gérer mes logements** ouvre la liste complète.
 
+Avec plusieurs logements, celui que tu choisis s'applique à l'accueil, au calendrier, aux ménages, aux réservations, aux voyageurs, aux messages et aux contrats. Sur téléphone, appuie sur le nom du logement en haut de la page pour en changer. **Tous les logements** affiche tout.
+
 ## Ton compte
 
 Clique sur ton nom en bas du menu :

@@ -5,6 +5,9 @@ import ReservationsView from './ReservationsView'
 import OnboardingTour, { RESERVATIONS_STEPS } from '../OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { icalOccupationsForMenage } from '@/lib/menage/ical-occupations'
+import { getActiveProperty } from '@/lib/queries/active-property'
+import { eventIsFor, feedsInScope, inScope, scopeOf } from '@/lib/logements/scope'
+import LogementChip from '@/components/logements/LogementChip'
 import type { Reservation, LogementLite } from './types'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { computeMenageSlots, mergeAutoAndManual, type LogementSettings, type Occupation, type MenageSlot } from '@/lib/menage/compute'
@@ -45,10 +48,11 @@ export default async function ReservationsPage() {
     { data: voyageurOptions },
     { data: icalFeeds },
     { data: icalEvents },
+    active,
   ] = await Promise.all([
     supabase
       .from('contracts')
-      .select('id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom, locataire_email, locataire_telephone, stripe_payment_status, stripe_payment_enabled')
+      .select('id, logement_id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom, locataire_email, locataire_telephone, stripe_payment_status, stripe_payment_enabled')
       .eq('user_id', userId)
       .neq('statut', 'annule')
       .not('date_arrivee', 'is', null)
@@ -70,7 +74,7 @@ export default async function ReservationsPage() {
     // Events "menage" manuels (via +Evenement dans le calendrier).
     supabase
       .from('calendar_events')
-      .select('id, title, date, end_date, start_time, end_time, description, category')
+      .select('id, title, date, end_date, start_time, end_time, description, category, logement_id')
       .eq('user_id', userId)
       .eq('category', 'menage')
       .gte('date', since30d),
@@ -92,7 +96,18 @@ export default async function ReservationsPage() {
       .eq('user_id', userId)
       .gte('end_date', new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10))
       .limit(1000),
+    getActiveProperty(),
   ])
+
+  // Logement choisi dans le menu (null = tous)
+  const scope = scopeOf(active)
+  const noms = active.allProperties.map(p => p.nom)
+  const contractsIn = (contracts ?? []).filter(c => inScope(scope, { logement_id: c.logement_id, nom: c.logement_nom }))
+  const sejoursIn = ((sejoursRaw ?? []) as any[]).filter(s => inScope(scope, { nom: s.logement }))
+  const eventsIn = (events ?? []).filter(e => !scope || eventIsFor(e, scope, noms))
+  const feedsIn = feedsInScope(scope, logementsRaw ?? [], icalFeeds ?? [])
+  const feedIds = new Set(feedsIn.map(f => f.id))
+  const icalIn = (icalEvents ?? []).filter(e => !scope || feedIds.has(e.feed_id))
 
   // Contracts qui pointent sur un sejour → on skip le sejour pour ne pas dupliquer
   const sejourIdsWithContract = new Set(
@@ -107,7 +122,7 @@ export default async function ReservationsPage() {
   // NB : la source d'un contrat manuel = 'direct' (pas de champ dedie).
   // Fiche voyageur d'un contrat : via son séjour lié
   const voyageurBySejour = new Map((sejoursRaw ?? []).map((s: any) => [s.id as string, (s.voyageur_id ?? null) as string | null]))
-  ;(contracts ?? []).forEach(c => {
+  contractsIn.forEach(c => {
     const nom = [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ').trim() || 'Voyageur'
     reservations.push({
       id: `contract-${c.id}`,
@@ -131,7 +146,7 @@ export default async function ReservationsPage() {
   })
 
   // Puis les sejours (uniquement ceux sans contract lie)
-  ;(sejoursRaw ?? [])
+  sejoursIn
     .filter((s: any) => !sejourIdsWithContract.has(s.id))
     .forEach((s: any) => {
       const v = s.voyageurs as { prenom?: string; nom?: string; email?: string; telephone?: string; source?: string } | null
@@ -164,7 +179,7 @@ export default async function ReservationsPage() {
   // Réservations importées : ignorées si une résa saisie (contrat ou séjour)
   // couvre déjà le même logement à la même date d'arrivée (miroir iCal).
   const covered = new Set(reservations.map(r => `${r.date_arrivee}|${r.logement_name.trim().toLowerCase()}`))
-  for (const r of icalReservationsForDisplay(logementsRaw ?? [], icalFeeds ?? [], icalEvents ?? [])) {
+  for (const r of icalReservationsForDisplay(logementsRaw ?? [], feedsIn, icalIn)) {
     const logementName = r.logementName ?? 'Logement'
     if (covered.has(`${r.dateArrivee}|${logementName.trim().toLowerCase()}`)) continue
     reservations.push({
@@ -209,7 +224,7 @@ export default async function ReservationsPage() {
   }))
 
   const occupations: Occupation[] = []
-  for (const c of contracts ?? []) {
+  for (const c of contractsIn) {
     if (!c.date_arrivee || !c.date_depart) continue
     occupations.push({
       sourceId: `contract-${c.id}`,
@@ -220,7 +235,7 @@ export default async function ReservationsPage() {
       voyageurLabel: [c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ').trim() || null,
     })
   }
-  for (const s of (sejoursRaw ?? []) as any[]) {
+  for (const s of sejoursIn) {
     if (!s.date_arrivee || !s.date_depart) continue
     if (sejourIdsWithContract.has(s.id)) continue
     const v = s.voyageurs as { prenom?: string; nom?: string } | null
@@ -238,9 +253,9 @@ export default async function ReservationsPage() {
   }
 
   // Ménages après les départs Airbnb/Booking aussi (même règle que le planning ménage)
-  occupations.push(...icalOccupationsForMenage(logementsRaw ?? [], icalFeeds ?? [], icalEvents ?? []))
+  occupations.push(...icalOccupationsForMenage(logementsRaw ?? [], feedsIn, icalIn))
   const autoSlots = computeMenageSlots(occupations, logementSettings)
-  const manualMenageEvents = (events ?? []).map(e => ({
+  const manualMenageEvents = eventsIn.map(e => ({
     id: e.id, date: e.date,
     startTime: e.start_time, endTime: e.end_time,
     title: e.title, description: e.description,
@@ -251,10 +266,9 @@ export default async function ReservationsPage() {
   // (description contient [FAIT]) — meme logique que dans le calendrier.
   const doneIds: string[] = []
   for (const slot of menageSlots) {
-    const logementLow = slot.logementName.trim().toLowerCase()
-    const isDone = (events ?? []).some(e =>
+    const isDone = eventsIn.some(e =>
       e.date === slot.date
-      && (e.title ?? '').toLowerCase().includes(logementLow)
+      && eventIsFor(e, { id: slot.logementId, nom: slot.logementName }, noms)
       && (e.description ?? '').includes('[FAIT]'),
     )
     if (isDone) doneIds.push(slot.id)
@@ -275,6 +289,9 @@ export default async function ReservationsPage() {
       {/* Onglets Calendrier / Réservations / Ménage (29/11/2026) */}
       <ReservationsView
         reservations={reservations}
+        scopeNom={scope?.nom ?? null}
+        connected={feedsIn.length > 0}
+        scopeChip={<LogementChip onGreen />}
         logements={logements}
         menageSlots={menageSlots}
         menageDoneIds={doneIds}

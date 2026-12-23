@@ -2,6 +2,8 @@
 // forme pour un contrat, un séjour saisi ou une réservation importée, puis le
 // placement des barres dans une semaine. Calcul pur, sans date « maintenant ».
 
+import { eventIsFor } from '@/lib/logements/scope'
+
 export type Canal = 'direct' | 'airbnb' | 'booking' | 'vrbo' | 'driing' | 'autre'
 
 export const CANAL_LABEL: Record<Canal, string> = {
@@ -142,8 +144,10 @@ export function contractTodos(stay: { start: string; end: string }, checklist: R
 }
 
 /** Un ménage est « fait » quand un événement ménage [FAIT] existe ce jour-là pour ce logement */
-export function menageDone(events: Array<{ category: string; date: string; title: string | null; description: string | null }>, date: string, logement: string): boolean {
-  const low = logement.trim().toLowerCase()
+export function menageDone(
+  events: Array<{ category: string; date: string; title: string | null; description: string | null; logement_id?: string | null }>,
+  date: string, logement: string, tousLesNoms: string[] = [], logementId: string | null = null,
+): boolean {
   return events.some(e => e.category === 'menage' && e.date === date
-    && (e.title ?? '').toLowerCase().includes(low) && (e.description ?? '').includes('[FAIT]'))
+    && (e.description ?? '').includes('[FAIT]') && eventIsFor(e, { id: logementId, nom: logement }, tousLesNoms))
 }

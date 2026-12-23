@@ -15,6 +15,8 @@ type Props = {
   doneIds: Set<string>
   /** Liste des noms de logements pour le select Ajouter. */
   logementNames: string[]
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom?: string | null
   /** Map nom-de-logement → id, pour générer un raccourci "Modifier
    *  les valeurs par défaut" (heure, forfait, notes) sur la fiche. */
   logementIdByName?: Record<string, string>
@@ -645,7 +647,7 @@ function buildPrintHtml(slots: MenageSlot[], doneIds: Set<string>, periodLabel: 
 </html>`
 }
 
-export default function MenageExportModal({ slots: allSlots, doneIds, logementNames, logementIdByName, appUrl, icalToken, hostName, onClose, onSlotsChanged }: Props) {
+export default function MenageExportModal({ slots: allSlots, doneIds, logementNames, scopeNom, logementIdByName, appUrl, icalToken, hostName, onClose, onSlotsChanged }: Props) {
   const [period, setPeriod] = useState<Period>('week')
   const [copied, setCopied] = useState(false)
 
@@ -991,6 +993,7 @@ export default function MenageExportModal({ slots: allSlots, doneIds, logementNa
         </footer>
         {genError && <p style={{ ...s.footerNote, color: 'var(--danger-text)' }}>{genError}</p>}
 
+        {scopeNom && <p style={s.footerNote}>La liste ci-dessus ne montre que {scopeNom}. Le lien du planning, lui, contient tous tes logements.</p>}
         <p style={s.footerNote}>
           💡 Envoie ce lien à ton équipe de ménage. Elle peut l'ajouter à l'agenda de son téléphone (mise à jour automatique à chaque réservation), ou le coller dans son espace Guidhôte « Mes ménages » pour marquer chaque ménage terminé avec photos : tu es prévenu tout de suite.
         </p>

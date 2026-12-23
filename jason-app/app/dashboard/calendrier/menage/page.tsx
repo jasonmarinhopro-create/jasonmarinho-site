@@ -2,6 +2,9 @@ import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { loadHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
+import { getActiveProperty } from '@/lib/queries/active-property'
+import { eventIsFor, normNom, scopeOf } from '@/lib/logements/scope'
+import LogementChip from '@/components/logements/LogementChip'
 import MenageHostView, { type HostMenageSlot, type HostTeam } from './MenageHostView'
 
 export const metadata = { title: 'Ménage' }
@@ -29,20 +32,27 @@ export default async function MenagePage() {
   // lisibles via la RLS de l'hôte → service role, filtré explicitement sur
   // cet hôte. Lu en même temps que le reste (24/11/2026 : un aller-retour en moins).
   const db = getServiceClient()
-  const [slots, { data: completions }, { data: doneEvents }, { data: prof }, { data: links }] = await Promise.all([
+  const [allSlots, { data: completions }, { data: doneEvents }, { data: prof }, { data: links }, active, { data: logements }] = await Promise.all([
     loadHostMenageSlots(supabase, userId, fromDate, toDate),
     supabase.from('menage_completions')
       .select('id, logement_nom, date, cleaner_user_id, photos')
       .eq('host_user_id', userId)
       .gte('date', fromDate).lte('date', toDate),
     supabase.from('calendar_events')
-      .select('title, date')
+      .select('title, date, logement_id')
       .eq('user_id', userId).eq('category', 'menage')
       .gte('date', fromDate).lte('date', toDate)
       .ilike('description', '%[FAIT]%'),
     supabase.from('profiles').select('ical_token').eq('id', userId).maybeSingle(),
     db.from('menage_links').select('cleaner_user_id, host_token').eq('host_user_id', userId),
+    getActiveProperty(),
+    supabase.from('logements').select('nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre').eq('user_id', userId),
   ])
+  // Logement choisi dans le menu (null = tous)
+  const scope = scopeOf(active)
+  const noms = active.allProperties.map(p => p.nom)
+  const slots = allSlots.filter(s => !scope || eventIsFor({ title: s.logementName, logement_id: s.logementId }, scope, noms))
+  const connected = (logements ?? []).some(l => (!scope || normNom(l.nom) === normNom(scope.nom)) && (l.ical_airbnb || l.ical_booking || l.ical_vrbo || l.ical_autre))
   const icalToken = (prof?.ical_token as string | null) ?? null
 
   // Noms de qui a validé (service role, filtré sur ces équipes)
@@ -61,12 +71,11 @@ export default async function MenagePage() {
   }))
 
   const compByKey = new Map((completions ?? []).map(c => [menageKey(c.date, c.logement_nom), c]))
-  const hostDone = (doneEvents ?? []) as Array<{ title: string; date: string }>
+  const hostDone = (doneEvents ?? []) as Array<{ title: string; date: string; logement_id: string | null }>
 
   const view: HostMenageSlot[] = slots.map(s => {
     const comp = compByKey.get(menageKey(s.date, s.logementName))
-    const low = s.logementName.trim().toLowerCase()
-    const doneByHost = hostDone.some(e => e.date === s.date && e.title.toLowerCase().includes(low))
+    const doneByHost = hostDone.some(e => e.date === s.date && eventIsFor(e, { id: s.logementId, nom: s.logementName }, noms))
     return {
       id: s.id,
       date: s.date,
@@ -89,6 +98,9 @@ export default async function MenagePage() {
     <>
       <MenageHostView
         slots={view}
+        scopeNom={scope?.nom ?? null}
+        connected={connected}
+        scopeChip={<LogementChip />}
         teams={teams}
         icalToken={icalToken}
         appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'}

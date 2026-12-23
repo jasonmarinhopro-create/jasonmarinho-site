@@ -143,6 +143,8 @@ interface GabaritsClientProps {
   initialCustomizations:  UserTemplateCustomization[]
   initialPinned:          UserPinnedTemplate[]
   logements:              LogementOption[]
+  /** Logement choisi dans le menu, null = tous */
+  scopeId?:               string | null
   nextContractByLogement: Record<string, NextContractInfo>
   hostFullName:           string | null
   userId:                 string | null
@@ -160,6 +162,7 @@ export default function GabaritsClient({
   initialCustomizations,
   initialPinned,
   logements,
+  scopeId = null,
   nextContractByLogement,
   hostFullName,
   userId,
@@ -188,8 +191,11 @@ export default function GabaritsClient({
   // sur son propre logement — obligeant à ressaisir des infos fixes à
   // chaque copie de gabarit alors qu'elles ne changent jamais.
   const [selectedLogementId, setSelectedLogementId] = useState<string | null>(
-    () => (logements.length === 1 ? logements[0].id : null)
+    () => (logements.length === 1 ? logements[0].id : scopeId)
   )
+
+  // Autre logement choisi dans le menu : la séquence suit
+  useEffect(() => { if (logements.length > 1) setSelectedLogementId(scopeId) }, [scopeId, logements.length])
 
   // Séquence affichée = celle du logement sélectionné (ou défaut si NULL).
   const pinned = useMemo<Record<TimingBucket, string[]>>(() => {

@@ -9,6 +9,10 @@ import { isBlockedIcalEvent } from '@/lib/ical/blocked'
 import { icalCalendarDisplay } from '@/lib/ical/calendar-label'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { parisToday } from '@/lib/stripe/deposit-window'
+import { getActiveProperty } from '@/lib/queries/active-property'
+import { eventIsFor, feedsInScope, inScope, scopeOf } from '@/lib/logements/scope'
+import { linkOwner } from '@/lib/ical/links'
+import LogementChip from '@/components/logements/LogementChip'
 
 export interface ContractEvent {
   id: string
@@ -33,6 +37,8 @@ export interface IcalFeed {
   url: string
   color: string
   last_synced: string | null
+  /** Logement dont la fiche porte ce lien, null si aucun */
+  logement: string | null
 }
 
 export interface IcalEvent {
@@ -111,10 +117,11 @@ export default async function CalendrierPage() {
     { data: sejoursRaw },
     { data: voyageursRaw },
     { data: logementsRaw },
+    active,
   ] = await Promise.all([
     allRows(async (from, to) => await supabase
       .from('calendar_events')
-      .select('id, title, date, end_date, start_time, end_time, description, category')
+      .select('id, title, date, end_date, start_time, end_time, description, category, logement_id')
       .eq('user_id', userId)
       .gte('date', since)
       .order('date')
@@ -123,7 +130,7 @@ export default async function CalendrierPage() {
       .range(from, to)).then(r => ({ data: r.rows })),
     supabase
       .from('contracts')
-      .select('id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom')
+      .select('id, logement_id, logement_nom, date_arrivee, date_depart, statut, checklist_status, sejour_id, montant_loyer, locataire_prenom, locataire_nom')
       .eq('user_id', userId)
       .neq('statut', 'annule')
       .gte('date_depart', since),
@@ -161,11 +168,24 @@ export default async function CalendrierPage() {
       .select('id, nom, adresse, menage_duree_min, menage_heure_defaut, menage_notes, contact_menage_nom, contact_menage_tel, frais_menage, ical_airbnb, ical_booking, ical_vrbo, ical_autre')
       .eq('user_id', userId)
       .order('nom'),
+    getActiveProperty(),
   ])
+
+  // Logement choisi dans le menu (null = tous) : tout ce qui s'affiche passe
+  // par ces quatre listes. Les listes complètes servent encore aux liens
+  // séjour / contrat et aux formulaires.
+  const scope = scopeOf(active)
+  const noms = active.allProperties.map(p => p.nom)
+  const contractsIn = (contracts ?? []).filter(c => inScope(scope, { logement_id: c.logement_id, nom: c.logement_nom }))
+  const sejoursIn = ((sejoursRaw ?? []) as any[]).filter(s => inScope(scope, { nom: s.logement }))
+  const eventsIn = (events ?? []).filter(e => !scope || eventIsFor(e, scope, noms))
+  const feedsIn = feedsInScope(scope, (logementsRaw ?? []) as any[], feeds ?? [])
+  const feedIds = new Set(feedsIn.map(f => f.id))
+  const icalIn = ((icalEventsRaw ?? []) as any[]).filter(e => !scope || feedIds.has(e.feed_id))
 
   const contractEvents: ContractEvent[] = []
   const sejourById = new Map((sejoursRaw ?? []).map((s: any) => [s.id as string, s]))
-  contracts?.forEach(c => {
+  contractsIn.forEach(c => {
     const cl = (c.checklist_status as Record<string, boolean>) ?? {}
     const linked = c.sejour_id ? sejourById.get(c.sejour_id) : null
     const v = linked?.voyageurs as { prenom?: string; nom?: string; source?: string } | null | undefined
@@ -199,7 +219,7 @@ export default async function CalendrierPage() {
       .filter((v): v is string => !!v)
   )
 
-  const sejourEvents: SejourEvent[] = (sejoursRaw ?? [])
+  const sejourEvents: SejourEvent[] = sejoursIn
     .filter((s: any) => !sejourIdsWithContract.has(s.id))
     .map((s: any) => {
       const v = s.voyageurs as { prenom?: string; nom?: string; source?: string } | null
@@ -227,7 +247,7 @@ export default async function CalendrierPage() {
   // reste (voyageur, nationalité, montant) depuis le calendrier. Couverte
   // si un séjour saisi a le même logement et la même arrivée.
   const covered = new Set((sejoursRaw ?? []).map((s: any) => `${s.date_arrivee}|${(s.logement ?? '').trim().toLowerCase()}`))
-  const icalEvents: IcalEvent[] = (icalEventsRaw ?? []).map((e: any) => {
+  const icalEvents: IcalEvent[] = icalIn.map((e: any) => {
     const feed = e.ical_feeds as { color?: string; url?: string; name?: string } | null
     const disp = icalCalendarDisplay({ title: e.title, feedUrl: feed?.url, feedName: feed?.name, feedColor: feed?.color })
     return {
@@ -243,7 +263,7 @@ export default async function CalendrierPage() {
   })
 
   const feedColorOf = new Map(icalEvents.map(e => [e.id, e.feed_color]))
-  const icalStays: IcalStay[] = icalReservationsForDisplay((logementsRaw ?? []) as any[], (feeds ?? []) as any[], (icalEventsRaw ?? []) as any[]).map(r => ({
+  const icalStays: IcalStay[] = icalReservationsForDisplay((logementsRaw ?? []) as any[], feedsIn as any[], icalIn).map(r => ({
     id: r.id, label: r.label, logement: r.logementName,
     date_arrivee: r.dateArrivee, date_depart: r.dateDepart, platform: r.platform,
     feed_color: feedColorOf.get(r.id) ?? '',
@@ -277,7 +297,7 @@ export default async function CalendrierPage() {
   }))
 
   const occupations: Occupation[] = []
-  for (const c of contracts ?? []) {
+  for (const c of contractsIn) {
     if (!c.date_arrivee || !c.date_depart) continue
     occupations.push({
       sourceId: `contract-${c.id}`,
@@ -288,7 +308,7 @@ export default async function CalendrierPage() {
       voyageurLabel: null,
     })
   }
-  for (const s of (sejoursRaw ?? []) as any[]) {
+  for (const s of sejoursIn) {
     if (!s.date_arrivee || !s.date_depart) continue
     // Skip si déjà couvert par un contrat (sinon doublon dans la planification)
     if (sejourIdsWithContract.has(s.id)) continue
@@ -311,8 +331,8 @@ export default async function CalendrierPage() {
   // séjours/contrats : la saisie manuelle prime sur le miroir iCal.
   occupations.push(...icalOccupationsForMenage(
     (logementsRaw ?? []) as any[],
-    (feeds ?? []) as Array<{ id: string; url: string | null }>,
-    (icalEventsRaw ?? []) as any[],
+    feedsIn as Array<{ id: string; url: string | null }>,
+    icalIn,
   ))
 
   // Auto-dérivés depuis les séjours
@@ -322,7 +342,7 @@ export default async function CalendrierPage() {
   // ménage" du modal). On les fusionne avec les auto pour qu'ils
   // apparaissent dans le planning ET dans le PDF. Politique : si un
   // manuel matche la date+logement d'un auto → le manuel gagne (custom).
-  const manualMenageEvents: ManualMenageEvent[] = (events ?? [])
+  const manualMenageEvents: ManualMenageEvent[] = eventsIn
     .filter(e => e.category === 'menage')
     .map(e => ({
       id: e.id,
@@ -346,9 +366,12 @@ export default async function CalendrierPage() {
         initiallyDone={(profile?.onboarding_completed_steps ?? []).includes('tour:calendrier')}
       />
       <CalendrierView
-        events={events ?? []}
+        scope={scope}
+        multi={active.allProperties.length > 1}
+        scopeChip={<LogementChip />}
+        events={eventsIn}
         contractEvents={contractEvents}
-        icalFeeds={feeds ?? []}
+        icalFeeds={feedsIn.map(f => ({ ...f, logement: linkOwner(f.url, (logementsRaw ?? []) as any[])?.nom ?? null }))}
         icalEvents={icalEvents}
         icalStays={icalStays}
         today={parisToday()}

@@ -4,23 +4,23 @@
 //   - l'espace de l'équipe (bouton « Terminé », client service role après
 //     vérification du lien de partage).
 import type { SupabaseClient } from '@supabase/supabase-js'
-
-const escIlike = (s: string) => s.replace(/[%_\\,]/g, '\\$&')
+import { eventIsFor, normNom } from '@/lib/logements/scope'
 
 export async function applyMenageDone(
   db: SupabaseClient,
   hostId: string,
   input: { date: string; logementName: string; done: boolean; startTime?: string; endTime?: string; notes?: string },
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const { data: existing } = await db
-    .from('calendar_events')
-    .select('id, description')
-    .eq('user_id', hostId)
-    .eq('date', input.date)
-    .eq('category', 'menage')
-    .ilike('title', `%${escIlike(input.logementName)}%`)
-    .limit(1)
-    .maybeSingle()
+  // Le bon logement, pas seulement un titre qui contient son nom (23/12/2026 :
+  // cocher « Studio 2 » cochait aussi « Studio »)
+  const [{ data: events }, { data: logements }] = await Promise.all([
+    db.from('calendar_events').select('id, title, description, logement_id')
+      .eq('user_id', hostId).eq('date', input.date).eq('category', 'menage'),
+    db.from('logements').select('id, nom').eq('user_id', hostId),
+  ])
+  const noms = (logements ?? []).map(l => l.nom as string | null)
+  const logementId = (logements ?? []).find(l => normNom(l.nom) === normNom(input.logementName))?.id ?? null
+  const existing = (events ?? []).find(e => eventIsFor(e, { id: logementId, nom: input.logementName }, noms))
 
   // ─── Décocher : supprimer l'événement (ou son tag [FAIT]) ────────────
   if (!input.done) {
@@ -47,6 +47,7 @@ export async function applyMenageDone(
 
   const { error } = await db.from('calendar_events').insert({
     user_id: hostId,
+    logement_id: logementId,
     title: `Ménage · ${input.logementName}`,
     date: input.date,
     end_date: null,

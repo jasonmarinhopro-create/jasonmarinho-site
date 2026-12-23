@@ -39,8 +39,13 @@ function dayLabel(date: string, today: string) {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
-export default function MenageHostView({ slots, teams, icalToken, appUrl, today }: {
+export default function MenageHostView({ slots, scopeNom, connected, scopeChip, teams, icalToken, appUrl, today }: {
   slots: HostMenageSlot[]
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom: string | null
+  /** Un calendrier est déjà relié (à ce logement s'il y en a un de choisi) */
+  connected: boolean
+  scopeChip: React.ReactNode
   teams: HostTeam[]
   icalToken: string | null
   appUrl: string
@@ -111,6 +116,7 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
     <div className="jc-vars mh">
       <InlineStyle css={CANAL_CSS + CSS} />
       <section className="jm-block">
+        {scopeChip && <div className="mh-chip">{scopeChip}</div>}
         <div className="mh-top">
           <h1>{week.length > 0 ? `${week.length} ménage${week.length > 1 ? 's' : ''} en 7 jours` : 'Aucun ménage dans les 7 jours'}{tight > 0 && <>, dont <em>{tight} avec une arrivée le jour même</em></>}</h1>
           <div className="mh-acts">
@@ -127,6 +133,7 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
           {shareUrl
             ? "Envoie ce lien à ton équipe : elle l'ajoute à son agenda, ou le colle dans son espace Guidhôte gratuit pour marquer «\u00a0terminé\u00a0» et t'envoyer les photos."
             : "Chaque ménage s'ajoute tout seul après un départ. Un lien privé suffit à ton équipe pour suivre le planning."}
+          {scopeNom && shareUrl && ' Ce lien contient tous tes logements, pas seulement celui affiché.'}
         </p>
         {error && <p className="jc-err" role="alert" style={{ marginTop: 10 }}>{error}</p>}
       </section>
@@ -135,9 +142,9 @@ export default function MenageHostView({ slots, teams, icalToken, appUrl, today 
         {groups.length === 0 ? (
           <div className="mh-empty">
             <Broom size={26} color="var(--accent-text)" />
-            <b>Aucun ménage dans les 2 prochaines semaines</b>
-            <span>Un ménage apparaît ici dès qu&apos;un départ est prévu. Connecte ton calendrier Airbnb ou Booking pour qu&apos;il se crée tout seul.</span>
-            <Link prefetch={false} href="/dashboard/logements" className="jc-cta l">Connecter mon calendrier</Link>
+            <b>Aucun ménage dans les 2 prochaines semaines{scopeNom && ` pour ${scopeNom}`}</b>
+            <span>Un ménage apparaît ici dès qu&apos;un départ est prévu.{!connected && <> Connecte {scopeNom ? 'son' : 'ton'} calendrier Airbnb ou Booking pour qu&apos;il se crée tout seul.</>}</span>
+            {!connected && <Link prefetch={false} href="/dashboard/calendrier?connect=1" className="jc-cta l">{scopeNom ? 'Connecter un calendrier' : 'Connecter mon calendrier'}</Link>}
           </div>
         ) : groups.map(([date, list]) => (
           <div className="mh-day" key={date}>
@@ -180,6 +187,7 @@ const hour = (t: string) => { const [h, m] = t.split(':'); return `${Number(h)} 
 // Sur téléphone, la phrase puis les deux boutons, chacun sur sa ligne
 // (23/12/2026, Jason : « les boutons tout en haut à droite, c'est cassé »).
 const CSS = `
+.mh-chip:has(.lg-chip){margin-bottom:12px;display:flex}@media (min-width:901px){.mh-chip:has(.lg-chip.all){display:none}}
 .mh{padding:20px var(--dash-page-px) 48px;display:flex;flex-direction:column;gap:10px;color:var(--text);font-size:14px;line-height:1.5}
 .mh-top{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
 .mh-top h1{flex:1 1 320px;min-width:0;margin:0;font:400 clamp(22px,2vw,26px)/1.25 var(--font-fraunces),serif;letter-spacing:-.2px}

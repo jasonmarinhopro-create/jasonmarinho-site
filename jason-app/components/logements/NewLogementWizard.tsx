@@ -51,7 +51,7 @@ export default function NewLogementWizard({ base, typeLabels, onClose }: {
     const data: LogementData = { ...f }
     for (const k of icals) {
       const v = (withCalendars ? (f[k] ?? '') : '').trim()
-      if (v && !/^https?:\/\//i.test(v)) { setError('Un lien de calendrier doit commencer par https://'); return }
+      if (v && !/^(https?|webcal):\/\//i.test(v)) { setError('Un lien de calendrier doit commencer par https://'); return }
       data[k] = v || null
     }
     start(async () => {

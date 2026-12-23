@@ -34,6 +34,9 @@ interface Props {
   sent: string[]
   sentThisMonth: number
   hasCalendar: boolean
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom?: string | null
+  scopeChip?: React.ReactNode
   tablesReady: boolean
 }
 
@@ -183,9 +186,10 @@ export default function MessagesView(p: Props) {
 
       <section className="jm-block ms-intro">
         <div style={{ flex: '1 1 440px', minWidth: 0 }}>
+          {p.scopeChip}
           <h1 style={s.title}>
             {isEmpty
-              ? <>Tes messages arrivent <em style={s.em}>avec tes réservations</em></>
+              ? p.scopeNom ? <>Rien à envoyer <em style={s.em}>pour {p.scopeNom}</em></> : <>Tes messages arrivent <em style={s.em}>avec tes réservations</em></>
               : todayCount > 0
                 ? <>Aujourd&apos;hui, <em style={s.em}>{todayCount} message{todayCount > 1 ? 's' : ''}</em> à envoyer</>
                 : <>Rien à envoyer <em style={s.em}>aujourd&apos;hui</em></>}

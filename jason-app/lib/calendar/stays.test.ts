@@ -86,4 +86,9 @@ describe('menageDone', () => {
     expect(menageDone(ev, '2026-12-24', 'studio du port')).toBe(false)
     expect(menageDone([{ ...ev[0], description: null }], '2026-12-23', 'studio du port')).toBe(false)
   })
+  it('ne coche pas « Studio » quand « Studio 2 » est fait', () => {
+    const ev = [{ category: 'menage', date: '2026-12-23', title: 'Ménage · Studio 2', description: '[FAIT]' }]
+    expect(menageDone(ev, '2026-12-23', 'Studio', ['Studio', 'Studio 2'])).toBe(false)
+    expect(menageDone(ev, '2026-12-23', 'Studio 2', ['Studio', 'Studio 2'])).toBe(true)
+  })
 })

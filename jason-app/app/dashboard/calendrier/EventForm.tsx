@@ -29,11 +29,13 @@ const CATS: Array<{ k: FormCat; l: string; ph: string }> = [
   { k: 'tache', l: 'Tâche', ph: 'Changer les piles de la serrure' },
 ]
 
-export default function EventForm({ initial, editing, isRange, logements, voyageurs, pending, error, onSubmit, onCancel, onFull }: {
+export default function EventForm({ initial, editing, isRange, multi, logements, voyageurs, pending, error, onSubmit, onCancel, onFull }: {
   initial: Partial<FormValues> & { start: string; cat: FormCat }
   editing: boolean
   /** Dates choisies en glissant : on ne les ajuste plus au type */
   isRange: boolean
+  /** Plusieurs logements : ménage, RDV et tâche demandent aussi lequel */
+  multi: boolean
   logements: LogementOption[]
   voyageurs: VoyageurOption[]
   pending: boolean
@@ -53,8 +55,10 @@ export default function EventForm({ initial, editing, isRange, logements, voyage
   const stay = f.cat === 'sejour'
   const autoEnd = (cat: FormCat, start: string) => (cat === 'sejour' ? shiftDay(start, 1) : start)
   const noLogement = stay && logements.length === 0
+  // Un ménage relié à un logement porte son nom : pas de titre à écrire
+  const autoTitle = multi && f.cat === 'menage' && logements.some(l => l.id === f.logementId)
   const badDates = f.end < f.start
-  const blocked = pending || badDates || (stay ? noLogement || !f.logementId : !f.title.trim())
+  const blocked = pending || badDates || (stay ? noLogement || !f.logementId : !autoTitle && !f.title.trim())
 
   return (
     <form className="jc-pb" onSubmit={e => { e.preventDefault(); if (!blocked) onSubmit(f) }}>
@@ -98,9 +102,14 @@ export default function EventForm({ initial, editing, isRange, logements, voyage
       )}
       {!stay && (
         <>
-          <label className="jc-f">Titre
+          {multi && logements.length > 0 && (
+            <div className="jc-f">Logement{f.cat === 'menage' ? '' : ' (facultatif)'}
+              <SearchableCombobox options={logements.map(l => ({ id: l.id, label: l.nom }))} value={f.logementId} onChange={id => set({ logementId: id })} placeholder="Aucun en particulier" allowClear />
+            </div>
+          )}
+          {!autoTitle && <label className="jc-f">Titre
             <input className="jc-in" autoFocus value={f.title} placeholder={CATS.find(c => c.k === f.cat)?.ph} onChange={e => set({ title: e.target.value })} />
-          </label>
+          </label>}
           <div className="jc-two">
             <div className="jc-f">De<TimePickerInput value={f.t0} onChange={v => set({ t0: v })} placeholder="Début" /></div>
             <div className="jc-f">À<TimePickerInput value={f.t1} onChange={v => set({ t1: v })} placeholder="Fin" /></div>

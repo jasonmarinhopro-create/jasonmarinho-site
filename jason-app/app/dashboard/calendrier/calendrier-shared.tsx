@@ -19,6 +19,7 @@ export interface CalEvent {
   end_time: string | null
   description: string | null
   category: string
+  logement_id?: string | null
 }
 
 // Couleurs de la marque uniquement (sept. 2026 : plus de bleu ni de violet),

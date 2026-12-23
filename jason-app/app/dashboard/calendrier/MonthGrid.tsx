@@ -29,6 +29,8 @@ interface Props {
   range: { start: string; end: string } | null
   blocked: Set<string>
   items: GridItem[]
+  /** Tous les logements affichés : le nom du logement est écrit même sur une barre courte */
+  both: boolean
   menages: Map<string, boolean>
   onDay: (date: string) => void
   onBar: (item: GridItem, e: React.MouseEvent) => void
@@ -36,7 +38,7 @@ interface Props {
 
 const longDay = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 
-function MonthGrid({ year, month, around, today, selected, range, blocked, items, menages, onDay, onBar }: Props) {
+function MonthGrid({ year, month, around, today, selected, range, blocked, items, both, menages, onDay, onBar }: Props) {
   const cells = buildCalendarDays(year, month)
   const weeks = Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7))
   return (
@@ -69,7 +71,7 @@ function MonthGrid({ year, month, around, today, selected, range, blocked, items
               return (
                 <button
                   key={item.key} type="button" title={item.hint} aria-label={item.hint}
-                  className={`jc-bar c-${item.tone}${item.past ? ' past' : ''}${openStart ? ' os' : ''}${openEnd ? ' oe' : ''}${item.todo && w >= 0.8 ? ' todo' : ''}`}
+                  className={`jc-bar c-${item.tone}${item.past ? ' past' : ''}${openStart ? ' os' : ''}${openEnd ? ' oe' : ''}${item.todo && w >= 0.8 ? ' todo' : ''}${item.sub ? ' hs' : ''}`}
                   style={{
                     left: `calc((100% + var(--cg)) * ${x0 / 7} + 2px)`,
                     width: `calc((100% + var(--cg)) * ${w / 7} - var(--cg) - 4px)`,
@@ -77,7 +79,7 @@ function MonthGrid({ year, month, around, today, selected, range, blocked, items
                   }}
                   onClick={e => onBar(item, e)}
                 >
-                  {w >= 0.8 && <><b>{item.title}</b>{w >= 2.3 && item.sub && <small>{item.sub}</small>}</>}
+                  {w >= 0.8 && <><b>{item.title}</b>{(both || w >= 2.3) && item.sub && <small>{item.sub}</small>}</>}
                 </button>
               )
             })}

@@ -40,6 +40,11 @@ const monthLabel = (ym: string) => { const t = frDate(`${ym}-15`, { month: 'long
 
 interface Props {
   reservations: Reservation[]
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom: string | null
+  /** Un calendrier est déjà relié (à ce logement s'il y en a un de choisi) */
+  connected: boolean
+  scopeChip: React.ReactNode
   logements: LogementLite[]
   menageSlots: MenageSlot[]
   menageDoneIds: string[]
@@ -48,7 +53,7 @@ interface Props {
   today: string
 }
 
-export default function ReservationsView({ reservations, logements, menageSlots, menageDoneIds, voyageurs, today }: Props) {
+export default function ReservationsView({ reservations, scopeNom, connected, scopeChip, logements, menageSlots, menageDoneIds, voyageurs, today }: Props) {
   // Modale : nouvelle réservation, ou voyageur d'une réservation synchronisée
   const [quick, setQuick] = useState<{ attach?: Reservation } | null>(null)
   // « Nouvelle réservation » du bouton + de la barre du bas (?new=1)
@@ -196,16 +201,17 @@ export default function ReservationsView({ reservations, logements, menageSlots,
       <div className="jr-top">
         {isNew ? (
           <section className="jr-c jr-hero">
-            <div><div className="k">Mes réservations</div><h1>Toutes tes réservations <em>au même endroit</em></h1></div>
-            <p>Airbnb, Booking et tes réservations en direct : qui arrive, combien de nuits, pour quel montant.</p>
+            <div>{scopeChip}<div className="k">Mes réservations</div>{scopeNom ? <h1>Aucune réservation pour <em>{scopeNom}</em></h1> : <h1>Toutes tes réservations <em>au même endroit</em></h1>}</div>
+            <p>{scopeNom && connected ? "Son calendrier est connecté : ses prochaines réservations s'afficheront ici." : 'Airbnb, Booking et tes réservations en direct : qui arrive, combien de nuits, pour quel montant.'}</p>
             <div className="jc-acts">
-              <Link prefetch={false} href="/dashboard/logements" className="jc-cta y"><LinkSimple size={15} weight="bold" />Connecter mon calendrier</Link>
+              {!(scopeNom && connected) && <Link prefetch={false} href="/dashboard/calendrier?connect=1" className="jc-cta y"><LinkSimple size={15} weight="bold" />{scopeNom ? 'Connecter un calendrier' : 'Connecter mon calendrier'}</Link>}
               <button type="button" className="jc-cta gl" onClick={() => setQuick({})}><Plus size={15} weight="bold" />Ajouter une réservation</button>
             </div>
           </section>
         ) : (
           <section className="jr-c jr-hero">
             <div>
+              {scopeChip}
               <div className="k">Prochaine arrivée</div>
               {next ? (
                 <>
@@ -227,7 +233,7 @@ export default function ReservationsView({ reservations, logements, menageSlots,
         {isNew ? (
           <section className="jr-c">
             <div className="jc-lab">Trois façons de la remplir</div>
-            <div className="jc-row"><span className="jc-ic"><CalendarBlank size={16} /></span><span className="jc-x">Ton calendrier Airbnb ou Booking<small>tes séjours arrivent tout seuls</small></span><Link prefetch={false} className="jc-b" href="/dashboard/logements">Connecter</Link></div>
+            <div className="jc-row"><span className="jc-ic"><CalendarBlank size={16} /></span><span className="jc-x">Ton calendrier Airbnb ou Booking<small>tes séjours arrivent tout seuls</small></span><Link prefetch={false} className="jc-b" href="/dashboard/calendrier?connect=1">Connecter</Link></div>
             <div className="jc-row"><span className="jc-ic"><House size={16} /></span><span className="jc-x">Tes réservations en direct avec Driing<small>ton site de réservation, dont je suis co-fondateur</small></span><a className="jc-b" href={DRIING} target="_blank" rel="noopener">Découvrir</a></div>
             <div className="jc-row"><span className="jc-ic"><Plus size={16} /></span><span className="jc-x">À la main<small>un voyageur, un logement, deux dates</small></span><button type="button" className="jc-b" onClick={() => setQuick({})}>Ajouter</button></div>
           </section>
@@ -271,7 +277,7 @@ export default function ReservationsView({ reservations, logements, menageSlots,
         {showFilters && (
           <div className="jc-acts" style={{ marginTop: 10, alignItems: 'center' }}>
             <Select<Platform | 'all'> value={platform} onChange={setPlatform} ariaLabel="Filtrer par plateforme" options={[{ value: 'all', label: 'Toutes plateformes' }, ...PLATFORMS.map(p => ({ value: p, label: CANAL_LABEL[p] }))]} />
-            {logements.length > 1 && <Select value={logementId} onChange={setLogementId} ariaLabel="Filtrer par logement" options={[{ value: 'all', label: 'Tous logements' }, ...logements.map(l => ({ value: l.id, label: l.nom }))]} />}
+            {logements.length > 1 && !scopeNom && <Select value={logementId} onChange={setLogementId} ariaLabel="Filtrer par logement" options={[{ value: 'all', label: 'Tous logements' }, ...logements.map(l => ({ value: l.id, label: l.nom }))]} />}
             <Select<SortKey> value={sort} onChange={setSort} ariaLabel="Trier par" options={[
               { value: 'arrival-asc', label: 'Arrivée la plus proche' }, { value: 'arrival-desc', label: 'Arrivée la plus lointaine' },
               { value: 'amount-desc', label: 'Plus gros montant' }, { value: 'nights-desc', label: 'Plus long séjour' },
@@ -318,7 +324,7 @@ export default function ReservationsView({ reservations, logements, menageSlots,
           {...(quick.attach ? {
             defaults: { logementNom: quick.attach.logement_name, dateArrivee: quick.attach.date_arrivee, dateDepart: quick.attach.date_depart },
             platform: quick.attach.platform === 'airbnb' || quick.attach.platform === 'booking' || quick.attach.platform === 'vrbo' ? quick.attach.platform : undefined,
-          } : {})} />
+          } : scopeNom ? { defaults: { logementNom: scopeNom } } : {})} />
       )}
     </div>
   )

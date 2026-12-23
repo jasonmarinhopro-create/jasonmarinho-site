@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { House, CaretUp, Check, SquaresFour, Gear, Plus } from '@phosphor-icons/react/dist/ssr'
+import { chooseLogement, SCOPE_EVENT } from '@/components/logements/scope-client'
 import type { PropertyLite } from '@/lib/queries/active-property'
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   currentId: string
   /** Mode sidebar réduite : n'affiche que l'icône (Étape 3). */
   collapsed?: boolean
+  /** Choix fait : le tiroir du téléphone se referme */
+  onPicked?: () => void
 }
 
 /**
@@ -27,7 +30,7 @@ interface Props {
 // Menu réduit : même carré que les autres icônes
 const RAIL: React.CSSProperties = { width: 44, height: 44, padding: 0, margin: '0 auto', justifyContent: 'center', background: 'transparent', border: 'none', borderRadius: 13 }
 
-export default function PropertySelector({ allProperties, currentId, collapsed = false }: Props) {
+export default function PropertySelector({ allProperties, currentId, collapsed = false, onPicked }: Props) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -38,6 +41,11 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   // sur l'ancien choix).
   const [picked, setPicked] = useState(currentId)
   useEffect(() => { setPicked(currentId) }, [currentId])
+  useEffect(() => {
+    const on = (e: Event) => setPicked((e as CustomEvent<string>).detail)
+    window.addEventListener(SCOPE_EVENT, on)
+    return () => window.removeEventListener(SCOPE_EVENT, on)
+  }, [])
 
   // Fermeture au clic extérieur
   useEffect(() => {
@@ -84,35 +92,23 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   const interactive = true
   const hasMultiple = allProperties.length > 1
 
-  function saveChoice(id: string) {
-    // Persiste le cookie du logement actif (filtre dashboard)
-    return fetch('/api/me/active-property', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ propertyId: id }),
-      keepalive: true,
-    }).catch(() => null)
-  }
-
+  // Changer de logement laisse sur la page ouverte (23/12/2026, demande de
+  // Jason) : elle se recalcule pour ce logement. Seule la fiche d'un logement
+  // change d'adresse, puisqu'elle est celle d'un logement précis.
   async function pick(id: string) {
     setOpen(false)
+    onPicked?.()
+    if (!hasMultiple) { if (!id.startsWith('virtual:')) router.push(`/dashboard/logements/${id}`); return }
+    const before = picked
     setPicked(id)
-    if (id === 'all') {
-      // Le filtre « Tous » s'applique à la page courante : le cookie doit
-      // être posé avant de rafraîchir.
-      setBusy(true)
-      const res = await saveChoice(id)
-      setBusy(false)
-      if (!res) { setPicked(currentId); return }
-      // Depuis la fiche d'un logement, « Tous » ramène à la liste
-      if (onFiche) router.push('/dashboard/logements')
-      else router.refresh()
-      return
-    }
-    // Logement précis : on ouvre sa fiche tout de suite, le cookie part en parallèle
-    void saveChoice(id)
-    if (id.startsWith('virtual:')) router.push('/dashboard/logements')
-    else router.push(`/dashboard/logements/${id}`)
+    setBusy(true)
+    const ok = await chooseLogement(id)
+    setBusy(false)
+    if (!ok) { setPicked(before); return }
+    if (onFiche) router.push(id === 'all' || id.startsWith('virtual:') ? '/dashboard/logements' : `/dashboard/logements/${id}`)
+    // Un lien direct vers un autre logement ne doit pas contredire le choix
+    else if (new URLSearchParams(window.location.search).get('logement')) router.replace(pathname ?? '/dashboard', { scroll: false })
+    router.refresh()
   }
 
   return (

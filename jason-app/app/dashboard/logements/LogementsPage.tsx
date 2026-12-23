@@ -403,7 +403,7 @@ export default function LogementsPage({ logements: initial }: Props) {
         const res = await updateLogement(editing.id, form)
         if (res.error) { setError(res.error); return }
         setLogements(prev => prev.map(l => l.id === editing.id ? buildLogementFromForm(editing.id) : l))
-        setSuccess('Modifications enregistrées !')
+        setSuccess(res.warning ?? 'Modifications enregistrées !')
       }
       closeModal()
       setTimeout(() => setSuccess(''), 3000)

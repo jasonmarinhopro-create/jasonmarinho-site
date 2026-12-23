@@ -114,6 +114,8 @@ function decIcal(s: string): string {
 export interface SyncResult {
   synced?: number
   error?: string
+  /** Calendrier valide mais sans aucune réservation : ce n'est pas un échec */
+  empty?: boolean
 }
 
 export async function fetchAndUpsertIcalFeed(
@@ -181,6 +183,7 @@ async function doSync(
       // qui n'est pas un calendrier (page d'erreur) n'est pas marqué.
       if (isCalendarText(text)) {
         await supabase.from('ical_feeds').update({ last_synced: new Date().toISOString() }).eq('id', feedId)
+        return { error: EMPTY_FEED, empty: true }
       }
       return { error: EMPTY_FEED }
     }
@@ -278,6 +281,9 @@ export interface LogementIcalUrls {
   ical_autre?: string | null
 }
 
+/** Un vrai échec de lecture (un calendrier sans réservation n'en est pas un) */
+export interface IcalProblem { source: IcalSource; url: string; message: string }
+
 /**
  * Pour chaque URL iCal présente sur un logement, upsert un feed dans ical_feeds
  * (clé : user_id + url) et lance la sync. À appeler après create/update logement.
@@ -289,8 +295,9 @@ export async function syncLogementIcalUrls(
   userId: string,
   logementNom: string,
   urls: LogementIcalUrls,
-): Promise<{ synced: number; errors: string[] }> {
+): Promise<{ synced: number; errors: string[]; problems: IcalProblem[] }> {
   const errors: string[] = []
+  const problems: IcalProblem[] = []
   let totalSynced = 0
 
   const sources: Array<{ key: IcalSource; url: string | null | undefined }> = [
@@ -329,6 +336,7 @@ export async function syncLogementIcalUrls(
         .single()
       if (error || !created) {
         errors.push(`${SOURCE_LABEL[key]} : ${error?.message ?? 'création échouée'}`)
+        problems.push({ source: key, url: trimmed, message: "le calendrier n'a pas pu être relié" })
         continue
       }
       feedId = created.id
@@ -339,12 +347,13 @@ export async function syncLogementIcalUrls(
     const result = await fetchAndUpsertIcalFeed(supabase, feedId, trimmed, userId)
     if (result.error) {
       errors.push(`${SOURCE_LABEL[key]} : ${result.error}`)
+      if (!result.empty) problems.push({ source: key, url: trimmed, message: result.error === EMPTY_FEED ? "ce lien n'est pas un calendrier" : result.error })
     } else if (result.synced) {
       totalSynced += result.synced
     }
   }
 
-  return { synced: totalSynced, errors }
+  return { synced: totalSynced, errors, problems }
 }
 
 export { SOURCE_LABEL, SOURCE_COLOR }

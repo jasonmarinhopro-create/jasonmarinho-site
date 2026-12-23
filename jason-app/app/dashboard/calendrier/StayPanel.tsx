@@ -3,6 +3,7 @@
 // Panneau de droite du Calendrier : le jour choisi, un séjour, son suivi.
 import { useState } from 'react'
 import Link from 'next/link'
+import { eventIsFor } from '@/lib/logements/scope'
 import {
   Broom, CalendarBlank, CaretLeft, CaretRight, ChatText, Check, Clock, FileText, House, PencilSimple, Plus, Trash, User, UserPlus, X,
 } from '@phosphor-icons/react/dist/ssr'
@@ -34,14 +35,14 @@ export function PanelHead({ title, sub, onBack, onClose, children }: { title: st
   )
 }
 
-export function Connect({ onHide, onAdd }: { onHide: () => void; onAdd: () => void }) {
+export function Connect({ nom, onHide, onAdd, onConnect }: { nom?: string; onHide: () => void; onAdd: () => void; onConnect: () => void }) {
   return (
     <div className="jc-go">
       <button type="button" className="jc-rb cl" onClick={onHide} aria-label="Masquer cette présentation" title="Masquer"><X size={16} weight="bold" /></button>
       <div className="jc-bub" aria-hidden><span><House size={22} /></span><em /><span><CalendarBlank size={22} /></span></div>
-      <h4>Tes séjours s&apos;affichent tout seuls</h4>
+      <h4>{nom ? <>Rien encore pour {nom}</> : <>Tes séjours s&apos;affichent tout seuls</>}</h4>
       <p>Colle le lien de ton calendrier Airbnb ou Booking. Le ménage se planifie après chaque départ.</p>
-      <Link prefetch={false} href="/dashboard/logements" className="jc-cta g">Connecter mon calendrier</Link>
+      <button type="button" className="jc-cta g" onClick={onConnect}>{nom ? 'Connecter un calendrier' : 'Connecter mon calendrier'}</button>
       <button type="button" className="txt" onClick={onAdd}>ou ajouter une réservation à la main</button>
     </div>
   )
@@ -86,6 +87,9 @@ export interface PanelData {
   onStay: (key: string) => void
   onTodo: (s: Stay, key: string) => void
   onMenage: (slot: MenageSlot, done: boolean) => void
+  /** Logement d'un RDV ou d'une tâche, à écrire quand tous sont affichés */
+  nomOf: (e: CalEvent) => string | null
+  noms: string[]
 }
 
 const sameLogement = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
@@ -144,12 +148,12 @@ export function DayBody({ date, stays, slots, events, next, onAdd, onEdit, onDel
     ...daySlots.filter(m => !taken.has(m.id)).map(m => <div className="jc-ev" key={m.id}>{menage(m, m.logementName ? `Ménage · ${m.logementName}` : 'Ménage', true)}</div>),
     ...events.filter(e => e.date <= date && (e.end_date ?? e.date) >= date)
       // Un ménage déjà montré par son créneau n'apparaît pas deux fois
-      .filter(e => e.category !== 'menage' || !daySlots.some(m => m.manualEventId === e.id || (e.title ?? '').toLowerCase().includes(m.logementName.trim().toLowerCase())))
+      .filter(e => e.category !== 'menage' || !daySlots.some(m => m.manualEventId === e.id || eventIsFor(e, { id: m.logementId, nom: m.logementName }, p.noms)))
       .map(e => (
         <div className="jc-ev" key={e.id}><div className="jc-row">
           <span className={`jc-ic${e.category === 'rdv' ? ' w' : ''}`}>{e.category === 'menage' ? <Broom size={16} /> : <Clock size={16} />}</span>
           <span className="jc-x">{e.title}
-            <small>{[e.start_time && `${hour(e.start_time)}${e.end_time ? ` à ${hour(e.end_time)}` : ''}`, e.end_date && e.end_date !== e.date && `${shortDay(e.date)} au ${shortDay(e.end_date)}`, e.category === 'rdv' ? 'Rendez-vous' : e.category === 'menage' ? 'Ménage' : e.category === 'note' ? 'Note' : 'Tâche'].filter(Boolean).join(' · ')}</small>
+            <small>{[e.category !== 'menage' && p.nomOf(e), e.start_time && `${hour(e.start_time)}${e.end_time ? ` à ${hour(e.end_time)}` : ''}`, e.end_date && e.end_date !== e.date && `${shortDay(e.date)} au ${shortDay(e.end_date)}`, e.category === 'rdv' ? 'Rendez-vous' : e.category === 'menage' ? 'Ménage' : e.category === 'note' ? 'Note' : 'Tâche'].filter(Boolean).join(' · ')}</small>
             {e.description && <small>{e.description.replace(/^\[FAIT\]\s*·?\s*/, '')}</small>}
           </span>
           {tools(e, true)}

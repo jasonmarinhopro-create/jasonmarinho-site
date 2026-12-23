@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import ScopedLink from '@/components/logements/ScopedLink'
 import dynamic from 'next/dynamic'
 import {
   ArrowLeft, House, MapPin, Star, ArrowSquareOut, CurrencyEur, CalendarBlank, CalendarCheck, Users, WifiHigh, Key, Phone,
@@ -438,12 +439,14 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     if (urls.some(u => u && !/^(https?|webcal):\/\//i.test(u))) {
       return { error: 'Un lien de calendrier commence par https:// (ou webcal://).' }
     }
-    return updateLogement(l.id, {
+    const r = await updateLogement(l.id, {
       ical_airbnb: urls[0] || null,
       ical_booking: urls[1] || null,
       ical_vrbo: urls[2] || null,
       ical_autre: urls[3] || null,
     })
+    // Lien enregistré mais illisible : la carte reste ouverte et le dit
+    return r.warning ? { error: r.warning } : r
   }
   const saveProprietaire = () => updateLogement(l.id, {
     proprietaire_nom: draftPropNom || null,
@@ -712,15 +715,15 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
             <button type="button" onClick={() => setQuick({})} style={s.btnPrimary}>
               <Plus size={15} weight="bold" /> Nouvelle réservation
             </button>
-            <Link prefetch={false} href={`/dashboard/calendrier?logement=${encodeURIComponent(l.nom)}`} style={s.btnGhost}>
+            <ScopedLink logementId={l.id} href="/dashboard/calendrier" style={s.btnGhost}>
               <CalendarBlank size={15} weight="bold" /> Calendrier
-            </Link>
-            <Link href="/dashboard/calendrier/menage" style={s.btnGhost}>
+            </ScopedLink>
+            <ScopedLink logementId={l.id} href="/dashboard/calendrier/menage" style={s.btnGhost}>
               <Broom size={15} weight="bold" /> Ménages
-            </Link>
-            <Link prefetch={false} href={`/dashboard/gabarits?logement=${l.id}`} style={s.btnGhost}>
+            </ScopedLink>
+            <ScopedLink logementId={l.id} href="/dashboard/gabarits" style={s.btnGhost}>
               <ChatText size={15} weight="bold" /> Messages
-            </Link>
+            </ScopedLink>
             <Link href={`/dashboard/finances/logement/${l.id}`} prefetch={false} style={s.btnGhost}>
               <CurrencyEur size={15} weight="bold" /> Finances
             </Link>
@@ -853,18 +856,23 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                       </div>
                     )
                   }
-                  const href = sj?.voyageurs ? `/dashboard/voyageurs/${sj.voyageurs.id}` : `/dashboard/calendrier?logement=${encodeURIComponent(l.nom)}`
+                  if (!sj?.voyageurs) return (
+                    <ScopedLink key={st.key} logementId={l.id} href={`/dashboard/calendrier?date=${st.arrive}`} style={{ ...s.stay, textDecoration: 'none' }}>
+                      {body}
+                      <ArrowRight size={14} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
+                    </ScopedLink>
+                  )
                   return (
-                    <Link key={st.key} href={href} style={{ ...s.stay, textDecoration: 'none' }}>
+                    <Link key={st.key} href={`/dashboard/voyageurs/${sj.voyageurs.id}`} style={{ ...s.stay, textDecoration: 'none' }}>
                       {body}
                       <ArrowRight size={14} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
                     </Link>
                   )
                 })}
                 {upcoming.length > 6 && (
-                  <Link prefetch={false} href={`/dashboard/calendrier?logement=${encodeURIComponent(l.nom)}`} style={s.moreLink}>
+                  <ScopedLink logementId={l.id} href="/dashboard/calendrier" style={s.moreLink}>
                     {upcoming.length - 6} autre{upcoming.length - 6 > 1 ? 's' : ''} dans le calendrier <ArrowRight size={11} weight="bold" />
-                  </Link>
+                  </ScopedLink>
                 )}
               </div>
             )}

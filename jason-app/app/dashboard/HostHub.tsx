@@ -129,6 +129,11 @@ export function HostHub(p: {
   encaisse: number; ecartMois: number | null; monthName: string; nextIncome: { amount: number; date: string } | null
   aVenir: number; aVenirCount: number; occupation: number | null
   objectif: { pct: number; year: string } | null
+  /** Logement choisi dans le menu, null = tous */
+  scopeNom: string | null
+  scopeChip: ReactNode
+  /** Aucun calendrier relié à ce logement */
+  noCalendar: boolean
   todos: HubTodo[]; todosMore: number
   formation: HubFormation | null; level: { name: string; next: string | null; remaining: number }; suggestions: HubFormation[]
   days: string[]; rows: WeekRow[]; hiddenRows: number; today: string; weekEmpty: boolean
@@ -145,6 +150,7 @@ export function HostHub(p: {
       <InlineStyle css={HH_CSS} />
       <Hero>
         <div className="hh-hero-top">
+          {p.scopeChip}
           <div className="hh-date">{p.dateLabel}</div>
           <h1 className="hh-h1">{p.greeting}{p.firstName ? <> <em>{p.firstName}</em></> : null}</h1>
           <div className="hh-live"><span className="hh-pulse" aria-hidden /><span>{p.live}</span></div>
@@ -170,7 +176,8 @@ export function HostHub(p: {
               <small>Occupation</small><b><CountUp value={Math.round((p.occupation ?? 0) * 100)} /> %</b><i>ce mois-ci</i>
             </Link>
           </div>
-          {p.objectif ? (
+          {/* L'objectif couvre tous les logements : masqué quand un seul est affiché */}
+          {p.scopeNom ? null : p.objectif ? (
             <Link href="/dashboard/finances/revenus" prefetch={false} className="hh-goal">
               {p.objectif.pct} % de ton objectif {p.objectif.year}
               <span className="hh-bar"><i style={{ width: `${p.objectif.pct}%` }} /></span>
@@ -210,7 +217,9 @@ export function HostHub(p: {
           {p.hiddenRows > 0 && <span className="plain">et {p.hiddenRows} autre{pl(p.hiddenRows)} logement{pl(p.hiddenRows)}</span>}
           <Link href="/dashboard/calendrier" prefetch={false} className="hh-more">Mon calendrier <ArrowRight size={12} weight="bold" /></Link>
         </div>
-        {p.weekEmpty && <p className="hh-note">Rien de prévu cette semaine : tes séjours et tes ménages s&apos;afficheront ici, logement par logement.</p>}
+        {p.weekEmpty && p.noCalendar ? (
+          <p className="hh-note">Aucun calendrier connecté pour {p.scopeNom}. <Link href="/dashboard/calendrier?connect=1" prefetch={false} className="hh-more">Connecter un calendrier <ArrowRight size={12} weight="bold" /></Link></p>
+        ) : p.weekEmpty && <p className="hh-note">Rien de prévu cette semaine : tes séjours et tes ménages s&apos;afficheront ici, logement par logement.</p>}
       </section>
 
       <section className="hh-c hh-a-rev" style={{ ['--i' as string]: 4 }}>

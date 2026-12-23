@@ -1,6 +1,7 @@
 'use server'
 
 import { applyMenageDone } from '@/lib/menage/done'
+import { normNom } from '@/lib/logements/scope'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { fetchAndUpsertIcalFeed } from '@/lib/ical/sync'
@@ -17,6 +18,8 @@ interface EventInput {
   end_time: string | null
   category: string
   description: string | null
+  /** Logement concerné, null = aucun en particulier */
+  logement_id?: string | null
 }
 
 interface EventUpdate {
@@ -26,6 +29,8 @@ interface EventUpdate {
   end_time: string | null
   category: string
   description: string | null
+  /** Logement concerné, null = aucun en particulier */
+  logement_id?: string | null
 }
 
 /**
@@ -109,8 +114,10 @@ export async function upsertMenageEvent(input: {
   if (input.notes && input.notes.trim().length > 0) parts.push(input.notes.trim())
   const description = parts.join(' ').trim() || null
 
+  const { data: mine } = await supabase.from('logements').select('id, nom').eq('user_id', user.id)
   const payload = {
     user_id: user.id,
+    logement_id: (mine ?? []).find(l => normNom(l.nom) === normNom(input.logementName))?.id ?? null,
     title: `Ménage · ${input.logementName}`,
     date: input.date,
     end_date: null as string | null,
@@ -156,6 +163,13 @@ export async function deleteMenageEvent(eventId: string): Promise<{ ok: boolean;
   return { ok: true }
 }
 
+/** Un identifiant de logement n'est gardé que s'il est au compte (RLS) */
+async function monLogement(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, id: string | null | undefined): Promise<string | null> {
+  if (!id) return null
+  const { data } = await supabase.from('logements').select('id').eq('id', id).eq('user_id', userId).maybeSingle()
+  return data?.id ?? null
+}
+
 export async function createCalendarEvent(input: EventInput) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -163,7 +177,7 @@ export async function createCalendarEvent(input: EventInput) {
 
   const { data, error } = await supabase
     .from('calendar_events')
-    .insert({ ...input, user_id: user.id })
+    .insert({ ...input, logement_id: await monLogement(supabase, user.id, input.logement_id), user_id: user.id })
     .select()
     .single()
 
@@ -179,7 +193,10 @@ export async function updateCalendarEvent(id: string, input: EventUpdate) {
 
   const { data, error } = await supabase
     .from('calendar_events')
-    .update({ ...input, updated_at: new Date().toISOString() })
+    .update({
+      ...input, updated_at: new Date().toISOString(),
+      ...(input.logement_id !== undefined ? { logement_id: await monLogement(supabase, user.id, input.logement_id) } : {}),
+    })
     .eq('id', id)
     .eq('user_id', user.id)
     .select()
@@ -403,36 +420,6 @@ export async function deleteSejourFromCalendar(input: {
 }
 
 // ─── iCal feeds ─────────────────────────────────────────────────────────────
-
-export async function addIcalFeed(input: { name: string; url: string; color: string }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié' }
-
-  const { data, error } = await supabase
-    .from('ical_feeds')
-    .insert({ ...input, user_id: user.id })
-    .select()
-    .single()
-
-  if (error) return { error: error.message }
-  return { feed: data }
-}
-
-export async function removeIcalFeed(id: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié' }
-
-  const { error } = await supabase
-    .from('ical_feeds')
-    .delete()
-    .eq('id', id)
-    .eq('user_id', user.id)
-
-  if (error) return { error: error.message }
-  return { success: true }
-}
 
 export async function syncIcalFeed(feedId: string) {
   const supabase = await createClient()

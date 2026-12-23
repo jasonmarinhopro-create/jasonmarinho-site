@@ -2,6 +2,7 @@ import { syncUserFeedsQuick } from '@/lib/ical/background'
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest } from 'next/server'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
+import { icalReservationsForDisplay } from '@/lib/ical/display'
 
 function p2(n: number) { return String(n).padStart(2, '0') }
 function icalDate(s: string) { return s.replace(/-/g, '') }
@@ -52,6 +53,7 @@ export async function GET(req: NextRequest) {
     { data: sejours },
     { data: icalEvents },
     { data: icalFeeds },
+    { data: logements },
   ] = await Promise.all([
     supabase
       .from('contracts')
@@ -66,11 +68,15 @@ export async function GET(req: NextRequest) {
       .not('date_depart', 'is', null),
     supabase
       .from('ical_events')
-      .select('id, title, start_date, end_date, start_time, end_time, description')
+      .select('id, feed_id, title, start_date, end_date, start_time, end_time, description')
       .eq('user_id', uid),
     supabase
       .from('ical_feeds')
-      .select('id, name, last_synced')
+      .select('id, name, url, last_synced')
+      .eq('user_id', uid),
+    supabase
+      .from('logements')
+      .select('nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre')
       .eq('user_id', uid),
   ])
 
@@ -214,9 +220,12 @@ export async function GET(req: NextRequest) {
   // > 12 mois rolling, "CLOSED - Not available" sur Booking, etc.) qui sont
   // du bruit côté Google Agenda. Opt-in via ?includeBlocked=1 pour les garder.
   const includeBlocked = req.nextUrl.searchParams.get('includeBlocked') === '1'
+  // Même règle que le calendrier de l'app : plateforme et logement nommés, et les
+  // réservations Booking (titrées « CLOSED ») gardées.
+  const resas = new Map(icalReservationsForDisplay(logements ?? [], icalFeeds ?? [], icalEvents ?? []).map(r => [r.id, r]))
   const exportableIcalEvents = includeBlocked
     ? (icalEvents ?? [])
-    : (icalEvents ?? []).filter(e => !isBlockedIcalEvent(e.title, e.description))
+    : (icalEvents ?? []).filter(e => resas.has(e.id) || !isBlockedIcalEvent(e.title, e.description))
 
   for (const e of exportableIcalEvents) {
     lines.push('BEGIN:VEVENT')
@@ -231,7 +240,8 @@ export async function GET(req: NextRequest) {
       // end_date stocké correspond à la dernière nuit → +1 pour DTEND exclusif
       lines.push(`DTEND;VALUE=DATE:${nextDay(e.end_date ?? e.start_date)}`)
     }
-    lines.push(fold(`SUMMARY:${esc(e.title)}`))
+    const resa = resas.get(e.id)
+    lines.push(fold(`SUMMARY:${esc(resa ? [resa.label, resa.logementName].filter(Boolean).join(' · ') : e.title)}`))
     if (e.description) lines.push(fold(`DESCRIPTION:${esc(e.description)}`))
     lines.push('END:VEVENT')
   }

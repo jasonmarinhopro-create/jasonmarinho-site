@@ -5,6 +5,7 @@ import 'server-only'
 // envoyés. Tolérant tant que la migration 211 n'est pas appliquée.
 import type { createClient } from '@/lib/supabase/server'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { feedsInScope, inScope, type LogementScope } from '@/lib/logements/scope'
 import { addDays, stayKey, type Platform, type StayForMessages, type MomentSetting } from './sequence'
 import type { FillLogement } from './auto-fill'
 
@@ -31,7 +32,7 @@ function normalizePlatform(raw: string | null | undefined): Platform {
   return 'direct'
 }
 
-export async function loadMessagesData(supabase: Supa, userId: string, today: string): Promise<MessagesData> {
+export async function loadMessagesData(supabase: Supa, userId: string, today: string, scope: LogementScope | null = null): Promise<MessagesData> {
   const from = addDays(today, -4)
   const to = addDays(today, 12)
   const monthStart = today.slice(0, 8) + '01'
@@ -85,11 +86,13 @@ export async function loadMessagesData(supabase: Supa, userId: string, today: st
 
   const tablesReady = !settingsRes.error && !sendsRes.error
   const sends = (sendsRes.data ?? []) as Array<{ reservation_key: string; moment: string; sent_at: string }>
-  const hasCalendar = (feeds.data ?? []).length > 0 || logementsRaw.some(l => l.ical_airbnb || l.ical_booking || l.ical_vrbo || l.ical_autre)
+  // Logement choisi dans le menu : ses séjours, son calendrier, sa fiche d'abord
+  const mine = scope ? logementsRaw.filter(l => inScope(scope, { logement_id: l.id, nom: l.nom })) : logementsRaw
+  const hasCalendar = feedsInScope(scope, logementsRaw, (feeds.data ?? []) as Array<{ id: string; url: string | null }>).length > 0 || mine.some(l => l.ical_airbnb || l.ical_booking || l.ical_vrbo || l.ical_autre)
 
   return {
-    stays: [...byKey.values()],
-    logements: logementsRaw.map(({ id, nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques }) =>
+    stays: [...byKey.values()].filter(s => inScope(scope, { nom: s.logementNom })),
+    logements: (scope ? [...mine, ...logementsRaw.filter(l => !mine.includes(l))] : logementsRaw).map(({ id, nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques }) =>
       ({ id, nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques })),
     settings: (settingsRes.data ?? []) as MomentSetting[],
     sent: sends.map(s => `${s.reservation_key}|${s.moment}`),

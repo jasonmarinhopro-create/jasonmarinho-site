@@ -6,6 +6,9 @@ import type { Template, UserTemplateCustomization, UserPinnedTemplate } from '@/
 import type { InfosPratiques } from '@/lib/logements/infos-pratiques'
 import GuideLinks from '@/components/guide/GuideLinks'
 import MessagesTabBar from './MessagesTabBar'
+import { getActiveProperty } from '@/lib/queries/active-property'
+import { scopeOf } from '@/lib/logements/scope'
+import LogementChip from '@/components/logements/LogementChip'
 import MessagesView from './MessagesView'
 import { loadMessagesData } from '@/lib/messages/load'
 import { MOMENTS } from '@/lib/messages/sequence'
@@ -47,6 +50,7 @@ async function loadCustomizations(supabase: Awaited<ReturnType<typeof createClie
 async function ModelesPage() {
   const [profile, supabase] = await Promise.all([getProfile(), createClient()])
   const userId = profile?.userId ?? null
+  const scope = scopeOf(await getActiveProperty())
   const today = new Date().toISOString().slice(0, 10)
 
   const [templates, { data: favData }, { data: custData }, { data: pinData }, { data: logementsData }, { data: contractsData }] = await Promise.all([
@@ -100,6 +104,7 @@ async function ModelesPage() {
         initialCustomizations={(custData ?? []) as UserTemplateCustomization[]}
         initialPinned={(pinData ?? []) as UserPinnedTemplate[]}
         logements={(logementsData ?? []) as LogementOption[]}
+        scopeId={scope?.id ?? null}
         nextContractByLogement={nextContractByLogement}
         hostFullName={profile?.full_name ?? null}
         userId={userId}
@@ -127,10 +132,11 @@ async function EnvoyerPage() {
   const [profile, supabase] = await Promise.all([getProfile(), createClient()])
   if (!profile) redirect('/auth/login')
   const today = parisToday()
+  const scope = scopeOf(await getActiveProperty())
   const titles = new Set(MOMENTS.flatMap(m => m.titles))
   const [catalog, data, { data: custData }] = await Promise.all([
     getCachedTemplatesCatalog(),
-    loadMessagesData(supabase, profile.userId, today),
+    loadMessagesData(supabase, profile.userId, today, scope),
     loadCustomizations(supabase, profile.userId),
   ])
   const templates = catalog
@@ -143,6 +149,8 @@ async function EnvoyerPage() {
   return (
     <>
       <MessagesView
+        scopeNom={scope?.nom ?? null}
+        scopeChip={<LogementChip />}
         today={today}
         templates={templates}
         customizations={customizations}

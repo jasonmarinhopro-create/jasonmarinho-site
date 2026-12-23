@@ -4,16 +4,18 @@
 // (arrivées, départs, ménages, rendez-vous), puis les derniers jours passés.
 import { Broom, Clock, SignIn, SignOut } from '@phosphor-icons/react/dist/ssr'
 import { CANAL_LABEL, nightsOfStay, type Stay } from '@/lib/calendar/stays'
+import { eventIsFor } from '@/lib/logements/scope'
 import { DateTile, euros, hour } from './StayPanel'
 import type { CalEvent } from './calendrier-shared'
 import type { MenageSlot } from './page'
 
-export default function ListView({ stays, slots, events, today, isDone, onStay, onDay }: {
+export default function ListView({ stays, slots, events, today, isDone, nomOf, onStay, onDay }: {
   stays: Stay[]
   slots: MenageSlot[]
   events: CalEvent[]
   today: string
   isDone: (slot: MenageSlot) => boolean
+  nomOf: (e: CalEvent) => string | null
   onStay: (key: string, date: string) => void
   onDay: (date: string) => void
 }) {
@@ -30,8 +32,8 @@ export default function ListView({ stays, slots, events, today, isDone, onStay, 
     add(s.start, line(`${s.key}-a`, <SignIn size={17} />, `${s.who}${s.guestMissing ? ', arrivée' : ' arrive'}`, [s.logement, CANAL_LABEL[s.canal], `${n} nuit${n > 1 ? 's' : ''}`, s.montant != null && euros(s.montant)].filter(Boolean).join(' · '), () => onStay(s.key, s.start)))
   }
   for (const e of events) {
-    if (e.category === 'menage' && slots.some(m => m.date === e.date)) continue
-    add(e.date, line(e.id, <Clock size={17} />, e.title, [e.start_time && hour(e.start_time), e.category === 'rdv' ? 'Rendez-vous' : e.category === 'menage' ? 'Ménage' : 'Tâche'].filter(Boolean).join(' · '), () => onDay(e.date)))
+    if (e.category === 'menage' && slots.some(m => m.manualEventId === e.id || (m.date === e.date && eventIsFor(e, { id: m.logementId, nom: m.logementName })))) continue
+    add(e.date, line(e.id, <Clock size={17} />, e.title, [e.category !== 'menage' && nomOf(e), e.start_time && hour(e.start_time), e.category === 'rdv' ? 'Rendez-vous' : e.category === 'menage' ? 'Ménage' : 'Tâche'].filter(Boolean).join(' · '), () => onDay(e.date)))
   }
 
   const keys = Array.from(days.keys()).sort()

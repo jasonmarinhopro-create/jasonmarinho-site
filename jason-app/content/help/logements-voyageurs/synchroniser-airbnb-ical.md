@@ -3,12 +3,12 @@ title: "Synchroniser ton calendrier Airbnb et Booking"
 excerpt: "Importer automatiquement tes réservations avec le lien iCal de chaque annonce."
 order: 4
 relatedPages: [/dashboard/logements, /dashboard/calendrier]
-updatedAt: "2026-09-27"
+updatedAt: "2026-12-23"
 ---
 
 ## Le principe
 
-Chaque plateforme fournit un **lien iCal** (qui se termine souvent par `.ics`) : une adresse privée qui donne les dates réservées de ton annonce. Colle-le dans la fiche de ton logement, et tes réservations arrivent dans le Calendrier sans double saisie.
+Chaque plateforme fournit un **lien iCal** (qui se termine souvent par `.ics`) : une adresse privée qui donne les dates réservées de ton annonce. Colle-le dans l'app, et tes réservations arrivent dans le Calendrier sans double saisie.
 
 ## Récupérer le lien
 
@@ -20,9 +20,15 @@ Chaque plateforme fournit un **lien iCal** (qui se termine souvent par `.ics`) :
 
 ## Le coller dans l'app
 
-Sélecteur de logement en bas du menu → **Gérer mes logements** → ouvre le logement → section **Synchronisation calendrier (iCal)**. Colle chaque lien dans la bonne case (Airbnb, Booking, Vrbo ou autre plateforme), puis enregistre.
+Ouvre le **Calendrier**, clique sur **…** puis **Connecter un calendrier**, colle le lien et valide. Si tu as plusieurs logements, choisis d'abord celui que le lien concerne : ses réservations et ses ménages iront au bon endroit.
 
-> Passe bien par la fiche du logement : c'est ce qui relie les réservations au bon bien, donc au bon planning ménage.
+Tu peux aussi coller tes liens dans la fiche du logement, section **Synchronisation calendrier (iCal)**.
+
+> Un lien par annonce : le même lien ne peut pas servir à deux logements.
+
+## Débrancher un calendrier
+
+Dans le **Calendrier**, clique sur l'icône de synchronisation (deux flèches), puis **Débrancher**. Les réservations venues de ce lien disparaissent. Celles que tu as saisies ou complétées restent.
 
 ## Quand ça se met à jour
 

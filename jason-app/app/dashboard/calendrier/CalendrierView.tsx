@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { useRouter, useSearchParams } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import {
-  ArrowsClockwise, Broom, CaretLeft, CaretRight, Check, Copy, DotsThree, Funnel, Lightning, MagnifyingGlass, Plus, Question, Share, X,
+  ArrowsClockwise, Broom, CaretLeft, CaretRight, Check, Copy, DotsThree, Funnel, Lightning, LinkSimple, MagnifyingGlass, Plus, Question, Share, X,
 } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -24,6 +24,9 @@ import {
 } from './actions'
 import type { ContractEvent, IcalEvent, IcalFeed, IcalStay, LogementOption, MenageSlot, SejourEvent, VoyageurOption } from './page'
 import { CHECKLIST_ITEMS, DAYS_FR, MONTHS_FR, catToDisplay, parseQuickAdd, type CalEvent } from './calendrier-shared'
+import { eventIsFor, logementOfText, normNom, type LogementScope } from '@/lib/logements/scope'
+import { disconnectIcal } from '../logements/actions'
+import ConnectForm from './ConnectForm'
 import { CANAL_CSS, CAL_CSS } from './cal-css'
 import MonthGrid, { type GridItem } from './MonthGrid'
 import ListView from './ListView'
@@ -35,6 +38,11 @@ const MenageExportModal = dynamic(() => import('./MenageExportModal'), { ssr: fa
 const QuickSejourModal = dynamic(() => import('@/app/dashboard/logements/[id]/QuickSejourModal'), { ssr: false })
 
 interface Props {
+  /** Logement choisi dans le menu, null = tous */
+  scope: LogementScope | null
+  /** Le compte a plusieurs logements */
+  multi: boolean
+  scopeChip: React.ReactNode
   events: CalEvent[]
   contractEvents: ContractEvent[]
   icalFeeds: IcalFeed[]
@@ -54,7 +62,7 @@ interface Props {
 
 type FormInit = Partial<FormValues> & { start: string; cat: FormCat }
 type View =
-  | { t: 'day' }
+  | { t: 'day' | 'connect' }
   | { t: 'stay' | 'suivi'; key: string }
   | { t: 'form'; init: FormInit; editing: CalEvent | null; range: boolean; id: number }
 type Filter = 'all' | 'sejours' | 'menages' | 'rdv-tache' | 'synchro'
@@ -73,6 +81,7 @@ const addMonths = (y: number, m: number, n: number) => { const d = new Date(Date
 let formId = 0
 
 export default function CalendrierView({
+  scope, multi, scopeChip,
   events: initialEvents, contractEvents, icalFeeds, icalEvents, icalStays, sejourEvents: initialSejours,
   voyageurOptions, quickVoyageurs, logementOptions, menageSlots, icalToken, hostName, appUrl, today,
 }: Props) {
@@ -80,6 +89,15 @@ export default function CalendrierView({
   const searchParams = useSearchParams()
   const { confirm, dialog } = useConfirm()
   const [pending, startT] = useTransition()
+
+  // Un logement vide a sa propre invitation à connecter un calendrier, même
+  // si celle d'un autre logement a été masquée
+  const connectKey = scope ? `${LS_CONNECT}:${scope.id ?? scope.nom}` : LS_CONNECT
+  const scopeRef = useRef(scope)
+  scopeRef.current = scope
+  const noms = useMemo(() => logementOptions.map(l => l.nom), [logementOptions])
+  /** Nom à écrire sur un RDV ou une tâche quand tous les logements sont affichés */
+  const nomOf = useCallback((e: CalEvent) => (multi && !scope ? logementOptions.find(l => l.id === e.logement_id)?.nom ?? null : null), [multi, scope, logementOptions])
 
   // Affichage
   const [year, setYear] = useState(Number(today.slice(0, 4)))
@@ -124,7 +142,6 @@ export default function CalendrierView({
   // ── Réglages gardés sur l'appareil, liens directs, rafraîchissements ──────
   useEffect(() => {
     if (read('jm-cal-months') === '2') setMonthsShown(2)
-    setConnectHidden(read(LS_CONNECT) === '1')
     try {
       const arr = JSON.parse(read(LS_HIDDEN) ?? '[]') as unknown
       if (Array.isArray(arr) && arr.length > 0) setHidden(new Set(arr.filter((v): v is string => typeof v === 'string')))
@@ -136,12 +153,17 @@ export default function CalendrierView({
     return () => mq.removeEventListener('change', on)
   }, [])
 
+  // Autre logement choisi : panneau remis sur le jour, le mois affiché reste
+  useEffect(() => { setConnectHidden(read(connectKey) === '1'); setView({ t: 'day' }); setRange(null); setSyncMsg(null) }, [connectKey])
+
   useEffect(() => {
     // ?menage=1 : partage du planning ménage (onglet Ménage, checklist de l'Accueil)
     if (searchParams?.get('menage') === '1') setMenageOpen(true)
     // ?logement=X : depuis une fiche logement
     const l = searchParams?.get('logement')
-    if (l) { setSearch(l); setShowSearch(true); setFilter('sejours'); setHidden(new Set()) }
+    if (l && !scopeRef.current) { setSearch(l); setShowSearch(true); setFilter('sejours'); setHidden(new Set()) }
+    // ?connect=1 : « Connecter un calendrier » depuis une autre page
+    if (searchParams?.get('connect') === '1') { setView({ t: 'connect' }); setSheet(true) }
     // ?date=AAAA-MM-JJ : semaine de l'Accueil
     const d = searchParams?.get('date')
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
@@ -228,14 +250,14 @@ export default function CalendrierView({
     if (filter === 'sejours' || filter === 'synchro') return false
     if (filter === 'menages' && cat !== 'menage') return false
     if (filter === 'rdv-tache' && cat === 'menage') return false
-    return match(e.title, e.description)
-  }), [events, filter, match])
+    return match(e.title, e.description, nomOf(e))
+  }), [events, filter, match, nomOf])
 
   const slots = useMemo(
     () => (filter === 'rdv-tache' || filter === 'synchro' ? [] : menageSlots.filter(m => match(m.logementName, m.voyageurSortant, m.voyageurEntrant))),
     [menageSlots, filter, match],
   )
-  const isDone = useCallback((m: MenageSlot) => menageDone(events, m.date, m.logementName), [events])
+  const isDone = useCallback((m: MenageSlot) => menageDone(events, m.date, m.logementName, noms, m.logementId), [events, noms])
 
   // Jours fermés par l'hôte sur Airbnb ou Booking, hachurés
   const blocked = useMemo(
@@ -275,7 +297,7 @@ export default function CalendrierView({
       const cat = catToDisplay(e.category)
       if (cat === 'menage' && !e.end_date) continue // balai dans la case
       const end = e.end_date ?? e.date
-      out.push({ key: e.id, start: e.date, end, span: 'days', lane: 0, title: e.title, sub: '', tone: cat === 'rdv' ? 'rdv' : cat === 'menage' ? 'menage' : 'tache', todo: false, past: end < today, hint: `${e.title}, ${shortDay(e.date)}`, open: { day: e.date } })
+      out.push({ key: e.id, start: e.date, end, span: 'days', lane: 0, title: e.title, sub: nomOf(e) ?? '', tone: cat === 'rdv' ? 'rdv' : cat === 'menage' ? 'menage' : 'tache', todo: false, past: end < today, hint: [e.title, nomOf(e), shortDay(e.date)].filter(Boolean).join(', '), open: { day: e.date } })
     }
     // Compte neuf : exemples très pâles, le temps de connecter un calendrier
     if (out.length === 0 && showConnect) {
@@ -283,7 +305,7 @@ export default function CalendrierView({
       ;[[4, 8, 'direct'], [8, 12, 'airbnb'], [15, 20, 'booking'], [22, 26, 'airbnb']].forEach(([a, b, c], i) => out.push({ key: `ex-${i}`, start: at(a as number), end: at(b as number), span: 'stay', lane: 0, title: 'Exemple', sub: '', tone: c as GridItem['tone'], todo: false, past: false, hint: 'Exemple', open: { day: at(a as number) } }))
     }
     return out
-  }, [stays, allStays, logementOptions, shownEvents, todosOf, today, showConnect])
+  }, [stays, allStays, logementOptions, shownEvents, todosOf, today, showConnect, nomOf])
   const ghost = items.length > 0 && items[0].key.startsWith('ex-')
 
   // ── Ouvrir un jour, un séjour, le formulaire ──────────────────────────────
@@ -292,8 +314,9 @@ export default function CalendrierView({
   const openDay = useCallback((d: string) => { setSelected(d); setRange(null); show({ t: 'day' }) }, [show])
   const openStay = useCallback((key: string, d?: string) => { if (d) setSelected(d); setRange(null); show({ t: 'stay', key }) }, [show])
   const openForm = useCallback((init: FormInit, opts: { range?: boolean; editing?: CalEvent } = {}) => {
-    show({ t: 'form', init, editing: opts.editing ?? null, range: !!opts.range, id: ++formId })
-  }, [show])
+    // Le logement choisi dans le menu est déjà rempli
+    show({ t: 'form', init: { ...(scope?.id ? { logementId: scope.id } : {}), ...init }, editing: opts.editing ?? null, range: !!opts.range, id: ++formId })
+  }, [show, scope])
   const openRange = useCallback((a: string, b: string) => {
     const [start, end] = a <= b ? [a, b] : [b, a]
     setSelected(start); setRange({ start, end })
@@ -400,8 +423,7 @@ export default function CalendrierView({
   }
 
   function onMenage(slot: MenageSlot, done: boolean) {
-    const low = slot.logementName.trim().toLowerCase()
-    const same = (e: CalEvent) => e.category === 'menage' && e.date === slot.date && (e.title ?? '').toLowerCase().includes(low)
+    const same = (e: CalEvent) => e.category === 'menage' && e.date === slot.date && eventIsFor(e, { id: slot.logementId, nom: slot.logementName }, noms)
     const before = events
     setError(null)
     setEvents(prev => {
@@ -412,7 +434,7 @@ export default function CalendrierView({
       })
       const i = prev.findIndex(same)
       if (i >= 0) return prev.map((e, j) => (j === i ? { ...e, description: `[FAIT] ${(e.description ?? '').replace(/^\[FAIT\]\s*/, '')}`.trim() } : e))
-      return [...prev, { id: `tmp-menage-${slot.id}`, title: `Ménage · ${slot.logementName}`, date: slot.date, end_date: null, start_time: slot.startTime, end_time: slot.endTime, category: 'menage', description: '[FAIT]' } satisfies CalEvent]
+      return [...prev, { id: `tmp-menage-${slot.id}`, title: `Ménage · ${slot.logementName}`, date: slot.date, end_date: null, start_time: slot.startTime, end_time: slot.endTime, category: 'menage', description: '[FAIT]', logement_id: slot.logementId } satisfies CalEvent]
     })
     startT(async () => {
       const r = await setMenageDone({ date: slot.date, logementName: slot.logementName, done, startTime: slot.startTime, endTime: slot.endTime, notes: slot.notes ?? undefined })
@@ -433,7 +455,8 @@ export default function CalendrierView({
         const created = res.sejour
         setSejours(p => (p.some(s => s.id === created.id) ? p : [...p, created]))
       } else {
-        const body = { title: f.title.trim(), end_date: f.end && f.end !== f.start ? f.end : null, start_time: f.t0 || null, end_time: f.t1 || null, category: f.cat, description: f.desc.trim() || null }
+        const nom = logementOptions.find(l => l.id === f.logementId)?.nom
+        const body = { title: multi && f.cat === 'menage' && nom ? `Ménage · ${nom}` : f.title.trim(), logement_id: f.logementId || null, end_date: f.end && f.end !== f.start ? f.end : null, start_time: f.t0 || null, end_time: f.t1 || null, category: f.cat, description: f.desc.trim() || null }
         const res = editing ? await updateCalendarEvent(editing.id, body) : await createCalendarEvent({ ...body, date: f.start })
         if (res.error || !res.event) { setError(res.error ?? "L'événement n'a pas été enregistré."); return }
         const ev = res.event as CalEvent
@@ -472,8 +495,12 @@ export default function CalendrierView({
   function submitQuick() {
     const p = parseQuickAdd(quick ?? '', selected)
     if (!p) return
+    // Logement cité dans la phrase, sinon celui du menu, sinon le seul du compte
+    const l = logementOfText(p.title, logementOptions) ?? logementOptions.find(x => x.id === scope?.id) ?? (logementOptions.length === 1 ? logementOptions[0] : null)
+    const auto = multi && p.category === 'menage' && !!l
+    const rest = auto ? normNom(p.title).replace('ménage', ' ').replace(normNom(l!.nom), ' ').replace(/(^|\s)(du|de|la|le|au|chez|pour)(?=\s|$)/g, ' ').trim() : ''
     startT(async () => {
-      const res = await createCalendarEvent({ title: p.title, date: p.date, end_date: null, start_time: p.start_time, end_time: null, category: p.category, description: null })
+      const res = await createCalendarEvent({ logement_id: l?.id ?? null, title: auto ? `Ménage · ${l!.nom}` : p.title, date: p.date, end_date: null, start_time: p.start_time, end_time: null, category: p.category, description: rest ? p.title : null })
       if (res.error || !res.event) { setError(res.error ?? "L'événement n'a pas été enregistré."); return }
       const ev = res.event as CalEvent
       setEvents(prev => [...prev.filter(e => e.id !== ev.id), ev])
@@ -513,7 +540,17 @@ export default function CalendrierView({
   const setMonths = (n: 1 | 2) => { setMonthsShown(n); save('jm-cal-months', String(n)) }
   const changeMode = (m: 'month' | 'list') => { setMode(m); save('cal-view-mode', m) }
   const step = (n: number) => { const d = addMonths(year, month, n); setYear(d.y); setMonth(d.m) }
-  const hideConnect = () => { setConnectHidden(true); save(LS_CONNECT, '1') }
+  const hideConnect = () => { setConnectHidden(true); save(connectKey, '1') }
+  const openConnect = () => { setMenu(null); setRange(null); show({ t: 'connect' }) }
+
+  async function unplug(f: IcalFeed) {
+    if (!(await confirm({ message: `Débrancher « ${f.name.replace(" \u2014 ", " · ")} » ? Les réservations venues de ce calendrier disparaissent d'ici. Celles que tu as complétées ou saisies restent.`, confirmLabel: 'Débrancher', danger: true }))) return
+    setSyncMsg(null)
+    startT(async () => {
+      const r = await disconnectIcal(f.id)
+      setSyncMsg(r.error ? { ok: false, text: r.error } : { ok: true, text: 'Calendrier débranché.' })
+    })
+  }
   const startTour = () => { setMenu(null); router.replace('/dashboard/calendrier?tour=1', { scroll: false }); window.dispatchEvent(new CustomEvent('jm-tour-open')) }
 
   // ── Affichage ─────────────────────────────────────────────────────────────
@@ -530,17 +567,22 @@ export default function CalendrierView({
   const data: PanelData = {
     today, todosOf, isDone, onTodo, onMenage,
     logementId: n => logementOptions.find(l => l.nom.trim().toLowerCase() === n.trim().toLowerCase())?.id ?? null,
-    onStay: k => openStay(k),
+    onStay: k => openStay(k), nomOf, noms,
   }
   const add = (cat: FormCat = 'sejour') => openForm({ cat, start: selected })
-  const connect = <Connect onHide={hideConnect} onAdd={() => add()} />
+  const connect = <Connect nom={scope?.nom} onHide={hideConnect} onAdd={() => add()} onConnect={openConnect} />
 
   let body: React.ReactNode
-  if (view.t === 'form') {
+  if (view.t === 'connect') {
+    body = <>
+      <PanelHead title="Connecter un calendrier" sub={scope?.nom} onBack={backToDay} onClose={closeSheet} />
+      <ConnectForm key={connectKey} logements={logementOptions} fixedId={scope?.id ?? null} virtualNom={scope && !scope.id ? scope.nom : null} onDone={backToDay} />
+    </>
+  } else if (view.t === 'form') {
     body = <>
       <PanelHead title={view.editing ? 'Modifier' : 'Ajouter au calendrier'} onBack={backToDay} onClose={closeSheet} />
       <EventForm
-        key={view.id} initial={view.init} editing={!!view.editing} isRange={view.range} logements={logementOptions} voyageurs={voyageurOptions}
+        key={view.id} initial={view.init} editing={!!view.editing} isRange={view.range} multi={multi} logements={logementOptions} voyageurs={voyageurOptions}
         pending={pending} error={error} onSubmit={f => submit(f, view.editing)} onCancel={backToDay}
         onFull={f => setResaModal({ logementNom: logementOptions.find(l => l.id === f.logementId)?.nom, dateArrivee: f.start, dateDepart: f.end })}
       />
@@ -567,7 +609,7 @@ export default function CalendrierView({
       </PanelHead>
       {error && <p className="jc-err" role="alert" style={{ padding: '12px 20px 0' }}>{error}</p>}
       <DayBody {...data} date={selected} stays={stays} slots={slots} events={shownEvents} next={nextMoves(stays, selected)} onAdd={add}
-        onEdit={e => openForm({ cat: catToDisplay(e.category) as FormCat, start: e.date, end: e.end_date ?? e.date, title: e.title, t0: e.start_time ?? '', t1: e.end_time ?? '', desc: e.description ?? '' }, { editing: e })}
+        onEdit={e => openForm({ cat: catToDisplay(e.category) as FormCat, start: e.date, end: e.end_date ?? e.date, title: e.title, t0: e.start_time ?? '', t1: e.end_time ?? '', logementId: e.logement_id ?? (e.category === 'menage' ? logementOptions.find(l => normNom(e.title) === `ménage · ${normNom(l.nom)}`)?.id : undefined) ?? '', desc: e.description ?? '' }, { editing: e })}
         onDelete={removeEvent} empty={showConnect && phone === false && !sheet ? connect : undefined} />
     </>
   }
@@ -589,6 +631,7 @@ export default function CalendrierView({
               <button type="button" className="jc-rb" onClick={() => step(1)} aria-label="Mois suivant"><CaretRight size={16} weight="bold" /></button>
             </div>}
             {elsewhere && mode === 'month' && <button type="button" className="jc-chip" onClick={() => { goTo(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>}
+            <span className="jc-lg">{scopeChip}</span>
             <span className="jc-sp" />
             <div className="jc-seg" data-tour="calendrier-views" role="group" aria-label="Affichage">
               <button type="button" className={mode === 'month' ? 'on' : ''} aria-pressed={mode === 'month'} onClick={() => changeMode('month')}>Mois</button>
@@ -609,10 +652,11 @@ export default function CalendrierView({
                 <h3>Calendriers connectés</h3>
                 {icalFeeds.map(f => {
                   const n = icalEvents.filter(e => e.feed_id === f.id).length
-                  return <div className="jc-row" key={f.id} style={{ padding: '7px 0' }}><span className="jc-dot" style={{ background: f.color }} /><span className="jc-x">{f.name}<small>{n} événement{n > 1 ? 's' : ''} · {f.last_synced ? new Date(f.last_synced).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : 'jamais synchronisé'}</small></span></div>
+                  return <div className="jc-row" key={f.id} style={{ padding: '7px 0' }}><span className="jc-dot" style={{ background: f.color }} /><span className="jc-x">{f.name.replace(" \u2014 ", " · ")}{multi && !scope && f.logement && !f.name.includes(f.logement) && <> · {f.logement}</>}<small>{!f.logement && <>Relié à aucun logement. </>}{n} événement{n > 1 ? 's' : ''} · {f.last_synced ? new Date(f.last_synced).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : 'jamais synchronisé'}</small></span><button type="button" className="jc-lnk del" disabled={pending} onClick={() => unplug(f)}>Débrancher</button></div>
                 })}
                 {syncMsg && <p className={syncMsg.ok ? undefined : 'jc-err'} style={{ margin: 0, fontSize: 13 }} role="status">{syncMsg.text}</p>}
                 <button type="button" className="jc-cta g" disabled={syncing} onClick={syncAll}><ArrowsClockwise size={14} weight="bold" />{syncing ? 'Synchronisation…' : 'Tout synchroniser'}</button>
+                <button type="button" className="jc-lnk" style={{ justifyContent: 'center' }} onClick={openConnect}>Connecter un autre calendrier</button>
               </div>
             )}
             {menu === 'filter' && (
@@ -628,6 +672,7 @@ export default function CalendrierView({
             )}
             {menu === 'more' && (
               <div className="jc-pop" style={{ padding: 8, gap: 0 }}>
+                <button type="button" className="jc-mi" onClick={openConnect}><LinkSimple size={18} /><span>Connecter un calendrier<small>Airbnb, Booking, Vrbo</small></span></button>
                 <button type="button" className="jc-mi" onClick={() => { setQuick(''); setMenu(null) }}><Lightning size={18} /><span>Saisie rapide<small>Écris « RDV plombier vendredi 14h »</small></span></button>
                 <button type="button" className="jc-mi" onClick={() => setMenu('share')}><Share size={18} /><span>Partager mon calendrier<small>Google Agenda, Apple, Outlook</small></span></button>
                 <button type="button" className="jc-mi" onClick={() => { setMenageOpen(true); setMenu(null) }}><Broom size={18} /><span>Partager le planning ménage<small>PDF, WhatsApp, lien</small></span></button>
@@ -664,14 +709,14 @@ export default function CalendrierView({
 
           <div className="jc-scroll">
             {mode === 'list' ? (
-              <ListView stays={stays} slots={slots} events={shownEvents} today={today} isDone={isDone} onStay={openStay} onDay={openDay} />
+              <ListView stays={stays} slots={slots} events={shownEvents} today={today} isDone={isDone} nomOf={nomOf} onStay={openStay} onDay={openDay} />
             ) : (
               <>
                 <div className="jc-dow-s" aria-hidden>{DAYS_FR.map(d => <span key={d}>{d}</span>)}</div>
-                <div ref={grid} className={`jc-months jc-grid n${monthsShown}${ghost ? ' jc-ghost' : ''}`}>
+                <div ref={grid} className={`jc-months jc-grid n${monthsShown}${multi && !scope ? ' jc-multi' : ''}${ghost ? ' jc-ghost' : ''}`}>
                   <button type="button" className="jc-more" onClick={() => { step(-1); setPhoneMonths(n => n + 1) }}>Voir {MONTHS_FR[addMonths(year, month, -1).m].toLowerCase()}</button>
                   {months.map(x => (
-                    <MonthGrid key={`${x.y}-${x.m}`} year={x.y} month={x.m} around={phone === false && monthsShown === 1} today={today} selected={view.t === 'form' ? null : selected} range={range} blocked={blocked} items={items} menages={menages} onDay={onDay} onBar={onBar} />
+                    <MonthGrid key={`${x.y}-${x.m}`} year={x.y} month={x.m} around={phone === false && monthsShown === 1} today={today} selected={view.t === 'form' ? null : selected} range={range} blocked={blocked} items={items} both={multi && !scope} menages={menages} onDay={onDay} onBar={onBar} />
                   ))}
                   <button type="button" className="jc-more" onClick={() => setPhoneMonths(n => n + 3)}>Voir 3 mois de plus</button>
                 </div>
@@ -694,7 +739,7 @@ export default function CalendrierView({
       {menageOpen && (
         <MenageExportModal
           slots={menageSlots} doneIds={new Set(menageSlots.filter(isDone).map(m => m.id))}
-          logementNames={logementOptions.map(l => l.nom).filter(Boolean)}
+          logementNames={[...(scope ? [scope.nom] : []), ...noms.filter(n => n && normNom(n) !== normNom(scope?.nom))]} scopeNom={scope?.nom ?? null}
           logementIdByName={Object.fromEntries(logementOptions.filter(l => l.nom).map(l => [l.nom, l.id]))}
           appUrl={appUrl} icalToken={token} hostName={hostName} onClose={() => setMenageOpen(false)} onSlotsChanged={() => router.refresh()}
         />
