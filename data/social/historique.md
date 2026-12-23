@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 2 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 1, échecs 0).
-Mis à jour le 2026-12-22 23:11 UTC.
+Mis à jour le 2026-12-23 00:25 UTC.
 
 - 2026-12-23 · reel · menage-trois-logements-samedi · FB - · IG - · « Ménage Airbnb : trois logements à rendre le même samedi, la méthode »
 - 2026-12-23 · reel · (manuel) · FB - · IG - · « 100 € la nuit sur Airbnb : combien il te reste vraiment ? »
