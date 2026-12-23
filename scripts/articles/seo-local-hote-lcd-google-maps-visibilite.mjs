@@ -61,7 +61,7 @@ export default {
   ],
 
   related: [
-    { slug: 'gmb-questions-reponses-hotes-lcd-optimiser',       label: 'GMB Questions/Réponses',                 categoryLabel: 'Visibilité' },
+    { slug: 'gmb-questions-reponses-hotes-lcd-optimiser',       label: 'Questions-réponses Google supprimées',                 categoryLabel: 'Visibilité' },
     { slug: 'google-my-business-hotes-lcd',                     label: 'GMB pour hôtes LCD',                    categoryLabel: 'Visibilité' },
     { slug: 'google-my-business-reservations-directes-hotes-lcd', label: 'GMB et réservations directes',         categoryLabel: 'Visibilité' },
   ],
