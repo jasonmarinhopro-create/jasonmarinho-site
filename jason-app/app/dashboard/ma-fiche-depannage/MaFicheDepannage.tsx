@@ -8,7 +8,6 @@
 import ClientelesFields from '@/components/pros/ClientelesFields'
 import { readClienteles, type Clientele } from '@/lib/pros/clienteles'
 import Link from 'next/link'
-import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
 import { useEffect, useMemo, useState } from 'react'
 import { Images, Tag, Wrench, Clock, MapPin, PencilSimpleLine, ListNumbers, LinkSimple, UserCircle, CreditCard, Warning, CheckCircle, Star, UploadSimple, Trash, Phone, Check, InstagramLogo } from '@phosphor-icons/react/dist/ssr'
@@ -27,7 +26,6 @@ import { SPECIALITES_DEPANNAGE } from '@/lib/pros/metiers'
 import { DISPONIBILITES_DEPANNAGE, DELAIS_DEPANNAGE } from '@/lib/pros/depannage'
 import ZoneEditor from '@/components/pros/atelier/ZoneEditor'
 import BioEditor from '@/components/pros/atelier/BioEditor'
-import FichePreview from '@/components/pros/atelier/FichePreview'
 import { majusculesCriardes } from '@/lib/pros/bio-aide'
 import { parseZone } from '@/lib/pros/zone'
 import { thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
@@ -270,8 +268,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
 
   // ── Résumés d'une ligne ────────────────────────────────────────────
   const nPhotos = photos.filter(p => !isLegacyPhoto(p)).length
-  const firstPhoto = photos.find(p => !isLegacyPhoto(p))
-  const coverUrl = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
+  const photoUrls = photos.filter(p => !isLegacyPhoto(p)).map(p => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(p)}`)
   const des = prixDes(st.vitrine.formules, f.tarif_heure)
   const nFormules = st.vitrine.formules.filter(x => x.nom.trim()).length
   const derouleDefault = st.vitrine.deroule.every((e, i) => e.titre === DEFAULT_DEROULE.depannage[i]?.titre && e.texte === DEFAULT_DEROULE.depannage[i]?.texte)
@@ -290,7 +287,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       desc: 'Un tableau électrique propre, une salle de bain réparée, un avant / après : c’est ce qui convainc un hôte. La première photo est ta couverture.',
       content: (
         <PortfolioManager
-          initial={pro.portfolio_photos ?? []}
+          initial={photos}
           targetId={targetId}
           ficheUrl={isActive ? publicUrl : null}
           onPrepare={prepareFichePhotos} onAdd={addFichePhotos} onRemove={removeFichePhoto} onMove={moveFichePhoto} onPublish={publishFichePhotos}
@@ -299,7 +296,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       ),
     },
     {
-      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', icon: <Tag size={17} weight="duotone" />,
+      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', court: 'Formules', icon: <Tag size={17} weight="duotone" />,
       summary: nFormules ? `${nFormules} formule${nFormules > 1 ? 's' : ''}${des ? `, dès ${des} €` : ''}` : des ? `Dès ${des} €` : 'Pas encore de prix',
       attention: !nFormules && !des ? 'Ajoute un prix de départ' : null,
       done: nFormules > 0 && !!des,
@@ -378,7 +375,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       ),
     },
     {
-      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', icon: <MapPin size={17} weight="duotone" />,
+      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', court: 'Zone', icon: <MapPin size={17} weight="duotone" />,
       summary: zoneSummary(f.ville, f.zone_couverte, st.vitrine.villes.length),
       done: !!f.ville && (st.vitrine.villes.length > 0 || /\d\s?km/i.test(f.zone_couverte)),
       title: <>Où tu <em style={em}>interviens</em></>,
@@ -399,12 +396,12 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       desc: 'Qui tu es, depuis quand, ce que tu répares le plus souvent. Les premières lignes s’affichent sur ta fiche, la suite derrière « Lire la suite ».',
       content: (
         <>
-          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} />
+          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} metier="depannage" titre="Dépannage et maintenance" />
         </>
       ),
     },
     {
-      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', icon: <ListNumbers size={17} weight="duotone" />,
+      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', court: 'Étapes', icon: <ListNumbers size={17} weight="duotone" />,
       summary: derouleDefault ? '3 étapes proposées par défaut' : 'Tes 3 étapes',
       done: !derouleDefault,
       title: <>Comment ça se <em style={em}>passe</em></>,
@@ -412,7 +409,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       content: <FicheVitrineFields part="deroule" value={st.vitrine} onChange={v => setSt(s => ({ ...s, vitrine: v }))} metier="depannage" inputStyle={inp} titleStyle={{}} />,
     },
     {
-      id: 'contact', group: 'Contact', label: 'Téléphone et liens', icon: <LinkSimple size={17} weight="duotone" />,
+      id: 'contact', group: 'Contact', label: 'Téléphone et liens', court: 'Contact', icon: <LinkSimple size={17} weight="duotone" />,
       summary: contactBits.length ? contactBits.join(', ') : 'Aucun lien pour l’instant',
       done: contactBits.length >= 2,
       title: <>Téléphone et <em style={em}>liens</em></>,
@@ -439,7 +436,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
       ),
     },
     {
-      id: 'identite', group: 'Rarement modifié', label: 'Identité et SIRET', icon: <UserCircle size={17} weight="duotone" />,
+      id: 'identite', group: 'Rarement modifié', label: 'Identité et SIRET', court: 'Identité', icon: <UserCircle size={17} weight="duotone" />,
       summary: [displayName, f.siret ? 'SIRET' : null].filter(Boolean).join(', '),
       done: !!logoUrl,
       title: <>Ton <em style={em}>identité</em></>,
@@ -539,9 +536,6 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
     <>
       {dialog}
       <Atelier
-        eyebrow="Espace dépannage"
-        displayName={displayName}
-        logoUrl={logoUrl}
         statusLabel={statusLabel}
         isActive={isActive}
         publicUrl={publicUrl}
@@ -554,7 +548,7 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
           )}
         </>}
         banners={banners}
-        overview={isAdminPreview && adminSlot ? <div style={{ marginBottom: 18 }}>{adminSlot}</div> : null}
+        overview={isAdminPreview ? adminSlot : null}
         sections={sections}
         active={active}
         onActive={setActive}
@@ -564,21 +558,19 @@ export default function MaFicheDepannage({ pro, isAdminPreview = false, adminSlo
         publish={publish}
         onPublish={handlePublish}
         onRevert={ids => setSt(s => revertSections(SECTIONS, ids, s, baseline))}
-        side={<>
-          <FichePreview active={active} data={{
-            name: displayName, firstName: (f.pseudo ? f.pseudo : f.full_name.split(' ')[0]) ?? '',
+        preview={{
+            name: displayName,
             sousTitre: `Dépannage et maintenance pour locations courte durée${f.ville ? ` à ${f.ville}` : ''}`,
-            cover: coverUrl, logoUrl, des, unite: f.tarif_heure && des === f.tarif_heure ? 'de l’heure' : 'l’intervention', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte,
+            photos: photoUrls, logoUrl, des, unite: f.tarif_heure && des === f.tarif_heure ? 'de l’heure' : 'l’intervention', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte, villes: st.vitrine.villes,
             formules: st.vitrine.formules, bio: f.bio, deroule: st.vitrine.deroule,
-            chips: [delaiLabel, ...SPECIALITES.filter(([k]) => f.specialites.includes(k)).map(([, l]) => l), ...dispoLabels].filter(Boolean) as string[],
+            chips: [...SPECIALITES.filter(([k]) => f.specialites.includes(k)).map(([, l]) => l)],
             sub: zoneSummary(f.ville, f.zone_couverte, 0),
-          }} />
-          <FicheCompletude metier="depannage" onGo={a => setActive(ANCHORS[a] ?? 'photos')} input={{
+        }}
+        completude={{ metier: 'depannage', anchors: ANCHORS, input: {
             photos, bio: f.bio, formules: st.vitrine.formules, prixMin: f.tarif_heure,
             deroule: st.vitrine.deroule, villes: st.vitrine.villes, zone: f.zone_couverte, logo: !!logoUrl,
             prestations: f.specialites.length, capacite: !!(f.delai_intervention || f.disponibilites.length),
-          }} />
-        </>}
+        } }}
       />
     </>
   )

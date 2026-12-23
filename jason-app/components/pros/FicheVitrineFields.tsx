@@ -72,7 +72,7 @@ export default function FicheVitrineFields({ value, onChange, metier, inputStyle
     <>
       {show('formules') && <>
       {!part && <h3 id="formules" style={{ ...titleStyle, scrollMarginTop: 90 }}>Formules (facultatif)</h3>}
-      <p style={hint}>Jusqu’à {FORMULES_MAX} formules avec un prix « à partir de » : plus clair qu’une fourchette, les hôtes savent tout de suite ce qu’ils auront. Laisse le prix vide pour « Sur devis ». Quelques mots suffisent : ce qui est inclus, le délai.</p>
+      <p style={hint}>Jusqu’à {FORMULES_MAX} formules. Prix vide : « Sur devis » s’affiche.</p>
       {value.formules.map((f, i) => (
         <div key={i} style={f.vedette ? { ...row, border: '2px solid var(--accent-text)', padding: 11 } : row}>
           <div style={rowHead}>

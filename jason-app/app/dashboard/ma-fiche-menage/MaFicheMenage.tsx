@@ -7,7 +7,6 @@
 import ClientelesFields from '@/components/pros/ClientelesFields'
 import { readClienteles, type Clientele } from '@/lib/pros/clienteles'
 import Link from 'next/link'
-import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
 import { useEffect, useMemo, useState } from 'react'
 import { Images, Tag, Sparkle, UsersThree, MapPin, PencilSimpleLine, ListNumbers, LinkSimple, UserCircle, CreditCard, Warning, CheckCircle, Star, ShieldCheck, UploadSimple, Trash, Phone, Check, Info, InstagramLogo } from '@phosphor-icons/react/dist/ssr'
@@ -24,7 +23,6 @@ import { atelierInput as inp, Field, Group, Toggle, Segmented, ui } from '@/comp
 import { zoneSummary, prixDes, tarifsDepuisFormules } from '@/lib/pros/atelier-resumes'
 import ZoneEditor from '@/components/pros/atelier/ZoneEditor'
 import BioEditor from '@/components/pros/atelier/BioEditor'
-import FichePreview from '@/components/pros/atelier/FichePreview'
 import { majusculesCriardes } from '@/lib/pros/bio-aide'
 import { parseZone } from '@/lib/pros/zone'
 import { thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
@@ -271,8 +269,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
 
   // ── Résumés d'une ligne ────────────────────────────────────────────
   const nPhotos = photos.filter(p => !isLegacyPhoto(p)).length
-  const firstPhoto = photos.find(p => !isLegacyPhoto(p))
-  const coverUrl = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
+  const photoUrls = photos.filter(p => !isLegacyPhoto(p)).map(p => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(p)}`)
   const des = prixDes(st.vitrine.formules, f.tarif_forfait_min)
   const nFormules = st.vitrine.formules.filter(x => x.nom.trim()).length
   const derouleDefault = st.vitrine.deroule.every((e, i) => e.titre === DEFAULT_DEROULE.menage[i]?.titre && e.texte === DEFAULT_DEROULE.menage[i]?.texte)
@@ -291,7 +288,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       desc: 'Un logement impeccable, un lit bien fait, un avant / après : c’est ce qui convainc un hôte. La première photo est ta couverture.',
       content: (
         <PortfolioManager
-          initial={cleaner.portfolio_photos ?? []}
+          initial={photos}
           targetId={targetId}
           ficheUrl={isActive ? publicUrl : null}
           onPrepare={prepareFichePhotos} onAdd={addFichePhotos} onRemove={removeFichePhoto} onMove={moveFichePhoto} onPublish={publishFichePhotos}
@@ -300,7 +297,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       ),
     },
     {
-      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', icon: <Tag size={17} weight="duotone" />,
+      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', court: 'Formules', icon: <Tag size={17} weight="duotone" />,
       summary: nFormules ? `${nFormules} formule${nFormules > 1 ? 's' : ''}${des ? `, dès ${des} €` : ''}` : des ? `Dès ${des} €` : 'Pas encore de prix',
       attention: !nFormules && !des ? 'Ajoute un prix de départ' : null,
       done: nFormules > 0 && !!des,
@@ -361,7 +358,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       ),
     },
     {
-      id: 'equipe', group: 'Ton offre', label: 'Équipe et disponibilité', icon: <UsersThree size={17} weight="duotone" />,
+      id: 'equipe', group: 'Ton offre', label: 'Équipe et disponibilité', court: 'Équipe', icon: <UsersThree size={17} weight="duotone" />,
       summary: [equipeLabel, delaiLabel, f.logements_geres ? `${f.logements_geres} logements` : null].filter(Boolean).join(', ') || 'À renseigner',
       attention: !f.equipe_type && !f.delai_reservation ? 'Dis à l’hôte si tu peux suivre son rythme' : null,
       done: !!(f.equipe_type || f.delai_reservation),
@@ -392,7 +389,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       ),
     },
     {
-      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', icon: <MapPin size={17} weight="duotone" />,
+      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', court: 'Zone', icon: <MapPin size={17} weight="duotone" />,
       summary: zoneSummary(f.ville, f.zone_couverte, st.vitrine.villes.length),
       done: !!f.ville && (st.vitrine.villes.length > 0 || /\d\s?km/i.test(f.zone_couverte)),
       title: <>Où tu <em style={em}>interviens</em></>,
@@ -413,12 +410,12 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       desc: 'Qui vous êtes, depuis quand, ce qui rend vos ménages fiables. Les premières lignes s’affichent sur ta fiche, la suite derrière « Lire la suite ».',
       content: (
         <>
-          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} />
+          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} metier="menage" titre="Équipe de ménage" />
         </>
       ),
     },
     {
-      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', icon: <ListNumbers size={17} weight="duotone" />,
+      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', court: 'Étapes', icon: <ListNumbers size={17} weight="duotone" />,
       summary: derouleDefault ? '3 étapes proposées par défaut' : 'Tes 3 étapes',
       done: !derouleDefault,
       title: <>Comment ça se <em style={em}>passe</em></>,
@@ -426,7 +423,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       content: <FicheVitrineFields part="deroule" value={st.vitrine} onChange={v => setSt(s => ({ ...s, vitrine: v }))} metier="menage" inputStyle={inp} titleStyle={{}} />,
     },
     {
-      id: 'contact', group: 'Contact', label: 'Téléphone et liens', icon: <LinkSimple size={17} weight="duotone" />,
+      id: 'contact', group: 'Contact', label: 'Téléphone et liens', court: 'Contact', icon: <LinkSimple size={17} weight="duotone" />,
       summary: contactBits.length ? contactBits.join(', ') : 'Aucun lien pour l’instant',
       done: contactBits.length >= 2,
       title: <>Téléphone et <em style={em}>liens</em></>,
@@ -453,7 +450,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
       ),
     },
     {
-      id: 'identite', group: 'Rarement modifié', label: 'Identité, SIRET, assurance', icon: <UserCircle size={17} weight="duotone" />,
+      id: 'identite', group: 'Rarement modifié', label: 'Identité, SIRET, assurance', court: 'Identité', icon: <UserCircle size={17} weight="duotone" />,
       summary: [displayName, f.assurance_rc_pro ? 'RC pro' : null, f.siret ? 'SIRET' : null].filter(Boolean).join(', '),
       done: !!logoUrl,
       title: <>Identité et <em style={em}>garanties</em></>,
@@ -555,9 +552,6 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
     <>
       {dialog}
       <Atelier
-        eyebrow="Espace équipe de ménage"
-        displayName={displayName}
-        logoUrl={logoUrl}
         statusLabel={statusLabel}
         isActive={isActive}
         publicUrl={publicUrl}
@@ -570,7 +564,7 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
           )}
         </>}
         banners={banners}
-        overview={isAdminPreview && adminSlot ? <div style={{ marginBottom: 18 }}>{adminSlot}</div> : null}
+        overview={isAdminPreview ? adminSlot : null}
         sections={sections}
         active={active}
         onActive={setActive}
@@ -580,21 +574,19 @@ export default function MaFicheMenage({ cleaner, isAdminPreview = false, adminSl
         publish={publish}
         onPublish={handlePublish}
         onRevert={ids => setSt(s => revertSections(SECTIONS, ids, s, baseline))}
-        side={<>
-          <FichePreview active={active} data={{
-            name: displayName, firstName: (f.pseudo ? f.pseudo : f.full_name.split(' ')[0]) ?? '',
+        preview={{
+            name: displayName,
             sousTitre: `Équipe de ménage pour locations courte durée${f.ville ? ` à ${f.ville}` : ''}`,
-            cover: coverUrl, logoUrl, des, unite: 'le ménage', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte,
+            photos: photoUrls, logoUrl, des, unite: 'le ménage', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte, villes: st.vitrine.villes,
             formules: st.vitrine.formules, bio: f.bio, deroule: st.vitrine.deroule,
-            chips: [equipeLabel, delaiLabel, ...PRESTATIONS.filter(([k]) => f.prestations.includes(k)).map(([, l]) => l), f.assurance_rc_pro ? 'Assurée RC pro' : null].filter(Boolean) as string[],
+            chips: [...PRESTATIONS.filter(([k]) => f.prestations.includes(k)).map(([, l]) => l), f.assurance_rc_pro ? 'Assurée RC pro' : null].filter(Boolean) as string[],
             sub: zoneSummary(f.ville, f.zone_couverte, 0),
-          }} />
-          <FicheCompletude metier="menage" onGo={a => setActive(ANCHORS[a] ?? 'photos')} input={{
+        }}
+        completude={{ metier: 'menage', anchors: ANCHORS, input: {
             photos, bio: f.bio, formules: st.vitrine.formules, prixMin: f.tarif_forfait_min,
             deroule: st.vitrine.deroule, villes: st.vitrine.villes, zone: f.zone_couverte, logo: !!logoUrl,
             prestations: f.prestations.length, capacite: !!(f.equipe_type || f.delai_reservation),
-          }} />
-        </>}
+        } }}
       />
     </>
   )

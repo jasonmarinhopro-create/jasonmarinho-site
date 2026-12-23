@@ -1,25 +1,33 @@
 'use client'
 
-// Atelier de Ma fiche (27/10/2026, maquettes validées par Jason : « une
-// expérience moderne, élégante, qui n'a rien à voir avec ce qu'ils ont connu »).
-// Coquille commune aux photographes et aux équipes de ménage :
-// - parties rangées par fréquence de modification (vitrine, offre, histoire,
-//   contact, puis ce qu'on touche rarement), chacune résumée en une ligne ;
-// - une partie ouverte à la fois, « Partie suivante » en bas ;
-// - barre de mise en ligne : tout est enregistré tout seul, la fiche publique
-//   change au clic « Mettre en ligne » (une reconstruction du site, pas dix) ;
-// - « Revoir » liste ce qui va changer, avec « Annuler » par partie ;
-// - au téléphone : la liste des parties, puis chaque partie en plein écran.
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ArrowLeft, ArrowSquareOut, CheckCircle, Check, CaretRight, PaperPlaneTilt, Warning, CircleNotch, Eye } from '@phosphor-icons/react/dist/ssr'
+// Ma fiche des pros (atelier du 27/10/2026, refait le 23/12/2026 d'après les
+// maquettes validées par Jason). Commun aux trois métiers :
+// - la fiche elle-même sert de menu : chaque partie a son bouton « Modifier » ;
+// - ordinateur : les parties en haut, la fiche à gauche, la partie ouverte à
+//   droite ; téléphone et tablette : la fiche se descend, une partie s'ouvre en
+//   plein écran avec « précédente / suivante » en toutes lettres. Rien à faire
+//   glisser sur le côté (beaucoup de pros ne le devinent pas) ;
+// - tout est enregistré tout seul, la fiche publique change au clic « Mettre en
+//   ligne » (une reconstruction du site, pas dix) ;
+// - « Revoir » liste ce qui va changer, avec « Annuler » par partie.
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowRight, ArrowLeft, ArrowSquareOut, CheckCircle, Check, PaperPlaneTilt, Warning, CircleNotch, Lightbulb } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { HH_CSS } from '@/app/dashboard/hub-css'
 import { listeFr, pendingLabel } from '@/lib/pros/fiche-draft'
+import { completude, type CompletudeInput } from '@/lib/pros/completude'
+import type { ProMetier } from '@/lib/pros/fiche-vitrine'
 import type { SaveStatus } from './useFicheDraft'
+import FicheVivante, { VueHote, type PreviewData } from './FicheVivante'
+import { AT_CSS } from './atelier-css'
 import { ui } from './ui'
 
 export interface AtelierSection {
   id: string
   group: string
   label: string
+  /** Nom court : parties en haut (ordinateur) et bouton « partie précédente » */
+  court?: string
   icon: ReactNode
   /** Une ligne : « 3 formules, dès 230 € » */
   summary: string
@@ -41,15 +49,12 @@ export type PublishState =
   | { kind: 'error'; message: string; section?: string }
 
 export interface AtelierProps {
-  eyebrow: string
-  displayName: string
-  logoUrl: string | null
   statusLabel: string
   isActive: boolean
   publicUrl: string | null
   headerActions?: ReactNode
   banners?: ReactNode
-  /** Lien de la fiche et statistiques, sous l'en-tête (FicheOverview) */
+  /** Suivi d'activité (aperçu admin) */
   overview?: ReactNode
   sections: AtelierSection[]
   active: string
@@ -60,13 +65,15 @@ export interface AtelierProps {
   publish: PublishState
   onPublish: () => void
   onRevert: (ids: string[]) => void
-  side: ReactNode
+  preview: PreviewData
+  completude: { input: CompletudeInput; metier: ProMetier; /** Ancre d'un point → partie */ anchors: Record<string, string> }
 }
 
+/** Téléphone et tablette : sous 1 100 px, la fiche et l'éditeur ne tiennent pas côte à côte */
 function useNarrow(): boolean {
   const [narrow, setNarrow] = useState(false)
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 899px)')
+    const mq = window.matchMedia('(max-width: 1099px)')
     const on = () => setNarrow(mq.matches)
     on()
     mq.addEventListener('change', on)
@@ -75,166 +82,159 @@ function useNarrow(): boolean {
   return narrow
 }
 
-function initials(name: string): string {
-  return (name || '?').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase()
-}
+const HORS_SUITE = 'abonnement'
 
 export default function Atelier(p: AtelierProps) {
   const narrow = useNarrow()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [plein, setPlein] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
-  const topRef = useRef<HTMLDivElement>(null)
+  const panRef = useRef<HTMLDivElement>(null)
   const current = p.sections.find(s => s.id === p.active) ?? p.sections[0]
-  const idx = p.sections.indexOf(current)
-  const next = p.sections[idx + 1]
   const pendingSet = new Set(p.pending)
-  const groups = p.sections.reduce<Array<{ name: string; items: AtelierSection[] }>>((acc, s) => {
-    const g = acc.find(x => x.name === s.group)
-    if (g) g.items.push(s); else acc.push({ name: s.group, items: [s] })
-    return acc
+  // L'abonnement n'est pas une partie de la fiche : hors de la suite « partie 2 sur 8 »
+  const suite = p.sections.filter(s => s.id !== HORS_SUITE)
+  const idx = suite.indexOf(current)
+  const prev = idx > 0 ? suite[idx - 1] : null
+  const next = idx >= 0 ? suite[idx + 1] ?? null : null
+  const { next: conseil } = completude(p.completude.input, p.completude.metier)
+  const conseilId = conseil ? p.completude.anchors[conseil.anchor] : undefined
+  const fullScreen = narrow && plein
+
+  // Retour du téléphone : ferme la partie au lieu de quitter la page
+  const pushed = useRef(false)
+  const derniere = useRef(p.active)
+  derniere.current = p.active
+  const revenir = useCallback(() => {
+    setPlein(false)
+    // La fiche se rouvre là où le pro l'avait laissée
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(`fiche-${derniere.current}`)?.scrollIntoView({ block: 'start' })))
   }, [])
+  useEffect(() => {
+    const onPop = () => { if (pushed.current) { pushed.current = false; revenir() } }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [revenir])
+  function fermer() {
+    if (pushed.current) window.history.back()
+    else revenir()
+  }
+
+  // Une partie en plein écran : la barre du bas de l'app laisse la place
+  useEffect(() => {
+    document.documentElement.classList.toggle('at-plein', fullScreen)
+    return () => document.documentElement.classList.remove('at-plein')
+  }, [fullScreen])
 
   function open(id: string) {
     p.onActive(id)
-    // Au téléphone : la partie en plein écran, en haut de la page
-    if (narrow) { setMobileOpen(true); requestAnimationFrame(() => window.scrollTo({ top: 0 })) }
-    else requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-  }
-  function closeMobile() {
-    setMobileOpen(false)
-    requestAnimationFrame(() => window.scrollTo({ top: 0 }))
+    if (narrow) {
+      if (!pushed.current) { pushed.current = true; window.history.pushState(window.history.state, '') }
+      setPlein(true)
+      requestAnimationFrame(() => window.scrollTo({ top: 0 }))
+    } else requestAnimationFrame(() => {
+      panRef.current?.scrollTo({ top: 0 })
+      document.getElementById(`fiche-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
   }
 
   // Une erreur à la mise en ligne ouvre la partie concernée
   useEffect(() => {
-    if (p.publish.kind === 'error' && p.publish.section) { p.onActive(p.publish.section); if (narrow) setMobileOpen(true) }
+    if (p.publish.kind === 'error' && p.publish.section) open(p.publish.section)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.publish])
 
-  const pendingNames = p.sections.filter(s => pendingSet.has(s.id)).map(s => s.label.toLowerCase())
-
-  const bar = (
-    <PublishBar
-      narrow={narrow}
-      count={p.pending.length}
-      names={pendingNames}
-      saveStatus={p.saveStatus}
-      saveError={p.saveError}
-      publish={p.publish}
-      isActive={p.isActive}
-      publicUrl={p.publicUrl}
-      onPublish={p.onPublish}
-      onReview={() => setReviewOpen(true)}
-    />
+  const corps = (
+    <>
+      {p.publish.kind === 'error' && <p className="at-err" role="alert">{p.publish.message}</p>}
+      {current.desc && <p className="at-dit">{current.desc}</p>}
+      <div className="at-corps" key={current.id}>{current.content}</div>
+    </>
   )
 
-  const rail = (
-    <nav aria-label="Parties de ta fiche" style={narrow ? { display: 'flex', flexDirection: 'column', gap: 14 } : a.rail}>
-      {groups.map(g => (
-        <div key={g.name} style={narrow ? a.mGroup : undefined}>
-          <div style={narrow ? a.mGroupName : a.groupName}>{g.name}</div>
-          <div style={narrow ? a.mList : undefined}>
-            {g.items.map((s, i) => {
-              const on = !narrow && s.id === current.id
-              const isPending = pendingSet.has(s.id)
-              return (
-                <button key={s.id} type="button" onClick={() => open(s.id)} aria-current={on ? 'page' : undefined}
-                  style={{ ...(narrow ? a.mItem : a.item), ...(on ? a.itemOn : {}), ...(narrow && i < g.items.length - 1 ? { borderBottom: '1px solid var(--border)' } : {}) }}>
-                  {!narrow && <span style={{ ...a.itemIcon, ...(on ? a.itemIconOn : s.attention ? a.itemIconWarn : {}) }}>{s.icon}</span>}
-                  <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-                    <span style={{ ...a.itemLabel, color: on ? 'var(--bg)' : 'var(--text)' }}>{s.label}</span>
-                    <span style={{ ...a.itemSum, color: on ? 'color-mix(in srgb, var(--bg) 78%, transparent)' : s.attention ? 'var(--warning-text)' : 'var(--text-3)' }}>{s.attention || s.summary}</span>
-                  </span>
-                  {isPending
-                    ? <span role="img" aria-label="Modifié, pas encore en ligne" style={a.dot} />
-                    : s.done && !on ? <Check size={15} weight="bold" color="var(--accent-text)" aria-label="Fait" /> : null}
-                  {narrow && <CaretRight size={15} color="var(--text-3)" aria-hidden="true" />}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      ))}
-    </nav>
-  )
-
-  const sectionView = (
-    <section style={a.card} aria-labelledby={`atelier-${current.id}`}>
-      {narrow && (
-        <div style={a.mTop}>
-          <button type="button" onClick={closeMobile} style={a.mBack}><ArrowLeft size={17} weight="bold" /> Ma fiche</button>
-          <SaveBadge status={p.saveStatus} compact />
-          <button type="button" onClick={closeMobile} style={a.mDone}>Terminé</button>
-        </div>
-      )}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <div style={{ minWidth: 0, flex: '1 1 320px' }}>
-          <div style={a.eyebrow}>{current.group}</div>
-          <h2 id={`atelier-${current.id}`} style={a.h2}>{current.title}</h2>
-          {current.desc && <p style={a.desc}>{current.desc}</p>}
-        </div>
-        {!narrow && <SaveBadge status={p.saveStatus} />}
-      </div>
-      <div style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 20 }}>{current.content}</div>
-      {next && (
-        <button type="button" onClick={() => open(next.id)} style={a.next}>
-          <span style={a.nextIcon} aria-hidden="true">{next.icon}</span>
-          <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={a.nextL}>Partie suivante</span>
-            <span style={a.nextT}>{next.label}</span>
-            <span style={a.nextS}>{next.attention || next.summary}</span>
-          </span>
-          <span style={a.nextGo} aria-hidden="true"><ArrowRight size={18} weight="bold" /></span>
-        </button>
-      )}
-    </section>
-  )
-
-  const fullScreen = narrow && mobileOpen
   return (
-    <div style={a.wrap}>
-      {!fullScreen && <header style={a.header}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: '1 1 340px', minWidth: 0 }}>
-          <span style={{ ...a.avatar, ...(p.logoUrl ? { backgroundImage: `url('${p.logoUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center', color: 'transparent' } : {}) }} aria-hidden="true">{initials(p.displayName)}</span>
-          <div style={{ minWidth: 0 }}>
-            <div style={a.headEyebrow}>{p.eyebrow} · l’atelier de ta fiche</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <h1 style={a.h1}>{p.displayName || 'Ta fiche'}</h1>
-              <span style={{ ...a.pill, ...(p.isActive ? {} : a.pillWait) }}>
-                <span style={{ ...a.pillDot, background: p.isActive ? '#1F8A5B' : '#B7791F' }} />{p.statusLabel}
-              </span>
-            </div>
+    <div className={`at${narrow ? ' tel' : ''}${fullScreen && !prev && !next ? ' seul' : ''}`}>
+      <InlineStyle css={HH_CSS} />
+      <InlineStyle css={AT_CSS} />
+      {fullScreen ? (
+        <>
+          <div className="at-ph-top">
+            <button type="button" className="at-back" onClick={fermer}><ArrowLeft size={18} weight="bold" /> Ma fiche</button>
+            <SaveBadge status={p.saveStatus} compact />
           </div>
-        </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-          {p.headerActions}
-          {p.isActive && p.publicUrl && (
-            <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" style={a.viewBtn}>
-              <Eye size={16} weight="bold" /> Voir ma fiche publique
-            </a>
-          )}
-        </div>
-      </header>}
-
-      {!fullScreen && p.overview}
-      {!narrow && bar}
-      {!fullScreen && p.banners}
-
-      <div ref={topRef} style={{ scrollMarginTop: 80 }} />
-      {narrow ? (
-        <div style={{ paddingBottom: 96 }}>
-          {mobileOpen ? sectionView : rail}
-          {!mobileOpen && <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 16 }}>{p.side}</div>}
-        </div>
+          <div className="at-ph-hero">
+            {idx >= 0 && <small>Partie {idx + 1} sur {suite.length}</small>}
+            <h2>{current.title}</h2>
+            {idx >= 0 && <div className="at-prog" aria-hidden="true">{suite.map((s, i) => <i key={s.id} className={i <= idx ? 'on' : ''} />)}</div>}
+          </div>
+          <div className="at-edit">{corps}</div>
+          <div className="at-pied">
+            {prev && <button type="button" className="at-b l" onClick={() => open(prev.id)}><ArrowLeft size={17} weight="bold" /><span>{prev.court ?? prev.label}</span></button>}
+            {!prev && next && <button type="button" className="at-b l" onClick={fermer}><span>Ma fiche</span></button>}
+            {next
+              ? <button type="button" className="at-b g" onClick={() => open(next.id)}><span>{next.label}</span><ArrowRight size={17} weight="bold" /></button>
+              : <button type="button" className="at-b g" onClick={fermer}><Check size={18} weight="bold" /><span>Revoir ma fiche</span></button>}
+          </div>
+        </>
       ) : (
-        <div style={a.cols}>
-          <div style={a.colRail}>{rail}</div>
-          <div style={a.colMain}>{sectionView}</div>
-          <aside style={a.colSide}>{p.side}</aside>
-        </div>
+        <>
+          <PublishBar
+            narrow={narrow}
+            count={p.pending.length}
+            names={p.sections.filter(s => pendingSet.has(s.id)).map(s => s.label.toLowerCase())}
+            saveStatus={p.saveStatus}
+            saveError={p.saveError}
+            publish={p.publish}
+            isActive={p.isActive}
+            publicUrl={p.publicUrl}
+            onPublish={p.onPublish}
+            onReview={() => setReviewOpen(true)}
+          />
+          <div className="at-ban">{p.banners}</div>
+          {p.overview}
+          <div className="at-ha">
+            {p.headerActions}
+            {narrow && p.isActive && p.publicUrl && (
+              <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" className="at-b l">Voir ma fiche en ligne <ArrowSquareOut size={16} weight="bold" /></a>
+            )}
+          </div>
+          {!narrow && (
+            <nav className="at-parts" aria-label="Parties de ta fiche">
+              {p.sections.map(s => (
+                <button key={s.id} type="button" className={s.id === current.id ? 'on' : ''} aria-current={s.id === current.id ? 'page' : undefined} onClick={() => open(s.id)}>
+                  {s.attention ? <i role="img" aria-label="À compléter" /> : s.done ? <Check size={13} weight="bold" aria-label="Fait" /> : null}{s.court ?? s.label}
+                </button>
+              ))}
+            </nav>
+          )}
+          {conseil && conseilId && (
+            <div className="at-next">
+              <Lightbulb size={24} weight="duotone" />
+              <div><b>{conseil.label}</b><span>{conseil.hint}</span></div>
+              {(narrow || conseilId !== current.id) && <button type="button" className="at-b y" onClick={() => open(conseilId)}>{ACTION[conseil.key] ?? 'Compléter'}</button>}
+            </div>
+          )}
+          <div className={narrow ? 'at-left' : 'at-cols'}>
+            <div className="at-left">
+              <FicheVivante data={p.preview} sections={p.sections} active={narrow ? null : current.id} pending={pendingSet}
+                statusLabel={p.statusLabel} isActive={p.isActive} onOpen={open} />
+              <VueHote data={p.preview} />
+            </div>
+            {!narrow && (
+              <section className="at-pan" aria-labelledby="at-pan-t">
+                <div className="at-pan-h"><h2 id="at-pan-t">{current.title}</h2><SaveBadge status={p.saveStatus} /></div>
+                <div className="at-pan-c" ref={panRef}>{corps}</div>
+                {(prev || next) && (
+                  <div className={`at-pan-f${prev && next ? '' : ' un'}`}>
+                    {prev ? <button type="button" className="at-b l" onClick={() => open(prev.id)}><ArrowLeft size={16} weight="bold" /><span>{prev.court ?? prev.label}</span></button> : null}
+                    {next && <button type="button" className="at-b g" onClick={() => open(next.id)}><span>{next.label}</span><ArrowRight size={16} weight="bold" /></button>}
+                  </div>
+                )}
+              </section>
+            )}
+          </div>
+        </>
       )}
 
-      {narrow && bar}
       {reviewOpen && (
         <ReviewDialog
           sections={p.sections.filter(s => pendingSet.has(s.id))}
@@ -246,6 +246,8 @@ export default function Atelier(p: AtelierProps) {
     </div>
   )
 }
+
+const ACTION: Record<string, string> = { photos: 'Ajouter des photos', bio: 'Répondre', formules: 'Ajouter', prix: 'Ajouter mon prix', logo: 'Ajouter', deroule: 'Écrire' }
 
 export function SaveBadge({ status, compact }: { status: SaveStatus; compact?: boolean }) {
   if (status === 'idle') return null
@@ -269,65 +271,58 @@ function PublishBar({ narrow, count, names, saveStatus, saveError, publish, isAc
   narrow: boolean; count: number; names: string[]; saveStatus: SaveStatus; saveError?: string | null
   publish: PublishState; isActive: boolean; publicUrl: string | null; onPublish: () => void; onReview: () => void
 }) {
-  const fixed: React.CSSProperties = narrow
-    ? { position: 'fixed', left: 10, right: 10, bottom: 'max(calc(12px + var(--jm-tabbar-h, 0px)), env(safe-area-inset-bottom))', zIndex: 60, borderRadius: 18, boxShadow: '0 14px 34px rgba(0,26,17,.3)' }
-    : { position: 'sticky', top: 0, zIndex: 30, borderRadius: 16, marginBottom: 18 }
-
   if (publish.kind === 'publishing') {
     return (
-      <div style={{ ...b.dark, ...fixed }} role="status">
+      <div className="at-bar dark" role="status">
         <CircleNotch size={18} weight="bold" color="#FFD56B" style={{ animation: 'spin 1s linear infinite', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: 14 }}><strong style={{ fontWeight: 600 }}>Mise en ligne en cours…</strong></span>
+        <span className="t"><strong>Mise en ligne en cours…</strong></span>
       </div>
     )
   }
+  const voir = !narrow && isActive && publicUrl
+    ? <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="at-b l">Voir ma fiche <ArrowSquareOut size={15} weight="bold" /></a>
+    : null
   // Fiche pas encore en ligne : pas de message « Enregistré… » (Jason, 29/11/2026 :
   // « pas nécessaire ») ; on retombe sur la barre calme (rien sur téléphone).
   const quietDone = publish.kind === 'done' && !publish.live && !publish.rebuildFailed && !publish.warning
   if (publish.kind === 'done' && count === 0 && !quietDone) {
     return (
-      <div style={{ ...b.ok, ...fixed }} role="status">
-        <CheckCircle size={20} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: 14, lineHeight: 1.45 }}>
+      <div className="at-bar calm" role="status">
+        <CheckCircle size={22} weight="fill" color="var(--accent-text)" style={{ flexShrink: 0 }} />
+        <span className="t">
           {publish.rebuildFailed
             ? <><strong>Enregistré.</strong> La mise à jour du site n’a pas pu partir : réessaie dans quelques minutes.</>
             : publish.live
               ? <><strong>C’est parti.</strong> Ta fiche publique change dans l’heure au plus.</>
               : null}
-          {publish.warning && <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text-2)' }}>{publish.warning}</span>}
+          {publish.warning && <span style={{ display: 'block', fontSize: 13 }}>{publish.warning}</span>}
         </span>
-        {publish.live && publicUrl && !narrow && (
-          <a href={publicUrl} target="_blank" rel="noopener noreferrer" style={b.okLink}>Voir ma fiche <ArrowSquareOut size={13} weight="bold" /></a>
-        )}
+        {voir}
       </div>
     )
   }
   if (count === 0) {
     if (narrow) return null
     return (
-      <div style={{ ...b.calm, ...fixed }}>
-        <span style={{ width: 8, height: 8, borderRadius: '50%', background: isActive ? '#1F8A5B' : '#B7791F', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: 13.5, color: 'var(--text-2)' }}>
-          {isActive ? <><strong style={{ color: 'var(--text)', fontWeight: 600 }}>Tout est en ligne.</strong> Chaque changement s’enregistre tout seul.</> : <>Chaque changement s’enregistre tout seul.</>}
-        </span>
-        <SaveBadge status={saveStatus} />
+      <div className="at-bar calm">
+        <span className="at-pt" style={isActive ? undefined : { background: '#B7791F' }} />
+        <span className="t">{isActive && <strong>Tout est en ligne. </strong>}Chaque changement s’enregistre tout seul.</span>
+        {voir}
       </div>
     )
   }
   return (
-    <div style={{ ...b.dark, ...fixed, ...(narrow ? { padding: '10px 10px 10px 16px' } : {}) }}>
-      {!narrow && <span style={b.dotWrap}><span style={b.dotY} /></span>}
-      <span style={{ flex: 1, minWidth: 0, fontSize: narrow ? 13 : 14, lineHeight: 1.4 }}>
-        <strong style={{ fontWeight: 600 }}>{pendingLabel(count)}</strong>{' '}
-        <span style={{ color: 'rgba(255,255,255,.72)' }}>
-          {narrow ? 'pas encore en ligne' : <>enregistrée{count > 1 ? 's' : ''}, pas encore sur ta fiche publique : {listeFr(names)}</>}
-        </span>
-        {publish.kind === 'error' && <span style={{ display: 'block', color: '#FFD56B', fontSize: 12.5, marginTop: 2 }}>{publish.message}</span>}
-        {saveStatus === 'local' && !narrow && <span style={{ display: 'block', color: '#FFD56B', fontSize: 12.5, marginTop: 2 }}>Réseau instable : tes modifications sont gardées sur cet appareil.</span>}
-        {saveStatus === 'error' && saveError && <span style={{ display: 'block', color: '#FFD56B', fontSize: 12.5, marginTop: 2 }}>{saveError}</span>}
+    <div className="at-bar dark">
+      <span className="at-pt y" />
+      <span className="t">
+        <strong>{pendingLabel(count)}</strong>{' '}
+        {!narrow && <span className="s">pas encore sur ta fiche publique : {listeFr(names)}</span>}
+        {publish.kind === 'error' && <span className="w">{publish.message}</span>}
+        {saveStatus === 'local' && <span className="w">{narrow ? 'Gardé sur ce téléphone' : 'Réseau instable : tes modifications sont gardées sur cet appareil.'}</span>}
+        {saveStatus === 'error' && saveError && <span className="w">{saveError}</span>}
       </span>
-      {!narrow && <button type="button" onClick={onReview} style={b.review}>Revoir</button>}
-      <button type="button" onClick={onPublish} style={b.publish}><PaperPlaneTilt size={16} weight="bold" /> Mettre en ligne</button>
+      {!narrow && <button type="button" onClick={onReview} className="at-b v">Revoir</button>}
+      <button type="button" onClick={onPublish} className="at-b y">{!narrow && <PaperPlaneTilt size={16} weight="bold" />}Mettre en ligne</button>
     </div>
   )
 }
@@ -370,60 +365,7 @@ function ReviewDialog({ sections, onClose, onRevert, onPublish }: {
   )
 }
 
-const a: Record<string, React.CSSProperties> = {
-  wrap: { padding: 'clamp(16px, 3vw, 36px)', width: '100%', boxSizing: 'border-box' },
-  header: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginBottom: 18 },
-  avatar: { width: 52, height: 52, borderRadius: 16, background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: 20, flexShrink: 0, border: '1px solid var(--border)' },
-  headEyebrow: { fontSize: 12.5, color: 'var(--text-3)', letterSpacing: '.02em' },
-  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(24px, 3vw, 30px)', letterSpacing: '-.4px', color: 'var(--text)' },
-  pill: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 11px', borderRadius: 999, background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 12.5, fontWeight: 600 },
-  pillWait: { background: 'var(--warning-bg)', color: 'var(--warning-text)' },
-  pillDot: { width: 7, height: 7, borderRadius: '50%' },
-  viewBtn: { display: 'inline-flex', alignItems: 'center', gap: 7, padding: '11px 16px', borderRadius: 12, border: '1px solid var(--accent-border)', background: 'var(--surface)', color: 'var(--accent-text)', textDecoration: 'none', fontSize: 14, fontWeight: 600, minHeight: 44, boxSizing: 'border-box' },
-  cols: { display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'flex-start' },
-  colRail: { flex: '1 1 250px', maxWidth: 290, minWidth: 0, position: 'sticky', top: 84 },
-  colMain: { flex: '999 1 560px', minWidth: 0 },
-  colSide: { flex: '1 1 320px', maxWidth: 380, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 },
-  rail: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 18, padding: 8, display: 'flex', flexDirection: 'column' },
-  groupName: { fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text-3)', padding: '12px 10px 6px' },
-  item: { display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: 10, borderRadius: 12, border: 'none', background: 'transparent', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' },
-  // Partie ouverte : fond couleur de la marque (vert en clair, JAUNE en
-  // sombre), donc texte et icône en var(--bg), jamais en blanc (18/11/2026,
-  // Jason : « en sombre le jaune ne se voit pas »).
-  itemOn: { background: 'var(--accent-text)' },
-  itemIcon: { width: 32, height: 32, borderRadius: 10, background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  itemIconOn: { background: 'color-mix(in srgb, var(--bg) 14%, transparent)', color: 'var(--bg)' },
-  itemIconWarn: { background: 'var(--warning-bg)', color: 'var(--warning-text)' },
-  itemLabel: { display: 'block', fontSize: 14, fontWeight: 600, lineHeight: 1.3 },
-  itemSum: { display: 'block', fontSize: 12, lineHeight: 1.35, marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  dot: { width: 9, height: 9, borderRadius: '50%', background: '#FFD56B', boxShadow: '0 0 0 1.5px #B7791F', flexShrink: 0 },
-  mGroup: { display: 'flex', flexDirection: 'column', gap: 6 },
-  mGroupName: { fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text-3)', padding: '0 6px' },
-  mList: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' },
-  mItem: { display: 'flex', alignItems: 'center', gap: 12, width: '100%', padding: '13px 14px', minHeight: 58, border: 'none', background: 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
-  card: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 22, padding: 'clamp(18px, 3vw, 32px)' },
-  eyebrow: { fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text-3)' },
-  h2: { margin: '6px 0 6px', fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(24px, 3vw, 30px)', letterSpacing: '-.4px', color: 'var(--text)' },
-  desc: { margin: 0, fontSize: 14.5, lineHeight: 1.6, color: 'var(--text-2)', maxWidth: 620 },
-  next: { marginTop: 28, display: 'flex', alignItems: 'center', gap: 14, width: '100%', padding: '14px 14px 14px 16px', borderRadius: 18, border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' },
-  nextIcon: { width: 42, height: 42, borderRadius: 13, background: 'var(--surface)', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: '1px solid var(--accent-border)' },
-  nextL: { display: 'block', fontSize: 10.5, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text-3)' },
-  nextT: { display: 'block', fontFamily: 'var(--font-fraunces), serif', fontSize: 19, lineHeight: 1.25, color: 'var(--text)', marginTop: 2 },
-  nextS: { display: 'block', fontSize: 12.5, color: 'var(--text-3)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  nextGo: { width: 42, height: 42, borderRadius: '50%', background: 'var(--accent-text)', color: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  mTop: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, margin: '-6px -6px 14px', paddingBottom: 10, borderBottom: '1px solid var(--border)' },
-  mBack: { display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: 'var(--accent-text)', fontFamily: 'inherit', fontSize: 15, fontWeight: 600, padding: '10px 6px', minHeight: 44, cursor: 'pointer' },
-  mDone: { border: 'none', background: 'transparent', color: 'var(--accent-text)', fontFamily: 'inherit', fontSize: 15, fontWeight: 700, padding: '10px 8px', minHeight: 44, cursor: 'pointer' },
-}
-
 const b: Record<string, React.CSSProperties> = {
-  dark: { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 12px 12px 18px', background: '#003329', color: '#fff' },
-  calm: { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', background: 'var(--surface)', border: '1px solid var(--border)' },
-  ok: { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--text)' },
-  okLink: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13.5, fontWeight: 600, color: 'var(--accent-text)', padding: '8px 10px', whiteSpace: 'nowrap' },
-  dotWrap: { width: 30, height: 30, borderRadius: '50%', background: 'rgba(255,213,107,.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  dotY: { width: 9, height: 9, borderRadius: '50%', background: '#FFD56B' },
-  review: { border: '1px solid rgba(255,255,255,.25)', background: 'transparent', color: '#fff', borderRadius: 11, padding: '10px 14px', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, cursor: 'pointer', minHeight: 44, whiteSpace: 'nowrap' },
   publish: { display: 'inline-flex', alignItems: 'center', gap: 8, border: 'none', background: '#FFD56B', color: '#003329', borderRadius: 12, padding: '11px 18px', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', minHeight: 44, whiteSpace: 'nowrap' },
   dialog: { border: 'none', borderRadius: 22, padding: 0, margin: 'auto', position: 'fixed', inset: 0, height: 'fit-content', maxHeight: 'calc(100dvh - 32px)', overflow: 'auto', width: 'min(560px, calc(100vw - 32px))', background: 'var(--surface)', color: 'var(--text)', boxShadow: '0 30px 80px rgba(0,20,14,.35)' },
   revIcon: { width: 34, height: 34, borderRadius: 10, background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

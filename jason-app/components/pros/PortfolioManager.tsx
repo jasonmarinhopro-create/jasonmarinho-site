@@ -104,7 +104,7 @@ export default function PortfolioManager({ initial, targetId, ficheUrl, onPrepar
   return (
     <div>
       {dialog}
-      {onChanged ? (
+      {onChanged ? photos.length > 0 && (
         // Atelier : la partie a déjà son texte d'introduction, seul le compteur reste
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600, color: photos.length >= PHOTOS_MAX ? 'var(--text-2)' : 'var(--accent-text)', background: 'var(--accent-bg)', padding: '5px 11px', borderRadius: 999, marginBottom: 12 }}>
           {photos.length} / {PHOTOS_MAX} photos
@@ -125,13 +125,20 @@ export default function PortfolioManager({ initial, targetId, ficheUrl, onPrepar
                 <img src={base + (legacy ? p : thumbPath(p))} alt={`Photo ${i + 1} de la fiche`} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 10, border: i === 0 ? '2px solid var(--accent-text)' : '1px solid var(--border)', display: 'block', opacity: legacy ? 0.5 : 1 }} />
                 {i === 0 && !legacy && <span style={mainBadge}>Photo principale</span>}
                 {legacy && <span style={{ ...mainBadge, background: 'var(--surface)', color: 'var(--text-2)', border: '1px solid var(--border)' }}>Ancienne, à remplacer</span>}
-                <div style={{ position: 'absolute', bottom: 6, left: 6, right: 6, display: 'flex', justifyContent: 'space-between' }}>
+                {onChanged ? (
+                  // Atelier : boutons sous la photo, assez grands pour le doigt
+                  <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
+                    <button type="button" onClick={() => act(onMove(p, -1, targetId))} disabled={i === 0 || busy} aria-label={`Avancer la photo ${i + 1}`} style={{ ...bigBtn, opacity: i === 0 ? 0.35 : 1 }}><CaretLeft size={16} weight="bold" /></button>
+                    <button type="button" onClick={() => act(onMove(p, 1, targetId))} disabled={i === photos.length - 1 || busy} aria-label={`Reculer la photo ${i + 1}`} style={{ ...bigBtn, opacity: i === photos.length - 1 ? 0.35 : 1 }}><CaretRight size={16} weight="bold" /></button>
+                    <button type="button" disabled={busy} onClick={async () => { if (await confirm({ message: 'Retirer cette photo de ta fiche ?', confirmLabel: 'Retirer', danger: true })) act(onRemove(p, targetId)) }} aria-label={`Retirer la photo ${i + 1}`} style={{ ...bigBtn, flex: 1, color: 'var(--danger-text)' }}>Retirer</button>
+                  </div>
+                ) : <div style={{ position: 'absolute', bottom: 6, left: 6, right: 6, display: 'flex', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', gap: 4 }}>
                     <button type="button" onClick={() => act(onMove(p, -1, targetId))} disabled={i === 0 || busy} aria-label="Déplacer avant" style={iconBtn}><CaretLeft size={12} /></button>
                     <button type="button" onClick={() => act(onMove(p, 1, targetId))} disabled={i === photos.length - 1 || busy} aria-label="Déplacer après" style={iconBtn}><CaretRight size={12} /></button>
                   </div>
                   <button type="button" disabled={busy} onClick={async () => { if (await confirm({ message: 'Retirer cette photo de ta fiche ?', confirmLabel: 'Retirer', danger: true })) act(onRemove(p, targetId)) }} aria-label="Retirer la photo" style={iconBtn}><Trash size={12} /></button>
-                </div>
+                </div>}
               </div>
             )
           })}
@@ -139,8 +146,8 @@ export default function PortfolioManager({ initial, targetId, ficheUrl, onPrepar
       )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
         {photos.length < PHOTOS_MAX && (
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, border: '1px dashed var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13.5, fontWeight: 600, cursor: busy ? 'wait' : 'pointer', opacity: busy ? 0.6 : 1 }}>
-            {busy ? <Images size={15} /> : <UploadSimple size={15} />} {busy ? 'Un instant…' : photos.length ? 'Ajouter des photos' : 'Ajouter mes premières photos'}
+          <label style={onChanged && !photos.length ? zoneVide(busy) : { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, border: '1px dashed var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)', fontSize: 13.5, fontWeight: 600, cursor: busy ? 'wait' : 'pointer', opacity: busy ? 0.6 : 1 }}>
+            {onChanged && !photos.length ? <Images size={44} weight="duotone" /> : busy ? <Images size={15} /> : <UploadSimple size={15} />} {busy ? 'Un instant…' : photos.length ? 'Ajouter des photos' : 'Ajouter mes premières photos'}
             <input type="file" accept="image/*" multiple onChange={upload} disabled={busy} style={{ display: 'none' }} />
           </label>
         )}
@@ -167,6 +174,18 @@ const mainBadge: React.CSSProperties = {
   position: 'absolute', top: 6, left: 6, padding: '3px 8px', borderRadius: 999,
   background: 'var(--accent-text)', color: 'var(--bg)', fontSize: 11, fontWeight: 700,
 }
+
+const bigBtn: React.CSSProperties = {
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', height: 44, minWidth: 36, padding: 0,
+  borderRadius: 12, border: 'none', background: 'var(--tile-bg)', color: 'var(--text)', fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+}
+
+/** Aucune photo : une grande zone à toucher, plutôt qu'un petit bouton dans du vide */
+const zoneVide = (busy: boolean): React.CSSProperties => ({
+  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, width: '100%', minHeight: 240, boxSizing: 'border-box',
+  borderRadius: 18, border: '2px dashed #F2B92E', background: 'color-mix(in srgb, #FFD56B 14%, var(--panel-bg))', color: 'var(--text)',
+  fontSize: 16, fontWeight: 600, textAlign: 'center', cursor: busy ? 'wait' : 'pointer', opacity: busy ? 0.6 : 1,
+})
 
 const iconBtn: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26,

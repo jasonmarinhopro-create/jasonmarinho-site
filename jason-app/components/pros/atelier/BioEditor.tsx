@@ -3,18 +3,35 @@
 // Présentation des pros avec coup de pouce (atelier, étape 3, 27/10/2026) :
 // début crié en majuscules repéré et corrigé en un clic, ce qu'un hôte aime y
 // lire, et ce qui s'affiche avant « Lire la suite ». Règles : lib/pros/bio-aide.ts.
+import { useState } from 'react'
 import { Lightbulb, Check, Plus } from '@phosphor-icons/react/dist/ssr'
 import GrowText from '@/components/pros/GrowText'
 import { majusculesCriardes, adoucirMajuscules, bioReperes, apercuBio } from '@/lib/pros/bio-aide'
+import type { ProMetier } from '@/lib/pros/fiche-vitrine'
+import { BIO_MIN } from '@/lib/pros/completude'
+import BioQuestions from './BioQuestions'
 import { atelierInput as inp, Field } from './ui'
 
-export default function BioEditor({ value, onChange, ville }: { value: string; onChange: (v: string) => void; ville: string }) {
+export default function BioEditor({ value, onChange, ville, metier, titre }: { value: string; onChange: (v: string) => void; ville: string; metier: ProMetier; /** Première ligne du texte proposé (« Photographe ») */ titre: string }) {
   const cri = majusculesCriardes(value)
   const reperes = bioReperes(value, ville)
   const apercu = apercuBio(value)
   const n = value.trim().length
+  const [questions, setQuestions] = useState(n === 0)
+  if (questions) {
+    return (
+      <BioQuestions metier={metier} titre={titre} ville={ville} onClose={() => setQuestions(false)}
+        onUse={t => { onChange(n ? `${value.trim()}\n${t}`.slice(0, 600) : t); setQuestions(false) }} />
+    )
+  }
   return (
     <>
+      {n < BIO_MIN && (
+        <div className="at-aide">
+          <div><b>Pas facile à écrire ?</b><span>Réponds à quatre questions, ton texte s’écrit tout seul.</span></div>
+          <button type="button" className="at-b y" onClick={() => setQuestions(true)}>Répondre</button>
+        </div>
+      )}
       {cri && (
         <div style={tip}>
           <Lightbulb size={18} weight="duotone" style={{ flexShrink: 0, marginTop: 1 }} />

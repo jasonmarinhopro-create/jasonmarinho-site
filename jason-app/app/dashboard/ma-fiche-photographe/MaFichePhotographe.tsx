@@ -5,7 +5,6 @@
 // brouillon : lib/pros/fiche-draft.ts. Les champs, leurs vérifications et ce
 // qui part sur la fiche publique sont ceux d'avant (actions.ts).
 import Link from 'next/link'
-import FicheCompletude from '@/components/pros/FicheCompletude'
 import FacturationTeaser from '@/components/pros/FacturationTeaser'
 import { useEffect, useMemo, useState } from 'react'
 import { Images, Tag, Camera, MapPin, PencilSimpleLine, ListNumbers, LinkSimple, UserCircle, CreditCard, Warning, CheckCircle, Star, UploadSimple, Trash, Phone, Info, InstagramLogo } from '@phosphor-icons/react/dist/ssr'
@@ -26,7 +25,6 @@ import { atelierInput as inp, Field, Group, Toggle, ui } from '@/components/pros
 import { zoneSummary, prixDes, tarifsDepuisFormules } from '@/lib/pros/atelier-resumes'
 import ZoneEditor from '@/components/pros/atelier/ZoneEditor'
 import BioEditor from '@/components/pros/atelier/BioEditor'
-import FichePreview from '@/components/pros/atelier/FichePreview'
 import { majusculesCriardes } from '@/lib/pros/bio-aide'
 import { parseZone } from '@/lib/pros/zone'
 import { thumbPath, PORTFOLIO_BUCKET } from '@/lib/pros/fiche-vitrine'
@@ -254,8 +252,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
 
   // ── Résumés d'une ligne ────────────────────────────────────────────
   const nPhotos = photos.filter(p => !isLegacyPhoto(p)).length
-  const firstPhoto = photos.find(p => !isLegacyPhoto(p))
-  const coverUrl = firstPhoto ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(firstPhoto)}` : null
+  const photoUrls = photos.filter(p => !isLegacyPhoto(p)).map(p => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PORTFOLIO_BUCKET}/${thumbPath(p)}`)
   const des = prixDes(st.vitrine.formules, f.tarif_min)
   const nFormules = st.vitrine.formules.filter(x => x.nom.trim()).length
   const derouleDefault = st.vitrine.deroule.every((e, i) => e.titre === DEFAULT_DEROULE.photographe[i]?.titre && e.texte === DEFAULT_DEROULE.photographe[i]?.texte)
@@ -272,7 +269,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       desc: 'C’est ce que les hôtes regardent en premier. La première photo est ta couverture, dans l’annuaire et en haut de ta fiche.',
       content: (
         <PortfolioManager
-          initial={photographer.portfolio_photos ?? []}
+          initial={photos}
           targetId={targetId}
           ficheUrl={isActive ? publicUrl : null}
           onPrepare={prepareFichePhotos} onAdd={addFichePhotos} onRemove={removeFichePhoto} onMove={moveFichePhoto} onPublish={publishFichePhotos}
@@ -281,7 +278,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       ),
     },
     {
-      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', icon: <Tag size={17} weight="duotone" />,
+      id: 'formules', group: 'Ta vitrine', label: 'Formules et prix', court: 'Formules', icon: <Tag size={17} weight="duotone" />,
       summary: nFormules ? `${nFormules} formule${nFormules > 1 ? 's' : ''}${des ? `, dès ${des} €` : ''}` : des ? `Dès ${des} €` : 'Pas encore de prix',
       attention: !nFormules && !des ? 'Ajoute un prix de départ' : null,
       done: nFormules > 0 && !!des,
@@ -331,7 +328,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       ),
     },
     {
-      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', icon: <MapPin size={17} weight="duotone" />,
+      id: 'zone', group: 'Ton offre', label: 'Où tu interviens', court: 'Zone', icon: <MapPin size={17} weight="duotone" />,
       summary: zoneSummary(f.ville, f.zone_couverte, st.vitrine.villes.length),
       done: !!f.ville && (st.vitrine.villes.length > 0 || /\d\s?km/i.test(f.zone_couverte)),
       title: <>Où tu <em style={em}>interviens</em></>,
@@ -352,12 +349,12 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       desc: 'Quelques phrases sur ta façon de travailler. Les premières lignes s’affichent sur ta fiche, la suite derrière « Lire la suite ».',
       content: (
         <>
-          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} />
+          <BioEditor value={f.bio} onChange={v => setForm({ bio: v })} ville={f.ville} metier="photographe" titre={metierLabel(st.visuel.metier)} />
         </>
       ),
     },
     {
-      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', icon: <ListNumbers size={17} weight="duotone" />,
+      id: 'deroule', group: 'Ton histoire', label: 'Comment ça se passe', court: 'Étapes', icon: <ListNumbers size={17} weight="duotone" />,
       summary: derouleDefault ? '3 étapes proposées par défaut' : 'Tes 3 étapes',
       done: !derouleDefault,
       title: <>Comment ça se <em style={em}>passe</em></>,
@@ -365,7 +362,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       content: <FicheVitrineFields part="deroule" value={st.vitrine} onChange={v => setSt(s => ({ ...s, vitrine: v }))} metier="photographe" inputStyle={inp} titleStyle={{}} />,
     },
     {
-      id: 'contact', group: 'Contact', label: 'Téléphone et liens', icon: <LinkSimple size={17} weight="duotone" />,
+      id: 'contact', group: 'Contact', label: 'Téléphone et liens', court: 'Contact', icon: <LinkSimple size={17} weight="duotone" />,
       summary: contactBits.length ? contactBits.join(', ') : 'Aucun lien pour l’instant',
       done: contactBits.length >= 2,
       title: <>Téléphone et <em style={em}>liens</em></>,
@@ -392,7 +389,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
       ),
     },
     {
-      id: 'identite', group: 'Rarement modifié', label: 'Identité et logo', icon: <UserCircle size={17} weight="duotone" />,
+      id: 'identite', group: 'Rarement modifié', label: 'Identité et logo', court: 'Identité', icon: <UserCircle size={17} weight="duotone" />,
       summary: [f.full_name, logoUrl ? 'logo' : null].filter(Boolean).join(', '),
       done: !!logoUrl,
       title: <>Identité et <em style={em}>logo</em></>,
@@ -486,9 +483,6 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
     <>
       {dialog}
       <Atelier
-        eyebrow={`Espace ${metierLabel(st.visuel.metier).toLowerCase()}`}
-        displayName={f.full_name || photographer.full_name}
-        logoUrl={logoUrl}
         statusLabel={statusLabel}
         isActive={isActive}
         publicUrl={publicUrl}
@@ -501,7 +495,7 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
           )}
         </>}
         banners={banners}
-        overview={isAdminPreview && adminSlot ? <div style={{ marginBottom: 18 }}>{adminSlot}</div> : null}
+        overview={isAdminPreview ? adminSlot : null}
         sections={sections}
         active={active}
         onActive={setActive}
@@ -511,21 +505,19 @@ export default function MaFichePhotographe({ photographer, isAdminPreview = fals
         publish={publish}
         onPublish={handlePublish}
         onRevert={ids => setSt(s => revertSections(SECTIONS, ids, s, baseline))}
-        side={<>
-          <FichePreview active={active} data={{
-            name: f.full_name, firstName: f.full_name.split(' ')[0] ?? '',
+        preview={{
+            name: f.full_name,
             sousTitre: `${metierLabel(st.visuel.metier)} pour locations courte durée${f.ville ? ` à ${f.ville}` : ''}`,
-            cover: coverUrl, logoUrl, des, unite: 'la séance', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte,
+            photos: photoUrls, logoUrl, des, unite: 'la séance', km: parseZone(f.zone_couverte, f.ville).km, zone: f.zone_couverte, villes: st.vitrine.villes,
             formules: st.vitrine.formules, bio: f.bio, deroule: st.vitrine.deroule,
             chips: [metierLabel(st.visuel.metier), ...OPTIONS_VISUELLES.filter(o => st.visuel.options.includes(o.key)).map(o => o.label)],
-            sub: [f.specialite, des ? `dès ${des} €` : null].filter(Boolean).join(', '),
-          }} />
-          <FicheCompletude metier="photographe" onGo={a => setActive(ANCHORS[a] ?? 'photos')} input={{
+            sub: zoneSummary(f.ville, f.zone_couverte, 0),
+        }}
+        completude={{ metier: 'photographe', anchors: ANCHORS, input: {
             photos, bio: f.bio, formules: st.vitrine.formules, prixMin: f.tarif_min,
             deroule: st.vitrine.deroule, villes: st.vitrine.villes, zone: f.zone_couverte, logo: !!logoUrl,
             options: st.visuel.options.length, metierVideo: st.visuel.metier !== 'photo',
-          }} />
-        </>}
+        } }}
       />
     </>
   )

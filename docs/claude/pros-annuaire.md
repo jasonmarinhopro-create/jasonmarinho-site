@@ -146,6 +146,17 @@ Choix de Jason (direction A des maquettes) : même mise en page pour photographe
 - **E-mails aux pros** : une version « sobre » (texte brut, sans carte) a été essayée le 26/10/2026 contre l'onglet Promotions de Gmail, puis retirée le jour même (Jason : « très moche, je suis choqué »). On garde le gabarit soigné (carte, étiquette, titre, besoin en fiche) ; seuls ajouts : le bouton « Je m'en occupe » (puis « Répondre à … » en contour) et une version texte (`text`) envoyée avec le HTML, invisible pour le pro. Ne pas remplacer le gabarit par du texte brut.
 - **Suggestions des membres** : bouton « Marquer traitée » à côté de Supprimer dans le QG (`suggestions.treated_at`, migration 165, sonde santé). Une suggestion traitée reste visible via « Voir les traitées » et sort du compteur du QG et de la Vue d'ensemble (`admin_overview` recréée).
 
+## Ma fiche : la fiche sert de menu (23/12/2026, maquettes validées par Jason)
+
+Remplace la présentation de l'atelier du 27/10/2026 (section suivante : brouillon, publication, annulation, zone, prix restent valables). `FichePreview`, `FicheCompletude` et la liste de parties à gauche n'existent plus.
+
+- **Demande de Jason** : « le menu en haut là où il faut glisser avec son doigt […] ça faut retirer parce qu'il y a beaucoup de personnes âgées qui comprennent pas ». Sur téléphone, partout : **rien d'important caché sur le côté**, des mots sur les boutons (pas une icône seule), 44 px au moins, champs à 16 px (sinon l'iPhone zoome).
+- **Fiche vivante** (`components/pros/atelier/FicheVivante.tsx`, styles `atelier-css.ts`) : une partie = un bloc avec « Modifier » ; vide = pointillés et « Ajouter » jaune ; « Modifié » tant que ce n'est pas en ligne. `VueHote` : sa carte d'annuaire aujourd'hui et avec photos et prix (dessin d'exemple, aucun chiffre inventé).
+- **Ordinateur (1 100 px et plus)** : parties en haut (nom court `court`), fiche à gauche, partie ouverte à droite, collante, avec « précédente / suivante ».
+- **Téléphone et tablette** : la fiche se descend ; « Modifier » ouvre la partie en plein écran (« Partie 2 sur 8 », abonnement hors de la suite), deux gros boutons au nom des parties voisines. Le bouton retour du téléphone revient à la fiche, au même endroit (`pushState` / `popstate`) ; classe `at-plein` sur `<html>` pour cacher la barre du bas de l'app.
+- **Présentation en quatre questions** (`BioQuestions.tsx`, règles `lib/pros/bio-questions.ts`, testé) : proposée d'office si la présentation est vide, en bouton sous 80 caractères. Sans IA : chaque phrase vient d'une réponse, une question passée n'ajoute rien.
+- **Photos** : zone à toucher en grand quand il n'y en a aucune, boutons sous chaque photo.
+
 ## Atelier de Ma fiche (27/10/2026, maquettes validées par Jason : « tout faire, étape 1, puis 2, puis 3 »)
 
 Maquettes : canvas « Ma fiche pro, nouvelle expérience » (Artifact). **Étape 1** (photographes et équipes de ménage) :
