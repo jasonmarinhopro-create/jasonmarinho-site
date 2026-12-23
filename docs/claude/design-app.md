@@ -81,3 +81,4 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 - Une ligne de liste se touche en entier : pas de bouton « Ouvrir » ; une flèche suffit. Trier ou masquer : seulement après « Ranger la liste ».
 - Fenêtres : fermeture par une croix ; message prêt dans une bulle (`.mn-conv`) et icônes avec leur mot dessous (`.mn-ronds`) ; formulaire en lignes à icônes (`.mn-men`) ; jour choisi d'un geste (`.mn-choix`). Note privée : post-it (`.pp-post`), enregistré tout seul.
 - Filtres de liste : seulement au-delà de 4 éléments.
+- **Dans une liste, un nom tient sur une ligne**, coupé par « … » s'il est trop long (Jason, 23/12/2026) ; l'étoile ou l'icône reste collée au nom. Le nom entier se lit dans la fiche ouverte.

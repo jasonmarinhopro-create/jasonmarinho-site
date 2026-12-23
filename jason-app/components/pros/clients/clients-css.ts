@@ -15,7 +15,7 @@ export const CC_CSS = `
 .cc-rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .cc-rec>button{border:none;text-align:left;cursor:pointer;color:var(--text);display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:color-mix(in srgb,#FFD56B 20%,var(--panel-bg));min-width:0}
 .cc-rec .o{flex:1;min-width:0}
-.cc-rec b,.cc-rec small{display:block}.cc-rec b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-rec small{font-size:13px;line-height:1.35;color:var(--text-2)}
+.cc-rec b,.cc-rec small{display:block}.cc-rec b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-rec small{font-size:13px;line-height:1.35;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cc-rec .mn-r{width:44px;height:44px;background:var(--panel-bg)}.cc-rec>button:hover .mn-r{background:#004C3F;color:#FFD56B}
 .cc-rec.un{grid-template-columns:minmax(0,1fr)}.cc-rec.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Liste et client ouvert */
@@ -64,7 +64,7 @@ export const CC_CSS = `
 .cc-top h2{flex:1 1 100%;font-size:30px}.cc-top .hh-tabs{width:100%}.cc-top .hh-tabs button{flex:1;padding:0 8px}
 .cc-det .cc-tri{justify-content:space-evenly}
 .cc-li li{border-top:1px solid var(--line-soft)}.cc-li li:first-child{border-top:none}.cc-li button{flex:1;min-width:0;min-height:68px;padding:10px 4px;border-radius:0}.cc-li .fl{display:block;color:var(--text-3);flex-shrink:0}.cc-li li>.mn-r{display:inline-grid}.cc-li li:has(>.mn-r) .fl,.cc-li em{display:none}.cc-li button.on{background:none}.cc-li button.on .cc-av:not(.v){background:var(--tile-bg);color:var(--accent-text)}
-.cc-li b{font-size:16px;line-height:1.3}.cc-li b span,.cc-li small,.cc-rec b{white-space:normal;overflow-wrap:anywhere}.cc-li small,.cc-rec small{font-size:14px}.cc-rec b{font-size:15.5px}
+.cc-li b{font-size:16px;line-height:1.3}.cc-li small,.cc-rec small{font-size:14px}.cc-rec b{font-size:15.5px}
 .cc-rec .cc-av{display:none}
 .cc .pp-more{min-height:44px;font-size:15px;justify-content:center;width:100%}
 .cc-neuf .mn-b{width:100%;min-height:50px;font-size:15px}

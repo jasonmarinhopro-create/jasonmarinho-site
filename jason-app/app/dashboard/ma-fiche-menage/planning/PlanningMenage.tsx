@@ -267,7 +267,7 @@ export default function PlanningMenage({ clients, slots, today, unavailable = fa
                   return (
                     <li key={c.linkId}>
                       <span className={`r${c.expired ? ' x' : ''}`} aria-hidden="true">{c.expired ? <LinkSimple size={18} weight="bold" /> : c.label.charAt(0).toUpperCase()}</span>
-                      <div><b>{c.label}</b><small>{c.expired ? 'Lien expiré, demande-lui le nouveau' : n ? `${n} ménage${pl(n)} sur deux semaines` : 'Aucun ménage d’ici deux semaines'}</small></div>
+                      <div><b>{c.label}</b><small>{c.expired ? 'Lien expiré' : n ? `${n} ménage${pl(n)} sur deux semaines` : 'Aucun ménage d’ici deux semaines'}</small></div>
                       {c.expired
                         ? <button type="button" className="mn-b l" onClick={() => setFen({ k: 'expire', nom: c.label })}>Écrire</button>
                         : <button type="button" className="mn-r p" disabled={pending} onClick={() => retirerLien(c)} aria-label={`Retirer le planning de ${c.label}`} title="Retirer"><Trash size={18} weight="bold" /></button>}
