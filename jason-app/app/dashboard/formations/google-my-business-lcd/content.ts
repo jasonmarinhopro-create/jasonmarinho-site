@@ -1,15 +1,15 @@
 export const GMB_FORMATION = {
   slug: 'google-my-business-lcd',
   title: 'Google My Business pour la LCD',
-  description: 'Attire des voyageurs directs sans passer par Airbnb grâce à Google. Optimise ta fiche, collecte des avis et génère des réservations sans commission.',
+  description: 'Attire des voyageurs directs sans passer par Airbnb grâce à Google. Crée ta fiche, récolte des avis et reçois des demandes en direct.',
   duration: '2h30',
   level: 'Débutant',
   objectifs: [
-    'Comprendre la différence entre Google Business Profile et Google Vacation Rentals',
-    'Créer et vérifier ta fiche Google Business Profile (si éligible)',
+    'Savoir si tu as droit à une fiche Google, et quoi faire sinon',
+    'Créer et vérifier ta fiche Google Business Profile (si tu y as droit)',
     'Optimiser ta fiche pour apparaître dans le Local Pack',
-    'Collecter des avis Google automatiquement avec des modèles prêts',
-    'Générer des réservations directes sans commission Airbnb',
+    'Demander des avis Google au bon moment, avec des messages prêts',
+    'Transformer tes visites Google en réservations directes',
   ],
   modules: [
     {
@@ -19,94 +19,73 @@ export const GMB_FORMATION = {
       lessons: [
         {
           id: 1,
-          title: 'Fiche Google ou Google Vacation Rentals : ne confonds pas les deux',
+          title: 'As-tu droit à une fiche Google ?',
           duration: '15 min',
           content: `:::bref
-- Deux systèmes Google différents : la fiche d'établissement (Business Profile) et Google Vacation Rentals.
-- La fiche d'établissement est réservée aux activités avec présence physique : conciergerie, gîte avec accueil.
-- Un appartement loué seul, sans accueil, passe par Google Vacation Rentals.
+- Une fiche Google est réservée aux activités qui reçoivent ou rencontrent leurs clients.
+- Une conciergerie ou un gîte avec accueil peut en créer une.
+- Un appartement loué seul, sans accueil, n'y a pas droit : la leçon 11 est faite pour toi.
 :::
 
-## La confusion qui coûte cher à des centaines d'hôtes
+## Avant de créer ta fiche, vérifie que tu y as droit
 
-La première chose à comprendre, et que la plupart des formations ne disent pas, c'est qu'il existe **deux systèmes Google complètement différents** pour la LCD.
+La fiche Google est l'encadré qui s'affiche sur Google et sur Maps avec ton nom, tes photos, tes avis et ton téléphone. Son nom officiel est **Google Business Profile**. Avant, elle s'appelait Google My Business.
 
-Les confondre, c'est créer une fiche qui peut être suspendue, ou rater complètement la bonne opportunité.
+Elle est gratuite, mais elle n'est pas ouverte à tous les hôtes.
 
-### Système 1 : Google Business Profile
+### Qui peut en créer une ?
 
-Anciennement "Google My Business". C'est la fiche d'établissement pour les **entreprises avec une présence physique** : un bureau, un accueil, des horaires.
+✅ Une conciergerie qui rencontre ses clients, avec ou sans bureau ouvert au public
+✅ Un gîte où tu accueilles les voyageurs sur place
+✅ Une chambre d'hôtes
 
-**Qui peut créer une fiche Google ?**
+❌ Un appartement ou une maison de vacances loués sans accueil
+❌ Une activité uniquement en ligne
 
-✅ Conciergeries avec bureau ou espace de travail
-✅ Gîtes avec accueil physique des voyageurs
-✅ Chambres d'hôtes avec réception
-✅ Multi-propriétaires avec une vraie structure d'entreprise
-
-❌ Appartement LCD sans réception permanente
-❌ Logement individuel sans accueil physique
-❌ Hôte particulier qui n'a pas d'adresse professionnelle
-
-> Attention : Google a officiellement confirmé que les logements vacances individuels sans accueil sont **non-éligibles** à la fiche Google. Des fiches créées malgré cela peuvent être suspendues.
-
-### Système 2 : Google Vacation Rentals
-
-C'est le **moteur de méta-recherche de Google** pour les hébergements (comme Trivago, mais par Google). Il affiche les locations directement dans Google Search, Maps et Google Travel.
-
-**La différence cruciale :** Google Vacation Rentals n'est accessible qu'en passant par un **channel manager partenaire** :
-- Lodgify ✓
-- Hostaway ✓
-- Smoobu ✓
-- iGMS ✓
-- Rentals United ✓
-
-**Et Airbnb ?**
-
-Airbnb et Vrbo refusent **délibérément** d'intégrer Google Vacation Rentals. Ils y voient une menace directe à leur modèle.
-
-**Conséquence pour toi :** Si tu as un site de réservation directe via l'un de ces channel managers, tes disponibilités apparaissent dans Google **avant** les résultats Airbnb. 0% de commission. C'est l'opportunité la plus sous-exploitée de 2025.
+> Source : règles d'éligibilité de Google (support.google.com/business/answer/13763036). Les maisons de vacances y sont citées parmi les biens qui n'ont pas droit à une fiche. Un bureau de location, lui, y a droit.
 
 :::erreur
-Créer une fiche Google Business Profile pour un appartement sans accueil physique. Google peut la suspendre, et tu perds tes avis avec elle.
+Créer une fiche pour un appartement sans accueil. Google peut la suspendre, et tu perds l'accès à tes avis avec elle.
 :::
 
-### En résumé : qui fait quoi ?
+### Et Google Vacation Rentals ?
 
-| Profil | Outil Google recommandé |
+Tu as peut-être lu qu'il fallait mettre ton logement sur **Google Vacation Rentals**, le bloc « locations de vacances » de Google.
+
+**Ce bloc a été retiré des résultats de recherche en Europe le 8 septembre 2026.** Un voyageur qui cherche depuis la France ne le voit plus. Google dit espérer le faire revenir, sans donner de date.
+
+Ne construis donc rien dessus aujourd'hui, et ne paie pas un logiciel pour cette seule raison. La leçon 11 te montre quoi faire à la place.
+
+> Sources : PhocusWire, Smoobu et Hostaway, septembre 2026.
+
+### Où aller selon ton cas
+
+| Ton cas | Ce que tu fais |
 |--------|------------------------|
-| Conciergerie avec bureau | Fiche Google |
-| Gîte / chambre d'hôtes avec accueil | Fiche Google (catégorie "Gîte" ou "Chambre d'hôtes") |
-| Appartement LCD individuel | Google Vacation Rentals via channel manager |
-| Multi-propriétaire avec structure | Fiche Google pour l'entreprise, Google Vacation Rentals pour les biens |
-| Hôte particulier Airbnb uniquement | Aucun accès direct (Airbnb n'est pas partenaire de Google) |
+| Conciergerie | Ta fiche Google, leçons 2 à 10 |
+| Gîte ou chambre d'hôtes avec accueil | Ta fiche Google, leçons 2 à 10 |
+| Appartement sans accueil | Pas de fiche : va à la leçon 11 |
+| Plusieurs logements et une vraie structure | Une fiche pour ton entreprise, pas une par logement |
 
 :::exemple
-**Cas 1 :** Julie loue un T2 à Lyon, sans accueil sur place. Elle n'a pas droit à une fiche Google Business Profile pour ce logement : sa voie, c'est Google Vacation Rentals, via un outil connecté.
-**Cas 2 :** Marc tient une conciergerie avec un bureau où il reçoit ses clients. Il crée une fiche Google Business Profile pour sa conciergerie.
-:::
-
-### Ce que cette formation couvre
-
-Dans les prochains modules, on travaille les **deux systèmes** :
-- Les modules 2 à 5 → optimiser ta fiche **Google** (si tu es éligible)
-- Le module 6 → stratégie **Google Vacation Rentals** pour les réservations directes (sans commission)
-- Le module 7 → mesurer tes résultats et améliorer
-
-:::quiz
-? Tu loues un appartement seul, sans bureau ni accueil. Quel outil Google te correspond ?
-- Une fiche Google Business Profile
-- Google Ads uniquement
-* Google Vacation Rentals
-= Une fiche d'établissement sans présence physique réelle risque la suspension.
+**Julie** loue un T2 à Lyon avec une boîte à clés. Elle n'a pas droit à une fiche. Elle passe à la leçon 11 et prépare sa page de réservation directe.
+**Marc** tient une conciergerie et rencontre ses propriétaires. Il crée une fiche pour sa conciergerie, pas pour les logements qu'il gère.
 :::
 
 :::quiz
-? Qui peut créer une fiche Google Business Profile ?
-* Une conciergerie avec bureau ou un gîte avec accueil
-- Tout hôte Airbnb, sans condition
-- Uniquement les hôtels classés
-= Google réserve ces fiches aux entreprises qui reçoivent ou servent des clients à une adresse.
+? Tu loues un appartement avec une boîte à clés. As-tu droit à une fiche Google ?
+- Oui, comme tout le monde
+* Non, Google la réserve aux activités qui rencontrent leurs clients
+- Oui, si tu as plus de 10 avis Airbnb
+= Les logements de vacances sans accueil sont exclus par les règles de Google.
+:::
+
+:::quiz
+? Un voyageur cherche une location depuis la France. Voit-il encore le bloc Google Vacation Rentals dans sa recherche ?
+* Non, il a été retiré en Europe en septembre 2026
+- Oui, tout en haut
+- Seulement sur téléphone
+= Google l'a retiré de sa recherche en Europe et n'a pas donné de date de retour.
 :::`,
         },
         {
@@ -116,7 +95,7 @@ Dans les prochains modules, on travaille les **deux systèmes** :
           content: `:::bref
 - Le bloc des 3 fiches sur la carte Google apporte une visibilité sans commission.
 - Trois critères officiels : pertinence, proximité, notoriété.
-- Tu agis sur la pertinence (catégories, description) et la notoriété (avis, activité).
+- Tu agis sur la pertinence (catégories, description) et la notoriété (avis, liens vers ton site).
 :::
 
 ## Comment Google décide qui apparaît dans le Local Pack
@@ -133,9 +112,9 @@ Optimisé par :
 - Tes **catégories** (modules suivants)
 - Ta **description** avec les bons mots-clés
 - Les **services** que tu listes
-- La section **Q&A** (questions/réponses)
+- Les **informations de ta fiche**, toutes remplies
 
-*Exemple :* si quelqu'un cherche "conciergerie Airbnb Bordeaux", avoir ces mots dans ta fiche booste ton score de pertinence.
+*Exemple :* si quelqu'un cherche "conciergerie Airbnb Bordeaux", ta description et tes services doivent dire clairement que tu fais ça, et à Bordeaux.
 
 **② Distance, Quelle est ta proximité géographique ?**
 
@@ -148,32 +127,32 @@ Tu ne contrôles pas ta localisation. Mais tu peux :
 
 C'est le facteur sur lequel tu as le plus d'impact :
 
-- **Avis Google** : nombre, note, récence (un avis cette semaine > un avis il y a 2 ans)
-- **Activité** : posts réguliers, photos mises à jour, réponses aux avis
+- **Avis Google** : leur nombre et leur note
 - **Mêmes coordonnées partout** : nom, adresse et téléphone **identiques** sur Google, ton site, Pages Jaunes, etc.
-- **Backlinks** : d'autres sites qui pointent vers le tien (office de tourisme, blogs locaux)
+- **Liens** : d'autres sites qui mènent vers le tien (office de tourisme, blogs locaux)
+
+> Source : conseils de Google pour le classement local (support.google.com/business/answer/7091). Google précise aussi qu'on ne peut pas payer pour être mieux classé.
 
 :::chiffres
 Pertinence | ta fiche correspond-elle à la recherche ?
 Distance | où se trouve la personne qui cherche
-Notoriété | avis, liens, citations sur le web
+Notoriété | avis, note, liens vers ton site
 :::
 
 :::astuce
 Tu ne peux pas changer la distance. Concentre ton énergie sur ce que tu contrôles : une fiche complète (pertinence) et des avis réguliers (notoriété).
 :::
 
-### Objectifs concrets à 3 mois
+### Des repères pour tes 3 premiers mois
 
-Au bout de 3 mois de travail régulier (30 min/semaine) :
+Ce sont des objectifs à te fixer, pas des résultats garantis :
 
-✅ Apparition dans le Local Pack sur 3-5 recherches locales
-✅ 20+ avis avec note ≥ 4,7
-✅ 50+ vues du profil par semaine
-✅ 5-10 clics vers ton site par semaine
-✅ 1-3 contacts directs par mois via Google
+✅ Une fiche entièrement remplie
+✅ Une dizaine d'avis, tous avec une réponse
+✅ De nouvelles photos chaque mois
+✅ Tes premiers appels ou clics venus de Google
 
-Les modules qui suivent construisent chacun de ces résultats.
+Une fiche toute neuve peut mettre jusqu'à 30 jours à apparaître régulièrement, d'après Google. Les leçons suivantes t'aident étape par étape.
 
 :::exemple
 Sur 3 mois, une conciergerie qui part de zéro peut viser : fiche remplie à 100 %, une dizaine d'avis avec réponse, une publication par semaine. Note où tu en es aujourd'hui pour mesurer le chemin.
@@ -221,14 +200,14 @@ bouton: Lancer l'audit
 
 ## Créer ta fiche Google, étape par étape
 
-> Rappel : ce module s'adresse aux conciergeries, gîtes avec accueil, et hébergements avec présence physique. Si tu loues un appartement individuel sans bureau/réception, saute au module 6 (Google Vacation Rentals).
+> Rappel : cette leçon est pour les conciergeries, les gîtes et les chambres d'hôtes avec accueil. Tu loues un appartement sans accueil ? Passe directement à la leçon 11.
 
 ### Avant de commencer : checklist
 
 - [ ] Un compte Google professionnel (idéalement avec ton nom de domaine, ex: contact@ma-conciergerie.fr, réduit les risques de suspension)
 - [ ] Ton adresse physique exacte (bureau, local, ou adresse de gîte)
 - [ ] Ton numéro de téléphone direct
-- [ ] L'URL de ton site de réservation directe
+- [ ] Le lien de ton site ou de ta page Driing (je suis co-fondateur)
 
 :::astuce
 Prépare tout dans une note avant d'ouvrir Google : nom exact, adresse, téléphone, site, horaires, 5 photos. La création prend alors un quart d'heure au lieu d'une soirée.
@@ -253,11 +232,11 @@ Google suspend les fiches dont le nom est bourré de mots-clés.
 
 **Site web :** L'URL directe de ton site (pas de redirection bit.ly, pas de Linktree).
 
-### Étape 3, La vérification (méthode 2025)
+### Étape 3, La vérification
 
-Google a largement **abandonné les cartes postales**. La méthode principale est désormais la **vidéo**.
+Google demande le plus souvent une **vidéo**. C'est lui qui choisit la méthode proposée.
 
-**Vérification par vidéo (méthode dominante) :**
+**Vérification par vidéo :**
 - Se fait sur mobile, **sur place** (pas de vidéo pré-enregistrée)
 - Durée idéale : 60 à 90 secondes
 - Ce que la vidéo doit montrer dans l'ordre :
@@ -335,16 +314,16 @@ La catégorie principale détermine dans quelles recherches tu apparais. C'est u
 
 ### Les règles d'or
 
-1. Google permet jusqu'à **9 catégories** (1 principale + 8 secondaires). Mais n'ajoute que celles vraiment pertinentes, trop de catégories non pertinentes peut nuire.
+1. Tu choisis **1 catégorie principale, et jusqu'à 9 autres**. Google conseille d'en mettre le moins possible : garde seulement celles qui décrivent ton activité.
 
-2. La catégorie principale est la plus importante pour le référencement. Elle détermine 80% de ta pertinence.
+2. La catégorie principale est celle qui compte le plus. Prends la plus précise.
 
 3. Si ta fiche est refusée avec une catégorie, essaie une catégorie similaire puis change après vérification.
 
 4. **Surveille les concurrents :** cherche les locations de vacances bien positionnées dans ta ville sur Google Maps, clique sur leur profil → tu peux voir leur catégorie principale.
 
 :::exemple
-**Conciergerie à Nice** : catégorie principale « Service de conciergerie », puis en secondaires les services réellement proposés (location de vacances, gestion locative).
+**Conciergerie à Nice** : catégorie principale « Agence de location de vacances », puis en secondaire « Conciergerie » si Google la propose.
 **Gîte avec accueil** : catégorie principale « Gîte », secondaires selon l'offre (chambre d'hôtes si tu sers le petit-déjeuner).
 :::
 
@@ -360,7 +339,7 @@ Ajouter des catégories pour « ratisser large ». Google te montre alors sur de
 
 ### Les attributs : la mine d'or oubliée
 
-Après les catégories, Google propose des **attributs** selon ton type d'activité. Chaque attribut coché = plus de pertinence sur les bonnes recherches.
+Après les catégories, Google propose des **attributs** selon ton type d'activité. Ils répondent aux questions des voyageurs avant même qu'ils t'écrivent.
 
 À cocher systématiquement si applicable :
 - Wi-Fi
@@ -373,7 +352,7 @@ Après les catégories, Google propose des **attributs** selon ton type d'activi
 - Langues parlées (Français, Anglais, Espagnol...)
 - Méthodes de paiement
 
-Un attribut "Animaux acceptés" coché te fait apparaître dans les recherches "location vacances chien accepté [ville]", sans aucun autre effort.
+Par exemple, « Animaux acceptés » aide un voyageur avec un chien à voir tout de suite que tu lui conviens.
 
 :::astuce
 Les attributs (wifi, parking, accessibilité, animaux acceptés) prennent 5 minutes à cocher et servent de filtres dans Maps. Coche tous ceux qui sont vrais.
@@ -414,14 +393,14 @@ bouton: Ouvrir l'audit
           title: 'Les 10 informations qui maximisent ta visibilité',
           duration: '15 min',
           content: `:::bref
-- Google favorise les fiches remplies à 100 %.
+- Une fiche complète aide Google à te montrer aux bonnes personnes.
 - Nom réel sans mots-clés ajoutés, zone de service, téléphone direct, horaires, site.
 - Nom, adresse et téléphone doivent être identiques partout sur internet.
 :::
 
 ## Remplir ta fiche Google à 100 %
 
-Google favorise les fiches **entièrement complètes**. Chaque champ vide = opportunité perdue face à un concurrent qui l'a rempli.
+Google conseille de remplir sa fiche **en entier** : il comprend mieux ce que tu fais, et le voyageur aussi.
 
 ### Les 10 champs incontournables
 
@@ -429,7 +408,7 @@ Google favorise les fiches **entièrement complètes**. Chaque champ vide = oppo
 Ton vrai nom, sans mots-clés ajoutés. Max 100 caractères.
 
 **② Adresse / Zone de service**
-Si conciergerie itinérante : définis une zone de service (rayon en km ou liste de villes) plutôt qu'une adresse fixe. Tu peux masquer l'adresse physique si tu travailles depuis chez toi.
+Si conciergerie itinérante : indique une zone de service (une liste de villes ou de codes postaux). Si tu travailles depuis chez toi sans y recevoir de clients, masque ton adresse : c'est ce que demande Google.
 
 **③ Numéro de téléphone**
 Direct, pas un standard. Idéalement un numéro WhatsApp activé pour les voyageurs internationaux.
@@ -453,17 +432,15 @@ Liste chaque prestation individuellement (jusqu'à 300 caractères de descriptio
 - "Photographie professionnelle"
 - "État des lieux d'entrée et de sortie"
 
-**⑨ Questions & Réponses (Q&A)**
-Section publique que **n'importe qui peut alimenter**. Anticipe les questions et réponds-y toi-même avant qu'un inconnu le fasse :
-- "Le parking est-il inclus ?"
-- "Acceptez-vous les animaux ?"
-- "Quel est le délai minimum de réservation ?"
-- "Proposez-vous le check-in tardif ?"
+**⑨ Les réponses aux questions fréquentes**
+Google a annoncé fin 2025 la fin de la section « Questions et réponses » des fiches. Réponds donc aux questions courantes **dans ta description, tes services et sur ton site** :
+- Le parking est-il inclus ?
+- Les animaux sont-ils acceptés ?
+- Quel est le nombre minimum de nuits ?
+- Peut-on arriver tard ?
 
-Ces réponses sont indexées par Google et boostent ta pertinence sur les bonnes requêtes.
-
-**⑩ Score de complétion**
-Google t'indique lui-même les champs manquants dans l'interface. Objectif : atteindre le score maximum affiché.
+**⑩ Les champs que Google te signale**
+Google t'indique souvent ce qui manque quand tu ouvres ta fiche. Remplis-les un par un.
 
 :::astuce
 Garde un document « Mes infos officielles » avec nom, adresse, téléphone et site écrits une fois pour toutes. Tu copies-colles depuis ce document à chaque nouvelle inscription.
@@ -482,10 +459,10 @@ Ces 3 informations doivent être **exactement identiques** partout :
 - Airbnb (si professionnel)
 - Office de tourisme local
 
-> Attention : "Rue" vs "R." vs "r." = trois versions différentes pour Google. La moindre variation brouille les signaux et nuit à ton classement local.
+> Une abréviation comme « R. » pour « Rue » n'est pas grave. Un ancien numéro de téléphone ou une ancienne adresse, si : le voyageur ne sait plus lequel est le bon.
 
 :::exemple
-Sur ta fiche : « 12 rue de la Paix ». Sur ton site : « 12 r. de la Paix ». Sur Facebook : « 12, Rue de la Paix ». Pour toi c'est la même adresse ; pour Google, ce sont trois signaux qui ne se confirment pas. Choisis une écriture et copie-la partout.
+Tu as changé de numéro l'an dernier. Ta fiche est à jour, mais Facebook et Pages Jaunes affichent l'ancien. Des voyageurs appellent dans le vide. Fais le tour de tes pages une fois par an.
 :::
 
 :::quiz
@@ -506,7 +483,7 @@ Sur ta fiche : « 12 rue de la Paix ». Sur ton site : « 12 r. de la Paix ». S
         },
         {
           id: 6,
-          title: 'La description parfaite (750 caractères qui font ranker)',
+          title: 'Écrire une bonne description en 750 caractères',
           duration: '15 min',
           content: `:::bref
 - Seuls les 250 premiers caractères de la description sont visibles d'emblée.
@@ -514,11 +491,11 @@ Sur ta fiche : « 12 rue de la Paix ». Sur ton site : « 12 r. de la Paix ». S
 - Glisse les mots-clés naturellement, sans liens ni promotions.
 :::
 
-## Rédiger une description qui vend ET qui positionne
+## Rédiger une description claire
 
 ### La règle des 250 premiers caractères
 
-Seuls les **250 premiers caractères** sont visibles sans cliquer sur "Voir plus". C'est ton accroche. Les 500 restants servent au référencement et aux lecteurs motivés.
+Seuls les **250 premiers caractères** sont visibles sans cliquer sur "Voir plus". C'est ton accroche. Les 500 suivants sont lus par les plus motivés.
 
 **Structure recommandée :**
 - Caractères 1-250 : Qui tu es + ta zone géo + ta proposition de valeur + appel à l'action
@@ -561,14 +538,6 @@ Pour **un gîte / logement** :
 Mettre un lien ou un ton promotionnel (« promo », « -20 % ») dans la description. Google peut refuser le texte : les offres ont leur place dans les publications.
 :::
 
-### Astuce : les mots-clés dans les réponses aux avis
-
-Quand tu réponds aux avis, glisse naturellement des mots-clés géographiques :
-
-> "Merci Marie ! Ravi que votre séjour **en appartement à Lyon** se soit si bien passé. À bientôt dans **notre logement du 2e arrondissement** !"
-
-Ces réponses sont indexées par Google et renforcent ta pertinence locale.
-
 :::quiz
 ? Que doit contenir le début de ta description ?
 - La liste de tes équipements
@@ -605,7 +574,7 @@ bouton: Ouvrir l'audit
           duration: '20 min',
           content: `:::bref
 - Selon Google, les fiches avec photos reçoivent nettement plus de demandes d'itinéraire et de clics.
-- Format conseillé : 1 080 × 1 080 px ou 1 200 × 900 px, 5 Mo au plus.
+- Une photo de téléphone suffit : 720 × 720 px au moins, 5 Mo au plus.
 - Ajoute régulièrement des photos réelles : logement, extérieur, équipe, quartier.
 :::
 
@@ -617,15 +586,17 @@ Les fiches avec des photos reçoivent en moyenne :
 - **42% plus de demandes d'itinéraires**
 - **35% plus de clics vers le site web**
 
-Que celles sans photos (source : Google). Une fiche avec **100+ photos** génère significativement plus d'interactions.
+Que celles sans photos (source : Google).
 
-### Spécifications techniques (2025)
+### Les bons formats
 
 - Format : JPEG ou PNG
-- Taille minimale : 720 x 720 px
-- Taille optimale : **1080 x 1080 px** (carré) ou **1200 x 900 px** (4:3)
-- Poids max : 5 MB par photo
-- Vidéos : max 30 secondes, 100 MB
+- Taille minimale : 250 x 250 px
+- Taille conseillée par Google : **720 x 720 px** au moins. Une photo de téléphone suffit largement.
+- Poids : 5 Mo au plus par photo
+- Vidéos : 30 secondes et 75 Mo au plus
+
+> Source : aide Google (support.google.com/business/answer/6103862).
 
 ### Le plan photo complet
 
@@ -673,22 +644,22 @@ Publier des photos retouchées à l'excès ou trouvées sur internet. Le voyageu
 
 Photos de toi ou ton équipe en action : remise de clés, état des lieux, accueil d'un voyageur. Ces photos **humanisent** ton service et créent une connexion émotionnelle que les concurrents sans visage n'ont pas.
 
-### Les photos de voyageurs (UGC)
+### Les photos de voyageurs
 
 Google permet aux voyageurs d'ajouter des photos sur ta fiche. Tu ne peux pas les supprimer (sauf si inappropriées). C'est une raison supplémentaire d'offrir un logement impeccable, tes voyageurs deviennent tes photographes.
 
-Encourage-les activement à partager leurs photos **directement sur Google** (pas seulement Instagram).
+Ceux qui ont réservé en direct peuvent aussi en ajouter avec leur avis : propose-le-leur.
 
 ### La fréquence de mise à jour
 
-Objectif : **1 à 2 nouvelles photos par mois**. Google favorise les fiches actives avec du contenu récent.
+Objectif : **1 à 2 nouvelles photos par mois**. Le voyageur voit ainsi le logement tel qu'il est aujourd'hui.
 - Déco saisonnière (Noël, printemps...)
 - Nouveaux équipements (TV, nouveau canapé)
 - Vue du quartier lors d'événements locaux
 
 :::quiz
 ? Quelle taille de photo privilégier pour ta fiche ?
-* Environ 1 080 × 1 080 px
+* Au moins 720 × 720 px
 - 200 × 200 px
 - Une capture d'écran floue
 = Une image nette et assez grande s'affiche bien sur téléphone comme sur ordinateur.
@@ -697,9 +668,9 @@ Objectif : **1 à 2 nouvelles photos par mois**. Google favorise les fiches acti
 :::quiz
 ? Pourquoi ajouter des photos régulièrement ?
 - Ce n'est pas utile
-* Une fiche active est mieux mise en avant
+* Pour montrer le logement tel qu'il est aujourd'hui
 - Pour remplacer les avis
-= L'activité régulière est un signal positif pour Google et rassure les voyageurs.
+= Des photos récentes rassurent le voyageur et évitent les déceptions à l'arrivée.
 :::
 
 :::action
@@ -718,59 +689,65 @@ bouton: Ouvrir l'audit
       lessons: [
         {
           id: 8,
-          title: 'Obtenir des avis automatiquement (modèles à copier)',
+          title: 'Obtenir des avis Google (messages à copier)',
           duration: '15 min',
           content: `:::bref
-- Les avis Google t'appartiennent et comptent pour ton classement local.
-- Trois signaux : nombre, note, récence.
-- Un lien direct et un QR code rendent la demande d'avis facile.
+- Les avis Google comptent pour ton classement local.
+- Demande-les seulement aux voyageurs qui ont réservé en direct.
+- Un lien direct et un QR code rendent la demande facile.
 :::
 
 ## Collecter des avis Google : la méthode qui fonctionne
 
-### Pourquoi les avis Google > les avis Airbnb
+### Pourquoi demander des avis Google
 
 Les avis Airbnb restent enfermés dans Airbnb. Les avis Google, eux :
-- Apparaissent dans **tous les résultats Google** (Maps, Recherche, Assistant)
-- **T'appartiennent**, ils existent indépendamment de la plateforme
+- Apparaissent dans **la recherche Google et sur Maps**
+- Restent visibles même si tu quittes Airbnb
 - Influencent directement ton **classement dans le Local Pack**
 - Donnent confiance aux voyageurs qui ne te connaissent pas encore
 
-### Les 3 signaux que Google mesure
+### À qui les demander
 
-1. **Quantité** : nombre total d'avis
-2. **Note** : moyenne étoiles (vise 4,7+)
-3. **Récence** : un avis cette semaine > un avis il y a 2 ans
+✅ Un voyageur qui a réservé en direct
+✅ Un propriétaire qui te confie son logement, si tu as une conciergerie
 
-**Objectif minimal : 20 avis** avec note ≥ 4,5 pour commencer à apparaître régulièrement dans le Local Pack.
+❌ Un voyageur venu d'Airbnb : **Airbnb interdit de demander un avis sur un autre site pour un séjour réservé chez lui**
 
-### Le lien magique (à créer une seule fois)
+> Source : règles d'Airbnb sur les échanges hors plateforme (airbnb.fr/help/article/2799). Sur Booking et les autres plateformes, vérifie leurs règles avant de demander.
+
+:::erreur
+Envoyer ton lien d'avis Google par la messagerie Airbnb. Tu risques un avertissement, ou la suspension de ton annonce.
+:::
+
+### Le lien à créer une seule fois
 
 Dans ton tableau de bord Google Business Profile :
 1. Clique sur "Obtenir plus d'avis"
 2. Copie le **lien court** généré
 3. Sauvegarde-le → c'est ce lien que tu vas partager partout
 
-Il envoie directement à la page d'avis, sans friction pour le voyageur.
+Il ouvre directement la page pour laisser un avis.
 
 :::exemple
-Après un séjour réussi, envoie le lien dans ton message de départ :
-« Merci pour votre séjour ! Si vous avez 30 secondes, votre avis sur Google nous aide énormément : [lien]. »
+Après un séjour réservé en direct, envoie le lien dans ton message de départ :
+« Merci pour votre séjour ! Si vous avez 30 secondes, votre avis sur Google m'aide énormément : [lien]. »
 Un lien direct évite au voyageur de chercher ta fiche.
 :::
 
-### QR code = avis en pilote automatique
+### Le QR code
 
-Génère un QR code depuis ce lien (via qr-code-generator.com). Imprime-le sur :
-- Carton de bienvenue dans le logement
-- Plaquette esthétique près de l'entrée
-- Guide d'utilisation du logement
-- Feuille de départ avec instructions check-out
+Transforme ce lien en QR code avec un outil gratuit, et imprime-le :
+- sur ta carte de visite ;
+- à l'accueil de ton gîte ou de ta conciergerie ;
+- sur un petit carton remis aux voyageurs qui ont réservé en direct.
+
+Ne l'affiche pas dans un logement qui reçoit aussi des voyageurs Airbnb.
 
 **Texte suggéré :**
-> "Votre séjour vous a plu ? Votre avis Google nous aide à accueillir d'autres voyageurs. Merci ! [QR code]"
+> "Votre séjour vous a plu ? Votre avis Google m'aide à accueillir d'autres voyageurs. Merci ! [QR code]"
 
-### Modèles de messages (à copier-coller)
+### Messages à copier
 
 **SMS / WhatsApp, 24h après le départ :**
 \`\`\`
@@ -778,7 +755,7 @@ Bonjour [Prénom]
 
 J'espère que ton séjour à [logement/ville] s'est bien passé !
 
-Si tu as eu une bonne expérience, un avis Google m'aiderait vraiment, ça prend 2 minutes et c'est une façon concrète de soutenir les hôtes indépendants 
+Si tu as eu une bonne expérience, un avis Google m'aiderait vraiment. Ça prend 2 minutes.
 
 → [LIEN DE TA FICHE GOOGLE]
 
@@ -786,20 +763,9 @@ Merci beaucoup, et à bientôt peut-être !
 [Ton prénom]
 \`\`\`
 
-**Via messagerie Airbnb :**
-\`\`\`
-Bonjour [Prénom],
-
-Merci d'avoir choisi mon logement ! Si tu as apprécié ton séjour, je t'invite à laisser aussi un avis Google, très utile pour les hôtes indépendants.
-
-[LIEN DE TA FICHE GOOGLE]
-
-À bientôt !
-\`\`\`
-
 **Par email :**
 \`\`\`
-Objet : Ton avis compte pour moi 1/5
+Objet : Ton avis compte pour moi
 
 Bonjour [Prénom],
 
@@ -825,24 +791,24 @@ Offrir une réduction ou un cadeau en échange d'un avis. C'est interdit par les
 :::
 
 :::quiz
-? Quel avantage ont les avis Google sur les avis Airbnb ?
-* Ils t'appartiennent et apparaissent partout dans Google
-- Ils sont toujours meilleurs
-- Ils sont payants
-= Les avis Airbnb restent sur Airbnb ; les avis Google te suivent hors plateforme.
+? À qui peux-tu demander un avis Google ?
+* À un voyageur qui a réservé en direct
+- À un voyageur Airbnb, par la messagerie
+- À tes amis, pour démarrer
+= Airbnb interdit de demander un avis ailleurs, et Google interdit les faux avis.
 :::
 
 :::quiz
 ? Qu'est-ce qui est interdit pour obtenir des avis ?
 - Envoyer un lien direct après le séjour
-- Poser un QR code dans le logement
+- Remettre un QR code à un voyageur venu en direct
 * Offrir une réduction en échange d'un avis
 = Les avis contre récompense violent les règles de Google.
 :::`,
         },
         {
           id: 9,
-          title: 'Répondre aux avis, la stratégie qui booste le classement',
+          title: 'Répondre aux avis, les bons comme les mauvais',
           duration: '15 min',
           content: `:::bref
 - Réponds à tous tes avis, dans les 24 à 48 heures.
@@ -850,13 +816,13 @@ Offrir une réduction ou un cadeau en échange d'un avis. C'est interdit par les
 - Négatif : reste calme, reconnais, explique ce qui a été fait, propose d'en parler.
 :::
 
-## Répondre aux avis : obligatoire, pas facultatif
+## Répondre à chaque avis, calmement
 
 ### Pourquoi répondre à TOUS tes avis
 
-1. **Google le valorise** : les fiches qui répondent systématiquement sont mieux classées
+1. **Google le conseille** : c'est l'une de ses recommandations pour une bonne fiche
 2. **Les futurs voyageurs lisent les réponses** : ta réponse à un mauvais avis peut convaincre quelqu'un de réserver quand même
-3. **Tu contrôles le récit** : chaque réponse est visible publiquement et indexée
+3. **Tu contrôles le récit** : chaque réponse est visible par tous
 
 **Répondre dans les 24-48h maximum.** Active les notifications Google Business Profile pour être alerté immédiatement.
 
@@ -875,8 +841,6 @@ d'offrir à chaque séjour.
 Au plaisir de vous accueillir à nouveau à [ville] !
 [Ton prénom], [Nom établissement]
 \`\`\`
-
-> **Astuce** : glisse naturellement le nom de ta ville dans les réponses. Ex : "Ravi que votre séjour en appartement à Lyon se soit si bien passé." Ces réponses sont indexées par Google.
 
 ### Répondre aux avis négatifs (sans se braquer)
 
@@ -962,36 +926,36 @@ bouton: Ouvrir les modèles
     },
     {
       id: 6,
-      title: 'Google Posts et Google Vacation Rentals',
+      title: 'Publier et recevoir des réservations directes',
       duration: '25 min',
       lessons: [
         {
           id: 10,
-          title: 'Google Posts : rester visible et attirer des réservations directes',
+          title: 'Publier sur ta fiche Google',
           duration: '15 min',
           content: `:::bref
 - Un post Google est un mini-article visible sur ta fiche.
-- Quatre types : nouveautés, offres, événements, produits.
+- Trois types : nouveauté, offre, événement.
 - La messagerie de Google Business Profile a été supprimée en juillet 2024.
 :::
 
-## Google Posts : l'outil méconnu qui fait la différence
+## Publier sur ta fiche, simplement
 
 ### Qu'est-ce qu'un Google Post ?
 
 Un mini-article publié directement sur ta fiche Google. Visible dans Google Maps et la recherche quand quelqu'un consulte ton profil, sans qu'il soit abonné à quoi que ce soit.
 
-> Attention : **Mise à jour 2024 importante :** La **messagerie directe** (chat) de Google Business Profile a été **supprimée en juillet 2024**. Les hôtes ne peuvent plus échanger de messages sur la fiche Google. Les demandes passent maintenant par le téléphone ou ton site web.
+> Attention : La **messagerie directe** (chat) de Google Business Profile a été **supprimée en juillet 2024**. Les hôtes ne peuvent plus échanger de messages sur la fiche Google. Les demandes passent maintenant par le téléphone ou ton site web.
 
-### Les 4 types de posts
+### Les 3 types de publications
 
-**1. Mise à jour (What's New)** → actualités générales. Dure **7 jours** au premier plan.
+**1. Nouveauté** → une actualité. Elle reste visible **6 mois**, puis Google l'archive.
 
 **2. Offre** → promotion avec date de début/fin. Reste jusqu'à expiration.
 
 **3. Événement** → date et heure précise. Idéal pour les saisons touristiques, festivals.
 
-**4. Produit** → pour mettre en avant un bien ou une formule spécifique.
+> Source : aide Google (support.google.com/business/answer/7662907).
 
 :::exemple
 **Post « Offre » :** « Dernière minute : 2 nuits libres du 14 au 16 mars, réservation directe sans frais, lien ci-dessous. » Le lien peut mener à ta page Driing (je suis co-fondateur) si tu n'as pas de site.
@@ -1000,8 +964,8 @@ Un mini-article publié directement sur ta fiche Google. Visible dans Google Map
 
 ### Fréquence recommandée
 
-- Minimum : **1 post par semaine** pour maintenir l'activité aux yeux de Google
-- Idéal : 2-3 par semaine en période haute (été, vacances, fêtes)
+- **1 publication par semaine** si tu peux, 1 ou 2 par mois sinon
+- Un peu plus avant l'été, les vacances et les fêtes
 
 :::astuce
 Bloque 15 minutes le même jour chaque semaine. Une photo du moment et deux phrases suffisent : la régularité compte plus que la longueur.
@@ -1022,7 +986,7 @@ plateforme.
 
 **Post "Événement", saison :**
 \`\`\`
-Été 2025 : notre villa Cannes disponible en juillet
+Cet été : notre villa à Cannes disponible en juillet
 
 4 chambres, piscine, 200m de la plage.
 Réservation directe, sans commission de plateforme.
@@ -1058,7 +1022,7 @@ appartements Saint-Pierre.
 - Limite à **150-300 caractères** visibles (le reste est tronqué)
 - Toujours un **bouton d'action** (Réserver, Appeler, En savoir plus)
 - Toujours une **photo de qualité** (1200x900px)
-- Un mot-clé géographique dans au moins un post sur deux
+- Le nom de ta ville ou de ton quartier quand c'est utile
 
 ### Recycler le contenu
 
@@ -1082,82 +1046,84 @@ appartements Saint-Pierre.
         },
         {
           id: 11,
-          title: 'Google Vacation Rentals : apparaître avant Airbnb',
+          title: 'Recevoir des réservations directes depuis Google',
           duration: '10 min',
           content: `:::bref
-- Google Vacation Rentals affiche tes disponibilités dans Google, sans commission Google.
-- Il faut passer par un gestionnaire de canaux partenaire.
-- Airbnb et Vrbo n'y figurent pas : c'est une place à prendre.
+- Le bloc Google Vacation Rentals a disparu de la recherche en Europe : on fait sans.
+- Il te faut une page où réserver, puis des endroits qui y mènent.
+- Tes anciens voyageurs en direct sont les plus faciles à faire revenir.
 :::
 
-## Google Vacation Rentals : l'arme que tu n'utilises pas encore
+## Ce qui marche aujourd'hui, sans Google Vacation Rentals
 
-### L'opportunité que Airbnb ne veut pas que tu saches
+### Ce qui a changé
 
-Airbnb et Vrbo refusent **délibérément** d'intégrer Google Vacation Rentals. Résultat : si tu passes par un channel manager partenaire Google Vacation Rentals, tes disponibilités apparaissent dans Google **avant** les résultats Airbnb, pour **0% de commission**.
+Google affichait gratuitement les locations de vacances dans un bloc, avec un lien vers le site de l'hôte. **Ce bloc a été retiré de la recherche en Europe le 8 septembre 2026**, à cause des nouvelles règles européennes sur les grandes plateformes.
 
-### Comment ça fonctionne
+- **Un voyageur en France ou ailleurs dans l'Union européenne** ne le voit plus dans sa recherche.
+- **Un voyageur au Royaume-Uni, en Suisse ou aux États-Unis** peut encore le voir, même pour un logement en France.
+- **Sur Google Maps et Google Hotels**, des logements restent affichés, d'après plusieurs logiciels partenaires.
 
-Google Vacation Rentals est un moteur de méta-recherche intégré à Google Search, Maps et Google Travel. Il affiche les disponibilités et les tarifs directement dans Google.
-
-Pour y apparaître, tu dois passer par un **logiciel de gestion partenaire Google Vacation Rentals** :
-
-| Channel Manager | Prix indicatif | Lien Google Vacation Rentals |
-|----------------|---------------|----------|
-| Lodgify | ~30-80€/mois | Oui, partenaire officiel |
-| Hostaway | ~100€+/mois | Oui, partenaire officiel |
-| Smoobu | ~25-60€/mois | Oui, partenaire officiel |
-| iGMS | ~20€+/mois | Oui, partenaire officiel |
-| Rentals United | Sur devis | Oui, partenaire officiel |
-
-Ces logiciels synchronisent ton calendrier, publient tes disponibilités sur Google Vacation Rentals, et redirigent le voyageur vers **ton site de réservation directe**.
-
-### Le calcul économique
-
-- Airbnb : **15,5 % côté hôte** (18,6 % TVA comprise), en Europe depuis le 13 octobre 2026
-- Booking.com : **15-18% côté hôte**
-- Google Vacation Rentals : **0% de commission**
-- Abonnement channel manager : ~300-600€/an
-
-**Exemple :** Sur un bien à 2 000€/mois, 30% de réservations en direct, c'est 7 200€ par an sans commission, soit **environ 1 300€ économisés** par rapport à Airbnb (18,6 % de 7 200€), avant l'abonnement du channel manager.
-
-:::exemple
-Réservation de 500 € sur Airbnb : avec les frais hôte de 15,5 % (18,6 % TTC sans numéro de TVA), tu reçois 407 €. La même réservation en direct depuis Google, sans commission de plateforme, te laisse 500 € moins les frais de paiement de ton outil.
-:::
-
-### La stratégie en 5 étapes
-
-1. **Créer un site web direct** avec moteur de réservation (priorité absolue)
-2. **S'abonner à un channel manager** partenaire Google Vacation Rentals (Lodgify ou Smoobu pour commencer)
-3. **Connecter ton calendrier** Airbnb/Booking pour éviter les doubles réservations
-4. **Proposer un avantage** au voyageur qui réserve en direct :
-   - Prix légèrement inférieur (tu peux te le permettre sans commission)
-   - Service offert : bouteille de bienvenue, late check-out, guide personnalisé
-   - Politique d'annulation plus souple
-5. **Recapturer les voyageurs passés** : après un séjour via Airbnb, invite-les à réserver directement la prochaine fois
+> Sources : PhocusWire, Smoobu, Hostaway et NextPax, septembre 2026.
 
 :::astuce
-Vérifie d'abord que ton outil de réservation est partenaire de Google Vacation Rentals : c'est lui qui envoie tes prix et disponibilités à Google.
+Ton logiciel de gestion envoie déjà tes logements à Google ? Laisse la connexion active, elle ne te gêne pas. Mais ne change pas de logiciel et ne paie pas une formule plus chère pour ça.
 :::
 
-### Bing Places : le bonus à 5 minutes
+### Étape 1 : une page où réserver
 
-15% du marché des moteurs de recherche en France utilise Bing. Tu peux **importer ta fiche Google Business Profile** directement dans Bing Places en quelques clics. Zéro effort, audience supplémentaire.
+Sans page, Google n'a nulle part où envoyer le voyageur. Deux solutions :
+
+- **Une page Driing** (je suis co-fondateur) : la plus simple pour commencer, sans site à construire.
+- **Ton propre site** : utile plus tard, quand tu as plusieurs logements et du temps à y consacrer.
+
+### Étape 2 : des endroits qui mènent à ta page
+
+- **Ta fiche Google**, si tu y as droit : mets ta page dans le champ « Site web ».
+- **Ton office de tourisme** : demande à figurer dans sa liste d'hébergements, avec ton lien.
+- **Tes réseaux sociaux** : le lien dans ta présentation, toujours le même.
+- **Les commerces et lieux du coin** : un restaurant, un club de plongée ou une salle de mariage qui te recommande.
+
+### Étape 3 : une bonne raison de réserver en direct
+
+Un voyageur compare. Donne-lui un avantage simple :
+- un prix un peu plus bas que sur les plateformes ;
+- un départ plus tard ;
+- une annulation plus souple.
+
+### Étape 4 : faire revenir ceux qui ont déjà réservé en direct
+
+Un message quelques mois plus tard suffit : « Je rouvre mes dates d'été, voulez-vous les mêmes que l'an dernier ? »
+
+:::erreur
+Envoyer ton lien de réservation dans la messagerie Airbnb ou Booking. C'est contraire à leurs règles, et ton annonce peut être suspendue.
+:::
+
+### Ce que tu gagnes
+
+:::exemple
+Une réservation de 500 € sur Airbnb, avec 15,5 % de frais hôte (18,6 % TVA comprise), te laisse 407 €.
+La même en direct te laisse 500 €, moins les frais de paiement et le prix de ton outil.
+:::
+
+### Un petit bonus : Bing
+
+Bing est le moteur de recherche de Microsoft. Si tu as une fiche Google vérifiée, **Bing Places** sait la recopier en quelques clics. Corrige d'abord ta fiche Google : Bing copie aussi les erreurs.
 
 :::quiz
-? Comment apparaître dans Google Vacation Rentals ?
-* Via un gestionnaire de canaux partenaire
-- En créant une fiche d'établissement
-- En payant Google par nuit
-= Google reçoit tes disponibilités et prix par un outil partenaire.
+? Faut-il changer de logiciel pour être sur Google Vacation Rentals ?
+- Oui, c'est la priorité
+* Non, le bloc n'est plus dans la recherche en Europe
+- Oui, si tu as un seul logement
+= Garde la connexion si tu l'as déjà, mais ne paie pas pour ça.
 :::
 
 :::quiz
-? Combien prend Google sur ces réservations ?
-* Rien : tu paies seulement ton outil
-- 15 %
-- 3 %
-= Le voyageur réserve sur ton site, sans commission Google.
+? Par quoi commencer pour recevoir des réservations directes ?
+* Une page où le voyageur peut réserver
+- Une publicité payante
+- Un message à tous tes voyageurs Airbnb
+= Sans page, tes visites n'ont nulle part où aller. Et les plateformes interdisent d'y envoyer ton lien.
 :::
 
 :::action
@@ -1206,8 +1172,6 @@ Combien de fois ta fiche est apparue dans les résultats. Surveille la tendance 
 - Appels téléphoniques → conversions directes
 - Demandes d'itinéraire → forte intention locale
 
-**Taux de conversion idéal :** vue → action = 5 à 15%.
-
 **④ Avis**
 - Nombre d'avis sur le mois
 - Évolution de la note
@@ -1234,7 +1198,7 @@ Ce mois-ci : 300 vues, 12 clics vers ton site, 4 appels. Le mois prochain, aprè
 **Erreurs de création :**
 
 **① Créer une fiche pour un logement individuel non-éligible**
-Les appartements LCD sans réception physique sont officiellement non-éligibles à la fiche Google. Résultat : suspension possible. Solution : Google Vacation Rentals via channel manager ou fiche pour ta conciergerie.
+Un appartement sans accueil n'a pas droit à une fiche Google, qui peut être suspendue. À la place : une page de réservation directe (leçon 11), ou une fiche pour ta conciergerie si tu en as une.
 
 **② Mauvaise catégorie principale**
 "Hôtel" pour un gîte, "Agence immobilière" pour une conciergerie LCD. La catégorie détermine dans quels résultats tu apparais.
@@ -1251,10 +1215,10 @@ Une fiche non vérifiée est invisible. C'est l'erreur numéro 1 des débutants.
 **Erreurs de gestion :**
 
 **⑥ Fiche inactive, zéro posts, zéro nouvelles photos**
-Google défavorise les fiches sans activité. 1 post par semaine minimum.
+Une fiche figée depuis deux ans n'inspire pas confiance. Ajoute une photo ou une publication de temps en temps.
 
 **⑦ Ne pas répondre aux avis**
-Les fiches avec réponses systématiques ont un meilleur classement. Et les voyageurs lisent les réponses.
+Google conseille d'y répondre, et les voyageurs lisent tes réponses.
 
 **⑧ Acheter de faux avis**
 Suspension définitive possible. Les algorithmes de détection de Google sont de plus en plus sophistiqués.
@@ -1262,8 +1226,8 @@ Suspension définitive possible. Les algorithmes de détection de Google sont de
 **⑨ Nom, adresse ou téléphone différents selon les plateformes**
 Différentes versions de ton nom, adresse ou téléphone sur Google, ton site, Pages Jaunes, TripAdvisor. Brouille les signaux locaux.
 
-**⑩ Ignorer la section Q&A**
-N'importe qui peut y écrire des questions (et parfois du contenu négatif). Si tu ne la gères pas, elle s'alimente sans toi.
+**⑩ Demander des avis Google à tes voyageurs Airbnb**
+Airbnb l'interdit pour les séjours réservés chez lui. Garde cette demande pour tes réservations directes.
 
 :::retenir
 Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine (un avis demandé, une réponse, une publication) font la différence sur un an.
@@ -1272,21 +1236,20 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 ## Tes prochaines étapes concrètes
 
 ### Semaine 1-2 : Fondamentaux
-- [ ] Vérifier ton éligibilité (fiche Google ou Google Vacation Rentals ?)
+- [ ] Vérifier que tu as droit à une fiche Google (leçon 1)
 - [ ] Créer / revendiquer ta fiche Google
 - [ ] Finaliser la vérification vidéo
 - [ ] Choisir les bonnes catégories
 
 ### Semaine 3-4 : Optimisation
 - [ ] Description 750 caractères optimisée
-- [ ] Services, attributs, Q&A complétés
-- [ ] 20+ photos uploadées
+- [ ] Services et attributs remplis
+- [ ] Une vingtaine de photos ajoutées
 - [ ] Vérifier que ton nom, ton adresse et ton téléphone sont les mêmes partout
 
 ### Semaine 5-6 : Avis
 - [ ] Créer ton lien d'avis + QR code
-- [ ] Message automatique post-séjour en place
-- [ ] Carton de bienvenue avec QR code dans chaque logement
+- [ ] Message de fin de séjour prêt pour tes réservations directes
 
 ### Semaine 7-8 : Activité régulière
 - [ ] Premier Google Post publié
@@ -1294,10 +1257,10 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 - [ ] Inscription sur Bing Places
 
 ### Semaine 9-12 : Réservations directes
-- [ ] Site web avec moteur de réservation
-- [ ] Channel manager partenaire Google Vacation Rentals connecté
-- [ ] Office de tourisme contacté pour backlink
-- [ ] Calcul de tes économies potentielles en commissions
+- [ ] Une page où réserver en direct
+- [ ] Son lien ajouté sur ta fiche et tes réseaux
+- [ ] Ton office de tourisme contacté
+- [ ] Ce que tu économises, calculé dans Mes prix
 
 :::quiz
 ? Tu as peu de « recherches découverte ». Qu'est-ce que ça indique ?

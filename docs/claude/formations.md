@@ -144,3 +144,11 @@ Demande de Jason : blocs troués, « pour aller plus loin » et « poser une que
 - **Fin de leçon** (`LessonFin.tsx`, `LessonComments.tsx`) : page à part après la dernière étape, avis, cahier à deux onglets (question lisible par les membres, note personnelle), un seul article. Aucune réponse n'est promise : `postLessonComment` ne prévient personne.
 - **Articles liés** (`relations.ts`) : libellés écrits comme de vrais titres, sans sigle.
 - **Vocabulaire** : pas de GBP, GMB, NAP, CTR, pricing, staging, reporting, template, slide, DM, SEO dans les leçons. Les `content.ts` sont corrigés ; l'écran lit la base, donc publier avec le workflow « Publier le contenu des formations » (accord de Jason).
+
+## Google Vacation Rentals retiré en Europe (vérifié le 23/12/2026)
+
+- Le bloc « locations de vacances » a disparu de la recherche Google dans l'EEE le **8 septembre 2026** (règlement DMA). Critère : l'endroit d'où cherche le voyageur, pas celui du logement. Google espère un retour, sans date. Encore visible hors EEE ; Maps et Google Hotels : oui d'après les logiciels partenaires, les sources divergent sur Google Travel. Sources : PhocusWire, Smoobu, Hostaway, NextPax (lues par extraits de recherche, sites injoignables depuis la session).
+- **Ne plus jamais le présenter comme un canal à prendre** (formations, pages Lodgify, comparatifs). Un outil déjà connecté peut le rester.
+- `google-my-business-lcd` réécrite : leçon 1 (« As-tu droit à une fiche Google ? »), leçon 11 (réservations directes sans ce bloc). Corrigé aussi : section Questions et réponses des fiches supprimée (annonce fin 2025), 1 catégorie principale + 9, nouveautés visibles 6 mois, photos 720 px conseillés, vidéos 75 Mo, chiffres sans source retirés.
+- **Airbnb interdit de demander un avis sur un autre site pour un séjour réservé chez lui** (airbnb.fr/help/article/2799) : les demandes d'avis Google ne visent que les réservations directes et les propriétaires.
+- Reste à faire : l'audit de fiche (`lib/audit-gbp/questions.ts`, `express.ts`) note encore la messagerie (supprimée en 2024) et les questions-réponses, et conseille de demander un avis à chaque voyageur.

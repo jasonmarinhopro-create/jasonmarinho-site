@@ -501,13 +501,15 @@ bouton: Voir mes voyageurs
 
 ## Une nuance à connaître avant d'y passer du temps
 
-Google Vacation Rentals, Trivago, HomeToGo : ces plateformes de metasearch agrègent des annonces venues de multiples sources et redirigent le voyageur vers le site de réservation d'origine, sans prendre de commission comme le ferait une plateforme classique. Elles sont attractives sur le papier, mais il existe une limite structurelle que beaucoup de contenus en ligne passent sous silence.
+Trivago, HomeToGo ou le bloc « locations de vacances » de Google sont des **comparateurs** : ils rassemblent des annonces venues de plusieurs sites et renvoient le voyageur vers le site d'origine. Sur le papier, c'est tentant. En pratique, un hôte seul y a peu de prise.
 
-### La limite d'accès directe
+### Google Vacation Rentals : retiré en Europe
 
-**Google Vacation Rentals exige généralement un volume minimum d'annonces (de l'ordre de plusieurs centaines) ou un partenariat via un agrégateur ou channel manager approuvé.** Un hôte indépendant avec un ou quelques logements ne peut donc pas, dans la grande majorité des cas, s'y inscrire directement : l'accès passe obligatoirement par le channel manager déjà évoqué au module 1 (Lodgify, Hostaway, Smoobu, etc.), à condition que celui-ci propose cette intégration.
+**Google a retiré son bloc de locations de vacances de la recherche en Europe le 8 septembre 2026.** Un voyageur qui cherche depuis la France ne le voit plus, et Google n'a pas donné de date de retour.
 
-Ce que ça change concrètement pour toi : **le vrai chantier n'est pas "créer un compte Google Vacation Rentals", c'est vérifier si ton channel manager actuel propose déjà cette intégration**, et l'activer si c'est le cas. Si ton outil actuel ne la propose pas, c'est un critère à ajouter dans un comparatif si tu envisages d'en changer.
+Si ton logiciel de gestion (Lodgify, Hostaway, Smoobu…) y envoyait déjà tes logements, laisse la connexion active : des voyageurs hors d'Europe peuvent encore les voir. Mais n'en fais pas un critère pour choisir ou changer de logiciel.
+
+> Sources : PhocusWire, Smoobu et Hostaway, septembre 2026.
 
 ### Trivago et HomeToGo
 
@@ -515,9 +517,9 @@ Ces deux plateformes fonctionnent différemment : elles agrègent principalement
 
 ### Ce que ça signifie pour ta priorité de temps
 
-Le metasearch n'est pas un canal sur lequel investir du temps de rédaction ou d'optimisation directe pour un hôte avec peu de logements, contrairement à Airbnb, Booking ou Driing. C'est un bénéfice indirect qui découle de la qualité de ta présence sur tes canaux principaux, et d'une intégration technique côté channel manager, pas d'un effort de contenu de ta part.
+Les comparateurs ne sont pas un canal où investir du temps de rédaction ou d'optimisation directe pour un hôte avec peu de logements, contrairement à Airbnb, Booking ou Driing. C'est un bénéfice indirect qui découle de la qualité de ta présence sur tes canaux principaux, pas d'un effort de plus de ta part.
 
-**Ne perds pas de temps à chercher comment "t'inscrire" sur Google Vacation Rentals en direct** : vérifie plutôt, dans les paramètres de ton channel manager, si cette diffusion est déjà activée.
+**Ne perds pas de temps à chercher comment t'inscrire sur ces comparateurs** : soigne d'abord tes annonces et ta page de réservation directe.
 
 :::retenir
 Les comparateurs de prix ne sont pas une priorité pour un hôte indépendant : Google, tes anciens voyageurs et tes plateformes rapportent plus pour le même temps.
@@ -551,7 +553,7 @@ Les comparateurs de prix ne sont pas une priorité pour un hôte indépendant : 
 
 ## Le contenu immersif a un impact mesuré, pas juste théorique
 
-Contrairement au metasearch, la vidéo et la visite virtuelle 3D sont des leviers directement actionnables par un hôte indépendant, avec un effet visible sur le temps passé sur l'annonce et sur la confiance du voyageur. Matterport met en avant le cas de Vacasa, opérateur qui gère des dizaines de milliers de logements, avec plus de réservations sur les logements équipés de visites 3D : un chiffre d'éditeur, à prendre comme tel.
+Contrairement aux comparateurs, la vidéo et la visite virtuelle 3D sont des leviers directement actionnables par un hôte indépendant, avec un effet visible sur le temps passé sur l'annonce et sur la confiance du voyageur. Matterport met en avant le cas de Vacasa, opérateur qui gère des dizaines de milliers de logements, avec plus de réservations sur les logements équipés de visites 3D : un chiffre d'éditeur, à prendre comme tel.
 
 ### Pourquoi ça marche : la friction de confiance
 

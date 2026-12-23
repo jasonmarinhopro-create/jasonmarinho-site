@@ -299,7 +299,7 @@ Quand tu as plusieurs logements, des voyageurs fidèles et du temps à y consacr
 
 **1. Channel managers avec site intégré** (Lodgify, Hostaway, Smoobu)
 - Prix : 15-50€/mois
-- Avantages : synchronisation automatique avec Airbnb/Booking, moteur de réservation intégré, Google Vacation Rentals
+- Avantages : synchronisation automatique avec Airbnb/Booking, moteur de réservation intégré
 - Idéal pour : hôtes avec 2+ logements
 
 **2. WordPress + plugin de réservation** (MotoPress, WP Rentals)
@@ -521,44 +521,54 @@ Une page « Location de vacances à Annecy, vue sur le lac » répond à une vra
         },
         {
           id: 9,
-          title: 'Google Vacation Rentals et Google Business Profile : la stratégie complète',
+          title: 'Google : ce qui marche encore pour tes réservations directes',
           duration: '15 min',
           content: `:::bref
-- Google Vacation Rentals affiche tes disponibilités dans Google Search, Maps et Travel.
-- Google ne prend pas de commission : tu paies seulement ton outil de connexion.
-- La fiche Google Business sert surtout aux conciergeries et gîtes avec accueil.
+- Le bloc « locations de vacances » de Google a disparu de la recherche en Europe.
+- La fiche Google sert aux conciergeries et aux gîtes avec accueil.
+- Pour un appartement, mise sur ta page de réservation et sur les liens qui y mènent.
 :::
 
-## Google comme canal d'acquisition direct
+## Ce que Google peut t'apporter aujourd'hui
 
-Google Vacation Rentals et Google Business Profile sont les deux outils Google les plus puissants pour générer des réservations directes.
+### Google Vacation Rentals : ne compte plus dessus
 
-Voir la formation dédiée "Google My Business pour la LCD" pour le détail complet de chaque outil.
+Ce bloc affichait les locations de vacances directement dans Google, sans commission. **Il a été retiré de la recherche en Europe le 8 septembre 2026.** Un voyageur qui cherche depuis la France ne le voit plus, et Google n'a pas donné de date de retour.
 
-### L'essentiel à retenir
+Si ton logiciel de gestion envoie déjà tes logements à Google, laisse la connexion active : elle peut encore servir pour des voyageurs hors d'Europe. Mais ne paie rien de plus pour ça.
 
-**Google Vacation Rentals** : connecter ton channel manager (Lodgify, Hostaway, Smoobu) pour afficher tes disponibilités directement dans Google Search, Maps et Travel. 0% de commission Google, tu paies seulement ton channel manager.
+> Sources : PhocusWire, Smoobu et Hostaway, septembre 2026.
 
-**Google Business Profile** : pour les conciergeries et gîtes avec accueil physique. Fiche d'établissement + avis + posts réguliers = visibilité locale maximale.
+### La fiche Google : si tu accueilles tes clients
+
+Une conciergerie, un gîte ou une chambre d'hôtes avec accueil peut créer une fiche Google gratuite. Elle affiche ton lien, ton téléphone, tes photos et tes avis. Un appartement loué sans accueil n'y a pas droit.
+
+La formation « Google My Business pour la LCD » te guide pas à pas.
+
+### Pour un appartement : ta page et ses liens
+
+- **Ta page de réservation**, par exemple sur Driing (je suis co-fondateur) ;
+- **des liens vers elle** : office de tourisme, commerces du coin, réseaux sociaux ;
+- **des textes précis** : la ville, le quartier, le nombre de personnes.
 
 :::retenir
-Fiche Google Business Profile : pour une conciergerie ou un gîte avec accueil. Google Vacation Rentals : pour un logement, via un outil de réservation partenaire. Ce ne sont pas les mêmes règles.
+Tu accueilles tes clients : crée ta fiche Google. Tu loues un appartement sans accueil : travaille ta page de réservation et les liens qui y mènent.
 :::
 
 :::quiz
-? Quelle commission Google prend-il sur une réservation venue de Vacation Rentals ?
-* Aucune
-- 15 %
-- 5 %
-= Le voyageur réserve sur ton site ; tu ne paies que ton gestionnaire de canaux.
+? Un voyageur cherche une location depuis la France. Que voit-il de Google Vacation Rentals ?
+* Rien : le bloc a été retiré de la recherche en Europe
+- Un bloc gratuit tout en haut
+- Seulement les logements 5 étoiles
+= Le retrait date du 8 septembre 2026, sans date de retour annoncée.
 :::
 
 :::quiz
-? Comment apparaître dans Google Vacation Rentals ?
-- En créant un compte Gmail
-- En publiant sur Instagram
-* En connectant un gestionnaire de canaux compatible
-= Les disponibilités et les prix sont transmis à Google par ton outil de gestion.
+? Qui a droit à une fiche Google ?
+- Tous les hôtes Airbnb
+- Personne
+* Une conciergerie ou un gîte qui accueille ses clients
+= Google exclut les logements de vacances loués sans accueil.
 :::`,
         },
         {

@@ -212,7 +212,9 @@ Un cadre encadré, posé sur la table :
 "Vous avez aimé votre séjour ?
 Laissez-nous un avis Google"
 + QR code vers ta fiche Google.
-→ Discret, efficace, disponible 24h/24.
+→ Seulement si tu loues en direct :
+  Airbnb interdit de demander un avis
+  ailleurs pour un séjour réservé chez lui.
 
 MÉTHODE 3, Laisser ton avis en premier
 Sur Airbnb, dès que tu laisses
@@ -1289,17 +1291,17 @@ un journaliste local -
 tous passent par Google.
 
 Pour développer ta note Google :
-→ Demande aux voyageurs satisfaits
-  un avis Google via un lien direct
-  ou un QR code dans le logement
+→ Demande un avis Google aux voyageurs
+  qui ont réservé en direct, avec un lien
+  (Airbnb l'interdit pour ses séjours)
 → Réponds à chaque avis Google
-  (l'algorithme Google le valorise)
+  (Google le conseille)
 → Mentionne ton lien d'avis Google dans
   tes messages de fin de séjour
   pour les réservations directes
 
 :::retenir
-Les avis Google comptent aussi pour une conciergerie ou un gîte avec fiche : demande-les avec un lien direct dans le message de départ.
+Les avis Google comptent aussi pour une conciergerie ou un gîte avec fiche : demande-les avec un lien dans le message de départ de tes réservations directes. Jamais à un voyageur venu d'Airbnb : c'est interdit par ses règles.
 :::
 
 ## Le récapitulatif de la formation

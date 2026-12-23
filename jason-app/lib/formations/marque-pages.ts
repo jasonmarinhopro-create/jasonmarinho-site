@@ -94,12 +94,12 @@ export const MARQUE_PAGES: Record<string, MarquePage[]> = {
     [43, 'Tes revenus', 'Un chiffre à regarder chaque mois\u00a0: ton revenu par nuit disponible.', 'plante'],
   ),
   'google-my-business-lcd': L(
-    [1, 'La bonne fiche', 'Un appartement loué seul, sans accueil, passe par Google Vacation Rentals.', 'panneau'],
+    [1, 'La bonne fiche', 'Une fiche Google est réservée aux activités qui accueillent leurs clients.', 'panneau'],
     [3, 'Créer ta fiche', 'Prépare ton adresse exacte et ton téléphone\u00a0: Google vérifie souvent par vidéo.', 'epingle'],
     [6, 'Ta description', 'Seuls les 250 premiers caractères se voient d’emblée.', 'livre'],
     [7, 'Tes photos', 'Des photos réelles, ajoutées régulièrement\u00a0: logement, extérieur, quartier.', 'photo'],
-    [8, 'Tes avis Google', 'Un lien direct et un QR code rendent la demande facile.', 'etoile'],
-    [11, 'En direct', 'Tes disponibilités dans Google, sans commission de Google.', 'loupe'],
+    [8, 'Tes avis Google', 'Un lien direct suffit, pour les voyageurs venus en direct.', 'etoile'],
+    [11, 'En direct', 'Il te faut une page où réserver, puis des endroits qui y mènent.', 'loupe'],
   ),
   'annonce-directe': L(
     [2, 'Ce que tu gagnes', 'En direct, tu ne paies que les frais de paiement, autour de 1,5 % par carte européenne.', 'pieces'],
