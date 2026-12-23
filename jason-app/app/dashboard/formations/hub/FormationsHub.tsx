@@ -8,12 +8,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { Sun, Books, UserCircle } from '@phosphor-icons/react/dist/ssr'
+import HubTabBar from '@/components/layout/HubTabBar'
 import InlineStyle from '@/components/ui/InlineStyle'
 import BookCover, { BOOK_CSS } from '@/components/formations/BookCover'
 import { couvertureDe } from '@/lib/formations/couvertures'
 import { OBJECTIFS } from '@/lib/formations/objectifs'
 import { HUB_TABS, tabFrom, type HubData, type HubFormation, type HubTab } from './types'
 
+const TAB_ICONS: Record<HubTab, typeof Sun> = { aujourdhui: Sun, catalogue: Books, moi: UserCircle }
 const hrefOf = (slug: string, id?: number) => `/dashboard/formations/${slug}${id ? `?lecon=${id}` : ''}`
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`
 const paris = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', ...o }).format(new Date(iso))
@@ -53,21 +56,11 @@ export default function FormationsHub({ data, initialTab, revision, suggest }: {
   return (
     <div className="fh">
       <InlineStyle css={BOOK_CSS + CSS} />
-      <nav className="fh-tabs" aria-label="Sections des formations">
-        {HUB_TABS.map(t => (
-          <a
-            key={t.key}
-            href={urlOf(t.key)}
-            className={tab === t.key ? 'on' : ''}
-            aria-current={tab === t.key ? 'page' : undefined}
-            onClick={e => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-              e.preventDefault()
-              go(t.key)
-            }}
-          >{t.label}</a>
-        ))}
-      </nav>
+      {/* Onglets dans l'en-tête, comme les autres espaces : 10 px sous lui (23/12/2026) */}
+      <HubTabBar
+        label="Sections des formations"
+        tabs={HUB_TABS.map(t => ({ href: urlOf(t.key), label: t.label, hint: t.label, Icon: TAB_ICONS[t.key], active: tab === t.key, prefetch: false, onSelect: () => go(t.key) }))}
+      />
       <div className="fh-body" key={tab}>
         {tab === 'aujourdhui' && <Today data={data} revision={revision} goTab={go} />}
         {tab === 'catalogue' && <Catalogue data={data} suggest={suggest} />}
@@ -311,7 +304,7 @@ function Moi({ data, goTab }: { data: HubData; goTab: (t: HubTab) => void }) {
 }
 
 const CSS = `
-.fh { padding: 4px var(--dash-page-px) 48px; display: flex; flex-direction: column; color: var(--text); font-size: 15px; line-height: 1.5; --rb: #0A5A4A; --rt: #fff; --rm: rgba(255,255,255,.8); }
+.fh { padding: 20px var(--dash-page-px) 48px; display: flex; flex-direction: column; color: var(--text); font-size: 15px; line-height: 1.5; --rb: #0A5A4A; --rt: #fff; --rm: rgba(255,255,255,.8); }
 [data-theme=light] .fh { --rb: #EFE6D2; --rt: #0B2A22; --rm: #4a5a50; }
 .fh p, .fh h1, .fh h2 { margin: 0; }
 .fh h1, .fh h2 { text-wrap: balance; }
@@ -319,9 +312,6 @@ const CSS = `
 .fh button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
 .fh a:focus-visible, .fh button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; border-radius: 6px; }
 .fh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.fh-tabs { display: flex; gap: 28px; height: 58px; align-items: center; font-size: 14.5px; }
-.fh .fh-tabs a { padding: 8px 0; border-bottom: 2px solid transparent; color: var(--text-3); }
-.fh .fh-tabs a.on { color: var(--text); font-weight: 600; border-bottom: 2px solid #FFD56B; }
 .fh-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; animation: fhIn .3s ease both; }
 @keyframes fhIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .fh-p { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 20px; padding: 30px 32px 32px; min-width: 0; }
@@ -392,7 +382,7 @@ a.fh-li:hover { color: var(--accent-text); }
   .fh-sit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .fh-tabs { height: 52px; gap: 24px; }
+  .fh { padding: 8px 16px 32px; }
   .fh-p { padding: 24px 20px; }
   .fh-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 20px 26px; }
   .fh-hero-c { order: -1; width: 150px; }

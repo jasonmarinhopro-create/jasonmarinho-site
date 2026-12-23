@@ -526,7 +526,7 @@ function Fiche(p: {
 const FX_CSS = `
 .fx { gap: 26px; }
 @media (max-width: 767px) { .fx { gap: 0; } }
-.fx-hero { position: relative; border-radius: 28px; overflow: hidden; min-height: 400px; display: flex; }
+.fx-hero { position: relative; border-radius: 20px; overflow: hidden; min-height: 400px; display: flex; }
 .fx-hero-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,30,24,.78) 0%, rgba(0,30,24,.55) 45%, rgba(0,30,24,.10) 100%); }
 .fx-hero-in { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 32px; align-items: center; padding: 22px clamp(22px, 3vw, 40px) clamp(26px, 3vw, 40px); }
 .fx-hero-l { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -940,7 +940,10 @@ function Fin(p: {
             <h1>Bravo{p.firstName ? ` ${p.firstName}` : ''}, un livre de plus sur ton <em>étagère</em></h1>
           </div>
           <div className="fv-end-n">{chiffres.map(c => <div key={c.l}><b>{c.v}</b><span>{c.l}</span></div>)}</div>
-          {p.attestationHref && <Link prefetch={false} href={p.attestationHref} className="fv-end-y">Voir mon attestation</Link>}
+          <div className="fv-end-a">
+            {p.attestationHref && <Link prefetch={false} href={p.attestationHref} className="fv-end-y">Voir mon attestation</Link>}
+            <button type="button" onClick={p.onClose}>Revenir à la formation</button>
+          </div>
         </div>
         <div className="fv-end-c"><BookCover slug={p.slug} titre={p.title} big /></div>
       </section>
@@ -979,7 +982,7 @@ const CSS = `
 .fv a:focus-visible, .fv button:focus-visible, .fv input:focus-visible, .fv textarea:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 
 /* Fiche */
-.fv-fiche { padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 20px; }
+.fv-fiche { padding: 20px var(--dash-page-px) 48px; display: flex; flex-direction: column; gap: 20px; }
 .fv-cover { position: relative; border-radius: 26px; min-height: 230px; padding: 18px 26px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; overflow: hidden; }
 .fv-cover-nav { display: flex; justify-content: space-between; }
 .fv-round { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: #13201B; border: 0; cursor: pointer; text-decoration: none; }
@@ -1026,8 +1029,9 @@ const CSS = `
 .fv-sticky { display: none; }
 
 /* Plein écran (bilan, leçon) : un seul axe de 680 px pour la barre d'étapes, le texte et le pied (22/12/2026) */
-.fv-full { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); background: var(--bg); }
-.fv-top { position: sticky; top: var(--header-h); z-index: 5; display: grid; grid-template-columns: minmax(44px, 1fr) minmax(0, 680px) minmax(44px, 1fr); align-items: center; padding: 12px 20px; background: var(--bg); }
+.fv-full { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) + 10px); background: var(--frame-bg); }
+@supports (overflow: clip) { .dash-main:has(.fv-full) { overflow: clip !important; } }
+.fv-top { position: sticky; top: var(--header-h); z-index: 5; display: grid; grid-template-columns: minmax(44px, 1fr) minmax(0, 680px) minmax(44px, 1fr); align-items: center; padding: 12px 0; background: var(--frame-bg); }
 .fv-top > :nth-child(3) { justify-self: end; }
 .fv-prog { display: flex; gap: 5px; }
 .fv-prog i { flex: 1; height: 5px; border-radius: 9px; background: var(--border); transition: background .3s; }
@@ -1051,7 +1055,7 @@ const CSS = `
 .fv-rep h2.ok { color: var(--accent-text); }
 .fv-rep p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2); }
 .fv-rep small { display: block; margin-top: 8px; font-size: 14px; color: var(--text-3); }
-.fv-foot { position: sticky; bottom: 0; z-index: 5; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border); }
+.fv-foot { position: sticky; bottom: 0; z-index: 5; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--frame-bg); border-top: 1px solid var(--border); }
 .fv-foot-in { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .fv-back { padding: 12px 0; border: 0; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--accent-text); cursor: pointer; }
 .fv-go, .fv-end-y { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 99px; background: #004C3F; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
@@ -1061,8 +1065,9 @@ const CSS = `
 .fv-art-l a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
 
 /* Fin */
-.fv-end { padding: 14px var(--dash-page-px) 48px; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
-.fv-end .fv-back { align-self: flex-start; }
+.fv-end { padding: 20px var(--dash-page-px) 48px; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
+.fv-end-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.fv-end-a button { padding: 10px 0; border: 0; background: none; color: rgba(255,255,255,.88); font: inherit; font-size: 14.5px; cursor: pointer; }
 .fv-end-h { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 290px); gap: 44px; padding: 36px 40px; border-radius: 20px; color: #fff; background: linear-gradient(155deg, #0A5A4A 0%, #004C3F 45%, #00261F 100%); overflow: hidden; }
 .fv-end-h.go .fv-end-c { animation: fvPose .8s cubic-bezier(.2,1.2,.4,1) both; }
 @keyframes fvPose { from { opacity: 0; transform: translateY(-40px) rotate(-6deg); } to { opacity: 1; transform: none; } }
@@ -1115,6 +1120,8 @@ const CSS = `
   .fv-stage { padding: 22px 20px 32px; }
   .fv-lesson .lc { font-size: 16.5px; }
   .fv-foot { margin-top: auto; }
+  .fv-full, .fv-top, .fv-foot { background: var(--bg); }
+  .fv-end { padding: 10px 16px 32px; }
   .fv-end-h { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 20px 26px; }
   .fv-end-c { order: -1; width: 150px; }
   .fv-end-p { padding: 24px 20px; }
