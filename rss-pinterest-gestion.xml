@@ -6,7 +6,7 @@
     <atom:link href="https://guidhote.fr/rss-pinterest-gestion.xml" rel="self" type="application/rss+xml"/>
     <description>Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Tue, 22 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 GMT</lastBuildDate>
     <item>
       <title>Synchronisation iCal en LCD : 6 règles pour éviter la double réservation entre Airbnb, Booking</title>
       <link>https://guidhote.fr/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking</link>
@@ -16,6 +16,16 @@
       <category>Automatisation</category>
       <enclosure url="https://guidhote.fr/img/pinterest/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking.jpg" length="141608" type="image/jpeg"/>
       <media:content url="https://guidhote.fr/img/pinterest/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+    <item>
+      <title>Domiciliation à Paris : une adresse à Paris et une CFE au plus bas pour ta conciergerie</title>
+      <link>https://guidhote.fr/blog/domiciliation-entreprise-paris-cfe?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=domiciliation-entreprise-paris-cfe</link>
+      <guid isPermaLink="false">guidhote-pin-domiciliation-entreprise-paris-cfe</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Domiciliation à Paris pour ta conciergerie ou ta société de location saisonnière : CFE minimum de 399 € de base, règles, prix d&apos;une adresse à Paris. Guide gratuit sur guidhote.fr.</description>
+      <category>Conciergerie</category>
+      <enclosure url="https://guidhote.fr/img/pinterest/domiciliation-entreprise-paris-cfe.jpg" length="187423" type="image/jpeg"/>
+      <media:content url="https://guidhote.fr/img/pinterest/domiciliation-entreprise-paris-cfe.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
     </item>
   </channel>
 </rss>
