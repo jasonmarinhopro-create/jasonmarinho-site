@@ -1,8 +1,13 @@
 // Catalogue des questions pour l'audit Google Business Profile (GBP)
 // spécifique à la location courte durée.
 // Ne pas modifier les `id` après mise en production : ils sont stockés en BDD.
+//
+// Retirées le 23/12/2026 (docs/claude/formations.md) : le thème « Q&A »
+// (messagerie supprimée par Google en juillet 2024, questions-réponses fin 2025)
+// et le nom des fichiers photo (aucune source Google). Leurs réponses restent en
+// base dans les anciens audits : le calcul ignore tout identifiant inconnu.
 
-export type PillarId = 'identite' | 'photos' | 'avis' | 'posts' | 'qa' | 'attributs'
+export type PillarId = 'identite' | 'photos' | 'avis' | 'posts' | 'attributs'
 
 export interface Pillar {
   id: PillarId
@@ -14,11 +19,10 @@ export interface Pillar {
 }
 
 export const PILLARS: Pillar[] = [
-  { id: 'identite',  label: 'Identité',   description: 'Nom, catégorie, adresse, description', weight: 1.2, icon: 'IdentificationCard', color: '#60a5fa' },
-  { id: 'photos',    label: 'Photos',     description: 'Quantité, qualité, fraîcheur',          weight: 1.5, icon: 'Camera',             color: '#a78bfa' },
+  { id: 'identite',  label: 'Identité',   description: 'Nom, catégorie, adresse, description', weight: 1.2, icon: 'IdentificationCard', color: '#3f8f6b' },
+  { id: 'photos',    label: 'Photos',     description: 'Quantité, qualité, fraîcheur',          weight: 1.5, icon: 'Camera',             color: '#c98a1b' },
   { id: 'avis',      label: 'Avis',       description: 'Volume, note, taux de réponse',         weight: 1.5, icon: 'Star',               color: '#FFD56B' },
   { id: 'posts',     label: 'Posts',      description: 'Fréquence et qualité des publications', weight: 1.0, icon: 'Megaphone',          color: '#34d399' },
-  { id: 'qa',        label: 'Q&A',        description: 'Questions/réponses et messagerie',      weight: 0.8, icon: 'ChatCircleDots',     color: '#fb923c' },
   { id: 'attributs', label: 'Attributs',  description: 'Services, équipements, horaires',       weight: 0.8, icon: 'Sparkle',            color: '#f472b6' },
 ]
 
@@ -45,7 +49,7 @@ export const QUESTIONS: Question[] = [
     id: 'category_main',
     pillar: 'identite',
     label: 'Quelle est ta catégorie principale sur Google Business Profile ?',
-    help: 'Tu la trouves en haut de ta fiche dans la console GBP. Choisis celle qui correspond exactement à ton activité, c\'est le critère le plus fort pour apparaître dans les bonnes recherches.',
+    help: 'Tu la vois sous ton nom, sur ta fiche. Prends celle qui décrit exactement ton activité. Rappel : Google réserve les fiches aux activités qui accueillent leurs clients (gîte, chambres d\'hôtes, conciergerie), pas aux appartements loués sans accueil.',
     type: 'choice',
     weight: 5,
     maxScore: 5,
@@ -53,6 +57,7 @@ export const QUESTIONS: Question[] = [
       { value: 'location_vacances',    label: 'Location de vacances (apparts, maisons louées par nuit)', score: 5 },
       { value: 'gite',                 label: 'Gîte (maison entière à la campagne / rural)',             score: 5 },
       { value: 'chambres_hotes',       label: 'Chambres d\'hôtes (B&B, accueil avec petit-déjeuner)',    score: 5 },
+      { value: 'conciergerie',         label: 'Conciergerie ou agence de location de vacances',           score: 5 },
       { value: 'maison_vacances',      label: 'Maison de vacances',                                       score: 5 },
       { value: 'appartement_vacances', label: 'Appartement de vacances',                                  score: 5 },
       { value: 'logement_vacances',    label: 'Logement de vacances',                                     score: 5 },
@@ -61,7 +66,7 @@ export const QUESTIONS: Question[] = [
       { value: 'hotel',                label: 'Hôtel',                                                    score: 2 },
       { value: 'autre',                label: 'Autre / je ne sais pas',                                   score: 0 },
     ],
-    actionIfMissing: 'Choisis la catégorie qui colle exactement à ton activité : "Gîte" pour une maison rurale entière, "Chambres d\'hôtes" pour du B&B, "Location de vacances" ou "Appartement de vacances" pour les appartements/maisons en ville. C\'est ce critère qui détermine sur quelles recherches tu apparais.',
+    actionIfMissing: 'Choisis la catégorie qui colle exactement à ton activité : "Gîte" pour une maison rurale entière, "Chambres d\'hôtes" pour du B&B, "Agence de location de vacances" pour une conciergerie. C\'est ce critère qui détermine sur quelles recherches tu apparais.',
   },
   {
     id: 'category_secondary_count',
@@ -77,13 +82,13 @@ export const QUESTIONS: Question[] = [
       { min: 2, max: 3, score: 3, label: '2 ou 3' },
       { min: 4, max: 99, score: 3, label: '4 ou plus' },
     ],
-    actionIfMissing: 'Ajoute 2 à 3 catégories secondaires pertinentes parmi : Logement de vacances, Maison de vacances, Appartement de vacances, Gîte, Maison de campagne. Choisis celles qui s\'appliquent à ton bien.',
+    actionIfMissing: 'Ajoute 2 à 3 catégories secondaires pertinentes parmi : Logement de vacances, Maison de vacances, Appartement de vacances, Gîte, Maison de campagne. Google conseille d\'en mettre le moins possible : garde celles qui décrivent vraiment ton activité.',
   },
   {
     id: 'description_filled',
     pillar: 'identite',
     label: 'Ta description fait-elle au moins 500 caractères et inclut-elle 3 mots-clés (ville, type de bien, équipements) ?',
-    help: 'La description GBP fait jusqu\'à 750 caractères. C\'est ton seul espace texte libre, chaque mot-clé compte pour le référencement local.',
+    help: 'La description fait 750 caractères au plus. Écris-la pour le voyageur : ce que tu proposes, où, et pour qui.',
     type: 'boolean',
     weight: 4,
     maxScore: 4,
@@ -93,11 +98,11 @@ export const QUESTIONS: Question[] = [
     id: 'address_complete',
     pillar: 'identite',
     label: 'Ton adresse postale est-elle renseignée et vérifiée ?',
-    help: 'Vérifiée = tu as reçu et entré le code reçu par carte postale, par téléphone ou par vidéo selon la méthode proposée par Google.',
+    help: 'Vérifiée = Google a confirmé ta fiche, le plus souvent avec une vidéo. C\'est lui qui choisit la méthode.',
     type: 'boolean',
     weight: 5,
     maxScore: 5,
-    actionIfMissing: 'Vérifie ton adresse via la méthode proposée par Google (postale, téléphone ou vidéo). Sans vérification, ta fiche reste invisible sur Google Maps.',
+    actionIfMissing: 'Vérifie ton adresse via la méthode proposée par Google (souvent une vidéo). Sans vérification, ta fiche reste invisible sur Google Maps.',
   },
   {
     id: 'phone_website',
@@ -107,7 +112,7 @@ export const QUESTIONS: Question[] = [
     type: 'boolean',
     weight: 3,
     maxScore: 3,
-    actionIfMissing: 'Ajoute un téléphone et un lien web. Si tu n\'as pas de site, mets ta page Driing, ton lien Airbnb personnel ou ta page Facebook, le voyageur a besoin d\'un point de contact pour passer à l\'action.',
+    actionIfMissing: 'Ajoute un téléphone et un lien web. Si tu n\'as pas de site, mets ta page Driing (je suis co-fondateur) ou ta page Facebook : le voyageur a besoin d\'un point de contact pour passer à l\'action.',
   },
 
   // ─── PILIER 2 : PHOTOS ───
@@ -142,13 +147,13 @@ export const QUESTIONS: Question[] = [
     type: 'boolean',
     weight: 2,
     maxScore: 2,
-    actionIfMissing: 'Ajoute un logo carré (256×256px min), soit ton logo si tu en as un, soit une photo représentative cohérente avec ton branding.',
+    actionIfMissing: 'Ajoute un logo carré (250 × 250 pixels au moins), soit ton logo si tu en as un, soit une photo représentative cohérente avec ton branding.',
   },
   {
     id: 'photos_freshness',
     pillar: 'photos',
     label: 'Quand as-tu publié ta dernière photo ?',
-    help: 'Dans la console GBP > Photos, tu vois la date de chaque photo. Si tu utilises Google Maps, va sur ta fiche → onglet Photos → tri par "Plus récentes".',
+    help: 'Si tu utilises Google Maps, va sur ta fiche → onglet Photos → tri par "Plus récentes".',
     type: 'choice',
     weight: 4,
     maxScore: 4,
@@ -158,16 +163,7 @@ export const QUESTIONS: Question[] = [
       { value: 'over_90',  label: 'Il y a plus de 3 mois',            score: 1 },
       { value: 'never',    label: 'Jamais ou je ne sais pas',         score: 0 },
     ],
-    actionIfMissing: 'Publie au moins 1 nouvelle photo par mois, Google booste les fiches actives. Profite des saisons pour varier (jardin l\'été, feu de cheminée l\'hiver).',
-  },
-  {
-    id: 'photos_renamed',
-    pillar: 'photos',
-    label: 'Tes fichiers photos sont-ils renommés avec des mots-clés avant import (ex: "location-vacances-cassis-piscine.jpg") ?',
-    type: 'boolean',
-    weight: 2,
-    maxScore: 2,
-    actionIfMissing: 'Renomme tes fichiers avant import : "type-bien-ville-feature.jpg". Google lit ces noms et ça aide au référencement.',
+    actionIfMissing: 'Ajoute une nouvelle photo par mois : le voyageur voit ton lieu tel qu\'il est aujourd\'hui. Profite des saisons pour varier (jardin l\'été, feu de cheminée l\'hiver).',
   },
 
   // ─── PILIER 3 : AVIS ───
@@ -184,7 +180,7 @@ export const QUESTIONS: Question[] = [
       { min: 10,  max: 24,   score: 4, label: '10 à 24' },
       { min: 25,  max: 9999, score: 5, label: '25 ou plus' },
     ],
-    actionIfMissing: 'Vise au minimum 10 avis pour passer le seuil "fiche crédible". Mets en place un QR code dans le livret d\'accueil + un email post-séjour automatique.',
+    actionIfMissing: 'Vise au minimum 10 avis pour passer le seuil "fiche crédible". Envoie ton lien d\'avis aux voyageurs qui ont réservé en direct, après leur départ. Pas à ceux d\'Airbnb : la plateforme l\'interdit pour ses séjours.',
   },
   {
     id: 'reviews_average',
@@ -199,7 +195,7 @@ export const QUESTIONS: Question[] = [
       { value: '40_45',    label: 'Entre 4,0 et 4,5',    score: 2 },
       { value: 'under_40', label: 'Moins de 4,0',        score: 0 },
     ],
-    actionIfMissing: 'Vise une note > 4,7. Concentre-toi sur les fondamentaux (propreté, communication, équipements promis) et n\'hésite pas à demander à modifier les avis injustes.',
+    actionIfMissing: 'Vise une note > 4,7. Concentre-toi sur les fondamentaux (propreté, communication, équipements promis) et signale à Google les avis qui ne respectent pas ses règles.',
   },
   {
     id: 'reviews_response_rate',
@@ -214,7 +210,7 @@ export const QUESTIONS: Question[] = [
       { value: 'negative',label: 'Seulement aux avis négatifs',   score: 2 },
       { value: 'none',    label: 'Non, je ne réponds pas',        score: 0 },
     ],
-    actionIfMissing: 'Réponds à 100% des avis. Google mesure ce taux et le prend en compte dans le classement. Réponse personnalisée pour chaque, pas de copier-coller.',
+    actionIfMissing: 'Réponds à tous les avis, comme Google le conseille. Deux phrases suffisent, avec un détail du séjour plutôt qu\'un copier-coller.',
   },
   {
     id: 'reviews_recency',
@@ -229,7 +225,7 @@ export const QUESTIONS: Question[] = [
       { min: 3, max: 5, score: 2, label: '3 à 5' },
       { min: 6, max: 99,score: 3, label: '6 ou plus' },
     ],
-    actionIfMissing: 'Sollicite systématiquement un avis Google après chaque séjour réussi. Un email post-séjour avec un lien direct convertit 25-40% des voyageurs satisfaits.',
+    actionIfMissing: 'Demande un avis Google après chaque séjour réservé en direct, avec ton lien. Jamais pour un séjour Airbnb : ses règles interdisent de demander un avis sur un autre site.',
   },
 
   // ─── PILIER 4 : POSTS ───
@@ -246,7 +242,7 @@ export const QUESTIONS: Question[] = [
       { value: 'occasion', label: 'Occasionnellement',            score: 1 },
       { value: 'never',    label: 'Jamais',                       score: 0 },
     ],
-    actionIfMissing: 'Publie 1 post/semaine. Idées LCD : disponibilités du mois, événement local, nouveau équipement, recette de saison, conseil voyageur.',
+    actionIfMissing: 'Publie une fois par semaine si tu peux, une ou deux fois par mois sinon. Quelques idées : disponibilités du mois, événement local, nouveau équipement, recette de saison, conseil voyageur.',
   },
   {
     id: 'posts_with_cta',
@@ -255,7 +251,7 @@ export const QUESTIONS: Question[] = [
     type: 'boolean',
     weight: 3,
     maxScore: 3,
-    actionIfMissing: 'Ajoute un CTA à chaque post. Le bouton "Réserver" ou "En savoir plus" pointe vers ta réservation directe (driing.co, site propre).',
+    actionIfMissing: 'Ajoute un bouton à chaque post : "Réserver" ou "En savoir plus", vers ta page Driing (je suis co-fondateur) ou ton site.',
   },
   {
     id: 'posts_recent',
@@ -264,48 +260,15 @@ export const QUESTIONS: Question[] = [
     type: 'boolean',
     weight: 3,
     maxScore: 3,
-    actionIfMissing: 'Les posts expirent visuellement après 7 jours. Programme un rappel mensuel pour publier, sinon ta fiche paraît inactive.',
+    actionIfMissing: 'Une nouveauté reste visible 6 mois, puis Google l\'archive. Mets-toi un rappel une fois par mois pour que ta fiche reste vivante.',
   },
 
-  // ─── PILIER 5 : Q&A ───
-  {
-    id: 'qa_preanswered',
-    pillar: 'qa',
-    label: 'As-tu pré-rempli des questions/réponses fréquentes (animaux, parking, check-in, plage) ?',
-    help: 'Tu peux te poser des questions à toi-même depuis un autre compte Google et y répondre depuis le tien. C\'est 100% légal et ça enrichit massivement ta fiche.',
-    type: 'choice',
-    weight: 4,
-    maxScore: 4,
-    options: [
-      { value: 'over_5',  label: 'Oui, 5 ou plus',         score: 4 },
-      { value: '3_5',     label: '3 à 5 questions',        score: 3 },
-      { value: '1_2',     label: '1 ou 2 questions',       score: 1 },
-      { value: 'none',    label: 'Aucune',                 score: 0 },
-    ],
-    actionIfMissing: 'Pose-toi 5-10 questions à toi-même (depuis un autre compte Google) et réponds-y. C\'est 100% légal et ça enrichit massivement ta fiche.',
-  },
-  {
-    id: 'messaging_active',
-    pillar: 'qa',
-    label: 'La messagerie GBP est-elle activée et tu réponds en moins de 24h ?',
-    type: 'choice',
-    weight: 4,
-    maxScore: 4,
-    options: [
-      { value: 'fast',    label: 'Activée + réponse < 24h',     score: 4 },
-      { value: 'slow',    label: 'Activée mais réponse > 24h',  score: 2 },
-      { value: 'inactive',label: 'Activée mais je ne regarde pas', score: 1 },
-      { value: 'off',     label: 'Désactivée',                  score: 0 },
-    ],
-    actionIfMissing: 'Active la messagerie et configure les notifs sur ton téléphone. Google pénalise les fiches qui ne répondent pas en moins de 24h, ou désactive complètement si tu ne peux pas suivre.',
-  },
-
-  // ─── PILIER 6 : ATTRIBUTS ───
+  // ─── PILIER 5 : ATTRIBUTS ───
   {
     id: 'attributes_filled',
     pillar: 'attributs',
     label: 'As-tu coché tous les attributs pertinents (Wi-Fi, parking, animaux, climatisation, accessibilité) ?',
-    help: 'Dans GBP : Modifier le profil > Plus > Attributs. Pour les chambres d\'hôtes/gîtes : pense aux attributs spécifiques (petit-déjeuner inclus, table d\'hôtes, espaces communs).',
+    help: 'Sur ta fiche : Modifier le profil > Plus > Attributs. Pour les chambres d\'hôtes/gîtes : pense aux attributs spécifiques (petit-déjeuner inclus, table d\'hôtes, espaces communs).',
     type: 'choice',
     weight: 4,
     maxScore: 4,
@@ -315,13 +278,13 @@ export const QUESTIONS: Question[] = [
       { value: 'few',     label: 'Quelques-uns (1-7)', score: 1 },
       { value: 'none',    label: 'Aucun',              score: 0 },
     ],
-    actionIfMissing: 'Coche tous les attributs disponibles : ce sont des filtres que les voyageurs utilisent pour trouver ton bien. Plus tu en coches, plus tu apparais dans des recherches précises.',
+    actionIfMissing: 'Coche tous les attributs qui sont vrais chez toi : ils répondent aux questions des voyageurs avant même qu\'ils t\'écrivent.',
   },
   {
     id: 'services_listed',
     pillar: 'attributs',
     label: 'As-tu listé tes services (ménage inclus, linge fourni, check-in autonome, accueil personnalisé) ?',
-    help: 'Dans GBP : Modifier le profil > Services. Tu peux créer des services personnalisés si les options par défaut ne correspondent pas à ton activité.',
+    help: 'Sur ta fiche : Modifier le profil > Services. Tu peux créer des services personnalisés si les options par défaut ne correspondent pas à ton activité.',
     type: 'boolean',
     weight: 3,
     maxScore: 3,
@@ -343,7 +306,7 @@ export const QUESTIONS: Question[] = [
     type: 'boolean',
     weight: 2,
     maxScore: 2,
-    actionIfMissing: 'Indique au moins français + anglais dans ta description. Cela rassure les voyageurs internationaux et améliore ton classement sur les recherches étrangères.',
+    actionIfMissing: 'Indique au moins français + anglais dans ta description. Cela rassure les voyageurs étrangers.',
   },
   {
     id: 'booking_link',

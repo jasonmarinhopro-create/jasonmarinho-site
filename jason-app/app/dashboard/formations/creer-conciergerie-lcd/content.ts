@@ -850,8 +850,8 @@ bouton: Ouvrir mes logements
 - Le bouche-à-oreille devient ton premier canal après quelques mois.
 :::
 
-## Canal 1 : La prospection Airbnb directe
-C'est le canal le plus efficace pour débuter.
+## Canal 1 : Les hôtes qui gèrent seuls
+Airbnb t'aide à les repérer, pas à les démarcher.
 
 LES PROPRIÉTAIRES QUI GÈRENT SEULS
 sont tes cibles les plus qualifiées.
@@ -867,16 +867,21 @@ Comment les identifier :
   lui-même aux messages → c'est une cible
 
 Comment les approcher :
-→ Via la messagerie Airbnb (message sobre,
-  pas de copier-coller commercial)
-→ Ton message idéal : présentation courte,
-  une question ouverte sur leur situation,
-  ne vends rien tout de suite.
+→ Par quelqu'un que vous connaissez tous les deux
+  (artisan, commerçant, agence, voisin)
+→ Par son propre site, s'il en a un
+→ Par LinkedIn, avec un message personnel
 
 "Bonjour, je développe une conciergerie
 dans la région. Votre logement est
 très bien noté, est-ce que vous gérez
 tout vous-même ? J'aimerais échanger."
+
+:::erreur
+Démarcher des hôtes par la messagerie Airbnb. Ses conditions interdisent les messages commerciaux sans l'accord de la personne, et ton compte peut être suspendu.
+:::
+
+> Source : conditions de service d'Airbnb. Airbnb a aussi son propre « Réseau de co-hôtes », où les hôtes cherchent eux-mêmes de l'aide.
 
 ## Canal 2 : Le réseau local
 Les recommandations locales convertissent
@@ -1690,7 +1695,7 @@ SEMAINE 2, PRÉSENCE EN LIGNE
 
 SEMAINE 3, PROSPECTION
 □ Identifier 20 propriétaires cibles sur Airbnb
-□ Contacter les 10 premiers via messagerie Airbnb
+□ Contacter les 10 premiers par ton réseau, leur site ou LinkedIn
 □ Contacter 3 agences immobilières locales
 □ Activer son réseau personnel
 

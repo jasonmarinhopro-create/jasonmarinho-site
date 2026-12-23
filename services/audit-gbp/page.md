@@ -17,7 +17,7 @@ De l'accès officiel que Google donne aux fiches publiques. L'outil ne se connec
 
 ## Ce que l'audit express ne voit pas
 
-Les posts, les réponses aux avis, les questions-réponses et la description ne sont pas lisibles par cet accès. L'**audit complet en 24 points**, dans l'espace membre gratuit (app.guidhote.fr), les couvre et garde l'historique des audits pour suivre ses progrès.
+Les posts, les réponses aux avis et la description ne sont pas lisibles par cet accès. L'**audit complet en 21 points**, dans l'espace membre gratuit (app.guidhote.fr), les couvre et garde l'historique des audits pour suivre ses progrès.
 
 ## Limites
 

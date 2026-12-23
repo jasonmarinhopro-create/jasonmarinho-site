@@ -1,5 +1,5 @@
 // Mappe la réponse Places API vers les réponses pré-remplies de l'audit GBP.
-// Couvre jusqu'à 12 questions sur 25 selon les données disponibles.
+// Couvre une partie des questions, selon les données disponibles.
 
 import type { PlaceDetails } from './places-api'
 import type { AnswerValue } from './questions'
@@ -7,6 +7,7 @@ import type { AnswerValue } from './questions'
 // ─── Mapping types Places → catégorie de notre audit ───
 function mapPlacesType(primaryType: string | undefined, primaryDisplay: string | undefined): string {
   const haystack = `${primaryType ?? ''} ${primaryDisplay ?? ''}`.toLowerCase()
+  if (/conciergerie|concierge|agence.*location.*vacances|vacation.*rental.*agency/.test(haystack)) return 'conciergerie'
   if (/bed_and_breakfast|chambre.*h[oô]te|guest.house/.test(haystack)) return 'chambres_hotes'
   if (/cottage|g[iî]te/.test(haystack)) return 'gite'
   if (/vacation_home_rental|vacation.rental|holiday.rental|location.vacances/.test(haystack)) return 'location_vacances'

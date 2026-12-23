@@ -369,7 +369,7 @@ SUR BOOKING :
 
 POUR DRIING :
 → Les gabarits de messages de la plateforme
-  Jason Marinho sont directement réutilisables
+  Guidhôte sont directement réutilisables
   comme modèles dans ton outil d'automatisation.
 
 ## Les questions fréquentes à anticiper dans les messages

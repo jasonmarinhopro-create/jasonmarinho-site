@@ -109,6 +109,7 @@ function getCol(row: Record<string, string>, names: string[]): string {
 function mapCategory(label: string): string {
   const l = label.toLowerCase().trim()
   // Maps possibles vers nos options
+  if (/conciergerie|concierge|agence.*location.*vacances|vacation.*rental.*agency|holiday.*rental.*agency/.test(l)) return 'conciergerie'
   if (/chambre.*h[oô]te|bed.*breakfast|guest house/.test(l)) return 'chambres_hotes'
   if (/g[iî]te/.test(l)) return 'gite'
   if (/maison.*vacances|holiday house|vacation house/.test(l)) return 'maison_vacances'

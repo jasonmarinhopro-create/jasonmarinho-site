@@ -71,7 +71,7 @@ export default function AuditWizard({ userId, initialSession }: Props) {
   const currentPillar = PILLARS[pillarIdx]
   const pillarQuestions = QUESTIONS.filter(q => q.pillar === currentPillar?.id)
   const totalQuestions = QUESTIONS.length
-  const answered = Object.keys(answers).filter(k => !k.startsWith('__')).length
+  const answered = QUESTIONS.filter(q => answers[q.id] !== undefined).length
   const progress = Math.round((answered / totalQuestions) * 100)
   const hasCsvImport = prefilledKeys.size > 0
   const allAnswered = pillarQuestions.every(q => answers[q.id] !== undefined)

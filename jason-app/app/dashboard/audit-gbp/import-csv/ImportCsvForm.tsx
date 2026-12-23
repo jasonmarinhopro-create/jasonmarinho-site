@@ -4,6 +4,7 @@ import { useState, useRef, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { UploadSimple, CheckCircle, XCircle, ArrowRight, FileCsv, Warning } from '@phosphor-icons/react/dist/ssr'
 import { parseCsv, csvRowToAnswers, type ImportResult } from '@/lib/audit-gbp/csv-mapper'
+import { QUESTIONS } from '@/lib/audit-gbp/questions'
 import { startAuditSession, saveAuditAnswers } from '../actions'
 
 interface Props {
@@ -198,9 +199,9 @@ export default function ImportCsvForm({ userId }: Props) {
             </div>
             <div style={s.summaryBlock}>
               <div style={{ ...s.summaryNum, color: 'var(--text-muted)' }}>
-                {25 - Object.keys(parseResult.prefilled).length}
+                {QUESTIONS.length - Object.keys(parseResult.prefilled).length}
               </div>
-              <div style={s.summaryLabel}>question{(25 - Object.keys(parseResult.prefilled).length) > 1 ? 's' : ''} restante{(25 - Object.keys(parseResult.prefilled).length) > 1 ? 's' : ''}</div>
+              <div style={s.summaryLabel}>question{(QUESTIONS.length - Object.keys(parseResult.prefilled).length) > 1 ? 's' : ''} restante{(QUESTIONS.length - Object.keys(parseResult.prefilled).length) > 1 ? 's' : ''}</div>
             </div>
           </div>
 

@@ -429,7 +429,7 @@ Attention : renforcer la vérification des profils
   La clientèle de dernière minute est globalement
   plus imprévisible.
   → Le service de vérification voyageurs
-    de Jason Marinho est particulièrement
+    de Guidhôte est particulièrement
     utile dans ces cas.
 
 :::erreur

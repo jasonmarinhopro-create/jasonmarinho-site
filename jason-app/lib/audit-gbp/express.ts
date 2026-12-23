@@ -4,8 +4,8 @@
 // donne une note sur 100, des priorités classées et ce qui est déjà bien.
 //
 // Le barème est le nôtre : il ne note que ce que Google laisse lire (identité,
-// avis, photos, état de la fiche). Les posts, les réponses aux avis, les
-// questions-réponses et la description ne sont pas visibles par cet accès :
+// avis, photos, état de la fiche). Les posts, les réponses aux avis
+// et la description ne sont pas visibles par cet accès :
 // ils restent dans l'audit complet du dashboard (questions.ts).
 import type { PlaceDetails } from './places-api'
 
@@ -69,7 +69,7 @@ export function auditExpress(place: PlaceDetails): ExpressResult {
   // ─── Avis (40) ───
   let ptsAvis = 0
   if (!avis || note === null) {
-    conseils.push({ section: 'avis', perte: 40, titre: 'Obtiens tes premiers avis Google', texte: 'Ta fiche n’a pas encore d’avis. Envoie le lien « Donner un avis » de ta fiche à chaque voyageur le jour du départ : c’est le levier le plus fort sur Google.' })
+    conseils.push({ section: 'avis', perte: 40, titre: 'Obtiens tes premiers avis Google', texte: 'Ta fiche n’a pas encore d’avis. Envoie le lien « Donner un avis » de ta fiche aux voyageurs qui ont réservé en direct, après leur départ. Pas à ceux d’Airbnb, qui l’interdit pour ses séjours.' })
   } else {
     const ptsNote = note >= 4.8 ? 20 : note >= 4.5 ? 16 : note >= 4.2 ? 10 : note >= 4 ? 6 : 2
     ptsAvis += ptsNote
@@ -78,7 +78,7 @@ export function auditExpress(place: PlaceDetails): ExpressResult {
     const ptsNb = avis >= 100 ? 20 : avis >= 50 ? 17 : avis >= 20 ? 13 : avis >= 10 ? 9 : avis >= 5 ? 6 : 3
     ptsAvis += ptsNb
     if (ptsNb === 20) forts.push(`Tu as beaucoup d’avis (${avis}).`)
-    else conseils.push({ section: 'avis', perte: 20 - ptsNb, titre: 'Récolte plus d’avis Google', texte: `Tu as ${avis} avis. Chaque avis récent compte : envoie le lien « Donner un avis » de ta fiche à chaque voyageur le jour du départ.` })
+    else conseils.push({ section: 'avis', perte: 20 - ptsNb, titre: 'Récolte plus d’avis Google', texte: `Tu as ${avis} avis. Chaque avis récent compte : envoie le lien « Donner un avis » de ta fiche aux voyageurs qui ont réservé en direct, après leur départ. Pas à ceux d’Airbnb, qui l’interdit pour ses séjours.` })
   }
 
   // ─── Photos (15) ───

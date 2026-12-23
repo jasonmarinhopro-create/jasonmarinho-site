@@ -112,7 +112,7 @@ export default async function AuditResultsPage({ params }: PageProps) {
             <Lightning size={15} color="#FFD56B" weight="fill" /> Top 5 actions prioritaires
           </h2>
           <p style={s.sectionDesc}>
-            Classées par impact attendu sur ton classement Google Maps. Commence par celle du haut.
+            Classées selon les points qu&apos;elles te font gagner dans cet audit. Commence par celle du haut.
           </p>
 
           {topActions.length === 0 ? (
@@ -149,12 +149,12 @@ export default async function AuditResultsPage({ params }: PageProps) {
         <div style={s.cta} className="fade-up">
           <h3 style={s.ctaTitle}>Tu veux aller plus loin ?</h3>
           <p style={s.ctaText}>
-            Ma formation Google My Business pour la LCD couvre chacun de ces 6 piliers
-            en détail, avec des templates de réponses, une checklist de photos et un
-            calendrier de posts pré-rédigés.
+            Ma formation Google My Business pour la LCD couvre ces {PILLARS.length} points
+            en détail, avec des réponses à copier, le plan de tes photos et des
+            exemples de publications.
           </p>
           <Link href="/dashboard/formations/google-my-business-lcd" style={s.ctaBtn}>
-            Voir la formation GMB <ArrowRight size={14} weight="bold" />
+            Voir la formation <ArrowRight size={14} weight="bold" />
           </Link>
         </div>
 

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { MapPin, CheckCircle, XCircle, ArrowRight, Star, Warning, Info } from '@phosphor-icons/react/dist/ssr'
 import { previewMapsUrl, startAuditFromMapsUrl } from '../place-actions'
 import type { PlacesImportResult } from '@/lib/audit-gbp/places-mapper'
+import { QUESTIONS } from '@/lib/audit-gbp/questions'
 
 interface Props {
   userId: string | null
@@ -164,9 +165,9 @@ export default function ImportUrlForm({ userId }: Props) {
             </div>
             <div style={s.summaryBlock}>
               <div style={{ ...s.summaryNum, color: 'var(--text-muted)' }}>
-                {25 - result.prefilledQuestionIds.length}
+                {QUESTIONS.length - result.prefilledQuestionIds.length}
               </div>
-              <div style={s.summaryLabel}>question{(25 - result.prefilledQuestionIds.length) > 1 ? 's' : ''} restante{(25 - result.prefilledQuestionIds.length) > 1 ? 's' : ''}</div>
+              <div style={s.summaryLabel}>question{(QUESTIONS.length - result.prefilledQuestionIds.length) > 1 ? 's' : ''} restante{(QUESTIONS.length - result.prefilledQuestionIds.length) > 1 ? 's' : ''}</div>
             </div>
           </div>
 

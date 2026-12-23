@@ -2,17 +2,17 @@ import Link from 'next/link'
 import HubHero, { HeroEm, heroCard, heroCta, heroLink } from '@/components/dashboard/HubHero'
 import AuditWizard from './AuditWizard'
 import AuditHistory, { type PastAudit } from './AuditHistory'
-import { MagnifyingGlass, Star, Camera, Megaphone, ChatCircleDots, Sparkle, IdentificationCard, Clock, ArrowRight, Lightning } from '@phosphor-icons/react/dist/ssr'
+import { PILLARS, QUESTIONS } from '@/lib/audit-gbp/questions'
+import { MagnifyingGlass, Star, Camera, Megaphone, Sparkle, IdentificationCard, Clock, ArrowRight, Lightning } from '@phosphor-icons/react/dist/ssr'
 
 // Rendu de la page « Fiche Google » (données chargées par page.tsx) : séparé
 // pour pouvoir le prévisualiser avec des données fictives.
 
 const PILLAR_ICONS = [
   { Icon: IdentificationCard, label: 'Identité',  color: 'var(--accent-text)' },
-  { Icon: Camera,             label: 'Photos',    color: '#a78bfa' },
+  { Icon: Camera,             label: 'Photos',    color: 'var(--accent-text)' },
   { Icon: Star,               label: 'Avis',      color: 'var(--accent-text)' },
   { Icon: Megaphone,          label: 'Posts',     color: 'var(--success-1)' },
-  { Icon: ChatCircleDots,     label: 'Q&A',       color: '#fb923c' },
   { Icon: Sparkle,            label: 'Attributs', color: '#f472b6' },
 ]
 
@@ -40,7 +40,7 @@ export default function AuditGbpView({ userId, initialSession, pastAudits, guide
         <HubHero
           eyebrowIcon={<MagnifyingGlass size={13} weight="bold" />}
           eyebrow="Fiche Google"
-          title={<>Sois trouvé quand on cherche <HeroEm>« gîte + ta ville »</HeroEm></>}
+          title={<>Sois trouvé quand on cherche <HeroEm>« gîte + ta ville »</HeroEm></>}
           desc="Beaucoup de voyageurs cherchent directement sur Google Maps. Une fiche complète, avec des photos et des avis, t’amène des réservations en direct, sans commission."
           steps={[
             ['Colle', 'le lien de ta fiche Google Maps'],
@@ -88,7 +88,7 @@ export default function AuditGbpView({ userId, initialSession, pastAudits, guide
                 <Link href="/dashboard/audit-gbp/import-url" style={heroCta}>
                   <Lightning size={15} weight="fill" /> Lancer l&apos;audit express · 30 s
                 </Link>
-                <a href="#audit-complet" style={heroLink}>Répondre aux 25 questions</a>
+                <a href="#audit-complet" style={heroLink}>Répondre aux {QUESTIONS.length} questions</a>
               </div>
             )}
         </HubHero>
@@ -115,11 +115,11 @@ export default function AuditGbpView({ userId, initialSession, pastAudits, guide
         {/* Grand écran : questionnaire à gauche, historique des audits à droite */}
         <div className={pastAudits.length > 0 ? 'gg-layout' : undefined}>
           <div style={{ minWidth: 0 }}>
-            {/* ── Audit complet (25 questions) ── */}
+            {/* ── Audit complet (questionnaire) ── */}
             <div id="audit-complet" style={s.sectionHead}>
               <h2 style={s.sectionTitle}>Audit complet</h2>
               <span style={s.sectionSub}>
-                25 questions sur 6 points (identité, photos, avis, posts, questions, attributs), ~5 min.
+                {QUESTIONS.length} questions sur {PILLARS.length} points (identité, photos, avis, posts, attributs), ~5 min.
                 Plusieurs fiches ? <Link href="/dashboard/audit-gbp/import-csv" style={s.inlineLink}>Importe ton CSV Google</Link>.
               </span>
             </div>
