@@ -164,13 +164,13 @@ export const VOYAGEURS_STEPS: TourStep[] = [
     id: 'add',
     targetSelector: '[data-tour=\"voyageur-create\"]',
     title: "Comment ajouter un voyageur",
-    body: "Le bouton « Ajouter » te demande prénom, nom, email, téléphone. Tous les champs sont optionnels sauf le prénom. Tu peux toujours compléter plus tard quand tu as l'info.",
+    body: "Le bouton « Ajouter un voyageur » te demande son prénom et son nom. E-mail, téléphone et nationalité sont facultatifs : tu peux compléter plus tard, depuis « À régler » ou en cliquant sur son nom.",
   },
   {
     id: 'sejours',
     targetSelector: null,
     title: "Chaque voyageur garde son historique",
-    body: "Sur la fiche d'un voyageur, tu vois tous ses séjours passés et à venir avec montants et logements. Pratique pour identifier tes voyageurs fidèles ou comprendre une demande \"je suis déjà venu en juin\".",
+    body: "Clique sur un voyageur : tu vois tous ses séjours passés et à venir, avec montants et logements, et le bouton vers sa fiche complète. Pratique pour identifier tes voyageurs fidèles ou comprendre une demande \"je suis déjà venu en juin\".",
   },
   {
     id: 'notes',

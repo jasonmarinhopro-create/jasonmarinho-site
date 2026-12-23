@@ -288,3 +288,12 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - Saisie rapide, partage du calendrier, partage du planning ménage et visite guidée sont dans le menu « … ».
 - **Ménage** : une phrase, deux boutons (l'un sous l'autre sur téléphone), une ligne par ménage.
 - **Mes réservations** : `lib/reservations/stats.ts` (testé). Chaque chiffre une seule fois : la carte verte dit maintenant, les 4 chiffres au-dessus de la liste suivent la période. L'affichage en cartes est supprimé (accord de Jason), le tableau et l'export restent. Entrées vers les contrats gardées : « Contrat à créer », « Créer le contrat », « Contrats et paiements », état du contrat et du loyer.
+
+## Mes voyageurs, refonte du 23/12/2026
+
+- Maquette validée par Jason, avec une correction : **garder la vue en cartes**. Trois vues (Liste par défaut, Cartes, Tableau), choix retenu dans `jm-voyageurs-vue`. Ne pas en supprimer une sans son accord.
+- Calculs purs et testés dans `lib/voyageurs/carnet.ts` : moment du séjour (sur place, à venir, déjà venu, sans séjour), libellés, filtres, statuts, tris, habitués (2 séjours ou plus, sans les signalés ni les bloqués).
+- Carte verte : les 3 plus fidèles. « À régler » : noms des déclarations, nationalité choisie sur place (`NationaliteInput`, 3 lignes au plus puis le filtre), signalés, sans contact. La carte disparaît quand il n'y a rien.
+- Un clic ouvre le volet (`VoyageurSheet`), puis « Ouvrir la fiche complète » (`[id]`, contrats compris, non refaite). Ajout et modification : `VoyageurForm`, avec le contrôle des signalements avant l'ajout.
+- Compte neuf : « Trois façons de le remplir », dont « Avec une réservation directe » vers Contrats & paiements.
+- Lettre Brevo raccourcie en bas de page, règles dépliables, toujours masquable.

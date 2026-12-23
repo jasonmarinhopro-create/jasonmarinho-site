@@ -3,7 +3,7 @@ title: "Créer un séjour ou une réservation directe"
 excerpt: "Relier un voyageur, un logement et des dates, puis passer au contrat."
 order: 3
 relatedPages: [/dashboard/contrats, /dashboard/voyageurs, /dashboard/reservations]
-updatedAt: "2026-09-28"
+updatedAt: "2026-12-23"
 ---
 
 ## Séjour saisi ou réservation synchronisée
@@ -21,7 +21,7 @@ En haut de la page, l'encadré **À compléter** compte les réservations à ven
 
 ## Depuis la fiche voyageur
 
-**Mes voyageurs** → ouvre la fiche → section **Séjours** → **Ajouter** : logement, dates d'arrivée et de départ, montant.
+**Mes voyageurs** → clique sur le voyageur → **Ouvrir la fiche complète** → section **Séjours** → **Ajouter** : logement, dates d'arrivée et de départ, montant.
 
 ## Réservation Airbnb ou Booking
 

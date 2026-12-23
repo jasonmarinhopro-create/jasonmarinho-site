@@ -1,6 +1,7 @@
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import VoyageursView from './VoyageursView'
+import type { Voyageur } from '@/lib/voyageurs/carnet'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import OnboardingTour, { VOYAGEURS_STEPS } from '../OnboardingTour'
 import { flaggedVoyageurs } from '@/lib/securite/lookup'
@@ -23,42 +24,35 @@ export default async function VoyageursPage() {
   const [voyageursRes, declRes] = await Promise.all([
     supabase
       .from('voyageurs')
-      .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, id_verifie, note_privee, checkin_expected_count, nationalite, created_at, updated_at, sejours(id, date_arrivee, date_depart, montant)')
+      .select('id, prenom, nom, email, telephone, notes, tags, source, bloque, checkin_expected_count, nationalite, updated_at, sejours(id, logement, date_arrivee, date_depart, montant)')
       .eq('user_id', profile.userId)
       // Filtre la relation IMBRIQUÉE : les séjours annulés sortent des
       // compteurs de la liste (nb séjours, CA cumulé, filtre « À venir »)
       .is('sejours.annule_at', null)
       .order('updated_at', { ascending: false })
       .limit(500),
-    // Déclarations obligatoires en attente (badge du lien « Déclarations »)
+    // Déclarations obligatoires en attente (« À régler » : leur nombre et les premiers noms)
     supabase
       .from('guest_declarations')
-      .select('id', { count: 'exact', head: true })
+      .select('voyageur_nom', { count: 'exact' })
       .eq('user_id', profile.userId)
-      .eq('statut', 'a_faire'),
+      .eq('statut', 'a_faire')
+      .order('deadline_at')
+      .limit(2),
   ])
   const { data: voyageurs, error } = voyageursRes
 
   // Table manquante → affiche quand même la vue (état vide avec message clair)
   if (error && error.code !== '42P01') console.error('[voyageurs]', error.message)
 
-  const list = (voyageurs ?? []) as Array<{
-    id: string; prenom: string; nom: string; email: string | null
-    telephone: string | null; notes: string | null
-    tags: string[] | null; source: string | null; bloque: boolean | null
-    id_verifie: boolean | null; note_privee: number | null
-    checkin_expected_count: number | null
-    nationalite: string | null
-    created_at: string; updated_at: string
-    sejours: Array<{ id: string; date_arrivee: string; date_depart: string; montant: number | null }>
-    is_flagged: boolean
-  }>
+  const list = (voyageurs ?? []) as unknown as Voyageur[]
 
   // Badge « Signalé » : signalements négatifs validés de TOUTE la communauté,
   // téléphone comparé sous toutes ses formes (06…, +33…). Avant sept. 2026 :
   // numéro comparé tel quel et témoignages positifs comptés comme signalements.
   const flagged = await flaggedVoyageurs(list, t => !isPositive(t))
-  list.forEach(v => { v.is_flagged = flagged.has(v.id) })
+  list.forEach(v => { v.motifs = flagged.get(v.id) ?? []; v.sejours = v.sejours ?? [] })
+  const declarations = { count: declRes.count ?? 0, noms: ((declRes.data ?? []) as Array<{ voyageur_nom: string | null }>).map(d => d.voyageur_nom ?? '').filter(Boolean) }
 
   return (
     <>
@@ -68,7 +62,7 @@ export default async function VoyageursPage() {
         storageScope="voyageurs"
         initiallyDone={profile.onboarding_completed_steps.includes('tour:voyageurs')}
       />
-      <VoyageursView voyageurs={list} tableReady={!error} pendingDeclarations={declRes.count ?? 0} today={parisToday()} />
+      <VoyageursView voyageurs={list} tableReady={!error} declarations={declarations} today={parisToday()} />
       <GuideLinks page="voyageurs" />
     </>
   )

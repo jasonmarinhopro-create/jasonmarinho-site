@@ -3,14 +3,16 @@ title: "Ajouter un voyageur dans ton carnet"
 excerpt: "Mes voyageurs : les informations à saisir et pourquoi la nationalité compte."
 order: 2
 relatedPages: [/dashboard/voyageurs]
-updatedAt: "2026-09-28"
+updatedAt: "2026-12-23"
 ---
 
 ## À quoi sert le carnet
 
 **Mes voyageurs** regroupe tous tes voyageurs, avec leurs séjours, leurs contrats et leurs paiements. Quand quelqu'un revient, tu retrouves tout en un clic : c'est la base de la réservation directe.
 
-En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone. Un clic affiche les voyageurs concernés.
+En haut de la page, l'encadré **À régler** liste ce qui demande une action : déclarations à faire, voyageurs à venir sans nationalité, voyageurs signalés par d'autres hôtes, voyageurs sans e-mail ni téléphone. Tu choisis la nationalité directement là, et la ligne disparaît.
+
+En dessous, tes voyageurs sont rangés par séjour : sur place, arrivent bientôt, déjà venus, sans séjour. Tu les affiches en **Liste**, en **Cartes** ou en **Tableau**, et l'app retient ton choix sur cet appareil. Clique sur un voyageur pour voir ses contacts, ses séjours et ta note, le modifier ou le supprimer.
 
 ## Créer une fiche
 
@@ -24,7 +26,9 @@ En haut de la page, l'encadré **À régler** liste ce qui demande une action : 
 
 > Les réservations importées d'Airbnb ou Booking n'ont ni nom ni nationalité : le calendrier iCal ne les transmet pas. Dans **Mes réservations**, ouvre la réservation et clique sur **Ajouter le voyageur** : dates et logement sont déjà remplis, indique son nom et sa nationalité, et la déclaration est créée.
 
-## La fiche voyageur
+## La fiche complète
+
+Clique sur un voyageur, puis sur **Ouvrir la fiche complète**.
 
 En haut, ses coordonnées et ses chiffres (total des séjours, nombre de séjours, durée moyenne, prochain séjour). En dessous, ses séjours et son historique, et à droite tes notes, ses tags et la carte **Vérifications** : signalement dans la base des hôtes, pièce d'identité vérifiée, check-in en ligne rempli, contrat signé.
 

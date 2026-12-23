@@ -69,6 +69,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | Pros : Ma fiche | Fait le 23/12/2026 : la fiche sert de menu, une partie en plein écran sur téléphone, rien à faire glisser sur le côté (`pros-annuaire.md`, « Ma fiche : la fiche sert de menu »). Mes ménages fait le 23/12/2026 aussi (« Espace équipe de ménage »). Reste Mes clients (maquettes aimées) |
 | **Calendrier** et **Ménage** (`/dashboard/calendrier`) | Fait le 23/12/2026, maquette validée après trois allers-retours (`espace-hote.md`, « Calendrier et Mes réservations, refonte du 23/12/2026 ») : styles `jc-` dans `calendrier/cal-css.ts` |
 | **Mes réservations** (`/dashboard/reservations`) | Fait le 23/12/2026 : carte verte « Prochaine arrivée », « À compléter », liste placée sur le mois (styles `jr-` dans `reservations/resa-css.ts`) |
+| **Mes voyageurs** (`/dashboard/voyageurs`) | Fait le 23/12/2026 (`espace-hote.md`, « Mes voyageurs, refonte du 23/12/2026 ») : carte verte « reviennent chez toi », « À régler », Liste / Cartes / Tableau, volet (styles `jv-` dans `voyageurs/voy-css.ts`) ; la fiche complète `[id]` n'est pas refaite |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.

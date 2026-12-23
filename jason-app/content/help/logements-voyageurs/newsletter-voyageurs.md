@@ -3,7 +3,7 @@ title: "Écrire à tes anciens voyageurs (newsletter)"
 excerpt: "Qui tu peux contacter, comment exporter la liste depuis Mes voyageurs et l'envoyer avec Brevo."
 order: 7
 relatedPages: [/dashboard/voyageurs]
-updatedAt: "2026-10-06"
+updatedAt: "2026-12-23"
 ---
 
 ## Qui peut recevoir ta newsletter
@@ -18,14 +18,14 @@ Seulement les voyageurs qui ont **réservé chez toi en direct** : ton site, Dri
 
 ## Ce que fait l'app
 
-Dans **Mes voyageurs**, sous la liste, l'encadré **Fais revenir tes voyageurs en direct** compte les voyageurs que tu peux contacter. L'app les choisit d'après **D'où vient ce voyageur**, dans sa fiche :
+Dans **Mes voyageurs**, sous la liste, l'encadré **voyageurs à faire revenir en direct** compte les voyageurs que tu peux contacter. L'app les choisit d'après **D'où vient ce voyageur**, dans sa fiche :
 
 - **Direct**, **Driing** ou **Recommandation**, avec un e-mail : dans la liste
 - **Airbnb**, **Booking.com**, **Vrbo**, **Abritel**, **Gîtes de France** : exclus
 - **Origine non renseignée** : exclu tant que tu ne l'as pas indiquée dans sa fiche
 - **Voyageur bloqué** : exclu
 
-**Exporter pour Brevo (CSV)** télécharge un fichier avec les colonnes EMAIL, PRENOM et NOM. Il est créé dans ton navigateur : rien n'est envoyé.
+**Exporter pour Brevo** télécharge un fichier CSV avec les colonnes EMAIL, PRENOM et NOM. Il est créé dans ton navigateur : rien n'est envoyé.
 
 ## L'envoyer avec Brevo
 
