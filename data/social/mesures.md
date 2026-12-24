@@ -4,13 +4,13 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-24 22:13 UTC.
+Mis à jour le 2026-12-24 23:00 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
-- reel (8) : 35.6 vus, 3.3 réactions, 0 visites
-- carrousel (7) : 11 vus, 3.1 réactions, 0 visites
+- reel (8) : 35.6 vus, 3.1 réactions, 0 visites
+- carrousel (7) : 11 vus, 3 réactions, 0 visites
 - photo (5) : 15.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
@@ -23,9 +23,9 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
 | 2026-12-13 | reel | megeve-saison-ski | 106 | 2 | 0 | 0 | 0 | 1.9 | 0 | Ton logement est à Megève ? La saison de ski commence. |
 | 2026-12-11 | carrousel | pros-offre-gratuit-ou-fondateur | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant  |
-| 2026-12-09 | reel | reveillon-31-cadrer-soiree | 7 | 4 | 0 | 0 | 0 | 57.1 | 0 | Le 31 décembre, ton logement ne devient pas une salle des fêtes. |
+| 2026-12-09 | reel | reveillon-31-cadrer-soiree | 7 | 3 | 0 | 0 | 0 | 42.9 | 0 | Le 31 décembre, ton logement ne devient pas une salle des fêtes. |
 | 2026-12-07 | photo | photographe-statistiques-fiche | 13 | 2 | 0 | 0 | 0 | 15.4 | 0 | Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? |
-| 2026-12-06 | carrousel | linge-draps-impeccables | 9 | 3 | 0 | 0 | 0 | 33.3 | 0 | Le linge, c’est la première chose que ton voyageur touche, et souvent la premièr |
+| 2026-12-06 | carrousel | linge-draps-impeccables | 9 | 2 | 0 | 0 | 0 | 22.2 | 0 | Le linge, c’est la première chose que ton voyageur touche, et souvent la premièr |
 | 2026-12-02 | reel | lyon-fete-des-lumieres | 20 | 3 | 0 | 0 | 0 | 15 | 0 | Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. |
 | 2026-11-30 | photo | objets-oublies-procedure | 9 | 2 | 0 | 0 | 0 | 22.2 | 0 | Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette |
 | 2026-11-29 | carrousel | reclamation-voyageur-5-etapes | 13 | 4 | 0 | 0 | 0 | 30.8 | 0 | Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. |
@@ -92,7 +92,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | 5 | 0 | 0 | ? | 0 | 0 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
+| 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | 6 | 0 | 0 | ? | 0 | 0 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
 | 2026-12-23 (récent) | carrousel | linkedin-revenus-transmis-plateformes | 6 | 0 | 0 | ? | 0 | 0 | 0 | Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif d |
 | 2026-12-22 (récent) | carrousel | linkedin-fiche-police-voyageurs-etrangers | 18 | 1 | 0 | ? | 0 | 5.6 | 1 | Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir  |
 ## YouTube
@@ -119,8 +119,8 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 165
-- facebook · autres liens (bio, liens suivis) : 110
+- instagram · autres liens (bio, liens suivis) : 163
+- facebook · autres liens (bio, liens suivis) : 109
 - instagram · messages privés : 87
 - facebook · groupes : 39
 - facebook · posts : 36
