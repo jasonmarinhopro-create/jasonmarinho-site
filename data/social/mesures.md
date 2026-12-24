@@ -1,0 +1,134 @@
+# Mesures pour apprendre (45 derniers jours)
+
+Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). Mode d'emploi : « Apprendre » dans `CONSIGNES.md`.
+Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
+Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
+Les posts de moins de 7 jours montent encore : ne pas les juger.
+Mis à jour le 2026-12-24 13:56 UTC.
+## Instagram
+
+Posts de plus de 7 jours, en moyenne :
+
+- reel (9) : 36.8 vus, 3.2 réactions, 0 visites
+- carrousel (7) : 11 vus, 3.1 réactions, 0 visites
+- photo (5) : 15.8 vus, 2.8 réactions, 0 visites
+
+| Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
+| 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
+| 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
+| 2026-12-18 (récent) | carrousel | wifi-fetes-connexion | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
+| 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
+| 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
+| 2026-12-13 | reel | megeve-saison-ski | 106 | 2 | 0 | 0 | 0 | 1.9 | 0 | Ton logement est à Megève ? La saison de ski commence. |
+| 2026-12-11 | carrousel | pros-offre-gratuit-ou-fondateur | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant  |
+| 2026-12-09 | reel | reveillon-31-cadrer-soiree | 7 | 4 | 0 | 0 | 0 | 57.1 | 0 | Le 31 décembre, ton logement ne devient pas une salle des fêtes. |
+| 2026-12-07 | photo | photographe-statistiques-fiche | 13 | 2 | 0 | 0 | 0 | 15.4 | 0 | Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? |
+| 2026-12-06 | carrousel | linge-draps-impeccables | 9 | 3 | 0 | 0 | 0 | 33.3 | 0 | Le linge, c’est la première chose que ton voyageur touche, et souvent la premièr |
+| 2026-12-02 | reel | lyon-fete-des-lumieres | 20 | 3 | 0 | 0 | 0 | 15 | 0 | Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. |
+| 2026-11-30 | photo | objets-oublies-procedure | 9 | 2 | 0 | 0 | 0 | 22.2 | 0 | Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette |
+| 2026-11-29 | carrousel | reclamation-voyageur-5-etapes | 13 | 4 | 0 | 0 | 0 | 30.8 | 0 | Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. |
+| 2026-11-27 | reel | menage-planning-automatique | 14 | 2 | 0 | 0 | 0 | 14.3 | 0 | Le planning de la semaine reçu par SMS la veille, puis corrigé deux fois : chaqu |
+| 2026-11-25 | carrousel | colmar-marches-de-noel | 10 | 4 | 0 | 0 | 0 | 40 | 0 | Ton logement est à Colmar ? Les marchés de Noël commencent, et c’est maintenant  |
+| 2026-11-23 | photo | calendrier-fetes-ouvert | 16 | 4 | 0 | 0 | 0 | 25 | 0 | Ton 24, ton 25 et ton 31 décembre sont vraiment ouverts à la réservation ? |
+| 2026-11-22 | reel | depannage-demandes-viennent-a-toi | 48 | 3 | 0 | 2 | 0 | 10.4 | 0 | Une fuite à 15 h, des voyageurs à 17 h : l’hôte n’a pas le temps de chercher un  |
+| 2026-11-20 | carrousel | superhost-4-criteres | 17 | 4 | 0 | 0 | 0 | 23.5 | 0 | Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il |
+| 2026-11-18 | reel | annecy-hiver-lac-ski | 29 | 3 | 0 | 1 | 0 | 13.8 | 0 | Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare mai |
+| 2026-11-16 | photo | livret-accueil-questions | 21 | 3 | 0 | 0 | 0 | 14.3 | 0 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
+| 2026-11-15 | reel | photographe-etre-trouve-par-ville | 54 | 4 | 0 | 0 | 0 | 7.4 | 0 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
+| 2026-11-13 | carrousel | message-apres-depart | 19 | 3 | 0 | 0 | 0 | 15.8 | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
+| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | 20 | 3 | 0 | 0 | 0 | 15 | 0 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
+| 2026-11-09 | reel | menage-lcd-equipe-fiable | 46 | 3 | 0 | 0 | 0 | 6.5 | 0 | Un hôte change rarement d’équipe de ménage quand elle est fiable. |
+## Facebook
+
+Posts de plus de 7 jours, en moyenne :
+
+- reel (9) : ? vus, 0 réactions, 1.9 visites
+- carrousel (7) : ? vus, 0.6 réactions, 0.9 visites
+- photo (5) : ? vus, 0 réactions, 2.4 visites
+
+| Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 (récent) | reel | menage-trois-logements-samedi | ? | 0 | 1 | ? | ? | ? | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
+| 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | ? | 1 | 0 | ? | ? | ? | 1 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
+| 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | ? | 0 | 0 | ? | ? | ? | 2 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
+| 2026-12-18 (récent) | carrousel | wifi-fetes-connexion | ? | 0 | 0 | ? | ? | ? | 1 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
+| 2026-12-16 | reel | check-in-tardif-plan-b | ? | 0 | 0 | ? | ? | ? | 3 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
+| 2026-12-14 | carrousel | cloture-2026-ranger-papiers | ? | 0 | 0 | ? | ? | ? | 1 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
+| 2026-12-13 | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 1 | Ton logement est à Megève ? La saison de ski commence. |
+| 2026-12-11 | carrousel | pros-offre-gratuit-ou-fondateur | ? | 0 | 0 | ? | ? | ? | 0 | Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant  |
+| 2026-12-09 | reel | reveillon-31-cadrer-soiree | ? | 0 | 0 | ? | ? | ? | 1 | Le 31 décembre, ton logement ne devient pas une salle des fêtes. |
+| 2026-12-07 | photo | photographe-statistiques-fiche | ? | 0 | 0 | ? | ? | ? | 3 | Photographe ou vidéaste : tu sais ce que ta fiche t’apporte vraiment ? |
+| 2026-12-06 | carrousel | linge-draps-impeccables | ? | 0 | 0 | ? | ? | ? | 1 | Le linge, c’est la première chose que ton voyageur touche, et souvent la premièr |
+| 2026-12-02 | reel | lyon-fete-des-lumieres | ? | 0 | 0 | ? | ? | ? | 1 | Ton logement est à Lyon ? La Fête des Lumières a lieu du 5 au 8 décembre. |
+| 2026-11-30 | photo | objets-oublies-procedure | ? | 0 | 0 | ? | ? | ? | 0 | Le chargeur derrière le lit, le doudou dans le canapé, la montre sur la tablette |
+| 2026-11-29 | carrousel | reclamation-voyageur-5-etapes | ? | 1 | 0 | ? | ? | ? | 1 | Un voyageur qui se plaint pendant son séjour, c’est rarement une bonne nouvelle. |
+| 2026-11-27 | reel | menage-planning-automatique | ? | 0 | 0 | ? | ? | ? | 1 | Le planning de la semaine reçu par SMS la veille, puis corrigé deux fois : chaqu |
+| 2026-11-25 | carrousel | colmar-marches-de-noel | ? | 2 | 1 | ? | ? | ? | 2 | Ton logement est à Colmar ? Les marchés de Noël commencent, et c’est maintenant  |
+| 2026-11-23 | photo | calendrier-fetes-ouvert | ? | 0 | 0 | ? | ? | ? | 3 | Ton 24, ton 25 et ton 31 décembre sont vraiment ouverts à la réservation ? |
+| 2026-11-22 | reel | depannage-demandes-viennent-a-toi | ? | 0 | 0 | ? | ? | ? | 2 | Une fuite à 15 h, des voyageurs à 17 h : l’hôte n’a pas le temps de chercher un  |
+| 2026-11-20 | carrousel | superhost-4-criteres | ? | 0 | 0 | ? | ? | ? | 1 | Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il |
+| 2026-11-18 | reel | annecy-hiver-lac-ski | ? | 0 | 0 | ? | ? | ? | 2 | Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare mai |
+| 2026-11-16 | photo | livret-accueil-questions | ? | 0 | 0 | ? | ? | ? | 3 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
+| 2026-11-15 | reel | photographe-etre-trouve-par-ville | ? | 0 | 0 | ? | ? | ? | 3 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
+| 2026-11-13 | carrousel | message-apres-depart | ? | 0 | 0 | ? | ? | ? | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
+| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | ? | 0 | 0 | ? | ? | ? | 3 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
+| 2026-11-09 | reel | menage-lcd-equipe-fiable | ? | 0 | 0 | ? | ? | ? | 3 | Un hôte change rarement d’équipe de ménage quand elle est fiable. |
+## Threads
+
+Posts de plus de 7 jours, en moyenne :
+
+- aucun pour l’instant
+
+| Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 (récent) | photo | threads-test-du-chauffage | 15 | 0 | 0 | ? | 0 | 0 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
+| 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
+| 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
+## LinkedIn
+
+Posts de plus de 7 jours, en moyenne :
+
+- aucun pour l’instant
+
+| Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | ? | 0 | 0 | ? | ? | ? | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
+| 2026-12-23 (récent) | carrousel | linkedin-revenus-transmis-plateformes | ? | 0 | 0 | ? | ? | ? | 0 | Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif d |
+| 2026-12-22 (récent) | carrousel | linkedin-fiche-police-voyageurs-etrangers | ? | 0 | 0 | ? | ? | ? | 1 | Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir  |
+## YouTube
+
+Posts de plus de 7 jours, en moyenne :
+
+- aucun pour l’instant
+
+| Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 (récent) | guide | 100-euros-airbnb | 1 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
+| 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 1 | 0 | 0 | ? | ? | 0 | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
+| 2026-12-22 (récent) | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
+## Pinterest
+
+| Créée | Article | Vues | Enregistrements | Clics | Visites |
+|---|---|---|---|---|---|
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
+| 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
+| 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
+| 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+## D’où viennent les visites (45 jours)
+
+- instagram · autres liens (bio, liens suivis) : 165
+- facebook · autres liens (bio, liens suivis) : 113
+- instagram · messages privés : 87
+- facebook · posts : 39
+- facebook · groupes : 39
+- facebook · messages privés : 7
+- youtube · posts : 4
+- youtube · autres liens (bio, liens suivis) : 3
+- threads · autres liens (bio, liens suivis) : 2
+- pinterest · posts : 1
+- linkedin · posts : 1
