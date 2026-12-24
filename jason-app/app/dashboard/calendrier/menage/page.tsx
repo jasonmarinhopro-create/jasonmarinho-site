@@ -1,3 +1,4 @@
+import { codesHote } from '@/lib/calendar/tokens'
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -32,7 +33,7 @@ export default async function MenagePage() {
   // lisibles via la RLS de l'hôte → service role, filtré explicitement sur
   // cet hôte. Lu en même temps que le reste (24/11/2026 : un aller-retour en moins).
   const db = getServiceClient()
-  const [allSlots, { data: completions }, { data: doneEvents }, { data: prof }, { data: links }, active, { data: logements }] = await Promise.all([
+  const [allSlots, { data: completions }, { data: doneEvents }, codes, { data: links }, active, { data: logements }] = await Promise.all([
     loadHostMenageSlots(supabase, userId, fromDate, toDate),
     supabase.from('menage_completions')
       .select('id, logement_nom, date, cleaner_user_id, photos')
@@ -43,7 +44,7 @@ export default async function MenagePage() {
       .eq('user_id', userId).eq('category', 'menage')
       .gte('date', fromDate).lte('date', toDate)
       .ilike('description', '%[FAIT]%'),
-    supabase.from('profiles').select('ical_token').eq('id', userId).maybeSingle(),
+    codesHote(supabase, userId),
     db.from('menage_links').select('cleaner_user_id, host_token').eq('host_user_id', userId),
     getActiveProperty(),
     supabase.from('logements').select('nom, ical_airbnb, ical_booking, ical_vrbo, ical_autre').eq('user_id', userId),
@@ -53,7 +54,7 @@ export default async function MenagePage() {
   const noms = active.allProperties.map(p => p.nom)
   const slots = allSlots.filter(s => !scope || eventIsFor({ title: s.logementName, logement_id: s.logementId }, scope, noms))
   const connected = (logements ?? []).some(l => (!scope || normNom(l.nom) === normNom(scope.nom)) && (l.ical_airbnb || l.ical_booking || l.ical_vrbo || l.ical_autre))
-  const icalToken = (prof?.ical_token as string | null) ?? null
+  const menageToken = codes.menage
 
   // Noms de qui a validé (service role, filtré sur ces équipes)
   const cleanerIds = Array.from(new Set([
@@ -67,7 +68,7 @@ export default async function MenagePage() {
 
   const teams: HostTeam[] = (links ?? []).map(l => ({
     name: nameOf.get(l.cleaner_user_id) ?? 'Équipe de ménage',
-    active: !!icalToken && l.host_token === icalToken,
+    active: !!menageToken && l.host_token === menageToken,
   }))
 
   const compByKey = new Map((completions ?? []).map(c => [menageKey(c.date, c.logement_nom), c]))
@@ -102,7 +103,7 @@ export default async function MenagePage() {
         connected={connected}
         scopeChip={<LogementChip />}
         teams={teams}
-        icalToken={icalToken}
+        menageToken={menageToken}
         appUrl={process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'}
         today={iso(today)}
       />

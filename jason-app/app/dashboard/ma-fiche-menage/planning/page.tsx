@@ -1,4 +1,5 @@
 import ApercuPro from '@/components/pros/apercu/ApercuPro'
+import { codesMenage } from '@/lib/calendar/tokens'
 import { redirect } from 'next/navigation'
 import { getAuthIdentity } from '@/lib/supabase/auth-user'
 import { createClient } from '@/lib/supabase/server'
@@ -54,10 +55,7 @@ export default async function Page({ searchParams }: { searchParams?: { id?: str
   // Les données des hôtes ne sont PAS lisibles par l'équipe via la RLS :
   // service role, uniquement pour les hôtes dont le lien est valide.
   const hostIds = (links ?? []).map(l => l.host_user_id)
-  const { data: hosts } = hostIds.length
-    ? await db.from('profiles').select('id, ical_token').in('id', hostIds)
-    : { data: [] as Array<{ id: string; ical_token: string | null }> }
-  const tokenByHost = new Map((hosts ?? []).map(h => [h.id, h.ical_token]))
+  const tokenByHost = await codesMenage(db, hostIds)
 
   const clients: PlanningClient[] = (links ?? []).map(l => ({
     linkId: l.id,

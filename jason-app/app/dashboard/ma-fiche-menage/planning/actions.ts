@@ -9,6 +9,7 @@
 // actuel de l'hôte (s'il l'a régénéré, l'accès a expiré), puis que le créneau
 // visé existe bien dans le planning calculé de l'hôte.
 
+import { codesMenage, hoteParCodeMenage } from '@/lib/calendar/tokens'
 import { revalidatePath } from 'next/cache'
 import { randomUUID } from 'node:crypto'
 import { getAuthUser } from '@/lib/supabase/auth-user'
@@ -42,8 +43,12 @@ async function checkLink(hostId: string) {
     .eq('host_user_id', hostId)
     .maybeSingle()
   if (!link) return { error: 'Planning introuvable.' as const }
-  const { data: host } = await db.from('profiles').select('ical_token, full_name').eq('id', hostId).maybeSingle()
-  if (!host?.ical_token || host.ical_token !== link.host_token) {
+  const [{ data: host }, codes] = await Promise.all([
+    db.from('profiles').select('full_name').eq('id', hostId).maybeSingle(),
+    codesMenage(db, [hostId]),
+  ])
+  const code = codes.get(hostId)
+  if (!host || !code || code !== link.host_token) {
     return { error: 'Ce lien de planning a expiré : demande à ton client de t’en renvoyer un.' as const }
   }
   return { user, db, link, host }
@@ -62,7 +67,7 @@ export async function addPlanningLink(input: string, label: string): Promise<{ o
   if (!token) return { error: 'Lien non reconnu. Colle le lien de planning ménage que ton client t’a envoyé.' }
 
   const db = getServiceClient()
-  const { data: host } = await db.from('profiles').select('id, full_name').eq('ical_token', token).maybeSingle()
+  const host = await hoteParCodeMenage(db, token)
   if (!host) return { error: 'Ce lien ne correspond à aucun planning actif. Demande à ton client de t’en renvoyer un.' }
 
   const { error } = await db.from('menage_links').upsert({

@@ -1,3 +1,4 @@
+import { codesHote } from '@/lib/calendar/tokens'
 import { icalOccupationsForMenage } from '@/lib/menage/ical-occupations'
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
@@ -116,7 +117,7 @@ export default async function CalendrierPage() {
     { data: contracts },
     { data: feeds },
     { data: icalEventsRaw },
-    { data: profileData },
+    codes,
     { data: sejoursRaw },
     { data: voyageursRaw },
     { data: logementsRaw },
@@ -149,11 +150,7 @@ export default async function CalendrierPage() {
       .gte('end_date', since)
       .order('id')
       .range(from, to)).then(r => ({ data: r.rows })),
-    supabase
-      .from('profiles')
-      .select('ical_token')
-      .eq('id', userId)
-      .single(),
+    codesHote(supabase, userId),
     supabase
       .from('sejours')
       .select('id, voyageur_id, logement, date_arrivee, date_depart, montant, contrat_statut, contrat_plateforme, voyageurs(prenom, nom, source)')
@@ -360,7 +357,6 @@ export default async function CalendrierPage() {
 
   const menageSlots: MenageSlot[] = mergeAutoAndManual(autoSlots, manualMenageEvents, allLogementSettings)
 
-  const icalToken: string | null = (profileData as any)?.ical_token ?? null
 
   return (
     <>
@@ -385,7 +381,9 @@ export default async function CalendrierPage() {
         quickVoyageurs={(voyageursRaw ?? []).map((v: any) => ({ id: v.id, prenom: v.prenom ?? '', nom: v.nom ?? '', email: v.email ?? null, telephone: v.telephone ?? null }))}
         logementOptions={logementOptions}
         menageSlots={menageSlots}
-        icalToken={icalToken}
+        icalToken={codes.export}
+        icalPartage={codes.partage}
+        menageToken={codes.menage}
         hostName={profile?.full_name ?? null}
         appUrl={process.env.NEXT_PUBLIC_APP_URL ?? ''}
       />

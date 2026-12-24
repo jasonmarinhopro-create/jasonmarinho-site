@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261224_237_lien_menage_separe.sql', what: 'Lien de l’équipe de ménage séparé de l’export du calendrier (noms des voyageurs protégés)', table: 'profiles', column: 'menage_token' },
   { file: '20261224_236_actualites_journal.sql', what: 'Journal de l’hôte : « Ce que tu fais », ville, feuilletons et dates à retenir', table: 'actualites', column: 'action' },
   { file: '20261224_235_pinterest_stats.sql', what: 'Statistiques Pinterest (vues, enregistrements et clics de chaque épingle)', table: 'pinterest_pins', column: 'pin_id' },
   { file: '20261223_233_voyageurs_a_regler.sql', what: 'Mes voyageurs : « C’est fait » et « Je ne peux pas vérifier » dans « À régler », fiche complète (bilan, rappel, fiches réunies)', table: 'voyageurs', column: 'suivi' },

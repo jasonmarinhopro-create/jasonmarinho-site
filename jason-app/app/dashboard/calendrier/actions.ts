@@ -442,7 +442,17 @@ export async function syncIcalFeed(feedId: string) {
 
 // ─── Export iCal (lien public sécurisé par token) ─────────────────────────────
 
+/** Nouveau lien d'export : jamais donné à l'équipe, donc avec les noms */
 export async function generateIcalToken() {
+  return nouveauCode(code => ({ ical_token: code, ical_token_partage: false }))
+}
+
+/** Nouveau lien de l'équipe de ménage : l'export du calendrier ne change pas */
+export async function generateMenageToken() {
+  return nouveauCode(code => ({ menage_token: code }))
+}
+
+async function nouveauCode(champs: (code: string) => Record<string, string | boolean>): Promise<{ token: string } | { error: string }> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Non authentifié' }
@@ -450,7 +460,7 @@ export async function generateIcalToken() {
   const token = crypto.randomUUID()
   const { error } = await supabase
     .from('profiles')
-    .update({ ical_token: token })
+    .update(champs(token))
     .eq('id', user.id)
 
   if (error) return { error: error.message }

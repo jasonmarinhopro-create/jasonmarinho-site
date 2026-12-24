@@ -3,6 +3,7 @@ import 'server-only'
 // ménage, 22/12/2026). Mêmes règles que la page Mes ménages : les liens sont
 // lus avec le client du compte (RLS), les données des hôtes avec le service
 // role, et seulement pour les hôtes dont le lien est encore valable.
+import { codesMenage } from '@/lib/calendar/tokens'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { COLONNES_MANUELS, masquerMenages } from '@/lib/pros/masque'
@@ -45,8 +46,7 @@ export async function loadProWeek(today: string, to: string, opts?: { apercuUser
   const manuels = await manuelsP
   if (error || !links?.length) return { clients: 0, hotes: [], slots: manuels.sort(parDate) }
   const db = getServiceClient()
-  const { data: hosts } = await db.from('profiles').select('id, ical_token').in('id', links.map(l => l.host_user_id))
-  const tokens = new Map((hosts ?? []).map(h => [h.id, h.ical_token]))
+  const tokens = await codesMenage(db, links.map(l => l.host_user_id))
   const valide = (l: { host_user_id: string; host_token: string }) => !!tokens.get(l.host_user_id) && tokens.get(l.host_user_id) === l.host_token
   // Vue admin : les liens valables d'abord, pour que « Hôte 1 » soit le même partout
   const active = links.filter(valide)

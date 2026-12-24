@@ -3,7 +3,7 @@ title: "Le planning ménage et ton équipe"
 excerpt: "Les ménages calculés tout seuls, le lien à envoyer à ton équipe, les photos de fin de ménage."
 order: 1
 relatedPages: [/dashboard/calendrier/menage]
-updatedAt: "2026-09-27"
+updatedAt: "2026-12-24"
 ---
 
 ## Les ménages se planifient tout seuls
@@ -29,7 +29,7 @@ Aucun compte n'est partagé. Le lien ne montre que les ménages : logement, adre
 
 ## Couper l'accès
 
-Régénère le lien : l'ancien cesse de fonctionner et l'équipe voit « Lien expiré ». Envoie le nouveau à qui doit le garder.
+Dans **Calendrier → Ménage**, clique sur **Créer un nouveau lien** : l'ancien ne montre plus tes ménages et l'équipe voit « Lien expiré ». Envoie le nouveau à qui doit le garder. Le lien de ton calendrier personnel ne change pas.
 
 ## Marquer un ménage fait toi-même
 

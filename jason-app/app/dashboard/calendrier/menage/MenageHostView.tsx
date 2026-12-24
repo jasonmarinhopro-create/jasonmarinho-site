@@ -3,9 +3,10 @@
 import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { Broom, Camera, Check, Copy, FilePdf, Lightning, LinkSimple, MapPin, Warning } from '@phosphor-icons/react/dist/ssr'
+import { useConfirm } from '@/components/ui/ConfirmDialog'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { CANAL_CSS } from '../cal-css'
-import { setMenageDone, generateIcalToken } from '../actions'
+import { setMenageDone, generateMenageToken } from '../actions'
 
 export type HostMenageSlot = {
   id: string
@@ -39,7 +40,7 @@ function dayLabel(date: string, today: string) {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
-export default function MenageHostView({ slots, scopeNom, connected, scopeChip, teams, icalToken, appUrl, today }: {
+export default function MenageHostView({ slots, scopeNom, connected, scopeChip, teams, menageToken, appUrl, today }: {
   slots: HostMenageSlot[]
   /** Logement choisi dans le menu, null = tous */
   scopeNom: string | null
@@ -47,16 +48,18 @@ export default function MenageHostView({ slots, scopeNom, connected, scopeChip, 
   connected: boolean
   scopeChip: React.ReactNode
   teams: HostTeam[]
-  icalToken: string | null
+  /** Code du lien de l'équipe (pas celui de l'export du calendrier) */
+  menageToken: string | null
   appUrl: string
   today: string
 }) {
   // État « fait » optimiste (coché par l'hôte), rollback si erreur serveur.
   const [overrides, setOverrides] = useState<Record<string, boolean>>({})
-  const [token, setToken] = useState(icalToken)
+  const [token, setToken] = useState(menageToken)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
   const [, startTransition] = useTransition()
+  const { confirm, dialog } = useConfirm()
 
   const isDone = (s: HostMenageSlot) => overrides[s.id] ?? !!s.done
 
@@ -103,10 +106,11 @@ export default function MenageHostView({ slots, scopeNom, connected, scopeChip, 
     } catch { /* presse-papiers indisponible */ }
   }
 
-  function generate() {
+  async function generate() {
     setError('')
+    if (token && !(await confirm({ message: "L'ancien lien ne montrera plus tes ménages. Pense à envoyer le nouveau à ton équipe. En créer un nouveau ?", confirmLabel: 'Créer un nouveau lien' }))) return
     startTransition(async () => {
-      const res = await generateIcalToken()
+      const res = await generateMenageToken()
       if ('token' in res && res.token) setToken(res.token)
       else setError(('error' in res && res.error) || 'Impossible de générer le lien')
     })
@@ -114,6 +118,7 @@ export default function MenageHostView({ slots, scopeNom, connected, scopeChip, 
 
   return (
     <div className="jc-vars mh">
+      {dialog}
       <InlineStyle css={CANAL_CSS + CSS} />
       <section className="jm-block">
         {scopeChip && <div className="mh-chip">{scopeChip}</div>}
@@ -134,6 +139,7 @@ export default function MenageHostView({ slots, scopeNom, connected, scopeChip, 
             ? "Envoie ce lien à ton équipe : elle l'ajoute à son agenda, ou le colle dans son espace Guidhôte gratuit pour marquer «\u00a0terminé\u00a0» et t'envoyer les photos."
             : "Chaque ménage s'ajoute tout seul après un départ. Un lien privé suffit à ton équipe pour suivre le planning."}
           {scopeNom && shareUrl && ' Ce lien contient tous tes logements, pas seulement celui affiché.'}
+          {shareUrl && <> <button type="button" className="mh-new" onClick={generate}>Créer un nouveau lien</button></>}
         </p>
         {error && <p className="jc-err" role="alert" style={{ marginTop: 10 }}>{error}</p>}
       </section>
@@ -194,6 +200,7 @@ const CSS = `
 .mh-top em{font-style:italic;color:var(--accent-text)}
 .mh-acts{display:flex;gap:8px;flex-wrap:wrap}
 .mh-sub{margin:10px 0 0;color:var(--text-2);max-width:820px}.mh-sub b{color:var(--text);font-weight:600}
+.mh-new{border:none;background:none;padding:0;font:inherit;color:var(--accent-text);text-decoration:underline;cursor:pointer}
 .mh-day{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line-soft)}
 .mh-day:first-child{border-top:none;padding-top:0}.mh-day:last-child{padding-bottom:0}
 .mh-row{display:grid;grid-template-columns:104px minmax(0,1.2fr) minmax(0,1.1fr) minmax(130px,230px);gap:6px 16px;align-items:center;padding:8px 0}

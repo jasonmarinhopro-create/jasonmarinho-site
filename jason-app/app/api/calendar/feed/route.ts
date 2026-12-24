@@ -1,8 +1,9 @@
 import { syncUserFeedsQuick } from '@/lib/ical/background'
-import { createClient } from '@supabase/supabase-js'
+import { getServiceClient } from '@/lib/supabase/service'
 import { NextRequest } from 'next/server'
 import { isBlockedIcalEvent } from '@/lib/ical/blocked'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { hoteParCodeExport, titreExport } from '@/lib/calendar/tokens'
 
 function p2(n: number) { return String(n).padStart(2, '0') }
 function icalDate(s: string) { return s.replace(/-/g, '') }
@@ -31,20 +32,18 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token')
   if (!token) return new Response('Token requis', { status: 400 })
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  )
+  // Lecture sans cache (timedFetch) : avant le 24/12/2026, Next resservait
+  // l'ancienne réponse, même après la création d'un nouveau lien.
+  const supabase = getServiceClient()
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('id, full_name')
-    .eq('ical_token', token)
-    .single()
+  const profile = await hoteParCodeExport(supabase, token)
 
   if (!profile) return new Response('Token invalide', { status: 401 })
 
   const uid = profile.id
+  // Ancien code commun avec le lien de l'équipe de ménage : dates et logements
+  // seulement (pas de nom, de description ni de diagnostic)
+  const sansNoms = profile.partage
   // Resynchro Airbnb/Booking si > 1 h, à chaque lecture par l'agenda abonné
   // (plafonné à ~9 s). Voir lib/ical/background.ts.
   await syncUserFeedsQuick(supabase, uid)
@@ -89,7 +88,7 @@ export async function GET(req: NextRequest) {
   //   feed associé, titre brut) pour diagnostiquer un jour bloqué/libre incorrect.
   // Le token est requis donc seul le propriétaire peut consulter.
   const debugMode = req.nextUrl.searchParams.get('debug')
-  if (debugMode === '1' || debugMode === 'full') {
+  if (!sansNoms && (debugMode === '1' || debugMode === 'full')) {
     const fullEventsBase = (icalEvents ?? []).map((e: any) => {
       const feed = (icalFeeds ?? []).find((f: any) => f.id === e.feed_id) as any
       return {
@@ -105,7 +104,7 @@ export async function GET(req: NextRequest) {
     })
     return Response.json({
       user_id: uid,
-      user_name: (profile as any).full_name ?? null,
+      user_name: profile.full_name ?? null,
       counts: {
         contracts_total: contracts?.length ?? 0,
         contracts_actifs: activeContracts.length,
@@ -211,7 +210,7 @@ export async function GET(req: NextRequest) {
     lines.push(`DTSTART;VALUE=DATE:${icalDate((s as any).date_arrivee)}`)
     // date_depart est déjà la date de check-out → exclusive, pas de +1
     lines.push(`DTEND;VALUE=DATE:${icalDate((s as any).date_depart)}`)
-    lines.push(fold(`SUMMARY:Séjour · ${esc(voyageurLabel)} · ${esc(logement)}`))
+    lines.push(fold(`SUMMARY:${esc(titreExport({ voyageur: `Séjour · ${voyageurLabel}`, logement, sansNoms }))}`))
     lines.push('END:VEVENT')
   }
 
@@ -241,8 +240,8 @@ export async function GET(req: NextRequest) {
       lines.push(`DTEND;VALUE=DATE:${nextDay(e.end_date ?? e.start_date)}`)
     }
     const resa = resas.get(e.id)
-    lines.push(fold(`SUMMARY:${esc(resa ? [resa.label, resa.logementName].filter(Boolean).join(' · ') : e.title)}`))
-    if (e.description) lines.push(fold(`DESCRIPTION:${esc(e.description)}`))
+    lines.push(fold(`SUMMARY:${esc(resa ? titreExport({ voyageur: resa.label, plateforme: resa.platform, logement: resa.logementName, sansNoms }) : sansNoms ? 'Indisponible' : e.title)}`))
+    if (e.description && !sansNoms) lines.push(fold(`DESCRIPTION:${esc(e.description)}`))
     lines.push('END:VEVENT')
   }
 

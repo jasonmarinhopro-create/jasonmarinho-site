@@ -1,8 +1,8 @@
 /**
  * Flux iCal dédié à la femme de ménage.
  *
- * Réutilise le `ical_token` de l'hôte (le même que le calendrier perso) pour
- * éviter une 2e table de tokens. La femme de ménage s'abonne à cette URL
+ * Code à part (`profiles.menage_token`) : il n'ouvre pas l'export du calendrier
+ * de l'hôte (lib/calendar/tokens.ts). La femme de ménage s'abonne à cette URL
  * depuis son téléphone (Apple Calendar, Google Cal) et reçoit uniquement
  * les créneaux ménage — pas les noms de voyageurs ni les détails financiers.
  *
@@ -13,9 +13,10 @@
  *   - 6 mois glissants seulement (pas d'historique pollué)
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { getServiceClient } from '@/lib/supabase/service'
 import { NextRequest } from 'next/server'
 import { loadHostMenageSlots } from '@/lib/menage/host-slots'
+import { hoteParCodeMenage } from '@/lib/calendar/tokens'
 import { syncUserFeedsQuick } from '@/lib/ical/background'
 
 function p2(n: number) { return String(n).padStart(2, '0') }
@@ -46,16 +47,11 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token')
   if (!token) return new Response('Token requis', { status: 400 })
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  )
+  // Lecture sans cache (timedFetch) : avant le 24/12/2026, Next resservait
+  // l'ancienne réponse, même après la création d'un nouveau lien.
+  const supabase = getServiceClient()
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('id, full_name')
-    .eq('ical_token', token)
-    .single()
+  const profile = await hoteParCodeMenage(supabase, token)
 
   if (!profile) return new Response('Token invalide', { status: 401 })
 

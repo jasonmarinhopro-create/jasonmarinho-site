@@ -6,7 +6,7 @@ import {
   Copy, Check, ArrowSquareOut, Printer, MapPin, PencilSimple, Plus, Trash, FloppyDisk,
 } from '@phosphor-icons/react/dist/ssr'
 import type { MenageSlot } from './page'
-import { upsertMenageEvent, deleteMenageEvent, generateIcalToken } from './actions'
+import { upsertMenageEvent, deleteMenageEvent, generateMenageToken } from './actions'
 import { CalendarInput, TimePickerInput } from '@/components/ui/CalendarInput'
 
 type Props = {
@@ -21,7 +21,7 @@ type Props = {
    *  les valeurs par défaut" (heure, forfait, notes) sur la fiche. */
   logementIdByName?: Record<string, string>
   appUrl: string
-  icalToken: string | null
+  menageToken: string | null
   hostName: string | null
   onClose: () => void
   /** Callback pour rafraîchir la liste après création/édition/suppression. */
@@ -647,7 +647,7 @@ function buildPrintHtml(slots: MenageSlot[], doneIds: Set<string>, periodLabel: 
 </html>`
 }
 
-export default function MenageExportModal({ slots: allSlots, doneIds, logementNames, scopeNom, logementIdByName, appUrl, icalToken, hostName, onClose, onSlotsChanged }: Props) {
+export default function MenageExportModal({ slots: allSlots, doneIds, logementNames, scopeNom, logementIdByName, appUrl, menageToken, hostName, onClose, onSlotsChanged }: Props) {
   const [period, setPeriod] = useState<Period>('week')
   const [copied, setCopied] = useState(false)
 
@@ -670,7 +670,7 @@ export default function MenageExportModal({ slots: allSlots, doneIds, logementNa
   const whatsAppMsg = useMemo(() => buildWhatsAppMessage(slots, label), [slots, label])
   // Le token peut ne pas exister encore (nouvel hôte arrivé depuis la
   // checklist de l'accueil) : on permet de le générer ici même.
-  const [token, setToken] = useState<string | null>(icalToken)
+  const [token, setToken] = useState<string | null>(menageToken)
   const [linkCopied, setLinkCopied] = useState(false)
   const [genError, setGenError] = useState<string | null>(null)
   const cleanerIcalUrl = token
@@ -678,7 +678,7 @@ export default function MenageExportModal({ slots: allSlots, doneIds, logementNa
     : null
   async function handleGenerateLink() {
     setGenError(null)
-    const res = await generateIcalToken()
+    const res = await generateMenageToken()
     if ('token' in res && res.token) setToken(res.token)
     else setGenError(('error' in res && res.error) || 'Impossible de générer le lien')
   }

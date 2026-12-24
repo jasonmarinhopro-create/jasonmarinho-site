@@ -3,7 +3,7 @@ title: "Voir ton calendrier dans Google Agenda, Apple ou Outlook"
 excerpt: "Un lien d'abonnement pour retrouver tes réservations et rendez-vous dans ton agenda."
 order: 6
 relatedPages: [/dashboard/calendrier]
-updatedAt: "2026-09-27"
+updatedAt: "2026-12-24"
 ---
 
 ## Récupérer ton lien
@@ -27,6 +27,10 @@ N'envoie pas ce lien à ton équipe : il contient toutes tes réservations. Util
 ## Le lien a fuité ?
 
 Clique sur **Créer un nouveau lien** au même endroit : l'ancien lien cesse de fonctionner. Colle le nouveau dans tes agendas.
+
+## Les noms des voyageurs ont disparu de ton agenda ?
+
+Avant le 24 décembre 2026, ce lien et celui de ton équipe de ménage utilisaient le même code. Pour protéger tes voyageurs, les anciens liens ne montrent plus que les dates et les logements. Clique sur **Créer un nouveau lien**, puis colle-le à la place de l'ancien dans **tous** les outils où tu l'avais mis : les noms reviennent, et ton équipe n'y a pas accès.
 
 ## Ce qui n'y figure pas
 

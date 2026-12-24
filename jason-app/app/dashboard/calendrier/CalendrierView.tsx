@@ -56,6 +56,9 @@ interface Props {
   logementOptions: LogementOption[]
   menageSlots: MenageSlot[]
   icalToken: string | null
+  /** Ancien code commun avec l'équipe de ménage : export sans noms */
+  icalPartage: boolean
+  menageToken: string | null
   hostName: string | null
   appUrl: string
   /** Aujourd'hui à Paris, calculé côté serveur */
@@ -87,7 +90,7 @@ let formId = 0
 export default function CalendrierView({
   scope, multi, scopeChip,
   events: initialEvents, contractEvents, icalFeeds, icalEvents, icalStays, sejourEvents: initialSejours,
-  voyageurOptions, quickVoyageurs, logementOptions, menageSlots, icalToken, hostName, appUrl, today,
+  voyageurOptions, quickVoyageurs, logementOptions, menageSlots, icalToken, icalPartage, menageToken, hostName, appUrl, today,
 }: Props) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -141,6 +144,7 @@ export default function CalendrierView({
   const [syncing, setSyncing] = useState(false)
   const [syncMsg, setSyncMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [token, setToken] = useState(icalToken)
+  const [partage, setPartage] = useState(icalPartage)
   const [copied, setCopied] = useState(false)
   const [menageOpen, setMenageOpen] = useState(false)
   const [resaModal, setResaModal] = useState<{ logementNom?: string; dateArrivee?: string; dateDepart?: string; platform?: 'airbnb' | 'booking' | 'vrbo' } | null>(null)
@@ -546,7 +550,7 @@ export default function CalendrierView({
     if (token && !(await confirm({ message: "L'ancien lien ne marchera plus partout où tu l'as collé. En créer un nouveau ?", confirmLabel: 'Créer un nouveau lien' }))) return
     startT(async () => {
       const r = await generateIcalToken()
-      if ('token' in r && r.token) setToken(r.token)
+      if ('token' in r && r.token) { setToken(r.token); setPartage(false) }
       else setError("Le lien n'a pas pu être créé. Réessaie.")
     })
   }
@@ -716,6 +720,7 @@ export default function CalendrierView({
                 {token ? <>
                   <input className="jc-in" readOnly value={exportUrl} onFocus={e => e.target.select()} aria-label="Lien de ton calendrier" style={{ fontSize: 13 }} />
                   <button type="button" className="jc-cta g" onClick={async () => { try { await navigator.clipboard.writeText(exportUrl); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* presse-papiers indisponible */ } }}>{copied ? <><Check size={14} weight="bold" />Copié</> : <><Copy size={14} weight="bold" />Copier le lien</>}</button>
+                  {partage && <small>Ce lien ouvrait aussi le planning de ton équipe de ménage. Pour protéger tes voyageurs, il montre les dates et les logements, sans les noms. Pour les retrouver dans ton agenda, crée un nouveau lien et colle-le à la place de l&apos;ancien.</small>}
                   <button type="button" className="jc-lnk" disabled={pending} onClick={newToken}>Créer un nouveau lien</button>
                 </> : <button type="button" className="jc-cta g" disabled={pending} onClick={newToken}>{pending ? 'Création…' : 'Créer le lien'}</button>}
               </div>
@@ -784,7 +789,7 @@ export default function CalendrierView({
           slots={menageSlots} doneIds={new Set(menageSlots.filter(isDone).map(m => m.id))}
           logementNames={[...(scope ? [scope.nom] : []), ...noms.filter(n => n && normNom(n) !== normNom(scope?.nom))]} scopeNom={scope?.nom ?? null}
           logementIdByName={Object.fromEntries(logementOptions.filter(l => l.nom).map(l => [l.nom, l.id]))}
-          appUrl={appUrl} icalToken={token} hostName={hostName} onClose={() => setMenageOpen(false)} onSlotsChanged={() => router.refresh()}
+          appUrl={appUrl} menageToken={menageToken} hostName={hostName} onClose={() => setMenageOpen(false)} onSlotsChanged={() => router.refresh()}
         />
       )}
     </div>

@@ -222,6 +222,10 @@ Constat (base, comptes admin exclus) : 6 inscrits sur 63 avec un logement, parco
 - **Restent sur tous les logements, exprès** : lien de l'équipe de ménage, export du calendrier, notifications (le nom du logement y est écrit) ; l'objectif annuel de l'accueil est masqué quand un logement est choisi.
 - `calendar_events.logement_id` est rempli pour les nouveaux ménages, RDV et tâches ; les anciens sont reconnus par leur titre.
 
+### Deux codes de lien séparés (24/12/2026)
+
+`profiles.menage_token` ouvre le planning de l'équipe, `profiles.ical_token` l'export du calendrier (migration 237, lectures dans `lib/calendar/tokens.ts`, jamais en direct). Avant, un seul code ouvrait les deux et l'équipe pouvait lire les noms des voyageurs. **Les 75 comptes d'avant gardent leur code des deux côtés** (`ical_token_partage = true`) : l'export reste ouvert, pour ne pas débloquer des dates sur Airbnb ou Booking, mais sans noms, descriptions ni `?debug`. `generateIcalToken` remet `ical_token_partage` à false. Ne jamais remettre les noms sur un code partagé. Les deux routes passent par `getServiceClient()` : avec un `createClient` direct, Next gardait les lectures jusqu'au déploiement suivant et un lien annulé restait ouvert.
+
 ### Beaucoup de logements : Planning, Aujourd'hui, recherche (étape 2)
 
 Principe : chaque outil apparaît au nombre de logements où il sert, jamais avant (seuils dans `lib/logements/liste.ts`).
