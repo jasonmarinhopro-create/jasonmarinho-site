@@ -170,13 +170,24 @@ export async function publishToLinkedIn(organizationId: string, token: string, c
 }
 
 /** J'aime et commentaires d'un post. */
-export async function getLinkedInPostStats(postUrn: string, token: string): Promise<{ likeCount: number; commentCount: number }> {
+/** Statistiques d'un post de la page (organizationalEntityShareStatistics) : affichages, personnes, clics, partages. */
+export function shareStatsPath(postUrn: string, orgId: string): string {
+  const champ = postUrn.startsWith('urn:li:ugcPost:') ? 'ugcPosts' : 'shares'
+  return `/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity=${encodeURIComponent(`urn:li:organization:${orgId}`)}&${champ}=List(${encodeURIComponent(postUrn)})`
+}
+
+export async function getLinkedInPostStats(postUrn: string, token: string, orgId?: string): Promise<{ likeCount: number; commentCount: number; viewCount?: number; reachCount?: number; shareCount?: number }> {
+  let t: { impressionCount?: number; uniqueImpressionsCount?: number; shareCount?: number } | undefined
+  if (orgId) {
+    try { t = ((await (await api(token, shareStatsPath(postUrn, orgId))).json()) as { elements?: Array<{ totalShareStatistics?: typeof t }> }).elements?.[0]?.totalShareStatistics } catch { /* mesure refusée : j'aime et commentaires seulement */ }
+  }
   const json = await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}`)).json() as {
     likesSummary?: { totalLikes?: number }; commentsSummary?: { aggregatedTotalComments?: number; totalFirstLevelComments?: number }
   }
   return {
     likeCount: json.likesSummary?.totalLikes ?? 0,
     commentCount: json.commentsSummary?.aggregatedTotalComments ?? json.commentsSummary?.totalFirstLevelComments ?? 0,
+    viewCount: t?.impressionCount, reachCount: t?.uniqueImpressionsCount, shareCount: t?.shareCount,
   }
 }
 

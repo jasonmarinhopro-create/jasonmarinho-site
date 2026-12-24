@@ -87,7 +87,7 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"
@@ -139,7 +139,7 @@ jobs:
               git commit --no-edit
             fi
             # On ne publie que des fichiers d'article, comme plus haut
-            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|img/partage/blog--|img/blog/|data/blog-covers\.json$|data/actualites-queue/|data/social-queue/|data/youtube/|data/social/rapports/|data/social/APPRENTISSAGES\.md$)' || true)
+            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|img/partage/blog--|img/blog/|data/blog-covers\.json$|data/actualites-queue/|data/social-queue/|data/youtube/|data/social/rapports/|data/social/APPRENTISSAGES\.md$|data/social/EXPERIENCES\.md$)' || true)
             if [ -n "$BAD" ]; then
               echo "::error::Hors périmètre après fusion : $BAD"
               exit 1
@@ -165,7 +165,7 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"

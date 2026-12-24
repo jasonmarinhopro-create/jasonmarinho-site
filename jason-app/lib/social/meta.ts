@@ -465,6 +465,21 @@ export async function sendPrivateReply(
 export interface PostInsights {
   likeCount: number
   commentCount: number
+  /** Absents si le réseau ne les donne pas (jamais zéro à la place). */
+  viewCount?: number
+  reachCount?: number
+  saveCount?: number
+  shareCount?: number
+}
+
+/** Mesures d'un /insights : { name, values: [{ value }] } ou { name, total_value }. */
+export function insightValues(json: { data?: Array<{ name: string; values?: Array<{ value?: unknown }>; total_value?: { value?: unknown } }> }): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const d of json.data ?? []) {
+    const v = d.total_value?.value ?? d.values?.[0]?.value
+    if (typeof v === 'number') out[d.name] = v
+  }
+  return out
 }
 
 export async function getFacebookPostInsights(postId: string, pageAccessToken: string): Promise<PostInsights> {
@@ -483,9 +498,13 @@ export async function getInstagramMediaInsights(mediaId: string, pageAccessToken
     access_token: pageAccessToken,
     fields: 'like_count,comments_count',
   })
+  // Portée (24/12/2026) : permission instagram_manage_insights ; refus sans gravité
+  let m: Record<string, number> = {}
+  try { m = insightValues(await graphFetch(`/${mediaId}/insights`, { access_token: pageAccessToken, metric: 'reach,views,saved,shares' })) } catch { /* post trop récent ou mesure refusée */ }
   return {
     likeCount: json.like_count ?? 0,
     commentCount: json.comments_count ?? 0,
+    viewCount: m.views, reachCount: m.reach, saveCount: m.saved, shareCount: m.shares,
   }
 }
 

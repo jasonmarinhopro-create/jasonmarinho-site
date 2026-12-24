@@ -146,6 +146,7 @@ jobs:
           BRANCH="${GITHUB_REF_NAME}"
           # Seulement ce que le workflow écrit : historique et refus (jamais les consignes)
           mkdir -p /tmp/save/social && cp data/social/historique.md /tmp/save/social/ 2>/dev/null || true
+          cp data/social/mesures.md /tmp/save/social/ 2>/dev/null || true
           cp data/social/commentaires.enc /tmp/save/social/ 2>/dev/null || true
           cp data/social/photos-utilisees.json /tmp/save/social/ 2>/dev/null || true
           [ -d data/social/refusees ] && cp -r data/social/refusees /tmp/save/social/ || true
@@ -164,6 +165,7 @@ jobs:
             mkdir -p data/social && cp -r /tmp/save/social/. data/social/
             xargs -r rm -f < /tmp/traitees.txt
             git add -A data/social-queue/ data/social/historique.md
+            [ -f data/social/mesures.md ] && git add data/social/mesures.md
             [ -d data/social/refusees ] && git add -A data/social/refusees
             [ -f data/social/commentaires.enc ] && git add data/social/commentaires.enc
             [ -f data/social/photos-utilisees.json ] && git add data/social/photos-utilisees.json

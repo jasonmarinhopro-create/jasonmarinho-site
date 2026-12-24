@@ -13,6 +13,7 @@
 //   node scripts/social/publish-queue.mjs demandes   stories de demande (passage horaire)
 //   node scripts/social/publish-queue.mjs historique  historique seul
 
+import { mesures } from './mesures.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +25,7 @@ import { regrouper, demandeStories, aAnnoncer, DEMANDES_FENETRE_H, DEMANDES_PAR_
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const QUEUE = path.join(ROOT, 'data/social-queue')
+const MESURES = path.join(ROOT, 'data/social/mesures.md')
 const HISTO = path.join(ROOT, 'data/social/historique.md')
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -265,6 +267,27 @@ async function dispatchNow() {
 }
 
 /** Historique lu par la routine : anti-doublon des sujets et chiffres du rapport. */
+/** Visites venues des réseaux, par pages de 1 000 (limite de Supabase). */
+async function toutesVisites(depuis) {
+  const out = []
+  for (let i = 0; i < 20; i++) {
+    const r = await rest(`site_visits?select=utm_source,utm_medium,utm_campaign&utm_source=in.(facebook,instagram,threads,linkedin,youtube,pinterest)&created_at=gte.${depuis}&order=id&limit=1000&offset=${i * 1000}`)
+    out.push(...r)
+    if (r.length < 1000) break
+  }
+  return out
+}
+
+async function writeMesures() {
+  const depuis = new Date(Date.now() - 45 * 86400000).toISOString()
+  const [posts, visites, epingles] = await Promise.all([
+    rest(`social_posts?select=body,media_urls,scheduled_at,social_post_targets(platform,status,published_at,like_count,comment_count,view_count,reach_count,save_count,share_count)&scheduled_at=gte.${depuis}&order=scheduled_at.desc&limit=300`),
+    toutesVisites(depuis),
+    rest('pinterest_pins?select=slug,vues,enregistrements,clics,clics_site,cree_le&order=vues.desc&limit=200').catch(() => []),
+  ])
+  fs.writeFileSync(MESURES, mesures({ posts, visites, epingles, maintenant: new Date() }))
+}
+
 async function writeHistory() {
   const posts = await rest('social_posts?select=id,body,platforms,media_urls,scheduled_at,status,created_at,social_post_targets(platform,status,like_count,comment_count,published_at,error)&order=created_at.desc&limit=120')
   const comments = await rest('social_comments?select=reply_status,created_at&created_at=gte.' + new Date(Date.now() - 30 * 86400000).toISOString()).catch(() => [])
@@ -291,6 +314,8 @@ ${lines.join('\n') || '- (aucune publication)'}
 `
   fs.mkdirSync(path.dirname(HISTO), { recursive: true })
   fs.writeFileSync(HISTO, md)
+  // Mesures pour apprendre (24/12/2026) : un échec garde le fichier précédent
+  await writeMesures().catch(err => { console.log(`::warning title=Mesures non mises à jour::${err.message.slice(0, 160)}`) })
 }
 
 if (!URL_ || !KEY) { console.log('::error::NEXT_PUBLIC_SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY manquant'); process.exit(1) }

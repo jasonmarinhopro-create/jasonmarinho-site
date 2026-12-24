@@ -7,7 +7,7 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
 import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, commentOnLinkedInPost } from '@/lib/social/linkedin'
 export { isAccountFor }
-import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
+import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, type PostInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
 import { sendToMakeYouTube, getYouTubeStats, isYouTubeId } from '@/lib/social/youtube'
 import { logger } from '@/lib/logger'
@@ -302,16 +302,17 @@ async function refreshTargetStats(
       : target.platform === 'instagram'
         ? await getInstagramMediaInsights(target.external_post_id, accessToken)
         : target.platform === 'linkedin'
-          ? await getLinkedInPostStats(target.external_post_id, accessToken)
+          ? await getLinkedInPostStats(target.external_post_id, accessToken, account.external_account_id)
           : target.platform === 'threads'
             ? await getThreadsPostStats(target.external_post_id, accessToken)
             : null
     if (!insights) return false
-    await db.from('social_post_targets').update({
-      like_count: insights.likeCount,
-      comment_count: insights.commentCount,
-      stats_updated_at: new Date().toISOString(),
-    }).eq('id', target.id)
+    const base = { like_count: insights.likeCount, comment_count: insights.commentCount, stats_updated_at: new Date().toISOString() }
+    const x = insights as PostInsights
+    const portee = Object.fromEntries(Object.entries({ view_count: x.viewCount, reach_count: x.reachCount, save_count: x.saveCount, share_count: x.shareCount }).filter(([, v]) => typeof v === 'number'))
+    const { error } = await db.from('social_post_targets').update({ ...base, ...portee }).eq('id', target.id)
+    // Colonnes de portée absentes (migration 238) : l'essentiel est gardé
+    if (error) await db.from('social_post_targets').update(base).eq('id', target.id)
     return true
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)

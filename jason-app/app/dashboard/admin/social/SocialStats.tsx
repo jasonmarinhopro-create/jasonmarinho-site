@@ -47,7 +47,8 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
       const c = list.reduce((k, x) => k + (x.t.comment_count ?? 0), 0)
       const failed = fail.filter(x => x.t.platform === n).length
       const best = [...list].sort((a, b) => eng(b.t) - eng(a.t))[0]
-      return { n, posts: list.length, likes: l, comments: c, per: list.length ? Math.round(((l + c) / list.length) * 10) / 10 : 0, failed, best: best && eng(best.t) > 0 ? best : null }
+      const vues = list.reduce((k, x) => k + (x.t.view_count ?? 0), 0)
+      return { n, vues: list.some(x => typeof x.t.view_count === 'number') ? vues : null, posts: list.length, likes: l, comments: c, per: list.length ? Math.round(((l + c) / list.length) * 10) / 10 : 0, failed, best: best && eng(best.t) > 0 ? best : null }
     })
     const monday = mondayOf(new Date())
     const weeks = Array.from({ length: WEEK_COUNT }, (_, i) => {
@@ -103,7 +104,9 @@ export default function SocialStats({ posts, onRefreshAll, refreshing, net }: {
                 <div><b>{b.posts}</b><span>posts</span></div>
                 <div><b>{b.likes}</b><span>j’aime</span></div>
                 <div><b>{b.comments}</b><span>comm.</span></div>
-                <div><b>{b.per.toLocaleString('fr-FR')}</b><span>par post</span></div>
+                {b.vues !== null
+                  ? <div><b>{b.vues.toLocaleString('fr-FR')}</b><span>vues</span></div>
+                  : <div><b>{b.per.toLocaleString('fr-FR')}</b><span>réactions par post</span></div>}
               </div>
               {b.best ? (
                 <div className="ss-best">

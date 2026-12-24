@@ -120,11 +120,11 @@ export async function publishToThreads(userId: string, token: string, content: {
 }
 
 /** J'aime et réponses d'un post. */
-export async function getThreadsPostStats(mediaId: string, token: string): Promise<{ likeCount: number; commentCount: number }> {
+export async function getThreadsPostStats(mediaId: string, token: string): Promise<{ likeCount: number; commentCount: number; viewCount?: number; shareCount?: number }> {
   const r = await call<{ data?: Array<{ name: string; values?: Array<{ value: number }>; total_value?: { value: number } }> }>(
-    `${API}/${mediaId}/insights?${new URLSearchParams({ metric: 'likes,replies', access_token: token })}`)
+    `${API}/${mediaId}/insights?${new URLSearchParams({ metric: 'views,likes,replies,reposts,quotes', access_token: token })}`)
   const v = (n: string) => { const m = r.data?.find(d => d.name === n); return Number(m?.values?.[0]?.value ?? m?.total_value?.value ?? 0) }
-  return { likeCount: v('likes'), commentCount: v('replies') }
+  return { likeCount: v('likes'), commentCount: v('replies'), viewCount: r.data?.some(d => d.name === 'views') ? v('views') : undefined, shareCount: v('reposts') + v('quotes') }
 }
 
 export interface ThreadsReply { commentId: string; parentId: string | null; text: string; authorId: string | null; authorName: string | null; createdAt: string | null }

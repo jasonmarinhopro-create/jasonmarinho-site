@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261224_238_social_portee.sql', what: 'Portée, enregistrements et partages des publications', table: 'social_post_targets', column: 'reach_count' },
   { file: '20261224_237_lien_menage_separe.sql', what: 'Lien de l’équipe de ménage séparé de l’export du calendrier (noms des voyageurs protégés)', table: 'profiles', column: 'menage_token' },
   { file: '20261224_236_actualites_journal.sql', what: 'Journal de l’hôte : « Ce que tu fais », ville, feuilletons et dates à retenir', table: 'actualites', column: 'action' },
   { file: '20261224_235_pinterest_stats.sql', what: 'Statistiques Pinterest (vues, enregistrements et clics de chaque épingle)', table: 'pinterest_pins', column: 'pin_id' },
