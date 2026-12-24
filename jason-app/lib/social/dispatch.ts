@@ -270,6 +270,9 @@ export async function dispatchDuePosts(): Promise<{ processed: number; remaining
 
 // Rafraîchit un seul target publié depuis l'API Meta. Partagé par
 // refreshPostStats (un post) et refreshAllStats (tous les posts).
+/** Raison d'un refus, sans identifiant (le journal du workflow est public). */
+const sansUrn = (m: string) => m.replace(/urn(:|%3A)[^\s"&)]+/g, 'urn').replace(/\d{8,}/g, '…')
+
 async function refreshTargetStats(
   db: ReturnType<typeof serviceClient>,
   target: { id: string; platform: string; external_post_id: string | null },
@@ -311,7 +314,7 @@ async function refreshTargetStats(
     const base = { like_count: insights.likeCount, comment_count: insights.commentCount, stats_updated_at: new Date().toISOString() }
     const x = insights as PostInsights & { alerte?: string }
     // Portée refusée : la raison remonte dans le journal de la tâche (jamais bloquant)
-    if (x.alerte) alertes?.add(x.alerte.replace(/urn(:|%3A)\S+/g, 'urn'))
+    if (x.alerte) alertes?.add(sansUrn(x.alerte))
     const portee = Object.fromEntries(Object.entries({ view_count: x.viewCount, reach_count: x.reachCount, save_count: x.saveCount, share_count: x.shareCount }).filter(([, v]) => typeof v === 'number'))
     const { error } = await db.from('social_post_targets').update({ ...base, ...portee }).eq('id', target.id)
     // Colonnes de portée absentes (migration 238) : l'essentiel est gardé
@@ -320,7 +323,7 @@ async function refreshTargetStats(
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
     if (isPostGone(message)) log.warn('refresh stats : post supprimé chez Meta', { platform: target.platform })
-    else log.error('refresh stats échoué', { platform: target.platform, err: message })
+    else { alertes?.add(sansUrn(`${target.platform} : ${message}`).slice(0, 560)); log.error('refresh stats échoué', { platform: target.platform, err: message }) }
     return false
   }
 }
