@@ -24,8 +24,12 @@ export function isAccountFor(a: { platform: string; external_account_id: string 
 }
 const API = 'https://api.linkedin.com/rest'
 
-/** Permissions demandées : publier et lire les posts de la page, trouver les pages administrées. */
-export const LINKEDIN_SCOPES = (process.env.LINKEDIN_SCOPES ?? 'rw_organization_admin r_organization_social w_organization_social').split(/\s+/).filter(Boolean)
+/**
+ * Permissions demandées : trouver les pages administrées, publier et lire les posts
+ * de la page, et (« _feed », 24/12/2026) lire et écrire les commentaires : sans elles,
+ * socialActions répond 403 et le premier commentaire ne part pas.
+ */
+export const LINKEDIN_SCOPES = (process.env.LINKEDIN_SCOPES ?? 'rw_organization_admin r_organization_social w_organization_social r_organization_social_feed w_organization_social_feed').split(/\s+/).filter(Boolean)
 
 /**
  * Version de l'API (en-tête LinkedIn-Version, AAAAMM) : LinkedIn publie une
@@ -179,32 +183,32 @@ export function shareStatsPath(postUrn: string, orgId: string): string {
 type ShareStats = { impressionCount?: number; uniqueImpressionsCount?: number; shareCount?: number; likeCount?: number; commentCount?: number }
 
 /**
- * J'aime, commentaires et portée d'un post de la page. Deux lectures séparées :
- * l'une refusée n'empêche pas l'autre (24/12/2026 : socialActions échouait et
- * LinkedIn n'avait aucun chiffre). Les deux refusées : erreur.
+ * J'aime, commentaires et portée d'un post de la page (24/12/2026 : socialActions
+ * était refusé et LinkedIn n'avait aucun chiffre). Les deux voies refusées : erreur.
  */
 export async function getLinkedInPostStats(postUrn: string, token: string, orgId?: string): Promise<{ likeCount: number; commentCount: number; viewCount?: number; reachCount?: number; shareCount?: number; alerte?: string }> {
   const court = (r: PromiseSettledResult<unknown>) => r.status === 'rejected' ? (r.reason instanceof Error ? r.reason.message : String(r.reason)).slice(0, 260) : null
-  const [portee, actions] = await Promise.allSettled([
-    (async () => {
-      if (!orgId) return undefined
-      const j = await (await api(token, shareStatsPath(postUrn, orgId))).json() as { elements?: Array<{ totalShareStatistics?: ShareStats }> }
-      // Un post sans aucun affichage est absent de la réponse : zéro, d'après la documentation
-      return j.elements?.[0]?.totalShareStatistics ?? { impressionCount: 0, uniqueImpressionsCount: 0, shareCount: 0 } as ShareStats
-    })(),
-    (async () => await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}`)).json() as {
-      likesSummary?: { totalLikes?: number }; commentsSummary?: { aggregatedTotalComments?: number; totalFirstLevelComments?: number }
-    })(),
-  ])
-  const alertes = [court(portee), court(actions)].filter(Boolean)
-  if (alertes.length === 2) throw new Error(alertes.join(' | '))
-  const t = portee.status === 'fulfilled' ? portee.value : undefined
-  const a = actions.status === 'fulfilled' ? actions.value : undefined
+  // Les statistiques donnent aussi j'aime et commentaires : socialActions seulement en secours
+  // (accès de développement : 100 appels par jour et par membre)
+  const [portee] = await Promise.allSettled([(async () => {
+    if (!orgId) throw new Error('page inconnue')
+    const j = await (await api(token, shareStatsPath(postUrn, orgId))).json() as { elements?: Array<{ totalShareStatistics?: ShareStats }> }
+    // Un post sans aucun affichage est absent de la réponse : zéro, d'après la documentation
+    return j.elements?.[0]?.totalShareStatistics ?? { impressionCount: 0, uniqueImpressionsCount: 0, shareCount: 0, likeCount: 0, commentCount: 0 } as ShareStats
+  })()])
+  if (portee.status === 'fulfilled') {
+    const p = portee.value
+    return { likeCount: Math.max(0, p.likeCount ?? 0), commentCount: Math.max(0, p.commentCount ?? 0), viewCount: p.impressionCount, reachCount: p.uniqueImpressionsCount, shareCount: p.shareCount }
+  }
+  const [actions] = await Promise.allSettled([(async () => await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}`)).json() as {
+    likesSummary?: { totalLikes?: number }; commentsSummary?: { aggregatedTotalComments?: number; totalFirstLevelComments?: number }
+  })()])
+  if (actions.status === 'rejected') throw new Error([court(portee), court(actions)].join(' | '))
+  const a = actions.value
   return {
-    likeCount: a?.likesSummary?.totalLikes ?? t?.likeCount ?? 0,
-    commentCount: a?.commentsSummary?.aggregatedTotalComments ?? a?.commentsSummary?.totalFirstLevelComments ?? t?.commentCount ?? 0,
-    viewCount: t?.impressionCount, reachCount: t?.uniqueImpressionsCount, shareCount: t?.shareCount,
-    ...(alertes.length ? { alerte: alertes[0]! } : {}),
+    likeCount: a.likesSummary?.totalLikes ?? 0,
+    commentCount: a.commentsSummary?.aggregatedTotalComments ?? a.commentsSummary?.totalFirstLevelComments ?? 0,
+    alerte: court(portee) ?? undefined,
   }
 }
 

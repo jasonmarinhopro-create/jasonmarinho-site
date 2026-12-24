@@ -72,11 +72,13 @@ describe('LinkedIn : page Guidhôte seulement, commentaires', async () => {
 
 describe('statistiques d’un post LinkedIn', () => {
   const rep = (ok: boolean, body: unknown) => ({ ok, status: ok ? 200 : 403, json: async () => body, text: async () => JSON.stringify(body) }) as unknown as Response
-  it('garde ce qui se lit quand une des deux lectures est refusée', async () => {
+  it('lit tout dans les statistiques, sinon passe par l’autre voie', async () => {
     const { vi } = await import('vitest')
     const { getLinkedInPostStats } = await import('./linkedin')
     vi.stubGlobal('fetch', async (u: string) => String(u).includes('socialActions') ? rep(false, { message: 'non' }) : rep(true, { elements: [{ totalShareStatistics: { impressionCount: 40, uniqueImpressionsCount: 25, shareCount: 1, likeCount: 3, commentCount: 2 } }] }))
     expect(await getLinkedInPostStats('urn:li:ugcPost:1', 't', '9')).toMatchObject({ likeCount: 3, commentCount: 2, viewCount: 40, reachCount: 25 })
+    vi.stubGlobal('fetch', async (u: string) => String(u).includes('socialActions') ? rep(true, { likesSummary: { totalLikes: 4 } }) : rep(false, {}))
+    expect(await getLinkedInPostStats('urn:li:ugcPost:1', 't', '9')).toMatchObject({ likeCount: 4 })
     vi.stubGlobal('fetch', async () => rep(false, {}))
     await expect(getLinkedInPostStats('urn:li:ugcPost:1', 't', '9')).rejects.toThrow('403')
     vi.unstubAllGlobals()

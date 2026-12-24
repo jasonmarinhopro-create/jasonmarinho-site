@@ -120,6 +120,7 @@ export async function dispatchPost(postId: string): Promise<void> {
         try {
           if (target.platform === 'facebook') await replyToComment('facebook', externalId, accessToken, firstComment)
           else await commentOnLinkedInPost(account.external_account_id, await linkedinToken(db, account), externalId, firstComment)
+          await db.from('social_post_targets').update({ options: { ...(target.options as object), first_comment_ok: true } }).eq('id', target.id)
         } catch (err) {
           log.warn('premier commentaire non publié', { platform: target.platform, err: err instanceof Error ? err.message : String(err) })
         }
@@ -342,6 +343,34 @@ export async function refreshPostStats(postId: string): Promise<void> {
   }
 }
 
+/**
+ * Premiers commentaires LinkedIn (sources et lien) qui n'ont pas pu partir : nouvel
+ * essai pendant 7 jours, avec la tâche « stats » (24/12/2026 : droit manquant).
+ */
+export async function rattrapeCommentairesLinkedIn(): Promise<{ postes: number; alerte?: string }> {
+  const db = serviceClient()
+  const depuis = new Date(Date.now() - 7 * 86_400_000).toISOString()
+  const [{ data: cibles }, { data: comptes }] = await Promise.all([
+    db.from('social_post_targets').select('id, external_post_id, options').eq('platform', 'linkedin').eq('status', 'published').gte('published_at', depuis).not('options', 'is', null).not('external_post_id', 'is', null),
+    db.from('social_accounts').select('*').eq('platform', 'linkedin').eq('status', 'active'),
+  ])
+  const compte = (comptes ?? []).find(a => isAccountFor(a, 'linkedin'))
+  let postes = 0
+  for (const c of cibles ?? []) {
+    const o = c.options as { first_comment?: string; first_comment_ok?: boolean }
+    if (!compte || !o?.first_comment || o.first_comment_ok) continue
+    try {
+      await commentOnLinkedInPost(compte.external_account_id, await linkedinToken(db, compte), c.external_post_id as string, o.first_comment)
+      postes++
+      await db.from('social_post_targets').update({ options: { ...o, first_comment_ok: true } }).eq('id', c.id)
+    } catch (err) {
+      // Même refus pour tous : inutile d'insister à ce passage
+      return { postes, alerte: sansUrn(err instanceof Error ? err.message : String(err)).slice(0, 260) }
+    }
+  }
+  return { postes }
+}
+
 // Même chose mais pour toutes les cibles publiées, tous posts confondus —
 // utilisé par le bouton "Actualiser tout" de l'onglet Statistiques.
 export async function refreshAllStats(): Promise<{ updated: number; alertes?: string[] }> {
@@ -352,7 +381,10 @@ export async function refreshAllStats(): Promise<{ updated: number; alertes?: st
   ])
   let updated = 0
   const alertes = new Set<string>()
+  const mois = Date.now() - 30 * 86_400_000
   for (const target of targets ?? []) {
+    // LinkedIn : quota d'appels bas, seulement les posts du mois
+    if (target.platform === 'linkedin' && target.published_at && new Date(target.published_at).getTime() < mois) continue
     if (await refreshTargetStats(db, target, accounts ?? [], alertes)) updated++
   }
   return { updated, ...(alertes.size ? { alertes: [...alertes].slice(0, 3) } : {}) }
