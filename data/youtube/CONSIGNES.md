@@ -4,6 +4,18 @@ Lu par la tâche hebdomadaire « Guide YouTube de la semaine ». Elle écrit **u
 guide, puis s'arrête : la voix, le montage et l'envoi se font tout seuls ensuite
 (`.github/workflows/youtube-guides.yml`, chaque matin).
 
+## 0. Apprendre des vidéos déjà sorties
+Lire le tableau « YouTube » de `data/social/mesures.md` (vues, j'aime, commentaires,
+visites du site) et compléter « Ce qu'on a appris » en 2 lignes au plus par vidéo de
+plus de 7 jours : sujet, titre, vues, visites, et ce qu'on change cette fois. Une vidéo
+qui dépasse nettement les autres : proposer un sujet voisin dans le programme. Une
+vidéo peu vue : essayer un autre genre de titre ou de miniature, pas les deux à la fois.
+Moins de 5 vidéos sorties : noter, ne pas conclure. La durée regardée n'est visible que
+dans YouTube Studio : la demander à Jason une fois par mois, elle dit où les gens partent.
+
+### Ce qu'on a appris
+- Voix : Jason préfère nettement le ton enjoué (22/12/2026).
+
 ## 1. Choisir
 Dans `data/youtube/programme.json` : la première vidéo `a_ecrire` qui a une `date`,
 et dont le fichier `data/youtube/videos/<slug>.json` n'existe pas encore. Rien à

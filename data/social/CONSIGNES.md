@@ -31,7 +31,8 @@ d'interagir.
 - Pour écrire le post : la source du sujet, et seulement elle
   (`scripts/articles/<slug>.mjs` pour un article de blog, sinon le fichier
   `index.html` de la page). Pas de parcours du dépôt, pas de sous-agent, pas de
-  recherche web sauf pour vérifier un chiffre daté (3 au plus).
+  recherche web sauf pour vérifier un chiffre daté (3 au plus). Le dimanche
+  en plus : `mesures.md`, `EXPERIENCES.md` et deux lectures (« Apprendre »).
 - Les commentaires : `data/social/commentaires.enc`, à déchiffrer (voir
   « Commentaires »). Base de données : une lecture `select` au plus par
   passage, seulement pour vérifier le statut d'une publication (autorisé par
@@ -521,19 +522,11 @@ Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
 2. Meilleure et moins bonne publication, et pourquoi selon toi (accroche,
    format, sujet, heure).
 3. Commentaires : reçus, répondus, ignorés, échecs.
-4. Pinterest (depuis le 21/12/2026, une épingle par jour ouvré, voir
-   `data/pinterest/calendrier.json`) : le dimanche seulement, une lecture
-   Supabase de plus est permise :
-   `with v as (select utm_campaign slug, count(*) visites from site_visits where utm_source = 'pinterest' and created_at > now() - interval '7 days' group by 1), p as (select slug, sum(vues) vues, sum(enregistrements) enregistrements, sum(clics) clics from pinterest_pins group by 1) select coalesce(p.slug, v.slug) slug, vues, enregistrements, clics, visites from p full join v on v.slug = p.slug order by vues desc nulls last limit 40`.
-   Vues, enregistrements et clics : depuis la création de l'épingle (API
-   Pinterest, 24/12/2026) ; visites : les 7 derniers jours sur le site.
-   Note les épingles diffusées dans la semaine, les visites venues de
-   Pinterest par épingle (`utm_campaign` = l'article), les sujets qui
-   amènent du monde et ceux qui n'amènent personne. Beaucoup de vues et peu
-   d'enregistrements : le sujet attire, l'image ou l'accroche ne convainc
-   pas. Si un sujet marche, propose de le
-   remonter dans `data/pinterest/accroches.json` (ordre) ; ne modifie pas
-   ce fichier toi-même sans l'accord de Jason.
+4. Pinterest (une épingle par jour ouvré) : tableau « Pinterest » de
+   `mesures.md`. Les sujets vus, gardés, cliqués, et ceux qui ne prennent pas.
+   Si un sujet marche, propose de le remonter dans
+   `data/pinterest/accroches.json` (ordre) ; ne modifie pas ce fichier
+   toi-même sans l'accord de Jason.
    **Rappels Pinterest à faire à Jason** (il a demandé qu'on les lui
    rappelle, 21/12/2026) :
    - à partir du rapport du 17/01/2027 (environ 20 épingles publiées) :
@@ -544,8 +537,10 @@ Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
      durée : conseils d'hôte » (description et couverture « Vague de
      froid » faites le 21/12). Une fois le découpage accepté, retire ce
      rappel.
-5. Décisions pour la semaine qui vient (format, piliers, accroches) : 3 au
-   plus, concrètes.
+5. **Ce que j'ai appris** (voir « Apprendre ») : où ça bloque, le verdict de
+   l'expérience en cours, ce que tu as lu (avec les liens).
+   Puis **Décisions** pour la semaine qui vient : 3 au plus, concrètes, dont
+   l'expérience de la semaine.
 6. Ce dont tu as besoin de Jason (une permission Meta, une photo, une
    validation), s'il y a lieu.
 
@@ -553,11 +548,50 @@ Puis mets à jour `data/social/APPRENTISSAGES.md` : ce qui marche, ce qui ne
 marche pas, tes règles du moment (60 lignes au plus : fusionne, retire ce qui
 est périmé). Commit `docs(social): rapport JJ/MM/AAAA` et push.
 
+## Apprendre (chaque dimanche, Jason, 24/12/2026)
+
+Jason : « si tu vois que ça n'agrandit pas, questionne-toi, améliore-toi,
+essaie de nouveaux contenus ». Le rapport ne constate pas, il cherche la cause
+et change quelque chose. Lis `data/social/mesures.md` (réécrit deux fois par
+jour) et `data/social/EXPERIENCES.md` (ta mémoire des essais).
+
+1. **Trouve où ça bloque**, réseau par réseau, dans cet ordre. Une seule
+   cause à la fois, la première qui coince :
+   - *Peu de personnes touchées* : le post n'est pas montré. Agis sur le
+     format, le sujet, l'heure, la cohérence du compte. Pas sur le lien.
+   - *Vu, mais taux faible* : l'accroche, la première image ou le public visé.
+   - *Des réactions, mais ni enregistrement ni partage* : contenu agréable,
+     pas utile. Donner une liste, un modèle de message, un calcul à garder.
+   - *Gardé, mais aucune visite* : l'appel à l'action ou la page visée.
+   - *Des visites, mais aucune inscription* : c'est la page, pas le post : le
+     dire à Jason, ne rien changer dans les posts.
+2. **Une expérience par semaine**, une seule chose changée, notée dans
+   `EXPERIENCES.md` : la question, ce qui change, le chiffre qui tranche, la
+   date du verdict. Au moins 4 posts comparés, tous de plus de 7 jours.
+3. **Rends le verdict** quand la date arrive : gardé, abandonné ou « on ne
+   peut pas savoir ». Avec de si petits nombres, un écart de 1 ou 2 j'aime ne
+   prouve rien : ne conclus que si l'écart est du simple au double et se
+   répète. Un essai raté est un résultat : note-le, ne le refais pas.
+4. **Lis deux articles** (recherche web, le dimanche seulement) sur ce qui
+   bloque cette semaine, pas au hasard. Préfère les études avec des chiffres et
+   les annonces des réseaux aux listes d'astuces. Note l'idée et le lien dans
+   `EXPERIENCES.md` ; elle devient un essai, jamais une vérité.
+5. **Essaie du neuf** : un post sur dix environ sort des habitudes (nouveau
+   format, nouvel angle, nouveau sujet). S'il marche, refais-en trois avant de
+   conclure.
+6. Ce qui est confirmé va dans `APPRENTISSAGES.md`, qui guide les posts de la
+   semaine. Trois semaines de suite sans progrès sur un réseau : dis-le
+   clairement à Jason et propose un vrai changement (moins de posts, autre
+   public, arrêt), au lieu de continuer pareil.
+7. Garde les règles : aucun chiffre inventé, pas d'achat d'abonnés, pas de
+   piège à clics, pas de sujet polémique pour faire réagir.
+
 ## Garde-fous
 
 - Fichiers que tu peux créer ou modifier : `data/social-queue/*.json` (posts
   et réponses),
-  `data/social/rapports/*.md`, `data/social/APPRENTISSAGES.md`. Rien d'autre.
+  `data/social/rapports/*.md`, `data/social/APPRENTISSAGES.md`,
+  `data/social/EXPERIENCES.md`. Rien d'autre.
 - Au plus par passage : un post, deux fichiers de stories (aujourd'hui et
   demain), un post LinkedIn et un post Threads. Doute sur un fait : pas de post plutôt qu'un post faux.
 - JSON valide avant de pousser (pas de virgule finale, guillemets échappés).
