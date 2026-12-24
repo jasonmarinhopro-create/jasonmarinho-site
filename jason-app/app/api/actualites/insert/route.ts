@@ -129,6 +129,11 @@ export async function POST(req: NextRequest) {
       read_time_minutes: read_time_minutes ? parseInt(String(read_time_minutes), 10) : null,
     }
     let { error } = await supabase.from('actualites').insert({ ...row, ...journal, audience: who })
+    // `detail` pas encore en base (migration 20261224_239) : sans lui
+    if (error && /detail/.test(error.message)) {
+      const { detail: _detail, ...sansDetail } = journal
+      ;({ error } = await supabase.from('actualites').insert({ ...row, ...sansDetail, audience: who }))
+    }
     // Champs du journal pas encore en base (migration 20261224_236) : sans eux
     if (error && /fait|action|ville|sujet|fiche|deadline_/.test(error.message)) {
       ({ error } = await supabase.from('actualites').insert({ ...row, audience: who }))

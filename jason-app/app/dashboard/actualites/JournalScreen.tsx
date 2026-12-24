@@ -23,11 +23,13 @@ export default async function JournalScreen() {
   const gratuit = (profile?.plan ?? 'decouverte') === 'decouverte'
   const vide = Promise.resolve({ data: [] as never[] })
 
-  const [articles, { data: lues }, { data: favoris }, { data: logements }] = await Promise.all([
+  const [articles, { data: lues }, { data: favoris }, { data: logements }, { data: coches }] = await Promise.all([
     getCachedPublishedActualites(),
     userId ? supabase.from('user_actualite_reads').select('actualite_id').eq('user_id', userId) : vide,
     userId ? supabase.from('user_actualite_favorites').select('actualite_id').eq('user_id', userId) : vide,
     userId ? supabase.from('logements').select('adresse').eq('user_id', userId) : vide,
+    // Coches de l'hôte (migration 20261224_239) : rien tant qu'elle manque
+    userId ? supabase.from('journal_coches').select('cle, etat').eq('user_id', userId).order('created_at', { ascending: false }).limit(1000) : vide,
   ])
 
   const prix = gratuit && (await getFounderRemaining()) === 0 ? '38,98 €' : '19,98 €'
@@ -35,8 +37,8 @@ export default async function JournalScreen() {
   const jour = new Date(maintenant).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
   const adresses = (logements ?? []).map((l: { adresse: string | null }) => l.adresse ?? '').filter(Boolean)
   const gardees = (favoris ?? []).map((f: { actualite_id: string }) => f.actualite_id)
-  const liste = forAudience(articles, 'hote')
-  const toutes = composerJournal(reunirSujets(liste), { gratuit, gardees: new Set(gardees), adresses, maintenant })
+  const liste = reunirSujets(forAudience(articles, 'hote'))
+  const toutes = composerJournal(liste, { gratuit, gardees: new Set(gardees), adresses, maintenant })
   const nouvelles = gratuit ? toutes.filter((n, i) => i < TITRES_GRATUITS || !n.ferme) : toutes
 
   return (
@@ -51,6 +53,7 @@ export default async function JournalScreen() {
         jour={jour}
         lues={(lues ?? []).map((r: { actualite_id: string }) => r.actualite_id)}
         gardees={gardees}
+        coches={coches ?? []}
         annonces={annoncesDuJour(jour, 9)}
       />
     </>

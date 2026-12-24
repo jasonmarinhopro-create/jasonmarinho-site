@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { annoterSujets, codeSujet, composerJournal, datesARetenir, insecables, lireChamps, memeVille, moisDe, premierePhrase, reunirSujets, rubriqueDe, siteDe, titreNet, type ActuBrute } from './journal'
+import { CLE_COCHE, annoterSujets, cleEtape, codeSujet, composerJournal, datesARetenir, insecables, lireChamps, memeVille, moisDe, premierePhrase, reunirSujets, rubriqueDe, siteDe, titreNet, type ActuBrute } from './journal'
 
 const actu = (id: string, jour: string, plus: Partial<ActuBrute> = {}): ActuBrute => ({
   id, title: `Titre ${id}`, summary: `Fait ${id}. Conseil ${id}.`, source_url: 'https://www.exemple.fr/a', category: 'fiscalite',
@@ -56,7 +56,28 @@ describe('journal de l’hôte', () => {
       actu('f', '2026-12-11', { deadline_date: '2026-12-31' }),
       actu('t', '2026-12-08', { deadline_date: '2027-01-01', ville: 'Nantes' }),
     ]
-    expect(datesARetenir(l, opts.adresses, '2026-12-24').map(d => [d.id, d.texte])).toEqual([['f', 'Titre f'], ['v', 'Relis tes horaires']])
+    const d = datesARetenir(l, opts.adresses, '2026-12-24').filter(x => x.actu)
+    expect(d.map(x => [x.cle, x.jours, x.texte.replace(/\u00a0/g, ' ')])).toEqual([['date:f', 7, 'Titre f'], ['date:v', 39, 'Relis tes horaires']])
+    expect(d[0].detail.pourquoi!.replace(/\u00a0/g, ' ')).toBe('Fait f.')
+  })
+  it('dates annuelles : complètent la liste, sans doubler une actualité', () => {
+    const net = (l: ActuBrute[]) => datesARetenir(l, [], '2026-12-24').map(x => x.texte.replace(/\u00a0/g, ' '))
+    expect(net([])).toEqual(['Réunis tes factures 2026', 'Compte tes nuits louées en 2026', 'Mets à jour ta taxe de séjour', 'Déclare tes résultats 2026'])
+    expect(net([actu('f', '2026-12-11', { deadline_date: '2026-12-31', deadline_texte: 'Réunis tes factures 2026' })]).filter(t => /factures/.test(t))).toHaveLength(1)
+    // En plein été, rien de proche : trois dates au moins
+    expect(datesARetenir([], [], '2027-06-01').length).toBeGreaterThanOrEqual(3)
+  })
+  it('clés des coches', () => {
+    expect(CLE_COCHE.test(cleEtape('abefa2fc-090f-4546-9769-9a0181a65632', 2))).toBe(true)
+    expect(CLE_COCHE.test('date:nuits-2026')).toBe(true)
+    expect(CLE_COCHE.test('date:abefa2fc-090f-4546-9769-9a0181a65632')).toBe(true)
+    expect(CLE_COCHE.test('autre')).toBe(false)
+  })
+  it('gratuit : le détail d’une nouvelle fermée ne part jamais', () => {
+    const l = ['1', '2', '3', '4'].map((id, i) => actu(id, `2026-12-${20 - i}`, { detail: { oui: 'Tu loues.' }, deadline_date: '2027-01-01' }))
+    const j = composerJournal(l, { ...opts, gratuit: true })
+    expect(j[0].detail?.oui).toBeTruthy()
+    expect(j[3]).toMatchObject({ detail: null, echeance: null })
   })
   it('première phrase, mois, site, code', () => {
     expect(premierePhrase('Le taux passe à 15.5 % ici. Ensuite, attends.')).toBe('Le taux passe à 15.5 % ici')

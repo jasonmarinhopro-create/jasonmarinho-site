@@ -124,6 +124,7 @@ export interface CachedActualite {
   fiche?: string | null
   deadline_texte?: string | null
   deadline_note?: string | null
+  detail?: unknown
   histoire?: Etape[]
 }
 
@@ -139,7 +140,8 @@ export const getCachedPublishedActualites = unstable_cache(
       .order('published_at', { ascending: false, nullsFirst: false })
     // Colonne audience (migration 20261017_137) : sans elle, tout est pour les hôtes
     // Champs du journal des hôtes : migration 20261224_236
-    let { data, error } = await query(`${cols}, audience, fait, action, ville, sujet, fiche, deadline_texte, deadline_note`)
+    let { data, error } = await query(`${cols}, audience, fait, action, ville, sujet, fiche, deadline_texte, deadline_note, detail`) // detail : 20261224_239
+    if (error) ({ data, error } = await query(`${cols}, audience, fait, action, ville, sujet, fiche, deadline_texte, deadline_note`))
     if (error) ({ data, error } = await query(`${cols}, audience`))
     if (error) ({ data } = await query(cols))
     // Une seule actu par sujet à l'affichage (épinglées puis plus récentes
@@ -148,7 +150,7 @@ export const getCachedPublishedActualites = unstable_cache(
     // Avant cela, chaque actualité d'un feuilleton (même `sujet`) reçoit son histoire.
     return dedupeActualites(annoterSujets((data ?? []) as unknown as CachedActualite[]))
   },
-  ['actualites-published-v4'],
+  ['actualites-published-v5'],
   { tags: [CACHE_TAGS.ACTUALITES_PUBLISHED], revalidate: 1800 },
 )
 

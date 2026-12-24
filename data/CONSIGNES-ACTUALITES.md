@@ -257,14 +257,85 @@ d'hôte ; les laisser de côté s'ils ne s'appliquent pas, ne rien inventer) :
 - `ville` : le nom de la commune (« Nice »), seulement si l'actualité ne
   concerne qu'elle. Elle remonte chez les hôtes qui y louent.
 - `deadline_date` (`AAAA-MM-JJ`), `deadline_texte` (40 signes au plus, à
-  l'impératif : « Relis tes horaires Abritel ») et `deadline_note` (60 signes au
-  plus : pour qui, ou à quelle condition) : seulement si la source donne une date
-  à venir. Affichés dans « Dates à retenir ».
+  l'impératif : « Relis tes horaires Abritel ») et `deadline_note` (une phrase qui
+  commence par « Si », 45 signes au plus : « Si ton annonce est sur Abritel ») :
+  seulement si la source donne une date à venir. Affichés dans « Dates à retenir ».
 - `sujet` : pour une « Mise à jour » (`is_update`), le même nom court que les
   actualités précédentes du sujet (`budget-2027-amortissement-lmnp`). L'app n'en
   montre qu'une, avec l'histoire. Sans `sujet`, elle le retrouve si les textes se
   ressemblent.
 - `fiche` : la fiche du Guide sur ce sujet, parmi `commun-taxe-sejour`, `commun-fiche-police`, `commun-pricing`, `commun-avis`, `commun-litiges`, `gites-statut`, `gites-fiscalite`, `gites-obligations`, `gites-dpe`, `gites-permis`, `gites-copropriete`, `chambres-regles`, `chambres-fiscalite`, `conciergerie-hoguet`, `conciergerie-statut`, `direct-contrat`, `direct-assurance`, `direct-paiement`.
+- `detail` : la page de la nouvelle. **À remplir pour toute actualité d'hôte**
+  (voir juste après). Sans lui, la page n'affiche que `summary`.
+
+**La page de la nouvelle : `detail`** (24/12/2026, Jason : pas de « petits mots »,
+des textes que l'hôte comprend du premier coup)
+
+- **Des phrases entières, jamais des notes.** Bien : « Le départ se fait à 10 h ou
+  après ». Mal : « Départ 10 h ». Aucun sigle sans l'expliquer.
+- `accroche` : une phrase, qui dit quoi et quand. Pas la copie du titre.
+- `chiffres` : 0 à 2, seulement s'ils sont l'essentiel et dans la source. `valeur`
+  courte (« 90 nuits », « 23 000 € »), `texte` de 2 à 5 mots. `"evolution": true`
+  si le premier devient le second (691 puis 365).
+- `points` : 3, « Ce qui change ». `titre` : une petite phrase avec un verbe.
+  `texte` : 1 ou 2 phrases qui expliquent, sans répéter le titre. `icone` parmi
+  `horloge`, `argent`, `maison`, `menage`, `document`, `loi`, `attente`, `hausse`,
+  `baisse`, `question`, `alerte`, `calendrier`, `voyageurs`, `interdit`, `lieu`, `ok`.
+- `oui` et `non` : s'affichent après « Oui, si » et « Non, si » : une phrase simple,
+  « Tu loues à Nice. »
+- `etapes` : 1 à 4 choses à faire, à l'impératif, sans point final. L'hôte les
+  coche. Rien à faire : ne pas mettre `etapes`.
+- `date` : seulement avec `deadline_date`. `pourquoi` (pourquoi cette date compte),
+  `risque` (ce qui arrive si on l'oublie ; jamais une amende sans source), `aide` (un
+  conseil pour le faire vite). Une phrase chacun, omettre ce que la source ne dit pas.
+- Pas sûr ou pas voté : le dire dans un point (« Ce n'est pas encore définitif »).
+
+Exemple :
+
+```json
+"detail": {
+  "accroche": "Vrbo, la maison mère d'Abritel, change ses règles d'annonce à partir de février 2027.",
+  "chiffres": [
+    {
+      "valeur": "16 h",
+      "texte": "arrivée possible au plus tard"
+    },
+    {
+      "valeur": "10 h",
+      "texte": "départ, ou plus tard"
+    }
+  ],
+  "points": [
+    {
+      "icone": "horloge",
+      "titre": "L'arrivée commence à 16 h au plus tard",
+      "texte": "Tes voyageurs doivent pouvoir entrer à 16 h, ou avant."
+    },
+    {
+      "icone": "calendrier",
+      "titre": "Le départ se fait à 10 h ou après",
+      "texte": "Tu ne pourras plus demander à tes voyageurs de partir avant 10 h."
+    },
+    {
+      "icone": "menage",
+      "titre": "Les tâches de départ sont encadrées",
+      "texte": "Comme chez Airbnb, tu ne peux plus tout demander. Ce qui touche à l'entretien ou à la sécurité, comme recouvrir un jacuzzi, reste permis."
+    }
+  ],
+  "oui": "Ton annonce est sur Abritel ou Vrbo.",
+  "non": "Tu loues seulement sur Airbnb, sur Booking ou en direct.",
+  "etapes": [
+    "Relis tes horaires d'arrivée et de départ",
+    "Relis ta liste de tâches de départ",
+    "Vérifie dans ton espace partenaire si ton annonce en France est concernée"
+  ],
+  "date": {
+    "pourquoi": "Les nouvelles règles d'annonce commencent en février.",
+    "risque": "Une annonce qui demande de partir avant 10 h ne suivrait plus les règles.",
+    "aide": "Regarde l'heure d'arrivée, l'heure de départ et tes tâches de départ."
+  }
+}
+```
 
 Catégories (slugs exacts) :
 

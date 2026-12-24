@@ -1,12 +1,15 @@
 'use client'
 
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, BookmarkSimple, BookOpen, CaretLeft, DotsThree, MagnifyingGlass, ShareNetwork } from '@phosphor-icons/react/dist/ssr'
-import { RUBRIQUES, moisDe, normaliser, siteDe, type DateRetenue, type Etape, type Nouvelle } from '@/lib/actualites/journal'
+import { ArrowRight, ArrowUpRight, BookmarkSimple, CaretLeft, MagnifyingGlass } from '@phosphor-icons/react/dist/ssr'
+import { RUBRIQUES, cleEtape, moisDe, normaliser, siteDe, type DateRetenue, type Etape, type Nouvelle } from '@/lib/actualites/journal'
+import { sansMotSeul } from '@/lib/actualites/detail'
 import type { Annonce } from '@/lib/actualites/annonces'
-import { GUIDE_PATH } from '@/lib/guide/fiches'
-import { markActualiteRead, toggleActualiteFavorite } from './actions'
+import { cocherJournal, markActualiteRead, toggleActualiteFavorite } from './actions'
+import ArticleView from './ArticleView'
+import DatesView, { type Etat } from './DatesView'
+import LienAnnonce from './LienAnnonce'
 
 const PAIEMENT = '/dashboard/actualites/abonnement'
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -14,21 +17,24 @@ const TZ = { timeZone: 'Europe/Paris' } as const
 const jourLong = (j: string) => new Date(`${j}T12:00:00Z`).toLocaleDateString('fr-FR', { ...TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const nomMois = (m: string, annee: string) => majuscule(new Date(`${m}-15T12:00:00Z`).toLocaleDateString('fr-FR', { ...TZ, month: 'long', ...(m.startsWith(annee) ? {} : { year: 'numeric' as const }) }))
 
-export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lues, gardees, annonces }: {
-  nouvelles: Nouvelle[]; dates: DateRetenue[]; gratuit: boolean; prix: string; jour: string; lues: string[]; gardees: string[]; annonces: Annonce[]
+export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, jour, lues, gardees, coches, annonces }: {
+  nouvelles: Nouvelle[]; dates: DateRetenue[]; gratuit: boolean; prix: string; jour: string; lues: string[]; gardees: string[]; coches: { cle: string; etat: string }[]; annonces: Annonce[]
 }) {
   const annee = jour.slice(0, 4)
+  // Jamais un mot tout seul sur la dernière ligne (Jason, 24/12/2026)
+  const nouvelles = useMemo(() => brutes.map(n => ({
+    ...n, titre: sansMotSeul(n.titre), texte: sansMotSeul(n.texte), action: n.action && sansMotSeul(n.action), histoire: n.histoire.map(e => ({ ...e, titre: sansMotSeul(e.titre) })),
+  })), [brutes])
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const [vue, setVue] = useState<string | null>(null) // « gardees » ou un mois « 2026-11 »
   const [tousMois, setTousMois] = useState(false)
-  const [menu, setMenu] = useState(false)
   const [lu, setLu] = useState(() => new Set(lues))
   const [garde, setGarde] = useState(() => new Set(gardees))
-  const [dit, setDit] = useState('')
+  const [etats, setEtats] = useState(() => new Map<string, Etat>(coches.map(c => [c.cle, c.etat as Etat])))
+  const [dit, setDit] = useState<{ texte: string; annuler?: () => void } | null>(null)
   const [, start] = useTransition()
   const page = useRef<HTMLDivElement>(null)
-  const menuRef = useRef<HTMLDivElement>(null)
   const retour = useRef<string | null>(null)
 
   const date = (iso: string, jourSemaine = true) => new Date(iso).toLocaleDateString('fr-FR', {
@@ -43,7 +49,6 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
     const lire = () => {
       const id = window.location.hash.startsWith('#actu-') ? decodeURIComponent(window.location.hash.slice(6)) : null
       const n = id ? trouver(id) : undefined
-      setMenu(false)
       setOuverte(n?.id ?? null)
       if (n) {
         retour.current = n.id
@@ -67,32 +72,46 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
     retour.current = null
   }, [ouverte])
 
-  useEffect(() => {
-    if (!menu) return
-    const clic = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenu(false) }
-    const touche = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
-    document.addEventListener('mousedown', clic); document.addEventListener('keydown', touche)
-    return () => { document.removeEventListener('mousedown', clic); document.removeEventListener('keydown', touche) }
-  }, [menu])
-
-  useEffect(() => { if (!dit) return; const t = setTimeout(() => setDit(''), 2800); return () => clearTimeout(t) }, [dit])
+  useEffect(() => { if (!dit) return; const t = setTimeout(() => setDit(null), dit.annuler ? 5000 : 2800); return () => clearTimeout(t) }, [dit])
 
   const garder = (n: Nouvelle) => {
     const avant = new Set(garde), deja = cles(n), ids = deja.length ? deja : [n.id]
-    setMenu(false)
     setGarde(s => { const r = new Set(s); ids.forEach(id => (deja.length ? r.delete(id) : r.add(id))); return r })
     start(async () => {
       const res = await Promise.all(ids.map(id => toggleActualiteFavorite(id))).catch(() => [{ error: 'réseau' }])
       const rate = res.some(r => 'error' in r && r.error)
       if (rate) setGarde(avant)
-      setDit(rate ? 'Pas enregistré, réessaie.' : deja.length ? 'Retirée des nouvelles gardées' : 'Gardée pour plus tard')
+      setDit({ texte: rate ? 'Pas enregistré, réessaie.' : deja.length ? 'Retirée de tes nouvelles gardées' : 'Gardée. Tu la retrouves en haut du journal.' })
     })
   }
+  const cocher = (liste: { cle: string; etat: Etat }[], dire?: { texte: string; annuler?: () => void }) => {
+    const avant = liste.map(c => ({ cle: c.cle, etat: etats.get(c.cle) ?? null }))
+    const poser = (l: { cle: string; etat: Etat }[]) => setEtats(m => { const r = new Map(m); l.forEach(c => (c.etat ? r.set(c.cle, c.etat) : r.delete(c.cle))); return r })
+    poser(liste)
+    if (dire) setDit(dire)
+    start(async () => {
+      const res = await cocherJournal(liste).catch(() => ({ error: 'réseau' }))
+      if ('error' in res && res.error) { poser(avant); setDit({ texte: 'Pas enregistré, réessaie.' }) }
+    })
+  }
+  const changerDate = (d: DateRetenue, etat: Etat) => cocher([{ cle: d.cle, etat }], etat
+    ? { texte: etat === 'fait' ? 'C’est fait, une de moins' : 'Retirée de tes dates', annuler: () => cocher([{ cle: d.cle, etat: null }]) } : undefined)
+  // Toutes les étapes cochées : la date de cette nouvelle est faite aussi, et l'inverse
+  const changerEtape = (n: Nouvelle, k: number, total: number) => {
+    const cle = cleEtape(n.id, k), fait = etats.get(cle) === 'fait'
+    const liste: { cle: string; etat: Etat }[] = [{ cle, etat: fait ? null : 'fait' }]
+    const date = `date:${n.id}`
+    if (n.echeance && etats.get(date) !== 'ecarte') {
+      const toutes = !fait && Array.from({ length: total }, (_, i) => i).every(i => i === k || etats.get(cleEtape(n.id, i)) === 'fait')
+      if (toutes !== (etats.get(date) === 'fait')) liste.push({ cle: date, etat: toutes ? 'fait' : null })
+    }
+    cocher(liste)
+  }
+  const rappel = etats.get('rappel') !== 'non'
   const partager = async (n: Nouvelle) => {
-    setMenu(false)
     const url = n.source ?? 'https://guidhote.fr'
     if (navigator.share) { await navigator.share({ title: n.titre, url }).catch(() => {}); return }
-    try { await navigator.clipboard.writeText(`${n.titre}\n${url}`); setDit('Lien copié') } catch { setDit('Le lien n’a pas pu être copié') }
+    try { await navigator.clipboard.writeText(`${n.titre}\n${url}`); setDit({ texte: 'Lien copié' }) } catch { setDit({ texte: 'Le lien n’a pas pu être copié' }) }
   }
 
   const etiquette = (n: Nouvelle) => <div className="jo-q">{n.rubrique}<span>{date(n.date)}</span>{n.taVille && <b>Ta ville</b>}</div>
@@ -103,18 +122,10 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
   const source = (n: Nouvelle) => siteDe(n.source) && (
     <a className="jo-l" href={n.source!} target="_blank" rel="noopener noreferrer">Lire sur {siteDe(n.source)} <ArrowUpRight size={13} weight="bold" /></a>
   )
-  const barre = (n: Nouvelle) => (
-    <div className="jo-b" ref={menuRef}>
-      {siteDe(n.source) && <a className="jc-cta g" style={{ color: '#fff' }} href={n.source!} target="_blank" rel="noopener noreferrer">Lire sur {siteDe(n.source)} <ArrowUpRight size={14} weight="bold" /></a>}
-      <button type="button" className="jc-rb" aria-label="Autres choix" aria-expanded={menu} onClick={() => setMenu(m => !m)}><DotsThree size={22} weight="bold" /></button>
-      {menu && (
-        <div className="jc-pop">
-          <button type="button" className="jc-mi" onClick={() => garder(n)}><BookmarkSimple size={17} weight={cles(n).length ? 'fill' : 'regular'} />{cles(n).length ? 'Ne plus garder' : 'Garder pour plus tard'}</button>
-          <button type="button" className="jc-mi" onClick={() => partager(n)}><ShareNetwork size={17} />Partager</button>
-        </div>
-      )}
-    </div>
-  )
+  const garderBtn = (n: Nouvelle, seul = false) => {
+    const on = cles(n).length > 0
+    return <button type="button" className={on ? 'ja-pil on' : 'ja-pil'} aria-pressed={on} aria-label={seul ? `${on ? 'Ne plus garder' : 'Garder'} : ${n.titre}` : undefined} onClick={() => garder(n)}><BookmarkSimple size={16} weight={on ? 'fill' : 'bold'} />{!seul && (on ? 'Gardée' : 'Garder')}</button>
+  }
   const histoire = (titre: string, etapes: Etape[]) => etapes.length > 0 && (
     <div className="jo-h"><h4>{titre}</h4><ul>{etapes.map(e => <li key={e.id}><span>{date(e.date, false)}</span><i /><span>{e.titre}</span></li>)}</ul></div>
   )
@@ -132,26 +143,20 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
   )
 
   const ouvert = ouverte ? nouvelles.find(n => n.id === ouverte) : undefined
-  const toast = <div role="status" aria-live="polite" style={dit ? { position: 'fixed', left: '50%', bottom: 96, transform: 'translateX(-50%)', zIndex: 120, background: '#00261F', color: '#fff', padding: '11px 18px', borderRadius: 999, fontSize: 14, whiteSpace: 'nowrap' } : undefined}>{dit}</div>
+  const toast = (
+    <div role="status" aria-live="polite" style={dit ? { position: 'fixed', left: '50%', bottom: 96, transform: 'translateX(-50%)', zIndex: 120, background: '#00261F', color: '#fff', padding: '11px 18px', borderRadius: 22, fontSize: 14, width: 'max-content', maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box', display: 'flex', gap: 14, alignItems: 'center' } : undefined}>
+      {dit?.texte}{dit?.annuler && <button type="button" onClick={() => { const f = dit.annuler; setDit(null); f?.() }} style={{ background: 'none', border: 'none', color: '#FFD56B', font: 'inherit', fontWeight: 600, cursor: 'pointer', padding: 0 }}>Annuler</button>}
+    </div>
+  )
 
   if (ouvert) {
-    const autres = nouvelles.filter(n => n !== ouvert && (gratuit ? !n.ferme : n.rubrique === ouvert.rubrique)).slice(0, 5)
+    const lisibles = nouvelles.filter(n => n !== ouvert && !n.ferme)
+    const autres = [...lisibles.filter(n => n.rubrique === ouvert.rubrique && !lu.has(n.id)), ...lisibles].filter((n, i, l) => l.indexOf(n) === i).slice(0, 2)
     return (
-      <div className="jr jo jc-vars" ref={page}>
-        <a href="#journal" className="jo-l" style={{ alignSelf: 'flex-start', color: 'var(--accent-text)' }}><CaretLeft size={14} weight="bold" />Le journal</a>
-        <article className="jr-c jo-a">
-          <div>
-            {etiquette(ouvert)}<h1>{ouvert.titre}</h1>
-            {ouvert.ferme
-              ? <><p className="jo-x jo-cut">{ouvert.texte}…</p>{mur('Lis la suite avec Standard', 'Cet article, ce que tu dois faire, et tout le journal.')}</>
-              : <><p className="jo-x">{ouvert.texte}</p>{action(ouvert)}{histoire('Toute l’histoire', ouvert.histoire)}{barre(ouvert)}</>}
-          </div>
-          <aside>
-            {autres.length > 0 && <><h4>{gratuit ? 'Tu peux lire' : `Aussi dans ${ouvert.rubrique}`}</h4>{autres.map(n => lien(n))}</>}
-            {!ouvert.ferme && ouvert.fiche && <Link prefetch={false} href={`${GUIDE_PATH}#${ouvert.fiche}`} className="jo-l" style={{ color: 'var(--accent-text)' }}><BookOpen size={16} />La fiche du guide</Link>}
-            {!ouvert.ferme && <LienAnnonce a={annonces[0]} className="jo-e2" />}
-          </aside>
-        </article>
+      <div className="jr jo jc-vars ja" ref={page}>
+        <ArticleView n={ouvert} autres={autres} annonces={annonces} jour={jour} gardee={cles(ouvert).length > 0} faites={new Set([...etats].filter(e => e[1] === 'fait').map(e => e[0]))}
+          onGarder={() => garder(ouvert)} onPartager={() => partager(ouvert)} onEtape={(k, total) => changerEtape(ouvert, k, total)}
+          mur={mur('Lis la suite avec Standard', 'Cet article, ce que tu dois faire, et tout le journal.')} />
         {toast}
       </div>
     )
@@ -166,6 +171,18 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
     mots ? mots.split(' ').every(m => normaliser(`${n.titre} ${n.texte} ${n.action ?? ''}`).includes(m)) : vue === 'gardees' ? cles(n).length > 0 : moisDe(n.date) === vue)
   const fermer = () => { setQ(''); setVue(null) }
 
+  const suiteDuJournal = reste.length === 0 ? null : (() => {
+    const rubriques = <div className="jo-r">{RUBRIQUES.map(r => ({ r, l: reste.filter(n => n.rubrique === r).slice(0, 4) })).map(({ r, l }) => <section key={r}><h4>{r}</h4>{l.length ? l.map(n => lien(n)) : <span className="jc-lab">Rien de neuf.</span>}</section>)}</div>
+    return gratuit ? (
+      <><div className="jo-fl">{rubriques}</div>{mur('La suite du journal est pour les abonnés', 'Tu viens de lire les 3 dernières nouvelles. Avec Standard, tu lis tout le reste : impôts, règles de ta ville, plateformes, et les dates à ne pas rater.')}</>
+    ) : (
+      <>{rubriques}<div className="jo-m"><span>Mois par mois</span>
+        {(tousMois ? mois : mois.slice(0, 6)).map(m => <button key={m} type="button" className="jc-chip" onClick={() => { setVue(m); page.current?.scrollIntoView({ block: 'start' }) }}>{nomMois(m, annee)}</button>)}
+        {!tousMois && mois.length > 6 && <button type="button" className="jo-l" onClick={() => setTousMois(true)}>Plus ancien</button>}
+      </div></>
+    )
+  })()
+
   return (
     <div className="jr jo jc-vars" ref={page} id="journal">
       <div className="jr-c jo-p">
@@ -177,7 +194,7 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
               {gratuit ? <span>Formule gratuite : les 3 dernières nouvelles</span> : (
                 <label className="jo-s"><MagnifyingGlass size={16} /><input value={q} onChange={e => { setQ(e.target.value); setVue(null) }} placeholder="Chercher" aria-label="Chercher dans le journal" /></label>
               )}
-              {(!gratuit || garde.size > 0) && <button type="button" className="jo-l" aria-pressed={vue === 'gardees'} onClick={() => { setQ(''); setVue(v => (v === 'gardees' ? null : 'gardees')) }}><BookmarkSimple size={16} weight={vue === 'gardees' ? 'fill' : 'regular'} />Gardées</button>}
+              {(!gratuit || garde.size > 0) && <button type="button" className="jo-l" aria-pressed={vue === 'gardees'} onClick={() => { setQ(''); setVue(v => (v === 'gardees' ? null : 'gardees')) }}><BookmarkSimple size={16} weight={vue === 'gardees' ? 'fill' : 'regular'} />Gardées{garde.size > 0 && ` (${nouvelles.filter(n => cles(n).length).length})`}</button>}
             </div>
           </div>
         </header>
@@ -189,7 +206,7 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
               <button type="button" className="jo-l" onClick={fermer}><CaretLeft size={14} weight="bold" />Revenir au journal</button>
             </div>
             {trouvees.length ? <div className="jo-li">{trouvees.slice(0, 80).map(n => lien(n))}</div>
-              : <p className="jo-x" style={{ marginTop: 14 }}>{mots ? 'Rien sur ce sujet. Essaie un mot plus court.' : 'Aucune nouvelle gardée. Dans un article, touche « … » puis « Garder pour plus tard ».'}</p>}
+              : <p className="jo-x" style={{ marginTop: 14 }}>{mots ? 'Rien sur ce sujet. Essaie un mot plus court.' : 'Aucune nouvelle gardée. Ouvre une nouvelle, puis touche « Garder ».'}</p>}
           </>
         ) : !une ? (
           <p className="jo-x" style={{ margin: '24px 0 0', textAlign: 'center' }}>Aucune nouvelle pour le moment. Reviens demain.</p>
@@ -203,47 +220,24 @@ export default function JournalView({ nouvelles, dates, gratuit, prix, jour, lue
                     <div><p className="jo-x">{une.texte}</p>{action(une)}</div>
                     {histoire('Comment on en est arrivé là', une.histoire)}
                   </div>
-                  {barre(une)}
+                  <div className="jo-b"><a className="jc-cta g" style={{ color: '#fff' }} href={`#actu-${une.id}`}>Lire la nouvelle <ArrowRight size={14} weight="bold" /></a>{garderBtn(une)}</div>
                 </article>
                 {petites(annonces.slice(0, 6))}
               </div>
               <div className="jo-d">
-                {suite.slice(0, 2).map(n => <article key={n.id} className="jo-2">{etiquette(n)}<h3><a href={`#actu-${n.id}`}>{n.titre}</a></h3><p className="jo-x">{n.texte}</p>{action(n)}{source(n)}</article>)}
+                {suite.slice(0, 2).map(n => <article key={n.id} className="jo-2">{etiquette(n)}<h3><a href={`#actu-${n.id}`}>{n.titre}</a></h3><p className="jo-x">{n.texte}</p>{action(n)}<div className="jo-b s">{source(n)}{garderBtn(n, true)}</div></article>)}
                 {petites(annonces.slice(6), true)}
               </div>
             </div>
 
-            {dates.length > 0 && (
-              <section className="jo-e"><h3 style={{ margin: '0 0 14px' }}>Dates à retenir</h3><ul>
-                {dates.map(d => {
-                  const j = new Date(`${d.date}T12:00:00Z`)
-                  return <li key={d.id}><a href={`#actu-${d.id}`}><span className="jo-j"><i>{j.getUTCDate() === 1 ? '1er' : j.getUTCDate()}</i>{j.toLocaleDateString('fr-FR', { ...TZ, month: 'short' })}</span><span><b>{d.texte}</b>{d.note && <small>{d.note}</small>}</span></a></li>
-                })}
-              </ul></section>
-            )}
-
-            {reste.length > 0 && (() => {
-              const rubriques = <div className="jo-r">{RUBRIQUES.map(r => ({ r, l: reste.filter(n => n.rubrique === r).slice(0, 4) })).map(({ r, l }) => <section key={r}><h4>{r}</h4>{l.length ? l.map(n => lien(n)) : <span className="jc-lab">Rien de neuf.</span>}</section>)}</div>
-              return gratuit ? (
-                <><div className="jo-fl">{rubriques}</div>{mur('La suite du journal est pour les abonnés', 'Tu viens de lire les 3 dernières nouvelles. Avec Standard, tu lis tout le reste : impôts, règles de ta ville, plateformes, et les dates à ne pas rater.')}</>
-              ) : (
-                <>{rubriques}<div className="jo-m"><span>Mois par mois</span>
-                  {(tousMois ? mois : mois.slice(0, 6)).map(m => <button key={m} type="button" className="jc-chip" onClick={() => { setVue(m); page.current?.scrollIntoView({ block: 'start' }) }}>{nomMois(m, annee)}</button>)}
-                  {!tousMois && mois.length > 6 && <button type="button" className="jo-l" onClick={() => setTousMois(true)}>Plus ancien</button>}
-                </div></>
-              )
-            })()}
+            {gratuit && suiteDuJournal}
           </>
         )}
       </div>
+      {!cherche && une && dates.length > 0 && <DatesView dates={dates} etats={etats} rappel={rappel} onEtat={changerDate}
+        onRappel={() => cocher([{ cle: 'rappel', etat: rappel ? 'non' : null }], { texte: rappel ? 'Rappels coupés' : 'Je te préviens 7 jours avant' })} />}
+      {!cherche && !gratuit && suiteDuJournal && <div className="jr-c jo-p">{suiteDuJournal}</div>}
       {toast}
     </div>
   )
-}
-
-function LienAnnonce({ a, className }: { a: Annonce; className?: string }) {
-  const contenu = <><b>{a.titre}</b><span>{a.texte}</span><em>{a.lien}</em></>
-  return a.href.startsWith('/')
-    ? <Link href={a.href} prefetch={false} className={className}>{contenu}</Link>
-    : <a href={a.href} target="_blank" rel="noopener noreferrer" className={className}>{contenu}</a>
 }

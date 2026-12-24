@@ -20,6 +20,9 @@ import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { buildRevenueLines, totaux, normName } from '@/lib/finances/engine'
 import { fiscalCategory } from '@/lib/finances/fiscal'
+import { getCachedPublishedActualites } from '@/lib/queries/cache'
+import { forAudience } from '@/lib/actualites/audience'
+import { datesARetenir, reunirSujets } from '@/lib/actualites/journal'
 import { createNotification } from './create'
 import { shortDate, stayLabel } from './present'
 
@@ -102,6 +105,40 @@ async function ruleInvitation(userId: string, today: string): Promise<number> {
       severity: 'info',
       dedupKey: `invitation:${v.id}_${v.suivi.rappel}`,
       expiresAt: endOfDay(addDaysIso(today, 14)),
+    })) created++
+  }
+  return created
+}
+
+// ─── Dates à retenir du journal, 7 jours avant (abonnés, réglage « rappel ») ───
+// Une seule notification par jour d'échéance, même si plusieurs dates tombent ensemble.
+async function ruleDatesJournal(userId: string, today: string): Promise<number> {
+  const db = svc()
+  const { data: profil } = await db.from('profiles').select('plan').eq('id', userId).maybeSingle()
+  if (!profil?.plan || profil.plan === 'decouverte') return 0
+  const [{ data: coches, error }, { data: logements }, actus] = await Promise.all([
+    db.from('journal_coches').select('cle').eq('user_id', userId).limit(1000),
+    db.from('logements').select('adresse').eq('user_id', userId),
+    getCachedPublishedActualites(),
+  ])
+  // Table absente ou illisible : on ne rappelle pas une date peut-être déjà faite
+  if (error) return 0
+  const reglees = new Set((coches ?? []).map((c: { cle: string }) => c.cle))
+  if (reglees.has('rappel')) return 0
+  const adresses = (logements ?? []).map((l: { adresse: string | null }) => l.adresse ?? '').filter(Boolean)
+  const proches = datesARetenir(reunirSujets(forAudience(actus, 'hote')), adresses, today).filter(d => d.jours >= 1 && d.jours <= 7 && !reglees.has(d.cle))
+  let created = 0
+  for (const jour of [...new Set(proches.map(d => d.date))]) {
+    const l = proches.filter(d => d.date === jour)
+    if (await createNotification({
+      recipientId: userId, category: 'fiscal', type: 'date_journal',
+      title: l.length === 1 ? `Avant le ${shortDate(jour)} : ${l[0].texte}` : `${l.length} dates à retenir avant le ${shortDate(jour)}`,
+      body: l.length === 1 ? [l[0].qui, l[0].detail.risque].filter(Boolean).map(s => String(s).replace(/\.$/, '')).join('. ') + '.' : `${l.map(d => d.texte).join(', ')}.`,
+      ctaLabel: 'Voir mes dates',
+      ctaHref: '/dashboard/actualites#dates',
+      severity: 'info',
+      dedupKey: `date_journal:${jour}`,
+      expiresAt: endOfDay(jour),
     })) created++
   }
   return created
@@ -268,6 +305,7 @@ export interface RulesRunResult {
   stripeIncomplete: number
   syncFailed: number
   invitation: number
+  datesJournal: number
   total: number
   durationMs: number
 }
@@ -279,7 +317,7 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
   const safe = async (fn: () => Promise<number>, name: string): Promise<number> => {
     try { return await fn() } catch (e) { console.error(`[rules:${name}]`, e); return 0 }
   }
-  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation] = await Promise.all([
+  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal] = await Promise.all([
     safe(() => ruleArriveeDemain(userId, today), 'arrivee_demain'),
     safe(() => ruleCautionDepart(userId, today), 'caution_depart'),
     safe(() => ruleContratNonSigne(userId, today), 'contrat_non_signe'),
@@ -287,10 +325,11 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
     safe(() => ruleStripeIncomplete(userId, today), 'stripe_incomplete'),
     safe(() => ruleSyncFailed(userId), 'sync_failed'),
     safe(() => ruleInvitation(userId, today), 'invitation'),
+    safe(() => ruleDatesJournal(userId, today), 'dates_journal'),
   ])
   return {
-    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation,
-    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed + invitation,
+    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal,
+    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed + invitation + datesJournal,
     durationMs: Date.now() - t0,
   }
 }
