@@ -11,7 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-25 · fiscalite · LMNP réel : la réduction d'impôt OGA est supprimée depuis les revenus 2025 (https://declarer-ma-location-meublee.com/fiscalite-meuble-tourisme-2026/)
 - 2026-10-27 · reservation-directe · Abritel impose la parité tarifaire avec ton site direct dès le 29 octobre (https://www.rentalscaleup.com/fr/vrbo-impose-a-tous-les-hotes-une-commission-unique-de-12-ce-qui-change-le-29-octobre/)
 - 2026-10-27 · menage · Vacances scolaires du 19 décembre : prépare ton planning ménage pour les hôtes · pour menage (https://www.service-public.gouv.fr/particuliers/vosdroits/F31952?lang=fr)
 - 2026-10-28 · reglementation · Poêle ou cheminée dans ton meublé : le ramonage annuel est obligatoire
@@ -68,3 +67,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-20 · communes · Mise à jour Nice : le plafond de meublés passerait de 691 à 365 en 2027 (https://www.petitesaffiches.fr/politique,104/a-nice-le-nombre-d-autorisations,48342.html)
 - 2026-12-20 · entreprise · Tu lances ton activité en janvier : demande l'ACRE dans les 60 jours · pour photographe, menage, depannage (https://www.service-public.gouv.fr/particuliers/vosdroits/F11677)
 - 2026-12-22 · communes · Paris durcit la compensation pour transformer un logement en meublé touristique (https://www.paris.fr/pages/meubles-de-tourisme-durcissement-de-la-regle-de-compensation-pour-rendre-les-logements-aux-parisiens-37674)
+- 2026-12-24 · fiscalite · Mise à jour : budget 2027 adopté le 18 décembre, l'amortissement LMNP plafonné (https://cms.law/en/fra/legal-updates/le-projet-de-loi-de-finances-pour-2027-definitivement-adopte-par-l-assemblee-nationale)
