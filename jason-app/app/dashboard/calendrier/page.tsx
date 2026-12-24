@@ -95,6 +95,9 @@ export interface VoyageurOption {
 export interface LogementOption {
   id: string
   nom: string
+  /** Pour qui le logement est géré (conciergerie) */
+  proprietaire?: string | null
+  adresse?: string | null
 }
 
 export type { MenageSlot } from '@/lib/menage/compute'
@@ -165,7 +168,7 @@ export default async function CalendrierPage() {
       .order('prenom'),
     supabase
       .from('logements')
-      .select('id, nom, adresse, menage_duree_min, menage_heure_defaut, menage_notes, contact_menage_nom, contact_menage_tel, frais_menage, ical_airbnb, ical_booking, ical_vrbo, ical_autre')
+      .select('id, nom, adresse, proprietaire_nom, menage_duree_min, menage_heure_defaut, menage_notes, contact_menage_nom, contact_menage_tel, frais_menage, ical_airbnb, ical_booking, ical_vrbo, ical_autre')
       .eq('user_id', userId)
       .order('nom'),
     getActiveProperty(),
@@ -278,6 +281,8 @@ export default async function CalendrierPage() {
   const logementOptions: LogementOption[] = (logementsRaw ?? []).map((l: any) => ({
     id: l.id,
     nom: l.nom ?? 'Logement',
+    proprietaire: l.proprietaire_nom ?? null,
+    adresse: l.adresse ?? null,
   }))
 
   // ── Calcul des créneaux ménage auto ─────────────────────────────────────
