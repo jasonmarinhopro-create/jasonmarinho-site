@@ -234,7 +234,8 @@ Crée `data/actualites-queue/AAAAMMJJ-HHmm.json` : un tableau de 1 à 3 objets.
 [
   {
     "title": "Titre court et factuel (60 à 80 caractères)",
-    "summary": "2 à 5 phrases : le fait, puis ce que ça change concrètement pour le lecteur. Tutoiement.",
+    "summary": "2 à 4 phrases : seulement le fait et ce que ça change. Sans le conseil. Tutoiement.",
+    "action": "1 ou 2 phrases : ce que le lecteur fait maintenant.",
     "category": "entreprise",
     "audience": ["photographe", "menage"],
     "source_url": "https://source-fiable.fr/article",
@@ -246,6 +247,24 @@ Crée `data/actualites-queue/AAAAMMJJ-HHmm.json` : un tableau de 1 à 3 objets.
 Obligatoires : `title`, `summary`, `category`. Recommandés : `audience`
 (sinon : hôtes), `source_url`. Facultatifs : `read_time_minutes` (1 à 5),
 `is_update`.
+
+**Champs du journal des hôtes** (depuis le 24/12/2026, pour toute actualité
+d'hôte ; les laisser de côté s'ils ne s'appliquent pas, ne rien inventer) :
+
+- `action` : affiché sous « Ce que tu fais ». Ne pas répéter ce conseil dans
+  `summary` : l'app recolle les deux pour la lettre et les espaces des pros.
+  Rien à faire : ne pas mettre `action`.
+- `ville` : le nom de la commune (« Nice »), seulement si l'actualité ne
+  concerne qu'elle. Elle remonte chez les hôtes qui y louent.
+- `deadline_date` (`AAAA-MM-JJ`), `deadline_texte` (40 signes au plus, à
+  l'impératif : « Relis tes horaires Abritel ») et `deadline_note` (60 signes au
+  plus : pour qui, ou à quelle condition) : seulement si la source donne une date
+  à venir. Affichés dans « Dates à retenir ».
+- `sujet` : pour une « Mise à jour » (`is_update`), le même nom court que les
+  actualités précédentes du sujet (`budget-2027-amortissement-lmnp`). L'app n'en
+  montre qu'une, avec l'histoire. Sans `sujet`, elle le retrouve si les textes se
+  ressemblent.
+- `fiche` : la fiche du Guide sur ce sujet, parmi `commun-taxe-sejour`, `commun-fiche-police`, `commun-pricing`, `commun-avis`, `commun-litiges`, `gites-statut`, `gites-fiscalite`, `gites-obligations`, `gites-dpe`, `gites-permis`, `gites-copropriete`, `chambres-regles`, `chambres-fiscalite`, `conciergerie-hoguet`, `conciergerie-statut`, `direct-contrat`, `direct-assurance`, `direct-paiement`.
 
 Catégories (slugs exacts) :
 

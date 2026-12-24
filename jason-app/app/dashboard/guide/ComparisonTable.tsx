@@ -1,7 +1,4 @@
-'use client'
-
-import { useState } from 'react'
-import { HouseLine, Coffee, Buildings, Handshake, Table, ArrowRight, CheckCircle, MinusCircle } from '@phosphor-icons/react/dist/ssr'
+import { HouseLine, Coffee, Buildings, Handshake, CheckCircle, MinusCircle } from '@phosphor-icons/react/dist/ssr'
 
 type Cell = { value: string; tone?: 'ok' | 'warn' | 'neutral' }
 
@@ -110,27 +107,8 @@ function ToneIcon({ tone }: { tone?: Cell['tone'] }) {
 }
 
 export default function ComparisonTable() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <div style={s.wrap} className="fade-up">
-      <button onClick={() => setOpen(o => !o)} style={s.toggle} aria-expanded={open}>
-        <span style={s.toggleLeft}>
-          <span style={s.toggleIcon}>
-            <Table size={16} weight="fill" />
-          </span>
-          <div style={{ textAlign: 'left' as const }}>
-            <div style={s.toggleTitle}>Tableau comparatif des 4 profils</div>
-            <div style={s.toggleDesc}>Statut, fiscalité, TVA, plafonds, plateformes, d&apos;un coup d&apos;œil</div>
-          </div>
-        </span>
-        <span style={{ ...s.chevron, transform: open ? 'rotate(90deg)' : 'rotate(0deg)' }}>
-          <ArrowRight size={14} weight="bold" />
-        </span>
-      </button>
-
-      {open && (
-        <div style={s.tableWrap}>
+        <div style={s.tableWrap} className="jo-cmp">
           <table style={s.table}>
             <thead>
               <tr>
@@ -155,7 +133,7 @@ export default function ComparisonTable() {
                   {PROFILES.map(p => {
                     const cell = row.values[p.id]
                     return (
-                      <td key={p.id} style={s.td}>
+                      <td key={p.id} style={s.td} data-l={p.label}>
                         <div style={s.cellInner}>
                           <ToneIcon tone={cell.tone} />
                           <span style={s.cellText}>
@@ -175,59 +153,13 @@ export default function ComparisonTable() {
             </tbody>
           </table>
         </div>
-      )}
-    </div>
   )
 }
 
 const s: Record<string, React.CSSProperties> = {
-  wrap: {
-    marginBottom: '24px',
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: '16px',
-    overflow: 'hidden' as const,
-  },
-  toggle: {
-    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-    width: '100%',
-    padding: '16px 20px',
-    background: 'transparent',
-    border: 'none',
-    cursor: 'pointer',
-    color: 'var(--text)',
-    fontFamily: 'inherit',
-    gap: '12px',
-  },
-  toggleLeft: {
-    display: 'inline-flex', alignItems: 'center', gap: '12px',
-  },
-  toggleIcon: {
-    width: '32px', height: '32px', borderRadius: '9px',
-    background: 'var(--accent-bg)',
-    color: 'var(--accent-text)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    flexShrink: 0,
-  },
-  toggleTitle: {
-    fontSize: '14px', fontWeight: 500,
-    color: 'var(--text)',
-    marginBottom: '2px',
-  },
-  toggleDesc: {
-    fontSize: '12px', fontWeight: 300,
-    color: 'var(--text-3)',
-  },
-  chevron: {
-    color: 'var(--text-3)',
-    transition: 'transform 0.2s',
-    display: 'flex',
-  },
-
   tableWrap: {
     overflowX: 'auto' as const,
-    borderTop: '1px solid var(--border)',
-    padding: '8px',
+    marginTop: 12,
   },
   table: {
     width: '100%',

@@ -1,6 +1,6 @@
 // Composant serveur, toutes les cards du Guide LCD sont rendues côté serveur.
 // Permet de retirer ~30 icônes Phosphor et ~700 lignes de JSX du bundle client.
-// Le filtre/recherche est géré côté client (GuideUI) via DOM data-attributes.
+// Le sommaire (lib/guide/sommaire.ts) et la recherche sont dans GuideUI.
 
 import {
   HouseLine, Coffee, Buildings, Handshake, Sparkle,
@@ -708,105 +708,48 @@ const GUIDE_CARDS: GuideCard[] = [
   },
 ]
 
-const RULE_STYLES: Record<RuleType, { color: string; bg: string }> = {
-  // Point d'attention en ambre (avant : rouge, lu comme une alerte partout)
-  warn: { color: 'var(--ton-ambre)', bg: 'rgba(255,213,107,0.16)' },
-  ok:   { color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
-  info: { color: 'var(--text-2)', bg: 'var(--surface-2)' },
-}
-
 function RuleIcon({ type }: { type: RuleType }) {
-  if (type === 'warn') return <Warning size={14} weight="fill" />
-  if (type === 'ok')   return <CheckCircle size={14} weight="fill" />
-  return <Info size={14} weight="fill" />
+  if (type === 'warn') return <Warning size={16} weight="fill" />
+  if (type === 'ok')   return <CheckCircle size={16} weight="fill" />
+  return <Info size={16} weight="fill" />
 }
 
-function GuideCardItem({ card }: { card: GuideCard }) {
-  const profileDef = PROFILE_DEFS[card.profile]
-  const searchText = [card.title, card.subtitle, card.keywords ?? ''].join(' ').toLowerCase()
+/** Les règles d'une fiche, puis ses sources */
+function Regles({ card }: { card: GuideCard }) {
   return (
-    <div
-      id={card.id}
-      style={s.card}
-      className="glass-card"
-      data-guide-card=""
-      data-profile={card.profile}
-      data-search={searchText}
-    >
-      <div style={{ ...s.profileBadge, color: profileDef.color, background: profileDef.bg, borderColor: `color-mix(in srgb, ${profileDef.color} 25%, transparent)` }}>
-        {profileDef.icon}
-        {profileDef.label}
-      </div>
-      <div style={s.cardHead}>
-        <div style={{ ...s.iconBox, background: card.iconBg, color: card.iconColor }}>
-          {card.icon}
+    <>
+      {card.rules.map((rule, i) => (
+        <div key={i} className="jo-rg">
+          <span className={rule.type === 'warn' ? 'jc-ic w' : 'jc-ic'}><RuleIcon type={rule.type} /></span>
+          <div>{rule.text}</div>
         </div>
-        <div>
-          <h3 style={s.cardTitle}>{card.title}</h3>
-          <p style={s.cardSub}>{card.subtitle}</p>
-        </div>
-      </div>
-      <div style={s.rules}>
-        {card.rules.map((rule, i) => {
-          const rc = RULE_STYLES[rule.type]
-          return (
-            <div key={i} style={{ ...s.rule, background: rc.bg }}>
-              <span style={{ color: rc.color, flexShrink: 0, marginTop: '1px', display: 'flex' }}>
-                <RuleIcon type={rule.type} />
-              </span>
-              <span style={s.ruleText}>{rule.text}</span>
-            </div>
-          )
-        })}
-      </div>
-
-      {APP_LINKS[card.id] && (
-        <div style={s.appLinks}>
-          {APP_LINKS[card.id].map(l => (
-            <Link key={l.href + l.label} href={l.href} style={l.kind === 'outil' ? s.appLinkTool : s.appLinkFormation}>
-              {l.kind === 'outil' ? <Wrench size={12} weight="fill" /> : <GraduationCap size={12} weight="fill" />}
-              {l.label}
-              <ArrowRight size={11} weight="bold" />
-            </Link>
-          ))}
-        </div>
-      )}
-
-      {card.articles && card.articles.length > 0 && (
-        <div style={s.articlesBlock}>
-          <div style={s.articlesLabel}>
-            <BookOpen size={12} weight="fill" />
-            Approfondir
-          </div>
-          <div style={s.articlesList}>
-            {card.articles.map(a => (
-              <a
-                key={a.slug}
-                href={`${BLOG_BASE}${a.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={s.articleLink}
-              >
-                <span>{a.label}</span>
-                <ArrowUpRight size={11} weight="bold" />
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-
+      ))}
       {card.sources && card.sources.length > 0 && (
-        <p style={s.sources}>
+        <p className="jo-src">
           Sources :{' '}
           {card.sources.map((src, i) => (
-            <span key={src.url}>
-              {i > 0 && ' · '}
-              <a href={src.url} target="_blank" rel="noopener noreferrer nofollow" style={s.sourceLink}>{src.label}</a>
-            </span>
+            <span key={src.url}>{i > 0 && ', '}<a href={src.url} target="_blank" rel="noopener noreferrer nofollow">{src.label}</a></span>
           ))}
         </p>
       )}
-    </div>
+    </>
+  )
+}
+
+/** Outils de l'app, formations et articles liés à une fiche */
+function Liens({ card }: { card: GuideCard }) {
+  const liens = APP_LINKS[card.id] ?? []
+  if (!liens.length && !card.articles?.length) return null
+  return (
+    <section className="jr-c">
+      <div className="jc-lab">Pour aller plus loin</div>
+      {liens.map(l => (
+        <Link key={l.href + l.label} href={l.href} prefetch={false} className="jo-fe"><span>{l.label}<small>{l.kind === 'outil' ? 'Dans Guidhôte' : 'Formation'}</small></span><ArrowRight size={14} weight="bold" /></Link>
+      ))}
+      {card.articles?.map(a => (
+        <a key={a.slug} href={`${BLOG_BASE}${a.slug}`} target="_blank" rel="noopener noreferrer" className="jo-fe"><span>{a.label}<small>Article</small></span><ArrowUpRight size={14} weight="bold" /></a>
+      ))}
+    </section>
   )
 }
 
@@ -838,91 +781,10 @@ const APP_LINKS: Record<string, AppLink[]> = {
   'direct-fidelisation':     [O('/dashboard/voyageurs', 'Mes voyageurs')],
 }
 
-export const GUIDE_CARD_COUNT = GUIDE_CARDS.length
-
-function buildSearchText(card: GuideCard): string {
-  return [card.title, card.subtitle, card.keywords ?? '']
-    .join(' ')
-    .toLowerCase()
-}
-
-export default function GuideCards() {
-  return (
-    <div
-      className="dash-grid-2 fade-up d2 guide-cards-grid"
-      style={{ marginBottom: '32px' }}
-      data-guide-cards
-    >
-      {GUIDE_CARDS.map(card => (
-        <GuideCardItem key={card.id} card={card} />
-      ))}
-    </div>
-  )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  card: {
-    padding: 'var(--s-6)',
-    borderRadius: 'var(--r-xl)',
-    display: 'flex', flexDirection: 'column' as const, gap: '0',
-    position: 'relative' as const,
-    scrollMarginTop: '90px',
-    transition: 'border-color var(--d-base) var(--ease-smooth), box-shadow var(--d-base) var(--ease-smooth), transform var(--d-base) var(--ease-smooth)',
-  },
-  profileBadge: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.6px',
-    textTransform: 'uppercase' as const, padding: '4px 10px',
-    borderRadius: 'var(--r-pill)', border: '1px solid',
-    marginBottom: 'var(--s-4)', alignSelf: 'flex-start' as const,
-  },
-  cardHead: { display: 'flex', alignItems: 'flex-start', gap: 'var(--s-4)', marginBottom: 'var(--s-4)' },
-  iconBox: {
-    width: '48px', height: '48px', borderRadius: 'var(--r-lg)',
-    flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-    transition: 'transform var(--d-base) var(--ease-spring)',
-  },
-  cardTitle: {
-    fontFamily: 'var(--font-fraunces), serif',
-    fontSize: 'var(--t-lg)', fontWeight: 400,
-    color: 'var(--text)', margin: '0 0 var(--s-1)',
-    letterSpacing: 'var(--ls-snug)',
-  },
-  cardSub: { fontSize: 'var(--t-xs)', fontWeight: 400, color: 'var(--text-2)', margin: 0 },
-  rules: { display: 'flex', flexDirection: 'column' as const, gap: 'var(--s-2)' },
-  rule: {
-    display: 'flex', alignItems: 'flex-start', gap: 'var(--s-3)',
-    padding: 'var(--s-3) var(--s-3)', borderRadius: 'var(--r-md)',
-  },
-  ruleText: {
-    fontSize: 'var(--t-sm)', fontWeight: 400, color: 'var(--text-2)',
-    lineHeight: 'var(--lh-base)',
-  },
-  appLinks: { display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: 'var(--s-4)' },
-  appLinkTool: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 10px', borderRadius: '8px',
-    background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)',
-    fontSize: '12px', fontWeight: 600, textDecoration: 'none',
-  },
-  appLinkFormation: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 10px', borderRadius: '8px',
-    background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-2)',
-    fontSize: '12px', fontWeight: 600, textDecoration: 'none',
-  },
-  articlesBlock: { marginTop: 'var(--s-4)', paddingTop: 'var(--s-4)', borderTop: '1px solid var(--border)' },
-  sources: { margin: 0, fontSize: '11.5px', lineHeight: 1.5, color: 'var(--text-3)' },
-  sourceLink: { color: 'var(--text-2)', textDecoration: 'underline', textUnderlineOffset: '2px' },
-  articlesLabel: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-1)',
-    fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.6px',
-    textTransform: 'uppercase' as const, color: 'var(--text-3)', marginBottom: 'var(--s-2)',
-  },
-  articlesList: { display: 'flex', flexDirection: 'column' as const, gap: 'var(--s-1)' },
-  articleLink: {
-    display: 'inline-flex', alignItems: 'center', gap: 'var(--s-2)',
-    fontSize: 'var(--t-xs)', fontWeight: 500, color: 'var(--text-2)', textDecoration: 'none',
-    padding: '6px 10px', borderRadius: 'var(--r-sm)',
-    transition: 'background var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth)',
-    alignSelf: 'flex-start' as const, maxWidth: '100%',
-  },
-}
+/** Chaque fiche rendue côté serveur, ouverte une par une par GuideUI */
+export interface FicheRendue { recherche: string; regles: React.ReactNode; liens: React.ReactNode }
+export const FICHES: Record<string, FicheRendue> = Object.fromEntries(GUIDE_CARDS.map(card => [card.id, {
+  recherche: [card.title, card.subtitle, card.keywords ?? ''].join(' '),
+  regles: <Regles card={card} />,
+  liens: <Liens card={card} />,
+}]))

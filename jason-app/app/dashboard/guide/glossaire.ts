@@ -1,0 +1,22 @@
+/** Les mots compliqués du Guide */
+export const GLOSSARY: { term: string; def: string }[] = [
+  { term: 'LCD', def: 'Location de Courte Durée, location meublée touristique de moins de 30 jours.' },
+  { term: 'LMNP', def: 'Loueur en Meublé Non Professionnel, statut fiscal de la majorité des hôtes (recettes ≤ 23 000 € ou ≤ autres revenus d’activité du foyer). En courte durée, cotisations sociales dues quand même au-delà de 23 000 € de recettes.' },
+  { term: 'LMP', def: 'Loueur en Meublé Professionnel : recettes > 23 000 € ET > autres revenus d’activité du foyer ; cotisations sociales et fiscalité des professionnels (plus-values, déficits).' },
+  { term: 'EI', def: 'Entreprise Individuelle, création gratuite, régime des travailleurs indépendants, responsabilité limitée au patrimoine professionnel depuis mai 2022.' },
+  { term: 'SASU', def: 'Société par Actions Simplifiée Unipersonnelle, assimilé-salarié, responsabilité limitée au capital, optimisation salaire/dividendes.' },
+  { term: 'Micro-BIC', def: 'Régime micro pour les Bénéfices Industriels et Commerciaux, abattement forfaitaire (30 % non classé, 50 % classé ou chambres d\'hôtes) sans déduction réelle.' },
+  { term: 'Régime réel', def: 'Régime fiscal qui permet de déduire toutes les charges réelles (amortissement, intérêts, travaux), souvent plus avantageux > 30 k€/an.' },
+  { term: 'Atout France', def: 'Organisme qui classe les meublés de tourisme de 1 à 5 étoiles ; classement valable 5 ans, donne accès à l\'abattement micro-BIC de 50 % (au lieu de 30 %).' },
+  { term: 'Loi Le Meur', def: 'Loi de 2024 qui a aligné la fiscalité des meublés de tourisme non classés sur celle des LLD (abattement 30 %, plafond 15 000 €).' },
+  { term: 'Loi Hoguet', def: 'Loi de 1970 qui encadre les professionnels de l\'immobilier, s\'applique aux conciergeries qui encaissent les loyers pour le compte du propriétaire.' },
+  { term: 'ERP', def: 'Établissement Recevant du Public, règles de sécurité incendie strictes ; bascule à partir de 5 chambres ou 15 personnes en chambres d\'hôtes.' },
+  { term: 'RC Pro', def: 'Responsabilité Civile Professionnelle, couvre les dommages causés à un tiers dans l\'exercice de l\'activité ; obligatoire pour les conciergeries.' },
+  { term: 'DPE', def: 'Diagnostic de Performance Énergétique, classe le logement de A à G ; les G sont interdits à la location depuis 2025, F en 2028, E en 2034.' },
+  { term: 'HACCP', def: 'Hazard Analysis Critical Control Point, démarche d\'hygiène alimentaire applicable aux chambres d\'hôtes servant un petit-déjeuner.' },
+  { term: 'PMR', def: 'Personne à Mobilité Réduite, l\'accessibilité PMR est obligatoire pour les ERP (chambres d\'hôtes > 5 chambres).' },
+  { term: 'GMB', def: 'Google My Business (devenu Google Business Profile), fiche gratuite indispensable pour la visibilité locale et la réservation directe.' },
+  { term: 'Channel manager', def: 'Logiciel qui synchronise calendriers, prix et messages entre Airbnb, Booking, Vrbo, Driing et site propre (Smoobu, Lodgify, Hospitable…).' },
+  { term: 'Aircover', def: 'Assurance dommages incluse par Airbnb pour les hôtes, couverture limitée, ne remplace pas une vraie assurance LCD.' },
+  { term: 'Cerfa 14004*04', def: 'Formulaire de déclaration en mairie pour la mise en location d\'un meublé de tourisme, obligatoire avant la 1ère location.' },
+]

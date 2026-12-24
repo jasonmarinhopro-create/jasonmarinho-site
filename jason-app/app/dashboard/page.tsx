@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { getProfile } from '@/lib/queries/profile'
 import { forAudience } from '@/lib/actualites/audience'
+import { reunirSujets } from '@/lib/actualites/journal'
 import { getUserSpaces } from '@/lib/queries/spaces'
 import { redirect } from 'next/navigation'
 import { perfTimer } from '@/lib/perf/server-timing'
@@ -271,7 +272,7 @@ export default async function DashboardPage() {
     id?: string; nom: string | null; ical_airbnb: string | null; ical_booking: string | null; ical_vrbo: string | null; ical_autre: string | null
     prix_airbnb_nuit: number | null; prix_booking_nuit: number | null; prix_direct_nuit: number | null
   }> | null }>(1, { data: [] })
-  const allCachedNews             = forAudience(pick<any[]>(2, []), 'hote')
+  const allCachedNews             = reunirSujets(forAudience(pick<any[]>(2, []), 'hote'))
   const { data: entriesAll }      = pick<{ data: any[] | null }>(3, { data: [] })
   const { data: objectifData }    = pick<{ data: any | null }>(4, { data: null })
   const communityGroups           = pick<any[]>(5, [])

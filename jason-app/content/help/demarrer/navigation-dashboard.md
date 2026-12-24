@@ -9,7 +9,7 @@ updatedAt: "2026-11-18"
 ## Au quotidien
 
 - **Accueil** : « À faire aujourd'hui », tes prochaines arrivées et départs, tes déclarations en attente
-- **S'informer** : deux onglets. **Actualités**, la veille réglementaire et fiscale pour les hôtes, avec un point rouge quand il y a du nouveau. **Guide LCD**, les règles de ta location (taxe de séjour, fiche de police, contrat, assurance…), fiche par fiche
+- **S'informer** : deux onglets. **Actualités**, le journal de l'hôte : ce qui change, ce que tu fais, et les dates à retenir (les 3 dernières nouvelles en gratuit, tout le journal avec Standard). **Guide LCD**, les règles de ta location (taxe de séjour, fiche de police, contrat, assurance…), fiche par fiche
 - **Calendrier** : tes réservations (Airbnb, Booking, directes) et l'onglet **Ménage**
 - **Mes réservations** : la liste de tous tes séjours, synchronisés ou saisis à la main
 

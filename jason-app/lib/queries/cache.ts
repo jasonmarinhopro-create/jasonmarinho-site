@@ -10,6 +10,7 @@
 
 import { unstable_cache } from 'next/cache'
 import { dedupeActualites } from '@/lib/actualites/dedup'
+import { annoterSujets, type Etape } from '@/lib/actualites/journal'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 
 export const CACHE_TAGS = {
@@ -115,6 +116,15 @@ export interface CachedActualite {
   read_time_minutes?: number | null
   /** Public : hôtes, photographes, ménage (absent = hôtes) */
   audience?: string[] | null
+  /** Journal des hôtes (lib/actualites/journal.ts, migration 20261224_236) */
+  fait?: string | null
+  action?: string | null
+  ville?: string | null
+  sujet?: string | null
+  fiche?: string | null
+  deadline_texte?: string | null
+  deadline_note?: string | null
+  histoire?: Etape[]
 }
 
 export const getCachedPublishedActualites = unstable_cache(
@@ -128,14 +138,17 @@ export const getCachedPublishedActualites = unstable_cache(
       .order('is_pinned', { ascending: false, nullsFirst: false })
       .order('published_at', { ascending: false, nullsFirst: false })
     // Colonne audience (migration 20261017_137) : sans elle, tout est pour les hôtes
-    let { data, error } = await query(`${cols}, audience`)
+    // Champs du journal des hôtes : migration 20261224_236
+    let { data, error } = await query(`${cols}, audience, fait, action, ville, sujet, fiche, deadline_texte, deadline_note`)
+    if (error) ({ data, error } = await query(`${cols}, audience`))
     if (error) ({ data } = await query(cols))
     // Une seule actu par sujet à l'affichage (épinglées puis plus récentes
     // gardées) : filet de sécurité contre les reformulations de la veille
     // quotidienne, même si le nettoyage en base n'a pas été appliqué.
-    return dedupeActualites((data ?? []) as unknown as CachedActualite[])
+    // Avant cela, chaque actualité d'un feuilleton (même `sujet`) reçoit son histoire.
+    return dedupeActualites(annoterSujets((data ?? []) as unknown as CachedActualite[]))
   },
-  ['actualites-published-v3'],
+  ['actualites-published-v4'],
   { tags: [CACHE_TAGS.ACTUALITES_PUBLISHED], revalidate: 1800 },
 )
 

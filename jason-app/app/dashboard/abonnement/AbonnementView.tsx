@@ -21,7 +21,7 @@ const DECOUVERTE_FEATURES = [
   'Déclarations voyageurs (fiche de police, SIBA)',
   'Questions & réponses : 2 questions par mois',
   'Simulateurs (rentabilité, fiscalité) + audit de ta fiche Google',
-  'Guide LCD, actualités, modèles de messages (FR + EN)',
+  'Guide LCD, les 3 dernières actualités, modèles de messages (FR + EN)',
   'Sécurité voyageur (consulter + signaler)',
   '2 formations au choix',
 ]
@@ -33,6 +33,7 @@ const STANDARD_FEATURES = [
   'Performances détaillées',
   `${FORMATIONS_TOTAL} formations complètes`,
   'Questions & réponses illimitées',
+  'Le journal en entier : toutes les actualités, les dates à retenir et les règles de ta ville',
   'Support prioritaire',
 ]
 

@@ -32,3 +32,16 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 ## Articles bloqués du 25 au 30/11/2026
 
 - Depuis le 24/11, la routine « Rédaction article » ajoute l'image de partage `img/partage/blog--<slug>.jpg` ; le workflow « Auto-merge articles blog » n'acceptait pas ce dossier : la branche était jugée « hors périmètre » et rien n'était publié, sans échec visible (le job réussit). Dossiers `img/partage/blog--*`, `img/blog/*` et `data/blog-covers.json` ajoutés à la liste blanche. Articles du 25/11 (vidéo Airbnb) et du 27/11 (Réveillon) publiés à la main ; celui du 30/11 (« Nouvel An en LCD », branche `claude/awesome-pascal-yh78d6`) retenu : même sujet que le Réveillon du 27/11 (doublon, à décider par Jason).
+
+
+## Le journal de l'hôte (S'informer, 24/12/2026)
+
+Maquette validée par Jason (« l'idée 1 »), espace hôte seulement : photographes, ménage et maintenance gardent `ActualitesScreen` / `ActualitesView`.
+
+- **Composition** : `lib/actualites/journal.ts` (pur, testé). La une = 3 dernières nouvelles en entier ; puis dates à retenir, quatre rubriques (Impôts, Règles, Plateformes, Marché), mois par mois, recherche, « Gardées ». Une nouvelle récente de la ville de l'hôte (adresse de ses logements) remonte en 2e place, sauf si la une en contient déjà une.
+- **Feuilletons** : les actualités de même `sujet` deviennent une seule nouvelle, la plus récente, avec son histoire. Un ancien lien `#actu-…` ou un ancien favori mène à elle.
+- **Gratuit** : 3 nouvelles en entier ; des autres, le serveur n'envoie que le titre et la première phrase. Mur puis page `/dashboard/actualites/abonnement` (prix fondateur tant qu'il reste des places, `lib/stripe/founder-seats.ts`). « Mon abonnement » et `/tarifs` disent « 3 dernières ».
+- **Base** (migration 20261224_236) : `fait`, `action`, `ville`, `sujet`, `fiche`, `deadline_texte`, `deadline_note`. `summary` reste le texte complet (fait + conseil) pour la lettre et les pros. Remplis chaque matin par la routine (`data/CONSIGNES-ACTUALITES.md`) ; une actualité sans ces champs s'affiche avec son `summary`.
+- **Petites annonces** : `lib/actualites/annonces.ts`, tournent chaque jour, remplissent la colonne la plus courte (requêtes de conteneur CSS, `.jo-ann`). N'y citer que des pages et fonctions qui existent.
+- **Guide** : sommaire `lib/guide/sommaire.ts` (toute nouvelle fiche doit y être, testé), contenu dans `GuideCards.tsx`, ancres inchangées. « Du nouveau » : actualité de moins de 45 jours avec cette `fiche`.
+- Retirés avec l'accord de Jason : « Tout marquer lu », « Non lus seulement », temps de lecture. Une nouvelle est lue dès qu'on l'ouvre.

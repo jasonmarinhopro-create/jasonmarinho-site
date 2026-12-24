@@ -4,6 +4,7 @@ import { revalidateTag } from 'next/cache'
 import { CACHE_TAGS } from '@/lib/queries/cache'
 import { findSimilarActualite } from '@/lib/actualites/dedup'
 import { readAudience } from '@/lib/actualites/audience'
+import { codeSujet, lireChamps } from '@/lib/actualites/journal'
 
 const VALID_CATEGORIES = new Set([
   'reglementation', 'fiscalite', 'plateformes', 'marche', 'outils', 'juridique', 'driing',
@@ -61,9 +62,9 @@ export async function POST(req: NextRequest) {
   const since = new Date(Date.now() - 60 * 86_400_000).toISOString()
   const { data: recent } = await supabase
     .from('actualites')
-    .select('title, summary, source_url')
+    .select('id, title, summary, source_url')
     .gte('created_at', since)
-  const known: { title: string; summary: string; source_url: string | null }[] = recent ?? []
+  const known: { id?: string; title: string; summary: string; source_url: string | null }[] = recent ?? []
 
   for (const item of items) {
     if (
@@ -99,7 +100,8 @@ export async function POST(req: NextRequest) {
     // évolution (nouvelle date, décision publiée), le titre doit alors dire
     // ce qui change.
     const candidate = { title: String(title), summary: String(summary), source_url: source_url ? String(source_url) : null }
-    const similar = is_update === true ? null : findSimilarActualite(candidate, known)
+    const proche = findSimilarActualite(candidate, known)
+    const similar = is_update === true ? null : proche
     if (similar) {
       results.push({ title: String(title), status: 'duplicate', similar_to: similar.title })
       continue
@@ -107,16 +109,30 @@ export async function POST(req: NextRequest) {
 
     // Public (hôtes par défaut) : colonne de la migration 20261017_137
     const who = readAudience(audience)
+    // Journal des hôtes (24/12/2026) : ce que l'hôte fait, ville, feuilleton, date à retenir.
+    // `summary` garde le texte complet (lettre, espaces des pros), `fait` le texte sans le conseil.
+    const champs = lireChamps(item as Record<string, unknown>)
+    // Vraie évolution d'un sujet déjà publié : même feuilleton que l'actualité précédente
+    if (is_update === true && !champs.sujet && proche?.id) {
+      const { data: avant } = await supabase.from('actualites').select('sujet').eq('id', proche.id).maybeSingle()
+      champs.sujet = avant?.sujet ?? codeSujet(proche.title)
+      if (avant && !avant.sujet) await supabase.from('actualites').update({ sujet: champs.sujet }).eq('id', proche.id)
+    }
+    const journal = { ...champs, fait: champs.action ? String(summary) : null }
     const row = {
       title,
-      summary,
+      summary: champs.action ? `${String(summary).trim()} ${champs.action}` : summary,
       source_url:        source_url || null,
       category,
       is_published,
       published_at:      published_at || (is_published ? new Date().toISOString() : null),
       read_time_minutes: read_time_minutes ? parseInt(String(read_time_minutes), 10) : null,
     }
-    let { error } = await supabase.from('actualites').insert({ ...row, audience: who })
+    let { error } = await supabase.from('actualites').insert({ ...row, ...journal, audience: who })
+    // Champs du journal pas encore en base (migration 20261224_236) : sans eux
+    if (error && /fait|action|ville|sujet|fiche|deadline_/.test(error.message)) {
+      ({ error } = await supabase.from('actualites').insert({ ...row, audience: who }))
+    }
     // Migration pas encore passée : une actu des hôtes s'enregistre quand même,
     // une actu des pros attend la colonne (sinon elle s'afficherait aux hôtes).
     if (error && /audience/.test(error.message) && who.length === 1 && who[0] === 'hote') {

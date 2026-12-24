@@ -1,6 +1,6 @@
-import ActualitesScreen from '@/components/actualites/ActualitesScreen'
+import JournalScreen from './JournalScreen'
 
-export const metadata = { title: 'Actualités LCD, Guidhôte' }
+export const metadata = { title: 'Le journal de l’hôte, Guidhôte' }
 
 export interface Actualite {
   id: string
@@ -17,5 +17,5 @@ export interface Actualite {
 }
 
 export default function ActualitesPage() {
-  return <ActualitesScreen audience="hote" />
+  return <JournalScreen />
 }

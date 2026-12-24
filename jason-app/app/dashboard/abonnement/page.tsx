@@ -1,12 +1,10 @@
 export const dynamic = 'force-dynamic'
 
-import { getServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
 import { getAuthUser } from '@/lib/supabase/auth-user'
 import { redirect } from 'next/navigation'
 import AbonnementView from './AbonnementView'
-import { STRIPE_PLANS } from '@/lib/constants/stripe-plans'
-import { FOUNDER_TOTAL_SEATS } from '@/lib/constants/founder'
+import { getFounderRemaining } from '@/lib/stripe/founder-seats'
 import { getSubscriptionDetails, listRecentInvoices } from '@/lib/stripe/subscription-info'
 
 const ADMIN_EMAIL = 'djason.marinho@gmail.com'
@@ -47,24 +45,7 @@ export default async function AbonnementPage({
   const subscriptionResult = params.subscription
 
 
-  // ── Compteur places fondateur (server-side, lecture directe Supabase) ──
-  // Same source de vérité que /api/founder-seats : on évite un round-trip HTTP.
-  let founderRemaining = FOUNDER_TOTAL_SEATS
-  try {
-    const adminDb = getServiceClient()
-    const foundingPriceIds = [
-      STRIPE_PLANS.STANDARD_FOUNDING_MONTHLY,
-      STRIPE_PLANS.STANDARD_FOUNDING_YEARLY,
-    ].filter(Boolean) as string[]
-    const { count } = await adminDb
-      .from('profiles')
-      .select('id', { count: 'exact', head: true })
-      .in('stripe_price_id', foundingPriceIds)
-      .in('stripe_subscription_status', ['active', 'trialing'])
-    founderRemaining = Math.max(0, FOUNDER_TOTAL_SEATS - (count ?? 0))
-  } catch {
-    // Fallback safe : on garde 50/50 plutôt que de bloquer le rendu
-  }
+  const founderRemaining = await getFounderRemaining()
 
   // ── Détails abonnement Stripe (date renouvellement, factures) ──────────
   // Uniquement pour les vrais abonnés Stripe (Standard et Driing payant).
