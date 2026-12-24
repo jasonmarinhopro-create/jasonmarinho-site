@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 3 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 2, échecs 0).
-Mis à jour le 2026-12-24 14:19 UTC.
+Mis à jour le 2026-12-24 16:49 UTC.
 
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads pending · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »
 - 2026-12-25 · carrousel · nice-carnaval-2027 · FB pending · IG pending · stories FB pending IG pending · « Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c'est maintenant qu'il se prépar »
