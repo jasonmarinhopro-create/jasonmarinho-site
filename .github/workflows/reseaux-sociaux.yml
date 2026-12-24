@@ -123,7 +123,7 @@ jobs:
             code=$(call "/api/cron/social-ops?do=${OPS#,}")
             echo "social-ops HTTP $code"
             # Nombres seulement (les permissions sont des noms de droits Meta, pas des secrets)
-            jq -c '{sync, replies, stats, scopes}' /tmp/r.json || true
+            jq -c '{sync, replies, stats, pinterest, scopes}' /tmp/r.json || true
             [ "$code" = "200" ] || echo "::error title=Tâches réseaux::HTTP $code"
           fi
           if echo "${{ steps.t.outputs.taches }}" | grep -q dispatch; then

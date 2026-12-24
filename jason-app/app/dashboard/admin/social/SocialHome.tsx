@@ -13,6 +13,7 @@ import { CaretRight, CheckCircle, WarningCircle, XCircle, FilmStrip, Images, Ima
 import InlineStyle from '@/components/ui/InlineStyle'
 import { postFormat, coverOf, kindOf, estGuide, dejaSorti, type PostFormat, type PostKind } from '@/lib/social/autopilot'
 import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
+import type { CompteStat } from '@/lib/social/pinterest'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
 import type { SocialPostRow, SocialAccountRow } from './SocialAdmin'
@@ -114,7 +115,7 @@ export function spaceFigures(space: Space, posts: SocialPostRow[], comments: Soc
   }
 }
 
-export default function SocialHome({ posts, comments, accounts, report, visits, pins, videos, onOpen }: {
+export default function SocialHome({ posts, comments, accounts, report, visits, pins, videos, pinTotals = null, onOpen }: {
   posts: SocialPostRow[]
   comments: SocialCommentRow[]
   accounts: SocialAccountRow[]
@@ -122,6 +123,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
   visits: VisitRow[]
   pins: PinRow[]
   videos: VideoRow[]
+  pinTotals?: CompteStat | null
   onOpen: (s: Space) => void
 }) {
   // Dates et heures de Paris : calculées dans le navigateur seulement (sinon écart serveur / client)
@@ -199,7 +201,7 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
               <div className="sh-kpis">
                 {space === 'pinterest' ? <>
                   <div><small>Épingles diffusées</small><b>{f?.total ?? '–'}</b>{f ? <em>{f.planned} à venir</em> : null}</div>
-                  <div><small>Vues</small><b className="soft">dans Pinterest</b></div>
+                  {pinTotals ? <div><small>Vues 30&nbsp;j</small><b>{pinTotals.vues.toLocaleString('fr-FR')}</b></div> : <div><small>Vues</small><b className="soft">à connecter</b></div>}
                 </> : <>
                   {space === 'youtube'
                     ? <div><small>Vues 30 j</small><b>{f?.views ?? '–'}</b></div>

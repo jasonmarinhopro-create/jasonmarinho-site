@@ -18,6 +18,7 @@ import SocialHome, { type SocialCommentRow, type VisitRow } from './SocialHome'
 import SocialVoix, { usePrises } from './SocialVoix'
 import PostPreview from './PostPreview'
 import { estGuide } from '@/lib/social/autopilot'
+import type { CompteStat, PinStat } from '@/lib/social/pinterest'
 import SocialComprendre from './SocialComprendre'
 import { SpaceHeader, SpaceConsignes, PinterestSpace, YoutubeVideos, spaceTabs, type SpaceTab } from './SocialSpace'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
@@ -25,7 +26,7 @@ import { PLATFORM_META, IMPLEMENTED_PLATFORMS, ALL_PLATFORMS, TARGET_STATUS_LABE
 
 export interface SocialAccountRow {
   id: string
-  platform: 'facebook' | 'instagram' | 'linkedin' | 'threads' | 'youtube'
+  platform: 'facebook' | 'instagram' | 'linkedin' | 'threads' | 'youtube' | 'pinterest'
   external_account_id: string
   display_name: string | null
   status: 'active' | 'expired' | 'revoked'
@@ -106,7 +107,7 @@ export interface SocialPostRow {
   targets: SocialPostTargetRow[]
 }
 
-export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings, pins, videos, visits }: {
+export default function SocialAdmin({ accounts, posts, cadence, comments, cmReport, cmLearnings, pins, videos, visits, pinStats = [], pinTotals = null }: {
   accounts: SocialAccountRow[]
   posts: SocialPostRow[]
   cadence: CadenceConfig | null
@@ -115,6 +116,8 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   cmLearnings: string | null
   pins: PinRow[]
   videos: VideoRow[]
+  pinStats?: PinStat[]
+  pinTotals?: CompteStat | null
   visits: VisitRow[]
 }) {
   const searchParams = useSearchParams()
@@ -124,6 +127,8 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const linkedinConnected = searchParams.get('linkedin_connected')
   const linkedinError = searchParams.get('linkedin_error')
   const threadsConnected = searchParams.get('threads_connected')
+  const pinterestConnected = searchParams.get('pinterest_connected')
+  const pinterestError = searchParams.get('pinterest_error')
   const threadsError = searchParams.get('threads_error')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -390,11 +395,14 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'var(--font-outfit), sans-serif' }}>
       <InlineStyle css={NAV_CSS} />
 
-      {(metaConnected || linkedinConnected || threadsConnected) && (
-        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
+      {(metaConnected || linkedinConnected || threadsConnected || pinterestConnected) && (
+        <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{pinterestConnected ? 'Compte Pinterest connecté.' : threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
       )}
       {metaError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Meta : {decodeURIComponent(metaError)}</div>
+      )}
+      {pinterestError && (
+        <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Pinterest : {pinterestError}</div>
       )}
       {threadsError && (
         <div style={s.banner('var(--danger-text)', 'var(--danger-bg)')}>Échec de connexion Threads : {decodeURIComponent(threadsError)}</div>
@@ -404,7 +412,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       )}
 
       {!space && (
-        <SocialHome posts={posts} comments={comments} accounts={accounts} report={cmReport} visits={visits} pins={pins} videos={videos} onOpen={openSpace} />
+        <SocialHome posts={posts} comments={comments} accounts={accounts} report={cmReport} visits={visits} pins={pins} videos={videos} pinTotals={pinTotals} onOpen={openSpace} />
       )}
 
       {space && (
@@ -422,7 +430,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
       {space === 'youtube' && tab === 'videos' && <YoutubeVideos videos={videos} tonsPrets={voix.prises ? voix.prises.map(p => p.ton) : null} onVoix={() => setTab('voix')} />}
       {space === 'youtube' && tab === 'voix' && <SocialVoix prises={voix.prises} erreur={voix.erreur} onChange={voix.recharger} />}
       {space === 'youtube' && tab === 'topos' && <SocialComprendre videos={videos} />}
-      {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} />}
+      {space === 'pinterest' && tab === 'epingles' && <PinterestSpace pins={pins} visits={visits} stats={pinStats} totals={pinTotals} connected={accounts.some(a => a.platform === 'pinterest' && a.status === 'active')} />}
 
       {space && tab === 'publications' && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

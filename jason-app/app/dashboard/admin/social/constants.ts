@@ -129,13 +129,13 @@ export const SPACES: Record<Space, {
     rhythm: '1 épingle par jour de semaine, publiée par le flux RSS',
     objective: 'Des visites durables vers le blog, par la recherche.',
     audience: 'Les personnes qui préparent un projet de location ou d’aménagement et cherchent des guides (en France, surtout des femmes).',
-    measure: 'Les visites du site par épingle, et chaque mois les vues et enregistrements dans Pinterest Analytics.',
+    measure: 'Les visites du site par épingle d’abord, puis les enregistrements et les vues.',
     consignes: [
       'Une épingle par jour ouvré : la photo de l’article et une accroche courte, texte foncé sur fond clair.',
       'Quatre tableaux thématiques, un flux chacun : calendrier, accueil voyageurs, réglementation et fiscalité, gestion et ménage.',
       'Le flux rss-pinterest.xml ne contient que les épingles dont la date est arrivée.',
       'Chaque nouvel article du blog passe en tête de la file.',
-      'Les visites venues de Pinterest sont comptées sur le site ; les vues se lisent dans Pinterest Analytics.',
+      'Les visites venues de Pinterest sont comptées sur le site ; les vues, enregistrements et clics sont relevés par l’API deux fois par jour.',
     ],
   },
 }

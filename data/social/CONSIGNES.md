@@ -524,18 +524,18 @@ Fichier `data/social/rapports/AAAA-MM-JJ.md` (date du dimanche), en chiffres,
 4. Pinterest (depuis le 21/12/2026, une épingle par jour ouvré, voir
    `data/pinterest/calendrier.json`) : le dimanche seulement, une lecture
    Supabase de plus est permise :
-   `select utm_campaign, count(*) visites, count(distinct session_id) sessions from site_visits where utm_source = 'pinterest' and created_at > now() - interval '7 days' group by 1 order by 2 desc`.
+   `with v as (select utm_campaign slug, count(*) visites from site_visits where utm_source = 'pinterest' and created_at > now() - interval '7 days' group by 1), p as (select slug, sum(vues) vues, sum(enregistrements) enregistrements, sum(clics) clics from pinterest_pins group by 1) select coalesce(p.slug, v.slug) slug, vues, enregistrements, clics, visites from p full join v on v.slug = p.slug order by vues desc nulls last limit 40`.
+   Vues, enregistrements et clics : depuis la création de l'épingle (API
+   Pinterest, 24/12/2026) ; visites : les 7 derniers jours sur le site.
    Note les épingles diffusées dans la semaine, les visites venues de
    Pinterest par épingle (`utm_campaign` = l'article), les sujets qui
-   amènent du monde et ceux qui n'amènent personne. Les vues (impressions)
-   ne sont lisibles que dans Pinterest Analytics : demande à Jason le
-   chiffre du mois s'il te manque. Si un sujet marche, propose de le
+   amènent du monde et ceux qui n'amènent personne. Beaucoup de vues et peu
+   d'enregistrements : le sujet attire, l'image ou l'accroche ne convainc
+   pas. Si un sujet marche, propose de le
    remonter dans `data/pinterest/accroches.json` (ordre) ; ne modifie pas
    ce fichier toi-même sans l'accord de Jason.
    **Rappels Pinterest à faire à Jason** (il a demandé qu'on les lui
    rappelle, 21/12/2026) :
-   - le 1er dimanche de chaque mois : lui demander une capture de Pinterest
-     Analytics (vues, clics, enregistrements du mois) et l'analyser ;
    - à partir du rapport du 17/01/2027 (environ 20 épingles publiées) :
      proposer le découpage en 3 tableaux, chacun avec son flux, en gardant
      5 épingles par semaine au total (Fiscalité et réglementation LCD ;

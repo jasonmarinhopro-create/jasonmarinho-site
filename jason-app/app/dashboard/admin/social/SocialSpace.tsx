@@ -7,6 +7,7 @@
 
 import { ArrowLeft, ArrowClockwise, Plus, X, ChartBar, Rows, ChatsCircle, ListChecks, PushPin, FilmSlate, Microphone, Lightbulb, CheckCircle, WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
+import { statsBySlug, type CompteStat, type PinStat } from '@/lib/social/pinterest'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { VOIX_TEXTES, estTon } from '@/lib/social/voix'
 import { PLATFORM_META, SPACES, SPACE_WEEK, SPACE_FACTS, type Space } from './constants'
@@ -34,6 +35,8 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
   const cfg = SPACES[space]
   const accs = accounts.filter(a => a.status === 'active' && (cfg.networks as string[]).includes(a.platform))
   const now = Date.now()
+  const pin = accounts.find(a => a.platform === 'pinterest' && a.status === 'active')
+  const pinJours = pin?.token_expires_at ? Math.floor((new Date(pin.token_expires_at).getTime() - now) / 86_400_000) : null
   return (
     <section className="jm-block sp-head">
       <InlineStyle css={CSS} />
@@ -50,7 +53,12 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
           {space === 'youtube' ? (
             <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Connecté par Make</span>
           ) : space === 'pinterest' ? (
-            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branché au tableau « Location courte durée : conseils d’hôte »</span>
+            <>
+              <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branchés</span>
+              {pin && <span className={`sh-pill ${pinJours !== null && pinJours < 0 ? 'warn' : 'ok'}`}><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />{pin.display_name ?? 'Compte connecté'}
+                <button type="button" onClick={() => onDisconnect(pin.id)} disabled={busy} className="sp-x" aria-label="Déconnecter Pinterest" title="Déconnecter"><X size={11} /></button></span>}
+              <a href="/api/social/connect/pinterest" className="sp-btn">{pin ? <><ArrowClockwise size={13} /> Reconnecter</> : <><Plus size={13} /> Connecter les statistiques</>}</a>
+            </>
           ) : <>
             {cfg.networks.map(n => {
               const a = accs.find(x => x.platform === n)
@@ -242,7 +250,9 @@ export function YoutubeVideos({ videos, tonsPrets, onVoix }: { videos: VideoRow[
   )
 }
 
-export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: VisitRow[] }) {
+export function PinterestSpace({ pins, visits, stats = [], totals = null, connected = false }: { pins: PinRow[]; visits: VisitRow[]; stats?: PinStat[]; totals?: CompteStat | null; connected?: boolean }) {
+  const bySlug = statsBySlug(stats)
+  const fr = (n: number) => n.toLocaleString('fr-FR')
   const today = parisDay(new Date())
   const out = pins.filter(p => p.day <= today && !p.projected).reverse()
   const next = pins.filter(p => !out.includes(p))
@@ -252,12 +262,19 @@ export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: Visit
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <section className="jm-block">
-        <div className="jm-strip">
+        <div className="jm-strip" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
           <div><span style={st.kNum}>{out.length}</span><span style={st.kLbl}>Épingles diffusées</span></div>
           <div><span style={st.kNum}>{next.length}</span><span style={st.kLbl}>À venir, une par jour ouvré</span></div>
           <div><span style={st.kNum}>{total}</span><span style={st.kLbl}>Visites du site, 30 jours</span></div>
-          <div><span style={{ ...st.kNum, fontSize: 15 }}>Pinterest Analytics</span><span style={st.kLbl}>Vues et enregistrements</span></div>
+          {totals && <>
+            <div><span style={st.kNum}>{fr(totals.vues)}</span><span style={st.kLbl}>Vues, 30 jours</span></div>
+            <div><span style={st.kNum}>{fr(totals.enregistrements)}</span><span style={st.kLbl}>Enregistrements, 30 jours</span></div>
+            <div><span style={st.kNum}>{fr(totals.clics_site)}</span><span style={st.kLbl}>Clics vers le site, selon Pinterest</span></div>
+          </>}
         </div>
+        <p style={{ ...st.note, marginTop: 12 }}>{totals
+          ? `Relevé le ${new Date(totals.releve_le).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}, deux fois par jour.${totals.abonnes !== null ? ` ${fr(totals.abonnes)} abonné${totals.abonnes > 1 ? 's' : ''}.` : ''}`
+          : connected ? 'Compte connecté : les chiffres arrivent au prochain relevé.' : 'Connecte les statistiques en haut de la page pour voir les vues et les enregistrements.'}</p>
       </section>
       <section className="jm-block" style={st.col}>
         <h2 style={st.title}>Tableaux et flux</h2>
@@ -280,7 +297,7 @@ export function PinterestSpace({ pins, visits }: { pins: PinRow[]; visits: Visit
       <div className="jm-cols2">
         <section className="jm-block" style={st.col}>
           <h2 style={st.title}>Déjà diffusées</h2>
-          {out.length === 0 ? <p style={st.note}>Aucune pour l’instant.</p> : <div className="sp-pins">{out.map(p => <Pin key={p.slug} p={p} visits={byPin.get(p.slug) ?? 0} />)}</div>}
+          {out.length === 0 ? <p style={st.note}>Aucune pour l’instant.</p> : <div className="sp-pins">{out.map(p => <Pin key={p.slug} p={p} visits={byPin.get(p.slug) ?? 0} stat={bySlug.get(p.slug)} />)}</div>}
         </section>
         <section className="jm-block" style={st.col}>
           <h2 style={st.title}>Les prochaines</h2>
@@ -303,7 +320,7 @@ const PIN_BOARDS = [
   { key: 'gestion', nom: 'Gestion location courte durée : outils et ménage', description: 'Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.' },
 ]
 
-function Pin({ p, visits }: { p: PinRow; visits?: number }) {
+function Pin({ p, visits, stat }: { p: PinRow; visits?: number; stat?: Pick<PinStat, 'vues' | 'enregistrements' | 'clics'> }) {
   return (
     <div className="sp-pin">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -312,6 +329,7 @@ function Pin({ p, visits }: { p: PinRow; visits?: number }) {
         <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>{p.accroche}</div>
         <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{p.sous}</div>
         <div style={{ fontSize: 12, color: 'var(--text-2)', marginTop: 4 }}>{new Date(`${p.day}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}{visits !== undefined ? ` · ${visits} visite${visits > 1 ? 's' : ''}` : ''}</div>
+        {stat && <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', marginTop: 2 }}>{stat.vues.toLocaleString('fr-FR')} vue{stat.vues > 1 ? 's' : ''} · {stat.enregistrements} enregistrement{stat.enregistrements > 1 ? 's' : ''} · {stat.clics} clic{stat.clics > 1 ? 's' : ''}</div>}
       </div>
     </div>
   )

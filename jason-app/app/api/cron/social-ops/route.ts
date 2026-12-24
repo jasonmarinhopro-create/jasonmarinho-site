@@ -2,7 +2,7 @@
 // .github/workflows/reseaux-sociaux.yml avec SOCIAL_CRON_SECRET :
 //   ?do=sync     relève les commentaires des posts récents
 //   ?do=replies  publie les réponses écrites par la routine
-//   ?do=stats    met à jour likes et commentaires des posts publiés
+//   ?do=stats    met à jour likes et commentaires des posts publiés, et les épingles Pinterest
 //   ?do=scopes   liste les permissions du jeton de la Page (noms seulement)
 // Plusieurs tâches à la suite : ?do=sync,stats
 
@@ -11,6 +11,7 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken } from '@/lib/security/crypto'
 import { debugTokenScopes } from '@/lib/social/meta'
 import { syncComments, sendReplies } from '@/lib/social/comments'
+import { syncPinterest } from '@/lib/social/pinterest-sync'
 import { refreshAllStats } from '@/lib/social/dispatch'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,7 @@ export async function GET(req: Request) {
     try {
       if (task === 'sync') out.sync = await syncComments()
       else if (task === 'replies') out.replies = await sendReplies()
-      else if (task === 'stats') out.stats = await refreshAllStats()
+      else if (task === 'stats') { out.stats = await refreshAllStats(); out.pinterest = await syncPinterest() }
       else if (task === 'scopes') {
         const { data } = await serviceClient().from('social_accounts').select('access_token').eq('platform', 'facebook').eq('status', 'active').limit(1).maybeSingle()
         out.scopes = data ? await debugTokenScopes(decryptToken(data.access_token)) : []
