@@ -1,8 +1,0 @@
-{
-  "reseau": "threads",
-  "slug": "message-soir-de-noel",
-  "pilier": "sondage",
-  "sujet": "Hôtes Airbnb",
-  "texte": "Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans le livret d'accueil.\n\nVous faites quoi ?\n\nEt joyeux Noël à ceux qui ont des voyageurs aujourd'hui.",
-  "sondage": ["Je réponds tout de suite", "Après le repas", "Message automatique", "Mon co-hôte s'en charge"]
-}
