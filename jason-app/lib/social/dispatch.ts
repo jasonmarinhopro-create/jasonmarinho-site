@@ -274,6 +274,7 @@ async function refreshTargetStats(
   db: ReturnType<typeof serviceClient>,
   target: { id: string; platform: string; external_post_id: string | null },
   accounts: Array<{ platform: string; access_token: string; external_account_id: string }>,
+  alertes?: Set<string>,
 ): Promise<boolean> {
   if (!target.external_post_id) return false
   if (target.platform === 'youtube') {
@@ -308,7 +309,9 @@ async function refreshTargetStats(
             : null
     if (!insights) return false
     const base = { like_count: insights.likeCount, comment_count: insights.commentCount, stats_updated_at: new Date().toISOString() }
-    const x = insights as PostInsights
+    const x = insights as PostInsights & { alerte?: string }
+    // Portée refusée : la raison remonte dans le journal de la tâche (jamais bloquant)
+    if (x.alerte) alertes?.add(x.alerte.replace(/urn(:|%3A)\S+/g, 'urn'))
     const portee = Object.fromEntries(Object.entries({ view_count: x.viewCount, reach_count: x.reachCount, save_count: x.saveCount, share_count: x.shareCount }).filter(([, v]) => typeof v === 'number'))
     const { error } = await db.from('social_post_targets').update({ ...base, ...portee }).eq('id', target.id)
     // Colonnes de portée absentes (migration 238) : l'essentiel est gardé
@@ -338,15 +341,16 @@ export async function refreshPostStats(postId: string): Promise<void> {
 
 // Même chose mais pour toutes les cibles publiées, tous posts confondus —
 // utilisé par le bouton "Actualiser tout" de l'onglet Statistiques.
-export async function refreshAllStats(): Promise<{ updated: number }> {
+export async function refreshAllStats(): Promise<{ updated: number; alertes?: string[] }> {
   const db = serviceClient()
   const [{ data: targets }, { data: accounts }] = await Promise.all([
     db.from('social_post_targets').select('*').eq('status', 'published'),
     db.from('social_accounts').select('*').eq('status', 'active'),
   ])
   let updated = 0
+  const alertes = new Set<string>()
   for (const target of targets ?? []) {
-    if (await refreshTargetStats(db, target, accounts ?? [])) updated++
+    if (await refreshTargetStats(db, target, accounts ?? [], alertes)) updated++
   }
-  return { updated }
+  return { updated, ...(alertes.size ? { alertes: [...alertes].slice(0, 3) } : {}) }
 }

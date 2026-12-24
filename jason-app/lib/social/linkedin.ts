@@ -176,10 +176,14 @@ export function shareStatsPath(postUrn: string, orgId: string): string {
   return `/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity=${encodeURIComponent(`urn:li:organization:${orgId}`)}&${champ}=List(${encodeURIComponent(postUrn)})`
 }
 
-export async function getLinkedInPostStats(postUrn: string, token: string, orgId?: string): Promise<{ likeCount: number; commentCount: number; viewCount?: number; reachCount?: number; shareCount?: number }> {
+export async function getLinkedInPostStats(postUrn: string, token: string, orgId?: string): Promise<{ likeCount: number; commentCount: number; viewCount?: number; reachCount?: number; shareCount?: number; alerte?: string }> {
+  let alerte: string | undefined
   let t: { impressionCount?: number; uniqueImpressionsCount?: number; shareCount?: number } | undefined
   if (orgId) {
-    try { t = ((await (await api(token, shareStatsPath(postUrn, orgId))).json()) as { elements?: Array<{ totalShareStatistics?: typeof t }> }).elements?.[0]?.totalShareStatistics } catch { /* mesure refusée : j'aime et commentaires seulement */ }
+    try {
+      // Un post sans aucun affichage est absent de la réponse : zéro, d'après la documentation
+      t = ((await (await api(token, shareStatsPath(postUrn, orgId))).json()) as { elements?: Array<{ totalShareStatistics?: typeof t }> }).elements?.[0]?.totalShareStatistics ?? { impressionCount: 0, uniqueImpressionsCount: 0, shareCount: 0 }
+    } catch (err) { alerte = err instanceof Error ? err.message.slice(0, 260) : String(err) }
   }
   const json = await (await api(token, `/socialActions/${encodeURIComponent(postUrn)}`)).json() as {
     likesSummary?: { totalLikes?: number }; commentsSummary?: { aggregatedTotalComments?: number; totalFirstLevelComments?: number }
@@ -187,7 +191,7 @@ export async function getLinkedInPostStats(postUrn: string, token: string, orgId
   return {
     likeCount: json.likesSummary?.totalLikes ?? 0,
     commentCount: json.commentsSummary?.aggregatedTotalComments ?? json.commentsSummary?.totalFirstLevelComments ?? 0,
-    viewCount: t?.impressionCount, reachCount: t?.uniqueImpressionsCount, shareCount: t?.shareCount,
+    viewCount: t?.impressionCount, reachCount: t?.uniqueImpressionsCount, shareCount: t?.shareCount, alerte,
   }
 }
 
