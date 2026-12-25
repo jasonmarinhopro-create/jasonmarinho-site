@@ -6,7 +6,7 @@
 // Réponses gardées sur l'appareil seulement (confort, pas une donnée à garder).
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Receipt, CheckCircle, Warning, ArrowSquareOut, ArrowRight, Hourglass, Info } from '@phosphor-icons/react/dist/ssr'
+import { CheckCircle, Warning, ArrowSquareOut, ArrowRight, Hourglass, Info } from '@phosphor-icons/react/dist/ssr'
 import {
   SERVICES, einvoicingVerdict, type EinvoicingAnswers, type ServiceKey, type TvaStatus,
 } from '@/lib/finances/einvoicing'
@@ -72,16 +72,7 @@ export default function FactureElectronique({ today, guessedTva, hasMention, has
   const tone = concerned ? AMBER : 'var(--accent-text)'
 
   return (
-    <section id="facture-electronique" style={{ ...ui.card, scrollMarginTop: 90 }}>
-      <div style={ui.cardHead}>
-        <div style={{ minWidth: 0 }}>
-          <h3 style={{ ...ui.cardTitle, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <Receipt size={18} weight="duotone" color="var(--accent-text)" /> Facture électronique : ta situation
-          </h3>
-          <p style={ui.cardSub}>3 questions, réponse immédiate. Tes réponses restent sur cet appareil.</p>
-        </div>
-      </div>
-
+    <div id="facture-electronique" style={{ scrollMarginTop: 90 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start' }}>
         {/* Questions */}
         <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -191,7 +182,7 @@ export default function FactureElectronique({ today, guessedTva, hasMention, has
           </Link>
         </div>
       </div>
-    </section>
+    </div>
   )
 }
 

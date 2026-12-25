@@ -212,7 +212,7 @@ function computeInsights(s: {
   } else {
     logements = {
       message: 'Beau portefeuille. Compare leurs performances entre eux',
-      ctaLabel: 'Voir les performances',
+      ctaLabel: 'Voir leur remplissage',
       ctaHref: '/dashboard/finances/performances',
       tone: 'opportunity',
     }

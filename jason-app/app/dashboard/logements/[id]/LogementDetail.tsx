@@ -16,13 +16,12 @@ import Link from 'next/link'
 import ScopedLink from '@/components/logements/ScopedLink'
 import dynamic from 'next/dynamic'
 import {
-  ArrowLeft, House, MapPin, Star, ArrowSquareOut, CurrencyEur, CalendarBlank, CalendarCheck, Users, WifiHigh, Key, Phone,
-  Sparkle, ShieldCheck, Check, Copy, ArrowRight, ChatText, Car, SwimmingPool, Snowflake, Fire, WashingMachine, ForkKnife,
-  Television, Tree, Chair, Plant, Wheelchair, Elevator, Campfire, Bathtub, PawPrint, Cigarette, Broom, Bed, Door, Shower,
-  Ruler, Plus, Globe, FileText, Scroll, Handshake, Info, Printer, SignIn, SignOut, Tag, LinkSimple, Warning, CheckCircle,
-  Circle, TrendUp, Translate, ListChecks, Eye, Trash,
+  ArrowRight, ArrowSquareOut, Bathtub, Bed, Broom, CalendarBlank, Campfire, Car, CaretLeft, CaretRight, Chair, ChatText, Check, CheckCircle, Cigarette, Clock, Copy, CurrencyEur, Door, DotsThree, Elevator, Eye, FileText, Fire, ForkKnife, Globe, Handshake, House, Info, Key, LinkSimple, ListChecks, MapPin, Pause, PawPrint, Phone, Plant, Play, Plus, Printer, Ruler, Scroll, ShieldCheck, Shower, SignIn, SignOut, Snowflake, Sparkle, Star, Storefront, SwimmingPool, Tag, Television, TextAlignLeft, Translate, Trash, Tree, TrendUp, User, Users, Warning, WashingMachine, Wheelchair, WifiHigh,
 } from '@phosphor-icons/react/dist/ssr'
-import { EditableCard } from './EditableCard'
+import { EditableCard, EditDirect } from './EditableCard'
+import { useFermerDehors } from '@/components/mf/useFermerDehors'
+import { MfPage, Tete, Bande14, DessinLogement } from '@/components/mf/mf'
+import { extractCity } from '@/lib/lcd/market-benchmarks'
 import IcalSyncSection, { SOURCE_FG } from './IcalSyncSection'
 import type { VoyageurOption } from './QuickSejourModal'
 import { contratOptions, soldeDelai, soldeDelaiLabel, SOLDE_DELAIS, type RegimeAvance } from '@/lib/contracts/details'
@@ -184,6 +183,10 @@ interface Props {
   icalResas?: IcalResa[]
   /** Carte en plus en bas de la colonne de droite (configuration SIBA au Portugal) */
   sideExtra?: React.ReactNode
+  /** Avec un seul logement, la liste mène ici : pas de lien de retour */
+  nbLogements?: number
+  /** Année en cours : payé par les voyageurs, et ce qu'il reste (moteur des finances) */
+  bilan?: { recu: number; reste: number } | null
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -233,14 +236,6 @@ function fmtDate(iso: string, withYear = false): string {
     day: 'numeric', month: 'short', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC',
   })
 }
-function fmtDay(iso: string): { day: string; month: string; weekday: string } {
-  const d = new Date(toUtc(iso))
-  return {
-    day: String(d.getUTCDate()),
-    month: d.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }).replace('.', ''),
-    weekday: d.toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' }).replace('.', ''),
-  }
-}
 function fmtEur(n: number): string {
   return n.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €'
 }
@@ -279,23 +274,19 @@ function CopyButton({ value, label = 'Copier' }: { value: string; label?: string
   )
 }
 
-function Section({ id, icon, title, subtitle, action, children }: {
-  id?: string; icon: React.ReactNode; title: string; subtitle?: string; action?: React.ReactNode; children: React.ReactNode
-}) {
+/** Une info qu'on donne tous les jours : une touche, elle est copiée */
+function Rapide({ Icon, t, v, copie, action, vide, fait = 'Copié' }: { Icon: React.ElementType; t: string; v: string | null; copie: string | null; action: string; fait?: string; vide: () => void }) {
+  const [ok, setOk] = useState(false)
+  async function copier() {
+    if (!copie) { vide(); return }
+    try { await navigator.clipboard.writeText(copie); setOk(true); setTimeout(() => setOk(false), 1800) } catch { /* presse-papiers indisponible */ }
+  }
   return (
-    <section id={id} style={s.section}>
-      <header style={s.sectionHead}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-          <span style={s.iconBox}>{icon}</span>
-          <div style={{ minWidth: 0 }}>
-            <h3 style={s.sectionTitle}>{title}</h3>
-            {subtitle && <p style={s.sectionSub}>{subtitle}</p>}
-          </div>
-        </div>
-        {action}
-      </header>
-      {children}
-    </section>
+    <button type="button" onClick={copier} aria-live="polite">
+      <Icon size={20} />{t}
+      <b>{v || 'À remplir'}</b>
+      <em>{!v ? <><Plus size={15} />Ajouter</> : <>{ok ? <Check size={15} /> : copie ? <Copy size={15} /> : <Plus size={15} />}{ok ? fait : action}</>}</em>
+    </button>
   )
 }
 
@@ -310,7 +301,7 @@ function Field({ label, children, wide }: { label: string; children: React.React
 
 // ─── Composant principal ─────────────────────────────────────────────────────
 
-export default function LogementDetail({ logement: l, sejours, icalStatus, voyageurs, today: todayProp, icalResas = [], sideExtra }: Props) {
+export default function LogementDetail({ logement: l, sejours, icalStatus, voyageurs, today: todayProp, icalResas = [], sideExtra, nbLogements = 2, bilan }: Props) {
   const today = todayProp ?? new Date().toISOString().slice(0, 10)
   const isPT = (l.pays ?? 'FR') === 'PT'
 
@@ -514,15 +505,11 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     .sort((a, b) => a.arrive.localeCompare(b.arrive))
   const current = upcoming.find(st => st.arrive <= today)
   const nextArrival = upcoming.find(st => st.arrive >= today)
+  const nextApres = current ? upcoming.find(st => st !== current && st.arrive >= current.depart) : undefined
 
   // ─── Chiffres de l'année (date du jour à Paris) ───
   const year = today.slice(0, 4)
   const yearStart = `${year}-01-01`
-  const yearEnd = `${year}-12-31`
-  const staysYear = stays.filter(st => st.arrive >= yearStart && st.arrive <= yearEnd)
-  const montantYear = staysYear.reduce((sum, st) => sum + (st.amount ?? 0), 0)
-  const montantAVenir = staysYear.filter(st => st.arrive > today).reduce((sum, st) => sum + (st.amount ?? 0), 0)
-  const icalYear = staysYear.filter(st => st.kind === 'ical').length
   const elapsed = Math.max(1, daysBetween(yearStart, today))
   const nights = new Set<string>()
   for (const st of stays) {
@@ -557,9 +544,8 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     { key: 'annulation', label: "Conditions d'annulation", done: !!l.conditions_annulation, href: '#modifier-annulation' },
     { key: 'reglement', label: 'Règlement intérieur', done: !!l.reglement_interieur, href: '#modifier-reglement' },
   ]
-  const doneCount = checklist.filter(c => c.done).length
-  const completion = Math.round((doneCount / checklist.length) * 100)
-  const missing = checklist.filter(c => !c.done)
+  // Annulation et règlement vides : l'assistant de contrat met les textes par défaut, rien ne manque
+  const missing = checklist.filter(c => !c.done && c.key !== 'annulation' && c.key !== 'reglement')
 
   // ── Ta fiche en sections (19/11/2026) : statut de chaque section du rail.
   // done : true (fait), false (à compléter), null (facultatif, sans badge).
@@ -577,19 +563,27 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     { key: 'annonces', group: 'Le reste', label: 'Annonces en ligne', done: null },
     { key: 'proprietaire', group: 'Le reste', label: 'Propriétaire', done: null },
   ]
-  const ficheRequired = ficheSections.filter(x => x.done !== null)
-  const ficheDone = ficheRequired.filter(x => x.done).length
-  const ficheTotal = ficheRequired.length
   // Ancre d'une carte (#modifier-<id> ou #<id>) → section du rail
   const sectionOf = (cardId: string) => (cardId === 'annulation' || cardId === 'reglement' ? 'regles' : cardId)
-  const [active, setActive] = useState<string>(() => ficheSections.find(x => x.done === false)?.key ?? 'infos')
+  const [active, setActive] = useState<string>('')
+  const [menu, setMenu] = useState(false)
+  useFermerDehors(menu, () => setMenu(false))
+  // Téléphone : la rubrique s'ouvre sous sa ligne, pas dans une 2e colonne
+  const [tel, setTel] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 860px)')
+    const lire = () => setTel(mq.matches)
+    lire()
+    mq.addEventListener('change', lire)
+    return () => mq.removeEventListener('change', lire)
+  }, [])
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.replace(/^#(modifier-)?/, '')
       const key = sectionOf(id)
       if (ficheSections.some(x => x.key === key)) {
         setActive(key)
-        document.getElementById('fiche')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        setTimeout(() => document.getElementById(`ligne-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
       }
     }
     fromHash()
@@ -598,20 +592,18 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   function openSection(key: string) {
-    setActive(key)
     if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search)
-    if (window.matchMedia('(max-width: 899px)').matches) document.getElementById('fiche')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setActive(key)
+    // La rubrique ouverte au-dessus se referme : on garde la ligne touchée à l'écran
+    if (tel) setTimeout(() => document.getElementById(`ligne-${key}`)?.scrollIntoView({ block: 'start' }), 0)
+    else if ((document.getElementById('fiche')?.getBoundingClientRect().top ?? 0) > window.innerHeight * 0.6) document.getElementById('fiche')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  const activeIndex = ficheSections.findIndex(x => x.key === active)
-  const nextSection = activeIndex >= 0 ? ficheSections[activeIndex + 1] ?? null : null
-
-  const facts: Array<{ Icon: React.ElementType; value: string; label: string }> = [
-    { Icon: Users, value: String(l.capacite_max), label: l.capacite_max > 1 ? 'voyageurs' : 'voyageur' },
-    ...(l.nb_chambres ? [{ Icon: Door, value: String(l.nb_chambres), label: l.nb_chambres > 1 ? 'chambres' : 'chambre' }] : []),
-    ...(l.nb_lits ? [{ Icon: Bed, value: String(l.nb_lits), label: l.nb_lits > 1 ? 'lits' : 'lit' }] : []),
-    ...(l.nb_sdb ? [{ Icon: Shower, value: String(l.nb_sdb), label: l.nb_sdb > 1 ? 'salles de bain' : 'salle de bain' }] : []),
-    ...(l.surface_m2 ? [{ Icon: Ruler, value: `${l.surface_m2}`, label: 'm²' }] : []),
-  ]
+  // Une rubrique s'ouvre prête à modifier ; celles qui montrent déjà quelque
+  // chose d'utile (liens, état des calendriers, longs textes) s'ouvrent en lecture.
+  const direct = active === 'calendriers' ? icalStatus.length === 0
+    : active === 'annonces' ? !(l.lien_airbnb || l.lien_booking || l.lien_gmb || l.lien_driing || l.lien_site_direct)
+      : active === 'contacts' ? !(l.contact_menage_nom || l.contact_urgence_nom)
+        : active !== 'regles'
 
   const annonces = [
     { key: 'airbnb', label: 'Airbnb', url: l.lien_airbnb, color: SOURCE_FG.airbnb, letter: 'A' },
@@ -631,322 +623,73 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
   const [deleteError, setDeleteError] = useState('')
 
   const typeLabel = l.type_logement ? (TYPE_LABELS[l.type_logement] ?? l.type_logement) : 'Logement'
+  const ville = extractCity(l.adresse)
+  async function pause() {
+    const r = await updateLogement(l.id, { actif: l.actif === false })
+    if (r?.error) setDeleteError(r.error)
+  }
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.adresse)}`
 
-  return (
-    <div style={s.page}>
-      <Link href="/dashboard/logements" style={s.backLink}>
-        <ArrowLeft size={14} weight="bold" />
-        Mes logements
-      </Link>
+  // ── Une ligne par rubrique, avec ce qu'elle contient déjà ──
+  const h = (v: string | null) => (v ? v.slice(0, 5).replace(/^0/, '').replace(':00', ' h').replace(':', ' h ') : '')
+  const liste = (...v: Array<string | false | null | undefined | 0>) => v.filter(Boolean).join(', ')
+  const nbEq = (l.equipements ?? []).length
+  const flux = [l.ical_airbnb && 'Airbnb', l.ical_booking && 'Booking', l.ical_vrbo && 'Abritel', l.ical_autre && 'autre'].filter(Boolean).join(', ')
+  const GROUPES: Array<[string, Array<{ key: string; Icon: React.ElementType; t: string; s: string; vide?: boolean }>]> = [
+    ['Accueillir', [
+      { key: 'accueil', Icon: Clock, t: 'Arrivée et départ', s: liste(l.heure_arrivee && `arrivée ${h(l.heure_arrivee)}`, l.heure_depart && `départ ${h(l.heure_depart)}`, l.wifi_nom && 'Wi-Fi', l.code_acces && 'code') || 'Horaires, Wi-Fi, code d’entrée', vide: !(l.heure_arrivee && (l.wifi_nom || l.code_acces)) },
+      { key: 'equipements', Icon: ListChecks, t: 'Équipements et règles', s: nbEq ? liste(`${nbEq} ${nbEq > 1 ? 'équipements' : 'équipement'}`, l.animaux_acceptes && 'animaux acceptés', l.fumeur_accepte && 'fumeurs acceptés') : 'Aucun équipement coché', vide: !nbEq },
+      { key: 'contacts', Icon: Phone, t: 'Contacts utiles', s: liste(l.contact_menage_nom && `${l.contact_menage_nom}, ménage`, l.contact_urgence_nom && `${l.contact_urgence_nom}, urgence`) || 'Ménage, urgence' },
+    ]],
+    ['Le logement', [
+      { key: 'infos', Icon: MapPin, t: 'Nom et adresse', s: liste(typeLabel, l.adresse) },
+      { key: 'caracteristiques', Icon: Ruler, t: 'Taille et numéro officiel', s: liste(`${l.capacite_max} ${l.capacite_max > 1 ? 'personnes' : 'personne'}`, l.surface_m2 && `${l.surface_m2} m²`, l.nb_chambres && `${l.nb_chambres} ${l.nb_chambres > 1 ? 'chambres' : 'chambre'}`, !isPT && l.dpe && `DPE ${l.dpe}`), vide: !numeroOk },
+      { key: 'description', Icon: TextAlignLeft, t: 'Description', s: l.description ? `${l.description.slice(0, 60).trim()}${l.description.length > 60 ? '…' : ''}` : 'Le texte qui le présente', vide: !l.description },
+      { key: 'proprietaire', Icon: User, t: 'Propriétaire', s: l.proprietaire_nom ? liste(l.proprietaire_nom, l.honoraires_pct != null && `${l.honoraires_pct} % d’honoraires`) : 'Si tu gères pour quelqu’un' },
+    ]],
+    ['Louer', [
+      { key: 'calendriers', Icon: LinkSimple, t: 'Calendriers', s: flux ? `Reliés : ${flux}` : 'Relie Airbnb ou Booking', vide: icalStatus.length === 0 },
+      { key: 'tarifs', Icon: CurrencyEur, t: 'Tarifs', s: liste(l.tarif_nuitee_moyen && `${fmtEur(l.tarif_nuitee_moyen)} la nuit`, l.frais_menage && `${fmtEur(l.frais_menage)} de ménage`, l.caution && `${fmtEur(l.caution)} de caution`) || 'La nuit, le ménage, la caution', vide: !l.tarif_nuitee_moyen },
+      { key: 'annonces', Icon: Storefront, t: 'Annonces en ligne', s: annonces.map(a => a.label).join(', ') || 'Tes liens Airbnb, Booking, Driing' },
+    ]],
+    ['Contrat', [
+      { key: 'regles', Icon: Scroll, t: 'Annulation et règlement', s: l.conditions_annulation || l.reglement_interieur ? 'Tes textes, repris dans tes contrats' : 'Textes par défaut' },
+      { key: 'contrat', Icon: FileText, t: 'Options du contrat', s: 'Régime, caution, clauses' },
+    ]],
+  ]
 
-      {/* ─── Bandeau ─── */}
-      <div style={s.hero}>
-        <div style={s.heroMain}>
-          <div style={s.eyebrow}>
-            <House size={14} weight="fill" />
-            {typeLabel} · {isPT ? 'Portugal' : 'France'}
-          </div>
-          <h1 style={s.heroTitle}>{l.nom}</h1>
-          <a href={mapsHref} target="_blank" rel="noopener noreferrer" style={s.heroAddress}>
-            <MapPin size={14} weight="fill" />
-            <span>{l.adresse}</span>
-            <ArrowSquareOut size={12} style={{ opacity: 0.6, flexShrink: 0 }} />
-          </a>
+  const ligneCourte = (st: Stay) => {
+    const prix = st.amount != null && st.amount > 0 ? fmtEur(st.amount) : null
+    const statut = st.sejour?.voyageurs ? (st.sejour.contrat_statut === 'en_attente' ? ', contrat à signer' : st.sejour.contrat_statut === 'signe' && st.sejour.contrat_lien ? ', contrat signé' : '') : ''
+    const quand = st.arrive <= today ? `jusqu’au ${fmtDate(st.depart)}` : `${fmtDate(st.arrive)} au ${fmtDate(st.depart)}`
+    const corps = <span className="mf-x">{st.name}<small>{quand}{st.ical?.platform && !st.name.toLowerCase().includes(st.ical.platform) ? `, ${PLATFORM_LABEL[st.ical.platform]}` : ''}{statut}</small></span>
+    if (st.kind === 'ical' && st.ical) {
+      const r = st.ical
+      return (
+        <button key={st.key} type="button" className="mf-li" title="Ajoute le voyageur et le montant"
+          onClick={() => setQuick({ defaults: { logementNom: l.nom, dateArrivee: r.dateArrivee, dateDepart: r.dateDepart }, platform: r.platform ?? undefined })}>
+          {corps}<span className="mf-lk">Compléter</span>
+        </button>
+      )
+    }
+    const fin = <>{corps}{prix && <b>{prix}</b>}<CaretRight size={15} /></>
+    return st.sejour?.voyageurs
+      ? <Link key={st.key} href={`/dashboard/voyageurs/${st.sejour.voyageurs.id}`} className="mf-li">{fin}</Link>
+      : <ScopedLink key={st.key} logementId={l.id} href={`/dashboard/calendrier?date=${st.arrive}`} className="mf-li">{fin}</ScopedLink>
+  }
 
-          <div style={s.badges}>
-            {l.actif === false && <span style={{ ...s.badge, ...s.badgeMuted }}>En pause</span>}
-            {l.classement_etoiles != null && l.classement_etoiles > 0 && (
-              <span style={{ ...s.badge, ...s.badgeAmber }} aria-label={`${l.classement_etoiles} étoiles`}>
-                {Array.from({ length: l.classement_etoiles }).map((_, i) => <Star key={i} size={11} weight="fill" />)}
-                Classé
-              </span>
-            )}
-            {!isPT && l.dpe && (() => {
-              const dc = dpeColor(l.dpe)
-              return <span style={{ ...s.badge, background: dc.bg, color: dc.fg, borderColor: dc.border }}>DPE {l.dpe}</span>
-            })()}
-            {numeroOk ? (
-              <span style={s.badge}><ShieldCheck size={12} weight="fill" /> {isPT ? `AL ${l.numero_al}` : `N° ${l.numero_enregistrement}`}</span>
-            ) : (
-              <a href={isPT ? '#modifier-infos' : '#modifier-caracteristiques'} style={{ ...s.badge, ...s.badgeAmber, textDecoration: 'none' }}>
-                <Warning size={12} weight="fill" /> {isPT ? 'Numéro AL à renseigner' : "Numéro d'enregistrement à renseigner"}
-              </a>
-            )}
-          </div>
+  const enLettres = (iso: string) => new Date(toUtc(iso)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const situation = l.actif === false
+    ? 'En pause. Le menu « … » en haut à droite le remet en service.'
+    : current
+      ? `${current.name} est là jusqu’au ${enLettres(current.depart)}.${nextApres ? ` Ensuite, ${nextApres.name} le ${enLettres(nextApres.arrive)}.` : ''}`
+      : nextArrival
+        ? `Libre ce soir. ${nextArrival.name} arrive le ${enLettres(nextArrival.arrive)}.`
+        : 'Libre, aucune arrivée prévue pour le moment.'
 
-          {facts.length > 0 && (
-            <div style={s.facts}>
-              {facts.map(f => (
-                <div key={f.label} style={s.fact}>
-                  <f.Icon size={18} weight="duotone" color="var(--accent-text)" />
-                  <span style={s.factValue}>{f.value}</span>
-                  <span style={s.factLabel}>{f.label}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Ce qui manque à la fiche */}
-          <div style={s.completion}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: '1 1 260px', minWidth: 0 }}>
-              <div style={{ ...s.ring, background: `conic-gradient(var(--accent-text) ${completion * 3.6}deg, var(--border) 0deg)` }}>
-                <span style={s.ringInner}>{completion} %</span>
-              </div>
-              <div style={{ minWidth: 0 }}>
-                <div style={s.completionTitle}>{missing.length === 0 ? 'Ta fiche est complète' : 'Ta fiche est presque prête'}</div>
-                <div style={s.kpiSub}>
-                  {missing.length === 0
-                    ? 'Contrats, messages et planning ménage reprennent ces informations.'
-                    : `Encore ${missing.length} point${missing.length > 1 ? 's' : ''} : ils sont repris dans tes contrats, messages et ménages.`}
-                </div>
-              </div>
-            </div>
-            <div style={s.checkChips}>
-              {checklist.map(c => c.done ? (
-                <span key={c.key} style={{ ...s.checkChip, ...s.checkChipDone }}>
-                  <CheckCircle size={14} weight="fill" /> {c.label}
-                </span>
-              ) : (
-                <a key={c.key} href={c.href} style={s.checkChip}>
-                  <Circle size={14} weight="bold" /> {c.label}
-                  <ArrowRight size={11} weight="bold" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div style={s.actions}>
-            <button type="button" onClick={() => setQuick({})} style={s.btnPrimary}>
-              <Plus size={15} weight="bold" /> Nouvelle réservation
-            </button>
-            <ScopedLink logementId={l.id} href="/dashboard/calendrier" style={s.btnGhost}>
-              <CalendarBlank size={15} weight="bold" /> Calendrier
-            </ScopedLink>
-            <ScopedLink logementId={l.id} href="/dashboard/calendrier/menage" style={s.btnGhost}>
-              <Broom size={15} weight="bold" /> Ménages
-            </ScopedLink>
-            <ScopedLink logementId={l.id} href="/dashboard/gabarits" style={s.btnGhost}>
-              <ChatText size={15} weight="bold" /> Messages
-            </ScopedLink>
-            <Link href={`/dashboard/finances/logement/${l.id}`} prefetch={false} style={s.btnGhost}>
-              <CurrencyEur size={15} weight="bold" /> Finances
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* ─── Chiffres de l'année ─── */}
-      <div style={s.kpis}>
-        <div style={s.kpi}>
-          <span style={s.kpiLabel}><CurrencyEur size={14} weight="bold" /> Séjours {year}</span>
-          <span style={s.kpiValue}>{fmtEur(montantYear)}</span>
-          <span style={s.kpiSub}>
-            {montantAVenir > 0 ? `dont ${fmtEur(montantAVenir)} à venir` : 'montants des séjours saisis'}
-            {icalYear > 0 && `, hors ${icalYear} résa${icalYear > 1 ? 's' : ''} sans montant`}
-          </span>
-        </div>
-        <div style={s.kpi}>
-          <span style={s.kpiLabel}><TrendUp size={14} weight="bold" /> Occupation</span>
-          <span style={s.kpiValue}>{occupation} %</span>
-          <div style={s.bar}><div style={{ ...s.barFill, width: `${occupation}%` }} /></div>
-          <span style={s.kpiSub}>{nights.size} nuit{nights.size > 1 ? 's' : ''} sur {elapsed} depuis le 1er janvier</span>
-        </div>
-        <div style={s.kpi}>
-          <span style={s.kpiLabel}><CalendarCheck size={14} weight="bold" /> Réservations {year}</span>
-          <span style={s.kpiValue}>{staysYear.length}</span>
-          <span style={s.kpiSub}>{icalYear > 0 ? `dont ${icalYear} Airbnb / Booking à compléter` : 'séjours saisis et synchronisés'}</span>
-        </div>
-        <div style={s.kpi}>
-          <span style={s.kpiLabel}><SignIn size={14} weight="bold" /> {current ? 'En ce moment' : 'Prochaine arrivée'}</span>
-          {current ? (
-            <>
-              <span style={s.kpiValueSm}>{current.name}</span>
-              <span style={s.kpiSub}>départ le {fmtDate(current.depart)}</span>
-            </>
-          ) : nextArrival ? (
-            <>
-              <span style={s.kpiValueSm}>{fmtDate(nextArrival.arrive)}</span>
-              <span style={s.kpiSub}>{nextArrival.name}, {daysBetween(nextArrival.arrive, nextArrival.depart)} nuit{daysBetween(nextArrival.arrive, nextArrival.depart) > 1 ? 's' : ''}</span>
-            </>
-          ) : (
-            <>
-              <span style={{ ...s.kpiValueSm, color: 'var(--text-3)' }}>Aucune</span>
-              <span style={s.kpiSub}>pas d&apos;arrivée prévue</span>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* ─── 2 colonnes ─── */}
-      {/* ─── Réservations et voyageurs ─── */}
-      <div style={s.columns}>
-        <div style={s.colMain}>
-          {/* Réservations à venir */}
-          <Section
-            id="reservations"
-            icon={<CalendarCheck size={17} weight="fill" />}
-            title="Réservations à venir"
-            subtitle="Séjours saisis et réservations Airbnb, Booking ou Vrbo synchronisées"
-            action={<Link href="/dashboard/reservations" style={s.headLink}>Toutes <ArrowRight size={11} weight="bold" /></Link>}
-          >
-            {upcoming.length === 0 ? (
-              <div style={s.emptyBox}>
-                <CalendarBlank size={26} weight="duotone" color="var(--accent-text)" />
-                <strong style={{ fontSize: '14px', color: 'var(--text)' }}>Aucune réservation à venir</strong>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-3)', lineHeight: 1.5 }}>
-                  {icalStatus.length > 0
-                    ? 'Tes réservations Airbnb et Booking apparaîtront ici dès qu\'elles tombent.'
-                    : 'Connecte ton calendrier Airbnb ou Booking : tes réservations arriveront toutes seules.'}
-                </span>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <button type="button" onClick={() => setQuick({})} style={s.btnSoft}><Plus size={13} weight="bold" /> Ajouter une réservation</button>
-                  {icalStatus.length === 0 && <a href="#modifier-calendriers" style={s.btnSoft}><LinkSimple size={13} weight="bold" /> Connecter un calendrier</a>}
-                </div>
-              </div>
-            ) : (
-              <div style={s.stayList}>
-                {upcoming.slice(0, 6).map(st => {
-                  const d = fmtDay(st.arrive)
-                  const n = daysBetween(st.arrive, st.depart)
-                  const inProgress = st.arrive <= today
-                  const pf = st.ical?.platform
-                  const pfColor = pf ? SOURCE_FG[pf] : 'var(--accent-text)'
-                  const sj = st.sejour
-                  const body = (
-                    <>
-                      <div style={{ ...s.dateBlock, ...(inProgress ? s.dateBlockOn : {}) }}>
-                        <span style={s.dateWeekday}>{d.weekday}</span>
-                        <span style={s.dateDay}>{d.day}</span>
-                        <span style={s.dateMonth}>{d.month}</span>
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <span style={s.stayName}>{st.name}</span>
-                        <span style={s.stayMeta}>
-                          {fmtDate(st.arrive)} <ArrowRight size={10} weight="bold" /> {fmtDate(st.depart)} · {n} nuit{n > 1 ? 's' : ''}
-                          {st.amount != null && st.amount > 0 && <> · <strong style={{ color: 'var(--text)' }}>{fmtEur(st.amount)}</strong></>}
-                        </span>
-                        <span style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                          {inProgress && <span style={{ ...s.pill, ...s.pillOn }}>En cours</span>}
-                          {st.kind === 'ical' ? (
-                            <span style={{ ...s.pill, color: pfColor, borderColor: `color-mix(in srgb, ${pfColor} 35%, transparent)`, background: `color-mix(in srgb, ${pfColor} 10%, transparent)` }}>
-                              {pf ? PLATFORM_LABEL[pf] : 'Synchronisée'}
-                            </span>
-                          ) : sj && !sj.voyageurs ? (
-                            <span style={s.pill}>Séjour privé</span>
-                          ) : sj?.contrat_statut === 'signe' ? (
-                            <span style={{ ...s.pill, ...s.pillOn }}><Check size={10} weight="bold" /> Contrat signé</span>
-                          ) : sj?.contrat_statut === 'en_attente' ? (
-                            <span style={{ ...s.pill, ...s.pillAmber }}>Contrat à signer</span>
-                          ) : (
-                            <span style={s.pill}>Sans contrat</span>
-                          )}
-                        </span>
-                      </div>
-                    </>
-                  )
-                  if (st.kind === 'ical' && st.ical) {
-                    const r = st.ical
-                    return (
-                      <div key={st.key} style={s.stay}>
-                        {body}
-                        <button
-                          type="button"
-                          onClick={() => setQuick({ defaults: { logementNom: l.nom, dateArrivee: r.dateArrivee, dateDepart: r.dateDepart }, platform: r.platform ?? undefined })}
-                          style={s.btnSoft}
-                          title="Ajoute le voyageur : déclaration, montant et fiche voyageur"
-                        >
-                          <Plus size={12} weight="bold" /> Compléter
-                        </button>
-                      </div>
-                    )
-                  }
-                  if (!sj?.voyageurs) return (
-                    <ScopedLink key={st.key} logementId={l.id} href={`/dashboard/calendrier?date=${st.arrive}`} style={{ ...s.stay, textDecoration: 'none' }}>
-                      {body}
-                      <ArrowRight size={14} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                    </ScopedLink>
-                  )
-                  return (
-                    <Link key={st.key} href={`/dashboard/voyageurs/${sj.voyageurs.id}`} style={{ ...s.stay, textDecoration: 'none' }}>
-                      {body}
-                      <ArrowRight size={14} weight="bold" color="var(--text-3)" style={{ flexShrink: 0 }} />
-                    </Link>
-                  )
-                })}
-                {upcoming.length > 6 && (
-                  <ScopedLink logementId={l.id} href="/dashboard/calendrier" style={s.moreLink}>
-                    {upcoming.length - 6} autre{upcoming.length - 6 > 1 ? 's' : ''} dans le calendrier <ArrowRight size={11} weight="bold" />
-                  </ScopedLink>
-                )}
-              </div>
-            )}
-          </Section>
-
-        </div>
-        <div style={s.colSide}>
-          {/* Voyageurs récents */}
-          <Section icon={<Users size={17} weight="fill" />} title="Voyageurs récents" subtitle="Les derniers passés par ici">
-            {recentVoyageurs.length === 0 ? (
-              <p style={s.emptyHint}>Personne n&apos;est encore passé ici.</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {recentVoyageurs.map(sj => {
-                  const v = sj.voyageurs!
-                  const initials = `${v.prenom?.[0] ?? ''}${v.nom?.[0] ?? ''}`.toUpperCase()
-                  return (
-                    <Link key={v.id} href={`/dashboard/voyageurs/${v.id}`} style={s.voyageur}>
-                      <span style={s.avatar}>{initials}</span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={s.voyageurName}>{v.prenom} {v.nom}</div>
-                        <div style={s.voyageurMeta}>venu le {fmtDate(sj.date_arrivee, true)}</div>
-                      </div>
-                      <ArrowRight size={12} weight="bold" color="var(--text-3)" />
-                    </Link>
-                  )
-                })}
-              </div>
-            )}
-          </Section>
-
-
-          {sideExtra}
-        </div>
-      </div>
-
-      {/* ─── Ta fiche : une section à la fois (19/11/2026, maquette validée
-            par Jason, comme l'atelier des fiches pros). Rail à gauche, section
-            ouverte à droite ; les cartes (EditableCard) sont inchangées. ─── */}
-      <section id="fiche" style={s.atelier} className="lg-atelier" aria-label="Ta fiche">
-        {/* Téléphone : sections en bandeau horizontal au-dessus de la section ouverte */}
-        <style>{'@media (max-width: 899px) { .lg-atelier { grid-template-columns: 1fr !important } .lg-rail { position: static !important; flex-direction: row !important; overflow-x: auto; padding: 8px !important; gap: 6px !important } .lg-rail-head, .lg-rail-glabel, .lg-rail-sub { display: none !important } .lg-rail-group { display: contents } .lg-rail-item { width: auto !important; flex-shrink: 0; white-space: nowrap } }'}</style>
-        <nav style={s.rail} className="lg-rail" aria-label="Sections de la fiche">
-          <div style={s.railHead} className="lg-rail-head">
-            <span style={s.railTitle}>Ta fiche</span>
-            <span style={s.railProg}><span style={s.railBar}><i style={{ ...s.railBarFill, width: `${Math.round((ficheDone / ficheTotal) * 100)}%` }} /></span>{ficheDone} / {ficheTotal}</span>
-          </div>
-          {FICHE_GROUPS.map(g => (
-            <div key={g} className="lg-rail-group">
-              <div style={s.railGroup} className="lg-rail-glabel">{g}</div>
-              {ficheSections.filter(x => x.group === g).map(x => {
-                const on = x.key === active
-                return (
-                  <button key={x.key} type="button" onClick={() => openSection(x.key)} aria-current={on ? 'true' : undefined} className="lg-rail-item"
-                    style={{ ...s.railItem, background: on ? 'var(--accent-text)' : 'transparent' }}>
-                    <span style={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
-                      <span style={{ ...s.railLabel, color: on ? 'var(--bg)' : 'var(--text)' }}>{x.label}</span>
-                      <span style={{ ...s.railSub, color: on ? 'var(--bg)' : x.done === false ? 'var(--warning-text)' : 'var(--text-3)', opacity: on ? 0.8 : 1 }} className="lg-rail-sub">
-                        {x.done === true ? 'Fait' : x.done === false ? 'À compléter' : 'Facultatif'}
-                      </span>
-                    </span>
-                    {x.done === true && !on && <CheckCircle size={15} weight="fill" color="var(--accent-text)" />}
-                  </button>
-                )
-              })}
-            </div>
-          ))}
-        </nav>
-        <div style={s.panel}>
+  const panneau = (
+    <EditDirect.Provider value={direct}>
+      <div className="mf-st">
             {active === 'infos' && (
               <>
               {/* Informations générales */}
@@ -1619,27 +1362,140 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
 
               </>
             )}
-            {nextSection && (
-              <button type="button" onClick={() => openSection(nextSection.key)} style={s.nextBtn}>
-                <span style={{ flex: 1, textAlign: 'left' }}>
-                  <span style={s.nextSmall}>Section suivante</span>
-                  <span style={s.nextLabel}>{nextSection.label}</span>
-                </span>
-                <ArrowRight size={16} weight="bold" />
-              </button>
+      </div>
+    </EditDirect.Provider>
+  )
+
+  return (
+    <MfPage>
+      <div className="mf-ti" style={{ position: 'relative' }}>
+        <span className="mf-wr" style={{ gap: 18 }}>
+          {nbLogements > 1 && <Link href="/dashboard/logements" className="mf-lk"><CaretLeft size={15} weight="bold" />Mes logements</Link>}
+          <Link href="/dashboard/logements?new=1" prefetch={false} className="mf-lk"><Plus size={15} weight="bold" />Ajouter un logement</Link>
+        </span>
+        <button type="button" className="mf-rb" aria-label="Plus d’actions" aria-expanded={menu} onClick={() => setMenu(!menu)}><DotsThree size={24} weight="bold" /></button>
+        {menu && (
+          <div className="mf-menu" onClick={() => setMenu(false)}>
+            <ScopedLink logementId={l.id} href="/dashboard/calendrier/menage"><Broom size={18} />Ses ménages</ScopedLink>
+            <ScopedLink logementId={l.id} href="/dashboard/gabarits"><ChatText size={18} />Ses messages</ScopedLink>
+            <Link href={`/dashboard/calculateurs?logement=${l.id}#mes-prix`} prefetch={false}><CurrencyEur size={18} />Ses prix par plateforme</Link>
+            <a href={mapsHref} target="_blank" rel="noopener noreferrer"><MapPin size={18} />Voir sur la carte</a>
+            {annonces.map(a => <a key={a.key} href={a.url!} target="_blank" rel="noopener noreferrer"><ArrowSquareOut size={18} />{a.key === 'site' ? 'Ouvrir ton site' : `Ouvrir sur ${a.label === 'Fiche Google' ? 'Google' : a.label}`}</a>)}
+            <button type="button" onClick={pause}>{l.actif === false ? <Play size={18} /> : <Pause size={18} />}{l.actif === false ? 'Remettre en service' : 'Mettre en pause'}</button>
+          </div>
+        )}
+      </div>
+
+      <section className="mf-hero mf-c">
+        <div className="mf-hh mid">
+          <div>
+            <div className="mf-lab">{typeLabel}{ville ? `, ${ville}` : ''}</div>
+            <h1 style={{ margin: '10px 0 14px', overflowWrap: 'anywhere' }}>{l.nom}</h1>
+            <p style={{ fontSize: 16 }}>{situation}</p>
+            {(l.actif === false || !!l.classement_etoiles) && (
+              <div className="mf-wr" style={{ marginTop: 14 }}>
+                {l.actif === false && <span className="mf-tag">En pause</span>}
+                {!!l.classement_etoiles && <span className="mf-tag"><Star size={13} weight="fill" />Classé {l.classement_etoiles} {l.classement_etoiles > 1 ? 'étoiles' : 'étoile'}</span>}
+              </div>
             )}
+            <div className="mf-wr" style={{ marginTop: 24 }}>
+              <button type="button" className="mf-cta y" onClick={() => setQuick({})}><Plus size={17} weight="bold" />Réservation</button>
+              <ScopedLink logementId={l.id} href="/dashboard/calendrier" className="mf-cta w"><CalendarBlank size={17} />Calendrier</ScopedLink>
+            </div>
+          </div>
+          <DessinLogement type={l.type_logement} />
         </div>
       </section>
 
-      {deleteDialog}
-      <div style={{ textAlign: 'center', padding: '6px 0' }}>
-        <button type="button" disabled={deleting} style={s.deleteBtn}
-          onClick={async () => { setDeleteError(''); const r = await supprimer({ id: l.id, nom: l.nom }, true); if (r?.error) setDeleteError(r.error) }}>
-          <Trash size={15} /> {deleting ? 'Suppression…' : 'Supprimer ce logement'}
-        </button>
-        {deleteError && <p role="alert" style={{ margin: '6px 0 0', fontSize: '14px', color: 'var(--danger)' }}>{deleteError}</p>}
+      <div className="mf-pm">
+        <Rapide Icon={WifiHigh} t="Wi-Fi" v={l.wifi_nom || l.wifi_mdp} copie={l.wifi_mdp || l.wifi_nom} action="Copier" fait={l.wifi_mdp ? 'Mot de passe copié' : 'Copié'} vide={() => openSection('accueil')} />
+        <Rapide Icon={Key} t="Code d’entrée" v={l.code_acces} copie={l.code_acces} action="Copier" vide={() => openSection('accueil')} />
+        <Rapide Icon={MapPin} t="Adresse" v={l.adresse} copie={l.adresse} action="Copier" vide={() => openSection('infos')} />
+        {l.contact_menage_nom && l.contact_menage_tel
+          ? <a href={`tel:${l.contact_menage_tel.replace(/\s/g, '')}`}><Broom size={20} />Ménage<b>{l.contact_menage_nom}</b><em><Phone size={15} />Appeler</em></a>
+          : <Rapide Icon={Broom} t="Ménage" v={l.contact_menage_nom} copie={null} action="Ajouter son numéro" vide={() => openSection('contacts')} />}
       </div>
 
+      <div className="mf-g2">
+        <section className="mf-c" id="reservations">
+          <Tete t="Les 14 prochaines nuits">{upcoming.length > 4 && <ScopedLink logementId={l.id} href="/dashboard/reservations" className="mf-lk">Tout voir</ScopedLink>}</Tete>
+          <Bande14 stays={upcoming} today={today} />
+          {upcoming.length > 0 ? <div style={{ marginTop: 6 }}>{upcoming.slice(0, 4).map(ligneCourte)}</div> : icalStatus.length > 0
+            ? <p className="mf-p">Rien de prévu. Tes réservations Airbnb et Booking arrivent ici toutes seules.</p>
+            : <><p className="mf-p">Relie ton calendrier Airbnb ou Booking, tes réservations arriveront toutes seules.</p><button type="button" className="mf-lk" onClick={() => openSection('calendriers')}><LinkSimple size={16} />Relier un calendrier</button></>}
+        </section>
+        <div className="mf-st">
+          <Link href={`/dashboard/finances/logement/${l.id}`} prefetch={false} className="mf-c">
+            <Tete t="Ce que ce logement te laisse"><CaretRight size={17} /></Tete>
+            {bilan && bilan.recu > 0 ? <>
+              <span className="mf-big">{fmtEur(bilan.reste)}</span>
+              <small>en {year}, sur {fmtEur(bilan.recu)} payés par les voyageurs. Loué {occupation} % du temps.</small>
+              <div className="mf-br" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round((bilan.reste / bilan.recu) * 100)))}%` }} /></div>
+            </> : <small>{nights.size > 0 ? `Loué ${nights.size} ${nights.size > 1 ? 'nuits' : 'nuit'} en ${year}. Écris les montants pour voir ce qu’il te reste.` : 'Le calcul se fait tout seul dès ton premier voyageur.'}</small>}
+          </Link>
+          {recentVoyageurs.length > 0 && (
+            <section className="mf-c">
+              <Tete t="Ils sont venus" />
+              <div className="mf-wr">
+                {recentVoyageurs.map(sj => <Link key={sj.voyageurs!.id} href={`/dashboard/voyageurs/${sj.voyageurs!.id}`} className="mf-ch" title={`Venu le ${fmtDate(sj.date_arrivee, true)}`}>{sj.voyageurs!.prenom} {sj.voyageurs!.nom}</Link>)}
+              </div>
+            </section>
+          )}
+        </div>
+      </div>
+
+      {sideExtra}
+
+      <div className="mf-fi" id="fiche">
+        <section className="mf-c" aria-label="Sa fiche">
+          <Tete t="Sa fiche" />
+          <small>Remplie une fois, reprise dans tes messages et tes contrats.</small>
+          <div>
+            {GROUPES.map(([g, rows]) => (
+              <div key={g}>
+                <div className="mf-gp">{g}</div>
+                {rows.map(r => (
+                  <div key={r.key} id={`ligne-${r.key}`} className="mf-rw" style={{ scrollMarginTop: 90 }}>
+                    <button type="button" className={`mf-li${active === r.key ? ' on' : ''}`} aria-expanded={active === r.key} onClick={() => (active === r.key ? setActive('') : openSection(r.key))}>
+                      <span className="mf-ic"><r.Icon size={19} /></span>
+                      <span className="mf-x">{r.t}<small className="mf-1l">{r.s}</small></span>
+                      {r.vide && (tel || active) && <span className="mf-tag am">À remplir</span>}
+                      <CaretRight size={15} />
+                    </button>
+                    {tel && active === r.key && <div style={{ margin: '10px 0 14px' }}>{panneau}</div>}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <button type="button" className="mf-lk del" disabled={deleting}
+            onClick={async () => { setDeleteError(''); const r = await supprimer({ id: l.id, nom: l.nom }, true); if (r?.error) setDeleteError(r.error) }}>
+            <Trash size={16} />{deleting ? 'Suppression…' : 'Supprimer ce logement'}
+          </button>
+          {deleteError && <p role="alert" className="mf-err">{deleteError}</p>}
+        </section>
+        {!tel && (
+          <div className="mf-pan">
+            {active ? panneau : missing.length > 0 ? (
+              <section className="mf-c mf-soft">
+                <Tete t={missing.length > 1 ? `Il manque ${missing.length} choses` : 'Il ne manque qu’une chose'} />
+                <small>Avec elles, tes messages et tes contrats se remplissent tout seuls.</small>
+                <div>
+                  {missing.map(m => <button key={m.key} type="button" className="mf-li" onClick={() => openSection(sectionOf(m.href.replace('#modifier-', '')))}><span className="mf-x">{m.label}</span><CaretRight size={15} /></button>)}
+                </div>
+              </section>
+            ) : (
+              <section className="mf-c" style={{ alignItems: 'center', textAlign: 'center', padding: '56px 30px' }}>
+                <CheckCircle size={34} color="var(--accent-text)" />
+                <h2>Sa fiche est complète</h2>
+                <small>Touche une ligne à gauche pour la modifier.</small>
+              </section>
+            )}
+          </div>
+        )}
+      </div>
+
+      {deleteDialog}
       {quick && (
         <QuickSejourModal
           logementId={l.id}
@@ -1650,7 +1506,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
           onClose={() => setQuick(null)}
         />
       )}
-    </div>
+    </MfPage>
   )
 }
 
@@ -1677,64 +1533,12 @@ function Row({ k, v, muted }: { k: string; v: React.ReactNode; muted?: boolean }
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 // Groupes du rail, dans l'ordre d'affichage
-const FICHE_GROUPS = ['L’essentiel', 'Pour tes voyageurs', 'Pour tes contrats', 'Le reste']
 
 const s: Record<string, React.CSSProperties> = {
   // ── Ta fiche en sections (19/11/2026) ──
-  atelier: { display: 'grid', gridTemplateColumns: '260px minmax(0, 1fr)', gap: '18px', alignItems: 'start', marginTop: '18px', scrollMarginTop: 'calc(var(--header-h) + 12px)' },
-  rail: { position: 'sticky', top: 'calc(var(--header-h) + 12px)', display: 'flex', flexDirection: 'column', gap: '2px', padding: '14px 10px', borderRadius: '18px', background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)' },
-  railHead: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '2px 8px 6px' },
-  railTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '20px', color: 'var(--text)' },
-  railProg: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12.5px', color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' },
-  railBar: { flex: 1, height: '6px', borderRadius: '99px', background: 'var(--border)', overflow: 'hidden', display: 'block' },
-  railBarFill: { display: 'block', height: '100%', background: 'var(--accent-text)', borderRadius: '99px' },
-  railGroup: { fontSize: '10.5px', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-3)', padding: '12px 8px 4px' },
-  railItem: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', padding: '8px 10px', borderRadius: '11px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', transition: 'background .15s' },
-  railLabel: { display: 'block', fontSize: '13.5px', fontWeight: 600, lineHeight: 1.3 },
-  railSub: { display: 'block', fontSize: '11.5px', lineHeight: 1.3, marginTop: '1px' },
-  panel: { display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 },
-  deleteBtn: { display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 16px', border: 'none', borderRadius: '999px', background: 'transparent', color: 'var(--danger)', fontSize: '14px', fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer' },
-  nextBtn: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '14px 16px', borderRadius: '14px', border: '1px dashed var(--accent-border)', background: 'transparent', color: 'var(--accent-text)', cursor: 'pointer', fontFamily: 'inherit' },
-  nextSmall: { display: 'block', fontSize: '12px', color: 'var(--text-3)' },
-  nextLabel: { display: 'block', fontSize: '15px', fontWeight: 600, color: 'var(--text)' },
 
-  page: { padding: 'clamp(16px,3vw,40px)', width: '100%', display: 'flex', flexDirection: 'column', gap: '18px', boxSizing: 'border-box' },
-  backLink: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, color: 'var(--text-2)', textDecoration: 'none', width: 'fit-content' },
 
   // Bandeau
-  hero: {
-    display: 'flex', flexWrap: 'wrap', gap: '24px 36px', alignItems: 'stretch',
-    padding: 'clamp(18px,3vw,32px)', borderRadius: '22px',
-    background: 'linear-gradient(135deg, var(--accent-bg) 0%, rgba(99,214,131,0.10) 55%, rgba(255,213,107,0.14) 100%)',
-    border: '1px solid var(--accent-border)',
-  },
-  heroMain: { flex: '1 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '12px' },
-  eyebrow: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.6px' },
-  heroTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(28px,3.4vw,42px)', fontWeight: 400, color: 'var(--text)', margin: 0, lineHeight: 1.1, letterSpacing: '-0.5px', overflowWrap: 'anywhere' },
-  heroAddress: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', color: 'var(--text-2)', textDecoration: 'none', width: 'fit-content', maxWidth: '100%' },
-  badges: { display: 'flex', flexWrap: 'wrap', gap: '6px' },
-  badge: {
-    display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '999px',
-    fontSize: '12px', fontWeight: 700, color: 'var(--accent-text)', background: 'var(--surface)', border: '1px solid var(--accent-border)',
-  },
-  badgeAmber: { color: AMBER_DARK, background: `color-mix(in srgb, ${AMBER} 12%, var(--surface))`, borderColor: `color-mix(in srgb, ${AMBER} 35%, transparent)` },
-  badgeMuted: { color: 'var(--text-3)', borderColor: 'var(--border)' },
-  facts: { display: 'flex', flexWrap: 'wrap', gap: '8px' },
-  fact: {
-    display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '9px 13px', borderRadius: '12px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-  },
-  factValue: { fontFamily: 'var(--font-fraunces), serif', fontSize: '19px', color: 'var(--text)', lineHeight: 1 },
-  factLabel: { fontSize: '12.5px', color: 'var(--text-2)' },
-  actions: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto', paddingTop: '6px' },
-  btnPrimary: {
-    display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 18px', borderRadius: '12px', border: 'none',
-    background: 'var(--accent-text)', color: 'var(--bg)', fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
-  },
-  btnGhost: {
-    display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '10px 14px', borderRadius: '12px',
-    background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', fontSize: '13.5px', fontWeight: 600, textDecoration: 'none',
-  },
   btnSoft: {
     display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '10px', flexShrink: 0,
     background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)',
@@ -1742,65 +1546,20 @@ const s: Record<string, React.CSSProperties> = {
   },
 
   // Chiffres
-  kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '12px' },
-  kpi: { display: 'flex', flexDirection: 'column', gap: '6px', padding: '16px 18px', borderRadius: '16px', background: 'var(--surface)', border: '1px solid var(--border)', minWidth: 0 },
-  kpiLabel: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.4px' },
-  kpiValue: { fontFamily: 'var(--font-fraunces), serif', fontSize: '28px', color: 'var(--text)', lineHeight: 1.1, whiteSpace: 'nowrap' },
-  kpiValueSm: { fontFamily: 'var(--font-fraunces), serif', fontSize: '21px', color: 'var(--text)', lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  kpiSub: { fontSize: '12.5px', color: 'var(--text-3)', lineHeight: 1.45 },
-  bar: { height: '6px', borderRadius: '999px', background: 'var(--border)', overflow: 'hidden' },
-  barFill: { height: '100%', borderRadius: '999px', background: 'var(--accent-text)' },
 
   // Complétude
-  completion: {
-    display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px', padding: '14px 16px',
-    borderRadius: '16px', background: 'var(--surface)', border: '1px solid var(--border)',
-  },
-  ring: { width: '54px', height: '54px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  ringInner: { width: '42px', height: '42px', borderRadius: '50%', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 800, color: 'var(--accent-text)' },
-  completionTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '18px', color: 'var(--text)', lineHeight: 1.25 },
-  checkChips: { display: 'flex', flexWrap: 'wrap', gap: '6px', flex: '1 1 100%', minWidth: 0 },
-  checkChip: {
-    display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 11px', borderRadius: '999px',
-    fontSize: '12.5px', fontWeight: 600, textDecoration: 'none',
-    color: AMBER_DARK, background: `color-mix(in srgb, ${AMBER} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${AMBER} 30%, transparent)`,
-  },
-  checkChipDone: { color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
 
   // Colonnes
-  columns: { display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'flex-start' },
-  colMain: { flex: '999 1 560px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '18px' },
-  colSide: { flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '18px' },
   pair: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '18px' },
 
   // Sections non éditables (même en-tête que EditableCard)
-  section: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '18px', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, scrollMarginTop: '90px' },
-  sectionHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' },
-  iconBox: { width: '36px', height: '36px', borderRadius: '11px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  sectionTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '18px', fontWeight: 400, color: 'var(--text)', margin: 0, lineHeight: 1.25 },
-  sectionSub: { fontSize: '12.5px', color: 'var(--text-3)', margin: '3px 0 0', lineHeight: 1.45 },
-  headLink: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12.5px', fontWeight: 700, color: 'var(--accent-text)', textDecoration: 'none', flexShrink: 0, paddingTop: '4px' },
 
   // Réservations
-  stayList: { display: 'flex', flexDirection: 'column', gap: '8px' },
-  stay: { display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 12px', borderRadius: '14px', background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text-2)' },
-  dateBlock: {
-    width: '52px', flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '6px 0', borderRadius: '11px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-  },
-  dateBlockOn: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
-  dateWeekday: { fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-3)', letterSpacing: '0.4px' },
-  dateDay: { fontFamily: 'var(--font-fraunces), serif', fontSize: '22px', lineHeight: 1.05, color: 'var(--text)' },
-  dateMonth: { fontSize: '11px', fontWeight: 600, color: 'var(--accent-text)' },
-  stayName: { fontSize: '14px', fontWeight: 700, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  stayMeta: { display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap', fontSize: '12.5px', color: 'var(--text-2)' },
   pill: {
     display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 9px', borderRadius: '999px', fontSize: '11px', fontWeight: 700,
     color: 'var(--text-2)', background: 'var(--surface)', border: '1px solid var(--border)',
   },
   pillOn: { color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
-  pillAmber: { color: AMBER_DARK, background: `color-mix(in srgb, ${AMBER} 12%, transparent)`, borderColor: `color-mix(in srgb, ${AMBER} 30%, transparent)` },
-  moreLink: { display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', fontWeight: 700, color: 'var(--accent-text)', textDecoration: 'none', padding: '4px 2px' },
   emptyBox: {
     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', textAlign: 'center', padding: '22px 16px',
     borderRadius: '14px', border: '1.5px dashed var(--accent-border)', background: 'color-mix(in srgb, var(--accent-bg) 50%, transparent)',
@@ -1857,10 +1616,6 @@ const s: Record<string, React.CSSProperties> = {
   callBtn: { width: '34px', height: '34px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: 'var(--accent-text)', color: 'var(--bg)' },
 
   // Voyageurs
-  voyageur: { display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '12px', background: 'var(--bg)', border: '1px solid var(--border)', textDecoration: 'none' },
-  avatar: { width: '32px', height: '32px', borderRadius: '50%', background: 'var(--accent-bg)', color: 'var(--accent-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: 800, flexShrink: 0 },
-  voyageurName: { fontSize: '13.5px', fontWeight: 600, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  voyageurMeta: { fontSize: '12px', color: 'var(--text-3)' },
 
   // Lignes clé / valeur
   rows: { display: 'flex', flexDirection: 'column' },

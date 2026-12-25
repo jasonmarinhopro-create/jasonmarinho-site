@@ -757,7 +757,7 @@ Note ton revenu par nuit disponible aujourd'hui. Recalcule-le dans 3 mois : c'es
 
 :::action
 titre: Note ton revenu par nuit disponible
-texte: Dans Performances, relève ton revenu par nuit disponible du mois dernier. Tu le compareras dans 3 mois.
+texte: Dans Mes finances, onglet Remplissage, relève ton gain par nuit, même vide, du mois dernier. Tu le compareras dans 3 mois.
 lien: /dashboard/performances
 bouton: Voir mes performances
 :::`,

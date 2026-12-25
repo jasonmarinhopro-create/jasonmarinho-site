@@ -45,3 +45,40 @@ export async function setObjectif(logementId: string | null, montant: number | n
   revalidatePath('/dashboard')
   return { success: true }
 }
+
+/**
+ * Montant d'une réservation Airbnb ou Booking importée sans prix (25/12/2026,
+ * « Il manque un montant » de Mon argent). Crée le séjour, comme « Ajouter le
+ * voyageur » dans Mes réservations : la réservation importée est alors reconnue
+ * (même logement, même arrivée) et n'est pas comptée deux fois.
+ */
+export async function ajouterMontant(input: { logementNom: string; arrivee: string; depart: string; canal: string; montant: number }) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Non authentifié' }
+  const jour = /^\d{4}-\d{2}-\d{2}$/
+  if (!jour.test(input.arrivee) || !jour.test(input.depart) || input.depart <= input.arrivee) return { error: 'Dates incorrectes.' }
+  if (!(input.montant > 0) || input.montant > 1_000_000) return { error: 'Écris un montant.' }
+  const montant = Math.round(input.montant * 100) / 100
+
+  const { data: deja, error: e0 } = await supabase
+    .from('sejours')
+    .select('id, montant')
+    .eq('user_id', user.id).eq('logement', input.logementNom).eq('date_arrivee', input.arrivee).is('annule_at', null)
+    .limit(1)
+  if (e0) return { error: e0.message }
+  if (deja?.[0]?.montant) return { error: 'Ce séjour a déjà un montant.' }
+
+  const { error } = deja?.[0]
+    ? await supabase.from('sejours').update({ montant }).eq('id', deja[0].id).eq('user_id', user.id)
+    : await supabase.from('sejours').insert({
+        user_id: user.id, voyageur_id: null, logement: input.logementNom, date_arrivee: input.arrivee, date_depart: input.depart,
+        montant, contrat_statut: 'signe', contrat_plateforme: ['airbnb', 'booking', 'vrbo'].includes(input.canal) ? input.canal : null,
+      })
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/finances', 'layout')
+  revalidatePath('/dashboard/reservations')
+  revalidatePath('/dashboard/calendrier')
+  revalidatePath('/dashboard')
+  return { success: true }
+}

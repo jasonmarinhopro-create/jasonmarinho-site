@@ -1339,7 +1339,7 @@ Formation 2
 
 :::action
 titre: Relève ton revenu par nuit disponible
-texte: Note-le aujourd'hui dans Performances : tu le compareras dans 3 mois.
+texte: Note-le aujourd'hui, il est dans l'onglet Remplissage de Mes finances : tu le compareras dans 3 mois.
 lien: /dashboard/performances
 bouton: Voir mes performances
 :::`,

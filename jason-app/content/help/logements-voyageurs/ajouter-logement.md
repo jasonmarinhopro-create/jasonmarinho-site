@@ -3,7 +3,7 @@ title: "Ajouter un logement"
 excerpt: "Où créer ta fiche logement, les champs utiles et ce qu'ils préremplissent ensuite."
 order: 1
 relatedPages: [/dashboard/logements]
-updatedAt: "2026-09-29"
+updatedAt: "2026-12-25"
 ---
 
 ## Pourquoi commencer par le logement
@@ -12,7 +12,7 @@ Tout est rattaché à un logement : réservations, contrats, ménages, déclarat
 
 ## Où le créer
 
-Ouvre le **sélecteur de logement** en bas du menu, puis **Gérer mes logements** → **Ajouter**.
+Ouvre **Mes logements** dans le menu : écris son nom et son adresse. Tu en as déjà un ? Touche **Ajouter un logement** en haut de sa fiche, ou **Ajouter** dans la liste.
 
 ## Les champs obligatoires
 
@@ -29,12 +29,13 @@ Ouvre le **sélecteur de logement** en bas du menu, puis **Gérer mes logements*
 
 ## La fiche du logement
 
-Clique sur un logement pour ouvrir sa fiche. Tout se modifie sur place, carte par carte, avec le bouton **Modifier** (ou **Compléter** quand la carte est vide).
+Avec un seul logement, **Mes logements** ouvre directement sa fiche. Avec plusieurs, touche celui que tu veux.
 
-- **Ta fiche est presque prête** : la liste de ce qui manque (calendrier, numéro d'enregistrement, arrivée des voyageurs, tarifs, textes du contrat). Un clic ouvre directement la bonne carte
-- **Chiffres de l'année** : montant des séjours saisis, taux d'occupation (réservations Airbnb et Booking comprises), nombre de réservations et prochaine arrivée
-- **Réservations à venir** : tes séjours et tes réservations Airbnb, Booking ou Vrbo synchronisées. Sur une réservation synchronisée, **Compléter** ajoute le voyageur (nom, nationalité, montant) pour que la déclaration parte
-- **Calendriers connectés** : colle ici les liens d'export Airbnb, Booking ou Vrbo, et vérifie la dernière synchronisation
+- **En haut** : qui est là, qui arrive ensuite, et un bouton pour ajouter une réservation
+- **Quatre raccourcis** : le Wi-Fi, le code d'entrée et l'adresse se copient d'une touche, et tu appelles ton ménage
+- **Les 14 prochaines nuits** : tes séjours et tes réservations Airbnb, Booking ou Vrbo synchronisées. **Compléter** ajoute le voyageur (nom, nationalité, montant) pour que la déclaration parte
+- **Ce que ce logement te laisse** : ce qu'il te reste cette année, une fois payées les plateformes et tes dépenses
+- **Sa fiche** : touche une ligne pour la modifier. Ce qui manque est marqué **À remplir**
 
 Laisse les **conditions d'annulation** ou le **règlement intérieur** vides si tu veux garder les textes par défaut : l'assistant de contrat les préremplit.
 
@@ -44,6 +45,6 @@ Renseigne la partie **propriétaire** (nom, email, téléphone, IBAN). Les contr
 
 ## Modifier, désactiver ou supprimer
 
-Tous les champs restent modifiables. Un changement ne touche pas les contrats déjà signés : ils gardent les informations du jour de leur création. Décoche **Logement actif** pour retirer un bien des listes et des statistiques sans perdre son historique.
+Tous les champs restent modifiables. Un changement ne touche pas les contrats déjà signés : ils gardent les informations du jour de leur création. Le menu **…** en haut de la fiche permet de **mettre en pause** un logement sans perdre son historique, puis de le remettre en service.
 
-Pour **supprimer** un logement, ouvre sa fiche et touche **Supprimer ce logement** tout en bas, ou utilise la corbeille dans **Mes logements**. Sa fiche est effacée pour de bon et ses calendriers reliés s'arrêtent. Tes contrats, tes séjours et tes revenus sont gardés.
+Pour **supprimer** un logement, ouvre sa fiche et touche **Supprimer ce logement** tout en bas, ou passe par le menu **…** dans **Mes logements**. Sa fiche est effacée pour de bon et ses calendriers reliés s'arrêtent. Tes contrats, tes séjours et tes revenus sont gardés.

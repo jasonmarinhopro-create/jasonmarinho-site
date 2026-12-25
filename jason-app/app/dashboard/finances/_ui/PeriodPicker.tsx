@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PeriodKey } from '@/lib/finances/engine'
 
-export default function PeriodPicker({ current, options }: { current: PeriodKey; options: Array<{ key: PeriodKey; short: string }> }) {
+export default function PeriodPicker({ current, options }: { current: PeriodKey | null; options: Array<{ key: PeriodKey; short: string }> }) {
   const pathname = usePathname() ?? ''
   const [clicked, setClicked] = useState<PeriodKey | null>(null)
   const active = clicked ?? current
@@ -17,7 +17,7 @@ export default function PeriodPicker({ current, options }: { current: PeriodKey;
   const [pill, setPill] = useState<{ left: number; width: number; anim: boolean } | null>(null)
   useLayoutEffect(() => {
     const el = barRef.current?.querySelector<HTMLElement>(`[data-k="${active}"]`)
-    if (!el) return
+    if (!el) { setPill(null); return }
     setPill(p => ({ left: el.offsetLeft, width: el.offsetWidth, anim: !!p }))
   }, [active])
 
@@ -47,8 +47,8 @@ export default function PeriodPicker({ current, options }: { current: PeriodKey;
 }
 
 const s: Record<string, React.CSSProperties> = {
-  bar: { position: 'relative', display: 'inline-flex', gap: 2, padding: 3, borderRadius: 12, background: 'var(--bg-2)', border: '1px solid var(--border)', overflowX: 'auto', maxWidth: '100%' },
-  pill: { position: 'absolute', top: 3, bottom: 3, borderRadius: 9, background: 'var(--surface)', boxShadow: 'var(--shadow-sm)', pointerEvents: 'none' },
-  item: { position: 'relative', padding: '6px 12px', borderRadius: 9, fontSize: 13, fontWeight: 500, color: 'var(--text-3)', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'color .2s ease' },
+  bar: { position: 'relative', display: 'inline-flex', padding: 3, borderRadius: 999, background: 'var(--tile-bg)', border: '1px solid var(--panel-border)', maxWidth: '100%' },
+  pill: { position: 'absolute', top: 3, bottom: 3, borderRadius: 999, background: 'var(--panel-bg)', boxShadow: '0 1px 3px rgba(0,0,0,.14)', pointerEvents: 'none' },
+  item: { position: 'relative', padding: '7px clamp(9px, 2.6vw, 14px)', borderRadius: 999, fontSize: 13, fontWeight: 500, color: 'var(--text-2)', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'color .2s ease' },
   itemActive: { color: 'var(--accent-text)', fontWeight: 600 },
 }

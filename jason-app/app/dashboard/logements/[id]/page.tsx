@@ -7,6 +7,8 @@ import TitleSetter from '@/components/layout/TitleSetter'
 import SibaConfigCard from '@/components/logements/SibaConfigCard'
 import { getLogementIcalStatus } from '../actions'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { loadFinances } from '@/lib/finances/load'
+import { inScope, periodOf, totaux } from '@/lib/finances/engine'
 import { normalizeIcalUrl } from '@/lib/menage/ical-occupations'
 
 export default async function LogementDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -47,7 +49,7 @@ export default async function LogementDetailPage({ params }: { params: Promise<{
     [logement.ical_airbnb, logement.ical_booking, logement.ical_vrbo, logement.ical_autre]
       .map((u: string | null) => normalizeIcalUrl(u)).filter(Boolean),
   )
-  const [{ data: sejours }, icalStatus, { data: allVoyageurs }, { data: feeds }] = await Promise.all([
+  const [{ data: sejours }, icalStatus, { data: allVoyageurs }, { data: feeds }, fin] = await Promise.all([
     supabase
       .from('sejours')
       .select('id, voyageur_id, logement, date_arrivee, date_depart, montant, contrat_statut, contrat_date_signature, contrat_lien, voyageurs(id, prenom, nom, email, telephone)')
@@ -62,7 +64,12 @@ export default async function LogementDetailPage({ params }: { params: Promise<{
       .eq('user_id', profile.userId)
       .order('nom'),
     supabase.from('ical_feeds').select('id, url, name').eq('user_id', profile.userId),
+    loadFinances(),
   ])
+  // Même calcul que « Mon argent », limité à ce logement
+  const scope = { logement: { id, nom: logement.nom } }
+  const an = periodOf('annee', today)
+  const t = fin && totaux(fin.allLines.filter(x => inScope(x, scope)), fin.allCharges.filter(x => inScope(x, scope)), [], an.start, an.end, today)
   const myFeeds = (feeds ?? []).filter(f => logementUrls.has(normalizeIcalUrl(f.url)))
   const { data: events } = myFeeds.length
     ? await supabase
@@ -104,6 +111,8 @@ export default async function LogementDetailPage({ params }: { params: Promise<{
         voyageurs={allVoyageurs ?? []}
         today={today}
         icalResas={icalResas}
+        nbLogements={fin?.logements.length ?? 2}
+        bilan={t ? { recu: t.revenus, reste: t.benefice } : null}
         sideExtra={logement.pays === 'PT' ? (
         // Config SIBA accessible EN AMONT (avant, uniquement via le modal
         // d'une déclaration en attente, impossible si le widget est vide)

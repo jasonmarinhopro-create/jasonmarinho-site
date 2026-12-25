@@ -1,14 +1,16 @@
 import type { FinanceData } from '@/lib/finances/load'
-import { parsePeriod, periodOf, inRange, PERIOD_KEYS, CANAL_LABEL } from '@/lib/finances/engine'
+import { resolvePeriod, periodOf, inRange, PERIOD_KEYS, CANAL_LABEL } from '@/lib/finances/engine'
 import PeriodPicker from '../_ui/PeriodPicker'
-import { ui, Card, COLORS, eur } from '../_ui/ui'
+import { eur } from '../_ui/ui'
+import ScopeChip from '@/components/logements/ScopeChip'
+import { MfPage } from '@/components/mf/mf'
 import JournalView, { type JournalRow } from './JournalView'
 
 const FREQUENCE_LABEL = { mensuelle: 'Chaque mois', trimestrielle: 'Chaque trimestre', annuelle: 'Chaque année' } as const
 
 
 export default function JournalContent({ data, searchParams }: { data: FinanceData; searchParams: { periode?: string; importer?: string } }) {
-  const period = periodOf(parsePeriod(searchParams.periode), data.today)
+  const period = resolvePeriod(searchParams.periode, data.today)
 
   const rows: JournalRow[] = [
     ...data.lines
@@ -56,9 +58,9 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
       })),
   ].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key))
 
-  // Totaux de la période (cautions exclues des entrées, comme partout)
-  const entrees = rows.reduce((n, r) => n + (r.type === 'revenu' && !r.horsRevenus ? r.montant : 0), 0)
-  const sorties = rows.reduce((n, r) => n + (r.type === 'charge' ? r.montant : 0), 0)
+  // Totaux de la période : reçu et payé à ce jour (cautions, séjours à venir et échéances prévues exclus)
+  const entrees = rows.reduce((n, r) => n + (r.type === 'revenu' && !r.horsRevenus && r.statut !== 'a_venir' ? r.montant : 0), 0)
+  const sorties = rows.reduce((n, r) => n + (r.type === 'charge' && !r.prevue ? r.montant : 0), 0)
 
   const logementNoms = [...new Set([
     ...data.choices.map(c => c.nom),
@@ -66,20 +68,8 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
   ])].filter(Boolean)
 
   return (
-    <div style={ui.page}>
-      {/* Bloc 1 (30/11/2026, même logique que Revenus) : ce qui est entré et
-          sorti sur la période, en une phrase ; la période au même endroit. */}
-      <Card>
-        <div style={st.controls}>
-          <span style={st.scopeName}>{data.scope.logement?.nom ?? 'Tous tes logements'}</span>
-          <PeriodPicker current={period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />
-        </div>
-        <h2 style={st.sentence}>
-          {rows.length === 0
-            ? <>Rien d&apos;enregistré {period.label} pour l&apos;instant.</>
-            : <>{period.label.charAt(0).toUpperCase() + period.label.slice(1)}, <em style={{ ...st.em, color: COLORS.revenus }}>+ {eur(entrees)}</em> de recettes et <em style={{ ...st.em, color: COLORS.charges }}>− {eur(sorties)}</em> de dépenses.</>}
-        </h2>
-      </Card>
+    <MfPage>
+      {data.choices.length > 1 && <ScopeChip choices={data.choices.map(c => ({ id: c.id, nom: c.nom }))} activeId={data.activeId} />}
       <JournalView
         rows={rows}
         today={data.today}
@@ -88,15 +78,11 @@ export default function JournalContent({ data, searchParams }: { data: FinanceDa
         defaultLogement={data.scope.logement?.nom ?? (logementNoms.length === 1 ? logementNoms[0] : '')}
         showLogement={!data.scope.logement}
         periodLabel={period.label}
+        periodPicker={<PeriodPicker current={period.key === 'mois' && period.mois !== data.today.slice(0, 7) ? null : period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, data.today).short }))} />}
+        resume={rows.length > 0 ? <span className="mf-p">{period.label.charAt(0).toUpperCase() + period.label.slice(1)}, <b style={{ color: 'var(--accent-text)' }}>+ {eur(entrees)}</b> reçus{sorties > 0 && <> et <b style={{ color: 'var(--text)' }}>− {eur(sorties)}</b> payés</>}.</span> : <span />}
         openImport={searchParams.importer === '1'}
       />
-    </div>
+    </MfPage>
   )
 }
 
-const st: Record<string, React.CSSProperties> = {
-  controls: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 18 },
-  scopeName: { fontSize: 13.5, fontWeight: 600, color: 'var(--text-2)' },
-  sentence: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(22px, 2.6vw, 30px)', lineHeight: 1.25, margin: 0, color: 'var(--text)', maxWidth: '36ch', textWrap: 'balance' } as React.CSSProperties,
-  em: { fontStyle: 'normal' },
-}

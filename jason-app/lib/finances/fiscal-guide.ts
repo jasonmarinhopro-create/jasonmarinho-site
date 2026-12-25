@@ -27,7 +27,7 @@ export const FISCAL_RULES: FiscalRule[] = [
   {
     key: 'micro',
     title: 'Au micro-BIC, aucune charge ne se déduit',
-    text: 'Un abattement forfaitaire remplace toutes les charges. Les charges et les amortissements ne comptent qu’au régime réel : l’onglet Fiscalité compare les deux.',
+    text: 'Un abattement forfaitaire remplace toutes les charges. Les charges et les amortissements ne comptent qu’au régime réel : l’onglet Impôts compare les deux.',
     source: SRC.meublee,
   },
   {

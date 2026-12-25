@@ -8,7 +8,7 @@ import SuggestInput from '@/components/ui/SuggestInput'
 import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
 import {
-  Plus, Minus, UploadSimple, DownloadSimple, MagnifyingGlass, DotsThree, X, Warning,
+  Plus, UploadSimple, DownloadSimple, MagnifyingGlass, DotsThree, X, Warning,
   Broom, Lightning, Percent, House, Receipt, ShieldCheck, HandCoins, Hammer, Couch, ArrowsClockwise,
   Calculator, Bank, Buildings, DotsThreeCircle, Repeat, CalendarCheck, Info, Check,
 } from '@phosphor-icons/react/dist/ssr'
@@ -57,7 +57,7 @@ type Filter = 'tout' | 'revenus' | 'charges' | 'a_encaisser' | 'a_venir'
 const FILTERS: Array<{ key: Filter; label: string }> = [
   { key: 'tout', label: 'Tout' },
   { key: 'revenus', label: 'Revenus' },
-  { key: 'charges', label: 'Charges' },
+  { key: 'charges', label: 'Dépenses' },
   { key: 'a_encaisser', label: 'À encaisser' },
   { key: 'a_venir', label: 'Réservé' },
 ]
@@ -73,11 +73,13 @@ interface Props {
   periodLabel: string
   /** Choix de la période, placé dans la barre d'outils */
   periodPicker?: React.ReactNode
+  /** Ce qui est entré et sorti sur la période */
+  resume?: React.ReactNode
   /** Ouvre l'import CSV à l'arrivée (lien « Importer mes recettes » de l'Accueil) */
   openImport?: boolean
 }
 
-export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker, openImport = false }: Props) {
+export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker, resume, openImport = false }: Props) {
   const [filter, setFilter] = useState<Filter>('tout')
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(PAGE)
@@ -85,7 +87,8 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   const { confirm: ask, dialog } = useConfirm()
   const [selKey, setSelKey] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow } | { kind: 'import' }>(openImport ? { kind: 'import' } : null)
+  const [menu, setMenu] = useState(false)
+  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow; preset?: Preset } | { kind: 'import' }>(openImport ? { kind: 'import' } : null)
   // « Saisir un revenu » du bouton + de la barre du bas (?new=revenu)
   useOpenFromUrl('revenu', () => setModal({ kind: 'revenu' }))
   const [error, setError] = useState<string | null>(null)
@@ -130,7 +133,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
       const k = r.date.slice(0, 7)
       const t = m.get(k) ?? { rev: 0, ch: 0 }
       if (r.type === 'revenu' && !r.horsRevenus) t.rev += r.montant
-      if (r.type === 'charge') t.ch += r.montant
+      if (r.type === 'charge' && !r.prevue) t.ch += r.montant
       m.set(k, t)
     }
     return m
@@ -184,72 +187,73 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
     URL.revokeObjectURL(url)
   }
 
+  const outils = searchOpen || !!q || filter !== 'tout'
   return (
     <>
       {dialog}
-      {/* Journal (30/11/2026, version B validée par Jason) : barre d'outils avec
-          la période, un bloc par mois avec ses totaux, une ligne cliquée
-          s'ouvre à droite (en bas sur téléphone) avec ses actions en clair. */}
-      <Card style={{ padding: 0 }}>
-        <div style={s.toolbar}>
-          <div style={s.filters} role="tablist" aria-label="Filtrer le journal">
-            {FILTERS.map(f => {
-              const count = f.key === 'a_venir' ? counts.aVenir : f.key === 'a_encaisser' ? counts.aEncaisser : 0
-              if ((f.key === 'a_venir' || f.key === 'a_encaisser') && count === 0 && filter !== f.key) return null
-              return (
-                <button key={f.key} type="button" role="tab" aria-selected={filter === f.key} onClick={() => { setFilter(f.key); setLimit(PAGE) }}
-                  style={{ ...s.filter, ...(filter === f.key ? s.filterActive : {}) }}>
-                  {f.label}{count > 0 ? ` (${count})` : ''}
-                </button>
-              )
-            })}
-          </div>
-          {periodPicker}
-          <span style={{ flex: 1 }} />
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            {searchOpen || q ? (
-              <label style={s.search}>
-                <MagnifyingGlass size={15} color="var(--text-3)" />
-                <input autoFocus value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE) }} onBlur={() => { if (!q) setSearchOpen(false) }} placeholder="Voyageur, catégorie, logement…" style={s.searchInput} aria-label="Chercher dans le journal" />
-                {q && <button type="button" onClick={() => { setQ(''); setSearchOpen(false) }} style={s.iconBtnBare} aria-label="Effacer"><X size={13} /></button>}
-              </label>
-            ) : (
-              <button type="button" style={s.iconBtn} onClick={() => setSearchOpen(true)} aria-label="Chercher" title="Chercher un voyageur, une catégorie, un logement"><MagnifyingGlass size={16} /></button>
-            )}
-            <button type="button" style={ui.btn} onClick={() => setModal({ kind: 'revenu' })}><Plus size={14} weight="bold" /> Revenu</button>
-            <button type="button" style={{ ...ui.btn, background: 'var(--surface)', color: COLORS.charges, border: '1px solid var(--border)' }} onClick={() => setModal({ kind: 'charge' })}><Minus size={14} weight="bold" /> Charge</button>
-            <button type="button" style={ui.btnGhost} onClick={() => setModal({ kind: 'import' })}><UploadSimple size={14} /> Importer</button>
-            <button type="button" style={ui.btnGhost} onClick={exportCsv} disabled={filtered.length === 0}><DownloadSimple size={14} /> Exporter</button>
-          </div>
+      {/* Journal (25/12/2026) : noter une dépense d'abord ; chercher, filtrer et
+          changer de période s'ouvrent avec la loupe, le reste est dans « … ». */}
+      <section className="mf-c">
+        <div className="mf-ti" style={{ position: 'relative', zIndex: 2 }}>
+          <h1 style={{ flex: 1 }}>Ton journal</h1>
+          <button type="button" className="mf-rb" aria-expanded={outils} aria-label="Chercher ou filtrer" title="Chercher ou filtrer" onClick={() => { if (outils) { setQ(''); setFilter('tout'); setSearchOpen(false) } else setSearchOpen(true) }}>{outils ? <X size={18} /> : <MagnifyingGlass size={20} />}</button>
+          <button type="button" className="mf-rb" aria-expanded={menu} aria-label="Importer, exporter, ajouter un revenu" onClick={() => setMenu(v => !v)}><DotsThree size={24} weight="bold" /></button>
+          {menu && (
+            <>
+              <div onClick={() => setMenu(false)} aria-hidden style={{ position: 'fixed', inset: 0, zIndex: 10 }} />
+              <div className="mf-menu">
+                <button type="button" onClick={() => { setMenu(false); setModal({ kind: 'revenu' }) }}><Plus size={17} />Ajouter un revenu</button>
+                <button type="button" onClick={() => { setMenu(false); setModal({ kind: 'import' }) }}><UploadSimple size={17} />Importer un relevé</button>
+                <button type="button" disabled={filtered.length === 0} onClick={() => { setMenu(false); exportCsv() }}><DownloadSimple size={17} />Exporter pour mon comptable</button>
+              </div>
+            </>
+          )}
         </div>
-        {error && <div style={{ margin: '0 16px 12px', fontSize: 13, color: COLORS.charges }}><Warning size={14} weight="fill" /> {error}</div>}
-        {pending && <div style={{ padding: '0 16px 12px', fontSize: 12.5, color: 'var(--text-3)' }}>Enregistrement…</div>}
-      </Card>
+        <DepenseRapide logementNoms={logementNoms} logements={logements} defaultLogement={defaultLogement} onPlus={preset => setModal({ kind: 'charge', preset })} />
+        {outils && (
+          <div style={{ display: 'grid', gap: 12, borderTop: '1px solid var(--line-soft)', paddingTop: 16 }}>
+            <input autoFocus className="mf-in" value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE) }} placeholder="Un voyageur, une catégorie, un logement" aria-label="Chercher dans le journal" />
+            <div className="mf-wr" role="group" aria-label="Filtrer le journal">
+              {FILTERS.map(f => {
+                const count = f.key === 'a_venir' ? counts.aVenir : f.key === 'a_encaisser' ? counts.aEncaisser : 0
+                if ((f.key === 'a_venir' || f.key === 'a_encaisser') && count === 0 && filter !== f.key) return null
+                return <button key={f.key} type="button" className={`mf-ch${filter === f.key ? ' on' : ''}`} aria-pressed={filter === f.key} onClick={() => { setFilter(f.key); setLimit(PAGE); setSearchOpen(true) }}>{f.label}{count > 0 ? ` (${count})` : ''}</button>
+              })}
+            </div>
+          </div>
+        )}
+        {error && <div className="mf-err" role="alert"><Warning size={14} weight="fill" /> {error}</div>}
+        {pending && <small>Enregistrement…</small>}
+      </section>
+
+      <div className="mf-ti" style={{ padding: '4px 6px' }}>
+        {resume}
+        {periodPicker}
+      </div>
 
       {filtered.length === 0 ? (
-        <Card>
-          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-3)' }}>
-            Rien {periodLabel}{filter !== 'tout' || q ? ' avec ces filtres' : ''}.
-          </p>
-        </Card>
+        <section className="mf-c" style={{ alignItems: 'center', textAlign: 'center', padding: '44px 24px' }}>
+          <h2>{filter !== 'tout' || q ? 'Rien ne correspond' : counts.aVenir > 0 ? 'Tes séjours ne sont pas encore arrivés' : `Rien de noté ${periodLabel}`}</h2>
+          <small>{filter !== 'tout' || q ? 'Essaie un autre mot, ou une autre période.' : counts.aVenir > 0 ? 'Ils apparaîtront ici le jour de leur arrivée.' : 'Tes séjours arrivent ici tout seuls. Note tes dépenses juste au-dessus.'}</small>
+        </section>
       ) : (
         <div className="jr-layout">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
             {groups.map(([ym, list]) => {
               const t = monthTotals.get(ym)
               return (
-                <Card key={ym} style={{ padding: 0 }}>
+                <section className="mf-c" key={ym} style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
                   <div style={s.monthHead}>
-                    <h3 style={s.monthTitle}>{monthLabel(ym)}</h3>
+                    <h2>{(n => n.charAt(0).toUpperCase() + n.slice(1))(monthLabel(ym))}</h2>
                     <span style={s.monthSums}>
-                      {t && t.rev > 0 && <span>Recettes <b style={{ color: COLORS.revenus }}>+ {eur(t.rev)}</b></span>}
-                      {t && t.ch > 0 && <span>Dépenses <b style={{ color: COLORS.charges }}>− {eur(t.ch)}</b></span>}
+                      {t && t.rev > 0 && <span><b style={{ color: COLORS.revenus }}>+ {eur(t.rev)}</b> reçus</span>}
+                      {t && t.ch > 0 && <span><b style={{ color: 'var(--text)' }}>− {eur(t.ch)}</b> payés</span>}
                     </span>
                   </div>
                   {list.map(r => (
                     <Row key={r.key} r={r} showLogement={showLogement} selected={sel?.key === r.key} onSelect={() => setSelKey(sel?.key === r.key ? null : r.key)} />
                   ))}
-                </Card>
+                </section>
               )
             })}
             {filtered.length > limit && (
@@ -264,26 +268,84 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
             {sel ? (
               <Detail r={sel} showLogement={showLogement} onClose={() => setSelKey(null)} onAction={(action) => doAction(sel, action)} />
             ) : (
-              <p className="jr-hint">Clique sur une ligne pour voir son détail et ses actions.</p>
+              <p className="jr-hint">Touche une ligne pour voir son détail, la modifier ou la supprimer.</p>
             )}
           </aside>
           {sel && <div className="jr-dim" onClick={() => setSelKey(null)} aria-hidden />}
         </div>
       )}
 
-      <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.55 }}>
-        Les séjours et les contrats signés arrivent ici tout seuls (Mes réservations, Contrats & paiements). Saisis à la main ce qui n&apos;y est pas : un virement, une taxe, une facture de ménage.
-        Une réservation se crée plutôt dans <Link href="/dashboard/reservations" style={ui.link}>Mes réservations</Link> : elle compte aussi dans l&apos;occupation.
+      <p className="mf-note">
+        Tes séjours et tes contrats signés arrivent ici tout seuls. Une réservation s&apos;ajoute dans <Link href="/dashboard/reservations">Mes réservations</Link>, pour compter aussi dans tes nuits louées.
       </p>
 
       {modal?.kind === 'revenu' && (
         <RevenuModal logementNoms={logementNoms} defaultLogement={defaultLogement} onClose={() => setModal(null)} />
       )}
       {modal?.kind === 'charge' && (
-        <ChargeModal logementNoms={logementNoms} logements={logements} defaultLogement={defaultLogement} row={modal.row} onClose={() => setModal(null)} />
+        <ChargeModal logementNoms={logementNoms} logements={logements} defaultLogement={defaultLogement} row={modal.row} preset={modal.preset} onClose={() => setModal(null)} />
       )}
       <ImportCSVModal open={modal?.kind === 'import'} onClose={() => setModal(null)} onImported={() => {}} logements={logements} />
     </>
+  )
+}
+
+export interface Preset { montant: string; categorie: string; logement: string }
+const RAPIDES = ['menage', 'equipement', 'travaux', 'energie', 'assurance', 'abonnement', 'autre']
+
+/** « J'ai payé 45 € pour… » : une dépense d'aujourd'hui en deux gestes (25/12/2026) */
+function DepenseRapide({ logementNoms, logements, defaultLogement, onPlus }: {
+  logementNoms: string[]; logements: Array<{ id: string; nom: string }>; defaultLogement: string; onPlus: (p: Preset) => void
+}) {
+  const [montant, setMontant] = useState('')
+  const [categorie, setCategorie] = useState('menage')
+  const [logement, setLogement] = useState(defaultLogement)
+  const [etat, setEtat] = useState<{ err?: string; ok?: string }>({})
+  const [pending, start] = useTransition()
+  const [avant, setAvant] = useState(defaultLogement)
+  if (avant !== defaultLogement) { setAvant(defaultLogement); setLogement(defaultLogement) }
+  const lieu = logement.trim()
+  function ajouter(e: React.FormEvent) {
+    e.preventDefault()
+    const m = Number(montant.replace(/[\s€]/g, '').replace(',', '.'))
+    if (!(m > 0)) { setEtat({ err: 'Écris combien tu as payé.' }); return }
+    if (!lieu) { setEtat({ err: 'Choisis le logement concerné.' }); return }
+    start(async () => {
+      const r = await createCharge({
+        logement_nom: lieu, logement_id: logements.find(l => l.nom.trim().toLowerCase() === lieu.toLowerCase())?.id ?? null,
+        montant: m, date_charge: today(), categorie, description: null, deductible: true,
+      })
+      if (r?.error) setEtat({ err: r.error })
+      else { setMontant(''); setEtat({ ok: `${eurPrecis(m)} ajoutés, ${chargeCategory(categorie).label.toLowerCase()}.` }) }
+    })
+  }
+  return (
+    <form onSubmit={ajouter} style={{ display: 'grid', gap: 14 }}>
+      <div className="mf-wr" style={{ font: '400 22px/1.4 var(--font-fraunces), serif' }}>
+        <span>J&apos;ai payé</span>
+        <input className="mf-in" style={{ width: 110, font: '400 20px var(--font-fraunces), serif' }} inputMode="decimal" placeholder="45 €" value={montant} onChange={e => { setMontant(e.target.value); setEtat({}) }} aria-label="Montant payé" />
+        <span>pour</span>
+      </div>
+      <div className="mf-wr" role="group" aria-label="Catégorie">
+        {RAPIDES.map(k => {
+          const Icon = CAT_ICON[k] ?? DotsThreeCircle
+          return <button key={k} type="button" className={`mf-ch${categorie === k ? ' on' : ''}`} aria-pressed={categorie === k} onClick={() => setCategorie(k)}><Icon size={17} />{chargeCategory(k).label}</button>
+        })}
+      </div>
+      {!defaultLogement && (logementNoms.length > 0 && logementNoms.length <= 4 ? (
+        <div className="mf-wr" role="group" aria-label="Logement">
+          {logementNoms.map(n => <button key={n} type="button" className={`mf-ch${logement === n ? ' on' : ''}`} aria-pressed={logement === n} onClick={() => { setLogement(n); setEtat({}) }}><House size={17} />{n}</button>)}
+        </div>
+      ) : (
+        <div style={{ maxWidth: 320 }}><SuggestInput value={logement} onChange={setLogement} options={logementNoms} ariaLabel="Logement" placeholder="Quel logement ?" style={s.input} /></div>
+      ))}
+      <div className="mf-wr" style={{ gap: '8px 18px' }}>
+        <button className="mf-cta" disabled={pending}>{pending ? 'Enregistrement…' : 'Ajouter la dépense'}</button>
+        <button type="button" className="mf-lk" onClick={() => onPlus({ montant, categorie, logement })}>Plus de détails</button>
+        {etat.err && <span className="mf-err" role="alert">{etat.err}</span>}
+        {etat.ok && <small role="status" style={{ color: 'var(--accent-text)' }}>{etat.ok}</small>}
+      </div>
+    </form>
   )
 }
 
@@ -344,7 +406,7 @@ function Row({ r, showLogement, selected, onSelect }: {
         <span style={{ display: 'block', fontWeight: 700, fontSize: 14.5, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: isCharge ? COLORS.charges : r.horsRevenus ? 'var(--text-3)' : 'var(--text)' }}>
           {isCharge ? '− ' : r.horsRevenus ? '' : '+ '}{eurPrecis(r.montant)}
         </span>
-        {!isCharge && r.commission != null && r.commission > 0 && <span style={s.amtSub}>dont {eurPrecis(r.commission)} de commission</span>}
+        {!isCharge && r.commission != null && r.commission > 0 && <span style={s.amtSub}>commission {eurPrecis(r.commission)}</span>}
         {!isCharge && r.commission == null && !r.horsRevenus && <span style={s.amtSub}>commission ?</span>}
         {r.horsRevenus && <span style={s.amtSub}>caution, hors revenus</span>}
       </span>
@@ -555,13 +617,13 @@ function dateLongue(iso: string) {
   return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
 }
 
-function ChargeModal({ logementNoms, logements, defaultLogement, row, onClose }: {
-  logementNoms: string[]; logements: Array<{ id: string; nom: string }>; defaultLogement: string; row?: JournalRow; onClose: () => void
+function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, onClose }: {
+  logementNoms: string[]; logements: Array<{ id: string; nom: string }>; defaultLogement: string; row?: JournalRow; preset?: Preset; onClose: () => void
 }) {
-  const [logement, setLogement] = useState(row?.logementNom ?? defaultLogement)
-  const [montant, setMontant] = useState(row ? String(row.montant).replace('.', ',') : '')
+  const [logement, setLogement] = useState(row?.logementNom ?? (preset?.logement || defaultLogement))
+  const [montant, setMontant] = useState(row ? String(row.montant).replace('.', ',') : preset?.montant ?? '')
   const [date, setDate] = useState(row?.debut ?? row?.date ?? today())
-  const [categorie, setCategorie] = useState(row?.categorie ?? '')
+  const [categorie, setCategorie] = useState(row?.categorie ?? preset?.categorie ?? '')
   const [description, setDescription] = useState(row?.label ?? '')
   const [deductible, setDeductible] = useState(row?.deductible ?? true)
   const [duree, setDuree] = useState(row?.dureeAmortissement ? String(row.dureeAmortissement) : '')
@@ -624,7 +686,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, onClose }:
   const freqLabel = FREQS.find(f => f.key === freq)
 
   return (
-    <Modal title={row ? (row.frequence ? 'Modifier la charge récurrente' : 'Modifier la charge') : 'Nouvelle charge'} onClose={onClose} width={540}>
+    <Modal title={row ? (row.frequence ? 'Modifier la charge récurrente' : 'Modifier la charge') : 'Nouvelle dépense'} onClose={onClose} width={540}>
       <div style={s.form}>
         {/* Montant */}
         <div style={cm.amountBox} className="amount-box">
@@ -755,7 +817,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, onClose }:
         <button type="button" role="switch" aria-checked={deductible} onClick={() => setDeductible(v => !v)} style={cm.toggleRow}>
           <span style={{ textAlign: 'left' }}>
             <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>Déductible au régime réel</span>
-            <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>Compte dans la comparaison micro-BIC et réel de l'onglet Fiscalité</span>
+            <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>Compte dans la comparaison micro-BIC et réel de l'onglet Impôts</span>
           </span>
           <span style={{ ...cm.switch, background: deductible ? 'var(--accent-text)' : 'var(--border-2)' }}>
             <span style={{ ...cm.knob, transform: deductible ? 'translateX(18px)' : 'translateX(0)' }} />

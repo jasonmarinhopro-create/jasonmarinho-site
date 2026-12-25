@@ -1,7 +1,10 @@
 'use client'
 
-import { ReactNode, useEffect, useRef, useState } from 'react'
+import { ReactNode, createContext, useContext, useEffect, useRef, useState } from 'react'
 import { PencilSimple, Check } from '@phosphor-icons/react/dist/ssr'
+
+/** La fiche ouvre la rubrique directement en modification (pas de 2e bouton) */
+export const EditDirect = createContext(false)
 
 type Props = {
   title: ReactNode
@@ -22,7 +25,7 @@ type Props = {
 }
 
 export function EditableCard({ title, icon, subtitle, id, view, edit, onSave, onCancel, emptyView, hasValue = true, addLabel }: Props) {
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState(useContext(EditDirect))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)

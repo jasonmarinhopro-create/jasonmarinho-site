@@ -119,6 +119,22 @@ export function periodOf(key: PeriodKey, today: string): Period {
   }
 }
 
+/**
+ * Période demandée dans l'adresse : une clé (« mois », « annee »…) ou un mois
+ * précis (« 2026-08 », quand l'hôte touche une barre de Mon argent, 25/12/2026).
+ */
+export function resolvePeriod(raw: string | null | undefined, today: string): Period & { mois: string | null } {
+  if (raw && /^\d{4}-(0[1-9]|1[0-2])$/.test(raw)) {
+    const year = Number(today.slice(0, 4)), y = Number(raw.slice(0, 4))
+    if (y >= year - 1 && y <= year + 1) {
+      const nom = monthLabel(raw)
+      return { key: 'mois', start: `${raw}-01`, end: lastDayOfMonth(raw), label: `en ${y === year ? nom.slice(0, -5) : nom}`, short: monthLabel(raw, true), mois: raw }
+    }
+  }
+  const p = periodOf(parsePeriod(raw), today)
+  return { ...p, mois: p.key === 'mois' ? monthKey(today) : null }
+}
+
 /** Même période un an plus tôt (comparaison N-1) */
 export function previousYearPeriod(p: Period): Period {
   const shift = (iso: string) => `${Number(iso.slice(0, 4)) - 1}${iso.slice(4)}`
@@ -705,4 +721,20 @@ export function nuitsParJour(occupation: OccupationStay[], start: string, end: s
     }
   }
   return out
+}
+
+/** Une case par nuit de l'année : louée, réservée (à venir), libre ou pas encore passée. Plusieurs logements : louée dès qu'un l'est. */
+export function nuitsDeLAnnee(occupation: OccupationStay[], year: number, today: string): Array<Array<'louee' | 'reservee' | 'libre' | 'avenir'>> {
+  const prises = new Set<string>()
+  for (const o of occupation) {
+    let d = o.arrivee > `${year}-01-01` ? o.arrivee : `${year}-01-01`
+    for (let g = 0; d < o.depart && d <= `${year}-12-31` && g < 400; g++) { prises.add(d); d = addDays(d, 1) }
+  }
+  return Array.from({ length: 12 }, (_, m) => {
+    const ym = `${year}-${String(m + 1).padStart(2, '0')}`
+    return Array.from({ length: Number(lastDayOfMonth(ym).slice(8)) }, (_, j) => {
+      const d = `${ym}-${String(j + 1).padStart(2, '0')}`
+      return prises.has(d) ? (d <= today ? 'louee' : 'reservee') : d <= today ? 'libre' : 'avenir'
+    })
+  })
 }

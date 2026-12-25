@@ -2,8 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   buildRevenueLines, buildChargeLines, buildOccupation, totaux, serieMensuelle, parCanal,
   perfStats, occupationMensuelle, periodOf, previousYearPeriod, monthsOf, inScope, nuitsDans,
-  remplissageAVenir, canalOf,
-} from './engine'
+  remplissageAVenir, canalOf, resolvePeriod, nuitsDeLAnnee } from './engine'
 
 const TODAY = '2026-09-28'
 
@@ -171,5 +170,23 @@ describe('charges récurrentes', () => {
   it('un amortissement ne se répète jamais', async () => {
     const { buildChargeLines } = await import('./engine')
     expect(buildChargeLines([{ id: 'm', logement_nom: 'S', montant: 5000, date_charge: '2026-03-01', categorie: 'amortissement', duree_amortissement_annees: 10, frequence: 'mensuelle' }], '2026-11-02')).toHaveLength(1)
+  })
+})
+
+describe('resolvePeriod et nuitsDeLAnnee (Mes finances, 25/12/2026)', () => {
+  it('accepte un mois précis, sinon la clé habituelle', () => {
+    expect(resolvePeriod('2026-02', '2026-12-25')).toMatchObject({ start: '2026-02-01', end: '2026-02-28', label: 'en février', mois: '2026-02' })
+    expect(resolvePeriod('2025-08', '2026-12-25').label).toBe('en août 2025')
+    expect(resolvePeriod('2026-13', '2026-12-25')).toMatchObject({ key: 'annee', mois: null })
+    expect(resolvePeriod('1999-01', '2026-12-25').key).toBe('annee')
+    expect(resolvePeriod('mois', '2026-12-25')).toMatchObject({ label: 'ce mois-ci', mois: '2026-12' })
+  })
+  it('compte les nuits, jamais le jour du départ', () => {
+    const stay = (arrivee: string, depart: string) => ({ logementNom: 'A', logementId: null, arrivee, depart, canal: 'airbnb' as const, avecMontant: true, createdAt: null })
+    const an = nuitsDeLAnnee([stay('2025-12-30', '2026-01-03'), stay('2026-12-24', '2027-01-02')], 2026, '2026-12-25')
+    expect(an).toHaveLength(12)
+    expect(an[1]).toHaveLength(28)
+    expect(an[0].slice(0, 3)).toEqual(['louee', 'louee', 'libre'])
+    expect(an[11].slice(23, 27)).toEqual(['louee', 'louee', 'reservee', 'reservee'])
   })
 })

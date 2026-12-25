@@ -24,6 +24,14 @@ export function changelogFor(hideFormations: boolean | null | undefined): Change
 // outils opérationnels) et on retire les détails techniques / refontes
 // internes / micro-ajustements UX qui n'apportent rien au quotidien d'un hôte.
 export const CHANGELOG: ChangelogEntry[] = [
+  // ─── Décembre 2026 ─────────────────────────────────────────────
+  {
+    id: 'finances-logements-outils-dec-2026',
+    date: '2026-12-25',
+    tag: 'amélioration',
+    title: 'Mes finances, Mes logements et Outils : plus clairs',
+    description: 'Mes finances montre d\'abord ce qu\'il te reste, mois par mois, et ce qu\'il faut garder pour les impôts. Mes logements affiche les 14 prochaines nuits et copie le Wi-Fi ou le code d\'une touche. Outils part de ta question et donne la réponse quand il la connaît.',
+  },
   // ─── Octobre 2026 ──────────────────────────────────────────────
   {
     id: 'formation-louer-en-direct-oct-2026',

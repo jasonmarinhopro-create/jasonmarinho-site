@@ -367,3 +367,19 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - **Déjà réservé = prévenir, jamais bloquer** : jours barrés, « déjà réservé » à côté du logement, bandeau. Compléter une réservation importée (iCal) passe par les mêmes dates. Logement hors de la sélection du menu : aucun état affiché, ses séjours ne sont pas chargés.
 - Voyageur nouveau : le nom écrit est créé **à l'enregistrement** (`addVoyageur`), pas avant ; un nouvel essai après échec ne le crée pas deux fois.
 - Après l'ajout (`AddedBody`) : « Préparer le contrat » (`/dashboard/voyageurs/<id>?contract=<séjour>`, seulement avec un voyageur) et « Annuler cet ajout » (le voyageur créé reste dans le carnet).
+
+## Finances, Logements, Outils (25/12/2026, maquette validée par Jason)
+
+Maquette : https://claude.ai/artifact/C1gxq5GJwwZsZW7sHaFSsQ (« C'est parfait, juste dans la partie finance sur ordinateur tu peux améliorer le haut qui est un peu trop vide »). Remplace la présentation des sections « Mes logements (DA 28/09/2026) » et « Mes finances, version B » ; les règles de calcul de `lib/finances/engine.ts` ne changent pas. Styles communs `mf-` : `components/mf/mf-css.ts` (injectés par `<MfPage>`), petits éléments dans `mf.tsx` (`Tete`, `Echelle`, `DessinLogement`, `Bande14`), menus « … » fermés par `useFermerDehors`. Ne pas passer par `hub-css.ts`.
+
+- **Mes finances** : onglets Mon argent (`revenus`), Journal, Remplissage (`performances`), Impôts (`fiscalite`) ; les adresses n'ont pas changé. Plus de barre de logement en haut : le sélecteur est celui du menu (`ScopeChip` sur téléphone). `ScopeBar`, `ScopeSlot`, `ObjectifCard`, `RevenueChart`, `TaxCompare`, `MonthTick` supprimés.
+  - Mon argent : période = mois en cours, année, année d'avant, ou un mois touché dans le graphique (`?periode=AAAA-MM`, `resolvePeriod`). « Il manque des montants » (`ajouterMontant`) crée un séjour sans voyageur, seulement pour les séjours **terminés** : pour un séjour en cours ou à venir, l'hôte garde le rappel « Compléter » (déclaration). La colonne de droite se remplit à la hauteur de celle de gauche (`cartes`, hauteurs mesurées), le reste passe dessous.
+  - En décembre, l'objectif proposé est celui de l'année suivante. La tranche d'impôt choisie est gardée dans le navigateur (`jm-tranche-impot`, 11 % par défaut), partagée par Mon argent, Impôts et Outils.
+  - Journal : « J'ai payé 45 € pour… » ; revenu, import et export dans « … ».
+- **Mes logements** : avec un seul logement, la page redirige vers sa fiche (sauf `?new=1`, bouton « Ajouter un logement » en haut de la fiche). Liste : cartes ou lignes (lignes par défaut dès 5), situation du jour (`lib/logements/situation.ts`, testé), « … » = copier Wi-Fi et code, prix, annonces, supprimer. Une erreur de lecture ne montre jamais l'écran « crée ton premier logement ».
+  - Fiche (`LogementDetail.tsx`) : formulaires (`EditableCard`) et enregistrements inchangés. Une ligne ouvre sa rubrique **directement en modification** (contexte `EditDirect`), sauf calendriers reliés, annonces, contacts et textes, qui s'ouvrent en lecture. Les ancres `#modifier-<carte>` marchent toujours. Bilan : même calcul que Mon argent.
+  - « Mettre en pause » (menu « … ») remplace la case « Logement actif » qui n'était plus accessible depuis le 19/11/2026. Ce n'est qu'un repère d'affichage dans Mes logements : aucun autre calcul ne lit `actif`.
+  - Annulation et règlement vides ne comptent plus comme « à remplir » : l'assistant de contrat met les textes par défaut.
+- **Outils** (`OutilsView.tsx`) : impôts (`estimerFR`), taxe de séjour en direct (`computeTaxeSejour` au tarif le plus haut permis, dit à l'écran), prix à côté de la ville, puis tous les anciens liens. Compte sans revenus ou sans prix : la question sans chiffre.
+- **Liens vers les contrats** dans ces pages (Driing plus tard) : Mon argent « Paiements en ligne attendus », détail d'une ligne du Journal, rubrique Contrat de la fiche logement.
+
