@@ -6,6 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { getAuthIdentity, getAuthUser } from '@/lib/supabase/auth-user'
 import { METIERS, KINDS, type Metier } from './metiers'
+import type { DevisAFacturer } from './a-facturer'
 import { EMPTY_PROFILE, type BillingProfile, type ProDocument, type ProKind } from './billing'
 
 export const PRO_TABLE = Object.fromEntries(KINDS.map(k => [k, METIERS[k].table])) as Record<ProKind, Metier['table']>
@@ -94,6 +95,19 @@ export async function loadDocuments(kind: ProKind, owner: ProOwner): Promise<{ d
     .order('created_at', { ascending: false }).limit(500)
   if (error) return { docs: [], tableMissing: error.code === '42P01' || /does not exist|schema cache/i.test(error.message) }
   return { docs: (data ?? []).map(d => normalizeDoc(d as Record<string, unknown>)), tableMissing: false }
+}
+
+/** Devis acceptés pour la page Facturation ; `suivi` faux tant que la colonne facture_at manque */
+export async function loadDevisAcceptes(kind: ProKind, owner: ProOwner): Promise<{ devis: DevisAFacturer[]; suivi: boolean }> {
+  const db = await createClient()
+  const cols = 'id, number, title, client_name, client_address, client_is_pro, client_siren, lines, vat_mode, vat_rate, total_ht, total_tva, total_ttc, accepted_at'
+  const lire = (c: string) => db.from('pro_documents').select(c)
+    .eq('owner_kind', kind).eq('owner_id', owner.proId).eq('status', 'accepte')
+    .order('accepted_at', { ascending: false }).limit(200)
+  let r = await lire(`${cols}, facture_at`)
+  const suivi = !r.error
+  if (r.error) r = await lire(cols)
+  return { suivi, devis: ((r.data ?? []) as unknown as Record<string, unknown>[]).map(d => ({ facture_at: null, ...normalizeDoc(d) }) as DevisAFacturer) }
 }
 
 export async function loadClients(kind: ProKind, owner: ProOwner) {

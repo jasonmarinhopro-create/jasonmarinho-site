@@ -94,6 +94,7 @@ export interface MigrationProbe {
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
   { file: '20261225_245_espace_investisseur.sql', what: 'Espace investisseur : situation de la personne et biens étudiés', table: 'investor_situation', column: 'vu_le' },
+  { file: '20261225_243_devis_factures.sql', what: 'Facturation des pros : devis acceptés notés « C’est facturé »', table: 'pro_documents', column: 'facture_at' },
   { file: '20261225_240_finances_factures.sql', what: 'Mes finances : photo des factures, capital du crédit et réglages', table: 'finances_reglages', column: 'reglages' },
   { file: '20261225_241_logement_conciergerie.sql', what: 'Logement géré en conciergerie, dit par l\'hôte', table: 'logements', column: 'gere_conciergerie' },
   { file: '20261224_239_actualites_detail.sql', what: 'Journal de l’hôte : page détaillée d’une nouvelle, étapes et dates cochées', table: 'journal_coches', column: 'cle' },

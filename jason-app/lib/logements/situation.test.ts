@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { situationLogement, resume30, trenteNuits } from './situation'
+import { situationLogement, resume30, trenteNuits, nuits14 } from './situation'
 
 const s = (nom: string, arrive: string, depart: string) => ({ nom, arrive, depart })
 describe('situationLogement', () => {
@@ -26,4 +26,10 @@ describe('trenteNuits', () => {
     expect(resume30([], t)).toBe('Aucune nuit louée sur 30, 5 week-ends libres')
     expect(resume30([{ arrive: '2026-12-01', depart: '2027-03-01' }], t)).toBe('30 nuits louées sur 30, aucun week-end libre')
   })
+})
+
+it('nuits14 : la nuit du départ est libre et le mois change', () => {
+  const n = nuits14([{ arrive: '2026-12-30', depart: '2027-01-02' }], '2026-12-29')
+  expect(n).toHaveLength(14)
+  expect(n.slice(0, 5)).toEqual([{ jour: 29, prise: false }, { jour: 30, prise: true }, { jour: 31, prise: true }, { jour: 1, prise: true }, { jour: 2, prise: false }])
 })

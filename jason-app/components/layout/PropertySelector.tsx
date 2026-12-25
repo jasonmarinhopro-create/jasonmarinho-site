@@ -3,10 +3,12 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { House, CaretUp, Check, SquaresFour, Gear, Plus } from '@phosphor-icons/react/dist/ssr'
+import { House, CaretRight, CaretUp, Gear, Plus } from '@phosphor-icons/react/dist/ssr'
 import LogementPicker from '@/components/logements/LogementPicker'
 import { RECHERCHE_DES } from '@/lib/logements/liste'
-import { chooseLogement, SCOPE_EVENT } from '@/components/logements/scope-client'
+import LogementSheet from '@/components/logements/LogementSheet'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { chooseLogement, loadSituations, SCOPE_EVENT, type Situation } from '@/components/logements/scope-client'
 import type { PropertyLite } from '@/lib/queries/active-property'
 
 interface Props {
@@ -16,23 +18,23 @@ interface Props {
   currentId: string
   /** Mode sidebar réduite : n'affiche que l'icône (Étape 3). */
   collapsed?: boolean
+  /** Menu ouvert en tiroir (téléphone) : la liste s'ouvre en feuille par le bas */
+  drawer?: boolean
   /** Choix fait : le tiroir du téléphone se referme */
   onPicked?: () => void
 }
 
 /**
- * Sélecteur de logement en bas de sidebar (pattern Linear/Vercel).
- * - Si l'utilisateur n'a aucun logement : ne s'affiche pas
- * - Si 1 seul : affiché en lecture seule (pas de dropdown)
- * - Si plusieurs : dropdown ouvert vers le HAUT au clic
- *
- * Le choix est persisté côté serveur via POST /api/me/active-property
- * puis on rafraîchit la page pour que toutes les queries se réappliquent.
+ * Sélecteur de logement en bas du menu. Un clic ouvre un panneau à droite du
+ * menu, comme celui du compte (25/12/2026, Jason : la liste s'ouvrait dans la
+ * colonne et se retrouvait coupée, menu réduit) : le logement choisi et ses 14
+ * prochaines nuits, puis les autres avec leur situation. Sur téléphone, la
+ * feuille LogementSheet. Le choix est gardé côté serveur (cookie).
  */
 // Menu réduit : même carré que les autres icônes
 const RAIL: React.CSSProperties = { width: 44, height: 44, padding: 0, margin: '0 auto', justifyContent: 'center', background: 'transparent', border: 'none', borderRadius: 13 }
 
-export default function PropertySelector({ allProperties, currentId, collapsed = false, onPicked }: Props) {
+export default function PropertySelector({ allProperties, currentId, collapsed = false, drawer = false, onPicked }: Props) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -49,15 +51,27 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
     return () => window.removeEventListener(SCOPE_EVENT, on)
   }, [])
 
-  // Fermeture au clic extérieur
+  // Situations lues à chaque ouverture, jamais au chargement des pages
+  const [sit, setSit] = useState<Map<string, Situation>>(() => new Map())
+  const [lu, setLu] = useState(false)
   useEffect(() => {
-    if (!open) return
+    if (!open || drawer) return
+    let alive = true
+    void loadSituations().then(l => { if (!alive) return; setSit(new Map(l.map(x => [x.id, x]))); setLu(true) })
+    return () => { alive = false }
+  }, [open, drawer])
+
+  // Fermeture au clic extérieur et avec Échap (la feuille gère la sienne)
+  useEffect(() => {
+    if (!open || drawer) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', key)
     function handler(e: MouseEvent) {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [open])
+    return () => { document.removeEventListener('mousedown', handler); document.removeEventListener('keydown', key) }
+  }, [open, drawer])
 
   // Cas "aucun logement" : au lieu de cacher le composant (l'utilisateur
   // n'a alors AUCUN moyen d'ajouter un logement depuis la sidebar), on
@@ -96,6 +110,11 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
   /** Trop de noms pour une simple liste : recherche et ordre alphabétique */
   const long = allProperties.length >= RECHERCHE_DES
 
+  /** Celui dont on montre le détail en haut du panneau */
+  const shown = hasMultiple ? (isAll ? null : current) : allProperties[0]
+  const info = shown ? sit.get(shown.id) : undefined
+  const phrases = new Map(Array.from(sit.values()).map(x => [x.id, x.phrase]))
+
   // Changer de logement laisse sur la page ouverte (23/12/2026, demande de
   // Jason) : elle se recalcule pour ce logement. Seule la fiche d'un logement
   // change d'adresse, puisqu'elle est celle d'un logement précis.
@@ -117,50 +136,29 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
 
   return (
     <div ref={wrapRef} style={collapsed ? { ...styles.wrap, margin: '8px 0' } : styles.wrap}>
-      {open && (
-        <div style={{ ...styles.dropdown, ...(long ? styles.dropdownLong : null) }} role={long ? 'dialog' : 'menu'} aria-label={long ? 'Choisir un logement' : undefined}>
-          {long ? <LogementPicker choices={allProperties} current={isAll ? 'all' : selectedId} onPick={pick} onClose={() => setOpen(false)} /> : <>
-          {/* Tous les logements (vue agrégée) — visible uniquement si plusieurs */}
-          {hasMultiple && (
-            <button
-              onClick={() => pick('all')}
-              style={{ ...styles.item, ...(isAll ? styles.itemCurrent : {}) }}
-              role="menuitem"
-              disabled={busy}
-            >
-              <span style={styles.itemIco}>{isAll ? <Check size={13} weight="bold" /> : <SquaresFour size={13} />}</span>
-              <span style={styles.itemLabel}>Tous les logements</span>
-            </button>
+      {open && drawer && <LogementSheet choices={allProperties} current={isAll ? 'all' : selectedId} onPick={pick} onClose={() => setOpen(false)} />}
+      {open && !drawer && (
+        <div className="ps" role="dialog" aria-label="Choisir un logement" aria-busy={busy}>
+          <InlineStyle css={CSS} />
+          {shown && (
+            <div className="ps-now">
+              <b>{shown.nom}</b>
+              {info ? <>
+                <p>{info.phrase}</p>
+                <div className="ps-n" role="img" aria-label={`Les 14 prochaines nuits : ${info.nuits.filter(n => n.prise).length} louées`}>
+                  {info.nuits.map((n, i) => <span key={i} className={n.prise ? 'on' : undefined}><i />{n.jour}</span>)}
+                </div>
+                <small>{info.resume}</small>
+              </> : !lu ? <div className="ps-wait" aria-hidden /> : shown.ville ? <p>{shown.ville}</p> : null}
+              {!shown.id.startsWith('virtual:') && <Link prefetch={false} href={`/dashboard/logements/${shown.id}`} onClick={() => setOpen(false)}>Ouvrir sa fiche <CaretRight size={13} weight="bold" /></Link>}
+            </div>
           )}
-          {/* Liste des logements */}
-          {allProperties.map(p => {
-            const active = p.id === selectedId
-            return (
-              <button
-                key={p.id}
-                onClick={() => pick(p.id)}
-                style={{ ...styles.item, ...(active ? styles.itemCurrent : {}) }}
-                role="menuitem"
-                disabled={busy}
-              >
-                <span style={styles.itemIco}>{active ? <Check size={13} weight="bold" /> : null}</span>
-                <span style={styles.itemLabel}>
-                  {p.nom}
-                  {p.ville && <span style={styles.itemSub}> · {p.ville}</span>}
-                </span>
-              </button>
-            )
-          })}
-          </>}
-          <div style={styles.divider} />
-          <Link href="/dashboard/logements" style={styles.item} onClick={() => setOpen(false)}>
-            <span style={styles.itemIco}><Gear size={13} /></span>
-            <span style={styles.itemLabel}>Gérer mes logements</span>
-          </Link>
-          <Link prefetch={false} href="/dashboard/logements?new=1" style={{ ...styles.item, color: 'var(--accent-text)' }} onClick={() => setOpen(false)}>
-            <span style={{ ...styles.itemIco, color: 'var(--accent-text)' }}><Plus size={13} weight="bold" /></span>
-            <span style={styles.itemLabel}>Ajouter un logement</span>
-          </Link>
+          {/* Le logement choisi est déjà détaillé au-dessus : pas répété dans une liste courte */}
+          {hasMultiple && <LogementPicker choices={shown && !long ? allProperties.filter(p => p.id !== shown.id) : allProperties} current={isAll ? 'all' : selectedId} onPick={pick} onClose={() => setOpen(false)} fiche search={long} situations={phrases} />}
+          <footer>
+            {hasMultiple && <Link href="/dashboard/logements" onClick={() => setOpen(false)}><Gear size={16} /> Gérer</Link>}
+            <Link prefetch={false} href="/dashboard/logements?new=1" onClick={() => setOpen(false)}><Plus size={15} weight="bold" /> Ajouter un logement</Link>
+          </footer>
         </div>
       )}
       <button
@@ -169,8 +167,8 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
         style={{ ...styles.trigger, cursor: interactive ? 'pointer' : 'default', justifyContent: collapsed ? 'center' : 'flex-start', ...(collapsed ? RAIL : null) }}
         className={collapsed ? 'jm-rail-btn' : undefined}
         aria-label={collapsed ? `Logement : ${label}` : undefined}
-        data-tip={collapsed ? `Logement : ${label}` : undefined}
-        aria-haspopup={interactive ? 'menu' : undefined}
+        data-tip={collapsed && !open ? `Logement : ${label}` : undefined}
+        aria-haspopup="dialog"
         aria-expanded={open}
       >
         <span style={styles.ico}><House size={15} weight="duotone" /></span>
@@ -182,7 +180,7 @@ export default function PropertySelector({ allProperties, currentId, collapsed =
             </span>
             {interactive && (
               <span style={{ width: 22, height: 22, borderRadius: 6, background: 'rgba(255,255,255,0.06)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-text)', flexShrink: 0 }}>
-                <CaretUp size={13} weight="bold" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.18s' }} />
+                <CaretUp size={13} weight="bold" style={{ transform: drawer ? 'none' : open ? 'rotate(-90deg)' : 'rotate(90deg)', transition: 'transform 0.18s' }} />
               </span>
             )}
           </>
@@ -222,34 +220,23 @@ const styles: Record<string, React.CSSProperties> = {
   info: { flex: 1, minWidth: 0, textAlign: 'left' as const, overflow: 'hidden' },
   lbl: { display: 'block', fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 700, marginBottom: '2px' },
   name: { display: 'block', fontSize: '13.5px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  dropdown: {
-    position: 'absolute',
-    bottom: 'calc(100% + 6px)', left: 0, right: 0,
-    background: 'var(--bg-2)',
-    border: '1px solid var(--border-2)',
-    borderRadius: 'var(--r-md)',
-    padding: '4px',
-    boxShadow: '0 20px 40px rgba(0,0,0,0.35)',
-    zIndex: 50,
-    maxHeight: '320px',
-    overflowY: 'auto',
-  },
-  dropdownLong: { right: 'auto', width: 'min(320px, calc(100vw - 32px))', maxHeight: 'min(560px, 75vh)', overflowY: 'visible', padding: '10px' },
-  item: {
-    display: 'flex', alignItems: 'center', gap: '8px',
-    width: '100%', padding: '7px 10px',
-    border: 'none', background: 'none',
-    borderRadius: '6px',
-    fontSize: '12.5px', fontFamily: 'inherit',
-    color: 'var(--text-2)',
-    cursor: 'pointer',
-    textAlign: 'left' as const,
-    textDecoration: 'none',
-    transition: 'background 0.12s, color 0.12s',
-  },
-  itemCurrent: { color: 'var(--accent-text)' },
-  itemIco: { width: '16px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' },
-  itemLabel: { flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  itemSub: { color: 'var(--text-muted)', fontSize: '11px' },
-  divider: { height: '1px', background: 'var(--border)', margin: '4px 6px' },
 }
+
+const CSS = `
+.ps{position:absolute;left:calc(100% + 22px);bottom:0;z-index:50;width:360px;max-height:calc(100svh - 150px);box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:20px;background:var(--floating-surface);border:1px solid var(--floating-border);box-shadow:0 16px 48px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);color:var(--text);animation:psIn .18s ease both}
+@keyframes psIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.ps .lp{flex:0 1 auto}.ps .lp-l{max-height:none;min-height:0}
+.ps-now{flex:none;padding:14px 16px;border-radius:16px;background:var(--accent-bg)}
+.ps-now b{display:block;font:400 20px/1.25 var(--font-fraunces),serif;overflow-wrap:anywhere}
+.ps-now p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--text-2)}
+.ps-now small{display:block;margin-top:8px;font-size:12.5px;color:var(--text-2)}
+.ps-now a{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--accent-text);text-decoration:none}
+.ps-wait{height:106px}
+.ps-n{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin-top:12px}
+.ps-n span{text-align:center;font-size:11px;color:var(--text-2)}
+.ps-n i{display:block;height:20px;margin-bottom:3px;border-radius:5px;background:var(--floating-surface)}
+.ps-n .on i{background:var(--accent-text)}
+.ps footer{flex:none;display:flex;gap:8px}
+.ps footer a{flex:1 1 auto;min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border-radius:999px;background:var(--accent-bg);color:var(--accent-text);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ps{animation:none}}
+`

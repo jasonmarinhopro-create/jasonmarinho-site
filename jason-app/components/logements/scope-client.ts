@@ -32,3 +32,11 @@ export async function loadInfos(): Promise<LogementInfo[]> {
   if (!res?.ok) return []
   return ((await res.json().catch(() => ({}))) as { logements?: LogementInfo[] }).logements ?? []
 }
+
+export interface Situation { id: string; phrase: string; resume: string; nuits: Array<{ jour: number; prise: boolean }> }
+/** Où en est chaque logement, lu à l'ouverture du panneau. Vide si la lecture échoue */
+export async function loadSituations(): Promise<Situation[]> {
+  const res = await fetch('/api/me/logements-situation', { cache: 'no-store' }).catch(() => null)
+  if (!res?.ok) return []
+  return ((await res.json().catch(() => ({}))) as { logements?: Situation[] }).logements ?? []
+}

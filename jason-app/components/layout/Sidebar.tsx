@@ -805,7 +805,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             Masqué en espace investisseur : un investisseur pré-achat n'a
             pas de logement à sélectionner. */}
         {!proRole && !investorMode && !(adminMode && isAdmin) && allProperties && (
-          <PropertySelector allProperties={allProperties} currentId={activePropertyId ?? 'all'} collapsed={collapsed} onPicked={onClose} />
+          <PropertySelector allProperties={allProperties} currentId={activePropertyId ?? 'all'} collapsed={collapsed} drawer={isDrawer} onPicked={onClose} />
         )}
 
         {/* Bas du menu (refonte du 18/11/2026, Jason : « il y en a trop »,
