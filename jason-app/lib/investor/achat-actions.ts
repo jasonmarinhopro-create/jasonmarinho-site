@@ -2,7 +2,7 @@
 
 // Espace investisseur (25/12/2026) : ma situation, mes biens étudiés, passage
 // en hôte. Tout passe par le client de l'utilisateur (RLS). Tolérant tant que
-// la migration 243 n'est pas appliquée.
+// la migration 245 n'est pas appliquée.
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createLogement } from '@/app/dashboard/logements/actions'
