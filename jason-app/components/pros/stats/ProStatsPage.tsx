@@ -8,6 +8,7 @@ import { parisToday } from '@/lib/stripe/deposit-window'
 import { perfTimer } from '@/lib/perf/server-timing'
 import { loadProStats, proStatsPath, resolveProFiche } from '@/lib/visibility/pro-load'
 import { parseProPeriod, type ProMetier } from '@/lib/visibility/pro-stats'
+import { periodeChemin } from '@/lib/visibility/chemin'
 import ProStatsView from './ProStatsView'
 
 export default async function ProStatsPage({ metier, searchParams }: {
@@ -18,7 +19,7 @@ export default async function ProStatsPage({ metier, searchParams }: {
   const previewId = searchParams?.id ?? null
   const resolved = await resolveProFiche(metier, previewId)
   timer.mark('fiche')
-  if (resolved.status === 'login') redirect(`/auth/login?as=${metier === 'photographe' ? 'photographe' : 'menage'}`)
+  if (resolved.status === 'login') redirect(`/auth/login?as=${metier}`)
   if (resolved.status === 'redirect') redirect(resolved.to)
   if (resolved.status === 'none') return <NoFiche metier={metier} preview={!!previewId} />
 
@@ -35,10 +36,13 @@ export default async function ProStatsPage({ metier, searchParams }: {
     db: resolved.db,
     periodKey,
     today,
+    // Semaines entières : les barres additionnées donnent le total
+    period: periodeChemin(periodKey, today),
+    googlePeriod: periodeChemin(periodKey, today, true),
     isAdminPreview: resolved.isAdminPreview,
     isAdmin: resolved.isAdmin,
   })
-  const key = ['pro-stats-v1', metier, resolved.fiche.id, periodKey, today, String(resolved.isAdminPreview), String(resolved.isAdmin)]
+  const key = ['pro-stats-v2', metier, resolved.fiche.id, periodKey, today, String(resolved.isAdminPreview), String(resolved.isAdmin)]
   // Résultat incomplet (Google ou visites en erreur) : jamais dans le cache de
   // 5 min, mais gardé 1 min en mémoire (18/11/2026). Avant, chaque ouverture
   // refaisait alors ses 16 à 22 lectures tant que Google restait en erreur.
@@ -87,10 +91,10 @@ function NoFiche({ metier, preview }: { metier: ProMetier; preview: boolean }) {
         <p style={{ color: 'var(--text-2)', lineHeight: 1.65, fontSize: 14.5, margin: '0 0 22px' }}>
           {preview
             ? 'Cet identifiant ne correspond à aucune fiche.'
-            : `Tes statistiques s'affichent ici dès que ta fiche ${photo ? 'photographe' : 'équipe de ménage'} est dans l'annuaire : qui la voit, d'où, et ce que Google en montre.`}
+            : `Tes statistiques s'affichent ici dès que ta fiche ${photo ? 'photographe' : metier === 'depannage' ? 'dépannage' : 'équipe de ménage'} est dans l'annuaire : qui la voit, d'où, et ce que Google en montre.`}
         </p>
         {!preview && (
-          <Link href={photo ? '/dashboard/creer-fiche-photographe' : '/dashboard/creer-fiche-menage'} style={{ display: 'inline-flex', padding: '12px 20px', background: 'var(--accent-text)', color: 'var(--bg)', borderRadius: 12, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
+          <Link href={`/dashboard/creer-fiche-${metier}`} style={{ display: 'inline-flex', padding: '12px 20px', background: 'var(--accent-text)', color: 'var(--bg)', borderRadius: 12, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
             Créer ma fiche
           </Link>
         )}

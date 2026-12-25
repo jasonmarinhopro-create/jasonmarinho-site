@@ -33,7 +33,8 @@ const s = (v: unknown, max = 300) => {
 const isoOrNull = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null)
 
 async function ctx(kind: ProKind): Promise<{ owner: ProOwner; db: Awaited<ReturnType<typeof createClient>> } | null> {
-  if (kind !== 'photographer' && kind !== 'cleaner') return null
+  // Tous les métiers du registre (le dépannage était refusé jusqu'au 25/12/2026)
+  if (!KINDS.includes(kind)) return null
   const owner = await getProOwner(kind)
   if (!owner) return null
   return { owner, db: await createClient() }
@@ -251,6 +252,17 @@ export async function setDocStatus(kind: ProKind, id: string, status: 'accepte' 
   if (error) return { ok: false, error: 'Mise à jour impossible.' }
   if (status === 'accepte') await devenirClient(kind, c.owner.proId, doc.client_id)
   refresh(kind, id)
+  return { ok: true }
+}
+
+/** Devis accepté : facturé dans l'outil du pro, ou remis dans « à facturer » */
+export async function setFacture(kind: ProKind, id: string, facture: boolean): Promise<Res> {
+  const c = await ctx(kind)
+  if (!c) return { ok: false, error: 'Session expirée, reconnecte-toi.' }
+  const { data, error } = await c.db.from('pro_documents').update({ facture_at: facture ? new Date().toISOString() : null })
+    .eq('id', id).eq('owner_kind', kind).eq('owner_id', c.owner.proId).eq('status', 'accepte').select('id').maybeSingle()
+  if (error || !data) { if (error) log.error('setFacture', { err: error.message }); return { ok: false, error: 'Enregistrement impossible. Réessaie.' } }
+  revalidatePath(`${FICHE[kind]}/facturation`)
   return { ok: true }
 }
 

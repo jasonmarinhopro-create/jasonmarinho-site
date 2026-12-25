@@ -1,9 +1,9 @@
 ---
-title: "Photographes et ménage : devis, factures et facture électronique"
+title: "Pros : devis, factures et facture électronique"
 excerpt: "Faire un devis en 2 minutes, le faire accepter en ligne, puis la facture avec un outil agréé : ce qui change en 2027."
 order: 4
-relatedPages: [/dashboard/ma-fiche-photographe/devis, /dashboard/ma-fiche-menage/devis, /dashboard/ma-fiche-photographe/facturation, /dashboard/ma-fiche-menage/facturation]
-updatedAt: "2026-10-04"
+relatedPages: [/dashboard/ma-fiche-photographe/devis, /dashboard/ma-fiche-menage/devis, /dashboard/ma-fiche-photographe/facturation, /dashboard/ma-fiche-menage/facturation, /dashboard/ma-fiche-depannage/devis, /dashboard/ma-fiche-depannage/facturation]
+updatedAt: "2026-12-25"
 ---
 
 ## Faire un devis
@@ -18,7 +18,9 @@ Un devis envoyé ne se modifie plus : **Dupliquer** pour en faire une nouvelle v
 
 ## Et la facture ?
 
-Une fois la prestation faite, établis la facture dans ton outil de facturation en reprenant les lignes du devis. Tu n'en as pas encore ? La page Devis te propose deux outils gratuits. Tu en as déjà un ? Coche **J'ai déjà un outil** : les suggestions disparaissent.
+Quand un devis est accepté, il arrive en haut de la page **Facturation**. Touche **Copier les lignes**, colle-les dans la facture de ton outil, puis touche **C'est facturé** : le devis se range dans tes devis déjà facturés, et tu peux le remettre si tu t'es trompé.
+
+Tu n'as pas encore d'outil ? Réponds à la question **Où faire tes factures ?** et je te dis quoi prendre. Tu en as déjà un ? Choisis **J'ai déjà mon outil**, puis **Garder mon outil** : les suggestions disparaissent.
 
 ## Pourquoi les factures ne se font pas dans l'app
 
