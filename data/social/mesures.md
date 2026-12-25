@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-24 23:00 UTC.
+Mis à jour le 2026-12-25 00:08 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
