@@ -244,7 +244,10 @@ async function main() {
           for (const c of [...r.cut, ...r.clipped]) c.text = publicText(c.text)
           for (const o of r.overlap) { o.ta = publicText(o.ta); o.tb = publicText(o.tb) }
           r.overflow = r.overflow.filter(o => !IGNORE.some(re => re.test(o.el)))
-          r.cut = r.cut.filter(o => !IGNORE.some(re => re.test(o.el)))
+          // Texte réservé aux lecteurs d'écran (cadre de 1 px) : caché exprès
+          const hidden = new Set(r.cut.filter(o => o.boxW <= 1 && o.el === o.box).map(o => o.el))
+          r.clipped = r.clipped.filter(o => !hidden.has(o.el))
+          r.cut = r.cut.filter(o => !hidden.has(o.el) && !IGNORE.some(re => re.test(o.el)))
           r.clipped = r.clipped.filter(o => !IGNORE.some(re => re.test(o.el)))
           results.push({ u: MODE === 'app' ? pattern(page.url()) : page.url(), w, pass, status: resp?.status(), ttfb, loadMs, ...r })
         }

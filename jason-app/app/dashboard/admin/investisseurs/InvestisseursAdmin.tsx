@@ -379,7 +379,7 @@ const s: Record<string, React.CSSProperties> = {
   segOn: { background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)' },
   empty: { padding: '40px 20px', textAlign: 'center', color: 'var(--text-2)', background: 'var(--surface)', border: '1px dashed var(--border)', borderRadius: 16, fontSize: 14 },
   card: { display: 'flex', flexDirection: 'column', borderRadius: 18, overflow: 'hidden', background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)', minWidth: 0 },
-  main: { display: 'flex', flexDirection: 'column', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
+  main: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
   badge: { position: 'absolute', top: 10, display: 'inline-flex', alignItems: 'center', gap: 5, width: 'fit-content', maxWidth: 'calc(100% - 20px)', padding: '4px 9px', borderRadius: 999, background: 'var(--surface)', boxShadow: 'var(--card-shadow)', fontSize: 11.5, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden' },
   ellipsis: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 },
   dot: { width: 7, height: 7, borderRadius: 99, display: 'inline-block', flexShrink: 0 },

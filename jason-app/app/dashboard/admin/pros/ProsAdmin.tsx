@@ -561,7 +561,7 @@ const s: Record<string, React.CSSProperties> = {
   reset: { border: 'none', background: 'none', padding: 0, color: 'var(--accent-text)', fontWeight: 600, cursor: 'pointer', fontSize: 13, fontFamily: 'inherit' },
   empty: { padding: '40px 20px', textAlign: 'center', color: 'var(--text-2)', background: 'var(--surface)', border: '1px dashed var(--border)', borderRadius: 16, fontSize: 14 },
   card: { display: 'flex', flexDirection: 'column', borderRadius: 18, background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)', minWidth: 0 },
-  cardMain: { display: 'flex', flexDirection: 'column', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
+  cardMain: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
   cardActions: { display: 'flex', borderTop: '1px solid var(--border)', borderRadius: '0 0 17px 17px', overflow: 'hidden' },
   cardAction: { flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 8px', fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none', minWidth: 0, whiteSpace: 'nowrap' },
   note: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: tint(AMBER, 10), border: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
