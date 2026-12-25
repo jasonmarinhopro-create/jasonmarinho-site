@@ -7,6 +7,7 @@
 // ne sont plus dans l'interface (0 contact, Driing à part) ; leurs données restent.
 // Données chargées par page.tsx (service role après vérification du rôle admin).
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import type { EchangeRow } from '@/lib/outreach/echanges'
 import { useState } from 'react'
 import { SquaresFour, AddressBook, Gear, PaperPlaneTilt, SealCheck, CheckCircle, WarningCircle, XCircle, EnvelopeSimple, Lightning, MagnifyingGlass, LinkSimple } from '@phosphor-icons/react/dist/ssr'
@@ -90,17 +91,8 @@ export default function ProspectionView({ sequences, contacts, settings, config,
           </div>
         </div>
         <div style={s.nav}>
-          <div style={s.tabs} role="tablist" aria-label="Section">
-            {TABS.map(t => {
-              const on = tab === t.key
-              return (
-                <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => { setTab(t.key); setFocusReplies(false) }} style={{ ...s.tab, ...(on ? s.tabOn : {}) }}>
-                  <t.Icon size={15} weight={on ? 'fill' : 'bold'} /> {t.label}
-                  {t.key === 'fiches' && visibles > 0 && <span style={s.n}>{visibles}</span>}
-                </button>
-              )
-            })}
-          </div>
+          <SectionTabs label="Section" value={tab} onChange={k => { setTab(k); setFocusReplies(false) }}
+            tabs={TABS.map(t => t.key === 'fiches' ? { ...t, court: 'Fiches', n: visibles } : t.key === 'apercu' ? { ...t, court: 'Aperçu' } : t)} />
           {!SANS_METIER.includes(tab) && <div style={s.chips} role="radiogroup" aria-label="Métier">
             <span style={{ fontSize: 12, color: 'var(--text-3)', marginRight: 2 }}>Métier</span>
             {tousOk && <button type="button" role="radio" aria-checked={metier === 'tous'} onClick={() => choisir('tous')} style={{ ...s.chip, ...(metier === 'tous' ? s.chipOn : {}) }}>Tous</button>}
@@ -121,12 +113,8 @@ export default function ProspectionView({ sequences, contacts, settings, config,
       {tab === 'reglages' && (
         <>
           <section className="jm-block" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 16px' }}>
-            <div style={s.tabs} role="tablist" aria-label="Réglages">
-              {SUBS.map(t => {
-                const on = sub === t.key
-                return <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => setSub(t.key)} style={{ ...s.tab, ...(on ? s.tabOn : {}) }}><t.Icon size={15} weight={on ? 'fill' : 'bold'} /> {t.label}</button>
-              })}
-            </div>
+            <SectionTabs label="Réglages" value={sub} onChange={setSub}
+              tabs={SUBS.map(t => t.key === 'sources' ? { ...t, court: 'Trouver' } : t.key === 'envoi' ? { ...t, court: 'Envois' } : t)} />
             <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>{SUBS.find(x => x.key === sub)?.sub}</span>
           </section>
           {sub === 'envoi' && <SettingsTab settings={settings} config={config} today={today} />}
@@ -145,9 +133,6 @@ const s = {
   lead: { margin: '4px 0 0', fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5 },
   state: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 16px', borderRadius: 14, flex: '1 1 320px', maxWidth: 520, minWidth: 0 },
   nav: { display: 'flex', flexWrap: 'wrap', gap: '10px 16px', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--line-soft)' },
-  tabs: { display: 'flex', flexWrap: 'wrap', gap: 4, minWidth: 0 },
-  tab: { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 12px', borderRadius: 10, border: 'none', background: 'transparent', fontSize: 13.5, fontWeight: 700, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' },
-  tabOn: { background: 'var(--accent-bg)', color: 'var(--accent-text)' },
   n: { fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 999, background: 'var(--tile-bg)', color: 'var(--text-2)' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
   chip: { padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--surface)', fontSize: 13, fontWeight: 700, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit' },

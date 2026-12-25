@@ -5,6 +5,7 @@
 // pour beaucoup de monde »). S'adapte à l'appareil : un bouton sur Android
 // (fenêtre d'installation du navigateur), les étapes illustrées sur iPhone,
 // un QR code à scanner depuis un ordinateur. Onglets pour voir les autres cas.
+import SectionTabs from '@/components/layout/SectionTabs'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -71,15 +72,7 @@ export default function InstallGuide() {
   const here = tab === platform.os
   return (
     <div style={s.card}>
-      <div style={s.tabs} role="tablist" aria-label="Type d'appareil">
-        {TABS.map(({ key, label, Icon }) => (
-          <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)}
-            style={{ ...s.tab, ...(tab === key ? s.tabOn : {}) }}>
-            <Icon size={16} weight={tab === key ? 'fill' : 'regular'} /> {label}
-            {key === platform.os && <span style={s.here}>ton appareil</span>}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label="Type d'appareil" value={tab} onChange={setTab} tabs={TABS} />
 
       {tab === 'ios' && (
         <>
@@ -269,10 +262,6 @@ function AppIcon() {
 
 const s: Record<string, React.CSSProperties> = {
   card: { display: 'flex', flexDirection: 'column', gap: 16, padding: 'clamp(16px, 4vw, 26px)', borderRadius: 20, background: 'var(--bg-2)', border: '1px solid var(--border)', boxShadow: '0 10px 30px rgba(0,40,30,0.06)' },
-  tabs: { display: 'flex', gap: 6, flexWrap: 'wrap' },
-  tab: { display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 13px', borderRadius: 12, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-2)', fontSize: 14, fontWeight: 600, cursor: 'pointer' },
-  tabOn: { border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  here: { fontSize: 11, fontWeight: 700, padding: '2px 7px', borderRadius: 99, background: 'var(--accent-text)', color: 'var(--bg)' },
   steps: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 4 },
   step: { display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 0', borderTop: '1px solid var(--border)' },
   num: { width: 24, height: 24, borderRadius: 99, flexShrink: 0, marginTop: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12.5, fontWeight: 800, background: 'var(--accent-text)', color: 'var(--bg)' },

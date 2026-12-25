@@ -1862,7 +1862,6 @@ a { color: inherit; }
   .dash-sidebar { border-right: 1px solid var(--panel-border); }
 }
 @media (max-width: 560px) {
-  .jm-veille-hint { display: none; }
 }
 @media print {
   .dash-main { margin: 0 !important; border: none !important; border-radius: 0 !important; padding-top: 0 !important; }
@@ -2041,32 +2040,14 @@ html.jm-calm .fade-up {
   .dash-header { padding: 8px 24px 0 24px !important; }
 }
 .jm-header-tabs:empty { display: none; }
-.dash-header-left:has(.jm-header-tabs:not(:empty)) .dash-header-title { display: none; }
+@media (min-width: 769px) {
+  .dash-header-left:has(.jm-header-tabs:not(:empty)) .dash-header-title, .dash-header-title.a-onglets {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap;
+  }
+}
 .jm-header-tabs { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .jm-header-tabs::-webkit-scrollbar { display: none; }
 .dash-header-left { min-width: 0; flex: 1 1 auto; }
-.jm-htabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--bg-2); }
-.jm-htab {
-  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 9px;
-  font-size: 13.5px; font-weight: 500; color: var(--text-2); text-decoration: none; white-space: nowrap;
-  transition: background-color .15s ease, color .15s ease;
-}
-.jm-htab:hover { color: var(--text); }
-.jm-htab.on { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(16, 40, 32, .08); }
-[data-theme="light"] .jm-htab.on { background: #FFFFFF; }
-.jm-htab.on svg { color: var(--accent-text); }
-@media (max-width: 768px) {
-  .jm-htab { padding: 6px 10px; font-size: 13px; }
-  .jm-htab svg { display: none; }
-}
-/* Trois onglets sur un petit téléphone : sinon le dernier est coupé par le bouton SOS */
-@media (max-width: 430px) { .jm-htabs:has(.jm-htab:nth-of-type(3)) { gap: 0; }
-  .jm-htabs:has(.jm-htab:nth-of-type(3)) .jm-htab { padding: 6px; font-size: 12.5px; } }
-/* Attente des onglets de l'en-tête (30/11/2026) : même forme que .jm-htabs */
-.jm-htabs-wait { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--bg-2); }
-.jm-htabs-wait i { display: block; width: 108px; height: 31px; border-radius: 9px; }
-.jm-htabs-wait i:first-child { background: var(--surface); }
-.jm-header-tabs:not(:empty) + .jm-htabs-wait { display: none; }
 .jm-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -2127,23 +2108,13 @@ html.jm-calm .fade-up {
  * Pastille qui glisse sous l'onglet actif de l'en-tête (HubTabBar) ; fondu
  * léger du contenu à chaque changement de page (app/dashboard/template.tsx).
  * Coupées si le téléphone ou l'ordinateur demande moins d'animations. */
-.jm-htabs { position: relative; }
-.jm-htab { position: relative; z-index: 1; }
-.jm-htab.on { background: transparent !important; box-shadow: none !important; }
-.jm-htab-pill {
-  position: absolute; top: 3px; bottom: 3px; border-radius: 9px; background: var(--surface);
-  box-shadow: 0 1px 2px rgba(16, 40, 32, .08);
-  transition: left .32s cubic-bezier(.4,0,.2,1), width .32s cubic-bezier(.4,0,.2,1);
-}
-[data-theme="light"] .jm-htab-pill { background: #FFFFFF; }
-.jm-htab-pill.still { transition: none; }
 @keyframes jm-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 /* backwards et pas both : une animation de transform qui reste « appliquée » après sa fin
  * enferme les éléments en position fixe (panneaux, voiles) dans la page au lieu
  * de l écran (panneau client des pros coupé, 30/11/2026). */
 .jm-page-in { animation: jm-page-in .28s cubic-bezier(.2,.7,.3,1) backwards; }
 @media (prefers-reduced-motion: reduce) {
-  .jm-htab-pill, .jm-more-mode::before { transition: none !important; }
+  .jm-tab-pill, .jm-tab, .jm-more-mode::before { transition: none !important; }
   .jm-page-in { animation: none; }
 }
 html.jm-calm .jm-page-in { animation: none !important; }
@@ -2311,3 +2282,78 @@ html.theme-reveal *, html.theme-reveal *::before, html.theme-reveal *::after { t
 .jm-logo-light { display: none; }
 [data-theme="light"] .jm-logo-dark { display: none; }
 [data-theme="light"] .jm-logo-light { display: block; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * Onglets (25/12/2026, proposition 1 validée par Jason : « encore un vieux
+ * truc grisé », « sur téléphone il faut scroller »). Plus de fond gris :
+ * l'onglet ouvert est une pastille verte à icône jaune (jaune en sombre).
+ *   .jm-tabs-h : dans l'en-tête, ordinateur (HubTabBar)
+ *   .jm-tabs-p : rangée sous l'en-tête, téléphone (HubTabBar)
+ *   .jm-stabs  : à l'intérieur d'une page (SectionTabs)
+ * Maquette : https://claude.ai/artifact/D9odfT1nsTA29QaQJuCcQT
+ * ═════════════════════════════════════════════════════════════════════ */
+:root { --tab-pill: #F5CB62; --tab-on: #2E2300; --tab-ic: #2E2300; }
+[data-theme="light"] { --tab-pill: #004C3F; --tab-on: #FFFFFF; --tab-ic: #FFD56B; }
+.jm-tabs, .jm-stabs { position: relative; display: flex; gap: 4px; }
+.jm-tab {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; box-sizing: border-box;
+  height: 42px; padding: 0 17px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2);
+  font: inherit; font-size: 15px; font-weight: 400; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.jm-tab svg { flex: none; }
+.jm-tab:hover { color: var(--text); background: var(--accent-bg); }
+.jm-tab.on, .jm-tab.on:hover { background: var(--tab-pill); color: var(--tab-on); font-weight: 600; }
+.jm-tab.on svg { color: var(--tab-ic); }
+.jm-tab:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.jm-tab em { font-style: normal; font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; background: var(--tile-bg); color: var(--text-2); }
+.jm-tab.on em { background: rgba(255, 255, 255, .2); color: inherit; }
+.jm-tab-court { display: none; }
+/* La pastille qui glisse prend le relais du fond dès qu elle est mesurée */
+.jm-tabs.pret .jm-tab.on { background: transparent; }
+.jm-tab-pill {
+  position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--tab-pill);
+  transition: left .34s cubic-bezier(.3,.9,.3,1), width .34s cubic-bezier(.3,.9,.3,1);
+}
+.jm-tab-pill.still { transition: none; }
+.jm-stabs { flex-wrap: wrap; }
+/* Petit choix dans un bloc (statistiques des pros), comme .hh-tabs */
+.jm-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tile-bg); color: var(--text-2); font: inherit; font-size: 13.5px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.jm-chip:hover { color: var(--text); }
+.jm-chip.on { background: var(--tab-pill); color: var(--tab-on); font-weight: 600; }
+.jm-chip em { font-style: normal; font-size: 12px; opacity: .75; }
+.jm-tabs-p { display: none; }
+.jm-htabs-wait { display: inline-flex; gap: 4px; }
+.jm-htabs-wait i { display: block; width: 132px; height: 42px; border-radius: 999px; background: var(--accent-bg); }
+.jm-header-tabs:not(:empty) + .jm-htabs-wait { display: none; }
+/* Fenêtre étroite avec le menu à gauche : quatre onglets tiennent sans icône */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .jm-tabs-h:not(.duo) .jm-tab { padding: 0 12px; font-size: 14px; }
+  .jm-tabs-h:not(.duo) svg { display: none; }
+}
+@media (max-width: 768px) {
+  .jm-header-tabs, .jm-htabs-wait { display: none !important; }
+  /* Même largeur que la carte de l en-tête ; 10 px au-dessus du contenu
+   * (les pages commencent par 20 px de marge) */
+  .jm-tabs-p {
+    display: flex; gap: 0; margin: 0 16px -10px !important; padding: 5px !important; max-width: none;
+    background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .05);
+  }
+  .jm-tabs-p .jm-tab, .jm-stabs .jm-tab {
+    flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 6px; height: 58px; padding: 0 2px;
+    border-radius: 14px; font-size: clamp(11.5px, 3.35vw, 13px);
+  }
+  .jm-tabs-p .jm-tab-pill { top: 5px; bottom: 5px; border-radius: 14px; }
+  .duo.jm-tabs-p .jm-tab, .duo.jm-stabs .jm-tab { flex-direction: row; gap: clamp(5px, 2vw, 8px); height: 46px; font-size: clamp(13px, 3.8vw, 15px); }
+  .jm-tabs-p .jm-tab:hover:not(.on) { background: transparent; }
+  .jm-stabs { display: grid; grid-template-columns: repeat(var(--par-ligne, 3), minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .jm-stabs .jm-tab { background: var(--tile-bg); }
+  .jm-stabs .jm-tab.on { background: var(--tab-pill); }
+  .jm-stabs .jm-tab em { position: absolute; top: 5px; right: 6px; font-size: 11px; padding: 3px 6px; background: var(--panel-bg); }
+  .duo.jm-stabs .jm-tab em { top: 3px; right: 4px; }
+  .jm-tab-long:has(+ .jm-tab-court) { display: none; }
+  /* Le nom de la page se lit d un coup d œil */
+  .dash-header-title { font-size: clamp(17px, 5.2vw, 20px) !important; }
+  .jm-tab-court { display: inline; }
+}

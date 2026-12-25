@@ -115,8 +115,9 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-trade-go{flex-shrink:0;opacity:.6}
 .hh-post{display:flex;flex-direction:column;gap:10px;min-width:0;margin-top:12px}
 .hh-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.hh-tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer}
-.hh-tabs button.on{background:#004C3F;border:1px solid #004C3F;color:#fff}
+.hh-tabs button{font:inherit;font-size:13.5px;line-height:1.2;padding:8px 14px;border-radius:999px;border:0;background:var(--tile-bg);color:var(--text-2);cursor:pointer;transition:background .2s,color .2s}
+.hh-tabs button:hover{color:var(--text)}
+.hh-tabs button.on{background:var(--tab-pill);color:var(--tab-on);font-weight:600}
 .hh-area{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
 .hh-area:focus{outline:2px solid var(--accent-text);outline-offset:1px}
 .hh-free,.hh-groups{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text-3)}

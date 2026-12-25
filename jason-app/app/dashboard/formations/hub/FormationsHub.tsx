@@ -55,13 +55,13 @@ export default function FormationsHub({ data, initialTab, revision, suggest }: {
   }
 
   return (
-    <div className="fh">
-      <InlineStyle css={BOOK_CSS + CSS} />
-      {/* Onglets dans l'en-tête, comme les autres espaces : 10 px sous lui (23/12/2026) */}
+    <>
       <HubTabBar
         label="Sections des formations"
         tabs={HUB_TABS.map(t => ({ href: urlOf(t.key), label: t.label, hint: t.label, Icon: TAB_ICONS[t.key], active: tab === t.key, prefetch: false, onSelect: () => go(t.key) }))}
       />
+      <div className="fh">
+      <InlineStyle css={BOOK_CSS + CSS} />
       <div className="fh-body" key={tab}>
         {tab === 'aujourdhui' && <Today data={data} revision={revision} goTab={go} />}
         {tab === 'parcours' && <Parcours data={data} demande={sp?.get('p') ?? null} />}
@@ -69,6 +69,7 @@ export default function FormationsHub({ data, initialTab, revision, suggest }: {
         {tab === 'moi' && <Moi data={data} goTab={go} />}
       </div>
     </div>
+    </>
   )
 }
 
@@ -488,7 +489,7 @@ a.fh-li:hover { color: var(--accent-text); }
   .fh-sit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .fh { padding: 8px 16px 32px; }
+  .fh { padding: 20px 16px 32px; }
   .fh-p { padding: 24px 20px; }
   .fh-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 20px 26px; }
   .fh-hero-c { order: -1; width: 150px; }

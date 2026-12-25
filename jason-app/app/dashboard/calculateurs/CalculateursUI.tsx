@@ -1,5 +1,6 @@
 'use client'
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { MapPin, Storefront, TrendUp, CurrencyEur } from '@phosphor-icons/react/dist/ssr'
@@ -70,8 +71,6 @@ export default function CalculateursUI({ logementsPrefill = [], accountStats }: 
         .jm-check input[type="checkbox"]:checked::after { content: ''; position: absolute; top: 3px; left: 6px; width: 5px; height: 9px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
         .jm-check span { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.4; }
         .jm-check span strong { color: var(--accent-text); }
-        .calc-root [role="tab"]:hover { color: var(--text); background: rgba(255,255,255,.03); }
-        .calc-root [role="tab"][aria-selected="true"] { background: var(--accent-bg); color: var(--accent-text); font-weight: 700; box-shadow: 0 2px 8px rgba(255,213,107,0.12); }
       ` }} />
       <div className="calc-root">
 
@@ -104,20 +103,12 @@ export default function CalculateursUI({ logementsPrefill = [], accountStats }: 
           </div>
         )}
 
-        <div style={s.tabs} role="tablist" aria-label="Prix & marché">
-          <button onClick={() => selectTab('mes-prix')} role="tab" aria-selected={tab === 'mes-prix'} style={s.tab}>
-            <CurrencyEur size={15} weight="fill" /> Mes prix
-          </button>
-          <button onClick={() => selectTab('revenus')} role="tab" aria-selected={tab === 'revenus'} style={s.tab}>
-            <TrendUp size={15} weight="fill" /> Estimer revenus
-          </button>
-          <button onClick={() => selectTab('prix')} role="tab" aria-selected={tab === 'prix'} style={s.tab}>
-            <Storefront size={15} weight="fill" /> Prix marché
-          </button>
-          <button onClick={() => selectTab('mesvilles')} role="tab" aria-selected={tab === 'mesvilles'} style={s.tab}>
-            <MapPin size={15} weight="fill" /> Mes villes
-          </button>
-        </div>
+        <SectionTabs label="Prix & marché" value={tab} onChange={selectTab} style={{ marginBottom: 18 }} tabs={[
+          { key: 'mes-prix', label: 'Mes prix', Icon: CurrencyEur },
+          { key: 'revenus', label: 'Estimer revenus', court: 'Revenus', Icon: TrendUp },
+          { key: 'prix', label: 'Prix marché', court: 'Marché', Icon: Storefront },
+          { key: 'mesvilles', label: 'Mes villes', Icon: MapPin },
+        ]} />
 
         <div style={s.bodyCard} role="tabpanel">
           {/* key={tab} : force le remount → anim fadeIn pour un crossfade subtil */}
@@ -183,20 +174,6 @@ const s: Record<string, React.CSSProperties> = {
     transition: 'all .2s',
   },
 
-  tabs: {
-    display: 'flex', gap: '8px', flexWrap: 'wrap',
-    padding: '6px', borderRadius: '14px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    marginBottom: 'clamp(18px, 2.5vw, 24px)',
-  },
-  tab: {
-    display: 'inline-flex', alignItems: 'center', gap: '8px',
-    padding: '11px 18px', borderRadius: '10px',
-    background: 'transparent', border: 'none',
-    color: 'var(--text-2)', fontSize: '13px', fontWeight: 500,
-    cursor: 'pointer', fontFamily: 'inherit',
-    transition: 'all .18s cubic-bezier(.16,1,.3,1)',
-  },
   body: { width: '100%' },
   bodyCard: {
     width: '100%',

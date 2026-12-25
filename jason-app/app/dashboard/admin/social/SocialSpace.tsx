@@ -5,6 +5,7 @@
 // reconnecter), puis les onglets du réseau seul : statistiques, publications,
 // commentaires, consignes. Pinterest a ses propres onglets (épingles, consignes).
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import { ArrowLeft, ArrowClockwise, Plus, X, ChartBar, Rows, ChatsCircle, ListChecks, PushPin, FilmSlate, Microphone, Lightbulb, CheckCircle, WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { statsBySlug, type CompteStat, type PinStat } from '@/lib/social/pinterest'
@@ -79,14 +80,8 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
           </>}
         </div>
       </div>
-      <div className="soc-tabs" role="tablist" style={{ alignSelf: 'flex-start' }}>
-        {spaceTabs(space).map(([key, label, Icon]) => (
-          <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => onTab(key)} className={`soc-tab${tab === key ? ' on' : ''}`}>
-            <Icon size={16} weight={tab === key ? 'fill' : 'regular'} /> <span>{label}</span>
-            {key === 'comments' && waiting > 0 && <span className="soc-badge">{waiting}</span>}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label={SPACES[space].label} value={tab} onChange={onTab}
+        tabs={spaceTabs(space).map(([key, label, Icon]) => ({ key, label, Icon, n: key === 'comments' ? waiting : undefined }))} />
     </section>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import type { CalendarBlank } from '@phosphor-icons/react/dist/ssr'
@@ -8,20 +8,25 @@ import type { CalendarBlank } from '@phosphor-icons/react/dist/ssr'
 type Icon = typeof CalendarBlank
 
 /**
- * Onglets des espaces du dashboard (23/11/2026, Jason : « que tous les autres
- * endroits aient la même direction artistique avec le titre et quelques
- * mots »). Modèle : les onglets Actualités / Guide LCD (VeilleTabBar) :
- * une icône, un titre et une ligne qui dit à quoi sert l'onglet, posés à
- * gauche sous l'en-tête. Utilisé par S'informer, Calendrier, Trouver des
- * voyageurs, Partenaires, Mes finances et Formations.
+ * Onglets des espaces du dashboard, version du 25/12/2026 (proposition 1
+ * validée par Jason, maquette https://claude.ai/artifact/D9odfT1nsTA29QaQJuCcQT) :
+ * plus de fond gris, l'onglet ouvert est une pastille verte à icône jaune.
+ *  - Ordinateur : dans l'en-tête (portail vers #jm-header-tabs).
+ *  - Téléphone (768 px et moins) : l'en-tête garde le nom de l'espace, les
+ *    onglets sont une rangée juste dessous, tous visibles, rien à faire
+ *    défiler. Quatre onglets au plus. La rangée défile avec la page.
+ * À poser AVANT le contenu, hors de tout bloc qui a sa propre marge.
+ * Bascule à l'intérieur d'une page : components/layout/SectionTabs.tsx.
  *
  * Un onglet avec `onSelect` ne recharge pas la page (Formations : l'adresse
  * est mise à jour sur place) ; sinon c'est un lien normal.
- * Sous 560 px, la ligne d'explication est masquée (`.jm-veille-hint`).
  */
 export interface HubTabItem {
   href: string
   label: string
+  /** Nom plus court sur téléphone, quand le nom complet ne tient pas */
+  court?: string
+  /** Ce que l'onglet contient (info-bulle) */
   hint: string
   Icon: Icon
   active: boolean
@@ -29,60 +34,89 @@ export interface HubTabItem {
   onSelect?: () => void
 }
 
-// Position de la pastille des onglets de l'en-tête, gardée d'une page à
-// l'autre : la nouvelle page la fait glisser depuis l'ancien onglet.
-let lastPill: { left: number; width: number } | null = null
+type Place = 'entete' | 'rangee'
+type Pos = { left: number; width: number }
 
-export default function HubTabBar({ tabs, label, flush = false }: {
+// Position de la pastille gardée d'une page à l'autre : la nouvelle page la
+// fait glisser depuis l'ancien onglet.
+const lastPill: Record<Place, Pos | null> = { entete: null, rangee: null }
+
+export default function HubTabBar({ tabs, label }: {
   tabs: HubTabItem[]
   /** Nom de la barre pour les lecteurs d'écran */
   label: string
-  /** Sans marge latérale et dans la page (filtre interne, ex. métiers de l'admin) */
-  flush?: boolean
 }) {
-  // 30/11/2026 (proposition B validée par Jason) : les onglets d'un espace
-  // montent dans la barre blanche de l'en-tête, à la place du titre (qui
-  // était écrit deux fois). Les onglets « flush » restent dans la page.
   const [slot, setSlot] = useState<HTMLElement | null>(null)
-  useEffect(() => {
-    if (flush) return
-    setSlot(document.getElementById('jm-header-tabs'))
-  }, [flush])
+  useEffect(() => { setSlot(document.getElementById('jm-header-tabs')) }, [])
 
-  // Pastille qui glisse (30/11/2026, Jason : « des animations smooth, là
-  // c'est sec ») : elle part tout de suite vers l'onglet cliqué, sans
-  // attendre le chargement de la page.
-  const navRef = useRef<HTMLElement | null>(null)
+  // La pastille part tout de suite vers l'onglet touché, sans attendre le
+  // chargement de la page.
   const [clicked, setClicked] = useState<string | null>(null)
-  const [pill, setPill] = useState<{ left: number; width: number; anim: boolean } | null>(null)
-  const activeHref = clicked ?? tabs.find(t => t.active)?.href ?? null
-  useEffect(() => { setClicked(null) }, [tabs.find(t => t.active)?.href])
+  const real = tabs.find(t => t.active)?.href ?? null
+  useEffect(() => { setClicked(null) }, [real])
+  const props = { tabs, label, activeHref: clicked ?? real, settled: !clicked, onPick: setClicked }
+
+  return (
+    <>
+      <Rangee place="rangee" {...props} />
+      {slot && createPortal(<Rangee place="entete" {...props} />, slot)}
+    </>
+  )
+}
+
+function Rangee({ place, tabs, label, activeHref, settled, onPick }: {
+  place: Place; tabs: HubTabItem[]; label: string; activeHref: string | null; settled: boolean; onPick: (href: string) => void
+}) {
+  const navRef = useRef<HTMLElement | null>(null)
+  const [pill, setPill] = useState<(Pos & { anim: boolean }) | null>(null)
+
+  const mesure = useCallback((): Pos | null => {
+    const el = activeHref ? navRef.current?.querySelector<HTMLElement>(`[data-href="${CSS.escape(activeHref)}"]`) : null
+    // Largeur nulle : la rangée est cachée à cette taille d'écran
+    return el && el.offsetWidth ? { left: el.offsetLeft, width: el.offsetWidth } : null
+  }, [activeHref])
+
   useLayoutEffect(() => {
-    const nav = navRef.current
-    if (!nav || !activeHref) return
-    const el = nav.querySelector<HTMLElement>(`[data-href="${CSS.escape(activeHref)}"]`)
-    if (!el) return
-    const target = { left: el.offsetLeft, width: el.offsetWidth }
-    if (!pill && lastPill && (lastPill.left !== target.left || lastPill.width !== target.width)) {
-      setPill({ ...lastPill, anim: false })
+    const target = mesure()
+    if (!target) { setPill(null); return }
+    const from = lastPill[place]
+    if (!pill && from && (from.left !== target.left || from.width !== target.width)) {
+      setPill({ ...from, anim: false })
       requestAnimationFrame(() => requestAnimationFrame(() => setPill({ ...target, anim: true })))
     } else {
       setPill({ ...target, anim: !!pill })
     }
     // Position de l'onglet réellement ouvert : si la page change avant la fin
     // du glissé, la nouvelle barre repart de là
-    if (!clicked) lastPill = target
+    if (settled) lastPill[place] = target
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slot, activeHref])
+  }, [activeHref, tabs.length])
 
-  if (!flush) {
-    if (!slot) return null
-    return createPortal(
-      <nav className="jm-htabs" aria-label={label} ref={navRef}>
-        {pill && <span aria-hidden className={`jm-htab-pill${pill.anim ? '' : ' still'}`} style={{ left: pill.left, width: pill.width }} />}
-        {tabs.map(({ href, label: l, hint, Icon, active: isActive, prefetch, onSelect }) => {
-          const active = activeHref ? href === activeHref : isActive
-          return (
+  // Écran tourné, fenêtre élargie, police arrivée : la pastille suit
+  useEffect(() => {
+    const nav = navRef.current
+    if (!nav || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => {
+      const t = mesure()
+      setPill(p => !t ? null : p && p.left === t.left && p.width === t.width ? p : p?.anim ? p : { ...t, anim: false })
+      if (t) lastPill[place] = t
+    })
+    ro.observe(nav)
+    return () => ro.disconnect()
+  }, [mesure, place])
+
+  // Fin du glissé : la pastille redevient fixe, prête à suivre l'écran
+  const fini = () => {
+    const t = mesure()
+    if (t) setPill({ ...t, anim: false })
+  }
+
+  return (
+    <nav ref={navRef} aria-label={label} className={`jm-tabs ${place === 'entete' ? 'jm-tabs-h' : 'jm-tabs-p'}${tabs.length < 3 ? ' duo' : ''}${pill ? ' pret' : ''}`}>
+      {pill && <span aria-hidden className={`jm-tab-pill${pill.anim ? '' : ' still'}`} style={{ left: pill.left, width: pill.width }} onTransitionEnd={fini} />}
+      {tabs.map(({ href, label: l, court, hint, Icon, prefetch, onSelect }) => {
+        const active = href === activeHref
+        return (
           <Link
             key={href}
             href={href}
@@ -92,76 +126,17 @@ export default function HubTabBar({ tabs, label, flush = false }: {
             data-href={href}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-              setClicked(href)
+              onPick(href)
               if (onSelect) { e.preventDefault(); onSelect() }
             }}
             aria-current={active ? 'page' : undefined}
-            className={`jm-htab${active ? ' on' : ''}`}
+            className={`jm-tab${active ? ' on' : ''}`}
           >
-            <Icon size={15} weight={active ? 'fill' : 'regular'} />
-            <span>{l}</span>
+            <Icon size={20} weight={active ? 'fill' : 'regular'} />
+            <span>{place === 'rangee' ? court ?? l : l}</span>
           </Link>
-          )
-        })}
-      </nav>,
-      slot,
-    )
-  }
-
-  return (
-    <nav style={{ ...s.wrap, padding: 0 }} aria-label={label}>
-      <div style={s.bar} className="jm-veille-tabs">
-        {tabs.map(({ href, label: l, hint, Icon, active, prefetch, onSelect }) => (
-          <Link
-            key={href}
-            href={href}
-            prefetch={prefetch}
-            scroll={!onSelect}
-            onClick={onSelect ? (e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-              e.preventDefault()
-              onSelect()
-            } : undefined}
-            aria-current={active ? 'page' : undefined}
-            style={{
-              ...s.tab,
-              border: active ? '1px solid var(--border)' : '1px solid transparent',
-              background: active ? 'var(--surface)' : 'transparent',
-              boxShadow: active ? 'var(--card-shadow)' : 'none',
-            }}
-          >
-            <span style={{ ...s.icon, color: active ? 'var(--accent-text)' : 'var(--text-3)', background: active ? 'var(--accent-bg)' : 'transparent' }}>
-              <Icon size={16} weight={active ? 'fill' : 'regular'} />
-            </span>
-            <span style={s.text}>
-              <span style={{ ...s.label, color: active ? 'var(--text)' : 'var(--text-2)' }}>{l}</span>
-              <span style={s.hint} className="jm-veille-hint">{hint}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
+        )
+      })}
     </nav>
   )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  wrap: { padding: '20px var(--dash-page-px) 0' },
-  bar: {
-    display: 'inline-flex', gap: 4, padding: 4,
-    background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 14,
-    maxWidth: '100%', overflowX: 'auto', scrollbarWidth: 'none',
-  },
-  tab: {
-    display: 'flex', alignItems: 'center', gap: 10,
-    padding: '8px 16px 8px 8px', borderRadius: 10,
-    textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
-    transition: 'background 0.15s, box-shadow 0.15s, border 0.15s',
-  },
-  icon: {
-    width: 30, height: 30, borderRadius: 8, flexShrink: 0,
-    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-  },
-  text: { display: 'flex', flexDirection: 'column', lineHeight: 1.2 },
-  label: { fontSize: 14, fontWeight: 600 },
-  hint: { fontSize: 11.5, color: 'var(--text-3)', marginTop: 2 },
 }

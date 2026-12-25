@@ -20,8 +20,8 @@ export default function EntreHotesTabBar() {
     <HubTabBar
       label="Onglets Partenaires"
       tabs={[
-        { href: '/dashboard/entre-hotes/ecosysteme', label: 'Partenaires & outils', hint: 'Outils et offres pour les hôtes', Icon: Handshake, active: on('/dashboard/entre-hotes/ecosysteme') },
-        { href: '/dashboard/entre-hotes/forum', label: 'Questions & réponses', hint: "L'entraide entre hôtes", Icon: ChatsCircle, active: on('/dashboard/entre-hotes/forum') },
+        { href: '/dashboard/entre-hotes/ecosysteme', label: 'Partenaires & outils', court: 'Partenaires', hint: 'Outils et offres pour les hôtes', Icon: Handshake, active: on('/dashboard/entre-hotes/ecosysteme') },
+        { href: '/dashboard/entre-hotes/forum', label: 'Questions & réponses', court: 'Questions', hint: "L'entraide entre hôtes", Icon: ChatsCircle, active: on('/dashboard/entre-hotes/forum') },
       ]}
     />
   )

@@ -4,6 +4,7 @@
 // Réutilise les composants de la partie hôte (Rentabilite, FiscalLCD) sans
 // préfilage de données réelles — l'investisseur teste un scénario d'achat.
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import { ChartLineUp, Receipt, Calculator } from '@phosphor-icons/react/dist/ssr'
@@ -25,16 +26,10 @@ export default function InvestirSimulateurs() {
         desc="Projette la rentabilité nette d’un bien que tu envisages d’acheter, puis estime ton imposition en LMNP (micro-BIC ou réel, cotisations sociales au-delà de 23 000 € de recettes). Teste plusieurs scénarios avant de te décider."
       />
 
-      <div style={s.tabs} role="tablist" aria-label="Simulateurs investisseur">
-        <button onClick={() => setTab('rentabilite')} role="tab" aria-selected={tab === 'rentabilite'}
-          style={{ ...s.tab, ...(tab === 'rentabilite' ? s.tabActive : {}) }}>
-          <ChartLineUp size={15} weight="fill" /> Rentabilité nette
-        </button>
-        <button onClick={() => setTab('fiscal')} role="tab" aria-selected={tab === 'fiscal'}
-          style={{ ...s.tab, ...(tab === 'fiscal' ? s.tabActive : {}) }}>
-          <Receipt size={15} weight="fill" /> Fiscalité LMNP
-        </button>
-      </div>
+      <SectionTabs label="Simulateurs investisseur" value={tab} onChange={setTab} tabs={[
+        { key: 'rentabilite', label: 'Rentabilité nette', Icon: ChartLineUp },
+        { key: 'fiscal', label: 'Fiscalité LMNP', Icon: Receipt },
+      ]} />
 
       <div style={{ marginTop: 18 }}>
         {tab === 'rentabilite' && <Rentabilite />}
@@ -42,14 +37,4 @@ export default function InvestirSimulateurs() {
       </div>
     </div>
   )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  tabs: { display: 'flex', gap: 8, flexWrap: 'wrap' as const },
-  tab: {
-    display: 'inline-flex', alignItems: 'center', gap: 7, padding: '10px 16px', borderRadius: 10,
-    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text-2)',
-    fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-  },
-  tabActive: { background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '1px solid var(--accent-border)' },
 }

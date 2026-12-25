@@ -1,5 +1,6 @@
 'use client'
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import { useState, useEffect } from 'react'
 import { QrCode, Printer, Sparkle } from '@phosphor-icons/react/dist/ssr'
 import QrSimpleTab from './QrSimpleTab'
@@ -49,22 +50,10 @@ export default function OutilsImpressionView({ plan, logements }: Props) {
       </div>
 
       {/* Tabs */}
-      <div style={s.tabBar}>
-        <button
-          onClick={() => setTab('qr')}
-          style={{ ...s.tab, ...(tab === 'qr' ? s.tabActive : {}) }}
-        >
-          <QrCode size={16} weight={tab === 'qr' ? 'fill' : 'regular'} />
-          QR Code Simple
-        </button>
-        <button
-          onClick={() => setTab('affiche')}
-          style={{ ...s.tab, ...(tab === 'affiche' ? s.tabActive : {}) }}
-        >
-          <Printer size={16} weight={tab === 'affiche' ? 'fill' : 'regular'} />
-          Affiche A4
-        </button>
-      </div>
+      <SectionTabs label="Outils impression" value={tab} onChange={setTab} tabs={[
+        { key: 'qr', label: 'QR code simple', Icon: QrCode },
+        { key: 'affiche', label: 'Affiche A4', Icon: Printer },
+      ]} />
 
       {/* Content */}
       <div style={s.content}>
@@ -118,32 +107,6 @@ const s: Record<string, React.CSSProperties> = {
     margin: 0,
     lineHeight: 'var(--lh-relax)',
     maxWidth: '560px',
-  },
-  tabBar: {
-    display: 'flex',
-    gap: 'var(--s-2)',
-    flexWrap: 'wrap' as const,
-  },
-  tab: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 'var(--s-2)',
-    padding: '10px 18px',
-    borderRadius: 'var(--r-md)',
-    fontSize: 'var(--t-sm)',
-    fontWeight: 600,
-    color: 'var(--text-2)',
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    cursor: 'pointer',
-    transition: 'background var(--d-base) var(--ease-smooth), border-color var(--d-base) var(--ease-smooth), color var(--d-base) var(--ease-smooth)',
-    fontFamily: 'var(--font-outfit), sans-serif',
-  },
-  tabActive: {
-    background: 'var(--accent-bg)',
-    border: '1px solid var(--accent-border)',
-    color: 'var(--accent-text)',
-    fontWeight: 600,
   },
   content: {
     width: '100%',

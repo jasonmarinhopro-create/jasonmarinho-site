@@ -6,6 +6,7 @@
 // (hôte, voyageur, pro, toi), e-mails numérotés dans l'ordre où on les reçoit,
 // étape par étape ; à droite l'e-mail comme dans une boîte de réception.
 // Le serveur ne prépare que l'e-mail choisi (?apercu=<id>).
+import SectionTabs from '@/components/layout/SectionTabs'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CaretDown, CaretLeft, CaretRight, Desktop, DeviceMobile, EnvelopeSimpleOpen, House, Suitcase, Camera, UserCircle } from '@phosphor-icons/react/dist/ssr'
@@ -60,17 +61,7 @@ export default function EmailPreview({ journeys, current, subject, preview, html
 
       <div style={s.body}>
         <aside style={s.aside}>
-          <div role="tablist" aria-label="Public" style={s.tabs}>
-            {journeys.map(j => {
-              const Icon = ICONS[j.key]
-              const on = j.key === tab
-              return (
-                <button key={j.key} type="button" role="tab" aria-selected={on} onClick={() => setTab(j.key)} style={{ ...s.tab, ...(on ? s.tabOn : {}) }}>
-                  <Icon size={15} weight={on ? 'fill' : 'regular'} />{j.label}
-                </button>
-              )
-            })}
-          </div>
+          <SectionTabs label="Public" value={tab} onChange={setTab} tabs={journeys.map(j => ({ key: j.key, label: j.label, Icon: ICONS[j.key] }))} />
 
           <ol style={s.list}>
             {shown.etapes.map(e => (
@@ -161,9 +152,6 @@ const s: Record<string, React.CSSProperties> = {
   badge: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '10px', background: 'var(--accent-bg)', color: 'var(--accent-text)', flexShrink: 0 },
   body: { borderTop: '1px solid var(--border)', padding: '16px', display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'flex-start' },
   aside: { flex: '1 1 300px', maxWidth: '380px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '14px', padding: '14px', borderRadius: '16px', background: 'linear-gradient(160deg, var(--accent-bg), transparent 70%), var(--bg)', border: '1px solid var(--border)' },
-  tabs: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '4px', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--surface)' },
-  tab: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '7px 4px', borderRadius: '9px', border: '1px solid transparent', background: 'transparent', color: 'var(--text-2)', fontSize: '12.5px', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' },
-  tabOn: { background: 'var(--accent-text)', color: 'var(--bg)', fontWeight: 600 },
   list: { margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' },
   etape: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: 'var(--text-3)', margin: '0 0 4px 2px' },
   dot: { width: '7px', height: '7px', borderRadius: '50%', background: '#FFD56B', flexShrink: 0 },

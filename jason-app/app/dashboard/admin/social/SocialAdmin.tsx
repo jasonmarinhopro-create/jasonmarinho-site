@@ -967,16 +967,11 @@ function PostCard({ post, onRetry, onEdit, onRefreshStats, onMarkPublished, onMa
 // Barre des onglets et filtre par réseau (21/12/2026)
 const NAV_CSS = `
 .soc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px !important}
-.soc-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--tile-bg);overflow-x:auto;max-width:100%}
-.soc-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-radius:9px;background:transparent;color:var(--text-2);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
-.soc-tab:hover{color:var(--text)}
-.soc-tab.on{background:var(--panel-bg);color:var(--accent-text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .soc-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent-text);color:var(--panel-bg);font-size:11px;font-weight:700;display:inline-grid;place-items:center}
 .soc-filter{display:flex;gap:6px;flex-wrap:wrap}
 .soc-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-soft);background:transparent;color:var(--text-2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
 .soc-chip:hover{border-color:var(--accent-text)}
 .soc-chip.on{background:var(--accent-text);border-color:var(--accent-text);color:var(--panel-bg)}
-@media (max-width:640px){.soc-tab span{display:none}.soc-tab{padding:10px 12px}}
 `
 
 const s: Record<string, any> = {

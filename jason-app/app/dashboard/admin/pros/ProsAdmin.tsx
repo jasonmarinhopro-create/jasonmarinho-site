@@ -9,7 +9,7 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
 import { AMBER, PINK, BROWN, tint } from '../_ui/theme'
-import HubTabBar from '@/components/layout/HubTabBar'
+import SectionTabs from '@/components/layout/SectionTabs'
 import InlineStyle from '@/components/ui/InlineStyle'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -84,16 +84,7 @@ export default function ProsAdmin({ pros: initial, demo, errors, initialKind }: 
 
   const tabs = (['tous', 'photographer', 'cleaner', 'depannage'] as const).map(k => {
     const ui = k === 'tous' ? { label: 'Tous les pros', Icon: Briefcase } : KIND_UI[k]
-    const n = count(k)
-    return {
-      href: k === 'tous' ? '/dashboard/admin/pros' : `/dashboard/admin/pros?metier=${METIERS[k].slug}`,
-      label: ui.label,
-      hint: `${n} fiche${n > 1 ? 's' : ''}`,
-      Icon: ui.Icon,
-      active: kind === k,
-      prefetch: false,
-      onSelect: () => selectKind(k),
-    }
+    return { key: k, label: ui.label, court: k === 'tous' ? 'Tous' : k === 'photographer' ? 'Photo' : undefined, Icon: ui.Icon, n: count(k) }
   })
 
   const etats: Array<{ f: ProFiltre; label: string; value: number; color: string; Icon: typeof Camera }> = [
@@ -140,7 +131,7 @@ export default function ProsAdmin({ pros: initial, demo, errors, initialKind }: 
         }
       />
 
-      <HubTabBar tabs={tabs} label="Métiers de l’annuaire" flush />
+      <SectionTabs tabs={tabs} value={kind} onChange={selectKind} label="Métiers de l’annuaire" />
 
       {errors.length > 0 && (
         <div role="alert" style={s.err}><Warning size={15} weight="fill" /> Lecture impossible pour : {errors.join(', ')}. Recharge la page dans un instant.</div>

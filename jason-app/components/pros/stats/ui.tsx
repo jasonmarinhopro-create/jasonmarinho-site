@@ -35,16 +35,8 @@ export function Pills<T extends string>({ items, value, onChange, label }: {
       {items.map(it => {
         const on = it.key === value
         return (
-          <button key={it.key} type="button" role="tab" aria-selected={on} onClick={() => onChange(it.key)} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 999, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
-            border: on ? '1px solid var(--accent-text)' : '1px solid var(--border)',
-            background: on ? 'var(--accent-text)' : 'transparent',
-            color: on ? 'var(--bg)' : 'var(--text-2)',
-          }}>
-            {it.label}
-            {typeof it.count === 'number' && (
-              <span style={{ fontSize: 11, fontWeight: 700, padding: '0 6px', borderRadius: 999, background: on ? 'rgba(255,255,255,0.22)' : 'var(--surface-2)', color: on ? 'var(--bg)' : 'var(--text-3)' }}>{it.count}</span>
-            )}
+          <button key={it.key} type="button" role="tab" aria-selected={on} onClick={() => onChange(it.key)} className={`jm-chip${on ? ' on' : ''}`}>
+            {it.label}{typeof it.count === 'number' && <em>{it.count}</em>}
           </button>
         )
       })}

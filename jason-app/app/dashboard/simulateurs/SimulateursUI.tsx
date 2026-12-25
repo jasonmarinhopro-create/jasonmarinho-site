@@ -1,5 +1,6 @@
 'use client'
 
+import SectionTabs from '@/components/layout/SectionTabs'
 import RegulationAlert from '@/components/lcd/RegulationAlert'
 import AskQuestionCard from '@/components/chez-nous/AskQuestionCard'
 import { findRegulation, LEVEL_LABELS, COUNTRY_NOTES } from '@/lib/lcd/regulation'
@@ -869,8 +870,6 @@ export default function SimulateursUI({ logementsPrefill = [], accountStats }: P
         .jm-check span { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.4; }
         .jm-check span strong { color: var(--accent-text); }
         /* Tabs hover + focus */
-        .sim-root [role="tab"]:hover { color: var(--text); background: rgba(255,255,255,.03); }
-        .sim-root [role="tab"][aria-selected="true"] { background: var(--accent-bg); color: var(--accent-text); box-shadow: 0 1px 0 rgba(255,213,107,0.06) inset, 0 2px 8px rgba(255,213,107,0.10); }
       ` }} />
       <div className="sim-root">
 
@@ -894,23 +893,13 @@ export default function SimulateursUI({ logementsPrefill = [], accountStats }: P
 
         {accountStats && <ActivityOverview stats={accountStats} />}
 
-        <div style={s.tabs} role="tablist" aria-label="Simulateurs fiscaux">
-          <button onClick={() => selectTab('fiscal')} role="tab" aria-selected={tab === 'fiscal'} style={s.tab}>
-            <CurrencyEur size={15} weight="fill" /> Fiscalité
-          </button>
-          <button onClick={() => selectTab('statut')} role="tab" aria-selected={tab === 'statut'} style={s.tab}>
-            <Scales size={15} weight="fill" /> EI vs SASU
-          </button>
-          <button onClick={() => selectTab('rentabilite')} role="tab" aria-selected={tab === 'rentabilite'} style={s.tab}>
-            <ChartLineUp size={15} weight="fill" /> Rentabilité
-          </button>
-          <button onClick={() => selectTab('taxe')} role="tab" aria-selected={tab === 'taxe'} style={s.tab}>
-            <Receipt size={15} weight="fill" /> Taxe de séjour
-          </button>
-          <button onClick={() => selectTab('tva')} role="tab" aria-selected={tab === 'tva'} style={s.tab}>
-            <Percent size={15} weight="fill" /> Franchise TVA
-          </button>
-        </div>
+        <SectionTabs label="Simulateurs fiscaux" value={tab} onChange={selectTab} style={{ marginBottom: 18 }} tabs={[
+          { key: 'fiscal', label: 'Fiscalité', Icon: CurrencyEur },
+          { key: 'statut', label: 'EI vs SASU', Icon: Scales },
+          { key: 'rentabilite', label: 'Rentabilité', Icon: ChartLineUp },
+          { key: 'taxe', label: 'Taxe de séjour', Icon: Receipt },
+          { key: 'tva', label: 'Franchise TVA', Icon: Percent },
+        ]} />
 
         <div style={s.bodyCard} role="tabpanel">
           {/* key={tab} force le remount → trigger l'anim fadeIn pour un crossfade subtil */}
@@ -954,23 +943,6 @@ const s: Record<string, React.CSSProperties> = {
   heroDesc: {
     fontSize: '14px', lineHeight: 1.7, color: 'var(--text-2)',
     maxWidth: '600px', margin: 0,
-  },
-  tabs: {
-    display: 'flex', gap: '8px', padding: '6px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: '14px', marginBottom: 'clamp(18px, 2.5vw, 24px)',
-    flexWrap: 'wrap' as const,
-  },
-  tab: {
-    display: 'inline-flex', alignItems: 'center', gap: '8px',
-    padding: '11px 18px', fontSize: '13px', fontWeight: 500,
-    color: 'var(--text-2)', background: 'transparent',
-    border: 'none', borderRadius: '10px', cursor: 'pointer',
-    fontFamily: 'inherit',
-    transition: 'all .18s cubic-bezier(.4,0,.2,1)',
-  },
-  tabActive: {
-    background: 'var(--accent-bg)', color: 'var(--accent-text)',
   },
   body: { minHeight: '200px' },
   bodyCard: {

@@ -8,7 +8,7 @@ import FinancesTabBar from './FinancesTabBar'
 export default function FinancesLayout({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <Suspense fallback={<div style={{ height: 66 }} />}>
+      <Suspense fallback={null}>
         <FinancesTabBar />
       </Suspense>
       {children}
