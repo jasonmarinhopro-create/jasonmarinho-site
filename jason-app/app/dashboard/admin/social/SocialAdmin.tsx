@@ -152,6 +152,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   const [tab, setTab] = useState<SpaceTab>('stats')
   const voix = usePrises(space === 'youtube')
   useEffect(() => { if (space) setTab(spaceTabs(space)[0][0]) }, [space])
+  const { confirm, dialog } = useConfirm()
   const openSpace = (sp: Space | null) => router.push(sp ? `/dashboard/admin/social?reseau=${sp}` : '/dashboard/admin/social')
   const spaceNets = space ? SPACES[space].networks : []
   // Écrire un post à la main : replié par défaut, le community manager publie tout seul
@@ -377,7 +378,10 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
     return result
   }
 
-  function disconnect(accountId: string) {
+  async function disconnect(accountId: string) {
+    // Une déconnexion par erreur arrête les publications du réseau (LinkedIn, 25/12/2026)
+    const nom = accounts.find(a => a.id === accountId)?.display_name ?? 'ce compte'
+    if (!await confirm({ title: `Déconnecter ${nom} ?`, message: 'Plus rien ne partira sur ce réseau tant que tu ne l’auras pas reconnecté.', confirmLabel: 'Déconnecter', danger: true })) return
     startTransition(async () => {
       await disconnectSocialAccount(accountId)
       router.refresh()
@@ -394,6 +398,7 @@ export default function SocialAdmin({ accounts, posts, cadence, comments, cmRepo
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'var(--font-outfit), sans-serif' }}>
       <InlineStyle css={NAV_CSS} />
+      {dialog}
 
       {(metaConnected || linkedinConnected || threadsConnected || pinterestConnected) && (
         <div style={s.banner('var(--accent-text)', 'var(--accent-bg)')}>{pinterestConnected ? 'Compte Pinterest connecté.' : threadsConnected ? 'Compte Threads connecté.' : linkedinConnected ? 'Page LinkedIn Guidhôte connectée.' : 'Compte Meta connecté.'}</div>
