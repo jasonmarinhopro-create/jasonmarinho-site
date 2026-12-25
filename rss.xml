@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</title>
+      <link>https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Un voyageur demande de partir plus tard ? 6 règles pour dire oui ou non, caler le ménage, fixer un supplément et garder un check-in suivant serein.</description>
+      <category>Expérience</category>
+    </item>
     <item>
       <title>Domiciliation à Paris : une adresse à Paris et une CFE au plus bas pour ta conciergerie</title>
       <link>https://guidhote.fr/blog/domiciliation-entreprise-paris-cfe</link>
@@ -398,14 +406,6 @@
       <pubDate>Mon, 14 Sep 2026 08:00:00 GMT</pubDate>
       <description>Ramonage, assurance, bois sec, règlement voyageur : 7 règles concrètes pour autoriser cheminée ou poêle à bois en LCD sans risque cet hiver.</description>
       <category>Réglementation</category>
-    </item>
-    <item>
-      <title>Panne courant, eau ou internet en LCD : 7 réflexes pour gérer une coupure pendant un séjour sans avis négatif</title>
-      <link>https://guidhote.fr/blog/panne-courant-eau-internet-lcd-7-reflexes-coupure-sejour</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/panne-courant-eau-internet-lcd-7-reflexes-coupure-sejour</guid>
-      <pubDate>Fri, 11 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Coupure de courant, box en panne, fuite ou chauffe-eau en panne pendant un séjour : 7 réflexes pour protéger ton voyageur, ton logement et tes avis.</description>
-      <category>Expérience</category>
     </item>
   </channel>
 </rss>
