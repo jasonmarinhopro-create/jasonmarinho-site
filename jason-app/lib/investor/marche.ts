@@ -10,6 +10,17 @@ import type { Marche } from './calcul'
 
 type Ligne = [insee: string, nom: string, petit: number | null, grand: number | null, maison: number | null, prix: number | null, pop: number]
 const LIGNES = communes as unknown as Ligne[]
+// Paris, Lyon et Marseille n'existent que par arrondissement dans les fichiers :
+// ville entière = moyenne des arrondissements, pondérée par leur population.
+for (const [code, nom] of [['75056', 'Paris'], ['69123', 'Lyon'], ['13055', 'Marseille']]) {
+  const a = LIGNES.filter(l => VILLE_MERE(l[0]) === code && l[0] !== code)
+  const pop = a.reduce((t, l) => t + l[6], 0)
+  const moy = (i: 2 | 3 | 4 | 5, d: number) => {
+    const x = a.filter(l => l[i] !== null), p = x.reduce((t, l) => t + l[6], 0)
+    return p ? Math.round(x.reduce((t, l) => t + l[i]! * l[6], 0) / p * d) / d : null
+  }
+  if (a.length) LIGNES.push([code, nom, moy(2, 10), moy(3, 10), moy(4, 10), moy(5, 1), pop])
+}
 const PAR_CODE = new Map(LIGNES.map(l => [l[0], l]))
 type Taille = { prix: number[]; nuits?: number[] }
 const VILLES = nuits.villes as unknown as Record<string, { nom: string; source: string; date: string; t: Record<string, Taille> }>
@@ -57,8 +68,18 @@ export function marcheDe(insee: string | null | undefined, chambres: number): Ma
 /** Le même logement ailleurs : villes où un prix à la nuit est connu */
 const AILLEURS = ['69123', '33063', '64102', '17300', '31555', '84007', '34172', '44109']
 export function ailleurs(insee: string | null, chambres: number) {
-  return AILLEURS.filter(c => c !== (insee ? VILLE_MERE(insee) : ''))
-    .map(c => ({ c, m: marcheDe(c === '69123' ? '69381' : c, chambres) }))
-    .flatMap(({ c, m }) => m?.nuit ? [{ insee: c, nom: c === '69123' ? 'Lyon' : m.nom, prix: m.nuit.prix, nuits: m.nuits[1], an: m.nuit.prix * m.nuits[1], achatM2: c === '69123' ? null : m.prixM2, releve: m.nuit.releve }] : [])
+  return AILLEURS.filter(c => c !== (insee ? VILLE_MERE(insee) : '')).map(c => marcheDe(c, chambres))
+    .flatMap(m => m?.nuit ? [{ insee: m.insee, nom: m.nom, prix: m.nuit.prix, nuits: m.nuits[1], an: m.nuit.prix * m.nuits[1], achatM2: m.prixM2, releve: m.nuit.releve }] : [])
     .slice(0, 4).sort((a, z) => z.an - a.an)
+}
+
+/** Une commune pour studio, 1, 2 et 3 chambres (comparateur) */
+export function marchesDe(insee: string): Marche[] | null {
+  const m = [0, 1, 2, 3].map(k => marcheDe(insee, k))
+  return m.every(x => x !== null) ? m as Marche[] : null
+}
+/** Toutes les villes où prix à la nuit et prix d'achat sont connus */
+export function villesComparables(): Marche[][] {
+  return [...new Set([...Object.keys(VILLES), ...Object.values(REPERES_2024)])].map(marchesDe)
+    .filter((m): m is Marche[] => !!m && m[1].prixM2 !== null && m.every(x => x.nuit))
 }

@@ -27,6 +27,9 @@ const PATH_TITLES: Record<string, string> = {
   '/dashboard/audit-gbp/import-url': 'Import URL',
   '/dashboard/audit-gbp/import-csv': 'Audit Express',
   '/dashboard/outils': 'Outils & calculs',
+  '/dashboard/investir/estimateur': 'Estimer un bien',
+  '/dashboard/investir/comparateur': 'Comparer les villes',
+  '/dashboard/investir/simulateurs': 'Rentabilité & fiscalité',
   '/dashboard/reservations': 'Mes réservations',
   // Note : /dashboard/calendrier affiche "Calendrier" par defaut, mais quand
   // ?view=list dans l'URL le titre reste "Calendrier" (la tab bar interieure

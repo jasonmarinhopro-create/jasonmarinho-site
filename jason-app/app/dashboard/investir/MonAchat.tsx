@@ -14,30 +14,25 @@ import { FORM_CSS } from '@/components/mf/form-css'
 import { HH_CSS } from '../hub-css'
 import { findRegulation, LEVEL_LABELS } from '@/lib/lcd/regulation'
 import { budget, ecartPrix, financer, ONGLETS, revenus, verifier, type Bien, type EtatPoint, type Marche, type Onglet, type Points, type Scenario, type Situation } from '@/lib/investor/calcul'
+import type { BienEtMarche } from '@/lib/investor/charger'
 import { noterHypotheses, noterPoints, viserBien } from '@/lib/investor/achat-actions'
+import { cent, eur, mille, signe, villeSeule } from '@/lib/investor/formats'
 import { ACHAT_CSS } from './achat-css'
 import { FenetreBien, FenetreDonnees, FenetreHote, FenetreSituation, FenetreSources } from './Fenetres'
 
-export interface BienEtMarche { bien: Bien; marche: Marche | null; ailleurs: Array<{ insee: string; nom: string; prix: number; nuits: number; an: number; achatM2: number | null; releve: boolean }> }
 type Ouvert = 'situation' | 'bien' | 'nouveau' | 'donnees' | 'sources' | 'hote' | null
 
-const eur = (n: number) => `${Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\s]/g, '\u00a0')}\u00a0€`
-const mille = (n: number) => eur(Math.round(n / 1000) * 1000)
-/** Loyers d'une année, à la centaine : le même arrondi dans tous les onglets */
-const cent = (n: number) => eur(Math.round(n / 100) * 100)
-const signe = (n: number) => `${n > 0 ? '+\u00a0' : n < 0 ? '-\u00a0' : ''}${eur(Math.abs(n))}`
-const villeSeule = (n: string) => n.replace(/ \d+er? Arrondissement$/, '')
 const TEXTES: Record<Onglet, { t: string; h: string; I: typeof Coins }> = {
   projet: { t: 'Projet', h: 'Où tu en es', I: Compass }, budget: { t: 'Budget', h: 'Le prix que tu peux chercher', I: PiggyBank },
   biens: { t: 'Biens', h: 'Les logements que tu étudies', I: ListMagnifyingGlass }, revenus: { t: 'Revenus', h: 'Ce qu’un bien peut rapporter', I: Coins },
 }
 
-const Lab = ({ t, lien }: { t: string; lien?: boolean }) => <span className="hh-lab"><span>{t}</span>{lien && <span className="hh-go"><ArrowRight size={14} weight="bold" /></span>}</span>
-const Carte = ({ t, onClick, s2, i = 0, children }: { t: string; onClick: () => void; s2?: boolean; i?: number; children: ReactNode }) =>
+export const Lab = ({ t, lien }: { t: string; lien?: boolean }) => <span className="hh-lab"><span>{t}</span>{lien && <span className="hh-go"><ArrowRight size={14} weight="bold" /></span>}</span>
+export const Carte = ({ t, onClick, s2, i = 0, children }: { t: string; onClick: () => void; s2?: boolean; i?: number; children: ReactNode }) =>
   <button type="button" className={`hh-c hh-link${s2 ? ' s2' : ''}`} style={{ ['--i' as string]: i }} onClick={onClick}><Lab t={t} lien />{children}</button>
-const Bloc = ({ t, s4, i = 0, children }: { t: string; s4?: boolean; i?: number; children: ReactNode }) =>
+export const Bloc = ({ t, s4, i = 0, children }: { t: string; s4?: boolean; i?: number; children: ReactNode }) =>
   <section className={`hh-c ${s4 ? 's4' : 's2'}`} style={{ ['--i' as string]: i }}><Lab t={t} />{children}</section>
-function Hero({ titre, texte, bouton, onClick, r2, children }: { titre: ReactNode; texte: ReactNode; bouton?: string; onClick?: () => void; r2?: boolean; children?: ReactNode }) {
+export function Hero({ titre, texte, bouton, onClick, r2, children }: { titre: ReactNode; texte: ReactNode; bouton?: string; onClick?: () => void; r2?: boolean; children?: ReactNode }) {
   return <section className={`hh-c hh-hero s2${r2 ? ' r2' : ''}`}><div className="hh-hero-top"><h1 className="hh-h1" style={{ marginTop: 0 }}>{titre}</h1><p className="hh-lead">{texte}</p></div>{children}{bouton && <button type="button" className="hh-cta y" onClick={onClick}>{bouton} <ArrowRight size={16} weight="bold" /></button>}</section>
 }
 

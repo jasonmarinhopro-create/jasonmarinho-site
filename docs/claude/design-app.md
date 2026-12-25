@@ -78,7 +78,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | **Mes finances** (4 onglets) | Refonte du 25/12/2026 (`espace-hote.md`, « Mes finances : ce qu'il te reste vraiment ») : Mon argent (cascade `.mf-ca`, mois `.mf-mo`), Journal, Mes nuits (échelle `.mf-pz`), Mon année ; le reste replié dans `Depliable` : styles `mf-` (`components/mf`), grand chiffre + 12 mois + bande de repères pour un haut bien rempli sur ordinateur |
 | **Mes logements** (liste et fiche) | Fait le 25/12/2026 (même note) : dessin du logement, 14 prochaines nuits, « Sa fiche » en lignes, formulaire à droite ou sous la ligne sur téléphone. **Dessin de maison retiré le 25/12/2026** (Jason : « inutile, ça prend trop de place pour rien ») : à la place, nuits louées et week-ends libres sur 30 jours, argent des séjours à venir (`trenteNuits`) |
 | **Outils** (accueil des outils) | Fait le 25/12/2026 (même note) : la question d'abord, la réponse tout de suite. Reste : l'intérieur des simulateurs, calculateurs et affiches |
-| **Mon achat** (`/dashboard/investir`) | Fait le 25/12/2026 (`espace-hote.md`, « Espace investisseur ») : 4 onglets, carte verte = verdict du bien. Estimateur et comparateur : ancien style |
+| **Mon achat** (`/dashboard/investir`) | Fait le 25/12/2026 (`espace-hote.md`, « Espace investisseur ») : 4 onglets, carte verte = verdict du bien. Estimer un bien, Comparer les villes et Rentabilité & fiscalité refaites dans le même style |
 | **Partenaires & outils** (`/dashboard/entre-hotes/ecosysteme`) | Fait le 25/12/2026 (`espace-hote.md`, « Partenaires & outils, un seul conseil ») : carte verte des besoins, question et conseil côte à côte (styles `pt-`), bas replié |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 

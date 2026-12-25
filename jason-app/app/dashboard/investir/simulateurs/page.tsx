@@ -1,16 +1,13 @@
 import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
-import InvestirSimulateurs from './InvestirSimulateurs'
+import { chargerAchat } from '@/lib/investor/charger'
+import ApresImpot from './ApresImpot'
 
-export const metadata = { title: 'Rentabilité et fiscalité, Espace investisseur' }
+export const metadata = { title: 'Rentabilité et fiscalité, Guidhôte' }
 export const dynamic = 'force-dynamic'
 
-export default async function InvestirSimulateursPage() {
+export default async function Page() {
   const profile = await getProfile()
   if (!profile?.userId) redirect('/auth/login')
-  return (
-    <div style={{ padding: 'var(--dash-page-px)', width: '100%' }}>
-      <InvestirSimulateurs />
-    </div>
-  )
+  return <ApresImpot {...await chargerAchat(profile.userId)} />
 }

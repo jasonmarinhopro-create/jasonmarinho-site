@@ -140,7 +140,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 
 ## Espace investisseur : « Mon achat » (refonte du 25/12/2026)
 
-- **`/dashboard/investir`** (`MonAchat.tsx`, `Fenetres.tsx`, `achat-css.ts`) : quatre onglets sur une seule page (`?onglet=`), Projet (verdict du bien visé), Budget, Biens (comparaison et quatre points avant une offre), Revenus (12 mois, hypothèses, ce qu'il reste, plan B longue durée, autres villes). Maquette : https://claude.ai/artifact/9tpx62yJ6FJt2vQ3nXvqJs. `estimateur`, `comparateur` et la fiche PDF restent au menu, avec les repères 2024 (chiffres parfois différents de « Mon achat »).
+- **`/dashboard/investir`** (`MonAchat.tsx`, `Fenetres.tsx`, `achat-css.ts`) : quatre onglets sur une seule page (`?onglet=`), Projet (verdict du bien visé), Budget, Biens (comparaison et quatre points avant une offre), Revenus (12 mois, hypothèses, ce qu'il reste, plan B longue durée, autres villes). Maquette : https://claude.ai/artifact/9tpx62yJ6FJt2vQ3nXvqJs.
 - **Jason a refusé** tout dessin ou icône de maison ou d'immeuble pour les biens (« très très moche ») : prix, mensualité, effort et jauge à la place.
 - **Mots interdits** : éligible, accordé, score, dossier validé, meilleur taux. Toujours « estimation », « la banque décide ».
 - **Calculs** : `lib/investor/calcul.ts` (pur, testé). Scénarios de nuits : prudent = médiane, moyen = moyenne, bon = 3e quartile. Prix à la nuit ménage compris, donc ménage retiré. Charges absentes : le dire, ne rien inventer.
@@ -148,6 +148,10 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 - **Données** : migration 245, `investor_situation` (RLS, jamais lue par l'admin, effacée après 12 mois sans visite par la tâche `purge-investisseur`) et colonnes ajoutées à `investor_projects`. Aucune pièce stockée, bouton « Tout effacer ». Pas de rappel par e-mail avant l'effacement : à décider par Jason.
 - **Passage en hôte** : `devenirLogement` crée le logement, relie `logement_id` et efface la situation sauf choix contraire. La mensualité est à noter à la main dans Mes finances.
 - **Piège** : changer l'adresse avec `window.history.replaceState` pendant une action serveur annule son rafraîchissement (Next 14) ; `aller()` appelle la méthode d'origine du navigateur.
+- **Les trois autres pages du menu (25/12/2026)**, mêmes calculs et mêmes repères que « Mon achat » (`Cadre.tsx`, `lib/investor/charger.ts`), France seulement (les autres pays restent dans les simulateurs hôte) :
+  - `estimateur` (« Estimer un bien ») : choisit un bien, montre ce que lira la banque, télécharge le prévisionnel (`lib/investor/pdf.ts`, 2 pages, testé). Jamais de revenus, de crédits ni d'épargne dans le PDF ; l'apport seulement si la personne le laisse affiché ; le nom n'est pas enregistré. L'ancien `lib/lcd/previsionnel-pdf.ts` ne sert plus que côté hôte.
+  - `comparateur` (« Comparer les villes ») : le même logement au prix moyen de 33 villes, plus toute commune ajoutée (`lib/investor/comparer.ts`) ; dans le budget d'abord, puis ce qu'il reste par mois. Paris, Lyon et Marseille entières = moyenne des arrondissements pondérée par la population.
+  - `simulateurs` (« Rentabilité & fiscalité ») : après impôt, micro-BIC contre réel (`lib/investor/impot.ts`), rendement, « Et si… ». Applique le plafond d'amortissement voté le 18/12/2026 (1,5 %, 5 000 €) : **à revoir dès la décision du Conseil constitutionnel (2026-919 DC) et la publication de la loi** (texte à l'écran « serait limitée », `AMORT`). Terrain 20 %, travaux et meubles sur 10 ans : repères, dits à l'écran.
 - **Lot 2 (pas commencé, après l'avis d'un avocat)** : dossier pour la banque, PDF, suivi des demandes de prêt.
 
 ## Réglementation dans les estimations (investisseur + hôte)

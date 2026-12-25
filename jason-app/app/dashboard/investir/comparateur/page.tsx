@@ -1,27 +1,17 @@
 import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
-import { CompareurMesVilles } from '@/app/dashboard/simulateurs/SimulateursUI'
-import HubHero, { HeroEm } from '@/components/dashboard/HubHero'
-import { MapPin } from '@phosphor-icons/react/dist/ssr'
+import { chargerAchat } from '@/lib/investor/charger'
+import { marchesDe, villesComparables } from '@/lib/investor/marche'
+import Villes from './Villes'
 
-export const metadata = { title: 'Comparer les villes, Espace investisseur' }
+export const metadata = { title: 'Comparer les villes, Guidhôte' }
 export const dynamic = 'force-dynamic'
 
-// Comparateur de villes dans l'espace investisseur (détaché). Réutilise le
-// composant de la partie hôte, sans logements préfilés : l'investisseur
-// compare des villes où il envisage d'acheter.
-export default async function InvestirComparateurPage() {
+export default async function Page() {
   const profile = await getProfile()
   if (!profile?.userId) redirect('/auth/login')
-  return (
-    <div className="sim-root" style={{ padding: 'var(--dash-page-px)', width: '100%' }}>
-      <HubHero
-        eyebrowIcon={<MapPin size={14} weight="fill" />}
-        eyebrow="Espace investisseur · Comparer les villes"
-        title={<>Où acheter <HeroEm>pour louer</HeroEm> ?</>}
-        desc="Mets jusqu’à 4 villes côte à côte : prix moyen par nuit, taux d’occupation, revenu estimé et réglementation. La meilleure valeur de chaque ligne ressort en vert."
-      />
-      <CompareurMesVilles logements={[]} hideHeader />
-    </div>
-  )
+  const { situation, biens, indisponible } = await chargerAchat(profile.userId)
+  const vise = (biens.find(b => b.bien.vise) ?? biens[0])?.bien
+  const mienne = vise?.code_insee ? marchesDe(vise.code_insee) : null
+  return <Villes villes={villesComparables()} mienne={mienne?.[0].prixM2 ? mienne : null} situation={situation} tailleDepart={vise ? Math.min(3, vise.chambres) : 1} indisponible={indisponible} />
 }

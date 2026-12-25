@@ -14,7 +14,7 @@ export const ACHAT_CSS = `
 .mf .iv-b{font:300 36px/1.05 var(--font-fraunces),serif;margin-top:14px;letter-spacing:-.02em;white-space:nowrap;color:var(--text)}
 .mf .iv-n{font-size:14px;line-height:1.5;color:var(--text-2);margin:9px 0 0}.mf .iv-p{font-size:13px;line-height:1.45;color:var(--text-3);margin:10px 0 0}
 .iv-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:15px;color:var(--text)}
-.iv-r:first-child,.hh-lab+.iv-r{border-top:0}.hh-lab+.iv-r{margin-top:8px}.iv-r>span:first-child{min-width:0}.iv-r b.m{font:400 19px var(--font-fraunces),serif;white-space:nowrap}.iv-r.t b.m{font-size:27px}
+.iv-r:first-child,.hh-lab+.iv-r{border-top:0}.hh-lab+.iv-r{margin-top:8px}.iv-r>span:first-child{min-width:0}.iv-r b.m{flex:none;font:400 19px var(--font-fraunces),serif;white-space:nowrap}.iv-r.t b.m{font-size:27px}
 .iv-r small{display:block;font-size:13px;line-height:1.4;color:var(--text-3)}
 .iv-tag{flex:none;font-size:13px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--tile-bg);color:var(--text-2);white-space:nowrap}
 .iv-tag.y{background:rgba(255,213,107,.4);color:#5E4600}.iv-tag.v{background:var(--accent-bg);color:var(--accent-text)}
@@ -25,6 +25,7 @@ export const ACHAT_CSS = `
 .iv-bi .l span{font-size:13.5px;color:var(--text-3);min-width:0}.iv-bi .l span:last-child{white-space:nowrap}
 .iv-j{display:block;position:relative;height:7px;border-radius:9px;background:var(--line-soft);margin-top:11px}.iv-j i{display:block;height:100%;border-radius:9px;background:#2E7A66}.iv-j i.y{background:#D9A100}
 .iv-j.r::after{content:"";position:absolute;left:70%;top:-4px;width:2px;height:15px;background:var(--text)}
+.iv-j.m::after{content:"";position:absolute;left:50%;top:-4px;width:2px;height:15px;background:var(--text)}
 [data-theme="dark"] .iv-j i,[data-theme="amoled"] .iv-j i{background:#6FC3A9}[data-theme="dark"] .iv-j i.y,[data-theme="amoled"] .iv-j i.y{background:#FFD56B}
 .iv-v{padding:10px 0}.iv-v>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}.iv-v b{font-weight:500}.iv-v.on b{font-weight:700}.iv-v i.m{font:400 19px var(--font-fraunces),serif;white-space:nowrap}
 .iv-v small{font-size:13px;color:var(--text-3)}.iv-v:not(.on) .iv-j i{opacity:.45}

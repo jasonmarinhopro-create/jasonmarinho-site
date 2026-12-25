@@ -6,8 +6,8 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createLogement } from '@/app/dashboard/logements/actions'
-import { chercherCommunes, marcheDe, type CommuneTrouvee } from './marche'
-import type { Bien, Points, Situation } from './calcul'
+import { chercherCommunes, marcheDe, marchesDe, type CommuneTrouvee } from './marche'
+import type { Bien, Marche, Points, Situation } from './calcul'
 
 type Res = { error?: string; id?: string }
 const PAGE = '/dashboard/investir'
@@ -27,6 +27,11 @@ const ent = (v: unknown, max: number, min = 0): number | null => {
 export async function trouverCommune(q: string): Promise<CommuneTrouvee[]> {
   const { id } = await moi()
   return id ? chercherCommunes(String(q).slice(0, 60)) : []
+}
+
+export async function marchesCommune(insee: string): Promise<Marche[] | null> {
+  const { id } = await moi()
+  return id ? marchesDe(String(insee).slice(0, 5)) : null
 }
 
 export async function enregistrerSituation(s: Situation): Promise<Res> {
