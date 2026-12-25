@@ -25,23 +25,7 @@ export async function setGroupMembership(groupId: string, status: 'joined' | 'di
     if (error) return { error: error.message }
   }
 
-  revalidatePath('/dashboard/communaute')
-  return { success: true }
-}
-
-export async function restoreAllDismissed() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié' }
-
-  const { error } = await supabase
-    .from('user_community_memberships')
-    .delete()
-    .eq('user_id', user.id)
-    .eq('status', 'dismissed')
-
-  if (error) return { error: error.message }
-  revalidatePath('/dashboard/communaute')
+  revalidatePath('/dashboard/visibilite', 'layout')
   return { success: true }
 }
 
@@ -82,26 +66,10 @@ export async function saveFacebookPost(input: {
       .select('id')
       .single()
     if (error) return { error: error.message }
-    revalidatePath('/dashboard/communaute')
+    revalidatePath('/dashboard/visibilite', 'layout')
     return { success: true, postId: data?.id ?? null }
   }
 
-  revalidatePath('/dashboard/communaute')
-  return { success: true }
-}
-
-export async function deleteFacebookPost(postId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié' }
-
-  const { error } = await supabase
-    .from('user_facebook_posts')
-    .delete()
-    .eq('id', postId)
-    .eq('user_id', user.id)
-
-  if (error) return { error: error.message }
-  revalidatePath('/dashboard/communaute')
+  revalidatePath('/dashboard/visibilite', 'layout')
   return { success: true }
 }

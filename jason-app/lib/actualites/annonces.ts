@@ -15,7 +15,7 @@ export const ANNONCES: Annonce[] = [
   { id: 'messages', titre: 'Messages déjà écrits', texte: 'Arrivée, départ, remerciement : le bon message t’attend le bon jour.', lien: 'Voir mes messages', href: '/dashboard/gabarits' },
   { id: 'calcul', titre: 'Impôts, prix, rentabilité', texte: 'Les simulateurs font le calcul avec tes propres chiffres.', lien: 'Faire un calcul', href: '/dashboard/outils' },
   { id: 'photo', titre: 'Photographe demandé', texte: 'De belles photos changent une annonce. Trouve quelqu’un près de chez toi.', lien: 'Faire ma demande', href: `${PRO}photographe` },
-  { id: 'google', titre: 'Ta fiche Google au contrôle', texte: 'Un audit gratuit pour voir ce qui manque à ta fiche.', lien: 'Lancer l’audit', href: '/dashboard/visibilite/google' },
+  { id: 'google', titre: 'Une fiche Google, ou pas ?', texte: 'Tous les logements n’y ont pas droit. Vérifie le tien en un geste.', lien: 'Vérifier', href: '/dashboard/visibilite/google' },
   { id: 'formations', titre: 'Cours pour hôtes', texte: 'Prix, annonce, avis, impôts : des leçons courtes, à ton rythme.', lien: 'Voir les formations', href: '/dashboard/apprendre/formations' },
   { id: 'verifier', titre: 'Voyageur inconnu\u00a0?', texte: 'Fais une vérification avant d’accepter la réservation.', lien: 'Vérifier un voyageur', href: '/dashboard/securite' },
   { id: 'driing', titre: 'Louer sans commission', texte: 'Driing est une plateforme de réservation en direct. J’en suis co-fondateur.', lien: 'Découvrir Driing', href: 'https://guidhote.fr/blog/driing-plateforme-vacances-sans-commissions' },

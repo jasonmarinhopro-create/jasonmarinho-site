@@ -34,7 +34,7 @@ export default async function AuditResultsPage({ params }: PageProps) {
 
   if (error || !session) notFound()
   if (!session.completed_at) {
-    redirect('/dashboard/audit-gbp')
+    redirect('/dashboard/visibilite/google')
   }
 
   const answers = (session.answers ?? {}) as Record<string, AnswerValue>
@@ -48,8 +48,8 @@ export default async function AuditResultsPage({ params }: PageProps) {
       <div style={s.page}>
 
         {/* Retour */}
-        <Link href="/dashboard/audit-gbp" style={s.back}>
-          <ArrowLeft size={14} weight="bold" /> Retour à l'audit
+        <Link href="/dashboard/visibilite/google" style={s.back}>
+          <ArrowLeft size={14} weight="bold" /> Retour à Google
         </Link>
 
         {/* Score global */}
@@ -158,14 +158,11 @@ export default async function AuditResultsPage({ params }: PageProps) {
           </Link>
         </div>
 
-        {/* Refaire l'audit */}
+        {/* Reprendre sa fiche */}
         <div style={s.redoBlock}>
-          <Link href="/dashboard/audit-gbp" style={s.redoLink}>
-            Refaire un audit dans 3 mois
+          <Link href="/dashboard/visibilite/google" style={s.redoLink}>
+            Vérifier ma fiche, un point à la fois
           </Link>
-          <span style={s.redoNote}>
-            Idéal pour mesurer tes progrès. On garde un historique.
-          </span>
         </div>
 
       </div>

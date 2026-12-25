@@ -133,7 +133,7 @@ const navGroups: Array<{ label: string | null; items: NavItemDef[] }> = [
     items: [
       // Trouver des voyageurs : groupes Facebook + fiche Google.
       {
-        href: '/dashboard/visibilite/facebook', label: 'Trouver des voyageurs', icon: Megaphone,
+        href: '/dashboard/visibilite', label: 'Trouver des voyageurs', icon: Megaphone,
         activeMatch: ['/dashboard/visibilite', '/dashboard/communaute', '/dashboard/audit-gbp'],
       },
       // Point « du neuf » tant qu'une formation de moins de 45 jours n'a pas été vue.

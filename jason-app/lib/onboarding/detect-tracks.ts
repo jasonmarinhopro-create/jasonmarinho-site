@@ -101,7 +101,8 @@ export function buildTracksState(flags: OnboardingAutoFlags, input: Omit<DetectI
       if (step.detect === 'auto') {
         if (auto[step.key]) doneSteps.add(step.key)
       } else {
-        if (manualSet.has(step.key)) doneSteps.add(step.key)
+        // gbp_audit est devenue manuelle (25/12/2026) : les anciens audits comptent encore
+        if (manualSet.has(step.key) || auto[step.key]) doneSteps.add(step.key)
       }
     })
     return {

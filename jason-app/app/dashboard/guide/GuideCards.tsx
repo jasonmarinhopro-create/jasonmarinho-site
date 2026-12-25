@@ -775,8 +775,8 @@ const APP_LINKS: Record<string, AppLink[]> = {
   'conciergerie-prospection':[F('creer-conciergerie-lcd', 'Créer sa conciergerie')],
   'direct-contrat':          [O('/dashboard/contrats', 'Contrats & paiements')],
   'direct-paiement':         [O('/dashboard/contrats', 'Loyer et caution en ligne')],
-  'direct-visibilite':       [O('/dashboard/visibilite/facebook', 'Publier dans les groupes Facebook'), F('annonce-directe', 'Réservation directe'), F('reseaux-sociaux-lcd', 'Réseaux sociaux')],
-  'direct-seo-local':        [O('/dashboard/visibilite/google', 'Auditer ma fiche Google'), F('google-my-business-lcd', 'Google Business Profile')],
+  'direct-visibilite':       [O('/dashboard/visibilite', 'Remplir mes nuits libres'), F('annonce-directe', 'Réservation directe'), F('reseaux-sociaux-lcd', 'Réseaux sociaux')],
+  'direct-seo-local':        [O('/dashboard/visibilite/google', 'Ai-je droit à une fiche Google ?'), F('google-my-business-lcd', 'Google Business Profile')],
   'direct-site-propre':      [O('/dashboard/entre-hotes/ecosysteme', 'Outils de site direct'), F('annonce-directe', 'Réservation directe')],
   'direct-fidelisation':     [O('/dashboard/voyageurs', 'Mes voyageurs')],
 }

@@ -1,32 +1,46 @@
 ---
 title: "Trouver des voyageurs en direct"
-excerpt: "Publier dans les groupes Facebook et améliorer ta fiche Google, sans commission."
+excerpt: "Tes nuits libres, un message déjà écrit, et une petite chose à faire à la fois."
 order: 1
-relatedPages: [/dashboard/visibilite/facebook, /dashboard/visibilite/google]
-updatedAt: "2026-09-27"
+relatedPages: [/dashboard/visibilite, /dashboard/visibilite/facebook, /dashboard/visibilite/google]
+updatedAt: "2026-12-25"
 ---
 
-## Pourquoi en direct
+## Cette semaine
 
-Une réservation directe ne paie pas de commission de plateforme, et le voyageur satisfait revient chez toi. Le menu **Trouver des voyageurs** regroupe deux leviers gratuits.
+L'onglet **Cette semaine** montre les quatre prochaines semaines de ton logement. En jaune, les nuits à remplir. Touche d'autres nuits claires pour changer.
 
-## Groupes Facebook
+L'app te propose ensuite trois petites choses au plus : écrire à un ancien voyageur, puis publier dans un ou deux groupes.
 
-L'onglet **Groupes Facebook** liste des groupes de location de vacances où publier, par région.
+1. Touche le bouton jaune : ton message est déjà écrit avec le logement, les dates, le prix et ton lien. Tu peux tout modifier
+2. Copie-le, puis colle-le dans le groupe ou dans ta messagerie. **Rien ne part de l'app**
+3. Reviens et réponds **Oui, c'est fait** : l'app te propose la suite
 
-1. **Rejoins** les groupes de ta région
-2. **Copie** le post prêt à l'emploi. **Personnaliser** permet de choisir le logement, le titre et le texte, et de garder tes versions
-3. **Publie** dans chaque groupe, avec ton lien de réservation
+Tes nuits libres viennent de ton calendrier Airbnb ou Booking s'il est relié, et de tes réservations. Sans calendrier relié, tu choisis toi-même l'arrivée et le départ.
 
-## Fiche Google
+## Où les voyageurs réservent
 
-Quand quelqu'un cherche « gîte » ou « location » avec le nom de ta ville, Google affiche des fiches d'établissement. L'onglet **Fiche Google** t'aide à y apparaître :
+Trois possibilités : ta page **Driing** (réservation en direct, sans commission, je suis co-fondateur), ton propre lien, ou un simple message privé. Tu peux commencer sans aucun lien.
 
-- **Audit express** : colle le lien Google Maps de ta fiche, l'app récupère ses informations et te donne un score en 30 secondes
-- **Questionnaire** : pour aller plus loin, point par point
-- **Plan d'action** : les améliorations à faire, dans l'ordre
+## Groupes
 
-Refais l'audit après tes changements : ta carte « Ton dernier score » montre la progression.
+L'onglet **Groupes** te propose des groupes Facebook où des voyageurs cherchent, ceux de ta région d'abord. Rejoins-en un, publie, puis laisse-le respirer une semaine. Change de texte à chaque groupe : Facebook peut limiter un compte qui se répète.
+
+Si ton logement a un numéro d'enregistrement, il est obligatoire dans chaque annonce. Note-le sur la fiche du logement et l'app l'ajoute au message.
+
+## Anciens voyageurs
+
+Seuls ceux qui sont venus **en direct** sont proposés, jamais ceux d'Airbnb ou de Booking. Écris seulement à quelqu'un qui savait que tu pourrais lui réécrire. Chaque message lui permet de refuser les suivants. S'il refuse, touche **Ne plus me proposer**.
+
+## Google
+
+Google ne donne pas de fiche d'établissement pour une maison ou un appartement loué entier. Pour des chambres d'hôtes où tu accueilles sur place, ou le bureau d'une conciergerie, c'est possible : Google décide au moment de la validation.
+
+Si tu as une fiche, colle son lien Google Maps : l'app te donne **un seul point à corriger à la fois**. Tes anciens résultats restent en bas de la page.
+
+## Ce qui marche chez toi
+
+Après une réservation en direct, l'app te demande comment le voyageur t'a trouvé. Une touche suffit, et tu vois peu à peu ce qui t'amène du monde.
 
 ## Ensuite, le contrat
 

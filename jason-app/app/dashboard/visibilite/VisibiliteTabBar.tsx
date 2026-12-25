@@ -1,14 +1,10 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { FacebookLogo, GoogleLogo } from '@phosphor-icons/react/dist/ssr'
+import { CalendarCheck, MagnifyingGlass, UsersThree } from '@phosphor-icons/react/dist/ssr'
 import HubTabBar from '@/components/layout/HubTabBar'
 
-// Hub « Trouver des voyageurs » (sept. 2026) : les leviers pour remplir le
-// calendrier en direct, sans commission. Avant, les groupes Facebook étaient
-// rangés dans « Entre Hôtes » (communauté d'hôtes) et l'audit Google dans
-// « Outils & calculs », alors que les deux servent à attirer des voyageurs.
-// Style commun des onglets (HubTabBar, 23/11/2026).
+// Trouver des voyageurs : trois onglets (25/12/2026, maquette validée par Jason).
 export default function VisibiliteTabBar() {
   const pathname = usePathname() ?? ''
   const on = (href: string) => pathname === href || pathname.startsWith(href + '/')
@@ -16,8 +12,9 @@ export default function VisibiliteTabBar() {
     <HubTabBar
       label="Onglets Trouver des voyageurs"
       tabs={[
-        { href: '/dashboard/visibilite/facebook', label: 'Groupes Facebook', hint: 'Publier là où les voyageurs cherchent', Icon: FacebookLogo, active: on('/dashboard/visibilite/facebook') },
-        { href: '/dashboard/visibilite/google', label: 'Fiche Google', hint: 'Être trouvé sur Google et Maps', Icon: GoogleLogo, active: on('/dashboard/visibilite/google') },
+        { href: '/dashboard/visibilite', label: 'Cette semaine', hint: 'Les nuits à remplir et ton message', Icon: CalendarCheck, active: pathname === '/dashboard/visibilite' },
+        { href: '/dashboard/visibilite/facebook', label: 'Groupes', hint: 'Publier là où des voyageurs cherchent', Icon: UsersThree, active: on('/dashboard/visibilite/facebook') },
+        { href: '/dashboard/visibilite/google', label: 'Google', hint: 'As-tu droit à une fiche Google ?', Icon: MagnifyingGlass, active: on('/dashboard/visibilite/google') },
       ]}
     />
   )

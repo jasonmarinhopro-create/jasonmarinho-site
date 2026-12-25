@@ -26,6 +26,13 @@ export function changelogFor(hideFormations: boolean | null | undefined): Change
 export const CHANGELOG: ChangelogEntry[] = [
   // ─── Décembre 2026 ─────────────────────────────────────────────
   {
+    id: 'trouver-voyageurs-dec-2026',
+    date: '2026-12-25',
+    tag: 'amélioration',
+    title: 'Trouver des voyageurs : une petite chose à la fois',
+    description: 'Tes nuits libres s\'affichent sur quatre semaines, et ton message s\'écrit tout seul avec les dates, ton logement et ton lien. Tu le copies, tu le publies dans un groupe ou tu l\'envoies à un ancien voyageur venu en direct, puis l\'app te propose la suite.',
+  },
+  {
     id: 'finances-logements-outils-dec-2026',
     date: '2026-12-25',
     tag: 'amélioration',
