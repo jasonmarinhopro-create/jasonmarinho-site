@@ -111,6 +111,11 @@ export default function CalendrierView({
   const [month, setMonth] = useState(Number(today.slice(5, 7)) - 1)
   const [selected, setSelected] = useState(today)
   const [range, setRange] = useState<{ start: string; end: string } | null>(null)
+  /** Doigt : premier jour choisi, on attend que l'hôte touche le dernier */
+  const [pick, setPick] = useState<string | null>(null)
+  const pickRef = useRef(pick)
+  pickRef.current = pick
+  const [dragging, setDragging] = useState(false)
   // Planning : une ligne par logement. Proposé dès 2 logements, affiché d'office
   // à partir de 5 ; jamais quand un seul logement est affiché.
   const beaucoup = logementOptions.length >= BEAUCOUP
@@ -334,7 +339,7 @@ export default function CalendrierView({
 
   // ── Ouvrir un jour, un séjour, le formulaire ──────────────────────────────
   const goTo = (d: string) => { setYear(Number(d.slice(0, 4))); setMonth(Number(d.slice(5, 7)) - 1) }
-  const show = useCallback((v: View) => { setError(null); setView(v); setSheet(true); panel.current?.scrollTo({ top: 0 }) }, [])
+  const show = useCallback((v: View) => { setError(null); setPick(null); setView(v); setSheet(true); panel.current?.scrollTo({ top: 0 }) }, [])
   const openDay = useCallback((d: string) => { setSelected(d); setRange(null); show({ t: 'day' }) }, [show])
   const openStay = useCallback((key: string, d?: string) => { if (d) setSelected(d); setRange(null); show({ t: 'stay', key }) }, [show])
   const openForm = useCallback((init: FormInit, opts: { range?: boolean; editing?: CalEvent } = {}) => {
@@ -346,10 +351,23 @@ export default function CalendrierView({
     setSelected(start); setRange({ start, end })
     openForm({ cat: 'sejour', start, end }, { range: true })
   }, [openForm])
-  const backToDay = () => { setRange(null); setError(null); setView({ t: 'day' }) }
+  const backToDay = () => { setRange(null); setPick(null); setError(null); setView({ t: 'day' }) }
   const closeSheet = () => { setSheet(false); backToDay() }
 
-  // ── Choisir plusieurs jours : glisser à la souris, appui long au doigt ────
+  const startPick = useCallback((d: string) => { setSheet(false); setView({ t: 'day' }); setSelected(d); setRange({ start: d, end: d }); setPick(d) }, [])
+  const stopPick = () => { setPick(null); setRange(null) }
+  /** Jour touché pendant le choix : le deuxième jour ouvre le formulaire rempli */
+  const pickDay = useCallback((d: string) => {
+    const a = pickRef.current
+    if (!a) return false
+    if (a === d) openForm({ cat: 'sejour', start: d })
+    else openRange(a, d)
+    return true
+  }, [openForm, openRange])
+
+  // ── Choisir plusieurs jours ───────────────────────────────────────────────
+  // Souris : glisser. Doigt : appui long puis glisser (la page défile près des
+  // bords), ou appui long, lâcher, puis toucher le dernier jour (25/12/2026).
   const justDragged = useRef(false)
   useEffect(() => {
     const root = grid.current
@@ -371,36 +389,64 @@ export default function CalendrierView({
     }
     const up = () => { if (!m) return; const { a, b } = m; m = null; if (a !== b) finish(a, b) }
 
-    let t: { x: number; y: number; a: string; b: string; drag: boolean; timer: number } | null = null
-    const drop = () => { if (t) window.clearTimeout(t.timer); t = null }
+    let t: { x: number; y: number; px: number; py: number; a: string; b: string; drag: boolean; moved: boolean; timer: number; raf: number } | null = null
+    const drop = () => { if (t) { window.clearTimeout(t.timer); cancelAnimationFrame(t.raf); if (t.drag) setDragging(false) } t = null }
+    const follow = () => {
+      if (!t) return
+      const d = dateAt(t.px, t.py)
+      if (d && d !== t.b) { t.b = d; paint(t.a, d) }
+    }
+    const HAUT = 170, BAS = 190
+    let ajout = 0
+    const edge = () => {
+      if (!t?.drag) return
+      const bas = t.py - (window.innerHeight - BAS), haut = HAUT - t.py
+      const v = t.moved ? (bas > 0 ? 1.5 + bas / 40 : haut > 0 ? -1.5 - haut / 40 : 0) : 0
+      if (v) {
+        const avant = window.scrollY
+        window.scrollBy({ top: v, behavior: 'instant' }); follow()
+        // Bas de la page : le mois suivant s'ajoute tout seul
+        if (v > 0 && window.scrollY - avant < 1 && Date.now() - ajout > 700) { ajout = Date.now(); setPhoneMonths(n => n + 1) }
+      }
+      t.raf = requestAnimationFrame(edge)
+    }
     const tStart = (e: TouchEvent) => {
+      if (t?.drag) setRange(null)
       drop()
       if (e.touches.length !== 1) return
       const p = e.touches[0]
-      const a = dateAt(p.clientX, p.clientY)
-      if (!a) return
-      t = { x: p.clientX, y: p.clientY, a, b: a, drag: false, timer: window.setTimeout(() => {
+      const d = dateAt(p.clientX, p.clientY)
+      if (!d) return
+      t = { x: p.clientX, y: p.clientY, px: p.clientX, py: p.clientY, a: pickRef.current ?? d, b: d, drag: false, moved: false, raf: 0, timer: window.setTimeout(() => {
         if (!t) return
         t.drag = true
         try { navigator.vibrate?.(8) } catch { /* sans vibreur */ }
-        paint(a, a)
-      }, 300) }
+        setDragging(true); paint(t.a, t.b)
+        t.raf = requestAnimationFrame(edge)
+      }, 280) }
     }
     const tMove = (e: TouchEvent) => {
       if (!t) return
       const p = e.touches[0]
-      if (!t.drag) { if (Math.abs(p.clientX - t.x) > 8 || Math.abs(p.clientY - t.y) > 8) drop(); return }
+      const loin = Math.hypot(p.clientX - t.x, p.clientY - t.y)
+      if (!t.drag) { if (loin > 14) drop(); return }
       e.preventDefault()
-      const d = dateAt(p.clientX, p.clientY)
-      if (d && d !== t.b) { t.b = d; paint(t.a, d) }
+      t.px = p.clientX; t.py = p.clientY
+      if (loin > 14) t.moved = true
+      if (t.moved) follow()
     }
     const tEnd = (e: TouchEvent) => {
       if (!t) return
       const { a, b, drag } = t
       drop()
-      if (drag) { e.preventDefault(); finish(a, b) }
+      if (!drag) return
+      e.preventDefault()
+      if (a !== b) finish(a, b)
+      else startPick(a)
     }
-    const tCancel = () => { if (t?.drag) setRange(null); drop() }
+    const tCancel = () => { if (t?.drag) { const a = pickRef.current; setRange(a ? { start: a, end: a } : null) } drop() }
+    // La page défile avant l'appui long : ce n'était pas un choix de dates
+    const scrolled = () => { if (t && !t.drag) drop() }
     // Appui long sur Android : pas de menu du navigateur par-dessus la sélection
     const ctx = (e: Event) => { if (t) e.preventDefault() }
 
@@ -412,6 +458,7 @@ export default function CalendrierView({
     root.addEventListener('touchend', tEnd, { passive: false })
     root.addEventListener('touchcancel', tCancel)
     root.addEventListener('contextmenu', ctx)
+    window.addEventListener('scroll', scrolled, { passive: true })
     return () => {
       drop()
       root.removeEventListener('mousedown', down)
@@ -422,16 +469,18 @@ export default function CalendrierView({
       root.removeEventListener('touchend', tEnd)
       root.removeEventListener('touchcancel', tCancel)
       root.removeEventListener('contextmenu', ctx)
+      window.removeEventListener('scroll', scrolled)
     }
-  }, [mode, openRange])
+  }, [mode, openRange, startPick])
 
-  const onDay = useCallback((d: string) => { if (!justDragged.current) openDay(d) }, [openDay])
+  const onDay = useCallback((d: string) => { if (!justDragged.current && !pickDay(d)) openDay(d) }, [openDay, pickDay])
   const onBar = useCallback((it: GridItem, e: React.MouseEvent) => {
     if (justDragged.current) return
     const under = document.elementsFromPoint(e.clientX, e.clientY).map(el => (el as HTMLElement).dataset?.date).find(Boolean)
+    if (under && pickDay(under)) return
     if ('day' in it.open) openDay(it.open.day)
     else openStay(it.open.stay, under ?? it.start)
-  }, [openDay, openStay])
+  }, [openDay, openStay, pickDay])
 
   // ── Enregistrements ───────────────────────────────────────────────────────
   function onTodo(s: Stay, key: string) { setCheck(s.id, [key], true) }
@@ -562,7 +611,7 @@ export default function CalendrierView({
   }
 
   const setMonths = (n: 1 | 2) => { setMonthsShown(n); save('jm-cal-months', String(n)) }
-  const changeMode = (m: Mode) => { setPicked(m); save('cal-view-mode', m) }
+  const changeMode = (m: Mode) => { setPicked(m); stopPick(); save('cal-view-mode', m) }
   const step = (n: number) => { const d = addMonths(year, month, n); setYear(d.y); setMonth(d.m) }
   const hideConnect = () => { setConnectHidden(true); save(connectKey, '1') }
   const openConnect = () => { setMenu(null); setRange(null); show({ t: 'connect' }) }
@@ -636,14 +685,19 @@ export default function CalendrierView({
         <button type="button" className="jc-cta g" onClick={() => add()}><Plus size={14} weight="bold" />Ajouter</button>
       </PanelHead>
       {error && <p className="jc-err" role="alert" style={{ padding: '12px 20px 0' }}>{error}</p>}
-      <DayBody {...data} date={selected} stays={stays} slots={slots} events={shownEvents} next={nextMoves(stays, selected)} onAdd={add}
+      <DayBody {...data} date={selected} stays={stays} slots={slots} events={shownEvents} next={nextMoves(stays, selected)} onAdd={add} onPick={phone && mode === 'month' ? () => startPick(selected) : undefined}
         onEdit={e => openForm({ cat: catToDisplay(e.category) as FormCat, start: e.date, end: e.end_date ?? e.date, title: e.title, t0: e.start_time ?? '', t1: e.end_time ?? '', logementId: e.logement_id ?? (e.category === 'menage' ? logementOptions.find(l => normNom(e.title) === `ménage · ${normNom(l.nom)}`)?.id : undefined) ?? '', desc: e.description ?? '' }, { editing: e })}
         onDelete={removeEvent} empty={showConnect && phone === false && !sheet ? connect : undefined} />
     </>
   }
 
+  const planToday = <button type="button" className="jc-chip" onClick={() => { setPlanFrom(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>
+  const toggleSearch = () => { setShowSearch(v => !v); if (showSearch) setSearch('') }
+  const jourMois = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const nuits = range ? Math.round((Date.parse(range.end) - Date.parse(range.start)) / 86_400_000) : 0
+
   const iconBtn = (id: NonNullable<typeof menu>, label: string, icon: React.ReactNode, tour?: string) => (
-    <button type="button" className={`jc-rb${menu === id || (id === 'more' && menu === 'share') ? ' on' : ''}`} title={label} aria-label={label} aria-expanded={menu === id} data-tour={tour} onClick={() => setMenu(menu === id ? null : id)}>{icon}</button>
+    <button type="button" className={`jc-rb${id === 'more' ? '' : ' jc-pc'}${menu === id || (id === 'more' && (menu === 'share' || (phone && menu))) ? ' on' : ''}`} title={label} aria-label={label} aria-expanded={menu === id} data-tour={tour} onClick={() => setMenu(menu === id ? null : id)}>{icon}</button>
   )
 
   return (
@@ -653,7 +707,7 @@ export default function CalendrierView({
       <div className="jc-card">
         <div className="jc-main">
           <div className={`jc-tb${canPlan ? ' p3' : ''}`} ref={tools}>
-            {mode === 'list' ? <h2 data-tour="calendrier-monthnav" style={{ padding: '7px 0' }}>À venir</h2> : mode === 'planning' ? <div className="jc-nav" data-tour="calendrier-monthnav" style={{ display: 'flex', alignItems: 'center' }}>
+            {mode === 'list' ? <h2 className="jc-nav" data-tour="calendrier-monthnav" style={{ padding: '7px 0' }}>À venir</h2> : mode === 'planning' ? <div className="jc-nav" data-tour="calendrier-monthnav" style={{ display: 'flex', alignItems: 'center' }}>
               <button type="button" className="jc-rb" onClick={() => stepPlan(-1)} aria-label="Semaine précédente"><CaretLeft size={16} weight="bold" /></button>
               <h2 aria-live="polite">{planTitle}</h2>
               <button type="button" className="jc-rb" onClick={() => stepPlan(1)} aria-label="Semaine suivante"><CaretRight size={16} weight="bold" /></button>
@@ -662,7 +716,7 @@ export default function CalendrierView({
               <h2 aria-live="polite">{MONTHS_FR[month]}{monthsShown === 2 && ` et ${MONTHS_FR[second.m].toLowerCase()}`}<span className={monthsShown === 2 ? 'jc-year' : undefined}> {year}</span></h2>
               <button type="button" className="jc-rb" onClick={() => step(1)} aria-label="Mois suivant"><CaretRight size={16} weight="bold" /></button>
             </div>}
-            {mode === 'planning' && planFrom !== today && <button type="button" className="jc-chip" onClick={() => { setPlanFrom(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>}
+            {mode === 'planning' && planFrom !== today && <span className="jc-nav">{planToday}</span>}
             {elsewhere && mode === 'month' && <button type="button" className="jc-chip" onClick={() => { goTo(today); setSelected(today); setRange(null); setView({ t: 'day' }) }}>Aujourd&apos;hui</button>}
             <span className="jc-lg">{scopeChip}</span>
             <span className="jc-sp" />
@@ -676,10 +730,10 @@ export default function CalendrierView({
                 {([1, 2] as const).map(n => <button key={n} type="button" className={monthsShown === n ? 'on' : ''} aria-label={`${n} mois`} aria-pressed={monthsShown === n} onClick={() => setMonths(n)}>{n === 1 ? '1' : <>2<span className="jc-mo"> mois</span></>}</button>)}
               </div>
             )}
-            {icalFeeds.length > 0 && iconBtn('sync', 'Synchronisation', <><ArrowsClockwise size={18} style={syncing ? { animation: 'jcSpin .8s linear infinite' } : undefined} /><span className="jc-dot" style={{ position: 'absolute', right: 5, top: 5, background: '#2F9E5B' }} /></>, 'calendrier-ical')}
-            <button type="button" className={`jc-rb${showSearch ? ' on' : ''}`} title="Rechercher" aria-label="Rechercher" aria-expanded={showSearch} onClick={() => { setShowSearch(v => !v); if (showSearch) setSearch('') }}><MagnifyingGlass size={18} /></button>
+            {icalFeeds.length > 0 && iconBtn('sync', 'Synchronisation', <><ArrowsClockwise size={18} style={syncing ? { animation: 'jcSpin .8s linear infinite' } : undefined} /><span className="jc-dot" style={{ position: 'absolute', right: 5, top: 5, background: '#2F9E5B' }} /></>, phone ? undefined : 'calendrier-ical')}
+            <button type="button" className={`jc-rb jc-pc${showSearch ? ' on' : ''}`} title="Rechercher" aria-label="Rechercher" aria-expanded={showSearch} onClick={toggleSearch}><MagnifyingGlass size={18} /></button>
             {iconBtn('filter', 'Filtres', <><Funnel size={18} weight={activeFilters ? 'fill' : 'regular'} />{activeFilters > 0 && <span className="jc-badge">{activeFilters}</span>}</>)}
-            {iconBtn('more', "Plus d'actions", <DotsThree size={22} weight="bold" />, icalFeeds.length === 0 ? 'calendrier-ical' : undefined)}
+            {iconBtn('more', "Plus d'actions", <><DotsThree size={22} weight="bold" />{activeFilters > 0 && <span className="jc-badge jc-tel">{activeFilters}</span>}</>, phone || icalFeeds.length === 0 ? 'calendrier-ical' : undefined)}
 
             {menu === 'sync' && (
               <div className="jc-pop">
@@ -706,6 +760,12 @@ export default function CalendrierView({
             )}
             {menu === 'more' && (
               <div className="jc-pop" style={{ padding: 8, gap: 0 }}>
+                {/* Téléphone : ces trois outils sont ici, la barre du haut tient sur une ligne */}
+                <div className="jc-tel">
+                  <button type="button" className="jc-mi" onClick={() => { setMenu(null); toggleSearch() }}><MagnifyingGlass size={18} /><span>{showSearch ? 'Fermer la recherche' : 'Rechercher'}<small>Un voyageur, un logement</small></span></button>
+                  <button type="button" className="jc-mi" onClick={() => setMenu('filter')}><Funnel size={18} /><span>Filtrer<small>{activeFilters ? `${activeFilters} filtre${activeFilters > 1 ? 's' : ''} en place` : 'Choisir ce qui s’affiche'}</small></span></button>
+                  {icalFeeds.length > 0 && <button type="button" className="jc-mi" onClick={() => setMenu('sync')}><ArrowsClockwise size={18} /><span>Synchroniser<small>{icalFeeds.length} calendrier{icalFeeds.length > 1 ? 's' : ''} connecté{icalFeeds.length > 1 ? 's' : ''}</small></span></button>}
+                </div>
                 <button type="button" className="jc-mi" onClick={openConnect}><LinkSimple size={18} /><span>Connecter un calendrier<small>Airbnb, Booking, Vrbo</small></span></button>
                 <button type="button" className="jc-mi" onClick={() => { setQuick(''); setMenu(null) }}><Lightning size={18} /><span>Saisie rapide<small>Écris « RDV plombier vendredi 14h »</small></span></button>
                 <button type="button" className="jc-mi" onClick={() => setMenu('share')}><Share size={18} /><span>Partager mon calendrier<small>Google Agenda, Apple, Outlook</small></span></button>
@@ -751,6 +811,7 @@ export default function CalendrierView({
                   <button type="button" className="jc-rb" onClick={() => stepPlan(-1)} aria-label="Semaine précédente"><CaretLeft size={16} weight="bold" /></button>
                   {planTitle}
                   <button type="button" className="jc-rb" onClick={() => stepPlan(1)} aria-label="Semaine suivante"><CaretRight size={16} weight="bold" /></button>
+                  {planFrom !== today && planToday}
                 </div>
                 <PlanningView
                   from={planFrom} days={planDays} today={today} selected={view.t === 'form' ? null : selected} q={q} logements={logementOptions} stays={stays} slots={slots}
@@ -773,6 +834,12 @@ export default function CalendrierView({
           </div>
         </div>
 
+        {(pick || dragging) && range && (
+          <div className="jc-pick" role="status">
+            <span>{pick && !dragging ? <><b>{jourMois(pick)}</b>Touche le dernier jour</> : nuits ? <><b>{jourMois(range.start)} au {jourMois(range.end)}</b>{nuits} nuit{nuits > 1 ? 's' : ''}</> : <><b>{jourMois(range.start)}</b>Glisse jusqu&apos;au dernier jour</>}</span>
+            {pick && !dragging && <button type="button" onClick={stopPick} aria-label="Annuler le choix des dates"><X size={16} weight="bold" /></button>}
+          </div>
+        )}
         <div className={`jc-veil${sheet ? ' open' : ''}`} onClick={closeSheet} />
         <aside ref={panel} className={`jc-pn${sheet ? ' open' : ''}`} aria-label="Détail du jour">{body}</aside>
       </div>

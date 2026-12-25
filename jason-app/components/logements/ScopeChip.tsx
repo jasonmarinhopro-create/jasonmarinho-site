@@ -42,7 +42,7 @@ export default function ScopeChip({ choices, activeId, onGreen }: { choices: Arr
   return (
     <span className={`lg-chip${nom ? '' : ' all'}${onGreen ? ' gr' : ''}${pending ? ' wait' : ''}`}>
       <InlineStyle css={CSS} />
-      <House size={14} weight={nom ? 'fill' : 'regular'} aria-hidden /><span className="lg-n">{nom ?? 'Tous les logements'}</span><CaretDown size={11} weight="bold" aria-hidden />
+      <House size={14} weight={nom ? 'fill' : 'regular'} aria-hidden /><span className="lg-n">{nom ?? <>Tous<span className="lg-l"> les logements</span></>}</span><CaretDown size={11} weight="bold" aria-hidden />
       {long ? <button type="button" aria-haspopup="dialog" aria-label={`Logement affiché : ${nom ?? 'tous les logements'}. Changer`} onClick={() => setOpen(true)} /> : <select value={nom ? current : 'all'} onChange={e => void pick(e.target.value)} aria-label="Logement affiché">
         <option value="all">Tous les logements</option>
         {choices.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}

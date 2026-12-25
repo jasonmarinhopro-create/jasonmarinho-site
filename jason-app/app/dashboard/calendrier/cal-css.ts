@@ -94,7 +94,7 @@ export const CAL_CSS = `
 .jc-bar.past.c-booking{background:color-mix(in srgb,var(--c-booking) 55%,var(--panel-bg));color:var(--text)}
 .jc-bar.todo{padding-right:18px}.jc-bar.todo::after{content:"";position:absolute;right:6px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#FFD56B;box-shadow:0 0 0 2px rgba(0,38,31,.35)}
 .jc-ghost .jc-bar{opacity:.3;pointer-events:none;color:var(--text)}
-.jc-more,.jc-dow-s{display:none}
+.jc-more,.jc-dow-s,.jc-tel,.jc-pick{display:none}
 /* panneau du jour */
 .jc-pn{flex:none;border-left:1px solid var(--line-soft);display:flex;flex-direction:column;min-width:0}
 .jc-hdr{display:flex;gap:10px;align-items:center;width:100%;padding:10px 0;border:none;background:none;color:inherit;text-align:left;font-size:14px;line-height:1.35;cursor:pointer}
@@ -135,8 +135,11 @@ export const CAL_CSS = `
 @media (max-width:900px){
  .jc-root{--bt:26px;--lh:19px;--bh:16px;--cg:3px}
  .jc-main{padding:12px 10px 16px}
- .jc-nav,.jc-n12{display:none !important}
- .jc-lg{flex:0 0 100%;order:-1;display:flex;margin-bottom:4px}
+ .jc-nav,.jc-n12,.jc-pc,.jc-tb .jc-sp{display:none !important}
+ .jc-tb{flex-wrap:nowrap}.jc-lg{flex:1 1 0;min-width:0;display:flex}.jc-lg .lg-l{display:none}.jc-tb .jc-seg{margin-left:auto}.jc-tb .jc-seg button{padding:8px 10px}
+ .jc-tb .jc-rb{width:40px;height:40px;margin-right:-6px}.jc-tel{display:block}.jc-badge.jc-tel{display:flex}
+ .jc-pick{display:flex;align-items:center;gap:10px;position:fixed;z-index:97;left:50%;transform:translateX(-50%);bottom:calc(var(--jm-tabbar-h,0px) + 34px);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 20px;border-radius:22px;background:#00261F;color:rgba(255,255,255,.85);font-size:13.5px;line-height:1.35;text-align:center;box-shadow:0 12px 30px -8px rgba(0,30,20,.55);pointer-events:none}
+ .jc-pick b{display:block;font:400 18px/1.25 var(--font-fraunces),serif;color:#FFD56B}.jc-pick button{pointer-events:auto;width:40px;height:40px;margin-right:-10px;border:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
  .jc-months{gap:20px;margin-top:0}.jc-mo h3{display:block}.jc-mo .jc-dow{display:none}
  .jc-wk{min-height:88px}
  .jc-cell{padding:5px;border-radius:10px;font-size:12.5px}.jc-cell.sel{padding:4px}.jc-cell.now b{flex:none;width:22px;height:22px;margin:-2px 0 0 -3px}
@@ -152,6 +155,7 @@ export const CAL_CSS = `
  .jc-close{display:inline-flex}
  .jc-veil.open{display:block;position:fixed;inset:0;z-index:98;background:rgba(0,20,15,.5)}
 }
+@media (max-width:374px){.jc-tb{gap:3px}.jc-lg .lg-chip{padding:7px 10px}.jc-lg .lg-chip svg:first-of-type{display:none}.jc-tb .jc-seg button{padding:8px 7px}}
 @keyframes jcUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes jcSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.jc-pn{animation:none !important}.jc-cell{transition:none}}

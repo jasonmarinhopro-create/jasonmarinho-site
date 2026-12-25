@@ -94,13 +94,15 @@ export interface PanelData {
 
 const sameLogement = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
 
-export function DayBody({ date, stays, slots, events, next, onAdd, onEdit, onDelete, empty, ...p }: PanelData & {
+export function DayBody({ date, stays, slots, events, next, onAdd, onPick, onEdit, onDelete, empty, ...p }: PanelData & {
   date: string
   stays: Stay[]
   slots: MenageSlot[]
   events: CalEvent[]
   next: NextMove[]
   onAdd: (cat: FormCat) => void
+  /** Téléphone : choisir le dernier jour en le touchant sur le calendrier */
+  onPick?: () => void
   onEdit: (e: CalEvent) => void
   onDelete: (e: CalEvent) => void
   /** Compte neuf : présentation de la connexion au lieu de « Rien de prévu » */
@@ -171,6 +173,7 @@ export function DayBody({ date, stays, slots, events, next, onAdd, onEdit, onDel
               <button key={k} type="button" className="jc-chip" onClick={() => onAdd(k)}><Plus size={12} weight="bold" />{l}</button>
             ))}
           </div>
+          {onPick && <button type="button" className="jc-lnk" style={{ marginTop: 8, minHeight: 44 }} onClick={onPick}>Choisir plusieurs jours</button>}
         </div>
       )}
       {next.length > 0 && (

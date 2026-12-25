@@ -309,6 +309,9 @@ Retours de Jason (captures iPhone) : « je ne peux toujours pas sélectionner pl
 
 ## Calendrier et Mes réservations, refonte du 23/12/2026
 
+- **Choisir plusieurs jours au doigt** (25/12/2026, Jason : « difficile de prendre plusieurs dates avec mon doigt ») : appui long puis glisser (la page défile près des bords et ajoute les mois), ou appui long, lâcher, puis toucher le dernier jour ; aussi « Choisir plusieurs jours » dans la fiche d'un jour vide. Une bulle dit les dates et les nuits, le formulaire s'ouvre rempli. Le doigt peut trembler de 14 px avant la fin de l'appui.
+- **Barre du haut sur téléphone : une seule ligne** (même jour) : logement (« Tous »), Mois / Liste / Planning, « … ». Recherche, filtres et synchronisation sont dans « … ». Ne rien y ajouter.
+
 Remplace les notes précédentes sur le bandeau vert, la légende, la liste « À traiter », le popover de séjour et les cartes de réservation.
 
 **Ce que Jason veut sur le Calendrier** (page « beaucoup travaillée », ne pas la refaire sans maquette) : le calendrier prend tout l'écran, aucun gros bloc au-dessus, rien d'écrit deux fois, pas de légende « Direct, Airbnb, Booking », panneau de droite **toujours présent** sur ordinateur avec « Ajouter » en haut à droite, sélection de plusieurs jours en glissant (souris) ou par appui long (doigt), encart « Tes séjours s'affichent tout seuls » qu'on peut fermer (`jm:cal:connect-hidden:v1`).
