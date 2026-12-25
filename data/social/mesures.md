@@ -4,21 +4,22 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-25 16:48 UTC.
+Mis à jour le 2026-12-25 17:11 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : 35.6 vus, 3.1 réactions, 0 visites
-- carrousel (7) : 11 vus, 3 réactions, 0 visites
+- carrousel (8) : 10.3 vus, 2.9 réactions, 0 visites
 - photo (5) : 15.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 0 | 0 | 0 | 0 | 0 | ? | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
-| 2026-12-18 (récent) | carrousel | wifi-fetes-connexion | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
+| 2026-12-18 | carrousel | wifi-fetes-connexion | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
 | 2026-12-13 | reel | megeve-saison-ski | 106 | 2 | 0 | 0 | 0 | 1.9 | 0 | Ton logement est à Megève ? La saison de ski commence. |
@@ -44,15 +45,16 @@ Posts de plus de 7 jours, en moyenne :
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : ? vus, 0 réactions, 1.8 visites
-- carrousel (7) : ? vus, 0.6 réactions, 0.9 visites
+- carrousel (8) : ? vus, 0.5 réactions, 0.9 visites
 - photo (5) : ? vus, 0 réactions, 2.4 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | ? | 0 | 1 | ? | ? | ? | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | ? | 1 | 0 | ? | ? | ? | 1 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | ? | 0 | 0 | ? | ? | ? | 2 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
-| 2026-12-18 (récent) | carrousel | wifi-fetes-connexion | ? | 0 | 0 | ? | ? | ? | 1 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
+| 2026-12-18 | carrousel | wifi-fetes-connexion | ? | 0 | 0 | ? | ? | ? | 1 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | ? | 0 | 0 | ? | ? | ? | 3 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | ? | 0 | 0 | ? | ? | ? | 1 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
 | 2026-12-13 | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 1 | Ton logement est à Megève ? La saison de ski commence. |
@@ -81,7 +83,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 (récent) | texte | (sans nom) | ? | 0 | 0 | ? | ? | ? | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
+| 2026-12-25 (récent) | texte | (sans nom) | 1 | 0 | 0 | ? | 0 | 0 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
 | 2026-12-24 (récent) | photo | threads-test-du-chauffage | 15 | 0 | 0 | ? | 0 | 0 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
@@ -111,20 +113,21 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
-| 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
+| 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
 - instagram · autres liens (bio, liens suivis) : 162
-- facebook · autres liens (bio, liens suivis) : 109
+- facebook · autres liens (bio, liens suivis) : 110
 - instagram · messages privés : 87
 - facebook · groupes : 39
-- facebook · posts : 36
+- facebook · posts : 38
 - facebook · messages privés : 7
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
