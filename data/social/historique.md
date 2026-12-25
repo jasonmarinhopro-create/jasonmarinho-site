@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 4 (nouveaux 1, réponses en attente d'envoi 0, envoyées 1, ignorés 2, échecs 0).
-Mis à jour le 2026-12-25 17:11 UTC.
+Mis à jour le 2026-12-25 22:13 UTC.
 
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads pending · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »

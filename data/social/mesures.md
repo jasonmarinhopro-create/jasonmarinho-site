@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-25 17:11 UTC.
+Mis à jour le 2026-12-25 22:13 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -113,22 +113,22 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
-| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
-| 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
-| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+| 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 162
-- facebook · autres liens (bio, liens suivis) : 110
-- instagram · messages privés : 87
+- instagram · autres liens (bio, liens suivis) : 153
+- facebook · autres liens (bio, liens suivis) : 108
+- instagram · messages privés : 85
 - facebook · groupes : 39
 - facebook · posts : 38
-- facebook · messages privés : 7
+- facebook · messages privés : 5
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
 - threads · autres liens (bio, liens suivis) : 2
