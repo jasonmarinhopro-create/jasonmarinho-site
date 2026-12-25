@@ -353,3 +353,9 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - **Ce qui se tape dans un message** se garde dans la fiche du logement (`lib/messages/champs.ts`, `garderInfoLogement`), jamais par-dessus une info déjà écrite. L'envoi est bloqué tant qu'il manque une info.
 - **Éditeur** : contentEditable, les variables sont des `mark[data-v]` non modifiables ; toucher un mot vert replace le curseur après lui (sinon la frappe est bloquée).
 - **Mes voyageurs** : un clic ouvre directement la fiche (plus de panneau à droite) ; « Repères » est devenu « Ses infos ».
+
+## Choisir et supprimer un logement (25/12/2026)
+
+- **Pastille du logement** (`ScopeChip`) : ouvre toujours la feuille `LogementSheet` (plus la liste du système, qui couvrait la page sur iPhone), avec l'adresse, « Gérer mes logements » et « Ajouter ». Recherche à partir de 8 logements.
+- **« Ma semaine » au téléphone** : le nom du logement est au-dessus de sa ligne, jamais à côté (un nom long passait sous les cases).
+- **Supprimer** : un seul passage, `useSupprimerLogement` (corbeille de « Mes logements » et bas de la fiche). Contrats, séjours et revenus gardés (`on delete set null`) ; messages épinglés et publications Facebook du logement effacés ; calendriers débranchés. Un nom déjà vu dans un séjour ou un contrat reste dans le sélecteur.

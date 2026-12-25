@@ -144,7 +144,7 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 .hh-gantt{margin-top:14px;display:grid;grid-template-columns:130px repeat(7,minmax(0,1fr));row-gap:8px;font-size:12px}
 .hh-gh{text-align:center;color:var(--text-3);padding-bottom:4px;text-transform:lowercase}.hh-gh b{display:block;font-family:var(--font-fraunces),serif;font-weight:400;font-size:16px;color:var(--text)}
 .hh-gh.on{color:var(--accent-text);font-weight:600}.hh-gh.on b{color:var(--accent-text)}
-.hh-glog{display:flex;align-items:center;font-weight:600;font-size:12.5px;padding-right:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hh-glog{align-self:center;font-weight:600;font-size:12.5px;padding-right:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hh-lane{grid-column:2 / span 7;position:relative;height:38px;border-radius:10px;
  background:repeating-linear-gradient(90deg,var(--tile-bg) 0 calc(100% / 7 - 4px),transparent calc(100% / 7 - 4px) calc(100% / 7))}
 .hh-todayline{position:absolute;top:-4px;height:calc(100% + 8px);width:2px;background:#FFD56B;border-radius:2px;z-index:1}
@@ -184,7 +184,8 @@ a.hh-c:hover .hh-go,.hh-link:hover .hh-go{background:var(--accent-text);color:va
 @media (max-width:700px){
  .hh-hero{padding:22px;min-height:0}.hh-h1{font-size:34px}
  .hh-hstats b{font-size:22px}.hh-hstats a{padding:12px 10px}.hh-hstats small,.hh-hstats i{font-size:11px}
- .hh-gantt{grid-template-columns:78px repeat(7,minmax(0,1fr))}.hh-glog{font-size:11px}.hh-stay-t{display:none}
+ .hh-gantt{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}.hh-gantt>div:first-child{display:none}
+ .hh-glog{grid-column:1 / -1;font-size:13px;padding:8px 0 0}.hh-lane{grid-column:1 / -1}.hh-stay-t{display:none}
  .hh-finw{grid-template-columns:minmax(0,1fr)}.hh-cols{gap:4px;height:120px}.hh-col > span{font-size:9.5px}
  .hh-course{flex-direction:column;align-items:flex-start}.hh-thumb{width:100%;height:110px}
  .hh-more{margin-left:0}

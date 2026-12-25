@@ -9,6 +9,7 @@
 // récents, informations, propriétaire). Chaque carte s'édite sur place ;
 // `#modifier-<carte>` ouvre directement son formulaire.
 
+import { useSupprimerLogement } from '@/components/logements/useSupprimerLogement'
 import ProprietaireInput from '@/components/logements/ProprietaireInput'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -19,7 +20,7 @@ import {
   Sparkle, ShieldCheck, Check, Copy, ArrowRight, ChatText, Car, SwimmingPool, Snowflake, Fire, WashingMachine, ForkKnife,
   Television, Tree, Chair, Plant, Wheelchair, Elevator, Campfire, Bathtub, PawPrint, Cigarette, Broom, Bed, Door, Shower,
   Ruler, Plus, Globe, FileText, Scroll, Handshake, Info, Printer, SignIn, SignOut, Tag, LinkSimple, Warning, CheckCircle,
-  Circle, TrendUp, Translate, ListChecks, Eye,
+  Circle, TrendUp, Translate, ListChecks, Eye, Trash,
 } from '@phosphor-icons/react/dist/ssr'
 import { EditableCard } from './EditableCard'
 import IcalSyncSection, { SOURCE_FG } from './IcalSyncSection'
@@ -625,6 +626,9 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
   if (l.contact_menage_nom) contacts.push({ key: 'menage', role: 'Ménage', Icon: Broom, color: 'var(--ton-rose)', name: l.contact_menage_nom, tel: l.contact_menage_tel })
   if (l.contact_urgence_nom) contacts.push({ key: 'urgence', role: 'Urgence', Icon: Warning, color: 'var(--danger)', name: l.contact_urgence_nom, tel: l.contact_urgence_tel })
   if (l.telephone) contacts.push({ key: 'logement', role: 'Logement', Icon: House, color: 'var(--accent-text)', name: 'Téléphone du logement', tel: l.telephone })
+
+  const { supprimer, busy: deleting, dialog: deleteDialog } = useSupprimerLogement()
+  const [deleteError, setDeleteError] = useState('')
 
   const typeLabel = l.type_logement ? (TYPE_LABELS[l.type_logement] ?? l.type_logement) : 'Logement'
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.adresse)}`
@@ -1627,6 +1631,15 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
         </div>
       </section>
 
+      {deleteDialog}
+      <div style={{ textAlign: 'center', padding: '6px 0' }}>
+        <button type="button" disabled={deleting} style={s.deleteBtn}
+          onClick={async () => { setDeleteError(''); const r = await supprimer({ id: l.id, nom: l.nom }, true); if (r?.error) setDeleteError(r.error) }}>
+          <Trash size={15} /> {deleting ? 'Suppression…' : 'Supprimer ce logement'}
+        </button>
+        {deleteError && <p role="alert" style={{ margin: '6px 0 0', fontSize: '14px', color: 'var(--danger)' }}>{deleteError}</p>}
+      </div>
+
       {quick && (
         <QuickSejourModal
           logementId={l.id}
@@ -1680,6 +1693,7 @@ const s: Record<string, React.CSSProperties> = {
   railLabel: { display: 'block', fontSize: '13.5px', fontWeight: 600, lineHeight: 1.3 },
   railSub: { display: 'block', fontSize: '11.5px', lineHeight: 1.3, marginTop: '1px' },
   panel: { display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 },
+  deleteBtn: { display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 16px', border: 'none', borderRadius: '999px', background: 'transparent', color: 'var(--danger)', fontSize: '14px', fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer' },
   nextBtn: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '14px 16px', borderRadius: '14px', border: '1px dashed var(--accent-border)', background: 'transparent', color: 'var(--accent-text)', cursor: 'pointer', fontFamily: 'inherit' },
   nextSmall: { display: 'block', fontSize: '12px', color: 'var(--text-3)' },
   nextLabel: { display: 'block', fontSize: '15px', fontWeight: 600, color: 'var(--text)' },

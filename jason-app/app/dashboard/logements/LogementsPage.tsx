@@ -5,7 +5,8 @@ import { useState, useTransition, useEffect, useMemo } from 'react'
 import { Plus, X, House, Trash, Warning, Check, Copy, WifiHigh, Key, Clock, Star, Leaf, MapPin, CurrencyEur, ArrowSquareOut, MagnifyingGlass, SquaresFour, Rows, ArrowRight, Car, SwimmingPool, Snowflake, Fire, WashingMachine, ForkKnife, Television, Tree, Chair, Plant, Wheelchair, Elevator, Campfire, Bathtub, PawPrint, Cigarette, CalendarCheck, IdentificationCard } from '@phosphor-icons/react/dist/ssr'
 import HubHero, { HeroEm, heroCard } from '@/components/dashboard/HubHero'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { createLogement, updateLogement, deleteLogement, type LogementData } from './actions'
+import { useSupprimerLogement } from '@/components/logements/useSupprimerLogement'
+import { createLogement, updateLogement, type LogementData } from './actions'
 import { COUNTRIES, ACTIVE_COUNTRIES, getCountry, type CountryCode } from '@/lib/countries'
 import TourTrigger from '@/components/dashboard/TourTrigger'
 import InfosPratiquesEditor from '@/components/logements/InfosPratiquesEditor'
@@ -183,7 +184,6 @@ export default function LogementsPage({ logements: initial }: Props) {
   const [modal, setModal] = useState<'create' | 'edit' | null>(null)
   const [editing, setEditing] = useState<Logement | null>(null)
   const [form, setForm] = useState<LogementData>(emptyForm())
-  const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [search, setSearch] = useState('')
@@ -410,19 +410,22 @@ export default function LogementsPage({ logements: initial }: Props) {
     })
   }
 
-  function handleDelete(id: string) {
-    startTransition(async () => {
-      const res = await deleteLogement(id)
-      if (res.error) { setError(res.error); return }
-      setLogements(prev => prev.filter(l => l.id !== id))
-      setDeleteConfirm(null)
-      // Met à jour le sélecteur de logement de la barre latérale (layout)
-      router.refresh()
-    })
+  const { supprimer, busy: deleting, dialog: deleteDialog } = useSupprimerLogement()
+  async function handleDelete(l: { id: string; nom: string }) {
+    setError('')
+    const res = await supprimer(l)
+    if (!res) return
+    if (res.error) { setError(res.error); return }
+    setLogements(prev => prev.filter(x => x.id !== l.id))
+    setSuccess(`« ${l.nom} » est supprimé.`)
+    setTimeout(() => setSuccess(''), 3000)
+    // Met à jour le sélecteur de logement de la barre latérale (layout)
+    router.refresh()
   }
 
   return (
     <div style={page}>
+      {deleteDialog}
       <style>{`
         /* Card logement : hover lift + halo accent subtil sur l icône */
         .jm-logement-card:hover {
@@ -683,23 +686,12 @@ export default function LogementsPage({ logements: initial }: Props) {
                         >
                           <CurrencyEur size={13} weight="bold" />
                         </Link>
-                        {deleteConfirm === l.id ? (
-                          <>
-                            <button onClick={(e) => { e.stopPropagation(); handleDelete(l.id) }} disabled={isPending} style={deleteConfirmBtn}>
-                              {isPending ? 'Suppression…' : 'Supprimer'}
-                            </button>
-                            <button onClick={(e) => { e.stopPropagation(); setDeleteConfirm(null) }} style={cancelBtn}>
-                              Annuler
-                            </button>
-                          </>
-                        ) : (
-                          <button
-                            onClick={(e) => { e.stopPropagation(); setDeleteConfirm(l.id) }}
-                            style={iconBtn} title="Supprimer"
+                        <button
+                            onClick={(e) => { e.stopPropagation(); void handleDelete(l) }}
+                            style={iconBtn} disabled={deleting} title="Supprimer ce logement" aria-label={`Supprimer ${l.nom}`}
                           >
                             <Trash size={13} />
                           </button>
-                        )}
                       </div>
                     </td>
                   </tr>
@@ -726,8 +718,8 @@ export default function LogementsPage({ logements: initial }: Props) {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px', padding: '10px 10px 0' }}>
                   {l.actif === false && <span style={{ ...cardCoverBadge, position: 'static', marginRight: 'auto' }}>En pause</span>}
                   <button
-                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setDeleteConfirm(l.id) }}
-                    style={iconBtn} title="Supprimer"
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); void handleDelete(l) }}
+                    style={iconBtn} disabled={deleting} title="Supprimer ce logement" aria-label={`Supprimer ${l.nom}`}
                   >
                     <Trash size={13} />
                   </button>
@@ -843,24 +835,6 @@ export default function LogementsPage({ logements: initial }: Props) {
 
                   {l.description && (
                     <p style={cardDesc}>{l.description.slice(0, 100)}{l.description.length > 100 ? '…' : ''}</p>
-                  )}
-
-                  {/* Delete confirm */}
-                  {/* Clic dans la confirmation : ne doit pas ouvrir la fiche (carte cliquable) */}
-                  {deleteConfirm === l.id && (
-                    <div style={deleteBox} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                      <p style={{ margin: '0 0 10px', fontSize: '13px', color: 'var(--text-2)' }}>
-                        Supprimer ce logement ? Cette action est irréversible.
-                      </p>
-                      <div style={{ display: 'flex', gap: '8px' }}>
-                        <button onClick={() => handleDelete(l.id)} disabled={isPending} style={deleteConfirmBtn}>
-                          {isPending ? 'Suppression…' : 'Supprimer'}
-                        </button>
-                        <button onClick={() => setDeleteConfirm(null)} style={cancelBtn}>
-                          Annuler
-                        </button>
-                      </div>
-                    </div>
                   )}
                 </div>
               </div>
@@ -1564,25 +1538,6 @@ const chip: React.CSSProperties = {
 const cardDesc: React.CSSProperties = {
   fontSize: 'var(--t-xs)', color: 'var(--text-3)', margin: 0,
   lineHeight: 'var(--lh-snug)',
-}
-
-const deleteBox: React.CSSProperties = {
-  marginTop: '8px', padding: '14px',
-  background: 'color-mix(in srgb, var(--danger) 6%, transparent)',
-  border: '1px solid color-mix(in srgb, var(--danger) 15%, transparent)',
-  borderRadius: '10px',
-}
-
-const deleteConfirmBtn: React.CSSProperties = {
-  padding: '6px 14px', borderRadius: '8px',
-  background: 'color-mix(in srgb, var(--danger) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
-  color: 'var(--danger)', fontSize: '13px', fontWeight: 500, cursor: 'pointer',
-}
-
-const cancelBtn: React.CSSProperties = {
-  padding: '6px 14px', borderRadius: '8px',
-  background: 'none', border: '1px solid var(--border)',
-  color: 'var(--text-2)', fontSize: '13px', cursor: 'pointer',
 }
 
 // Modal

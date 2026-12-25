@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath, revalidateTag } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { cookies } from 'next/headers'
 import { ACTIVE_PROPERTY_COOKIE, ALL_PROPERTIES } from '@/lib/queries/active-property'
 import { createClient } from '@/lib/supabase/server'
@@ -411,7 +412,8 @@ export async function syncLogementIcalFeeds(
   return result
 }
 
-export async function deleteLogement(id: string): Promise<{ error?: string }> {
+/** `retour` : depuis la fiche, qui n'existe plus ensuite (sinon « page introuvable » un instant). */
+export async function deleteLogement(id: string, retour = false): Promise<{ error?: string }> {
   const profile = await getProfile()
   if (!profile) return { error: 'Non authentifié.' }
 
@@ -436,6 +438,7 @@ export async function deleteLogement(id: string): Promise<{ error?: string }> {
   revalidatePath(`/dashboard/logements/${id}`)
   revalidateTag(`logements:${profile.userId}`)
   await invalidateDashboardPrefill(profile.userId)
+  if (retour) redirect('/dashboard/logements')
   return {}
 }
 

@@ -5,12 +5,12 @@
 // ouverts, puis tout par ordre alphabétique. Le menu de gauche l'affiche dans
 // son panneau, la pastille du téléphone dans une feuille (LogementSheet).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, MagnifyingGlass, SquaresFour } from '@phosphor-icons/react/dist/ssr'
+import { Check, House, MagnifyingGlass, SquaresFour } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { chercher } from '@/lib/logements/liste'
 import { loadInfos, recents, type LogementInfo } from './scope-client'
 
-export default function LogementPicker({ choices, current, onPick, onClose, focus = true }: {
+export default function LogementPicker({ choices, current, onPick, onClose, focus = true, search = true, fiche = false }: {
   choices: Array<{ id: string; nom: string }>
   /** Identifiant, ou 'all' */
   current: string
@@ -18,6 +18,10 @@ export default function LogementPicker({ choices, current, onPick, onClose, focu
   onClose: () => void
   /** Curseur dans la recherche dès l'ouverture (ordinateur) */
   focus?: boolean
+  /** Champ de recherche et « Vus récemment » (inutiles pour quelques logements) */
+  search?: boolean
+  /** Feuille : grandes lignes, avec l'adresse */
+  fiche?: boolean
 }) {
   const [q, setQ] = useState('')
   const [on, setOn] = useState(0)
@@ -33,18 +37,22 @@ export default function LogementPicker({ choices, current, onPick, onClose, focu
 
   const all = useMemo(() => choices.map(c => ({ id: c.id, nom: c.nom, proprietaire: infos.get(c.id)?.proprietaire_nom ?? null, adresse: infos.get(c.id)?.adresse ?? null })), [choices, infos])
   const found = useMemo(() => chercher(all, q), [all, q])
-  const vus = q.trim() ? [] : last.map(id => all.find(l => l.id === id)).filter((l): l is (typeof all)[number] => !!l && l.id !== current).slice(0, 3)
+  const vus = q.trim() || !search ? [] : last.map(id => all.find(l => l.id === id)).filter((l): l is (typeof all)[number] => !!l && l.id !== current).slice(0, 3)
   const rows = [...(q.trim() ? [] : [{ id: 'all', nom: 'Tous les logements', proprietaire: null }]), ...vus, ...found]
 
-  const row = (l: { id: string; nom: string; proprietaire: string | null }, i: number) => (
+  const row = (l: { id: string; nom: string; proprietaire: string | null; adresse?: string | null }, i: number) => (
     <button key={`${i}-${l.id}`} type="button" className={`lp-o${i === on ? ' at' : ''}${l.id === current ? ' cur' : ''}`} aria-current={l.id === current || undefined} onClick={() => onPick(l.id)} onMouseMove={() => setOn(i)}>
-      <i>{l.id === current ? <Check size={13} weight="bold" /> : l.id === 'all' ? <SquaresFour size={13} /> : null}</i><span>{l.nom}</span>{l.proprietaire && <small>{l.proprietaire}</small>}
+      {fiche ? <>
+        <i>{l.id === 'all' ? <SquaresFour size={18} /> : <House size={18} />}</i><span>{l.nom}{(l.proprietaire || l.adresse) && <em>{l.proprietaire || l.adresse}</em>}</span>{l.id === current && <Check size={18} weight="bold" aria-hidden />}
+      </> : <>
+        <i>{l.id === current ? <Check size={13} weight="bold" /> : l.id === 'all' ? <SquaresFour size={13} /> : null}</i><span>{l.nom}</span>{l.proprietaire && <small>{l.proprietaire}</small>}
+      </>}
     </button>
   )
   const base = rows.length - found.length
 
   return (
-    <div className="lp" onKeyDown={e => {
+    <div className={`lp${fiche ? ' fi' : ''}`} onKeyDown={e => {
       if (e.key === 'Escape') { e.stopPropagation(); onClose() }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
@@ -54,7 +62,7 @@ export default function LogementPicker({ choices, current, onPick, onClose, focu
       if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && rows[on]) { e.preventDefault(); onPick(rows[on].id) }
     }}>
       <InlineStyle css={CSS} />
-      <label className="lp-q"><MagnifyingGlass size={16} aria-hidden /><input autoFocus={focus} value={q} onChange={e => { setQ(e.target.value); setOn(0) }} placeholder="Nom, adresse, propriétaire" aria-label="Chercher un logement" autoComplete="off" /></label>
+      {search && <label className="lp-q"><MagnifyingGlass size={16} aria-hidden /><input autoFocus={focus} value={q} onChange={e => { setQ(e.target.value); setOn(0) }} placeholder="Nom, adresse, propriétaire" aria-label="Chercher un logement" autoComplete="off" /></label>}
       <div className="lp-l" ref={list}>
         {!q.trim() && row(rows[0] as { id: string; nom: string; proprietaire: null }, 0)}
         {vus.length > 0 && <><p>Vus récemment</p>{vus.map((l, i) => row(l, i + 1))}<p>Tous, de A à Z</p></>}
@@ -77,4 +85,9 @@ const CSS = `
 .lp-o i{width:14px;flex:none;display:flex}.lp-o span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lp-o small{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;color:var(--text-3)}
 @media (max-width:900px){.lp-o{padding:12px 10px;font-size:15px}.lp-l{max-height:58svh}}
+.lp.fi .lp-l{display:flex;flex-direction:column;gap:4px}
+.lp.fi .lp-o{flex:none;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:16px;font-size:16px}
+.lp.fi .lp-o.at:not(.cur){background:none}.lp.fi .lp-o:hover,.lp.fi .lp-o.cur{background:var(--accent-bg)}
+.lp.fi .lp-o i{width:40px;height:40px;align-items:center;justify-content:center;border-radius:12px;background:var(--accent-bg);color:var(--accent-text)}.lp.fi .lp-o.cur i{background:var(--panel-bg)}
+.lp.fi .lp-o em{display:block;overflow:hidden;text-overflow:ellipsis;font:400 13px/1.35 var(--font-outfit),sans-serif;color:var(--text-3)}
 `

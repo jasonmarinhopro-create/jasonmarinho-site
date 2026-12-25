@@ -42,6 +42,8 @@ Laisse les **conditions d'annulation** ou le **règlement intérieur** vides si 
 
 Renseigne la partie **propriétaire** (nom, email, téléphone, IBAN). Les contrats créés pour ce logement seront alors au nom du propriétaire, et le loyer payé par virement ira sur son compte, pas sur le tien.
 
-## Modifier ou désactiver
+## Modifier, désactiver ou supprimer
 
 Tous les champs restent modifiables. Un changement ne touche pas les contrats déjà signés : ils gardent les informations du jour de leur création. Décoche **Logement actif** pour retirer un bien des listes et des statistiques sans perdre son historique.
+
+Pour **supprimer** un logement, ouvre sa fiche et touche **Supprimer ce logement** tout en bas, ou utilise la corbeille dans **Mes logements**. Sa fiche est effacée pour de bon et ses calendriers reliés s'arrêtent. Tes contrats, tes séjours et tes revenus sont gardés.
