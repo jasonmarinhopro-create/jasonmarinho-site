@@ -23,12 +23,11 @@ describe('audit complet de la fiche Google', () => {
     const textes = QUESTIONS.map(q => `${q.label} ${q.help ?? ''} ${q.actionIfMissing}`).join(' ')
     expect(textes).not.toMatch(/messagerie|questions\/réponses|Q&A|—/i)
   })
-  it('le site annonce le bon nombre de points', () => {
+  // Questionnaire retiré de l'app le 25/12/2026 (un point à corriger à la fois)
+  it('le site ne promet plus d\'audit complet dans l\'app', () => {
     const racine = join(__dirname, '../../..')
-    for (const f of ['services/audit-gbp/index.html', 'services/index.html', 'llms.txt']) {
-      const trouves = [...readFileSync(join(racine, f), 'utf8').matchAll(/complet en (\d+) points/g)].map(m => Number(m[1]))
-      expect(trouves.length).toBeGreaterThan(0)
-      expect(trouves.every(n => n === QUESTIONS.length)).toBe(true)
+    for (const f of ['services/audit-gbp/index.html', 'services/audit-gbp/page.md', 'services/index.html', 'llms.txt']) {
+      expect(readFileSync(join(racine, f), 'utf8')).not.toMatch(/audit complet|en \d+ points/i)
     }
   })
 })

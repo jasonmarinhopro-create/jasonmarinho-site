@@ -478,7 +478,7 @@ bouton: Ouvrir mes contrats
 Le référencement local peut apporter des visiteurs gratuits et motivés, mais un site neuf met des mois à apparaître sur Google, et le travail est technique.
 
 :::erreur
-Commencer la réservation directe par un site et du référencement. Pendant des mois, personne ne le trouve. Pour démarrer, mets ton logement sur Driing (je suis co-fondateur), où les voyageurs cherchent déjà, et soigne ta fiche Google si tu y as droit. Le référencement devient utile quand tu as ton propre site et du temps à y consacrer.
+Commencer la réservation directe par un site et du référencement. Pendant des mois, personne ne le trouve. Pour démarrer, mets ton logement sur Driing (je suis co-fondateur), où les voyageurs cherchent déjà, et soigne ta fiche Google. Le référencement devient utile quand tu as ton propre site et du temps à y consacrer.
 :::
 
 ### Les 3 pages indispensables
@@ -525,8 +525,8 @@ Une page « Location de vacances à Annecy, vue sur le lac » répond à une vra
           duration: '15 min',
           content: `:::bref
 - Le bloc « locations de vacances » de Google a disparu de la recherche en Europe.
-- La fiche Google sert aux conciergeries et aux gîtes avec accueil.
-- Pour un appartement, mise sur ta page de réservation et sur les liens qui y mènent.
+- Une fiche Google est gratuite et peut t'amener du monde, mais Google peut retirer celle d'un logement loué entier.
+- Dans tous les cas, soigne ta page de réservation et les liens qui y mènent.
 :::
 
 ## Ce que Google peut t'apporter aujourd'hui
@@ -539,20 +539,22 @@ Si ton logiciel de gestion envoie déjà tes logements à Google, laisse la conn
 
 > Sources : PhocusWire, Smoobu et Hostaway, septembre 2026.
 
-### La fiche Google : si tu accueilles tes clients
+### La fiche Google : utile, avec prudence
 
-Une conciergerie, un gîte ou une chambre d'hôtes avec accueil peut créer une fiche Google gratuite. Elle affiche ton lien, ton téléphone, tes photos et tes avis. Un appartement loué sans accueil n'y a pas droit.
+Elle est gratuite et affiche ton lien, ton téléphone, tes photos et tes avis. Google propose des catégories comme gîte, chambre d'hôtes ou appartement de vacances, et des hôtes en tirent des voyageurs.
+
+Attention quand même : ses règles écrites excluent les maisons de vacances. La fiche d'un logement loué entier peut donc être refusée ou retirée. Mets ton vrai nom, la bonne catégorie, et garde une copie de tes avis.
 
 La formation « Google My Business pour la LCD » te guide pas à pas.
 
-### Pour un appartement : ta page et ses liens
+### Dans tous les cas : ta page et ses liens
 
 - **Ta page de réservation**, par exemple sur Driing (je suis co-fondateur) ;
 - **des liens vers elle** : office de tourisme, commerces du coin, réseaux sociaux ;
 - **des textes précis** : la ville, le quartier, le nombre de personnes.
 
 :::retenir
-Tu accueilles tes clients : crée ta fiche Google. Tu loues un appartement sans accueil : travaille ta page de réservation et les liens qui y mènent.
+Crée ta fiche Google proprement, sans tout miser dessus. Ta page de réservation et les liens qui y mènent restent à toi.
 :::
 
 :::quiz
@@ -564,11 +566,11 @@ Tu accueilles tes clients : crée ta fiche Google. Tu loues un appartement sans 
 :::
 
 :::quiz
-? Qui a droit à une fiche Google ?
-- Tous les hôtes Airbnb
-- Personne
-* Une conciergerie ou un gîte qui accueille ses clients
-= Google exclut les logements de vacances loués sans accueil.
+? Tu loues un appartement entier. Que penser de la fiche Google ?
+- Elle est garantie à vie
+- Elle ne sert à rien
+* Elle peut t'amener du monde, mais Google peut la retirer
+= La catégorie existe, les règles écrites disent le contraire : garde aussi ta page de réservation.
 :::`,
         },
         {

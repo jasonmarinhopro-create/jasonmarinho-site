@@ -17,11 +17,11 @@ De l'accès officiel que Google donne aux fiches publiques. L'outil ne se connec
 
 ## Ce que l'audit express ne voit pas
 
-Les posts, les réponses aux avis et la description ne sont pas lisibles par cet accès. L'**audit complet en 21 points**, dans l'espace membre gratuit (app.guidhote.fr), les couvre et garde l'historique des audits pour suivre ses progrès.
+Les posts, les réponses aux avis et la description ne sont pas lisibles par cet accès. L'espace membre gratuit (app.guidhote.fr) donne ensuite un point à corriger à la fois.
 
-## Qui a droit à une fiche Google
+## Un gîte ou un appartement peut-il avoir une fiche ?
 
-Google réserve les fiches aux lieux où l'on accueille les clients : gîte ou chambres d'hôtes avec accueil, conciergerie avec un bureau. Un appartement ou une maison de vacances loués sans accueil sur place n'y ont pas droit, et leur fiche peut être suspendue.
+Dans les faits, oui : Google propose des catégories comme gîte, chambre d'hôtes ou appartement de vacances, et des hôtes en tirent des voyageurs. Mais ses règles écrites excluent les maisons de vacances : la fiche d'un logement loué entier peut être refusée ou retirée. Mets ton vrai nom, la bonne catégorie, garde une copie de tes avis et ne mise pas tout dessus.
 
 > Source : https://support.google.com/business/answer/13763036
 

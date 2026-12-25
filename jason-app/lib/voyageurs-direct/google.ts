@@ -1,5 +1,5 @@
-// Trouver des voyageurs, onglet Google (25/12/2026) : « y as-tu droit ? »
-// d'abord. Règles lues dans l'aide de Google (REGLE_GOOGLE). Pur, testé.
+// Trouver des voyageurs, onglet Google (25/12/2026) : ce que tu loues change la
+// mise en garde, pas l'accès à l'outil. Règle de Google : REGLE_GOOGLE. Pur, testé.
 import type { ExpressConseil } from '@/lib/audit-gbp/express'
 
 export const REGLE_GOOGLE = 'https://support.google.com/business/answer/13763036?hl=fr'

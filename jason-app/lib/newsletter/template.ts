@@ -57,7 +57,7 @@ export const TOOLS: IssueData['tool'][] = [
   { name: 'Simulateur de rentabilité', desc: 'Avant d\'acheter : revenus, charges, crédit et cash-flow mois par mois.', url: 'https://guidhote.fr/services/simulateurs/rentabilite-location-courte-duree', cta: 'Lancer la simulation' },
   { name: 'Déclarations voyageurs', desc: 'Fiche de police en France, SIBA au Portugal : préparées à partir de tes réservations.', url: 'https://guidhote.fr/services/declarations-voyageurs', cta: 'Voir les déclarations' },
   { name: 'Modèles de messages', desc: 'Les messages à envoyer avant, pendant et après le séjour, prêts à copier.', url: 'https://guidhote.fr/services/gabarits-messages', cta: 'Voir les modèles' },
-  { name: 'Audit de ta fiche Google', desc: 'Pour les chambres d\'hôtes et les conciergeries qui ont une fiche : un score et ce qu\'il faut corriger.', url: 'https://guidhote.fr/services/audit-gbp', cta: 'Auditer ma fiche' },
+  { name: 'Audit de ta fiche Google', desc: 'Un score sur 100 et ce qu\'il faut corriger en premier pour que ta fiche donne envie.', url: 'https://guidhote.fr/services/audit-gbp', cta: 'Auditer ma fiche' },
   { name: 'Simulateur franchise de TVA', desc: 'Petit-déjeuner, linge, ménage : à partir de quand la TVA s\'applique à ta location.', url: 'https://guidhote.fr/services/simulateurs/franchise-tva-lcd', cta: 'Vérifier mon seuil' },
   { name: 'QR codes et affiches', desc: 'Wi-Fi, livret d\'accueil, avis : des affiches prêtes à imprimer pour ton logement.', url: 'https://guidhote.fr/services/qr-affiches', cta: 'Créer mes affiches' },
 ]

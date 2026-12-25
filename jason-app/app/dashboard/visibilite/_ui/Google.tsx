@@ -1,21 +1,22 @@
 'use client'
 
-// « Google » : y as-tu droit ? Puis un seul point à corriger, ou quoi faire à la place.
+// « Google » : la fiche peut amener du monde, avec une mise en garde honnête
+// (Jason, 25/12/2026 : « ça marche »), puis un seul point à corriger à la fois.
 import { useState } from 'react'
 import Link from 'next/link'
-import { CaretRight, ClockCounterClockwise, MagnifyingGlass, MapPin, MegaphoneSimple, TextAa } from '@phosphor-icons/react/dist/ssr'
+import { CaretRight, ClockCounterClockwise, Copy, House, MapPin, TextAa } from '@phosphor-icons/react/dist/ssr'
 import { REGLE_GOOGLE, restants, TYPES_GOOGLE, type FicheGoogle, type TypeGoogle } from '@/lib/voyageurs-direct/google'
 import { choisirTypeGoogle, pointCorrige, verifierFiche } from '../actions'
 import { Rang, Titre } from './bouts'
 
 export interface AncienResultat { id: string; date: string; note: number }
 const TEXTE: Record<TypeGoogle, [string, string]> = {
-  entier: ['Pas de fiche Google *pour ton logement*.', 'Google réserve les fiches aux lieux qui reçoivent leurs clients sur place, et exclut les maisons de vacances. Une fiche créée quand même peut être retirée.'],
-  chambre: ['Tu peux *probablement* avoir une fiche.', 'Tu accueilles toi-même tes clients sur place : c’est ce que Google regarde. C’est lui qui décide au moment de la validation.'],
+  entier: ['Ta fiche Google *peut t’amener du monde*.', 'Google a des catégories pour toi, comme gîte ou appartement de vacances. Attention quand même : ses règles écrites excluent les maisons de vacances. C’est flou, et une fiche peut être refusée ou retirée.'],
+  chambre: ['Une fiche *faite pour toi*.', 'Tu accueilles toi-même tes clients sur place : c’est ce que Google demande. C’est lui qui décide au moment de la validation.'],
   agence: ['Une fiche *pour ton bureau*.', 'Google accepte le bureau qui gère les locations, pas chaque logement.'],
 }
 
-export default function Google({ depart, fiche: initiale, lien, exemple, anciens }: { depart: TypeGoogle; fiche: FicheGoogle | null; lien: string; exemple: string; anciens: AncienResultat[] }) {
+export default function Google({ depart, fiche: initiale, lien, anciens }: { depart: TypeGoogle; fiche: FicheGoogle | null; lien: string; anciens: AncienResultat[] }) {
   const [type, setType] = useState(depart)
   const [fiche, setFiche] = useState(initiale)
   const [url, setUrl] = useState(initiale ? '' : lien)
@@ -56,19 +57,10 @@ export default function Google({ depart, fiche: initiale, lien, exemple, anciens
     <div className="mf-g2 tv-g">
       <section className="mf-c mf-hero tv-hero">
         <div><p className="tv-lab">Google</p><Titre>{TEXTE[type][0]}</Titre><p>{TEXTE[type][1]}</p></div>
-        <div><p className="tv-lab">Ce que tu loues</p><div className="fm-p" role="group" aria-label="Ce que tu loues">{TYPES_GOOGLE.map(t => <button key={t.v} type="button" className={type === t.v ? 'on' : ''} aria-pressed={type === t.v} onClick={() => choisir(t.v)}>{t.t}</button>)}</div>
-          {type === 'entier' && err && <p className="mf-err" role="alert">{err}</p>}</div>
+        <div><p className="tv-lab">Ce que tu loues</p><div className="fm-p" role="group" aria-label="Ce que tu loues">{TYPES_GOOGLE.map(t => <button key={t.v} type="button" className={type === t.v ? 'on' : ''} aria-pressed={type === t.v} onClick={() => choisir(t.v)}>{t.t}</button>)}</div></div>
       </section>
-      {type === 'entier' ? (
-        <section className="mf-c"><p className="tv-lab">À la place</p><h2>Sois trouvé sans fiche</h2>
-          <div className="tv-l">
-            <Rang long Icon={TextAa} t="Mets la ville dans le nom de ta page" s={`« ${exemple} » sur ta page de réservation, écrit pareil partout.`} />
-            <Rang long Icon={MagnifyingGlass} t="Cherche ton logement sur Google" s="S’il est sur un site de réservation relié à Google, il peut déjà apparaître." />
-            <Rang long Icon={MegaphoneSimple} t="Mise sur les groupes et les anciens voyageurs" s="Ce sont les deux gestes que tu maîtrises toi-même." />
-          </div>
-          <Link href="/dashboard/visibilite" className="mf-lk">Voir mes nuits à remplir</Link></section>
-      ) : !fiche ? (
-        <section className="mf-c"><p className="tv-lab">Tu as déjà une fiche ?</p><h2>Je te dis quoi corriger en premier</h2><p className="mf-p">Ouvre-la sur Google Maps, touche « Partager », puis colle le lien ici.</p>{formulaire}
+      {!fiche ? (
+        <section className="mf-c"><p className="tv-lab">Tu as déjà une fiche ?</p><h2>Je te dis quoi corriger en premier</h2><p className="mf-p">Ouvre-la sur Google Maps, touche « Partager », puis colle le lien ici.</p>{formulaire}
           <small>Pas encore de fiche ? <a href="https://business.google.com/create" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', textUnderlineOffset: 2 }}>Demande-la à Google</a>, c’est gratuit.</small></section>
       ) : (
         <section className="mf-c">
@@ -79,6 +71,14 @@ export default function Google({ depart, fiche: initiale, lien, exemple, anciens
               <button type="button" className="mf-lk" disabled={attend} onClick={() => verifier(fiche.url)}>{attend ? 'Je lis la fiche…' : 'Revérifier ma fiche'}</button></>}
           <p className="tv-lab" style={{ marginTop: 12 }}>Vérifier une autre fiche</p>{formulaire}
         </section>
+      )}
+      {type === 'entier' && (
+        <section className="mf-c tv-large"><p className="tv-lab">Pour un logement loué entier</p><h2>Mets toutes les chances de ton côté</h2>
+          <div className="tv-l">
+            <Rang long Icon={House} t="Choisis la catégorie qui te décrit" s="Gîte, appartement de vacances… Jamais « Hôtel » ni « Agence immobilière »." />
+            <Rang long Icon={TextAa} t="Écris ton vrai nom" s="Celui de ton logement, sans mots ajoutés pour le référencement." />
+            <Rang long Icon={Copy} t="Garde une copie de tes avis" s="Et continue les groupes et les anciens voyageurs : si la fiche est retirée, tu ne perds pas tout." />
+          </div></section>
       )}
       {anciens.length > 0 && (
         <section className="mf-c tv-large"><p className="tv-lab">Tes anciens résultats</p>

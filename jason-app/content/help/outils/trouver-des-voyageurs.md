@@ -34,9 +34,11 @@ Seuls ceux qui sont venus **en direct** sont proposés, jamais ceux d'Airbnb ou 
 
 ## Google
 
-Google ne donne pas de fiche d'établissement pour une maison ou un appartement loué entier. Pour des chambres d'hôtes où tu accueilles sur place, ou le bureau d'une conciergerie, c'est possible : Google décide au moment de la validation.
+Une fiche Google est gratuite et peut t'amener des voyageurs en direct. Google propose des catégories comme gîte, chambre d'hôtes ou appartement de vacances.
 
-Si tu as une fiche, colle son lien Google Maps : l'app te donne **un seul point à corriger à la fois**. Tes anciens résultats restent en bas de la page.
+Attention quand même : ses règles écrites excluent les maisons de vacances. La fiche d'un logement loué entier peut être refusée ou retirée. Mets ton vrai nom, la bonne catégorie, garde une copie de tes avis et ne mise pas tout dessus.
+
+Colle son lien Google Maps : l'app te donne **un seul point à corriger à la fois**. Tes anciens résultats restent en bas de la page.
 
 ## Ce qui marche chez toi
 

@@ -382,7 +382,7 @@ export function NewHostHub(p: {
           </Link>
           <Link href="/dashboard/visibilite/google" prefetch={false} className="hh-row">
             <span className="hh-ic"><GoogleLogo size={15} weight="bold" /></span>
-            <span className="hh-tx">Google<small>vérifie si ton logement a droit à une fiche</small></span>
+            <span className="hh-tx">Ta fiche Google<small>pour être trouvé quand on cherche un logement dans ta ville</small></span>
             <span className="hh-btn">Vérifier</span>
           </Link>
         </div>

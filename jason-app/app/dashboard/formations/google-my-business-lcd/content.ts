@@ -5,8 +5,8 @@ export const GMB_FORMATION = {
   duration: '2h30',
   level: 'Débutant',
   objectifs: [
-    'Savoir si tu as droit à une fiche Google, et quoi faire sinon',
-    'Créer et vérifier ta fiche Google Business Profile (si tu y as droit)',
+    'Savoir ce que ta fiche Google peut t\'apporter, et le risque que tu prends',
+    'Créer et vérifier ta fiche Google Business Profile',
     'Optimiser ta fiche pour apparaître dans le Local Pack',
     'Demander des avis Google au bon moment, avec des messages prêts',
     'Transformer tes visites Google en réservations directes',
@@ -19,33 +19,46 @@ export const GMB_FORMATION = {
       lessons: [
         {
           id: 1,
-          title: 'As-tu droit à une fiche Google ?',
+          title: 'La fiche Google : utile, mais à créer proprement',
           duration: '15 min',
           content: `:::bref
-- Une fiche Google est réservée aux activités qui reçoivent ou rencontrent leurs clients.
-- Une conciergerie ou un gîte avec accueil peut en créer une.
-- Un appartement loué seul, sans accueil, n'y a pas droit : la leçon 11 est faite pour toi.
+- Une fiche Google est gratuite et peut t'amener des voyageurs en direct, gîte et appartement compris.
+- Les règles écrites de Google excluent pourtant les maisons de vacances : c'est flou, une fiche peut être refusée ou retirée.
+- Crée-la proprement, et ne mise pas tout dessus.
 :::
 
-## Avant de créer ta fiche, vérifie que tu y as droit
+## La fiche Google, utile mais pas garantie
 
 La fiche Google est l'encadré qui s'affiche sur Google et sur Maps avec ton nom, tes photos, tes avis et ton téléphone. Son nom officiel est **Google Business Profile**. Avant, elle s'appelait Google My Business.
 
-Elle est gratuite, mais elle n'est pas ouverte à tous les hôtes.
+Elle est gratuite. Plusieurs de mes clients en ont une pour leur logement, et elle leur amène du monde.
 
-### Qui peut en créer une ?
+### Ce que Google dit, et ce qu'on voit
 
-✅ Une conciergerie qui rencontre ses clients, avec ou sans bureau ouvert au public
-✅ Un gîte où tu accueilles les voyageurs sur place
-✅ Une chambre d'hôtes
+Google n'est pas clair, autant que tu le saches :
 
-❌ Un appartement ou une maison de vacances loués sans accueil
-❌ Une activité uniquement en ligne
+- **Dans l'outil**, tu trouves des catégories comme gîte, chambre d'hôtes ou appartement de vacances ;
+- **Dans ses règles écrites**, les maisons de vacances font partie des biens sans droit à une fiche. Un bureau de location, lui, y a droit.
 
-> Source : règles d'éligibilité de Google (support.google.com/business/answer/13763036). Les maisons de vacances y sont citées parmi les biens qui n'ont pas droit à une fiche. Un bureau de location, lui, y a droit.
+> Sources : mon expérience avec mes clients pour les catégories, et les règles de Google sur les fiches (support.google.com/business/answer/13763036) pour l'exclusion.
+
+### Ton risque selon ton cas
+
+| Ton cas | Le risque |
+|--------|------------------------|
+| Conciergerie qui rencontre ses clients | Faible : une fiche pour ton entreprise, pas une par logement |
+| Chambre d'hôtes ou gîte où tu accueilles sur place | Plus faible : tu reçois tes clients |
+| Gîte, maison ou appartement avec arrivée autonome | Plus élevé : ça marche pour des hôtes, mais Google peut refuser ou retirer la fiche |
+
+### Mets toutes les chances de ton côté
+
+✅ La catégorie qui décrit vraiment ton logement
+✅ Ton vrai nom, sans mots ajoutés
+✅ Une seule fiche par lieu, à la bonne adresse
+✅ Une copie de tes avis et de tes photos, gardée chez toi
 
 :::erreur
-Créer une fiche pour un appartement sans accueil. Google peut la suspendre, et tu perds l'accès à tes avis avec elle.
+Tout miser sur ta fiche. Si Google la suspend, tu perds l'accès à tes avis avec elle. Garde toujours une page de réservation à toi et d'autres chemins vers elle (leçon 11).
 :::
 
 ### Et Google Vacation Rentals ?
@@ -58,26 +71,17 @@ Ne construis donc rien dessus aujourd'hui, et ne paie pas un logiciel pour cette
 
 > Sources : PhocusWire, Smoobu et Hostaway, septembre 2026.
 
-### Où aller selon ton cas
-
-| Ton cas | Ce que tu fais |
-|--------|------------------------|
-| Conciergerie | Ta fiche Google, leçons 2 à 10 |
-| Gîte ou chambre d'hôtes avec accueil | Ta fiche Google, leçons 2 à 10 |
-| Appartement sans accueil | Pas de fiche : va à la leçon 11 |
-| Plusieurs logements et une vraie structure | Une fiche pour ton entreprise, pas une par logement |
-
 :::exemple
-**Julie** loue un T2 à Lyon avec une boîte à clés. Elle n'a pas droit à une fiche. Elle passe à la leçon 11 et prépare sa page de réservation directe.
+**Julie** loue un T2 à Lyon avec une boîte à clés. Elle crée sa fiche avec la catégorie qui décrit son logement et son vrai nom. Elle garde une copie de ses avis et prépare aussi sa page de réservation directe, au cas où.
 **Marc** tient une conciergerie et rencontre ses propriétaires. Il crée une fiche pour sa conciergerie, pas pour les logements qu'il gère.
 :::
 
 :::quiz
-? Tu loues un appartement avec une boîte à clés. As-tu droit à une fiche Google ?
-- Oui, comme tout le monde
-* Non, Google la réserve aux activités qui rencontrent leurs clients
-- Oui, si tu as plus de 10 avis Airbnb
-= Les logements de vacances sans accueil sont exclus par les règles de Google.
+? Tu loues un appartement avec une boîte à clés. Que faire avec Google ?
+- Rien, une fiche ne sert jamais à un appartement
+* Créer une fiche honnête, en sachant que Google peut la retirer
+- Tout miser dessus et arrêter le reste
+= La catégorie existe et des hôtes en tirent des voyageurs, mais les règles écrites restent contre toi. Garde d'autres chemins.
 :::
 
 :::quiz
@@ -175,10 +179,10 @@ Sur 3 mois, une conciergerie qui part de zéro peut viser : fiche remplie à 100
 :::
 
 :::action
-titre: Fais l'audit de ta fiche Google
-texte: L'outil vérifie ta fiche point par point et te dit quoi améliorer en premier.
+titre: Vérifie ta fiche Google
+texte: Colle son lien Google Maps : l'app te donne un point à corriger à la fois.
 lien: /dashboard/visibilite/google
-bouton: Lancer l'audit
+bouton: Vérifier ma fiche
 :::`,
         },
       ],
@@ -301,13 +305,17 @@ La catégorie principale détermine dans quelles recherches tu apparais. C'est u
 - Catégorie principale : **"Agence de location de vacances"** ou **"Agence de gestion immobilière"**
 - Secondaires : "Conciergerie", "Gestionnaire de propriétés"
 
-**Pour un gîte avec accueil :**
-- Catégorie principale : **"Gîte"** (Google a réintégré cette catégorie)
+**Pour un gîte ou une maison :**
+- Catégorie principale : **"Gîte"**
 - Alternatives : "Maison de vacances", "Hébergement de vacances"
 - Secondaires : "Chambre d'hôtes", "Hébergement touristique"
 
 **Pour une chambre d'hôtes / B&B :**
 - Catégorie principale : **"Chambre d'hôtes"** ou **"Bed and breakfast"**
+
+**Pour un appartement loué entier :**
+- Catégorie principale : **"Appartement de vacances"** si Google te la propose, sinon la plus proche de la réalité
+- Relis la leçon 1 : Google peut refuser ou retirer la fiche
 
 **Pour un appart-hôtel :**
 - Catégorie principale : **"Appartement meublé"**
@@ -324,7 +332,7 @@ La catégorie principale détermine dans quelles recherches tu apparais. C'est u
 
 :::exemple
 **Conciergerie à Nice** : catégorie principale « Agence de location de vacances », puis en secondaire « Conciergerie » si Google la propose.
-**Gîte avec accueil** : catégorie principale « Gîte », secondaires selon l'offre (chambre d'hôtes si tu sers le petit-déjeuner).
+**Gîte** : catégorie principale « Gîte », secondaires selon l'offre (chambre d'hôtes si tu sers le petit-déjeuner).
 :::
 
 ### Les catégories à éviter absolument
@@ -359,7 +367,7 @@ Les attributs (wifi, parking, accessibilité, animaux acceptés) prennent 5 minu
 :::
 
 :::quiz
-? Quelle catégorie principale pour un gîte avec accueil ?
+? Quelle catégorie principale pour un gîte ?
 - Agence immobilière
 * Gîte
 - Hôtel
@@ -376,9 +384,9 @@ Les attributs (wifi, parking, accessibilité, animaux acceptés) prennent 5 minu
 
 :::action
 titre: Vérifie ta catégorie et tes attributs
-texte: L'audit de ta fiche contrôle la catégorie et les attributs renseignés.
+texte: L'app regarde ta catégorie. Tes attributs, relis-les toi-même dans ta fiche.
 lien: /dashboard/visibilite/google
-bouton: Ouvrir l'audit
+bouton: Vérifier ma fiche
 :::`,
         },
       ],
@@ -555,10 +563,10 @@ Mettre un lien ou un ton promotionnel (« promo », « -20 % ») dans la descrip
 :::
 
 :::action
-titre: Réécris ta description avec l'audit
-texte: L'audit t'indique ce qui manque à ta description et à ta fiche.
+titre: Réécris ta description
+texte: Écris-la dans ta fiche Google, puis vérifie le reste de ta fiche dans l'app.
 lien: /dashboard/visibilite/google
-bouton: Ouvrir l'audit
+bouton: Vérifier ma fiche
 :::`,
         },
       ],
@@ -675,9 +683,9 @@ Objectif : **1 à 2 nouvelles photos par mois**. Le voyageur voit ainsi le logem
 
 :::action
 titre: Ajoute 5 nouvelles photos à ta fiche
-texte: Logement, extérieur, détails et quartier : vérifie ensuite ta fiche avec l'audit.
+texte: Logement, extérieur, détails et quartier : vérifie ensuite ta fiche dans l'app.
 lien: /dashboard/visibilite/google
-bouton: Ouvrir l'audit
+bouton: Vérifier ma fiche
 :::`,
         },
       ],
@@ -1079,7 +1087,7 @@ Sans page, Google n'a nulle part où envoyer le voyageur. Deux solutions :
 
 ### Étape 2 : des endroits qui mènent à ta page
 
-- **Ta fiche Google**, si tu y as droit : mets ta page dans le champ « Site web ».
+- **Ta fiche Google** : mets ta page dans le champ « Site web ».
 - **Ton office de tourisme** : demande à figurer dans sa liste d'hébergements, avec ton lien.
 - **Tes réseaux sociaux** : le lien dans ta présentation, toujours le même.
 - **Les commerces et lieux du coin** : un restaurant, un club de plongée ou une salle de mariage qui te recommande.
@@ -1197,8 +1205,8 @@ Ce mois-ci : 300 vues, 12 clics vers ton site, 4 appels. Le mois prochain, aprè
 
 **Erreurs de création :**
 
-**① Créer une fiche pour un logement individuel non-éligible**
-Un appartement sans accueil n'a pas droit à une fiche Google, qui peut être suspendue. À la place : une page de réservation directe (leçon 11), ou une fiche pour ta conciergerie si tu en as une.
+**① Tout miser sur la fiche d'un logement loué entier**
+Elle peut t'amener du monde, mais Google peut la refuser ou la suspendre. Garde une copie de tes avis et une page de réservation directe à toi (leçon 11).
 
 **② Mauvaise catégorie principale**
 "Hôtel" pour un gîte, "Agence immobilière" pour une conciergerie LCD. La catégorie détermine dans quels résultats tu apparais.
@@ -1236,7 +1244,7 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 ## Tes prochaines étapes concrètes
 
 ### Semaine 1-2 : Fondamentaux
-- [ ] Vérifier que tu as droit à une fiche Google (leçon 1)
+- [ ] Connaître le risque selon ton logement (leçon 1)
 - [ ] Créer / revendiquer ta fiche Google
 - [ ] Finaliser la vérification vidéo
 - [ ] Choisir les bonnes catégories
@@ -1279,10 +1287,10 @@ Une fiche Google n'est pas « faite » une fois créée. 30 minutes par semaine 
 :::
 
 :::action
-titre: Refais l'audit de ta fiche
-texte: Mesure tes progrès et vois les derniers points à corriger.
+titre: Revérifie ta fiche
+texte: Vois les derniers points à corriger.
 lien: /dashboard/visibilite/google
-bouton: Lancer l'audit
+bouton: Vérifier ma fiche
 :::`,
         },
       ],

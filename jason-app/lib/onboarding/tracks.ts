@@ -187,9 +187,9 @@ export const ONBOARDING_TRACKS: OnboardingTrackDef[] = [
       },
       {
         key: 'gbp_audit',
-        title: 'Regarde si tu as droit à une fiche Google',
-        description: 'Google n\'en donne pas pour une maison louée entière. Chambres d\'hôtes ou bureau : corrige un point à la fois.',
-        ctaLabel: 'Vérifier',
+        title: 'Soigne ta fiche Google',
+        description: 'Elle est gratuite et peut t\'amener des voyageurs en direct. Colle son lien Maps : un point à corriger à la fois.',
+        ctaLabel: 'Vérifier ma fiche',
         ctaHref: '/dashboard/visibilite/google',
         detect: 'manual',
       },
