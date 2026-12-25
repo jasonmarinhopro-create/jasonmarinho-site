@@ -49,6 +49,18 @@ describe('partenaires', () => {
     expect(partnerInfo('sport-decouverte').affilae).toBe(true)
   })
 
+  it('clics de l’app comptés à part, sans fausser ceux du site', () => {
+    const d = buildPartners({
+      period, visits: [visit({})], prevClicks: [click({ path: '/app/partenaires' })], pages: new Map(), affilae: null,
+      clicks: [click({}), click({ session_id: 'x1', path: '/app/partenaires', partner: 'indy' }), click({ session_id: 'x2', path: '/app/finances', partner: 'indy' }), click({ session_id: 'x3', path: '/app/partenaires' })],
+    })
+    expect(d).toMatchObject({ clicks: 1, prevClicks: 0, clickers: 1, clickRatePct: 100 })
+    expect(d.pages.map(p => p.path)).toEqual(['/lodgify-avis'])
+    expect(d.app).toMatchObject({ clicks: 3, prevClicks: 1 })
+    expect(d.app.pages).toEqual([{ path: '/app/partenaires', label: 'Partenaires', clicks: 2 }, { path: '/app/finances', label: 'Mes finances', clicks: 1 }])
+    expect(d.app.parPartenaire).toEqual([{ slug: 'indy', name: 'Indy', site: 0, app: 2 }, { slug: 'lodgify', name: 'Lodgify', site: 1, app: 1 }])
+  })
+
   it('clics par partenaire et par page, taux, provenance de ceux qui cliquent', () => {
     const d = buildPartners({
       period,

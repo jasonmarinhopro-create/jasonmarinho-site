@@ -10,6 +10,7 @@ import PlanGate from '@/components/ui/PlanGate'
 import FormationLockedPreview from '@/components/formations/FormationLockedPreview'
 import { getFormationRelations } from '@/lib/formations/relations'
 import { buildFormationMetadata, buildCourseSchema } from '@/lib/formations/seo'
+import { ENCARTS_FIN } from '@/lib/ecosysteme/encarts'
 import type { Metadata } from 'next'
 
 /** Génère les Metadata Next.js pour une page formation */
@@ -255,6 +256,7 @@ export async function buildFormationPage({
         recommendedNext={nextFormationsData}
         currentUserId={profile?.userId ?? null}
         currentUserName={profile?.full_name?.split(' ')[0] ?? null}
+        encartFin={ENCARTS_FIN[slug] ?? null}
       />
     </>
   )

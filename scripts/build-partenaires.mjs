@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CATEGORIES, RACCOURCIS, OUTILS, MOTS } from './data/partenaires.mjs'
+import { CONSEILS, BESOINS } from './data/partenaires-besoins.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const FILE = path.join(ROOT, 'partenaires/index.html')
@@ -276,8 +277,16 @@ const appOutils = OUTILS.map(({ liensApp, ...o }) => ({
   // liensApp : liens propres au dashboard (ex. « Devenir membre » inutile pour un membre)
   liens: (liensApp ?? o.liens).map(l => ({ ...l, href: absolu(l.href).replace('utm_medium=blog', 'utm_medium=other') })),
 }))
+// Conseils par besoin (page Partenaires de l'app) : lien repris du catalogue
+const conseils = Object.fromEntries(Object.entries(CONSEILS).map(([cle, c]) => {
+  const outil = appOutils.find(o => o.nom === c.nom)
+  const lien = outil?.liens.find(l => l.sponsored) ?? (outil?.badge === 'fondateur' ? outil.liens[0] : null)
+  if (!lien) throw new Error(`Conseil « ${cle} » : pas de lien pour ${c.nom} dans OUTILS`)
+  const href = lien.sponsored ? lien.href : 'https://www.driing.co/?utm_source=guidhote.fr&utm_medium=app&utm_campaign=partenaires-phare'
+  return [cle, { ...c, ...(c.avis ? { avis: absolu(c.avis) } : {}), href, affilie: !!lien.sponsored }]
+}))
 fs.mkdirSync(path.dirname(APP_JSON), { recursive: true })
 // Mots de recherche par catégorie, pour la recherche de l'app (17/11/2026)
-fs.writeFileSync(APP_JSON, JSON.stringify({ categories: CATEGORIES.map(c => ({ ...c, mots: MOTS[c.id] || [] })), outils: appOutils }, null, 2) + '\n')
+fs.writeFileSync(APP_JSON, JSON.stringify({ categories: CATEGORIES.map(c => ({ ...c, mots: MOTS[c.id] || [] })), outils: appOutils, conseils, besoins: BESOINS }, null, 2) + '\n')
 
 console.log(`[build-partenaires] ${OUTILS.length} outils, ${nbOffres} offres, ${CATEGORIES.length} catégories`)

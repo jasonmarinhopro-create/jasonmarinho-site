@@ -581,7 +581,7 @@
       "liens": [
         {
           "label": "Découvrir",
-          "href": "https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho",
+          "href": "https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2Ffr%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho",
           "sponsored": true
         },
         {
@@ -983,6 +983,380 @@
           "externe": true
         }
       ]
+    }
+  ],
+  "conseils": {
+    "driing": {
+      "nom": "Driing",
+      "couleur": "#004C3F",
+      "offre": "0 % de commission",
+      "pour": "Pour toi si tu veux des réservations sans intermédiaire, sans créer ton propre site.",
+      "limite": "Je suis co-fondateur de Driing, et je ne touche rien si tu t'inscris. C'est une adhésion annuelle par logement : le prix est sur leur site.",
+      "bouton": "Découvrir Driing",
+      "href": "https://www.driing.co/?utm_source=guidhote.fr&utm_medium=app&utm_campaign=partenaires-phare",
+      "affilie": false
+    },
+    "lodgify": {
+      "nom": "Lodgify",
+      "couleur": "#2E5BFF",
+      "offre": "-15 % avec JASON15",
+      "pour": "Pour toi si tu veux ton propre site, à ton nom, relié à Airbnb, Booking.com et Vrbo.",
+      "limite": "Plus long à mettre en place : mieux vaut avoir déjà des voyageurs qui reviennent. Code valable sur Professional et Ultimate, en annuel ou 2 ans, jusqu'au 1er octobre 2027.",
+      "bouton": "Voir une démo gratuite",
+      "code": "JASON15",
+      "avis": "https://guidhote.fr/partenaires/lodgify",
+      "href": "https://app.lodgify.com/signup/book-demo/fr/?afmc=uhv",
+      "affilie": true
+    },
+    "hospitable": {
+      "nom": "Hospitable",
+      "couleur": "#C81E50",
+      "offre": "-25 % pendant 3 mois",
+      "pour": "Pour toi si tu réponds toujours aux mêmes questions et que tu veux des messages qui partent tout seuls.",
+      "limite": "14 jours d'essai. Pour garder la réduction, ajoute ton moyen de paiement pendant l'essai. Réservé aux nouveaux clients.",
+      "bouton": "Commencer l'essai",
+      "avis": "https://guidhote.fr/hospitable-avis",
+      "href": "https://hospitable.com/partners/refer?utm_source=affiliates&utm_medium=other&utm_campaign=BASWTYN7",
+      "affilie": true
+    },
+    "indy": {
+      "nom": "Indy",
+      "couleur": "#0C8A61",
+      "offre": "1er mois offert",
+      "pour": "Pour toi si tu veux faire ta compta en autonomie, sans tableur, avec ta déclaration au réel.",
+      "limite": "Indy est un logiciel, pas un comptable. L'offre gratuite suffit pour tes factures ; la déclaration LMNP est payante.",
+      "bouton": "Essayer Indy",
+      "avis": "https://guidhote.fr/partenaires/indy",
+      "href": "https://urlr.me/FEqNfy",
+      "affilie": true
+    },
+    "jd2m": {
+      "nom": "JD2M",
+      "couleur": "#1F4E8C",
+      "offre": "Spécialiste LMNP",
+      "pour": "Pour toi si tu es au réel et que tu veux quelqu'un à qui poser tes questions.",
+      "limite": "Plus cher qu'un logiciel seul, mais tu es accompagné, ou tu confies tout à un expert-comptable.",
+      "bouton": "Voir les offres",
+      "avis": "https://guidhote.fr/partenaires/jd2m",
+      "href": "https://www.jedeclaremonmeuble.com/offres-comptabilite-lmnp/?utm_source=affilae&utm_campaign=partenariat&utm_content=244&ae=244",
+      "affilie": true
+    },
+    "keobiz": {
+      "nom": "Keobiz",
+      "couleur": "#0B3B5C",
+      "offre": "1 mois offert",
+      "pour": "Pour toi si tu as une société, une SCI ou une conciergerie, et que tu veux un vrai cabinet.",
+      "limite": "Le prix est sur devis. Pour un seul logement en nom propre, c'est souvent trop.",
+      "bouton": "Demander un devis",
+      "avis": "https://guidhote.fr/partenaires/keobiz",
+      "href": "https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie936&utm_medium=lp&utm_source=affilie&ae=936",
+      "affilie": true
+    },
+    "tiime": {
+      "nom": "Tiime",
+      "couleur": "#0B7FB3",
+      "offre": "Factures gratuites",
+      "pour": "Pour toi si tu veux seulement faire et recevoir tes factures, sans rien payer.",
+      "limite": "Plateforme agréée pour la facture électronique. Ce n'est pas l'outil pour une déclaration LMNP au réel.",
+      "bouton": "Créer mon compte gratuit",
+      "avis": "https://guidhote.fr/comparatif-indy-tiime-henrri",
+      "href": "https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1127&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DJason%2520Marinho%26ae%3D1127%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime",
+      "affilie": true
+    },
+    "shine": {
+      "nom": "Shine",
+      "couleur": "#1F2937",
+      "offre": "Compte pro dès 0 €",
+      "pour": "Pour toi si tu démarres et que tu veux séparer l'argent de ta location sans frais fixes.",
+      "limite": "La formule gratuite est limitée en nombre d'opérations. Shine ne fait pas de crédit.",
+      "bouton": "Ouvrir un compte",
+      "avis": "https://guidhote.fr/partenaires/shine",
+      "href": "https://www.shine.fr/?utm_source=affiliation&utm_medium=affilae&utm_campaign=jason-marinho&ae=2249",
+      "affilie": true
+    },
+    "qonto": {
+      "nom": "Qonto",
+      "couleur": "#111827",
+      "offre": "Pensé pour les sociétés",
+      "pour": "Pour toi si tu as une société, plusieurs cartes, ou un comptable qui doit accéder au compte.",
+      "limite": "Pas de formule gratuite. Ne fait pas de crédit immobilier.",
+      "bouton": "Ouvrir un compte",
+      "avis": "https://guidhote.fr/partenaires/qonto",
+      "href": "https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&af=3386&lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Djason-marinho",
+      "affilie": true
+    },
+    "bankin": {
+      "nom": "Bankin'",
+      "couleur": "#2F6F4E",
+      "offre": "Formule gratuite",
+      "pour": "Pour toi si tu loues en ton nom et que tu veux juste voir ce que ta location rapporte et coûte.",
+      "limite": "C'est une appli de budget : ni un compte, ni une compta.",
+      "bouton": "Découvrir Bankin'",
+      "avis": "https://guidhote.fr/partenaires/bankin",
+      "href": "https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0",
+      "affilie": true
+    },
+    "legalplace": {
+      "nom": "LegalPlace",
+      "couleur": "#1D3557",
+      "offre": "Réduction avec JASON15",
+      "pour": "Pour toi si tu sais quelle société tu veux et que tu préfères tout faire en ligne.",
+      "limite": "Les frais obligatoires (annonce légale, greffe) s'ajoutent, comme partout.",
+      "bouton": "Créer ma société",
+      "code": "JASON15",
+      "avis": "https://guidhote.fr/partenaires/legalplace",
+      "href": "https://creation.legalplace.fr/creation-entreprise-2?utm_source=affilae&utm_medium=partner&utm_campaign=Jason%20Marinho&ae=1773",
+      "affilie": true
+    },
+    "legalstart": {
+      "nom": "Legalstart",
+      "couleur": "#0F5C4A",
+      "offre": "Un expert au téléphone",
+      "pour": "Pour toi si tu hésites encore et que tu veux parler à quelqu'un avant de te lancer.",
+      "limite": "Pas de code promo ici. Compare le total avec LegalPlace avant de payer.",
+      "bouton": "Créer ma société",
+      "avis": "https://guidhote.fr/partenaires/legalstart",
+      "href": "https://www.legalstart.fr/creation-entreprise/?ae=933",
+      "affilie": true
+    },
+    "tricolores": {
+      "nom": "Les Tricolores",
+      "couleur": "#1D3A8A",
+      "offre": "-11 % avec GUIDHOTE11",
+      "pour": "Pour toi si tu as une société et que tu ne veux pas afficher ton adresse personnelle.",
+      "limite": "Dès 14,90 € HT par mois avant remise. Le code s'ajoute aux 10 % du paiement annuel.",
+      "bouton": "Voir les adresses",
+      "code": "GUIDHOTE11",
+      "avis": "https://guidhote.fr/partenaires/les-tricolores",
+      "href": "https://www.lestricolores.fr/?ae=420",
+      "affilie": true
+    },
+    "airdna": {
+      "nom": "AirDNA",
+      "couleur": "#C31A40",
+      "offre": "Données gratuites",
+      "pour": "Pour toi si tu veux connaître l'occupation et les prix d'une ville avant d'acheter ou de fixer tes prix.",
+      "limite": "Ce sont des estimations, sur Airbnb et Vrbo, sans Booking.com. La version gratuite suffit pour une première idée.",
+      "bouton": "Essayer AirDNA",
+      "avis": "https://guidhote.fr/partenaires/airdna",
+      "href": "https://eur-invite.airdna.co/Jason-Marinho",
+      "affilie": true
+    },
+    "brevo": {
+      "nom": "Brevo",
+      "couleur": "#0B7F5F",
+      "offre": "300 e-mails par jour gratuits",
+      "pour": "Pour toi si tu as des voyageurs en direct et que tu veux les faire revenir.",
+      "limite": "Jamais à tes voyageurs Airbnb ou Booking.com : les deux plateformes l'interdisent.",
+      "bouton": "Créer un compte",
+      "avis": "https://guidhote.fr/partenaires/brevo",
+      "href": "https://get.brevo.com/3mftm80uaemx-m7y3c",
+      "affilie": true
+    },
+    "orange": {
+      "nom": "Orange Travel",
+      "couleur": "#B53C09",
+      "offre": "Internet dès l'arrivée",
+      "pour": "À conseiller à tes voyageurs venus de loin, pour qu'ils te trouvent sans chercher de wifi.",
+      "limite": "Une eSIM à acheter avant le départ. Leur téléphone doit être compatible.",
+      "bouton": "Voir les forfaits",
+      "avis": "https://guidhote.fr/partenaires/orange-travel",
+      "href": "https://lb.affilae.com/r/?p=638f1671f395b825518bc665&af=659&lp=https%3A%2F%2Ftravel.orange.com%2F%3Futm_source%3Daffiliation%26utm_medium%3Daffilae%26utm_campaign%3Djason-marinho",
+      "affilie": true
+    },
+    "sport": {
+      "nom": "Sport Découverte",
+      "couleur": "#C24A00",
+      "offre": "Activités et bons cadeaux",
+      "pour": "Pour toi si tu cherches une idée de sortie à conseiller, ou un cadeau pour ton équipe.",
+      "limite": "Les bons cadeaux ont une date limite et les avis sont partagés. Un accord direct avec un pro du coin te rapporte plus.",
+      "bouton": "Voir les activités",
+      "avis": "https://guidhote.fr/partenaires/sport-decouverte",
+      "href": "https://sport-decouverte.com/?utm_source=affilae&utm_medium=affiliate&utm_campaign=Jason%20Marinho&ae=410",
+      "affilie": true
+    },
+    "samboat": {
+      "nom": "SamBoat",
+      "couleur": "#0B7285",
+      "offre": "Sorties en bateau",
+      "pour": "À conseiller si ton logement est près de la mer ou d'un lac.",
+      "limite": "Avec ou sans skipper, le prix est fixé par chaque propriétaire.",
+      "bouton": "Voir les bateaux",
+      "avis": "https://guidhote.fr/partenaires/samboat",
+      "href": "https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho",
+      "affilie": true
+    },
+    "payfit": {
+      "nom": "PayFit",
+      "couleur": "#0F6FDE",
+      "offre": "La paie, sans tableur",
+      "pour": "Pour toi si ta conciergerie a plusieurs salariés à payer chaque mois.",
+      "limite": "Pour une ou deux personnes, regarde d'abord le Tese de l'Urssaf : il est gratuit.",
+      "bouton": "Découvrir PayFit",
+      "avis": "https://guidhote.fr/partenaires/payfit",
+      "href": "https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2Ffr%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho",
+      "affilie": true
+    }
+  },
+  "besoins": [
+    {
+      "icone": "calculator",
+      "titre": "Faire ma compta",
+      "question": "Comment veux-tu la faire ?",
+      "choix": [
+        {
+          "texte": "Tout seul, avec un bon logiciel",
+          "conseil": "indy"
+        },
+        {
+          "texte": "Avec un spécialiste à mes côtés",
+          "conseil": "jd2m"
+        },
+        {
+          "texte": "La confier, j'ai une société",
+          "conseil": "keobiz"
+        },
+        {
+          "texte": "Juste mes factures",
+          "conseil": "tiime"
+        }
+      ],
+      "astuce": "Tu es au micro ? Mes finances te donne déjà les chiffres de ta déclaration. Tu n'as rien à acheter."
+    },
+    {
+      "icone": "globe-hemisphere-west",
+      "titre": "Louer en direct",
+      "question": "Où veux-tu les recevoir ?",
+      "choix": [
+        {
+          "texte": "Sur une plateforme sans commission",
+          "conseil": "driing"
+        },
+        {
+          "texte": "Sur mon propre site",
+          "conseil": "lodgify"
+        }
+      ],
+      "astuce": "Contrat, acompte et caution : tu les fais déjà ici, dans Contrats."
+    },
+    {
+      "icone": "credit-card",
+      "titre": "Séparer mon argent",
+      "question": "Quelle est ta situation ?",
+      "choix": [
+        {
+          "texte": "Je démarre, je veux du gratuit",
+          "conseil": "shine"
+        },
+        {
+          "texte": "J'ai une société",
+          "conseil": "qonto"
+        },
+        {
+          "texte": "Je loue en mon nom, je veux juste suivre",
+          "conseil": "bankin"
+        }
+      ],
+      "astuce": "En nom propre, le compte pro n'est pas obligatoire. En micro-entreprise, un compte à part le devient au-delà de 10 000 € deux années de suite, et dès le début pour une activité commerciale.",
+      "source": {
+        "nom": "Service Public",
+        "href": "https://entreprendre.service-public.gouv.fr/vosdroits/F35991"
+      }
+    },
+    {
+      "icone": "buildings",
+      "titre": "Créer ma société",
+      "question": "Où en es-tu ?",
+      "choix": [
+        {
+          "texte": "Je suis décidé, je le fais en ligne",
+          "conseil": "legalplace"
+        },
+        {
+          "texte": "J'ai besoin d'en parler avant",
+          "conseil": "legalstart"
+        },
+        {
+          "texte": "Il me faut juste une adresse",
+          "conseil": "tricolores"
+        }
+      ],
+      "astuce": "Une micro-entreprise se crée gratuitement sur le site officiel. Ne paie personne pour ça.",
+      "source": {
+        "nom": "Site officiel",
+        "href": "https://formalites.entreprises.gouv.fr"
+      }
+    },
+    {
+      "icone": "calendar-check",
+      "titre": "Gagner du temps",
+      "question": "Qu'est-ce qui te prend du temps ?",
+      "choix": [
+        {
+          "texte": "Répondre aux voyageurs",
+          "conseil": "hospitable"
+        },
+        {
+          "texte": "Jongler entre les plateformes",
+          "conseil": "lodgify"
+        }
+      ],
+      "astuce": "Voir toutes tes réservations au même endroit, c'est déjà dans ton Calendrier."
+    },
+    {
+      "icone": "chart-line-up",
+      "titre": "Connaître mon marché",
+      "question": "Que veux-tu savoir ?",
+      "choix": [
+        {
+          "texte": "Les prix et l'occupation de ma ville",
+          "conseil": "airdna"
+        }
+      ],
+      "astuce": "Pour des prix qui bougent tout seuls, j'ai comparé PriceLabs, Beyond et Wheelhouse. Aucun ne me rémunère.",
+      "source": {
+        "nom": "Lire le comparatif",
+        "href": "https://guidhote.fr/comparatif-pricelabs-beyond-wheelhouse"
+      }
+    },
+    {
+      "icone": "hand-heart",
+      "titre": "Gâter mes voyageurs",
+      "question": "Qu'aimerais-tu leur proposer ?",
+      "choix": [
+        {
+          "texte": "Un petit mot pour les faire revenir",
+          "conseil": "brevo"
+        },
+        {
+          "texte": "Internet pendant leur séjour",
+          "conseil": "orange"
+        },
+        {
+          "texte": "Une activité dans le coin",
+          "conseil": "sport"
+        },
+        {
+          "texte": "Une sortie en bateau",
+          "conseil": "samboat"
+        }
+      ]
+    },
+    {
+      "icone": "users-three",
+      "titre": "Payer mon équipe",
+      "question": "Qui travaille avec toi ?",
+      "choix": [
+        {
+          "texte": "Des salariés",
+          "conseil": "payfit"
+        },
+        {
+          "texte": "Un cabinet doit tout gérer",
+          "conseil": "keobiz"
+        }
+      ],
+      "astuce": "Tu cherches quelqu'un pour le ménage ou les photos ? Passe plutôt par Trouver un pro."
     }
   ]
 }

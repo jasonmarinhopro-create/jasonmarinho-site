@@ -8,6 +8,7 @@ import { EMPTY_PROFILE } from '@/lib/pros/billing'
 import { getProOwnerForPage, loadBillingProfile, loadDevisAcceptes } from '@/lib/pros/billing-server'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { parisToday } from '@/lib/stripe/deposit-window'
+import AutresBesoins from './AutresBesoins'
 import FacturationView from './FacturationView'
 
 export default async function FacturationPage({ kind }: { kind: ProKind }) {
@@ -19,6 +20,7 @@ export default async function FacturationPage({ kind }: { kind: ProKind }) {
     : [{ profile: EMPTY_PROFILE }, { devis: [], suivi: false }]
   return (
     <FacturationView
+      autres={<AutresBesoins />}
       kind={kind} devisInitiaux={devis} suivi={suivi} jour={parisToday()}
       outil={{ a: profile.has_invoicing_tool, nom: profile.invoicing_tool }}
       tva={profile.vat_mode === 'tva'} societe={profile.legal_form === 'societe'}

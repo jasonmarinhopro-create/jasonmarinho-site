@@ -17,6 +17,8 @@ import TaxeSejour, { type TaxeLogement } from './TaxeSejour'
 import Dossier from './Dossier'
 import { argentDe, baseImposee, ficheDe, honoraires, microApplicable, prochaineLimite, sansFacture, taxeAReverser } from '@/lib/finances/reste'
 import Depliable from './Depliable'
+import Encart from '@/components/partenaires/Encart'
+import { CONSEILS } from '@/lib/ecosysteme/besoins'
 import FactureElectronique from './FactureElectronique'
 import type { TvaStatus } from '@/lib/finances/einvoicing'
 
@@ -64,6 +66,8 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
   const avecFR = !!fr && fr.recettesAnnee > 0
 
   const microAnnee = microApplicable(data.allLines, data.logements, year)
+  // Le micro ne s'applique plus cette année : la déclaration se fait au réel
+  const auReel = avecFR && !microAnnee
   const calcul: Calcul | null = fr && avecFR ? {
     year, ps: PRELEVEMENTS_SOCIAUX, recettes: fr.recettesAnnee, aVenir: fr.recettesAnnee - fr.recettesAjour,
     micro: fr.microEligible, microAnnee, base: baseImposee(fr, microAnnee), baseMicro: fr.baseMicro, baseReel: fr.baseReel,
@@ -143,20 +147,28 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
         </div>
       </div>
 
+      {auReel && (
+        <section className="mf-c">
+          <Tete t="Ta déclaration au réel" />
+          <small>Il te faut un bilan et une liasse fiscale. Tes chiffres sont prêts à exporter dans ton dossier.</small>
+          <Encart id="indy-reel" nom={CONSEILS.indy.nom} couleur={CONSEILS.indy.couleur} href={CONSEILS.indy.href} titre="Tu préfères ne pas la remplir à la main ?" texte="Indy la prépare à partir de tes comptes. Le premier mois est offert." bouton="Essayer Indy" />
+        </section>
+      )}
+
       <Depliable ancre="comprendre" aussi="facture-electronique" titre="Comprendre" texte="Micro ou réel, les règles et leurs sources, la facture électronique, un logiciel de compta.">
         {fr && calcul && <div className="mf-g2"><MicroOuReel c={calcul} /><div className="mf-st"><France fr={fr} /></div></div>}
       {fr && (
-        <div className="mf-g3">
+        <div className={auReel ? 'mf-g2' : 'mf-g3'}>
           <section className="mf-c"><Tete t="Les dates à retenir" /><small>Déclaration au printemps {year + 1}, début mai au réel. CFE avant le 15 décembre, sauf sous 5 000 € de revenus. Taxe de séjour à reverser pour tes réservations en direct.</small><Link href="/dashboard/actualites#dates" className="mf-lk">Ouvrir mes dates<ArrowRight size={15} /></Link></section>
           <section className="mf-c"><Tete t="Les règles, avec leur source" /><small>Ce que tu peux déduire, ton crédit, tes travaux, ton logement classé.</small><FiscalGuide title="Lire les règles" /></section>
-          {/* Partenaire Indy (30/09/2026) : lien affilié, toujours rel="sponsored" + mention visible */}
-          <section className="mf-c"><Tete t="Ta compta sans tableur" /><small>Indy suit tes revenus, reçoit tes factures électroniques et peut préparer ta déclaration au réel. Lien affilié : je touche une commission si tu t&apos;inscris, sans surcoût pour toi.</small>
+          {/* Partenaire Indy (30/09/2026) : lien affilié, toujours rel="sponsored" + mention visible. Au réel, l'encart du dessus le remplace. */}
+          {!auReel && <section className="mf-c"><Tete t="Ta compta sans tableur" /><small>Indy suit tes revenus, reçoit tes factures électroniques et peut préparer ta déclaration au réel. Lien affilié : je touche une commission si tu t&apos;inscris, sans surcoût pour toi.</small>
             <div className="mf-wr" style={{ marginTop: 'auto', gap: '4px 18px' }}>
               <a href="https://urlr.me/FEqNfy" target="_blank" rel="sponsored noopener" className="mf-lk">Essayer Indy, 1er mois offert<ArrowRight size={15} /></a>
               <a href="https://www.indy.fr/facturation-electronique/?utm_source=1994&utm_medium=affiliate&utm_campaign=affilae&utm_content=facturation&promocode=PREMIERMOIS&ae=1994" target="_blank" rel="sponsored noopener" className="mf-lk">Factures seulement, gratuit</a>
               <a href="https://guidhote.fr/blog/indy-lmnp-location-courte-duree-avis-2026" target="_blank" rel="noopener" className="mf-lk">Mon avis</a>
             </div>
-          </section>
+          </section>}
         </div>
       )}
       {facture}

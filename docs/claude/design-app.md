@@ -78,6 +78,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | **Mes logements** (liste et fiche) | Fait le 25/12/2026 (même note) : dessin du logement, 14 prochaines nuits, « Sa fiche » en lignes, formulaire à droite ou sous la ligne sur téléphone. **Dessin de maison retiré le 25/12/2026** (Jason : « inutile, ça prend trop de place pour rien ») : à la place, nuits louées et week-ends libres sur 30 jours, argent des séjours à venir (`trenteNuits`) |
 | **Outils** (accueil des outils) | Fait le 25/12/2026 (même note) : la question d'abord, la réponse tout de suite. Reste : l'intérieur des simulateurs, calculateurs et affiches |
 | **Mon achat** (`/dashboard/investir`) | Fait le 25/12/2026 (`espace-hote.md`, « Espace investisseur ») : 4 onglets, carte verte = verdict du bien. Estimateur et comparateur : ancien style |
+| **Partenaires & outils** (`/dashboard/entre-hotes/ecosysteme`) | Fait le 25/12/2026 (`espace-hote.md`, « Partenaires & outils, un seul conseil ») : carte verte des besoins, question et conseil côte à côte (styles `pt-`), bas replié |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.

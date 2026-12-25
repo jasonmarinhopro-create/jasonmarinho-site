@@ -251,6 +251,12 @@ export const OUTILS = [
       { label: 'Découvrir', href: PAYFIT, sponsored: true },
       { label: 'Mon avis', href: '/partenaires/payfit' },
     ],
+    // payfit.com renvoie vers /fr/ en effaçant le suivi (vérifié le 25/12/2026) :
+    // l'app arrive droit sur /fr/. À reprendre sur le site avec l'accord de Jason.
+    liensApp: [
+      { label: 'Découvrir', href: PAYFIT.replace('payfit.com%2F%3F', 'payfit.com%2Ffr%2F%3F'), sponsored: true },
+      { label: 'Mon avis', href: '/partenaires/payfit' },
+    ],
   },
   {
     nom: "Bankin'", mono: 'B', couleur: '#2F6F4E', cats: ['banque'],

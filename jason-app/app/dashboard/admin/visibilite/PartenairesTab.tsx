@@ -78,7 +78,7 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
       )}
 
       <div style={grid4}>
-        <Stat icon={<CursorClick size={18} weight="bold" />} label="Clics vers les partenaires" value={fmtInt(d.clicks)}
+        <Stat icon={<CursorClick size={18} weight="bold" />} label="Clics depuis le site" value={fmtInt(d.clicks)}
           delta={<PctDelta pct={d.clicksPct} suffix="vs période d'avant" />} sub={`${fmtInt(d.prevClicks)} sur la période d'avant`} />
         <Stat icon={<Users size={18} weight="bold" />} label="Visiteurs qui ont cliqué" value={fmtInt(d.clickers)}
           sub={d.clickRatePct === null ? 'Visites du site indisponibles' : `soit ${pctText(d.clickRatePct)} des ${fmtInt(d.siteVisitors)} visiteurs du site`} />
@@ -87,6 +87,8 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
         <Stat icon={<CurrencyEur size={18} weight="bold" />} label="Ventes suivies (Affilae, PartnerStack)" value={sales ? fmtInt(sales.conversions) : '–'}
           sub={sales ? `${euros(sales.earned)} validés ou payés, ${euros(sales.pending)} en attente (depuis le début)${netIssues.length ? `. ${netIssues.join('. ')}` : ''}` : netIssues.join('. ') || 'Réseaux indisponibles'} />
       </div>
+
+      {clicksOk && <SiteOuApp app={d.app} />}
 
       <section style={v.card}>
         <header style={v.head}>
@@ -239,6 +241,52 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
         Un clic n&apos;est pas une vente : le partenaire ne paie que pour un client qui s&apos;inscrit ou s&apos;abonne. Tout nouveau lien affilié est suivi automatiquement s&apos;il porte bien rel=&quot;sponsored&quot;. Rémunérations : relevés de septembre et octobre 2026, à revérifier dans chaque programme.
       </p>
     </>
+  )
+}
+
+// Site et app côte à côte (25/12/2026). Tout le reste de l'onglet ne compte que le site.
+function SiteOuApp({ app }: { app: PartnersData['app'] }) {
+  const max = Math.max(1, ...app.parPartenaire.map(p => p.site + p.app))
+  const couleur = (c: string): React.CSSProperties => ({ display: 'inline-block', width: 11, height: 11, borderRadius: 3, background: c, marginRight: 6 })
+  return (
+    <div style={v.grid2}>
+      <section style={v.card}>
+        <header style={v.head}>
+          <span style={v.icon}><Handshake size={18} weight="bold" /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2 style={v.title}>D&apos;où partent les clics</h2>
+            <p style={{ ...v.sub, display: 'flex', gap: 18 }}><span><i style={couleur(ACCENT)} />Site</span><span><i style={couleur('#FFD56B')} />App</span></p>
+          </div>
+        </header>
+        {app.parPartenaire.length === 0 ? <p style={v.empty}>Aucun clic sur la période.</p> : (
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 14 }}>
+            {app.parPartenaire.map(p => (
+              <li key={p.slug} aria-label={`${p.name} : ${p.site} depuis le site, ${p.app} depuis l'app`} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,120px) minmax(0,1fr) 34px', gap: 12, alignItems: 'center', fontSize: 14 }}>
+                <span style={{ color: 'var(--text-2)' }}>{p.name}</span>
+                <span style={{ display: 'flex', gap: 2, height: 12 }}>
+                  {p.site > 0 && <i style={{ width: `${(p.site / max) * 100}%`, borderRadius: 4, background: ACCENT }} />}
+                  {p.app > 0 && <i style={{ width: `${(p.app / max) * 100}%`, borderRadius: 4, background: '#FFD56B' }} />}
+                </span>
+                <strong style={{ textAlign: 'right', color: 'var(--text)', fontVariantNumeric: 'tabular-nums' }}>{fmtInt(p.site + p.app)}</strong>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section style={v.card}>
+        <header style={v.head}>
+          <span style={v.icon}><Files size={18} weight="bold" /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2 style={v.title}>Dans l&apos;app, page par page</h2>
+            {(app.clicks > 0 || app.prevClicks > 0) && <p style={v.sub}>{plural(app.clicks, 'clic')}, {fmtInt(app.prevClicks)} sur la période d&apos;avant</p>}
+          </div>
+        </header>
+        {app.pages.length === 0 ? <p style={v.empty}>Aucun clic depuis l&apos;app sur la période. Ils sont comptés depuis le 25 décembre 2026.</p> : (
+          <ol style={list}>{app.pages.map(p => <li key={p.path} style={row}><span style={{ ...rowTitle, flex: 1 }}>{p.label}</span><strong style={{ color: 'var(--text)' }}>{plural(p.clicks, 'clic')}</strong></li>)}</ol>
+        )}
+        <p style={v.sub}>Gardé : le partenaire, la page et la date. Rien sur le membre. Tes propres clics ne comptent pas.</p>
+      </section>
+    </div>
   )
 }
 

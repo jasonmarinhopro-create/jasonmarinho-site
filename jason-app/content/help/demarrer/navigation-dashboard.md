@@ -28,7 +28,7 @@ updatedAt: "2026-11-18"
 
 - **Trouver des voyageurs** : groupes Facebook où publier et audit de ta fiche Google
 - **Formations** : les formations, avec un point quand une nouvelle formation sort
-- **Partenaires** : les outils et services recommandés, avec les offres réservées aux membres, et l'onglet **Questions & réponses**
+- **Partenaires** : dis ce dont tu as besoin, je te conseille un seul outil, avec mes codes de réduction, et l'onglet **Questions & réponses**
 
 ## Le bouton rouge (bouée, en haut à droite)
 

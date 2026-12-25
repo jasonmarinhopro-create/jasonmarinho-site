@@ -27,6 +27,7 @@ import { SIDEBAR_COLLAPSED_COOKIE } from '@/lib/sidebar-collapsed'
 import MenuLivePush from '@/components/layout/MenuLive'
 import PerfReporter from '@/components/perf/PerfReporter'
 import LastSeenPing from '@/components/layout/LastSeenPing'
+import SuiviClics from '@/components/partenaires/SuiviClics'
 import LessonReturnPill from '@/components/formations/LessonReturnPill'
 import { perfTimer } from '@/lib/perf/server-timing'
 import { ADMIN_MODE_COOKIE } from '@/lib/admin-mode'
@@ -179,6 +180,7 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
           <Suspense fallback={<DashboardLoading />}>
             <PageFadeWrapper>{children}</PageFadeWrapper>
             <LessonReturnPill />
+            <SuiviClics />
           </Suspense>
         </main>
         {/* Compteurs du menu, cloche et parcours : après le cadre et la page */}

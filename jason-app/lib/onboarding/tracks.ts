@@ -213,7 +213,7 @@ export const ONBOARDING_TRACKS: OnboardingTrackDef[] = [
       {
         key: 'ecosysteme_explored',
         title: 'Découvre les partenaires & outils',
-        description: 'Logiciels, banque, services : les outils comparés, avec les offres réservées aux membres.',
+        description: 'Dis ce dont tu as besoin : je te dis quoi prendre, ou si tu n’as rien à acheter.',
         ctaLabel: 'Voir les partenaires',
         ctaHref: '/dashboard/entre-hotes/ecosysteme',
         detect: 'manual',

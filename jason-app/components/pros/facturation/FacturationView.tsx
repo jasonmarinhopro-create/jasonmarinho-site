@@ -39,7 +39,9 @@ const OUTILS: Record<Choix, Reponse> = {
   },
 }
 
-export default function FacturationView({ kind, devisInitiaux, suivi, jour, outil, tva, societe, seuils }: {
+export default function FacturationView({ autres, kind, devisInitiaux, suivi, jour, outil, tva, societe, seuils }: {
+  /** Carte des autres partenaires (AutresBesoins, rendue côté serveur) */
+  autres: React.ReactNode
   kind: ProKind; devisInitiaux: DevisAFacturer[]; suivi: boolean; jour: string; outil: { a: boolean; nom: string | null }
   tva: boolean; societe: boolean; seuils: { tva: number; micro: number }
 }) {
@@ -153,6 +155,8 @@ export default function FacturationView({ kind, devisInitiaux, suivi, jour, outi
           </section>
         </div>
       )}
+
+      {autres}
 
       {faits.length > 0 && (
         <section className="jr-c sx-rg">

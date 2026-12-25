@@ -14,6 +14,7 @@ import {
   bucketKeys, bucketOf, granularityFor, pageKind, pageLabel, parisDay, pctChange, placeOf, sourceOf, SOURCE_LABEL,
   type Granularity, type PageKind, type Period, type SourceKind, type VisitRow, type SearchStat,
 } from './rules'
+import { PAGES_APP, estClicApp } from '@/lib/ecosysteme/clics'
 
 export interface ClickRow { session_id: string; path: string; partner: string; created_at: string }
 
@@ -110,7 +111,18 @@ export interface PartnerOpportunity {
   ratePct: number | null
 }
 
+export interface ClicsApp {
+  clicks: number
+  prevClicks: number
+  /** Page de l'app, sans rien sur le membre (lib/ecosysteme/clics.ts) */
+  pages: Array<{ path: string; label: string; clicks: number }>
+  /** Clics du site et de l'app, partenaire par partenaire (seulement ceux qui en ont) */
+  parPartenaire: Array<{ slug: string; name: string; site: number; app: number }>
+}
+
 export interface PartnersData {
+  /** Clics partis de l'app (25/12/2026). Tout le reste ne compte que le site. */
+  app: ClicsApp
   clicks: number
   prevClicks: number
   clicksPct: number | null
@@ -183,6 +195,25 @@ export function partnerstackSalesFor(name: string, overview: PartnerStackOvervie
   return { conversions: prog.rewards, commissionCents: prog.commissionCents, byStatus: prog.byStatus, status: null, affilaeClicks: null }
 }
 
+function clicsApp(clicks: ClickRow[], prev: ClickRow[]): ClicsApp {
+  const deLApp = clicks.filter(c => estClicApp(c.path))
+  const pages = new Map<string, number>()
+  for (const c of deLApp) pages.set(c.path, (pages.get(c.path) ?? 0) + 1)
+  const par = new Map<string, { site: number; app: number }>()
+  for (const c of clicks) {
+    const n = par.get(c.partner) ?? { site: 0, app: 0 }
+    n[estClicApp(c.path) ? 'app' : 'site']++
+    par.set(c.partner, n)
+  }
+  return {
+    clicks: deLApp.length,
+    prevClicks: prev.filter(c => estClicApp(c.path)).length,
+    pages: [...pages].map(([path, n]) => ({ path, label: PAGES_APP[path] ?? path, clicks: n })).sort((a, b) => b.clicks - a.clicks),
+    parPartenaire: [...par].map(([slug, n]) => ({ slug, name: partnerInfo(slug).name, ...n }))
+      .sort((a, b) => b.site + b.app - a.site - a.app || a.name.localeCompare(b.name)),
+  }
+}
+
 /** Pages où un lien partenaire a du sens (avis, prix, comparatifs, pages partenaires) */
 const PARTNER_PAGE_KINDS: PageKind[] = ['partenaire', 'comparatif']
 
@@ -196,7 +227,11 @@ export function buildPartners(input: {
   affilae: AffilaeOverview | null
   partnerstack?: PartnerStackOverview | null
 }): PartnersData {
-  const { clicks, prevClicks, visits, period, pages, affilae } = input
+  const { visits, period, pages, affilae } = input
+  // Les clics de l'app n'ont pas de visite du site : ils fausseraient les taux et les provenances
+  const clicks = input.clicks.filter(c => !estClicApp(c.path))
+  const prevClicks = input.prevClicks.filter(c => !estClicApp(c.path))
+  const app = clicsApp(input.clicks, input.prevClicks)
   const partnerstack = input.partnerstack ?? null
   const first = firstVisitBySession(visits)
   const visitorsByPath = sessionsPerPath(visits)
@@ -294,6 +329,7 @@ export function buildPartners(input: {
   }
 
   return {
+    app,
     clicks: clicks.length,
     prevClicks: prevClicks.length,
     clicksPct: pctChange(clicks.length, prevClicks.length),

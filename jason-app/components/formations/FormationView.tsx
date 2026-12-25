@@ -18,6 +18,8 @@ import {
   voteLesson, answerLessonQuestion, planModuleAction, saveFormationBilan, toggleFormationFavorite,
 } from '@/app/dashboard/formations/actions'
 import LessonFin, { LF_CSS } from './LessonFin'
+import Encart from '@/components/partenaires/Encart'
+import type { EncartFin } from '@/lib/ecosysteme/encarts'
 import LessonContent, { formatInline, insecable, type ActionWhen } from './LessonContent'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { parseLesson, type Block } from '@/lib/formations/blocks'
@@ -76,8 +78,11 @@ export default function FormationView({
   recommendedNext = [],
   currentUserId,
   currentUserName,
+  encartFin = null,
 }: {
   formation: Formation
+  /** Encart d'un partenaire dans le bilan de fin (voir lib/ecosysteme/encarts.ts) */
+  encartFin?: EncartFin | null
   formationId?: string | null
   initialProgress?: number | null
   initialCompletedLessons?: number[]
@@ -279,7 +284,7 @@ export default function FormationView({
           prix={formationSlug === 'mettre-le-bon-prix-lcd' ? prixDepuisNote(notes['1']) : null}
           score={score} actionsDone={actionsDone} actionsTotal={actionsTotal} finished={finished}
           attestationHref={formationSlug ? `/dashboard/formations/attestation/${formationSlug}` : null}
-          next={recommendedNext[0] ?? null} onClose={() => go({ kind: 'fiche' })}
+          next={recommendedNext[0] ?? null} encart={encartFin} onClose={() => go({ kind: 'fiche' })}
         />
       )}
     </div>
@@ -894,7 +899,7 @@ function Fin(p: {
   title: string; slug: string; firstName: string | null; lessons: number; prix: number | null
   objectifs: string[]; objectif: string | null; celebrate: boolean; finished: boolean
   score: { good: number; total: number }; actionsDone: number; actionsTotal: number
-  attestationHref: string | null; next: { slug: string; title: string } | null; onClose: () => void
+  attestationHref: string | null; next: { slug: string; title: string } | null; encart: EncartFin | null; onClose: () => void
 }) {
   if (!p.finished) {
     return (
@@ -944,6 +949,13 @@ function Fin(p: {
           </Link>
         )}
       </div>
+      {p.encart && (
+        <section className="fv-end-p">
+          <h2>{p.encart.titre}</h2>
+          <p style={{ margin: '6px 0 14px', color: 'var(--text-2)', lineHeight: 1.55 }}>{p.encart.intro} <a href={p.encart.source.href} target="_blank" rel="noopener" style={{ color: 'var(--accent-text)', fontWeight: 600 }}>{p.encart.source.nom}</a>.</p>
+          <Encart {...p.encart.encart} />
+        </section>
+      )}
     </div>
   )
 }
