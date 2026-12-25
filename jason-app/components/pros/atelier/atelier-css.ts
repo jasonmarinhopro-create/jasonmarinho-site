@@ -12,7 +12,7 @@ export const AT_CSS = `
 .at-b.v{background:rgba(255,255,255,.13);color:#fff}
 .at-b svg{flex-shrink:0}
 /* Barre de mise en ligne */
-.at-bar{display:flex;align-items:center;gap:12px;min-height:64px;padding:9px 10px 9px 20px;border-radius:20px;font-size:14px;line-height:1.4;box-sizing:border-box;position:sticky;top:calc(var(--header-h) + 10px);z-index:30}
+.at-bar{display:flex;align-items:center;gap:12px;min-height:64px;padding:9px 10px 9px 20px;border-radius:20px;font-size:14px;line-height:1.4;box-sizing:border-box}
 .at-bar>.t{flex:1;min-width:0}.at-bar strong{font-weight:600}.at-bar .w{display:block;color:#FFD56B;font-size:13px;margin-top:2px}
 .at-bar.dark{background:#00382E;color:#fff;box-shadow:0 16px 34px -20px rgba(0,40,30,.7)}.at-bar.dark .s{color:rgba(255,255,255,.72)}
 .at-bar.calm{background:var(--panel-bg);border:1px solid var(--panel-border);color:var(--text-2)}.at-bar.calm strong{color:var(--text)}
@@ -32,7 +32,7 @@ export const AT_CSS = `
 /* Deux colonnes */
 .at-cols{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px;align-items:start}
 .at-left{display:grid;gap:10px;min-width:0}
-.at-pan{position:sticky;top:calc(var(--header-h) + 84px);max-height:calc(100vh - var(--header-h) - 104px);min-height:min(560px,calc(100vh - var(--header-h) - 104px));display:flex;flex-direction:column;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;overflow:hidden;box-sizing:border-box}
+.at-pan{max-height:calc(100vh - var(--header-h) - 104px);min-height:min(560px,calc(100vh - var(--header-h) - 104px));display:flex;flex-direction:column;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;overflow:hidden;box-sizing:border-box}
 .at-pan-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
 .at-pan-h h2{font-size:24px;line-height:1.2}
 .at-pan-c{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 22px 22px;scrollbar-width:thin}
@@ -41,6 +41,10 @@ export const AT_CSS = `
 .at-dit{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:var(--text-2)}
 .at-corps{display:flex;flex-direction:column;gap:20px}
 .at-err{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--danger-bg);color:var(--danger-text);font-size:14px;line-height:1.45}
+/* Barre et panneau qui suivent la page (ordinateur). La zone .dash-main est en
+   overflow hidden : elle bloque tout élément collant et poussait la barre 54 px
+   trop bas, par-dessus les parties (25/12/2026). clip coupe pareil sans bloquer. */
+@supports (overflow:clip) and selector(:has(a)){.dash-main:has(.at){overflow:clip visible!important}.at-bar{position:sticky;top:calc(var(--header-h) + 10px);z-index:30}.at-pan{position:sticky;top:calc(var(--header-h) + 84px)}.at-bar::before{content:"";position:absolute;left:0;right:0;top:-11px;height:10px;background:var(--frame-bg)}}
 /* La fiche */
 .at-fiche{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;overflow:hidden}
 .at-cov{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:62px 22px 22px;box-sizing:border-box;background:linear-gradient(135deg,#E3ECE5,#BFD5C9);background-size:cover;background-position:center;color:#fff}

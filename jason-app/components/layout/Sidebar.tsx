@@ -793,7 +793,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
         {/* Bas du menu des pros (06/12/2026, Jason, comme sur Driing) : juste
             au-dessus du profil. En vue admin, ils gardent ?id=. */}
         {proRole && (
-          <div style={{ padding: '6px 12px 4px', borderTop: '1px solid var(--nav-border)', flex: 'none' }}>
+          <div className="jm-nav-bas" style={{ padding: collapsed ? '6px 6px 4px' : '6px 12px 4px', borderTop: '1px solid var(--nav-border)', flex: 'none' }}>
             <div style={styles.navSection}>
               <NavItem href={`${METIERS[proRole].espace}/parrainage${isAdmin && searchParams?.get('id') ? `?id=${encodeURIComponent(searchParams.get('id') ?? '')}` : ''}`} label="Parrainage" Icon={Gift} />
               <NavItem href={`${METIERS[proRole].espace}/avis${isAdmin && searchParams?.get('id') ? `?id=${encodeURIComponent(searchParams.get('id') ?? '')}` : ''}`} label="Mes avis" Icon={SealCheck} />

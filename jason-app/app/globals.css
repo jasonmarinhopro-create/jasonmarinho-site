@@ -2139,6 +2139,10 @@ html.jm-calm .jm-nav-hl { transition: none !important; }
 .dash-sidebar.collapsed .jm-nav-item--active { color: var(--bg) !important; }
 .dash-sidebar.collapsed .jm-nav-item:not(.jm-nav-item--active):hover, .jm-rail-btn:hover { background: var(--accent-bg) !important; }
 .dash-sidebar.collapsed .jm-nav-item:hover svg, .jm-rail-btn:hover svg { transform: scale(1.12) !important; }
+/* Parrainage et Mes avis sont sous la zone de la pastille qui glisse : fond à
+   eux, sinon le lien actif du menu réduit était blanc sur blanc (25/12/2026). */
+.jm-nav-bas .jm-nav-item--active { background: var(--nav-active-bg); box-shadow: inset 3px 0 0 var(--nav-active-color); }
+.dash-sidebar.collapsed .jm-nav-bas .jm-nav-item--active { background: var(--accent-text); box-shadow: none; }
 .jm-rail-btn svg { transition: transform .2s ease; }
 .dash-sidebar.collapsed .jm-nav-hl { border-radius: 13px; background: var(--accent-text); box-shadow: 0 5px 14px color-mix(in srgb, var(--accent-text) 24%, transparent); transition: top .44s cubic-bezier(.3,1.3,.5,1); }
 .jm-rail-n { position: absolute; top: -4px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: var(--accent-text); color: var(--bg); font-size: 10.5px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--panel-bg); }
