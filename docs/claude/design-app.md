@@ -80,6 +80,14 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.
 
+## Onglets (25/12/2026, proposition 1 validée par Jason)
+
+Maquette : https://claude.ai/artifact/D9odfT1nsTA29QaQJuCcQT. Jason refuse les barres d'onglets sur fond gris et toute rangée à faire défiler sur téléphone. L'onglet ouvert est une pastille verte à icône jaune (pastille jaune en sombre), variables `--tab-pill` / `--tab-on` / `--tab-ic`, styles `.jm-tab*` en fin de `app/globals.css`.
+- **Onglets d'un espace** : `components/layout/HubTabBar.tsx`, posé avant le contenu et hors de tout bloc avec marge. Ordinateur : dans l'en-tête. Téléphone : rangée sous l'en-tête, qui garde le nom de l'espace (`hubTitle`). Quatre onglets au plus, `court` pour un nom trop long. **Nouvel espace à onglets : l'ajouter dans `lib/nav/hub-tabs.ts`** ; la page doit commencer par 20 px de marge en haut (la rangée en reprend 10).
+- **Onglets dans une page** : `components/layout/SectionTabs.tsx` (Prospection, Réseaux sociaux, Pros de l'admin, simulateurs, impression, installer). Téléphone : tous visibles, sur une ou plusieurs lignes.
+- **Petit choix ou tri dans un bloc** : `.hh-tabs` (hôtes et pros) ou `.jm-chip` (statistiques des pros), même couleur, sans icône.
+- Admin : `AdminSectionTabs` passe par `HubTabBar`, donc dans l'en-tête aussi.
+
 ## Peu de boutons (Jason, 23/12/2026 : « il y a des boutons de partout, je suis un peu perdu »)
 
 - **Une seule grande action par écran**, celle du moment (Demandes : Répondre, puis Faire un devis, puis C'est gagné). Le reste : icône ronde connue (`.mn-r` : téléphone, itinéraire, crayon, corbeille, toujours `aria-label`) ou menu « Plus » (`Feuille` + `.mn-men`).
