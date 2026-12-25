@@ -109,7 +109,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 | `contenu-local-pages-ville.md` | **Écrit le 22/12/2026, à suivre toujours** : méthode pour le contenu propre à chaque page de ville (ménage, photographe, dépannage) : idées d'abord, sources officielles lues et datées, intégration sans rien casser ; banque d'idées et sources nationales testées (Hub'Eau, Géorisques, Météo-France) |
 | `netlinking.md` | **Ouvert le 19/12/2026** : liens vers guidhote.fr (note Ahrefs 0 contre 40 à 90 chez les concurrents), plan en 7 étapes (Driing, data.gouv.fr, partenaires, presse locale, centres de formation, badge des pros, conciergeries), Semrush et Ahrefs en gratuit (seule la note d'autorité est lisible), suivi mensuel |
 
-Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
+Autres documents : `scripts/articles/CONSIGNES.md` (routine Rédaction article), `data/CONSIGNES-ACTUALITES.md` (routine Actualités), `data/formations/CONSIGNES.md` et `programme.json` (nouveauté Formations du mois, relue par Jason avant mise en ligne), `docs/AUDIT-PAGES-A-FUSIONNER.md`, `docs/REFACTOR-DASHBOARD.md`.
 
 ## Domaines (depuis la bascule du 13/12/2026 : le site s'appelle Guidhôte)
 

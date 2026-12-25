@@ -17,7 +17,7 @@ Fait foi pour l'espace Formations, la leçon et la fin ; les sections plus bas d
 - **Exercices** : étape `calcul` ajoutée par `avecExercice` (`steps.ts`, clé `slug:leçon`), sans toucher au contenu en base. Premier : prix minimum (`prix-minimum.ts`, testé, même calcul que la leçon). « Garder ce prix » l'écrit dans la note de la leçon ; Moi et la fin le relisent là.
 - **Dates de fin** : posées une seule fois à 100 %, jamais remplacées. Migration 230 : dates retrouvées dans le journal des leçons ; sans trace, l'attestation n'affiche pas de date.
 - **Alignement (23/12/2026, Jason : « il y a un écart de pixels »)** : la fiche ajoutait 28 px à la marge du cadre. Toute page de l'espace : `padding: 20px var(--dash-page-px) 48px`, 16 px de côté sur téléphone, onglets dans l'en-tête (`HubTabBar`), fond `--frame-bg` ; mesurer avec le vrai cadre (`.dash-layout`, `.dash-header`, `.dash-main`), jamais une page de test à marges inventées.
-- **À faire** : cinq leçons de 3 minutes pour les nouveaux (à faire relire par Jason avant mise en ligne) ; atelier de janvier « Tes prix de 2027 » (ne rien afficher avant que le contenu existe) ; autres exercices.
+- **À faire** : cinq leçons de 3 minutes pour les nouveaux (à faire relire par Jason avant mise en ligne) ; nouveauté du mois (décision du 25/12/2026 : une par mois, relue par Jason, tâche mensuelle, `data/formations/CONSIGNES.md`), en commençant par l'atelier « Tes prix de 2027 » ; autres exercices.
 
 ## Pourquoi la refonte
 

@@ -1,0 +1,16 @@
+{
+  "etats": {
+    "a_ecrire": "À écrire",
+    "a_relire": "Prête, en attente de la relecture de Jason",
+    "en_ligne": "En ligne",
+    "attente": "En attente"
+  },
+  "nouveautes": [
+    { "mois": "2027-01", "format": "atelier", "slug": "atelier-prix-2027", "sujet": "Tes prix de 2027", "resultat": "Ton calendrier de prix de l'année est réglé", "etat": "a_ecrire", "note": "Ne pas refaire mettre-le-bon-prix-lcd ni tarification-dynamique : on part de son prix minimum déjà calculé et on règle l'année." },
+    { "mois": "2027-02", "format": "formation", "slug": "louer-aux-professionnels-en-deplacement", "sujet": "Louer aux professionnels en déplacement", "resultat": "Ton logement attire des séjours en semaine", "etat": "a_ecrire" },
+    { "mois": "2027-03", "format": "atelier", "slug": "atelier-papiers-declaration", "sujet": "Rassembler tes papiers de déclaration", "resultat": "Ton dossier est prêt avant d'ouvrir la déclaration", "etat": "a_ecrire", "note": "Fiscalité : sources officielles seulement (impots.gouv.fr, service-public.fr, BOFiP), règles de l'année de déclaration." },
+    { "mois": "2027-04", "format": "mise-a-jour", "slug": "google-my-business-lcd", "sujet": "Ta fiche Google", "resultat": "Ta fiche suit les règles du moment", "etat": "a_ecrire", "note": "Vérifier si le test des questions oui/non de Google est arrivé en France, et l'état du bloc locations de vacances." },
+    { "mois": "2027-05", "format": "atelier", "slug": "atelier-livret-ete", "sujet": "Ton livret prêt pour l'été", "resultat": "Ton livret répond aux questions de l'été", "etat": "a_ecrire" },
+    { "mois": "2027-06", "format": "formation", "slug": "equiper-logement-chaleur", "sujet": "Équiper ton logement pour la chaleur", "resultat": "Ton logement reste agréable pendant les fortes chaleurs", "etat": "a_ecrire" }
+  ]
+}
