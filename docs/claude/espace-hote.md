@@ -359,3 +359,11 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - **Pastille du logement** (`ScopeChip`) : ouvre toujours la feuille `LogementSheet` (plus la liste du système, qui couvrait la page sur iPhone), avec l'adresse, « Gérer mes logements » et « Ajouter ». Recherche à partir de 8 logements.
 - **« Ma semaine » au téléphone** : le nom du logement est au-dessus de sa ligne, jamais à côté (un nom long passait sous les cases).
 - **Supprimer** : un seul passage, `useSupprimerLogement` (corbeille de « Mes logements » et bas de la fiche). Contrats, séjours et revenus gardés (`on delete set null`) ; messages épinglés et publications Facebook du logement effacés ; calendriers débranchés. Un nom déjà vu dans un séjour ou un contrat reste dans le sélecteur.
+
+## Calendrier : formulaire d'ajout refait (25/12/2026, maquette validée par Jason : « il y a trop de boutons, c'est à l'ancienne »)
+
+- `calendrier/EventForm.tsx` (styles `jf-`, `FORM_CSS` dans `cal-css.ts`), calculs dans `lib/calendar/saisie.ts` (testés). Le titre change le type (Réservation, Ménage, Rendez-vous, Tâche), une seule croix, une information par ligne, un seul bouton qui dit ce qui manque ou ce qui va se passer. Plus de flèche retour, d'« Annuler » ni de « Formulaire complet ».
+- Dates : carte en deux moitiés, pastille « N nuits » sur la séparation, mois à toucher (arrivée puis départ). Rendez-vous et tâche : un jour, « Plusieurs jours » sous le mois. Le jour d'un rendez-vous existant peut maintenant être changé.
+- **Déjà réservé = prévenir, jamais bloquer** : jours barrés, « déjà réservé » à côté du logement, bandeau. Compléter une réservation importée (iCal) passe par les mêmes dates. Logement hors de la sélection du menu : aucun état affiché, ses séjours ne sont pas chargés.
+- Voyageur nouveau : le nom écrit est créé **à l'enregistrement** (`addVoyageur`), pas avant ; un nouvel essai après échec ne le crée pas deux fois.
+- Après l'ajout (`AddedBody`) : « Préparer le contrat » (`/dashboard/voyageurs/<id>?contract=<séjour>`, seulement avec un voyageur) et « Annuler cet ajout » (le voyageur créé reste dans le carnet).

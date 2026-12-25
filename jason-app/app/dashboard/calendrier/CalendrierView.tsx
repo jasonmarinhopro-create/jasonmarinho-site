@@ -27,12 +27,14 @@ import { CHECKLIST_ITEMS, DAYS_FR, MONTHS_FR, catToDisplay, parseQuickAdd, type 
 import { eventIsFor, logementOfText, normNom, type LogementScope } from '@/lib/logements/scope'
 import { disconnectIcal } from '../logements/actions'
 import ConnectForm from './ConnectForm'
-import { CANAL_CSS, CAL_CSS } from './cal-css'
+import { CANAL_CSS, CAL_CSS, FORM_CSS } from './cal-css'
 import MonthGrid, { type GridItem } from './MonthGrid'
 import ListView from './ListView'
 import PlanningView, { PLAN_CSS } from './PlanningView'
 import { BEAUCOUP, plat } from '@/lib/logements/liste'
-import EventForm, { type FormCat, type FormValues } from './EventForm'
+import EventForm, { AddedBody, type Added, type FormCat, type FormValues } from './EventForm'
+import { isTaken, splitName } from '@/lib/calendar/saisie'
+import { addVoyageur } from '../voyageurs/actions'
 import { Connect, DayBody, longDay, PanelHead, shortDay, StayBody, SuiviBody, type PanelData, type StayEdit } from './StayPanel'
 
 // Fenêtres peu fréquentes : chargées seulement à l'ouverture
@@ -70,6 +72,7 @@ type View =
   | { t: 'day' | 'connect' }
   | { t: 'stay' | 'suivi'; key: string }
   | { t: 'form'; init: FormInit; editing: CalEvent | null; range: boolean; id: number }
+  | { t: 'added'; a: Added }
 type Mode = 'month' | 'list' | 'planning'
 const isMode = (v: unknown): v is Mode => v === 'month' || v === 'list' || v === 'planning'
 type Filter = 'all' | 'sejours' | 'menages' | 'rdv-tache' | 'synchro'
@@ -515,27 +518,58 @@ export default function CalendrierView({
     })
   }
 
+  /** Voyageur créé pendant l'ajout : si la réservation échoue, un nouvel essai ne le crée pas deux fois */
+  const cree = useRef<{ nom: string; id: string } | null>(null)
   function submit(f: FormValues, editing: CalEvent | null) {
     setError(null)
     startT(async () => {
-      if (f.cat === 'sejour') {
-        const res = await createSejourFromCalendar({
-          voyageur_id: f.voyageurId || null, logement_id: f.logementId,
-          logement_nom: logementOptions.find(l => l.id === f.logementId)?.nom ?? 'Logement',
-          date_arrivee: f.start, date_depart: f.end, montant: amount(f.montant), contrat_statut: 'nouveau',
-        })
-        if (res.error || !res.sejour) { setError(res.error ?? "Impossible de créer la réservation."); return }
-        const created = res.sejour
-        setSejours(p => (p.some(s => s.id === created.id) ? p : [...p, created]))
-      } else {
+      try {
         const nom = logementOptions.find(l => l.id === f.logementId)?.nom
-        const body = { title: multi && f.cat === 'menage' && nom ? `Ménage · ${nom}` : f.title.trim(), logement_id: f.logementId || null, end_date: f.end && f.end !== f.start ? f.end : null, start_time: f.t0 || null, end_time: f.t1 || null, category: f.cat, description: f.desc.trim() || null }
-        const res = editing ? await updateCalendarEvent(editing.id, body) : await createCalendarEvent({ ...body, date: f.start })
-        if (res.error || !res.event) { setError(res.error ?? "L'événement n'a pas été enregistré."); return }
-        const ev = res.event as CalEvent
-        setEvents(p => [...p.filter(e => e.id !== ev.id), ev])
-      }
-      setSelected(f.start); goTo(f.start); backToDay()
+        let a: Added
+        if (f.cat === 'sejour') {
+          let vid = f.voyageurId || null
+          if (!vid && f.nouveau) {
+            if (cree.current?.nom !== f.nouveau) {
+              const v = await addVoyageur(splitName(f.nouveau))
+              if (v.error || !v.id) { setError("Le voyageur n'a pas été créé. Réessaie."); return }
+              cree.current = { nom: f.nouveau, id: v.id }
+            }
+            vid = cree.current.id
+          }
+          const res = await createSejourFromCalendar({
+            voyageur_id: vid, logement_id: f.logementId, logement_nom: nom ?? 'Logement',
+            date_arrivee: f.start, date_depart: f.end, montant: amount(f.montant), contrat_statut: 'nouveau',
+          })
+          if (res.error || !res.sejour) { setError(res.error ?? "La réservation n'a pas été enregistrée. Réessaie."); return }
+          cree.current = null
+          const created = res.sejour
+          setSejours(p => (p.some(s => s.id === created.id) ? p : [...p, created]))
+          a = { kind: 'sejour', id: created.id, titre: 'Réservation ajoutée', lieu: nom ?? '', start: f.start, end: f.end, qui: vid ? created.voyageur_label : '', contrat: vid ? `/dashboard/voyageurs/${vid}?contract=${created.id}` : null }
+        } else {
+          const body = { title: multi && f.cat === 'menage' && nom ? `Ménage · ${nom}` : f.title.trim(), logement_id: f.logementId || null, date: f.start, end_date: f.end && f.end !== f.start ? f.end : null, start_time: f.t0 || null, end_time: f.t1 || null, category: f.cat, description: f.desc.trim() || null }
+          const res = editing ? await updateCalendarEvent(editing.id, body) : await createCalendarEvent(body)
+          if (res.error || !res.event) { setError(res.error ?? "L'ajout n'a pas été enregistré. Réessaie."); return }
+          const ev = res.event as CalEvent
+          setEvents(p => [...p.filter(e => e.id !== ev.id), ev])
+          a = { kind: 'event', id: ev.id, titre: f.cat === 'menage' ? 'Ménage ajouté' : f.cat === 'rdv' ? 'Rendez-vous ajouté' : f.cat === 'tache' ? 'Tâche ajoutée' : 'Note ajoutée', lieu: nom ?? '', start: f.start, end: f.end, qui: f.cat === 'menage' ? '' : ev.title, contrat: null }
+        }
+        setSelected(f.start); goTo(f.start)
+        if (editing) backToDay()
+        else { setRange(null); show({ t: 'added', a }) }
+      } catch { setError("L'enregistrement n'a pas abouti. Vérifie ta connexion, puis réessaie.") }
+    })
+  }
+
+  function undoAdd(a: Added) {
+    setError(null)
+    startT(async () => {
+      try {
+        const err = a.kind === 'sejour' ? !(await deleteSejourFromCalendar({ id: a.id })).ok : !!(await deleteCalendarEvent(a.id)).error
+        if (err) { setError("L'ajout n'a pas été annulé. Réessaie."); return }
+        if (a.kind === 'sejour') setSejours(p => p.filter(x => x.id !== a.id))
+        else setEvents(p => p.filter(x => x.id !== a.id))
+        closeSheet()
+      } catch { setError("L'ajout n'a pas été annulé. Vérifie ta connexion.") }
     })
   }
 
@@ -656,14 +690,13 @@ export default function CalendrierView({
       <ConnectForm key={connectKey} logements={logementOptions} fixedId={scope?.id ?? null} virtualNom={scope && !scope.id ? scope.nom : null} onDone={backToDay} />
     </>
   } else if (view.t === 'form') {
-    body = <>
-      <PanelHead title={view.editing ? 'Modifier' : 'Ajouter au calendrier'} onBack={backToDay} onClose={closeSheet} />
-      <EventForm
-        key={view.id} initial={view.init} editing={!!view.editing} isRange={view.range} multi={multi} logements={logementOptions} voyageurs={voyageurOptions}
-        pending={pending} error={error} onSubmit={f => submit(f, view.editing)} onCancel={backToDay}
-        onFull={f => setResaModal({ logementNom: logementOptions.find(l => l.id === f.logementId)?.nom, dateArrivee: f.start, dateDepart: f.end })}
-      />
-    </>
+    body = <EventForm
+      key={view.id} initial={view.init} editing={!!view.editing} isRange={view.range} multi={multi} logements={logementOptions} voyageurs={voyageurOptions}
+      pending={pending} error={error} onSubmit={f => submit(f, view.editing)} onClose={closeSheet}
+      takenAt={(nom, a, b) => (scope && normNom(scope.nom) !== normNom(nom) ? null : isTaken(allStays, nom, a, b))}
+    />
+  } else if (view.t === 'added') {
+    body = <AddedBody a={view.a} pending={pending} error={error} onClose={closeSheet} onUndo={() => undoAdd(view.a)} />
   } else if (stay && view.t === 'suivi') {
     body = <>
       <PanelHead title="Suivi du séjour" sub={`${stay.who} · ${stay.logement}`} onBack={() => openStay(stay.key)} onClose={closeSheet} />
@@ -702,7 +735,7 @@ export default function CalendrierView({
 
   return (
     <div className="jc-vars jc-root">
-      <InlineStyle css={CANAL_CSS + CAL_CSS + PLAN_CSS} />
+      <InlineStyle css={CANAL_CSS + CAL_CSS + PLAN_CSS + FORM_CSS} />
       {dialog}
       <div className="jc-card">
         <div className="jc-main">
