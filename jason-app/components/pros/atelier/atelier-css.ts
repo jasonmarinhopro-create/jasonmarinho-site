@@ -43,7 +43,7 @@ export const AT_CSS = `
 .at-err{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--danger-bg);color:var(--danger-text);font-size:14px;line-height:1.45}
 /* La fiche */
 .at-fiche{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;overflow:hidden}
-.at-cov{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;box-sizing:border-box;background:linear-gradient(135deg,#E3ECE5,#BFD5C9);background-size:cover;background-position:center;color:#fff}
+.at-cov{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:62px 22px 22px;box-sizing:border-box;background:linear-gradient(135deg,#E3ECE5,#BFD5C9);background-size:cover;background-position:center;color:#fff}
 .at-cov.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,30,22,.82))}
 .at-cov>*{position:relative}
 .at-cov.no{color:#0B1D16}
@@ -112,7 +112,7 @@ html.jm-tabbar-on .at.tel .at-bar{bottom:calc(var(--jm-tabbar-h) + 24px)}
 .at.seul .at-pied{grid-template-columns:minmax(0,1fr)}
 html.at-plein .jm-tb{display:none!important}
 @media (max-width:600px){
-.at-cov{min-height:210px;padding:18px}.at-bl{padding:15px 18px 18px}.at-bl.vide{padding:12px}
+.at-cov{min-height:210px;padding:62px 18px 18px}.at-bl{padding:15px 18px 18px}.at-bl.vide{padding:12px}
 .at-fms{grid-template-columns:minmax(0,1fr);gap:0}.at-fm,.at-fm.top{border:none;border-top:1px solid var(--line-soft);border-radius:0;padding:11px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;font-size:14px}.at-fm:first-child{border-top:none}.at-fm b{font-size:15.5px}.at-fm .p{font-size:21px;margin:0}.at-fm em{grid-column:1/-1;justify-self:start}.at-fm .d{grid-column:1/-1}
 .at-next{flex-wrap:wrap;padding:16px}.at-next .at-b{width:100%;border-radius:14px;min-height:50px;font-size:15px}.at-next b{font-size:16px}.at-next span{font-size:14.5px}
 .at-duo{grid-template-columns:minmax(0,1fr)}.at-vue{padding:18px}

@@ -10,7 +10,7 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import { chercher } from '@/lib/logements/liste'
 import { loadInfos, recents, type LogementInfo } from './scope-client'
 
-export default function LogementPicker({ choices, current, onPick, onClose, focus = true, search = true, fiche = false }: {
+export default function LogementPicker({ choices, current, onPick, onClose, focus = true, search = true, fiche = false, situations }: {
   choices: Array<{ id: string; nom: string }>
   /** Identifiant, ou 'all' */
   current: string
@@ -22,6 +22,8 @@ export default function LogementPicker({ choices, current, onPick, onClose, focu
   search?: boolean
   /** Feuille : grandes lignes, avec l'adresse */
   fiche?: boolean
+  /** Où en est chaque logement (« Libre ce soir… »), à la place de l'adresse */
+  situations?: Map<string, string>
 }) {
   const [q, setQ] = useState('')
   const [on, setOn] = useState(0)
@@ -43,7 +45,7 @@ export default function LogementPicker({ choices, current, onPick, onClose, focu
   const row = (l: { id: string; nom: string; proprietaire: string | null; adresse?: string | null }, i: number) => (
     <button key={`${i}-${l.id}`} type="button" className={`lp-o${i === on ? ' at' : ''}${l.id === current ? ' cur' : ''}`} aria-current={l.id === current || undefined} onClick={() => onPick(l.id)} onMouseMove={() => setOn(i)}>
       {fiche ? <>
-        <i>{l.id === 'all' ? <SquaresFour size={18} /> : <House size={18} />}</i><span>{l.nom}{(l.proprietaire || l.adresse) && <em>{l.proprietaire || l.adresse}</em>}</span>{l.id === current && <Check size={18} weight="bold" aria-hidden />}
+        <i>{l.id === 'all' ? <SquaresFour size={18} /> : <House size={18} />}</i><span>{l.nom}{(situations?.get(l.id) || l.proprietaire || l.adresse) && <em>{situations?.get(l.id) || l.proprietaire || l.adresse}</em>}</span>{l.id === current && <Check size={18} weight="bold" aria-hidden />}
       </> : <>
         <i>{l.id === current ? <Check size={13} weight="bold" /> : l.id === 'all' ? <SquaresFour size={13} /> : null}</i><span>{l.nom}</span>{l.proprietaire && <small>{l.proprietaire}</small>}
       </>}

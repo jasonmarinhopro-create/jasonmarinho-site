@@ -563,7 +563,7 @@ const s: Record<string, React.CSSProperties> = {
   card: { display: 'flex', flexDirection: 'column', borderRadius: 18, background: 'var(--surface)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)', minWidth: 0 },
   cardMain: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: 1, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)', minWidth: 0 },
   cardActions: { display: 'flex', borderTop: '1px solid var(--border)', borderRadius: '0 0 17px 17px', overflow: 'hidden' },
-  cardAction: { flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 8px', fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none', minWidth: 0, whiteSpace: 'nowrap' },
+  cardAction: { flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '10px 4px', fontSize: 12.5, fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none', minWidth: 0, whiteSpace: 'nowrap' },
   note: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: tint(AMBER, 10), border: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
   split: { display: 'flex', gap: 3, height: 8, borderRadius: 999, overflow: 'hidden' },
   splitBar: { height: '100%', borderRadius: 999, minWidth: 4 },

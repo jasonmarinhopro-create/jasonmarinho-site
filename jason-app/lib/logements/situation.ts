@@ -32,3 +32,12 @@ export function resume30(stays: Array<{ arrive: string; depart: string }>, today
   const nuits = n === 0 ? 'Aucune nuit louée' : `${n} ${n > 1 ? 'nuits louées' : 'nuit louée'}`
   return `${nuits} sur 30, ${w === 0 ? 'aucun week-end libre' : `${w} ${w > 1 ? 'week-ends libres' : 'week-end libre'}`}`
 }
+
+/** Les 14 prochaines nuits, louées ou libres */
+export function nuits14(stays: Array<{ arrive: string; depart: string }>, today: string): Array<{ jour: number; prise: boolean }> {
+  const [y, m, d] = today.split('-').map(Number)
+  return Array.from({ length: 14 }, (_, k) => {
+    const iso = new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10)
+    return { jour: Number(iso.slice(8)), prise: stays.some(s => s.arrive <= iso && iso < s.depart) }
+  })
+}
