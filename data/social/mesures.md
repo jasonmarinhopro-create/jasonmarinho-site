@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-25 00:08 UTC.
+Mis à jour le 2026-12-25 10:39 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -81,6 +81,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 (récent) | texte | (sans nom) | ? | 0 | 0 | ? | ? | ? | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
 | 2026-12-24 (récent) | photo | threads-test-du-chauffage | 15 | 0 | 0 | ? | 0 | 0 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
@@ -119,7 +120,7 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 163
+- instagram · autres liens (bio, liens suivis) : 162
 - facebook · autres liens (bio, liens suivis) : 109
 - instagram · messages privés : 87
 - facebook · groupes : 39
