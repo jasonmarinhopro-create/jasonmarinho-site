@@ -10,17 +10,18 @@ import Link from 'next/link'
 import {
   Plus, UploadSimple, DownloadSimple, MagnifyingGlass, DotsThree, X, Warning,
   Broom, Lightning, Percent, House, Receipt, ShieldCheck, HandCoins, Hammer, Couch, ArrowsClockwise,
-  Calculator, Bank, Buildings, DotsThreeCircle, Repeat, CalendarCheck, Info, Check, Camera, Paperclip,
+  Calculator, Bank, Buildings, DotsThreeCircle, Repeat, CalendarCheck, Camera, Paperclip, NotePencil,
 } from '@phosphor-icons/react/dist/ssr'
 import {
   createRevenusEntry, deleteRevenusEntry, cancelSejourRevenus, cancelContractRevenus,
   setEntryADeclarer, createCharge, updateCharge, deleteCharge,
 } from '@/app/dashboard/revenus/actions'
+import { Compteur, Grand, Interrupteur, Ligne, Pastilles, Question } from '@/components/mf/form'
 import ImportCSVModal from '@/app/dashboard/revenus/ImportCSVModal'
 import { CHARGE_CATEGORIES, chargeCategory } from '@/lib/finances/categories'
 import { monthLabel, buildChargeLines, echeances, type Frequence } from '@/lib/finances/engine'
 import { dotationAnnuelle } from '@/lib/finances/fiscal'
-import { Card, COLORS, dateCourte, eur, eurPrecis, ui } from '../_ui/ui'
+import { COLORS, eur, eurPrecis, ui } from '../_ui/ui'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { sansFacture } from '@/lib/finances/reste'
 import { ACCEPTE, envoyerFacture, FactureBloc } from './facture-client'
@@ -494,13 +495,13 @@ function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLog
 
 // ─── Saisie ───────────────────────────────────────────────────────────────
 
-function Modal({ title, onClose, children, width }: { title: string; onClose: () => void; children: React.ReactNode; width?: number }) {
+function Modal({ title, onClose, children, width = 540 }: { title: string; onClose: () => void; children: React.ReactNode; width?: number }) {
   return (
-    <div style={s.overlay} onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div style={{ ...s.modal, ...(width ? { maxWidth: width } : null) }} onClick={e => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h2 style={{ ...ui.cardTitle, fontSize: 19 }}>{title}</h2>
-          <button type="button" onClick={onClose} style={s.more} aria-label="Fermer"><X size={18} /></button>
+    <div className="fm-f" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
+      <div style={{ maxWidth: width }} onClick={e => e.stopPropagation()}>
+        <div className="mf-ti" style={{ marginBottom: 16, flexWrap: 'nowrap' }}>
+          <h2 style={{ fontSize: 24 }}>{title}</h2>
+          <button type="button" onClick={onClose} className="mf-rb" aria-label="Fermer"><X size={19} /></button>
         </div>
         {children}
       </div>
@@ -508,13 +509,27 @@ function Modal({ title, onClose, children, width }: { title: string; onClose: ()
   )
 }
 
-function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
+/** Une date dans une tuile : le calendrier est un bouton, pas un champ */
+function Jour({ label, large, ...p }: { label: string; large?: boolean } & React.ComponentProps<typeof CalendarInput>) {
+  return <div className={`fm-l${large ? ' w' : ''}`}><span className="c"><span className="n">{label}</span><CalendarInput {...p} ariaLabel={label} style={{ border: 0, background: 'none', padding: 0, minHeight: 28, fontSize: 16, fontWeight: 500 }} /></span></div>
+}
+
+/** Le logement : pastilles jusqu'à 4, champ à suggestions au-delà */
+function Lieu({ noms, value, onChange }: { noms: string[]; value: string; onChange: (v: string) => void }) {
+  if (noms.length === 1 && value === noms[0]) return null
+  if (noms.length > 0 && noms.length <= 4 && (!value || noms.includes(value))) return <Pastilles label="Quel logement ?" value={value} onChange={onChange} choix={noms.map(n => ({ v: n, t: n, Icon: House }))} />
+  return <Ligne Icon={House} label="Logement" large><SuggestInput value={value} onChange={onChange} options={noms} ariaLabel="Logement" placeholder="Quel logement ?" /></Ligne>
+}
+
+function Valider({ err, pending, onSave, onClose, t }: { err: string | null; pending: boolean; onSave: () => void; onClose: () => void; t: string }) {
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12.5, fontWeight: 600, color: 'var(--text-2)' }}>
-      {label}
-      {children}
-      {hint && <span style={{ fontWeight: 400, color: 'var(--text-muted)', fontSize: 12 }}>{hint}</span>}
-    </label>
+    <div className="w">
+      {err && <p className="mf-err" role="alert" style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 6 }}><Warning size={15} weight="fill" />{err}</p>}
+      <div className="fm-b">
+        <button type="button" onClick={onSave} disabled={pending} className="mf-cta">{pending ? 'Enregistrement…' : t}</button>
+        <button type="button" onClick={onClose} className="mf-lk">Annuler</button>
+      </div>
+    </div>
   )
 }
 
@@ -558,53 +573,20 @@ function RevenuModal({ logementNoms, defaultLogement, onClose }: { logementNoms:
   ]
 
   return (
-    <Modal title="Nouveau revenu" onClose={onClose} width={500}>
-      <div style={s.form}>
-        <div style={cm.amountBox} className="amount-box">
-          <span style={cm.amountLabel}>Montant reçu</span>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <input inputMode="decimal" value={montant} onChange={e => setMontant(e.target.value)} placeholder="0" aria-label="Montant reçu en euros" className="amount-input no-ring" style={cm.amountInput} autoFocus />
-            <span style={cm.amountEuro}>€</span>
+    <Modal title="Un revenu" onClose={onClose} width={520}>
+      <div className="fm">
+        <Grand label="J’ai reçu" value={null} onChange={() => {}} texte={{ value: montant, onChange: setMontant }} large xl autoFocus />
+        <Question t="Pour quoi ?">
+          <div className="fm-i" role="group">
+            {TYPES.map(t => <button key={t.key} type="button" aria-pressed={type === t.key} className={type === t.key ? 'on' : ''} onClick={() => setType(t.key)}><t.Icon size={24} weight={type === t.key ? 'fill' : 'regular'} />{t.label}</button>)}
           </div>
-        </div>
-        <div style={cm.block}>
-          <span style={cm.label}>Type</span>
-          <div style={cm.cats} className="grid-4" role="radiogroup" aria-label="Type">
-            {TYPES.map(t => {
-              const on = type === t.key
-              return (
-                <button key={t.key} type="button" role="radio" aria-checked={on} onClick={() => setType(t.key)}
-                  style={{ ...cm.cat, ...(on ? { border: '1.5px solid var(--accent-border-2)', background: 'var(--accent-bg)', color: 'var(--text)' } : null) }}>
-                  <span style={{ ...cm.catIcon, background: on ? 'var(--accent-text)' : 'var(--accent-bg)', color: on ? 'var(--bg)' : 'var(--accent-text)' }}><t.Icon size={15} weight={on ? 'fill' : 'regular'} /></span>
-                  {t.label}
-                </button>
-              )
-            })}
-          </div>
-          {type === 'caution' && <p style={cm.hint}><Info size={14} style={{ flexShrink: 0, marginTop: 1 }} />Une caution n'est jamais un revenu : elle apparaît dans le journal sans compter dans ton chiffre d'affaires ni dans la fiscalité.</p>}
-        </div>
-        <div style={s.formRow}>
-          <Field label="Date du paiement"><CalendarInput value={date} onChange={setDate} ariaLabel="Date du paiement" /></Field>
-          <Field label="Logement">
-            <SuggestInput value={logement} onChange={setLogement} options={logementNoms} ariaLabel="Logement" style={s.input} />
-          </Field>
-        </div>
-        <div style={cm.block}>
-          <span style={cm.label}>Reçu par</span>
-          <div style={cm.segment} className="grid-4" role="radiogroup" aria-label="Moyen de paiement">
-            {MODES.map(x => (
-              <button key={x.key} type="button" role="radio" aria-checked={mode === x.key} onClick={() => setMode(x.key)} style={{ ...cm.segBtn, ...(mode === x.key ? cm.segOn : null) }}>{x.label}</button>
-            ))}
-          </div>
-        </div>
-        <Field label="Note (facultatif)"><input value={description} onChange={e => setDescription(e.target.value)} placeholder="ex. Réservation directe famille Martin" style={s.input} /></Field>
-        {error && <p style={{ margin: 0, fontSize: 12.5, color: COLORS.charges, display: 'flex', gap: 6, alignItems: 'center' }}><Warning size={14} weight="fill" />{error}</p>}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap-reverse' }}>
-          <button type="button" onClick={onClose} style={{ ...ui.btn, flex: '1 1 120px', justifyContent: 'center', background: 'var(--surface)', color: 'var(--text-2)', border: '1px solid var(--border)' }}>Annuler</button>
-          <button type="button" onClick={save} disabled={pending} style={{ ...ui.btn, flex: '2 1 180px', justifyContent: 'center', opacity: pending ? 0.7 : 1 }}>
-            <Check size={15} weight="bold" />{pending ? 'Enregistrement…' : 'Ajouter le revenu'}
-          </button>
-        </div>
+        </Question>
+        {type === 'caution' && <p className="fm-a">Une caution n&apos;est jamais un revenu : elle apparaît dans le journal, sans compter dans ton argent ni dans tes impôts.</p>}
+        <Pastilles label="Reçu par" value={mode} onChange={setMode} choix={MODES.map(x => ({ v: x.key, t: x.label }))} />
+        <Lieu noms={logementNoms} value={logement} onChange={setLogement} />
+        <Jour label="Reçu le" value={date} onChange={setDate} />
+        <Ligne Icon={NotePencil} label="Une note"><input value={description} onChange={e => setDescription(e.target.value)} placeholder="Facultatif" /></Ligne>
+        <Valider err={error} pending={pending} onSave={save} onClose={onClose} t="Ajouter le revenu" />
       </div>
     </Modal>
   )
@@ -720,183 +702,67 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
   const freqLabel = FREQS.find(f => f.key === freq)
 
   return (
-    <Modal title={row ? (row.frequence ? 'Modifier la charge récurrente' : 'Modifier la charge') : 'Nouvelle dépense'} onClose={onClose} width={540}>
-      <div style={s.form}>
-        {/* Montant */}
-        <div style={cm.amountBox} className="amount-box">
-          <span style={cm.amountLabel}>{amort ? 'Montant total payé' : 'Montant'}</span>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <input
-              inputMode="decimal" value={montant} onChange={e => setMontant(e.target.value)} placeholder="0" aria-label="Montant en euros"
-              className="amount-input no-ring" style={cm.amountInput} autoFocus={!row}
-            />
-            <span style={cm.amountEuro}>€</span>
-            {freqLabel?.short && <span style={{ fontSize: 14, color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{freqLabel.short}</span>}
-          </div>
-        </div>
+    <Modal title={row ? (row.frequence ? 'Une dépense qui revient' : 'Modifier la dépense') : 'Une dépense'} onClose={onClose} width={580}>
+      <div className="fm">
+        <Grand label={amort ? 'Montant total payé' : categorie === 'credit' && deductible ? 'Les intérêts' : 'J’ai payé'} value={null} onChange={() => {}} texte={{ value: montant, onChange: setMontant }} suffixe={freqLabel?.short} large xl autoFocus={!row} />
 
-        {/* Catégorie */}
-        <div style={cm.block}>
-          <span style={cm.label}>Catégorie</span>
-          <div style={cm.cats} role="radiogroup" aria-label="Catégorie">
+        <Question t="Pour quoi ?">
+          <div className="fm-i" role="group">
             {CHARGE_CATEGORIES.filter(c => c.slug !== 'commissions_plateforme' || categorie === 'commissions_plateforme').map(c => {
               const Icon = CAT_ICON[c.slug] ?? DotsThreeCircle
               const on = categorie === c.slug
-              return (
-                <button
-                  key={c.slug} type="button" role="radio" aria-checked={on} onClick={() => pickCategorie(c.slug)}
-                  style={{ ...cm.cat, ...(on ? { border: `1.5px solid ${c.color}`, background: `${c.color}1A`, color: 'var(--text)' } : null) }}
-                >
-                  <span style={{ ...cm.catIcon, background: on ? c.color : `${c.color}1F`, color: on ? '#fff' : c.color }}><Icon size={15} weight={on ? 'fill' : 'regular'} /></span>
-                  <span>{c.label}</span>
-                </button>
-              )
+              return <button key={c.slug} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => pickCategorie(c.slug)}><Icon size={24} weight={on ? 'fill' : 'regular'} />{c.label}</button>
             })}
           </div>
-          {CAT_HINT[categorie] && (
-            <p style={cm.hint}>
-              <Info size={14} style={{ flexShrink: 0, marginTop: 1 }} />
-              <span>{CAT_HINT[categorie]}{CAT_HINT_RULE[categorie] && <><br /><RuleSource k={CAT_HINT_RULE[categorie]} /></>}</span>
-            </p>
-          )}
-          <FiscalGuide />
-        </div>
+        </Question>
+        {CAT_HINT[categorie] && <p className="fm-a">{CAT_HINT[categorie]}{CAT_HINT_RULE[categorie] && <><br /><RuleSource k={CAT_HINT_RULE[categorie]} /></>}</p>}
 
         {categorie === 'credit' && (
-          <Field label="Capital remboursé à chaque échéance" hint={deductible ? 'En plus des intérêts écrits au-dessus. Il ne se déduit pas, mais il compte dans ce qu’il te reste.' : 'Laisse vide si le montant au-dessus est ta mensualité entière.'}>
-            <input inputMode="decimal" value={capital} onChange={e => setCapital(e.target.value)} placeholder="ex. 375" style={s.input} />
-          </Field>
+          <>
+            <Ligne Icon={HandCoins} label="Capital remboursé à chaque échéance" unite="€" large><input inputMode="decimal" value={capital} onChange={e => setCapital(e.target.value)} placeholder="375" /></Ligne>
+            <p className="fm-a">{deductible ? 'En plus des intérêts écrits au-dessus. Il ne se déduit pas, mais il compte dans ce qu’il te reste.' : 'Laisse vide si le montant au-dessus est ta mensualité entière.'}</p>
+          </>
         )}
 
-        {/* Fréquence */}
-        {categorie && !amort && (
-          <div style={cm.block}>
-            <span style={cm.label}>Elle revient</span>
-            <div style={cm.segment} className="grid-4" role="radiogroup" aria-label="Fréquence">
-              {FREQS.map(f => (
-                <button
-                  key={f.key || 'once'} type="button" role="radio" aria-checked={frequence === f.key}
-                  onClick={() => { setFrequence(f.key); setFreqTouched(true) }}
-                  style={{ ...cm.segBtn, ...(frequence === f.key ? cm.segOn : null) }}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {categorie && !amort && <Pastilles label="Elle revient ?" value={frequence} onChange={v => { setFrequence(v); setFreqTouched(true) }} choix={FREQS.map(f => ({ v: f.key, t: f.label }))} />}
 
-        {/* Investissement amorti */}
         {amort && (
-          <div style={cm.amortBox}>
-            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' }}>
-              Saisis <strong>le montant total</strong> (toutes factures réunies) à la date où les travaux sont <strong>terminés</strong> et le logement de nouveau louable, ou à la date d'achat du mobilier. L'amortissement démarre à cette date.
-            </p>
-            <span style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><RuleSource k="depart" /><RuleSource k="amortissables" /></span>
-            <span style={cm.label}>Amorti sur <span style={{ fontWeight: 400, color: 'var(--text-3)' }}>(la loi ne fixe pas de durée : c’est la durée normale d’utilisation)</span></span>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {DUREES.map(x => (
-                <button key={x.ans} type="button" onClick={() => setDuree(String(x.ans))} style={{ ...cm.pill, ...(d === x.ans ? cm.pillOn : null) }}>
-                  {x.label} <span style={{ opacity: 0.7 }}>{x.ans} ans</span>
-                </button>
-              ))}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <input inputMode="numeric" value={duree} onChange={e => setDuree(e.target.value.replace(/\D/g, ''))} aria-label="Durée en années" style={{ ...s.input, width: 64, textAlign: 'center', padding: '7px 8px' }} />
-                <span style={{ fontSize: 13, color: 'var(--text-3)' }}>ans</span>
-              </div>
-            </div>
-            <RuleSource k="duree" />
-          </div>
+          <>
+            <p className="fm-a">Écris le montant total, toutes factures réunies. Le calcul démarre quand les travaux sont terminés et le logement de nouveau louable, ou à la date d&apos;achat des meubles. <RuleSource k="depart" /> <RuleSource k="amortissables" /></p>
+            <Pastilles label="Étalé sur combien d’années ?" value={d} onChange={v => setDuree(String(v))} choix={DUREES.map(x => ({ v: x.ans, t: `${x.label}, ${x.ans} ans` }))} />
+            <div className="w"><Compteur label="Nombre d’années" value={duree ? d : null} min={1} max={50} onChange={n => setDuree(n ? String(n) : '')} /></div>
+            <p className="fm-a">La loi ne fixe pas de durée : c&apos;est la durée normale d&apos;utilisation. <RuleSource k="duree" /></p>
+          </>
         )}
 
-        {/* Date(s) et logement */}
-        <div style={s.formRow}>
-          <Field label={dateLabel}><CalendarInput value={date} onChange={setDate} ariaLabel={dateLabel} /></Field>
-          {freq ? (
-            <Field label="Dernière échéance" hint="Facultatif : laisse vide si elle continue.">
-              <CalendarInput value={dateFin} onChange={setDateFin} ariaLabel="Dernière échéance" min={date} placeholder="Sans fin" />
-            </Field>
-          ) : (
-            <Field label="Logement">
-              <SuggestInput value={logement} onChange={setLogement} options={logementNoms} ariaLabel="Logement" style={s.input} />
-            </Field>
-          )}
-        </div>
-        {freq && (
-          <Field label="Logement">
-            <SuggestInput value={logement} onChange={setLogement} options={logementNoms} ariaLabel="Logement" style={s.input} />
-          </Field>
-        )}
+        <Lieu noms={logementNoms} value={logement} onChange={setLogement} />
+        <Jour label={dateLabel} value={date} onChange={setDate} />
+        {freq ? <Jour label="Dernière échéance" value={dateFin} onChange={setDateFin} min={date} placeholder="Sans fin" /> : null}
+        <Ligne Icon={NotePencil} label="Une note" large={!!freq}><input value={description} onChange={e => setDescription(e.target.value)} placeholder={amort ? 'Rénovation salle de bain' : 'Facultatif'} /></Ligne>
 
         {apercu && (
-          <div style={cm.apercu}>
+          <div className="fm-l w" style={{ background: 'var(--mf-soft)' }} role="status">
+            {apercu.amort ? <CalendarCheck size={22} /> : <Repeat size={22} />}
             {apercu.amort ? (
-              <>
-                <CalendarCheck size={18} weight="duotone" style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
-                <span>
-                  Soit <strong>{eur(apercu.annuite)} par an</strong> pendant {d} an{d > 1 ? 's' : ''}.
-                  {apercu.premiere < apercu.annuite - 0.5 && <> En {apercu.an}, année de mise en service, seulement <strong>{eur(apercu.premiere)}</strong> (au prorata à partir du {dateLongue(date)}).</>}
-                </span>
-              </>
+              <small className="c" style={{ color: 'var(--text-2)' }}>
+                Soit <strong>{eur(apercu.annuite)} par an</strong> pendant {d} an{d > 1 ? 's' : ''}.
+                {apercu.premiere < apercu.annuite - 0.5 && <> En {apercu.an}, la première année, seulement <strong>{eur(apercu.premiere)}</strong> : elle se compte à partir du {dateLongue(date)}.</>}
+              </small>
             ) : (
-              <>
-                <Repeat size={18} weight="bold" style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
-                <span>
-                  Tu la saisis une seule fois : <strong>{apercu.n} échéance{apercu.n > 1 ? 's' : ''}</strong> en {apercu.fin} pour l'instant, soit <strong>{eur(apercu.total)}</strong>
-                  {apercu.futures > 0 && <>, dont {apercu.futures} à venir marquée{apercu.futures > 1 ? 's' : ''} « Prévue »</>}. Les années suivantes s'ajoutent toutes seules.
-                </span>
-              </>
+              <small className="c" style={{ color: 'var(--text-2)' }}>
+                Tu l&apos;écris une seule fois : <strong>{apercu.n} échéance{apercu.n > 1 ? 's' : ''}</strong> en {apercu.fin}, soit <strong>{eur(apercu.total)}</strong>
+                {apercu.futures > 0 && <>, dont {apercu.futures} à venir marquée{apercu.futures > 1 ? 's' : ''} « Prévue »</>}. Les années suivantes s&apos;ajoutent toutes seules.
+              </small>
             )}
           </div>
         )}
 
-        <Field label="Note (facultatif)">
-          <input value={description} onChange={e => setDescription(e.target.value)} placeholder={amort ? 'ex. Rénovation salle de bain' : freq ? 'ex. Assurance PNO Hiscox' : 'ex. Facture du plombier'} style={s.input} />
-        </Field>
-
-        <button type="button" role="switch" aria-checked={deductible} onClick={() => setDeductible(v => !v)} style={cm.toggleRow}>
-          <span style={{ textAlign: 'left' }}>
-            <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>Déductible au régime réel</span>
-            <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>Compte dans la comparaison micro-BIC et réel dans Mon année</span>
-          </span>
-          <span style={{ ...cm.switch, background: deductible ? 'var(--accent-text)' : 'var(--border-2)' }}>
-            <span style={{ ...cm.knob, transform: deductible ? 'translateX(18px)' : 'translateX(0)' }} />
-          </span>
-        </button>
-
-        {error && <p style={{ margin: 0, fontSize: 12.5, color: COLORS.charges, display: 'flex', gap: 6, alignItems: 'center' }}><Warning size={14} weight="fill" />{error}</p>}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap-reverse' }}>
-          <button type="button" onClick={onClose} style={{ ...ui.btn, flex: '1 1 120px', justifyContent: 'center', background: 'var(--surface)', color: 'var(--text-2)', border: '1px solid var(--border)' }}>Annuler</button>
-          <button type="button" onClick={save} disabled={pending} style={{ ...ui.btn, flex: '2 1 180px', justifyContent: 'center', opacity: pending ? 0.7 : 1 }}>
-            <Check size={15} weight="bold" />{pending ? 'Enregistrement…' : row ? 'Enregistrer' : freq ? 'Ajouter la charge récurrente' : amort ? "Ajouter l'investissement" : 'Ajouter la charge'}
-          </button>
-        </div>
+        <Interrupteur t="Déductible au régime réel" s="Sert à comparer micro et réel dans Mon année" on={deductible} onChange={setDeductible} />
+        <div className="w"><FiscalGuide /></div>
+        <Valider err={error} pending={pending} onSave={save} onClose={onClose} t={row ? 'Enregistrer' : amort ? 'Ajouter cet achat' : 'Ajouter la dépense'} />
       </div>
     </Modal>
   )
-}
-
-const cm: Record<string, React.CSSProperties> = {
-  amountBox: { display: 'flex', flexDirection: 'column', gap: 4, padding: '14px 16px', borderRadius: 14, background: 'var(--bg-2)', border: '1px solid var(--border)' },
-  amountLabel: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: 0.4 },
-  amountInput: { flex: 1, minWidth: 0, border: 'none', outline: 'none', boxShadow: 'none', background: 'transparent', color: 'var(--text)', fontSize: 30, fontWeight: 700, fontFamily: 'var(--font-fraunces), Georgia, serif', padding: 0 },
-  amountEuro: { fontSize: 24, fontWeight: 600, color: 'var(--text-3)' },
-  block: { display: 'flex', flexDirection: 'column', gap: 7 },
-  label: { fontSize: 12.5, fontWeight: 600, color: 'var(--text-2)' },
-  cats: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(128px, 1fr))', gap: 6 },
-  cat: { display: 'flex', alignItems: 'center', gap: 8, padding: '7px 9px', borderRadius: 11, border: '1.5px solid var(--border)', background: 'var(--surface)', color: 'var(--text-2)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left', lineHeight: 1.2, minHeight: 42, minWidth: 0, transition: 'background 0.15s, border 0.15s' },
-  catIcon: { width: 26, height: 26, borderRadius: 8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'background 0.15s' },
-  hint: { margin: 0, display: 'flex', gap: 7, fontSize: 12.5, lineHeight: 1.45, color: 'var(--text-3)', padding: '8px 10px', borderRadius: 10, background: 'var(--bg-2)' },
-  segment: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 4, padding: 4, borderRadius: 12, background: 'var(--bg-2)', border: '1px solid var(--border)' },
-  segBtn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '8px 6px', borderRadius: 9, border: '1px solid transparent', background: 'transparent', color: 'var(--text-3)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' },
-  segOn: { background: 'var(--surface)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)', boxShadow: '0 1px 3px rgba(0,0,0,0.08)' },
-  amortBox: { display: 'flex', flexDirection: 'column', gap: 9, padding: 14, borderRadius: 14, background: 'rgba(255,213,107,0.12)', border: '1px solid rgba(255,213,107,0.45)' },
-  pill: { padding: '7px 11px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text-2)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
-  pillOn: { border: '1px solid var(--accent-border)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  apercu: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '11px 13px', borderRadius: 12, background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' },
-  toggleRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '11px 13px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--surface)', cursor: 'pointer', fontFamily: 'inherit', width: '100%' },
-  switch: { position: 'relative', width: 40, height: 22, borderRadius: 999, flexShrink: 0, transition: 'background 0.15s' },
-  knob: { position: 'absolute', top: 2, left: 2, width: 18, height: 18, borderRadius: 999, background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,0.25)', transition: 'transform 0.15s' },
 }
 
 const s: Record<string, React.CSSProperties> = {
@@ -923,12 +789,5 @@ const s: Record<string, React.CSSProperties> = {
   sub: { display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   dot: { width: 8, height: 8, borderRadius: 999, flexShrink: 0, display: 'inline-block' },
   badge: { fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0 },
-  more: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 8, border: 'none', background: 'transparent', color: 'var(--text-3)', cursor: 'pointer' },
-  menu: { position: 'absolute', right: 0, top: 34, zIndex: 20, minWidth: 220, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12, boxShadow: 'var(--shadow-lg)', padding: 6, display: 'flex', flexDirection: 'column' },
-  menuItem: { textAlign: 'left', padding: '9px 10px', borderRadius: 8, border: 'none', background: 'transparent', fontSize: 13, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' },
-  overlay: { position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 },
-  modal: { width: '100%', maxWidth: 460, maxHeight: '90vh', overflowY: 'auto', background: 'var(--floating-surface)', border: '1px solid var(--floating-border)', borderRadius: 18, padding: 22, boxShadow: 'var(--shadow-xl)' },
-  form: { display: 'flex', flexDirection: 'column', gap: 12 },
-  formRow: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 },
   input: { padding: '9px 11px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)', fontSize: 14, fontFamily: 'inherit', fontWeight: 400, width: '100%', boxSizing: 'border-box' },
 }

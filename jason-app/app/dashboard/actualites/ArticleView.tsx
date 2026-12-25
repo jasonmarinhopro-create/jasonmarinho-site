@@ -9,6 +9,7 @@ import { sansMotSeul, type Icone } from '@/lib/actualites/detail'
 import type { Annonce } from '@/lib/actualites/annonces'
 import { GUIDE_PATH } from '@/lib/guide/fiches'
 import LienAnnonce from './LienAnnonce'
+import MessageClients from './MessageClients'
 
 const ICONE: Record<Icone, typeof Clock> = {
   horloge: Clock, argent: Coins, maison: House, menage: Broom, document: FileText, loi: Scales, attente: HourglassMedium, hausse: TrendUp, baisse: TrendDown,
@@ -17,7 +18,8 @@ const ICONE: Record<Icone, typeof Clock> = {
 const TZ = { timeZone: 'Europe/Paris' } as const
 const jourDe = (iso: string, long = false) => new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso).toLocaleDateString('fr-FR', { ...TZ, ...(long ? { weekday: 'long' as const } : {}), day: 'numeric', month: 'long' }).replace(/\b1 /, '1er ')
 
-export default function ArticleView({ n, autres, annonces, jour, gardee, faites, onGarder, onPartager, onEtape, mur }: {
+export default function ArticleView({ pro = false, dire, n, autres, annonces, jour, gardee, faites, onGarder, onPartager, onEtape, mur }: {
+  pro?: boolean; dire: (texte: string) => void
   n: Nouvelle; autres: Nouvelle[]; annonces: Annonce[]; jour: string; gardee: boolean; faites: Set<string>
   onGarder: () => void; onPartager: () => void; onEtape: (k: number, total: number) => void; mur: React.ReactNode
 }) {
@@ -29,6 +31,13 @@ export default function ArticleView({ n, autres, annonces, jour, gardee, faites,
   const etapes = d?.etapes.length ? d.etapes : n.action ? [n.action] : []
   const nbFaites = etapes.filter((_, k) => faites.has(cleEtape(n.id, k))).length
   const reste = n.echeance ? joursEntre(jour, n.echeance) : -1
+
+  const concerne = d?.oui ? (
+    <section className="jr-c"><h2>Ça te concerne{'\u00a0'}?</h2><div className="ja-on">
+      <div className="o"><b><Check size={16} weight="bold" />Oui, si</b>{d.oui}</div>
+      {d.non && <div><b><X size={16} weight="bold" />Non, si</b>{d.non}</div>}
+    </div></section>
+  ) : null
 
   return (
     <>
@@ -56,18 +65,14 @@ export default function ArticleView({ n, autres, annonces, jour, gardee, faites,
       {n.ferme ? mur : (
         <div className="ja-2">
           <div>
-            {d?.oui && (
-              <section className="jr-c"><h2>Ça te concerne{'\u00a0'}?</h2><div className="ja-on">
-                <div className="o"><b><Check size={16} weight="bold" />Oui, si</b>{d.oui}</div>
-                {d.non && <div><b><X size={16} weight="bold" />Non, si</b>{d.non}</div>}
-              </div></section>
-            )}
+            {pro ? d?.message && <MessageClients texte={d.message} dire={dire} /> : concerne}
             <section className="jr-c">
               <h2>{texte ? 'L’essentiel' : 'Ce qui change'}</h2>
               {texte ? <p className="jo-x">{sansMotSeul(texte)}</p> : d!.points.map(p => {
                 const I = ICONE[p.icone]
                 return <div key={p.titre} className="ja-p"><span><I size={21} weight="bold" /></span><div><b>{p.titre}</b>{p.texte}</div></div>
               })}
+              {n.pourHotes && <p className="ja-hn">Cette nouvelle a été écrite pour les hôtes, tes{'\u00a0'}clients.</p>}
               {siteDe(n.source) && <div className="ja-s"><span>Source : {siteDe(n.source)}</span><a className="jo-l" href={n.source!} target="_blank" rel="noopener noreferrer">Lire l&apos;article d&apos;origine <ArrowUpRight size={13} weight="bold" /></a></div>}
             </section>
           </div>
@@ -82,6 +87,7 @@ export default function ArticleView({ n, autres, annonces, jour, gardee, faites,
                   : reste >= 0 && <p className="ja-d"><b>{jourDe(n.echeance!)}</b><span>{reste === 0 ? 'C’est aujourd’hui.' : reste === 1 ? 'C’est demain.' : `${reste < 15 ? 'Il te reste' : 'Tu as le temps, encore'} ${reste}\u00a0jours.`}</span></p>}
               </section>
             )}
+            {pro && concerne}
             {n.histoire.length > 0 && (
               <section className="jr-c jo-h"><h2>Le fil de l&apos;histoire</h2><ul>{n.histoire.map(e => <li key={e.id}><span suppressHydrationWarning>{new Date(e.date).toLocaleDateString('fr-FR', { ...TZ, day: 'numeric', month: 'short' })}</span><i /><span>{sansMotSeul(e.titre)}</span></li>)}</ul></section>
             )}

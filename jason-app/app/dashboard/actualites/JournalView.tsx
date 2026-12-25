@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, BookmarkSimple, CaretLeft, MagnifyingGlass } from '@phosphor-icons/react/dist/ssr'
-import { RUBRIQUES, cleEtape, moisDe, normaliser, siteDe, type DateRetenue, type Etape, type Nouvelle } from '@/lib/actualites/journal'
+import { NOUVELLES_GRATUITES, RUBRIQUES, cleEtape, moisDe, normaliser, siteDe, type DateRetenue, type Etape, type Nouvelle } from '@/lib/actualites/journal'
 import { sansMotSeul } from '@/lib/actualites/detail'
 import type { Annonce } from '@/lib/actualites/annonces'
 import { cocherJournal, markActualiteRead, toggleActualiteFavorite } from './actions'
 import ArticleView from './ArticleView'
 import DatesView, { type Etat } from './DatesView'
 import LienAnnonce from './LienAnnonce'
+import MessageClients from './MessageClients'
 
 const PAIEMENT = '/dashboard/actualites/abonnement'
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -17,8 +18,11 @@ const TZ = { timeZone: 'Europe/Paris' } as const
 const jourLong = (j: string) => new Date(`${j}T12:00:00Z`).toLocaleDateString('fr-FR', { ...TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const nomMois = (m: string, annee: string) => majuscule(new Date(`${m}-15T12:00:00Z`).toLocaleDateString('fr-FR', { ...TZ, month: 'long', ...(m.startsWith(annee) ? {} : { year: 'numeric' as const }) }))
 
-export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, jour, lues, gardees, coches, annonces }: {
-  nouvelles: Nouvelle[]; dates: DateRetenue[]; gratuit: boolean; prix: string; jour: string; lues: string[]; gardees: string[]; coches: { cle: string; etat: string }[]; annonces: Annonce[]
+/** Le journal d'un métier (components/actualites/JournalPro) : son nom, ses rubriques, ses dates si le pro déclare chaque trimestre */
+export interface JournalMetier { titre: string; rubriques: string[]; datesTrimestre: DateRetenue[] }
+
+export default function JournalView({ pro, nouvelles: brutes, dates: datesMois, gratuit, prix, jour, lues, gardees, coches, annonces }: {
+  pro?: JournalMetier; nouvelles: Nouvelle[]; dates: DateRetenue[]; gratuit: boolean; prix: string; jour: string; lues: string[]; gardees: string[]; coches: { cle: string; etat: string }[]; annonces: Annonce[]
 }) {
   const annee = jour.slice(0, 4)
   // Jamais un mot tout seul sur la dernière ligne (Jason, 24/12/2026)
@@ -27,7 +31,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
   })), [brutes])
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [q, setQ] = useState('')
-  const [vue, setVue] = useState<string | null>(null) // « gardees » ou un mois « 2026-11 »
+  const [vue, setVue] = useState<string | null>(null) // « gardees », un mois « 2026-11 » ou une rubrique (pros)
   const [tousMois, setTousMois] = useState(false)
   const [lu, setLu] = useState(() => new Set(lues))
   const [garde, setGarde] = useState(() => new Set(gardees))
@@ -108,6 +112,8 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
     cocher(liste)
   }
   const rappel = etats.get('rappel') !== 'non'
+  const trimestre = etats.get('urssaf-trimestre') === 'fait'
+  const dates = pro && trimestre ? pro.datesTrimestre : datesMois
   const partager = async (n: Nouvelle) => {
     const url = n.source ?? 'https://guidhote.fr'
     if (navigator.share) { await navigator.share({ title: n.titre, url }).catch(() => {}); return }
@@ -115,7 +121,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
   }
 
   const etiquette = (n: Nouvelle) => <div className="jo-q">{n.rubrique}<span>{date(n.date)}</span>{n.taVille && <b>Ta ville</b>}</div>
-  const action = (n: Nouvelle) => n.action && <div className="jo-f"><b>Ce que tu fais</b>{n.action}</div>
+  const action = (n: Nouvelle) => n.action && <div className="jo-f"><b>{pro ? 'Pour toi' : 'Ce que tu fais'}</b>{n.action}</div>
   const lien = (n: Nouvelle, sansDate = false) => (
     <a key={n.id} href={`#actu-${n.id}`} className={lu.has(n.id) ? 'jo-n lu' : 'jo-n'}>{n.titre}{!sansDate && <small>{date(n.date)}</small>}</a>
   )
@@ -154,7 +160,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
     const autres = [...lisibles.filter(n => n.rubrique === ouvert.rubrique && !lu.has(n.id)), ...lisibles].filter((n, i, l) => l.indexOf(n) === i).slice(0, 2)
     return (
       <div className="jr jo jc-vars ja" ref={page}>
-        <ArticleView n={ouvert} autres={autres} annonces={annonces} jour={jour} gardee={cles(ouvert).length > 0} faites={new Set([...etats].filter(e => e[1] === 'fait').map(e => e[0]))}
+        <ArticleView pro={!!pro} dire={texte => setDit({ texte })} n={ouvert} autres={autres} annonces={annonces} jour={jour} gardee={cles(ouvert).length > 0} faites={new Set([...etats].filter(e => e[1] === 'fait').map(e => e[0]))}
           onGarder={() => garder(ouvert)} onPartager={() => partager(ouvert)} onEtape={(k, total) => changerEtape(ouvert, k, total)}
           mur={mur('Lis la suite avec Standard', 'Cet article, ce que tu dois faire, et tout le journal.')} />
         {toast}
@@ -163,20 +169,23 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
   }
 
   const [une, ...suite] = nouvelles
-  const reste = nouvelles.slice(3)
+  const reste = nouvelles.slice(NOUVELLES_GRATUITES)
+  const rubriques: string[] = pro?.rubriques ?? RUBRIQUES
+  const vueRubrique = !!vue && rubriques.includes(vue)
   const mois = [...new Set(nouvelles.map(n => moisDe(n.date)))].sort().reverse()
   const mots = normaliser(q)
   const cherche = !!mots || !!vue
   const trouvees = !cherche ? [] : nouvelles.filter(n =>
-    mots ? mots.split(' ').every(m => normaliser(`${n.titre} ${n.texte} ${n.action ?? ''}`).includes(m)) : vue === 'gardees' ? cles(n).length > 0 : moisDe(n.date) === vue)
+    mots ? mots.split(' ').every(m => normaliser(`${n.titre} ${n.texte} ${n.action ?? ''}`).includes(m)) : vue === 'gardees' ? cles(n).length > 0 : vueRubrique ? n.rubrique === vue : moisDe(n.date) === vue)
   const fermer = () => { setQ(''); setVue(null) }
 
   const suiteDuJournal = reste.length === 0 ? null : (() => {
-    const rubriques = <div className="jo-r">{RUBRIQUES.map(r => ({ r, l: reste.filter(n => n.rubrique === r).slice(0, 4) })).map(({ r, l }) => <section key={r}><h4>{r}</h4>{l.length ? l.map(n => lien(n)) : <span className="jc-lab">Rien de neuf.</span>}</section>)}</div>
+    const colonnes = <div className={pro ? 'jo-r p' : 'jo-r'}>{rubriques.map(r => ({ r, l: reste.filter(n => n.rubrique === r).slice(0, pro ? 3 : 4) })).map(({ r, l }) => <section key={r}><h4>{r}</h4>{l.length ? l.map(n => lien(n)) : <span className="jc-lab">Rien de neuf.</span>}
+      {pro && l.length > 0 && <button type="button" className="jo-l" aria-label={`Tout voir : ${r}`} onClick={() => { setVue(r); page.current?.scrollIntoView({ block: 'start' }) }}>Tout voir <ArrowRight size={13} weight="bold" /></button>}</section>)}</div>
     return gratuit ? (
-      <><div className="jo-fl">{rubriques}</div>{mur('La suite du journal est pour les abonnés', 'Tu viens de lire les 3 dernières nouvelles. Avec Standard, tu lis tout le reste : impôts, règles de ta ville, plateformes, et les dates à ne pas rater.')}</>
+      <><div className="jo-fl">{colonnes}</div>{mur('La suite du journal est pour les abonnés', 'Tu viens de lire les 3 dernières nouvelles. Avec Standard, tu lis tout le reste : impôts, règles de ta ville, plateformes, et les dates à ne pas rater.')}</>
     ) : (
-      <>{rubriques}<div className="jo-m"><span>Mois par mois</span>
+      <>{colonnes}<div className="jo-m"><span>Mois par mois</span>
         {(tousMois ? mois : mois.slice(0, 6)).map(m => <button key={m} type="button" className="jc-chip" onClick={() => { setVue(m); page.current?.scrollIntoView({ block: 'start' }) }}>{nomMois(m, annee)}</button>)}
         {!tousMois && mois.length > 6 && <button type="button" className="jo-l" onClick={() => setTousMois(true)}>Plus ancien</button>}
       </div></>
@@ -187,7 +196,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
     <div className="jr jo jc-vars" ref={page} id="journal">
       <div className="jr-c jo-p">
         <header className="jo-t">
-          <h1>Le journal de l&apos;hôte</h1>
+          <h1>{pro?.titre ?? 'Le journal de l’hôte'}</h1>
           <div>
             <span>{majuscule(jourLong(jour))}</span>
             <div className="jo-o">
@@ -202,7 +211,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
         {cherche ? (
           <>
             <div className="jo-k">
-              <h3>{mots ? `« ${q.trim()} »` : vue === 'gardees' ? 'Tes nouvelles gardées' : nomMois(vue!, annee)}</h3>
+              <h3>{mots ? `« ${q.trim()} »` : vue === 'gardees' ? 'Tes nouvelles gardées' : vueRubrique ? vue : nomMois(vue!, annee)}</h3>
               <button type="button" className="jo-l" onClick={fermer}><CaretLeft size={14} weight="bold" />Revenir au journal</button>
             </div>
             {trouvees.length ? <div className="jo-li">{trouvees.slice(0, 80).map(n => lien(n))}</div>
@@ -220,13 +229,14 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
                     <div><p className="jo-x">{une.texte}</p>{action(une)}</div>
                     {histoire('Comment on en est arrivé là', une.histoire)}
                   </div>
+                  {pro && une.detail?.message && <MessageClients texte={une.detail.message} dire={texte => setDit({ texte })} />}
                   <div className="jo-b"><a className="jc-cta g" style={{ color: '#fff' }} href={`#actu-${une.id}`}>Lire la nouvelle <ArrowRight size={14} weight="bold" /></a>{garderBtn(une)}</div>
                 </article>
-                {petites(annonces.slice(0, 6))}
+                {!pro ? petites(annonces.slice(0, 6)) : !une.detail?.message && petites(annonces.slice(3))}
               </div>
               <div className="jo-d">
                 {suite.slice(0, 2).map(n => <article key={n.id} className="jo-2">{etiquette(n)}<h3><a href={`#actu-${n.id}`}>{n.titre}</a></h3><p className="jo-x">{n.texte}</p>{action(n)}<div className="jo-b s">{source(n)}{garderBtn(n, true)}</div></article>)}
-                {petites(annonces.slice(6), true)}
+                {pro ? petites(annonces.slice(0, 3), true) : petites(annonces.slice(6), true)}
               </div>
             </div>
 
@@ -234,7 +244,7 @@ export default function JournalView({ nouvelles: brutes, dates, gratuit, prix, j
           </>
         )}
       </div>
-      {!cherche && une && dates.length > 0 && <DatesView dates={dates} etats={etats} rappel={rappel} onEtat={changerDate}
+      {!cherche && une && dates.length > 0 && <DatesView dates={dates} urssaf={pro && { trimestre, onChange: t => cocher([{ cle: 'urssaf-trimestre', etat: t ? 'fait' : null }]) }} etats={etats} rappel={rappel} onEtat={changerDate}
         onRappel={() => cocher([{ cle: 'rappel', etat: rappel ? 'non' : null }], { texte: rappel ? 'Rappels coupés' : 'Je te préviens 7 jours avant' })} />}
       {!cherche && !gratuit && suiteDuJournal && <div className="jr-c jo-p">{suiteDuJournal}</div>}
       {toast}

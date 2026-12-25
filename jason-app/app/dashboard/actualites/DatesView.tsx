@@ -9,9 +9,11 @@ import { siteDe, type DateRetenue } from '@/lib/actualites/journal'
 export type Etat = 'fait' | 'ecarte' | 'non' | null
 const VISIBLES = 5
 const jourDe = (j: string) => { const d = new Date(`${j}T12:00:00Z`); return { n: d.getUTCDate() === 1 ? '1er' : String(d.getUTCDate()), court: d.toLocaleDateString('fr-FR', { timeZone: 'UTC', month: 'short' }), long: d.toLocaleDateString('fr-FR', { timeZone: 'UTC', month: 'long' }) } }
-const dans = (n: number) => (n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : `dans ${n}\u00a0jours`)
+const dans = (n: number) => (n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : n > 60 ? `dans ${Math.round(n / 30.4)}\u00a0mois` : `dans ${n}\u00a0jours`)
 
-export default function DatesView({ dates, etats, rappel, onEtat, onRappel }: {
+export default function DatesView({ dates, urssaf, etats, rappel, onEtat, onRappel }: {
+  /** Pros : au mois ou au trimestre, pour ne montrer que leurs dates */
+  urssaf?: { trimestre: boolean; onChange: (trimestre: boolean) => void }
   dates: DateRetenue[]; etats: Map<string, Etat>; rappel: boolean; onEtat: (d: DateRetenue, etat: Etat) => void; onRappel: () => void
 }) {
   const [ouverte, setOuverte] = useState<string | null>(null)
@@ -56,6 +58,11 @@ export default function DatesView({ dates, etats, rappel, onEtat, onRappel }: {
       <div className="jd-h"><h2>Dates à retenir</h2>
         {faites.length > 0 && <button type="button" className="jo-l" aria-expanded={voirFaites} onClick={() => setVoirFaites(v => !v)}><Check size={15} weight="bold" />{faites.length} {faites.length > 1 ? 'faites' : 'faite'}{voirFaites ? <CaretUp size={13} weight="bold" /> : <CaretDown size={13} weight="bold" />}</button>}
       </div>
+      {urssaf && (
+        <div className="jd-u"><span id="jd-urssaf">Tu déclares à l&apos;Urssaf</span><div role="group" aria-labelledby="jd-urssaf">
+          {[false, true].map(t => <button key={String(t)} type="button" className={urssaf.trimestre === t ? 'on' : undefined} aria-pressed={urssaf.trimestre === t} onClick={() => urssaf.trimestre !== t && urssaf.onChange(t)}>{t ? 'chaque trimestre' : 'chaque mois'}</button>)}
+        </div></div>
+      )}
       {voirFaites && faites.length > 0 && <ul style={{ marginBottom: 16 }}>{faites.map(d => ligne(d, true))}</ul>}
       {une ? (
         <div className={suite.length ? 'jd-2' : undefined}>

@@ -36,7 +36,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 
 ## Le journal de l'hôte (S'informer, 24/12/2026)
 
-Maquette validée par Jason (« l'idée 1 »), espace hôte seulement : photographes, ménage et maintenance gardent `ActualitesScreen` / `ActualitesView`.
+Maquette validée par Jason (« l'idée 1 »), espace hôte. Les pros ont le leur depuis le 25/12/2026 (plus bas).
 
 - **Composition** : `lib/actualites/journal.ts` (pur, testé). La une = 3 dernières nouvelles en entier ; puis dates à retenir, quatre rubriques (Impôts, Règles, Plateformes, Marché), mois par mois, recherche, « Gardées ». Une nouvelle récente de la ville de l'hôte (adresse de ses logements) remonte en 2e place, sauf si la une en contient déjà une.
 - **Feuilletons** : les actualités de même `sujet` deviennent une seule nouvelle, la plus récente, avec son histoire. Un ancien lien `#actu-…` ou un ancien favori mène à elle.
@@ -48,3 +48,14 @@ Maquette validée par Jason (« l'idée 1 »), espace hôte seulement : photogra
 - **Petites annonces** : `lib/actualites/annonces.ts`, tournent chaque jour, remplissent la colonne la plus courte (requêtes de conteneur CSS, `.jo-ann`). N'y citer que des pages et fonctions qui existent.
 - **Guide** : sommaire `lib/guide/sommaire.ts` (toute nouvelle fiche doit y être, testé), contenu dans `GuideCards.tsx`, ancres inchangées. « Du nouveau » : actualité de moins de 45 jours avec cette `fiche`.
 - Retirés avec l'accord de Jason : « Tout marquer lu », « Non lus seulement », temps de lecture. Une nouvelle est lue dès qu'on l'ouvre.
+
+## Le journal des pros (25/12/2026)
+
+Maquette validée par Jason (« c'est parfait, on peut partir sur ça »). Un journal par métier (ménage, photographe, dépannage) à la place de `ActualitesScreen` / `ActualitesView` (supprimés) : `components/actualites/JournalPro.tsx`, même `JournalView` que les hôtes avec la prop `pro`. Les pros voient tout, sans limite.
+
+- **Composition** (`lib/actualites/journal-pro.ts`, pur, testé) : la une = dernière nouvelle du métier avec un message à envoyer (60 jours au plus), sinon la dernière du métier. À droite : une nouvelle du métier plus récente, puis une des clients et une de l'entreprise (écrites pour lui de préférence). Trois rubriques : Ton métier, Chez tes clients, Ton entreprise, avec « Tout voir ».
+- **Chez tes clients** reprend les nouvelles des hôtes « plateformes » et « marché » sans ville, sans « Ce que tu fais » ni date, avec la mention « écrite pour les hôtes, tes clients ».
+- **Champs** : `detail.message` (message prêt à envoyer, un seul bouton : partage sur téléphone, copie sur ordinateur) et `detail.pros.<métier>` (la même nouvelle racontée au métier). Pas de colonne en plus. Le navigateur d'un hôte ne reçoit jamais `pros`.
+- **Dates** (`lib/actualites/dates-pro.ts`) : Urssaf au mois ou au trimestre selon le choix du pro (`journal_coches`, clé `urssaf-trimestre`), CFE, versement libératoire (30 septembre), TVA, facture électronique, drone, décennale. À revérifier chaque année. Notification de l'app 1 à 7 jours avant (`ruleDatesJournalPro`), jamais d'e-mail, coupée par le même réglage « rappel ».
+- **Routine du matin** : 4 recherches au moins pour le « métier du jour » (celui dont la dernière nouvelle de métier est la plus ancienne), 2 nouvelles de statut par semaine au plus.
+- **Erreur corrigée** : « Versement libératoire avant le 31 décembre » était faux (30 septembre pour une activité déjà lancée).

@@ -13,7 +13,7 @@ import ClientsCrm from '@/components/pros/ClientsCrm'
 import BillingHub from '@/components/pros/billing/BillingHub'
 import { GUIDE } from '@/components/pros/billing/BillingPages'
 import TrouverClientsPage from '@/components/pros/TrouverClientsPage'
-import ActualitesScreen from '@/components/actualites/ActualitesScreen'
+import JournalPro from '@/components/actualites/JournalPro'
 import PlanningMenage from '@/app/dashboard/ma-fiche-menage/planning/PlanningMenage'
 import BarreApercu from './BarreApercu'
 import GardeApercu from './GardeApercu'
@@ -27,7 +27,7 @@ async function contenu(kind: ProKind, page: PageApercu, fiche: FicheApercu) {
   switch (page) {
     case 'accueil': return <ProAccueil kind={kind} apercu={fiche} />
     case 'trouver-des-clients': return <TrouverClientsPage kind={kind} apercu={fiche} />
-    case 'actualites': return <ActualitesScreen audience={METIERS[kind].slug} />
+    case 'actualites': return <JournalPro metier={METIERS[kind].slug} apercu={fiche.id} />
     case 'demandes': return cadre(
       <DemandesRecues contacts={await contactsApercu(kind, fiche.id)} gratuit={fiche.tier === 'gratuit'} onUpdateStatus={lectureSeule} onUpdateNotes={lectureSeule}
         onDelete={lectureSeule} onAddToClients={lectureSeule} espace={METIERS[kind].espace} />)
