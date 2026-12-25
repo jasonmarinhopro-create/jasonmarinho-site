@@ -573,13 +573,13 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
                           reste in-app pour réutiliser le compte connecté
                           (sinon l'utilisateur devrait ressaisir email + mdp
                           sur le formulaire public guidhote.fr). */}
-                      {!spaces.find(s => s.key === 'photographer')?.active && (
+                      {!isAdmin && !spaces.find(s => s.key === 'photographer')?.active && (
                         <Link href="/dashboard/creer-fiche-photographe" style={{ ...styles.dropItem, color: 'var(--text-2)' }} onClick={() => setDropdownOpen(false)}>
                           <span style={{ width: 18, textAlign: 'center' as const, color: 'var(--accent-text)', fontWeight: 700 }}>+</span>
                           Créer ma fiche photographe
                         </Link>
                       )}
-                      {!spaces.find(s => s.key === 'cleaner')?.active && (
+                      {!isAdmin && !spaces.find(s => s.key === 'cleaner')?.active && (
                         <Link href="/dashboard/creer-fiche-menage" style={{ ...styles.dropItem, color: 'var(--text-2)' }} onClick={() => setDropdownOpen(false)}>
                           <span style={{ width: 18, textAlign: 'center' as const, color: 'var(--accent-text)', fontWeight: 700 }}>+</span>
                           Créer ma fiche équipe ménage

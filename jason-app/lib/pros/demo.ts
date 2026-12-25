@@ -3,7 +3,9 @@
 // rattachée à un compte admin est une démonstration (Camille Sénéchal,
 // Éclat Ménage Bordeaux). Jamais publiée (scripts/lib/admin-owned.mjs côté
 // site), jamais comptée dans les chiffres, les places Fondateur ni la
-// Visibilité ; montrée à part dans l'admin. Tri pur testé : demo.test.ts.
+// Visibilité ; montrée à part dans l'admin. Les trois fiches ont été supprimées
+// de la base le 25/12/2026 (Jason : « j'en ai plus besoin ») ; ce tri reste, au
+// cas où un compte admin crée une fiche. Tri pur testé : demo.test.ts.
 
 type Db = { from: (t: string) => any }
 

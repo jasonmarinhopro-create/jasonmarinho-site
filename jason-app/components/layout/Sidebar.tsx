@@ -841,7 +841,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
                   ligne par espace (nom de la fiche à droite, en gris). */}
               {(() => {
                 const activeSpaces = spaces.filter(s => s.active)
-                const canAdd = ['photographer', 'cleaner', 'investor'].some(k => !activeSpaces.some(s => s.key === k))
+                const canAdd = !isAdmin && ['photographer', 'cleaner', 'investor'].some(k => !activeSpaces.some(s => s.key === k))
                 if (activeSpaces.length < 2 && !canAdd) return null
                 return (
                   <>
