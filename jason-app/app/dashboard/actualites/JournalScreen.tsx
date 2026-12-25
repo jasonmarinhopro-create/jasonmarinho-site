@@ -1,5 +1,5 @@
 // Le journal de l'hôte (24/12/2026, maquette validée par Jason : « l'idée 1 »).
-// Les espaces des pros gardent leur page (components/actualites/ActualitesScreen).
+// Les pros ont chacun le leur (components/actualites/JournalPro).
 import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'

@@ -75,6 +75,14 @@ export const JOURNAL_CSS = `
 .jo-pay .jr-hero,.jo-hg.jr-hero{padding:24px 18px}.jo-y,.jo-fi>.jr-c{padding:20px 18px}.jo-o{width:100%}.jo-o .jo-s{flex:1;min-width:0}
 .jo-so section{margin:0;border-top:1px solid var(--line-soft)}.jo-so section:first-child{border:none}.jo-so h2{margin:0}.jo-so h2 span{display:none}.jo-so h2 button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;border:none;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.jo-so section:not(.on) .jo-fe{display:none}}
 @media(max-width:860px){.jo-cmp table{min-width:0!important}.jo-cmp thead{display:none}.jo-cmp tr,.jo-cmp td{display:block;width:auto!important}.jo-cmp td{border:none!important;padding:4px 0!important;font-size:14px}.jo-cmp td:first-child{border-top:1px solid var(--line-soft)!important;padding:16px 0 4px!important;font:400 19px/1.25 var(--font-fraunces),serif!important;color:var(--text)!important}.jo-cmp td[data-l]{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}.jo-cmp td[data-l]::before{content:attr(data-l);color:var(--text-3);font-size:13px}.jo-cmp tr td:last-child{padding-bottom:14px!important}}
+/* Journal des pros (25/12/2026) : message prêt à envoyer, 3 rubriques, choix Urssaf */
+.jo .jo-ms{border:1px solid var(--reg);border-radius:18px;padding:18px 20px;margin:4px 0 14px}.ja .jo-ms{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;margin:0;padding:26px 30px}.ja-2>div>.jo-ms:last-child{flex:none}
+.jo-ms h3{font-size:20px;margin:0}.jo .ja-2 .jo-ms h3{font-size:25px}.jo-ms>p{margin:3px 0 12px;font-size:13.5px;color:var(--text-3)}
+.jo-ms>div{background:var(--tile-bg);border-radius:18px 18px 18px 5px;padding:15px 18px;font-size:15.5px;line-height:1.55;color:var(--text);white-space:pre-line;overflow-wrap:anywhere;margin-bottom:14px;max-width:70ch}
+.jo-r.p{grid-template-columns:repeat(3,minmax(0,1fr))}.jo-r.p .jo-l{margin-top:4px;min-height:40px}
+.jd-u{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:16px;font-size:15px;color:var(--text-2)}.jd-u>div{display:flex;background:var(--tile-bg);border-radius:999px;padding:4px}.jd-u button{border:none;background:none;border-radius:999px;min-height:40px;padding:0 16px;font:500 14px var(--font-outfit),sans-serif;color:var(--text-2);cursor:pointer;white-space:nowrap}.jd-u button.on{background:#0F7D66;color:#fff;font-weight:600}
+.jo .ja-hn{margin:16px 0 0;font-size:14px;color:var(--text-3)}
+@media(max-width:860px){.jo-r.p{grid-template-columns:minmax(0,1fr)}.ja .jo-ms{padding:20px 18px}.jo-ms .jc-cta{width:100%;box-sizing:border-box}.jd-u>div{width:100%}.jd-u button{flex:1;padding:0 8px}}
 @media(max-width:480px){.jo-4{grid-template-columns:minmax(0,1fr)}}
 .jo p,.jo h2,.jo h3,.jo h4,.jo-n,.ja-p div,.ja-on div,.ja-e span,.jd-w span{text-wrap:pretty}
 .ja-b{display:flex;align-items:center;gap:8px;padding:0 4px}.ja-b>a{margin-right:auto;min-height:44px}

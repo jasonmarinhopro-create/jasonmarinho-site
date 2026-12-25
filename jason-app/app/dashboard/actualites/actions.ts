@@ -3,6 +3,13 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { CLE_COCHE } from '@/lib/actualites/journal'
+import { METIERS, KINDS } from '@/lib/pros/metiers'
+
+/** Le journal de l'hôte et ceux des pros lisent les mêmes coches, lectures et favoris */
+function revaliderJournaux() {
+  revalidatePath('/dashboard/actualites')
+  for (const k of KINDS) revalidatePath(`${METIERS[k].espace}/actualites`)
+}
 
 /**
  * Marque une actualité comme lue par l'utilisateur courant.
@@ -23,28 +30,7 @@ export async function markActualiteRead(actualiteId: string) {
     )
 
   if (error) return { error: error.message }
-  revalidatePath('/dashboard/actualites')
-  revalidatePath('/dashboard')
-  return { success: true }
-}
-
-/**
- * Marque toutes les actualités visibles comme lues.
- * Utile pour le bouton "Tout marquer lu".
- */
-export async function markAllActualitesRead(actualiteIds: string[]) {
-  if (!actualiteIds.length) return { error: 'Aucun article' }
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié' }
-
-  const rows = actualiteIds.map(id => ({ user_id: user.id, actualite_id: id }))
-  const { error } = await supabase
-    .from('user_actualite_reads')
-    .upsert(rows, { onConflict: 'user_id,actualite_id', ignoreDuplicates: true })
-
-  if (error) return { error: error.message }
-  revalidatePath('/dashboard/actualites')
+  revaliderJournaux()
   revalidatePath('/dashboard')
   return { success: true }
 }
@@ -72,7 +58,7 @@ export async function toggleActualiteFavorite(actualiteId: string) {
       .delete()
       .eq('id', existing.id)
     if (error) return { error: error.message }
-    revalidatePath('/dashboard/actualites')
+    revaliderJournaux()
     revalidatePath('/dashboard/actualites/favoris')
     return { success: true, favorited: false }
   }
@@ -81,7 +67,7 @@ export async function toggleActualiteFavorite(actualiteId: string) {
     .from('user_actualite_favorites')
     .insert({ user_id: user.id, actualite_id: actualiteId })
   if (error) return { error: error.message }
-  revalidatePath('/dashboard/actualites')
+  revaliderJournaux()
   revalidatePath('/dashboard/actualites/favoris')
   return { success: true, favorited: true }
 }
@@ -107,6 +93,6 @@ export async function cocherJournal(coches: { cle: string; etat: 'fait' | 'ecart
     const { error } = await supabase.from('journal_coches').delete().eq('user_id', user.id).in('cle', effacer)
     if (error) return { error: error.message }
   }
-  revalidatePath('/dashboard/actualites')
+  revaliderJournaux()
   return { success: true }
 }

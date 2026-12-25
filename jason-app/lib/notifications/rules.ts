@@ -22,7 +22,10 @@ import { buildRevenueLines, totaux, normName } from '@/lib/finances/engine'
 import { fiscalCategory } from '@/lib/finances/fiscal'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'
 import { forAudience } from '@/lib/actualites/audience'
-import { datesARetenir, reunirSujets } from '@/lib/actualites/journal'
+import { listePro } from '@/lib/actualites/journal-pro'
+import { datesPro } from '@/lib/actualites/dates-pro'
+import { METIERS, KINDS } from '@/lib/pros/metiers'
+import { datesARetenir, reunirSujets, type DateRetenue } from '@/lib/actualites/journal'
 import { createNotification } from './create'
 import { shortDate, stayLabel } from './present'
 
@@ -111,7 +114,6 @@ async function ruleInvitation(userId: string, today: string): Promise<number> {
 }
 
 // ─── Dates à retenir du journal, 7 jours avant (abonnés, réglage « rappel ») ───
-// Une seule notification par jour d'échéance, même si plusieurs dates tombent ensemble.
 async function ruleDatesJournal(userId: string, today: string): Promise<number> {
   const db = svc()
   const { data: profil } = await db.from('profiles').select('plan').eq('id', userId).maybeSingle()
@@ -126,7 +128,12 @@ async function ruleDatesJournal(userId: string, today: string): Promise<number> 
   const reglees = new Set((coches ?? []).map((c: { cle: string }) => c.cle))
   if (reglees.has('rappel')) return 0
   const adresses = (logements ?? []).map((l: { adresse: string | null }) => l.adresse ?? '').filter(Boolean)
-  const proches = datesARetenir(reunirSujets(forAudience(actus, 'hote')), adresses, today).filter(d => d.jours >= 1 && d.jours <= 7 && !reglees.has(d.cle))
+  return prevenirDates(userId, datesARetenir(reunirSujets(forAudience(actus, 'hote')), adresses, today), reglees, '/dashboard/actualites', '')
+}
+
+/** Une seule notification par jour d'échéance, dans les 7 jours, pour les dates pas encore réglées */
+async function prevenirDates(userId: string, dates: DateRetenue[], reglees: Set<string>, page: string, suffixe: string): Promise<number> {
+  const proches = dates.filter(d => d.jours >= 1 && d.jours <= 7 && !reglees.has(d.cle))
   let created = 0
   for (const jour of [...new Set(proches.map(d => d.date))]) {
     const l = proches.filter(d => d.date === jour)
@@ -135,11 +142,32 @@ async function ruleDatesJournal(userId: string, today: string): Promise<number> 
       title: l.length === 1 ? `Avant le ${shortDate(jour)} : ${l[0].texte}` : `${l.length} dates à retenir avant le ${shortDate(jour)}`,
       body: l.length === 1 ? [l[0].qui, l[0].detail.risque].filter(Boolean).map(s => String(s).replace(/\.$/, '')).join('. ') + '.' : `${l.map(d => d.texte).join(', ')}.`,
       ctaLabel: 'Voir mes dates',
-      ctaHref: '/dashboard/actualites#dates',
+      ctaHref: `${page}#dates`,
       severity: 'info',
-      dedupKey: `date_journal:${jour}`,
+      dedupKey: `date_journal${suffixe}:${jour}`,
       expiresAt: endOfDay(jour),
     })) created++
+  }
+  return created
+}
+
+// ─── Les mêmes rappels pour les pros (journal de leur métier, 25/12/2026) ───
+async function ruleDatesJournalPro(userId: string, today: string): Promise<number> {
+  const db = svc()
+  const fiches = await Promise.all(KINDS.map(k => db.from(METIERS[k].table).select('id').eq('user_id', userId).limit(1)))
+  const kinds = KINDS.filter((_, i) => !!fiches[i].data?.length)
+  if (!kinds.length) return 0
+  const [{ data: coches, error }, actus] = await Promise.all([
+    db.from('journal_coches').select('cle').eq('user_id', userId).limit(1000),
+    getCachedPublishedActualites(),
+  ])
+  if (error) return 0
+  const reglees = new Set((coches ?? []).map((c: { cle: string }) => c.cle))
+  if (reglees.has('rappel')) return 0
+  let created = 0
+  for (const k of kinds) {
+    const m = METIERS[k]
+    created += await prevenirDates(userId, datesARetenir(listePro(actus, m.slug), [], today, datesPro(m.slug, today, reglees.has('urssaf-trimestre'))), reglees, `${m.espace}/actualites`, `:${m.slug}`)
   }
   return created
 }
@@ -328,7 +356,7 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
     safe(() => ruleStripeIncomplete(userId, today), 'stripe_incomplete'),
     safe(() => ruleSyncFailed(userId), 'sync_failed'),
     safe(() => ruleInvitation(userId, today), 'invitation'),
-    safe(() => ruleDatesJournal(userId, today), 'dates_journal'),
+    safe(async () => await ruleDatesJournal(userId, today) + await ruleDatesJournalPro(userId, today), 'dates_journal'),
   ])
   return {
     arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal,

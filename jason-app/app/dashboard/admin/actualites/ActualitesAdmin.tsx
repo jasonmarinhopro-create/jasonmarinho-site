@@ -22,7 +22,7 @@ interface Actualite {
   audience?: string[] | null
 }
 
-// Même palette que la page Actualités côté hôte (ActualitesView.tsx)
+// Même palette que la page Actualités côté hôte
 const CATEGORIES = [
   { value: 'reglementation',      label: 'Réglementation',      color: 'var(--accent-text)', bg: 'var(--accent-bg)' },
   { value: 'fiscalite',           label: 'Fiscalité',           color: 'var(--ton-ambre-fonce)', bg: 'rgba(255,213,107,0.20)' },
