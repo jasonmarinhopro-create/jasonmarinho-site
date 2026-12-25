@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-25 22:13 UTC.
+Mis à jour le 2026-12-25 22:59 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -15,7 +15,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 0 | 0 | 0 | 0 | 0 | ? | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
+| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 1 | 1 | 0 | 0 | 0 | 100 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
@@ -95,8 +95,8 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | 6 | 0 | 0 | ? | 0 | 0 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
-| 2026-12-23 (récent) | carrousel | linkedin-revenus-transmis-plateformes | 6 | 0 | 0 | ? | 0 | 0 | 0 | Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif d |
+| 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | 8 | 0 | 1 | ? | 0 | 12.5 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
+| 2026-12-23 (récent) | carrousel | linkedin-revenus-transmis-plateformes | 7 | 0 | 1 | ? | 0 | 14.3 | 0 | Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif d |
 | 2026-12-22 (récent) | carrousel | linkedin-fiche-police-voyageurs-etrangers | 18 | 1 | 0 | ? | 0 | 5.6 | 1 | Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir  |
 ## YouTube
 
@@ -113,11 +113,11 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
+| 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
