@@ -49,7 +49,7 @@ export const AT_CSS = `
 .at-fiche{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;overflow:hidden}
 .at-cov{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:62px 22px 22px;box-sizing:border-box;background:linear-gradient(135deg,#E3ECE5,#BFD5C9);background-size:cover;background-position:center;color:#fff}
 .at-cov.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,30,22,.82))}
-.at-cov>*{position:relative}
+.at-cov>*{position:relative}.at-stat{pointer-events:none}
 .at-cov.no{color:#0B1D16}
 .at .at-cov h1{font-size:32px;font-weight:300;line-height:1.12;color:inherit;overflow-wrap:anywhere}
 .at-cov p{margin:5px 0 0;font-size:14.5px;opacity:.92;line-height:1.4}
@@ -67,6 +67,12 @@ export const AT_CSS = `
 .at-bl.vide .in{border:2px dashed color-mix(in srgb,var(--accent-text) 34%,transparent);border-radius:18px;padding:14px 16px}.at-bl.vide{padding:14px 16px}
 .at-bl.vide .at-bl-b{margin-top:4px}
 .at-bl.on{background:color-mix(in srgb,#FFD56B 13%,var(--panel-bg))}.at-bl.on::after{content:"";position:absolute;inset:4px;border:2px solid #FFD56B;border-radius:16px;pointer-events:none}
+/* Tout le bloc se clique : la zone du bouton couvre la partie. Pas de transform
+   ni de filter sur ce bouton, ils ramèneraient la zone à sa taille. */
+.at-bl .at-b,.at-bl .at-b:hover{filter:none;transform:none}.at-bl .at-b::before{content:"";position:absolute;inset:0;cursor:pointer}
+.at-bl{transition:background .15s}.at-bl:active:not(.on){background:var(--tile-bg)}
+@media (hover:hover){.at-bl:hover:not(.on){background:var(--tile-bg)}.at-bl:hover:not(.on) .at-tags span{background:var(--panel-bg)}.at-bl:hover .at-b.l{background:#004C3F;color:#fff}.at-id:hover{background:rgba(0,30,22,.18);box-shadow:0 0 0 8px rgba(0,30,22,.18);border-radius:10px}}
+.at-tout{position:absolute!important;inset:0;width:100%;height:100%;border:none;background:none;padding:0;cursor:pointer}.at-id .at-tout{z-index:1}
 .at-fms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
 .at-fm{border:1px solid var(--border);border-radius:15px;padding:13px 15px;min-width:0;font-size:13px;line-height:1.45;color:var(--text-3)}.at-fm.top{border:2px solid var(--accent-text);padding:12px 14px}
 .at-fm b{display:block;font-weight:600;font-size:14.5px;color:var(--text);overflow-wrap:anywhere}.at-fm .p{font-family:var(--font-fraunces),serif;font-size:24px;line-height:1.25;color:var(--text);margin:2px 0 3px;white-space:nowrap}

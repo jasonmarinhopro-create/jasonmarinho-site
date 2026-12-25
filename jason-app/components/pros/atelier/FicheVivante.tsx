@@ -3,7 +3,8 @@
 // La fiche publique, partie par partie, avec un bouton « Modifier » sur chacune
 // (23/12/2026, maquettes validées par Jason) : la fiche sert de menu, rien à
 // chercher. Ce qui manque est en pointillés avec « Ajouter ». Elle suit ce que
-// le pro écrit, avant même la mise en ligne. Mêmes contenus que la vraie fiche
+// le pro écrit, avant même la mise en ligne. Tout le bloc se clique, pas
+// seulement le bouton (Jason, 26/12/2026 ; zone étendue du bouton, atelier-css). Mêmes contenus que la vraie fiche
 // (scripts/lib/fiche-v3.mjs), sans prétendre au pixel près.
 import type { ReactNode } from 'react'
 import { PencilSimple, Plus } from '@phosphor-icons/react/dist/ssr'
@@ -55,7 +56,8 @@ export default function FicheVivante({ data: d, sections, active, pending, statu
   pending: Set<string>
   statusLabel: string
   isActive: boolean
-  onOpen: (id: string) => void
+  /** `suivre` faux : la page ne défile pas jusqu'à la partie (clic sur la couverture) */
+  onOpen: (id: string, suivre?: boolean) => void
 }) {
   const cover = d.photos[0]
 
@@ -105,8 +107,11 @@ export default function FicheVivante({ data: d, sections, active, pending, statu
   return (
     <div className="at-fiche">
       <div className={`at-cov ${cover ? 'ph' : 'no'}`} style={cover ? { backgroundImage: `url('${cover}')` } : undefined}>
+        {/* Raccourcis à la souris et au doigt ; au clavier, les boutons des parties font pareil */}
+        <button type="button" className="at-tout" tabIndex={-1} aria-hidden="true" title="Modifier les photos" onClick={() => onOpen('photos', false)} />
         <span className="at-stat"><span className={`at-pt${isActive ? '' : ' w'}`} />{statusLabel}</span>
         <div className="at-id">
+          <button type="button" className="at-tout" tabIndex={-1} aria-hidden="true" title="Modifier ton nom et ton logo" onClick={() => onOpen('identite', false)} />
           <span className="at-logo" aria-hidden="true" style={d.logoUrl ? { backgroundImage: `url('${d.logoUrl}')`, color: 'transparent' } : undefined}>{initials(d.name)}</span>
           <div>
             <h1>{d.name || 'Ton nom'}</h1>

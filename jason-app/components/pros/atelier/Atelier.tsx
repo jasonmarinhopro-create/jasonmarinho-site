@@ -125,7 +125,7 @@ export default function Atelier(p: AtelierProps) {
     return () => document.documentElement.classList.remove('at-plein')
   }, [fullScreen])
 
-  function open(id: string) {
+  function open(id: string, suivre = true) {
     p.onActive(id)
     if (narrow) {
       if (!pushed.current) { pushed.current = true; window.history.pushState(window.history.state, '') }
@@ -133,7 +133,7 @@ export default function Atelier(p: AtelierProps) {
       requestAnimationFrame(() => window.scrollTo({ top: 0 }))
     } else requestAnimationFrame(() => {
       panRef.current?.scrollTo({ top: 0 })
-      document.getElementById(`fiche-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      if (suivre) document.getElementById(`fiche-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     })
   }
 
