@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'fs'
 import { join } from 'path'
+import { annoncesPro } from './annonces-pro'
+import { METIERS_JOURNAL } from './detail'
 import { ANNONCES, COURRIER, annoncesDuJour } from './annonces'
 
 describe('petites annonces du journal', () => {
@@ -13,5 +15,14 @@ describe('petites annonces du journal', () => {
     expect(a[0]).toBe(COURRIER)
     expect(new Set(a.map(x => x.id)).size).toBe(4)
     expect(a.map(x => x.id)).not.toEqual(b.map(x => x.id))
+  })
+})
+
+describe('petites annonces des pros', () => {
+  it.each(METIERS_JOURNAL)('%s : pages qui existent, sans doublon, fiche gardée en vue admin', m => {
+    const a = annoncesPro(m, '2026-12-25')
+    expect(new Set(a.map(x => x.id)).size).toBe(a.length)
+    for (const x of a) expect(existsSync(join(__dirname, '..', '..', 'app', x.href, 'page.tsx'))).toBe(true)
+    expect(annoncesPro(m, '2026-12-25', 'x1').every(x => x.href.endsWith('?id=x1'))).toBe(true)
   })
 })

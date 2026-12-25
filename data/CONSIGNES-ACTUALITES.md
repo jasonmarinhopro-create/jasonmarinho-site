@@ -2,7 +2,7 @@
 
 Fichier lu à chaque exécution par la routine de veille (tous les jours). Le
 prompt de la routine ne fait que renvoyer ici : pour changer une règle, on
-modifie ce fichier. Mis à jour le 23/10/2026.
+modifie ce fichier. Mis à jour le 25/12/2026 (journal des pros).
 
 ## Qui tu es
 
@@ -42,8 +42,8 @@ remplissait en quelques tours et elle s'arrêtait sans rien publier. Donc :
 - **Dans le dépôt, lis seulement deux fichiers** : ce fichier et
   `data/actualites-publiees.md`. Ne parcours pas le dépôt, ne cherche pas dans
   le code, ne lis ni CLAUDE.md ni les articles.
-- Ordre : historique, puis recherches (hôtes, puis au moins deux pour les
-  pros), puis au plus 3 actualités : idéalement 2 pour les hôtes et 1 pour
+- Ordre : historique, puis recherches (hôtes, puis **au moins quatre pour le
+  métier du jour**, voir « Rythme des pros »), puis au plus 3 actualités : idéalement 2 pour les hôtes et 1 pour
   les pros. Dès que tu as ces 3 candidates, tu arrêtes de chercher.
 - **Vise 2 ou 3 actualités de sujets différents, jamais une seule** : l'API
   refuse tout sujet déjà en base (même reformulé ou avec une autre source).
@@ -67,9 +67,19 @@ remplissait en quelques tours et elle s'arrêtait sans rien publier. Donc :
     nouveau, daté, est intervenu : sinon le sujet est déjà publié) ;
   - « location saisonnière tribunal décision <mois> <année> » (jurisprudence) ;
   - « numéro d'enregistrement meublé de tourisme téléservice » ;
-  - pros : « drone DGAC nouvelle réglementation <année> », « micro-entrepreneur
-    <mois> <année> Urssaf changement », « facture électronique
-    micro-entreprise calendrier ».
+  - photographes : « photos annonce Airbnb règles <mois> <année> », « Booking.com
+    photos exigences hébergement <année> », « drone DGAC nouvelle réglementation
+    <année> », « visite virtuelle location saisonnière <année> », « droit à
+    l'image photographe décision <année> » ;
+  - ménage : « propreté exigences Airbnb hôtes <mois> <année> », « entreprise de
+    nettoyage convention collective <mois> <année> », « produits d'entretien
+    réglementation <année> », « ménage location saisonnière prix <année> » ;
+  - dépannage : « détecteur monoxyde de carbone logement obligation <année> »,
+    « serrure connectée location saisonnière <année> », « entretien
+    climatisation chaudière décret <année> », « rappel produit chauffe-eau
+    <mois> <année> », « électricité norme NF C 15-100 <année> » ;
+  - statut des pros (seulement s'il manque) : « micro-entrepreneur <mois>
+    <année> Urssaf changement ».
   Un résultat de plus de 15 jours n'est pas une actualité.
 
 ## Étape 0 (obligatoire, avant toute recherche) : l'historique
@@ -174,12 +184,30 @@ hôtes qui colle (`reglementation` pour une obligation d'équipement).
 Micro-entreprise (plafonds, taux, ACRE), Urssaf, facture électronique,
 assurance professionnelle, aides aux indépendants.
 
-**Rythme des pros : 1 actualité pour les pros chaque jour** (23/10/2026,
+**Rythme des pros : 1 actualité pour les pros chaque jour, et du métier
+d'abord** (25/12/2026, Jason : « en rechercher un peu plus souvent, c'est vrai
+que ça manque »). Presque tout parlait de paperasse, la même pour les trois
+métiers : la dernière vraie nouvelle de photo avait un mois. Donc :
+
+- **Métier du jour** : regarde dans l'historique lequel des trois a la nouvelle
+  de métier la plus ancienne (publiée « pour » lui seul, ou avec les hôtes).
+  C'est lui le métier du jour.
+- **Au moins 4 de tes 12 recherches** pour lui, sur son métier : règles des
+  plateformes, matériel, sécurité, normes, saison, ce que ses clients hôtes
+  vont lui demander. Une nouvelle de métier de moins de 30 jours est permise
+  (au lieu de 15), si elle n'est pas dans l'historique.
+- **Au plus 2 nouvelles de statut par semaine** (Urssaf, TVA, CFE, SMIC,
+  micro-entreprise), et jamais une date que l'app affiche déjà seule dans
+  « Dates à retenir » : déclaration Urssaf du mois ou du trimestre, CFE du 15
+  décembre, versement libératoire, facture électronique, fin de décennale.
+- Une nouvelle des hôtes qui change le travail d'un métier se publie une fois,
+  avec les deux publics et `detail.pros` (voir « Champs du journal des pros »).
+
+Historique de la règle (23/10/2026,
 Jason : aucune actualité pour les pros n'avait été publiée en 60 jours, leurs
-espaces Actualités étaient vides). Alterne : un jour les photographes et
-vidéastes, le lendemain les équipes de ménage, le surlendemain le dépannage,
-de temps en temps les trois (`["photographe", "menage", "depannage"]` pour la micro-entreprise, l'Urssaf, la facture
-électronique, la CFE). Garde au moins 2 de tes 12 recherches pour eux. Pas de
+espaces Actualités étaient vides). Publie
+de temps en temps pour les trois (`["photographe", "menage", "depannage"]` pour la micro-entreprise, l'Urssaf, la facture
+électronique, la CFE). Pas de
 nouveauté de leur métier : prends une échéance du plan B qui les concerne
 (CFE mi-décembre, déclaration Urssaf, plafonds de la micro-entreprise, règles
 de drone, fin d'année chargée chez les hôtes). Jamais une actu d'hôte
@@ -220,6 +248,13 @@ source officielle.
   de 85 000 € ; 37 500 € = prestations de services (conciergeries, pros).
 - DPE des meublés de tourisme : classe F minimum depuis 2025, E en 2028 pour
   les logements soumis à changement d'usage, A à D pour tous en 2034.
+- Versement libératoire de l'impôt (micro-entreprise) : pour une activité déjà
+  lancée, le choix se fait au plus tard le **30 septembre** pour l'année
+  suivante, jamais le 31 décembre (impots.gouv.fr). Création : avant la fin du
+  3e mois qui suit. Une nouvelle fausse sur ce point a été corrigée le 25/12/2026.
+- Micro-entreprise, déclaration à l'Urssaf : chaque mois avant la fin du mois
+  suivant, ou chaque trimestre avant les 30 avril, 31 juillet, 31 octobre et 31
+  janvier (service-public.gouv.fr, F23267).
 - Facture électronique : réception obligatoire pour toutes les entreprises
   depuis le 1er septembre 2026 ; émission et e-reporting au 1er septembre 2027
   pour les petites entreprises concernées.
@@ -337,6 +372,42 @@ Exemple :
 }
 ```
 
+**Champs du journal des pros** (depuis le 25/12/2026, pour toute actualité qui
+vise un pro). Chaque métier a son journal : la grande nouvelle est la dernière
+nouvelle de métier qui a un **message à envoyer aux clients**.
+
+- Nouvelle pour les pros seulement : mêmes champs que les hôtes (`action`,
+  `detail`…), écrits pour le pro. `action` s'affiche sous « Pour toi » : ce que
+  cette nouvelle lui apporte, 2 phrases au plus.
+- `detail.message` : **à écrire pour toute nouvelle de métier** qui peut lui
+  ramener du travail. Le pro le copie et l'envoie tel quel à ses clients hôtes.
+  « Vous », commence par « Bonjour, », 2 petits paragraphes séparés par `\n\n` :
+  le fait en une phrase simple, puis ce qu'il propose et une question. 60 mots au
+  plus, pas de prix, pas de peur, pas de nom à compléter. Rien à proposer : ne pas
+  mettre `message`.
+- Nouvelle partagée avec les hôtes (`"audience": ["hote", "menage"]`) : `action` et
+  `detail` parlent à l'hôte ; `detail.pros.menage` (ou `photographe`, `depannage`)
+  raconte la même chose au métier : `titre`, `texte` (2 phrases), `action`, et les
+  champs de `detail` (`accroche`, `points`, `oui`, `non`, `etapes`, `message`). Si la
+  date le concerne : `date_texte`, `date_note` et `date`. Sans `detail.pros`, le pro
+  la lit comme une nouvelle écrite pour ses clients.
+
+```json
+"detail": {
+  "accroche": "…pour l'hôte…",
+  "pros": {
+    "menage": {
+      "titre": "Abritel limite à son tour les tâches de départ",
+      "texte": "Après Airbnb en novembre, Abritel encadrera en février ce qu'un hôte peut demander à ses voyageurs avant de partir.",
+      "action": "Tes clients auront plus de ménage à te confier après chaque départ. Propose-le avant qu'ils te le demandent.",
+      "oui": "Tu fais le ménage chez des hôtes présents sur Abritel.",
+      "etapes": ["Ajoute ce temps à tes devis"],
+      "message": "Bonjour, Abritel n'acceptera plus en février que l'on demande aux voyageurs de faire le ménage avant de partir.\n\nJe peux m'en charger à chaque départ. Voulez-vous que l'on en parle ?"
+    }
+  }
+}
+```
+
 Catégories (slugs exacts) :
 
 - hôtes : `reglementation`, `fiscalite`, `plateformes`, `marche`, `outils`,
@@ -395,7 +466,7 @@ Exemple :
 
 - **Vérification finale obligatoire avant de pousser : le fichier contient au
   moins 1 actualité dont `audience` vise `photographe`, `menage` ou `depannage`.** Sinon,
-  ne pousse pas : fais 1 ou 2 recherches de plus pour les pros (plan B :
+  ne pousse pas : fais 1 ou 2 recherches de plus pour le métier du jour, puis (plan B :
   échéance Urssaf, CFE, micro-entreprise, drone, saison chez les hôtes) et
   ajoute-la. Le 24/10/2026, la veille n'a publié qu'une actualité pour les
   hôtes : les espaces des pros sont restés sans nouveauté.

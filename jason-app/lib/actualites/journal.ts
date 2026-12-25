@@ -7,14 +7,16 @@
 // du Guide), `deadline_texte` et `deadline_note` (« Dates à retenir »).
 // `summary` reste le texte complet : lettre, espaces des pros, favoris.
 
-import { lireDetail, sansMotSeul, type Detail, type Pourquoi } from './detail'
-import { datesFixes } from './dates-fixes'
+import { lireDetail, sansMotSeul, type Detail, type DetailLu, type Pourquoi } from './detail'
+import { datesFixes, type DateFixe } from './dates-fixes'
 
 /** Nouvelles lisibles en formule gratuite */
 export const NOUVELLES_GRATUITES = 3
 
 export type Rubrique = 'Impôts' | 'Règles' | 'Plateformes' | 'Marché'
 export const RUBRIQUES: Rubrique[] = ['Impôts', 'Règles', 'Plateformes', 'Marché']
+/** Journal des pros (lib/actualites/journal-pro.ts) */
+export type RubriquePro = 'Ton métier' | 'Chez tes clients' | 'Ton entreprise'
 
 const PAR_CATEGORIE: Record<string, Rubrique> = {
   fiscalite: 'Impôts',
@@ -45,6 +47,9 @@ export interface ActuBrute {
   /** Page de la nouvelle (lib/actualites/detail.ts, migration 20261224_239) */
   detail?: unknown
   histoire?: Etape[]
+  /** Journal des pros : rubrique imposée, et nouvelle écrite pour les hôtes */
+  rubrique?: RubriquePro
+  pourHotes?: boolean
 }
 
 export interface Nouvelle {
@@ -52,7 +57,9 @@ export interface Nouvelle {
   titre: string
   texte: string
   action: string | null
-  rubrique: Rubrique
+  rubrique: Rubrique | RubriquePro
+  /** Journal des pros : écrite pour les hôtes, leurs clients */
+  pourHotes: boolean
   date: string
   source: string | null
   taVille: boolean
@@ -118,8 +125,8 @@ export function premierePhrase(texte: string): string {
   return texte.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/)[0].replace(/\.$/, '')
 }
 
-/** Espaces insécables : « 4 m² », « 19 h », « ? » et « € » ne passent pas seuls à la ligne */
-export const insecables = (s: string) => s.replace(/ ([?!:;»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d)|m²|h\b|m\b)/g, '$1\u00a0')
+/** Espaces insécables : « 4 m² », « 19 h », « ? » et « € » ne passent pas seuls à la ligne, « 2026-2027 » ne se coupe pas */
+export const insecables = (s: string) => s.replace(/ ([?!:;»%€])/g, '\u00a0$1').replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d)|m²|h\b|m\b)/g, '$1\u00a0')
 
 export const memeVille = (ville: string | null | undefined, adresses: string[]): boolean => {
   if (!ville?.trim()) return false
@@ -142,7 +149,7 @@ export function composerJournal(liste: ActuBrute[], opts: { gratuit: boolean; ga
     return {
       id: a.id, titre: insecables(titreNet(a.title)), texte: insecables(ferme ? premierePhrase(texte) : texte),
       action: ferme || !a.action?.trim() ? null : insecables(a.action.trim()),
-      rubrique: rubriqueDe(a.category), date: dateDe(a), source: ferme ? null : a.source_url,
+      rubrique: a.rubrique ?? rubriqueDe(a.category), pourHotes: !!a.pourHotes, date: dateDe(a), source: ferme ? null : a.source_url,
       taVille: !gratuit && memeVille(a.ville, adresses), histoire: ferme ? [] : (a.histoire ?? []).slice(0, 5), avant, fiche: a.fiche ?? null,
       detail: ferme ? null : soigner(lireDetail(a.detail)), echeance: ferme ? null : a.deadline_date?.slice(0, 10) ?? null, ferme,
     }
@@ -155,8 +162,10 @@ export function composerJournal(liste: ActuBrute[], opts: { gratuit: boolean; ga
 }
 
 /** Espaces insécables et dernier mot jamais seul, dans tous les textes de la page */
-function soigner(d: Detail | null): Detail | null {
-  if (!d) return null
+function soigner(lu: DetailLu | null): Detail | null {
+  if (!lu) return null
+  // Les versions des pros ne partent jamais vers le navigateur
+  const { pros: _pros, ...d } = lu
   const t = (s: string) => sansMotSeul(insecables(s)), n = (s: string | null) => (s ? t(s) : null)
   return {
     ...d, accroche: n(d.accroche), oui: n(d.oui), non: n(d.non), etapes: d.etapes.map(t),
@@ -177,7 +186,7 @@ const DATES_MIN = 3
  * celles qui reviennent chaque année. Une date annuelle déjà traitée par une
  * actualité (mêmes mots, à 3 jours près) ne s'affiche pas deux fois.
  */
-export function datesARetenir(liste: ActuBrute[], adresses: string[], aujourdhui: string): DateRetenue[] {
+export function datesARetenir(liste: ActuBrute[], adresses: string[], aujourdhui: string, annuelles: DateFixe[] = datesFixes(aujourdhui), min = DATES_MIN): DateRetenue[] {
   const t = (s: string) => sansMotSeul(insecables(s))
   const actus = liste
     .filter(a => a.deadline_date && a.deadline_date.slice(0, 10) >= aujourdhui && (!a.ville || memeVille(a.ville, adresses)))
@@ -190,19 +199,19 @@ export function datesARetenir(liste: ActuBrute[], adresses: string[], aujourdhui
         actu: a.id, source: null,
       }
     })
-  const fixes = datesFixes(aujourdhui)
+  const fixes = annuelles
     .filter(f => !actus.some(a => Math.abs(joursEntre(a.date, f.date)) <= 3 && f.mots.every(m => normaliser(a.texte).split(' ').includes(m))))
     .map((f): DateRetenue => ({
       cle: `date:${f.cle}`, date: f.date, jours: joursEntre(aujourdhui, f.date), texte: t(f.texte), qui: t(f.qui),
       detail: { pourquoi: t(f.detail.pourquoi!), risque: t(f.detail.risque!), aide: t(f.detail.aide!) }, actu: null, source: f.source,
     }))
   const proches = [...actus, ...fixes.filter(f => f.jours <= HORIZON_FIXES)]
-  const loin = fixes.filter(f => f.jours > HORIZON_FIXES).slice(0, Math.max(0, DATES_MIN - proches.length))
+  const loin = fixes.filter(f => f.jours > HORIZON_FIXES).slice(0, Math.max(0, min - proches.length))
   return [...proches, ...loin].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8)
 }
 
-/** Clés enregistrées dans `journal_coches` : une date, l'étape d'une nouvelle, ou le réglage des rappels */
-export const CLE_COCHE = /^(date:[a-z0-9-]{3,60}|etape:[0-9a-f-]{36}:[0-3]|rappel)$/
+/** Clés enregistrées dans `journal_coches` : une date, l'étape d'une nouvelle, ou un réglage (rappels, Urssaf par trimestre) */
+export const CLE_COCHE = /^(date:[a-z0-9-]{3,60}|etape:[0-9a-f-]{36}:[0-3]|rappel|urssaf-trimestre)$/
 export const cleEtape = (id: string, k: number) => `etape:${id}:${k}`
 
 /** Mois présents dans la liste (« 2026-12 »), du plus récent au plus ancien, heure de Paris */
@@ -211,7 +220,7 @@ export const moisDe = (iso: string) => new Date(iso).toLocaleDateString('sv-SE',
 /** Nom de site lisible d'une source */
 export function siteDe(url: string | null): string | null {
   if (!url || !/^https?:\/\//.test(url)) return null
-  try { return new URL(url).hostname.replace(/^www\./, '') } catch { return null }
+  try { return new URL(url).hostname.replace(/^(www|entreprendre)\./, '') } catch { return null }
 }
 
 /** Nom de code d'un feuilleton, à partir d'un titre */
