@@ -20,7 +20,8 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import { EditableCard, EditDirect } from './EditableCard'
 import { useFermerDehors } from '@/components/mf/useFermerDehors'
-import { MfPage, Tete, Bande14, DessinLogement } from '@/components/mf/mf'
+import { MfPage, Tete, Bande14 } from '@/components/mf/mf'
+import { trenteNuits } from '@/lib/logements/situation'
 import { Cartes, Compteur, Dpe, EnPlus, Etoiles, Grand, Interrupteur, Ligne, Moyens, Pastilles } from '@/components/mf/form'
 import { extractCity } from '@/lib/lcd/market-benchmarks'
 import IcalSyncSection, { SOURCE_FG } from './IcalSyncSection'
@@ -495,6 +496,9 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
   const current = upcoming.find(st => st.arrive <= today)
   const nextArrival = upcoming.find(st => st.arrive >= today)
   const nextApres = current ? upcoming.find(st => st !== current && st.arrive >= current.depart) : undefined
+
+  const mois = trenteNuits(upcoming, today)
+  const aVenir = upcoming.reduce((t, st) => t + (st.arrive >= today ? st.amount ?? 0 : 0), 0)
 
   // ─── Chiffres de l'année (date du jour à Paris) ───
   const year = today.slice(0, 4)
@@ -1329,7 +1333,14 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               <ScopedLink logementId={l.id} href="/dashboard/calendrier" className="mf-cta w"><CalendarBlank size={17} />Calendrier</ScopedLink>
             </div>
           </div>
-          <DessinLogement type={l.type_logement} />
+          <div className="mf-hs">
+            <span><b>{mois.louees}</b>{mois.louees > 1 ? 'nuits louées' : 'nuit louée'} sur les 30 prochaines</span>
+            <span><b>{mois.weekendsLibres}</b>{mois.weekendsLibres > 1 ? 'week-ends encore libres' : 'week-end encore libre'} d’ici 30 jours</span>
+            {aVenir > 0
+              ? <span><b>{fmtEur(aVenir)}</b>de séjours à venir</span>
+              : l.tarif_nuitee_moyen ? <span><b>{fmtEur(l.tarif_nuitee_moyen)}</b>ta nuit, en moyenne</span>
+                : <span><b>{l.capacite_max}</b>{l.capacite_max > 1 ? 'personnes' : 'personne'} au maximum</span>}
+          </div>
         </div>
       </section>
 

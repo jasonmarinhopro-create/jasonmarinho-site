@@ -31,7 +31,7 @@ Ouvre **Mes logements** dans le menu : écris son nom et son adresse. Tu en as d
 
 Avec un seul logement, **Mes logements** ouvre directement sa fiche. Avec plusieurs, touche celui que tu veux.
 
-- **En haut** : qui est là, qui arrive ensuite, et un bouton pour ajouter une réservation
+- **En haut** : qui est là, qui arrive ensuite, tes nuits louées et tes week-ends encore libres dans les 30 jours, et un bouton pour ajouter une réservation
 - **Quatre raccourcis** : le Wi-Fi, le code d'entrée et l'adresse se copient d'une touche, et tu appelles ton ménage
 - **Les 14 prochaines nuits** : tes séjours et tes réservations Airbnb, Booking ou Vrbo synchronisées. **Compléter** ajoute le voyageur (nom, nationalité, montant) pour que la déclaration parte
 - **Ce que ce logement te laisse** : ce qu'il te reste cette année, une fois payées les plateformes et tes dépenses

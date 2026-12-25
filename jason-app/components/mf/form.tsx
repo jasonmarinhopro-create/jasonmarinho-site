@@ -2,8 +2,73 @@
 
 // Champs des formulaires de Mes logements et Mes finances (25/12/2026).
 // À réutiliser pour tout nouveau formulaire dans une page <MfPage>.
-import { useState, type ReactNode, type ElementType } from 'react'
-import { Check, CheckCircle, Minus, Plus, Star } from '@phosphor-icons/react/dist/ssr'
+import { useEffect, useState, type ComponentProps, type ReactNode, type ElementType } from 'react'
+import { Check, CheckCircle, House, Minus, Plus, Star, Warning, X } from '@phosphor-icons/react/dist/ssr'
+import InlineStyle from '@/components/ui/InlineStyle'
+import { CalendarInput } from '@/components/ui/CalendarInput'
+import SuggestInput from '@/components/ui/SuggestInput'
+import { MF_CSS } from './mf-css'
+import { FORM_CSS } from './form-css'
+
+/** Une fenêtre de formulaire, utilisable aussi hors de <MfPage> (elle apporte ses styles).
+ *  Un clic à côté ne ferme rien : une saisie se perdait (Jason, 05/10/2026). */
+export function Fenetre({ title, sous, onClose, children, width = 540, etape }: {
+  title: string; sous?: ReactNode; onClose: () => void; children: ReactNode; width?: number
+  /** [étape en cours, nombre d'étapes] : barre d'avancement */
+  etape?: [number, number]
+}) {
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
+  return (
+    <div className="mf" style={{ display: 'contents' }}>
+      <InlineStyle css={MF_CSS + FORM_CSS} />
+      <div className="fm-f" role="dialog" aria-modal="true" aria-label={title}>
+        <div style={{ maxWidth: width }}>
+          {etape && <div className="fm-av" role="img" aria-label={`Étape ${etape[0]} sur ${etape[1]}`}>{Array.from({ length: etape[1] }, (_, i) => <i key={i} className={i < etape[0] ? 'on' : ''} />)}</div>}
+          <div className="mf-ti" style={{ marginBottom: 16, flexWrap: 'nowrap', alignItems: 'flex-start' }}>
+            <div><h2 style={{ fontSize: 24 }}>{title}</h2>{sous && <small style={{ display: 'block', marginTop: 4 }}>{sous}</small>}</div>
+            <button type="button" onClick={onClose} className="mf-rb" aria-label="Fermer"><X size={19} /></button>
+          </div>
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Une date dans une tuile : le calendrier est un bouton, pas un champ */
+export function Jour({ label, large, ...p }: { label: string; large?: boolean } & ComponentProps<typeof CalendarInput>) {
+  return <div className={`fm-l${large ? ' w' : ''}`}><span className="c"><span className="n">{label}</span><CalendarInput {...p} ariaLabel={label} style={{ border: 0, background: 'none', padding: 0, minHeight: 28, fontSize: 16, fontWeight: 500 }} /></span></div>
+}
+
+/** Le logement : pastilles jusqu'à 4, champ à suggestions au-delà */
+export function Lieu({ noms, value, onChange }: { noms: string[]; value: string; onChange: (v: string) => void }) {
+  if (noms.length === 1 && value === noms[0]) return null
+  if (noms.length > 0 && noms.length <= 4 && (!value || noms.includes(value))) return <Pastilles label="Quel logement ?" value={value} onChange={onChange} choix={noms.map(n => ({ v: n, t: n, Icon: House }))} />
+  return <Ligne Icon={House} label="Logement" large><SuggestInput value={value} onChange={onChange} options={noms} ariaLabel="Logement" placeholder="Quel logement ?" /></Ligne>
+}
+
+export function Erreur({ children }: { children: ReactNode }) {
+  return <p className="mf-err w" role="alert" style={{ display: 'flex', gap: 6, alignItems: 'center', margin: 0 }}><Warning size={15} weight="fill" />{children}</p>
+}
+
+/** Bas d'un formulaire : l'erreur, un gros bouton, « Annuler » en simple texte */
+export function Valider({ err, pending, onSave, onClose, t, danger, enCours = 'Enregistrement…' }: { err: string | null; pending: boolean;
+  /** Absent : le bouton envoie le formulaire (contrôle des e-mails et liens compris) */
+  onSave?: () => void; onClose: () => void; t: string; danger?: boolean; enCours?: string }) {
+  return (
+    <div className="w">
+      {err && <Erreur>{err}</Erreur>}
+      <div className="fm-b">
+        <button type={onSave ? 'button' : 'submit'} onClick={onSave} disabled={pending} className={`mf-cta${danger ? ' del' : ''}`}>{pending ? enCours : t}</button>
+        <button type="button" onClick={onClose} disabled={pending} className="mf-lk">Annuler</button>
+      </div>
+    </div>
+  )
+}
 
 /** Un champ : icône, petit nom, valeur. `children` = l'input, sans style. */
 export function Ligne({ Icon, logo, label, children, large, unite, rempli }: {

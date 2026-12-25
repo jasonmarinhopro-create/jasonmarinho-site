@@ -11,12 +11,12 @@ import {
   ArrowRight, ArrowSquareOut, CalendarBlank, CaretRight, ChatCircleText, Check, CurrencyEur, DotsThree, House, Key,
   MagnifyingGlass, Plus, Rows, SquaresFour, Trash, Wallet, Warning, WifiHigh, X,
 } from '@phosphor-icons/react/dist/ssr'
-import { Bande14, DessinLogement, MfPage } from '@/components/mf/mf'
+import { Bande14, MfPage } from '@/components/mf/mf'
 import { useFermerDehors } from '@/components/mf/useFermerDehors'
 import { useSupprimerLogement } from '@/components/logements/useSupprimerLogement'
 import TourTrigger from '@/components/dashboard/TourTrigger'
 import NewLogementWizard from '@/components/logements/NewLogementWizard'
-import { situationLogement, type SejourCourt } from '@/lib/logements/situation'
+import { resume30, situationLogement, type SejourCourt } from '@/lib/logements/situation'
 import type { LogementData } from './actions'
 
 const DEFAULT_ANNULATION =
@@ -193,12 +193,11 @@ export default function LogementsPage({ logements: initial, stays, today }: { lo
               </span>
             </form>
           </div>
-          <DessinLogement type="maison" />
+          <div style={{ display: 'grid', gap: 18 }}>
+            {ATOUTS.map(([Icon, t, d]) => <div key={t} style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon size={24} color="#FFD56B" /><span><b style={{ display: 'block', fontWeight: 500, fontSize: 16 }}>{t}</b><small>{d}</small></span></div>)}
+          </div>
         </div>
       </section>
-      <div className="mf-g3">
-        {ATOUTS.map(([Icon, t, d]) => <section key={t} className="mf-c"><span className="mf-ic"><Icon size={20} /></span><h2>{t}</h2><small>{d}</small></section>)}
-      </div>
     </MfPage>
   )
 
@@ -280,22 +279,20 @@ export default function LogementsPage({ logements: initial, stays, today }: { lo
       {visibles.length > 0 && vue === 'cards' && (
         <div className={logements.length > 4 ? 'mf-g3' : 'mf-g2'} data-tour="logement-list">
           {visibles.map(l => (
-            <section key={l.id} className="mf-c" style={{ padding: 12, gap: 0, ...(menu === l.id ? { position: 'relative', zIndex: 5 } : {}) }}>
-              <Link href={`/dashboard/logements/${l.id}`} aria-label={`Ouvrir ${l.nom}`} style={l.actif === false ? { opacity: 0.5 } : undefined}><DessinLogement type={l.type_logement} /></Link>
-              <div style={{ padding: '18px 12px 10px', display: 'flex', flexDirection: 'column', gap: 16, flex: 1 }}>
+            <section key={l.id} className="mf-c" style={menu === l.id ? { position: 'relative', zIndex: 5 } : undefined}>
                 <Link href={`/dashboard/logements/${l.id}`}>
-                  <h2 style={{ fontSize: 26, overflowWrap: 'anywhere' }}>{l.nom}</h2>
+                  <h2 style={{ fontSize: 24, overflowWrap: 'anywhere' }}>{l.nom}</h2>
                   <small>{l.adresse}</small>
                 </Link>
                 <div>
                   <p style={{ marginBottom: 10 }}>{l.actif === false ? 'En pause' : situationLogement(stays[l.nom] ?? [], today)}</p>
                   <Bande14 stays={stays[l.nom] ?? []} today={today} />
+                  {l.actif !== false && <small style={{ display: 'block', marginTop: 10 }}>{resume30(stays[l.nom] ?? [], today)}{l.tarif_nuitee_moyen ? `. ${l.tarif_nuitee_moyen} € la nuit` : ''}</small>}
                 </div>
                 <div className="mf-ti" style={{ marginTop: 'auto', flexWrap: 'nowrap' }}>
                   {etat(l)}
                   <span className="mf-wr" style={{ gap: 4, flexWrap: 'nowrap' }}>{plus(l)}<Link href={`/dashboard/logements/${l.id}`} className="mf-lk" style={{ alignSelf: 'center' }}>Ouvrir<ArrowRight size={15} /></Link></span>
                 </div>
-              </div>
             </section>
           ))}
         </div>

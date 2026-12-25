@@ -17,7 +17,7 @@ En haut de la page, l'encadré **À compléter** compte les réservations à ven
 
 ## Le plus rapide pour une réservation directe
 
-**Mes réservations** → **Nouvelle réservation** (ou **Contrats & paiements** → **Nouvelle réservation directe**). Tu choisis le logement, le voyageur et les dates, puis **Créer + contrat** ouvre directement l'assistant de contrat.
+**Mes réservations** → **Nouvelle réservation** (ou **Contrats & paiements** → **Nouvelle réservation directe**). Tu choisis le logement, le voyageur et les dates, puis **Continuer vers le contrat** ouvre directement l'assistant de contrat. Pas de contrat à faire ? Touche **Enregistrer sans contrat**.
 
 ## Depuis la fiche voyageur
 
@@ -27,7 +27,7 @@ En haut de la page, l'encadré **À compléter** compte les réservations à ven
 
 Le plus simple : dans le **Calendrier**, clique sur la réservation synchronisée puis **Compléter la réservation** (ou dans **Mes réservations**, **Ajouter le voyageur**). Dates et logement sont déjà remplis et le séjour est enregistré comme géré par la plateforme.
 
-Pour un séjour saisi à la main venu d'une plateforme, mets le contrat du séjour sur **Signé**, puis **Signé via → Plateforme** et choisis-la (Airbnb, Booking…). Le contrat et le paiement restent gérés par la plateforme : l'app ne propose alors ni contrat ni lien de paiement.
+Pour un séjour saisi à la main venu d'une plateforme, mets le contrat du séjour sur **Signé**, puis **Par la plateforme** et choisis-la (Airbnb, Booking…). Le contrat et le paiement restent gérés par la plateforme : l'app ne propose alors ni contrat ni lien de paiement.
 
 ## Ensuite
 

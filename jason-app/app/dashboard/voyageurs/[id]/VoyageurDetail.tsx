@@ -6,7 +6,7 @@ import { useState, useTransition, useRef, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
   ArrowCounterClockwise, ArrowLeft, Broom, CalendarBlank, CaretLeft, CaretRight, ChatCircleText, ChatTeardropText, Check, CheckCircle, CheckSquare, Circle, Clock,
-  CreditCard, CurrencyEur, DotsThree, DownloadSimple, Envelope, FileText, GoogleLogo, Heart, House, IdentificationCard, Link as LinkIcon, Lock, MapPin, PaperPlaneTilt,
+  CreditCard, DotsThree, DownloadSimple, Envelope, FileText, GoogleLogo, Heart, House, IdentificationCard, Link as LinkIcon, Lock, MapPin, PaperPlaneTilt,
   PenNib, Pencil, Phone, Plus, Prohibit, PushPin, Receipt, ShieldWarning, SignIn, SignOut, Square, Star, Translate, Trash, UserPlus, UsersThree, Warning, WhatsappLogo, X,
 } from '@phosphor-icons/react/dist/ssr'
 import {
@@ -27,7 +27,7 @@ import EditeurMessage from '@/components/messages/EditeurMessage'
 import { MESSAGES_CSS } from '../../gabarits/messages-css'
 import { FICHE_CSS } from './fiche-css'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { CalendarInput } from '@/components/ui/CalendarInput'
+import { Cartes, Erreur, Fenetre, Grand, Jour, Ligne, Pastilles, Question, Valider } from '@/components/mf/form'
 import { shiftDay } from '@/lib/calendar/stays'
 import { composer, coteDe, remplir, textesDe, valeurs, type MessageSources } from '@/lib/messages/compose'
 import { champDe } from '@/lib/messages/champs'
@@ -40,7 +40,7 @@ import {
 } from '@/lib/voyageurs/fiche'
 import { updateContractChecklist } from '../../calendrier/actions'
 import { reportGuest } from '../../securite/actions'
-import { ALL_INCIDENT_TYPES, POSITIVE_TYPES as POSITIVE_TYPES_LIST } from '@/lib/securite/identifiers'
+import { ALL_INCIDENT_TYPES, INCIDENT_GROUPS, POSITIVE_TYPES as POSITIVE_TYPES_LIST } from '@/lib/securite/identifiers'
 import IncidentsPanel from './IncidentsPanel'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import ForeignGuestAlert from '@/components/voyageurs/ForeignGuestAlert'
@@ -185,7 +185,6 @@ function getChecklistPhases(contratPlateforme: string | null | undefined) {
 
 // Alias local vers les défs partagées (lib/platforms.ts) :
 // Driing + direct mis en avant, hors Gîtes de France.
-const PLATFORM_LABELS = PLATFORMS
 
 const EMPTY_SEJOUR: Omit<SejourData, 'voyageur_id'> = {
   logement: '', date_arrivee: '', date_depart: '',
@@ -901,7 +900,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
         etat: lien ? (groupe.etat === 'trop' ? 'bad' : groupe.etat === 'manque' ? 'now' : 'ok') : passe ? '' : voyageur.checkin_sent_at || !plateforme || fichePolice ? 'now' : '',
         sous: lien ? (groupe.etat === 'trop' ? `${groupe.declares - groupe.attendus} en trop` : groupe.etat === 'manque' ? `${groupe.declares} sur ${groupe.attendus}` : fichePolice ? 'remplie' : 'rempli') : passe ? (fichePolice ? 'non remplie' : 'non rempli') : voyageur.checkin_sent_at && !lienAncien ? 'en attente' : plateforme && !fichePolice ? 'facultatif' : 'à envoyer' },
       { key: 'contrat', label: 'Contrat', Icon: FileText, etat: courant.contrat_plateforme || cs === 'signe' || cs === 'non_requis' ? 'ok' : cs === 'en_attente' ? 'now' : '',
-        sous: courant.contrat_plateforme ? `par ${PLATFORM_LABELS[courant.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}` : cs === 'signe' ? 'signé' : cs === 'non_requis' ? 'non requis' : cs === 'en_attente' ? 'à signer' : passe ? 'aucun' : 'à créer' },
+        sous: courant.contrat_plateforme ? `par ${PLATFORMS[courant.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}` : cs === 'signe' ? 'signé' : cs === 'non_requis' ? 'non requis' : cs === 'en_attente' ? 'à signer' : passe ? 'aucun' : 'à créer' },
       { key: 'msg', label: "Message d'arrivée", Icon: ChatCircleText, etat: envoye ? 'ok' : '', sous: envoye ? 'envoyé' : passe ? '' : 'prêt' },
       { key: 'arr', label: 'Arrivée', Icon: SignIn, etat: arrive ? 'ok' : '', sous: frDate(courant.date_arrivee) },
       { key: 'dep', label: 'Départ', Icon: SignOut, etat: passe ? 'ok' : phase === 'place' ? 'now' : '', sous: frDate(courant.date_depart) },
@@ -1001,7 +1000,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
   const panneau = (sj: Sejour) => {
     if (etape === 'resa') return (
       <div><h3>{frDate(sj.date_arrivee, { day: 'numeric', month: 'long' })} au {jourLong(sj.date_depart)}</h3>
-        <p>{[sj.logement, sj.montant != null ? euros(sj.montant) : 'montant non renseigné', PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label].filter(Boolean).join(' · ')}</p>
+        <p>{[sj.logement, sj.montant != null ? euros(sj.montant) : 'montant non renseigné', PLATFORMS[sj.contrat_plateforme as PlatformKey]?.label].filter(Boolean).join(' · ')}</p>
         <div className="jf-w">
           <button type="button" className="jc-cta l" onClick={() => openEditSejour(sj)}><Pencil size={14} />Modifier</button>
           <Link className="jc-cta l" href="/dashboard/calendrier"><CalendarBlank size={14} />Calendrier</Link>
@@ -1046,7 +1045,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     }
     if (etape === 'contrat') return (
       <div><h3>{sj.contrat_plateforme ? 'Rien à faire ici' : sj.contrat_statut === 'signe' ? 'Contrat signé' : sj.contrat_statut === 'en_attente' ? 'En attente de sa signature' : sj.contrat_statut === 'non_requis' ? 'Pas de contrat pour ce séjour' : `Le contrat de ${prenom}`}</h3>
-        <p>{sj.contrat_plateforme ? `Contrat et paiement gérés par ${PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}.`
+        <p>{sj.contrat_plateforme ? `Contrat et paiement gérés par ${PLATFORMS[sj.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}.`
           : sj.contrat_statut === 'signe' ? `${sj.contrat_date_signature ? `Signé le ${jourLong(sj.contrat_date_signature.slice(0, 10))}. ` : ''}Le loyer, la caution et la facture se gèrent ici.`
             : 'Contrat, puis loyer, caution et facture. Si une plateforme s\'en occupe, indique-la en modifiant le séjour.'}</p>
         <div className="jf-w">{contratActions(sj, 'jc-cta l')}</div></div>
@@ -1195,7 +1194,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
                     <span className="jc-dt"><b>{Number(sj.date_arrivee.slice(8, 10))}</b>{frDate(sj.date_arrivee, { month: 'short' })}</span>
                     <div style={{ minWidth: 0 }}><strong style={{ fontWeight: 600, overflowWrap: 'anywhere', textDecoration: sj.annule_at ? 'line-through' : undefined }}>{sj.logement || 'Logement non précisé'}</strong>
                       <small>{[`${n} nuit${n > 1 ? 's' : ''}`, `${sj.date_arrivee.slice(0, 4)}`, sj.annule_at ? `annulé le ${jourLong(sj.annule_at.slice(0, 10))}` : sj.date_arrivee > todayISO ? 'à venir' : '', b ? AVIS_LABEL[b.avis].toLowerCase() : '',
-                        sj.annule_at ? '' : sj.contrat_plateforme ? `contrat ${PLATFORM_LABELS[sj.contrat_plateforme as PlatformKey]?.label ?? 'plateforme'}` : { signe: 'contrat signé', en_attente: 'contrat en attente', non_requis: 'contrat non requis', nouveau: '' }[sj.contrat_statut]].filter(Boolean).join(' · ')}</small></div>
+                        sj.annule_at ? '' : sj.contrat_plateforme ? `contrat ${PLATFORMS[sj.contrat_plateforme as PlatformKey]?.label ?? 'plateforme'}` : { signe: 'contrat signé', en_attente: 'contrat en attente', non_requis: 'contrat non requis', nouveau: '' }[sj.contrat_statut]].filter(Boolean).join(' · ')}</small></div>
                     <span className="m">{sj.montant != null ? euros(sj.montant) : ''}</span>
                     <span style={{ position: 'relative' }} data-sejour-menu>
                       <button type="button" className="jc-rb" onClick={() => setMenuSejourId(menuSejourId === sj.id ? null : sj.id)} aria-label="Autres actions du séjour" aria-expanded={menuSejourId === sj.id}><DotsThree size={18} weight="bold" /></button>
@@ -1252,114 +1251,45 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
       {editing && <VoyageurForm target={{ ...voyageur, tags: voyageur.tags ?? null, source, bloque, nationalite, checkin_expected_count: voyageur.checkin_expected_count ?? null, updated_at: '', sejours: [], motifs: [] }} onClose={() => setEditing(false)} />}
 
       {showBlockDialog && (
-        <div style={s.overlay} onClick={() => setShowBlockDialog(false)}>
-          <div style={s.modalBox} role="dialog" aria-modal="true" aria-label={`Bloquer ${nomComplet}`} onClick={e => e.stopPropagation()}>
-            <div style={s.modalHeader}><h3 style={{ ...s.modalTitle, margin: 0 }}>Bloquer {nomComplet} ?</h3><button type="button" className="jc-rb" onClick={() => setShowBlockDialog(false)} aria-label="Fermer"><X size={16} weight="bold" /></button></div>
-            <div style={s.form}><p style={{ margin: 0, color: 'var(--text-2)' }}>Son historique reste, et la fiche est marquée « Bloqué » dans ton carnet. Tu peux débloquer à tout moment.</p>
-              <label className="jc-f">Motif (facultatif)<textarea className="jf-ta" style={{ minHeight: 80 }} rows={2} value={bloqueMotif} onChange={e => setBloqueMotif(e.target.value)} placeholder="Dégradation, fraude, bruit…" /></label>
-              <div style={s.formActions}><button type="button" className="jc-cta l" onClick={() => { setShowBlockDialog(false); setBloqueMotif('') }}>Annuler</button><button type="button" className="jc-cta" style={{ background: 'var(--danger)', color: '#fff' }} onClick={handleBlockConfirm}>Bloquer</button></div></div>
+        <Fenetre title={`Bloquer ${nomComplet} ?`} sous="Son historique reste, et sa fiche est marquée « Bloqué » dans ton carnet. Tu peux débloquer à tout moment." onClose={() => setShowBlockDialog(false)}>
+          <div className="fm">
+            <label className="fm-t"><span className="n">Pourquoi ? Facultatif</span><textarea style={{ minHeight: 76 }} rows={3} value={bloqueMotif} onChange={e => setBloqueMotif(e.target.value)} placeholder="Dégradation, fraude, bruit…" /></label>
+            <Valider err={null} pending={isPending} danger t="Bloquer ce voyageur" onSave={handleBlockConfirm} onClose={() => { setShowBlockDialog(false); setBloqueMotif('') }} />
           </div>
-        </div>
+        </Fenetre>
       )}
 
-      {/* Report / Testimony modal */}
+      {/* Signalement ou témoignage */}
       {reportModal && (
-        <div style={s.overlay} onClick={() => setReportModal(null)}>
-          <div style={s.modalBox} onClick={e => e.stopPropagation()}>
-            <div style={s.modalHeader}>
-              {reportModal === 'report' ? (
-                <>
-                  <h3 style={{ ...s.modalTitle, color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <ShieldWarning size={20} weight="fill" color="var(--danger)" />
-                    Signaler un incident
-                  </h3>
-                </>
-              ) : (
-                <h3 style={{ ...s.modalTitle, color: 'var(--accent-text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Star size={20} weight="fill" color="var(--accent-text)" />
-                  Témoignage positif
-                </h3>
-              )}
-              <button onClick={() => setReportModal(null)} style={s.modalClose}><X size={18} /></button>
+        <Fenetre title={reportModal === 'positive' ? 'Un bon voyageur' : 'Signaler un incident'} sous={[nomComplet, voyageur.email, voyageur.telephone].filter(Boolean).join(', ')} onClose={() => setReportModal(null)} width={560}>
+          {reportSuccess ? (
+            <div style={{ display: 'grid', gap: 18, justifyItems: 'start' }}>
+              <p className="fm-ok" style={{ margin: 0 }}><CheckCircle size={22} weight="fill" /><span>{reportModal === 'positive' ? 'Témoignage envoyé. Merci pour ton retour.' : 'Signalement envoyé. Jason le relit avant qu’il apparaisse dans les recherches des hôtes.'}</span></p>
+              <button type="button" onClick={() => setReportModal(null)} className="mf-cta">Fermer</button>
             </div>
-            {reportSuccess ? (
-              <div style={{ padding: '32px 24px', textAlign: 'center' }}>
-                <div style={{ marginBottom: '12px' }}>{reportModal === 'positive' ? <Star size={40} weight="fill" color="var(--ton-ambre)" /> : <CheckCircle size={40} weight="fill" color="var(--accent-text)" />}</div>
-                <p style={{ fontSize: '15px', color: 'var(--text-2)', margin: 0 }}>
-                  {reportModal === 'positive'
-                    ? 'Témoignage envoyé. Merci pour ton retour !'
-                    : 'Signalement envoyé. Jason le relit avant qu\'il apparaisse dans les recherches des hôtes.'}
-                </p>
-                <button onClick={() => setReportModal(null)} className="btn-primary" style={{ marginTop: '20px' }}>
-                  Fermer
-                </button>
+          ) : (
+            <form className="fm" onSubmit={handleReportSubmit}>
+              {reportModal === 'positive'
+                ? <Pastilles label="Ce que tu veux dire de lui" value={positiveForm.incident_type} onChange={v => setPositiveForm(f => ({ ...f, incident_type: v }))} choix={POSITIVE_TYPES.map(t => ({ v: t, t }))} />
+                : <Ligne Icon={ShieldWarning} label="Que s’est-il passé ?" large>
+                    <select value={reportForm.incident_type} onChange={e => setReportForm(f => ({ ...f, incident_type: e.target.value }))}>
+                      {INCIDENT_GROUPS.map(g => <optgroup key={g.label} label={g.label}>{g.types.map(t => <option key={t} value={t}>{t}</option>)}</optgroup>)}
+                    </select>
+                  </Ligne>}
+              <label className="fm-t"><span className="n">Raconte, en 20 caractères au moins</span>
+                <textarea style={{ minHeight: 110 }} rows={4} value={reportModal === 'positive' ? positiveForm.description : reportForm.description}
+                  onChange={e => { const description = e.target.value; (reportModal === 'positive' ? setPositiveForm : setReportForm)(f => ({ ...f, description })) }}
+                  placeholder={reportModal === 'positive' ? 'Ce qui s’est bien passé avec ce voyageur…' : 'Les faits, précisément et sans supposition…'} /></label>
+              <div className="w">
+                {reportError && <Erreur>{reportError}</Erreur>}
+                <div className="fm-b">
+                  <button type="submit" disabled={isReporting} className={`mf-cta${reportModal === 'positive' ? '' : ' del'}`}>{isReporting ? 'Envoi…' : reportModal === 'positive' ? 'Envoyer le témoignage' : 'Envoyer le signalement'}</button>
+                  <button type="button" onClick={() => setReportModal(null)} className="mf-lk">Annuler</button>
+                </div>
               </div>
-            ) : (
-              <form onSubmit={handleReportSubmit} style={s.form}>
-                <div style={s.field}>
-                  <label style={s.label}>Voyageur concerné</label>
-                  <div style={{ ...s.inputWrap, opacity: 0.7, pointerEvents: 'none' as const }}>
-                    <span style={{ fontSize: '14px', color: 'var(--text-2)' }}>
-                      {voyageur.prenom} {voyageur.nom}
-                      {voyageur.email && ` · ${voyageur.email}`}
-                      {voyageur.telephone && ` · ${voyageur.telephone}`}
-                    </span>
-                  </div>
-                </div>
-                <div style={s.field}>
-                  <label style={s.label}>Type</label>
-                  <select
-                    value={reportModal === 'positive' ? positiveForm.incident_type : reportForm.incident_type}
-                    onChange={e => reportModal === 'positive'
-                      ? setPositiveForm(f => ({ ...f, incident_type: e.target.value }))
-                      : setReportForm(f => ({ ...f, incident_type: e.target.value }))
-                    }
-                    style={{ ...s.inputWrap, cursor: 'pointer' }}
-                  >
-                    {(reportModal === 'positive' ? POSITIVE_TYPES : INCIDENT_TYPES).map(t => (
-                      <option key={t} value={t}>{t}</option>
-                    ))}
-                  </select>
-                </div>
-                <div style={s.field}>
-                  <label style={s.label}>Description <span style={{ color: 'var(--text-muted)' }}>(min. 20 caractères)</span></label>
-                  <textarea
-                    value={reportModal === 'positive' ? positiveForm.description : reportForm.description}
-                    onChange={e => reportModal === 'positive'
-                      ? setPositiveForm(f => ({ ...f, description: e.target.value }))
-                      : setReportForm(f => ({ ...f, description: e.target.value }))
-                    }
-                    rows={4}
-                    style={s.notesTextarea}
-                    placeholder={reportModal === 'positive'
-                      ? 'Décris ce qui s\'est bien passé avec ce voyageur…'
-                      : "Décris les faits, précisément et sans supposition…"
-                    }
-                  />
-                </div>
-                {reportError && <p style={s.error}>{reportError}</p>}
-                <div style={s.formActions}>
-                  <button type="button" onClick={() => setReportModal(null)} className="btn-ghost">Annuler</button>
-                  <button
-                    type="submit"
-                    disabled={isReporting}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '6px',
-                      padding: '9px 18px', borderRadius: '10px', border: 'none',
-                      cursor: isReporting ? 'not-allowed' : 'pointer',
-                      fontSize: '13px', fontWeight: 500,
-                      background: reportModal === 'positive' ? 'var(--accent-border)' : 'color-mix(in srgb, var(--danger) 12%, transparent)',
-                      color: reportModal === 'positive' ? 'var(--accent-text)' : 'var(--danger)',
-                    }}
-                  >
-                    {reportModal === 'positive' ? <Star size={14} /> : <ShieldWarning size={14} />}
-                    {isReporting ? 'Envoi…' : reportModal === 'positive' ? 'Envoyer le témoignage' : 'Envoyer le signalement'}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
+            </form>
+          )}
+        </Fenetre>
       )}
 
       {/* Contract modal */}
@@ -1399,358 +1329,82 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
         />
       )}
 
-      {/* Séjour modal */}
+      {/* Ajouter ou modifier un séjour */}
       {sejourModal && (
-        <div style={s.overlay} onClick={() => setSejourModal(null)}>
-          <div style={s.modalBox} onClick={e => e.stopPropagation()}>
-            <div style={s.modalHeader}>
-              <h3 style={s.modalTitle}>{sejourModal === 'edit' ? 'Modifier le séjour' : 'Nouveau séjour'}</h3>
-              <button onClick={() => setSejourModal(null)} style={s.modalClose}><X size={18} /></button>
-            </div>
-            <form onSubmit={handleSejourSubmit} style={s.form}>
-              <div style={s.field}>
-                <label style={s.label}>Logement</label>
-                {logements.length > 0 && !manualLogement ? (
-                  /* Sélecteur carte style */
-                  <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '6px' }}>
-                    {logements.map(l => {
-                      const isSel = sejourForm.logement === l.nom
-                      return (
-                        <button
-                          key={l.id}
-                          type="button"
-                          onClick={() => setSejourForm(f => ({ ...f, logement: isSel ? '' : l.nom }))}
-                          style={{
-                            display: 'flex', alignItems: 'center', gap: '10px',
-                            padding: '9px 12px', borderRadius: '10px', cursor: 'pointer',
-                            textAlign: 'left' as const, fontFamily: 'inherit',
-                            background: isSel ? 'color-mix(in srgb, var(--accent-text) 10%, transparent)' : 'var(--surface)',
-                            border: `1px solid ${isSel ? 'color-mix(in srgb, var(--accent-text) 35%, transparent)' : 'var(--border)'}`,
-                            transition: 'all 0.15s',
-                          }}
-                        >
-                          <div style={{
-                            width: '28px', height: '28px', flexShrink: 0, borderRadius: '7px',
-                            background: isSel ? 'var(--accent-border)' : 'var(--surface-2)',
-                            border: '1px solid var(--border)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          }}>
-                            {isSel
-                              ? <Check size={13} color="var(--accent-text)" weight="bold" />
-                              : <House size={13} color="var(--text-muted)" />
-                            }
-                          </div>
-                          <span style={{ flex: 1, fontSize: '13px', fontWeight: isSel ? 600 : 400, color: isSel ? 'var(--accent-text)' : 'var(--text)' }}>
-                            {l.nom}
-                          </span>
-                        </button>
-                      )
-                    })}
-                    <button
-                      type="button"
-                      onClick={() => { setManualLogement(true); setSejourForm(f => ({ ...f, logement: '' })) }}
-                      style={{ fontSize: '12px', color: 'var(--text-3)', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' as const, padding: '4px 0 0' }}
-                    >
-                      + Saisir manuellement
-                    </button>
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column' as const, gap: '6px' }}>
-                    <div style={s.inputWrap} className="form-input-wrap">
-                      <House size={15} color="var(--text-muted)" style={{ flexShrink: 0 }} />
-                      <input
-                        className="no-ring"
-                        style={s.input}
-                        value={sejourForm.logement ?? ''}
-                        onChange={e => setSejourForm(f => ({ ...f, logement: e.target.value }))}
-                        placeholder="Studio Paris 11e"
-                      />
-                    </div>
-                    {logements.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => { setManualLogement(false); setSejourForm(f => ({ ...f, logement: '' })) }}
-                        style={{ fontSize: '12px', color: 'var(--text-3)', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' as const, padding: '0' }}
-                      >
-                        ← Choisir parmi mes logements
-                      </button>
+        <Fenetre title={sejourModal === 'edit' ? 'Modifier le séjour' : 'Un séjour'} sous={nomComplet} onClose={() => setSejourModal(null)} width={600}>
+          <form className="fm" onSubmit={handleSejourSubmit}>
+            <Grand key={editSejour?.id ?? 'nouveau'} xl large label="Prix du séjour, si tu le connais" value={sejourForm.montant ?? null} onChange={montant => setSejourForm(f => ({ ...f, montant }))} />
+            <p className="fm-a">Montant brut : les nuits et le ménage, avant la commission de la plateforme. <RuleSource k="brut" /></p>
+            {logements.length > 0 && !manualLogement ? (
+              <Question t="Quel logement ?">
+                <div className="fm-p">
+                  {logements.map(l => { const on = sejourForm.logement === l.nom; return <button key={l.id} type="button" className={on ? 'on' : ''} aria-pressed={on} onClick={() => setSejourForm(f => ({ ...f, logement: on ? '' : l.nom }))}><House size={18} />{l.nom}</button> })}
+                  <button type="button" onClick={() => { setManualLogement(true); setSejourForm(f => ({ ...f, logement: '' })) }}><Plus size={16} />Un autre</button>
+                </div>
+              </Question>
+            ) : (
+              <>
+                <Ligne Icon={House} label="Logement" large><input value={sejourForm.logement ?? ''} onChange={e => setSejourForm(f => ({ ...f, logement: e.target.value }))} placeholder="Studio du Port" /></Ligne>
+                {logements.length > 0 && <button type="button" className="mf-lk w" onClick={() => { setManualLogement(false); setSejourForm(f => ({ ...f, logement: '' })) }}><ArrowLeft size={15} />Choisir parmi mes logements</button>}
+              </>
+            )}
+            <Jour label="Arrivée" value={sejourForm.date_arrivee} onChange={v => setSejourForm(f => ({ ...f, date_arrivee: v }))} placeholder="Choisir" />
+            <Jour label="Départ" value={sejourForm.date_depart} onChange={v => setSejourForm(f => ({ ...f, date_depart: v }))} placeholder="Choisir" min={sejourForm.date_arrivee || undefined} />
+            <Pastilles<SejourData['contrat_statut']> label="Où en est le contrat ?" value={sejourForm.contrat_statut}
+              onChange={val => setSejourForm(f => ({
+                ...f, contrat_statut: val,
+                // Découverte : signé = toujours par une plateforme. Standard : le choix existant est gardé.
+                contrat_plateforme: val === 'signe' ? (isDecouverte ? (f.contrat_plateforme ?? 'booking') : f.contrat_plateforme) : null,
+              }))}
+              choix={[{ v: 'nouveau', t: 'Pas encore fait' }, { v: 'en_attente', t: 'Envoyé, à signer' }, { v: 'signe', t: 'Signé' }]} />
+            {sejourForm.contrat_statut === 'signe' && (
+              <>
+                {isDecouverte
+                  ? <p className="fm-a"><Lock size={14} weight="fill" style={{ verticalAlign: '-2px', marginRight: 5 }} />Les contrats à signer en ligne font partie de l’offre Standard. Ici, indique la plateforme qui a géré le contrat. <Link href="/dashboard/abonnement">Voir l’offre Standard</Link></p>
+                  : <Cartes label="Signé où ?" value={sejourForm.contrat_plateforme ? 'plateforme' : 'app'}
+                      onChange={via => setSejourForm(f => ({ ...f, contrat_plateforme: via === 'plateforme' ? (f.contrat_plateforme ?? 'booking') : null }))}
+                      choix={[{ v: 'app', t: 'Avec mon contrat', s: 'Celui de l’app, ou le tien.' }, { v: 'plateforme', t: 'Par la plateforme', s: 'Airbnb, Booking ou une autre.' }]} />}
+                {isDecouverte || sejourForm.contrat_plateforme ? (
+                  <>
+                    <Pastilles<string> label="Laquelle ?" value={sejourForm.contrat_plateforme ?? ''}
+                      onChange={key => setSejourForm(f => {
+                        const def = PLATFORMS[key as PlatformKey], sugg = f.montant ? suggestCommission(f.montant, key) : null
+                        // La commission n'est proposée que si le champ est vide
+                        return { ...f, contrat_plateforme: key, commission_montant: f.commission_montant ?? (sugg && sugg > 0 ? sugg : def?.isDirect ? 0 : null) }
+                      })}
+                      choix={Object.entries(PLATFORMS).map(([v, d]) => ({ v, t: d.label }))} />
+                    {sejourForm.contrat_plateforme && !PLATFORMS[sejourForm.contrat_plateforme as PlatformKey]?.isDirect && (
+                      <>
+                        <Ligne label="Commission de la plateforme" unite="€" large={!sejourForm.montant}><input type="number" inputMode="decimal" min="0" step="0.01" value={sejourForm.commission_montant ?? ''}
+                          onChange={e => setSejourForm(f => ({ ...f, commission_montant: e.target.value ? Number(e.target.value) : null }))}
+                          placeholder={sejourForm.montant ? String(suggestCommission(sejourForm.montant, sejourForm.contrat_plateforme)) : '0'} /></Ligne>
+                        {sejourForm.montant ? <Ligne label="Ou ce qu’elle t’a versé" unite="€"><input type="number" inputMode="decimal" min="0" step="0.01" placeholder="890,92"
+                          onChange={e => {
+                            const net = e.target.value ? Number(e.target.value) : null
+                            setSejourForm(f => net == null || !f.montant ? f : { ...f, commission_montant: Math.max(0, Math.round((f.montant - net) * 100) / 100) })
+                          }} /></Ligne> : null}
+                        <p className="fm-a">{sejourForm.montant && sejourForm.commission_montant ? <><b>Il te reste {euros(Math.round((sejourForm.montant - sejourForm.commission_montant) * 100) / 100)}</b>, soit {((sejourForm.commission_montant / sejourForm.montant) * 100).toFixed(1).replace('.', ',')} % de commission. </> : null}Le plus sûr : recopie le montant versé affiché par la plateforme (« Vous gagnez » sur Airbnb).</p>
+                      </>
                     )}
-                  </div>
+                  </>
+                ) : (
+                  <>
+                    <Jour label="Signé le" value={sejourForm.contrat_date_signature ?? ''} onChange={v => setSejourForm(f => ({ ...f, contrat_date_signature: v || null }))} placeholder="Choisir" />
+                    <Ligne Icon={LinkIcon} label="Lien du contrat"><input type="url" value={sejourForm.contrat_lien ?? ''} onChange={e => setSejourForm(f => ({ ...f, contrat_lien: e.target.value || null }))} placeholder="Facultatif" /></Ligne>
+                  </>
                 )}
+              </>
+            )}
+            <div className="w">
+              {sejourError && <Erreur>{sejourError}</Erreur>}
+              <div className="fm-b">
+                <button type="submit" className="mf-cta" disabled={isPending}>{isPending ? 'Enregistrement…' : sejourModal === 'edit' ? 'Enregistrer' : 'Ajouter le séjour'}</button>
+                <button type="button" onClick={() => setSejourModal(null)} className="mf-lk">Annuler</button>
               </div>
-              <div style={s.formRow}>
-                <div style={s.field}>
-                  <label style={s.label}>Arrivée *</label>
-                  <CalendarInput value={sejourForm.date_arrivee} onChange={v => setSejourForm(f => ({ ...f, date_arrivee: v }))} />
-                </div>
-                <div style={s.field}>
-                  <label style={s.label}>Départ *</label>
-                  <CalendarInput value={sejourForm.date_depart} onChange={v => setSejourForm(f => ({ ...f, date_depart: v }))} />
-                </div>
-              </div>
-              <div style={s.field}>
-                <label style={s.label}>Montant total (€)</label>
-                <div style={s.inputWrap} className="form-input-wrap">
-                  <CurrencyEur size={15} color="var(--text-muted)" />
-                  <input className="no-ring" style={s.input} type="number" min="0" step="0.01" value={sejourForm.montant ?? ''} onChange={e => setSejourForm(f => ({ ...f, montant: e.target.value ? Number(e.target.value) : null }))} placeholder="450" />
-                </div>
-                <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)', marginTop: '5px', lineHeight: 1.45 }}>
-                  Montant brut : nuits et frais de ménage, avant la commission de la plateforme (elle se saisit à part). <RuleSource k="brut" style={{ fontSize: '11px' }} />
-                </span>
-              </div>
-              <div style={s.field}>
-                <label style={s.label}>Statut contrat</label>
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  {(['nouveau', 'en_attente', 'signe'] as const).map(val => {
-                    const labels = { nouveau: 'Nouveau', en_attente: 'En attente', signe: 'Signé' }
-                    const active = sejourForm.contrat_statut === val
-                    return (
-                      <button
-                        key={val}
-                        type="button"
-                        onClick={() => setSejourForm(f => ({
-                          ...f,
-                          contrat_statut: val,
-                          // Découverte : on force toujours via plateforme quand signé
-                          // Standard : on garde le choix existant (null si pas encore défini)
-                          contrat_plateforme: val === 'signe'
-                            ? (isDecouverte ? (f.contrat_plateforme ?? 'booking') : f.contrat_plateforme)
-                            : null,
-                        }))}
-                        style={{
-                          flex: 1, padding: '8px 4px', fontSize: '12.5px', fontWeight: 600,
-                          borderRadius: '9px', border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
-                          background: active ? 'var(--accent-bg)' : 'var(--surface)',
-                          color: active ? 'var(--accent-text)' : 'var(--text-2)',
-                          cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s',
-                        }}
-                      >
-                        {labels[val]}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-              {sejourForm.contrat_statut === 'signe' && (
-                <>
-                  {!isDecouverte && (
-                    <div style={s.field}>
-                      <label style={s.label}>Signé via</label>
-                      <div style={{ display: 'flex', gap: '6px' }}>
-                        {(['jason', 'plateforme'] as const).map(via => {
-                          const active = via === 'plateforme' ? !!sejourForm.contrat_plateforme : !sejourForm.contrat_plateforme
-                          return (
-                            <button
-                              key={via}
-                              type="button"
-                              onClick={() => setSejourForm(f => ({
-                                ...f,
-                                contrat_plateforme: via === 'plateforme' ? (f.contrat_plateforme ?? 'booking') : null,
-                              }))}
-                              style={{
-                                flex: 1, padding: '8px 4px', fontSize: '12.5px', fontWeight: 600,
-                                borderRadius: '9px', border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
-                                background: active ? 'var(--accent-bg)' : 'var(--surface)',
-                                color: active ? 'var(--accent-text)' : 'var(--text-2)',
-                                cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s',
-                              }}
-                            >
-                              {via === 'jason' ? 'Contrat de l\'app' : 'Plateforme'}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )}
-                  {isDecouverte && (
-                    <div style={{
-                      padding: '10px 12px', borderRadius: '10px',
-                      background: 'var(--accent-bg)', border: '1px solid var(--accent-border)',
-                      fontSize: '12px', color: 'var(--accent-text)', lineHeight: 1.55,
-                    }}>
-                      <Lock size={12} style={{ verticalAlign: '-2px', marginRight: '5px' }} weight="fill" />
-                      Sur l&apos;offre Découverte, les contrats Jason ne sont pas disponibles. Tu peux uniquement
-                      indiquer la plateforme qui a géré le contrat (Booking, Airbnb, …). <Link href="/dashboard/abonnement" style={{ color: 'var(--accent-text)', textDecoration: 'underline' }}>Passer en Standard</Link>
-                    </div>
-                  )}
-                  {((isDecouverte ? true : (sejourForm.contrat_plateforme !== undefined && sejourForm.contrat_plateforme !== null))) ? (
-                    <div style={s.field}>
-                      <label style={s.label}>Plateforme</label>
-                      <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: '6px' }}>
-                        {Object.entries(PLATFORM_LABELS).map(([key, def]) => {
-                          const active = sejourForm.contrat_plateforme === key
-                          // Quand on choisit une plateforme, auto-suggérer la commission
-                          // (le user peut toujours l'écraser ensuite).
-                          const onPick = () => setSejourForm(f => {
-                            const suggested = f.montant ? suggestCommission(f.montant, key) : null
-                            return {
-                              ...f,
-                              contrat_plateforme: key,
-                              // Pré-remplit uniquement si le champ commission est vide
-                              commission_montant: f.commission_montant ?? (suggested && suggested > 0 ? suggested : (def.isDirect ? 0 : null)),
-                            }
-                          })
-                          return (
-                            <button
-                              key={key}
-                              type="button"
-                              onClick={onPick}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', gap: '5px',
-                                padding: '5px 10px', fontSize: '12px',
-                                // L'état SÉLECTIONNÉ est le seul "rempli" + ring + gras.
-                                // Les canaux directs (Driing/En direct) gardent juste un
-                                // liseré vert léger sur fond transparent quand NON
-                                // sélectionnés, pour ne pas paraître pré-cochés.
-                                fontWeight: active ? 700 : 500,
-                                borderRadius: '100px', fontFamily: 'inherit', cursor: 'pointer',
-                                border: active
-                                  ? '1px solid var(--accent-text)'
-                                  : (def.isDirect ? '1px solid color-mix(in srgb, var(--accent-text) 35%, transparent)' : '1px solid var(--border)'),
-                                background: active
-                                  ? 'var(--accent-bg)'
-                                  : 'transparent',
-                                color: active
-                                  ? 'var(--accent-text)'
-                                  : (def.isDirect ? 'var(--accent-text)' : 'var(--text-2)'),
-                                boxShadow: active ? '0 0 0 2px var(--accent-bg)' : 'none',
-                                transition: 'all 0.12s',
-                              }}
-                              title={def.isDirect ? 'Canal direct, 0 % de commission' : `Commission par défaut ${def.defaultCommissionPct} %`}
-                            >
-                              {active && <Check size={11} weight="bold" />}
-                              <span>{def.icon}</span>{def.label}
-                            </button>
-                          )
-                        })}
-                      </div>
-                      {/* Champ commission affiché uniquement pour les plateformes payantes */}
-                      {sejourForm.contrat_plateforme && !PLATFORM_LABELS[sejourForm.contrat_plateforme as PlatformKey]?.isDirect && (
-                        <div style={{ marginTop: '10px' }}>
-                          <label style={{ ...s.label, fontSize: '11px' }}>
-                            Commission plateforme (€)
-                            {sejourForm.montant && sejourForm.commission_montant != null && sejourForm.commission_montant > 0 && (
-                              <span style={{ color: 'var(--text-muted)', fontWeight: 400, marginLeft: '6px' }}>
-                                soit {((sejourForm.commission_montant / sejourForm.montant) * 100).toFixed(1)} % du brut · net {(sejourForm.montant - sejourForm.commission_montant).toFixed(2)} €
-                              </span>
-                            )}
-                          </label>
-                          <div style={s.inputWrap} className="form-input-wrap">
-                            <CurrencyEur size={15} color="var(--text-muted)" />
-                            <input
-                              className="no-ring"
-                              style={s.input}
-                              type="number" min="0" step="0.01"
-                              value={sejourForm.commission_montant ?? ''}
-                              onChange={e => setSejourForm(f => ({ ...f, commission_montant: e.target.value ? Number(e.target.value) : null }))}
-                              placeholder={sejourForm.montant ? String(suggestCommission(sejourForm.montant, sejourForm.contrat_plateforme)) : '0'}
-                            />
-                          </div>
-                          {/* Raccourci "net réel" : Airbnb/Booking varient selon la
-                              résa. L'hôte connaît son net exact (Airbnb "Vous gagnez",
-                              Booking "Montant du versement"). On le laisse le saisir et
-                              on calcule la commission = montant − net. */}
-                          {sejourForm.montant ? (
-                            <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' as const }}>
-                              <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                                Ou saisis ton <strong style={{ color: 'var(--text-2)' }}>net réel</strong> (Airbnb « Vous gagnez ») :
-                              </span>
-                              <div style={{ ...s.inputWrap, flex: '0 0 130px' }} className="form-input-wrap">
-                                <CurrencyEur size={13} color="var(--text-muted)" />
-                                <input
-                                  className="no-ring"
-                                  style={{ ...s.input, fontSize: '13px', padding: '7px 10px 7px 30px' }}
-                                  type="number" min="0" step="0.01"
-                                  placeholder="ex : 890.92"
-                                  onChange={e => {
-                                    const net = e.target.value ? Number(e.target.value) : null
-                                    setSejourForm(f => {
-                                      if (net == null || !f.montant) return { ...f, commission_montant: f.commission_montant }
-                                      const commission = Math.max(0, Math.round((f.montant - net) * 100) / 100)
-                                      return { ...f, commission_montant: commission }
-                                    })
-                                  }}
-                                />
-                              </div>
-                            </div>
-                          ) : null}
-                          <p style={{ fontSize: '10.5px', color: 'var(--text-3)', margin: '6px 0 0', lineHeight: 1.4 }}>
-                            Airbnb varie (~15-18 % selon la résa). Le plus fiable : entre directement ton net affiché côté plateforme.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div style={s.formRow}>
-                      <div style={s.field}>
-                        <label style={s.label}>Date de signature</label>
-                        <CalendarInput value={sejourForm.contrat_date_signature ?? ''} onChange={v => setSejourForm(f => ({ ...f, contrat_date_signature: v || null }))} />
-                      </div>
-                      <div style={s.field}>
-                        <label style={s.label}>Lien contrat</label>
-                        <div style={s.inputWrap} className="form-input-wrap">
-                          <LinkIcon size={15} color="var(--text-muted)" />
-                          <input className="no-ring" style={s.input} type="url" value={sejourForm.contrat_lien ?? ''} onChange={e => setSejourForm(f => ({ ...f, contrat_lien: e.target.value || null }))} placeholder="https://…" />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
-              {sejourError && <p style={s.error}>{sejourError}</p>}
-              <div style={s.formActions}>
-                <button type="button" onClick={() => setSejourModal(null)} className="btn-ghost">Annuler</button>
-                <button type="submit" className="btn-primary" disabled={isPending}>
-                  {isPending ? 'Enregistrement…' : sejourModal === 'edit' ? 'Enregistrer' : 'Ajouter'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+            </div>
+          </form>
+        </Fenetre>
       )}
     </div>
   )
-}
-
-const s: Record<string, React.CSSProperties> = {
-  notesTextarea: {
-    width: '100%', boxSizing: 'border-box',
-    background: 'var(--bg)', border: '1px solid var(--border)',
-    borderRadius: '10px', padding: '10px 12px',
-    fontSize: '14px', color: 'var(--text)',
-    fontFamily: 'inherit', resize: 'vertical',
-  },
-  overlay: {
-    position: 'fixed', inset: 0, zIndex: 300,
-    background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(6px)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
-  },
-  modalBox: {
-    background: 'var(--bg-2)', border: '1px solid var(--border-2)',
-    borderRadius: '20px', width: '100%', maxWidth: '560px',
-    boxShadow: '0 24px 80px rgba(0,0,0,0.35)',
-    animation: 'fadeIn 0.18s ease', maxHeight: '90vh', overflowY: 'auto',
-  },
-  modalHeader: {
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    padding: '20px 24px 16px', borderBottom: '1px solid var(--border)',
-  },
-  modalTitle: {
-    fontFamily: 'var(--font-fraunces), serif', fontSize: '18px',
-    fontWeight: 400, color: 'var(--text)',
-  },
-  modalClose: { background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-3)', padding: '4px' },
-  form: { padding: '20px 24px 24px', display: 'flex', flexDirection: 'column', gap: '16px' },
-  formRow: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '14px' },
-  field: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px' },
-  label: { fontSize: '12px', fontWeight: 500, color: 'var(--text-2)' },
-  inputWrap: {
-    display: 'flex', alignItems: 'center', gap: '10px',
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: '10px', padding: '10px 12px',
-    fontSize: '14px', color: 'var(--text)',
-  },
-  input: { flex: 1, background: 'none', border: 'none', outline: 'none', fontSize: '14px', color: 'var(--text)' },
-  error: { fontSize: '13px', color: 'var(--danger)', margin: 0 },
-  formActions: { display: 'flex', justifyContent: 'flex-end', gap: '10px', paddingTop: '4px' },
 }

@@ -4,7 +4,8 @@
 // comparés aux signalements des autres hôtes avant l'enregistrement.
 import { useEffect, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { X } from '@phosphor-icons/react/dist/ssr'
+import { EnvelopeSimple, Globe, Phone, User, Users } from '@phosphor-icons/react/dist/ssr'
+import { Compteur, Fenetre, Ligne, Valider } from '@/components/mf/form'
 import { fullName, type Voyageur } from '@/lib/voyageurs/carnet'
 import { addVoyageur, checkVoyageurSignale, updateVoyageur, type VoyageurData } from './actions'
 import NationaliteInput from './NationaliteInput'
@@ -50,43 +51,25 @@ export default function VoyageurForm({ target, onClose }: { target: Voyageur | n
     })
   }
 
+  const titre = target ? fullName(target) : 'Un voyageur'
   return (
-    <>
-      <div className="jr-veil" onClick={() => { if (!pending) onClose() }} />
-      <aside className="jr-sheet" role="dialog" aria-modal="true" aria-label={target ? `Modifier ${fullName(target)}` : 'Ajouter un voyageur'}>
-        <div className="jc-pt"><div className="jc-x"><h3>{target ? `Modifier ${fullName(target)}` : 'Ajouter un voyageur'}</h3></div>
-          <button type="button" className="jc-rb" onClick={onClose} aria-label="Fermer"><X size={16} weight="bold" /></button></div>
-        <form className="jc-pb" onSubmit={e => { e.preventDefault(); save(false) }}>
-          <div className="jc-two">
-            <label className="jc-f">Prénom<input className="jc-in" value={f.prenom} onChange={set('prenom')} autoFocus autoComplete="off" /></label>
-            <label className="jc-f">Nom<input className="jc-in" value={f.nom} onChange={set('nom')} autoComplete="off" /></label>
+    <Fenetre title={titre} sous={target ? 'Modifie ses infos, tout le reste suit.' : 'Son prénom et son nom suffisent pour commencer.'} onClose={() => { if (!pending) onClose() }} width={560}>
+      <form className="fm" onSubmit={e => { e.preventDefault(); if (!pending && !alert) save(false) }}>
+        <Ligne Icon={User} label="Prénom"><input value={f.prenom} onChange={set('prenom')} autoFocus autoComplete="off" /></Ligne>
+        <Ligne label="Nom"><input value={f.nom} onChange={set('nom')} autoComplete="off" /></Ligne>
+        <Ligne Icon={EnvelopeSimple} label="E-mail" large><input type="email" value={f.email} onChange={set('email')} placeholder="Facultatif" autoComplete="off" /></Ligne>
+        <Ligne Icon={Phone} label="Téléphone" large><input type="tel" value={f.telephone} onChange={set('telephone')} placeholder="+33 6 12 34 56 78" autoComplete="off" /></Ligne>
+        <Ligne Icon={Globe} label="Nationalité, pour sa déclaration" large><NationaliteInput value={f.nationalite} onChange={c => setF(x => ({ ...x, nationalite: c }))} ariaLabel="Nationalité" placeholder="Choisir un pays" /></Ligne>
+        <div className="w"><Compteur Icon={Users} label="Combien seront-ils ?" unite="Pour le lien d’arrivée et la déclaration" value={f.expected} min={1} max={20} onChange={n => setF(x => ({ ...x, expected: n }))} /></div>
+        <label className="fm-t"><span className="n">Ta note, visible par toi seul</span><textarea style={{ minHeight: 76 }} rows={3} value={f.notes} onChange={set('notes')} placeholder="Ses habitudes, ce que tu veux te rappeler…" /></label>
+        {alert ? (
+          <div className="w" role="alert" style={{ padding: '15px 17px', borderRadius: 18, background: 'color-mix(in srgb, var(--danger) 9%, transparent)' }}>
+            <b>D’autres hôtes ont signalé ce voyageur.</b> Cet e-mail ou ce téléphone a été signalé {alert.count} fois{alert.motifs.length > 0 && <> ({alert.motifs.join(', ')})</>}. Lis les faits avant d’accepter :{' '}
+            <Link prefetch={false} target="_blank" style={{ color: 'var(--accent-text)', fontWeight: 600 }} href={`/dashboard/securite?q=${encodeURIComponent(f.email.trim() || f.telephone.trim())}`}>voir les faits</Link>.
+            <Valider err={error || null} pending={pending} danger t="Ajouter quand même" onSave={() => save(true)} onClose={() => setAlert(null)} />
           </div>
-          <label className="jc-f">E-mail<input className="jc-in" type="email" value={f.email} onChange={set('email')} placeholder="jean.dupont@email.com" autoComplete="off" /></label>
-          <label className="jc-f">Téléphone<input className="jc-in" type="tel" value={f.telephone} onChange={set('telephone')} placeholder="+33 6 12 34 56 78" autoComplete="off" /></label>
-          <div className="jc-f">Nationalité
-            <NationaliteInput value={f.nationalite} onChange={c => setF(x => ({ ...x, nationalite: c }))} ariaLabel="Nationalité" placeholder="Choisir un pays" style={IN} />
-          </div>
-          <label className="jc-f">Voyageurs attendus (pour le lien de check-in / SIBA)
-            <input className="jc-in" type="number" min={1} max={20} value={f.expected ?? ''} placeholder="Ex : 4"
-              onChange={e => { const raw = e.target.value; setF(x => ({ ...x, expected: raw === '' ? null : Math.max(1, Math.min(20, Number(raw))) })) }} /></label>
-          <label className="jc-f">Notes privées<textarea className="jc-in" rows={3} style={{ resize: 'vertical' }} value={f.notes} onChange={set('notes')} placeholder="Préférences, informations utiles…" /></label>
-          {error && <p className="jc-err" role="alert">{error}</p>}
-          {alert ? (
-            <div className="jv-al" role="alert">
-              <b>Voyageur signalé par d&apos;autres hôtes.</b> Cet e-mail ou ce téléphone a été signalé {alert.count} fois{alert.motifs.length > 0 && <> ({alert.motifs.join(', ')})</>}. Lis les faits avant d&apos;accepter une réservation :{' '}
-              <Link prefetch={false} target="_blank" style={{ color: 'var(--accent-text)', fontWeight: 600 }} href={`/dashboard/securite?q=${encodeURIComponent(f.email.trim() || f.telephone.trim())}`}>voir les faits</Link>.
-              <div className="jc-acts" style={{ marginTop: 10 }}>
-                <button type="button" className="jc-cta l" onClick={() => setAlert(null)}>Annuler</button>
-                <button type="button" className="jc-cta l" style={{ color: 'var(--danger)' }} disabled={pending} onClick={() => save(true)}>{pending ? 'Enregistrement…' : 'Ajouter quand même'}</button>
-              </div>
-            </div>
-          ) : (
-            <button type="submit" className="jc-cta g" disabled={pending}>{pending ? 'Enregistrement…' : target ? 'Enregistrer' : 'Ajouter'}</button>
-          )}
-        </form>
-      </aside>
-    </>
+        ) : <Valider err={error || null} pending={pending} t={target ? 'Enregistrer' : 'Ajouter ce voyageur'} onClose={onClose} />}
+      </form>
+    </Fenetre>
   )
 }
-
-const IN: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '11px 14px', border: '1px solid var(--border)', borderRadius: 12, background: 'var(--bg)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 16 }

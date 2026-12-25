@@ -22,7 +22,8 @@ En dessous, tes voyageurs sont rangés par séjour : sur place, arrivent bientô
 - **E-mail** : c'est là que part le lien de signature du contrat. Sans e-mail, tu devras envoyer le lien toi-même
 - **Téléphone** : avec l'e-mail, il sert aussi à vérifier le voyageur dans la base des hôtes. Si l'un des deux a été signalé, l'app te prévient avant l'ajout
 - **Nationalité** : elle décide si une déclaration est obligatoire (fiche de police en France, SIBA au Portugal pour un voyageur étranger). Sans nationalité, l'app ne peut pas créer la déclaration
-- **Notes privées** : tes remarques, jamais visibles par le voyageur
+- **Combien seront-ils ?** : pour le lien d'arrivée et la déclaration
+- **Ta note** : tes remarques, jamais visibles par le voyageur
 
 > Les réservations importées d'Airbnb ou Booking n'ont ni nom ni nationalité : le calendrier iCal ne les transmet pas. Dans **Mes réservations**, ouvre la réservation et clique sur **Ajouter le voyageur** : dates et logement sont déjà remplis, indique son nom et sa nationalité, et la déclaration est créée.
 

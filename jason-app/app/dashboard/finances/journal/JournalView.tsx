@@ -3,7 +3,6 @@
 // Journal : chaque revenu et chaque charge, mois par mois, avec la saisie,
 // l'import CSV (Airbnb, Booking) et l'export pour le comptable.
 import { useOpenFromUrl } from '@/lib/nav/use-open-from-url'
-import { CalendarInput } from '@/components/ui/CalendarInput'
 import SuggestInput from '@/components/ui/SuggestInput'
 import { useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
@@ -16,7 +15,7 @@ import {
   createRevenusEntry, deleteRevenusEntry, cancelSejourRevenus, cancelContractRevenus,
   setEntryADeclarer, createCharge, updateCharge, deleteCharge,
 } from '@/app/dashboard/revenus/actions'
-import { Compteur, Grand, Interrupteur, Ligne, Pastilles, Question } from '@/components/mf/form'
+import { Compteur, Fenetre, Grand, Interrupteur, Jour, Lieu, Ligne, Pastilles, Question, Valider } from '@/components/mf/form'
 import ImportCSVModal from '@/app/dashboard/revenus/ImportCSVModal'
 import { CHARGE_CATEGORIES, chargeCategory } from '@/lib/finances/categories'
 import { monthLabel, buildChargeLines, echeances, type Frequence } from '@/lib/finances/engine'
@@ -495,44 +494,6 @@ function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLog
 
 // ─── Saisie ───────────────────────────────────────────────────────────────
 
-function Modal({ title, onClose, children, width = 540 }: { title: string; onClose: () => void; children: React.ReactNode; width?: number }) {
-  return (
-    <div className="fm-f" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div style={{ maxWidth: width }} onClick={e => e.stopPropagation()}>
-        <div className="mf-ti" style={{ marginBottom: 16, flexWrap: 'nowrap' }}>
-          <h2 style={{ fontSize: 24 }}>{title}</h2>
-          <button type="button" onClick={onClose} className="mf-rb" aria-label="Fermer"><X size={19} /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-/** Une date dans une tuile : le calendrier est un bouton, pas un champ */
-function Jour({ label, large, ...p }: { label: string; large?: boolean } & React.ComponentProps<typeof CalendarInput>) {
-  return <div className={`fm-l${large ? ' w' : ''}`}><span className="c"><span className="n">{label}</span><CalendarInput {...p} ariaLabel={label} style={{ border: 0, background: 'none', padding: 0, minHeight: 28, fontSize: 16, fontWeight: 500 }} /></span></div>
-}
-
-/** Le logement : pastilles jusqu'à 4, champ à suggestions au-delà */
-function Lieu({ noms, value, onChange }: { noms: string[]; value: string; onChange: (v: string) => void }) {
-  if (noms.length === 1 && value === noms[0]) return null
-  if (noms.length > 0 && noms.length <= 4 && (!value || noms.includes(value))) return <Pastilles label="Quel logement ?" value={value} onChange={onChange} choix={noms.map(n => ({ v: n, t: n, Icon: House }))} />
-  return <Ligne Icon={House} label="Logement" large><SuggestInput value={value} onChange={onChange} options={noms} ariaLabel="Logement" placeholder="Quel logement ?" /></Ligne>
-}
-
-function Valider({ err, pending, onSave, onClose, t }: { err: string | null; pending: boolean; onSave: () => void; onClose: () => void; t: string }) {
-  return (
-    <div className="w">
-      {err && <p className="mf-err" role="alert" style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 6 }}><Warning size={15} weight="fill" />{err}</p>}
-      <div className="fm-b">
-        <button type="button" onClick={onSave} disabled={pending} className="mf-cta">{pending ? 'Enregistrement…' : t}</button>
-        <button type="button" onClick={onClose} className="mf-lk">Annuler</button>
-      </div>
-    </div>
-  )
-}
-
 function today() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
 }
@@ -573,7 +534,7 @@ function RevenuModal({ logementNoms, defaultLogement, onClose }: { logementNoms:
   ]
 
   return (
-    <Modal title="Un revenu" onClose={onClose} width={520}>
+    <Fenetre title="Un revenu" onClose={onClose} width={520}>
       <div className="fm">
         <Grand label="J’ai reçu" value={null} onChange={() => {}} texte={{ value: montant, onChange: setMontant }} large xl autoFocus />
         <Question t="Pour quoi ?">
@@ -588,7 +549,7 @@ function RevenuModal({ logementNoms, defaultLogement, onClose }: { logementNoms:
         <Ligne Icon={NotePencil} label="Une note"><input value={description} onChange={e => setDescription(e.target.value)} placeholder="Facultatif" /></Ligne>
         <Valider err={error} pending={pending} onSave={save} onClose={onClose} t="Ajouter le revenu" />
       </div>
-    </Modal>
+    </Fenetre>
   )
 }
 
@@ -702,7 +663,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
   const freqLabel = FREQS.find(f => f.key === freq)
 
   return (
-    <Modal title={row ? (row.frequence ? 'Une dépense qui revient' : 'Modifier la dépense') : 'Une dépense'} onClose={onClose} width={580}>
+    <Fenetre title={row ? (row.frequence ? 'Une dépense qui revient' : 'Modifier la dépense') : 'Une dépense'} onClose={onClose} width={580}>
       <div className="fm">
         <Grand label={amort ? 'Montant total payé' : categorie === 'credit' && deductible ? 'Les intérêts' : 'J’ai payé'} value={null} onChange={() => {}} texte={{ value: montant, onChange: setMontant }} suffixe={freqLabel?.short} large xl autoFocus={!row} />
 
@@ -761,7 +722,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
         <div className="w"><FiscalGuide /></div>
         <Valider err={error} pending={pending} onSave={save} onClose={onClose} t={row ? 'Enregistrer' : amort ? 'Ajouter cet achat' : 'Ajouter la dépense'} />
       </div>
-    </Modal>
+    </Fenetre>
   )
 }
 
