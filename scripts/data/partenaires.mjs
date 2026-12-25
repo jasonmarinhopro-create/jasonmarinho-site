@@ -83,7 +83,8 @@ const BREVO = 'https://get.brevo.com/3mftm80uaemx-m7y3c'
 const TIIME = 'https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1127&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DJason%2520Marinho%26ae%3D1127%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime'
 
 // PayFit, SamBoat, Bankin' (Affilae, profils validés le 06/12/2026)
-const PAYFIT = 'https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho'
+// Droit sur /fr/ : payfit.com y renvoie en effaçant le suivi (vérifié le 25/12/2026)
+const PAYFIT = 'https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2Ffr%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho'
 const SAMBOAT = 'https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho'
 const BANKIN = 'https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0'
 
@@ -249,12 +250,6 @@ export const OUTILS = [
     desc: 'Logiciel de paie et RH pour les conciergeries et sociétés qui ont des salariés : fiches de paie, DSN, congés.',
     liens: [
       { label: 'Découvrir', href: PAYFIT, sponsored: true },
-      { label: 'Mon avis', href: '/partenaires/payfit' },
-    ],
-    // payfit.com renvoie vers /fr/ en effaçant le suivi (vérifié le 25/12/2026) :
-    // l'app arrive droit sur /fr/. À reprendre sur le site avec l'accord de Jason.
-    liensApp: [
-      { label: 'Découvrir', href: PAYFIT.replace('payfit.com%2F%3F', 'payfit.com%2Ffr%2F%3F'), sponsored: true },
       { label: 'Mon avis', href: '/partenaires/payfit' },
     ],
   },
