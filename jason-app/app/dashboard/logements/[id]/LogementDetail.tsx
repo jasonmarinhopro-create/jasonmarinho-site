@@ -282,6 +282,14 @@ function Rapide({ Icon, t, v, copie, action, vide, fait = 'Copié' }: { Icon: Re
 
 // ─── Composant principal ─────────────────────────────────────────────────────
 
+/** Les rubriques de chaque sujet de « Sa fiche », dans l'ordre de GROUPES */
+const SUJETS = [
+  ['accueil', 'equipements', 'contacts'],
+  ['infos', 'caracteristiques', 'description', 'proprietaire'],
+  ['calendriers', 'tarifs', 'annonces'],
+  ['regles', 'contrat'],
+]
+
 export default function LogementDetail({ logement: l, sejours, icalStatus, voyageurs, today: todayProp, icalResas = [], sideExtra, nbLogements = 2, bilan }: Props) {
   const today = todayProp ?? new Date().toISOString().slice(0, 10)
   const isPT = (l.pays ?? 'FR') === 'PT'
@@ -558,7 +566,15 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
   ]
   // Ancre d'une carte (#modifier-<id> ou #<id>) → section du rail
   const sectionOf = (cardId: string) => (cardId === 'annulation' || cardId === 'reglement' ? 'regles' : cardId)
-  const [active, setActive] = useState<string>('')
+  // Un sujet à la fois (piste B validée par Jason, 25/12/2026) : `choix` est la
+  // ligne touchée ; sur ordinateur, la première du sujet s'ouvre d'elle-même.
+  const [choix, setChoix] = useState<string>('')
+  const [sujet, setSujet] = useState(() => missing.length ? Math.max(0, SUJETS.findIndex(ks => ks.includes(sectionOf(missing[0].href.replace('#modifier-', ''))))) : 0)
+  const setActive = (key: string) => {
+    setChoix(key)
+    const i = SUJETS.findIndex(ks => ks.includes(key))
+    if (i >= 0) setSujet(i)
+  }
   const [menu, setMenu] = useState(false)
   useFermerDehors(menu, () => setMenu(false))
   // Téléphone : la rubrique s'ouvre sous sa ligne, pas dans une 2e colonne
@@ -570,6 +586,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     mq.addEventListener('change', lire)
     return () => mq.removeEventListener('change', lire)
   }, [])
+  const active = choix || (tel ? '' : SUJETS[sujet][0])
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.replace(/^#(modifier-)?/, '')
@@ -628,27 +645,27 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
   const liste = (...v: Array<string | false | null | undefined | 0>) => v.filter(Boolean).join(', ')
   const nbEq = (l.equipements ?? []).length
   const flux = [l.ical_airbnb && 'Airbnb', l.ical_booking && 'Booking', l.ical_vrbo && 'Abritel', l.ical_autre && 'autre'].filter(Boolean).join(', ')
-  const GROUPES: Array<[string, Array<{ key: string; Icon: React.ElementType; t: string; s: string; vide?: boolean }>]> = [
+  const GROUPES: Array<[string, Array<{ key: string; Icon: React.ElementType; t: string; s: string; vide?: boolean }>, string]> = [
     ['Accueillir', [
       { key: 'accueil', Icon: Clock, t: 'Arrivée et départ', s: liste(l.heure_arrivee && `arrivée ${h(l.heure_arrivee)}`, l.heure_depart && `départ ${h(l.heure_depart)}`, l.wifi_nom && 'Wi-Fi', l.code_acces && 'code') || 'Horaires, Wi-Fi, code d’entrée', vide: !(l.heure_arrivee && (l.wifi_nom || l.code_acces)) },
       { key: 'equipements', Icon: ListChecks, t: 'Équipements et règles', s: nbEq ? liste(`${nbEq} ${nbEq > 1 ? 'équipements' : 'équipement'}`, l.animaux_acceptes && 'animaux acceptés', l.fumeur_accepte && 'fumeurs acceptés') : 'Aucun équipement coché', vide: !nbEq },
       { key: 'contacts', Icon: Phone, t: 'Contacts utiles', s: liste(l.contact_menage_nom && `${l.contact_menage_nom}, ménage`, l.contact_urgence_nom && `${l.contact_urgence_nom}, urgence`) || 'Ménage, urgence' },
-    ]],
+    ], 'Arrivée, équipements, contacts'],
     ['Le logement', [
       { key: 'infos', Icon: MapPin, t: 'Nom et adresse', s: liste(typeLabel, l.adresse) },
       { key: 'caracteristiques', Icon: Ruler, t: 'Taille et numéro officiel', s: liste(`${l.capacite_max} ${l.capacite_max > 1 ? 'personnes' : 'personne'}`, l.surface_m2 && `${l.surface_m2} m²`, l.nb_chambres && `${l.nb_chambres} ${l.nb_chambres > 1 ? 'chambres' : 'chambre'}`, !isPT && l.dpe && `DPE ${l.dpe}`), vide: !numeroOk },
       { key: 'description', Icon: TextAlignLeft, t: 'Description', s: l.description ? `${l.description.slice(0, 60).trim()}${l.description.length > 60 ? '…' : ''}` : 'Le texte qui le présente', vide: !l.description },
       { key: 'proprietaire', Icon: User, t: 'Propriétaire', s: l.proprietaire_nom ? liste(l.proprietaire_nom, gere && l.honoraires_pct != null && `${l.honoraires_pct} % d’honoraires`) : gere ? 'Géré en conciergerie' : 'Toi, ou une conciergerie' },
-    ]],
+    ], 'Adresse, taille, description'],
     ['Louer', [
       { key: 'calendriers', Icon: LinkSimple, t: 'Calendriers', s: flux ? `Reliés : ${flux}` : 'Relie Airbnb ou Booking', vide: icalStatus.length === 0 },
       { key: 'tarifs', Icon: CurrencyEur, t: 'Tarifs', s: liste(l.tarif_nuitee_moyen && `${fmtEur(l.tarif_nuitee_moyen)} la nuit`, l.frais_menage && `${fmtEur(l.frais_menage)} de ménage`, l.caution && `${fmtEur(l.caution)} de caution`) || 'La nuit, le ménage, la caution', vide: !l.tarif_nuitee_moyen },
       { key: 'annonces', Icon: Storefront, t: 'Annonces en ligne', s: annonces.map(a => a.label).join(', ') || 'Tes liens Airbnb, Booking, Driing' },
-    ]],
+    ], 'Prix, calendriers, annonces'],
     ['Contrat', [
       { key: 'regles', Icon: Scroll, t: 'Annulation et règlement', s: l.conditions_annulation || l.reglement_interieur ? 'Tes textes, repris dans tes contrats' : 'Textes par défaut' },
       { key: 'contrat', Icon: FileText, t: 'Options du contrat', s: 'Régime, caution, clauses' },
-    ]],
+    ], 'Règlement, options'],
   ]
 
   const ligneCourte = (st: Stay) => {
@@ -688,7 +705,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               {/* Informations générales */}
               <EditableCard
                 id="infos"
-                title="Informations générales"
+                title="Nom et adresse"
                 subtitle="Nom, type, adresse et pays"
                 onSave={saveInfosGenerales}
                 onCancel={() => { setDraftNom(l.nom); setDraftType(l.type_logement ?? ''); setDraftAdresse(l.adresse); setDraftTelephone(l.telephone ?? ''); setDraftPays(l.pays ?? 'FR'); setDraftNumeroAl(l.numero_al ?? '') }}
@@ -721,7 +738,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               {/* Caractéristiques & conformité */}
               <EditableCard
                 id="caracteristiques"
-                title="Caractéristiques et conformité"
+                title="Taille et numéro officiel"
                 subtitle={isPT ? 'Capacité et pièces, reprises dans tes contrats' : "Capacité, numéro d'enregistrement, classement et DPE, repris dans tes contrats"}
                 onSave={saveCaracteristiques}
                 onCancel={() => {
@@ -795,7 +812,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               {/* Calendriers connectés */}
               <EditableCard
                 id="calendriers"
-                title="Calendriers connectés"
+                title="Calendriers"
                 subtitle="Tes réservations Airbnb, Booking et Vrbo arrivent toutes seules, les ménages se planifient"
                 onSave={saveCalendriers}
                 onCancel={() => {
@@ -840,7 +857,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               {/* Arrivée des voyageurs */}
               <EditableCard
                 id="accueil"
-                title="Arrivée des voyageurs"
+                title="Arrivée et départ"
                 subtitle="Horaires, Wi-Fi et code, repris dans tes messages"
                 onSave={saveInfosPratiques}
                 onCancel={() => { setDraftHeureArrivee(l.heure_arrivee ?? ''); setDraftHeureDepart(l.heure_depart ?? ''); setDraftWifiNom(l.wifi_nom ?? ''); setDraftWifiMdp(l.wifi_mdp ?? ''); setDraftCodeAcces(l.code_acces ?? '') }}
@@ -1131,7 +1148,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
               {/* Contrat : réglages repris par l'assistant de contrat */}
               <EditableCard
                 id="contrat"
-                title="Contrat"
+                title="Options du contrat"
                 subtitle="Tes règles, reprises dans chaque contrat de ce logement"
                 onSave={saveContrat}
                 onCancel={resetContrat}
@@ -1383,54 +1400,47 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
 
       {sideExtra}
 
-      <div className="mf-fi" id="fiche">
-        <section className="mf-c" aria-label="Sa fiche">
-          <Tete t="Sa fiche" />
-          <small>Remplie une fois, reprise dans tes messages et tes contrats.</small>
+      <section className="mf-c mf-fiche" id="fiche" aria-label="Sa fiche">
+        <Tete t="Sa fiche">
+          {missing.length > 0 && (
+            <button type="button" className="mf-mq" onClick={() => openSection(sectionOf(missing[0].href.replace('#modifier-', '')))}>
+              <span>À remplir : {missing[0].label}{missing.length > 1 ? ` et ${missing.length - 1} ${missing.length > 2 ? 'autres' : 'autre'}` : ''}</span><CaretRight size={14} weight="bold" />
+            </button>
+          )}
+        </Tete>
+        <small>Remplie une fois, reprise dans tes messages et tes contrats.</small>
+        <div className="mf-su" role="tablist" aria-label="Les sujets de la fiche">
+          {GROUPES.map(([g, rows, quoi], i) => {
+            const n = rows.filter(x => x.vide).length
+            return (
+              <button key={g} type="button" role="tab" aria-selected={i === sujet} onClick={() => { setSujet(i); setChoix('') }}>
+                {g}<small>{n > 0 ? `${n} ${n > 1 ? 'choses' : 'chose'} à remplir` : quoi}</small>
+              </button>
+            )
+          })}
+        </div>
+        <div className="mf-fi">
           <div>
-            {GROUPES.map(([g, rows]) => (
-              <div key={g}>
-                <div className="mf-gp">{g}</div>
-                {rows.map(r => (
-                  <div key={r.key} id={`ligne-${r.key}`} className="mf-rw" style={{ scrollMarginTop: 90 }}>
-                    <button type="button" className={`mf-li${active === r.key ? ' on' : ''}`} aria-expanded={active === r.key} onClick={() => (active === r.key ? setActive('') : openSection(r.key))}>
-                      <span className="mf-ic"><r.Icon size={19} /></span>
-                      <span className="mf-x">{r.t}<small className="mf-1l">{r.s}</small></span>
-                      {r.vide && (tel || active) && <span className="mf-tag am">À remplir</span>}
-                      <CaretRight size={15} />
-                    </button>
-                    {tel && active === r.key && <div style={{ margin: '10px 0 14px' }}>{panneau}</div>}
-                  </div>
-                ))}
+            {GROUPES[sujet][1].map(r => (
+              <div key={r.key} id={`ligne-${r.key}`} className="mf-rw" style={{ scrollMarginTop: 90 }}>
+                <button type="button" className={`mf-li${active === r.key ? ' on' : ''}`} aria-expanded={active === r.key} onClick={() => (tel && active === r.key ? setChoix('') : openSection(r.key))}>
+                  <span className="mf-ic"><r.Icon size={19} /></span>
+                  <span className="mf-x">{r.t}<small className="mf-1l">{r.s}</small></span>
+                  {r.vide && <span className="mf-tag am">À remplir</span>}
+                  <CaretRight size={15} />
+                </button>
+                {tel && active === r.key && <div className="mf-pan" style={{ margin: '8px 0 12px' }}>{panneau}</div>}
               </div>
             ))}
           </div>
-          <button type="button" className="mf-lk del" disabled={deleting}
-            onClick={async () => { setDeleteError(''); const r = await supprimer({ id: l.id, nom: l.nom }, true); if (r?.error) setDeleteError(r.error) }}>
-            <Trash size={16} />{deleting ? 'Suppression…' : 'Supprimer ce logement'}
-          </button>
-          {deleteError && <p role="alert" className="mf-err">{deleteError}</p>}
-        </section>
-        {!tel && (
-          <div className="mf-pan">
-            {active ? panneau : missing.length > 0 ? (
-              <section className="mf-c mf-soft">
-                <Tete t={missing.length > 1 ? `Il manque ${missing.length} choses` : 'Il ne manque qu’une chose'} />
-                <small>Avec elles, tes messages et tes contrats se remplissent tout seuls.</small>
-                <div>
-                  {missing.map(m => <button key={m.key} type="button" className="mf-li" onClick={() => openSection(sectionOf(m.href.replace('#modifier-', '')))}><span className="mf-x">{m.label}</span><CaretRight size={15} /></button>)}
-                </div>
-              </section>
-            ) : (
-              <section className="mf-c" style={{ alignItems: 'center', textAlign: 'center', padding: '56px 30px' }}>
-                <CheckCircle size={34} color="var(--accent-text)" />
-                <h2>Sa fiche est complète</h2>
-                <small>Touche une ligne à gauche pour la modifier.</small>
-              </section>
-            )}
-          </div>
-        )}
-      </div>
+          {!tel && <div className="mf-pan">{panneau}</div>}
+        </div>
+        <button type="button" className="mf-lk del" disabled={deleting}
+          onClick={async () => { setDeleteError(''); const r = await supprimer({ id: l.id, nom: l.nom }, true); if (r?.error) setDeleteError(r.error) }}>
+          <Trash size={16} />{deleting ? 'Suppression…' : 'Supprimer ce logement'}
+        </button>
+        {deleteError && <p role="alert" className="mf-err">{deleteError}</p>}
+      </section>
 
       {deleteDialog}
       {quick && (

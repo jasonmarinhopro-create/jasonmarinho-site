@@ -19,6 +19,12 @@ De l'accès officiel que Google donne aux fiches publiques. L'outil ne se connec
 
 Les posts, les réponses aux avis et la description ne sont pas lisibles par cet accès. L'**audit complet en 21 points**, dans l'espace membre gratuit (app.guidhote.fr), les couvre et garde l'historique des audits pour suivre ses progrès.
 
+## Qui a droit à une fiche Google
+
+Google réserve les fiches aux lieux où l'on accueille les clients : gîte ou chambres d'hôtes avec accueil, conciergerie avec un bureau. Un appartement ou une maison de vacances loués sans accueil sur place n'y ont pas droit, et leur fiche peut être suspendue.
+
+> Source : https://support.google.com/business/answer/13763036
+
 ## Limites
 
 L'audit express est limité à 30 audits par jour pour rester dans la part gratuite de Google.
