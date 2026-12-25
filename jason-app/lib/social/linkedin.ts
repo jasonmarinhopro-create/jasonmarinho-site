@@ -173,7 +173,39 @@ export async function publishToLinkedIn(organizationId: string, token: string, c
   return id
 }
 
-/** J'aime et commentaires d'un post. */
+/**
+ * Texte du post avec les liens dedans, quand le premier commentaire est refusé :
+ * « (liens en commentaire) » retiré, liens placés avant les hashtags.
+ */
+export function texteAvecLiens(body: string, liens: string): string {
+  const p = body.trim().split(/\n{2,}/)
+  const tags = /^#\S+(\s+#\S+)*$/.test(p.at(-1) ?? '') ? p.pop()! : ''
+  // Liste des noms de sources écrite par la routine : remplacée par la liste avec les liens
+  if (/^Sources : /.test(p.at(-1) ?? '') && /\nSources :\n|^Sources :\n/.test(liens)) p.pop()
+  const texte = [...p, liens.trim(), tags].filter(Boolean).join('\n\n').replace(/ ?\(liens en commentaire\)/g, '')
+  if (texte.length > 3000) throw new Error('LinkedIn : texte trop long avec les liens')
+  return texte
+}
+
+/** Modifie le texte d'un post déjà publié par la page (droit w_organization_social). */
+export async function updateLinkedInPostText(postUrn: string, token: string, texte: string): Promise<void> {
+  await api(token, `/posts/${encodeURIComponent(postUrn)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-RestLi-Method': 'PARTIAL_UPDATE' },
+    body: JSON.stringify({ patch: { $set: { commentary: escapeLittleText(texte) } } }),
+  })
+}
+
+/** Sources et lien d'un post : en premier commentaire, sinon dans le texte du post. Renvoie le nouveau texte s'il a changé. */
+export async function posteLiensLinkedIn(orgId: string, token: string, postUrn: string, body: string, liens: string): Promise<string | null> {
+  try { await commentOnLinkedInPost(orgId, token, postUrn, liens); return null } catch (err) {
+    if (!/: 403 /.test(err instanceof Error ? err.message : '')) throw err
+    const texte = texteAvecLiens(body, liens)
+    await updateLinkedInPostText(postUrn, token, texte)
+    return texte
+  }
+}
+
 /** Statistiques d'un post de la page (organizationalEntityShareStatistics) : affichages, personnes, clics, partages. */
 export function shareStatsPath(postUrn: string, orgId: string): string {
   const champ = postUrn.startsWith('urn:li:ugcPost:') ? 'ugcPosts' : 'shares'

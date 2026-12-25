@@ -84,3 +84,24 @@ describe('statistiques d’un post LinkedIn', () => {
     vi.unstubAllGlobals()
   })
 })
+
+describe('liens dans le texte quand le commentaire est refusé', () => {
+  const body = 'Accroche.\n\nSources : BOFiP (liens en commentaire). Vérifie.\n\nEt toi ?\n\nSources : BOFiP, doc (liens en commentaire).\n\n#a #b'
+  const liens = 'À lire : https://guidhote.fr/x\n\nSources :\n- BOFiP, doc : https://bofip.impots.gouv.fr/y'
+  it('remplace la liste des noms et garde les hashtags à la fin', async () => {
+    const { texteAvecLiens } = await import('./linkedin')
+    expect(texteAvecLiens(body, liens)).toBe('Accroche.\n\nSources : BOFiP. Vérifie.\n\nEt toi ?\n\n' + liens + '\n\n#a #b')
+    expect(() => texteAvecLiens('x'.repeat(2990), liens)).toThrow('trop long')
+  })
+  it('ne modifie le post que si le commentaire est refusé', async () => {
+    const { vi } = await import('vitest')
+    const { posteLiensLinkedIn } = await import('./linkedin')
+    const appels: string[] = []
+    const stub = (statut: number) => vi.stubGlobal('fetch', async (u: string) => { appels.push(String(u)); const ko = String(u).includes('socialActions') && statut !== 201; return { ok: !ko, status: ko ? statut : 204, headers: new Headers(), text: async () => 'x', json: async () => ({}) } as unknown as Response })
+    stub(201); expect(await posteLiensLinkedIn('9', 't', 'urn:li:ugcPost:1', body, liens)).toBeNull()
+    stub(403); expect(await posteLiensLinkedIn('9', 't', 'urn:li:ugcPost:1', body, liens)).toContain('https://bofip')
+    expect(appels.at(-1)).toContain('/posts/')
+    stub(500); await expect(posteLiensLinkedIn('9', 't', 'urn:li:ugcPost:1', body, liens)).rejects.toThrow('500')
+    vi.unstubAllGlobals()
+  })
+})

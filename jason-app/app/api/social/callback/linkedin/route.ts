@@ -39,8 +39,9 @@ export async function GET(req: NextRequest) {
   try {
     const tok = await exchangeLinkedInCode(code, `${APP_URL}/api/social/callback/linkedin`)
     // Seule la page Guidhôte est enregistrée (Jason administre aussi Driing : jamais de publication dessus)
-    const orgs = (await getAdministeredOrganizations(tok.accessToken)).filter(isGuidhotePage)
-    if (!orgs.length) return fail('La page Guidhôte n’apparaît pas parmi les pages dont tu es administrateur')
+    const vues = await getAdministeredOrganizations(tok.accessToken)
+    const orgs = vues.filter(isGuidhotePage)
+    if (!orgs.length) return fail(`ce compte LinkedIn ${vues.length ? `gère ${vues.map(o => o.name).join(', ')}, mais pas Guidhôte` : 'ne gère aucune page'}. L’ancienne connexion reste en place, rien n’est perdu.`)
     const db = serviceClient()
     const expires = tok.expiresIn ? new Date(Date.now() + tok.expiresIn * 1000).toISOString() : null
     for (const org of orgs) {

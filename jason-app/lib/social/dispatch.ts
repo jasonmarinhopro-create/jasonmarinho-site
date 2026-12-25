@@ -5,7 +5,7 @@
 
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
-import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, commentOnLinkedInPost } from '@/lib/social/linkedin'
+import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, posteLiensLinkedIn } from '@/lib/social/linkedin'
 export { isAccountFor }
 import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, type PostInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
@@ -119,7 +119,10 @@ export async function dispatchPost(postId: string): Promise<void> {
       if (firstComment && (target.platform === 'facebook' || target.platform === 'linkedin')) {
         try {
           if (target.platform === 'facebook') await replyToComment('facebook', externalId, accessToken, firstComment)
-          else await commentOnLinkedInPost(account.external_account_id, await linkedinToken(db, account), externalId, firstComment)
+          else {
+            const texte = await posteLiensLinkedIn(account.external_account_id, await linkedinToken(db, account), externalId, content.body, firstComment)
+            if (texte) await db.from('social_post_targets').update({ body_override: texte }).eq('id', target.id)
+          }
           await db.from('social_post_targets').update({ options: { ...(target.options as object), first_comment_ok: true } }).eq('id', target.id)
         } catch (err) {
           log.warn('premier commentaire non publié', { platform: target.platform, err: err instanceof Error ? err.message : String(err) })
@@ -344,14 +347,14 @@ export async function refreshPostStats(postId: string): Promise<void> {
 }
 
 /**
- * Premiers commentaires LinkedIn (sources et lien) qui n'ont pas pu partir : nouvel
- * essai pendant 7 jours, avec la tâche « stats » (24/12/2026 : droit manquant).
+ * Sources et lien LinkedIn qui n'ont pas pu partir : nouvel essai pendant 7 jours, avec
+ * la tâche « stats ». Commentaire refusé : les liens sont remis dans le texte du post.
  */
 export async function rattrapeCommentairesLinkedIn(): Promise<{ postes: number; alerte?: string }> {
   const db = serviceClient()
   const depuis = new Date(Date.now() - 7 * 86_400_000).toISOString()
   const [{ data: cibles }, { data: comptes }] = await Promise.all([
-    db.from('social_post_targets').select('id, external_post_id, options').eq('platform', 'linkedin').eq('status', 'published').gte('published_at', depuis).not('options', 'is', null).not('external_post_id', 'is', null),
+    db.from('social_post_targets').select('id, external_post_id, options, body_override, social_posts(body)').eq('platform', 'linkedin').eq('status', 'published').gte('published_at', depuis).not('options', 'is', null).not('external_post_id', 'is', null),
     db.from('social_accounts').select('*').eq('platform', 'linkedin').eq('status', 'active'),
   ])
   const compte = (comptes ?? []).find(a => isAccountFor(a, 'linkedin'))
@@ -360,9 +363,11 @@ export async function rattrapeCommentairesLinkedIn(): Promise<{ postes: number; 
     const o = c.options as { first_comment?: string; first_comment_ok?: boolean }
     if (!compte || !o?.first_comment || o.first_comment_ok) continue
     try {
-      await commentOnLinkedInPost(compte.external_account_id, await linkedinToken(db, compte), c.external_post_id as string, o.first_comment)
+      const body = (c.body_override as string | null) || (c.social_posts as unknown as { body?: string } | null)?.body
+      if (!body) continue
+      const texte = await posteLiensLinkedIn(compte.external_account_id, await linkedinToken(db, compte), c.external_post_id as string, body, o.first_comment)
       postes++
-      await db.from('social_post_targets').update({ options: { ...o, first_comment_ok: true } }).eq('id', c.id)
+      await db.from('social_post_targets').update({ options: { ...o, first_comment_ok: true }, ...(texte ? { body_override: texte } : {}) }).eq('id', c.id)
     } catch (err) {
       // Même refus pour tous : inutile d'insister à ce passage
       return { postes, alerte: sansUrn(err instanceof Error ? err.message : String(err)).slice(0, 260) }
