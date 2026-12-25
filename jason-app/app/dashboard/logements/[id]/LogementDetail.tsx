@@ -126,6 +126,7 @@ type Logement = {
   proprietaire_email: string | null
   proprietaire_telephone: string | null
   honoraires_pct: number | null
+  gere_conciergerie?: boolean | null
   iban: string | null
   bic: string | null
   reglement_interieur: string | null
@@ -441,6 +442,15 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
     // Lien enregistré mais illisible : la carte reste ouverte et le dit
     return r.warning ? { error: r.warning } : r
   }
+  const [gere, setGere] = useState(l.gere_conciergerie === true)
+  const [gereErr, setGereErr] = useState<string | null>(null)
+  async function choisirGere(v: boolean) {
+    if (v === gere && l.gere_conciergerie != null) return
+    const avant = gere
+    setGere(v); setGereErr(null)
+    const r = await updateLogement(l.id, { gere_conciergerie: v })
+    if (r.error) { setGere(avant); setGereErr('Ton choix n’a pas été gardé. Réessaie dans un instant.') }
+  }
   const saveProprietaire = () => updateLogement(l.id, {
     proprietaire_nom: draftPropNom || null,
     proprietaire_email: draftPropEmail || null,
@@ -645,7 +655,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
       { key: 'infos', Icon: MapPin, t: 'Nom et adresse', s: liste(typeLabel, l.adresse) },
       { key: 'caracteristiques', Icon: Ruler, t: 'Taille et numéro officiel', s: liste(`${l.capacite_max} ${l.capacite_max > 1 ? 'personnes' : 'personne'}`, l.surface_m2 && `${l.surface_m2} m²`, l.nb_chambres && `${l.nb_chambres} ${l.nb_chambres > 1 ? 'chambres' : 'chambre'}`, !isPT && l.dpe && `DPE ${l.dpe}`), vide: !numeroOk },
       { key: 'description', Icon: TextAlignLeft, t: 'Description', s: l.description ? `${l.description.slice(0, 60).trim()}${l.description.length > 60 ? '…' : ''}` : 'Le texte qui le présente', vide: !l.description },
-      { key: 'proprietaire', Icon: User, t: 'Propriétaire', s: l.proprietaire_nom ? liste(l.proprietaire_nom, l.honoraires_pct != null && `${l.honoraires_pct} % d’honoraires`) : 'Si tu gères pour quelqu’un' },
+      { key: 'proprietaire', Icon: User, t: 'Propriétaire', s: l.proprietaire_nom ? liste(l.proprietaire_nom, gere && l.honoraires_pct != null && `${l.honoraires_pct} % d’honoraires`) : gere ? 'Géré en conciergerie' : 'Toi, ou une conciergerie' },
     ]],
     ['Louer', [
       { key: 'calendriers', Icon: LinkSimple, t: 'Calendriers', s: flux ? `Reliés : ${flux}` : 'Relie Airbnb ou Booking', vide: icalStatus.length === 0 },
@@ -1324,23 +1334,32 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
             )}
             {active === 'proprietaire' && (
               <>
-              {/* Propriétaire (conciergerie) */}
+              <section className="mf-c">
+                <Tete t="Tu gères ce logement en conciergerie ?" />
+                <div className="mf-seg" role="group" aria-label="Gestion en conciergerie" style={{ alignSelf: 'flex-start' }}>
+                  <button type="button" className={gere ? undefined : 'on'} aria-pressed={!gere} onClick={() => choisirGere(false)}>Non</button>
+                  <button type="button" className={gere ? 'on' : undefined} aria-pressed={gere} onClick={() => choisirGere(true)}>Oui</button>
+                </div>
+                <small>{gere ? 'Tu touches des honoraires. Dans Mes finances, seuls tes honoraires comptent comme ton argent.' : 'L’argent est à toi, même si un proche est écrit comme propriétaire. Tout compte dans Mes finances.'}</small>
+                {gereErr && <span className="mf-err" role="alert">{gereErr}</span>}
+              </section>
+              {/* Propriétaire : nom des contrats, IBAN, honoraires */}
               <EditableCard
                 id="proprietaire"
                 title="Propriétaire"
-                subtitle="Si tu gères ce logement pour quelqu'un (conciergerie)"
+                subtitle="Si les contrats sont à un autre nom que le tien"
                 icon={<Handshake size={17} weight="fill" />}
                 onSave={saveProprietaire}
                 onCancel={() => { setDraftPropNom(l.proprietaire_nom ?? ''); setDraftPropEmail(l.proprietaire_email ?? ''); setDraftPropTel(l.proprietaire_telephone ?? ''); setDraftHonoraires(l.honoraires_pct); setDraftIban(l.iban ?? ''); setDraftBic(l.bic ?? '') }}
                 hasValue={!!(l.proprietaire_nom || l.proprietaire_email || l.proprietaire_telephone || l.honoraires_pct != null || l.iban)}
                 addLabel="Ajouter"
-                emptyView={<p style={s.emptyHint}>C&apos;est ton logement ? Rien à remplir ici. Sinon, les contrats seront au nom du propriétaire.</p>}
+                emptyView={<p style={s.emptyHint}>Tout est à ton nom ? Rien à remplir ici. Sinon, les contrats seront au nom écrit ici.</p>}
                 view={
                   <div style={s.rows}>
                     {l.proprietaire_nom && <Row k="Nom" v={l.proprietaire_nom} />}
                     {l.proprietaire_email && <Row k="E-mail" v={<a href={`mailto:${l.proprietaire_email}`} style={{ color: 'var(--accent-text)', textDecoration: 'none' }}>{l.proprietaire_email}</a>} />}
                     {l.proprietaire_telephone && <Row k="Téléphone" v={<a href={`tel:${l.proprietaire_telephone.replace(/\s/g, '')}`} style={{ color: 'var(--accent-text)', textDecoration: 'none' }}>{l.proprietaire_telephone}</a>} />}
-                    {l.honoraires_pct != null && <Row k="Honoraires" v={<strong style={{ color: AMBER_DARK }}>{l.honoraires_pct} %</strong>} />}
+                    {gere && l.honoraires_pct != null && <Row k="Honoraires" v={<strong style={{ color: AMBER_DARK }}>{l.honoraires_pct} %</strong>} />}
                     {l.iban && <Row k="IBAN" v={<span style={{ fontFamily: 'monospace', letterSpacing: '0.4px', wordBreak: 'break-all' }}>{l.iban}</span>} />}
                     {l.bic && <Row k="BIC" v={<span style={{ fontFamily: 'monospace' }}>{l.bic}</span>} />}
                   </div>
@@ -1350,7 +1369,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                     <Field label="Nom du propriétaire" wide><ProprietaireInput style={s.editInput} value={draftPropNom} onChange={setDraftPropNom} onKnown={p => { if (!draftPropEmail) setDraftPropEmail(p.email); if (!draftPropTel) setDraftPropTel(p.tel) }} /></Field>
                     <Field label="E-mail"><input style={s.editInput} type="email" value={draftPropEmail} onChange={e => setDraftPropEmail(e.target.value)} /></Field>
                     <Field label="Téléphone"><input style={s.editInput} type="tel" value={draftPropTel} onChange={e => setDraftPropTel(e.target.value)} /></Field>
-                    <Field label="Honoraires (%)"><input style={s.editInput} type="number" min={0} max={100} value={draftHonoraires ?? ''} onChange={e => setDraftHonoraires(e.target.value ? parseFloat(e.target.value) : null)} placeholder="20" /></Field>
+                    {gere && <Field label="Honoraires (%)"><input style={s.editInput} type="number" min={0} max={100} value={draftHonoraires ?? ''} onChange={e => setDraftHonoraires(e.target.value ? parseFloat(e.target.value) : null)} placeholder="20" /></Field>}
                     <Field label="BIC"><input style={{ ...s.editInput, fontFamily: 'monospace' }} type="text" value={draftBic} onChange={e => setDraftBic(e.target.value)} /></Field>
                     <Field label="IBAN du propriétaire" wide><input style={{ ...s.editInput, fontFamily: 'monospace' }} type="text" value={draftIban} onChange={e => setDraftIban(e.target.value)} placeholder="FR76 …" /></Field>
                     <p style={{ ...s.hintText, gridColumn: '1 / -1' }}>

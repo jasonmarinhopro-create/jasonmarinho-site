@@ -104,6 +104,8 @@ export type LogementData = {
   actif?: boolean
 
   // Spécifique conciergerie
+  /** true = géré pour un propriétaire ; false ou null = l'argent est à l'hôte */
+  gere_conciergerie?: boolean | null
   proprietaire_nom?: string | null
   proprietaire_email?: string | null
   proprietaire_telephone?: string | null

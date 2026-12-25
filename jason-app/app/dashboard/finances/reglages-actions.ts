@@ -52,6 +52,17 @@ export async function reglerLogement(logementId: string, patch: { [K in keyof Re
   })
 }
 
+/** L'hôte dit s'il gère ce logement en conciergerie (même réglage que sur la fiche) */
+export async function repondreConciergerie(logementId: string, oui: boolean): Promise<Retour> {
+  const h = await hote()
+  if (!h) return { error: 'Non authentifié' }
+  const { error } = await h.supabase.from('logements').update({ gere_conciergerie: oui === true }).eq('id', logementId).eq('user_id', h.userId)
+  if (error) return { error: PAS_PRET }
+  revalidatePath('/dashboard/finances', 'layout')
+  revalidatePath('/dashboard')
+  return {}
+}
+
 export async function fermerAlerte(cle: string): Promise<Retour> {
   if (!cle || cle.length > 120) return { error: 'Alerte inconnue.' }
   return modifier(r => { if (!r.fermees.includes(cle)) r.fermees.push(cle) })

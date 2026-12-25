@@ -3,7 +3,7 @@ import { buildChargeLines, buildOccupation, buildRevenueLines, type ChargeIn, ty
 import { estimerFR, paysDesRecettes } from './fiscal'
 import { lireReglages } from './reglages'
 import {
-  argentDe, baseImposee, basePeriode, calculNuit, coutsNuit, depenseInhabituelle, estGere, estimerCommissions, honoraires, impotsSur, menagesEstimes, microApplicable,
+  argentDe, baseImposee, basePeriode, calculNuit, coutsNuit, depenseInhabituelle, autreProprietaire, estimerCommissions, honoraires, impotsSur, menagesEstimes, microApplicable,
   nuitsPourCombler, prochaineLimite, prochainsMois, taxeAReverser,
 } from './reste'
 
@@ -93,9 +93,9 @@ describe('logements gérés', () => {
   const L = [lg('g', 'Gîte', { gere: true, honorairesPct: 20 }), lg('s', 'Studio')]
   const l = lignes([sj('a', '2026-05-02', 1000, 'airbnb', { commission_montant: 100 }), sj('b', '2026-05-02', 500, null, { logement: 'Studio' })])
   it('un propriétaire qui est l’hôte ne compte pas', () => {
-    expect(estGere('Léa Martin', 'martin lea')).toBe(false)
-    expect(estGere('Jean Dupont', 'Léa Martin')).toBe(true)
-    expect(estGere('  ', 'Léa')).toBe(false)
+    expect(autreProprietaire('Léa Martin', 'martin lea')).toBe(false)
+    expect(autreProprietaire('Jean Dupont', 'Léa Martin')).toBe(true)
+    expect(autreProprietaire('  ', 'Léa')).toBe(false)
   })
   it('honoraires après commission, recettes hors impôts de l’hôte', () => {
     expect(honoraires(l, L, '2026-01-01', '2026-12-31', T)).toBe(180)

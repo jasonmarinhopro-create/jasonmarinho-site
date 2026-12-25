@@ -20,7 +20,6 @@ import { parisToday, addDaysIso } from '@/lib/stripe/deposit-window'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { buildRevenueLines, totaux, normName } from '@/lib/finances/engine'
 import { fiscalCategory } from '@/lib/finances/fiscal'
-import { estGere } from '@/lib/finances/reste'
 import { getCachedPublishedActualites } from '@/lib/queries/cache'
 import { forAudience } from '@/lib/actualites/audience'
 import { datesARetenir, reunirSujets } from '@/lib/actualites/journal'
@@ -201,7 +200,7 @@ async function rulePlafondsFiscaux(userId: string, today: string): Promise<numbe
   const rows = <T,>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) =>
     allRows<T>(q).then(r => ({ data: r.rows }))
   const [{ data: logements }, { data: sejours }, { data: contracts }, { data: entries }] = await Promise.all([
-    db.from('logements').select('id, nom, pays, type_logement, classement_etoiles, proprietaire_nom').eq('user_id', userId),
+    db.from('logements').select('id, nom, pays, type_logement, classement_etoiles, gere_conciergerie').eq('user_id', userId),
     rows((from, to) => db.from('sejours')
       .select('id, voyageur_id, logement, date_arrivee, date_depart, montant, commission_montant, contrat_plateforme, a_declarer, created_at')
       .eq('user_id', userId).is('annule_at', null).gte('date_arrivee', debut).lte('date_arrivee', fin).order('id').range(from, to)),
@@ -213,8 +212,7 @@ async function rulePlafondsFiscaux(userId: string, today: string): Promise<numbe
       .eq('user_id', userId).gte('date_paiement', debut).lte('date_paiement', fin).order('id').range(from, to)),
   ])
   // Logements gérés pour un propriétaire : c'est lui qui déclare leurs recettes
-  const { data: moi } = await db.from('profiles').select('full_name').eq('id', userId).maybeSingle()
-  const geres = (logements ?? []).filter(l => estGere(l.proprietaire_nom, moi?.full_name))
+  const geres = (logements ?? []).filter(l => l.gere_conciergerie === true)
   const fr = (logements ?? []).filter(l => (l.pays ?? 'FR') === 'FR' && !geres.includes(l))
   if (fr.length === 0) return 0
 

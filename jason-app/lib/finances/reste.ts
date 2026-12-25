@@ -54,8 +54,10 @@ export function estimerCommissions(lines: RevenueLine[], charges: ChargeLine[], 
 
 // ─── Logements gérés pour un propriétaire ───────────────────────────────────
 
-/** Un propriétaire écrit sur la fiche, qui n'est pas l'hôte lui-même */
-export function estGere(proprietaire: string | null | undefined, hote: string | null | undefined): boolean {
+/** La fiche porte un autre nom que celui de l'hôte. Sert SEULEMENT à poser la
+ *  question : un parent, un conjoint ou une société ne sont pas des clients.
+ *  Seul `gere_conciergerie = true` fait un logement géré (Jason, 25/12/2026). */
+export function autreProprietaire(proprietaire: string | null | undefined, hote: string | null | undefined): boolean {
   const mots = (s: string | null | undefined) => normName(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ')
   const p = mots(proprietaire)
   return !!p && p !== mots(hote)

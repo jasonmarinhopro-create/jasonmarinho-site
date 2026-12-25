@@ -14,7 +14,7 @@ import {
   addDays, addMonthsIso, buildRevenueLines, buildChargeLines, buildOccupation, inScope, normName,
   type LogementFin, type RevenueLine, type ChargeLine, type OccupationStay, type Scope,
 } from './engine'
-import { estGere, estimerCommissions } from './reste'
+import { autreProprietaire, estimerCommissions } from './reste'
 import { lireReglages, type Reglages } from './reglages'
 
 export interface FinanceChoice { id: string; nom: string }
@@ -71,7 +71,7 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
   // absente). Lu en même temps que le reste (avant : un aller-retour de plus).
   let objectifParLogement = true
   const [logFirst, active, sejoursRes, contractsRes, entriesRes, chargesRes, objectifRes, feedsRes, eventsRes, reglagesRes] = await Promise.all([
-    supabase.from('logements').select(`${LOGEMENT_COLS}, objectif_ca_annuel`).eq('user_id', userId).order('created_at', { ascending: true }),
+    supabase.from('logements').select(`${LOGEMENT_COLS}, objectif_ca_annuel, gere_conciergerie`).eq('user_id', userId).order('created_at', { ascending: true }),
     getActiveProperty(),
     pages((from, to) => supabase
       .from('sejours')
@@ -124,7 +124,8 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
     typeLogement: (l.type_logement as string | null) ?? null,
     classementEtoiles: (l.classement_etoiles as number | null) ?? null,
     objectif: l.objectif_ca_annuel != null ? Number(l.objectif_ca_annuel) : null,
-    gere: estGere(l.proprietaire_nom as string | null, profile.full_name),
+    gere: l.gere_conciergerie === true,
+    gereADemander: l.gere_conciergerie === null && autreProprietaire(l.proprietaire_nom as string | null, profile.full_name),
     proprietaire: ((l.proprietaire_nom as string | null) ?? '').trim() || null,
     honorairesPct: l.honoraires_pct != null ? Number(l.honoraires_pct) : null,
     ileDeFrance: /\b(75|77|78|91|92|93|94|95)\d{3}\b/.test((l.adresse as string | null) ?? ''),

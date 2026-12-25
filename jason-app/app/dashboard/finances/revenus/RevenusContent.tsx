@@ -18,6 +18,7 @@ import CompteNeuf from '../_ui/CompteNeuf'
 import { dateLongue, eur, pct, signe } from '../_ui/ui'
 import { Objectif, type Manquant } from './petits'
 import OuPasse, { VraiReste, type Impot } from './OuPasse'
+import QuestionConciergerie from './QuestionConciergerie'
 import ARegarder, { type Alerte } from './ARegarder'
 import ChaqueMois from './ChaqueMois'
 
@@ -142,7 +143,7 @@ export default function RevenusContent({ data, searchParams }: { data: FinanceDa
               <>
                 <div className="mf-lab">{cap(period.label)}, tes honoraires</div>
                 <div className="mf-xl">{data.logement?.honorairesPct == null ? '?' : eur(hono)}</div>
-                <p style={{ fontSize: 16 }}>{data.logement?.honorairesPct == null ? 'Écris ton pourcentage sur la fiche du logement.' : `${String(data.logement.honorairesPct).replace('.', ',')} % de ce qui reste après les plateformes. L’argent de ${data.logement.proprietaire} n’est pas compté comme le tien.`}</p>
+                <p style={{ fontSize: 16 }}>{data.logement?.honorairesPct == null ? 'Écris ton pourcentage sur la fiche du logement.' : `${String(data.logement.honorairesPct).replace('.', ',')} % de ce qui reste après les plateformes. L’argent ${data.logement.proprietaire ? `de ${data.logement.proprietaire}` : 'du propriétaire'} n’est pas compté comme le tien.`}</p>
               </>
             ) : (
               <>
@@ -168,6 +169,8 @@ export default function RevenusContent({ data, searchParams }: { data: FinanceDa
           </div>
         </div>
       </section>
+
+      <QuestionConciergerie logements={vus.filter(l => l.gereADemander).map(l => ({ id: l.id, nom: l.nom, proprietaire: l.proprietaire ?? '' }))} />
 
       <div className="mf-g21">
         {gere ? <PourProprietaire nom={data.logement!.proprietaire ?? 'Le propriétaire'} recu={a.recu} plateformes={a.plateformes} depenses={a.depenses + a.credit} honoraires={hono} />
@@ -240,7 +243,7 @@ function ParLogement({ data, period }: { data: FinanceData; period: Period }) {
         {rows.map(r => (
           <Link prefetch={false} key={r.id} className="mf-li" href={`/dashboard/finances/logement/${encodeURIComponent(r.id)}`}>
             <span className="mf-ic"><House size={19} /></span>
-            <span className="mf-x">{r.nom}<small>{r.fiche?.gere ? `${r.fiche.proprietaire}${r.hono > 0 ? `, ${eur(r.hono)} d’honoraires` : ''}` : `${eur(r.a.recu)} reçus, ${pct(r.occ)} loué`}</small></span>
+            <span className="mf-x">{r.nom}<small>{r.fiche?.gere ? `${r.fiche.proprietaire ?? 'Un propriétaire'}${r.hono > 0 ? `, ${eur(r.hono)} d’honoraires` : ''}` : `${eur(r.a.recu)} reçus, ${pct(r.occ)} loué`}</small></span>
             <span className="mf-br mf-pc" style={{ flex: 1.2 }} aria-hidden><i style={{ width: `${Math.max(0, r.a.avantImpots / max) * 100}%`, background: r.fiche?.gere ? '#A9D0C3' : undefined }} /></span>
             <b style={{ minWidth: 78, textAlign: 'right' }}>{signe(r.a.avantImpots)}</b><CaretRight size={15} />
           </Link>

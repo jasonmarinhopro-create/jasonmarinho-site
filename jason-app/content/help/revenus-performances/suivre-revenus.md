@@ -31,7 +31,7 @@ Tout est inclus dans toutes les formules, sauf dans **Mes nuits**, « Tout le d�
 - **Commissions** : si tu ne les as pas écrites, l'app les calcule au taux de la plateforme (Airbnb 15,5 %, Booking 15 % au départ). Vérifie le tien sur ton relevé et change-le dans la ligne **Plateformes**. Un montant écrit ou importé remplace toujours le calcul.
 - **Ménage** : écris une fois ce qu'il te coûte dans **Mes nuits**. L'app compte un ménage par départ, sauf ceux que tu as déjà notés.
 - **Au-dessus de 23 000 €** de recettes dans l'année, l'Urssaf remplace les 18,6 % : l'app affiche ce qu'il te reste **avant impôts**.
-- **Logement d'un propriétaire** : si sa fiche porte le nom d'un propriétaire autre que toi, son argent n'est pas compté comme le tien. Tu vois seulement tes honoraires, au pourcentage écrit sur la fiche.
+- **Logement d'un propriétaire** : par défaut, chaque logement compte comme le tien, même si un proche est écrit comme propriétaire. Tu gères pour un client ? Sur la fiche du logement, partie **Propriétaire**, réponds **Oui** à « Tu gères ce logement en conciergerie ? » : son argent n'est plus compté comme le tien, tu vois seulement tes honoraires.
 - Une **caution** n'est jamais un revenu.
 - Un séjour relié à un contrat signé n'est compté qu'une fois.
 

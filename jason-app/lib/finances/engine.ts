@@ -160,8 +160,10 @@ export interface LogementFin {
   typeLogement: string | null
   classementEtoiles: number | null
   objectif: number | null
-  /** Logement géré pour un propriétaire : son argent n'est pas celui de l'hôte */
+  /** Géré en conciergerie, dit par l'hôte sur la fiche : l'argent n'est pas le sien */
   gere?: boolean
+  /** Un autre nom sur la fiche et pas encore de réponse : à demander, jamais à deviner */
+  gereADemander?: boolean
   proprietaire?: string | null
   honorairesPct?: number | null
   /** Île-de-France : taxes additionnelles de la taxe de séjour */

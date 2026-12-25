@@ -41,6 +41,8 @@ Laisse les **conditions d'annulation** ou le **règlement intérieur** vides si 
 
 ## Tu gères le logement pour un propriétaire
 
+Sur la fiche, partie **Propriétaire**, réponds **Oui** à « Tu gères ce logement en conciergerie ? ». Dans Mes finances, seuls tes honoraires compteront alors comme ton argent. Si le logement est à toi ou à ta famille, laisse **Non**.
+
 Renseigne la partie **propriétaire** (nom, email, téléphone, IBAN). Les contrats créés pour ce logement seront alors au nom du propriétaire, et le loyer payé par virement ira sur son compte, pas sur le tien.
 
 ## Modifier, désactiver ou supprimer
