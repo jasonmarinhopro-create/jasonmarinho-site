@@ -105,7 +105,9 @@ function PasserStandard({ kind, apercu, payant }: { kind: ProKind; apercu: boole
   const toast = useToast()
   if (payant) return <section className="jr-c"><h2>Ton lien arrive</h2><p className="ax-p">Il n&apos;a pas pu être préparé pour le moment. Rouvre cette page dans quelques minutes.</p></section>
   const go = () => start(async () => {
-    const r = await debloquerDemandes(kind)
+    // Compte admin sur la fiche d'un pro : jamais grisé sans raison (Jason, 25/12/2026), on explique
+    if (apercu) { toast.info('Tu regardes la fiche d\'un pro avec ton compte administrateur. Chez lui, ce bouton ouvre la page de paiement.'); return }
+    const r = await debloquerDemandes(kind).catch(() => ({ error: 'Le paiement n\'a pas pu s\'ouvrir. Réessaie.' }) as Awaited<ReturnType<typeof debloquerDemandes>>)
     if (r.checkoutUrl) { window.location.href = r.checkoutUrl; return }
     if (r.info) toast.success(r.info); else toast.error(r.error ?? 'Paiement indisponible pour le moment.')
   })
@@ -114,7 +116,7 @@ function PasserStandard({ kind, apercu, payant }: { kind: ProKind; apercu: boole
       <h2>Il te faut la formule Standard</h2>
       <p className="ax-p">Le parrainage est réservé aux fiches Standard et Fondateur. En Standard, tu reçois aussi toutes tes demandes en entier, avec les coordonnées des&nbsp;hôtes.</p>
       <p className="ax-p x"><b>{prixCourt(PRIX_STANDARD)}</b> par an</p>
-      <button type="button" className="jc-cta g" onClick={go} disabled={pending || apercu}>Passer en Standard</button>
+      <button type="button" className="jc-cta g" onClick={go} disabled={pending}>{pending && !apercu ? 'Ouverture du paiement…' : 'Passer en Standard'}</button>
     </section>
   )
 }
