@@ -92,7 +92,7 @@ export default function ProStatsView({ data: d, basePath, previewId }: { data: P
 
       {neuve ? <Neuve d={d} fiche={fiche} espace={espace} copier={copierLien} /> : (
         <>
-          <section className="jr-c">
+          <section className="jr-c sx-bl">
             <div className="sx-h">
               <div>
                 <h2 className="sx-t1" role="heading" aria-level={1}>Comment un hôte arrive jusqu&apos;à toi</h2>
@@ -225,7 +225,7 @@ function PageVille({ d, neuve }: { d: ProStatsData; neuve?: boolean }) {
         <a className="sx-l sx-np" href={`https://guidhote.fr${c.path}`} target="_blank" rel="noopener noreferrer">Voir la page<ArrowUpRight size={14} weight="bold" /></a>
       </div>
       <p className="sx-p">{c.listed ? 'Ta fiche y est présentée. Plus cette page monte sur Google, plus on te voit.' : 'Ta fiche y sera présentée dès qu\'elle sera en ligne.'}</p>
-      <div className={`sx-3${neuve ? ' t' : ''}`}>
+      <div className="sx-3">
         <div><b>{nf(c.visitors)}</b>{pl(c.visitors, 'personne')} sur la page</div>
         <div><b>{nf(c.toFiche)}</b>{c.toFiche > 1 ? 'ont' : 'a'} ouvert ta fiche</div>
         <div><b>{c.google.status === 'error' ? '?' : nf(c.google.impressions)}</b>fois vue sur Google</div>

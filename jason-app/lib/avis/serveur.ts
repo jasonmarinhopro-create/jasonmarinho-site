@@ -13,7 +13,8 @@ import { sendAdminEmail } from '@/lib/email/admin'
 import { lienDesinscription, entetesDesinscription, estDesinscrit } from '@/lib/email/desinscription-lien'
 import { triggerSiteRebuild } from '@/lib/pros/site-rebuild'
 import { METIERS, isProKind, type ProKind } from '@/lib/pros/metiers'
-import { etapeAvis, lienAvis, lireLienAvis, auteurAffiche, cleanAvis, cleanReponse, demandeAvisEmail, nouvelAvisProEmail, type MiseEnRelation } from './regles'
+import { etapeAvis, lienAvis, lireLienAvis, auteurAffiche, cleanAvis, cleanReponse, dateDemandeAvis, demandeAvisEmail, nouvelAvisProEmail, type MiseEnRelation } from './regles'
+import type { AvisEnRoute } from './affichage'
 
 const log = logger('avis')
 const APP = 'https://app.guidhote.fr'
@@ -126,6 +127,27 @@ export async function avisDuPro(kind: ProKind, proId: string): Promise<AvisLigne
   const { data, error } = await getServiceClient().from('avis_pros').select(COLS).eq('pro_kind', kind).eq('pro_id', proId).order('created_at', { ascending: false }).limit(200)
   if (error) { if (!/avis_pros/.test(error.message)) log.error('avis du pro', { err: error.message }); return [] }
   return (data ?? []) as unknown as AvisLigne[]
+}
+
+/** Avis attendus : missions confirmées par l'hôte, sans avis encore (prénom et initiale seulement, jamais l'e-mail) */
+export async function avisEnRoute(kind: ProKind, proId: string, now = new Date()): Promise<AvisEnRoute[]> {
+  const db = getServiceClient()
+  const { data, error } = await db.from('mises_en_relation').select('id, ville, hote_nom, hote_email, confirmed_at, date_mission, avis_demande_at')
+    .eq('pro_kind', kind).eq('pro_id', proId).not('hote_email', 'is', null)
+    .gte('confirmed_at', new Date(now.getTime() - 120 * 86_400_000).toISOString()).order('confirmed_at', { ascending: false }).limit(10)
+  if (error || !data?.length) return []
+  const { data: faits } = await db.from('avis_pros').select('mise_en_relation_id').in('mise_en_relation_id', data.map(m => m.id))
+  const donnes = new Set((faits ?? []).map(a => a.mise_en_relation_id))
+  const out: AvisEnRoute[] = []
+  for (const m of data) {
+    if (donnes.has(m.id)) continue
+    // Un mois sans réponse après la demande : l'avis ne viendra sans doute plus
+    if (m.avis_demande_at && now.getTime() - new Date(m.avis_demande_at).getTime() > 30 * 86_400_000) continue
+    // Un hôte désinscrit ne recevra rien : ne pas l'annoncer
+    if (await estDesinscrit(db, m.hote_email as string)) continue
+    out.push({ auteur: auteurAffiche(m.hote_nom), ville: m.ville as string, etat: m.avis_demande_at ? 'demande' : 'prevu', date: m.avis_demande_at ?? dateDemandeAvis(m).toISOString() })
+  }
+  return out
 }
 
 /** Le compte connecté est-il le pro de cet avis ? */

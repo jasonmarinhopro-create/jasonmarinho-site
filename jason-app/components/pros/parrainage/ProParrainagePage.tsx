@@ -1,6 +1,6 @@
 // Page « Parrainage » de l'espace pro (06/12/2026, Jason). Partagée par les
 // 3 métiers. Accès : propriétaire de la fiche, ou admin avec ?id= (aperçu).
-// Mise en page : blocs .jm-block (règle de docs/claude/conventions.md).
+// Affichage refait le 25/12/2026 : ParrainageVue.tsx.
 import { redirect } from 'next/navigation'
 import { resolveProFiche } from '@/lib/visibility/pro-load'
 import type { ProMetier } from '@/lib/visibility/pro-stats'

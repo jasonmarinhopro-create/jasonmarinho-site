@@ -10,3 +10,24 @@ export function resumeAvis(notes: number[]): Resume | null {
 }
 
 export const noteFr = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+
+/** Un avis attendu : l'hôte a confirmé la mission, je m'occupe de lui demander son avis */
+export interface AvisEnRoute { auteur: string; ville: string; etat: 'prevu' | 'demande'; date: string }
+
+/** Début de réponse proposé au pro, à relire avant de publier (« Un hôte » : auteur sans nom) */
+export function brouillonReponse(auteur: string, note: number): string {
+  const prenom = auteur === 'Un hôte' ? '' : auteur.split(' ')[0]
+  const merci = prenom ? `Merci ${prenom}` : 'Merci'
+  if (note >= 4) return `${merci}, ça me fait très plaisir. Au plaisir de travailler à nouveau ensemble.`
+  return `${merci} pour ce retour. J'en tiens compte pour les prochaines missions.`
+}
+
+/** Texte à coller sur un réseau social : l'avis, son auteur et le lien de la fiche */
+export function textePartage(a: { note: number; commentaire: string | null; auteur: string }, url: string): string {
+  const debut = a.commentaire ? `« ${a.commentaire.trim()} »\n${a.auteur}, ${a.note} sur 5.` : `${a.auteur} m'a donné ${a.note} sur 5.`
+  return `${debut} ${MENTION_AVIS}.\nMa fiche : ${url}#avis`
+}
+
+export function titreAvis(moyenne: number): string {
+  return moyenne >= 4 ? 'Tes clients te recommandent' : 'Ce que disent tes clients'
+}
