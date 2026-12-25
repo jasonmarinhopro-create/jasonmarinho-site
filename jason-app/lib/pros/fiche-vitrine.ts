@@ -34,7 +34,8 @@ export interface StorageUsageRow { bucket_id: string; bytes: number; objects?: n
 export function storageDecision(rows: StorageUsageRow[] | null, incoming: number): { ok: true } | { ok: false; reason: string } {
   // Mesure indisponible : on refuse (mieux vaut bloquer un envoi que dépasser)
   if (!rows) return { ok: false, reason: 'Envoi de photos indisponible pour le moment. Réessaie dans quelques minutes.' }
-  const total = rows.reduce((s, r) => s + Number(r.bytes || 0), 0)
+  // Factures des hôtes (25/12/2026) : à part, elles ont leur propre limite par compte
+  const total = rows.filter(r => r.bucket_id !== 'factures').reduce((s, r) => s + Number(r.bytes || 0), 0)
   const portfolio = rows.filter(r => r.bucket_id === PORTFOLIO_BUCKET).reduce((s, r) => s + Number(r.bytes || 0), 0)
   if (total + incoming > STORAGE_STOP_TOTAL_BYTES || portfolio + incoming > PORTFOLIO_STOP_BYTES) {
     return { ok: false, reason: 'Les photos des fiches ont atteint la place prévue. Jason a été prévenu, réessaie dans quelques jours.' }

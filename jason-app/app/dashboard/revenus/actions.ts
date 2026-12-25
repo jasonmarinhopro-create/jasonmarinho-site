@@ -1,6 +1,8 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { getServiceClient } from '@/lib/supabase/service'
+import { supprimerFacture } from '@/lib/finances/factures'
 import { revalidatePath } from 'next/cache'
 
 interface EntryInput {
@@ -29,6 +31,8 @@ export interface ChargeInput {
   frequence?: string | null
   /** Dernière échéance (facultatif) */
   date_fin?: string | null
+  /** Crédit : capital remboursé, en plus de `montant` (les intérêts) */
+  capital?: number | null
 }
 
 export async function createRevenusEntry(input: EntryInput) {
@@ -173,6 +177,8 @@ export async function createCharge(input: ChargeInput) {
       deductible: input.deductible ?? true,
       duree_amortissement_annees: input.categorie === 'amortissement' ? (input.duree_amortissement_annees ?? null) : null,
       ...recurrence(input),
+      // Envoyé seulement s'il est écrit (colonne de la migration 240)
+      ...(input.categorie === 'credit' && input.capital != null ? { capital: input.capital } : {}),
     })
     .select()
     .single()
@@ -231,6 +237,8 @@ export async function deleteCharge(id: string) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Non authentifié' }
 
+  // Colonne absente tant que la migration 240 manque : pas de facture à effacer
+  const { data: avant } = await supabase.from('revenus_charges').select('facture_chemin').eq('id', id).eq('user_id', user.id).maybeSingle()
   const { error } = await supabase
     .from('revenus_charges')
     .delete()
@@ -238,6 +246,7 @@ export async function deleteCharge(id: string) {
     .eq('user_id', user.id)
 
   if (error) return { error: error.message }
+  if (avant?.facture_chemin) await supprimerFacture(getServiceClient(), user.id, avant.facture_chemin)
   revalidatePath('/dashboard/revenus')
   revalidatePath('/dashboard/finances', 'layout')
   return { success: true }

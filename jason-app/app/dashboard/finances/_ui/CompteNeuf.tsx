@@ -1,31 +1,42 @@
 import Link from 'next/link'
 import { ArrowRight, House, UploadSimple } from '@phosphor-icons/react/dist/ssr'
-import { MfPage, Tete } from '@/components/mf/mf'
-import { PremierMontant } from '../revenus/petits'
+import { MfPage } from '@/components/mf/mf'
+import PremierSejour from './PremierSejour'
 
-/** Mes finances sans aucun chiffre (25/12/2026) : le même écran pour Mon argent, Remplissage et Impôts */
-export default function CompteNeuf({ logementNom, today, children }: { logementNom: string | null; today: string; children?: React.ReactNode }) {
+/** Mes finances sans aucun chiffre (25/12/2026) : le résultat dès le premier montant */
+export default function CompteNeuf({ logement, nom, today, titre, children }: {
+  logement: { id: string; nom: string } | null
+  /** Nom du logement, même sans fiche */
+  nom: string | null
+  today: string
+  /** Sur les autres onglets : ce qui s'affichera ici */
+  titre?: string
+  children?: React.ReactNode
+}) {
   return (
     <MfPage>
-      <section className="mf-c mf-hero mf-neuf">
-        <h1>Combien ton logement te laisse vraiment ?</h1>
-        {logementNom ? (
-          <>
-            <p>Écris ce que t&apos;a payé ton dernier voyageur. Le reste se remplit avec tes réservations.</p>
-            <PremierMontant logementNom={logementNom} today={today} />
-            <Link prefetch={false} href="/dashboard/finances/journal?importer=1" className="mf-lk" style={{ alignSelf: 'center' }}><UploadSimple size={16} />J&apos;ai un relevé Airbnb ou Booking</Link>
-          </>
-        ) : (
-          <>
-            <p>Ajoute d&apos;abord ton logement : ses réservations et ses dépenses se rangeront ici.</p>
-            <Link href="/dashboard/logements?new=1" prefetch={false} className="mf-cta y"><House size={16} weight="bold" />Ajouter mon logement</Link>
-          </>
-        )}
-      </section>
-      <div className="mf-g2">
-        <section className="mf-c"><Tete t="Tu commences tout juste ?" /><small>Estime ce que ton logement peut rapporter dans ta ville.</small><Link href="/dashboard/calculateurs#revenus" className="mf-lk">Faire l&apos;estimation<ArrowRight size={15} /></Link></section>
-        <section className="mf-c"><Tete t="Une dépense à noter ?" /><small>Lit, linge, travaux : garde la trace dès maintenant, même avant ton premier voyageur.</small><Link prefetch={false} href="/dashboard/finances/journal" className="mf-lk">Noter une dépense<ArrowRight size={15} /></Link></section>
-      </div>
+      {!nom ? (
+        <section className="mf-c mf-hero mf-neuf">
+          <h1>{titre ?? 'Que te laisse vraiment ton logement ?'}</h1>
+          <p>Ajoute d&apos;abord ton logement : ses réservations et ses dépenses se rangeront ici.</p>
+          <Link href="/dashboard/logements?new=1" prefetch={false} className="mf-cta y"><House size={16} weight="bold" />Ajouter mon logement</Link>
+        </section>
+      ) : titre ? (
+        <section className="mf-c mf-hero mf-neuf">
+          <h1>{titre}</h1><p>Il me faut un premier séjour avec son prix.</p>
+          <Link href="/dashboard/finances/revenus" prefetch={false} className="mf-cta y">Écrire un montant</Link>
+        </section>
+      ) : (
+        <>
+          <PremierSejour logementNom={nom} logementId={logement?.id ?? null} today={today} />
+          <Link prefetch={false} href="/dashboard/finances/journal?importer=1" className="mf-c" style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className="mf-ic"><UploadSimple size={19} /></span>
+            <span style={{ flex: 1, minWidth: 200 }}>Tu as déjà des séjours ? Ajoute ton relevé Airbnb ou Booking, je remplis tout.</span>
+            <span className="mf-lk">Ajouter un relevé<ArrowRight size={15} /></span>
+          </Link>
+          <Link href="/dashboard/calculateurs#revenus" prefetch={false} className="mf-lk" style={{ alignSelf: 'center' }}>Pas encore de voyageur ? Estime ce que ton logement peut rapporter<ArrowRight size={15} /></Link>
+        </>
+      )}
       {children}
     </MfPage>
   )

@@ -160,6 +160,12 @@ export interface LogementFin {
   typeLogement: string | null
   classementEtoiles: number | null
   objectif: number | null
+  /** Logement géré pour un propriétaire : son argent n'est pas celui de l'hôte */
+  gere?: boolean
+  proprietaire?: string | null
+  honorairesPct?: number | null
+  /** Île-de-France : taxes additionnelles de la taxe de séjour */
+  ileDeFrance?: boolean
 }
 
 export type LineKind = 'sejour' | 'contrat' | 'saisie'
@@ -179,6 +185,10 @@ export interface RevenueLine {
   brut: number
   /** null = inconnue (séjour de plateforme sans commission saisie) */
   commission: number | null
+  /** Commission calculée au taux de la plateforme (lib/finances/reste.ts) */
+  commissionEstimee?: boolean
+  /** Commission déjà notée comme dépense : 0 ici pour ne pas la compter deux fois */
+  commissionNotee?: boolean
   canal: Canal
   statut: LineStatut
   aDeclarer: boolean
@@ -212,6 +222,10 @@ export interface ChargeLine {
   debut: string
   /** Dernière échéance prévue par l'hôte, null = sans fin */
   dateFin: string | null
+  /** Crédit : capital remboursé, en plus de `montant` (les intérêts). null = pas écrit */
+  capital?: number | null
+  /** Facture gardée avec la dépense (compartiment privé) */
+  facture?: string | null
 }
 
 export type Frequence = 'mensuelle' | 'trimestrielle' | 'annuelle'
@@ -284,6 +298,9 @@ export interface ChargeIn {
   /** Charge récurrente (migration 176) : une échéance par mois, trimestre ou an depuis date_charge */
   frequence?: string | null
   date_fin?: string | null
+  /** Migration 20261225_240 */
+  capital?: number | string | null
+  facture_chemin?: string | null
 }
 
 export interface IcalIn {
@@ -432,10 +449,11 @@ export function echeances(start: string, frequence: Frequence, until: string, fi
  * est saisie une fois et donne une ligne par échéance jusqu'à la fin de
  * l'année de « today » (les échéances après aujourd'hui sont « prévues » :
  * comptées dans l'estimation fiscale de l'année, pas dans le bénéfice déjà
- * réalisé). Sans « today » : une seule ligne, comme avant.
+ * réalisé). Sans « today » : une seule ligne, comme avant. « jusqua » prolonge
+ * les échéances après le 31 décembre (trois prochains mois).
  */
-export function buildChargeLines(charges: ChargeIn[], today?: string): ChargeLine[] {
-  const until = today ? `${today.slice(0, 4)}-12-31` : null
+export function buildChargeLines(charges: ChargeIn[], today?: string, jusqua?: string): ChargeLine[] {
+  const until = jusqua ? jusqua : today ? `${today.slice(0, 4)}-12-31` : null
   const out: ChargeLine[] = []
   for (const c of charges) {
     if (!c.date_charge || !(Number(c.montant) > 0)) continue
@@ -453,6 +471,8 @@ export function buildChargeLines(charges: ChargeIn[], today?: string): ChargeLin
       frequence: freq,
       debut: c.date_charge,
       dateFin: freq ? (c.date_fin ?? null) : null,
+      capital: c.categorie === 'credit' && c.capital != null && Number(c.capital) >= 0 ? Number(c.capital) : null,
+      facture: c.facture_chemin ?? null,
     }
     if (!freq || !until) { out.push({ ...base, id: c.id, date: c.date_charge, prevue: false }); continue }
     echeances(c.date_charge, freq, until, c.date_fin).forEach((d, i) => {

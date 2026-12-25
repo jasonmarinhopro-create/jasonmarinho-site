@@ -55,7 +55,7 @@ const COPY: Record<string, Copy> = {
       { icon: FileText,    title: 'Contrats illimités + PDF',      desc: 'Génère un contrat de location courte durée en 30 secondes, signé électroniquement.' },
       { icon: Receipt,     title: 'Paiement Stripe sécurisé',      desc: 'Loyer encaissé, caution bloquée, libération automatique après le départ.' },
       { icon: Sparkle,    title: 'État des lieux + livret',       desc: 'Photos horodatées, livret d\'accueil digital partageable par lien ou QR code.' },
-      { icon: ChartLineUp, title: 'Remplissage détaillé',       desc: 'Taux de transformation, durée moyenne, panier moyen, par logement.' },
+      { icon: ChartLineUp, title: 'Nuits louées en détail',      desc: 'Taux de transformation, durée moyenne, panier moyen, par logement.' },
     ],
   },
   partenaires: {

@@ -120,3 +120,6 @@ export const ui: Record<string, CSSProperties> = {
   th: { textAlign: 'left', fontSize: 11.5, fontWeight: 600, color: 'var(--text-3)', padding: '8px 10px', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' },
   td: { padding: '10px', borderBottom: '1px solid var(--border)', color: 'var(--text-2)', verticalAlign: 'middle' },
 }
+
+/** Montant signé, avec un vrai signe moins et une espace */
+export const signe = (n: number) => `${Math.round(n) < 0 ? '− ' : ''}${eur(Math.abs(n))}`

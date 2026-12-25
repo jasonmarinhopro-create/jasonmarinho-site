@@ -2,6 +2,7 @@ import { getProfile } from '@/lib/queries/profile'
 import { createClient } from '@/lib/supabase/server'
 import { loadFinances } from '@/lib/finances/load'
 import { estimerFR, paysDesRecettes, PRELEVEMENTS_SOCIAUX } from '@/lib/finances/fiscal'
+import { baseImposee, microApplicable } from '@/lib/finances/reste'
 import { inScope, perfStats, periodOf } from '@/lib/finances/engine'
 import { findMarketBenchmark } from '@/lib/lcd/market-benchmarks'
 import { TAXE_SEJOUR_2026, type CategorieTaxe } from '@/lib/lcd/taxe-sejour'
@@ -34,7 +35,8 @@ export default async function OutilsHubPage() {
     d.portugal = fin.logements.length > 0 && fin.logements.every(x => x.pays === 'PT')
     if (paysDesRecettes(fin.allLines, fin.logements, year).includes('FR')) {
       const fr = estimerFR({ lines: fin.allLines, charges: fin.allCharges, logements: fin.logements, year, today })
-      if (fr.recettesAnnee > 0) d.impot = { base: fr.microEligible ? fr.baseMicro : fr.baseReel, ps: PRELEVEMENTS_SOCIAUX, annee: year }
+      const base = baseImposee(fr, microApplicable(fin.allLines, fin.logements, year))
+      if (fr.recettesAnnee > 0 && base !== null) d.impot = { base, ps: PRELEVEMENTS_SOCIAUX, annee: year }
     }
     if (l) {
       const an = periodOf('12mois', today)

@@ -1,5 +1,6 @@
 'use server'
 
+import { supprimerToutesFactures } from '@/lib/finances/factures'
 import { getServiceClient } from '@/lib/supabase/service'
 import { loadMemberProfile } from '@/lib/admin/member-profile'
 import { revalidatePath, revalidateTag } from 'next/cache'
@@ -337,6 +338,8 @@ export async function deleteUser(userId: string) {
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(userId)
 
   if (deleteError) return { error: deleteError.message }
+  // Factures gardées : les fichiers ne partent pas avec la base
+  if (!(await supprimerToutesFactures(adminClient, userId))) console.warn('[factures] fichiers restants après suppression du compte')
   revalidatePath('/dashboard/admin')
   revalidateTag('admin-overview')
   return { success: true }

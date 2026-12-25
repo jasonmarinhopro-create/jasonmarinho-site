@@ -30,7 +30,7 @@ const STANDARD_FEATURES = [
   'Contrats signés en ligne (FR, PT, EN) + paiement Stripe',
   'Caution par empreinte bancaire',
   'État des lieux digital',
-  'Remplissage détaillé',
+  'Nuits louées en détail',
   `${FORMATIONS_TOTAL} formations complètes`,
   'Questions & réponses illimitées',
   'Le journal en entier : toutes les actualités, les dates à retenir et les règles de ta ville',

@@ -10,7 +10,7 @@ import Link from 'next/link'
 import {
   Plus, UploadSimple, DownloadSimple, MagnifyingGlass, DotsThree, X, Warning,
   Broom, Lightning, Percent, House, Receipt, ShieldCheck, HandCoins, Hammer, Couch, ArrowsClockwise,
-  Calculator, Bank, Buildings, DotsThreeCircle, Repeat, CalendarCheck, Info, Check,
+  Calculator, Bank, Buildings, DotsThreeCircle, Repeat, CalendarCheck, Info, Check, Camera, Paperclip,
 } from '@phosphor-icons/react/dist/ssr'
 import {
   createRevenusEntry, deleteRevenusEntry, cancelSejourRevenus, cancelContractRevenus,
@@ -22,6 +22,8 @@ import { monthLabel, buildChargeLines, echeances, type Frequence } from '@/lib/f
 import { dotationAnnuelle } from '@/lib/finances/fiscal'
 import { Card, COLORS, dateCourte, eur, eurPrecis, ui } from '../_ui/ui'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
+import { sansFacture } from '@/lib/finances/reste'
+import { ACCEPTE, envoyerFacture, FactureBloc } from './facture-client'
 import FiscalGuide, { RuleSource } from '@/components/finances/FiscalGuide'
 
 export interface JournalRow {
@@ -51,16 +53,23 @@ export interface JournalRow {
   /** Première et dernière échéance de la série */
   debut?: string
   dateFin?: string | null
+  capital?: number | null
+  facture?: boolean
+  commissionEstimee?: boolean
+  commissionNotee?: boolean
 }
 
-type Filter = 'tout' | 'revenus' | 'charges' | 'a_encaisser' | 'a_venir'
+type Filter = 'tout' | 'revenus' | 'charges' | 'sans-facture' | 'a_encaisser' | 'a_venir'
 const FILTERS: Array<{ key: Filter; label: string }> = [
   { key: 'tout', label: 'Tout' },
   { key: 'revenus', label: 'Revenus' },
   { key: 'charges', label: 'Dépenses' },
+  { key: 'sans-facture', label: 'Sans facture' },
   { key: 'a_encaisser', label: 'À encaisser' },
   { key: 'a_venir', label: 'Réservé' },
 ]
+const manqueFacture = (r: JournalRow) => r.type === 'charge' && sansFacture({ categorie: r.categorie, frequence: r.frequence, prevue: r.prevue, facture: r.facture ? 'oui' : null })
+const total = (r: JournalRow) => r.montant + (r.capital ?? 0)
 const PAGE = 50
 
 interface Props {
@@ -77,10 +86,14 @@ interface Props {
   resume?: React.ReactNode
   /** Ouvre l'import CSV à l'arrivée (lien « Importer mes recettes » de l'Accueil) */
   openImport?: boolean
+  /** Arrivée depuis « Mon année » : dépenses sans facture */
+  filtre?: string
+  /** Dépense à ouvrir en modification (id) */
+  ouvrir?: string
 }
 
-export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker, resume, openImport = false }: Props) {
-  const [filter, setFilter] = useState<Filter>('tout')
+export default function JournalView({ rows, logementNoms, logements, defaultLogement, showLogement, periodLabel, periodPicker, resume, openImport = false, filtre, ouvrir }: Props) {
+  const [filter, setFilter] = useState<Filter>(filtre === 'sans-facture' ? 'sans-facture' : 'tout')
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(PAGE)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
@@ -88,7 +101,10 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   const [selKey, setSelKey] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [menu, setMenu] = useState(false)
-  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow; preset?: Preset } | { kind: 'import' }>(openImport ? { kind: 'import' } : null)
+  const [modal, setModal] = useState<null | { kind: 'revenu' } | { kind: 'charge'; row?: JournalRow; preset?: Preset } | { kind: 'import' }>(() => {
+    const row = ouvrir ? rows.find(r => r.type === 'charge' && r.sourceId === ouvrir) : undefined
+    return openImport ? { kind: 'import' } : row ? { kind: 'charge', row } : null
+  })
   // « Saisir un revenu » du bouton + de la barre du bas (?new=revenu)
   useOpenFromUrl('revenu', () => setModal({ kind: 'revenu' }))
   const [error, setError] = useState<string | null>(null)
@@ -103,6 +119,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
       if (filter !== 'a_venir' && r.statut === 'a_venir') return false
       if (filter === 'revenus' && r.type !== 'revenu') return false
       if (filter === 'charges' && r.type !== 'charge') return false
+      if (filter === 'sans-facture' && !manqueFacture(r)) return false
       if (filter === 'a_encaisser' && r.statut !== 'a_encaisser') return false
       if (filter === 'a_venir' && r.statut !== 'a_venir') return false
       if (!needle) return true
@@ -112,6 +129,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
   }, [rows, filter, q, hidden])
 
   const counts = useMemo(() => ({
+    sans: rows.filter(r => manqueFacture(r) && !hidden.has(r.key)).length,
     aVenir: rows.filter(r => r.statut === 'a_venir' && !hidden.has(r.key)).length,
     aEncaisser: rows.filter(r => r.statut === 'a_encaisser' && !hidden.has(r.key)).length,
   }), [rows, hidden])
@@ -133,7 +151,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
       const k = r.date.slice(0, 7)
       const t = m.get(k) ?? { rev: 0, ch: 0 }
       if (r.type === 'revenu' && !r.horsRevenus) t.rev += r.montant
-      if (r.type === 'charge' && !r.prevue) t.ch += r.montant
+      if (r.type === 'charge' && !r.prevue) t.ch += total(r)
       m.set(k, t)
     }
     return m
@@ -173,7 +191,7 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
       r.logementNom,
       r.type === 'charge' ? (r.label || chargeCategory(r.categorie).label) : r.label,
       r.type === 'charge' ? chargeCategory(r.categorie).label : (r.canal ?? ''),
-      (r.type === 'charge' ? -r.montant : r.montant).toFixed(2).replace('.', ','),
+      (r.type === 'charge' ? -total(r) : r.montant).toFixed(2).replace('.', ','),
       r.commission != null ? r.commission.toFixed(2).replace('.', ',') : '',
       r.statut === 'a_venir' ? 'Réservé' : r.statut === 'a_encaisser' ? 'À encaisser' : r.type === 'revenu' ? 'Encaissé' : '',
       r.type === 'revenu' ? (r.aDeclarer === false ? 'non' : 'oui') : (r.deductible === false ? 'non déductible' : 'déductible'),
@@ -215,8 +233,8 @@ export default function JournalView({ rows, logementNoms, logements, defaultLoge
             <input autoFocus className="mf-in" value={q} onChange={e => { setQ(e.target.value); setLimit(PAGE) }} placeholder="Un voyageur, une catégorie, un logement" aria-label="Chercher dans le journal" />
             <div className="mf-wr" role="group" aria-label="Filtrer le journal">
               {FILTERS.map(f => {
-                const count = f.key === 'a_venir' ? counts.aVenir : f.key === 'a_encaisser' ? counts.aEncaisser : 0
-                if ((f.key === 'a_venir' || f.key === 'a_encaisser') && count === 0 && filter !== f.key) return null
+                const count = f.key === 'a_venir' ? counts.aVenir : f.key === 'a_encaisser' ? counts.aEncaisser : f.key === 'sans-facture' ? counts.sans : 0
+                if ((f.key === 'a_venir' || f.key === 'a_encaisser' || f.key === 'sans-facture') && count === 0 && filter !== f.key) return null
                 return <button key={f.key} type="button" className={`mf-ch${filter === f.key ? ' on' : ''}`} aria-pressed={filter === f.key} onClick={() => { setFilter(f.key); setLimit(PAGE); setSearchOpen(true) }}>{f.label}{count > 0 ? ` (${count})` : ''}</button>
               })}
             </div>
@@ -299,6 +317,7 @@ function DepenseRapide({ logementNoms, logements, defaultLogement, onPlus }: {
 }) {
   const [montant, setMontant] = useState('')
   const [categorie, setCategorie] = useState('menage')
+  const [photo, setPhoto] = useState<File | null>(null)
   const [logement, setLogement] = useState(defaultLogement)
   const [etat, setEtat] = useState<{ err?: string; ok?: string }>({})
   const [pending, start] = useTransition()
@@ -315,8 +334,12 @@ function DepenseRapide({ logementNoms, logements, defaultLogement, onPlus }: {
         logement_nom: lieu, logement_id: logements.find(l => l.nom.trim().toLowerCase() === lieu.toLowerCase())?.id ?? null,
         montant: m, date_charge: today(), categorie, description: null, deductible: true,
       })
-      if (r?.error) setEtat({ err: r.error })
-      else { setMontant(''); setEtat({ ok: `${eurPrecis(m)} ajoutés, ${chargeCategory(categorie).label.toLowerCase()}.` }) }
+      if (r?.error) { setEtat({ err: r.error }); return }
+      const id = r && 'charge' in r ? (r.charge as { id?: string } | null)?.id : undefined
+      const f = photo && id ? await envoyerFacture(id, photo) : null
+      setPhoto(null)
+      if (f?.error) { setMontant(''); setEtat({ err: `Dépense ajoutée, mais sans sa facture. ${f.error}` }) }
+      else { setMontant(''); setEtat({ ok: `${eurPrecis(m)} ajoutés, ${chargeCategory(categorie).label.toLowerCase()}${f ? ', avec la facture' : ''}.` }) }
     })
   }
   return (
@@ -341,6 +364,8 @@ function DepenseRapide({ logementNoms, logements, defaultLogement, onPlus }: {
       ))}
       <div className="mf-wr" style={{ gap: '8px 18px' }}>
         <button className="mf-cta" disabled={pending}>{pending ? 'Enregistrement…' : 'Ajouter la dépense'}</button>
+        <label className="mf-cta l mf-file"><Camera size={18} />{photo ? 'Facture prête' : 'Photo de la facture'}<input type="file" accept={ACCEPTE} onChange={e => { setPhoto(e.target.files?.[0] ?? null); e.target.value = '' }} /></label>
+        {photo && <button type="button" className="mf-lk" onClick={() => setPhoto(null)}>Retirer</button>}
         <button type="button" className="mf-lk" onClick={() => onPlus({ montant, categorie, logement })}>Plus de détails</button>
         {etat.err && <span className="mf-err" role="alert">{etat.err}</span>}
         {etat.ok && <small role="status" style={{ color: 'var(--accent-text)' }}>{etat.ok}</small>}
@@ -398,15 +423,17 @@ function Row({ r, showLogement, selected, onSelect }: {
           {r.statut === 'a_encaisser' && <span style={{ ...s.badge, background: 'rgba(255,213,107,0.2)', color: COLORS.commissions }}>À encaisser</span>}
           {r.aDeclarer === false && <span style={{ ...s.badge, background: 'var(--bg-2)', color: 'var(--text-3)' }}>Hors fiscalité</span>}
           {isCharge && r.frequence && <Repeat size={13} weight="bold" style={{ color: 'var(--text-3)', flexShrink: 0 }} aria-label="Charge récurrente" />}
+          {isCharge && r.facture && <Paperclip size={14} weight="bold" style={{ color: 'var(--accent-text)', flexShrink: 0 }} aria-label="Facture gardée" />}
+          {manqueFacture(r) && <span className="mf-pc" style={{ ...s.badge, background: 'var(--mf-ambbg)', color: 'var(--mf-amb)' }}>Sans facture</span>}
           {r.prevue && <span style={{ ...s.badge, background: 'var(--bg-2)', color: 'var(--text-3)', border: '1px dashed var(--border-2)' }}>Prévue</span>}
         </span>
         {sub && <span style={s.sub}>{sub}</span>}
       </span>
       <span style={{ textAlign: 'right', flexShrink: 0 }}>
         <span style={{ display: 'block', fontWeight: 700, fontSize: 14.5, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: isCharge ? COLORS.charges : r.horsRevenus ? 'var(--text-3)' : 'var(--text)' }}>
-          {isCharge ? '− ' : r.horsRevenus ? '' : '+ '}{eurPrecis(r.montant)}
+          {isCharge ? '− ' : r.horsRevenus ? '' : '+ '}{eurPrecis(total(r))}
         </span>
-        {!isCharge && r.commission != null && r.commission > 0 && <span style={s.amtSub}>commission {eurPrecis(r.commission)}</span>}
+        {!isCharge && r.commission != null && r.commission > 0 && <span style={s.amtSub}>{r.commissionEstimee ? `frais ${eur(r.commission)}` : `commission ${eurPrecis(r.commission)}`}</span>}
         {!isCharge && r.commission == null && !r.horsRevenus && <span style={s.amtSub}>commission ?</span>}
         {r.horsRevenus && <span style={s.amtSub}>caution, hors revenus</span>}
       </span>
@@ -425,15 +452,17 @@ function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLog
   if (showLogement && r.logementNom) kv.push(['Logement', r.logementNom])
   if (isCharge) {
     kv.push(['Catégorie', cat!.label])
-    kv.push(['Montant', <span key="m" style={{ color: COLORS.charges }}>− {eurPrecis(r.montant)}</span>])
+    kv.push(['Montant', <span key="m" style={{ color: COLORS.charges }}>− {eurPrecis(total(r))}</span>])
+    if (r.capital != null) kv.push(['Dont capital', eurPrecis(r.capital)], ['Dont intérêts', eurPrecis(r.montant)])
     kv.push(['Fiscalité', r.deductible === false ? 'Non déductible' : r.dureeAmortissement ? `Amorti sur ${r.dureeAmortissement} an${r.dureeAmortissement > 1 ? 's' : ''}` : 'Déductible'])
   } else {
     if (r.canal) kv.push(['Canal', r.canal])
     kv.push([r.horsRevenus ? 'Caution' : 'Payé par le voyageur', eurPrecis(r.montant)])
     if (r.commission != null && r.commission > 0) {
-      kv.push(['Commission', <span key="c" style={{ color: COLORS.charges }}>− {eurPrecis(r.commission)}</span>])
+      kv.push([r.commissionEstimee ? 'Commission, au taux de la plateforme' : 'Commission', <span key="c" style={{ color: COLORS.charges }}>− {eurPrecis(r.commission)}</span>])
       kv.push(['Il te reste', <b key="r">{eurPrecis(r.montant - r.commission)}</b>])
     } else if (r.commission == null && !r.horsRevenus) kv.push(['Commission', 'non renseignée'])
+    if (r.commissionNotee) kv.push(['Commission', 'déjà notée dans tes dépenses'])
     kv.push(['Statut', r.statut === 'a_venir' ? 'Réservé' : r.statut === 'a_encaisser' ? 'À encaisser' : 'Encaissé'])
   }
   return (
@@ -451,6 +480,7 @@ function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLog
           </div>
         ))}
       </div>
+      {isCharge && r.categorie !== 'commissions_plateforme' && <FactureBloc key={r.sourceId} chargeId={r.sourceId} facture={!!r.facture} serie={!!r.frequence} />}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {r.voyageurId && <Link href={`/dashboard/voyageurs/${r.voyageurId}`} style={s.act}>Voir la fiche voyageur</Link>}
         {r.kind === 'contrat' && <Link href="/dashboard/contrats" style={s.act}>Contrats & paiements</Link>}
@@ -626,6 +656,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
   const [categorie, setCategorie] = useState(row?.categorie ?? preset?.categorie ?? '')
   const [description, setDescription] = useState(row?.label ?? '')
   const [deductible, setDeductible] = useState(row?.deductible ?? true)
+  const [capital, setCapital] = useState(row?.capital != null ? String(row.capital).replace('.', ',') : '')
   const [duree, setDuree] = useState(row?.dureeAmortissement ? String(row.dureeAmortissement) : '')
   const [frequence, setFrequence] = useState<'' | Frequence>(row?.frequence ?? '')
   const [freqTouched, setFreqTouched] = useState(!!row)
@@ -667,6 +698,8 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
     if (!date) { setError('Indique une date.'); return }
     if (amort && !(d >= 1 && d <= 50)) { setError("Indique sur combien d'années l'amortir (entre 1 et 50)."); return }
     if (freq && dateFin && dateFin < date) { setError('La dernière échéance doit venir après la première.'); return }
+    const cap = capital.trim() ? Number(capital.replace(/\s/g, '').replace(',', '.')) : null
+    if (categorie === 'credit' && cap !== null && !(cap >= 0)) { setError('Écris le capital en euros, ou laisse vide.'); return }
     const input = {
       logement_nom: logement.trim(),
       logement_id: logements.find(l => l.nom.trim().toLowerCase() === logement.trim().toLowerCase())?.id ?? null,
@@ -674,6 +707,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
       duree_amortissement_annees: amort ? d : null,
       frequence: freq || null,
       date_fin: freq ? (dateFin || null) : null,
+      ...(categorie === 'credit' && (cap !== null || row?.capital != null) ? { capital: cap } : {}),
     }
     start(async () => {
       const res = row ? await updateCharge(row.sourceId, input) : await createCharge(input)
@@ -727,6 +761,12 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
           )}
           <FiscalGuide />
         </div>
+
+        {categorie === 'credit' && (
+          <Field label="Capital remboursé à chaque échéance" hint={deductible ? 'En plus des intérêts écrits au-dessus. Il ne se déduit pas, mais il compte dans ce qu’il te reste.' : 'Laisse vide si le montant au-dessus est ta mensualité entière.'}>
+            <input inputMode="decimal" value={capital} onChange={e => setCapital(e.target.value)} placeholder="ex. 375" style={s.input} />
+          </Field>
+        )}
 
         {/* Fréquence */}
         {categorie && !amort && (
@@ -817,7 +857,7 @@ function ChargeModal({ logementNoms, logements, defaultLogement, row, preset, on
         <button type="button" role="switch" aria-checked={deductible} onClick={() => setDeductible(v => !v)} style={cm.toggleRow}>
           <span style={{ textAlign: 'left' }}>
             <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>Déductible au régime réel</span>
-            <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>Compte dans la comparaison micro-BIC et réel de l'onglet Impôts</span>
+            <span style={{ display: 'block', fontSize: 12, color: 'var(--text-3)', marginTop: 2 }}>Compte dans la comparaison micro-BIC et réel dans Mon année</span>
           </span>
           <span style={{ ...cm.switch, background: deductible ? 'var(--accent-text)' : 'var(--border-2)' }}>
             <span style={{ ...cm.knob, transform: deductible ? 'translateX(18px)' : 'translateX(0)' }} />

@@ -1,19 +1,23 @@
 import Link from 'next/link'
-import { ArrowRight, Lock } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, CaretRight, Lock } from '@phosphor-icons/react/dist/ssr'
 import type { FinanceData } from '@/lib/finances/load'
 import {
   resolvePeriod, periodOf, previousYearPeriod, perfStats, occupationMensuelle, remplissageAVenir, parCanal,
-  nuitsParJour, nuitsDeLAnnee, inScope, monthLabel, monthsOf, CANAL_LABEL, PERIOD_KEYS, type PerfStats, type Period,
+  nuitsParJour, nuitsDeLAnnee, inScope, addDays, monthLabel, monthsOf, CANAL_LABEL, PERIOD_KEYS, type PerfStats, type Period,
 } from '@/lib/finances/engine'
+import { argentDe, coutsNuit, menagesEstimes } from '@/lib/finances/reste'
+import { tauxDe } from '@/lib/finances/reglages'
 import { findMarketBenchmark } from '@/lib/lcd/market-benchmarks'
 import ScopeChip from '@/components/logements/ScopeChip'
 import { Echelle, MfPage, Tete } from '@/components/mf/mf'
 import PeriodPicker from '../_ui/PeriodPicker'
 import CompteNeuf from '../_ui/CompteNeuf'
+import Depliable from '../fiscalite/Depliable'
+import PrixPlancher from './PrixPlancher'
 import { eur, pct } from '../_ui/ui'
 
-// « Remplissage » (25/12/2026, maquette validée par Jason) : une case par nuit
-// de l'année, puis les soirs, les semaines à venir, le prix de la ville.
+// « Mes nuits » (25/12/2026, maquette validée par Jason) : le prix sous lequel
+// ne pas louer, puis, repliés, l'année nuit par nuit, les soirs, la ville.
 const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const pl = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
@@ -25,7 +29,7 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
   const year = Number(today.slice(0, 4))
 
   if (occupation.length === 0) {
-    if (data.allLines.length === 0 && data.allCharges.length === 0) return <CompteNeuf logementNom={data.scope.logement?.nom ?? data.choices[0]?.nom ?? null} today={today} />
+    if (data.allLines.length === 0 && data.allCharges.length === 0) return <CompteNeuf logement={data.logement} nom={data.scope.logement?.nom ?? data.choices[0]?.nom ?? null} today={today} titre="Je te dirai ce qu’une nuit te laisse, et sous quel prix ne pas louer" />
     return (
       <MfPage>
         <section className="mf-c mf-hero mf-neuf">
@@ -46,7 +50,8 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
 
   const last12 = monthsOf(periodOf('12mois', today))
   const occMois = occupationMensuelle(occupation, last12, nbLogements, today)
-  const bench = data.logement ? findMarketBenchmark(data.logement.ville, data.logement.pays ?? 'FR') : null
+  const seulLogement = data.logement ?? (data.choices.length === 1 ? data.logements.find(l => l.id === data.choices[0].id) ?? null : null)
+  const bench = seulLogement ? findMarketBenchmark(seulLogement.ville, seulLogement.pays ?? 'FR') : null
   const canaux = parCanal(lines, period.start, period.end, today)
   const jours = nuitsParJour(occupation, period.start, period.end, today)
   const maxJour = Math.max(1, ...jours)
@@ -66,12 +71,71 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
   if (st.nbSejours > 0) suite.push([String(st.nbSejours), `${st.nbSejours > 1 ? 'séjours' : 'séjour'} de ${String(st.dureeMoyenne).replace('.', ',')} ${st.dureeMoyenne >= 2 ? 'nuits' : 'nuit'}`])
   if (hasPrev) suite.push([`${pct(prev.occupation)}${prev.adr > 0 ? ` à ${eur(prev.adr)}` : ''}`, 'loué, un an plus tôt'])
 
+  // Le calcul du prix : le logement choisi, ou le seul de l'hôte
+  const unique = data.scope.logement ?? (data.choices.length === 1 ? { id: data.choices[0].id, nom: data.choices[0].nom } : null)
+  const fiche = seulLogement
+  const seul = unique ? { id: fiche?.id ?? unique.id ?? unique.nom, fiche } : null
+  const couts = coutsNuit(lines, data.charges, occupation, fiche ? data.reglages.logements[fiche.id] : undefined, today)
+  const vues = new Set(lines.filter(l => !l.horsRevenus).map(l => l.canal))
+  const platsUtilises = (['airbnb', 'booking', 'vrbo'] as const).flatMap(c => { const t = tauxDe(data.reglages, c); return t && vues.has(c) ? [{ canal: c, taux: t }] : [] })
+  if (!platsUtilises.length && !vues.has('direct')) platsUtilises.push({ canal: 'airbnb', taux: tauxDe(data.reglages, 'airbnb') ?? 0 })
+  const chip = data.choices.length > 1 ? <ScopeChip choices={data.choices.map(c => ({ id: c.id, nom: c.nom }))} activeId={data.activeId} onGreen /> : null
+  const parLogement = seul ? [] : data.choices.flatMap(c => {
+    const scope = { logement: { id: c.id.startsWith('virtual:') ? null : c.id, nom: c.nom } }
+    const avec = data.allLines.filter(l => inScope(l, scope) && !l.horsRevenus && (l.nuits ?? 0) > 0)
+    const debut = addDays(today, -364)
+    const nuits = avec.reduce((n, l) => n + (l.date >= debut && l.date <= today ? l.nuits ?? 0 : 0), 0)
+    if (!nuits) return []
+    const ch = data.allCharges.filter(x => inScope(x, scope))
+    const a = argentDe(avec, ch, debut, today, today, menagesEstimes(occupation.filter(o => inScope(o, scope)), ch, data.logements, data.reglages, debut, today, today).montant)
+    return [{ id: c.id, nom: c.nom, nuits, nuit: (a.recu - a.plateformes - a.depenses) / nuits }]
+  }).sort((a, b) => b.nuit - a.nuit)
+  const maxM = Math.max(0.1, ...occMois.map(m => m.occupation ?? 0))
+  const nuitsLouees = (
+    <section className="mf-c">
+      <Tete t="Tes nuits louées"><small>{st.nuitsReservees} sur {st.nuitsDispo}, soit {pct(st.occupation)}</small></Tete>
+      <div className="mf-bars" style={{ height: 150 }} role="img" aria-label="Part des nuits louées, mois par mois, sur 12 mois">
+        {occMois.map(m => <div key={m.mois} className={(m.occupation ?? 0) >= maxM * 0.8 && (m.occupation ?? 0) > 0 ? 'f' : ''}><i style={{ height: `${((m.occupation ?? 0) / maxM) * 76}%` }} />{cap(monthLabel(m.mois, true)).slice(0, 1)}</div>)}
+      </div>
+      <small>{cap(period.label)}{hasPrev ? `. Un an plus tôt : ${pct(prev.occupation)}` : ''}. Les barres montrent tes 12 derniers mois.</small>
+    </section>
+  )
+
   return (
     <MfPage>
+      {seul ? (
+        <PrixPlancher key={seul.id} logementId={seul.fiche ? seul.id : null} couts={couts} canaux={platsUtilises} chip={chip}>{nuitsLouees}</PrixPlancher>
+      ) : (
+        <>
+          <section className="mf-c mf-hero">
+            {chip}
+            <h1>{parLogement.length > 1 && parLogement[0].nuit > 0 && parLogement[parLogement.length - 1].nuit > 0 && parLogement[0].nuit >= parLogement[parLogement.length - 1].nuit * 1.5
+              ? `Une nuit à « ${parLogement[0].nom} » laisse ${String(Math.round(parLogement[0].nuit / parLogement[parLogement.length - 1].nuit * 10) / 10).replace('.', ',')} fois plus qu’à « ${parLogement[parLogement.length - 1].nom} »`
+              : 'Ce que chaque nuit te laisse, logement par logement'}</h1>
+            <p>Une fois payés les plateformes, le ménage et les dépenses, sur 12 mois. Choisis un logement pour voir sous quel prix ne pas louer.</p>
+          </section>
+          <div className="mf-g21">
+            <section className="mf-c">
+              <Tete t="Ce qu’une nuit laisse" />
+              {parLogement.length === 0 ? <small>Écris le prix de tes séjours dans Mon argent pour le voir ici.</small> : (
+                <div>{parLogement.map(l => (
+                  <Link key={l.id} prefetch={false} className="mf-li" href={`/dashboard/finances/logement/${encodeURIComponent(l.id)}?onglet=performances`}>
+                    <span className="mf-x">{l.nom}<small>{pl(l.nuits, 'nuit')} avec un prix</small></span>
+                    <span className="mf-br mf-pc" style={{ flex: 1.2 }} aria-hidden><i style={{ width: `${Math.max(0, l.nuit / Math.max(1, parLogement[0].nuit)) * 100}%` }} /></span>
+                    <b style={{ minWidth: 60, textAlign: 'right' }}>{l.nuit < 0 ? '− ' : ''}{eur(Math.abs(l.nuit))}</b><CaretRight size={15} />
+                  </Link>
+                ))}</div>
+              )}
+            </section>
+            {nuitsLouees}
+          </div>
+        </>
+      )}
+
+      <Depliable ancre="detail" titre="Tout le détail de tes nuits" texte="Ton année nuit par nuit, les prochaines semaines, ta ville, chaque plateforme.">
       <section className="mf-c mf-hero">
         <div className="mf-ti">
           <div className="mf-pp"><PeriodPicker current={period.mois && period.mois !== today.slice(0, 7) ? null : period.key} options={PERIOD_KEYS.map(k => ({ key: k, short: periodOf(k, today).short }))} /></div>
-          {data.choices.length > 1 && <ScopeChip choices={data.choices.map(c => ({ id: c.id, nom: c.nom }))} activeId={data.activeId} onGreen />}
         </div>
         <div className="mf-hh mid">
           <div>
@@ -118,7 +182,7 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
                 <small>Prix moyen d&apos;une nuit sur l&apos;année. Un repère, pas une règle. Source : {bench.source}.</small>
               </>
             ) : (
-              <p className="mf-p">{!data.scope.logement ? 'Choisis un logement pour le comparer aux prix de sa ville.' : !bench ? 'Je n’ai pas encore de prix pour cette ville. Vérifie que son adresse est complète.' : 'Il manque le montant de tes séjours pour comparer.'}</p>
+              <p className="mf-p">{data.choices.length > 1 && !data.scope.logement ? 'Choisis un logement pour le comparer aux prix de sa ville.' : !bench ? 'Je n’ai pas encore de prix pour cette ville. Vérifie que son adresse est complète.' : 'Il manque le montant de tes séjours pour comparer.'}</p>
             )}
             <Link href={`/dashboard/calculateurs${data.logement ? `?logement=${data.logement.id}` : ''}#mes-prix`} className="mf-lk">Régler mes prix<ArrowRight size={15} /></Link>
           </section>
@@ -158,6 +222,8 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
       )}
 
       {isPremium && !data.scope.logement && data.choices.length > 1 && <ParLogement data={data} period={period} />}
+
+      </Depliable>
 
       {data.scope.logement && (
         <p className="mf-note">{pl(nuitsAnnee, 'nuit')} en {year}, réservations à venir comprises. Si ce logement est ta résidence principale, tu peux le louer 120 nuits par an au plus, ou 90 si ta commune l&apos;a décidé.</p>

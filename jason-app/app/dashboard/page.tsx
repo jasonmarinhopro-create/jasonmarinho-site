@@ -12,7 +12,7 @@ import { loadHomeState } from '@/lib/home/home-state'
 import { contractTodos } from '@/lib/contracts/todo'
 import ReviewPrompt from './ReviewPrompt'
 import RevisionCard from '@/components/formations/RevisionCard'
-import { buildRevenueLines, totaux as finTotaux, buildOccupation, occupationMensuelle, canalOf as financeCanal } from '@/lib/finances/engine'
+import { buildRevenueLines, totaux as finTotaux, buildOccupation, occupationMensuelle, canalOf as financeCanal, normName } from '@/lib/finances/engine'
 import FindGuests from './FindGuests'
 import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
 import { weekRows, weekDays, levelFor, barHeights, nextIncome, type StayCanal } from '@/lib/home/host-hub'
@@ -23,6 +23,7 @@ import { getActiveProperty } from '@/lib/queries/active-property'
 import { eventIsFor, feedsInScope, importAlreadyEntered, inScope, scopeOf } from '@/lib/logements/scope'
 import LogementChip from '@/components/logements/LogementChip'
 import { parisToday } from '@/lib/stripe/deposit-window'
+import { estGere } from '@/lib/finances/reste'
 import { samePeriodLastMonth, pctChange } from '@/lib/finances/month-compare'
 import { getCachedCommunityGroups, getCachedPublishedActualites, getCachedPublishedFormations, type CachedFormation } from '@/lib/queries/cache'
 import { groupsFor } from '@/lib/pros/groupes-clients'
@@ -137,6 +138,7 @@ export default async function DashboardPage() {
       ]).catch(err => { console.error('[Dashboard] ménages du jour', err); return null })
     : Promise.resolve(null)
 
+  const geresPromise = Promise.resolve(supabase.from('logements').select('id, nom, proprietaire_nom').eq('user_id', userId).not('proprietaire_nom', 'is', null))
   const ok = <T,>(value: T) => ({ status: 'fulfilled' as const, value })
   const results = home ? [
     ok({ data: home.contracts.filter(c => c.statut != null && c.statut !== 'annule') }),
@@ -529,12 +531,14 @@ export default async function DashboardPage() {
   // fois. Avant (sept. 2026), l'accueil avait ses propres règles (contrats
   // comptés seulement une fois payés, cautions incluses) : ses montants ne
   // correspondaient pas à ceux de Mes finances.
+  // Logements gérés pour un propriétaire : leur argent n'est pas celui de l'hôte (25/12/2026)
+  const geres = ((await geresPromise).data ?? []).filter(l => estGere(l.proprietaire_nom, profile?.full_name))
   const finLines = buildRevenueLines({
     sejours: (sejoursYearRaw ?? []) as any[],
     contracts: allC as any[],
     entries: (entriesYearAll ?? []) as any[],
     today,
-  })
+  }).filter(l => !geres.some(g => g.id === l.logementId || normName(g.nom) === normName(l.logementNom)))
   const monthEnd = (ym: string) => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).toISOString().slice(0, 10)
   const revenusThisMois = finTotaux(finLines, [], [], `${monthPfx}-01`, monthEnd(monthPfx), today).revenus
   // Même période du mois dernier (rien les 7 premiers jours) : lib/finances/month-compare.ts

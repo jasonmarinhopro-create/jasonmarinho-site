@@ -383,3 +383,18 @@ Maquette : https://claude.ai/artifact/C1gxq5GJwwZsZW7sHaFSsQ (« C'est parfait, 
 - **Outils** (`OutilsView.tsx`) : impôts (`estimerFR`), taxe de séjour en direct (`computeTaxeSejour` au tarif le plus haut permis, dit à l'écran), prix à côté de la ville, puis tous les anciens liens. Compte sans revenus ou sans prix : la question sans chiffre.
 - **Liens vers les contrats** dans ces pages (Driing plus tard) : Mon argent « Paiements en ligne attendus », détail d'une ligne du Journal, rubrique Contrat de la fiche logement.
 
+## Mes finances : ce qu'il te reste vraiment (25/12/2026, maquette validée par Jason)
+
+Maquette : https://claude.ai/artifact/UyxJz5uLGsX2Yn9iefdKo4. **Remplace** les onglets Remplissage et Impôts de « Finances, Logements, Outils » (adresses inchangées : `performances` = Mes nuits, `fiscalite` = Mon année). Décisions de Jason : photo des factures oui, **relevé mensuel des propriétaires pas maintenant** (personne n'en a besoin aujourd'hui).
+
+- **Calculs** : `lib/finances/reste.ts` (pur, testé) au-dessus de `engine.ts`. `estimerCommissions` est appliqué dans `loadFinances` : commission absente = taux de la plateforme (`TAUX_DEPART`, modifiable par l'hôte ; Vrbo sans taux connu = « ? »), 0 si une dépense « Commissions » existe le même jour, ou le même mois ou le suivant (jamais deux fois). Accueil et calculateurs ne lisent que les revenus bruts.
+- **Crédit** : `revenus_charges.montant` = intérêts (déductibles), `capital` = en plus. Mensualité sans la part d'intérêts : `deductible = false`. Toujours additionner avec `totalCharge()`.
+- **Ménage** : coût par passage dans les réglages ; `menagesEstimes` compte un ménage par départ, moins ceux déjà notés dans le mois. Pas dans le dossier ni dans les impôts (seulement ce qui est noté).
+- **Impôts** : `microApplicable` (on sort du micro après DEUX années au-dessus), `baseImposee` = null au-dessus de 23 000 € (aucun montant affiché, « avant impôts »), 0 sous 305 €. Ne jamais réafficher 18,6 % au-dessus de 23 000 €.
+- **Conciergerie** : `gere` = `proprietaire_nom` rempli et différent du nom de l'hôte (`estGere`). Exclu de Mon argent, des impôts, de l'Accueil et de l'alerte des plafonds ; l'hôte voit ses honoraires (`honoraires_pct` × reçu − plateforme).
+- **Réglages** : table `finances_reglages` (une ligne jsonb par hôte, `reglages.ts` valide tout) : taux, ménage, prix d'achat, taxe de séjour, adultes par séjour, alertes fermées. Actions dans `finances/reglages-actions.ts`. Lecture ratée = jamais d'écriture par-dessus.
+- **Factures** : compartiment PRIVÉ `factures` (migration 240), sans règle d'accès navigateur ; chemin `<user_id>/<uuid>.<ext>` vérifié par `factureDe`, envoi par lien signé, lecture 10 minutes, 2 000 fichiers et 6 Mo au plus. Effacées avec la dépense et avec le compte (`supprimerToutesFactures`). Hors du garde-fou des photos de fiches (`storageDecision`) et de `freeQuotaCheck`. Les fichiers ne sont pas dans les sauvegardes de la base.
+- **Dossier** : `finances/dossier/route.ts`, .zip sans dépendance (`zip.ts`) envoyé au fil de l'eau : PDF, CSV (cellules protégées contre les formules), factures ; une facture illisible est dite dans `a-verifier.txt`.
+- **Taxe de séjour** : seulement les séjours en direct terminés en France ; tarif et date écrits par l'hôte, 2 adultes par défaut annoncés.
+- **Piège rencontré** : une fonction exportée d'un fichier `'use client'` ne s'appelle pas depuis un composant serveur (page en erreur, invisible pour tsc). Les petites fonctions communes vont dans `_ui/ui.tsx`.
+- **Sources lues le 25/12/2026** : service-public F39451, F23267, F32744, F31635, BOFiP BOI-CF-COM-10-10-30. Pas pu lire : article L2333-34 du CGCT (Légifrance refuse la lecture automatique).

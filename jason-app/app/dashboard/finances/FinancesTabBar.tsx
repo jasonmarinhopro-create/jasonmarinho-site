@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname, useSearchParams } from 'next/navigation'
-import { Wallet, Receipt, Bed, Scales } from '@phosphor-icons/react/dist/ssr'
+import { Wallet, Receipt, Bed, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import HubTabBar from '@/components/layout/HubTabBar'
 
 /**
@@ -11,8 +11,8 @@ import HubTabBar from '@/components/layout/HubTabBar'
 const TABS = [
   { href: '/dashboard/finances/revenus',      label: 'Mon argent',   hint: 'Ce qu’il te reste vraiment',    Icon: Wallet,    periode: true },
   { href: '/dashboard/finances/journal',      label: 'Journal',      hint: 'Recettes et dépenses',          Icon: Receipt,     periode: true },
-  { href: '/dashboard/finances/performances', label: 'Remplissage',  hint: 'Tes nuits louées, tes prix',    Icon: Bed,         periode: true },
-  { href: '/dashboard/finances/fiscalite',    label: 'Impôts',       hint: 'Combien garder de côté',        Icon: Scales,      periode: false },
+  { href: '/dashboard/finances/performances', label: 'Mes nuits',    hint: 'Ce qu’une nuit te laisse',      Icon: Bed,         periode: true },
+  { href: '/dashboard/finances/fiscalite',    label: 'Mon année',    hint: 'Impôts, dossier, limites',      Icon: CalendarCheck,      periode: false },
 ]
 
 export default function FinancesTabBar() {

@@ -1,5 +1,6 @@
 'use server'
 
+import { supprimerToutesFactures } from '@/lib/finances/factures'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -197,6 +198,9 @@ export async function deleteAccount(confirmation: string): Promise<{ error?: str
     log.error('deleteUserFailed', { err: deleteErr.message, userId: user.id })
     return { error: `Erreur lors de la suppression : ${deleteErr.message}` }
   }
+
+  // Factures gardées : les fichiers ne partent pas avec la base
+  if (!(await supprimerToutesFactures(adminClient, user.id))) log.error('facturesRestantes', { userId: user.id })
 
   // Sign out côté client courant (cookies de session)
   await supabase.auth.signOut()

@@ -11,9 +11,11 @@ import { parisToday } from '@/lib/stripe/deposit-window'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { extractCity } from '@/lib/lcd/market-benchmarks'
 import {
-  buildRevenueLines, buildChargeLines, buildOccupation, inScope, normName,
+  addDays, addMonthsIso, buildRevenueLines, buildChargeLines, buildOccupation, inScope, normName,
   type LogementFin, type RevenueLine, type ChargeLine, type OccupationStay, type Scope,
 } from './engine'
+import { estGere, estimerCommissions } from './reste'
+import { lireReglages, type Reglages } from './reglages'
 
 export interface FinanceChoice { id: string; nom: string }
 
@@ -42,10 +44,14 @@ export interface FinanceData {
   objectif: number | null
   /** false tant que la migration 112 (objectif par logement) n'est pas appliquée */
   objectifParLogement: boolean
+  /** Taux, coût du ménage, taxe de séjour… (migration 240, vide tant qu'elle manque) */
+  reglages: Reglages
+  /** Dépenses répétées à venir, au-delà du 31 décembre (trois prochains mois) */
+  chargesAVenir: ChargeLine[]
 }
 
 // Pas de colonne ville garantie : la ville se déduit de l'adresse (comme l'ancienne page Performances)
-const LOGEMENT_COLS = 'id, nom, pays, adresse, type_logement, classement_etoiles, ical_airbnb, ical_booking, ical_vrbo, ical_autre'
+const LOGEMENT_COLS = 'id, nom, pays, adresse, type_logement, classement_etoiles, proprietaire_nom, honoraires_pct, ical_airbnb, ical_booking, ical_vrbo, ical_autre'
 
 export const loadFinances = cache(async (): Promise<FinanceData | null> => {
   const profile = await getProfile()
@@ -64,7 +70,7 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
   // Objectif par logement : colonne ajoutée par la migration 112 (tolérée
   // absente). Lu en même temps que le reste (avant : un aller-retour de plus).
   let objectifParLogement = true
-  const [logFirst, active, sejoursRes, contractsRes, entriesRes, chargesRes, objectifRes, feedsRes, eventsRes] = await Promise.all([
+  const [logFirst, active, sejoursRes, contractsRes, entriesRes, chargesRes, objectifRes, feedsRes, eventsRes, reglagesRes] = await Promise.all([
     supabase.from('logements').select(`${LOGEMENT_COLS}, objectif_ca_annuel`).eq('user_id', userId).order('created_at', { ascending: true }),
     getActiveProperty(),
     pages((from, to) => supabase
@@ -101,6 +107,7 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
       .gte('end_date', since)
       .order('id')
       .range(from, to)),
+    supabase.from('finances_reglages').select('reglages').eq('user_id', userId).maybeSingle(),
   ])
   let logRes = logFirst
   if (logRes.error) {
@@ -117,6 +124,10 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
     typeLogement: (l.type_logement as string | null) ?? null,
     classementEtoiles: (l.classement_etoiles as number | null) ?? null,
     objectif: l.objectif_ca_annuel != null ? Number(l.objectif_ca_annuel) : null,
+    gere: estGere(l.proprietaire_nom as string | null, profile.full_name),
+    proprietaire: ((l.proprietaire_nom as string | null) ?? '').trim() || null,
+    honorairesPct: l.honoraires_pct != null ? Number(l.honoraires_pct) : null,
+    ileDeFrance: /\b(75|77|78|91|92|93|94|95)\d{3}\b/.test((l.adresse as string | null) ?? ''),
   }))
 
   const sejours = (sejoursRes.data ?? []).map((s: any) => ({
@@ -124,8 +135,12 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
     voyageur_nom: s.voyageurs ? `${s.voyageurs.prenom ?? ''} ${s.voyageurs.nom ?? ''}`.trim() : null,
     voyageur_source: s.voyageurs?.source ?? null,
   }))
-  const allLines = buildRevenueLines({ sejours, contracts: contractsRes.data ?? [], entries: entriesRes.data ?? [], today })
-  const allCharges = buildChargeLines((chargesRes.data ?? []) as unknown as Parameters<typeof buildChargeLines>[0], today)
+  const reglages = lireReglages(reglagesRes.data?.reglages)
+  const rawCharges = (chargesRes.data ?? []) as unknown as Parameters<typeof buildChargeLines>[0]
+  const allCharges = buildChargeLines(rawCharges, today)
+  const chargesAVenir = buildChargeLines(rawCharges, today, addDays(addMonthsIso(`${today.slice(0, 7)}-01`, 4), -1)).filter(c => c.date > today)
+  // Commission absente : calculée au taux de la plateforme, sauf si l'hôte l'a déjà notée en dépense
+  const allLines = estimerCommissions(buildRevenueLines({ sejours, contracts: contractsRes.data ?? [], entries: entriesRes.data ?? [], today }), allCharges, reglages)
   const ical = icalReservationsForDisplay(rawLogements as any, feedsRes.data ?? [], eventsRes.data ?? [])
   const allOccupation = buildOccupation(allLines, ical.map(r => ({ id: r.id, logementName: r.logementName, dateArrivee: r.dateArrivee, dateDepart: r.dateDepart, platform: r.platform })))
 
@@ -166,6 +181,7 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
     nbLogements: scope.logement ? 1 : Math.max(1, logements.length || choices.length),
     allLines, allCharges, lines, charges, occupation,
     objectif, objectifParLogement,
+    reglages, chargesAVenir,
   }
 })
 
@@ -176,6 +192,9 @@ async function loadCharges(supabase: Awaited<ReturnType<typeof createClient>>, u
   const read = (c: string) => allRows<Record<string, unknown>>((from, to) =>
     supabase.from('revenus_charges').select(c).eq('user_id', userId).order('id').range(from, to) as unknown as PromiseLike<{ data: Record<string, unknown>[] | null; error: { message: string } | null }>,
   ).then(r => ({ data: r.rows, error: r.error }))
+  // Capital du crédit et facture : migration 20261225_240
+  const complet = await read(`${cols}, frequence, date_fin, capital, facture_chemin`)
+  if (!complet.error) return complet
   const res = await read(`${cols}, frequence, date_fin`)
   if (!res.error) return res
   return read(cols)

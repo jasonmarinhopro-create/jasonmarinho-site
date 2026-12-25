@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { guessTvaFromMention } from '@/lib/finances/einvoicing'
 import FiscaliteContent from './FiscaliteContent'
 
-export const metadata = { title: 'Impôts, Mes finances' }
+export const metadata = { title: 'Mon année, Mes finances' }
 export const dynamic = 'force-dynamic'
 
 export default async function FiscalitePage({ searchParams }: { searchParams: { annee?: string } }) {

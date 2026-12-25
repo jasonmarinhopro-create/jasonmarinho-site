@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { loadFinances } from '@/lib/finances/load'
 import PerformancesContent from './PerformancesContent'
 
-export const metadata = { title: 'Remplissage, Mes finances' }
+export const metadata = { title: 'Mes nuits, Mes finances' }
 export const dynamic = 'force-dynamic'
 
 export default async function PerformancesPage({ searchParams }: { searchParams: { periode?: string } }) {

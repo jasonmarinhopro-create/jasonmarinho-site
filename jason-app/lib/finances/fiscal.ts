@@ -130,11 +130,11 @@ export function paysDesRecettes(lines: RevenueLine[], logements: LogementFin[], 
   const byId = new Map(logements.map(l => [l.id, l]))
   const set = new Set<string>()
   for (const l of lines) {
-    if (l.horsRevenus || !l.date.startsWith(String(year))) continue
+    if (l.horsRevenus || !l.date.startsWith(String(year)) || logementOf(l, byName, byId)?.gere) continue
     set.add(paysOfLine(l, byName, byId))
   }
   if (set.size === 0) {
-    for (const lg of logements) set.add((lg.pays ?? 'FR').toUpperCase())
+    for (const lg of logements) if (!lg.gere) set.add((lg.pays ?? 'FR').toUpperCase())
   }
   return [...set].sort()
 }
@@ -148,6 +148,8 @@ function recettesParLogement(lines: RevenueLine[], logements: LogementFin[], yea
   for (const l of lines) {
     if (l.horsRevenus || !l.date.startsWith(y)) continue
     if (paysOfLine(l, byName, byId) !== pays) continue
+    // Argent d'un propriétaire (conciergerie) : c'est lui qui le déclare
+    if (logementOf(l, byName, byId)?.gere) continue
     if (!l.aDeclarer) { exclues += 1; continue }
     annee += l.brut
     if (l.date <= today) {
@@ -184,7 +186,7 @@ export function estimerFR(input: { lines: RevenueLine[]; charges: ChargeLine[]; 
   let charges = 0, amortissements = 0, amortissementsSaisis = false
   for (const c of input.charges) {
     const lg = logementOf(c, r.byName, r.byId)
-    if ((lg?.pays ?? 'FR').toUpperCase() !== 'FR') continue
+    if (lg?.gere || (lg?.pays ?? 'FR').toUpperCase() !== 'FR') continue
     if (c.categorie === 'amortissement') {
       const d = dotationAnnuelle(c, year)
       if (d > 0) { amortissements += d; amortissementsSaisis = true }

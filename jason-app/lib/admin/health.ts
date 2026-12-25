@@ -93,6 +93,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261225_240_finances_factures.sql', what: 'Mes finances : photo des factures, capital du crédit et réglages', table: 'finances_reglages', column: 'reglages' },
   { file: '20261224_239_actualites_detail.sql', what: 'Journal de l’hôte : page détaillée d’une nouvelle, étapes et dates cochées', table: 'journal_coches', column: 'cle' },
   { file: '20261224_238_social_portee.sql', what: 'Portée, enregistrements et partages des publications', table: 'social_post_targets', column: 'reach_count' },
   { file: '20261224_237_lien_menage_separe.sql', what: 'Lien de l’équipe de ménage séparé de l’export du calendrier (noms des voyageurs protégés)', table: 'profiles', column: 'menage_token' },
@@ -275,7 +276,8 @@ export function freeQuotaCheck(rows: StorageUsageRow[] | null, monthViews: numbe
     level = 'unknown'
     summary = 'Mesure du stockage indisponible (migration 131 absente) : les envois de photos des fiches sont bloqués par sécurité.'
   } else {
-    const total = rows.reduce((n, r) => n + r.bytes, 0)
+    // Factures des hôtes : comptées dans les 100 Go de Supabase Pro, pas ici (ligne à part)
+    const total = rows.filter(r => r.bucket_id !== 'factures').reduce((n, r) => n + r.bytes, 0)
     const pct = Math.round((total / FREE_STORAGE_BYTES) * 100)
     level = total > STORAGE_STOP_TOTAL_BYTES ? 'alert' : total > STORAGE_STOP_TOTAL_BYTES * 0.8 ? 'warn' : 'ok'
     summary = `Stockage : ${Math.round(total / MB)} Mo sur 1 024 Mo gratuits (${pct} %)`
