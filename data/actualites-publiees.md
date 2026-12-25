@@ -46,7 +46,7 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-11-24 · fiscalite · LCD 2026 : au-delà de 23 000 euros de recettes, tu dois des cotisations sociales (https://www.service-public.gouv.fr/particuliers/vosdroits/F34102)
 - 2026-11-24 · entreprise · Travaux en logement loué : vérifie ta décennale avant le 1er janvier 2027 · pour depannage (https://entreprendre.service-public.gouv.fr/vosdroits/F23667)
 - 2026-11-25 · entreprise · PASS 2027 à 48 900 euros : mets tes bulletins de paie à jour avant janvier · pour menage, depannage (https://fiche-paie.fr/blog/plafond-securite-sociale-2027)
-- 2026-11-26 · entreprise · Versement libératoire de l'IR : opte pour 2027 avant le 31 décembre · pour photographe, menage, depannage (https://www.portail-autoentrepreneur.fr/academie/statut-auto-entrepreneur/versement-liberatoire)
+- 2026-11-26 · entreprise · Versement libératoire : pour 2027, il fallait le demander avant le 30 septembre · pour photographe, menage, depannage (https://www.impots.gouv.fr/professionnel/le-versement-liberatoire)
 - 2026-12-01 · fiscalite · Mise à jour PLF 2027 : le Sénat vote le 9 décembre sur l'amortissement LMNP (https://selectra.info/finance/actualites/marche/lmnp-amortissement-amendement-30-octobre-vote)
 - 2026-12-01 · entreprise · Mise à jour SMIC : 1 502 € nets au 1er décembre, mets tes fiches de paie à jour · pour menage, depannage (https://www.journaldeleconomie.fr/?p=50293)
 - 2026-12-02 · reglementation · Classement meublé tourisme : classé en 2022, le renouvellement est à faire (https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme)
