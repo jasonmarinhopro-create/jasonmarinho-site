@@ -1067,6 +1067,8 @@ const CSS = `
   .lb-gi { position: static; height: auto; max-height: none; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 18px; padding: 24px 30px; align-items: start; }
   .lb-gt { padding: 0; }
   .lb-mini { display: block; }
+  /* Liseré : la couverture a la même couleur que le bandeau, le livre s y perdait */
+  .lb-mini .bk-r { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
   .lb-s { overflow: visible; scrollbar-gutter: auto; mask-image: none; padding: 30px 30px 24px; }
   .lb-s .fv-stage-in { margin: 0 auto; }
   .lb-f { padding: 14px 30px 22px; }
@@ -1112,14 +1114,18 @@ const CSS = `
   .fv-cover-t { display: none; }
   .fv-fiche-grid { display: block; margin-top: -20px; position: relative; background: var(--bg); border-radius: 22px 22px 0 0; padding: 18px 16px 0; }
   .fv-fiche-side { display: none; }
-  .fv-full { position: fixed; inset: 0; z-index: 120; min-height: 0; overflow-y: auto; }
+  /* Seul le plein écran défile : sans le verrou, le doigt faisait défiler la page cachée derrière (25/12/2026) */
+  html:has(.fv-full) { overflow: hidden; }
+  .fv-full { position: fixed; inset: 0; z-index: 120; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .fv-full::-webkit-scrollbar { display: none; }
   .fv-top { top: 0; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; }
   .fv-stage { padding: 22px 20px 32px; }
   .fv-lesson .lc { font-size: 16.5px; }
   .fv-foot { margin-top: auto; }
   .fv-full, .fv-top, .fv-foot { background: var(--bg); }
   .fv-lesson { padding: 0; background: var(--panel-bg); }
-  .lb { min-height: 100%; border-radius: 0; box-shadow: none; overflow: visible; }
+  /* flex: none : sinon le livre se tasse à la hauteur de l écran et la barre du bas remonte avec le texte */
+  .lb { flex: none; min-height: 100%; border-radius: 0; box-shadow: none; overflow: visible; }
   .lb-top { top: 0; height: auto; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
   .lb-top > b { display: none; }
   .lb-top .fv-prog { margin: 0 4px; }
@@ -1129,7 +1135,7 @@ const CSS = `
   .lb-gt h1.xl { font-size: 21px; }
   .lb-gt output { margin-top: 14px; font-size: 68px; }
   .lb-s { padding: 24px 20px; }
-  .lb-f { padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); }
+  .lb-f { padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-soft); }
   .fv-end { padding: 10px 16px 32px; }
   .fv-end-h { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 20px 26px; }
   .fv-end-c { order: -1; width: 150px; }
