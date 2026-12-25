@@ -88,3 +88,9 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 - Fenêtres : fermeture par une croix ; message prêt dans une bulle (`.mn-conv`) et icônes avec leur mot dessous (`.mn-ronds`) ; formulaire en lignes à icônes (`.mn-men`) ; jour choisi d'un geste (`.mn-choix`). Note privée : post-it (`.pp-post`), enregistré tout seul.
 - Filtres de liste : seulement au-delà de 4 éléments.
 - **Dans une liste, un nom tient sur une ligne**, coupé par « … » s'il est trop long (Jason, 23/12/2026) ; l'étoile ou l'icône reste collée au nom. Le nom entier se lit dans la fiche ouverte.
+
+## Formulaires (25/12/2026, Jason : « vraiment beaucoup plus sympas, beaucoup plus beaux »)
+
+- **Composants à réutiliser** dans toute page `<MfPage>` : `components/mf/form.tsx`, styles `fm-` (`form-css.ts`, injectés avec `MF_CSS`). `Ligne` (icône, petit nom, champ sans style), `Compteur` (− et +), `Grand` (montant en Fraunces), `Pastilles` et `Cartes` à la place d'une liste déroulante, `Moyens`, `Etoiles`, `Dpe`, `Interrupteur`, `EnPlus` (ce qui ne sert qu'à certains, replié), `Question`.
+- **Règles** : un champ = une tuile `--tile-bg` sans bord ; le champ actif change de fond, **jamais de contour vert** ; choix pris = vert sapin et icône jaune ; moins de 8 choix = tout visible, pas de `<select>` ; un seul gros bouton « Enregistrer », « Annuler » en simple texte ; fenêtre collée en bas sur téléphone (`.fm-f`).
+- **Fait** : fiche du logement (12 formulaires, `EditableCard`), fenêtres « Une dépense » et « Un revenu » du Journal. **Pas encore** : création d'un logement (`NewLogementWizard`), ajout d'une réservation (`QuickSejourModal`), fiche voyageur, import CSV, SIBA.

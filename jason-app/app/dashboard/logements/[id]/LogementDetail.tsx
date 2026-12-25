@@ -16,11 +16,12 @@ import Link from 'next/link'
 import ScopedLink from '@/components/logements/ScopedLink'
 import dynamic from 'next/dynamic'
 import {
-  ArrowRight, ArrowSquareOut, Bathtub, Bed, Broom, CalendarBlank, Campfire, Car, CaretLeft, CaretRight, Chair, ChatText, Check, CheckCircle, Cigarette, Clock, Copy, CurrencyEur, Door, DotsThree, Elevator, Eye, FileText, Fire, ForkKnife, Globe, Handshake, House, Info, Key, LinkSimple, ListChecks, MapPin, Pause, PawPrint, Phone, Plant, Play, Plus, Printer, Ruler, Scroll, ShieldCheck, Shower, SignIn, SignOut, Snowflake, Sparkle, Star, Storefront, SwimmingPool, Tag, Television, TextAlignLeft, Translate, Trash, Tree, TrendUp, User, Users, Warning, WashingMachine, Wheelchair, WifiHigh,
+  ArrowRight, ArrowSquareOut, Bank, Bathtub, Bed, Broom, CalendarBlank, Campfire, Car, CaretLeft, CaretRight, Chair, ChatText, Check, CheckCircle, Cigarette, Clock, Copy, CurrencyEur, Door, DotsThree, Elevator, EnvelopeSimple, Eye, FileText, Fire, ForkKnife, Globe, Handshake, House, Key, LinkSimple, ListChecks, MapPin, Pause, PawPrint, Phone, Plant, Play, Plus, Printer, Ruler, Scroll, ShieldCheck, Shower, SignIn, SignOut, Snowflake, Star, Storefront, SwimmingPool, Television, TextAlignLeft, Translate, Trash, Tree, TrendUp, User, Users, Warning, WashingMachine, Wheelchair, WifiHigh,
 } from '@phosphor-icons/react/dist/ssr'
 import { EditableCard, EditDirect } from './EditableCard'
 import { useFermerDehors } from '@/components/mf/useFermerDehors'
 import { MfPage, Tete, Bande14, DessinLogement } from '@/components/mf/mf'
+import { Cartes, Compteur, Dpe, EnPlus, Etoiles, Grand, Interrupteur, Ligne, Moyens, Pastilles } from '@/components/mf/form'
 import { extractCity } from '@/lib/lcd/market-benchmarks'
 import IcalSyncSection, { SOURCE_FG } from './IcalSyncSection'
 import type { VoyageurOption } from './QuickSejourModal'
@@ -49,36 +50,23 @@ function LangTextarea({
   const onChange = tab === 'fr' ? onChangeFr : tab === 'pt' ? onChangePt : onChangeEn
   const names = { fr: 'Français', pt: 'Portugais', en: 'Anglais' }
   return (
-    <div>
-      <div style={{ display: 'flex', gap: '6px', marginBottom: '8px', flexWrap: 'wrap' }}>
-        {(['fr', 'pt', 'en'] as const).map(l => {
-          const on = tab === l
-          const empty = l !== 'fr' && !(l === 'pt' ? pt : en)
-          return (
-            <button
-              key={l}
-              type="button"
-              onClick={() => setTab(l)}
-              style={{
-                ...s.langTab,
-                background: on ? 'var(--accent-bg)' : 'var(--surface)',
-                border: `1px solid ${on ? 'var(--accent-text)' : 'var(--border)'}`,
-                color: on ? 'var(--accent-text)' : 'var(--text-2)',
-              }}
-            >
-              {names[l]}
-              {empty && <span style={{ opacity: 0.6, fontWeight: 500 }}> (vide)</span>}
-            </button>
-          )
-        })}
+    <div style={{ display: 'grid', gap: 10 }}>
+      <div className="mf-seg" role="group" aria-label="Langue du texte" style={{ justifySelf: 'start' }}>
+        {(['fr', 'pt', 'en'] as const).map(l => (
+          <button key={l} type="button" className={tab === l ? 'on' : ''} aria-pressed={tab === l} onClick={() => setTab(l)}>
+            {names[l]}{l !== 'fr' && !!(l === 'pt' ? pt : en).trim() && <Check size={13} weight="bold" style={{ marginLeft: 5, verticalAlign: '-1px' }} aria-label="rempli" />}
+          </button>
+        ))}
       </div>
-      <textarea
-        style={s.editTextarea}
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        placeholder={tab === 'fr' ? placeholder : `Traduction en ${tab === 'pt' ? 'portugais' : 'anglais'} (facultative : sinon le texte français s'affiche)`}
-        rows={rows}
-      />
+      <label className="fm-t">
+        <textarea
+          aria-label={`Texte en ${names[tab].toLowerCase()}`}
+          value={value}
+          onChange={e => onChange(e.target.value)}
+          placeholder={tab === 'fr' ? placeholder : `Traduction en ${tab === 'pt' ? 'portugais' : 'anglais'} (facultative : sinon le texte français s'affiche)`}
+          rows={rows}
+        />
+      </label>
     </div>
   )
 }
@@ -288,15 +276,6 @@ function Rapide({ Icon, t, v, copie, action, vide, fait = 'Copié' }: { Icon: Re
       <b>{v || 'À remplir'}</b>
       <em>{!v ? <><Plus size={15} />Ajouter</> : <>{ok ? <Check size={15} /> : copie ? <Copy size={15} /> : <Plus size={15} />}{ok ? fait : action}</>}</em>
     </button>
-  )
-}
-
-function Field({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
-  return (
-    <label style={{ ...s.editLabel, ...(wide ? { gridColumn: '1 / -1' } : {}) }}>
-      <span>{label}</span>
-      {children}
-    </label>
   )
 }
 
@@ -707,7 +686,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="infos"
                 title="Informations générales"
                 subtitle="Nom, type, adresse et pays"
-                icon={<Info size={17} weight="fill" />}
                 onSave={saveInfosGenerales}
                 onCancel={() => { setDraftNom(l.nom); setDraftType(l.type_logement ?? ''); setDraftAdresse(l.adresse); setDraftTelephone(l.telephone ?? ''); setDraftPays(l.pays ?? 'FR'); setDraftNumeroAl(l.numero_al ?? '') }}
                 view={
@@ -720,28 +698,14 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Nom du logement" wide><input style={s.editInput} type="text" value={draftNom} onChange={e => setDraftNom(e.target.value)} /></Field>
-                    <Field label="Type">
-                      <select style={s.editInput} value={draftType} onChange={e => setDraftType(e.target.value)}>
-                        <option value="">Non renseigné</option>
-                        {Object.entries(TYPE_LABELS).map(([slug, label]) => <option key={slug} value={slug}>{label}</option>)}
-                      </select>
-                    </Field>
-                    <Field label="Pays">
-                      <select style={s.editInput} value={draftPays} onChange={e => setDraftPays(e.target.value)}>
-                        <option value="FR">France</option>
-                        <option value="PT">Portugal</option>
-                      </select>
-                    </Field>
-                    <Field label="Adresse complète" wide><input style={s.editInput} type="text" value={draftAdresse} onChange={e => setDraftAdresse(e.target.value)} /></Field>
-                    <Field label="Téléphone du logement"><input style={s.editInput} type="tel" value={draftTelephone} onChange={e => setDraftTelephone(e.target.value)} placeholder="06 00 00 00 00" /></Field>
-                    {draftPays === 'PT' && (
-                      <Field label="N° Alojamento Local"><input style={s.editInput} type="text" value={draftNumeroAl} onChange={e => setDraftNumeroAl(e.target.value)} placeholder="12345/AL" /></Field>
-                    )}
-                    <p style={{ ...s.hintText, gridColumn: '1 / -1' }}>
-                      Si tu renommes le logement, tout l&apos;historique (séjours, contrats, déclarations, revenus) suit automatiquement.
-                    </p>
+                  <div className="fm">
+                    <Ligne Icon={House} label="Nom du logement" large><input type="text" value={draftNom} onChange={e => setDraftNom(e.target.value)} /></Ligne>
+                    <Ligne Icon={MapPin} label="Adresse complète" large><input type="text" value={draftAdresse} onChange={e => setDraftAdresse(e.target.value)} /></Ligne>
+                    <Pastilles label="Quel type de logement ?" value={draftType} onChange={setDraftType} choix={Object.entries(TYPE_LABELS).map(([v, t]) => ({ v, t }))} />
+                    <Pastilles label="Dans quel pays ?" value={draftPays} onChange={setDraftPays} choix={[{ v: 'FR', t: 'France' }, { v: 'PT', t: 'Portugal' }]} />
+                    {draftPays === 'PT' && <Ligne Icon={ShieldCheck} label="N° Alojamento Local" large><input type="text" value={draftNumeroAl} onChange={e => setDraftNumeroAl(e.target.value)} placeholder="12345/AL" /></Ligne>}
+                    <Ligne Icon={Phone} label="Téléphone du logement" large><input type="tel" value={draftTelephone} onChange={e => setDraftTelephone(e.target.value)} placeholder="Facultatif" /></Ligne>
+                    <p className="fm-a">Si tu changes le nom, tes séjours, contrats, déclarations et revenus suivent tout seuls.</p>
                   </div>
                 }
               />
@@ -755,7 +719,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="caracteristiques"
                 title="Caractéristiques et conformité"
                 subtitle={isPT ? 'Capacité et pièces, reprises dans tes contrats' : "Capacité, numéro d'enregistrement, classement et DPE, repris dans tes contrats"}
-                icon={<ShieldCheck size={17} weight="fill" />}
                 onSave={saveCaracteristiques}
                 onCancel={() => {
                   setDraftCapacite(l.capacite_max); setDraftSurface(l.surface_m2); setDraftChambres(l.nb_chambres)
@@ -807,30 +770,16 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Capacité (personnes)"><input style={s.editInput} type="number" min={1} value={draftCapacite} onChange={e => setDraftCapacite(parseInt(e.target.value) || 1)} /></Field>
-                    <Field label="Surface (m²)"><input style={s.editInput} type="number" min={0} value={draftSurface ?? ''} onChange={e => setDraftSurface(e.target.value ? parseFloat(e.target.value) : null)} /></Field>
-                    <Field label="Chambres"><input style={s.editInput} type="number" min={0} value={draftChambres ?? ''} onChange={e => setDraftChambres(e.target.value ? parseInt(e.target.value) : null)} /></Field>
-                    <Field label="Lits"><input style={s.editInput} type="number" min={0} value={draftLits ?? ''} onChange={e => setDraftLits(e.target.value ? parseInt(e.target.value) : null)} /></Field>
-                    <Field label="Salles de bain"><input style={s.editInput} type="number" min={0} value={draftSdb ?? ''} onChange={e => setDraftSdb(e.target.value ? parseInt(e.target.value) : null)} /></Field>
-                    {!isPT && (
-                      <Field label="Numéro d'enregistrement"><input style={s.editInput} type="text" value={draftNumeroEnreg} onChange={e => setDraftNumeroEnreg(e.target.value)} placeholder="Délivré par ta mairie" /></Field>
-                    )}
-                    <Field label={isPT ? 'Classement (étoiles)' : 'Classement Atout France'}>
-                      <select style={s.editInput} value={draftClassement ?? ''} onChange={e => setDraftClassement(e.target.value ? parseInt(e.target.value) : null)}>
-                        <option value="">Non classé</option>
-                        {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n} étoile{n > 1 ? 's' : ''}</option>)}
-                      </select>
-                    </Field>
-                    {!isPT && (
-                      <Field label="DPE">
-                        <select style={s.editInput} value={draftDpe} onChange={e => setDraftDpe(e.target.value)}>
-                          <option value="">Non renseigné</option>
-                          {DPE_SCALE.map(x => <option key={x} value={x}>{x}</option>)}
-                        </select>
-                      </Field>
-                    )}
-                    {isPT && <p style={{ ...s.hintText, gridColumn: '1 / -1' }}>Le numéro d&apos;Alojamento Local se renseigne dans Informations générales.</p>}
+                  <div className="fm">
+                    <Compteur Icon={Users} label="Voyageurs" value={draftCapacite} min={1} onChange={n => setDraftCapacite(n ?? 1)} />
+                    <Compteur Icon={Door} label="Chambres" value={draftChambres} onChange={setDraftChambres} />
+                    <Compteur Icon={Bed} label="Lits" value={draftLits} onChange={setDraftLits} />
+                    <Compteur Icon={Shower} label="Salles de bain" value={draftSdb} onChange={setDraftSdb} />
+                    <Ligne Icon={Ruler} label="Surface" unite="m²" large><input type="number" min={0} inputMode="decimal" value={draftSurface ?? ''} onChange={e => setDraftSurface(e.target.value ? parseFloat(e.target.value) : null)} placeholder="45" /></Ligne>
+                    {!isPT && <Ligne Icon={ShieldCheck} label="Numéro d’enregistrement" large rempli={!!draftNumeroEnreg.trim()}><input type="text" value={draftNumeroEnreg} onChange={e => setDraftNumeroEnreg(e.target.value)} placeholder="Délivré par ta mairie" /></Ligne>}
+                    <Etoiles label={isPT ? 'Ton classement' : 'Ton classement Atout France'} value={draftClassement} onChange={setDraftClassement} />
+                    {!isPT && <Dpe value={draftDpe} onChange={setDraftDpe} />}
+                    {isPT && <p className="fm-a">Ton numéro d&apos;Alojamento Local s&apos;écrit dans « Nom et adresse ».</p>}
                   </div>
                 }
               />
@@ -844,7 +793,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="calendriers"
                 title="Calendriers connectés"
                 subtitle="Tes réservations Airbnb, Booking et Vrbo arrivent toutes seules, les ménages se planifient"
-                icon={<LinkSimple size={17} weight="bold" />}
                 onSave={saveCalendriers}
                 onCancel={() => {
                   setDraftIcalAirbnb(l.ical_airbnb ?? '')
@@ -867,22 +815,17 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 }
                 view={<IcalSyncSection logementId={l.id} status={icalStatus} />}
                 edit={
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <div style={s.editGrid2}>
-                      <Field label="Airbnb"><input style={s.editInput} type="url" value={draftIcalAirbnb} onChange={e => setDraftIcalAirbnb(e.target.value)} placeholder="https://www.airbnb.fr/calendar/ical/…" /></Field>
-                      <Field label="Booking.com"><input style={s.editInput} type="url" value={draftIcalBooking} onChange={e => setDraftIcalBooking(e.target.value)} placeholder="https://admin.booking.com/…/ical.html?…" /></Field>
-                      <Field label="Vrbo / Abritel"><input style={s.editInput} type="url" value={draftIcalVrbo} onChange={e => setDraftIcalVrbo(e.target.value)} placeholder="https://www.vrbo.com/icalendar/…" /></Field>
-                      <Field label="Autre (site, logiciel…)"><input style={s.editInput} type="url" value={draftIcalAutre} onChange={e => setDraftIcalAutre(e.target.value)} placeholder="https://…" /></Field>
+                    <div className="fm">
+                      <Ligne logo={{ lettre: 'A', couleur: SOURCE_FG.airbnb }} label="Lien Airbnb" large rempli={/^https?:\/\//.test(draftIcalAirbnb.trim())}><input type="url" value={draftIcalAirbnb} onChange={e => setDraftIcalAirbnb(e.target.value)} placeholder="https://www.airbnb.fr/calendar/ical/…" /></Ligne>
+                      <Ligne logo={{ lettre: 'B', couleur: SOURCE_FG.booking }} label="Lien Booking.com" large rempli={/^https?:\/\//.test(draftIcalBooking.trim())}><input type="url" value={draftIcalBooking} onChange={e => setDraftIcalBooking(e.target.value)} placeholder="https://admin.booking.com/…" /></Ligne>
+                      <div className="w mf-wr" style={{ gap: '4px 18px' }}>
+                        <span className="fm-a"><strong>Airbnb</strong> : Calendrier, ton annonce, Disponibilités, Synchroniser les calendriers, Exporter le calendrier. <strong>Booking.com</strong> : extranet, Tarifs et disponibilités, Synchroniser les calendriers, Exporter. <Link href="/dashboard/aide/logements-voyageurs/synchroniser-airbnb-ical">Guide pas à pas</Link></span>
+                      </div>
+                      <EnPlus t="Vrbo, Abritel ou un autre calendrier" ouvert={!!(l.ical_vrbo || l.ical_autre)}>
+                      <Ligne logo={{ lettre: 'V', couleur: SOURCE_FG.vrbo }} label="Lien Vrbo ou Abritel" large rempli={/^https?:\/\//.test(draftIcalVrbo.trim())}><input type="url" value={draftIcalVrbo} onChange={e => setDraftIcalVrbo(e.target.value)} placeholder="https://www.vrbo.com/icalendar/…" /></Ligne>
+                      <Ligne logo={{ lettre: '+', couleur: SOURCE_FG.autre }} label="Autre lien (site, logiciel)" large rempli={/^https?:\/\//.test(draftIcalAutre.trim())}><input type="url" value={draftIcalAutre} onChange={e => setDraftIcalAutre(e.target.value)} placeholder="https://…" /></Ligne>
+                      </EnPlus>
                     </div>
-                    <div style={s.tip}>
-                      <Info size={15} weight="fill" style={{ flexShrink: 0, marginTop: '1px' }} />
-                      <span>
-                        <strong>Airbnb</strong> : Calendrier, ton annonce, Disponibilités, Synchroniser les calendriers, Exporter le calendrier.{' '}
-                        <strong>Booking.com</strong> : extranet, Tarifs et disponibilités, Synchroniser les calendriers, Exporter.{' '}
-                        <Link href="/dashboard/aide/logements-voyageurs/synchroniser-airbnb-ical" style={{ color: 'var(--accent-text)', fontWeight: 600 }}>Guide pas à pas</Link>
-                      </span>
-                    </div>
-                  </div>
                 }
               />
 
@@ -895,7 +838,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="accueil"
                 title="Arrivée des voyageurs"
                 subtitle="Horaires, Wi-Fi et code, repris dans tes messages"
-                icon={<Key size={17} weight="fill" />}
                 onSave={saveInfosPratiques}
                 onCancel={() => { setDraftHeureArrivee(l.heure_arrivee ?? ''); setDraftHeureDepart(l.heure_depart ?? ''); setDraftWifiNom(l.wifi_nom ?? ''); setDraftWifiMdp(l.wifi_mdp ?? ''); setDraftCodeAcces(l.code_acces ?? '') }}
                 hasValue={!!(l.heure_arrivee || l.heure_depart || l.code_acces || l.wifi_nom)}
@@ -943,12 +885,16 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Heure d'arrivée"><input style={s.editInput} type="time" value={draftHeureArrivee} onChange={e => setDraftHeureArrivee(e.target.value)} /></Field>
-                    <Field label="Heure de départ"><input style={s.editInput} type="time" value={draftHeureDepart} onChange={e => setDraftHeureDepart(e.target.value)} /></Field>
-                    <Field label="Nom du Wi-Fi"><input style={s.editInput} type="text" value={draftWifiNom} onChange={e => setDraftWifiNom(e.target.value)} placeholder="MaBox-5G" /></Field>
-                    <Field label="Mot de passe Wi-Fi"><input style={s.editInput} type="text" value={draftWifiMdp} onChange={e => setDraftWifiMdp(e.target.value)} /></Field>
-                    <Field label="Code d'accès (boîte à clés, porte)" wide><input style={s.editInput} type="text" value={draftCodeAcces} onChange={e => setDraftCodeAcces(e.target.value)} placeholder="1234A" /></Field>
+                  <div>
+                    <div className="fm k">
+                      <label className="fm-m"><span className="n">Arrivée dès</span><input type="time" value={draftHeureArrivee} onChange={e => setDraftHeureArrivee(e.target.value)} /></label>
+                      <label className="fm-m"><span className="n">Départ avant</span><input type="time" value={draftHeureDepart} onChange={e => setDraftHeureDepart(e.target.value)} /></label>
+                    </div>
+                    <div className="fm" style={{ marginTop: 8 }}>
+                      <Ligne Icon={WifiHigh} label="Nom du Wi-Fi"><input type="text" value={draftWifiNom} onChange={e => setDraftWifiNom(e.target.value)} placeholder="MaBox-5G" /></Ligne>
+                      <Ligne Icon={Key} label="Mot de passe du Wi-Fi"><input type="text" value={draftWifiMdp} onChange={e => setDraftWifiMdp(e.target.value)} placeholder="À recopier tel quel" /></Ligne>
+                      <Ligne Icon={Door} label="Code d’entrée (boîte à clés, porte)" large><input type="text" value={draftCodeAcces} onChange={e => setDraftCodeAcces(e.target.value)} placeholder="1234A" /></Ligne>
+                    </div>
                   </div>
                 }
               />
@@ -962,7 +908,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="equipements"
                 title="Équipements et règles"
                 subtitle="Ce que trouvent tes voyageurs, animaux et tabac compris"
-                icon={<Sparkle size={17} weight="fill" />}
                 onSave={saveEquipements}
                 onCancel={() => { setDraftEquipements(l.equipements ?? []); setDraftAnimaux(l.animaux_acceptes ?? false); setDraftFumeur(l.fumeur_accepte ?? false) }}
                 hasValue={!!(l.equipements && l.equipements.length > 0) || l.animaux_acceptes || l.fumeur_accepte}
@@ -979,35 +924,20 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <div style={s.equipGrid}>
+                  <div className="fm">
+                    <div className="fm-i w" role="group" aria-label="Équipements">
                       {Object.entries(EQUIPEMENT_LABELS).map(([slug, { label, Icon }]) => {
                         const on = draftEquipements.includes(slug)
                         return (
-                          <button
-                            key={slug}
-                            type="button"
-                            aria-pressed={on}
-                            onClick={() => setDraftEquipements(prev => on ? prev.filter(e => e !== slug) : [...prev, slug])}
-                            style={{ ...s.equipTile, ...s.equipToggle, ...(on ? s.equipToggleOn : {}) }}
-                          >
-                            <Icon size={20} weight={on ? 'fill' : 'duotone'} />{label}
-                            {on && <Check size={12} weight="bold" style={{ position: 'absolute', top: '7px', right: '8px' }} />}
+                          <button key={slug} type="button" aria-pressed={on} className={on ? 'on' : ''} onClick={() => setDraftEquipements(prev => on ? prev.filter(e => e !== slug) : [...prev, slug])}>
+                            <Icon size={24} weight={on ? 'fill' : 'regular'} />{label}
                           </button>
                         )
                       })}
                     </div>
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                      {([
-                        { on: draftAnimaux, set: setDraftAnimaux, Icon: PawPrint, label: 'Animaux acceptés' },
-                        { on: draftFumeur, set: setDraftFumeur, Icon: Cigarette, label: 'Fumeur autorisé' },
-                      ]).map(t => (
-                        <button key={t.label} type="button" aria-pressed={t.on} onClick={() => t.set(!t.on)} style={{ ...s.toggleChip, ...(t.on ? s.toggleChipOn : {}) }}>
-                          <t.Icon size={15} weight={t.on ? 'fill' : 'duotone'} /> {t.label}
-                          <span style={{ ...s.switch, ...(t.on ? s.switchOn : {}) }}><span style={{ ...s.switchDot, ...(t.on ? s.switchDotOn : {}) }} /></span>
-                        </button>
-                      ))}
-                    </div>
+                    <h3>Tes règles</h3>
+                    <Interrupteur Icon={PawPrint} t="Animaux acceptés" on={draftAnimaux} onChange={setDraftAnimaux} />
+                    <Interrupteur Icon={Cigarette} t="On peut fumer" on={draftFumeur} onChange={setDraftFumeur} />
                   </div>
                 }
               />
@@ -1021,7 +951,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="description"
                 title="Description"
                 subtitle="Présentation du logement, reprise dans le contrat (en français, portugais ou anglais)"
-                icon={<FileText size={17} weight="fill" />}
                 onSave={saveDescription}
                 onCancel={() => { setDraftDescription(l.description ?? ''); setDraftDescriptionPt(l.description_pt ?? ''); setDraftDescriptionEn(l.description_en ?? '') }}
                 hasValue={!!l.description}
@@ -1052,7 +981,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="contacts"
                 title="Contacts utiles"
                 subtitle="Ménage et urgence, à portée de main"
-                icon={<Phone size={17} weight="fill" />}
                 onSave={saveContacts}
                 onCancel={() => { setDraftUrgenceNom(l.contact_urgence_nom ?? ''); setDraftUrgenceTel(l.contact_urgence_tel ?? ''); setDraftMenageNom(l.contact_menage_nom ?? ''); setDraftMenageTel(l.contact_menage_tel ?? '') }}
                 hasValue={!!(l.contact_urgence_nom || l.contact_menage_nom || l.telephone)}
@@ -1074,11 +1002,13 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Ménage : nom"><input style={s.editInput} type="text" value={draftMenageNom} onChange={e => setDraftMenageNom(e.target.value)} placeholder="Personne ou société" /></Field>
-                    <Field label="Ménage : téléphone"><input style={s.editInput} type="tel" value={draftMenageTel} onChange={e => setDraftMenageTel(e.target.value)} placeholder="06 00 00 00 00" /></Field>
-                    <Field label="Urgence : nom"><input style={s.editInput} type="text" value={draftUrgenceNom} onChange={e => setDraftUrgenceNom(e.target.value)} placeholder="Voisin, artisan…" /></Field>
-                    <Field label="Urgence : téléphone"><input style={s.editInput} type="tel" value={draftUrgenceTel} onChange={e => setDraftUrgenceTel(e.target.value)} placeholder="06 00 00 00 00" /></Field>
+                  <div className="fm">
+                    <h3>Pour le ménage</h3>
+                    <Ligne Icon={Broom} label="Nom"><input type="text" value={draftMenageNom} onChange={e => setDraftMenageNom(e.target.value)} placeholder="Personne ou société" /></Ligne>
+                    <Ligne Icon={Phone} label="Téléphone"><input type="tel" value={draftMenageTel} onChange={e => setDraftMenageTel(e.target.value)} placeholder="06 00 00 00 00" /></Ligne>
+                    <h3>En cas d&apos;urgence</h3>
+                    <Ligne Icon={Warning} label="Nom"><input type="text" value={draftUrgenceNom} onChange={e => setDraftUrgenceNom(e.target.value)} placeholder="Voisin, artisan…" /></Ligne>
+                    <Ligne Icon={Phone} label="Téléphone"><input type="tel" value={draftUrgenceTel} onChange={e => setDraftUrgenceTel(e.target.value)} placeholder="06 00 00 00 00" /></Ligne>
                   </div>
                 }
               />
@@ -1092,7 +1022,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="tarifs"
                 title="Tarifs"
                 subtitle="Prix de base repris dans tes contrats et tes calculs"
-                icon={<Tag size={17} weight="fill" />}
                 onSave={saveTarifs}
                 onCancel={() => { setDraftTarifNuit(l.tarif_nuitee_moyen); setDraftFraisMenage(l.frais_menage); setDraftCaution(l.caution); setDraftMethodesPaiement(l.methodes_paiement ?? '') }}
                 hasValue={!!(l.tarif_nuitee_moyen || l.frais_menage || l.caution || l.methodes_paiement)}
@@ -1128,11 +1057,11 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Nuitée moyenne (€)"><input style={s.editInput} type="number" min={0} value={draftTarifNuit ?? ''} onChange={e => setDraftTarifNuit(e.target.value ? parseFloat(e.target.value) : null)} /></Field>
-                    <Field label="Frais de ménage (€)"><input style={s.editInput} type="number" min={0} value={draftFraisMenage ?? ''} onChange={e => setDraftFraisMenage(e.target.value ? parseFloat(e.target.value) : null)} /></Field>
-                    <Field label="Caution (€)"><input style={s.editInput} type="number" min={0} value={draftCaution ?? ''} onChange={e => setDraftCaution(e.target.value ? parseFloat(e.target.value) : null)} /></Field>
-                    <Field label="Paiements acceptés"><input style={s.editInput} type="text" value={draftMethodesPaiement} onChange={e => setDraftMethodesPaiement(e.target.value)} placeholder="Virement, carte, espèces" /></Field>
+                  <div className="fm">
+                    <Grand label="Une nuit, en moyenne" value={draftTarifNuit} onChange={setDraftTarifNuit} large xl />
+                    <Grand label="Frais de ménage" value={draftFraisMenage} onChange={setDraftFraisMenage} />
+                    <Grand label="Caution" value={draftCaution} onChange={setDraftCaution} />
+                    <Moyens label="Comment on peut te payer" value={draftMethodesPaiement} onChange={setDraftMethodesPaiement} connus={['Virement', 'Carte', 'Espèces', 'Chèque']} />
                   </div>
                 }
               />
@@ -1147,7 +1076,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   id="annulation"
                   title="Conditions d'annulation"
                   subtitle="Article du contrat"
-                  icon={<Scroll size={17} weight="fill" />}
                   onSave={saveConditions}
                   onCancel={() => { setDraftConditions(l.conditions_annulation ?? ''); setDraftConditionsPt(l.conditions_annulation_pt ?? ''); setDraftConditionsEn(l.conditions_annulation_en ?? '') }}
                   hasValue={!!l.conditions_annulation}
@@ -1171,7 +1099,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   id="reglement"
                   title="Règlement intérieur"
                   subtitle="Les règles de la maison, dans le contrat"
-                  icon={<ListChecks size={17} weight="bold" />}
                   onSave={saveReglement}
                   onCancel={() => { setDraftReglement(l.reglement_interieur ?? ''); setDraftReglementPt(l.reglement_interieur_pt ?? ''); setDraftReglementEn(l.reglement_interieur_en ?? '') }}
                   hasValue={!!l.reglement_interieur}
@@ -1202,7 +1129,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="contrat"
                 title="Contrat"
                 subtitle="Tes règles, reprises dans chaque contrat de ce logement"
-                icon={<FileText size={17} weight="fill" />}
                 onSave={saveContrat}
                 onCancel={resetContrat}
                 hasValue
@@ -1248,46 +1174,29 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                    <div style={s.editGrid2}>
-                      {(l.pays ?? 'FR') === 'FR' && (
-                        <Field label="Sommes versées à la réservation">
-                          <select style={s.editInput} value={draftRegime} onChange={e => setDraftRegime(e.target.value === 'acompte' ? 'acompte' : 'arrhes')}>
-                            <option value="arrhes">Arrhes (conseillé) : le voyageur qui annule les perd, tu rends le double si tu annules</option>
-                            <option value="acompte">Acompte : réservation ferme, le voyageur reste redevable du prix</option>
-                          </select>
-                        </Field>
-                      )}
-                      <Field label="Caution rendue au plus tard (jours après le départ)">
-                        <input style={s.editInput} type="number" min={1} max={60} value={draftDelaiCaution} onChange={e => setDraftDelaiCaution(Math.max(1, Math.min(60, parseInt(e.target.value) || 7)))} />
-                      </Field>
-                      <Field label="Charges (eau, électricité, chauffage, internet)">
-                        <select style={s.editInput} value={draftCharges ? 'oui' : 'non'} onChange={e => setDraftCharges(e.target.value === 'oui')}>
-                          <option value="oui">Comprises dans le prix</option>
-                          <option value="non">En plus du prix</option>
-                        </select>
-                      </Field>
-                      <Field label="Arrivée des voyageurs">
-                        <select style={s.editInput} value={draftAutonome ? 'autonome' : 'piece'} onChange={e => setDraftAutonome(e.target.value === 'autonome')}>
-                          <option value="piece">Le voyageur montre une pièce d&apos;identité à l&apos;arrivée</option>
-                          <option value="autonome">Arrivée autonome : pas de pièce d&apos;identité demandée sur place</option>
-                        </select>
-                      </Field>
-                      <Field label="Échéance du solde (après l'acompte ou les arrhes)">
-                        <select style={s.editInput} value={draftSolde} onChange={e => setDraftSolde(soldeDelai(e.target.value))}>
-                          {SOLDE_DELAIS.map(h => <option key={h} value={h}>{soldeDelaiLabel(h)}</option>)}
-                        </select>
-                      </Field>
-                    </div>
-                    <div>
-                      <span style={{ ...s.tileLabel, display: 'block', marginBottom: '6px' }}>Clauses particulières</span>
+                  <div className="fm">
+                    {(l.pays ?? 'FR') === 'FR' && (
+                      <Cartes label="La somme versée à la réservation" value={draftRegime} onChange={setDraftRegime} choix={[
+                        { v: 'arrhes', t: 'Des arrhes', s: 'Conseillé. Le voyageur qui annule les perd, tu rends le double si c’est toi.' },
+                        { v: 'acompte', t: 'Un acompte', s: 'Réservation ferme : le voyageur doit payer le prix, même s’il annule.' },
+                      ]} />
+                    )}
+                    <Cartes label="Eau, électricité, chauffage, internet" value={draftCharges ? 'oui' : 'non'} onChange={v => setDraftCharges(v === 'oui')} choix={[{ v: 'oui', t: 'Compris dans le prix' }, { v: 'non', t: 'En plus du prix' }]} />
+                    <Cartes label="L’arrivée des voyageurs" value={draftAutonome ? 'autonome' : 'piece'} onChange={v => setDraftAutonome(v === 'autonome')} choix={[
+                      { v: 'piece', t: 'Tu les accueilles', s: 'Ils montrent une pièce d’identité.' },
+                      { v: 'autonome', t: 'Arrivée autonome', s: 'Pas de pièce d’identité demandée sur place.' },
+                    ]} />
+                    <Pastilles label="Le reste est à payer" value={draftSolde} onChange={v => setDraftSolde(soldeDelai(v))} choix={SOLDE_DELAIS.map(h => ({ v: h as number, t: h ? soldeDelaiLabel(h).replace(' avant l\'arrivée', ' avant') : 'À l’arrivée' }))} />
+                    <div className="fm-q"><span className="n">La caution est rendue au plus tard</span><Compteur label="Jours après le départ" value={draftDelaiCaution} min={1} max={60} onChange={n => setDraftDelaiCaution(n ?? 7)} /></div>
+                    <h3>Tes clauses à toi</h3>
+                    <div className="w">
                       <LangTextarea
                         fr={draftClauses} pt={draftClausesPt} en={draftClausesEn}
                         onChangeFr={setDraftClauses} onChangePt={setDraftClausesPt} onChangeEn={setDraftClausesEn}
                         placeholder={'Ex. : linge de lit et serviettes fournis.\nAccès à la piscine de 9 h à 20 h.\nBois de chauffage en supplément : 15 € le stère.'}
                       />
-                      <p style={{ ...s.emptyHint, marginTop: '6px' }}>Une clause ne peut pas retirer au voyageur un droit que la loi lui donne.</p>
                     </div>
+                    <p className="fm-a">Une clause ne peut pas retirer au voyageur un droit que la loi lui donne.</p>
                   </div>
                 }
               />
@@ -1301,7 +1210,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="annonces"
                 title="Annonces en ligne"
                 subtitle="Tes pages Airbnb, Booking, Google et ton site, utilisées par les outils de visibilité"
-                icon={<Globe size={17} weight="fill" />}
                 onSave={saveLiens}
                 onCancel={() => { setDraftLienAirbnb(l.lien_airbnb ?? ''); setDraftLienBooking(l.lien_booking ?? ''); setDraftLienGmb(l.lien_gmb ?? ''); setDraftLienSiteDirect(l.lien_site_direct ?? ''); setDraftLienDriing(l.lien_driing ?? '') }}
                 hasValue={annonces.length > 0}
@@ -1321,12 +1229,12 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid2}>
-                    <Field label="Airbnb"><input style={s.editInput} type="url" value={draftLienAirbnb} onChange={e => setDraftLienAirbnb(e.target.value)} placeholder="https://www.airbnb.fr/rooms/…" /></Field>
-                    <Field label="Booking.com"><input style={s.editInput} type="url" value={draftLienBooking} onChange={e => setDraftLienBooking(e.target.value)} placeholder="https://www.booking.com/…" /></Field>
-                    <Field label="Fiche Google"><input style={s.editInput} type="url" value={draftLienGmb} onChange={e => setDraftLienGmb(e.target.value)} placeholder="https://maps.google.com/…" /></Field>
-                    <Field label="Driing"><input style={s.editInput} type="url" value={draftLienDriing} onChange={e => setDraftLienDriing(e.target.value)} placeholder="https://driing.co/…" /></Field>
-                    <Field label="Site de réservation directe" wide><input style={s.editInput} type="url" value={draftLienSiteDirect} onChange={e => setDraftLienSiteDirect(e.target.value)} placeholder="https://…" /></Field>
+                  <div className="fm">
+                      <Ligne logo={{ lettre: 'A', couleur: SOURCE_FG.airbnb }} label="Airbnb" large rempli={/^https?:\/\//.test(draftLienAirbnb.trim())}><input type="url" value={draftLienAirbnb} onChange={e => setDraftLienAirbnb(e.target.value)} placeholder="https://www.airbnb.fr/rooms/…" /></Ligne>
+                      <Ligne logo={{ lettre: 'B', couleur: SOURCE_FG.booking }} label="Booking.com" large rempli={/^https?:\/\//.test(draftLienBooking.trim())}><input type="url" value={draftLienBooking} onChange={e => setDraftLienBooking(e.target.value)} placeholder="https://www.booking.com/…" /></Ligne>
+                      <Ligne logo={{ lettre: 'D', couleur: 'var(--accent-text)' }} label="Driing" large rempli={/^https?:\/\//.test(draftLienDriing.trim())}><input type="url" value={draftLienDriing} onChange={e => setDraftLienDriing(e.target.value)} placeholder="https://driing.co/…" /></Ligne>
+                      <Ligne logo={{ lettre: 'G', couleur: 'var(--mf-amb)' }} label="Fiche Google" large rempli={/^https?:\/\//.test(draftLienGmb.trim())}><input type="url" value={draftLienGmb} onChange={e => setDraftLienGmb(e.target.value)} placeholder="https://maps.google.com/…" /></Ligne>
+                      <Ligne logo={{ lettre: '+', couleur: 'var(--accent-text)' }} label="Ton site" large rempli={/^https?:\/\//.test(draftLienSiteDirect.trim())}><input type="url" value={draftLienSiteDirect} onChange={e => setDraftLienSiteDirect(e.target.value)} placeholder="https://…" /></Ligne>
                   </div>
                 }
               />
@@ -1348,7 +1256,6 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                 id="proprietaire"
                 title="Propriétaire"
                 subtitle="Si les contrats sont à un autre nom que le tien"
-                icon={<Handshake size={17} weight="fill" />}
                 onSave={saveProprietaire}
                 onCancel={() => { setDraftPropNom(l.proprietaire_nom ?? ''); setDraftPropEmail(l.proprietaire_email ?? ''); setDraftPropTel(l.proprietaire_telephone ?? ''); setDraftHonoraires(l.honoraires_pct); setDraftIban(l.iban ?? ''); setDraftBic(l.bic ?? '') }}
                 hasValue={!!(l.proprietaire_nom || l.proprietaire_email || l.proprietaire_telephone || l.honoraires_pct != null || l.iban)}
@@ -1365,16 +1272,16 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
                 edit={
-                  <div style={s.editGrid}>
-                    <Field label="Nom du propriétaire" wide><ProprietaireInput style={s.editInput} value={draftPropNom} onChange={setDraftPropNom} onKnown={p => { if (!draftPropEmail) setDraftPropEmail(p.email); if (!draftPropTel) setDraftPropTel(p.tel) }} /></Field>
-                    <Field label="E-mail"><input style={s.editInput} type="email" value={draftPropEmail} onChange={e => setDraftPropEmail(e.target.value)} /></Field>
-                    <Field label="Téléphone"><input style={s.editInput} type="tel" value={draftPropTel} onChange={e => setDraftPropTel(e.target.value)} /></Field>
-                    {gere && <Field label="Honoraires (%)"><input style={s.editInput} type="number" min={0} max={100} value={draftHonoraires ?? ''} onChange={e => setDraftHonoraires(e.target.value ? parseFloat(e.target.value) : null)} placeholder="20" /></Field>}
-                    <Field label="BIC"><input style={{ ...s.editInput, fontFamily: 'monospace' }} type="text" value={draftBic} onChange={e => setDraftBic(e.target.value)} /></Field>
-                    <Field label="IBAN du propriétaire" wide><input style={{ ...s.editInput, fontFamily: 'monospace' }} type="text" value={draftIban} onChange={e => setDraftIban(e.target.value)} placeholder="FR76 …" /></Field>
-                    <p style={{ ...s.hintText, gridColumn: '1 / -1' }}>
-                      Si tu le renseignes, c&apos;est cet IBAN qui s&apos;affiche au locataire pour le virement (pas le tien) : l&apos;argent va directement au propriétaire.
-                    </p>
+                  <div className="fm">
+                    <Ligne Icon={User} label="Nom du propriétaire" large><ProprietaireInput value={draftPropNom} onChange={setDraftPropNom} onKnown={p => { if (!draftPropEmail) setDraftPropEmail(p.email); if (!draftPropTel) setDraftPropTel(p.tel) }} /></Ligne>
+                    <Ligne Icon={EnvelopeSimple} label="E-mail"><input type="email" value={draftPropEmail} onChange={e => setDraftPropEmail(e.target.value)} placeholder="Facultatif" /></Ligne>
+                    <Ligne Icon={Phone} label="Téléphone"><input type="tel" value={draftPropTel} onChange={e => setDraftPropTel(e.target.value)} placeholder="Facultatif" /></Ligne>
+                    {gere && <Ligne Icon={Handshake} label="Tes honoraires" unite="%" large><input type="number" inputMode="decimal" min={0} max={100} step="any" value={draftHonoraires ?? ''} onChange={e => setDraftHonoraires(e.target.value ? parseFloat(e.target.value) : null)} placeholder="20" /></Ligne>}
+                    <EnPlus t="Le voyageur paie sur le compte du propriétaire" ouvert={!!(l.iban || l.bic)}>
+                      <Ligne Icon={Bank} label="IBAN du propriétaire" large><input type="text" value={draftIban} onChange={e => setDraftIban(e.target.value)} placeholder="FR76 …" /></Ligne>
+                      <Ligne label="BIC" large><input type="text" value={draftBic} onChange={e => setDraftBic(e.target.value)} placeholder="Facultatif" /></Ligne>
+                      <p className="fm-a">Cet IBAN remplace le tien pour les virements : l&apos;argent va directement au propriétaire.</p>
+                    </EnPlus>
                   </div>
                 }
               />
@@ -1601,17 +1508,6 @@ const s: Record<string, React.CSSProperties> = {
     borderRadius: '13px', background: 'var(--bg)', border: '1px solid var(--border)', fontSize: '12.5px', fontWeight: 600, color: 'var(--text)',
   },
   equipOff: { color: 'var(--text-3)', border: '1px dashed var(--border)' },
-  equipToggle: { cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left', color: 'var(--text-2)' },
-  equipToggleOn: { background: 'var(--accent-bg)', border: '1px solid var(--accent-text)', color: 'var(--accent-text)' },
-  toggleChip: {
-    display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 10px 8px 12px', borderRadius: '12px', cursor: 'pointer', fontFamily: 'inherit',
-    background: 'var(--bg)', border: '1px solid var(--border)', fontSize: '13px', fontWeight: 600, color: 'var(--text-2)',
-  },
-  toggleChipOn: { background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', color: 'var(--accent-text)' },
-  switch: { width: '30px', height: '18px', borderRadius: '999px', background: 'var(--border)', position: 'relative', flexShrink: 0, transition: 'background .15s' },
-  switchOn: { background: 'var(--accent-text)' },
-  switchDot: { position: 'absolute', top: '2px', left: '2px', width: '14px', height: '14px', borderRadius: '50%', background: '#fff', transition: 'left .15s' },
-  switchDotOn: { left: '14px' },
 
   // Arrivée
   timeRow: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
@@ -1648,20 +1544,6 @@ const s: Record<string, React.CSSProperties> = {
   annonceLogo: { width: '32px', height: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: '17px', fontWeight: 600, flexShrink: 0 },
 
   // Édition
-  editGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: '12px' },
-  editGrid2: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '12px' },
-  editLabel: { display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--text-2)', minWidth: 0 },
-  editInput: {
-    width: '100%', padding: '9px 11px', fontSize: '14px', background: 'var(--bg)', color: 'var(--text)',
-    border: '1px solid var(--border)', borderRadius: '10px', fontFamily: 'inherit', boxSizing: 'border-box',
-  },
-  editTextarea: {
-    width: '100%', padding: '11px 13px', fontSize: '14px', lineHeight: 1.55, background: 'var(--bg)', color: 'var(--text)',
-    border: '1px solid var(--border)', borderRadius: '10px', fontFamily: 'inherit', boxSizing: 'border-box', resize: 'vertical', minHeight: '120px',
-  },
-  langTab: { padding: '5px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', border: '1px solid var(--border)' },
-  tip: { display: 'flex', gap: '8px', padding: '10px 12px', borderRadius: '12px', background: 'var(--accent-bg)', color: 'var(--text-2)', fontSize: '12.5px', lineHeight: 1.55 },
-  hintText: { fontSize: '12px', color: 'var(--text-3)', margin: 0, lineHeight: 1.5 },
   emptyHint: { fontSize: '13px', color: 'var(--text-3)', margin: 0, lineHeight: 1.55 },
   descText: { fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.65, margin: 0 },
 }

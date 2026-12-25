@@ -2,9 +2,10 @@
 import type { ReactNode } from 'react'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { MF_CSS } from './mf-css'
+import { FORM_CSS } from './form-css'
 
 export function MfPage({ children }: { children: ReactNode }) {
-  return <div className="mf"><InlineStyle css={MF_CSS} />{children}</div>
+  return <div className="mf"><InlineStyle css={MF_CSS + FORM_CSS} />{children}</div>
 }
 
 export function Tete({ t, children }: { t: ReactNode; children?: ReactNode }) {
