@@ -11,6 +11,7 @@ const HUBS: Array<{ prefix: string; titre: string; exact?: boolean }> = [
   { prefix: '/dashboard/entre-hotes', titre: 'Entre hôtes' },
   { prefix: '/dashboard/actualites', titre: "S'informer" },
   { prefix: '/dashboard/apprendre/guide', titre: "S'informer" },
+  { prefix: '/dashboard/investir', titre: 'Mon achat', exact: true },
   // Une formation ouverte n'a pas d'onglets, seulement la bibliothèque
   { prefix: '/dashboard/formations', titre: 'Formations', exact: true },
   { prefix: '/dashboard/gabarits', titre: 'Mes messages', exact: true },

@@ -130,10 +130,17 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Notes déta
 - **DA 28/09/2026** : pages catégorie, article et recherche passées au `HubHero` comme l'accueil de l'aide (catégorie : contact direct à droite + recherche, articles sur 2 colonnes ; article : thème en eyebrow, durée de lecture et date de mise à jour `updatedAt` ; recherche : raccourcis vers les thèmes).
 - **Quand une fonction change, mettre à jour l'article concerné** (ex. libellés de boutons, formules, règles de caution).
 
-## Espace investisseur (DA 28/09/2026)
+## Espace investisseur : « Mon achat » (refonte du 25/12/2026)
 
-- `/dashboard/investir` (`InvestirView.tsx`) : `HubHero` « Analyse un bien avant de l'acheter » (3 étapes Estime / Compare / Présente, bouton Estimer un bien) avec à droite « Mes projets » (nombre, villes étudiées, meilleure rentabilité nette) ; 3 cartes outils (vert, ambre, brun), projets en cartes, bloc « Tu as acheté un bien ? » vers l'espace hôte. Pleine largeur (avant : `maxWidth: 1600`).
-- Estimateur, comparateur et simulateurs de l'espace ont chacun leur `HubHero` ; `EstimateurRevenus` et `CompareurMesVilles` (`SimulateursUI.tsx`, partagés avec l'espace hôte) prennent `hideHeader` pour ne pas répéter le titre. Comparateur : pastilles des villes et meilleure valeur aux couleurs de la marque, étoile au lieu de l'emoji trophée, plus de tirets cadratins dans les listes (« Autre ville (moyenne du pays) »). Confirmation de suppression d'un projet par `useConfirm`.
+- **`/dashboard/investir`** (`MonAchat.tsx`, `Fenetres.tsx`, `achat-css.ts`) : quatre onglets sur une seule page (`?onglet=`), Projet (verdict du bien visé), Budget, Biens (comparaison et quatre points avant une offre), Revenus (12 mois, hypothèses, ce qu'il reste, plan B longue durée, autres villes). Maquette : https://claude.ai/artifact/9tpx62yJ6FJt2vQ3nXvqJs. `estimateur`, `comparateur` et la fiche PDF restent au menu, avec les repères 2024 (chiffres parfois différents de « Mon achat »).
+- **Jason a refusé** tout dessin ou icône de maison ou d'immeuble pour les biens (« très très moche ») : prix, mensualité, effort et jauge à la place.
+- **Mots interdits** : éligible, accordé, score, dossier validé, meilleur taux. Toujours « estimation », « la banque décide ».
+- **Calculs** : `lib/investor/calcul.ts` (pur, testé). Scénarios de nuits : prudent = médiane, moyen = moyenne, bon = 3e quartile. Prix à la nuit ménage compris, donc ménage retiré. Charges absentes : le dire, ne rien inventer.
+- **Marché** : `lib/investor/marche.ts` (serveur seulement) lit `lib/investor/data/*.json`, fabriqués par `scripts/build-marche-investisseur.py` (sources, licences et adresses dans son en-tête ; à relancer une fois par an). Loyers : 34 900 communes ; prix au m² des appartements : 4 236 ; prix à la nuit relevé : 18 villes (Inside Airbnb, Observatoire Olympe) ; sinon repère 2024 pour les grandes villes (`REPERES_2024` par code INSEE, jamais par nom) ; sinon l'app demande le prix de cinq annonces. AirDNA et Airbtics ne sont **pas** repris : leurs conditions demandent un accord écrit.
+- **Données** : migration 243, `investor_situation` (RLS, jamais lue par l'admin, effacée après 12 mois sans visite par la tâche `purge-investisseur`) et colonnes ajoutées à `investor_projects`. Aucune pièce stockée, bouton « Tout effacer ». Pas de rappel par e-mail avant l'effacement : à décider par Jason.
+- **Passage en hôte** : `devenirLogement` crée le logement, relie `logement_id` et efface la situation sauf choix contraire. La mensualité est à noter à la main dans Mes finances.
+- **Piège** : changer l'adresse avec `window.history.replaceState` pendant une action serveur annule son rafraîchissement (Next 14) ; `aller()` appelle la méthode d'origine du navigateur.
+- **Lot 2 (pas commencé, après l'avis d'un avocat)** : dossier pour la banque, PDF, suivi des demandes de prêt.
 
 ## Réglementation dans les estimations (investisseur + hôte)
 

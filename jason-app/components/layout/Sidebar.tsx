@@ -15,7 +15,7 @@ import {
   FacebookLogo, CaretDown, ChartBar, CalendarBlank, Heart,
   ChatsCircle, Calculator, Camera, Sparkle, Tray, AddressBook,
   CaretDoubleLeft, SidebarSimple, UserCircle, CreditCard, Question, ArrowUpRight, Star,
-  ChartLineUp, HouseLine, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
+  ChartLineUp, Compass, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
   Broom, Wrench, Check, Plus, ChatText, ArrowLeft, Receipt, Binoculars, PresentationChart,
   Handshake, Moon, Sun, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
@@ -661,7 +661,7 @@ export default function Sidebar({ initialAdminMode = false, initialCollapsed = f
             <div>
               {!collapsed && <div style={styles.sectionLabel}>Mon espace investisseur</div>}
               <div style={styles.navSection}>
-                <NavItem href="/dashboard/investir" label="Accueil" Icon={HouseLine} />
+                <NavItem href="/dashboard/investir" label="Mon achat" Icon={Compass} />
                 <NavItem href="/dashboard/investir/estimateur" label="Estimer un bien + PDF" Icon={ChartLineUp} />
                 <NavItem href="/dashboard/investir/comparateur" label="Comparer les villes" Icon={ChartBar} />
                 <NavItem href="/dashboard/investir/simulateurs" label="Rentabilité & fiscalité" Icon={Calculator} />
