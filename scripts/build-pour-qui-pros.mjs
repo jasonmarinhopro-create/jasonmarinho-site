@@ -11,6 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { statsDemoBloc } from './lib/stats-demo.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -43,7 +44,6 @@ const PHOTO = {
     cartes: 'Cartes de photographes dans l’annuaire (fiches fictives)',
     ville: 'Page « Photographe & vidéaste LCD à Lyon » du site',
     demande: 'Formulaire « Décris ton besoin » rempli par un hôte',
-    stats: 'Exemple de l’écran « Mes statistiques » d’un photographe (chiffres fictifs)',
   },
   vitrine: [
     ['ph-images', '6 photos en mosaïque', 'Une galerie qui s’agrandit au clic, en carrousel sur téléphone. Ta meilleure photo sert aussi de couverture.'],
@@ -71,7 +71,7 @@ const PHOTO = {
     ['Je suis vidéaste, est-ce pour moi ?', 'Oui. À l’inscription, tu choisis photographe, vidéaste ou les deux, et tes options (drone, visite 3D, vidéos courtes…). Les hôtes filtrent l’annuaire selon ce qu’ils cherchent, et ta vidéo se lit en haut de ta fiche.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des photographes et vidéastes (recherche par ville, y compris les villes que tu couvres, et filtres photo, vidéo ou drone), par la page « Photographe à » ta ville (${VILLES} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 photographes les plus proches.`],
     ['Et si je n’ai pas encore mes photos sous la main ?', 'Pas de souci : ta fiche est en ligne dès le paiement avec tes initiales, et tu ajoutes tes photos, tes formules et tes villes ensuite depuis ton espace.'],
-    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site et ton Instagram, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
+    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site et ton Instagram, les demandes reçues, les recherches Google qui t’amènent et ta place sur chacune. Un bilan arrive par e-mail le 1er de chaque mois.'],
     ['Le lien vers mon site compte-t-il pour Google ?', 'Oui : le lien de ta fiche vers ton site ou ton portfolio est un lien classique (dofollow), et ta fiche est déclarée à Google dans mon plan du site.'],
   ],
 }
@@ -101,7 +101,6 @@ const MENAGE = {
     cartes: 'Cartes d’équipes de ménage dans l’annuaire (fiches fictives)',
     ville: 'Page « Équipe de ménage LCD à Bordeaux » du site',
     demande: 'Formulaire « Décris ton besoin » rempli par un hôte',
-    stats: 'Exemple de l’écran « Mes statistiques » d’une équipe de ménage (chiffres fictifs)',
   },
   vitrine: [
     ['ph-images', '6 photos en mosaïque', 'Ton équipe au travail, des logements prêts à accueillir : une galerie qui rassure, en carrousel sur téléphone.'],
@@ -128,7 +127,7 @@ const MENAGE = {
     ['Y a-t-il une validation de mon profil ?', 'Pas de validation à attendre : ton SIRET est vérifié en direct auprès de l’INSEE. Ta fiche apparaît dans l’annuaire dès qu’elle est complète (photo, présentation, téléphone, SIRET vérifié), quelques minutes après.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire des équipes de ménage (recherche par ville, y compris les villes que tu couvres), par la page « Équipe de ménage à » ta ville (${VILLES_MENAGE} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 équipes les plus proches.`],
     ['Comment marche le planning de mes clients ?', 'L’hôte te partage un lien depuis son app. Tu le colles dans ton espace : ses ménages s’affichent d’après ses réservations, et tu les marques faits avec des photos. S’il change son lien, l’accès s’arrête tout seul.'],
-    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
+    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place sur chacune. Un bilan arrive par e-mail le 1er de chaque mois.'],
     ['Faut-il un SIRET ou une assurance ?', 'Ce n’est pas obligatoire pour créer ta fiche, mais les hôtes y sont attentifs : ton SIRET et ton assurance responsabilité civile pro s’affichent sur ta fiche si tu les renseignes.'],
   ],
 }
@@ -161,7 +160,6 @@ const DEPANNAGE = {
     cartes: 'Cartes de pros du dépannage dans l’annuaire (fiches fictives)',
     ville: 'Page « Dépannage et maintenance LCD à Nantes » du site',
     demande: 'Formulaire « Décris ton besoin » rempli par un hôte',
-    stats: 'Exemple de l’écran « Mes statistiques » d’un pro du dépannage (chiffres fictifs)',
   },
   vitrine: [
     ['ph-wrench', 'Tes spécialités en clair', 'Plomberie, électricité, chauffage, serrurerie, multiservice, montage, vitrerie, électroménager, extérieur : l’hôte voit tout de suite si tu fais ce qu’il cherche.'],
@@ -189,7 +187,7 @@ const DEPANNAGE = {
     ['Je fais un peu de tout, est-ce pour moi ?', 'Oui. Coche « Multiservice et petits travaux » en plus de tes spécialités : quand un hôte demande une spécialité que personne ne couvre près de chez lui, les multiservices passent juste après les spécialistes.'],
     ['Comment les hôtes me trouvent-ils ?', `Par l’annuaire du dépannage (recherche par ville, y compris les villes que tu couvres), par la page « Dépannage à » ta ville (${VILLES_DEP} villes ont la leur), par Google, où ta fiche est indexée, et par les demandes « Décris ton besoin », envoyées aux 3 pros les plus proches qui font la spécialité demandée.`],
     ['Les demandes précisent-elles l’urgence ?', 'Oui : l’hôte indique la spécialité, sa ville et quand il a besoin de toi (en urgence, dans la semaine, dans le mois). Tu sais tout de suite si tu peux répondre.'],
-    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place moyenne. Un bilan arrive par e-mail le 1er de chaque mois.'],
+    ['Comment savoir si ma fiche m’apporte des clients ?', 'L’espace « Mes statistiques » montre les visiteurs de ta fiche, les clics vers ton site, les demandes reçues, les recherches Google qui t’amènent et ta place sur chacune. Un bilan arrive par e-mail le 1er de chaque mois.'],
   ],
 }
 
@@ -404,7 +402,7 @@ function mockHtml(cfg) {
 function page(cfg) {
   const url = `https://guidhote.fr/pour-qui/${cfg.dir}`
   const I = n => img(cfg, n)
-  const fiche = I('fiche'), galerie = I('galerie'), formules = I('formules'), cartes = I('cartes'), ville = I('ville'), demande = I('demande'), stats = I('stats')
+  const fiche = I('fiche'), galerie = I('galerie'), formules = I('formules'), cartes = I('cartes'), ville = I('ville'), demande = I('demande')
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: cfg.title, description: cfg.desc, url, inLanguage: 'fr-FR', isPartOf: { '@type': 'WebSite', name: 'Guidhôte', url: 'https://guidhote.fr' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -552,9 +550,9 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
     <div class="sec-head">
       <span class="lbl">Mes statistiques</span>
       <h2>Tu vois ce que ta fiche <em>te rapporte</em></h2>
-      <p>Pas de promesse dans le vide : ton espace te montre jour par jour qui voit ta fiche, d’où viennent ces visiteurs, sur quelles recherches Google tu apparais et ce que t’envoie la page de ta ville. Un bilan arrive par e-mail le 1er de chaque mois.</p>
+      <p>Pas de promesse dans le vide : ton espace te montre le chemin de l’hôte, de Google jusqu’à son message. Touche une étape pour voir le détail.</p>
     </div>
-    <div class="wide">${shot(stats.src, cfg.alts.stats, stats.w, stats.h)}<p class="cap" style="text-align:center">L’écran « Mes statistiques » de ton espace, avec des chiffres fictifs. Les vrais chiffres du site : <a href="/chiffres" style="color:var(--g);font-weight:600">la visibilité en chiffres</a>.</p></div>
+    ${statsDemoBloc(cfg.key)}<p class="cap" style="text-align:center">Un exemple, avec des chiffres fictifs. Les vrais chiffres du site : <a href="/chiffres" style="color:var(--g);font-weight:600">la visibilité en chiffres</a>.</p>
   </div>
 </section>
 

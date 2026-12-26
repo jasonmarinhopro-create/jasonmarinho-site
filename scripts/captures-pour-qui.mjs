@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Captures d'écran des pages « Pour qui » photographes et ménage
 // (13/10/2026, Jason : « ajoute des captures d'écran pour bien vendre »).
-// Tout vient de pages fictives du site : fiches d'exemple, exemple de
-// « Mes statistiques », pages de ville, formulaire « Trouver un pro », et une
+// Tout vient de pages fictives du site : fiches d'exemple, pages de ville, formulaire « Trouver un pro », et une
 // grille de cartes d'annuaire composée avec des fiches fictives.
 // Pas lancé au build : à relancer à la main si ces pages changent.
 //   python3 -m http.server 8765   (à la racine du dépôt)
@@ -123,7 +122,6 @@ for (const metier of Object.keys(CONF).filter(m => !ONLY || m === ONLY)) {
     await shot({ url: `/annuaires/${dir}/exemple-fiche`, name: `${k}-fiche`, selectors: ['.demo-banner', '.fx-top'], pad: 0 })
     await shot({ url: `/annuaires/${dir}/exemple-fiche`, name: `${k}-galerie`, selectors: ['.vt-gal, #photos, section:has(> h2:text("Photos"))'], pad: 8, width: 1200 })
     await shot({ url: `/annuaires/${dir}/exemple-fiche`, name: `${k}-formules`, selectors: CONF[metier].formules, pad: 8, width: 1200 })
-    await shot({ url: `/annuaires/${dir}/exemple-fiche`, name: `${k}-stats`, selectors: ['.sd-app'], pad: 0, width: 1400 })
     await shot({ url: `/_scene-cartes-${metier}.html`, name: `${k}-cartes`, selectors: ['#scene'], pad: 14, viewport: { width: 1100, height: 700 }, width: 1300 })
     await shot({ url: CONF[metier].ville, name: `${k}-ville`, selectors: ['header.hero'], pad: 0 })
     // Depuis le formulaire pas à pas (10 étapes), le <form> visible n'existe plus : on cadre le bloc principal

@@ -1,204 +1,189 @@
-// Exemple de « Mes statistiques » des pros (12/10/2026, Jason : « un exemple de
-// la partie statistiques pour les photographes et les équipes de ménage, afin
-// qu'ils se rendent compte du travail et de ce que je peux leur apporter »).
-// Copie statique de l'écran de l'app (components/pros/stats/ProStatsView.tsx) :
-// mêmes tuiles, même courbe, mêmes cartes. Chiffres fictifs, annoncés comme
-// tels. Injecté par scripts/inject-stats-demo.mjs (marqueurs STATSDEMO).
-// Si l'écran de l'app change (tuiles, cartes), mettre cet exemple à jour.
+// Exemple de « Mes statistiques » des pros sur le site public (12/10/2026,
+// Jason : « qu'ils se rendent compte du travail et de ce que je peux leur
+// apporter »). Refait le 26/12/2026 sur le modèle du « chemin » de l'app
+// (components/pros/stats/ProStatsView.tsx) : quatre étapes, on touche une étape
+// et son détail s'ouvre. Sans JavaScript (boutons radio). Chiffres fictifs,
+// annoncés comme tels, et cohérents entre eux (testés au chargement).
+// Utilisé par inject-stats-demo.mjs (pages « Devenir »), build-exemples-fiches.mjs
+// et build-pour-qui-pros.mjs. Si l'écran de l'app change, mettre à jour ici.
 
 const DATA = {
   photographe: {
-    ville: 'Lyon',
-    page: 'Photographe à Lyon',
-    tiles: [
-      ['ph-users', 'Visiteurs', '', '64', '+38 %'],
-      ['ph-eye', 'Vues de la fiche', '', '82', '+41 %'],
-      ['ph-timer', 'Temps de lecture', 'moyen par visiteur', '1 min 05', '+9 %'],
-      ['ph-cursor-click', 'Clics', 'portfolio, Instagram', '19', '+52 %'],
-      ['ph-chat-circle', 'Demandes reçues', '', '3', '+2'],
-      ['ph-magnifying-glass', 'Vu sur Google', 'affichages', '410', '+64 %'],
-    ],
-    canaux: [['Google', 44], ['Page « Photographe à Lyon »', 27], ['Instagram', 15], ['Accès direct', 9], ['IA (ChatGPT, Perplexity…)', 5]],
-    lieux: [['Lyon', 51], ['Villeurbanne', 12], ['Annecy', 8], ['Paris', 6], ['Caluire-et-Cuire', 5]],
-    google: [['photographe airbnb lyon', '6', '128', '5'], ['photographe location saisonnière lyon', '9', '96', '2'], ['photographe immobilier lyon', '14', '74', '1'], ['camille sénéchal photographe', '1', '18', '6']],
-    clics: [['Portfolio', 12], ['Instagram', 5], ['Site', 2]],
-    cityPage: [['312', 'visiteurs de la page'], ['17', 'venus sur ta fiche depuis la page'], ['8,3', 'place moyenne Google']],
-    retenir: [
-      'Google t\'envoie près d\'un visiteur sur deux : « photographe airbnb lyon » te place 6e, encore deux places pour être dans le trio de tête.',
-      'La page « Photographe à Lyon » t\'a amené 17 visiteurs : c\'est elle qui présente ta fiche aux hôtes qui cherchent dans ta ville.',
-      '2 visiteurs sur 3 lisent ta fiche sur téléphone : vérifie que ta première photo de portfolio est belle en petit.',
-    ],
+    ville: 'Lyon', page: 'Photographe à Lyon', mot: 'portfolio', icone: 'ph-images', qui: 'photographe',
+    google: 410, visiteurs: 64, plus: 18, lecture: '1 min 05', demandesPlus: 2,
+    semaines: [12, 15, 17, 20], demandes: [0, 1, 1, 1],
+    sources: [['g', 28], ['a', 17], ['i', 10], ['d', 6], ['r', 3]],
+    lieux: [['Lyon', 33], ['Villeurbanne', 8], ['Annecy', 5], ['Paris', 4], ['Caluire-et-Cuire', 3]],
+    ecrans: [['Téléphone', 42], ['Ordinateur', 22]],
+    recherches: [['photographe airbnb lyon', 6, 128, '2 places gagnées'], ['photographe location saisonnière lyon', 9, 96, ''], ['photographe immobilier lyon', 14, 74, 'Nouvelle'], ['camille sénéchal photographe', 1, 18, '']],
+    ville3: [312, 17, 2140],
+    clics: [['ph-images', 'Ton portfolio', 12], ['ph-instagram-logo', 'Ton Instagram', 5], ['ph-globe', 'Ton site internet', 2]],
+    conseil: 'Un hôte qui ouvre ton portfolio hésite encore. Montre-lui d’abord des logements comme le sien, et tes prix.',
   },
   menage: {
-    ville: 'Bordeaux',
-    page: 'Ménage à Bordeaux',
-    tiles: [
-      ['ph-users', 'Visiteurs', '', '71', '+29 %'],
-      ['ph-eye', 'Vues de la fiche', '', '90', '+33 %'],
-      ['ph-timer', 'Temps de lecture', 'moyen par visiteur', '54 s', '+6 %'],
-      ['ph-cursor-click', 'Clics', 'site, Instagram', '14', '+40 %'],
-      ['ph-chat-circle', 'Demandes reçues', '', '4', '+3'],
-      ['ph-magnifying-glass', 'Vu sur Google', 'affichages', '380', '+58 %'],
-    ],
-    canaux: [['Google', 41], ['Page « Ménage à Bordeaux »', 31], ['Accès direct', 12], ['Instagram', 10], ['IA (ChatGPT, Perplexity…)', 6]],
-    lieux: [['Bordeaux', 47], ['Mérignac', 13], ['Arcachon', 10], ['Pessac', 7], ['Paris', 5]],
-    google: [['ménage airbnb bordeaux', '7', '112', '4'], ['femme de ménage location saisonnière bordeaux', '9', '84', '2'], ['conciergerie ménage bordeaux', '12', '61', '1'], ['éclat ménage bordeaux', '1', '15', '5']],
-    clics: [['Site', 9], ['Instagram', 5]],
-    cityPage: [['268', 'visiteurs de la page'], ['22', 'venus sur ta fiche depuis la page'], ['7,9', 'place moyenne Google']],
-    retenir: [
-      'La page « Ménage à Bordeaux » t\'a amené 22 visiteurs : les hôtes de ta ville tombent sur ta fiche sans te connaître.',
-      'Tu es 7e sur « ménage airbnb bordeaux » : ajoute Arcachon et Mérignac à ta zone, des hôtes de là-bas te lisent déjà.',
-      '4 demandes ce mois-ci, 3 de plus que le mois d\'avant : réponds dans la journée, c\'est souvent le premier qui répond qui décroche le client.',
-    ],
+    ville: 'Bordeaux', page: 'Ménage à Bordeaux', mot: 'site', icone: 'ph-globe', qui: 'équipe de ménage',
+    google: 380, visiteurs: 71, plus: 16, lecture: '54 s', demandesPlus: 3,
+    semaines: [14, 16, 19, 22], demandes: [0, 1, 1, 2],
+    sources: [['g', 29], ['a', 22], ['d', 9], ['i', 7], ['r', 4]],
+    lieux: [['Bordeaux', 33], ['Mérignac', 9], ['Arcachon', 7], ['Pessac', 5], ['Paris', 4]],
+    ecrans: [['Téléphone', 47], ['Ordinateur', 24]],
+    recherches: [['ménage airbnb bordeaux', 7, 112, '3 places gagnées'], ['femme de ménage location saisonnière bordeaux', 9, 84, ''], ['conciergerie ménage bordeaux', 12, 61, 'Nouvelle'], ['éclat ménage bordeaux', 1, 15, '']],
+    ville3: [268, 22, 1870],
+    clics: [['ph-globe', 'Ton site internet', 9], ['ph-instagram-logo', 'Ton Instagram', 5]],
+    conseil: 'Un hôte qui va voir ton site hésite encore. Montre-lui des photos avant et après, et tes prix.',
   },
   depannage: {
-    ville: 'Nantes',
-    page: 'Dépannage à Nantes',
-    tiles: [
-      ['ph-users', 'Visiteurs', '', '58', '+31 %'],
-      ['ph-eye', 'Vues de la fiche', '', '73', '+35 %'],
-      ['ph-timer', 'Temps de lecture', 'moyen par visiteur', '48 s', '+4 %'],
-      ['ph-cursor-click', 'Clics', 'site, Instagram', '11', '+37 %'],
-      ['ph-chat-circle', 'Demandes reçues', '', '5', '+3'],
-      ['ph-magnifying-glass', 'Vu sur Google', 'affichages', '340', '+52 %'],
-    ],
-    canaux: [['Google', 46], ['Page « Dépannage à Nantes »', 28], ['Accès direct', 13], ['Instagram', 7], ['IA (ChatGPT, Perplexity…)', 6]],
-    lieux: [['Nantes', 49], ['Rezé', 12], ['Saint-Herblain', 9], ['Paris', 6], ['Vertou', 5]],
-    google: [['plombier airbnb nantes', '6', '104', '4'], ['dépannage location saisonnière nantes', '8', '88', '3'], ['électricien conciergerie nantes', '11', '57', '1'], ['atelier martin nantes', '1', '14', '5']],
-    clics: [['Site', 7], ['Instagram', 4]],
-    cityPage: [['241', 'visiteurs de la page'], ['19', 'venus sur ta fiche depuis la page'], ['8,1', 'place moyenne Google']],
-    retenir: [
-      'La page « Dépannage à Nantes » t\'a amené 19 visiteurs : les hôtes de ta ville trouvent ta fiche au moment où ils ont une panne.',
-      'Tu es 6e sur « plombier airbnb nantes » : ajoute Rezé et Saint-Herblain à ta zone, des hôtes de là-bas te lisent déjà.',
-      '5 demandes ce mois-ci : en dépannage, l\'hôte appelle souvent le premier qui répond. Réponds vite, même pour dire quand tu peux passer.',
-    ],
+    ville: 'Nantes', page: 'Dépannage à Nantes', mot: 'site', icone: 'ph-globe', qui: 'pro du dépannage',
+    google: 340, visiteurs: 58, plus: 14, lecture: '48 s', demandesPlus: 3,
+    semaines: [11, 13, 16, 18], demandes: [1, 1, 1, 2],
+    sources: [['g', 24], ['a', 19], ['d', 8], ['i', 4], ['r', 3]],
+    lieux: [['Nantes', 28], ['Rezé', 7], ['Saint-Herblain', 5], ['Paris', 3], ['Vertou', 3]],
+    ecrans: [['Téléphone', 41], ['Ordinateur', 17]],
+    recherches: [['plombier airbnb nantes', 6, 104, '2 places gagnées'], ['dépannage location saisonnière nantes', 8, 88, ''], ['électricien conciergerie nantes', 11, 57, 'Nouvelle'], ['atelier martin nantes', 1, 14, '']],
+    ville3: [241, 19, 1640],
+    clics: [['ph-globe', 'Ton site internet', 7], ['ph-instagram-logo', 'Ton Instagram', 4]],
+    conseil: 'Un hôte qui va voir ton site hésite encore. Montre-lui des chantiers terminés, tes délais et tes prix.',
   },
 }
 
-// Courbe : 30 jours, période en cours et période d'avant (pointillés)
-function series(seed, base, growth) {
-  let x = seed
-  const rnd = () => { x = (x * 9301 + 49297) % 233280; return x / 233280 }
-  return Array.from({ length: 30 }, (_, i) => Math.max(0, base + growth * i + (rnd() - 0.5) * base * 1.1))
-}
-function path(pts, w, h, max) {
-  return pts.map((v, i) => `${i ? 'L' : 'M'}${(i * w / (pts.length - 1)).toFixed(1)},${(h - (v / max) * h).toFixed(1)}`).join(' ')
-}
-function chart(metier) {
-  const now = series(metier === 'menage' ? 7 : 3, 1.4, 0.06)
-  const before = series(metier === 'menage' ? 11 : 5, 1.2, 0.015)
-  const W = 600, H = 150, max = Math.max(...now, ...before) * 1.15
-  const line = path(now, W, H, max)
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="sd-svg" role="img" aria-label="Courbe des visiteurs sur 30 jours (exemple)">
-        <defs><linearGradient id="sd-fill-${metier}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e9d54" stop-opacity=".22"/><stop offset="1" stop-color="#1e9d54" stop-opacity="0"/></linearGradient></defs>
-        <path d="${line} L${W},${H} L0,${H} Z" fill="url(#sd-fill-${metier})"/>
-        <path d="${path(before, W, H, max)}" fill="none" stroke="#5A6B57" stroke-width="1.6" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
-        <path d="${line}" fill="none" stroke="#004C3F" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
-      </svg>`
+const SOURCES = {
+  g: ['ph-magnifying-glass', 'Google', 'Ils ont fait une recherche'],
+  a: ['ph-storefront', 'Annuaire Guidhôte', 'Ils cherchaient un pro sur le site'],
+  i: ['ph-instagram-logo', 'Instagram', 'Ils ont vu ton profil'],
+  d: ['ph-link-simple', 'Lien direct', 'Le lien que tu as envoyé'],
+  r: ['ph-robot', 'Assistant IA', 'ChatGPT ou un autre a donné ton lien'],
 }
 
-const bars = rows => rows.map(([l, p]) => `<div class="sd-bar"><span class="sd-bar-l">${l}</span><span class="sd-bar-t"><span style="width:${p}%"></span></span><span class="sd-bar-p">${p} %</span></div>`).join('')
+const somme = l => l.reduce((a, b) => a + b, 0)
+// Des chiffres fictifs, mais qui tombent juste : le lecteur peut additionner
+for (const [k, d] of Object.entries(DATA)) {
+  const ok = somme(d.semaines) === d.visiteurs && somme(d.sources.map(s => s[1])) === d.visiteurs && somme(d.ecrans.map(s => s[1])) === d.visiteurs
+    && somme(d.lieux.map(s => s[1])) <= d.visiteurs && d.ville3[1] <= d.sources.find(s => s[0] === 'a')[1] && somme(d.recherches.map(r => r[2])) <= d.google
+  if (!ok) throw new Error(`stats-demo : les chiffres de « ${k} » ne tombent pas juste`)
+}
 
-export const STATS_DEMO_CSS = `.sd{max-width:1080px;margin:0 auto;padding:0 16px;font-family:'Outfit','Outfit Fallback',system-ui,sans-serif;color:#0F1A0D}
-.sd-head{text-align:center;max-width:700px;margin:0 auto 28px}
-.sd-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,213,107,.2);color:#8a6408;border:1px solid rgba(255,213,107,.5);margin-bottom:12px}
-.sd-h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:400;line-height:1.2;margin:0 0 12px;color:#0F1A0D}
+const nf = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')
+const pl = (n, mot) => `${nf(n)} ${mot}${n > 1 ? 's' : ''}`
+const DATES = ['Il y a 3 semaines', 'Il y a 2 semaines', 'La semaine dernière', 'Cette semaine']
+
+const semaines = (l, mot) => `<div class="sd-wk" role="img" aria-label="${l.map((n, i) => `${DATES[i]} : ${pl(n, mot)}`).join(', ')}">${l.map((n, i) => `<div><b>${n}</b><i style="height:${n ? Math.round(n / Math.max(...l) * 60) : 0}%"></i><span>${DATES[i]}</span></div>`).join('')}</div>`
+const barres = l => `<ul class="sd-b">${l.map(([t, n]) => `<li><span>${t}</span><strong>${n}</strong><i><u style="width:${Math.round(n / l[0][1] * 100)}%"></u></i></li>`).join('')}</ul>`
+const rangs = l => `<ul class="sd-r">${l.map(([ic, t, s, v]) => `<li><span class="sd-i"><i class="ph ${ic}"></i></span><span>${t}${s ? `<small>${s}</small>` : ''}</span><strong>${v}</strong></li>`).join('')}</ul>`
+
+export const STATS_DEMO_CSS = `.sd{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,40px);font-family:'Outfit','Outfit Fallback',system-ui,sans-serif;color:#0F1A0D;box-sizing:border-box}
+.sd-head{text-align:center;max-width:760px;margin:0 auto 32px}
+.sd-lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:#FFF4D2;color:#6B4E00;margin-bottom:14px}
+.sd-head .sd-h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:400;line-height:1.2;margin:0 0 12px;color:#0F1A0D;text-wrap:balance}
 .sd-h2 em{font-style:italic;color:#004C3F}
-.sd-sub{font-size:15.5px;color:#3D5038;line-height:1.7;margin:0}
-.sd-app{background:#F4F8F5;border:1px solid rgba(0,76,63,.12);border-radius:22px;padding:clamp(14px,2.4vw,26px);box-shadow:0 18px 50px rgba(0,51,41,.08)}
-.sd-hero{background:linear-gradient(135deg,#001a11,#003329 55%,#00463a);border-radius:16px;padding:18px clamp(16px,2.4vw,24px);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.sd-hero-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:400;margin:2px 0 0}
-.sd-hero-t em{color:#FFD56B;font-style:italic}
-.sd-eyebrow{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,213,107,.8);font-weight:600}
-.sd-pills{display:flex;gap:6px;flex-wrap:wrap}
-.sd-pill{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
-.sd-pill.on{background:#FFD56B;border-color:#FFD56B;color:#003329;font-weight:600}
-.sd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.sd-tile{background:#fff;border:1px solid rgba(0,76,63,.1);border-radius:14px;padding:12px 14px}
-.sd-tile.on{border:1px solid #1e9d54;box-shadow:0 0 0 3px rgba(30,157,84,.12)}
-.sd-tile-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#3D5038}
-.sd-tile-l i{color:#1e9d54;font-size:15px}
-.sd-tile-h{font-size:11px;color:#5A6B57;margin-top:1px;min-height:14px}
-.sd-tile-v{font-family:'Fraunces','Fraunces Fallback',serif;font-size:26px;line-height:1.1;margin-top:4px;color:#0F1A0D}
-.sd-tile-d{display:inline-block;font-size:11.5px;font-weight:600;color:#17803f;background:rgba(30,157,84,.1);border-radius:999px;padding:2px 8px;margin-top:6px}
-.sd-card{background:#fff;border:1px solid rgba(0,76,63,.1);border-radius:16px;padding:16px 18px;min-width:0}
-.sd-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sd-ic{width:34px;height:34px;border-radius:10px;background:rgba(30,157,84,.1);color:#004C3F;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.sd-card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:17px;font-weight:400;margin:0;color:#0F1A0D;line-height:1.25}
-.sd-card-s{font-size:12px;color:#5A6B57;margin-top:1px}
-.sd-chart{margin-bottom:14px}
-.sd-chart-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
-.sd-legend{display:flex;gap:14px;font-size:12px;color:#3D5038;flex-wrap:wrap}
-.sd-legend span{display:inline-flex;align-items:center;gap:6px}
-.sd-legend b{display:inline-block;width:18px;height:3px;border-radius:2px;background:#004C3F}
-.sd-legend b.prev{background:none;border-top:2px dashed #5A6B57;height:0}
-.sd-svg{display:block;width:100%;height:150px}
-.sd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.sd-bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 42px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-.sd-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0F1A0D}
-.sd-bar-t{height:8px;border-radius:99px;background:rgba(0,76,63,.08);overflow:hidden}
-.sd-bar-t span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#004C3F,#1e9d54)}
-.sd-bar-p{text-align:right;color:#3D5038;font-variant-numeric:tabular-nums}
-.sd-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-top:1px solid rgba(0,76,63,.07);font-size:13px}
-.sd-q:first-of-type{border-top:0}
-.sd-q-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sd-q-p{font-weight:600;color:#004C3F;font-size:12px;background:rgba(30,157,84,.1);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.sd-q-m{grid-column:1/-1;font-size:11.5px;color:#5A6B57}
-.sd-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sd-num{background:#F4F8F5;border-radius:12px;padding:10px;min-width:0}
-.sd-num-v{font-family:'Fraunces','Fraunces Fallback',serif;font-size:22px;color:#0F1A0D;line-height:1.1}
-.sd-num-l{font-size:11.5px;color:#3D5038;margin-top:3px;line-height:1.35}
-.sd-list{list-style:none;margin:0;padding:0}
-.sd-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#0F1A0D;padding:6px 0}
-.sd-list li i{color:#1e9d54;font-size:16px;margin-top:2px;flex-shrink:0}
-.sd-wide{grid-column:1/-1}
-.sd-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin-top:20px;font-size:13.5px;color:#3D5038;text-align:center}
-.sd-foot span{display:inline-flex;align-items:center;gap:6px}
-.sd-foot i{color:#1e9d54}
-@media (max-width:520px){.sd-nums{grid-template-columns:1fr}.sd-tile-v{font-size:22px}.sd-bar{grid-template-columns:minmax(0,1.2fr) .8fr 38px}}`
+.sd-head .sd-sub{font-size:16px;color:#3D5038;line-height:1.7;margin:0;text-wrap:pretty}
+.sd-app{text-align:left;color:#0F1A0D;font-size:15px;line-height:1.4;border-radius:22px;overflow:hidden;background:radial-gradient(90% 420px at 100% 0,rgba(255,213,107,.2),transparent 60%),linear-gradient(155deg,#0A5A4A,#004C3F 45%,#00332A);box-shadow:0 22px 60px rgba(0,30,20,.14)}
+.sd-app *{box-sizing:border-box}
+.sd-top{padding:28px 28px 0}
+.sd-app .sd-t1{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:29px;line-height:1.2;letter-spacing:-.01em;color:#fff;margin:0;text-wrap:balance}
+.sd-app .sd-su{color:rgba(255,255,255,.82);font-size:15px;line-height:1.5;margin:6px 0 0;max-width:none}
+.sd-ch{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;margin-top:24px;padding:0 28px}
+.sd-ch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.sd-e{grid-row:1;position:relative;cursor:pointer;text-align:center;padding:20px 10px 24px;margin:0;border-radius:20px 20px 0 0;font-size:15px;font-weight:400;line-height:1.3;color:rgba(255,255,255,.88);display:flex;flex-direction:column;align-items:center;transition:background .15s}
+.sd-e:nth-of-type(1){grid-column:1}.sd-e:nth-of-type(2){grid-column:2}.sd-e:nth-of-type(3){grid-column:3}.sd-e:nth-of-type(4){grid-column:4}
+.sd-e:hover{background:rgba(255,255,255,.07)}
+.sd-ro{width:46px;height:46px;border-radius:50%;margin-bottom:12px;display:grid;place-items:center;background:rgba(0,38,31,.5);color:#FFD56B;font-size:21px;position:relative;z-index:1}
+.sd-e:not(:nth-of-type(1))::before{content:"";position:absolute;top:43px;left:calc(-50% + 24px);width:calc(100% - 60px);border-top:2px dotted rgba(255,255,255,.45)}
+.sd-n{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:46px;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:auto;padding-top:6px;white-space:nowrap}
+.sd-app .sd-n small{display:block;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:400;font-size:13.5px;line-height:1.35;letter-spacing:0;color:rgba(255,255,255,.78)}
+.sd-ca{display:none}
+.sd-ch input:checked+.sd-e{background:#fff;color:#0F1A0D;font-weight:600;cursor:default}
+.sd-ch input:checked+.sd-e .sd-ro{background:#004C3F}.sd-ch input:checked+.sd-e .sd-n{color:#004C3F}.sd-app .sd-ch input:checked+.sd-e .sd-n small{color:#5A6B57}
+.sd-ch input:checked+.sd-e::before{width:calc(50% - 6px)}
+.sd-ch input:checked+.sd-e+.sd-pan+input+.sd-e::before{left:-6px;width:calc(50% - 30px)}
+.sd-ch input:focus-visible+.sd-e{outline:2px solid #FFD56B;outline-offset:-4px}
+.sd-pan{display:none;grid-row:2;grid-column:1/-1;margin:0 -28px;background:#fff;padding:30px 28px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px}
+.sd-ch input:checked+.sd-e+.sd-pan{display:grid}
+.sd-pan>div{min-width:0}
+.sd-app .sd-h{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:20px;line-height:1.25;margin:0;color:#0F1A0D}
+.sd-app .sd-p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#3D5038;max-width:none;text-wrap:pretty}
+.sd-app ul{list-style:none;margin:8px 0 0;padding:0}.sd-app li{margin:0}
+.sd-app small{display:block;font-size:13px;color:#5A6B57}
+.sd-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:210px;margin-top:10px}
+.sd-wk>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.sd-wk b{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:21px;line-height:1.3}
+.sd-wk i{display:block;width:100%;max-width:46px;background:#2E7A66;border-radius:6px 6px 0 0}.sd-wk>div:not(:last-child) i{opacity:.55}
+.sd-wk span{width:calc(100% + 14px);border-top:1px solid #DDE5DE;padding:8px 4px 0;height:46px;flex-shrink:0;text-align:center;font-size:13px;line-height:1.3;color:#5A6B57;text-wrap:balance}
+.sd-r li,.sd-g li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;font-size:15.5px;line-height:1.3}
+.sd-r li+li,.sd-g li+li{border-top:1px solid #E9EEE8}
+.sd-r strong,.sd-b strong{font-weight:600;white-space:nowrap}
+.sd-i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#F1F4EF;color:#004C3F;font-size:18px}
+.sd-b li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 0}
+.sd-b i{grid-column:1/-1;height:8px;border-radius:4px;background:#F1F4EF;overflow:hidden}.sd-b u{display:block;height:100%;border-radius:4px;background:#2E7A66}
+.sd-g li{grid-template-columns:52px minmax(0,1fr) auto;font-size:15px;overflow-wrap:anywhere}
+.sd-g em{font-style:normal;font-size:13px;color:#5A6B57;white-space:nowrap}
+.sd-pl{height:36px;border-radius:12px;display:grid;place-items:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:17px;background:#F1F4EF;color:#3D5038}.sd-pl.t{background:#004C3F;color:#fff}
+.sd-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sd-3 div{background:#F4F7F3;border-radius:16px;padding:13px 14px;font-size:13.5px;line-height:1.35;color:#3D5038}
+.sd-3 b{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:29px;line-height:1.15;color:#0F1A0D;white-space:nowrap}
+.sd-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;margin-top:22px;font-size:14.5px;color:#3D5038;text-align:center}
+.sd-foot span{display:inline-flex;align-items:center;gap:7px}.sd-foot i{color:#2E7A66;font-size:16px}
+.sd-cta{text-align:center;margin-top:24px}
+.sd-cta a{display:inline-flex;align-items:center;gap:8px;background:#004C3F;color:#fff;font-weight:600;font-size:15.5px;min-height:50px;padding:0 24px;border-radius:12px;text-decoration:none}
+@media (max-width:860px){.sd-top{padding:22px 18px 0}.sd-app .sd-t1{font-size:25px}
+.sd-ch{display:flex;flex-direction:column;gap:8px;margin-top:18px;padding:0 12px 14px}
+.sd-e{display:grid;grid-template-columns:42px minmax(0,1fr) auto 14px;gap:12px;text-align:left;background:rgba(0,38,31,.42);border-radius:18px;padding:12px 14px;min-height:68px}.sd-e:hover{background:rgba(0,38,31,.6)}
+.sd-ch input:checked+.sd-e{border-radius:18px 18px 0 0}.sd-ch .sd-e::before{display:none!important}
+.sd-ro{width:42px;height:42px;margin:0}.sd-n{font-size:28px;line-height:1.05;margin:0;padding:0;text-align:right}.sd-app .sd-n small{font-size:12.5px}
+.sd-ca{display:block;font-size:14px}.sd-ch input:checked+.sd-e .sd-ca{transform:rotate(180deg);color:#5A6B57}
+.sd-pan{margin:-8px 0 0;padding:8px 16px 22px;border-radius:0 0 18px 18px;grid-template-columns:minmax(0,1fr);gap:30px}
+.sd-wk{height:192px;gap:10px}.sd-wk span{width:calc(100% + 10px);font-size:12.5px}
+.sd-3{gap:6px}.sd-3 div{padding:12px 10px}.sd-3 b{font-size:23px}.sd-foot{flex-direction:column;align-items:flex-start;width:fit-content;margin-left:auto;margin-right:auto;text-align:left}}
+@media (max-width:380px){.sd-e{gap:9px;padding:12px 10px}.sd-n{font-size:25px}.sd-r li{grid-template-columns:minmax(0,1fr) auto}.sd-r .sd-i{display:none}.sd-g li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.sd-3 b{font-size:20px}.sd-3 div{font-size:12.5px;padding:10px 8px}}
+@media (prefers-reduced-motion:reduce){.sd-e{transition:none}}`
+
+/** L'écran seul, cliquable (à mettre dans un conteneur de la page). */
+export function statsDemoEcran(metier) {
+  const d = DATA[metier]
+  const etapes = [
+    ['ph-magnifying-glass', 'Un hôte te voit sur\u00a0Google', nf(d.google), 'fois', `<div><p class="sd-h">Ta place selon ce qu’il écrit</p><ul class="sd-g">${d.recherches.map(([q, p, vu, note]) => `<li><span class="sd-pl${p <= 10 ? ' t' : ''}">${p === 1 ? '1er' : p + 'e'}</span><span>${q}${note ? `<small>${note}</small>` : ''}</span><em>vu ${vu} fois</em></li>`).join('')}</ul></div>
+          <div><p class="sd-h">La page ${d.page}</p><p class="sd-p">Ta fiche y est présentée. Plus cette page monte sur Google, plus on te voit.</p><div class="sd-3"><div><b>${nf(d.ville3[0])}</b>personnes sur la page</div><div><b>${d.ville3[1]}</b>ont ouvert ta fiche</div><div><b>${nf(d.ville3[2])}</b>fois vue sur Google</div></div></div>`],
+    ['ph-identification-card', 'Il ouvre ta\u00a0fiche', d.visiteurs, 'personnes', `<div><p class="sd-h">Combien, semaine après semaine</p>${semaines(d.semaines, 'personne')}<p class="sd-p">Soit ${d.plus} de plus qu’avant. Chacun te lit ${d.lecture.replace(/ /g, '\u00a0')} en moyenne.</p></div>
+          <div><p class="sd-h">Comment ils t’ont trouvé</p>${rangs(d.sources.map(([k, n]) => [...SOURCES[k], pl(n, 'personne')]))}</div>
+          <div><p class="sd-h">Où ils se trouvent</p>${barres(d.lieux)}</div>
+          <div><p class="sd-h">Sur quel écran</p>${barres(d.ecrans)}</div>`],
+    [d.icone, `Il va sur ton ${d.mot} ou\u00a0Instagram`, somme(d.clics.map(c => c[2])), 'clics', `<div><p class="sd-h">Où ils ont cliqué</p>${rangs(d.clics.map(([ic, t, n]) => [ic, t, '', pl(n, 'clic')]))}</div>
+          <div><p class="sd-h">À quoi ça sert</p><p class="sd-p">${d.conseil}</p></div>`],
+    ['ph-chat-text', 'Il t’écrit', somme(d.demandes), 'demandes', `<div><p class="sd-h">Tes demandes, semaine après semaine</p>${semaines(d.demandes, 'demande')}<p class="sd-p">Soit ${d.demandesPlus} de plus qu’avant.</p></div>
+          <div><p class="sd-h">Ce qui fait la différence</p><p class="sd-p">Un hôte écrit souvent à plusieurs pros. Réponds dans la journée, même pour dire que tu rappelles demain.</p></div>`],
+  ]
+  return `<div class="sd-app" role="group" aria-label="Exemple de l’écran Mes statistiques, chiffres fictifs">
+      <div class="sd-top"><p class="sd-t1">Comment un hôte arrive jusqu’à toi</p><p class="sd-su">Ces 4 dernières semaines. Touche une étape pour en savoir plus.</p></div>
+      <div class="sd-ch">${etapes.map(([ic, t, n, u, det], k) => `
+        <input type="radio" name="sd-etape" id="sd-etape-${k}"${k === 1 ? ' checked' : ''}><label class="sd-e" for="sd-etape-${k}"><span class="sd-ro"><i class="ph ${ic}"></i></span><span>${t}</span><span class="sd-n">${n}<small>${u}</small></span><span class="sd-ca"><i class="ph-bold ph-caret-down"></i></span></label><div class="sd-pan">
+          ${det}
+        </div>`).join('')}
+      </div>
+    </div>`
+}
+
+const PIED = `<div class="sd-foot">
+    <span><i class="ph-bold ph-envelope-simple"></i>Un bilan par e-mail chaque mois</span>
+    <span><i class="ph-bold ph-calendar-blank"></i>Sur 4 semaines, 3 mois ou 12 mois</span>
+    <span><i class="ph-bold ph-file-pdf"></i>À enregistrer en PDF</span>
+  </div>`
 
 /** Bloc HTML (CSS inclus) de l'exemple de statistiques. metier : 'photographe' | 'menage' | 'depannage' */
 export function statsDemoHtml(metier, { cta = null } = {}) {
   const d = DATA[metier]
-  const tu = metier === 'photographe' ? 'photographe' : metier === 'depannage' ? 'pro du dépannage' : 'équipe de ménage'
-  const tiles = d.tiles.map(([ic, l, h, v, delta], i) => `<div class="sd-tile${i === 0 ? ' on' : ''}"><div class="sd-tile-l"><i class="ph ${ic}"></i>${l}</div><div class="sd-tile-h">${h}</div><div class="sd-tile-v">${v}</div><span class="sd-tile-d">${delta}</span></div>`).join('')
-  const google = d.google.map(([q, place, aff, clics]) => `<div class="sd-q"><span class="sd-q-n">${q}</span><span class="sd-q-p">${place === '1' ? '1re place' : place + 'e place'}</span><span class="sd-q-m">${aff} affichages · ${clics} clic${clics === '1' ? '' : 's'}</span></div>`).join('')
-  const clicsMax = Math.max(...d.clics.map(c => c[1]))
-  const clics = d.clics.map(([l, n]) => `<div class="sd-bar"><span class="sd-bar-l">${l}</span><span class="sd-bar-t"><span style="width:${Math.round(n / clicsMax * 100)}%"></span></span><span class="sd-bar-p">${n}</span></div>`).join('')
-  const card = (ic, t, s, body, cls = '') => `<div class="sd-card${cls}"><div class="sd-card-h"><span class="sd-ic"><i class="ph ${ic}"></i></span><div><h3 class="sd-card-t">${t}</h3><div class="sd-card-s">${s}</div></div></div>${body}</div>`
   return `<style>${STATS_DEMO_CSS}</style>
 <div class="sd">
   <div class="sd-head">
-    <span class="sd-lbl"><i class="ph-bold ph-eye"></i>Exemple · chiffres fictifs</span>
+    <span class="sd-lbl"><i class="ph-bold ph-eye"></i>Exemple, chiffres fictifs</span>
     <h2 class="sd-h2">Tes statistiques, <em>comme dans ton espace</em></h2>
-    <p class="sd-sub">Voici « Mes statistiques », l'écran que tu retrouves dans ton espace pro : qui voit ta fiche, d'où viennent ces visiteurs, sur quelles recherches Google tu apparais et ce que ça te rapporte en demandes. Exemple d'une fiche de ${tu} à ${d.ville} sur 30 jours (chiffres fictifs). Les vrais chiffres du site sont publics : <a href="/chiffres" style="color:#004C3F;font-weight:600">la visibilité en chiffres</a>.</p>
+    <p class="sd-sub">Tu suis le chemin de l’hôte, de Google jusqu’à son message. Exemple pour ${d.qui === 'équipe de ménage' ? 'une' : 'un'} ${d.qui} à ${d.ville}. Les vrais chiffres du site sont publics : <a href="/chiffres" style="color:#004C3F;font-weight:600">la visibilité en chiffres</a>.</p>
   </div>
-  <div class="sd-app">
-    <div class="sd-hero">
-      <div><div class="sd-eyebrow">Mes statistiques</div><p class="sd-hero-t">Qui voit ta fiche, <em>et d'où</em></p></div>
-      <div class="sd-pills"><span class="sd-pill on">30 jours</span><span class="sd-pill">3 mois</span><span class="sd-pill">12 mois</span></div>
-    </div>
-    <div class="sd-tiles">${tiles}</div>
-    <div class="sd-card sd-chart">
-      <div class="sd-chart-top"><h3 class="sd-card-t">Visiteurs <span style="font-family:'Outfit','Outfit Fallback',sans-serif;font-size:13px;color:#5A6B57">· par jour</span></h3>
-      <div class="sd-legend"><span><b></b>30 derniers jours</span><span><b class="prev"></b>30 jours d'avant</span></div></div>
-      ${chart(metier)}
-    </div>
-    <div class="sd-grid">
-      ${card('ph-compass', 'Comment ils te trouvent', 'Provenance des visiteurs', bars(d.canaux))}
-      ${card('ph-magnifying-glass', 'Sur Google', 'Tes recherches et ta place', google)}
-      ${card('ph-buildings', `Page « ${d.page} »`, `Ta fiche y est présentée aux hôtes de ${d.ville}`, `<div class="sd-nums">${d.cityPage.map(([v, l]) => `<div class="sd-num"><div class="sd-num-v">${v}</div><div class="sd-num-l">${l}</div></div>`).join('')}</div>`)}
-      ${card('ph-map-pin', "D'où ils viennent", 'Lieu de connexion des visiteurs', bars(d.lieux))}
-      ${card('ph-device-mobile', 'Sur quel écran', 'Téléphone, ordinateur ou tablette', bars([['Téléphone', 66], ['Ordinateur', 31], ['Tablette', 3]]))}
-      ${card('ph-cursor-click', 'Clics sur ta fiche', 'Ce que les visiteurs ont ouvert', clics)}
-      ${card('ph-lightbulb', "Ce qu'il faut retenir", 'Sur les 30 derniers jours', `<ul class="sd-list">${d.retenir.map(r => `<li><i class="ph-bold ph-check-circle"></i><span>${r}</span></li>`).join('')}</ul>`, ' sd-wide')}
-    </div>
-  </div>
-  <div class="sd-foot">
-    <span><i class="ph-bold ph-envelope-simple"></i>Un bilan par e-mail le 1er de chaque mois</span>
-    <span><i class="ph-bold ph-file-pdf"></i>Enregistrable en PDF</span>
-    <span><i class="ph-bold ph-arrows-left-right"></i>Comparé à la période d'avant</span>
-  </div>${cta ? `
-  <div style="text-align:center;margin-top:22px"><a href="${cta.href}" style="display:inline-flex;align-items:center;gap:8px;background:#004C3F;color:#fff;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none"><i class="ph-bold ph-arrow-right"></i>${cta.label}</a></div>` : ''}
+  ${statsDemoEcran(metier)}
+  ${PIED}${cta ? `
+  <div class="sd-cta"><a href="${cta.href}"><i class="ph-bold ph-arrow-right"></i>${cta.label}</a></div>` : ''}
 </div>`
 }
+
+/** Pour une page qui a déjà son titre de section : l'écran et son pied. */
+export const statsDemoBloc = metier => `<style>${STATS_DEMO_CSS}</style>
+    ${statsDemoEcran(metier)}
+    ${PIED}`

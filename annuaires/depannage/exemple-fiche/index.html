@@ -554,99 +554,104 @@ a.vt-ville:hover{background:var(--g);color:#fff;border-color:var(--g)}
 
 <!-- STATSDEMO:START -->
 <section id="exemple-stats" style="background:#fff;padding:clamp(48px,7vw,80px) 0;scroll-margin-top:72px">
-<style>.sd{max-width:1080px;margin:0 auto;padding:0 16px;font-family:'Outfit','Outfit Fallback',system-ui,sans-serif;color:#0F1A0D}
-.sd-head{text-align:center;max-width:700px;margin:0 auto 28px}
-.sd-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,213,107,.2);color:#8a6408;border:1px solid rgba(255,213,107,.5);margin-bottom:12px}
-.sd-h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:400;line-height:1.2;margin:0 0 12px;color:#0F1A0D}
+<style>.sd{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,40px);font-family:'Outfit','Outfit Fallback',system-ui,sans-serif;color:#0F1A0D;box-sizing:border-box}
+.sd-head{text-align:center;max-width:760px;margin:0 auto 32px}
+.sd-lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:#FFF4D2;color:#6B4E00;margin-bottom:14px}
+.sd-head .sd-h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:400;line-height:1.2;margin:0 0 12px;color:#0F1A0D;text-wrap:balance}
 .sd-h2 em{font-style:italic;color:#004C3F}
-.sd-sub{font-size:15.5px;color:#3D5038;line-height:1.7;margin:0}
-.sd-app{background:#F4F8F5;border:1px solid rgba(0,76,63,.12);border-radius:22px;padding:clamp(14px,2.4vw,26px);box-shadow:0 18px 50px rgba(0,51,41,.08)}
-.sd-hero{background:linear-gradient(135deg,#001a11,#003329 55%,#00463a);border-radius:16px;padding:18px clamp(16px,2.4vw,24px);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.sd-hero-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:400;margin:2px 0 0}
-.sd-hero-t em{color:#FFD56B;font-style:italic}
-.sd-eyebrow{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,213,107,.8);font-weight:600}
-.sd-pills{display:flex;gap:6px;flex-wrap:wrap}
-.sd-pill{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
-.sd-pill.on{background:#FFD56B;border-color:#FFD56B;color:#003329;font-weight:600}
-.sd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.sd-tile{background:#fff;border:1px solid rgba(0,76,63,.1);border-radius:14px;padding:12px 14px}
-.sd-tile.on{border:1px solid #1e9d54;box-shadow:0 0 0 3px rgba(30,157,84,.12)}
-.sd-tile-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#3D5038}
-.sd-tile-l i{color:#1e9d54;font-size:15px}
-.sd-tile-h{font-size:11px;color:#5A6B57;margin-top:1px;min-height:14px}
-.sd-tile-v{font-family:'Fraunces','Fraunces Fallback',serif;font-size:26px;line-height:1.1;margin-top:4px;color:#0F1A0D}
-.sd-tile-d{display:inline-block;font-size:11.5px;font-weight:600;color:#17803f;background:rgba(30,157,84,.1);border-radius:999px;padding:2px 8px;margin-top:6px}
-.sd-card{background:#fff;border:1px solid rgba(0,76,63,.1);border-radius:16px;padding:16px 18px;min-width:0}
-.sd-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sd-ic{width:34px;height:34px;border-radius:10px;background:rgba(30,157,84,.1);color:#004C3F;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.sd-card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:17px;font-weight:400;margin:0;color:#0F1A0D;line-height:1.25}
-.sd-card-s{font-size:12px;color:#5A6B57;margin-top:1px}
-.sd-chart{margin-bottom:14px}
-.sd-chart-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
-.sd-legend{display:flex;gap:14px;font-size:12px;color:#3D5038;flex-wrap:wrap}
-.sd-legend span{display:inline-flex;align-items:center;gap:6px}
-.sd-legend b{display:inline-block;width:18px;height:3px;border-radius:2px;background:#004C3F}
-.sd-legend b.prev{background:none;border-top:2px dashed #5A6B57;height:0}
-.sd-svg{display:block;width:100%;height:150px}
-.sd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.sd-bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 42px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-.sd-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0F1A0D}
-.sd-bar-t{height:8px;border-radius:99px;background:rgba(0,76,63,.08);overflow:hidden}
-.sd-bar-t span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#004C3F,#1e9d54)}
-.sd-bar-p{text-align:right;color:#3D5038;font-variant-numeric:tabular-nums}
-.sd-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-top:1px solid rgba(0,76,63,.07);font-size:13px}
-.sd-q:first-of-type{border-top:0}
-.sd-q-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sd-q-p{font-weight:600;color:#004C3F;font-size:12px;background:rgba(30,157,84,.1);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.sd-q-m{grid-column:1/-1;font-size:11.5px;color:#5A6B57}
-.sd-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sd-num{background:#F4F8F5;border-radius:12px;padding:10px;min-width:0}
-.sd-num-v{font-family:'Fraunces','Fraunces Fallback',serif;font-size:22px;color:#0F1A0D;line-height:1.1}
-.sd-num-l{font-size:11.5px;color:#3D5038;margin-top:3px;line-height:1.35}
-.sd-list{list-style:none;margin:0;padding:0}
-.sd-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#0F1A0D;padding:6px 0}
-.sd-list li i{color:#1e9d54;font-size:16px;margin-top:2px;flex-shrink:0}
-.sd-wide{grid-column:1/-1}
-.sd-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin-top:20px;font-size:13.5px;color:#3D5038;text-align:center}
-.sd-foot span{display:inline-flex;align-items:center;gap:6px}
-.sd-foot i{color:#1e9d54}
-@media (max-width:520px){.sd-nums{grid-template-columns:1fr}.sd-tile-v{font-size:22px}.sd-bar{grid-template-columns:minmax(0,1.2fr) .8fr 38px}}</style>
+.sd-head .sd-sub{font-size:16px;color:#3D5038;line-height:1.7;margin:0;text-wrap:pretty}
+.sd-app{text-align:left;color:#0F1A0D;font-size:15px;line-height:1.4;border-radius:22px;overflow:hidden;background:radial-gradient(90% 420px at 100% 0,rgba(255,213,107,.2),transparent 60%),linear-gradient(155deg,#0A5A4A,#004C3F 45%,#00332A);box-shadow:0 22px 60px rgba(0,30,20,.14)}
+.sd-app *{box-sizing:border-box}
+.sd-top{padding:28px 28px 0}
+.sd-app .sd-t1{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:29px;line-height:1.2;letter-spacing:-.01em;color:#fff;margin:0;text-wrap:balance}
+.sd-app .sd-su{color:rgba(255,255,255,.82);font-size:15px;line-height:1.5;margin:6px 0 0;max-width:none}
+.sd-ch{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;margin-top:24px;padding:0 28px}
+.sd-ch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.sd-e{grid-row:1;position:relative;cursor:pointer;text-align:center;padding:20px 10px 24px;margin:0;border-radius:20px 20px 0 0;font-size:15px;font-weight:400;line-height:1.3;color:rgba(255,255,255,.88);display:flex;flex-direction:column;align-items:center;transition:background .15s}
+.sd-e:nth-of-type(1){grid-column:1}.sd-e:nth-of-type(2){grid-column:2}.sd-e:nth-of-type(3){grid-column:3}.sd-e:nth-of-type(4){grid-column:4}
+.sd-e:hover{background:rgba(255,255,255,.07)}
+.sd-ro{width:46px;height:46px;border-radius:50%;margin-bottom:12px;display:grid;place-items:center;background:rgba(0,38,31,.5);color:#FFD56B;font-size:21px;position:relative;z-index:1}
+.sd-e:not(:nth-of-type(1))::before{content:"";position:absolute;top:43px;left:calc(-50% + 24px);width:calc(100% - 60px);border-top:2px dotted rgba(255,255,255,.45)}
+.sd-n{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:46px;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-top:auto;padding-top:6px;white-space:nowrap}
+.sd-app .sd-n small{display:block;font-family:'Outfit','Outfit Fallback',sans-serif;font-weight:400;font-size:13.5px;line-height:1.35;letter-spacing:0;color:rgba(255,255,255,.78)}
+.sd-ca{display:none}
+.sd-ch input:checked+.sd-e{background:#fff;color:#0F1A0D;font-weight:600;cursor:default}
+.sd-ch input:checked+.sd-e .sd-ro{background:#004C3F}.sd-ch input:checked+.sd-e .sd-n{color:#004C3F}.sd-app .sd-ch input:checked+.sd-e .sd-n small{color:#5A6B57}
+.sd-ch input:checked+.sd-e::before{width:calc(50% - 6px)}
+.sd-ch input:checked+.sd-e+.sd-pan+input+.sd-e::before{left:-6px;width:calc(50% - 30px)}
+.sd-ch input:focus-visible+.sd-e{outline:2px solid #FFD56B;outline-offset:-4px}
+.sd-pan{display:none;grid-row:2;grid-column:1/-1;margin:0 -28px;background:#fff;padding:30px 28px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px}
+.sd-ch input:checked+.sd-e+.sd-pan{display:grid}
+.sd-pan>div{min-width:0}
+.sd-app .sd-h{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:20px;line-height:1.25;margin:0;color:#0F1A0D}
+.sd-app .sd-p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#3D5038;max-width:none;text-wrap:pretty}
+.sd-app ul{list-style:none;margin:8px 0 0;padding:0}.sd-app li{margin:0}
+.sd-app small{display:block;font-size:13px;color:#5A6B57}
+.sd-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:210px;margin-top:10px}
+.sd-wk>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.sd-wk b{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:21px;line-height:1.3}
+.sd-wk i{display:block;width:100%;max-width:46px;background:#2E7A66;border-radius:6px 6px 0 0}.sd-wk>div:not(:last-child) i{opacity:.55}
+.sd-wk span{width:calc(100% + 14px);border-top:1px solid #DDE5DE;padding:8px 4px 0;height:46px;flex-shrink:0;text-align:center;font-size:13px;line-height:1.3;color:#5A6B57;text-wrap:balance}
+.sd-r li,.sd-g li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;font-size:15.5px;line-height:1.3}
+.sd-r li+li,.sd-g li+li{border-top:1px solid #E9EEE8}
+.sd-r strong,.sd-b strong{font-weight:600;white-space:nowrap}
+.sd-i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#F1F4EF;color:#004C3F;font-size:18px}
+.sd-b li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 0}
+.sd-b i{grid-column:1/-1;height:8px;border-radius:4px;background:#F1F4EF;overflow:hidden}.sd-b u{display:block;height:100%;border-radius:4px;background:#2E7A66}
+.sd-g li{grid-template-columns:52px minmax(0,1fr) auto;font-size:15px;overflow-wrap:anywhere}
+.sd-g em{font-style:normal;font-size:13px;color:#5A6B57;white-space:nowrap}
+.sd-pl{height:36px;border-radius:12px;display:grid;place-items:center;font-family:'Fraunces','Fraunces Fallback',serif;font-size:17px;background:#F1F4EF;color:#3D5038}.sd-pl.t{background:#004C3F;color:#fff}
+.sd-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sd-3 div{background:#F4F7F3;border-radius:16px;padding:13px 14px;font-size:13.5px;line-height:1.35;color:#3D5038}
+.sd-3 b{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:29px;line-height:1.15;color:#0F1A0D;white-space:nowrap}
+.sd-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;margin-top:22px;font-size:14.5px;color:#3D5038;text-align:center}
+.sd-foot span{display:inline-flex;align-items:center;gap:7px}.sd-foot i{color:#2E7A66;font-size:16px}
+.sd-cta{text-align:center;margin-top:24px}
+.sd-cta a{display:inline-flex;align-items:center;gap:8px;background:#004C3F;color:#fff;font-weight:600;font-size:15.5px;min-height:50px;padding:0 24px;border-radius:12px;text-decoration:none}
+@media (max-width:860px){.sd-top{padding:22px 18px 0}.sd-app .sd-t1{font-size:25px}
+.sd-ch{display:flex;flex-direction:column;gap:8px;margin-top:18px;padding:0 12px 14px}
+.sd-e{display:grid;grid-template-columns:42px minmax(0,1fr) auto 14px;gap:12px;text-align:left;background:rgba(0,38,31,.42);border-radius:18px;padding:12px 14px;min-height:68px}.sd-e:hover{background:rgba(0,38,31,.6)}
+.sd-ch input:checked+.sd-e{border-radius:18px 18px 0 0}.sd-ch .sd-e::before{display:none!important}
+.sd-ro{width:42px;height:42px;margin:0}.sd-n{font-size:28px;line-height:1.05;margin:0;padding:0;text-align:right}.sd-app .sd-n small{font-size:12.5px}
+.sd-ca{display:block;font-size:14px}.sd-ch input:checked+.sd-e .sd-ca{transform:rotate(180deg);color:#5A6B57}
+.sd-pan{margin:-8px 0 0;padding:8px 16px 22px;border-radius:0 0 18px 18px;grid-template-columns:minmax(0,1fr);gap:30px}
+.sd-wk{height:192px;gap:10px}.sd-wk span{width:calc(100% + 10px);font-size:12.5px}
+.sd-3{gap:6px}.sd-3 div{padding:12px 10px}.sd-3 b{font-size:23px}.sd-foot{flex-direction:column;align-items:flex-start;width:fit-content;margin-left:auto;margin-right:auto;text-align:left}}
+@media (max-width:380px){.sd-e{gap:9px;padding:12px 10px}.sd-n{font-size:25px}.sd-r li{grid-template-columns:minmax(0,1fr) auto}.sd-r .sd-i{display:none}.sd-g li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.sd-3 b{font-size:20px}.sd-3 div{font-size:12.5px;padding:10px 8px}}
+@media (prefers-reduced-motion:reduce){.sd-e{transition:none}}</style>
 <div class="sd">
   <div class="sd-head">
-    <span class="sd-lbl"><i class="ph-bold ph-eye"></i>Exemple · chiffres fictifs</span>
+    <span class="sd-lbl"><i class="ph-bold ph-eye"></i>Exemple, chiffres fictifs</span>
     <h2 class="sd-h2">Tes statistiques, <em>comme dans ton espace</em></h2>
-    <p class="sd-sub">Voici « Mes statistiques », l'écran que tu retrouves dans ton espace pro : qui voit ta fiche, d'où viennent ces visiteurs, sur quelles recherches Google tu apparais et ce que ça te rapporte en demandes. Exemple d'une fiche de pro du dépannage à Nantes sur 30 jours (chiffres fictifs). Les vrais chiffres du site sont publics : <a href="/chiffres" style="color:#004C3F;font-weight:600">la visibilité en chiffres</a>.</p>
+    <p class="sd-sub">Tu suis le chemin de l’hôte, de Google jusqu’à son message. Exemple pour un pro du dépannage à Nantes. Les vrais chiffres du site sont publics : <a href="/chiffres" style="color:#004C3F;font-weight:600">la visibilité en chiffres</a>.</p>
   </div>
-  <div class="sd-app">
-    <div class="sd-hero">
-      <div><div class="sd-eyebrow">Mes statistiques</div><p class="sd-hero-t">Qui voit ta fiche, <em>et d'où</em></p></div>
-      <div class="sd-pills"><span class="sd-pill on">30 jours</span><span class="sd-pill">3 mois</span><span class="sd-pill">12 mois</span></div>
+  <div class="sd-app" role="group" aria-label="Exemple de l’écran Mes statistiques, chiffres fictifs">
+      <div class="sd-top"><p class="sd-t1">Comment un hôte arrive jusqu’à toi</p><p class="sd-su">Ces 4 dernières semaines. Touche une étape pour en savoir plus.</p></div>
+      <div class="sd-ch">
+        <input type="radio" name="sd-etape" id="sd-etape-0"><label class="sd-e" for="sd-etape-0"><span class="sd-ro"><i class="ph ph-magnifying-glass"></i></span><span>Un hôte te voit sur Google</span><span class="sd-n">340<small>fois</small></span><span class="sd-ca"><i class="ph-bold ph-caret-down"></i></span></label><div class="sd-pan">
+          <div><p class="sd-h">Ta place selon ce qu’il écrit</p><ul class="sd-g"><li><span class="sd-pl t">6e</span><span>plombier airbnb nantes<small>2 places gagnées</small></span><em>vu 104 fois</em></li><li><span class="sd-pl t">8e</span><span>dépannage location saisonnière nantes</span><em>vu 88 fois</em></li><li><span class="sd-pl">11e</span><span>électricien conciergerie nantes<small>Nouvelle</small></span><em>vu 57 fois</em></li><li><span class="sd-pl t">1er</span><span>atelier martin nantes</span><em>vu 14 fois</em></li></ul></div>
+          <div><p class="sd-h">La page Dépannage à Nantes</p><p class="sd-p">Ta fiche y est présentée. Plus cette page monte sur Google, plus on te voit.</p><div class="sd-3"><div><b>241</b>personnes sur la page</div><div><b>19</b>ont ouvert ta fiche</div><div><b>1 640</b>fois vue sur Google</div></div></div>
+        </div>
+        <input type="radio" name="sd-etape" id="sd-etape-1" checked><label class="sd-e" for="sd-etape-1"><span class="sd-ro"><i class="ph ph-identification-card"></i></span><span>Il ouvre ta fiche</span><span class="sd-n">58<small>personnes</small></span><span class="sd-ca"><i class="ph-bold ph-caret-down"></i></span></label><div class="sd-pan">
+          <div><p class="sd-h">Combien, semaine après semaine</p><div class="sd-wk" role="img" aria-label="Il y a 3 semaines : 11 personnes, Il y a 2 semaines : 13 personnes, La semaine dernière : 16 personnes, Cette semaine : 18 personnes"><div><b>11</b><i style="height:37%"></i><span>Il y a 3 semaines</span></div><div><b>13</b><i style="height:43%"></i><span>Il y a 2 semaines</span></div><div><b>16</b><i style="height:53%"></i><span>La semaine dernière</span></div><div><b>18</b><i style="height:60%"></i><span>Cette semaine</span></div></div><p class="sd-p">Soit 14 de plus qu’avant. Chacun te lit 48 s en moyenne.</p></div>
+          <div><p class="sd-h">Comment ils t’ont trouvé</p><ul class="sd-r"><li><span class="sd-i"><i class="ph ph-magnifying-glass"></i></span><span>Google<small>Ils ont fait une recherche</small></span><strong>24 personnes</strong></li><li><span class="sd-i"><i class="ph ph-storefront"></i></span><span>Annuaire Guidhôte<small>Ils cherchaient un pro sur le site</small></span><strong>19 personnes</strong></li><li><span class="sd-i"><i class="ph ph-link-simple"></i></span><span>Lien direct<small>Le lien que tu as envoyé</small></span><strong>8 personnes</strong></li><li><span class="sd-i"><i class="ph ph-instagram-logo"></i></span><span>Instagram<small>Ils ont vu ton profil</small></span><strong>4 personnes</strong></li><li><span class="sd-i"><i class="ph ph-robot"></i></span><span>Assistant IA<small>ChatGPT ou un autre a donné ton lien</small></span><strong>3 personnes</strong></li></ul></div>
+          <div><p class="sd-h">Où ils se trouvent</p><ul class="sd-b"><li><span>Nantes</span><strong>28</strong><i><u style="width:100%"></u></i></li><li><span>Rezé</span><strong>7</strong><i><u style="width:25%"></u></i></li><li><span>Saint-Herblain</span><strong>5</strong><i><u style="width:18%"></u></i></li><li><span>Paris</span><strong>3</strong><i><u style="width:11%"></u></i></li><li><span>Vertou</span><strong>3</strong><i><u style="width:11%"></u></i></li></ul></div>
+          <div><p class="sd-h">Sur quel écran</p><ul class="sd-b"><li><span>Téléphone</span><strong>41</strong><i><u style="width:100%"></u></i></li><li><span>Ordinateur</span><strong>17</strong><i><u style="width:41%"></u></i></li></ul></div>
+        </div>
+        <input type="radio" name="sd-etape" id="sd-etape-2"><label class="sd-e" for="sd-etape-2"><span class="sd-ro"><i class="ph ph-globe"></i></span><span>Il va sur ton site ou Instagram</span><span class="sd-n">11<small>clics</small></span><span class="sd-ca"><i class="ph-bold ph-caret-down"></i></span></label><div class="sd-pan">
+          <div><p class="sd-h">Où ils ont cliqué</p><ul class="sd-r"><li><span class="sd-i"><i class="ph ph-globe"></i></span><span>Ton site internet</span><strong>7 clics</strong></li><li><span class="sd-i"><i class="ph ph-instagram-logo"></i></span><span>Ton Instagram</span><strong>4 clics</strong></li></ul></div>
+          <div><p class="sd-h">À quoi ça sert</p><p class="sd-p">Un hôte qui va voir ton site hésite encore. Montre-lui des chantiers terminés, tes délais et tes prix.</p></div>
+        </div>
+        <input type="radio" name="sd-etape" id="sd-etape-3"><label class="sd-e" for="sd-etape-3"><span class="sd-ro"><i class="ph ph-chat-text"></i></span><span>Il t’écrit</span><span class="sd-n">5<small>demandes</small></span><span class="sd-ca"><i class="ph-bold ph-caret-down"></i></span></label><div class="sd-pan">
+          <div><p class="sd-h">Tes demandes, semaine après semaine</p><div class="sd-wk" role="img" aria-label="Il y a 3 semaines : 1 demande, Il y a 2 semaines : 1 demande, La semaine dernière : 1 demande, Cette semaine : 2 demandes"><div><b>1</b><i style="height:30%"></i><span>Il y a 3 semaines</span></div><div><b>1</b><i style="height:30%"></i><span>Il y a 2 semaines</span></div><div><b>1</b><i style="height:30%"></i><span>La semaine dernière</span></div><div><b>2</b><i style="height:60%"></i><span>Cette semaine</span></div></div><p class="sd-p">Soit 3 de plus qu’avant.</p></div>
+          <div><p class="sd-h">Ce qui fait la différence</p><p class="sd-p">Un hôte écrit souvent à plusieurs pros. Réponds dans la journée, même pour dire que tu rappelles demain.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="sd-tiles"><div class="sd-tile on"><div class="sd-tile-l"><i class="ph ph-users"></i>Visiteurs</div><div class="sd-tile-h"></div><div class="sd-tile-v">58</div><span class="sd-tile-d">+31 %</span></div><div class="sd-tile"><div class="sd-tile-l"><i class="ph ph-eye"></i>Vues de la fiche</div><div class="sd-tile-h"></div><div class="sd-tile-v">73</div><span class="sd-tile-d">+35 %</span></div><div class="sd-tile"><div class="sd-tile-l"><i class="ph ph-timer"></i>Temps de lecture</div><div class="sd-tile-h">moyen par visiteur</div><div class="sd-tile-v">48 s</div><span class="sd-tile-d">+4 %</span></div><div class="sd-tile"><div class="sd-tile-l"><i class="ph ph-cursor-click"></i>Clics</div><div class="sd-tile-h">site, Instagram</div><div class="sd-tile-v">11</div><span class="sd-tile-d">+37 %</span></div><div class="sd-tile"><div class="sd-tile-l"><i class="ph ph-chat-circle"></i>Demandes reçues</div><div class="sd-tile-h"></div><div class="sd-tile-v">5</div><span class="sd-tile-d">+3</span></div><div class="sd-tile"><div class="sd-tile-l"><i class="ph ph-magnifying-glass"></i>Vu sur Google</div><div class="sd-tile-h">affichages</div><div class="sd-tile-v">340</div><span class="sd-tile-d">+52 %</span></div></div>
-    <div class="sd-card sd-chart">
-      <div class="sd-chart-top"><h3 class="sd-card-t">Visiteurs <span style="font-family:'Outfit','Outfit Fallback',sans-serif;font-size:13px;color:#5A6B57">· par jour</span></h3>
-      <div class="sd-legend"><span><b></b>30 derniers jours</span><span><b class="prev"></b>30 jours d'avant</span></div></div>
-      <svg viewBox="0 0 600 150" preserveAspectRatio="none" class="sd-svg" role="img" aria-label="Courbe des visiteurs sur 30 jours (exemple)">
-        <defs><linearGradient id="sd-fill-depannage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e9d54" stop-opacity=".22"/><stop offset="1" stop-color="#1e9d54" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0.0,107.4 L20.7,111.7 L41.4,68.3 L62.1,97.7 L82.8,79.7 L103.4,100.7 L124.1,57.7 L144.8,86.0 L165.5,86.9 L186.2,78.5 L206.9,49.4 L227.6,60.5 L248.3,78.8 L269.0,60.9 L289.7,54.9 L310.3,91.9 L331.0,38.9 L351.7,46.3 L372.4,36.5 L393.1,74.6 L413.8,68.2 L434.5,61.0 L455.2,28.9 L475.9,39.1 L496.6,26.7 L517.2,50.5 L537.9,50.0 L558.6,24.3 L579.3,57.8 L600.0,19.6 L600,150 L0,150 Z" fill="url(#sd-fill-depannage)"/>
-        <path d="M0.0,109.6 L20.7,85.5 L41.4,102.9 L62.1,88.0 L82.8,100.5 L103.4,108.3 L124.1,125.5 L144.8,118.3 L165.5,76.9 L186.2,102.8 L206.9,118.5 L227.6,86.7 L248.3,98.0 L269.0,80.4 L289.7,117.1 L310.3,90.6 L331.0,82.2 L351.7,98.4 L372.4,109.3 L393.1,103.2 L413.8,108.5 L434.5,84.3 L455.2,73.7 L475.9,77.7 L496.6,93.7 L517.2,71.7 L537.9,83.9 L558.6,67.6 L579.3,76.6 L600.0,106.7" fill="none" stroke="#5A6B57" stroke-width="1.6" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
-        <path d="M0.0,107.4 L20.7,111.7 L41.4,68.3 L62.1,97.7 L82.8,79.7 L103.4,100.7 L124.1,57.7 L144.8,86.0 L165.5,86.9 L186.2,78.5 L206.9,49.4 L227.6,60.5 L248.3,78.8 L269.0,60.9 L289.7,54.9 L310.3,91.9 L331.0,38.9 L351.7,46.3 L372.4,36.5 L393.1,74.6 L413.8,68.2 L434.5,61.0 L455.2,28.9 L475.9,39.1 L496.6,26.7 L517.2,50.5 L537.9,50.0 L558.6,24.3 L579.3,57.8 L600.0,19.6" fill="none" stroke="#004C3F" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
-      </svg>
-    </div>
-    <div class="sd-grid">
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-compass"></i></span><div><h3 class="sd-card-t">Comment ils te trouvent</h3><div class="sd-card-s">Provenance des visiteurs</div></div></div><div class="sd-bar"><span class="sd-bar-l">Google</span><span class="sd-bar-t"><span style="width:46%"></span></span><span class="sd-bar-p">46 %</span></div><div class="sd-bar"><span class="sd-bar-l">Page « Dépannage à Nantes »</span><span class="sd-bar-t"><span style="width:28%"></span></span><span class="sd-bar-p">28 %</span></div><div class="sd-bar"><span class="sd-bar-l">Accès direct</span><span class="sd-bar-t"><span style="width:13%"></span></span><span class="sd-bar-p">13 %</span></div><div class="sd-bar"><span class="sd-bar-l">Instagram</span><span class="sd-bar-t"><span style="width:7%"></span></span><span class="sd-bar-p">7 %</span></div><div class="sd-bar"><span class="sd-bar-l">IA (ChatGPT, Perplexity…)</span><span class="sd-bar-t"><span style="width:6%"></span></span><span class="sd-bar-p">6 %</span></div></div>
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-magnifying-glass"></i></span><div><h3 class="sd-card-t">Sur Google</h3><div class="sd-card-s">Tes recherches et ta place</div></div></div><div class="sd-q"><span class="sd-q-n">plombier airbnb nantes</span><span class="sd-q-p">6e place</span><span class="sd-q-m">104 affichages · 4 clics</span></div><div class="sd-q"><span class="sd-q-n">dépannage location saisonnière nantes</span><span class="sd-q-p">8e place</span><span class="sd-q-m">88 affichages · 3 clics</span></div><div class="sd-q"><span class="sd-q-n">électricien conciergerie nantes</span><span class="sd-q-p">11e place</span><span class="sd-q-m">57 affichages · 1 clic</span></div><div class="sd-q"><span class="sd-q-n">atelier martin nantes</span><span class="sd-q-p">1re place</span><span class="sd-q-m">14 affichages · 5 clics</span></div></div>
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-buildings"></i></span><div><h3 class="sd-card-t">Page « Dépannage à Nantes »</h3><div class="sd-card-s">Ta fiche y est présentée aux hôtes de Nantes</div></div></div><div class="sd-nums"><div class="sd-num"><div class="sd-num-v">241</div><div class="sd-num-l">visiteurs de la page</div></div><div class="sd-num"><div class="sd-num-v">19</div><div class="sd-num-l">venus sur ta fiche depuis la page</div></div><div class="sd-num"><div class="sd-num-v">8,1</div><div class="sd-num-l">place moyenne Google</div></div></div></div>
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-map-pin"></i></span><div><h3 class="sd-card-t">D'où ils viennent</h3><div class="sd-card-s">Lieu de connexion des visiteurs</div></div></div><div class="sd-bar"><span class="sd-bar-l">Nantes</span><span class="sd-bar-t"><span style="width:49%"></span></span><span class="sd-bar-p">49 %</span></div><div class="sd-bar"><span class="sd-bar-l">Rezé</span><span class="sd-bar-t"><span style="width:12%"></span></span><span class="sd-bar-p">12 %</span></div><div class="sd-bar"><span class="sd-bar-l">Saint-Herblain</span><span class="sd-bar-t"><span style="width:9%"></span></span><span class="sd-bar-p">9 %</span></div><div class="sd-bar"><span class="sd-bar-l">Paris</span><span class="sd-bar-t"><span style="width:6%"></span></span><span class="sd-bar-p">6 %</span></div><div class="sd-bar"><span class="sd-bar-l">Vertou</span><span class="sd-bar-t"><span style="width:5%"></span></span><span class="sd-bar-p">5 %</span></div></div>
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-device-mobile"></i></span><div><h3 class="sd-card-t">Sur quel écran</h3><div class="sd-card-s">Téléphone, ordinateur ou tablette</div></div></div><div class="sd-bar"><span class="sd-bar-l">Téléphone</span><span class="sd-bar-t"><span style="width:66%"></span></span><span class="sd-bar-p">66 %</span></div><div class="sd-bar"><span class="sd-bar-l">Ordinateur</span><span class="sd-bar-t"><span style="width:31%"></span></span><span class="sd-bar-p">31 %</span></div><div class="sd-bar"><span class="sd-bar-l">Tablette</span><span class="sd-bar-t"><span style="width:3%"></span></span><span class="sd-bar-p">3 %</span></div></div>
-      <div class="sd-card"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-cursor-click"></i></span><div><h3 class="sd-card-t">Clics sur ta fiche</h3><div class="sd-card-s">Ce que les visiteurs ont ouvert</div></div></div><div class="sd-bar"><span class="sd-bar-l">Site</span><span class="sd-bar-t"><span style="width:100%"></span></span><span class="sd-bar-p">7</span></div><div class="sd-bar"><span class="sd-bar-l">Instagram</span><span class="sd-bar-t"><span style="width:57%"></span></span><span class="sd-bar-p">4</span></div></div>
-      <div class="sd-card sd-wide"><div class="sd-card-h"><span class="sd-ic"><i class="ph ph-lightbulb"></i></span><div><h3 class="sd-card-t">Ce qu'il faut retenir</h3><div class="sd-card-s">Sur les 30 derniers jours</div></div></div><ul class="sd-list"><li><i class="ph-bold ph-check-circle"></i><span>La page « Dépannage à Nantes » t'a amené 19 visiteurs : les hôtes de ta ville trouvent ta fiche au moment où ils ont une panne.</span></li><li><i class="ph-bold ph-check-circle"></i><span>Tu es 6e sur « plombier airbnb nantes » : ajoute Rezé et Saint-Herblain à ta zone, des hôtes de là-bas te lisent déjà.</span></li><li><i class="ph-bold ph-check-circle"></i><span>5 demandes ce mois-ci : en dépannage, l'hôte appelle souvent le premier qui répond. Réponds vite, même pour dire quand tu peux passer.</span></li></ul></div>
-    </div>
-  </div>
   <div class="sd-foot">
-    <span><i class="ph-bold ph-envelope-simple"></i>Un bilan par e-mail le 1er de chaque mois</span>
-    <span><i class="ph-bold ph-file-pdf"></i>Enregistrable en PDF</span>
-    <span><i class="ph-bold ph-arrows-left-right"></i>Comparé à la période d'avant</span>
+    <span><i class="ph-bold ph-envelope-simple"></i>Un bilan par e-mail chaque mois</span>
+    <span><i class="ph-bold ph-calendar-blank"></i>Sur 4 semaines, 3 mois ou 12 mois</span>
+    <span><i class="ph-bold ph-file-pdf"></i>À enregistrer en PDF</span>
   </div>
 </div>
 </section>
