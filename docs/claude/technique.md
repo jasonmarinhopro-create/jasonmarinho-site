@@ -700,3 +700,11 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - **Une seule étiquette par ligne** dans la liste (brouillon, réponse prête ou à répondre) ; le reste en texte gris. Les actions rares d'une conversation sont dans le menu « ⋮ ».
 - **Retours du 23/12/2026** : fil et pied de page à 940 px, texte à 15 px ; aucune barre de défilement visible dans les colonnes et pas de trait vert sur la ligne ouverte (`.mails-col`, `rowOn`). Réponses proposées : voir « Réponse écrite » dans `prospection.md`.
 - **La réponse s'écrit à la suite de la conversation** (`Composer` dans le fil, `data-defile`) : jamais une fenêtre à part avec son propre défilement. La zone de texte grandit seule, largeur de lecture 760 px au plus.
+
+## Vraie adresse des visiteurs sur le serveur OVH (26/12/2026)
+
+- **Panne trouvée** : le réseau Docker « web » n'a pas d'IPv6. Pour chaque visite en IPv6, Docker remplaçait l'adresse du visiteur par la sienne (172.18.x) : environ 1 visite sur 10, du 13 au 26/12. Effets : un contrat signé le 16/12 porte une adresse interne, pays manquants dans les statistiques, limites anti-abus partagées entre ces visiteurs. L'adresse perdue ne se retrouve pas.
+- **Correction** : Caddy reçoit les visiteurs par un réseau à lui, « entree » (IPv6 activé), et joint les projets par « web ». Ne jamais le retirer de « entree ».
+- **Pas de `trusted_proxies`** dans le Caddyfile : rien n'est placé devant Caddy, et cette option laissait un visiteur vu en adresse interne déclarer l'adresse de son choix. À revoir seulement si un service (Cloudflare…) passe un jour devant.
+- `preparer.sh` contrôle site et app en IPv4 et IPv6 après chaque relance de Caddy et revient seul à l'ancienne configuration en cas d'échec.
+- **Contrôle** : workflow « Serveur : contrôle réseau » (à la main, lecture seule) ; « internes » doit rester proche de 0 (seuls les appels du serveur à lui-même).

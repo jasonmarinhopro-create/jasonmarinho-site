@@ -38,6 +38,8 @@ J
 systemctl enable --now docker
 systemctl restart docker
 docker network inspect web >/dev/null 2>&1 || docker network create web
+# Entrée des visiteurs, avec IPv6 : Caddy y voit leur vraie adresse
+docker network inspect entree >/dev/null 2>&1 || docker network create --ipv6 --subnet fd7a:6775:6964:1::/64 entree
 docker --version; docker compose version
 fin
 
@@ -111,11 +113,32 @@ fin
 
 etape "Dossiers et Caddy commun"
 install -d -m 755 -o deploiement -g deploiement /srv/projets /srv/caddy /srv/caddy/sites
+for f in Caddyfile compose.yml; do [ -f "/srv/caddy/$f" ] && cp -p "/srv/caddy/$f" "/srv/caddy/$f.precedent"; done
 install -m 644 -o deploiement -g deploiement "$SOURCES/caddy/Caddyfile" /srv/caddy/Caddyfile
 install -m 644 -o deploiement -g deploiement "$SOURCES/caddy/compose.yml" /srv/caddy/compose.yml
 # Un bloc vide pour que l'import fonctionne avant le premier projet
 [ -n "$(ls /srv/caddy/sites/*.caddy 2>/dev/null)" ] || { echo "# vide" > /srv/caddy/sites/00-vide.caddy; chown deploiement: /srv/caddy/sites/00-vide.caddy; }
-cd /srv/caddy && docker compose up -d --force-recreate
+cd /srv/caddy
+# Configuration vérifiée avant de couper quoi que ce soit
+docker run --rm -v /srv/caddy/Caddyfile:/etc/caddy/Caddyfile:ro -v /srv/caddy/sites:/srv/caddy/sites:ro \
+  caddy:2.10-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
+  || { echo "Caddyfile refusé"; for f in Caddyfile compose.yml; do cp -p "$f.precedent" "$f"; done; exit 1; }
+repond() { # toutes les adresses en IPv4 et IPv6, 40 s au plus
+  [ -f /srv/caddy/sites/guidhote.caddy ] || return 0
+  for _ in $(seq 1 10); do
+    ok=1
+    for v in 4 6; do for u in https://guidhote.fr/ https://app.guidhote.fr/auth/login; do
+      [ "$(curl -$v -s -o /dev/null -m 5 -w '%{http_code}' "$u")" = 200 ] || ok=0
+    done; done
+    [ $ok = 1 ] && return 0; sleep 3
+  done; return 1
+}
+if docker compose up -d --force-recreate && repond; then echo "Caddy : site et app répondent en IPv4 et IPv6"
+else
+  echo "Caddy ne répond pas : retour à la configuration précédente"
+  for f in Caddyfile compose.yml; do [ -f "$f.precedent" ] && cp -p "$f.precedent" "$f"; done
+  docker compose up -d --force-recreate; repond && echo "Ancienne configuration rétablie"; exit 1
+fi
 fin
 
 etape "Bilan"

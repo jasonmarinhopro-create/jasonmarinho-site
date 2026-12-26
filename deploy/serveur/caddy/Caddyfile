@@ -2,10 +2,8 @@
 # « Préparer le serveur »). Chaque projet ajoute son propre fichier dans
 # /srv/caddy/sites/<projet>.caddy : ajouter un projet ne touche jamais aux autres.
 {
-	servers {
-		# IP réelle des visiteurs : Caddy est le seul point d'entrée
-		trusted_proxies static private_ranges
-	}
+	# Aucun « trusted_proxies » : Caddy est le seul point d'entrée, l'adresse du
+	# visiteur est celle de la connexion, jamais celle d'un en-tête qu'il envoie.
 	log {
 		output stderr
 		level WARN

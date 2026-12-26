@@ -15,7 +15,9 @@ services:
       - ./sites:/srv/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
-    networks: [web]
+    # entree : reçoit les visiteurs, avec IPv6 (sinon Docker remplace leur adresse
+    # par la sienne) ; web : joint les projets.
+    networks: [entree, web]
     logging:
       driver: local
       options: { max-size: "10m", max-file: "3" }
@@ -23,5 +25,7 @@ volumes:
   caddy_data:
   caddy_config:
 networks:
+  entree:
+    external: true
   web:
     external: true
