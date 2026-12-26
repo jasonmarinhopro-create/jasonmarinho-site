@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-27 · reservation-directe · Abritel impose la parité tarifaire avec ton site direct dès le 29 octobre (https://www.rentalscaleup.com/fr/vrbo-impose-a-tous-les-hotes-une-commission-unique-de-12-ce-qui-change-le-29-octobre/)
-- 2026-10-27 · menage · Vacances scolaires du 19 décembre : prépare ton planning ménage pour les hôtes · pour menage (https://www.service-public.gouv.fr/particuliers/vosdroits/F31952?lang=fr)
 - 2026-10-28 · reglementation · Poêle ou cheminée dans ton meublé : le ramonage annuel est obligatoire
 - 2026-10-28 · photo-video · Fin d'année chez les hôtes : propose des séances photos d'hiver maintenant · pour photographe
 - 2026-10-29 · plateformes · Airbnb interdit les corvées de départ imposées aux voyageurs dès le 20 novembre · pour menage (https://selectra.info/assurance/actualites/marche/airbnb-20-novembre-regles-hote-degats)
