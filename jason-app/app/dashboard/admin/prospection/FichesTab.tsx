@@ -146,7 +146,7 @@ export default function FichesTab({ audience, data, contacts = [] }: { audience:
 }
 
 const s: Record<string, React.CSSProperties> = {
-  k: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 8 },
+  k: { display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 700, color: 'var(--text-3)', marginBottom: 8 },
   big: { fontFamily: 'var(--font-fraunces), serif', fontSize: 30, fontWeight: 400, color: 'var(--text)', lineHeight: 1.1 },
   small: { fontFamily: 'inherit', fontSize: 13, color: 'var(--text-3)' },
   bar: { display: 'flex', height: 6, borderRadius: 99, background: 'var(--bg)', overflow: 'hidden', margin: '10px 0 8px' },

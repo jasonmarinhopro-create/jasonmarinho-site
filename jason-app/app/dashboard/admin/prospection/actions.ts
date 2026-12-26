@@ -11,6 +11,7 @@ import { relaunchOutreach } from '@/lib/outreach/relaunch'
 import { searchGooglePlaces, searchSirene, findEmailOnSite, type FoundContact } from '@/lib/outreach/sources'
 import { cleanTag, mergeTags, normalizeTag, type Audience, type Stage } from '@/lib/outreach/engine'
 import type { CsvContact } from '@/lib/outreach/csv'
+import { PLUS_TARD } from '@/lib/outreach/file'
 import { clampCeiling } from '@/lib/outreach/warmup'
 import { parisToday } from '@/lib/stripe/deposit-window'
 
@@ -473,10 +474,23 @@ export async function addBacklink(input: { nom: string; domaine: string; url?: s
 // ─── Réponses aux pros (22/12/2026) ─────────────────────────────────────────
 
 /** Envoie la réponse ou le rappel relu par Jason, depuis la boîte de prospection, dans le fil. */
-export async function envoyerReponse(contactId: string, subject: string, body: string): Promise<Res> {
+export async function envoyerReponse(contactId: string, subject: string, body: string, opts: { vu?: { lui: string | null; moi: string | null }; suivi?: boolean } = {}): Promise<Res<{ suivi: boolean }>> {
   return wrap(async () => {
     const db = await requireAdmin()
-    await sendManualReply(db, contactId, subject, body)
+    const r = await sendManualReply(db, contactId, subject, body, opts)
+    revalidatePath(PATH)
+    return r
+  })
+}
+
+/** « Plus tard » dans la file : le pro revient tout seul après `jours`. Une note déjà écrite est gardée. */
+export async function reporterPro(contactId: string, jours: number): Promise<Res> {
+  return wrap(async () => {
+    const db = await requireAdmin()
+    const on = new Date(Date.parse(`${parisToday()}T12:00:00Z`) + Math.min(30, Math.max(1, Math.round(jours))) * 86_400_000).toISOString().slice(0, 10)
+    const { data } = await db.from('outreach_contacts').select('next_action').eq('id', contactId).maybeSingle()
+    const { error } = await db.from('outreach_contacts').update({ next_action: data?.next_action || PLUS_TARD, next_action_on: on }).eq('id', contactId)
+    if (error) throw new Error(migrationHint(error.message))
     revalidatePath(PATH)
   })
 }

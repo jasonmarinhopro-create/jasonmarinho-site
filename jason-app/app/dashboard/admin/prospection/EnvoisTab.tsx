@@ -169,7 +169,7 @@ export default function EnvoisTab({ audience, sends, contacts, sequences, dailyC
 function Stat({ label, value, sub, accent, warn }: { label: string; value: string; sub: string; accent?: boolean; warn?: boolean }) {
   return (
     <div style={{ ...ui.card, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--text-3)' }}>{label}</span>
+      <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-3)' }}>{label}</span>
       <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: '28px', lineHeight: 1, color: warn ? 'var(--danger)' : accent ? 'var(--accent-text)' : 'var(--text)' }}>{value}</span>
       <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>{sub}</span>
     </div>
@@ -219,7 +219,7 @@ const s: Record<string, React.CSSProperties> = {
   seg: { display: 'inline-flex', flexWrap: 'wrap', padding: '3px', borderRadius: '11px', border: '1px solid var(--border)', background: 'var(--surface)' },
   segBtn: { padding: '5px 10px', borderRadius: '8px', border: 'none', background: 'transparent', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit' },
   segOn: { background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  dayHead: { padding: '8px 16px', fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.4px', textTransform: 'uppercase', color: 'var(--text-3)', background: 'var(--bg)', borderBottom: '1px solid var(--border)' },
+  dayHead: { padding: '8px 16px', fontSize: '11.5px', fontWeight: 800, color: 'var(--text-3)', background: 'var(--bg)', borderBottom: '1px solid var(--border)' },
   row: { width: '100%', display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '11px 16px', border: 'none', borderBottom: '1px solid var(--border)', background: 'transparent', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' },
   time: { fontSize: '12px', fontWeight: 700, color: 'var(--text-3)', width: '40px', flexShrink: 0, paddingTop: '2px' },
   name: { fontSize: '13.5px', color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },

@@ -92,3 +92,12 @@ Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencen
 - **Journal `outreach_echanges`** (migration 227) : contact, sens (`recu` / `envoye`), date. Jamais de texte. Rempli par `noterEchanges` : lecture de la boîte (`handleInbox`, reçus et « Envoyés »), onglet Mails, bouton « Envoyer » des réponses. Les séquences automatiques n'y sont pas.
 - **Relance** = Jason réécrit 24 h ou plus après son propre message, sans nouvelles entre les deux. `rappel_at` n'est posé que dans ce cas (`estRappel`) : avant, une première réponse était prise pour un rappel et le pro n'était plus proposé à la relance.
 - Les réponses écrites depuis Gmail ne sont pas vues : rattrapage fait à la main le 22/12/2026.
+
+## Une personne à la fois (26/12/2026, Jason : « tu peux coder tes idées », « tout automatique, c'est le principal »)
+
+- **File** : `lib/outreach/file.ts` (règles pures, testées), écran `prospection/FileView.tsx`, ouverte par « Commencer » dans la carte verte. Ordre : réponses (la plus ancienne d'abord), rappels (les plus partants d'abord), puis à classer. Jamais de rappel à un refus ni à un pro « Intéressé » (ses relances automatiques s'en chargent). Rien ne part sans le clic de Jason.
+- **« Le relancer tout seul »** : après une réponse à un pro partant ou qui demande le prix, coché d'office. Passe le pro en « Intéressé », ce qui lance la séquence « de l'intérêt à la fiche » (J+2, J+8, une dernière série 30 jours après). S'il écrit, il repasse en « A répondu » et tout s'arrête.
+- **Envoi à la main** (`sendManualReply`) : limite à part, 90 e-mails par jour sous les 100 de la boîte (avant, le plafond automatique de 50 bloquait ses réponses). La place est réservée avant l'envoi (jamais deux fois) et rien ne part si le pro a réécrit depuis l'ouverture. Le plafond automatique, lui, n'a pas changé.
+- **« Stop » d'un pro déjà en discussion** : désinscrit automatiquement (avant : ignoré). Inscriptions du dépannage détectées aussi (`syncSignups`).
+- **Ne jamais écrire « en deux minutes »** : le formulaire annonce environ 8 min et 9 étapes, avec SIRET et photo. Ne pas dire non plus que les hôtes contactent en direct une fiche gratuite : seule la première demande est offerte, avec ses coordonnées.
+- **Diagnostic du 26/12** (3 agents) : 43 pros en discussion, aucune fiche, 29 sans rappel. Le blocage est après la réponse, pas dans le volume. À mesurer avant de raccourcir le formulaire : l'étape où les pros s'arrêtent. Ménage : 17 désinscrits pour 8 réponses, à trancher au point du 4 janvier.

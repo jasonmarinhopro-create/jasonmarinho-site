@@ -443,7 +443,7 @@ const s: Record<string, React.CSSProperties> = {
   column: { maxWidth: '620px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0' },
   whenCard: { width: '100%', display: 'flex', gap: '12px', padding: '14px 16px', borderRadius: '16px', background: 'color-mix(in srgb, var(--accent-bg) 70%, var(--surface))', border: '1px solid var(--accent-border)', boxSizing: 'border-box' },
   whenIcon: { width: '32px', height: '32px', borderRadius: '10px', background: 'var(--accent-text)', color: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  kicker: { fontSize: '11px', fontWeight: 800, letterSpacing: '0.6px', textTransform: 'uppercase', color: 'var(--text-3)' },
+  kicker: { fontSize: '11px', fontWeight: 800, color: 'var(--text-3)' },
   stopBox: { width: '100%', marginTop: '12px', padding: '12px 14px', borderRadius: '14px', background: tint(AMBER, 9), border: `1px dashed ${tint(AMBER, 40)}`, fontSize: '13.5px', color: 'var(--text-2)', lineHeight: 1.5, boxSizing: 'border-box' },
   connector: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', padding: '4px 0' },
   line: { width: '2px', height: '14px', background: 'var(--border)' },

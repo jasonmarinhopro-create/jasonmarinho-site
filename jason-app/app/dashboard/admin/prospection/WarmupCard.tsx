@@ -133,7 +133,7 @@ const s: Record<string, React.CSSProperties> = {
   status: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '12px', border: '1px solid var(--border)' },
   pill: { display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 9px', borderRadius: '999px', border: '1px solid var(--border)', fontSize: '12px', fontWeight: 700, background: 'var(--surface)' },
   reasons: { margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '13px', color: 'var(--text-2)', lineHeight: 1.5 },
-  kicker: { fontSize: '11px', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '6px' },
+  kicker: { fontSize: '11px', fontWeight: 800, color: 'var(--text-3)', marginBottom: '6px' },
   stats: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))', gap: '8px' },
   tile: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '10px 12px', borderRadius: '11px', border: '1px solid var(--border)', background: 'var(--bg)' },
   logRow: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', padding: '5px 0', borderBottom: '1px solid var(--border)' },

@@ -183,7 +183,7 @@ const s: Record<string, React.CSSProperties> = {
   p: { margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--text-2)' },
   k: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)' },
   big: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 28, lineHeight: 1.1, color: 'var(--text)' },
-  lab: { display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11.5, fontWeight: 800, letterSpacing: 0.4, textTransform: 'uppercase', color: 'var(--text-3)', minWidth: 0 },
+  lab: { display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11.5, fontWeight: 800, color: 'var(--text-3)', minWidth: 0 },
   chip: { font: 'inherit', padding: '5px 11px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--panel-bg)', fontSize: 12.5, fontWeight: 700, color: 'var(--text-2)', cursor: 'pointer', textTransform: 'none', letterSpacing: 0 },
   chipOn: { border: '1px solid var(--accent-text)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
   rowHead: { font: 'inherit', display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 14px', border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--text-2)' },

@@ -11,6 +11,7 @@ import {
   afterSend, complianceFooter, guessFirstName, isoWeekday, renderTemplate, replySubject, scheduleStep,
   textToHtml, buttonsToText, DEFAULT_SIGNATURE, SIGNATURE_PHOTO_URL, normalizeTag, emailSiteMatch, FORMAL_AUDIENCES, LEGACY_DEFAULT_SIGNATURE, CLOSED_STAGES, normalizeMessageId, uniqueProDomains, isFormalText, type Audience, type Source, type Stage,
 } from './engine'
+import { LIMITE_REPONSES, PLUS_TARD } from './file'
 import { estRappel, type EchangeRow } from './echanges'
 import { isPermanentAddressError, outreachConfig, scanInbox, sendOutreachMail } from './mailer'
 import { PLAYBOOK } from './playbook'
@@ -280,9 +281,10 @@ const OPEN_FOR_SIGNUP: Stage[] = ['a_trouver', 'a_contacter', 'contacte', 'a_rep
 /** Contacts devenus inscrits ou clients (fiche photographe / ménage, compte hôte). */
 async function syncSignups(db: Db): Promise<number> {
   let changed = 0
-  const tables: Array<{ audience: Audience; table: 'photographers' | 'cleaners' }> = [
+  const tables: Array<{ audience: Audience; table: 'photographers' | 'cleaners' | 'depannage_pros' }> = [
     { audience: 'photographe', table: 'photographers' },
     { audience: 'menage', table: 'cleaners' },
+    { audience: 'depannage', table: 'depannage_pros' },
   ]
   for (const t of tables) {
     const { rows: contacts } = await allRows<{ id: string; email_norm: string | null; stage: string }>((from, to) => db.from('outreach_contacts').select('id, email_norm, stage').eq('audience', t.audience).in('stage', [...OPEN_FOR_SIGNUP, 'inscrit']).not('email_norm', 'is', null).order('id').range(from, to), 20_000)
@@ -383,7 +385,7 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
   const cfg = outreachConfig()
   if (!cfg) return empty
   // Contacts à surveiller : ceux qu'on a déjà contactés
-  const { rows: contacted } = await allRows<{ id: string; email_norm: string | null; stage: string }>((from, to) => db.from('outreach_contacts').select('id, email_norm, stage').not('last_contacted_at', 'is', null).not('email_norm', 'is', null).order('id').range(from, to), 20_000)
+  const { rows: contacted } = await allRows<{ id: string; email_norm: string | null; stage: string; my_reply_at?: string | null }>((from, to) => db.from('outreach_contacts').select('id, email_norm, stage, my_reply_at').not('last_contacted_at', 'is', null).not('email_norm', 'is', null).order('id').range(from, to), 20_000)
   const byEmail = new Map((contacted ?? []).map(c => [c.email_norm as string, c]))
   // Fil de discussion : nos Message-ID des 90 derniers jours → contact
   const idByContact = new Map((contacted ?? []).map(c => [c.id as string, c.email_norm as string]))
@@ -404,8 +406,15 @@ export async function handleInbox(db: Db, settings: Settings, opts: { sinceDays?
   let replies = 0, optOuts = 0, notInterested = 0
   for (const [email, when] of Array.from(scan.replies.entries())) {
     const c = byEmail.get(email)
-    if (!c || ['a_repondu', 'interesse', 'inscrit', 'client', 'desinscrit', 'invalide', 'pas_interesse'].includes(c.stage)) continue
+    if (!c || ['desinscrit', 'invalide'].includes(c.stage)) continue
     const kind = scan.kinds.get(email) ?? 'reponse'
+    // Déjà en discussion (26/12/2026) : un « stop » compte toujours, et un nouveau
+    // message d'un pro « Intéressé » coupe ses relances automatiques
+    if (kind !== 'stop' && ['a_repondu', 'interesse', 'inscrit', 'client', 'pas_interesse'].includes(c.stage)) {
+      if (c.stage === 'interesse' && (!c.my_reply_at || when > new Date(c.my_reply_at))) await setStage(db, [c.id], 'a_repondu')
+      continue
+    }
+    if (kind === 'stop' && ['inscrit', 'client'].includes(c.stage)) continue
     if (kind === 'stop') {
       // « Stop » : opposition gardée pour toujours (liste d'opposition, CNIL), comme le lien de désinscription
       await db.from('outreach_contacts').update({ replied_at: when.toISOString() }).eq('id', c.id)
@@ -793,9 +802,12 @@ export async function syncPlaybookSequences(db: Db): Promise<{ sequences: number
 /**
  * Rappel écrit par Jason depuis « Réponses à traiter » (22/12/2026) : envoyé de la boîte
  * de prospection dans le fil de la dernière réponse du contact, après relecture et clic
- * de Jason. Compté dans le plafond du jour (outreach_sends, sans séquence).
+ * de Jason. Limite à part (LIMITE_REPONSES, 26/12/2026) : le plafond du jour ne bloque plus
+ * ses réponses, la boîte reste sous ses 100 e-mails par jour. `vu` : dernier message connu
+ * à l'écran ; s'il a bougé (il a réécrit, ou la réponse est déjà partie), rien n'est envoyé.
+ * `suivi` : passe le pro en « Intéressé », ce qui lance ses relances automatiques.
  */
-export async function sendManualReply(db: Db, contactId: string, subject: string, body: string): Promise<void> {
+export async function sendManualReply(db: Db, contactId: string, subject: string, body: string, opts: { vu?: { lui: string | null; moi: string | null }; suivi?: boolean } = {}): Promise<{ suivi: boolean }> {
   const cfg = outreachConfig()
   if (!cfg) throw new Error('Boîte d\'envoi non configurée.')
   const text = body.trim()
@@ -805,21 +817,42 @@ export async function sendManualReply(db: Db, contactId: string, subject: string
   if (!c.email || ['desinscrit', 'invalide'].includes(c.stage)) throw new Error('Ce contact ne doit plus recevoir d\'e-mail.')
   const { data: supp } = await db.from('outreach_suppressions').select('email_norm').eq('email_norm', c.email_norm).limit(1)
   if (supp?.length) throw new Error('Ce contact s\'est désinscrit.')
+  if (opts.vu) {
+    const t = (x: string | null | undefined) => (x ? new Date(x).getTime() : 0)
+    if (t(c.my_reply_at) > t(opts.vu.moi)) throw new Error('Une réponse lui est déjà partie. Rien n\'a été renvoyé.')
+    if (t(c.last_reply_at ?? c.replied_at) > t(opts.vu.lui)) throw new Error('Il vient de réécrire. Rien n\'est parti : recharge la page pour lire son nouveau message.')
+  }
   const settings = await loadSettings(db)
   const dayStart = parisMidnight(parisToday()).toISOString()
   const { count } = await db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', dayStart)
-  if ((count ?? 0) >= settings.daily_cap) throw new Error(`Plafond du jour atteint (${settings.daily_cap} e-mails) : réessaie demain.`)
+  if ((count ?? 0) >= LIMITE_REPONSES) throw new Error(`Limite de la boîte atteinte (${LIMITE_REPONSES} e-mails aujourd'hui) : reprends demain, rien n'est perdu.`)
   const signature = settings.signature?.trim() || DEFAULT_SIGNATURE
   const photo = settings.signature_photo ? SIGNATURE_PHOTO_URL : null
   const urls = unsubscribeUrls(c.unsubscribe_token)
   const footer = complianceFooter({ source: c.source as Source, firstMessage: false, unsubscribeUrl: urls.page, formal: FORMAL_AUDIENCES.includes(c.audience as Audience) })
   const subj = subject.trim().slice(0, 200) || 'Suite à votre message'
+  // Réservé avant l'envoi : deux clics ou deux écrans n'envoient jamais deux fois
+  const now = new Date().toISOString()
+  let prise = db.from('outreach_contacts').update({ my_reply_at: now }).eq('id', c.id)
+  prise = c.my_reply_at ? prise.eq('my_reply_at', c.my_reply_at) : prise.is('my_reply_at', null)
+  const { data: pris, error: ePrise } = await prise.select('id')
+  if (ePrise) throw new Error(ePrise.message)
+  if (!pris?.length) throw new Error('Une réponse lui est déjà partie. Rien n\'a été renvoyé.')
   const { messageId } = await sendOutreachMail(cfg, {
     to: c.email, subject: subj, text: `${text}\n\n${signature}\n\n--\n${footer}`, html: textToHtml(text, footer, signature, photo),
     inReplyTo: c.last_reply_message_id ?? null, unsubscribeUrl: urls.page, oneClickUrl: urls.oneClick,
+  }).catch(async e => {
+    // Pas parti : la place est rendue, la réponse reste à faire
+    await db.from('outreach_contacts').update({ my_reply_at: c.my_reply_at }).eq('id', c.id).eq('my_reply_at', now)
+    throw e
   })
-  const now = new Date().toISOString()
   await db.from('outreach_sends').insert({ contact_id: c.id, email: c.email, subject: subj, message_id: messageId, status: 'envoye' })
   await db.from('outreach_contacts').update({ my_reply_at: now, ...(estRappel(c) ? { rappel_at: now } : {}), last_contacted_at: now, updated_at: now }).eq('id', c.id)
+  await db.from('outreach_contacts').update({ next_action: null, next_action_on: null }).eq('id', c.id).eq('next_action', PLUS_TARD)
   await noterEchanges(db, [{ contact_id: c.id, sens: 'envoye', at: now }])
+  if (!opts.suivi || c.stage !== 'a_repondu') return { suivi: false }
+  // Séquence déjà suivie ou en pause : il reste « A répondu », avec un rappel à relire plus tard
+  const lancees = await setStage(db, [c.id], 'interesse')
+  if (!lancees.length) await setStage(db, [c.id], 'a_repondu')
+  return { suivi: lancees.length > 0 }
 }

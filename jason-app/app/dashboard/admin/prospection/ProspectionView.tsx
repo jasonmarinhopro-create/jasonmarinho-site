@@ -12,6 +12,7 @@ import type { EchangeRow } from '@/lib/outreach/echanges'
 import { useState } from 'react'
 import { SquaresFour, AddressBook, Gear, PaperPlaneTilt, SealCheck, CheckCircle, WarningCircle, XCircle, EnvelopeSimple, Lightning, MagnifyingGlass, LinkSimple } from '@phosphor-icons/react/dist/ssr'
 import { etatGeneral, METIERS, METIER_LABEL, type Cible, type Metier } from '@/lib/outreach/overview'
+import { PLUS_TARD } from '@/lib/outreach/file'
 import SequencesTab from './SequencesTab'
 import ContactsTab from './ContactsTab'
 import SourcesTab from './SourcesTab'
@@ -19,6 +20,10 @@ import SettingsTab from './SettingsTab'
 import EnvoisTab from './EnvoisTab'
 import FichesTab from './FichesTab'
 import OverviewTab from './OverviewTab'
+import FileView from './FileView'
+import { FILE_CSS } from './file-css'
+import { HH_CSS } from '../../hub-css'
+import InlineStyle from '@/components/ui/InlineStyle'
 import RepliesPanel from './RepliesPanel'
 import BacklinksTab from './BacklinksTab'
 import type { FichesAdmin } from '@/lib/revendication/service'
@@ -52,8 +57,8 @@ export default function ProspectionView({ sequences, contacts, settings, config,
   const [sub, setSub] = useState<SubTab>('envoi')
   const [metier, setMetier] = useState<Metier | 'tous'>('tous')
   const [dernier, setDernier] = useState<Metier>('photographe')
-  // Lien d'un conseil vers les réponses à traiter : ouvre la première
-  const [focusReplies, setFocusReplies] = useState(false)
+  /** « Une personne à la fois » : la file prend toute la page */
+  const [enFile, setEnFile] = useState(false)
 
   const tousOk = TOUS_OK.includes(tab)
   const actif: Metier = metier === 'tous' ? dernier : metier
@@ -61,7 +66,7 @@ export default function ProspectionView({ sequences, contacts, settings, config,
 
   function go(cible: Cible, m?: Metier) {
     if (m) choisir(m)
-    if (cible === 'reponses') { setFocusReplies(true); setTab('contacts') }
+    if (cible === 'reponses') setEnFile(true)
     else if (cible === 'liens') setTab('liens')
     else if (cible === 'fiches') setTab('fiches')
     else { setSub(cible === 'sources' ? 'sources' : cible === 'sequences' ? 'sequences' : 'envoi'); setTab('reglages') }
@@ -71,27 +76,35 @@ export default function ProspectionView({ sequences, contacts, settings, config,
   const ceiling = settings.warmup.supported ? settings.warmup.ceiling : settings.daily_cap
   const etat = etatGeneral({ configured: config.configured, paused: settings.paused, cap: settings.daily_cap, ceiling, sentToday: stats.sentToday, errors7: stats.errors7, preview: settings.warmup.preview })
   const visibles = fiches?.migration ? fiches.compteurs.visibles : 0
-  const dueReminders = contacts.filter(c => c.audience !== 'hote' && c.next_action && c.next_action_on && c.next_action_on <= today).length
+  const dueReminders = contacts.filter(c => c.audience !== 'hote' && c.next_action && c.next_action !== PLUS_TARD && c.next_action_on && c.next_action_on <= today).length
   const tone = etat.niveau === 'ok' ? s.ok : etat.niveau === 'warn' ? s.warn : s.err
 
+  if (enFile) return (
+    <div className="pf" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <InlineStyle css={HH_CSS + FILE_CSS} />
+      <FileView contacts={contacts} metier={metier} today={today} onFin={() => { setEnFile(false); window.scrollTo({ top: 0 }) }}
+        suiviActif={METIERS.filter(m => sequences.some(q => q.audience === m && q.trigger === 'etape' && q.trigger_stage === 'interesse' && q.enabled))} />
+    </div>
+  )
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div className="pf" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <InlineStyle css={HH_CSS + FILE_CSS} />
       <section className="jm-block">
         <div style={s.top}>
           <div style={{ minWidth: 0, flex: '1 1 300px' }}>
             <h1 style={s.h1}>Prospection</h1>
-            <p style={s.lead}>Photographes, équipes de ménage et dépannage : des e-mails qui partent de ta boîte et s&apos;arrêtent dès qu&apos;on te répond.</p>
           </div>
           <div style={{ ...s.state, ...tone.box }}>
             {etat.niveau === 'ok' ? <CheckCircle size={22} weight="fill" style={tone.icon} /> : etat.niveau === 'warn' ? <WarningCircle size={22} weight="fill" style={tone.icon} /> : <XCircle size={22} weight="fill" style={tone.icon} />}
             <div style={{ minWidth: 0 }}>
               <strong style={{ display: 'block', fontSize: 14, ...tone.text }}>{etat.titre}</strong>
-              <span style={{ fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.45 }}>{etat.detail}{dueReminders ? ` ${dueReminders} rappel${dueReminders > 1 ? 's' : ''} à faire dans Contacts.` : ''}</span>
+              {(etat.niveau !== 'ok' || dueReminders > 0) && <span style={{ fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.45 }}>{etat.niveau !== 'ok' ? etat.detail : ''}{dueReminders ? ` ${dueReminders} note${dueReminders > 1 ? 's' : ''} à la date du jour dans Contacts.` : ''}</span>}
             </div>
           </div>
         </div>
         <div style={s.nav}>
-          <SectionTabs label="Section" value={tab} onChange={k => { setTab(k); setFocusReplies(false) }}
+          <SectionTabs label="Section" value={tab} onChange={setTab}
             tabs={TABS.map(t => t.key === 'fiches' ? { ...t, court: 'Fiches', n: visibles } : t.key === 'apercu' ? { ...t, court: 'Aperçu' } : t)} />
           {!SANS_METIER.includes(tab) && <div style={s.chips} role="radiogroup" aria-label="Métier">
             <span style={{ fontSize: 12, color: 'var(--text-3)', marginRight: 2 }}>Métier</span>
@@ -104,10 +117,10 @@ export default function ProspectionView({ sequences, contacts, settings, config,
         </div>
       </section>
 
-      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} backlinks={backlinks} echanges={echanges} />}
+      {tab === 'apercu' && <OverviewTab metier={metier} contacts={contacts} stats={stats} settings={settings} config={config} fiches={fiches} onGo={go} onFile={() => { setEnFile(true); window.scrollTo({ top: 0 }) }} today={today} backlinks={backlinks} echanges={echanges} />}
       {tab === 'fiches' && <FichesTab audience={metier} data={fiches} contacts={contacts} />}
       {tab === 'envois' && <EnvoisTab audience={metier} sends={sends} contacts={contacts} sequences={sequences} dailyCap={settings.daily_cap} />}
-      {tab === 'contacts' && <RepliesPanel audience={actif} contacts={contacts} openFirst={focusReplies} />}
+      {tab === 'contacts' && <RepliesPanel audience={actif} contacts={contacts} />}
       {tab === 'contacts' && <ContactsTab audience={actif} contacts={contacts} sequences={sequences} today={today} />}
       {tab === 'liens' && <BacklinksTab rows={backlinks} contacts={contacts} />}
       {tab === 'reglages' && (
@@ -129,14 +142,13 @@ export default function ProspectionView({ sequences, contacts, settings, config,
 const AMB = 'var(--ton-ambre)'
 const s = {
   top: { display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'flex-start' },
-  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 30, lineHeight: 1.15, color: 'var(--text)' },
-  lead: { margin: '4px 0 0', fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5 },
-  state: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 16px', borderRadius: 14, flex: '1 1 320px', maxWidth: 520, minWidth: 0 },
+  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 300, fontSize: 34, lineHeight: 1.15, color: 'var(--text)' },
+  state: { display: 'flex', gap: 10, alignItems: 'center', padding: '9px 16px', borderRadius: 14, maxWidth: 520, minWidth: 0 },
   nav: { display: 'flex', flexWrap: 'wrap', gap: '10px 16px', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--line-soft)' },
   n: { fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 999, background: 'var(--tile-bg)', color: 'var(--text-2)' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
-  chip: { padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--surface)', fontSize: 13, fontWeight: 700, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit' },
-  chipOn: { border: '1px solid var(--accent-text)', background: 'var(--accent-bg)', color: 'var(--accent-text)' },
+  chip: { padding: '8px 14px', borderRadius: 999, border: 0, background: 'var(--tile-bg)', fontSize: 13.5, fontWeight: 500, color: 'var(--text-2)', cursor: 'pointer', fontFamily: 'inherit' },
+  chipOn: { background: 'var(--tab-pill)', color: 'var(--tab-on)', fontWeight: 600 },
   ok: { box: { background: 'var(--accent-bg)' }, icon: { color: 'var(--accent-text)', flexShrink: 0 }, text: { color: 'var(--accent-text)' } },
   warn: { box: { background: `color-mix(in srgb, ${AMB} 10%, transparent)` }, icon: { color: AMB, flexShrink: 0 }, text: { color: 'var(--ton-ambre-fonce)' } },
   err: { box: { background: 'color-mix(in srgb, var(--danger) 9%, transparent)' }, icon: { color: 'var(--danger)', flexShrink: 0 }, text: { color: 'var(--danger)' } },

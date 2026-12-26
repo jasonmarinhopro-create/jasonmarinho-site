@@ -63,7 +63,8 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | Page | Nouveau style |
 |---|---|
 | Accueil hôte, accueils des pros, Vue d'ensemble admin | Fait |
-| Réseaux sociaux, Prospection (admin) | Refaites le 22/12, avec leurs propres composants |
+| Réseaux sociaux (admin) | Refaite le 22/12, avec ses propres composants |
+| **Prospection et E-mails de la plateforme (admin)** | Fait le 26/12/2026 (`prospection.md`, « Une personne à la fois ») : `HH_CSS` + `prospection/file-css.ts` (classes `pf-`), carte verte « N pros attendent un mot de toi », file plein écran, détail replié |
 | **Formations** (`/dashboard/formations`) | Fait le 23/12/2026 : bibliothèque de livres en papier découpé, 4 onglets dont Parcours, marque-pages sur la fiche, leçon en livre ouvert (`formations.md`, « La bibliothèque ») |
 | Pros : Devis, Trouver des clients, Demandes reçues | Fait le 23/12/2026 (styles `pp-` dans `components/pros/pages-css.ts`). **Trouver des clients est prévue pour 50 groupes et plus** (Jason) : onglets Mes groupes / À rejoindre, recherche et filtres au-delà de 8, liste qui défile dans sa carte, 6 puis « Voir les autres » sur téléphone (`lib/pros/groupes-liste.ts`). « D’autres groupes autour de Lyon » = plan dessiné (`CarteGroupes.tsx`, décor, pas une vraie carte), choisi par Jason parmi 3 idées, avec changement de ville |
 | Pros : Ma fiche | Fait le 23/12/2026 : la fiche sert de menu, une partie en plein écran sur téléphone, rien à faire glisser sur le côté (`pros-annuaire.md`, « Ma fiche : la fiche sert de menu »). Mes ménages fait le 23/12/2026 aussi (« Espace équipe de ménage »). Mes clients fait le 23/12/2026 (« Mes clients : le carnet qui relance »). Statistiques et Facturation codées le 25/12/2026 (`pros-annuaire.md`, « Mes statistiques : le chemin ») |

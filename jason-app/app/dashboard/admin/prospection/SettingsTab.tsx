@@ -118,7 +118,7 @@ export default function SettingsTab({ settings, config, today }: { settings: Set
             <textarea value={signature} onChange={e => setSignature(e.target.value)} rows={6} style={ui.textarea} />
           </label>
           <div style={s.sigPreview}>
-            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--text-3)' }}>Aperçu dans l&apos;e-mail</span>
+            <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-3)' }}>Aperçu dans l&apos;e-mail</span>
             {/* signatureToHtml échappe chaque ligne avant de la mettre en forme */}
             <div dangerouslySetInnerHTML={{ __html: signatureToHtml(signature || DEFAULT_SIGNATURE, photo ? SIGNATURE_PHOTO_URL : null) }} />
           </div>

@@ -1,193 +1,113 @@
 'use client'
 
-// Onglet « Vue d'ensemble » d'Admin → Prospection (22/12/2026, Jason : « un vrai
-// aperçu »). De haut en bas : aujourd'hui (e-mails partis, boîte, raison du
-// plafond, taux de réponse), le chemin de chaque métier, les fiches à
-// revendiquer et les conseils calculés sur les chiffres (lib/outreach/overview.ts).
+// Onglet « Vue d'ensemble » d'Admin → Prospection, en cartes (26/12/2026) : la carte
+// verte dit qui attend un mot de Jason et ouvre la file (FileView.tsx) ; à côté, les
+// envois, l'action suivante, les réponses par métier et les fiches. Le reste est replié.
 // Le filtre métier de l'en-tête ne garde que le métier choisi.
 
 import { useMemo } from 'react'
-import { CaretRight, PauseCircle, CheckCircle } from '@phosphor-icons/react/dist/ssr'
+import { CaretDown, CaretRight } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { BOITE_PAR_JOUR, METIERS, METIER_LABEL, chemin, conseils, pct, raisonPlafond, type Cible, type Conseil, type Metier } from '@/lib/outreach/overview'
+import { METIERS, METIER_LABEL, chemin, conseils, pct, type Cible, type Conseil, type Metier } from '@/lib/outreach/overview'
+import { fileDuJour, resumeFile } from '@/lib/outreach/file'
 import { dureeCourte, statsEchanges, type EchangeRow, type StatsEchanges } from '@/lib/outreach/echanges'
 import type { FichesAdmin, FicheAdminRow } from '@/lib/revendication/service'
 import type { BacklinkRow, ContactRow, MailConfig, SettingsRow, Stats } from './shared'
 
 const FICHE_METIER: Record<FicheAdminRow['metier'], Metier> = { photographer: 'photographe', cleaner: 'menage', depannage: 'depannage' }
 // Espace fine insécable de fr-FR absente de la police : espace insécable simple
+const s1 = (n: number) => (n > 1 ? 's' : '')
 const fr = (n: number) => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0')
 
-export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo, backlinks = null, echanges = null }: {
-  metier: Metier | 'tous'
-  contacts: ContactRow[]
-  stats: Stats
-  settings: SettingsRow
-  config: MailConfig
-  fiches: FichesAdmin | null
-  onGo: (cible: Cible, metier?: Metier) => void
-  backlinks?: BacklinkRow[] | null
-  echanges?: EchangeRow[] | null
+export default function OverviewTab({ metier, contacts, stats, settings, config, fiches, onGo, onFile, today, backlinks, echanges = null }: {
+  metier: Metier | 'tous'; contacts: ContactRow[]; stats: Stats; settings: SettingsRow; config: MailConfig; fiches: FichesAdmin | null
+  onGo: (cible: Cible, metier?: Metier) => void; onFile: () => void; today: string; backlinks: BacklinkRow[] | null; echanges?: EchangeRow[] | null
 }) {
-  const chemins = useMemo(() => Object.fromEntries(METIERS.map(m => [m, chemin(contacts, m)])) as Record<Metier, ReturnType<typeof chemin>>, [contacts])
   const shown = metier === 'tous' ? METIERS : [metier]
-  const ceiling = settings.warmup.supported ? settings.warmup.ceiling : settings.daily_cap
-  const raison = raisonPlafond({ cap: settings.daily_cap, ceiling, preview: settings.warmup.preview })
-  const hostinger = /hostinger/i.test(config.host ?? '')
-
+  const chemins = useMemo(() => Object.fromEntries(METIERS.map(m => [m, chemin(contacts, m)])) as Record<Metier, ReturnType<typeof chemin>>, [contacts])
+  const file = useMemo(() => resumeFile(fileDuJour(contacts.filter(c => metier === 'tous' ? c.audience in METIER_LABEL : c.audience === metier), today)), [contacts, metier, today])
   const fichesOk = !!fiches?.migration
-  const visiblesPar = useMemo(() => {
-    const m: Record<Metier, number> = { photographe: 0, menage: 0, depannage: 0 }
-    for (const f of fiches?.fiches ?? []) if (f.statut === 'visible') m[FICHE_METIER[f.metier]]++
-    return m
-  }, [fiches])
-  const revPar = useMemo(() => {
-    const m: Record<Metier, number> = { photographe: 0, menage: 0, depannage: 0 }
-    for (const f of fiches?.fiches ?? []) if (f.statut === 'revendique') m[FICHE_METIER[f.metier]]++
-    return m
-  }, [fiches])
-  const fichesActives = (fiches?.sequences ?? []).some(x => x.active)
-  const visibles = shown.reduce((n, m) => n + visiblesPar[m], 0)
-  const revendiquees = shown.reduce((n, m) => n + revPar[m], 0)
-
+  const compte = (statut: string) => { let n = 0; for (const f of fiches?.fiches ?? []) if (f.statut === statut && shown.includes(FICHE_METIER[f.metier])) n++; return n }
+  const visibles = compte('visible'), revendiquees = compte('revendique')
+  const ceiling = settings.warmup.supported ? settings.warmup.ceiling : settings.daily_cap
   const liste = conseils({
     chemins, cap: settings.daily_cap, ceiling, configured: config.configured, paused: settings.paused,
-    fiches: fichesOk ? { visibles, revendiquees, sequencesActives: fichesActives } : null,
+    fiches: fichesOk ? { visibles: fiches!.compteurs.visibles, revendiquees: (fiches!.fiches ?? []).filter(f => f.statut === 'revendique').length, sequencesActives: fiches!.sequences.some(x => x.active) } : null,
     liens: backlinks ? { aContacter: backlinks.filter(b => b.statut === 'a_contacter').length, contactes: backlinks.filter(b => b.statut !== 'a_contacter' && b.statut !== 'ecarte').length, obtenus: backlinks.filter(b => b.statut === 'lien_obtenu').length, repondus: backlinks.filter(b => b.statut === 'a_repondu').length } : null,
-  }).filter(c => metier === 'tous' || !c.action?.metier || c.action.metier === metier)
-
-  const contactes = shown.reduce((n, m) => n + chemins[m].contactes, 0)
-  const repondu = shown.reduce((n, m) => n + chemins[m].repondu, 0)
-  const taux = pct(repondu, contactes)
-  const capBar = Math.min(100, (stats.sentToday / Math.max(1, settings.daily_cap)) * 100)
+  // « Réponds aux… » : c'est la carte verte
+  }).filter(c => !c.id.startsWith('suite-') && (metier === 'tous' || !c.action?.metier || c.action.metier === metier))
+  const urgent = liste.find(c => c.niveau === 'premier' || c.niveau === 'ensuite') ?? null
+  const reste = liste.filter(c => c !== urgent)
+  const max = Math.max(1, ...shown.map(m => pct(chemins[m].repondu, chemins[m].contactes) ?? 0))
 
   return (
     <>
-      <InlineStyle css={CSS} />
-      <section className="jm-block" style={st.col}>
-        <div style={st.headRow}><h2 style={st.title}>Aujourd&apos;hui</h2><span style={st.small}>tous métiers, heure de Paris</span></div>
-        <div className="jm-strip">
-          <div>
-            <small style={st.k}>E-mails partis</small>
-            <b style={st.big}>{stats.sentToday}<em style={st.of}> / {settings.daily_cap}</em></b>
-            <div style={st.bar}><i style={{ ...st.fill, width: `${capBar}%` }} /></div>
-            <p style={st.p}>{fichesOk ? `dont ${fiches!.aujourdhui.fiches} de fiches à revendiquer · ${fiches!.attente.prospection + fiches!.attente.fiches} en attente` : `${stats.sent7} sur 7 jours`}</p>
+      <div className="pf-g">
+        <section className="hh-c hh-hero">
+          <div className="hh-hero-top">
+            {file ? <>
+              <h1 className="hh-h1">{file.total} pro{file.total > 1 ? 's' : ''} attend{file.total > 1 ? 'ent' : ''} <em>un mot de toi</em></h1>
+              <p className="hh-lead">{file.phrase}. Tu les vois l&apos;un après l&apos;autre, le texte est prêt.</p>
+            </> : <>
+              <h1 className="hh-h1">Tu as répondu <em>à tout le monde</em></h1>
+              <p className="hh-lead">Je lis ta boîte chaque jour d&apos;envoi. Le prochain qui t&apos;écrit s&apos;affiche ici.</p>
+            </>}
           </div>
-          {hostinger ? (
-            <div>
-              <small style={st.k}>Boîte Hostinger</small>
-              <b style={st.big}>{stats.sentToday}<em style={st.of}> / {BOITE_PAR_JOUR}</em></b>
-              <div style={st.bar}><i style={{ ...st.fill, width: `${Math.min(100, stats.sentToday)}%` }} /></div>
-              <p style={st.p}>les {Math.max(0, BOITE_PAR_JOUR - stats.sentToday)} autres restent pour tes propres messages</p>
-            </div>
-          ) : (
-            <div>
-              <small style={st.k}>Boîte d&apos;envoi</small>
-              <b style={{ ...st.big, fontSize: 20, paddingTop: 4 }}>{config.configured ? 'Branchée' : 'À brancher'}</b>
-              <p style={st.p}>{config.from ?? 'Voir Réglages, Envois et boîte'}</p>
-            </div>
-          )}
-          <div>
-            <small style={st.k}>Pourquoi {settings.daily_cap} par jour</small>
-            <b style={{ ...st.big, fontSize: 20, paddingTop: 4 }}>{raison.titre}</b>
-            <p style={st.p}>{raison.detail}</p>
-          </div>
-          <div>
-            <small style={st.k}>Taux de réponse{metier === 'tous' ? '' : ` · ${METIER_LABEL[metier].court}`}</small>
-            <b style={st.big}>{taux === null ? '–' : `${taux} %`}</b>
-            <p style={st.p}>{fr(repondu)} réponse{repondu > 1 ? 's' : ''} pour {fr(contactes)} pro{contactes > 1 ? 's' : ''} contacté{contactes > 1 ? 's' : ''}, depuis le début</p>
-          </div>
-        </div>
-      </section>
-
-      <div className="jm-cols2">
-        <section className="jm-block" style={st.col}>
-          <div style={st.headRow}><h2 style={st.title}>Le chemin, métier par métier</h2><span style={st.small}>depuis le début</span></div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {shown.map((m, i) => {
-              const c = chemins[m]
-              const t = pct(c.repondu, c.contactes)
-              const alerte = c.contactes >= 50 && c.desinscrits > c.repondu
-              const basse = c.aContacter < 40 && c.contactes > 0
-              return (
-                <div key={m} style={{ ...(i ? st.sep : {}) }}>
-                  <div style={st.mh}>
-                    <strong style={{ fontSize: 14, color: 'var(--text)' }}>{METIER_LABEL[m].court}</strong>
-                    {alerte ? <span style={{ ...st.tag, ...st.tagAm }}>plus de désinscrits que de réponses</span>
-                      : t !== null ? <span style={{ ...st.tag, ...st.tagOk }}>{t} % de réponses</span> : null}
-                  </div>
-                  <div className="pv-path">
-                    <Step label="À contacter" n={c.aContacter} note={basse ? 'réserve basse' : undefined} warn={basse} />
-                    <Step label="Contactés" n={c.contactes} />
-                    <Step label="Ont répondu" n={c.repondu} note={t !== null ? `${t} %` : undefined} />
-                    <Step label="Fiche ou client" n={c.gagnes} note={c.clients ? `dont ${c.clients} client${c.clients > 1 ? 's' : ''}` : undefined} end />
-                  </div>
-                  <p style={st.out}>
-                    Sortis : {c.desinscrits ? <b style={{ color: 'var(--ton-ambre-fonce)' }}>{fr(c.desinscrits)} désinscrit{c.desinscrits > 1 ? 's' : ''}</b> : '0 désinscrit'}
-                    {c.desinscrits && c.contactes ? ` (${pct(c.desinscrits, c.contactes)} %)` : ''}
-                    {c.sansSuite ? ` · ${c.sansSuite} réponse${c.sansSuite > 1 ? 's' : ''} sans fiche pour l'instant` : ''}
-                    {c.aTrouver ? ` · ${fr(c.aTrouver)} sans e-mail` : ''}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
+          {file && <div className="hh-hero-bottom"><button type="button" className="hh-cta y" onClick={onFile}>Commencer <CaretRight size={14} weight="bold" /></button></div>}
         </section>
 
-        <section className="jm-block" style={st.col}>
-          <div style={st.headRow}><h2 style={st.title}>Fiches à revendiquer</h2><span style={st.small}>pros pas encore inscrits</span></div>
-          {!fichesOk ? <p style={st.empty}>Pas encore prêtes (migration 215 à appliquer).</p> : (
-            <>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                <span style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 34, lineHeight: 1, color: 'var(--text)' }}>{fr(visibles)}</span>
-                <span style={{ ...st.small, fontSize: 13 }}>fiche{visibles > 1 ? 's' : ''} visible{visibles > 1 ? 's' : ''} sur le site</span>
-              </div>
-              <div>
-                {metier === 'tous' && METIERS.map(m => <Row key={m} k={METIER_LABEL[m].court} v={fr(visiblesPar[m])} />)}
-                <Row k="Revendiquées" v={fr(revendiquees)} accent={revendiquees > 0} />
-                {metier === 'tous' && <Row k="Retirées par le pro" v={fr(fiches!.compteurs.retirees_par_le_pro)} />}
-                {metier === 'tous' && <Row k="Retirées au bout de 14 jours" v={fr(fiches!.compteurs.retirees_auto)} />}
-              </div>
-              {fichesActives ? (
-                <div style={{ ...st.notice, background: 'var(--accent-bg)' }}>
-                  <CheckCircle size={18} weight="fill" style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
-                  <span><strong style={{ color: 'var(--accent-text)' }}>E-mails actifs</strong> : {fiches!.aujourdhui.fiches} parti{fiches!.aujourdhui.fiches > 1 ? 's' : ''} aujourd&apos;hui, {fiches!.attente.fiches} en attente. Ils passent avant la prospection.</span>
-                </div>
-              ) : (
-                <div style={st.notice}>
-                  <PauseCircle size={18} weight="fill" style={{ color: 'var(--ton-ambre)', flexShrink: 0 }} />
-                  <span><strong style={{ color: 'var(--ton-ambre-fonce)' }}>E-mails en pause</strong>, ils attendent ton accord. Rien ne part tant que tu ne les as pas activés.</span>
-                </div>
-              )}
-              <button type="button" onClick={() => onGo('fiches')} style={st.btn}>Voir les fiches <CaretRight size={13} weight="bold" /></button>
-            </>
-          )}
+        <section className="hh-c" style={{ ['--i' as string]: 1 }}>
+          <span className="hh-lab">{stats.sentToday ? 'E-mails partis aujourd’hui' : 'E-mails, 7 derniers jours'}</span>
+          <div className="hh-big">{stats.sentToday || stats.sent7}{stats.sentToday > 0 && <small>sur {settings.daily_cap}</small>}</div>
+          {stats.sentToday > 0 && <span className="pf-bar" style={{ marginTop: 14 }}><i style={{ width: `${Math.min(100, (stats.sentToday / Math.max(1, settings.daily_cap)) * 100)}%` }} /></span>}
+          {settings.paused && <p className="hh-note">Envois en pause</p>}
         </section>
+
+        {urgent ? (
+          <button type="button" className="hh-c hh-link" style={{ ['--i' as string]: 2 }} onClick={() => urgent.action && onGo(urgent.action.cible, urgent.action.metier)}>
+            <span className="hh-lab" style={{ width: '100%' }}>Ensuite<span className="hh-go"><CaretRight size={13} weight="bold" /></span></span>
+            <span className="hh-ct">{urgent.titre}</span>
+          </button>
+        ) : (
+          <section className="hh-c" style={{ ['--i' as string]: 2 }}><span className="hh-lab">Ensuite</span><p className="hh-ct">Rien d&apos;urgent, tout suit son cours</p></section>
+        )}
+
+        <section className="hh-c w" style={{ ['--i' as string]: 3 }}>
+          <h2 className="pf-ct" style={{ marginBottom: 8 }}>Qui te répond</h2>
+          {shown.map(m => {
+            const c = chemins[m], t = pct(c.repondu, c.contactes)
+            return (
+              <details key={m} className="pf-m">
+                <summary><span>{METIER_LABEL[m].court}</span><span className="pf-bar"><i style={{ width: `${((t ?? 0) / max) * 100}%` }} /></span><span>{t === null ? 'pas encore écrit' : `${t} % · ${fr(c.repondu)} sur ${fr(c.contactes)}`}</span><CaretDown size={12} weight="bold" /></summary>
+                <p>{[`${fr(c.aContacter)} encore à contacter`, c.gagnes ? `${fr(c.gagnes)} avec une fiche` : '', c.desinscrits ? `${fr(c.desinscrits)} désinscrit${s1(c.desinscrits)}` : '', c.aTrouver ? `${fr(c.aTrouver)} sans e-mail` : ''].filter(Boolean).join(', ')}.</p>
+              </details>
+            )
+          })}
+        </section>
+
+        {fichesOk && visibles + revendiquees > 0 && (
+          <button type="button" className="hh-c hh-link full" style={{ ['--i' as string]: 4 }} onClick={() => onGo('fiches')}>
+            <span className="hh-lab" style={{ width: '100%' }}>Fiches à revendiquer<span className="hh-go"><CaretRight size={13} weight="bold" /></span></span>
+            <span className="hh-ct">{[visibles ? `${fr(visibles)} visible${s1(visibles)} sur le site` : '', revendiquees ? `${fr(revendiquees)} revendiquée${s1(revendiquees)}` : ''].filter(Boolean).join(', ')}</span>
+          </button>
+        )}
       </div>
 
-      {echanges && <Echanges contacts={contacts} rows={echanges} metier={metier} />}
-
-      <section className="jm-block" style={st.col}>
-        <div style={st.headRow}><h2 style={st.title}>Ce que je te conseille</h2><span style={st.small}>calculé sur tes chiffres à chaque ouverture</span></div>
-        {!liste.length ? <p style={st.empty}>Rien de particulier : tout suit son cours.</p> : (
-          <div className="pv-adv">
-            {liste.map(c => <Advice key={c.id} c={c} onGo={onGo} />)}
-          </div>
-        )}
-      </section>
+      {echanges && <details className="pf-d"><summary><span className="pf-ct">Tes échanges avec les pros</span><CaretDown size={14} weight="bold" /></summary><div><Echanges contacts={contacts} rows={echanges} metier={metier} /></div></details>}
+      {reste.length > 0 && <details className="pf-d"><summary><span className="pf-ct">Bon à savoir</span><CaretDown size={14} weight="bold" /></summary><div><div className="pv-adv">{reste.map(c => <Advice key={c.id} c={c} onGo={onGo} />)}</div></div></details>}
+      <InlineStyle css={CSS} />
     </>
   )
 }
 
-const s1 = (n: number) => (n > 1 ? 's' : '')
 
 /** Tes échanges avec les pros : délai de réponse, suites, relances, messages avant une fiche. */
 function Echanges({ contacts, rows, metier }: { contacts: ContactRow[]; rows: EchangeRow[]; metier: Metier | 'tous' }) {
   const total = useMemo(() => statsEchanges(contacts, rows, metier === 'tous' ? METIERS : [metier]), [contacts, rows, metier])
   const par = useMemo(() => (metier === 'tous' ? METIERS.map(m => [m, statsEchanges(contacts, rows, [m])] as [Metier, StatsEchanges]) : []), [contacts, rows, metier])
   return (
-    <section className="jm-block" style={st.col}>
-      <div style={st.headRow}><h2 style={st.title}>Tes échanges avec les pros</h2><span style={st.small}>tes messages écrits à la main, sans les e-mails automatiques</span></div>
+    <div style={st.col}>
+      <p style={st.small}>Tes messages écrits à la main, sans les e-mails automatiques.</p>
       {!total.pros ? <p style={st.empty}>Aucun pro ne t&apos;a encore écrit.</p> : (
         <>
           <div className="jm-strip">
@@ -225,7 +145,7 @@ function Echanges({ contacts, rows, metier }: { contacts: ContactRow[]; rows: Ec
           ))}
         </>
       )}
-    </section>
+    </div>
   )
 }
 
@@ -257,12 +177,6 @@ function Step({ label, n, note, end, warn }: { label: string; n: number | string
   )
 }
 
-function Row({ k, v, accent }: { k: string; v: string; accent?: boolean }) {
-  return (
-    <div style={st.row}><span style={{ color: 'var(--text-3)' }}>{k}</span><strong style={{ color: accent ? 'var(--accent-text)' : 'var(--text)' }}>{v}</strong></div>
-  )
-}
-
 const CSS = `
 .pv-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .pv-adv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -272,30 +186,19 @@ const CSS = `
 
 const st: Record<string, React.CSSProperties> = {
   col: { display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 },
-  headRow: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
-  title: { margin: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: 'var(--text)' },
   small: { fontSize: 12, color: 'var(--text-3)' },
   empty: { margin: 0, fontSize: 13, color: 'var(--text-3)', lineHeight: 1.55 },
   k: { fontSize: 12, fontWeight: 600, color: 'var(--text-3)' },
   big: { fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 28, lineHeight: 1.1, color: 'var(--text)' },
   of: { fontStyle: 'normal', fontFamily: 'inherit', fontSize: 14, color: 'var(--text-3)' },
   p: { margin: 0, fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.45 },
-  bar: { height: 6, borderRadius: 99, background: 'var(--line-soft)', overflow: 'hidden', margin: '4px 0 2px' },
-  fill: { display: 'block', height: '100%', borderRadius: 99, background: 'var(--accent-text)' },
-  sep: { marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--line-soft)' },
   mh: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' },
-  tag: { fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 999 },
-  tagOk: { background: 'var(--accent-bg)', color: 'var(--accent-text)' },
-  tagAm: { background: 'color-mix(in srgb, #B7791F 12%, transparent)', color: 'var(--ton-ambre-fonce)' },
   step: { background: 'var(--tile-bg)', borderRadius: 10, padding: '9px 11px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 },
   stepK: { fontSize: 11.5, fontWeight: 600, color: 'var(--text-3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
   stepNote: { fontStyle: 'normal', fontSize: 11.5, color: 'var(--text-3)', marginLeft: 5 },
-  out: { margin: '6px 0 0', fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 },
   row: { display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13, padding: '8px 0', borderTop: '1px solid var(--line-soft)' },
-  notice: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 14px', borderRadius: 12, background: 'color-mix(in srgb, #B7791F 10%, transparent)', fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' },
-  btn: { alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 999, font: 'inherit', fontSize: 13, fontWeight: 600, background: 'var(--tile-bg)', border: 0, color: 'var(--text)', cursor: 'pointer' },
   ad: { background: 'var(--tile-bg)', borderRadius: 14, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 },
-  adK: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase' },
+  adK: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, fontWeight: 800 },
   dot: { width: 8, height: 8, borderRadius: 2, background: '#F2BE3D', display: 'inline-block' },
   adT: { margin: 0, fontFamily: 'inherit', fontSize: 14.5, fontWeight: 700, lineHeight: 1.35, color: 'var(--text)' },
   adP: { margin: 0, fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5 },

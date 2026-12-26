@@ -13,6 +13,8 @@ const INSCRIPTION: Partial<Record<Audience, string>> = {
   menage: `${SITE}/annuaires/menage/inscription?utm_source=prospection&utm_campaign=relance_menage`,
   depannage: `${SITE}/annuaires/depannage/inscription?utm_source=prospection&utm_campaign=relance_depannage`,
 }
+/** Durée affichée par le formulaire (9 étapes) et ce qu'il exige : ne jamais promettre « deux minutes » (26/12/2026) */
+const DUREE = 'Comptez une dizaine de minutes, avec votre SIRET et une photo de votre travail.'
 const OFFRE = 'La fiche peut se créer gratuitement, et la première demande d’hôte est offerte. Les 20 premiers peuvent aussi prendre la formule complète à 39,98 € par an, bloqué à vie, au lieu de 79,98 €.'
 
 /** Ce que disait le premier e-mail, repris quand on n'a pas de réponse écrite pour lui */
@@ -114,11 +116,11 @@ Si vous préférez en parler, je peux vous appeler cinq minutes. Quel moment vou
     case 'oui':
       corps = `${excuse}Merci pour votre réponse. ${concept}
 
-Voici le lien pour créer votre fiche, cela prend deux minutes : ${lien}\n\n${OFFRE}\n\nUne fois la fiche en ligne, dites-le-moi : je la relis avec vous pour qu'elle donne envie aux hôtes${aVille}.`
-      conseil = 'Il est partant : envoie le lien tout de suite. Ou passe-le en « Intéressé » : la séquence « de l’intérêt à la fiche » lui enverra le lien automatiquement si elle est active.'
+Voici le lien pour créer votre fiche : ${lien}\n\n${DUREE}\n\n${OFFRE}\n\nUne fois la fiche en ligne, dites-le-moi : je la relis avec vous pour qu'elle donne envie aux hôtes${aVille}.`
+      conseil = 'Il est partant : réponds vite, tant qu’il y pense.'
       break
     case 'plus_tard':
-      corps = `${excuse}Merci pour votre réponse, je comprends tout à fait. Je vous propose de revenir vers vous un peu plus tard.\n\nEn attendant, la fiche peut se créer gratuitement en deux minutes, le jour où vous le souhaitez : ${lien}`
+      corps = `${excuse}Merci pour votre réponse, je comprends tout à fait. Je vous propose de revenir vers vous un peu plus tard.\n\nEn attendant, la fiche peut se créer gratuitement, le jour où vous le souhaitez : ${lien}`
       conseil = 'Il dit plus tard : envoie ce mot court, puis note un rappel à la date qu’il a donnée.'
       break
     case 'non':
@@ -154,7 +156,7 @@ export function proposerRappel(i: { prenom: string | null; audience: Audience; v
   const texte = `${bonjour}\n\nJe me permets de revenir vers vous après mon message d’${quand}.`
   return {
     objet,
-    texte: `${texte}\n\nAvez-vous eu le temps d'y jeter un œil ? La fiche se crée gratuitement en deux minutes, et les hôtes${aVille} vous contactent ensuite en direct, sans commission : ${lien}\n\nSi ce n'est pas le bon moment, dites-le-moi simplement, je ne vous relancerai pas. Et si vous préférez en parler, je peux vous appeler cinq minutes.\n\nBonne journée,`,
+    texte: `${texte}\n\nAvez-vous eu le temps d'y jeter un œil ? La fiche est gratuite, sans carte bancaire, et la première demande d'hôte${aVille} vous est offerte, avec ses coordonnées. ${DUREE}\n\nLe lien : ${lien}\n\nQuelque chose vous bloque ? Répondez-moi en une ligne, je regarde avec vous. Et si ce n'est pas le bon moment, dites-le-moi simplement, je ne vous relancerai pas.\n\nBonne journée,`,
   }
 }
 

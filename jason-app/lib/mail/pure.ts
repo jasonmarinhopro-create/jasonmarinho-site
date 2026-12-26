@@ -166,7 +166,7 @@ export function lignesTri(s: { automatiques: { n: number; octets: number }; rebo
 /** Petit modèle de réponse de la boîte, choisi dans le menu « Modèles ». */
 export const MODELES: Array<{ id: string; titre: string; texte: string }> = [
   { id: 'merci', titre: 'Merci, je reviens vers vous', texte: 'Bonjour,\n\nMerci pour votre message. Je regarde cela et je reviens vers vous rapidement.\n\nBonne journée,' },
-  { id: 'fiche', titre: 'Créer sa fiche pro', texte: 'Bonjour,\n\nMerci pour votre retour. La fiche sur Guidhôte se crée gratuitement en deux minutes, et les hôtes de votre ville vous contactent ensuite en direct, sans commission. Tout se passe ici : https://guidhote.fr\n\nJe reste disponible si vous avez la moindre question.\n\nBonne journée,' },
+  { id: 'fiche', titre: 'Créer sa fiche pro', texte: 'Bonjour,\n\nMerci pour votre retour. La fiche sur Guidhôte est gratuite, et la première demande d\'hôte vous est offerte, avec ses coordonnées, sans commission. Comptez une dizaine de minutes, avec votre SIRET et une photo de votre travail. Tout se passe ici : https://guidhote.fr\n\nJe reste disponible si vous avez la moindre question.\n\nBonne journée,' },
   { id: 'appel', titre: 'Proposer un appel', texte: 'Bonjour,\n\nLe plus simple serait peut-être d\'en parler cinq minutes par téléphone. Quel moment vous arrange cette semaine ?\n\nBonne journée,' },
   { id: 'membre', titre: 'Réponse à un hôte (tutoiement)', texte: 'Bonjour,\n\nMerci pour ton message. \n\nN\'hésite pas si tu as d\'autres questions, je suis là pour t\'aider.\n\nBonne journée,' },
 ]

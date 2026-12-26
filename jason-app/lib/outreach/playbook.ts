@@ -180,11 +180,13 @@ Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma
     steps: [
       {
         delay_days: 2,
-        subject: 'Votre fiche photographe ou vidéaste, en deux minutes',
+        subject: 'Votre fiche photographe ou vidéaste sur Guidhôte',
         same_thread: false,
         body: `Bonjour {prenom},
 
 Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/photographes/inscription?${utm('photo_interesse')}
+
+Comptez une dizaine de minutes, avec votre SIRET et une photo de votre travail.
 
 Deux façons de commencer :
 - gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
@@ -196,7 +198,7 @@ Une question avant de vous lancer ? Répondez simplement à ce message.`,
       },
       {
         delay_days: 6,
-        subject: 'Votre fiche photographe ou vidéaste, en deux minutes',
+        subject: 'Votre fiche photographe ou vidéaste sur Guidhôte',
         body: `Bonjour {prenom},
 
 Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premiers, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.
@@ -324,11 +326,13 @@ Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma
     steps: [
       {
         delay_days: 2,
-        subject: 'Votre fiche équipe de ménage, en deux minutes',
+        subject: 'Votre fiche équipe de ménage sur Guidhôte',
         same_thread: false,
         body: `Bonjour {prenom},
 
 Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/menage/inscription?${utm('menage_interesse')}
+
+Comptez une dizaine de minutes, avec votre SIRET et une photo de votre travail.
 
 Deux façons de commencer :
 - gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
@@ -340,7 +344,7 @@ Une question avant de vous lancer ? Répondez simplement à ce message.`,
       },
       {
         delay_days: 6,
-        subject: 'Votre fiche équipe de ménage, en deux minutes',
+        subject: 'Votre fiche équipe de ménage sur Guidhôte',
         body: `Bonjour {prenom},
 
 Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premières équipes, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.
@@ -468,11 +472,13 @@ Je vous envoie le lien ? Sinon, aucun souci : vous n'aurez plus de message de ma
     steps: [
       {
         delay_days: 2,
-        subject: 'Votre fiche dépannage, en deux minutes',
+        subject: 'Votre fiche dépannage sur Guidhôte',
         same_thread: false,
         body: `Bonjour {prenom},
 
 Comme promis, voici le lien pour créer votre fiche : ${SITE}/annuaires/depannage/inscription?${utm('depannage_interesse')}
+
+Comptez une dizaine de minutes, avec votre SIRET et une photo de votre travail.
 
 Deux façons de commencer :
 - gratuitement : votre fiche dans l'annuaire et votre première demande d'hôte offerte, avec ses coordonnées ;
@@ -484,7 +490,7 @@ Une question avant de vous lancer ? Répondez simplement à ce message.`,
       },
       {
         delay_days: 6,
-        subject: 'Votre fiche dépannage, en deux minutes',
+        subject: 'Votre fiche dépannage sur Guidhôte',
         body: `Bonjour {prenom},
 
 Le tarif Fondateur de 39,98 € par an, à vie, est réservé aux 20 premiers, et il reste des places. Vous pouvez aussi commencer gratuitement et passer à la formule complète plus tard.

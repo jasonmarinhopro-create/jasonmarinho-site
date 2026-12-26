@@ -29,7 +29,7 @@ const GROUPES: Array<{ etat: EtatEchange; titre: string; aide: string }> = [
   { etat: 'attente', titre: 'En attente de sa réponse', aide: 'Tu lui as répondu récemment : rien à faire pour l’instant.' },
 ]
 
-export default function RepliesPanel({ audience, contacts, openFirst }: { audience: Audience; contacts: ContactRow[]; openFirst?: boolean }) {
+export default function RepliesPanel({ audience, contacts }: { audience: Audience; contacts: ContactRow[] }) {
   const list = useMemo(() => contacts
     .filter(c => c.audience === audience && (c.stage === 'a_repondu' || c.stage === 'interesse'))
     .sort((a, b) => (b.last_reply_at ?? b.replied_at ?? '').localeCompare(a.last_reply_at ?? a.replied_at ?? '')), [contacts, audience])
@@ -41,11 +41,6 @@ export default function RepliesPanel({ audience, contacts, openFirst }: { audien
     for (const c of list) { if (done.has(c.id)) continue; const e = etatEchange(c); m.set(e, [...(m.get(e) ?? []), c]) }
     return m
   }, [list, done])
-  useEffect(() => {
-    if (!openFirst) return
-    const first = groupes.get('a_repondre')?.[0] ?? groupes.get('rappel')?.[0]
-    if (first) setOpen(first.id)
-  }, [openFirst, groupes])
 
   if (!list.length) return null
   const aFaire = (groupes.get('a_repondre')?.length ?? 0) + (groupes.get('rappel')?.length ?? 0) + (groupes.get('sans_nouvelles')?.length ?? 0)
@@ -226,7 +221,7 @@ const s: Record<string, React.CSSProperties> = {
   snippet: { display: 'block', fontSize: 12.5, color: 'var(--text-2)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   pill: { fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 999, background: 'var(--panel-bg)', color: 'var(--text-2)', whiteSpace: 'nowrap' },
   col: { display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 },
-  k: { fontSize: 11.5, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 6 },
+  k: { fontSize: 11.5, fontWeight: 800, color: 'var(--text-3)', marginBottom: 6 },
   p: { margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--text-2)' },
   mail: { margin: '8px 0 0', padding: '10px 12px', borderRadius: 10, background: 'var(--panel-bg)', fontFamily: 'inherit', fontSize: 12.5, lineHeight: 1.5, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: 260, overflowY: 'auto' },
   area: { font: 'inherit', width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--panel-bg)', color: 'var(--text)', fontSize: 13, lineHeight: 1.55, resize: 'vertical' },

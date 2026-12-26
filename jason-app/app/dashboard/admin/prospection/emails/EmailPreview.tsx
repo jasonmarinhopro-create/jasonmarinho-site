@@ -147,13 +147,13 @@ li:only-child .ep-item::before { display: none; }
 `
 
 const s: Record<string, React.CSSProperties> = {
-  box: { borderRadius: '16px', border: '1px solid var(--border)', background: 'var(--surface)', overflow: 'hidden' },
+  box: { borderRadius: '20px', border: '1px solid var(--panel-border)', background: 'var(--panel-bg)', overflow: 'hidden' },
   summary: { display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 18px', cursor: 'pointer', listStyle: 'none' },
   badge: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '10px', background: 'var(--accent-bg)', color: 'var(--accent-text)', flexShrink: 0 },
   body: { borderTop: '1px solid var(--border)', padding: '16px', display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'flex-start' },
-  aside: { flex: '1 1 300px', maxWidth: '380px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '14px', padding: '14px', borderRadius: '16px', background: 'linear-gradient(160deg, var(--accent-bg), transparent 70%), var(--bg)', border: '1px solid var(--border)' },
+  aside: { flex: '1 1 300px', maxWidth: '380px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '14px', padding: '14px', borderRadius: '16px', background: 'var(--tile-bg)' },
   list: { margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' },
-  etape: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: 'var(--text-3)', margin: '0 0 4px 2px' },
+  etape: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-3)', margin: '0 0 4px 2px' },
   dot: { width: '7px', height: '7px', borderRadius: '50%', background: '#FFD56B', flexShrink: 0 },
   main: { flex: '3 1 420px', minWidth: 0, maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: '12px' },
   toolbar: { display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' },
