@@ -4,14 +4,14 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-26 16:14 UTC.
+Mis à jour le 2026-12-26 21:05 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : 35.6 vus, 3.1 réactions, 0 visites
 - carrousel (8) : 10.3 vus, 2.9 réactions, 0 visites
-- photo (5) : 15.8 vus, 2.8 réactions, 0 visites
+- photo (4) : 14.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -39,14 +39,13 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-16 | photo | livret-accueil-questions | 21 | 3 | 0 | 0 | 0 | 14.3 | 0 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
 | 2026-11-15 | reel | photographe-etre-trouve-par-ville | 54 | 4 | 0 | 0 | 0 | 7.4 | 0 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
 | 2026-11-13 | carrousel | message-apres-depart | 19 | 3 | 0 | 0 | 0 | 15.8 | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
-| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | 20 | 3 | 0 | 0 | 0 | 15 | 0 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
 ## Facebook
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : ? vus, 0 réactions, 1.8 visites
 - carrousel (8) : ? vus, 0.5 réactions, 0.9 visites
-- photo (5) : ? vus, 0 réactions, 2.4 visites
+- photo (4) : ? vus, 0 réactions, 2.3 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -74,7 +73,6 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-16 | photo | livret-accueil-questions | ? | 0 | 0 | ? | ? | ? | 3 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
 | 2026-11-15 | reel | photographe-etre-trouve-par-ville | ? | 0 | 0 | ? | ? | ? | 3 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
 | 2026-11-13 | carrousel | message-apres-depart | ? | 0 | 0 | ? | ? | ? | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
-| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | ? | 0 | 0 | ? | ? | ? | 3 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
 ## Threads
 
 Posts de plus de 7 jours, en moyenne :
@@ -124,10 +122,10 @@ Posts de plus de 7 jours, en moyenne :
 ## D’où viennent les visites (45 jours)
 
 - instagram · autres liens (bio, liens suivis) : 151
-- facebook · autres liens (bio, liens suivis) : 108
+- facebook · autres liens (bio, liens suivis) : 109
 - instagram · messages privés : 84
 - facebook · groupes : 39
-- facebook · posts : 38
+- facebook · posts : 35
 - facebook · messages privés : 5
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
