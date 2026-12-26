@@ -1,0 +1,29 @@
+name: "Serveur : contrôle réseau"
+# Lancement à la main, lecture seule. Vérifie que le serveur voit la vraie adresse
+# des visiteurs en IPv4 et en IPv6. Dépôt public : des nombres, aucune adresse de visiteur.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Contrôle
+        env: { SSH_PRIVATE_KEY: "${{ secrets.SSH_PRIVATE_KEY }}" }
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id; chmod 600 ~/.ssh/id
+          ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new deploiement@141.94.115.202 'bash -s' <<'S'
+          echo "== Docker $(docker version -f '{{.Server.Version}}')"
+          docker network ls --format '{{.Name}} {{.Driver}}' | while read -r n d; do [ "$d" = bridge ] && docker network inspect "$n" -f '{{.Name}} IPv6={{.EnableIPv6}} {{range .IPAM.Config}}{{.Subnet}} {{end}}: {{range .Containers}}{{.Name}} {{end}}'; done
+          echo "== Route IPv6 de la machine"
+          ip -6 route show default
+          I=$(ip -6 route show default | grep -o 'dev [^ ]*' | head -1 | cut -d' ' -f2)
+          for k in "conf/all/forwarding" "conf/$I/forwarding" "conf/$I/accept_ra"; do echo "$k = $(cat /proc/sys/net/ipv6/$k 2>/dev/null)"; done
+          echo "== Appels en IPv4 puis IPv6 depuis la machine"
+          for v in 4 6; do for u in https://guidhote.fr/ https://app.guidhote.fr/auth/login; do echo "IPv$v $u $(curl -$v -s -o /dev/null -m 10 -w '%{http_code}' $u || echo échec)"; done; done
+          compter() { docker logs --since "$1" caddy 2>&1 | grep -o '"remote_ip":"[^"]*"' | cut -d'"' -f4 | awk '/^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|fd)/{i++;next} /:/{s++;next} {q++} END{printf "internes %d, IPv6 %d, IPv4 %d\n", i, s, q}'; }
+          echo "== Adresses vues par Caddy"
+          echo "depuis son démarrage ($(docker inspect -f '{{.State.StartedAt}}' caddy | cut -c1-16)), 24 h au plus : $(compter 24h)"
+          echo "2 dernières minutes : $(compter 2m)"
+          S
