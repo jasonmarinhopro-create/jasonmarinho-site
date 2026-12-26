@@ -356,7 +356,7 @@
       ],
       "badge": "affilie",
       "offre": "Compta LMNP accompagnée",
-      "desc": "Liasse LMNP au réel avec des spécialistes, ou entièrement faite par un expert-comptable.",
+      "desc": "Jedeclaremonmeuble.com : liasse LMNP au réel avec un spécialiste ou un expert-comptable.",
       "liens": [
         {
           "label": "Voir les offres",
@@ -874,22 +874,6 @@
         {
           "label": "Voir le comparatif",
           "href": "https://guidhote.fr/comparatif-indy-tiime-henrri"
-        }
-      ]
-    },
-    {
-      "nom": "Jedeclaremonmeuble",
-      "mono": "J",
-      "couleur": "#B45309",
-      "cats": [
-        "compta"
-      ],
-      "desc": "Comptabilité et déclaration LMNP en ligne, avec accompagnement.",
-      "liens": [
-        {
-          "label": "Site officiel",
-          "href": "https://www.jedeclaremonmeuble.com",
-          "externe": true
         }
       ]
     },
