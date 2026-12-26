@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CATEGORIES, RACCOURCIS, OUTILS, MOTS } from './data/partenaires.mjs'
+import { COMPARATIFS } from './data/partenaires-comparatifs.mjs'
 import { CONSEILS, BESOINS } from './data/partenaires-besoins.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -51,14 +52,15 @@ function carte(o) {
   const chip = o.badge
     ? `<span class="mk-badge ${BADGES[o.badge][1]}">${BADGES[o.badge][0]}</span>`
     : '<span class="mk-badge b-ref">Référencé</span>'
-  const accroche = o.offre || catById[o.cats[0]].label
+  const code = Object.values(CONSEILS).find(c => c.nom === o.nom)?.code
+  const accroche = (o.offre || catById[o.cats[0]].label).replace(` avec ${code}`, '')
   const liens = o.liens.slice(0, 2)
   return `      <article class="mk-card${o.badge ? ' is-offre' : ''}" data-cats="${o.cats.join(' ')}" data-q="${texteRecherche(o)}" data-nom="${norm(o.nom)}"${o.badge ? ' data-offre="1"' : ''}>
         <div class="mk-head-c">
           <div class="mk-logo" style="color:${o.couleur}" aria-hidden="true">${o.mono}</div>
           <div class="mk-id"><h3 class="mk-nom">${o.nom}</h3>${chip}</div>
         </div>
-        <p class="mk-offre${o.offre ? '' : ' is-cat'}" title="${accroche}">${accroche}</p>
+        <p class="mk-offre${o.offre ? '' : ' is-cat'}" title="${accroche}">${accroche}${code ? `<button type="button" class="mk-code" data-code="${code}" aria-label="Copier le code ${code}"><span>${code}</span><i class="ph ph-copy"></i></button>` : ''}</p>
         <p class="mk-desc" title="${o.desc.replace(/"/g, '&quot;')}">${o.desc}</p>
         <div class="mk-liens">${liens.map(lien).join('')}</div>
       </article>`
@@ -125,7 +127,15 @@ const html = `<!-- MARKET:START -->
     .b-ref{background:rgba(0,0,0,.04);color:var(--tl)}
     .mk-offre{font-size:14.5px;font-weight:600;color:var(--td);margin:0 0 6px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mk-offre.is-cat{color:var(--tm);font-weight:500}
-    .mk-desc{font-size:14px;line-height:1.6;color:var(--tl);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:calc(1.6em * 3)}
+    .mk-desc{font-size:14px;line-height:1.6;color:var(--tl);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.6em * 2)}
+    .mk-offre:has(.mk-code){display:flex;align-items:center;gap:10px;margin:-5px 0 4px}
+    .mk-code{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;border:1.5px dashed #B99A3C;border-radius:8px;background:#FFF4D2;color:#4A3900;font:600 13px 'Outfit','Outfit Fallback',sans-serif;cursor:pointer}
+    .mk-code:hover{background:#FFEBB0}
+    .mk-plus{display:none;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin-top:20px;border:1px solid rgba(0,76,63,.2);border-radius:14px;background:#fff;color:var(--g);font:600 15.5px 'Outfit','Outfit Fallback',sans-serif;cursor:pointer}
+    .mk-plus:hover{background:var(--cr)}
+    .replie .mk-plus{display:flex}
+    .replie .mk-card:not(.is-offre){display:none}
+    .mk-sel{display:none}
     .mk-liens{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:auto;padding-top:18px}
     .mk-l{white-space:nowrap}
     .mk-l{font-size:13px;font-weight:600;color:var(--g);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
@@ -139,14 +149,12 @@ const html = `<!-- MARKET:START -->
     @media(max-width:860px){
       .mk-tiles{display:none}
       .mk-layout{grid-template-columns:1fr}
-      .mk-side{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-      .mk-side::-webkit-scrollbar{display:none}
-      .mk-sep{display:none}
-      .mk-f{flex:0 0 auto;padding:9px 14px;border:1px solid rgba(0,76,63,.15);border-radius:100px;font-size:14px;white-space:nowrap}
-      .mk-f.on{background:var(--g);color:#fff;border-color:var(--g)}
-      .mk-f.on span{color:rgba(255,255,255,.7)}
-      .mk-f.on::after{display:none}
-      .mk-f.star.on{background:var(--y);color:var(--gd);border-color:var(--y)}
+      .mk-side{display:none}
+      .mk-sel{display:block;position:relative;margin-bottom:16px}
+      .mk-sel select{width:100%;height:52px;padding:0 44px 0 16px;border:1px solid rgba(0,76,63,.2);border-radius:14px;background:#fff;color:var(--td);font:500 16px 'Outfit','Outfit Fallback',sans-serif;appearance:none;-webkit-appearance:none}
+      .mk-sel i{position:absolute;right:16px;top:17px;font-size:18px;color:var(--g);pointer-events:none}
+      .mk-card{padding:18px}.mk-head-c{margin-bottom:12px}.mk-liens{padding-top:14px}.mk-desc{min-height:0}
+      .mk-l{min-height:44px}.mk-l1{padding:0 16px}
       .mk-grid{grid-template-columns:1fr;gap:14px}
     }
   </style>
@@ -176,11 +184,13 @@ ${CATEGORIES.map(c => `        <button type="button" class="mk-f" data-f="${c.id
       </nav>
 
       <div>
+        <div class="mk-sel"><select id="mk-sel" aria-label="Choisir une catégorie"><option value="all">Toutes les catégories (${OUTILS.length})</option><option value="offres">Offres partenaires (${nbOffres})</option>${CATEGORIES.map(c => `<option value="${c.id}">${c.label} (${count(c.id)})</option>`).join('')}</select><i class="ph ph-caret-down" aria-hidden="true"></i></div>
         <p class="mk-note"><i class="ph ph-info"></i><span>Les outils marqués <strong>Lien affilié</strong> ou <strong>Parrainage</strong> me rapportent une commission si tu t'abonnes via mon lien, sans aucun surcoût pour toi. Tous les autres sont référencés sans aucune rémunération.</span></p>
         <p class="mk-count" aria-live="polite"><span id="mk-n">${OUTILS.length}</span> <span id="mk-w">outils</span></p>
         <div class="mk-grid">
 ${OUTILS.map(carte).join('\n')}
         </div>
+        <button type="button" class="mk-plus" id="mk-plus">Voir les ${OUTILS.length - nbOffres} autres outils <i class="ph ph-caret-down"></i></button>
         <p class="mk-empty" id="mk-empty">Aucun outil pour « <span id="mk-qv"></span> ». Essaie un autre mot (comptable, ménage, serrure…) ou <a href="/contact">demande-moi conseil</a> : je te réponds.</p>
       </div>
     </div>
@@ -189,19 +199,24 @@ ${OUTILS.map(carte).join('\n')}
   (function(){
     var sec=document.getElementById('offres');if(!sec)return;
     var cards=sec.querySelectorAll('.mk-card'),btns=sec.querySelectorAll('[data-f]'),n=document.getElementById('mk-n');
+    var tout=false,sel=document.getElementById('mk-sel'),plus=document.getElementById('mk-plus');
     function apply(f,scroll){
-      var shown=0;
+      var shown=0,rep=f==='all'&&!tout;sec.classList.toggle('replie',rep);if(sel)sel.value=f;
       cards.forEach(function(c){
         var ok=f==='all'||(f==='offres'?c.hasAttribute('data-offre'):(' '+c.getAttribute('data-cats')+' ').indexOf(' '+f+' ')>-1);
         c.hidden=!ok;if(ok)shown++;
       });
       btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});
-      if(n)n.textContent=shown;
-      var w=document.getElementById('mk-w');if(w)w.textContent=shown>1?'outils':'outil';
+      if(n)n.textContent=rep?sec.querySelectorAll('.is-offre').length:shown;
+      var w=document.getElementById('mk-w');if(w)w.textContent=rep?'offres partenaires':shown>1?'outils':'outil';
       if(scroll){var g=sec.querySelector('.mk-layout');var y=g.getBoundingClientRect().top+window.pageYOffset-90;if(Math.abs(window.pageYOffset-y)>200)window.scrollTo({top:y,behavior:'smooth'})}
       try{history.replaceState(null,'',f==='all'?location.pathname:'#'+f)}catch(e){}
     }
     btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'),b.classList.contains('mk-tile'))})});
+    if(sel)sel.addEventListener('change',function(){apply(sel.value,false)});
+    if(plus)plus.addEventListener('click',function(){tout=true;apply('all',false);var c=sec.querySelector('.mk-card:not(.is-offre) a');if(c)c.focus({preventScroll:true})});
+    sec.addEventListener('click',function(e){var b=e.target.closest('.mk-code');if(!b)return;var t=b.firstChild,c=b.getAttribute('data-code');if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){t.textContent='Copié';setTimeout(function(){t.textContent=c},1600)},function(){})});
+    apply('all',false);
     var h=location.hash.slice(1);
     if(h&&sec.querySelector('[data-f="'+h+'"]'))apply(h,false);
     // Recherche avec suggestions (17/11/2026)
@@ -213,7 +228,7 @@ ${OUTILS.map(carte).join('\n')}
     function filtre(v){
       var w=nm(v).split(/ +/).filter(function(x){return x.length>1}),shown=0;
       if(!w.length){apply('all',false);empty.style.display='none';return}
-      btns.forEach(function(b){b.classList.remove('on')});
+      sec.classList.remove('replie');btns.forEach(function(b){b.classList.remove('on')});
       cards.forEach(function(c){var t=c.getAttribute('data-q'),ok=w.every(function(x){return t.indexOf(x)>-1});c.hidden=!ok;if(ok)shown++});
       if(n)n.textContent=shown;var ww=document.getElementById('mk-w');if(ww)ww.textContent=shown>1?'outils':'outil';
       qv.textContent=v;empty.style.display=shown?'none':'block';
@@ -254,8 +269,37 @@ ${OUTILS.map(carte).join('\n')}
 <!-- MARKET:END -->`
 
 let src = fs.readFileSync(FILE, 'utf8')
+
+// « De quoi as-tu besoin ? » (en-tête) : mêmes conseils que la page Partenaires de l'app
+const conseilsSite = Object.fromEntries(Object.entries(CONSEILS).map(([cle, c]) => {
+  const o = OUTILS.find(x => x.nom === c.nom)
+  const l = o.liens.find(x => x.sponsored) ?? o.liens[0]
+  return [cle, { n: c.nom, m: o.mono, k: o.couleur, o: c.offre, p: c.pour, l: c.limite, b: c.bouton, h: l.href, a: !!l.sponsored, c: c.code || '', v: c.avis || '' }]
+}))
+const besoinsSite = BESOINS.map(b => ({ t: b.titre, q: b.question, a: b.astuce || '', s: b.source || null, c: b.choix.map(x => [x.texte, x.conseil]) }))
+const json = x => JSON.stringify(x).replace(/</g, '\\u003c')
+const besoins = fs.readFileSync(new URL('./data/partenaires-besoins.html', import.meta.url), 'utf8').trim()
+  .replace('%BOUTONS%', () => BESOINS.map((b, i) => `<button type="button" data-n="${i}"><i class="ph ph-${b.icone}" aria-hidden="true"></i>${b.titre}</button>`).join(''))
+  .replace('%CONSEILS%', () => json(conseilsSite)).replace('%BESOINS%', () => json(besoinsSite))
+src = src.replace(/<!-- BESOINS:START -->[\s\S]*?<!-- BESOINS:END -->/, () => `<!-- BESOINS:START -->\n${besoins}\n<!-- BESOINS:END -->`)
+
+// « Comparer avant de choisir » : un duel par page comparatif (données : partenaires-comparatifs.mjs)
+for (const c of COMPARATIFS) if (!fs.existsSync(path.join(ROOT, `comparatif-${c.page}/index.html`))) throw new Error(`Comparatif introuvable : ${c.page}`)
+const duels = COMPARATIFS.map((c, i) => `      <div class="du">
+        <button type="button" class="du-b" aria-expanded="${i === 0}" aria-controls="du-${i}"><span>${c.duel.map(d => d[0]).join(' <i>ou</i> ')}</span><small>${c.sujet}</small></button>
+        <div class="du-p" id="du-${i}"${i ? ' hidden' : ''}>
+          <h3 class="du-q">${c.question}</h3>
+          <div class="du-f n${c.duel.length}">${c.duel.map(([nom, si]) => `<div class="du-c${c.top === nom ? ' top' : ''}"><strong>${nom}</strong><p><em>Si</em> ${si}</p>${c.top === nom ? '<span class="du-t">Mon choix pour la plupart des hôtes</span>' : ''}</div>`).join('')}</div>
+          <div class="du-e"><a href="/comparatif-${c.page}" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a>${c.note ? `<p>${c.note}</p>` : ''}</div>
+        </div>
+      </div>`).join('\n')
+const htmlDuels = `<!-- DUELS:START -->
+<!-- Généré par scripts/build-partenaires.mjs depuis scripts/data/partenaires-comparatifs.mjs -->
+${fs.readFileSync(new URL('./data/partenaires-duels.html', import.meta.url), 'utf8').trim().replace('%DUELS%', () => duels)}
+<!-- DUELS:END -->`
+src = src.replace(/<!-- DUELS:START -->[\s\S]*?<!-- DUELS:END -->/, () => htmlDuels)
 if (src.includes('<!-- MARKET:START -->')) {
-  src = src.replace(/<!-- MARKET:START -->[\s\S]*?<!-- MARKET:END -->/, html)
+  src = src.replace(/<!-- MARKET:START -->[\s\S]*?<!-- MARKET:END -->/, () => html)
 } else {
   // Première génération : remplace les anciennes sections « partenaires du moment » + catalogue
   const a = src.indexOf('<!-- PARTENARIATS NÉGOCIÉS -->')

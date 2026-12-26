@@ -72,38 +72,22 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     .hero-brd a{color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s} .hero-brd a:hover{color:#fff}
     .hero-brd span{font-size:11px}
 
-    /* Driing featured block */
-    .driing-block{background:linear-gradient(150deg,#001a11 0%,#002d20 50%,#001f18 100%);border:1px solid rgba(255,213,107,.15);border-radius:24px;overflow:hidden;position:relative}
-    .driing-block::before{content:"";position:absolute;top:-80px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(255,213,107,.06) 0%,transparent 65%);pointer-events:none}
-    .driing-block::after{content:"";position:absolute;bottom:-60px;left:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(0,76,63,.3) 0%,transparent 65%);pointer-events:none}
+    /* En-tête en deux colonnes */
+    .hero-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4.5vw,60px);align-items:center}
+    .hero-2 .sub{color:rgba(255,255,255,.82);margin:0}
 
-    .driing-header{padding:clamp(32px,4vw,52px) clamp(24px,4vw,52px) 0;position:relative;z-index:1}
-    .driing-partner-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,213,107,.1);border:1px solid rgba(255,213,107,.2);border-radius:100px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,213,107,.75);margin-bottom:24px}
-    .driing-dot{width:6px;height:6px;border-radius:50%;background:var(--y);box-shadow:0 0 8px rgba(255,213,107,.6);animation:blink 2.5s ease-in-out infinite}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
-    .driing-name{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:#fff;letter-spacing:-.03em;margin:0 0 12px;line-height:1}
-    .driing-name em{color:var(--y);font-style:italic}
-    .driing-tagline{font-size:clamp(15px,1.5vw,18px);color:rgba(255,255,255,.45);line-height:1.7;max-width:540px;margin:0 0 32px}
-    .driing-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
-    .driing-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:7px 14px;font-size:12px;color:rgba(255,255,255,.55)}
-    .driing-pill i{color:rgba(255,213,107,.5);font-size:13px}
-
-    /* Les 3 features Driing */
-    .driing-features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.06);position:relative;z-index:1}
-    .df{padding:clamp(24px,3vw,40px) clamp(20px,3vw,36px);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:14px;transition:background .2s}
-    .df:last-child{border-right:none}
-    .df:hover{background:rgba(255,255,255,.02)}
-    .df-num{font-family:'Fraunces','Fraunces Fallback',serif;font-size:2rem;font-weight:600;color:rgba(255,213,107,.15);line-height:1;letter-spacing:-1px}
-    .df-ic{width:44px;height:44px;border-radius:12px;background:rgba(255,213,107,.08);border:1px solid rgba(255,213,107,.12);display:flex;align-items:center;justify-content:center;margin-top:-8px}
-    .df-ic i{font-size:22px;color:var(--y);opacity:.8}
-    .df-title{font-family:'Fraunces','Fraunces Fallback',serif;font-size:1.05rem;font-weight:400;color:#fff;line-height:1.3;margin:0}
-    .df-desc{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.42);margin:0}
-    .df-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,213,107,.5);padding:3px 8px;background:rgba(255,213,107,.07);border-radius:5px;width:fit-content}
-
-    /* Driing CTAs */
-    .driing-ctas{padding:clamp(24px,3vw,40px) clamp(24px,4vw,52px);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
-    .driing-ctas-left{font-size:14px;color:rgba(255,255,255,.4);line-height:1.6;max-width:360px}
-    .driing-ctas-left strong{color:rgba(255,255,255,.7);font-weight:500}
+    /* Driing, bandeau compact */
+    body.pg section.sec.dr-sec{padding:32px 0 0;background:#fff}
+    .dr{display:flex;align-items:center;gap:20px;background:var(--cr);border-radius:18px;padding:20px 24px}
+    .dr-l{flex:none;width:52px;height:52px;border-radius:13px;background:var(--g);color:var(--y);display:grid;place-items:center;font:400 24px 'Fraunces','Fraunces Fallback',serif}
+    .dr-t{flex:1;min-width:0}
+    .pg .dr-t h2{font:400 24px/1.2 'Fraunces','Fraunces Fallback',serif;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+    .dr-t h2 span{font:600 13px 'Outfit','Outfit Fallback',sans-serif;color:#5C4400;background:rgba(255,213,107,.4);border-radius:99px;padding:4px 11px}
+    .pg .dr-t p{font-size:15px;line-height:1.5;color:var(--tm);margin:0}
+    .dr-b{display:flex;align-items:center;gap:20px;flex:none}
+    .dr-a{font-size:14.5px;font-weight:600;color:var(--g);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(0,76,63,.3);min-height:44px;display:inline-flex;align-items:center}
+    @media(max-width:1000px){.hero-2{grid-template-columns:minmax(0,1fr)}.dr{flex-wrap:wrap}.dr-t{flex-basis:calc(100% - 72px)}}
+    @media(max-width:560px){.dr{padding:18px;gap:14px}.dr-l{width:44px;height:44px}.dr-t{flex-basis:calc(100% - 58px)}.pg .dr-t p{font-size:15px}.dr-b{width:100%;flex-wrap:wrap;gap:6px 18px}.dr-b .btn-p{flex:1 1 100%;justify-content:center}}
 
     /* À venir */
     .soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
@@ -124,7 +108,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     /* CTA ban */
     .cta-ban{background:linear-gradient(135deg,#001a11,var(--gd));border-radius:20px;padding:clamp(36px,5vw,52px);text-align:center}
 
-    @media(max-width:768px){.driing-features{grid-template-columns:1fr}.df{border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}.df:last-child{border-bottom:none}}
     @media(max-width:560px){.soon-grid{grid-template-columns:1fr}}
   </style>
 <!-- JSONLD-AUTO:START -->
@@ -178,72 +161,72 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     <div class="hero-brd">
       <a href="/">Accueil</a><span>›</span><span>Partenaires</span>
     </div>
-    <div class="lbl">Partenaires</div>
-    <h1 class="h1">Les partenaires qui font<br>vivre <em>ta location courte durée</em></h1>
-    <p class="sub">Les outils que je recommande, les offres négociées pour les membres, et le catalogue des 30+ outils du marché (channel managers, serrures connectées, banque pro, comptabilité, ménage…). Sans pub déguisée : chaque lien rémunéré est signalé comme tel.</p>
+    <div class="hero-2">
+      <div>
+        <div class="lbl">Partenaires</div>
+        <h1 class="h1">Les partenaires qui font vivre <em>ta location courte durée</em></h1>
+        <p class="sub">Dis-moi ce qu'il te faut, je te dis quoi prendre. Ou parcours toutes les offres et les outils juste en dessous. Chaque lien rémunéré est signalé.</p>
+      </div>
+      <!-- BESOINS:START -->
+<div class="bz" id="besoins">
+  <style>
+    .bz{background:#fff;color:var(--td);border-radius:22px;padding:26px;min-height:440px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,20,15,.8)}
+    .bz [hidden]{display:none!important}
+    .bz-0,.bz-1{display:flex;flex-direction:column;flex:1}
+    .pg .bz h2,.pg .bz h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;letter-spacing:-.015em;line-height:1.15;color:var(--td);margin:0}
+    .pg .bz h2{font-size:28px;margin:2px 0 18px}.pg .bz h3{font-size:34px}
+    .bz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
+    .bz button{font:400 16px/1.25 'Outfit','Outfit Fallback',sans-serif;color:var(--td);background:var(--cr);border:0;border-radius:13px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 15px;min-height:60px;transition:background .15s}
+    .bz button:hover{background:#E8F1EC}.bz button i{font-size:23px;color:var(--g);flex:none}
+    .bz :is(button,a):focus-visible{outline:2px solid #556B2F;outline-offset:2px}
+    .bz .bz-r{background:none;padding:0;min-height:44px;font-size:14.5px;color:var(--tm);gap:8px;align-self:flex-start;margin-bottom:6px}.bz .bz-r:hover{background:none;color:var(--g)}.bz .bz-r i{font-size:15px}
+    .bz-c{display:grid;gap:8px}.bz-c button i{margin-left:auto;font-size:15px}
+    .bz-a{background:#E8F1EC;border-radius:13px;padding:13px 15px;margin-top:14px}.pg .bz .bz-a{font-size:15px;line-height:1.5;color:var(--td)}
+    .bz-t{display:flex;align-items:center;gap:15px}.bz-m{flex:none;width:54px;height:54px;border-radius:13px;border:1px solid rgba(0,76,63,.14);display:grid;place-items:center;font:400 25px 'Fraunces','Fraunces Fallback',serif}
+    .bz-o{display:inline-block;background:#FFF4D2;color:#5C4400;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;margin-top:5px}
+    .pg .bz p{margin:0}.pg .bz .bz-p{font-size:17.5px;line-height:1.5;margin-top:18px}.pg .bz .bz-l{font-size:15px;line-height:1.55;color:var(--tl);margin-top:8px}
+    .bz-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 12px}
+    .bz .mk-code{display:inline-flex;min-height:48px;padding:0 15px;gap:9px;border:1.5px dashed #B99A3C;border-radius:10px;background:#FFF4D2;color:#4A3900;font-weight:600;font-size:15px}.bz .mk-code i{font-size:16px;color:inherit}
+    .bz-v{font-size:15px;font-weight:600;color:var(--g);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+    .pg .bz .bz-f{font-size:13.5px;line-height:1.5;color:var(--tl)}
+    @media(max-width:560px){.bz{padding:18px;min-height:0;border-radius:18px}.pg .bz h2{font-size:24px;margin-bottom:14px}.bz button{font-size:15px;padding:10px 12px;gap:10px}.bz-b .btn-p{width:100%;justify-content:center}}
+  </style>
+  <div class="bz-0"><h2>De quoi as-tu besoin&nbsp;?</h2><div class="bz-g"><button type="button" data-n="0"><i class="ph ph-calculator" aria-hidden="true"></i>Faire ma compta</button><button type="button" data-n="1"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i>Louer en direct</button><button type="button" data-n="2"><i class="ph ph-credit-card" aria-hidden="true"></i>Séparer mon argent</button><button type="button" data-n="3"><i class="ph ph-buildings" aria-hidden="true"></i>Créer ma société</button><button type="button" data-n="4"><i class="ph ph-calendar-check" aria-hidden="true"></i>Gagner du temps</button><button type="button" data-n="5"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Connaître mon marché</button><button type="button" data-n="6"><i class="ph ph-hand-heart" aria-hidden="true"></i>Gâter mes voyageurs</button><button type="button" data-n="7"><i class="ph ph-users-three" aria-hidden="true"></i>Payer mon équipe</button></div></div>
+  <div class="bz-1" aria-live="polite" hidden></div>
+  <script>
+  (function(){
+    var C={"driing":{"n":"Driing","m":"D","k":"#004C3F","o":"0 % de commission","p":"Pour toi si tu veux des réservations sans intermédiaire, sans créer ton propre site.","l":"Je suis co-fondateur de Driing, et je ne touche rien si tu t'inscris. C'est une adhésion annuelle par logement : le prix est sur leur site.","b":"Découvrir Driing","h":"https://driing.co","a":false,"c":"","v":""},"lodgify":{"n":"Lodgify","m":"L","k":"#2E5BFF","o":"-15 % avec JASON15","p":"Pour toi si tu veux ton propre site, à ton nom, relié à Airbnb, Booking.com et Vrbo.","l":"Plus long à mettre en place : mieux vaut avoir déjà des voyageurs qui reviennent. Code valable sur Professional et Ultimate, en annuel ou 2 ans, jusqu'au 1er octobre 2027.","b":"Voir une démo gratuite","h":"https://app.lodgify.com/signup/book-demo/fr/?afmc=uhv","a":true,"c":"JASON15","v":"/partenaires/lodgify"},"hospitable":{"n":"Hospitable","m":"H","k":"#E0245E","o":"-25 % pendant 3 mois","p":"Pour toi si tu réponds toujours aux mêmes questions et que tu veux des messages qui partent tout seuls.","l":"14 jours d'essai. Pour garder la réduction, ajoute ton moyen de paiement pendant l'essai. Réservé aux nouveaux clients.","b":"Commencer l'essai","h":"https://hospitable.com/partners/refer?utm_source=affiliates&utm_medium=blog&utm_campaign=BASWTYN7","a":true,"c":"","v":"/hospitable-avis"},"indy":{"n":"Indy","m":"I","k":"#10B981","o":"1er mois offert","p":"Pour toi si tu veux faire ta compta en autonomie, sans tableur, avec ta déclaration au réel.","l":"Indy est un logiciel, pas un comptable. L'offre gratuite suffit pour tes factures ; la déclaration LMNP est payante.","b":"Essayer Indy","h":"https://urlr.me/FEqNfy","a":true,"c":"","v":"/partenaires/indy"},"jd2m":{"n":"JD2M","m":"J","k":"#1F4E8C","o":"Spécialiste LMNP","p":"Pour toi si tu es au réel et que tu veux quelqu'un à qui poser tes questions.","l":"Plus cher qu'un logiciel seul, mais tu es accompagné, ou tu confies tout à un expert-comptable.","b":"Voir les offres","h":"https://www.jedeclaremonmeuble.com/offres-comptabilite-lmnp/?utm_source=affilae&utm_campaign=partenariat&utm_content=244&ae=244","a":true,"c":"","v":"/partenaires/jd2m"},"keobiz":{"n":"Keobiz","m":"K","k":"#0B3B5C","o":"1 mois offert","p":"Pour toi si tu as une société, une SCI ou une conciergerie, et que tu veux un vrai cabinet.","l":"Le prix est sur devis. Pour un seul logement en nom propre, c'est souvent trop.","b":"Demander un devis","h":"https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie936&utm_medium=lp&utm_source=affilie&ae=936","a":true,"c":"","v":"/partenaires/keobiz"},"tiime":{"n":"Tiime","m":"T","k":"#0EA5E9","o":"Factures gratuites","p":"Pour toi si tu veux seulement faire et recevoir tes factures, sans rien payer.","l":"Plateforme agréée pour la facture électronique. Ce n'est pas l'outil pour une déclaration LMNP au réel.","b":"Créer mon compte gratuit","h":"https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1127&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DJason%2520Marinho%26ae%3D1127%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime","a":true,"c":"","v":"/comparatif-indy-tiime-henrri"},"shine":{"n":"Shine","m":"S","k":"#1F2937","o":"Compte pro dès 0 €","p":"Pour toi si tu démarres et que tu veux séparer l'argent de ta location sans frais fixes.","l":"La formule gratuite est limitée en nombre d'opérations. Shine ne fait pas de crédit.","b":"Ouvrir un compte","h":"https://www.shine.fr/?utm_source=affiliation&utm_medium=affilae&utm_campaign=jason-marinho&ae=2249","a":true,"c":"","v":"/partenaires/shine"},"qonto":{"n":"Qonto","m":"Q","k":"#111827","o":"Pensé pour les sociétés","p":"Pour toi si tu as une société, plusieurs cartes, ou un comptable qui doit accéder au compte.","l":"Pas de formule gratuite. Ne fait pas de crédit immobilier.","b":"Ouvrir un compte","h":"https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&af=3386&lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Djason-marinho","a":true,"c":"","v":"/partenaires/qonto"},"bankin":{"n":"Bankin'","m":"B","k":"#2F6F4E","o":"Formule gratuite","p":"Pour toi si tu loues en ton nom et que tu veux juste voir ce que ta location rapporte et coûte.","l":"C'est une appli de budget : ni un compte, ni une compta.","b":"Découvrir Bankin'","h":"https://lb.affilae.com/r/?p=67dbe370a4020252a7a43dc0&af=270&lp=https%3A%2F%2Fbankin.onelink.me%2F2951637130%3Fpid%3Daffilae2_int%26af_siteid%3D%257BaffiliateId%257D%26c%3DAffilae%26af_click_lookback%3D30d%26clickid%3D%257BClickID%257D%26af_cost_currency%3DEUR%26af_currency%3DEUR%26af_c_id%3D67dbe370a4020252a7a43dc0","a":true,"c":"","v":"/partenaires/bankin"},"legalplace":{"n":"LegalPlace","m":"L","k":"#1D3557","o":"Réduction avec JASON15","p":"Pour toi si tu sais quelle société tu veux et que tu préfères tout faire en ligne.","l":"Les frais obligatoires (annonce légale, greffe) s'ajoutent, comme partout.","b":"Créer ma société","h":"https://creation.legalplace.fr/creation-entreprise-2?utm_source=affilae&utm_medium=partner&utm_campaign=Jason%20Marinho&ae=1773","a":true,"c":"JASON15","v":"/partenaires/legalplace"},"legalstart":{"n":"Legalstart","m":"L","k":"#0F5C4A","o":"Un expert au téléphone","p":"Pour toi si tu hésites encore et que tu veux parler à quelqu'un avant de te lancer.","l":"Pas de code promo ici. Compare le total avec LegalPlace avant de payer.","b":"Créer ma société","h":"https://www.legalstart.fr/creation-entreprise/?ae=933","a":true,"c":"","v":"/partenaires/legalstart"},"tricolores":{"n":"Les Tricolores","m":"T","k":"#1D3A8A","o":"-11 % avec GUIDHOTE11","p":"Pour toi si tu as une société et que tu ne veux pas afficher ton adresse personnelle.","l":"Dès 14,90 € HT par mois avant remise. Le code s'ajoute aux 10 % du paiement annuel.","b":"Voir les adresses","h":"https://www.lestricolores.fr/?ae=420","a":true,"c":"GUIDHOTE11","v":"/partenaires/les-tricolores"},"airdna":{"n":"AirDNA","m":"A","k":"#E11D48","o":"Données gratuites","p":"Pour toi si tu veux connaître l'occupation et les prix d'une ville avant d'acheter ou de fixer tes prix.","l":"Ce sont des estimations, sur Airbnb et Vrbo, sans Booking.com. La version gratuite suffit pour une première idée.","b":"Essayer AirDNA","h":"https://eur-invite.airdna.co/Jason-Marinho","a":true,"c":"","v":"/partenaires/airdna"},"brevo":{"n":"Brevo","m":"B","k":"#0B996E","o":"300 e-mails par jour gratuits","p":"Pour toi si tu as des voyageurs en direct et que tu veux les faire revenir.","l":"Jamais à tes voyageurs Airbnb ou Booking.com : les deux plateformes l'interdisent.","b":"Créer un compte","h":"https://get.brevo.com/3mftm80uaemx-m7y3c","a":true,"c":"","v":"/partenaires/brevo"},"orange":{"n":"Orange Travel","m":"O","k":"#C2410C","o":"Internet dès l'arrivée","p":"À conseiller à tes voyageurs venus de loin, pour qu'ils te trouvent sans chercher de wifi.","l":"Une eSIM à acheter avant le départ. Leur téléphone doit être compatible.","b":"Voir les forfaits","h":"https://lb.affilae.com/r/?p=638f1671f395b825518bc665&af=659&lp=https%3A%2F%2Ftravel.orange.com%2F%3Futm_source%3Daffiliation%26utm_medium%3Daffilae%26utm_campaign%3Djason-marinho","a":true,"c":"","v":"/partenaires/orange-travel"},"sport":{"n":"Sport Découverte","m":"S","k":"#E85D04","o":"Activités et bons cadeaux","p":"Pour toi si tu cherches une idée de sortie à conseiller, ou un cadeau pour ton équipe.","l":"Les bons cadeaux ont une date limite et les avis sont partagés. Un accord direct avec un pro du coin te rapporte plus.","b":"Voir les activités","h":"https://sport-decouverte.com/?utm_source=affilae&utm_medium=affiliate&utm_campaign=Jason%20Marinho&ae=410","a":true,"c":"","v":"/partenaires/sport-decouverte"},"samboat":{"n":"SamBoat","m":"S","k":"#0B7285","o":"Sorties en bateau","p":"À conseiller si ton logement est près de la mer ou d'un lac.","l":"Avec ou sans skipper, le prix est fixé par chaque propriétaire.","b":"Voir les bateaux","h":"https://lb.affilae.com/r/?p=5e622799cc1b3e6f1b4d066b&af=2301&lp=https%3A%2F%2Fwww.samboat.fr%2F%3Futm_source%3Daffilae%26utm_medium%3Daffiliate%26utm_domain%3Dfr%26utm_campaign%3DJason%2520Marinho","a":true,"c":"","v":"/partenaires/samboat"},"payfit":{"n":"PayFit","m":"P","k":"#0F6FDE","o":"La paie, sans tableur","p":"Pour toi si ta conciergerie a plusieurs salariés à payer chaque mois.","l":"Pour une ou deux personnes, regarde d'abord le Tese de l'Urssaf : il est gratuit.","b":"Découvrir PayFit","h":"https://lb.affilae.com/r/?p=6328744364f6832673b8624c&af=541&lp=https%3A%2F%2Fpayfit.com%2Ffr%2F%3Futm_medium%3Daffiliate%26utm_campaign%3DFR_Affiliate%26utm_source%3DJason%2520Marinho","a":true,"c":"","v":"/partenaires/payfit"}},B=[{"t":"Faire ma compta","q":"Comment veux-tu la faire ?","a":"Tu es au micro ? Mes finances te donne déjà les chiffres de ta déclaration. Tu n'as rien à acheter.","s":null,"c":[["Tout seul, avec un bon logiciel","indy"],["Avec un spécialiste à mes côtés","jd2m"],["La confier, j'ai une société","keobiz"],["Juste mes factures","tiime"]]},{"t":"Louer en direct","q":"Où veux-tu les recevoir ?","a":"Contrat, acompte et caution : tu les fais déjà ici, dans Contrats.","s":null,"c":[["Sur une plateforme sans commission","driing"],["Sur mon propre site","lodgify"]]},{"t":"Séparer mon argent","q":"Quelle est ta situation ?","a":"En nom propre, le compte pro n'est pas obligatoire. En micro-entreprise, un compte à part le devient au-delà de 10 000 € deux années de suite, et dès le début pour une activité commerciale.","s":{"nom":"Service Public","href":"https://entreprendre.service-public.gouv.fr/vosdroits/F35991"},"c":[["Je démarre, je veux du gratuit","shine"],["J'ai une société","qonto"],["Je loue en mon nom, je veux juste suivre","bankin"]]},{"t":"Créer ma société","q":"Où en es-tu ?","a":"Une micro-entreprise se crée gratuitement sur le site officiel. Ne paie personne pour ça.","s":{"nom":"Site officiel","href":"https://formalites.entreprises.gouv.fr"},"c":[["Je suis décidé, je le fais en ligne","legalplace"],["J'ai besoin d'en parler avant","legalstart"],["Il me faut juste une adresse","tricolores"]]},{"t":"Gagner du temps","q":"Qu'est-ce qui te prend du temps ?","a":"Voir toutes tes réservations au même endroit, c'est déjà dans ton Calendrier.","s":null,"c":[["Répondre aux voyageurs","hospitable"],["Jongler entre les plateformes","lodgify"]]},{"t":"Connaître mon marché","q":"Que veux-tu savoir ?","a":"Pour des prix qui bougent tout seuls, j'ai comparé PriceLabs, Beyond et Wheelhouse. Aucun ne me rémunère.","s":{"nom":"Lire le comparatif","href":"https://guidhote.fr/comparatif-pricelabs-beyond-wheelhouse"},"c":[["Les prix et l'occupation de ma ville","airdna"]]},{"t":"Gâter mes voyageurs","q":"Qu'aimerais-tu leur proposer ?","a":"","s":null,"c":[["Un petit mot pour les faire revenir","brevo"],["Internet pendant leur séjour","orange"],["Une activité dans le coin","sport"],["Une sortie en bateau","samboat"]]},{"t":"Payer mon équipe","q":"Qui travaille avec toi ?","a":"Tu cherches quelqu'un pour le ménage ou les photos ? Passe plutôt par Trouver un pro.","s":null,"c":[["Des salariés","payfit"],["Un cabinet doit tout gérer","keobiz"]]}],r=document.getElementById('besoins'),a=r.querySelector('.bz-0'),z=r.querySelector('.bz-1'),n=0;
+    function ret(t){return '<button type="button" class="bz-r"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>'+t+'</button>'}
+    function vue(h,k){a.hidden=!!h;z.hidden=!h;z.innerHTML=h||'';z.dataset.k=k||'';
+      var f=h?z.querySelector('.bz-r'):a.querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true});
+      var y=r.getBoundingClientRect().top;if(y<70)window.scrollTo({top:y+window.pageYOffset-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+    function question(){var b=B[n];vue(ret('Tous les besoins')+'<h2>'+b.q+'</h2><div class="bz-c">'+b.c.map(function(c,i){return '<button type="button" data-c="'+i+'">'+c[0]+'<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>'}).join('')+'</div>'+(b.a?'<p class="bz-a">'+b.a+(b.s?' <a href="'+b.s.href+'" target="_blank" rel="noopener">'+b.s.nom+'</a>':'')+'</p>':''),'q')}
+    function conseil(i){var x=B[n].c[i],c=C[x[1]];vue(ret(x[0])+'<div class="bz-t"><span class="bz-m" style="color:'+c.k+'" aria-hidden="true">'+c.m+'</span><div><h3>'+c.n+'</h3><span class="bz-o">'+c.o+'</span></div></div><p class="bz-p">'+c.p+'</p><p class="bz-l">'+c.l+'</p><div class="bz-b"><a class="btn-p" target="_blank" rel="'+(c.a?'sponsored ':'')+'noopener" href="'+c.h.replace(/&/g,'&amp;')+'">'+c.b+' <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>'+(c.c?'<button type="button" class="mk-code" data-code="'+c.c+'" aria-label="Copier le code '+c.c+'"><span>'+c.c+'</span><i class="ph ph-copy" aria-hidden="true"></i></button>':'')+(c.v?'<a class="bz-v" href="'+c.v+'">Lire mon avis</a>':'')+'</div><p class="bz-f">'+(c.a?'Lien affilié : je peux toucher une commission, tu ne paies pas plus cher.':'Co-fondé par Jason, sans commission.')+'</p>','c')}
+    r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.n){n=+b.dataset.n;question()}
+      else if(b.dataset.c)conseil(+b.dataset.c)
+      else if(b.dataset.code){var t=b.firstChild,c=b.dataset.code;if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){t.textContent='Copié';setTimeout(function(){t.textContent=c},1600)},function(){})}
+      else if(z.dataset.k==='c')question();else vue('')});
+  })();
+  </script>
+</div>
+<!-- BESOINS:END -->
+    </div>
   </div>
 </header>
 
-<!-- DRIING, partenaire principal -->
-<section class="sec">
+<!-- DRIING, en bandeau compact -->
+<section class="sec dr-sec">
   <div class="s-in">
-    <div style="margin-bottom:32px">
-      <div class="lbl dk">Partenaire principal</div>
-      <h2 class="h2">Le partenaire <em>de référence</em></h2>
-    </div>
-
-    <div class="driing-block">
-      <!-- En-tête Driing -->
-      <div class="driing-header">
-        <div class="driing-partner-tag"><span class="driing-dot"></span>Partenaire officiel</div>
-        <h2 class="driing-name">Driing</h2>
-        <p class="driing-tagline">La plateforme tout-en-un pour les hôtes qui veulent développer leur activité en dehors d'Airbnb, réservation directe, livret d'accueil et bien plus.</p>
-        <div class="driing-meta">
-          <div class="driing-pill"><i class="ph ph-check-circle"></i>Testé & utilisé par Jason</div>
-          <div class="driing-pill"><i class="ph ph-lightning"></i>Co-fondé par Jason Marinho</div>
-          <div class="driing-pill"><i class="ph ph-users"></i>Utilisé par la communauté</div>
-        </div>
+    <div class="dr">
+      <div class="dr-l" aria-hidden="true">D</div>
+      <div class="dr-t">
+        <h2>Driing <span>Je suis co-fondateur</span></h2>
+        <p>Réservations en direct sans commission, livret d'accueil et annuaire de conciergeries. Ce n'est pas un partenariat rémunéré.</p>
       </div>
-
-      <!-- 3 features -->
-      <div class="driing-features">
-
-        <!-- 1. Réservation directe -->
-        <div class="df">
-          <div class="df-num">01</div>
-          <div class="df-ic"><i class="ph ph-calendar-check"></i></div>
-          <p class="df-title">Plateforme de réservation sans commission</p>
-          <p class="df-desc">Reçois des réservations directement, sans passer par Airbnb ou Booking. Zéro commission reversée à une plateforme tierce. L'argent reste dans ta poche.</p>
-          <span class="df-tag">0 % de commission</span>
-        </div>
-
-        <!-- 2. Livret d'accueil -->
-        <div class="df">
-          <div class="df-num">02</div>
-          <div class="df-ic"><i class="ph ph-book-open"></i></div>
-          <p class="df-title">Livret d'accueil digital</p>
-          <p class="df-desc">Un livret personnalisé, accessible depuis n'importe quel téléphone sans application. Infos pratiques, règles de la maison, recommandations locales, tout au même endroit.</p>
-          <span class="df-tag">Sans application</span>
-        </div>
-
-        <!-- 3. Annuaire conciergerie -->
-        <div class="df">
-          <div class="df-num">03</div>
-          <div class="df-ic"><i class="ph ph-address-book"></i></div>
-          <p class="df-title">Annuaire de conciergerie</p>
-          <p class="df-desc">Trouve des prestataires de conciergerie vérifiés près de chez toi. Délègue la gestion de tes séjours à des professionnels référencés dans l'annuaire Driing.</p>
-          <span class="df-tag">Prestataires vérifiés</span>
-        </div>
-
-      </div>
-
-      <!-- CTAs -->
-      <div class="driing-ctas">
-        <p class="driing-ctas-left">Jason est co-fondateur de Driing. <strong>Ce n'est pas un partenariat rémunéré</strong>, c'est un outil qu'il a construit parce qu'il en avait besoin lui-même.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="https://driing.co" target="_blank" rel="noopener" class="btn-p">Découvrir Driing <i class="ph-bold ph-arrow-up-right"></i></a>
-          <a href="/pour-qui/membres-driing" class="btn-ol">Avantages membres <i class="ph-bold ph-arrow-right"></i></a>
-        </div>
+      <div class="dr-b">
+        <a href="https://driing.co" target="_blank" rel="noopener" class="btn-p">Découvrir Driing <i class="ph-bold ph-arrow-up-right"></i></a>
+        <a href="/pour-qui/membres-driing" class="dr-a">Avantages membres</a>
       </div>
     </div>
   </div>
@@ -310,7 +293,15 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     .b-ref{background:rgba(0,0,0,.04);color:var(--tl)}
     .mk-offre{font-size:14.5px;font-weight:600;color:var(--td);margin:0 0 6px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mk-offre.is-cat{color:var(--tm);font-weight:500}
-    .mk-desc{font-size:14px;line-height:1.6;color:var(--tl);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:calc(1.6em * 3)}
+    .mk-desc{font-size:14px;line-height:1.6;color:var(--tl);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.6em * 2)}
+    .mk-offre:has(.mk-code){display:flex;align-items:center;gap:10px;margin:-5px 0 4px}
+    .mk-code{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;border:1.5px dashed #B99A3C;border-radius:8px;background:#FFF4D2;color:#4A3900;font:600 13px 'Outfit','Outfit Fallback',sans-serif;cursor:pointer}
+    .mk-code:hover{background:#FFEBB0}
+    .mk-plus{display:none;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin-top:20px;border:1px solid rgba(0,76,63,.2);border-radius:14px;background:#fff;color:var(--g);font:600 15.5px 'Outfit','Outfit Fallback',sans-serif;cursor:pointer}
+    .mk-plus:hover{background:var(--cr)}
+    .replie .mk-plus{display:flex}
+    .replie .mk-card:not(.is-offre){display:none}
+    .mk-sel{display:none}
     .mk-liens{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:auto;padding-top:18px}
     .mk-l{white-space:nowrap}
     .mk-l{font-size:13px;font-weight:600;color:var(--g);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
@@ -324,14 +315,12 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     @media(max-width:860px){
       .mk-tiles{display:none}
       .mk-layout{grid-template-columns:1fr}
-      .mk-side{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-      .mk-side::-webkit-scrollbar{display:none}
-      .mk-sep{display:none}
-      .mk-f{flex:0 0 auto;padding:9px 14px;border:1px solid rgba(0,76,63,.15);border-radius:100px;font-size:14px;white-space:nowrap}
-      .mk-f.on{background:var(--g);color:#fff;border-color:var(--g)}
-      .mk-f.on span{color:rgba(255,255,255,.7)}
-      .mk-f.on::after{display:none}
-      .mk-f.star.on{background:var(--y);color:var(--gd);border-color:var(--y)}
+      .mk-side{display:none}
+      .mk-sel{display:block;position:relative;margin-bottom:16px}
+      .mk-sel select{width:100%;height:52px;padding:0 44px 0 16px;border:1px solid rgba(0,76,63,.2);border-radius:14px;background:#fff;color:var(--td);font:500 16px 'Outfit','Outfit Fallback',sans-serif;appearance:none;-webkit-appearance:none}
+      .mk-sel i{position:absolute;right:16px;top:17px;font-size:18px;color:var(--g);pointer-events:none}
+      .mk-card{padding:18px}.mk-head-c{margin-bottom:12px}.mk-liens{padding-top:14px}.mk-desc{min-height:0}
+      .mk-l{min-height:44px}.mk-l1{padding:0 16px}
       .mk-grid{grid-template-columns:1fr;gap:14px}
     }
   </style>
@@ -387,6 +376,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
       </nav>
 
       <div>
+        <div class="mk-sel"><select id="mk-sel" aria-label="Choisir une catégorie"><option value="all">Toutes les catégories (43)</option><option value="offres">Offres partenaires (20)</option><option value="gestion">Gestion & channel manager (8)</option><option value="messagerie">Messagerie & automatisation (4)</option><option value="direct">Réservation directe (4)</option><option value="banque">Banque & paiement (4)</option><option value="prix">Tarification dynamique (3)</option><option value="acces">Accès & sécurité (6)</option><option value="compta">Comptabilité & fiscalité (9)</option><option value="juridique">Création & juridique (3)</option><option value="menage">Ménage & opérations (3)</option><option value="photo">Photo & visite virtuelle (2)</option><option value="marche">Étude de marché (2)</option><option value="marketing">Marketing & email (2)</option><option value="experiences">Activités & cadeaux (2)</option><option value="voyageurs">Services aux voyageurs (1)</option></select><i class="ph ph-caret-down" aria-hidden="true"></i></div>
         <p class="mk-note"><i class="ph ph-info"></i><span>Les outils marqués <strong>Lien affilié</strong> ou <strong>Parrainage</strong> me rapportent une commission si tu t'abonnes via mon lien, sans aucun surcoût pour toi. Tous les autres sont référencés sans aucune rémunération.</span></p>
         <p class="mk-count" aria-live="polite"><span id="mk-n">43</span> <span id="mk-w">outils</span></p>
         <div class="mk-grid">
@@ -404,7 +394,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
           <div class="mk-logo" style="color:#2E5BFF" aria-hidden="true">L</div>
           <div class="mk-id"><h3 class="mk-nom">Lodgify</h3><span class="mk-badge b-aff">Lien affilié</span></div>
         </div>
-        <p class="mk-offre" title="-15 % avec JASON15">-15 % avec JASON15</p>
+        <p class="mk-offre" title="-15 %">-15 %<button type="button" class="mk-code" data-code="JASON15" aria-label="Copier le code JASON15"><span>JASON15</span><i class="ph ph-copy"></i></button></p>
         <p class="mk-desc" title="Ton propre site de réservation directe, relié à Airbnb, Booking.com et Vrbo, sans coder.">Ton propre site de réservation directe, relié à Airbnb, Booking.com et Vrbo, sans coder.</p>
         <div class="mk-liens"><a href="https://app.lodgify.com/signup/book-demo/fr/?afmc=uhv" target="_blank" rel="sponsored noopener" class="mk-l mk-l1">Démo gratuite <i class="ph-bold ph-arrow-up-right"></i></a><a href="/partenaires/lodgify" class="mk-l">Voir l'offre <i class="ph-bold ph-arrow-right"></i></a></div>
       </article>
@@ -476,7 +466,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
           <div class="mk-logo" style="color:#1D3557" aria-hidden="true">L</div>
           <div class="mk-id"><h3 class="mk-nom">LegalPlace</h3><span class="mk-badge b-aff">Lien affilié</span></div>
         </div>
-        <p class="mk-offre" title="Réduction avec JASON15">Réduction avec JASON15</p>
+        <p class="mk-offre" title="Réduction">Réduction<button type="button" class="mk-code" data-code="JASON15" aria-label="Copier le code JASON15"><span>JASON15</span><i class="ph ph-copy"></i></button></p>
         <p class="mk-desc" title="Création de SCI, SASU ou micro-entreprise, modification de statuts et domiciliation, en ligne.">Création de SCI, SASU ou micro-entreprise, modification de statuts et domiciliation, en ligne.</p>
         <div class="mk-liens"><a href="https://creation.legalplace.fr/creation-entreprise-2?utm_source=affilae&amp;utm_medium=partner&amp;utm_campaign=Jason%20Marinho&amp;ae=1773" target="_blank" rel="sponsored noopener" class="mk-l mk-l1">Créer ma société <i class="ph-bold ph-arrow-up-right"></i></a><a href="/partenaires/legalplace" class="mk-l">Voir l'offre <i class="ph-bold ph-arrow-right"></i></a></div>
       </article>
@@ -494,7 +484,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
           <div class="mk-logo" style="color:#1D3A8A" aria-hidden="true">T</div>
           <div class="mk-id"><h3 class="mk-nom">Les Tricolores</h3><span class="mk-badge b-aff">Lien affilié</span></div>
         </div>
-        <p class="mk-offre" title="-11 % avec GUIDHOTE11">-11 % avec GUIDHOTE11</p>
+        <p class="mk-offre" title="-11 %">-11 %<button type="button" class="mk-code" data-code="GUIDHOTE11" aria-label="Copier le code GUIDHOTE11"><span>GUIDHOTE11</span><i class="ph ph-copy"></i></button></p>
         <p class="mk-desc" title="Domiciliation à Paris dès 14,90 € HT par mois, tarif fixe à vie, courrier scanné. Ton adresse personnelle reste privée.">Domiciliation à Paris dès 14,90 € HT par mois, tarif fixe à vie, courrier scanné. Ton adresse personnelle reste privée.</p>
         <div class="mk-liens"><a href="https://www.lestricolores.fr/?ae=420" target="_blank" rel="sponsored noopener" class="mk-l mk-l1">Voir les formules <i class="ph-bold ph-arrow-up-right"></i></a><a href="/partenaires/les-tricolores" class="mk-l">Voir l'offre <i class="ph-bold ph-arrow-right"></i></a></div>
       </article>
@@ -778,6 +768,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
         <div class="mk-liens"><a href="https://mailchimp.com/fr/" target="_blank" rel="nofollow noopener" class="mk-l mk-l1">Site officiel <i class="ph-bold ph-arrow-up-right"></i></a></div>
       </article>
         </div>
+        <button type="button" class="mk-plus" id="mk-plus">Voir les 23 autres outils <i class="ph ph-caret-down"></i></button>
         <p class="mk-empty" id="mk-empty">Aucun outil pour « <span id="mk-qv"></span> ». Essaie un autre mot (comptable, ménage, serrure…) ou <a href="/contact">demande-moi conseil</a> : je te réponds.</p>
       </div>
     </div>
@@ -786,19 +777,24 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
   (function(){
     var sec=document.getElementById('offres');if(!sec)return;
     var cards=sec.querySelectorAll('.mk-card'),btns=sec.querySelectorAll('[data-f]'),n=document.getElementById('mk-n');
+    var tout=false,sel=document.getElementById('mk-sel'),plus=document.getElementById('mk-plus');
     function apply(f,scroll){
-      var shown=0;
+      var shown=0,rep=f==='all'&&!tout;sec.classList.toggle('replie',rep);if(sel)sel.value=f;
       cards.forEach(function(c){
         var ok=f==='all'||(f==='offres'?c.hasAttribute('data-offre'):(' '+c.getAttribute('data-cats')+' ').indexOf(' '+f+' ')>-1);
         c.hidden=!ok;if(ok)shown++;
       });
       btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});
-      if(n)n.textContent=shown;
-      var w=document.getElementById('mk-w');if(w)w.textContent=shown>1?'outils':'outil';
+      if(n)n.textContent=rep?sec.querySelectorAll('.is-offre').length:shown;
+      var w=document.getElementById('mk-w');if(w)w.textContent=rep?'offres partenaires':shown>1?'outils':'outil';
       if(scroll){var g=sec.querySelector('.mk-layout');var y=g.getBoundingClientRect().top+window.pageYOffset-90;if(Math.abs(window.pageYOffset-y)>200)window.scrollTo({top:y,behavior:'smooth'})}
       try{history.replaceState(null,'',f==='all'?location.pathname:'#'+f)}catch(e){}
     }
     btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'),b.classList.contains('mk-tile'))})});
+    if(sel)sel.addEventListener('change',function(){apply(sel.value,false)});
+    if(plus)plus.addEventListener('click',function(){tout=true;apply('all',false);var c=sec.querySelector('.mk-card:not(.is-offre) a');if(c)c.focus({preventScroll:true})});
+    sec.addEventListener('click',function(e){var b=e.target.closest('.mk-code');if(!b)return;var t=b.firstChild,c=b.getAttribute('data-code');if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){t.textContent='Copié';setTimeout(function(){t.textContent=c},1600)},function(){})});
+    apply('all',false);
     var h=location.hash.slice(1);
     if(h&&sec.querySelector('[data-f="'+h+'"]'))apply(h,false);
     // Recherche avec suggestions (17/11/2026)
@@ -810,7 +806,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     function filtre(v){
       var w=nm(v).split(/ +/).filter(function(x){return x.length>1}),shown=0;
       if(!w.length){apply('all',false);empty.style.display='none';return}
-      btns.forEach(function(b){b.classList.remove('on')});
+      sec.classList.remove('replie');btns.forEach(function(b){b.classList.remove('on')});
       cards.forEach(function(c){var t=c.getAttribute('data-q'),ok=w.every(function(x){return t.indexOf(x)>-1});c.hidden=!ok;if(ok)shown++});
       if(n)n.textContent=shown;var ww=document.getElementById('mk-w');if(ww)ww.textContent=shown>1?'outils':'outil';
       qv.textContent=v;empty.style.display=shown?'none':'block';
@@ -850,23 +846,178 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
 </section>
 <!-- MARKET:END -->
 
-<!-- COMPARATIFS -->
-<section class="sec cr" id="comparatifs">
+<!-- DUELS:START -->
+<!-- Généré par scripts/build-partenaires.mjs depuis scripts/data/partenaires-comparatifs.mjs -->
+<section class="sec dk du-sec" id="comparatifs">
   <style>
-    .cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-    .cmp-link{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid rgba(0,76,63,.12);border-radius:11px;padding:14px 16px;font-size:14.5px;font-weight:500;color:var(--td);text-decoration:none;transition:border-color .15s,transform .15s}
-    .cmp-link i{font-size:12px;color:var(--g)}
-    .cmp-link:hover{border-color:rgba(0,76,63,.3);transform:translateY(-1px)}
+    .du-h{margin-bottom:34px}.pg .du-sec .h2{font-size:clamp(28px,3.6vw,44px);font-weight:300;color:#fff;margin:0}.du-sec .h2 em{color:var(--y)}
+    .pg .du-h p{color:rgba(255,255,255,.8);margin:12px 0 0;max-width:560px}
+    .du-l{position:relative;min-height:658px;padding-right:calc(65% + 36px)}
+    .du-b{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:47px;padding:6px 0;border:0;border-bottom:1px solid rgba(255,255,255,.13);background:none;color:rgba(255,255,255,.82);cursor:pointer;text-align:left;font:400 16px/1.25 'Outfit','Outfit Fallback',sans-serif;transition:color .15s}
+    .du:last-child .du-b{border-bottom:0}
+    .du-b small{display:none}.du-b i{font-style:normal;opacity:.55;font-size:14px}
+    .du-b:hover{color:#fff}.du-b[aria-expanded=true]{color:var(--y);font-weight:600}
+    .du-b:focus-visible,.du-p a:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+    .du-p{position:absolute;top:0;right:0;width:65%;height:100%;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#FFF4D2;color:var(--td)}
+    .du-p[hidden]{display:none}
+    .pg .du-p .du-q{font:400 19px/1.3 'Outfit','Outfit Fallback',sans-serif;letter-spacing:0;color:#5C4400;margin:0;padding:24px 34px}
+    .du-f{flex:1;display:grid;position:relative}.du-f.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .du-c{display:flex;flex-direction:column;justify-content:center;padding:26px 34px;background:#fff}
+    .du-c:nth-child(2){background:#CFE3DA}.du-c:nth-child(3){background:#F5E9DF}
+    .du-c strong{font:300 60px/1 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.03em}
+    .pg .du-c p{font-size:18px;line-height:1.45;margin:16px 0 0;max-width:30ch;color:var(--td)}.du-c em{font-style:normal;font-weight:600}
+    .n2 .du-c+.du-c{padding-left:54px}
+    .n2::after{content:"ou";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--gd);color:var(--y);display:grid;place-items:center;font:italic 300 25px 'Fraunces','Fraunces Fallback',serif}
+    .n3 .du-c{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:4px 24px;align-content:center;align-items:center;padding:16px 34px}.n3 .du-c strong{font-size:44px}.pg .n3 .du-c p{margin:0;font-size:17px}
+    .du-t{align-self:flex-start;justify-self:start;margin-top:18px;background:var(--g);color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}.n3 .du-t{grid-column:2;margin-top:6px}
+    .du-e{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:22px 34px;min-height:94px}.pg .du-e p{margin:0;font-size:15px;color:#5C4400}
+    @media(prefers-reduced-motion:no-preference){.du-p.on .du-c{animation:duc .45s cubic-bezier(.2,.8,.3,1) both}.du-p.on .du-c:nth-child(1){--x:-26px}@keyframes duc{from{opacity:0;transform:translateX(var(--x,26px))}}}
+    @media(max-width:1100px){
+      .du-l{padding:0;min-height:0}.du-b{min-height:58px;font-size:17px}.du-b small{display:block;font-size:14px;color:rgba(255,255,255,.7);font-weight:400;text-align:right;flex:none;max-width:40%}
+      .du-p{position:static;width:auto;height:auto;border-radius:20px;margin:6px 0 18px}
+      .pg .du-p .du-q{padding:18px 20px;font-size:17px}.du-f.n2{grid-template-columns:minmax(0,1fr)}
+      .du-c,.n2 .du-c+.du-c,.n3 .du-c{display:flex;padding:26px 20px}.n3 .du-c{align-items:flex-start;padding:20px}.du-c strong,.n3 .du-c strong{font-size:40px}.pg .du-c p,.pg .n3 .du-c p{font-size:17px;margin-top:10px}
+      .n2::after{left:auto;right:20px;margin-left:0;width:54px;height:54px;margin-top:-27px;font-size:21px}
+      .n3 .du-t{margin-top:12px}.du-e{padding:18px 20px}.du-e .btn-p{width:100%;justify-content:center}
+    }
   </style>
   <div class="s-in">
-    <div style="margin-bottom:28px">
-      <div class="lbl dk">Comparatifs</div>
+    <div class="du-h">
+      <div class="lbl">Comparatifs</div>
       <h2 class="h2">Comparer avant de <em>choisir</em></h2>
-      <p style="font-size:16px;color:var(--tm);margin:0;max-width:560px;line-height:1.7">Des comparatifs honnêtes des outils LCD, avec leurs limites, pour choisir selon ton profil.</p>
+      <p>Choisis un duel, je te dis lequel prendre selon ta situation.</p>
     </div>
-    <div class="cmp-grid"><a href="/comparatif-lodgify-smoobu" class="cmp-link">Lodgify vs Smoobu<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-smoobu-hospitable" class="cmp-link">Smoobu vs Hospitable<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-hostfully-guesty" class="cmp-link">Hostfully vs Guesty<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-superhote-welkeys" class="cmp-link">Superhote vs Welkeys<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-welkeys-guestready" class="cmp-link">Welkeys vs GuestReady<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-pricelabs-beyond-wheelhouse" class="cmp-link">PriceLabs vs Beyond vs Wheelhouse<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-airdna-mashvisor" class="cmp-link">AirDNA vs Mashvisor<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-igloohome-ttlock" class="cmp-link">igloohome vs TTLock<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-ring-eufy-reolink" class="cmp-link">Ring vs Eufy vs Reolink<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-turnoverbnb-properly" class="cmp-link">Turno vs Properly<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-matterport-cubicasa" class="cmp-link">Matterport vs CubiCasa<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-indy-tiime-henrri" class="cmp-link">Indy vs Tiime vs Henrri<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-hostfully-guidebook-driing-touchstay" class="cmp-link">Guidebook vs Driing vs Touch Stay<i class="ph-bold ph-arrow-right"></i></a><a href="/comparatif-driing-airbnb-booking" class="cmp-link">Driing vs Airbnb vs Booking<i class="ph-bold ph-arrow-right"></i></a></div>
+    <div class="du-l">
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="true" aria-controls="du-0"><span>Lodgify <i>ou</i> Smoobu</span><small>Annonces et site</small></button>
+        <div class="du-p" id="du-0">
+          <h3 class="du-q">Quel logiciel pour tes annonces ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Lodgify</strong><p><em>Si</em> les réservations en direct sont ta priorité.</p></div><div class="du-c"><strong>Smoobu</strong><p><em>Si</em> tu débutes et tu veux aller vite, avec 1 à 3 logements.</p></div></div>
+          <div class="du-e"><a href="/comparatif-lodgify-smoobu" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-1"><span>Smoobu <i>ou</i> Hospitable</span><small>Messages</small></button>
+        <div class="du-p" id="du-1" hidden>
+          <h3 class="du-q">Tout centraliser ou tout automatiser ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Smoobu</strong><p><em>Si</em> tu es sur plusieurs plateformes et tu veux tout au même endroit.</p></div><div class="du-c"><strong>Hospitable</strong><p><em>Si</em> tu veux automatiser au maximum, surtout sur Airbnb.</p></div></div>
+          <div class="du-e"><a href="/comparatif-smoobu-hospitable" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-2"><span>Indy <i>ou</i> Tiime <i>ou</i> Henrri</span><small>Comptabilité</small></button>
+        <div class="du-p" id="du-2" hidden>
+          <h3 class="du-q">Quel outil pour ta compta ?</h3>
+          <div class="du-f n3"><div class="du-c"><strong>Indy</strong><p><em>Si</em> tu es au réel et tu fais ta déclaration toi-même.</p></div><div class="du-c"><strong>Tiime</strong><p><em>Si</em> tu envoies souvent des factures.</p></div><div class="du-c"><strong>Henrri</strong><p><em>Si</em> tu veux seulement facturer gratuitement.</p></div></div>
+          <div class="du-e"><a href="/comparatif-indy-tiime-henrri" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-3"><span>PriceLabs <i>ou</i> Beyond <i>ou</i> Wheelhouse</span><small>Prix des nuits</small></button>
+        <div class="du-p" id="du-3" hidden>
+          <h3 class="du-q">Qui pour ajuster tes prix ?</h3>
+          <div class="du-f n3"><div class="du-c top"><strong>PriceLabs</strong><p><em>Si</em> tu as de 1 à 5 logements et tu veux garder la main.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div><div class="du-c"><strong>Beyond</strong><p><em>Si</em> tu gères 10 logements ou plus et tu veux automatiser.</p></div><div class="du-c"><strong>Wheelhouse</strong><p><em>Si</em> c'est ton premier logement et tu ne veux rien régler.</p></div></div>
+          <div class="du-e"><a href="/comparatif-pricelabs-beyond-wheelhouse" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-4"><span>Driing <i>ou</i> Airbnb <i>ou</i> Booking</span><small>Où louer</small></button>
+        <div class="du-p" id="du-4" hidden>
+          <h3 class="du-q">Sur quel canal louer ?</h3>
+          <div class="du-f n3"><div class="du-c"><strong>Driing</strong><p><em>Si</em> tu veux des réservations en direct, sans commission.</p></div><div class="du-c"><strong>Airbnb</strong><p><em>Si</em> tu démarres et tu dois te faire connaître.</p></div><div class="du-c"><strong>Booking</strong><p><em>Si</em> tu vises des voyageurs étrangers ou d'affaires.</p></div></div>
+          <div class="du-e"><a href="/comparatif-driing-airbnb-booking" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a><p>Les trois se complètent. Je suis co-fondateur de Driing.</p></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-5"><span>Guidebook <i>ou</i> Driing <i>ou</i> Touch Stay</span><small>Livret d'accueil</small></button>
+        <div class="du-p" id="du-5" hidden>
+          <h3 class="du-q">Quel livret pour tes voyageurs ?</h3>
+          <div class="du-f n3"><div class="du-c"><strong>Guidebook</strong><p><em>Si</em> tu as 20 logements ou plus et des voyageurs anglophones.</p></div><div class="du-c"><strong>Driing</strong><p><em>Si</em> tu veux un livret à tes couleurs et un support en français.</p></div><div class="du-c"><strong>Touch Stay</strong><p><em>Si</em> tes voyageurs n'ont pas toujours de réseau.</p></div></div>
+          <div class="du-e"><a href="/comparatif-hostfully-guidebook-driing-touchstay" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a><p>Je suis co-fondateur de Driing.</p></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-6"><span>AirDNA <i>ou</i> Mashvisor</span><small>Étude de marché</small></button>
+        <div class="du-p" id="du-6" hidden>
+          <h3 class="du-q">Qui pour étudier une ville ?</h3>
+          <div class="du-f n2"><div class="du-c top"><strong>AirDNA</strong><p><em>Si</em> ton logement ou ton projet est en France.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div><div class="du-c"><strong>Mashvisor</strong><p><em>Si</em> tu investis aux États-Unis.</p></div></div>
+          <div class="du-e"><a href="/comparatif-airdna-mashvisor" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-7"><span>igloohome <i>ou</i> TTLock</span><small>Serrures</small></button>
+        <div class="du-p" id="du-7" hidden>
+          <h3 class="du-q">Quelle serrure connectée ?</h3>
+          <div class="du-f n2"><div class="du-c top"><strong>igloohome</strong><p><em>Si</em> tu veux des codes qui marchent même sans internet.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div><div class="du-c"><strong>TTLock</strong><p><em>Si</em> ton budget est serré ou tu as déjà Smoobu.</p></div></div>
+          <div class="du-e"><a href="/comparatif-igloohome-ttlock" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-8"><span>Ring <i>ou</i> Eufy <i>ou</i> Reolink</span><small>Caméras</small></button>
+        <div class="du-p" id="du-8" hidden>
+          <h3 class="du-q">Quelle caméra extérieure ?</h3>
+          <div class="du-f n3"><div class="du-c"><strong>Ring</strong><p><em>Si</em> tu utilises déjà Alexa et l'abonnement ne te gêne pas.</p></div><div class="du-c"><strong>Eufy</strong><p><em>Si</em> tu veux garder les images chez toi, sans abonnement.</p></div><div class="du-c top"><strong>Reolink</strong><p><em>Si</em> tu cherches le meilleur rapport qualité-prix.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div></div>
+          <div class="du-e"><a href="/comparatif-ring-eufy-reolink" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-9"><span>Turno <i>ou</i> Properly</span><small>Ménage</small></button>
+        <div class="du-p" id="du-9" hidden>
+          <h3 class="du-q">Qui pour organiser le ménage ?</h3>
+          <div class="du-f n2"><div class="du-c top"><strong>Turno</strong><p><em>Si</em> tu veux automatiser le planning et le paiement.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div><div class="du-c"><strong>Properly</strong><p><em>Si</em> tu veux contrôler chaque ménage en photos.</p></div></div>
+          <div class="du-e"><a href="/comparatif-turnoverbnb-properly" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-10"><span>Matterport <i>ou</i> CubiCasa</span><small>Visite virtuelle</small></button>
+        <div class="du-p" id="du-10" hidden>
+          <h3 class="du-q">Visite 3D ou simple plan ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Matterport</strong><p><em>Si</em> ton logement est haut de gamme : villa, loft, beau gîte.</p></div><div class="du-c top"><strong>CubiCasa</strong><p><em>Si</em> tu veux un plan rapide, fait avec ton téléphone.</p><span class="du-t">Mon choix pour la plupart des hôtes</span></div></div>
+          <div class="du-e"><a href="/comparatif-matterport-cubicasa" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-11"><span>Superhote <i>ou</i> Welkeys</span><small>Gérer ou déléguer</small></button>
+        <div class="du-p" id="du-11" hidden>
+          <h3 class="du-q">Tu gères ou tu délègues ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Superhote</strong><p><em>Si</em> tu peux y passer 2 heures par semaine.</p></div><div class="du-c"><strong>Welkeys</strong><p><em>Si</em> tu habites loin ou tu n'as pas le temps.</p></div></div>
+          <div class="du-e"><a href="/comparatif-superhote-welkeys" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-12"><span>Welkeys <i>ou</i> GuestReady</span><small>Conciergeries</small></button>
+        <div class="du-p" id="du-12" hidden>
+          <h3 class="du-q">Quelle conciergerie ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Welkeys</strong><p><em>Si</em> ton logement est dans une ville moyenne ou touristique.</p></div><div class="du-c"><strong>GuestReady</strong><p><em>Si</em> tu es dans une grande ville, ou tu loues aussi au mois.</p></div></div>
+          <div class="du-e"><a href="/comparatif-welkeys-guestready" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="du">
+        <button type="button" class="du-b" aria-expanded="false" aria-controls="du-13"><span>Hostfully <i>ou</i> Guesty</span><small>Grand parc</small></button>
+        <div class="du-p" id="du-13" hidden>
+          <h3 class="du-q">Quel outil pour un grand parc ?</h3>
+          <div class="du-f n2"><div class="du-c"><strong>Hostfully</strong><p><em>Si</em> tu gères entre 4 et 50 logements.</p></div><div class="du-c"><strong>Guesty</strong><p><em>Si</em> tu gères plus de 50 logements et tu as le budget.</p></div></div>
+          <div class="du-e"><a href="/comparatif-hostfully-guesty" class="btn-p">Lire le comparatif <i class="ph-bold ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
   </div>
+  <script>
+  (function(){
+    var l=document.querySelector('.du-l');if(!l)return;
+    l.addEventListener('click',function(e){
+      var b=e.target.closest('.du-b');if(!b)return;
+      var tel=matchMedia('(max-width:1100px)').matches,ouvert=b.getAttribute('aria-expanded')==='true',ferme=tel&&ouvert,y=b.getBoundingClientRect().top;
+      if(ouvert&&!tel)return;
+      l.querySelectorAll('.du-b').forEach(function(x){var on=x===b&&!ferme;x.setAttribute('aria-expanded',on);var p=x.nextElementSibling;p.hidden=!on;p.classList.toggle('on',on)});
+      if(tel)window.scrollBy(0,b.getBoundingClientRect().top-y);
+    });
+    // retour en grand écran avec tout replié : le premier duel se rouvre
+    window.addEventListener('resize',function(){if(!matchMedia('(max-width:1100px)').matches&&!l.querySelector('[aria-expanded=true]'))l.querySelector('.du-b').click()});
+  })();
+  </script>
 </section>
+<!-- DUELS:END -->
 
 <!-- DEVENIR PARTENAIRE -->
 <section class="sec" id="devenir-partenaire">
@@ -878,28 +1029,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
         <p style="font-size:16px;color:var(--tm);margin:0;line-height:1.7;max-width:560px">Logiciel, assurance, conciergerie, ménage, photo, équipement… Si ton offre aide vraiment les hôtes en location courte durée, parlons d'une offre dédiée à la communauté.</p>
       </div>
       <a href="/contact" class="btn-p" style="background:var(--g);color:#fff">Proposer un partenariat <i class="ph-bold ph-arrow-right"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- VOTES COMMUNAUTÉ -->
-<section class="sec cr">
-  <div class="s-in">
-    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div style="flex:1 1 320px;min-width:280px">
-        <div class="lbl dk">Système de votes</div>
-        <h2 class="h2">Choisis les <em>prochains partenariats</em></h2>
-        <p style="font-size:16px;color:var(--tm);margin:0 0 8px;max-width:520px;line-height:1.7">Sur chaque outil du catalogue, les membres peuvent cliquer "M'intéresse". Plus un outil est demandé, plus on a de leviers pour négocier une réduction.</p>
-        <p style="font-size:14px;color:var(--tl);margin:14px 0 0;display:flex;align-items:center;gap:6px"><i class="ph ph-info" style="font-size:15px"></i>Système accessible aux membres connectés depuis leur espace.</p>
-      </div>
-      <div style="flex:0 1 360px;background:#fff;border:1px solid rgba(0,76,63,.15);border-radius:14px;padding:24px">
-        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--g);margin-bottom:14px"><i class="ph ph-trend-up"></i>Top demandés (exemple)</div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--cr);border-radius:10px"><span style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:18px;color:var(--g);font-weight:600">#1</span><div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--td)">Smoobu</div><div style="font-size:12px;color:var(--tm)">12 membres intéressés</div></div></div>
-          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--cr);border-radius:10px"><span style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:18px;color:var(--g);font-weight:600">#2</span><div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--td)">Igloohome</div><div style="font-size:12px;color:var(--tm)">8 membres intéressés</div></div></div>
-          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--cr);border-radius:10px"><span style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:18px;color:var(--g);font-weight:600">#3</span><div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--td)">Ouicompta</div><div style="font-size:12px;color:var(--tm)">5 membres intéressés</div></div></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -971,10 +1100,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:64px;backgrou
     <div class="cta-ban">
       <div class="lbl">Commencer</div>
       <h2 class="h2 lt" style="max-width:480px;margin:0 auto 14px">Accède à tous les outils<br>depuis ton <em>espace membres</em></h2>
-      <p style="font-size:16px;color:rgba(255,255,255,.4);margin:0 0 28px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7">Compte gratuit, accès immédiat à la plateforme et à la communauté.</p>
+      <p style="font-size:16px;color:rgba(255,255,255,.8);margin:0 0 28px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7">Compte gratuit, accès immédiat à la plateforme et à la communauté.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a href="https://app.guidhote.fr/auth/register" class="btn-p">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
-        <a href="https://driing.co" target="_blank" rel="noopener" class="btn-ol">Visiter Driing <i class="ph-bold ph-arrow-up-right"></i></a>
       </div>
     </div>
   </div>

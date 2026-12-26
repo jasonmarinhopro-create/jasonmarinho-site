@@ -1,0 +1,42 @@
+<div class="bz" id="besoins">
+  <style>
+    .bz{background:#fff;color:var(--td);border-radius:22px;padding:26px;min-height:440px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,20,15,.8)}
+    .bz [hidden]{display:none!important}
+    .bz-0,.bz-1{display:flex;flex-direction:column;flex:1}
+    .pg .bz h2,.pg .bz h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;letter-spacing:-.015em;line-height:1.15;color:var(--td);margin:0}
+    .pg .bz h2{font-size:28px;margin:2px 0 18px}.pg .bz h3{font-size:34px}
+    .bz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
+    .bz button{font:400 16px/1.25 'Outfit','Outfit Fallback',sans-serif;color:var(--td);background:var(--cr);border:0;border-radius:13px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 15px;min-height:60px;transition:background .15s}
+    .bz button:hover{background:#E8F1EC}.bz button i{font-size:23px;color:var(--g);flex:none}
+    .bz :is(button,a):focus-visible{outline:2px solid #556B2F;outline-offset:2px}
+    .bz .bz-r{background:none;padding:0;min-height:44px;font-size:14.5px;color:var(--tm);gap:8px;align-self:flex-start;margin-bottom:6px}.bz .bz-r:hover{background:none;color:var(--g)}.bz .bz-r i{font-size:15px}
+    .bz-c{display:grid;gap:8px}.bz-c button i{margin-left:auto;font-size:15px}
+    .bz-a{background:#E8F1EC;border-radius:13px;padding:13px 15px;margin-top:14px}.pg .bz .bz-a{font-size:15px;line-height:1.5;color:var(--td)}
+    .bz-t{display:flex;align-items:center;gap:15px}.bz-m{flex:none;width:54px;height:54px;border-radius:13px;border:1px solid rgba(0,76,63,.14);display:grid;place-items:center;font:400 25px 'Fraunces','Fraunces Fallback',serif}
+    .bz-o{display:inline-block;background:#FFF4D2;color:#5C4400;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;margin-top:5px}
+    .pg .bz p{margin:0}.pg .bz .bz-p{font-size:17.5px;line-height:1.5;margin-top:18px}.pg .bz .bz-l{font-size:15px;line-height:1.55;color:var(--tl);margin-top:8px}
+    .bz-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 12px}
+    .bz .mk-code{display:inline-flex;min-height:48px;padding:0 15px;gap:9px;border:1.5px dashed #B99A3C;border-radius:10px;background:#FFF4D2;color:#4A3900;font-weight:600;font-size:15px}.bz .mk-code i{font-size:16px;color:inherit}
+    .bz-v{font-size:15px;font-weight:600;color:var(--g);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+    .pg .bz .bz-f{font-size:13.5px;line-height:1.5;color:var(--tl)}
+    @media(max-width:560px){.bz{padding:18px;min-height:0;border-radius:18px}.pg .bz h2{font-size:24px;margin-bottom:14px}.bz button{font-size:15px;padding:10px 12px;gap:10px}.bz-b .btn-p{width:100%;justify-content:center}}
+  </style>
+  <div class="bz-0"><h2>De quoi as-tu besoin&nbsp;?</h2><div class="bz-g">%BOUTONS%</div></div>
+  <div class="bz-1" aria-live="polite" hidden></div>
+  <script>
+  (function(){
+    var C=%CONSEILS%,B=%BESOINS%,r=document.getElementById('besoins'),a=r.querySelector('.bz-0'),z=r.querySelector('.bz-1'),n=0;
+    function ret(t){return '<button type="button" class="bz-r"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>'+t+'</button>'}
+    function vue(h,k){a.hidden=!!h;z.hidden=!h;z.innerHTML=h||'';z.dataset.k=k||'';
+      var f=h?z.querySelector('.bz-r'):a.querySelector('[data-n="'+n+'"]');if(f)f.focus({preventScroll:true});
+      var y=r.getBoundingClientRect().top;if(y<70)window.scrollTo({top:y+window.pageYOffset-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+    function question(){var b=B[n];vue(ret('Tous les besoins')+'<h2>'+b.q+'</h2><div class="bz-c">'+b.c.map(function(c,i){return '<button type="button" data-c="'+i+'">'+c[0]+'<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>'}).join('')+'</div>'+(b.a?'<p class="bz-a">'+b.a+(b.s?' <a href="'+b.s.href+'" target="_blank" rel="noopener">'+b.s.nom+'</a>':'')+'</p>':''),'q')}
+    function conseil(i){var x=B[n].c[i],c=C[x[1]];vue(ret(x[0])+'<div class="bz-t"><span class="bz-m" style="color:'+c.k+'" aria-hidden="true">'+c.m+'</span><div><h3>'+c.n+'</h3><span class="bz-o">'+c.o+'</span></div></div><p class="bz-p">'+c.p+'</p><p class="bz-l">'+c.l+'</p><div class="bz-b"><a class="btn-p" target="_blank" rel="'+(c.a?'sponsored ':'')+'noopener" href="'+c.h.replace(/&/g,'&amp;')+'">'+c.b+' <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>'+(c.c?'<button type="button" class="mk-code" data-code="'+c.c+'" aria-label="Copier le code '+c.c+'"><span>'+c.c+'</span><i class="ph ph-copy" aria-hidden="true"></i></button>':'')+(c.v?'<a class="bz-v" href="'+c.v+'">Lire mon avis</a>':'')+'</div><p class="bz-f">'+(c.a?'Lien affilié : je peux toucher une commission, tu ne paies pas plus cher.':'Co-fondé par Jason, sans commission.')+'</p>','c')}
+    r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.n){n=+b.dataset.n;question()}
+      else if(b.dataset.c)conseil(+b.dataset.c)
+      else if(b.dataset.code){var t=b.firstChild,c=b.dataset.code;if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){t.textContent='Copié';setTimeout(function(){t.textContent=c},1600)},function(){})}
+      else if(z.dataset.k==='c')question();else vue('')});
+  })();
+  </script>
+</div>
