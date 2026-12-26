@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 3 (nouveaux 0, réponses en attente d'envoi 0, envoyées 0, ignorés 3, échecs 0).
-Mis à jour le 2026-12-26 21:55 UTC.
+Mis à jour le 2026-12-26 23:37 UTC.
 
 - 2026-12-27 · reel · gel-plombier-avant-le-froid · FB pending · IG pending · stories FB pending IG pending · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads pending · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
