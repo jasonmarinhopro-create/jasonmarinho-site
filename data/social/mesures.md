@@ -4,24 +4,24 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-27 21:36 UTC.
+Mis à jour le 2026-12-27 22:21 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
-- reel (9) : 39.1 vus, 3 réactions, 0 visites
+- reel (9) : 39.2 vus, 3 réactions, 0 visites
 - carrousel (8) : 10.4 vus, 2.9 réactions, 0 visites
 - photo (4) : 14.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 5 | 1 | 0 | 0 | 0 | 20 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
 | 2026-12-18 | carrousel | wifi-fetes-connexion | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
-| 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
+| 2026-12-16 | reel | check-in-tardif-plan-b | 8 | 2 | 0 | 0 | 0 | 25 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
 | 2026-12-13 | reel | megeve-saison-ski | 106 | 2 | 0 | 0 | 0 | 1.9 | 0 | Ton logement est à Megève ? La saison de ski commence. |
 | 2026-12-11 | carrousel | pros-offre-gratuit-ou-fondateur | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Photographe, vidéaste, équipe de ménage ou pro du dépannage : il y a maintenant  |
@@ -50,7 +50,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 1 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 1 | ? | ? | ? | 1 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | ? | 0 | 1 | ? | ? | ? | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | ? | 1 | 0 | ? | ? | ? | 1 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
@@ -106,21 +106,21 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
-| 2026-12-23 (récent) | guide | 100-euros-airbnb | 1 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 155 | 0 | 0 | ? | ? | 0 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-23 (récent) | guide | 100-euros-airbnb | 2 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 0 | 0 | 0 | ? | ? | ? | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
 | 2026-12-22 (récent) | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
 ## Pinterest
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
 | 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
-| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
-| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 

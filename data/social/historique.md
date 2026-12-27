@@ -4,10 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 2, réponses en attente d'envoi 0, envoyées 0, ignorés 3, échecs 0).
-Mis à jour le 2026-12-27 21:36 UTC.
+Mis à jour le 2026-12-27 22:21 UTC.
 
 - 2026-12-28 · carrousel · annonce-2027-5-retouches · FB pending · IG pending · stories FB pending IG pending · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
-- 2026-12-27 · reel · gel-plombier-avant-le-froid · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
+- 2026-12-27 · reel · gel-plombier-avant-le-froid · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads pending · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »
 - 2026-12-25 · carrousel · nice-carnaval-2027 · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c'est maintenant qu'il se prépar »
