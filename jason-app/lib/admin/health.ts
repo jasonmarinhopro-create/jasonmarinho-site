@@ -97,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261227_250_admin_conseils.sql', what: 'Trafic & SEO : « C’est fait » sur les conseils', table: 'admin_conseils', column: 'regle_semaine' },
   { file: '20261227_249_admin_compta.sql', what: 'Ventes : factures et versements de la comptabilité', table: 'admin_pieces', column: 'chemin' },
   { file: '20261227_248_admin_suivi_personnes.sql', what: 'Hôtes, Pros et Investisseurs : « C’est réglé » retire la personne de la liste pendant 14 jours', table: 'admin_suivi_personnes', column: 'regle_le' },
   { file: '20261226_247_qg_suivi_couts.sql', what: 'QG : relances du jour 5, rangement au jour 14, et coûts de la page Ventes', table: 'admin_couts', column: 'conseil' },

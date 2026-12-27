@@ -13,6 +13,7 @@ import { loadSources, loadPartenaires as loadPartenairesDe } from './admin-load'
 import { buildVisibility } from './admin-build'
 import { pathOf, type Period } from './rules'
 import { semainesCompletes, debutJourParis, finJourParis, type Duree } from './semaines'
+import { trierConseils, type ConseilFait } from './conseils'
 import { buildTrafic, vraiesVisites, type DemandeRow, type PageSuivie, type TraficData } from './trafic'
 
 async function loadDemandes(p: Period, pros: Set<string>): Promise<DemandeRow[]> {
@@ -83,7 +84,33 @@ const PARTIEL_MS = 10 * 60_000
 const partiels = new Map<string, { at: number; d: TraficData }>()
 const enCours = new Map<string, Promise<TraficData>>()
 
-export function loadTrafic(duree: Duree, today: string): Promise<TraficData> {
+/** Les chiffres (gardés en mémoire), puis les conseils déjà faits, relus à chaque fois */
+export async function loadTrafic(duree: Duree, today: string): Promise<TraficData> {
+  const [d, faits] = await Promise.all([loadChiffres(duree, today), conseilsRegles()])
+  const { aFaire, faits: deja } = trierConseils(d.conseils, faits, d.periode.end, new Date())
+  return { ...d, conseils: aFaire, conseilsFaits: deja }
+}
+
+async function conseilsRegles(): Promise<ConseilFait[]> {
+  const depuis = new Date(Date.now() - 45 * 86_400_000).toISOString()
+  const { data, error } = await getServiceClient().from('admin_conseils').select('ref, regle_le, regle_semaine').gte('regle_le', depuis).limit(500)
+  return error ? [] : ((data ?? []) as ConseilFait[])
+}
+
+/** Garde les conseils de la semaine avec leurs chiffres : relus pour les corriger, sans repasser par Google */
+async function noterConseils(d: TraficData): Promise<void> {
+  if (d.duree !== 'semaine' || !d.conseils.length) return
+  const vu_le = new Date().toISOString()
+  const lignes = d.conseils.map((c, rang) => {
+    const cible = c.ref.slice(c.id.length + 1)
+    const l = [d.rubriques.pages, d.rubriques.pagespros, d.rubriques.recherches].flatMap(r => r?.lignes ?? []).find(x => x.id === cible)
+    return { ref: c.ref, semaine: d.periode.end, vu_le, donnees: { ...c, rang, sous: l?.sous, faits: l?.faits, recherches: l?.recherches } }
+  })
+  const { error } = await getServiceClient().from('admin_conseils').upsert(lignes)
+  if (error) console.error('[trafic] conseils', error.message.slice(0, 120))
+}
+
+function loadChiffres(duree: Duree, today: string): Promise<TraficData> {
   const cle = `${duree}:${semainesCompletes(duree, today).end}`
   const p = partiels.get(cle)
   if (p && Date.now() - p.at < PARTIEL_MS) return Promise.resolve(p.d)
@@ -101,8 +128,9 @@ async function lire(duree: Duree, today: string, cle: string): Promise<TraficDat
     void _cle
     const r = await calculer(duree, today)
     if (enPanne(r)) { partiel = r; throw new Error('trafic-partiel') }
+    await noterConseils(r).catch(() => {})
     return r
-  }, ['admin-trafic-v2'], { revalidate: 6 * 3600, tags: ['admin-trafic'] })
+  }, ['admin-trafic-v3'], { revalidate: 6 * 3600, tags: ['admin-trafic'] })
   try { const d = await garde(cle); partiels.delete(cle); return d } catch (e) {
     if (!partiel) throw e
     partiels.set(cle, { at: Date.now(), d: partiel })

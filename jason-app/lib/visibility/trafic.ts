@@ -79,7 +79,8 @@ export interface Ligne {
   recherches?: Array<{ q: string; place: number; vues: number; clics: number }>
   liens?: Array<{ href: string; label: string }>
 }
-export interface Conseil { id: string; titre: string; texte: string; bouton: string; href: string; rub: RubKey }
+/** `ref` : la règle et sa cible, « titre:/partenaires » ; sert à « C'est fait » */
+export interface Conseil { id: string; ref: string; titre: string; texte: string; bouton: string; href: string; rub: RubKey }
 export interface Rubrique {
   key: RubKey
   phrase: string
@@ -106,7 +107,10 @@ export interface TraficData {
   chiffres: Chiffre[]
   monte: Mouvement[]
   descend: Mouvement[]
+  /** À faire, un par règle (après trierConseils) ; tous les candidats à la sortie de buildTrafic */
   conseils: Conseil[]
+  /** Marqués « C'est fait » sur la période */
+  conseilsFaits: Conseil[]
   rubriques: Partial<Record<RubKey, Rubrique>>
   alertes: { google: { texte: string; reconnecter: boolean } | null; visites: string | null; autres: string[] }
 }
@@ -582,7 +586,7 @@ export function buildTrafic(input: TraficInput): TraficData {
       ...(pagesSuivies ? [] : ['Le contrôle des pages dans Google n’a pas pu être lu.']),
     ],
   }
-  return { periode, duree, chiffres, ...mouvements(R, duree), conseils: conseilsDe(R, vis, aDemander.length, duree), rubriques: R, alertes }
+  return { periode, duree, chiffres, ...mouvements(R, duree), conseils: conseilsDe(R, vis, aDemander.length, duree), conseilsFaits: [], rubriques: R, alertes }
 }
 
 const FAMILLE_UNE: Record<PageKind, string> = {
@@ -616,72 +620,67 @@ function nomSource(v: VisitRow, links: Map<string, LinkRow>): string {
 // ── Conseils ──────────────────────────────────────────────────────────────
 
 /**
- * Règles simples sur les chiffres de la période, sans IA. Un conseil par règle
- * au plus, du plus utile au moins urgent ; une règle sans matière ne dit rien.
+ * Règles simples sur les chiffres de la période, sans IA, du plus utile au
+ * moins urgent : jusqu'à 4 cibles par règle, la meilleure d'abord. L'écran n'en
+ * montre qu'une par règle (trierConseils). Une règle sans matière ne dit rien.
  */
 export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDemander: number, duree: Duree): Conseil[] {
   const out: Conseil[] = []
   const mois = duree === 'mois'
   const quand = mois ? 'sur ces 4 semaines' : 'cette semaine'
-  const max = <T,>(l: T[], f: (x: T) => number) => l.reduce<T | null>((m, x) => (m === null || f(x) > f(m) ? x : m), null)
+  const premiers = <T,>(l: T[], f: (x: T) => number) => [...l].sort((a, b) => f(b) - f(a)).slice(0, 4)
 
   // 1. Bien placée, souvent montrée, presque jamais ouverte
   const candidates = [
     ...(vis.pages?.items ?? []).map(p => ({ path: p.path, vues: p.impressions, clics: p.clicks, place: p.pagePlace, rub: 'pages' as RubKey })),
     ...(vis.villes?.items ?? []).flatMap(c => c.themes.map(t => ({ path: t.path, vues: t.impressions, clics: t.clicks, place: t.place, rub: 'villes' as RubKey }))),
   ]
-  const titre = max(candidates.filter(p => p.vues >= (mois ? 200 : 60) && (p.place ?? 99) <= 12 && p.clics / p.vues < 0.01), p => p.vues)
-  if (titre) out.push({
-    id: 'titre', rub: titre.rub, titre: `Change le titre de « ${nomPage(titre.path)} »`,
+  for (const titre of premiers(candidates.filter(p => p.vues >= (mois ? 200 : 60) && (p.place ?? 99) <= 12 && p.clics / p.vues < 0.01), p => p.vues)) out.push({
+    id: 'titre', ref: `titre:${titre.path}`, rub: titre.rub, titre: `Change le titre de « ${nomPage(titre.path)} »`,
     texte: `Google l’a montrée ${fmtInt(titre.vues)} fois ${quand}, ${titre.clics ? `${pl(titre.clics, 'personne a cliqué', 'personnes ont cliqué')}` : 'personne n’a cliqué'}. Elle est pourtant ${rang(titre.place ?? 99)} dans Google.`,
     bouton: 'Ouvrir la page', href: site(titre.path),
   })
 
   // 2. Une page qui perd du monde
-  const chute = max((R.pages?.lignes ?? []).filter(l => l.id !== '/' && gainDe(l) < 0 && ecartNotable(l, duree)), l => -gainDe(l))
-  if (chute) out.push({
-    id: 'chute', rub: 'pages', titre: `Remets à jour « ${chute.nom} »`,
+  for (const chute of premiers((R.pages?.lignes ?? []).filter(l => l.id !== '/' && gainDe(l) < 0 && ecartNotable(l, duree)), l => -gainDe(l))) out.push({
+    id: 'chute', ref: `chute:${chute.id}`, rub: 'pages', titre: `Remets à jour « ${chute.nom} »`,
     texte: `Elle est passée de ${fmtInt(chute.avant ?? 0)} à ${pl(chute.n, 'visiteur')}. Vérifie les dates, les prix et les liens.`, bouton: 'Ouvrir la page', href: site(chute.id),
   })
 
   // 3. À un pas de la première page
-  const presque = max((R.recherches?.lignes ?? []).filter(l => l.tags?.includes('presque') && l.n <= 15 && (l.poids ?? 0) >= (mois ? 30 : 10) && l.liens?.length), l => (l.poids ?? 0) / l.n)
-  if (presque) out.push({
-    id: 'presque', rub: 'recherches', titre: `« ${presque.nom} » est presque en première page`,
+  for (const presque of premiers((R.recherches?.lignes ?? []).filter(l => l.tags?.includes('presque') && l.n <= 15 && (l.poids ?? 0) >= (mois ? 30 : 10) && l.liens?.length), l => (l.poids ?? 0) / l.n)) out.push({
+    id: 'presque', ref: `presque:${presque.id}`, rub: 'recherches', titre: `« ${presque.nom} » est presque en première page`,
     texte: `Ta page est ${rang(presque.n)}, la première page s’arrête à la 10e. Complète-la et ajoute deux liens vers elle depuis d’autres pages.`, bouton: 'Ouvrir la page', href: presque.liens![0].href,
   })
 
   // 4. Une ville où des hôtes viennent, sans aucun pro
-  const ville = max((R.villes?.lignes ?? []).filter(l => l.tags?.includes('ville') && l.tags.includes('sanspro') && l.n >= (mois ? 5 : 2)), l => l.n)
-  if (ville) out.push({
-    id: 'ville', rub: 'villes', titre: `Trouve un pro à ${ville.nom}`,
+  for (const ville of premiers((R.villes?.lignes ?? []).filter(l => l.tags?.includes('ville') && l.tags.includes('sanspro') && l.n >= (mois ? 5 : 2)), l => l.n)) out.push({
+    id: 'ville', ref: `ville:${ville.id}`, rub: 'villes', titre: `Trouve un pro à ${ville.nom}`,
     texte: `${pl(ville.n, 'personne est venue', 'personnes sont venues')} sur tes pages de ${ville.nom} ${quand}, et aucun pro n’y est inscrit.`, bouton: 'Aller à la prospection', href: '/dashboard/admin/prospection',
   })
 
   // 5. Des pages que Google n'a pas encore
   if (aDemander > 0) out.push({
-    id: 'controle', rub: 'controle', titre: aDemander > 1 ? `${fmtInt(aDemander)} pages à montrer à Google` : '1 page à montrer à Google',
+    id: 'controle', ref: 'controle:pages', rub: 'controle', titre: aDemander > 1 ? `${fmtInt(aDemander)} pages à montrer à Google` : '1 page à montrer à Google',
     texte: aDemander > 10 ? 'Il ne les a pas encore. Fais-en une dizaine par jour, c’est la limite de Google.' : 'Il ne les a pas encore. La demande se fait en un clic par page.', bouton: 'Voir ces pages', href: '/dashboard/admin/indexation',
   })
 
   // 6. Une fiche payée que Google ne montre pas
   const cachees = (R.fiches?.lignes ?? []).filter(l => l.tags?.includes('jamais'))
   if (cachees.length && vis.gsc.ok) out.push({
-    id: 'fiche', rub: 'fiches', titre: cachees.length > 1 ? `${cachees.length} pros payants ne sortent pas dans Google` : `La fiche « ${cachees[0].nom} » ne sort pas dans Google`,
+    id: 'fiche', ref: `fiche:${cachees.map(l => l.id).sort().join(',').slice(0, 300)}`, rub: 'fiches', titre: cachees.length > 1 ? `${cachees.length} pros payants ne sortent pas dans Google` : `La fiche « ${cachees[0].nom} » ne sort pas dans Google`,
     texte: `Aucun affichage ${quand}. Regarde si la description et les photos sont complètes.`, bouton: cachees[0].liens?.length ? 'Ouvrir la première' : 'Voir les fiches', href: cachees[0].liens?.[0]?.href ?? rubHref('fiches', duree),
   })
 
   // 7. Un message de groupe qui amène du monde
-  const groupe = max((R.groupes?.lignes ?? []).filter(l => l.n >= 3), l => l.n)
-  if (groupe) out.push({
-    id: 'groupe', rub: 'groupes', titre: 'Réponds encore dans les groupes Facebook',
+  for (const groupe of premiers((R.groupes?.lignes ?? []).filter(l => l.n >= 3), l => l.n)) out.push({
+    id: 'groupe', ref: `groupe:reponses`, rub: 'groupes', titre: 'Réponds encore dans les groupes Facebook',
     texte: `« ${groupe.nom} » a amené ${pl(groupe.n, 'personne')} ${quand}.`, bouton: 'Préparer une réponse', href: rubHref('groupes', duree),
   })
 
   // 8. Des lecteurs, mais aucun clic vers un partenaire
-  const opp = max((vis.partenaires?.opportunities ?? []).filter(o => o.clicks === 0 && o.visitors >= (mois ? 10 : 4)), o => o.visitors)
-  if (opp) out.push({
-    id: 'partenaire', rub: 'partenaires', titre: `Mets mieux en avant le partenaire dans « ${nomPage(opp.path)} »`,
+  for (const opp of premiers((vis.partenaires?.opportunities ?? []).filter(o => o.clicks === 0 && o.visitors >= (mois ? 10 : 4)), o => o.visitors)) out.push({
+    id: 'partenaire', ref: `partenaire:${opp.path}`, rub: 'partenaires', titre: `Mets mieux en avant le partenaire dans « ${nomPage(opp.path)} »`,
     texte: `${pl(opp.visitors, 'visiteur')} ${quand}, et personne n’a cliqué vers un partenaire.`, bouton: 'Ouvrir la page', href: site(opp.path),
   })
   return out

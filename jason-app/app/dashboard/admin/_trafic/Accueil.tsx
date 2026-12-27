@@ -4,7 +4,7 @@ import { useContext, useState } from 'react'
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 import { RUB_NOM, classement, rubHref, villesParMetier, type Chiffre, type Ligne, type Mouvement, type RubKey, type TraficData } from '@/lib/visibility/trafic'
 import { fmtInt } from '@/lib/visibility/admin-rules'
-import { AllerCtx, BoutonConseil, Nombre, Pastille, TEINTES, Vers } from './parts'
+import { AllerCtx, BoutonConseil, Nombre, Pastille, TEINTES, ToutVaBien, Vers } from './parts'
 import Fenetre from './Fenetre'
 
 const MOTS: Partial<Record<RubKey, [string, string, string]>> = {
@@ -102,7 +102,7 @@ function Carte({ k, titre, d, large, children }: { k: RubKey; titre?: string; d:
 function AFaire({ d }: { d: TraficData }) {
   const [i, setI] = useState(0)
   const l = d.conseils, c = l[i % Math.max(1, l.length)]
-  if (!c) return <section className="tf-c tf-3 tf-fa1"><h2 className="tf-lb">À faire</h2><p className="tf-ft">Rien d’urgent</p><p>Regarde sur 4 semaines pour un avis plus large.</p></section>
+  if (!c) return <section className="tf-c tf-3 tf-fa1 tf-bien"><h2 className="tf-lb">À faire{d.conseilsFaits.length > 0 && <Vers href={rubHref('conseils', d.duree)}>Voir</Vers>}</h2><div className="mi"><ToutVaBien d={d} /></div></section>
   return (
     <section className="tf-c tf-3 tf-fa1">
       <h2 className="tf-lb">À faire{l.length > 1 && <Vers href={rubHref('conseils', d.duree)}>Voir les {l.length}</Vers>}</h2>

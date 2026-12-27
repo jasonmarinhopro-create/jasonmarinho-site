@@ -6,12 +6,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types'
 import { WarningCircle } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { RUB_NOM, parseVisRub, rubDeAdresse, rubHref, type RubKey, type TraficData } from '@/lib/visibility/trafic'
+import { RUB_NOM, parseVisRub, rubDeAdresse, rubHref, type Conseil, type RubKey, type TraficData } from '@/lib/visibility/trafic'
 import { DUREES, periodeEnClair, type Duree } from '@/lib/visibility/semaines'
 import Barre from './Barre'
 import { TF_CSS } from './trafic-css'
 import { AllerCtx } from './parts'
 import Accueil from './Accueil'
+import { marquerConseil } from './actions'
 import RubriqueVue from './RubriqueVue'
 import ConseilsVue from './ConseilsVue'
 
@@ -33,8 +34,23 @@ export const memoire: { tout?: TraficData; haut: number } = { haut: 0 }
  * outils propres à la page (créer un lien, groupes, lettre…), lus à part.
  * `direct` : les personnes sur le site maintenant, lues à part aussi.
  */
-export default function Cadre({ rub: rubServeur, tout, enAttente, direct, children }: { rub: RubKey; tout: TraficData; enAttente?: boolean; direct?: React.ReactNode; children?: React.ReactNode }) {
+export default function Cadre({ rub: rubServeur, tout: recu, enAttente, direct, children }: { rub: RubKey; tout: TraficData; enAttente?: boolean; direct?: React.ReactNode; children?: React.ReactNode }) {
   const router = useRouter()
+  // « C'est fait » s'affiche tout de suite, puis s'enregistre ; annulé si l'enregistrement échoue
+  const [regles, setRegles] = useState<Record<string, boolean>>({})
+  const [erreur, setErreur] = useState('')
+  const tout = useMemo<TraficData>(() => {
+    if (!Object.keys(regles).length) return recu
+    const fait = (c: Conseil, avant: boolean) => regles[c.ref] ?? avant
+    const l = [...recu.conseils.map(c => ({ c, f: fait(c, false) })), ...recu.conseilsFaits.map(c => ({ c, f: fait(c, true) }))]
+    return { ...recu, conseils: l.filter(x => !x.f).map(x => x.c), conseilsFaits: l.filter(x => x.f).map(x => x.c) }
+  }, [recu, regles])
+  const fin = recu.periode.end
+  const marquer = useCallback((c: Conseil, f: boolean) => {
+    setErreur(''); setRegles(r => ({ ...r, [c.ref]: f }))
+    const rate = (m: string) => { setErreur(m); setRegles(r => ({ ...r, [c.ref]: !f })) }
+    marquerConseil(c.ref, fin, f).then(r => { if (r.error) rate(r.error) }, () => rate('Pas enregistré, réessaie dans un instant.'))
+  }, [fin])
   const params = useSearchParams()
   const [attente, start] = useTransition()
   const [touche, setTouche] = useState<RubKey | null>(null)
@@ -72,13 +88,13 @@ export default function Cadre({ rub: rubServeur, tout, enAttente, direct, childr
   const p = tout.periode, duree = tout.duree, alertes = tout.alertes
   const r = tout.rubriques[rub]
   const ctx = useMemo(() => ({
-    aller, preparer, quand: `${p.days === 7 ? 'Semaine' : 'Quatre semaines,'} ${periodeEnClair(p)}`,
+    aller, preparer, marquer, quand: `${p.days === 7 ? 'Semaine' : 'Quatre semaines,'} ${periodeEnClair(p)}`,
     durees: (
       <div className="tf-du" role="group" aria-label="Durée">
         {DUREES.map(x => <button type="button" key={x.key} disabled={attente} aria-pressed={x.key === duree} className={`tf-ch${x.key === duree ? ' on' : ''}`} onClick={() => { if (x.key !== duree) start(() => router.push(rubHref(rub, x.key as Duree), { scroll: false })) }}>{x.label}</button>)}
       </div>
     ),
-  }), [aller, preparer, p, duree, attente, router, rub])
+  }), [aller, preparer, marquer, p, duree, attente, router, rub])
   // Outils de la rubrique visée pas encore reçus
   const outilsAttendus = (enAttente || touche !== null) && pageDe(rub) !== 'visibilite'
 
@@ -95,8 +111,9 @@ export default function Cadre({ rub: rubServeur, tout, enAttente, direct, childr
           )}
           {alertes.visites && <Alerte>Mes mesures de visites ne répondent pas. Réessaie dans quelques minutes.</Alerte>}
           {alertes.autres.map(a => <Alerte key={a}>{a}</Alerte>)}
+          {erreur && <Alerte>{erreur}</Alerte>}
           {rub === 'ensemble' ? <Accueil d={tout} direct={direct} />
-            : rub === 'conseils' ? <ConseilsVue l={tout.conseils} />
+            : rub === 'conseils' ? <ConseilsVue d={tout} />
               : r ? <RubriqueVue key={`${rub}-${duree}`} r={r} duree={duree} conseil={tout.conseils.find(x => x.rub === rub)} />
                 : rub !== 'direct' && <section className="tf-c tf-12"><h1 className="tf-t">{RUB_NOM[rub]}</h1><p className="tf-txt">Pas de réponse pour l’instant. Réessaie dans quelques minutes.</p></section>}
           {outilsAttendus ? <div className="tf-c tf-12 tf-os" aria-hidden="true" /> : touche === null && (!surVis || detail) && children}

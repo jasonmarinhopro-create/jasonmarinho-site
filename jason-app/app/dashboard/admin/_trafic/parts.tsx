@@ -2,13 +2,14 @@
 
 import { createContext, useContext } from 'react'
 import Link from 'next/link'
-import { ArrowUp, ArrowDown } from '@phosphor-icons/react/dist/ssr'
-import { gainDe, type Conseil, type Ligne } from '@/lib/visibility/trafic'
+import { ArrowUp, ArrowDown, Check } from '@phosphor-icons/react/dist/ssr'
+import { gainDe, type Conseil, type Ligne, type TraficData } from '@/lib/visibility/trafic'
 import { fmtInt } from '@/lib/visibility/admin-rules'
+import { prochainPoint } from '@/lib/visibility/conseils'
 
-type Ctx = { aller: (href: string) => void; preparer: (href: string) => void; quand: string; durees: React.ReactNode }
+type Ctx = { aller: (href: string) => void; preparer: (href: string) => void; quand: string; durees: React.ReactNode; marquer: (c: Conseil, fait: boolean) => void }
 /** Changer de rubrique, période affichée et choix de la durée, pour tout le cadre */
-export const AllerCtx = createContext<Ctx>({ aller: () => {}, preparer: () => {}, quand: '', durees: null })
+export const AllerCtx = createContext<Ctx>({ aller: () => {}, preparer: () => {}, quand: '', durees: null, marquer: () => {} })
 
 /** Lien vers une rubrique : changement immédiat quand les données sont déjà là */
 export function Vers({ href, className, nom, children }: { href: string; className?: string; nom?: string; children: React.ReactNode }) {
@@ -37,6 +38,11 @@ export function Nombre({ l }: { l: Pick<Ligne, 'n' | 'avant' | 'place'> }) {
 }
 
 export function BoutonConseil({ c }: { c: Conseil }) {
+  const { marquer } = useContext(AllerCtx)
+  return <span className="tf-bc"><Agir c={c} /><button type="button" className="tf-au" onClick={() => marquer(c, true)}>C’est fait</button></span>
+}
+
+function Agir({ c }: { c: Conseil }) {
   return c.href.startsWith('/')
     ? <Vers href={c.href} className="tf-cta">{c.bouton}</Vers>
     : <a href={c.href} target="_blank" rel="noopener" className="tf-cta">{c.bouton}</a>
@@ -58,4 +64,18 @@ export function Pastille({ l, texte }: { l: Pick<Ligne, 'n' | 'avant' | 'place'>
   if (!g) return null
   const f = g > 0 ? <ArrowUp size={12} weight="bold" aria-label="en hausse de" /> : <ArrowDown size={12} weight="bold" aria-label="en baisse de" />
   return <span className={`${texte ? 'tf-gn' : 'tf-fl'} ${g > 0 ? 'u' : 'b'}`}>{f}{fmtInt(Math.abs(g))}</span>
+}
+
+/** Plus rien à conseiller. Une source en panne ne passe jamais pour « tout va bien ». */
+export function ToutVaBien({ d }: { d: TraficData }) {
+  const panne = !!d.alertes.google || !!d.alertes.visites || d.alertes.autres.length > 0
+  const n = d.conseilsFaits.length
+  if (panne) return <><p className="tf-ft">Pas de conseil pour l’instant</p><p>Il me manque des chiffres : regarde le message en haut de la page.</p></>
+  return (
+    <>
+      <span className="tf-ok"><Check size={24} weight="bold" aria-hidden="true" /></span>
+      <p className="tf-ft">Tout est parfait, on continue</p>
+      <p>{n ? `${n > 1 ? `Les ${n} conseils sont faits` : 'Le conseil est fait'}.` : 'Rien à corriger.'} Prochain point {prochainPoint(d.periode.end)}.</p>
+    </>
+  )
 }
