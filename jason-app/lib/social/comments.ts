@@ -8,7 +8,7 @@
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken } from '@/lib/security/crypto'
 import { listFacebookComments, listInstagramComments, replyToComment } from '@/lib/social/meta'
-import { cleanReply, isOwnComment, isOwnReply, isPostGone } from '@/lib/social/comment-rules'
+import { cleanReply, isOwnComment, isOwnReply, estNotreLien, isPostGone } from '@/lib/social/comment-rules'
 import { listLinkedInComments, replyToLinkedInComment, GUIDHOTE_LINKEDIN_ORG, isAccountFor } from '@/lib/social/linkedin'
 import { listThreadsReplies, replyToThreads } from '@/lib/social/threads'
 import { logger } from '@/lib/logger'
@@ -28,7 +28,8 @@ export interface StoredComment {
 }
 
 /** Enregistre un commentaire une seule fois (contrainte unique plateforme + id). */
-export async function storeComments(rows: StoredComment[]): Promise<number> {
+export async function storeComments(tous: StoredComment[]): Promise<number> {
+  const rows = tous.filter(r => !estNotreLien(r.text))
   if (!rows.length) return 0
   const db = serviceClient()
   const { data, error } = await db.from('social_comments').upsert(rows.map(r => ({

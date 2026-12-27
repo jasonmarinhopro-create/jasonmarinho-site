@@ -35,3 +35,11 @@ describe('isPostGone', () => {
     expect(isPostGone('fetch failed')).toBe(false)
   })
 })
+
+describe('notre lien en premier commentaire', () => {
+  it('écarté, mais pas un hôte qui cite le site', async () => {
+    const { estNotreLien } = await import('./comment-rules')
+    expect(estNotreLien('À lire : https://guidhote.fr/blog/x?utm_source=facebook&utm_campaign=x')).toBe(true)
+    expect(estNotreLien('J’ai lu https://guidhote.fr/blog/x, merci')).toBe(false)
+  })
+})

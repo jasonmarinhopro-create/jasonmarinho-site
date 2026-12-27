@@ -256,3 +256,4 @@ Choisi par l'audit (audience, effet sur Google, Reels réutilisés). `jason-app/
 ## Mes pages (27/12/2026, demande de Jason)
 
 - Liens publics de ses comptes : `PAGES` (`admin/social/constants.ts`), un raccourci simple par réseau (icône et nom) en haut de l'accueil, et nom du compte cliquable dans chaque espace. L'encart « Tout fonctionne » est retiré : il ne s'affiche que s'il y a un problème (Jason : « je m'en fiche si tout est en ordre »).
+- **Commentaires à l'heure (28/12/2026)** : les passages planifiés de GitHub ont 6 à 7 h de retard (relevé de 11 h 05 parti à 17 h 53 : un commentaire Threads est resté sans réponse). pg_cron (migration 252) lance le relevé à 9 h 10 UTC (`social-ops?do=releve` → workflow) et envoie les réponses écrites tous les quarts d'heure (`do=replies`, appelé seulement s'il y en a). Les horaires GitHub restent en secours. Notre premier commentaire (« À lire : … ») n'est plus enregistré comme un commentaire à traiter (`estNotreLien`).

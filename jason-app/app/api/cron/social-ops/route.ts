@@ -3,6 +3,7 @@
 //   ?do=sync     relève les commentaires des posts récents
 //   ?do=replies  publie les réponses écrites par la routine
 //   ?do=stats    met à jour likes et commentaires des posts publiés, et les épingles Pinterest
+//   ?do=releve   lance le relevé complet (workflow), appelé par pg_cron avant la routine
 //   ?do=scopes   liste les permissions du jeton de la Page (noms seulement)
 // Plusieurs tâches à la suite : ?do=sync,stats
 
@@ -10,6 +11,7 @@ import { NextResponse } from 'next/server'
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken } from '@/lib/security/crypto'
 import { debugTokenScopes } from '@/lib/social/meta'
+import { lancerWorkflowSocial } from '@/lib/social/dispatch-demandes'
 import { syncComments, sendReplies } from '@/lib/social/comments'
 import { syncPinterest } from '@/lib/social/pinterest-sync'
 import { rattrapeCommentairesLinkedIn, refreshAllStats } from '@/lib/social/dispatch'
@@ -29,6 +31,8 @@ export async function GET(req: Request) {
       if (task === 'sync') out.sync = await syncComments()
       else if (task === 'replies') out.replies = await sendReplies()
       else if (task === 'stats') { out.stats = await refreshAllStats(); out.sources = await rattrapeCommentairesLinkedIn(); out.pinterest = await syncPinterest() }
+      // Relevé du matin : le workflow relève, puis dépose la liste chiffrée que lit la routine
+      else if (task === 'releve') out.releve = await lancerWorkflowSocial('queue,sync,stats,historique')
       else if (task === 'scopes') {
         const { data } = await serviceClient().from('social_accounts').select('access_token').eq('platform', 'facebook').eq('status', 'active').limit(1).maybeSingle()
         out.scopes = data ? await debugTokenScopes(decryptToken(data.access_token)) : []

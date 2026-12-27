@@ -26,16 +26,22 @@ export function annonceImmediate(now: Date): boolean {
 
 /** Lance la tâche « demandes » du workflow. Ne lève jamais : la demande de l'hôte passe avant tout. */
 export async function lancerStoriesDemandes(now = new Date()): Promise<'lance' | 'sans-jeton' | 'nuit' | 'echec'> {
+  if (!process.env.GITHUB_DISPATCH_TOKEN) return 'sans-jeton'
+  if (!annonceImmediate(now)) return 'nuit'
+  return lancerWorkflowSocial('demandes')
+}
+
+/** Lance le workflow « Réseaux sociaux » avec ces tâches (28/12/2026 : aussi le relevé du matin, à l'heure). */
+export async function lancerWorkflowSocial(taches: string): Promise<'lance' | 'sans-jeton' | 'echec'> {
   const token = process.env.GITHUB_DISPATCH_TOKEN
   if (!token) return 'sans-jeton'
-  if (!annonceImmediate(now)) return 'nuit'
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
       method: 'POST',
       cache: 'no-store',
       signal: AbortSignal.timeout(5000),
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { taches: 'demandes' } }),
+      body: JSON.stringify({ ref: 'main', inputs: { taches } }),
     })
     if (res.status === 204) return 'lance'
     log.warn('lancement du workflow refusé', { status: res.status })

@@ -24,6 +24,9 @@ export function isOwnReply(
   return !!c.text.trim() && sent.texts.some(t => !!t && sameText(t, c.text))
 }
 
+/** Notre propre premier commentaire (« À lire : … » ou « Sources : … » avec notre lien suivi), jamais à traiter. */
+export const estNotreLien = (text: string) => /^(À lire|Sources) ?:/.test(text.trim()) && /guidhote\.fr\/\S*utm_campaign=/.test(text)
+
 /**
  * Texte d'une réponse prêt à publier, ou null s'il enfreint les règles de la
  * marque : vide, trop long, tiret cadratin, emoji, lien hors de nos domaines.
