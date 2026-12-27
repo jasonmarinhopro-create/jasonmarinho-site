@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-10-28 · reglementation · Poêle ou cheminée dans ton meublé : le ramonage annuel est obligatoire
-- 2026-10-28 · photo-video · Fin d'année chez les hôtes : propose des séances photos d'hiver maintenant · pour photographe
 - 2026-10-29 · plateformes · Airbnb interdit les corvées de départ imposées aux voyageurs dès le 20 novembre · pour menage (https://selectra.info/assurance/actualites/marche/airbnb-20-novembre-regles-hote-degats)
 - 2026-10-30 · entreprise · TVA auto-entrepreneur : si tes recettes 2026 dépassent 37 500 euros, tu la dois dès janvier · pour photographe, menage (https://entreprendre.service-public.fr/professionnels/artisans-commercants/fiscalite-d-entreprise/tva/franchise-en-base-de-tva)
 - 2026-11-01 · fiscalite · Taxe foncière 2027 : passe au prélèvement mensuel avant le 15 décembre (https://www.impots.gouv.fr/particulier/questions/quelle-date-vais-je-recevoir-mon-avis-de-taxe-fonciere-et-quand-dois-je-la)
