@@ -46,6 +46,7 @@ if (mode === 'chercher') {
     const vus = new Map()
     for (const q of recherches) {
       const j = await api({ action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '15', gsrsearch: q, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '480' })
+      if (j.error) console.log(`  ${q} : ${j.error.code}`)
       for (const p of Object.values(j.query?.pages ?? {}).sort((a, b) => a.index - b.index)) {
         const x = info(p)
         if (!x || vus.has(x.titre) || x.w < 1600 || x.w < x.h * 1.2 || !LIBRE.test(x.licence) || !/\.jpe?g$/i.test(x.titre)) continue
