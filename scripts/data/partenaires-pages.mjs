@@ -126,7 +126,7 @@ export const PAGES = [
       ],
       cta: { label: 'Essai gratuit 7 jours', href: LODGIFY_TRIAL },
       cta2: { label: 'Réserver une démo gratuite', href: LODGIFY_DEMO },
-      note: 'Lien affilié : Lodgify me verse une commission si tu t\'abonnes, sans aucun surcoût pour toi. <a href="/code-promo-lodgify" style="color:inherit;text-decoration:underline">Conditions du code</a>.',
+      note: 'Passe par un bouton de cette page avant de saisir le code : c\'est ce qui montre à Lodgify que tu viens d\'ici. Lien affilié : Lodgify me verse une commission si tu t\'abonnes, sans aucun surcoût pour toi. <a href="/code-promo-lodgify" style="color:inherit;text-decoration:underline">Conditions du code</a>.',
     },
     faits: [
       { icon: 'globe', k: 'Le cœur du produit', v: 'Ton site, sans coder' },

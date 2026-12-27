@@ -284,25 +284,17 @@
       <div class="trust"><span><i class="ph-bold ph-calendar-check"></i>Essai gratuit 7 jours</span><span><i class="ph-bold ph-video-camera"></i>Démo gratuite</span><span><i class="ph-bold ph-handshake"></i>Code créé par Lodgify</span></div>
     </div>
     <div class="coupons">
-      <div class="cp bf" data-bf hidden>
-        <div class="cp-l">
-          <span class="cp-tag">Black Friday · jusqu'au 12 décembre</span>
-          <div class="cp-code"><strong>JASON65</strong><button type="button" class="copy" data-copy="JASON65"><i class="ph ph-copy"></i><span>Copier</span></button></div>
-          <p class="cp-sub">Professional et Ultimate, en annuel ou 2 ans, pour les nouveaux clients. Ajoute le code au paiement.</p>
-          <a class="cp-go" href="https://www.lodgify.com/fr/tarifs/?afmc=uhp" target="_blank" rel="sponsored noopener">Profiter de l'offre<i class="ph-bold ph-arrow-up-right"></i></a><span class="cp-aff">Lien affilié</span>
-        </div>
-        <div class="cp-r"><div class="cp-pct">-65 %</div><small>Black Friday</small></div>
-      </div>
       <div class="cp" id="code">
         <div class="cp-l">
           <span class="cp-tag" data-cp15-tag>Ton code Lodgify</span>
           <div class="cp-code"><strong>JASON15</strong><button type="button" class="copy" data-copy="JASON15"><i class="ph ph-copy"></i><span>Copier</span></button></div>
-          <p class="cp-sub">Professional et Ultimate, en paiement annuel ou tous les 2 ans.</p>
+          <p class="cp-sub">Professional et Ultimate, en paiement annuel ou tous les 2 ans. Ouvre Lodgify avec ce bouton, puis saisis le code.</p>
+          <a class="cp-go" href="https://www.lodgify.com/fr/tarifs/?afmc=uhp" target="_blank" rel="sponsored noopener">Ouvrir Lodgify<i class="ph-bold ph-arrow-up-right"></i></a><span class="cp-aff">Lien affilié</span>
         </div>
         <div class="cp-r"><div class="cp-pct">-15 %</div><small>sur ton abonnement</small></div>
       </div>
       <div class="cta-row"><a href="https://app.lodgify.com/signup/fr/?afmc=ui1" target="_blank" rel="sponsored noopener" class="b1"><i class="ph-bold ph-rocket"></i>Essai gratuit 7 jours</a><a href="https://app.lodgify.com/signup/book-demo/fr/?afmc=uhv" target="_blank" rel="sponsored noopener" class="b2"><i class="ph-bold ph-video-camera"></i>Réserver une démo</a></div>
-      <p class="aff-n">Liens affiliés : si tu t'abonnes via ces liens, je perçois une commission, sans aucun surcoût pour toi.</p>
+      <p class="aff-n">Passe par un bouton de cette page avant de saisir le code : c'est ce qui montre à Lodgify que tu viens d'ici. Liens affiliés : si tu t'abonnes via ces liens, je perçois une commission, sans aucun surcoût pour toi.</p>
     </div>
   </div>
 </section>
@@ -320,7 +312,7 @@
   <div class="eye">Mode d'emploi</div>
   <h2>Comment utiliser <em>le code JASON15</em></h2>
   <ol class="steps">
-    <li><strong>Teste d'abord Lodgify</strong>Ouvre l'essai gratuit de 7 jours, ou réserve la démo gratuite si tu veux qu'un conseiller te montre l'outil sur ton logement.</li>
+    <li><strong>Teste d'abord Lodgify</strong>Depuis les boutons de cette page, ouvre l'essai gratuit de 7 jours, ou réserve la démo gratuite si tu veux qu'un conseiller te montre l'outil sur ton logement.</li>
     <li><strong>Choisis Professional ou Ultimate</strong>Le code ne fonctionne pas sur Starter. Pour savoir quelle formule te convient, voir <a href="/lodgify-prix">le détail des prix Lodgify</a>.</li>
     <li><strong>Paie à l'année ou tous les 2 ans</strong>Le paiement mensuel n'ouvre pas droit à la réduction. L'annuel est déjà moins cher que le mensuel : la réduction s'ajoute.</li>
     <li><strong>Saisis JASON15 en souscrivant</strong>Si tu ne trouves pas où le saisir, donne le code au conseiller pendant la démo : il peut l'appliquer à ta souscription.</li>
@@ -399,21 +391,13 @@
   </div>
 </aside>
 
-<p class="disc"><strong>Transparence :</strong> je fais partie du programme d'affiliation Lodgify. Si tu t'abonnes via un lien de cette page, je perçois une commission, sans surcoût pour toi, et tu gardes ta réduction. Les conditions du code JASON15 sont celles que Lodgify m'a communiquées le 1er octobre 2026 ; celles de JASON65 viennent de son e-mail du 30 octobre 2026.</p>
+<p class="disc"><strong>Transparence :</strong> je fais partie du programme d'affiliation Lodgify. Si tu t'abonnes via un lien de cette page, je perçois une commission, sans surcoût pour toi, et tu gardes ta réduction. Les conditions du code JASON15 sont celles que Lodgify m'a communiquées le 1er octobre 2026.</p>
 
 </main>
 
 <div id="footer-mount"></div>
 <script>
 (function(){
-  // Black Friday JASON65 (e-mail de Lodgify du 30/10/2026) : du 12/11 au 12/12/2026 inclus
-  try {
-    var now = Date.now();
-    if (now >= Date.parse('2026-11-12T00:00:00+01:00') && now < Date.parse('2026-12-13T00:00:00+01:00')) {
-      var bf = document.querySelector('[data-bf]'); if (bf) bf.hidden = false;
-      var t = document.querySelector('[data-cp15-tag]'); if (t) t.textContent = 'Toute l’année, jusqu’en octobre 2027';
-    }
-  } catch (e) {}
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-copy]'); if (!b) return;
     var code = b.getAttribute('data-copy'), sp = b.querySelector('span');
