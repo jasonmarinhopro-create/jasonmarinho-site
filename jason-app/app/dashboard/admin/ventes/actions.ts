@@ -3,13 +3,14 @@
 // fichiers dans le compartiment privé « admin-factures »). Rôle admin vérifié
 // avant toute lecture et toute écriture.
 import { randomUUID } from 'crypto'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { getProfile } from '@/lib/queries/profile'
 import { getServiceClient } from '@/lib/supabase/service'
 import { lireCout } from '@/lib/admin/couts'
 import { csv, jourParis, lirePiece } from '@/lib/admin/compta'
 import { BUCKET, CHEMIN, rangerFichier, releverFactures } from '@/lib/admin/pieces'
 import { recettesStripe } from '@/lib/admin/stripe-argent'
+import { TAG_STRIPE_ARGENT } from '@/lib/admin/stripe-argent-tag'
 import { TYPES_FACTURE } from '@/lib/finances/factures'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -35,6 +36,14 @@ export async function supprimerCout(id: string): Promise<Res> {
   if (!UUID.test(id)) return RATE
   const { error } = await getServiceClient().from('admin_couts').delete().eq('id', id)
   if (error) return RATE
+  revalidatePath('/dashboard/admin/ventes')
+  return { ok: true }
+}
+
+/** Relit Stripe tout de suite (sinon : une fois par semaine, ou dès qu'un paiement arrive) */
+export async function relireStripe(): Promise<Res> {
+  if (!(await admin())) return { error: 'Accès refusé.' }
+  revalidateTag(TAG_STRIPE_ARGENT)
   revalidatePath('/dashboard/admin/ventes')
   return { ok: true }
 }

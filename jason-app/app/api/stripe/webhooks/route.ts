@@ -2,8 +2,10 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe/client'
 import Stripe from 'stripe'
+import { revalidateTag } from 'next/cache'
 import { logger } from '@/lib/logger'
 import { dispatchStripeEvent } from '@/lib/stripe/dispatch'
+import { TAG_STRIPE_ARGENT, changeLArgent } from '@/lib/admin/stripe-argent-tag'
 const log = logger('api/stripe/webhooks')
 
 // POST /api/stripe/webhooks
@@ -57,6 +59,9 @@ export async function POST(request: NextRequest) {
     log.error('unexpected', { err: String(err), event_id: event.id, type: event.type })
     return NextResponse.json({ error: 'dispatch failed' }, { status: 500 })
   }
+
+  // Page Ventes : l'argent est gardé une semaine, sauf quand il vient de bouger
+  if (changeLArgent(event.type)) revalidateTag(TAG_STRIPE_ARGENT)
 
   return NextResponse.json({ received: true })
 }

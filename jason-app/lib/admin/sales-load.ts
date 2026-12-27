@@ -19,7 +19,7 @@ export interface VentesData {
   /** Partenaires lisibles, et commissions encore en attente (euros) */
   partenairesOk: boolean; enAttente: number
   aPayer: number; gratuits: number
-  stripe: null | { mois: Array<{ mois: string; recu: number }>; recu: number; frais: number; vire: number; solde: number; depuis: string | null; abos: Array<Omit<AboStripe, 'userId'> & { nom: string }> }
+  stripe: null | { lu: string; mois: Array<{ mois: string; recu: number }>; recu: number; frais: number; vire: number; solde: number; depuis: string | null; abos: Array<Omit<AboStripe, 'userId'> & { nom: string }> }
   trimestres: Trimestre[]
   couts: CoutLigne[]; coutsLisibles: boolean
   /** Relève automatique de Gmail : dernière réussite et dernière erreur */
@@ -78,6 +78,7 @@ export async function loadVentes(): Promise<VentesData> {
     aPayer: pros.filter(p => !isPaidPro(p) && /pending_payment$/.test(p.status ?? '')).length,
     gratuits: pros.filter(p => !isPaidPro(p) && p.tier === 'gratuit' && p.status === 'active').length,
     stripe: argent && {
+      lu: argent.lu,
       mois: parMoisStripe(mvts, aujourdhui), recu: somme(mvts, 'recette'), frais: somme(mvts, 'frais'), vire: somme(mvts, 'virement'), solde: argent.solde,
       depuis: mvts.reduce<string | null>((m, x) => !m || x.jour < m ? x.jour : m, null),
       abos: argent.abos.map(({ userId, ...a }) => ({ ...a, nom: (userId && noms.get(userId)) || 'Sans nom' })).sort((a, b) => a.fin.localeCompare(b.fin)),

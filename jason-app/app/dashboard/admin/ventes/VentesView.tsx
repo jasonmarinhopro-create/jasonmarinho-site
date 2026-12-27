@@ -6,7 +6,7 @@
 
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowCircleUp, Bank, CalendarCheck, CheckCircle, DownloadSimple, Handshake, List, Plus, UserPlus, Warning } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, ArrowClockwise, ArrowCircleUp, Bank, CalendarCheck, CheckCircle, DownloadSimple, Handshake, List, Plus, UserPlus, Warning } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useToast } from '@/components/ui/Toast'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -17,7 +17,7 @@ import { parMois, type Cout } from '@/lib/admin/couts'
 import { INDY_VENTE, aCompleter, SEUIL_MICRO, SEUIL_TVA, avisStatut, net, netPartenaire, nomMois } from '@/lib/admin/compta'
 import { PRICES } from '@/lib/admin/revenue'
 import type { VentesData } from '@/lib/admin/sales-load'
-import { enregistrerCout, supprimerCout, telechargerCompta } from './actions'
+import { enregistrerCout, relireStripe, supprimerCout, telechargerCompta } from './actions'
 import Factures, { EditerPiece } from './Factures'
 import { VENTES_CSS } from './ventes-css'
 import { champ, euro, lab, pl } from './ui'
@@ -28,6 +28,15 @@ const fr = (j: string) => `${Number(j.slice(8, 10))} ${nomMois(j)} ${j.slice(0, 
 
 function Ligne({ t, q, v, z }: { t: string; q?: string | null; v: string; z?: boolean }) {
   return <div className={z ? 'z' : undefined}><span>{t}</span><b>{v}</b>{q && <small>{q}</small>}</div>
+}
+
+function Relire() {
+  const [pending, start] = useTransition()
+  const toast = useToast()
+  return <button type="button" className="ac-b" disabled={pending} onClick={() => start(async () => {
+    const r = await relireStripe().catch(() => null)
+    if (!r || 'error' in r) toast.error(r && 'error' in r ? r.error : 'Stripe n’a pas été relu. Réessaie dans un instant.')
+  })}><ArrowClockwise size={15} />{pending ? 'Lecture…' : 'Relire maintenant'}</button>
 }
 
 export default function VentesView({ data }: { data: VentesData }) {
@@ -108,7 +117,7 @@ export default function VentesView({ data }: { data: VentesData }) {
         </section>
 
         <section className="hh-c s2">
-          <div className="ac-h"><h2 className="ac-t">L’argent reçu sur Stripe</h2><small>relu toutes les 10 minutes</small></div>
+          <div className="ac-h"><h2 className="ac-t">L’argent reçu sur Stripe</h2>{stripe && <small>lu le {fr(stripe.lu)}</small>}</div>
           {!stripe ? <p className="ac-n" style={{ marginTop: 10 }}>Stripe ne répond pas pour le moment. Recharge la page dans quelques minutes.</p> : <>
             {stripe.mois.length > 0 && <div className="ve-mo">{stripe.mois.map(m => <div key={m.mois}><b>{euro(m.recu, 0)}</b><i style={{ height: Math.max(3, Math.round(Math.max(0, m.recu) / max * 104)) }} />{nomMois(m.mois, true)}</div>)}</div>}
             <div className="ac-ca">
@@ -117,6 +126,8 @@ export default function VentesView({ data }: { data: VentesData }) {
               <Ligne t="Versé sur ton compte bancaire" v={euro(stripe.vire)} />
               <Ligne t="Encore chez Stripe" v={euro(stripe.solde)} />
             </div>
+            <p className="ac-n" style={{ margin: '10px 0 0' }}>Relu une fois par semaine, et dès qu’un abonné paie.</p>
+            <p className="push"><Relire /></p>
           </>}
         </section>
 

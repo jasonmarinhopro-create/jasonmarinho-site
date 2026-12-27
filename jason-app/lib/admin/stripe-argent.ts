@@ -6,13 +6,16 @@ import type Stripe from 'stripe'
 import { unstable_cache } from 'next/cache'
 import { getStripe } from '@/lib/stripe/client'
 import { jourParis, mouvements, type Mouvement } from './compta'
+import { TAG_STRIPE_ARGENT } from './stripe-argent-tag'
 
 const OPT = { timeout: 8000, maxNetworkRetries: 1 }
 export interface AboStripe { userId: string | null; metier: 'photographe' | 'menage' | 'depannage' | 'hote'; prix: number; mensuel: boolean; fin: string; sArrete: boolean; retard: boolean }
-export interface ArgentStripe { mvts: Mouvement[]; solde: number; abos: AboStripe[] }
+export interface ArgentStripe { mvts: Mouvement[]; solde: number; abos: AboStripe[]; /** Jour de la lecture (Paris) */ lu: string }
 
 const metier = (m: Stripe.Metadata): AboStripe['metier'] => m.photographer_id ? 'photographe' : m.cleaner_id ? 'menage' : Object.keys(m).some(k => k.startsWith('depannage')) ? 'depannage' : 'hote'
 
+// Une fois par semaine (Jason, 27/12/2026), et tout de suite après un paiement
+// ou un changement d'abonnement (webhook Stripe) ou le bouton « Relire ».
 // Lève en cas d'échec : unstable_cache ne garde que les réussites
 const lire = unstable_cache(async (): Promise<ArgentStripe> => {
   const s = getStripe()
@@ -24,6 +27,7 @@ const lire = unstable_cache(async (): Promise<ArgentStripe> => {
   ])
   const eur = (l: Stripe.Balance.Available[] | Stripe.Balance.Pending[]) => l.reduce((t, x) => t + (x.currency === 'eur' ? x.amount : 0), 0)
   return {
+    lu: jourParis(new Date()),
     mvts: bt.filter(t => t.currency === 'eur').flatMap(mouvements),
     solde: (eur(solde.available) + eur(solde.pending)) / 100,
     abos: abos.filter(a => ['active', 'trialing', 'past_due'].includes(a.status)).map(a => {
@@ -34,7 +38,7 @@ const lire = unstable_cache(async (): Promise<ArgentStripe> => {
       }
     }),
   }
-}, ['admin-stripe-argent-v1'], { revalidate: 600 })
+}, ['admin-stripe-argent-v2'], { revalidate: 7 * 86_400, tags: [TAG_STRIPE_ARGENT] })
 
 /** null : Stripe ne répond pas, la page l'écrit au lieu d'afficher zéro */
 export async function argentStripe(): Promise<ArgentStripe | null> {
