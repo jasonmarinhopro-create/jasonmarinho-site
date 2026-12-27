@@ -1,8 +1,9 @@
 // Une affiche de logement, telle qu'elle est enregistrée (table affiches,
 // colonne data). Les anciennes affiches se lisent toujours : les champs
-// ajoutés le 26/12/2026 (decor, blanc, pays) sont facultatifs.
+// ajoutés ensuite (style, pays) sont facultatifs. `decor` et `blanc`, écrits le
+// 26/12/2026 pendant une journée, ne servent plus (`blanc` devient le style).
 export type Regle = 'no-smoking' | 'quiet-hours' | 'no-parties' | 'no-pets' | 'pets-ok' | 'no-shoes' | 'recycling' | 'lock-up' | 'save-water'
-export type Decor = 'campagne' | 'mer' | 'montagne' | 'ville'
+export type Style = 'couleur' | 'doux' | 'blanc'
 export interface Bloc { enabled: boolean; text?: string; name?: string; phone?: string; time?: string; url?: string }
 export type CleBloc = 'host' | 'checkout' | 'parking' | 'waste' | 'climate' | 'guide'
 
@@ -19,9 +20,7 @@ export interface AfficheData {
   selectedRules: Regle[]
   showEmergency: boolean
   accentColor: string
-  decor?: Decor
-  /** Fond blanc : moins d'encre */
-  blanc?: boolean
+  style?: Style
   /** Hors de France, seul le 112 est sûr */
   pays?: string
 }
@@ -40,26 +39,16 @@ export const REGLES: { v: Regle; fr: string; en: string; barre?: boolean }[] = [
 export const MAX_REGLES = 6
 
 export const COULEURS = [
-  { v: '#004C3F', t: 'Vert sapin' }, { v: '#A4472B', t: 'Terre cuite' }, { v: '#8A6100', t: 'Ocre' }, { v: '#5C6B2E', t: 'Olive' }, { v: '#2B2B2B', t: 'Encre' },
+  { v: '#004C3F', t: 'Vert sapin' }, { v: '#A4472B', t: 'Terre cuite' }, { v: '#FFD56B', t: 'Jaune' }, { v: '#5C6B2E', t: 'Olive' }, { v: '#2B2B2B', t: 'Encre' },
 ]
-export const DECORS: { v: Decor; t: string }[] = [{ v: 'campagne', t: 'Campagne' }, { v: 'mer', t: 'Bord de mer' }, { v: 'montagne', t: 'Montagne' }, { v: 'ville', t: 'Ville' }]
+export const STYLES: { v: Style; t: string }[] = [{ v: 'couleur', t: 'Couleur' }, { v: 'doux', t: 'Doux' }, { v: 'blanc', t: 'Blanc' }]
 
 /** Ce que je sais du logement, pour une affiche déjà remplie */
 export interface LogementAffiche {
-  id: string; nom: string; ville: string | null; dep: string | null; pays: string; grandeVille: boolean
+  id: string; nom: string; ville: string | null; dep: string | null; pays: string
   wifiNom: string | null; wifiMdp: string | null; depart: string | null
   hote: string | null; tel: string | null; fumeur: boolean | null; animaux: boolean | null
   parking: string | null; poubelles: string | null; chauffage: string | null; adresse: string | null
-}
-
-const COTE = ['06', '13', '14', '17', '22', '29', '2A', '2B', '30', '33', '34', '35', '40', '44', '50', '56', '59', '62', '64', '66', '76', '80', '83', '85', '11']
-const MONTAGNE = ['73', '74', '05', '04', '38', '65', '09', '15']
-/** Un décor de départ, que l'hôte change d'une touche */
-export function decorPour(l: Pick<LogementAffiche, 'ville' | 'dep' | 'pays' | 'grandeVille'>): Decor {
-  if (l.grandeVille) return 'ville'
-  if (l.dep && MONTAGNE.includes(l.dep)) return 'montagne'
-  if (l.dep && COTE.includes(l.dep)) return 'mer'
-  return l.pays !== 'FR' && l.ville ? 'ville' : 'campagne'
 }
 
 const heure = (h: string | null) => { const m = /^(\d{1,2})[:hH]?(\d{2})?/.exec(h ?? ''); return m ? `${Number(m[1])} h${m[2] && m[2] !== '00' ? ` ${m[2]}` : ''}` : '' }
@@ -81,7 +70,7 @@ export function afficheDeDepart(l: LogementAffiche | null): AfficheData {
       guide: { enabled: false, url: '' },
     },
     selectedRules: regles.slice(0, MAX_REGLES), showEmergency: true, accentColor: COULEURS[0].v,
-    decor: l ? decorPour(l) : 'campagne', pays: l?.pays ?? 'FR',
+    style: 'couleur', pays: l?.pays ?? 'FR',
   }
 }
 
@@ -97,6 +86,6 @@ export function relireAffiche(brut: unknown, depart: AfficheData): AfficheData {
     // Ancien gris par défaut : l'hôte ne l'avait pas choisi
     accentColor: couleur.toLowerCase() === '#374151' ? depart.accentColor : couleur,
     selectedRules: (Array.isArray(b.selectedRules) ? b.selectedRules : depart.selectedRules).filter(r => REGLES.some(x => x.v === r)).slice(0, MAX_REGLES),
-    decor: DECORS.some(d => d.v === b.decor) ? b.decor : depart.decor,
+    style: STYLES.some(x => x.v === b.style) ? b.style : (b as { blanc?: boolean }).blanc ? 'blanc' : depart.style,
   }
 }

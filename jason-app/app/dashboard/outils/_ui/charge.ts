@@ -8,7 +8,7 @@ import { loadFinances } from '@/lib/finances/load'
 import { inScope, periodOf } from '@/lib/finances/engine'
 import { estimerFR, paysDesRecettes } from '@/lib/finances/fiscal'
 import { microApplicable } from '@/lib/finances/reste'
-import { tauxDe } from '@/lib/finances/reglages'
+import { TAUX_DEPART, tauxDe } from '@/lib/finances/reglages'
 import { communeParNom, marcheDe } from '@/lib/investor/marche'
 import type { Marche } from '@/lib/investor/calcul'
 import type { LogementAffiche } from '@/lib/affiche/types'
@@ -45,7 +45,7 @@ export const chargerOutils = cache(async (voulu?: string): Promise<DonneesOutils
     loadFinances(),
     supabase.from('logements').select('id, nom, adresse, type_logement, nb_chambres, tarif_nuitee_moyen, prix_airbnb_nuit, prix_booking_nuit, prix_direct_nuit, prix_saison_basse_pct, prix_saison_haute_pct, wifi_nom, wifi_mdp, heure_depart, contact_urgence_nom, contact_urgence_tel, telephone, fumeur_accepte, animaux_acceptes, infos_pratiques').eq('user_id', profile.userId),
   ])
-  const vide: DonneesOutils = { userId: profile.userId, plan: profile.plan ?? 'decouverte', annee: new Date().getFullYear(), logements: [], actif: null, taux: { airbnb: 15.5, booking: 15, airbnbChoisi: false }, impot: null, portugal: false }
+  const vide: DonneesOutils = { userId: profile.userId, plan: profile.plan ?? 'decouverte', annee: new Date().getFullYear(), logements: [], actif: null, taux: { airbnb: TAUX_DEPART.airbnb!, booking: TAUX_DEPART.booking!, airbnbChoisi: false }, impot: null, portugal: false }
   if (!fin) return vide
   const { today, reglages } = fin, annee = Number(today.slice(0, 4)), p = periodOf('12mois', today)
   const fiches = new Map((data ?? []).map(f => [String(f.id), f as Record<string, unknown>]))
@@ -61,7 +61,7 @@ export const chargerOutils = cache(async (voulu?: string): Promise<DonneesOutils
       prix: { airbnb: n(f.prix_airbnb_nuit), booking: n(f.prix_booking_nuit), direct: n(f.prix_direct_nuit), basse: n(f.prix_saison_basse_pct) ?? 70, haute: n(f.prix_saison_haute_pct) ?? 140 },
       nuitMoyenne: n(f.tarif_nuitee_moyen), an, menage: r?.menage ?? null, taxe: r?.taxe ? { v: r.taxe, mode: r.taxeMode ?? 'euro' } : null, marche,
       affiche: {
-        id: l.id, nom: l.nom, ville: l.ville, dep: l.dep ?? null, pays, grandeVille: !!marche && ['75', '69123', '13055', '33063', '31555', '44109', '34172', '59350', '35238', '67482', '21231', '51454', '37261'].some(c => marche.insee.startsWith(c)),
+        id: l.id, nom: l.nom, ville: l.ville, dep: l.dep ?? null, pays,
         wifiNom: t(f.wifi_nom) ?? t(infos.wifi_nom), wifiMdp: t(f.wifi_mdp) ?? t(infos.wifi_password), depart: t(f.heure_depart),
         hote: t(f.contact_urgence_nom), tel: t(f.contact_urgence_tel) ?? t(f.telephone), fumeur: (f.fumeur_accepte as boolean | null) ?? null, animaux: (f.animaux_acceptes as boolean | null) ?? null,
         parking: t(infos.parking_info), poubelles: t(infos.poubelles_localisation), chauffage: t(infos.chauffage_climatisation), adresse: t(f.adresse),
@@ -78,7 +78,7 @@ export const chargerOutils = cache(async (voulu?: string): Promise<DonneesOutils
   return {
     ...vide, annee, logements, impot,
     actif: logements.find(l => l.id === voulu)?.id ?? logements.find(l => l.id === fin.logement?.id)?.id ?? logements[0]?.id ?? null,
-    taux: { airbnb: tauxDe(reglages, 'airbnb') ?? 15.5, booking: tauxDe(reglages, 'booking') ?? 15, airbnbChoisi: reglages.taux.airbnb !== undefined },
+    taux: { airbnb: tauxDe(reglages, 'airbnb') ?? TAUX_DEPART.airbnb!, booking: tauxDe(reglages, 'booking') ?? TAUX_DEPART.booking!, airbnbChoisi: reglages.taux.airbnb !== undefined },
     portugal: logements.length > 0 && logements.every(l => l.pays === 'PT'),
   }
 })

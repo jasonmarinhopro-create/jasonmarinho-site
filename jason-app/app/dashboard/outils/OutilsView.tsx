@@ -52,9 +52,9 @@ export default function OutilsView({ d }: { d: OutilsData }) {
         <Link href="/dashboard/outils/affiche" prefetch={false} className="mf-c t ot-t">
           <span className="mf-lab">Que mettre au mur ?</span>
           <span style={{ display: 'flex', gap: 20, alignItems: 'center', margin: 'auto 0', padding: '8px 0 8px 6px' }}>
-            <span className="mf-af" aria-hidden="true" style={{ padding: 0, overflow: 'hidden', background: '#FDF9EF' }}>
-              <svg viewBox="0 0 126 62" style={{ margin: 0, width: '100%' }}><rect width="126" height="62" fill="#D8E3DA" /><circle cx="96" cy="26" r="13" fill="#F7C548" /><path d="M0 46Q34 26 70 40T126 34V62H0Z" fill="#7FA699" /><path d="M0 54Q40 40 78 51T126 46V62H0Z" fill="#004C3F" /></svg>
-              <span style={{ display: 'block', padding: '8px 10px 12px' }}><b style={{ marginBottom: 4 }}>Bienvenue</b><QrCode size={34} style={{ marginBottom: 2 }} />Le Wi-Fi</span>
+            <span className="mf-af" aria-hidden="true" style={{ padding: 0, overflow: 'hidden', background: '#fff', textAlign: 'left' }}>
+              <span style={{ display: 'block', margin: 7, padding: '11px 11px 12px', borderRadius: 11, background: '#004C3F', color: '#fff', font: '600 19px/1 var(--font-outfit),sans-serif', letterSpacing: '-.6px' }}>Bienvenue<span style={{ display: 'flex', gap: 7, alignItems: 'center', marginTop: 26, font: '500 10px/1.3 var(--font-outfit),sans-serif', letterSpacing: 0 }}><span style={{ background: '#fff', borderRadius: 6, padding: 3, display: 'flex', color: '#0B1D16' }}><QrCode size={28} color="#0B1D16" /></span>Wi-Fi</span></span>
+              <span style={{ display: 'block', padding: '3px 18px 14px' }}>{[70, 46].map(w => <span key={w} style={{ display: 'block', height: 5, borderRadius: 3, background: '#DDE7E3', width: `${w}%`, marginTop: 6 }} />)}</span>
             </span>
             <h2 style={{ fontSize: 19 }}>Une affiche ou un QR code, déjà remplis</h2>
           </span>

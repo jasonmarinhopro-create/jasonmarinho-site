@@ -28,11 +28,15 @@ export interface Reglages {
 }
 
 /**
- * Taux de départ, modifiables par l'hôte. Airbnb : 15,5 % en frais uniques.
+ * Taux de départ, modifiables par l'hôte. Airbnb : 15,5 % en frais uniques,
+ * plus 20 % de TVA pour l'hôte sans numéro de TVA, soit 18,6 % (Jason,
+ * 27/12/2026 : « 18,6 par défaut dans toute l'app »).
  * Booking : 15 %, le taux le plus courant en France. Vrbo et les autres : pas
  * de taux connu, la commission reste à écrire.
  */
-export const TAUX_DEPART: Partial<Record<Canal, number>> = { airbnb: 15.5, booking: 15 }
+export const TAUX_DEPART: Partial<Record<Canal, number>> = { airbnb: 18.6, booking: 15 }
+/** Airbnb pour un hôte qui a un numéro de TVA */
+export const AIRBNB_AVEC_TVA = 15.5
 export const ADULTES_DEPART = 2
 const MAX_FERMEES = 200, MAX_ADULTES = 400
 const JOUR = /^\d{4}-\d{2}-\d{2}$/

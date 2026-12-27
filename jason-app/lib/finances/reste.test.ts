@@ -27,7 +27,7 @@ describe('commissions estimées', () => {
   const l = lignes([sj('a', '2026-05-02', 100), sj('b', '2026-05-10', 200, 'booking'), sj('c', '2026-05-12', 300, null), sj('d', '2026-05-14', 100, 'airbnb', { commission_montant: 12 }), sj('v', '2026-05-16', 100, 'vrbo')])
   it('au taux de la plateforme, sans toucher au montant réel ni au direct, inconnue pour Vrbo', () => {
     const e = Object.fromEntries(estimerCommissions(l, [], R).map(x => [x.sourceId, x]))
-    expect([e.a.commission, e.b.commission, e.c.commission, e.d.commission, e.v.commission]).toEqual([15.5, 30, 0, 12, null])
+    expect([e.a.commission, e.b.commission, e.c.commission, e.d.commission, e.v.commission]).toEqual([18.6, 30, 0, 12, null])
     expect(e.a.commissionEstimee).toBe(true)
     expect(e.d.commissionEstimee).toBeUndefined()
     expect(estimerCommissions(l, [], lireReglages({ taux: { airbnb: 3 } })).find(x => x.sourceId === 'a')?.commission).toBe(3)
@@ -113,7 +113,7 @@ describe('trois prochains mois', () => {
     const lines = estimerCommissions(lignes([sj('j', '2027-01-08', 1000)]), [], R)
     const m = prochainsMois({ lines, charges: buildChargeLines(brutes, T, '2027-03-31'), occupation: buildOccupation(lines, []), logements: [lg('g', 'Gîte')], reglages: lireReglages({ logements: { g: { menage: 42 } } }), today: T })
     expect(m.map(x => x.mois)).toEqual(['2027-01', '2027-02', '2027-03'])
-    expect(m[0]).toMatchObject({ sejours: 1, reserve: 1000, plateformes: 155, depenses: 91, credit: 540, reste: 214 })
+    expect(m[0]).toMatchObject({ sejours: 1, reserve: 1000, plateformes: 186, depenses: 91, credit: 540, reste: 183 })
     expect(m[1]).toMatchObject({ sejours: 0, reste: -589 })
     expect(nuitsPourCombler(589, 90)).toBe(7)
     expect(nuitsPourCombler(589, 0)).toBeNull()

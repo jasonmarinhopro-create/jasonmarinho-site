@@ -28,7 +28,7 @@ Tout est inclus dans toutes les formules, sauf dans **Mes nuits**, « Tout le d�
 - Un **séjour** compte à sa **date d'arrivée**, une saisie manuelle à sa date de paiement. Même règle dans tous les onglets et sur l'Accueil.
 - **Revenus** : les séjours déjà arrivés. Les séjours réservés pour plus tard sont affichés à part (« déjà réservé »).
 - **Ce qu'il te reste** = payé par tes voyageurs − plateformes − dépenses − crédit (intérêts et capital) − impôts estimés.
-- **Commissions** : si tu ne les as pas écrites, l'app les calcule au taux de la plateforme (Airbnb 15,5 %, Booking 15 % au départ). Vérifie le tien sur ton relevé et change-le dans la ligne **Plateformes**. Un montant écrit ou importé remplace toujours le calcul.
+- **Commissions** : si tu ne les as pas écrites, l'app les calcule au taux de la plateforme (au départ, Airbnb 18,6 % TVA comprise, Booking 15 %). Vérifie le tien sur ton relevé et change-le dans la ligne **Plateformes**. Un montant écrit ou importé remplace toujours le calcul.
 - **Ménage** : écris une fois ce qu'il te coûte dans **Mes nuits**. L'app compte un ménage par départ, sauf ceux que tu as déjà notés.
 - **Au-dessus de 23 000 €** de recettes dans l'année, l'Urssaf remplace les 18,6 % : l'app affiche ce qu'il te reste **avant impôts**.
 - **Logement d'un propriétaire** : par défaut, chaque logement compte comme le tien, même si un proche est écrit comme propriétaire. Tu gères pour un client ? Sur la fiche du logement, partie **Propriétaire**, réponds **Oui** à « Tu gères ce logement en conciergerie ? » : son argent n'est plus compté comme le tien, tu vois seulement tes honoraires.

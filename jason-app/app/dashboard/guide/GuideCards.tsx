@@ -320,7 +320,7 @@ const GUIDE_CARDS: GuideCard[] = [
     subtitle: 'Avant d\'acheter, mesurer le cash-flow réel',
     rules: [
       { type: 'info', text: <><strong>Revenu théorique</strong> = nuitée moyenne × taux d&apos;occupation × 365, varier selon saisonnalité de la zone</> },
-      { type: 'warn', text: <>Coûts à intégrer : commissions des plateformes (15,5 % chez Airbnb, 15 à 18 % chez Booking), ménage, linge, énergie, abonnements, taxe foncière, assurance, mensualité crédit, provision travaux</> },
+      { type: 'warn', text: <>Coûts à intégrer : commissions des plateformes (18,6 % TVA comprise chez Airbnb, 15 à 18 % chez Booking), ménage, linge, énergie, abonnements, taxe foncière, assurance, mensualité crédit, provision travaux</> },
       { type: 'ok',   text: <><strong>Point mort</strong> = nb de nuitées/an pour couvrir les charges fixes, au-delà, tout est marge</> },
       { type: 'info', text: <>Outils utiles : <strong>AirDNA</strong> pour les benchmarks de zone, simulateur Driing pour le yield</> },
     ],

@@ -6,6 +6,7 @@ import { ArrowRight, Check, Snowflake, Sun } from '@phosphor-icons/react/dist/ss
 import { Erreur, EnPlus, Grand, Ligne, Pastilles } from '@/components/mf/form'
 import { moisParSaison, prixAffiche, prixGarde } from '@/lib/lcd/outils'
 import { updateLogementPricing } from '../../logements/actions'
+import { AIRBNB_AVEC_TVA, TAUX_DEPART } from '@/lib/finances/reglages'
 import { reglerTaux } from '../../finances/reglages-actions'
 import Depliable from '../../finances/fiscalite/Depliable'
 import type { FicheOutil } from '../_ui/charge'
@@ -74,10 +75,10 @@ export default function Prix({ logements, actif, taux }: { logements: Fiche[]; a
         </section>
       </div>
 
-      {tva === 15.5 && !taux.airbnbChoisi && (
+      {tva === TAUX_DEPART.airbnb && !taux.airbnbChoisi && (
         <section className="mf-c mf-soft" style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="mf-x" style={{ minWidth: 220 }}>Tu n’as pas de numéro de TVA ?<small>Airbnb ajoute alors 20 % de TVA à ses frais : 18,6 % au lieu de 15,5 %. Le changement vaut aussi dans Mes finances.</small></span>
-          <button type="button" className="mf-cta l" disabled={pending} onClick={() => start(async () => { const r = await reglerTaux('airbnb', 18.6); if (r.error) setErr(r.error); else setTva(18.6) })}>Passer à 18,6 %</button>
+          <span className="mf-x" style={{ minWidth: 220 }}>Tu as un numéro de TVA ?<small>Airbnb te prend alors 15,5 %, sans ajouter la TVA. Je compte 18,6 %, le cas de la plupart des hôtes. Le changement vaut aussi dans Mes finances.</small></span>
+          <button type="button" className="mf-cta l" disabled={pending} onClick={() => start(async () => { const r = await reglerTaux('airbnb', AIRBNB_AVEC_TVA); if (r.error) setErr(r.error); else setTva(AIRBNB_AVEC_TVA) })}>Passer à 15,5 %</button>
         </section>
       )}
 

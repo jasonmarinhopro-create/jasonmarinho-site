@@ -6,7 +6,7 @@ import { BookOpen, Car, CaretDown, Check, Clock, DownloadSimple, FirstAid, Image
 import { Erreur, Interrupteur, Ligne, Pastilles } from '@/components/mf/form'
 import { dessinerAffiche } from '@/lib/affiche/dessin'
 import { imprimerAffiche, lireLogo, nomFichier, pdfAffiche, telecharger } from '@/lib/affiche/sortie'
-import { COULEURS, DECORS, MAX_REGLES, REGLES, afficheDeDepart, type AfficheData, type Bloc, type CleBloc } from '@/lib/affiche/types'
+import { COULEURS, MAX_REGLES, REGLES, STYLES, afficheDeDepart, type AfficheData, type Bloc, type CleBloc } from '@/lib/affiche/types'
 import { Choix } from '../_ui/ui'
 import { saveAffiche } from './actions'
 import type { LogementPret } from './AfficheEtQr'
@@ -127,14 +127,14 @@ export default function Affiche({ tabs, logements, id, setId, standard }: { tabs
           </Sujet>
           <Sujet Icon={FirstAid} t="Les numéros d’urgence" s={(d.pays ?? 'FR') === 'FR' ? '112, 15, 18 et 17' : 'Le 112'} on={d.showEmergency} onChange={v => changer({ showEmergency: v })} />
           <div className="ot-l">
-            <button type="button" className="fm-s" aria-expanded={ouvert === 'decor'} onClick={() => setOuvert(x => x === 'decor' ? null : 'decor')}><ImageSquare size={21} /><span>Décor, couleur, langue et logo<small>{DECORS.find(x => x.v === d.decor)?.t}, {(COULEURS.find(c => c.v.toLowerCase() === d.accentColor.toLowerCase())?.t ?? 'ta couleur').toLowerCase()}, {d.language === 'en' ? 'anglais' : 'français'}</small></span><span className="mf-lk" style={{ flex: 'none' }}>{ouvert === 'decor' ? 'Fermer' : 'Changer'}</span></button>
-            {ouvert === 'decor' && <div>
-              <Pastilles label="Le décor" value={d.decor ?? 'campagne'} onChange={v => changer({ decor: v })} choix={DECORS} />
-              <div className="fm-q"><span className="n">La couleur</span><div className="ot-co">{COULEURS.map(c => { const on = c.v.toLowerCase() === d.accentColor.toLowerCase(); return <button key={c.v} type="button" className={on ? 'on' : ''} aria-pressed={on} aria-label={c.t} title={c.t} style={{ background: c.v }} onClick={() => changer({ accentColor: c.v })}>{on && <Check size={18} weight="bold" />}</button> })}</div></div>
+            <button type="button" className="fm-s" aria-expanded={ouvert === 'style'} onClick={() => setOuvert(x => x === 'style' ? null : 'style')}><ImageSquare size={21} /><span>Style, couleur, langue et logo<small>{STYLES.find(x => x.v === d.style)?.t}, {(COULEURS.find(c => c.v.toLowerCase() === d.accentColor.toLowerCase())?.t ?? 'ta couleur').toLowerCase()}, {d.language === 'en' ? 'anglais' : 'français'}</small></span><span className="mf-lk" style={{ flex: 'none' }}>{ouvert === 'style' ? 'Fermer' : 'Changer'}</span></button>
+            {ouvert === 'style' && <div>
+              <Pastilles label="Le style" value={d.style ?? 'couleur'} onChange={v => changer({ style: v })} choix={STYLES} />
+              <p className="mf-p">Doux et Blanc utilisent beaucoup moins d’encre.</p>
+              <div className="fm-q"><span className="n">La couleur</span><div className="ot-co">{COULEURS.map(c => { const on = c.v.toLowerCase() === d.accentColor.toLowerCase(); return <button key={c.v} type="button" className={on ? 'on' : ''} aria-pressed={on} aria-label={c.t} title={c.t} style={{ background: c.v }} onClick={() => changer({ accentColor: c.v })}>{on && <Check size={18} weight="bold" style={c.v === '#FFD56B' ? { color: '#0B1D16' } : undefined} />}</button> })}</div></div>
               <Pastilles label="La langue des titres" value={d.language} onChange={v => changer({ language: v })} choix={[{ v: 'fr', t: 'Français' }, { v: 'en', t: 'Anglais' }]} />
-              <Interrupteur t="Fond blanc" s="Pour économiser l’encre" on={!!d.blanc} onChange={v => changer({ blanc: v })} />
               {l && <Ligne label="Nom écrit sur l’affiche"><input value={d.logementNom} maxLength={60} onChange={e => changer({ logementNom: e.target.value })} /></Ligne>}
-              <Ligne label="Un mot d’accueil"><input value={d.tagline ?? ''} maxLength={90} placeholder="Facultatif" onChange={e => changer({ tagline: e.target.value })} /></Ligne>
+              <Ligne label="Un mot d’accueil"><input value={d.tagline ?? ''} maxLength={90} placeholder="Faites comme chez vous." onChange={e => changer({ tagline: e.target.value })} /></Ligne>
               <div className="mf-wr" style={{ gap: 18 }}>
                 <label className="mf-lk mf-file"><ImageSquare size={17} />{d.logoUrl ? 'Changer mon logo' : 'Ajouter mon logo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const x = await lireLogo(f); if (x) changer({ logoUrl: x }); else setErr('Choisis une image PNG ou JPEG de moins de 12 Mo.') }} /></label>
                 {d.logoUrl && <button type="button" className="mf-lk del" onClick={() => changer({ logoUrl: undefined })}>Retirer le logo</button>}
