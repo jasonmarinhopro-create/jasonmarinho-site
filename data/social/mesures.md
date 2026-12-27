@@ -4,21 +4,22 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-27 16:54 UTC.
+Mis à jour le 2026-12-27 21:36 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
-- reel (8) : 35.6 vus, 3.1 réactions, 0 visites
+- reel (9) : 39.1 vus, 3 réactions, 0 visites
 - carrousel (8) : 10.4 vus, 2.9 réactions, 0 visites
 - photo (4) : 14.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
-| 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
+| 2026-12-20 | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
 | 2026-12-18 | carrousel | wifi-fetes-connexion | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
@@ -43,16 +44,17 @@ Posts de plus de 7 jours, en moyenne :
 
 Posts de plus de 7 jours, en moyenne :
 
-- reel (8) : ? vus, 0 réactions, 1.8 visites
+- reel (9) : ? vus, 0 réactions, 1.8 visites
 - carrousel (8) : ? vus, 0.5 réactions, 0.9 visites
 - photo (4) : ? vus, 0 réactions, 2.3 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 1 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | ? | 0 | 1 | ? | ? | ? | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | ? | 1 | 0 | ? | ? | ? | 1 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
-| 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | ? | 0 | 0 | ? | ? | ? | 2 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
+| 2026-12-20 | reel | hotel-devis-shooting-5-postes | ? | 0 | 0 | ? | ? | ? | 2 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
 | 2026-12-18 | carrousel | wifi-fetes-connexion | ? | 0 | 0 | ? | ? | ? | 1 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | ? | 0 | 0 | ? | ? | ? | 3 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | ? | 0 | 0 | ? | ? | ? | 1 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
@@ -104,6 +106,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 0 | ? | ? | ? | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-23 (récent) | guide | 100-euros-airbnb | 1 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 0 | 0 | 0 | ? | ? | ? | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
 | 2026-12-22 (récent) | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
@@ -121,11 +124,11 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 150
+- instagram · autres liens (bio, liens suivis) : 149
 - facebook · autres liens (bio, liens suivis) : 104
 - instagram · messages privés : 84
 - facebook · groupes : 39
-- facebook · posts : 35
+- facebook · posts : 36
 - facebook · messages privés : 4
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
