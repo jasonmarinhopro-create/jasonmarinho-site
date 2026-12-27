@@ -1,0 +1,24 @@
+{
+  "slug": "annonce-2027-5-retouches",
+  "format": "carrousel",
+  "public": "hotes",
+  "slides": [
+    { "type": "couverture", "style": "jaune", "kicker": "Annonce Airbnb", "titre": "Ton annonce est restée en *2026* ?", "sous_titre": "5 retouches à faire avant les recherches de février." },
+    { "type": "point", "titre": "La *photo* de couverture", "texte": "Montre la pièce qui fait choisir ton logement, salon ou chambre, dans une ambiance d'hiver." },
+    { "type": "point", "titre": "Le *titre*", "texte": "Remplace « Charmant studio » par un vrai repère : « 5 min à pied de la gare », terrasse, parking privé." },
+    { "type": "point", "titre": "Les *premières lignes*", "texte": "Dis pour quel séjour ton logement est fait, avant de lister les équipements." },
+    { "type": "liste", "kicker": "Retouche 4", "titre": "Les *équipements*, dans les deux sens", "items": ["Coche ce que tu as ajouté en 2026", "Décoche ce qui ne marche plus", "Vérifie bureau, Wi-Fi et chauffage", "Précise si le parking est payant"] },
+    { "type": "liste", "kicker": "Retouche 5", "titre": "Le *calendrier*", "items": ["Ouvre tes dates jusqu'en juillet", "Fixe ton prix plancher d'hiver", "Revois ta durée minimum de janvier", "Règle tes prix des vacances de février"] },
+    { "type": "question", "titre": "Ta photo de couverture a *moins d'un an* ?", "texte": "Oui ou non ?" }
+  ],
+  "legende": "Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui.\n\nCinq retouches, dans l'ordre :\n1. La photo de couverture : la pièce qui fait choisir, dans une ambiance d'hiver.\n2. Le titre : un repère précis à la place de « Charmant studio ».\n3. Les premières lignes : pour quel séjour ton logement est fait.\n4. Les équipements : coche les nouveaux, décoche ceux qui ne marchent plus.\n5. Le calendrier : ouvert jusqu'en juillet, avec un prix plancher pour l'hiver.\n\nGarde cette liste, ou envoie-la à ton co-hôte et partagez-vous les retouches.\n\nTa photo de couverture a moins d'un an : oui ou non ?",
+  "hashtags": ["#airbnb", "#annonceairbnb", "#locationcourteduree"],
+  "lien": "https://guidhote.fr/blog/annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort",
+  "story": {
+    "texte": "La 4e retouche marche *dans les deux sens*",
+    "frames": [
+      { "type": "astuce", "kicker": "Astuce", "titre": "Décoche ce qui *ne marche plus*", "texte": "Un équipement affiché mais absent, c'est une réclamation presque assurée." },
+      { "type": "question", "titre": "Ta photo de couverture a *moins d'un an* ?", "texte": "Réponds-moi oui ou non en message." }
+    ]
+  }
+}
