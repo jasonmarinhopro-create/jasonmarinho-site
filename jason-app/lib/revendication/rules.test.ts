@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { contactEligible, extraireSirets, lienRetrait, lienRevendication, lireIdentifiant, nomAffiche } from './rules'
+import { contactEligible, extraireSirets, lienRetrait, lienRevendication, lireIdentifiant, nomAffiche, sequenceDuTest, versionDe } from './rules'
 
 describe('fiches non revendiquées : règles', () => {
   it('SIRET trouvé dans des mentions légales, groupé ou non, clé de Luhn vérifiée', () => {
@@ -23,6 +23,12 @@ describe('fiches non revendiquées : règles', () => {
     expect(lienRetrait('t')).toBe('https://app.guidhote.fr/fiche-pro/t?retirer=1')
   })
 
+  it('test des e-mails : une moitié A, une moitié B, comptées à part de l’ancien texte', () => {
+    const cles = [0, 1, 2, 3].map(n => sequenceDuTest('photographe', n))
+    expect(cles).toEqual(['revendication_photographe_a', 'revendication_photographe_b', 'revendication_photographe_a', 'revendication_photographe_b'])
+    expect(cles.map(versionDe)).toEqual(['a', 'b', 'a', 'b'])
+    expect(versionDe('revendication_menage')).toBe('avant')
+  })
   it('nom affiché sans forme juridique', () => {
     expect(nomAffiche('Studio Lumière SARL', null)).toBe('Studio Lumière')
     expect(nomAffiche(null, 'Net Clair')).toBe('Net Clair')

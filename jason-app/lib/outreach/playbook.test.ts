@@ -43,6 +43,16 @@ describe('séquences proposées', () => {
     }
     for (const [a] of PLAYBOOK_TEXT_FIXES) expect(fix(fix(a))).toBe(fix(a))
   })
+  it('e-mails de revendication comparés : aucun prix, retrait annoncé et possible en un clic', () => {
+    const tests = PLAYBOOK.filter(x => /^revendication_.*_[ab]$/.test(x.key))
+    expect(tests).toHaveLength(6)
+    for (const p of tests) for (const st of p.steps) {
+      expect(st.body).not.toMatch(/€|Fondateur/)
+      expect(st.body).toMatch(/retirée automatiquement/)
+      expect(st.body).toContain('{lien_fiche}')
+      expect(st.body).toContain('{lien_retrait}')
+    }
+  })
   it('photographes : les vidéastes sont cités dans chaque séquence de prospection', () => {
     for (const p of PLAYBOOK.filter(x => x.audience === 'photographe' && x.key !== 'photo_premiers_pas')) {
       expect(p.steps.some(st => /vidéo/.test(st.subject + st.body))).toBe(true)

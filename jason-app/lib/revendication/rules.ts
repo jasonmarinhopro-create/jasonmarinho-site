@@ -69,6 +69,14 @@ export const LIBELLES_BLOC: Record<ProKind, { titre: string; ligne: string }> = 
 /** Séquence d'e-mails de revendication (clés `revendication_*` de playbook.ts) */
 export const isRevendicationSequence = (playbookKey: string | null | undefined) => !!playbookKey?.startsWith('revendication_')
 
+/**
+ * Test de deux e-mails (27/12/2026) : clé de la séquence du n-ième nouveau pro
+ * d'un métier, une fois sur deux version A, une fois sur deux version B.
+ */
+export const sequenceDuTest = (audience: string, n: number) => `revendication_${audience}_${n % 2 ? 'b' : 'a'}`
+export type VersionEmail = 'avant' | 'a' | 'b'
+export const versionDe = (playbookKey: string): VersionEmail => playbookKey.endsWith('_a') ? 'a' : playbookKey.endsWith('_b') ? 'b' : 'avant'
+
 /** Variables d'un e-mail pour un contact qui a une fiche : nom affiché et liens */
 export function ficheVars(fiche: { nom: string; claim_token: string } | null | undefined): Record<string, string> {
   if (!fiche) return {}

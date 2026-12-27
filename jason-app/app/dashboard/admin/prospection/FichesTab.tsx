@@ -71,7 +71,7 @@ export default function FichesTab({ audience, data, contacts = [] }: { audience:
           <div style={s.k}><HourglassMedium size={14} weight="bold" />En attente d&apos;envoi, tous métiers</div>
           <div style={s.big}>{attente.fiches}<small style={s.small}> e-mails de fiches</small></div>
           <p style={s.line}>{attente.prospection} e-mail{attente.prospection > 1 ? 's' : ''} de prospection attendent derrière.</p>
-          <p style={ui.sub}>Séquences : {data.sequences.length ? data.sequences.map(x => `${({ revendication_photographe: 'Photographes', revendication_menage: 'Ménage', revendication_depannage: 'Dépannage' } as Record<string, string>)[x.cle] ?? x.cle} ${x.active ? 'active' : 'en pause'}`).join(', ') : 'pas encore installées'}.</p>
+          <p style={ui.sub}>Séquences : {data.sequences.length ? data.sequences.map(x => `${({ revendication_photographe: 'Photographes', revendication_menage: 'Ménage', revendication_depannage: 'Dépannage' } as Record<string, string>)[x.cle.replace(/_[ab]$/, '')] ?? x.cle}${/_[ab]$/.test(x.cle) ? ` ${x.cle.slice(-1).toUpperCase()}` : ''} ${x.active ? 'active' : 'en pause'}`).join(', ') : 'pas encore installées'}.</p>
         </section>
         <section style={ui.card}>
           <div style={s.k}><SealCheck size={14} weight="bold" />Résultats, tous métiers</div>
@@ -81,6 +81,7 @@ export default function FichesTab({ audience, data, contacts = [] }: { audience:
             <div><b style={s.n}>{c.retirees_par_le_pro}</b><span style={s.l}>retirées par le pro</span></div>
             <div><b style={s.n}>{c.retirees_auto}</b><span style={s.l}>retirées au bout de 14 j</span></div>
           </div>
+          {data.versions.some(v => v.version !== 'avant' && v.contactes > 0) && <p style={s.line}>Test des e-mails : {data.versions.filter(v => v.contactes > 0).map(v => `${{ avant: 'ancien texte', a: 'A directe', b: 'B personnelle' }[v.version]} ${v.revendiquees} sur ${v.contactes}`).join(', ')}.</p>}
           <p style={ui.sub}>{c.ecartees} pros écartés par les contrôles (SIRET, entreprise fermée, diffusion partielle, activité).</p>
         </section>
       </div>

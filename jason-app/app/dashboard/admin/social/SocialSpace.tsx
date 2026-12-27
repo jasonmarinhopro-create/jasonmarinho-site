@@ -11,7 +11,7 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import { statsBySlug, type CompteStat, type PinStat } from '@/lib/social/pinterest'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
 import { VOIX_TEXTES, estTon } from '@/lib/social/voix'
-import { PLATFORM_META, SPACES, SPACE_WEEK, SPACE_FACTS, type Space } from './constants'
+import { PAGES, PLATFORM_META, SPACES, SPACE_WEEK, SPACE_FACTS, type Space } from './constants'
 import { SpaceIcons, parisDay, type VisitRow } from './SocialHome'
 import type { SocialAccountRow } from './SocialAdmin'
 
@@ -56,7 +56,7 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
           ) : space === 'pinterest' ? (
             <>
               <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branchés</span>
-              {pin && <span className={`sh-pill ${pinJours !== null && pinJours < 0 ? 'warn' : 'ok'}`}><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />{pin.display_name ?? 'Compte connecté'}
+              {pin && <span className={`sh-pill ${pinJours !== null && pinJours < 0 ? 'warn' : 'ok'}`}><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} /><a href={PAGES.pinterest} target="_blank" rel="noopener noreferrer" title="Voir la page Pinterest" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 2 }}>{pin.display_name ?? 'Compte connecté'}</a>
                 <button type="button" onClick={() => onDisconnect(pin.id)} disabled={busy} className="sp-x" aria-label="Déconnecter Pinterest" title="Déconnecter"><X size={11} /></button></span>}
               <a href="/api/social/connect/pinterest" className="sp-btn">{pin ? <><ArrowClockwise size={13} /> Reconnecter</> : <><Plus size={13} /> Connecter les statistiques</>}</a>
             </>
@@ -68,7 +68,7 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
               return (
                 <span key={n} className={`sh-pill ${!a ? 'off' : warn ? 'warn' : 'ok'}`} title={days !== null ? `Accès valable encore ${days} jours` : undefined}>
                   {warn ? <WarningCircle size={13} weight="fill" style={{ marginRight: 5 }} /> : <CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />}
-                  {a ? (a.display_name ?? PLATFORM_META[n].label) : `${PLATFORM_META[n].label} non connecté`}
+                  {a ? (PAGES[n] ? <a href={PAGES[n]} target="_blank" rel="noopener noreferrer" title={`Voir la page ${PLATFORM_META[n].label}`} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 2 }}>{a.display_name ?? PLATFORM_META[n].label}</a> : a.display_name ?? PLATFORM_META[n].label) : `${PLATFORM_META[n].label} non connecté`}
                   {a && days !== null && days < 10 ? ` · ${days < 0 ? 'expiré' : `${days} j`}` : ''}
                   {a && <button type="button" onClick={() => onDisconnect(a.id)} disabled={busy} className="sp-x" aria-label={`Déconnecter ${PLATFORM_META[n].label}`} title="Déconnecter"><X size={11} /></button>}
                 </span>

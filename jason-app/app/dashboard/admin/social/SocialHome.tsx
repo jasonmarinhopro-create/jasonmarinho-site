@@ -9,13 +9,13 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { CaretRight, CheckCircle, WarningCircle, XCircle, FilmStrip, Images, ImageSquare, FileText, ClockCountdown, Trophy } from '@phosphor-icons/react/dist/ssr'
+import { ArrowSquareOut, CaretRight, CheckCircle, WarningCircle, XCircle, FilmStrip, Images, ImageSquare, FileText, ClockCountdown, Trophy } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { postFormat, coverOf, kindOf, estGuide, dejaSorti, type PostFormat, type PostKind } from '@/lib/social/autopilot'
 import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
 import type { CompteStat } from '@/lib/social/pinterest'
 import type { PinRow, VideoRow } from '@/lib/social/cm-docs'
-import { PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
+import { PAGES, PLATFORM_META, SPACES, SPACE_ORDER, networkOf, type Network, type Space } from './constants'
 import type { SocialPostRow, SocialAccountRow } from './SocialAdmin'
 import PostPreview, { PinPreview } from './PostPreview'
 
@@ -166,6 +166,13 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
               : <ul>{health.issues.map((i, k) => <li key={k}>{i.text}</li>)}</ul>)}
           </div>
         </div>
+        <nav className="sh-pages" aria-label="Mes pages">
+          <span style={st.small}>Mes pages</span>
+          {Object.entries(PAGES).map(([p, url]) => {
+            const m = PLATFORM_META[p]
+            return <a key={p} href={url} target="_blank" rel="noopener noreferrer" className="sh-page"><m.Icon size={16} weight="fill" style={{ color: m.color }} />{m.label}<ArrowSquareOut size={12} style={{ color: 'var(--text-3)' }} /></a>
+          })}
+        </nav>
       </section>
 
       <section className="sh-cards">
@@ -404,6 +411,9 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle, onOpen }
 const CSS = `
 .sh-click{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;transition:box-shadow .15s}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sh-pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 100%;border-top:1px solid var(--border);padding-top:12px}
+.sh-page{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--text);text-decoration:none;background:var(--panel-bg)}
+.sh-page:hover{background:var(--bg-2)}
 .sh-state{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;max-width:560px;flex:0 1 auto}
 .sh-state strong{display:block;font-size:15px}
 .sh-state span,.sh-state li{font-size:12.5px;color:var(--text-2)}

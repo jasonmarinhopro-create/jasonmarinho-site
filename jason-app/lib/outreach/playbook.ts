@@ -588,6 +588,7 @@ Belle saison à vous !`,
     ],
   },
   ...(['photographe', 'menage', 'depannage'] as const).map(revendication),
+  ...(['photographe', 'menage', 'depannage'] as const).flatMap(a => [revendicationTest(a, 'a'), revendicationTest(a, 'b')]),
 ]
 
 /**
@@ -642,6 +643,77 @@ Belle journée,`,
 Une seule relance, au cas où mon message serait passé inaperçu : la fiche {entreprise}{ à ville} attend toujours votre choix.
 
 La compléter est gratuit et sans engagement. Et si vous voulez soutenir le projet, l'offre Fondateur est encore ouverte aux 20 premiers : 39,98 € par an, prix bloqué à vie.
+
+[Voir ma fiche]({lien_fiche})
+
+Sans action de votre part, elle sera retirée automatiquement sous 7 jours. Ou tout de suite, en un clic :
+
+[[Retirer ma fiche]]({lien_retrait})
+
+Je ne vous écrirai plus à ce sujet. Merci pour votre temps,`,
+      },
+    ],
+  }
+}
+
+/**
+ * Deux e-mails de revendication comparés (27/12/2026, Jason : « réécrire bien
+ * le mail, essayer des nouvelles versions ») : 115 pros contactés avec le
+ * texte ci-dessus, 1 seule fiche revendiquée. A : directe. B : personnelle.
+ * Aucun prix ; la date du retrait automatique est annoncée. Chaque nouveau pro
+ * reçoit l'une ou l'autre (`preparerEnvois`, moitié / moitié). Textes validés
+ * par Jason : ne pas les changer pendant le test.
+ */
+function revendicationTest(audience: 'photographe' | 'menage' | 'depannage', version: 'a' | 'b'): PlaybookSequence {
+  const liste = { photographe: 'photographes et vidéastes', menage: 'équipes de ménage', depannage: 'pros du dépannage et de la maintenance' }[audience]
+  const quoi = { photographe: 'un photographe ou un vidéaste', menage: 'une équipe de ménage', depannage: 'un dépanneur' }[audience]
+  const manque = audience === 'photographe' ? 'vos photos ou vos vidéos' : 'votre présentation'
+  const ajout = audience === 'photographe' ? 'vos photos, vos vidéos et votre zone' : 'votre présentation et votre zone'
+  const premier = version === 'a' ? {
+    subject: 'Votre fiche est en ligne{ à ville}',
+    body: `Bonjour {prenom},
+
+J'ai créé une fiche pour {entreprise} sur Guidhôte, le site où les hôtes de location courte durée cherchent ${quoi}.
+
+Pour l'instant, elle n'affiche que votre nom, votre activité et votre ville. Ajoutez ${ajout} : c'est gratuit, sans commission, et votre première demande est offerte.
+
+[Compléter ma fiche]({lien_fiche})
+
+Sans action de votre part, elle sera retirée automatiquement dans deux semaines. Vous pouvez aussi la retirer maintenant :
+
+[[Retirer ma fiche]]({lien_retrait})
+
+Belle journée,`,
+  } : {
+    subject: 'Une question sur votre activité{ à ville}',
+    body: `Bonjour {prenom},
+
+Je m'appelle Jason, je suis hôte moi aussi et j'ai créé Guidhôte pour aider les hôtes à trouver des pros près de chez eux.
+
+Travaillez-vous avec des locations courte durée{ à ville} ? Si oui, votre fiche vous attend, il ne manque que ${manque}. C'est gratuit.
+
+[Voir ma fiche]({lien_fiche})
+
+Si ce n'est pas votre métier, ne faites rien : elle sera retirée automatiquement dans deux semaines. Vous pouvez aussi la retirer maintenant :
+
+[[Retirer ma fiche]]({lien_retrait})
+
+Belle journée,`,
+  }
+  return {
+    key: `revendication_${audience}_${version}`,
+    nom: `Fiche à revendiquer, version ${version.toUpperCase()} : ${liste}`,
+    audience,
+    description: `Test de deux e-mails, version ${version === 'a' ? 'directe' : 'personnelle'}. 2 e-mails sur 7 jours, sans prix.`,
+    trigger: 'manuel',
+    steps: [
+      { delay_days: 0, ...premier },
+      {
+        delay_days: 7,
+        subject: premier.subject,
+        body: `Bonjour {prenom},
+
+Une seule relance, au cas où mon message serait passé inaperçu : la fiche {entreprise}{ à ville} est toujours en ligne, et il ne manque que ${manque}. C'est gratuit et sans engagement.
 
 [Voir ma fiche]({lien_fiche})
 

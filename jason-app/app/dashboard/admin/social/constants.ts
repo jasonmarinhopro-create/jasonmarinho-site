@@ -14,6 +14,16 @@ export const PLATFORM_META: Record<string, { label: string; Icon: React.ElementT
   youtube:   { label: 'YouTube',   Icon: YoutubeLogo,   color: '#B3261E' },
 }
 
+// Pages publiques de Jason (27/12/2026, « je peux cliquer pour voir la page ») :
+// ligne « Mes pages » en haut de l'accueil et nom du compte dans chaque espace.
+export const PAGES: Record<string, string> = {
+  facebook: 'https://www.facebook.com/jasonmarinholcd',
+  instagram: 'https://www.instagram.com/guidhote/',
+  threads: 'https://www.threads.com/@guidhote',
+  linkedin: 'https://www.linkedin.com/company/86240472',
+  pinterest: 'https://www.pinterest.fr/guidhote/',
+}
+
 // Statuts d'une cible, en clair
 export const TARGET_STATUS_LABEL: Record<string, string> = {
   pending: 'En attente', publishing: 'En cours', published: 'Publié', failed: 'Échec',

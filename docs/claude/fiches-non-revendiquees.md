@@ -60,3 +60,11 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 1
 - **Ordre** : pros inscrits toujours en premier, puis les fiches non revendiquées, décalées d'un cran chaque jour dans le navigateur (heure de Paris) : chacune passe devant à son tour. Pas de tri par « sérieux » (ni note ni avis sur un pro non inscrit, CNIL).
 - Toutes les cartes restent dans le HTML. Le nombre affiché suit le masquage immédiat (`MASQUAGE_JS`). 1 ou 2 pros : cartes, « Décrire mon besoin » et « Créer ma fiche » sur la même grille. Bloc au cadre commun (`--pg-max`). Test : `jason-app/lib/pros/pages-ville-liste.test.ts`.
 - **Annuaires et pages région / département / commune (27/12/2026, Jason : « fais pareil »)** : ordinateur, tous les pros inscrits (3 fiches au moins, rangée de 3 complétée, 12 au plus) pour ne jamais cacher un pro inscrit derrière le bouton ; jusqu'à 980 px, une ligne à glisser de 12 fiches au plus, puis « Voir les N autres » qui déplie la liste. Même décalage quotidien (`data-i` suit, pour le tri des photographes). Photos des cartes figées dans la ligne (sinon le geste faisait défiler les photos au lieu des fiches).
+
+## Test de deux e-mails et 10 villes de plus (27/12/2026, accord de Jason : « Oui, e-mails et liens »)
+
+- **Bilan du premier texte** : 115 pros contactés (16 au 18/12), 94 relances, 1 fiche revendiquée. Le texte installé en base datait du 14/12 à 16 h 39 : la phrase sur le retrait automatique, ajoutée au code le soir même, n'est **jamais partie** (il aurait fallu lancer `synchroniser_textes`). Toujours vérifier `outreach_steps` en base après avoir changé `playbook.ts`.
+- **Les fiches des 115 pros sont retirées comme prévu** du 30/12 au 01/01 (Jason : « ils se sont pas manifestés »). Ne pas les prolonger ni leur réécrire.
+- **Version A (directe) et B (personnelle)** : `revendicationTest` (`playbook.ts`), clés `revendication_<audience>_a` / `_b`, sans prix, retrait annoncé. `preparerEnvois` les donne une fois sur deux par métier (`sequenceDuTest`). Résultats par version dans Prospection, « Résultats, tous métiers ». Ne pas changer les textes pendant le test ; garder ensuite la meilleure.
+- **Villes** : Rouen, Metz, Caen, Dijon, Reims, Nancy, Pau, Clermont-Ferrand, Amiens, Brest.
+- Ne pas mettre l'app en ligne pendant `fiches_importer` : un appel qui échoue fait passer à la ville suivante.

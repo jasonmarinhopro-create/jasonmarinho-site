@@ -10,7 +10,7 @@ import { findSiretOnSite } from '@/lib/outreach/sources'
 import { enroll, stopEnrollments, suppress } from '@/lib/outreach/service'
 import { slugifyCity } from '@/lib/visibility/city-page'
 import type { ProKind } from '@/lib/pros/metiers'
-import { contactEligible, lireIdentifiant, METIER_AUDIENCE, nomAffiche, type StatutFiche } from './rules'
+import { contactEligible, lireIdentifiant, METIER_AUDIENCE, nomAffiche, sequenceDuTest, versionDe, type StatutFiche, type VersionEmail } from './rules'
 
 type Db = SupabaseClient<any, 'public', any>
 
@@ -31,13 +31,6 @@ export interface FicheNonRevendiquee {
 
 const COLS = 'id, metier, nom, ville, ville_slug, site_web, statut, public_id, claim_token, outreach_contact_id, collecte_at, source_detail'
 const pause = (ms: number) => new Promise(r => setTimeout(r, ms))
-
-/** Séquences d'e-mails par audience (clés de playbook.ts) */
-export const SEQUENCE_REVENDICATION: Record<string, string> = {
-  photographe: 'revendication_photographe',
-  menage: 'revendication_menage',
-  depannage: 'revendication_depannage',
-}
 
 // ─── Lecture ────────────────────────────────────────────────────────────────
 
@@ -216,18 +209,21 @@ export async function preparerEnvois(db: Db, opts: { villes?: string[] } = {}): 
   const out = { fiches: ids.length, inscrits: 0, ecartes_recents: 0, sequences_absentes: 0 }
   if (!ids.length) return out
   const [{ data: contacts }, { data: actifs }, { data: seqs }] = await Promise.all([
-    db.from('outreach_contacts').select('id, audience, last_contacted_at').in('id', ids),
+    db.from('outreach_contacts').select('id, audience, last_contacted_at').in('id', ids).order('id'),
     db.from('outreach_enrollments').select('contact_id').in('contact_id', ids).eq('status', 'en_cours'),
-    db.from('outreach_sequences').select('id, playbook_key').in('playbook_key', Object.values(SEQUENCE_REVENDICATION)),
+    db.from('outreach_sequences').select('id, playbook_key').like('playbook_key', 'revendication_%'),
   ])
   const enCours = new Set((actifs ?? []).map(a => a.contact_id))
   const seqParCle = new Map((seqs ?? []).map(s => [s.playbook_key as string, s.id as string]))
   const limite = Date.now() - 21 * 86_400_000
   const parSeq = new Map<string, string[]>()
+  const rang = new Map<string, number>()
   for (const c of contacts ?? []) {
     if (enCours.has(c.id) || (c.last_contacted_at && new Date(c.last_contacted_at).getTime() > limite)) { out.ecartes_recents++; continue }
-    const seq = seqParCle.get(SEQUENCE_REVENDICATION[c.audience])
+    const n = rang.get(c.audience) ?? 0
+    const seq = seqParCle.get(sequenceDuTest(c.audience, n))
     if (!seq) { out.sequences_absentes++; continue }
+    rang.set(c.audience, n + 1)
     parSeq.set(seq, [...(parSeq.get(seq) ?? []), c.id])
   }
   for (const [seq, cids] of Array.from(parSeq)) out.inscrits += await enroll(db, seq, cids)
@@ -252,7 +248,7 @@ export async function etatRevendication(db: Db): Promise<EtatRevendication> {
   const rows = data ?? []
   const parVille = new Map<string, number>()
   for (const r of rows) if (r.statut === 'visible') parVille.set(r.ville_slug, (parVille.get(r.ville_slug) ?? 0) + 1)
-  const { data: seqs } = await db.from('outreach_sequences').select('id, playbook_key, enabled').in('playbook_key', Object.values(SEQUENCE_REVENDICATION))
+  const { data: seqs } = await db.from('outreach_sequences').select('id, playbook_key, enabled').like('playbook_key', 'revendication_%')
   const sequences = await Promise.all((seqs ?? []).map(async s => {
     const [{ count: envoyes }, { count: enCours }] = await Promise.all([
       db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('sequence_id', s.id).eq('status', 'envoye'),
@@ -300,11 +296,13 @@ export interface FichesAdmin {
   attente: { fiches: number; prospection: number }
   compteurs: { visibles: number; revendiquees: number; retirees_par_le_pro: number; retirees_auto: number; ecartees: number }
   sequences: Array<{ cle: string; active: boolean }>
+  /** Test des e-mails : pros contactés et fiches revendiquées, par version */
+  versions: Array<{ version: VersionEmail; contactes: number; revendiquees: number }>
   fiches: FicheAdminRow[]
 }
 
 export async function fichesAdmin(db: Db, opts: { today: string; dayStart: string; plafond: number }): Promise<FichesAdmin> {
-  const vide: FichesAdmin = { migration: false, aujourdhui: { fiches: 0, prospection: 0, plafond: opts.plafond }, attente: { fiches: 0, prospection: 0 }, compteurs: { visibles: 0, revendiquees: 0, retirees_par_le_pro: 0, retirees_auto: 0, ecartees: 0 }, sequences: [], fiches: [] }
+  const vide: FichesAdmin = { migration: false, aujourdhui: { fiches: 0, prospection: 0, plafond: opts.plafond }, attente: { fiches: 0, prospection: 0 }, compteurs: { visibles: 0, revendiquees: 0, retirees_par_le_pro: 0, retirees_auto: 0, ecartees: 0 }, sequences: [], versions: [], fiches: [] }
   const { rows, error } = await allRows<Record<string, unknown>>((from, to) => db.from('pros_non_revendiques')
     .select('id, nom, metier, ville, statut, retrait_origine, collecte_at, expire_le, outreach_contact_id, public_id, site_web').order('collecte_at', { ascending: false }).order('id').range(from, to), 20_000)
   if (error) return vide
@@ -326,12 +324,14 @@ export async function fichesAdmin(db: Db, opts: { today: string; dayStart: strin
 
   // Dates des e-mails de chaque fiche (1er e-mail et relance)
   const contactIds = utiles.map(r => r.outreach_contact_id).filter(Boolean) as string[]
+  const versionSeq = new Map((seqs ?? []).filter(x => revIds.includes(x.id as string)).map(x => [x.id as string, versionDe(x.playbook_key as string)]))
+  const versionContact = new Map<string, VersionEmail>()
   const envois = new Map<string, { e1: string | null; e2: string | null }>()
   for (let i = 0; i < contactIds.length && revIds.length; i += 200) {
-    const { data } = await db.from('outreach_sends').select('contact_id, step_position, sent_at').eq('status', 'envoye').in('sequence_id', revIds).in('contact_id', contactIds.slice(i, i + 200))
+    const { data } = await db.from('outreach_sends').select('contact_id, sequence_id, step_position, sent_at').eq('status', 'envoye').in('sequence_id', revIds).in('contact_id', contactIds.slice(i, i + 200))
     for (const s of data ?? []) {
       const cur = envois.get(s.contact_id as string) ?? { e1: null, e2: null }
-      if (s.step_position === 0) cur.e1 = s.sent_at as string; else cur.e2 = s.sent_at as string
+      if (s.step_position === 0) { cur.e1 = s.sent_at as string; versionContact.set(s.contact_id as string, versionSeq.get(s.sequence_id as string) ?? 'avant') } else cur.e2 = s.sent_at as string
       envois.set(s.contact_id as string, cur)
     }
   }
@@ -353,6 +353,10 @@ export async function fichesAdmin(db: Db, opts: { today: string; dayStart: strin
       ecartees: rows.length - utiles.length,
     },
     sequences: (seqs ?? []).filter(x => revIds.includes(x.id as string)).map(x => ({ cle: x.playbook_key as string, active: !!x.enabled })),
+    versions: (['avant', 'a', 'b'] as const).map(version => {
+      const siennes = utiles.filter(r => versionContact.get(r.outreach_contact_id as string) === version)
+      return { version, contactes: siennes.length, revendiquees: siennes.filter(r => r.statut === 'revendique').length }
+    }),
     fiches: utiles.map(r => {
       const cid = r.outreach_contact_id as string | null
       const e = cid ? envois.get(cid) : undefined
