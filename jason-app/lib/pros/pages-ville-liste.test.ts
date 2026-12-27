@@ -3,6 +3,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { injectProsIntoVillePages } from '../../../scripts/lib/inject-ville-pros.mjs'
+import { avecVoirPlus } from '../../../scripts/lib/annuaire-hote.mjs'
+import { avecMasquage } from '../../../scripts/lib/non-revendiquees.mjs'
 
 // Jason, 27/12/2026 : 3 fiches puis « Voir les N autres » sur ordinateur, une ligne à glisser sur téléphone
 function page(inscrits: number, nonRevendiques: number): string {
@@ -31,5 +33,20 @@ describe('liste des pros sur une page de ville', () => {
     const seul = page(1, 0)
     expect(seul).toContain('class="vp-all n1"')
     expect(seul).not.toContain('class="vp-hint"')
+  })
+})
+
+describe('liste courte des annuaires et pages région', () => {
+  const carte = (i: number, nr: boolean) => `<a class="card pc"${nr ? ` data-fiche-non-revendiquee="n${i}"` : ''}>${i}</a>`
+  const html = `<html><body><div class="grid">${Array.from({ length: 20 }, (_, i) => carte(i, i > 0)).join('')}</div></body></html>`
+  it('garde toutes les cartes dans la page et ne s’ajoute qu’une fois', () => {
+    const une = avecMasquage(avecVoirPlus(html))
+    expect(une.match(/class="card pc"/g)).toHaveLength(20)
+    expect(avecMasquage(avecVoirPlus(une))).toBe(une)
+  })
+  it('scripts valides', () => {
+    const scripts = [...avecMasquage(avecVoirPlus(html)).matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1])
+    expect(scripts).toHaveLength(2)
+    for (const s of scripts) expect(() => new Function(s)).not.toThrow()
   })
 })

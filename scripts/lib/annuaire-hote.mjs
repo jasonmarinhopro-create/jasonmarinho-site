@@ -648,17 +648,27 @@ export const CITY_PICKS_JS = `<script>
 </script>`
 
 /**
- * Bouton « Voir plus » des annuaires (14/12/2026, accord de Jason) : 12 cartes,
- * puis toutes d'un clic. Toutes restent dans le HTML (référencement). Une
- * recherche, un filtre ou une adresse avec paramètres (?ville=…) affichent
- * tout, pour que les filtres restent justes. Pas de pages numérotées
- * (adresses en double).
+ * Liste courte des annuaires et pages région / département (27/12/2026, Jason :
+ * « fais pareil » que sur les pages de ville). Ordinateur : tous les pros
+ * inscrits (rangée de 3 complétée, 3 fiches au moins, 12 au plus) puis « Voir
+ * les N autres ». Jusqu'à 980 px : une seule ligne à faire glisser, 12 fiches au
+ * plus, puis le même bouton, qui déplie la liste entière. Les fiches non
+ * revendiquées avancent d'un cran chaque jour (heure de Paris). Toutes les
+ * cartes restent dans le HTML (référencement). Une recherche, un filtre ou une
+ * adresse avec paramètres (?ville=…) affichent tout. Pas de pages numérotées.
  */
 export const VOIR_PLUS_PAR = 12
 export function avecVoirPlus(html) {
   if (html.includes('data-voir-plus') || !html.includes('</body>')) return html
-  const bloc = `<style>.grid.vp-lim>.card.pc:nth-child(n+${VOIR_PLUS_PAR + 1}){display:none!important}.vp-more{display:flex;justify-content:center;margin:24px 0 0}.vp-more button{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:12px;border:1px solid rgba(0,76,63,.2);background:#fff;color:#004C3F;font-family:Outfit,"Outfit Fallback",sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}.vp-more button:hover{background:#E8F1EC}</style>
-<script data-voir-plus>(function(){var c=document.querySelector(".grid>.card.pc");if(!c)return;var g=c.parentNode,n=g.querySelectorAll(":scope>.card.pc").length;if(n<=${VOIR_PLUS_PAR}||location.search)return;g.classList.add("vp-lim");var w=document.createElement("div");w.className="vp-more";var b=document.createElement("button");b.type="button";b.innerHTML="Voir les "+(n-${VOIR_PLUS_PAR})+" autres <i class=\\"ph-bold ph-caret-down\\"></i>";w.appendChild(b);g.parentNode.insertBefore(w,g.nextSibling);function tout(){g.classList.remove("vp-lim");if(w.parentNode)w.parentNode.removeChild(w)}b.addEventListener("click",tout);document.addEventListener("input",tout);document.addEventListener("change",tout);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".filters-apply,.filters-clear,[data-city],[data-ville]"))tout()})})();</script>
+  const bloc = `<style>.vp-more{display:flex;justify-content:center;margin:24px 0 0}.vp-more[hidden],.vp-hint{display:none}.vp-more button{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:12px;border:1px solid rgba(0,76,63,.2);background:#fff;color:#004C3F;font-family:Outfit,"Outfit Fallback",sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}.vp-more button:hover{background:#E8F1EC}@media(min-width:981px){.grid.vp-lim>.card.pc.vp-o{display:none!important}.vp-more .tel,.vp-more.sans-o{display:none}}@media(max-width:980px){.vp-more .ordi,.vp-more.sans-t{display:none}.vp-hint{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;color:#3D5038}.vp-hint i{color:#004C3F}.grid.vp-lim{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(0,76,63,.3) transparent;margin:0 calc(-1*var(--pg-px,20px));padding:2px var(--pg-px,20px) 12px;scroll-padding:0 var(--pg-px,20px)}.grid.vp-lim>.card.pc{flex:0 0 min(300px,82%);scroll-snap-align:start}.grid.vp-lim>.card.pc.vp-t{display:none!important}.grid.vp-lim .pc-slides{overflow:hidden}.grid.vp-lim .pc-dots,.grid.vp-lim .pc-nav{display:none}.vp-more{margin-top:14px}}</style>
+<script data-voir-plus>(function(){var c=document.querySelector(".grid>.card.pc");if(!c||location.search)return;var g=c.parentNode,A="data-fiche-non-revendiquee";function l(){return [].slice.call(g.querySelectorAll(":scope>.card.pc"))}if(l().length<2)return;
+var nr=l().filter(function(e){return e.hasAttribute(A)});if(nr.length>1){var j=0;try{j=Math.floor(Date.parse(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()))/864e5)||0}catch(e){}j=j%nr.length;var ix=nr.map(function(e){return e.getAttribute("data-i")});nr.slice(j).concat(nr.slice(0,j)).forEach(function(e,k){if(ix[k]!==null)e.setAttribute("data-i",ix[k]);g.appendChild(e)})}
+var w=document.createElement("div");w.className="vp-more";w.innerHTML='<button type="button"><span class="ordi"></span><span class="tel"></span><i class="ph-bold ph-caret-down"></i></button>';var h=document.createElement("p");h.className="vp-hint";h.innerHTML='<i class="ph-bold ph-arrows-left-right"></i><span></span>';
+function txt(r){return r>1?"Voir les "+r+" autres":r===1?"Voir 1 autre":""}
+function maj(){var L=l(),n=L.length,ins=L.filter(function(e){return !e.hasAttribute(A)}).length,o=Math.min(${VOIR_PLUS_PAR},Math.max(3,Math.ceil(ins/3)*3));L.forEach(function(e,k){e.classList.toggle("vp-o",k>=o);e.classList.toggle("vp-t",k>=${VOIR_PLUS_PAR})});var a=Math.max(0,n-o),b=Math.max(0,n-${VOIR_PLUS_PAR});w.querySelector(".ordi").textContent=txt(a);w.querySelector(".tel").textContent=txt(b);w.className="vp-more"+(a?"":" sans-o")+(b?"":" sans-t");h.lastChild.textContent=n+" pros, fais glisser"}
+g.classList.add("vp-lim");g.parentNode.insertBefore(h,g);g.parentNode.insertBefore(w,g.nextSibling);maj();var ob=window.MutationObserver&&new MutationObserver(maj);if(ob)ob.observe(g,{childList:true});
+function tout(){if(ob)ob.disconnect();g.classList.remove("vp-lim");[w,h].forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e)})}
+w.firstChild.addEventListener("click",tout);document.addEventListener("input",tout);document.addEventListener("change",tout);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".filters-apply,.filters-clear,[data-city],[data-ville]"))tout()})})();</script>
 `
   return html.replace('</body>', `${bloc}</body>`)
 }
