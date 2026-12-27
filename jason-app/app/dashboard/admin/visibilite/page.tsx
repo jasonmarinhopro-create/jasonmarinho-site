@@ -1,69 +1,74 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
-import { unstable_cache } from 'next/cache'
 import { getProfile } from '@/lib/queries/profile'
-import { loadVisibility } from '@/lib/visibility/admin-load'
-import { parsePeriod } from '@/lib/visibility/rules'
-import { parseTab } from '@/lib/visibility/admin-rules'
+import { loadTrafic, loadPartenaires } from '@/lib/visibility/trafic-load'
+import { parseVisRub, type TraficData } from '@/lib/visibility/trafic'
+import { parseDuree, type Duree } from '@/lib/visibility/semaines'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { perfTimer } from '@/lib/perf/server-timing'
-import VisibiliteView from './VisibiliteView'
+import Cadre from '../_trafic/Cadre'
+import Accueil from '../_trafic/Accueil'
+import RubriqueVue from '../_trafic/RubriqueVue'
+import { Conseils } from '../_trafic/parts'
+import PartenairesTab from './PartenairesTab'
 import AnalysesCard from './AnalysesCard'
 
-export const metadata = { title: 'Visibilité, Admin' }
+// Trafic & SEO (26/12/2026, maquette validée par Jason) : un menu de rubriques
+// commun à visibilite, provenance et indexation ; ici la vue d'ensemble, les
+// conseils et les rubriques de Google. Calculs : lib/visibility/trafic.ts.
+export const metadata = { title: 'Trafic & SEO, Admin' }
 export const dynamic = 'force-dynamic'
-// Première lecture de Google sur 3 mois : jusqu'à ~20 s (ensuite en cache 6 h)
+// Première lecture de Google : jusqu'à ~20 s (ensuite en cache)
 export const maxDuration = 60
-
-type Period = Parameters<typeof loadVisibility>[0]
-type Tab = Parameters<typeof loadVisibility>[1]
-type Data = Awaited<ReturnType<typeof loadVisibility>>
-
-// Calcul gardé 15 min (période, onglet, jour) : la page relit des milliers de
-// visites, et chaque lecture coûte au budget Disk IO de Supabase (05/10/2026).
-// Vérification admin faite avant, le cache ne contient que des chiffres.
-// Une source en erreur n'est jamais gardée : le résultat est affiché tel quel
-// (unstable_cache ne garde pas un appel qui lève une exception).
-async function cachedVisibility(period: Period, tab: Tab, today: string): Promise<Data> {
-  let partial: Data | null = null
-  const load = unstable_cache(
-    async (p: Period, t: Tab, d: string) => {
-      const res = await loadVisibility(p, t, d)
-      const nets = [res.partenaires?.affilae, res.partenaires?.partnerstack]
-      if (!res.gsc.ok || !res.visits.ok || !res.pros.ok || !res.affClicks.ok || nets.some(n => n?.state === 'erreur' || (n?.state === 'ok' && n.missing.length > 0))) {
-        partial = res
-        throw new Error('visibilite-partielle')
-      }
-      return res
-    },
-    ['admin-visibility-v1'],
-    { revalidate: 3600, tags: ['admin-visibility'] },
-  )
-  try {
-    return await load(period, tab, today)
-  } catch (e) {
-    if (partial) return partial
-    throw e
-  }
-}
 
 export default async function VisibilitePage({ searchParams }: { searchParams: { periode?: string; onglet?: string } }) {
   const profile = await getProfile()
   if (!profile) redirect('/auth/login')
   if (profile.role !== 'admin') redirect('/dashboard')
 
-  // 7 jours, 28 jours ou 3 mois (12 mois réservé aux statistiques des pros)
-  const raw = parsePeriod(searchParams.periode, '28j')
-  const period = raw === '12m' ? '28j' : raw
-  const tab = parseTab(searchParams.onglet)
-
+  const rub = parseVisRub(searchParams.onglet)
+  const duree = parseDuree(searchParams.periode)
+  const today = parisToday()
   const t = perfTimer('/dashboard/admin/visibilite')
-  const data = await cachedVisibility(period, tab, parisToday())
+  const d = await loadTrafic(duree, today)
   t.done()
 
+  return <Cadre d={d} rub={rub}><Contenu d={d} rub={rub} duree={duree} today={today} /></Cadre>
+}
+
+function Contenu({ d, rub, duree, today }: { d: TraficData; rub: ReturnType<typeof parseVisRub>; duree: Duree; today: string }) {
+  if (rub === 'ensemble') return <Accueil d={d} />
+  if (rub === 'conseils') {
+    return (
+      <section className="tf-c tf-12">
+        <h1 className="tf-t">Mes conseils</h1>
+        <p className="tf-txt">{d.conseils.length ? 'Du plus utile au moins urgent. Chacun vient d’un chiffre de la période.' : 'Rien d’urgent sur la période. Regarde sur 4 semaines pour un avis plus large.'}</p>
+        {d.conseils.length > 0 && <div style={{ marginTop: 16 }}><Conseils l={d.conseils} tous /></div>}
+      </section>
+    )
+  }
+  const r = d.rubriques[rub]
   return (
-    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
-      <VisibiliteView data={data} tab={tab} />
-      {(tab === 'ensemble' || tab === 'partenaires') && <div style={{ marginTop: 16 }}><AnalysesCard outil="airbnb" /><AnalysesCard outil="gbp" /></div>}
-    </div>
+    <>
+      {r ? <RubriqueVue key={`${rub}-${duree}`} r={r} conseil={d.conseils.find(c => c.rub === rub)} /> : <p className="tf-txt tf-12">Cette rubrique attend une réponse. Réessaie dans quelques minutes.</p>}
+      {rub === 'partenaires' && (
+        <details className="tf-c tf-12 tf-pli">
+          <summary>Le détail : ventes, pages et besoins</summary>
+          <div><Suspense fallback={<p className="tf-txt">Lecture des ventes…</p>}><DetailPartenaires duree={duree} today={today} /></Suspense></div>
+        </details>
+      )}
+      {rub === 'pages' && (
+        <details className="tf-c tf-12 tf-pli">
+          <summary>Mes deux analyses gratuites : annonce Airbnb et fiche Google</summary>
+          <div><Suspense fallback={<p className="tf-txt">Lecture…</p>}><AnalysesCard outil="airbnb" /><AnalysesCard outil="gbp" /></Suspense></div>
+        </details>
+      )}
+    </>
   )
+}
+
+async function DetailPartenaires({ duree, today }: { duree: Duree; today: string }) {
+  const v = await loadPartenaires(duree, today)
+  if (!v.partenaires) return <p className="tf-txt">Détail indisponible pour l’instant.</p>
+  return <PartenairesTab d={v.partenaires} clicksOk={v.affClicks.ok} clicksError={v.affClicks.ok ? undefined : v.affClicks.error} gscOk={v.gsc.ok} />
 }

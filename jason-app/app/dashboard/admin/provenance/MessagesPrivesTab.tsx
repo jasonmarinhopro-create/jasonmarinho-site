@@ -74,6 +74,8 @@ export default function MessagesPrivesTab({ stats, periodLabel }: { stats: Priva
   }
 
   const byCode = new Map(stats.map(st => [st.code, st]))
+  // Pas de lignes de zéros : seulement les liens déjà ouverts
+  const utiles = stats.filter(st => st.clicksTotal || st.visitors || st.signups.length).map(st => st.code)
   const totals = stats.reduce((a, st) => ({ clicks: a.clicks + st.clicks, visitors: a.visitors + st.visitors, signups: a.signups + st.signups.length }), { clicks: 0, visitors: 0, signups: 0 })
 
   return (
@@ -143,14 +145,15 @@ export default function MessagesPrivesTab({ stats, periodLabel }: { stats: Priva
             <span style={{ ...s.icon, background: tint(AMBER, 14), color: AMBER }}><CursorClick size={18} weight="fill" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <h2 style={s.title}>Ce que rapportent tes messages</h2>
-              <p style={s.sub}>{periodLabel} · <strong>{totals.clicks}</strong> clics, <strong>{totals.visitors}</strong> visiteurs, <strong>{totals.signups}</strong> {totals.signups > 1 ? 'inscriptions' : 'inscription'}. Total des clics depuis le début entre parenthèses.</p>
+              {utiles.length > 0 && <p style={s.sub}>{periodLabel} · <strong>{totals.clicks}</strong> clics, <strong>{totals.visitors}</strong> visiteurs, <strong>{totals.signups}</strong> {totals.signups > 1 ? 'inscriptions' : 'inscription'}. Total des clics depuis le début entre parenthèses.</p>}
             </div>
           </header>
-          {PRIVATE_AUDIENCES.map(a => (
+          {utiles.length === 0 && <p style={s.sub}>Aucun de tes liens de message privé n’a encore été ouvert.</p>}
+          {PRIVATE_AUDIENCES.filter(a => PRIVATE_PLATFORMS.some(p => utiles.includes(privateLinkCode(a.key, p.key)))).map(a => (
             <div key={a.key} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <span style={s.colTitle}>{a.label}</span>
               <ul style={s.list}>
-                {PRIVATE_PLATFORMS.map(p => {
+                {PRIVATE_PLATFORMS.filter(p => utiles.includes(privateLinkCode(a.key, p.key))).map(p => {
                   const st = byCode.get(privateLinkCode(a.key, p.key))
                   const active = audience === a.key && platform === p.key
                   return (

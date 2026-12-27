@@ -2,38 +2,60 @@ import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
 import { loadProvenance } from '@/lib/acquisition/load'
 import { perfTimer } from '@/lib/perf/server-timing'
-import ProvenanceView, { type ProvTab } from './ProvenanceView'
+import { isPrivateChannel } from '@/lib/acquisition/rules'
 import { loadNewsletterTab } from '@/lib/newsletter/stats'
 import { loadGroupStats } from '@/lib/acquisition/groupes-load'
 import { EDITIONS, type Edition } from '@/lib/newsletter/editions'
+import { loadTrafic } from '@/lib/visibility/trafic-load'
+import { parseProvRub } from '@/lib/visibility/trafic'
+import { parseDuree } from '@/lib/visibility/semaines'
+import { parisToday } from '@/lib/stripe/deposit-window'
+import Cadre, { Alerte } from '../_trafic/Cadre'
+import RubriqueVue from '../_trafic/RubriqueVue'
+import Direct from '../_trafic/Direct'
+import { OutilsLiens, DerniersInscrits } from '../_trafic/Outils'
+import NewsletterTab from './NewsletterTab'
+import GroupesTab from './GroupesTab'
+import MessagesPrivesTab from './MessagesPrivesTab'
 
-export const metadata = { title: 'Provenance, Admin' }
+// Trafic & SEO (26/12/2026) : rubriques En direct, Inscrits, Groupes, Messages
+// privés, Liens suivis et La lettre. Mêmes adresses qu'avant (?onglet=…).
+export const metadata = { title: 'Trafic & SEO, Admin' }
 export const dynamic = 'force-dynamic'
-// Onglet Newsletter : statistiques Brevo et composition de la prochaine lettre
+// La lettre : statistiques Brevo et composition de la prochaine
 export const maxDuration = 60
-
-const PERIODS: Record<string, number> = { '7j': 7, '30j': 30, '90j': 90, tout: 0 }
-const TABS: ProvTab[] = ['resultats', 'groupes', 'messages', 'liens', 'inscriptions', 'newsletter']
 
 export default async function ProvenancePage({ searchParams }: { searchParams: { periode?: string; onglet?: string; edition?: string; voir?: string } }) {
   const profile = await getProfile()
   if (!profile) redirect('/auth/login')
   if (profile.role !== 'admin') redirect('/dashboard')
 
-  const periode = searchParams.periode && searchParams.periode in PERIODS ? searchParams.periode : '7j'
-  const onglet = (TABS as string[]).includes(searchParams.onglet ?? '') ? (searchParams.onglet as ProvTab) : 'resultats'
-  const t = perfTimer('/dashboard/admin/provenance')
+  const rub = parseProvRub(searchParams.onglet)
+  const duree = parseDuree(searchParams.periode)
   const edition: Edition = (EDITIONS as string[]).includes(searchParams.edition ?? '') ? (searchParams.edition as Edition) : 'hote'
-  const [data, newsletter, groupes] = await Promise.all([
-    loadProvenance(PERIODS[periode]),
-    onglet === 'newsletter' ? loadNewsletterTab({ edition, voir: searchParams.voir ?? null }) : Promise.resolve(null),
-    onglet === 'groupes' ? loadGroupStats() : Promise.resolve(null),
+  const t = perfTimer('/dashboard/admin/provenance')
+  const [d, prov, lettre, groupes] = await Promise.all([
+    loadTrafic(duree, parisToday()),
+    rub === 'newsletter' || rub === 'groupes' ? null : loadProvenance(30, { frais: rub === 'direct' }),
+    rub === 'newsletter' ? loadNewsletterTab({ edition, voir: searchParams.voir ?? null }) : null,
+    rub === 'groupes' ? loadGroupStats() : null,
   ])
   t.done()
+  const r = d.rubriques[rub]
 
   return (
-    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
-      <ProvenanceView data={data} periode={periode} onglet={onglet} newsletter={newsletter} edition={edition} groupes={groupes} />
-    </div>
+    <Cadre d={d} rub={rub}>
+      {prov?.missingMigration && <Alerte>La migration 20261010_126_provenance.sql manque : les liens suivis ne peuvent pas être créés.</Alerte>}
+      {r && <RubriqueVue key={`${rub}-${duree}`} r={r} conseil={d.conseils.find(c => c.rub === rub)} />}
+      {rub === 'direct' && prov && <Direct t={prov.today} />}
+      {rub === 'inscrits' && prov && <DerniersInscrits report={prov.report} />}
+      {rub === 'liens' && prov && <OutilsLiens links={prov.report.links} />}
+      {rub === 'groupes' && groupes && <div className="tf-outil"><GroupesTab stats={groupes} /></div>}
+      {rub === 'messages' && prov && (
+        <div className="tf-outil"><MessagesPrivesTab periodLabel="30 derniers jours"
+          stats={prov.report.links.filter(l => isPrivateChannel(l.channel)).map(l => ({ code: l.code, clicks: l.clicks, clicksTotal: l.clicksTotal, visitors: l.visitors, signups: l.signups.map(s => ({ id: s.id, name: s.name })) }))} /></div>
+      )}
+      {rub === 'newsletter' && lettre && <div className="tf-outil"><NewsletterTab data={lettre} edition={edition} periode={duree} /></div>}
+    </Cadre>
   )
 }

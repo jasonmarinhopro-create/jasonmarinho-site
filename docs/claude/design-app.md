@@ -81,6 +81,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | **Outils** (accueil des outils) | Fait le 25/12/2026 (même note) : la question d'abord, la réponse tout de suite. Reste : l'intérieur des simulateurs, calculateurs et affiches |
 | **Mon achat** (`/dashboard/investir`) | Fait le 25/12/2026 (`espace-hote.md`, « Espace investisseur ») : 4 onglets, carte verte = verdict du bien. Estimer un bien, Comparer les villes et Rentabilité & fiscalité refaites dans le même style |
 | **Partenaires & outils** (`/dashboard/entre-hotes/ecosysteme`) | Fait le 25/12/2026 (`espace-hote.md`, « Partenaires & outils, un seul conseil ») : carte verte des besoins, question et conseil côte à côte (styles `pt-`), bas replié |
+| **Trafic & SEO (admin)** : `visibilite`, `provenance`, `indexation` | Fait le 27/12/2026 (`visibilite-acquisition.md`, « Trafic & SEO : ça monte, ça descend ») : un menu de rubriques à gauche (bouton en haut sur téléphone), quatre chiffres, deux listes, des conseils (classes `tf-` dans `admin/_trafic/trafic-css.ts`). Jason a refusé les courbes et les versions trop vides |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
 **Formations, relevé du 22/12/2026, avant la refonte du 23/12** : la carte verte existe déjà, mais le reste a l'ancien style : titres en majuscules espacées, cartes de formation toutes identiques, grands vides à droite et sous une carte seule, couvertures en formes géométriques (dont un vert olive) qui ne disent rien du sujet.

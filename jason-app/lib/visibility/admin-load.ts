@@ -6,8 +6,8 @@ import 'server-only'
 import { getServiceClient } from '@/lib/supabase/service'
 import { safeGsc } from '@/lib/google/search-analytics'
 import { loadVisits, loadGscQueryPages, loadGscDaily, loadGscPages } from './load'
-import { periodRange, GSC_LAG_DAYS, type PeriodKey, type VisitRow } from './rules'
-import type { VisTab } from './admin-rules'
+import { type Period, type VisitRow } from './rules'
+import { debutJourParis, finJourParis } from './semaines'
 import { buildVisibility, type ProRow, type VisibilityData } from './admin-build'
 import { getAffilaeOverview } from '@/lib/affiliation/affilae'
 import { getPartnerStackOverview } from '@/lib/affiliation/partnerstack'
@@ -43,7 +43,7 @@ async function loadDemandes(start: string, end: string): Promise<Map<string, num
   const out = new Map<string, number>()
   const read = async (table: string, col: string) => {
     const { data, error } = await db.from(table).select(col)
-      .gte('created_at', `${start}T00:00:00+02:00`).lte('created_at', `${end}T23:59:59+02:00`).limit(5000)
+      .gte('created_at', debutJourParis(start)).lte('created_at', finJourParis(end)).limit(5000)
     if (error) return
     for (const r of (data ?? []) as unknown as Array<Record<string, string>>) out.set(r[col], (out.get(r[col]) ?? 0) + 1)
   }
@@ -57,7 +57,7 @@ async function loadAffiliateClicks(start: string, end: string): Promise<ClickRow
   const out: ClickRow[] = []
   for (let from = 0; from < 20_000; from += 1000) {
     const { data, error } = await db.from('affiliate_clicks').select('session_id, path, partner, created_at')
-      .gte('created_at', `${start}T00:00:00+02:00`).lte('created_at', `${end}T23:59:59+02:00`)
+      .gte('created_at', debutJourParis(start)).lte('created_at', finJourParis(end))
       .order('created_at', { ascending: true }).range(from, from + 999)
     if (error) throw new Error(error.message)
     out.push(...((data ?? []) as ClickRow[]))
@@ -73,12 +73,12 @@ async function loadAffiliateClicks(start: string, end: string): Promise<ClickRow
 const SOURCES_TTL_MS = 5 * 60_000
 const sourcesMemo = new Map<string, { at: number; p: ReturnType<typeof loadSourcesFresh> }>()
 
-function loadSources(periodKey: PeriodKey, today: string) {
-  const key = `${periodKey}:${today}`
+export function loadSources(period: Period) {
+  const key = `${period.start}:${period.end}`
   const hit = sourcesMemo.get(key)
   if (hit && Date.now() - hit.at < SOURCES_TTL_MS) return hit.p
   for (const [k, v] of Array.from(sourcesMemo.entries())) if (Date.now() - v.at >= SOURCES_TTL_MS) sourcesMemo.delete(k)
-  const p = loadSourcesFresh(periodKey, today)
+  const p = loadSourcesFresh(period)
   sourcesMemo.set(key, { at: Date.now(), p })
   p.then(r => {
     const failed = !r.qp.ok || !r.daily.ok || !r.truth.ok || !r.visitsRes.ok || !r.prosRes.ok || !r.affClicksRes.ok
@@ -87,9 +87,9 @@ function loadSources(periodKey: PeriodKey, today: string) {
   return p
 }
 
-async function loadSourcesFresh(periodKey: PeriodKey, today: string) {
-  const gscPeriod = periodRange(periodKey, today, GSC_LAG_DAYS)
-  const visitPeriod = periodRange(periodKey, today, 0)
+// Semaines complètes (26/12/2026) : Google et nos visites sur les mêmes jours
+async function loadSourcesFresh(period: Period) {
+  const gscPeriod = period, visitPeriod = period
   const [qp, daily, truth, visitsRes, prevVisitsRes, prosRes, demandes, affClicksRes] = await Promise.all([
     safeGsc(() => loadGscQueryPages(gscPeriod)),
     safeGsc(() => loadGscDaily(gscPeriod)),
@@ -104,12 +104,12 @@ async function loadSourcesFresh(periodKey: PeriodKey, today: string) {
   return { gscPeriod, visitPeriod, qp, daily, truth, visitsRes, prevVisitsRes, prosRes, demandes, affClicksRes }
 }
 
-export async function loadVisibility(periodKey: PeriodKey, tab: VisTab, today: string): Promise<VisibilityData> {
+/** Détail de la rubrique Partenaires : ventes Affilae et PartnerStack comprises (appels externes) */
+export async function loadPartenaires(period: Period): Promise<VisibilityData> {
   const [src, affilae, partnerstack] = await Promise.all([
-    loadSources(periodKey, today),
-    // Affilae et PartnerStack (appels externes, parfois lents) : seulement pour l'onglet Partenaires
-    tab === 'partenaires' ? getAffilaeOverview().catch(() => null) : Promise.resolve(null),
-    tab === 'partenaires' ? getPartnerStackOverview().catch(() => null) : Promise.resolve(null),
+    loadSources(period),
+    getAffilaeOverview().catch(() => null),
+    getPartnerStackOverview().catch(() => null),
   ])
-  return buildVisibility({ periodKey, tab, ...src, affilae, partnerstack })
+  return buildVisibility({ periodKey: period.key, tab: 'partenaires', ...src, affilae, partnerstack })
 }
