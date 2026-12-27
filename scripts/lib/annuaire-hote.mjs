@@ -458,7 +458,7 @@ const VC_CSS = '.vc-head{display:flex;align-items:flex-end;justify-content:space
   + '.villes-chips a.has{background:rgba(0,76,63,.08);color:var(--g);font-weight:600;border-color:rgba(0,76,63,.18)}.villes-chips a span{font-size:11px;font-weight:600;opacity:.8}'
   + '@media(max-width:640px){.vz-row{grid-template-columns:1fr;gap:10px}.vz-t{padding-top:0}.vc-arrows{display:none}.vc-card{flex-basis:62vw;max-width:240px}}'
 
-const VC_JS = '(function(){var s=document.getElementById("villes");if(!s)return;var t=s.querySelector(".vc-track"),b=s.querySelectorAll(".vc-btn");'
+const VC_JS = '(function(){var s=document.getElementById("villes");if(!s)return;var t=s.querySelector(".vc-track"),b=s.querySelectorAll(".vc-btn");if(!t)return;'
   + 'function u(){b[0].disabled=t.scrollLeft<4;b[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}'
   + 'b.forEach(function(x){x.addEventListener("click",function(){t.scrollBy({left:+x.dataset.d*t.clientWidth*.85,behavior:"smooth"})})});'
   + 't.addEventListener("scroll",u,{passive:true});u();'
