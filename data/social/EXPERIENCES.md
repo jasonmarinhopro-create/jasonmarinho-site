@@ -18,6 +18,9 @@ Garder les 12 dernières semaines, 80 lignes au plus.
   5 dépassent 25 personnes ; abandonné si la moyenne reste sous 15.
 - Attention : 9 Reels seulement, et la portée baisse aussi de novembre à
   décembre. C'est une piste sérieuse, pas une preuve.
+- Avant le départ (relevé du 26/12) : Reel hôtels du 20/12, 67 personnes à J+6 ;
+  Reel ménage du 23/12, 3 personnes à J+3 seulement. Le second ne va pas dans le
+  sens de la piste : à relire à J+7.
 - Verdict : rapport du 24/01/2027.
 
 ## Constats de départ (24/12/2026)
@@ -44,6 +47,14 @@ Garder les 12 dernières semaines, 80 lignes au plus.
   officielle : digitalfaisalc.com/how-to-grow-on-instagram-with-0-followers-in-2026
 - Contenu fait pour être envoyé à quelqu'un : les envois compteraient le plus
   pour toucher des non-abonnés (zoomsphere.com/blog/instagram-algorithm-2026-what-actually-gets-reach).
+
+- Lu le 27/12 (résumés de recherche) : sous 10 000 abonnés, portée médiane par
+  abonné de 4,9 % pour un Reel, 3,5 % image, 2,6 % carrousel
+  (fanpagekarma.com/insights/instagram-format-reach). Essai possible après
+  l'expérience 1 : remplacer un carrousel par une photo chaque semaine.
+- Lu le 27/12 : Instagram montre d'abord un contenu à un petit groupe de
+  non-abonnés et favorise l'original
+  (creators.instagram.com/blog/recommendations-and-originality).
 
 ## Verdicts
 
