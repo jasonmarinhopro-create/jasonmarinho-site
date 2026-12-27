@@ -32,6 +32,8 @@ export const COMMUNES = {
   quimper: ['Quimper|29', 'QUIMPER'], nancy: ['Nancy|54', 'NANCY'], troyes: ['Troyes|10', 'TROYES'], bastia: ['Bastia|2B', 'BASTIA'],
   'clermont-ferrand': ['Clermont|63', 'CLERMONT FERRAND CLT FD'], poitiers: ['Poitiers|86', 'POITIERS'], roanne: ['Roanne|42', 'ROANNE'],
   'les-sables-d-olonne': ['Les Sables|85', "LES SABLES-D'OLONNE"],
+  besancon: ['Besancon|25', 'BESANCON'], toulon: ['Toulon|83', 'TOULON'], 'saint-etienne': ['Saint-Etienne|42', 'SAINT-ETIENNE'],
+  mulhouse: ['Mulhouse|68', 'MULHOUSE'], narbonne: ['Narbonne|11', 'NARBONNE'],
   // Versailles et Meaux : absentes ou incomplètes dans la base (taxes
   // d'Île-de-France manquantes) : grilles lues sur taxesejour.impots.gouv.fr
   // (GRILLES_IMPOTS, plus bas).

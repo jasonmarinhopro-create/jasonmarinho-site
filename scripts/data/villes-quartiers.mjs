@@ -268,6 +268,56 @@ export const QUARTIERS = {
     photo: "À Meaux, la cathédrale et la cité épiscopale font les plus belles couvertures. Pour une maison familiale, le jardin, les couchages et la route vers Disneyland Paris se mettent en avant.",
     menage: "À Meaux, les familles de Disneyland Paris remplissent les vacances scolaires et les week-ends, la clientèle pro la semaine. Les maisons de périphérie demandent plus de linge et l'entretien des extérieurs.",
   },
+  besancon: {
+    quartiers: [
+      ['La Boucle', "Le centre ancien, entouré par le Doubs : immeubles de pierre, cours et escaliers, au pied de la citadelle."],
+      ['Battant', "Ancien quartier des vignerons, sur l'autre rive : rues en pente, petits immeubles, ambiance de quartier."],
+      ['Les Chaprais', "Quartier résidentiel proche de la gare Viotte : appartements pour les voyageurs qui viennent en train."],
+      ['Planoise et Témis', "À l'ouest, près du CHU et du pôle d'entreprises : une clientèle de soignants, d'étudiants et de salariés en mission."],
+    ],
+    photo: "À Besançon, la citadelle, les quais du Doubs et la pierre bleutée des façades font la couverture. Dans la Boucle, une cour ou un escalier ancien mérite sa photo.",
+    menage: "À Besançon, la Boucle compte beaucoup d'immeubles anciens sans ascenseur et des rues étroites : l'accès et le portage du linge se prévoient avant d'accepter le logement.",
+  },
+  toulon: {
+    quartiers: [
+      ['Le Mourillon', "Quartier de bord de mer, avec ses plages et ses restaurants : le plus demandé pour les vacances."],
+      ['Le centre ancien et le port', "Ruelles, places et marché du cours Lafayette, près des bateaux pour les îles et la Corse."],
+      ['La Haute Ville', "Immeubles du XIXe siècle autour de l'opéra et de la gare : grands appartements avec moulures."],
+      ['Cap Brun', "Secteur résidentiel à l'est du Mourillon : villas, jardins et criques."],
+    ],
+    photo: "À Toulon, la rade et le mont Faron font la couverture. Au Mourillon, la distance à la plage se met en légende ; près du port, celle de l'embarquement pour la Corse.",
+    menage: "À Toulon, les voyageurs qui prennent le ferry arrivent ou partent à des heures décalées, et le sable du Mourillon s'invite dans les logements l'été. Deux points à voir avec l'équipe avant la saison.",
+  },
+  'saint-etienne': {
+    quartiers: [
+      ['Jean-Jaurès et le centre', "Autour des places Jean-Jaurès et de l'Hôtel-de-Ville : immeubles anciens, commerces et tramway."],
+      ['Manufacture et Cité du design', "L'ancienne manufacture d'armes devenue quartier créatif, au cœur de la Biennale du design."],
+      ['Châteaucreux', "Le quartier d'affaires autour de la gare : pratique pour les séjours professionnels."],
+      ['Bergson et Geoffroy-Guichard', "Au nord, près du stade : des logements recherchés les jours de match."],
+    ],
+    photo: "À Saint-Étienne, le design est un vrai atout : un meuble chiné, un mur de couleur, un ancien atelier attirent l'œil. Près de la gare ou du stade, la distance à pied se met en légende.",
+    menage: "À Saint-Étienne, la clientèle pro remplit la semaine et les matchs le week-end. Un logement peut enchaîner un départ le vendredi matin et une arrivée le soir même.",
+  },
+  mulhouse: {
+    quartiers: [
+      ['La place de la Réunion et le centre', "Le cœur historique, piéton, avec ses façades peintes et le marché de Noël."],
+      ['Le Nouveau Bassin et la gare', "Entre la gare et le canal : pratique pour le train, le tramway et les séjours professionnels."],
+      ['Le Rebberg', "Sur la colline, quartier de villas et de jardins, près du parc zoologique et botanique."],
+      ['Dornach', "À l'ouest, ancien village rattaché à la ville, proche des musées et de l'autoroute."],
+    ],
+    photo: "À Mulhouse, les façades colorées de la place de la Réunion font la couverture. Pour les voyageurs de l'EuroAirport et des entreprises, montre le parking, le bureau et le lit prêt.",
+    menage: "À Mulhouse, la clientèle de l'EuroAirport arrive tard et repart tôt, et le marché de Noël remplit le centre piéton pendant plus d'un mois. L'accès des véhicules se vérifie avant.",
+  },
+  narbonne: {
+    quartiers: [
+      ['Le centre et la Robine', "Autour de la cathédrale, des Halles et du canal de la Robine : appartements anciens et maisons de ville."],
+      ['Bourg', "Sur l'autre rive du canal, près des Halles : ruelles et immeubles anciens rénovés."],
+      ['Narbonne-Plage', "La station balnéaire de la commune : appartements et petites maisons pour les vacances d'été."],
+      ['Le massif de la Clape', "Entre la ville et la mer, des domaines viticoles et des maisons au calme."],
+    ],
+    photo: "À Narbonne, le canal de la Robine et la cathédrale font la couverture en ville. À Narbonne-Plage, commence par la terrasse et indique la distance à la mer en légende.",
+    menage: "À Narbonne, la ville et la plage n'ont pas le même rythme : courts séjours toute l'année d'un côté, semaines d'été avec sable et linge de plage de l'autre. Précise le secteur quand tu cherches une équipe.",
+  },
   amiens: {
     quartiers: [
       ['Saint-Leu', "Ancien quartier des teinturiers au bord de la Somme : maisons colorées, canaux, ambiance vivante."],

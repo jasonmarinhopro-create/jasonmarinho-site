@@ -1402,6 +1402,190 @@ export const VILLES_LOCAL = {
     ],
   },
 
+  besancon: {
+    ...ville({
+      ville: 'Besançon',
+      usage: "<strong>Résidence secondaire ou logement dédié : déclaration en mairie</strong> avant de louer, avec la démarche en ligne du Grand Besançon. Demandez en mairie si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      pics: [
+        "Septembre : festival international de musique (du 11 au 20 septembre en 2026)",
+        "De fin novembre au 24 décembre : marché de Noël, promenade Granvelle (du 27 novembre au 24 décembre en 2026)",
+        "Printemps et été : la citadelle de Vauban, classée à l'UNESCO, et les séjours à vélo le long du Doubs",
+        "Toute l'année : déplacements professionnels, université et CHU, une demande régulière en semaine",
+      ],
+      menage: [
+        "<strong>Centre ancien :</strong> dans la Boucle, beaucoup d'immeubles sans ascenseur. Comptez le temps du portage du linge dans le tarif.",
+        "<strong>Clientèle pro en semaine :</strong> séjours courts du lundi au vendredi, rotations tôt le matin ou en fin de journée.",
+        "<strong>Voyageurs à vélo :</strong> prévoyez un coin pour les vélos et les chaussures mouillées, l'entrée se salit vite.",
+      ],
+      photo: [
+        "<strong>Ce qui fait cliquer :</strong> une vue sur la citadelle, les quais du Doubs, une façade ou un escalier en pierre.",
+        "<strong>Clientèle pro :</strong> un bureau bien éclairé, le Wi-Fi et la distance à la gare ou au CHU en légende.",
+        "<strong>Timing :</strong> faites les photos en été, quand les collines sont vertes, pour être prêt avant le festival de septembre et Noël.",
+      ],
+      sources: [
+        { label: 'Grand Besançon : déclarer en mairie un meublé de tourisme', url: 'https://www.grandbesancon.fr/demarche-administrative/declarer-en-mairie-un-meuble-de-tourisme/' },
+      ],
+      evSources: [
+        { label: 'Festival international de musique de Besançon 2026 : dates', url: 'https://onivapp.com/blog/festival-musique-besancon' },
+        { label: 'Marchés de Noël à Besançon 2026', url: 'https://www.evous.fr/besancon/noel/marches-noel-besancon/' },
+      ],
+    }),
+    verifie: 'décembre 2026',
+    marche: {
+      releve: 'décembre 2026',
+      sources: [
+        { label: 'AirDNA : marché de la location courte durée à Besançon (annonces, occupation, prix moyen)', url: 'https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/besancon/overview' },
+      ],
+    },
+  },
+
+  toulon: {
+    ...ville({
+      ville: 'Toulon',
+      usage: "<strong>Résidence secondaire ou logement dédié : déclaration préalable obligatoire</strong>, en ligne sur declaloc.fr d'après la Ville de Toulon. Demandez en mairie si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      pics: [
+        "Juillet et août : plages du Mourillon et départs en ferry pour la Corse",
+        "Juillet : Le Son by Toulon, une série de concerts (prochaine édition annoncée en juillet 2027)",
+        "De fin novembre à début janvier : marché de Noël (du 27 novembre 2026 au 3 janvier 2027)",
+        "Toute l'année : la base navale et les entreprises, une demande régulière en semaine",
+      ],
+      menage: [
+        "<strong>Sable et sel :</strong> au Mourillon, l'été, prévoyez l'aspirateur à chaque rotation et le rinçage de la terrasse.",
+        "<strong>Ferries pour la Corse :</strong> des arrivées tardives et des départs très tôt, souvent pour une seule nuit. Une boîte à clés et des créneaux souples évitent les trous.",
+        "<strong>Clientèle pro hors saison :</strong> des séjours réguliers en semaine, l'occasion de proposer un contrat à l'année.",
+      ],
+      photo: [
+        "<strong>Ce qui fait cliquer :</strong> la vue sur la rade ou sur le mont Faron, la terrasse, la lumière du Sud.",
+        "<strong>Lumière forte :</strong> l'été, shootez tôt le matin ou en fin de journée pour garder la vue visible derrière les fenêtres.",
+        "<strong>Accès :</strong> distance à la plage, au port et à la gare en légende de la photo de couverture.",
+      ],
+      sources: [
+        { label: 'Ville de Toulon : déclaration des meublés de tourisme et chambres d’hôtes', url: 'https://demarches.toulon.fr/infos_demarches/declarations-de-meubles-de-tourisme-et-chambres-dhotes-en-ligne/' },
+        { label: 'Métropole Toulon Provence Méditerranée : déclarer votre activité de location', url: 'https://metropoletpm.fr/demarches/declarer-votre-activite-de-location-de-meubles-de-tourisme-et-chambres-dhotes' },
+      ],
+      evSources: [
+        { label: 'Marché de Noël de Toulon 2026 : dates', url: 'https://onivapp.com/blog/marche-de-noel-toulon-2026' },
+        { label: 'Le Son by Toulon', url: 'https://www.jds.fr/toulon/manifestations/festival/le-son-by-toulon-1489088_A' },
+      ],
+    }),
+    verifie: 'décembre 2026',
+    marche: {
+      releve: 'décembre 2026',
+      sources: [
+        { label: 'AirDNA : marché de la location courte durée à Toulon (annonces, occupation, prix moyen)', url: 'https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/toulon/overview' },
+      ],
+    },
+  },
+
+  'saint-etienne': {
+    ...ville({
+      ville: 'Saint-Étienne',
+      usage: "<strong>Résidence secondaire ou logement dédié : déclaration préalable</strong> auprès de la Ville avant toute mise en location. Demandez en mairie si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      pics: [
+        "Printemps 2027 : Biennale internationale design (du 26 avril au 30 mai 2027, dates à confirmer)",
+        "D'août à mai : les matchs au stade Geoffroy-Guichard, avec des nuits demandées les veilles et soirs de match",
+        "Toute l'année : déplacements professionnels, université et CHU, une demande régulière en semaine",
+        "Aux beaux jours : le parc naturel régional du Pilat, aux portes de la ville",
+      ],
+      menage: [
+        "<strong>Semaine pro, week-end de match :</strong> les départs du vendredi matin et les arrivées du soir se suivent. Réservez vos créneaux d'après le calendrier du stade.",
+        "<strong>Petits prix, petits budgets :</strong> le prix moyen de la nuit est bas, le tarif du ménage pèse lourd. Proposez un forfait clair par type de logement.",
+        "<strong>Biennale du design :</strong> cinq semaines de demande plus forte au printemps des années impaires, à préparer dès le début de l'année.",
+      ],
+      photo: [
+        "<strong>Ce qui fait cliquer :</strong> une touche design, un ancien atelier, un balcon sur une place arborée.",
+        "<strong>Clientèle pro :</strong> un bureau, le Wi-Fi et le parking dans les légendes, avec la distance à la gare de Châteaucreux.",
+        "<strong>Timing :</strong> refaites vos photos avant avril 2027 pour être prêt pour la Biennale.",
+      ],
+      sources: [
+        { label: 'Saint-Étienne Métropole : déclarer un meublé de tourisme et la taxe de séjour', url: 'https://stetiennemetropole.taxesejour.fr/portail/homepage-declaloc' },
+        { label: 'Ville de Saint-Étienne : gestion touristique', url: 'https://www.saint-etienne.fr/gestion-touristique' },
+      ],
+      evSources: [
+        { label: 'France.fr : Biennale internationale design Saint-Étienne 2027', url: 'https://www.france.fr/fr/evenement/biennale-design-saint-etienne/' },
+      ],
+    }),
+    verifie: 'décembre 2026',
+    marche: {
+      releve: 'décembre 2026',
+      sources: [
+        { label: 'AirDNA : marché de la location courte durée à Saint-Étienne (annonces, occupation, prix moyen)', url: 'https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/saint-etienne/overview' },
+      ],
+    },
+  },
+
+  mulhouse: {
+    ...ville({
+      ville: 'Mulhouse',
+      usage: "<strong>Résidence secondaire ou logement dédié : déclaration en mairie</strong> avant de louer, en ligne sur Service-Public ou avec le formulaire Cerfa 14004*04. Demandez en mairie si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      pics: [
+        "De fin novembre à fin décembre : marché de Noël, place de la Réunion (du 20 novembre au 27 décembre en 2026)",
+        "Vacances scolaires : la Cité de l'Automobile, la Cité du Train et le parc zoologique, une clientèle de familles",
+        "Toute l'année : l'EuroAirport et les entreprises de la région de Bâle, des séjours courts en semaine",
+      ],
+      menage: [
+        "<strong>Voyageurs de l'EuroAirport :</strong> des nuits uniques, des arrivées tardives, des départs avant l'aube. Des ménages fréquents et rapides.",
+        "<strong>Marché de Noël :</strong> plus d'un mois de forte demande et un centre piéton. Calez vos créneaux dès octobre.",
+        "<strong>Clientèle pro :</strong> des séjours d'une à deux semaines, avec un ménage au milieu du séjour à proposer.",
+      ],
+      photo: [
+        "<strong>Ce qui fait cliquer :</strong> une vue sur la place de la Réunion, une façade colorée, des poutres apparentes.",
+        "<strong>Clientèle de passage :</strong> montrez le parking, le bureau et la literie, avec la distance à la gare et à l'aéroport en légende.",
+        "<strong>Timing :</strong> faites les photos avant novembre pour que l'annonce soit prête pour le marché de Noël.",
+      ],
+      sources: [
+        { label: 'Ville de Mulhouse : meublé de tourisme', url: 'https://www.mulhouse.fr/mes-demarches/proprietaire-locataire/meuble-de-tourisme/' },
+      ],
+      evSources: [
+        { label: 'Marché de Noël de Mulhouse 2026 : dates', url: 'https://onivapp.com/blog/marche-de-noel-mulhouse-2026' },
+      ],
+    }),
+    verifie: 'décembre 2026',
+    marche: {
+      releve: 'décembre 2026',
+      sources: [
+        { label: 'AirDNA : marché de la location courte durée à Mulhouse (annonces, occupation, prix moyen)', url: 'https://www.airdna.co/vacation-rental-data/app/fr/grand-est/mulhouse/overview' },
+      ],
+    },
+  },
+
+  narbonne: {
+    ...ville({
+      ville: 'Narbonne',
+      usage: "<strong>Résidence secondaire ou logement dédié : déclaration en mairie</strong> avant toute mise en location, avec le formulaire de la Ville de Narbonne. Demandez en mairie si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      pics: [
+        "De juin à septembre : Narbonne-Plage et les plages de l'Aude, la haute saison",
+        "Août : Barques en scène, concerts au bord du canal de la Robine (du 20 au 22 août en 2026)",
+        "Printemps et automne : les Halles, les domaines viticoles de la Clape et l'abbaye de Fontfroide",
+        "Toute l'année : le musée Narbo Via et la cathédrale Saint-Just, des séjours courts en ville",
+      ],
+      menage: [
+        "<strong>Deux marchés en un :</strong> la ville tourne toute l'année en courts séjours, Narbonne-Plage à la semaine l'été. Un planning par secteur évite les allers-retours.",
+        "<strong>Samedis d'août :</strong> à la plage, les départs et les arrivées tombent le même jour. Réservez votre équipe avant l'été.",
+        "<strong>Vent et sable :</strong> terrasses, rebords et baies vitrées à inclure dans la prestation.",
+      ],
+      photo: [
+        "<strong>Ce qui fait cliquer :</strong> le canal de la Robine et la cathédrale en ville, la terrasse et la mer à Narbonne-Plage.",
+        "<strong>Le vent :</strong> choisissez une journée calme pour les extérieurs, parasols et voilages compris.",
+        "<strong>Timing :</strong> faites les photos au printemps, avant la saison et avant que les plages se remplissent.",
+      ],
+      sources: [
+        { label: 'Ville de Narbonne : déclaration de meublé de tourisme (formulaire)', url: 'https://narbonne.fr/sites/default/files/declartion_meuble_np_-_v3.pdf' },
+        { label: 'Ville de Narbonne : taxe de séjour', url: 'https://www.narbonne.fr/taxe-sejour' },
+      ],
+      evSources: [
+        { label: 'Agenda de Narbonne : Barques en scène 2026', url: 'https://www.fest.fr/agenda/aude/narbonne' },
+      ],
+    }),
+    verifie: 'décembre 2026',
+    marche: {
+      releve: 'décembre 2026',
+      sources: [
+        { label: 'AirDNA : marché de la location courte durée à Narbonne (annonces, occupation, prix moyen)', url: 'https://www.airdna.co/vacation-rental-data/app/fr/occitania/narbonne/overview' },
+      ],
+    },
+  },
+
   amiens: {
     ...ville({
       ville: 'Amiens',

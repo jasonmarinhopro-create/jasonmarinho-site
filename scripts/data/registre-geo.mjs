@@ -100,6 +100,12 @@ export const VILLES = [
   { slug: 'troyes', nom: 'Troyes', insee: '10387', pages: LES_4 },
   { slug: 'vannes', nom: 'Vannes', insee: '56260', pages: LES_4 },
   { slug: 'versailles', nom: 'Versailles', insee: '78646', pages: LES_4 },
+  // 28/12/2026, demandées par Jason (réserve de pros sans page)
+  { slug: 'besancon', nom: 'Besançon', insee: '25056', pages: LES_4 },
+  { slug: 'mulhouse', nom: 'Mulhouse', insee: '68224', pages: LES_4 },
+  { slug: 'narbonne', nom: 'Narbonne', insee: '11262', pages: LES_4 },
+  { slug: 'saint-etienne', nom: 'Saint-Étienne', insee: '42218', pages: LES_4 },
+  { slug: 'toulon', nom: 'Toulon', insee: '83137', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: [], revenus: 'cassis' },
