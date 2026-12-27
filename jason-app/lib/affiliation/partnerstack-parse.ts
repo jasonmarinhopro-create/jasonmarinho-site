@@ -6,7 +6,7 @@
 // d'une récompense n'a pas encore été vue (aucune vente) : lecture tolérante,
 // montants en centimes. Les clients renvoient une adresse e-mail : on ne
 // garde que leur nombre, jamais une donnée personnelle.
-import type { ConversionStatus } from './affilae-parse'
+import { gagnesParMois, type ConversionStatus } from './affilae-parse'
 
 type Obj = Record<string, unknown>
 
@@ -25,6 +25,8 @@ export interface PartnerStackSummary {
   programs: PartnerStackProgramRow[]
   totals: { rewards: number; commissionCents: number; byStatus: Record<ConversionStatus, number>; customers: number }
   recent: Array<{ date: string | null; program: string; commissionCents: number; status: ConversionStatus; label: string | null }>
+  /** Récompenses validées ou payées, par mois « AAAA-MM » (page Ventes) */
+  gagneParMois: Record<string, number>
 }
 
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -141,6 +143,7 @@ export function summarizePartnerStack(input: { rewards: unknown[]; customers: un
     for (const k of Object.keys(totals.byStatus) as ConversionStatus[]) totals.byStatus[k] += p.byStatus[k]
   }
   const currency = [...currencies.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'EUR'
+  const gagneParMois = gagnesParMois(recent)
   recent.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
-  return { currency, programs: list, totals, recent: recent.slice(0, 10) }
+  return { currency, programs: list, totals, recent: recent.slice(0, 10), gagneParMois }
 }

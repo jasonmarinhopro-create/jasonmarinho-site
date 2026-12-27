@@ -60,7 +60,7 @@ const load = unstable_cache(async (): Promise<PartnerStackOverview> => {
   try { customers = await all('/customers', key, 'clients') } catch { missing.push('clients') }
   if (missing.length) throw Object.assign(new Error('partiel'), { partial: { rewards, customers, missing } })
   return { state: 'ok', summary: summarizePartnerStack({ rewards, customers }), fetchedAt: new Date().toISOString(), missing: [] }
-}, ['partnerstack-overview-v1'], { revalidate: 600, tags: ['partnerstack'] })
+}, ['partnerstack-overview-v2'], { revalidate: 600, tags: ['partnerstack'] })
 
 /** Vue d'ensemble PartnerStack, relue au plus toutes les 10 minutes (réussites seulement) */
 export async function getPartnerStackOverview(): Promise<PartnerStackOverview> {

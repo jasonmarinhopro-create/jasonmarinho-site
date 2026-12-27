@@ -36,7 +36,7 @@ const nextConfig = {
     staleTimes: { dynamic: 30 },
     // Prospection (lib/outreach) : SMTP / IMAP de la boîte de Jason, modules
     // Node chargés tels quels côté serveur plutôt qu'empaquetés.
-    serverComponentsExternalPackages: ['nodemailer', 'imapflow', 'web-push', 'undici'],
+    serverComponentsExternalPackages: ['nodemailer', 'imapflow', 'web-push', 'undici', 'unpdf'],
   },
 
   async redirects() {

@@ -12,7 +12,7 @@ const affilae: AffilaeOverview = {
   summary: {
     programs: [{ id: 'p1', name: 'Indy', status: 'actif', trackingId: 1994, clicks: 12, conversions: 2, commissionCents: 2500, byStatus: { en_attente: 1000, validee: 1500, refusee: 0, payee: 0 } }],
     totals: { conversions: 2, commissionCents: 2500, byStatus: { en_attente: 1000, validee: 1500, refusee: 0, payee: 0 }, clicks: 12 },
-    recent: [],
+    recent: [], gagneParMois: {},
   },
 }
 
@@ -139,7 +139,7 @@ describe('ventes PartnerStack (Brevo)', () => {
   it('retrouve Brevo par son nom, ou le seul programme du compte', () => {
     const ok = {
       state: 'ok' as const, fetchedAt: '', missing: [],
-      summary: { currency: 'EUR', programs: [{ name: 'Brevo', rewards: 3, commissionCents: 10500, byStatus: { en_attente: 10000, validee: 500, refusee: 0, payee: 0 }, customers: 2 }], totals: { rewards: 3, commissionCents: 10500, byStatus: { en_attente: 10000, validee: 500, refusee: 0, payee: 0 }, customers: 2 }, recent: [] },
+      summary: { currency: 'EUR', programs: [{ name: 'Brevo', rewards: 3, commissionCents: 10500, byStatus: { en_attente: 10000, validee: 500, refusee: 0, payee: 0 }, customers: 2 }], totals: { rewards: 3, commissionCents: 10500, byStatus: { en_attente: 10000, validee: 500, refusee: 0, payee: 0 }, customers: 2 }, recent: [], gagneParMois: {} },
     }
     expect(partnerInfo('brevo')).toMatchObject({ name: 'Brevo', partnerstack: true, salesWhere: 'PartnerStack' })
     expect(partnerstackSalesFor('Brevo', ok)).toMatchObject({ conversions: 3, commissionCents: 10500 })

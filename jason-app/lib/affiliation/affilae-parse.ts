@@ -33,6 +33,8 @@ export interface AffilaeSummary {
   programs: AffilaeProgramRow[]
   totals: { conversions: number; commissionCents: number; byStatus: Record<ConversionStatus, number>; clicks: number | null }
   recent: Array<{ date: string | null; program: string; commissionCents: number; status: ConversionStatus }>
+  /** Commissions validées ou payées, par mois « AAAA-MM » de la vente (page Ventes) */
+  gagneParMois: Record<string, number>
 }
 
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -98,6 +100,13 @@ function partnershipName(p: Obj): string {
   return t != null ? `Programme n° ${t}` : 'Programme'
 }
 
+/** Une vente sans date est rangée sous « ? » : elle n'est pas perdue */
+export function gagnesParMois(ventes: Array<{ date: string | null; commissionCents: number; status: ConversionStatus }>): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const v of ventes) if (v.status === 'validee' || v.status === 'payee') { const m = v.date?.slice(0, 7) ?? '?'; out[m] = (out[m] ?? 0) + v.commissionCents }
+  return out
+}
+
 export function summarizeAffilae(input: { partnerships: unknown; conversions: unknown; clicks: unknown }): AffilaeSummary {
   const parts = listData(input.partnerships, 'partnerships')
   const convs = listData(input.conversions, 'conversions')
@@ -142,7 +151,8 @@ export function summarizeAffilae(input: { partnerships: unknown; conversions: un
     })
   }
 
+  const gagneParMois = gagnesParMois(recent)
   recent.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
   programs.sort((a, b) => (a.status === 'actif' ? 0 : 1) - (b.status === 'actif' ? 0 : 1) || b.commissionCents - a.commissionCents)
-  return { programs, totals, recent: recent.slice(0, 8) }
+  return { programs, totals, recent: recent.slice(0, 8), gagneParMois }
 }
