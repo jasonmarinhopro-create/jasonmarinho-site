@@ -11,6 +11,7 @@ import { parseProvRub } from '@/lib/visibility/trafic'
 import { parseDuree } from '@/lib/visibility/semaines'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import Cadre, { Alerte } from '../_trafic/Cadre'
+import { cadreDe } from '../_trafic/cadre-data'
 import RubriqueVue from '../_trafic/RubriqueVue'
 import Direct from '../_trafic/Direct'
 import { OutilsLiens, DerniersInscrits } from '../_trafic/Outils'
@@ -44,9 +45,9 @@ export default async function ProvenancePage({ searchParams }: { searchParams: {
   const r = d.rubriques[rub]
 
   return (
-    <Cadre d={d} rub={rub}>
+    <Cadre c={cadreDe(d)} rub={rub}>
       {prov?.missingMigration && <Alerte>La migration 20261010_126_provenance.sql manque : les liens suivis ne peuvent pas être créés.</Alerte>}
-      {r && <RubriqueVue key={`${rub}-${duree}`} r={r} conseil={d.conseils.find(c => c.rub === rub)} />}
+      {r && <RubriqueVue key={`${rub}-${duree}`} r={r} duree={duree} conseil={d.conseils.find(c => c.rub === rub)} />}
       {rub === 'direct' && prov && <Direct t={prov.today} />}
       {rub === 'inscrits' && prov && <DerniersInscrits report={prov.report} />}
       {rub === 'liens' && prov && <OutilsLiens links={prov.report.links} />}

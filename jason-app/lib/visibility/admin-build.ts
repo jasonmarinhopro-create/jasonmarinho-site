@@ -243,6 +243,16 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   })
   const citySlugs = new Set<string>(CITY_PAGE_SLUGS)
+  // Une ville visitée (ou visitée juste avant) compte, même si Google ne l'a pas montrée sur la période
+  if (tab === 'tout') {
+    const vues = new Set(cityPages.map(p => p.path))
+    for (const v of [...(visitsRes.ok ? visitsRes.rows : []), ...(prevVisitsRes.ok ? prevVisitsRes.rows : [])]) {
+      const c = cityOf(v.path)
+      if (!c || !citySlugs.has(c.slug) || vues.has(v.path)) continue
+      vues.add(v.path)
+      cityPages.push({ path: v.path, clicks: 0, impressions: 0, pagePlace: null, delta: null, queries: [] })
+    }
+  }
   const cities = groupCities(cityPages, proItems.filter(p => p.statusLabel !== 'Refusée' && p.statusLabel !== 'Annulée'), {
     visitorsByPath,
     hasAllPages: slug => citySlugs.has(slug),

@@ -61,6 +61,10 @@ export interface Ligne {
   avant: number | null
   /** Place dans Google : plus petit = mieux */
   place?: boolean
+  /** Pages d'une ville, métier par métier (tableau des pages pros) */
+  metiers?: Array<{ cle: string; n: number; pro: boolean; href: string }>
+  /** Clics venus de Google */
+  clics?: number
   /** Poids pour écarter les écarts sans importance (affichages d'une recherche) */
   poids?: number
   tags?: string[]
@@ -80,6 +84,10 @@ export interface Rubrique {
   faits?: Array<{ b: string; t: string }>
   /** Ce qu'affiche le menu : « 262 personnes », avec la flèche */
   menu: { texte: string; gain: number | null }
+  /** Grand chiffre en haut de la rubrique */
+  tete: { n: number; avant: number | null; mot: string }
+  /** Deuxième liste propre à la rubrique (partenaires : pages lues sans clic) */
+  aide?: Ligne[]
   /** Nombre réel de lignes si la liste envoyée est coupée */
   total?: number
 }
@@ -284,13 +292,13 @@ export function buildTrafic(input: TraficInput): TraficData {
     const fr = s?.countries.find(c => c.key === 'FR')
     const mesurees = s?.countries.reduce((t, c) => t + c.count, 0) ?? 0
     R.visiteurs = {
-      key: 'visiteurs', unite: 'visiteurs', lignes,
+      key: 'visiteurs', tete: { n: visiteurs, avant: compare ? visiteursAvant : null, mot: 'personnes venues sur le site' }, unite: 'visiteurs', lignes,
       phrase: visiteurs ? `${pl(visiteurs, 'personne est venue', 'personnes sont venues')}${ecart(g)}. Touche une source pour le détail.` : 'Aucune visite mesurée sur la période.',
       faits: [
         ...(vis.visiteurs?.mobilePct ? [{ b: `${vis.visiteurs.mobilePct} %`, t: 'sur téléphone' }] : []),
         ...(s?.avgSeconds ? [{ b: formatDuration(s.avgSeconds), t: 'par visite' }] : []),
         ...(fr && mesurees >= 10 ? [{ b: `${fr.pct} %`, t: `en France (pays connu pour ${mesurees} visites)` }] : []),
-        ...(input.ecartes ? [{ b: fmtInt(input.ecartes), t: 'passages éclair mis de côté : robots, ou page refermée en moins de 5 secondes' }] : []),
+        ...(input.ecartes ? [{ b: fmtInt(input.ecartes), t: 'passages mis de côté : robots, ou page refermée en moins de 5 secondes' }] : []),
       ],
       menu: { texte: visiteurs ? pl(visiteurs, 'personne') : 'aucune visite', gain: g },
     }
@@ -301,7 +309,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const n = compter(membres, m => canalAcq(m.acquisition)), a = compter(membresAvant, m => canalAcq(m.acquisition))
     const g = membres.length - membresAvant.length
     R.inscrits = {
-      key: 'inscrits', unite: 'inscrits',
+      key: 'inscrits', unite: 'inscrits', tete: { n: membres.length, avant: membresAvant.length, mot: 'nouveaux comptes' },
       lignes: SOURCES.filter(s => (n.get(s.key) ?? 0) + (a.get(s.key) ?? 0) > 0).map((s): Ligne => {
         const l = membres.filter(m => canalAcq(m.acquisition) === s.key)
         const espaces = [...compter(l, m => SPACE_LABEL[m.spaces[0]] ?? null)].map(([k, c]) => `${k} ${c}`).join(', ')
@@ -317,13 +325,13 @@ export function buildTrafic(input: TraficInput): TraficData {
 
   // ── Google : recherches ──
   if (vis.gsc.ok && vis.recherches) {
-    const items = vis.recherches.items.slice(0, 800)
+    const items = vis.recherches.items.slice(0, 400)
     const cl = vis.hero.clicks ?? 0
     R.recherches = {
-      key: 'recherches', unite: 'place',
+      key: 'recherches', tete: { n: vis.recherches.total, avant: null, mot: `recherches où Google te montre, ${pl(cl, 'clic')}` }, unite: 'place',
       lignes: items.map((q): Ligne => ({
         id: q.query, nom: q.query, sous: `${q.mainPath ? nomPage(q.mainPath) : 'Page inconnue'}, montrée ${fmtInt(q.impressions)} fois, ${pl(q.clicks, 'clic')}`,
-        n: q.place, avant: q.prevPlace, place: true, poids: q.brand ? 0 : q.impressions,
+        n: q.place, avant: q.prevPlace, place: true, clics: q.clicks, poids: q.brand ? 0 : q.impressions,
         tags: [...(q.place >= 11 && q.place <= 20 && !q.brand ? ['presque'] : []), ...(q.place <= 10 && !q.brand ? ['premiere'] : []), ...(q.isNew ? ['nouvelle'] : []), ...(q.brand ? ['marque'] : [])],
         liens: q.mainPath ? [{ href: site(q.mainPath), label: 'Ouvrir la page' }] : [],
       })),
@@ -353,6 +361,7 @@ export function buildTrafic(input: TraficInput): TraficData {
       return {
         id: c.slug, nom: c.name, n: gens(input.visites, paths), avant: compare ? gens(input.visitesAvant, paths) : null, poids: c.impressions,
         sous: [pl(c.themes.length, 'page'), prosTxt(pros(c.pros)), d ? pl(d, 'demande') : null, c.best ? `${placeTxt(c.best.place)} dans Google` : null].filter(Boolean).join(', '),
+        metiers: c.themes.map(t => ({ cle: t.label, n: parPage.get(t.path) ?? 0, pro: /photo/i.test(t.label) ? c.pros.photographes > 0 : /m[ée]nage/i.test(t.label) ? c.pros.menage > 0 : /d[ée]pann/i.test(t.label) ? c.pros.depannage > 0 : false, href: site(t.path) })),
         tags: ['ville', ...(pros(c.pros) ? [] : ['sanspro'])],
         faits: c.themes.filter(t => t.visitors || t.impressions).map(t => `${bold(parPage.get(t.path) ?? 0)} sur « ${nomPage(t.path)} », ${vuesTxt(t.impressions)}`),
         recherches: rech(c.themes.flatMap(t => t.queries).sort((x, y) => y.impressions - x.impressions)),
@@ -362,7 +371,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const tous = villesPages.flatMap(x => x.paths)
     const n = gens(input.visites, tous), a = compare ? gens(input.visitesAvant, tous) : null
     R.villes = {
-      key: 'villes', unite: 'visiteurs', lignes: [...lignes, ...(vis.villes.departements ?? []).map(zone).sort(parN), ...(vis.villes.regions ?? []).map(zone).sort(parN)],
+      key: 'villes', tete: { n, avant: a, mot: 'personnes sur tes pages de ville' }, unite: 'visiteurs', lignes: [...lignes, ...(vis.villes.departements ?? []).map(zone).sort(parN), ...(vis.villes.regions ?? []).map(zone).sort(parN)],
       filtres: [{ key: 'ville', label: 'Villes' }, { key: 'sanspro', label: 'Villes sans pro' }, { key: 'departement', label: 'Départements' }, { key: 'region', label: 'Régions' }],
       phrase: `${pl(n, 'personne a ouvert', 'personnes ont ouvert')} une page de ville${ecart(a === null ? null : n - a)}.`,
       total: lignes.length, filtreDefaut: 'ville',
@@ -386,7 +395,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const paths = lignes.map(l => l.id)
     const n = gens(input.visites, paths), a = compare ? gens(input.visitesAvant, paths) : null
     R.pagespros = {
-      key: 'pagespros', unite: 'visiteurs', lignes,
+      key: 'pagespros', tete: { n, avant: a, mot: 'personnes sur ces pages' }, unite: 'visiteurs', lignes,
       filtres: [...metiers.map(([key, label]) => ({ key, label })), { key: 'sanspro', label: 'Sans pro : où recruter' }],
       phrase: `Tes pages « ménage », « photographe » et « dépannage », ville par ville : ${pl(n, 'visiteur')}${ecart(a === null ? null : n - a)}.`,
       menu: { texte: n ? pl(n, 'personne') : 'aucune visite', gain: a === null ? null : n - a },
@@ -410,7 +419,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const paths = vis.fiches.items.map(chemin).filter((x): x is string => !!x)
     const n = gens(input.visites, paths), a = compare ? gens(input.visitesAvant, paths) : null
     R.fiches = {
-      key: 'fiches', unite: 'visiteurs', lignes,
+      key: 'fiches', tete: { n, avant: a, mot: `personnes sur tes ${lignes.length} fiches payées` }, unite: 'visiteurs', lignes,
       filtres: [{ key: 'photographe', label: 'Photographes' }, { key: 'menage', label: 'Ménage' }, { key: 'depannage', label: 'Dépannage' }, { key: 'fondateur', label: 'Fondateurs' }, { key: 'jamais', label: 'Jamais montrées par Google' }, { key: 'horsligne', label: 'Pas en ligne' }],
       phrase: `${pl(lignes.length, 'fiche payée', 'fiches payées')}. ${pl(n, 'personne a ouvert', 'personnes ont ouvert')} l’une d’elles${ecart(a === null ? null : n - a)}.`,
       menu: { texte: n ? pl(n, 'personne') : 'aucune visite', gain: a === null ? null : n - a },
@@ -428,7 +437,7 @@ export function buildTrafic(input: TraficInput): TraficData {
       const tag = k === 'blog' ? 'article' : k === 'simulateur' ? 'outil' : k === 'partenaire' || k === 'comparatif' ? 'partenaire' : 'autre'
       const pc = partenaire.get(path) ?? 0
       return {
-        id: path, nom: nomPage(path), n: parPage.get(path) ?? 0, avant: avantPage(path), poids: p?.impressions ?? 0,
+        id: path, nom: nomPage(path), n: parPage.get(path) ?? 0, avant: avantPage(path), poids: p?.impressions ?? 0, clics: p?.clicks ?? 0,
         sous: [FAMILLE_UNE[k], vuesTxt(p?.impressions ?? 0), placeTxt(p?.main?.place ?? p?.pagePlace)].filter(Boolean).join(', '),
         tags: [tag], faits: [`${bold(p?.clicks ?? 0)} ${(p?.clicks ?? 0) > 1 ? 'clics' : 'clic'} depuis Google`, ...(pc ? [`${bold(pc)} ${pc > 1 ? 'clics' : 'clic'} vers un partenaire`] : [])],
         recherches: rech(p?.queries ?? []), liens: [{ href: site(path), label: 'Ouvrir la page' }],
@@ -437,7 +446,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const paths = lignes.map(l => l.id)
     const n = gens(input.visites, paths), a = compare ? gens(input.visitesAvant, paths) : null
     R.pages = {
-      key: 'pages', unite: 'visiteurs', lignes: lignes.slice(0, 600), total: lignes.length,
+      key: 'pages', tete: { n, avant: a, mot: 'personnes sur tes pages et articles' }, unite: 'visiteurs', lignes: lignes.slice(0, 300), total: lignes.length,
       filtres: [{ key: 'article', label: 'Articles' }, { key: 'outil', label: 'Simulateurs et outils' }, { key: 'partenaire', label: 'Partenaires et comparatifs' }, { key: 'autre', label: 'Autres pages' }],
       phrase: `Tes articles, guides et outils : ${pl(n, 'visiteur')}${ecart(a === null ? null : n - a)}.`,
       menu: { texte: n ? pl(n, 'personne') : 'aucune visite', gain: a === null ? null : n - a },
@@ -455,7 +464,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     }
     const ok = pagesSuivies.filter(p => p.indexee).length
     R.controle = {
-      key: 'controle', unite: 'pages dans Google',
+      key: 'controle', tete: { n: ok, avant: null, mot: `pages dans Google, sur ${fmtInt(pagesSuivies.length)}` }, unite: 'pages dans Google',
       lignes: [...fam].map(([nom, x]): Ligne => ({ id: nom, nom, n: x.ok, avant: null, poids: x.tout, sous: `sur ${fmtInt(x.tout)}${x.dem ? `, ${fmtInt(x.dem)} à demander à Google` : x.ok === x.tout ? ', tout y est' : ', demandes déjà faites'}` })).sort((a, b) => (b.poids ?? 0) - (a.poids ?? 0)),
       phrase: `${fmtInt(ok)} de tes ${fmtInt(pagesSuivies.length)} pages sont dans Google.`,
       menu: { texte: `${fmtInt(ok)} sur ${fmtInt(pagesSuivies.length)}`, gain: null },
@@ -474,7 +483,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     const somme = (l: Ligne[]) => ({ n: l.reduce((t, x) => t + x.n, 0), a: compare ? l.reduce((t, x) => t + (x.avant ?? 0), 0) : null })
     const poser = (key: RubKey, unite: string, lignes: Ligne[], phrase: (n: number) => string, vide: string) => {
       const { n, a } = somme(lignes)
-      R[key] = { key, unite, lignes, phrase: n ? `${phrase(n)}${ecart(a === null ? null : n - a)}.` : vide, menu: { texte: n ? pl(n, 'visiteur') : 'personne cette fois', gain: a === null ? null : n - a } }
+      R[key] = { key, unite, lignes, tete: { n, avant: a, mot: 'personnes venues par là' }, phrase: n ? `${phrase(n)}${ecart(a === null ? null : n - a)}.` : vide, menu: { texte: n ? pl(n, 'visiteur') : 'personne cette fois', gain: a === null ? null : n - a } }
     }
     const estGroupe = (v: VisitRow) => isGroupReplyVisit(v) || lien(v)?.channel === 'facebook_groupe'
     poser('groupes', 'visiteurs', lignesVisites(estGroupe, v => (lien(v) ? code(v) : 'reponses'), k => (k === 'reponses' ? { nom: 'Réponses préparées ici', sous: 'liens mis dans tes réponses' } : deLien(k))),
@@ -494,7 +503,7 @@ export function buildTrafic(input: TraficInput): TraficData {
     })).sort(parN)
     const t = lignes.reduce((s, x) => s + x.n, 0), ta = lignes.reduce((s, x) => s + (x.avant ?? 0), 0)
     R.liens = {
-      key: 'liens', unite: 'clics', lignes, menu: { texte: t ? pl(t, 'clic') : 'aucun clic', gain: t - ta },
+      key: 'liens', tete: { n: t, avant: ta, mot: 'clics sur tes liens' }, unite: 'clics', lignes, menu: { texte: t ? pl(t, 'clic') : 'aucun clic', gain: t - ta },
       phrase: t ? `${pl(t, 'clic')} sur tes liens${ecart(t - ta)}.` : 'Aucun clic sur tes liens suivis sur la période.',
     }
   }
@@ -504,7 +513,8 @@ export function buildTrafic(input: TraficInput): TraficData {
     const n = compter(clics, c => c.partner), a = compter(clicsAvant, c => c.partner)
     const g = clics.length - clicsAvant.length
     R.partenaires = {
-      key: 'partenaires', unite: 'clics',
+      key: 'partenaires', unite: 'clics', tete: { n: clics.length, avant: clicsAvant.length, mot: 'clics vers tes partenaires' },
+      aide: (vis.partenaires?.opportunities ?? []).filter(o => o.clicks === 0 && o.visitors > 0).slice(0, 5).map((o): Ligne => ({ id: o.path, nom: nomPage(o.path), sous: vuesTxt(o.impressions), n: o.visitors, avant: null, liens: [{ href: site(o.path), label: 'Ouvrir la page' }] })),
       lignes: [...new Set([...n.keys(), ...a.keys()])].map((k): Ligne => {
         const pages = [...compter(clics.filter(c => c.partner === k), c => c.path)].sort((x, y) => y[1] - x[1])
         return {

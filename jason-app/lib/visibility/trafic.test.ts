@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { buildVisibility, type ProRow } from './admin-build'
 import { semainesCompletes } from './semaines'
@@ -109,6 +111,22 @@ describe('buildTrafic', () => {
     expect(e.rubriques.liens!.lignes.map(x => x.id)).toEqual(['qr'])
     expect(e.rubriques.controle!.menu.texte).toBe('1 sur 2')
     expect(e.conseils.find(c => c.id === 'controle')!.titre).toBe('1 page à montrer à Google')
+  })
+})
+
+describe('rubriques dessinées', () => {
+  it('chaque rubrique a son grand chiffre, une ville dit quels pros manquent', () => {
+    const d = buildTrafic(entree({ cur: n(6, 'a', id => v(id, '/photographe-lcd-lyon')), prev: n(2, 'b', id => v(id, '/photographe-lcd-lyon')) }))
+    for (const r of Object.values(d.rubriques)) expect(r!.tete.mot, r!.key).toBeTruthy()
+    expect(d.rubriques.visiteurs!.tete).toMatchObject({ n: 6, avant: 2 })
+    const lyon = d.rubriques.villes!.lignes.find(l => l.nom === 'Lyon')!
+    expect(lyon.metiers!.find(m => m.cle === 'Photographe')).toMatchObject({ n: 6, pro: true })
+    expect(lyon.metiers!.find(m => m.cle === 'Ménage')!.pro).toBe(false)
+  })
+  // Le 27/12/2026, `apercu` (jsonb) était testé comme un booléen : lecture en échec, panneau jaune et tout relu à chaque clic
+  it('apercu est un jsonb : jamais de test booléen dans une lecture', () => {
+    const src = readFileSync(join(__dirname, 'trafic-load.ts'), 'utf8')
+    expect(src).not.toMatch(/apercu'\s*,\s*('is'\s*,\s*)?(true|false)/)
   })
 })
 

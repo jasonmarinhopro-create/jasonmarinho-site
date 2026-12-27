@@ -7,6 +7,7 @@ import { loadTrafic } from '@/lib/visibility/trafic-load'
 import { parseDuree } from '@/lib/visibility/semaines'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import Cadre from '../_trafic/Cadre'
+import { cadreDe } from '../_trafic/cadre-data'
 import RubriqueVue from '../_trafic/RubriqueVue'
 import IndexationUI, { type PageStatus } from './IndexationUI'
 
@@ -41,7 +42,7 @@ export default async function IndexationPage({ searchParams }: { searchParams: {
   const { rows: statusRows } = await allRows<{ url: string; http_status: number | null; coverage_state: string | null; indexed: boolean | null; inspection_link: string | null; last_checked_at: string | null; submitted_at: string | null; error: string | null }>((from, to) =>
     service.from('seo_indexation_status')
       .select('url, http_status, coverage_state, indexed, inspection_link, last_checked_at, submitted_at, error')
-      .order('url').range(from, to))
+      .like('url', 'https://guidhote.fr%').order('url').range(from, to))
   const statusByUrl = new Map((statusRows ?? []).map(r => [r.url, r]))
 
   const pages: PageStatus[] = entries.map(e => {
@@ -68,8 +69,8 @@ export default async function IndexationPage({ searchParams }: { searchParams: {
 
   const d = await trafic
   return (
-    <Cadre d={d} rub="controle">
-      {d.rubriques.controle && <RubriqueVue r={d.rubriques.controle} />}
+    <Cadre c={cadreDe(d)} rub="controle">
+      {d.rubriques.controle && <RubriqueVue r={d.rubriques.controle} duree={d.duree} />}
       <IndexationUI pages={pages} fetchError={fetchError} lastChecked={lastChecked} apiConfigured={await isConfigured()} connectedAt={await connectedAt()} />
     </Cadre>
   )

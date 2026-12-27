@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
 import {
   ChartBar, Lightbulb, UsersThree, UserPlus, Broadcast, MagnifyingGlass, MapPin, MapTrifold, IdentificationCard, Article, GoogleLogo,
   FacebookLogo, ChatCircleText, LinkSimple, EnvelopeSimple, Handshake, CaretDown, CaretUp, ArrowUp, ArrowDown,
@@ -17,20 +16,15 @@ const ICONE: Record<RubKey, typeof ChartBar> = {
 export interface MenuItem { href: string; texte?: string; gain?: number | null }
 
 /** Menu des rubriques : à gauche sur ordinateur, un bouton qui s'ouvre sur téléphone et tablette. */
-export default function Menu({ actif, items }: { actif: RubKey; items: Record<RubKey, MenuItem> }) {
+export default function Menu({ actif: on, items, aller }: { actif: RubKey; items: Record<RubKey, MenuItem>; aller: (href: string, k: RubKey) => void }) {
   const [ouvert, setOuvert] = useState(false)
-  // La rubrique touchée s'allume tout de suite, sans attendre la page
-  const [touche, setTouche] = useState<RubKey | null>(null)
-  const chemin = usePathname(), params = useSearchParams()
-  useEffect(() => { setTouche(null); setOuvert(false) }, [chemin, params])
-  const on = touche ?? actif
   const Actif = ICONE[on]
 
   const lien = (k: RubKey) => {
     const Icone = ICONE[k], it = items[k], g = it.gain ?? 0
     return (
       <Link key={k} href={it.href} prefetch={false} className={`tf-it${k === on ? ' on' : ''}`} aria-current={k === on ? 'page' : undefined}
-        onClick={e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setTouche(k) }}>
+        onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setOuvert(false); if (k !== on) aller(it.href, k) }}>
         <span className="tf-ic"><Icone size={20} weight={k === on ? 'fill' : 'regular'} /></span>
         <span className="tf-nm">{RUB_NOM[k]}{it.texte && <small>{it.texte}</small>}</span>
         {g !== 0 && (

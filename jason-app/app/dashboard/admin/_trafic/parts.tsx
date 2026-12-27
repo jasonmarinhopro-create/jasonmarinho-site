@@ -1,7 +1,18 @@
+'use client'
+
+import { createContext, useContext } from 'react'
 import Link from 'next/link'
 import { ArrowUp, ArrowDown } from '@phosphor-icons/react/dist/ssr'
 import { gainDe, type Conseil, type Ligne } from '@/lib/visibility/trafic'
 import { fmtInt } from '@/lib/visibility/admin-rules'
+
+export const AllerCtx = createContext<{ aller: (href: string) => void }>({ aller: () => {} })
+
+/** Lien vers une rubrique : changement immédiat quand les données sont déjà là */
+export function Vers({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  const { aller } = useContext(AllerCtx)
+  return <Link href={href} prefetch={false} className={className} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); aller(href) }}>{children}</Link>
+}
 
 /** « **31** sont entrés » : le chiffre en gras, sans HTML dans les données */
 export function Gras({ t }: { t: string }) {
@@ -25,7 +36,7 @@ export function Nombre({ l }: { l: Pick<Ligne, 'n' | 'avant' | 'place'> }) {
 
 export function BoutonConseil({ c }: { c: Conseil }) {
   return c.href.startsWith('/')
-    ? <Link href={c.href} prefetch={false} className="tf-cta">{c.bouton}</Link>
+    ? <Vers href={c.href} className="tf-cta">{c.bouton}</Vers>
     : <a href={c.href} target="_blank" rel="noopener" className="tf-cta">{c.bouton}</a>
 }
 
