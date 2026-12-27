@@ -106,6 +106,16 @@ export const VILLES = [
   { slug: 'narbonne', nom: 'Narbonne', insee: '11262', pages: LES_4 },
   { slug: 'saint-etienne', nom: 'Saint-Étienne', insee: '42218', pages: LES_4 },
   { slug: 'toulon', nom: 'Toulon', insee: '83137', pages: LES_4 },
+  { slug: 'saint-raphael', nom: "Saint-Raphaël", insee: '83118', pages: LES_4 },
+  { slug: 'frejus', nom: "Fréjus", insee: '83061', pages: LES_4 },
+  { slug: 'hyeres', nom: "Hyères", insee: '83069', pages: LES_4 },
+  { slug: 'cagnes-sur-mer', nom: "Cagnes-sur-Mer", insee: '06027', pages: LES_4 },
+  { slug: 'le-havre', nom: "Le Havre", insee: '76351', pages: LES_4 },
+  { slug: 'aix-les-bains', nom: "Aix-les-Bains", insee: '73008', pages: LES_4 },
+  { slug: 'blois', nom: "Blois", insee: '41018', pages: LES_4 },
+  { slug: 'la-ciotat', nom: "La Ciotat", insee: '13028', pages: LES_4 },
+  { slug: 'valence-drome', nom: "Valence", insee: '26362', pages: LES_4 },
+  { slug: 'les-deux-alpes', nom: "Les Deux Alpes", insee: '38253', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: [], revenus: 'cassis' },

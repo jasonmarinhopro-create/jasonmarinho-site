@@ -34,6 +34,10 @@ export const CITY_ALIASES: Record<string, string> = {
   mably: 'roanne',
   'le-coteau': 'roanne',
   roannais: 'roanne',
+  // « valence » seul désigne Valence en Espagne dans le registre (28/12/2026)
+  valence: 'valence-drome',
+  'les-2-alpes': 'les-deux-alpes',
+  '2-alpes': 'les-deux-alpes',
 }
 
 /** « Saint-Malo », « Lyon 6e », « Clermont Ferrand » → saint-malo, lyon-6e, clermont-ferrand */

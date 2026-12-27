@@ -71,6 +71,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Chris Koerner from St. Louis, USA",
     "licence": "CC BY 2.0"
   },
+  "saint-raphael": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_du_Veillat_et_baie_de_Saint-Rapha%C3%ABl_(avril_2019).JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "frejus": {
+    "page": "https://commons.wikimedia.org/wiki/File:12_PAC_-_Var_-_Fr%C3%A9jus_-_Cathedrale_Saint-Leonce_(2012-06-07_14-29-55).jpg",
+    "auteur": "Johan Allard",
+    "licence": "CC BY-SA 4.0"
+  },
+  "hyeres": {
+    "page": "https://commons.wikimedia.org/wiki/File:Presqu%27%C3%AEle_de_Giens_vue_du_ciel_-_Tombolo_et_salins_d%27Hy%C3%A8res.JPG",
+    "auteur": "Yyuri1989",
+    "licence": "CC BY-SA 3.0"
+  },
+  "cagnes-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Grimaldi,_Cagnes-sur-Mer_P1030891.jpg",
+    "auteur": "Miniwark",
+    "licence": "CC BY-SA 4.0"
+  },
+  "le-havre": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_du_Havre_%C3%A0_mar%C3%A9e_basse_(juillet_2024).JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "aix-les-bains": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lac_du_Bourget_%C3%A0_Viviers.jpg",
+    "auteur": "Jean-Paul Corlin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "blois": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Blois_-_Fa%C3%A7ade_des_Loges.jpg",
+    "auteur": "Cussenot",
+    "licence": "CC0"
+  },
+  "la-ciotat": {
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Bec_de_l%27Aigle_et_l%27%C3%AEle_Verte.jpg",
+    "auteur": "Thérèse Gaigé",
+    "licence": "CC BY-SA 4.0"
+  },
+  "valence-drome": {
+    "page": "https://commons.wikimedia.org/wiki/File:Valence_-_Esplanade_du_Champs_de_Mars_-_Kiosque_Peynet_-_Depuis_la_terrasse_du_mus%C3%A9e_d%27Art_et_d%27Arch%C3%A9ologie.jpg",
+    "auteur": "Romainbehar",
+    "licence": "CC0"
+  },
+  "les-deux-alpes": {
+    "page": "https://commons.wikimedia.org/wiki/File:2alpes_230206.jpg",
+    "auteur": "Wurzeller (talk) (Uploads)",
+    "licence": "CC BY-SA 3.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

@@ -21,7 +21,13 @@ const avant = (s, ancre, txt, p) => { const i = s.indexOf(ancre); if (i < 0) thr
 // Contrôles avant d'écrire quoi que ce soit
 const taxes = JSON.parse(fs.readFileSync('scripts/data/taxe-sejour-officielle.json', 'utf8')).communes
 const credits = JSON.parse(fs.readFileSync('.github/photos-commons/credits.json', 'utf8'))
+const { VILLES } = await import('./data/registre-geo.mjs')
 const problemes = []
+// Homonymes : « valence » était déjà Valence en Espagne (28/12/2026)
+for (const v of lot) {
+  const deja = VILLES.find(x => x.slug === v.slug)
+  if (deja && deja.insee !== v.insee) problemes.push(`${v.slug} : adresse déjà prise par ${deja.nom} (${deja.pays || 'autre commune'}), choisir ${v.slug}-<département>`)
+}
 for (const v of lot) {
   for (const k of ['slug', 'nom', 'insee', 'taxe', 'coords', 'adr', 'occ', 'ann', 'desc', 'airdna', 'usage', 'pics', 'menage', 'photo', 'sources', 'evSources', 'quartiers', 'qPhoto', 'qMenage']) if (!v[k]?.length) problemes.push(`${v.slug} : ${k} manquant`)
   if (!(taxes[v.taxe?.[0]] || []).some(r => r.libelle_commune === v.taxe[1])) problemes.push(`${v.slug} : tarifs officiels absents (${v.taxe})`)

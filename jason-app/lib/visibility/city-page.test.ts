@@ -38,7 +38,11 @@ describe('page de ville des pros', () => {
     expect(citySlugOf("Vendée et Sables d'Olonne")).toBe('les-sables-d-olonne')
     expect(citySlugOf('La Roche-sur-Yon', "Vendée, Les Sables-d'Olonne")).toBe('les-sables-d-olonne')
     expect(citySlugOf('Lyon', 'Vendée')).toBe('lyon')
-    expect(citySlugOf('Cagnes-sur-Mer près de Nice')).toBe('nice')
+    expect(citySlugOf('Villeneuve-Loubet près de Nice')).toBe('nice')
+    expect(citySlugOf('Cagnes-sur-Mer près de Nice')).toBe('cagnes-sur-mer')
+    // « valence » est Valence en Espagne dans le registre : la ville de la Drôme a son adresse
+    expect(citySlugOf('Valence')).toBe('valence-drome')
+    expect(citySlugOf('Les 2 Alpes')).toBe('les-deux-alpes')
     expect(citySlugOf('Région parisienne')).toBeNull()
   })
 

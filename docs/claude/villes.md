@@ -122,3 +122,17 @@ Texte qui n'existe sur aucune autre page de ville, utile au métier, vérifié s
 - **À compléter** : Géorisques était en maintenance (renvoi vers maintenance.brgm.fr), donc pas de carte « catastrophes naturelles » ni « sismicité » sur ces 5 villes. Relancer `build-reperes-locaux.mjs --seul=<slug>` pour chacune puis `inject-reperes-locaux.mjs`. Contenu propre par métier (`PRATIQUE`, tri, stationnement) pas encore écrit.
 - `creer-ville.mjs` lance maintenant `inject-ressources-ville` ; `inject-demande-cta` reconnaît le nouveau bas de page. **Encore à lancer à la main** après une création : `build-images-partage --seul`, `inject-images-partage`, `inject-font-loading`, `build-taxe-app`.
 - Taxe officielle : le workflow remplace le fichier par les seules villes du déclencheur `.github/taxe-trigger`. Pour ajouter une ville : écrire la liste complète, ou fusionner le résultat avec l'ancien fichier.
+
+## Ajouter des villes par lot (28/12/2026, 79 villes)
+
+Jason (28/12) : continuer à créer des villes en France, tout automatique (photographe, ménage, dépannage, guide hôte, compteurs), et **lui dire à chaque fois le nombre total de villes**.
+
+1. Tarifs : ajouter `Nom|dep` à `.github/taxe-trigger` (branche `claude/**`), le relevé s'ajoute aux tarifs existants. Libellé exact à lire dans `scripts/data/taxe-sejour-officielle.json`.
+2. Photos : `.github/photos-trigger`, `chercher slug|Nom|requête;requête`, regarder les planches, puis `prendre slug|n`.
+3. Une fiche par ville dans `scripts/data/lots-villes/<date>.json` (modèle : `2026-12-28.json`). Chiffres AirDNA ou AirROI, règles de la mairie, événements datés : toujours avec leur source.
+4. `NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node scripts/ajouter-villes.mjs <lot>.json` : remplit les 7 fichiers de données, les photos, les repères locaux, puis lance `creer-ville.mjs` (pages, sitemap, menus, compteurs, images de partage).
+5. Contrôles `--check`, tests de l'app, captures 1280 / 390, essai de `build-site.sh` sur une copie, puis retirer les photos provisoires de `.github/photos-commons`.
+
+- **Homonymes** : `valence` est Valence en Espagne (étude de revenus). La ville de la Drôme est `valence-drome`, avec un alias dans `city-page.ts` et `inject-ville-pros.mjs`. Le script refuse maintenant une adresse déjà prise.
+- **La Ciotat** : changement d'usage dès la première nuit hors résidence principale (documents de 2022-2023, à revérifier).
+- **Géorisques en maintenance** : il manque les cartes « catastrophes naturelles » et « sismicité » sur les 15 villes ajoutées les 27 et 28/12. À compléter avec `build-reperes-locaux.mjs --seul=<slugs>` puis `inject-reperes-locaux.mjs`.

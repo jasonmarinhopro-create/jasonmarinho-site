@@ -70,7 +70,7 @@ for (const { slug } of villes) {
   run('scripts/build-guide-hote.mjs', slug)
 }
 
-for (const s of ['inject-local-villes', 'inject-taxe-villes', 'inject-estimate-cta', 'inject-pros-links', 'inject-villes-voisines', 'inject-chiffres-ville', 'inject-demande-cta', 'inject-hotel-villes', 'inject-metiers-ville-links', 'inject-desc-villes', 'inject-seo-villes-cibles', 'inject-quartiers-villes', 'inject-pratique-villes', 'inject-reperes-locaux', 'inject-faq-villes']) {
+for (const s of ['inject-local-villes', 'inject-taxe-villes', 'inject-estimate-cta', 'inject-pros-links', 'inject-villes-voisines', 'inject-chiffres-ville', 'inject-demande-cta', 'inject-hotel-villes', 'inject-metiers-ville-links', 'inject-desc-villes', 'inject-seo-villes-cibles', 'inject-quartiers-villes', 'inject-chiffres-villes', 'inject-pratique-villes', 'inject-reperes-locaux', 'inject-faq-villes']) {
   step(s)
   run(`scripts/${s}.mjs`)
 }
