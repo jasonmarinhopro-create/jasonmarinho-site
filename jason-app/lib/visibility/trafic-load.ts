@@ -130,7 +130,7 @@ async function lire(duree: Duree, today: string, cle: string): Promise<TraficDat
     if (enPanne(r)) { partiel = r; throw new Error('trafic-partiel') }
     await noterConseils(r).catch(() => {})
     return r
-  }, ['admin-trafic-v3'], { revalidate: 6 * 3600, tags: ['admin-trafic'] })
+  }, ['admin-trafic-v4'], { revalidate: 6 * 3600, tags: ['admin-trafic'] })
   try { const d = await garde(cle); partiels.delete(cle); return d } catch (e) {
     if (!partiel) throw e
     partiels.set(cle, { at: Date.now(), d: partiel })

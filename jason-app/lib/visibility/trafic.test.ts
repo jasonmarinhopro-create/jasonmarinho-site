@@ -46,6 +46,14 @@ describe('vraiesVisites', () => {
     expect(new Set(r.rows.map(x => x.session_id))).toEqual(new Set(['deux', 'long', 'clic']))
     expect(r.ecartes).toBe(2)
   })
+  it('écarte une page seule, sans source, depuis un pays lointain', () => {
+    const d = { referrer: null, duration_s: 40 }
+    const r = vraiesVisites([
+      v('robot', '/', { ...d, country: 'DE' }), v('fr', '/', { ...d, country: 'FR' }), v('inconnu', '/', { ...d, country: null }),
+      v('google', '/', { country: 'DE' }), v('lecteur', '/', { ...d, country: 'DE' }), v('lecteur', '/blog', { ...d, country: 'DE' }),
+    ])
+    expect(new Set(r.rows.map(x => x.session_id))).toEqual(new Set(['fr', 'inconnu', 'google', 'lecteur']))
+  })
 })
 
 describe('écarts', () => {

@@ -161,6 +161,16 @@ export function villesParMetier(lignes: Ligne[], max: number): VilleMetiers[] {
  * partenaire. Le reste (robots, page refermée aussitôt) est compté à part :
  * en décembre 2026, ces passages éclair faisaient plus de la moitié du total.
  */
+/** Pays d'où viennent les hôtes et leurs proches : France et outre-mer, voisins francophones, Québec */
+const PAYS_SUIVIS = new Set(['FR', 'MC', 'BE', 'CH', 'LU', 'CA', 'GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF', 'NC', 'PF', 'WF'])
+
+/**
+ * Une seule page, sans aucune source, depuis un autre pays : presque toujours
+ * un robot. Semaine du 14/12/2026 : les « 7 visiteurs » de Saint-Tropez
+ * venaient d'Allemagne ainsi, en partie vers 4 h du matin.
+ */
+const robotLointain = (r: VisitRow) => !!r.country && !PAYS_SUIVIS.has(r.country.toUpperCase()) && !r.referrer && !r.utm_source
+
 export function vraiesVisites(rows: VisitRow[], cliqueurs: Set<string> = new Set()): { rows: VisitRow[]; ecartes: number } {
   const pages = new Map<string, Set<string>>()
   const secondes = new Map<string, number>()
@@ -169,8 +179,9 @@ export function vraiesVisites(rows: VisitRow[], cliqueurs: Set<string> = new Set
     pages.get(r.session_id)!.add(r.path)
     if (r.duration_s && r.duration_s > 0) secondes.set(r.session_id, (secondes.get(r.session_id) ?? 0) + r.duration_s)
   }
+  const lointains = new Set(rows.filter(robotLointain).map(r => r.session_id))
   const ok = new Set<string>()
-  for (const [s, p] of pages) if (p.size >= 2 || (secondes.get(s) ?? 0) >= 5 || cliqueurs.has(s)) ok.add(s)
+  for (const [s, p] of pages) if (p.size >= 2 || cliqueurs.has(s) || ((secondes.get(s) ?? 0) >= 5 && !lointains.has(s))) ok.add(s)
   return { rows: rows.filter(r => ok.has(r.session_id)), ecartes: pages.size - ok.size }
 }
 
@@ -586,7 +597,7 @@ export function buildTrafic(input: TraficInput): TraficData {
       ...(pagesSuivies ? [] : ['Le contrôle des pages dans Google n’a pas pu être lu.']),
     ],
   }
-  return { periode, duree, chiffres, ...mouvements(R, duree), conseils: conseilsDe(R, vis, aDemander.length, duree), conseilsFaits: [], rubriques: R, alertes }
+  return { periode, duree, chiffres, ...mouvements(R, duree), conseils: conseilsDe(R, vis, aDemander.length, duree, new Set((pagesSuivies ?? []).filter(p => p.indexee).map(p => p.path))), conseilsFaits: [], rubriques: R, alertes }
 }
 
 const FAMILLE_UNE: Record<PageKind, string> = {
@@ -620,11 +631,21 @@ function nomSource(v: VisitRow, links: Map<string, LinkRow>): string {
 // ── Conseils ──────────────────────────────────────────────────────────────
 
 /**
+ * Longues questions toutes faites (« quelles alternatives à pricelabs sont les
+ * moins chères ? ») : posées par des assistants IA, qui lisent sans cliquer. Un
+ * nouveau titre n'y changerait rien.
+ */
+const surtoutQuestionsIA = (l: Array<{ query: string; impressions: number }> = []) => {
+  const tout = l.reduce((t, q) => t + q.impressions, 0)
+  return tout > 0 && l.filter(q => q.query.trim().split(/\s+/).length >= 8).reduce((t, q) => t + q.impressions, 0) > tout / 2
+}
+
+/**
  * Règles simples sur les chiffres de la période, sans IA, du plus utile au
  * moins urgent : jusqu'à 4 cibles par règle, la meilleure d'abord. L'écran n'en
  * montre qu'une par règle (trierConseils). Une règle sans matière ne dit rien.
  */
-export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDemander: number, duree: Duree): Conseil[] {
+export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDemander: number, duree: Duree, dansGoogle: Set<string> = new Set()): Conseil[] {
   const out: Conseil[] = []
   const mois = duree === 'mois'
   const quand = mois ? 'sur ces 4 semaines' : 'cette semaine'
@@ -632,19 +653,19 @@ export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDem
 
   // 1. Bien placée, souvent montrée, presque jamais ouverte
   const candidates = [
-    ...(vis.pages?.items ?? []).map(p => ({ path: p.path, vues: p.impressions, clics: p.clicks, place: p.pagePlace, rub: 'pages' as RubKey })),
-    ...(vis.villes?.items ?? []).flatMap(c => c.themes.map(t => ({ path: t.path, vues: t.impressions, clics: t.clicks, place: t.place, rub: 'villes' as RubKey }))),
+    ...(vis.pages?.items ?? []).map(p => ({ path: p.path, vues: p.impressions, clics: p.clicks, place: p.pagePlace, rub: 'pages' as RubKey, queries: p.queries })),
+    ...(vis.villes?.items ?? []).flatMap(c => c.themes.map(t => ({ path: t.path, vues: t.impressions, clics: t.clicks, place: t.place, rub: 'villes' as RubKey, queries: t.queries }))),
   ]
-  for (const titre of premiers(candidates.filter(p => p.vues >= (mois ? 200 : 60) && (p.place ?? 99) <= 12 && p.clics / p.vues < 0.01), p => p.vues)) out.push({
+  for (const titre of premiers(candidates.filter(p => !surtoutQuestionsIA(p.queries) && p.vues >= (mois ? 200 : 60) && (p.place ?? 99) <= 12 && p.clics / p.vues < 0.01), p => p.vues)) out.push({
     id: 'titre', ref: `titre:${titre.path}`, rub: titre.rub, titre: `Change le titre de « ${nomPage(titre.path)} »`,
     texte: `Google l’a montrée ${fmtInt(titre.vues)} fois ${quand}, ${titre.clics ? `${pl(titre.clics, 'personne a cliqué', 'personnes ont cliqué')}` : 'personne n’a cliqué'}. Elle est pourtant ${rang(titre.place ?? 99)} dans Google.`,
     bouton: 'Ouvrir la page', href: site(titre.path),
   })
 
   // 2. Une page qui perd du monde
-  for (const chute of premiers((R.pages?.lignes ?? []).filter(l => l.id !== '/' && gainDe(l) < 0 && ecartNotable(l, duree)), l => -gainDe(l))) out.push({
-    id: 'chute', ref: `chute:${chute.id}`, rub: 'pages', titre: `Remets à jour « ${chute.nom} »`,
-    texte: `Elle est passée de ${fmtInt(chute.avant ?? 0)} à ${pl(chute.n, 'visiteur')}. Vérifie les dates, les prix et les liens.`, bouton: 'Ouvrir la page', href: site(chute.id),
+  for (const chute of premiers((R.pages?.lignes ?? []).filter(l => l.id !== '/' && !/\/(exemple-fiche|inscription)$/.test(l.id) && gainDe(l) < 0 && ecartNotable(l, duree)), l => -gainDe(l))) out.push({
+    id: 'chute', ref: `chute:${chute.id}`, rub: 'pages', titre: (chute.poids ?? 0) < 20 ? `Repartage « ${chute.nom} »` : `Remets à jour « ${chute.nom} »`,
+    texte: `Elle est passée de ${fmtInt(chute.avant ?? 0)} à ${pl(chute.n, 'visiteur')}. ${(chute.poids ?? 0) < 20 ? 'Google ne la montre presque pas : ce sont surtout tes partages qui la font vivre.' : 'Vérifie les dates, les prix et les liens.'}`, bouton: 'Ouvrir la page', href: site(chute.id),
   })
 
   // 3. À un pas de la première page
@@ -665,8 +686,8 @@ export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDem
     texte: aDemander > 10 ? 'Il ne les a pas encore. Fais-en une dizaine par jour, c’est la limite de Google.' : 'Il ne les a pas encore. La demande se fait en un clic par page.', bouton: 'Voir ces pages', href: '/dashboard/admin/indexation',
   })
 
-  // 6. Une fiche payée que Google ne montre pas
-  const cachees = (R.fiches?.lignes ?? []).filter(l => l.tags?.includes('jamais'))
+  // 6. Une fiche payée absente de Google. Déjà dans Google mais pas cherchée cette semaine : rien à corriger
+  const cachees = (R.fiches?.lignes ?? []).filter(l => l.tags?.includes('jamais') && !dansGoogle.has((l.liens?.[0]?.href ?? '').replace(/^https?:\/\/[^/]+/, '')))
   if (cachees.length && vis.gsc.ok) out.push({
     id: 'fiche', ref: `fiche:${cachees.map(l => l.id).sort().join(',').slice(0, 300)}`, rub: 'fiches', titre: cachees.length > 1 ? `${cachees.length} pros payants ne sortent pas dans Google` : `La fiche « ${cachees[0].nom} » ne sort pas dans Google`,
     texte: `Aucun affichage ${quand}. Regarde si la description et les photos sont complètes.`, bouton: cachees[0].liens?.length ? 'Ouvrir la première' : 'Voir les fiches', href: cachees[0].liens?.[0]?.href ?? rubHref('fiches', duree),

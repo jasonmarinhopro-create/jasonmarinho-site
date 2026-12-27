@@ -1562,8 +1562,8 @@ export const PAGES = [
     nom: 'SamBoat',
     mono: 'S',
     couleur: '#0B7285',
-    title: 'SamBoat : une sortie en bateau pour tes voyageurs',
-    description: "SamBoat avec Jason Marinho : louer un bateau avec ou sans skipper, une sortie à conseiller à tes voyageurs près de la mer ou d'un lac. Pour qui, limites.",
+    title: 'SamBoat : prix, permis et fonctionnement, mon avis',
+    description: "SamBoat, comment ça marche : prix moyens d'un bateau à moteur ou d'un voilier, permis, skipper, caution, loueurs professionnels. Mon avis et les limites.",
     eyebrow: 'Partenaire · Activités et cadeaux',
     h1: 'SamBoat : une sortie en bateau <em>pour tes voyageurs</em>',
     lead: "SamBoat est une plateforme française de location de bateaux, entre particuliers et loueurs professionnels : voilier, bateau à moteur, catamaran, avec ou sans skipper. Je la présente pour un usage : donner à tes voyageurs une idée de sortie sur l'eau quand ton logement est près de la mer ou d'un lac (Arcachon, Annecy, la Côte d'Azur, la Bretagne).",
@@ -1617,7 +1617,8 @@ export const PAGES = [
     cout: {
       titre: 'Ce que ça <em>coûte</em>',
       paras: [
-        "Chaque propriétaire fixe son prix, selon le bateau, sa taille et la saison. D'après SamBoat, un skipper coûte en moyenne 200 € par jour, et le carburant est souvent en supplément. Une caution est demandée, gérée par le propriétaire ou par SamBoat.",
+        "Chaque propriétaire fixe son prix, selon le bateau, sa taille et la saison. Les moyennes données par SamBoat : environ 300 € par jour pour un bateau à moteur, hors essence ; 2 400 € par semaine pour un voilier monocoque et 4 300 € pour un catamaran.",
+        "Compte aussi environ 200 € par jour pour un skipper, et souvent le carburant en plus. Une caution est demandée, gérée par le propriétaire ou par SamBoat.",
         "Mon lien ne change rien au prix : ton voyageur paie la même chose qu'en allant directement sur le site.",
       ],
     },
@@ -1636,6 +1637,9 @@ export const PAGES = [
     faq: [
       { q: "Qu'est-ce que SamBoat ?", a: "Une plateforme française de location de bateaux entre particuliers et loueurs professionnels : voilier, bateau à moteur, catamaran, avec ou sans skipper." },
       { q: "Faut-il un permis pour louer un bateau sur SamBoat ?", a: "Sans skipper, un permis bateau est obligatoire pour un bateau à moteur de plus de 6 chevaux. Sans permis, il reste la location avec skipper, qui pilote le bateau." },
+      { q: "Combien coûte la location d'un bateau sur SamBoat ?", a: "D'après SamBoat, environ 300 € par jour en moyenne pour un bateau à moteur, hors essence. Un voilier se loue plutôt à la semaine : environ 2 400 € pour un monocoque et 4 300 € pour un catamaran. Le prix dépend du bateau, de sa taille et de la saison." },
+      { q: "SamBoat est-il ouvert aux loueurs professionnels ?", a: "Oui. Les loueurs, concessionnaires, chantiers navals, bateaux-écoles et associations peuvent y ajouter leur flotte gratuitement, indiquer leurs disponibilités et recevoir des demandes de location. Pour toi, c'est aussi une façon de repérer les professionnels de ton port avant de leur proposer un partenariat." },
+      { q: "Faut-il un permis pour louer un voilier ?", a: "En France, aucun permis n'est obligatoire pour un voilier. Certains loueurs professionnels en demandent quand même un pour leur assurance, et les règles changent à l'étranger." },
       { q: "Combien coûte un skipper ?", a: "D'après SamBoat, environ 200 € par jour en moyenne, en plus de la location. Le carburant est souvent facturé en supplément." },
       { q: "Y a-t-il une réduction avec le lien de Jason Marinho ?", a: "Non. Mon lien est un lien affilié : SamBoat me verse une commission sur les locations, sans surcoût pour toi ni pour tes voyageurs, mais sans réduction non plus." },
       { q: "Puis-je mettre SamBoat dans mon livret d'accueil ?", a: "Oui, comme n'importe quelle adresse que tu conseilles. Si tu utilises mon lien, la commission est pour moi. Pour gagner quelque chose sur les sorties de tes voyageurs, signe plutôt un partenariat avec un loueur de ton port." },
@@ -1646,7 +1650,9 @@ export const PAGES = [
       btn: { label: 'Découvrir Driing', href: 'https://driing.co' },
     },
     sources: [
-      ['SamBoat : aide et questions fréquentes', 'https://www.samboat.fr/aide'],
+      ['SamBoat : prix moyens et questions fréquentes', 'https://www.samboat.fr/'],
+      ['SamBoat : louer ses bateaux quand on est professionnel', 'https://www.samboat.fr/professionnels'],
+      ['SamBoat : aide', 'https://www.samboat.fr/aide'],
       ['SamBoat : réservation et paiement', 'https://www.samboat.fr/aide/reservation-paiement-12'],
     ],
   },
