@@ -9,6 +9,7 @@ import { activiteCoherente, interrogerSirene } from '@/lib/pros/identite'
 import { findSiretOnSite } from '@/lib/outreach/sources'
 import { enroll, stopEnrollments, suppress } from '@/lib/outreach/service'
 import { slugifyCity } from '@/lib/visibility/city-page'
+import { slugFiche } from './ville'
 import type { ProKind } from '@/lib/pros/metiers'
 import { contactEligible, lireIdentifiant, METIER_AUDIENCE, nomAffiche, sequenceDuTest, versionDe, type StatutFiche, type VersionEmail } from './rules'
 
@@ -113,7 +114,7 @@ export interface BilanImport {
  * appel (le workflow rappelle tant que `reste` > 0). `essai` : rien n'est écrit.
  */
 export async function importerVille(db: Db, villeNom: string, opts: { limite?: number; essai?: boolean } = {}): Promise<BilanImport> {
-  const villeSlug = slugifyCity(villeNom)
+  const villeSlug = slugFiche(villeNom)
   const apiKey = process.env.INSEE_API_KEY
   if (!apiKey) throw new Error('INSEE_API_KEY absente : import impossible')
   const b: BilanImport = { ville: villeSlug, contacts: 0, deja_en_fiche: 0, a_traiter: 0, traites: 0, reste: 0, sans_siret: 0, ferme: 0, diffusion_partielle: 0, activite_autre: 0, insee_indisponible: 0, deja_retire_ou_inscrit: 0, ajoutes: 0 }
@@ -123,7 +124,7 @@ export async function importerVille(db: Db, villeNom: string, opts: { limite?: n
     .in('audience', Object.keys(METIER_AUDIENCE)).ilike('ville', villeNom.replace(/[%_\\,]/g, '\\$&'))
     .not('site_web', 'is', null).not('email', 'is', null).limit(1000)
   if (error) throw new Error(error.message)
-  const dansVille = (contacts ?? []).filter(c => slugifyCity(c.ville ?? '') === villeSlug)
+  const dansVille = (contacts ?? []).filter(c => slugifyCity(c.ville ?? '') === slugifyCity(villeNom))
   b.contacts = dansVille.length
 
   const emails = dansVille.map(c => c.email_norm).filter(Boolean) as string[]
@@ -202,7 +203,7 @@ export async function importerVille(db: Db, villeNom: string, opts: { limite?: n
  */
 export async function preparerEnvois(db: Db, opts: { villes?: string[] } = {}): Promise<{ fiches: number; inscrits: number; ecartes_recents: number; sequences_absentes: number }> {
   let q = db.from('pros_non_revendiques').select('outreach_contact_id, ville_slug').eq('statut', 'visible').not('outreach_contact_id', 'is', null)
-  if (opts.villes?.length) q = q.in('ville_slug', opts.villes.map(slugifyCity))
+  if (opts.villes?.length) q = q.in('ville_slug', opts.villes.map(slugFiche))
   const { data: fiches, error } = await q
   if (error) throw new Error(error.message)
   const ids = (fiches ?? []).map(f => f.outreach_contact_id as string)

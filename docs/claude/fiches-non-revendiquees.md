@@ -68,3 +68,5 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 1
 - **Version A (directe) et B (personnelle)** : `revendicationTest` (`playbook.ts`), clés `revendication_<audience>_a` / `_b`, sans prix, retrait annoncé. `preparerEnvois` les donne une fois sur deux par métier (`sequenceDuTest`). Résultats par version dans Prospection, « Résultats, tous métiers ». Ne pas changer les textes pendant le test ; garder ensuite la meilleure.
 - **Villes** : Rouen, Metz, Caen, Dijon, Reims, Nancy, Pau, Clermont-Ferrand, Amiens, Brest (47 fiches visibles sur 226 contacts, 11 pros déjà dans un autre parcours).
 - Ne pas mettre l'app en ligne pendant `fiches_importer` : un appel qui échoue fait passer à la ville suivante.
+
+- 28/12/2026 : `ville_slug` d'une fiche = page de sa ville (`lib/revendication/ville.ts`, « Chamonix-Mont-Blanc » → `chamonix`). Lots de villes : 1 à 3 (30 villes) et les 5 nouvelles avec e-mails, accord de Jason ; 4e lot (La Baule, Chamonix, Menton, Bayonne, Beaune, Arcachon, Bastia, Le Touquet, Megève, Deauville) fiches seulement, e-mails à valider.
