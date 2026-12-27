@@ -8,7 +8,6 @@ import { parseDuree } from '@/lib/visibility/semaines'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import Cadre from '../_trafic/Cadre'
 import { cadreDe } from '../_trafic/cadre-data'
-import RubriqueVue from '../_trafic/RubriqueVue'
 import IndexationUI, { type PageStatus } from './IndexationUI'
 
 export const metadata = { title: 'Trafic & SEO, Admin' }
@@ -69,8 +68,7 @@ export default async function IndexationPage({ searchParams }: { searchParams: {
 
   const d = await trafic
   return (
-    <Cadre c={cadreDe(d)} rub="controle">
-      {d.rubriques.controle && <RubriqueVue r={d.rubriques.controle} duree={d.duree} />}
+    <Cadre c={cadreDe(d)} rub="controle" tout={d}>
       <IndexationUI pages={pages} fetchError={fetchError} lastChecked={lastChecked} apiConfigured={await isConfigured()} connectedAt={await connectedAt()} />
     </Cadre>
   )

@@ -49,6 +49,13 @@ export function rubHref(k: RubKey, duree: Duree): string {
 const VIS_KEYS: RubKey[] = ['ensemble', 'conseils', 'visiteurs', 'recherches', 'villes', 'pagespros', 'fiches', 'pages', 'partenaires']
 export const parseVisRub = (v?: string | null): RubKey => VIS_KEYS.find(k => k === v) ?? 'ensemble'
 export const parseProvRub = (v?: string | null): RubKey => (Object.keys(PROVENANCE) as RubKey[]).find(k => PROVENANCE[k] === v) ?? 'direct'
+/** Rubrique d'une adresse des 3 pages, null ailleurs */
+export function rubDeAdresse(href: string): { rub: RubKey; page: 'visibilite' | 'provenance' | 'indexation' } | null {
+  const m = /^\/dashboard\/admin\/(visibilite|provenance|indexation)\/?(?:\?([^#]*))?(?:#.*)?$/.exec(href)
+  if (!m) return null
+  const onglet = new URLSearchParams(m[2] ?? '').get('onglet'), page = m[1] as 'visibilite' | 'provenance' | 'indexation'
+  return { page, rub: page === 'indexation' ? 'controle' : page === 'provenance' ? parseProvRub(onglet) : parseVisRub(onglet) }
+}
 
 // ── Formes ────────────────────────────────────────────────────────────────
 

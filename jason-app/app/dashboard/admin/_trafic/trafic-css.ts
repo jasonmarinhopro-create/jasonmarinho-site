@@ -11,6 +11,10 @@ export const TF_CSS = `
 .tf-attend{opacity:.5;transition:opacity .2s;pointer-events:none}
 
 .tf-c.tf-menu{padding:10px}
+@media (min-width:1101px){.tf-c.tf-menu{position:sticky;top:calc(var(--header-h) + 10px);max-height:calc(100vh - var(--header-h) - 68px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--panel-border) transparent}}
+.tf-os{min-height:260px;opacity:0;animation:tf-os .3s ease .15s forwards}
+@keyframes tf-os{to{opacity:.6}}
+#detail{scroll-margin-top:calc(var(--header-h) + 20px)}
 .tf-pick{display:none}
 .tf-gt{font-family:var(--font-fraunces),serif;font-weight:400;font-size:17px;line-height:1.2;color:var(--text);margin:0;padding:18px 10px 7px}
 .tf-sep{height:1px;background:var(--panel-border);margin:10px 10px 0}

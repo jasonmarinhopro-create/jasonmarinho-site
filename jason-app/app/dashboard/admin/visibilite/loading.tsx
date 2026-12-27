@@ -1,8 +1,15 @@
+import Attente from '../_trafic/Attente'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { TF_CSS } from '../_trafic/trafic-css'
 
-// Squelette commun de Trafic & SEO : menu à gauche, quatre chiffres, deux listes.
+// Première ouverture : ce squelette. Ensuite, `Attente` garde le menu en place et
+// montre la rubrique avec les données déjà reçues.
 export default function TraficLoading() {
+  return <Attente><Squelette /></Attente>
+}
+
+// Squelette commun de Trafic & SEO : menu à gauche, quatre chiffres, deux listes.
+function Squelette() {
   return (
     <>
       <InlineStyle css={TF_CSS} />

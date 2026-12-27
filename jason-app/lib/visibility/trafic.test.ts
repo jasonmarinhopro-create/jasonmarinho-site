@@ -5,7 +5,7 @@ import { buildVisibility, type ProRow } from './admin-build'
 import { semainesCompletes } from './semaines'
 import type { VisitRow } from './rules'
 import type { ClickRow } from './partners'
-import { buildTrafic, vraiesVisites, ecartNotable, gainDe, rubHref, parseVisRub, parseProvRub, nomLettre, nomPage, type Ligne, type TraficInput } from './trafic'
+import { buildTrafic, vraiesVisites, ecartNotable, gainDe, rubDeAdresse, rubHref, RUB_NOM, type RubKey, parseVisRub, parseProvRub, nomLettre, nomPage, type Ligne, type TraficInput } from './trafic'
 
 const O = 'https://guidhote.fr'
 const P = semainesCompletes('semaine', '2026-12-26') // 14 au 20 décembre
@@ -131,6 +131,11 @@ describe('rubriques dessinées', () => {
 })
 
 describe('adresses et noms', () => {
+  it('retrouve la rubrique de chaque adresse', () => {
+    for (const k of Object.keys(RUB_NOM) as RubKey[]) for (const d of ['semaine', 'mois'] as const) expect(rubDeAdresse(rubHref(k, d))!.rub).toBe(k)
+    expect(rubDeAdresse('/dashboard/admin/prospection')).toBeNull()
+    expect(rubDeAdresse('https://guidhote.fr/tarifs')).toBeNull()
+  })
   it('garde les anciennes adresses', () => {
     expect(rubHref('partenaires', 'semaine')).toBe('/dashboard/admin/visibilite?onglet=partenaires')
     expect(rubHref('liens', 'mois')).toBe('/dashboard/admin/provenance?onglet=liens&periode=mois')
