@@ -117,6 +117,39 @@ export function gainDe(l: Pick<Ligne, 'n' | 'avant' | 'place'>): number {
   return l.place ? l.avant - l.n : l.n - l.avant
 }
 
+/** Rubriques voisines, celle-ci comprise ; vide si elle est seule */
+export const voisines = (k: RubKey): RubKey[] => { const c = RUB_GROUPES.find(g => g.cles.includes(k))?.cles ?? []; return c.length > 1 ? c : [] }
+
+export type SensClassement = 'tout' | 'monte' | 'descend'
+/**
+ * Classement d'une rubrique : du plus vu au moins vu (ou de la meilleure place
+ * à la moins bonne), ou seulement ce qui monte ou descend, du plus grand écart
+ * au plus petit. Sans filtre, les recherches sur mon nom sont écartées.
+ */
+export function classement(r: Pick<Rubrique, 'lignes'>, filtre: string, sens: SensClassement): Ligne[] {
+  const l = r.lignes.filter(x => (filtre ? x.tags?.includes(filtre) : !x.tags?.includes('marque')))
+  if (sens !== 'tout') {
+    const s = sens === 'monte' ? 1 : -1
+    // Une recherche presque jamais montrée saute de place au hasard
+    return l.filter(x => gainDe(x) * s > 0 && (!x.place || (x.poids ?? 0) >= 5)).sort((a, b) => (gainDe(b) - gainDe(a)) * s)
+  }
+  return l.sort((a, b) => (a.place ? a.n - b.n || (b.poids ?? 0) - (a.poids ?? 0) : 0))
+}
+
+export interface VilleMetiers { nom: string; t: number; vues: number; c: Record<string, Ligne> }
+/** Pages pros rangées ville par ville, un métier par colonne */
+export function villesParMetier(lignes: Ligne[], max: number): VilleMetiers[] {
+  const m = new Map<string, VilleMetiers>()
+  for (const l of lignes) {
+    const metier = ['photographe', 'menage', 'depannage'].find(k => l.tags?.includes(k))
+    if (!metier) continue
+    const nom = l.nom.replace(/^\S+ à /, ''), x = m.get(nom) ?? { nom, t: 0, vues: 0, c: {} }
+    x.t += l.n; x.vues += l.poids ?? 0; x.c[metier] = l
+    m.set(nom, x)
+  }
+  return [...m.values()].sort((p, q) => q.t - p.t || q.vues - p.vues).slice(0, max)
+}
+
 // ── Vrais visiteurs ───────────────────────────────────────────────────────
 
 /**

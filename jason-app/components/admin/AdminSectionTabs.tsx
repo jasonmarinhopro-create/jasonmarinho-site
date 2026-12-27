@@ -8,7 +8,7 @@ import HubTabBar from '@/components/layout/HubTabBar'
  * Onglets des pages admin regroupées (18/11/2026, maquette validée par Jason) :
  * une entrée du menu = un sujet, les pages du sujet en onglets. Affichés
  * seulement sur les pages d'entrée (pas sur une fiche membre ou une fiche pro).
- * Trafic & SEO : son propre menu de rubriques (admin/_trafic/Menu.tsx, 26/12/2026).
+ * Trafic & SEO : son propre accueil en cartes (admin/_trafic/Accueil.tsx, 27/12/2026).
  * Pros : une seule page à onglets par métier (/dashboard/admin/pros, 24/11/2026).
  */
 type Tab = { href: string; label: string; court?: string; hint: string; Icon: typeof ShieldCheck }

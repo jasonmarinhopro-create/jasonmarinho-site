@@ -6,12 +6,14 @@ import { ArrowUp, ArrowDown } from '@phosphor-icons/react/dist/ssr'
 import { gainDe, type Conseil, type Ligne } from '@/lib/visibility/trafic'
 import { fmtInt } from '@/lib/visibility/admin-rules'
 
-export const AllerCtx = createContext<{ aller: (href: string) => void }>({ aller: () => {} })
+type Ctx = { aller: (href: string) => void; preparer: (href: string) => void; quand: string; durees: React.ReactNode }
+/** Changer de rubrique, période affichée et choix de la durée, pour tout le cadre */
+export const AllerCtx = createContext<Ctx>({ aller: () => {}, preparer: () => {}, quand: '', durees: null })
 
 /** Lien vers une rubrique : changement immédiat quand les données sont déjà là */
-export function Vers({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
-  const { aller } = useContext(AllerCtx)
-  return <Link href={href} prefetch={false} className={className} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); aller(href) }}>{children}</Link>
+export function Vers({ href, className, nom, children }: { href: string; className?: string; nom?: string; children: React.ReactNode }) {
+  const { aller, preparer } = useContext(AllerCtx)
+  return <Link href={href} prefetch={false} className={className} aria-label={nom} onPointerEnter={() => preparer(href)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); aller(href) }}>{children}</Link>
 }
 
 /** « **31** sont entrés » : le chiffre en gras, sans HTML dans les données */
@@ -46,4 +48,14 @@ export function Conseils({ l, tous }: { l: Conseil[]; tous?: boolean }) {
       {l.map((c, i) => <div key={c.id} className={`tf-co${i ? '' : ' un'}`}><b>{c.titre}</b><p>{c.texte}</p><BoutonConseil c={c} /></div>)}
     </div>
   )
+}
+
+export const TEINTES = ['#004C3F', '#2E8B6A', '#FFD56B', '#8CC9AE', '#D9A441', '#C9D8D0', '#A7B5AE']
+
+/** Évolution en une pastille */
+export function Pastille({ l, texte }: { l: Pick<Ligne, 'n' | 'avant' | 'place'>; texte?: boolean }) {
+  const g = gainDe(l)
+  if (!g) return null
+  const f = g > 0 ? <ArrowUp size={12} weight="bold" aria-label="en hausse de" /> : <ArrowDown size={12} weight="bold" aria-label="en baisse de" />
+  return <span className={`${texte ? 'tf-gn' : 'tf-fl'} ${g > 0 ? 'u' : 'b'}`}>{f}{fmtInt(Math.abs(g))}</span>
 }

@@ -5,7 +5,7 @@ import { buildVisibility, type ProRow } from './admin-build'
 import { semainesCompletes } from './semaines'
 import type { VisitRow } from './rules'
 import type { ClickRow } from './partners'
-import { buildTrafic, vraiesVisites, ecartNotable, gainDe, rubDeAdresse, rubHref, RUB_NOM, type RubKey, parseVisRub, parseProvRub, nomLettre, nomPage, type Ligne, type TraficInput } from './trafic'
+import { buildTrafic, vraiesVisites, ecartNotable, gainDe, rubDeAdresse, rubHref, RUB_NOM, type RubKey, parseVisRub, parseProvRub, nomLettre, nomPage, classement, villesParMetier, voisines, type Ligne, type TraficInput } from './trafic'
 
 const O = 'https://guidhote.fr'
 const P = semainesCompletes('semaine', '2026-12-26') // 14 au 20 décembre
@@ -145,5 +145,33 @@ describe('adresses et noms', () => {
   it('noms lisibles', () => {
     expect(nomLettre('lettre-2026-10')).toBe('Lettre d’octobre 2026')
     expect(nomPage('/menage-lcd-nice')).toBe('Ménage à Nice')
+  })
+})
+
+describe('accueil en cartes et classement', () => {
+  const l = (id: string, n: number, avant: number | null, o: Partial<Ligne> = {}): Ligne => ({ id, nom: id, sous: '', n, avant, ...o })
+  it('ce qui monte et ce qui descend, du plus grand écart au plus petit', () => {
+    const r = { lignes: [l('a', 9, 4), l('b', 7, 7), l('c', 5, 9), l('d', 4, 3), l('e', 1, 8), l('f', 1, null)] }
+    expect(classement(r, '', 'tout').map(x => x.id)).toEqual(['a', 'b', 'c', 'd', 'e', 'f'])
+    expect(classement(r, '', 'monte').map(x => x.id)).toEqual(['a', 'd'])
+    expect(classement(r, '', 'descend').map(x => x.id)).toEqual(['e', 'c'])
+    expect(r.lignes.map(x => x.id)).toEqual(['a', 'b', 'c', 'd', 'e', 'f']) // données d'origine intactes
+  })
+  it('recherches : meilleure place d’abord, sans mon nom ni les sauts au hasard', () => {
+    const p = (id: string, n: number, avant: number, poids: number, tags: string[] = []) => l(id, n, avant, { place: true, poids, tags })
+    const r = { lignes: [p('loin', 31, 40, 2), p('moi', 1, 1, 90, ['marque']), p('nice', 12, 19, 90), p('lyon', 6, 5, 41)] }
+    expect(classement(r, '', 'tout').map(x => x.id)).toEqual(['lyon', 'nice', 'loin'])
+    expect(classement(r, '', 'monte').map(x => x.id)).toEqual(['nice'])
+    expect(classement(r, 'marque', 'tout').map(x => x.id)).toEqual(['moi'])
+  })
+  it('pages pros regroupées par ville', () => {
+    const r = villesParMetier([l('1', 6, 0, { nom: 'Photographe à Nice', tags: ['photographe'] }), l('2', 3, 0, { nom: 'Ménage à Nice', tags: ['menage'] }), l('3', 5, 0, { nom: 'Photographe à La Rochelle', tags: ['photographe'] })], 4)
+    expect(r.map(x => [x.nom, x.t])).toEqual([['Nice', 9], ['La Rochelle', 5]])
+    expect(r[0].c.menage.n).toBe(3)
+  })
+  it('rubriques voisines', () => {
+    expect(voisines('villes')).toContain('pages')
+    expect(voisines('partenaires')).toEqual([])
+    expect(voisines('ensemble')).toEqual([])
   })
 })
