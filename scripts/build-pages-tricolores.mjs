@@ -25,7 +25,8 @@ const PUBLIE = '2026-12-23'
 // ── Prix (HT par mois) ────────────────────────────────────────────────
 // Formules : adresse « dès » + options. Essentiel 14,90 ; Scan = + scan 4,90 (19,80) ;
 // Premium = + scan 4,90 + réexpédition quotidienne 9,90 (29,70). Annuel : -10 %. Code : -11 %.
-// En annuel, les deux remises s'additionnent : -21 % (confirmé par Les Tricolores à Jason, 23/12/2026).
+// En annuel, les remises se suivent : -10 %, puis -11 % sur le prix déjà remisé, soit -19,9 %
+// (e-mail d'Ève du 23/12/2026, exemple Scan : 237,60 puis 213,84 puis 190,32 € HT). Jamais « -21 % ».
 const ANNUEL = 0.10, REMISE = 0.11
 const ADRESSES = [
   // [nom, adresse, ville, dès HT/mois]
@@ -50,7 +51,7 @@ const r2 = x => Math.round(x * 100 + 1e-9) / 100
 const eur = x => r2(x).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
 const prix = base => {
   const m = base, mc = r2(base * (1 - REMISE))
-  const a = r2(base * 12 * (1 - ANNUEL)), ac = r2(base * 12 * (1 - ANNUEL - REMISE))
+  const a = r2(base * 12 * (1 - ANNUEL)), ac = r2(a * (1 - REMISE))
   return { m, mc, a, am: r2(a / 12), ac, acm: r2(ac / 12), eco: r2(base * 12 - ac) }
 }
 
@@ -140,7 +141,7 @@ ${ld.map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)
         <div class="cp-l">
           <span class="cp-tag"><i class="ph-bold ph-gift"></i> Offre partenaire</span>
           <div class="cp-code"><strong class="long">${CODE}</strong><button type="button" class="copy" data-copy="${CODE}"><i class="ph ph-copy"></i><span>Copier</span></button></div>
-          <p class="cp-sub">en mensuel, et -21 % en annuel (10 % + 11 %)</p>
+          <p class="cp-sub">en mensuel. En annuel : -10 %, puis -11 %</p>
         </div>
         <div class="cp-r"><div class="cp-pct">-11 %</div><small>sur ta domiciliation</small></div>
       </div>
@@ -281,12 +282,12 @@ page({
   icone: 'tag',
   title: 'Code promo Les Tricolores : -11 % avec GUIDHOTE11',
   ogTitle: 'Code promo Les Tricolores GUIDHOTE11 : 11 % de réduction sur ta domiciliation',
-  description: 'Code promo Les Tricolores GUIDHOTE11 : -11 % sur ta domiciliation, -21 % en annuel avec la remise de 10 %. Calcul exact par formule et adresse.',
+  description: 'Code promo Les Tricolores GUIDHOTE11 : -11 % sur ta domiciliation, en plus des 10 % de remise du paiement annuel. Calcul exact par formule et adresse.',
   eyebrow: 'Code promo · Domiciliation',
   h1: `Code promo Les Tricolores : <em>-11 % avec ${CODE}</em>`,
-  lead: `Les Tricolores a créé le code ${CODE} pour les lecteurs de Guidhôte : 11 % de moins sur ta domiciliation d’entreprise. En paiement annuel, il s’additionne à la remise de 10 % que Les Tricolores accorde déjà : 21 % de moins au total. Et comme le tarif est fixe à vie, le prix obtenu avec le code reste le tien tant que dure ton contrat.`,
+  lead: `Les Tricolores a créé le code ${CODE} pour les lecteurs de Guidhôte : 11 % de moins sur ta domiciliation d’entreprise. En paiement annuel, Les Tricolores retire d’abord 10 %, puis le code retire 11 % sur ce prix déjà réduit : 19,9 % de moins au total. Et comme le tarif est fixe à vie, le prix obtenu avec le code reste le tien tant que dure ton contrat.`,
   points: POINTS,
-  faits: [['tag', 'Code', CODE], ['calendar', 'En mensuel', '-11 %'], ['calendar-check', 'En annuel', '-21 % (10 % + 11 %)'], ['lock', 'Prix', 'Fixe à vie']],
+  faits: [['tag', 'Code', CODE], ['calendar', 'En mensuel', '-11 %'], ['calendar-check', 'En annuel', '-10 %, puis -11 %'], ['lock', 'Prix', 'Fixe à vie']],
   sections: [
     sec('calcul', 'Calculateur', 'Ton prix exact <em>avec le code</em>', `  <div class="calc">
     <div class="card">
@@ -306,18 +307,18 @@ page({
     </div>
   </div>`),
     sec('tableau', 'En chiffres', 'Ce que le code <em>te fait gagner</em>', table(['Formule (adresse dès 14,90 €)', 'Mensuel', 'Mensuel + code', 'Annuel (par mois)', 'Annuel + code (par mois)', 'Économie par an'], lignesCode, 1),
-      `Prix HT, adresses à partir de 14,90 € HT par mois (Victor Hugo, Bastille, Neuilly, Vincennes, Les Lilas, Pontoise, Marseille), relevés en ${RELEVE}. En annuel, les 10 % de l’annuel et les 11 % du code s’additionnent : 21 % de moins. ${lien('prix', 'Prix de toutes les adresses')}.`),
+      `Prix HT, adresses à partir de 14,90 € HT par mois (Victor Hugo, Bastille, Neuilly, Vincennes, Les Lilas, Pontoise, Marseille), relevés en ${RELEVE}. En annuel, les 10 % de remise s’appliquent d’abord, puis les 11 % du code sur le prix déjà réduit : 19,9 % de moins au total. Exemple pour Scan : 237,60 € HT, puis 213,84 €, puis 190,32 € HT, en un seul paiement pour l’année. ${lien('prix', 'Prix de toutes les adresses')}.`),
     sec('offre', 'Mode d’emploi', `Utiliser ${CODE} <em>en 4 étapes</em>`, steps([
       ['Choisis ton adresse', 'à Paris (Victor Hugo, Bastille, Parc Monceau, Arc de Triomphe), en Île-de-France, à Lille, Lyon ou Marseille.'],
       ['Choisis ta formule', 'Essentiel (réexpédition mensuelle), Scan (courrier numérisé chaque jour) ou Premium (réexpédition quotidienne).'],
-      ['Choisis l’annuel', 'si tu veux le prix le plus bas : les 10 % de l’annuel et les 11 % du code s’additionnent, 21 % de moins.'],
+      ['Choisis l’annuel', 'si tu veux le prix le plus bas : 10 % de remise, puis 11 % avec le code sur le prix déjà réduit.'],
       [`Saisis ${CODE}`, 'au moment du paiement, en majuscules. La réduction de 11 % s’affiche avant de valider.'],
     ])),
     sec('conditions', 'Conditions', 'Ce que le code <em>couvre</em>', who([
       ['Paiement mensuel', 'yes', '<span>-11 % sur ton abonnement</span>'],
-      ['Paiement annuel', 'yes', '<span>-21 % : les 10 % de l’annuel plus les 11 % du code</span>'],
+      ['Paiement annuel', 'yes', '<span>-10 %, puis -11 % sur le prix déjà réduit : -19,9 % au total</span>'],
       ['Les 3 formules et les 11 adresses', 'yes', '<span>le code s’applique à la domiciliation</span>'],
-      ['Options en plus, salles de réunion, frais administratifs', 'mid', '<span>non précisé : vérifie le récapitulatif avant de payer</span>'],
+      ['Salles de réunion', 'no', '<span>tarif fixe de 14,99 € TTC de l’heure, sans le code</span>'],
     ]), 'Conditions communiquées par Les Tricolores en décembre 2026. Si le code ne passe pas, écris-moi : je préviens Les Tricolores.'),
     sec('limites', 'Honnêtement', 'À savoir <em>avant de signer</em>', limites([
       '« Sans engagement » ne veut pas dire sans durée : le Code de commerce impose un contrat de domiciliation d’au moins 3 mois. Lis le préavis dans les conditions générales.',
@@ -330,7 +331,7 @@ page({
   faq: [
     { q: 'Quel est le code promo Les Tricolores ?', a: `${CODE}. Il a été créé par Les Tricolores pour les lecteurs de guidhote.fr et retire 11 % sur ta domiciliation d’entreprise.` },
     { q: `Le code ${CODE} marche-t-il en paiement mensuel ?`, a: 'Oui : en mensuel, tu paies 11 % de moins. Par exemple 13,26 € HT au lieu de 14,90 € HT par mois pour la formule Essentiel à l’adresse la moins chère.' },
-    { q: 'Le code se cumule-t-il avec la remise annuelle ?', a: 'Oui, et les remises s’additionnent : 10 % pour l’annuel plus 11 % avec le code, soit 21 % de moins. Pour la formule Essentiel à 14,90 € HT par mois, l’année revient à 141,25 € HT au lieu de 178,80 € HT.' },
+    { q: 'Le code se cumule-t-il avec la remise annuelle ?', a: 'Oui, l’un après l’autre : 10 % pour l’annuel, puis 11 % sur le prix déjà réduit, soit 19,9 % de moins au total. Pour la formule Scan à 19,80 € HT par mois, l’année passe de 237,60 € à 190,32 € HT, en un seul paiement.' },
     { q: 'Le prix augmente-t-il après la première année ?', a: 'D’après Les Tricolores, non : le tarif est fixe à vie pour les clients sous contrat. Le prix obtenu avec le code reste le même chaque année.' },
     { q: 'Où saisir le code GUIDHOTE11 ?', a: 'Au moment du paiement en ligne, après avoir choisi ton adresse, ta formule et tes options. Le montant réduit s’affiche avant de valider.' },
     { q: 'Le code GUIDHOTE11 est-il valable pour une société déjà créée ?', a: 'Oui, il porte sur la domiciliation : pour créer ta société comme pour transférer le siège d’une société existante à une adresse des Tricolores.' },
@@ -342,7 +343,7 @@ page({
   var f=function(x){return x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'};
   var r=function(x){return Math.round(x*100+1e-9)/100};
   function up(){
-    var b=parseFloat(adr.value)+parseFloat(forn.value),m=r(b*0.89),a=r(b*12*0.79),eco=r(b*12-a);
+    var b=parseFloat(adr.value)+parseFloat(forn.value),m=r(b*0.89),a=r(r(b*12*0.9)*0.89),eco=r(b*12-a);
     if(mode==='m'){document.getElementById('c-big').innerHTML=f(m)+'<small>HT par mois</small>';document.getElementById('c-det').textContent='Au lieu de '+f(b)+' HT par mois sans code.';document.getElementById('c-eco').textContent=f(r((b-m)*12))+' HT économisés par an';}
     else{document.getElementById('c-big').innerHTML=f(r(a/12))+'<small>HT par mois</small>';document.getElementById('c-det').textContent='Soit '+f(a)+' HT pour l\\u2019année, au lieu de '+f(r(b*12))+' HT en mensuel sans code.';document.getElementById('c-eco').textContent=f(eco)+' HT économisés par an';}
   }
@@ -367,7 +368,7 @@ page({
   faits: [['currency-eur', 'Dès', '14,90 € HT/mois'], ['calendar-check', 'Annuel', '-10 %'], ['lock', 'Prix', 'Fixe à vie'], ['tag', 'Avec le code', '-11 % en plus']],
   sections: [
     sec('formules', 'Formules', 'Les 3 formules, <em>avec et sans le code</em>', `  <div class="cout2">
-    <div class="card"><p>Le prix d’une formule, c’est le prix de l’adresse choisie, plus les options comprises. À l’adresse la moins chère (14,90 € HT par mois), Essentiel coûte 14,90 € HT, Scan 19,80 € HT (scan quotidien à 4,90 €) et Premium 29,70 € HT (scan et réexpédition quotidienne à 9,90 €).</p><p>Toutes les formules comprennent l’adresse fiscale de ton entreprise, la réexpédition au moins mensuelle avec l’affranchissement, et la mise à disposition du courrier à l’agence de 9 h 30 à 18 h 30.</p><p>Les prix ci-contre sont les meilleurs possibles : paiement annuel et code ${CODE}, soit 21 % de moins (10 % + 11 %). ${lien('code', 'Le calcul du code')}.</p></div>
+    <div class="card"><p>Le prix d’une formule, c’est le prix de l’adresse choisie, plus les options comprises. À l’adresse la moins chère (14,90 € HT par mois), Essentiel coûte 14,90 € HT, Scan 19,80 € HT (scan quotidien à 4,90 €) et Premium 29,70 € HT (scan et réexpédition quotidienne à 9,90 €).</p><p>Toutes les formules comprennent l’adresse fiscale de ton entreprise, la réexpédition au moins mensuelle avec l’affranchissement, et la mise à disposition du courrier à l’agence de 9 h 30 à 18 h 30.</p><p>Les prix ci-contre sont les meilleurs possibles : paiement annuel et code ${CODE}, soit -10 %, puis -11 % sur le prix déjà réduit. ${lien('code', 'Le calcul du code')}.</p></div>
 ${prices(FORMULES.map(f => { const x = prix(14.90 + f.plus); return { k: f.nom, s: f.d, v: eur(x.acm), vs: `HT/mois en annuel avec le code (${eur(x.m)} sans)`, hot: f.hot } }))}
   </div>`),
     sec('adresses', 'Adresses', 'Les 11 adresses <em>et leur prix</em>', table(['Adresse', 'Ville', 'Dès (HT/mois)', 'Avec le code, mensuel', 'Avec le code, annuel (par mois)'],
@@ -377,7 +378,7 @@ ${prices(FORMULES.map(f => { const x = prix(14.90 + f.plus); return { k: f.nom, 
       ['scan', 'Scan du courrier', 'Ouverture et numérisation de chaque courrier : 4,90 € HT par mois.'],
       ['paper-plane-tilt', 'Réexpédition', 'Mensuelle comprise, hebdomadaire (le mercredi) 4,90 € HT, quotidienne 9,90 € HT par mois.'],
       ['users-three', 'Salles de réunion', '14,99 € TTC de l’heure, de 6 à 12 personnes, réservables depuis ton espace client.'],
-      ['scales', 'Accompagnement juridique', 'Offert avec la domiciliation pour créer ta société ou transférer ton siège. Les frais administratifs restent à ta charge.'],
+      ['scales', 'Création ou transfert de siège', 'Création de société : 300 € HT. Transfert de siège : 435 € HT. Toutes les formalités sont comprises (greffe, annonce légale), d’après Les Tricolores en décembre 2026.'],
       ['phone', 'Standard téléphonique', 'Une ligne dédiée avec prise de messages. Prix sur demande.'],
       ['device-mobile', 'Espace client et application', 'Courriers, factures, options et formalités en ligne. L’application sert à lire le courrier numérisé (Scan et Premium).'],
     ], 'feat3')),
@@ -393,11 +394,11 @@ ${prices(FORMULES.map(f => { const x = prix(14.90 + f.plus); return { k: f.nom, 
   go: { t: 'La grille du jour', d: 'Les prix peuvent évoluer pour les nouveaux contrats : vérifie celui de ton adresse au moment de souscrire, puis saisis le code.' },
   liens: [LIENS.code, LIENS.vs, LIENS.avis, LIENS.comparatif],
   faq: [
-    { q: 'Combien coûte Les Tricolores ?', a: 'De 14,90 € HT par mois (formule Essentiel, adresse la moins chère) à 29,70 € HT par mois (Premium), relevés en décembre 2026. Avec le paiement annuel et le code GUIDHOTE11, l’Essentiel revient à 11,77 € HT par mois.' },
+    { q: 'Combien coûte Les Tricolores ?', a: 'De 14,90 € HT par mois (formule Essentiel, adresse la moins chère) à 29,70 € HT par mois (Premium), relevés en décembre 2026. Avec le paiement annuel et le code GUIDHOTE11, l’Essentiel revient à 11,94 € HT par mois.' },
     { q: 'Quelle est l’adresse la moins chère à Paris ?', a: 'Victor Hugo (Paris 16e) et Bastille (Paris 12e), dès 14,90 € HT par mois. Parc Monceau (8e) et Arc de Triomphe (17e) commencent à 17,90 € HT.' },
-    { q: 'Le paiement annuel est-il moins cher ?', a: 'Oui, Les Tricolores retire 10 % en paiement annuel. Avec le code GUIDHOTE11, les remises s’additionnent : 21 % de moins.' },
+    { q: 'Le paiement annuel est-il moins cher ?', a: 'Oui, Les Tricolores retire 10 % en paiement annuel. Le code GUIDHOTE11 retire ensuite 11 % sur ce prix déjà réduit : 19,9 % de moins au total.' },
     { q: 'Y a-t-il des frais de dossier ou une caution ?', a: 'Non, d’après Les Tricolores : ni frais de dossier, ni caution. Tu paies seulement ton abonnement et tes options.' },
-    { q: 'Combien coûte une salle de réunion ?', a: '14,99 € TTC de l’heure, pour 6 à 12 personnes, d’après Les Tricolores. Elle se réserve depuis l’espace client.' },
+    { q: 'Combien coûte une salle de réunion ?', a: '14,99 € TTC de l’heure, pour 6 à 12 personnes, d’après Les Tricolores. Elle se réserve depuis l’espace client. Le code GUIDHOTE11 ne s’y applique pas.' },
     { q: 'Les prix augmentent-ils ?', a: 'Pas pour toi une fois sous contrat : Les Tricolores annonce un tarif fixe à vie. La grille peut changer pour les nouveaux clients.' },
   ],
   sources: [SRC_TRICO, SRC_DOM_SOC],
@@ -427,7 +428,7 @@ page({
       ['buildings', 'Propriétaire de ses adresses', 'Les Tricolores indique être propriétaire de ses adresses : moins de risque de devoir changer de siège parce qu’un bail a pris fin.'],
       ['hand-coins', 'Ni frais de dossier ni caution', 'Tu paies ton abonnement, rien d’autre au départ.'],
       ['scan', 'Courrier numérisé', 'Avec Scan et Premium, chaque courrier est ouvert et scanné : tu le lis dans l’application, même en pleine saison.'],
-      ['scales', 'Création accompagnée', 'Les juristes accompagnent la création ou le transfert de siège, offert avec la domiciliation (frais administratifs à ta charge).'],
+      ['scales', 'Création accompagnée', 'Les juristes s’occupent de la création (300 € HT) ou du transfert de siège (435 € HT), toutes formalités comprises.'],
       ['users-three', 'Salles de réunion', 'À 14,99 € TTC de l’heure dans les agences, pour recevoir un client ou ton équipe.'],
     ], 'feat3')),
     sec('limites', 'Honnêtement', 'Les <em>limites</em>, honnêtement', limites([
@@ -448,14 +449,14 @@ page({
       ['La résiliation', 'par e-mail, avec un Kbis à la nouvelle adresse (changement de siège) ou un Kbis de radiation (fermeture), et un formulaire à remplir.'],
     ]), 'D’après la présentation partenaire des Tricolores (décembre 2026).'),
   ],
-  go: { t: `Essayer avec ${CODE}`, d: 'Choisis ton adresse et ta formule, puis saisis le code au paiement : 11 % de moins, et 21 % de moins en annuel.' },
+  go: { t: `Essayer avec ${CODE}`, d: 'Choisis ton adresse et ta formule, puis saisis le code au paiement : 11 % de moins, en plus des 10 % de l’annuel.' },
   liens: [LIENS.prix, LIENS.code, LIENS.vs, LIENS.comparatif],
   faq: [
     { q: 'Les Tricolores est-il fiable ?', a: 'Les Tricolores est une société de domiciliation qui indique être propriétaire de ses adresses. Toute société de domiciliation doit avoir un agrément préfectoral : tu peux le vérifier, comme pour n’importe quel domiciliataire.' },
     { q: 'Les Tricolores ou une domiciliation chez soi ?', a: 'Chez toi, c’est gratuit si ton bail, ta copropriété et l’urbanisme le permettent, mais ton adresse apparaît sur le Kbis et tes factures. Les Tricolores protège ton adresse et donne une adresse à Paris pour quelques euros par mois.' },
     { q: 'Le courrier est-il bien reçu ?', a: 'Il est mis à disposition à l’agence de 9 h 30 à 18 h 30, réexpédié au moins chaque mois, et scanné chaque jour avec les formules Scan et Premium.' },
     { q: 'Peut-on résilier facilement ?', a: 'Par e-mail, avec un justificatif (Kbis à la nouvelle adresse ou Kbis de radiation). Le contrat de domiciliation dure au moins 3 mois selon le Code de commerce : lis le préavis avant de signer.' },
-    { q: 'Existe-t-il un code promo ?', a: `Oui : ${CODE}, -11 % sur ta domiciliation, et -21 % en annuel (10 % + 11 %).` },
+    { q: 'Existe-t-il un code promo ?', a: `Oui : ${CODE}, -11 % sur ta domiciliation. En annuel, il s’applique après la remise de 10 % : 19,9 % de moins au total.` },
   ],
   sources: [SRC_TRICO, SRC_DOM_SOC, ['Avis Les Tricolores (Legalstart)', 'https://www.legalstart.fr/fiches-pratiques/avis-lestricolores/'], ['Avis Les Tricolores (LegalPlace)', 'https://www.legalplace.fr/guides/avis-les-tricolores/']],
 })
@@ -475,7 +476,7 @@ page({
   faits: [['house-line', 'Chez toi', 'Gratuit, sous conditions'], ['buildings', 'Bureau', 'Loyer et bail'], ['map-pin', 'Domiciliation', 'Dès 14,90 € HT/mois'], ['bank', 'CFE à Paris', 'Base minimum de 399 €']],
   sections: [
     sec('tableau', 'Comparatif', 'Les 3 options <em>côte à côte</em>', table(['Critère', 'Chez toi', 'Domiciliation (Les Tricolores)', 'Bureau loué'], [
-      ['Coût', 'Gratuit', `<b>Dès 14,90 € HT/mois</b>, 11,77 € avec annuel et code (-21 %)`, 'Loyer, charges, dépôt de garantie'],
+      ['Coût', 'Gratuit', `<b>Dès 14,90 € HT/mois</b>, ${eur(prix(14.90).acm)} avec annuel et code`, 'Loyer, charges, dépôt de garantie'],
       ['Ton adresse personnelle', 'Visible sur le Kbis et les factures', '<b class="ok">Protégée</b>', 'Protégée'],
       ['Conditions', 'Propriétaire ou locataire, résidence principale, aucune interdiction du bail, de la copropriété ou de l’urbanisme', 'Contrat de 3 mois minimum avec une société agréée', 'Bail commercial ou professionnel'],
       ['Base minimum de CFE', 'Celle de ta commune', '<b class="ok">Celle de la commune de l’adresse : 399 € à Paris</b> (CA jusqu’à 100 000 €)', 'Valeur locative du bureau'],
@@ -531,12 +532,12 @@ page({
   h1: 'Les Tricolores ou SeDomicilier : <em>lequel choisir ?</em>',
   lead: `Les deux domicilient ta société en ligne, à Paris et dans d’autres villes. La différence se joue sur trois points : l’engagement, la réexpédition du courrier et l’évolution du prix. J’ai relevé les tarifs des deux sites en ${RELEVE}, pour une société (SASU, SARL, SAS), et je les compare scénario par scénario.`,
   points: POINTS,
-  faits: [['currency-eur', 'Les Tricolores, mensuel', `${eur(T.scan.mc)} HT avec scan`], ['currency-eur', 'SeDomicilier, mensuel', '20 € HT'], ['lock', 'Prix Les Tricolores', 'Fixe à vie'], ['tag', 'Code', `-11 %, -21 % en annuel`]],
+  faits: [['currency-eur', 'Les Tricolores, mensuel', `${eur(T.scan.mc)} HT avec scan`], ['currency-eur', 'SeDomicilier, mensuel', '20 € HT'], ['lock', 'Prix Les Tricolores', 'Fixe à vie'], ['tag', 'Code', '-11 %, même en annuel']],
   sections: [
     sec('scenarios', 'En chiffres', 'Le prix réel, <em>scénario par scénario</em>', table(['Ton besoin (société, adresse la moins chère)', 'Les Tricolores avec GUIDHOTE11', 'SeDomicilier'], [
       ['Courrier scanné, sans engagement (mensuel)', `<b class="ok">${eur(T.scan.mc)} HT/mois</b> (Trico Scan, ${eur(T.scan.m)} sans code)`, '20 € HT/mois (Liberté)'],
       ['Courrier scanné et originaux réexpédiés chaque mois', `<b class="ok">${eur(T.scan.mc)} HT/mois</b> : la réexpédition mensuelle est comprise`, '30 € par mois : 20 € HT, plus 10 € de réexpédition mensuelle'],
-      ['Paiement à l’année', `<b class="ok">${eur(T.scan.acm)} HT/mois</b> en annuel (-21 %), ou ${eur(T.ess.acm)} HT sans scan`, '18 € HT/mois avec un engagement d’1 an'],
+      ['Paiement à l’année', `<b class="ok">${eur(T.scan.acm)} HT/mois</b> en annuel avec le code, ou ${eur(T.ess.acm)} HT sans scan`, '18 € HT/mois avec un engagement d’1 an'],
       ['Le plus bas possible', `${eur(T.ess.acm)} HT/mois (Essentiel en annuel avec le code)`, '14 € HT/mois avec un engagement de 3 ans'],
       ['Évolution du prix', '<b class="ok">Tarif fixe à vie</b>, annoncé par Les Tricolores', 'Non précisé sur le site'],
     ], 1), `Prix HT relevés en ${RELEVE} sur lestricolores.fr et sedomicilier.fr (offres « Entreprise »). Pour une micro-entreprise, SeDomicilier commence à 16 € HT par mois sans engagement. Les adresses plus prestigieuses coûtent plus cher chez les deux.`),
@@ -546,7 +547,7 @@ page({
       ['scan', 'Le scan du courrier', 'SeDomicilier numérise le courrier dans toutes ses offres (sous 72 h ouvrées). Chez Les Tricolores, le scan quotidien est dans Trico Scan et Premium.'],
       ['lock', 'Le prix dans la durée', `Les Tricolores annonce un tarif fixe à vie : le prix obtenu avec ${CODE} ne bouge plus. SeDomicilier ne dit rien sur l’évolution de ses prix.`],
       ['map-pin', 'Le choix d’adresses', 'SeDomicilier affiche 13 adresses à Paris et des adresses dans plus de 15 autres villes. Les Tricolores en a 11, dont 4 dans Paris (Victor Hugo, Bastille, Parc Monceau, Arc de Triomphe).'],
-      ['scales', 'La création de société', 'Les deux accompagnent la création ou le transfert sans honoraires, frais administratifs obligatoires à ta charge.'],
+      ['scales', 'La création de société', 'Les Tricolores : 300 € HT la création, 435 € HT le transfert de siège, formalités comprises. SeDomicilier accompagne sans honoraires, frais administratifs obligatoires à ta charge.'],
     ], 'feat3')),
     sec('choisir', 'Pour qui', 'Lequel <em>pour toi</em> ?', who([
       ['Tu veux le prix le plus bas sans t’engager plusieurs années', 'yes', `<span>Les Tricolores avec ${CODE}</span>`],
@@ -561,14 +562,14 @@ page({
       'Une domiciliation n’est pas un bureau : pour recevoir un client, il faut louer une salle.',
     ])),
   ],
-  go: { t: `Les Tricolores avec ${CODE}`, d: 'Courrier réexpédié chaque mois, tarif fixe à vie, et 21 % de moins en annuel avec le code.' },
+  go: { t: `Les Tricolores avec ${CODE}`, d: 'Courrier réexpédié chaque mois, tarif fixe à vie, et 11 % de moins avec le code, en plus des 10 % de l’annuel.' },
   liens: [LIENS.code, LIENS.prix, LIENS.avis, LIENS.blog],
   faq: [
     { q: 'Les Tricolores ou SeDomicilier : lequel est le moins cher ?', a: `Pour une société sans engagement, Les Tricolores avec ${CODE} : ${eur(T.scan.mc)} HT par mois avec le scan du courrier, contre 20 € HT chez SeDomicilier. SeDomicilier descend à 14 € HT par mois, mais avec un engagement de 3 ans.` },
     { q: 'La réexpédition du courrier est-elle comprise ?', a: 'Chez Les Tricolores, oui : réexpédition mensuelle dans toutes les formules, affranchissement compris. Chez SeDomicilier, c’est une option : 2,50 € par courrier ou 10 € par mois.' },
     { q: 'Le courrier est-il scanné ?', a: 'Chez SeDomicilier, dans toutes les offres, sous 72 h ouvrées. Chez Les Tricolores, chaque jour avec Trico Scan et Premium.' },
-    { q: 'Faut-il s’engager ?', a: 'Les prix les plus bas de SeDomicilier demandent 1 à 3 ans. Chez Les Tricolores, le mensuel est sans engagement long et l’annuel donne 10 % de remise, 21 % avec le code. Dans les deux cas, la loi impose un contrat d’au moins 3 mois.' },
-    { q: 'Existe-t-il un code promo ?', a: `Pour Les Tricolores, oui : ${CODE}, -11 % en mensuel et -21 % en annuel.` },
+    { q: 'Faut-il s’engager ?', a: 'Les prix les plus bas de SeDomicilier demandent 1 à 3 ans. Chez Les Tricolores, le mensuel est sans engagement long et l’annuel donne 10 % de remise, puis 11 % avec le code. Dans les deux cas, la loi impose un contrat d’au moins 3 mois.' },
+    { q: 'Existe-t-il un code promo ?', a: `Pour Les Tricolores, oui : ${CODE}, -11 % en mensuel. En annuel, il s’ajoute après la remise de 10 % : 19,9 % de moins au total.` },
   ],
   sources: [SRC_TRICO, ['SeDomicilier : tarifs', 'https://www.sedomicilier.fr/tarifs'], SRC_DOM_SOC],
 })
