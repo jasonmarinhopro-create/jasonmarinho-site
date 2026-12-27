@@ -2,14 +2,14 @@
 
 // Accueil d'Admin > Réseaux sociaux (22/12/2026, refonte demandée par Jason :
 // « clair, lisible, que je comprenne que c'est bien programmé, qu'il n'y a pas
-// de bug et que je puisse voir des stats »). De haut en bas : l'état (tout
-// fonctionne, ou ce qui ne va pas), une carte par réseau avec ses chiffres
+// de bug et que je puisse voir des stats »). De haut en bas : un raccourci vers chaque
+// page, ce qui ne va pas (seulement s'il y a un problème), une carte par réseau avec ses chiffres
 // (clic : le détail du réseau), les publications du jour, la suite de la
 // semaine et le rapport du dimanche. Règle des blocs (docs/claude/conventions.md).
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { ArrowSquareOut, CaretRight, CheckCircle, WarningCircle, XCircle, FilmStrip, Images, ImageSquare, FileText, ClockCountdown, Trophy } from '@phosphor-icons/react/dist/ssr'
+import { CaretRight, WarningCircle, XCircle, FilmStrip, Images, ImageSquare, FileText, ClockCountdown, Trophy } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { postFormat, coverOf, kindOf, estGuide, dejaSorti, type PostFormat, type PostKind } from '@/lib/social/autopilot'
 import { socialHealth, parseReport, mondayOf } from '@/lib/social/hub'
@@ -157,22 +157,21 @@ export default function SocialHome({ posts, comments, accounts, report, visits, 
           <h1 style={st.h1}>Réseaux sociaux</h1>
           <p style={st.sub}>{now ? cap(now.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' })) : '\u00A0'}</p>
         </div>
-        <div className={`sh-state ${level}`}>
-          {level === 'ok' ? <CheckCircle size={22} weight="fill" /> : level === 'warn' ? <WarningCircle size={22} weight="fill" /> : <XCircle size={22} weight="fill" />}
-          <div style={{ minWidth: 0 }}>
-            <strong>{level === 'ok' ? 'Tout fonctionne' : level === 'warn' ? 'À regarder' : 'Un problème à régler'}</strong>
-            {health && (level === 'ok'
-              ? <span>{health.scheduled} publication{health.scheduled > 1 ? 's' : ''} programmée{health.scheduled > 1 ? 's' : ''}{health.until ? ` jusqu’au ${new Date(health.until).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}` : ''} · aucune erreur</span>
-              : <ul>{health.issues.map((i, k) => <li key={k}>{i.text}</li>)}</ul>)}
-          </div>
-        </div>
         <nav className="sh-pages" aria-label="Mes pages">
-          <span style={st.small}>Mes pages</span>
           {Object.entries(PAGES).map(([p, url]) => {
             const m = PLATFORM_META[p]
-            return <a key={p} href={url} target="_blank" rel="noopener noreferrer" className="sh-page"><m.Icon size={16} weight="fill" style={{ color: m.color }} />{m.label}<ArrowSquareOut size={12} style={{ color: 'var(--text-3)' }} /></a>
+            return <a key={p} href={url} target="_blank" rel="noopener noreferrer" className="sh-page"><m.Icon size={18} weight="fill" style={{ color: m.color }} />{m.label}</a>
           })}
         </nav>
+        {health && level !== 'ok' && (
+          <div className={`sh-state ${level}`}>
+            {level === 'warn' ? <WarningCircle size={22} weight="fill" /> : <XCircle size={22} weight="fill" />}
+            <div style={{ minWidth: 0 }}>
+              <strong>{level === 'warn' ? 'À regarder' : 'Un problème à régler'}</strong>
+              <ul>{health.issues.map((x, n) => <li key={n}>{x.text}</li>)}</ul>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="sh-cards">
@@ -411,10 +410,10 @@ function WeekReport({ posts, visits, pins, report, now, full, onToggle, onOpen }
 const CSS = `
 .sh-click{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;transition:box-shadow .15s}
 .sh-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.sh-pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 100%;border-top:1px solid var(--border);padding-top:12px}
+.sh-pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sh-page{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--text);text-decoration:none;background:var(--panel-bg)}
 .sh-page:hover{background:var(--bg-2)}
-.sh-state{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;max-width:560px;flex:0 1 auto}
+.sh-state{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 16px;flex:1 1 100%}
 .sh-state strong{display:block;font-size:15px}
 .sh-state span,.sh-state li{font-size:12.5px;color:var(--text-2)}
 .sh-state ul{margin:2px 0 0;padding-left:16px}

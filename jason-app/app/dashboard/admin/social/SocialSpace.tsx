@@ -52,7 +52,7 @@ export function SpaceHeader({ space, accounts, tab, onTab, onBack, onDisconnect,
         </div>
         <div className="sp-accs">
           {space === 'youtube' ? (
-            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Connecté par Make</span>
+            <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} /><a href={PAGES.youtube} target="_blank" rel="noopener noreferrer" title="Voir la chaîne YouTube" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 2 }}>@guidhote</a></span>
           ) : space === 'pinterest' ? (
             <>
               <span className="sh-pill ok"><CheckCircle size={13} weight="fill" style={{ marginRight: 5 }} />Flux RSS branchés</span>

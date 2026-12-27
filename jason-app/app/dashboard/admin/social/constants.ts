@@ -15,12 +15,13 @@ export const PLATFORM_META: Record<string, { label: string; Icon: React.ElementT
 }
 
 // Pages publiques de Jason (27/12/2026, « je peux cliquer pour voir la page ») :
-// ligne « Mes pages » en haut de l'accueil et nom du compte dans chaque espace.
+// raccourcis en haut de l'accueil et nom du compte dans chaque espace.
 export const PAGES: Record<string, string> = {
   facebook: 'https://www.facebook.com/jasonmarinholcd',
   instagram: 'https://www.instagram.com/guidhote/',
   threads: 'https://www.threads.com/@guidhote',
   linkedin: 'https://www.linkedin.com/company/86240472',
+  youtube: 'https://www.youtube.com/@guidhote',
   pinterest: 'https://www.pinterest.fr/guidhote/',
 }
 

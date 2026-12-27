@@ -255,4 +255,4 @@ Choisi par l'audit (audience, effet sur Google, Reels réutilisés). `jason-app/
 
 ## Mes pages (27/12/2026, demande de Jason)
 
-- Liens publics de ses comptes : `PAGES` (`admin/social/constants.ts`), ligne « Mes pages » en haut de l'accueil et nom du compte cliquable dans chaque espace. YouTube à ajouter dès que Jason donne l'adresse de la chaîne.
+- Liens publics de ses comptes : `PAGES` (`admin/social/constants.ts`), un raccourci simple par réseau (icône et nom) en haut de l'accueil, et nom du compte cliquable dans chaque espace. L'encart « Tout fonctionne » est retiré : il ne s'affiche que s'il y a un problème (Jason : « je m'en fiche si tout est en ordre »).
