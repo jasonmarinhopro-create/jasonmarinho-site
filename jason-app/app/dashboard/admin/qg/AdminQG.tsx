@@ -1,23 +1,16 @@
 'use client'
 
-// QG Admin : un seul endroit pour tout ce qui attend une réponse. Refait le
-// 12/10/2026 (Jason : « revoir entièrement niveau UI et UX ») : boîte de
-// réception à gauche (Demandes d'hôtes, Membres Driing, Signalements,
-// Suggestions, avec ce qui reste à traiter), contenu à droite. Les demandes
-// d'hôtes ont leur fiche (DemandesHotes.tsx). Onglet ouvert : ?onglet=, sinon
-// celui qui a le plus à traiter (les demandes d'hôtes d'abord).
+// Boîtes secondaires du QG (?onglet=driing, reports, suggestions) : l'historique
+// complet. Ce qui attend une réponse est sur la page principale (QgView.tsx).
 
 import { useMemo, useState, useTransition } from 'react'
 import {
   Check, X, EnvelopeSimple, Trash, MagnifyingGlass,
   Crown, CheckCircle, Lightbulb, GraduationCap, Handshake,
-  ShieldStar, Heart, ArrowRight, House,
+  ArrowLeft,
 } from '@phosphor-icons/react/dist/ssr'
-import InlineStyle from '@/components/ui/InlineStyle'
-import DemandesHotes from './DemandesHotes'
-import type { DemandesQGData } from './demandes-load'
-import AdminHero, { adminAsideCard } from '../_ui/AdminHero'
-import { AMBER, BROWN, PINK, tint } from '../_ui/theme'
+import { AMBER, BROWN, tint } from '../_ui/theme'
+import Link from 'next/link'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import {
   confirmDriingMember, rejectDriingMember,
@@ -50,26 +43,15 @@ interface Suggestion {
   treated_at?: string | null
 }
 
-export type QGTab = 'hotes' | 'driing' | 'reports' | 'suggestions'
+export type QGTab = 'driing' | 'reports' | 'suggestions'
 type Tab = QGTab
 
 interface Props {
   initialDriing: DriingMember[]
   initialReports: Report[]
   initialSuggestions: Suggestion[]
-  demandes: DemandesQGData
-  initialTab: QGTab | null
-  initialDemandeId: string | null
+  tab: QGTab
 }
-
-// 18/11/2026 (Jason) : les 4 boîtes passent en ligne au-dessus du contenu
-// (avant : colonne de 232 px à gauche), le contenu prend toute la largeur.
-const QG_CSS = `
-.qg-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-@media(min-width:1000px){.qg-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:999px){.qg-nav{overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px 2px}.qg-nav::-webkit-scrollbar{display:none}.qg-nav-hint{display:none}.qg-nav-item{width:auto!important}}
-.qg-nav-item:hover{border-color:var(--accent-border)!important}
-`
 
 // ─── Helpers ──────────────────────────────────────────────────────────
 function fmtDate(iso: string) {
@@ -80,51 +62,16 @@ function daysSince(iso: string): number {
 }
 
 // ─── Component ────────────────────────────────────────────────────────
-export default function AdminQG({ initialDriing, initialReports, initialSuggestions, demandes, initialTab, initialDemandeId }: Props) {
+export default function AdminQG({ initialDriing, initialReports, initialSuggestions, tab }: Props) {
   const [driing, setDriing] = useState(initialDriing)
-  const [reports, setReports] = useState(initialReports)
   const [suggestions, setSuggestions] = useState(initialSuggestions)
   const [search, setSearch] = useState('')
   const [feedback, setFeedback] = useState<{ id: string; type: 'ok' | 'err'; msg: string } | null>(null)
   const [isPending, startT] = useTransition()
   const { confirm, dialog } = useConfirm()
 
-  // Counts pour les badges + auto-sélection de la tab prioritaire.
-  // Le badge "Signalements" compte les signalements non validés.
-  const [hotesCount, setHotesCount] = useState(() => demandes.demandes.filter(d => d.aTraiter).length)
-  const counts = useMemo(() => ({
-    hotes: hotesCount,
-    driing: driing.filter(m => m.driing_status === 'pending').length,
-    reports: reports.filter(r => !r.is_validated).length,
-    suggestions: suggestions.filter(sg => !sg.treated_at).length,
-  }), [driing, reports, suggestions, hotesCount])
-
-  const totalPending = counts.hotes + counts.driing + counts.reports + counts.suggestions
-
-  // Tab par défaut : celle qui a le plus d'actions en attente
-  const [tab, setTabState] = useState<Tab>(() => {
-    if (initialTab) return initialTab
-    if (counts.hotes > 0 || (counts.driing + counts.reports + counts.suggestions === 0)) return 'hotes'
-    if (counts.driing >= counts.reports && counts.driing >= counts.suggestions) return 'driing'
-    if (counts.reports >= counts.suggestions) return 'reports'
-    return 'suggestions'
-  })
-
-  function setTab(t: Tab) {
-    setTabState(t)
-    setSearch('')
-    try { const u = new URL(window.location.href); u.searchParams.set('onglet', t); u.searchParams.delete('demande'); window.history.replaceState(null, '', u.toString()) } catch { /* rien */ }
-  }
-
-  const NAV: Array<{ key: Tab; label: string; hint: string; count: number; total?: number; color: string; icon: React.ReactNode }> = [
-    { key: 'hotes', label: 'Demandes d’hôtes', hint: 'Besoins envoyés aux pros', count: counts.hotes, total: demandes.demandes.length, color: PINK, icon: <House size={16} weight="duotone" /> },
-    { key: 'driing', label: 'Membres Driing', hint: 'Accès à confirmer', count: counts.driing, color: AMBER, icon: <Heart size={16} weight="duotone" /> },
-    { key: 'reports', label: 'Signalements', hint: 'À modérer', count: counts.reports, color: 'var(--danger-text)', icon: <ShieldStar size={16} weight="duotone" /> },
-    { key: 'suggestions', label: 'Suggestions', hint: 'Idées des membres', count: counts.suggestions, color: BROWN, icon: <Lightbulb size={16} weight="duotone" /> },
-  ]
-  const current = NAV.find(n => n.key === tab)!
+  const TITRES: Record<Tab, string> = { driing: 'Membres Driing', reports: 'Signalements', suggestions: 'Suggestions' }
   const SECTION_DESC: Record<Tab, string> = {
-    hotes: 'Chaque besoin décrit sur guidhote.fr/trouver-un-pro : à qui il est parti, si les pros l’ont ouvert, et ce que tu peux en faire.',
     driing: 'Les membres qui se sont inscrits par Driing : confirme leur accès (gratuit, promis) ou refuse.',
     reports: 'Signalements publics à modérer, demandes de retrait, puis la console des signalements privés.',
     suggestions: 'Formations et partenaires proposés par les membres.',
@@ -144,7 +91,7 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
         setDriing(prev => prev.map(m => m.id === id ? { ...m, driing_status: 'pending' } : m))
         notify(id, 'err', `Erreur : ${res.error}`)
       } else {
-        notify(id, 'ok', 'Confirmé ✓')
+        notify(id, 'ok', 'Confirmé')
       }
     })
   }
@@ -207,56 +154,11 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
   return (
     <div style={s.root}>
       {dialog}
-      <InlineStyle css={QG_CSS} />
-      <AdminHero
-        section="QG demandes"
-        title="Tout ce qui attend"
-        em="ta réponse"
-        desc="Demandes d’hôtes, accès Driing, signalements et suggestions : une boîte de réception, une fiche par demande."
-        aside={
-          <div style={adminAsideCard}>
-            <div style={s.asideTitle}>{totalPending > 0 ? `${totalPending} à traiter` : 'Tout est à jour'}</div>
-            {NAV.map(n => (
-              <button key={n.key} type="button" onClick={() => setTab(n.key)} style={{ ...s.asideRow, ...(tab === n.key ? s.asideRowOn : {}) }}>
-                <span style={{ flex: 1, textAlign: 'left' }}>{n.label}</span>
-                <strong style={{ color: n.count > 0 ? 'var(--text)' : 'var(--text-3)' }}>{n.count}</strong>
-                <ArrowRight size={13} style={{ color: 'var(--text-muted)' }} />
-              </button>
-            ))}
-          </div>
-        }
-      />
-
-      <div className="qg-shell">
-        <nav className="qg-nav" aria-label="Boîtes du QG" style={s.nav}>
-          {NAV.map(n => {
-            const on = tab === n.key
-            return (
-              <button
-                key={n.key}
-                type="button"
-                className="qg-nav-item"
-                aria-current={on ? 'page' : undefined}
-                onClick={() => setTab(n.key)}
-                style={{ ...s.navItem, ...(on ? { border: `1px solid ${tint(n.color, 45)}`, background: tint(n.color, 8) } : {}) }}
-              >
-                <span style={{ ...s.navIcon, color: n.color, background: tint(n.color, 12) }}>{n.icon}</span>
-                <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{n.label}</span>
-                  <span className="qg-nav-hint" style={{ fontSize: 11.5, color: 'var(--text-3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{n.hint}</span>
-                </span>
-                {n.count > 0
-                  ? <span style={{ ...s.tabCount, background: n.color, color: '#fff' }}>{n.count}</span>
-                  : <span style={{ ...s.tabCount, color: 'var(--text-3)' }}>0</span>}
-              </button>
-            )
-          })}
-        </nav>
-
+      <Link href="/dashboard/admin/qg" prefetch={false} style={s.retour}><ArrowLeft size={15} /> Retour au QG</Link>
         <main style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <header style={s.sectionHead}>
             <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-              <h2 style={s.sectionTitle}>{current.label}</h2>
+              <h2 style={s.sectionTitle}>{TITRES[tab]}</h2>
               <p style={s.sectionDesc}>{SECTION_DESC[tab]}</p>
             </div>
             {(tab === 'driing' || tab === 'suggestions') && (
@@ -271,17 +173,6 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
               </div>
             )}
           </header>
-
-      {tab === 'hotes' && (
-        <DemandesHotes
-          initial={demandes.demandes}
-          pros={demandes.pros}
-          initialId={initialDemandeId}
-          suiviOk={demandes.suiviOk}
-          error={demandes.error}
-          onCount={setHotesCount}
-        />
-      )}
 
       {/* ── DRIING ── */}
       {tab === 'driing' && (
@@ -343,7 +234,7 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
       )}
 
       {/* ── REPORTS ── console des signalements (validation avant d'apparaître dans la base) */}
-      {tab === 'reports' && <SignalementsAdmin initialReports={reports} embedded />}
+      {tab === 'reports' && <SignalementsAdmin initialReports={initialReports} embedded />}
 
       {/* ── SUGGESTIONS ── */}
       {tab === 'suggestions' && (
@@ -401,7 +292,6 @@ export default function AdminQG({ initialDriing, initialReports, initialSuggesti
         </div>
       )}
         </main>
-      </div>
     </div>
   )
 }
@@ -434,6 +324,7 @@ function FbPill({ fb }: { fb: { type: 'ok' | 'err'; msg: string } }) {
 // ─── Styles ───────────────────────────────────────────────────────────
 const s: Record<string, React.CSSProperties> = {
   root: { width: '100%', padding: '20px var(--dash-page-px) 48px', display: 'flex', flexDirection: 'column' as const, gap: '16px' },
+  retour: { display: 'inline-flex', alignItems: 'center', gap: '7px', alignSelf: 'flex-start', padding: '10px 0', fontSize: '14px', fontWeight: 600, color: 'var(--accent-text)', textDecoration: 'none' },
   asideTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '18px', color: 'var(--text)' },
   asideRow: {
     display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 12px', borderRadius: '10px', width: '100%',

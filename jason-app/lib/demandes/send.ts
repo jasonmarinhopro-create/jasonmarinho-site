@@ -576,14 +576,22 @@ export async function fermerDemandeParId(id: string, raison: string): Promise<bo
  * suite chez d'autres pros proches. Les pros qui l'avaient sont considérés
  * comme relayés ; sans autre pro dans la zone, Jason est prévenu (QG).
  */
-export async function relancerMaintenant(demandeId: string, now = new Date()): Promise<{ nouveaux: number }> {
+export async function relancerMaintenant(demandeId: string, now = new Date(), qui: 'hote' | 'pro' = 'hote'): Promise<{ nouveaux: number }> {
   const db = getServiceClient()
   const { data, error } = await db.from('demandes_hotes').select('*').eq('id', demandeId).maybeSingle()
   if (error || !data) return { nouveaux: 0 }
   const r = data as unknown as DemandeRow
   // Demande d'exemple (e-mails de démonstration envoyés à Jason) : jamais transmise à de vrais pros
   if (r.status === 'close' || (r as { source?: string | null }).source === 'exemple') return { nouveaux: 0 }
-  const sentTo = r.sent_to.map(s => s.relaye_at ? s : { ...s, relaye_at: now.toISOString() })
+  // Les pros qui l'avaient prise sont écartés : sinon la demande resterait « prise en charge »
+  // et ne serait plus jamais relayée si les nouveaux pros ne répondent pas (26/12/2026)
+  const contactIds = r.sent_to.map(s => s.contact_id).filter(Boolean) as string[]
+  const { data: lignes } = contactIds.length ? await db.from(T[r.metier].contactTable).select('id, status').in('id', contactIds) : { data: [] }
+  const pris = new Set(((lignes ?? []) as Array<{ id: string; status: string }>).filter(c => c.status !== 'nouvelle').map(c => c.id))
+  const sentTo = r.sent_to.map(s => ({
+    ...s, relaye_at: s.relaye_at ?? now.toISOString(),
+    ...(!s.ecarte_at && s.contact_id && pris.has(s.contact_id) ? { ecarte_at: now.toISOString() } : {}),
+  }))
   const n = Math.max(0, Math.min(PROS_PAR_VAGUE, PROS_MAX_PAR_DEMANDE - r.sent_to.length))
   const apercusTo = r.apercus_to ?? []
   const deja = new Set([...r.sent_to.map(s => s.id), ...apercusTo.map(a => a.id)])
@@ -591,7 +599,7 @@ export async function relancerMaintenant(demandeId: string, now = new Date()): P
   if (!choix.pros.length) {
     const nouveauxApercus = await envoyerApercus(r, r.metier, choix.apercus, r.id)
     await majDemande(r.id, { sent_to: sentTo, apercus_to: [...apercusTo, ...nouveauxApercus], status: 'sans_pro', admin_notified_at: now.toISOString() })
-    const texte = 'L’hôte n’a pas encore trouvé (réponse à la relance de 48 h) et il n’y a plus d’autre pro dans la zone : à transmettre à la main.'
+    const texte = `${qui === 'pro' ? 'Le pro qui s’en occupait ne peut finalement pas' : 'L’hôte n’a pas encore trouvé (réponse à la relance)'} et il n’y a plus d’autre pro dans la zone : à transmettre à la main.`
     await sendAdminEmail({
       subject: `Demande d’hôte à relancer à la main : ${T[r.metier].label} à ${r.ville}`,
       text: `${anonymizedNeed(r)}\n\n${texte}\n\n${qgUrl(r.id)}`,

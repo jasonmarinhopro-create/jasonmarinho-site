@@ -1,8 +1,6 @@
-// Relances et avis (06/12/2026, refaite le 07/12/2026, Jason : « encore un
-// bug dans les écartements », « un suivi un peu plus poussé sans trop abuser
-// des appels »). Règle des blocs (docs/claude/conventions.md, « Trois blocs ») :
-// blocs blancs à 10 px, titre Fraunces dans le 1er bloc, plus de HubHero ni de
-// cartes bordées dans un bloc.
+// Résultats et avis (« Relances et avis » jusqu'au 26/12/2026, renommée car les
+// relances se suivent dans le QG) : est-ce que les hôtes trouvent leur pro, et où
+// ça bloque ? Maquette du 26/12/2026 validée par Jason.
 // Coût : les chiffres (demandes, statuts chez les pros, mises en relation,
 // avis, parrainages) sont lus une fois et gardés 10 minutes (tag admin-suivi,
 // vidé par la modération) ; seuls les avis signalés sont relus à chaque fois.
@@ -14,21 +12,24 @@ import { statsRelances, type StatRelance } from '@/lib/demandes/relance'
 import { parcoursDemandes, plusGrossePerte, repartitionNotes, delaiTxt, type LigneSuivi } from '@/lib/demandes/suivi'
 import { resumeAvis, noteFr } from '@/lib/avis/affichage'
 import { MOTIFS_REFUS } from '@/lib/parrainage/regles'
-import { cardTitle, cardHead } from '@/lib/ui/surface'
-import RelativeTime from '@/components/ui/RelativeTime'
+import Link from 'next/link'
+import { ArrowRight, CaretDown, Check, Clock, Hourglass, X } from '@phosphor-icons/react/dist/ssr'
+import { HH_CSS } from '../../hub-css'
+import { CARTES_CSS } from '../_ui/cartes-css'
 import InlineStyle from '@/components/ui/InlineStyle'
 import Moderation, { type AvisSignale } from './Moderation'
 
-export const metadata = { title: 'Relances et avis, admin' }
+export const metadata = { title: 'Résultats et avis, admin' }
 export const dynamic = 'force-dynamic'
 
 const CATEGORIE: Record<string, string> = { photographe: 'Photographes', menage: 'Ménage', depannage: 'Dépannage' }
 const CONTACTS: Record<string, string> = { photographe: 'photographer_contacts', menage: 'cleaner_contacts', depannage: 'depannage_contacts' }
 const METIER_KIND: Record<string, string> = { photographer: 'Photographe', cleaner: 'Ménage', depannage: 'Dépannage' }
 const jour = (iso: string | null) => iso ? new Date(iso).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', year: 'numeric' }) : '-'
-const pctTxt = (v: number | null) => v === null ? '-' : `${v} %`
-const part = (a: number, b: number) => b ? `${Math.round((a / b) * 100)} %` : '-'
 const nf = (n: number) => n.toLocaleString('fr-FR')
+
+const COURT: Record<string, string> = { recues: 'Reçues', envoyees: 'Envoyées à un pro', prises: 'Prises en charge', trouve: 'Pro trouvé', avis: 'Avis laissé' }
+const PERDU: Record<string, string> = { envoyees: 'sans pro', prises: 'sans réponse', trouve: 'sans nouvelles', avis: 'sans avis' }
 
 interface Fiche { id: string; full_name: string | null }
 interface Parrainage { id: string; parrain_kind: string; parrain_fiche_id: string; filleul_kind: string; filleul_fiche_id: string; statut: string; refus_motif: string | null; created_at: string; paye_at: string | null; recompense: string | null; recompense_pct: number | null; recompense_motif: string | null }
@@ -85,8 +86,11 @@ export default async function SuiviPage() {
   const statuts = new Map(Object.entries(d.statuts))
   const avisLaisses = d.notes.length
   const p = parcoursDemandes(d.demandes, statuts, avisLaisses, new Date())
-  const perte = plusGrossePerte(p.etapes)
-  const [recues, envoyees, prises, relancees, repondu, trouves] = p.etapes.map(e => e.n)
+  // Cinq étapes à l'écran : la relance et la réponse de l'hôte ne sont pas des étapes de la demande
+  const etapes = p.etapes.filter(e => e.cle in COURT)
+  const perte = plusGrossePerte(etapes)
+  const nb = (cle: string) => p.etapes.find(e => e.cle === cle)?.n ?? 0
+  const recues = nb('recues'), relancees = nb('relancees'), trouves = nb('trouve')
   const publies = d.notes.filter(n => n.statut === 'publie').map(n => n.note)
   const resume = resumeAvis(publies)
   const parVille = statsRelances(d.demandes, r => r.ville || 'Ville inconnue')
@@ -105,190 +109,110 @@ export default async function SuiviPage() {
   }))
 
   const payes = d.parrainages.filter(x => x.paye_at).length
-  const refuses = d.parrainages.filter(x => x.statut === 'refuse').length
   const recompenses = d.parrainages.filter(x => x.recompense === 'accordee').length
 
-  const aRetenir = recues === 0
-    ? 'Aucune demande pour le moment : les chiffres se rempliront avec les premières demandes de Trouver un pro.'
-    : perte
-      ? `La plus grosse perte est entre « ${perte.de.label.toLowerCase()} » et « ${perte.vers.label.toLowerCase()} » : ${nf(perte.de.n - perte.vers.n)} sur ${nf(perte.de.n)} (${Math.round(perte.perte * 100)} %).`
-      : `${nf(trouves)} hôte${trouves > 1 ? 's ont' : ' a'} trouvé son pro sur ${nf(recues)} demande${recues > 1 ? 's' : ''}.`
-  const max = Math.max(1, recues)
+  const versQg = <Link prefetch={false} className="hh-cta y" href="/dashboard/admin/qg">Voir les demandes <ArrowRight size={16} weight="bold" /></Link>
+  const ouCaBloque = perte ? `Ça bloque surtout entre « ${perte.de.label.toLowerCase()} » et « ${perte.vers.label.toLowerCase()} » : ${nf(perte.de.n - perte.vers.n)} demande${perte.de.n - perte.vers.n > 1 ? 's' : ''} perdue${perte.de.n - perte.vers.n > 1 ? 's' : ''} en route.` : ''
+  const n = avisSignales.length
+  const hero = n
+    ? { h: n > 1 ? <>{n} avis <em>à relire</em></> : <>Un avis <em>à relire</em></>, t: 'Quelqu’un conteste l’avis d’un hôte : tu le gardes ou tu le retires.', b: <a className="hh-cta y" href="#avis">Relire <ArrowRight size={16} weight="bold" /></a> }
+    : trouves
+      ? { h: <>{nf(trouves)} hôte{trouves > 1 ? 's' : ''} sur {nf(relancees)} {trouves > 1 ? 'ont' : 'a'} <em>trouvé {trouves > 1 ? 'leur' : 'son'} pro</em></>, t: ouCaBloque || 'Parmi les hôtes à qui j’ai demandé des nouvelles.', b: versQg }
+      : recues
+        ? { h: <>{nf(recues)} demande{recues > 1 ? 's' : ''} <em>reçue{recues > 1 ? 's' : ''}</em></>, t: `Aucun hôte n’a encore dit avoir trouvé son pro. ${ouCaBloque}`.trim(), b: versQg }
+        : { h: <>Pas encore <em>de demande</em></>, t: 'Dès les premières demandes, tu verras ici combien d’hôtes trouvent leur pro, et où ça bloque.', b: null }
+  // Jamais de zéro seul : un chiffre s'affiche quand il dit quelque chose
+  const chiffres = ([
+    p.delaiReponseH !== null && ['Réponse des hôtes', delaiTxt(p.delaiReponseH), 'en général'],
+    resume && ['Avis publiés', nf(resume.nombre), `moyenne ${noteFr(resume.moyenne)}`],
+    p.relancesAVenir > 0 && ['Relances', nf(p.relancesAVenir), 'partent sous 48 h'],
+    p.recues30 > 0 && ['Demandes', nf(p.recues30), 'sur 30 jours'],
+  ].filter(Boolean) as string[][]).slice(0, 3)
+  const montreAvis = n > 0 || avisLaisses > 0
+  const reps = ([['trouve', 'Trouvé', Check], ['pas_encore', 'Pas encore', Clock], ['plus_besoin', 'Plus besoin', X], ['sans_reponse', 'Sans réponse', Hourglass]] as const).filter(([k]) => p.reponses[k] > 0)
 
   return (
-    <div style={st.page}>
-      <InlineStyle css={CSS} />
-      {d.migrationAbsente && <p className="jm-block" style={st.alerte}>La migration 209 n’est pas encore appliquée : les chiffres des relances apparaîtront après son passage.</p>}
-
-      <section className="jm-block" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <header style={st.hello}>
-          <div style={{ minWidth: 0, flex: '1 1 320px' }}>
-            <h1 style={st.h1}>Relances et avis</h1>
-            <p style={st.sub}>Ce que deviennent les demandes de Trouver un pro : envoi aux pros, relance des hôtes à 48 h, mises en relation et avis vérifiés.</p>
-          </div>
-          <p style={st.maj}>Chiffres du <RelativeTime iso={d.lu} />, recalculés toutes les 10 minutes</p>
-        </header>
-        <div className="jm-strip">
-          <div><span style={st.k}>Demandes reçues</span><span style={st.v}>{nf(recues)}</span><span style={st.s}>dont {nf(p.recues30)} en 30 jours</span></div>
-          <div><span style={st.k}>Prises en charge par un pro</span><span style={st.v}>{part(prises, envoyees)}</span><span style={st.s}>{nf(prises)} sur {nf(envoyees)} envoyées</span></div>
-          <div><span style={st.k}>Pro trouvé</span><span style={st.v}>{part(trouves, relancees)}</span><span style={st.s}>des hôtes relancés ({nf(trouves)} sur {nf(relancees)})</span></div>
-          <div><span style={st.k}>Avis publiés</span><span style={st.v}>{nf(resume?.nombre ?? 0)}</span><span style={st.s}>{resume ? `moyenne ${noteFr(resume.moyenne)} / 5` : 'aucun pour le moment'}</span></div>
-        </div>
-      </section>
-
-      <section className="jm-block">
-        <div style={cardHead}><h2 style={cardTitle}>Le parcours d’une demande</h2><span style={st.s}>depuis le début (les demandes sont gardées 12 mois)</span></div>
-        <ol style={st.funnel}>
-          {p.etapes.map((e, i) => {
-            const prev = i ? p.etapes[i - 1].n : null
-            const fort = perte?.vers.cle === e.cle
-            return (
-              <li key={e.cle} className="sv-step">
-                <span style={st.stepL}>{e.label}</span>
-                <span style={st.track}><i style={{ ...st.fill, width: `${(e.n / max) * 100}%`, background: fort ? '#E0A800' : 'var(--accent-text)' }} /></span>
-                <span style={st.stepN}>{nf(e.n)}</span>
-                <span style={{ ...st.stepP, color: fort ? 'var(--ton-ambre)' : 'var(--text-3)' }}>{prev === null ? '' : part(e.n, prev)}</span>
-              </li>
-            )
-          })}
-        </ol>
-        <p style={st.insight}><strong>À retenir :</strong> {aRetenir}</p>
-        <div className="sv-facts">
-          <div><span style={st.k}>Réponses à la relance</span>
-            <span style={st.split}>
-              {[['trouve', 'Trouvé', 'var(--accent-text)'], ['pas_encore', 'Pas encore', '#E0A800'], ['plus_besoin', 'Plus besoin', 'var(--text-3)'], ['sans_reponse', 'Sans réponse', 'var(--line-soft)']].map(([k, l, c]) => {
-                const n = p.reponses[k as keyof typeof p.reponses]
-                return n ? <i key={k} title={`${l} : ${n}`} style={{ flex: n, background: c }} /> : null
-              })}
-            </span>
-            <span style={st.s}>{nf(p.reponses.trouve)} trouvé, {nf(p.reponses.pas_encore)} pas encore, {nf(p.reponses.plus_besoin)} plus besoin, {nf(p.reponses.sans_reponse)} sans réponse</span>
-          </div>
-          <div><span style={st.k}>Délai de réponse des hôtes</span><span style={st.fv}>{delaiTxt(p.delaiReponseH)}</span><span style={st.s}>médiane après la relance ({nf(repondu)} réponse{repondu > 1 ? 's' : ''})</span></div>
-          <div><span style={st.k}>Relances à venir</span><span style={st.fv}>{nf(p.relancesAVenir)}</span><span style={st.s}>demandes de moins de 48 h encore ouvertes</span></div>
-          <div><span style={st.k}>Sans pro dans la zone</span><span style={st.fv}>{nf(p.sansPro)}</span><span style={st.s}>à transmettre depuis le QG</span></div>
-        </div>
-      </section>
-
-      <div className="jm-cols2">
-        <section className="jm-block">
-          <div style={cardHead}><h2 style={cardTitle}>Par métier et par ville</h2><span style={st.s}>hôtes relancés</span></div>
-          <TableStats rows={parCategorie} titre="Métier" />
-          <div style={{ height: 18 }} />
-          <TableStats rows={parVille} titre="Ville" />
+    <div className="ac ac-page">
+      <InlineStyle css={HH_CSS + CARTES_CSS} />
+      <div className="ac-g">
+        <section className="hh-c hh-hero lo">
+          <div className="hh-hero-top"><h1 className="hh-h1">{hero.h}</h1><p className="hh-lead">{hero.t}</p>{hero.b}</div>
+          {chiffres.length > 0 && <div className="hh-hstats" style={{ gridTemplateColumns: `repeat(${chiffres.length},minmax(0,1fr))` }}>{chiffres.map(c => <div key={c[0]}><small>{c[0]}</small><b>{c[1]}</b><i>{c[2]}</i></div>)}</div>}
         </section>
-        <section className="jm-block">
-          <div style={cardHead}><h2 style={cardTitle}>Avis</h2>{avisSignales.length > 0 && <span style={st.badge}>{avisSignales.length} à relire</span>}</div>
-          <div className="jm-secs" style={{ marginTop: 10 }}>
-            <div>
-              <h3 style={st.h3}>Avis signalés à relire</h3>
-              <Moderation avis={avisSignales} />
-            </div>
-            <div>
-              <h3 style={st.h3}>Des mises en relation aux avis</h3>
-              <p style={st.line}>{nf(d.mer.total)} mise{d.mer.total > 1 ? 's' : ''} en relation, {nf(d.mer.avisDemandes)} avis demandé{d.mer.avisDemandes > 1 ? 's' : ''}, {nf(avisLaisses)} laissé{avisLaisses > 1 ? 's' : ''} ({part(avisLaisses, d.mer.avisDemandes)} des demandes d’avis).</p>
-            </div>
-            {publies.length > 0 && (
-              <div>
-                <h3 style={st.h3}>Notes des avis publiés</h3>
-                {repartitionNotes(publies).map(r => (
-                  <div key={r.note} style={st.noteRow}>
-                    <span style={{ width: 26, color: 'var(--text-2)' }}>{r.note} ★</span>
-                    <span style={st.track}><i style={{ ...st.fill, width: `${(r.n / publies.length) * 100}%`, background: '#E0A800' }} /></span>
-                    <span style={{ width: 28, textAlign: 'right' }}>{r.n}</span>
+
+        {recues > 0 && (
+          <section className={`hh-c${montreAvis ? ' s2' : ''}`}>
+            <h2 className="ac-t">Le chemin d’une demande</h2>
+            <div className="ac-fu">
+              {etapes.map((e, i) => {
+                const perdu = i ? etapes[i - 1].n - e.n : 0
+                return (
+                  <div key={e.cle} className={perte?.vers.cle === e.cle ? 'lk' : undefined}>
+                    <span>{COURT[e.cle] ?? e.label}</span>
+                    <span className="ba"><i style={{ width: `${(e.n / recues) * 100}%` }} /></span>
+                    <b>{nf(e.n)}</b>
+                    <span className="p">{perdu > 0 ? `${nf(perdu)} ${PERDU[e.cle]}` : ''}</span>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      </div>
-
-      <section className="jm-block">
-        <div style={cardHead}><h2 style={cardTitle}>Parrainages entre pros</h2>
-          <span style={st.s}>{d.parrainages.length ? `${nf(d.parrainages.length)} inscrit${d.parrainages.length > 1 ? 's' : ''}, ${nf(payes)} payé${payes > 1 ? 's' : ''}, ${nf(refuses)} refusé${refuses > 1 ? 's' : ''}, ${nf(recompenses)} réduction${recompenses > 1 ? 's' : ''} accordée${recompenses > 1 ? 's' : ''}` : ''}</span>
-        </div>
-        {!d.parrainages.length ? <p style={st.vide}>Aucun parrainage pour le moment.</p> : (
-          <div style={st.tableWrap}>
-            <table style={st.table}>
-              <thead><tr>{['Parrain', 'Filleul', 'Inscrit le', 'Payé le', 'Récompense'].map(h => <th key={h} style={st.th}>{h}</th>)}</tr></thead>
-              <tbody>
-                {d.parrainages.map(x => (
-                  <tr key={x.id}>
-                    <td style={st.td}>{d.noms[x.parrain_fiche_id] ?? 'Fiche supprimée'} <span style={st.s}>({METIER_KIND[x.parrain_kind] ?? x.parrain_kind})</span></td>
-                    <td style={st.td}>{d.noms[x.filleul_fiche_id] ?? 'Fiche supprimée'} <span style={st.s}>({METIER_KIND[x.filleul_kind] ?? x.filleul_kind})</span></td>
-                    <td style={st.td}>{jour(x.created_at)}</td>
-                    <td style={st.td}>{x.statut === 'refuse' ? <span style={st.s}>Refusé : {MOTIFS_REFUS[x.refus_motif ?? ''] ?? x.refus_motif}</span> : jour(x.paye_at)}</td>
-                    <td style={st.td}>{x.recompense === 'accordee' ? `-${x.recompense_pct} % au parrain` : x.recompense === 'plafond' ? 'Plafond atteint' : x.recompense === 'refusee' ? <span style={st.s}>Refusée : {MOTIFS_REFUS[x.recompense_motif ?? ''] ?? x.recompense_motif}</span> : '-'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                )
+              })}
+            </div>
+            {perte && <p className="ac-n push">En jaune, l’endroit où tu en perds le plus.</p>}
+          </section>
         )}
-      </section>
+
+        {montreAvis && (
+          <section id="avis" className={`hh-c${recues > 0 ? ' s2' : ''}`} style={{ scrollMarginTop: 80 }}>
+            <h2 className="ac-t">Avis des hôtes</h2>
+            {resume && <div className="hh-big">{noteFr(resume.moyenne)}<small>sur 5, {nf(resume.nombre)} avis publié{resume.nombre > 1 ? 's' : ''}</small></div>}
+            {n ? <Moderation avis={avisSignales} /> : <p className="ac-n" style={{ marginTop: 10 }}>Aucun avis contesté.</p>}
+          </section>
+        )}
+
+        {reps.length > 0 && (
+          <section className={`hh-c${d.parrainages.length ? ' s2' : ''}`}>
+            <h2 className="ac-t">Réponses à tes relances</h2>
+            <div style={{ marginTop: 6 }}>{reps.map(([k, l, Icon]) => <div key={k} className="ac-r"><span className="ac-ic"><Icon size={17} /></span><span className="x"><b>{l}</b></span><span className="ac-tag">{nf(p.reponses[k])} hôte{p.reponses[k] > 1 ? 's' : ''}</span></div>)}</div>
+          </section>
+        )}
+
+        {d.parrainages.length > 0 && (
+          <section className={`hh-c${reps.length ? ' s2' : ''}`}>
+            <h2 className="ac-t">Parrainages entre pros</h2>
+            <div className="hh-big">{nf(d.parrainages.length)}<small>pro{d.parrainages.length > 1 ? 's' : ''} parrainé{d.parrainages.length > 1 ? 's' : ''}</small></div>
+            <p className="ac-n push">{[payes && `${nf(payes)} ${payes > 1 ? 'ont' : 'a'} payé sa fiche`.replace('ont payé sa', 'ont payé leur'), recompenses && `${nf(recompenses)} réduction${recompenses > 1 ? 's' : ''} accordée${recompenses > 1 ? 's' : ''}`].filter(Boolean).join(', ') || 'Aucun n’a encore payé sa fiche.'}</p>
+          </section>
+        )}
+
+        {d.parrainages.length > 0 && (
+          <details className="ac-f">
+            <summary><span>Le détail des parrainages</span><small>qui a parrainé qui</small><CaretDown className="car" size={16} /></summary>
+            <div>
+              {d.parrainages.map(x => (
+                <div key={x.id} className="ac-r">
+                  <span className="x"><b>{d.noms[x.parrain_fiche_id] ?? 'Fiche supprimée'} a parrainé {d.noms[x.filleul_fiche_id] ?? 'une fiche supprimée'}</b>
+                    <small>{METIER_KIND[x.filleul_kind] ?? x.filleul_kind}, inscrit le {jour(x.created_at)}{x.statut === 'refuse' ? `, refusé : ${MOTIFS_REFUS[x.refus_motif ?? ''] ?? x.refus_motif}` : x.paye_at ? `, payé le ${jour(x.paye_at)}` : ''}{x.recompense === 'refusee' ? `, réduction refusée : ${MOTIFS_REFUS[x.recompense_motif ?? ''] ?? x.recompense_motif}` : ''}</small></span>
+                  {x.recompense === 'accordee' ? <span className="ac-tag">{x.recompense_pct} % de réduction</span> : x.recompense === 'plafond' ? <span className="ac-tag">plafond atteint</span> : null}
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
+
+        {parCategorie.length > 0 && (
+          <details className="ac-f">
+            <summary><span>Par ville et par métier</span><small>combien d’hôtes relancés ont trouvé</small><CaretDown className="car" size={16} /></summary>
+            <div><TableStats rows={[...parCategorie, ...parVille]} /></div>
+          </details>
+        )}
+      </div>
     </div>
   )
 }
 
-function TableStats({ rows, titre }: { rows: StatRelance[]; titre: string }) {
-  if (!rows.length) return <p style={st.vide}>Aucune relance envoyée pour le moment.</p>
+function TableStats({ rows }: { rows: StatRelance[] }) {
   return (
-    <div style={st.tableWrap}>
-      <table style={st.table}>
-        <thead><tr>{[titre, 'Relances', 'Réponses', 'Trouvé', 'Taux de réponse', 'Réussite'].map(h => <th key={h} style={st.th}>{h}</th>)}</tr></thead>
-        <tbody>
-          {rows.map(r => (
-            <tr key={r.cle}>
-              <td style={st.td}>{r.cle}</td><td style={st.td}>{r.relancees}</td><td style={st.td}>{r.reponses}</td><td style={st.td}>{r.trouves}</td>
-              <td style={st.td}>{pctTxt(r.tauxReponse)}</td><td style={st.td}>{pctTxt(r.tauxReussite)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className="ac-table"><tbody>
+      {rows.map(r => <tr key={r.cle}><td>{r.cle}</td><td>{r.trouves ? `${r.trouves} trouvé${r.trouves > 1 ? 's' : ''}` : 'aucun trouvé'} sur {r.relancees}{r.reponses < r.relancees ? `, ${r.relancees - r.reponses} sans réponse` : ''}</td></tr>)}
+    </tbody></table>
   )
-}
-
-// Sans apostrophe ni chevron (InlineStyle)
-const CSS = `
-.sv-step { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 44px 48px; align-items: center; gap: 12px; padding: 7px 0; font-size: 13.5px; }
-.sv-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border-radius: 12px; overflow: hidden; margin-top: 16px; }
-.sv-facts div { background: var(--tile-bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-@media (max-width: 1000px) { .sv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) {
-  .sv-step { grid-template-columns: minmax(0, 1fr) 40px 44px; row-gap: 4px; }
-  .sv-step span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
-  .sv-facts { grid-template-columns: minmax(0, 1fr); }
-}
-`
-
-const st: Record<string, React.CSSProperties> = {
-  // Onglets admin au-dessus (déjà 10 px sous l'en-tête) : 10 px entre eux et le 1er bloc
-  page: { padding: '10px var(--dash-page-px) 48px', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 },
-  alerte: { margin: 0, fontSize: 14, color: 'var(--text)' },
-  hello: { display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 20px' },
-  h1: { margin: 0, fontFamily: 'var(--font-fraunces), serif', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 30px)', lineHeight: 1.1, color: 'var(--text)' },
-  sub: { margin: '6px 0 0', fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5, maxWidth: 640 },
-  maj: { margin: 0, fontSize: 12.5, color: 'var(--text-3)' },
-  k: { fontSize: 12.5, color: 'var(--text-3)' },
-  v: { fontFamily: 'var(--font-fraunces), serif', fontSize: 26, lineHeight: 1.15, color: 'var(--text)' },
-  fv: { fontFamily: 'var(--font-fraunces), serif', fontSize: 20, lineHeight: 1.2, color: 'var(--text)' },
-  s: { fontSize: 12.5, color: 'var(--text-3)' },
-  funnel: { listStyle: 'none', margin: '10px 0 0', padding: 0 },
-  stepL: { color: 'var(--text)', minWidth: 0 },
-  track: { position: 'relative', height: 10, borderRadius: 99, background: 'var(--tile-bg)', overflow: 'hidden', flex: 1, minWidth: 0 },
-  fill: { position: 'absolute', inset: '0 auto 0 0', borderRadius: 99, minWidth: 2 },
-  stepN: { textAlign: 'right', fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums' },
-  stepP: { textAlign: 'right', fontSize: 12.5, fontVariantNumeric: 'tabular-nums' },
-  insight: { margin: '12px 0 0', padding: '10px 14px', borderRadius: 12, background: 'var(--accent-bg)', border: '1px solid var(--accent-border)', fontSize: 13.5, color: 'var(--text)', lineHeight: 1.5 },
-  split: { display: 'flex', height: 10, borderRadius: 99, overflow: 'hidden', background: 'var(--line-soft)', gap: 2, margin: '4px 0' },
-  h3: { margin: '0 0 8px', fontSize: 13.5, fontWeight: 700, color: 'var(--text)' },
-  line: { margin: 0, fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
-  noteRow: { display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, padding: '3px 0' },
-  badge: { fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 99, background: 'rgba(255,213,107,.28)', border: '1px solid rgba(224,168,0,.45)', color: 'var(--text)' },
-  vide: { margin: 0, fontSize: 14, color: 'var(--text-2)' },
-  tableWrap: { overflowX: 'auto', minWidth: 0 },
-  table: { width: '100%', borderCollapse: 'collapse', fontSize: 13.5 },
-  th: { textAlign: 'left', padding: '8px 10px 8px 0', borderBottom: '1px solid var(--line-soft)', color: 'var(--text-3)', fontWeight: 600, fontSize: 12.5, whiteSpace: 'nowrap' },
-  td: { padding: '9px 10px 9px 0', borderBottom: '1px solid var(--line-soft)', color: 'var(--text)', verticalAlign: 'top' },
 }

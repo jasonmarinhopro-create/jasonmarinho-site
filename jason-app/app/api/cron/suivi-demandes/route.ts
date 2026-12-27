@@ -5,6 +5,7 @@
 // (chaque envoi est marqué en base avant de partir).
 import { NextResponse } from 'next/server'
 import { envoyerRelancesHotes } from '@/lib/demandes/relance-serveur'
+import { suivreDemandes } from '@/lib/demandes/suite-serveur'
 import { envoyerDemandesAvis } from '@/lib/avis/serveur'
 import { rattraperParrainages } from '@/lib/parrainage/serveur'
 import { envoyerExemplaires } from '@/lib/suivi/exemplaires'
@@ -22,6 +23,8 @@ export async function GET(req: Request) {
   if (new URL(req.url).searchParams.get('exemplaires') === '1') return NextResponse.json({ ok: true, ...(await envoyerExemplaires()) })
   const out: Record<string, unknown> = {}
   try { out.relances = await envoyerRelancesHotes() } catch (e) { out.relances = 'erreur'; log.error('relances', { err: String(e) }) }
+  // Jour 5 (2e e-mail à l'hôte, « Où en es-tu ? » au pro) et rangement au jour 14 (26/12/2026)
+  try { out.suite = await suivreDemandes() } catch (e) { out.suite = 'erreur'; log.error('suite des demandes', { err: String(e) }) }
   try { out.avis = await envoyerDemandesAvis() } catch (e) { out.avis = 'erreur'; log.error('avis', { err: String(e) }) }
   try { out.parrainages = await rattraperParrainages() } catch (e) { out.parrainages = 'erreur'; log.error('parrainages', { err: String(e) }) }
   return NextResponse.json({ ok: true, ...out })

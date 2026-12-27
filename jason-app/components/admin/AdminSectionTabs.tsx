@@ -16,7 +16,7 @@ const SECTIONS: Array<{ label: string; tabs: Tab[] }> = [
     label: 'QG demandes',
     tabs: [
       { href: '/dashboard/admin/qg', label: 'QG', hint: 'Demandes à traiter', Icon: ShieldCheck },
-      { href: '/dashboard/admin/suivi', label: 'Relances et avis', hint: 'Ce qui part après une demande', Icon: ChatCircleText },
+      { href: '/dashboard/admin/suivi', label: 'Résultats et avis', hint: 'Les hôtes trouvent-ils leur pro ?', Icon: ChatCircleText },
     ],
   },
   {

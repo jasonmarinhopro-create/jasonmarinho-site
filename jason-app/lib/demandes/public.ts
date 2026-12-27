@@ -115,7 +115,7 @@ export function suiviVue(r: SuiviRow, statuts: Map<string, string>, fiches: Map<
   const pros: SuiviPro[] = r.sent_to.map(s => {
     const f = fiches.get(s.id) ?? { nom: 'Pro de l’annuaire', initiales: '?', photo: null, metier: r.metier === 'menage' ? 'Équipe de ménage' : r.metier === 'depannage' ? 'Dépannage' : 'Photographe', ville: '', href: `${SITE}/annuaires/${DIR[r.metier]}` }
     const st = s.contact_id ? statuts.get(s.contact_id) ?? 'nouvelle' : 'nouvelle'
-    return { ...f, vague: s.round, recue: s.at ?? null, priseEnMain: st !== 'nouvelle' }
+    return { ...f, vague: s.round, recue: s.at ?? null, priseEnMain: st !== 'nouvelle' && !s.ecarte_at }
   })
   const priseEnMain = pros.some(p => p.priseEnMain)
   const ageJours = (now.getTime() - new Date(r.created_at).getTime()) / 86_400_000

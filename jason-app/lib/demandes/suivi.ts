@@ -1,4 +1,4 @@
-// Suivi des demandes d'hôtes de bout en bout (page admin Relances et avis,
+// Suivi des demandes d'hôtes de bout en bout (page admin Résultats et avis,
 // 07/12/2026, Jason : « un suivi un peu plus poussé, sans trop abuser des
 // appels »). Calcul pur à partir des lignes déjà lues (une lecture des
 // demandes, une des statuts chez les pros) : rien n'est relu par étape.

@@ -1,6 +1,6 @@
 // Pastille « QG demandes » du menu admin (18/11/2026) : nombre d'éléments à
-// traiter, mêmes règles que les compteurs de la page QG (AdminQG) :
-// demandes d'hôtes à traiter (aTraiter), membres Driing en attente,
+// traiter, mêmes règles que les compteurs de la page QG (QgView) :
+// demandes d'hôtes « À toi de jouer » (suiteQG), membres Driing en attente,
 // signalements non validés et
 // suggestions non traitées. Gardé 15 min ; vidé par les actions admin (tag
 // admin-overview, déjà posé par les actions du QG) et par admin-qg-count.
@@ -23,6 +23,6 @@ export const getQgCount = unstable_cache(async (): Promise<number> => {
   for (const r of [driing, nonValides, suggestions]) {
     if (r.error) throw new Error(`qg-count : ${r.error.message}`)
   }
-  return demandes.demandes.filter(d => d.aTraiter).length
+  return demandes.demandes.filter(d => d.suite.zone === 'toi').length
     + (driing.count ?? 0) + (nonValides.count ?? 0) + (suggestions.count ?? 0)
-}, ['admin-qg-count-v1'], { revalidate: 1800, tags: ['admin-qg-count', 'admin-overview'] })
+}, ['admin-qg-count-v2'], { revalidate: 1800, tags: ['admin-qg-count', 'admin-overview'] })

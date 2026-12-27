@@ -348,6 +348,8 @@ export interface EnvoiPro {
   manual?: boolean
   /** Déjà remplacée par un autre pro (relais de 48 h) */
   relaye_at?: string
+  /** Ce pro l'avait prise, mais n'ira pas au bout (il l'a dit, ou l'hôte cherche encore) : ne compte plus comme prise en main */
+  ecarte_at?: string
 }
 
 export interface DemandeEtat {
@@ -361,7 +363,7 @@ const recueLe = (s: EnvoiPro, d: Pick<DemandeEtat, 'created_at' | 'last_round_at
 
 /** Un des pros a changé le statut de la demande (« Je m'en occupe », répondue…) : plus aucun relais */
 export function priseEnMain(d: Pick<DemandeEtat, 'sent_to'>, statuts: Map<string, string>): boolean {
-  return d.sent_to.some(s => !!s.contact_id && (statuts.get(s.contact_id) ?? 'nouvelle') !== 'nouvelle')
+  return d.sent_to.some(s => !s.ecarte_at && !!s.contact_id && (statuts.get(s.contact_id) ?? 'nouvelle') !== 'nouvelle')
 }
 
 /** Pros silencieux 48 h après avoir reçu la demande, à remplacer chacun par un autre (relais par pro) */

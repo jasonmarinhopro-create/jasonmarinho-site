@@ -708,3 +708,7 @@ Jason : « je ne peux pas marquer la notification comme lue », « le 1 en noir 
 - **Pas de `trusted_proxies`** dans le Caddyfile : rien n'est placé devant Caddy, et cette option laissait un visiteur vu en adresse interne déclarer l'adresse de son choix. À revoir seulement si un service (Cloudflare…) passe un jour devant.
 - `preparer.sh` contrôle site et app en IPv4 et IPv6 après chaque relance de Caddy et revient seul à l'ancienne configuration en cas d'échec.
 - **Contrôle** : workflow « Serveur : contrôle réseau » (à la main, lecture seule) ; « internes » doit rester proche de 0 (seuls les appels du serveur à lui-même).
+
+## État de santé en clair (27/12/2026)
+
+Maquette validée par Jason : « Tout fonctionne » ou voilà quoi faire, avec un seul bouton. Regroupement pur et testé dans `lib/admin/health.ts` : `aFaireSante` (le plus grave d'abord), `quatreQuestions` (app, argent, e-mails et calendriers, données), `nuitsSauvegarde` (7 derniers jours, heure de Paris ; aujourd'hui pas encore passée = en attente). Les contrôles et leurs seuils n'ont pas changé ; ils sont tous dans « Détail technique », replié. Textes corrigés : plus de « 1 Go gratuit » ni de conseil de passer à Supabase Pro, plus de consignes Vercel, mises à jour de la base par le workflow au lieu de l'éditeur SQL. Le blocage des photos reste à 750 Mo.

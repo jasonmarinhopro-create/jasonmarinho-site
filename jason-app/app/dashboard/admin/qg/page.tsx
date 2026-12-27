@@ -3,12 +3,13 @@ import { redirect } from 'next/navigation'
 import { requireAdmin } from '@/lib/admin/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import AdminQG, { type QGTab } from './AdminQG'
+import QgView, { type AutreAFaire } from './QgView'
 import { loadDemandesQG } from './demandes-load'
 
-export const metadata = { title: 'QG Admin, Guidhôte' }
+export const metadata = { title: 'QG, Admin' }
 export const dynamic = 'force-dynamic'
 
-const TABS: QGTab[] = ['hotes', 'driing', 'reports', 'suggestions']
+const TABS: QGTab[] = ['driing', 'reports', 'suggestions']
 
 export default async function AdminQGPage({ searchParams }: { searchParams: { onglet?: string; demande?: string } }) {
   const supabase = await createClient()
@@ -40,17 +41,15 @@ export default async function AdminQGPage({ searchParams }: { searchParams: { on
       .limit(500),
     loadDemandesQG(),
   ])
-  const onglet = TABS.includes(searchParams.onglet as QGTab) ? searchParams.onglet as QGTab : (searchParams.demande ? 'hotes' : null)
-  const demandeId = typeof searchParams.demande === 'string' && /^[0-9a-f-]{36}$/i.test(searchParams.demande) ? searchParams.demande : null
+  const onglet = TABS.find(t => t === searchParams.onglet)
+  if (onglet) return <AdminQG initialDriing={driingMembers ?? []} initialReports={reports ?? []} initialSuggestions={suggestions ?? []} tab={onglet} />
 
-  return (
-    <AdminQG
-      initialDriing={driingMembers ?? []}
-      initialReports={reports ?? []}
-      initialSuggestions={suggestions ?? []}
-      demandes={demandes}
-      initialTab={onglet}
-      initialDemandeId={demandeId}
-    />
-  )
+  const demandeId = typeof searchParams.demande === 'string' && /^[0-9a-f-]{36}$/i.test(searchParams.demande) ? searchParams.demande : null
+  const jour = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
+  const autres: AutreAFaire[] = [
+    ...(reports ?? []).filter(r => !r.is_validated).map(r => ({ id: r.id, type: 'signalement' as const, titre: 'Signalement', sous: [r.reporter_city, `reçu le ${jour(r.reported_at)}`].filter(Boolean).join(', '), texte: 'À relire avant qu’il apparaisse chez les autres hôtes.' })),
+    ...(driingMembers ?? []).filter(m => m.driing_status === 'pending').map(m => ({ id: m.id, type: 'driing' as const, titre: 'Accès Driing', sous: `${m.full_name || m.email}, le ${jour(m.created_at)}`, texte: 'Vérifie son inscription chez Driing, puis confirme.' })),
+    ...(suggestions ?? []).filter(x => !x.treated_at).map(x => ({ id: x.id, type: 'suggestion' as const, titre: x.type === 'formation' ? 'Idée de formation' : 'Idée de partenaire', sous: `le ${jour(x.created_at)}`, texte: 'Un membre te propose une idée.' })),
+  ]
+  return <QgView demandes={demandes} autres={autres} boites={{ driing: driingMembers?.length ?? 0, reports: reports?.length ?? 0, suggestions: suggestions?.length ?? 0 }} initialId={demandeId} />
 }

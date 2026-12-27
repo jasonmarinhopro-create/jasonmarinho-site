@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { etatAdmin, aTraiter, texteAPartager, prosAProposer, proximiteLabel, type DemandeAdminRow } from './admin'
+import { etatAdmin, texteAPartager, prosAProposer, proximiteLabel, type DemandeAdminRow } from './admin'
 
-const now = new Date('2026-10-20T12:00:00Z')
 const base: DemandeAdminRow = {
   id: 'd1', created_at: '2026-10-19T10:00:00Z', metier: 'photographe', ville: 'Lyon',
   logement: 'T2 ou T3', quand: 'Dans le mois', frequence: null, budget: '250 €',
@@ -16,14 +15,10 @@ describe('état vu de l’admin', () => {
     expect(etatAdmin({ ...base, status: 'sans_pro', sent_to: [] }, new Map())).toBe('sans_pro')
     expect(etatAdmin({ ...base, admin_done_at: '2026-10-20T09:00:00Z' }, new Map([['c2', 'repondue']]))).toBe('traitee')
   })
-  it('à traiter : pas vue, sans pro, ou rien depuis 4 jours', () => {
-    expect(aTraiter(base, new Map(), now)).toBe(true)
-    const vue = { ...base, admin_seen_at: '2026-10-19T11:00:00Z' }
-    expect(aTraiter(vue, new Map(), now)).toBe(false)
-    expect(aTraiter({ ...vue, status: 'sans_pro', sent_to: [] }, new Map(), now)).toBe(true)
-    expect(aTraiter({ ...vue, last_round_at: '2026-10-15T10:00:00Z' }, new Map(), now)).toBe(true)
-    expect(aTraiter({ ...vue, last_round_at: '2026-10-15T10:00:00Z' }, new Map([['c1', 'devis']]), now)).toBe(false)
-    expect(aTraiter({ ...base, admin_done_at: '2026-10-20T09:00:00Z' }, new Map(), now)).toBe(false)
+  it('rangée toute seule, ou pro écarté', () => {
+    expect(etatAdmin({ ...base, classee_at: '2026-11-02T09:00:00Z' }, new Map([['c2', 'repondue']]))).toBe('traitee')
+    const ecarte = { ...base, sent_to: [{ id: 'p1', contact_id: 'c1', round: 1, ecarte_at: '2026-10-20T09:00:00Z' }] }
+    expect(etatAdmin(ecarte, new Map([['c1', 'perdue']]))).toBe('attente')
   })
 })
 

@@ -1,4 +1,4 @@
-// Signaler un avis depuis la fiche publique (06/12/2026) : Jason relit et décide (admin, Relances et avis)
+// Signaler un avis depuis la fiche publique (06/12/2026) : Jason relit et décide (admin, Résultats et avis)
 import type { Metadata } from 'next'
 import { getServiceClient } from '@/lib/supabase/service'
 import { signalerAvis } from '@/lib/avis/serveur'

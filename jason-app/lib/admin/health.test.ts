@@ -116,7 +116,7 @@ describe('offres gratuites', () => {
     const { freeQuotaCheck } = await import('./health')
     const ok = freeQuotaCheck([{ bucket_id: 'menage-photos', bytes: 120 * MB, objects: 40 }, { bucket_id: 'pro-portfolio', bytes: 8 * MB }], 300)
     expect(ok.level).toBe('ok')
-    expect(ok.summary).toContain('128 Mo sur 1 024 Mo')
+    expect(ok.summary).toContain('128 Mo de photos')
     expect(freeQuotaCheck([{ bucket_id: 'menage-photos', bytes: 700 * MB }], 0).level).toBe('warn')
     expect(freeQuotaCheck([{ bucket_id: 'menage-photos', bytes: 800 * MB }], 0).level).toBe('alert')
     expect(freeQuotaCheck([], 10_000).level).toBe('warn')
@@ -150,5 +150,26 @@ describe('serveur', () => {
   it('fiches pros : le workflow GitHub remplace le hook Vercel', () => {
     const items = envHealth({ SITE_REBUILD_WORKFLOW: 'x', GITHUB_DISPATCH_TOKEN: 'y' })
     expect(items.find(i => i.label === 'Mise en ligne des fiches pros')?.level).toBe('ok')
+  })
+})
+
+describe('lecture en clair', () => {
+  const c = (key: string, level: 'ok' | 'warn' | 'alert' | 'unknown', items: import('./health').HealthItem[] = []) => ({ key, title: key, level, summary: `résumé ${key}`, items })
+  const copieKo = c('taches', 'alert', [{ label: 'Sauvegarde de la base', detail: 'dernier passage en échec', level: 'alert', href: 'https://github.com/x' }, { label: 'Indexation Google', detail: 'réussi', level: 'ok' }])
+  it('la sauvegarde en échec concerne les données, pas les e-mails', async () => {
+    const { quatreQuestions, aFaireSante } = await import('./health')
+    const q = quatreQuestions([c('serveur', 'ok'), c('loyers', 'warn'), c('emails', 'ok'), copieKo, c('migrations', 'ok')])
+    expect(q.map(x => x.level)).toEqual(['ok', 'warn', 'ok', 'alert'])
+    const f = aFaireSante([c('loyers', 'warn'), copieKo])
+    expect(f.map(x => x.titre)).toEqual(['Sauvegarde de la base', 'loyers'])
+    expect(f[0].action?.label).toBe('Relancer la sauvegarde')
+    expect(aFaireSante([c('serveur', 'ok'), c('stripe', 'unknown')])).toEqual([])
+  })
+  it('sept derniers jours de sauvegarde', async () => {
+    const { nuitsSauvegarde } = await import('./health')
+    const run = (createdAt: string, conclusion: string) => ({ path: 'x', status: 'completed', conclusion, createdAt })
+    const n = nuitsSauvegarde([run('2026-12-26T13:20:00Z', 'failure'), run('2026-12-25T13:20:00Z', 'failure'), run('2026-12-25T20:50:00Z', 'success')], new Date('2026-12-27T08:00:00Z'))
+    expect(n.map(x => x.etat)).toEqual(['rien', 'rien', 'rien', 'rien', 'ok', 'echec', 'attente'])
+    expect(n[6].jour).toBe('dim')
   })
 })

@@ -12,7 +12,7 @@ import { depositActBefore, parisToday } from '@/lib/stripe/deposit-window'
 import {
   type HealthCheck, type HealthItem, type HealthLevel, type StripeAccountInfo, type WorkflowRun, type WatchedWorkflow,
   MIGRATION_PROBES, WATCHED_WORKFLOWS, freeQuotaCheck, envHealth, isMissingRelation, stripeAccountIssues, workflowHealth, worst,
-  serverHealthCheck, parseMeminfo, encryptionKeyValid,
+  nuitsSauvegarde, serverHealthCheck, parseMeminfo, encryptionKeyValid,
 } from './health'
 import { readFile, statfs } from 'node:fs/promises'
 import os from 'node:os'
@@ -311,6 +311,7 @@ async function workflowsCheck(): Promise<HealthCheck> {
       key: 'taches',
       title: 'Tâches automatiques',
       level,
+      nuits: nuitsSauvegarde(lists[WATCHED_WORKFLOWS.findIndex(w => w.path.endsWith('/sauvegarde.yml'))] ?? [], now),
       summary: level === 'ok' ? 'Sauvegarde, indexation, actualités et prospection tournent' : 'Une tâche automatique ne tourne plus comme prévu',
       items,
       advice: items.find(i => i.label === 'Sauvegarde de la base' && i.level !== 'ok')
@@ -342,14 +343,14 @@ async function migrationsCheck(): Promise<HealthCheck> {
   for (const r of results.filter(x => x.error)) items.push({ label: r.p.file, detail: `vérification impossible : ${r.error!.slice(0, 80)}`, level: 'unknown' })
   return {
     key: 'migrations',
-    title: 'Migrations de la base',
+    title: 'Mises à jour de la base',
     level: missing.length ? 'warn' : 'ok',
     summary: missing.length
-      ? `${plural(missing.length, 'migration')} à coller dans l'éditeur SQL de Supabase`
-      : `Les ${MIGRATION_PROBES.length} dernières migrations sont appliquées`,
+      ? `${plural(missing.length, 'mise à jour', 'mises à jour')} pas encore passée${missing.length > 1 ? 's' : ''}`
+      : `Les ${MIGRATION_PROBES.length} dernières mises à jour sont passées`,
     items,
-    advice: missing.length ? 'Fichiers dans jason-app/supabase/migrations/ : copier le contenu dans Supabase → SQL Editor → Run. Sans elles, l\'app fonctionne mais la fonction concernée reste masquée.' : undefined,
-    action: { href: 'https://supabase.com/dashboard/project/_/sql/new', label: 'Ouvrir l\'éditeur SQL', external: true },
+    advice: missing.length ? 'Elles passent toutes seules à chaque mise en ligne. S\'il en reste une, ouvre la page « Migrations Supabase », puis « Run workflow ». En attendant, seule la fonction concernée reste masquée.' : undefined,
+    action: { href: `https://github.com/${REPO}/actions/workflows/migrations.yml`, label: 'Ouvrir les mises à jour de la base', external: true },
   }
 }
 
@@ -384,14 +385,12 @@ function configCheck(): HealthCheck {
     // Seulement ce qui manque, plus l'état de l'autorisation étendue (en attente de Stripe)
     items: items.filter(i => i.level !== 'ok' || i.label.startsWith('Autorisation étendue')),
     advice: level !== 'ok'
-      ? (SUR_SERVEUR
-        ? 'Les clés se rangent dans GitHub → Settings → Environments → guidhote, puis relancer le workflow « Mise en ligne ».'
-        : 'Les clés se règlent dans Vercel → projet jasonmarinho-dashboard → Settings → Environment Variables, puis redéployer.')
+      ? 'Les clés se rangent dans GitHub → Settings → Environments → guidhote, puis relancer le workflow « Mise en ligne ».'
       : undefined,
   }
 }
 
-// ── Offres gratuites ─────────────────────────────────────────────────────
+// ── Place des photos ─────────────────────────────────────────────────────
 
 async function quotasCheck(): Promise<HealthCheck> {
   const db = getServiceClient()
@@ -418,7 +417,7 @@ const migrationsOkCached = unstable_cache(async () => {
   const check = await migrationsCheck()
   if (check.level !== 'ok') throw new MigrationsPending(check)
   return check
-}, ['sante-migrations-ok', String(MIGRATION_PROBES.length)], { revalidate: 3600 })
+}, ['sante-migrations-ok-v2', String(MIGRATION_PROBES.length)], { revalidate: 3600 })
 
 async function migrationsCheckCached(): Promise<HealthCheck> {
   try {
@@ -431,7 +430,7 @@ async function migrationsCheckCached(): Promise<HealthCheck> {
 
 // Page entière gardée 2 minutes : revenir sur l'onglet ne relance rien.
 // Au-delà de 10 minutes, on recalcule plutôt que d'afficher un vieil état.
-const healthCached = unstable_cache(async () => ({ checks: await loadHealthFresh(), at: Date.now() }), ['sante-page-v1'], { revalidate: 600 })
+const healthCached = unstable_cache(async () => ({ checks: await loadHealthFresh(), at: Date.now() }), ['sante-page-v2'], { revalidate: 600 })
 const HEALTH_MAX_AGE_MS = 10 * 60_000
 
 export async function loadHealth(): Promise<{ checks: HealthCheck[]; at: number }> {
@@ -457,8 +456,8 @@ async function loadHealthFresh(): Promise<HealthCheck[]> {
     guard('ical', 'Calendriers Airbnb / Booking', icalCheck()),
     guard('emails', 'E-mails', emailsCheck()),
     guard('taches', 'Tâches automatiques', workflowsCheck()),
-    guard('migrations', 'Migrations de la base', migrationsCheckCached()),
-    guard('quotas', 'Offres gratuites (Supabase)', quotasCheck()),
+    guard('migrations', 'Mises à jour de la base', migrationsCheckCached()),
+    guard('quotas', 'Place des photos', quotasCheck()),
     guard('pages-lentes', 'Pages lentes (7 jours)', slowPagesHealth()),
   ])
   const flat = (x: HealthCheck | HealthCheck[]) => (Array.isArray(x) ? x : [x])

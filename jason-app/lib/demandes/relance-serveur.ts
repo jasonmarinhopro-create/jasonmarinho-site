@@ -119,6 +119,8 @@ export async function appliquerReponse(token: string, now = new Date()): Promise
   if (l.reponse === 'trouve' && !prosDeLaDemande(d).includes(l.proId!)) return { etat: 'invalide' }
   const db = getServiceClient()
   // Écriture conditionnelle : deux clics simultanés n'appliquent qu'une réponse
+  // Rangée toute seule entre-temps : la réponse de l'hôte la rouvre (colonne absente avant la migration 247 : sans effet)
+  await db.from('demandes_hotes').update({ classee_at: null }).eq('id', d.id).not('classee_at', 'is', null)
   const { data: pris, error } = await db.from('demandes_hotes').update({ hote_reponse: l.reponse, hote_reponse_at: now.toISOString() }).eq('id', d.id).is('hote_reponse', null).select('id')
   if (error) { log.error('réponse de l’hôte', { err: error.message }); return { etat: 'introuvable' } }
   if (!pris?.length) return etatReponse(token)
@@ -129,9 +131,9 @@ export async function appliquerReponse(token: string, now = new Date()): Promise
       hote_nom: d.nom, hote_email: d.email, confirmed_at: now.toISOString(),
     })
     if (merErr && merErr.code !== '23505') log.error('mise en relation', { err: merErr.message })
-    await fermerDemandeParId(d.id, 'L’hôte a trouvé son pro (réponse à la relance de 48 h) : mise en relation enregistrée.')
+    await fermerDemandeParId(d.id, 'L’hôte a trouvé son pro (réponse à la relance) : mise en relation enregistrée.')
   } else if (l.reponse === 'plus_besoin') {
-    await fermerDemandeParId(d.id, 'L’hôte n’a plus besoin de pro (réponse à la relance de 48 h).')
+    await fermerDemandeParId(d.id, 'L’hôte n’a plus besoin de pro (réponse à la relance).')
   } else {
     nouveaux = (await relancerMaintenant(d.id, now)).nouveaux
   }

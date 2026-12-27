@@ -3,10 +3,10 @@
 // partager sans les coordonnées de l'hôte (décision de Jason), pros à qui la
 // transmettre à la main.
 
-import { anonymizedNeed, proximite, convientAuBesoin, RELANCE_APRES_H, type Adequation, type DemandeMetier, type ProCandidat } from './rules'
+import { anonymizedNeed, proximite, convientAuBesoin, type Adequation, type DemandeMetier, type EnvoiPro, type ProCandidat } from './rules'
 import { readEtablissement } from '@/lib/pros/clienteles'
 
-export interface SentTo { id: string; contact_id?: string | null; round: number; at?: string; manual?: boolean }
+export type SentTo = EnvoiPro
 
 export interface DemandeAdminRow {
   id: string
@@ -24,40 +24,25 @@ export interface DemandeAdminRow {
   last_round_at: string | null
   admin_seen_at: string | null
   admin_done_at: string | null
+  /** Rangée toute seule, sans nouvelles (migration 247) */
+  classee_at?: string | null
+  /** Jason attend qu'un pro s'inscrive dans la zone (migration 247) */
+  admin_attente_at?: string | null
 }
 
 /** Où en est la demande, vu de l'admin */
 export type EtatAdmin = 'traitee' | 'sans_pro' | 'repondue' | 'attente'
-
-export const ETAT_LABELS: Record<EtatAdmin, string> = {
-  traitee: 'Traitée',
-  sans_pro: 'Sans pro',
-  repondue: 'Un pro l’a prise en charge',
-  attente: 'En attente des pros',
-}
 
 /** Un pro a « touché » la demande dans Demandes reçues (statut autre que nouvelle) */
 export function proAOuvert(contactId: string | null | undefined, statuts: Map<string, string>): boolean {
   return !!contactId && (statuts.get(contactId) ?? 'nouvelle') !== 'nouvelle'
 }
 
-export function etatAdmin(d: Pick<DemandeAdminRow, 'status' | 'sent_to' | 'admin_done_at'>, statuts: Map<string, string>): EtatAdmin {
-  if (d.admin_done_at || d.status === 'close') return 'traitee'
-  if (d.sent_to.some(s => proAOuvert(s.contact_id, statuts))) return 'repondue'
+export function etatAdmin(d: Pick<DemandeAdminRow, 'status' | 'sent_to' | 'admin_done_at' | 'classee_at'>, statuts: Map<string, string>): EtatAdmin {
+  if (d.admin_done_at || d.classee_at || d.status === 'close') return 'traitee'
+  if (d.sent_to.some(s => !s.ecarte_at && proAOuvert(s.contact_id, statuts))) return 'repondue'
   if (d.status === 'sans_pro' || d.sent_to.length === 0) return 'sans_pro'
   return 'attente'
-}
-
-/**
- * À traiter par l'admin : pas encore vue, sans pro, ou envoyée depuis plus de
- * 48 h sans qu'aucun pro l'ait ouverte (et plus de relance automatique possible).
- */
-export function aTraiter(d: DemandeAdminRow, statuts: Map<string, string>, now: Date): boolean {
-  const etat = etatAdmin(d, statuts)
-  if (etat === 'traitee') return false
-  if (!d.admin_seen_at || etat === 'sans_pro') return true
-  if (etat === 'attente' && d.last_round_at) return now.getTime() - new Date(d.last_round_at).getTime() > RELANCE_APRES_H * 3_600_000 * 2
-  return false
 }
 
 const JOIN: Record<DemandeMetier, string> = {

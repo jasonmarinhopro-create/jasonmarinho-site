@@ -3,7 +3,7 @@
 // Pures et testées : le chargement est dans health-load.ts.
 
 import {
-  FREE_STORAGE_BYTES, STORAGE_STOP_TOTAL_BYTES, PORTFOLIO_STOP_BYTES, PORTFOLIO_BUCKET, PHOTOS_MAX,
+  STORAGE_STOP_TOTAL_BYTES, PORTFOLIO_STOP_BYTES, PORTFOLIO_BUCKET, PHOTOS_MAX,
   PHOTO_EGRESS_BUDGET_BYTES, photoEgressEstimate, type StorageUsageRow,
 } from '@/lib/pros/fiche-vitrine'
 
@@ -26,6 +26,10 @@ export interface HealthCheck {
   /** Ce qu'il faut faire, quand ce n'est pas évident */
   advice?: string
   action?: { href: string; label: string; external?: boolean }
+  /** Serveur : part utilisée, en % */
+  place?: { memoire: number; disque: number }
+  /** Tâches : sauvegarde des 7 dernières nuits, la plus ancienne d'abord */
+  nuits?: NuitSauvegarde[]
 }
 
 const RANK: Record<HealthLevel, number> = { ok: 0, unknown: 1, warn: 2, alert: 3 }
@@ -93,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261226_247_qg_suivi_couts.sql', what: 'QG : relances du jour 5, rangement au jour 14, et coûts de la page Ventes', table: 'admin_couts', column: 'conseil' },
   { file: '20261225_245_espace_investisseur.sql', what: 'Espace investisseur : situation de la personne et biens étudiés', table: 'investor_situation', column: 'vu_le' },
   { file: '20261225_246_trouver_voyageurs.sql', what: 'Trouver des voyageurs : publications notées, réglages et « Comment t’a-t-il trouvé ? »', table: 'visibilite_actions', column: 'type' },
   { file: '20261225_243_devis_factures.sql', what: 'Facturation des pros : devis acceptés notés « C’est facturé »', table: 'pro_documents', column: 'facture_at' },
@@ -264,10 +269,10 @@ export function envHealth(env: Record<string, string | undefined>): HealthItem[]
   })
 }
 
-// ── Offres gratuites (Supabase) ──────────────────────────────────────────
+// ── Place des photos (Supabase Pro depuis le 07/12/2026) ──────────────────────────────────────────
 // Demande de Jason (12/10/2026) : « ne pas dépasser les versions gratuites ».
 // Stockage : place prise par bucket (storage_usage, migration 131) face au
-// 1 Go gratuit. Sortie : estimation des photos des fiches (vues du mois ×
+// 750 Mo que l'app s'autorise. Sortie : estimation des photos des fiches (vues du mois ×
 // vignettes), la seule grosse source de sortie que l'on maîtrise.
 
 const MB = 1024 ** 2
@@ -282,9 +287,8 @@ export function freeQuotaCheck(rows: StorageUsageRow[] | null, monthViews: numbe
   } else {
     // Factures des hôtes : comptées dans les 100 Go de Supabase Pro, pas ici (ligne à part)
     const total = rows.filter(r => r.bucket_id !== 'factures').reduce((n, r) => n + r.bytes, 0)
-    const pct = Math.round((total / FREE_STORAGE_BYTES) * 100)
     level = total > STORAGE_STOP_TOTAL_BYTES ? 'alert' : total > STORAGE_STOP_TOTAL_BYTES * 0.8 ? 'warn' : 'ok'
-    summary = `Stockage : ${Math.round(total / MB)} Mo sur 1 024 Mo gratuits (${pct} %)`
+    summary = `Stockage : ${Math.round(total / MB)} Mo de photos et de fichiers (les nouvelles photos sont refusées à partir de ${Math.round(STORAGE_STOP_TOTAL_BYTES / MB)} Mo)`
     for (const r of [...rows].sort((a, b) => b.bytes - a.bytes)) {
       items.push({ label: r.bucket_id, detail: `${Math.round(r.bytes / MB * 10) / 10} Mo${r.objects ? ` · ${r.objects} fichiers` : ''}` })
     }
@@ -303,12 +307,12 @@ export function freeQuotaCheck(rows: StorageUsageRow[] | null, monthViews: numbe
   }
   return {
     key: 'quotas',
-    title: 'Offres gratuites (Supabase)',
+    title: 'Place des photos',
     level,
     summary,
     items,
     advice: level === 'alert' || level === 'warn'
-      ? 'Les nouvelles photos de fiches sont refusées au-delà de 750 Mo en tout (350 Mo pour les fiches). Pour faire de la place : purger d’anciennes photos (workflow Stockage) ou passer en Supabase Pro.'
+      ? 'Les nouvelles photos de fiches sont refusées au-delà de 750 Mo en tout (350 Mo pour les fiches). Pour faire de la place : supprimer d’anciennes photos (tâche « Stockage » dans GitHub), ou relever cette limite (Supabase Pro a encore de la place).'
       : undefined,
     action: { href: 'https://supabase.com/dashboard/project/_/settings/billing/usage', label: 'Voir l’usage dans Supabase', external: true },
   }
@@ -371,6 +375,7 @@ export function serverHealthCheck(s: ServerStats): HealthCheck {
     key: 'serveur',
     title: 'Serveur',
     level,
+    place: { memoire: 100 - memFreePct, disque: diskUsedPct },
     summary: level === 'ok'
       ? `Mémoire et disque à l'aise (${memFreePct} % de mémoire disponible, disque à ${diskUsedPct} %)`
       : 'Le serveur arrive à une limite',
@@ -391,4 +396,76 @@ export function parseMeminfo(txt: string): { total: number; available: number } 
 export function encryptionKeyValid(b64: string | undefined): boolean {
   if (!b64) return false
   try { return Buffer.from(b64, 'base64').length === 32 } catch { return false }
+}
+
+// ── Lecture en clair (26/12/2026, maquette validée par Jason) ────────────
+
+export interface NuitSauvegarde { jour: string; etat: 'ok' | 'echec' | 'attente' | 'rien' }
+
+/** Les 7 derniers jours (heure de Paris) : une copie réussie dans la journée suffit ; pas encore passée aujourd'hui = en attente */
+export function nuitsSauvegarde(runs: WorkflowRun[], now: Date): NuitSauvegarde[] {
+  const cle = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
+  return [6, 5, 4, 3, 2, 1, 0].map(i => {
+    const d = new Date(now.getTime() - i * 86_400_000)
+    const mine = runs.filter(r => cle(new Date(r.createdAt)) === cle(d))
+    const etat = mine.some(r => r.conclusion === 'success') ? 'ok'
+      : mine.some(r => r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped') ? 'echec'
+        : i === 0 ? 'attente' : 'rien'
+    return { jour: d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short' }).replace('.', ''), etat }
+  })
+}
+
+export interface QuestionSante { question: string; reponse: string; level: HealthLevel; details: Array<{ label: string; detail: string; level: HealthLevel }> }
+
+const SAUVEGARDE = 'Sauvegarde de la base'
+const QUESTIONS: Array<{ question: string; oui: string; cles: string[] }> = [
+  { question: 'L’app est ouverte et rapide ?', oui: 'Oui, rien à signaler', cles: ['serveur', 'erreurs', 'pages-lentes', 'config'] },
+  { question: 'L’argent circule ?', oui: 'Oui, loyers et cautions dans les temps', cles: ['paiements', 'loyers', 'cautions', 'stripe'] },
+  { question: 'Les e-mails et calendriers partent ?', oui: 'Oui, les tâches automatiques aussi', cles: ['emails', 'ical', 'taches'] },
+  { question: 'Tes données sont à l’abri ?', oui: 'Oui, la dernière copie est bonne', cles: ['sauvegarde', 'migrations', 'quotas'] },
+]
+
+/** Les contrôles, rangés sous quatre questions simples. La sauvegarde compte pour les données, pas pour les autres tâches. */
+export function quatreQuestions(checks: HealthCheck[]): QuestionSante[] {
+  const taches = checks.find(c => c.key === 'taches')
+  const copie = taches?.items.find(i => i.label === SAUVEGARDE)
+  const vus: HealthCheck[] = checks.map(c => {
+    if (c.key !== 'taches' || !copie) return c
+    const items = c.items.filter(i => i !== copie)
+    const level = worst(items.map(i => i.level ?? 'ok'))
+    const ko = items.filter(i => (i.level ?? 'ok') !== 'ok')
+    return { ...c, items, level, summary: ko.length ? ko.map(i => `${i.label} : ${i.detail}`).join(', ') : 'toutes passées' }
+  })
+  if (copie) vus.push({ key: 'sauvegarde', title: SAUVEGARDE, level: copie.level ?? 'ok', summary: copie.detail ?? '', items: [] })
+  return QUESTIONS.map(q => {
+    const mine = q.cles.map(k => vus.find(c => c.key === k)).filter((c): c is HealthCheck => !!c)
+    const level = worst(mine.map(c => c.level))
+    const pire = mine.find(c => c.level === level)
+    return {
+      question: q.question, level,
+      reponse: !mine.length ? 'Pas mesuré ici' : level === 'ok' ? q.oui : level === 'unknown' ? `Je n’ai pas pu tout vérifier : ${pire!.title.toLowerCase()}` : `${level === 'alert' ? 'À régler' : 'Oui, mais à surveiller'} : ${pire!.title.toLowerCase()}`,
+      details: mine.map(c => ({ label: c.title, detail: c.summary, level: c.level })),
+    }
+  }).filter(q => q.details.length)
+}
+
+export interface AFaireSante { titre: string; texte: string; level: 'alert' | 'warn'; action?: { href: string; label: string; external?: boolean } }
+
+/** Ce qu'il y a à régler ou à surveiller, le plus grave d'abord, avec quoi faire et un seul bouton */
+export function aFaireSante(checks: HealthCheck[]): AFaireSante[] {
+  return checks.filter(c => c.level === 'alert' || c.level === 'warn').sort((a, b) => RANK[b.level] - RANK[a.level]).map(c => {
+    const pire = c.items.find(i => i.level === c.level)
+    const estCopie = c.key === 'taches' && pire?.label === SAUVEGARDE
+    const externe = !!pire?.href?.startsWith('http')
+    return {
+      titre: estCopie ? SAUVEGARDE : c.title,
+      level: c.level as 'alert' | 'warn',
+      texte: estCopie
+        ? 'La dernière copie de ta base n’est pas passée. Tes données ne sont pas touchées, mais relance la copie : ouvre la page, puis « Run workflow ».'
+        : [`${c.title} : ${pire ? `${pire.label}${pire.detail ? `, ${pire.detail}` : ''}` : c.summary}.`.replace('..', '.'), c.advice].filter(Boolean).join(' '),
+      action: estCopie ? { href: pire!.href!, label: 'Relancer la sauvegarde', external: true }
+        : pire?.href ? { href: pire.href, label: externe ? 'Ouvrir dans GitHub' : pire.href.includes('/membres/') ? 'Voir l’hôte' : 'Voir', external: externe }
+          : c.action,
+    }
+  })
 }

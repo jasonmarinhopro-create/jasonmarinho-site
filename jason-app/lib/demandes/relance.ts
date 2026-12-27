@@ -59,10 +59,10 @@ export function lireLienRelance(token: string, secret: string, now = new Date())
 // ── E-mail ───────────────────────────────────────────────────────────
 
 const C = EMAIL_COLORS
-const QUI: Record<string, string> = { photographe: 'photographe', menage: 'équipe de ménage', depannage: 'pro du dépannage' }
-const prenomDe = (nom: string) => (nom.trim().split(/\s+/)[0] || '').replace(/^./, c => c.toUpperCase())
+export const QUI: Record<string, string> = { photographe: 'photographe', menage: 'équipe de ménage', depannage: 'pro du dépannage' }
+export const prenomDe = (nom: string) => (nom.trim().split(/\s+/)[0] || '').replace(/^./, c => c.toUpperCase())
 
-function bouton(href: string, label: string, plein: boolean): string {
+export function bouton(href: string, label: string, plein: boolean): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px;"><tr><td align="center" style="${plein ? `background:${C.green};` : `border:1px solid ${C.green};`}border-radius:12px;">
 <a href="${escHtml(href)}" style="display:block;padding:14px 20px;font-family:${EMAIL_SANS};font-size:15px;font-weight:600;color:${plein ? '#FFFFFF' : C.green};text-decoration:none;text-align:center;">${escHtml(label)}</a>
 </td></tr></table>`
@@ -76,11 +76,15 @@ export function relanceHoteEmail(o: {
   nom: string; metier: string; ville: string
   pros: Array<{ nom: string; url: string | null; lien: string }>
   pasEncoreUrl: string; plusBesoinUrl: string; desinscriptionUrl: string
+  /** 2e et dernier e-mail, au jour 5 (26/12/2026) */
+  dernier?: boolean
 }): { subject: string; html: string; text: string } {
   const prenom = prenomDe(o.nom)
   const qui = QUI[o.metier] ?? 'prestataire'
-  const subject = `As-tu trouvé ton ${qui} à ${o.ville} ?`
-  const body = `<p style="margin:0 0 18px;font-family:${EMAIL_SANS};font-size:15px;line-height:1.65;color:${C.text};">Bonjour${prenom ? ` ${escHtml(prenom)}` : ''}, ta demande à ${escHtml(o.ville)} est partie il y a deux jours. Un clic suffit pour me dire où tu en es : je m’occupe du reste.</p>
+  const subject = o.dernier ? `Dernier rappel : as-tu trouvé ton ${qui} à ${o.ville} ?` : `As-tu trouvé ton ${qui} à ${o.ville} ?`
+  const depuis = o.dernier ? 'il y a quelques jours' : 'il y a deux jours'
+  const fin = o.dernier ? ' C’est mon dernier e-mail à ce sujet.' : ''
+  const body = `<p style="margin:0 0 18px;font-family:${EMAIL_SANS};font-size:15px;line-height:1.65;color:${C.text};">Bonjour${prenom ? ` ${escHtml(prenom)}` : ''}, ta demande à ${escHtml(o.ville)} est partie ${depuis}. Un clic suffit pour me dire où tu en es : je m’occupe du reste.${fin}</p>
 <p style="margin:0 0 10px;font-family:${EMAIL_SANS};font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:${C.soft};">Oui, j’ai trouvé avec</p>
 ${o.pros.map(p => bouton(p.lien, p.nom, true)).join('')}
 <div style="height:10px;font-size:0;">&nbsp;</div>
@@ -89,7 +93,7 @@ ${bouton(o.plusBesoinUrl, 'Je n’en ai plus besoin', false)}
 <p style="margin:16px 0 0;font-family:${EMAIL_SANS};font-size:13px;line-height:1.6;color:${C.soft};">Pas encore ? Ta demande repart aussitôt chez d’autres ${escHtml(qui === 'équipe de ménage' ? 'équipes' : 'pros')} proches. Trouvé ? Tu pourras laisser un avis après la mission, pour aider les autres hôtes.</p>`
   const html = buildEmail({ preview: 'Un clic pour me dire où tu en es.', etiquette: 'Ta demande', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as fait une demande sur guidhote.fr.'), track: 'demande-hote' })
   const text = [
-    `Bonjour${prenom ? ` ${prenom}` : ''},`, '', `Ta demande à ${o.ville} est partie il y a deux jours. Où en es-tu ?`, '',
+    `Bonjour${prenom ? ` ${prenom}` : ''},`, '', `Ta demande à ${o.ville} est partie ${depuis}. Où en es-tu ?${fin}`, '',
     ...o.pros.map(p => `Oui, avec ${p.nom} : ${p.lien}`),
     `Pas encore : ${o.pasEncoreUrl}`, `Je n'en ai plus besoin : ${o.plusBesoinUrl}`, '', `Ne plus recevoir ces e-mails : ${o.desinscriptionUrl}`,
   ].join('\n')
