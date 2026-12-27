@@ -495,7 +495,7 @@ export const ANNUAIRE_CSS = `
 .cs-none{margin:6px 8px;font-size:13.5px;color:var(--tm)}
 /* iOS zoome sur un champ en dessous de 16 px */
 @media(max-width:719px){#pro-search{font-size:16px}}
-.city-picks{max-width:820px;margin:14px auto 0;padding:0 clamp(16px,5vw,40px);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.city-picks{max-width:var(--pg-max);margin:14px auto 0;padding:0 var(--pg-px);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .city-picks-l{font-size:12.5px;color:var(--tl);margin-right:4px}
 .city-pick{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,76,63,.15);background:#fff;color:var(--g);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .city-pick span{font-size:11px;background:rgba(0,76,63,.08);border-radius:999px;padding:1px 7px}
@@ -539,12 +539,11 @@ export const ANNUAIRE_CSS = `
 .pc-go i{font-size:12px}
 .card-villes{font-size:12.5px;color:var(--tm);line-height:1.55;display:flex;gap:6px;align-items:flex-start}
 .card-villes i{color:var(--g);margin-top:2px}
-.dem-band{max-width:820px;margin:16px auto 0;padding:14px 16px 14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,76,63,.14);border-radius:14px;font-size:14px;color:var(--tm);line-height:1.5}
+.dem-band{width:calc(100% - 2 * var(--pg-px));max-width:calc(var(--pg-max) - 2 * var(--pg-px));margin:16px auto 0;padding:14px 16px 14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,76,63,.14);border-radius:14px;font-size:14px;color:var(--tm);line-height:1.5}
 .dem-band>div{flex:1 1 300px}
 .dem-band strong{color:var(--td)}
 .dem-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:10px;background:var(--g);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .dem-btn:hover{background:#00382e}
-@media(max-width:860px){.dem-band{margin-left:16px;margin-right:16px}}
 .guide-section{max-width:1100px;margin:40px auto 0;padding:0 clamp(16px,5vw,40px)}
 .guide-grid{display:grid;gap:18px}
 @media(min-width:900px){.guide-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}

@@ -417,7 +417,7 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
 .links{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;color:var(--g);font-size:13.5px;font-weight:600;text-decoration:none}
 .links a:hover{border-color:rgba(0,76,63,.3)}
-.faq{max-width:1160px;margin:0 auto 64px;padding:0 clamp(16px,5vw,40px)}
+.faq{max-width:var(--pg-max);margin:0 auto 64px;padding:0 var(--pg-px)}
 .faq h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:24px;font-weight:400;margin-bottom:14px}
 .faq-grid{display:grid;gap:12px}
 @media(min-width:760px){.faq-grid{grid-template-columns:1fr 1fr}}

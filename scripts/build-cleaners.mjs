@@ -447,7 +447,7 @@ h1{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(28px,4vw,42p
 h1 em{color:var(--y);font-style:italic;font-weight:300}
 .lead{font-size:15.5px;color:rgba(255,255,255,.7);line-height:1.7;max-width:640px}
 .count-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,213,107,.1);border:1px solid rgba(255,213,107,.25);border-radius:100px;padding:7px 16px;font-size:13px;font-weight:600;color:#FFD56B;margin-top:14px}
-.tools-row{max-width:820px;margin:-30px auto 0;padding:0 clamp(16px,5vw,40px);position:relative;z-index:5;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.tools-row{max-width:var(--pg-max);margin:-30px auto 0;padding:0 var(--pg-px);position:relative;z-index:5;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
 .search-bar{flex:1;min-width:220px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:6px 8px 6px 22px;box-shadow:0 14px 36px rgba(0,30,20,.16)}
 .search-ico{color:var(--g);font-size:17px;flex-shrink:0}
 .search-bar input{flex:1;min-width:0;border:none;outline:none;font-family:'Outfit','Outfit Fallback',sans-serif;font-size:15px;color:var(--td);padding:15px 0;background:transparent}

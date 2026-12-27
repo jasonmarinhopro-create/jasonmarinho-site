@@ -72,6 +72,8 @@ export default async function FicheProPage({ params, searchParams }: { params: P
 
   return (
     <Shell>
+      <div style={s.cols}>
+      <div style={s.col}>
       <span style={s.kicker}>{veutRetirer === '1' ? 'Retirer ma fiche' : 'C’est vous ?'}</span>
       <h1 style={s.title}>{fiche.nom} sur Guidhôte</h1>
       <p style={s.text}>Voici exactement ce qui apparaît sur la <a href={pageVille} style={s.link}>page {fiche.ville}</a> de Guidhôte, dans la liste des {m.pros}. Rien d&apos;autre : pas de photo, pas d&apos;avis, pas de prix, pas de coordonnées.</p>
@@ -85,6 +87,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
         <span style={s.previewChip}>Fiche non revendiquée</span>
       </div>
 
+      </div>
       <div style={s.choices}>
         {veutRetirer !== '1' && (
           <div style={s.choiceMain}>
@@ -105,6 +108,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
           <p style={{ ...s.text, fontSize: 14 }}>Vous préférez finalement la garder ? <a href={`/fiche-pro/${encodeURIComponent(id)}`} style={s.link}>Voir comment la compléter</a>.</p>
         )}
       </div>
+      </div>
 
       <p style={s.small}>
         D&apos;où viennent ces informations : le site de votre entreprise et le répertoire SIRENE de l&apos;INSEE (entreprise active, diffusion publique), relevés le {dateFr(fiche.collecte_at)}. Votre numéro SIRET sert seulement à vérifier une revendication et n&apos;est jamais affiché. Je suis seul derrière Guidhôte : pour toute question, écrivez-moi à contact@guidhote.fr. <a href="https://guidhote.fr/politique-de-confidentialite#annuaire-public" style={s.linkSmall}>Vos droits</a>
@@ -116,37 +120,46 @@ export default async function FicheProPage({ params, searchParams }: { params: P
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <main style={s.page}>
-      <div style={s.card}>
-        <a href="https://guidhote.fr" style={s.brand}>Guidhôte</a>
-        {children}
+      <div style={s.frame}>
+        <div style={s.bar}>
+          <a href="https://guidhote.fr" style={{ display: 'inline-flex' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marque/guidhote-logo-blanc.svg" alt="Guidhôte" width={123} height={32} style={{ display: 'block' }} />
+          </a>
+        </div>
+        <div style={s.body}>{children}</div>
       </div>
     </main>
   )
 }
 
 const s: Record<string, React.CSSProperties> = {
-  page: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 16px', background: '#F7F8F4' },
-  card: { width: '100%', maxWidth: '640px', background: '#fff', border: '1px solid #E3E8E0', borderRadius: '24px', padding: 'clamp(24px, 5vw, 40px)', display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: '0 20px 50px rgba(0,51,41,.07)', color: '#0F1A0D' },
-  brand: { fontFamily: 'var(--font-fraunces), serif', fontSize: '20px', color: '#004C3F', textDecoration: 'none', marginBottom: '4px' },
+  page: { minHeight: '100vh', background: '#F7F5F0', color: '#0F1A0D' },
+  // Même cadre que le site (--pg-max et --pg-px de /mise-en-page.css) : logo et contenu au même bord
+  frame: { width: '100%', maxWidth: '1240px', margin: '0 auto', padding: '8px clamp(20px, 5vw, 40px) 48px', boxSizing: 'border-box' },
+  bar: { height: '56px', display: 'flex', alignItems: 'center', margin: '0 -11px', padding: '0 11px', background: '#003329', borderRadius: '18px', boxShadow: '0 10px 30px rgba(0,0,0,.18)' },
+  body: { display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: 'clamp(28px, 5vw, 56px)' },
+  cols: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '20px 40px', alignItems: 'start' },
+  col: { display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 },
   kicker: { fontSize: '12px', fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: '#556B2F' },
   title: { fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(26px, 4vw, 34px)', fontWeight: 300, color: '#0F1A0D', margin: 0, lineHeight: 1.15, overflowWrap: 'anywhere' },
-  text: { fontSize: '15.5px', color: '#4A5A47', lineHeight: 1.65, margin: 0 },
+  text: { fontSize: '15.5px', color: '#4A5A47', lineHeight: 1.65, margin: 0, maxWidth: '760px' },
   link: { color: '#004C3F', fontWeight: 600 },
   linkSmall: { color: '#556B2F' },
   pill: { alignSelf: 'flex-start', padding: '5px 12px', borderRadius: '999px', background: '#F1F4EF', color: '#4A5A47', fontSize: '12.5px', fontWeight: 600 },
   pillOk: { alignSelf: 'flex-start', padding: '5px 12px', borderRadius: '999px', background: '#E8F1EC', color: '#004C3F', fontSize: '12.5px', fontWeight: 600 },
-  preview: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', padding: '16px 18px', borderRadius: '16px', border: '1px solid #E3E8E0', background: '#F7F8F4' },
+  preview: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', padding: '16px 18px', borderRadius: '16px', border: '1px solid #E3E8E0', background: '#fff' },
   previewIcon: { flex: 'none', width: '42px', height: '42px', borderRadius: '12px', background: '#E8F1EC', color: '#004C3F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: '20px' },
   previewName: { fontWeight: 700, fontSize: '15.5px', overflowWrap: 'anywhere' },
   previewSub: { fontSize: '13.5px', color: '#6B7A68', marginTop: '2px' },
   previewChip: { padding: '4px 10px', borderRadius: '999px', background: '#fff', border: '1px solid #E3E8E0', fontSize: '12px', color: '#6B7A68', whiteSpace: 'nowrap' },
-  choices: { display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' },
+  choices: { display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 },
   choiceMain: { padding: '20px', borderRadius: '18px', background: '#003329', color: '#fff', display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' },
-  choice: { padding: '18px 20px', borderRadius: '18px', border: '1px solid #E3E8E0', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' },
+  choice: { padding: '18px 20px', borderRadius: '18px', border: '1px solid #E3E8E0', background: '#fff', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' },
   choiceTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '20px', fontWeight: 400, lineHeight: 1.25 },
   choiceText: { fontSize: '14.5px', lineHeight: 1.6, margin: 0, opacity: 0.85 },
-  btn: { display: 'inline-flex', alignItems: 'center', height: '50px', padding: '0 22px', borderRadius: '12px', background: '#FFD56B', color: '#003329', fontWeight: 700, fontSize: '15.5px', textDecoration: 'none', border: 'none' },
+  btn: { alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', height: '50px', padding: '0 22px', borderRadius: '12px', background: '#FFD56B', color: '#003329', fontWeight: 700, fontSize: '15.5px', textDecoration: 'none', border: 'none' },
   btnGhost: { height: '44px', padding: '0 18px', borderRadius: '12px', background: '#fff', color: '#4A5A47', border: '1px solid #D6DBD3', fontWeight: 600, fontSize: '14.5px', cursor: 'pointer', fontFamily: 'inherit' },
   btnDanger: { height: '50px', padding: '0 22px', borderRadius: '12px', background: '#FFD56B', color: '#003329', border: 'none', fontWeight: 700, fontSize: '15.5px', cursor: 'pointer', fontFamily: 'inherit' },
-  small: { fontSize: '12.5px', color: '#6B7A68', lineHeight: 1.6, margin: '6px 0 0', borderTop: '1px solid #E3E8E0', paddingTop: '14px' },
+  small: { fontSize: '12.5px', color: '#6B7A68', lineHeight: 1.6, margin: '6px 0 0', borderTop: '1px solid #E3E8E0', paddingTop: '14px', maxWidth: '760px' },
 }

@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { v3Formules, v3Prix, telHref, ficheV3Html } from '../../../scripts/lib/fiche-v3.mjs'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { v3Formules, v3Prix, telHref, ficheV3Html, FICHE_V3_CSS } from '../../../scripts/lib/fiche-v3.mjs'
 import { zoneFact } from '../../../scripts/lib/fiche-signature.mjs'
 
 const base = {
@@ -43,5 +45,27 @@ describe('fiche v3', () => {
   })
   it('échappe les textes du pro', () => {
     expect(ficheV3Html({ ...base, name: '<b>X</b>' })).not.toContain('<b>X</b>')
+  })
+})
+
+// Jason, 27/12/2026 : fiches et listes alignées sur le menu, sans exception.
+// Le cadre vient de /mise-en-page.css (docs/claude/design-site.md).
+describe('cadre commun des annuaires', () => {
+  const lire = (f: string) => readFileSync(resolve(__dirname, '../../../scripts', f), 'utf8')
+  const regle = (css: string, sel: string) => css.split('\n').find(l => l.startsWith(`${sel}{`)) ?? ''
+
+  it('la fiche prend la largeur et les marges du site', () => {
+    expect(regle(FICHE_V3_CSS, '.fx-wrap')).toContain('max-width:var(--pg-max)')
+    expect(regle(FICHE_V3_CSS, '.fx-wrap')).toContain('padding-left:var(--pg-px);padding-right:var(--pg-px)')
+    expect(FICHE_V3_CSS).not.toMatch(/[{;]max-width:(9|1\d)\d\dpx/)
+  })
+
+  it.each([
+    ['build-photographers.mjs', '.tools-row'], ['build-photographers.mjs', '.f-active'],
+    ['build-cleaners.mjs', '.tools-row'], ['build-depannage.mjs', '.tools-row'],
+    ['lib/annuaire-hote.mjs', '.city-picks'], ['lib/annuaire-hote.mjs', '.dem-band'],
+    ['build-inscription-pros.mjs', '.faq'], ['build-exemples-fiches.mjs', '.cta-bottom'],
+  ])('%s : %s suit le cadre commun', (fichier, sel) => {
+    expect(regle(lire(fichier), sel)).toContain('var(--pg-max)')
   })
 })

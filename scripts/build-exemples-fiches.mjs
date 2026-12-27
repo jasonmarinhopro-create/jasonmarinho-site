@@ -127,7 +127,7 @@ const DEMO_CSS = `
 .annot-tag{position:absolute;top:-9px;right:14px;background:#FFD56B;color:#003329;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:6px;box-shadow:0 4px 10px rgba(255,213,107,.4);display:inline-flex;align-items:center;gap:4px;z-index:2}
 .demo-banner{background:linear-gradient(135deg,#FFD56B 0%,#FFB84D 100%);color:#0F1A0D;padding:14px clamp(20px,5vw,48px);text-align:center;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .demo-banner a{color:#003329;text-decoration:underline;font-weight:700}
-.cta-bottom{background:linear-gradient(135deg,#001a11,var(--gd));border-radius:20px;padding:48px clamp(20px,4vw,40px);text-align:center;color:#fff;max-width:920px;margin:30px auto 70px}
+.cta-bottom{background:linear-gradient(135deg,#001a11,var(--gd));border-radius:20px;padding:48px clamp(20px,4vw,40px);text-align:center;color:#fff;width:calc(100% - 2 * var(--pg-px));max-width:calc(var(--pg-max) - 2 * var(--pg-px));margin:30px auto 70px}
 .cta-bottom .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,213,107,.7);margin-bottom:14px}
 .cta-bottom h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(1.5rem,2.8vw,2rem);margin:0 0 12px;font-weight:400;line-height:1.2;color:#fff}
 .cta-bottom h2 em{color:var(--y);font-style:italic;font-weight:300}

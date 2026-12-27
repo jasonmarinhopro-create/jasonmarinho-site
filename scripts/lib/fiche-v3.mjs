@@ -200,8 +200,9 @@ ${libre ? '' : contactSheetHtml(m)}`
 export const FICHE_V3_CSS = `
 /* Place pour le bouton flottant : sous le pied de page (vert), pas un bandeau crème */
 @media(max-width:959px){body{padding-bottom:0!important}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
-.fx{--fxw:1120px}
-.fx-wrap{max-width:var(--fxw);margin:0 auto;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+/* Cadre commun du site (variables de /mise-en-page.css) : bords alignés sur le menu
+   (27/12/2026). Jamais de largeur propre ici : docs/claude/design-site.md. */
+.fx-wrap{max-width:var(--pg-max);margin:0 auto;padding-left:var(--pg-px);padding-right:var(--pg-px)}
 .fx-top{background:var(--cr)}
 .fx-brd{font-size:12.5px;color:var(--tl);padding:18px 0 12px}
 .fx-brd a{color:var(--tm);text-decoration:none}.fx-brd a:hover{color:var(--g)}
@@ -281,7 +282,8 @@ export const FICHE_V3_CSS = `
 .fx-link:hover{border-color:rgba(0,76,63,.35)}
 .fx-end{display:flex;flex-wrap:wrap;gap:10px}
 .fx-end a{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;background:#fff;border:1px solid var(--bd);border-radius:10px;font-size:13px;font-weight:600;color:var(--g);text-decoration:none}
-.fx-disc{padding:0;margin:0;font-size:12.5px;color:var(--tl);line-height:1.7}
+.fx .fx-main .fx-disc{padding:0;margin:0;max-width:var(--pg-txt)}
+.fx-disc{font-size:12.5px;color:var(--tl);line-height:1.7}
 .fx-side{position:sticky;top:84px}
 .fx-card{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px rgba(0,51,41,.08)}
 .fx-card-id{display:flex;gap:11px;align-items:center;min-width:0}
@@ -341,7 +343,7 @@ export const FICHE_V3_CSS = `
   /* Bouton flottant sans bandeau de fond (25/10/2026, Jason : « fond gris
      derrière », et la barre du navigateur qui se replie au défilement
      laissait voir le bandeau décalé) */
-  .fx-bar{display:flex;gap:8px;position:fixed;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:none;pointer-events:none}
+  .fx-bar{display:flex;gap:8px;position:fixed;left:max(var(--pg-px),env(safe-area-inset-left,0px));right:max(var(--pg-px),env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:none;pointer-events:none}
   .fx-bar>*{pointer-events:auto}
   .fx-bar .fx-btn{box-shadow:0 10px 28px rgba(0,26,17,.28)}
   .fx-bar-tel{flex:none;width:52px;border-radius:12px;background:#fff;border:1px solid var(--bd);box-shadow:0 10px 28px rgba(0,26,17,.22);display:grid;place-items:center;color:var(--g);font-size:20px;text-decoration:none}
@@ -360,12 +362,12 @@ export const FICHE_V3_CSS = `
   .fx-ph:hover img{transform:none}
   .fx-all{display:none}
   .fx-cnt{display:block;position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--gd);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;z-index:2}
-  .fx:not(.no-ph) .fx-id{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(0,26,17,.86));pointer-events:none}
+  .fx:not(.no-ph) .fx-id{position:absolute;left:0;right:0;bottom:0;padding:60px var(--pg-px) 16px;background:linear-gradient(180deg,transparent,rgba(0,26,17,.86));pointer-events:none}
   .fx:not(.no-ph) .fx-id h1{color:#fff;font-size:30px}
   .fx:not(.no-ph) .fx-role{color:var(--y)}
   .fx:not(.no-ph) .fx-badges{display:none}
   .fx-av{width:56px;height:56px}
-  .fx.no-ph .fx-hero{padding:22px 16px 30px}
+  .fx.no-ph .fx-hero{padding:22px var(--pg-px) 30px}
   .fx.no-ph .fx-id{flex-direction:column;align-items:flex-start}
   .fx-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .fx-offer{font-size:13px;padding:6px 11px}
