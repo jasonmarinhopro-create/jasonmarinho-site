@@ -26,6 +26,8 @@ import { listePro } from '@/lib/actualites/journal-pro'
 import { datesPro } from '@/lib/actualites/dates-pro'
 import { METIERS, KINDS } from '@/lib/pros/metiers'
 import { datesARetenir, reunirSujets, type DateRetenue } from '@/lib/actualites/journal'
+import { loadMessagesData } from '@/lib/messages/load'
+import { creneauDe, messagesDus, notificationRappel } from '@/lib/messages/rappels'
 import { createNotification } from './create'
 import { shortDate, stayLabel } from './present'
 
@@ -90,6 +92,46 @@ async function ruleArriveeDemain(userId: string, today: string): Promise<number>
     })) created++
   }
   return created
+}
+
+// ─── Messages aux voyageurs pas encore envoyés (matin, puis soir) ─────────
+// Seulement pour les hôtes qui notent leurs messages dans l'app : les autres
+// (messages automatiques d'Airbnb…) seraient relancés pour rien.
+export async function ruleMessages(userId: string, today: string): Promise<number> {
+  const creneau = creneauDe(Number(new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Paris' })))
+  if (!creneau) return 0
+  const db = svc()
+  const { data: sert } = await db.from('message_sends').select('moment').eq('user_id', userId)
+    .gte('sent_at', `${addDaysIso(today, -120)}T00:00:00Z`).limit(1)
+  if (!sert?.length) return 0
+  const d = await loadMessagesData(db as never, userId, today)
+  if (!d.tablesReady) return 0
+  const n = notificationRappel(messagesDus(d, today), d.textes, today, creneau)
+  if (!n) return 0
+  return await createNotification({
+    recipientId: userId, category: 'sejour', type: 'message_a_envoyer',
+    title: n.titre, body: n.corps,
+    ctaLabel: 'Envoyer le message',
+    ctaHref: '/dashboard/gabarits',
+    severity: 'warning',
+    metadata: { ids: n.ids },
+    dedupKey: `message_a_envoyer:${today}:${creneau}`,
+    expiresAt: endOfDay(addDaysIso(today, 1)),
+  }) ? 1 : 0
+}
+
+/** Rappel du soir (crontab du serveur) : hôtes qui notent leurs messages */
+export async function rappelsMessagesDuSoir(): Promise<number> {
+  const today = parisToday()
+  const { rows } = await allRows<{ user_id: string }>((from, to) => svc().from('message_sends').select('user_id')
+    .gte('sent_at', `${addDaysIso(today, -120)}T00:00:00Z`).order('user_id').order('reservation_key').order('moment').range(from, to))
+  const ids = [...new Set(rows.map(r => r.user_id))]
+  let n = 0
+  for (let i = 0; i < ids.length; i += 5) {
+    const res = await Promise.all(ids.slice(i, i + 5).map(id => ruleMessages(id, today).catch(e => { console.error('[rules:messages]', e); return 0 })))
+    n += res.reduce((a, b) => a + b, 0)
+  }
+  return n
 }
 
 // ─── Inviter un voyageur à revenir (rappel posé par l'hôte sur sa fiche) ───
@@ -337,6 +379,7 @@ export interface RulesRunResult {
   syncFailed: number
   invitation: number
   datesJournal: number
+  messages: number
   total: number
   durationMs: number
 }
@@ -348,7 +391,7 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
   const safe = async (fn: () => Promise<number>, name: string): Promise<number> => {
     try { return await fn() } catch (e) { console.error(`[rules:${name}]`, e); return 0 }
   }
-  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal] = await Promise.all([
+  const [arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal, messages] = await Promise.all([
     safe(() => ruleArriveeDemain(userId, today), 'arrivee_demain'),
     safe(() => ruleCautionDepart(userId, today), 'caution_depart'),
     safe(() => ruleContratNonSigne(userId, today), 'contrat_non_signe'),
@@ -357,10 +400,11 @@ export async function runNotificationRules(userId: string): Promise<RulesRunResu
     safe(() => ruleSyncFailed(userId), 'sync_failed'),
     safe(() => ruleInvitation(userId, today), 'invitation'),
     safe(async () => await ruleDatesJournal(userId, today) + await ruleDatesJournalPro(userId, today), 'dates_journal'),
+    safe(() => ruleMessages(userId, today), 'messages'),
   ])
   return {
-    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal,
-    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed + invitation + datesJournal,
+    arriveeDemain, cautionDepart, contratNonSigne, plafonds, stripeIncomplete, syncFailed, invitation, datesJournal, messages,
+    total: arriveeDemain + cautionDepart + contratNonSigne + plafonds + stripeIncomplete + syncFailed + invitation + datesJournal + messages,
     durationMs: Date.now() - t0,
   }
 }

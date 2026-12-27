@@ -9,6 +9,8 @@ import { createClient } from '@/lib/supabase/server'
 // ChezNousWidget retiré Étape 7 (déplacé vers /dashboard/entre-hotes)
 import { loadHostMenageSlots, buildHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
 import { loadHomeState } from '@/lib/home/home-state'
+import { loadMessagesData } from '@/lib/messages/load'
+import { ligneAccueil, messagesDus } from '@/lib/messages/rappels'
 import { contractTodos } from '@/lib/contracts/todo'
 import ReviewPrompt from './ReviewPrompt'
 import RevisionCard from '@/components/formations/RevisionCard'
@@ -123,6 +125,8 @@ export default async function DashboardPage() {
   const noms = active.allProperties.map(p => p.nom)
   const slotIn = (m: { logementId: string | null; logementName: string }) => !scope || eventIsFor({ title: m.logementName, logement_id: m.logementId }, scope, noms)
 
+  // Messages aux voyageurs pas encore envoyés (ligne « À faire »)
+  const messagesPromise = userId ? loadMessagesData(supabase, userId, today, scope).catch(() => null) : Promise.resolve(null)
   const menageTodayPromise = home
     ? Promise.resolve([
         buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, today),
@@ -579,6 +583,9 @@ export default async function DashboardPage() {
   timer.mark('requêtes')
   const menageToday = await menageTodayPromise
   timer.mark('ménages du jour')
+  const mess = await messagesPromise
+  const messTodo = mess?.tablesReady ? ligneAccueil(messagesDus(mess, today), mess.textes, today) : null
+  timer.mark('messages')
   timer.done()
   const todayMenageItems: TodayItem[] | null = menageToday
     ? (() => {
@@ -677,6 +684,7 @@ export default async function DashboardPage() {
     declarations: { label: 'Déclaration voyageur à faire', cta: 'Remplir' },
   }
   const allTodos: HubTodo[] = [
+    ...(messTodo ? [{ key: 'message', label: messTodo.label, sub: messTodo.sub, href: '/dashboard/gabarits', cta: 'Envoyer', urgent: true }] : []),
     ...todayActions.filter(a => a.count > 0).map(a => ({
       key: a.key, label: a.count > 1 ? `${TODO_TXT[a.key].label} (${a.count})` : TODO_TXT[a.key].label,
       sub: a.names.slice(0, 2).join(', ') + (a.names.length > 2 ? ` et ${a.names.length - 2} autre${pl(a.names.length - 2)}` : ''),

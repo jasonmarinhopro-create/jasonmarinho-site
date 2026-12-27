@@ -6,7 +6,7 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowRight, ArrowUpRight, Check, Broom, Camera, Wrench, FacebookLogo, GoogleLogo, CalendarCheck, UploadSimple, Scales, Globe, MapPin, TrendUp, Newspaper, Signature, Wallet, ShieldCheck, IdentificationCard } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, ArrowUpRight, Check, Broom, Camera, Wrench, FacebookLogo, GoogleLogo, CalendarCheck, UploadSimple, Scales, Globe, MapPin, TrendUp, Newspaper, ChatCircleText, Signature, Wallet, ShieldCheck, IdentificationCard } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { HH_CSS } from './hub-css'
 import { CountUp } from './admin/HubClient'
@@ -257,6 +257,7 @@ export function HostHub(p: {
 }
 
 const TODO_ICON: Record<string, ReactNode> = {
+  message: <ChatCircleText size={15} weight="bold" />,
   signer: <Signature size={15} weight="bold" />,
   loyer: <Wallet size={15} weight="bold" />,
   caution: <ShieldCheck size={15} weight="bold" />,

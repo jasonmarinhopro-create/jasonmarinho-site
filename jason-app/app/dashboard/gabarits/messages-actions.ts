@@ -23,7 +23,21 @@ export async function markMessageSent(reservationKey: string, moment: string, se
     ? supabase.from('message_sends').upsert({ user_id: user.id, reservation_key: reservationKey, moment }, { onConflict: 'user_id,reservation_key,moment' })
     : supabase.from('message_sends').delete().eq('user_id', user.id).eq('reservation_key', reservationKey).eq('moment', moment)
   const { error } = await q
-  return error ? { error: error.message } : {}
+  if (error) return { error: error.message }
+  if (sent) await rappelRegle(supabase, user.id, `${reservationKey}|${moment}`)
+  return {}
+}
+
+/** Message parti : la notification qui le rappelait passe en lue quand il n'en reste aucun dedans */
+async function rappelRegle(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, id: string) {
+  const { data } = await supabase.from('notifications').select('id, metadata')
+    .eq('recipient_id', userId).eq('type', 'message_a_envoyer').is('read_at', null).limit(10)
+  await Promise.all((data ?? []).map(n => {
+    const ids = (n.metadata as { ids?: string[] } | null)?.ids ?? []
+    if (!ids.includes(id)) return null
+    const reste = ids.filter(x => x !== id)
+    return supabase.from('notifications').update({ metadata: { ids: reste }, ...(reste.length ? {} : { read_at: new Date().toISOString() }) }).eq('id', n.id).eq('recipient_id', userId)
+  }))
 }
 
 export async function saveMomentSetting(moment: string, enabled: boolean): Promise<Res> {
