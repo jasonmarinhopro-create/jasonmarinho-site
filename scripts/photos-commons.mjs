@@ -16,10 +16,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const strip = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
 async function api(params) {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const r = await fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ format: 'json', ...params }), { headers: { 'user-agent': UA } })
     if (r.status === 429 || r.status >= 500) { await wait(5000 * (i + 1)); continue }
-    return r.json()
+    const j = await r.json()
+    // Moteur de recherche de Commons saturé (28/12/2026 : 8 villes sur 10 sans photo) : réessayer
+    if (/too-busy|ratelimited|maxlag/.test(j.error?.code ?? '') && i < 5) { await wait(8000 * (i + 1)); continue }
+    return j
   }
   throw new Error('Commons indisponible')
 }
