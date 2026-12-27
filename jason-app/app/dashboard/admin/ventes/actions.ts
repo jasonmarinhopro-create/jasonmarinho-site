@@ -7,7 +7,8 @@ import { revalidatePath } from 'next/cache'
 import { getProfile } from '@/lib/queries/profile'
 import { getServiceClient } from '@/lib/supabase/service'
 import { lireCout } from '@/lib/admin/couts'
-import { csv, jourParis, lireFacture, lirePiece } from '@/lib/admin/compta'
+import { csv, jourParis, lirePiece } from '@/lib/admin/compta'
+import { BUCKET, CHEMIN, rangerFichier, releverFactures } from '@/lib/admin/pieces'
 import { recettesStripe } from '@/lib/admin/stripe-argent'
 import { TYPES_FACTURE } from '@/lib/finances/factures'
 
@@ -40,8 +41,6 @@ export async function supprimerCout(id: string): Promise<Res> {
 
 // ─── Factures ───────────────────────────────────────────────────────────────
 
-const BUCKET = 'admin-factures'
-const CHEMIN = /^[0-9a-f-]{36}\.(jpg|png|webp|heic|pdf)$/
 const PAS_PRET: { error: string } = { error: 'Les factures arrivent dans quelques minutes. Réessaie un peu plus tard.' }
 
 /** Droit d'envoi direct du navigateur vers le stockage privé, pour un seul fichier */
@@ -53,35 +52,23 @@ export async function preparerPiece(type: string): Promise<{ chemin: string; tok
   return error || !data ? PAS_PRET : { chemin: data.path, token: data.token }
 }
 
-/** Le texte d'un PDF, vide si c'est une photo ou s'il ne se lit pas */
-async function texteDe(chemin: string): Promise<string> {
-  if (!chemin.endsWith('.pdf')) return ''
-  try {
-    const { data } = await getServiceClient().storage.from(BUCKET).download(chemin)
-    if (!data) return ''
-    const { extractText } = await import('unpdf')
-    return (await extractText(new Uint8Array(await data.arrayBuffer()), { mergePages: true })).text.slice(0, 60_000)
-  } catch { return '' }
-}
-
 /** Range une facture envoyée : fournisseur, date et montant lus dans le PDF. La même facture deux fois n'est gardée qu'une fois. */
 export async function rangerPiece(chemin: string): Promise<{ ok: true; etat: 'rangee' | 'a_completer' | 'double' } | { error: string }> {
   if (!(await admin())) return { error: 'Accès refusé.' }
   if (!CHEMIN.test(chemin)) return RATE as { error: string }
-  const db = getServiceClient()
-  const { data: couts } = await db.from('admin_couts').select('id, nom').limit(100)
-  const { devise: _, ...lu } = lireFacture(await texteDe(chemin), couts ?? [])
-  if (lu.libelle && lu.jour) {
-    // Montant en autre monnaie : comparé sans lui, un fournisseur facture une fois par jour
-    let q = db.from('admin_pieces').select('id').eq('sens', 'depense').eq('libelle', lu.libelle).eq('jour', lu.jour)
-    if (lu.montant !== null) q = q.eq('montant', lu.montant)
-    const { data: deja } = await q.limit(1)
-    if (deja?.length) { await db.storage.from(BUCKET).remove([chemin]); return { ok: true, etat: 'double' } }
-  }
-  const { error } = await db.from('admin_pieces').insert({ ...lu, sens: 'depense', chemin })
-  if (error) { await db.storage.from(BUCKET).remove([chemin]); return PAS_PRET }
+  const etat = await rangerFichier(chemin).catch(() => null)
+  if (!etat) return PAS_PRET
   revalidatePath('/dashboard/admin/ventes')
-  return { ok: true, etat: lu.libelle && lu.jour && lu.montant !== null ? 'rangee' : 'a_completer' }
+  return { ok: true, etat }
+}
+
+/** Relève tout de suite les factures arrivées dans Gmail */
+export async function releverMaintenant(): Promise<{ ok: true; ajoutees: number } | { error: string }> {
+  if (!(await admin())) return { error: 'Accès refusé.' }
+  const r = await releverFactures(true).catch(() => null)
+  if (!r) return { error: 'Ta boîte mail ne répond pas pour le moment. Réessaie dans quelques minutes.' }
+  revalidatePath('/dashboard/admin/ventes')
+  return { ok: true, ajoutees: r.ajoutees }
 }
 
 /** Corrige une facture, ou ajoute un versement reçu hors Stripe (id null) */
@@ -90,6 +77,7 @@ export async function enregistrerPiece(id: string | null, x: { libelle: string; 
   if (id !== null && !UUID.test(id)) return RATE
   const l = lirePiece(x)
   if (!l.ok) return { error: l.erreur }
+  if (!id && l.piece.montant <= 0) return { error: 'Écris le montant reçu.' }
   const t = getServiceClient().from('admin_pieces')
   const { error } = id ? await t.update(l.piece).eq('id', id) : await t.insert({ ...l.piece, cout_id: null, sens: 'recette' })
   if (error) return RATE

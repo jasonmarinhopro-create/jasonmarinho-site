@@ -97,7 +97,7 @@ export const avisStatut = (recettes: number): 'rester' | 'revoir' | 'tva' | 'lim
 
 // ── Factures ─────────────────────────────────────────────────────────────
 
-export interface Piece { id: string; sens: 'depense' | 'recette'; libelle: string; jour: string | null; montant: number | null; cout_id: string | null; fichier: boolean }
+export interface Piece { id: string; sens: 'depense' | 'recette'; libelle: string; jour: string | null; montant: number | null; cout_id: string | null; fichier: boolean; devise?: string | null; montant_devise?: number | null }
 export const aCompleter = (p: Piece) => !p.libelle || !p.jour || p.montant === null
 
 /** Premier mois tenu dans l'app : rien n'est réclamé avant */
@@ -108,7 +108,7 @@ export function facturesManquantes(couts: Array<Cout & { facture_mois?: number |
   const dernier = Number(aujourdhui.slice(8, 10)) >= 25 ? aujourdhui.slice(0, 7) : plusMois(aujourdhui.slice(0, 7), -1)
   const out: Array<{ cout: string; nom: string; mois: string | null }> = []
   for (const c of couts) {
-    const siennes = pieces.filter(p => p.sens === 'depense' && p.cout_id === c.id && p.jour).map(p => p.jour!.slice(0, 7))
+    const siennes = pieces.filter(p => p.sens === 'depense' && p.cout_id === c.id && p.jour && !(p.montant !== null && p.montant < 0)).map(p => p.jour!.slice(0, 7))
     const tous = c.facture_mois ?? (c.periode === 'an' ? 12 : 1)
     if (tous > 1) { if (!siennes.some(m => plusMois(m, tous) >= aujourdhui.slice(0, 7))) out.push({ cout: c.id, nom: c.nom, mois: null }); continue }
     for (let m = plusMois(dernier, -11); m <= dernier; m = plusMois(m, 1)) if (m >= COMPTA_DEPUIS && !siennes.includes(m)) out.push({ cout: c.id, nom: c.nom, mois: m })
@@ -146,7 +146,9 @@ const CONNUS: Array<{ lu: RegExp; nom: string; cout: RegExp }> = [
 ]
 
 /** Lit le fournisseur, la date et le montant payé d'une facture. Rien n'est deviné : ce qui n'est pas trouvé reste vide. */
-export function lireFacture(brut: string, couts: Array<Pick<Cout, 'id' | 'nom'>>): { libelle: string; jour: string | null; montant: number | null; cout_id: string | null; devise: string | null } {
+const deviseDe = (s: string) => s === '€' || s === 'eur' ? 'EUR' : s === '$' || s === 'usd' ? 'USD' : 'GBP'
+
+export function lireFacture(brut: string, couts: Array<Pick<Cout, 'id' | 'nom'>>): { libelle: string; jour: string | null; montant: number | null; cout_id: string | null; devise: string | null; montant_devise: number | null } {
   const t = sansAccent(brut).toLowerCase().replace(/[\u00a0\u202f]/g, ' ').replace(/[’]/g, "'")
   const f = CONNUS.find(c => c.lu.test(t))
   const cout = couts.find(c => { const n = sansAccent(c.nom).toLowerCase(); return f ? f.cout.test(n) : n.length > 3 && t.includes(n) })
@@ -157,12 +159,15 @@ export function lireFacture(brut: string, couts: Array<Pick<Cout, 'id' | 'nom'>>
   for (const e of ['total[^\\n]{0,40}?ttc', 'montant ttc', 'net a payer', 'amount paid', 'amount due', 'montant (?:paye|du|total)', 'total a payer', '(?:^|\\n)\\s*total']) {
     const m = new RegExp(`${e}\\s*:?\\s*(?:${D}\\s?${N}|${N}\\s?${D})`).exec(t)
     if (!m) continue
-    montant = nombre(m[2] ?? m[3]); const s = m[1] ?? m[4]
-    devise = s === '€' || s === 'eur' ? 'EUR' : s === '$' || s === 'usd' ? 'USD' : 'GBP'
+    montant = nombre(m[2] ?? m[3]); devise = deviseDe(m[1] ?? m[4])
     if (montant !== null) break
   }
-  // Autre monnaie : le montant en euros est celui du relevé bancaire
-  return { libelle: f?.nom ?? cout?.nom ?? '', jour: d ? dateDe(d) : null, montant: devise === 'EUR' ? montant : null, cout_id: cout?.id ?? null, devise }
+  // Remboursement (avoir Stripe) : compté en moins, à sa propre date
+  const r = new RegExp(`(?:${D}\\s?${N}|${N}\\s?${D})\\S*(?: usd| eur)? (?:rembourse le|refunded on) `).exec(t)
+  if (r) { const v = nombre(r[2] ?? r[3]); if (v !== null) { montant = -v; devise = deviseDe(r[1] ?? r[4]) } }
+  const nom = f?.nom ?? cout?.nom ?? ''
+  // Autre monnaie : convertie ensuite au taux du jour (lib/admin/change.ts)
+  return { libelle: r && nom ? `${nom}, remboursement` : nom, jour: d ? dateDe(d) : null, montant: devise === 'EUR' ? montant : null, cout_id: cout?.id ?? null, devise, montant_devise: montant }
 }
 
 /** Saisie d'une facture ou d'un versement : erreur en clair, sinon la ligne propre */
@@ -171,9 +176,9 @@ export function lirePiece(x: { libelle?: unknown; jour?: unknown; montant?: unkn
   if (!libelle) return { ok: false, erreur: 'Écris de qui ça vient.' }
   const jour = typeof x.jour === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.jour) && !Number.isNaN(Date.parse(x.jour)) ? x.jour : null
   if (!jour) return { ok: false, erreur: 'Choisis la date.' }
-  const s = typeof x.montant === 'string' ? x.montant.replace(/[\s€]/g, '').replace(',', '.') : ''
+  const s = typeof x.montant === 'string' ? x.montant.replace(/[\s€]/g, '').replace(/^[−–]/, '-').replace(',', '.') : ''
   const montant = s === '' ? NaN : Number(s)
-  if (!Number.isFinite(montant) || montant < 0 || montant > 100_000) return { ok: false, erreur: 'Le montant doit être un nombre, par exemple 21,60.' }
+  if (!Number.isFinite(montant) || Math.abs(montant) > 100_000) return { ok: false, erreur: 'Le montant doit être un nombre, par exemple 21,60.' }
   const cout_id = typeof x.cout_id === 'string' && /^[0-9a-f-]{36}$/i.test(x.cout_id) ? x.cout_id : null
   return { ok: true, piece: { libelle, jour, montant: r2(montant), cout_id } }
 }
@@ -185,4 +190,59 @@ export function csv(lignes: Array<Array<string | number>>): string {
     return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
   return '\ufeff' + lignes.map(l => l.map(cel).join(';')).join('\r\n')
+}
+
+// ─── Taux de change et relève automatique ───────────────────────────────────
+
+/** Taux de la Banque centrale européenne, en CSV (portail de données) ou en XML : { '2026-12-04': 1.16 } */
+export function lireTaux(brut: string, devise: string): Record<string, number> {
+  const out: Record<string, number> = {}
+  const mettre = (j: string, v: string) => { const n = Number(v); if (/^\d{4}-\d{2}-\d{2}$/.test(j) && n > 0) out[j] = n }
+  if (brut.trimStart().startsWith('<')) {
+    for (const b of brut.matchAll(/<Cube time=['"]([\d-]{10})['"]>([\s\S]*?)<\/Cube>\s*(?=<Cube time|<\/Cube)/g)) {
+      const m = new RegExp(`currency=['"]${devise}['"] rate=['"]([\\d.]+)['"]`).exec(b[2]); if (m) mettre(b[1], m[1])
+    }
+    return out
+  }
+  const [tete, ...lignes] = brut.trim().split(/\r?\n/).map(l => l.split(','))
+  const j = tete.indexOf('TIME_PERIOD'), v = tete.indexOf('OBS_VALUE')
+  if (j >= 0 && v >= 0) for (const l of lignes) mettre(l[j] ?? '', l[v] ?? '')
+  return out
+}
+
+/** Montant en euros, au dernier taux publié ce jour-là ou juste avant (week-end). Null sans taux de moins de 10 jours. */
+export function enEuros(montant: number, taux: Record<string, number>, jour: string): number | null {
+  const j = Object.keys(taux).filter(x => x <= jour).sort().pop()
+  return j && Date.parse(jour) - Date.parse(j) <= 10 * 86_400_000 ? r2(montant / taux[j]) : null
+}
+
+/** La même facture est-elle déjà rangée ? `deja` : pièces du même fournisseur, le même jour */
+export function estDouble(deja: Array<{ montant: number | null; devise?: string | null; montant_devise?: number | null }>, lu: { montant: number | null; devise: string | null; montant_devise: number | null }): boolean {
+  return deja.some(d => {
+    if (d.montant === null || (lu.montant === null && lu.montant_devise === null)) return true
+    if (d.montant_devise != null && lu.montant_devise !== null) return d.devise === lu.devise && Math.abs(d.montant_devise - lu.montant_devise) < 0.01
+    // Montant saisi à la main d'après le relevé : proche, sans être égal
+    return lu.montant === null || Math.abs(d.montant - lu.montant) <= Math.abs(lu.montant) * (lu.devise === 'EUR' ? 0 : 0.1) + 0.005
+  })
+}
+
+const VENDEURS = ['anthropic.com', 'supabase.com', 'supabase.io', 'vercel.com', 'ovh.com', 'ovhcloud.com', 'ovh.net']
+const BANALS = /^(serveur|noms?|domaines?|abonnement|outils?|site|compte|mails?|boite|plus|premium|business)$/
+/** Mots des outils de Jason : un outil ajouté dans la page est relevé tout seul ensuite */
+export const motsOutils = (couts: Array<{ nom: string }>): string[] =>
+  [...new Set(['anthropic', ...couts.flatMap(c => sansAccent(c.nom).toLowerCase().split(/[^a-z0-9]+/).filter(m => m.length >= 4 && !BANALS.test(m)))])]
+
+/** E-mail de facture d'un de ses fournisseurs : rien d'autre n'est ouvert */
+export function estMailFacture(m: { adresse: string; nom: string; objet: string }, mots: string[]): boolean {
+  const dom = m.adresse.toLowerCase().split('@')[1] ?? ''
+  const connu = VENDEURS.some(v => dom === v || dom.endsWith(`.${v}`)) || mots.some(x => new RegExp(`\\b${x}\\b`).test(sansAccent(`${m.nom} ${dom}`).toLowerCase()))
+  return connu && /\b(invoice|receipt|facture|recu|refund|remboursement|avoir|credit note)\b/.test(sansAccent(m.objet).toLowerCase())
+}
+/** Recherche Gmail correspondante */
+export const rechercheGmail = (mots: string[]) => `newer_than:120d filename:pdf {${[...VENDEURS, ...mots].map(x => `from:${x}`).join(' ')}}`
+
+/** Le bon PDF : l'avoir d'un remboursement, sinon la facture plutôt que le reçu */
+export function choisirPdf<T extends { filename?: string | null; mimeType?: string }>(pieces: T[]): T | null {
+  const pdf = pieces.filter(p => p.mimeType === 'application/pdf' || /\.pdf$/i.test(p.filename ?? ''))
+  return pdf.find(p => /refund|rembours|credit/i.test(p.filename ?? '')) ?? pdf.find(p => /invoice|facture/i.test(p.filename ?? '')) ?? pdf[0] ?? null
 }

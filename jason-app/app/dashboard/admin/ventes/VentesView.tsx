@@ -6,7 +6,7 @@
 
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowCircleUp, CalendarCheck, CaretDown, CheckCircle, DownloadSimple, Handshake, List, Plus, UserPlus, Warning } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, ArrowCircleUp, Bank, CalendarCheck, CheckCircle, DownloadSimple, Handshake, List, Plus, UserPlus, Warning } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { useToast } from '@/components/ui/Toast'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
@@ -14,7 +14,7 @@ import { Fenetre } from '@/components/mf/form'
 import { HH_CSS } from '../../hub-css'
 import { CARTES_CSS } from '../_ui/cartes-css'
 import { parMois, type Cout } from '@/lib/admin/couts'
-import { INDY_VENTE, SEUIL_MICRO, SEUIL_TVA, avisStatut, net, netPartenaire, nomMois } from '@/lib/admin/compta'
+import { INDY_VENTE, aCompleter, SEUIL_MICRO, SEUIL_TVA, avisStatut, net, netPartenaire, nomMois } from '@/lib/admin/compta'
 import { PRICES } from '@/lib/admin/revenue'
 import type { VentesData } from '@/lib/admin/sales-load'
 import { enregistrerCout, supprimerCout, telechargerCompta } from './actions'
@@ -39,7 +39,8 @@ export default function VentesView({ data }: { data: VentesData }) {
   const rentre = b.hotes + b.pros + b.partenaires, sort = b.outils + b.cotisations + b.stripe
   const statut = avisStatut(rentre)
   // En janvier, avril, juillet et octobre, c'est le trimestre d'avant qu'il faut déclarer
-  const [tri, setTri] = useState((Number(data.aujourdhui.slice(5, 7)) - 1) % 3 === 0 ? 0 : 1)
+  const tri0 = (Number(data.aujourdhui.slice(5, 7)) - 1) % 3 === 0 ? 0 : 1
+  const [tri, setTri] = useState(tri0)
   const q = data.trimestres[tri]
 
   const actions = [
@@ -47,6 +48,9 @@ export default function VentesView({ data }: { data: VentesData }) {
     data.gratuits > 0 && { k: 'gratuit', ic: ArrowCircleUp, t: `Proposer la fiche payante ${data.gratuits > 1 ? `aux ${data.gratuits} pros` : 'au pro'} en gratuit`, d: 'Déjà en ligne, sans abonnement', g: data.gratuits * net(PRICES.proFondateur), href: '/dashboard/admin/pros', b: 'Voir les pros' },
     { k: 'indy', ic: Handshake, t: 'Amener un hôte de plus chez Indy', d: '10 € par inscription, 120 € de plus avec l’offre EI ou immobilier', g: netPartenaire(INDY_VENTE), href: '/dashboard/admin/visibilite?onglet=partenaires', b: 'Voir les clics' },
   ].filter(x => !!x)
+  // Le mois qui suit un trimestre, la déclaration passe en premier
+  const aDeclarer = tri0 === 0 && stripe ? data.trimestres[0] : null
+  const incompletes = data.pieces.filter(p => p.sens === 'depense' && aCompleter(p)).length
   const conseils = couts.filter(c => c.conseil && c.gain_an)
   const cta = data.aPayer ? { t: `Relancer ${pl(data.aPayer, 'pro')}`, href: '/dashboard/admin/pros' } : { t: 'Voir mes pros', href: '/dashboard/admin/pros' }
 
@@ -103,16 +107,6 @@ export default function VentesView({ data }: { data: VentesData }) {
           </div>
         </section>
 
-        <Factures data={data} />
-
-        <section className="hh-c">
-          <div className="ac-h"><h2 className="ac-t">Ce que tu peux faire</h2><small>ce que ça te laisse sur un an, après frais et cotisations</small></div>
-          <div className="ve-ac">
-            {actions.map(({ ic: Ic, ...a }) => <div key={a.k}><span className="ac-ic y"><Ic size={18} /></span><span className="x"><b>{a.t}</b><small>{a.d}</small></span><b className="g">+ {euro(a.g, 0)}</b><Link prefetch={false} href={a.href} className="ac-b">{a.b}</Link></div>)}
-            {conseils.map(c => <div key={c.id}><span className="ac-ic y"><CalendarCheck size={18} /></span><span className="x"><b>Payer moins cher : {c.nom}</b><small>{c.conseil}</small></span><b className="g">+ {euro(c.gain_an!, 0)}</b><button type="button" className="ac-b" onClick={() => setEdite(c)}>Changer le prix</button></div>)}
-          </div>
-        </section>
-
         <section className="hh-c s2">
           <div className="ac-h"><h2 className="ac-t">L’argent reçu sur Stripe</h2><small>relu toutes les 10 minutes</small></div>
           {!stripe ? <p className="ac-n" style={{ marginTop: 10 }}>Stripe ne répond pas pour le moment. Recharge la page dans quelques minutes.</p> : <>
@@ -135,7 +129,17 @@ export default function VentesView({ data }: { data: VentesData }) {
           </>}
         </section>
 
-        <section className="hh-c s2">
+        <section className="hh-c">
+          <div className="ac-h"><h2 className="ac-t">Ce que tu peux faire</h2><small>ce que ça te laisse sur un an, après frais et cotisations</small></div>
+          <div className="ve-ac">
+            {aDeclarer && <div><span className="ac-ic y"><Bank size={18} /></span><span className="x"><b>Déclarer {aDeclarer.nom} à l’Urssaf</b><small>Avant le {aDeclarer.limite}, même si le total est à zéro</small></span><b className="g">{euro(aDeclarer.total)}</b><a href="#declarer" className="ac-b" onClick={() => setTri(0)}>Voir le détail</a></div>}
+            {incompletes > 0 && <div><span className="ac-ic y"><Warning size={18} /></span><span className="x"><b>Compléter {pl(incompletes, 'facture')}</b><small>Il manque une information que je n’ai pas pu lire</small></span><a href="#factures" className="ac-b">Compléter</a></div>}
+            {actions.map(({ ic: Ic, ...a }) => <div key={a.k}><span className="ac-ic y"><Ic size={18} /></span><span className="x"><b>{a.t}</b><small>{a.d}</small></span><b className="g">+ {euro(a.g, 0)}</b><Link prefetch={false} href={a.href} className="ac-b">{a.b}</Link></div>)}
+            {conseils.map(c => <div key={c.id}><span className="ac-ic y"><CalendarCheck size={18} /></span><span className="x"><b>Payer moins cher : {c.nom}</b><small>{c.conseil}</small></span><b className="g">+ {euro(c.gain_an!, 0)}</b><button type="button" className="ac-b" onClick={() => setEdite(c)}>Changer le prix</button></div>)}
+          </div>
+        </section>
+
+        <section className="hh-c s2" id="declarer">
           <div className="ac-h"><h2 className="ac-t">À déclarer à l’Urssaf</h2><small>avant frais, avant le {q.limite}</small></div>
           <div className="ac-w" role="group" aria-label="Trimestre" style={{ marginTop: 12 }}>{data.trimestres.map((x, i) => <button key={x.nom} type="button" aria-pressed={tri === i} className={`ac-b${tri === i ? ' p' : ''}`} onClick={() => setTri(i)}>{i ? 'En cours' : 'Trimestre d’avant'}</button>)}</div>
           {stripe ? <div className="ac-ca ve-ca">
@@ -156,9 +160,10 @@ export default function VentesView({ data }: { data: VentesData }) {
           {([['TVA à facturer à partir de', SEUIL_TVA], ['Limite de la micro-entreprise', SEUIL_MICRO]] as const).map(([t, s]) => <div key={t} className="ac-ja"><p><span>{t}</span><b>{euro(s, 0)} par an</b></p><span><i className={rentre >= s * 0.9 ? 'w' : undefined} style={{ width: `${Math.max(1, Math.min(100, rentre / s * 100))}%` }} /></span></div>)}
         </section>
 
-        <details className="ac-f">
-          <summary><span>Tes outils</span><small>{euro(b.outils / 12)} par mois, touche une ligne pour changer le prix</small><CaretDown size={18} className="car" /></summary>
-          <div>
+        <Factures data={data} />
+
+        <section className="hh-c s2">
+          <div className="ac-h"><h2 className="ac-t">Tes outils</h2><small>{euro(b.outils / 12)} par mois, touche une ligne pour changer le prix</small></div>
             <div className="ac-ca">
               {couts.map(c => (
                 <button key={c.id} type="button" onClick={() => setEdite(c)} aria-label={`Modifier ${c.nom}`}>
@@ -168,9 +173,8 @@ export default function VentesView({ data }: { data: VentesData }) {
                 </button>
               ))}
             </div>
-            {data.coutsLisibles && <button type="button" className="ac-b" style={{ marginTop: 10 }} onClick={() => setEdite('nouveau')}><Plus size={15} weight="bold" />Ajouter un coût</button>}
-          </div>
-        </details>
+            {data.coutsLisibles && <p className="push"><button type="button" className="ac-b" onClick={() => setEdite('nouveau')}><Plus size={15} weight="bold" />Ajouter un coût</button></p>}
+        </section>
       </div>
       {edite && <EditerCout cout={edite === 'nouveau' ? null : edite} onClose={() => setEdite(null)} />}
       {versement && <EditerPiece piece={null} couts={couts} onClose={() => setVersement(false)} />}

@@ -2,10 +2,11 @@
 
 // Les factures de Jason (27/12/2026, « un peu comme Pennylane ») : il les
 // dépose, l'app lit le fournisseur, la date et le montant, les range avec le
-// bon outil et dit celles qui manquent.
+// bon outil et dit celles qui manquent. Celles reçues dans son Gmail arrivent
+// toutes seules (lib/admin/pieces.ts).
 
 import { useMemo, useRef, useState, useTransition } from 'react'
-import { ArrowSquareOut, FileArrowUp, FileText, Tray, Warning } from '@phosphor-icons/react/dist/ssr'
+import { ArrowsClockwise, ArrowSquareOut, FileArrowUp, FileText, Tray, Warning } from '@phosphor-icons/react/dist/ssr'
 import { useToast } from '@/components/ui/Toast'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { Fenetre } from '@/components/mf/form'
@@ -15,11 +16,13 @@ import { compressImage } from '@/lib/images/compress'
 import { aCompleter, nomMois, type Piece } from '@/lib/admin/compta'
 import type { Cout } from '@/lib/admin/couts'
 import type { VentesData } from '@/lib/admin/sales-load'
-import { enregistrerPiece, lienPiece, preparerPiece, rangerPiece, supprimerPiece } from './actions'
+import { enregistrerPiece, lienPiece, preparerPiece, rangerPiece, releverMaintenant, supprimerPiece } from './actions'
 import { Telecharger } from './VentesView'
+import RelativeTime from '@/components/ui/RelativeTime'
 import { champ, euro, lab, pl } from './ui'
 
 const MAX = 6 * 1024 * 1024
+const RESEAU_MAIL = 'Ta boîte mail ne répond pas pour le moment. Réessaie dans quelques minutes.'
 const RESEAU = 'La facture n’est pas partie. Vérifie ta connexion et réessaie.'
 
 async function envoyer(file: File): Promise<Awaited<ReturnType<typeof rangerPiece>>> {
@@ -41,6 +44,8 @@ export default function Factures({ data }: { data: VentesData }) {
   const [ouverte, setOuverte] = useState<Piece | null>(null)
   const [tout, setTout] = useState(false)
   const an = data.aujourdhui.slice(0, 4)
+  const [releve, relever] = useTransition()
+  const { le, erreur } = data.releve
   const { rangees, reste, total } = useMemo(() => {
     const dep = data.pieces.filter(p => p.sens === 'depense')
     return { reste: dep.filter(aCompleter), rangees: data.pieces.filter(p => !aCompleter(p)), total: dep.reduce((s, p) => s + (p.jour?.startsWith(an) ? p.montant ?? 0 : 0), 0) }
@@ -65,34 +70,41 @@ export default function Factures({ data }: { data: VentesData }) {
 
   const visibles = tout ? rangees : rangees.slice(0, 5)
   return (
-    <section className="hh-c">
-      <div className="ac-h"><h2 className="ac-t">Tes factures</h2><small>{total > 0 ? `${euro(total)} dépensés en ${an}` : 'dépose, je lis et je range'}</small></div>
-      <div className="ve-fa">
-        <div style={{ display: 'grid', gap: 10 }}>
-          <label className={`ve-dz${survol ? ' on' : ''}`} onDragOver={e => { e.preventDefault(); setSurvol(true) }} onDragLeave={() => setSurvol(false)} onDrop={e => { e.preventDefault(); setSurvol(false); void deposer([...e.dataTransfer.files]) }}>
-            <FileArrowUp size={34} />
-            <b>{envoi ? `Facture ${envoi.fait + 1} sur ${envoi.total}…` : 'Dépose tes factures ici'}</b>
-            <small>Un ou plusieurs PDF : je lis le fournisseur, la date et le montant. Une photo marche aussi, tu complètes toi-même.</small>
-            <input type="file" multiple accept="application/pdf,image/*" disabled={!!envoi} aria-label="Déposer des factures" onChange={e => { const l = [...(e.target.files ?? [])]; e.target.value = ''; void deposer(l) }} />
-          </label>
-          <div aria-live="polite">{bilan?.erreurs.map(x => <p key={x} className="ac-err" role="alert">{x}</p>)}</div>
-          {rangees.some(p => p.sens === 'depense') && <div className="ac-w"><Telecharger quoi="achats" an={Number(an)} texte="Liste des achats" /></div>}
-        </div>
-        <div>
-          <div className="ve-tr">
-            {reste.map(p => <button key={p.id} type="button" onClick={() => setOuverte(p)}><span className="ac-ic y"><Warning size={18} /></span><span className="x"><b>{p.libelle || 'Facture à compléter'}</b><small>{!p.libelle ? 'De qui vient-elle ?' : p.montant === null ? 'Il manque le montant en euros' : 'Il manque la date'}</small></span><span className="ac-tag y">Compléter</span></button>)}
-            {data.manquantes.slice(0, 4).map(m => <div key={`${m.cout}${m.mois}`}><span className="ac-ic y"><Tray size={18} /></span><span className="x"><b>{m.nom}</b><small>{m.mois ? `facture de ${nomMois(m.mois)} pas encore déposée` : 'facture de l’année pas encore déposée'}</small></span><span className="ac-tag y">Il manque</span></div>)}
-            {visibles.map(p => <button key={p.id} type="button" onClick={() => setOuverte(p)}><span className="ac-ic"><FileText size={18} /></span><span className="x"><b>{p.libelle}</b><small>{p.jour!.split('-').reverse().join('/')}{p.sens === 'recette' ? ', versement reçu' : ''}</small></span><span className="m">{p.sens === 'recette' ? '+ ' : ''}{euro(p.montant!)}</span></button>)}
-          </div>
-          {data.manquantes.length > 4 && <p className="ac-n" style={{ marginTop: 8 }}>Et {pl(data.manquantes.length - 4, 'autre facture', 'autres factures')} à déposer.</p>}
-          {!reste.length && !rangees.length && !data.manquantes.length && <p className="ac-n">Rien à ranger. Tes factures s’afficheront ici.</p>}
-          {rangees.length > 5 && <button type="button" className="ac-b" style={{ marginTop: 10 }} onClick={() => setTout(!tout)}>{tout ? 'Réduire' : `Voir les ${rangees.length}`}</button>}
+    <section className="hh-c s2" id="factures">
+      <div className="ac-h"><h2 className="ac-t">Tes factures</h2><small>{total > 0 ? `${euro(total)} dépensés en ${an}` : 'je les lis et je les range'}</small></div>
+      <div className="ve-rl">
+        <p>{erreur ? <><b>{erreur}.</b> Tu peux déposer tes factures ici en attendant.</> : <><b>Elles arrivent toutes seules de ton Gmail.</b> {le ? <>Vérifié <RelativeTime iso={le} />.</> : 'Première vérification dans l’heure.'}</>}</p>
+        <button type="button" className="ac-b" disabled={releve} onClick={() => relever(async () => {
+          const r = await releverMaintenant().catch(() => ({ error: RESEAU_MAIL }))
+          if ('error' in r) toast.error(r.error); else toast.success(r.ajoutees ? pl(r.ajoutees, 'nouvelle facture', 'nouvelles factures') : 'Rien de nouveau')
+        })}><ArrowsClockwise size={15} />{releve ? 'Je regarde…' : 'Vérifier'}</button>
+      </div>
+      <div className="ve-tr">
+        {reste.map(p => <button key={p.id} type="button" onClick={() => setOuverte(p)}><span className="ac-ic y"><Warning size={18} /></span><span className="x"><b>{p.libelle || 'Facture à compléter'}</b><small>{!p.libelle ? 'De qui vient-elle ?' : p.montant === null ? 'Il manque le montant en euros' : 'Il manque la date'}</small></span><span className="ac-tag y">Compléter</span></button>)}
+        {data.manquantes.slice(0, 4).map(m => <div key={`${m.cout}${m.mois}`}><span className="ac-ic y"><Tray size={18} /></span><span className="x"><b>{m.nom}</b><small>{m.mois ? `facture de ${nomMois(m.mois)} pas encore là` : 'facture de l’année pas encore là'}</small></span><span className="ac-tag y">Il manque</span></div>)}
+        {visibles.map(p => <button key={p.id} type="button" onClick={() => setOuverte(p)}><span className="ac-ic"><FileText size={18} /></span><span className="x"><b>{p.libelle}</b><small>{[p.jour!.split('-').reverse().join('/'), p.sens === 'recette' && 'versement reçu', autreMonnaie(p)].filter(Boolean).join(', ')}</small></span><span className="m">{p.sens === 'recette' || p.montant! < 0 ? '+ ' : ''}{euro(Math.abs(p.montant!))}</span></button>)}
+      </div>
+      {data.manquantes.length > 4 && <p className="ac-n" style={{ marginTop: 8 }}>Et {pl(data.manquantes.length - 4, 'autre facture', 'autres factures')} à déposer.</p>}
+      {!reste.length && !rangees.length && !data.manquantes.length && <p className="ac-n">Rien à ranger. Tes factures s’afficheront ici.</p>}
+      <div className="push" style={{ display: 'grid', gap: 10 }}>
+        <label className={`ve-dz${survol ? ' on' : ''}`} onDragOver={e => { e.preventDefault(); setSurvol(true) }} onDragLeave={() => setSurvol(false)} onDrop={e => { e.preventDefault(); setSurvol(false); void deposer([...e.dataTransfer.files]) }}>
+          <FileArrowUp size={24} />
+          <span><b>{envoi ? `Facture ${envoi.fait + 1} sur ${envoi.total}…` : 'Ajouter une facture'}</b><small>PDF ou photo, par exemple celles d’OVH</small></span>
+          <input type="file" multiple accept="application/pdf,image/*" disabled={!!envoi} aria-label="Déposer des factures" onChange={e => { const l = [...(e.target.files ?? [])]; e.target.value = ''; void deposer(l) }} />
+        </label>
+        <div aria-live="polite">{bilan?.erreurs.map(x => <p key={x} className="ac-err" role="alert">{x}</p>)}</div>
+        <div className="ac-w">
+          {rangees.length > 5 && <button type="button" className="ac-b" onClick={() => setTout(!tout)}>{tout ? 'Réduire' : `Voir les ${rangees.length}`}</button>}
+          {rangees.some(p => p.sens === 'depense') && <Telecharger quoi="achats" an={Number(an)} texte="Liste des achats" />}
         </div>
       </div>
       {ouverte && <EditerPiece piece={ouverte} couts={data.couts} onClose={() => setOuverte(null)} />}
     </section>
   )
 }
+
+/** « 30,00 $ » pour une facture convertie, rien pour une facture en euros */
+const autreMonnaie = (p: Piece) => p.devise && p.devise !== 'EUR' && p.montant_devise != null ? Math.abs(p.montant_devise).toLocaleString('fr-FR', { style: 'currency', currency: p.devise, currencyDisplay: 'narrowSymbol' }) : null
 
 /** Compléter ou corriger une facture ; sans pièce, ajouter un versement reçu hors Stripe */
 export function EditerPiece({ piece, couts, onClose }: { piece: Piece | null; couts: Cout[]; onClose: () => void }) {
@@ -133,7 +145,7 @@ export function EditerPiece({ piece, couts, onClose }: { piece: Piece | null; co
         {piece?.fichier && <button type="button" className="ac-b" style={{ justifySelf: 'start' }} onClick={() => void ouvrir()}>Ouvrir la facture<ArrowSquareOut size={15} /></button>}
         <label style={lab}>De qui<input style={champ} value={libelle} onChange={e => setLibelle(e.target.value)} maxLength={80} placeholder={recette ? 'Indy' : 'OVH'} /></label>
         <div style={lab}>Date {recette ? 'du versement' : 'de la facture'}<CalendarInput value={jour} onChange={setJour} ariaLabel="Date" style={{ ...champ, minHeight: 48 }} /></div>
-        <label style={lab}>Montant en euros{recette ? '' : ', TVA comprise'}<input style={champ} inputMode="decimal" value={montant} onChange={e => setMontant(e.target.value)} placeholder="21,60" />{propose !== null && <small>Facture dans une autre monnaie. J’ai mis le prix de ton outil : vérifie sur ton relevé bancaire.</small>}</label>
+        <label style={lab}>Montant en euros{recette ? '' : ', TVA comprise'}<input style={champ} inputMode="decimal" value={montant} onChange={e => setMontant(e.target.value)} placeholder="21,60" />{propose !== null && <small>Facture dans une autre monnaie. J’ai mis le prix de ton outil : vérifie sur ton relevé bancaire.</small>}{piece && piece.montant !== null && autreMonnaie(piece) && <small>{autreMonnaie(piece)} sur la facture, convertis au taux officiel de ce jour-là. Ta banque a pu compter un peu différemment : corrige si besoin.</small>}</label>
         {!recette && <label style={lab}>Pour quel outil<select style={champ} value={cout} onChange={e => setCout(e.target.value)}><option value="">Autre dépense</option>{couts.map(c => <option key={c.id} value={c.id}>{c.nom}</option>)}</select></label>}
         {erreur && <p className="ac-err" role="alert">{erreur}</p>}
         <div className="ac-w" style={{ justifyContent: 'space-between' }}>

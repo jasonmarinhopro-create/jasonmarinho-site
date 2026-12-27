@@ -1,5 +1,5 @@
 // Toutes les 5 minutes (crontab du serveur) : recopie les réponses écrites depuis
-// Gmail, puis prévient sur le téléphone des nouveaux e-mails à traiter. Résumé à
+// Gmail, relève les factures de ses outils, puis prévient sur le téléphone des nouveaux e-mails à traiter. Résumé à
 // 8 h en semaine. Réponse en nombres seulement : aucun nom, aucune adresse.
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -10,6 +10,7 @@ import { aSignaler, MAX_ALERTES, momentResume, texteAlerte, texteResume } from '
 import { rafraichirResume } from '@/lib/mail/resume'
 import { whoIs } from '@/lib/mail/contacts'
 import { noterMaReponse } from '@/lib/outreach/service'
+import { releverFactures } from '@/lib/admin/pieces'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -38,6 +39,9 @@ export async function GET(req: Request) {
     }
   }
   await db.from('admin_mail_etat').update(etat).eq('id', 1)
+
+  // Factures de ses outils, une fois par heure (page Ventes)
+  const factures = gmailBranche() && !etat.gmail_erreur ? await releverFactures().catch(() => null) : null
 
   // Résumé pour l'accueil de l'admin et les pastilles du menu
   const resume = await rafraichirResume()
@@ -73,5 +77,5 @@ export async function GET(req: Request) {
       }
     }
   }
-  return NextResponse.json({ ok: true, boites: comptes.length, copiees, alertes })
+  return NextResponse.json({ ok: true, boites: comptes.length, copiees, alertes, factures })
 }

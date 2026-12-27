@@ -1,7 +1,8 @@
 // Réponses que Jason écrit encore depuis Gmail (22/12/2026) : recopiées dans le
 // dossier « Envoyés » de jason@jasonmarinho.com, pour que l'app les voie. Lit
-// seulement les messages ENVOYÉS sous une adresse jasonmarinho.com : le reste du
-// Gmail personnel n'est jamais ouvert. N'envoie rien, ne change rien dans Gmail.
+// seulement les messages ENVOYÉS sous une adresse jasonmarinho.com, et depuis le
+// 27/12/2026 (demande de Jason) les factures de ses outils (lib/admin/pieces.ts) :
+// le reste du Gmail personnel n'est jamais ouvert. N'envoie rien, ne change rien dans Gmail.
 import 'server-only'
 import { ImapFlow } from 'imapflow'
 import { accountsFromEnv, forgetEnvelopes, sentFolder, withImap } from './imap'
@@ -20,17 +21,22 @@ export function gmailBranche(): boolean {
   return !!process.env.GMAIL_USER?.trim() && !!process.env.GMAIL_APP_PASS?.trim()
 }
 
-export async function copierReponsesGmail(): Promise<CopieGmail[]> {
-  const cible = accountsFromEnv().find(a => a.user.toLowerCase() === EXPEDITEURS[0])
-  if (!gmailBranche() || !cible || enCours) return []
-  if (Date.now() < refusJusqua) throw Object.assign(new Error('refus récent'), { authenticationFailed: true })
-  enCours = true
+export function clientGmail(): ImapFlow {
   const g = new ImapFlow({
     host: 'imap.gmail.com', port: 993, secure: true, logger: false,
     auth: { user: process.env.GMAIL_USER!.trim(), pass: process.env.GMAIL_APP_PASS!.replace(/\s+/g, '') },
     connectionTimeout: 15_000, greetingTimeout: 10_000, socketTimeout: 60_000,
   })
   g.on('error', () => null)
+  return g
+}
+
+export async function copierReponsesGmail(): Promise<CopieGmail[]> {
+  const cible = accountsFromEnv().find(a => a.user.toLowerCase() === EXPEDITEURS[0])
+  if (!gmailBranche() || !cible || enCours) return []
+  if (Date.now() < refusJusqua) throw Object.assign(new Error('refus récent'), { authenticationFailed: true })
+  enCours = true
+  const g = clientGmail()
   try {
     await g.connect()
     const envoyes = (await g.list()).find(f => f.specialUse === '\\Sent')?.path
