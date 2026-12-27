@@ -5,7 +5,7 @@
 // pas ce site. Écrit scripts/data/taxe-sejour-officielle.json (données
 // publiques seulement), lu par scripts/inject-taxe-villes.mjs.
 //   node scripts/taxe-officielle.mjs "NOM|département,NOM|département…"
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const API = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
 const ID = 'delta_deliberation_ts_tarif0'
@@ -47,5 +47,8 @@ for (const c of communes) {
   out.communes[c] = rows
 }
 mkdirSync(new URL('./data/', import.meta.url), { recursive: true })
-writeFileSync(new URL('./data/taxe-sejour-officielle.json', import.meta.url), JSON.stringify(out, null, 1))
+// Fusion (28/12/2026) : seules les communes demandées sont remplacées, les autres restent
+const F = new URL('./data/taxe-sejour-officielle.json', import.meta.url)
+try { out.communes = { ...JSON.parse(readFileSync(F, 'utf8')).communes, ...out.communes } } catch { /* premier relevé */ }
+writeFileSync(F, JSON.stringify(out, null, 1))
 console.log(`::notice title=Taxe officielle::${Object.entries(out.communes).map(([k, v]) => `${k.split('|')[0]} ${v.length}`).join(', ')} ; erreurs ${out.erreurs.length}`)
