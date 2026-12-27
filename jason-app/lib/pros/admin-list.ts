@@ -51,6 +51,9 @@ export interface AdminPro {
   subStatus: string | null
   /** Ce qui manque pour apparaître dans l'annuaire (fiche incomplète) */
   manques: string[]
+  /** Résiliation programmée ou prochain renouvellement (Stripe), si lus */
+  finLe: string | null
+  renouvelleLe: string | null
   /** Dernière relance « fiche incomplète » envoyée (migration 20261209_001) */
   relanceAt: string | null
 }
@@ -122,9 +125,16 @@ export function toAdminPro(kind: ProKind, r: Record<string, any>, photoUrl?: str
     subStatus: r.stripe_subscription_status ?? null,
     manques: vis.etat === 'visible' ? [] : vis.manques,
     relanceAt: r.relance_fiche_at ?? null,
+    finLe: null,
+    renouvelleLe: null,
   }
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
+
+/** Formule en clair. Une fiche gratuite n'est pas un Standard (corrigé le 27/12/2026) */
+export function formulePro(tier: string): string {
+  return tier === 'gratuit' ? 'Gratuite' : tier === 'fondateur' ? 'Fondateur, 39,98 € par an à vie' : 'Standard, 79,98 € par an'
+}
 
 export type ProTri = 'recent' | 'vues' | 'contacts' | 'nom'
 export type ProFiltre = 'tous' | ProEtat | 'fondateur'

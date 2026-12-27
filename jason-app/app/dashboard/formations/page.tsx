@@ -113,7 +113,7 @@ export default async function FormationsPage({ searchParams }: { searchParams: {
       progress: uf ? (uf.progress ?? 0) : -1,
       completedAt: uf?.completed_at ?? null,
       locked: slotsFull && !unlockedSlugs!.includes(f.slug),
-      isNew: isNouvelleFormation(f.created_at),
+      isNew: !profile.masquer_annonces_formations && isNouvelleFormation(f.created_at),
       objectif: objectifLabel(f.slug),
       objectifKey: objectifOf(f.slug),
       description: content?.description ?? '',

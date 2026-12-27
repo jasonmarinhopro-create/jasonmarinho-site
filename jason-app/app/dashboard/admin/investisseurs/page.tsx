@@ -1,4 +1,4 @@
-// Admin Investisseurs en fiches carrées (24/11/2026, maquette validée par Jason,
+// Admin Investisseurs en cartes (refaite le 27/12/2026 ; 24/11/2026,
 // même principe que les pages Pros et Hôtes) : le dernier projet d'achat
 // enregistré dans l'estimateur en avant, nombre de projets, budget total,
 // dernière visite, « Aussi hôte » quand il a un logement.
@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
 import { getServiceClient } from '@/lib/supabase/service'
 import { loadMemberActivity } from '@/lib/admin/activity-load'
+import { chargerRegles } from '@/lib/admin/suivi-personnes'
 import InvestisseursAdmin, { type InvestorRow, type InvestorProject } from './InvestisseursAdmin'
 
 export const metadata = { title: 'Investisseurs, Admin' }
@@ -18,14 +19,17 @@ export default async function InvestisseursAdminPage() {
 
   // Service role : investor_projects est en RLS « own only », l'admin doit tout voir
   const admin = getServiceClient()
-  const { data: investors } = await admin
+  const { data: inscrits } = await admin
     .from('profiles')
-    .select('id, email, full_name, plan, role, created_at')
+    .select('id, email, full_name, plan, role, created_at, masquer_annonces_formations')
     .eq('is_investor', true)
     .order('created_at', { ascending: false })
+  // Comptes mis à part (page Hôtes) : visibles là-bas seulement
+  const investors = (inscrits ?? []).filter(i => !i.masquer_annonces_formations || i.role === 'admin')
+    .map(i => ({ id: i.id, email: i.email, full_name: i.full_name, plan: i.plan, role: i.role, created_at: i.created_at }))
   const ids = (investors ?? []).map(i => i.id as string)
 
-  const [{ data: projects }, { data: logements }, activity] = await Promise.all([
+  const [{ data: projects }, { data: logements }, activity, regles] = await Promise.all([
     ids.length
       ? admin.from('investor_projects')
         .select('id, user_id, nom, ville, pays, type_logement, nb_chambres, prix_achat, mensualite, created_at')
@@ -36,6 +40,7 @@ export default async function InvestisseursAdminPage() {
       ? admin.from('logements').select('user_id').in('user_id', ids)
       : Promise.resolve({ data: [] as Array<{ user_id: string }> }),
     loadMemberActivity(ids).catch(() => new Map()),
+    chargerRegles(admin, 'inv'),
   ])
 
   const byUser = new Map<string, InvestorProject[]>()
@@ -50,9 +55,5 @@ export default async function InvestisseursAdminPage() {
     last_seen_at: activity.get(inv.id)?.lastSeenAt ?? null,
   }))
 
-  return (
-    <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
-      <InvestisseursAdmin investors={rows} nowMs={Date.now()} />
-    </div>
-  )
+  return <InvestisseursAdmin investors={rows} regles={regles} nowMs={Date.now()} />
 }

@@ -13,10 +13,15 @@ export function isFormationAnnouncement(e: ChangelogEntry): boolean {
   return /^Nouvelle formation\b/.test(e.title)
 }
 
-/** Nouveautés montrées à un compte : sans les annonces de formations pour les
- *  comptes cochés `profiles.masquer_annonces_formations` (migration 163). */
-export function changelogFor(hideFormations: boolean | null | undefined): ChangelogEntry[] {
-  return hideFormations ? CHANGELOG.filter(e => !isFormationAnnouncement(e)) : CHANGELOG
+/** Compte mis à part : la liste s'arrête à cette date */
+export const FIGEES_APRES = '2026-10-15'
+
+/** Nouveautés montrées à un compte. Compte mis à part dans l'admin, page Hôtes
+ *  (`profiles.masquer_annonces_formations`, migration 163, sens élargi le
+ *  27/12/2026 à la demande de Jason) : plus aucune nouveauté depuis
+ *  FIGEES_APRES, ni aucune annonce de formation. */
+export function changelogFor(aPart: boolean | null | undefined): ChangelogEntry[] {
+  return aPart ? CHANGELOG.filter(e => e.date < FIGEES_APRES && !isFormationAnnouncement(e)) : CHANGELOG
 }
 
 // Liste curée des nouveautés qui intéressent vraiment un hôte LCD.

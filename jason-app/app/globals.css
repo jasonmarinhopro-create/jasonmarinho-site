@@ -2355,6 +2355,7 @@ html.theme-reveal *, html.theme-reveal *::before, html.theme-reveal *::after { t
   .jm-stabs .jm-tab { background: var(--tile-bg); }
   .jm-stabs .jm-tab.on { background: var(--tab-pill); }
   .jm-stabs .jm-tab em { position: absolute; top: 5px; right: 6px; font-size: 11px; padding: 3px 6px; background: var(--panel-bg); }
+  .jm-stabs .jm-tab.on em { background: rgba(255, 255, 255, .22); }
   .duo.jm-stabs .jm-tab em { top: 3px; right: 4px; }
   .jm-tab-long:has(+ .jm-tab-court) { display: none; }
   /* Le nom de la page se lit d un coup d œil */

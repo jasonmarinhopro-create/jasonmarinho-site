@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toAdminPro, filterPros, sortPros, prosKpis, buildDemandes, buildActivity } from './admin-list'
+import { toAdminPro, filterPros, sortPros, prosKpis, buildDemandes, buildActivity, formulePro } from './admin-list'
 
 const base = { id: '1', full_name: 'Camille Durand', pseudo: null, email: 'c@x.fr', ville: 'Lyon', villes_couvertes: ['lyon', 'villeurbanne'], tier: 'fondateur', status: 'active', slug: 'camille', created_at: '2026-10-01T10:00:00Z', views_count: 40, contacts_count: 3, instagram_clicks_count: 2, stripe_subscription_status: 'active' }
 
@@ -96,5 +96,13 @@ describe('demandes et activité', () => {
       { label: 'Visite', at: '2026-11-20T00:00:00Z' },
       { label: 'Client', at: null },
     ])).toEqual([{ label: 'Visite', at: '2026-11-20T00:00:00Z' }, { label: 'Devis', at: '2026-11-01T00:00:00Z' }])
+  })
+})
+
+describe('formulePro', () => {
+  it('une fiche gratuite n’est pas un Standard', () => {
+    expect(formulePro('gratuit')).toBe('Gratuite')
+    expect(formulePro('fondateur')).toContain('39,98')
+    expect(formulePro('standard')).toContain('79,98')
   })
 })

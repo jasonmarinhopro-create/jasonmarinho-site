@@ -7,6 +7,8 @@ import { perfTimer } from '@/lib/perf/server-timing'
 import { loadMemberActivity } from '@/lib/admin/activity-load'
 import { computeRevenue } from '@/lib/admin/revenue'
 import { hostJourney, hostFeed, usageFromRows, type HostUsageRow } from '@/lib/admin/host-journey'
+import { chargerRegles } from '@/lib/admin/suivi-personnes'
+import { echeancesAbonnements } from '@/lib/stripe/abonnements-admin'
 import { describeAcquisition, type Acquisition } from '@/lib/acquisition/rules'
 
 export const metadata = { title: 'Hôtes, Guidhôte' }
@@ -20,11 +22,11 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
 
   const adminClient = getServiceClient()
 
-  const [{ data: members }, { data: photographers }, { data: cleaners }, { data: depannage }, activity, logementsRes, usageRes] = await Promise.all([
+  const [{ data: members }, { data: photographers }, { data: cleaners }, { data: depannage }, activity, logementsRes, usageRes, regles, echeances] = await Promise.all([
     adminClient
       .from('profiles')
       .select(`
-        id, email, full_name, role, driing_status, plan, stripe_price_id, is_contributor, is_investor, created_at,
+        id, email, full_name, role, driing_status, plan, stripe_price_id, stripe_subscription_id, stripe_subscription_status, masquer_annonces_formations, is_contributor, is_investor, created_at,
         stripe_account_id, stripe_onboarding_complete, acquisition,
         user_formations(id, progress, enrolled_at, formation:formations(id, title, slug))
       `)
@@ -40,8 +42,7 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
     // Dernière visite et dernière action de chaque membre (une source en panne n'empêche rien)
     loadMemberActivity().catch(() => new Map()),
     // Membres avec au moins un logement (filtre « sans logement », 19/11/2026)
-    // (+ photo de couverture du premier logement pour la fiche carrée, 24/11/2026)
-    allRows<{ user_id: string | null; photo_couverture_url: string | null; created_at: string }>((from, to) => adminClient.from('logements').select('user_id, photo_couverture_url, created_at').not('user_id', 'is', null).order('id').range(from, to)),
+    allRows<{ user_id: string | null }>((from, to) => adminClient.from('logements').select('user_id').not('user_id', 'is', null).order('id').range(from, to)),
     // Avancement de chaque hôte (7 étapes) en une requête : nombres et dates seulement
     // (migration 20261124_199 ; sans elle, les fiches n'affichent pas l'avancement)
     (async () => {
@@ -50,6 +51,9 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
         return error || !Array.isArray(data) ? null : data as Array<HostUsageRow & { user_id: string }>
       } catch { return null }
     })(),
+    // « C'est réglé » (14 jours) et dates des abonnements (Stripe, 2,5 s au plus)
+    chargerRegles(adminClient, 'hote'),
+    echeancesAbonnements(),
   ])
 
   timer.mark('membres')
@@ -82,12 +86,6 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
   // Normalize Supabase join result: formation relation comes as array from generic client
   const usageByUser = new Map<string, HostUsageRow[]>()
   for (const r of usageRes ?? []) usageByUser.set(r.user_id, [...(usageByUser.get(r.user_id) ?? []), r])
-  // Photo de couverture : celle du plus ancien logement qui en a une (adresse https seulement)
-  const coverByUser = new Map<string, string>()
-  for (const l of [...logementsRes.rows].sort((a, b) => (a.created_at < b.created_at ? -1 : 1))) {
-    if (l.user_id && !coverByUser.has(l.user_id) && typeof l.photo_couverture_url === 'string' && /^https:\/\//.test(l.photo_couverture_url)) coverByUser.set(l.user_id, l.photo_couverture_url)
-  }
-
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const normalized = hosts.map((m: any) => {
     const usage = usageRes ? usageFromRows(usageByUser.get(m.id) ?? [], { accountId: m.stripe_account_id ?? null, onboarded: m.stripe_onboarding_complete ?? null }) : null
@@ -96,18 +94,20 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
     const formationTitle = (f: (typeof formations)[number]) => (Array.isArray(f.formation) ? f.formation[0]?.title : f.formation?.title) ?? 'sans titre'
     return {
     ...m,
-    stripe_account_id: undefined, stripe_onboarding_complete: undefined, acquisition: undefined,
-    cover_url: coverByUser.get(m.id) ?? null,
+    stripe_account_id: undefined, stripe_onboarding_complete: undefined, acquisition: undefined, stripe_subscription_id: undefined,
+    masquer_annonces_formations: undefined, stripe_price_id: undefined,
+    a_part: !!m.masquer_annonces_formations && m.role !== 'admin',
+    finLe: echeances[m.stripe_subscription_id]?.finLe ?? null,
+    renouvelleLe: echeances[m.stripe_subscription_id]?.renouvelleLe ?? null,
     provenance: m.acquisition ? describeAcquisition(m.acquisition as Acquisition).label : null,
     journey: journey ? {
       done: journey.done,
       niveau: journey.niveau,
-      blocage: journey.blocage?.message ?? null,
+      blocage: journey.blocage ? { step: journey.blocage.step, message: journey.blocage.message } : null,
       steps: journey.steps.map(st => ({ key: st.key, title: st.title, state: st.state, detail: st.detail })),
     } : null,
     counts: usage ? { logements: usage.logements.n, sejours: usage.sejours.n, contrats: usage.contrats.n } : null,
     feed: usage ? hostFeed(usage, formations.filter(f => f.enrolled_at).map(f => ({ label: `Formation : ${formationTitle(f)}`, at: f.enrolled_at }))).slice(0, 6) : [],
-    ...m,
     is_photographer: photographerIds.has(m.id),
     is_cleaner: cleanerIds.has(m.id),
     is_depannage: depannageIds.has(m.id),
@@ -122,11 +122,5 @@ export default async function MembresPage({ searchParams }: { searchParams?: { f
   }})
 
   timer.done()
-  return (
-    <>
-      <div style={{ padding: '20px var(--dash-page-px) 48px', width: '100%' }}>
-        <MembresUI members={normalized} monthlyRevenue={revenue.monthly} nowMs={Date.now()} initialFilter={searchParams?.filtre === 'sans-logement' ? 'sans-logement' : 'all'} />
-      </div>
-    </>
-  )
+  return <MembresUI members={normalized} monthlyRevenue={revenue.monthly} nowMs={Date.now()} regles={regles} initialFilter={searchParams?.filtre === 'sans-logement' ? 'sans-logement' : 'tous'} />
 }

@@ -1,8 +1,7 @@
 // Admin « Pros » (24/11/2026, option A validée par Jason) : une seule page pour
-// les 3 métiers de l'annuaire (photo et vidéo, ménage, dépannage), en fiches
-// carrées avec une bascule en liste. Remplace les pages photographes, ménage
-// et dépannage (redirigées ici avec ?metier=). Fiches d'exemple (comptes
-// admin) à part, hors chiffres et places Fondateur. Rien des demandes reçues
+// les 3 métiers de l'annuaire (photo et vidéo, ménage, dépannage), en cartes. Remplace les pages photographes, ménage
+// et dépannage (redirigées ici avec ?metier=). Fiches d'un compte
+// admin écartées (Jason, 25/12/2026 : plus de fiches d'exemple). Rien des demandes reçues
 // ni du carnet clients d'un pro (confidentialité) : seulement les compteurs.
 import { redirect } from 'next/navigation'
 import { getProfile } from '@/lib/queries/profile'
@@ -14,6 +13,8 @@ import { COMMON_COLUMNS, EXTRA_COLUMNS, toAdminPro, buildDemandes, buildActivity
 import { photoDuPro } from '@/lib/demandes/public'
 import { allRows } from '@/lib/supabase/all-rows'
 import { loadMemberActivity } from '@/lib/admin/activity-load'
+import { chargerRegles } from '@/lib/admin/suivi-personnes'
+import { echeancesAbonnements } from '@/lib/stripe/abonnements-admin'
 import { perfTimer } from '@/lib/perf/server-timing'
 import ProsAdmin from './ProsAdmin'
 
@@ -34,10 +35,13 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
   if (process.env.VERCEL === '1') await syncProSubscriptions(db, 3000)
   else void syncProSubscriptionsSansAttendre(db)
   timer.mark('sync')
-  const [admins, ...results] = await Promise.all([
+  const [admins, regles, echeances, ...results] = await Promise.all([
     adminUserIds(db),
+    // « C'est réglé » (14 jours) et dates des abonnements (Stripe, 2,5 s au plus)
+    chargerRegles(db, 'pro'),
+    echeancesAbonnements(),
     ...KINDS.map(kind => db.from(METIERS[kind].table)
-      .select(`${COMMON_COLUMNS}, ${EXTRA_COLUMNS[kind]}`)
+      .select(`${COMMON_COLUMNS}, stripe_subscription_id, ${EXTRA_COLUMNS[kind]}`)
       .in('status', STATUTS)
       .order('created_at', { ascending: false })
       .limit(1000)),
@@ -46,22 +50,20 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
   const pros: AdminPro[] = []
-  const demo: AdminPro[] = []
   const errors: string[] = []
   KINDS.forEach((kind, i) => {
     const { data, error } = results[i] as { data: Array<Record<string, unknown>> | null; error: { message: string } | null }
     if (error) { errors.push(METIERS[kind].nom); return }
     const split = splitDemo((data ?? []) as Array<{ user_id?: string | null } & Record<string, unknown>>, admins)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const conv = (r: any) => toAdminPro(kind, r, photoDuPro(r, supabaseUrl))
+    const conv = (r: any): AdminPro => ({ ...toAdminPro(kind, r, photoDuPro(r, supabaseUrl)), finLe: echeances[r.stripe_subscription_id]?.finLe ?? null, renouvelleLe: echeances[r.stripe_subscription_id]?.renouvelleLe ?? null })
     pros.push(...split.real.map(conv))
-    demo.push(...split.demo.map(conv))
   })
 
   // Activité (dates seulement) et origine des demandes : jamais le contenu des
   // demandes ni du carnet clients. Une source en panne laisse la fiche sans ce détail.
   type Contact = { pro: string; created_at: string; source_url: string | null; status: string | null }
-  const everyone = [...pros, ...demo]
+  const everyone = pros
   // Dernière relance « fiche incomplète » (migration 212 ; absente : rien d'affiché)
   const incompletes = everyone.filter(p => p.etat === 'incomplete')
   // Lue en même temps que l'activité (avant : une vague de plus, après)
@@ -114,5 +116,5 @@ export default async function ProsAdminPage({ searchParams }: { searchParams?: {
   }
 
   const initialKind: ProKind | 'tous' = metierParSlug(searchParams?.metier)?.kind ?? 'tous'
-  return <ProsAdmin pros={pros} demo={demo} errors={errors} initialKind={initialKind} />
+  return <ProsAdmin pros={pros} errors={errors} initialKind={initialKind} regles={regles} nowMs={Date.now()} />
 }

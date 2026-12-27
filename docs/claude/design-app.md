@@ -82,6 +82,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | **Mon achat** (`/dashboard/investir`) | Fait le 25/12/2026 (`espace-hote.md`, « Espace investisseur ») : 4 onglets, carte verte = verdict du bien. Estimer un bien, Comparer les villes et Rentabilité & fiscalité refaites dans le même style |
 | **Partenaires & outils** (`/dashboard/entre-hotes/ecosysteme`) | Fait le 25/12/2026 (`espace-hote.md`, « Partenaires & outils, un seul conseil ») : carte verte des besoins, question et conseil côte à côte (styles `pt-`), bas replié |
 | **QG, Résultats et avis, État de santé, Ventes (admin)** | Fait le 27/12/2026 (`pros-annuaire.md`, « QG, Résultats et avis, Ventes » ; `technique.md`, « État de santé en clair ») : `HH_CSS` + `admin/_ui/cartes-css.ts` (classes `ac-`), carte verte = ce qu'il y a à faire, petit chemin des demandes, cartes vides masquées, détail replié |
+| **Hôtes, Pros, Investisseurs (admin)** | Fait le 27/12/2026 (« Hôtes, Pros et Investisseurs » plus bas) : même page pour les trois, carte verte, « À voir en premier », cartes, panneau d'une personne (styles `pe-` dans `admin/_people/people-css.ts`, briques dans `admin/_people/ui.tsx`) |
 | **Trafic & SEO (admin)** : `visibilite`, `provenance`, `indexation` | Fait le 27/12/2026 (`visibilite-acquisition.md`, « Trafic & SEO : ça monte, ça descend ») : un menu de rubriques à gauche (bouton en haut sur téléphone), quatre chiffres, deux listes, des conseils (classes `tf-` dans `admin/_trafic/trafic-css.ts`). Jason a refusé les courbes, les versions trop vides et, dans les rubriques, les longues listes : une présentation propre à chacune, détail en fenêtre, liste complète repliée |
 | Autres pages | À faire, une par une, avec l'accord de Jason |
 
@@ -118,3 +119,13 @@ Jason : la liste s'ouvrait dans la colonne et se retrouvait coupée quand le men
 ## Fiche d'un logement : un sujet à la fois (25/12/2026)
 
 Jason : 12 lignes à gauche, une petite carte et un grand vide à droite. Maquette https://claude.ai/artifact/FWGQtuKoFsNhKMzuoDGf9m, piste B validée. `LogementDetail` : quatre sujets (`SUJETS`, même ordre que `GROUPES`), 2 à 4 lignes, formulaire toujours ouvert à côté sur ordinateur ; sur téléphone, la rubrique s'ouvre sous sa ligne et rien n'est ouvert à l'arrivée. Bouton jaune « À remplir » : mène à ce qui manque, le premier sujet ouvert est le sien. Liens `#modifier-<rubrique>` gardés. **Règle : jamais une colonne « touche une ligne à gauche » vide à côté d'une longue liste ; le formulaire porte le même nom que sa ligne.**
+
+## Hôtes, Pros et Investisseurs (admin, 27/12/2026)
+
+Maquette validée par Jason après deux retours. Ses décisions, à garder :
+- **Les cartes complètes restent** (première maquette en fiches compactes refusée : « il y a plein d'informations utiles que toi tu as enlevées »). Photos en grand **chez les pros seulement**, avec le badge Fondateur ; hôtes et investisseurs sans photo ni bandeau, petites initiales (la photo de logement n'est plus lue). Pro sans photo : petites initiales et icône du métier.
+- **« À voir en premier »** : raison, puis message préparé dans le panneau, relu et confirmé avant l'envoi (route `/api/admin/mails/envoyer`, depuis contact@guidhote.fr, une personne à la fois). « C'est réglé » ou l'envoi retire la personne 14 jours (`admin_suivi_personnes`, migration 248). Règles pures : `lib/admin/a-voir.ts`.
+- **Groupes d'hôtes** : utilisent l'app, venus un seul jour, revenus sans logement, arrêtés ensuite, jamais connectés. Visites suivies depuis le 11/10/2026 seulement.
+- **Compte « À part »** (menu du panneau d'un hôte) : hors des chiffres, des groupes et des relances de ces pages ; plus de nouveautés après `FIGEES_APRES` (cloche, page Nouveautés), ni badge de formation, ni lettre du mois. Repose sur `profiles.masquer_annonces_formations`. Ne ferme pas l'accès : l'app reste visible telle qu'elle est.
+- **Renouvellement et résiliation** : lus chez Stripe (`lib/stripe/abonnements-admin.ts`, gardés 10 minutes), rien d'affiché si Stripe ne répond pas.
+- Fiches d'exemple, vue en liste et tuiles de chiffres retirées.

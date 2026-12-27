@@ -187,15 +187,17 @@ async function recipients(db: Db): Promise<Record<Edition, string[]>> {
     subscribers: [...new Set([...subs.filter(c => !c.blacklisted).map(c => c.email), ...optIn])],
     accounts, proClients,
     // Désinscrits de la prospection et adresses bloquées chez Brevo : aucune édition, celle des pros comprise
-    suppressed: new Set([...((suppressions.data ?? []) as Array<{ email_norm: string }>).map(r => r.email_norm), ...blacklisted]),
+    suppressed: new Set([...((suppressions.data ?? []) as Array<{ email_norm: string }>).map(r => r.email_norm), ...blacklisted,
+      // Comptes mis à part dans l'admin (27/12/2026) : la lettre annonce les nouveautés de l'app
+      ...prof.filter(p => p.masquer_annonces_formations && p.email).map(p => p.email!.toLowerCase())]),
   })
 }
 
-type ProfileRow = { id: string; email: string | null; role: string | null; is_investor: boolean | null; newsletter_opt_in?: boolean | null }
+type ProfileRow = { id: string; email: string | null; role: string | null; is_investor: boolean | null; newsletter_opt_in?: boolean | null; masquer_annonces_formations?: boolean | null }
 
 /** Comptes de l'app (sans la migration 128 : sans le choix de la newsletter) */
 async function selectProfiles(db: Db): Promise<ProfileRow[]> {
-  const full = await db.from('profiles').select('id, email, role, is_investor, newsletter_opt_in').limit(20_000)
+  const full = await db.from('profiles').select('id, email, role, is_investor, newsletter_opt_in, masquer_annonces_formations').limit(20_000)
   if (!full.error) return (full.data ?? []) as ProfileRow[]
   const legacy = await db.from('profiles').select('id, email, role, is_investor').limit(20_000)
   return (legacy.data ?? []) as ProfileRow[]
@@ -207,7 +209,7 @@ async function syncOptIns(db: Db) {
   const inList = new Set(subs.map(c => c.email))
   for (const p of prof) {
     const e = p.email?.toLowerCase()
-    if (!p.newsletter_opt_in || !e || inList.has(e)) continue
+    if (!p.newsletter_opt_in || p.masquer_annonces_formations || !e || inList.has(e)) continue
     await brevo('/contacts', { method: 'POST', body: { email: e, listIds: NEWSLETTER_LISTS, updateEnabled: true } }).catch(() => undefined)
   }
 }

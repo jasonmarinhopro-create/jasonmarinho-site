@@ -97,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261227_248_admin_suivi_personnes.sql', what: 'Hôtes, Pros et Investisseurs : « C’est réglé » retire la personne de la liste pendant 14 jours', table: 'admin_suivi_personnes', column: 'regle_le' },
   { file: '20261226_247_qg_suivi_couts.sql', what: 'QG : relances du jour 5, rangement au jour 14, et coûts de la page Ventes', table: 'admin_couts', column: 'conseil' },
   { file: '20261225_245_espace_investisseur.sql', what: 'Espace investisseur : situation de la personne et biens étudiés', table: 'investor_situation', column: 'vu_le' },
   { file: '20261225_246_trouver_voyageurs.sql', what: 'Trouver des voyageurs : publications notées, réglages et « Comment t’a-t-il trouvé ? »', table: 'visibilite_actions', column: 'type' },
