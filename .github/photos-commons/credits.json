@@ -28,5 +28,65 @@
   "page": "https://commons.wikimedia.org/wiki/File:13-Bordeaux_-_porte_Saint-Eloi_(4).JPG",
   "licence": "CC BY 3.0",
   "auteur": "Image details Casio EX ZR1000 Orikrin1998 CC-BY-3.0"
+ },
+ "saint-raphael": {
+  "titre": "File:Plage du Veillat et baie de Saint-Raphaël (avril 2019).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Plage_du_Veillat_et_baie_de_Saint-Rapha%C3%ABl_(avril_2019).JPG",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Florian Pépellin"
+ },
+ "frejus": {
+  "titre": "File:12 PAC - Var - Fréjus - Cathedrale Saint-Leonce (2012-06-07 14-29-55).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:12_PAC_-_Var_-_Fr%C3%A9jus_-_Cathedrale_Saint-Leonce_(2012-06-07_14-29-55).jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Johan Allard"
+ },
+ "hyeres": {
+  "titre": "File:Presqu'île de Giens vue du ciel - Tombolo et salins d'Hyères.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Presqu%27%C3%AEle_de_Giens_vue_du_ciel_-_Tombolo_et_salins_d%27Hy%C3%A8res.JPG",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Yyuri1989"
+ },
+ "cagnes-sur-mer": {
+  "titre": "File:Château Grimaldi, Cagnes-sur-Mer P1030891.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Grimaldi,_Cagnes-sur-Mer_P1030891.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Miniwark"
+ },
+ "le-havre": {
+  "titre": "File:Plage du Havre à marée basse (juillet 2024).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Plage_du_Havre_%C3%A0_mar%C3%A9e_basse_(juillet_2024).JPG",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Florian Pépellin"
+ },
+ "aix-les-bains": {
+  "titre": "File:Lac du Bourget à Viviers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lac_du_Bourget_%C3%A0_Viviers.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Jean-Paul Corlin"
+ },
+ "blois": {
+  "titre": "File:Château de Blois - Façade des Loges.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Blois_-_Fa%C3%A7ade_des_Loges.jpg",
+  "licence": "CC0",
+  "auteur": "Cussenot"
+ },
+ "la-ciotat": {
+  "titre": "File:Le Bec de l'Aigle et l'île Verte.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Bec_de_l%27Aigle_et_l%27%C3%AEle_Verte.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Thérèse Gaigé"
+ },
+ "valence": {
+  "titre": "File:Valence - Esplanade du Champs de Mars - Kiosque Peynet - Depuis la terrasse du musée d'Art et d'Archéologie.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Valence_-_Esplanade_du_Champs_de_Mars_-_Kiosque_Peynet_-_Depuis_la_terrasse_du_mus%C3%A9e_d%27Art_et_d%27Arch%C3%A9ologie.jpg",
+  "licence": "CC0",
+  "auteur": "Romainbehar"
+ },
+ "les-deux-alpes": {
+  "titre": "File:2alpes 230206.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2alpes_230206.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Wurzeller (talk) (Uploads)"
  }
 }
