@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "titre": "File:Place Travot.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Place_Travot.jpg/500px-Place_Travot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Place_Travot.jpg",
+  "w": 4608,
+  "h": 3072,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Jujubier"
+ },
+ {
+  "titre": "File:Fontaine de la place Travot - panoramio.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Fontaine_de_la_place_Travot_-_panoramio.jpg/500px-Fontaine_de_la_place_Travot_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Fontaine_de_la_place_Travot_-_panoramio.jpg",
+  "w": 2816,
+  "h": 2112,
+  "licence": "CC BY-SA 3.0",
+  "auteur": "siGT1papillon"
+ },
+ {
+  "titre": "File:Cholet - Theatre municipal.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Cholet_-_Theatre_municipal.jpg/500px-Cholet_-_Theatre_municipal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_-_Theatre_municipal.jpg",
+  "w": 3787,
+  "h": 2831,
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Selbymay"
+ },
+ {
+  "titre": "File:Cholet église Notre Dame - 2015a.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Cholet_%C3%A9glise_Notre_Dame_-_2015a.JPG/500px-Cholet_%C3%A9glise_Notre_Dame_-_2015a.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_%C3%A9glise_Notre_Dame_-_2015a.JPG",
+  "w": 4288,
+  "h": 3216,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Nataloche"
+ },
+ {
+  "titre": "File:Cholet - Église Notre-Dame.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cholet_-_%C3%89glise_Notre-Dame.jpg/500px-Cholet_-_%C3%89glise_Notre-Dame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_-_%C3%89glise_Notre-Dame.jpg",
+  "w": 4366,
+  "h": 2892,
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Selbymay"
+ },
+ {
+  "titre": "File:Cholet - Église Notre-Dame (nef).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cholet_-_%C3%89glise_Notre-Dame_%28nef%29.jpg/500px-Cholet_-_%C3%89glise_Notre-Dame_%28nef%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_-_%C3%89glise_Notre-Dame_(nef).jpg",
+  "w": 4928,
+  "h": 3264,
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Selbymay"
+ },
+ {
+  "titre": "File:Cholet - Jardin du Mail (1).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Cholet_-_Jardin_du_Mail_%281%29.jpg/500px-Cholet_-_Jardin_du_Mail_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_-_Jardin_du_Mail_(1).jpg",
+  "w": 2361,
+  "h": 1564,
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Selbymay"
+ },
+ {
+  "titre": "File:Cholet SacreCoeur panorama.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Cholet_SacreCoeur_panorama.jpg/500px-Cholet_SacreCoeur_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholet_SacreCoeur_panorama.jpg",
+  "w": 7496,
+  "h": 4042,
+  "licence": "CC BY-SA 4.0",
+  "auteur": "EnviroscopPaysage"
+ }
+]
