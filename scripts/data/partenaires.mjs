@@ -155,7 +155,7 @@ export const OUTILS = [
   {
     nom: 'JD2M', mono: 'J', couleur: '#1F4E8C', cats: ['compta'],
     badge: 'affilie', offre: 'Compta LMNP accompagnée',
-    desc: 'Liasse LMNP au réel avec des spécialistes, ou entièrement faite par un expert-comptable.',
+    desc: 'Jedeclaremonmeuble.com : liasse LMNP au réel avec un spécialiste ou un expert-comptable.',
     liens: [
       { label: 'Voir les offres', href: JD2M, sponsored: true },
       { label: "Voir l'offre", href: '/partenaires/jd2m' },
@@ -288,7 +288,6 @@ export const OUTILS = [
   { nom: 'Eufy', mono: 'E', couleur: '#0369A1', cats: ['acces'], desc: 'Caméras et sonnettes avec stockage local, sans abonnement obligatoire.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-ring-eufy-reolink' }] },
   { nom: 'Reolink', mono: 'R', couleur: '#1E40AF', cats: ['acces'], desc: 'Caméras de surveillance wifi ou filaires, avec stockage local.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-ring-eufy-reolink' }] },
   { nom: 'Henrri', mono: 'H', couleur: '#DB2777', cats: ['compta'], desc: 'Logiciel de facturation en ligne gratuit.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-indy-tiime-henrri' }] },
-  { nom: 'Jedeclaremonmeuble', mono: 'J', couleur: '#B45309', cats: ['compta'], desc: 'Comptabilité et déclaration LMNP en ligne, avec accompagnement.', liens: [{ label: 'Site officiel', href: 'https://www.jedeclaremonmeuble.com', externe: true }] },
   { nom: 'Turno', mono: 'T', couleur: '#059669', cats: ['menage'], desc: 'Planification automatique des ménages et place de marché de prestataires.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-turnoverbnb-properly' }] },
   { nom: 'Properly', mono: 'P', couleur: '#7C2D12', cats: ['menage'], desc: 'Checklists de ménage et contrôle qualité en photos.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-turnoverbnb-properly' }] },
   { nom: 'Matterport', mono: 'M', couleur: '#111827', cats: ['photo'], desc: 'Visite virtuelle 3D du logement, intégrable à ton annonce ou ton site.', liens: [{ label: 'Voir le comparatif', href: '/comparatif-matterport-cubicasa' }] },

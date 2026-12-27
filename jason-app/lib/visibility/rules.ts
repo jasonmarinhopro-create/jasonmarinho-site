@@ -337,6 +337,7 @@ export interface VisitRow {
   referrer: string | null
   utm_source: string | null
   utm_medium: string | null
+  utm_campaign?: string | null
   created_at: string
   country?: string | null
   region?: string | null

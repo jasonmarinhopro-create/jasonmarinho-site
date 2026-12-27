@@ -3,9 +3,11 @@
 Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier à la main). Les plus récentes en premier.
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
-Commentaires des 30 derniers jours : 4 (nouveaux 1, réponses en attente d'envoi 0, envoyées 1, ignorés 2, échecs 0).
-Mis à jour le 2026-12-25 23:55 UTC.
+Commentaires des 30 derniers jours : 3 (nouveaux 0, réponses en attente d'envoi 0, envoyées 0, ignorés 3, échecs 0).
+Mis à jour le 2026-12-27 10:40 UTC.
 
+- 2026-12-28 · carrousel · annonce-2027-5-retouches · FB pending · IG pending · stories FB pending IG pending · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
+- 2026-12-27 · reel · gel-plombier-avant-le-froid · FB pending · IG pending · stories FB pending IG pending · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads pending · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »
 - 2026-12-25 · carrousel · nice-carnaval-2027 · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c'est maintenant qu'il se prépar »
@@ -20,7 +22,7 @@ Mis à jour le 2026-12-25 23:55 UTC.
 - 2026-12-22 · photo · threads-boite-a-cles-ou-accueil · FB - · IG - · Threads published 1 j'aime 0 comm. · « Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en personne. »
 - 2026-12-22 · stories (4 écrans) · stories-fiche-technique-logement · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Une fuite pendant les fêtes : ton artisan trouve la vanne en combien de temps ? / Ce qu'elle doit di »
 - 2026-12-22 · carrousel · linkedin-fiche-police-voyageurs-etrangers · FB - · IG - · LinkedIn published 1 j'aime 0 comm. · « Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir une fiche individuelle de poli »
-- 2026-12-21 · carrousel · remise-semaine-3-pieges · FB published 1 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
+- 2026-12-21 · carrousel · remise-semaine-3-pieges · FB published 1 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. »
 - 2026-12-20 · reel · hotel-devis-shooting-5-postes · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. »
 - 2026-12-19 · stories (4 écrans) · stories-mauvais-avis-repondre · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : 3 étoiles et un commentaire qui pique : ne réponds pas tout de suite / Une réponse en 4 temps / Tu é »
 - 2026-12-18 · carrousel · wifi-fetes-connexion · FB published 0 j'aime 0 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de films à regarder le soir. Le Wi-F »

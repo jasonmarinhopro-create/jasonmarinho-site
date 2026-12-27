@@ -4,14 +4,14 @@
 import 'server-only'
 import { getServiceClient } from '@/lib/supabase/service'
 import { gscQuery, type GscRow } from '@/lib/google/search-analytics'
+import { debutJourParis, finJourParis } from './semaines'
 import type { Period, QueryPageRow, VisitRow } from './rules'
 
 const LEGACY_COLUMNS = 'session_id, path, referrer, utm_source, utm_medium, created_at'
-const FULL_COLUMNS = `${LEGACY_COLUMNS}, country, region, city, device, duration_s`
+const FULL_COLUMNS = `${LEGACY_COLUMNS}, utm_campaign, country, region, city, device, duration_s`
 
-/** Début d'une journée de Paris en horodatage UTC (approximation à l'heure près, suffisante ici) */
-function dayStartIso(day: string): string { return `${day}T00:00:00+02:00` }
-function dayEndIso(day: string): string { return `${day}T23:59:59+02:00` }
+const dayStartIso = debutJourParis
+const dayEndIso = finJourParis
 
 /**
  * Visites entre deux jours (inclus). `path` : une page précise ; `prefix` :

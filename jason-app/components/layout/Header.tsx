@@ -95,7 +95,9 @@ const PATH_TITLES: Record<string, string> = {
   '/dashboard/admin/formations': 'Formations',
   '/dashboard/admin/guides': 'Guide LCD',
   '/dashboard/admin/social': 'Réseaux sociaux',
-  '/dashboard/admin/indexation': 'Indexation',
+  '/dashboard/admin/visibilite': 'Trafic & SEO',
+  '/dashboard/admin/provenance': 'Trafic & SEO',
+  '/dashboard/admin/indexation': 'Trafic & SEO',
 }
 
 // Routes dynamiques : titre par défaut tant que TitleSetter n'a pas envoyé le titre spécifique

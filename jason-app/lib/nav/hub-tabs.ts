@@ -20,9 +20,6 @@ const HUBS: Array<{ prefix: string; titre: string; exact?: boolean }> = [
   { prefix: '/dashboard/admin/suivi', titre: 'QG demandes', exact: true },
   { prefix: '/dashboard/admin/membres', titre: 'Hôtes', exact: true },
   { prefix: '/dashboard/admin/investisseurs', titre: 'Hôtes', exact: true },
-  { prefix: '/dashboard/admin/visibilite', titre: 'Trafic & SEO', exact: true },
-  { prefix: '/dashboard/admin/provenance', titre: 'Trafic & SEO', exact: true },
-  { prefix: '/dashboard/admin/indexation', titre: 'Trafic & SEO', exact: true },
   { prefix: '/dashboard/admin/prospection', titre: 'Prospection', exact: true },
   { prefix: '/dashboard/admin/prospection/emails', titre: 'Prospection', exact: true },
 ]

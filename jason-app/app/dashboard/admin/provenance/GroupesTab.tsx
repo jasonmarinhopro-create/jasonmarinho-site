@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import {
   ClipboardText, MagnifyingGlass, MapPin, Tag, User, X, Plus, Copy, Check, Article, AddressBook, MapTrifold, Wrench, Warning, Info, PencilSimple, ArrowClockwise,
@@ -10,7 +9,6 @@ import { cityLabel } from '@/lib/visibility/city-page'
 import type { GroupStats } from '@/lib/acquisition/groupes-load'
 import { prepareGroupReply, type GroupReplyResult } from './actions'
 import { AMBER, tint } from '../_ui/theme'
-import { VILLES_TOTAL } from '@/lib/constants/auto-counts'
 
 // Onglet « Groupes » de Provenance (12/10/2026, sur le modèle du CRM Driing
 // de Jason) : coller un message de groupe Facebook, vérifier ce que l'outil a
@@ -38,7 +36,7 @@ async function copyText(text: string) {
   }
 }
 
-export default function GroupesTab({ stats, live, initial = null }: { stats: GroupStats; live: { now: number; last30: number; visitorsToday: number }; initial?: Ok | null }) {
+export default function GroupesTab({ stats, initial = null }: { stats: GroupStats; initial?: Ok | null }) {
   const [res, setRes] = useState<Ok | null>(initial)
   const [error, setError] = useState<string | null>(null)
   const [pastedAt, setPastedAt] = useState<string | null>(null)
@@ -110,7 +108,6 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
   const reading = res?.reading
   const topics = reading?.topics ?? []
   const prompt = res ? (short ? res.promptShort : res.prompt) : ''
-  const recordPct = stats.record ? Math.min(100, Math.round((prepared / stats.record.count) * 100)) : 0
 
   return (
     <>
@@ -127,34 +124,14 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
         </div>
       )}
 
-      {/* Chiffres */}
-      <div style={g.stats}>
-        <div style={{ ...g.stat, background: 'linear-gradient(160deg, #003329, #004C3F)', border: '1px solid #004C3F', color: '#fff' }}>
-          <span style={{ ...g.statLabel, color: 'rgba(255,255,255,.85)' }}><span style={{ width: 8, height: 8, borderRadius: 99, background: live.now ? '#63D683' : 'rgba(255,255,255,.4)' }} /> En ce moment sur guidhote.fr</span>
-          <span><strong style={{ ...g.statBig, color: '#fff' }}>{live.now}</strong> <span style={{ fontSize: 14 }}>{live.now > 1 ? 'personnes' : 'personne'}</span></span>
-          <span style={{ fontSize: 12.5, color: 'rgba(255,255,255,.75)' }}>{live.last30} sur les 30 dernières minutes · {live.visitorsToday} visiteurs aujourd&apos;hui</span>
-        </div>
-        <div style={g.stat}>
-          <span style={g.statLabel}>Messages préparés aujourd&apos;hui</span>
-          <strong style={g.statBig}>{prepared}</strong>
-          <span style={g.statSub}>{nf(stats.preparedMonth + (prepared - stats.preparedToday))} ce mois{stats.record ? ` · ton record : ${stats.record.count} le ${dayFr(stats.record.day)}` : ''}</span>
-          {stats.record && <span style={g.bar}><span style={{ ...g.barFill, width: `${recordPct}%` }} /></span>}
-        </div>
-        <div style={g.stat}>
-          <span style={g.statLabel}>Clics sur tes réponses aujourd&apos;hui</span>
-          <strong style={g.statBig}>{stats.clicksToday}</strong>
-          <span style={g.statSub}>{stats.clicksWeek} visiteurs sur 7 jours · {stats.signupsWeek ? `${stats.signupsWeek} inscription${stats.signupsWeek > 1 ? 's' : ''} venue${stats.signupsWeek > 1 ? 's' : ''} des groupes cette semaine` : 'aucune inscription venue des groupes cette semaine'} · <Link prefetch={false} href="/dashboard/admin/provenance?onglet=resultats" style={g.link}>Résultats</Link></span>
-        </div>
-        <div style={g.stat}>
-          <span style={g.statLabel}>Pages proposables</span>
-          <strong style={g.statBig}>{nf(stats.articles + 60 + stats.pros)}</strong>
-          <span style={g.statSub}>{stats.articles} articles · {VILLES_TOTAL} guides de ville · {stats.pros} fiche{stats.pros > 1 ? 's' : ''} de l&apos;annuaire</span>
-        </div>
-      </div>
+      {/* Une ligne : les visites et les inscrits des groupes sont déjà dans la rubrique au-dessus */}
+      <p style={{ margin: 0, padding: '0 4px', fontSize: 14, color: 'var(--text-2)', lineHeight: 1.5 }}>
+        {prepared ? `${nf(prepared)} message${prepared > 1 ? 's' : ''} préparé${prepared > 1 ? 's' : ''} aujourd’hui` : 'Pas encore de message préparé aujourd’hui'}, {nf(stats.preparedMonth + (prepared - stats.preparedToday)) === '0' ? 'aucun' : nf(stats.preparedMonth + (prepared - stats.preparedToday))} ce mois{stats.record ? `. Ton record : ${stats.record.count} le ${dayFr(stats.record.day)}` : ''}.
+      </p>
 
       <div style={g.main}>
         {/* 1. Le message */}
-        <section style={{ ...g.card, flex: '1 1 340px', maxWidth: 440 }}>
+        <section style={{ ...g.card, flex: '1 1 300px' }}>
           <header style={g.cardHead}>
             <span style={g.step}>1</span>
             <strong style={g.cardTitle}>Le message</strong>
@@ -203,12 +180,12 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
 
         {/* 2 à 4 */}
         {!res || !reading ? (
-          <section style={{ ...g.card, flex: '2 1 480px', borderStyle: 'dashed', background: 'transparent', alignItems: 'center', justifyContent: 'center', minHeight: 180, padding: 24, textAlign: 'center', gap: 6 }}>
+          <section style={{ ...g.card, flex: '2 1 360px', borderStyle: 'dashed', background: 'transparent', alignItems: 'center', justifyContent: 'center', minHeight: 180, padding: 24, textAlign: 'center', gap: 6 }}>
             <strong style={{ fontSize: 15, color: 'var(--text)' }}>Ce que l&apos;outil a compris s&apos;affichera ici</strong>
             <span style={{ fontSize: 13.5, color: 'var(--text-3)' }}>Copie un message dans un groupe Facebook, reviens ici et fais <kbd style={g.kbd}>Ctrl+V</kbd>.</span>
           </section>
         ) : (
-          <section style={{ ...g.card, flex: '2 1 480px', opacity: pending ? 0.6 : 1, transition: 'opacity .15s' }}>
+          <section style={{ ...g.card, flex: '2 1 360px', opacity: pending ? 0.6 : 1, transition: 'opacity .15s' }}>
             <header style={g.cardHead}>
               <span style={g.step}>2</span>
               <strong style={g.cardTitle}>Ce que l&apos;outil a compris</strong>
@@ -313,14 +290,6 @@ export default function GroupesTab({ stats, live, initial = null }: { stats: Gro
 
 const g: Record<string, React.CSSProperties> = {
   warn: { display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 16px', borderRadius: 12, background: tint(AMBER, 10), border: `1px solid ${tint(AMBER, 30)}`, fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.5 },
-  stats: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 12 },
-  stat: { display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px', borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--border)', minWidth: 0 },
-  statLabel: { display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 600, color: 'var(--text-2)' },
-  statBig: { fontFamily: 'var(--font-fraunces), serif', fontSize: 30, fontWeight: 500, lineHeight: 1.1, color: 'var(--text)' },
-  statSub: { fontSize: 12.5, color: 'var(--text-3)', lineHeight: 1.5 },
-  link: { color: 'var(--accent-text)', fontWeight: 600, textDecoration: 'none' },
-  bar: { display: 'block', height: 5, borderRadius: 99, background: 'var(--surface-2)', overflow: 'hidden', marginTop: 4 },
-  barFill: { display: 'block', height: '100%', background: 'var(--accent-text)', borderRadius: 99 },
   main: { display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
   card: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' },
   cardHead: { display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderBottom: '1px solid var(--border)' },

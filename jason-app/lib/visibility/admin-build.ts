@@ -128,7 +128,8 @@ type PageMetrics = Map<string, { clicks: number; impressions: number; position: 
 
 export interface VisibilityInput {
   periodKey: PeriodKey
-  tab: VisTab
+  /** « tout » : toutes les rubriques d'un coup (page Trafic & SEO, 26/12/2026) */
+  tab: VisTab | 'tout'
   gscPeriod: Period
   visitPeriod: Period
   qp: GscResult<{ cur: QueryPageRow[]; prev: QueryPageRow[] }>
@@ -280,7 +281,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
   const affClicks: SourceState = affClicksRes.ok ? { ok: true } : { ok: false, error: affClicksRes.error }
   const data: VisibilityData = { periodKey, gscPeriod, visitPeriod, gsc, visits, pros, hero, counts, affClicks }
 
-  if (tab === 'ensemble') {
+  if (tab === 'ensemble' || tab === 'tout') {
     const nonBrand = queryStats.filter(s => !isBrandQuery(s.query))
     const withPage = (list: typeof queryStats) => list.map(s => qItemByQuery.get(s.query)!).filter(Boolean)
     data.ensemble = {
@@ -300,7 +301,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'fiches') {
+  if (tab === 'fiches' || tab === 'tout') {
     const buckets = { '1': 0, '2-3': 0, '4-10': 0, '11-20': 0, '21+': 0, masked: 0, never: 0 } as Record<ProBucket, number>
     for (const p of onlinePros) buckets[p.bucket]++
     data.fiches = {
@@ -314,7 +315,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'pagespros') {
+  if (tab === 'pagespros' || tab === 'tout') {
     const truthMap = new Map<string, CityPageTruth>()
     for (const [path, p] of pages) {
       if (!/^\/(photographe|menage|depannage)-lcd-/.test(path)) continue
@@ -333,7 +334,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     })
   }
 
-  if (tab === 'recherches') {
+  if (tab === 'recherches' || tab === 'tout') {
     data.recherches = {
       items: allQueryItems.slice(0, QUERIES_SENT),
       total: allQueryItems.length,
@@ -344,7 +345,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'villes') {
+  if (tab === 'villes' || tab === 'tout') {
     const zonePros = proItems.filter(p => p.statusLabel !== 'Refusée' && p.statusLabel !== 'Annulée')
     data.villes = {
       items: cities, clicks: cities.reduce((n, c) => n + c.clicks, 0), impressions: cities.reduce((n, c) => n + c.impressions, 0),
@@ -353,7 +354,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'pages') {
+  if (tab === 'pages' || tab === 'tout') {
     const kinds = new Map<PageKind, number>()
     for (const p of otherPages) kinds.set(p.kind, (kinds.get(p.kind) ?? 0) + 1)
     data.pages = {
@@ -362,7 +363,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'visiteurs') {
+  if (tab === 'visiteurs' || tab === 'tout') {
     const { series, ...rest } = summary
     const mobile = summary.devices.find(d => d.key === 'mobile')
     data.visiteurs = {
@@ -376,7 +377,7 @@ export function buildVisibility(input: VisibilityInput): VisibilityData {
     }
   }
 
-  if (tab === 'partenaires') {
+  if (tab === 'partenaires' || tab === 'tout') {
     data.partenaires = buildPartners({
       clicks: affClicksRes.ok ? affClicksRes.cur : [],
       prevClicks: affClicksRes.ok ? affClicksRes.prev : [],

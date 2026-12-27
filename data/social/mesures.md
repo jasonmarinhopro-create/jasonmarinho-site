@@ -4,20 +4,20 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-25 23:55 UTC.
+Mis à jour le 2026-12-27 10:40 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : 35.6 vus, 3.1 réactions, 0 visites
 - carrousel (8) : 10.3 vus, 2.9 réactions, 0 visites
-- photo (5) : 15.8 vus, 2.8 réactions, 0 visites
+- photo (4) : 14.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 1 | 1 | 0 | 0 | 0 | 100 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
+| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
-| 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
+| 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
 | 2026-12-18 | carrousel | wifi-fetes-connexion | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
@@ -39,14 +39,13 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-16 | photo | livret-accueil-questions | 21 | 3 | 0 | 0 | 0 | 14.3 | 0 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
 | 2026-11-15 | reel | photographe-etre-trouve-par-ville | 54 | 4 | 0 | 0 | 0 | 7.4 | 0 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
 | 2026-11-13 | carrousel | message-apres-depart | 19 | 3 | 0 | 0 | 0 | 15.8 | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
-| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | 20 | 3 | 0 | 0 | 0 | 15 | 0 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
 ## Facebook
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : ? vus, 0 réactions, 1.8 visites
 - carrousel (8) : ? vus, 0.5 réactions, 0.9 visites
-- photo (5) : ? vus, 0 réactions, 2.4 visites
+- photo (4) : ? vus, 0 réactions, 2.3 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -74,7 +73,6 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-16 | photo | livret-accueil-questions | ? | 0 | 0 | ? | ? | ? | 3 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
 | 2026-11-15 | reel | photographe-etre-trouve-par-ville | ? | 0 | 0 | ? | ? | ? | 3 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
 | 2026-11-13 | carrousel | message-apres-depart | ? | 0 | 0 | ? | ? | ? | 0 | Le voyageur vient de partir. C’est maintenant que se joue son avis, et peut-être |
-| 2026-11-11 | photo | conciergerie-sortir-mauvais-client | ? | 0 | 0 | ? | ? | ? | 3 | Garder un mauvais client coûte souvent plus cher que d’en trouver un nouveau. |
 ## Threads
 
 Posts de plus de 7 jours, en moyenne :
@@ -83,7 +81,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 (récent) | texte | (sans nom) | 1 | 0 | 0 | ? | 0 | 0 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
+| 2026-12-25 (récent) | texte | (sans nom) | 2 | 0 | 0 | ? | 0 | 0 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
 | 2026-12-24 (récent) | photo | threads-test-du-chauffage | 15 | 0 | 0 | ? | 0 | 0 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
@@ -113,9 +111,9 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
 | 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
@@ -123,12 +121,12 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 153
-- facebook · autres liens (bio, liens suivis) : 108
-- instagram · messages privés : 85
+- instagram · autres liens (bio, liens suivis) : 150
+- facebook · autres liens (bio, liens suivis) : 106
+- instagram · messages privés : 84
 - facebook · groupes : 39
-- facebook · posts : 38
-- facebook · messages privés : 5
+- facebook · posts : 35
+- facebook · messages privés : 4
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
 - threads · autres liens (bio, liens suivis) : 2

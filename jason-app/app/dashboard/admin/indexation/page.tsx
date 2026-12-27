@@ -1,22 +1,26 @@
-import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/admin/require-admin'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
 import { fetchSitemapEntries } from '@/lib/seo/sitemap'
 import { allRows } from '@/lib/supabase/all-rows'
 import { isConfigured, connectedAt } from '@/lib/google/search-console'
+import { loadTrafic } from '@/lib/visibility/trafic-load'
+import { parseDuree } from '@/lib/visibility/semaines'
+import { parisToday } from '@/lib/stripe/deposit-window'
+import Cadre from '../_trafic/Cadre'
+import RubriqueVue from '../_trafic/RubriqueVue'
 import IndexationUI, { type PageStatus } from './IndexationUI'
 
-export const metadata = { title: 'Indexation, Guidhôte' }
+export const metadata = { title: 'Trafic & SEO, Admin' }
 export const dynamic = 'force-dynamic'
 // Le bouton "Vérifier l'indexation" (action serveur) peut interroger ~1 000
 // URLs (5 sitemaps depuis le 24/11/2026) — s'exécute dans la même fonction que cette page, même budget que le
 // cron (60s).
 export const maxDuration = 60
 
-export default async function IndexationPage() {
-  const supabase = await createClient()
+export default async function IndexationPage({ searchParams }: { searchParams: { periode?: string } }) {
   await requireAdmin()
+  const trafic = loadTrafic(parseDuree(searchParams.periode), parisToday())
+  trafic.catch(() => {}) // attendu plus bas
 
   let entries: Awaited<ReturnType<typeof fetchSitemapEntries>> = []
   let fetchError: string | null = null
@@ -62,13 +66,11 @@ export default async function IndexationPage() {
     return !max || p.lastCheckedAt > max ? p.lastCheckedAt : max
   }, null)
 
+  const d = await trafic
   return (
-    <IndexationUI
-      pages={pages}
-      fetchError={fetchError}
-      lastChecked={lastChecked}
-      apiConfigured={await isConfigured()}
-      connectedAt={await connectedAt()}
-    />
+    <Cadre d={d} rub="controle">
+      {d.rubriques.controle && <RubriqueVue r={d.rubriques.controle} />}
+      <IndexationUI pages={pages} fetchError={fetchError} lastChecked={lastChecked} apiConfigured={await isConfigured()} connectedAt={await connectedAt()} />
+    </Cadre>
   )
 }

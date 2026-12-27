@@ -35,7 +35,7 @@ interface Base {
 // - toujours 100 jours de visites, partagés par toutes les périodes et par la
 //   carte de la Vue d'ensemble, puis filtrés ici à la fenêtre demandée (mêmes
 //   chiffres qu'avant : une visite plus ancienne que la fenêtre n'est jamais vue) ;
-// - gardée 2 minutes pour tous les rendus (cache Next partagé entre les
+// - gardée 1 heure pour tous les rendus (cache Next partagé entre les
 //   instances) et 60 s en mémoire ; vidée par invalidateAcquisitionCache()
 //   quand un lien suivi est créé ou archivé.
 // Google Search Console est lu à part (déjà gardé 6 h par gscQuery).
@@ -187,6 +187,25 @@ async function loadRawLegacy(since: string): Promise<Raw> {
   }
 }
 
+/** Comptes (provenance), liens suivis et clics, pour la page Trafic & SEO (26/12/2026) */
+export async function loadLiensEtInscrits() {
+  const { members, links, clicks } = await loadRaw()
+  return { members, links, clicks }
+}
+
+/** La base est gardée 1 h : visites et clics arrivés depuis, pour « En direct » */
+async function ajouterFrais(base: Base): Promise<Base> {
+  const db = getServiceClient()
+  const dernier = (l: Array<{ created_at: string }>) => l.reduce((m, x) => (Date.parse(x.created_at) > m ? Date.parse(x.created_at) : m), Date.now() - 48 * 3600_000)
+  const [v, c] = await Promise.all([
+    db.from('site_visits').select('session_id, path, referrer, utm_source, utm_medium, utm_campaign, created_at')
+      .gt('created_at', new Date(dernier(base.visits) + 1).toISOString()).order('created_at').limit(1000),
+    db.from('tracked_link_clicks').select('code, created_at')
+      .gt('created_at', new Date(dernier(base.clicks) + 1).toISOString()).order('created_at').limit(1000),
+  ])
+  return { ...base, visits: [...base.visits, ...((v.data ?? []) as TrafficVisit[])], clicks: [...base.clicks, ...((c.data ?? []) as LinkClickRow[])] }
+}
+
 export interface ProvenanceData {
   report: ProvenanceReport
   cards: ChannelCard[]
@@ -197,11 +216,12 @@ export interface ProvenanceData {
 }
 
 /** periodDays : 7, 30, 90, ou 0 pour « depuis le début » */
-export async function loadProvenance(periodDays: number): Promise<ProvenanceData> {
+export async function loadProvenance(periodDays: number, opts: { frais?: boolean } = {}): Promise<ProvenanceData> {
   const today = parisDay(new Date().toISOString())
   // Visites gardées 100 jours : au-delà, seules les inscriptions et Google remontent plus loin
   const visitDays = Math.min(Math.max(periodDays || 100, 2), 100)
-  const base = await loadBase({ visitDays, gscDays: periodDays ? periodDays + 16 : 480 })
+  const garde = await loadBase({ visitDays, gscDays: periodDays ? periodDays + 16 : 480 })
+  const base = opts.frais ? await ajouterFrais(garde).catch(() => garde) : garde
   const start = periodDays ? addDays(today, -(periodDays - 1)) : '2020-01-01'
   const report = buildProvenance({ members: base.members, links: base.links, clicks: base.clicks, visits: base.visits, periodDays: periodDays || 36500, now: new Date() })
   const cards = buildChannelCards({ visits: base.visits, members: base.members, links: base.links, clicks: base.clicks, gsc: base.gsc, start, end: today })

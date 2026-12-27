@@ -49,6 +49,10 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
   const missingTable = !clicksOk && /affiliate_clicks|schema cache/i.test(clicksError ?? '')
   const groups = [...(d.seo ?? [])].sort((a, b) => (a.key === 'catalogue' ? 1 : 0) - (b.key === 'catalogue' ? 1 : 0) || b.clicks - a.clicks || b.impressions - a.impressions)
 
+  // Pas de murs de zéros : les partenaires que Google n'a pas montrés tiennent en une ligne
+  const vus = groups.filter(g => g.clicks > 0 || g.impressions > 0)
+  const pasVus = groups.filter(g => !vus.includes(g))
+
   return (
     <>
       {/* ── 1. Les pages des partenaires dans Google ── */}
@@ -62,9 +66,10 @@ export default function PartenairesTab({ d, clicksOk, clicksError, gscOk }: { d:
         </header>
         {!gscOk ? <p style={v.empty}>Google Search Console ne répond pas pour le moment : réessaie dans quelques minutes.</p> : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 520px), 1fr))', gap: 14, alignItems: 'start' }}>
-            {groups.map(g => <SeoGroup key={g.key} g={g} />)}
+            {vus.map(g => <SeoGroup key={g.key} g={g} />)}
           </div>
         )}
+        {gscOk && pasVus.length > 0 && <p style={{ ...v.sub, marginTop: 4 }}>Pas montrés par Google sur la période : {pasVus.map(g => g.name).join(', ')}.</p>}
       </section>
 
       <h2 style={{ ...v.title, fontSize: 21, margin: '10px 0 -4px' }}>Les clics vers les partenaires</h2>
