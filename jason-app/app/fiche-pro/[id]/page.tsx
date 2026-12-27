@@ -6,6 +6,8 @@
 // justification (confirmation par bouton : un antivirus qui ouvre les liens ne
 // doit rien retirer). Cadre : docs/claude/fiches-non-revendiquees.md.
 
+import { citySlugOf } from '@/lib/visibility/city-page'
+import { slugFiche } from '@/lib/revendication/ville'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -46,14 +48,16 @@ export default async function FicheProPage({ params, searchParams }: { params: P
   const m = METIERS[fiche.metier]
   const lib = LIBELLES_BLOC[fiche.metier]
   const inscription = `${m.inscription}?ville=${encodeURIComponent(fiche.ville)}&nom=${encodeURIComponent(fiche.nom)}${parJeton ? `&revendication=${fiche.claim_token}` : ''}`
-  const pageVille = `https://guidhote.fr${m.pageVille(fiche.ville_slug)}`
+  // Ville sans page sur le site : la fiche n'est que dans l'annuaire du métier
+  const avecPage = Boolean(citySlugOf(fiche.ville))
+  const pageVille = `https://guidhote.fr${avecPage ? m.pageVille(slugFiche(fiche.ville)) : m.annuaire}`
 
   if (fiche.statut === 'retire' || ok === 'retire') {
     return (
       <Shell>
         <span style={s.pill}>Fiche retirée</span>
         <h1 style={s.title}>C&apos;est fait, la fiche n&apos;apparaît plus</h1>
-        <p style={s.text}><strong>{fiche.nom}</strong> a été retirée de la page {fiche.ville} de Guidhôte, et ne sera pas ajoutée à nouveau. Désolé pour le dérangement.</p>
+        <p style={s.text}><strong>{fiche.nom}</strong> a été retirée de Guidhôte, et ne sera pas ajoutée à nouveau. Désolé pour le dérangement.</p>
         <p style={s.text}>Si un jour vous changez d&apos;avis, l&apos;inscription reste ouverte et gratuite : <a href={`${m.inscription}?ville=${encodeURIComponent(fiche.ville)}`} style={s.link}>créer ma fiche</a>.</p>
       </Shell>
     )
@@ -76,7 +80,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
       <div style={s.col}>
       <span style={s.kicker}>{veutRetirer === '1' ? 'Retirer ma fiche' : 'C’est vous ?'}</span>
       <h1 style={s.title}>{fiche.nom} sur Guidhôte</h1>
-      <p style={s.text}>Voici exactement ce qui apparaît sur la <a href={pageVille} style={s.link}>page {fiche.ville}</a> de Guidhôte, dans la liste des {m.pros}. Rien d&apos;autre : pas de photo, pas d&apos;avis, pas de prix, pas de coordonnées.</p>
+      <p style={s.text}>Voici exactement ce qui apparaît {avecPage ? 'sur la' : 'dans l’'}{avecPage ? ' ' : ''}<a href={pageVille} style={s.link}>{avecPage ? `page ${fiche.ville}` : 'annuaire'}</a> de Guidhôte, dans la liste des {m.pros}. Rien d&apos;autre : pas de photo, pas d&apos;avis, pas de prix, pas de coordonnées.</p>
 
       <div style={s.preview} aria-label="Aperçu de la ligne">
         <span style={s.previewIcon} aria-hidden>{fiche.nom.slice(0, 1).toUpperCase()}</span>

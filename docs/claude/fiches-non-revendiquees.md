@@ -70,3 +70,4 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 1
 - Ne pas mettre l'app en ligne pendant `fiches_importer` : un appel qui échoue fait passer à la ville suivante.
 
 - 28/12/2026 : `ville_slug` d'une fiche = page de sa ville (`lib/revendication/ville.ts`, « Chamonix-Mont-Blanc » → `chamonix`). Lots de villes : 1 à 3 (30 villes) et les 5 nouvelles avec e-mails, accord de Jason ; 4e lot (La Baule, Chamonix, Menton, Bayonne, Beaune, Arcachon, Bastia, Le Touquet, Megève, Deauville) fiches seulement, e-mails à valider.
+- 28/12/2026 : 4e lot validé avec e-mails par Jason. 5e lot sans page de ville (Saint-Raphaël, Fréjus, Hyères, Cagnes-sur-Mer, Le Havre, Aix-les-Bains, Blois, La Ciotat, Valence, Les Deux Alpes) : fiches dans les annuaires seulement, la page « C'est vous ? » renvoie alors vers l'annuaire ; e-mails à valider.
