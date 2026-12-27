@@ -1,59 +1,36 @@
-import { getProfile } from '@/lib/queries/profile'
-import { createClient } from '@/lib/supabase/server'
-import { loadFinances } from '@/lib/finances/load'
-import { estimerFR, paysDesRecettes, PRELEVEMENTS_SOCIAUX } from '@/lib/finances/fiscal'
-import { baseImposee, microApplicable } from '@/lib/finances/reste'
-import { inScope, perfStats, periodOf } from '@/lib/finances/engine'
-import { findMarketBenchmark } from '@/lib/lcd/market-benchmarks'
-import { TAXE_SEJOUR_2026, type CategorieTaxe } from '@/lib/lcd/taxe-sejour'
+import { prixAffiche, simulerImpot } from '@/lib/lcd/outils'
+import { anneeVille } from '@/lib/investor/apres-frais'
+import { villeSeule } from '@/lib/investor/formats'
+import { marcheDe } from '@/lib/investor/marche'
+import { taxeADemander } from '@/lib/lcd/taxe-communes'
+import { tarifDeDepart } from '@/lib/lcd/taxe-depart'
+import { chargerOutils, netDeDepart } from './_ui/charge'
 import OutilsView, { type OutilsData } from './OutilsView'
 
 export const metadata = { title: 'Outils' }
 
 /**
- * « Outils » (refonte 25/12/2026, maquette validée par Jason) : la question
- * d'abord, la réponse tout de suite quand l'app la connaît. Chaque carte mène au
- * calcul complet (#fiscal, #mes-prix…, hash gérés par SimulateursUI et
- * CalculateursUI). Les sous-pages gardent leur URL (liens du blog).
+ * « Outils » (piste A, validée par Jason le 26/12/2026) : cinq questions, une
+ * page chacune, la réponse déjà là quand l'app la connaît. Les anciennes
+ * adresses (simulateurs, calculateurs, outils-impression) y renvoient.
  */
 export default async function OutilsHubPage() {
-  const profile = await getProfile()
-  if (!profile) return null
-  const supabase = await createClient()
-  const [fin, { data: fiches }] = await Promise.all([
-    loadFinances(),
-    supabase.from('logements').select('nom, adresse, type_logement, classement_etoiles, tarif_nuitee_moyen, pays').eq('user_id', profile.userId).order('created_at', { ascending: true }),
-  ])
-
-  const d: OutilsData = { impot: null, prix: null, taxe: { categorie: 'nc', plafond: null, prixNuit: 120, prixConnu: false, ileDeFrance: false }, portugal: false }
-  if (fin) {
-    const { today } = fin
-    const year = Number(today.slice(0, 4))
-    const l = fin.logement ?? fin.logements[0] ?? null
-    const fiche = l && (fiches ?? []).find(x => x.nom === l.nom)
-
-    d.portugal = fin.logements.length > 0 && fin.logements.every(x => x.pays === 'PT')
-    if (paysDesRecettes(fin.allLines, fin.logements, year).includes('FR')) {
-      const fr = estimerFR({ lines: fin.allLines, charges: fin.allCharges, logements: fin.logements, year, today })
-      const base = baseImposee(fr, microApplicable(fin.allLines, fin.logements, year))
-      if (fr.recettesAnnee > 0 && base !== null) d.impot = { base, ps: PRELEVEMENTS_SOCIAUX, annee: year }
-    }
-    if (l) {
-      const an = periodOf('12mois', today)
-      const scope = { logement: { id: l.id, nom: l.nom } }
-      const adr = perfStats(fin.allLines.filter(x => inScope(x, scope)), [], 1, an.start, an.end, today).adr
-      const nuit = Math.round(adr > 0 ? adr : Number(fiche?.tarif_nuitee_moyen ?? 0))
-      const b = findMarketBenchmark(l.ville, l.pays ?? 'FR')
-      if (nuit > 0 && b) d.prix = { toi: nuit, ville: b.adrEur, nomVille: b.ville }
-      const e = l.classementEtoiles ?? 0
-      const categorie: CategorieTaxe = l.typeLogement === 'chambres-hotes' || e === 1 || e === 2 ? 'cdh12' : e === 3 ? 'e3' : e === 4 ? 'e4' : e >= 5 ? 'e5' : 'nc'
-      const cp = /\b(\d{5})\b/.exec((fiche?.adresse as string | null) ?? '')?.[1].slice(0, 2)
-      d.taxe = {
-        categorie, plafond: TAXE_SEJOUR_2026.categories.find(c => c.id === categorie)?.plafond ?? null,
-        prixNuit: nuit > 0 ? nuit : 120, prixConnu: nuit > 0,
-        ileDeFrance: ['75', '77', '78', '91', '92', '93', '94', '95'].includes(cp ?? '') || (l.ville ?? '').toLowerCase() === 'paris',
-      }
-    }
+  const d = await chargerOutils()
+  const l = d.logements.find(x => x.id === d.actif) ?? null
+  const net = netDeDepart(l, d.taux.airbnb), airbnb = l ? prixAffiche(net.net, d.taux.airbnb) : 0
+  const nuit = l?.marche?.nuit ?? null, t = tarifDeDepart(l)
+  const prixNuit = Math.round(l?.prix.direct ?? (l && l.an.nuits > 0 ? l.an.brut / l.an.nuits : l?.nuitMoyenne ?? nuit?.prix ?? 100))
+  const pour = (nuits: number) => t.tarif > 0 ? taxeADemander({ classe: t.classe, tarif: t.tarif, plus: t.plus, prixNuit, adultes: 2, enfants: 0, nuits }).total : 0
+  // La ville de l'hôte à côté de deux ou trois autres, au même nombre de pièces
+  const chambres = Math.min(3, l?.chambres ?? 1), mien = l?.marche?.insee ?? null
+  const villes = [mien, ...['75056', '64122', '69123', '06088'].filter(x => x !== mien)].slice(0, 4)
+    .flatMap(x => { const m = marcheDe(x, chambres), a = m && anneeVille(m); return a ? [{ nom: villeSeule(a.nom), reste: Math.round(a.reste / 100) * 100, toi: x === mien }] : [] })
+    .sort((a, b) => b.reste - a.reste)
+  const vue: OutilsData = {
+    impot: d.impot ? { ca: d.impot.ca, base: d.impot.base, social: simulerImpot({ ca: d.impot.ca, classe: d.impot.classe, tmi: 0, base: d.impot.base }).tauxSocial, annee: d.impot.annee } : null,
+    prix: l && net.d !== 'vide' && net.d !== 'marche' && nuit ? { toi: airbnb, ville: nuit.prix, nomVille: l.marche!.nom, booking: prixAffiche(net.net, d.taux.booking), direct: net.net } : null,
+    taxe: { total: pour(3), autres: [1, 2, 7].map(n => ({ n, total: pour(n) })), detail: t.d === 'plafond' ? `au plus, pour 2 adultes et 3 nuits à ${prixNuit} €` : t.classe ? 'pour 2 adultes et 3 nuits' : `pour 2 adultes et 3 nuits à ${prixNuit} €`, etranger: !!l && l.pays !== 'FR' },
+    logement: l?.nom ?? null, villes, taille: ['studio', '2 pièces', '3 pièces', '4 pièces'][chambres], plusieurs: d.logements.length > 1,
   }
-  return <OutilsView d={d} />
+  return <OutilsView d={vue} />
 }

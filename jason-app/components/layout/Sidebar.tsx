@@ -42,7 +42,7 @@ const SPACE_ICONS: Record<UserSpace['key'], React.ElementType> = {
 // Les items retirés (Mes Logements, Guide LCD, Encaissements, Performances,
 // Prix & Marché, Audit GBP, QR & Affiches, Groupes FB, Écosystème LCD)
 // restent accessibles via leur URL directe — ils sont officiellement fusionnés
-// aux étapes 4-6. Les libellés "Mes finances", "Outils & calculs", "Apprendre",
+// aux étapes 4-6. Les libellés "Mes finances", "Outils", "Apprendre",
 // "Entre Hôtes" pointent temporairement vers la page principale du groupe
 // (fusion réelle à venir).
 //
@@ -70,7 +70,7 @@ type NavItemDef = {
 // - « Mes messages » (01/10/2026, Jason : « rangé avec les outils c'est
 //   bizarre ») : la séquence de messages du logement (instructions d'arrivée,
 //   départ, avis) revient dans le menu, après Mes voyageurs. Rangée avant
-//   dans Outils & calculs. Ce sont des messages à copier, pas une boîte de
+//   dans Outils. Ce sont des messages à copier, pas une boîte de
 //   réception : la page le dit dans son bandeau.
 // - Le premier bloc a un titre, comme le second.
 const navGroups: Array<{ label: string | null; items: NavItemDef[] }> = [
@@ -120,10 +120,10 @@ const navGroups: Array<{ label: string | null; items: NavItemDef[] }> = [
       // PERF : pointe directement sur l'onglet par défaut (revenus) au lieu
       // de /dashboard/finances qui redirige côté serveur.
       { href: '/dashboard/finances/revenus', label: 'Mes finances',      icon: ChartBar, activeMatch: ['/dashboard/finances'] },
-      // Outils & calculs : hub (simulateurs, prix, QR) ; les outils vivent en
+      // Outils : hub (simulateurs, prix, QR) ; les outils vivent en
       // URL de premier niveau (cf. outils/page.tsx).
       {
-        href: '/dashboard/outils', label: 'Outils & calculs', icon: Calculator,
+        href: '/dashboard/outils', label: 'Outils', icon: Calculator,
         activeMatch: ['/dashboard/outils', '/dashboard/simulateurs', '/dashboard/calculateurs', '/dashboard/outils-impression'],
       },
     ],

@@ -898,7 +898,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                         <CopyButton value={l.code_acces} />
                       </div>
                     )}
-                    <Link href="/dashboard/outils-impression#affiche" style={s.linkRow}>
+                    <Link prefetch={false} href={`/dashboard/outils/affiche?logement=${l.id}`} style={s.linkRow}>
                       <Printer size={16} weight="bold" />
                       <span style={{ flex: 1 }}>Imprimer l&apos;affiche Wi-Fi et accueil</span>
                       <ArrowRight size={13} weight="bold" />
@@ -1070,7 +1070,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                         {l.methodes_paiement.split(',').map(m => m.trim()).filter(Boolean).map(m => <span key={m} style={s.pill}>{m}</span>)}
                       </div>
                     )}
-                    <Link prefetch={false} href={`/dashboard/calculateurs?logement=${l.id}#mes-prix`} style={s.linkRow}>
+                    <Link prefetch={false} href={`/dashboard/outils/prix?logement=${l.id}`} style={s.linkRow}>
                       <TrendUp size={16} weight="bold" />
                       <span style={{ flex: 1 }}>Prix par plateforme et par saison</span>
                       <ArrowRight size={13} weight="bold" />
@@ -1325,7 +1325,7 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
           <div className="mf-menu" onClick={() => setMenu(false)}>
             <ScopedLink logementId={l.id} href="/dashboard/calendrier/menage"><Broom size={18} />Ses ménages</ScopedLink>
             <ScopedLink logementId={l.id} href="/dashboard/gabarits"><ChatText size={18} />Ses messages</ScopedLink>
-            <Link href={`/dashboard/calculateurs?logement=${l.id}#mes-prix`} prefetch={false}><CurrencyEur size={18} />Ses prix par plateforme</Link>
+            <Link href={`/dashboard/outils/prix?logement=${l.id}`} prefetch={false}><CurrencyEur size={18} />Ses prix par plateforme</Link>
             <a href={mapsHref} target="_blank" rel="noopener noreferrer"><MapPin size={18} />Voir sur la carte</a>
             {annonces.map(a => <a key={a.key} href={a.url!} target="_blank" rel="noopener noreferrer"><ArrowSquareOut size={18} />{a.key === 'site' ? 'Ouvrir ton site' : `Ouvrir sur ${a.label === 'Fiche Google' ? 'Google' : a.label}`}</a>)}
             <button type="button" onClick={pause}>{l.actif === false ? <Play size={18} /> : <Pause size={18} />}{l.actif === false ? 'Remettre en service' : 'Mettre en pause'}</button>

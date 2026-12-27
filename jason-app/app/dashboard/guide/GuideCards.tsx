@@ -760,15 +760,15 @@ type AppLink = { label: string; href: string; kind: 'outil' | 'formation' }
 const F = (slug: string, label: string): AppLink => ({ label, href: `/dashboard/formations/${slug}`, kind: 'formation' })
 const O = (href: string, label: string): AppLink => ({ label, href, kind: 'outil' })
 const APP_LINKS: Record<string, AppLink[]> = {
-  'commun-taxe-sejour':      [O('/dashboard/simulateurs', 'Simulateur taxe de séjour')],
+  'commun-taxe-sejour':      [O('/dashboard/outils/taxe-de-sejour', 'Calculer la taxe de séjour')],
   'commun-fiche-police':     [O('/dashboard/voyageurs/declarations', 'Mes déclarations voyageurs')],
-  'commun-pricing':          [O('/dashboard/calculateurs', 'Prix & marché'), F('mettre-le-bon-prix-lcd', 'Mettre le bon prix'), F('tarification-dynamique', 'Tarification dynamique')],
+  'commun-pricing':          [O('/dashboard/outils/prix', 'Quel prix afficher ?'), F('mettre-le-bon-prix-lcd', 'Mettre le bon prix'), F('tarification-dynamique', 'Tarification dynamique')],
   'commun-channel-managers': [O('/dashboard/entre-hotes/ecosysteme', 'Comparer les outils'), F('gerer-lcd-automatisation', 'Automatiser sa gestion')],
   'commun-avis':             [O('/dashboard/gabarits', 'Mes messages'), F('ecrire-avis-repondre-voyageurs', 'Avis voyageurs')],
   'commun-litiges':          [O('/dashboard/contrats', 'Contrat + caution'), O('/dashboard/securite', 'Sécurité voyageur'), F('gerer-incidents-litiges-lcd', 'Gérer incidents et litiges')],
-  'gites-statut':            [O('/dashboard/simulateurs', 'Simulateur EI ou SASU'), F('fiscalite-reglementation-lcd-france-2026', 'Fiscalité LCD 2026')],
-  'gites-fiscalite':         [O('/dashboard/simulateurs', 'Simulateur micro-BIC'), F('declarer-lmnp-seul-decla-fr', 'Déclarer son LMNP seul')],
-  'gites-rentabilite':       [O('/dashboard/simulateurs', 'Simulateur de rentabilité')],
+  'gites-statut':            [O('/dashboard/outils/impots#statut', 'Seul ou en société ?'), F('fiscalite-reglementation-lcd-france-2026', 'Fiscalité LCD 2026')],
+  'gites-fiscalite':         [O('/dashboard/outils/impots', 'Calculer mes impôts'), F('declarer-lmnp-seul-decla-fr', 'Déclarer son LMNP seul')],
+  'gites-rentabilite':       [O('/dashboard/investir', 'Mon achat')],
   'conciergerie-hoguet':     [F('fiscalite-statut-conciergerie-tourisme', 'Statut de la conciergerie')],
   'conciergerie-statut':     [F('fiscalite-statut-conciergerie-tourisme', 'Statut de la conciergerie')],
   'conciergerie-contrats':   [F('creer-conciergerie-lcd', 'Créer sa conciergerie')],

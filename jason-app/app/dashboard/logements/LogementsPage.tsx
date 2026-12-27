@@ -224,7 +224,7 @@ export default function LogementsPage({ logements: initial, stays, today }: { lo
         <span className="mf-menu" style={{ display: 'block', ...(vue === 'cards' ? { top: 'auto', bottom: 46 } : {}) }}>
           {(l.wifi_mdp || l.wifi_nom) && <button type="button" onClick={() => copier((l.wifi_mdp || l.wifi_nom)!, 'Wi-Fi')}><WifiHigh size={18} />Copier le Wi-Fi</button>}
           {l.code_acces && <button type="button" onClick={() => copier(l.code_acces!, 'Code')}><Key size={18} />Copier le code d’entrée</button>}
-          <Link href={`/dashboard/calculateurs?logement=${l.id}#mes-prix`} prefetch={false}><CurrencyEur size={18} />Ses prix par plateforme</Link>
+          <Link href={`/dashboard/outils/prix?logement=${l.id}`} prefetch={false}><CurrencyEur size={18} />Ses prix par plateforme</Link>
           {([['Airbnb', l.lien_airbnb], ['Booking', l.lien_booking], ['Driing', l.lien_driing], ['Google', l.lien_gmb], ['ton site', l.lien_site_direct]] as const).map(([n, u]) => u && <a key={n} href={u} target="_blank" rel="noopener noreferrer"><ArrowSquareOut size={18} />Ouvrir {n === 'ton site' ? n : `sur ${n}`}</a>)}
           <button type="button" disabled={busy} onClick={() => retirer(l)} style={{ color: 'var(--danger)' }}><Trash size={18} />Supprimer</button>
         </span>

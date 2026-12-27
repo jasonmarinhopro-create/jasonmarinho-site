@@ -30,7 +30,7 @@ export interface FormValues {
   montant: string
 }
 /** Ce qui vient d'être ajouté, pour l'écran de confirmation */
-export interface Added { kind: 'sejour' | 'event'; id: string; titre: string; lieu: string; start: string; end: string; qui: string; contrat: string | null }
+export interface Added { kind: 'sejour' | 'event'; id: string; titre: string; lieu: string; start: string; end: string; qui: string; contrat: string | null; taxe?: string | null }
 
 const CATS = [
   { k: 'sejour', l: 'Réservation', Icon: Bed, ph: '' },
@@ -263,6 +263,7 @@ export function AddedBody({ a, pending, error, onClose, onUndo }: { a: Added; pe
       {error && <p className="jc-err" role="alert">{error}</p>}
       <button type="button" className="jf-go" onClick={onClose}>Voir mon calendrier</button>
       {a.contrat && <Link prefetch={false} className="jc-lnk" href={a.contrat}>Préparer le contrat</Link>}
+      {a.taxe && <Link prefetch={false} className="jc-lnk" href={a.taxe}>En direct ? Voir la taxe de séjour à demander</Link>}
       <button type="button" className="jc-lnk non" disabled={pending} onClick={onUndo}>Annuler cet ajout</button>
     </div>
   )

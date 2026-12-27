@@ -8,6 +8,7 @@ import {
 import { ABATTEMENT, PLAFOND_MICRO, PLAFOND_NON_CLASSE, PRELEVEMENTS_SOCIAUX, SEUIL_LMP, fiscalCategory, type FiscalFR } from './fiscal'
 import { ADULTES_DEPART, tauxDe, type Reglages, type ReglagesLogement } from './reglages'
 import { computeTaxeSejour } from '@/lib/lcd/taxe-sejour'
+import { additionnellesDe } from '@/lib/lcd/taxe-communes'
 
 const memeLieu = (a: { logementId: string | null; logementNom: string }, b: { logementId: string | null; logementNom: string }) =>
   (!!a.logementId && a.logementId === b.logementId) || normName(a.logementNom) === normName(b.logementNom)
@@ -301,7 +302,7 @@ export function taxeAReverser(lines: RevenueLine[], logement: LogementFin, regla
     .map(l => {
       const nuits = l.nuits ?? 0, adultes = reglages.adultes[l.id] ?? ADULTES_DEPART
       const montant = !r?.taxe ? 0 : r.taxeMode === 'pct'
-        ? computeTaxeSejour({ categorie: 'nc', tarifCommune: 0, taux: r.taxe / 100, plafondCommune: 4.9, prixNuit: l.brut / nuits, adultes, mineurs: 0, nuits, departementale: true, ileDeFrance: !!logement.ileDeFrance }).total
+        ? computeTaxeSejour({ categorie: 'nc', tarifCommune: 0, taux: r.taxe / 100, plafondCommune: 4.9, prixNuit: l.brut / nuits, adultes, mineurs: 0, nuits, departementale: true, ileDeFrance: !!logement.ileDeFrance, additionnelles: logement.dep ? additionnellesDe(logement.dep).plus : undefined }).total
         : round2(r.taxe * adultes * nuits)
       return { id: l.id, arrivee: l.date, depart: l.dateDepart!, nuits, adultes, montant, label: l.label }
     })

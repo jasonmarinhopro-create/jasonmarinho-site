@@ -1,25 +1,14 @@
 import { notFound } from 'next/navigation'
-import { getAfficheById } from '@/app/dashboard/outils-impression/actions'
-import AffichePublicView from './AffichePublicView'
+import { getAfficheById } from '@/app/dashboard/outils/affiche/actions'
+import { afficheDeDepart, relireAffiche } from '@/lib/affiche/types'
+import { getProfile } from '@/lib/queries/profile'
+import AfficheSeule from './AfficheSeule'
 
-interface Props {
-  params: { id: string }
-}
+export const metadata = { title: 'Affiche', robots: { index: false } }
 
-export async function generateMetadata({ params }: Props) {
-  const affiche = await getAfficheById(params.id)
-  if (!affiche) return { title: 'Affiche introuvable' }
-  const data = affiche.data as Record<string, unknown>
-  const nom = (data.logementNom as string) ?? 'Logement'
-  return {
-    title: `Affiche · ${nom}`,
-    description: `QR code WiFi et informations de contact pour ${nom}`,
-  }
-}
-
-export default async function AffichePublicPage({ params }: Props) {
-  const affiche = await getAfficheById(params.id)
-  if (!affiche) notFound()
-
-  return <AffichePublicView data={affiche.data as Record<string, unknown>} />
+/** L'affiche seule, sans le reste de l'app (visible par son propriétaire, RLS) */
+export default async function Page({ params }: { params: { id: string } }) {
+  const [a, profile] = await Promise.all([getAfficheById(params.id), getProfile()])
+  if (!a) notFound()
+  return <AfficheSeule data={relireAffiche(a.data, afficheDeDepart(null))} standard={(profile?.plan ?? 'decouverte') !== 'decouverte'} />
 }

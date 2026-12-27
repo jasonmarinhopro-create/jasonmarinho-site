@@ -7,7 +7,6 @@ import { ACTIVE_PROPERTY_COOKIE, ALL_PROPERTIES } from '@/lib/queries/active-pro
 import { createClient } from '@/lib/supabase/server'
 import { getProfile } from '@/lib/queries/profile'
 import { syncLogementIcalUrls } from '@/lib/ical/sync'
-import { invalidateDashboardPrefill } from '@/lib/lcd/dashboard-prefill'
 import { normNom } from '@/lib/logements/scope'
 import { normalizeIcalUrl } from '@/lib/menage/ical-occupations'
 import { feedsToUnplug, icalColumnOf, icalUrlError, linkOwner, ICAL_COLUMNS, ICAL_COLUMN_LABEL } from '@/lib/ical/links'
@@ -213,7 +212,6 @@ export async function createLogement(data: LogementData): Promise<{ error?: stri
   revalidatePath('/dashboard/logements')
   // Sélecteur de logement et cadre (cache 15 min taggé)
   revalidateTag(`logements:${profile.userId}`)
-  await invalidateDashboardPrefill(profile.userId)
   return { id: row.id }
 }
 
@@ -310,7 +308,6 @@ export async function updateLogement(id: string, data: Partial<LogementData>): P
 
   revalidatePath('/dashboard/logements')
   revalidatePath(`/dashboard/logements/${id}`)
-  await invalidateDashboardPrefill(profile.userId)
   return warning ? { warning } : {}
 }
 
@@ -439,7 +436,6 @@ export async function deleteLogement(id: string, retour = false): Promise<{ erro
   revalidatePath('/dashboard/logements')
   revalidatePath(`/dashboard/logements/${id}`)
   revalidateTag(`logements:${profile.userId}`)
-  await invalidateDashboardPrefill(profile.userId)
   if (retour) redirect('/dashboard/logements')
   return {}
 }
@@ -572,8 +568,7 @@ export async function updateLogementPricing(
     .eq('user_id', profile.userId)
 
   if (error) return { error: error.message }
-  revalidatePath('/dashboard/calculateurs')
+  revalidatePath('/dashboard/outils/prix')
   revalidatePath('/dashboard/logements')
-  await invalidateDashboardPrefill(profile.userId)
   return {}
 }

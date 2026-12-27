@@ -168,6 +168,8 @@ export interface LogementFin {
   honorairesPct?: number | null
   /** Île-de-France : taxes additionnelles de la taxe de séjour */
   ileDeFrance?: boolean
+  /** Département (deux premiers chiffres du code postal) : taxes additionnelles relevées */
+  dep?: string | null
 }
 
 export type LineKind = 'sejour' | 'contrat' | 'saisie'

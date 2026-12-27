@@ -2,8 +2,8 @@
 title: "Mes messages, QR codes et affiches"
 excerpt: "Les messages prêts à copier et les supports à imprimer pour ton logement."
 order: 3
-relatedPages: [/dashboard/gabarits, /dashboard/outils-impression, /dashboard/outils]
-updatedAt: "2026-12-24"
+relatedPages: [/dashboard/gabarits, /dashboard/outils/affiche, /dashboard/outils]
+updatedAt: "2026-12-26"
 ---
 
 ## Mes messages
@@ -26,13 +26,20 @@ Touche un message pour le changer. Les mots en vert changent tout seuls pour cha
 
 **Un imprévu ?** : en bas de « À envoyer », des messages pour le Wi-Fi en panne, le bruit, un objet oublié, un départ plus tard. « Voir tous les autres messages » ouvre la liste complète, avec tes favoris et tes versions.
 
-## QR codes et affiches
+## L'affiche de ton logement
 
-**Outils & calculs → QR codes & affiches** :
+**Outils → Affiche et QR code** ouvre une affiche déjà remplie avec la fiche de ton logement : le code du Wi-Fi, l'heure de départ, ton téléphone, les règles, les numéros d'urgence.
 
-- **QR code** : connexion automatique au Wi-Fi, avis Google, emplacement Google Maps ou n'importe quel lien (site de réservation directe, annonce)
-- **Affiche A4** : à imprimer et poser dans le logement, par exemple pour inviter tes voyageurs à réserver en direct la prochaine fois
+- Éteins ce que tu ne veux pas montrer, corrige le reste : l'affiche change sous tes yeux et tes changements sont gardés.
+- **Décor, couleur, langue et logo** : quatre décors, un fond blanc pour économiser l'encre, les titres en français ou en anglais.
+- **Imprimer**, ou télécharger en PDF ou en image. Avec l'offre Découverte, un filigrane reste sur l'affiche.
 
-## Réponse en un clic
+## Un QR code seul
 
-La page **Outils & calculs** commence par les questions fréquentes (« Combien d'impôts sur mes locations ? », « Mes prix sont-ils dans le marché ? ») : chacune ouvre directement le bon outil.
+Dans la même page, onglet **QR code** : connexion au Wi-Fi, lien, avis Google, itinéraire, appel, SMS ou e-mail.
+
+**Pouvoir changer le lien plus tard** : le code imprimé reste le même, tu changes seulement la page qu'il ouvre. Tu vois aussi combien de fois il a été ouvert.
+
+## Les autres outils
+
+La page **Outils** pose cinq questions, avec la réponse quand l'app la connaît : tes impôts, le prix à afficher, la taxe de séjour à demander, ce que rapporte un logement ailleurs, et l'affiche.

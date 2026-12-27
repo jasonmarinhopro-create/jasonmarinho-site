@@ -17,7 +17,7 @@ export type TourStep = {
 // Tour par défaut pour le dashboard home.
 // Aligné sur la NOUVELLE sidebar (refactor hubs) : d'abord le quotidien
 // (Calendrier, Mes réservations, Mes finances), puis le bloc « Faire grandir »
-// (Outils & calculs, Apprendre, Entre Hôtes). Les sélecteurs DOIVENT matcher
+// (Outils, Apprendre, Entre Hôtes). Les sélecteurs DOIVENT matcher
 // les hrefs exacts de components/layout/Sidebar.tsx — sinon le step est
 // silencieusement skippé sur desktop.
 export const DASHBOARD_HOME_STEPS: TourStep[] = [
@@ -43,13 +43,13 @@ export const DASHBOARD_HOME_STEPS: TourStep[] = [
     id: 'finances',
     targetSelector: 'a[href="/dashboard/finances/revenus"]',
     title: "Mes finances : tout l'argent au même endroit",
-    body: "Revenus, encaissements Stripe et performances sont réunis en une seule page à onglets. Une saisie ici alimente aussi tes simulateurs fiscaux.",
+    body: "Revenus, encaissements Stripe et performances sont réunis en une seule page à onglets. Une saisie ici alimente aussi le calcul de tes impôts.",
   },
   {
     id: 'outils',
     targetSelector: 'a[href="/dashboard/outils"]',
-    title: "Outils & calculs",
-    body: "Simulateurs fiscaux, Prix & Marché, audit Google Business, QR & affiches : les 4 outils sont regroupés ici, préfilés avec tes vraies données.",
+    title: "Outils",
+    body: "Tes impôts, tes prix, la taxe de séjour, ce que rapporte une autre ville, et l'affiche de ton logement. Tout est déjà rempli avec tes données.",
   },
   {
     id: 'apprendre',
@@ -68,28 +68,6 @@ export const DASHBOARD_HOME_STEPS: TourStep[] = [
     targetSelector: null,
     title: "Tu as la carte. Bonne route",
     body: "La grande carte verte de l'Accueil te guide pour démarrer, et une visite guidée se lance à ta première visite des pages clés, relançable via « Comment ça marche ? » en haut de chaque page.",
-  },
-]
-
-// Tour pour la page simulateurs
-export const SIMULATEURS_STEPS: TourStep[] = [
-  {
-    id: 'activity',
-    targetSelector: '[data-tour="activity-overview"]',
-    title: "Mon activité, en un coup d'œil",
-    body: "5 tuiles qui résument ton CA 12 mois, tes logements, ton ADR moyen, ton régime fiscal estimé et ton statut LMNP/LMP. Chacune te donne le prochain pas à faire.",
-  },
-  {
-    id: 'tabs',
-    targetSelector: '[role="tablist"]',
-    title: "5 outils, tous préfilés",
-    body: "Tes vraies données alimentent automatiquement chaque simulateur. Tu peux toujours modifier les valeurs pour tester un scénario.",
-  },
-  {
-    id: 'done',
-    targetSelector: null,
-    title: "Tu es prêt à piloter",
-    body: "Explore librement. Si tu veux revoir cette visite, c'est dans ton profil.",
   },
 ]
 
@@ -127,28 +105,6 @@ export const LOGEMENTS_STEPS: TourStep[] = [
     body: "L'app travaille pour toi : les simulateurs deviennent préfilés, les contrats se génèrent en 1 clic, les revenus se ventilent par logement, les benchmarks deviennent comparables à ton marché.",
     // Plus de bouton vers les simulateurs (05/12/2026) : « Terminer » laisse
     // sur la page (Jason : renvoyé sur Mes finances, « complètement perdu »)
-  },
-]
-
-// Tour pour la page Calculateurs marché — outils de pricing/estimation.
-export const CALCULATEURS_STEPS: TourStep[] = [
-  {
-    id: 'intro',
-    targetSelector: null,
-    title: "3 calculateurs marché, préfilés",
-    body: "Estime tes revenus annuels, trouve le bon prix par nuit, compare tes villes. Tous se chargent automatiquement avec tes vraies données.",
-  },
-  {
-    id: 'tabs',
-    targetSelector: '[role="tablist"]',
-    title: "Bascule entre les 3 outils",
-    body: "Estimateur de revenus / Calculateur de prix / Compareur de villes. À chaque fois, tu peux soit garder ton bien sélectionné, soit simuler un autre projet.",
-  },
-  {
-    id: 'data',
-    targetSelector: '[data-tour="activity-overview"]',
-    title: "Tes vraies données vs marché",
-    body: "L'app croise tes données réelles (12 derniers mois encaissés) avec les benchmarks 83 villes européennes. Tu sais si tu sur- ou sous-performes.",
   },
 ]
 
@@ -217,8 +173,8 @@ export const REVENUS_STEPS: TourStep[] = [
     id: 'fiscal',
     targetSelector: null,
     title: "Lien direct avec ta fiscalité",
-    body: "Ton CA cumulé ici alimente directement les simulateurs fiscaux : approche du plafond micro-BIC, choix régime, taxe de séjour. Une saisie ici = pas besoin de recommencer ailleurs.",
-    cta: { label: 'Voir mes simulateurs', href: '/dashboard/simulateurs' },
+    body: "Ton CA cumulé ici alimente directement Outils, Impôts : approche du plafond micro-BIC, choix régime, taxe de séjour. Une saisie ici = pas besoin de recommencer ailleurs.",
+    cta: { label: 'Calculer mes impôts', href: '/dashboard/outils/impots' },
   },
 ]
 
@@ -370,7 +326,7 @@ export default function OnboardingTour({
   autoStart?: boolean
   forceOpen?: boolean
   steps?: TourStep[]
-  storageScope?: 'home' | 'simulateurs' | 'logements' | 'calendrier' | 'voyageurs' | 'revenus' | 'encaissements' | 'calculateurs' | 'reservations'
+  storageScope?: 'home' | 'logements' | 'calendrier' | 'voyageurs' | 'revenus' | 'encaissements' | 'reservations'
   /** Hydraté depuis profile.onboarding_completed_steps côté serveur : si true,
    *  le tour a déjà été fait sur un autre appareil → ne pas re-déclencher. */
   initiallyDone?: boolean

@@ -142,6 +142,7 @@ export default function FiscaliteContent({ data, searchParams, einvoicing }: {
                 <Limite label={limite.cle === 'urssaf' ? 'Cotisations sociales' : limite.cle === 'micro' ? 'Micro, tous tes logements' : 'Micro, logements non classés'} montant={limite.montant} plafond={limite.plafond} />
                 <small>Encore {eur(limite.plafond - limite.montant)}. {limite.cle === 'urssaf' ? `Au-dessus, tu paies l’Urssaf à la place des 18,6 %. Le micro va jusqu’à ${eur(PLAFOND_MICRO)}.` : `Si tu la dépasses deux années de suite, tu passes au réel.${limite.cle === 'nonClasse' ? ` Classé, ton logement irait jusqu’à ${eur(PLAFOND_MICRO)}.` : ''}`}</small>
               </> : <small>Tu as dépassé toutes les limites du micro. Parles-en à un comptable.</small>}
+              <Link prefetch={false} href="/dashboard/outils/impots" className="mf-lk">Et si je gagnais plus ?<ArrowRight size={15} /></Link>
             </section>
           )}
         </div>

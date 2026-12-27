@@ -30,7 +30,7 @@ Dans **Calendrier → Ménage**, copie le lien du planning et envoie-le à la pe
 
 ## 5. Définir tes prix par plateforme
 
-Dans **Outils & calculs → Prix & marché → Mes prix**, indique ton prix Airbnb, Booking et direct, avec la saisonnalité. Les simulateurs et les estimations s'en servent ensuite.
+Dans **Outils → Mes prix**, dis combien tu veux garder par nuit. L'app te donne le prix à afficher sur Airbnb, Booking et en direct, puis tu les enregistres sur ton logement.
 
 ## 6. Définir ton objectif annuel
 

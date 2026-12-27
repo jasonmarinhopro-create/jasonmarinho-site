@@ -35,7 +35,6 @@ const LEGACY_DIRECT_KEY_FILES = new Set([
   'app/invoice/[token]/page.tsx',
   'app/sign/[token]/page.tsx',
   'lib/errors/server-report.ts',
-  'lib/lcd/dashboard-prefill.ts',
   'lib/onboarding/persist-complete.ts',
   'lib/queries/cache.ts',
   'lib/security/crypto.ts',

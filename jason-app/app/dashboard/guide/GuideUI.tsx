@@ -119,7 +119,7 @@ export default function GuideUI({ fiches, nouveautes, tableau, documents }: {
           <a href="#comparer"><Scales size={22} /><span><b>Comparer les activités</b><small>Gîte, chambre d&apos;hôtes, conciergerie</small></span></a>
           <a href="#mots"><TextAa size={22} /><span><b>Les mots compliqués</b><small>LMNP, ERP, DPE, expliqués</small></span></a>
           <a href="#documents"><FileText size={22} /><span><b>Documents officiels</b><small>Cerfa, classement, déclaration</small></span></a>
-          <Link href="/dashboard/simulateurs" prefetch={false}><Calculator size={22} /><span><b>Calculateurs</b><small>Impôts, statut, rentabilité</small></span></Link>
+          <Link href="/dashboard/outils" prefetch={false}><Calculator size={22} /><span><b>Outils</b><small>Impôts, prix, taxe de séjour</small></span></Link>
         </div>
       </section>
     </div>

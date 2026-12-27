@@ -13,7 +13,7 @@ export const COURRIER: Annonce = {
 export const ANNONCES: Annonce[] = [
   { id: 'menage', titre: 'Cherche équipe de ménage', texte: 'Décris ton logement, les équipes de ton secteur peuvent te répondre.', lien: 'Faire ma demande', href: `${PRO}menage` },
   { id: 'messages', titre: 'Messages déjà écrits', texte: 'Arrivée, départ, remerciement : le bon message t’attend le bon jour.', lien: 'Voir mes messages', href: '/dashboard/gabarits' },
-  { id: 'calcul', titre: 'Impôts, prix, rentabilité', texte: 'Les simulateurs font le calcul avec tes propres chiffres.', lien: 'Faire un calcul', href: '/dashboard/outils' },
+  { id: 'calcul', titre: 'Impôts, prix, taxe de séjour', texte: 'Le calcul est déjà rempli avec tes propres chiffres.', lien: 'Faire un calcul', href: '/dashboard/outils' },
   { id: 'photo', titre: 'Photographe demandé', texte: 'De belles photos changent une annonce. Trouve quelqu’un près de chez toi.', lien: 'Faire ma demande', href: `${PRO}photographe` },
   { id: 'google', titre: 'Ta fiche Google, un point à la fois', texte: 'Colle son lien Maps : je te dis quoi corriger en premier.', lien: 'Vérifier', href: '/dashboard/visibilite/google' },
   { id: 'formations', titre: 'Cours pour hôtes', texte: 'Prix, annonce, avis, impôts : des leçons courtes, à ton rythme.', lien: 'Voir les formations', href: '/dashboard/apprendre/formations' },

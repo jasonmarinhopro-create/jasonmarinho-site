@@ -1,9 +1,9 @@
 ---
-title: "Mes nuits, Mon année et simulateurs"
+title: "Mes nuits, Mon année et les calculs"
 excerpt: "Le prix sous lequel ne pas louer, ce que tu gardes pour tes impôts, ton dossier de l'année."
 order: 2
-relatedPages: [/dashboard/finances/performances, /dashboard/finances/fiscalite, /dashboard/simulateurs, /dashboard/calculateurs]
-updatedAt: "2026-12-25"
+relatedPages: [/dashboard/finances/performances, /dashboard/finances/fiscalite, /dashboard/outils/impots, /dashboard/outils/prix, /dashboard/outils/taxe-de-sejour, /dashboard/outils/ville]
+updatedAt: "2026-12-26"
 ---
 
 ## Mes nuits
@@ -41,6 +41,11 @@ L'onglet estime aussi ce qu'il faut garder de côté pour tes revenus de locatio
 
 C'est une estimation pour t'orienter : fais valider ton choix de régime par un comptable.
 
-## Les simulateurs
+## Les calculs, dans Outils
 
-**Outils** : micro-BIC ou réel, EI ou SASU, rentabilité, taxe de séjour. **Prix & marché** : tes prix par plateforme et les prix du marché d'une ville.
+- **Impôts** : et si tu gagnais plus, ou si ton logement était classé. Le réel, la TVA et le statut sont plus bas dans la page.
+- **Mes prix** : le prix à afficher sur chaque plateforme pour garder la même somme, et le prix moyen de ta ville.
+- **Une ville** : ce que rapporte un logement ailleurs, et la comparaison des villes.
+- **Taxe de séjour** : le montant exact pour un séjour en direct, avec le message à envoyer.
+
+Pour la rentabilité d'un achat (prêt, charges, impôts), ouvre **Mon achat**.

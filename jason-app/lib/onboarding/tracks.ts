@@ -122,7 +122,7 @@ export const ONBOARDING_TRACKS: OnboardingTrackDef[] = [
         title: 'Crée ton affiche d\'accueil',
         description: 'QR code Wi-Fi et infos pratiques sur une affiche A4 prête à imprimer.',
         ctaLabel: 'Créer mon affiche',
-        ctaHref: '/dashboard/outils-impression',
+        ctaHref: '/dashboard/outils/affiche',
         detect: 'auto',
       },
     ],

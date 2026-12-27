@@ -50,6 +50,8 @@ export type TaxeSejourInput = {
   nuits: number
   departementale: boolean
   ileDeFrance: boolean
+  /** Total des taxes additionnelles de la commune, en % (relevé DGFiP). Remplace les deux cases ci-dessus. */
+  additionnelles?: number
 }
 
 export type TaxeSejourResult = {
@@ -59,6 +61,8 @@ export type TaxeSejourResult = {
   departementale: number
   regionale: number
   mobilites: number
+  /** Part ajoutée à celle de la commune, toutes taxes additionnelles confondues */
+  ajoutee: number
   total: number
   /** Total par adulte et par nuit, taxes additionnelles comprises */
   totalParNuit: number
@@ -90,8 +94,9 @@ export function computeTaxeSejour(i: TaxeSejourInput): TaxeSejourResult {
   const departementale = i.departementale ? communale * TAXE_SEJOUR_2026.departementale : 0
   const regionale = i.ileDeFrance ? communale * TAXE_SEJOUR_2026.idfRegionale : 0
   const mobilites = i.ileDeFrance ? communale * TAXE_SEJOUR_2026.idfMobilites : 0
-  const total = communale + departementale + regionale + mobilites
-  const coef = 1 + (i.departementale ? TAXE_SEJOUR_2026.departementale : 0)
+  const ajoutee = i.additionnelles !== undefined ? communale * i.additionnelles / 100 : departementale + regionale + mobilites
+  const total = communale + ajoutee
+  const coef = i.additionnelles !== undefined ? 1 + i.additionnelles / 100 : 1 + (i.departementale ? TAXE_SEJOUR_2026.departementale : 0)
     + (i.ileDeFrance ? TAXE_SEJOUR_2026.idfRegionale + TAXE_SEJOUR_2026.idfMobilites : 0)
   return {
     tarifParNuit: round2(tarifParNuit),
@@ -99,6 +104,7 @@ export function computeTaxeSejour(i: TaxeSejourInput): TaxeSejourResult {
     departementale: round2(departementale),
     regionale: round2(regionale),
     mobilites: round2(mobilites),
+    ajoutee: round2(ajoutee),
     total: round2(total),
     totalParNuit: round2(tarifParNuit * coef),
     plafonne,

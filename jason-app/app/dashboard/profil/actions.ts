@@ -229,7 +229,7 @@ export async function saveAutresRevenusPro(value: number | null): Promise<{ erro
   invalidateProfileCache(user.id)
   revalidatePath("/dashboard/profil")
   revalidatePath("/dashboard")
-  revalidatePath("/dashboard/simulateurs")
+  revalidatePath("/dashboard/outils/impots")
   return {}
 }
 

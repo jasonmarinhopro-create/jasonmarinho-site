@@ -9,6 +9,7 @@ import { getProfile } from '@/lib/queries/profile'
 import { getActiveProperty, ALL_PROPERTIES } from '@/lib/queries/active-property'
 import { parisToday } from '@/lib/stripe/deposit-window'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
+import { departementDe } from '@/lib/lcd/departement'
 import { extractCity } from '@/lib/lcd/market-benchmarks'
 import {
   addDays, addMonthsIso, buildRevenueLines, buildChargeLines, buildOccupation, inScope, normName,
@@ -128,6 +129,7 @@ export const loadFinances = cache(async (): Promise<FinanceData | null> => {
     gereADemander: l.gere_conciergerie === null && autreProprietaire(l.proprietaire_nom as string | null, profile.full_name),
     proprietaire: ((l.proprietaire_nom as string | null) ?? '').trim() || null,
     honorairesPct: l.honoraires_pct != null ? Number(l.honoraires_pct) : null,
+    dep: departementDe(l.adresse as string | null),
     ileDeFrance: /\b(75|77|78|91|92|93|94|95)\d{3}\b/.test((l.adresse as string | null) ?? ''),
   }))
 

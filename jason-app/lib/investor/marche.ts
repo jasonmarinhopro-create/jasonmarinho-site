@@ -44,6 +44,15 @@ export function chercherCommunes(q: string, max = 7): CommuneTrouvee[] {
     .map(({ l }) => ({ insee: l[0], nom: l[1], dep: depDe(l[0]) }))
 }
 
+/** Code d'une commune d'après son nom et son département (adresse d'un logement). null sans certitude. */
+export function communeParNom(nom: string | null | undefined, dep: string | null | undefined): string | null {
+  if (!nom || !dep) return null
+  const n = net(nom).replace(/^st /, 'saint ').replace(/^ste /, 'sainte ')
+  index ??= LIGNES.map(l => ({ l, n: net(l[1]) }))
+  const x = index.filter(x => x.n === n && depDe(x.l[0]) === dep)
+  return x.length === 1 ? x[0].l[0] : null
+}
+
 const REPERE = new Map(allCityBenchmarks().filter(b => b.pays === 'FR').map(b => [REPERES_2024[b.ville], b.adrEur]))
 // Même ajustement que l'estimateur : studio, une, deux, trois chambres
 const PAR_CHAMBRES = [0.75 * 0.85, 0.9, 1, 1.15 * 1.15]

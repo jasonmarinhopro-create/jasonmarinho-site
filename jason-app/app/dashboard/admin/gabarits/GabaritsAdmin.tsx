@@ -282,7 +282,7 @@ export default function GabaritsAdmin({ templates: initialTemplates }: { templat
         section="Modèles de messages"
         title="Les messages prêts"
         em="à copier-coller"
-        desc="Modèles affichés dans Outils & calculs, Modèles de messages : avant l'arrivée, pendant le séjour, après le départ."
+        desc="Modèles affichés dans Mes messages : avant l'arrivée, pendant le séjour, après le départ."
       />
       {/* ── Header ── */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>

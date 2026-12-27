@@ -1,91 +1,77 @@
 import Link from 'next/link'
-import {
-  ArrowRight, Buildings, CaretRight, ChartBar, ChatCircleText, MapPin, Percent, QrCode, Scales, TrendUp,
-} from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, CaretRight, ChatCircleText, QrCode, TrendUp } from '@phosphor-icons/react/dist/ssr'
 import GuideLinks from '@/components/guide/GuideLinks'
-import { Echelle, MfPage, Tete } from '@/components/mf/mf'
-import type { CategorieTaxe } from '@/lib/lcd/taxe-sejour'
-import { MontantImpot, TaxeRapide } from './petits'
+import { Echelle } from '@/components/mf/mf'
+import { cts } from './_ui/formats'
+import { OutilsPage } from './_ui/ui'
+import { MontantImpot } from './petits'
 
 export interface OutilsData {
   /** null : pas encore de revenus notés cette année */
-  impot: { base: number; ps: number; annee: number } | null
-  prix: { toi: number; ville: number; nomVille: string } | null
-  taxe: { categorie: CategorieTaxe; plafond: number | null; prixNuit: number; prixConnu: boolean; ileDeFrance: boolean }
-  /** Tous les logements au Portugal : la taxe de séjour française ne s'applique pas */
-  portugal: boolean
+  impot: { ca: number; base: number; social: number; annee: number } | null
+  prix: { toi: number; ville: number; nomVille: string; booking: number; direct: number } | null
+  taxe: { total: number; autres: { n: number; total: number }[]; detail: string; etranger: boolean }
+  villes: { nom: string; reste: number; toi: boolean }[]; taille: string
+  logement: string | null; plusieurs: boolean
 }
 
-const AUTRES: Array<[React.ElementType, string, string, string]> = [
-  [Scales, 'Micro ou réel', 'Le régime le moins cher pour toi', '/dashboard/simulateurs#fiscal'],
-  [Buildings, 'Entreprise individuelle ou société', 'Si tu en fais ton métier', '/dashboard/simulateurs#statut'],
-  [TrendUp, 'Rentabilité d’un achat', 'Crédit, charges, ce qu’il reste', '/dashboard/simulateurs#rentabilite'],
-  [Percent, 'TVA', 'Quand tu dois la facturer', '/dashboard/simulateurs#tva'],
-  [ChartBar, 'Prix du marché', 'Le prix d’une nuit, ville par ville', '/dashboard/calculateurs#prix'],
-  [MapPin, 'Comparer mes villes', 'Prix, remplissage, saison', '/dashboard/calculateurs#mesvilles'],
-]
-
 export default function OutilsView({ d }: { d: OutilsData }) {
-  const lk = (t: string, href: string) => <Link href={href} prefetch={false} className="mf-lk">{t}<ArrowRight size={15} /></Link>
+  const suite = (t: string) => <span className="mf-lk">{t}<ArrowRight size={15} /></span>
+  const max = Math.max(1, ...d.villes.map(v => v.reste))
+  const reste = d.impot && d.impot.ca < 23000 ? 23000 - d.impot.ca : null
   return (
-    <MfPage>
+    <OutilsPage retour={false}>
       <div style={{ padding: '10px 6px 6px' }}>
-        <h1>Quelle question tu te poses ?</h1>
-        <small style={{ display: 'block', marginTop: 8, fontSize: 16 }}>{d.impot || d.prix ? 'Les réponses sont calculées avec tes logements.' : 'Réponds en deux ou trois touches.'}</small>
+        <h1>Quelle question tu te poses ?</h1>
+        <small style={{ display: 'block', marginTop: 8, fontSize: 16 }}>{d.logement ? `Les réponses sont calculées avec ${d.plusieurs ? `tes logements, à commencer par ${d.logement}` : d.logement}.` : 'Réponds en deux ou trois touches. Avec un logement, tout sera déjà rempli.'}</small>
       </div>
 
       <div className="mf-q">
-        <Link href={d.impot ? '/dashboard/finances/fiscalite' : '/dashboard/simulateurs#fiscal'} prefetch={false} className="mf-hero mf-c">
-          <div className="mf-lab">Combien d’impôts sur mes locations ?</div>
-          {d.impot ? <MontantImpot base={d.impot.base} ps={d.impot.ps} /> : <h2 style={{ fontSize: 28 }}>Trois questions, et tu sais</h2>}
-          <small style={{ fontSize: 14.5 }}>{d.impot ? `environ, pour tes revenus ${d.impot.annee}.` : 'Tes revenus, ton classement, ta tranche.'}</small>
-          <span className="mf-lk">{d.impot ? 'Voir le calcul' : 'Commencer'}<ArrowRight size={15} /></span>
+        <Link href="/dashboard/outils/impots" prefetch={false} className="mf-hero mf-c ot-t">
+          <span className="mf-lab">Combien d’impôts, et si je gagnais plus ?</span>
+          {d.impot ? <MontantImpot base={d.impot.base} ps={d.impot.social} /> : <h2 style={{ fontSize: 28 }}>Trois questions, et tu sais</h2>}
+          <small style={{ fontSize: 14.5 }}>{d.impot ? `environ, pour tes revenus ${d.impot.annee}.${reste ? ` Encore ${reste.toLocaleString('fr-FR')} € avant les cotisations de l’Urssaf.` : ''}` : 'Tes revenus, ton classement, ta tranche.'}</small>
+          {suite(d.impot ? 'Essayer un autre montant' : 'Commencer')}
         </Link>
-        <section className="mf-c">
-          <div className="mf-lab">Combien de taxe de séjour demander ?</div>
-          {d.portugal
-            ? <><h2>Au Portugal, chaque commune fixe la sienne</h2><small>Demande le tarif à ta câmara municipal. Le calcul ci-dessous suit les règles françaises.</small></>
-            : <TaxeRapide {...d.taxe} />}
-          {lk('Mettre le tarif de ma commune', '/dashboard/simulateurs#taxe')}
-        </section>
-        <section className="mf-c t">
-          <div className="mf-lab">Mes prix sont-ils bons ?</div>
-          {d.prix ? <Echelle toi={`${d.prix.toi} €`} ville={`${d.prix.ville} €`} nomVille={d.prix.nomVille} /> : <><h2>Compare ta nuit au prix de ta ville</h2><small>Plus de 80 villes, avec leurs sources.</small></>}
-          {lk(d.prix ? 'Régler mes prix' : 'Comparer', '/dashboard/calculateurs#mes-prix')}
-        </section>
-        <section className="mf-c t">
-          <div className="mf-lab">Combien peut rapporter un logement ?</div>
-          <h2>Pour un achat, ou pour choisir entre deux villes</h2>
-          <small>Tu donnes la ville et le type de logement, tu vois les revenus mois par mois.</small>
-          {lk('Estimer', '/dashboard/calculateurs#revenus')}
-        </section>
-        <section className="mf-c t">
-          <div className="mf-lab">Que mettre au mur ?</div>
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center', margin: 'auto 0', padding: '8px 0 8px 6px' }}>
-            <div className="mf-af" aria-hidden="true"><b>Bienvenue</b><QrCode size={44} />Le Wi-Fi ici</div>
-            <h2 style={{ fontSize: 19 }}>Une affiche prête à imprimer</h2>
-          </div>
-          <span className="mf-wr" style={{ gap: 18, marginTop: 'auto' }}>{lk('Affiche A4', '/dashboard/outils-impression#affiche')}{lk('QR code', '/dashboard/outils-impression#qr')}</span>
-        </section>
+        <Link href="/dashboard/outils/taxe-de-sejour" prefetch={false} className="mf-c ot-t">
+          <span className="mf-lab">Combien de taxe de séjour demander ?</span>
+          {d.taxe.total > 0 ? <><span className="mf-big">{cts(d.taxe.total)}</span><small>{d.taxe.detail}</small><div className="ot-mi">{d.taxe.autres.map(x => <div key={x.n}>{x.n} nuit{x.n > 1 ? 's' : ''}<b>{cts(x.total)}</b></div>)}</div></> : <><h2>{d.taxe.etranger ? 'Ta commune fixe son tarif' : 'Le montant exact pour un séjour'}</h2><small>{d.taxe.etranger ? 'Écris-le une fois, je fais le calcul à chaque séjour.' : 'Avec le message à envoyer au voyageur.'}</small></>}
+          {suite('Calculer pour un séjour')}
+        </Link>
+        <Link href="/dashboard/outils/prix" prefetch={false} className="mf-c t ot-t">
+          <span className="mf-lab">Quel prix afficher ?</span>
+          {d.prix ? <><Echelle toi={`${d.prix.toi} €`} ville={`${d.prix.ville} €`} nomVille={d.prix.nomVille} /><div className="ot-mi"><div>Airbnb<b>{d.prix.toi} €</b></div><div>Booking<b>{d.prix.booking} €</b></div><div>En direct<b>{d.prix.direct} €</b></div></div><small>Tu gardes {d.prix.direct} € par nuit partout.</small></> : <><h2>Garde la même somme partout</h2><small>Tu dis ce que tu veux garder, je donne le prix pour Airbnb, Booking et en direct.</small></>}
+          {suite('Régler mes prix')}
+        </Link>
+        <Link href="/dashboard/outils/ville" prefetch={false} className="mf-c t ot-t">
+          <span className="mf-lab">Combien rapporte un logement ailleurs ?</span>
+          <div className="ot-vi">{d.villes.map(v => <div key={v.nom} className={v.toi ? 'on' : ''}><span>{v.nom}{v.toi && ' (toi)'}</span><i aria-hidden="true"><i style={{ width: `${v.reste / max * 100}%` }} /></i><b>{v.reste.toLocaleString('fr-FR')} €</b></div>)}</div>
+          <small>Par an, un {d.taille}, après la plateforme et le ménage. Estimation au prix moyen de chaque ville.</small>
+          {suite('Comparer les villes')}
+        </Link>
+        <Link href="/dashboard/outils/affiche" prefetch={false} className="mf-c t ot-t">
+          <span className="mf-lab">Que mettre au mur ?</span>
+          <span style={{ display: 'flex', gap: 20, alignItems: 'center', margin: 'auto 0', padding: '8px 0 8px 6px' }}>
+            <span className="mf-af" aria-hidden="true" style={{ padding: 0, overflow: 'hidden', background: '#FDF9EF' }}>
+              <svg viewBox="0 0 126 62" style={{ margin: 0, width: '100%' }}><rect width="126" height="62" fill="#D8E3DA" /><circle cx="96" cy="26" r="13" fill="#F7C548" /><path d="M0 46Q34 26 70 40T126 34V62H0Z" fill="#7FA699" /><path d="M0 54Q40 40 78 51T126 46V62H0Z" fill="#004C3F" /></svg>
+              <span style={{ display: 'block', padding: '8px 10px 12px' }}><b style={{ marginBottom: 4 }}>Bienvenue</b><QrCode size={34} style={{ marginBottom: 2 }} />Le Wi-Fi</span>
+            </span>
+            <h2 style={{ fontSize: 19 }}>Une affiche ou un QR code, déjà remplis</h2>
+          </span>
+          {suite('Préparer')}
+        </Link>
       </div>
 
-      <section className="mf-c">
-        <Tete t="Les autres calculs" />
-        <div className="mf-g2 mf-2l" style={{ gap: '0 40px' }}>
-          {AUTRES.map(([Icon, t, s, href]) => (
-            <Link key={t} href={href} prefetch={false} className="mf-li">
-              <span className="mf-ic"><Icon size={19} /></span><span className="mf-x">{t}<small>{s}</small></span><CaretRight size={15} />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <Link href="/dashboard/entre-hotes/forum?ask=1&cat=reglementation" prefetch={false} className="mf-c" style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <span className="mf-ic" style={{ width: 44, height: 44 }}><ChatCircleText size={21} /></span>
-        <span className="mf-x"><h2 style={{ fontSize: 19 }}>Ton calcul n’est pas là ?</h2><small>Pose ta question, je te réponds sous 48 h par e-mail.</small></span>
-        <CaretRight size={16} />
-      </Link>
+      <div className="mf-g2">
+        {[['/dashboard/investir', TrendUp, 'Tu penses acheter un logement ?', 'Prêt, rentabilité, après impôt : tout est dans Mon achat.'] as const, ['/dashboard/entre-hotes/forum?ask=1&cat=reglementation', ChatCircleText, 'Ta question n’est pas là ?', 'Pose-la, je te réponds sous 48 h par e-mail.'] as const].map(([href, Icon, t, s]) => (
+          <Link key={href} href={href} prefetch={false} className="mf-c" style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <span className="mf-ic" style={{ width: 44, height: 44 }}><Icon size={21} /></span>
+            <span className="mf-x"><h2 style={{ fontSize: 19 }}>{t}</h2><small>{s}</small></span>
+            <CaretRight size={16} />
+          </Link>
+        ))}
+      </div>
       <GuideLinks page="outils" flow />
-    </MfPage>
+    </OutilsPage>
   )
 }

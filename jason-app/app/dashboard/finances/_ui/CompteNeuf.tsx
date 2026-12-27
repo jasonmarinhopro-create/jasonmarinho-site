@@ -34,7 +34,7 @@ export default function CompteNeuf({ logement, nom, today, titre, children }: {
             <span style={{ flex: 1, minWidth: 200 }}>Tu as déjà des séjours ? Ajoute ton relevé Airbnb ou Booking, je remplis tout.</span>
             <span className="mf-lk">Ajouter un relevé<ArrowRight size={15} /></span>
           </Link>
-          <Link href="/dashboard/calculateurs#revenus" prefetch={false} className="mf-lk" style={{ alignSelf: 'center' }}>Pas encore de voyageur ? Estime ce que ton logement peut rapporter<ArrowRight size={15} /></Link>
+          <Link href="/dashboard/outils/ville" prefetch={false} className="mf-lk" style={{ alignSelf: 'center' }}>Pas encore de voyageur ? Estime ce que ton logement peut rapporter<ArrowRight size={15} /></Link>
         </>
       )}
       {children}

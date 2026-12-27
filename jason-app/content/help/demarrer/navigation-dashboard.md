@@ -22,7 +22,7 @@ updatedAt: "2026-11-18"
 ## Mes chiffres
 
 - **Mes finances** : revenus, performances et encaissements
-- **Outils & calculs** : simulateurs, prix & marché, QR codes et affiches
+- **Outils** : tes impôts, tes prix, la taxe de séjour, ce que rapporte une ville, l'affiche et les QR codes
 
 ## Faire grandir mon activité
 

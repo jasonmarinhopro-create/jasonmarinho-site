@@ -250,7 +250,7 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
         { href: '/dashboard/gabarits', label: 'Mes messages', icon: 'messages' },
         { href: '/dashboard/securite', label: 'Vérifier un voyageur', icon: 'securite' },
         { href: '/dashboard/actualites', label: 'S’informer', icon: 'actus', dot: !!opts.hasNewActualites },
-        { href: '/dashboard/outils', label: 'Outils & calculs', icon: 'outils' },
+        { href: '/dashboard/outils', label: 'Outils', icon: 'outils' },
         { href: '/dashboard/visibilite', label: 'Trouver des voyageurs', icon: 'trouver' },
         { href: '/dashboard/entre-hotes/ecosysteme', label: 'Partenaires', icon: 'partenaires' },
       ],

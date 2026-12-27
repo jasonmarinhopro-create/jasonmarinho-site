@@ -184,7 +184,7 @@ export default function PerformancesContent({ data, searchParams }: { data: Fina
             ) : (
               <p className="mf-p">{data.choices.length > 1 && !data.scope.logement ? 'Choisis un logement pour le comparer aux prix de sa ville.' : !bench ? 'Je n’ai pas encore de prix pour cette ville. Vérifie que son adresse est complète.' : 'Il manque le montant de tes séjours pour comparer.'}</p>
             )}
-            <Link href={`/dashboard/calculateurs${data.logement ? `?logement=${data.logement.id}` : ''}#mes-prix`} className="mf-lk">Régler mes prix<ArrowRight size={15} /></Link>
+            <Link href={`/dashboard/outils/prix${data.logement ? `?logement=${data.logement.id}` : ''}`} className="mf-lk">Régler mes prix<ArrowRight size={15} /></Link>
           </section>
           <section className="mf-c">
             <Tete t="Par plateforme" />

@@ -6,7 +6,6 @@ import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { fetchAndUpsertIcalFeed } from '@/lib/ical/sync'
 import { syncDeclarationsForVoyageur } from '@/lib/declarations/sync'
-import { invalidateDashboardPrefill } from '@/lib/lcd/dashboard-prefill'
 
 // ─── Custom events ──────────────────────────────────────────────────────────
 
@@ -325,7 +324,6 @@ export async function createSejourFromCalendar(input: SejourFromCalendarInput) {
 
   revalidatePath('/dashboard/calendrier')
   if (input.voyageur_id) revalidatePath(`/dashboard/voyageurs/${input.voyageur_id}`)
-  await invalidateDashboardPrefill(user.id)
 
   return {
     sejour: {
@@ -379,7 +377,6 @@ export async function updateSejourFromCalendar(input: {
   revalidatePath('/dashboard/calendrier')
   if (row.voyageur_id) revalidatePath(`/dashboard/voyageurs/${row.voyageur_id}`)
   revalidatePath('/dashboard/revenus')
-  await invalidateDashboardPrefill(user.id)
 
   return { sejour: row }
 }
@@ -415,7 +412,6 @@ export async function deleteSejourFromCalendar(input: {
   revalidatePath('/dashboard/calendrier')
   revalidatePath('/dashboard/revenus')
   if (row?.voyageur_id) revalidatePath(`/dashboard/voyageurs/${row.voyageur_id}`)
-  await invalidateDashboardPrefill(user.id)
 
   return { ok: true }
 }

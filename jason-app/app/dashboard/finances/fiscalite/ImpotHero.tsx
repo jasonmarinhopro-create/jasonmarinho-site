@@ -86,7 +86,7 @@ export function MicroOuReel({ c }: { c: Calcul }) {
           <div className="mf-li" style={{ padding: '9px 0' }}><span className="mf-x">Dépenses déductibles</span><b>− {eur(c.charges)}</b></div>
           <div className="mf-li" style={{ padding: '9px 0' }}><span className="mf-x">Gros achats étalés{!c.amortissementsSaisis && <small><Warning size={13} weight="fill" style={{ verticalAlign: '-2px' }} /> Sans eux, le réel paraît plus cher qu&apos;il ne l&apos;est.</small>}</span><b>{c.amortissementsSaisis ? `− ${eur(c.amortissements)}` : 'À noter'}</b></div>
         </div>
-        <Link prefetch={false} href={c.amortissementsSaisis ? '/dashboard/simulateurs#fiscal' : '/dashboard/finances/journal'} className="mf-lk">{c.amortissementsSaisis ? 'Refaire le calcul en détail' : 'Noter mes gros achats dans le journal'}<ArrowRight size={15} /></Link>
+        <Link prefetch={false} href={c.amortissementsSaisis ? '/dashboard/outils/impots#reel' : '/dashboard/finances/journal'} className="mf-lk">{c.amortissementsSaisis ? 'Refaire le calcul en détail' : 'Noter mes gros achats dans le journal'}<ArrowRight size={15} /></Link>
       </section>
   )
 }

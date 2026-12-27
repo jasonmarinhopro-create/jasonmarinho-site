@@ -86,6 +86,11 @@ const LS_CONNECT = 'jm:cal:connect-hidden:v1'
 const PHONE = '(max-width: 900px)'
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* stockage indisponible */ } }
 const read = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
+/** Taxe de séjour de la réservation ajoutée, déjà remplie dans l'outil (séjour avec un prix seulement) */
+const taxeHref = (logement: string, start: string, end: string, montant: number | null) => {
+  const n = Math.round((Date.parse(end) - Date.parse(start)) / 864e5)
+  return logement && montant && n > 0 ? `/dashboard/outils/taxe-de-sejour?logement=${logement}&nuits=${n}&prix=${Math.round(montant / n)}` : null
+}
 const amount = (v: string) => { const n = Number(v.replace(',', '.')); return v.trim() && !Number.isNaN(n) && n !== 0 ? n : null }
 const addMonths = (y: number, m: number, n: number) => { const d = new Date(Date.UTC(y, m + n, 1)); return { y: d.getUTCFullYear(), m: d.getUTCMonth() } }
 let formId = 0
@@ -544,7 +549,7 @@ export default function CalendrierView({
           cree.current = null
           const created = res.sejour
           setSejours(p => (p.some(s => s.id === created.id) ? p : [...p, created]))
-          a = { kind: 'sejour', id: created.id, titre: 'Réservation ajoutée', lieu: nom ?? '', start: f.start, end: f.end, qui: vid ? created.voyageur_label : '', contrat: vid ? `/dashboard/voyageurs/${vid}?contract=${created.id}` : null }
+          a = { kind: 'sejour', id: created.id, titre: 'Réservation ajoutée', lieu: nom ?? '', start: f.start, end: f.end, qui: vid ? created.voyageur_label : '', contrat: vid ? `/dashboard/voyageurs/${vid}?contract=${created.id}` : null, taxe: taxeHref(f.logementId, f.start, f.end, amount(f.montant)) }
         } else {
           const body = { title: multi && f.cat === 'menage' && nom ? `Ménage · ${nom}` : f.title.trim(), logement_id: f.logementId || null, date: f.start, end_date: f.end && f.end !== f.start ? f.end : null, start_time: f.t0 || null, end_time: f.t1 || null, category: f.cat, description: f.desc.trim() || null }
           const res = editing ? await updateCalendarEvent(editing.id, body) : await createCalendarEvent(body)

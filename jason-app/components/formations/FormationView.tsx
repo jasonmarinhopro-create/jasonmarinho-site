@@ -734,7 +734,7 @@ function LessonPlayer(p: {
 
   // Lien d'action vers Mes prix : le logement de l'hôte déjà choisi
   const actionHref = (href: string | null) => {
-    if (!href || !p.logementId || !href.startsWith('/dashboard/calculateurs')) return href
+    if (!href || !p.logementId || !/^\/dashboard\/(calculateurs|outils\/)/.test(href)) return href
     const [path, hash] = href.split('#')
     return `${path}${path.includes('?') ? '&' : '?'}logement=${p.logementId}${hash ? `#${hash}` : ''}`
   }
