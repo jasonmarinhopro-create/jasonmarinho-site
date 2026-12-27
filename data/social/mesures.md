@@ -4,13 +4,13 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-27 16:34 UTC.
+Mis à jour le 2026-12-27 16:54 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (8) : 35.6 vus, 3.1 réactions, 0 visites
-- carrousel (8) : 10.3 vus, 2.9 réactions, 0 visites
+- carrousel (8) : 10.4 vus, 2.9 réactions, 0 visites
 - photo (4) : 14.8 vus, 2.8 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
@@ -19,7 +19,7 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 (récent) | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
-| 2026-12-18 | carrousel | wifi-fetes-connexion | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
+| 2026-12-18 | carrousel | wifi-fetes-connexion | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Pendant les fêtes, ton logement se remplit de téléphones, de tablettes et de fil |
 | 2026-12-16 | reel | check-in-tardif-plan-b | 7 | 2 | 0 | 0 | 0 | 28.6 | 0 | Train en retard, vol décalé, route enneigée : en décembre, les arrivées tardives |
 | 2026-12-14 | carrousel | cloture-2026-ranger-papiers | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Ton année 2026 rangée avant le 31 décembre : une heure maintenant, des heures ga |
 | 2026-12-13 | reel | megeve-saison-ski | 106 | 2 | 0 | 0 | 0 | 1.9 | 0 | Ton logement est à Megève ? La saison de ski commence. |
@@ -82,7 +82,7 @@ Posts de plus de 7 jours, en moyenne :
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-25 (récent) | texte | (sans nom) | 2 | 0 | 0 | ? | 0 | 0 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
-| 2026-12-24 (récent) | photo | threads-test-du-chauffage | 15 | 0 | 0 | ? | 0 | 0 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
+| 2026-12-24 (récent) | photo | threads-test-du-chauffage | 16 | 0 | 1 | ? | 0 | 6.3 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
 ## LinkedIn
@@ -111,9 +111,9 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
 | 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
-| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
