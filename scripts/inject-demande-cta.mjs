@@ -70,7 +70,8 @@ for (const dir of fs.readdirSync(ROOT)) {
   if (html.includes('<!-- DEMANDE:START -->')) html = html.replace(/<!-- DEMANDE:START -->[\s\S]*?<!-- DEMANDE:END -->\n/, band)
   else {
     const i = html.indexOf('<div class="pro-band">')
-    const j = i < 0 ? -1 : html.lastIndexOf('<section', i)
+    // Pages générées depuis la refonte du bas de page : encadré des pros reconnu à sa section
+    const j = i < 0 ? html.indexOf('<section class="sec" style="padding-top:14px">') : html.lastIndexOf('<section', i)
     if (j < 0) { console.warn(`[demande-cta] repère introuvable : ${dir}`); continue }
     html = html.slice(0, j) + band + html.slice(j)
   }

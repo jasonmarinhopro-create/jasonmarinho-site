@@ -115,3 +115,10 @@ Texte qui n'existe sur aucune autre page de ville, utile au métier, vérifié s
 ## Taxe de séjour dans l'app (27/12/2026)
 
 `node scripts/build-taxe-app.mjs` fabrique `jason-app/lib/lcd/data/taxe-communes.json` à partir du relevé officiel déjà utilisé par les pages de ville. À relancer après chaque nouveau relevé (et au passage à l'année suivante), sinon l'outil « Taxe de séjour » de l'app garde les anciens tarifs.
+
+## 5 nouvelles villes (27/12/2026, Jason : « Crée les pages de ces 5 villes »)
+
+- Besançon, Toulon, Saint-Étienne, Mulhouse, Narbonne : 4 pages chacune, 69 villes en tout. Choisies parce qu'elles ont une réserve de pros à contacter (18 à 22) sans page pour les afficher. Marché : AirDNA (décembre 2026, prix en dollars convertis). Aucune règle locale de changement d'usage ni de plafond à 90 nuits trouvée : textes généraux, avec le lien de la page de déclaration de chaque mairie (pages lues par extraits de recherche, sites des villes non ouvrables d'ici).
+- **À compléter** : Géorisques était en maintenance (renvoi vers maintenance.brgm.fr), donc pas de carte « catastrophes naturelles » ni « sismicité » sur ces 5 villes. Relancer `build-reperes-locaux.mjs --seul=<slug>` pour chacune puis `inject-reperes-locaux.mjs`. Contenu propre par métier (`PRATIQUE`, tri, stationnement) pas encore écrit.
+- `creer-ville.mjs` lance maintenant `inject-ressources-ville` ; `inject-demande-cta` reconnaît le nouveau bas de page. **Encore à lancer à la main** après une création : `build-images-partage --seul`, `inject-images-partage`, `inject-font-loading`, `build-taxe-app`.
+- Taxe officielle : le workflow remplace le fichier par les seules villes du déclencheur `.github/taxe-trigger`. Pour ajouter une ville : écrire la liste complète, ou fusionner le résultat avec l'ancien fichier.

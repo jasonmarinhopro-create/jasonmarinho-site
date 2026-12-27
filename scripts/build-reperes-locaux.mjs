@@ -152,7 +152,8 @@ for (const v of villes) {
     const e = { nom: v.nom, insee: v.insee }
     e.eau = await eau(v.insee)
     e.climat = lat ? await climat({ lat, lon }) : null
-    e.risques = await risques(v.insee)
+    // Géorisques en maintenance (28/12/2026) : l'eau et la météo sont gardées, les risques reviennent au prochain passage
+    try { e.risques = await risques(v.insee) } catch { e.risques = prev.villes?.[v.slug]?.risques || null; console.log(`${v.slug} : Géorisques indisponible`) }
     out.villes[v.slug] = e
     ok++
     console.log(`${v.slug} eau=${e.eau ? e.eau.med : '-'} gel=${e.climat?.gel ? 'oui' : '-'} soleil=${e.climat?.insol ? 'oui' : '-'} catnat=${e.risques?.catnat ?? '-'}`)

@@ -71,6 +71,31 @@ export const PHOTOS_COMMONS = {
     "auteur": "Chris Koerner from St. Louis, USA",
     "licence": "CC BY 2.0"
   },
+  "besancon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
+    "auteur": "Patrick from Compiègne, France",
+    "licence": "CC BY-SA 2.0"
+  },
+  "toulon": {
+    "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9gion_de_Toulon.JPG",
+    "auteur": "Technob105",
+    "licence": "CC BY-SA 3.0"
+  },
+  "saint-etienne": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint_%C3%89tienne-Place_Jean_Jaur%C3%A8s-2010_01_17-Perspective.jpg",
+    "auteur": "Daniel VILLAFRUELA.",
+    "licence": "CC BY-SA 3.0"
+  },
+  "mulhouse": {
+    "page": "https://commons.wikimedia.org/wiki/File:Place_de_la_r%C3%A9union,_Mulhouse_-_Renaissance_houses.jpg",
+    "auteur": "Pieter Smits from La Forge, France",
+    "licence": "CC BY 2.0"
+  },
+  "narbonne": {
+    "page": "https://commons.wikimedia.org/wiki/File:Narbonne_Cathedrale_Saint_Just_et_Saint_Pasteur.jpg",
+    "auteur": "Benh LIEU SONG",
+    "licence": "CC BY-SA 3.0"
+  },
   "bastia": {
     "page": "https://commons.wikimedia.org/wiki/File:Panorama_-_Vieux_port_(Bastia).jpg",
     "auteur": "Gzen92",
