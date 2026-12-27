@@ -219,7 +219,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
 </script>
-<link rel="stylesheet" href="/mise-en-page.css?v=1c01eb21ce" data-mep>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
 <body class="pg pg-blog">
 <script src="/nav.js"></script>
@@ -243,18 +243,18 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <div class="art-body">
 <!-- COVER:START --><figure class="art-cover"><img src="/img/blog/make-zapier-workflow-airbnb-no-code-debutant.webp" srcset="/img/blog/make-zapier-workflow-airbnb-no-code-debutant-600.webp 600w, /img/blog/make-zapier-workflow-airbnb-no-code-debutant.webp 1200w" sizes="(max-width: 760px) 100vw, 700px" alt="Illustration de l'article : Make ou Zapier pour Airbnb : automatiser ses flows en no-code" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Photo : <a href="https://www.pexels.com/@divinetechygirl" target="_blank" rel="noopener nofollow">Christina Morillo</a> sur <a href="https://www.pexels.com/photo/white-dry-erase-board-with-red-diagram-1181311/" target="_blank" rel="noopener nofollow">Pexels</a></figcaption></figure><style>.art-cover{margin:0 0 32px}.art-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;background:#e9e5dc}.art-cover figcaption{margin-top:8px;font-size:11.5px;color:#7a8a77}.art-cover figcaption a{color:inherit}</style><!-- COVER:END -->
 <p class="art-lead">Tu veux automatiser des tâches Airbnb sans embaucher un développeur ? Make (anciennement Integromat) et Zapier sont des plateformes no-code qui connectent Airbnb à des centaines d'autres outils. Une fois maîtrisés, ils te font gagner 5 à 10 heures par semaine. Voici comment démarrer.</p>
-<h2 class="art-h2">1. Make vs Zapier : quelle plateforme choisir</h2>
+<h2 class="art-h2" id="1-make-vs-zapier-quelle-plateforme-choisir">1. Make vs Zapier : quelle plateforme choisir</h2>
 <p class="art-p">Les deux outils permettent de connecter des apps en mode "si X arrive, alors Y se déclenche". La différence se joue sur l'interface et le pricing.</p>
 <ul class="art-ul"><li>Zapier : interface ultra-simple "Quand X, faire Y". Plan gratuit limité à 100 tâches/mois. Premium à 25 €/mois pour 750 tâches</li><li>Make : interface visuelle (boîtes connectées par fils), plus complexe mais plus puissant (logique conditionnelle, boucles). Plan gratuit 1 000 ops/mois</li><li>Pour démarrer : Zapier (plus accessible). Pour les gros besoins : Make (mieux scalable)</li></ul>
 <div class="art-tip"><i class="ph ph-lightbulb"></i> <span>Si tu n'as jamais touché au no-code, commence par Zapier sur une seule automation simple. Tu apprendras la logique avant de passer à Make pour des workflows complexes.</span></div>
-<h2 class="art-h2">2. Connecter Airbnb à ces plateformes</h2>
+<h2 class="art-h2" id="2-connecter-airbnb-a-ces-plateformes">2. Connecter Airbnb à ces plateformes</h2>
 <p class="art-p">Airbnb n'a PAS d'API publique pour les hôtes individuels. Les automations doivent passer par des intermédiaires.</p>
 <ul class="art-ul"><li>Via email parsing : Airbnb t'envoie des emails (réservation confirmée, nouveau message, etc.). Make/Zapier peuvent les lire et déclencher des actions</li><li>Via channel manager (Hospitable, Smoobu) qui ont leur propre API et se connectent nativement à Make/Zapier</li><li>Via Google Sheets : tu peux exporter ton calendrier Airbnb en iCal puis le synchroniser dans une feuille Google qui sert de pivot</li></ul>
-<h2 class="art-h2">3. 5 workflows immédiatement utiles</h2>
+<h2 class="art-h2" id="3-5-workflows-immediatement-utiles">3. 5 workflows immédiatement utiles</h2>
 <p class="art-p">Ces 5 automations sont les plus utilisées par les hôtes LCD en 2026. Elles te font gagner du temps dès la première semaine.</p>
 <ul class="art-ul"><li>Email "nouvelle réservation Airbnb" → ajout dans Google Calendar + Slack/Discord notification</li><li>Email "check-in à J-1" → SMS via Twilio au voyageur avec instructions d'arrivée</li><li>Avis 5★ Airbnb reçu → message de remerciement automatique + ajout du voyageur à une liste mailing pour fidélisation</li><li>Avis < 4★ → notification immédiate à toi via Slack pour répondre dans l'heure</li><li>Date check-out atteinte → tâche créée dans Trello ou Asana pour planning ménage</li></ul>
 <div class="art-tip"><i class="ph ph-lightbulb"></i> <span>Quand tu construis un workflow, ajoute toujours une notification de fallback (Slack ou email à toi-même). Les automations cassent parfois, tu veux le savoir avant que ça impacte un voyageur.</span></div>
-<h2 class="art-h2">4. Limites et alternatives</h2>
+<h2 class="art-h2" id="4-limites-et-alternatives">4. Limites et alternatives</h2>
 <p class="art-p">Make et Zapier ont 3 limites importantes pour les hôtes LCD à connaître avant d'investir du temps.</p>
 <ul class="art-ul"><li>Sans API Airbnb officielle, tu dépends du parsing email : si Airbnb change ses templates, tes automations cassent</li><li>Le coût grimpe vite avec le volume (au-delà de 1 000 ops/mois sur Make ou 750 tâches/mois sur Zapier)</li><li>Si tu as besoin de logique business complexe (calcul tarifaire dynamique, gestion multi-biens), un PMS comme Hospitable est plus pertinent</li></ul>
 <p class="art-p">Alternative : Hospitable (anciennement Smartbnb) est un PMS qui inclut nativement de l'automation conditionnelle. Plus cher en mensuel mais zéro maintenance, et l'intégration Airbnb est officielle (via API channel partner).</p>
@@ -270,6 +270,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   </div>
 </div>
 <!-- APPCTA:END -->
+<!-- COLONNE:START --><aside class="art-side" aria-label="Autour de l'article"><div class="art-side-in"><div class="art-side-b" role="navigation" aria-label="Sommaire de l'article"><b>Dans cet article</b><ol><li><a href="#1-make-vs-zapier-quelle-plateforme-choisir">1. Make vs Zapier : quelle plateforme choisir</a></li><li><a href="#2-connecter-airbnb-a-ces-plateformes">2. Connecter Airbnb à ces plateformes</a></li><li><a href="#3-5-workflows-immediatement-utiles">3. 5 workflows immédiatement utiles</a></li><li><a href="#4-limites-et-alternatives">4. Limites et alternatives</a></li></ol></div><div class="art-side-b art-side-v"><b>Tes outils d'hôte</b><p>Contrats, calendrier, messages et formations, au même endroit.</p><a class="p" href="https://app.guidhote.fr/auth/register?utm_source=site&amp;utm_medium=blog&amp;utm_campaign=colonne">Créer mon compte gratuit</a><a href="/annuaires">Trouver un pro près de chez moi</a></div></div></aside><script>(function(){var l=[].slice.call(document.querySelectorAll('.art-side ol a')),t=l.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0;function m(){w=0;var k=0;t.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<160)k=i});l.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(m)},{passive:true});m()})()</script><!-- COLONNE:END -->
 </div>
 
 

@@ -66,5 +66,5 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 1
 - **Bilan du premier texte** : 115 pros contactés (16 au 18/12), 94 relances, 1 fiche revendiquée. Le texte installé en base datait du 14/12 à 16 h 39 : la phrase sur le retrait automatique, ajoutée au code le soir même, n'est **jamais partie** (il aurait fallu lancer `synchroniser_textes`). Toujours vérifier `outreach_steps` en base après avoir changé `playbook.ts`.
 - **Les fiches des 115 pros sont retirées comme prévu** du 30/12 au 01/01 (Jason : « ils se sont pas manifestés »). Ne pas les prolonger ni leur réécrire.
 - **Version A (directe) et B (personnelle)** : `revendicationTest` (`playbook.ts`), clés `revendication_<audience>_a` / `_b`, sans prix, retrait annoncé. `preparerEnvois` les donne une fois sur deux par métier (`sequenceDuTest`). Résultats par version dans Prospection, « Résultats, tous métiers ». Ne pas changer les textes pendant le test ; garder ensuite la meilleure.
-- **Villes** : Rouen, Metz, Caen, Dijon, Reims, Nancy, Pau, Clermont-Ferrand, Amiens, Brest.
+- **Villes** : Rouen, Metz, Caen, Dijon, Reims, Nancy, Pau, Clermont-Ferrand, Amiens, Brest (47 fiches visibles sur 226 contacts, 11 pros déjà dans un autre parcours).
 - Ne pas mettre l'app en ligne pendant `fiches_importer` : un appel qui échoue fait passer à la ville suivante.

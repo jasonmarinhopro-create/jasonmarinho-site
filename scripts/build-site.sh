@@ -31,6 +31,8 @@ node scripts/inject-font-loading.mjs
 node scripts/build-phosphor-subset.mjs
 # Pied de page écrit dans chaque page (liens lisibles sans JavaScript, 09/11/2026)
 node scripts/build-footer.mjs --inject
+# Articles : sommaire et raccourcis dans la colonne de droite (28/12/2026)
+node scripts/inject-article-colonne.mjs
 # Mise en page commune (/mise-en-page.css) sur toutes les pages, y compris celles
 # regénérées depuis le dernier passage (15/12/2026, docs/claude/design-site.md)
 node scripts/inject-mise-en-page.mjs

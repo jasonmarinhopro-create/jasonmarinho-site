@@ -116,3 +116,28 @@ body.pg :is(.hero,.art-hero,.t-hero) .lead{max-width:var(--pg-txt)}
 body.pg .cv-l{margin-left:0;margin-right:0}
 /* bloc « Repères du marché » des annuaires : déjà dans le cadre, pas de seconde marge (+40 px avant) */
 body.pg main.main .zs{padding-left:0;padding-right:0}
+
+/* 10. Articles : colonne de droite jusqu'au bord du menu (28/12/2026, Jason : « un grand écart sur
+   la partie droite »). Posée par scripts/inject-article-colonne.mjs ; téléphone et tablette inchangés. */
+.art-side{display:none}
+body.pg .art-body h2[id]{scroll-margin-top:100px}
+@media (min-width:1080px){
+  body.pg .art-body:has(>.art-side){position:relative}
+  body.pg .art-body:has(>.art-side)>:not(h1,.brd,nav,.art-side){max-width:min(var(--pg-txt),calc(100% - 380px))}
+  body.pg .art-body>.art-side{display:block;position:absolute;top:var(--pg-sec);bottom:var(--pg-sec);right:var(--pg-px);width:340px;max-width:340px;margin:0}
+  .art-side-in{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:14px}
+  .art-side-b{flex-shrink:0;background:#fff;border:var(--pg-line);border-radius:18px;padding:20px 22px}
+  .art-side-b>b{display:block;font-size:15px;font-weight:600;color:#0E1A14;margin-bottom:10px}
+  body.pg .art-side ol{list-style:none;margin:0;padding:0}
+  body.pg .art-side ol li{margin:0;padding:0;font-size:14px;line-height:1.4;max-width:none}
+  body.pg .art-side ol li::before{content:none}
+  body.pg .art-side ol a{display:block;padding:7px 0 7px 12px;border-left:2px solid rgba(0,76,63,.12);color:#46524B;text-decoration:none;border-bottom:0}
+  body.pg .art-side ol a:hover{color:#004C3F}
+  body.pg .art-side ol a[aria-current]{border-left-color:#F2BE3D;color:#004C3F;font-weight:600}
+  .art-side-v{background:#004C3F;border-color:#004C3F}
+  .art-side-v>b{color:#fff}
+  body.pg .art-side-v p{margin:0 0 14px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+  body.pg .art-side-v a{display:block;text-align:center;font-size:14px;font-weight:600;color:#fff;text-decoration:none;padding:11px 14px;border:1px solid rgba(255,255,255,.28);border-radius:12px}
+  body.pg .art-side-v a.p{background:#FFD56B;border-color:#FFD56B;color:#003329;margin-bottom:8px}
+}
+@media print{.art-side{display:none!important}}

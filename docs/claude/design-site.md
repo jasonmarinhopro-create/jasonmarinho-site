@@ -91,3 +91,7 @@ Jason (grand écran) : « il y a toujours un petit écart » entre le menu et le
 5. Vérifier à 1 920, 1 366 et 390 px : logo du menu et titre au même bord, pas de défilement de côté, rien de recouvert, pas de signe seul en début de ligne.
 
 **Écarts relevés le 15/12/2026** (bord gauche du h1 / du corps à 1 920 px, largeur du texte, fil d'Ariane sous le menu) : ménage, photographe, dépannage 458/458, 1 004, 72 (référence) ; guides devenir-hôte 410/470, 980-1 100, 18 (-16 sur téléphone) ; régions 458/450, 1 020, 72 ; accueil et formations obligatoires 380, 1 160, 64 ; services, partenaires, calculateurs 470, 980, sans fil ou 112 ; pour-qui, SOS hôte, qui suis-je 420, 1 080, 112 ; comparatifs 400/476, 1 120, 90 ; annuaires 450/479, 1 020 ; lexique 500/560, 920/800, 88 ; articles du blog 580/410, 760/640 ; pages légales 620, 680. Titres h1 de 42 à 64 px, h2 de 20 à 46 px selon la famille.
+
+## Articles de blog : colonne de droite (28/12/2026)
+
+Jason : « un grand écart sur la partie droite […] que ça fasse à peu près la taille du menu ». Le texte garde 760 px (lisibilité) ; la place restante, jusqu'au bord du menu, reçoit le sommaire (partie en cours surlignée) et deux raccourcis, qui suivent la lecture. `scripts/inject-article-colonne.mjs` (lancé au build, donc tout nouvel article l'a sans rien faire ; `--check`), style dans `mise-en-page.css` section 10. Masquée sous 1 080 px. Ne pas utiliser de balise `<nav>` dans un article : le style du menu s'y applique et la sort de la page.
