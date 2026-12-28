@@ -5,7 +5,8 @@
 // « À toi de jouer » (ce qui est bloqué, un bouton par ligne), « Avancent
 // toutes seules » (chaque demande avec son chemin et ce qui va se passer),
 // « Terminées ». Une demande bloquée monte en haut, une demande finie descend.
-// Le message de l'hôte n'est jamais affiché. Règles : lib/demandes/suite.ts.
+// Le message de l'hôte n'est jamais affiché ; son nom et ses coordonnées, dans
+// la fiche seulement (Jason, 28/12/2026). Règles : lib/demandes/suite.ts.
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { createPortal } from 'react-dom'
@@ -37,7 +38,7 @@ const PREMIERES = 5
 const pl = (n: number, un: string, x = `${un}s`) => `${n} ${n > 1 ? x : un}`
 const titre = (d: DemandeQG) => `${METIER[d.metier].label} à ${d.ville}`
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-const cherche = (l: DemandeQG[], q: string) => { const k = norm(q.trim()); return k ? l.filter(d => norm(`${titre(d)} ${d.email}`).includes(k)) : l }
+const cherche = (l: DemandeQG[], q: string) => { const k = norm(q.trim()); return k ? l.filter(d => norm(`${titre(d)} ${d.nom} ${d.email} ${d.telephone ?? ''}`).includes(k)) : l }
 
 function besoinTxt(d: DemandeQG): string {
   return [d.etablissement && d.etablissement !== 'lcd' ? etablissementLabel(d.etablissement) : null, d.logement, d.frequence, d.quand, d.budget ? `budget ${d.budget}` : null]
@@ -212,7 +213,7 @@ export default function QgView({ demandes: data, autres, boites, initialId }: {
 const lien: React.CSSProperties = { color: 'var(--text-2)', padding: '8px 0' }
 
 function Recherche({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return <label className="ac-ch"><MagnifyingGlass size={15} /><input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder="Ville, métier ou e-mail" aria-label="Chercher une demande" /></label>
+  return <label className="ac-ch"><MagnifyingGlass size={15} /><input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder="Ville, nom ou e-mail" aria-label="Chercher une demande" /></label>
 }
 
 function Ligne({ d, bloquee, onOpen }: { d: DemandeQG; bloquee?: boolean; onOpen: () => void }) {
@@ -227,6 +228,21 @@ function Ligne({ d, bloquee, onOpen }: { d: DemandeQG; bloquee?: boolean; onOpen
       <span className="q">{d.suite.texte.replace(/ ([?:])/g, '\u00a0$1')}</span>
       {bloquee && <span className="e"><span className="ac-b">Choisir un pro</span></span>}
     </button>
+  )
+}
+
+/** Une ligne de contact : la valeur en clair, copier, puis écrire ou appeler */
+function Coordonnee({ icone, valeur, href, action }: { icone: React.ReactNode; valeur: string; href: string; action: string }) {
+  const toast = useToast()
+  const [ok, setOk] = useState(false)
+  const copier = () => navigator.clipboard?.writeText(valeur).then(() => { setOk(true); setTimeout(() => setOk(false), 2000) }).catch(() => toast.error('Copie impossible : sélectionne le texte.'))
+  return (
+    <div className="ac-r">
+      <span className="ac-ic">{icone}</span>
+      <span className="x" style={{ minWidth: 0, overflowWrap: 'anywhere', userSelect: 'text' }}><b>{valeur}</b></span>
+      <button type="button" className="ac-b" onClick={copier} aria-label={`Copier ${valeur}`} title="Copier">{ok ? <Check size={16} weight="bold" /> : <Copy size={16} />}</button>
+      <a className="ac-b" href={href}>{action}</a>
+    </div>
   )
 }
 
@@ -310,6 +326,11 @@ function Fiche({ d, pros, suiteOk, onClose, onNote, onRegler, onRouvrir, onAtten
         <p className="ac-n">{besoinTxt(d)}</p>
         {d.autresVilles.length > 0 && <p className="ac-n" style={{ marginTop: 4 }}>Le même hôte cherche aussi à {d.autresVilles.join(', ')}.</p>}
 
+        <h3>{d.nom || 'L’hôte'}</h3>
+        <Coordonnee icone={<EnvelopeSimple size={17} />} valeur={d.email} href={`mailto:${d.email}?subject=${encodeURIComponent(`Ta demande à ${d.ville}`)}`} action="Écrire" />
+        {d.telephone && <Coordonnee icone={<Phone size={17} />} valeur={d.telephone} href={`tel:${d.telephone.replace(/[^\d+]/g, '')}`} action="Appeler" />}
+        {d.provenance && <p className="ac-n" style={{ marginTop: 8 }}>Venu de : {d.provenance}</p>}
+
         {!finie && montrePros && (
           <>
             <h3>{d.suite.zone === 'toi' ? 'À faire : choisir un pro' : 'Envoyer à un autre pro'}</h3>
@@ -341,13 +362,6 @@ function Fiche({ d, pros, suiteOk, onClose, onNote, onRegler, onRouvrir, onAtten
         <h3>Où ça en est</h3>
         <div className="ac-tl">{d.parcours.map((p, i) => <div key={i} className={p.attente ? 'w' : undefined}>{p.texte}{p.quand && <small>{p.quand}</small>}</div>)}</div>
         {!finie && !montrePros && <button type="button" className="ac-b" style={{ marginTop: 6 }} onClick={() => setOuvrirPros(true)}>Envoyer à un autre pro</button>}
-
-        <h3>L’hôte</h3>
-        <div className="ac-w">
-          <a className="ac-b" href={`mailto:${d.email}?subject=${encodeURIComponent(`Ta demande à ${d.ville}`)}`}><EnvelopeSimple size={16} /> Écrire</a>
-          {d.telephone && <a className="ac-b" href={`tel:${d.telephone.replace(/\s/g, '')}`}><Phone size={16} /> Appeler</a>}
-        </div>
-        {d.provenance && <p className="ac-n" style={{ marginTop: 8 }}>D’où il vient : {d.provenance}</p>}
 
         <h3>Ma note</h3>
         <textarea className="ac-post" value={note} onChange={e => setNote(e.target.value)} onBlur={garderNote} placeholder="Pour toi seul, enregistrée toute seule" aria-label="Ma note" />

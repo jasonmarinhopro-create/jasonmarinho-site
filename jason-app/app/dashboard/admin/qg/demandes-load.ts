@@ -14,7 +14,8 @@ import { COLONNES_SUITE, suiteQG, type DemandeSuite, type SuiteQG } from '@/lib/
 
 export interface EtapeQG { texte: string; quand: string; attente?: boolean }
 
-/** Ce qui part au navigateur : ni le message de l'hôte, ni son nom (règle du 23/12/2026) */
+/** Ce qui part au navigateur : jamais le message de l'hôte. Son nom et ses
+ *  coordonnées oui, dans la fiche seulement (demande de Jason, 28/12/2026) */
 export interface DemandeQG {
   id: string
   metier: DemandeMetier
@@ -26,6 +27,7 @@ export interface DemandeQG {
   budget: string | null
   sent_to: EnvoiPro[]
   recue: string
+  nom: string
   email: string
   telephone: string | null
   provenance: string
@@ -44,14 +46,14 @@ export interface DemandesQGData {
   error: string | null
 }
 
-const BASE_COLS = 'id, metier, ville, etablissement, logement, quand, frequence, budget, email, telephone, acquisition, groupe, admin_note'
+const BASE_COLS = 'id, metier, ville, etablissement, logement, quand, frequence, budget, nom, email, telephone, acquisition, groupe, admin_note'
 /** Avant la migration 247 */
 const SANS_247 = COLONNES_SUITE.split(', ').filter(c => !['relance_hote2_at', 'relance_pro_at', 'pro_reponse', 'pro_reponse_at', 'classee_at', 'admin_attente_at', 'rouverte_at'].includes(c)).join(', ')
 const PROS: Record<DemandeMetier, string> = { photographe: 'photographers', menage: 'cleaners', depannage: 'depannage_pros' }
 
 type Row = DemandeSuite & {
   id: string; metier: DemandeMetier; ville: string; etablissement: string | null; logement: string | null; quand: string | null; frequence: string | null
-  budget: string | null; email: string; telephone: string | null; acquisition: Acquisition | null; groupe: string | null; admin_note: string | null
+  budget: string | null; nom: string | null; email: string; telephone: string | null; acquisition: Acquisition | null; groupe: string | null; admin_note: string | null
 }
 
 const TZ = 'Europe/Paris'
@@ -113,7 +115,7 @@ export async function loadDemandesQG(now = new Date()): Promise<DemandesQGData> 
     else if (suite.issue !== 'trouve' && suite.issue !== 'plus_besoin') parcours.push({ texte: suite.texte, quand: leJour(new Date(suite.tri).toISOString()) })
     return {
       id: r.id, metier: r.metier, ville: r.ville, etablissement: r.etablissement, logement: r.logement, quand: r.quand, frequence: r.frequence, budget: r.budget,
-      sent_to: r.sent_to, recue: recueTxt(r.created_at, now), email: r.email, telephone: r.telephone, note: r.admin_note ?? '',
+      sent_to: r.sent_to, recue: recueTxt(r.created_at, now), nom: (r.nom ?? '').trim(), email: r.email, telephone: r.telephone, note: r.admin_note ?? '',
       provenance: prov.kind === 'inconnu' ? '' : prov.detail ? `${prov.label} · ${prov.detail}` : prov.label,
       suite, parcours, autresVilles: r.groupe ? rows.filter(x => x.id !== r.id && x.groupe === r.groupe).map(x => x.ville) : [],
     }
