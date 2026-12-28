@@ -26,7 +26,7 @@
 <link rel="manifest" href="/manifest.json?v=2026-06">
   <meta name="theme-color" content="#004C3F">
 
-  <link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
+  <link rel="stylesheet" href="/fonts/site-fonts.css?v=4e4cb4c62f">
 <!-- FONTLOAD:START -->
 <link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-300-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-italic-300-latin.woff2" crossorigin>
@@ -329,6 +329,20 @@
   </div>
 </section>
 
+<section class="rf" id="rf" hidden>
+  <style>.rf{background:#F7F8F4;padding:clamp(28px,4vw,48px) clamp(16px,5vw,48px) 0}.rf-in{max-width:1100px;margin:0 auto;background:#fff;border:1px solid #E3E8E0;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);overflow:hidden}.rf-t{padding:clamp(24px,3.4vw,40px)}.rf h2{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.5px;margin:0 0 12px;color:#0F1A0D}.rf h2 em{font-weight:300;color:#2E7A66}.rf p{font-size:16px;line-height:1.65;color:#4A5A47;margin:0}.rf-c{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.rf-c span{background:#F1F4EF;border-radius:99px;padding:7px 13px;font-size:14px;color:#0F1A0D}.rf-c b{font-weight:600;color:#004C3F}.rf-a{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.rf-b{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px;border-radius:12px;background:#FFD56B;color:#003329;font-weight:600;font-size:15.5px;text-decoration:none}.rf-l{color:#004C3F;font-size:15px;font-weight:500}.rf small{display:block;margin-top:14px;font-size:13px;color:#5C6B59}.rf-v{background:#003329;overflow:hidden;position:relative;min-height:300px}.rf-vi{position:absolute;inset:26px 26px 0}.rf-v img{width:100%;height:auto;display:block;border-radius:12px 12px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.4)}.rf-v span{display:block;font-size:12.5px;color:rgba(255,255,255,.75);margin-bottom:12px}@media(max-width:820px){.rf-in{grid-template-columns:minmax(0,1fr)}.rf-v{height:250px;min-height:0}.rf-b{width:100%;justify-content:center}}.rf-v img{border-radius:12px}[hidden]{display:none!important}</style>
+  <div class="rf-in">
+    <div class="rf-t">
+      <h2 id="rf-h"></h2>
+      <p id="rf-p"></p>
+      <div class="rf-c" id="rf-c"></div>
+      <div class="rf-a"><a class="rf-b" id="rf-b" href="https://app.guidhote.fr/refonte/commander?de=analyse">Refaire mon annonce <i class="ph-bold ph-arrow-right"></i></a><a class="rf-l" href="/services/refonte-annonce-airbnb">Voir un exemple complet</a></div>
+      <small id="rf-s"></small>
+    </div>
+    <div class="rf-v"><div class="rf-vi"><span>Exemple fictif</span><img src="/img/refonte/avant-apres.webp" alt="Une annonce avant et après refonte" width="794" height="840" loading="lazy"></div></div>
+  </div>
+</section>
+
 <section class="rd" id="rd" hidden>
   <div class="rd-in">
     <div>
@@ -405,7 +419,7 @@
     photos: { total: 9, paysage: 3, legendes: 0, pieces: ['Salon', 'Chambre 1'] },
     equipements: { presents: ['Wifi', 'Cuisine', 'Chauffage', 'Télévision', 'Équipements de base', 'Lave-linge'], absents: ['Détecteur de fumée'] },
     note: 4.62, avis: 3, sousNotes: { proprete: 4.3, exactitude: 4.7, arrivee: 4.8, communication: 5, emplacement: 4.9, qualitePrix: 4.6 },
-    superhote: false, coupDeCoeur: false, tauxReponse: 80, capacite: 4 };
+    superhote: false, coupDeCoeur: false, tauxReponse: 80, capacite: 2 };
 
   var vues = { idle: $('v-idle'), scan: $('v-scan'), res: $('v-res') }, courante = 'idle';
   function montrer(nom){
@@ -512,6 +526,28 @@
     setTimeout(function(){ [].forEach.call(document.querySelectorAll('.br u'), function(u){ u.style.width = u.getAttribute('data-w') + '%'; }); }, 60);
   }
 
+  // Refonte par Jason, proposée après la note : seulement si les ventes sont ouvertes
+  // (prix et places lus sur les commandes payées), jamais à une annonce déjà bien notée.
+  var offre = null, vu = null;
+  function refonte(){
+    var x = vu; $('rf').hidden = true;
+    if (!offre || !offre.ouvert || !x) return;
+    var perdus = x.r.sections.filter(function(s){ return s.id !== 'confiance' && s.max > s.score; });
+    var total = perdus.reduce(function(t, s){ return t + s.max - s.score; }, 0), flou = x.r.partiel, fin = !flou && (x.r.score >= 85 || total < 8);
+    $('rf-h').innerHTML = fin ? 'Garde ton argent, <em>ton annonce est déjà bonne</em>' : 'Pas le temps ? <em>Je le fais pour toi.</em>';
+    $('rf-p').textContent = fin ? 'Je refais des annonces Airbnb, mais la tienne n\'y gagnerait presque rien. Soigne plutôt tes avis et tes prix.'
+      : (flou ? '' : 'Ton annonce laisse ' + total + ' points dans ses textes, ses photos et ses équipements. ') + 'Je la refais, tu regardes le résultat, et je la mets en ligne pour toi si elle te plaît. Je la relis encore 30 jours après.';
+    $('rf-c').innerHTML = fin || flou ? '' : perdus.map(function(s){ var n = s.max - s.score; return '<span>' + esc(s.label) + ' <b>' + n + (n > 1 ? ' points' : ' point') + '</b></span>'; }).join('');
+    $('rf-b').hidden = fin; $('rf-s').hidden = fin;
+    if (!fin) {
+      $('rf-b').firstChild.nodeValue = 'Refaire mon annonce, ' + offre.prix + ' ';
+      $('rf-b').href = 'https://app.guidhote.fr/refonte/commander?de=analyse' + (x.lien ? '&lien=' + encodeURIComponent(x.lien) : '');
+      $('rf-s').textContent = 'Une seule fois, sans mot de passe à me donner.' + (offre.restantes > 0 ? ' ' + offre.restantes + (offre.restantes > 1 ? ' places' : ' place') + ' sur ' + offre.places + ' encore à ce prix, ' + offre.ensuite + ' ensuite.' : '');
+    }
+    $('rf').hidden = false;
+  }
+  fetch('https://app.guidhote.fr/api/public/refonte', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(o){ offre = o; refonte(); }).catch(function(){});
+
   function resultat(a){
     var r = A.analyser(a), max = 0;
     r.sections.forEach(function(s){ max += s.max; });
@@ -528,7 +564,7 @@
     $('rg-n').textContent = '0'; $('rg-s').style.strokeDashoffset = RING; $('rg-p').style.strokeDashoffset = RING; $('rg').classList.remove('win');
     detail(a, r);
     return montrer('res').then(function(){
-      $('az').classList.add('done'); $('rd').hidden = false; $('nx').hidden = false;
+      $('az').classList.add('done'); $('rd').hidden = false; $('nx').hidden = false; vu = { a: a, r: r, lien: a === EXEMPLE ? '' : ($('az-lien').value || '').trim() }; refonte();
       setTimeout(anneau, 80);
     });
   }
@@ -572,7 +608,7 @@
   });
   $('az-demo').addEventListener('click', function(){ lancer(function(){ return Promise.resolve(EXEMPLE); }); });
   $('rs-again').addEventListener('click', function(){
-    $('rd').hidden = true; $('nx').hidden = true; $('az').classList.remove('done'); $('az-lien').value = '';
+    $('rd').hidden = true; $('nx').hidden = true; $('rf').hidden = true; $('az').classList.remove('done'); $('az-lien').value = '';
     montrer('idle').then(function(){ window.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); $('az-lien').focus(); });
   });
 

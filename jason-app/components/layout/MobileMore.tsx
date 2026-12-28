@@ -12,7 +12,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   EnvelopeSimple, Signature, Users, ChatText, ShieldCheck, Newspaper, ListChecks, ChartBar, Calculator, Megaphone, Handshake,
-  UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, GraduationCap,
+  UserCircle, CreditCard, Question, PresentationChart, AddressBook, Receipt, ChartLineUp, MagicWand, GraduationCap,
   CaretDown, SlidersHorizontal, SignOut, DeviceMobile, Moon, SquaresFour, HouseSimple, UsersThree, Coins, PaperPlaneTilt, ShareNetwork, Heartbeat, Camera, Sparkle, Wrench, Briefcase, Star, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
 import { groupHasNews, type MoreIcon, type MoreItem, type MoreMenu } from '@/lib/nav/mobile-tabs'
@@ -29,7 +29,7 @@ const ICONS: Record<MoreIcon, Icon> = {
   compte: UserCircle, abonnement: CreditCard, aide: Question, stats: PresentationChart, clients: AddressBook,
   devis: Receipt, estimer: ChartLineUp, formations: GraduationCap,
   mails: EnvelopeSimple, hotes: UsersThree, pros: Briefcase, investisseurs: Coins, prospection: PaperPlaneTilt, social: ShareNetwork,
-  ventes: ChartLineUp, sante: Heartbeat, parrainage: Gift, avis: SealCheck,
+  ventes: ChartLineUp, refontes: MagicWand, sante: Heartbeat, parrainage: Gift, avis: SealCheck,
 }
 const SPACE_ICONS: Record<UserSpace['key'], Icon> = { host: HouseSimple, photographer: Camera, cleaner: Sparkle, depannage: Wrench, investor: Briefcase }
 

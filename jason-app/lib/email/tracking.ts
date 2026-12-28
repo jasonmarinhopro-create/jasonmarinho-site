@@ -13,6 +13,7 @@ export const EMAIL_CATEGORIES = {
   'contrat-hote': { label: 'Contrat signé (hôte)', audience: 'membres' },
   checkin: { label: 'Check-in rempli', audience: 'membres' },
   'entre-hotes': { label: 'Entre Hôtes', audience: 'membres' },
+  refonte: { label: 'Refonte d’annonce', audience: 'membres' },
   'demande-hote': { label: 'Trouver un pro (hôte)', audience: 'membres' },
   voyageur: { label: 'Contrats et caution (voyageur)', audience: 'voyageurs' },
   'demande-pro': { label: 'Demandes reçues (pro)', audience: 'pros' },

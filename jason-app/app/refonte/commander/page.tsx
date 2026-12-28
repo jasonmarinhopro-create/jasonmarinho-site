@@ -1,0 +1,20 @@
+// Commande d'une refonte d'annonce : lien, prénom, e-mail, accord, puis Stripe.
+import type { Metadata } from 'next'
+import { offreActuelle } from '@/lib/refonte/serveur'
+import { lireLien, PLACES } from '@/lib/refonte/regles'
+import Cadre from '../Cadre'
+import Commander from './Commander'
+
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'Refaire mon annonce · Guidhôte', robots: { index: false, follow: false } }
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ lien?: string; de?: string; annule?: string }> }) {
+  const [sp, o] = [await searchParams, await offreActuelle()]
+  return (
+    <Cadre etroit droite={<a href="https://guidhote.fr/services/refonte-annonce-airbnb">Voir l’offre</a>}>
+      {o.ouvert
+        ? <Commander prix={o.prix} restantes={o.tarif === 'lancement' ? o.restantes : null} places={PLACES} lien={lireLien(sp.lien) ?? ''} source={String(sp.de ?? '')} annule={sp.annule === '1'} />
+        : <section className="rf-c"><h1>Les commandes ne sont <em>pas ouvertes</em></h1><p className="rf-t">En attendant, note ton annonce gratuitement : tu sauras déjà quoi corriger en premier.</p><a className="rf-b" href="https://guidhote.fr/services/analyse-annonce-airbnb">Analyser mon annonce</a></section>}
+    </Cadre>
+  )
+}

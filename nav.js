@@ -10,8 +10,8 @@
    * pour éviter les icônes cassées (cas du footer qui mélange ph et ph-bold). */
   // URL écrites en entier : scripts/build-phosphor-subset.mjs y réécrit le
   // ?v= (hash du contenu) à chaque build.
-  [['phosphor-bold-subset','/fonts/phosphor-bold-subset.css?v=29999e9550'],
-   ['phosphor-regular-subset','/fonts/phosphor-regular-subset.css?v=868073a0d4']].forEach(function(s){
+  [['phosphor-bold-subset','/fonts/phosphor-bold-subset.css?v=2320dd690e'],
+   ['phosphor-regular-subset','/fonts/phosphor-regular-subset.css?v=2246c1000e']].forEach(function(s){
     if (!document.querySelector('link[href*="'+s[0]+'"]')) {
       var l = document.createElement('link');
       l.rel = 'stylesheet'; l.type = 'text/css';
@@ -600,6 +600,7 @@
               + '<div class="n-svc3-h"><i class="ph ph-calculator"></i>Chiffrer & investir</div>'
               + '<div class="n-svc3-cap">Simulateurs gratuits</div>'
               + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse d\'annonce Airbnb</a>'
+              + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refonte d\'annonce Airbnb</a>'
               + '<a href="/services/simulateurs/revenus-lcd"><i class="ph ph-trend-up"></i>Estimateur de revenus</a>'
               + '<a href="/services/simulateurs/prix-lcd"><i class="ph ph-tag"></i>Prix par nuit</a>'
               + '<a href="/services/simulateurs/rentabilite-location-courte-duree"><i class="ph ph-chart-line-up"></i>Rentabilité LCD</a>'
@@ -819,6 +820,7 @@
         + '<a href="/services" class="mob-sublink">Tous les services <i class="ph-bold ph-arrow-right"></i></a>'
         + '<span class="mob-stitle">Chiffrer & investir</span>'
         + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse d\'annonce Airbnb</a>'
+        + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refonte d\'annonce Airbnb</a>'
         + '<a href="/services/simulateurs/revenus-lcd"><i class="ph ph-trend-up"></i>Estimateur de revenus</a>'
         + '<a href="/services/simulateurs/prix-lcd"><i class="ph ph-tag"></i>Prix par nuit</a>'
         + '<a href="/services/simulateurs/rentabilite-location-courte-duree"><i class="ph ph-chart-line-up"></i>Rentabilité LCD</a>'

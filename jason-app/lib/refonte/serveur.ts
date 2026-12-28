@@ -1,0 +1,289 @@
+// Refonte d'annonce : commandes, paiement, réponses, envoi et suivi. Tout passe
+// par le service role, toujours filtré par l'id ou le jeton de la commande.
+import 'server-only'
+import { randomBytes } from 'crypto'
+import type Stripe from 'stripe'
+import { getServiceClient } from '@/lib/supabase/service'
+import { stripe } from '@/lib/stripe/client'
+import { sendEmail } from '@/lib/email/send'
+import { sendAdminEmail } from '@/lib/email/admin'
+import { logger } from '@/lib/logger'
+import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
+import { commandeEmail, enLigneEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
+import { blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
+
+const log = logger('refonte')
+const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').replace(/\/$/, '')
+export const BUCKET = 'refonte-photos'
+const COLS = 'id, numero, jeton, statut, tarif, prix_cents, lien, source, stripe_session_id, stripe_payment_intent, facture_num, paye_at, relance_at, reponses, photos, recu_at, brouillon, coches, mot, livre_at, feu_vert_at, en_ligne_at, point, point_at, retractation_at, rembourse_at, photos_supprimees_at, created_at, refontes_clients(prenom, nom_facture, email)'
+
+export interface Refonte {
+  id: string; numero: number; jeton: string; statut: Statut; tarif: Tarif; prix_cents: number; lien: string; source: string | null
+  stripe_session_id: string | null; stripe_payment_intent: string | null; facture_num: number | null; paye_at: string | null; relance_at: string | null
+  reponses: unknown; photos: unknown; recu_at: string | null; brouillon: unknown; coches: Record<string, unknown>; mot: string | null
+  livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; point: string | null; point_at: string | null; retractation_at: string | null; rembourse_at: string | null; photos_supprimees_at: string | null; created_at: string
+  client: { prenom: string; nom_facture: string | null; email: string }
+}
+export type Res = { ok: true } | { error: string }
+const RATE = { error: 'Ça n’a pas marché. Réessaie dans un instant ou écris à contact@guidhote.fr.' }
+const estJeton = (j: string) => /^[A-Za-z0-9_-]{32}$/.test(j)
+export const urlCommande = (jeton: string) => `${APP}/refonte/${jeton}`
+
+function ligne(d: unknown): Refonte | null {
+  if (!d) return null
+  const { refontes_clients: c, ...r } = d as Refonte & { refontes_clients: unknown }
+  const client = (Array.isArray(c) ? c[0] : c) as Refonte['client'] | undefined
+  return { ...r, client: client ?? { prenom: '', nom_facture: null, email: '' } }
+}
+async function un(col: 'id' | 'jeton', v: string): Promise<Refonte | null> {
+  const { data, error } = await getServiceClient().from('refontes').select(COLS).eq(col, v).maybeSingle()
+  if (error) throw new Error(error.message)
+  return ligne(data)
+}
+export const parJeton = async (j: string) => (estJeton(j) ? un('jeton', j) : null)
+export const parId = (id: string) => un('id', id)
+
+/** Ventes ouvertes ou non, places et prix du moment. Erreur : fermé, jamais un faux compteur. */
+export async function offreActuelle(): Promise<{ ouvert: boolean } & ReturnType<typeof offre>> {
+  const db = getServiceClient()
+  const [reg, nb] = await Promise.all([
+    db.from('refontes_reglages').select('ouvert').eq('id', true).maybeSingle(),
+    db.from('refontes').select('id', { count: 'exact', head: true }).eq('tarif', 'lancement').not('paye_at', 'is', null).neq('statut', 'remboursee'),
+  ])
+  if (reg.error || nb.error || nb.count === null) {
+    log.warn('offre illisible', { err: reg.error?.message ?? nb.error?.message })
+    return { ouvert: false, ...offre(10) }
+  }
+  return { ouvert: reg.data?.ouvert === true, ...offre(nb.count) }
+}
+
+export async function creerCommande(x: { lien: string; prenom: string; email: string; accord: boolean; prix: number; source: string }): Promise<{ url: string } | { error: string; prix?: number }> {
+  const lien = lireLien(x.lien), prenom = x.prenom.trim().slice(0, 60), email = x.email.trim().toLowerCase()
+  if (!lien) return { error: 'Colle le lien de ton annonce : il contient « /rooms/ » suivi d’un numéro.' }
+  if (!prenom) return { error: 'Écris ton prénom.' }
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email) || email.length > 160) return { error: 'Vérifie ton adresse e-mail.' }
+  if (!x.accord) return { error: 'Coche la case pour continuer.' }
+  const o = await offreActuelle()
+  if (!o.ouvert) return { error: 'Les commandes ne sont pas ouvertes pour le moment.' }
+  // Dernière place prise entre l'affichage et le clic : le client revoit le prix avant de payer
+  if (o.prix !== x.prix) return { error: `Le prix vient de changer : ${euros(o.prix)}. Vérifie, puis valide à nouveau.`, prix: o.prix }
+  const db = getServiceClient(), jeton = randomBytes(24).toString('base64url')
+  const { data, error } = await db.from('refontes').insert({ jeton, tarif: o.tarif, prix_cents: o.prix, lien, source: /^[a-z0-9-]{1,40}$/.test(x.source) ? x.source : null }).select('id').single()
+  if (error || !data) { log.error('commande non enregistrée', { err: error?.message }); return RATE }
+  const { error: e2 } = await db.from('refontes_clients').insert({ refonte_id: data.id, prenom, email })
+  if (e2) { log.error('client non enregistré', { err: e2.message }); return RATE }
+  try {
+    const metadata = { type: 'refonte', refonte_id: data.id as string }
+    const s = await stripe.checkout.sessions.create({
+      mode: 'payment', payment_method_types: ['card'], locale: 'fr', customer_email: email,
+      line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: o.prix, product_data: { name: 'Refonte d’annonce Airbnb', description: 'Une seule fois, pour une annonce. Point à 30 jours compris.' } } }],
+      success_url: `${urlCommande(jeton)}?paye=1`, cancel_url: `${APP}/refonte/commander?annule=1`,
+      metadata, payment_intent_data: { metadata, description: 'Refonte d’annonce Airbnb' },
+    }, { idempotencyKey: `refonte-${data.id}` })
+    if (!s.url) return RATE
+    await db.from('refontes').update({ stripe_session_id: s.id }).eq('id', data.id)
+    return { url: s.url }
+  } catch (e) {
+    log.error('page de paiement', { err: String((e as Error).message) })
+    return { error: 'Impossible d’ouvrir le paiement. Réessaie dans un instant.' }
+  }
+}
+
+/** Paiement confirmé par Stripe (webhook ou retour du client) : e-mails envoyés une seule fois */
+export async function confirmerPaiement(s: Stripe.Checkout.Session): Promise<void> {
+  const id = s.metadata?.refonte_id
+  if (s.metadata?.type !== 'refonte' || !id || s.payment_status !== 'paid') return
+  const pi = typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id ?? null
+  const { data: premier, error } = await getServiceClient().rpc('refonte_payee', { p_id: id, p_session: s.id, p_intent: pi, p_nom: s.customer_details?.name ?? null })
+  if (error) throw new Error(`refonte_payee : ${error.message}`)
+  if (!premier) return
+  const r = await parId(id)
+  if (!r?.paye_at) return
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...commandeEmail({ prenom: r.client.prenom, prix: r.prix_cents, numero: r.numero, annonce: r.lien, url: urlCommande(r.jeton), limite: limiteRetractation(r.paye_at) }) })
+  if (!env.ok) log.error('e-mail de commande non envoyé', { numero: r.numero, err: env.error })
+  await prevenir(r, 'Nouvelle refonte payée', `Refonte n° ${r.numero} payée ${euros(r.prix_cents)}. J’attends maintenant les réponses et les photos du client.${env.ok ? '' : '\n\nAttention : l’e-mail de confirmation n’est pas parti. Envoie-lui le lien de sa commande depuis l’admin.'}`)
+}
+/** Retour du client avant le webhook : on demande à Stripe */
+export async function verifierPaiement(r: Refonte): Promise<Refonte> {
+  if (r.statut !== 'attente_paiement' || !r.stripe_session_id) return r
+  try {
+    await confirmerPaiement(await stripe.checkout.sessions.retrieve(r.stripe_session_id))
+    return await parId(r.id) ?? r
+  } catch (e) { log.warn('paiement non vérifié', { err: String((e as Error).message) }); return r }
+}
+const prevenir = (r: Refonte, sujet: string, texte: string) => sendAdminEmail({ subject: `${sujet} (n° ${r.numero})`, text: `${texte}\n\n${APP}/dashboard/admin/refontes?n=${r.numero}` })
+
+// ─── Côté client ──────────────────────────────────────────────────────
+
+const attendClient = (r: Refonte | null): r is Refonte => !!r && r.statut === 'attend_client' && !r.retractation_at
+
+export async function preparerPhoto(jeton: string, type: string): Promise<{ chemin: string; token: string } | { error: string }> {
+  const r = await parJeton(jeton), ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[type]
+  if (!attendClient(r)) return { error: 'Tes réponses sont déjà envoyées.' }
+  if (!ext) return { error: 'Envoie des photos JPEG, PNG ou WebP.' }
+  const st = getServiceClient().storage.from(BUCKET)
+  const { data: deja } = await st.list(r.id, { limit: PHOTOS_MAX * 3 })
+  if ((deja?.length ?? 0) >= PHOTOS_MAX * 3) return { error: 'Trop de photos envoyées. Écris à contact@guidhote.fr.' }
+  const { data, error } = await st.createSignedUploadUrl(`${r.id}/${randomBytes(9).toString('base64url')}.${ext}`)
+  return error || !data ? RATE : { chemin: data.path, token: data.token }
+}
+
+export async function recevoirReponses(jeton: string, brut: unknown, photosBrutes: unknown): Promise<Res> {
+  const r = await parJeton(jeton)
+  if (!attendClient(r)) return { error: 'Tes réponses sont déjà envoyées.' }
+  const l = lireReponses(brut)
+  if (!l.ok) return { error: l.erreur }
+  const db = getServiceClient(), { data: fichiers, error: eList } = await db.storage.from(BUCKET).list(r.id, { limit: PHOTOS_MAX * 3 })
+  if (eList) return RATE
+  const connus = new Set((fichiers ?? []).map(f => `${r.id}/${f.name}`))
+  const photos = lirePhotos(photosBrutes).filter((p, i, t) => connus.has(p.chemin) && t.findIndex(q => q.chemin === p.chemin) === i)
+  if (photos.length < PHOTOS_MIN) return { error: `Envoie au moins ${PHOTOS_MIN} photos de ton annonce.` }
+  const recu = new Date().toISOString()
+  const { data, error } = await db.from('refontes').update({ reponses: l.r, photos, recu_at: recu, statut: 'a_preparer' }).eq('id', r.id).eq('statut', 'attend_client').select('id')
+  if (error || !data?.length) return RATE
+  // Photos retirées par le client avant l'envoi
+  const reste = [...connus].filter(c => !photos.some(p => p.chemin === c))
+  if (reste.length) await db.storage.from(BUCKET).remove(reste)
+  await prevenir(r, 'Réponses reçues', `Les réponses et ${photos.length} photos sont arrivées. À livrer au plus tard le ${jourLong(limiteLivraison(recu))}.`)
+  return { ok: true }
+}
+
+export const enRetard = (r: Refonte, now = new Date()) => !!r.recu_at && !r.livre_at && r.statut !== 'remboursee' && parisToday(now) > limiteLivraison(r.recu_at)
+
+export async function renoncer(jeton: string): Promise<Res> {
+  const r = await parJeton(jeton)
+  if (!r || r.retractation_at) return { error: 'Ta demande est déjà enregistrée.' }
+  if (!peutRenoncer(r) && !enRetard(r)) return { error: 'Le délai de 14 jours est passé. Écris à contact@guidhote.fr.' }
+  const quand = new Date()
+  const { data, error } = await getServiceClient().from('refontes').update({ retractation_at: quand.toISOString() }).eq('id', r.id).is('retractation_at', null).select('id')
+  if (error || !data?.length) return RATE
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...renonciationEmail({ prenom: r.client.prenom, numero: r.numero, prix: r.prix_cents, quand: quand.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' }) }) })
+  if (!env.ok) log.error('accusé de renonciation non envoyé', { numero: r.numero, err: env.error })
+  await prevenir(r, 'À rembourser', `Le client renonce à sa refonte. Rembourse ${euros(r.prix_cents)} depuis l’admin, avant le ${jourLong(addDaysIso(parisToday(quand), 14))}.`)
+  return { ok: true }
+}
+
+/** Adresses temporaires des photos, dans l'ordre de l'annonce ('' si supprimée) */
+export async function adressesPhotos(r: Refonte, secondes = 3600): Promise<string[]> {
+  const p = lirePhotos(r.photos)
+  if (!p.length || r.photos_supprimees_at) return p.map(() => '')
+  const { data } = await getServiceClient().storage.from(BUCKET).createSignedUrls(p.map(x => x.chemin), secondes)
+  return p.map((_, i) => data?.[i]?.signedUrl ?? '')
+}
+
+// ─── Côté Jason (rôle admin vérifié par les actions) ──────────────────
+
+export async function toutes(): Promise<Refonte[]> {
+  const { data, error } = await getServiceClient().from('refontes').select(COLS).neq('statut', 'attente_paiement').order('numero', { ascending: false }).limit(300)
+  if (error) throw new Error(error.message)
+  return (data ?? []).map(d => ligne(d)!)
+}
+export async function enregistrer(id: string, x: { brouillon: unknown; coches: Record<string, boolean>; mot: string }): Promise<Res> {
+  const r = await parId(id)
+  if (!r || !['a_relire', 'livree'].includes(r.statut)) return { error: 'Cette commande ne se modifie pas.' }
+  const l = lireBrouillon(x.brouillon, lirePhotos(r.photos).length)
+  if (!l) return RATE
+  // Déjà livrée : le client voit la page tout de suite, une version incomplète ne passe pas
+  if (r.statut === 'livree') { const b = blocages(l.erreurs, x.coches, x.mot); if (b.length) return { error: b.join(' · ') } }
+  const { error } = await getServiceClient().from('refontes').update({ brouillon: l.b, coches: x.coches, mot: x.mot.trim().slice(0, 1500) }).eq('id', id)
+  return error ? RATE : { ok: true }
+}
+export async function livrer(id: string): Promise<Res> {
+  const r = await parId(id)
+  if (!r || r.statut !== 'a_relire' || r.retractation_at) return { error: 'Cette commande n’est pas à envoyer.' }
+  const l = lireBrouillon(r.brouillon, lirePhotos(r.photos).length)
+  const b = l ? blocages(l.erreurs, r.coches, r.mot) : ['Le brouillon']
+  if (b.length) return { error: `Il reste : ${b.join(' · ')}` }
+  const db = getServiceClient()
+  const { data, error } = await db.from('refontes').update({ statut: 'livree', livre_at: new Date().toISOString() }).eq('id', id).eq('statut', 'a_relire').select('id')
+  if (error || !data?.length) return RATE
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...livraisonEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), mot: r.mot ?? '' }) })
+  if (!env.ok) {
+    await db.from('refontes').update({ statut: 'a_relire', livre_at: null }).eq('id', id)
+    return { error: 'L’e-mail n’est pas parti, rien n’est livré. Réessaie dans un instant.' }
+  }
+  return { ok: true }
+}
+/** Le client a vu son rapport et demande à Jason de tout mettre en ligne en co-hôte */
+export async function donnerFeuVert(jeton: string): Promise<Res> {
+  const r = await parJeton(jeton)
+  if (!r || r.statut !== 'livree' || r.retractation_at) return { error: 'Cette commande n’est pas encore livrée.' }
+  if (r.feu_vert_at) return { ok: true }
+  const { data, error } = await getServiceClient().from('refontes').update({ feu_vert_at: new Date().toISOString() }).eq('id', r.id).is('feu_vert_at', null).select('id')
+  if (error || !data?.length) return RATE
+  await prevenir(r, 'À mettre en ligne', 'Le client valide sa refonte et t’invite comme co-hôte. Accepte l’invitation sur Airbnb, mets les textes en ligne, puis coche « C’est en ligne » dans l’admin et retire ton accès.')
+  return { ok: true }
+}
+export async function mettreEnLigne(id: string): Promise<Res> {
+  const r = await parId(id)
+  if (!r || r.statut !== 'livree' || !r.feu_vert_at || r.en_ligne_at || r.retractation_at) return { error: 'Cette commande n’est pas à mettre en ligne.' }
+  const db = getServiceClient()
+  const { data, error } = await db.from('refontes').update({ en_ligne_at: new Date().toISOString() }).eq('id', id).is('en_ligne_at', null).select('id')
+  if (error || !data?.length) return RATE
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...enLigneEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), annonce: r.lien }) })
+  if (!env.ok) { await db.from('refontes').update({ en_ligne_at: null }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
+  return { ok: true }
+}
+export async function envoyerPoint(id: string, texte: string): Promise<Res> {
+  const r = await parId(id), point = texte.trim().slice(0, 3000)
+  if (!r || r.statut !== 'livree' || r.point_at || r.retractation_at) return { error: 'Le point est déjà parti ou la commande n’est pas livrée.' }
+  if (point.length < 30) return { error: 'Écris au moins une phrase.' }
+  const db = getServiceClient()
+  const { data, error } = await db.from('refontes').update({ point, point_at: new Date().toISOString() }).eq('id', id).is('point_at', null).select('id')
+  if (error || !data?.length) return RATE
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...pointEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), point }) })
+  if (!env.ok) { await db.from('refontes').update({ point_at: null }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
+  return { ok: true }
+}
+export async function rembourser(id: string): Promise<Res> {
+  const r = await parId(id)
+  if (!r?.stripe_payment_intent || r.statut === 'remboursee') return { error: 'Rien à rembourser sur cette commande.' }
+  try { await stripe.refunds.create({ payment_intent: r.stripe_payment_intent, metadata: { type: 'refonte', refonte_id: r.id } }, { idempotencyKey: `refonte-remb-${r.id}` }) } catch (e) {
+    if ((e as { code?: string }).code !== 'charge_already_refunded') { log.error('remboursement', { err: String((e as Error).message) }); return { error: 'Stripe a refusé le remboursement. Regarde le solde de ton compte Stripe.' } }
+  }
+  return marquerRemboursee(r)
+}
+async function marquerRemboursee(r: Refonte): Promise<Res> {
+  const { data, error } = await getServiceClient().from('refontes').update({ statut: 'remboursee', rembourse_at: new Date().toISOString() }).eq('id', r.id).neq('statut', 'remboursee').select('id')
+  if (error) return { error: 'Remboursé chez Stripe, mais pas noté ici. Clique à nouveau : le client ne sera pas remboursé deux fois.' }
+  if (data?.length) await sendEmail({ to: r.client.email, categorie: 'refonte', ...remboursementEmail({ prenom: r.client.prenom, numero: r.numero, prix: r.prix_cents }) })
+  return { ok: true }
+}
+/** Remboursement total fait directement dans Stripe */
+export async function remboursementStripe(c: Stripe.Charge): Promise<void> {
+  if (c.metadata?.type !== 'refonte' || !c.metadata.refonte_id || !c.refunded) return
+  const r = await parId(c.metadata.refonte_id)
+  if (r) await marquerRemboursee(r)
+}
+export async function ouvrir(ouvert: boolean): Promise<Res> {
+  const { error } = await getServiceClient().from('refontes_reglages').upsert({ id: true, ouvert, updated_at: new Date().toISOString() })
+  return error ? RATE : { ok: true }
+}
+
+// ─── Une fois par jour (cron notifications-engine) ────────────────────
+
+export async function tachesRefontes(now = new Date()): Promise<{ relances: number; purges: number }> {
+  const db = getServiceClient(), jour = parisToday(now), out = { relances: 0, purges: 0 }
+  // Paiements abandonnés : adresse et commande effacées après 7 jours
+  await db.from('refontes').delete().eq('statut', 'attente_paiement').lt('created_at', new Date(now.getTime() - 7 * 86400_000).toISOString())
+  for (const r of await toutes()) {
+    if (r.livre_at || r.rembourse_at) {
+      const fin = parisToday(new Date(r.livre_at ?? r.rembourse_at!))
+      if (!r.photos_supprimees_at && jour > addDaysIso(fin, CONSERVATION_JOURS)) {
+        const { data: f, error: e1 } = await db.storage.from(BUCKET).list(r.id, { limit: 500 })
+        const { error } = e1 || !f?.length ? { error: e1 } : await db.storage.from(BUCKET).remove(f.map(x => `${r.id}/${x.name}`))
+        if (!error) { await db.from('refontes').update({ photos_supprimees_at: now.toISOString() }).eq('id', r.id); out.purges++ }
+      }
+    }
+    if (r.statut === 'remboursee') continue
+    if (r.retractation_at) { if (jour >= addDaysIso(parisToday(new Date(r.retractation_at)), 3)) await prevenir(r, 'Toujours à rembourser', `Le client attend ${euros(r.prix_cents)}.`); continue }
+    if (r.statut === 'attend_client' && r.paye_at && !r.relance_at && jour >= addDaysIso(parisToday(new Date(r.paye_at)), 3)) {
+      const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...relanceEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton) }) })
+      if (env.ok) { await db.from('refontes').update({ relance_at: now.toISOString() }).eq('id', r.id); out.relances++ }
+    }
+    if (r.recu_at && !r.livre_at && jour >= addDaysIso(limiteLivraison(r.recu_at), -1)) await prevenir(r, 'Refonte à livrer', `À livrer au plus tard le ${jourLong(limiteLivraison(r.recu_at))}. Après, le client peut demander son remboursement.`)
+    if (r.feu_vert_at && !r.en_ligne_at && jour === addDaysIso(parisToday(new Date(r.feu_vert_at)), 2)) await prevenir(r, 'Toujours à mettre en ligne', 'Le client attend. Pas d’invitation reçue ? Écris-lui.')
+    if (r.livre_at && !r.point_at && jour === jourDuPoint(r.livre_at)) await prevenir(r, 'Point à 30 jours à écrire', `Relis l’annonce en ligne, puis écris-lui ce que tu ajusterais : ${r.lien}`)
+  }
+  return out
+}

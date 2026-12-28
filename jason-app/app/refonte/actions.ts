@@ -1,0 +1,36 @@
+'use server'
+// Actions publiques de la refonte : la commande est retrouvée par son jeton secret (32 caractères), vérifié côté serveur.
+import { headers } from 'next/headers'
+import { revalidatePath } from 'next/cache'
+import { getClientIp, rateLimit } from '@/lib/security/rate-limit'
+import * as S from '@/lib/refonte/serveur'
+
+const TROP = { error: 'Trop d’essais. Attends quelques minutes puis réessaie.' }
+async function passe(nom: string, max: number) { return (await rateLimit(`refonte-${nom}`, getClientIp({ headers: await headers() }), max, 10 * 60_000)).allowed }
+
+export async function commander(x: Parameters<typeof S.creerCommande>[0]) {
+  if (!(await passe('commande', 8))) return TROP
+  return S.creerCommande({ lien: String(x.lien ?? ''), prenom: String(x.prenom ?? ''), email: String(x.email ?? ''), accord: x.accord === true, prix: Number(x.prix), source: String(x.source ?? '') })
+}
+export async function demanderPhoto(jeton: string, type: string) {
+  if (!(await passe('photo', 150))) return TROP
+  return S.preparerPhoto(String(jeton), String(type))
+}
+export async function envoyerReponses(jeton: string, reponses: unknown, photos: unknown) {
+  if (!(await passe('reponses', 20))) return TROP
+  const r = await S.recevoirReponses(String(jeton), reponses, photos)
+  if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
+  return r
+}
+export async function feuVert(jeton: string) {
+  if (!(await passe('feu-vert', 10))) return TROP
+  const r = await S.donnerFeuVert(String(jeton))
+  if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
+  return r
+}
+export async function demanderRemboursement(jeton: string) {
+  if (!(await passe('renoncer', 10))) return TROP
+  const r = await S.renoncer(String(jeton))
+  if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
+  return r
+}

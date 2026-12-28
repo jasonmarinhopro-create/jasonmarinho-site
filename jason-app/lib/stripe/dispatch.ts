@@ -13,6 +13,7 @@ import { proFromMetadata, METIERS } from '@/lib/pros/metiers'
 import { stripe } from '@/lib/stripe/client'
 import { annulerSiDoublon } from '@/lib/pros/doublons'
 import { sendAdminEmail } from '@/lib/email/admin'
+import { confirmerPaiement, remboursementStripe } from '@/lib/refonte/serveur'
 
 const log = logger('lib/stripe/dispatch')
 
@@ -100,6 +101,8 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
   switch (event.type) {
     case 'checkout.session.completed': {
       const session = event.data.object as Stripe.Checkout.Session
+      // Refonte d'annonce : payée sur le compte de Jason, jamais sur un compte connecté
+      if (session.metadata?.type === 'refonte') { if (!event.account) await confirmerPaiement(session); break }
       const contractId = session.metadata?.contract_id
       if (!contractId || session.payment_status !== 'paid') break
 
@@ -136,6 +139,11 @@ export async function dispatchStripeEvent(event: Stripe.Event, db: SupabaseClien
         // Notif email hôte : caution bloquée
         await notifyHostPayment(db, contractId, 'caution')
       }
+      break
+    }
+
+    case 'charge.refunded': {
+      if (!event.account) await remboursementStripe(event.data.object as Stripe.Charge)
       break
     }
 

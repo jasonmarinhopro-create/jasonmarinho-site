@@ -11,6 +11,7 @@ import { telephoneDuMatin } from '@/lib/notifications/auto'
 import { syncStaleFeeds } from '@/lib/ical/background'
 import { sendDepositOpenEmails } from '@/lib/contracts/deposit-reminders'
 import { purgeOldMenagePhotos } from '@/lib/menage/photo-retention'
+import { tachesRefontes } from '@/lib/refonte/serveur'
 import { purgeOldProContacts } from '@/lib/pros/contacts-retention'
 import { traiterDemandes } from '@/lib/demandes/send'
 import { syncPendingLoyers } from '@/lib/stripe/loyer-payment'
@@ -88,6 +89,10 @@ export async function GET(req: Request) {
   try {
     menagePhotosPurged = await purgeOldMenagePhotos(supabase)
   } catch (e) { console.warn('[cron] menage photos purge failed', e) }
+
+  // Refontes d'annonce : relance, délais à tenir, photos supprimées après 90 jours
+  let refontes = { relances: 0, purges: 0 }
+  try { refontes = await tachesRefontes() } catch (e) { console.warn('[cron] refontes', (e as Error).message) }
 
   // Demandes reçues par les pros de l'annuaire : supprimées 3 ans après
   // (politique de confidentialité, lib/pros/contacts-retention.ts).
@@ -169,6 +174,7 @@ export async function GET(req: Request) {
     usersProcessed,
     notificationsCreated: totalCreated,
     expiredPurged: purged,
+    refontes,
     telephone,
     unansweredQuestions: unanswered,
     depositEmails,

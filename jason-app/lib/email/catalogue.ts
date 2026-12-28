@@ -15,6 +15,7 @@ import { adminTextToHtml } from './admin'
 import { buildEmail, emailBtn, emailCitation, emailEtapes, emailInfoBlock, emailP, escHtml } from './template'
 import { buildProMonthlyEmail, buildMonthlyRecapEmail, previousMonth } from '@/lib/visibility/pro-monthly'
 import { proEmail, hoteEmail, hoteManuelEmail, adminEmail } from '@/lib/demandes/emails'
+import { commandeEmail, enLigneEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from '@/lib/refonte/emails'
 import { inscriptionEmail } from '@/lib/auth/nouveau-membre'
 
 export interface CatalogueItem { id: string; group: string; to: string; when: string; render: () => { subject: string; html: string } }
@@ -30,6 +31,17 @@ export function emailCatalogue(): CatalogueItem[] {
   const pros = [{ nom: 'Studio Lumière', ville: 'Annecy', url: 'https://guidhote.fr/annuaires/photographes/studio-lumiere' }, { nom: 'Léa Martin Photo', ville: 'Annecy-le-Vieux', url: 'https://guidhote.fr' }]
   const payments = { payUrl: 'https://app.guidhote.fr/pay', loyer: '640,00', depositUrl: null, caution: '400,00', depositLater: '18 décembre' }
   const vir = { iban: 'FR76 3000 6000 0112 3456 7890 189', bic: 'AGRIFRPP', beneficiaire: 'Sophie Bernard', montant: '640,00', reference: '12 rue des Alpes' }
+
+  // Refonte d'annonce
+  const ref = { prenom: 'Camille', numero: 3, prix: 2998, url: 'https://app.guidhote.fr/refonte/exemple' }
+  const G = 'Refonte d’annonce'
+  add(G, 'refonte-commande', 'Client', 'Paiement confirmé', () => commandeEmail({ ...ref, annonce: 'https://www.airbnb.fr/rooms/12345678', limite: '2027-01-11' }))
+  add(G, 'refonte-relance', 'Client', '3 jours après, sans réponses ni photos', () => relanceEmail(ref))
+  add(G, 'refonte-livraison', 'Client', 'Tu envoies le rapport', () => livraisonEmail({ ...ref, mot: 'Ta plus belle pièce arrivait en septième. C’est le changement que je ferais avant tous les autres.' }))
+  add(G, 'refonte-en-ligne', 'Client', 'Tu as mis son annonce en ligne', () => enLigneEmail({ ...ref, annonce: 'https://www.airbnb.fr/rooms/12345678' }))
+  add(G, 'refonte-point', 'Client', 'Tu envoies le point à 30 jours', () => pointEmail({ ...ref, point: 'Le titre et la couverture sont en place. J’ajouterais une photo de la rue, et la légende de la cuisine peut citer le four.' }))
+  add(G, 'refonte-renonciation', 'Client', 'Il clique « Renoncer au contrat ici »', () => renonciationEmail({ ...ref, quand: '4 janvier 2027 à 10:12' }))
+  add(G, 'refonte-remboursement', 'Client', 'Tu rembourses', () => remboursementEmail(ref))
 
   // Membres
   add('Hôtes et membres', 'confirmation', 'Nouveau membre', 'À l’inscription', () => confirmationEmail({ fullName: 'Thomas Petit', link: 'https://app.guidhote.fr/auth/confirmer', isInvestor: false, renvoi: false }), 'refait')
@@ -94,6 +106,7 @@ export const PARCOURS: Array<{ public: 'hote' | 'voyageur' | 'pro' | 'toi'; labe
       { etape: 'Arrivée', ids: ['confirmation', 'compte-admin', 'driing'] },
       { etape: 'Trouver un pro', ids: ['demande-partie', 'demande-sans-pro', 'demande-manuel'] },
       { etape: 'Réservation en direct', ids: ['signe-hote', 'loyer', 'caution-bloquee', 'checkin'] },
+      { etape: 'Refonte d’annonce', ids: ['refonte-commande', 'refonte-relance', 'refonte-livraison', 'refonte-en-ligne', 'refonte-point', 'refonte-renonciation', 'refonte-remboursement'] },
       { etape: 'Au fil du temps', ids: ['entre-hotes', 'reset'] },
     ],
   },

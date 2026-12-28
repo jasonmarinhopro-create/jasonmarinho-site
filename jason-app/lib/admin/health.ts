@@ -97,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261228_255_refontes.sql', what: 'Refonte d’annonce : commandes, photos et relecture', table: 'refontes', column: 'jeton' },
   { file: '20261228_254_notifications_reglages.sql', what: 'Notifications : réglages du téléphone, envois automatiques et relances', table: 'notification_reglages', column: 'auto_arrivee' },
   { file: '20261227_251_factures_auto.sql', what: 'Ventes : factures relevées dans Gmail et converties en euros', table: 'admin_factures_mails', column: 'message_id' },
   { file: '20261227_250_admin_conseils.sql', what: 'Trafic & SEO : « C’est fait » sur les conseils', table: 'admin_conseils', column: 'regle_semaine' },

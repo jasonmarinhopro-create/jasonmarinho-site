@@ -15,7 +15,7 @@ import {
   FacebookLogo, CaretDown, ChartBar, CalendarBlank, Heart,
   ChatsCircle, Calculator, Camera, Sparkle, Tray, AddressBook,
   CaretDoubleLeft, SidebarSimple, UserCircle, CreditCard, Question, ArrowUpRight, Star,
-  ChartLineUp, Compass, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
+  ChartLineUp, MagicWand, Compass, Briefcase, ShareNetwork, PaperPlaneTilt, LinkSimple, MagnifyingGlass, CalendarCheck, Signature, Megaphone,
   Broom, Wrench, Check, Plus, ChatText, ArrowLeft, Receipt, Binoculars, PresentationChart,
   Handshake, Moon, Sun, Gift, SealCheck,
 } from '@phosphor-icons/react/dist/ssr'
@@ -166,6 +166,7 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
       { href: '/dashboard/admin/sante',       label: 'État de santé',   Icon: Heartbeat },
       // Ventes : objectifs (Supabase / Vercel Pro), entonnoirs, membres à réveiller
       { href: '/dashboard/admin/ventes',      label: 'Ventes',          Icon: ChartLineUp },
+      { href: '/dashboard/admin/refontes',    label: 'Refontes d’annonces', Icon: MagicWand },
     ],
   },
   {

@@ -169,7 +169,7 @@ export function activeTab(nav: MobileNav, pathname: string): number {
 // ── Menu « Plus » (01/12/2026, maquette validée par Jason : fenêtre compacte
 // collée à la barre, au lieu de la page plein écran du 29/11) : les pages
 // principales visibles, le reste dans deux groupes repliés (autres pages, compte).
-export type MoreIcon = 'mails' | 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
+export type MoreIcon = 'refontes' | 'mails' | 'hotes' | 'pros' | 'investisseurs' | 'prospection' | 'social' | 'ventes' | 'sante' | 'contrat' | 'voyageurs' | 'messages' | 'securite' | 'actus' | 'reservations' | 'finances' | 'outils'
   | 'trouver' | 'partenaires' | 'compte' | 'abonnement' | 'aide' | 'stats' | 'clients' | 'devis' | 'estimer' | 'formations' | 'parrainage' | 'avis'
 export interface MoreItem { href: string; label: string; icon: MoreIcon; count?: number; dot?: boolean }
 export interface MoreMenu {
@@ -201,6 +201,7 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
         { href: '/dashboard/admin/prospection', label: 'Prospection', icon: 'prospection' },
         { href: '/dashboard/admin/social', label: 'Réseaux sociaux', icon: 'social' },
         { href: '/dashboard/admin/ventes', label: 'Ventes', icon: 'ventes' },
+        { href: '/dashboard/admin/refontes', label: 'Refontes d’annonces', icon: 'refontes' },
         { href: '/dashboard/admin/sante', label: 'État de santé', icon: 'sante' },
       ],
       others: {
