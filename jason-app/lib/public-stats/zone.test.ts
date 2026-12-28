@@ -11,7 +11,7 @@ describe('/chiffres : zone d’une saisie sans page', () => {
   it('commune sans page : les villes de son département', () => {
     const z = zoneDeRecherche('Pessac', cities)!
     expect(z).toMatchObject({ via: 'commune', departementNom: 'Gironde', portee: 'departement', pros: 4 })
-    expect(z.villes.map(v => v.slug)).toEqual(['bordeaux', 'arcachon'])
+    expect(z.villes.map(v => v.slug)).toEqual(['bordeaux', 'arcachon', 'lacanau'])
   })
 
   it('département sans ville du site : les villes de la région', () => {
