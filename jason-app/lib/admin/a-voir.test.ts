@@ -61,6 +61,7 @@ describe('liste à voir', () => {
     expect(bonjour('paul Ribière')).toBe('Bonjour Paul,')
     expect(bonjour('azurnet')).toBe('Bonjour,')
     for (const g of ['une_fois', 'revenu', 'arrete', 'jamais'] as const) expect(messageGroupe(g, 'Paul Ribière')?.message).not.toMatch(/—/)
+    for (const g of ['une_fois', 'revenu', 'arrete', 'jamais'] as const) expect(messageGroupe(g, null)?.objet).toMatch(/^Guidhôte - \S/)
     expect(messageGroupe('utilise', null)).toBeNull()
   })
 })

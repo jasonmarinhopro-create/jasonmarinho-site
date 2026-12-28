@@ -66,6 +66,10 @@ export interface HoteFaits {
   blocage: { step: string; message: string } | null
 }
 
+/** Objet des e-mails aux hôtes : « Guidhôte - Relier ton calendrier » (Jason, 28/12/2026), pour qu'ils voient tout de suite qui écrit. */
+export const OBJET_HOTE = 'Guidhôte - '
+export const objetHote = (sujet: string) => `${OBJET_HOTE}${sujet}`
+
 /** Où l'hôte s'est arrêté. null quand ses logements n'ont pas pu être lus. */
 export function groupeHote(h: Pick<HoteFaits, 'creeLe' | 'vuLe' | 'logement'>, now: Date): GroupeHote | null {
   if (h.logement === undefined) return null
@@ -83,32 +87,32 @@ export function aVoirHote(h: HoteFaits, now: Date): AVoir | null {
   const vu = depuis(h.vuLe, now)
   if (IMPAYE.includes(h.statutStripe ?? '')) return {
     ...base, raison: 'bloque', etiquette: 'Bloqué', texte: 'Son dernier paiement n’est pas passé',
-    objet: 'Ton paiement Guidhôte n’est pas passé',
+    objet: objetHote('Ton paiement n’est pas passé'),
     message: lettre(h.nom, 'Ton dernier paiement Guidhôte n’est pas passé. Tu peux changer de carte depuis Mon compte, dans l’app.\n\nSi quelque chose coince, réponds-moi ici et je regarde avec toi.'),
   }
   if (h.finLe) return {
     ...base, raison: 'depart', etiquette: 'Va partir', texte: `Son abonnement s’arrête le ${dateCourte(h.finLe)}`,
-    objet: 'Ton abonnement Guidhôte',
+    objet: objetHote('Ton abonnement'),
     message: lettre(h.nom, `J’ai vu que ton abonnement s’arrête le ${dateCourte(h.finLe)}. Qu’est-ce qui t’a manqué ? Une réponse en une ligne m’aide à améliorer l’app.`),
   }
   if (h.blocage && h.blocage.step === 'calendrier' && /échoue/.test(h.blocage.message)) return {
     ...base, raison: 'bloque', etiquette: 'Bloqué', texte: 'Un de ses calendriers ne se met plus à jour',
-    objet: 'Ton calendrier ne se met plus à jour',
+    objet: objetHote('Ton calendrier ne se met plus à jour'),
     message: lettre(h.nom, 'Un de tes calendriers ne se met plus à jour dans Guidhôte. Le plus souvent, le lien a changé sur la plateforme : il suffit de le copier de nouveau et de le remplacer dans l’app.\n\nSi tu veux, réponds-moi ici et on le fait ensemble.'),
   }
   if (h.standard && (vu === null || vu > 21)) return {
     ...base, raison: 'depart', etiquette: 'Peut partir', texte: vu === null ? 'Paie un abonnement, jamais venu dans l’app' : `Paie un abonnement, plus vu depuis ${vu} jours`,
-    objet: 'Tout va bien avec Guidhôte ?',
+    objet: objetHote('Est-ce que tout va bien ?'),
     message: lettre(h.nom, 'Tu as un abonnement Guidhôte et je n’ai pas vu de visite de ta part depuis un moment. Est-ce qu’il te manque quelque chose, ou est-ce que je peux t’aider à mettre en place un point précis ?'),
   }
   if (h.logement === false && cree >= 2 && cree <= 30) return {
     ...base, raison: 'nouveau', etiquette: 'Nouveau', texte: `Inscription ${ilya(cree)}, pas encore de logement`,
-    objet: 'Tes premiers pas sur Guidhôte',
+    objet: objetHote('Tes premiers pas'),
     message: lettre(h.nom, 'Merci d’avoir créé ton compte Guidhôte. Pour que l’app te serve vraiment, la première étape est d’ajouter ton logement, dans Mes logements.\n\nEst-ce que quelque chose t’a arrêté ? Réponds-moi ici, je lis tout.'),
   }
   if (h.logement && h.blocage?.step === 'calendrier' && vu !== null && vu <= 30) return {
     ...base, raison: 'bloque', etiquette: 'Bloqué', texte: 'Un logement, mais aucun calendrier relié',
-    objet: 'Relier ton calendrier',
+    objet: objetHote('Relier ton calendrier'),
     message: lettre(h.nom, 'Ton logement est bien dans Guidhôte. Il reste à relier ton calendrier Airbnb ou Booking pour que tes réservations arrivent toutes seules.\n\nSi tu ne trouves pas le lien à copier, réponds-moi ici et je t’explique.'),
   }
   return null
@@ -117,10 +121,10 @@ export function aVoirHote(h: HoteFaits, now: Date): AVoir | null {
 /** Message proposé pour tout un groupe, une personne à la fois */
 export function messageGroupe(g: GroupeHote, nom: string | null): { phrase: string; objet: string; message: string } | null {
   const question = 'Qu’est-ce qui t’a arrêté ? Une réponse en une ligne me suffit, et elle m’aide à améliorer l’app.'
-  if (g === 'une_fois') return { phrase: 'Venus le jour de l’inscription, sans ajouter de logement. Le mieux est de leur demander pourquoi.', objet: 'Une petite question sur Guidhôte', message: lettre(nom, `Tu as créé ton compte Guidhôte et tu n’as pas encore ajouté de logement. ${question}`) }
-  if (g === 'revenu') return { phrase: 'Ils sont revenus, mais n’ont pas ajouté de logement. L’envie est là, quelque chose coince.', objet: 'Une petite question sur Guidhôte', message: lettre(nom, `Je vois plusieurs visites de ta part sur Guidhôte, mais pas encore de logement. ${question}`) }
-  if (g === 'arrete') return { phrase: 'Ils avaient ajouté un logement, puis plus de visite depuis 30 jours.', objet: 'Ton logement sur Guidhôte', message: lettre(nom, `Ton logement est toujours dans Guidhôte, mais je n’ai pas vu de visite de ta part depuis un moment. ${question}`) }
-  if (g === 'jamais') return { phrase: 'Compte créé, jamais ouvert. Souvent un e-mail de confirmation passé en indésirable.', objet: 'Ton compte Guidhôte t’attend', message: lettre(nom, 'Ton compte Guidhôte est créé, mais il n’a jamais été ouvert. As-tu eu un souci pour te connecter ? Réponds-moi ici et je regarde.') }
+  if (g === 'une_fois') return { phrase: 'Venus le jour de l’inscription, sans ajouter de logement. Le mieux est de leur demander pourquoi.', objet: objetHote('Une petite question'), message: lettre(nom, `Tu as créé ton compte Guidhôte et tu n’as pas encore ajouté de logement. ${question}`) }
+  if (g === 'revenu') return { phrase: 'Ils sont revenus, mais n’ont pas ajouté de logement. L’envie est là, quelque chose coince.', objet: objetHote('Une petite question'), message: lettre(nom, `Je vois plusieurs visites de ta part sur Guidhôte, mais pas encore de logement. ${question}`) }
+  if (g === 'arrete') return { phrase: 'Ils avaient ajouté un logement, puis plus de visite depuis 30 jours.', objet: objetHote('Ton logement'), message: lettre(nom, `Ton logement est toujours dans Guidhôte, mais je n’ai pas vu de visite de ta part depuis un moment. ${question}`) }
+  if (g === 'jamais') return { phrase: 'Compte créé, jamais ouvert. Souvent un e-mail de confirmation passé en indésirable.', objet: objetHote('Ton compte t’attend'), message: lettre(nom, 'Ton compte Guidhôte est créé, mais il n’a jamais été ouvert. As-tu eu un souci pour te connecter ? Réponds-moi ici et je regarde.') }
   return null
 }
 
