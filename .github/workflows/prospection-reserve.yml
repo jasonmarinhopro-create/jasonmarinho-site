@@ -95,7 +95,17 @@ jobs:
             "Tarbes" \
             "Cassis" \
             "Calvi" \
-            "Lacanau")
+            "Lacanau" \
+            "Bagnères-de-Luchon" \
+            "Bandol" \
+            "Dinan" \
+            "Périgueux" \
+            "Dax" \
+            "Vichy" \
+            "Fontainebleau" \
+            "Boulogne-sur-Mer" \
+            "Boulogne-Billancourt" \
+            "Montreuil")
           n="${PAR_PASSAGE:-10}"
           if [ "${{ github.event_name }}" = push ] && grep -qi '^remplir' .github/prospection-trigger 2>/dev/null; then n=20; fi
           week=$((10#$(date -u +%V)))

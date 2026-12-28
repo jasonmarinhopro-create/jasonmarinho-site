@@ -38,7 +38,13 @@ export const CITY_ALIASES: Record<string, string> = {
   valence: 'valence-drome',
   'les-2-alpes': 'les-deux-alpes',
   '2-alpes': 'les-deux-alpes',
+  luchon: 'bagneres-de-luchon',
 }
+
+// Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
+// partie (28/12/2026) : retirées du texte avant la recherche. Même règle dans scripts/lib/inject-ville-pros.mjs.
+const HOMONYMES = /(^|-)montreuil-(sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)(-[a-z]+)?/g
+
 
 /** « Saint-Malo », « Lyon 6e », « Clermont Ferrand » → saint-malo, lyon-6e, clermont-ferrand */
 export function slugifyCity(ville: string): string {
@@ -59,7 +65,7 @@ function bestMatch(s: string, names: readonly string[]): string | null {
 
 function slugOfText(text: string | null | undefined): string | null {
   if (!text) return null
-  const s = slugifyCity(text)
+  const s = slugifyCity(text).replace(HOMONYMES, '').replace(/^-/, '')
   if (!s) return null
   const direct = bestMatch(s, CITY_PAGE_SLUGS)
   if (direct) return direct

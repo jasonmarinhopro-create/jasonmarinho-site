@@ -7236,6 +7236,801 @@
     }
    },
    "risques": null
+  },
+  "bagneres-de-luchon": {
+   "nom": "Bagnères-de-Luchon",
+   "insee": "31042",
+   "eau": {
+    "med": 8.7,
+    "min": 1.3,
+    "max": 10.3,
+    "n": 15,
+    "premiere": "2023-01-26",
+    "derniere": "2025-11-19"
+   },
+   "climat": {
+    "gel": {
+     "station": "LUCHON (31)",
+     "num": "31042012",
+     "km": 6,
+     "gel": [
+      20.9,
+      17.6,
+      9.6,
+      2.3,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      10.7,
+      18.8,
+      81.6
+     ],
+     "pluie": [
+      10.8,
+      9.4,
+      10.3,
+      12.1,
+      12,
+      9.4,
+      7.7,
+      7.8,
+      8.4,
+      9.1,
+      11.1,
+      9.7,
+      117.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Rupture de barrage"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 7,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 5,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "bandol": {
+   "nom": "Bandol",
+   "insee": "83009",
+   "eau": {
+    "med": 34.1,
+    "min": 16.5,
+    "max": 45,
+    "n": 48,
+    "premiere": "2023-01-05",
+    "derniere": "2025-12-08"
+   },
+   "climat": {
+    "gel": {
+     "station": "LE CASTELLET_SAPC (83)",
+     "num": "83035002",
+     "km": 5,
+     "gel": [
+      9.2,
+      8.9,
+      3.2,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      2.5,
+      7.4,
+      31.4
+     ],
+     "pluie": [
+      6.2,
+      5.3,
+      4.8,
+      5.5,
+      4.5,
+      2.2,
+      1.1,
+      1.7,
+      4.3,
+      6,
+      8.1,
+      5.8,
+      55.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Recul du trait de côte et de falaises",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 16,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 10,
+     "Sécheresse": 4,
+     "Mouvement de Terrain": 2
+    }
+   }
+  },
+  "dinan": {
+   "nom": "Dinan",
+   "insee": "22050",
+   "eau": {
+    "med": 16,
+    "min": 13,
+    "max": 19,
+    "n": 69,
+    "premiere": "2023-01-26",
+    "derniere": "2025-12-01"
+   },
+   "climat": {
+    "gel": {
+     "station": "LE QUIOU (22)",
+     "num": "22263001",
+     "km": 12,
+     "gel": [
+      7.3,
+      6.8,
+      5.2,
+      2.4,
+      0.1,
+      0.1,
+      0,
+      0.1,
+      0,
+      0.9,
+      2.9,
+      7.5,
+      33.4
+     ],
+     "pluie": [
+      12.6,
+      11.5,
+      9.7,
+      10.3,
+      9.4,
+      7.8,
+      7.8,
+      8.2,
+      8.5,
+      12.1,
+      14,
+      14.3,
+      126.3
+     ]
+    },
+    "insol": {
+     "station": "DINARD (35)",
+     "num": "35228001",
+     "km": 15,
+     "insol": [
+      68.7,
+      91.2,
+      132.7,
+      178.9,
+      202.6,
+      207.5,
+      220.7,
+      201.4,
+      170.1,
+      114.2,
+      79.6,
+      65.8,
+      1733.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Tassements différentiels",
+     "Séisme",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Radon",
+     "Rupture de barrage"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 18,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 13,
+     "Mouvement de Terrain": 3,
+     "Chocs Mécaniques liés à l'action des Vagues": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "perigueux": {
+   "nom": "Périgueux",
+   "insee": "24322",
+   "eau": {
+    "med": 30.4,
+    "min": 26.1,
+    "max": 31.3,
+    "n": 29,
+    "premiere": "2023-01-04",
+    "derniere": "2025-11-19"
+   },
+   "climat": {
+    "gel": {
+     "station": "COULOUNIEIX (24)",
+     "num": "24138004",
+     "km": 5,
+     "gel": [
+      8.9,
+      8.4,
+      2.9,
+      0.3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.4,
+      3,
+      8.3,
+      32.2
+     ],
+     "pluie": [
+      12.9,
+      10.4,
+      12.8,
+      10.9,
+      10.1,
+      9.2,
+      7.2,
+      8.3,
+      7.9,
+      10.2,
+      12.5,
+      11.8,
+      124.1
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 22,
+    "types": {
+     "Sécheresse": 9,
+     "Inondations et/ou Coulées de Boue": 9,
+     "Mouvement de Terrain": 3,
+     "Tempête": 1
+    }
+   }
+  },
+  "dax": {
+   "nom": "Dax",
+   "insee": "40088",
+   "eau": {
+    "med": 15.3,
+    "min": 11.9,
+    "max": 20.6,
+    "n": 35,
+    "premiere": "2023-01-16",
+    "derniere": "2025-12-04"
+   },
+   "climat": {
+    "gel": {
+     "station": "DAX (40)",
+     "num": "40088001",
+     "km": 1,
+     "gel": [
+      7.4,
+      6.7,
+      2.2,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      2.4,
+      6.2,
+      25.5
+     ],
+     "pluie": [
+      12.5,
+      10.4,
+      10.6,
+      12.7,
+      11.6,
+      8.5,
+      7.8,
+      8.1,
+      8.9,
+      10.8,
+      13.4,
+      12.1,
+      127.4
+     ]
+    },
+    "insol": {
+     "station": "DAX (40)",
+     "num": "40088001",
+     "km": 1,
+     "insol": [
+      90.3,
+      111.7,
+      163.2,
+      172.5,
+      199,
+      207.6,
+      226.3,
+      221.6,
+      197.3,
+      145.3,
+      94.7,
+      84.2,
+      1913.7
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Tassements différentiels",
+     "Séisme",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 13,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 9,
+     "Inondations Remontée Nappe": 1,
+     "Mouvement de Terrain": 2,
+     "Chocs Mécaniques liés à l'action des Vagues": 1
+    }
+   }
+  },
+  "vichy": {
+   "nom": "Vichy",
+   "insee": "03310",
+   "eau": {
+    "med": 7.9,
+    "min": 4.1,
+    "max": 12.5,
+    "n": 36,
+    "premiere": "2023-01-16",
+    "derniere": "2025-12-18"
+   },
+   "climat": {
+    "gel": {
+     "station": "VICHY-VILLE (03)",
+     "num": "03310001",
+     "km": 2,
+     "gel": [
+      11.6,
+      10.9,
+      5.7,
+      1.3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.9,
+      4.7,
+      10.1,
+      45.3
+     ],
+     "pluie": [
+      11.1,
+      9.6,
+      8.7,
+      10.6,
+      11.1,
+      9.2,
+      8.1,
+      8.3,
+      8.5,
+      10.9,
+      11.4,
+      11.1,
+      118.5
+     ]
+    },
+    "insol": {
+     "station": "VICHY-CHARMEIL (03)",
+     "num": "03060001",
+     "km": 4,
+     "insol": [
+      71.5,
+      96.6,
+      156.1,
+      180.8,
+      204.4,
+      224.5,
+      254.2,
+      244.8,
+      189.9,
+      127.5,
+      80.2,
+      61.2,
+      1891.6
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Séisme",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 20,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 9,
+     "Sécheresse": 8,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "fontainebleau": {
+   "nom": "Fontainebleau",
+   "insee": "77186",
+   "eau": {
+    "med": 26.6,
+    "min": 23.6,
+    "max": 35.9,
+    "n": 30,
+    "premiere": "2023-01-11",
+    "derniere": "2025-11-25"
+   },
+   "climat": {
+    "gel": {
+     "station": "FONTAINEBLEAU_SAPC (77)",
+     "num": "77186002",
+     "km": 2,
+     "gel": [
+      14.7,
+      14.6,
+      12.1,
+      6.1,
+      0.9,
+      0.1,
+      0,
+      0,
+      0.5,
+      3.4,
+      8.5,
+      13.4,
+      74.3
+     ],
+     "pluie": [
+      12,
+      10.8,
+      9.3,
+      10,
+      9.9,
+      8.7,
+      7.8,
+      8,
+      8.4,
+      10.1,
+      11.5,
+      12.7,
+      119.1
+     ]
+    },
+    "insol": {
+     "station": "MELUN (77)",
+     "num": "77306001",
+     "km": 21,
+     "insol": [
+      59.5,
+      82.9,
+      142.9,
+      188.2,
+      216.3,
+      226.1,
+      234.7,
+      225.3,
+      180.4,
+      118.5,
+      68.4,
+      54.4,
+      1797.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 3,
+    "types": {
+     "Mouvement de Terrain": 1,
+     "Inondations et/ou Coulées de Boue": 2
+    }
+   }
+  },
+  "boulogne-sur-mer": {
+   "nom": "Boulogne-sur-Mer",
+   "insee": "62160",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "BOULOGNE-SEM (62)",
+     "num": "62160001",
+     "km": 1,
+     "gel": [
+      6.1,
+      4.8,
+      1.7,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      1,
+      5.1,
+      19
+     ],
+     "pluie": [
+      13.4,
+      10.8,
+      9.4,
+      8.7,
+      8.8,
+      8.5,
+      8.2,
+      8.7,
+      9.7,
+      12.8,
+      13.8,
+      14.4,
+      127.2
+     ]
+    },
+    "insol": {
+     "station": "LE-TOUQUET (62)",
+     "num": "62826001",
+     "km": 24,
+     "insol": [
+      61.8,
+      78.4,
+      132.8,
+      189.6,
+      209.8,
+      220.4,
+      225.1,
+      205.1,
+      161.2,
+      110.6,
+      62.7,
+      52.5,
+      1710
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Séisme",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 26,
+    "types": {
+     "Chocs Mécaniques liés à l'action des Vagues": 1,
+     "Inondations et/ou Coulées de Boue": 15,
+     "Sécheresse": 3,
+     "Mouvement de Terrain": 7
+    }
+   }
+  },
+  "boulogne-billancourt": {
+   "nom": "Boulogne-Billancourt",
+   "insee": "92012",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "LONGCHAMP (75)",
+     "num": "75116008",
+     "km": 2,
+     "gel": [
+      11,
+      10.1,
+      5.8,
+      2.5,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      1.1,
+      3.3,
+      9.5,
+      43.4
+     ],
+     "pluie": [
+      10.3,
+      9.5,
+      9.1,
+      7.2,
+      8.9,
+      8.2,
+      5.9,
+      7.6,
+      6.9,
+      8.9,
+      11.1,
+      12,
+      105.6
+     ]
+    },
+    "insol": {
+     "station": "PARIS-MONTSOURIS (75)",
+     "num": "75114001",
+     "km": 7,
+     "insol": [
+      59,
+      83.7,
+      134.9,
+      177.3,
+      201,
+      203.5,
+      222.4,
+      215.3,
+      174.7,
+      118.6,
+      69.8,
+      56.9,
+      1717
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 7,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 6,
+     "Mouvement de Terrain": 1
+    }
+   }
+  },
+  "montreuil": {
+   "nom": "Montreuil",
+   "insee": "93048",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "JOINVILLE (94)",
+     "num": "94042001",
+     "km": 6,
+     "gel": [
+      9.4,
+      8,
+      2.8,
+      0.6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      2.5,
+      7.9,
+      31.4
+     ],
+     "pluie": [
+      11.7,
+      10.7,
+      10.2,
+      9.2,
+      9.2,
+      9,
+      7.7,
+      8.2,
+      7.9,
+      10.2,
+      11.3,
+      12.5,
+      118
+     ]
+    },
+    "insol": {
+     "station": "PARIS-MONTSOURIS (75)",
+     "num": "75114001",
+     "km": 9,
+     "insol": [
+      59,
+      83.7,
+      134.9,
+      177.3,
+      201,
+      203.5,
+      222.4,
+      215.3,
+      174.7,
+      118.6,
+      69.8,
+      56.9,
+      1717
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par ruissellement et coulée de boue",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 17,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 6,
+     "Sécheresse": 9,
+     "Effondrement et/ou Affaisement": 1,
+     "Mouvement de Terrain": 1
+    }
+   }
   }
  },
  "releve": "2026-12-28"

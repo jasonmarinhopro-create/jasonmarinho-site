@@ -135,6 +135,16 @@ export const VILLES = [
   { slug: 'tarbes', nom: "Tarbes", insee: '65440', pages: LES_4 },
   { slug: 'calvi', nom: "Calvi", insee: '2B050', pages: LES_4 },
   { slug: 'lacanau', nom: "Lacanau", insee: '33214', pages: LES_4 },
+  { slug: 'bagneres-de-luchon', nom: "Bagnères-de-Luchon", insee: '31042', pages: LES_4 },
+  { slug: 'bandol', nom: "Bandol", insee: '83009', pages: LES_4 },
+  { slug: 'dinan', nom: "Dinan", insee: '22050', pages: LES_4 },
+  { slug: 'perigueux', nom: "Périgueux", insee: '24322', pages: LES_4 },
+  { slug: 'dax', nom: "Dax", insee: '40088', pages: LES_4 },
+  { slug: 'vichy', nom: "Vichy", insee: '03310', pages: LES_4 },
+  { slug: 'fontainebleau', nom: "Fontainebleau", insee: '77186', pages: LES_4 },
+  { slug: 'boulogne-sur-mer', nom: "Boulogne-sur-Mer", insee: '62160', pages: LES_4 },
+  { slug: 'boulogne-billancourt', nom: "Boulogne-Billancourt", insee: '92012', pages: LES_4 },
+  { slug: 'montreuil', nom: "Montreuil", insee: '93048', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },

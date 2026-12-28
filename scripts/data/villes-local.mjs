@@ -2615,6 +2615,392 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Lacanau (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/lacanau/supply"}]},
   },
 
+  'bagneres-de-luchon': {
+    ...ville({
+      "ville": "Bagnères-de-Luchon",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004), par le service en ligne DéclaLoc ou sur papier. Demandez à la mairie si une autorisation de changement d'usage est aussi exigée : je n'ai pas trouvé de règle propre à Luchon.",
+      "pics": [
+        "Vacances de Noël et de février : le ski à Superbagnères et à Peyragudes",
+        "Juillet et août : la randonnée vers le lac d'Oô et le port de Vénasque",
+        "Fin août : la Fête des fleurs (annoncée du 20 au 22 août en 2027)",
+        "Du printemps à l'automne : les curistes, qui restent souvent trois semaines"
+      ],
+      "menage": [
+        "<strong>Sorties de ski :</strong> sols mouillés, sel et traces de chaussures. Prévoyez un tapis épais, un égouttoir à chaussures et un temps de ménage plus long l'hiver.",
+        "<strong>Curistes :</strong> un séjour de trois semaines ne se prépare pas comme un week-end. Proposez un passage et un change de linge en cours de séjour.",
+        "<strong>Samedis de vacances :</strong> toute la vallée change de voyageurs le même jour. Réservez votre équipe avant l'ouverture de la saison."
+      ],
+      "photo": [
+        "<strong>La montagne depuis la fenêtre :</strong> si un sommet se voit, montrez-le dès les premières images.",
+        "<strong>Deux saisons, deux séries :</strong> une photo sous la neige et une photo d'été évitent de paraître fermé la moitié de l'année.",
+        "<strong>Le concret qui rassure :</strong> casier à skis, local à vélos, distance de la télécabine et des thermes."
+      ],
+      "sources": [
+        {
+          "label": "Communauté de communes Pyrénées Haut-Garonnaises : déclaration des meublés",
+          "url": "https://ccphg.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : Fête des fleurs 2027",
+          "url": "https://www.jds.fr/manifestations/fete-des-fleurs-2027-1772939_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bagnères-de-Luchon (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/bagneres-de-luchon/overview"}]},
+  },
+
+  bandol: {
+    ...ville({
+      "ville": "Bandol",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à demander à la mairie</strong>, à la suite de la déclaration en ligne sur DéclaLoc. Les autorisations publiées par la Ville sont nominatives, valables 5 ans et ne se transmettent pas à un acheteur.",
+      "faqPlafond": "À Bandol, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, la limite nationale. Pour une résidence secondaire, il faut une autorisation de changement d'usage, demandée en même temps que la déclaration.",
+      "pics": [
+        "Juillet et août : la haute saison des plages",
+        "Premier week-end de décembre : la Fête des vins de Bandol, sur le port",
+        "Mai, juin et septembre : la mer sans la foule, le sentier du littoral et les domaines viticoles",
+        "Ponts de printemps : les week-ends des Marseillais et des Toulonnais"
+      ],
+      "menage": [
+        "<strong>Sable et sel :</strong> rincez la douche, la terrasse et les rails de baie vitrée à chaque départ. Le sel ternit vite les vitres face à la mer.",
+        "<strong>Résidences de bord de mer :</strong> vérifiez le badge, l'ascenseur et la place de parking avant d'envoyer votre équipe un samedi d'août.",
+        "<strong>Jours de mistral :</strong> aiguilles de pin et poussière s'installent sur les balcons. Prévoyez un coup de balai dehors, même quand l'intérieur est propre."
+      ],
+      "photo": [
+        "<strong>La vue mer d'abord :</strong> si elle existe, elle ouvre l'annonce. Si elle est partielle, dites-le : un voyageur déçu l'écrit dans son avis.",
+        "<strong>La terrasse mise en scène :</strong> une table dressée au soleil couchant parle mieux qu'une chambre vide.",
+        "<strong>Lumière :</strong> le matin pour l'intérieur, la fin de journée pour l'extérieur."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Bandol : déclarer son meublé",
+          "url": "https://www.bandoltourisme.fr/espace-pro/loueurs-saisonniers/declarer-son-logement/"
+        },
+        {
+          "label": "Mairie de Bandol : exemple d'autorisation de changement d'usage, 2023",
+          "url": "https://www.bandol.fr/wp-content/uploads/2023/08/ACU_2023_977_1029.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Routard : la fête du millésime à Bandol",
+          "url": "https://www.routard.com/fr/agenda/a/fete-du-millesime-a-bandol"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bandol (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/bandol/overview"}]},
+  },
+
+  dinan: {
+    ...ville({
+      "ville": "Dinan",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire dès la première nuit</strong>, avec un nombre de places limité par secteur depuis le 1er janvier 2025 : 220 intra-muros, 20 au Petit Fort, 20 au port, 20 au bourg de Léhon et 150 en périphérie. Quand un secteur est complet, la demande passe en liste d'attente.",
+      "faqPlafond": "À Dinan, une résidence principale louée <strong>moins de 120 jours par an</strong> est dispensée d'autorisation. Pour une résidence secondaire, il faut une autorisation de changement d'usage, dans la limite des places de chaque secteur. Elle est personnelle et tombe si le logement est vendu.",
+      "pics": [
+        "Juillet et août : la saison, entre remparts, Rance et plages de la Côte d'Émeraude",
+        "Juillet, une année sur deux : la Fête des remparts (annoncée les 24 et 25 juillet en 2027)",
+        "Ponts de mai et vacances de Pâques : les week-ends en Bretagne",
+        "Toute l'année : les visiteurs du Mont-Saint-Michel et de Saint-Malo"
+      ],
+      "menage": [
+        "<strong>Centre ancien :</strong> rues pavées et accès limité en voiture. Prévoyez du linge en petits sacs et un point de stationnement précis pour votre équipe.",
+        "<strong>Maisons à pans de bois :</strong> escaliers raides, planchers et poutres. Comptez plus de temps que pour un appartement récent.",
+        "<strong>Humidité :</strong> aérez à chaque passage et surveillez les joints, surtout dans les logements en pierre côté Rance."
+      ],
+      "photo": [
+        "<strong>Le décor compte autant que le logement :</strong> une image de la rue ou du port situe tout de suite l'annonce.",
+        "<strong>Petites pièces sombres :</strong> allumez toutes les lampes, ouvrez les volets et photographiez en milieu de journée.",
+        "<strong>Les détails anciens :</strong> une poutre, une cheminée ou une fenêtre à petits carreaux font la différence."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Dinan : déclaration de meublés de tourisme",
+          "url": "https://www.dinan.fr/vivre-a-dinan/economie-tourisme-et-emploi/declaration-de-meubles-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : Fête des remparts de Dinan 2027",
+          "url": "https://www.jds.fr/dinan/manifestations/fetes/fete-des-remparts-de-dinan-264183_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Dinan (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/brittany/dinan/overview"}]},
+  },
+
+  perigueux: {
+    ...ville({
+      "ville": "Périgueux",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004, en ligne ou sur papier). La plateforme du Grand Périgueux renvoie vers la mairie pour savoir si une demande de changement d'usage est nécessaire : posez la question avant la première location.",
+      "pics": [
+        "Début juillet : Mimos, le festival des arts du mime et du geste",
+        "Juillet et août : la Dordogne, ses grottes et ses châteaux",
+        "De décembre à février : les marchés au gras et aux truffes",
+        "Toute l'année : les déplacements professionnels en semaine"
+      ],
+      "menage": [
+        "<strong>Séjours courts en semaine :</strong> des arrivées tardives et des départs tôt le matin. Une boîte à clés et une équipe disponible en matinée changent tout.",
+        "<strong>Vieux centre :</strong> escaliers en pierre et appartements sans ascenseur. Laissez le matériel lourd sur place.",
+        "<strong>Cuisines utilisées :</strong> les voyageurs reviennent du marché avec de quoi cuisiner. Contrôlez le four, la hotte et les plaques à chaque départ."
+      ],
+      "photo": [
+        "<strong>Pierre blonde et poutres :</strong> une lumière douce de fin de journée les met en valeur.",
+        "<strong>Le coin bureau :</strong> une table, une prise et une bonne chaise en photo attirent les séjours de semaine.",
+        "<strong>La table du marché :</strong> quelques produits locaux sur la table racontent la région sans un mot."
+      ],
+      "sources": [
+        {
+          "label": "Grand Périgueux : déclaration des meublés de tourisme",
+          "url": "https://grandperigueux.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Mimos",
+          "url": "https://www.festivalenfrance.com/festival/festival-mimos"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Périgueux (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/perigueux/overview"}]},
+  },
+
+  dax: {
+    ...ville({
+      "ville": "Dax",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004), même pour des curistes. Je n'ai pas trouvé de règle locale plus stricte : demandez à la mairie de Dax si une autorisation de changement d'usage est exigée.",
+      "pics": [
+        "Mi-août : la feria de Dax (du 12 au 16 août en 2026)",
+        "De mars à novembre : les curistes, avec un séjour type de trois semaines",
+        "Juillet et août : les vacanciers qui rayonnent entre plages et Pays basque",
+        "Printemps et automne : la pleine saison thermale, souvent plus régulière que l'été"
+      ],
+      "menage": [
+        "<strong>Séjours de trois semaines :</strong> proposez un passage en milieu de séjour, avec change des draps et des serviettes.",
+        "<strong>Salle de bain irréprochable :</strong> un public souvent âgé regarde la douche, le tapis antidérapant et les joints avant le reste.",
+        "<strong>Feria :</strong> les séjours se suivent sans pause et le logement souffre. Prévoyez un vrai ménage de fond juste après."
+      ],
+      "photo": [
+        "<strong>Montrez l'accès :</strong> ascenseur, rez-de-chaussée, douche sans marche. Pour un curiste, c'est ce qui décide.",
+        "<strong>Une cuisine équipée :</strong> on y prépare ses repas pendant trois semaines. Ouvrez un placard sur une photo.",
+        "<strong>La distance des thermes :</strong> indiquez-la en légende, en minutes à pied."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Landes Tourisme : la feria de Dax",
+          "url": "https://www.tourismelandes.com/decouvrir-la-destination/temps-forts/feria-de-dax/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Dax (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/dax/overview"}]},
+  },
+
+  vichy: {
+    ...ville({
+      "ville": "Vichy",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable obligatoire</strong>, en ligne ou avec le formulaire Cerfa 14004, à envoyer au service fiscalité de Vichy Communauté d'après le guide 2026 des porteurs de projet. Ce guide renvoie à la mairie pour les règles d'urbanisme : demandez-lui si un changement d'usage est exigé.",
+      "pics": [
+        "Fin août : l'Ironman de Vichy (le 23 août en 2026)",
+        "De mars à novembre : les curistes, avec un séjour type de trois semaines",
+        "L'été : le lac d'Allier, les festivals et les compétitions sportives",
+        "De l'automne au printemps : la saison de l'opéra"
+      ],
+      "menage": [
+        "<strong>Week-ends de compétition :</strong> arrivées et départs groupés, vélos et chaussures dans l'entrée. Prévoyez un coin pour le matériel et un tapis résistant.",
+        "<strong>Parquets et moulures :</strong> dans les immeubles Belle Époque, le parquet ancien craint l'eau. Donnez la bonne consigne à votre équipe.",
+        "<strong>Curistes :</strong> un passage en cours de séjour, avec change du linge, évite une remise en état lourde au bout de trois semaines."
+      ],
+      "photo": [
+        "<strong>Hauts plafonds et moulures :</strong> tenez l'appareil à mi-hauteur et bien droit, sinon les murs penchent.",
+        "<strong>Le quartier thermal :</strong> une image du parc des Sources situe le logement d'un coup d'œil.",
+        "<strong>Pour les sportifs :</strong> montrez où ranger un vélo, c'est rare et recherché."
+      ],
+      "sources": [
+        {
+          "label": "Vichy Destinations : guide des porteurs de projet, meublés et gîtes, 2026",
+          "url": "https://vichymonamour.fr/app/uploads/vichy/2026/04/GUIDE-DES-PORTEURS-DE-PROJET_Meubles-et-Gites_A4_WEB.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Finishers : Ironman de Vichy",
+          "url": "https://www.finishers.com/en/event/ironman-de-vichy"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Vichy (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/vichy/overview"}]},
+  },
+
+  fontainebleau: {
+    ...ville({
+      "ville": "Fontainebleau",
+      "usage": "<strong>Hors résidence principale : renseignez-vous en mairie sur le changement d'usage</strong> avant de louer, puis déclarez le logement sur DéclaLoc (ou avec le formulaire Cerfa 14004). C'est la démarche indiquée par l'agglomération du Pays de Fontainebleau. Louer sans déclaration expose à une amende.",
+      "pics": [
+        "Printemps et automne : la haute saison de l'escalade sur les blocs de la forêt",
+        "Début juin : le Festival de l'histoire de l'art au château (annoncé du 4 au 6 juin en 2027)",
+        "Toute l'année : les étudiants et les intervenants de l'INSEAD",
+        "Week-ends et ponts : les Parisiens en quête de forêt"
+      ],
+      "menage": [
+        "<strong>Grimpeurs et randonneurs :</strong> sable de la forêt et magnésie partout. Prévoyez un aspirateur puissant et un endroit pour secouer les affaires dehors.",
+        "<strong>Séjours étudiants :</strong> quelques semaines ou quelques mois. Fixez dès le départ un passage régulier, plutôt qu'un gros ménage à la fin.",
+        "<strong>Dimanche soir et lundi :</strong> les départs du week-end se concentrent là. Confirmez les horaires avec votre équipe le jeudi."
+      ],
+      "photo": [
+        "<strong>Deux publics, deux preuves :</strong> un bureau et le wifi pour l'école, un rangement pour les crash-pads et les vélos pour la forêt.",
+        "<strong>L'extérieur :</strong> cour, jardin ou balcon. Près de Paris, c'est un vrai argument.",
+        "<strong>La gare et le château :</strong> indiquez les temps de trajet à pied en légende."
+      ],
+      "sources": [
+        {
+          "label": "Pays de Fontainebleau : déclaration des meublés de tourisme",
+          "url": "https://paysdefontainebleau.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Fontainebleau Tourisme : Festival de l'histoire de l'art",
+          "url": "https://www.fontainebleau-tourisme.com/en/file/6053286/art-history-festival"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Fontainebleau (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/fontainebleau/overview"}]},
+  },
+
+  'boulogne-sur-mer': {
+    ...ville({
+      "ville": "Boulogne-sur-Mer",
+      "usage": "<strong>Déclaration en mairie obligatoire</strong> pour un meublé de tourisme, en ligne ou à l'hôtel de ville. Sans elle, l'amende peut aller jusqu'à 450 € d'après la Ville. Sa page ne dit pas clairement si une autorisation de changement d'usage est exigée pour une résidence secondaire : demandez-le au service urbanisme.",
+      "pics": [
+        "Juillet et août : la plage et la Côte d'Opale",
+        "Mi-juillet, une année sur deux : la Côte d'Opale fête la mer (du 16 au 19 juillet en 2026)",
+        "Début juillet : la Course des Caps, à la voile (départ annoncé le 4 juillet en 2027)",
+        "Toutes les vacances scolaires : les familles qui viennent pour Nausicaá"
+      ],
+      "menage": [
+        "<strong>Familles et sable :</strong> lit bébé, chaise haute et sable dans la douche. Prévoyez une liste de contrôle propre aux enfants.",
+        "<strong>Air marin :</strong> vitres salées et humidité. Un passage sur les fenêtres et une bonne aération à chaque départ évitent les mauvaises odeurs.",
+        "<strong>Séjours d'une nuit :</strong> beaucoup de voyageurs font étape avant ou après la traversée. Demandez à votre équipe un tarif pour les rotations rapides."
+      ],
+      "photo": [
+        "<strong>La vue sur le port ou la mer :</strong> même lointaine, elle mérite une image, sans tricher sur la distance.",
+        "<strong>Ciel gris, lumière douce :</strong> ne l'attendez pas pour rien. Un temps couvert donne des intérieurs sans ombres dures.",
+        "<strong>L'équipement famille :</strong> lits superposés, jeux, lit parapluie. Les parents choisissent là-dessus."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Boulogne-sur-Mer : déclarer un hébergement de tourisme",
+          "url": "https://www.ville-boulogne-sur-mer.fr/demarches-et-services/urbanisme/declarer-un-hebergement-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "La Gazette France : la mer à l'honneur à Boulogne-sur-Mer",
+          "url": "https://www.lagazettefrance.fr/article/la-mer-a-l-honneur-a-boulogne-sur-mer-du-16-au-19-juillet"
+        },
+        {
+          "label": "Banque Populaire : la Course des Caps",
+          "url": "https://www.banquepopulaire.fr/nord/conseils/la-course-des-caps/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Boulogne-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/boulogne-sur-mer/overview"}]},
+  },
+
+  'boulogne-billancourt': {
+    ...ville({
+      "ville": "Boulogne-Billancourt",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire dès le premier jour, avec compensation</strong>. Il faut transformer en logement un local de surface équivalente, dans la même commune. C'est le règlement de Grand Paris Seine Ouest, en vigueur depuis le 1er septembre 2025. Un numéro d'enregistrement est aussi exigé.",
+      "faqPlafond": "À Boulogne-Billancourt, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, la limite nationale, avec un numéro d'enregistrement sur l'annonce. Vérifiez auprès de la Ville si ce plafond a été abaissé. Une résidence secondaire demande une autorisation avec compensation.",
+      "pics": [
+        "De fin mai à début juin : Roland-Garros (du 17 mai au 6 juin en 2027, qualifications comprises)",
+        "Soirs de match et de concert : le Parc des Princes et La Seine Musicale",
+        "En semaine, hors août : les voyageurs d'affaires",
+        "Juillet, août et décembre : les visiteurs de Paris"
+      ],
+      "menage": [
+        "<strong>Immeubles gardés :</strong> prévenez le gardien et prévoyez un badge pour votre équipe. Un double bloqué, c'est un ménage raté.",
+        "<strong>Clientèle d'affaires :</strong> chemise à repasser et arrivée tardive. Un fer en état et une salle de bain impeccable passent avant la décoration.",
+        "<strong>Stationnement cher :</strong> privilégiez une équipe qui vient en métro ou à vélo, avec le matériel laissé sur place."
+      ],
+      "photo": [
+        "<strong>Le métro en légende :</strong> « ligne 9 ou 10 à cinq minutes » vaut autant qu'une belle photo.",
+        "<strong>Petites surfaces :</strong> rangez tout, dégagez le sol et photographiez depuis l'angle de la pièce, sans grand-angle extrême.",
+        "<strong>Le bureau :</strong> montrez-le avec la lampe allumée, c'est le premier critère en semaine."
+      ],
+      "sources": [
+        {
+          "label": "Grand Paris Seine Ouest : location meublée touristique",
+          "url": "https://www.seineouest.fr/vos-services/habitat/location-meublee-touristique"
+        },
+        {
+          "label": "Grand Paris Seine Ouest : règlement du changement d'usage, 2025",
+          "url": "https://www.seineouest.fr/app/uploads/2025/09/Reglement-changement-usage-GPSO.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "LTA : le calendrier de Roland-Garros 2027",
+          "url": "https://www.lta.org.uk/fan-zone/roland-garros/news/what-is-the-schedule"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés d'Île-de-France, dont Boulogne-Billancourt (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france"}]},
+  },
+
+  montreuil: {
+    ...ville({
+      "ville": "Montreuil",
+      "usage": "<strong>Résidence secondaire, ou résidence principale louée plus de 120 jours par an : autorisation de changement d'usage</strong>, à demander au service urbanisme de Montreuil d'après Est Ensemble. Cette page n'est pas datée : demandez à la Ville la règle en vigueur et la marche à suivre pour le numéro d'enregistrement avant de publier votre annonce.",
+      "faqPlafond": "À Montreuil, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, la limite nationale. Au-delà, ou pour une résidence secondaire, Est Ensemble indique qu'il faut une autorisation de changement d'usage. Vérifiez auprès de la Ville si le plafond a été abaissé.",
+      "pics": [
+        "Fin novembre : le Salon du livre et de la presse jeunesse (du 25 au 30 novembre en 2026)",
+        "Mai et juin : la haute saison des visiteurs de Paris",
+        "Mi-octobre : les portes ouvertes des ateliers d'artistes",
+        "Toute l'année : les salons parisiens et les tournages"
+      ],
+      "menage": [
+        "<strong>Forte occupation :</strong> les séjours s'enchaînent. Une équipe de secours et deux jeux de linge vous évitent d'annuler.",
+        "<strong>Lofts et ateliers :</strong> grandes hauteurs, verrières et sols en béton. Précisez qui nettoie les vitres, et à quelle fréquence.",
+        "<strong>Accès en métro :</strong> laissez l'aspirateur et les produits sur place : beaucoup d'équipes se déplacent sans voiture."
+      ],
+      "photo": [
+        "<strong>Le caractère du lieu :</strong> verrière, brique ou jardin. C'est ce que Paris n'offre pas au même prix.",
+        "<strong>Volumes :</strong> dans un loft, placez une personne ou un meuble repère, sinon l'échelle se perd.",
+        "<strong>Trajet :</strong> indiquez la ligne de métro et le temps jusqu'à Nation ou République."
+      ],
+      "sources": [
+        {
+          "label": "Est Ensemble : meublé de tourisme",
+          "url": "https://www.est-ensemble.fr/meuble-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ministère de l'Éducation nationale : le Salon du livre et de la presse jeunesse",
+          "url": "https://www.education.gouv.fr/le-salon-du-livre-et-de-la-presse-jeunesse-465798"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés d'Île-de-France, dont Montreuil (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

@@ -44,6 +44,12 @@ describe('page de ville des pros', () => {
     // « valence » est Valence en Espagne dans le registre : la ville de la Drôme a son adresse
     expect(citySlugOf('Valence')).toBe('valence-drome')
     expect(citySlugOf('Les 2 Alpes')).toBe('les-deux-alpes')
+    expect(citySlugOf('Luchon')).toBe('bagneres-de-luchon')
+    // Montreuil-sur-Mer (Pas-de-Calais) n'est pas Montreuil (Seine-Saint-Denis)
+    expect(citySlugOf('Montreuil')).toBe('montreuil')
+    expect(citySlugOf('93100 Montreuil')).toBe('montreuil')
+    expect(citySlugOf('Montreuil-sur-Mer')).toBeNull()
+    expect(citySlugOf('Montreuil-sur-Mer', 'Boulogne-sur-Mer')).toBe('boulogne-sur-mer')
     expect(citySlugOf('Région parisienne')).toBeNull()
   })
 

@@ -53,7 +53,13 @@ const VILLE_ALIASES = {
   valence: 'valence-drome',
   'les-2-alpes': 'les-deux-alpes',
   '2-alpes': 'les-deux-alpes',
+  luchon: 'bagneres-de-luchon',
 }
+
+// Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
+// partie (28/12/2026) : retirées du texte avant la recherche. Même règle dans city-page.ts.
+const HOMONYMES = /(^|-)montreuil-(sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)(-[a-z]+)?/g
+
 
 function bestMatch(s, names) {
   const longest = xs => xs.sort((a, b) => b.length - a.length)[0] ?? null
@@ -62,7 +68,7 @@ function bestMatch(s, names) {
 }
 
 function slugOfText(text, villeSlugs) {
-  const s = slugifyVille(String(text || '').replace(/\bst\b\.?/gi, 'saint'))
+  const s = slugifyVille(String(text || '').replace(/\bst\b\.?/gi, 'saint')).replace(HOMONYMES, '').replace(/^-/, '')
   if (!s) return null
   const direct = bestMatch(s, villeSlugs)
   if (direct) return direct

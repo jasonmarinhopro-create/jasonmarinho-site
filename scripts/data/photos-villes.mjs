@@ -221,6 +221,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Azotte",
     "licence": "CC BY-SA 3.0"
   },
+  "bagneres-de-luchon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bagn%C3%A8res-de-Luchon_Thermes_4728.JPG",
+    "auteur": "Reinhardhauke",
+    "licence": "CC BY-SA 3.0"
+  },
+  "bandol": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bandol,_Department_Var,_Pavillon_near_the_port_(162235393).jpg",
+    "auteur": "Julien Petter",
+    "licence": "CC BY-SA 3.0"
+  },
+  "dinan": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dinan_(C%C3%B4tes-d%27Armor)_-_La_Rance_-_Le_port_de_Dinan-Lanvallay_(50523074807).jpg",
+    "auteur": "Patrick from Compiègne, France",
+    "licence": "CC BY-SA 2.0"
+  },
+  "perigueux": {
+    "page": "https://commons.wikimedia.org/wiki/File:P%C3%A9rigueux_-_Vue_de_la_rive_est_-_02.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "dax": {
+    "page": "https://commons.wikimedia.org/wiki/File:Old_bridge_over_the_Adour_river_in_Dax_(1).jpg",
+    "auteur": "Krzysztof Golik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "vichy": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pavillons_du_parc_des_Sources,_Vichy.jpg",
+    "auteur": "TCY",
+    "licence": "CC BY-SA 4.0"
+  },
+  "fontainebleau": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fontainebleau_Ch%C3%A2teau_de_Fontainebleau_09.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "boulogne-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rampart_of_Fortifications_-_View_NW_on_Basilica_of_Notre-Dame_de_Boulogne_%26_Le_Ch%C3%A2teau_Comtal.jpg",
+    "auteur": "Txllxt TxllxT",
+    "licence": "CC BY-SA 4.0"
+  },
+  "boulogne-billancourt": {
+    "page": "https://commons.wikimedia.org/wiki/File:Seine_@_Boulogne-Billancourt_(27710050453).jpg",
+    "auteur": "Guilhem Vellut from Paris, France",
+    "licence": "CC BY 2.0"
+  },
+  "montreuil": {
+    "page": "https://commons.wikimedia.org/wiki/File:Montreuil_Croix_de_Chavaux.jpg",
+    "auteur": "Damien Boilley",
+    "licence": "CC BY 2.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",
