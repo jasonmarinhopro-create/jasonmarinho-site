@@ -6,7 +6,7 @@
     <atom:link href="https://guidhote.fr/rss-pinterest-accueil.xml" rel="self" type="application/rss+xml"/>
     <description>Check-in, équipement, déco, imprévus et avis 5 étoiles : bien accueillir tes voyageurs en location saisonnière.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:00:00 GMT</lastBuildDate>
     <item>
       <title>Gel et dégât des eaux en LCD : 6 réflexes pour protéger ton logement pendant une vague de froid</title>
       <link>https://guidhote.fr/blog/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid</link>
@@ -36,6 +36,16 @@
       <category>Expérience</category>
       <enclosure url="https://guidhote.fr/img/pinterest/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee.jpg" length="145649" type="image/jpeg"/>
       <media:content url="https://guidhote.fr/img/pinterest/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+    <item>
+      <title>Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</title>
+      <link>https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</link>
+      <guid isPermaLink="false">guidhote-pin-depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</guid>
+      <pubDate>Mon, 28 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Un voyageur demande de partir plus tard ? 6 règles pour dire oui ou non, caler le ménage, fixer un supplément et garder un check-in suivant serein. Guide gratuit sur guidhote.fr.</description>
+      <category>Expérience</category>
+      <enclosure url="https://guidhote.fr/img/pinterest/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage.jpg" length="106125" type="image/jpeg"/>
+      <media:content url="https://guidhote.fr/img/pinterest/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
     </item>
   </channel>
 </rss>
