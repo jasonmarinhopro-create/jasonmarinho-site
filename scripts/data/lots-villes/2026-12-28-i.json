@@ -1,0 +1,754 @@
+[
+ {
+  "slug": "le-touquet-paris-plage",
+  "nom": "Le Touquet-Paris-Plage",
+  "insee": "62826",
+  "taxe": [
+   "Le Touquet-Paris-Plage|62",
+   "LE TOUQUET-PARIS-PLAGE"
+  ],
+  "coords": [
+   50.52,
+   1.59
+  ],
+  "adr": "170-180 €/nuit",
+  "occ": "44 % d'occupation",
+  "ann": "~1 290 annonces",
+  "desc": "Une station chic entre forêt de pins et longue plage de sable, à deux heures et demie de Paris. Des week-ends toute l'année, des familles l'été et les prix les plus hauts des Hauts-de-France.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage.</strong> D'après un cabinet d'avocats qui résume le règlement de 2025, un premier logement peut être autorisé sans compensation, à condition de ne pas dépasser 120 jours de location par an. Au-delà, l'autorisation et le numéro d'enregistrement peuvent être retirés. Demandez le règlement à la mairie : je n'ai pas pu lire le texte officiel.",
+  "pics": [
+   "Fin janvier : l'Enduropale (annoncée du 29 au 31 janvier en 2027)",
+   "Mi-août : Les Pianos Folies (du 14 au 22 août en 2026)",
+   "Fin août : le Touquet Music Beach Festival (annoncé du 27 au 29 août en 2027)",
+   "Toute l'année : les week-ends de Parisiens, de Lillois et de Belges"
+  ],
+  "menage": [
+   "<strong>Sable partout :</strong> entrée, douche et canapé : comptez un passage plus long que dans un logement de ville.",
+   "<strong>Rotation du dimanche :</strong> beaucoup de séjours vont du vendredi au dimanche soir. Prévoyez l'équipe le lundi matin.",
+   "<strong>Semaine de l'Enduropale :</strong> bottes, boue et groupes : protégez l'entrée et prévoyez du linge en plus."
+  ],
+  "photo": [
+   "<strong>La villa ou la façade :</strong> l'architecture fait partie du voyage : commencez par elle si elle a du charme.",
+   "<strong>La plage à pied :</strong> écrivez le nombre de minutes, c'est la première question.",
+   "<strong>Un salon pour l'hiver :</strong> lampes allumées, plaid, cheminée : ici, on vient aussi hors saison."
+  ],
+  "sources": [
+   [
+    "Cabinet Kohen Avocats : la résidence secondaire au Touquet et la limite de 120 jours",
+    "https://kohenavocats.fr/2026/12/13/location-saisonniere-le-touquet-residence-secondaire-120-jours-depassement/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : l'Enduropale du Touquet 2027",
+    "https://www.jds.fr/sports/l-enduropale-du-touquet-179918_A"
+   ],
+   [
+    "Fnac Spectacles : les festivals au Touquet",
+    "https://www.fnacspectacles.com/cityd/le-touquet-paris-plage-1461/concerts-festivals-93/festivals-2212/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la rue Saint-Jean",
+    "Boutiques, restaurants et plage à pied."
+   ],
+   [
+    "Le front de mer",
+    "Des appartements avec vue, très demandés l'été."
+   ],
+   [
+    "La forêt",
+    "De grandes villas au calme, idéales pour les familles."
+   ],
+   [
+    "Vers la Canche",
+    "Plus tranquille, près des promenades de la baie."
+   ]
+  ],
+  "qPhoto": "Au Touquet, soigne une photo d'intérieur en lumière d'hiver. Une bonne partie de tes voyageurs vient hors saison.",
+  "qMenage": "Au Touquet, les départs tombent le dimanche. Bloque ton équipe pour le lundi matin toute l'année."
+ },
+ {
+  "slug": "saint-gervais-les-bains",
+  "nom": "Saint-Gervais-les-Bains",
+  "insee": "74236",
+  "taxe": [
+   "Saint-Gervais-les-Bains|74",
+   "SAINT-GERVAIS-LES-BAINS"
+  ],
+  "coords": [
+   45.89,
+   6.71
+  ],
+  "adr": "155-165 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~1 470 annonces",
+  "desc": "Un vrai bourg de montagne au pied du Mont-Blanc, avec des thermes, du ski et un tramway qui grimpe vers les glaciers. Deux saisons, et des curistes entre les deux.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/saint-gervais-les-bains/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Une note d'agence immobilière de 2025 classe la commune parmi celles où la déclaration suffit, ce que la mairie doit vous confirmer. Je n'ai pas trouvé de règle propre à Saint-Gervais-les-Bains sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-décembre à début avril : la saison de ski (jusqu'au 4 avril en 2027, selon l'enneigement)",
+   "Mi-février : le Festival d'hiver de la Fondation Gautier Capuçon (annoncé du 16 au 18 février en 2027)",
+   "Mi-juillet : la Montée du Nid d'Aigle (le 17 juillet en 2027)",
+   "De juin à septembre : le Tramway du Mont-Blanc, la randonnée et les thermes"
+  ],
+  "menage": [
+   "<strong>Neige et bois :</strong> parquet et escaliers en bois n'aiment pas les chaussures mouillées : bac et tapis à l'entrée.",
+   "<strong>Curistes :</strong> ils restent plus longtemps. Proposez un ménage au milieu du séjour.",
+   "<strong>Routes d'hiver :</strong> laissez de la marge à l'équipe les samedis de neige, surtout en hauteur."
+  ],
+  "photo": [
+   "<strong>Le Mont-Blanc :</strong> si on le voit, c'est la première photo, tôt le matin.",
+   "<strong>Le chemin jusqu'aux pistes :</strong> à pied, navette ou voiture : écrivez-le clairement.",
+   "<strong>L'été aussi :</strong> ajoutez une image de terrasse ou d'alpage pour remplir juillet."
+  ],
+  "sources": [
+   [
+    "Mont-Blanc Immobilier : les nouveautés sur les meublés de tourisme, 2025",
+    "https://www.mont-blanc-immobilier.fr/medias/cms/wysi/Nouveaut%C3%A9s%20Location%20meubl%C3%A9s%20de%20tourisme.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Savoie Mont Blanc : la Montée du Nid d'Aigle 2027",
+    "https://hautesavoiemontblanc-tourisme.com/offres/la-montee-du-nid-daigle-40e-edition-saint-gervais-les-bains-fr-5869814/"
+   ],
+   [
+    "Savoie Mont Blanc : le Festival d'hiver de la Fondation Gautier Capuçon",
+    "https://hautesavoiemontblanc-tourisme.com/offres/festival-dhiver-fondation-gautier-capucon-saint-gervais-les-bains-fr-6157218/"
+   ],
+   [
+    "Guide Ski : l'hiver 2026-2027 à Saint-Gervais",
+    "https://guide-ski.fr/stations-de-ski-france/saint-gervais-hiver/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le bourg",
+    "Commerces, église et télécabine : la vie de village."
+   ],
+   [
+    "Le Fayet",
+    "En bas, près de la gare, des thermes et du tramway."
+   ],
+   [
+    "Le Bettex",
+    "Au pied des pistes, pour les skieurs."
+   ],
+   [
+    "Saint-Nicolas-de-Véroce",
+    "Un village en balcon face au Mont-Blanc, très calme."
+   ]
+  ],
+  "qPhoto": "À Saint-Gervais, photographie la vue tôt le matin. Le Mont-Blanc se couvre souvent dans la journée.",
+  "qMenage": "À Saint-Gervais, les samedis de neige compliquent tout. Donne une heure de marge à ton équipe."
+ },
+ {
+  "slug": "mandelieu-la-napoule",
+  "nom": "Mandelieu-la-Napoule",
+  "insee": "06079",
+  "taxe": [
+   "Mandelieu-la-Napoule|06",
+   "MANDELIEU-LA-NAPOULE"
+  ],
+  "coords": [
+   43.54,
+   6.93
+  ],
+  "adr": "135-145 €/nuit",
+  "occ": "60 % d'occupation",
+  "ann": "~1 140 annonces",
+  "desc": "La voisine de Cannes, avec ses ports, son château sur l'eau et ses collines de mimosas. Une clientèle de plage l'été, de congrès au printemps et de fête en février.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/mandelieu-la-napoule/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage dès la première nuit.</strong> D'après la mairie, elle est temporaire et au nom du propriétaire. Un numéro d'enregistrement à 13 caractères est aussi demandé, à afficher dans l'annonce. Vérifiez que votre règlement de copropriété permet la location touristique avant de déposer le dossier.",
+  "pics": [
+   "Mi-février : la Fête du Mimosa (du 10 au 14 février en 2027)",
+   "Mai : le Festival de Cannes, à quelques kilomètres",
+   "Toute l'année : les salons et congrès de Cannes",
+   "Juillet et août : les plages et les ports"
+  ],
+  "menage": [
+   "<strong>Semaines de congrès :</strong> arrivées tardives, départs à l'aube : une boîte à clés est indispensable.",
+   "<strong>Sel et sable :</strong> baies vitrées et balcons à reprendre à chaque passage en bord de mer.",
+   "<strong>Linge de plage :</strong> prévoyez un étendoir et des serviettes à part, sinon les vôtres iront à la mer."
+  ],
+  "photo": [
+   "<strong>Le balcon et le port :</strong> en fin de journée, avec les bateaux : c'est l'image attendue.",
+   "<strong>Un bureau pour les congressistes :</strong> table, prise et wifi visibles : ils réservent des semaines entières.",
+   "<strong>Le temps jusqu'à Cannes :</strong> en train et en voiture, écrit dans la légende."
+  ],
+  "sources": [
+   [
+    "Mairie de Mandelieu-la-Napoule : le changement d'usage",
+    "https://www.mandelieu.fr/19367-changement-d-usage.htm"
+   ],
+   [
+    "Mairie de Mandelieu-la-Napoule : la déclaration des meublés",
+    "https://www.mandelieu.fr/19370-declaration-des-meubles-de-tourisme.htm"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : la Fête du Mimosa 2027",
+    "https://cotedazurfrance.fr/offres/fete-du-mimosa-2027-le-mimosa-entre-en-jeu-mandelieu-la-napoule-fr-2830647/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La Napoule",
+    "Le château, le port et les restaurants : le coin le plus recherché."
+   ],
+   [
+    "Le bord de mer vers Cannes",
+    "Des résidences avec piscine, plage à pied."
+   ],
+   [
+    "Capitou",
+    "L'ancien village, plus calme et moins cher."
+   ],
+   [
+    "Les collines du Tanneron",
+    "Des villas avec vue, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Mandelieu, montre un vrai coin bureau. Les congressistes de Cannes regardent ça avant la plage.",
+  "qMenage": "À Mandelieu, les congrès de Cannes remplissent des semaines creuses. Garde une équipe disponible au printemps."
+ },
+ {
+  "slug": "sanary-sur-mer",
+  "nom": "Sanary-sur-Mer",
+  "insee": "83123",
+  "taxe": [
+   "Sanary-sur-Mer|83",
+   "SANARY-SUR-MER"
+  ],
+  "coords": [
+   43.12,
+   5.8
+  ],
+  "adr": "120-130 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~1 400 annonces",
+  "desc": "Un port de barques colorées, un marché connu dans toute la région et des plages familiales entre Bandol et Toulon. Une clientèle fidèle, qui revient souvent d'une année à l'autre.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/sanary-sur-mer/overview",
+  "usage": "<strong>Changement d'usage et numéro d'enregistrement, tous les deux en vigueur à Sanary.</strong> D'après l'office de tourisme, ils sont obligatoires avant même de demander le classement en étoiles, et la demande se fait sur declaloc.fr. Un diagnostic énergétique est aussi exigé pour un logement nouvellement proposé et soumis à cette autorisation. Vérifiez auprès de la mairie le cas de votre résidence principale.",
+  "pics": [
+   "Début mai : Just'Rosé, le festival des vins (du 8 au 10 mai en 2026)",
+   "Juillet et août : les fêtes du port et les feux d'artifice",
+   "Toute l'année : le marché, qui remplit le centre le mercredi matin",
+   "Septembre : la mer encore chaude et des séjours plus calmes"
+  ],
+  "menage": [
+   "<strong>Le mercredi, jour de marché :</strong> le centre est difficile en voiture. Évitez d'y prévoir un grand ménage le matin.",
+   "<strong>Familles l'été :</strong> sable, jouets et lits d'appoint : comptez une demi-heure de plus.",
+   "<strong>Fermeture d'hiver :</strong> aérez et passez une fois par mois : l'humidité de mer s'installe vite."
+  ],
+  "photo": [
+   "<strong>Les pointus du port :</strong> une photo d'ambiance des barques en bois situe la ville tout de suite.",
+   "<strong>La terrasse à l'ombre :</strong> montrez-la avec la table mise, le matin.",
+   "<strong>Le stationnement :</strong> une place privée en été vaut une vraie photo."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Sanary : dossier de classement 2026, avec les démarches obligatoires",
+    "https://www.sanary-tourisme.com/cote-dazur/uploads/2026/01/2026-DOSSIER-DE-CLASSEMENT-SANARY-TOURISME-WEB.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de Sanary : Just'Rosé 2026",
+    "https://www.sanary-tourisme.com/en/im-here/agenda/all-events/7648408_justrose-2026"
+   ],
+   [
+    "Fréquence Sud : l'été à Sanary",
+    "https://www.frequence-sud.fr/art-62521-l_ete_a_sanary__sanary-sur-mer"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et le centre",
+    "Ruelles, terrasses et marché : tout à pied."
+   ],
+   [
+    "Portissol",
+    "Une petite baie abritée, à dix minutes du port."
+   ],
+   [
+    "La Gorguette",
+    "Des plages familiales vers Bandol."
+   ],
+   [
+    "Les hauteurs",
+    "Des villas au calme, avec jardin et parfois vue mer."
+   ]
+  ],
+  "qPhoto": "À Sanary, une photo du port et de ses barques vend la ville. Garde-la en troisième position.",
+  "qMenage": "À Sanary, évite les ménages du mercredi matin dans le centre. Le marché bloque le quartier."
+ },
+ {
+  "slug": "amboise",
+  "nom": "Amboise",
+  "insee": "37003",
+  "taxe": [
+   "Amboise|37",
+   "AMBOISE"
+  ],
+  "coords": [
+   47.41,
+   0.98
+  ],
+  "adr": "105-115 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~480 annonces",
+  "desc": "Un château royal au-dessus de la Loire, la dernière maison de Léonard de Vinci et des maisons creusées dans la roche. Des couples, des familles et des cyclistes, d'avril à octobre.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/amboise/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Amboise sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-juillet à août : les soirées au Clos Lucé (du 16 au 18 juillet en 2026 pour les Nocturnes théâtrales)",
+   "Fin novembre à début janvier : les Fééries de Noël au Clos Lucé (du 28 novembre 2026 au 3 janvier 2027)",
+   "D'avril à octobre : les châteaux et la Loire à Vélo",
+   "Ponts de printemps : les week-ends en couple"
+  ],
+  "menage": [
+   "<strong>Une ou deux nuits :</strong> on enchaîne les châteaux. Votre prix doit couvrir un ménage à chaque départ.",
+   "<strong>Cyclistes :</strong> un abri fermé et un chiffon pour les vélos évitent les traces dans l'entrée.",
+   "<strong>Tuffeau et maisons troglodytes :</strong> la pierre claire marque et garde l'humidité : aérez, et pas de produit acide."
+  ],
+  "photo": [
+   "<strong>La vue sur le château ou la Loire :</strong> en fin de journée, depuis la fenêtre si possible.",
+   "<strong>La pierre :</strong> une lumière de côté fait ressortir le tuffeau.",
+   "<strong>Le garage à vélos :</strong> une photo simple, mais elle décide beaucoup de réservations."
+  ],
+  "sources": [
+   [
+    "Ville d'Amboise : règlement de la taxe de séjour",
+    "https://www.ville-amboise.fr/fileadmin/www.ville-amboise.fr/MEDIA/Mairie/Reglement_de_la_taxe_de_sejour.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Touraine Val de Loire : les Fééries de Noël à Amboise",
+    "https://www.tourainevaldeloire.com/en/agenda/all-the-diary/feeries-de-noel-amboise-en-5258966/"
+   ],
+   [
+    "Touraine Val de Loire : les Nocturnes théâtrales",
+    "https://www.tourainevaldeloire.com/en/agenda/all-the-diary/nocturnes-theatrales-amboise-en-5460573"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre, au pied du château",
+    "Rues piétonnes et restaurants : le plus demandé."
+   ],
+   [
+    "Vers le Clos Lucé",
+    "À quelques minutes à pied, plus calme le soir."
+   ],
+   [
+    "Le Bout-des-Ponts",
+    "Sur l'autre rive, près de la gare, avec la vue sur le château."
+   ],
+   [
+    "Les coteaux et les vignes",
+    "Maisons troglodytes et gîtes, voiture utile."
+   ]
+  ],
+  "qPhoto": "À Amboise, montre où dorment les vélos. La Loire à Vélo passe ici, et beaucoup de voyageurs choisissent sur ce point.",
+  "qMenage": "À Amboise, les séjours sont courts. Compte un ménage complet à chaque départ, d'avril à octobre."
+ },
+ {
+  "slug": "la-clusaz",
+  "nom": "La Clusaz",
+  "insee": "74080",
+  "taxe": [
+   "La Clusaz|74",
+   "LA CLUSAZ"
+  ],
+  "coords": [
+   45.9,
+   6.42
+  ],
+  "adr": "315-325 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~850 annonces",
+  "desc": "Un village de chalets dans les Aravis, à moins d'une heure d'Annecy. Du ski, du reblochon et des prix de nuit parmi les plus élevés de nos pages.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/la-clusaz/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La mairie demande de déclarer chaque meublé sur declaloc.fr. D'après sa lettre aux hébergeurs de 2025, le récépissé sert de numéro d'enregistrement. Je n'ai pas trouvé de règle propre à La Clusaz sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-décembre à fin avril : la saison de ski (du 12 décembre 2026 au 25 avril 2027 pour le secteur le plus tardif)",
+   "Fin janvier : la Nocturne des Fondus aux Confins (le 29 janvier en 2027)",
+   "Mi-avril : le Défi Foly, sur le lac des Confins (le 18 avril en 2027)",
+   "Juillet et août : randonnée, vélo et fraîcheur d'altitude"
+  ],
+  "menage": [
+   "<strong>Grands chalets :</strong> plusieurs salles de bains et beaucoup de lits : prévoyez deux personnes, pas une seule plus longtemps.",
+   "<strong>Cuir, bois et peaux :</strong> donnez à l'équipe la liste des produits autorisés, matière par matière.",
+   "<strong>Spa et sauna :</strong> contrôle de l'eau et nettoyage à noter à chaque départ."
+  ],
+  "photo": [
+   "<strong>Le chalet sous la neige :</strong> à la tombée du jour, lumières allumées : c'est l'image qui justifie le prix.",
+   "<strong>La grande table :</strong> on vient en groupe. Montrez-la dressée pour le bon nombre.",
+   "<strong>Une série d'été :</strong> refaites la terrasse et la vue en juillet, sans neige."
+  ],
+  "sources": [
+   [
+    "Mairie de La Clusaz : la taxe de séjour et la déclaration des meublés",
+    "https://www.laclusaz.org/taxe-de-sejour-meubles/"
+   ],
+   [
+    "Mairie de La Clusaz : lettre d'information aux hébergeurs, 2025",
+    "https://www.laclusaz.org/wp-content/uploads/2025/05/Lettre-dinformation-aux-hebergeurs.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "La Clusaz : l'ouverture du domaine skiable",
+    "https://www.laclusaz.com/ski/ski-alpin/ouverture-domaine-skiable/"
+   ],
+   [
+    "Savoie Mont Blanc : la Nocturne des Fondus 2027",
+    "https://hautesavoiemontblanc-tourisme.com/en/offers/la-nocturne-des-fondus-la-clusaz-en-6803226/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "L'église, les commerces et les remontées à pied."
+   ],
+   [
+    "Les Confins",
+    "Un vallon calme, avec le lac et le ski de fond."
+   ],
+   [
+    "Le Crêt du Merle",
+    "En hauteur, au bord des pistes."
+   ],
+   [
+    "Vers le col des Aravis",
+    "Des chalets isolés avec vue, voiture équipée nécessaire."
+   ]
+  ],
+  "qPhoto": "À La Clusaz, fais deux séries de photos, hiver et été. À ce prix, le voyageur veut voir la saison qu'il réserve.",
+  "qMenage": "À La Clusaz, un grand chalet se nettoie à deux. Réserve ton équipe avant l'automne."
+ },
+ {
+  "slug": "les-gets",
+  "nom": "Les Gets",
+  "insee": "74134",
+  "taxe": [
+   "Les Gets|74",
+   "LES GETS"
+  ],
+  "coords": [
+   46.16,
+   6.67
+  ],
+  "adr": "260-270 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~980 annonces",
+  "desc": "Un village de chalets familial dans les Portes du Soleil, relié à Morzine. Le ski l'hiver, le VTT l'été, et les Championnats du monde à la fin d'août 2027.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/les-gets/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Les Gets sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-décembre à mi-avril : la saison de ski (du 12 décembre 2026 au 11 avril 2027)",
+   "Mi-juin : une manche de la Coupe du monde de VTT (annoncée du 18 au 20 juin en 2027)",
+   "Fin août : les épreuves de VTT des Championnats du monde de cyclisme (annoncées du 26 au 28 août en 2027)",
+   "Juillet et août : le Bike Park et le lac"
+  ],
+  "menage": [
+   "<strong>VTT et boue :</strong> un point d'eau dehors et un local fermé protègent tout le logement.",
+   "<strong>Fin août 2027 :</strong> les Championnats du monde vont remplir la vallée. Réservez l'équipe dès maintenant.",
+   "<strong>Samedis d'hiver :</strong> tout le monde change le même jour. Un départ à 10 h laisse le temps de bien faire."
+  ],
+  "photo": [
+   "<strong>Le local à skis et à vélos :</strong> montrez-le ouvert et rangé : il sert aux deux saisons.",
+   "<strong>Le chalet depuis dehors :</strong> avec les géraniums l'été ou la neige l'hiver.",
+   "<strong>Les chambres des enfants :</strong> la clientèle est familiale : lits superposés et barrières bien visibles."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Les Gets : les Championnats du monde de cyclisme 2027",
+    "https://www.lesgets.com/en/?p=63331"
+   ],
+   [
+    "Vojo : le calendrier de la Coupe du monde de VTT 2027",
+    "https://www.vojomag.com/news/coupe-du-monde-vtt-2027-le-calendrier-xc-et-dh-devoile/"
+   ],
+   [
+    "Les Gets : les dates d'ouverture de l'hiver",
+    "https://pass.lesgets.com/en/la-station/ouvertures-horaires-hiver"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre du village",
+    "Commerces, patinoire et remontées à pied."
+   ],
+   [
+    "Les Chavannes",
+    "En altitude, au bord des pistes."
+   ],
+   [
+    "Le secteur du Mont Chéry",
+    "Sur l'autre versant, plus calme et bien exposé."
+   ],
+   [
+    "Vers Morzine",
+    "Des chalets dispersés, navette ou voiture utile."
+   ]
+  ],
+  "qPhoto": "Aux Gets, montre le local à vélos. En août 2027, les Championnats du monde amènent des passionnés de VTT.",
+  "qMenage": "Aux Gets, réserve ton équipe pour la fin août 2027. Les Championnats du monde vont remplir la vallée."
+ },
+ {
+  "slug": "serris",
+  "nom": "Serris",
+  "insee": "77449",
+  "taxe": [
+   "Serris|77",
+   "SERRIS"
+  ],
+  "coords": [
+   48.86,
+   2.79
+  ],
+  "adr": "135-145 €/nuit",
+  "occ": "70 % d'occupation",
+  "ann": "~540 annonces",
+  "desc": "Au cœur du Val d'Europe, à quelques minutes de Disneyland Paris. Des familles du monde entier toute l'année, et des logements occupés sept nuits sur dix.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/serris/overview",
+  "usage": "<strong>Tout logement qui n'est pas votre résidence principale : autorisation de changement d'usage.</strong> D'après Val d'Europe Agglomération, elle dure un an, se renouvelle, et se limite à un meublé par personne et par commune pour un particulier. Pour une société, la règle change selon la zone, avec une compensation dans certains secteurs. La demande se fait sur declaloc.fr.",
+  "faqPlafond": "À Serris, une résidence principale peut être louée <strong>120 nuitées par an</strong> sans autorisation de changement d'usage, d'après Val d'Europe Agglomération. Au-delà, elle devient nécessaire.",
+  "pics": [
+   "Toute l'année : Disneyland Paris, avec des pointes à chaque vacances scolaires",
+   "Avril : les 35 ans du parc (le 12 avril en 2027)",
+   "Octobre : Halloween au parc",
+   "De mi-novembre à début janvier : la saison de Noël"
+  ],
+  "menage": [
+   "<strong>Rotations très serrées :</strong> sept nuits sur dix sont louées. Une équipe avec un remplaçant n'est pas un luxe.",
+   "<strong>Retours après le feu d'artifice :</strong> on rentre tard et on repart tôt : arrivée autonome et consignes courtes.",
+   "<strong>Familles nombreuses :</strong> lit bébé, chaise haute et draps d'appoint à vérifier à chaque passage."
+  ],
+  "photo": [
+   "<strong>Les couchages :</strong> une photo par lit, avec le nombre en légende : c'est le premier tri des familles.",
+   "<strong>Le trajet jusqu'au parc :</strong> en bus, à pied ou en RER, avec le temps réel.",
+   "<strong>Un décor sobre :</strong> évitez les personnages Disney sur vos images : ils sont protégés."
+  ],
+  "sources": [
+   [
+    "Val d'Europe Agglomération : la réglementation des meublés de tourisme",
+    "https://www.valdeuropeagglo.fr/reglementation-des-meubles-de-tourisme-a-val-deurope/"
+   ],
+   [
+    "Val d'Europe Agglomération : la foire aux questions",
+    "https://www.valdeuropeagglo.fr/foire-aux-questions-2/"
+   ],
+   [
+    "Ville de Serris : les meublés de tourisme",
+    "https://www.serris.fr/actualites-109/meubles-de-tourisme-2571.html?cHash=9a72be24aa3f7c36c5e552a22364f31b"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : Disneyland Paris en 2026, saisons et nouveautés",
+    "https://www.sortiraparis.com/arts-culture/balades/articles/218661-covid-disneyland-paris-rouvre-ses-portes-mi-juin"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Autour de la gare du Val d'Europe",
+    "RER, centre commercial et restaurants : le plus pratique."
+   ],
+   [
+    "La place de Toscane",
+    "Un décor italien, avec des terrasses à pied."
+   ],
+   [
+    "Le bourg de Serris",
+    "L'ancien village, plus calme."
+   ],
+   [
+    "Vers la Vallée Village",
+    "Des résidences récentes, à quelques minutes du parc."
+   ]
+  ],
+  "qPhoto": "À Serris, photographie chaque couchage. Les familles comptent les lits avant de regarder le salon.",
+  "qMenage": "À Serris, les logements tournent sans arrêt. Prévois un remplaçant pour chaque période de vacances."
+ },
+ {
+  "slug": "saint-denis",
+  "nom": "Saint-Denis",
+  "insee": "93066",
+  "taxe": [
+   "Saint-Denis|93",
+   "SAINT-DENIS"
+  ],
+  "coords": [
+   48.94,
+   2.36
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~1 030 annonces",
+  "desc": "La basilique des rois de France, le Stade de France et le métro vers Paris. Des soirs de concert très demandés, et des voyageurs qui cherchent moins cher que la capitale.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage.</strong> D'après Actu-Juridique, elle s'applique dans toutes les communes de Seine-Saint-Denis, et une compensation peut être exigée. La ville traite ces demandes avec ses démarches d'urbanisme. Je n'ai pas trouvé son règlement détaillé : demandez-le avant d'acheter ou de publier.",
+  "pics": [
+   "Avril et mai : les grands concerts du Stade de France (U2 les 5, 8 et 9 mai en 2027)",
+   "Février et mars : les matchs de rugby du XV de France",
+   "Toute l'année : la basilique et les séjours à Paris",
+   "En semaine : les salons et les entreprises de La Plaine"
+  ],
+  "menage": [
+   "<strong>Soirs de concert :</strong> arrivée l'après-midi, retour à minuit : arrivée autonome et consigne de calme affichée.",
+   "<strong>Une seule nuit :</strong> fixez un prix qui couvre le ménage complet les soirs de stade.",
+   "<strong>Immeubles habités :</strong> rappelez les horaires de bruit : les voisins sont votre premier risque."
+  ],
+  "photo": [
+   "<strong>Le plan du métro :</strong> une image simple avec le temps jusqu'au stade et jusqu'au centre de Paris.",
+   "<strong>Une entrée rassurante :</strong> porte, hall et éclairage : montrez-les, beaucoup de voyageurs se posent la question.",
+   "<strong>Un lit soigné :</strong> après un concert, c'est lui qu'on attend."
+  ],
+  "sources": [
+   [
+    "Actu-Juridique : la location saisonnière en Seine-Saint-Denis",
+    "https://www.actu-juridique.fr/civil/marche-et-reglementation-de-la-location-saisonniere-en-seine-saint-denis-etat-des-lieux/"
+   ],
+   [
+    "Ville de Saint-Denis : les démarches d'urbanisme",
+    "https://ville-saint-denis.fr/demarches-durbanisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Infoconcert : les concerts au Stade de France",
+    "https://www.infoconcert.com/salle/stade-de-france-8531/concerts"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La Plaine et le Stade de France",
+    "Bureaux, RER et stade : fort les soirs d'événement."
+   ],
+   [
+    "Le centre et la basilique",
+    "Marché, commerces et métro ligne 13."
+   ],
+   [
+    "Pleyel",
+    "Un quartier en plein changement, avec le métro 14."
+   ],
+   [
+    "Le bord du canal",
+    "Des immeubles récents, à vélo vers Paris."
+   ]
+  ],
+  "qPhoto": "À Saint-Denis, écris le temps de trajet jusqu'au stade. C'est la première chose que cherche un spectateur.",
+  "qMenage": "À Saint-Denis, surveille le calendrier du Stade de France. Chaque concert demande une équipe le lendemain matin."
+ },
+ {
+  "slug": "l-ile-d-yeu",
+  "nom": "L'Île-d'Yeu",
+  "insee": "85113",
+  "taxe": [
+   "L'Ile-d'Yeu|85",
+   "L'ILE-D'YEU"
+  ],
+  "coords": [
+   46.72,
+   -2.35
+  ],
+  "adr": "190-200 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~570 annonces",
+  "desc": "Une île sans pont, avec un port de pêche, une côte sauvage et des vélos partout. Des familles fidèles l'été, et des règles de location parmi les plus strictes de la région.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire",
+  "usage": "<strong>Résidence secondaire : autorisation obligatoire, avec un quota.</strong> D'après la mairie, depuis le 1er janvier 2026, un seul meublé est permis par foyer fiscal, l'autorisation dure 3 ans et ne se transmet pas. Le total est limité à 13 % des logements de l'île, avec une liste d'attente. Un diagnostic énergétique classé de A à E est exigé. Un numéro d'enregistrement est aussi demandé.",
+  "faqPlafond": "À l'Île-d'Yeu, une résidence principale louée <strong>120 jours par an ou moins</strong> n'a pas besoin de l'autorisation, d'après la mairie. Au-delà, elle suit les mêmes règles qu'un meublé.",
+  "pics": [
+   "Début août : le festival Viens dans mon Île (les 3, 5 et 7 août en 2026)",
+   "Mi-juin : le Trail de l'Île d'Yeu (annoncé les 19 et 20 juin en 2027)",
+   "Juillet et août : les semaines en famille, réservées très tôt",
+   "Mai et septembre : le vélo et la côte sauvage au calme"
+  ],
+  "menage": [
+   "<strong>Tout dépend du bateau :</strong> calez les horaires d'arrivée et de départ sur les traversées, pas sur 11 h et 16 h.",
+   "<strong>Le linge :</strong> prévoyez un jeu d'avance sur l'île : un retard de livraison peut coûter un séjour.",
+   "<strong>Sable et vélos :</strong> une douche dehors et un rangement pour les vélos font gagner du temps à chaque passage."
+  ],
+  "photo": [
+   "<strong>Les murs blancs et les volets :</strong> la façade en plein soleil dit tout de suite où l'on est.",
+   "<strong>Les vélos :</strong> montrez-les s'ils sont fournis : sur l'île, c'est un vrai argument.",
+   "<strong>La distance au port :</strong> en minutes à pied et à vélo, car on arrive sans voiture."
+  ],
+  "sources": [
+   [
+    "Mairie de l'Île d'Yeu : les locations touristiques",
+    "https://mairie.ile-yeu.fr/locations-touristiques/"
+   ],
+   [
+    "Mairie de l'Île d'Yeu : foire aux questions sur le changement d'usage",
+    "https://mairie.ile-yeu.fr/wp-content/uploads/2025/03/FAQ_Changement-dusage.pdf"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : Viens dans mon Île",
+    "https://www.festivalenfrance.com/festival/viens-dans-mon-ile"
+   ],
+   [
+    "Miles Republic : le Trail de l'Île d'Yeu",
+    "https://fr.milesrepublic.com/event/trail-de-lile-dyeu-1705"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Port-Joinville",
+    "Le port, les bateaux et les commerces : pratique sans voiture."
+   ],
+   [
+    "Saint-Sauveur",
+    "L'ancien bourg au centre de l'île, ruelles blanches."
+   ],
+   [
+    "La Meule",
+    "Un petit port dans la côte sauvage, très calme."
+   ],
+   [
+    "Les plages de l'est",
+    "Sable fin et maisons de famille, à vélo du port."
+   ]
+  ],
+  "qPhoto": "À l'Île-d'Yeu, montre les vélos et la distance au port. Tes voyageurs arrivent en bateau, sans voiture.",
+  "qMenage": "À l'Île-d'Yeu, les horaires de bateau commandent tout. Donne-les à ton équipe au début de chaque semaine."
+ }
+]
