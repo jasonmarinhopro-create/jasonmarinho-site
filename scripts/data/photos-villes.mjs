@@ -171,6 +171,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Echtner",
     "licence": "CC BY 3.0"
   },
+  "arles": {
+    "page": "https://commons.wikimedia.org/wiki/File:Arles_-_2017-05-24_-_Roman_Amphitheatre_-_3804.jpg",
+    "auteur": "PierreSelim",
+    "licence": "CC BY 3.0"
+  },
+  "saint-remy-de-provence": {
+    "page": "https://commons.wikimedia.org/wiki/File:Side_street_in_Saint-R%C3%A9my-de-Provence.jpg",
+    "auteur": "londonexpat",
+    "licence": "CC BY-SA 2.0"
+  },
+  "sainte-maxime": {
+    "page": "https://commons.wikimedia.org/wiki/File:Digue_et_plage_de_Sainte-Maxime.jpg",
+    "auteur": "André ALLIOT",
+    "licence": "CC BY-SA 4.0"
+  },
+  "thonon-les-bains": {
+    "page": "https://commons.wikimedia.org/wiki/File:Port_de_Rives_in_Thonon-les-Bains_11.jpg",
+    "auteur": "Krzysztof Golik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "bourg-saint-maurice": {
+    "page": "https://commons.wikimedia.org/wiki/File:Arc_1600_and_Bourg-Saint-Maurice.jpg",
+    "auteur": "DimiTalen",
+    "licence": "CC0"
+  },
+  "gerardmer": {
+    "page": "https://commons.wikimedia.org/wiki/File:G%C3%A9rardmer_-_Lac_28.jpg",
+    "auteur": "photography taken by Christophe.Finot",
+    "licence": "CC BY-SA 3.0"
+  },
+  "tarbes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Place_de_Verdun,_Tarbes,_Hautes-Pyr%C3%A9n%C3%A9es,_France.jpg",
+    "auteur": "Florent Pécassou",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cassis": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cassis-Port.jpg",
+    "auteur": "Jean-Christophe BENOIST",
+    "licence": "CC BY 3.0"
+  },
+  "calvi": {
+    "page": "https://commons.wikimedia.org/wiki/File:0_Calvi_-_Port_et_citadelle_(1).JPG",
+    "auteur": "Jean-Pol GRANDMONT",
+    "licence": "CC BY-SA 3.0"
+  },
+  "lacanau": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lacanau-ocean_plage_2013(05).JPG",
+    "auteur": "Azotte",
+    "licence": "CC BY-SA 3.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",
@@ -215,11 +265,6 @@ export const PHOTOS_COMMONS = {
     "page": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
     "auteur": "Celuici",
     "licence": "CC BY-SA 4.0"
-  },
-  "cassis": {
-    "page": "https://commons.wikimedia.org/wiki/File:Cassis-Port.jpg",
-    "auteur": "Jean-Christophe BENOIST",
-    "licence": "CC BY 3.0"
   },
   "chambery": {
     "page": "https://commons.wikimedia.org/wiki/File:Panorama_Chamb%C3%A9ry_-_Rotonde_%2B_TGV.JPG",

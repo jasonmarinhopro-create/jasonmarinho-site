@@ -126,9 +126,18 @@ export const VILLES = [
   { slug: 'villeurbanne', nom: "Villeurbanne", insee: '69266', pages: LES_4 },
   { slug: 'cholet', nom: "Cholet", insee: '49099', pages: LES_4 },
   { slug: 'biscarrosse', nom: "Biscarrosse", insee: '40046', pages: LES_4 },
+  { slug: 'arles', nom: "Arles", insee: '13004', pages: LES_4 },
+  { slug: 'saint-remy-de-provence', nom: "Saint-Rémy-de-Provence", insee: '13100', pages: LES_4 },
+  { slug: 'sainte-maxime', nom: "Sainte-Maxime", insee: '83115', pages: LES_4 },
+  { slug: 'thonon-les-bains', nom: "Thonon-les-Bains", insee: '74281', pages: LES_4 },
+  { slug: 'bourg-saint-maurice', nom: "Bourg-Saint-Maurice", insee: '73054', pages: LES_4 },
+  { slug: 'gerardmer', nom: "Gérardmer", insee: '88196', pages: LES_4 },
+  { slug: 'tarbes', nom: "Tarbes", insee: '65440', pages: LES_4 },
+  { slug: 'calvi', nom: "Calvi", insee: '2B050', pages: LES_4 },
+  { slug: 'lacanau', nom: "Lacanau", insee: '33214', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
-  { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: [], revenus: 'cassis' },
+  { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },
   { slug: 'courchevel', nom: 'Courchevel', insee: '73227', pages: [], revenus: 'courchevel' },
   { slug: 'val-d-isere', nom: "Val-d'Isère", insee: '73304', pages: [], revenus: 'val-d-isere' },
 

@@ -2208,6 +2208,413 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés de Nouvelle-Aquitaine, dont Biscarrosse (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine"}]},
   },
 
+  arles: {
+    ...ville({
+      "ville": "Arles",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire</strong>, délivrée par la mairie pour 3 ans d'après le règlement municipal de 2024. Un numéro d'enregistrement doit aussi figurer sur toutes les annonces, même pour une résidence principale.",
+      "faqPlafond": "À Arles, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, avec un numéro d'enregistrement. Au-delà, et pour toute résidence secondaire, le règlement municipal exige une autorisation de changement d'usage.",
+      "pics": [
+        "De juillet à début octobre : les Rencontres de la photographie (du 5 juillet au 3 octobre en 2027), avec un pic la première semaine",
+        "Pâques : la feria, qui ouvre la saison",
+        "Mi-septembre : la Feria du Riz (du 11 au 13 septembre en 2026)",
+        "Printemps et automne : la Camargue, les Alpilles et les week-ends culturels"
+      ],
+      "menage": [
+        "<strong>Semaine d'ouverture des Rencontres :</strong> toute la ville est pleine en même temps. Réservez votre équipe dès le printemps.",
+        "<strong>Maisons anciennes :</strong> escaliers étroits, tomettes et poutres. Le ménage prend plus de temps que dans un appartement récent de même taille.",
+        "<strong>Moustiques et poussière :</strong> aux portes de la Camargue, contrôlez les moustiquaires et les rebords de fenêtres à chaque passage."
+      ],
+      "photo": [
+        "<strong>Un public qui a l'œil :</strong> beaucoup de voyageurs viennent pour la photographie. Des images soignées font vraiment la différence ici.",
+        "<strong>Ce qui fait cliquer :</strong> une terrasse sur les toits, une pierre apparente, des volets de couleur.",
+        "<strong>Lumière :</strong> elle est dure à midi. Prévoyez la séance le matin ou en fin de journée."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Arles : faire de la location saisonnière",
+          "url": "https://arles.fr/sinvestir/location-saisonniere/"
+        },
+        {
+          "label": "Ville d'Arles : règlement du changement d'usage, 2024",
+          "url": "https://arles.fr/app/uploads/2024/03/Deliberation-2024_0066-Nouveau-reglement-municipal-relatif-au-changement-dusage-de-locaux-dhabitation-pour-la-location-saisonniere.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : les Rencontres d'Arles",
+          "url": "https://www.jds.fr/expos/les-rencontres-d-arles-265522_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Arles (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/arles/overview"}]},
+  },
+
+  'saint-remy-de-provence': {
+    ...ville({
+      "ville": "Saint-Rémy-de-Provence",
+      "usage": "<strong>Numéro d'enregistrement obligatoire pour tout meublé de tourisme</strong>, résidence principale ou non : la mairie le délivre et il doit apparaître dans l'annonce. Pour une résidence secondaire, demandez aussi en mairie si une autorisation de changement d'usage est exigée.",
+      "pics": [
+        "Lundi de Pentecôte : la fête de la Transhumance (le 25 mai en 2026)",
+        "Juin à septembre : la haute saison des mas avec piscine",
+        "Mercredi matin : le grand marché provençal, toute l'année",
+        "Avril, mai et octobre : randonnée dans les Alpilles, vélo et séjours de couples"
+      ],
+      "menage": [
+        "<strong>Mas et grandes maisons :</strong> comptez la piscine, le pool house et les terrasses à part. Un forfait à la surface habitable ne suffit pas.",
+        "<strong>Clientèle exigeante :</strong> draps repassés, accueil soigné et vaisselle impeccable. Prévoyez une liste de contrôle avec photos.",
+        "<strong>Mistral :</strong> après un jour de vent, repassez sur les terrasses et le mobilier avant l'arrivée."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la piscine, les oliviers, une table dressée sous une treille.",
+        "<strong>Le détail :</strong> tissus, pierre et objets chinés. Quelques gros plans justifient un prix élevé.",
+        "<strong>Timing :</strong> choisissez la mi-juin, avec la lavande et le jardin au plus beau."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Saint-Rémy-de-Provence : taxe de séjour et enregistrement",
+          "url": "https://www.mairie-saintremydeprovence.com/vos-demarches/demarches-mairie/taxes-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence-Alpes-Côte d'Azur Tourisme : Transhumance 2026",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/transhumance-2026-saint-remy-de-provence-en-3090470"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirROI : marché de la location courte durée à Saint-Rémy-de-Provence (annonces, occupation, prix moyen)","url":"https://www.airroi.com/airbnb-data/france/provence-alpes-c%C3%B4te-d'azur/saint-r%C3%A9my-de-provence"}]},
+  },
+
+  'sainte-maxime': {
+    ...ville({
+      "ville": "Sainte-Maxime",
+      "usage": "<strong>Déclaration préalable en mairie obligatoire</strong> pour une résidence secondaire : l'office de tourisme demande d'ailleurs un numéro d'enregistrement valide pour classer un meublé. Demandez à la mairie si une autorisation de changement d'usage est aussi exigée.",
+      "pics": [
+        "Juillet et août : plages et golfe de Saint-Tropez, la très haute saison",
+        "Début février : le Corso du Mimosa, sur la promenade (le 7 février en 2027)",
+        "Mai, juin et septembre : couples, plaisance et longs week-ends",
+        "Fin septembre et début octobre : les régates de Saint-Tropez, juste en face"
+      ],
+      "menage": [
+        "<strong>Circulation du golfe :</strong> l'été, la route côtière est saturée. Choisissez une équipe installée à Sainte-Maxime même.",
+        "<strong>Appartements vue mer :</strong> le sel marque les vitres et les garde-corps. Un coup de chiffon à chaque départ garde la vue nette.",
+        "<strong>Villas des collines :</strong> piscine, jardin et accès en pente. Prévoyez du temps en plus pour les extérieurs."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> le golfe depuis la terrasse, la piscine, un salon ouvert sur la mer.",
+        "<strong>Vue mer :</strong> photographiez-la depuis l'intérieur, avec la baie ouverte, pour montrer ce que l'on voit vraiment.",
+        "<strong>Timing :</strong> faites les photos en mai, avant les parasols et la foule."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Sainte-Maxime : classement de meublés",
+          "url": "https://www.sainte-maxime.com/fr/footer/classement-de-meubles/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : Corso du Mimosa",
+          "url": "https://cotedazurfrance.fr/offres/corso-du-mimosa-sainte-maxime-fr-5226569/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés de Provence-Alpes-Côte d'Azur, dont Sainte-Maxime (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur"}]},
+  },
+
+  'thonon-les-bains': {
+    ...ville({
+      "ville": "Thonon-les-Bains",
+      "usage": "<strong>Déclaration avec enregistrement obligatoire en mairie</strong>, votée par la Ville en 2023. Les textes locaux mentionnent aussi une autorisation de changement d'usage hors résidence principale, mais le portail de la commune n'est pas clair sur ce point : faites-vous confirmer la règle par la mairie avant de louer.",
+      "pics": [
+        "Juillet et août : le Léman, les plages et le port de Rives",
+        "Fin juillet : les Fondus du Macadam, festival des arts de la rue (du 29 juillet au 1er août en 2026)",
+        "Début septembre : la foire de Crête, le premier jeudi du mois",
+        "De décembre à mars : skieurs en route vers les Portes du Soleil et étapes d'une nuit"
+      ],
+      "menage": [
+        "<strong>Séjours variés :</strong> une nuit d'étape l'hiver, trois semaines pour une cure. Prévoyez deux tarifs avec votre équipe.",
+        "<strong>Main-d'œuvre :</strong> la Suisse voisine attire beaucoup de salariés. Trouvez votre équipe tôt et proposez des passages réguliers.",
+        "<strong>Calcaire :</strong> surveillez les parois de douche et la robinetterie, un détail que les voyageurs voient tout de suite."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> le lac depuis le balcon, une terrasse, les montagnes derrière.",
+        "<strong>Deux saisons :</strong> une série l'été et une photo d'hiver chaleureuse, l'annonce sert toute l'année.",
+        "<strong>Brume du lac :</strong> choisissez une matinée claire, sinon la vue disparaît."
+      ],
+      "sources": [
+        {
+          "label": "Thonon-les-Bains : déclarer un meublé de tourisme",
+          "url": "https://thonon.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Conseil municipal de Thonon, 20 mars 2023",
+          "url": "https://www.ville-thonon.fr/app/uploads/2024/03/proces-verbal-CM-20-03-2023.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Haute-Savoie Mont-Blanc : les Fondus du Macadam",
+          "url": "https://hautesavoiemontblanc-tourisme.com/en/offers/fondus-du-macadam-festival-thonon-les-bains-en-5895726/"
+        },
+        {
+          "label": "Haute-Savoie Mont-Blanc : la foire de Crête",
+          "url": "https://hautesavoiemontblanc-tourisme.com/en/offers/539th-crete-fair-thonon-les-bains-en-5866293/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Thonon-les-Bains (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/thonon-les-bains/overview"}]},
+  },
+
+  'bourg-saint-maurice': {
+    ...ville({
+      "ville": "Bourg-Saint-Maurice",
+      "usage": "<strong>Enregistrement obligatoire pour chaque logement</strong>, y compris une résidence principale : le numéro doit figurer sur toutes les annonces. Hors résidence principale, une demande de changement d'usage est aussi à faire en ligne, avec des précisions selon les secteurs des Arcs : suivez le guide de la mairie.",
+      "pics": [
+        "Du 12 décembre 2026 au 24 avril 2027 : la saison d'hiver des Arcs, avec un pic en février",
+        "Mi-juillet : la fête de l'Edelweiss, au bourg (le 12 juillet en 2026)",
+        "De mi-juin à mi-septembre : vélo, randonnée et eaux vives",
+        "Mi-août : le festival Les Jours Heureux (du 11 au 14 août en 2026)"
+      ],
+      "menage": [
+        "<strong>Samedi en station :</strong> tout tourne le même jour, sur quelques heures. Une équipe par résidence évite les trajets.",
+        "<strong>Neige et sel :</strong> prévoyez des bacs à chaussures et un vrai lavage des sols à chaque départ.",
+        "<strong>Station ou bourg :</strong> la route de montée peut bloquer. Demandez à l'équipe si elle vit en haut ou en bas."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> les sommets depuis le balcon, un coin chaleureux, l'accès aux pistes.",
+        "<strong>Deux saisons :</strong> prenez la vue sous la neige et en été, puis changez la couverture au printemps.",
+        "<strong>Petites surfaces :</strong> montrez les couchages un par un et le casier à skis."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Bourg-Saint-Maurice : meublés de tourisme",
+          "url": "https://www.bourgsaintmaurice.fr/demarches-administratives/meubles-de-tourisme"
+        },
+        {
+          "label": "Les Arcs : les démarches du loueur",
+          "url": "https://en.lesarcs.com/maison-des-proprietaires/tax-info/obligatory-steps-to-be-taken-by-the-lessor"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Les Arcs : dates d'ouverture",
+          "url": "https://www.lesarcs.com/en/news-top-les-arcs-press-headquarters"
+        },
+        {
+          "label": "Les Arcs : la fête de l'Edelweiss",
+          "url": "https://en.lesarcs.com/to-do-in-les-arcs/events/the-edelweiss-festival"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés d'Auvergne-Rhône-Alpes, dont Bourg-Saint-Maurice (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes"}]},
+  },
+
+  gerardmer: {
+    ...ville({
+      "ville": "Gérardmer",
+      "usage": "<strong>Déclaration préalable en mairie obligatoire</strong> pour louer un meublé de tourisme (formulaire Cerfa 14004*04), avec remise d'un récépissé. La page de la mairie ne parle pas de changement d'usage : posez la question avant de louer une résidence secondaire.",
+      "pics": [
+        "Fin janvier : le Festival international du film fantastique (du 26 au 31 janvier en 2027)",
+        "De décembre à mars : ski, luge et vacances scolaires",
+        "Au printemps : la fête des Jonquilles, une année sur deux",
+        "Juillet et août : baignade, bateau et randonnée autour du lac"
+      ],
+      "menage": [
+        "<strong>Grands chalets :</strong> dix couchages et plus, un sauna ou un bain nordique. Comptez deux personnes et l'entretien de l'eau à part.",
+        "<strong>Poêle et cheminée :</strong> cendres, vitre et bois à rentrer. Ajoutez-les à la liste de chaque départ d'hiver.",
+        "<strong>Accès en hiver :</strong> chemins enneigés. Prévenez l'équipe si les pneus neige sont indispensables."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> le chalet sous la neige, le bain nordique, la vue sur le lac.",
+        "<strong>Groupes :</strong> montrez la grande table et chaque chambre, avec le nombre de lits.",
+        "<strong>Automne :</strong> les forêts vosgiennes sont superbes en octobre, une bonne période pour refaire vos photos."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Gérardmer : déclaration des meublés",
+          "url": "https://mairie-gerardmer.fr/tourisme/d%C3%A9claration-des-meubl%C3%A9s-et-des-chambres-d%E2%80%99h%C3%B4tes"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : Festival international du film fantastique",
+          "url": "https://www.jds.fr/manifestations/festival/festival-international-film-fantastique-gerardmer-117288_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Gérardmer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/grand-est/gerardmer/overview"}]},
+  },
+
+  tarbes: {
+    ...ville({
+      "ville": "Tarbes",
+      "usage": "<strong>Déclaration en mairie obligatoire pour tout meublé de tourisme</strong>, en ligne sur le téléservice DéclaLoc. La demande de changement d'usage, quand elle s'applique, passe par le même site : le service Commerce de la mairie vous dira si votre logement est concerné.",
+      "pics": [
+        "Fin juillet : Equestria, le festival du cheval, au haras (du 21 au 26 juillet en 2026)",
+        "Mi-août : Tarbes en Tango (une dizaine de jours, jusqu'au 23 août en 2026)",
+        "Juillet : cyclistes en route vers le Tourmalet et l'Aubisque",
+        "Toute l'année : aéronautique, université et hôpital, une demande de semaine"
+      ],
+      "menage": [
+        "<strong>Prix de nuit bas :</strong> le ménage pèse lourd dans vos comptes. Fixez un minimum de deux nuits ou un forfait serré.",
+        "<strong>Séjours de travail :</strong> proposez un passage par semaine, linge compris, plutôt qu'un grand ménage à la fin.",
+        "<strong>Cyclistes et skieurs :</strong> prévoyez un coin pour le matériel et un nettoyage rapide de l'entrée."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> un logement propre et clair, un vrai bureau, une vue sur les Pyrénées.",
+        "<strong>Clientèle pro :</strong> montrez le parking, la cuisine et l'espace de travail.",
+        "<strong>Prix doux :</strong> de bonnes photos permettent de sortir du lot sans baisser le tarif."
+      ],
+      "sources": [
+        {
+          "label": "Tarbes : déclarer un meublé de tourisme",
+          "url": "https://tarbes.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ville de Tarbes : taxe de séjour",
+          "url": "https://www.tarbes.fr/demarche-administrative/declaration-de-la-taxe-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Tourisme Occitanie : festival Equestria",
+          "url": "https://www.tourisme-occitanie.com/fr/fiche/fete-et-manifestation/festival-equestria-magie-du-cheval-et-des-arts-tarbes_TFOFMAMIP065V525BQY/"
+        },
+        {
+          "label": "Tourisme Occitanie : Tarbes en Tango",
+          "url": "https://www.tourisme-occitanie.com/fr/fiche/fete-et-manifestation/festival-international-tarbes-en-tango-tarbes_TFOFMAMIP065V528RJJ/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Tarbes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/tarbes/overview"}]},
+  },
+
+  cassis: {
+    ...ville({
+      "ville": "Cassis",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire</strong>, à demander en ligne au service urbanisme de la mairie. D'après le règlement publié par la Ville, l'autorisation temporaire dure un an et se renouvelle. La déclaration du meublé en mairie s'ajoute à cette autorisation.",
+      "pics": [
+        "D'avril à octobre : les Calanques, à pied et en bateau",
+        "Fin juin : les fêtes de la mer et de la Saint-Pierre, sur le port (du 26 au 28 juin en 2026)",
+        "Juillet et août : très forte demande, accès au massif réglementé selon le risque d'incendie",
+        "Vacances d'hiver : quelques belles journées et des séjours de deux nuits"
+      ],
+      "menage": [
+        "<strong>Stationnement :</strong> le centre est presque inaccessible l'été. Donnez à l'équipe une place ou un point de dépose précis.",
+        "<strong>Escaliers et ruelles :</strong> tout se porte à la main. Gardez un stock de linge sur place pour éviter les allers-retours.",
+        "<strong>Séjours courts :</strong> deux ou trois nuits en moyenne saison. Prévoyez un ménage rapide et un prix fixe."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> le cap Canaille ou le port depuis la terrasse.",
+        "<strong>Fin de journée :</strong> la falaise devient rouge au coucher du soleil. C'est le moment à ne pas manquer.",
+        "<strong>Accès :</strong> ajoutez une photo de l'entrée et du parking, la première question des voyageurs."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Cassis : meublés de tourisme",
+          "url": "https://www.cassis.fr/gerer-mon-quotidien/urbanisme-et-habitat/meubles-de-tourisme"
+        },
+        {
+          "label": "Cassis : règlement du changement d'usage",
+          "url": "https://www.cassis.fr/sites/default/files/2025-01/R%C3%A8glement%20fixant%20les%20conditions%20de%20d%C3%A9livrance%20des%20autorisations.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence-Alpes-Côte d'Azur Tourisme : fêtes de la mer de Cassis",
+          "url": "https://provence-alpes-cotedazur.com/que-faire/sortir/toutes-les-sorties/fetes-de-la-mer-fete-de-la-saint-pierre-et-des-pecheurs-cassis-fr-2876387/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cassis (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/cassis/overview"}]},
+  },
+
+  calvi: {
+    ...ville({
+      "ville": "Calvi",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Demandez à la mairie de Calvi si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      "pics": [
+        "Fin juin : Jazz in Calvi (du 23 au 26 juin en 2026)",
+        "Juillet et août : la baie, les plages et le port, la haute saison",
+        "Mai, juin et septembre : randonneurs du GR20, au départ de Calenzana tout proche",
+        "De novembre à mars : une activité très réduite, le bon moment pour les travaux"
+      ],
+      "menage": [
+        "<strong>Saison courte :</strong> réservez votre équipe avant avril, les hôtels recrutent en même temps que vous.",
+        "<strong>Vols et ferries :</strong> les horaires décident de l'heure du ménage. Demandez-les aux voyageurs dès la réservation.",
+        "<strong>Fermeture d'hiver :</strong> protégez la literie, coupez l'eau et prévoyez une vraie remise en route au printemps."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la citadelle, la baie ou les montagnes enneigées au printemps.",
+        "<strong>Plage à pied :</strong> si c'est le cas, montrez le chemin et écrivez les minutes.",
+        "<strong>Timing :</strong> fin mai offre une eau claire, un maquis en fleurs et peu de monde."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Visit Corsica : Jazz in Calvi",
+          "url": "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/JAZZ-IN-CALVI-FESTIVAL"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés de Corse, dont Calvi (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/corsica"}]},
+  },
+
+  lacanau: {
+    ...ville({
+      "ville": "Lacanau",
+      "usage": "<strong>Déclaration en mairie obligatoire</strong> pour un meublé de tourisme hors résidence principale : la commune propose un formulaire en ligne et remet un récépissé. La page de la Ville ne parle pas de changement d'usage : demandez confirmation à la mairie avant de louer.",
+      "pics": [
+        "Mi-juillet : le Lacanau Pro, compétition de surf (du 8 au 14 juillet en 2026)",
+        "Juillet et août : l'océan et le lac, la haute saison des familles",
+        "Fin septembre : le semi-marathon de Lacanau (le 27 septembre en 2026)",
+        "Printemps et automne : surf, vélo et week-ends des Bordelais"
+      ],
+      "menage": [
+        "<strong>Sable partout :</strong> un point d'eau dehors et des serviettes de plage dédiées raccourcissent chaque ménage.",
+        "<strong>Océan ou lac :</strong> une dizaine de kilomètres les séparent. Regroupez vos logements par secteur avec la même équipe.",
+        "<strong>Week-ends hors saison :</strong> des séjours de deux nuits et des départs le dimanche soir. Vérifiez que l'équipe travaille le lundi matin."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la terrasse en bois sous les pins, l'océan, les planches prêtes à partir.",
+        "<strong>Familles :</strong> montrez les vélos, le jardin et la distance à la plage.",
+        "<strong>Timing :</strong> juin et septembre donnent la plus belle lumière, sans la foule."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Lacanau : déclarer un meublé de tourisme",
+          "url": "https://www.lacanau.fr/mes-demarches/tourisme/declarer-un-meuble-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "ActuNautique : Caraïbos Lacanau Pro 2026",
+          "url": "https://www.actunautique.com/2026/03/caraibos-lacanau-pro-2026-45-editions-pour-celebrer-une-legende-europeenne-du-surf.html"
+        },
+        {
+          "label": "Marathons.com : semi-marathon de Lacanau",
+          "url": "https://www.marathons.com/fr/divers/un-premier-semi-marathon-a-lacanau-le-27-septembre-2026-marathons-com-a-rencontre-les-organisateurs_73g3"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Lacanau (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/lacanau/supply"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

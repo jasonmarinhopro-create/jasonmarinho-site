@@ -37,6 +37,8 @@ for (const v of lot) {
 if (problemes.length) { console.error(problemes.join('\n')); process.exit(1) }
 
 for (const v of lot) {
+  // Ville déjà au registre pour sa seule étude de revenus (Cassis, 28/12/2026) : elle gagne ses 4 pages
+  edit('scripts/data/registre-geo.mjs', s => s.replace(new RegExp(`(slug: '${v.slug}',[^\\n]*pages: )\\[\\]`), '$1LES_4'))
   const neuf = (s, motif) => !motif.test(s)
   edit('scripts/data/registre-geo.mjs', s => neuf(s, new RegExp(`slug: '${v.slug}'`)) ? avant(s, '\n  // ── France : étude de revenus seulement', `  { slug: '${v.slug}', nom: ${J(v.nom)}, insee: '${v.insee}', pages: LES_4 },\n`, 'registre-geo') : s)
   edit('footer.js', s => {
@@ -55,8 +57,9 @@ for (const v of lot) {
     return avant(s, '  besancon: {\n', `  ${cle(v.slug)}: {\n    ...ville(${JSON.stringify(o, null, 2).replace(/\n/g, '\n    ')}),\n    verifie: ${J(v.verifie || 'décembre 2026')},\n    marche: ${J(m)},\n  },\n\n`, 'villes-local')
   })
   edit('scripts/data/photos-villes.mjs', s => {
-    if (!neuf(s, new RegExp(`\\n  "${v.slug}": \\{`))) return s
     const c = credits[v.slug]
+    // Crédit déjà là : le remplacer, puisque l'image change aussi
+    s = s.replace(new RegExp(`\\n  "${v.slug}": \\{[^}]*\\},`), '')
     return avant(s, '  "besancon": {\n', `  "${v.slug}": ${JSON.stringify({ page: c.page, auteur: c.auteur, licence: c.licence }, null, 4).replace(/\n}$/, '\n  }')},\n`, 'photos-villes')
   })
   // Deux formats de photo : vignette 560 x 700, bandeau 1440 x 576, cadrés sur le sujet

@@ -85,7 +85,17 @@ jobs:
             "Albi" \
             "Villeurbanne" \
             "Cholet" \
-            "Biscarrosse")
+            "Biscarrosse" \
+            "Arles" \
+            "Saint-Rémy-de-Provence" \
+            "Sainte-Maxime" \
+            "Thonon-les-Bains" \
+            "Bourg-Saint-Maurice" \
+            "Gérardmer" \
+            "Tarbes" \
+            "Cassis" \
+            "Calvi" \
+            "Lacanau")
           n="${PAR_PASSAGE:-10}"
           if [ "${{ github.event_name }}" = push ] && grep -qi '^remplir' .github/prospection-trigger 2>/dev/null; then n=20; fi
           week=$((10#$(date -u +%V)))
