@@ -66,6 +66,19 @@ export const LIBELLES_BLOC: Record<ProKind, { titre: string; ligne: string }> = 
   depannage: { titre: 'Autres pros du dépannage', ligne: 'Dépannage et maintenance' },
 }
 
+/**
+ * Lien du bouton « Compléter ma fiche » (28/12/2026). Le nom ouvre le formulaire
+ * en mode « ta fiche » (formule gratuite). SIRET et e-mail dans le # : jamais
+ * envoyés au serveur ni aux statistiques, et seulement pour un pro venu de son
+ * e-mail (`jeton`), qui a prouvé que la boîte est la sienne.
+ */
+export function lienInscription(base: string, f: { nom: string; ville: string }, prive?: { jeton: string; siret: string; email: string | null } | null): string {
+  const q = `${base}?ville=${encodeURIComponent(f.ville)}&nom=${encodeURIComponent(f.nom)}`
+  if (!prive) return q
+  const h = [/^[0-9]{14}$/.test(prive.siret) ? `siret=${prive.siret}` : '', prive.email ? `email=${encodeURIComponent(prive.email)}` : ''].filter(Boolean).join('&')
+  return `${q}&revendication=${prive.jeton}${h ? `#${h}` : ''}`
+}
+
 /** Séquence d'e-mails de revendication (clés `revendication_*` de playbook.ts) */
 export const isRevendicationSequence = (playbookKey: string | null | undefined) => !!playbookKey?.startsWith('revendication_')
 

@@ -12,9 +12,11 @@ function filtreRevendication({ token, siret, kind }) {
   const s = String(siret || '').replace(/\s+/g, '')
   const ors = []
   if (UUID.test(t)) ors.push(`claim_token.eq.${t}`)
-  if (/^[0-9]{14}$/.test(s)) ors.push(`siret.eq.${s}`)
+  // Même entreprise, autre établissement (28/12/2026) : le SIREN suffit
+  if (/^[0-9]{14}$/.test(s)) ors.push(`siret.like.${s.slice(0, 9)}*`)
   if (!ors.length || !['photographer', 'cleaner', 'depannage'].includes(kind)) return null
-  return `metier=eq.${kind}&statut=eq.visible&or=(${ors.join(',')})`
+  // Fiche retirée faute de réponse (« expire ») : une inscription tardive compte aussi
+  return `metier=eq.${kind}&and=(or(statut.eq.visible,retrait_origine.eq.expire),or(${ors.join(',')}))`
 }
 
 async function marquerRevendiquee({ supabaseUrl, serviceKey, token, siret, kind, ficheId }) {
@@ -25,7 +27,7 @@ async function marquerRevendiquee({ supabaseUrl, serviceKey, token, siret, kind,
     const res = await fetch(`${supabaseUrl}/rest/v1/pros_non_revendiques?${filtre}`, {
       method: 'PATCH',
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
-      body: JSON.stringify({ statut: 'revendique', fiche_id: ficheId || null, revendique_at: now, updated_at: now }),
+      body: JSON.stringify({ statut: 'revendique', fiche_id: ficheId || null, revendique_at: now, retire_at: null, retrait_origine: null, updated_at: now }),
       signal: AbortSignal.timeout(5000),
     })
     if (!res.ok) return 0

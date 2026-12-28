@@ -11,8 +11,8 @@ import { slugFiche } from '@/lib/revendication/ville'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getServiceClient } from '@/lib/supabase/service'
-import { chercherFiche, retirerFiche } from '@/lib/revendication/service'
-import { LIBELLES_BLOC } from '@/lib/revendication/rules'
+import { chercherFiche, emailDuContact, retirerFiche } from '@/lib/revendication/service'
+import { LIBELLES_BLOC, lienInscription } from '@/lib/revendication/rules'
 import { METIERS } from '@/lib/pros/metiers'
 
 export const dynamic = 'force-dynamic'
@@ -47,10 +47,23 @@ export default async function FicheProPage({ params, searchParams }: { params: P
   const { fiche, parJeton } = trouve
   const m = METIERS[fiche.metier]
   const lib = LIBELLES_BLOC[fiche.metier]
-  const inscription = `${m.inscription}?ville=${encodeURIComponent(fiche.ville)}&nom=${encodeURIComponent(fiche.nom)}${parJeton ? `&revendication=${fiche.claim_token}` : ''}`
+  const email = parJeton ? await emailDuContact(getServiceClient(), fiche.outreach_contact_id).catch(() => null) : null
+  const inscription = lienInscription(m.inscription, fiche, parJeton ? { jeton: fiche.claim_token, siret: fiche.siret, email } : null)
   // Ville sans page sur le site : la fiche n'est que dans l'annuaire du métier
   const avecPage = Boolean(citySlugOf(fiche.ville))
   const pageVille = `https://guidhote.fr${avecPage ? m.pageVille(slugFiche(fiche.ville)) : m.annuaire}`
+
+  // Retirée faute de réponse, pas par le pro : la porte reste ouverte
+  if (fiche.statut === 'retire' && fiche.retrait_origine === 'expire' && ok !== 'retire') {
+    return (
+      <Shell>
+        <span style={s.pill}>Fiche retirée automatiquement</span>
+        <h1 style={s.title}>{fiche.nom} n&apos;est plus en ligne</h1>
+        <p style={s.text}>Sans réponse de votre part, la fiche a été retirée comme prévu. Vous pouvez toujours la remettre en ligne : c&apos;est gratuit, et votre première demande est offerte.</p>
+        <a href={inscription} style={s.btnClair}>Créer ma fiche</a>
+      </Shell>
+    )
+  }
 
   if (fiche.statut === 'retire' || ok === 'retire') {
     return (
@@ -69,7 +82,7 @@ export default async function FicheProPage({ params, searchParams }: { params: P
         <span style={s.pillOk}>Fiche revendiquée</span>
         <h1 style={s.title}>Cette fiche a déjà été revendiquée</h1>
         <p style={s.text}>Le compte de <strong>{fiche.nom}</strong> existe déjà. Pour la modifier, connectez-vous à votre espace.</p>
-        <a href="/auth/login" style={s.btn}>Me connecter</a>
+        <a href="/auth/login" style={s.btnClair}>Me connecter</a>
       </Shell>
     )
   }
@@ -80,15 +93,15 @@ export default async function FicheProPage({ params, searchParams }: { params: P
       <div style={s.col}>
       <span style={s.kicker}>{veutRetirer === '1' ? 'Retirer ma fiche' : 'C’est vous ?'}</span>
       <h1 style={s.title}>{fiche.nom} sur Guidhôte</h1>
-      <p style={s.text}>Voici exactement ce qui apparaît {avecPage ? 'sur la' : 'dans l’'}{avecPage ? ' ' : ''}<a href={pageVille} style={s.link}>{avecPage ? `page ${fiche.ville}` : 'annuaire'}</a> de Guidhôte, dans la liste des {m.pros}. Rien d&apos;autre : pas de photo, pas d&apos;avis, pas de prix, pas de coordonnées.</p>
+      <p style={s.text}>Voici votre fiche, telle que les hôtes la voient {avecPage ? 'sur la ' : 'dans l’'}<a href={pageVille} style={s.link}>{avecPage ? `page ${fiche.ville}` : 'annuaire'}</a>. Pour l&apos;instant, elle ne montre que des informations publiques.</p>
 
-      <div style={s.preview} aria-label="Aperçu de la ligne">
-        <span style={s.previewIcon} aria-hidden>{fiche.nom.slice(0, 1).toUpperCase()}</span>
-        <div style={{ minWidth: 0, flex: 1 }}>
+      <div style={s.preview} aria-label="Aperçu de votre fiche">
+        <div style={s.previewCover} aria-hidden><span style={s.previewIcon}>{fiche.nom.slice(0, 1).toUpperCase()}</span></div>
+        <div style={s.previewBody}>
           <div style={s.previewName}>{fiche.nom}</div>
           <div style={s.previewSub}>{lib.ligne} · {fiche.ville}</div>
+          <span style={s.previewChip}>Fiche non revendiquée</span>
         </div>
-        <span style={s.previewChip}>Fiche non revendiquée</span>
       </div>
 
       </div>
@@ -96,8 +109,14 @@ export default async function FicheProPage({ params, searchParams }: { params: P
         {veutRetirer !== '1' && (
           <div style={s.choiceMain}>
             <div style={s.choiceTitle}>Compléter ma fiche, gratuitement</div>
-            <p style={s.choiceText}>Ajoutez vos photos, une présentation et votre zone pour recevoir les demandes des hôtes en direct, sans commission. Vous choisissez ensuite votre formule : gratuite (la première demande vous est offerte), ou Fondateur, réservée aux 20 premiers de chaque métier, à 39,98 € par an avec un prix bloqué à vie au lieu de 79,98 €.{parJeton ? '' : ' Votre SIRET sera vérifié auprès de l’INSEE pendant l’inscription.'}</p>
+            <p style={s.choiceText}>Les hôtes de votre zone vous contactent en direct, sans commission.</p>
+            <ul style={s.liste}>
+              <li>Prévoyez une photo, quelques lignes de présentation et une dizaine de minutes.</li>
+              <li>{parJeton ? 'Votre nom, votre ville et votre SIRET sont déjà remplis.' : 'Votre SIRET sera vérifié auprès de l’INSEE pendant l’inscription.'}</li>
+              <li>Sans carte bancaire. La première demande est offerte ; ensuite, c&apos;est 79,98 € par an, seulement si vous voulez recevoir les suivantes.</li>
+            </ul>
             <a href={inscription} style={s.btn}>Compléter ma fiche</a>
+            {fiche.expire_le && <p style={{ ...s.choiceText, fontSize: 13.5 }}>Sans action de votre part, elle sera retirée le {dateFr(fiche.expire_le)}.</p>}
           </div>
         )}
         <div style={veutRetirer === '1' ? s.choiceMain : s.choice}>
@@ -152,17 +171,21 @@ const s: Record<string, React.CSSProperties> = {
   linkSmall: { color: '#556B2F' },
   pill: { alignSelf: 'flex-start', padding: '5px 12px', borderRadius: '999px', background: '#F1F4EF', color: '#4A5A47', fontSize: '12.5px', fontWeight: 600 },
   pillOk: { alignSelf: 'flex-start', padding: '5px 12px', borderRadius: '999px', background: '#E8F1EC', color: '#004C3F', fontSize: '12.5px', fontWeight: 600 },
-  preview: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', padding: '16px 18px', borderRadius: '16px', border: '1px solid #E3E8E0', background: '#fff' },
-  previewIcon: { flex: 'none', width: '42px', height: '42px', borderRadius: '12px', background: '#E8F1EC', color: '#004C3F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: '20px' },
-  previewName: { fontWeight: 700, fontSize: '15.5px', overflowWrap: 'anywhere' },
-  previewSub: { fontSize: '13.5px', color: '#6B7A68', marginTop: '2px' },
-  previewChip: { padding: '4px 10px', borderRadius: '999px', background: '#fff', border: '1px solid #E3E8E0', fontSize: '12px', color: '#6B7A68', whiteSpace: 'nowrap' },
+  preview: { width: '100%', maxWidth: '360px', borderRadius: '18px', border: '1px solid #E3E8E0', background: '#fff', overflow: 'hidden' },
+  previewCover: { height: '120px', background: '#D5E1D9', position: 'relative' },
+  previewIcon: { position: 'absolute', left: '18px', bottom: '-24px', width: '52px', height: '52px', borderRadius: '50%', border: '3px solid #fff', boxSizing: 'border-box', background: '#004C3F', color: '#FFD56B', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-fraunces), serif', fontSize: '20px' },
+  previewBody: { padding: '34px 18px 18px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px' },
+  previewName: { fontFamily: 'var(--font-fraunces), serif', fontSize: '20px', lineHeight: 1.25, overflowWrap: 'anywhere' },
+  previewSub: { fontSize: '13.5px', color: '#5A6B57' },
+  previewChip: { marginTop: '6px', padding: '5px 11px', borderRadius: '999px', background: '#F1F4EF', fontSize: '12.5px', fontWeight: 600, color: '#004C3F' },
+  liste: { margin: 0, paddingLeft: '18px', fontSize: '14.5px', lineHeight: 1.6, opacity: 0.85, display: 'flex', flexDirection: 'column', gap: '4px' },
   choices: { display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 },
   choiceMain: { padding: '20px', borderRadius: '18px', background: '#003329', color: '#fff', display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' },
   choice: { padding: '18px 20px', borderRadius: '18px', border: '1px solid #E3E8E0', background: '#fff', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' },
   choiceTitle: { fontFamily: 'var(--font-fraunces), serif', fontSize: '20px', fontWeight: 400, lineHeight: 1.25 },
   choiceText: { fontSize: '14.5px', lineHeight: 1.6, margin: 0, opacity: 0.85 },
   btn: { alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', height: '50px', padding: '0 22px', borderRadius: '12px', background: '#FFD56B', color: '#003329', fontWeight: 700, fontSize: '15.5px', textDecoration: 'none', border: 'none' },
+  btnClair: { alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', height: '50px', padding: '0 22px', borderRadius: '12px', background: '#004C3F', color: '#fff', fontWeight: 700, fontSize: '15.5px', textDecoration: 'none' },
   btnGhost: { height: '44px', padding: '0 18px', borderRadius: '12px', background: '#fff', color: '#4A5A47', border: '1px solid #D6DBD3', fontWeight: 600, fontSize: '14.5px', cursor: 'pointer', fontFamily: 'inherit' },
   btnDanger: { height: '50px', padding: '0 22px', borderRadius: '12px', background: '#FFD56B', color: '#003329', border: 'none', fontWeight: 700, fontSize: '15.5px', cursor: 'pointer', fontFamily: 'inherit' },
   small: { fontSize: '12.5px', color: '#6B7A68', lineHeight: 1.6, margin: '6px 0 0', borderTop: '1px solid #E3E8E0', paddingTop: '14px', maxWidth: '760px' },

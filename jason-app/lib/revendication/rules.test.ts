@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { contactEligible, extraireSirets, lienRetrait, lienRevendication, lireIdentifiant, nomAffiche, sequenceDuTest, versionDe } from './rules'
+import { contactEligible, extraireSirets, lienInscription, lienRetrait, lienRevendication, lireIdentifiant, nomAffiche, sequenceDuTest, versionDe } from './rules'
 
 describe('fiches non revendiquées : règles', () => {
   it('SIRET trouvé dans des mentions légales, groupé ou non, clé de Luhn vérifiée', () => {
@@ -42,5 +42,18 @@ describe('fiches non revendiquées : règles', () => {
     expect(contactEligible({ ...c, stage: 'desinscrit' }, false)).toBe(false)
     expect(contactEligible({ ...c, stage: 'inscrit' }, false)).toBe(false)
     expect(contactEligible({ ...c, site_web: null }, false)).toBe(false)
+  })
+})
+
+describe('lien de l’inscription', () => {
+  const f = { nom: 'Net & Clair', ville: 'Saint-Étienne' }
+  it('sans jeton : ni SIRET ni e-mail', () => {
+    expect(lienInscription('https://x/i', f)).toBe('https://x/i?ville=Saint-%C3%89tienne&nom=Net%20%26%20Clair')
+  })
+  it('avec jeton : SIRET et e-mail après le #, jamais dans la requête', () => {
+    const u = new URL(lienInscription('https://x/i', f, { jeton: 'j', siret: '12345678900012', email: 'a+b@x.fr' }))
+    expect(u.search).not.toMatch(/siret|email/)
+    expect(new URLSearchParams(u.hash.slice(1)).get('email')).toBe('a+b@x.fr')
+    expect(new URLSearchParams(u.hash.slice(1)).get('siret')).toBe('12345678900012')
   })
 })

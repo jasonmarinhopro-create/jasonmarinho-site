@@ -28,9 +28,12 @@ export interface FicheNonRevendiquee {
   outreach_contact_id: string | null
   collecte_at: string
   source_detail: string | null
+  siret: string
+  retrait_origine: string | null
+  expire_le: string | null
 }
 
-const COLS = 'id, metier, nom, ville, ville_slug, site_web, statut, public_id, claim_token, outreach_contact_id, collecte_at, source_detail'
+const COLS = 'id, metier, nom, ville, ville_slug, site_web, statut, public_id, claim_token, outreach_contact_id, collecte_at, source_detail, siret, retrait_origine, expire_le'
 const pause = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 // ─── Lecture ────────────────────────────────────────────────────────────────
@@ -41,6 +44,13 @@ export async function chercherFiche(db: Db, raw: string): Promise<{ fiche: Fiche
   const { data } = await db.from('pros_non_revendiques').select(COLS)
     .eq(id.kind === 'jeton' ? 'claim_token' : 'public_id', id.value).maybeSingle()
   return data ? { fiche: data as FicheNonRevendiquee, parJeton: id.kind === 'jeton' } : null
+}
+
+/** Adresse du pro, pour préremplir son inscription : seulement quand il vient de l'e-mail (jeton) */
+export async function emailDuContact(db: Db, contactId: string | null): Promise<string | null> {
+  if (!contactId) return null
+  const { data } = await db.from('outreach_contacts').select('email').eq('id', contactId).maybeSingle()
+  return (data?.email as string | undefined) ?? null
 }
 
 /** Tous les identifiants encore visibles (annuaires et pages de ville : masquage immédiat d'une fiche retirée) */
