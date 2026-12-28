@@ -1,0 +1,748 @@
+[
+ {
+  "slug": "roquebrune-sur-argens",
+  "nom": "Roquebrune-sur-Argens",
+  "insee": "83107",
+  "taxe": [
+   "Roquebrune-sur-Argens|83",
+   "ROQUEBRUNE-SUR-ARGENS"
+  ],
+  "coords": [
+   43.44,
+   6.64
+  ],
+  "adr": "230-240 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~1 870 annonces",
+  "desc": "Un rocher rouge, un village ancien et les criques des Issambres, à l'entrée du golfe de Saint-Tropez. Beaucoup de villas avec piscine, louées à la semaine l'été.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/roquebrune-sur-argens/overview",
+  "usage": "<strong>Déclaration sur Déclaloc, avec un numéro de 13 caractères</strong> à afficher sur l'annonce, d'après l'office de tourisme. La demande de changement d'usage se fait au même endroit, mais le portail de la taxe de séjour conseille d'appeler d'abord la mairie. Faites-le avant de publier.",
+  "pics": [
+   "13 juillet : le feu d'artifice des Issambres (à la plage de San Peire en 2026)",
+   "15 août : bal et feu d'artifice",
+   "Fin juin : la fête de la Saint-Jean au village",
+   "De juin à septembre : les plages des Issambres"
+  ],
+  "menage": [
+   "<strong>Piscine et terrasse :</strong> l'équipe les contrôle à chaque départ, et un pisciniste garde le traitement.",
+   "<strong>Terre rouge :</strong> elle tache les joints et les paillassons. Un tapis dehors, un autre dedans.",
+   "<strong>Grandes villas :</strong> à quatre chambres, comptez deux personnes et un second jeu de linge."
+  ],
+  "photo": [
+   "<strong>Le rocher en fond :</strong> il rougit en fin de journée : c'est le moment pour la terrasse.",
+   "<strong>La distance à la mer :</strong> le village et Les Issambres sont éloignés, écrivez le temps en voiture.",
+   "<strong>La piscine :</strong> photographiez-la vide de jouets, avec la clôture ou l'alarme visible."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Roquebrune-sur-Argens : le classement et la déclaration",
+    "https://www.roquebrunesurargens-tourisme.fr/classement-de-meubles/"
+   ],
+   [
+    "Commune de Roquebrune-sur-Argens : déclarer un meublé de tourisme",
+    "https://roquebrunesurargens.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : la fête nationale aux Issambres",
+    "https://cotedazurfrance.fr/offres/fete-nationale-aux-issambres-les-issambres-roquebrune-sur-argens-fr-3263091/"
+   ],
+   [
+    "Côte d'Azur France : les festivités du 15 août",
+    "https://cotedazurfrance.fr/offres/festivites-du-15-aout-roquebrune-sur-argens-fr-3633708/"
+   ],
+   [
+    "Côte d'Azur France : la fête de la Saint-Jean",
+    "https://cotedazurfrance.fr/offres/fete-de-la-saint-jean-roquebrune-sur-argens-fr-3681044/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "Ruelles et commerces, au pied du rocher."
+   ],
+   [
+    "Les Issambres",
+    "Criques et plages, les prix montent."
+   ],
+   [
+    "La Bouverie",
+    "Des villas dans la pinède, au calme."
+   ],
+   [
+    "La plaine de l'Argens",
+    "Campings et maisons, entre village et mer."
+   ]
+  ],
+  "qPhoto": "À Roquebrune-sur-Argens, écris le temps en voiture jusqu'à la plage. Le village et Les Issambres, ce n'est pas le même séjour.",
+  "qMenage": "À Roquebrune-sur-Argens, fais vérifier la piscine à chaque départ. C'est la première chose que tes voyageurs regardent."
+ },
+ {
+  "slug": "six-fours-les-plages",
+  "nom": "Six-Fours-les-Plages",
+  "insee": "83129",
+  "taxe": [
+   "Six-Fours-les-Plages|83",
+   "SIX-FOURS-LES-PLAGES"
+  ],
+  "coords": [
+   43.09,
+   5.84
+  ],
+  "adr": "105-115 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~1 040 annonces",
+  "desc": "Le port du Brusc, l'île du Gaou et la longue plage de Bonnegrâce, entre Sanary et La Seyne. Le vent y attire les amateurs de planche toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/six-fours-les-plages/seasonality",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le portail de la métropole de Toulon indique qu'un numéro est exigé dans les communes qui l'ont choisi, sans préciser si Six-Fours en fait partie. Je n'ai pas trouvé de règle propre à Six-Fours-les-Plages sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Mi-août : la grande sardinade du Brusc (le 11 août en 2026)",
+   "15 août : la fête de la mer",
+   "Juillet et août : cinéma en plein air et balètis au Brusc",
+   "Toute l'année : les sports de vent à Bonnegrâce"
+  ],
+  "menage": [
+   "<strong>Sable et embruns :</strong> par grand vent, le balcon est à refaire même si personne ne l'a utilisé.",
+   "<strong>Matériel de plage :</strong> rincez planches et chaises, puis comptez-les : elles partent vite.",
+   "<strong>Résidences avec digicode :</strong> testez le code avant l'arrivée, il change parfois sans prévenir."
+  ],
+  "photo": [
+   "<strong>Le port du Brusc :</strong> tôt le matin, avec les barques, avant la foule.",
+   "<strong>Le rangement des planches :</strong> un local ou un crochet solide décide un amateur de planche.",
+   "<strong>Le mistral :</strong> photographiez un jour de vent : le ciel est net, les îles aussi."
+  ],
+  "sources": [
+   [
+    "Métropole Toulon Provence Méditerranée : la taxe de séjour et les meublés",
+    "https://tpm.taxesejour.fr/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Ville de Six-Fours : l'agenda de l'été 2026",
+    "https://www.ville-six-fours.fr/wp-content/uploads/2026/07/agenda-de-lete-2026.pdf"
+   ],
+   [
+    "Provence-Alpes-Côte d'Azur : la fête de la mer",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-de-la-mer-six-fours-les-plages-en-6596582/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le Brusc",
+    "Port de pêche, restaurants et îles à côté."
+   ],
+   [
+    "Bonnegrâce",
+    "La grande plage, vers Sanary."
+   ],
+   [
+    "Le centre",
+    "Marché et commerces, moins cher que la mer."
+   ],
+   [
+    "Le cap Sicié",
+    "Forêt et falaises, pour les marcheurs."
+   ]
+  ],
+  "qPhoto": "À Six-Fours, montre où ranger une planche. Ceux qui viennent pour le vent réservent hors saison.",
+  "qMenage": "À Six-Fours, passe un coup sur le balcon après chaque jour de mistral. Le sable y revient tout seul."
+ },
+ {
+  "slug": "martigues",
+  "nom": "Martigues",
+  "insee": "13056",
+  "taxe": [
+   "Martigues|13",
+   "MARTIGUES"
+  ],
+  "coords": [
+   43.41,
+   5.05
+  ],
+  "adr": "110-120 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~860 annonces",
+  "desc": "Trois quartiers reliés par des ponts, entre l'étang de Berre et la mer. Des vacanciers sur la côte bleue et des équipes de travail toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/martigues/overview",
+  "usage": "<strong>Déclaration en ligne auprès de la ville, qui attribue un numéro</strong> à afficher sur les annonces, selon l'office de tourisme. Pour louer autre chose que votre résidence principale, demandez à la mairie si un changement d'usage est nécessaire : le portail de la commune renvoie vers elle.",
+  "pics": [
+   "Fin juin : la fête de la mer et de la Saint-Pierre (les 27 et 28 juin en 2026)",
+   "Fin juillet : le Summer Festiv'Halle (du 24 au 26 juillet en 2026)",
+   "De juin à septembre : les plages de Carro et de La Couronne",
+   "Toute l'année : les missions sur les sites industriels"
+  ],
+  "menage": [
+   "<strong>Équipes en mission :</strong> ménage de fin de semaine et linge changé chaque semaine, à prévoir dans le prix.",
+   "<strong>Vêtements de travail :</strong> une machine et un séchoir évitent les taches sur les fauteuils.",
+   "<strong>Côte et centre :</strong> vingt minutes les séparent : regroupez les passages par secteur."
+  ],
+  "photo": [
+   "<strong>Le Miroir aux oiseaux :</strong> si vous êtes sur L'Île, cette photo dit tout.",
+   "<strong>Le parking pour fourgon :</strong> montrez la place et sa longueur, les équipes la cherchent.",
+   "<strong>Mer ou étang :</strong> précisez ce que l'on voit de la fenêtre, la confusion est fréquente."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Martigues : se déclarer",
+    "https://www.martigues-tourisme.com/se-declarer-classement-meubles.html"
+   ],
+   [
+    "Commune de Martigues : se déclarer",
+    "https://martigues.taxesejour.fr/se-declarer"
+   ]
+  ],
+  "evSources": [
+   [
+    "Provence-Alpes-Côte d'Azur : la fête de la mer et de la Saint-Pierre",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-de-la-mer-et-de-la-saint-pierre-martigues-en-2882203/"
+   ],
+   [
+    "Provence-Alpes-Côte d'Azur : le Summer Festiv'Halle",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/martigues-summer-festivhalle-martigues-en-2862731/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "L'Île",
+    "Canaux et façades colorées, le plus photographié."
+   ],
+   [
+    "Ferrières",
+    "Commerces, musée et quais."
+   ],
+   [
+    "Jonquières",
+    "Le cours et la gare routière, très pratique."
+   ],
+   [
+    "Carro et La Couronne",
+    "Port et plages, pour les vacances."
+   ]
+  ],
+  "qPhoto": "À Martigues, dis si ta fenêtre donne sur la mer, l'étang ou un canal. La question revient à chaque fois.",
+  "qMenage": "À Martigues, prévois du linge en plus pour les équipes de travail. Elles restent souvent plusieurs semaines."
+ },
+ {
+  "slug": "nevers",
+  "nom": "Nevers",
+  "insee": "58194",
+  "taxe": [
+   "Nevers|58",
+   "NEVERS"
+  ],
+  "coords": [
+   46.99,
+   3.16
+  ],
+  "adr": "60-70 €/nuit",
+  "occ": "51 % d'occupation",
+  "ann": "~450 annonces",
+  "desc": "Une ville d'art et de faïence sur la Loire, avec le circuit de Magny-Cours tout près. Calme en semaine, complète les week-ends de course.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/nevers/overview",
+  "usage": "<strong>Changement d'usage : la demande se fait auprès de la mairie</strong>, d'après le portail de Nevers Agglomération. Le futur numéro national n'y était pas encore en service. Une résidence secondaire se déclare de toute façon en mairie avant la première location.",
+  "pics": [
+   "Début avril : l'Ultimate Cup Moto à Magny-Cours (du 2 au 4 avril en 2027, à confirmer)",
+   "Début septembre : le mondial Superbike à Magny-Cours (du 3 au 5 septembre en 2027, calendrier provisoire)",
+   "Fin septembre : le championnat de France Superbike (du 30 septembre au 3 octobre en 2027)",
+   "Novembre : le D'Jazz Nevers Festival"
+  ],
+  "menage": [
+   "<strong>Week-ends de course :</strong> arrivées tardives le jeudi, départs groupés le dimanche soir.",
+   "<strong>Cyclistes de la Loire :</strong> un seau, un chiffon et un coin pour les vélos sauvent vos serviettes.",
+   "<strong>Pèlerins :</strong> ils viennent pour sainte Bernadette, souvent en groupe : préparez des lits simples."
+  ],
+  "photo": [
+   "<strong>Le garage :</strong> motards et cyclistes le demandent, photographiez la porte et l'intérieur.",
+   "<strong>La Loire et la cathédrale :</strong> depuis le pont, en fin de journée.",
+   "<strong>Un détail de faïence :</strong> une assiette de Nevers au mur ancre le logement dans la ville."
+  ],
+  "sources": [
+   [
+    "Nevers Agglomération : déclarer un meublé de tourisme",
+    "https://neversagglo.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "RTR Sports : le calendrier Superbike 2027",
+    "https://rtrsports.com/fr/blog/calendrier-wsbk-2027/"
+   ],
+   [
+    "Le Repaire des Motards : le championnat de France Superbike 2027",
+    "https://www.lerepairedesmotards.com/actualites/2026/fsbk-championnat-france-superbike-calendrier-2027.php"
+   ],
+   [
+    "Motors Actu : l'Ultimate Cup Moto 2027",
+    "https://motorsactu.com/ultimate-cup-moto-calendrier-2027-cinq-manches-navarra-dijon/?amp=1"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien",
+    "Palais ducal et cathédrale à pied."
+   ],
+   [
+    "La gare",
+    "Pratique pour une nuit d'étape."
+   ],
+   [
+    "Les bords de Loire",
+    "Promenade et vélo, très agréables l'été."
+   ],
+   [
+    "Vers Magny-Cours",
+    "Maisons avec garage, pour les courses."
+   ]
+  ],
+  "qPhoto": "À Nevers, montre ton garage. Pour un motard qui va à Magny-Cours, c'est ce qui compte.",
+  "qMenage": "À Nevers, réserve ton équipe dès la sortie du calendrier de Magny-Cours. Tout le monde part le même dimanche."
+ },
+ {
+  "slug": "levallois-perret",
+  "nom": "Levallois-Perret",
+  "insee": "92044",
+  "taxe": [
+   "Levallois-Perret|92",
+   "LEVALLOIS-PERRET"
+  ],
+  "coords": [
+   48.89,
+   2.29
+  ],
+  "adr": "125-135 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~860 annonces",
+  "desc": "Une ville de bureaux et d'immeubles soignés, collée à Paris par la ligne 3. Des voyageurs d'affaires la semaine, des visiteurs de Paris le week-end.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/levallois-perret/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à obtenir avant de louer</strong>, d'après le règlement publié par la ville, commun à plusieurs villes des Hauts-de-Seine. Demandez au service urbanisme si une compensation est exigée pour votre logement, et lisez le règlement de copropriété.",
+  "pics": [
+   "De mi-mai à début juin : Roland-Garros (tableau principal du 23 mai au 6 juin en 2027)",
+   "Mi-juin : VivaTech, porte de Versailles (du 16 au 19 juin en 2027)",
+   "De septembre à juin : les déplacements professionnels",
+   "Décembre : les fêtes à Paris"
+  ],
+  "menage": [
+   "<strong>Arrivées après 20 h :</strong> boîte à clés ou serrure à code, testée par l'équipe à chaque passage.",
+   "<strong>Studios :</strong> un passage court, mais un contrôle strict : dans 25 m², tout se voit.",
+   "<strong>Immeubles calmes :</strong> pas d'aspirateur tôt le matin, les voisins préviennent vite le syndic."
+  ],
+  "photo": [
+   "<strong>Le bureau :</strong> avec une vraie chaise et une prise à côté, c'est la photo du voyageur d'affaires.",
+   "<strong>La station de métro :</strong> écrivez son nom et le temps à pied, plutôt que « proche de Paris ».",
+   "<strong>Le lit :</strong> photographiez-le de face, lumière du jour, sans grand angle."
+  ],
+  "sources": [
+   [
+    "Ville de Levallois : le règlement du changement d'usage",
+    "https://www.ville-levallois.fr/wp-content/uploads/2024/04/Reglement_d_usage.pdf"
+   ],
+   [
+    "Actu-Juridique : la location saisonnière dans les Hauts-de-Seine",
+    "https://www.actu-juridique.fr/administratif/droit-public-economique/la-regulation-de-loffre-de-location-saisonniere-dans-les-hauts-de-seine/"
+   ]
+  ],
+  "evSources": [
+   [
+    "LTA : le calendrier de Roland-Garros 2027",
+    "https://www.lta.org.uk/fan-zone/grand-slam/roland-garros/news/2027/what-is-the-schedule/"
+   ],
+   [
+    "TPE Actu : les dates de VivaTech 2027",
+    "https://tpeactu.fr/2026/11/26/vivatech-2027-dates-programme-inscriptions/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Anatole France et la mairie",
+    "Commerces et métro, le plus demandé."
+   ],
+   [
+    "Louise Michel",
+    "À la porte de Paris, pour visiter."
+   ],
+   [
+    "Pont de Levallois",
+    "Bureaux et bords de Seine."
+   ],
+   [
+    "Le parc de la Planchette",
+    "Résidentiel et calme, bien en famille."
+   ]
+  ],
+  "qPhoto": "À Levallois, écris le nom de ta station et le temps à pied. C'est plus parlant que « proche de Paris ».",
+  "qMenage": "À Levallois, vérifie la serrure à code à chaque passage. Tes voyageurs d'affaires arrivent souvent tard."
+ },
+ {
+  "slug": "saint-quentin",
+  "nom": "Saint-Quentin",
+  "insee": "02691",
+  "taxe": [
+   "Saint-Quentin|02",
+   "SAINT-QUENTIN"
+  ],
+  "coords": [
+   49.85,
+   3.29
+  ],
+  "adr": "45-55 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~350 annonces",
+  "desc": "Des façades Art déco, une basilique et un étang en pleine ville, entre Paris et Lille. Des prix doux et surtout des séjours de travail ou d'étape.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/saint-quentin/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Saint-Quentin sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Décembre : le village de Noël (du 28 novembre au 27 décembre en 2026)",
+   "Début septembre : le festival de la bière (du 4 au 7 septembre en 2026)",
+   "Juillet et août : la plage d'Isle",
+   "Toute l'année : les missions et les étapes d'autoroute"
+  ],
+  "menage": [
+   "<strong>Petits prix :</strong> une nuit seule ne paie pas le ménage : fixez deux nuits minimum.",
+   "<strong>Étapes d'une nuit :</strong> gardez deux jeux de linge prêts, l'enchaînement est rapide.",
+   "<strong>Maisons de brique :</strong> aérez les caves et rez-de-chaussée, l'humidité remonte l'hiver."
+  ],
+  "photo": [
+   "<strong>L'Art déco :</strong> un vitrail, une rampe ou une mosaïque : photographiez-les, c'est votre différence.",
+   "<strong>Le stationnement :</strong> montrez la rue ou la cour, les voyageurs arrivent en voiture.",
+   "<strong>Le coin repas :</strong> dressé simplement, il parle aux équipes qui restent la semaine."
+  ],
+  "sources": [
+   [
+    "Communauté d'agglomération du Saint-Quentinois : la taxe de séjour",
+    "https://saintquentinois.taxesejour.fr/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : le village de Noël de Saint-Quentin",
+    "https://www.jds.fr/saint-quentin/agenda/5-idees-sympa-pour-ce-week-end-de-noel-a-saint-quentin-du-25-au-27-decembre-2026-1908510_A"
+   ],
+   [
+    "France Voyage : le festival de la bière",
+    "https://www.france-voyage.com/events/fontaine-les-clercs-commune-5717.htm"
+   ],
+   [
+    "France Voyage : la plage d'Isle",
+    "https://www.france-voyage.com/events/ly-fontaine-commune-6341.htm"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La place de l'Hôtel-de-Ville",
+    "Commerces, fêtes et façades Art déco."
+   ],
+   [
+    "La gare et le quartier d'Isle",
+    "Près du parc et de l'étang."
+   ],
+   [
+    "Autour de la basilique",
+    "Rues calmes, maisons de caractère."
+   ],
+   [
+    "Les sorties d'autoroute",
+    "Pratique pour une étape en voiture."
+   ]
+  ],
+  "qPhoto": "À Saint-Quentin, photographie tes détails Art déco. Peu de villes en ont autant, montre-les.",
+  "qMenage": "À Saint-Quentin, garde deux jeux de linge prêts. Les étapes d'une nuit s'enchaînent vite."
+ },
+ {
+  "slug": "saint-cyr-sur-mer",
+  "nom": "Saint-Cyr-sur-Mer",
+  "insee": "83112",
+  "taxe": [
+   "Saint-Cyr-sur-Mer|83",
+   "SAINT-CYR-SUR-MER"
+  ],
+  "coords": [
+   43.18,
+   5.71
+  ],
+  "adr": "125-135 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~970 annonces",
+  "desc": "La baie des Lecques, le port de la Madrague et les vignes de Bandol. Une station familiale entre Marseille et Toulon, avec une vraie plage de sable.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/saint-cyr-sur-mer/overview",
+  "usage": "<strong>Déclaration en ligne sur le portail de la commune, avec un récépissé immédiat.</strong> Pour un logement qui n'est pas votre résidence principale, le portail demande de voir avec la mairie pour le changement d'usage. Le numéro national y est annoncé pour le premier trimestre 2027.",
+  "pics": [
+   "15 août : la fête des Lecques, bénédiction de la mer et feu d'artifice",
+   "Juillet et août : le marché nocturne des Lecques",
+   "Août : les Musicales dans les vignes",
+   "Septembre : les vendanges autour de Bandol"
+  ],
+  "menage": [
+   "<strong>Plage de sable :</strong> une douche dehors ou un robinet à l'entrée soulage tout le ménage.",
+   "<strong>Familles :</strong> lit bébé et chaise haute se lavent à chaque départ, pas une fois sur deux.",
+   "<strong>Samedis d'août :</strong> la route des Lecques sature, faites partir l'équipe tôt."
+  ],
+  "photo": [
+   "<strong>La baie depuis la terrasse :</strong> le matin, l'eau est lisse et la lumière douce.",
+   "<strong>Le trajet à pied :</strong> une photo du chemin vers la plage rassure les familles.",
+   "<strong>Les vignes :</strong> si vous êtes côté campagne, elles remplacent la mer sans tricher."
+  ],
+  "sources": [
+   [
+    "Commune de Saint-Cyr-sur-Mer : se déclarer",
+    "https://saintcyrsurmer.taxesejour.fr/se-declarer"
+   ],
+   [
+    "Office de tourisme : classer son meublé",
+    "https://www.saintcyrsurmer.com/espace-pro/classer-son-meuble-de-tourisme/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Provence-Alpes-Côte d'Azur : la fête des Lecques",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-des-lecques-assumption-saint-cyr-sur-mer-en-3232086/"
+   ],
+   [
+    "Provence-Alpes-Côte d'Azur : le marché nocturne",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/les-lecques-night-market-saint-cyr-sur-mer-en-6398081/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Les Lecques",
+    "La plage et les restaurants, idéal en famille."
+   ],
+   [
+    "La Madrague",
+    "Le petit port et le sentier du littoral."
+   ],
+   [
+    "Le centre",
+    "Marché et commerces, plus abordable."
+   ],
+   [
+    "Les vignes et Port d'Alon",
+    "Villas au calme, voiture utile."
+   ]
+  ],
+  "qPhoto": "À Saint-Cyr, montre le chemin jusqu'à la plage des Lecques. Les familles veulent savoir si ça se fait à pied.",
+  "qMenage": "À Saint-Cyr, lave le lit bébé et la chaise haute à chaque départ. Les parents les regardent en premier."
+ },
+ {
+  "slug": "alpe-d-huez",
+  "nom": "L'Alpe d'Huez",
+  "insee": "38191",
+  "taxe": [
+   "Huez|38",
+   "HUEZ"
+  ],
+  "coords": [
+   45.09,
+   6.07
+  ],
+  "adr": "215-225 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~1 500 annonces",
+  "desc": "Une station ensoleillée au-dessus des vingt et un virages, pleine l'hiver et reprise par les cyclistes l'été. Deux saisons, deux façons d'équiper un logement.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/huez/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à la commune d'Huez, dont dépend la station, sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De décembre à avril : la saison de ski (du 5 décembre 2026 au 25 avril 2027, selon la neige)",
+   "Fin mars : Tomorrowland Winter (du 20 au 27 mars en 2027)",
+   "Fin juin : la Marmotte (le 27 juin en 2027)",
+   "Fin juillet : le triathlon (du 25 au 29 juillet en 2027)"
+  ],
+  "menage": [
+   "<strong>Samedi de rotation :</strong> tout le monde part et arrive ce jour-là. Réservez l'équipe pour la saison entière.",
+   "<strong>Casier à skis :</strong> videz-le et séchez-le, il sent vite le renfermé.",
+   "<strong>Cyclistes :</strong> l'été, un chiffon et un seau réservés aux vélos protègent vos serviettes."
+  ],
+  "photo": [
+   "<strong>Une série par saison :</strong> changez la première photo en mai et en novembre.",
+   "<strong>Skis aux pieds ou pas :</strong> écrivez la distance exacte aux pistes, en mètres.",
+   "<strong>Le balcon plein sud :</strong> prenez-le avec le soleil : ici, c'est un vrai argument."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Alpe d'Huez : tous les événements",
+    "https://www.alpedhuez.com/en/agenda/all-our-events/"
+   ],
+   [
+    "Alpe d'Huez : les dates du forfait saison",
+    "https://skipass.alpedhuez.com/hiver/en/season-pass/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le Vieil Alpe",
+    "Chalets et commerces, près du centre."
+   ],
+   [
+    "Les Bergers",
+    "Au pied des pistes, pratique avec enfants."
+   ],
+   [
+    "Le Cognet et les Jeux",
+    "Animations et remontées à deux pas."
+   ],
+   [
+    "Huez village",
+    "Plus bas et plus calme, relié à la station."
+   ]
+  ],
+  "qPhoto": "À L'Alpe d'Huez, écris la distance aux pistes en mètres. « Proche des pistes » ne veut plus rien dire.",
+  "qMenage": "À L'Alpe d'Huez, réserve ton équipe pour tous les samedis de la saison. En février, il sera trop tard."
+ },
+ {
+  "slug": "dole",
+  "nom": "Dole",
+  "insee": "39198",
+  "taxe": [
+   "Dole|39",
+   "DOLE"
+  ],
+  "coords": [
+   47.09,
+   5.49
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~290 annonces",
+  "desc": "La ville natale de Pasteur, avec ses canaux et ses toits sous la collégiale. Une étape gourmande entre Dijon, Besançon et les vignes du Jura.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Dole sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Mi-mai : Cirque et Fanfares, à la Pentecôte (les 15 et 16 mai en 2027)",
+   "Juillet : la fête de l'eau au port",
+   "Fin septembre : le week-end gourmand du Chat perché (du 25 au 27 septembre en 2026)",
+   "De mai à septembre : les cyclistes le long du Doubs"
+  ],
+  "menage": [
+   "<strong>Maisons du canal :</strong> murs épais et humides : aérez et laissez un déshumidificateur l'hiver.",
+   "<strong>Week-end gourmand :</strong> trois jours pleins, prévoyez le ménage le lundi matin.",
+   "<strong>Escaliers en pierre :</strong> glissants une fois lavés : essuyez-les avant l'arrivée."
+  ],
+  "photo": [
+   "<strong>Le canal des Tanneurs :</strong> si vous êtes à côté, faites-en la deuxième image.",
+   "<strong>La collégiale :</strong> depuis une fenêtre ou un toit, elle signe la ville.",
+   "<strong>Le local à vélos :</strong> une photo suffit à convaincre un cycliste."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : Cirque et Fanfares à Dole",
+    "https://www.jds.fr/dole/agenda/manifestations-fetes-festivals-137_B"
+   ],
+   [
+    "Jura Tourisme : le week-end gourmand du Chat perché",
+    "https://www.jura-tourism.com/agenda/week-end-gourmand-du-chat-perche/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le vieux Dole",
+    "Collégiale, ruelles et restaurants."
+   ],
+   [
+    "Le canal des Tanneurs",
+    "Le coin le plus photographié."
+   ],
+   [
+    "Le port et les bords du Doubs",
+    "Bateaux, promenade et vélo."
+   ],
+   [
+    "La gare",
+    "Pratique pour une étape en train."
+   ]
+  ],
+  "qPhoto": "À Dole, montre le canal ou la collégiale dès la deuxième photo. Beaucoup découvrent la ville sur ton annonce.",
+  "qMenage": "À Dole, aère les logements du bord du canal à chaque passage. L'humidité s'y installe vite."
+ },
+ {
+  "slug": "laruns",
+  "nom": "Laruns",
+  "insee": "64320",
+  "taxe": [
+   "Laruns|64",
+   "LARUNS"
+  ],
+  "coords": [
+   42.99,
+   -0.43
+  ],
+  "adr": "85-95 €/nuit",
+  "occ": "49 % d'occupation",
+  "ann": "~200 annonces",
+  "desc": "Le bourg de la vallée d'Ossau, sur la route du Pourtalet et de l'Espagne. Randonneurs, skieurs d'Artouste et amateurs de fromage se relaient toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/laruns/overview",
+  "usage": "<strong>Changement d'usage : la commune demande de se renseigner auprès de la mairie</strong> pour un logement qui n'est pas votre résidence principale. Son portail précisait que le futur numéro national n'était pas encore en service. La déclaration en mairie reste à faire avant de louer.",
+  "pics": [
+   "Début octobre : la foire au fromage (les 3 et 4 octobre en 2026)",
+   "De décembre à mars : le ski à Artouste (à partir du 19 décembre en 2026, selon la neige)",
+   "De mai à septembre : la randonnée et les cols à vélo",
+   "Été : le petit train d'Artouste"
+  ],
+  "menage": [
+   "<strong>Chaussures de marche :</strong> un banc, un bac et un tapis à l'entrée : le reste du logement reste propre.",
+   "<strong>Poêle à bois :</strong> videz les cendres à chaque départ et laissez de quoi allumer un feu.",
+   "<strong>Vallée étroite :</strong> par temps de neige, prévoyez une équipe qui habite sur place."
+  ],
+  "photo": [
+   "<strong>Les montagnes à la fenêtre :</strong> le matin, avant que les nuages ne montent.",
+   "<strong>Le séchoir à chaussures :</strong> un détail, mais un randonneur le remarque.",
+   "<strong>Les temps de route :</strong> Artouste, le Pourtalet, l'Aubisque : trois durées exactes suffisent."
+  ],
+  "sources": [
+   [
+    "Commune de Laruns : déclarer un meublé de tourisme",
+    "https://laruns.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Béarn Pyrénées Tourisme : la foire au fromage",
+    "https://www.tourisme64.com/sur-place/agenda/laruns/FMAAQU064FS00OSD-foire-au-fromage/"
+   ],
+   [
+    "Skiinfo : les dates d'ouverture dans les Pyrénées-Atlantiques",
+    "https://www.skiinfo.fr/pyrenees-atlantique/dates-ouverture-stations"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le bourg",
+    "La place, les commerces et le marché."
+   ],
+   [
+    "Pon et les hameaux",
+    "Maisons de pierre, très calmes."
+   ],
+   [
+    "Gabas",
+    "En altitude, au départ des sentiers."
+   ],
+   [
+    "Artouste-Fabrèges",
+    "Au pied du lac et des pistes."
+   ]
+  ],
+  "qPhoto": "À Laruns, écris trois temps de route : Artouste, le Pourtalet et l'Aubisque. Tes voyageurs organisent leur séjour avec.",
+  "qMenage": "À Laruns, vide les cendres du poêle à chaque départ. Le voyageur suivant voudra faire un feu."
+ }
+]
