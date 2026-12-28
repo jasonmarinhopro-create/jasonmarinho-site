@@ -323,6 +323,8 @@ textarea.in{min-height:120px;resize:vertical;line-height:1.55}
 .tip{display:flex;gap:11px;align-items:flex-start;background:#FBFAF6;border:1px dashed rgba(0,76,63,.18);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:var(--tm);margin-top:auto}
 .tip i{color:#B98900;font-size:19px;flex-shrink:0;margin-top:1px}
 .tip a{color:var(--g);font-weight:600}
+body.claim .hero .price{display:none}
+body.claim .hero .lead{display:block}
 .resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--gs);border-radius:14px;padding:12px 14px;font-size:14px}
 .resume .r-b{display:flex;gap:8px}
 .resume button{border:none;background:none;color:var(--g);font-weight:700;cursor:pointer;font-size:14px;padding:6px 4px}
@@ -598,6 +600,34 @@ function page(cfg, placesN) {
     { k:'contact', l:'Ton compte' },
     { k:'recap', l:'Vérifier' }
   ];
+  // Fiche à revendiquer (28/12/2026) : le pro vient de « C'est vous ? » (?nom=). Il retrouve
+  // sa fiche dès la première étape, en formule gratuite ; le choix de la formule vient juste
+  // avant le compte. SIRET et e-mail arrivent dans le # (lien reçu par e-mail seulement).
+  var CLAIM = '';
+  try { CLAIM = (new URLSearchParams(location.search).get('nom') || '').trim().slice(0, 100); } catch (e) {}
+  if (CLAIM) {
+    KEY += '-fiche';
+    var etapeFormule = STEPS.shift();
+    STEPS.splice(STEPS.length - 2, 0, etapeFormule);
+  }
+  function prefill(){
+    var q = new URLSearchParams(location.search);
+    if (q.get('ville') && !st.ville) st.ville = q.get('ville').slice(0, 80);
+    if (!CLAIM) return;
+    st.formule = 'gratuit';
+    if (BIZ) st.pseudo = CLAIM;
+    var f = CLAIM_ID;
+    if (/^\\d{14}$/.test(f.siret || '')) st.siret = f.siret;
+    if (validEmail(f.email || '')) st.email = f.email.slice(0, 200);
+  }
+  var CLAIM_ID = {};
+  try { if (CLAIM) { var hs = new URLSearchParams(location.hash.slice(1)); CLAIM_ID = { siret: hs.get('siret') || '', email: hs.get('email') || '' }; } } catch (e) {}
+  if (CLAIM) {
+    document.querySelector('.hero h1').textContent = 'Complète ta fiche';
+    document.querySelector('.hero h1').insertAdjacentHTML('beforeend', '<br><em>' + esc(CLAIM) + '</em>');
+    document.querySelector('.hero .lead').textContent = 'Il ne manque que toi : une photo, quelques lignes et ta zone. C’est gratuit, sans carte bancaire, et ta première demande d’hôte est offerte.';
+    document.body.classList.add('claim');
+  }
   var RAYONS = [['', 'Seulement ma ville'], ['10', '10 km autour'], ['20', '20 km'], ['30', '30 km'], ['50', '50 km'], ['100', '100 km']];
 
   // ── Petites aides ──
@@ -627,6 +657,7 @@ function page(cfg, placesN) {
   function initials(s){ return String(s || '').split(/\\s+/).filter(function(w){ return /^[A-Za-zÀ-ÿ]/.test(w); }).map(function(w){ return w[0]; }).slice(0, 2).join('').toUpperCase(); }
   function fullName(){ return (st.prenom.trim() + ' ' + st.nom.trim()).trim(); }
   function displayName(){ return (BIZ && st.pseudo.trim()) || fullName(); }
+  function previewName(){ return displayName() || CLAIM; }
   function gratuit(){ return st.formule === 'gratuit'; }
   function placesN(){ return typeof C.placesN === 'number' ? C.placesN : null; }
   function complet(){ return placesN() !== null && placesN() <= 0; }
@@ -657,7 +688,7 @@ function page(cfg, placesN) {
 
   // ── Carte de l'annuaire (colonne de droite) ──
   function paintSide(){
-    var name = displayName();
+    var name = previewName();
     document.getElementById('pv-name').textContent = name || (BIZ ? 'Ton entreprise' : 'Ton nom');
     document.getElementById('pv-ini').textContent = photos.length ? '' : (initials(name) || (DEP ? 'KB' : MENAGE ? 'BC' : 'MD'));
     var media = document.getElementById('pv-media');
@@ -730,16 +761,16 @@ function page(cfg, placesN) {
 
   // ── Rendu d'une étape ──
   function render(focus){
-    var s = STEPS[step], h = '';
+    var s = STEPS[step], h = '', resume = '';
+    if (step === 0) { var draft = readDraft() || draft0; if (draft) draft0 = draft; resume = (draft ? '<div class="resume"><span>Tu avais commencé ta fiche' + (draft.st.ville ? ' (' + esc(draft.st.ville) + ')' : '') + '. On reprend là où tu t’étais arrêté ?</span><span class="r-b"><button type="button" id="resume">Reprendre</button><button type="button" id="fresh" style="color:var(--tl);font-weight:500">Recommencer</button></span></div>' : ''); }
     fh.hidden = false;
     fhL.textContent = 'Étape ' + (step + 1) + ' sur ' + STEPS.length + ' · ' + s.l;
     fhR.textContent = step < STEPS.length - 2 ? 'Environ ' + Math.max(1, STEPS.length - 1 - step) + ' min' : 'Presque fini';
     bar.style.width = Math.round((step + 1) / STEPS.length * 100) + '%';
 
     if (s.k === 'formule') {
-      var draft = readDraft() || draft0; if (draft) draft0 = draft;
       var pl = placesN();
-      h = (draft ? '<div class="resume"><span>Tu avais commencé ta fiche' + (draft.st.ville ? ' (' + esc(draft.st.ville) + ')' : '') + '. On reprend là où tu t’étais arrêté ?</span><span class="r-b"><button type="button" id="resume">Reprendre</button><button type="button" id="fresh" style="color:var(--tl);font-weight:500">Recommencer</button></span></div>' : '') +
+      h =
         '<h2 class="q">Choisis ta formule</h2><p class="sub">Tu peux commencer gratuitement et passer à une formule payante quand tu veux, depuis ton espace.</p><div class="fcards">' +
         '<button type="button" class="fcard' + (st.formule === 'fondateur' && !complet() ? ' on' : '') + '" data-f="fondateur" aria-pressed="' + (st.formule === 'fondateur' && !complet()) + '"' + (complet() ? ' disabled' : '') + '>' +
           '<span class="fc-eye">Fondateur</span><span class="fc-n">39,98 €<small>TTC / an, à vie</small></span>' +
@@ -873,7 +904,7 @@ function page(cfg, placesN) {
         '<div class="err" id="err" role="alert"></div>';
     }
     fb.className = 'fb';
-    fb.innerHTML = h;
+    fb.innerHTML = resume + h;
     fb.style.animation = 'none'; void fb.offsetWidth; fb.style.animation = '';
     footer(); bind(); paintSide();
     if (s.k === 'zone' && window.jmSuggest) window.jmSuggest.scan(fb);
@@ -963,7 +994,7 @@ function page(cfg, placesN) {
     step = Math.max(0, Math.min(i, STEPS.length - 1));
     // Le récapitulatif exige les étapes obligatoires
     if (STEPS[step].k === 'recap' && (!st.prenom.trim() || !st.nom.trim() || !st.telephone.trim() || !st.siret.trim() || !validEmail(st.email) || st.password.length < 8)) step = STEPS.map(function(x){ return x.k; }).indexOf('contact');
-    if (step > 0 && (!st.formule || (st.formule === 'fondateur' && complet()))) step = 0;
+    if (step > 0 && (!st.formule || (st.formule === 'fondateur' && complet()))) step = Math.min(step, STEPS.map(function(x){ return x.k; }).indexOf('formule'));
     // Photo et présentation obligatoires (09/12/2026) : un brouillon repris n'a plus ses photos
     var ks = STEPS.map(function(x){ return x.k; });
     if (step > ks.indexOf('photos') && !photos.length) step = ks.indexOf('photos');
@@ -996,7 +1027,7 @@ function page(cfg, placesN) {
   function bind(){
     var k = STEPS[step].k;
     var rs = document.getElementById('resume'); if (rs) rs.onclick = function(){ var d = readDraft() || draft0; if (!d) return; draft0 = null; st = Object.assign(blank(), d.st, { password:'' }); go(Math.min(d.step, STEPS.length - 1)); };
-    var fr = document.getElementById('fresh'); if (fr) fr.onclick = function(){ clearDraft(); draft0 = null; st = blank(); photos = []; render(); };
+    var fr = document.getElementById('fresh'); if (fr) fr.onclick = function(){ clearDraft(); draft0 = null; st = blank(); prefill(); photos = []; render(); };
     [].forEach.call(fb.querySelectorAll('.fcard[data-f]'), function(b){ b.onclick = function(){ if (b.disabled) return; st.formule = b.getAttribute('data-f'); [].forEach.call(fb.querySelectorAll('.fcard'), function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); save(); refreshNext(); setTimeout(function(){ go(step + 1); }, 220); }; });
     [].forEach.call(fb.querySelectorAll('.bigc[data-m]'), function(b){ b.onclick = function(){ st.metier = b.getAttribute('data-m'); [].forEach.call(fb.querySelectorAll('.bigc'), function(x){ x.classList.toggle('on', x === b); }); paintSide(); save(); setTimeout(function(){ go(step + 1); }, 220); }; });
     if (k === 'equipe') [].forEach.call(fb.querySelectorAll('.opt[data-v]'), function(b){ b.onclick = function(){ st.equipeType = b.getAttribute('data-v'); [].forEach.call(fb.querySelectorAll('.opt'), function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); paintSide(); save(); setTimeout(function(){ go(step + 1); }, 220); }; });
@@ -1105,7 +1136,7 @@ function page(cfg, placesN) {
   function backToRecap(msg, champ){
     sending = false;
     var ks = STEPS.map(function(x){ return x.k; });
-    if (champ === 'formule') { C.placesN = 0; st.formule = ''; step = 0; }
+    if (champ === 'formule') { C.placesN = 0; st.formule = ''; step = ks.indexOf('formule'); }
     else if (['prenom', 'nom', 'telephone', 'siret', 'email'].indexOf(champ) >= 0) { verifOk = ''; step = ks.indexOf('contact'); }
     else if (champ === 'photos') step = ks.indexOf('photos');
     else if (champ === 'bio') step = ks.indexOf('presentation');
@@ -1149,10 +1180,8 @@ function page(cfg, placesN) {
     if (STEPS[step].k === 'formule') render(false);
   }).catch(function(){});
 
-  // Départ : ?ville= préremplit (liens des e-mails et pages de ville)
-  try { var q = new URLSearchParams(location.search); if (q.get('ville')) st.ville = q.get('ville').slice(0, 80); } catch (e) {}
-  // Fiche non revendiquée (14/12/2026) : ?nom= préremplit le nom de l'entreprise (ménage, dépannage), sans écraser une saisie
-  try { var qn = new URLSearchParams(location.search).get('nom'); if (qn && BIZ && !String(st.pseudo || '').trim()) st.pseudo = qn.slice(0, 100); } catch (e) {}
+  // Départ : ?ville= préremplit (liens des e-mails et pages de ville), ?nom= pour une fiche à revendiquer
+  try { prefill(); } catch (e) {}
   try { history.replaceState({ s: 0 }, '', location.pathname + location.search); } catch (e) {}
   render(false);
 })();
