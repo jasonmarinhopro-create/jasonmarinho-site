@@ -125,7 +125,66 @@ jobs:
             "Niort" \
             "Cherbourg" \
             "Mâcon" \
-            "Bourges")
+            "Bourges" \
+            "Morzine" \
+            "La Teste-de-Buch" \
+            "Brive-la-Gaillarde" \
+            "Épinal" \
+            "Saint-Brieuc" \
+            "Uzès" \
+            "Fécamp" \
+            "Propriano" \
+            "Saint-Germain-en-Laye" \
+            "Montélimar" \
+            "Bayeux" \
+            "Calais" \
+            "Tignes" \
+            "Auxerre" \
+            "Villeneuve-Loubet" \
+            "Belfort" \
+            "Valenciennes" \
+            "Orange" \
+            "Châlons-en-Champagne" \
+            "Charleville-Mézières" \
+            "Saint-Gervais-les-Bains" \
+            "Mandelieu-la-Napoule" \
+            "Sanary-sur-Mer" \
+            "Amboise" \
+            "La Clusaz" \
+            "Les Gets" \
+            "Serris" \
+            "Saint-Denis" \
+            "L'Île-d'Yeu" \
+            "Le Lavandou" \
+            "La Grande-Motte" \
+            "Canet-en-Roussillon" \
+            "Cauterets" \
+            "Compiègne" \
+            "Mimizan" \
+            "Saint-Quay-Portrieux" \
+            "Lens" \
+            "Saint-Paul-de-Vence" \
+            "Chessy" \
+            "Grimaud" \
+            "Le Grau-du-Roi" \
+            "Bormes-les-Mimosas" \
+            "Roquebrune-Cap-Martin" \
+            "La Seyne-sur-Mer" \
+            "Chalon-sur-Saône" \
+            "Beauvais" \
+            "Courbevoie" \
+            "Saintes" \
+            "Saint-Gilles-Croix-de-Vie" \
+            "Roquebrune-sur-Argens" \
+            "Six-Fours-les-Plages" \
+            "Martigues" \
+            "Nevers" \
+            "Levallois-Perret" \
+            "Saint-Quentin" \
+            "Saint-Cyr-sur-Mer" \
+            "L'Alpe d'Huez" \
+            "Dole" \
+            "Laruns")
           n="${PAR_PASSAGE:-10}"
           if [ "${{ github.event_name }}" = push ] && grep -qi '^remplir' .github/prospection-trigger 2>/dev/null; then n=20; fi
           week=$((10#$(date -u +%V)))

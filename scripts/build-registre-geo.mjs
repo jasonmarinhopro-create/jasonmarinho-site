@@ -43,7 +43,10 @@ export function checkRegistre() {
   // parfois plus long : « Chamonix-Mont-Blanc », « Baule-Escoublac ») commence
   // par le nom du registre sans son article
   const norm = s => normNom(s).replace(/^(la|le|les|l) /, '')
+  // Stations connues sous un autre nom que leur commune
+  const NOMS_USUELS = { 'alpe-d-huez': 'huez' }
   for (const v of villes.filter(x => x.pays === 'FR')) {
+    if (NOMS_USUELS[v.slug] === norm(v.communeIgn)) continue
     if (!norm(v.communeIgn).startsWith(norm(v.nom).split(' ')[0])) problems.push(`${v.slug} : le code ${v.insee} est « ${v.communeIgn} » pour l'IGN, pas « ${v.nom} »`)
   }
 
