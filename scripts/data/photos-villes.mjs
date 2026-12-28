@@ -121,6 +121,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Wurzeller (talk) (Uploads)",
     "licence": "CC BY-SA 3.0"
   },
+  "agde": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cap_d%27Agde_-_Port_Saint-Martin01.jpg",
+    "auteur": "Spedona",
+    "licence": "CC BY-SA 3.0"
+  },
+  "porto-vecchio": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_de_Palombaggia_(Corse_du_sud).jpg",
+    "auteur": "Freddy DENEUX",
+    "licence": "CC BY-SA 3.0"
+  },
+  "anglet": {
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_ANGLET.JPG",
+    "auteur": "TONIODELBARRIO6464",
+    "licence": "CC BY-SA 3.0"
+  },
+  "capbreton": {
+    "page": "https://commons.wikimedia.org/wiki/File:Estacade_de_Capbreton_au_coucher_de_soleil.jpg",
+    "auteur": "Tangopaso",
+    "licence": "Public domain"
+  },
+  "dunkerque": {
+    "page": "https://commons.wikimedia.org/wiki/File:Malo-les-Bains_Villas_R02.jpg",
+    "auteur": "Marc Ryckaert (MJJR)",
+    "licence": "CC BY 3.0"
+  },
+  "saint-nazaire": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pont_de_Saint-Nazaire_20260101.jpg",
+    "auteur": "Lantus",
+    "licence": "CC BY-SA 3.0"
+  },
+  "albi": {
+    "page": "https://commons.wikimedia.org/wiki/File:Albi_2014-02-22_19-52-00_-_Tarn_river_at_dusk_-_7236.jpg",
+    "auteur": "PierreSelim",
+    "licence": "CC BY 4.0"
+  },
+  "villeurbanne": {
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_ville_de_Villeurbanne_fa%C3%A7ade_sud.jpg",
+    "auteur": "CHABERT Louis",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cholet": {
+    "page": "https://commons.wikimedia.org/wiki/File:Place_Travot.jpg",
+    "auteur": "Jujubier",
+    "licence": "CC BY-SA 4.0"
+  },
+  "biscarrosse": {
+    "page": "https://commons.wikimedia.org/wiki/File:Biscarrosse_Plage_2.JPG",
+    "auteur": "Echtner",
+    "licence": "CC BY 3.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

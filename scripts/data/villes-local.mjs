@@ -1805,6 +1805,409 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirROI : marché de la location courte durée aux Deux Alpes (annonces 2025, occupation et prix moyen 2026)","url":"https://airroi.com/airbnb-data/france/auvergne-rh%C3%B4ne-alpes/les-deux-alpes"}]},
   },
 
+  agde: {
+    ...ville({
+      "ville": "Agde",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration en mairie</strong> avant de louer, en ligne ou avec le formulaire Cerfa 14004*04. Pour le changement d'usage, le portail de la commune renvoie vers la mairie : demandez-lui si une autorisation s'applique à votre logement.",
+      "pics": [
+        "Juillet et août : plages du Cap d'Agde et du Grau d'Agde, la haute saison",
+        "Fin juillet : fête de la mer au Cap d'Agde (le 26 juillet en 2026)",
+        "Toussaint : Salon nautique d'automne, au port du Cap d'Agde (du 28 octobre au 1er novembre en 2026)",
+        "Avril à juin et septembre : longs week-ends, vélo et canal du Midi"
+      ],
+      "menage": [
+        "<strong>Résidences du Cap :</strong> beaucoup d'appartements au même endroit. Une équipe peut enchaîner plusieurs logements sans reprendre la voiture.",
+        "<strong>Sable et climatisation :</strong> l'été, ajoutez les rails de baie vitrée et les filtres de climatisation à la liste.",
+        "<strong>Remise en route :</strong> après un hiver fermé, prévoyez un grand ménage en mars, avant les vacances de printemps."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la mer ou le port depuis la loggia, une piscine de résidence, une terrasse meublée.",
+        "<strong>Petits appartements :</strong> rangez tout et ouvrez les volets. Montrez clairement le coin nuit et la cabine.",
+        "<strong>Timing :</strong> faites les photos en mai, avec les plages propres et la piscine ouverte."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Agde : la taxe de séjour",
+          "url": "https://www.ville-agde.fr/economie/finances/la-taxe-de-sejour"
+        },
+        {
+          "label": "Agde : déclarer un meublé de tourisme",
+          "url": "https://agde.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Hérault Tourisme : Salon nautique d'automne",
+          "url": "https://www.herault-tourisme.com/fr/fiche/fetes-et-manifestations/salon-nautique-d-automne-27eme-edition-cap-d-agde_TFOFMALAR034V52T0J3/"
+        },
+        {
+          "label": "Hérault Tourisme : fête de la mer",
+          "url": "https://www.herault-tourisme.com/fr/fiche/fetes-et-manifestations/fete-de-la-mer-cap-d-agde-agde_TFOFMALAR034V52T0IQ/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Agde (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr"}]},
+  },
+
+  'porto-vecchio': {
+    ...ville({
+      "ville": "Porto-Vecchio",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à demander à la mairie</strong>, règlement appliqué depuis le 1er avril 2025. D'après la presse locale, les autorisations sont temporaires et les premières courent jusqu'au 31 décembre 2026 : demandez dès maintenant à la mairie comment les renouveler.",
+      "pics": [
+        "Juillet et août : Palombaggia, Santa Giulia et la citadelle, la très haute saison",
+        "Début août : Porto-Vecchio Jazz Festival (du 3 au 7 août en 2026)",
+        "14 et 15 août : fêtes de l'Assomption, avec feu d'artifice et procession",
+        "Mai, juin et septembre : couples et randonneurs, avec une mer encore douce"
+      ],
+      "menage": [
+        "<strong>Villas avec piscine :</strong> comptez les extérieurs, le mobilier de jardin et le local de bain. Deux personnes valent mieux qu'une.",
+        "<strong>Routes de plage :</strong> l'été, les accès à Palombaggia et à Santa Giulia sont saturés. Prévoyez un passage tôt le matin.",
+        "<strong>Linge :</strong> réservez la blanchisserie avant la saison, tout le sud de l'île travaille en même temps."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la mer turquoise, la piscine, une terrasse à l'ombre des pins.",
+        "<strong>Vue du ciel :</strong> un drone montre bien la distance à la plage. Demandez au photographe s'il est déclaré pour voler.",
+        "<strong>Timing :</strong> faites les photos fin mai ou début juin : végétation verte, lumière douce, plages vides."
+      ],
+      "sources": [
+        {
+          "label": "Corse Net Infos : Porto-Vecchio et les meublés de tourisme",
+          "url": "https://www.corsenetinfos.corsica/Porto-Vecchio-serre-la-vis-aux-meubles-de-tourisme-declaration-obligatoire-des-le-1er-avril_a82926.html"
+        },
+        {
+          "label": "Conseil municipal de Porto-Vecchio, octobre 2024",
+          "url": "https://politique.pappers.fr/commune/document/72bdb5e48445a4964553d9d11f4e48ca"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Porto-Vecchio Jazz Festival",
+          "url": "https://www.festivalenfrance.com/festival/porto-vecchio-jazz-festival"
+        },
+        {
+          "label": "Office de tourisme de Porto-Vecchio : fêtes du 14 août",
+          "url": "https://www.portovecchio-tourisme.corsica/agenda/festivites-du-14-aout-a-portivechju-2/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Porto-Vecchio (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/corsica/porto-vecchio/overview"}]},
+  },
+
+  anglet: {
+    ...ville({
+      "ville": "Anglet",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire dès le premier jour</strong>, délivrée par la mairie pour 3 ans et pour un seul logement. Le règlement du Pays basque prévoit aussi une compensation dans certains cas : posez la question à la mairie avant d'acheter ou de louer.",
+      "faqPlafond": "À Anglet, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, sans autorisation de changement d'usage mais avec un numéro d'enregistrement. Pour une résidence secondaire, l'autorisation est obligatoire dès le premier jour de location.",
+      "pics": [
+        "Juillet et août : plages, surf et vacances en famille, la haute saison",
+        "Fin juillet : Anglet Beach Rugby Festival, plage de la Barre (du 30 juillet au 2 août en 2026)",
+        "Fin août : Surf de Nuit (le 28 août en 2026)",
+        "Printemps et automne : les meilleures vagues, le golf de Chiberta et les week-ends"
+      ],
+      "menage": [
+        "<strong>Surfeurs :</strong> sable, combinaisons mouillées et planches. Une douche extérieure et un coin de rangement font gagner du temps à chaque départ.",
+        "<strong>Humidité de l'océan :</strong> aérez, surveillez les joints et les placards. Un petit déshumidificateur aide l'hiver.",
+        "<strong>Pas de train au bord de mer :</strong> les équipes viennent en voiture. Indiquez où se garer, surtout à la Chambre d'Amour."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> l'océan, une terrasse en bois, un intérieur clair et simple.",
+        "<strong>Surf :</strong> montrez le rangement des planches et écrivez la distance aux plages.",
+        "<strong>Timing :</strong> profitez d'une journée claire de mai ou de septembre, la lumière de fin de journée est la plus belle."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Anglet : location de meublés de courte durée",
+          "url": "https://www.anglet.fr/ma-ville/ma-mairie/fiche-pratique/actualites/location-de-meubles-de-courte-duree/"
+        },
+        {
+          "label": "Communauté Pays basque : demande de changement d'usage",
+          "url": "https://www.communaute-paysbasque.fr/mes-demarches/demarches/faire-une-demande-de-changement-dusage"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Guide du Pays basque : Anglet Beach Rugby Festival",
+          "url": "https://www.guide-du-paysbasque.com/fr/agenda/evenements-sportifs/anglet-46/anglet-beach-rugby-festival-129461.html"
+        },
+        {
+          "label": "Unidivers : Surf de Nuit à Anglet",
+          "url": "https://unidivers.fr/event/surf-de-nuit-anglet-anglet-pyrenees-atlantiques-2026-08-28/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirROI : marché de la location courte durée à Anglet (annonces, occupation, prix moyen)","url":"https://www.airroi.com/data-portal/markets/anglet-france"}]},
+  },
+
+  capbreton: {
+    ...ville({
+      "ville": "Capbreton",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration obligatoire en mairie</strong> avant de louer, en ligne ou avec le formulaire Cerfa 14004*04. Pour le changement d'usage, le portail de la commune renvoie vers les services de la mairie : appelez-les avant de publier votre annonce.",
+      "pics": [
+        "Juillet et août : plages, marchés et sorties en mer, la haute saison",
+        "Mai : festival du Conte (du 13 au 17 mai en 2026)",
+        "Mi-juin : fête de la mer (les 13 et 14 juin en 2026)",
+        "Septembre et octobre : les surfeurs et les grandes compétitions chez les voisins d'Hossegor"
+      ],
+      "menage": [
+        "<strong>Sable et résine de pin :</strong> prévoyez un paillasson dehors, un autre dedans et un aspirateur solide.",
+        "<strong>Vélos et planches :</strong> un abri fermé évite de les retrouver dans le salon. Le ménage est plus court.",
+        "<strong>Maisons avec jardin :</strong> aiguilles de pin, mobilier et barbecue. Comptez l'extérieur dans la prestation."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> l'océan, l'estacade, une terrasse sous les pins.",
+        "<strong>À vélo :</strong> les pistes relient le port, les plages et Hossegor. Montrez les vélos s'ils sont prêtés.",
+        "<strong>Timing :</strong> faites les photos en mai ou en juin, avec le jardin vert et la lumière du soir."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Capbreton : déclarer un meublé de tourisme",
+          "url": "https://capbreton.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ville de Capbreton : festival du Conte 2026",
+          "url": "https://www.capbreton.fr/fileadmin/mediatheque/Presse/CP/260310_FestivalConte_Capbreton_CP.pdf"
+        },
+        {
+          "label": "JDS : fête de la mer de Capbreton 2026",
+          "url": "https://www.jds.fr/capbreton/actu/programme-de-la-fete-de-la-mer-2026-a-capbreton-80-ans-d-une-celebration-maritime-incontournable-1590340_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés de Nouvelle-Aquitaine, dont Capbreton (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine"}]},
+  },
+
+  dunkerque: {
+    ...ville({
+      "ville": "Dunkerque",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à Malo-les-Bains, à Rosendaël et à Dunkerque centre</strong>, d'après l'office de tourisme. Partout dans la ville, la déclaration préalable en mairie est obligatoire (Cerfa 14004). Les résidences principales ne sont pas concernées par l'autorisation.",
+      "pics": [
+        "Janvier à mars : le carnaval, avec les Trois Joyeuses autour de Mardi gras (du 7 au 9 février en 2027)",
+        "Avril à septembre : week-ends et vacances à Malo-les-Bains, char à voile et kitesurf",
+        "Mai et juin : visiteurs de l'opération Dynamo, dont beaucoup de Britanniques",
+        "Toute l'année : le port, l'industrie et les chantiers, une demande pro en semaine"
+      ],
+      "menage": [
+        "<strong>Carnaval :</strong> des groupes, des costumes et des nuits courtes. Prévoyez plus de temps au départ et une caution claire dans l'annonce.",
+        "<strong>Clientèle de chantier :</strong> séjours longs et chaussures de travail. Un ménage chaque semaine garde le logement en bon état.",
+        "<strong>Vent et sable :</strong> à Malo, les vitres et les entrées se salissent vite. Ajoutez-les à chaque passage."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> une vue sur la digue, une façade de villa malouine, un salon lumineux.",
+        "<strong>Clientèle pro :</strong> montrez le parking, le bureau, la machine à laver et les vrais lits séparés.",
+        "<strong>Timing :</strong> guettez une journée de ciel bleu entre avril et juin, la lumière du Nord est alors superbe."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Dunkerque : mon projet de meublé de tourisme",
+          "url": "https://www.dunkerque-tourisme.fr/espace-partenaire/createurs-dhebergements/mon-projet-de-meuble-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : carnaval de Dunkerque",
+          "url": "https://www.jds.fr/dunkerque/manifestations/carnaval/carnaval-de-dunkerque-179722_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Dunkerque (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/dunkerque/overview"}]},
+  },
+
+  'saint-nazaire': {
+    ...ville({
+      "ville": "Saint-Nazaire",
+      "usage": "<strong>Résidence secondaire : d'après la page de la Ville, pas d'autorisation de changement d'usage ni de numéro d'enregistrement à Saint-Nazaire.</strong> Il faut en revanche déclarer ses locations sur l'espace de la taxe de séjour. Cette page n'est pas récente et la loi Le Meur a changé les règles : vérifiez en mairie avant de louer.",
+      "pics": [
+        "Toute l'année : les chantiers navals et l'aéronautique, une forte demande pro en semaine",
+        "Fin juillet : festival Les Escales, dans le port (du 24 au 26 juillet en 2026)",
+        "Juillet et août : plages, sentier des douaniers et visites d'Escal'Atlantic",
+        "Printemps et automne : week-ends entre l'estuaire, la Brière et La Baule"
+      ],
+      "menage": [
+        "<strong>Équipes des chantiers :</strong> des séjours de plusieurs semaines et des horaires décalés. Fixez un jour de ménage et prévenez avant de passer.",
+        "<strong>Colocations de mission :</strong> plusieurs chambres occupées en même temps. Le linge et la cuisine prennent plus de temps que le reste.",
+        "<strong>L'été :</strong> la clientèle change et les séjours raccourcissent. Prévoyez une deuxième personne en juillet et en août."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> une vue sur la mer ou sur le port, un intérieur propre et fonctionnel.",
+        "<strong>Clientèle pro :</strong> montrez les lits simples, le bureau, le lave-linge et le stationnement.",
+        "<strong>Timing :</strong> faites les photos au printemps, puis refaites la terrasse ou le jardin avant l'été."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Saint-Nazaire : meublés touristiques et taxe de séjour",
+          "url": "https://www.saintnazaire.fr/demarches-administratives/declarer-la-taxe-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : festival Les Escales de Saint-Nazaire",
+          "url": "https://www.jds.fr/saint-nazaire/manifestations/festival/festival-les-escales-267241_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Nazaire (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/saint-nazaire/supply"}]},
+  },
+
+  albi: {
+    ...ville({
+      "ville": "Albi",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Demandez à la Ville si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      "pics": [
+        "Juillet : festival Pause Guitare (du 7 au 11 juillet en 2027)",
+        "D'avril à octobre : la cité épiscopale et la route des bastides",
+        "Juillet et août : la haute saison, avec beaucoup de séjours d'une ou deux nuits",
+        "Toute l'année : le circuit d'Albi, l'école des Mines et l'université, une demande régulière"
+      ],
+      "menage": [
+        "<strong>Séjours très courts :</strong> les visiteurs font étape une ou deux nuits. Un forfait fixe par passage évite les surprises.",
+        "<strong>Centre piéton :</strong> ruelles et escaliers anciens. Comptez le portage du linge et trouvez un stationnement proche.",
+        "<strong>Pause Guitare :</strong> cinq jours où tout est plein. Bloquez votre équipe dès l'annonce des dates."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la brique rouge, une vue sur la cathédrale ou sur le Tarn, des poutres.",
+        "<strong>Couleurs :</strong> la brique est plus belle en fin de journée. Évitez midi, qui écrase les tons.",
+        "<strong>Fraîcheur :</strong> l'été est chaud. Montrez la climatisation, les volets ou la cour ombragée."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Albi : portail de la taxe de séjour",
+          "url": "https://albi.taxesejour.fr/"
+        },
+        {
+          "label": "Albi Tourisme : documents pratiques pour les hébergeurs",
+          "url": "https://www.albi-tourisme.fr/espace-pro/documents-pratiques/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Tourisme Occitanie : festival Pause Guitare 2027",
+          "url": "https://www.tourisme-occitanie.com/fr/fiche/fete-et-manifestation/festival-pause-guitare-sud-de-france-2027-albi_TFOSITRA2_EVE_5511714/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Albi (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/albi/overview"}]},
+  },
+
+  villeurbanne: {
+    ...ville({
+      "ville": "Villeurbanne",
+      "usage": "<strong>Résidence secondaire : simple déclaration à la mairie de Villeurbanne</strong> (formulaire Cerfa en ligne, par courrier ou sur place), sans demande de changement d'usage ni numéro d'enregistrement, d'après la page de la Ville. Attention, les règles de Lyon, juste à côté, sont bien plus strictes.",
+      "pics": [
+        "Toute l'année : déplacements professionnels et salons lyonnais, une demande forte en semaine",
+        "Début décembre : Fête des Lumières à Lyon (du 5 au 8 décembre en 2026)",
+        "Rentrée et examens : le campus de la Doua, avec des étudiants, des parents et des chercheurs",
+        "Toute l'année : concerts et matchs dans les grandes salles de l'agglomération"
+      ],
+      "menage": [
+        "<strong>Séjours courts en semaine :</strong> beaucoup d'arrivées tardives. Une boîte à clés et un ménage en début d'après-midi fonctionnent bien.",
+        "<strong>Immeubles en ville :</strong> étages, ascenseurs et digicodes. Donnez toutes les informations d'accès par écrit.",
+        "<strong>Fête des Lumières :</strong> quatre nuits très demandées. Prévoyez un ménage chaque jour si vous acceptez les séjours d'une nuit."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> un salon clair, un vrai bureau, une vue dégagée sur les Gratte-Ciel ou sur Lyon.",
+        "<strong>Transports :</strong> écrivez en légende la ligne de métro ou de tramway et le temps jusqu'à la Part-Dieu.",
+        "<strong>Petites surfaces :</strong> une pièce bien rangée et trois angles différents valent mieux que dix photos semblables."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Villeurbanne : déclarer un meublé de tourisme",
+          "url": "https://www.villeurbanne.fr/demarches/habitat-logement/declarer-un-meuble-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Only Lyon Tourisme : Fête des Lumières",
+          "url": "https://www.visiterlyon.com/sortir/les-grands-evenements/fete-des-lumieres"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés d'Auvergne-Rhône-Alpes, dont Villeurbanne (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes"}]},
+  },
+
+  cholet: {
+    ...ville({
+      "ville": "Cholet",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Demandez à la Ville si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      "pics": [
+        "D'avril à début novembre : la saison du Puy du Fou, surtout les week-ends et l'été",
+        "Avril : le carnaval de Cholet, avec son défilé de nuit (le 25 avril en 2026)",
+        "Juillet et août : familles en route vers le parc, la Vendée et l'océan",
+        "Toute l'année : entreprises, formations et chantiers, une demande régulière en semaine"
+      ],
+      "menage": [
+        "<strong>Familles du Puy du Fou :</strong> une ou deux nuits, avec des retours tard après le spectacle du soir. Proposez un départ un peu plus tardif et calez le ménage après.",
+        "<strong>Lits à refaire :</strong> beaucoup de couchages occupés. Un deuxième jeu de linge par lit est indispensable l'été.",
+        "<strong>Semaine et week-end :</strong> la clientèle change le vendredi. C'est le créneau à réserver en premier."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> une grande tablée, des chambres pour les enfants, un jardin.",
+        "<strong>Puy du Fou :</strong> écrivez le temps de trajet dès la première légende, c'est ce que cherchent les familles.",
+        "<strong>Timing :</strong> faites les photos en mars, avant l'ouverture de la saison."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : carnaval de Cholet",
+          "url": "https://www.jds.fr/cholet/manifestations/carnaval/carnaval-de-cholet-1677842_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cholet (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/cholet/overview"}]},
+  },
+
+  biscarrosse: {
+    ...ville({
+      "ville": "Biscarrosse",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Demandez à la Ville si une autorisation de changement d'usage est aussi exigée : depuis la loi Le Meur, toute commune peut l'instaurer.",
+      "pics": [
+        "Juillet et août : l'océan et les lacs, la haute saison des familles",
+        "Mai : portes ouvertes de l'aéroclub des hydravions (les 30 et 31 mai en 2026)",
+        "Mai, juin et septembre : vélo, surf et longs week-ends",
+        "Toute l'année : le site d'essais des Landes, avec des missions professionnelles"
+      ],
+      "menage": [
+        "<strong>Sable, pins et lac :</strong> trois sources de saleté en une journée. Un point d'eau dehors change la durée du ménage.",
+        "<strong>Plage, bourg et lacs :</strong> comptez une dizaine de kilomètres entre les secteurs. Groupez les logements par zone.",
+        "<strong>Hors saison :</strong> aérez les maisons fermées et vérifiez l'humidité avant les vacances de printemps."
+      ],
+      "photo": [
+        "<strong>Ce qui fait cliquer :</strong> la terrasse sous les pins, le lac au coucher du soleil, l'océan à pied.",
+        "<strong>Familles :</strong> montrez les vélos, le jardin clos et les chambres des enfants.",
+        "<strong>Timing :</strong> faites les photos en juin, avec la lumière longue du soir et le jardin prêt."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Biscarrosse : taxe de séjour",
+          "url": "https://www.ville-biscarrosse.fr/contacts/finances-taxe-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Landes Atlantique : portes ouvertes de l'aéroclub Aquitaine Hydravions",
+          "url": "https://www.landes-holidays.com/agenda/portes-ouvertes-aeroclub-aquitaine-hydravions-fmaaqu040v513cu6"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés de Nouvelle-Aquitaine, dont Biscarrosse (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

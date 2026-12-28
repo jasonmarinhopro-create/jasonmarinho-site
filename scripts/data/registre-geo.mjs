@@ -116,6 +116,16 @@ export const VILLES = [
   { slug: 'la-ciotat', nom: "La Ciotat", insee: '13028', pages: LES_4 },
   { slug: 'valence-drome', nom: "Valence", insee: '26362', pages: LES_4 },
   { slug: 'les-deux-alpes', nom: "Les Deux Alpes", insee: '38253', pages: LES_4 },
+  { slug: 'agde', nom: "Agde", insee: '34003', pages: LES_4 },
+  { slug: 'porto-vecchio', nom: "Porto-Vecchio", insee: '2A247', pages: LES_4 },
+  { slug: 'anglet', nom: "Anglet", insee: '64024', pages: LES_4 },
+  { slug: 'capbreton', nom: "Capbreton", insee: '40065', pages: LES_4 },
+  { slug: 'dunkerque', nom: "Dunkerque", insee: '59183', pages: LES_4 },
+  { slug: 'saint-nazaire', nom: "Saint-Nazaire", insee: '44184', pages: LES_4 },
+  { slug: 'albi', nom: "Albi", insee: '81004', pages: LES_4 },
+  { slug: 'villeurbanne', nom: "Villeurbanne", insee: '69266', pages: LES_4 },
+  { slug: 'cholet', nom: "Cholet", insee: '49099', pages: LES_4 },
+  { slug: 'biscarrosse', nom: "Biscarrosse", insee: '40046', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: [], revenus: 'cassis' },
