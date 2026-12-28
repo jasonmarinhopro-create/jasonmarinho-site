@@ -5,7 +5,7 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). À suivre p
 ## Avant le push
 
 1. **Adresse** : sans « / » final (sauf l'accueil), sans `.html`, en minuscules et tirets. Vérifier qu'elle n'est pas déjà la source d'une redirection de `vercel.json`.
-2. **`<title>`** : 60 caractères au plus, la recherche visée en tête (« Ménage Airbnb à Lyon : … »), sans « | Guidhôte » s'il ne tient pas. Unique sur tout le site.
+2. **`<title>`** : 60 caractères au plus, la recherche visée en tête (« Ménage Airbnb à Lyon : … »), sans « | Guidhôte » s'il ne tient pas. Unique sur tout le site. Seule exception : l'accueil, la marque en premier (« Guidhôte | Pros et outils pour ta location courte durée », Jason, 28/12/2026).
 3. **Description** : une phrase complète de 155 caractères au plus, avec seulement des chiffres affichés sur la page. Unique.
 4. **Canonical** : `https://guidhote.fr/<adresse>`, identique à `og:url`. Jamais l'ancien domaine (hors lignes `ancien-domaine`).
 5. **Un seul `<h1>`**, puis h2, h3 sans sauter de niveau.
