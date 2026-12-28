@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { elementFile, fileDuJour, resumeFile, type ProFile } from './file'
+import { elementFile, elementValide, fileDuJour, resumeFile, type ProFile } from './file'
 
 const now = new Date('2026-12-26T10:00:00Z'), today = '2026-12-26'
 const pro = (o: Partial<ProFile> & { id: string }): ProFile => ({
@@ -47,5 +47,24 @@ describe('file du jour', () => {
     expect(l.map(x => x.id)).toEqual(['b1', 'b2', 'r1', 'r2', 'stop'])
     expect(resumeFile(l)).toMatchObject({ total: 5, phrase: '2 réponses, 2 rappels et 1 à classer' })
     expect(resumeFile([])).toBeNull()
+  })
+})
+
+describe('textes validés d’avance', () => {
+  const ecrit = (o: object = {}) => ({ objet: 'Re: x', texte: 'Bonjour, un mot rien que pour vous.', conseil: null, ecrit_le: '2026-12-26T09:00:00Z', valide: true, ...o })
+  const attente = { my_reply_at: '2026-12-15T08:00:00Z' }
+  it('part seulement si le texte est écrit pour lui et validé', () => {
+    expect(elementValide(pro({ id: 'a', ...attente, proposition: ecrit() }), today, now)).toMatchObject({ action: 'rappel', puis: null })
+    expect(elementValide(pro({ id: 'a', ...attente }), today, now)).toBeNull()
+    expect(elementValide(pro({ id: 'a', ...attente, proposition: ecrit({ valide: undefined }) }), today, now)).toBeNull()
+  })
+  it('jamais deux fois, ni après un nouveau message de sa part', () => {
+    const p = ecrit()
+    expect(elementValide(pro({ id: 'a', my_reply_at: '2026-12-26T09:30:00Z', rappel_at: '2026-12-26T09:30:00Z', proposition: p }), today, now)).toBeNull()
+    expect(elementValide(pro({ id: 'a', ...attente, last_reply_at: '2026-12-26T09:30:00Z', proposition: p }), today, now)).toBeNull()
+  })
+  it('sans texte : classé si une suite est prévue, sinon laissé à Jason', () => {
+    expect(elementValide(pro({ id: 'a', ...attente, proposition: ecrit({ texte: '', puis: 'pas_interesse' }) }), today, now)).toMatchObject({ action: 'classer', puis: 'pas_interesse' })
+    expect(elementValide(pro({ id: 'a', ...attente, proposition: ecrit({ texte: '' }) }), today, now)).toBeNull()
   })
 })

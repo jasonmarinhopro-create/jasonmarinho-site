@@ -11,7 +11,7 @@ import {
   afterSend, complianceFooter, guessFirstName, isoWeekday, renderTemplate, replySubject, scheduleStep,
   textToHtml, buttonsToText, DEFAULT_SIGNATURE, SIGNATURE_PHOTO_URL, normalizeTag, emailSiteMatch, FORMAL_AUDIENCES, LEGACY_DEFAULT_SIGNATURE, CLOSED_STAGES, normalizeMessageId, uniqueProDomains, isFormalText, type Audience, type Source, type Stage,
 } from './engine'
-import { LIMITE_REPONSES, PLUS_TARD } from './file'
+import { elementValide, LIMITE_REPONSES, PLUS_TARD, type ProFile } from './file'
 import { estRappel, type EchangeRow } from './echanges'
 import { isPermanentAddressError, outreachConfig, scanInbox, sendOutreachMail } from './mailer'
 import { PLAYBOOK } from './playbook'
@@ -855,4 +855,37 @@ export async function sendManualReply(db: Db, contactId: string, subject: string
   const lancees = await setStage(db, [c.id], 'interesse')
   if (!lancees.length) await setStage(db, [c.id], 'a_repondu')
   return { suivi: lancees.length > 0 }
+}
+
+/**
+ * Envoie les réponses et rappels validés d'avance (`proposition.valide`), quelques-uns par
+ * appel et espacés, puis classe ceux qui ont une suite. Mêmes garde-fous que le clic de
+ * Jason (sendManualReply). `essai` : compte sans rien faire. Nombres seulement.
+ */
+export async function envoyerValides(db: Db, opts: { essai?: boolean; lot?: number; pauseMs?: number } = {}): Promise<{ a_envoyer: number; a_classer: number; envoyes: number; classes: number; erreurs: string[]; reste: number }> {
+  const { data, error } = await db.from('outreach_contacts')
+    .select('id, audience, email, prenom, ville, stage, next_action_on, replied_at, last_reply_at, my_reply_at, rappel_at, reply_excerpt, reply_subject, proposition')
+    .in('stage', ['a_repondu', 'interesse']).not('proposition', 'is', null).limit(1000)
+  if (error) throw new Error(error.message)
+  const today = parisToday()
+  const file = ((data ?? []) as ProFile[]).flatMap(c => { const e = elementValide(c, today); return e ? [{ c, e }] : [] })
+  const out = { a_envoyer: file.filter(x => x.e.action !== 'classer').length, a_classer: file.filter(x => x.e.puis).length, envoyes: 0, classes: 0, erreurs: [] as string[], reste: file.length }
+  if (opts.essai) return out
+  for (const { c, e } of file.slice(0, opts.lot ?? 3)) {
+    try {
+      if (e.action !== 'classer') {
+        if (out.envoyes) await new Promise(r => setTimeout(r, opts.pauseMs ?? 8000))
+        await sendManualReply(db, c.id, e.objet, e.texte, { vu: { lui: c.last_reply_at ?? c.replied_at, moi: c.my_reply_at ?? null } })
+        out.envoyes++
+      }
+      if (e.puis === 'desinscrit' && c.email) await suppress(db, c.email, 'manuel')
+      else if (e.puis) await setStage(db, [c.id], e.puis)
+      if (e.puis) out.classes++
+      out.reste--
+    } catch (err) {
+      // Jamais d'adresse dans la réponse : les journaux du workflow sont publics
+      out.erreurs.push((err instanceof Error ? err.message : 'erreur').replace(/\S+@\S+/g, '[adresse]').slice(0, 160))
+    }
+  }
+  return out
 }

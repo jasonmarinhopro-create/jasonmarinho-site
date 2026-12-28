@@ -16,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, boite (relire 60 jours de réponses et garder leur texte), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées), fiches_* (fiches non revendiquées : etat, essai = import à blanc, importer, preparer = inscription dans la séquence en pause, rien envoyé)'
+        description: 'etat, essai, importer (Google Maps), importer_osm (OpenStreetMap), activer, envoyer, relances_* (réponses et rappels au texte validé d avance : essai = compte seulement), boite (relire 60 jours de réponses et garder leur texte), corriger_textes, synchroniser_textes (textes du playbook recopiés dans les séquences installées), fiches_* (fiches non revendiquées : etat, essai = import à blanc, importer, preparer = inscription dans la séquence en pause, rien envoyé)'
         required: true
         default: etat
         type: choice
-        options: [etat, essai, importer, importer_osm, activer, envoyer, boite, corriger_textes, synchroniser_textes, fiches_etat, fiches_essai, fiches_importer, fiches_preparer]
+        options: [etat, essai, importer, importer_osm, activer, envoyer, relances_essai, relances_envoyer, boite, corriger_textes, synchroniser_textes, fiches_etat, fiches_essai, fiches_importer, fiches_preparer]
       audiences:
         description: 'Audiences (menage, photographe, séparées par des virgules)'
         required: false
@@ -95,6 +95,15 @@ jobs:
               call "$(jq -nc --argjson a "$AUD_JSON" --arg cap "$PLAFOND" '{op:"activate",audiences:$a,daily_cap:($cap|tonumber)}')" | jq . ;;
             envoyer)
               call '{"op":"run"}' | jq . ;;
+            relances_essai)
+              call '{"op":"relances_validees","essai":true}' | jq -c . ;;
+            relances_envoyer)
+              # 3 e-mails par appel ; on s'arrête dès qu'un appel ne fait plus rien avancer
+              for i in $(seq 1 40); do
+                r=$(call '{"op":"relances_validees"}'); echo "$r" | jq -c .
+                [ "$(echo "$r" | jq -r '(.ok == true) and (.reste > 0) and ((.envoyes + .classes) > 0)')" = true ] || break
+                sleep 15
+              done ;;
             boite)
               r=$(call '{"op":"boite","jours":60}'); echo "$r" | jq .
               echo "::notice title=Boîte relue::$(echo "$r" | jq -c .)" ;;

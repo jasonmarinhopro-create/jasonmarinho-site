@@ -101,3 +101,10 @@ Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencen
 - **« Stop » d'un pro déjà en discussion** : désinscrit automatiquement (avant : ignoré). Inscriptions du dépannage détectées aussi (`syncSignups`).
 - **Ne jamais écrire « en deux minutes »** : le formulaire annonce environ 8 min et 9 étapes, avec SIRET et photo. Ne pas dire non plus que les hôtes contactent en direct une fiche gratuite : seule la première demande est offerte, avec ses coordonnées.
 - **Diagnostic du 26/12** (3 agents) : 43 pros en discussion, aucune fiche, 29 sans rappel. Le blocage est après la réponse, pas dans le volume. À mesurer avant de raccourcir le formulaire : l'étape où les pros s'arrêtent. Ménage : 17 désinscrits pour 8 réponses, à trancher au point du 4 janvier.
+
+## Relances envoyées sans clic, textes validés d'avance (28/12/2026)
+- Jason a validé l'envoi de toute la file (« tu peux envoyer toutes les relances, je valide ») : accord pour cette file seulement, chaque nouveau lot demande le sien.
+- `outreach_contacts.proposition` accepte `valide: true` (peut partir sans clic) et `puis: 'pas_interesse' | 'desinscrit'` (classement après l'envoi, ou sans envoi si `texte` est vide). Un modèle automatique ne part jamais ainsi (`elementValide`, testé).
+- Workflow « Prospection » : `relances_essai` (compte) puis `relances_envoyer` (3 par appel, espacés, mêmes garde-fous que le clic de Jason : limite de 90 par jour, jamais deux fois, jamais après un stop).
+- Une réponse envoyée depuis Gmail à une AUTRE adresse du même pro n'est pas vue par la base : relire le fil Gmail avant d'écrire « pardon pour le délai ».
+- Relire chaque fil avant de relancer : un refus, un au revoir de Jason ou un pro hors sujet se classe, il ne se relance pas.

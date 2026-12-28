@@ -10,7 +10,7 @@ import { fixInstalledTexts } from '@/lib/outreach/playbook'
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { outreachConfig } from '@/lib/outreach/mailer'
-import { handleInbox, installPlaybookSequences, loadSettings, runOutreach, sendTest, syncPlaybookSequences, warmupStats } from '@/lib/outreach/service'
+import { envoyerValides, handleInbox, installPlaybookSequences, loadSettings, runOutreach, sendTest, syncPlaybookSequences, warmupStats } from '@/lib/outreach/service'
 import { relaunchOutreach } from '@/lib/outreach/relaunch'
 import { checkSpf } from '@/lib/outreach/spf'
 import { searchGooglePlaces, findEmailOnSite } from '@/lib/outreach/sources'
@@ -74,6 +74,8 @@ export async function POST(req: Request) {
         const relaunched = summary.more && body.relaunch !== false ? await relaunchOutreach(1, force) : false
         return NextResponse.json({ ok: true, relaunched, ...summary })
       }
+      // Réponses et rappels dont le texte a été validé d'avance : 3 par appel, nombres seulement
+      case 'relances_validees': return NextResponse.json({ ok: true, essai: !!body.essai, ...(await envoyerValides(db, { essai: !!body.essai })) })
       case 'fix_texts': {
         // Corrections des e-mails déjà enregistrés (objet et texte, nombre de
         // villes compris). Réponse : nombres seulement, jamais de contenu.
@@ -96,7 +98,7 @@ export async function POST(req: Request) {
         const installees = await installPlaybookSequences(db)
         return NextResponse.json({ ok: true, sequences_installees: installees, ...(await preparerEnvois(db, { villes: body.villes })) })
       }
-      default: return NextResponse.json({ error: 'op inconnue (status, import, import_osm, import_candidats, activate, test, run, fix_texts, sync_playbook, revendication_etat, revendication_import, revendication_preparer)' }, { status: 400 })
+      default: return NextResponse.json({ error: 'op inconnue (status, import, import_osm, import_candidats, activate, test, run, relances_validees, fix_texts, sync_playbook, revendication_etat, revendication_import, revendication_preparer)' }, { status: 400 })
     }
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message.slice(0, 300) : 'erreur' }, { status: 500 })

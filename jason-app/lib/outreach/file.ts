@@ -106,3 +106,22 @@ export function resumeFile(file: Pick<ElementFile, 'action'>[]): { total: number
 
 /** Places par jour laissées aux réponses de Jason au-dessus des envois automatiques, sous la limite de la boîte (100). */
 export const LIMITE_REPONSES = 90
+
+/** Ce qu'on fait d'un pro une fois son message parti (ou sans message) : `proposition.puis` */
+export type SuiteValidee = 'pas_interesse' | 'desinscrit'
+
+/**
+ * Textes validés d'avance (28/12/2026, Jason : « tu peux envoyer toutes les relances, je valide ») :
+ * une proposition écrite d'après l'échange ET marquée `valide: true` peut partir sans clic, une seule
+ * fois. Un modèle automatique, ou un texte non validé, ne part jamais d'ici.
+ */
+export function elementValide(c: ProFile, today: string, now = new Date()): (ElementFile & { puis: SuiteValidee | null }) | null {
+  const p = c.proposition as { valide?: unknown; puis?: unknown } | null | undefined
+  if (p?.valide !== true) return null
+  const e = elementFile(c, today, now)
+  if (!e?.ecrit) return null
+  const puis = p.puis === 'pas_interesse' || p.puis === 'desinscrit' ? p.puis : null
+  // Rien à envoyer et rien à classer : on laisse à Jason
+  if (e.action === 'classer' && !puis) return null
+  return { ...e, puis }
+}
