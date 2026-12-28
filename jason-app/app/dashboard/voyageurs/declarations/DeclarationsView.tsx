@@ -14,7 +14,7 @@ export type DoneDeclaration = {
 const fmt = (d: string) => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 
 // Rendu de la page Déclarations voyageurs (données chargées par page.tsx).
-export default function DeclarationsView({ todo, done }: { todo: PendingDeclaration[]; done: DoneDeclaration[] }) {
+export default function DeclarationsView({ todo, done, hote }: { hote?: string | null; todo: PendingDeclaration[]; done: DoneDeclaration[] }) {
   return (
     <div style={s.page}>
       <Link href="/dashboard/voyageurs" style={s.back}><ArrowLeft size={13} weight="bold" /> Mes voyageurs</Link>
@@ -25,7 +25,7 @@ export default function DeclarationsView({ todo, done }: { todo: PendingDeclarat
       </p>
 
       {todo.length > 0 ? (
-        <DeclarationsWidget declarations={todo} />
+        <DeclarationsWidget declarations={todo} hote={hote} />
       ) : (
         <div style={s.ok}>
           <CheckCircle size={18} weight="fill" color="var(--accent-text)" />

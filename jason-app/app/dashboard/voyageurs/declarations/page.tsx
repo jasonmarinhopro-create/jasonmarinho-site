@@ -35,13 +35,13 @@ export default async function DeclarationsPage() {
   // Lien d'arrivée de chaque voyageur, à copier ou renvoyer depuis la ligne
   const ids = [...new Set((pending ?? []).map(d => d.voyageur_id).filter((x): x is string => !!x))]
   const { data: voyageurs } = ids.length
-    ? await supabase.from('voyageurs').select('id, checkin_token, checkin_completed_at').eq('user_id', profile.userId).in('id', ids)
+    ? await supabase.from('voyageurs').select('id, prenom, telephone, email, checkin_token, checkin_completed_at').eq('user_id', profile.userId).in('id', ids)
     : { data: [] }
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
   const parId = new Map((voyageurs ?? []).map(v => [v.id as string, v]))
   const todo = (pending ?? []).map((d): PendingDeclaration => {
     const v = d.voyageur_id ? parId.get(d.voyageur_id) : undefined
-    return { ...d, lien: v?.checkin_token ? `${appUrl}/checkin/${v.checkin_token}` : null, lien_rempli: v?.checkin_completed_at ?? null }
+    return { ...d, prenom: v?.prenom ?? null, telephone: v?.telephone ?? null, email: v?.email ?? null, lien: v?.checkin_token ? `${appUrl}/checkin/${v.checkin_token}` : null, lien_rempli: v?.checkin_completed_at ?? null }
   })
-  return <DeclarationsView todo={todo} done={(history ?? []) as DoneDeclaration[]} />
+  return <DeclarationsView hote={profile.full_name?.trim().split(/\s+/)[0] || null} todo={todo} done={(history ?? []) as DoneDeclaration[]} />
 }

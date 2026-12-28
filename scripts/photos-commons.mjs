@@ -17,7 +17,8 @@ const strip = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
 
 async function api(params) {
   for (let i = 0; i < 6; i++) {
-    const r = await fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ format: 'json', ...params }), { headers: { 'user-agent': UA } })
+    const r = await fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ format: 'json', ...params }), { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) }).catch(() => null)
+    if (!r) { await wait(3000 * (i + 1)); continue }
     if (r.status === 429 || r.status >= 500) { await wait(5000 * (i + 1)); continue }
     const j = await r.json()
     // Moteur de recherche de Commons saturé (28/12/2026 : 8 villes sur 10 sans photo) : réessayer
@@ -28,8 +29,8 @@ async function api(params) {
 }
 async function download(url, file) {
   for (let i = 0; i < 4; i++) {
-    const r = await fetch(url, { headers: { 'user-agent': UA } })
-    if (r.ok) { fs.writeFileSync(file, Buffer.from(await r.arrayBuffer())); return true }
+    const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) }).catch(() => null)
+    if (r?.ok) { fs.writeFileSync(file, Buffer.from(await r.arrayBuffer())); return true }
     await wait(3000 * (i + 1))
   }
   return false
