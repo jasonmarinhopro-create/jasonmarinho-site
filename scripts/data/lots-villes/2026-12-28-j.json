@@ -1,0 +1,733 @@
+[
+ {
+  "slug": "le-lavandou",
+  "nom": "Le Lavandou",
+  "insee": "83070",
+  "taxe": [
+   "Le Lavandou|83",
+   "LE LAVANDOU"
+  ],
+  "coords": [
+   43.14,
+   6.37
+  ],
+  "adr": "160-170 €/nuit",
+  "occ": "60 % d'occupation",
+  "ann": "~2 330 annonces",
+  "desc": "Douze sables de couleurs différentes entre Hyères et Saint-Tropez, un port et un corso fleuri au printemps. Presque uniquement des logements entiers, loués aux familles.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/le-lavandou/overview",
+  "usage": "<strong>Résidence secondaire : demande de changement d'usage à faire à la mairie</strong>, d'après le portail de la commune. La déclaration en ligne sur declaloc.fr donne aussi un numéro. Le numéro national d'enregistrement n'était pas encore en service : vérifiez auprès de la mairie lequel afficher dans l'annonce.",
+  "pics": [
+   "Mi-mars : le Corso fleuri (le 14 mars en 2027)",
+   "Juillet et août : les plages et les bateaux vers les îles d'Hyères",
+   "Mai, juin et septembre : les couples et les marcheurs du littoral",
+   "Ponts de printemps : les premiers week-ends de plage"
+  ],
+  "menage": [
+   "<strong>Sable à chaque départ :</strong> douche, siphons et canapé d'abord : c'est là qu'il se cache.",
+   "<strong>Le samedi d'été :</strong> la route du bord de mer est saturée. Faites partir l'équipe avant 10 h.",
+   "<strong>Terrasses et barbecues :</strong> ajoutez-les à la liste de contrôle, ils sont souvent oubliés."
+  ],
+  "photo": [
+   "<strong>La plage la plus proche :</strong> donnez son nom et le temps à pied : il y en a douze, le voyageur compare.",
+   "<strong>La terrasse avant midi :</strong> la lumière est douce et la mer bien bleue.",
+   "<strong>La place de parking :</strong> une vraie photo : en août, elle vaut une chambre de plus."
+  ],
+  "sources": [
+   [
+    "Commune du Lavandou : déclarer un meublé de tourisme",
+    "https://lelavandou.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ville du Lavandou : la taxe de séjour",
+    "https://le-lavandou.fr/taxes-de-sejour/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme du Lavandou : le Corso fleuri",
+    "https://www.ot-lelavandou.fr/agenda-fetes-animations-lelavandou/corso-fleuri/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le port",
+    "Commerces, bateaux pour les îles et grande plage."
+   ],
+   [
+    "Saint-Clair",
+    "Une plage de sable clair, très familiale."
+   ],
+   [
+    "Aiguebelle et Pramousquier",
+    "Des criques vers l'est, plus calmes."
+   ],
+   [
+    "Les hauteurs",
+    "Des villas avec vue mer, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "Au Lavandou, donne le nom de la plage la plus proche. Tes voyageurs les comparent une par une.",
+  "qMenage": "Au Lavandou, les samedis d'août sont bloqués sur la route. Fais partir ton équipe tôt."
+ },
+ {
+  "slug": "la-grande-motte",
+  "nom": "La Grande-Motte",
+  "insee": "34344",
+  "taxe": [
+   "La Grande-Motte|34",
+   "GRANDE-MOTTE LA"
+  ],
+  "coords": [
+   43.56,
+   4.09
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~2 520 annonces",
+  "desc": "Des pyramides blanches des années 1970, un port de plaisance et une ville pensée pour les piétons. Beaucoup de studios et de petits appartements, à vingt minutes de Montpellier.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/la-grande-motte/overview",
+  "usage": "<strong>Déclaration en mairie obligatoire, y compris pour une résidence principale</strong>, d'après le portail de la commune, à faire sur Déclaloc. Le même portail conseille de contacter la mairie pour savoir comment demander un changement d'usage. Il indique aussi que le numéro national d'enregistrement ne s'applique pas encore : revérifiez avant de publier.",
+  "pics": [
+   "Fin avril : le Salon international du multicoque (du 21 au 25 avril en 2027)",
+   "14 juillet et 15 août : les feux d'artifice en musique (dates de 2026)",
+   "Juillet et août : la plage et le port",
+   "Toute l'année : les week-ends de Montpellier et de Nîmes"
+  ],
+  "menage": [
+   "<strong>Studios cabine :</strong> peu de surface, beaucoup de couchages : le linge prend plus de temps que le sol.",
+   "<strong>Grandes copropriétés :</strong> badge, étage, local à vélos : donnez un plan d'accès à l'équipe.",
+   "<strong>Vent et sable :</strong> la loggia se remplit vite. Balayez-la avant l'intérieur."
+  ],
+  "photo": [
+   "<strong>L'architecture :</strong> une façade de pyramide sous un ciel bleu : l'image que personne d'autre n'a.",
+   "<strong>Le coin cabine :</strong> montrez comment on y dort, sinon les questions arrivent.",
+   "<strong>La loggia :</strong> table mise et vue, le matin ou en fin de journée."
+  ],
+  "sources": [
+   [
+    "Commune de La Grande-Motte : déclarer un meublé de tourisme",
+    "https://lagrandemotte.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Office de tourisme : la taxe de séjour",
+    "https://www.lagrandemotte.com/taxe-de-sejour/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Figaro Nautisme : le Salon du multicoque et ses dates 2027",
+    "https://figaronautisme.meteoconsult.fr/actus-nautisme-bateaux/2026-07-16/90521-international-multihull-show-2026-une-edition-record-qui-change-dechelle"
+   ],
+   [
+    "Festivals en France : les feux d'artifice de La Grande-Motte",
+    "https://www.festivalenfrance.com/en/festival/les-nuits-dor-de-la-grande-motte"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et le centre",
+    "Restaurants, commerces et pyramides : le plus animé."
+   ],
+   [
+    "Le Couchant",
+    "Plus vert et plus calme, avec de grandes plages."
+   ],
+   [
+    "Le Levant",
+    "Près du golf et de l'étang, tranquille hors saison."
+   ],
+   [
+    "Le Point Zéro",
+    "Le premier quartier de la station, au bord du sable."
+   ]
+  ],
+  "qPhoto": "À La Grande-Motte, commence par la façade de ta pyramide. C'est l'image qui distingue la ville.",
+  "qMenage": "À La Grande-Motte, prépare un plan d'accès à ta résidence. Ton équipe gagne dix minutes à chaque passage."
+ },
+ {
+  "slug": "canet-en-roussillon",
+  "nom": "Canet-en-Roussillon",
+  "insee": "66037",
+  "taxe": [
+   "Canet-en-Roussillon|66",
+   "CANET-EN-ROUSSILLON"
+  ],
+  "coords": [
+   42.71,
+   3.01
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~3 060 annonces",
+  "desc": "Neuf kilomètres de sable au bord de Perpignan, un port et un étang protégé. L'une des plus grosses offres de location du littoral catalan, avec beaucoup de concurrence.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/canet-en-roussillon/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Canet-en-Roussillon sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De fin juillet à mi-août : le festival Sun & Sea (du 28 juillet au 12 août en 2026)",
+   "Mi-août : la fête de la mer et des pêcheurs",
+   "31 décembre : la soirée et le feu d'artifice du Nouvel An",
+   "De mai à septembre : la plage et l'étang"
+  ],
+  "menage": [
+   "<strong>Tramontane :</strong> le vent pousse le sable sous les portes. Un bas de porte neuf évite une heure de ménage.",
+   "<strong>Trois mille annonces :</strong> la propreté fait la note, et la note fait la différence.",
+   "<strong>Fin de saison :</strong> prévoyez un grand passage en octobre, avec matelas et climatisation."
+  ],
+  "photo": [
+   "<strong>La mer ou le Canigou :</strong> si vous voyez l'un des deux, c'est la première photo.",
+   "<strong>La climatisation :</strong> une image et un mot en légende : l'été, elle est cherchée.",
+   "<strong>Le port le soir :</strong> une photo d'ambiance rassure ceux qui veulent sortir à pied."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Unidivers : la fête de la mer et des pêcheurs",
+    "https://unidivers.fr/event/fete-de-la-mer-des-pecheurs-et-feu-dartifice-canet-en-roussillon-pyrenees-orientales-2026-08-14/"
+   ],
+   [
+    "Pyrénées-Orientales Tourisme : la soirée du 31 décembre",
+    "https://www.tourisme-pyreneesorientales.com/agenda/soiree-du-31-decembre-grand-feu-dartifice-canet-en-roussillon-fr-6631893/"
+   ],
+   [
+    "Fest : l'agenda de Canet-en-Roussillon",
+    "https://www.fest.fr/agenda/pyrenees-orientales/canet-en-roussillon/fetes-animations-et-soirees?ordre=date"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Canet-Plage",
+    "Le front de mer, les restaurants et l'animation."
+   ],
+   [
+    "Le port",
+    "Appartements avec vue sur les bateaux."
+   ],
+   [
+    "Canet-Sud",
+    "Plus calme, entre la mer et l'étang."
+   ],
+   [
+    "Le village",
+    "L'ancien bourg et son château, à l'écart de la plage."
+   ]
+  ],
+  "qPhoto": "À Canet, montre la climatisation et le balcon. Avec trois mille annonces, chaque détail visible compte.",
+  "qMenage": "À Canet, la tramontane ramène du sable partout. Compte dix minutes de plus les jours de vent."
+ },
+ {
+  "slug": "cauterets",
+  "nom": "Cauterets",
+  "insee": "65138",
+  "taxe": [
+   "Cauterets|65",
+   "CAUTERETS"
+  ],
+  "coords": [
+   42.89,
+   -0.11
+  ],
+  "adr": "100-110 €/nuit",
+  "occ": "49 % d'occupation",
+  "ann": "~1 620 annonces",
+  "desc": "Une ville thermale de montagne, avec des façades anciennes, des cascades et un domaine de ski souvent bien enneigé. Skieurs l'hiver, marcheurs et curistes du printemps à l'automne.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/cauterets/overview",
+  "usage": "<strong>Numéro d'enregistrement obligatoire pour toutes les locations touristiques.</strong> C'est une décision du conseil municipal, d'après le guide des propriétaires 2025 de Cauterets. Il s'obtient en déclarant le logement à la mairie ou sur Déclaloc. Je n'ai pas trouvé de règle claire sur le changement d'usage d'une résidence secondaire : posez la question à la mairie.",
+  "pics": [
+   "De début décembre à mi-avril : la saison de ski (jusqu'au 18 avril en 2027, selon l'enneigement)",
+   "De décembre à mars : le ski de fond au Pont d'Espagne",
+   "Juillet et août : les cascades, les lacs et la randonnée",
+   "Du printemps à l'automne : les cures thermales"
+  ],
+  "menage": [
+   "<strong>Curistes, trois semaines :</strong> proposez un passage chaque semaine, avec le linge : c'est un vrai plus.",
+   "<strong>Chaussures de marche :</strong> un bac et une brosse à l'entrée sauvent le parquet.",
+   "<strong>Immeubles anciens :</strong> escaliers, hauts plafonds, moulures : le temps au mètre carré est plus long."
+  ],
+  "photo": [
+   "<strong>Les façades anciennes :</strong> si votre immeuble en a une, elle mérite la deuxième photo.",
+   "<strong>La vue sur les sommets :</strong> tôt le matin, avant les nuages.",
+   "<strong>Le séchoir à chaussures :</strong> une petite image, qui parle aux skieurs comme aux marcheurs."
+  ],
+  "sources": [
+   [
+    "Cauterets : le guide des propriétaires 2025",
+    "https://cauterets.com/app/uploads/2025/01/Guide-des-propri%C3%A9taires-2025.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Guide Ski : l'hiver 2026-2027 à Cauterets",
+    "https://guide-ski.fr/stations-de-ski-france/cauterets-hiver/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre thermal",
+    "Thermes, halles et télécabine : tout à pied."
+   ],
+   [
+    "Les boulevards",
+    "De beaux immeubles du XIXe siècle, proches du centre."
+   ],
+   [
+    "La Raillère",
+    "Vers les cascades et le Pont d'Espagne."
+   ],
+   [
+    "Les hauteurs du village",
+    "Chalets et résidences, plus calmes, avec la vue."
+   ]
+  ],
+  "qPhoto": "À Cauterets, photographie la façade et les moulures. Le charme ancien est rare dans une station de ski.",
+  "qMenage": "À Cauterets, les curistes restent trois semaines. Propose un ménage et du linge chaque semaine."
+ },
+ {
+  "slug": "compiegne",
+  "nom": "Compiègne",
+  "insee": "60159",
+  "taxe": [
+   "Compiegne|60",
+   "COMPIEGNE"
+  ],
+  "coords": [
+   49.42,
+   2.83
+  ],
+  "adr": "80-90 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~340 annonces",
+  "desc": "Un palais impérial, une immense forêt et le départ de Paris-Roubaix, à moins d'une heure de Paris. Des étudiants et des salariés en semaine, des promeneurs le week-end.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/compiegne/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Compiègne sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Avril : le départ de Paris-Roubaix (prévu le 11 avril en 2027, la date pourrait changer)",
+   "De fin novembre à début janvier : les fêtes de Noël (du 21 novembre 2026 au 3 janvier 2027)",
+   "Début octobre : le Festival de la broderie (du 8 au 10 octobre en 2027)",
+   "En semaine : l'université de technologie et les entreprises"
+  ],
+  "menage": [
+   "<strong>Étudiants et stagiaires :</strong> des séjours de plusieurs semaines : prévoyez un ménage au milieu.",
+   "<strong>Retour de forêt :</strong> boue l'hiver, aiguilles l'été : un tapis épais et un balai à l'entrée.",
+   "<strong>Veille de Paris-Roubaix :</strong> vélos dans le logement presque sûrs : protégez le sol."
+  ],
+  "photo": [
+   "<strong>Le palais ou l'hôtel de ville :</strong> une image de la ville suffit, en troisième position.",
+   "<strong>Un vrai bureau :</strong> lampe et chaise correcte : c'est ce que regardent les stagiaires.",
+   "<strong>Le garage à vélos :</strong> utile pour la forêt comme pour la course."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "La Gazette France : Noël 2026 à Compiègne",
+    "https://www.lagazettefrance.fr/article/noel-2026-compiegne-propose-des-animations-et-lance-son-marche-d-artisans"
+   ],
+   [
+    "Tour Magazin : la date de Paris-Roubaix 2027",
+    "https://www.tour-magazin.de/fr/professionnel-cyclisme/actualites/risque-de-chevauchement-de-dates-paris-roubaix-2027-sera-t-elle-reportee/"
+   ],
+   [
+    "Evous : l'agenda de Compiègne",
+    "https://www.evous.fr/oise/compiegne/Que-faire-a-Compiegne-agenda/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le palais",
+    "Rues commerçantes et parc : le plus demandé."
+   ],
+   [
+    "La gare et Margny",
+    "De l'autre côté de l'Oise, pratique pour Paris."
+   ],
+   [
+    "Royallieu",
+    "Près de l'université de technologie."
+   ],
+   [
+    "Les avenues vers la forêt",
+    "Maisons calmes, départ de balade à pied."
+   ]
+  ],
+  "qPhoto": "À Compiègne, montre un vrai bureau. Les étudiants et stagiaires réservent pour plusieurs semaines.",
+  "qMenage": "À Compiègne, propose un ménage au milieu des longs séjours. Ton logement s'abîme moins."
+ },
+ {
+  "slug": "mimizan",
+  "nom": "Mimizan",
+  "insee": "40184",
+  "taxe": [
+   "Mimizan|40",
+   "MIMIZAN"
+  ],
+  "coords": [
+   44.2,
+   -1.23
+  ],
+  "adr": "115-125 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~1 330 annonces",
+  "desc": "Une plage océane coupée par un courant, un lac et des kilomètres de pins. Des familles qui reviennent chaque été, et des surfeurs du printemps à l'automne.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Mimizan sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "1er mai : la Fête de la mer à Mimizan-Plage",
+   "Mi-mai : le festival Mimiz'Arts (du 8 au 17 mai en 2026)",
+   "Fin août : les Fêtes de Mimizan (autour du 20 août en 2026)",
+   "Juillet et août : l'océan, le lac et les pistes cyclables"
+  ],
+  "menage": [
+   "<strong>Sable et aiguilles de pin :</strong> balayez dehors avant dedans, sinon tout revient.",
+   "<strong>Matériel de surf :</strong> une douche extérieure et un râtelier protègent la salle de bains.",
+   "<strong>Maisons fermées l'hiver :</strong> aérez une fois par mois : l'humidité s'installe vite près de l'océan."
+  ],
+  "photo": [
+   "<strong>Océan ou lac :</strong> dites lequel est à pied et donnez les minutes.",
+   "<strong>Le jardin sous les pins :</strong> hamac, table, ombre : c'est l'image des vacances ici.",
+   "<strong>Les vélos :</strong> s'ils sont fournis, montrez-les : tout se fait à vélo."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de Mimizan : la Fête de la mer",
+    "https://www.mimizan-tourisme.com/en/offers/fete-de-la-mer-mimizan-plage-mimizan-en-5410724"
+   ],
+   [
+    "Office de tourisme de Mimizan : les Fêtes de Mimizan",
+    "https://www.mimizan-tourisme.com/en/agenda/les-fetes-de-mimizan/"
+   ],
+   [
+    "Office de tourisme de Mimizan : Mimiz'Arts 2026",
+    "https://www.mimizan-tourisme.com/en/offers/festival-mimizarts-2026-mimizan-plage-mimizan-en-6299957"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Mimizan-Plage Nord",
+    "Commerces, restaurants et plages surveillées."
+   ],
+   [
+    "Mimizan-Plage Sud",
+    "De l'autre côté du courant, plus calme."
+   ],
+   [
+    "Le bourg",
+    "La vie à l'année, à quelques kilomètres de l'océan."
+   ],
+   [
+    "Le lac d'Aureilhan",
+    "Eau calme et promenade fleurie, bien pour les petits."
+   ]
+  ],
+  "qPhoto": "À Mimizan, dis si l'océan ou le lac est à pied. Les familles avec de jeunes enfants choisissent là-dessus.",
+  "qMenage": "À Mimizan, installe une douche dehors. Ton ménage d'été sera bien plus court."
+ },
+ {
+  "slug": "saint-quay-portrieux",
+  "nom": "Saint-Quay-Portrieux",
+  "insee": "22325",
+  "taxe": [
+   "Saint-Quay-Portrieux|22",
+   "SAINT-QUAY-PORTRIEUX"
+  ],
+  "coords": [
+   48.65,
+   -2.83
+  ],
+  "adr": "100-110 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~330 annonces",
+  "desc": "Un port en eau profonde, des plages abritées et un chemin de ronde face aux îles. Une station familiale de la baie de Saint-Brieuc, capitale de la coquille Saint-Jacques.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/brittany/saint-quay-portrieux/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Saint-Quay-Portrieux sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Avril : la Fête de la coquille Saint-Jacques, qui change de port chaque année dans la baie",
+   "D'octobre à avril : la saison de pêche à la coquille",
+   "Juillet et août : les plages et la piscine d'eau de mer",
+   "De mai à septembre : le sentier des douaniers et la plaisance"
+  ],
+  "menage": [
+   "<strong>Marées :</strong> on rentre avec du sable mouillé à toute heure : prévoyez seau et tapis dehors.",
+   "<strong>Maisons de famille :</strong> vaisselle et linge dépareillés à compter à chaque départ.",
+   "<strong>Hors saison :</strong> un passage par mois et un chauffage léger évitent les mauvaises odeurs."
+  ],
+  "photo": [
+   "<strong>La mer à marée haute :</strong> regardez l'horaire avant de sortir l'appareil : l'image change tout.",
+   "<strong>Le chemin jusqu'à la plage :</strong> une photo et les minutes à pied.",
+   "<strong>La table de fruits de mer :</strong> une mise en scène simple, qui parle du lieu."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Tourisme Bretagne : la Fête de la coquille Saint-Jacques",
+    "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine/les-grands-evenements/fete-de-la-coquille-saint-jacques/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le Portrieux et le port",
+    "Bateaux, restaurants et criée."
+   ],
+   [
+    "Le centre et la plage du Casino",
+    "Commerces et baignade à pied."
+   ],
+   [
+    "La Comtesse",
+    "Une petite plage face à son île, au calme."
+   ],
+   [
+    "Vers Étables et Binic",
+    "Des maisons plus au large, voiture utile."
+   ]
+  ],
+  "qPhoto": "À Saint-Quay-Portrieux, photographie la plage à marée haute. Regarde l'horaire la veille.",
+  "qMenage": "À Saint-Quay-Portrieux, laisse un seau et un tapis dehors. Le sable mouillé reste à la porte."
+ },
+ {
+  "slug": "lens",
+  "nom": "Lens",
+  "insee": "62498",
+  "taxe": [
+   "Lens|62",
+   "LENS"
+  ],
+  "coords": [
+   50.43,
+   2.83
+  ],
+  "adr": "70-80 €/nuit",
+  "occ": "46 % d'occupation",
+  "ann": "~310 annonces",
+  "desc": "Le Louvre-Lens, un stade qui chante et des terrils inscrits au patrimoine mondial. Des nuits de match, des visiteurs du musée et des équipes en déplacement.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/lens/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Lens sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "D'août à mai : les matchs du RC Lens au stade Bollaert",
+   "Toute l'année : le Louvre-Lens (exposition Trop mignon ! jusqu'à mi-janvier 2027)",
+   "Printemps et automne : les lieux de mémoire de Vimy et de Lorette",
+   "En semaine : les chantiers et les déplacements professionnels"
+  ],
+  "menage": [
+   "<strong>Lendemain de match :</strong> arrivée le samedi, départ le dimanche : prévoyez une équipe ce jour-là.",
+   "<strong>Groupes d'amis :</strong> canapé-lit et matelas d'appoint à contrôler, avec des draps en plus.",
+   "<strong>Une nuit sur deux louée :</strong> payez au passage. Un forfait mensuel coûterait trop cher ici."
+  ],
+  "photo": [
+   "<strong>Le stade ou le musée à pied :</strong> écrivez les minutes pour les deux.",
+   "<strong>La brique et les terrils :</strong> une photo de la maison ou de la vue raconte la région.",
+   "<strong>Les couchages :</strong> les supporters viennent à plusieurs : une image par lit."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Louvre-Lens : les expositions temporaires",
+    "https://www.louvrelens.fr/en/the-temporary-exhibitions/"
+   ],
+   [
+    "La Gazette France : l'exposition sur l'art du bonheur",
+    "https://www.lagazettefrance.fr/evenements/l-art-du-bonheur-s-expose-au-louvre-lens"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la gare",
+    "Une gare classée, des commerces et le TGV."
+   ],
+   [
+    "Autour du stade Bollaert",
+    "Très demandé les soirs de match."
+   ],
+   [
+    "Vers le Louvre-Lens",
+    "Cités minières et parc, plus calme."
+   ],
+   [
+    "Loos-en-Gohelle et les terrils",
+    "Une commune voisine, avec la plus belle vue."
+   ]
+  ],
+  "qPhoto": "À Lens, écris la distance au stade et au Louvre-Lens. Tes voyageurs viennent presque toujours pour l'un des deux.",
+  "qMenage": "À Lens, prévois une équipe le dimanche. Les supporters repartent le lendemain du match."
+ },
+ {
+  "slug": "saint-paul-de-vence",
+  "nom": "Saint-Paul-de-Vence",
+  "insee": "06128",
+  "taxe": [
+   "Saint-Paul|06",
+   "SAINT-PAUL"
+  ],
+  "coords": [
+   43.7,
+   7.12
+  ],
+  "adr": "275-285 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~250 annonces",
+  "desc": "Un village perché entouré de remparts, des galeries d'art et la Fondation Maeght. Une petite offre très haut de gamme, avec beaucoup de villas et de voyageurs étrangers.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur",
+  "usage": "<strong>Numéro d'enregistrement obligatoire avant de publier une annonce</strong>, d'après Airbnb, qui cite Saint-Paul-de-Vence parmi les communes concernées. Selon le ministère, cette règle va avec une procédure de changement d'usage. Demandez à la mairie si votre résidence secondaire a besoin de l'autorisation avant de la louer.",
+  "pics": [
+   "De décembre à mi-juin : les expositions de la Fondation Maeght (du 5 décembre 2026 au 13 juin 2027)",
+   "Mai : le Festival de Cannes et le Grand Prix de Monaco, à moins d'une heure",
+   "De juin à septembre : les villas avec piscine",
+   "Toute l'année : les visiteurs des galeries"
+  ],
+  "menage": [
+   "<strong>Villas avec piscine :</strong> ménage, jardin et bassin : trois métiers, un seul planning à tenir.",
+   "<strong>Ruelles sans voiture :</strong> dans le village, le linge se porte à pied. Prévoyez des sacs légers.",
+   "<strong>Clientèle exigeante :</strong> une visite de contrôle avant chaque arrivée se justifie à ce prix."
+  ],
+  "photo": [
+   "<strong>La pierre et la lumière :</strong> le matin, avant les visiteurs, les ruelles sont vides.",
+   "<strong>La piscine et l'horizon :</strong> une vue large, puis une photo au ras de l'eau.",
+   "<strong>Les détails :</strong> linge, céramique, tableau : le voyageur achète un goût, pas une surface."
+  ],
+  "sources": [
+   [
+    "Airbnb : l'enregistrement dans 11 villes de la région",
+    "https://news.airbnb.com/fr/airbnb-met-en-place-lenregistrement-dans-11-villes-de-la-region-paca/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : l'exposition André Malraux à la Fondation Maeght",
+    "https://cotedazurfrance.fr/offres/exposition-andre-malraux-lart-et-lamitie-saint-paul-de-vence-fr-6873950/"
+   ],
+   [
+    "Côte d'Azur France : l'exposition Marco Del Re",
+    "https://cotedazurfrance.fr/offres/exposition-marco-del-re-les-fresques-de-la-salle-pleyel-saint-paul-de-vence-fr-6873957/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village dans les remparts",
+    "Ruelles, galeries et pierre : du charme, sans voiture."
+   ],
+   [
+    "Vers la Fondation Maeght",
+    "Des villas dans les pins, au calme."
+   ],
+   [
+    "La route de Vence",
+    "Accès simple et vue sur le village."
+   ],
+   [
+    "Les collines vers La Colle",
+    "Plus d'espace, avec jardin et piscine."
+   ]
+  ],
+  "qPhoto": "À Saint-Paul-de-Vence, photographie les ruelles tôt le matin. Une heure plus tard, elles sont pleines.",
+  "qMenage": "À Saint-Paul-de-Vence, fais une visite de contrôle avant chaque arrivée. À ce prix, un oubli se paie cher."
+ },
+ {
+  "slug": "chessy",
+  "nom": "Chessy",
+  "insee": "77111",
+  "taxe": [
+   "Chessy|77",
+   "CHESSY"
+  ],
+  "coords": [
+   48.88,
+   2.77
+  ],
+  "adr": "140-150 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~430 annonces",
+  "desc": "La commune de Disneyland Paris, avec la gare TGV et RER au pied des parcs. Des familles venues de toute l'Europe, qui choisissent d'abord sur la distance à pied.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/chessy/overview",
+  "usage": "<strong>Tout logement qui n'est pas votre résidence principale : autorisation de changement d'usage.</strong> D'après Val d'Europe Agglomération, elle dure un an, se renouvelle, et se limite à une par demandeur et par commune pour un particulier. Pour une société, une compensation est exigée dans certaines zones. Le numéro d'enregistrement est une démarche séparée, qui ne vaut pas autorisation.",
+  "faqPlafond": "À Chessy, une résidence principale louée <strong>moins de 120 jours par an</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après Val d'Europe Agglomération. Au-delà, elle est requise.",
+  "pics": [
+   "Toute l'année : les deux parcs Disney, avec des pointes aux vacances scolaires",
+   "12 avril : les 35 ans de Disneyland Paris en 2027",
+   "Octobre et décembre : Halloween et Noël aux parcs",
+   "Ponts de mai et week-ends : les familles d'Île-de-France et de Belgique"
+  ],
+  "menage": [
+   "<strong>Arrivées par le TGV :</strong> beaucoup viennent sans voiture, avec des bagages : une arrivée anticipée se vend bien.",
+   "<strong>Départs groupés le dimanche :</strong> plusieurs logements le même jour : réservez deux équipes.",
+   "<strong>Petits oublis :</strong> doudous et chargeurs : une boîte à objets trouvés évite dix messages."
+  ],
+  "photo": [
+   "<strong>Les minutes à pied :</strong> jusqu'à l'entrée des parcs, vérifiées par vous : c'est votre meilleur argument.",
+   "<strong>La cuisine :</strong> les repas au parc coûtent cher. Montrez de quoi préparer un vrai dîner.",
+   "<strong>La chambre des enfants :</strong> gaie, mais sans personnage Disney : ils sont protégés."
+  ],
+  "sources": [
+   [
+    "Commune de Chessy : les meublés de tourisme",
+    "https://www.chessy77.fr/tourisme-et-loisirs/les-meubles-de-tourisme/"
+   ],
+   [
+    "Val d'Europe Agglomération : la foire aux questions",
+    "https://www.valdeuropeagglo.fr/foire-aux-questions-2/"
+   ],
+   [
+    "Val d'Europe Agglomération : la règle pour les sociétés",
+    "https://www.valdeuropeagglo.fr/je-suis-une-personne-morale-societes/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : Disneyland Paris en 2026, saisons et nouveautés",
+    "https://www.sortiraparis.com/arts-culture/balades/articles/218661-covid-disneyland-paris-rouvre-ses-portes-mi-juin"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Autour de la gare de Marne-la-Vallée",
+    "TGV, RER et parcs à pied : imbattable sans voiture."
+   ],
+   [
+    "Le bourg de Chessy",
+    "L'ancien village au bord de la Marne."
+   ],
+   [
+    "Les Studios et Congrès",
+    "Un quartier récent, avec sa propre règle pour les sociétés."
+   ],
+   [
+    "Vers Serris",
+    "Le centre commercial et les restaurants à côté."
+   ]
+  ],
+  "qPhoto": "À Chessy, vérifie toi-même le temps à pied jusqu'aux parcs. Une minute mal annoncée se retrouve dans les avis.",
+  "qMenage": "À Chessy, les départs tombent souvent le même jour. Garde une deuxième équipe sous la main."
+ }
+]
