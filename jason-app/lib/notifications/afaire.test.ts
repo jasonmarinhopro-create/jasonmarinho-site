@@ -30,6 +30,11 @@ describe('à faire', () => {
     const [c] = todosHote({ ...base, messages: [msg({ trous: ['[CODE]'] })] })
     expect([c.bouton, c.mode, c.dests[0].texte]).toEqual(['Compléter', 'ouvrir', null])
   })
+  it('arrivée dans 3 jours : annoncée avant une déclaration lointaine, jamais envoyée d’ici', () => {
+    const l = todosHote({ ...base, messages: [msg({ arrivee: '2026-12-31', prevu: '2026-12-30', mail: false })], declarations: [{ id: 'd', voyageur_nom: 'Manon', logement_nom: 'Le Loft', deadline_at: '2027-02-22' }] })
+    expect(l.map(t => t.kind)).toEqual(['message', 'declaration'])
+    expect([l[0].titre, l[0].sous, l[0].mode, l[0].envoi]).toEqual(['Message d’arrivée pour Camille', 'Pas encore envoyé, arrivée jeudi 31 décembre', 'ouvrir', null])
+  })
   it('plusieurs messages du même moment : une seule ligne', () => {
     const l = todosHote({ ...base, messages: [msg(), msg({ id: 'b|y|veille-arrivee', prenom: 'Paul', lieu: 'Studio' })] })
     expect(l).toHaveLength(1)

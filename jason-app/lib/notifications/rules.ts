@@ -27,7 +27,8 @@ import { datesPro } from '@/lib/actualites/dates-pro'
 import { METIERS, KINDS } from '@/lib/pros/metiers'
 import { datesARetenir, reunirSujets, type DateRetenue } from '@/lib/actualites/journal'
 import { loadMessagesData } from '@/lib/messages/load'
-import { creneauDe, messagesDus, notificationRappel } from '@/lib/messages/rappels'
+import { lireReglages } from './reglages'
+import { arriveesAPreparer, creneauDe, messagesDus, notificationArrivee, notificationRappel } from '@/lib/messages/rappels'
 import { createNotification } from './create'
 import { shortDate, stayLabel } from './present'
 
@@ -106,9 +107,20 @@ export async function ruleMessages(userId: string, today: string): Promise<numbe
   if (!sert?.length) return 0
   const d = await loadMessagesData(db as never, userId, today)
   if (!d.tablesReady) return 0
+  // Arrivée dans 2 ou 3 jours : une seule fois par séjour, le matin
+  let prevue = 0
+  const auto = (await lireReglages(db, userId)).auto_arrivee
+  if (creneau === 'matin') for (const i of arriveesAPreparer(d, today).filter(x => !(auto && x.stay.email))) {
+    const a = notificationArrivee(i, today)
+    if (await createNotification({
+      recipientId: userId, category: 'sejour', type: 'message_a_envoyer', title: a.titre, body: a.corps,
+      ctaLabel: 'Voir le message', ctaHref: '/dashboard/gabarits', severity: 'warning', metadata: { ids: a.ids },
+      dedupKey: `arrivee_a_preparer:${i.id}`, expiresAt: endOfDay(i.stay.dateArrivee),
+    })) prevue++
+  }
   const n = notificationRappel(messagesDus(d, today), d.textes, today, creneau)
-  if (!n) return 0
-  return await createNotification({
+  if (!n) return prevue
+  return prevue + (await createNotification({
     recipientId: userId, category: 'sejour', type: 'message_a_envoyer',
     title: n.titre, body: n.corps,
     ctaLabel: 'Envoyer le message',
@@ -117,7 +129,7 @@ export async function ruleMessages(userId: string, today: string): Promise<numbe
     metadata: { ids: n.ids },
     dedupKey: `message_a_envoyer:${today}:${creneau}`,
     expiresAt: endOfDay(addDaysIso(today, 1)),
-  }) ? 1 : 0
+  }) ? 1 : 0)
 }
 
 /** Rappel du soir (crontab du serveur) : hôtes qui notent leurs messages */

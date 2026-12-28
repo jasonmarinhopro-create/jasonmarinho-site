@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { creneauDe, ligneAccueil, messagesDus, notificationRappel } from './rappels'
+import { arriveesAPreparer, creneauDe, ligneAccueil, messagesDus, notificationArrivee, notificationRappel } from './rappels'
 import { stayKey, type StayForMessages } from './sequence'
 
 const today = '2026-12-27'
@@ -37,4 +37,17 @@ describe('rappels des messages', () => {
     expect(notificationRappel(deux, [], today, 'soir')).toMatchObject({ titre: '2 messages toujours pas envoyés', ids: deux.map(i => i.id) })
   })
   it('créneaux', () => { expect([7, 8, 17, 18, 23].map(creneauDe)).toEqual([null, 'matin', 'matin', 'soir', 'soir']) })
+  it('arrivée dans 3 jours, premier mot parti depuis longtemps : le message d’arrivée est annoncé', () => {
+    const s = stay('Angela', '2026-12-30', '2027-01-02'), avant = `${s.key}|avant-arrivee`
+    const cas = (sentLe: Record<string, string>, t = today, sent = Object.keys(sentLe)) => arriveesAPreparer({ ...d([s], sent), sentLe }, t).map(i => i.moment)
+    expect(cas({ [avant]: '2026-12-22' })).toEqual(['veille-arrivee'])
+    expect(cas({ [avant]: '2026-12-22' }, '2026-12-28')).toEqual(['veille-arrivee'])
+    expect(cas({ [avant]: '2026-12-22' }, '2026-12-26')).toEqual([])   // encore 4 jours
+    expect(cas({ [avant]: '2026-12-22' }, '2026-12-29')).toEqual([])   // la veille : le rappel normal prend le relais
+    expect(cas({ [avant]: '2026-12-27' })).toEqual([])                 // un mot vient de partir
+    expect(cas({})).toEqual([])                                        // « Avant l'arrivée » est déjà proposé
+    expect(cas({ [avant]: '2026-12-22', [`${s.key}|veille-arrivee`]: '2026-12-26' })).toEqual([])
+    expect(messagesDus(d([s], [avant]), today)).toEqual([])            // l'envoi automatique ne part pas plus tôt
+    expect(notificationArrivee(arriveesAPreparer({ ...d([s], [avant]), sentLe: {} }, today)[0], today).titre).toBe('Angela arrive dans 3 jours')
+  })
 })

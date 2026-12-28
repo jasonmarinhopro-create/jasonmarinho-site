@@ -8,7 +8,7 @@ import { ADMIN_MODE_COOKIE } from '@/lib/admin-mode'
 import { contractTodos, type ContractTodoInput } from '@/lib/contracts/todo'
 import { inScope, type LogementScope } from '@/lib/logements/scope'
 import { loadMessagesData, type MessagesData } from '@/lib/messages/load'
-import { messagesPrets } from '@/lib/messages/prets'
+import { messagesPrets, messagesPrevus } from '@/lib/messages/prets'
 import { loadHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
 import { loadProWeek } from '@/lib/menage/pro-week'
 import { KINDS, METIERS } from '@/lib/pros/metiers'
@@ -18,6 +18,7 @@ import { resumeConnu } from '@/lib/mail/resume-etat'
 import { unansweredQuestions, REMIND_MAX_DAYS, type QuestionRow } from '@/lib/chez-nous/unanswered'
 import { prosAProposer, proximiteLabel } from '@/lib/demandes/admin'
 import { loadDemandesQG } from '@/app/dashboard/admin/qg/demandes-load'
+import { lireReglages, REGLAGES_DEFAUT } from './reglages'
 import { quand, todosAdmin, todosHote, todosPro, type ContratAFaire, type Todo } from './afaire'
 
 type Supa = Awaited<ReturnType<typeof createClient>>
@@ -30,7 +31,7 @@ async function sur<T>(nom: string, p: PromiseLike<T>, repli: T): Promise<T> {
 
 export async function chargerAFaireHote(db: Supa, userId: string, opts: { scope?: LogementScope | null; messages?: Promise<MessagesData | null> } = {}): Promise<Todo[]> {
   const today = parisToday(), demain = addDaysIso(today, 1), scope = opts.scope ?? null
-  const [{ data: logements }, { data: contrats }, { data: relances }, { data: declarations }, { data: feeds }, { data: profil }, mess, slots, { data: faits }, { data: faitsCal }] = await Promise.all([
+  const [{ data: logements }, { data: contrats }, { data: relances }, { data: declarations }, { data: feeds }, { data: profil }, mess, slots, { data: faits }, { data: faitsCal }, reglages] = await Promise.all([
     db.from('logements').select('id, nom, contact_menage_nom, contact_menage_tel, ical_airbnb, ical_booking, ical_vrbo, ical_autre').eq('user_id', userId),
     db.from('contracts')
       .select('id, statut, logement_id, logement_nom, date_arrivee, date_depart, stripe_payment_enabled, stripe_payment_status, stripe_deposit_status, locataire_prenom, locataire_nom, locataire_email, montant_caution, montant_loyer, created_at')
@@ -43,6 +44,7 @@ export async function chargerAFaireHote(db: Supa, userId: string, opts: { scope?
     sur('ménage', loadHostMenageSlots(db, userId, today, demain), []),
     db.from('menage_completions').select('logement_nom, date').eq('host_user_id', userId).gte('date', today).lte('date', demain),
     db.from('calendar_events').select('title, date').eq('user_id', userId).eq('category', 'menage').gte('date', today).lte('date', demain).ilike('description', '%[FAIT]%'),
+    sur('réglages', lireReglages(db, userId), REGLAGES_DEFAUT),
   ])
   if (!logements?.length && !contrats?.length && !mess?.stays.length) return []
   const logs = logements ?? []
@@ -57,7 +59,7 @@ export async function chargerAFaireHote(db: Supa, userId: string, opts: { scope?
   return todosHote({
     today,
     // Ni l'adresse e-mail ni le téléphone ne partent au navigateur
-    messages: prets.map(({ email: _e, date: _d, ...m }) => m),
+    messages: [...prets.map(({ email: _e, date: _d, ...m }) => m), ...(mess ? messagesPrevus(mess, today, reglages.auto_arrivee) : [])],
     contrats: dus,
     relances: new Map((relances ?? []).map(r => [r.cle as string, String(r.fait_at).slice(0, 10)])),
     declarations: (declarations ?? []).filter(d => dansScope(null, d.logement_nom)),
