@@ -63,7 +63,7 @@ export default function ProsAdmin({ pros: initial, errors, initialKind, regles, 
   const avoir = useMemo(() => trierAVoir(pros.map(p => {
     const a = aVoirPro({
       id: p.id, kind: p.kind, nom: p.name, prenomNom: p.fullName, etat: p.etat, creeLe: p.createdAt, vuLe: p.lastSeenAt, paye: p.paid, statutStripe: p.subStatus,
-      finLe: p.finLe, manques: p.manques, enAttente: p.demandes?.enAttente ?? 0, derniereDemande: p.demandes?.derniere ?? null,
+      finLe: p.finLe, manques: p.manques, attente: p.demandes?.attente ?? [],
       demandes: p.demandes ? p.demandes.fiche + p.demandes.trouver : null,
     }, now)
     return a && { ...a, id: cle(p) }

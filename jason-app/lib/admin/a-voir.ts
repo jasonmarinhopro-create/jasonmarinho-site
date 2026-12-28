@@ -142,26 +142,31 @@ export interface ProFaits {
   statutStripe: string | null
   finLe: string | null
   manques: string[]
-  enAttente: number
-  derniereDemande: string | null
+  /** Dates des demandes pas encore ouvertes */
+  attente: string[]
   demandes: number | null
 }
+
+const ESPACE: Record<string, string> = { photographer: 'photographe', cleaner: 'menage', depannage: 'depannage' }
 
 export function aVoirPro(p: ProFaits, now: Date): AVoir | null {
   const base = { ref: `pro:${p.kind}:${p.id}`, id: p.id }
   const cree = depuis(p.creeLe, now) ?? 0
-  const demande = depuis(p.derniereDemande, now)
+  // Seulement les demandes sans réponse, de 2 à 30 jours : au-delà, l'hôte a
+  // trouvé ailleurs et relancer le pro l'enverrait chercher pour rien (28/12/2026)
+  const attente = p.attente.map(d => ({ d, age: depuis(d, now) })).filter((x): x is { d: string; age: number } => x.age !== null && x.age <= 30).sort((a, b) => a.age - b.age)
+  const nb = attente.length
   if (p.etat === 'pending_payment' || p.etat === 'cancelled' || p.etat === 'hidden') return null
   if (IMPAYE.includes(p.statutStripe ?? '')) return {
     ...base, raison: 'bloque', etiquette: 'Bloqué', texte: 'Son dernier paiement n’est pas passé',
     objet: objetGuidhote('Ton paiement n’est pas passé'),
     message: lettre(p.prenomNom, 'Le dernier paiement de ta fiche Guidhôte n’est pas passé. Tu peux changer de carte depuis ton espace, pour que ta fiche reste en ligne.\n\nSi quelque chose coince, réponds-moi ici.'),
   }
-  if (p.enAttente > 0 && demande !== null && demande >= 2) return {
+  if (nb > 0 && attente[nb - 1].age >= 2) return {
     ...base, raison: 'bloque', etiquette: 'Bloqué',
-    texte: `${p.enAttente} demande${p.enAttente > 1 ? 's' : ''} pas encore ouverte${p.enAttente > 1 ? 's' : ''}, dernière demande ${ilya(demande)}`,
-    objet: objetGuidhote(p.enAttente > 1 ? 'Des hôtes attendent ta réponse' : 'Un hôte attend ta réponse'),
-    message: lettre(p.prenomNom, `${p.enAttente > 1 ? `${p.enAttente} demandes d’hôtes t’attendent` : 'Une demande d’hôte t’attend'} dans ton espace Guidhôte, rubrique Demandes reçues. Une réponse rapide fait souvent la différence.\n\nSi tu n’arrives pas à y accéder, réponds-moi ici.`),
+    texte: `${nb} demande${nb > 1 ? 's' : ''} pas encore ouverte${nb > 1 ? 's' : ''}, la plus ancienne ${ilya(attente[nb - 1].age)}`,
+    objet: objetGuidhote(nb > 1 ? 'Des hôtes attendent ta réponse' : 'Un hôte attend ta réponse'),
+    message: lettre(p.prenomNom, `${nb > 1 ? `${nb} demandes d’hôtes t’attendent` : `Une demande d’hôte du ${dateCourte(attente[0].d)} t’attend`} dans ton espace Guidhôte. Tu peux ${nb > 1 ? 'les' : 'la'} lire ici :\nhttps://app.guidhote.fr/dashboard/ma-fiche-${ESPACE[p.kind] ?? 'menage'}/demandes\n\nUne réponse rapide fait souvent la différence.\n\nSi tu n’arrives pas à y accéder, réponds-moi ici.`),
   }
   if (p.etat === 'incomplete') return {
     ...base, raison: 'bloque', etiquette: 'Incomplète', texte: p.manques.length > 2 ? `Pas encore dans l’annuaire, il manque ${p.manques.length} éléments` : p.manques.length ? `Pas encore dans l’annuaire, il manque ${p.manques.join(' et ').replace(/\bton\b/g, 'son').replace(/\bta\b/g, 'sa')}` : 'Fiche pas encore dans l’annuaire',

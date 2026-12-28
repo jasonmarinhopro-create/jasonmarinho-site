@@ -16,7 +16,7 @@ import { etatVisibilite } from '@/lib/pros/fiche-visible'
 export type ProEtat = 'active' | 'incomplete' | 'pending_payment' | 'hidden' | 'cancelled'
 
 /** Demandes reçues, d'après la table des contacts (dates, origine et statut seulement) */
-export interface ProDemandes { fiche: number; trouver: number; enAttente: number; derniere: string | null }
+export interface ProDemandes { fiche: number; trouver: number; enAttente: number; derniere: string | null; /** Dates des demandes pas encore ouvertes */ attente: string[] }
 /** Une date d'activité du pro (jamais le contenu) */
 export interface ProEvent { label: string; at: string }
 
@@ -189,11 +189,11 @@ export function prosKpis(all: AdminPro[], kind: ProKind | 'tous') {
 
 /** Demandes d'un pro : origine (sa fiche ou Trouver un pro), en attente, la plus récente */
 export function buildDemandes(rows: Array<{ created_at: string; source_url: string | null; status: string | null }>): ProDemandes {
-  const d: ProDemandes = { fiche: 0, trouver: 0, enAttente: 0, derniere: null }
+  const d: ProDemandes = { fiche: 0, trouver: 0, enAttente: 0, derniere: null, attente: [] }
   for (const r of rows) {
     if (estTrouverUnPro(r.source_url)) d.trouver++
     else d.fiche++
-    if (!r.status || r.status === 'nouvelle') d.enAttente++
+    if (!r.status || r.status === 'nouvelle') { d.enAttente++; d.attente.push(r.created_at) }
     if (r.created_at && (!d.derniere || r.created_at > d.derniere)) d.derniere = r.created_at
   }
   return d
