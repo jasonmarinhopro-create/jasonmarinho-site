@@ -49,6 +49,8 @@ Jason Marinho est un expert en location courte durée (LCD) basé en France. Il 
 - [Offre SamBoat](https://guidhote.fr/partenaires/samboat): location de bateaux avec ou sans skipper, sortie à conseiller aux voyageurs près de la mer ou d'un lac, sans avantage pour l'hôte (lien affilié)
 - [Offre Bankin'](https://guidhote.fr/partenaires/bankin): appli de budget qui réunit les comptes et classe les dépenses pour suivre l'argent de sa location, formule gratuite, limites (lien affilié)
 - [Vérification voyageurs](https://guidhote.fr/services/securite): base des hôtes pour vérifier un voyageur (e-mail, téléphone ou nom) avant d'accepter, signalements relus, arnaques du moment
+- [SOS Hôte](https://guidhote.fr/sos-hote): quoi faire en cas de dégâts, bruit, départ refusé, avis injuste, annulation ou litige avec une plateforme
+- [Faux voyageur ou faux message](https://guidhote.fr/sos-hote/faux-voyageur-faux-message): signes d'arnaque, où vérifier, que faire après un clic, un paiement ou un RIB donné
 
 ## Annuaires pros LCD
 
