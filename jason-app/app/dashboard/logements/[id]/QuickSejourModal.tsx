@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { AddressBook, ArrowRight, Check, EnvelopeSimple, Globe, MagnifyingGlass, MoonStars, Phone, User, UserPlus } from '@phosphor-icons/react/dist/ssr'
 import { Erreur, Fenetre, Grand, Jour, Lieu, Ligne } from '@/components/mf/form'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
-import { addVoyageur, addSejour } from '@/app/dashboard/voyageurs/actions'
+import { addVoyageur, addSejour, verifierDates } from '@/app/dashboard/voyageurs/actions'
 import NationaliteInput from '@/app/dashboard/voyageurs/NationaliteInput'
 
 export type VoyageurOption = {
@@ -115,6 +115,17 @@ export default function QuickSejourModal({ logementNom: fixedLogementNom, logeme
     !datesValid && (dateArrivee && dateDepart ? 'des dates valides' : 'les dates'),
   ].filter(Boolean) as string[]
 
+  // Dates déjà prises : dit tout de suite, avant de créer le voyageur
+  const [refus, setRefus] = useState<string | null>(null)
+  useEffect(() => {
+    setRefus(null)
+    if (!logementNom || !dateArrivee || !dateDepart || dateDepart <= dateArrivee) return
+    let actif = true
+    verifierDates({ logement: logementNom, date_arrivee: dateArrivee, date_depart: dateDepart, contrat_plateforme: platform })
+      .then(m => { if (actif) setRefus(m) }).catch(() => {})
+    return () => { actif = false }
+  }, [logementNom, dateArrivee, dateDepart, platform])
+
   async function ensureVoyageurId(): Promise<string | null> {
     if (mode === 'existing') return selectedVoyageurId
     const res = await addVoyageur({
@@ -138,6 +149,8 @@ export default function QuickSejourModal({ logementNom: fixedLogementNom, logeme
     setError(null)
 
     try {
+      const pris = await verifierDates({ logement: logementNom, date_arrivee: dateArrivee, date_depart: dateDepart, contrat_plateforme: platform })
+      if (pris) { setRefus(pris); setSubmitting(null); return }
       const voyageurId = await ensureVoyageurId()
       if (!voyageurId) { setSubmitting(null); return }
 
@@ -236,7 +249,7 @@ export default function QuickSejourModal({ logementNom: fixedLogementNom, logeme
                 : <Lieu noms={logements.map(l => l.nom)} value={chosenLogement} onChange={setChosenLogement} />)}
               <Jour label="Arrivée" value={dateArrivee} placeholder="Choisir" onChange={v => { setDateArrivee(v); if (dateDepart && v && dateDepart < v) setDateDepart(v) }} />
               <Jour label="Départ" value={dateDepart} placeholder="Choisir" min={dateArrivee || undefined} onChange={setDateDepart} />
-              {datesValid && nights > 0 && <div className="fm-ok"><MoonStars size={20} /><span><b>{nights} nuit{nights > 1 ? 's' : ''}</b>, du {frDay(dateArrivee)} au {frDay(dateDepart)}</span></div>}
+              {refus ? <Erreur>{refus}</Erreur> : datesValid && nights > 0 && <div className="fm-ok"><MoonStars size={20} /><span><b>{nights} nuit{nights > 1 ? 's' : ''}</b>, du {frDay(dateArrivee)} au {frDay(dateDepart)}</span></div>}
               <Grand xl large label="Prix du séjour, si tu le connais" value={null} onChange={() => {}} texte={{ value: montant, onChange: setMontant }}
                 suffixe={Number.isFinite(montantNum) && montantNum > 0 && nights > 0 ? `soit ${eur(Math.round(montantNum / nights * 100) / 100)} € la nuit` : undefined} />
               {platform && <p className="fm-a">Écris le <b>montant brut</b> : les nuits et le ménage, avant la commission de la plateforme. C’est ce qui se déclare. <RuleSource k="brut" /></p>}
@@ -248,9 +261,9 @@ export default function QuickSejourModal({ logementNom: fixedLogementNom, logeme
           {error ? <Erreur>{error}</Erreur> : essaye && missing.length > 0 && <Erreur>Il manque encore : {missing.join(', ')}.</Erreur>}
           <div className="fm-b">
             {platform
-              ? <button type="submit" className="mf-cta" disabled={occupe}>{occupe ? 'Enregistrement…' : 'Enregistrer le voyageur'}</button>
-              : <button type="submit" className="mf-cta" disabled={occupe}>{submitting === 'sejour-contract' ? 'Création…' : 'Continuer vers le contrat'}<ArrowRight size={16} weight="bold" /></button>}
-            {!contractOnly && !platform && <button type="button" className="mf-lk" disabled={occupe} onClick={() => handleSubmit(false)}>{submitting === 'sejour' ? 'Enregistrement…' : 'Enregistrer sans contrat'}</button>}
+              ? <button type="submit" className="mf-cta" disabled={occupe || !!refus}>{occupe ? 'Enregistrement…' : 'Enregistrer le voyageur'}</button>
+              : <button type="submit" className="mf-cta" disabled={occupe || !!refus}>{submitting === 'sejour-contract' ? 'Création…' : 'Continuer vers le contrat'}<ArrowRight size={16} weight="bold" /></button>}
+            {!contractOnly && !platform && <button type="button" className="mf-lk" disabled={occupe || !!refus} onClick={() => handleSubmit(false)}>{submitting === 'sejour' ? 'Enregistrement…' : 'Enregistrer sans contrat'}</button>}
           </div>
         </div>
       </form>

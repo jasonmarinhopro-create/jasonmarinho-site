@@ -1,5 +1,6 @@
 'use server'
 
+import { refusDates } from '@/lib/calendar/conflit-load'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 
@@ -68,6 +69,11 @@ export async function ajouterMontant(input: { logementNom: string; arrivee: stri
     .limit(1)
   if (e0) return { error: e0.message }
   if (deja?.[0]?.montant) return { error: 'Ce séjour a déjà un montant.' }
+
+  if (!deja?.[0]) {
+    const refus = await refusDates(supabase, user.id, { logement: input.logementNom, start: input.arrivee, end: input.depart, rattache: 'arrivee' })
+    if (refus) return { error: refus }
+  }
 
   const { error } = deja?.[0]
     ? await supabase.from('sejours').update({ montant }).eq('id', deja[0].id).eq('user_id', user.id)

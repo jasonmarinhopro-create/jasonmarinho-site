@@ -68,7 +68,7 @@ function Mois({ start, end, taken, onPick }: { start: string; end: string; taken
   )
 }
 
-export default function EventForm({ initial, editing, isRange, multi, logements, voyageurs, pending, error, takenAt, onSubmit, onClose }: {
+export default function EventForm({ initial, editing, isRange, multi, logements, voyageurs, pending, error, takenAt, prisPar, onSubmit, onClose }: {
   initial: Partial<FormValues> & { start: string; cat: FormCat }
   editing: boolean
   /** Dates choisies en glissant : on ne les ajuste plus au type */
@@ -81,6 +81,8 @@ export default function EventForm({ initial, editing, isRange, multi, logements,
   error: string | null
   /** Déjà réservé à ces dates ? null = on ne sait pas (logement hors de la sélection du menu) */
   takenAt: (nom: string, start: string, end: string) => boolean | null
+  /** Phrase qui dit par qui et quand c'est pris */
+  prisPar: (nom: string, start: string, end: string) => string | null
   onSubmit: (v: FormValues) => void
   onClose: () => void
 }) {
@@ -113,6 +115,7 @@ export default function EventForm({ initial, editing, isRange, multi, logements,
   const texte = pending ? 'Enregistrement…'
     : manque === 'lieu' ? 'Choisis un logement'
     : manque === 'titre' ? (f.cat === 'rdv' ? 'Écris le rendez-vous' : f.cat === 'tache' ? 'Écris la tâche' : 'Écris la note')
+    : pris ? 'Dates déjà prises'
     : editing ? 'Enregistrer'
     : stay ? `Ajouter ${pl(nuits, 'nuit')}` : `Ajouter ${span ? 'du' : 'au'} ${long(f.start)}${span ? ` au ${long(f.end)}` : ''}`
   const prix = Number(f.montant.replace(',', '.'))
@@ -139,6 +142,7 @@ export default function EventForm({ initial, editing, isRange, multi, logements,
     if (pending || noLogement) return
     if (manque === 'lieu') { setQ(''); setOpen('lieu'); return }
     if (manque === 'titre') { titre.current?.focus(); return }
+    if (pris) { setSide('a'); setOpen('mois'); return }
     onSubmit({ ...f, title: f.title.trim() || (f.cat === 'menage' ? 'Ménage' : '') })
   }
 
@@ -192,7 +196,7 @@ export default function EventForm({ initial, editing, isRange, multi, logements,
               </p>
             </div>
           )}
-          {pris && <p className="jf-w" role="status">{lieu!.nom} a déjà une réservation à ces dates.</p>}
+          {pris && <p className="jf-w" role="status">{prisPar(lieu!.nom, f.start, f.end)}</p>}
 
           {(multi || (stay && !lieu)) && logements.length > 0 && <>
             <button type="button" className="jf-r" aria-expanded={open === 'lieu'} onClick={() => toggle('lieu')}>
@@ -244,7 +248,7 @@ export default function EventForm({ initial, editing, isRange, multi, logements,
       {!noLogement && (
         <div className="jf-f">
           {error && <p className="jc-err" role="alert">{error}</p>}
-          <button type="submit" className={`jf-go${manque ? ' wait' : ''}`} disabled={pending}>{texte}</button>
+          <button type="submit" className={`jf-go${manque || pris ? ' wait' : ''}`} disabled={pending}>{texte}</button>
         </div>
       )}
     </form>

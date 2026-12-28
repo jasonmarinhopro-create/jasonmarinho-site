@@ -790,7 +790,8 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
 
   function handleRestoreSejour(id: string) {
     startTransition(async () => {
-      await restoreSejour(id, voyageur.id)
+      const r = await restoreSejour(id, voyageur.id)
+      if (r.error) await confirm({ title: 'Séjour non rétabli', message: r.error, confirmLabel: 'Compris', cancelLabel: 'Fermer' })
     })
   }
 
