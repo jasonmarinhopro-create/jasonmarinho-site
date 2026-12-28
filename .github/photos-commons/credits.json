@@ -418,5 +418,83 @@
   "page": "https://commons.wikimedia.org/wiki/File:Lac_d%27Artouste_20060812a.jpg",
   "licence": "CC BY 4.0",
   "auteur": "Tigerente"
+ },
+ "epinal": {
+  "titre": "File:Epinal Place des Vosges.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Epinal_Place_des_Vosges.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Clément293"
+ },
+ "saint-germain-en-laye": {
+  "titre": "File:Saint-Germain-en-Laye (78) Château Vieux 729.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint-Germain-en-Laye_(78)_Ch%C3%A2teau_Vieux_729.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "GFreihalter"
+ },
+ "calais": {
+  "titre": "File:Phare de Calais, October, 2016.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Phare_de_Calais,_October,_2016.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Alexey Komarov"
+ },
+ "belfort": {
+  "titre": "File:LionDeBelfort.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:LionDeBelfort.jpg",
+  "licence": "Public domain",
+  "auteur": "Nicolas Sanchez (photograph) of sculpture by Frederic Auguste Bartholdi (died 19"
+ },
+ "orleans": {
+  "titre": "File:Orléans Cathédrale Sainte-Croix Fassade 07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_Cath%C3%A9drale_Sainte-Croix_Fassade_07.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "Zairon"
+ },
+ "cavalaire-sur-mer": {
+  "titre": "File:Bird's eye view of Cavalaire-sur-Mer, France (51695871470).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Cavalaire-sur-Mer,_France_(51695871470).jpg",
+  "licence": "CC BY 2.0",
+  "auteur": "dronepicr"
+ },
+ "villefranche-sur-mer": {
+  "titre": "File:Villefranche Sur Mer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Villefranche_Sur_Mer.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Shaunwiltshire"
+ },
+ "arras": {
+  "titre": "File:Arras Grand Place 55-67.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arras_Grand_Place_55-67.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "JiriMatejicek"
+ },
+ "la-tranche-sur-mer": {
+  "titre": "File:Plage centrale de la Tranche-sur-Mer 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Plage_centrale_de_la_Tranche-sur-Mer_2.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Minou85"
+ },
+ "vars": {
+  "titre": "File:Vars.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Vars.JPG",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "Burenunoie"
+ },
+ "la-croix-valmer": {
+  "titre": "File:Aerial view of Gigaro Beach in La Croix-Valmer, France (52723801211).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Gigaro_Beach_in_La_Croix-Valmer,_France_(52723801211).jpg",
+  "licence": "CC BY 2.0",
+  "auteur": "dronepicr"
+ },
+ "apt": {
+  "titre": "File:Apt library.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apt_library.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "MartinD"
+ },
+ "colomiers": {
+  "titre": "File:Colomiers - Ancienne mairie.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colomiers_-_Ancienne_mairie.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "FHd"
  }
 }
