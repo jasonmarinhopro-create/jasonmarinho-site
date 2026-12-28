@@ -48,7 +48,7 @@ export function checkVilles() {
     if (!VILLES_LOCAL[c.slug]) miss.push('contenu vérifié (villes-local.mjs)')
     if (!LES_4.every(k => registre.get(c.slug)?.pages.includes(k))) miss.push('registre géographique avec ses 4 pages (scripts/data/registre-geo.mjs)')
     if (!VILLE_COORDS[c.slug]) miss.push('position sur la carte des fiches (VILLE_COORDS, scripts/lib/fiche-signature.mjs)')
-    if (!reserveSlugs.some(r => r === c.slug || r.startsWith(`${c.slug}-`) || c.slug.startsWith(r))) miss.push('réserve de prospection')
+    if (!reserveSlugs.some(r => r === c.slug || r.startsWith(`${c.slug}-`) || c.slug.startsWith(r) || (c.slug === 'alpe-d-huez' && r === 'huez'))) miss.push('réserve de prospection')
     if (miss.length) problems.push(`${c.slug} : ${miss.join(', ')}`)
   }
   // Pages sans ville déclarée (orphelines)

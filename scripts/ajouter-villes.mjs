@@ -26,6 +26,8 @@ const problemes = []
 // Homonymes : « valence » était déjà Valence en Espagne (28/12/2026)
 for (const v of lot) {
   const deja = VILLES.find(x => x.slug === v.slug)
+  const meme = VILLES.find(x => x.insee === v.insee && x.slug !== v.slug)
+  if (meme) problemes.push(`${v.slug} : commune déjà en ligne sous l'adresse ${meme.slug}`)
   if (deja && deja.insee !== v.insee) problemes.push(`${v.slug} : adresse déjà prise par ${deja.nom} (${deja.pays || 'autre commune'}), choisir ${v.slug}-<département>`)
 }
 for (const v of lot) {

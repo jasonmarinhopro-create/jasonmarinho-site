@@ -1,0 +1,733 @@
+[
+ {
+  "slug": "grimaud",
+  "nom": "Grimaud",
+  "insee": "83068",
+  "taxe": [
+   "Grimaud|83",
+   "GRIMAUD"
+  ],
+  "coords": [
+   43.27,
+   6.52
+  ],
+  "adr": "310-320 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~1 210 annonces",
+  "desc": "Un village médiéval sous son château et une cité lacustre au bord du golfe de Saint-Tropez. Des villas et des maisons de pêcheurs, avec des prix parmi les plus élevés du Var.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/grimaud/overview",
+  "usage": "<strong>Déclaration et changement d'usage se demandent ensemble</strong>, sur la plateforme Déclaloc de la commune. La mairie délivre un numéro de 13 caractères à afficher sur chaque annonce. Une résidence principale louée pour de courts séjours est dispensée d'autorisation, d'après l'office de tourisme.",
+  "pics": [
+   "Début mai : l'Euro Festival Harley-Davidson (du 6 au 9 mai en 2027)",
+   "15 août : le feu d'artifice de Port Grimaud",
+   "Mi-août : la fête du village (du 15 au 17 août en 2026)",
+   "De juin à septembre : le golfe de Saint-Tropez"
+  ],
+  "menage": [
+   "<strong>Maisons sur l'eau :</strong> à Port Grimaud, le sel attaque vitres et poignées : rinçage à chaque passage.",
+   "<strong>Terrasse et ponton :</strong> comptez-les comme une pièce, ils prennent autant de temps.",
+   "<strong>Route du golfe :</strong> en juillet, prévoyez l'équipe à pied d'œuvre avant 9 h."
+  ],
+  "photo": [
+   "<strong>Le canal depuis le séjour :</strong> à Port Grimaud, c'est l'image qui fait réserver.",
+   "<strong>Les ruelles fleuries :</strong> au village, une photo de la rue vaut une longue description.",
+   "<strong>L'amarrage :</strong> si une place de bateau est comprise, montrez-la et donnez sa taille."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Grimaud : enregistrer son meublé",
+    "https://www.grimaud-provence.com/espace-pro/espace-hebergeurs/enregistrer-son-meuble-de-tourisme/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : l'Euro Festival Harley-Davidson",
+    "https://cotedazurfrance.fr/offres/euro-festival-harley-davidson-a-grimaud-grimaud-fr-4988255/"
+   ],
+   [
+    "Côte d'Azur France : le feu d'artifice du 15 août",
+    "https://cotedazurfrance.fr/offres/feu-dartifice-du-15-aout-a-grimaud-grimaud-fr-3286054/"
+   ],
+   [
+    "Côte d'Azur France : la fête du village",
+    "https://cotedazurfrance.fr/offres/la-fete-du-village-de-grimaud-grimaud-fr-2992732/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "Ruelles, château et vue : du charme, en hauteur."
+   ],
+   [
+    "Port Grimaud",
+    "Canaux, bateaux et plage à pied."
+   ],
+   [
+    "Saint-Pons-les-Mûres",
+    "Près de la mer, avec campings et résidences."
+   ],
+   [
+    "La plaine et les vignes",
+    "Des villas avec jardin, au calme."
+   ]
+  ],
+  "qPhoto": "À Grimaud, dis tout de suite si tu es au village ou à Port Grimaud. Ce sont deux vacances différentes.",
+  "qMenage": "À Grimaud, rince les vitres et les poignées au bord de l'eau. Le sel les abîme vite."
+ },
+ {
+  "slug": "le-grau-du-roi",
+  "nom": "Le Grau-du-Roi",
+  "insee": "30133",
+  "taxe": [
+   "Le Grau-du-Roi|30",
+   "LE GRAU DU ROI"
+  ],
+  "coords": [
+   43.53,
+   4.14
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "53 % d'occupation",
+  "ann": "~2 830 annonces",
+  "desc": "Un vrai port de pêche en Camargue, la marina de Port-Camargue et la longue plage de l'Espiguette. Beaucoup d'appartements avec terrasse, loués à la semaine l'été.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/le-grau-du-roi/overview",
+  "usage": "<strong>Déclaration à faire en ligne sur declaloc.fr</strong>, d'après la ville, qui attribue alors un numéro au logement. Le portail de la taxe de séjour indique de contacter la mairie pour demander un changement d'usage. Il précisait aussi que le futur numéro national n'était pas encore en service : vérifiez avant de publier.",
+  "pics": [
+   "Fin mars : les Nautiques de Port-Camargue (du 26 au 29 mars en 2027)",
+   "Mi-juin : la fête de la Saint-Pierre et des pêcheurs",
+   "Mi-septembre : la fête votive et ses courses camarguaises (du 11 au 20 septembre en 2026)",
+   "Juillet et août : la plage de l'Espiguette"
+  ],
+  "menage": [
+   "<strong>Sable fin de l'Espiguette :</strong> aspirez aussi les valises et les placards d'entrée, il est partout.",
+   "<strong>Moustiques de Camargue :</strong> vérifiez les moustiquaires à chaque passage : une déchirure, un mauvais avis.",
+   "<strong>Marinas à étages :</strong> escaliers étroits : prévoyez du linge en petits sacs."
+  ],
+  "photo": [
+   "<strong>La terrasse sur la marina :</strong> en fin de journée, quand les bateaux rentrent.",
+   "<strong>Le port de pêche :</strong> une image du canal et des chalutiers donne le ton.",
+   "<strong>Les moustiquaires :</strong> une petite photo : ceux qui connaissent la Camargue comprendront."
+  ],
+  "sources": [
+   [
+    "Commune du Grau-du-Roi : déclarer un meublé de tourisme",
+    "https://legrauduroi.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ville du Grau-du-Roi : vos démarches",
+    "https://ville-legrauduroi.fr/la-mairie/vos-demarches/"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : les Nautiques de Port-Camargue 2027",
+    "https://www.jds.fr/le-grau-du-roi/foires-et-salons/foires/nautiques-de-port-camargue-2027-1507167_A"
+   ],
+   [
+    "Objectif Gard : la Saint-Pierre, une fête de tradition",
+    "https://www.objectifgard.com/actualites/grau-du-roi-la-saint-pierre-une-fete-de-tradition-de-mer-et-de-memoire-165498.php"
+   ],
+   [
+    "Tourisme Gard : la fête votive",
+    "https://www.tourismegard.com/fr/fiche/fete-et-manifestation/fete-votive-du-grau-du-roi-le-grau-du-roi_TFO6774797"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le canal",
+    "Chalutiers, restaurants et plages à pied."
+   ],
+   [
+    "Port-Camargue",
+    "Marinas avec terrasse, parfois un amarrage."
+   ],
+   [
+    "Le Boucanet",
+    "Vers La Grande-Motte, plage et pinède."
+   ],
+   [
+    "L'Espiguette",
+    "Dunes et nature, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "Au Grau-du-Roi, montre la terrasse et l'eau en fin de journée. C'est l'heure où ta marina se vend.",
+  "qMenage": "Au Grau-du-Roi, contrôle les moustiquaires à chaque départ. Une seule déchirure gâche un séjour."
+ },
+ {
+  "slug": "bormes-les-mimosas",
+  "nom": "Bormes-les-Mimosas",
+  "insee": "83019",
+  "taxe": [
+   "Bormes-les-Mimosas|83",
+   "BORMES-LES-MIMOSAS"
+  ],
+  "coords": [
+   43.15,
+   6.34
+  ],
+  "adr": "140-150 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~1 060 annonces",
+  "desc": "Un village fleuri accroché à la colline et des plages sauvages autour du cap Bénat. Une clientèle fidèle, qui vient aussi en février pour les mimosas.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/bormes-les-mimosas/overview",
+  "usage": "<strong>Changement d'usage : appelez la mairie avant de louer une résidence secondaire.</strong> Le portail de la commune renvoie vers elle, et cite aussi le téléservice Déclaloc. Le numéro national d'enregistrement n'y est pas encore en service : il est annoncé pour le premier trimestre 2027.",
+  "pics": [
+   "Fin février : le corso du mimosa (les 20 et 21 février en 2027)",
+   "Février et mars : la route du mimosa",
+   "De juin à septembre : les plages du cap Bénat et de Cabasson",
+   "Automne : les randonneurs et les amateurs de vin"
+  ],
+  "menage": [
+   "<strong>Pollen de mimosa :</strong> en février, il jaunit terrasses et rebords : un coup de jet avant chaque arrivée.",
+   "<strong>Village en escaliers :</strong> pas d'accès voiture partout. Montrez à l'équipe où se garer.",
+   "<strong>Villas isolées :</strong> une seconde clé chez un voisin évite bien des allers-retours."
+  ],
+  "photo": [
+   "<strong>Le mimosa en fleur :</strong> photographiez-le une fois en février, l'image sert toute l'année.",
+   "<strong>Les îles au loin :</strong> par temps clair après le vent, la vue est à son mieux.",
+   "<strong>L'accès à pied :</strong> montrez les marches : mieux vaut le dire avant."
+  ],
+  "sources": [
+   [
+    "Commune de Bormes-les-Mimosas : déclarer un meublé de tourisme",
+    "https://bormeslesmimosas.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : le corso fleuri de Bormes-les-Mimosas",
+    "https://cotedazurfrance.fr/offres/corso-fleuri-bormes-les-mimosas-fr-4450309/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village médiéval",
+    "Ruelles fleuries et vue, avec des marches."
+   ],
+   [
+    "La Favière",
+    "La plage et le port, pratique en famille."
+   ],
+   [
+    "Le cap Bénat",
+    "Des villas dans la nature, très calmes."
+   ],
+   [
+    "Le Pin de Bormes",
+    "Près des commerces et de la route des plages."
+   ]
+  ],
+  "qPhoto": "À Bormes, prends une photo du mimosa en février. Elle te servira toute l'année.",
+  "qMenage": "À Bormes, indique à ton équipe où se garer. Le village se monte à pied."
+ },
+ {
+  "slug": "roquebrune-cap-martin",
+  "nom": "Roquebrune-Cap-Martin",
+  "insee": "06104",
+  "taxe": [
+   "Roquebrune-Cap-Martin|06",
+   "ROQUEBRUNE-CAP-MARTIN"
+  ],
+  "coords": [
+   43.76,
+   7.47
+  ],
+  "adr": "160-170 €/nuit",
+  "occ": "61 % d'occupation",
+  "ann": "~750 annonces",
+  "desc": "Entre Monaco et Menton, un village perché, un cap boisé et des plages de galets. Le tournoi de tennis de Monte-Carlo se joue ici, sur la commune.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/roquebrune-cap-martin/overview",
+  "usage": "<strong>Résidence secondaire : demande de changement d'usage à faire à la mairie</strong>, d'après le portail de la commune. Airbnb cite aussi Roquebrune-Cap-Martin parmi les villes où un numéro est exigé avant de publier. Demandez à la mairie les conditions exactes et le diagnostic énergétique à fournir.",
+  "pics": [
+   "Début avril : le Rolex Monte-Carlo Masters (du 3 au 11 avril en 2027)",
+   "Début juin : le Grand Prix de Monaco (du 3 au 6 juin en 2027)",
+   "Février et mars : la saison des citrons à Menton",
+   "De mai à octobre : la plage et le sentier du littoral"
+  ],
+  "menage": [
+   "<strong>Grand Prix et tennis :</strong> trois nuits minimum, puis tout le monde part le même matin.",
+   "<strong>Voyageurs d'affaires :</strong> chemises, fer et cintres : contrôlez-les comme la vaisselle.",
+   "<strong>Immeubles avec gardien :</strong> prévenez-le des passages, l'équipe entrera sans attendre."
+  ],
+  "photo": [
+   "<strong>Monaco à combien de minutes :</strong> en train et à pied par le littoral, écrivez les deux.",
+   "<strong>Le balcon sur la mer :</strong> le matin, le soleil se lève face à la côte italienne.",
+   "<strong>La climatisation et le parking :</strong> deux images simples, deux questions en moins."
+  ],
+  "sources": [
+   [
+    "Commune de Roquebrune-Cap-Martin : se déclarer",
+    "https://roquebrunecapmartin.taxesejour.fr/se-declarer"
+   ],
+   [
+    "Airbnb : l'enregistrement dans 11 villes de la région",
+    "https://news.airbnb.com/fr/airbnb-met-en-place-lenregistrement-dans-11-villes-de-la-region-paca/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : le Rolex Monte-Carlo Masters",
+    "https://cotedazurfrance.fr/offres/rolex-monte-carlo-masters-monaco-fr-2979081/"
+   ],
+   [
+    "Monte-Carlo SBM : le programme du Grand Prix 2027",
+    "https://www.montecarlosbm.com/en/editorial/schedule-monaco-grand-prix-2027"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Carnolès",
+    "Plage, gare et commerces, collé à Menton."
+   ],
+   [
+    "Le village perché",
+    "Ruelles et château, avec une vue immense."
+   ],
+   [
+    "Le Cap-Martin",
+    "Villas et pins, très résidentiel."
+   ],
+   [
+    "Saint-Roman et le Country Club",
+    "À la frontière de Monaco, cher et recherché."
+   ]
+  ],
+  "qPhoto": "À Roquebrune, écris le temps en train jusqu'à Monaco. Beaucoup de voyageurs cherchent un lit à côté, moins cher.",
+  "qMenage": "À Roquebrune, bloque ton équipe pour le lundi du Grand Prix. Tous les logements se vident en même temps."
+ },
+ {
+  "slug": "la-seyne-sur-mer",
+  "nom": "La Seyne-sur-Mer",
+  "insee": "83126",
+  "taxe": [
+   "La Seyne-sur-Mer|83",
+   "LA SEYNE-SUR-MER"
+  ],
+  "coords": [
+   43.1,
+   5.88
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~750 annonces",
+  "desc": "Face à la rade de Toulon, d'anciens chantiers navals, des villas de Tamaris et la plage des Sablettes. Plus abordable que ses voisines, avec du monde toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/la-seyne-sur-mer/overview",
+  "usage": "<strong>Déclaration en mairie obligatoire, à refaire à chaque changement.</strong> La ville rappelle que l'oublier expose à des sanctions. Je n'ai pas trouvé de règle locale sur le changement d'usage : posez la question à la mairie avant de louer une résidence secondaire.",
+  "pics": [
+   "De mi-juillet à fin août : les feux d'artifice du mercredi aux Sablettes (en 2026)",
+   "Fin juillet : la Kermesse Festival au parc de la Navale (du 31 juillet au 2 août en 2026)",
+   "26 août : la fête de la Libération",
+   "Toute l'année : la base navale et les entreprises de la rade"
+  ],
+  "menage": [
+   "<strong>Mercredis d'été :</strong> feu d'artifice le soir, arrivée tardive : laissez un accès autonome bien propre.",
+   "<strong>Locations au mois :</strong> pour les salariés de la rade, un passage toutes les deux semaines suffit.",
+   "<strong>Embruns aux Sablettes :</strong> les vitres côté mer se refont à chaque départ."
+  ],
+  "photo": [
+   "<strong>La plage et les Deux Frères :</strong> ces deux rochers sont l'image du coin.",
+   "<strong>Le bateau pour Toulon :</strong> dites à combien de minutes est l'embarcadère.",
+   "<strong>Le bureau et la place de parking :</strong> pour les séjours de travail, ce sont les deux photos utiles."
+  ],
+  "sources": [
+   [
+    "Ville de La Seyne-sur-Mer : l'économie touristique",
+    "https://www.la-seyne.fr/mairie/economie-emploi/actualite-economique/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Fréquence Sud : les feux d'artifice des Sablettes",
+    "https://www.frequence-sud.fr/art-91613-feux_d_artifice_aux_sablettes_la_seyne-sur-mer"
+   ],
+   [
+    "Provence Méditerranée : la Kermesse Festival 2026",
+    "https://www.provencemed.com/en/agenda/la-kermesse-festival-2026/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Les Sablettes",
+    "Grande plage et restaurants : le plus demandé."
+   ],
+   [
+    "Tamaris",
+    "Villas anciennes et vue sur la baie du Lazaret."
+   ],
+   [
+    "Le centre et le port",
+    "Marché, bateau pour Toulon et prix doux."
+   ],
+   [
+    "Fabrégas et Janas",
+    "Forêt et criques, au calme."
+   ]
+  ],
+  "qPhoto": "À La Seyne, donne la distance à pied jusqu'aux Sablettes. C'est la première question des vacanciers.",
+  "qMenage": "À La Seyne, vise aussi les salariés de la rade hors saison. Un ménage toutes les deux semaines suffit."
+ },
+ {
+  "slug": "chalon-sur-saone",
+  "nom": "Chalon-sur-Saône",
+  "insee": "71076",
+  "taxe": [
+   "Chalon-sur-Saone|71",
+   "CHALON-SUR-SAONE"
+  ],
+  "coords": [
+   46.78,
+   4.85
+  ],
+  "adr": "60-70 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~460 annonces",
+  "desc": "La ville natale de la photographie, sur la Saône et au bord des vignes de la Côte chalonnaise. Des étapes sur l'autoroute du Sud, des salariés et un grand festival de rue.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/chalon-sur-saone/overview",
+  "usage": "<strong>Déclaration en mairie obligatoire, avec le formulaire Cerfa n° 14004.</strong> D'après le guide 2024 de l'office de tourisme, le numéro d'enregistrement n'était pas en place dans le Grand Chalon. Ce guide date : confirmez auprès de la mairie, surtout pour une résidence secondaire.",
+  "pics": [
+   "Fin juillet : le festival Chalon dans la rue (du 22 au 25 juillet en 2027)",
+   "De mai à octobre : la Voie Verte et les caves de la Côte chalonnaise",
+   "Été : les étapes d'une nuit sur la route du Sud",
+   "En semaine : les industries et les chantiers"
+  ],
+  "menage": [
+   "<strong>Étapes d'une nuit :</strong> visez une remise en état en moins d'une heure, avec un kit de linge prêt.",
+   "<strong>Festival de rue :</strong> quatre nuits pleines, des voyageurs qui rentrent tard : prévoyez des doubles de clés.",
+   "<strong>Quais de Saône :</strong> après une crue, contrôlez caves et locaux à vélos."
+  ],
+  "photo": [
+   "<strong>Une ville de photographes :</strong> Niépce est né ici. Des images soignées sont la moindre des choses.",
+   "<strong>Le stationnement :</strong> pour une étape sur l'autoroute, c'est la première photo utile.",
+   "<strong>Le local à vélos :</strong> la Voie Verte part de la région : montrez où les ranger."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Chalon : hébergeurs et réglementation",
+    "https://www.achalon.com/homepage-tourisme/espace-professionnel/hebergeurs-et-reglementation/"
+   ],
+   [
+    "Office de tourisme de Chalon : le guide pratique 2024",
+    "https://www.achalon.com/app/uploads/chalon-sur-saone/2024/05/Plaquettes-Taxe-de-sejour-et-Creation-dhebergements-touristiques-2024.pdf"
+   ]
+  ],
+  "evSources": [
+   [
+    "Artcena : Chalon dans la rue 2027",
+    "https://www.artcena.fr/fil-vie-pro/participez-au-off-de-chalon-dans-la-rue-2027"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la cathédrale",
+    "Maisons à colombages et terrasses."
+   ],
+   [
+    "L'île Saint-Laurent",
+    "Les restaurants, entre deux bras de Saône."
+   ],
+   [
+    "La gare et la Citadelle",
+    "Pratique pour le train et le travail."
+   ],
+   [
+    "Saint-Rémy et les zones d'activité",
+    "Près de l'autoroute, stationnement facile."
+   ]
+  ],
+  "qPhoto": "À Chalon, montre où l'on se gare. Beaucoup de voyageurs font juste étape sur la route du Sud.",
+  "qMenage": "À Chalon, garde un kit de linge prêt d'avance. Les séjours d'une nuit s'enchaînent l'été."
+ },
+ {
+  "slug": "beauvais",
+  "nom": "Beauvais",
+  "insee": "60057",
+  "taxe": [
+   "Beauvais|60",
+   "BEAUVAIS"
+  ],
+  "coords": [
+   49.43,
+   2.08
+  ],
+  "adr": "55-65 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~310 annonces",
+  "desc": "Le plus haut chœur gothique du monde et un aéroport qui relie toute l'Europe. Des voyageurs qui dorment près de leur vol, et des salariés la semaine.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/beauvais/overview",
+  "usage": "<strong>Simple déclaration en mairie, avec le formulaire Cerfa n° 14004.</strong> C'est la règle donnée par l'office de tourisme pour l'agglomération du Beauvaisis. Le portail de l'agglomération conseille de contacter la mairie pour le changement d'usage, et indiquait que le numéro d'enregistrement ne s'appliquait pas encore.",
+  "pics": [
+   "Toute l'année : les vols tôt le matin et tard le soir",
+   "Fin juin : les Fêtes Jeanne Hachette (les 27 et 28 juin en 2026)",
+   "Décembre : les Féeries de Noël (du 4 décembre 2026 au 3 janvier 2027)",
+   "En semaine : les entreprises et les écoles"
+  ],
+  "menage": [
+   "<strong>Départs à 4 h du matin :</strong> l'équipe peut passer dès 8 h : vendez l'arrivée anticipée.",
+   "<strong>Nuits uniques :</strong> payez au passage et gardez trois parures par lit.",
+   "<strong>Bagages partout :</strong> murs et plinthes s'abîment vite : un feutre de retouche au placard."
+  ],
+  "photo": [
+   "<strong>L'aéroport en minutes :</strong> en voiture et en bus, écrits dès la deuxième photo.",
+   "<strong>La boîte à clés :</strong> une image claire, car on arrive souvent de nuit.",
+   "<strong>La cathédrale :</strong> une seule photo suffit à donner envie de rester un jour de plus."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Beauvais : classement et déclaration",
+    "https://www.visitbeauvais.fr/espace-pro/valoriser-votre-activite/classement-des-hebergements-touristiques/"
+   ],
+   [
+    "Agglomération du Beauvaisis : déclarer un meublé de tourisme",
+    "https://beauvaisis.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : les Fêtes Jeanne Hachette",
+    "https://www.festivalenfrance.com/festival/fetes-jeanne-hachette"
+   ],
+   [
+    "Festivals en France : les Féeries de Noël de Beauvais",
+    "https://www.festivalenfrance.com/festival/les-feeries-de-noel-de-beauvais"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la cathédrale",
+    "Restaurants et commerces à pied."
+   ],
+   [
+    "Vers l'aéroport et Tillé",
+    "Imbattable pour un vol à l'aube."
+   ],
+   [
+    "La gare",
+    "Le train pour Paris-Nord."
+   ],
+   [
+    "Voisinlieu et le sud",
+    "Maisons calmes, stationnement facile."
+   ]
+  ],
+  "qPhoto": "À Beauvais, montre la boîte à clés et l'accès de nuit. Tes voyageurs arrivent souvent après 22 h.",
+  "qMenage": "À Beauvais, profite des départs à l'aube. Ton équipe peut passer tôt et tu vends une arrivée anticipée."
+ },
+ {
+  "slug": "courbevoie",
+  "nom": "Courbevoie",
+  "insee": "92026",
+  "taxe": [
+   "Courbevoie|92",
+   "COURBEVOIE"
+  ],
+  "coords": [
+   48.9,
+   2.26
+  ],
+  "adr": "100-110 €/nuit",
+  "occ": "64 % d'occupation",
+  "ann": "~560 annonces",
+  "desc": "Les tours de La Défense, les quais de Seine et Paris à dix minutes. Des voyageurs d'affaires la semaine, des visiteurs et des amateurs de concerts le week-end.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/courbevoie/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage, avec compensation.</strong> Sans compensation, elle n'est pas accordée, d'après la ville : il faut transformer en logement un local équivalent dans la commune. Après la déclaration en ligne, un numéro d'enregistrement arrive par e-mail. Les règles ont été révisées en juin 2026 : lisez la page de la ville avant tout projet.",
+  "faqPlafond": "La ville de Courbevoie indiquait une limite de <strong>120 jours par an</strong> pour une résidence principale, sans autorisation de changement d'usage. Cette page date de 2024 et la loi permet désormais de descendre à 90 jours : vérifiez le plafond auprès de la ville.",
+  "pics": [
+   "De février à décembre : les concerts de l'Arena de La Défense (Céline Dion en mai 2027, Olivia Rodrigo les 23 et 24 avril)",
+   "En semaine : les entreprises de La Défense",
+   "Printemps et automne : les salons parisiens",
+   "Été : les visiteurs de Paris qui cherchent plus calme"
+  ],
+  "menage": [
+   "<strong>Départs du vendredi :</strong> les voyageurs d'affaires libèrent tôt : enchaînez avec le week-end.",
+   "<strong>Tours et badges :</strong> ascenseurs, parking, gardien : écrivez la marche à suivre une fois pour toutes.",
+   "<strong>Soirs de concert :</strong> retour vers minuit : une arrivée autonome évite d'attendre."
+  ],
+  "photo": [
+   "<strong>Le bureau et l'écran :</strong> première photo utile pour un séjour de travail.",
+   "<strong>La vue depuis l'étage :</strong> de nuit, les tours éclairées font la différence.",
+   "<strong>Le métro et le tram :</strong> nommez la station et les minutes à pied."
+  ],
+  "sources": [
+   [
+    "Ville de Courbevoie : déclarer son meublé de tourisme",
+    "https://www.ville-courbevoie.fr/1795/declarer-son-meuble-de-tourisme.htm"
+   ],
+   [
+    "Ville de Courbevoie : le changement d'usage",
+    "https://www.ville-courbevoie.fr/2470/cadre-de-vie/urbanisme-et-habitat/changement-d-usage.htm"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : les prochains concerts de l'Arena",
+    "https://www.sortiraparis.com/scenes/concert-musique/guides/289864-paris-la-defense-arena-prochains-concerts-a-ne-pas-manquer"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le Faubourg de l'Arche",
+    "Au pied de La Défense, immeubles récents."
+   ],
+   [
+    "Le centre et Bécon",
+    "Commerces, marché et train pour Saint-Lazare."
+   ],
+   [
+    "Les bords de Seine",
+    "Vue et promenade, face à l'île de la Jatte."
+   ],
+   [
+    "La Défense, côté Courbevoie",
+    "Les tours, le métro 1 et le RER."
+   ]
+  ],
+  "qPhoto": "À Courbevoie, commence par le bureau et la vue. Tes voyageurs de semaine regardent ça avant le salon.",
+  "qMenage": "À Courbevoie, organise le passage du vendredi midi. Le logement est prêt pour le week-end."
+ },
+ {
+  "slug": "saintes",
+  "nom": "Saintes",
+  "insee": "17415",
+  "taxe": [
+   "Saintes|17",
+   "SAINTES"
+  ],
+  "coords": [
+   45.74,
+   -0.63
+  ],
+  "adr": "60-70 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~230 annonces",
+  "desc": "Un arc romain au bord de la Charente, un amphithéâtre antique et l'Abbaye aux Dames. Une petite offre bon marché, à une demi-heure des plages de Royan.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/saintes/overview",
+  "usage": "<strong>Changement d'usage d'une résidence secondaire : à demander à la mairie</strong>, d'après le portail de l'agglomération. La déclaration se fait en ligne et le récépissé arrive aussitôt. Le portail annonçait le numéro national d'enregistrement pour la fin de 2026 : vérifiez s'il s'applique avant de publier.",
+  "pics": [
+   "Mi-juillet : le Festival de Saintes à l'Abbaye aux Dames (du 11 au 18 juillet en 2026)",
+   "De mai à septembre : les croisières et le vélo le long de la Charente",
+   "Juillet et août : les vacanciers qui rayonnent vers Royan et Cognac",
+   "En semaine : l'hôpital et les entreprises"
+  ],
+  "menage": [
+   "<strong>Pierre blanche :</strong> murs et sols tendres : pas de vinaigre ni d'anticalcaire dessus.",
+   "<strong>Vélos de la Flow Vélo :</strong> un point d'eau et un chiffon dehors protègent l'entrée.",
+   "<strong>Semaine du festival :</strong> musiciens et public restent plusieurs nuits : prévoyez du linge au milieu."
+  ],
+  "photo": [
+   "<strong>La pierre au soleil :</strong> façade ou mur intérieur, elle ressort en fin d'après-midi.",
+   "<strong>L'arc de Germanicus à pied :</strong> donnez les minutes, c'est le repère de tous.",
+   "<strong>Le garage à vélos :</strong> les cyclistes le cherchent avant la chambre."
+  ],
+  "sources": [
+   [
+    "Agglomération de Saintes : déclarer un meublé de tourisme",
+    "https://agglosaintes.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : le Festival de Saintes",
+    "https://www.festivalenfrance.com/festival/festival-de-saintes-abbaye-aux-dames"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien",
+    "Cathédrale, ruelles et marchés."
+   ],
+   [
+    "L'Abbaye et la rive droite",
+    "L'arc, l'abbaye et la gare à pied."
+   ],
+   [
+    "Saint-Eutrope et les Arènes",
+    "Quartier calme, près de l'amphithéâtre."
+   ],
+   [
+    "Vers l'autoroute",
+    "Simple pour une étape, avec parking."
+   ]
+  ],
+  "qPhoto": "À Saintes, photographie la pierre en fin de journée. Elle devient dorée et ton logement aussi.",
+  "qMenage": "À Saintes, n'utilise jamais de vinaigre sur la pierre blanche. Elle se tache pour de bon."
+ },
+ {
+  "slug": "saint-gilles-croix-de-vie",
+  "nom": "Saint-Gilles-Croix-de-Vie",
+  "insee": "85222",
+  "taxe": [
+   "Saint-Gilles-Croix-de-Vie|85",
+   "SAINT-GILLES-CROIX-DE-VIE"
+  ],
+  "coords": [
+   46.7,
+   -1.94
+  ],
+  "adr": "110-120 €/nuit",
+  "occ": "53 % d'occupation",
+  "ann": "~900 annonces",
+  "desc": "Le port de la sardine en Vendée, une grande plage et une corniche. Des familles l'été, des plaisanciers et des cyclistes de la Vélodyssée au printemps.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/saint-gilles-croix-de-vie/overview",
+  "usage": "<strong>Déclaration en mairie pour tout logement qui n'est pas votre résidence principale.</strong> La ville annonçait en avril 2026 un enregistrement en ligne pour tous les loueurs, avec un numéro à afficher. Le calendrier national a été repoussé depuis : vérifiez auprès de la mairie ce qui s'applique. Je n'ai pas trouvé de règle locale sur le changement d'usage.",
+  "pics": [
+   "Mi-mai : le festival Saint Jazz sur Vie (les 14 et 15 mai annoncés en 2027)",
+   "Fin juillet : la Fête de la Sardine (le 26 juillet en 2026)",
+   "Juillet et août : la grande plage et le port",
+   "D'avril à octobre : les cyclistes de la Vélodyssée"
+  ],
+  "menage": [
+   "<strong>Odeur de sardines grillées :</strong> aérez et lavez la hotte et la plancha à chaque départ.",
+   "<strong>Sable de la grande plage :</strong> un tuyau dehors et un tapis épais dedans.",
+   "<strong>Maisons de vacances familiales :</strong> huit personnes, huit serviettes : comptez avant de partir."
+  ],
+  "photo": [
+   "<strong>Le port et les bateaux :</strong> le matin, quand la pêche rentre.",
+   "<strong>La grande table :</strong> les familles viennent nombreuses, montrez que tout le monde y tient.",
+   "<strong>L'abri à vélos :</strong> la Vélodyssée passe ici, c'est un vrai argument."
+  ],
+  "sources": [
+   [
+    "Ville de Saint-Gilles-Croix-de-Vie : le magazine d'avril 2026",
+    "https://www.saintgillescroixdevie.fr/medias/2026/04/Mag-SGXV_N47_BD.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "En Pays de la Loire : le festival Saint Jazz sur Vie",
+    "https://www.enpaysdelaloire.com/fetes-et-manifestations/festival-saint-jazz-sur-vie-conserverie-saint-gilles-croix-de-vie"
+   ],
+   [
+    "Festivals en France : la Fête de la Sardine",
+    "https://www.festivalenfrance.com/festival/f-ete-de-la-sardine-saint-gilles-croix-de-vie"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et Croix-de-Vie",
+    "Criée, commerces et gare à pied."
+   ],
+   [
+    "Saint-Gilles et la grande plage",
+    "Remblai et baignade surveillée."
+   ],
+   [
+    "La corniche",
+    "Rochers et coucher de soleil, plus calme."
+   ],
+   [
+    "Vers Le Fenouiller",
+    "Maisons avec jardin, en retrait de la mer."
+   ]
+  ],
+  "qPhoto": "À Saint-Gilles, montre la grande table dressée. Les familles veulent savoir si tout le monde s'y assoit.",
+  "qMenage": "À Saint-Gilles, lave la plancha et la hotte à chaque départ. L'odeur de poisson reste sinon."
+ }
+]

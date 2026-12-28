@@ -3820,6 +3820,3010 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bourges (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/bourges/overview"}]},
   },
 
+  morzine: {
+    ...ville({
+      "ville": "Morzine",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Côté taxe de séjour, la mairie demande une déclaration chaque mois, même sans location. Je n'ai pas trouvé de règle propre à Morzine sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De mi-décembre à début avril : la saison de ski (du 19 décembre 2026 au 4 avril 2027 côté Pléney, dates provisoires)",
+        "Mi-mars : le festival Rock The Pistes (du 14 au 20 mars en 2027)",
+        "Vacances de février : les semaines les plus demandées",
+        "Juillet et août : VTT, randonnée et fraîcheur"
+      ],
+      "menage": [
+        "<strong>Grands chalets :</strong> beaucoup de couchages et de salles de bains. Comptez une équipe de plusieurs personnes, pas un passage seul.",
+        "<strong>Tout change le même jour :</strong> l'hiver, la station tourne à la semaine. Réservez vos créneaux avant l'ouverture des pistes.",
+        "<strong>Boue ou neige :</strong> chaussures de ski l'hiver, vélos l'été : l'entrée et le local à matériel se nettoient à chaque départ."
+      ],
+      "photo": [
+        "<strong>Le salon et la cheminée :</strong> un groupe choisit d'abord la pièce où il sera réuni le soir.",
+        "<strong>Une série par saison :</strong> le même balcon sous la neige, puis au vert : vous vendez les deux moitiés de l'année.",
+        "<strong>Le temps à pied jusqu'aux remontées :</strong> écrivez-le en légende, c'est la première question des skieurs."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Morzine-Avoriaz : la taxe de séjour",
+          "url": "https://www.morzine.fr/index.php/component/k2/item/1009-payer-ses-taxes-de-sejour-en-ligne-c-est-bienot-possible"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme de Morzine-Avoriaz : dossier hiver 2027",
+          "url": "https://en.morzine-avoriaz.com/app/uploads/2026/08/dp-hiver-2027-gb-web.pdf"
+        },
+        {
+          "label": "Haute-Savoie Mont-Blanc Tourisme : Rock The Pistes",
+          "url": "https://hautesavoiemontblanc-tourisme.com/en/offers/rock-the-pistes-festival-morzine-en-6140445/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Morzine (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/morzine/overview"}]},
+  },
+
+  'la-teste-de-buch': {
+    ...ville({
+      "ville": "La Teste-de-Buch",
+      "usage": "<strong>Numéro d'enregistrement obligatoire pour tous depuis le 1er mai 2024</strong>, résidence principale comprise. <strong>Pour une résidence secondaire ou un meublé loué par un particulier, il faut aussi une autorisation temporaire de changement d'usage</strong>, à demander en ligne une fois le numéro obtenu. D'après la Ville, les biens loués par une société ne sont pas concernés par cette seconde démarche. Vérifiez sa durée auprès du service urbanisme.",
+      "pics": [
+        "Fin juillet : les Fêtes du port (le 30 juillet en 2026)",
+        "Juillet et août : la Dune du Pilat et les plages océanes",
+        "Mi-septembre : le festival de cirque Teste à Têtes (du 11 au 13 septembre en 2026)",
+        "Ponts de mai et juin : les week-ends des Bordelais"
+      ],
+      "menage": [
+        "<strong>Le sable de la dune :</strong> il arrive dans les chaussures et les sacs. Une douche ou un robinet dehors change tout.",
+        "<strong>Circulation d'été :</strong> les routes vers la dune et les plages bouchonnent. Laissez de la marge entre deux logements.",
+        "<strong>Aiguilles de pin :</strong> terrasses et gouttières à reprendre souvent dans les quartiers de forêt."
+      ],
+      "photo": [
+        "<strong>Le dehors d'abord :</strong> terrasse, pins ou jardin : c'est ce que l'on vient louer ici.",
+        "<strong>Les distances :</strong> dune, port, plage : donnez-les en minutes, la commune est très étendue.",
+        "<strong>Fin de journée :</strong> la lumière rasante sous les pins est la plus belle de l'annonce."
+      ],
+      "sources": [
+        {
+          "label": "Ville de La Teste-de-Buch : locations de courte durée",
+          "url": "https://www.latestedebuch.fr/locations-de-courte-duree/"
+        },
+        {
+          "label": "Office de tourisme : l'espace loueurs",
+          "url": "https://tourisme-latestedebuch.com/espace-pro/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Unidivers : les Fêtes du port 2026",
+          "url": "https://unidivers.fr/event/fetes-du-port-de-la-teste-de-buch-2026-la-teste-de-buch-gironde-2026-07-30/"
+        },
+        {
+          "label": "Festivals en France : Teste à Têtes",
+          "url": "https://www.festivalenfrance.com/en/festival/teste-a-tetes-festival"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Teste-de-Buch (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/la-teste-de-buch/overview"}]},
+  },
+
+  'brive-la-gaillarde': {
+    ...ville({
+      "ville": "Brive-la-Gaillarde",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'agglomération propose de faire cette déclaration en ligne, sur le portail de la taxe de séjour. Je n'ai pas trouvé de règle propre à Brive sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Début novembre : la Foire du livre (du 6 au 8 novembre en 2026)",
+        "Mi-juillet : le Lovely Brive Festival (du 16 au 19 juillet en 2026)",
+        "Juillet et août : les étapes vers le Lot et le Périgord",
+        "Week-ends de match : les supporters de rugby"
+      ],
+      "menage": [
+        "<strong>Étapes d'une nuit :</strong> arrivée en soirée, départ le matin. Préparez un ménage court et une boîte à clés.",
+        "<strong>Week-end de la Foire du livre :</strong> la ville est pleine en novembre. Bloquez l'équipe dès l'annonce des dates.",
+        "<strong>Maisons de pierre :</strong> murs épais et caves fraîches : aérez, surtout au rez-de-chaussée."
+      ],
+      "photo": [
+        "<strong>La pierre blonde :</strong> photographiez-la en fin de journée, quand elle prend sa couleur.",
+        "<strong>Le parking :</strong> beaucoup de voyageurs arrivent par l'autoroute : montrez où ils se garent.",
+        "<strong>La table :</strong> on vient aussi pour les halles. Une cuisine claire et une table dressée parlent d'elles-mêmes."
+      ],
+      "sources": [
+        {
+          "label": "Agglomération du Bassin de Brive : portail de déclaration",
+          "url": "https://agglobrive.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Brive Tourisme : la Foire du livre",
+          "url": "https://www.brive-tourisme.com/en/agenda-2/major-events/brive-book-fair/"
+        },
+        {
+          "label": "Festivals en France : Lovely Brive Festival",
+          "url": "https://www.festivalenfrance.com/festival/lovely-brive-festival"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Brive-la-Gaillarde (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/brive-la-gaillarde/overview"}]},
+  },
+
+  epinal: {
+    ...ville({
+      "ville": "Épinal",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après le portail de l'agglomération, le numéro d'enregistrement ne s'applique pas encore ici, et la déclaration vaut aussi pour une résidence principale. Je n'ai pas trouvé de règle propre à Épinal sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Fin mai : Les Imaginales, le festival de l'imaginaire (du 28 au 31 mai en 2026)",
+        "Mi-juin : Rues et Cies, le festival des arts de la rue (du 12 au 14 juin en 2026)",
+        "Juillet et août : la Moselle, la voie verte et les Vosges",
+        "En semaine : les déplacements professionnels et les écoles"
+      ],
+      "menage": [
+        "<strong>Deux festivals en trois semaines :</strong> fin mai et mi-juin, les rotations s'enchaînent. Prévenez l'équipe au début du printemps.",
+        "<strong>Retours de forêt :</strong> boue, vélos et chaussures de marche : un bac et un tapis à l'entrée suffisent souvent.",
+        "<strong>Peu de concurrence :</strong> avec moins de 300 annonces, une propreté régulière se remarque vite dans les avis."
+      ],
+      "photo": [
+        "<strong>La Moselle ou le château :</strong> si l'un des deux se voit de la fenêtre, ouvrez l'annonce avec.",
+        "<strong>Une image d'Épinal au mur :</strong> un clin d'œil local, simple, qui donne du caractère.",
+        "<strong>L'hiver aussi :</strong> une lampe allumée et un plaid : la ville se visite aussi quand il fait froid."
+      ],
+      "sources": [
+        {
+          "label": "Agglomération d'Épinal : portail de déclaration",
+          "url": "https://aggloepinal.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ville d'Épinal : le programme des Imaginales 2026",
+          "url": "https://www.epinal.fr/wp-content/uploads/2026/05/programme-imaginales-2026-bd-planche.pdf"
+        },
+        {
+          "label": "Ville d'Épinal : le guide de Rues et Cies 2026",
+          "url": "https://www.epinal.fr/wp-content/uploads/2026/05/rues-cies-2026-guide-du-festivalier.pdf"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Épinal (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/grand-est/epinal/overview"}]},
+  },
+
+  'saint-brieuc': {
+    ...ville({
+      "ville": "Saint-Brieuc",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'office de tourisme demande le formulaire Cerfa et un numéro SIRET pour la taxe de séjour. Je n'ai pas trouvé de règle propre à Saint-Brieuc sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Pentecôte : le festival Art Rock (du 14 au 16 mai en 2027)",
+        "Juillet et août : la baie, les plages et le GR 34",
+        "En semaine, toute l'année : les missions et les déplacements professionnels",
+        "Ponts de mai : les premiers week-ends à la mer"
+      ],
+      "menage": [
+        "<strong>Voyageurs de semaine :</strong> départ tôt, arrivée le soir : le ménage se fait en journée, sans pression.",
+        "<strong>Week-end d'Art Rock :</strong> le centre est complet et bruyant tard. Prévoyez un passage le lundi de Pentecôte.",
+        "<strong>Retours de plage :</strong> sable et serviettes l'été : gardez un jeu de linge d'avance."
+      ],
+      "photo": [
+        "<strong>Lit et bureau :</strong> le voyageur de semaine regarde ces deux images avant toutes les autres.",
+        "<strong>Le port du Légué ou la baie :</strong> une photo d'ambiance rappelle que la mer est tout près.",
+        "<strong>Une éclaircie :</strong> attendez-la, elle change la couleur des façades et de la pièce."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de la Baie de Saint-Brieuc : fiche sur les meublés, 2026",
+          "url": "https://www.baiedesaintbrieuc.com/app/uploads/2026/06/fc-loi-le-meur-echaniz.pdf"
+        },
+        {
+          "label": "Baie de Saint-Brieuc : le guide de la taxe de séjour 2026",
+          "url": "https://www.baiedesaintbrieuc.com/app/uploads/2026/01/guidepratique-taxedesejour2026-web.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : le Festival Art Rock 2027",
+          "url": "https://www.jds.fr/saint-brieuc/manifestations/festival/festival-art-rock-2027-1598540_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Brieuc (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/brittany/saint-brieuc/overview"}]},
+  },
+
+  uzes: {
+    ...ville({
+      "ville": "Uzès",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après le portail du Pays d'Uzès, le numéro d'enregistrement ne s'applique pas encore ici. Je n'ai pas trouvé de règle propre à Uzès sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Janvier : le week-end de la truffe (les 16 et 17 janvier en 2027)",
+        "Juillet : les Nuits musicales (du 18 au 29 juillet en 2026)",
+        "De mai à septembre : le Pont du Gard et les séjours avec piscine",
+        "Samedi matin, toute l'année : le grand marché de la place aux Herbes"
+      ],
+      "menage": [
+        "<strong>Piscine et terrasse :</strong> elles demandent un passage à part. Faites-le chiffrer séparément du ménage.",
+        "<strong>Samedi de marché :</strong> le centre est difficile d'accès le matin. Calez les ménages en conséquence.",
+        "<strong>Pierre et poussière :</strong> murs anciens et chemins secs : les sols sont à reprendre à fond l'été."
+      ],
+      "photo": [
+        "<strong>La pierre au soleil bas :</strong> tôt le matin ou en fin de journée. À midi, elle devient blanche et plate.",
+        "<strong>La piscine :</strong> si vous en avez une, c'est votre première image.",
+        "<strong>Voûtes et poutres :</strong> une photo large, puis un détail : le caractère se vend mieux que la décoration."
+      ],
+      "sources": [
+        {
+          "label": "Pays d'Uzès : portail de déclaration",
+          "url": "https://ccpaysduzes.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Gard Tourisme : la Journée de la truffe",
+          "url": "https://www.tourismegard.com/fr/fiche/fete-et-manifestation/journee-de-la-truffe-week-end-truffe-uzes_TFO5972247/"
+        },
+        {
+          "label": "Occitanie Tourisme : les Nuits musicales d'Uzès",
+          "url": "https://www.tourisme-occitanie.com/fr/fiche/fete-et-manifestation/nuits-musicales-d-uzes-uzes_TFOFMALAR0300026275/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Uzès (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/uzes/overview"}]},
+  },
+
+  fecamp: {
+    ...ville({
+      "ville": "Fécamp",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La déclaration peut se faire en ligne, sur le portail de l'agglomération. Je n'ai pas trouvé de règle propre à Fécamp sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Fin novembre : la Fête du hareng et de la coquille Saint-Jacques (les 28 et 29 novembre en 2026)",
+        "Juillet et août : la plage, le port et les falaises",
+        "Ponts de mai et week-ends de printemps : les Parisiens et les Rouennais",
+        "Toute l'année : les visiteurs d'Étretat qui cherchent plus calme"
+      ],
+      "menage": [
+        "<strong>Départs du dimanche :</strong> les séjours de deux nuits dominent. Il faut une équipe qui travaille ce jour-là.",
+        "<strong>Vitres et sel :</strong> face à la mer, elles se ternissent en quelques jours.",
+        "<strong>Humidité d'automne :</strong> aérez longtemps et surveillez les joints, surtout dans les petites maisons de pêcheurs."
+      ],
+      "photo": [
+        "<strong>Falaise, port ou phare :</strong> si vous en voyez un, commencez l'annonce par lui.",
+        "<strong>Un intérieur chaud :</strong> plaid, lampe et table mise : on vient aussi en novembre.",
+        "<strong>La distance à Étretat :</strong> notez-la en minutes de voiture, beaucoup de voyageurs font les deux."
+      ],
+      "sources": [
+        {
+          "label": "Fécamp Caux Littoral : portail de déclaration",
+          "url": "https://fecamptourisme.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : la Fête du hareng et de la coquille Saint-Jacques",
+          "url": "https://www.jds.fr/fecamp/activite-experience/visites/ouverture-de-la-boucane-du-grand-quai-1354114_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Fécamp (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/normandy/fecamp/overview"}]},
+  },
+
+  propriano: {
+    ...ville({
+      "ville": "Propriano",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage exigée dès la première nuit</strong>, d'après le règlement municipal voté le 15 novembre 2024. Elle est délivrée par le maire, dure deux ans, reste personnelle et se redemande ensuite. Le règlement s'applique à toute la commune. Les meublés se déclarent aussi en ligne, avec un numéro d'enregistrement.",
+      "faqPlafond": "D'après le règlement municipal de Propriano, une résidence principale peut être louée <strong>jusqu'à 120 nuits par an</strong> sans autorisation de changement d'usage. Au-delà, ou pour une résidence secondaire, il faut l'autorisation.",
+      "pics": [
+        "Début juin : la Saint-Érasme, fête des marins (les 1er et 2 juin en 2026)",
+        "Fin août : l'escale de la régate Corsica Classic (le 25 août en 2026, programme prévisionnel)",
+        "Juillet et août : la pleine saison, plages et port",
+        "Mai, juin et septembre : la mer douce et les randonneurs"
+      ],
+      "menage": [
+        "<strong>Arrivées de ferry :</strong> parfois très tôt. Proposez une consigne à bagages pendant que l'équipe termine.",
+        "<strong>Sable et chaleur :</strong> douche extérieure et climatisation à nettoyer régulièrement tout l'été.",
+        "<strong>Équipes rares en août :</strong> réservez dès l'hiver, et gardez un second contact pour les remplacements."
+      ],
+      "photo": [
+        "<strong>Le golfe :</strong> tôt le matin, avant la brume de chaleur.",
+        "<strong>La terrasse :</strong> une table prête pour le soir : c'est là que se passent les vacances.",
+        "<strong>La clim et le parking :</strong> montrez-les, ils décident souvent d'une réservation en août."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Propriano : règlement sur le changement d'usage, 15 novembre 2024",
+          "url": "https://www.mairie-propriano.com/attachment/2667029/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : la fête de la Saint-Érasme",
+          "url": "https://www.festivalenfrance.com/festival/fete-de-la-saint-erasme-de-propriano"
+        },
+        {
+          "label": "Festivals en France : Corsica Classic",
+          "url": "https://www.festivalenfrance.com/festival/corsica-classic-propriano"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Propriano (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/corsica"}]},
+  },
+
+  'saint-germain-en-laye': {
+    ...ville({
+      "ville": "Saint-Germain-en-Laye",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après la Ville voisine de Sartrouville, ni le changement d'usage ni le numéro d'enregistrement ne sont exigés dans les communes de l'agglomération. Ces règles peuvent changer : demandez à la mairie et gardez sa réponse par écrit.",
+      "pics": [
+        "De fin juin à mi-août : la Fête des Loges, en forêt (du 26 juin au 16 août en 2026)",
+        "Avril à octobre : le château, la terrasse et les visites à Paris",
+        "En semaine : les missions dans les entreprises de l'ouest parisien",
+        "Vacances scolaires : les familles qui rendent visite aux élèves du lycée international"
+      ],
+      "menage": [
+        "<strong>Séjours longs :</strong> salariés et familles restent une semaine ou plus. Proposez un passage en cours de séjour.",
+        "<strong>Stationnement payant :</strong> donnez à l'équipe un badge, une place ou une adresse où se garer.",
+        "<strong>Immeubles bourgeois :</strong> parquets et moulures demandent les bons produits. Écrivez-les noir sur blanc."
+      ],
+      "photo": [
+        "<strong>Le calme et la lumière :</strong> c'est ce que l'on vient chercher ici plutôt qu'à Paris.",
+        "<strong>Le RER en minutes :</strong> écrivez le temps à pied jusqu'à la gare, puis jusqu'à Paris.",
+        "<strong>Un coin pour les enfants :</strong> beaucoup de familles : montrez le lit d'appoint ou la chaise haute."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Sartrouville : guide pour ouvrir un meublé de tourisme (agglomération)",
+          "url": "https://www.sartrouville.fr/actualite/guide-pratique-pour-ouvrir-un-meuble-de-tourisme/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : la Fête des Loges 2026",
+          "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/41910-fete-des-loges-2026-dates-program-and-attractions-in-yvelines"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Germain-en-Laye (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/saint-germain-en-laye/overview"}]},
+  },
+
+  montelimar: {
+    ...ville({
+      "ville": "Montélimar",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Elle peut se faire en ligne, sur le portail de l'agglomération. Je n'ai pas trouvé de règle propre à Montélimar sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mi-juillet : Montélimar Couleur Lavande (les 11 et 12 juillet en 2026)",
+        "Juillet et août : les nuits d'étape sur la route du Sud",
+        "En semaine, toute l'année : les missions industrielles dans la vallée du Rhône",
+        "Mai, juin et septembre : la Drôme provençale et l'Ardèche"
+      ],
+      "menage": [
+        "<strong>Une nuit, puis la route :</strong> arrivée tard, départ tôt. Un ménage court et bien rodé fait la différence.",
+        "<strong>Le mistral :</strong> poussière et feuilles rentrent partout : vérifiez terrasse, volets et rebords de fenêtre.",
+        "<strong>Samedis de grands départs :</strong> la circulation est chargée. Laissez du temps entre deux logements."
+      ],
+      "photo": [
+        "<strong>Parking et climatisation :</strong> ce sont les deux images qui décident d'une étape en août.",
+        "<strong>Une touche de Provence :</strong> un bouquet de lavande ou une façade claire suffisent à donner le ton.",
+        "<strong>La chambre :</strong> après des heures de route, c'est elle que l'on regarde en premier."
+      ],
+      "sources": [
+        {
+          "label": "Montélimar Agglomération : portail de déclaration",
+          "url": "https://montelimaragglomeration.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ville de Montélimar : le programme de l'été 2026",
+          "url": "https://www.montelimar.fr/wp-content/uploads/2026/05/programme-evenements-ete-2026.pdf"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Montélimar (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/montelimar/overview"}]},
+  },
+
+  bayeux: {
+    ...ville({
+      "ville": "Bayeux",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire avant toute location.</strong> D'après le règlement municipal, elle est temporaire (4 ans) et personnelle. La nouvelle version s'applique depuis juin 2025. Un numéro d'enregistrement est aussi demandé pour tous les meublés, à la place de l'ancien formulaire papier.",
+      "faqPlafond": "À Bayeux, une résidence principale louée <strong>120 jours par an ou moins</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après Bayeux Intercom. Au-delà, elle devient obligatoire.",
+      "pics": [
+        "Début juin : les commémorations du Débarquement",
+        "Octobre 2027 : la réouverture annoncée du musée de la Tapisserie",
+        "De mai à septembre : les visiteurs des plages, dont beaucoup d'étrangers",
+        "Ponts de printemps : les séjours en famille autour de l'histoire"
+      ],
+      "menage": [
+        "<strong>Voyageurs étrangers :</strong> une consigne affichée en français et en anglais évite beaucoup de messages.",
+        "<strong>Séjours courts, arrivées tardives :</strong> on visite toute la journée. Une boîte à clés et un ménage fini à 15 h suffisent.",
+        "<strong>Avant octobre 2027 :</strong> faites un grand ménage de fond à l'été : la réouverture du musée peut remplir l'automne."
+      ],
+      "photo": [
+        "<strong>La cathédrale :</strong> si une fenêtre la montre, commencez par elle, à la tombée du jour.",
+        "<strong>Les plages en minutes :</strong> écrivez le temps de route jusqu'à Arromanches et Omaha Beach.",
+        "<strong>Un coin pour préparer ses visites :</strong> une table, une carte, une lampe : l'image parle à votre public."
+      ],
+      "sources": [
+        {
+          "label": "Bayeux Intercom : les meublés de tourisme",
+          "url": "https://www.bayeux-intercom.fr/tourisme/hebergements-touristiques/meubles-de-tourisme/"
+        },
+        {
+          "label": "Ville de Bayeux : règlement sur le changement d'usage, 2025",
+          "url": "https://bayeux-intercom.fr/fileadmin/Documents/global/PDF/pdf/Tourisme/25_Pj_regime_changement_usage_bayeux.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Musées de Bayeux : le nouveau musée de la Tapisserie",
+          "url": "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/over-the-centuries/a-new-museum-by-2027/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bayeux (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/normandy/bayeux/overview"}]},
+  },
+
+  calais: {
+    ...ville({
+      "ville": "Calais",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Grand Calais permet de faire cette déclaration en ligne et précise qu'elle ne délivre pas de numéro d'enregistrement. Je n'ai pas trouvé de règle propre à Calais sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Toute l'année : les nuits d'étape avant le tunnel ou le ferry",
+        "Toute l'année : les sorties du Dragon de Calais",
+        "Fin novembre à début janvier : les fêtes de Noël (du 28 novembre 2026 au 3 janvier 2027)",
+        "Juillet et août : la plage et la Côte d'Opale"
+      ],
+      "menage": [
+        "<strong>Arrivées à toute heure :</strong> tunnel et ferry ne s'arrêtent pas. Une boîte à clés est presque obligatoire.",
+        "<strong>Une nuit seulement :</strong> votre prix doit couvrir le ménage complet. Sinon, demandez deux nuits l'été.",
+        "<strong>Vent et sable :</strong> entrée et balcon à reprendre à chaque passage en bord de mer."
+      ],
+      "photo": [
+        "<strong>Le parking sûr :</strong> voiture chargée, coffre de toit : c'est la première image à montrer ici.",
+        "<strong>Un lit impeccable :</strong> on vient dormir avant de repartir. La chambre passe avant le salon.",
+        "<strong>Le front de mer :</strong> une photo d'ambiance donne envie de rester un jour de plus."
+      ],
+      "sources": [
+        {
+          "label": "Grand Calais : meublés de tourisme et taxe de séjour",
+          "url": "https://www.grandcalais.fr/annuaires/demarche/detail/meubles-de-tourisme-et-taxe-de-sejour"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : le Dragon de Calais",
+          "url": "https://www.festivalenfrance.com/festival/le-dragon-de-calais"
+        },
+        {
+          "label": "JDS : l'agenda des manifestations de Calais",
+          "url": "https://www.jds.fr/calais/agenda/manifestations-fetes-festivals-137_B"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Calais (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/calais/overview"}]},
+  },
+
+  tignes: {
+    ...ville({
+      "ville": "Tignes",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Tignes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De fin novembre à début mai : la saison de ski (du 21 novembre 2026 au 2 mai 2027)",
+        "Mars : les Championnats du monde de para ski alpin (annoncés du 7 au 19 mars en 2027)",
+        "Vacances de février : les semaines les plus chères",
+        "Juillet et août : lac, VTT et randonnée"
+      ],
+      "menage": [
+        "<strong>Cinq mois sans pause :</strong> la saison est longue. Prévoyez un grand ménage au milieu, pas seulement au printemps.",
+        "<strong>Studios à beaucoup de couchages :</strong> le linge prend plus de temps que le sol. Comptez les jeux de draps avant l'hiver.",
+        "<strong>Neige à l'entrée :</strong> bac, tapis et local à skis : trois points à contrôler à chaque départ."
+      ],
+      "photo": [
+        "<strong>La vue sur le lac ou les pistes :</strong> par temps clair, le matin : c'est elle qui vend l'altitude.",
+        "<strong>Skis aux pieds ou navette :</strong> dites la vérité sur la distance. Une mauvaise surprise se paie dans les avis.",
+        "<strong>Le rangement :</strong> montrez où vont les valises et les chaussures : en studio, cela compte."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Skiinfo : la saison de ski à Tignes, du 21 novembre au 2 mai",
+          "url": "https://www.skiinfo.fr/news/tignes-une-saison-de-ski-intense-du-21-novembre-au-2-mai/"
+        },
+        {
+          "label": "Guide Ski : l'hiver 2026-2027 à Tignes",
+          "url": "https://guide-ski.fr/stations-de-ski-france/tignes-station-ski-guide/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Tignes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes"}]},
+  },
+
+  auxerre: {
+    ...ville({
+      "ville": "Auxerre",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Auxerre sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Juillet et août : Garçon, la note !, des concerts gratuits en soirée (du 1er juillet au 31 août en 2026)",
+        "Fin mai : Fleurs de Vigne, la fête des vins (les 30 et 31 mai en 2026)",
+        "Week-ends de match : les supporters de l'AJ Auxerre",
+        "De mai à septembre : le vélo et les bateaux sur le canal du Nivernais"
+      ],
+      "menage": [
+        "<strong>Cyclistes et plaisanciers :</strong> vélos, sacoches et linge mouillé : prévoyez un coin et un étendoir.",
+        "<strong>Soirs de concert :</strong> l'été, on rentre tard. Un départ à 11 h évite les tensions.",
+        "<strong>Vieilles maisons :</strong> poutres et tomettes demandent un passage plus long que le carrelage."
+      ],
+      "photo": [
+        "<strong>Les quais et l'abbaye :</strong> la vue depuis le pont, en fin de journée, est la plus belle de la ville.",
+        "<strong>Les pans de bois :</strong> une photo large, puis un détail de poutre.",
+        "<strong>Vignes de Chablis :</strong> une image d'ambiance suggère une nuit de plus."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme de l'Auxerrois : Fleurs de Vigne 2026",
+          "url": "https://www.ot-auxerre.fr/app/uploads/auxerrois/2026/04/CP-fleurs-de-vigne-2026.pdf"
+        },
+        {
+          "label": "Festivals en France : Garçon, la note !",
+          "url": "https://www.festivalenfrance.com/festival/garcon-la-note-auxerre"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Auxerre (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/auxerre/supply"}]},
+  },
+
+  'villeneuve-loubet': {
+    ...ville({
+      "ville": "Villeneuve-Loubet",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage</strong>, d'après la fiche 2025 de l'office de tourisme. La même fiche la demande aussi pour une résidence principale louée plus de 90 jours par an. Les sources ne sont pas d'accord sur le numéro d'enregistrement : l'office de tourisme le demande, le portail de la commune dit qu'il ne s'applique pas encore. Posez la question à la mairie avant de publier votre annonce.",
+      "faqPlafond": "D'après la fiche 2025 de l'office de tourisme de Villeneuve-Loubet, une résidence principale louée <strong>plus de 90 jours par an</strong> doit obtenir une autorisation de changement d'usage. Vérifiez cette limite auprès de la mairie avant de fixer votre calendrier.",
+      "pics": [
+        "Mi-juillet : la Fête de la Marina (du 17 au 19 juillet en 2026)",
+        "Fin juillet : les Soirées gourmandes et musicales au village (les 24 et 25 juillet en 2026)",
+        "Fin janvier : la Journée de la truffe (le 24 janvier en 2027)",
+        "En semaine : les déplacements vers Sophia Antipolis et Nice"
+      ],
+      "menage": [
+        "<strong>Grandes résidences :</strong> badges, étages et longs couloirs : donnez à l'équipe un plan et un jeu de clés complet.",
+        "<strong>Balcons de bord de mer :</strong> sel et vent marin : baies et garde-corps à reprendre chaque semaine l'été.",
+        "<strong>Galets et maillots :</strong> peu de sable ici, mais du linge mouillé : un étendoir évite les serviettes sur les chaises."
+      ],
+      "photo": [
+        "<strong>Le balcon et la mer :</strong> la première image, sans hésiter, si l'on voit l'eau.",
+        "<strong>Piscine de la résidence :</strong> montrez-la avec ses horaires en légende, pour éviter les déceptions.",
+        "<strong>Le temps jusqu'à Nice :</strong> train ou voiture : écrivez-le, beaucoup de voyageurs visitent toute la côte."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Villeneuve-Loubet : la réglementation d'un meublé, 2025",
+          "url": "https://www.villeneuve-tourisme.com/fileadmin/user_upload/pdf_png/R%C3%A9glementation_d_un_Meubl%C3%A9_de_Tourisme_2025.pdf"
+        },
+        {
+          "label": "Commune de Villeneuve-Loubet : portail de déclaration",
+          "url": "https://villeneuveloubet.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence-Alpes-Côte d'Azur Tourisme : la Fête de la Marina",
+          "url": "https://provence-alpes-cotedazur.com/que-faire/sortir/toutes-les-sorties/fete-de-la-marina-villeneuve-loubet-fr-6467600/"
+        },
+        {
+          "label": "Côte d'Azur France : les Soirées gourmandes et musicales",
+          "url": "https://cotedazurfrance.fr/offres/soirees-gourmandes-musicales-villeneuve-loubet-fr-3681149/"
+        },
+        {
+          "label": "Côte d'Azur France : la Journée de la truffe",
+          "url": "https://cotedazurfrance.fr/offres/journee-de-la-truffe-2021-villeneuve-loubet-fr-2988306/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Villeneuve-Loubet (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/villeneuve-loubet/revenue"}]},
+  },
+
+  belfort: {
+    ...ville({
+      "ville": "Belfort",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le Grand Belfort demande le formulaire Cerfa, à déposer dans la mairie du logement. Je n'ai pas trouvé de règle propre à Belfort sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Début juillet : les Eurockéennes (du 2 au 5 juillet en 2027)",
+        "Mi-mai : le FIMU, festival de musique universitaire (annoncé du 13 au 16 mai en 2027)",
+        "En semaine, toute l'année : les missions dans l'industrie et l'énergie",
+        "Juillet et août : la citadelle et le Ballon d'Alsace"
+      ],
+      "menage": [
+        "<strong>Clients de semaine :</strong> ils reviennent souvent. La régularité du ménage compte plus que la décoration.",
+        "<strong>Semaine des Eurockéennes :</strong> boue, tentes et retours tardifs : prévoyez un passage plus long le lundi.",
+        "<strong>Prix bas, ménage court :</strong> visez des séjours de trois nuits ou plus pour amortir chaque passage."
+      ],
+      "photo": [
+        "<strong>Bureau et wifi :</strong> montrez-les en deuxième image, juste après le salon.",
+        "<strong>Le Lion ou la citadelle :</strong> une photo d'ambiance situe la ville en un coup d'œil.",
+        "<strong>Une cuisine complète :</strong> en mission, on cuisine le soir : ouvrez un placard sur la photo."
+      ],
+      "sources": [
+        {
+          "label": "Grand Belfort : créer un hébergement touristique",
+          "url": "https://grandbelfort.fr/tourisme-patrimoine/hebergements-touristiques.html"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : les dates des Eurockéennes 2027",
+          "url": "https://www.sortiraparis.com/lt/isvyka-is-paryziaus/siaures-rytai/articles/50509-eurockeennes-de-belfort-stai-2027-metu-festivalio-datos"
+        },
+        {
+          "label": "FestApp : les festivals de l'été 2027",
+          "url": "https://festapp.io/fr/blog/festivals-ete-2027-dates-confirmees"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Belfort (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta"}]},
+  },
+
+  valenciennes: {
+    ...ville({
+      "ville": "Valenciennes",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Valenciennes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "En semaine, toute l'année : les missions dans le ferroviaire et l'automobile",
+        "De fin novembre à Noël : le marché de Noël, place d'Armes",
+        "Rentrée et examens : les étudiants et leurs familles",
+        "Printemps et été : les week-ends entre Lille et la Belgique"
+      ],
+      "menage": [
+        "<strong>Séjours longs :</strong> plus de la moitié des annonces demandent 30 nuits ou plus. Proposez un passage chaque semaine ou tous les quinze jours.",
+        "<strong>États des lieux :</strong> après un mois, faites des photos avant et après le ménage.",
+        "<strong>Immeubles de brique :</strong> escaliers raides et caves humides : signalez-les à l'équipe."
+      ],
+      "photo": [
+        "<strong>Un vrai chez-soi :</strong> rangements, machine à laver, table : c'est ce que regarde un locataire au mois.",
+        "<strong>Lumière du Nord :</strong> ouvrez les rideaux, allumez les lampes, et évitez les jours de pluie.",
+        "<strong>Le tram :</strong> donnez le temps à pied jusqu'à l'arrêt, en légende."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : le marché de Noël de Valenciennes",
+          "url": "https://www.festivalenfrance.com/festival/marche-de-noel-de-valenciennes"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Valenciennes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/valenciennes/overview"}]},
+  },
+
+  orange: {
+    ...ville({
+      "ville": "Orange",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Orange sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De juin à juillet : les Chorégies, au Théâtre antique (dates de 2027 à confirmer)",
+        "Juillet et août : piscines, lavande et festival d'Avignon tout près",
+        "Septembre : les vendanges et une chaleur plus douce",
+        "Toute l'année : les étapes sur la route du Sud"
+      ],
+      "menage": [
+        "<strong>Mas avec piscine :</strong> bassin, terrasse et salon d'été demandent leur propre créneau.",
+        "<strong>Soirs d'opéra :</strong> on rentre après minuit. Évitez les départs à 10 h pendant les Chorégies.",
+        "<strong>Poussière et mistral :</strong> terrasses et rebords à balayer avant chaque arrivée."
+      ],
+      "photo": [
+        "<strong>La piscine à l'ombre :</strong> tôt le matin, sans reflet dur sur l'eau.",
+        "<strong>Pierre et platanes :</strong> une table dehors, sous les arbres : c'est la Provence que l'on vient chercher.",
+        "<strong>Le théâtre à pied :</strong> si c'est vrai, écrivez-le en première légende."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "France.fr : les festivals de musique de l'été",
+          "url": "https://www.france.fr/fr/actualite/liste/festivals-musique-ete"
+        },
+        {
+          "label": "Festivals en France : les Chorégies d'Orange",
+          "url": "https://www.festivalenfrance.com/festival/choregies-dorange"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Orange (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/orange/overview"}]},
+  },
+
+  'chalons-en-champagne': {
+    ...ville({
+      "ville": "Châlons-en-Champagne",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Une liste publiée en 2024 cite Châlons parmi les villes qui délivrent un numéro d'enregistrement : vérifiez-le en même temps. Je n'ai pas trouvé de règle propre à Châlons sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Fin août et début septembre : la Foire de Châlons et ses concerts (du 28 août au 7 septembre en 2026)",
+        "Début juin : le festival Furies, cirque et arts de la rue (du 2 au 6 juin en 2026)",
+        "Septembre : les vendanges de Champagne",
+        "En semaine : les administrations, les écoles et les entreprises"
+      ],
+      "menage": [
+        "<strong>Onze jours de Foire :</strong> tout est plein, y compris les équipes de ménage. Réservez avant l'été.",
+        "<strong>Vendangeurs :</strong> chaussures terreuses et douches longues : prévoyez du linge et un tapis solide.",
+        "<strong>Longs séjours :</strong> beaucoup d'annonces se louent au mois. Un passage régulier garde le logement propre."
+      ],
+      "photo": [
+        "<strong>Le canal et les pans de bois :</strong> la ville surprend : une image d'ambiance le montre tout de suite.",
+        "<strong>Calme et espace :</strong> photographiez large, depuis la porte de chaque pièce.",
+        "<strong>Une étape champagne :</strong> deux coupes sur une table, sans marque, suffisent à donner le ton."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme de Châlons : la Foire en Scène",
+          "url": "https://www.chalons-tourisme.com/agenda/festival-foire-en-scene-fmacha051v501cml"
+        },
+        {
+          "label": "Festivals en France : le festival Furies",
+          "url": "https://festivalenfrance.com/festival/festival-furies"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Châlons-en-Champagne (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/grand-est/chalons-en-champagne/overview"}]},
+  },
+
+  'charleville-mezieres': {
+    ...ville({
+      "ville": "Charleville-Mézières",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Charleville-Mézières sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Août : le Cabaret Vert (du 19 au 22 août en 2027)",
+        "Septembre 2027 : le Festival mondial des théâtres de marionnettes (du 17 au 26 septembre)",
+        "De mai à septembre : la Meuse à vélo et les Ardennes",
+        "En semaine : les missions et les déplacements professionnels"
+      ],
+      "menage": [
+        "<strong>Deux festivals en un mois :</strong> entre mi-août et fin septembre 2027, bloquez votre équipe pour toute la période.",
+        "<strong>Cyclistes de la Meuse :</strong> un local pour les vélos et un chiffon à disposition évitent les traces dans l'entrée.",
+        "<strong>Le reste de l'année :</strong> moins d'une nuit sur deux est louée. Payez au passage, pas au forfait."
+      ],
+      "photo": [
+        "<strong>La place Ducale :</strong> si vous y êtes, c'est votre première image. Sinon, écrivez le temps à pied.",
+        "<strong>Couchages en nombre :</strong> les festivaliers viennent en groupe : montrez chaque lit, ouvert et fait.",
+        "<strong>Une touche de théâtre :</strong> une marionnette ou une affiche au mur suffit à raconter la ville."
+      ],
+      "sources": [
+        {
+          "label": "Ardennes Tourisme : créer un meublé de tourisme",
+          "url": "https://www.ardennes.com/app/uploads/2022/06/les-meubles-de-tourisme.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festival mondial des théâtres de marionnettes : l'édition 2027",
+          "url": "https://marionnette.com/?p=13140"
+        },
+        {
+          "label": "Sortir à Paris : le Cabaret Vert 2027",
+          "url": "https://www.sortiraparis.com/en/getaways-from-paris/northeast/articles/50649-cabaret-vert-2027-electric-callboy-lola-young-orelsan-and-mosimann-among-the-latest-lineup-additions"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Charleville-Mézières (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/grand-est/charleville-mezieres/overview"}]},
+  },
+
+  'saint-gervais-les-bains': {
+    ...ville({
+      "ville": "Saint-Gervais-les-Bains",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Une note d'agence immobilière de 2025 classe la commune parmi celles où la déclaration suffit, ce que la mairie doit vous confirmer. Je n'ai pas trouvé de règle propre à Saint-Gervais-les-Bains sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De mi-décembre à début avril : la saison de ski (jusqu'au 4 avril en 2027, selon l'enneigement)",
+        "Mi-février : le Festival d'hiver de la Fondation Gautier Capuçon (annoncé du 16 au 18 février en 2027)",
+        "Mi-juillet : la Montée du Nid d'Aigle (le 17 juillet en 2027)",
+        "De juin à septembre : le Tramway du Mont-Blanc, la randonnée et les thermes"
+      ],
+      "menage": [
+        "<strong>Neige et bois :</strong> parquet et escaliers en bois n'aiment pas les chaussures mouillées : bac et tapis à l'entrée.",
+        "<strong>Curistes :</strong> ils restent plus longtemps. Proposez un ménage au milieu du séjour.",
+        "<strong>Routes d'hiver :</strong> laissez de la marge à l'équipe les samedis de neige, surtout en hauteur."
+      ],
+      "photo": [
+        "<strong>Le Mont-Blanc :</strong> si on le voit, c'est la première photo, tôt le matin.",
+        "<strong>Le chemin jusqu'aux pistes :</strong> à pied, navette ou voiture : écrivez-le clairement.",
+        "<strong>L'été aussi :</strong> ajoutez une image de terrasse ou d'alpage pour remplir juillet."
+      ],
+      "sources": [
+        {
+          "label": "Mont-Blanc Immobilier : les nouveautés sur les meublés de tourisme, 2025",
+          "url": "https://www.mont-blanc-immobilier.fr/medias/cms/wysi/Nouveaut%C3%A9s%20Location%20meubl%C3%A9s%20de%20tourisme.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Savoie Mont Blanc : la Montée du Nid d'Aigle 2027",
+          "url": "https://hautesavoiemontblanc-tourisme.com/offres/la-montee-du-nid-daigle-40e-edition-saint-gervais-les-bains-fr-5869814/"
+        },
+        {
+          "label": "Savoie Mont Blanc : le Festival d'hiver de la Fondation Gautier Capuçon",
+          "url": "https://hautesavoiemontblanc-tourisme.com/offres/festival-dhiver-fondation-gautier-capucon-saint-gervais-les-bains-fr-6157218/"
+        },
+        {
+          "label": "Guide Ski : l'hiver 2026-2027 à Saint-Gervais",
+          "url": "https://guide-ski.fr/stations-de-ski-france/saint-gervais-hiver/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Gervais-les-Bains (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/saint-gervais-les-bains/overview"}]},
+  },
+
+  'mandelieu-la-napoule': {
+    ...ville({
+      "ville": "Mandelieu-la-Napoule",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage dès la première nuit.</strong> D'après la mairie, elle est temporaire et au nom du propriétaire. Un numéro d'enregistrement à 13 caractères est aussi demandé, à afficher dans l'annonce. Vérifiez que votre règlement de copropriété permet la location touristique avant de déposer le dossier.",
+      "pics": [
+        "Mi-février : la Fête du Mimosa (du 10 au 14 février en 2027)",
+        "Mai : le Festival de Cannes, à quelques kilomètres",
+        "Toute l'année : les salons et congrès de Cannes",
+        "Juillet et août : les plages et les ports"
+      ],
+      "menage": [
+        "<strong>Semaines de congrès :</strong> arrivées tardives, départs à l'aube : une boîte à clés est indispensable.",
+        "<strong>Sel et sable :</strong> baies vitrées et balcons à reprendre à chaque passage en bord de mer.",
+        "<strong>Linge de plage :</strong> prévoyez un étendoir et des serviettes à part, sinon les vôtres iront à la mer."
+      ],
+      "photo": [
+        "<strong>Le balcon et le port :</strong> en fin de journée, avec les bateaux : c'est l'image attendue.",
+        "<strong>Un bureau pour les congressistes :</strong> table, prise et wifi visibles : ils réservent des semaines entières.",
+        "<strong>Le temps jusqu'à Cannes :</strong> en train et en voiture, écrit dans la légende."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Mandelieu-la-Napoule : le changement d'usage",
+          "url": "https://www.mandelieu.fr/19367-changement-d-usage.htm"
+        },
+        {
+          "label": "Mairie de Mandelieu-la-Napoule : la déclaration des meublés",
+          "url": "https://www.mandelieu.fr/19370-declaration-des-meubles-de-tourisme.htm"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : la Fête du Mimosa 2027",
+          "url": "https://cotedazurfrance.fr/offres/fete-du-mimosa-2027-le-mimosa-entre-en-jeu-mandelieu-la-napoule-fr-2830647/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Mandelieu-la-Napoule (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/mandelieu-la-napoule/overview"}]},
+  },
+
+  'sanary-sur-mer': {
+    ...ville({
+      "ville": "Sanary-sur-Mer",
+      "usage": "<strong>Changement d'usage et numéro d'enregistrement, tous les deux en vigueur à Sanary.</strong> D'après l'office de tourisme, ils sont obligatoires avant même de demander le classement en étoiles, et la demande se fait sur declaloc.fr. Un diagnostic énergétique est aussi exigé pour un logement nouvellement proposé et soumis à cette autorisation. Vérifiez auprès de la mairie le cas de votre résidence principale.",
+      "pics": [
+        "Début mai : Just'Rosé, le festival des vins (du 8 au 10 mai en 2026)",
+        "Juillet et août : les fêtes du port et les feux d'artifice",
+        "Toute l'année : le marché, qui remplit le centre le mercredi matin",
+        "Septembre : la mer encore chaude et des séjours plus calmes"
+      ],
+      "menage": [
+        "<strong>Le mercredi, jour de marché :</strong> le centre est difficile en voiture. Évitez d'y prévoir un grand ménage le matin.",
+        "<strong>Familles l'été :</strong> sable, jouets et lits d'appoint : comptez une demi-heure de plus.",
+        "<strong>Fermeture d'hiver :</strong> aérez et passez une fois par mois : l'humidité de mer s'installe vite."
+      ],
+      "photo": [
+        "<strong>Les pointus du port :</strong> une photo d'ambiance des barques en bois situe la ville tout de suite.",
+        "<strong>La terrasse à l'ombre :</strong> montrez-la avec la table mise, le matin.",
+        "<strong>Le stationnement :</strong> une place privée en été vaut une vraie photo."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Sanary : dossier de classement 2026, avec les démarches obligatoires",
+          "url": "https://www.sanary-tourisme.com/cote-dazur/uploads/2026/01/2026-DOSSIER-DE-CLASSEMENT-SANARY-TOURISME-WEB.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme de Sanary : Just'Rosé 2026",
+          "url": "https://www.sanary-tourisme.com/en/im-here/agenda/all-events/7648408_justrose-2026"
+        },
+        {
+          "label": "Fréquence Sud : l'été à Sanary",
+          "url": "https://www.frequence-sud.fr/art-62521-l_ete_a_sanary__sanary-sur-mer"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Sanary-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/sanary-sur-mer/overview"}]},
+  },
+
+  amboise: {
+    ...ville({
+      "ville": "Amboise",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Amboise sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De mi-juillet à août : les soirées au Clos Lucé (du 16 au 18 juillet en 2026 pour les Nocturnes théâtrales)",
+        "Fin novembre à début janvier : les Fééries de Noël au Clos Lucé (du 28 novembre 2026 au 3 janvier 2027)",
+        "D'avril à octobre : les châteaux et la Loire à Vélo",
+        "Ponts de printemps : les week-ends en couple"
+      ],
+      "menage": [
+        "<strong>Une ou deux nuits :</strong> on enchaîne les châteaux. Votre prix doit couvrir un ménage à chaque départ.",
+        "<strong>Cyclistes :</strong> un abri fermé et un chiffon pour les vélos évitent les traces dans l'entrée.",
+        "<strong>Tuffeau et maisons troglodytes :</strong> la pierre claire marque et garde l'humidité : aérez, et pas de produit acide."
+      ],
+      "photo": [
+        "<strong>La vue sur le château ou la Loire :</strong> en fin de journée, depuis la fenêtre si possible.",
+        "<strong>La pierre :</strong> une lumière de côté fait ressortir le tuffeau.",
+        "<strong>Le garage à vélos :</strong> une photo simple, mais elle décide beaucoup de réservations."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Amboise : règlement de la taxe de séjour",
+          "url": "https://www.ville-amboise.fr/fileadmin/www.ville-amboise.fr/MEDIA/Mairie/Reglement_de_la_taxe_de_sejour.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Touraine Val de Loire : les Fééries de Noël à Amboise",
+          "url": "https://www.tourainevaldeloire.com/en/agenda/all-the-diary/feeries-de-noel-amboise-en-5258966/"
+        },
+        {
+          "label": "Touraine Val de Loire : les Nocturnes théâtrales",
+          "url": "https://www.tourainevaldeloire.com/en/agenda/all-the-diary/nocturnes-theatrales-amboise-en-5460573"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Amboise (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/amboise/overview"}]},
+  },
+
+  'la-clusaz': {
+    ...ville({
+      "ville": "La Clusaz",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La mairie demande de déclarer chaque meublé sur declaloc.fr. D'après sa lettre aux hébergeurs de 2025, le récépissé sert de numéro d'enregistrement. Je n'ai pas trouvé de règle propre à La Clusaz sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De mi-décembre à fin avril : la saison de ski (du 12 décembre 2026 au 25 avril 2027 pour le secteur le plus tardif)",
+        "Fin janvier : la Nocturne des Fondus aux Confins (le 29 janvier en 2027)",
+        "Mi-avril : le Défi Foly, sur le lac des Confins (le 18 avril en 2027)",
+        "Juillet et août : randonnée, vélo et fraîcheur d'altitude"
+      ],
+      "menage": [
+        "<strong>Grands chalets :</strong> plusieurs salles de bains et beaucoup de lits : prévoyez deux personnes, pas une seule plus longtemps.",
+        "<strong>Cuir, bois et peaux :</strong> donnez à l'équipe la liste des produits autorisés, matière par matière.",
+        "<strong>Spa et sauna :</strong> contrôle de l'eau et nettoyage à noter à chaque départ."
+      ],
+      "photo": [
+        "<strong>Le chalet sous la neige :</strong> à la tombée du jour, lumières allumées : c'est l'image qui justifie le prix.",
+        "<strong>La grande table :</strong> on vient en groupe. Montrez-la dressée pour le bon nombre.",
+        "<strong>Une série d'été :</strong> refaites la terrasse et la vue en juillet, sans neige."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de La Clusaz : la taxe de séjour et la déclaration des meublés",
+          "url": "https://www.laclusaz.org/taxe-de-sejour-meubles/"
+        },
+        {
+          "label": "Mairie de La Clusaz : lettre d'information aux hébergeurs, 2025",
+          "url": "https://www.laclusaz.org/wp-content/uploads/2025/05/Lettre-dinformation-aux-hebergeurs.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "La Clusaz : l'ouverture du domaine skiable",
+          "url": "https://www.laclusaz.com/ski/ski-alpin/ouverture-domaine-skiable/"
+        },
+        {
+          "label": "Savoie Mont Blanc : la Nocturne des Fondus 2027",
+          "url": "https://hautesavoiemontblanc-tourisme.com/en/offers/la-nocturne-des-fondus-la-clusaz-en-6803226/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Clusaz (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/la-clusaz/overview"}]},
+  },
+
+  'les-gets': {
+    ...ville({
+      "ville": "Les Gets",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Les Gets sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De mi-décembre à mi-avril : la saison de ski (du 12 décembre 2026 au 11 avril 2027)",
+        "Mi-juin : une manche de la Coupe du monde de VTT (annoncée du 18 au 20 juin en 2027)",
+        "Fin août : les épreuves de VTT des Championnats du monde de cyclisme (annoncées du 26 au 28 août en 2027)",
+        "Juillet et août : le Bike Park et le lac"
+      ],
+      "menage": [
+        "<strong>VTT et boue :</strong> un point d'eau dehors et un local fermé protègent tout le logement.",
+        "<strong>Fin août 2027 :</strong> les Championnats du monde vont remplir la vallée. Réservez l'équipe dès maintenant.",
+        "<strong>Samedis d'hiver :</strong> tout le monde change le même jour. Un départ à 10 h laisse le temps de bien faire."
+      ],
+      "photo": [
+        "<strong>Le local à skis et à vélos :</strong> montrez-le ouvert et rangé : il sert aux deux saisons.",
+        "<strong>Le chalet depuis dehors :</strong> avec les géraniums l'été ou la neige l'hiver.",
+        "<strong>Les chambres des enfants :</strong> la clientèle est familiale : lits superposés et barrières bien visibles."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Les Gets : les Championnats du monde de cyclisme 2027",
+          "url": "https://www.lesgets.com/en/?p=63331"
+        },
+        {
+          "label": "Vojo : le calendrier de la Coupe du monde de VTT 2027",
+          "url": "https://www.vojomag.com/news/coupe-du-monde-vtt-2027-le-calendrier-xc-et-dh-devoile/"
+        },
+        {
+          "label": "Les Gets : les dates d'ouverture de l'hiver",
+          "url": "https://pass.lesgets.com/en/la-station/ouvertures-horaires-hiver"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Les Gets (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/les-gets/overview"}]},
+  },
+
+  serris: {
+    ...ville({
+      "ville": "Serris",
+      "usage": "<strong>Tout logement qui n'est pas votre résidence principale : autorisation de changement d'usage.</strong> D'après Val d'Europe Agglomération, elle dure un an, se renouvelle, et se limite à un meublé par personne et par commune pour un particulier. Pour une société, la règle change selon la zone, avec une compensation dans certains secteurs. La demande se fait sur declaloc.fr.",
+      "faqPlafond": "À Serris, une résidence principale peut être louée <strong>120 nuitées par an</strong> sans autorisation de changement d'usage, d'après Val d'Europe Agglomération. Au-delà, elle devient nécessaire.",
+      "pics": [
+        "Toute l'année : Disneyland Paris, avec des pointes à chaque vacances scolaires",
+        "Avril : les 35 ans du parc (le 12 avril en 2027)",
+        "Octobre : Halloween au parc",
+        "De mi-novembre à début janvier : la saison de Noël"
+      ],
+      "menage": [
+        "<strong>Rotations très serrées :</strong> sept nuits sur dix sont louées. Une équipe avec un remplaçant n'est pas un luxe.",
+        "<strong>Retours après le feu d'artifice :</strong> on rentre tard et on repart tôt : arrivée autonome et consignes courtes.",
+        "<strong>Familles nombreuses :</strong> lit bébé, chaise haute et draps d'appoint à vérifier à chaque passage."
+      ],
+      "photo": [
+        "<strong>Les couchages :</strong> une photo par lit, avec le nombre en légende : c'est le premier tri des familles.",
+        "<strong>Le trajet jusqu'au parc :</strong> en bus, à pied ou en RER, avec le temps réel.",
+        "<strong>Un décor sobre :</strong> évitez les personnages Disney sur vos images : ils sont protégés."
+      ],
+      "sources": [
+        {
+          "label": "Val d'Europe Agglomération : la réglementation des meublés de tourisme",
+          "url": "https://www.valdeuropeagglo.fr/reglementation-des-meubles-de-tourisme-a-val-deurope/"
+        },
+        {
+          "label": "Val d'Europe Agglomération : la foire aux questions",
+          "url": "https://www.valdeuropeagglo.fr/foire-aux-questions-2/"
+        },
+        {
+          "label": "Ville de Serris : les meublés de tourisme",
+          "url": "https://www.serris.fr/actualites-109/meubles-de-tourisme-2571.html?cHash=9a72be24aa3f7c36c5e552a22364f31b"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : Disneyland Paris en 2026, saisons et nouveautés",
+          "url": "https://www.sortiraparis.com/arts-culture/balades/articles/218661-covid-disneyland-paris-rouvre-ses-portes-mi-juin"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Serris (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/serris/overview"}]},
+  },
+
+  'saint-denis': {
+    ...ville({
+      "ville": "Saint-Denis",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage.</strong> D'après Actu-Juridique, elle s'applique dans toutes les communes de Seine-Saint-Denis, et une compensation peut être exigée. La ville traite ces demandes avec ses démarches d'urbanisme. Je n'ai pas trouvé son règlement détaillé : demandez-le avant d'acheter ou de publier.",
+      "pics": [
+        "Avril et mai : les grands concerts du Stade de France (U2 les 5, 8 et 9 mai en 2027)",
+        "Février et mars : les matchs de rugby du XV de France",
+        "Toute l'année : la basilique et les séjours à Paris",
+        "En semaine : les salons et les entreprises de La Plaine"
+      ],
+      "menage": [
+        "<strong>Soirs de concert :</strong> arrivée l'après-midi, retour à minuit : arrivée autonome et consigne de calme affichée.",
+        "<strong>Une seule nuit :</strong> fixez un prix qui couvre le ménage complet les soirs de stade.",
+        "<strong>Immeubles habités :</strong> rappelez les horaires de bruit : les voisins sont votre premier risque."
+      ],
+      "photo": [
+        "<strong>Le plan du métro :</strong> une image simple avec le temps jusqu'au stade et jusqu'au centre de Paris.",
+        "<strong>Une entrée rassurante :</strong> porte, hall et éclairage : montrez-les, beaucoup de voyageurs se posent la question.",
+        "<strong>Un lit soigné :</strong> après un concert, c'est lui qu'on attend."
+      ],
+      "sources": [
+        {
+          "label": "Actu-Juridique : la location saisonnière en Seine-Saint-Denis",
+          "url": "https://www.actu-juridique.fr/civil/marche-et-reglementation-de-la-location-saisonniere-en-seine-saint-denis-etat-des-lieux/"
+        },
+        {
+          "label": "Ville de Saint-Denis : les démarches d'urbanisme",
+          "url": "https://ville-saint-denis.fr/demarches-durbanisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Infoconcert : les concerts au Stade de France",
+          "url": "https://www.infoconcert.com/salle/stade-de-france-8531/concerts"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Denis (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france"}]},
+  },
+
+  'l-ile-d-yeu': {
+    ...ville({
+      "ville": "L'Île-d'Yeu",
+      "usage": "<strong>Résidence secondaire : autorisation obligatoire, avec un quota.</strong> D'après la mairie, depuis le 1er janvier 2026, un seul meublé est permis par foyer fiscal, l'autorisation dure 3 ans et ne se transmet pas. Le total est limité à 13 % des logements de l'île, avec une liste d'attente. Un diagnostic énergétique classé de A à E est exigé. Un numéro d'enregistrement est aussi demandé.",
+      "faqPlafond": "À l'Île-d'Yeu, une résidence principale louée <strong>120 jours par an ou moins</strong> n'a pas besoin de l'autorisation, d'après la mairie. Au-delà, elle suit les mêmes règles qu'un meublé.",
+      "pics": [
+        "Début août : le festival Viens dans mon Île (les 3, 5 et 7 août en 2026)",
+        "Mi-juin : le Trail de l'Île d'Yeu (annoncé les 19 et 20 juin en 2027)",
+        "Juillet et août : les semaines en famille, réservées très tôt",
+        "Mai et septembre : le vélo et la côte sauvage au calme"
+      ],
+      "menage": [
+        "<strong>Tout dépend du bateau :</strong> calez les horaires d'arrivée et de départ sur les traversées, pas sur 11 h et 16 h.",
+        "<strong>Le linge :</strong> prévoyez un jeu d'avance sur l'île : un retard de livraison peut coûter un séjour.",
+        "<strong>Sable et vélos :</strong> une douche dehors et un rangement pour les vélos font gagner du temps à chaque passage."
+      ],
+      "photo": [
+        "<strong>Les murs blancs et les volets :</strong> la façade en plein soleil dit tout de suite où l'on est.",
+        "<strong>Les vélos :</strong> montrez-les s'ils sont fournis : sur l'île, c'est un vrai argument.",
+        "<strong>La distance au port :</strong> en minutes à pied et à vélo, car on arrive sans voiture."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de l'Île d'Yeu : les locations touristiques",
+          "url": "https://mairie.ile-yeu.fr/locations-touristiques/"
+        },
+        {
+          "label": "Mairie de l'Île d'Yeu : foire aux questions sur le changement d'usage",
+          "url": "https://mairie.ile-yeu.fr/wp-content/uploads/2025/03/FAQ_Changement-dusage.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Viens dans mon Île",
+          "url": "https://www.festivalenfrance.com/festival/viens-dans-mon-ile"
+        },
+        {
+          "label": "Miles Republic : le Trail de l'Île d'Yeu",
+          "url": "https://fr.milesrepublic.com/event/trail-de-lile-dyeu-1705"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, L'Île-d'Yeu (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire"}]},
+  },
+
+  'le-lavandou': {
+    ...ville({
+      "ville": "Le Lavandou",
+      "usage": "<strong>Résidence secondaire : demande de changement d'usage à faire à la mairie</strong>, d'après le portail de la commune. La déclaration en ligne sur declaloc.fr donne aussi un numéro. Le numéro national d'enregistrement n'était pas encore en service : vérifiez auprès de la mairie lequel afficher dans l'annonce.",
+      "pics": [
+        "Mi-mars : le Corso fleuri (le 14 mars en 2027)",
+        "Juillet et août : les plages et les bateaux vers les îles d'Hyères",
+        "Mai, juin et septembre : les couples et les marcheurs du littoral",
+        "Ponts de printemps : les premiers week-ends de plage"
+      ],
+      "menage": [
+        "<strong>Sable à chaque départ :</strong> douche, siphons et canapé d'abord : c'est là qu'il se cache.",
+        "<strong>Le samedi d'été :</strong> la route du bord de mer est saturée. Faites partir l'équipe avant 10 h.",
+        "<strong>Terrasses et barbecues :</strong> ajoutez-les à la liste de contrôle, ils sont souvent oubliés."
+      ],
+      "photo": [
+        "<strong>La plage la plus proche :</strong> donnez son nom et le temps à pied : il y en a douze, le voyageur compare.",
+        "<strong>La terrasse avant midi :</strong> la lumière est douce et la mer bien bleue.",
+        "<strong>La place de parking :</strong> une vraie photo : en août, elle vaut une chambre de plus."
+      ],
+      "sources": [
+        {
+          "label": "Commune du Lavandou : déclarer un meublé de tourisme",
+          "url": "https://lelavandou.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ville du Lavandou : la taxe de séjour",
+          "url": "https://le-lavandou.fr/taxes-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme du Lavandou : le Corso fleuri",
+          "url": "https://www.ot-lelavandou.fr/agenda-fetes-animations-lelavandou/corso-fleuri/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Le Lavandou (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/le-lavandou/overview"}]},
+  },
+
+  'la-grande-motte': {
+    ...ville({
+      "ville": "La Grande-Motte",
+      "usage": "<strong>Déclaration en mairie obligatoire, y compris pour une résidence principale</strong>, d'après le portail de la commune, à faire sur Déclaloc. Le même portail conseille de contacter la mairie pour savoir comment demander un changement d'usage. Il indique aussi que le numéro national d'enregistrement ne s'applique pas encore : revérifiez avant de publier.",
+      "pics": [
+        "Fin avril : le Salon international du multicoque (du 21 au 25 avril en 2027)",
+        "14 juillet et 15 août : les feux d'artifice en musique (dates de 2026)",
+        "Juillet et août : la plage et le port",
+        "Toute l'année : les week-ends de Montpellier et de Nîmes"
+      ],
+      "menage": [
+        "<strong>Studios cabine :</strong> peu de surface, beaucoup de couchages : le linge prend plus de temps que le sol.",
+        "<strong>Grandes copropriétés :</strong> badge, étage, local à vélos : donnez un plan d'accès à l'équipe.",
+        "<strong>Vent et sable :</strong> la loggia se remplit vite. Balayez-la avant l'intérieur."
+      ],
+      "photo": [
+        "<strong>L'architecture :</strong> une façade de pyramide sous un ciel bleu : l'image que personne d'autre n'a.",
+        "<strong>Le coin cabine :</strong> montrez comment on y dort, sinon les questions arrivent.",
+        "<strong>La loggia :</strong> table mise et vue, le matin ou en fin de journée."
+      ],
+      "sources": [
+        {
+          "label": "Commune de La Grande-Motte : déclarer un meublé de tourisme",
+          "url": "https://lagrandemotte.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Office de tourisme : la taxe de séjour",
+          "url": "https://www.lagrandemotte.com/taxe-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Figaro Nautisme : le Salon du multicoque et ses dates 2027",
+          "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-bateaux/2026-07-16/90521-international-multihull-show-2026-une-edition-record-qui-change-dechelle"
+        },
+        {
+          "label": "Festivals en France : les feux d'artifice de La Grande-Motte",
+          "url": "https://www.festivalenfrance.com/en/festival/les-nuits-dor-de-la-grande-motte"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Grande-Motte (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/la-grande-motte/overview"}]},
+  },
+
+  'canet-en-roussillon': {
+    ...ville({
+      "ville": "Canet-en-Roussillon",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Canet-en-Roussillon sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De fin juillet à mi-août : le festival Sun & Sea (du 28 juillet au 12 août en 2026)",
+        "Mi-août : la fête de la mer et des pêcheurs",
+        "31 décembre : la soirée et le feu d'artifice du Nouvel An",
+        "De mai à septembre : la plage et l'étang"
+      ],
+      "menage": [
+        "<strong>Tramontane :</strong> le vent pousse le sable sous les portes. Un bas de porte neuf évite une heure de ménage.",
+        "<strong>Trois mille annonces :</strong> la propreté fait la note, et la note fait la différence.",
+        "<strong>Fin de saison :</strong> prévoyez un grand passage en octobre, avec matelas et climatisation."
+      ],
+      "photo": [
+        "<strong>La mer ou le Canigou :</strong> si vous voyez l'un des deux, c'est la première photo.",
+        "<strong>La climatisation :</strong> une image et un mot en légende : l'été, elle est cherchée.",
+        "<strong>Le port le soir :</strong> une photo d'ambiance rassure ceux qui veulent sortir à pied."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Unidivers : la fête de la mer et des pêcheurs",
+          "url": "https://unidivers.fr/event/fete-de-la-mer-des-pecheurs-et-feu-dartifice-canet-en-roussillon-pyrenees-orientales-2026-08-14/"
+        },
+        {
+          "label": "Pyrénées-Orientales Tourisme : la soirée du 31 décembre",
+          "url": "https://www.tourisme-pyreneesorientales.com/agenda/soiree-du-31-decembre-grand-feu-dartifice-canet-en-roussillon-fr-6631893/"
+        },
+        {
+          "label": "Fest : l'agenda de Canet-en-Roussillon",
+          "url": "https://www.fest.fr/agenda/pyrenees-orientales/canet-en-roussillon/fetes-animations-et-soirees?ordre=date"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Canet-en-Roussillon (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/canet-en-roussillon/overview"}]},
+  },
+
+  cauterets: {
+    ...ville({
+      "ville": "Cauterets",
+      "usage": "<strong>Numéro d'enregistrement obligatoire pour toutes les locations touristiques.</strong> C'est une décision du conseil municipal, d'après le guide des propriétaires 2025 de Cauterets. Il s'obtient en déclarant le logement à la mairie ou sur Déclaloc. Je n'ai pas trouvé de règle claire sur le changement d'usage d'une résidence secondaire : posez la question à la mairie.",
+      "pics": [
+        "De début décembre à mi-avril : la saison de ski (jusqu'au 18 avril en 2027, selon l'enneigement)",
+        "De décembre à mars : le ski de fond au Pont d'Espagne",
+        "Juillet et août : les cascades, les lacs et la randonnée",
+        "Du printemps à l'automne : les cures thermales"
+      ],
+      "menage": [
+        "<strong>Curistes, trois semaines :</strong> proposez un passage chaque semaine, avec le linge : c'est un vrai plus.",
+        "<strong>Chaussures de marche :</strong> un bac et une brosse à l'entrée sauvent le parquet.",
+        "<strong>Immeubles anciens :</strong> escaliers, hauts plafonds, moulures : le temps au mètre carré est plus long."
+      ],
+      "photo": [
+        "<strong>Les façades anciennes :</strong> si votre immeuble en a une, elle mérite la deuxième photo.",
+        "<strong>La vue sur les sommets :</strong> tôt le matin, avant les nuages.",
+        "<strong>Le séchoir à chaussures :</strong> une petite image, qui parle aux skieurs comme aux marcheurs."
+      ],
+      "sources": [
+        {
+          "label": "Cauterets : le guide des propriétaires 2025",
+          "url": "https://cauterets.com/app/uploads/2025/01/Guide-des-propri%C3%A9taires-2025.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Guide Ski : l'hiver 2026-2027 à Cauterets",
+          "url": "https://guide-ski.fr/stations-de-ski-france/cauterets-hiver/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cauterets (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/cauterets/overview"}]},
+  },
+
+  compiegne: {
+    ...ville({
+      "ville": "Compiègne",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Compiègne sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Avril : le départ de Paris-Roubaix (prévu le 11 avril en 2027, la date pourrait changer)",
+        "De fin novembre à début janvier : les fêtes de Noël (du 21 novembre 2026 au 3 janvier 2027)",
+        "Début octobre : le Festival de la broderie (du 8 au 10 octobre en 2027)",
+        "En semaine : l'université de technologie et les entreprises"
+      ],
+      "menage": [
+        "<strong>Étudiants et stagiaires :</strong> des séjours de plusieurs semaines : prévoyez un ménage au milieu.",
+        "<strong>Retour de forêt :</strong> boue l'hiver, aiguilles l'été : un tapis épais et un balai à l'entrée.",
+        "<strong>Veille de Paris-Roubaix :</strong> vélos dans le logement presque sûrs : protégez le sol."
+      ],
+      "photo": [
+        "<strong>Le palais ou l'hôtel de ville :</strong> une image de la ville suffit, en troisième position.",
+        "<strong>Un vrai bureau :</strong> lampe et chaise correcte : c'est ce que regardent les stagiaires.",
+        "<strong>Le garage à vélos :</strong> utile pour la forêt comme pour la course."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "La Gazette France : Noël 2026 à Compiègne",
+          "url": "https://www.lagazettefrance.fr/article/noel-2026-compiegne-propose-des-animations-et-lance-son-marche-d-artisans"
+        },
+        {
+          "label": "Tour Magazin : la date de Paris-Roubaix 2027",
+          "url": "https://www.tour-magazin.de/fr/professionnel-cyclisme/actualites/risque-de-chevauchement-de-dates-paris-roubaix-2027-sera-t-elle-reportee/"
+        },
+        {
+          "label": "Evous : l'agenda de Compiègne",
+          "url": "https://www.evous.fr/oise/compiegne/Que-faire-a-Compiegne-agenda/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Compiègne (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/compiegne/overview"}]},
+  },
+
+  mimizan: {
+    ...ville({
+      "ville": "Mimizan",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Mimizan sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "1er mai : la Fête de la mer à Mimizan-Plage",
+        "Mi-mai : le festival Mimiz'Arts (du 8 au 17 mai en 2026)",
+        "Fin août : les Fêtes de Mimizan (autour du 20 août en 2026)",
+        "Juillet et août : l'océan, le lac et les pistes cyclables"
+      ],
+      "menage": [
+        "<strong>Sable et aiguilles de pin :</strong> balayez dehors avant dedans, sinon tout revient.",
+        "<strong>Matériel de surf :</strong> une douche extérieure et un râtelier protègent la salle de bains.",
+        "<strong>Maisons fermées l'hiver :</strong> aérez une fois par mois : l'humidité s'installe vite près de l'océan."
+      ],
+      "photo": [
+        "<strong>Océan ou lac :</strong> dites lequel est à pied et donnez les minutes.",
+        "<strong>Le jardin sous les pins :</strong> hamac, table, ombre : c'est l'image des vacances ici.",
+        "<strong>Les vélos :</strong> s'ils sont fournis, montrez-les : tout se fait à vélo."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Office de tourisme de Mimizan : la Fête de la mer",
+          "url": "https://www.mimizan-tourisme.com/en/offers/fete-de-la-mer-mimizan-plage-mimizan-en-5410724"
+        },
+        {
+          "label": "Office de tourisme de Mimizan : les Fêtes de Mimizan",
+          "url": "https://www.mimizan-tourisme.com/en/agenda/les-fetes-de-mimizan/"
+        },
+        {
+          "label": "Office de tourisme de Mimizan : Mimiz'Arts 2026",
+          "url": "https://www.mimizan-tourisme.com/en/offers/festival-mimizarts-2026-mimizan-plage-mimizan-en-6299957"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Mimizan (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine"}]},
+  },
+
+  'saint-quay-portrieux': {
+    ...ville({
+      "ville": "Saint-Quay-Portrieux",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Saint-Quay-Portrieux sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Avril : la Fête de la coquille Saint-Jacques, qui change de port chaque année dans la baie",
+        "D'octobre à avril : la saison de pêche à la coquille",
+        "Juillet et août : les plages et la piscine d'eau de mer",
+        "De mai à septembre : le sentier des douaniers et la plaisance"
+      ],
+      "menage": [
+        "<strong>Marées :</strong> on rentre avec du sable mouillé à toute heure : prévoyez seau et tapis dehors.",
+        "<strong>Maisons de famille :</strong> vaisselle et linge dépareillés à compter à chaque départ.",
+        "<strong>Hors saison :</strong> un passage par mois et un chauffage léger évitent les mauvaises odeurs."
+      ],
+      "photo": [
+        "<strong>La mer à marée haute :</strong> regardez l'horaire avant de sortir l'appareil : l'image change tout.",
+        "<strong>Le chemin jusqu'à la plage :</strong> une photo et les minutes à pied.",
+        "<strong>La table de fruits de mer :</strong> une mise en scène simple, qui parle du lieu."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Tourisme Bretagne : la Fête de la coquille Saint-Jacques",
+          "url": "https://www.tourismebretagne.com/selon-mes-envies/culture-et-patrimoine/les-grands-evenements/fete-de-la-coquille-saint-jacques/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Quay-Portrieux (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/brittany/saint-quay-portrieux/overview"}]},
+  },
+
+  lens: {
+    ...ville({
+      "ville": "Lens",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Lens sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "D'août à mai : les matchs du RC Lens au stade Bollaert",
+        "Toute l'année : le Louvre-Lens (exposition Trop mignon ! jusqu'à mi-janvier 2027)",
+        "Printemps et automne : les lieux de mémoire de Vimy et de Lorette",
+        "En semaine : les chantiers et les déplacements professionnels"
+      ],
+      "menage": [
+        "<strong>Lendemain de match :</strong> arrivée le samedi, départ le dimanche : prévoyez une équipe ce jour-là.",
+        "<strong>Groupes d'amis :</strong> canapé-lit et matelas d'appoint à contrôler, avec des draps en plus.",
+        "<strong>Une nuit sur deux louée :</strong> payez au passage. Un forfait mensuel coûterait trop cher ici."
+      ],
+      "photo": [
+        "<strong>Le stade ou le musée à pied :</strong> écrivez les minutes pour les deux.",
+        "<strong>La brique et les terrils :</strong> une photo de la maison ou de la vue raconte la région.",
+        "<strong>Les couchages :</strong> les supporters viennent à plusieurs : une image par lit."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Louvre-Lens : les expositions temporaires",
+          "url": "https://www.louvrelens.fr/en/the-temporary-exhibitions/"
+        },
+        {
+          "label": "La Gazette France : l'exposition sur l'art du bonheur",
+          "url": "https://www.lagazettefrance.fr/evenements/l-art-du-bonheur-s-expose-au-louvre-lens"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Lens (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/lens/overview"}]},
+  },
+
+  'saint-paul-de-vence': {
+    ...ville({
+      "ville": "Saint-Paul-de-Vence",
+      "usage": "<strong>Numéro d'enregistrement obligatoire avant de publier une annonce</strong>, d'après Airbnb, qui cite Saint-Paul-de-Vence parmi les communes concernées. Selon le ministère, cette règle va avec une procédure de changement d'usage. Demandez à la mairie si votre résidence secondaire a besoin de l'autorisation avant de la louer.",
+      "pics": [
+        "De décembre à mi-juin : les expositions de la Fondation Maeght (du 5 décembre 2026 au 13 juin 2027)",
+        "Mai : le Festival de Cannes et le Grand Prix de Monaco, à moins d'une heure",
+        "De juin à septembre : les villas avec piscine",
+        "Toute l'année : les visiteurs des galeries"
+      ],
+      "menage": [
+        "<strong>Villas avec piscine :</strong> ménage, jardin et bassin : trois métiers, un seul planning à tenir.",
+        "<strong>Ruelles sans voiture :</strong> dans le village, le linge se porte à pied. Prévoyez des sacs légers.",
+        "<strong>Clientèle exigeante :</strong> une visite de contrôle avant chaque arrivée se justifie à ce prix."
+      ],
+      "photo": [
+        "<strong>La pierre et la lumière :</strong> le matin, avant les visiteurs, les ruelles sont vides.",
+        "<strong>La piscine et l'horizon :</strong> une vue large, puis une photo au ras de l'eau.",
+        "<strong>Les détails :</strong> linge, céramique, tableau : le voyageur achète un goût, pas une surface."
+      ],
+      "sources": [
+        {
+          "label": "Airbnb : l'enregistrement dans 11 villes de la région",
+          "url": "https://news.airbnb.com/fr/airbnb-met-en-place-lenregistrement-dans-11-villes-de-la-region-paca/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : l'exposition André Malraux à la Fondation Maeght",
+          "url": "https://cotedazurfrance.fr/offres/exposition-andre-malraux-lart-et-lamitie-saint-paul-de-vence-fr-6873950/"
+        },
+        {
+          "label": "Côte d'Azur France : l'exposition Marco Del Re",
+          "url": "https://cotedazurfrance.fr/offres/exposition-marco-del-re-les-fresques-de-la-salle-pleyel-saint-paul-de-vence-fr-6873957/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Paul-de-Vence (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur"}]},
+  },
+
+  chessy: {
+    ...ville({
+      "ville": "Chessy",
+      "usage": "<strong>Tout logement qui n'est pas votre résidence principale : autorisation de changement d'usage.</strong> D'après Val d'Europe Agglomération, elle dure un an, se renouvelle, et se limite à une par demandeur et par commune pour un particulier. Pour une société, une compensation est exigée dans certaines zones. Le numéro d'enregistrement est une démarche séparée, qui ne vaut pas autorisation.",
+      "faqPlafond": "À Chessy, une résidence principale louée <strong>moins de 120 jours par an</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après Val d'Europe Agglomération. Au-delà, elle est requise.",
+      "pics": [
+        "Toute l'année : les deux parcs Disney, avec des pointes aux vacances scolaires",
+        "12 avril : les 35 ans de Disneyland Paris en 2027",
+        "Octobre et décembre : Halloween et Noël aux parcs",
+        "Ponts de mai et week-ends : les familles d'Île-de-France et de Belgique"
+      ],
+      "menage": [
+        "<strong>Arrivées par le TGV :</strong> beaucoup viennent sans voiture, avec des bagages : une arrivée anticipée se vend bien.",
+        "<strong>Départs groupés le dimanche :</strong> plusieurs logements le même jour : réservez deux équipes.",
+        "<strong>Petits oublis :</strong> doudous et chargeurs : une boîte à objets trouvés évite dix messages."
+      ],
+      "photo": [
+        "<strong>Les minutes à pied :</strong> jusqu'à l'entrée des parcs, vérifiées par vous : c'est votre meilleur argument.",
+        "<strong>La cuisine :</strong> les repas au parc coûtent cher. Montrez de quoi préparer un vrai dîner.",
+        "<strong>La chambre des enfants :</strong> gaie, mais sans personnage Disney : ils sont protégés."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Chessy : les meublés de tourisme",
+          "url": "https://www.chessy77.fr/tourisme-et-loisirs/les-meubles-de-tourisme/"
+        },
+        {
+          "label": "Val d'Europe Agglomération : la foire aux questions",
+          "url": "https://www.valdeuropeagglo.fr/foire-aux-questions-2/"
+        },
+        {
+          "label": "Val d'Europe Agglomération : la règle pour les sociétés",
+          "url": "https://www.valdeuropeagglo.fr/je-suis-une-personne-morale-societes/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : Disneyland Paris en 2026, saisons et nouveautés",
+          "url": "https://www.sortiraparis.com/arts-culture/balades/articles/218661-covid-disneyland-paris-rouvre-ses-portes-mi-juin"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Chessy (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/chessy/overview"}]},
+  },
+
+  grimaud: {
+    ...ville({
+      "ville": "Grimaud",
+      "usage": "<strong>Déclaration et changement d'usage se demandent ensemble</strong>, sur la plateforme Déclaloc de la commune. La mairie délivre un numéro de 13 caractères à afficher sur chaque annonce. Une résidence principale louée pour de courts séjours est dispensée d'autorisation, d'après l'office de tourisme.",
+      "pics": [
+        "Début mai : l'Euro Festival Harley-Davidson (du 6 au 9 mai en 2027)",
+        "15 août : le feu d'artifice de Port Grimaud",
+        "Mi-août : la fête du village (du 15 au 17 août en 2026)",
+        "De juin à septembre : le golfe de Saint-Tropez"
+      ],
+      "menage": [
+        "<strong>Maisons sur l'eau :</strong> à Port Grimaud, le sel attaque vitres et poignées : rinçage à chaque passage.",
+        "<strong>Terrasse et ponton :</strong> comptez-les comme une pièce, ils prennent autant de temps.",
+        "<strong>Route du golfe :</strong> en juillet, prévoyez l'équipe à pied d'œuvre avant 9 h."
+      ],
+      "photo": [
+        "<strong>Le canal depuis le séjour :</strong> à Port Grimaud, c'est l'image qui fait réserver.",
+        "<strong>Les ruelles fleuries :</strong> au village, une photo de la rue vaut une longue description.",
+        "<strong>L'amarrage :</strong> si une place de bateau est comprise, montrez-la et donnez sa taille."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Grimaud : enregistrer son meublé",
+          "url": "https://www.grimaud-provence.com/espace-pro/espace-hebergeurs/enregistrer-son-meuble-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : l'Euro Festival Harley-Davidson",
+          "url": "https://cotedazurfrance.fr/offres/euro-festival-harley-davidson-a-grimaud-grimaud-fr-4988255/"
+        },
+        {
+          "label": "Côte d'Azur France : le feu d'artifice du 15 août",
+          "url": "https://cotedazurfrance.fr/offres/feu-dartifice-du-15-aout-a-grimaud-grimaud-fr-3286054/"
+        },
+        {
+          "label": "Côte d'Azur France : la fête du village",
+          "url": "https://cotedazurfrance.fr/offres/la-fete-du-village-de-grimaud-grimaud-fr-2992732/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Grimaud (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/grimaud/overview"}]},
+  },
+
+  'le-grau-du-roi': {
+    ...ville({
+      "ville": "Le Grau-du-Roi",
+      "usage": "<strong>Déclaration à faire en ligne sur declaloc.fr</strong>, d'après la ville, qui attribue alors un numéro au logement. Le portail de la taxe de séjour indique de contacter la mairie pour demander un changement d'usage. Il précisait aussi que le futur numéro national n'était pas encore en service : vérifiez avant de publier.",
+      "pics": [
+        "Fin mars : les Nautiques de Port-Camargue (du 26 au 29 mars en 2027)",
+        "Mi-juin : la fête de la Saint-Pierre et des pêcheurs",
+        "Mi-septembre : la fête votive et ses courses camarguaises (du 11 au 20 septembre en 2026)",
+        "Juillet et août : la plage de l'Espiguette"
+      ],
+      "menage": [
+        "<strong>Sable fin de l'Espiguette :</strong> aspirez aussi les valises et les placards d'entrée, il est partout.",
+        "<strong>Moustiques de Camargue :</strong> vérifiez les moustiquaires à chaque passage : une déchirure, un mauvais avis.",
+        "<strong>Marinas à étages :</strong> escaliers étroits : prévoyez du linge en petits sacs."
+      ],
+      "photo": [
+        "<strong>La terrasse sur la marina :</strong> en fin de journée, quand les bateaux rentrent.",
+        "<strong>Le port de pêche :</strong> une image du canal et des chalutiers donne le ton.",
+        "<strong>Les moustiquaires :</strong> une petite photo : ceux qui connaissent la Camargue comprendront."
+      ],
+      "sources": [
+        {
+          "label": "Commune du Grau-du-Roi : déclarer un meublé de tourisme",
+          "url": "https://legrauduroi.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Ville du Grau-du-Roi : vos démarches",
+          "url": "https://ville-legrauduroi.fr/la-mairie/vos-demarches/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : les Nautiques de Port-Camargue 2027",
+          "url": "https://www.jds.fr/le-grau-du-roi/foires-et-salons/foires/nautiques-de-port-camargue-2027-1507167_A"
+        },
+        {
+          "label": "Objectif Gard : la Saint-Pierre, une fête de tradition",
+          "url": "https://www.objectifgard.com/actualites/grau-du-roi-la-saint-pierre-une-fete-de-tradition-de-mer-et-de-memoire-165498.php"
+        },
+        {
+          "label": "Tourisme Gard : la fête votive",
+          "url": "https://www.tourismegard.com/fr/fiche/fete-et-manifestation/fete-votive-du-grau-du-roi-le-grau-du-roi_TFO6774797"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Le Grau-du-Roi (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/le-grau-du-roi/overview"}]},
+  },
+
+  'bormes-les-mimosas': {
+    ...ville({
+      "ville": "Bormes-les-Mimosas",
+      "usage": "<strong>Changement d'usage : appelez la mairie avant de louer une résidence secondaire.</strong> Le portail de la commune renvoie vers elle, et cite aussi le téléservice Déclaloc. Le numéro national d'enregistrement n'y est pas encore en service : il est annoncé pour le premier trimestre 2027.",
+      "pics": [
+        "Fin février : le corso du mimosa (les 20 et 21 février en 2027)",
+        "Février et mars : la route du mimosa",
+        "De juin à septembre : les plages du cap Bénat et de Cabasson",
+        "Automne : les randonneurs et les amateurs de vin"
+      ],
+      "menage": [
+        "<strong>Pollen de mimosa :</strong> en février, il jaunit terrasses et rebords : un coup de jet avant chaque arrivée.",
+        "<strong>Village en escaliers :</strong> pas d'accès voiture partout. Montrez à l'équipe où se garer.",
+        "<strong>Villas isolées :</strong> une seconde clé chez un voisin évite bien des allers-retours."
+      ],
+      "photo": [
+        "<strong>Le mimosa en fleur :</strong> photographiez-le une fois en février, l'image sert toute l'année.",
+        "<strong>Les îles au loin :</strong> par temps clair après le vent, la vue est à son mieux.",
+        "<strong>L'accès à pied :</strong> montrez les marches : mieux vaut le dire avant."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Bormes-les-Mimosas : déclarer un meublé de tourisme",
+          "url": "https://bormeslesmimosas.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : le corso fleuri de Bormes-les-Mimosas",
+          "url": "https://cotedazurfrance.fr/offres/corso-fleuri-bormes-les-mimosas-fr-4450309/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bormes-les-Mimosas (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/bormes-les-mimosas/overview"}]},
+  },
+
+  'roquebrune-cap-martin': {
+    ...ville({
+      "ville": "Roquebrune-Cap-Martin",
+      "usage": "<strong>Résidence secondaire : demande de changement d'usage à faire à la mairie</strong>, d'après le portail de la commune. Airbnb cite aussi Roquebrune-Cap-Martin parmi les villes où un numéro est exigé avant de publier. Demandez à la mairie les conditions exactes et le diagnostic énergétique à fournir.",
+      "pics": [
+        "Début avril : le Rolex Monte-Carlo Masters (du 3 au 11 avril en 2027)",
+        "Début juin : le Grand Prix de Monaco (du 3 au 6 juin en 2027)",
+        "Février et mars : la saison des citrons à Menton",
+        "De mai à octobre : la plage et le sentier du littoral"
+      ],
+      "menage": [
+        "<strong>Grand Prix et tennis :</strong> trois nuits minimum, puis tout le monde part le même matin.",
+        "<strong>Voyageurs d'affaires :</strong> chemises, fer et cintres : contrôlez-les comme la vaisselle.",
+        "<strong>Immeubles avec gardien :</strong> prévenez-le des passages, l'équipe entrera sans attendre."
+      ],
+      "photo": [
+        "<strong>Monaco à combien de minutes :</strong> en train et à pied par le littoral, écrivez les deux.",
+        "<strong>Le balcon sur la mer :</strong> le matin, le soleil se lève face à la côte italienne.",
+        "<strong>La climatisation et le parking :</strong> deux images simples, deux questions en moins."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Roquebrune-Cap-Martin : se déclarer",
+          "url": "https://roquebrunecapmartin.taxesejour.fr/se-declarer"
+        },
+        {
+          "label": "Airbnb : l'enregistrement dans 11 villes de la région",
+          "url": "https://news.airbnb.com/fr/airbnb-met-en-place-lenregistrement-dans-11-villes-de-la-region-paca/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : le Rolex Monte-Carlo Masters",
+          "url": "https://cotedazurfrance.fr/offres/rolex-monte-carlo-masters-monaco-fr-2979081/"
+        },
+        {
+          "label": "Monte-Carlo SBM : le programme du Grand Prix 2027",
+          "url": "https://www.montecarlosbm.com/en/editorial/schedule-monaco-grand-prix-2027"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Roquebrune-Cap-Martin (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/roquebrune-cap-martin/overview"}]},
+  },
+
+  'la-seyne-sur-mer': {
+    ...ville({
+      "ville": "La Seyne-sur-Mer",
+      "usage": "<strong>Déclaration en mairie obligatoire, à refaire à chaque changement.</strong> La ville rappelle que l'oublier expose à des sanctions. Je n'ai pas trouvé de règle locale sur le changement d'usage : posez la question à la mairie avant de louer une résidence secondaire.",
+      "pics": [
+        "De mi-juillet à fin août : les feux d'artifice du mercredi aux Sablettes (en 2026)",
+        "Fin juillet : la Kermesse Festival au parc de la Navale (du 31 juillet au 2 août en 2026)",
+        "26 août : la fête de la Libération",
+        "Toute l'année : la base navale et les entreprises de la rade"
+      ],
+      "menage": [
+        "<strong>Mercredis d'été :</strong> feu d'artifice le soir, arrivée tardive : laissez un accès autonome bien propre.",
+        "<strong>Locations au mois :</strong> pour les salariés de la rade, un passage toutes les deux semaines suffit.",
+        "<strong>Embruns aux Sablettes :</strong> les vitres côté mer se refont à chaque départ."
+      ],
+      "photo": [
+        "<strong>La plage et les Deux Frères :</strong> ces deux rochers sont l'image du coin.",
+        "<strong>Le bateau pour Toulon :</strong> dites à combien de minutes est l'embarcadère.",
+        "<strong>Le bureau et la place de parking :</strong> pour les séjours de travail, ce sont les deux photos utiles."
+      ],
+      "sources": [
+        {
+          "label": "Ville de La Seyne-sur-Mer : l'économie touristique",
+          "url": "https://www.la-seyne.fr/mairie/economie-emploi/actualite-economique/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Fréquence Sud : les feux d'artifice des Sablettes",
+          "url": "https://www.frequence-sud.fr/art-91613-feux_d_artifice_aux_sablettes_la_seyne-sur-mer"
+        },
+        {
+          "label": "Provence Méditerranée : la Kermesse Festival 2026",
+          "url": "https://www.provencemed.com/en/agenda/la-kermesse-festival-2026/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Seyne-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/la-seyne-sur-mer/overview"}]},
+  },
+
+  'chalon-sur-saone': {
+    ...ville({
+      "ville": "Chalon-sur-Saône",
+      "usage": "<strong>Déclaration en mairie obligatoire, avec le formulaire Cerfa n° 14004.</strong> D'après le guide 2024 de l'office de tourisme, le numéro d'enregistrement n'était pas en place dans le Grand Chalon. Ce guide date : confirmez auprès de la mairie, surtout pour une résidence secondaire.",
+      "pics": [
+        "Fin juillet : le festival Chalon dans la rue (du 22 au 25 juillet en 2027)",
+        "De mai à octobre : la Voie Verte et les caves de la Côte chalonnaise",
+        "Été : les étapes d'une nuit sur la route du Sud",
+        "En semaine : les industries et les chantiers"
+      ],
+      "menage": [
+        "<strong>Étapes d'une nuit :</strong> visez une remise en état en moins d'une heure, avec un kit de linge prêt.",
+        "<strong>Festival de rue :</strong> quatre nuits pleines, des voyageurs qui rentrent tard : prévoyez des doubles de clés.",
+        "<strong>Quais de Saône :</strong> après une crue, contrôlez caves et locaux à vélos."
+      ],
+      "photo": [
+        "<strong>Une ville de photographes :</strong> Niépce est né ici. Des images soignées sont la moindre des choses.",
+        "<strong>Le stationnement :</strong> pour une étape sur l'autoroute, c'est la première photo utile.",
+        "<strong>Le local à vélos :</strong> la Voie Verte part de la région : montrez où les ranger."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Chalon : hébergeurs et réglementation",
+          "url": "https://www.achalon.com/homepage-tourisme/espace-professionnel/hebergeurs-et-reglementation/"
+        },
+        {
+          "label": "Office de tourisme de Chalon : le guide pratique 2024",
+          "url": "https://www.achalon.com/app/uploads/chalon-sur-saone/2024/05/Plaquettes-Taxe-de-sejour-et-Creation-dhebergements-touristiques-2024.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Artcena : Chalon dans la rue 2027",
+          "url": "https://www.artcena.fr/fil-vie-pro/participez-au-off-de-chalon-dans-la-rue-2027"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Chalon-sur-Saône (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/chalon-sur-saone/overview"}]},
+  },
+
+  beauvais: {
+    ...ville({
+      "ville": "Beauvais",
+      "usage": "<strong>Simple déclaration en mairie, avec le formulaire Cerfa n° 14004.</strong> C'est la règle donnée par l'office de tourisme pour l'agglomération du Beauvaisis. Le portail de l'agglomération conseille de contacter la mairie pour le changement d'usage, et indiquait que le numéro d'enregistrement ne s'appliquait pas encore.",
+      "pics": [
+        "Toute l'année : les vols tôt le matin et tard le soir",
+        "Fin juin : les Fêtes Jeanne Hachette (les 27 et 28 juin en 2026)",
+        "Décembre : les Féeries de Noël (du 4 décembre 2026 au 3 janvier 2027)",
+        "En semaine : les entreprises et les écoles"
+      ],
+      "menage": [
+        "<strong>Départs à 4 h du matin :</strong> l'équipe peut passer dès 8 h : vendez l'arrivée anticipée.",
+        "<strong>Nuits uniques :</strong> payez au passage et gardez trois parures par lit.",
+        "<strong>Bagages partout :</strong> murs et plinthes s'abîment vite : un feutre de retouche au placard."
+      ],
+      "photo": [
+        "<strong>L'aéroport en minutes :</strong> en voiture et en bus, écrits dès la deuxième photo.",
+        "<strong>La boîte à clés :</strong> une image claire, car on arrive souvent de nuit.",
+        "<strong>La cathédrale :</strong> une seule photo suffit à donner envie de rester un jour de plus."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Beauvais : classement et déclaration",
+          "url": "https://www.visitbeauvais.fr/espace-pro/valoriser-votre-activite/classement-des-hebergements-touristiques/"
+        },
+        {
+          "label": "Agglomération du Beauvaisis : déclarer un meublé de tourisme",
+          "url": "https://beauvaisis.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : les Fêtes Jeanne Hachette",
+          "url": "https://www.festivalenfrance.com/festival/fetes-jeanne-hachette"
+        },
+        {
+          "label": "Festivals en France : les Féeries de Noël de Beauvais",
+          "url": "https://www.festivalenfrance.com/festival/les-feeries-de-noel-de-beauvais"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Beauvais (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/beauvais/overview"}]},
+  },
+
+  courbevoie: {
+    ...ville({
+      "ville": "Courbevoie",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage, avec compensation.</strong> Sans compensation, elle n'est pas accordée, d'après la ville : il faut transformer en logement un local équivalent dans la commune. Après la déclaration en ligne, un numéro d'enregistrement arrive par e-mail. Les règles ont été révisées en juin 2026 : lisez la page de la ville avant tout projet.",
+      "faqPlafond": "La ville de Courbevoie indiquait une limite de <strong>120 jours par an</strong> pour une résidence principale, sans autorisation de changement d'usage. Cette page date de 2024 et la loi permet désormais de descendre à 90 jours : vérifiez le plafond auprès de la ville.",
+      "pics": [
+        "De février à décembre : les concerts de l'Arena de La Défense (Céline Dion en mai 2027, Olivia Rodrigo les 23 et 24 avril)",
+        "En semaine : les entreprises de La Défense",
+        "Printemps et automne : les salons parisiens",
+        "Été : les visiteurs de Paris qui cherchent plus calme"
+      ],
+      "menage": [
+        "<strong>Départs du vendredi :</strong> les voyageurs d'affaires libèrent tôt : enchaînez avec le week-end.",
+        "<strong>Tours et badges :</strong> ascenseurs, parking, gardien : écrivez la marche à suivre une fois pour toutes.",
+        "<strong>Soirs de concert :</strong> retour vers minuit : une arrivée autonome évite d'attendre."
+      ],
+      "photo": [
+        "<strong>Le bureau et l'écran :</strong> première photo utile pour un séjour de travail.",
+        "<strong>La vue depuis l'étage :</strong> de nuit, les tours éclairées font la différence.",
+        "<strong>Le métro et le tram :</strong> nommez la station et les minutes à pied."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Courbevoie : déclarer son meublé de tourisme",
+          "url": "https://www.ville-courbevoie.fr/1795/declarer-son-meuble-de-tourisme.htm"
+        },
+        {
+          "label": "Ville de Courbevoie : le changement d'usage",
+          "url": "https://www.ville-courbevoie.fr/2470/cadre-de-vie/urbanisme-et-habitat/changement-d-usage.htm"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : les prochains concerts de l'Arena",
+          "url": "https://www.sortiraparis.com/scenes/concert-musique/guides/289864-paris-la-defense-arena-prochains-concerts-a-ne-pas-manquer"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Courbevoie (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/courbevoie/overview"}]},
+  },
+
+  saintes: {
+    ...ville({
+      "ville": "Saintes",
+      "usage": "<strong>Changement d'usage d'une résidence secondaire : à demander à la mairie</strong>, d'après le portail de l'agglomération. La déclaration se fait en ligne et le récépissé arrive aussitôt. Le portail annonçait le numéro national d'enregistrement pour la fin de 2026 : vérifiez s'il s'applique avant de publier.",
+      "pics": [
+        "Mi-juillet : le Festival de Saintes à l'Abbaye aux Dames (du 11 au 18 juillet en 2026)",
+        "De mai à septembre : les croisières et le vélo le long de la Charente",
+        "Juillet et août : les vacanciers qui rayonnent vers Royan et Cognac",
+        "En semaine : l'hôpital et les entreprises"
+      ],
+      "menage": [
+        "<strong>Pierre blanche :</strong> murs et sols tendres : pas de vinaigre ni d'anticalcaire dessus.",
+        "<strong>Vélos de la Flow Vélo :</strong> un point d'eau et un chiffon dehors protègent l'entrée.",
+        "<strong>Semaine du festival :</strong> musiciens et public restent plusieurs nuits : prévoyez du linge au milieu."
+      ],
+      "photo": [
+        "<strong>La pierre au soleil :</strong> façade ou mur intérieur, elle ressort en fin d'après-midi.",
+        "<strong>L'arc de Germanicus à pied :</strong> donnez les minutes, c'est le repère de tous.",
+        "<strong>Le garage à vélos :</strong> les cyclistes le cherchent avant la chambre."
+      ],
+      "sources": [
+        {
+          "label": "Agglomération de Saintes : déclarer un meublé de tourisme",
+          "url": "https://agglosaintes.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : le Festival de Saintes",
+          "url": "https://www.festivalenfrance.com/festival/festival-de-saintes-abbaye-aux-dames"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saintes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/saintes/overview"}]},
+  },
+
+  'saint-gilles-croix-de-vie': {
+    ...ville({
+      "ville": "Saint-Gilles-Croix-de-Vie",
+      "usage": "<strong>Déclaration en mairie pour tout logement qui n'est pas votre résidence principale.</strong> La ville annonçait en avril 2026 un enregistrement en ligne pour tous les loueurs, avec un numéro à afficher. Le calendrier national a été repoussé depuis : vérifiez auprès de la mairie ce qui s'applique. Je n'ai pas trouvé de règle locale sur le changement d'usage.",
+      "pics": [
+        "Mi-mai : le festival Saint Jazz sur Vie (les 14 et 15 mai annoncés en 2027)",
+        "Fin juillet : la Fête de la Sardine (le 26 juillet en 2026)",
+        "Juillet et août : la grande plage et le port",
+        "D'avril à octobre : les cyclistes de la Vélodyssée"
+      ],
+      "menage": [
+        "<strong>Odeur de sardines grillées :</strong> aérez et lavez la hotte et la plancha à chaque départ.",
+        "<strong>Sable de la grande plage :</strong> un tuyau dehors et un tapis épais dedans.",
+        "<strong>Maisons de vacances familiales :</strong> huit personnes, huit serviettes : comptez avant de partir."
+      ],
+      "photo": [
+        "<strong>Le port et les bateaux :</strong> le matin, quand la pêche rentre.",
+        "<strong>La grande table :</strong> les familles viennent nombreuses, montrez que tout le monde y tient.",
+        "<strong>L'abri à vélos :</strong> la Vélodyssée passe ici, c'est un vrai argument."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Saint-Gilles-Croix-de-Vie : le magazine d'avril 2026",
+          "url": "https://www.saintgillescroixdevie.fr/medias/2026/04/Mag-SGXV_N47_BD.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "En Pays de la Loire : le festival Saint Jazz sur Vie",
+          "url": "https://www.enpaysdelaloire.com/fetes-et-manifestations/festival-saint-jazz-sur-vie-conserverie-saint-gilles-croix-de-vie"
+        },
+        {
+          "label": "Festivals en France : la Fête de la Sardine",
+          "url": "https://www.festivalenfrance.com/festival/f-ete-de-la-sardine-saint-gilles-croix-de-vie"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Gilles-Croix-de-Vie (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/saint-gilles-croix-de-vie/overview"}]},
+  },
+
+  'roquebrune-sur-argens': {
+    ...ville({
+      "ville": "Roquebrune-sur-Argens",
+      "usage": "<strong>Déclaration sur Déclaloc, avec un numéro de 13 caractères</strong> à afficher sur l'annonce, d'après l'office de tourisme. La demande de changement d'usage se fait au même endroit, mais le portail de la taxe de séjour conseille d'appeler d'abord la mairie. Faites-le avant de publier.",
+      "pics": [
+        "13 juillet : le feu d'artifice des Issambres (à la plage de San Peire en 2026)",
+        "15 août : bal et feu d'artifice",
+        "Fin juin : la fête de la Saint-Jean au village",
+        "De juin à septembre : les plages des Issambres"
+      ],
+      "menage": [
+        "<strong>Piscine et terrasse :</strong> l'équipe les contrôle à chaque départ, et un pisciniste garde le traitement.",
+        "<strong>Terre rouge :</strong> elle tache les joints et les paillassons. Un tapis dehors, un autre dedans.",
+        "<strong>Grandes villas :</strong> à quatre chambres, comptez deux personnes et un second jeu de linge."
+      ],
+      "photo": [
+        "<strong>Le rocher en fond :</strong> il rougit en fin de journée : c'est le moment pour la terrasse.",
+        "<strong>La distance à la mer :</strong> le village et Les Issambres sont éloignés, écrivez le temps en voiture.",
+        "<strong>La piscine :</strong> photographiez-la vide de jouets, avec la clôture ou l'alarme visible."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Roquebrune-sur-Argens : le classement et la déclaration",
+          "url": "https://www.roquebrunesurargens-tourisme.fr/classement-de-meubles/"
+        },
+        {
+          "label": "Commune de Roquebrune-sur-Argens : déclarer un meublé de tourisme",
+          "url": "https://roquebrunesurargens.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : la fête nationale aux Issambres",
+          "url": "https://cotedazurfrance.fr/offres/fete-nationale-aux-issambres-les-issambres-roquebrune-sur-argens-fr-3263091/"
+        },
+        {
+          "label": "Côte d'Azur France : les festivités du 15 août",
+          "url": "https://cotedazurfrance.fr/offres/festivites-du-15-aout-roquebrune-sur-argens-fr-3633708/"
+        },
+        {
+          "label": "Côte d'Azur France : la fête de la Saint-Jean",
+          "url": "https://cotedazurfrance.fr/offres/fete-de-la-saint-jean-roquebrune-sur-argens-fr-3681044/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Roquebrune-sur-Argens (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/roquebrune-sur-argens/overview"}]},
+  },
+
+  'six-fours-les-plages': {
+    ...ville({
+      "ville": "Six-Fours-les-Plages",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le portail de la métropole de Toulon indique qu'un numéro est exigé dans les communes qui l'ont choisi, sans préciser si Six-Fours en fait partie. Je n'ai pas trouvé de règle propre à Six-Fours-les-Plages sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mi-août : la grande sardinade du Brusc (le 11 août en 2026)",
+        "15 août : la fête de la mer",
+        "Juillet et août : cinéma en plein air et balètis au Brusc",
+        "Toute l'année : les sports de vent à Bonnegrâce"
+      ],
+      "menage": [
+        "<strong>Sable et embruns :</strong> par grand vent, le balcon est à refaire même si personne ne l'a utilisé.",
+        "<strong>Matériel de plage :</strong> rincez planches et chaises, puis comptez-les : elles partent vite.",
+        "<strong>Résidences avec digicode :</strong> testez le code avant l'arrivée, il change parfois sans prévenir."
+      ],
+      "photo": [
+        "<strong>Le port du Brusc :</strong> tôt le matin, avec les barques, avant la foule.",
+        "<strong>Le rangement des planches :</strong> un local ou un crochet solide décide un amateur de planche.",
+        "<strong>Le mistral :</strong> photographiez un jour de vent : le ciel est net, les îles aussi."
+      ],
+      "sources": [
+        {
+          "label": "Métropole Toulon Provence Méditerranée : la taxe de séjour et les meublés",
+          "url": "https://tpm.taxesejour.fr/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ville de Six-Fours : l'agenda de l'été 2026",
+          "url": "https://www.ville-six-fours.fr/wp-content/uploads/2026/07/agenda-de-lete-2026.pdf"
+        },
+        {
+          "label": "Provence-Alpes-Côte d'Azur : la fête de la mer",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-de-la-mer-six-fours-les-plages-en-6596582/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Six-Fours-les-Plages (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/six-fours-les-plages/seasonality"}]},
+  },
+
+  martigues: {
+    ...ville({
+      "ville": "Martigues",
+      "usage": "<strong>Déclaration en ligne auprès de la ville, qui attribue un numéro</strong> à afficher sur les annonces, selon l'office de tourisme. Pour louer autre chose que votre résidence principale, demandez à la mairie si un changement d'usage est nécessaire : le portail de la commune renvoie vers elle.",
+      "pics": [
+        "Fin juin : la fête de la mer et de la Saint-Pierre (les 27 et 28 juin en 2026)",
+        "Fin juillet : le Summer Festiv'Halle (du 24 au 26 juillet en 2026)",
+        "De juin à septembre : les plages de Carro et de La Couronne",
+        "Toute l'année : les missions sur les sites industriels"
+      ],
+      "menage": [
+        "<strong>Équipes en mission :</strong> ménage de fin de semaine et linge changé chaque semaine, à prévoir dans le prix.",
+        "<strong>Vêtements de travail :</strong> une machine et un séchoir évitent les taches sur les fauteuils.",
+        "<strong>Côte et centre :</strong> vingt minutes les séparent : regroupez les passages par secteur."
+      ],
+      "photo": [
+        "<strong>Le Miroir aux oiseaux :</strong> si vous êtes sur L'Île, cette photo dit tout.",
+        "<strong>Le parking pour fourgon :</strong> montrez la place et sa longueur, les équipes la cherchent.",
+        "<strong>Mer ou étang :</strong> précisez ce que l'on voit de la fenêtre, la confusion est fréquente."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme de Martigues : se déclarer",
+          "url": "https://www.martigues-tourisme.com/se-declarer-classement-meubles.html"
+        },
+        {
+          "label": "Commune de Martigues : se déclarer",
+          "url": "https://martigues.taxesejour.fr/se-declarer"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence-Alpes-Côte d'Azur : la fête de la mer et de la Saint-Pierre",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-de-la-mer-et-de-la-saint-pierre-martigues-en-2882203/"
+        },
+        {
+          "label": "Provence-Alpes-Côte d'Azur : le Summer Festiv'Halle",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/martigues-summer-festivhalle-martigues-en-2862731/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Martigues (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/martigues/overview"}]},
+  },
+
+  nevers: {
+    ...ville({
+      "ville": "Nevers",
+      "usage": "<strong>Changement d'usage : la demande se fait auprès de la mairie</strong>, d'après le portail de Nevers Agglomération. Le futur numéro national n'y était pas encore en service. Une résidence secondaire se déclare de toute façon en mairie avant la première location.",
+      "pics": [
+        "Début avril : l'Ultimate Cup Moto à Magny-Cours (du 2 au 4 avril en 2027, à confirmer)",
+        "Début septembre : le mondial Superbike à Magny-Cours (du 3 au 5 septembre en 2027, calendrier provisoire)",
+        "Fin septembre : le championnat de France Superbike (du 30 septembre au 3 octobre en 2027)",
+        "Novembre : le D'Jazz Nevers Festival"
+      ],
+      "menage": [
+        "<strong>Week-ends de course :</strong> arrivées tardives le jeudi, départs groupés le dimanche soir.",
+        "<strong>Cyclistes de la Loire :</strong> un seau, un chiffon et un coin pour les vélos sauvent vos serviettes.",
+        "<strong>Pèlerins :</strong> ils viennent pour sainte Bernadette, souvent en groupe : préparez des lits simples."
+      ],
+      "photo": [
+        "<strong>Le garage :</strong> motards et cyclistes le demandent, photographiez la porte et l'intérieur.",
+        "<strong>La Loire et la cathédrale :</strong> depuis le pont, en fin de journée.",
+        "<strong>Un détail de faïence :</strong> une assiette de Nevers au mur ancre le logement dans la ville."
+      ],
+      "sources": [
+        {
+          "label": "Nevers Agglomération : déclarer un meublé de tourisme",
+          "url": "https://neversagglo.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "RTR Sports : le calendrier Superbike 2027",
+          "url": "https://rtrsports.com/fr/blog/calendrier-wsbk-2027/"
+        },
+        {
+          "label": "Le Repaire des Motards : le championnat de France Superbike 2027",
+          "url": "https://www.lerepairedesmotards.com/actualites/2026/fsbk-championnat-france-superbike-calendrier-2027.php"
+        },
+        {
+          "label": "Motors Actu : l'Ultimate Cup Moto 2027",
+          "url": "https://motorsactu.com/ultimate-cup-moto-calendrier-2027-cinq-manches-navarra-dijon/?amp=1"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Nevers (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/nevers/overview"}]},
+  },
+
+  'levallois-perret': {
+    ...ville({
+      "ville": "Levallois-Perret",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à obtenir avant de louer</strong>, d'après le règlement publié par la ville, commun à plusieurs villes des Hauts-de-Seine. Demandez au service urbanisme si une compensation est exigée pour votre logement, et lisez le règlement de copropriété.",
+      "pics": [
+        "De mi-mai à début juin : Roland-Garros (tableau principal du 23 mai au 6 juin en 2027)",
+        "Mi-juin : VivaTech, porte de Versailles (du 16 au 19 juin en 2027)",
+        "De septembre à juin : les déplacements professionnels",
+        "Décembre : les fêtes à Paris"
+      ],
+      "menage": [
+        "<strong>Arrivées après 20 h :</strong> boîte à clés ou serrure à code, testée par l'équipe à chaque passage.",
+        "<strong>Studios :</strong> un passage court, mais un contrôle strict : dans 25 m², tout se voit.",
+        "<strong>Immeubles calmes :</strong> pas d'aspirateur tôt le matin, les voisins préviennent vite le syndic."
+      ],
+      "photo": [
+        "<strong>Le bureau :</strong> avec une vraie chaise et une prise à côté, c'est la photo du voyageur d'affaires.",
+        "<strong>La station de métro :</strong> écrivez son nom et le temps à pied, plutôt que « proche de Paris ».",
+        "<strong>Le lit :</strong> photographiez-le de face, lumière du jour, sans grand angle."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Levallois : le règlement du changement d'usage",
+          "url": "https://www.ville-levallois.fr/wp-content/uploads/2024/04/Reglement_d_usage.pdf"
+        },
+        {
+          "label": "Actu-Juridique : la location saisonnière dans les Hauts-de-Seine",
+          "url": "https://www.actu-juridique.fr/administratif/droit-public-economique/la-regulation-de-loffre-de-location-saisonniere-dans-les-hauts-de-seine/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "LTA : le calendrier de Roland-Garros 2027",
+          "url": "https://www.lta.org.uk/fan-zone/grand-slam/roland-garros/news/2027/what-is-the-schedule/"
+        },
+        {
+          "label": "TPE Actu : les dates de VivaTech 2027",
+          "url": "https://tpeactu.fr/2026/11/26/vivatech-2027-dates-programme-inscriptions/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Levallois-Perret (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/levallois-perret/overview"}]},
+  },
+
+  'saint-quentin': {
+    ...ville({
+      "ville": "Saint-Quentin",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Saint-Quentin sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Décembre : le village de Noël (du 28 novembre au 27 décembre en 2026)",
+        "Début septembre : le festival de la bière (du 4 au 7 septembre en 2026)",
+        "Juillet et août : la plage d'Isle",
+        "Toute l'année : les missions et les étapes d'autoroute"
+      ],
+      "menage": [
+        "<strong>Petits prix :</strong> une nuit seule ne paie pas le ménage : fixez deux nuits minimum.",
+        "<strong>Étapes d'une nuit :</strong> gardez deux jeux de linge prêts, l'enchaînement est rapide.",
+        "<strong>Maisons de brique :</strong> aérez les caves et rez-de-chaussée, l'humidité remonte l'hiver."
+      ],
+      "photo": [
+        "<strong>L'Art déco :</strong> un vitrail, une rampe ou une mosaïque : photographiez-les, c'est votre différence.",
+        "<strong>Le stationnement :</strong> montrez la rue ou la cour, les voyageurs arrivent en voiture.",
+        "<strong>Le coin repas :</strong> dressé simplement, il parle aux équipes qui restent la semaine."
+      ],
+      "sources": [
+        {
+          "label": "Communauté d'agglomération du Saint-Quentinois : la taxe de séjour",
+          "url": "https://saintquentinois.taxesejour.fr/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : le village de Noël de Saint-Quentin",
+          "url": "https://www.jds.fr/saint-quentin/agenda/5-idees-sympa-pour-ce-week-end-de-noel-a-saint-quentin-du-25-au-27-decembre-2026-1908510_A"
+        },
+        {
+          "label": "France Voyage : le festival de la bière",
+          "url": "https://www.france-voyage.com/events/fontaine-les-clercs-commune-5717.htm"
+        },
+        {
+          "label": "France Voyage : la plage d'Isle",
+          "url": "https://www.france-voyage.com/events/ly-fontaine-commune-6341.htm"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Quentin (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/saint-quentin/overview"}]},
+  },
+
+  'saint-cyr-sur-mer': {
+    ...ville({
+      "ville": "Saint-Cyr-sur-Mer",
+      "usage": "<strong>Déclaration en ligne sur le portail de la commune, avec un récépissé immédiat.</strong> Pour un logement qui n'est pas votre résidence principale, le portail demande de voir avec la mairie pour le changement d'usage. Le numéro national y est annoncé pour le premier trimestre 2027.",
+      "pics": [
+        "15 août : la fête des Lecques, bénédiction de la mer et feu d'artifice",
+        "Juillet et août : le marché nocturne des Lecques",
+        "Août : les Musicales dans les vignes",
+        "Septembre : les vendanges autour de Bandol"
+      ],
+      "menage": [
+        "<strong>Plage de sable :</strong> une douche dehors ou un robinet à l'entrée soulage tout le ménage.",
+        "<strong>Familles :</strong> lit bébé et chaise haute se lavent à chaque départ, pas une fois sur deux.",
+        "<strong>Samedis d'août :</strong> la route des Lecques sature, faites partir l'équipe tôt."
+      ],
+      "photo": [
+        "<strong>La baie depuis la terrasse :</strong> le matin, l'eau est lisse et la lumière douce.",
+        "<strong>Le trajet à pied :</strong> une photo du chemin vers la plage rassure les familles.",
+        "<strong>Les vignes :</strong> si vous êtes côté campagne, elles remplacent la mer sans tricher."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Saint-Cyr-sur-Mer : se déclarer",
+          "url": "https://saintcyrsurmer.taxesejour.fr/se-declarer"
+        },
+        {
+          "label": "Office de tourisme : classer son meublé",
+          "url": "https://www.saintcyrsurmer.com/espace-pro/classer-son-meuble-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence-Alpes-Côte d'Azur : la fête des Lecques",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/fete-des-lecques-assumption-saint-cyr-sur-mer-en-3232086/"
+        },
+        {
+          "label": "Provence-Alpes-Côte d'Azur : le marché nocturne",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/les-lecques-night-market-saint-cyr-sur-mer-en-6398081/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Cyr-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/saint-cyr-sur-mer/overview"}]},
+  },
+
+  'alpe-d-huez': {
+    ...ville({
+      "ville": "L'Alpe d'Huez",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à la commune d'Huez, dont dépend la station, sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De décembre à avril : la saison de ski (du 5 décembre 2026 au 25 avril 2027, selon la neige)",
+        "Fin mars : Tomorrowland Winter (du 20 au 27 mars en 2027)",
+        "Fin juin : la Marmotte (le 27 juin en 2027)",
+        "Fin juillet : le triathlon (du 25 au 29 juillet en 2027)"
+      ],
+      "menage": [
+        "<strong>Samedi de rotation :</strong> tout le monde part et arrive ce jour-là. Réservez l'équipe pour la saison entière.",
+        "<strong>Casier à skis :</strong> videz-le et séchez-le, il sent vite le renfermé.",
+        "<strong>Cyclistes :</strong> l'été, un chiffon et un seau réservés aux vélos protègent vos serviettes."
+      ],
+      "photo": [
+        "<strong>Une série par saison :</strong> changez la première photo en mai et en novembre.",
+        "<strong>Skis aux pieds ou pas :</strong> écrivez la distance exacte aux pistes, en mètres.",
+        "<strong>Le balcon plein sud :</strong> prenez-le avec le soleil : ici, c'est un vrai argument."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Alpe d'Huez : tous les événements",
+          "url": "https://www.alpedhuez.com/en/agenda/all-our-events/"
+        },
+        {
+          "label": "Alpe d'Huez : les dates du forfait saison",
+          "url": "https://skipass.alpedhuez.com/hiver/en/season-pass/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, L'Alpe d'Huez (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/huez/overview"}]},
+  },
+
+  dole: {
+    ...ville({
+      "ville": "Dole",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Dole sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mi-mai : Cirque et Fanfares, à la Pentecôte (les 15 et 16 mai en 2027)",
+        "Juillet : la fête de l'eau au port",
+        "Fin septembre : le week-end gourmand du Chat perché (du 25 au 27 septembre en 2026)",
+        "De mai à septembre : les cyclistes le long du Doubs"
+      ],
+      "menage": [
+        "<strong>Maisons du canal :</strong> murs épais et humides : aérez et laissez un déshumidificateur l'hiver.",
+        "<strong>Week-end gourmand :</strong> trois jours pleins, prévoyez le ménage le lundi matin.",
+        "<strong>Escaliers en pierre :</strong> glissants une fois lavés : essuyez-les avant l'arrivée."
+      ],
+      "photo": [
+        "<strong>Le canal des Tanneurs :</strong> si vous êtes à côté, faites-en la deuxième image.",
+        "<strong>La collégiale :</strong> depuis une fenêtre ou un toit, elle signe la ville.",
+        "<strong>Le local à vélos :</strong> une photo suffit à convaincre un cycliste."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : Cirque et Fanfares à Dole",
+          "url": "https://www.jds.fr/dole/agenda/manifestations-fetes-festivals-137_B"
+        },
+        {
+          "label": "Jura Tourisme : le week-end gourmand du Chat perché",
+          "url": "https://www.jura-tourism.com/agenda/week-end-gourmand-du-chat-perche/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Dole (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta"}]},
+  },
+
+  laruns: {
+    ...ville({
+      "ville": "Laruns",
+      "usage": "<strong>Changement d'usage : la commune demande de se renseigner auprès de la mairie</strong> pour un logement qui n'est pas votre résidence principale. Son portail précisait que le futur numéro national n'était pas encore en service. La déclaration en mairie reste à faire avant de louer.",
+      "pics": [
+        "Début octobre : la foire au fromage (les 3 et 4 octobre en 2026)",
+        "De décembre à mars : le ski à Artouste (à partir du 19 décembre en 2026, selon la neige)",
+        "De mai à septembre : la randonnée et les cols à vélo",
+        "Été : le petit train d'Artouste"
+      ],
+      "menage": [
+        "<strong>Chaussures de marche :</strong> un banc, un bac et un tapis à l'entrée : le reste du logement reste propre.",
+        "<strong>Poêle à bois :</strong> videz les cendres à chaque départ et laissez de quoi allumer un feu.",
+        "<strong>Vallée étroite :</strong> par temps de neige, prévoyez une équipe qui habite sur place."
+      ],
+      "photo": [
+        "<strong>Les montagnes à la fenêtre :</strong> le matin, avant que les nuages ne montent.",
+        "<strong>Le séchoir à chaussures :</strong> un détail, mais un randonneur le remarque.",
+        "<strong>Les temps de route :</strong> Artouste, le Pourtalet, l'Aubisque : trois durées exactes suffisent."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Laruns : déclarer un meublé de tourisme",
+          "url": "https://laruns.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Béarn Pyrénées Tourisme : la foire au fromage",
+          "url": "https://www.tourisme64.com/sur-place/agenda/laruns/FMAAQU064FS00OSD-foire-au-fromage/"
+        },
+        {
+          "label": "Skiinfo : les dates d'ouverture dans les Pyrénées-Atlantiques",
+          "url": "https://www.skiinfo.fr/pyrenees-atlantique/dates-ouverture-stations"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Laruns (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/laruns/overview"}]},
+  },
+
+  orleans: {
+    ...ville({
+      "ville": "Orléans",
+      "usage": "<strong>Déclaration en ligne auprès de la mairie, avec une pièce d'identité</strong>, pour un logement situé à Orléans. La métropole la demande pour une résidence secondaire ou un logement loué plus de 120 jours. Je n'ai pas trouvé de règlement local sur le changement d'usage : posez la question à la mairie avant de louer.",
+      "pics": [
+        "De fin avril à début mai : les Fêtes de Jeanne d'Arc (du 29 avril au 10 mai en 2026)",
+        "Septembre : le Festival de Loire, une année sur deux (13e édition en 2027, dates à venir)",
+        "Toute l'année : les missions et formations",
+        "Printemps et été : la Loire à vélo"
+      ],
+      "menage": [
+        "<strong>Enchaînements serrés :</strong> beaucoup de séjours d'une nuit : gardez deux jeux de linge par lit.",
+        "<strong>Immeubles anciens :</strong> escaliers étroits près de la rue de Bourgogne, stockez le linge sur place.",
+        "<strong>Fêtes de Jeanne d'Arc :</strong> réservez l'équipe avant avril et vérifiez les rues fermées."
+      ],
+      "photo": [
+        "<strong>Les poutres et la pierre :</strong> dans le centre ancien, une photo de détail fait la différence.",
+        "<strong>Le temps jusqu'à la gare :</strong> précisez Orléans-Centre ou Les Aubrais, les deux existent.",
+        "<strong>Le coin bureau :</strong> une table dégagée et une bonne lampe, pour les séjours de semaine."
+      ],
+      "sources": [
+        {
+          "label": "Orléans Métropole : la taxe de séjour et la déclaration",
+          "url": "https://www.orleans-metropole.fr/tourisme/taxe-de-sejour"
+        },
+        {
+          "label": "Mairie d'Orléans : déclarer un meublé de tourisme en ligne",
+          "url": "https://teleservices.moncompte.orleans-metropole.fr/affaires-generales/meuble-de-tourisme/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : les Fêtes de Jeanne d'Arc",
+          "url": "https://www.festivalenfrance.com/festival/fetes-johanniques-fetes-de-jeanne-darc-dorleans"
+        },
+        {
+          "label": "Ville d'Orléans : l'appel à projets du Festival de Loire 2027",
+          "url": "https://www.orleans.fr/fileadmin/orleans/MEDIA/presse/CP_-_FDL_2027_-_appel_a_projet-2.pdf"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Orléans (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/orleans/overview"}]},
+  },
+
+  'cavalaire-sur-mer': {
+    ...ville({
+      "ville": "Cavalaire-sur-Mer",
+      "usage": "<strong>Déclaration sur Déclaloc, première étape selon la commune</strong>, avant toute location. Pour un logement qui n'est pas votre résidence principale, le portail de la taxe de séjour renvoie vers la mairie au sujet du changement d'usage : appelez-la avant de publier l'annonce.",
+      "pics": [
+        "Mi-février : le corso du Mimosa (les 13 et 14 février en 2027)",
+        "14 juillet : le feu d'artifice",
+        "De fin juillet à fin août : le festival des Tragos, en plein air (du 27 juillet au 30 août en 2026)",
+        "15 août : concert et feu d'artifice sur la baie"
+      ],
+      "menage": [
+        "<strong>Sable :</strong> un pied de douche dehors et un aspirateur puissant, sinon les siphons se bouchent.",
+        "<strong>Samedis d'été :</strong> la route du littoral sature : l'équipe doit habiter Cavalaire ou La Croix-Valmer.",
+        "<strong>Réouverture de février :</strong> passez une semaine avant le corso pour aérer et relancer le chauffage."
+      ],
+      "photo": [
+        "<strong>La baie depuis le balcon :</strong> le matin, avant la brume de chaleur.",
+        "<strong>La marche jusqu'à la plage :</strong> donnez les minutes avec une poussette, pas à vol d'oiseau.",
+        "<strong>Le parking :</strong> une place privée se photographie, elle vaut cher en août."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Cavalaire : la taxe de séjour et la déclaration",
+          "url": "https://www.cavalaire.fr/taxe-de-sejour"
+        },
+        {
+          "label": "Commune de Cavalaire-sur-Mer : Déclaloc",
+          "url": "https://cavalaire.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : le corso du Mimosa",
+          "url": "https://cotedazurfrance.fr/offres/corso-du-mimosa-cavalaire-sur-mer-fr-2905179/"
+        },
+        {
+          "label": "Côte d'Azur France : le festival des Tragos",
+          "url": "https://cotedazurfrance.fr/offres/festival-des-tragos-cavalaire-sur-mer-fr-2996760"
+        },
+        {
+          "label": "Côte d'Azur France : la soirée du 15 août",
+          "url": "https://cotedazurfrance.fr/offres/15-aout-soiree-dj-la-fievre-des-annees-80-90-et-2000-et-feu-dartifice-cavalaire-sur-mer-fr-5563002/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cavalaire-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/cavalaire-sur-mer/overview"}]},
+  },
+
+  'villefranche-sur-mer': {
+    ...ville({
+      "ville": "Villefranche-sur-Mer",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à obtenir avant de louer</strong>, d'après le règlement propre à la commune, en vigueur depuis le 1er juillet 2024. Toutes les locations touristiques, résidence principale comprise, se déclarent en mairie et portent un numéro d'enregistrement. Le guide de la ville détaille les démarches.",
+      "pics": [
+        "Mi-février : le combat naval fleuri (le 15 février en 2027, selon la météo)",
+        "Février : le carnaval de Nice, à quelques minutes en train",
+        "D'avril à octobre : la plage des Marinières",
+        "Mai : le festival de Cannes et le Grand Prix de Monaco"
+      ],
+      "menage": [
+        "<strong>Escaliers de la vieille ville :</strong> pas de voiture devant la porte : prévoyez du linge léger et du temps de portage.",
+        "<strong>Voyageurs étrangers :</strong> un guide en anglais près de la machine évite les appels le soir.",
+        "<strong>Air marin :</strong> essuyez robinets et garde-corps à chaque passage, le sel les attaque."
+      ],
+      "photo": [
+        "<strong>La rade :</strong> le matin, quand le soleil éclaire les façades et le cap Ferrat.",
+        "<strong>Le nombre de marches :</strong> écrivez-le : une valise de vingt kilos change tout.",
+        "<strong>La gare :</strong> Nice et Monaco sans voiture, dites-le dès les premières lignes."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Villefranche-sur-Mer : le guide du propriétaire de meublé 2026",
+          "url": "https://villefranche-sur-mer.fr/wp-content/uploads/2026/02/2026-compressed-Guide-du-Proprietaire-de-Meubles-de-Tourisme-Commune-de-VSM.pdf"
+        },
+        {
+          "label": "Ville de Villefranche-sur-Mer : le règlement du changement d'usage",
+          "url": "https://www.villefranche-sur-mer.fr/wp-content/uploads/2025/06/Reglement-des-changements-dusage-Villefranche-sur-mer.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : le combat naval fleuri",
+          "url": "https://cotedazurfrance.fr/offres/combat-naval-fleuri-villefranche-sur-mer-fr-3840892/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Villefranche-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/villefranche-sur-mer/overview"}]},
+  },
+
+  arras: {
+    ...ville({
+      "ville": "Arras",
+      "usage": "<strong>Déclaration préalable en mairie avant de louer</strong>, rappelée par la communauté urbaine d'Arras sur son portail de taxe de séjour. Le futur numéro national y est annoncé pour début 2027. Je n'ai pas trouvé de règle locale sur le changement d'usage : demandez à la mairie et gardez sa réponse par écrit.",
+      "pics": [
+        "De fin novembre à fin décembre : la Ville de Noël (à partir du 27 novembre en 2026)",
+        "Début juillet : le Main Square Festival (du 2 au 4 juillet en 2027)",
+        "Avril et novembre : les visites de mémoire, Vimy et la carrière Wellington",
+        "Toute l'année : les marchés sur les places"
+      ],
+      "menage": [
+        "<strong>Marché de Noël :</strong> cinq semaines pleines : fixez l'équipe et le linge dès octobre.",
+        "<strong>Festival à la Citadelle :</strong> boue et arrivées en pleine nuit, prévoyez une heure de ménage en plus.",
+        "<strong>Maisons à étages :</strong> hautes et étroites, un aspirateur par niveau fait gagner du temps."
+      ],
+      "photo": [
+        "<strong>Le beffroi ou les places :</strong> si une fenêtre les montre, ouvrez l'annonce avec elle.",
+        "<strong>Décembre :</strong> une photo prise pendant les illuminations sert chaque hiver.",
+        "<strong>La gare à pied :</strong> comptez les minutes : beaucoup viennent en train."
+      ],
+      "sources": [
+        {
+          "label": "Communauté urbaine d'Arras : déclarer un meublé de tourisme",
+          "url": "https://cuarras.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : le Main Square Festival 2027",
+          "url": "https://www.sortiraparis.com/en/getaways-from-paris/northeast/articles/50212-main-square-festival-muse-to-headline-the-2027-edition"
+        },
+        {
+          "label": "Oniva : la Ville de Noël d'Arras 2026",
+          "url": "https://onivapp.com/blog/marche-de-noel-arras-2026"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Arras (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france"}]},
+  },
+
+  'la-tranche-sur-mer': {
+    ...ville({
+      "ville": "La Tranche-sur-Mer",
+      "usage": "<strong>Déclaration obligatoire avant de louer, en ligne sur le portail de la commune</strong> : la mairie donne les identifiants et vous remet un récépissé. À partir du 1er janvier 2027, elle collecte la taxe de séjour toute l'année et plus seulement en saison. Demandez-lui aussi si un changement d'usage est nécessaire.",
+      "pics": [
+        "14 juillet et début août : les grands vide-greniers (les 14 juillet et 1er août en 2027)",
+        "De juin à septembre : la plage et les familles",
+        "Printemps et automne : le vent, pour la planche et le kite",
+        "Avril : les vacances de printemps"
+      ],
+      "menage": [
+        "<strong>Sable partout :</strong> douche extérieure, tapis épais et housses lavables sur les canapés.",
+        "<strong>Départs du samedi :</strong> presque tout le monde part le même jour : proposez aussi le dimanche.",
+        "<strong>Maisons fermées l'hiver :</strong> aérez, contrôlez l'eau chaude et les joints avant avril."
+      ],
+      "photo": [
+        "<strong>La terrasse dressée :</strong> table, parasol et barbecue : c'est là que vivent les familles.",
+        "<strong>Le garage à planches :</strong> montrez la place pour les voiles et les vélos.",
+        "<strong>Les couchages enfants :</strong> photographiez les lits superposés et leur barrière."
+      ],
+      "sources": [
+        {
+          "label": "Ville de La Tranche-sur-Mer : la taxe de séjour et la déclaration",
+          "url": "https://www.latranchesurmer.fr/taxe-de-sejour/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Vide-greniers.org : le vide-greniers du 14 juillet 2027",
+          "url": "https://vide-greniers.org/evenement/834937"
+        },
+        {
+          "label": "Office de tourisme de La Tranche-sur-Mer : l'agenda",
+          "url": "https://www.latranchesurmer-tourisme.fr/que-faire/agenda"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Tranche-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/la-tranche-sur-mer/overview"}]},
+  },
+
+  vars: {
+    ...ville({
+      "ville": "Vars",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La mairie de Vars tient aussi son propre portail pour la taxe de séjour. Je n'ai pas trouvé de règle propre à Vars sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De début décembre à mi-avril : le ski (du 5 décembre 2026 au 11 avril 2027, selon la neige)",
+        "Février : les vacances scolaires",
+        "Mars : les Speed Masters, le ski le plus rapide du monde",
+        "Avril : le Vars Spring Festival"
+      ],
+      "menage": [
+        "<strong>Samedi de rotation :</strong> tout change le même jour : réservez l'équipe avant l'ouverture de la station.",
+        "<strong>Kitchenettes :</strong> fondue et raclette laissent des traces, vérifiez l'appareil et la hotte.",
+        "<strong>Petites surfaces :</strong> six couchages dans 30 m² : comptez couettes et oreillers à chaque départ."
+      ],
+      "photo": [
+        "<strong>Le casier à skis :</strong> une photo, avec son numéro et sa clé.",
+        "<strong>Les pistes vues du balcon :</strong> par ciel bleu, après une chute de neige.",
+        "<strong>La distance aux remontées :</strong> en minutes, chaussures aux pieds."
+      ],
+      "sources": [
+        {
+          "label": "Mairie de Vars : le portail de la taxe de séjour",
+          "url": "https://vars.taxesejour.fr/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Envie de Queyras : la saison 2026-2027 à Vars",
+          "url": "https://www.envie-de-queyras.com/agenda/ouverture-station-vars-hiver-2026-2027/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Vars (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/vars/overview"}]},
+  },
+
+  'la-croix-valmer': {
+    ...ville({
+      "ville": "La Croix-Valmer",
+      "usage": "<strong>Déclaration sur Déclaloc ou par formulaire en mairie</strong>, avant de louer. Le portail de la commune demande de passer par la mairie pour le changement d'usage. Il indique que le numéro national n'est pas encore appliqué, mais Airbnb a déjà cité la commune parmi celles qui en exigent un : faites-vous confirmer la règle.",
+      "pics": [
+        "Fin juin : le festival des Anches d'Azur (du 26 au 28 juin en 2026)",
+        "Juillet et août : les soirées dans les domaines viticoles",
+        "De mai à octobre : le sentier du cap Lardier",
+        "Septembre : les vendanges et une mer encore chaude"
+      ],
+      "menage": [
+        "<strong>Villas à piscine :</strong> équipe, pisciniste et jardinier : un planning commun évite qu'ils se gênent.",
+        "<strong>Attentes élevées :</strong> à ce prix, lits repassés, savon neuf et contrôle photo à chaque arrivée.",
+        "<strong>Pins et poussière :</strong> terrasses à souffler le matin même, pas la veille."
+      ],
+      "photo": [
+        "<strong>La piscine au lever du jour :</strong> sans ombre dure, avec les collines derrière.",
+        "<strong>Une série par saison :</strong> les vignes de septembre font vendre l'arrière-saison.",
+        "<strong>Le plan des chambres :</strong> dites qui dort où, les groupes le demandent toujours."
+      ],
+      "sources": [
+        {
+          "label": "Commune de La Croix-Valmer : Déclaloc",
+          "url": "https://lacroixvalmer.taxesejour.fr/portail/homepage-declaloc"
+        },
+        {
+          "label": "Airbnb : l'enregistrement dans cinq villes de la région",
+          "url": "https://news.airbnb.com/fr/airbnb-lance-lenregistrement-dans-5-nouvelles-villes-de-la-region-paca"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Golfe de Saint-Tropez : le festival des Anches d'Azur",
+          "url": "https://www.golfe-saint-tropez-information.com/fr/animation/distractions-et-loisirs/la-croix-valmer/29eme-festival-des-anches-d-azur-6827312"
+        },
+        {
+          "label": "Provence-Alpes-Côte d'Azur : les Estivales du Domaine de la Croix",
+          "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/les-estivales-at-domaine-de-la-croix-la-croix-valmer-en-5050044/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Croix-Valmer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/la-croix-valmer/overview"}]},
+  },
+
+  apt: {
+    ...ville({
+      "ville": "Apt",
+      "usage": "<strong>Déclaration en mairie obligatoire</strong>, rappelée par la communauté de communes du Pays d'Apt Luberon, à refaire si les informations changent. Une résidence principale se loue 120 jours par an au plus. Pour une résidence secondaire, demandez à la mairie si un changement d'usage est exigé : je n'ai pas trouvé de règle propre à Apt.",
+      "pics": [
+        "Chaque samedi matin : le grand marché",
+        "Août : le festival de quatuors du Luberon",
+        "De mai à septembre : les ocres de Rustrel et de Roussillon",
+        "Décembre : les marchés de Noël"
+      ],
+      "menage": [
+        "<strong>Poussière d'ocre :</strong> elle tache serviettes et draps clairs : un tapis dehors et du linge foncé pour les chaussures.",
+        "<strong>Arrivées du samedi :</strong> le marché bloque le centre le matin, fixez l'arrivée à partir de 16 h.",
+        "<strong>Mas isolés :</strong> regroupez piscine, jardin et ménage, chaque trajet compte."
+      ],
+      "photo": [
+        "<strong>La lumière du soir :</strong> la pierre et les volets prennent leur vraie couleur.",
+        "<strong>La table sous l'arbre :</strong> dressée simplement, elle raconte le séjour.",
+        "<strong>Les villages autour :</strong> donnez trois temps de route : Roussillon, Bonnieux, Gordes."
+      ],
+      "sources": [
+        {
+          "label": "Pays d'Apt Luberon : les questions sur la taxe de séjour et la déclaration",
+          "url": "https://taxedesejour.paysapt-luberon.fr/foire-aux-questions"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Provence Guide : le marché d'Apt",
+          "url": "https://www.provenceguide.com/fetes-et-manifestations/luberon/marche-dapt/provence-781517-1.html"
+        },
+        {
+          "label": "Ville d'Apt : l'agenda de l'été 2026",
+          "url": "https://www.apt.fr/wp-content/uploads/2026/07/Agenda-ete-Calameo-site-ville.pdf"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Apt (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/apt/overview"}]},
+  },
+
+  colomiers: {
+    ...ville({
+      "ville": "Colomiers",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le règlement trouvé sur le site de Toulouse Métropole parle de la ville de Toulouse. Je n'ai pas trouvé de règle propre à Colomiers sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Du lundi au vendredi : les missions dans l'aéronautique",
+        "Novembre : le Festival BD (du 20 au 22 novembre en 2026)",
+        "De septembre à juin : stages et formations",
+        "Saison de rugby : les matchs de l'US Colomiers"
+      ],
+      "menage": [
+        "<strong>Longs séjours :</strong> proposez un passage par semaine avec linge propre, c'est un vrai plus.",
+        "<strong>Appartements récents :</strong> rapides à faire, mais contrôlez la clim et ses filtres.",
+        "<strong>Départs du vendredi :</strong> l'équipe passe le week-end, le logement est prêt le lundi."
+      ],
+      "photo": [
+        "<strong>Le bureau et le wifi :</strong> montrez la table et écrivez le débit mesuré.",
+        "<strong>La cuisine équipée :</strong> four, lave-linge et rangements : on y vit plusieurs semaines.",
+        "<strong>La place de parking :</strong> photographiée, avec la hauteur si elle est en sous-sol."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        },
+        {
+          "label": "Toulouse Métropole : louer un meublé pour de courtes durées",
+          "url": "https://metropole.toulouse.fr/demarches/louer-un-local-meuble-pour-du-tourisme-ou-de-courtes-durees"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Toulouse Métropole : le Festival BD de Colomiers",
+          "url": "https://metropole.toulouse.fr/agenda/festival-bd-colomiers"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Colomiers (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/colomiers/overview"}]},
+  },
+
+  'saint-laurent-du-var': {
+    ...ville({
+      "ville": "Saint-Laurent-du-Var",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Les règles de Nice, sa voisine, ne valent pas automatiquement ici. Je n'ai pas trouvé de règle propre à Saint-Laurent-du-Var sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "10 août : la fête de la Saint-Laurent",
+        "Veille du 14 juillet : le feu d'artifice (le 13 juillet en 2026)",
+        "Février : le carnaval de Nice",
+        "Décembre : les fêtes de Noël et leur feu d'artifice (le 19 décembre en 2026)"
+      ],
+      "menage": [
+        "<strong>Vols tôt et tard :</strong> l'aéroport est à côté : serrure à code et ménage calé sur les horaires.",
+        "<strong>Résidences du port :</strong> badges et codes à compter à chaque départ, un badge perdu se paie.",
+        "<strong>Longue saison :</strong> peu de creux dans l'année, prévoyez un remplaçant pour les congés de l'équipe."
+      ],
+      "photo": [
+        "<strong>Le trajet jusqu'à l'aéroport :</strong> en minutes et en moyen de transport, c'est votre meilleur argument.",
+        "<strong>Le double vitrage :</strong> avions et route : montrez les fenêtres et parlez du bruit franchement.",
+        "<strong>La promenade du bord de mer :</strong> en fin de journée, avec le port."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        },
+        {
+          "label": "Métropole Nice Côte d'Azur : louer un meublé touristique à Nice",
+          "url": "https://www.nicecotedazur.org/services/logement/autorisations-de-changements-dusage/logements-en-meubles-touristiques/particuliers/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Côte d'Azur France : la fête de la Saint-Laurent",
+          "url": "https://cotedazurfrance.fr/offres/fete-de-la-saint-laurent-2026-saint-laurent-du-var-fr-6407045/"
+        },
+        {
+          "label": "Côte d'Azur France : le prélude à la fête nationale",
+          "url": "https://cotedazurfrance.fr/offres/prelude-a-la-fete-nationale-2026-saint-laurent-du-var-fr-6407095/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Saint-Laurent-du-Var (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/saint-laurent-du-var/overview"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

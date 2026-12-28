@@ -408,7 +408,9 @@ function buildMenagePage(v) {
   const url = `https://guidhote.fr/menage-lcd-${v.slug}`
   const title = `Ménage Airbnb ${v.pre} : tarifs turnover & annuaire LCD`.length <= 60
     ? `Ménage Airbnb ${v.pre} : tarifs turnover & annuaire LCD`
-    : `Ménage Airbnb ${v.pre} : tarifs et annuaire`
+    : `Ménage Airbnb ${v.pre} : tarifs et annuaire`.length <= 60
+      ? `Ménage Airbnb ${v.pre} : tarifs et annuaire`
+      : `Ménage Airbnb ${v.pre} : tarifs`
   const desc = `Trouver une équipe de ménage spécialisée Airbnb et location courte durée ${v.pre} : tarifs turnover indicatifs, checklist complète, gestion du linge, questions à poser, annuaire des équipes.`
   const premium = isPremium(v)
   const m1 = premium ? '50 – 70 €' : '40 – 60 €'

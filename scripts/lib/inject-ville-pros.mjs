@@ -44,7 +44,6 @@ const VILLE_ALIASES = {
   // Toulouse Métropole (17/11/2026 : une demande de Beauzelle tombait en « Autre ville » sur /chiffres)
   beauzelle: 'toulouse',
   blagnac: 'toulouse',
-  colomiers: 'toulouse',
   tournefeuille: 'toulouse',
   mably: 'roanne',
   'le-coteau': 'roanne',
@@ -59,11 +58,33 @@ const VILLE_ALIASES = {
   'cap-ferret': 'lege-cap-ferret',
   evian: 'evian-les-bains',
   'equeurdreville-hainneville': 'cherbourg',
+  'la-teste': 'la-teste-de-buch',
+  'pyla-sur-mer': 'la-teste-de-buch',
+  brive: 'brive-la-gaillarde',
+  fourqueux: 'saint-germain-en-laye',
+  chalons: 'chalons-en-champagne',
+  charleville: 'charleville-mezieres',
+  'saint-gervais': 'saint-gervais-les-bains',
+  mandelieu: 'mandelieu-la-napoule',
+  sanary: 'sanary-sur-mer',
+  'ile-d-yeu': 'l-ile-d-yeu',
+  'canet-plage': 'canet-en-roussillon',
+  'port-grimaud': 'grimaud',
+  'port-camargue': 'le-grau-du-roi',
+  'grau-du-roi': 'le-grau-du-roi',
+  bormes: 'bormes-les-mimosas',
+  'les-issambres': 'roquebrune-sur-argens',
+  'six-fours': 'six-fours-les-plages',
+  levallois: 'levallois-perret',
+  huez: 'alpe-d-huez',
+  artouste: 'laruns',
+  'la-seyne': 'la-seyne-sur-mer',
+  cavalaire: 'cavalaire-sur-mer',
 }
 
 // Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
 // partie (28/12/2026) : retirées du texte avant la recherche. Même règle dans city-page.ts.
-const HOMONYMES = /(^|-)(montreuil-(sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)|castres-gironde)(-[a-z]+)?/g
+const HOMONYMES = /(^|-)(?:(?:montreuil-(?:sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)|castres-gironde|saint-denis-(?:de|d|du|en|le|les|sur)|saint-gervais-(?:de|d|en|la|le|sur|sous))(?:-[a-z]+)?|(?:nord-)?pas-de-calais|seine-saint-denis|97\d+-saint-denis|(?:97\d+-)?saint-denis-(?:97\d+|(?:de-)?(?:la-)?reunion)|(?:les-)?saintes-maries(?:-de-la-mer)?|saint-quentin-(?:en-yvelines|fallavier|la-poterie|de-baron))(?=-|$)/g
 
 
 function bestMatch(s, names) {

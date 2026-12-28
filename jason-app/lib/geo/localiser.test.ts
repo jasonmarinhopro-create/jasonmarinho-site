@@ -26,7 +26,10 @@ describe('localiser une ville saisie', () => {
   })
 
   it('commune présente dans plusieurs départements : rien de sûr sans code postal', () => {
-    expect(localiser('Saint-Denis')).toBeNull()
+    expect(localiser('Sainte-Colombe')).toBeNull()
+    // Saint-Denis (93) a ses pages sur le site depuis le 28/12/2026
+    expect(localiser('Saint-Denis')?.villeSlug).toBe('saint-denis')
+    expect(localiser('97400 Saint-Denis')?.departement).not.toBe('93')
     expect(localiser('93200 Saint-Denis')?.departement).toBe('93')
   })
 

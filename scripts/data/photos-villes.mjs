@@ -371,6 +371,351 @@ export const PHOTOS_COMMONS = {
     "auteur": "Benjamin Smith",
     "licence": "CC BY-SA 4.0"
   },
+  "morzine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Morzine_-_Avoriaz_-_Panorama_-_2025-10-11_22-49-35_001.jpg",
+    "auteur": "Terragio67",
+    "licence": "CC BY-SA 4.0"
+  },
+  "la-teste-de-buch": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dune_du_Pilat_-_Atlantique.jpg",
+    "auteur": "Jörg Braukmann",
+    "licence": "CC BY-SA 4.0"
+  },
+  "brive-la-gaillarde": {
+    "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Express_Brive.JPG",
+    "auteur": "Snoopy 31",
+    "licence": "CC BY-SA 4.0"
+  },
+  "epinal": {
+    "page": "https://commons.wikimedia.org/wiki/File:Epinal_Place_des_Vosges.jpg",
+    "auteur": "Clément293",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-brieuc": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Brieuc_-_Port_du_L%C3%A9gu%C3%A9_(vue_du_Pont_de_Pierre).jpg",
+    "auteur": "Kev22",
+    "licence": "CC BY-SA 4.0"
+  },
+  "uzes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Uz%C3%A8s-Place_aux_Herbes-20140501.jpg",
+    "auteur": "Daniel Villafruela.",
+    "licence": "CC BY-SA 3.0"
+  },
+  "fecamp": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vue_port_F%C3%A9camp.JPG",
+    "auteur": "Giogo",
+    "licence": "CC BY-SA 3.0"
+  },
+  "propriano": {
+    "page": "https://commons.wikimedia.org/wiki/File:Propriano_1a.jpg",
+    "auteur": "Markus3 (Marc ROUSSEL)",
+    "licence": "CC BY-SA 2.5"
+  },
+  "saint-germain-en-laye": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Germain-en-Laye_(78)_Ch%C3%A2teau_Vieux_729.jpg",
+    "auteur": "GFreihalter",
+    "licence": "CC BY-SA 4.0"
+  },
+  "montelimar": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_des_Adh%C3%A9mar,_Mont%C3%A9limar,_Dr%C3%B4me,_France_02.jpg",
+    "auteur": "Celeda",
+    "licence": "CC BY-SA 4.0"
+  },
+  "bayeux": {
+    "page": "https://commons.wikimedia.org/wiki/File:La_cath%C3%A9drale_Notre-Dame_de_Bayeux_vue_depuis_les_bords_de_l%27Aure.jpg",
+    "auteur": "ChBougui",
+    "licence": "CC BY-SA 4.0"
+  },
+  "calais": {
+    "page": "https://commons.wikimedia.org/wiki/File:Phare_de_Calais,_October,_2016.jpg",
+    "auteur": "Alexey Komarov",
+    "licence": "CC BY-SA 4.0"
+  },
+  "tignes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lac_de_Tignes_et_Tignes-Le_Lac_en_soir%C3%A9e_(juillet_2022).JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "auxerre": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vue_d%27Auxerre_et_de_l%27Yonne_en_2019.jpg",
+    "auteur": "Wikipedia",
+    "licence": "CC BY-SA 4.0"
+  },
+  "villeneuve-loubet": {
+    "page": "https://commons.wikimedia.org/wiki/File:Villeneuve-Loubet_-_Marina-Baie-des-Anges_-_Entre_mer_et_montagne.JPG",
+    "auteur": "MOSSOT",
+    "licence": "CC BY-SA 3.0"
+  },
+  "belfort": {
+    "page": "https://commons.wikimedia.org/wiki/File:LionDeBelfort.jpg",
+    "auteur": "Nicolas Sanchez (photograph) of sculpture by Frederic Auguste Bartholdi (died 19",
+    "licence": "Public domain"
+  },
+  "valenciennes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Valenciennes-place_d%27armes.jpg",
+    "auteur": "R59",
+    "licence": "CC BY-SA 3.0"
+  },
+  "orange": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vaucluse_Orange_Arc_De_Triomphe_-_panoramio.jpg",
+    "auteur": "rene boulay",
+    "licence": "CC BY-SA 3.0"
+  },
+  "chalons-en-champagne": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2lons-en-Champagne_(51)_(H%C3%B4tel_de_Ville_907.jpg",
+    "auteur": "GFreihalter",
+    "licence": "CC BY-SA 4.0"
+  },
+  "charleville-mezieres": {
+    "page": "https://commons.wikimedia.org/wiki/File:Charleville-M%C3%A9zi%C3%A8res,_Place_Ducale_--_2017_--_4866.jpg",
+    "auteur": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-gervais-les-bains": {
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Gervais-Saint-Protais_@_Village_@_Saint-Gervais-les-Bains_(50926992426).jpg",
+    "auteur": "Guilhem Vellut from Annecy, France",
+    "licence": "CC BY 2.0"
+  },
+  "mandelieu-la-napoule": {
+    "page": "https://commons.wikimedia.org/wiki/File:Chateau_De_La_Napoule_-_Mandelieu_la_Napoule_-2025-05-01-_P1772917.jpg",
+    "auteur": "Yves Tennevin",
+    "licence": "CC BY 4.0"
+  },
+  "sanary-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sanary-sur-Mer.jpg",
+    "auteur": "Tobi 87",
+    "licence": "CC BY-SA 3.0"
+  },
+  "amboise": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27Amboise_from_below.JPG",
+    "auteur": "Martin Falbisoner",
+    "licence": "CC BY-SA 3.0"
+  },
+  "la-clusaz": {
+    "page": "https://commons.wikimedia.org/wiki/File:Village_@_La_Clusaz_(15370879825).jpg",
+    "auteur": "Guilhem Vellut from Annecy, France",
+    "licence": "CC BY 2.0"
+  },
+  "les-gets": {
+    "page": "https://commons.wikimedia.org/wiki/File:Les_Gets_au_niveau_des_Perri%C3%A8res_en_automne_(octobre_2021).JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "serris": {
+    "page": "https://commons.wikimedia.org/wiki/File:Place_Toscane_-_Serris_(FR77)_-_2025-10-13_-_1.jpg",
+    "auteur": "Chabe01",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-denis": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Denis_Basilique_Saint-Denis_Fassade_3.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "l-ile-d-yeu": {
+    "page": "https://commons.wikimedia.org/wiki/File:Port_de_la_Meule_-_%C3%AEle_d%27Yeu.jpg",
+    "auteur": "Pinpin",
+    "licence": "CC BY-SA 3.0"
+  },
+  "le-lavandou": {
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Lavandou_-_Plage_d%27Aiguebelle_-_Depuis_la_partie_est.jpg",
+    "auteur": "Romainbehar",
+    "licence": "CC0"
+  },
+  "la-grande-motte": {
+    "page": "https://commons.wikimedia.org/wiki/File:2007_La_Grande_Motte.jpg",
+    "auteur": "Goelette Cardabela",
+    "licence": "CC BY-SA 4.0"
+  },
+  "canet-en-roussillon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Canet-Plage_-_Vue_a%C3%A9rienne_1.jpg",
+    "auteur": "Photographe anonyme pour Ville de Canet-en-Roussillon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cauterets": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cauterets_65_Gave_2014.jpg",
+    "auteur": "JLPC",
+    "licence": "CC BY-SA 3.0"
+  },
+  "compiegne": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Compi%C3%A8gne,_au_jardin.jpg",
+    "auteur": "Vifdor",
+    "licence": "CC BY-SA 3.0"
+  },
+  "mimizan": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mimizan1.jpg",
+    "auteur": "Jibi44",
+    "licence": "CC BY-SA 3.0"
+  },
+  "saint-quay-portrieux": {
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Moulin_Saint-Michel,_St._Quay-Portrieux_03.jpg",
+    "auteur": "JensKunstfreund",
+    "licence": "CC BY 4.0"
+  },
+  "lens": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Gare_de_Lens_(13).JPG",
+    "auteur": "Jérémy-Günther-Heinz Jähnick",
+    "licence": "CC BY-SA 3.0"
+  },
+  "saint-paul-de-vence": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vue_du_village_de_Saint-Paul-de-Vence_depuis_la_route_de_La_Colle.jpg",
+    "auteur": "Jpchevreau",
+    "licence": "CC BY-SA 4.0"
+  },
+  "chessy": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gare_de_Marne-la-Vall%C3%A9e_-_Chessy_(2026-08-02)-14.jpg",
+    "auteur": "Sneeuwvlakte",
+    "licence": "CC BY-SA 4.0"
+  },
+  "grimaud": {
+    "page": "https://commons.wikimedia.org/wiki/File:Port_Grimaud_-_panoramio_(21).jpg",
+    "auteur": "Patrick F",
+    "licence": "CC BY-SA 3.0"
+  },
+  "le-grau-du-roi": {
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Grau-du-Roi_-_Port_-_03.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "bormes-les-mimosas": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bormes_les_Mimosas_-_2019_panoramio.jpg",
+    "auteur": "Spielvogel",
+    "licence": "CC BY-SA 4.0"
+  },
+  "roquebrune-cap-martin": {
+    "page": "https://commons.wikimedia.org/wiki/File:Roquebrune_2026.jpg",
+    "auteur": "Pierrette13",
+    "licence": "CC0"
+  },
+  "la-seyne-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vue_sur_La_Seyne-sur-Mer_depuis_les_Sablettes.JPG",
+    "auteur": "Florian Fèvre",
+    "licence": "CC BY-SA 4.0"
+  },
+  "chalon-sur-saone": {
+    "page": "https://commons.wikimedia.org/wiki/File:Chalon-sur-Sa%C3%B4ne_-_Place_Saint-Vincent_-_03.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "beauvais": {
+    "page": "https://commons.wikimedia.org/wiki/File:Beauvais_Cathedral_Exterior_1,_Picardy,_France_-_Diliff.jpg",
+    "auteur": "Diliff",
+    "licence": "CC BY-SA 3.0"
+  },
+  "courbevoie": {
+    "page": "https://commons.wikimedia.org/wiki/File:P%C3%A9niche,_pont_de_Courbevoie.jpg",
+    "auteur": "PA",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saintes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Arc_de_Germanicus_(Saintes,_France,_2015)_05.jpg",
+    "auteur": "Norbert Nagel",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-gilles-croix-de-vie": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Gilles-Croix-de-Vie-port-soir.jpg",
+    "auteur": "Rundvald",
+    "licence": "Public domain"
+  },
+  "roquebrune-sur-argens": {
+    "page": "https://commons.wikimedia.org/wiki/File:Chapelle_St_Pierre_%C3%A0_Roquebrune_sur_Argens_-_9.jpg",
+    "auteur": "Jouandomy",
+    "licence": "CC BY-SA 3.0"
+  },
+  "six-fours-les-plages": {
+    "page": "https://commons.wikimedia.org/wiki/File:Le_village_du_Brusc.JPG",
+    "auteur": "Flobio83",
+    "licence": "Public domain"
+  },
+  "martigues": {
+    "page": "https://commons.wikimedia.org/wiki/File:Martigues_-_Miroir_aux_Oiseaux.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "nevers": {
+    "page": "https://commons.wikimedia.org/wiki/File:F06.Nevers.Palais_Ducal.1161.JPG",
+    "auteur": "Jochen Jahnke 14:40, 16. Mär. 2008 (CET)",
+    "licence": "CC BY-SA 3.0"
+  },
+  "levallois-perret": {
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Ville_-_Levallois-Perret_(FR92)_-_2023-07-06_-_2.jpg",
+    "auteur": "Chabe01",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-quentin": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Quentin_H%C3%B4tel_de_Ville_2.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-cyr-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Cyr-sur-Mer_bay.jpg",
+    "auteur": "Gortyna",
+    "licence": "CC BY-SA 4.0"
+  },
+  "alpe-d-huez": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ski_lift_stations_at_Les_Jeux_2100,_Huez,_2026.jpg",
+    "auteur": "DimiTalen",
+    "licence": "CC0"
+  },
+  "dole": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dole_canal_du_rh%C3%B4ne_au_rhin.JPG",
+    "auteur": "G CHP",
+    "licence": "CC BY-SA 2.5"
+  },
+  "laruns": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lac_d%27Artouste_20060812a.jpg",
+    "auteur": "Tigerente",
+    "licence": "CC BY 4.0"
+  },
+  "orleans": {
+    "page": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_Cath%C3%A9drale_Sainte-Croix_Fassade_07.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cavalaire-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Cavalaire-sur-Mer,_France_(51695871470).jpg",
+    "auteur": "dronepicr",
+    "licence": "CC BY 2.0"
+  },
+  "villefranche-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Villefranche_Sur_Mer.jpg",
+    "auteur": "Shaunwiltshire",
+    "licence": "CC BY-SA 3.0"
+  },
+  "arras": {
+    "page": "https://commons.wikimedia.org/wiki/File:Arras_Grand_Place_55-67.jpg",
+    "auteur": "JiriMatejicek",
+    "licence": "CC BY-SA 3.0"
+  },
+  "la-tranche-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_centrale_de_la_Tranche-sur-Mer_2.jpg",
+    "auteur": "Minou85",
+    "licence": "CC BY-SA 3.0"
+  },
+  "vars": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vars.JPG",
+    "auteur": "Burenunoie",
+    "licence": "CC BY-SA 3.0"
+  },
+  "la-croix-valmer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Gigaro_Beach_in_La_Croix-Valmer,_France_(52723801211).jpg",
+    "auteur": "dronepicr",
+    "licence": "CC BY 2.0"
+  },
+  "apt": {
+    "page": "https://commons.wikimedia.org/wiki/File:Apt_library.jpg",
+    "auteur": "MartinD",
+    "licence": "CC BY-SA 4.0"
+  },
+  "colomiers": {
+    "page": "https://commons.wikimedia.org/wiki/File:Colomiers_-_Ancienne_mairie.jpg",
+    "auteur": "FHd",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-laurent-du-var": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cap_3000_seen_in_December_2016.jpg",
+    "auteur": "Olivier Cleynen",
+    "licence": "CC BY 4.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

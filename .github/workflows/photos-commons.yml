@@ -24,6 +24,7 @@ jobs:
       - name: Photos
         run: node scripts/photos-commons.mjs $(head -1 .github/photos-trigger | cut -d' ' -f1) "$(head -1 .github/photos-trigger | cut -d' ' -f2-)"
       - name: Enregistrer
+        if: always()  # garder les villes déjà trouvées même si la recherche échoue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

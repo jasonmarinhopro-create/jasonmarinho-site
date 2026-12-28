@@ -1,0 +1,732 @@
+[
+ {
+  "slug": "orleans",
+  "nom": "Orléans",
+  "insee": "45234",
+  "taxe": [
+   "Orleans|45",
+   "ORLEANS"
+  ],
+  "coords": [
+   47.9,
+   1.91
+  ],
+  "adr": "60-70 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~1 550 annonces",
+  "desc": "La Loire, la cathédrale et la rue de Bourgogne, à une heure de Paris en train. Des séjours courts, pour le travail en semaine et la visite le week-end.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/orleans/overview",
+  "usage": "<strong>Déclaration en ligne auprès de la mairie, avec une pièce d'identité</strong>, pour un logement situé à Orléans. La métropole la demande pour une résidence secondaire ou un logement loué plus de 120 jours. Je n'ai pas trouvé de règlement local sur le changement d'usage : posez la question à la mairie avant de louer.",
+  "pics": [
+   "De fin avril à début mai : les Fêtes de Jeanne d'Arc (du 29 avril au 10 mai en 2026)",
+   "Septembre : le Festival de Loire, une année sur deux (13e édition en 2027, dates à venir)",
+   "Toute l'année : les missions et formations",
+   "Printemps et été : la Loire à vélo"
+  ],
+  "menage": [
+   "<strong>Enchaînements serrés :</strong> beaucoup de séjours d'une nuit : gardez deux jeux de linge par lit.",
+   "<strong>Immeubles anciens :</strong> escaliers étroits près de la rue de Bourgogne, stockez le linge sur place.",
+   "<strong>Fêtes de Jeanne d'Arc :</strong> réservez l'équipe avant avril et vérifiez les rues fermées."
+  ],
+  "photo": [
+   "<strong>Les poutres et la pierre :</strong> dans le centre ancien, une photo de détail fait la différence.",
+   "<strong>Le temps jusqu'à la gare :</strong> précisez Orléans-Centre ou Les Aubrais, les deux existent.",
+   "<strong>Le coin bureau :</strong> une table dégagée et une bonne lampe, pour les séjours de semaine."
+  ],
+  "sources": [
+   [
+    "Orléans Métropole : la taxe de séjour et la déclaration",
+    "https://www.orleans-metropole.fr/tourisme/taxe-de-sejour"
+   ],
+   [
+    "Mairie d'Orléans : déclarer un meublé de tourisme en ligne",
+    "https://teleservices.moncompte.orleans-metropole.fr/affaires-generales/meuble-de-tourisme/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : les Fêtes de Jeanne d'Arc",
+    "https://www.festivalenfrance.com/festival/fetes-johanniques-fetes-de-jeanne-darc-dorleans"
+   ],
+   [
+    "Ville d'Orléans : l'appel à projets du Festival de Loire 2027",
+    "https://www.orleans.fr/fileadmin/orleans/MEDIA/presse/CP_-_FDL_2027_-_appel_a_projet-2.pdf"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Bourgogne et la cathédrale",
+    "Restaurants et vieilles façades, le plus demandé."
+   ],
+   [
+    "La gare et la République",
+    "Tramway et trains, pour une nuit d'étape."
+   ],
+   [
+    "Les quais de Loire",
+    "Promenade et fêtes, animés l'été."
+   ],
+   [
+    "Saint-Marceau",
+    "Rive sud, plus calme et plus facile en voiture."
+   ]
+  ],
+  "qPhoto": "À Orléans, écris de quelle gare tu parles. Entre Orléans-Centre et Les Aubrais, tes voyageurs se trompent facilement.",
+  "qMenage": "À Orléans, garde deux jeux de linge par lit. Les séjours d'une nuit s'enchaînent vite en semaine."
+ },
+ {
+  "slug": "cavalaire-sur-mer",
+  "nom": "Cavalaire-sur-Mer",
+  "insee": "83036",
+  "taxe": [
+   "Cavalaire-sur-Mer|83",
+   "CAVALAIRE-SUR-MER"
+  ],
+  "coords": [
+   43.17,
+   6.53
+  ],
+  "adr": "150-160 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~1 360 annonces",
+  "desc": "Une grande baie de sable, un port et des collines, au sud du golfe de Saint-Tropez. Des familles l'été, une ville plus calme mais ouverte le reste de l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/cavalaire-sur-mer/overview",
+  "usage": "<strong>Déclaration sur Déclaloc, première étape selon la commune</strong>, avant toute location. Pour un logement qui n'est pas votre résidence principale, le portail de la taxe de séjour renvoie vers la mairie au sujet du changement d'usage : appelez-la avant de publier l'annonce.",
+  "pics": [
+   "Mi-février : le corso du Mimosa (les 13 et 14 février en 2027)",
+   "14 juillet : le feu d'artifice",
+   "De fin juillet à fin août : le festival des Tragos, en plein air (du 27 juillet au 30 août en 2026)",
+   "15 août : concert et feu d'artifice sur la baie"
+  ],
+  "menage": [
+   "<strong>Sable :</strong> un pied de douche dehors et un aspirateur puissant, sinon les siphons se bouchent.",
+   "<strong>Samedis d'été :</strong> la route du littoral sature : l'équipe doit habiter Cavalaire ou La Croix-Valmer.",
+   "<strong>Réouverture de février :</strong> passez une semaine avant le corso pour aérer et relancer le chauffage."
+  ],
+  "photo": [
+   "<strong>La baie depuis le balcon :</strong> le matin, avant la brume de chaleur.",
+   "<strong>La marche jusqu'à la plage :</strong> donnez les minutes avec une poussette, pas à vol d'oiseau.",
+   "<strong>Le parking :</strong> une place privée se photographie, elle vaut cher en août."
+  ],
+  "sources": [
+   [
+    "Ville de Cavalaire : la taxe de séjour et la déclaration",
+    "https://www.cavalaire.fr/taxe-de-sejour"
+   ],
+   [
+    "Commune de Cavalaire-sur-Mer : Déclaloc",
+    "https://cavalaire.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : le corso du Mimosa",
+    "https://cotedazurfrance.fr/offres/corso-du-mimosa-cavalaire-sur-mer-fr-2905179/"
+   ],
+   [
+    "Côte d'Azur France : le festival des Tragos",
+    "https://cotedazurfrance.fr/offres/festival-des-tragos-cavalaire-sur-mer-fr-2996760"
+   ],
+   [
+    "Côte d'Azur France : la soirée du 15 août",
+    "https://cotedazurfrance.fr/offres/15-aout-soiree-dj-la-fievre-des-annees-80-90-et-2000-et-feu-dartifice-cavalaire-sur-mer-fr-5563002/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et le centre",
+    "Tout à pied, animé en saison."
+   ],
+   [
+    "Le front de mer",
+    "Face à la plage, les prix les plus hauts."
+   ],
+   [
+    "Pardigon",
+    "Pins et sable, vers La Croix-Valmer."
+   ],
+   [
+    "Les hauteurs",
+    "Vue sur la baie, voiture utile."
+   ]
+  ],
+  "qPhoto": "À Cavalaire, donne le temps à pied jusqu'à la plage avec une poussette. Ce sont surtout des familles qui te lisent.",
+  "qMenage": "À Cavalaire, prends une équipe qui habite sur place. Le samedi en août, la route du bord de mer est bouchée."
+ },
+ {
+  "slug": "villefranche-sur-mer",
+  "nom": "Villefranche-sur-Mer",
+  "insee": "06159",
+  "taxe": [
+   "Villefranche-sur-Mer|06",
+   "VILLEFRANCHE-SUR-MER"
+  ],
+  "coords": [
+   43.7,
+   7.31
+  ],
+  "adr": "220-230 €/nuit",
+  "occ": "65 % d'occupation",
+  "ann": "~570 annonces",
+  "desc": "Une rade profonde, des façades ocre et une plage au pied de la gare, entre Nice et Monaco. Une clientèle souvent étrangère, du printemps à l'automne.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/villefranche-sur-mer/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à obtenir avant de louer</strong>, d'après le règlement propre à la commune, en vigueur depuis le 1er juillet 2024. Toutes les locations touristiques, résidence principale comprise, se déclarent en mairie et portent un numéro d'enregistrement. Le guide de la ville détaille les démarches.",
+  "pics": [
+   "Mi-février : le combat naval fleuri (le 15 février en 2027, selon la météo)",
+   "Février : le carnaval de Nice, à quelques minutes en train",
+   "D'avril à octobre : la plage des Marinières",
+   "Mai : le festival de Cannes et le Grand Prix de Monaco"
+  ],
+  "menage": [
+   "<strong>Escaliers de la vieille ville :</strong> pas de voiture devant la porte : prévoyez du linge léger et du temps de portage.",
+   "<strong>Voyageurs étrangers :</strong> un guide en anglais près de la machine évite les appels le soir.",
+   "<strong>Air marin :</strong> essuyez robinets et garde-corps à chaque passage, le sel les attaque."
+  ],
+  "photo": [
+   "<strong>La rade :</strong> le matin, quand le soleil éclaire les façades et le cap Ferrat.",
+   "<strong>Le nombre de marches :</strong> écrivez-le : une valise de vingt kilos change tout.",
+   "<strong>La gare :</strong> Nice et Monaco sans voiture, dites-le dès les premières lignes."
+  ],
+  "sources": [
+   [
+    "Ville de Villefranche-sur-Mer : le guide du propriétaire de meublé 2026",
+    "https://villefranche-sur-mer.fr/wp-content/uploads/2026/02/2026-compressed-Guide-du-Proprietaire-de-Meubles-de-Tourisme-Commune-de-VSM.pdf"
+   ],
+   [
+    "Ville de Villefranche-sur-Mer : le règlement du changement d'usage",
+    "https://www.villefranche-sur-mer.fr/wp-content/uploads/2025/06/Reglement-des-changements-dusage-Villefranche-sur-mer.pdf"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : le combat naval fleuri",
+    "https://cotedazurfrance.fr/offres/combat-naval-fleuri-villefranche-sur-mer-fr-3840892/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La vieille ville",
+    "Ruelles, port et restaurants, sans voiture."
+   ],
+   [
+    "Les Marinières",
+    "La plage et la gare, côte à côte."
+   ],
+   [
+    "La Darse",
+    "L'ancien port, plus tranquille."
+   ],
+   [
+    "Les hauteurs",
+    "Villas et vue sur la rade, voiture conseillée."
+   ]
+  ],
+  "qPhoto": "À Villefranche, écris le nombre de marches jusqu'à la porte. Tes voyageurs te remercieront au moment des valises.",
+  "qMenage": "À Villefranche, prévois le temps de portage du linge. Dans la vieille ville, aucune voiture ne s'arrête devant la porte."
+ },
+ {
+  "slug": "arras",
+  "nom": "Arras",
+  "insee": "62041",
+  "taxe": [
+   "Arras|62",
+   "ARRAS"
+  ],
+  "coords": [
+   50.29,
+   2.78
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~450 annonces",
+  "desc": "Deux places baroques, un beffroi et des caves sous la ville, à moins d'une heure de Paris en TGV. Les week-ends et le marché de Noël remplissent vite.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france",
+  "usage": "<strong>Déclaration préalable en mairie avant de louer</strong>, rappelée par la communauté urbaine d'Arras sur son portail de taxe de séjour. Le futur numéro national y est annoncé pour début 2027. Je n'ai pas trouvé de règle locale sur le changement d'usage : demandez à la mairie et gardez sa réponse par écrit.",
+  "pics": [
+   "De fin novembre à fin décembre : la Ville de Noël (à partir du 27 novembre en 2026)",
+   "Début juillet : le Main Square Festival (du 2 au 4 juillet en 2027)",
+   "Avril et novembre : les visites de mémoire, Vimy et la carrière Wellington",
+   "Toute l'année : les marchés sur les places"
+  ],
+  "menage": [
+   "<strong>Marché de Noël :</strong> cinq semaines pleines : fixez l'équipe et le linge dès octobre.",
+   "<strong>Festival à la Citadelle :</strong> boue et arrivées en pleine nuit, prévoyez une heure de ménage en plus.",
+   "<strong>Maisons à étages :</strong> hautes et étroites, un aspirateur par niveau fait gagner du temps."
+  ],
+  "photo": [
+   "<strong>Le beffroi ou les places :</strong> si une fenêtre les montre, ouvrez l'annonce avec elle.",
+   "<strong>Décembre :</strong> une photo prise pendant les illuminations sert chaque hiver.",
+   "<strong>La gare à pied :</strong> comptez les minutes : beaucoup viennent en train."
+  ],
+  "sources": [
+   [
+    "Communauté urbaine d'Arras : déclarer un meublé de tourisme",
+    "https://cuarras.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : le Main Square Festival 2027",
+    "https://www.sortiraparis.com/en/getaways-from-paris/northeast/articles/50212-main-square-festival-muse-to-headline-the-2027-edition"
+   ],
+   [
+    "Oniva : la Ville de Noël d'Arras 2026",
+    "https://onivapp.com/blog/marche-de-noel-arras-2026"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Les places",
+    "Grand'Place et place des Héros, au cœur des fêtes."
+   ],
+   [
+    "La gare",
+    "Pratique en TGV, à pied du centre."
+   ],
+   [
+    "La Citadelle",
+    "Festival, bois et calme le reste de l'année."
+   ],
+   [
+    "Le quartier Méaulens",
+    "Résidentiel, au bord de l'eau."
+   ]
+  ],
+  "qPhoto": "À Arras, garde une photo des places illuminées. Elle te servira chaque hiver pour le marché de Noël.",
+  "qMenage": "À Arras, réserve ton équipe dès octobre. En décembre, les départs s'enchaînent cinq semaines de suite."
+ },
+ {
+  "slug": "la-tranche-sur-mer",
+  "nom": "La Tranche-sur-Mer",
+  "insee": "85294",
+  "taxe": [
+   "La Tranche-sur-Mer|85",
+   "LA TRANCHE-SUR-MER"
+  ],
+  "coords": [
+   46.34,
+   -1.44
+  ],
+  "adr": "120-130 €/nuit",
+  "occ": "53 % d'occupation",
+  "ann": "~760 annonces",
+  "desc": "Des kilomètres de sable plein sud, une jetée et la forêt derrière, en face de l'île de Ré. Une station de familles et de sports de vent.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/pays-de-la-loire/la-tranche-sur-mer/overview",
+  "usage": "<strong>Déclaration obligatoire avant de louer, en ligne sur le portail de la commune</strong> : la mairie donne les identifiants et vous remet un récépissé. À partir du 1er janvier 2027, elle collecte la taxe de séjour toute l'année et plus seulement en saison. Demandez-lui aussi si un changement d'usage est nécessaire.",
+  "pics": [
+   "14 juillet et début août : les grands vide-greniers (les 14 juillet et 1er août en 2027)",
+   "De juin à septembre : la plage et les familles",
+   "Printemps et automne : le vent, pour la planche et le kite",
+   "Avril : les vacances de printemps"
+  ],
+  "menage": [
+   "<strong>Sable partout :</strong> douche extérieure, tapis épais et housses lavables sur les canapés.",
+   "<strong>Départs du samedi :</strong> presque tout le monde part le même jour : proposez aussi le dimanche.",
+   "<strong>Maisons fermées l'hiver :</strong> aérez, contrôlez l'eau chaude et les joints avant avril."
+  ],
+  "photo": [
+   "<strong>La terrasse dressée :</strong> table, parasol et barbecue : c'est là que vivent les familles.",
+   "<strong>Le garage à planches :</strong> montrez la place pour les voiles et les vélos.",
+   "<strong>Les couchages enfants :</strong> photographiez les lits superposés et leur barrière."
+  ],
+  "sources": [
+   [
+    "Ville de La Tranche-sur-Mer : la taxe de séjour et la déclaration",
+    "https://www.latranchesurmer.fr/taxe-de-sejour/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Vide-greniers.org : le vide-greniers du 14 juillet 2027",
+    "https://vide-greniers.org/evenement/834937"
+   ],
+   [
+    "Office de tourisme de La Tranche-sur-Mer : l'agenda",
+    "https://www.latranchesurmer-tourisme.fr/que-faire/agenda"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la jetée",
+    "Commerces et plage, tout à pied."
+   ],
+   [
+    "La Grière",
+    "Maisons de vacances près de la forêt."
+   ],
+   [
+    "La Terrière",
+    "Dunes et vagues, plus sauvage."
+   ],
+   [
+    "Le plan d'eau du Maupas",
+    "Pour débuter la voile en famille."
+   ]
+  ],
+  "qPhoto": "À La Tranche, montre où ranger une planche et quatre vélos. C'est ce qui décide une famille.",
+  "qMenage": "À La Tranche, mets un tapis épais à chaque entrée. Le sable s'arrête là, et ton équipe gagne du temps."
+ },
+ {
+  "slug": "vars",
+  "nom": "Vars",
+  "insee": "05177",
+  "taxe": [
+   "Vars|05",
+   "VARS"
+  ],
+  "coords": [
+   44.59,
+   6.69
+  ],
+  "adr": "165-175 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~1 600 annonces",
+  "desc": "Une station de la Forêt Blanche, reliée à Risoul, avec 185 km de pistes et beaucoup de soleil. L'hiver fait l'année, l'été reste doux et moins cher.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/vars/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La mairie de Vars tient aussi son propre portail pour la taxe de séjour. Je n'ai pas trouvé de règle propre à Vars sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De début décembre à mi-avril : le ski (du 5 décembre 2026 au 11 avril 2027, selon la neige)",
+   "Février : les vacances scolaires",
+   "Mars : les Speed Masters, le ski le plus rapide du monde",
+   "Avril : le Vars Spring Festival"
+  ],
+  "menage": [
+   "<strong>Samedi de rotation :</strong> tout change le même jour : réservez l'équipe avant l'ouverture de la station.",
+   "<strong>Kitchenettes :</strong> fondue et raclette laissent des traces, vérifiez l'appareil et la hotte.",
+   "<strong>Petites surfaces :</strong> six couchages dans 30 m² : comptez couettes et oreillers à chaque départ."
+  ],
+  "photo": [
+   "<strong>Le casier à skis :</strong> une photo, avec son numéro et sa clé.",
+   "<strong>Les pistes vues du balcon :</strong> par ciel bleu, après une chute de neige.",
+   "<strong>La distance aux remontées :</strong> en minutes, chaussures aux pieds."
+  ],
+  "sources": [
+   [
+    "Mairie de Vars : le portail de la taxe de séjour",
+    "https://vars.taxesejour.fr/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Envie de Queyras : la saison 2026-2027 à Vars",
+    "https://www.envie-de-queyras.com/agenda/ouverture-station-vars-hiver-2026-2027/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Les Claux",
+    "Au pied des pistes, le plus demandé."
+   ],
+   [
+    "Sainte-Marie",
+    "Village et remontées, plus paisible."
+   ],
+   [
+    "Saint-Marcellin",
+    "Le vieux village et ses maisons de pierre."
+   ],
+   [
+    "Sainte-Catherine",
+    "Hameau calme, navette ou voiture."
+   ]
+  ],
+  "qPhoto": "À Vars, compte les minutes jusqu'aux remontées, chaussures de ski aux pieds. Les Claux et Sainte-Marie, ce n'est pas pareil.",
+  "qMenage": "À Vars, réserve ton équipe avant décembre. Le samedi, toute la station change de locataires en même temps."
+ },
+ {
+  "slug": "la-croix-valmer",
+  "nom": "La Croix-Valmer",
+  "insee": "83048",
+  "taxe": [
+   "La Croix-Valmer|83",
+   "LA CROIX-VALMER"
+  ],
+  "coords": [
+   43.21,
+   6.57
+  ],
+  "adr": "365-375 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~960 annonces",
+  "desc": "Des vignes, des collines et la plage de Gigaro, au départ du sentier du cap Lardier. Surtout des villas avec piscine, à des prix élevés l'été.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/la-croix-valmer/overview",
+  "usage": "<strong>Déclaration sur Déclaloc ou par formulaire en mairie</strong>, avant de louer. Le portail de la commune demande de passer par la mairie pour le changement d'usage. Il indique que le numéro national n'est pas encore appliqué, mais Airbnb a déjà cité la commune parmi celles qui en exigent un : faites-vous confirmer la règle.",
+  "pics": [
+   "Fin juin : le festival des Anches d'Azur (du 26 au 28 juin en 2026)",
+   "Juillet et août : les soirées dans les domaines viticoles",
+   "De mai à octobre : le sentier du cap Lardier",
+   "Septembre : les vendanges et une mer encore chaude"
+  ],
+  "menage": [
+   "<strong>Villas à piscine :</strong> équipe, pisciniste et jardinier : un planning commun évite qu'ils se gênent.",
+   "<strong>Attentes élevées :</strong> à ce prix, lits repassés, savon neuf et contrôle photo à chaque arrivée.",
+   "<strong>Pins et poussière :</strong> terrasses à souffler le matin même, pas la veille."
+  ],
+  "photo": [
+   "<strong>La piscine au lever du jour :</strong> sans ombre dure, avec les collines derrière.",
+   "<strong>Une série par saison :</strong> les vignes de septembre font vendre l'arrière-saison.",
+   "<strong>Le plan des chambres :</strong> dites qui dort où, les groupes le demandent toujours."
+  ],
+  "sources": [
+   [
+    "Commune de La Croix-Valmer : Déclaloc",
+    "https://lacroixvalmer.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Airbnb : l'enregistrement dans cinq villes de la région",
+    "https://news.airbnb.com/fr/airbnb-lance-lenregistrement-dans-5-nouvelles-villes-de-la-region-paca"
+   ]
+  ],
+  "evSources": [
+   [
+    "Golfe de Saint-Tropez : le festival des Anches d'Azur",
+    "https://www.golfe-saint-tropez-information.com/fr/animation/distractions-et-loisirs/la-croix-valmer/29eme-festival-des-anches-d-azur-6827312"
+   ],
+   [
+    "Provence-Alpes-Côte d'Azur : les Estivales du Domaine de la Croix",
+    "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/les-estivales-at-domaine-de-la-croix-la-croix-valmer-en-5050044/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "Commerces et vie à l'année."
+   ],
+   [
+    "Gigaro",
+    "Plage et sentier du cap Lardier."
+   ],
+   [
+    "Le Débarquement",
+    "Longue plage, vers Cavalaire."
+   ],
+   [
+    "Les collines",
+    "Villas, vignes et vue sur la mer."
+   ]
+  ],
+  "qPhoto": "À La Croix-Valmer, écris qui dort où. Les groupes comparent les chambres avant de regarder la piscine.",
+  "qMenage": "À La Croix-Valmer, demande une photo de chaque pièce après le ménage. À ce prix, tes voyageurs voient tout."
+ },
+ {
+  "slug": "apt",
+  "nom": "Apt",
+  "insee": "84003",
+  "taxe": [
+   "Apt|84",
+   "APT"
+  ],
+  "coords": [
+   43.88,
+   5.39
+  ],
+  "adr": "190-200 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~400 annonces",
+  "desc": "Le grand marché du samedi, les fruits confits et les ocres tout autour, au cœur du Luberon. Maisons de village au centre, mas avec piscine à la campagne.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/apt/overview",
+  "usage": "<strong>Déclaration en mairie obligatoire</strong>, rappelée par la communauté de communes du Pays d'Apt Luberon, à refaire si les informations changent. Une résidence principale se loue 120 jours par an au plus. Pour une résidence secondaire, demandez à la mairie si un changement d'usage est exigé : je n'ai pas trouvé de règle propre à Apt.",
+  "pics": [
+   "Chaque samedi matin : le grand marché",
+   "Août : le festival de quatuors du Luberon",
+   "De mai à septembre : les ocres de Rustrel et de Roussillon",
+   "Décembre : les marchés de Noël"
+  ],
+  "menage": [
+   "<strong>Poussière d'ocre :</strong> elle tache serviettes et draps clairs : un tapis dehors et du linge foncé pour les chaussures.",
+   "<strong>Arrivées du samedi :</strong> le marché bloque le centre le matin, fixez l'arrivée à partir de 16 h.",
+   "<strong>Mas isolés :</strong> regroupez piscine, jardin et ménage, chaque trajet compte."
+  ],
+  "photo": [
+   "<strong>La lumière du soir :</strong> la pierre et les volets prennent leur vraie couleur.",
+   "<strong>La table sous l'arbre :</strong> dressée simplement, elle raconte le séjour.",
+   "<strong>Les villages autour :</strong> donnez trois temps de route : Roussillon, Bonnieux, Gordes."
+  ],
+  "sources": [
+   [
+    "Pays d'Apt Luberon : les questions sur la taxe de séjour et la déclaration",
+    "https://taxedesejour.paysapt-luberon.fr/foire-aux-questions"
+   ]
+  ],
+  "evSources": [
+   [
+    "Provence Guide : le marché d'Apt",
+    "https://www.provenceguide.com/fetes-et-manifestations/luberon/marche-dapt/provence-781517-1.html"
+   ],
+   [
+    "Ville d'Apt : l'agenda de l'été 2026",
+    "https://www.apt.fr/wp-content/uploads/2026/07/Agenda-ete-Calameo-site-ville.pdf"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien",
+    "Cathédrale, ruelles et marché du samedi."
+   ],
+   [
+    "Les bords du Calavon",
+    "À plat, près de la véloroute."
+   ],
+   [
+    "Les hauteurs",
+    "Maisons avec vue sur le Luberon."
+   ],
+   [
+    "La campagne",
+    "Mas et piscines, voiture indispensable."
+   ]
+  ],
+  "qPhoto": "À Apt, donne les temps de route vers Roussillon, Bonnieux et Gordes. Tes voyageurs choisissent la ville pour ça.",
+  "qMenage": "À Apt, fixe les arrivées du samedi après 16 h. Le matin, le marché bloque le centre et ton équipe avec."
+ },
+ {
+  "slug": "colomiers",
+  "nom": "Colomiers",
+  "insee": "31149",
+  "taxe": [
+   "Colomiers|31",
+   "COLOMIERS"
+  ],
+  "coords": [
+   43.61,
+   1.33
+  ],
+  "adr": "50-60 €/nuit",
+  "occ": "69 % d'occupation",
+  "ann": "~170 annonces",
+  "desc": "La ville voisine de Toulouse et des usines d'avions, reliée au centre par le train. Des ingénieurs, des équipes de chantier et peu de touristes.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/colomiers/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le règlement trouvé sur le site de Toulouse Métropole parle de la ville de Toulouse. Je n'ai pas trouvé de règle propre à Colomiers sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Du lundi au vendredi : les missions dans l'aéronautique",
+   "Novembre : le Festival BD (du 20 au 22 novembre en 2026)",
+   "De septembre à juin : stages et formations",
+   "Saison de rugby : les matchs de l'US Colomiers"
+  ],
+  "menage": [
+   "<strong>Longs séjours :</strong> proposez un passage par semaine avec linge propre, c'est un vrai plus.",
+   "<strong>Appartements récents :</strong> rapides à faire, mais contrôlez la clim et ses filtres.",
+   "<strong>Départs du vendredi :</strong> l'équipe passe le week-end, le logement est prêt le lundi."
+  ],
+  "photo": [
+   "<strong>Le bureau et le wifi :</strong> montrez la table et écrivez le débit mesuré.",
+   "<strong>La cuisine équipée :</strong> four, lave-linge et rangements : on y vit plusieurs semaines.",
+   "<strong>La place de parking :</strong> photographiée, avec la hauteur si elle est en sous-sol."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ],
+   [
+    "Toulouse Métropole : louer un meublé pour de courtes durées",
+    "https://metropole.toulouse.fr/demarches/louer-un-local-meuble-pour-du-tourisme-ou-de-courtes-durees"
+   ]
+  ],
+  "evSources": [
+   [
+    "Toulouse Métropole : le Festival BD de Colomiers",
+    "https://metropole.toulouse.fr/agenda/festival-bd-colomiers"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre",
+    "Hall Comminges, commerces et mairie."
+   ],
+   [
+    "La gare",
+    "Train direct vers Toulouse."
+   ],
+   [
+    "Les Ramassiers",
+    "Logements récents, près des usines."
+   ],
+   [
+    "Le Perget",
+    "Entreprises et maisons, en voiture."
+   ]
+  ],
+  "qPhoto": "À Colomiers, écris le débit de ton wifi. Tes voyageurs travaillent et restent souvent plusieurs semaines.",
+  "qMenage": "À Colomiers, propose un ménage par semaine. Pour un séjour d'un mois, c'est ce qui te distingue."
+ },
+ {
+  "slug": "saint-laurent-du-var",
+  "nom": "Saint-Laurent-du-Var",
+  "insee": "06123",
+  "taxe": [
+   "Saint-Laurent-du-Var|06",
+   "SAINT-LAURENT-DU-VAR"
+  ],
+  "coords": [
+   43.68,
+   7.19
+  ],
+  "adr": "110-120 €/nuit",
+  "occ": "66 % d'occupation",
+  "ann": "~540 annonces",
+  "desc": "Un port de plaisance, une longue promenade et l'aéroport de Nice juste de l'autre côté du Var. Plus abordable que Nice, avec des séjours toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/saint-laurent-du-var/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Les règles de Nice, sa voisine, ne valent pas automatiquement ici. Je n'ai pas trouvé de règle propre à Saint-Laurent-du-Var sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "10 août : la fête de la Saint-Laurent",
+   "Veille du 14 juillet : le feu d'artifice (le 13 juillet en 2026)",
+   "Février : le carnaval de Nice",
+   "Décembre : les fêtes de Noël et leur feu d'artifice (le 19 décembre en 2026)"
+  ],
+  "menage": [
+   "<strong>Vols tôt et tard :</strong> l'aéroport est à côté : serrure à code et ménage calé sur les horaires.",
+   "<strong>Résidences du port :</strong> badges et codes à compter à chaque départ, un badge perdu se paie.",
+   "<strong>Longue saison :</strong> peu de creux dans l'année, prévoyez un remplaçant pour les congés de l'équipe."
+  ],
+  "photo": [
+   "<strong>Le trajet jusqu'à l'aéroport :</strong> en minutes et en moyen de transport, c'est votre meilleur argument.",
+   "<strong>Le double vitrage :</strong> avions et route : montrez les fenêtres et parlez du bruit franchement.",
+   "<strong>La promenade du bord de mer :</strong> en fin de journée, avec le port."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ],
+   [
+    "Métropole Nice Côte d'Azur : louer un meublé touristique à Nice",
+    "https://www.nicecotedazur.org/services/logement/autorisations-de-changements-dusage/logements-en-meubles-touristiques/particuliers/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : la fête de la Saint-Laurent",
+    "https://cotedazurfrance.fr/offres/fete-de-la-saint-laurent-2026-saint-laurent-du-var-fr-6407045/"
+   ],
+   [
+    "Côte d'Azur France : le prélude à la fête nationale",
+    "https://cotedazurfrance.fr/offres/prelude-a-la-fete-nationale-2026-saint-laurent-du-var-fr-6407095/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port",
+    "Restaurants et bateaux, le plus vivant."
+   ],
+   [
+    "Le bord de mer",
+    "Plages de galets et promenade."
+   ],
+   [
+    "Le vieux village",
+    "Ruelles et église, à l'écart du bruit."
+   ],
+   [
+    "Le centre et la gare",
+    "Commerces et train vers Nice."
+   ]
+  ],
+  "qPhoto": "À Saint-Laurent-du-Var, écris le temps exact jusqu'à l'aéroport. C'est ce que cherchent beaucoup de voyageurs.",
+  "qMenage": "À Saint-Laurent-du-Var, compte les badges à chaque départ. Dans les résidences du port, les refaire coûte cher."
+ }
+]

@@ -22,7 +22,7 @@ async function api(params) {
     if (r.status === 429 || r.status >= 500) { await wait(5000 * (i + 1)); continue }
     const j = await r.json()
     // Moteur de recherche de Commons saturé (28/12/2026 : 8 villes sur 10 sans photo) : réessayer
-    if (/too-busy|ratelimited|maxlag/.test(j.error?.code ?? '') && i < 5) { await wait(8000 * (i + 1)); continue }
+    if (/too-busy|ratelimited|maxlag/.test(j.error?.code ?? '') && i < 3) { await wait(8000 * (i + 1)); continue }
     return j
   }
   throw new Error('Commons indisponible')
@@ -49,7 +49,7 @@ if (mode === 'chercher') {
     const recherches = propres ? propres.split(';') : [`incategory:"Quality images of ${nom}"`, `"${nom}" panorama filew:>2000`, `"${nom}" ville vue filew:>2000`]
     const vus = new Map()
     for (const q of recherches) {
-      const j = await api({ action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '15', gsrsearch: q, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '480' })
+      const j = await api({ action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '15', gsrsearch: q, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '480' }).catch(() => ({ error: { code: 'indisponible' } }))
       if (j.error) console.log(`  ${q} : ${j.error.code}`)
       for (const p of Object.values(j.query?.pages ?? {}).sort((a, b) => a.index - b.index)) {
         const x = info(p)

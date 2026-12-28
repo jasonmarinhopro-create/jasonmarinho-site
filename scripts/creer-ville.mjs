@@ -55,7 +55,7 @@ const villes = slugsArg.split(',').map(slug => {
   const L = VILLES_LOCAL[slug]
   if (!L) throw new Error(`${slug} : ajoute d'abord son bloc vérifié dans scripts/data/villes-local.mjs`)
   if (!L.marche?.sources?.length) throw new Error(`${slug} : indique dans villes-local.mjs la source des chiffres du marché (marche.sources, marche.releve)`)
-  return { slug, commune: (slugsArg.includes(',') ? null : communeArg) || city.name }
+  return { slug, commune: (slugsArg.includes(',') ? null : communeArg) || (slug === 'alpe-d-huez' ? 'Huez' : city.name) }
 })
 
 // 1. Pages
