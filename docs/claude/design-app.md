@@ -130,3 +130,7 @@ Maquette validée par Jason après deux retours. Ses décisions, à garder :
 - **Compte « À part »** (menu du panneau d'un hôte) : hors des chiffres, des groupes et des relances de ces pages ; plus de nouveautés après `FIGEES_APRES` (cloche, page Nouveautés), ni badge de formation, ni lettre du mois. Repose sur `profiles.masquer_annonces_formations`. Ne ferme pas l'accès : l'app reste visible telle qu'elle est.
 - **Renouvellement et résiliation** : lus chez Stripe (`lib/stripe/abonnements-admin.ts`, gardés 10 minutes), rien d'affiché si Stripe ne répond pas.
 - Fiches d'exemple, vue en liste et tuiles de chiffres retirées.
+
+## SOS Hôte (28/12/2026)
+
+Fenêtre depuis la bouée de l'en-tête (plein écran sur téléphone) : carte verte « Un voyageur te *fait douter ?* », deux cartes de situations, numéros d'urgence. Page d'une situation : carte verte avec barres d'étapes, message modifiable, une action jaune. Détails et refus de Jason : `espace-hote.md`, « SOS Hôte, version 2 ».

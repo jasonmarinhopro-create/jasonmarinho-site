@@ -41,8 +41,8 @@ const TYPES: Array<{
     key: 'suggestion',
     icon: Lightbulb,
     label: 'Proposer une amélioration',
-    subtitle: 'Étape manquante, template à ajouter, recours à mentionner',
-    placeholder: 'Que pourrait-on ajouter ou améliorer dans ce scénario ?',
+    subtitle: 'Étape manquante, message à ajouter, recours à mentionner',
+    placeholder: 'Que pourrait-on ajouter ou améliorer ici ?',
   },
 ]
 
@@ -86,7 +86,7 @@ export default function SOSFeedbackBlock({ scenario, channel }: Props) {
     <>
       <div style={s.wrap}>
         <div style={s.intro}>
-          <strong style={{ color: 'var(--text)' }}>Ce scénario t&apos;a aidé ?</strong>
+          <strong style={{ color: 'var(--text)' }}>Ça t&apos;a aidé ?</strong>
           <span style={{ marginLeft: '6px' }}>
             Aide-moi à l&apos;améliorer pour les autres hôtes.
           </span>
@@ -176,10 +176,10 @@ export default function SOSFeedbackBlock({ scenario, channel }: Props) {
 
 const s: Record<string, React.CSSProperties> = {
   wrap: {
-    padding: '18px 20px',
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: '14px',
+    padding: '20px',
+    background: 'var(--panel-bg)',
+    border: '1px solid var(--panel-border)',
+    borderRadius: '20px',
   },
   intro: {
     fontSize: '13.5px',
@@ -195,9 +195,9 @@ const s: Record<string, React.CSSProperties> = {
   btn: {
     display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px',
     padding: '12px 14px',
-    border: '1px solid var(--border-2)',
-    borderRadius: '10px',
-    background: 'var(--bg)',
+    border: 'none',
+    borderRadius: '14px',
+    background: 'var(--tile-bg)',
     cursor: 'pointer',
     textAlign: 'left' as const,
     fontFamily: 'inherit',

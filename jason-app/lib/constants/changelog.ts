@@ -29,6 +29,13 @@ export function changelogFor(aPart: boolean | null | undefined): ChangelogEntry[
 // outils opérationnels) et on retire les détails techniques / refontes
 // internes / micro-ajustements UX qui n'apportent rien au quotidien d'un hôte.
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    id: 'sos-hote-v2',
+    date: '2026-12-28',
+    tag: 'amélioration',
+    title: 'SOS Hôte refait : une étape à la fois',
+    description: 'Un voyageur bloqué dehors, une panne, du bruit, un faux message : le bouton SOS te dit quoi faire, étape par étape, avec le message déjà rempli. Tu peux aussi vérifier un voyageur sans quitter la fenêtre.',
+  },
   // ─── Décembre 2026 ─────────────────────────────────────────────
   {
     id: 'notifications-dec-2026',

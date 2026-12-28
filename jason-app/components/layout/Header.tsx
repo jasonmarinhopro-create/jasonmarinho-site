@@ -365,7 +365,7 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
             )
           })()}
 
-          {/* SOS Hôte — hôte uniquement : les 6 scénarios (dégradation,
+          {/* SOS Hôte — hôte uniquement : les 9 situations (accès, panne,
               avis injuste, litige plateforme…) sont tous formulés du point
               de vue d'un hôte qui loue son logement, sans sens pour un
               photographe/ménage (prestataire) ou un investisseur (pré-achat). */}
