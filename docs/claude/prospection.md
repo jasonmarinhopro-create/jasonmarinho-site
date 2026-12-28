@@ -108,3 +108,7 @@ Jason : « tu tutoies sur les mails, ne fais plus ça », « les mails commencen
 - Workflow « Prospection » : `relances_essai` (compte) puis `relances_envoyer` (3 par appel, espacés, mêmes garde-fous que le clic de Jason : limite de 90 par jour, jamais deux fois, jamais après un stop).
 - Une réponse envoyée depuis Gmail à une AUTRE adresse du même pro n'est pas vue par la base : relire le fil Gmail avant d'écrire « pardon pour le délai ».
 - Relire chaque fil avant de relancer : un refus, un au revoir de Jason ou un pro hors sujet se classe, il ne se relance pas.
+
+## Envois : le serveur seul, plus GitHub (28/12/2026)
+- Passages du lundi au vendredi à 7 h 15 UTC (tous les envois du jour), puis 10 h 25 et 14 h 25 UTC (rattrapage et lecture des réponses) : `deploy/guidhote/crontab.txt`. `prospection-envois.yml` reste un secours à la main.
+- État de santé lit le vrai dernier passage (`outreach_settings.last_run_at`, `prospectionHealth`), pas GitHub. Pages lentes : beaucoup d'appels à la base ne compte que si la page dépasse 3 s.

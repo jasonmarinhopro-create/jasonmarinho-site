@@ -31,8 +31,9 @@ describe('slowPagesCheck', () => {
     expect(c.level).toBe('warn')
     expect(c.items[0].label).toBe('page /a')
   })
-  it('signale une page à trop d’appels même rapide', () => {
-    const c = slowPagesCheck([msg('page /b', 1800, 30), msg('page /b', 1700, 28), msg('page /b', 1900, 31)])
+  it('beaucoup d’appels : signalé si la page se fait attendre, pas si elle répond en 2 s', () => {
+    const c = slowPagesCheck([msg('page /b', 3800, 30), msg('page /b', 3700, 28), msg('page /b', 3900, 31)])
     expect(c.items[0].level).toBe('warn')
+    expect(slowPagesCheck([msg('page /b', 2100, 39), msg('page /b', 2200, 40), msg('page /b', 2300, 38)]).level).toBe('ok')
   })
 })

@@ -206,15 +206,12 @@ export interface WatchedWorkflow {
   label: string
   /** Au-delà, la tâche est considérée comme arrêtée */
   maxAgeHours: number
-  /** Seulement les jours ouvrés (prospection) */
-  weekdaysOnly?: boolean
 }
 
 export const WATCHED_WORKFLOWS: WatchedWorkflow[] = [
   { path: '.github/workflows/sauvegarde.yml', label: 'Sauvegarde de la base', maxAgeHours: 30 },
   { path: '.github/workflows/check-indexation.yml', label: 'Indexation Google', maxAgeHours: 30 },
   { path: '.github/workflows/process-actualites.yml', label: 'Publication des actualités', maxAgeHours: 50 },
-  { path: '.github/workflows/prospection-envois.yml', label: 'Envois de la prospection', maxAgeHours: 26, weekdaysOnly: true },
   { path: '.github/workflows/guidhote-mise-en-ligne.yml', label: 'Mise en ligne sur le serveur', maxAgeHours: 30 },
   { path: '.github/workflows/serveur-surveillance.yml', label: 'Surveillance du serveur', maxAgeHours: 30 },
 ]
@@ -229,11 +226,27 @@ export function workflowHealth(w: WatchedWorkflow, runs: WorkflowRun[], now: Dat
   const ageH = (now.getTime() - new Date(last.createdAt).getTime()) / 3_600_000
   const when = ageH < 1 ? 'il y a moins d\'une heure' : ageH < 48 ? `il y a ${Math.round(ageH)} h` : `il y a ${Math.round(ageH / 24)} jours`
   if (last.conclusion !== 'success') return { label: w.label, detail: `dernier passage en échec (${when})`, level: 'alert' }
-  // Le lundi matin, la prospection n'a pas tourné depuis vendredi : normal.
-  const day = now.getUTCDay()
-  const allowance = w.weekdaysOnly && (day === 0 || day === 6 || (day === 1 && now.getUTCHours() < 12)) ? 72 : 0
-  if (ageH > w.maxAgeHours + allowance) return { label: w.label, detail: `pas de passage depuis ${when.replace('il y a ', '')}`, level: 'warn' }
+  if (ageH > w.maxAgeHours) return { label: w.label, detail: `pas de passage depuis ${when.replace('il y a ', '')}`, level: 'warn' }
   return { label: w.label, detail: `réussi ${when}`, level: 'ok' }
+}
+
+/** Premier passage de la prospection sur le serveur (deploy/guidhote/crontab.txt), en UTC, du lundi au vendredi */
+const PROSPECTION_PASSAGE = { h: 7, min: 15 }
+
+/**
+ * Envois de la prospection (28/12/2026) : lancés par le serveur, plus par GitHub, dont les
+ * passages programmés arrivaient des heures en retard et déclenchaient de fausses alertes le
+ * lundi. On compare le dernier vrai passage au dernier attendu, avec une heure de marge.
+ */
+export function prospectionHealth(s: { lastRunAt: string | null; envoyesJour: number; pause: boolean }, now: Date): HealthItem {
+  const label = 'Envois de la prospection'
+  if (s.pause) return { label, detail: 'en pause (réglage de la page Prospection)', level: 'ok' }
+  const attendu = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), PROSPECTION_PASSAGE.h, PROSPECTION_PASSAGE.min))
+  while (now.getTime() - attendu.getTime() < 3_600_000 || attendu.getUTCDay() === 0 || attendu.getUTCDay() === 6) attendu.setUTCDate(attendu.getUTCDate() - 1)
+  const jour = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })
+  if (!s.lastRunAt || new Date(s.lastRunAt) < attendu) return { label, detail: `le passage du ${jour(attendu)} n'a pas eu lieu`, level: 'warn' }
+  const envoyes = s.envoyesJour ? `, ${s.envoyesJour} e-mail${s.envoyesJour > 1 ? 's' : ''} parti${s.envoyesJour > 1 ? 's' : ''} aujourd'hui` : ''
+  return { label, detail: `dernier passage le ${jour(new Date(s.lastRunAt))}${envoyes}`, level: 'ok' }
 }
 
 // ── Configuration (variables d'environnement) ────────────────────────────

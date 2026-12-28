@@ -6,6 +6,8 @@ import type { HealthCheck, HealthItem, HealthLevel } from './health'
 
 export const SLOW_PAGE_MS = 5000
 export const MANY_CALLS = 15
+/** Beaucoup d'appels n'est un problème que si la page se fait attendre (28/12/2026 : 39 appels en 2 s sur le serveur, fausse alerte) */
+export const MANY_CALLS_MS = 3000
 
 const RE = /^Serveur lent : (.+?) (\d+) ms \(.*?(?:· (\d+) appels)?/
 
@@ -35,7 +37,7 @@ export function slowPagesCheck(messages: string[]): HealthCheck {
   const rows = Array.from(by.entries())
     .map(([label, v]) => ({ label, n: v.ms.length, ms: median(v.ms), calls: v.calls.length ? median(v.calls) : null }))
     // Une page lente une seule fois (réveil de la base) ne dit rien
-    .filter(r => r.n >= 3 && (r.ms >= SLOW_PAGE_MS || (r.calls ?? 0) > MANY_CALLS))
+    .filter(r => r.n >= 3 && (r.ms >= SLOW_PAGE_MS || ((r.calls ?? 0) > MANY_CALLS && r.ms >= MANY_CALLS_MS)))
     .sort((a, b) => b.n * b.ms - a.n * a.ms)
   const items: HealthItem[] = rows.slice(0, 8).map(r => ({
     label: r.label,
@@ -48,7 +50,7 @@ export function slowPagesCheck(messages: string[]): HealthCheck {
     title: 'Pages lentes (7 jours)',
     level,
     summary: rows.length
-      ? `${rows.length} page${rows.length > 1 ? 's' : ''} souvent au-delà de ${SLOW_PAGE_MS / 1000} s ou de ${MANY_CALLS} appels à la base`
+      ? `${rows.length} page${rows.length > 1 ? 's' : ''} souvent au-delà de ${SLOW_PAGE_MS / 1000} s, ou de ${MANY_CALLS_MS / 1000} s avec plus de ${MANY_CALLS} appels à la base`
       : 'Aucune page régulièrement lente',
     items,
     advice: level === 'warn' ? 'Regrouper les lectures de la page dans une fonction SQL ou un cache (docs/claude/technique.md, « Fondations Supabase »).' : undefined,

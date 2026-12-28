@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  worst, overallSummary, stripeAccountIssues, isMissingRelation, workflowHealth, envHealth,
+  worst, overallSummary, stripeAccountIssues, isMissingRelation, workflowHealth, prospectionHealth, envHealth,
   serverHealthCheck, parseMeminfo, encryptionKeyValid,
   WATCHED_WORKFLOWS, type HealthCheck, type StripeAccountInfo,
 } from './health'
@@ -56,7 +56,6 @@ describe('isMissingRelation', () => {
 
 describe('workflowHealth', () => {
   const backup = WATCHED_WORKFLOWS.find(w => w.label === 'Sauvegarde de la base')!
-  const prosp = WATCHED_WORKFLOWS.find(w => w.weekdaysOnly)!
   const now = new Date('2026-10-07T10:00:00Z') // mercredi
   it('un passage annulé par un envoi plus récent ne compte pas comme un échec', () => {
     const r = workflowHealth(backup, [
@@ -88,10 +87,23 @@ describe('workflowHealth', () => {
   it('aucun passage : à surveiller', () => {
     expect(workflowHealth(backup, [], now).level).toBe('warn')
   })
-  it('prospection : le lundi matin, vendredi soir est normal', () => {
-    const monday = new Date('2026-10-12T08:00:00Z')
-    const r = workflowHealth(prosp, [{ path: prosp.path, status: 'completed', conclusion: 'success', createdAt: '2026-10-09T15:30:00Z' }], monday)
-    expect(r.level).toBe('ok')
+})
+
+describe('prospectionHealth', () => {
+  const s = (lastRunAt: string | null, pause = false) => ({ lastRunAt, envoyesJour: 0, pause })
+  const vendredi = '2026-12-25T07:21:00Z'
+  it('week-end et lundi avant le passage : vendredi suffit', () => {
+    expect(prospectionHealth(s(vendredi), new Date('2026-12-27T15:00:00Z')).level).toBe('ok')
+    expect(prospectionHealth(s(vendredi), new Date('2026-12-28T07:40:00Z')).level).toBe('ok')
+  })
+  it('lundi après le passage : à surveiller s’il manque, ok sinon', () => {
+    const lundi = new Date('2026-12-28T15:00:00Z')
+    expect(prospectionHealth(s(vendredi), lundi)).toMatchObject({ level: 'warn', detail: expect.stringContaining('lundi 28 décembre') })
+    expect(prospectionHealth({ ...s('2026-12-28T07:21:00Z'), envoyesJour: 50 }, lundi)).toMatchObject({ level: 'ok', detail: expect.stringContaining('50 e-mails partis') })
+  })
+  it('en pause : pas d’alerte ; jamais passé : à surveiller', () => {
+    expect(prospectionHealth(s(null, true), new Date(vendredi)).level).toBe('ok')
+    expect(prospectionHealth(s(null), new Date(vendredi)).level).toBe('warn')
   })
 })
 

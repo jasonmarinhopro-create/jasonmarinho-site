@@ -516,7 +516,7 @@ export async function runOutreach(db: Db, opts: { budgetMs?: number; force?: boo
 }
 
 /** Minuit à Paris pour la date `today` (heure d'été ou d'hiver). */
-function parisMidnight(today: string): Date {
+export function parisMidnight(today: string): Date {
   for (const off of ['+02:00', '+01:00']) {
     const t = new Date(`${today}T00:00:00${off}`)
     if (parisToday(t) === today && parisToday(new Date(t.getTime() - 1)) !== today) return t

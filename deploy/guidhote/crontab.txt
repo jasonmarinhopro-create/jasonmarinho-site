@@ -8,6 +8,8 @@ T=/srv/projets/guidhote/tache.sh
 5 11 * * *   $T '/api/cron/social-dispatch?midi=1' >/dev/null 2>&1
 5 17 * * *   $T '/api/cron/social-dispatch?soir=1' >/dev/null 2>&1
 15 7 * * 1-5 $T /api/cron/outreach >/dev/null 2>&1
+# Rattrapage et lecture des réponses dans la journée (plafond du jour respecté)
+25 10,14 * * 1-5 $T /api/cron/outreach >/dev/null 2>&1
 */5 * * * *  $T /api/cron/mails >/dev/null 2>&1
 17 * * * *   $T '/api/cron/jobs?trafic=1' >/dev/null 2>&1
 12 17 * * *  $T '/api/cron/jobs?messages=1' >/dev/null 2>&1

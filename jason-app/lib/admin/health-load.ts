@@ -5,13 +5,14 @@
 import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { slowPagesCheck } from './slow-pages'
+import { parisMidnight } from '@/lib/outreach/service'
 import { getServiceClient } from '@/lib/supabase/service'
 import { storageUsage } from '@/lib/pros/fiche-vitrine-server'
 import { stripe } from '@/lib/stripe/client'
 import { depositActBefore, parisToday } from '@/lib/stripe/deposit-window'
 import {
   type HealthCheck, type HealthItem, type HealthLevel, type StripeAccountInfo, type WorkflowRun, type WatchedWorkflow,
-  MIGRATION_PROBES, WATCHED_WORKFLOWS, freeQuotaCheck, envHealth, isMissingRelation, stripeAccountIssues, workflowHealth, worst,
+  MIGRATION_PROBES, WATCHED_WORKFLOWS, freeQuotaCheck, prospectionHealth, envHealth, isMissingRelation, stripeAccountIssues, workflowHealth, worst,
   nuitsSauvegarde, serverHealthCheck, parseMeminfo, encryptionKeyValid,
 } from './health'
 import { readFile, statfs } from 'node:fs/promises'
@@ -297,6 +298,16 @@ async function workflowRuns(w: WatchedWorkflow): Promise<WorkflowRun[]> {
   return runs
 }
 
+async function prospectionCheck(now: Date): Promise<HealthItem> {
+  const db = getServiceClient()
+  const [{ data, error }, envois] = await Promise.all([
+    db.from('outreach_settings').select('last_run_at, paused').eq('id', 1).maybeSingle(),
+    db.from('outreach_sends').select('id', { count: 'exact', head: true }).eq('status', 'envoye').gte('sent_at', parisMidnight(parisToday()).toISOString()),
+  ])
+  if (error) return { label: 'Envois de la prospection', detail: 'lecture impossible', level: 'unknown' }
+  return { ...prospectionHealth({ lastRunAt: data?.last_run_at ?? null, envoyesJour: envois.count ?? 0, pause: !!data?.paused }, now), href: '/dashboard/admin/prospection' }
+}
+
 async function workflowsCheck(): Promise<HealthCheck> {
   try {
     // Une requête par tâche (10 derniers passages, toutes branches : un passage
@@ -305,7 +316,8 @@ async function workflowsCheck(): Promise<HealthCheck> {
     const lists = await Promise.all(WATCHED_WORKFLOWS.map(w => workflowRuns(w)))
     const runs = lists.flat()
     const now = new Date()
-    const items = WATCHED_WORKFLOWS.map(w => ({ ...workflowHealth(w, runs, now), href: `https://github.com/${REPO}/actions/workflows/${w.path.split('/').pop()}` }))
+    const items: HealthItem[] = WATCHED_WORKFLOWS.map(w => ({ ...workflowHealth(w, runs, now), href: `https://github.com/${REPO}/actions/workflows/${w.path.split('/').pop()}` }))
+    items.splice(3, 0, await prospectionCheck(now))
     const level = worst(items.map(i => i.level ?? 'ok'))
     return {
       key: 'taches',

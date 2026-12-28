@@ -10,9 +10,8 @@ name: "Prospection : envois"
 # jours d'envoi réglés dans l'admin sont respectés (force: false).
 # Journaux publics : la route ne renvoie que des nombres.
 on:
-  schedule:
-    # 30/10/2026 : rien entre 6 h et 9 h 30 UTC, la base (offre gratuite) y décroche trois matins de suite
-    - cron: '5,35 9-17 * * 1-5'
+  # 28/12/2026 : plus de passage programmé ici. GitHub les lançait des heures en
+  # retard ; le serveur s'en charge (deploy/guidhote/crontab.txt). Secours à la main.
   workflow_dispatch:
 
 concurrency:
