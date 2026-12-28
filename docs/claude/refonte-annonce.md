@@ -5,6 +5,19 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Ouvert le 2
 ## Demande de Jason (28/12/2026)
 Vendre la refonte complète d'une annonce, un seul paiement, sans gestion derrière. Base : 39,98 € pour les 10 premiers, puis 59,98 € ; 49,98 € au plus au lancement. Compteur de places vrai (commandes payées). L'IA prépare, Jason relit et ajoute son avis. Exemple visible sur la page. Premier endroit de vente : juste après la note de `/services/analyse-annonce-airbnb`. Aucune promesse de réservations.
 
+## Deuxième tour (28/12/2026) : prix, suivi, page de vente
+**Demande de Jason** : garder « Ton annonce Airbnb refaite de A à Z » ; titre d'exemple plus fort ; de vrais conseils visibles sur la page ; prix ouverts (19, 29,98 ou 49,98 €) ; dire s'il faut un abonnement de suivi, sachant que les abonnements « saoulent » les gens. Cela remplace les prix du premier tour.
+
+**Recommandé, à valider** : 29,98 € pour les 10 premiers, puis 49,98 €. **Pas d'abonnement.** Un point à 30 jours est compris : Jason relit l'annonce en ligne et écrit ce qu'il ajusterait. Plus tard, si d'anciens clients le demandent, une mise à jour payée à l'unité.
+
+**Marché** (résumés de recherche du 28/12/2026, sauf Noctelys lu à la source ; prix à revérifier avant de les citer en public) :
+- Rapport automatique, un paiement : ScanStay 4,99 €, Sejorya 12 €, LouePlus 19 €, BnBoost 24,99 €, AuditHôte 29 € (nouvel audit gratuit à 30 jours).
+- Travail humain : rédacteur ComeUp dès 20 € (5,0 sur 248 avis, options en plus), Noctelys 59 € (bilan à 30 jours, suivi 29 € par mois), Tourisme Digital 97 € l'audit et 249 € avec réécriture, Olympe 190 €, StayScore 200 €, Smartstay dès 480 €, Agence BnB 500 € HT.
+- Airbnb propose ses propres outils IA de création d'annonce : l'IA seule se vend peu cher, la valeur est la relecture de Jason.
+- Volumes de recherche Google non mesurés (plus d'unités Semrush).
+
+**Page de vente** : la section avant / après donne quatre conseils avec leur raison (titre, première phrase, couverture, légendes), la note passe au second plan. Titre d'exemple : « T2 calme à 8 min à pied du Capitole, pour deux » (46 caractères ; la phrase dictée par Jason en fait 68, au-dessus des 50 permis, elle ouvre donc la description).
+
 ## Proposé, en attente de son accord
 - **Airbnb seulement au lancement.** Booking plus tard (voir plus bas).
 - **Le client garde la main** : il reçoit tout prêt à copier. Pas d'accès co-hôte au lancement (l'accès qui permet de modifier l'annonce ouvre aussi le reste : calendrier, messages).
@@ -31,7 +44,6 @@ Vendre la refonte complète d'une annonce, un seul paiement, sans gestion derri�
 - Booking : un compte par personne recommandé, créé par l'administrateur (partner.booking.com). La description serait générée par Booking à partir des informations saisies (documentation de Rentals United et de Hospitable).
 - Stripe : 1,5 % + 0,25 € par carte européenne standard. API Claude : 4 $ et 20 $ par million de jetons (Opus 5.6), 2 $ et 10 $ (Sonnet 5.6).
 - Règlement européen sur l'IA, article 50 : en vigueur depuis le 02/08/2026. Portée sur nos textes non tranchée ; la mention « préparé par l'IA, relu par moi » est affichée dans tous les cas.
-- BnBoost, ScanStay, Olympe, Tourisme Digital, Smartstay : prix non vérifiés.
 
 ## À régler avant la première vente
 - `cgvu.html` ne cite aucun médiateur de la consommation et ne prévoit la rétractation que par e-mail. Le sujet concerne **aussi les abonnements hôtes actuels** (rien modifié, à trancher avec Jason).
