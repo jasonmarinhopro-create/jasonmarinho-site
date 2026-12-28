@@ -31,6 +31,13 @@ export function changelogFor(aPart: boolean | null | undefined): ChangelogEntry[
 export const CHANGELOG: ChangelogEntry[] = [
   // ─── Décembre 2026 ─────────────────────────────────────────────
   {
+    id: 'notifications-dec-2026',
+    date: '2026-12-28',
+    tag: 'amélioration',
+    title: 'La cloche te dit quoi faire, et le fait avec toi',
+    description: 'Message d\'arrivée, contrat pas signé, caution à libérer : un bouton suffit, et tu as 8 secondes pour annuler un envoi. Sur la page Notifications, tu choisis ce qui sonne sur ton téléphone et ce qui peut partir tout seul.',
+  },
+  {
     id: 'trouver-voyageurs-dec-2026',
     date: '2026-12-25',
     tag: 'amélioration',
