@@ -3,8 +3,8 @@
 Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier à la main). Les plus récentes en premier.
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
-Commentaires des 30 derniers jours : 5 (nouveaux 2, réponses en attente d'envoi 0, envoyées 0, ignorés 3, échecs 0).
-Mis à jour le 2026-12-27 22:21 UTC.
+Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
+Mis à jour le 2026-12-27 23:46 UTC.
 
 - 2026-12-28 · carrousel · annonce-2027-5-retouches · FB pending · IG pending · stories FB pending IG pending · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
 - 2026-12-27 · reel · gel-plombier-avant-le-froid · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
