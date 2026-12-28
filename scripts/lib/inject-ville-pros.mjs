@@ -54,11 +54,13 @@ const VILLE_ALIASES = {
   'les-2-alpes': 'les-deux-alpes',
   '2-alpes': 'les-deux-alpes',
   luchon: 'bagneres-de-luchon',
+  trouville: 'trouville-sur-mer',
+  rueil: 'rueil-malmaison',
 }
 
 // Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
 // partie (28/12/2026) : retirées du texte avant la recherche. Même règle dans city-page.ts.
-const HOMONYMES = /(^|-)montreuil-(sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)(-[a-z]+)?/g
+const HOMONYMES = /(^|-)(montreuil-(sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)|castres-gironde)(-[a-z]+)?/g
 
 
 function bestMatch(s, names) {
