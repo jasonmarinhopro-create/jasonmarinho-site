@@ -3404,6 +3404,422 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Rueil-Malmaison (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/rueil-malmaison/overview"}]},
   },
 
+  'lege-cap-ferret': {
+    ...ville({
+      "ville": "Lège-Cap-Ferret",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Lège-Cap-Ferret sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mi-août : la Fête de la Mer au Canon (du 14 au 16 août en 2026)",
+        "Juillet et août : la pleine saison, plages et bassin",
+        "Ponts de mai et juin : les week-ends des Bordelais",
+        "Septembre : une arrière-saison douce, sans les bouchons"
+      ],
+      "menage": [
+        "<strong>Sable partout :</strong> douche extérieure, tapis à l'entrée et aspiration soignée. Comptez plus de temps qu'en ville.",
+        "<strong>Une seule route :</strong> les samedis d'été, la presqu'île est saturée. Votre équipe doit loger ou stocker son linge sur place.",
+        "<strong>Aiguilles de pin et terrasses :</strong> prévoyez un passage de souffleur ou de balai dehors à chaque départ."
+      ],
+      "photo": [
+        "<strong>Le bassin ou les pins :</strong> montrez dès la première image ce que l'on voit de la terrasse.",
+        "<strong>Dedans et dehors :</strong> baies ouvertes, table dressée : ici, on loue un extérieur autant qu'une maison.",
+        "<strong>Hors saison :</strong> une cheminée ou un plaid aident à remplir octobre et avril."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Quoi faire à Bordeaux : la Fête de la Mer au Canon 2026",
+          "url": "https://quoifaireabordeaux.com/fete-de-la-mer-au-canon-2026-programme/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Lège-Cap-Ferret (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine"}]},
+  },
+
+  'font-romeu': {
+    ...ville({
+      "ville": "Font-Romeu",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage dès la première nuit</strong>, d'après le portail de la taxe de séjour de la commune. L'hébergement doit aussi être enregistré, même en résidence principale. Confirmez la démarche auprès de la mairie avant de publier votre annonce.",
+      "faqPlafond": "D'après le portail de la taxe de séjour de Font-Romeu, une résidence principale louée <strong>dans la limite de 90 ou 120 jours par an</strong> n'a pas besoin d'autorisation de changement d'usage, mais elle doit être enregistrée. Demandez à la mairie laquelle des deux limites s'applique.",
+      "pics": [
+        "Décembre à mars : la saison de ski (ouverture annoncée le 4 décembre en 2026)",
+        "Début janvier : la Coupe d'Europe de ski freestyle (du 4 au 8 janvier en 2027)",
+        "Vacances de février : la période la plus demandée",
+        "Juillet et août : randonnée, fraîcheur et stages sportifs"
+      ],
+      "menage": [
+        "<strong>Neige et chaussures :</strong> bac à l'entrée, tapis absorbant et séchage du sol à chaque départ d'hiver.",
+        "<strong>Rotations du samedi :</strong> toute la station change le même jour. Fixez vos créneaux avant décembre.",
+        "<strong>Appartements de station :</strong> petits, avec beaucoup de couchages. Le linge prend plus de temps que le sol."
+      ],
+      "photo": [
+        "<strong>Le soleil :</strong> c'est la réputation de la station. Photographiez le séjour quand il est inondé de lumière.",
+        "<strong>Deux saisons :</strong> une série sous la neige, une en été : votre annonce ne doit pas dormir six mois.",
+        "<strong>Le casier à skis et le parking :</strong> montrez-les : ce sont les premières questions des familles."
+      ],
+      "sources": [
+        {
+          "label": "Commune de Font-Romeu-Odeillo-Via : portail de la taxe de séjour",
+          "url": "https://taxedesejour.ofeaweb.fr/ts/fontromeu"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Tourisme Pyrénées-Orientales : la Coupe d'Europe de ski freestyle",
+          "url": "https://www.tourisme-pyreneesorientales.com/agenda/coupe-deurope-de-ski-freestyle-du-4-au-8-janvier-font-romeu-odeillo-via-fr-6949908/"
+        },
+        {
+          "label": "Skiinfo : la station de Font-Romeu Pyrénées 2000",
+          "url": "https://www.skiinfo.fr/pyrenees/font-romeu-pyrenees-2000/station-de-ski.html"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Font-Romeu (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/font-romeu-odeillo-via/overview"}]},
+  },
+
+  'ax-les-thermes': {
+    ...ville({
+      "ville": "Ax-les-Thermes",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Ax-les-Thermes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Décembre à mars : la saison de ski",
+        "Fin juillet et début août : le festival Spectacles de Grands Chemins (du 28 juillet au 1er août en 2026)",
+        "Du printemps à l'automne : les curistes, pour des séjours de trois semaines",
+        "Toute l'année : les bains et les week-ends des Toulousains"
+      ],
+      "menage": [
+        "<strong>Séjours de cure :</strong> trois semaines sur place. Proposez un passage en cours de séjour, avec le change du linge.",
+        "<strong>Hiver humide :</strong> sols mouillés et chaussures de ski : prévoyez un bac, un tapis et de l'aération.",
+        "<strong>Serviettes en nombre :</strong> entre les bains et le ski, elles partent vite. Gardez deux jeux d'avance."
+      ],
+      "photo": [
+        "<strong>Montagne et bains :</strong> une image d'ambiance de chaque aide le voyageur à comprendre le lieu.",
+        "<strong>La distance à la télécabine :</strong> écrivez-la en minutes à pied, en légende.",
+        "<strong>Confort de cure :</strong> un vrai fauteuil, une cuisine équipée : les longs séjours regardent cela d'abord."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ariège Pyrénées : Spectacles de Grands Chemins",
+          "url": "https://www.ariegepyrenees.com/agenda/spectacles-de-grands-chemins-en-haute-ariege/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Ax-les-Thermes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/ax-les-thermes/overview"}]},
+  },
+
+  dieppe: {
+    ...ville({
+      "ville": "Dieppe",
+      "usage": "<strong>Autorisation de changement d'usage obligatoire, avec un nombre de places limité par zone.</strong> En hyper-centre, le plafond baisse chaque année : 7,5 % des logements en 2024, 5 % prévus en janvier 2027. Quand une zone est complète, aucune autorisation n'est délivrée. Les demandes se déposent entre le 1er septembre et le 31 octobre. Un numéro d'enregistrement est obligatoire pour tous depuis le 1er janvier 2024.",
+      "pics": [
+        "Septembre 2027 : le Festival international de cerfs-volants (annoncé du 11 au 19 septembre)",
+        "Juillet et août : la plage et le port",
+        "Ponts de mai et week-ends de printemps : les Parisiens",
+        "Samedi matin, toute l'année : le grand marché du centre"
+      ],
+      "menage": [
+        "<strong>Séjours de deux nuits :</strong> beaucoup de départs le dimanche. Prévoyez une équipe disponible ce jour-là.",
+        "<strong>Galets et embruns :</strong> vitres salées et entrée à nettoyer à chaque passage.",
+        "<strong>Immeubles anciens :</strong> escaliers étroits et pas d'ascenseur : stockez le linge sur place si vous pouvez."
+      ],
+      "photo": [
+        "<strong>Le port ou la mer :</strong> s'ils se voient de la fenêtre, c'est la première image.",
+        "<strong>Ciel gris :</strong> attendez une éclaircie, ou allumez toutes les lampes : une photo terne fait fuir.",
+        "<strong>Semaine des cerfs-volants :</strong> une image de la plage à cette date parle tout de suite aux habitués."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Dieppe : délibération sur les meublés de tourisme, 3 octobre 2023",
+          "url": "https://www.dieppe.fr/fileadmin/mediatheque_ville-de-dieppe/D%C3%A9lib%C3%A9rations/Conseil_municipal/2023/Conseil_municipal_du_3_octobre_2023/DB41-031023_-_Logements_en_meubl%C3%A9s_de_Tourisme.pdf"
+        },
+        {
+          "label": "Ville de Dieppe : brochure sur les quotas",
+          "url": "https://www.calameo.com/dieppe/books/0014459253a7d4b0cfa30"
+        },
+        {
+          "label": "Dieppe-Normandie Tourisme : les démarches pour louer",
+          "url": "https://uk.dieppetourisme.com/espace-pro/les-demarches-pour-mettre-en-location-votre-bien/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Normandie Tourisme : le Festival international de cerfs-volants",
+          "url": "https://en.normandie-tourisme.fr/programme/evenement-festival-international-de-cerfs-volants/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Dieppe (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/normandy/dieppe/overview"}]},
+  },
+
+  'evian-les-bains': {
+    ...ville({
+      "ville": "Évian-les-Bains",
+      "usage": "<strong>Résidence secondaire : autorisation temporaire de changement d'usage</strong>, instaurée par la commune en 2019. D'après une étude juridique, elle dure 3 ans, se renouvelle sur demande et n'impose pas de compensation. Un numéro d'enregistrement est aussi demandé. Lisez le règlement en vigueur sur le site de la Ville avant de déposer votre dossier.",
+      "pics": [
+        "Fin juin et début juillet : les Rencontres Musicales d'Évian (du 24 juin au 5 juillet en 2026)",
+        "Juillet : l'Amundi Evian Championship de golf (du 9 au 12 juillet en 2026)",
+        "Juillet et août : le lac et les plages",
+        "Hiver : les skieurs qui logent au bord du lac, et les séjours professionnels"
+      ],
+      "menage": [
+        "<strong>Clientèle exigeante :</strong> vitres, joints et robinetterie sont regardés de près. Prévoyez une vraie liste de contrôle.",
+        "<strong>Eau du lac :</strong> maillots et serviettes mouillés : un étendoir et un second jeu de serviettes évitent les plaintes.",
+        "<strong>Semaine du golf :</strong> tout est complet. Réservez vos passages dès que les dates sont connues."
+      ],
+      "photo": [
+        "<strong>La vue sur le lac :</strong> tôt le matin, l'eau est calme et la lumière douce.",
+        "<strong>Le balcon :</strong> même petit, il vend le séjour : une table, deux chaises, le lac derrière.",
+        "<strong>Le trajet du bateau :</strong> citez le temps à pied jusqu'à l'embarcadère, en légende."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Évian-les-Bains : hébergements de tourisme",
+          "url": "https://ville-evian.fr/fr/ma-ville/commerces-et-acteurs-economiques/hebergements-de-tourisme"
+        },
+        {
+          "label": "Cabinet Paul Duvaux : changement d'usage, les règles par ville",
+          "url": "https://www.paulduvaux.com/documentations/location-meublee-et-parahotellerie/item/611-changement-d-usage-et-numero-d-enregistrement-des-meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Haute-Savoie Mont-Blanc Tourisme : les Rencontres Musicales",
+          "url": "https://hautesavoiemontblanc-tourisme.com/offres/rencontres-musicales-devian-evian-les-bains-fr-6184005/"
+        },
+        {
+          "label": "JDS : l'Amundi Evian Championship 2026",
+          "url": "https://www.jds.fr/sports/amundi-evian-championship-2026-1557476_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Évian-les-Bains (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/evian-les-bains/overview"}]},
+  },
+
+  angouleme: {
+    ...ville({
+      "ville": "Angoulême",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration à la Ville avant de louer</strong>, avec un numéro d'enregistrement remis après examen du dossier, d'après la page de la mairie. Je n'ai pas trouvé de règle sur le changement d'usage : posez la question au service urbanisme et gardez sa réponse par écrit.",
+      "pics": [
+        "Fin janvier : Angoulême Bande Dessinée (du 28 au 31 janvier en 2027)",
+        "Fin août : le Festival du Film Francophone (du 24 au 29 août en 2026)",
+        "Mi-septembre : le Circuit des Remparts (du 18 au 20 septembre en 2026)",
+        "En semaine : les déplacements professionnels et les écoles de l'image"
+      ],
+      "menage": [
+        "<strong>Semaines de festival :</strong> trois ou quatre locations d'affilée. Réservez votre équipe plusieurs mois avant.",
+        "<strong>Ville haute :</strong> rues étroites et stationnement rare : indiquez à l'équipe où se garer.",
+        "<strong>Le reste de l'année :</strong> avec moins d'une nuit sur deux louée, préférez un tarif au passage à un forfait mensuel."
+      ],
+      "photo": [
+        "<strong>La pierre et les remparts :</strong> une façade claire ou une vue sur la vallée font une belle ouverture.",
+        "<strong>Un clin d'œil à la bande dessinée :</strong> une planche au mur suffit. Pas besoin d'un décor complet.",
+        "<strong>Couchages :</strong> pendant les festivals, on vient à plusieurs : montrez chaque lit."
+      ],
+      "sources": [
+        {
+          "label": "Ville d'Angoulême : meublés de tourisme et chambres d'hôtes",
+          "url": "https://www.angouleme.fr/espace-pro/meuble-de-tourisme-et-chambres-dhotes/"
+        },
+        {
+          "label": "GrandAngoulême : portail de déclaration",
+          "url": "https://grandangouleme.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Angoulême Bande Dessinée : site officiel",
+          "url": "https://www.angouleme-bandedessinee.com/"
+        },
+        {
+          "label": "L'Argus : le Circuit des Remparts 2026",
+          "url": "https://www.largus.fr/actualite-automobile/dates-prix-et-programme-de-la-54e-edition-du-circuit-des-remparts-dangouleme-2216437.html"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Angoulême (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/angouleme/overview"}]},
+  },
+
+  niort: {
+    ...ville({
+      "ville": "Niort",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'office de tourisme rappelle que cette démarche vaut pour tous les meublés, classés ou non. Je n'ai pas trouvé de règle propre à Niort sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "En semaine, toute l'année : les déplacements des assurances et des mutuelles",
+        "Début mars : le festival du polar Regards Noirs (du 5 au 7 mars en 2026)",
+        "Juillet et août : les Jeudis niortais et le Marais poitevin",
+        "Ponts de mai : les promenades en barque dans le marais"
+      ],
+      "menage": [
+        "<strong>Rotation du vendredi :</strong> les professionnels partent, les familles arrivent. Prévoyez l'équipe en milieu de journée.",
+        "<strong>Séjours répétés :</strong> un même client peut revenir chaque semaine : la régularité compte plus que tout.",
+        "<strong>Retour du marais :</strong> boue et vélos l'été. Un paillasson solide et un coin pour les roues."
+      ],
+      "photo": [
+        "<strong>Un vrai bureau :</strong> table, lampe et prise : c'est ce que cherche votre premier public.",
+        "<strong>Le donjon ou la Sèvre :</strong> une image d'ambiance suffit à situer la ville.",
+        "<strong>Le parking :</strong> montrez-le s'il existe : beaucoup viennent en voiture."
+      ],
+      "sources": [
+        {
+          "label": "Niort Marais poitevin Tourisme : la déclaration en mairie",
+          "url": "https://www.niortmaraispoitevin.com/espace-pro/actualites-infos-metiers/la-declaration-en-mairie/"
+        },
+        {
+          "label": "Niort Agglo : la taxe de séjour",
+          "url": "https://www.niortagglo.fr/investir-entreprendre/taxe-de-sejour/index.html"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Ville de Niort : le magazine municipal (Regards Noirs)",
+          "url": "https://cdn.vivre-a-niort.com/fileadmin/ville/archives/VAN/2026/NDD_FEVRIER2026_V5BAT-pageApage.pdf"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Niort (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/niort/overview"}]},
+  },
+
+  cherbourg: {
+    ...ville({
+      "ville": "Cherbourg",
+      "usage": "<strong>Autorisation de changement d'usage obligatoire depuis le 4 janvier 2026</strong> pour une résidence secondaire, ou une résidence principale louée plus de 120 jours par an. Elle dure 3 ans et chaque propriétaire n'a droit qu'à un seul meublé de tourisme, avec une exception pour les baux étudiants. Un numéro d'enregistrement est obligatoire pour tous, à demander sur DéclaLoc.",
+      "faqPlafond": "À Cherbourg-en-Cotentin, une résidence principale louée <strong>120 jours par an ou moins</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après la Ville. Le numéro d'enregistrement reste obligatoire. Au-delà de 120 jours, il faut l'autorisation.",
+      "pics": [
+        "Fin juillet 2027 : l'arrivée de la Rolex Fastnet Race (annoncée du 22 au 30 juillet)",
+        "Juillet et août : la Hague, le Val de Saire et les plages",
+        "En semaine, toute l'année : les missions dans l'industrie et les chantiers navals",
+        "Toute l'année : les nuits d'étape avant un ferry"
+      ],
+      "menage": [
+        "<strong>Arrivées tardives :</strong> les ferries n'attendent pas. Une boîte à clés et un ménage fini tôt évitent les tensions.",
+        "<strong>Missions de plusieurs semaines :</strong> proposez un passage régulier, avec change du linge.",
+        "<strong>Vent et pluie :</strong> entrée, vitres et rebords de fenêtre à reprendre à chaque fois."
+      ],
+      "photo": [
+        "<strong>La rade ou le port :</strong> si on les voit, c'est votre première image.",
+        "<strong>Confort de travail :</strong> lit fait, bureau et cuisine équipée : c'est ce que regarde un salarié en mission.",
+        "<strong>Lumière du large :</strong> profitez d'une éclaircie, elle dure rarement longtemps."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Cherbourg-en-Cotentin : réglementation des locations de courte durée",
+          "url": "https://www.cherbourg.fr/au-quotidien/se-loger/reglementation-des-locations-de-courte-duree/"
+        },
+        {
+          "label": "Tendance Ouest : la mairie durcit les règles",
+          "url": "https://www.tendanceouest.com/actualite-435220-cherbourg-airbnb-la-mairie-durcit-les-regles-sur-les-meubles-touristiques"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Figaro Nautisme : la Rolex Fastnet Race 2027",
+          "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-courses/2026-09-25/92635-rolex-fastnet-race-2027-cherbourg-se-prepare-au-retour-de-la-plus-grande-course-au-large-du-monde"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cherbourg (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/normandy/cherbourg-octeville/overview"}]},
+  },
+
+  macon: {
+    ...ville({
+      "ville": "Mâcon",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'agglomération peut vous fournir le formulaire prérempli quand vous déclarez la taxe de séjour. Je n'ai pas trouvé de règle propre à Mâcon sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "De fin juin à fin août : le festival gratuit L'Été Frappé (du 24 juin au 30 août en 2026)",
+        "Avril : le Concours des Grands Vins de France (du 17 au 19 avril en 2026)",
+        "Juillet et août : les nuits d'étape sur la route du Sud",
+        "Septembre et octobre : les vendanges et les week-ends dans les vignes"
+      ],
+      "menage": [
+        "<strong>Nuits d'étape :</strong> arrivée tard, départ tôt. Un ménage court et bien rodé fait la différence.",
+        "<strong>Une nuit, un ménage :</strong> calculez votre prix pour couvrir ce passage, ou demandez deux nuits l'été.",
+        "<strong>Quais de Saône :</strong> humidité au rez-de-chaussée : aérez et surveillez les joints."
+      ],
+      "photo": [
+        "<strong>La Saône et le pont Saint-Laurent :</strong> la vue la plus connue de la ville, belle en fin de journée.",
+        "<strong>Le parking :</strong> pour une étape, c'est la première question. Montrez-le.",
+        "<strong>Les vignes :</strong> une image des coteaux donne envie de rester une nuit de plus."
+      ],
+      "sources": [
+        {
+          "label": "Mâconnais-Beaujolais Agglomération : la taxe de séjour",
+          "url": "https://www.mb-agglo.com/se-cultiver-et-bouger/le-tourisme/taxe-de-sejour/"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : L'Été Frappé",
+          "url": "https://www.festivalenfrance.com/festival/ete-frappe"
+        },
+        {
+          "label": "EventsEye : le Concours des Grands Vins de France",
+          "url": "https://www.eventseye.com/printable/p-concours-des-grands-vins-de-france-a-macon-4234-1.html"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Mâcon (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta"}]},
+  },
+
+  bourges: {
+    ...ville({
+      "ville": "Bourges",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration à la Ville avant de louer</strong>, possible en ligne. La mairie annonce le passage au numéro d'enregistrement national, délivré par un service en ligne unique. Je n'ai pas trouvé de règle sur le changement d'usage à Bourges : demandez à la mairie et gardez sa réponse par écrit.",
+      "pics": [
+        "Avril : le Printemps de Bourges (du 20 au 25 avril en 2027)",
+        "2028 : Bourges, capitale européenne de la culture",
+        "Juillet et août : la cathédrale, les marais et le vieux centre",
+        "En semaine : les déplacements professionnels, dont ceux de l'industrie de défense"
+      ],
+      "menage": [
+        "<strong>Semaine du Printemps :</strong> rotations serrées et voyageurs couche-tard. Bloquez l'équipe dès l'annonce des dates.",
+        "<strong>Maisons à pans de bois :</strong> poutres et recoins prennent la poussière : prévoyez un grand ménage chaque trimestre.",
+        "<strong>Séjours de semaine :</strong> des clients réguliers, qui remarquent la moindre baisse de soin."
+      ],
+      "photo": [
+        "<strong>Les poutres et la pierre :</strong> laissez-les respirer : peu de meubles, une lumière douce.",
+        "<strong>La cathédrale :</strong> si on la voit de la fenêtre, c'est votre première image.",
+        "<strong>Avant 2028 :</strong> refaites vos photos en 2027, avant que la concurrence ne s'y mette."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Bourges : déclaration de meublé de tourisme",
+          "url": "https://www.ville-bourges.fr/site/mes-demarches-en-ligne_declaration-de-meuble-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : le Printemps de Bourges 2027",
+          "url": "https://www.sortiraparis.com/en/getaways-from-paris/northwest/articles/67700-printemps-de-bourges-2027-rise-of-the-northstar-novelists-and-the-rest-of-the-lineup"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bourges (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/centre-val-de-loire/bourges/overview"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

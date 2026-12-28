@@ -8802,6 +8802,761 @@
      "Mouvement de Terrain": 1
     }
    }
+  },
+  "lege-cap-ferret": {
+   "nom": "Lège-Cap-Ferret",
+   "insee": "33236",
+   "eau": {
+    "med": 9.7,
+    "min": 8.7,
+    "max": 12.5,
+    "n": 51,
+    "premiere": "2023-02-08",
+    "derniere": "2025-11-06"
+   },
+   "climat": {
+    "gel": {
+     "station": "CAZAUX (33)",
+     "num": "33529001",
+     "km": 24,
+     "gel": [
+      9.2,
+      9,
+      3.8,
+      0.6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.7,
+      3.4,
+      7.7,
+      34.5
+     ],
+     "pluie": [
+      13,
+      10.6,
+      11.1,
+      11.1,
+      8.8,
+      8,
+      7,
+      7.8,
+      9.2,
+      11.1,
+      14,
+      13.1,
+      124.9
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Avancée dunaire",
+     "Feu de forêt"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 18,
+    "types": {
+     "Chocs Mécaniques liés à l'action des Vagues": 8,
+     "Inondations Remontée Nappe": 2,
+     "Inondations et/ou Coulées de Boue": 6,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "font-romeu": {
+   "nom": "Font-Romeu",
+   "insee": "66124",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "FORMIGUERES (66)",
+     "num": "66082004",
+     "km": 13,
+     "gel": [
+      27,
+      24.9,
+      23.5,
+      12.6,
+      5.4,
+      0.5,
+      0.1,
+      0.1,
+      1.5,
+      5.9,
+      16.9,
+      24.9,
+      143.4
+     ],
+     "pluie": [
+      8.5,
+      6.9,
+      8.9,
+      10.9,
+      9.7,
+      9.7,
+      7.6,
+      6.6,
+      6.6,
+      6.6,
+      7.7,
+      6,
+      95.7
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Feu de forêt",
+     "Radon",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 8,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 5,
+     "Poids de la Neige": 1,
+     "Chocs Mécaniques liés à l'action des Vagues": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "ax-les-thermes": {
+   "nom": "Ax-les-Thermes",
+   "insee": "09032",
+   "eau": {
+    "med": 2.6,
+    "min": 0,
+    "max": 3.3,
+    "n": 27,
+    "premiere": "2023-02-07",
+    "derniere": "2025-12-15"
+   },
+   "climat": {
+    "gel": {
+     "station": "ASCOU LAVAIL (09)",
+     "num": "09023002",
+     "km": 7,
+     "gel": [
+      26.1,
+      23.9,
+      19.7,
+      11.9,
+      3.7,
+      0.2,
+      0,
+      0,
+      0.7,
+      5.1,
+      16.1,
+      24,
+      131.5
+     ],
+     "pluie": [
+      11.3,
+      10.5,
+      10.3,
+      12.5,
+      12.3,
+      10.9,
+      8.8,
+      8.6,
+      9.2,
+      9.8,
+      11.9,
+      10.5,
+      126.7
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Séisme",
+     "Avalanche",
+     "Feu de forêt",
+     "Phénomène lié à l'atmosphère",
+     "Neige et pluies verglaçantes",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 9,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 5,
+     "Poids de la Neige": 1,
+     "Secousse Sismique": 1,
+     "Sécheresse": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "dieppe": {
+   "nom": "Dieppe",
+   "insee": "76217",
+   "eau": {
+    "med": 30.1,
+    "min": 20,
+    "max": 33,
+    "n": 61,
+    "premiere": "2023-01-02",
+    "derniere": "2025-12-09"
+   },
+   "climat": {
+    "gel": {
+     "station": "DIEPPE (76)",
+     "num": "76217001",
+     "km": 2,
+     "gel": [
+      6.9,
+      5.9,
+      2.8,
+      0.7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1.7,
+      6.2,
+      24.4
+     ],
+     "pluie": [
+      12.7,
+      10.8,
+      10.1,
+      9.4,
+      9.1,
+      8.7,
+      8.7,
+      9.4,
+      10.1,
+      12.6,
+      13.8,
+      14.4,
+      129.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par remontées de nappes naturelles",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Affaissements et effondrements d'origine naturelle (cavités souterraines)",
+     "Recul du trait de côte et de falaises",
+     "Tassements différentiels",
+     "Nucléaire",
+     "Transport de marchandises dangereuses",
+     "Engins de guerre"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 23,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 15,
+     "Chocs Mécaniques liés à l'action des Vagues": 5,
+     "Effondrement et/ou Affaisement": 1,
+     "Mouvement de Terrain": 2
+    }
+   }
+  },
+  "evian-les-bains": {
+   "nom": "Évian-les-Bains",
+   "insee": "74119",
+   "eau": {
+    "med": 33.6,
+    "min": 15.3,
+    "max": 48.2,
+    "n": 30,
+    "premiere": "2023-02-27",
+    "derniere": "2025-11-25"
+   },
+   "climat": {
+    "gel": {
+     "station": "EVIAN SA (74)",
+     "num": "74119003",
+     "km": 1,
+     "gel": [
+      21.1,
+      19.3,
+      12.3,
+      3.1,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      7.3,
+      19.1,
+      83.9
+     ],
+     "pluie": [
+      10.8,
+      8.4,
+      10.1,
+      8.4,
+      13.3,
+      9.3,
+      9.8,
+      10.5,
+      7.9,
+      10.2,
+      10.1,
+      11.2,
+      120
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par lave torrentielle (torrent et talweg)",
+     "Par remontées de nappes naturelles",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Radon",
+     "Risque industriel",
+     "Effet de surpression",
+     "Engins de guerre"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 5,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 3,
+     "Glissement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "angouleme": {
+   "nom": "Angoulême",
+   "insee": "16015",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "LA COURONNE (16)",
+     "num": "16113001",
+     "km": 4,
+     "gel": [
+      9.5,
+      10.2,
+      4.8,
+      1.5,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      4.7,
+      9.3,
+      41.6
+     ],
+     "pluie": [
+      12.5,
+      9.8,
+      10.2,
+      10.9,
+      10.5,
+      8.3,
+      7.4,
+      7.2,
+      8.6,
+      11.6,
+      12,
+      12.6,
+      121.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 25,
+    "types": {
+     "Sécheresse": 10,
+     "Inondations et/ou Coulées de Boue": 11,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1,
+     "Grêle": 1
+    }
+   }
+  },
+  "niort": {
+   "nom": "Niort",
+   "insee": "79191",
+   "eau": {
+    "med": 27.9,
+    "min": 10.1,
+    "max": 31.6,
+    "n": 46,
+    "premiere": "2023-01-04",
+    "derniere": "2025-12-16"
+   },
+   "climat": {
+    "gel": {
+     "station": "NIORT (79)",
+     "num": "79191005",
+     "km": 5,
+     "gel": [
+      8.7,
+      8.5,
+      4.1,
+      1.3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      3.5,
+      8.4,
+      35.1
+     ],
+     "pluie": [
+      11.8,
+      10.4,
+      10.3,
+      10,
+      10,
+      8.1,
+      7.3,
+      6.8,
+      7.6,
+      11.1,
+      12.3,
+      12.3,
+      117.9
+     ]
+    },
+    "insol": {
+     "station": "NIORT (79)",
+     "num": "79191005",
+     "km": 5,
+     "insol": [
+      76,
+      108.3,
+      159.5,
+      187.4,
+      219.1,
+      240.7,
+      257.2,
+      247.8,
+      206.5,
+      133.6,
+      92.7,
+      77.2,
+      2005.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Séisme",
+     "Phénomène lié à l'atmosphère",
+     "Risque industriel",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 27,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 11,
+     "Sécheresse": 12,
+     "Mouvement de Terrain": 2,
+     "Grêle": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "cherbourg": {
+   "nom": "Cherbourg",
+   "insee": "50129",
+   "eau": {
+    "med": 11.1,
+    "min": 7.6,
+    "max": 15.6,
+    "n": 500,
+    "premiere": "2023-05-09",
+    "derniere": "2025-12-22"
+   },
+   "climat": {
+    "gel": {
+     "station": "CHERBOURG-HOMET (50)",
+     "num": "50129001",
+     "km": 4,
+     "gel": [
+      1.8,
+      1.3,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.4,
+      1,
+      4.6
+     ],
+     "pluie": [
+      14.5,
+      11.6,
+      9.7,
+      10.1,
+      8.3,
+      8.2,
+      8.3,
+      8.3,
+      9.4,
+      14.5,
+      15.9,
+      16.2,
+      134.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par remontées de nappes naturelles",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Tassements différentiels",
+     "Séisme",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Foudre",
+     "Grêle",
+     "Neige et pluies verglaçantes",
+     "Radon",
+     "Nucléaire",
+     "Transport de marchandises dangereuses",
+     "Engins de guerre"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 13,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 9,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1,
+     "Chocs Mécaniques liés à l'action des Vagues": 1
+    }
+   }
+  },
+  "macon": {
+   "nom": "Mâcon",
+   "insee": "71270",
+   "eau": {
+    "med": 20.2,
+    "min": 17.2,
+    "max": 28.9,
+    "n": 72,
+    "premiere": "2023-01-26",
+    "derniere": "2025-12-10"
+   },
+   "climat": {
+    "gel": {
+     "station": "MACON (71)",
+     "num": "71105001",
+     "km": 4,
+     "gel": [
+      13.2,
+      11.7,
+      4.7,
+      0.7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.8,
+      4.3,
+      11.2,
+      46.6
+     ],
+     "pluie": [
+      10.1,
+      8.6,
+      8.6,
+      9.3,
+      10.3,
+      8.7,
+      8.4,
+      8.4,
+      7.4,
+      10.4,
+      11,
+      10.7,
+      111.9
+     ]
+    },
+    "insol": {
+     "station": "MACON (71)",
+     "num": "71105001",
+     "km": 4,
+     "insol": [
+      61.6,
+      96,
+      163.7,
+      191.7,
+      216.5,
+      249.1,
+      274.9,
+      251.1,
+      194.8,
+      120.3,
+      71.3,
+      52.1,
+      1943
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Mouvement de terrain",
+     "Tassements différentiels",
+     "Séisme",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 20,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 11,
+     "Sécheresse": 6,
+     "Tempête": 1,
+     "Poids de la Neige": 1,
+     "Glissement de Terrain": 1
+    }
+   }
+  },
+  "bourges": {
+   "nom": "Bourges",
+   "insee": "18033",
+   "eau": {
+    "med": 23.7,
+    "min": 5.3,
+    "max": 27.6,
+    "n": 82,
+    "premiere": "2023-01-17",
+    "derniere": "2025-12-04"
+   },
+   "climat": {
+    "gel": {
+     "station": "BOURGES (18)",
+     "num": "18033001",
+     "km": 4,
+     "gel": [
+      11.2,
+      11.2,
+      5.5,
+      1.3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.8,
+      4.3,
+      10.4,
+      44.8
+     ],
+     "pluie": [
+      11.5,
+      9.6,
+      9.6,
+      9.9,
+      10.7,
+      8.5,
+      8,
+      7.7,
+      7.9,
+      10.2,
+      11.6,
+      11.9,
+      117.2
+     ]
+    },
+    "insol": {
+     "station": "BOURGES (18)",
+     "num": "18033001",
+     "km": 4,
+     "insol": [
+      65.5,
+      93.5,
+      155.9,
+      185.6,
+      215.6,
+      227.4,
+      248.6,
+      239.8,
+      194,
+      127,
+      76.6,
+      59.5,
+      1888.9
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Mouvement de terrain",
+     "Séisme",
+     "Phénomène lié à l'atmosphère",
+     "Risque industriel",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 17,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 7,
+     "Sécheresse": 7,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1
+    }
+   }
   }
  },
  "releve": "2026-12-28"

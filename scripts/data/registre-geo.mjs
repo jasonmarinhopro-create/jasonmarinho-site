@@ -155,6 +155,16 @@ export const VILLES = [
   { slug: 'agen', nom: "Agen", insee: '47001', pages: LES_4 },
   { slug: 'vincennes', nom: "Vincennes", insee: '94080', pages: LES_4 },
   { slug: 'rueil-malmaison', nom: "Rueil-Malmaison", insee: '92063', pages: LES_4 },
+  { slug: 'lege-cap-ferret', nom: "Lège-Cap-Ferret", insee: '33236', pages: LES_4 },
+  { slug: 'font-romeu', nom: "Font-Romeu", insee: '66124', pages: LES_4 },
+  { slug: 'ax-les-thermes', nom: "Ax-les-Thermes", insee: '09032', pages: LES_4 },
+  { slug: 'dieppe', nom: "Dieppe", insee: '76217', pages: LES_4 },
+  { slug: 'evian-les-bains', nom: "Évian-les-Bains", insee: '74119', pages: LES_4 },
+  { slug: 'angouleme', nom: "Angoulême", insee: '16015', pages: LES_4 },
+  { slug: 'niort', nom: "Niort", insee: '79191', pages: LES_4 },
+  { slug: 'cherbourg', nom: "Cherbourg", insee: '50129', pages: LES_4 },
+  { slug: 'macon', nom: "Mâcon", insee: '71270', pages: LES_4 },
+  { slug: 'bourges', nom: "Bourges", insee: '18033', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },

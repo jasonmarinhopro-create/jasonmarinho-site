@@ -115,7 +115,17 @@ jobs:
             "Castres" \
             "Agen" \
             "Vincennes" \
-            "Rueil-Malmaison")
+            "Rueil-Malmaison" \
+            "Lège-Cap-Ferret" \
+            "Font-Romeu" \
+            "Ax-les-Thermes" \
+            "Dieppe" \
+            "Évian-les-Bains" \
+            "Angoulême" \
+            "Niort" \
+            "Cherbourg" \
+            "Mâcon" \
+            "Bourges")
           n="${PAR_PASSAGE:-10}"
           if [ "${{ github.event_name }}" = push ] && grep -qi '^remplir' .github/prospection-trigger 2>/dev/null; then n=20; fi
           week=$((10#$(date -u +%V)))

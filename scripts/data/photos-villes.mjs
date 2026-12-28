@@ -321,6 +321,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Zairon",
     "licence": "CC BY-SA 4.0"
   },
+  "lege-cap-ferret": {
+    "page": "https://commons.wikimedia.org/wiki/File:CapFerret-phare%2Bplage1-byRundvald.jpg",
+    "auteur": "Rundvald",
+    "licence": "CC BY-SA 4.0"
+  },
+  "font-romeu": {
+    "page": "https://commons.wikimedia.org/wiki/File:Four_solaire_001.jpg",
+    "auteur": "H. Zell",
+    "licence": "CC BY-SA 3.0"
+  },
+  "ax-les-thermes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ax_les_Thermes_1.jpg",
+    "auteur": "Jcb-caz-11",
+    "licence": "CC BY-SA 4.0"
+  },
+  "dieppe": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dieppe_Port_de_Dieppe_Port_Quai_Henri_IV_3.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "evian-les-bains": {
+    "page": "https://commons.wikimedia.org/wiki/File:CGN%C3%89vian1.jpg",
+    "auteur": "Champeillant",
+    "licence": "CC BY-SA 3.0"
+  },
+  "angouleme": {
+    "page": "https://commons.wikimedia.org/wiki/File:Angoul%C3%AAme_H%C3%B4tel_de_ville_2012.jpg",
+    "auteur": "JLPC",
+    "licence": "CC BY-SA 3.0"
+  },
+  "niort": {
+    "page": "https://commons.wikimedia.org/wiki/File:Donjon_de_Niort_HDR.jpg",
+    "auteur": "Dominic Nelson",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cherbourg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Th%C3%A9atre_%C3%A0_l%27italienne_de_Cherbourg,_La_fontaine_Mouchel,_Place_du_G%C3%A9n%C3%A9ral_De_Gaulle,_Cherbourg,_Lower_Normandy,_France_-_panoramio.jpg",
+    "auteur": "M.Strīķis",
+    "licence": "CC BY-SA 3.0"
+  },
+  "macon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Macon_-_Pont_Saint-Laurent_3.JPG",
+    "auteur": "photography taken by Christophe.Finot",
+    "licence": "CC BY-SA 3.0"
+  },
+  "bourges": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bourges_-_Cath%C3%A9drale_Saint-%C3%89tienne_-_Ext%C3%A9rieur_-_07.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

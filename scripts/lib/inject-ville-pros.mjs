@@ -56,6 +56,9 @@ const VILLE_ALIASES = {
   luchon: 'bagneres-de-luchon',
   trouville: 'trouville-sur-mer',
   rueil: 'rueil-malmaison',
+  'cap-ferret': 'lege-cap-ferret',
+  evian: 'evian-les-bains',
+  'equeurdreville-hainneville': 'cherbourg',
 }
 
 // Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
