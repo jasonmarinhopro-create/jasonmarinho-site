@@ -57,6 +57,7 @@ describe('liste à voir', () => {
     expect(aVoirInvestisseur(base, now)?.raison).toBe('nouveau')
     expect(aVoirInvestisseur({ ...base, projets: 1, vuLe: il(15) }, now)?.raison).toBe('depart')
     expect(aVoirInvestisseur({ ...base, projets: 1 }, now)).toBeNull()
+    for (const f of [base, { ...base, projets: 1, vuLe: il(15) }]) expect(aVoirInvestisseur(f, now)?.objet).toMatch(/^Guidhôte - \S/)
   })
   it('messages : prénom seulement s’il est sûr, jamais de tiret cadratin', () => {
     expect(bonjour('paul Ribière')).toBe('Bonjour Paul,')

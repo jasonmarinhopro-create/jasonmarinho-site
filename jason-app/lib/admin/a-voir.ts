@@ -66,7 +66,7 @@ export interface HoteFaits {
   blocage: { step: string; message: string } | null
 }
 
-/** Objet des relances aux hôtes et aux pros : « Guidhôte - Relier ton calendrier » (Jason, 28/12/2026), pour qu'ils voient tout de suite qui écrit. */
+/** Objet des relances aux hôtes, aux pros et aux investisseurs : « Guidhôte - Relier ton calendrier » (Jason, 28/12/2026), pour qu'ils voient tout de suite qui écrit. */
 export const OBJET_GUIDHOTE = 'Guidhôte - '
 export const objetGuidhote = (sujet: string) => `${OBJET_GUIDHOTE}${sujet}`
 
@@ -189,12 +189,12 @@ export function aVoirInvestisseur(r: { id: string; nom: string | null; creeLe: s
   const vu = depuis(r.vuLe, now)
   if (r.projets > 0 && vu !== null && vu >= 14) return {
     ...base, raison: 'depart', etiquette: 'Projet en pause', texte: `${r.dernierProjet ?? 'Un bien'} estimé, plus vu depuis ${vu} jours`,
-    objet: 'Ton projet d’achat',
+    objet: objetGuidhote('Ton projet d’achat'),
     message: lettre(r.nom, 'Tu as estimé un bien sur Guidhôte. Où en es-tu de ton projet ? Si une question te bloque, réponds-moi ici et je regarde avec toi.'),
   }
   if (r.projets === 0 && cree >= 2 && cree <= 30) return {
     ...base, raison: 'nouveau', etiquette: 'Nouveau', texte: `Inscription ${ilya(cree)}, aucun bien estimé`,
-    objet: 'Tes premiers pas sur Guidhôte',
+    objet: objetGuidhote('Tes premiers pas'),
     message: lettre(r.nom, 'Merci d’avoir créé ton compte Guidhôte. Pour commencer, tu peux estimer un bien dans Mon achat : son prix, ses charges et ce qu’il peut rapporter.\n\nSi tu cherches quelque chose de précis, réponds-moi ici.'),
   }
   return null

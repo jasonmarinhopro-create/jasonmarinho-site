@@ -9,7 +9,7 @@ import { Briefcase, EnvelopeSimple, UserCircle } from '@phosphor-icons/react/dis
 import RelativeTime from '@/components/ui/RelativeTime'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { activityLevel } from '@/lib/admin/activity'
-import { aVoirInvestisseur, trierAVoir, type AVoir } from '@/lib/admin/a-voir'
+import { OBJET_GUIDHOTE, aVoirInvestisseur, trierAVoir, type AVoir } from '@/lib/admin/a-voir'
 import { parisDay } from '@/lib/visibility/rules'
 import { changeUserPlan, toggleInvestor } from '../actions'
 import { Avatar, Barre, Conseil, CopieMail, dateFr, Haut, Lignes, NIVEAU, PageGens, Panneau, pl, Segments, Titre, Tuiles, useSuite, type Lettre } from '../_people/ui'
@@ -127,7 +127,7 @@ function Fiche({ r, now, avoir, file, aller, fermer, onFait }: { r: InvestorRow;
       } }]}>
       {dialog}
       {lettre ? <Conseil lettre={lettre} email={r.email} nom={nomDe(r)} regler onFait={onFait} />
-        : ecrire && <Conseil lettre={{ cle: `${r.id}:libre`, titre: 'Lui écrire', objet: '', message: '', ref: `inv:${r.id}` }} email={r.email} nom={nomDe(r)} regler={false} onFait={onFait} />}
+        : ecrire && <Conseil lettre={{ cle: `${r.id}:libre`, titre: 'Lui écrire', objet: OBJET_GUIDHOTE, message: '', ref: `inv:${r.id}` }} email={r.email} nom={nomDe(r)} regler={false} onFait={onFait} />}
       {msg && <p role="status" style={{ margin: 0, fontSize: 14, color: msg.ok ? 'var(--accent-text)' : 'var(--danger)' }}>{msg.t}</p>}
       {(r.projects.length > 0 || r.logements > 0) && <Tuiles items={([
         r.projects.length ? [r.projects.length, r.projects.length > 1 ? 'projets' : 'projet'] : null,
