@@ -224,6 +224,16 @@ export const VILLES = [
   { slug: 'alpe-d-huez', nom: "L'Alpe d'Huez", insee: '38191', pages: LES_4 },
   { slug: 'dole', nom: "Dole", insee: '39198', pages: LES_4 },
   { slug: 'laruns', nom: "Laruns", insee: '64320', pages: LES_4 },
+  { slug: 'orleans', nom: "Orléans", insee: '45234', pages: LES_4 },
+  { slug: 'cavalaire-sur-mer', nom: "Cavalaire-sur-Mer", insee: '83036', pages: LES_4 },
+  { slug: 'villefranche-sur-mer', nom: "Villefranche-sur-Mer", insee: '06159', pages: LES_4 },
+  { slug: 'arras', nom: "Arras", insee: '62041', pages: LES_4 },
+  { slug: 'la-tranche-sur-mer', nom: "La Tranche-sur-Mer", insee: '85294', pages: LES_4 },
+  { slug: 'vars', nom: "Vars", insee: '05177', pages: LES_4 },
+  { slug: 'la-croix-valmer', nom: "La Croix-Valmer", insee: '83048', pages: LES_4 },
+  { slug: 'apt', nom: "Apt", insee: '84003', pages: LES_4 },
+  { slug: 'colomiers', nom: "Colomiers", insee: '31149', pages: LES_4 },
+  { slug: 'saint-laurent-du-var', nom: "Saint-Laurent-du-Var", insee: '06123', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },

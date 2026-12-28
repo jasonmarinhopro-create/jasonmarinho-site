@@ -666,6 +666,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Tigerente",
     "licence": "CC BY 4.0"
   },
+  "orleans": {
+    "page": "https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_Cath%C3%A9drale_Sainte-Croix_Fassade_07.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cavalaire-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Cavalaire-sur-Mer,_France_(51695871470).jpg",
+    "auteur": "dronepicr",
+    "licence": "CC BY 2.0"
+  },
+  "villefranche-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Villefranche_Sur_Mer.jpg",
+    "auteur": "Shaunwiltshire",
+    "licence": "CC BY-SA 3.0"
+  },
+  "arras": {
+    "page": "https://commons.wikimedia.org/wiki/File:Arras_Grand_Place_55-67.jpg",
+    "auteur": "JiriMatejicek",
+    "licence": "CC BY-SA 3.0"
+  },
+  "la-tranche-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_centrale_de_la_Tranche-sur-Mer_2.jpg",
+    "auteur": "Minou85",
+    "licence": "CC BY-SA 3.0"
+  },
+  "vars": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vars.JPG",
+    "auteur": "Burenunoie",
+    "licence": "CC BY-SA 3.0"
+  },
+  "la-croix-valmer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Gigaro_Beach_in_La_Croix-Valmer,_France_(52723801211).jpg",
+    "auteur": "dronepicr",
+    "licence": "CC BY 2.0"
+  },
+  "apt": {
+    "page": "https://commons.wikimedia.org/wiki/File:Apt_library.jpg",
+    "auteur": "MartinD",
+    "licence": "CC BY-SA 4.0"
+  },
+  "colomiers": {
+    "page": "https://commons.wikimedia.org/wiki/File:Colomiers_-_Ancienne_mairie.jpg",
+    "auteur": "FHd",
+    "licence": "CC BY-SA 4.0"
+  },
+  "saint-laurent-du-var": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cap_3000_seen_in_December_2016.jpg",
+    "auteur": "Olivier Cleynen",
+    "licence": "CC BY 4.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",
