@@ -4,12 +4,12 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 4 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 3, échecs 0).
-Mis à jour le 2026-12-28 10:40 UTC.
+Mis à jour le 2026-12-28 20:17 UTC.
 
 - 2026-12-29 · texte · (manuel) · FB - · IG - · Threads pending · « Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque. Pour chacune : ménage, photogr »
 - 2026-12-29 · stories (4 écrans) · stories-depart-tardif-1er-janvier · FB - · IG - · stories FB pending IG pending · « Stories : « On peut partir à 14 h le 1er janvier ? » / Ta limite, en un calcul / L'équipe de ménage d'abord /  »
 - 2026-12-29 · carrousel · linkedin-detecteur-fumee-location-saisonniere · FB - · IG - · LinkedIn pending · « Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui l'entretiens et toi qui le re »
-- 2026-12-28 · carrousel · annonce-2027-5-retouches · FB pending · IG pending · stories FB pending IG pending · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
+- 2026-12-28 · carrousel · annonce-2027-5-retouches · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
 - 2026-12-27 · reel · gel-plombier-avant-le-froid · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads published 0 j'aime 0 comm. · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »
