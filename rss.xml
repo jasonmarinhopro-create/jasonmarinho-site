@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Humidité et moisissures en LCD : 6 règles pour garder un logement sain tout l&apos;hiver</title>
+      <link>https://guidhote.fr/blog/humidite-moisissures-lcd-6-regles-hiver-voyageurs</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/humidite-moisissures-lcd-6-regles-hiver-voyageurs</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Buée, odeur de renfermé, taches noires : 6 règles simples pour gérer l&apos;humidité de ton logement en location courte durée et protéger tes avis cet hiver.</description>
+      <category>Expérience</category>
+    </item>
     <item>
       <title>Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</title>
       <link>https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 16 Sep 2026 08:00:00 GMT</pubDate>
       <description>Répondre à tes avis positifs Airbnb : 6 techniques pour transformer chaque commentaire 5 étoiles en argument pour les prochains voyageurs.</description>
       <category>Visibilité</category>
-    </item>
-    <item>
-      <title>Cheminée et poêle à bois en LCD : 7 règles pour laisser tes voyageurs profiter du feu en sécurité et en règle</title>
-      <link>https://guidhote.fr/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque</guid>
-      <pubDate>Mon, 14 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Ramonage, assurance, bois sec, règlement voyageur : 7 règles concrètes pour autoriser cheminée ou poêle à bois en LCD sans risque cet hiver.</description>
-      <category>Réglementation</category>
     </item>
   </channel>
 </rss>
