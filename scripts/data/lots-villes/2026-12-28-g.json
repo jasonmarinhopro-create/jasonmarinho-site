@@ -1,0 +1,733 @@
+[
+ {
+  "slug": "morzine",
+  "nom": "Morzine",
+  "insee": "74191",
+  "taxe": [
+   "Morzine|74",
+   "MORZINE"
+  ],
+  "coords": [
+   46.18,
+   6.71
+  ],
+  "adr": "275-285 €/nuit",
+  "occ": "59 % d'occupation",
+  "ann": "~1 590 annonces",
+  "desc": "Un village de chalets au cœur des Portes du Soleil, relié aux pistes d'Avoriaz. Le ski remplit l'hiver, le VTT et la fraîcheur remplissent l'été, et les groupes louent grand.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/morzine/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Côté taxe de séjour, la mairie demande une déclaration chaque mois, même sans location. Je n'ai pas trouvé de règle propre à Morzine sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-décembre à début avril : la saison de ski (du 19 décembre 2026 au 4 avril 2027 côté Pléney, dates provisoires)",
+   "Mi-mars : le festival Rock The Pistes (du 14 au 20 mars en 2027)",
+   "Vacances de février : les semaines les plus demandées",
+   "Juillet et août : VTT, randonnée et fraîcheur"
+  ],
+  "menage": [
+   "<strong>Grands chalets :</strong> beaucoup de couchages et de salles de bains. Comptez une équipe de plusieurs personnes, pas un passage seul.",
+   "<strong>Tout change le même jour :</strong> l'hiver, la station tourne à la semaine. Réservez vos créneaux avant l'ouverture des pistes.",
+   "<strong>Boue ou neige :</strong> chaussures de ski l'hiver, vélos l'été : l'entrée et le local à matériel se nettoient à chaque départ."
+  ],
+  "photo": [
+   "<strong>Le salon et la cheminée :</strong> un groupe choisit d'abord la pièce où il sera réuni le soir.",
+   "<strong>Une série par saison :</strong> le même balcon sous la neige, puis au vert : vous vendez les deux moitiés de l'année.",
+   "<strong>Le temps à pied jusqu'aux remontées :</strong> écrivez-le en légende, c'est la première question des skieurs."
+  ],
+  "sources": [
+   [
+    "Mairie de Morzine-Avoriaz : la taxe de séjour",
+    "https://www.morzine.fr/index.php/component/k2/item/1009-payer-ses-taxes-de-sejour-en-ligne-c-est-bienot-possible"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de Morzine-Avoriaz : dossier hiver 2027",
+    "https://en.morzine-avoriaz.com/app/uploads/2026/08/dp-hiver-2027-gb-web.pdf"
+   ],
+   [
+    "Haute-Savoie Mont-Blanc Tourisme : Rock The Pistes",
+    "https://hautesavoiemontblanc-tourisme.com/en/offers/rock-the-pistes-festival-morzine-en-6140445/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le Pléney",
+    "Commerces et remontées à pied : le secteur le plus simple l'hiver."
+   ],
+   [
+    "Les Prodains",
+    "Au pied du téléphérique d'Avoriaz, idéal pour les skieurs."
+   ],
+   [
+    "La vallée de la Manche",
+    "Des chalets au calme, le long de la rivière."
+   ],
+   [
+    "Avoriaz",
+    "La station en hauteur, sans voitures : l'accès de l'équipe de ménage se prépare."
+   ]
+  ],
+  "qPhoto": "À Morzine, commence par le salon et la cheminée. Un groupe réserve la pièce où il passera ses soirées.",
+  "qMenage": "À Morzine, un grand chalet ne se nettoie pas seul entre deux familles. Demande une équipe, et vérifie combien de personnes viennent."
+ },
+ {
+  "slug": "la-teste-de-buch",
+  "nom": "La Teste-de-Buch",
+  "insee": "33529",
+  "taxe": [
+   "La Teste-de-Buch|33",
+   "LA TESTE-DE-BUCH"
+  ],
+  "coords": [
+   44.63,
+   -1.14
+  ],
+  "adr": "180-190 €/nuit",
+  "occ": "51 % d'occupation",
+  "ann": "~1 410 annonces",
+  "desc": "La commune de la Dune du Pilat, entre port ostréicole, forêt et plages océanes. Un marché cher et très estival, voisin d'Arcachon mais avec ses propres règles.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/la-teste-de-buch/overview",
+  "usage": "<strong>Numéro d'enregistrement obligatoire pour tous depuis le 1er mai 2024</strong>, résidence principale comprise. <strong>Pour une résidence secondaire ou un meublé loué par un particulier, il faut aussi une autorisation temporaire de changement d'usage</strong>, à demander en ligne une fois le numéro obtenu. D'après la Ville, les biens loués par une société ne sont pas concernés par cette seconde démarche. Vérifiez sa durée auprès du service urbanisme.",
+  "pics": [
+   "Fin juillet : les Fêtes du port (le 30 juillet en 2026)",
+   "Juillet et août : la Dune du Pilat et les plages océanes",
+   "Mi-septembre : le festival de cirque Teste à Têtes (du 11 au 13 septembre en 2026)",
+   "Ponts de mai et juin : les week-ends des Bordelais"
+  ],
+  "menage": [
+   "<strong>Le sable de la dune :</strong> il arrive dans les chaussures et les sacs. Une douche ou un robinet dehors change tout.",
+   "<strong>Circulation d'été :</strong> les routes vers la dune et les plages bouchonnent. Laissez de la marge entre deux logements.",
+   "<strong>Aiguilles de pin :</strong> terrasses et gouttières à reprendre souvent dans les quartiers de forêt."
+  ],
+  "photo": [
+   "<strong>Le dehors d'abord :</strong> terrasse, pins ou jardin : c'est ce que l'on vient louer ici.",
+   "<strong>Les distances :</strong> dune, port, plage : donnez-les en minutes, la commune est très étendue.",
+   "<strong>Fin de journée :</strong> la lumière rasante sous les pins est la plus belle de l'annonce."
+  ],
+  "sources": [
+   [
+    "Ville de La Teste-de-Buch : locations de courte durée",
+    "https://www.latestedebuch.fr/locations-de-courte-duree/"
+   ],
+   [
+    "Office de tourisme : l'espace loueurs",
+    "https://tourisme-latestedebuch.com/espace-pro/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Unidivers : les Fêtes du port 2026",
+    "https://unidivers.fr/event/fetes-du-port-de-la-teste-de-buch-2026-la-teste-de-buch-gironde-2026-07-30/"
+   ],
+   [
+    "Festivals en France : Teste à Têtes",
+    "https://www.festivalenfrance.com/en/festival/teste-a-tetes-festival"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le port",
+    "Marché, cabanes ostréicoles et gare à proximité : ouvert toute l'année."
+   ],
+   [
+    "Pyla-sur-Mer",
+    "Villas sous les pins près de la dune : le secteur le plus cher."
+   ],
+   [
+    "Cazaux",
+    "Au bord du lac, plus familial et plus abordable."
+   ],
+   [
+    "Les Miquelots et les quartiers résidentiels",
+    "Des maisons avec jardin et de la place pour se garer."
+   ]
+  ],
+  "qPhoto": "À La Teste-de-Buch, écris les distances sous tes photos. La commune est immense, le voyageur a besoin de se situer.",
+  "qMenage": "À La Teste-de-Buch, le sable est partout l'été. Prévois plus de temps de ménage en juillet qu'en avril."
+ },
+ {
+  "slug": "brive-la-gaillarde",
+  "nom": "Brive-la-Gaillarde",
+  "insee": "19031",
+  "taxe": [
+   "Brive-la-Gaillarde|19",
+   "BRIVE-LA-GAILLARDE"
+  ],
+  "coords": [
+   45.16,
+   1.53
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "56 % d'occupation",
+  "ann": "~440 annonces",
+  "desc": "Une ville marché en pierre blonde, au croisement des routes vers le Lot, le Périgord et Toulouse. Le rugby, les halles et la Foire du livre font le reste.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/brive-la-gaillarde/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'agglomération propose de faire cette déclaration en ligne, sur le portail de la taxe de séjour. Je n'ai pas trouvé de règle propre à Brive sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Début novembre : la Foire du livre (du 6 au 8 novembre en 2026)",
+   "Mi-juillet : le Lovely Brive Festival (du 16 au 19 juillet en 2026)",
+   "Juillet et août : les étapes vers le Lot et le Périgord",
+   "Week-ends de match : les supporters de rugby"
+  ],
+  "menage": [
+   "<strong>Étapes d'une nuit :</strong> arrivée en soirée, départ le matin. Préparez un ménage court et une boîte à clés.",
+   "<strong>Week-end de la Foire du livre :</strong> la ville est pleine en novembre. Bloquez l'équipe dès l'annonce des dates.",
+   "<strong>Maisons de pierre :</strong> murs épais et caves fraîches : aérez, surtout au rez-de-chaussée."
+  ],
+  "photo": [
+   "<strong>La pierre blonde :</strong> photographiez-la en fin de journée, quand elle prend sa couleur.",
+   "<strong>Le parking :</strong> beaucoup de voyageurs arrivent par l'autoroute : montrez où ils se garent.",
+   "<strong>La table :</strong> on vient aussi pour les halles. Une cuisine claire et une table dressée parlent d'elles-mêmes."
+  ],
+  "sources": [
+   [
+    "Agglomération du Bassin de Brive : portail de déclaration",
+    "https://agglobrive.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Brive Tourisme : la Foire du livre",
+    "https://www.brive-tourisme.com/en/agenda-2/major-events/brive-book-fair/"
+   ],
+   [
+    "Festivals en France : Lovely Brive Festival",
+    "https://www.festivalenfrance.com/festival/lovely-brive-festival"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien",
+    "Collégiale, rues en cercle et restaurants : tout à pied."
+   ],
+   [
+    "Les halles Georges-Brassens",
+    "Le marché et la Foire du livre à la porte."
+   ],
+   [
+    "La gare",
+    "Pratique pour les séjours professionnels et les arrivées en train."
+   ],
+   [
+    "Les hauteurs et la route de Collonges",
+    "Des maisons avec jardin, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Brive, montre le stationnement et la distance aux halles. Le voyageur de passage décide sur ces deux points.",
+  "qMenage": "À Brive, une nuit d'étape rapporte peu. Vérifie que ton prix couvre le ménage, ou demande deux nuits l'été."
+ },
+ {
+  "slug": "epinal",
+  "nom": "Épinal",
+  "insee": "88160",
+  "taxe": [
+   "Epinal|88",
+   "EPINAL"
+  ],
+  "coords": [
+   48.17,
+   6.45
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "53 % d'occupation",
+  "ann": "~270 annonces",
+  "desc": "La cité des images, sur la Moselle, entre forêt et château. Un petit marché avec peu d'annonces, deux grands festivals au printemps et les Vosges à la porte.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/grand-est/epinal/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après le portail de l'agglomération, le numéro d'enregistrement ne s'applique pas encore ici, et la déclaration vaut aussi pour une résidence principale. Je n'ai pas trouvé de règle propre à Épinal sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Fin mai : Les Imaginales, le festival de l'imaginaire (du 28 au 31 mai en 2026)",
+   "Mi-juin : Rues et Cies, le festival des arts de la rue (du 12 au 14 juin en 2026)",
+   "Juillet et août : la Moselle, la voie verte et les Vosges",
+   "En semaine : les déplacements professionnels et les écoles"
+  ],
+  "menage": [
+   "<strong>Deux festivals en trois semaines :</strong> fin mai et mi-juin, les rotations s'enchaînent. Prévenez l'équipe au début du printemps.",
+   "<strong>Retours de forêt :</strong> boue, vélos et chaussures de marche : un bac et un tapis à l'entrée suffisent souvent.",
+   "<strong>Peu de concurrence :</strong> avec moins de 300 annonces, une propreté régulière se remarque vite dans les avis."
+  ],
+  "photo": [
+   "<strong>La Moselle ou le château :</strong> si l'un des deux se voit de la fenêtre, ouvrez l'annonce avec.",
+   "<strong>Une image d'Épinal au mur :</strong> un clin d'œil local, simple, qui donne du caractère.",
+   "<strong>L'hiver aussi :</strong> une lampe allumée et un plaid : la ville se visite aussi quand il fait froid."
+  ],
+  "sources": [
+   [
+    "Agglomération d'Épinal : portail de déclaration",
+    "https://aggloepinal.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Ville d'Épinal : le programme des Imaginales 2026",
+    "https://www.epinal.fr/wp-content/uploads/2026/05/programme-imaginales-2026-bd-planche.pdf"
+   ],
+   [
+    "Ville d'Épinal : le guide de Rues et Cies 2026",
+    "https://www.epinal.fr/wp-content/uploads/2026/05/rues-cies-2026-guide-du-festivalier.pdf"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la place des Vosges",
+    "Arcades, basilique et restaurants : le plus demandé."
+   ],
+   [
+    "Les bords de Moselle",
+    "Promenades, port de plaisance et voie verte."
+   ],
+   [
+    "Le quartier de l'Imagerie",
+    "Près du musée de l'Image, à deux pas du centre."
+   ],
+   [
+    "La gare",
+    "Le TGV et un accès simple pour les séjours de semaine."
+   ]
+  ],
+  "qPhoto": "À Épinal, peu d'annonces ont de belles photos. Une série soignée te place vite devant les autres.",
+  "qMenage": "À Épinal, le printemps concentre les festivals. Réserve ton équipe avant avril, le reste de l'année est plus calme."
+ },
+ {
+  "slug": "saint-brieuc",
+  "nom": "Saint-Brieuc",
+  "insee": "22278",
+  "taxe": [
+   "Saint-Brieuc|22",
+   "SAINT-BRIEUC"
+  ],
+  "coords": [
+   48.51,
+   -2.76
+  ],
+  "adr": "55-65 €/nuit",
+  "occ": "61 % d'occupation",
+  "ann": "~410 annonces",
+  "desc": "Une ville de travail au fond d'une grande baie, avec un port, des maisons à pans de bois et des plages à quelques minutes. Des prix doux, et un logement loué plus de six nuits sur dix.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/brittany/saint-brieuc/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. L'office de tourisme demande le formulaire Cerfa et un numéro SIRET pour la taxe de séjour. Je n'ai pas trouvé de règle propre à Saint-Brieuc sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Pentecôte : le festival Art Rock (du 14 au 16 mai en 2027)",
+   "Juillet et août : la baie, les plages et le GR 34",
+   "En semaine, toute l'année : les missions et les déplacements professionnels",
+   "Ponts de mai : les premiers week-ends à la mer"
+  ],
+  "menage": [
+   "<strong>Voyageurs de semaine :</strong> départ tôt, arrivée le soir : le ménage se fait en journée, sans pression.",
+   "<strong>Week-end d'Art Rock :</strong> le centre est complet et bruyant tard. Prévoyez un passage le lundi de Pentecôte.",
+   "<strong>Retours de plage :</strong> sable et serviettes l'été : gardez un jeu de linge d'avance."
+  ],
+  "photo": [
+   "<strong>Lit et bureau :</strong> le voyageur de semaine regarde ces deux images avant toutes les autres.",
+   "<strong>Le port du Légué ou la baie :</strong> une photo d'ambiance rappelle que la mer est tout près.",
+   "<strong>Une éclaircie :</strong> attendez-la, elle change la couleur des façades et de la pièce."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de la Baie de Saint-Brieuc : fiche sur les meublés, 2026",
+    "https://www.baiedesaintbrieuc.com/app/uploads/2026/06/fc-loi-le-meur-echaniz.pdf"
+   ],
+   [
+    "Baie de Saint-Brieuc : le guide de la taxe de séjour 2026",
+    "https://www.baiedesaintbrieuc.com/app/uploads/2026/01/guidepratique-taxedesejour2026-web.pdf"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : le Festival Art Rock 2027",
+    "https://www.jds.fr/saint-brieuc/manifestations/festival/festival-art-rock-2027-1598540_A"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien",
+    "Cathédrale, maisons à pans de bois et marché : tout à pied."
+   ],
+   [
+    "Le port du Légué",
+    "Quais, restaurants et bateaux, au fond de la vallée."
+   ],
+   [
+    "La gare",
+    "Le TGV et les bus : le plus pratique pour un séjour de travail."
+   ],
+   [
+    "Cesson et la baie",
+    "Résidentiel, près des plages et du sentier côtier."
+   ]
+  ],
+  "qPhoto": "À Saint-Brieuc, montre un vrai bureau et un bon lit. Tes voyageurs viennent souvent pour le travail.",
+  "qMenage": "À Saint-Brieuc, le prix de la nuit est bas. Un client régulier en semaine vaut mieux que dix week-ends isolés."
+ },
+ {
+  "slug": "uzes",
+  "nom": "Uzès",
+  "insee": "30334",
+  "taxe": [
+   "Uzes|30",
+   "UZES"
+  ],
+  "coords": [
+   44.01,
+   4.42
+  ],
+  "adr": "155-165 €/nuit",
+  "occ": "52 % d'occupation",
+  "ann": "~550 annonces",
+  "desc": "Le premier duché de France, une place aux arcades et l'un des marchés les plus connus du Sud. Des maisons de pierre avec piscine, une clientèle exigeante et des prix élevés.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/uzes/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après le portail du Pays d'Uzès, le numéro d'enregistrement ne s'applique pas encore ici. Je n'ai pas trouvé de règle propre à Uzès sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Janvier : le week-end de la truffe (les 16 et 17 janvier en 2027)",
+   "Juillet : les Nuits musicales (du 18 au 29 juillet en 2026)",
+   "De mai à septembre : le Pont du Gard et les séjours avec piscine",
+   "Samedi matin, toute l'année : le grand marché de la place aux Herbes"
+  ],
+  "menage": [
+   "<strong>Piscine et terrasse :</strong> elles demandent un passage à part. Faites-le chiffrer séparément du ménage.",
+   "<strong>Samedi de marché :</strong> le centre est difficile d'accès le matin. Calez les ménages en conséquence.",
+   "<strong>Pierre et poussière :</strong> murs anciens et chemins secs : les sols sont à reprendre à fond l'été."
+  ],
+  "photo": [
+   "<strong>La pierre au soleil bas :</strong> tôt le matin ou en fin de journée. À midi, elle devient blanche et plate.",
+   "<strong>La piscine :</strong> si vous en avez une, c'est votre première image.",
+   "<strong>Voûtes et poutres :</strong> une photo large, puis un détail : le caractère se vend mieux que la décoration."
+  ],
+  "sources": [
+   [
+    "Pays d'Uzès : portail de déclaration",
+    "https://ccpaysduzes.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Gard Tourisme : la Journée de la truffe",
+    "https://www.tourismegard.com/fr/fiche/fete-et-manifestation/journee-de-la-truffe-week-end-truffe-uzes_TFO5972247/"
+   ],
+   [
+    "Occitanie Tourisme : les Nuits musicales d'Uzès",
+    "https://www.tourisme-occitanie.com/fr/fiche/fete-et-manifestation/nuits-musicales-d-uzes-uzes_TFOFMALAR0300026275/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La place aux Herbes et le duché",
+    "Arcades, marché et ruelles : superbe, mais sans voiture."
+   ],
+   [
+    "Les boulevards",
+    "À deux pas du centre, plus simples pour se garer."
+   ],
+   [
+    "La vallée de l'Eure",
+    "Verte et calme, au pied de la ville."
+   ],
+   [
+    "Les villages autour",
+    "Des mas avec piscine : voiture nécessaire, prix plus élevés."
+   ]
+  ],
+  "qPhoto": "À Uzès, évite midi. La pierre est bien plus belle tôt le matin ou juste avant le coucher du soleil.",
+  "qMenage": "À Uzès, sépare le ménage et l'entretien de la piscine. Ce sont deux métiers, et souvent deux personnes."
+ },
+ {
+  "slug": "fecamp",
+  "nom": "Fécamp",
+  "insee": "76259",
+  "taxe": [
+   "Fecamp|76",
+   "FECAMP"
+  ],
+  "coords": [
+   49.76,
+   0.38
+  ],
+  "adr": "90-100 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~600 annonces",
+  "desc": "Un port de pêche entre deux falaises, un palais de liqueur et une longue plage de galets. Des week-ends toute l'année, à l'écart de la foule d'Étretat.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/normandy/fecamp/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La déclaration peut se faire en ligne, sur le portail de l'agglomération. Je n'ai pas trouvé de règle propre à Fécamp sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Fin novembre : la Fête du hareng et de la coquille Saint-Jacques (les 28 et 29 novembre en 2026)",
+   "Juillet et août : la plage, le port et les falaises",
+   "Ponts de mai et week-ends de printemps : les Parisiens et les Rouennais",
+   "Toute l'année : les visiteurs d'Étretat qui cherchent plus calme"
+  ],
+  "menage": [
+   "<strong>Départs du dimanche :</strong> les séjours de deux nuits dominent. Il faut une équipe qui travaille ce jour-là.",
+   "<strong>Vitres et sel :</strong> face à la mer, elles se ternissent en quelques jours.",
+   "<strong>Humidité d'automne :</strong> aérez longtemps et surveillez les joints, surtout dans les petites maisons de pêcheurs."
+  ],
+  "photo": [
+   "<strong>Falaise, port ou phare :</strong> si vous en voyez un, commencez l'annonce par lui.",
+   "<strong>Un intérieur chaud :</strong> plaid, lampe et table mise : on vient aussi en novembre.",
+   "<strong>La distance à Étretat :</strong> notez-la en minutes de voiture, beaucoup de voyageurs font les deux."
+  ],
+  "sources": [
+   [
+    "Fécamp Caux Littoral : portail de déclaration",
+    "https://fecamptourisme.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "JDS : la Fête du hareng et de la coquille Saint-Jacques",
+    "https://www.jds.fr/fecamp/activite-experience/visites/ouverture-de-la-boucane-du-grand-quai-1354114_A"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et les quais",
+    "Bateaux, restaurants et musée des Pêcheries : le plus vivant."
+   ],
+   [
+    "Le front de mer",
+    "La plage de galets et la vue sur les falaises."
+   ],
+   [
+    "Le centre et le palais Bénédictine",
+    "Commerces et marché, à quelques minutes à pied de la mer."
+   ],
+   [
+    "La côte de la Vierge",
+    "Sur la hauteur, avec une vue large et un accès en voiture."
+   ]
+  ],
+  "qPhoto": "À Fécamp, si tu vois la falaise ou le port, c'est ta première photo. Sinon, montre la pièce la plus chaleureuse.",
+  "qMenage": "À Fécamp, beaucoup de voyageurs partent le dimanche. Assure-toi que ton équipe est libre ce jour-là."
+ },
+ {
+  "slug": "propriano",
+  "nom": "Propriano",
+  "insee": "2A249",
+  "taxe": [
+   "Propriano|2A",
+   "PROPRIANO"
+  ],
+  "coords": [
+   41.68,
+   8.9
+  ],
+  "adr": "125-135 €/nuit",
+  "occ": "61 % d'occupation",
+  "ann": "~250 annonces",
+  "desc": "Un port au fond du golfe du Valinco, des plages à pied et les ferries à quai. Une petite station corse où l'été se remplit seul, et où la mairie encadre les locations.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/corsica",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage exigée dès la première nuit</strong>, d'après le règlement municipal voté le 15 novembre 2024. Elle est délivrée par le maire, dure deux ans, reste personnelle et se redemande ensuite. Le règlement s'applique à toute la commune. Les meublés se déclarent aussi en ligne, avec un numéro d'enregistrement.",
+  "faqPlafond": "D'après le règlement municipal de Propriano, une résidence principale peut être louée <strong>jusqu'à 120 nuits par an</strong> sans autorisation de changement d'usage. Au-delà, ou pour une résidence secondaire, il faut l'autorisation.",
+  "pics": [
+   "Début juin : la Saint-Érasme, fête des marins (les 1er et 2 juin en 2026)",
+   "Fin août : l'escale de la régate Corsica Classic (le 25 août en 2026, programme prévisionnel)",
+   "Juillet et août : la pleine saison, plages et port",
+   "Mai, juin et septembre : la mer douce et les randonneurs"
+  ],
+  "menage": [
+   "<strong>Arrivées de ferry :</strong> parfois très tôt. Proposez une consigne à bagages pendant que l'équipe termine.",
+   "<strong>Sable et chaleur :</strong> douche extérieure et climatisation à nettoyer régulièrement tout l'été.",
+   "<strong>Équipes rares en août :</strong> réservez dès l'hiver, et gardez un second contact pour les remplacements."
+  ],
+  "photo": [
+   "<strong>Le golfe :</strong> tôt le matin, avant la brume de chaleur.",
+   "<strong>La terrasse :</strong> une table prête pour le soir : c'est là que se passent les vacances.",
+   "<strong>La clim et le parking :</strong> montrez-les, ils décident souvent d'une réservation en août."
+  ],
+  "sources": [
+   [
+    "Mairie de Propriano : règlement sur le changement d'usage, 15 novembre 2024",
+    "https://www.mairie-propriano.com/attachment/2667029/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : la fête de la Saint-Érasme",
+    "https://www.festivalenfrance.com/festival/fete-de-la-saint-erasme-de-propriano"
+   ],
+   [
+    "Festivals en France : Corsica Classic",
+    "https://www.festivalenfrance.com/festival/corsica-classic-propriano"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port et le centre",
+    "Restaurants, commerces et ferries : tout à pied, animé le soir."
+   ],
+   [
+    "Les plages du Lido et du Mancinu",
+    "Les pieds dans l'eau, à deux pas du centre."
+   ],
+   [
+    "Les hauteurs",
+    "La vue sur tout le golfe, avec une voiture."
+   ],
+   [
+    "Vers Olmeto et Viggianello",
+    "Des villas au calme : une autre commune, donc d'autres règles."
+   ]
+  ],
+  "qPhoto": "À Propriano, prends le golfe tôt le matin. À midi, la lumière écrase tout et la mer paraît grise.",
+  "qMenage": "À Propriano, les ferries arrivent parfois à l'aube. Prévois un endroit où laisser les bagages pendant le ménage."
+ },
+ {
+  "slug": "saint-germain-en-laye",
+  "nom": "Saint-Germain-en-Laye",
+  "insee": "78551",
+  "taxe": [
+   "Saint-Germain-en-Laye|78",
+   "SAINT-GERMAIN-EN-LAYE"
+  ],
+  "coords": [
+   48.9,
+   2.09
+  ],
+  "adr": "95-105 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~280 annonces",
+  "desc": "Un château royal, une terrasse au-dessus de la Seine et Paris en RER A. Des familles étrangères, des salariés en mission et des visiteurs qui préfèrent dormir au calme.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/saint-germain-en-laye/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. D'après la Ville voisine de Sartrouville, ni le changement d'usage ni le numéro d'enregistrement ne sont exigés dans les communes de l'agglomération. Ces règles peuvent changer : demandez à la mairie et gardez sa réponse par écrit.",
+  "pics": [
+   "De fin juin à mi-août : la Fête des Loges, en forêt (du 26 juin au 16 août en 2026)",
+   "Avril à octobre : le château, la terrasse et les visites à Paris",
+   "En semaine : les missions dans les entreprises de l'ouest parisien",
+   "Vacances scolaires : les familles qui rendent visite aux élèves du lycée international"
+  ],
+  "menage": [
+   "<strong>Séjours longs :</strong> salariés et familles restent une semaine ou plus. Proposez un passage en cours de séjour.",
+   "<strong>Stationnement payant :</strong> donnez à l'équipe un badge, une place ou une adresse où se garer.",
+   "<strong>Immeubles bourgeois :</strong> parquets et moulures demandent les bons produits. Écrivez-les noir sur blanc."
+  ],
+  "photo": [
+   "<strong>Le calme et la lumière :</strong> c'est ce que l'on vient chercher ici plutôt qu'à Paris.",
+   "<strong>Le RER en minutes :</strong> écrivez le temps à pied jusqu'à la gare, puis jusqu'à Paris.",
+   "<strong>Un coin pour les enfants :</strong> beaucoup de familles : montrez le lit d'appoint ou la chaise haute."
+  ],
+  "sources": [
+   [
+    "Ville de Sartrouville : guide pour ouvrir un meublé de tourisme (agglomération)",
+    "https://www.sartrouville.fr/actualite/guide-pratique-pour-ouvrir-un-meuble-de-tourisme/"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : la Fête des Loges 2026",
+    "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/41910-fete-des-loges-2026-dates-program-and-attractions-in-yvelines"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le château",
+    "RER A, commerces et marché : le secteur le plus recherché."
+   ],
+   [
+    "La terrasse et le parc",
+    "Vue sur la Seine et Paris au loin, très résidentiel."
+   ],
+   [
+    "Le quartier de Bel-Air",
+    "Plus calme, avec le tram et un stationnement plus simple."
+   ],
+   [
+    "Fourqueux",
+    "Un ancien village rattaché à la ville : des maisons, voiture utile."
+   ]
+  ],
+  "qPhoto": "À Saint-Germain-en-Laye, écris le temps de trajet jusqu'à Paris sous une photo. C'est la première question des voyageurs.",
+  "qMenage": "À Saint-Germain-en-Laye, les séjours sont longs. Un ménage au milieu du séjour se propose et se facture facilement."
+ },
+ {
+  "slug": "montelimar",
+  "nom": "Montélimar",
+  "insee": "26198",
+  "taxe": [
+   "Montelimar|26",
+   "MONTELIMAR"
+  ],
+  "coords": [
+   44.56,
+   4.75
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~370 annonces",
+  "desc": "La ville du nougat, sur la route du soleil, entre Drôme provençale et Ardèche. Beaucoup de nuits d'étape l'été, et des missions professionnelles le long du Rhône.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/montelimar/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Elle peut se faire en ligne, sur le portail de l'agglomération. Je n'ai pas trouvé de règle propre à Montélimar sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Mi-juillet : Montélimar Couleur Lavande (les 11 et 12 juillet en 2026)",
+   "Juillet et août : les nuits d'étape sur la route du Sud",
+   "En semaine, toute l'année : les missions industrielles dans la vallée du Rhône",
+   "Mai, juin et septembre : la Drôme provençale et l'Ardèche"
+  ],
+  "menage": [
+   "<strong>Une nuit, puis la route :</strong> arrivée tard, départ tôt. Un ménage court et bien rodé fait la différence.",
+   "<strong>Le mistral :</strong> poussière et feuilles rentrent partout : vérifiez terrasse, volets et rebords de fenêtre.",
+   "<strong>Samedis de grands départs :</strong> la circulation est chargée. Laissez du temps entre deux logements."
+  ],
+  "photo": [
+   "<strong>Parking et climatisation :</strong> ce sont les deux images qui décident d'une étape en août.",
+   "<strong>Une touche de Provence :</strong> un bouquet de lavande ou une façade claire suffisent à donner le ton.",
+   "<strong>La chambre :</strong> après des heures de route, c'est elle que l'on regarde en premier."
+  ],
+  "sources": [
+   [
+    "Montélimar Agglomération : portail de déclaration",
+    "https://montelimaragglomeration.taxesejour.fr/portail/homepage-declaloc"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Ville de Montélimar : le programme de l'été 2026",
+    "https://www.montelimar.fr/wp-content/uploads/2026/05/programme-evenements-ete-2026.pdf"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre ancien et les allées provençales",
+    "Terrasses, boutiques et marché : tout à pied."
+   ],
+   [
+    "Autour du château des Adhémar",
+    "Sur la hauteur, avec de belles vues sur la ville."
+   ],
+   [
+    "La gare",
+    "Pratique pour les arrivées en train et les séjours de travail."
+   ],
+   [
+    "Vers l'autoroute et les villages",
+    "Des maisons avec jardin, idéales pour une étape en famille."
+   ]
+  ],
+  "qPhoto": "À Montélimar, montre le parking et la clim. Le voyageur qui descend vers le Sud choisit vite.",
+  "qMenage": "À Montélimar, les missions dans la vallée durent plusieurs semaines. Un passage régulier vaut mieux que des ménages isolés."
+ }
+]

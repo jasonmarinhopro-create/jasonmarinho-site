@@ -1,0 +1,730 @@
+[
+ {
+  "slug": "bayeux",
+  "nom": "Bayeux",
+  "insee": "14047",
+  "taxe": [
+   "Bayeux|14",
+   "BAYEUX"
+  ],
+  "coords": [
+   49.28,
+   -0.7
+  ],
+  "adr": "125-135 €/nuit",
+  "occ": "61 % d'occupation",
+  "ann": "~350 annonces",
+  "desc": "Une petite ville épargnée par la guerre, entre sa cathédrale et les plages du Débarquement. Des voyageurs du monde entier, et un musée de la Tapisserie qui doit rouvrir en octobre 2027.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/normandy/bayeux/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire avant toute location.</strong> D'après le règlement municipal, elle est temporaire (4 ans) et personnelle. La nouvelle version s'applique depuis juin 2025. Un numéro d'enregistrement est aussi demandé pour tous les meublés, à la place de l'ancien formulaire papier.",
+  "faqPlafond": "À Bayeux, une résidence principale louée <strong>120 jours par an ou moins</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après Bayeux Intercom. Au-delà, elle devient obligatoire.",
+  "pics": [
+   "Début juin : les commémorations du Débarquement",
+   "Octobre 2027 : la réouverture annoncée du musée de la Tapisserie",
+   "De mai à septembre : les visiteurs des plages, dont beaucoup d'étrangers",
+   "Ponts de printemps : les séjours en famille autour de l'histoire"
+  ],
+  "menage": [
+   "<strong>Voyageurs étrangers :</strong> une consigne affichée en français et en anglais évite beaucoup de messages.",
+   "<strong>Séjours courts, arrivées tardives :</strong> on visite toute la journée. Une boîte à clés et un ménage fini à 15 h suffisent.",
+   "<strong>Avant octobre 2027 :</strong> faites un grand ménage de fond à l'été : la réouverture du musée peut remplir l'automne."
+  ],
+  "photo": [
+   "<strong>La cathédrale :</strong> si une fenêtre la montre, commencez par elle, à la tombée du jour.",
+   "<strong>Les plages en minutes :</strong> écrivez le temps de route jusqu'à Arromanches et Omaha Beach.",
+   "<strong>Un coin pour préparer ses visites :</strong> une table, une carte, une lampe : l'image parle à votre public."
+  ],
+  "sources": [
+   [
+    "Bayeux Intercom : les meublés de tourisme",
+    "https://www.bayeux-intercom.fr/tourisme/hebergements-touristiques/meubles-de-tourisme/"
+   ],
+   [
+    "Ville de Bayeux : règlement sur le changement d'usage, 2025",
+    "https://bayeux-intercom.fr/fileadmin/Documents/global/PDF/pdf/Tourisme/25_Pj_regime_changement_usage_bayeux.pdf"
+   ]
+  ],
+  "evSources": [
+   [
+    "Musées de Bayeux : le nouveau musée de la Tapisserie",
+    "https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/over-the-centuries/a-new-museum-by-2027/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la cathédrale",
+    "Rues anciennes, rivière et musées : tout à pied."
+   ],
+   [
+    "Autour de la gare",
+    "Pratique pour venir de Paris en train, à dix minutes du centre."
+   ],
+   [
+    "Saint-Vigor-le-Grand",
+    "Une commune voisine, plus calme : d'autres règles peuvent s'appliquer."
+   ],
+   [
+    "Vers Arromanches et la côte",
+    "Des maisons à la campagne ou près des plages, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Bayeux, écris tes légendes en français et en anglais. Une bonne partie de tes voyageurs vient de loin.",
+  "qMenage": "À Bayeux, prépare ton équipe pour l'automne 2027. La réouverture du musée de la Tapisserie peut allonger la saison."
+ },
+ {
+  "slug": "calais",
+  "nom": "Calais",
+  "insee": "62193",
+  "taxe": [
+   "Calais|62",
+   "CALAIS"
+  ],
+  "coords": [
+   50.95,
+   1.85
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~600 annonces",
+  "desc": "La porte de l'Angleterre, une grande plage et un dragon géant qui promène ses visiteurs sur le front de mer. Des nuits d'étape toute l'année, et des familles l'été.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/calais/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Grand Calais permet de faire cette déclaration en ligne et précise qu'elle ne délivre pas de numéro d'enregistrement. Je n'ai pas trouvé de règle propre à Calais sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Toute l'année : les nuits d'étape avant le tunnel ou le ferry",
+   "Toute l'année : les sorties du Dragon de Calais",
+   "Fin novembre à début janvier : les fêtes de Noël (du 28 novembre 2026 au 3 janvier 2027)",
+   "Juillet et août : la plage et la Côte d'Opale"
+  ],
+  "menage": [
+   "<strong>Arrivées à toute heure :</strong> tunnel et ferry ne s'arrêtent pas. Une boîte à clés est presque obligatoire.",
+   "<strong>Une nuit seulement :</strong> votre prix doit couvrir le ménage complet. Sinon, demandez deux nuits l'été.",
+   "<strong>Vent et sable :</strong> entrée et balcon à reprendre à chaque passage en bord de mer."
+  ],
+  "photo": [
+   "<strong>Le parking sûr :</strong> voiture chargée, coffre de toit : c'est la première image à montrer ici.",
+   "<strong>Un lit impeccable :</strong> on vient dormir avant de repartir. La chambre passe avant le salon.",
+   "<strong>Le front de mer :</strong> une photo d'ambiance donne envie de rester un jour de plus."
+  ],
+  "sources": [
+   [
+    "Grand Calais : meublés de tourisme et taxe de séjour",
+    "https://www.grandcalais.fr/annuaires/demarche/detail/meubles-de-tourisme-et-taxe-de-sejour"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : le Dragon de Calais",
+    "https://www.festivalenfrance.com/festival/le-dragon-de-calais"
+   ],
+   [
+    "JDS : l'agenda des manifestations de Calais",
+    "https://www.jds.fr/calais/agenda/manifestations-fetes-festivals-137_B"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Calais-Nord et le front de mer",
+    "La plage, le Dragon et les restaurants."
+   ],
+   [
+    "Le centre et l'hôtel de ville",
+    "Commerces, beffroi et gare : pratique sans voiture."
+   ],
+   [
+    "Vers le tunnel et Coquelles",
+    "Le plus simple pour une étape, avec un stationnement facile."
+   ],
+   [
+    "Le quartier Saint-Pierre",
+    "Résidentiel, près des anciennes usines de dentelle."
+   ]
+  ],
+  "qPhoto": "À Calais, montre le parking et la chambre avant le reste. Ton voyageur repart souvent le lendemain matin.",
+  "qMenage": "À Calais, beaucoup de séjours durent une nuit. Vérifie que ton prix couvre le ménage à chaque départ."
+ },
+ {
+  "slug": "tignes",
+  "nom": "Tignes",
+  "insee": "73296",
+  "taxe": [
+   "Tignes|73",
+   "TIGNES"
+  ],
+  "coords": [
+   45.47,
+   6.91
+  ],
+  "adr": "195-205 €/nuit",
+  "occ": "70 % d'occupation",
+  "ann": "~1 380 annonces",
+  "desc": "Une station d'altitude autour d'un lac, avec un glacier et l'une des saisons de ski les plus longues de France. Des appartements loués sept nuits sur dix, et un été sportif plus court.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Tignes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De fin novembre à début mai : la saison de ski (du 21 novembre 2026 au 2 mai 2027)",
+   "Mars : les Championnats du monde de para ski alpin (annoncés du 7 au 19 mars en 2027)",
+   "Vacances de février : les semaines les plus chères",
+   "Juillet et août : lac, VTT et randonnée"
+  ],
+  "menage": [
+   "<strong>Cinq mois sans pause :</strong> la saison est longue. Prévoyez un grand ménage au milieu, pas seulement au printemps.",
+   "<strong>Studios à beaucoup de couchages :</strong> le linge prend plus de temps que le sol. Comptez les jeux de draps avant l'hiver.",
+   "<strong>Neige à l'entrée :</strong> bac, tapis et local à skis : trois points à contrôler à chaque départ."
+  ],
+  "photo": [
+   "<strong>La vue sur le lac ou les pistes :</strong> par temps clair, le matin : c'est elle qui vend l'altitude.",
+   "<strong>Skis aux pieds ou navette :</strong> dites la vérité sur la distance. Une mauvaise surprise se paie dans les avis.",
+   "<strong>Le rangement :</strong> montrez où vont les valises et les chaussures : en studio, cela compte."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Skiinfo : la saison de ski à Tignes, du 21 novembre au 2 mai",
+    "https://www.skiinfo.fr/news/tignes-une-saison-de-ski-intense-du-21-novembre-au-2-mai/"
+   ],
+   [
+    "Guide Ski : l'hiver 2026-2027 à Tignes",
+    "https://guide-ski.fr/stations-de-ski-france/tignes-station-ski-guide/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le Lac",
+    "Le cœur de la station, commerces et remontées à pied."
+   ],
+   [
+    "Val Claret",
+    "Au pied du glacier, le choix des skieurs."
+   ],
+   [
+    "Le Lavachet",
+    "Plus calme, à quelques minutes du Lac."
+   ],
+   [
+    "Les Boisses et Les Brévières",
+    "Des villages plus bas, plus abordables, reliés au domaine."
+   ]
+  ],
+  "qPhoto": "À Tignes, montre le rangement des skis et des valises. Dans un studio, c'est ce qui fait la différence.",
+  "qMenage": "À Tignes, la saison dure plus de cinq mois. Signe avec ton équipe pour tout l'hiver, avec un remplaçant prévu."
+ },
+ {
+  "slug": "auxerre",
+  "nom": "Auxerre",
+  "insee": "89024",
+  "taxe": [
+   "Auxerre|89",
+   "AUXERRE"
+  ],
+  "coords": [
+   47.8,
+   3.57
+  ],
+  "adr": "60-70 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~390 annonces",
+  "desc": "Des quais sur l'Yonne, une abbaye, des maisons à pans de bois et les vignes de Chablis à côté. Une étape agréable entre Paris et Lyon, avec des concerts gratuits tout l'été.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta/auxerre/supply",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Auxerre sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Juillet et août : Garçon, la note !, des concerts gratuits en soirée (du 1er juillet au 31 août en 2026)",
+   "Fin mai : Fleurs de Vigne, la fête des vins (les 30 et 31 mai en 2026)",
+   "Week-ends de match : les supporters de l'AJ Auxerre",
+   "De mai à septembre : le vélo et les bateaux sur le canal du Nivernais"
+  ],
+  "menage": [
+   "<strong>Cyclistes et plaisanciers :</strong> vélos, sacoches et linge mouillé : prévoyez un coin et un étendoir.",
+   "<strong>Soirs de concert :</strong> l'été, on rentre tard. Un départ à 11 h évite les tensions.",
+   "<strong>Vieilles maisons :</strong> poutres et tomettes demandent un passage plus long que le carrelage."
+  ],
+  "photo": [
+   "<strong>Les quais et l'abbaye :</strong> la vue depuis le pont, en fin de journée, est la plus belle de la ville.",
+   "<strong>Les pans de bois :</strong> une photo large, puis un détail de poutre.",
+   "<strong>Vignes de Chablis :</strong> une image d'ambiance suggère une nuit de plus."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de l'Auxerrois : Fleurs de Vigne 2026",
+    "https://www.ot-auxerre.fr/app/uploads/auxerrois/2026/04/CP-fleurs-de-vigne-2026.pdf"
+   ],
+   [
+    "Festivals en France : Garçon, la note !",
+    "https://www.festivalenfrance.com/festival/garcon-la-note-auxerre"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le quartier de l'Horloge",
+    "Rues piétonnes et maisons anciennes : le plus demandé."
+   ],
+   [
+    "Le quartier de la Marine",
+    "Au bord de l'Yonne, plein de charme, stationnement rare."
+   ],
+   [
+    "La rive droite et la gare",
+    "Vue sur la ville et accès simple en train."
+   ],
+   [
+    "Vers Chablis et les vignes",
+    "Des maisons de village, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Auxerre, prends la vue depuis les quais en fin de journée. Elle vend la ville mieux qu'une photo de façade.",
+  "qMenage": "À Auxerre, l'été amène cyclistes et plaisanciers. Prévois un endroit pour les vélos et du linge en plus."
+ },
+ {
+  "slug": "villeneuve-loubet",
+  "nom": "Villeneuve-Loubet",
+  "insee": "06161",
+  "taxe": [
+   "Villeneuve-Loubet|06",
+   "VILLENEUVE-LOUBET"
+  ],
+  "coords": [
+   43.66,
+   7.12
+  ],
+  "adr": "125-135 €/nuit",
+  "occ": "63 % d'occupation",
+  "ann": "~390 annonces",
+  "desc": "Un village médiéval en haut, une marina en forme de vagues en bas, entre Nice et Antibes. Une clientèle de plage, de familles et de salariés de Sophia Antipolis.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/villeneuve-loubet/revenue",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage</strong>, d'après la fiche 2025 de l'office de tourisme. La même fiche la demande aussi pour une résidence principale louée plus de 90 jours par an. Les sources ne sont pas d'accord sur le numéro d'enregistrement : l'office de tourisme le demande, le portail de la commune dit qu'il ne s'applique pas encore. Posez la question à la mairie avant de publier votre annonce.",
+  "faqPlafond": "D'après la fiche 2025 de l'office de tourisme de Villeneuve-Loubet, une résidence principale louée <strong>plus de 90 jours par an</strong> doit obtenir une autorisation de changement d'usage. Vérifiez cette limite auprès de la mairie avant de fixer votre calendrier.",
+  "pics": [
+   "Mi-juillet : la Fête de la Marina (du 17 au 19 juillet en 2026)",
+   "Fin juillet : les Soirées gourmandes et musicales au village (les 24 et 25 juillet en 2026)",
+   "Fin janvier : la Journée de la truffe (le 24 janvier en 2027)",
+   "En semaine : les déplacements vers Sophia Antipolis et Nice"
+  ],
+  "menage": [
+   "<strong>Grandes résidences :</strong> badges, étages et longs couloirs : donnez à l'équipe un plan et un jeu de clés complet.",
+   "<strong>Balcons de bord de mer :</strong> sel et vent marin : baies et garde-corps à reprendre chaque semaine l'été.",
+   "<strong>Galets et maillots :</strong> peu de sable ici, mais du linge mouillé : un étendoir évite les serviettes sur les chaises."
+  ],
+  "photo": [
+   "<strong>Le balcon et la mer :</strong> la première image, sans hésiter, si l'on voit l'eau.",
+   "<strong>Piscine de la résidence :</strong> montrez-la avec ses horaires en légende, pour éviter les déceptions.",
+   "<strong>Le temps jusqu'à Nice :</strong> train ou voiture : écrivez-le, beaucoup de voyageurs visitent toute la côte."
+  ],
+  "sources": [
+   [
+    "Office de tourisme de Villeneuve-Loubet : la réglementation d'un meublé, 2025",
+    "https://www.villeneuve-tourisme.com/fileadmin/user_upload/pdf_png/R%C3%A9glementation_d_un_Meubl%C3%A9_de_Tourisme_2025.pdf"
+   ],
+   [
+    "Commune de Villeneuve-Loubet : portail de déclaration",
+    "https://villeneuveloubet.taxesejour.fr/portail/homepage-declaloc"
+   ]
+  ],
+  "evSources": [
+   [
+    "Provence-Alpes-Côte d'Azur Tourisme : la Fête de la Marina",
+    "https://provence-alpes-cotedazur.com/que-faire/sortir/toutes-les-sorties/fete-de-la-marina-villeneuve-loubet-fr-6467600/"
+   ],
+   [
+    "Côte d'Azur France : les Soirées gourmandes et musicales",
+    "https://cotedazurfrance.fr/offres/soirees-gourmandes-musicales-villeneuve-loubet-fr-3681149/"
+   ],
+   [
+    "Côte d'Azur France : la Journée de la truffe",
+    "https://cotedazurfrance.fr/offres/journee-de-la-truffe-2021-villeneuve-loubet-fr-2988306/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Marina Baie des Anges",
+    "Des appartements face à la mer, avec port et piscines."
+   ],
+   [
+    "Le bord de mer et la gare",
+    "Plage à pied et train vers Nice ou Antibes."
+   ],
+   [
+    "Le village",
+    "Ruelles, château et calme, à l'écart de la côte."
+   ],
+   [
+    "Les collines",
+    "Des villas avec jardin : voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Villeneuve-Loubet, montre le balcon et la vue. Dans une grande résidence, c'est ce qui distingue ton logement.",
+  "qMenage": "À Villeneuve-Loubet, les résidences sont immenses. Prépare un plan d'accès pour ton équipe de ménage."
+ },
+ {
+  "slug": "belfort",
+  "nom": "Belfort",
+  "insee": "90010",
+  "taxe": [
+   "Belfort|90",
+   "BELFORT"
+  ],
+  "coords": [
+   47.64,
+   6.86
+  ],
+  "adr": "50-60 €/nuit",
+  "occ": "60 % d'occupation",
+  "ann": "~370 annonces",
+  "desc": "Une citadelle, un lion de pierre et une ville d'ingénieurs aux portes des Vosges et de l'Alsace. La semaine appartient aux entreprises, le début de l'été aux Eurockéennes.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/burgundy-franche-comta",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le Grand Belfort demande le formulaire Cerfa, à déposer dans la mairie du logement. Je n'ai pas trouvé de règle propre à Belfort sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Début juillet : les Eurockéennes (du 2 au 5 juillet en 2027)",
+   "Mi-mai : le FIMU, festival de musique universitaire (annoncé du 13 au 16 mai en 2027)",
+   "En semaine, toute l'année : les missions dans l'industrie et l'énergie",
+   "Juillet et août : la citadelle et le Ballon d'Alsace"
+  ],
+  "menage": [
+   "<strong>Clients de semaine :</strong> ils reviennent souvent. La régularité du ménage compte plus que la décoration.",
+   "<strong>Semaine des Eurockéennes :</strong> boue, tentes et retours tardifs : prévoyez un passage plus long le lundi.",
+   "<strong>Prix bas, ménage court :</strong> visez des séjours de trois nuits ou plus pour amortir chaque passage."
+  ],
+  "photo": [
+   "<strong>Bureau et wifi :</strong> montrez-les en deuxième image, juste après le salon.",
+   "<strong>Le Lion ou la citadelle :</strong> une photo d'ambiance situe la ville en un coup d'œil.",
+   "<strong>Une cuisine complète :</strong> en mission, on cuisine le soir : ouvrez un placard sur la photo."
+  ],
+  "sources": [
+   [
+    "Grand Belfort : créer un hébergement touristique",
+    "https://grandbelfort.fr/tourisme-patrimoine/hebergements-touristiques.html"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : les dates des Eurockéennes 2027",
+    "https://www.sortiraparis.com/lt/isvyka-is-paryziaus/siaures-rytai/articles/50509-eurockeennes-de-belfort-stai-2027-metu-festivalio-datos"
+   ],
+   [
+    "FestApp : les festivals de l'été 2027",
+    "https://festapp.io/fr/blog/festivals-ete-2027-dates-confirmees"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La vieille ville",
+    "Au pied de la citadelle, places et restaurants."
+   ],
+   [
+    "Le centre et la gare",
+    "Commerces, trains et bus : le plus simple sans voiture."
+   ],
+   [
+    "Le Techn'hom",
+    "Près des entreprises : idéal pour les missions."
+   ],
+   [
+    "Vers le lac du Malsaucy",
+    "Au vert, et tout près du site des Eurockéennes."
+   ]
+  ],
+  "qPhoto": "À Belfort, pense au voyageur d'affaires : un bureau, un bon lit et une cuisine équipée sur tes trois premières photos.",
+  "qMenage": "À Belfort, un client de semaine peut revenir des mois. Propose un ménage régulier plutôt qu'un passage à chaque départ."
+ },
+ {
+  "slug": "valenciennes",
+  "nom": "Valenciennes",
+  "insee": "59606",
+  "taxe": [
+   "Valenciennes|59",
+   "VALENCIENNES"
+  ],
+  "coords": [
+   50.36,
+   3.52
+  ],
+  "adr": "55-65 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~520 annonces",
+  "desc": "Une ville d'art et d'industrie, tout près de la Belgique, avec un tramway, des étudiants et des usines autour. Un marché de semaine, à petits prix et à séjours longs.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/hauts-de-france/valenciennes/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Valenciennes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "En semaine, toute l'année : les missions dans le ferroviaire et l'automobile",
+   "De fin novembre à Noël : le marché de Noël, place d'Armes",
+   "Rentrée et examens : les étudiants et leurs familles",
+   "Printemps et été : les week-ends entre Lille et la Belgique"
+  ],
+  "menage": [
+   "<strong>Séjours longs :</strong> plus de la moitié des annonces demandent 30 nuits ou plus. Proposez un passage chaque semaine ou tous les quinze jours.",
+   "<strong>États des lieux :</strong> après un mois, faites des photos avant et après le ménage.",
+   "<strong>Immeubles de brique :</strong> escaliers raides et caves humides : signalez-les à l'équipe."
+  ],
+  "photo": [
+   "<strong>Un vrai chez-soi :</strong> rangements, machine à laver, table : c'est ce que regarde un locataire au mois.",
+   "<strong>Lumière du Nord :</strong> ouvrez les rideaux, allumez les lampes, et évitez les jours de pluie.",
+   "<strong>Le tram :</strong> donnez le temps à pied jusqu'à l'arrêt, en légende."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festivals en France : le marché de Noël de Valenciennes",
+    "https://www.festivalenfrance.com/festival/marche-de-noel-de-valenciennes"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la place d'Armes",
+    "Commerces, tramway et restaurants : le plus demandé."
+   ],
+   [
+    "Autour de la gare",
+    "Le TGV et le tram à la porte."
+   ],
+   [
+    "Le quartier du musée",
+    "Rues calmes et belles maisons de ville."
+   ],
+   [
+    "Vers l'université et Aulnoy",
+    "Pratique pour les étudiants et les séjours au mois."
+   ]
+  ],
+  "qPhoto": "À Valenciennes, montre les rangements et la machine à laver. Beaucoup de séjours durent un mois ou plus.",
+  "qMenage": "À Valenciennes, propose un ménage toutes les deux semaines pour les longs séjours. Le logement reste en bon état."
+ },
+ {
+  "slug": "orange",
+  "nom": "Orange",
+  "insee": "84087",
+  "taxe": [
+   "Orange|84",
+   "ORANGE"
+  ],
+  "coords": [
+   44.14,
+   4.81
+  ],
+  "adr": "130-140 €/nuit",
+  "occ": "48 % d'occupation",
+  "ann": "~530 annonces",
+  "desc": "Un théâtre antique classé à l'UNESCO, un arc de triomphe romain et les vignes de Châteauneuf-du-Pape. L'opéra fait l'été, l'autoroute du Sud amène les étapes.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/orange/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Orange sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De juin à juillet : les Chorégies, au Théâtre antique (dates de 2027 à confirmer)",
+   "Juillet et août : piscines, lavande et festival d'Avignon tout près",
+   "Septembre : les vendanges et une chaleur plus douce",
+   "Toute l'année : les étapes sur la route du Sud"
+  ],
+  "menage": [
+   "<strong>Mas avec piscine :</strong> bassin, terrasse et salon d'été demandent leur propre créneau.",
+   "<strong>Soirs d'opéra :</strong> on rentre après minuit. Évitez les départs à 10 h pendant les Chorégies.",
+   "<strong>Poussière et mistral :</strong> terrasses et rebords à balayer avant chaque arrivée."
+  ],
+  "photo": [
+   "<strong>La piscine à l'ombre :</strong> tôt le matin, sans reflet dur sur l'eau.",
+   "<strong>Pierre et platanes :</strong> une table dehors, sous les arbres : c'est la Provence que l'on vient chercher.",
+   "<strong>Le théâtre à pied :</strong> si c'est vrai, écrivez-le en première légende."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "France.fr : les festivals de musique de l'été",
+    "https://www.france.fr/fr/actualite/liste/festivals-musique-ete"
+   ],
+   [
+    "Festivals en France : les Chorégies d'Orange",
+    "https://www.festivalenfrance.com/festival/choregies-dorange"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le Théâtre antique",
+    "Places ombragées et restaurants, tout à pied."
+   ],
+   [
+    "La colline Saint-Eutrope",
+    "La vue sur le théâtre et le mont Ventoux."
+   ],
+   [
+    "Autour de l'arc de triomphe",
+    "À l'entrée nord, stationnement plus simple."
+   ],
+   [
+    "Vers Châteauneuf-du-Pape",
+    "Des mas dans les vignes, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Orange, photographie la piscine tôt le matin. En plein soleil, l'eau brille trop et la pierre blanchit.",
+  "qMenage": "À Orange, prévois un départ plus tardif pendant les Chorégies. Tes voyageurs se couchent après le spectacle."
+ },
+ {
+  "slug": "chalons-en-champagne",
+  "nom": "Châlons-en-Champagne",
+  "insee": "51108",
+  "taxe": [
+   "Chalons-en-Champagne|51",
+   "CHALONS-EN-CHAMPAGNE"
+  ],
+  "coords": [
+   48.96,
+   4.36
+  ],
+  "adr": "65-75 €/nuit",
+  "occ": "54 % d'occupation",
+  "ann": "~460 annonces",
+  "desc": "Des canaux en pleine ville, une collégiale classée à l'UNESCO et des caves de champagne. Moins connue que Reims, avec deux rendez-vous qui remplissent tout : les Furies et la Foire.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/grand-est/chalons-en-champagne/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Une liste publiée en 2024 cite Châlons parmi les villes qui délivrent un numéro d'enregistrement : vérifiez-le en même temps. Je n'ai pas trouvé de règle propre à Châlons sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Fin août et début septembre : la Foire de Châlons et ses concerts (du 28 août au 7 septembre en 2026)",
+   "Début juin : le festival Furies, cirque et arts de la rue (du 2 au 6 juin en 2026)",
+   "Septembre : les vendanges de Champagne",
+   "En semaine : les administrations, les écoles et les entreprises"
+  ],
+  "menage": [
+   "<strong>Onze jours de Foire :</strong> tout est plein, y compris les équipes de ménage. Réservez avant l'été.",
+   "<strong>Vendangeurs :</strong> chaussures terreuses et douches longues : prévoyez du linge et un tapis solide.",
+   "<strong>Longs séjours :</strong> beaucoup d'annonces se louent au mois. Un passage régulier garde le logement propre."
+  ],
+  "photo": [
+   "<strong>Le canal et les pans de bois :</strong> la ville surprend : une image d'ambiance le montre tout de suite.",
+   "<strong>Calme et espace :</strong> photographiez large, depuis la porte de chaque pièce.",
+   "<strong>Une étape champagne :</strong> deux coupes sur une table, sans marque, suffisent à donner le ton."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de Châlons : la Foire en Scène",
+    "https://www.chalons-tourisme.com/agenda/festival-foire-en-scene-fmacha051v501cml"
+   ],
+   [
+    "Festivals en France : le festival Furies",
+    "https://festivalenfrance.com/festival/festival-furies"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et la collégiale",
+    "Rues anciennes, marché et canaux : tout à pied."
+   ],
+   [
+    "Les Jards",
+    "Les grands jardins, au calme, à deux pas du centre."
+   ],
+   [
+    "La gare",
+    "Pratique pour les séjours de travail."
+   ],
+   [
+    "Vers le Capitole",
+    "Près du parc des expositions, idéal pendant la Foire."
+   ]
+  ],
+  "qPhoto": "À Châlons, montre les canaux et les maisons à pans de bois. Peu de voyageurs savent que la ville est si jolie.",
+  "qMenage": "À Châlons, réserve ton équipe avant l'été pour la Foire. Fin août, il n'y a plus personne de libre."
+ },
+ {
+  "slug": "charleville-mezieres",
+  "nom": "Charleville-Mézières",
+  "insee": "08105",
+  "taxe": [
+   "Charleville-Mezieres|08",
+   "CHARLEVILLE-MEZIERES"
+  ],
+  "coords": [
+   49.76,
+   4.72
+  ],
+  "adr": "70-80 €/nuit",
+  "occ": "45 % d'occupation",
+  "ann": "~540 annonces",
+  "desc": "La ville de Rimbaud et la capitale de la marionnette, autour d'une place ducale à arcades. L'été 2027 y réunit deux grands festivals en un mois.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/grand-est/charleville-mezieres/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Charleville-Mézières sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Août : le Cabaret Vert (du 19 au 22 août en 2027)",
+   "Septembre 2027 : le Festival mondial des théâtres de marionnettes (du 17 au 26 septembre)",
+   "De mai à septembre : la Meuse à vélo et les Ardennes",
+   "En semaine : les missions et les déplacements professionnels"
+  ],
+  "menage": [
+   "<strong>Deux festivals en un mois :</strong> entre mi-août et fin septembre 2027, bloquez votre équipe pour toute la période.",
+   "<strong>Cyclistes de la Meuse :</strong> un local pour les vélos et un chiffon à disposition évitent les traces dans l'entrée.",
+   "<strong>Le reste de l'année :</strong> moins d'une nuit sur deux est louée. Payez au passage, pas au forfait."
+  ],
+  "photo": [
+   "<strong>La place Ducale :</strong> si vous y êtes, c'est votre première image. Sinon, écrivez le temps à pied.",
+   "<strong>Couchages en nombre :</strong> les festivaliers viennent en groupe : montrez chaque lit, ouvert et fait.",
+   "<strong>Une touche de théâtre :</strong> une marionnette ou une affiche au mur suffit à raconter la ville."
+  ],
+  "sources": [
+   [
+    "Ardennes Tourisme : créer un meublé de tourisme",
+    "https://www.ardennes.com/app/uploads/2022/06/les-meubles-de-tourisme.pdf"
+   ],
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Festival mondial des théâtres de marionnettes : l'édition 2027",
+    "https://marionnette.com/?p=13140"
+   ],
+   [
+    "Sortir à Paris : le Cabaret Vert 2027",
+    "https://www.sortiraparis.com/en/getaways-from-paris/northeast/articles/50649-cabaret-vert-2027-electric-callboy-lola-young-orelsan-and-mosimann-among-the-latest-lineup-additions"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La place Ducale et le centre",
+    "Arcades, restaurants et musées : le plus demandé."
+   ],
+   [
+    "Le bord de Meuse",
+    "Près du musée Rimbaud et de la voie verte."
+   ],
+   [
+    "Mézières",
+    "L'ancienne ville fortifiée, plus calme."
+   ],
+   [
+    "La gare",
+    "Le TGV vers Paris et un accès simple à pied."
+   ]
+  ],
+  "qPhoto": "À Charleville-Mézières, prépare tes photos avant août 2027. Deux grands festivals arrivent en un mois.",
+  "qMenage": "À Charleville-Mézières, réserve ton équipe dès l'hiver pour août et septembre 2027."
+ }
+]
