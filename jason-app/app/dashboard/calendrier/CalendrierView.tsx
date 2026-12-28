@@ -34,6 +34,7 @@ import PlanningView, { PLAN_CSS } from './PlanningView'
 import { BEAUCOUP, plat } from '@/lib/logements/liste'
 import EventForm, { AddedBody, type Added, type FormCat, type FormValues } from './EventForm'
 import { isTaken, splitName } from '@/lib/calendar/saisie'
+import { conflit, messageConflit } from '@/lib/calendar/conflit'
 import { addVoyageur } from '../voyageurs/actions'
 import { Connect, DayBody, longDay, PanelHead, shortDay, StayBody, SuiviBody, type PanelData, type StayEdit } from './StayPanel'
 
@@ -685,7 +686,9 @@ export default function CalendrierView({
     logementId: n => logementOptions.find(l => l.nom.trim().toLowerCase() === n.trim().toLowerCase())?.id ?? null,
     onStay: k => openStay(k), nomOf, noms,
   }
-  const add = (cat: FormCat = 'sejour') => openForm({ cat, start: selected })
+  // Tout est pris ce jour-là : « Ajouter » propose un ménage, pas une réservation
+  const complet = logementOptions.length > 0 && (scope ? [scope] : logementOptions).every(l => isTaken(allStays, l.nom, selected, shiftDay(selected, 1)))
+  const add = (cat: FormCat = complet ? 'menage' : 'sejour') => openForm({ cat, start: selected })
   const connect = <Connect nom={scope?.nom} onHide={hideConnect} onAdd={() => add()} onConnect={openConnect} />
 
   let body: React.ReactNode
@@ -699,6 +702,10 @@ export default function CalendrierView({
       key={view.id} initial={view.init} editing={!!view.editing} isRange={view.range} multi={multi} logements={logementOptions} voyageurs={voyageurOptions}
       pending={pending} error={error} onSubmit={f => submit(f, view.editing)} onClose={closeSheet}
       takenAt={(nom, a, b) => (scope && normNom(scope.nom) !== normNom(nom) ? null : isTaken(allStays, nom, a, b))}
+      prisPar={(nom, a, b) => {
+        const o = conflit(allStays.map(s => ({ id: s.id, source: s.kind === 'ical' ? 'ical' as const : 'sejour' as const, logement: s.logement, start: s.start, end: s.end, qui: s.who })), { logement: nom, start: a, end: b })
+        return o && messageConflit(o)
+      }}
     />
   } else if (view.t === 'added') {
     body = <AddedBody a={view.a} pending={pending} error={error} onClose={closeSheet} onUndo={() => undoAdd(view.a)} />

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { weekRows, weekDays, levelFor, barHeights, nextIncome , freeRanges, rangeLabel } from './host-hub'
+import { nuitPrise, weekRows, weekDays, levelFor, barHeights, nextIncome , freeRanges, rangeLabel } from './host-hub'
 
 describe('weekRows', () => {
   const today = '2026-12-22'
@@ -79,5 +79,12 @@ describe('freeRanges', () => {
   it('écrit la période en français', () => {
     expect(rangeLabel('2026-12-25', '2026-12-28')).toBe('du 25 au 28 décembre')
     expect(rangeLabel('2026-12-28', '2027-01-01')).toBe('du 28 décembre au 1er janvier')
+  })
+})
+
+describe('nuitPrise', () => {
+  it('prise de l’arrivée à la dernière nuit, libre le jour du départ', () => {
+    const b = [{ arrivee: '2026-12-31', depart: '2027-01-03' }]
+    expect(['2026-12-30', '2026-12-31', '2027-01-02', '2027-01-03'].map(d => nuitPrise(b, d))).toEqual([false, true, true, false])
   })
 })

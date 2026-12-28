@@ -95,6 +95,11 @@ export function weekRows(
   return { rows: sorted.slice(0, maxRows), hidden: Math.max(0, rows.length - maxRows) }
 }
 
+/** La nuit du jour d est déjà réservée (le jour d'un départ reste libre) */
+export function nuitPrise(bars: Array<Pick<WeekBar, 'arrivee' | 'depart'>>, d: string): boolean {
+  return bars.some(b => b.arrivee <= d && d < (b.depart ?? addDays(b.arrivee, 1)))
+}
+
 /** Niveaux d'apprenant : mêmes seuils que la page Formations (FormationsHub, 24/11/2026) */
 export const LEARNER_LEVELS = [
   { min: 0, name: 'Curieux' },

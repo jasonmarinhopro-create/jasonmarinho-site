@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { PencilSimple, Plus, CalendarBlank, Copy, Check, FloppyDisk, ArrowUpRight } from '@phosphor-icons/react/dist/ssr'
-import type { WeekRow, StayCanal } from '@/lib/home/host-hub'
+import { nuitPrise, type WeekRow, type StayCanal } from '@/lib/home/host-hub'
 import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
 import { saveFacebookPost } from './communaute/actions'
 
@@ -71,7 +71,8 @@ export function WeekLanes({ days, rows, today, add }: { days: string[]; rows: We
         <div key={r.logement} style={{ display: 'contents' }}>
           <div className="hh-glog" title={r.logement}>{r.logement}</div>
           <div className="hh-lane">
-            {add && days.map((d, i) => (
+            {/* Nuit déjà réservée : pas de « + », le séjour s'ouvre au clic (28/12/2026) */}
+            {add && days.map((d, i) => nuitPrise(r.bars, d) ? null : (
               <button key={d} type="button" className={`hh-day${menu?.row === ri && menu.i === i ? ' on' : ''}`}
                 style={{ left: `${(i / days.length) * 100}%`, width: `${100 / days.length}%` }}
                 aria-label={`${r.logement}, ${fmtDay(d)} : ajouter ou modifier`}

@@ -1,5 +1,6 @@
 'use server'
 
+import { refusDates } from '@/lib/calendar/conflit-load'
 import { applyMenageDone } from '@/lib/menage/done'
 import { normNom } from '@/lib/logements/scope'
 import { createClient } from '@/lib/supabase/server'
@@ -283,6 +284,9 @@ export async function createSejourFromCalendar(input: SejourFromCalendarInput) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Non authentifié' }
 
+  const refus = await refusDates(supabase, user.id, { logement: input.logement_nom, start: input.date_arrivee, end: input.date_depart })
+  if (refus) return { error: refus }
+
   const { data: row, error } = await supabase
     .from('sejours')
     .insert({
@@ -362,6 +366,16 @@ export async function updateSejourFromCalendar(input: {
   if (input.montant !== undefined)      patch.montant      = input.montant
   if (input.logement !== undefined)     patch.logement     = input.logement
   if (Object.keys(patch).length === 0)  return { error: 'Aucun champ à modifier.' }
+
+  // Pas deux réservations les mêmes nuits (vérifié si dates ou logement changent)
+  const { data: av } = await supabase.from('sejours').select('logement, date_arrivee, date_depart').eq('id', input.id).eq('user_id', user.id).maybeSingle()
+  if (av) {
+    const ap = { logement: input.logement ?? av.logement ?? '', start: input.date_arrivee ?? av.date_arrivee, end: input.date_depart ?? av.date_depart }
+    if (ap.logement !== (av.logement ?? '') || ap.start !== av.date_arrivee || ap.end !== av.date_depart) {
+      const refus = await refusDates(supabase, user.id, { ...ap, sauf: { id: input.id, start: av.date_arrivee, end: av.date_depart }, rattache: 'dates' })
+      if (refus) return { error: refus }
+    }
+  }
 
   const { data: row, error } = await supabase
     .from('sejours')

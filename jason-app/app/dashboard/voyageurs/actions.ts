@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { syncDeclarationsForVoyageur } from '@/lib/declarations/sync'
+import { refusDates } from '@/lib/calendar/conflit-load'
 import type { ARegler, ReglerKey } from '@/lib/voyageurs/carnet'
 import { cleanSuivi, type Suivi } from '@/lib/voyageurs/fiche'
 import { findReports } from '@/lib/securite/lookup'
@@ -197,9 +198,25 @@ export async function deleteVoyageur(id: string): Promise<{ error?: string }> {
 
 // ─── Séjours ──────────────────────────────────────────────────────────────────
 
+// Ajouter le voyageur d'une réservation importée (mêmes dates, ou même arrivée
+// pour une plateforme) n'est pas une deuxième réservation.
+const demandeAjout = (d: Pick<SejourData, 'logement' | 'date_arrivee' | 'date_depart' | 'contrat_plateforme'>) => ({
+  logement: d.logement ?? '', start: d.date_arrivee, end: d.date_depart, rattache: d.contrat_plateforme ? 'arrivee' as const : 'dates' as const,
+})
+
+/** Avant de créer le voyageur : la phrase à afficher si ces dates sont prises */
+export async function verifierDates(d: { logement: string; date_arrivee: string; date_depart: string; contrat_plateforme?: string | null }): Promise<string | null> {
+  const { supabase, session } = await getSession()
+  if (!session) return null
+  return refusDates(supabase, session.user.id, demandeAjout(d))
+}
+
 export async function addSejour(data: SejourData): Promise<{ id?: string; error?: string }> {
   const { supabase, session } = await getSession()
   if (!session) return { error: 'Non authentifié.' }
+
+  const refus = await refusDates(supabase, session.user.id, demandeAjout(data))
+  if (refus) return { error: refus }
 
   const { data: row, error } = await supabase
     .from('sejours')
@@ -220,6 +237,18 @@ export async function updateSejour(
 ): Promise<{ error?: string }> {
   const { supabase, session } = await getSession()
   if (!session) return { error: 'Non authentifié.' }
+
+  // Seulement si les dates ou le logement changent : un montant reste modifiable
+  if (data.date_arrivee !== undefined || data.date_depart !== undefined || data.logement !== undefined) {
+    const { data: av } = await supabase.from('sejours').select('logement, date_arrivee, date_depart').eq('id', id).eq('user_id', session.user.id).maybeSingle()
+    if (av) {
+      const ap = { logement: data.logement ?? av.logement ?? '', start: data.date_arrivee ?? av.date_arrivee, end: data.date_depart ?? av.date_depart }
+      if (ap.logement !== (av.logement ?? '') || ap.start !== av.date_arrivee || ap.end !== av.date_depart) {
+        const refus = await refusDates(supabase, session.user.id, { ...ap, sauf: { id, start: av.date_arrivee, end: av.date_depart }, rattache: 'dates' })
+        if (refus) return { error: refus }
+      }
+    }
+  }
 
   const { error } = await supabase
     .from('sejours')
@@ -294,6 +323,13 @@ export async function cancelSejour(id: string, voyageurId: string): Promise<{ er
 export async function restoreSejour(id: string, voyageurId: string): Promise<{ error?: string }> {
   const { supabase, session } = await getSession()
   if (!session) return { error: 'Non authentifié.' }
+
+  // Les dates ont pu être reprises depuis l'annulation
+  const { data: av } = await supabase.from('sejours').select('logement, date_arrivee, date_depart').eq('id', id).eq('user_id', session.user.id).maybeSingle()
+  if (av) {
+    const refus = await refusDates(supabase, session.user.id, { logement: av.logement ?? '', start: av.date_arrivee, end: av.date_depart, rattache: 'arrivee' })
+    if (refus) return { error: refus }
+  }
 
   const { error } = await supabase
     .from('sejours')
