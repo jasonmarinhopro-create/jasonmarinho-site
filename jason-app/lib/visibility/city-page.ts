@@ -69,7 +69,7 @@ export const CITY_ALIASES: Record<string, string> = {
 
 // Communes dont le nom commence comme celui d'une ville qui a sa page, sans en faire
 // partie (28/12/2026) : retirées du texte avant la recherche. « Pas-de-Calais », « Seine-Saint-Denis », Saint-Denis de La Réunion : même chose. Même règle dans scripts/lib/inject-ville-pros.mjs.
-const HOMONYMES = /(^|-)(?:(?:montreuil-(?:sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)|castres-gironde|saint-denis-(?:de|d|du|en|le|les|sur)|saint-gervais-(?:de|d|en|la|le|sur|sous))(?:-[a-z]+)?|(?:nord-)?pas-de-calais|seine-saint-denis|(?:97\d+-)?saint-denis-(?:97\d+|(?:de-)?(?:la-)?reunion)|(?:les-)?saintes-maries(?:-de-la-mer)?|saint-quentin-(?:en-yvelines|fallavier|la-poterie|de-baron))(?=-|$)/g
+const HOMONYMES = /(^|-)(?:(?:montreuil-(?:sur|bellay|juigne|aux|en|l|le|la|sous|des|poulay)|castres-gironde|saint-denis-(?:de|d|du|en|le|les|sur)|saint-gervais-(?:de|d|en|la|le|sur|sous))(?:-[a-z]+)?|(?:nord-)?pas-de-calais|seine-saint-denis|97\d+-saint-denis|(?:97\d+-)?saint-denis-(?:97\d+|(?:de-)?(?:la-)?reunion)|(?:les-)?saintes-maries(?:-de-la-mer)?|saint-quentin-(?:en-yvelines|fallavier|la-poterie|de-baron))(?=-|$)/g
 
 
 /** « Saint-Malo », « Lyon 6e », « Clermont Ferrand » → saint-malo, lyon-6e, clermont-ferrand */

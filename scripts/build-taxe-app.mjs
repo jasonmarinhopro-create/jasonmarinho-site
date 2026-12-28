@@ -13,9 +13,12 @@ for (const slug of [...Object.keys(COMMUNES), 'versailles', 'meaux']) {
   const g = officialGrid(slug)
   if (!g) { console.log('sans grille :', slug); continue }
   const [nom, dep] = DEPS[slug] ?? COMMUNES[slug][0].split('|')
-  const l = g.lignes.map(x => x.tarif), n = g.lignes[4]
-  // Taxes additionnelles : lues sur l'écart entre le tarif voté et le total (3 étoiles)
-  const coef = Math.round((n.total / n.tarif - 1) * 100)
+  const l = g.lignes.map(x => x.tarif), euros = g.lignes.filter(x => x.unite === '€')
+  // Taxes additionnelles : lues sur l'écart entre tarifs votés et totaux, toutes
+  // catégories en euros ensemble (une seule ligne au petit tarif donnait 45 au
+  // lieu de 44 à La Teste-de-Buch, à cause des centimes arrondis)
+  const somme = k => euros.reduce((t, x) => t + x[k], 0)
+  const coef = Math.round((somme('total') / somme('tarif') - 1) * 100)
   communes.push({ nom: JOLI[slug] ?? nom, dep, annee: g.annee, nc: l[0], cdh: l[1], e1: l[2], e2: l[3], e3: l[4], e4: l[5], e5: l[6], plus: coef })
 }
 communes.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
