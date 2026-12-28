@@ -5,13 +5,14 @@
 // créées automatiquement à la signature des contrats, avec compte à rebours,
 // lien vers le portail officiel, récap copiable et bouton « Fait ».
 
-import { useState, useTransition } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { Warning, ArrowSquareOut, Check, Copy, X, PaperPlaneTilt, FilePdf } from '@phosphor-icons/react/dist/ssr'
+import { Warning, ArrowSquareOut, Check, Copy, X, PaperPlaneTilt, FilePdf, LinkSimple, ShareFat } from '@phosphor-icons/react/dist/ssr'
 import { getCountry } from '@/lib/countries'
 import { nationaliteName, nationaliteFlag } from '@/lib/nationalites'
 import { markDeclarationDone, ignoreDeclaration } from '@/lib/declarations/actions'
 import { downloadPoliceFichePdf } from '@/lib/declarations/police-fiche-download'
+import { generateCheckinLink } from '@/app/dashboard/voyageurs/actions'
 import SibaSendModal from './SibaSendModal'
 
 export interface PendingDeclaration {
@@ -23,6 +24,10 @@ export interface PendingDeclaration {
   logement_pays: string
   date_arrivee: string
   deadline_at: string
+  /** Lien d'arrivée du voyageur (null : pas encore créé) */
+  lien?: string | null
+  /** Date à laquelle le voyageur l'a rempli */
+  lien_rempli?: string | null
 }
 
 function deadlineInfo(deadlineAt: string): { label: string; color: string } {
@@ -52,6 +57,41 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
       if (res.error) setFicheError(res.error)
     } finally {
       setFicheLoadingId(null)
+    }
+  }
+
+  // Lien d'arrivée à renvoyer au voyageur, sans ouvrir sa fiche (28/12/2026,
+  // demande de Jason). Téléphone : le menu de partage ; ordinateur : copié.
+  const [partage, setPartage] = useState(false)
+  const [liens, setLiens] = useState<Record<string, string>>({})
+  const [lienEtat, setLienEtat] = useState<Record<string, 'copie' | 'visible' | 'erreur'>>({})
+  useEffect(() => { setPartage(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) }, [])
+
+  async function envoyerLien(d: PendingDeclaration) {
+    const etat = (e: 'copie' | 'visible' | 'erreur') => setLienEtat(p => ({ ...p, [d.id]: e }))
+    const obtenir = async (): Promise<string> => {
+      const connu = d.lien ?? liens[d.id]
+      if (connu) return connu
+      const res = await generateCheckinLink(d.voyageur_id!)
+      if (!res.url) throw new Error('lien')
+      setLiens(p => ({ ...p, [d.id]: res.url! }))
+      return res.url
+    }
+    const demande = obtenir()
+    try {
+      if (partage) { await navigator.share({ url: await demande }); return }
+      // Texte promis : Safari refuse la copie si on attend le serveur avant
+      if (!(d.lien ?? liens[d.id]) && typeof ClipboardItem !== 'undefined') {
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': demande.then(u => new Blob([u], { type: 'text/plain' })) })])
+      } else await navigator.clipboard.writeText(await demande)
+      etat('copie')
+      setTimeout(() => setLienEtat(p => { const n = { ...p }; if (n[d.id] === 'copie') delete n[d.id]; return n }), 2500)
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return // partage fermé
+      // Copie ou partage refusé : le lien s'affiche, prêt à être sélectionné
+      const u = await demande.catch(() => null)
+      if (u) setLiens(p => ({ ...p, [d.id]: u }))
+      etat(u ? 'visible' : 'erreur')
     }
   }
 
@@ -120,7 +160,12 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
                 </div>
                 <div style={s.itemSub}>
                   {config.flag} {decl.label} · <span style={{ color: dl.color, fontWeight: 600 }}>{dl.label}</span>
+                  {d.lien_rempli ? ' · lien rempli par le voyageur' : d.lien ? ' · lien pas encore rempli' : ''}
                 </div>
+                {lienEtat[d.id] === 'visible' && (
+                  <input readOnly value={d.lien ?? liens[d.id] ?? ''} aria-label={`Lien d'arrivée de ${d.voyageur_nom}`} onFocus={e => e.currentTarget.select()} style={s.lien} />
+                )}
+                {lienEtat[d.id] === 'erreur' && <div style={{ ...s.itemSub, color: 'var(--danger)' }} role="alert">Le lien n&apos;a pas pu être créé. Réessaie.</div>}
               </div>
               <div style={s.itemActions}>
                 {/* Portugal : envoi automatisé via le Web Service SIBA.
@@ -143,6 +188,12 @@ export default function DeclarationsWidget({ declarations }: { declarations: Pen
                   >
                     <FilePdf size={12} weight="bold" />
                     {ficheLoadingId === d.id ? 'Génération…' : 'Fiche de police PDF'}
+                  </button>
+                )}
+                {d.voyageur_id && (
+                  <button onClick={() => envoyerLien(d)} style={s.lienBtn} title="Le lien où le voyageur remplit ses informations">
+                    {lienEtat[d.id] === 'copie' ? <Check size={12} weight="bold" /> : partage ? <ShareFat size={12} weight="bold" /> : <LinkSimple size={12} weight="bold" />}
+                    {lienEtat[d.id] === 'copie' ? 'Lien copié' : partage ? 'Envoyer le lien' : 'Copier le lien'}
                   </button>
                 )}
                 {decl.portalUrl && (
@@ -229,6 +280,16 @@ const s: Record<string, React.CSSProperties> = {
     padding: '6px 12px', borderRadius: '8px', border: 'none',
     background: 'var(--accent-text)', color: 'var(--bg)',
     fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+  },
+  lienBtn: {
+    display: 'inline-flex', alignItems: 'center', gap: '5px',
+    padding: '6px 11px', borderRadius: '8px', border: '1px solid var(--accent-border)',
+    background: 'var(--accent-bg)', color: 'var(--accent-text)',
+    fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+  },
+  lien: {
+    width: '100%', maxWidth: '460px', marginTop: '8px', padding: '8px 10px', borderRadius: '8px',
+    border: '1px solid var(--border-2)', background: 'var(--bg)', color: 'var(--text)', fontSize: '12.5px', fontFamily: 'inherit',
   },
   portalLinkSmall: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',

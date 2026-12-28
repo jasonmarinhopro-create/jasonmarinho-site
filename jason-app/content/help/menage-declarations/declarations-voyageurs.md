@@ -3,7 +3,7 @@ title: "Les déclarations voyageurs : fiche de police et SIBA"
 excerpt: "Quand une déclaration est obligatoire, comment l'app la prépare et où la suivre."
 order: 2
 relatedPages: [/dashboard/voyageurs/declarations]
-updatedAt: "2026-09-27"
+updatedAt: "2026-12-28"
 ---
 
 ## Ce que dit la loi
@@ -29,6 +29,8 @@ Les réservations importées d'Airbnb ou Booking n'ont pas de nom ni de national
 
 - Sur l'**Accueil**, les déclarations en attente
 - Dans **Mes voyageurs** → **Déclarations** : tout ce qui est en attente, et l'historique des 6 derniers mois
+
+Sur chaque ligne, **Copier le lien** récupère le lien où le voyageur remplit ses informations. Sur téléphone, le bouton devient **Envoyer le lien** et ouvre tes applications de messages. La ligne indique si le voyageur l'a déjà rempli.
 
 ## Fiche de police (France)
 
