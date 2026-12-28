@@ -20,6 +20,8 @@ export interface MessagesData {
   settings: MomentSetting[]
   /** Ids `${clé du séjour}|${moment}` déjà envoyés */
   sent: string[]
+  /** Jour d'envoi (Paris) de chaque id de `sent` */
+  sentLe: Record<string, string>
   sentThisMonth: number
   hasCalendar: boolean
   tablesReady: boolean
@@ -101,6 +103,7 @@ export async function loadMessagesData(supabase: Supa, userId: string, today: st
       ({ id, nom, adresse, code_acces, wifi_nom, wifi_mdp, heure_arrivee, heure_depart, infos_pratiques })),
     settings: (settingsRes.data ?? []) as MomentSetting[],
     sent: sends.map(s => `${s.reservation_key}|${s.moment}`),
+    sentLe: Object.fromEntries(sends.map(s => [`${s.reservation_key}|${s.moment}`, new Date(s.sent_at).toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })])),
     sentThisMonth: sends.filter(s => s.sent_at.slice(0, 10) >= monthStart).length,
     hasCalendar,
     tablesReady,

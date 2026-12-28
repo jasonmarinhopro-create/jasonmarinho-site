@@ -1,10 +1,10 @@
 // Rappels des messages pas encore envoyés (27/12/2026, Jason : « le message est
 // toujours pas envoyé ») : ligne « À faire » de l'accueil et notifications du
 // matin et du soir. Calcul pur, testé dans rappels.test.ts.
-import { MOMENT_BY_KEY, enabledMoments, messagesToSend, stayStatus, type MessageItem, type MomentKey, type MomentPerso, type MomentSetting, type StayForMessages } from './sequence'
+import { MOMENT_BY_KEY, addDays, enabledMoments, messagesToSend, stayStatus, type MessageItem, type MomentKey, type MomentPerso, type MomentSetting, type StayForMessages } from './sequence'
 
 interface TexteAjoute { cle: string; titre?: string | null; actif?: boolean | null; ancrage?: 'arrivee' | 'depart' | null; decalage?: number | null }
-export interface DonneesRappel { stays: StayForMessages[]; settings: MomentSetting[]; sent: string[]; textes: TexteAjoute[] }
+export interface DonneesRappel { stays: StayForMessages[]; settings: MomentSetting[]; sent: string[]; sentLe?: Record<string, string>; textes: TexteAjoute[] }
 
 /** Messages du jour et en retard, pas encore notés comme envoyés */
 export function messagesDus(d: DonneesRappel, today: string): MessageItem[] {
@@ -12,6 +12,31 @@ export function messagesDus(d: DonneesRappel, today: string): MessageItem[] {
     ? [{ key: t.cle, from: t.ancrage, offset: t.decalage }] : [])
   return messagesToSend(d.stays, enabledMoments(d.settings), new Set(d.sent), today, 0, 2, persos)
 }
+
+/**
+ * Arrivée dans 2 ou 3 jours et message d'arrivée pas encore envoyé (28/12/2026,
+ * Jason : « Angela est dans 3 nuits, faut me le rappeler »). Le message
+ * « Avant l'arrivée », noté envoyé des jours plus tôt ou coupé, laissait
+ * l'accueil muet jusqu'à la veille. Rien si un message vient de partir (depuis
+ * J-3) ou si « Avant l'arrivée » est déjà dû : une seule chose par voyageur.
+ */
+export function arriveesAPreparer(d: DonneesRappel, today: string): MessageItem[] {
+  const on = enabledMoments(d.settings), sent = new Set(d.sent)
+  if (!on.includes('veille-arrivee')) return []
+  return d.stays.flatMap((stay): MessageItem[] => {
+    if (!stay.dateDepart || stay.dateArrivee < addDays(today, 2) || stay.dateArrivee > addDays(today, 3)) return []
+    const avant = `${stay.key}|avant-arrivee`, id = `${stay.key}|veille-arrivee`
+    if (sent.has(id) || (on.includes('avant-arrivee') && !sent.has(avant))) return []
+    if ((d.sentLe?.[avant] ?? '') >= addDays(stay.dateArrivee, -3)) return []
+    return [{ id, moment: 'veille-arrivee', date: addDays(stay.dateArrivee, -1), stay }]
+  }).sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** Notification du matin : l'arrivée qui approche */
+export const notificationArrivee = (i: MessageItem, today: string) => ({
+  titre: `${i.stay.prenom ?? 'Un voyageur'} ${stayStatus(i.stay, today)}`,
+  corps: `${i.stay.logementNom} : son message d’arrivée n’est pas encore envoyé.`, ids: [i.id],
+})
 
 /** « Tout va bien ? » part le soir de l'arrivée : jamais en retard dans la journée */
 const duSoir = (i: MessageItem, today: string) => i.moment === 'arrivee' && i.date === today

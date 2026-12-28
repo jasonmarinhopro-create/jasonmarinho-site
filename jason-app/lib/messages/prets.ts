@@ -5,7 +5,7 @@ import type { createClient } from '@/lib/supabase/server'
 import { getCachedTemplatesCatalog } from '@/lib/queries/cache'
 import type { MessagesData } from './load'
 import { composer, coteDe, type MessageSources } from './compose'
-import { messagesDus } from './rappels'
+import { arriveesAPreparer, messagesDus } from './rappels'
 import { MOMENT_BY_KEY, type MessageItem, type MomentKey } from './sequence'
 import type { MessagePret } from '@/lib/notifications/afaire'
 
@@ -49,5 +49,15 @@ export async function messagesPrets(db: Supa, userId: string, data: MessagesData
   const items = messagesDus(data, today).filter(i => !(i.moment === 'arrivee' && i.date === today && heure < 17))
   if (!items.length) return []
   return preparer(items, data, await sourcesMessages(db, userId, data, hostFullName))
+}
+
+/** Arrivées dans 2 ou 3 jours : le message est montré, il ne part jamais d'ici (son texte dit souvent « demain ») */
+export function messagesPrevus(data: MessagesData, today: string, auto = false): MessagePret[] {
+  if (!data.tablesReady) return []
+  // Envoi automatique allumé et e-mail connu : il partira tout seul la veille
+  return arriveesAPreparer(data, today).filter(i => !(auto && i.stay.email)).map(i => ({
+    id: i.id, moment: i.moment, titreMoment: "Message d'arrivée", prenom: i.stay.prenom, lieu: i.stay.logementNom, arrivee: i.stay.dateArrivee, depart: i.stay.dateDepart,
+    heureArrivee: null, cote: 'arrivee', mail: false, plateforme: PLATEFORME[i.stay.platform] ?? null, texte: '', trous: [], prevu: i.date,
+  }))
 }
 

@@ -82,6 +82,8 @@ export interface MessagePret {
   plateforme: string | null
   texte: string
   trous: string[]
+  /** Arrivée dans 2 ou 3 jours : jour d'envoi conseillé, le message est à relire, pas à envoyer d'ici */
+  prevu?: string
 }
 
 export interface ContratAFaire {
@@ -124,10 +126,20 @@ const moment = (m: MessagePret, today: string) => {
   return `${m.cote === 'arrivee' ? 'Arrivée' : 'Départ'} ${quand(d, today)}${h && d >= today ? ` à ${h}` : ''}`
 }
 
-function todosMessages(messages: MessagePret[], today: string): Todo[] {
+function todoPrevu(m: MessagePret, today: string): Todo {
+  const nom = m.prenom ?? 'ton voyageur'
+  return {
+    ...vide, key: `message-prevu:${m.id}`, kind: 'message', titre: `Message d’arrivée pour ${nom}`, sous: `Pas encore envoyé, arrivée ${quand(m.arrivee, today)}`,
+    lieu: m.lieu, bouton: 'Voir', mode: 'ouvrir', href: '/dashboard/gabarits', niveau: 'bientot', poids: 18, hero: [`${m.prenom ?? 'Ton voyageur'} arrive `, quand(m.arrivee, today), ''],
+    phrase: `Son message d’arrivée n’est pas encore envoyé. Il part d’habitude la veille, ${quand(m.prevu!, today)} : relis-le si tu l’envoies plus tôt.`,
+  }
+}
+
+function todosMessages(tous: MessagePret[], today: string): Todo[] {
+  const messages = tous.filter(m => !m.prevu)
   const parMoment = new Map<string, MessagePret[]>()
   for (const m of messages) parMoment.set(m.moment, [...(parMoment.get(m.moment) ?? []), m])
-  return [...parMoment.values()].map((l): Todo => {
+  return [...tous.filter(m => m.prevu).map(m => todoPrevu(m, today)), ...[...parMoment.values()].map((l): Todo => {
     const m = l[0]
     const mots = MESSAGES[m.moment] ?? { un: m.titreMoment, des: `messages « ${m.titreMoment} »` }
     const proche = l.some(x => (x.cote === 'arrivee' ? x.arrivee : x.depart) <= addDay(today))
@@ -160,7 +172,7 @@ function todosMessages(messages: MessagePret[], today: string): Todo[] {
       bouton: l.some(x => x.mail && !x.trous.length) ? 'Envoyer' : 'Voir', mode: 'groupe', envoi: 'message', dests: l.map(dest),
       hero: [`${l.length} messages à `, 'envoyer', ''], phrase: `${mots.des.charAt(0).toUpperCase()}${mots.des.slice(1)} : tout est prêt, il reste à relire et envoyer.`,
     }
-  })
+  })]
 }
 
 const addDay = (iso: string, n = 1) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
