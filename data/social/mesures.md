@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-27 23:46 UTC.
+Mis à jour le 2026-12-28 10:40 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -15,7 +15,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 5 | 1 | 0 | 0 | 0 | 20 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 6 | 1 | 0 | 0 | 0 | 16.7 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 (récent) | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
@@ -83,8 +83,9 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-28 (récent) | photo | threads-un-seul-changement-2027 | 1 | 0 | 0 | ? | 0 | 0 | 0 | Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027 |
 | 2026-12-25 (récent) | texte | (sans nom) | 2 | 0 | 0 | ? | 0 | 0 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
-| 2026-12-24 (récent) | photo | threads-test-du-chauffage | 16 | 0 | 1 | ? | 0 | 6.3 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
+| 2026-12-24 (récent) | photo | threads-test-du-chauffage | 16 | 0 | 2 | ? | 0 | 12.5 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 20 | 0 | 0 | ? | 0 | 0 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 14 | 1 | 0 | ? | 0 | 7.1 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
 ## LinkedIn
@@ -106,8 +107,8 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 155 | 0 | 0 | ? | ? | 0 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
-| 2026-12-23 (récent) | guide | 100-euros-airbnb | 2 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 194 | 0 | 0 | ? | ? | 0 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-23 (récent) | guide | 100-euros-airbnb | 3 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 0 | 0 | 0 | ? | ? | ? | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
 | 2026-12-22 (récent) | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
 ## Pinterest
@@ -119,12 +120,12 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
-| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
-| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
 | 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
+| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 148
+- instagram · autres liens (bio, liens suivis) : 152
 - facebook · autres liens (bio, liens suivis) : 104
 - instagram · messages privés : 84
 - facebook · groupes : 39

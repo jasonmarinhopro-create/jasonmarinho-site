@@ -64,7 +64,7 @@ export default {
   ],
 
   related: [
-    { slug: 'outils-gerer-location-courte-duree-2025',          label: '7 outils pour gérer sa LCD',            categoryLabel: 'Automatisation' },
+    { slug: 'outils-gerer-location-courte-duree-2025',          label: '8 outils pour gérer sa LCD',            categoryLabel: 'Automatisation' },
     { slug: 'messages-airbnb-automatiser',                      label: '5 messages Airbnb à automatiser',       categoryLabel: 'Automatisation' },
     { slug: 'hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls', label: 'Hospitable PMS tout-en-un', categoryLabel: 'Automatisation' },
   ],

@@ -13,7 +13,7 @@ export default {
       h2: '1. Comprendre ce qu\'est un flux iCal (et pourquoi il n\'est jamais temps réel)',
       content: [
         { type: 'p', text: 'Le format iCal (extension .ics) est un standard ouvert créé à la fin des années 1990 par l\'IETF pour échanger des informations de calendrier entre logiciels. Chaque plateforme de location (Airbnb, Booking, Vrbo, Abritel, ta solution de site direct) publie une URL publique et unique qui expose tes réservations dans ce format. Les autres plateformes vont chercher cette URL à intervalles réguliers pour mettre à jour ton calendrier chez elles. C\'est un système en pull, pas en push : rien n\'est envoyé activement au moment où une réservation est confirmée, c\'est chaque plateforme qui vient piocher.'  },
-        { type: 'p', text: 'Les fréquences de rafraîchissement varient selon la plateforme : Airbnb pioche environ toutes les 1 à 2 heures selon la documentation officielle, Booking généralement toutes les 2 à 4 heures, Vrbo autour d\'une heure. Le problème saute aux yeux : une réservation Airbnb confirmée à 14 h 05 peut n\'apparaître dans le calendrier Booking qu\'à 16 h ou 17 h. Pendant ce trou de 2 à 3 heures, un autre voyageur peut réserver la même nuit chez Booking. C\'est exactement pour ça que la synchronisation iCal seule ne suffit jamais à protéger un logement multi-canal, et pourquoi tu dois combiner les 5 règles suivantes. Pour aller plus loin sur l\'outillage global, tu peux jeter un œil à <a href="/blog/outils-gerer-location-courte-duree-2025" style="color:var(--g);font-weight:500">les 7 outils indispensables pour gérer sa location courte durée</a>.' },
+        { type: 'p', text: 'Les fréquences de rafraîchissement varient selon la plateforme : Airbnb pioche environ toutes les 1 à 2 heures selon la documentation officielle, Booking généralement toutes les 2 à 4 heures, Vrbo autour d\'une heure. Le problème saute aux yeux : une réservation Airbnb confirmée à 14 h 05 peut n\'apparaître dans le calendrier Booking qu\'à 16 h ou 17 h. Pendant ce trou de 2 à 3 heures, un autre voyageur peut réserver la même nuit chez Booking. C\'est exactement pour ça que la synchronisation iCal seule ne suffit jamais à protéger un logement multi-canal, et pourquoi tu dois combiner les 5 règles suivantes. Pour aller plus loin sur l\'outillage global, tu peux jeter un œil à <a href="/blog/outils-gerer-location-courte-duree-2025" style="color:var(--g);font-weight:500">les 8 outils indispensables pour gérer sa location courte durée</a>.' },
         { type: 'tip', text: 'Un flux iCal peut aussi retomber en panne silencieusement quand la plateforme change son URL ou quand ton PMS échoue à joindre le serveur. Vérifie l\'état de tes flux au moins une fois par mois : une URL cassée ne prévient personne et se remarque le jour où la double résa arrive.' },
       ],
     },
@@ -81,7 +81,7 @@ export default {
   ],
   related: [
     { slug: 'pms-logiciel-gestion-location-courte-duree-debutant', label: 'PMS pour débutant : quel logiciel choisir selon ton profil', categoryLabel: 'Automatisation' },
-    { slug: 'outils-gerer-location-courte-duree-2025', label: '7 outils indispensables pour gérer sa location courte durée', categoryLabel: 'Automatisation' },
+    { slug: 'outils-gerer-location-courte-duree-2025', label: '8 outils indispensables pour gérer sa location courte durée', categoryLabel: 'Automatisation' },
     { slug: 'integration-calendrier-perso-airbnb-google', label: 'Intégrer ton calendrier Airbnb dans Google Calendar', categoryLabel: 'Automatisation' },
   ],
 }
