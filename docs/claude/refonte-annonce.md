@@ -73,7 +73,7 @@ Jason écrit « Prépare la refonte n° X » et joint les planches de photos num
 - Règlement européen sur l'IA, article 50 : en vigueur depuis le 02/08/2026. Portée sur nos textes non tranchée ; la mention « préparé par l'IA, relu par moi » est affichée dans tous les cas.
 
 ## À régler avant la première vente
-- Médiateur : l'article 14 des CGV cite le **CNPM Médiation Consommation** (la note précédente, qui disait le contraire, était fausse). Reste à confirmer que Jason y est bien adhérent.
+- Médiateur : Jason n'a adhéré à aucun médiateur. À sa demande (29/12/2026), la mention du CNPM, fausse, est retirée des CGV et des mentions légales. Il a été prévenu que l'adhésion reste obligatoire pour vendre à des particuliers (service-public.gouv.fr, F33338). Ne jamais réécrire un nom de médiateur sans adhésion réelle.
 - Abonnements hôtes : rétractation par e-mail seulement, alors qu'un bouton en ligne serait obligatoire depuis le 19/06/2026 (à trancher avec Jason, rien modifié).
 - Profil Airbnb de Jason : e-mail `contact@guidhote.fr`, identité vérifiée.
 - Compte Claude : réglage d'entraînement sur les conversations à couper avant de traiter des photos de clients.

@@ -65,7 +65,7 @@ export default function RefontesView({ offre, lignes, depuisAnalyse, detail, auj
   async function basculer() {
     if (!(await confirm(offre.ouvert
       ? { title: 'Fermer les ventes', message: 'Le bloc après la note disparaît et la page n’accepte plus de commande. Les commandes en cours continuent.', confirmLabel: 'Fermer les ventes' }
-      : { title: 'Ouvrir les ventes', message: 'Le bloc apparaît après chaque note et des clients peuvent payer. Vérifie avant que ton adhésion au médiateur CNPM, cité dans tes conditions de vente, est bien active.', confirmLabel: 'Ouvrir les ventes' }))) return
+      : { title: 'Ouvrir les ventes', message: 'Le bloc apparaît après chaque note et des clients peuvent payer.', confirmLabel: 'Ouvrir les ventes' }))) return
     await faire(() => ouvrirVentes(!offre.ouvert), offre.ouvert ? 'Ventes fermées' : 'Ventes ouvertes')
   }
   const aFaire = (lignes ?? []).filter(l => etat(l, jour).y), une = aFaire.find(l => l.statut === 'a_relire') ?? aFaire[aFaire.length - 1]
