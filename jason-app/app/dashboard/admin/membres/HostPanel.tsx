@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Check, PencilSimple, PushPinSlash, Trash, UserCircle, EnvelopeSimple } from '@phosphor-icons/react/dist/ssr'
 import RelativeTime from '@/components/ui/RelativeTime'
-import { OBJET_HOTE, type AVoir } from '@/lib/admin/a-voir'
+import { OBJET_GUIDHOTE, type AVoir } from '@/lib/admin/a-voir'
 import { Conseil, CopieMail, dateFr, Lignes, Panneau, Titre, Tuiles, NIVEAU, type Lettre } from '../_people/ui'
 import { etiquettesHote, formule, niveauHote, nomHote } from './HostCard'
 import type { HostView } from './types'
@@ -48,7 +48,7 @@ export default function HostPanel({ m, nowMs, avoir, lettreGroupe, file, occupe,
       ]}>
       {m.a_part && <section className="pe-co"><h3>Mis à part</h3><p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.5 }}>Hors de tes chiffres et de tes relances. Les nouveautés de l’app et la lettre du mois ne lui sont plus annoncées. Son accès ne change pas.</p></section>}
       {lettre ? <Conseil lettre={lettre} email={m.email} nom={nomHote(m)} regler onFait={onFait} />
-        : ecrire && <Conseil lettre={{ cle: `${m.id}:libre`, titre: 'Lui écrire', objet: OBJET_HOTE, message: '', ref: `hote:${m.id}` }} email={m.email} nom={nomHote(m)} regler={false} onFait={onFait} />}
+        : ecrire && <Conseil lettre={{ cle: `${m.id}:libre`, titre: 'Lui écrire', objet: OBJET_GUIDHOTE, message: '', ref: `hote:${m.id}` }} email={m.email} nom={nomHote(m)} regler={false} onFait={onFait} />}
       {retour && <p role="status" style={{ margin: 0, fontSize: 14, color: retour.type === 'ok' ? 'var(--accent-text)' : 'var(--danger)' }}>{retour.msg}</p>}
       {m.counts && (m.counts.logements + m.counts.sejours + m.counts.contrats > 0) && <Tuiles items={[[m.counts.logements, m.counts.logements > 1 ? 'logements' : 'logement'], [m.counts.sejours, m.counts.sejours > 1 ? 'séjours' : 'séjour'], [m.counts.contrats, m.counts.contrats > 1 ? 'contrats' : 'contrat']]} />}
       {j && <section>

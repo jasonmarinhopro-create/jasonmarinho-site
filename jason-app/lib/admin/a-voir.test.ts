@@ -37,6 +37,7 @@ describe('aVoirPro', () => {
     expect(aVoirPro(p({ enAttente: 1, derniereDemande: il(0) }), now)).toBeNull()
     expect(aVoirPro(p({ etat: 'incomplete', manques: ['une photo'] }), now)?.texte).toContain('une photo')
     expect(aVoirPro(p({ creeLe: il(90) }), now)?.raison).toBe('depart')
+    for (const f of [{ enAttente: 1, derniereDemande: il(5) }, { etat: 'incomplete' }, { creeLe: il(90) }, { statutStripe: 'past_due' }]) expect(aVoirPro(p(f), now)?.objet).toMatch(/^Guidhôte - \S/)
     expect(aVoirPro(p({ creeLe: il(90), demandes: null }), now)).toBeNull()
     expect(aVoirPro(p({ creeLe: il(90), paye: false }), now)).toBeNull()
     expect(aVoirPro(p({ etat: 'pending_payment', enAttente: 3, derniereDemande: il(9) }), now)).toBeNull()

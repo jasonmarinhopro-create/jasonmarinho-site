@@ -36,5 +36,5 @@ export function relanceFicheEmail(o: { prenom: string | null; nomFiche: string; 
     'Dès que ta fiche est complète, elle apparaît dans l’annuaire, sans validation à attendre. Une question ? Réponds simplement à cet e-mail.',
     'Jason',
   ].join('\n\n')
-  return { subject: 'Il manque peu de chose pour que ta fiche soit en ligne', html, text }
+  return { subject: 'Guidhôte - Il manque peu de chose pour que ta fiche soit en ligne', html, text }
 }

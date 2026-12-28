@@ -12,7 +12,7 @@ import RelativeTime from '@/components/ui/RelativeTime'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { METIERS, type ProKind } from '@/lib/pros/metiers'
 import { filterPros, sortPros, prosKpis, isCounted, formulePro, type AdminPro, type ProEtat, type ProFiltre, type ProTri } from '@/lib/pros/admin-list'
-import { aVoirPro, trierAVoir, type AVoir } from '@/lib/admin/a-voir'
+import { OBJET_GUIDHOTE, aVoirPro, trierAVoir, type AVoir } from '@/lib/admin/a-voir'
 import { parisDay } from '@/lib/visibility/rules'
 import { Avatar, Barre, Conseil, CopieMail, dateFr, Haut, Lignes, PageGens, Panneau, pl, Segments, Titre, Tuiles, useSuite, type Lettre, type MenuItem } from '../_people/ui'
 import { setProHidden, deleteUnpaidPro, inviterPro, relancerPro } from './actions'
@@ -213,7 +213,7 @@ function Fiche({ p, avoir, file, aller, fermer, onFait, changer, retirer }: {
     <Panneau nom={p.name} sous={[KIND_UI[p.kind].label, ETAT[p.etat].label, p.tier === 'fondateur' ? 'Fondateur' : ''].filter(Boolean).join(' · ')} photo={p.photo} carre file={file} id={id} aller={aller} fermer={fermer} menu={menu}>
       {dialog}
       {lettre ? <Conseil lettre={lettre} email={p.email} nom={p.name} regler onFait={onFait} />
-        : ecrire && <Conseil lettre={{ cle: `${id}:libre`, titre: 'Lui écrire', objet: '', message: '', ref: `pro:${id}` }} email={p.email} nom={p.name} regler={false} onFait={onFait} />}
+        : ecrire && <Conseil lettre={{ cle: `${id}:libre`, titre: 'Lui écrire', objet: OBJET_GUIDHOTE, message: '', ref: `pro:${id}` }} email={p.email} nom={p.name} regler={false} onFait={onFait} />}
       {msg && <p role="status" style={{ margin: 0, fontSize: 14, color: msg.ok ? 'var(--accent-text)' : 'var(--danger)' }}>{msg.t}</p>}
       {p.etat === 'hidden' && <div><button type="button" className="pe-b y" disabled={occupe} onClick={() => void masquer(false)}><Eye size={17} />Réafficher dans l’annuaire</button></div>}
       {p.etat === 'incomplete' && <section>

@@ -27,14 +27,14 @@ const C = EMAIL_COLORS
 export function relanceProEmail(o: { proNom: string; hoteNom: string; ville: string; faitUrl: string; enCoursUrl: string; nonUrl: string; desinscriptionUrl: string }): { subject: string; html: string; text: string } {
   const pro = prenomDe(o.proNom)
   const hote = prenomDe(o.hoteNom) || 'l’hôte'
-  const subject = `Où en es-tu avec la demande de ${hote} à ${o.ville} ?`
+  const question = `Où en es-tu avec la demande de ${hote} à ${o.ville} ?`
   const body = `<p style="margin:0 0 18px;font-family:${EMAIL_SANS};font-size:15px;line-height:1.65;color:${C.text};">Bonjour${pro ? ` ${escHtml(pro)}` : ''}, tu as pris la demande de ${escHtml(hote)} à ${escHtml(o.ville)} il y a quelques jours. Un clic suffit pour me dire où ça en est.</p>
 ${bouton(o.faitUrl, 'C’est bon, on travaille ensemble', true)}
 ${bouton(o.enCoursUrl, 'On est en train d’en parler', false)}
 ${bouton(o.nonUrl, 'Finalement, je ne peux pas', false)}
 <p style="margin:16px 0 0;font-family:${EMAIL_SANS};font-size:13px;line-height:1.6;color:${C.soft};">Si tu ne peux pas, ce n’est pas grave : la demande repart chez un autre pro de la zone. Je ne t’enverrai pas d’autre rappel pour cette demande.</p>`
-  const html = buildEmail({ preview: 'Un clic pour me dire où ça en est.', etiquette: 'Ta demande en cours', title: escHtml(subject), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as pris une demande sur Guidhôte.'), track: 'demande-pro' })
+  const html = buildEmail({ preview: 'Un clic pour me dire où ça en est.', etiquette: 'Ta demande en cours', title: escHtml(question), body, signature: true, footer: pied(o.desinscriptionUrl, 'Tu reçois cet e-mail car tu as pris une demande sur Guidhôte.'), track: 'demande-pro' })
   const text = [`Bonjour${pro ? ` ${pro}` : ''},`, '', `Où en es-tu avec la demande de ${hote} à ${o.ville} ?`, '',
     `C'est bon, on travaille ensemble : ${o.faitUrl}`, `On est en train d'en parler : ${o.enCoursUrl}`, `Finalement, je ne peux pas : ${o.nonUrl}`, '', `Ne plus recevoir ces e-mails : ${o.desinscriptionUrl}`].join('\n')
-  return { subject, html, text }
+  return { subject: `Guidhôte - ${question}`, html, text }
 }
