@@ -271,6 +271,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Damien Boilley",
     "licence": "CC BY 2.0"
   },
+  "royan": {
+    "page": "https://commons.wikimedia.org/wiki/File:00_2632_Royan-Plage.jpg",
+    "auteur": "W. Bulach",
+    "licence": "CC BY-SA 4.0"
+  },
+  "briancon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Brian%C3%A7on_Fort_du_Ch%C3%A2teau_Vue_sur_la_Cit%C3%A9_Vauban_1.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY 4.0"
+  },
+  "trouville-sur-mer": {
+    "page": "https://commons.wikimedia.org/wiki/File:Beach_of_Trouville-sur-mer.jpg",
+    "auteur": "Philippe Alès",
+    "licence": "CC BY-SA 4.0"
+  },
+  "concarneau": {
+    "page": "https://commons.wikimedia.org/wiki/File:0_Concarneau_-_La_ville_Close_(1).JPG",
+    "auteur": "Jean-Pol GRANDMONT",
+    "licence": "CC BY 4.0"
+  },
+  "bergerac": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bergerac_-_View_in_late_afternoon.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "cahors": {
+    "page": "https://commons.wikimedia.org/wiki/File:Right_bank_of_Lot_River_in_Cahors_03.jpg",
+    "auteur": "Krzysztof Golik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "castres": {
+    "page": "https://commons.wikimedia.org/wiki/File:Old_houses_by_the_Agout_river_in_Castres_(2).jpg",
+    "auteur": "Krzysztof Golik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "agen": {
+    "page": "https://commons.wikimedia.org/wiki/File:Agen_-_Pont-canal_-_01.jpg",
+    "auteur": "Benjamin Smith",
+    "licence": "CC BY-SA 4.0"
+  },
+  "vincennes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Side_of_the_Ch%C3%A2teau_de_Vincennes.jpg",
+    "auteur": "DiscoA340",
+    "licence": "CC BY-SA 4.0"
+  },
+  "rueil-malmaison": {
+    "page": "https://commons.wikimedia.org/wiki/File:Rueil-Malmaison_Ch%C3%A2teau_de_Malmaison_3.jpg",
+    "auteur": "Zairon",
+    "licence": "CC BY-SA 4.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

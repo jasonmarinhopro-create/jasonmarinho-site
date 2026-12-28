@@ -3001,6 +3001,409 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marchés d'Île-de-France, dont Montreuil (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france"}]},
   },
 
+  royan: {
+    ...ville({
+      "ville": "Royan",
+      "usage": "<strong>Enregistrement en ligne et autorisation de changement d'usage obligatoires depuis le 1er juillet 2025</strong>, même pour un logement déjà déclaré en mairie. La demande se dépose sur DéclaLoc, la Ville l'instruit, et l'autorisation est à renouveler tous les 3 ans. Pour votre résidence principale, demandez au service urbanisme ce qui s'applique.",
+      "pics": [
+        "Juillet et août : la pleine saison des plages",
+        "Fin juillet : Un Violon sur le Sable, concerts sur la Grande Conche (les 25, 28 et 31 juillet en 2026)",
+        "Ponts de mai et Pâques : les premiers week-ends à la mer",
+        "Septembre : les couples et les retraités, avec une mer encore douce"
+      ],
+      "menage": [
+        "<strong>Sable partout :</strong> bac à pieds dehors, siphon de douche à vider et canapé à aspirer à chaque départ.",
+        "<strong>Front de mer :</strong> les vitres et les volets se couvrent de sel. Prévoyez un passage dehors, au moins une fois par semaine en été.",
+        "<strong>Samedis chargés :</strong> en juillet et août, presque tout le monde change le même jour. Bloquez votre équipe dès le printemps."
+      ],
+      "photo": [
+        "<strong>L'architecture des années 1950 :</strong> balcons, lignes courbes et façades blanches ont leur public. Montrez l'immeuble.",
+        "<strong>La conche la plus proche :</strong> une photo de la plage et le temps à pied en légende.",
+        "<strong>Le soir :</strong> la lumière tombe sur l'estuaire. Une image de la terrasse au couchant vaut le retour."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Royan : régulation des meublés de tourisme",
+          "url": "https://ville-royan.fr/w/r%C3%A9gulation-des-meubl%C3%A9s-de-tourisme"
+        },
+        {
+          "label": "Royan Atlantique : déclarer un meublé",
+          "url": "https://pro.royanatlantique.fr/nos-services/les-cles-de-ma-loc-page-meuble/declarer-mon-activite/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Un Violon sur le Sable",
+          "url": "https://www.festivalenfrance.com/festival/un-violon-sur-le-sable"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Royan (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/royan/overview"}]},
+  },
+
+  briancon: {
+    ...ville({
+      "ville": "Briançon",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration en mairie avant de louer</strong>, gratuite et possible en ligne sur la plateforme du Briançonnais. Elle vous renvoie à la mairie pour le changement d'usage : demandez si une autorisation est exigée pour votre adresse avant de publier votre annonce.",
+      "pics": [
+        "De décembre à avril : la saison de ski à Serre Chevalier",
+        "Juillet et août : la randonnée, le vélo dans les cols et les Écrins",
+        "Mi-juillet : les épreuves de course en montagne (17 et 18 juillet en 2026)",
+        "Vacances de Noël et de février : les semaines les plus demandées"
+      ],
+      "menage": [
+        "<strong>Neige et sel :</strong> tapis absorbant à l'entrée, égouttoir à chaussures et serpillière à chaque passage.",
+        "<strong>Vieille ville :</strong> rues en pente et circulation limitée. Un petit chariot et du linge laissé sur place évitent des allers-retours.",
+        "<strong>Départs du samedi :</strong> la route du Montgenèvre et celle de Grenoble peuvent bloquer. Prévoyez une marge pour votre équipe."
+      ],
+      "photo": [
+        "<strong>La vue sur les sommets :</strong> c'est la première image si elle existe, volets ouverts et ciel dégagé.",
+        "<strong>Deux séries :</strong> neige et été. Changez la photo de couverture en avril et en novembre.",
+        "<strong>Le local à skis et à vélos :</strong> une photo suffit, mais elle décide beaucoup de sportifs."
+      ],
+      "sources": [
+        {
+          "label": "Communauté de communes du Briançonnais : déclaration des meublés",
+          "url": "https://hautesvallees.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "U-Trail : la course en montagne à Briançon en 2026",
+          "url": "https://www2.u-trail.com/la-coupe-du-monde-de-course-en-montagne-va-se-courir-a-nouveau-a-briancon-en-2026/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Briançon (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/briancon/overview"}]},
+  },
+
+  'trouville-sur-mer': {
+    ...ville({
+      "ville": "Trouville-sur-Mer",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire dès le premier jour</strong>, après avoir obtenu un numéro d'enregistrement. Elle dure 3 ans, se renouvelle une seule fois (6 ans au plus) et ne se transmet pas. D'après le règlement, un logement situé dans une résidence de tourisme n'est pas concerné. Le texte a été modifié le 30 juin 2025 : lisez la dernière version.",
+      "faqPlafond": "À Trouville-sur-Mer, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, la limite nationale, avec un numéro d'enregistrement sur l'annonce. Vérifiez auprès de la mairie si ce plafond a été abaissé. Une résidence secondaire demande une autorisation de changement d'usage, limitée à 6 ans.",
+      "pics": [
+        "Tous les week-ends, même l'hiver : les Parisiens, à deux heures de train",
+        "Juillet et août : la saison des plages",
+        "Début septembre : Off-Courts, le festival du court métrage (du 5 au 11 septembre en 2026)",
+        "Ponts de mai et Toussaint : des séjours courts, réservés tard"
+      ],
+      "menage": [
+        "<strong>Rythme du week-end :</strong> arrivées le vendredi soir, départs le dimanche. Il faut une équipe disponible le dimanche après-midi ou le lundi matin.",
+        "<strong>Immeubles anciens :</strong> étages sans ascenseur et escaliers étroits. Laissez l'aspirateur et le linge de rechange sur place.",
+        "<strong>Humidité du bord de mer :</strong> aérez, chauffez un peu entre deux séjours et surveillez l'odeur des placards."
+      ],
+      "photo": [
+        "<strong>Petites surfaces :</strong> beaucoup de studios. Dégagez tout et montrez le lit, le coin repas et la vue en trois images nettes.",
+        "<strong>Le décor normand :</strong> une façade à colombages ou un bout de plage situe l'annonce en une seconde.",
+        "<strong>L'hiver aussi :</strong> un plaid, une lampe allumée et la mer grise font réserver en novembre."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Trouville-sur-Mer : déclarer un meublé de tourisme",
+          "url": "https://www.trouville.fr/la-mairie/vos-demarches-administratives/declarez-votre-meuble-de-tourisme/"
+        },
+        {
+          "label": "Trouville-sur-Mer : règlement du changement d'usage, 30 juin 2025",
+          "url": "https://www.trouville.fr/wp-content/uploads/2025/10/Reglement-changement-dusage-deliberation-du-CM-du-30.06.2025.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Off-Courts Trouville",
+          "url": "https://www.festivalenfrance.com/festival/festival-off-courts-trouville"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Trouville-sur-Mer (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/normandy/trouville-sur-mer/overview"}]},
+  },
+
+  concarneau: {
+    ...ville({
+      "ville": "Concarneau",
+      "usage": "<strong>Nouvelle location hors résidence principale : autorisation de changement d'usage obligatoire depuis le 1er mai 2026</strong>, à demander en ligne. Elle dure 3 ans. Dans le secteur le plus tendu, au sud-ouest de la commune, chaque propriétaire n'a droit qu'à une seule autorisation. Un délai était prévu jusqu'au 1er novembre 2026 pour les logements déjà déclarés.",
+      "faqPlafond": "À Concarneau, une résidence principale louée <strong>moins de 120 jours par an</strong> n'a pas besoin de l'autorisation de changement d'usage, d'après la Ville. Les autres locations doivent l'obtenir avant de commencer.",
+      "pics": [
+        "Mi-août : le Festival des Filets Bleus (annoncé du 11 au 15 août en 2027)",
+        "Juillet et août : la ville close et les plages",
+        "Ponts de mai et vacances de Pâques : les week-ends en Cornouaille",
+        "Toute l'année : les marins, les chantiers navals et les déplacements professionnels"
+      ],
+      "menage": [
+        "<strong>Maisons de pêcheurs :</strong> petites pièces, escaliers raides et murs épais. Aérez longtemps et comptez du temps pour les étages.",
+        "<strong>Retour de plage et de bateau :</strong> prévoyez un fil à linge, un bac pour les bottes et un nettoyage de l'entrée à chaque départ.",
+        "<strong>Semaine des Filets Bleus :</strong> stationnement difficile dans le centre. Convenez d'une heure de passage tôt le matin."
+      ],
+      "photo": [
+        "<strong>Le port ou la ville close :</strong> si on les voit de la fenêtre, c'est la première image.",
+        "<strong>Lumière bretonne :</strong> elle change vite. Prévoyez une séance d'une demi-journée, pas d'une heure.",
+        "<strong>Couleurs simples :</strong> du blanc, du bois et un détail marin. Trop de filets et de bouées fatiguent l'œil."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Concarneau : magazine Sillage, janvier 2026",
+          "url": "https://www.concarneau.fr/app/uploads/15/1/2026/01/Sillage-112_WEB.pdf"
+        },
+        {
+          "label": "Ouest-France : l'autorisation désormais obligatoire",
+          "url": "https://www.ouest-france.fr/societe/logement/meubles-de-tourisme-une-autorisation-desormais-obligatoire-pour-louer-dans-cette-ville-du-finistere-469b9a86-447a-11f1-8492-0dabd481308d"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : les festivals du Finistère",
+          "url": "https://www.jds.fr/finistere/agenda/festival-269_B"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Concarneau (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/brittany/concarneau/overview"}]},
+  },
+
+  bergerac: {
+    ...ville({
+      "ville": "Bergerac",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie obligatoire</strong> (formulaire Cerfa 14004), que le logement soit classé ou non. Une résidence principale en est dispensée d'après l'office de tourisme. Je n'ai pas trouvé de règle locale sur le changement d'usage : demandez à la mairie.",
+      "pics": [
+        "Juillet et août : le Périgord, ses châteaux et la Dordogne en canoë",
+        "Mi-juillet : la Fête de la Vinée (annoncée le 11 juillet en 2026)",
+        "Septembre et octobre : les vendanges et les soirées dans les vignobles",
+        "D'avril à octobre : les voyageurs britanniques"
+      ],
+      "menage": [
+        "<strong>Maisons avec jardin ou piscine :</strong> séparez le ménage de l'entretien extérieur. Ce sont deux métiers et deux tarifs.",
+        "<strong>Vaisselle et verres :</strong> on vient ici pour le vin. Contrôlez les verres un par un, une trace se voit tout de suite.",
+        "<strong>Pierre et poutres :</strong> les toiles d'araignée reviennent vite dans les maisons anciennes. Ajoutez les plafonds à la liste."
+      ],
+      "photo": [
+        "<strong>L'extérieur :</strong> table sous les arbres, vigne ou rivière. C'est ce que cherchent les voyageurs du Périgord.",
+        "<strong>Colombages et pierre :</strong> photographiez-les en lumière rasante, le matin ou en fin d'après-midi.",
+        "<strong>Légendes en deux langues :</strong> avec une clientèle britannique, un mot d'anglais sous la photo aide à réserver."
+      ],
+      "sources": [
+        {
+          "label": "Pays de Bergerac, espace professionnel : locations de vacances",
+          "url": "https://pro.pays-bergerac-tourisme.com/vos-infos-pro/r%C3%A9glementation-infos-juridiques/locations-de-vacances/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : la Fête de la Vinée",
+          "url": "https://www.festivalenfrance.com/festival/fete-de-la-vinee"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Bergerac (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/bergerac/overview"}]},
+  },
+
+  cahors: {
+    ...ville({
+      "ville": "Cahors",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration en mairie obligatoire</strong> (formulaire Cerfa 14004). Sans elle, la contravention peut aller jusqu'à 450 € d'après l'office de tourisme. La plateforme du Grand Cahors renvoie à la mairie pour le changement d'usage : posez la question avant de louer.",
+      "pics": [
+        "Mi-juillet : le Cahors Blues Festival (du 9 au 11 juillet en 2026)",
+        "Juillet et août : la vallée du Lot, Saint-Cirq-Lapopie et les grottes",
+        "D'avril à octobre : les marcheurs de Compostelle, souvent pour une nuit",
+        "Septembre et octobre : les vendanges et l'arrière-saison"
+      ],
+      "menage": [
+        "<strong>Marcheurs d'une nuit :</strong> chaussures boueuses, lessive et départ à l'aube. Un ménage court et bien rodé, tous les jours en saison.",
+        "<strong>Ruelles du centre :</strong> accès difficile en voiture. Choisissez une équipe proche, qui peut venir à pied.",
+        "<strong>Étés très chauds :</strong> volets fermés, ventilateurs propres et réfrigérateur vérifié à chaque passage."
+      ],
+      "photo": [
+        "<strong>Le pont Valentré :</strong> une image en fin de galerie, avec le temps à pied, situe le logement.",
+        "<strong>Fraîcheur :</strong> murs épais, climatisation ou cour ombragée. L'été, cette photo fait réserver.",
+        "<strong>Contraste des ruelles :</strong> évitez midi. Le matin, la pierre est plus douce et les ombres moins dures."
+      ],
+      "sources": [
+        {
+          "label": "Office de tourisme Cahors Vallée du Lot : les meublés de tourisme",
+          "url": "https://www.cahorsvalleedulot.com/pro/informations-hebergeurs/meubles/"
+        },
+        {
+          "label": "Grand Cahors : déclaration des meublés",
+          "url": "https://grandcahors.taxesejour.fr/portail/homepage-declaloc"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Tourisme Occitanie : Cahors Blues Festival",
+          "url": "https://www.tourisme-occitanie.com/cahors-blues-festival/cahors/fmaocci"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cahors (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/cahors/overview"}]},
+  },
+
+  castres: {
+    ...ville({
+      "ville": "Castres",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Je n'ai pas trouvé de règle propre à Castres : demandez à la mairie si une autorisation de changement d'usage est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "D'août à juin : les matchs à domicile du Castres Olympique",
+        "Début juillet : le festival de danse Les Extravadanses (annoncé du 4 au 11 juillet en 2026)",
+        "Début août : le festival Couleurs du Monde (annoncé du 2 au 10 août en 2026)",
+        "En semaine, toute l'année : les déplacements professionnels"
+      ],
+      "menage": [
+        "<strong>Séjours de semaine :</strong> des clients qui reviennent. Une propreté constante compte plus que la décoration.",
+        "<strong>Lendemains de match :</strong> départs groupés le dimanche. Prévenez votre équipe dès la sortie du calendrier.",
+        "<strong>Petits prix, petit budget :</strong> à ce tarif de nuit, un ménage trop cher mange la marge. Visez des séjours de deux nuits minimum."
+      ],
+      "photo": [
+        "<strong>Les maisons sur l'Agout :</strong> le décor le plus connu de la ville, à garder pour une image d'ambiance.",
+        "<strong>Le bureau et le wifi :</strong> votre premier public travaille. Montrez une vraie table.",
+        "<strong>Peu d'annonces, peu de concurrence :</strong> une série nette et lumineuse suffit souvent à sortir du lot."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Les Extravadanses",
+          "url": "https://festivalenfrance.com/festival/les-extravadanses"
+        },
+        {
+          "label": "Festivals en France : Couleurs du Monde",
+          "url": "https://festivalenfrance.com/festival/couleurs-du-monde"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Castres (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/occitania/castres/overview"}]},
+  },
+
+  agen: {
+    ...ville({
+      "ville": "Agen",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer (formulaire Cerfa 14004). Je n'ai pas trouvé de règle propre à Agen : demandez à la mairie si une autorisation de changement d'usage est exigée avant de publier votre annonce.",
+      "pics": [
+        "Dernier week-end d'août : les Fêtes d'Agen, l'ancien Grand Pruneau Show (28 et 29 août en 2026)",
+        "En semaine, toute l'année : les professionnels et les stagiaires en formation",
+        "De mai à septembre : les cyclistes du canal des Deux Mers",
+        "Juillet et août : les étapes d'une nuit entre Bordeaux et Toulouse"
+      ],
+      "menage": [
+        "<strong>Séjours longs en semaine :</strong> un passage hebdomadaire avec change du linge évite une remise en état lourde.",
+        "<strong>Étapes d'une nuit :</strong> arrivée tardive, départ à l'aube. Automatisez les clés et gardez un ménage rapide.",
+        "<strong>Cyclistes :</strong> prévoyez un coin pour les vélos et un chiffon à chaîne, vos serviettes vous remercieront."
+      ],
+      "photo": [
+        "<strong>Pratique avant tout :</strong> parking, bureau, cuisine équipée. Trois photos qui rassurent un professionnel.",
+        "<strong>Le pont-canal :</strong> une belle image de fin de galerie, surtout si les cyclistes sont votre public.",
+        "<strong>Appartements du centre :</strong> brique, hauts plafonds et balcons méritent une vue large et bien droite."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "JDS : les Fêtes d'Agen 2026",
+          "url": "https://www.jds.fr/manifestations/fetes/les-fetes-d-agen-267332_A"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Agen (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/agen/overview"}]},
+  },
+
+  vincennes: {
+    ...ville({
+      "ville": "Vincennes",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire avant toute location, avec compensation dès le premier logement</strong>, d'après la Ville. Il faut aussi un numéro d'enregistrement, délivré par le service Tourisme de Paris Est Marne et Bois.",
+      "plafond": "<strong>Résidence principale : 90 nuits par an maximum depuis le 1er novembre 2025</strong>, d'après une fiche de la Ville de Vincennes. Au-delà, il faut une autorisation de changement d'usage.",
+      "faqPlafond": "À Vincennes, une résidence principale peut être louée en meublé de tourisme <strong>90 jours par an maximum depuis le 1er novembre 2025</strong>, d'après une fiche de la Ville. Au-delà, ou pour une résidence secondaire, il faut une autorisation de changement d'usage.",
+      "pics": [
+        "De fin juin à début septembre : les concerts gratuits du Parc floral (du 24 juin au 6 septembre en 2026)",
+        "Mai, juin et septembre : la haute saison des visiteurs de Paris",
+        "Vacances scolaires : les familles, entre le château, le zoo et la capitale",
+        "En semaine : les voyageurs d'affaires de l'Est parisien"
+      ],
+      "menage": [
+        "<strong>Forte occupation :</strong> les séjours s'enchaînent. Prévoyez deux jeux de linge et une équipe de secours.",
+        "<strong>Immeubles anciens :</strong> parquet, moulures et ascenseur minuscule. Laissez le matériel dans un placard fermé.",
+        "<strong>Familles :</strong> lit bébé, chaise haute et jouets se nettoient à chaque départ. Ajoutez-les à la liste."
+      ],
+      "photo": [
+        "<strong>La lumière du parquet :</strong> rideaux ouverts, le matin. C'est le charme de ces appartements.",
+        "<strong>Le trajet en légende :</strong> métro ligne 1 ou RER A, avec le temps jusqu'au centre de Paris.",
+        "<strong>Le bois et le château :</strong> une seule image d'ambiance suffit, pas cinq."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Vincennes : fiche location saisonnière, novembre 2025",
+          "url": "https://www.vincennes.fr/sites/default/files/2025-11/Fiches%20COPRO%20-%20location%20saisonnie%CC%80re_vd.pdf"
+        },
+        {
+          "label": "Ville de Vincennes : atelier sur la location saisonnière, octobre 2025",
+          "url": "https://www.vincennes.fr/sites/default/files/2025-10/2025_10_13_club_copro_atelier_6_location_saisonnie%CC%80re.pdf"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : Paris Jazz Festival au Parc floral",
+          "url": "https://www.sortiraparis.com/en/what-to-see-in-paris/concerts-music-festival/articles/53319-paris-jazz-festival-2026-free-concerts-return-this-summer-at-parc-floral-the-program"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Vincennes (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/vincennes/overview"}]},
+  },
+
+  'rueil-malmaison': {
+    ...ville({
+      "ville": "Rueil-Malmaison",
+      "usage": "<strong>Résidence secondaire : autorisation de changement d'usage obligatoire</strong>. Sous conditions, un particulier peut en obtenir une seule sans compensation, pour 3 ans non renouvelables. Pour une société ou une SCI, elle est accordée avec compensation. La page de la Ville s'appuie sur un règlement de 2019 : vérifiez qu'il est toujours en vigueur.",
+      "faqPlafond": "À Rueil-Malmaison, une résidence principale peut être louée en meublé de tourisme <strong>120 jours par an maximum</strong>, la limite nationale. Vérifiez auprès de la Ville si ce plafond a été abaissé. Une résidence secondaire demande une autorisation de changement d'usage.",
+      "pics": [
+        "En semaine, hors août : les voyageurs d'affaires de Rueil-sur-Seine et de la Défense",
+        "Week-end de la Pentecôte : le Festival des Premiers Romantiques (du 22 au 25 mai en 2026)",
+        "Mai, juin et septembre : la haute saison de Paris et de Versailles",
+        "Vacances scolaires : les familles, avec un logement plus grand qu'à Paris"
+      ],
+      "menage": [
+        "<strong>Clientèle d'affaires :</strong> arrivée tardive et départ tôt. Une salle de bain parfaite et un lit bien tendu comptent plus que tout.",
+        "<strong>Résidences sécurisées :</strong> badge, code et place de parking à prévoir pour votre équipe, pas seulement pour le voyageur.",
+        "<strong>Mois d'août :</strong> la demande professionnelle s'arrête. C'est le bon moment pour un grand ménage et les petites réparations."
+      ],
+      "photo": [
+        "<strong>Le bureau et la lumière :</strong> votre premier public travaille. Montrez une table dégagée près de la fenêtre.",
+        "<strong>L'espace :</strong> à prix égal, vous offrez plus de mètres carrés qu'à Paris. Une photo large du séjour le prouve.",
+        "<strong>Le RER A en légende :</strong> temps à pied jusqu'à la gare, puis temps jusqu'à la Défense."
+      ],
+      "sources": [
+        {
+          "label": "Ville de Rueil-Malmaison : meublés de tourisme",
+          "url": "https://www.villederueil.fr/meubles-de-tourisme/"
+        },
+        {
+          "label": "Ville de Rueil-Malmaison : changement d'usage",
+          "url": "https://www.villederueil.fr/vos-services/urbanisme/autorisations-durbanisme/changement-dusage/"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Sortir à Paris : le Festival des Premiers Romantiques",
+          "url": "https://www.sortiraparis.com/en/what-to-see-in-paris/concerts-music-festival/articles/329032-pentecost-festival-2026-the-festival-of-the-early-romantics-in-rueil-malmaison"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Rueil-Malmaison (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/ile-de-france/rueil-malmaison/overview"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

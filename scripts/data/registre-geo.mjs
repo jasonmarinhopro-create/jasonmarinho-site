@@ -145,6 +145,16 @@ export const VILLES = [
   { slug: 'boulogne-sur-mer', nom: "Boulogne-sur-Mer", insee: '62160', pages: LES_4 },
   { slug: 'boulogne-billancourt', nom: "Boulogne-Billancourt", insee: '92012', pages: LES_4 },
   { slug: 'montreuil', nom: "Montreuil", insee: '93048', pages: LES_4 },
+  { slug: 'royan', nom: "Royan", insee: '17306', pages: LES_4 },
+  { slug: 'briancon', nom: "Briançon", insee: '05023', pages: LES_4 },
+  { slug: 'trouville-sur-mer', nom: "Trouville-sur-Mer", insee: '14715', pages: LES_4 },
+  { slug: 'concarneau', nom: "Concarneau", insee: '29039', pages: LES_4 },
+  { slug: 'bergerac', nom: "Bergerac", insee: '24037', pages: LES_4 },
+  { slug: 'cahors', nom: "Cahors", insee: '46042', pages: LES_4 },
+  { slug: 'castres', nom: "Castres", insee: '81065', pages: LES_4 },
+  { slug: 'agen', nom: "Agen", insee: '47001', pages: LES_4 },
+  { slug: 'vincennes', nom: "Vincennes", insee: '94080', pages: LES_4 },
+  { slug: 'rueil-malmaison', nom: "Rueil-Malmaison", insee: '92063', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },

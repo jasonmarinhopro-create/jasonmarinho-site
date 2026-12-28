@@ -8031,6 +8031,777 @@
      "Mouvement de Terrain": 1
     }
    }
+  },
+  "royan": {
+   "nom": "Royan",
+   "insee": "17306",
+   "eau": {
+    "med": 33.7,
+    "min": 30.3,
+    "max": 37.6,
+    "n": 65,
+    "premiere": "2023-01-11",
+    "derniere": "2025-12-31"
+   },
+   "climat": {
+    "gel": {
+     "station": "ROYAN-MEDIS (17)",
+     "num": "17306004",
+     "km": 3,
+     "gel": [
+      7.2,
+      6.1,
+      2,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.2,
+      2.3,
+      6.4,
+      24.4
+     ],
+     "pluie": [
+      12.9,
+      10.4,
+      10.2,
+      10.4,
+      9,
+      7.3,
+      6.9,
+      6.9,
+      8.3,
+      11.1,
+      13.4,
+      13.6,
+      120.6
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 25,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 9,
+     "Sécheresse": 10,
+     "Chocs Mécaniques liés à l'action des Vagues": 4,
+     "Mouvement de Terrain": 2
+    }
+   }
+  },
+  "briancon": {
+   "nom": "Briançon",
+   "insee": "05023",
+   "eau": {
+    "med": 21.7,
+    "min": 15.1,
+    "max": 51.1,
+    "n": 62,
+    "premiere": "2023-02-22",
+    "derniere": "2025-11-20"
+   },
+   "climat": {
+    "gel": {
+     "station": "VILLAR ST PANCRACE (05)",
+     "num": "05183001",
+     "km": 2,
+     "gel": [
+      29.1,
+      26.6,
+      21.9,
+      7.5,
+      1.9,
+      0.1,
+      0,
+      0,
+      0.4,
+      4.7,
+      16,
+      27.9,
+      136.1
+     ],
+     "pluie": [
+      5.1,
+      4.8,
+      6.3,
+      7,
+      8.8,
+      8.4,
+      6.7,
+      6.3,
+      6.3,
+      6.6,
+      7.3,
+      6.3,
+      79.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Feu de forêt",
+     "Radon",
+     "Risque industriel",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 6,
+    "types": {
+     "Glissement de Terrain": 2,
+     "Inondations et/ou Coulées de Boue": 3,
+     "Eboulement et/ou Chute de Blocs": 1
+    }
+   }
+  },
+  "trouville-sur-mer": {
+   "nom": "Trouville-sur-Mer",
+   "insee": "14715",
+   "eau": {
+    "med": 29.1,
+    "min": 24.4,
+    "max": 32.6,
+    "n": 33,
+    "premiere": "2023-01-09",
+    "derniere": "2025-12-17"
+   },
+   "climat": {
+    "gel": {
+     "station": "ST GATIEN DES B (14)",
+     "num": "14578001",
+     "km": 5,
+     "gel": [
+      8.7,
+      7.1,
+      3.6,
+      1.4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.4,
+      2.5,
+      7.8,
+      31.5
+     ],
+     "pluie": [
+      13.8,
+      12,
+      11.4,
+      10.5,
+      10.3,
+      9.8,
+      9.8,
+      10.3,
+      10.6,
+      13.2,
+      14.5,
+      15.3,
+      141.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 20,
+    "types": {
+     "Mouvement de Terrain": 5,
+     "Inondations et/ou Coulées de Boue": 9,
+     "Chocs Mécaniques liés à l'action des Vagues": 2,
+     "Sécheresse": 2,
+     "Glissement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "concarneau": {
+   "nom": "Concarneau",
+   "insee": "29039",
+   "eau": {
+    "med": 11,
+    "min": 10,
+    "max": 15,
+    "n": 170,
+    "premiere": "2022-12-29",
+    "derniere": "2025-12-22"
+   },
+   "climat": {
+    "gel": {
+     "station": "TREGUNC (29)",
+     "num": "29293001",
+     "km": 7,
+     "gel": [
+      4,
+      4.6,
+      1.8,
+      0.4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.8,
+      3.3,
+      14.9
+     ],
+     "pluie": [
+      14.8,
+      11.9,
+      11.7,
+      9.9,
+      8.8,
+      7.1,
+      8.4,
+      8.5,
+      6.8,
+      11.9,
+      13.8,
+      14.9,
+      128.5
+     ]
+    },
+    "insol": {
+     "station": "QUIMPER (29)",
+     "num": "29216001",
+     "km": 21,
+     "insol": [
+      66,
+      89.6,
+      133.1,
+      177.4,
+      201.1,
+      208.8,
+      204.7,
+      194.5,
+      175.2,
+      112.1,
+      78.8,
+      66.9,
+      1708.2
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Séisme",
+     "Radon",
+     "Risque industriel",
+     "Effet de surpression"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 10,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 5,
+     "Chocs Mécaniques liés à l'action des Vagues": 3,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "bergerac": {
+   "nom": "Bergerac",
+   "insee": "24037",
+   "eau": {
+    "med": 24.9,
+    "min": 24.3,
+    "max": 28.8,
+    "n": 25,
+    "premiere": "2023-01-10",
+    "derniere": "2025-11-12"
+   },
+   "climat": {
+    "gel": {
+     "station": "BERGERAC (24)",
+     "num": "24037005",
+     "km": 4,
+     "gel": [
+      11.4,
+      12.4,
+      6.9,
+      1.8,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      5.2,
+      10.7,
+      50.1
+     ],
+     "pluie": [
+      11.4,
+      8.9,
+      10.1,
+      11.2,
+      9.8,
+      8.4,
+      7,
+      7.5,
+      8.4,
+      9.3,
+      11,
+      11.1,
+      114.2
+     ]
+    },
+    "insol": {
+     "station": "BERGERAC (24)",
+     "num": "24037005",
+     "km": 4,
+     "insol": [
+      82.8,
+      113.6,
+      167.9,
+      183.2,
+      211.2,
+      235.7,
+      256.2,
+      247.1,
+      204.2,
+      144,
+      93.4,
+      82.1,
+      2021.3
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Feu de forêt",
+     "Risque industriel",
+     "Effet thermique",
+     "Effet de surpression",
+     "Effet toxique",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 28,
+    "types": {
+     "Mouvement de Terrain": 2,
+     "Inondations et/ou Coulées de Boue": 15,
+     "Sécheresse": 9,
+     "Tempête": 2
+    }
+   }
+  },
+  "cahors": {
+   "nom": "Cahors",
+   "insee": "46042",
+   "eau": {
+    "med": 29.4,
+    "min": 19.6,
+    "max": 31.4,
+    "n": 27,
+    "premiere": "2023-01-09",
+    "derniere": "2025-11-28"
+   },
+   "climat": {
+    "gel": {
+     "station": "LE MONTAT (46)",
+     "num": "46197002",
+     "km": 9,
+     "gel": [
+      11.4,
+      10.4,
+      4.2,
+      0.8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.9,
+      4.9,
+      10,
+      42.6
+     ],
+     "pluie": [
+      11.8,
+      10,
+      10.2,
+      10.4,
+      10.1,
+      8,
+      6.6,
+      7.2,
+      8,
+      9.1,
+      10.9,
+      11.7,
+      114.1
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Feu de forêt",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 25,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 10,
+     "Sécheresse": 12,
+     "Tempête": 2,
+     "Mouvement de Terrain": 1
+    }
+   }
+  },
+  "castres": {
+   "nom": "Castres",
+   "insee": "81065",
+   "eau": {
+    "med": 10.7,
+    "min": 7.3,
+    "max": 12.9,
+    "n": 36,
+    "premiere": "2023-01-05",
+    "derniere": "2025-12-02"
+   },
+   "climat": {
+    "gel": {
+     "station": "MONTREDON-LABESSONNIE (81)",
+     "num": "81182004",
+     "km": 15,
+     "gel": [
+      9.9,
+      8.9,
+      4.3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.4,
+      3.5,
+      7.8,
+      35.9
+     ],
+     "pluie": [
+      12.6,
+      11,
+      10.8,
+      11.9,
+      10.8,
+      8.4,
+      7.2,
+      7.4,
+      8.3,
+      10.2,
+      12.3,
+      12.5,
+      123.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Mouvement de terrain",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Risque industriel",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 36,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 19,
+     "Sécheresse": 16,
+     "Tempête": 1
+    }
+   }
+  },
+  "agen": {
+   "nom": "Agen",
+   "insee": "47001",
+   "eau": {
+    "med": 14.7,
+    "min": 11.7,
+    "max": 22.1,
+    "n": 54,
+    "premiere": "2023-01-05",
+    "derniere": "2025-12-16"
+   },
+   "climat": {
+    "gel": {
+     "station": "AGEN-LA GARENNE (47)",
+     "num": "47091001",
+     "km": 4,
+     "gel": [
+      9.1,
+      8.6,
+      4.3,
+      0.6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.8,
+      3.6,
+      8,
+      35
+     ],
+     "pluie": [
+      10.3,
+      8.3,
+      9,
+      10.3,
+      9.9,
+      7.9,
+      6.3,
+      6.9,
+      8,
+      8.9,
+      11,
+      10.2,
+      107.2
+     ]
+    },
+    "insol": {
+     "station": "AGEN-LA GARENNE (47)",
+     "num": "47091001",
+     "km": 4,
+     "insol": [
+      75.6,
+      112.7,
+      171.8,
+      186.2,
+      215.5,
+      234.9,
+      260.2,
+      250.1,
+      210.7,
+      142.9,
+      87.6,
+      71.7,
+      2019.7
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Nucléaire",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 24,
+    "types": {
+     "Sécheresse": 10,
+     "Inondations et/ou Coulées de Boue": 11,
+     "Mouvement de Terrain": 1,
+     "Tempête": 2
+    }
+   }
+  },
+  "vincennes": {
+   "nom": "Vincennes",
+   "insee": "94080",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "JOINVILLE (94)",
+     "num": "94042001",
+     "km": 4,
+     "gel": [
+      9.4,
+      8,
+      2.8,
+      0.6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      2.5,
+      7.9,
+      31.4
+     ],
+     "pluie": [
+      11.7,
+      10.7,
+      10.2,
+      9.2,
+      9.2,
+      9,
+      7.7,
+      8.2,
+      7.9,
+      10.2,
+      11.3,
+      12.5,
+      118
+     ]
+    },
+    "insol": {
+     "station": "PARIS-MONTSOURIS (75)",
+     "num": "75114001",
+     "km": 8,
+     "insol": [
+      59,
+      83.7,
+      134.9,
+      177.3,
+      201,
+      203.5,
+      222.4,
+      215.3,
+      174.7,
+      118.6,
+      69.8,
+      56.9,
+      1717
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 5,
+    "types": {
+     "Sécheresse": 1,
+     "Inondations et/ou Coulées de Boue": 3,
+     "Mouvement de Terrain": 1
+    }
+   }
+  },
+  "rueil-malmaison": {
+   "nom": "Rueil-Malmaison",
+   "insee": "92063",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "LONGCHAMP (75)",
+     "num": "75116008",
+     "km": 4,
+     "gel": [
+      11,
+      10.1,
+      5.8,
+      2.5,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      1.1,
+      3.3,
+      9.5,
+      43.4
+     ],
+     "pluie": [
+      10.3,
+      9.5,
+      9.1,
+      7.2,
+      8.9,
+      8.2,
+      5.9,
+      7.6,
+      6.9,
+      8.9,
+      11.1,
+      12,
+      105.6
+     ]
+    },
+    "insol": {
+     "station": "PARIS-MONTSOURIS (75)",
+     "num": "75114001",
+     "km": 13,
+     "insol": [
+      59,
+      83.7,
+      134.9,
+      177.3,
+      201,
+      203.5,
+      222.4,
+      215.3,
+      174.7,
+      118.6,
+      69.8,
+      56.9,
+      1717
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 18,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 13,
+     "Sécheresse": 4,
+     "Mouvement de Terrain": 1
+    }
+   }
   }
  },
  "releve": "2026-12-28"
