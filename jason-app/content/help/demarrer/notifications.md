@@ -1,22 +1,27 @@
 ---
 title: "Tes notifications"
-excerpt: "Nouvelle réservation, contrat signé, paiement, check-in, ménage terminé, réponse à ta question : tout arrive dans la cloche."
+excerpt: "La cloche te montre d'abord ce qu'il y a à faire, avec le bouton pour le faire, puis ce qui s'est passé."
 order: 4
 relatedPages: [/dashboard/notifications]
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-28"
 ---
 
-La cloche en haut à droite réunit tout ce qui se passe sur ton activité, classé par jour. Le chiffre rouge compte ce que tu n'as pas encore lu.
+La cloche en haut à droite montre d'abord **ce qu'il y a à faire**, puis **ce qui s'est passé**. Le chiffre compte les choses à faire. Un simple point jaune veut dire qu'il y a seulement du nouveau.
 
-## Ce que l'app te signale
+## Ce qu'il y a à faire
 
-- **Réservations** : nouvelle réservation Airbnb, Booking ou Vrbo, dates modifiées, annulation, et la veille de chaque arrivée.
-- **Contrats & paiements** : contrat signé par ton voyageur, contrat pas encore signé à 7 jours de l'arrivée, loyer payé, caution bloquée, caution à libérer le jour du départ, caution expirée.
-- **Voyageurs** : message à envoyer (le matin, puis le soir s'il n'est toujours pas parti), check-in en ligne rempli ou modifié, accompagnant ajouté.
-- **Ménage** : ménage marqué terminé par ton équipe, avec ses photos.
-- **Compte & réglages** : calendrier qui ne se synchronise plus, inscription Stripe à terminer, plafonds fiscaux proches (micro-BIC, seuil de 23 000 € de recettes).
-- **Questions & réponses** : réponse à ta question, mention, réponse retenue.
-- **Nouveautés de l'app** : les dernières améliorations.
+Chaque ligne a son bouton. Elle disparaît quand c'est fait. Les trois premières sont aussi sur l'accueil.
+
+- **Message à un voyageur** : **Envoyer** l'envoie par e-mail, à ton nom. Ton voyageur te répond directement. Sans e-mail connu, le bouton devient **Copier**, à coller dans Airbnb ou Booking. S'il manque une info, comme un code d'accès, le bouton devient **Compléter**.
+- **Contrat pas signé** (arrivée dans les 14 jours) et **loyer en attente** : **Relancer** renvoie le lien par e-mail. La ligne disparaît ensuite 3 jours, ou 1 jour si l'arrivée est proche.
+- **Caution à libérer** : **Libérer** demande une confirmation, car la somme ne pourra plus être retenue ensuite.
+- **Ménage, déclaration, calendrier en panne, compte Stripe à terminer** : le bouton ouvre la bonne page.
+
+Après **Envoyer** ou **Relancer**, tu as 8 secondes pour toucher **Annuler**. Si tu quittes l'app avant, l'e-mail part tout de suite. Pour lire le message avant, touche le texte de la ligne.
+
+## Ce qui s'est passé
+
+Réservations nouvelles, modifiées ou annulées, contrats signés, paiements, check-in remplis, ménages terminés, réponses à tes questions et nouveautés de l'app. La page **Notifications** garde l'historique.
 
 ## Les réservations Airbnb et Booking
 
@@ -26,7 +31,7 @@ La première synchronisation d'un calendrier ne crée pas de notification pour l
 
 ## Les messages à envoyer à tes voyageurs
 
-Un message prévu aujourd'hui et pas encore envoyé apparaît en premier dans **À faire**, sur l'accueil. Tu reçois aussi une notification le matin, puis une autre le soir s'il n'est toujours pas envoyé. Dès que tu l'envoies depuis **Mes messages**, ou que tu notes qu'il est parti, les rappels s'arrêtent.
+Un message prévu et pas encore envoyé apparaît dans **À faire**. Tu peux aussi recevoir une notification le matin, puis une autre le soir s'il n'est toujours pas envoyé. Dès qu'il est envoyé ou noté comme envoyé, les rappels s'arrêtent.
 
 Les notifications commencent après ton premier message noté comme envoyé. Pour ne plus être prévenu d'un message, coupe-le dans **Mes messages**, onglet **Mes textes**.
 
@@ -43,12 +48,14 @@ Tu peux recevoir les notifications sur ton téléphone ou ton ordinateur, même 
   Si tu avais déjà un raccourci qui ouvre Safari, supprime-le.
 - À activer sur chaque appareil. **Désactiver** l'arrête sur l'appareil utilisé seulement.
 
-Les rappels répétés (inscription Stripe à terminer) restent dans la cloche sans être envoyés sur le téléphone.
+Trois réglages : **Ce qui demande une action**, **Les bonnes nouvelles** et **Le reste, en un résumé le lundi**. Rien ne sonne entre 21 h et 8 h, sauf une réservation ou une annulation pour le jour même ou le lendemain. Ce qui est arrivé la nuit t'attend le matin, en une seule notification.
 
-## Lire et trier
+## Les envois automatiques
 
-- Clique sur une notification : elle passe en lue et t'emmène sur la bonne page.
-- **Tout marquer comme lu** vide le compteur.
-- La page **Notifications** (lien en bas de la cloche) garde l'historique et le trie par thème : réservations, paiements, voyageurs, ménage, compte, questions.
+Sur la page **Notifications**, bloc **Sans que tu aies à y penser**. Tout est éteint au départ.
 
-Le compteur se met à jour tout seul toutes les minutes, sans recharger la page. Le contrat signé, le paiement reçu, le check-in rempli et la réponse à ta question t'arrivent aussi par e-mail.
+- **Envoyer le message d'arrivée** : la veille à 10 h, si l'e-mail du voyageur est connu et si le message est complet. Sinon, il reste dans **À faire**.
+- **Relancer un contrat pas signé** : une seule fois, 3 jours après l'envoi.
+- **Relancer un devis sans réponse** (pros) : une seule fois, après 5 jours.
+
+Une caution ne part jamais toute seule.

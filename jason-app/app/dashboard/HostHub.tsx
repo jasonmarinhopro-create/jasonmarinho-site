@@ -12,13 +12,14 @@ import { HH_CSS } from './hub-css'
 import { CountUp } from './admin/HubClient'
 import { WeekLanes, MonthColumns, type QuickAdd } from './HostHubClient'
 import MesPlateformesWidget from './MesPlateformesWidget'
+import AccueilAFaire from '@/components/notifications/AccueilAFaire'
+import type { Todo } from '@/lib/notifications/afaire'
 import type { WeekRow } from '@/lib/home/host-hub'
 
 export type HomeNews = { id: string; title: string; category: string | null; published_at: string | null; created_at: string | null }
 type Inbox = Parameters<typeof MesPlateformesWidget>[0]['initialData']
 
 export interface HubFormation { slug: string; title: string; duration: string | null; completed: number; total: number | null; inProgress: boolean }
-export interface HubTodo { key: string; label: string; sub: string; href: string; cta: string; urgent?: boolean }
 export interface HubMonth { label: string; full: string; value: number; upcoming: number; height: number; current: boolean; future: boolean }
 
 const PRO_URL = 'https://guidhote.fr/trouver-un-pro?utm_source=app&utm_medium=accueil'
@@ -134,7 +135,7 @@ export function HostHub(p: {
   scopeChip: ReactNode
   /** Aucun calendrier relié à ce logement */
   noCalendar: boolean
-  todos: HubTodo[]; todosMore: number
+  todos: Todo[]
   formation: HubFormation | null; level: { name: string; next: string | null; remaining: number }; suggestions: HubFormation[]
   days: string[]; rows: WeekRow[]; hiddenRows: number; today: string; weekEmpty: boolean
   quickAdd: QuickAdd
@@ -190,17 +191,7 @@ export function HostHub(p: {
 
       {hasTodo && (
         <section className="hh-c hh-a-todo" style={{ ['--i' as string]: 1 }}>
-          <Lab go={false}>À faire · {p.todos.length + p.todosMore} chose{pl(p.todos.length + p.todosMore)}</Lab>
-          <div className="hh-list">
-            {p.todos.map(t => (
-              <Link key={t.key} href={t.href} prefetch={false} className="hh-row">
-                <span className={`hh-ic${t.urgent ? ' y' : ''}`}>{TODO_ICON[t.key.split(':')[0]] ?? <Check size={15} weight="bold" />}</span>
-                <span className="hh-tx">{t.label}<small>{t.sub}</small></span>
-                <span className="hh-btn">{t.cta}</span>
-              </Link>
-            ))}
-          </div>
-          {p.todosMore > 0 && <p className="hh-note">et {p.todosMore} autre{pl(p.todosMore)} dans Contrats &amp; paiements</p>}
+          <AccueilAFaire todos={p.todos} />
         </section>
       )}
 
@@ -254,15 +245,6 @@ export function HostHub(p: {
       </section>
     </div>
   )
-}
-
-const TODO_ICON: Record<string, ReactNode> = {
-  message: <ChatCircleText size={15} weight="bold" />,
-  signer: <Signature size={15} weight="bold" />,
-  loyer: <Wallet size={15} weight="bold" />,
-  caution: <ShieldCheck size={15} weight="bold" />,
-  declarations: <IdentificationCard size={15} weight="bold" />,
-  menage: <Broom size={15} weight="bold" />,
 }
 
 function FinanceEmpty() {

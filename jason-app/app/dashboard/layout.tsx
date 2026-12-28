@@ -11,7 +11,6 @@ import { getCachedPublishedActualites, getCachedPublishedFormations } from '@/li
 import { derniereNouvelleFormationAt } from '@/lib/formations/nouveau'
 import { getUserSpaces } from '@/lib/queries/spaces'
 import { getActiveProperty } from '@/lib/queries/active-property'
-import { getUnreadCount, getChezNousUnreadCount } from '@/lib/notifications/queries'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { OnboardingTracks } from '@/components/onboarding/OnboardingTracks'
 import { detectTracksProgressCached, buildTracksState } from '@/lib/onboarding/detect-tracks'
@@ -163,8 +162,6 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
           currentPlan={planLabel}
           isAdmin={isAdmin}
           userId={profile.userId}
-          lastSeenNouveautesAt={profile.profileUnavailable ? new Date().toISOString() : profile.last_seen_nouveautes_at}
-          hideFormationNews={profile.masquer_annonces_formations}
           newFormationAt={newFormationAt}
           lastSeenActualitesAt={profile.last_seen_actualites_at}
           hasNewActualites={hasNewActualites}
@@ -230,13 +227,11 @@ async function MenuLiveLoader({ menuPromise, pathname, profile, onboardingOff, s
     stripeOnboardingComplete: profile.stripe_onboarding_complete,
   }
   // Repli requête par requête seulement si la fonction menu_state a échoué
-  const [onboardingState, appNotifUnread, chezNousUnread] = await Promise.all([
+  const onboardingState = await (
     onboardingOff ? emptyOnboarding
       : menu?.onboarding ? buildTracksState(menu.onboarding, trackInput)
-      : detectTracksProgressCached(trackInput),
-    menu ? menu.notifUnread : getUnreadCount(),
-    menu ? menu.chezNousUnread : getChezNousUnreadCount(),
-  ])
+      : detectTracksProgressCached(trackInput)
+  )
   const onboardingCompleted = onboardingState.totalDone === onboardingState.totalSteps
   const showOnboarding = !onboardingOff && !onboardingCompleted
 
@@ -277,7 +272,7 @@ async function MenuLiveLoader({ menuPromise, pathname, profile, onboardingOff, s
 
   return (
     <>
-      <MenuLivePush value={{ proNav, contratsTodo, appNotifUnread, chezNousUnread, showOnboarding, qgCount, mailCount: profile.role === 'admin' ? resumeConnu()?.aRepondre ?? 0 : 0 }} />
+      <MenuLivePush value={{ proNav, contratsTodo, showOnboarding, qgCount, mailCount: profile.role === 'admin' ? resumeConnu()?.aRepondre ?? 0 : 0 }} />
       {showOnboarding && (
         <OnboardingTracks
           pinnedTrack={profile.onboarding_pinned_track}

@@ -4,7 +4,7 @@
 // testable sans l'environnement serveur).
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { parisToday } from '@/lib/stripe/deposit-window'
+import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
 import { createNotification } from './create'
 import { diffIcalReservations, icalChangeText } from './present'
 
@@ -48,6 +48,7 @@ export async function notifyIcalChanges(db: SupabaseClient, input: {
       ctaLabel: c.kind === 'nouvelle' ? 'Compléter la réservation' : 'Voir mes réservations',
       ctaHref: '/dashboard/reservations',
       severity: t.severity,
+      urgent: c.kind !== 'modifiee' && c.dateArrivee <= addDaysIso(today, 1),
       metadata: { feed_id: input.feed.id, uid: c.uid, arrivee: c.dateArrivee, depart: c.dateDepart },
       // Une modification est une nouvelle alerte à chaque nouveau jeu de dates
       dedupKey: `${t.type}:${input.feed.id}:${c.uid}:${c.dateArrivee}:${c.dateDepart}`,

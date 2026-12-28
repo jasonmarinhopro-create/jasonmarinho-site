@@ -5,6 +5,7 @@
 //   ?trafic=1 : chiffres de Trafic & SEO prêts d'avance (crontab du serveur, une
 //     fois par heure ; gardés 6 h, donc 4 vrais calculs par jour au plus)
 //   ?messages=1 : rappel du soir des messages pas encore envoyés aux voyageurs
+//   ?auto=1 : envois automatiques allumés par les hôtes et les pros, à 10 h (Paris)
 // Même secret que /api/cron/social-dispatch.
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
@@ -12,6 +13,7 @@ import { flushPendingRebuild } from '@/lib/pros/site-rebuild'
 import { syncStaleFeeds } from '@/lib/ical/background'
 import { loadTrafic } from '@/lib/visibility/trafic-load'
 import { rappelsMessagesDuSoir } from '@/lib/notifications/rules'
+import { envoisAutomatiques } from '@/lib/notifications/auto'
 import { parisToday } from '@/lib/stripe/deposit-window'
 
 export const dynamic = 'force-dynamic'
@@ -31,5 +33,6 @@ export async function GET(req: Request) {
   }
   if (url.searchParams.get('trafic') === '1') out.trafic = (await loadTrafic('semaine', parisToday())).conseils.length
   if (url.searchParams.get('messages') === '1') out.messages = await rappelsMessagesDuSoir()
+  if (url.searchParams.get('auto') === '1') out.auto = await envoisAutomatiques()
   return NextResponse.json({ ok: true, ...out })
 }

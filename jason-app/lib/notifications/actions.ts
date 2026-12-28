@@ -50,3 +50,16 @@ export async function markAllNotificationsRead(): Promise<Result & { count: numb
   if (err) return { ok: false, count: 0, error: err.message }
   return { ok: true, count: (a.data?.length ?? 0) + (q.data?.length ?? 0) }
 }
+
+const REGLAGES = ['tel_actions', 'tel_nouvelles', 'tel_resume', 'auto_arrivee', 'auto_contrat', 'auto_devis'] as const
+export type ReglageCle = (typeof REGLAGES)[number]
+
+/** Un interrupteur de la page Notifications */
+export async function enregistrerReglage(cle: ReglageCle, valeur: boolean): Promise<Result> {
+  if (!REGLAGES.includes(cle)) return { ok: false, error: 'Réglage inconnu' }
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { ok: false, error: 'unauthenticated' }
+  const { error } = await supabase.from('notification_reglages').upsert({ user_id: user.id, [cle]: !!valeur, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
+  return error ? { ok: false, error: error.message } : { ok: true }
+}

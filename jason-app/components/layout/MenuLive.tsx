@@ -12,8 +12,6 @@ import type { ProNav } from './Sidebar'
 export type MenuLiveValue = {
   proNav?: ProNav
   contratsTodo: number
-  appNotifUnread: number
-  chezNousUnread: number
   showOnboarding: boolean
   /** Admins : éléments à traiter dans le QG (pastille du menu, cache 15 min) */
   qgCount?: number

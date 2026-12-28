@@ -9,7 +9,8 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getServiceClient } from '@/lib/supabase/service'
 import { cleanText } from './present'
-import { pushPayload, shouldPush } from './push-rules'
+import { doitSonner, groupePush, pushPayload } from './push-rules'
+import { lireReglages } from './reglages'
 import type { NotificationCategory, NotificationSeverity } from './types'
 
 export interface CreateNotificationInput {
@@ -24,6 +25,8 @@ export interface CreateNotificationInput {
   metadata?: Record<string, unknown>
   dedupKey: string  // Convention : <type>:<entity_id>[:<period>]
   expiresAt?: string | Date  // Optionnel : auto-expire
+  /** Sonne même la nuit (réservation ou annulation pour aujourd'hui ou demain) */
+  urgent?: boolean
 }
 
 /**
@@ -58,12 +61,15 @@ export async function createNotification(input: CreateNotificationInput): Promis
     }
     // Sur le téléphone aussi (si l'hôte l'a activé) : attendu, mais plafonné à
     // 4 s pour ne jamais ralentir l'action qui a créé la notification
-    if (shouldPush(input.type)) {
-      const { sendPushToUser } = await import('./push')
-      await Promise.race([
-        sendPushToUser(input.recipientId, pushPayload({ title: cleanText(input.title) ?? input.title, body: cleanText(input.body), href: input.ctaHref, type: input.type, dedupKey: input.dedupKey })),
-        new Promise(r => setTimeout(r, 4000)),
-      ])
+    if (groupePush(input.type)) {
+      const heure = Number(new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Paris' }))
+      const envoyer = async () => {
+        const r = await lireReglages(getServiceClient(), input.recipientId)
+        if (!doitSonner(input.type, heure, r, input.urgent)) return
+        const { sendPushToUser } = await import('./push')
+        await sendPushToUser(input.recipientId, pushPayload({ title: cleanText(input.title) ?? input.title, body: cleanText(input.body), href: input.ctaHref, type: input.type, dedupKey: input.dedupKey }))
+      }
+      await Promise.race([envoyer(), new Promise(r => setTimeout(r, 4000))])
     }
     return true
   } catch (e) {

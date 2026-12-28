@@ -63,6 +63,7 @@ Apparition en cascade (`--i` par carte, 70 ms d'écart), barres qui poussent, ch
 | Page | Nouveau style |
 |---|---|
 | Accueil hôte, accueils des pros, Vue d'ensemble admin | Fait |
+| **Notifications** (cloche et `/dashboard/notifications`) | Fait le 28/12/2026 (`technique.md`, « À faire, puis le reste ») : première action dans la carte verte, « Ensuite », « Ce qui s'est passé », deux cartes de réglages ; styles `nt-` / `np-` dans `components/notifications/notif-css.ts` |
 | Réseaux sociaux (admin) | Refaite le 22/12, avec ses propres composants |
 | **Prospection et E-mails de la plateforme (admin)** | Fait le 26/12/2026 (`prospection.md`, « Une personne à la fois ») : `HH_CSS` + `prospection/file-css.ts` (classes `pf-`), carte verte « N pros attendent un mot de toi », file plein écran, détail replié |
 | **Formations** (`/dashboard/formations`) | Fait le 23/12/2026 : bibliothèque de livres en papier découpé, 4 onglets dont Parcours, marque-pages sur la fiche, leçon en livre ouvert (`formations.md`, « La bibliothèque ») |

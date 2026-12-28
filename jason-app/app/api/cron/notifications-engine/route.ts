@@ -7,6 +7,7 @@
 import { NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase/service'
 import { runNotificationRules, purgeExpiredNotifications } from '@/lib/notifications/rules'
+import { telephoneDuMatin } from '@/lib/notifications/auto'
 import { syncStaleFeeds } from '@/lib/ical/background'
 import { sendDepositOpenEmails } from '@/lib/contracts/deposit-reminders'
 import { purgeOldMenagePhotos } from '@/lib/menage/photo-retention'
@@ -138,6 +139,10 @@ export async function GET(req: Request) {
     for (const r of res) { totalCreated += r.total; usersProcessed++ }
   }
 
+  // Téléphone : ce qui est arrivé pendant les heures calmes, et le résumé du lundi
+  let telephone = 0
+  try { telephone = await telephoneDuMatin() } catch (e) { console.warn('[cron] téléphone du matin', e) }
+
   const purged = await purgeExpiredNotifications()
 
   // Questions & réponses : rappel à Jason des questions sans réponse depuis
@@ -164,6 +169,7 @@ export async function GET(req: Request) {
     usersProcessed,
     notificationsCreated: totalCreated,
     expiredPurged: purged,
+    telephone,
     unansweredQuestions: unanswered,
     depositEmails,
     proMonthly,

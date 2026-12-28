@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pushPayload, shouldPush, deviceLabel, isGoneStatus } from './push-rules'
+import { pushPayload, doitSonner, groupePush, heureCalme, rattrapageNuit, resumeLundi, REGLAGES_TEL_DEFAUT as R, deviceLabel, isGoneStatus } from './push-rules'
 
 describe('push', () => {
   it('lien interne seulement, textes raccourcis', () => {
@@ -10,9 +10,27 @@ describe('push', () => {
     expect(pushPayload({ title: 'T', href: '//evil.com', type: 't', dedupKey: 'k' }).url).toBe('/dashboard/notifications')
     expect(pushPayload({ title: 'T', href: '/dashboard/contrats', type: 't', dedupKey: 'k' }).url).toBe('/dashboard/contrats')
   })
-  it('rappels répétés jamais poussés', () => {
-    expect(shouldPush('stripe_incomplet')).toBe(false)
-    expect(shouldPush('contrat_signe')).toBe(true)
+  it('trois réglages, rien la nuit sauf urgence', () => {
+    expect(groupePush('stripe_incomplet')).toBeNull()
+    expect(groupePush('envoi_auto')).toBeNull()
+    expect(groupePush('contrat_non_signe')).toBe('action')
+    expect(groupePush('contrat_signe')).toBe('nouvelle')
+    expect(groupePush('date_journal')).toBe('resume')
+    expect([20, 21, 3, 7, 8].map(heureCalme)).toEqual([false, true, true, true, false])
+    expect(doitSonner('contrat_signe', 10, R)).toBe(true)
+    expect(doitSonner('contrat_signe', 10, { ...R, tel_nouvelles: false })).toBe(false)
+    expect(doitSonner('demande_recue', 23, R)).toBe(false)
+    expect(doitSonner('ical_nouvelle', 23, R, true)).toBe(true)
+    expect(doitSonner('date_journal', 10, { ...R, tel_resume: true })).toBe(false)
+  })
+  it('la nuit et la semaine en une seule fois', () => {
+    const n = (type: string, title: string) => ({ type, title, body: 'b', cta_href: '/dashboard/contrats' })
+    expect(rattrapageNuit([], R)).toBeNull()
+    expect(rattrapageNuit([n('date_journal', 'x')], R)).toBeNull()
+    expect(rattrapageNuit([n('loyer', 'Loyer payé')], R)).toEqual({ title: 'Loyer payé', body: 'b', url: '/dashboard/contrats' })
+    expect(rattrapageNuit([n('loyer', 'A'), n('ical_nouvelle', 'B')], R)?.title).toBe('2 nouvelles cette nuit')
+    expect(resumeLundi([n('loyer', 'A')])).toBeNull()
+    expect(resumeLundi([n('date_journal', 'Taxe de séjour')])?.body).toBe('Taxe de séjour.')
   })
   it('nom des appareils', () => {
     expect(deviceLabel('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit Safari/604.1')).toBe('iPhone')

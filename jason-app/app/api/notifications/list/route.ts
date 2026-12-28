@@ -1,14 +1,19 @@
-// Fil de notifications de l'utilisateur connecté (alertes de l'app,
-// Questions & réponses, nouveautés), pour le panneau de la cloche.
+// Cloche de la personne connectée : « À faire » (calculé) et « Ce qui s'est
+// passé » (alertes, Questions & réponses, nouveautés).
 import { NextResponse } from 'next/server'
+import { getProfile } from '@/lib/queries/profile'
+import { createClient } from '@/lib/supabase/server'
+import { chargerAFaire, phraseCalme } from '@/lib/notifications/afaire-load'
 import { loadFeed } from '@/lib/notifications/feed'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
-  const url = new URL(req.url)
-  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') ?? '15', 10) || 15))
-  const unreadOnly = url.searchParams.get('unreadOnly') === '1'
-  const feed = await loadFeed({ limit, unreadOnly })
-  return NextResponse.json(feed, { headers: { 'Cache-Control': 'no-store' } })
+  const profile = await getProfile()
+  if (!profile) return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
+  const limit = Math.min(100, Math.max(1, parseInt(new URL(req.url).searchParams.get('limit') ?? '15', 10) || 15))
+  const db = await createClient()
+  const [todos, feed] = await Promise.all([chargerAFaire(db, profile.userId, profile.role), loadFeed({ limit })])
+  const calme = todos.length ? '' : await phraseCalme(db, profile.userId, profile.role)
+  return NextResponse.json({ todos, items: feed.items, today: feed.today, calme }, { headers: { 'Cache-Control': 'no-store' } })
 }

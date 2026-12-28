@@ -30,6 +30,7 @@ import {
 import type { ProChoix } from './admin'
 import { cartePro, suiviVue, apercuPhrase, isSuiviToken, type CartePro, type ProPublic, type SuiviRow, type SuiviVue } from './public'
 import { emailTags } from '@/lib/email/tracking'
+import { createNotification } from '@/lib/notifications/create'
 
 const log = logger('demandes')
 const FROM = 'Guidhôte <notifications@guidhote.fr>'
@@ -232,6 +233,12 @@ async function envoyerVague(d: DemandeInput, metier: DemandeMetier, pros: Pro[],
     const contactId = await insererContact(metier, { [t.fk]: pro.id, contact_email: d.email, contact_name: d.nom, message: messagePourPro(d), demande_id: demandeId, source_url: `${SITE}/trouver-un-pro#demande-${demandeId}` })
     await db.rpc(t.rpc, { p_id: pro.id })
     await emailPro(d, pro, metier, manuel, contactId, offerte)
+    // Sur le téléphone aussi (28/12/2026) : la cloche du pro la montre dans « À faire »
+    if (pro.user_id && contactId) await createNotification({
+      recipientId: pro.user_id, category: 'system', type: 'demande_recue', title: `Un hôte te cherche à ${d.ville}`,
+      body: 'Regarde sa demande et réponds en deux lignes, le devis peut attendre.', ctaLabel: 'Répondre', ctaHref: `/dashboard/${t.dash}/demandes`,
+      dedupKey: `demande_recue:${contactId}`, expiresAt: new Date(Date.now() + 30 * 86_400_000),
+    })
     sent.push({ id: pro.id, contact_id: contactId, round, at: new Date().toISOString(), ...(manuel ? { manual: true } : {}) })
   }
   return { sent, apercus }

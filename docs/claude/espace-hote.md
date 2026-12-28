@@ -374,6 +374,7 @@ Remplace les notes précédentes sur le bandeau vert, la légende, la liste « �
 - **Éditeur** : contentEditable, les variables sont des `mark[data-v]` non modifiables ; toucher un mot vert replace le curseur après lui (sinon la frappe est bloquée).
 - **Mes voyageurs** : un clic ouvre directement la fiche (plus de panneau à droite) ; « Repères » est devenu « Ses infos ».
 
+- **Depuis le 28/12/2026** : la carte « À faire » de l'accueil est la liste de la cloche, avec envoi direct (`technique.md`, « Notifications : À faire, puis le reste »).
 - **Rappels des messages pas envoyés (27/12/2026, demande de Jason)** : `lib/messages/rappels.ts` (testé). Accueil : première ligne d'« À faire » (`messagesDus`, jour même et 2 jours de retard), pour tous. Notifications (`ruleMessages`, type `message_a_envoyer`, une par créneau) : matin avec le cron de 7 h UTC, soir par `/api/cron/jobs?messages=1` (17 h 12 UTC, crontab du serveur) ; seulement pour qui a noté un envoi depuis 120 jours. « Tout va bien ? » n'est rappelé que le soir. Message noté envoyé : la notification passe en lue.
 
 ## Choisir et supprimer un logement (25/12/2026)

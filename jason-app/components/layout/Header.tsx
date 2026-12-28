@@ -9,14 +9,13 @@ import {
 import Link from 'next/link'
 import Sidebar, { type ProNav } from './Sidebar'
 import MobileTabBar from './MobileTabBar'
-import NotificationPanel, { prefetchNotificationFeed, refreshNotificationFeed } from './NotificationPanel'
+import NotificationPanel from './NotificationPanel'
+import { charger, chargerSiVieux, nombre, nombreMemorise, useCloche } from '@/components/notifications/cloche'
 import SOSModal from '@/components/sos/SOSModal'
 import { signOutHere } from '@/lib/supabase/client'
 import { useRouter, usePathname } from 'next/navigation'
 import { hasHeaderTabs, hubTitle } from '@/lib/nav/hub-tabs'
 import { useTheme } from '@/components/ThemeProvider'
-import { changelogFor } from '@/lib/constants/changelog'
-import { CHANGELOG_IN_FEED } from '@/lib/notifications/present'
 import { subscribeDashboardTitle } from '@/lib/dashboard-title-store'
 import type { UserSpace } from '@/lib/queries/spaces'
 
@@ -133,14 +132,6 @@ const PLAN_COLORS: Record<string, { bg: string; color: string; dot: string }> = 
   'Administrateur':{ bg: 'rgba(192,132,252,0.12)', color: '#C084FC',       dot: '#C084FC' },
 }
 
-// Une entrée du changelog est considérée comme "lue" si sa date est antérieure
-// ou égale au dernier passage de l'utilisateur dans le panneau Nouveautés
-// (timestamp stocké en DB, donc partagé entre tous ses navigateurs).
-function computeReadIds(lastSeenAt: string | null | undefined): Set<string> {
-  if (!lastSeenAt) return new Set()
-  return new Set(changelogFor(false).filter(e => e.date <= lastSeenAt).map(e => e.id))
-}
-
 interface HeaderProps {
   /** Mode admin de l'appareil (cookie), transmis au menu du téléphone */
   initialAdminMode?: boolean
@@ -153,9 +144,6 @@ interface HeaderProps {
   /** Pour le lien "Profil forum" dans le dropdown */
   userId?: string
   /** Date de dernière ouverture du panneau Nouveautés (DB, suit le compte). */
-  lastSeenNouveautesAt?: string | null
-  /** Compte coché « masquer les annonces de formations » (migration 163) */
-  hideFormationNews?: boolean
   /** Point « du neuf » sur Formations (transmis au menu mobile) */
   newFormationAt?: string | null
   /** Date de dernière visite Actualités, transmise au Sidebar mobile. */
@@ -176,15 +164,15 @@ interface HeaderProps {
   isContributor?: boolean
   /** Compteurs calculés côté serveur (comme hasNewActualites) — évite au badge
       de rester à 0 le temps de l'aller-retour client au montage. */
-  initialAppNotifUnread?: number
-  initialChezNousUnread?: number
   /** Forwarded a la sidebar mobile — sélecteur logement */
   allProperties?: Array<{ id: string; nom: string; ville: string | null }>
   /** Forwarded a la sidebar mobile — sélecteur logement */
   activePropertyId?: string
 }
 
-export default function Header({ initialAdminMode = false, title: titleOverrideProp, userName: initialUserName, currentPlan = 'Découverte', isAdmin: isAdminProp = false, userId, lastSeenNouveautesAt = null, hideFormationNews = false, newFormationAt = null, lastSeenActualitesAt = null, hasNewActualites = false, proNav: proNavProp, contratsTodo: contratsTodoProp = 0, hasStripeAccount = false, spaces = [], isContributor = false, allProperties, activePropertyId, initialAppNotifUnread = 0, initialChezNousUnread = 0 }: HeaderProps) {
+const prefetchCloche = () => void charger()
+
+export default function Header({ initialAdminMode = false, title: titleOverrideProp, userName: initialUserName, currentPlan = 'Découverte', isAdmin: isAdminProp = false, userId, newFormationAt = null, lastSeenActualitesAt = null, hasNewActualites = false, proNav: proNavProp, contratsTodo: contratsTodoProp = 0, hasStripeAccount = false, spaces = [], isContributor = false, allProperties, activePropertyId }: HeaderProps) {
   // Compteurs du menu arrivés après le cadre (MenuLive, 14/11/2026)
   const live = useMenuLive()
   const proNav = live?.proNav ?? proNavProp
@@ -200,22 +188,13 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
     : currentPlan === 'Standard' ? 'standard'
     : 'decouverte'
 
-  const [chezNousUnread, setChezNousUnread] = useState(initialChezNousUnread)
-  // Compteur des notifications contextuelles (table `notifications`, générées
-  // par le rules-engine). Initialisé depuis le serveur (layout.tsx, mêmes
-  // requêtes que hasNewActualites) pour afficher le bon nombre dès le premier
-  // rendu ; le fetch client ci-dessous ne sert qu'à rafraîchir en arrière-plan
-  // sans bloquer l'affichage initial.
-  const [appNotifUnread, setAppNotifUnread] = useState(initialAppNotifUnread)
-  // Compteurs à jour pour le préchargement différé de la cloche
-  const unreadRef = useRef(0)
-  unreadRef.current = appNotifUnread + chezNousUnread
-  useEffect(() => {
-    if (!live) return
-    setAppNotifUnread(live.appNotifUnread)
-    setChezNousUnread(live.chezNousUnread)
-  }, [live])
-  const [readIds, setReadIds] = useState<Set<string>>(() => computeReadIds(lastSeenNouveautesAt))
+  // Cloche (28/12/2026) : le chiffre = ce qu'il y a à faire ; un simple point
+  // quand il y a seulement du nouveau. Chiffre mémorisé, puis relu.
+  const cloche = useCloche()
+  const [memo, setMemo] = useState(0)
+  useEffect(() => { setMemo(nombreMemorise()) }, [])
+  const aFaire = cloche.todos ? nombre(cloche) : memo
+  const duNouveau = cloche.feed.some(i => !i.read)
   const [userName] = useState(initialUserName ?? '')
   const [titleFromStore, setTitleFromStore] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -233,90 +212,17 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
     : pathname?.startsWith('/dashboard/investir') ? 'investor'
     : 'host'
 
-  // Cloche unifiée : l'état initial vient du serveur (props ci-dessus, calculé
-  // dans dashboard/layout.tsx), donc le badge est correct dès le premier
-  // rendu. Ce fetch ne fait que rafraîchir en arrière-plan au montage — utile
-  // quand le layout serveur n'a pas re-render depuis un moment (navigation
-  // client entre routes soeurs) — via le même endpoint/logique que le
-  // serveur, pour ne pas réintroduire le badge "fantôme" (notification
-  // expirée mais pas encore purgée) qu'un calcul dupliqué recréerait.
-  // Relu aussi au retour sur l'onglet et en changeant de page (au plus
-  // toutes les 5 min, plus de minuteur depuis le 18/11/2026), et au retour
-  // sur l'onglet (refonte 29/09/2026) : une nouvelle réservation, un contrat
-  // signé ou un paiement apparaît sans recharger la page.
-  const refreshCounts = useCallback(() => {
-    if (!userId) return
-    fetch('/api/notifications/unread-counts', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (!data) return
-        if (typeof data.chezNousUnread === 'number') setChezNousUnread(prev => { if (prev !== data.chezNousUnread) refreshNotificationFeed(); return data.chezNousUnread })
-        if (typeof data.appNotifUnread === 'number') setAppNotifUnread(prev => { if (prev !== data.appNotifUnread) refreshNotificationFeed(); return data.appNotifUnread })
-      })
-      .catch(err => console.warn('[Header notif counts]', err))
-  }, [userId])
-
-  // Dernière lecture des compteurs (le serveur les calcule au chargement)
-  const lastCountsAt = useRef(Date.now())
-  // Changement de page : compteurs relus si la dernière lecture date de plus
-  // de 5 minutes (le cadre n'est pas recalculé à la navigation)
+  // La cloche s'ouvre tout de suite : liste lue une fois la page affichée, puis
+  // au survol, au retour sur l'onglet et en changeant de page (au plus toutes
+  // les 5 minutes, jamais de minuteur).
   useEffect(() => {
     if (!userId) return
-    if (Date.now() - lastCountsAt.current < 300_000) return
-    lastCountsAt.current = Date.now()
-    refreshCounts()
-  }, [pathname, userId, refreshCounts])
-
-  useEffect(() => {
-    if (!userId) return
-    // Pas d'appel au montage (10/11/2026) : le serveur vient de calculer ces
-    // compteurs pour ce même affichage, le redemander doublait les lectures
-    // de chaque ouverture. Le minuteur et le retour sur l'onglet suffisent.
-    // Cloche instantanée : le fil est préchargé une fois la page affichée,
-    // seulement s'il y a du nouveau (20/11/2026 : avant, à chaque ouverture,
-    // même sans notification). Sinon : au survol, toucher ou focus de la cloche.
-    const warm = window.setTimeout(() => { if (unreadRef.current > 0) prefetchNotificationFeed() }, 2500)
-    // Plus de minuteur (18/11/2026, piste 3 de l'audit des appels : avant,
-    // chaque minute puis toutes les 5 min, onglet par onglet, même sans
-    // personne devant). Retour sur l'onglet : tout de suite, au plus une fois
-    // par minute ; changement de page : voir l'effet sur pathname plus bas.
-    const tick = () => {
-      if (document.visibilityState !== 'visible') return
-      if (Date.now() - lastCountsAt.current < 60_000) return
-      lastCountsAt.current = Date.now()
-      refreshCounts()
-    }
-    document.addEventListener('visibilitychange', tick)
-    window.addEventListener('notif-refresh-count', refreshCounts)
-    return () => {
-      window.clearTimeout(warm)
-      document.removeEventListener('visibilitychange', tick)
-      window.removeEventListener('notif-refresh-count', refreshCounts)
-    }
-  }, [userId, refreshCounts])
-
-  // Synchro reactive : si l'utilisateur marque ses alertes lues depuis la page
-  // notifications (ou via le panel cloche), le badge se met à jour SANS attendre
-  // un changement de pathname. Émis par NotificationsView via window.dispatchEvent.
-  useEffect(() => {
-    function onCountChange(e: Event) {
-      const detail = (e as CustomEvent<{ appNotifUnread?: number; chezNousUnread?: number }>).detail
-      if (typeof detail?.appNotifUnread === 'number') setAppNotifUnread(detail.appNotifUnread)
-      if (typeof detail?.chezNousUnread === 'number') setChezNousUnread(detail.chezNousUnread)
-    }
-    // Variation relative (une notification lue dans la cloche ou la page)
-    function onDelta(e: Event) {
-      const d = (e as CustomEvent<{ app?: number; qr?: number }>).detail
-      if (d?.app) setAppNotifUnread(n => Math.max(0, n + d.app!))
-      if (d?.qr) setChezNousUnread(n => Math.max(0, n + d.qr!))
-    }
-    window.addEventListener('notif-count-changed', onCountChange as EventListener)
-    window.addEventListener('notif-count-delta', onDelta as EventListener)
-    return () => {
-      window.removeEventListener('notif-count-changed', onCountChange as EventListener)
-      window.removeEventListener('notif-count-delta', onDelta as EventListener)
-    }
-  }, [])
+    const relire = () => { if (document.visibilityState === 'visible') chargerSiVieux() }
+    const t = window.setTimeout(relire, cloche.at ? 0 : 1500)
+    document.addEventListener('visibilitychange', relire)
+    return () => { window.clearTimeout(t); document.removeEventListener('visibilitychange', relire) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, userId])
 
   // Titre final : prop forcée > store (TitleSetter) > mapping pathname
   const title = titleOverrideProp ?? titleFromStore ?? resolveTitle(pathname ?? '')
@@ -334,22 +240,9 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
     return unsub
   }, [])
 
-  // Resync si la prop change (rare : nouveau profil chargé après mutation)
-  useEffect(() => {
-    setReadIds(computeReadIds(lastSeenNouveautesAt))
-  }, [lastSeenNouveautesAt])
-
-  // Seules les dernières nouveautés sont dans le fil : elles seules comptent (avant : les 30, badge « 9+ » pour un nouvel inscrit)
-  const unreadCount = changelogFor(hideFormationNews).slice(0, CHANGELOG_IN_FEED).filter(e => !readIds.has(e.id)).length
-
   const handleOpenNotif = useCallback(() => {
     setNotifOpen(o => !o)
     setDropdownOpen(false)
-  }, [])
-
-  // Nouveautés vues depuis le fil : l'action serveur enregistre déjà la date
-  const handleNewsSeen = useCallback(() => {
-    setReadIds(new Set(changelogFor(false).map(e => e.id)))
   }, [])
 
   // Close dropdown on outside click
@@ -425,8 +318,6 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
       <NotificationPanel
         open={notifOpen}
         onClose={() => setNotifOpen(false)}
-        totalUnread={unreadCount + chezNousUnread + appNotifUnread}
-        onNewsSeen={handleNewsSeen}
       />
 
       <SOSModal
@@ -492,25 +383,21 @@ export default function Header({ initialAdminMode = false, title: titleOverrideP
 
           {/* Notifications — cloche unifiée (Alertes app + Nouveautés produit + Forum Entre Hôtes) */}
           {(() => {
-            const totalUnread = unreadCount + chezNousUnread + appNotifUnread
             return (
               <button
                 style={styles.iconBtn}
                 className="dash-icon-btn"
-                aria-label={`Notifications${totalUnread > 0 ? `, ${totalUnread} non lue${totalUnread > 1 ? 's' : ''}` : ''}`}
+aria-label={`Notifications${aFaire > 0 ? `, ${aFaire} chose${aFaire > 1 ? 's' : ''} à faire` : duNouveau ? ', du nouveau' : ''}`}
                 onClick={handleOpenNotif}
-                onPointerEnter={prefetchNotificationFeed}
-                onTouchStart={prefetchNotificationFeed}
-                onFocus={prefetchNotificationFeed}
+                onPointerEnter={prefetchCloche}
+                onTouchStart={prefetchCloche}
+                onFocus={prefetchCloche}
                 data-notif-bell=""
                 aria-expanded={notifOpen}
               >
                 <Bell size={18} weight="regular" />
-                {totalUnread > 0 && (
-                  <span style={styles.notifBadge}>
-                    {totalUnread > 9 ? '9+' : totalUnread}
-                  </span>
-                )}
+                {aFaire > 0 ? <span style={styles.notifBadge}>{aFaire > 9 ? '9+' : aFaire}</span>
+                  : duNouveau ? <span style={{ position: 'absolute', top: 7, right: 7, width: 8, height: 8, borderRadius: 99, background: '#FFD56B', boxShadow: '0 0 0 1.5px var(--panel-bg)' }} /> : null}
               </button>
             )
           })()}

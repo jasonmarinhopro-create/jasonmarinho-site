@@ -6,7 +6,7 @@
 // (iOS 16.4 et plus) : on l'explique au lieu d'afficher un bouton qui échoue.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { DeviceMobile, CheckCircle, BellRinging, Export, PlusSquare } from '@phosphor-icons/react/dist/ssr'
+import { CheckCircle, BellRinging, Export, PlusSquare } from '@phosphor-icons/react/dist/ssr'
 import { pushDeviceState } from '@/lib/notifications/push-client'
 
 type State = 'loading' | 'noconfig' | 'unsupported' | 'ios-install' | 'ios-old' | 'denied' | 'off' | 'on'
@@ -70,15 +70,7 @@ export default function PushSettings({ devices, publicKey }: { devices: number; 
   }
 
   return (
-    <div id="telephone" data-state={state} style={s.card}>
-      <div style={s.head}>
-        <span style={s.icon}><DeviceMobile size={18} weight="fill" /></span>
-        <div style={{ minWidth: 0 }}>
-          <div style={s.title}>Sur ton téléphone</div>
-          <div style={s.sub}>Nouvelle réservation, contrat signé, paiement, check-in : prévenu même app fermée.</div>
-        </div>
-      </div>
-
+    <div data-state={state} style={s.card}>
       {state === 'loading' && <div style={s.text}>Vérification de cet appareil…</div>}
 
       {state === 'noconfig' && <div style={s.text}>Bientôt disponible.</div>}
@@ -127,11 +119,7 @@ export default function PushSettings({ devices, publicKey }: { devices: number; 
 }
 
 const s: Record<string, React.CSSProperties> = {
-  card: { display: 'flex', flexDirection: 'column', gap: 12, padding: '18px 20px', borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--accent-border)', scrollMarginTop: 90 },
-  head: { display: 'flex', gap: 12, alignItems: 'flex-start' },
-  icon: { width: 36, height: 36, borderRadius: 11, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-text)', background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' },
-  title: { fontFamily: 'var(--font-fraunces), serif', fontSize: 17, color: 'var(--text)' },
-  sub: { fontSize: 12.5, color: 'var(--text-2)', lineHeight: 1.5, marginTop: 2 },
+  card: { display: 'flex', flexDirection: 'column', gap: 10, padding: '10px 0 6px' },
   text: { fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55 },
   steps: { display: 'flex', flexDirection: 'column', gap: 7 },
   step: { display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: 'var(--text)', lineHeight: 1.45 },

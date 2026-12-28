@@ -11,6 +11,7 @@ import {
   fromAppNotification, fromForumNotification, fromChangelog, sortFeed, CHANGELOG_IN_FEED,
   type FeedItem, type ForumNotifRow,
 } from './present'
+import { TYPES_A_FAIRE } from './afaire'
 import type { AppNotification } from './types'
 
 export interface Feed {
@@ -43,6 +44,8 @@ export async function loadFeed(opts: { limit?: number; unreadOnly?: boolean } = 
 
     const now = Date.now()
     const app = ((appRes.data ?? []) as AppNotification[])
+      // Les choses à faire sont dans leur liste (afaire.ts), jamais deux fois
+      .filter(n => !TYPES_A_FAIRE.has(n.type))
       .filter(n => !n.expires_at || new Date(n.expires_at).getTime() > now)
       .map(fromAppNotification)
 

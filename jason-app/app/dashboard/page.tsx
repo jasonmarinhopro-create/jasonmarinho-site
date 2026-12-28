@@ -10,15 +10,14 @@ import { createClient } from '@/lib/supabase/server'
 import { loadHostMenageSlots, buildHostMenageSlots, menageKey } from '@/lib/menage/host-slots'
 import { loadHomeState } from '@/lib/home/home-state'
 import { loadMessagesData } from '@/lib/messages/load'
-import { ligneAccueil, messagesDus } from '@/lib/messages/rappels'
-import { contractTodos } from '@/lib/contracts/todo'
+import { chargerAFaireHote } from '@/lib/notifications/afaire-load'
 import ReviewPrompt from './ReviewPrompt'
 import RevisionCard from '@/components/formations/RevisionCard'
 import { buildRevenueLines, totaux as finTotaux, buildOccupation, occupationMensuelle, canalOf as financeCanal, normName } from '@/lib/finances/engine'
 import FindGuests from './FindGuests'
 import type { VoyageurOption } from './logements/[id]/QuickSejourModal'
 import { weekRows, weekDays, levelFor, barHeights, nextIncome, type StayCanal } from '@/lib/home/host-hub'
-import { HostHub, NewHostHub, type HubFormation, type HubTodo, type HubMonth } from './HostHub'
+import { HostHub, NewHostHub, type HubFormation, type HubMonth } from './HostHub'
 import OnboardingTour from './OnboardingTour'
 import { icalReservationsForDisplay } from '@/lib/ical/display'
 import { getActiveProperty } from '@/lib/queries/active-property'
@@ -35,8 +34,6 @@ function getGreeting() {
   return h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour'
 }
 
-type TodayItem = { key: string; label: string; sub?: string | null; done?: boolean }
-type TodayAction = { key: 'signer' | 'loyer' | 'caution' | 'declarations'; count: number; href: string; names: string[] }
 
 // Canal d'un séjour saisi pour la semaine en lignes (même lecture que Mes finances)
 function canalOf(p: string | null | undefined): StayCanal {
@@ -94,7 +91,6 @@ export default async function DashboardPage() {
   // 2 h du matin, l'accueil affichait encore les arrivées de la veille).
   const today    = parisToday()
   const in7      = addDays(today, 7)
-  const in14     = addDays(today, 14)
   const monthPfx = monthPrefix(today, 0)
   const prevMPfx = monthPrefix(today, -1)
   const yearPfx  = today.slice(0, 4)
@@ -125,20 +121,18 @@ export default async function DashboardPage() {
   const noms = active.allProperties.map(p => p.nom)
   const slotIn = (m: { logementId: string | null; logementName: string }) => !scope || eventIsFor({ title: m.logementName, logement_id: m.logementId }, scope, noms)
 
-  // Messages aux voyageurs pas encore envoyés (ligne « À faire »)
   const messagesPromise = userId ? loadMessagesData(supabase, userId, today, scope).catch(() => null) : Promise.resolve(null)
-  const menageTodayPromise = home
-    ? Promise.resolve([
-        buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, today),
-        { data: home.menage_completions },
-        { data: home.menage_events.filter(e => /\[fait\]/i.test(e.description ?? '')).map(e => ({ title: e.title })) },
-      ] as const)
+  // « À faire » : la même liste que la cloche (lib/notifications/afaire.ts)
+  const aFairePromise = userId ? chargerAFaireHote(supabase, userId, { scope, messages: messagesPromise }).catch(err => { console.error('[Dashboard] à faire', err); return [] }) : Promise.resolve([])
+
+  // Ménages déjà faits aujourd'hui (coche de « Ma semaine »)
+  const faitsPromise = home
+    ? Promise.resolve([{ data: home.menage_completions }, { data: home.menage_events.filter(e => /\[fait\]/i.test(e.description ?? '')).map(e => ({ title: e.title })) }] as const)
     : userId
     ? Promise.all([
-        loadHostMenageSlots(supabase, userId, today, today),
         supabase.from('menage_completions').select('logement_nom, date').eq('host_user_id', userId).eq('date', today),
         supabase.from('calendar_events').select('title').eq('user_id', userId).eq('category', 'menage').eq('date', today).ilike('description', '%[FAIT]%'),
-      ]).catch(err => { console.error('[Dashboard] ménages du jour', err); return null })
+      ]).catch(() => null)
     : Promise.resolve(null)
 
   const geresPromise = Promise.resolve(supabase.from('logements').select('id, nom').eq('user_id', userId).eq('gere_conciergerie', true))
@@ -158,7 +152,6 @@ export default async function DashboardPage() {
     ok({ data: home.sejours }),
     ok({ data: home.profile_extra }),
     ok({ data: home.ical_events.filter(e => e.start_date >= `${yearPfx}-01-01`) }),
-    ok({ data: home.declarations }),
     ok({ data: home.ical_feeds }),
   ] as PromiseSettledResult<unknown>[] : await Promise.allSettled([
     supabase
@@ -247,15 +240,6 @@ export default async function DashboardPage() {
       .eq('user_id', userId)
       .gte('start_date', `${yearPfx}-01-01`)
       .order('start_date'),
-    // Déclarations voyageurs obligatoires (SIBA, fiche police…) en attente,
-    // créées automatiquement à la signature des contrats.
-    supabase
-      .from('guest_declarations')
-      .select('id, voyageur_id, voyageur_nom, voyageur_nationalite, logement_nom, logement_pays, date_arrivee, deadline_at')
-      .eq('user_id', userId)
-      .eq('statut', 'a_faire')
-      .order('deadline_at')
-      .limit(20),
     // Flux iCal : nommer les réservations importées (logement, plateforme)
     // et, par leur nombre, l'étape « calendrier connecté » de la checklist.
     supabase.from('ical_feeds').select('id, url, name').eq('user_id', userId),
@@ -302,24 +286,13 @@ export default async function DashboardPage() {
     ical_token: string | null
   } | null }>(12, { data: null })
   const { data: icalEventsRaw } = pick<{ data: Array<{ id: string; feed_id: string; title: string; start_date: string; end_date: string | null; description: string | null }> | null }>(13, { data: [] })
-  const { data: declarationsAll } = pick<{ data: Array<{
-    id: string
-    voyageur_id: string | null
-    voyageur_nom: string
-    voyageur_nationalite: string | null
-    logement_nom: string | null
-    logement_pays: string
-    date_arrivee: string
-    deadline_at: string
-  }> | null }>(14, { data: [] })
-  const { data: icalFeedsRaw }   = pick<{ data: Array<{ id: string; url: string | null; name: string | null }> | null }>(15, { data: [] })
+  const { data: icalFeedsRaw }   = pick<{ data: Array<{ id: string; url: string | null; name: string | null }> | null }>(14, { data: [] })
 
-  // Le logement choisi filtre contrats, revenus, déclarations ; les séjours et
+  // Le logement choisi filtre contrats et revenus ; les séjours et
   // réservations importées le sont plus bas, une fois la liste unifiée faite.
   const mineC = (c: { logement_id?: string | null; logement_nom: string | null }) => inScope(scope, { logement_id: c.logement_id, nom: c.logement_nom })
   const contracts = (contractsAll ?? []).filter(mineC)
   const entriesYearAll = (entriesAll ?? []).filter(mineC)
-  const pendingDeclarations = (declarationsAll ?? []).filter(d => inScope(scope, { nom: d.logement_nom }))
 
   // Valeurs déduites des lectures fusionnées (mêmes règles qu'avant)
   const logCount = (logementsAll ?? []).length
@@ -581,40 +554,9 @@ export default async function DashboardPage() {
   // pas de colonnes de zéros (« Aucune arrivée », « 0 € », « Calendrier serein »).
   const isNewHost = !hasLogement && allOccupations.length === 0
   timer.mark('requêtes')
-  const menageToday = await menageTodayPromise
-  timer.mark('ménages du jour')
-  const mess = await messagesPromise
-  const messTodo = mess?.tablesReady ? ligneAccueil(messagesDus(mess, today), mess.textes, today) : null
-  timer.mark('messages')
+  const todos = await aFairePromise
+  timer.mark('à faire')
   timer.done()
-  const todayMenageItems: TodayItem[] | null = menageToday
-    ? (() => {
-        const [slots, { data: comps }, { data: doneEv }] = menageToday
-        const doneKeys = new Set((comps ?? []).map(c => menageKey(c.date, c.logement_nom)))
-        return slots.filter(slotIn).map(sl => {
-          const done = doneKeys.has(menageKey(sl.date, sl.logementName))
-            || (doneEv ?? []).some(e => eventIsFor(e, { id: sl.logementId, nom: sl.logementName }, noms))
-          return { key: sl.id, label: sl.logementName, sub: `${sl.startTime}${sl.sameDay ? ' · arrivée le jour même' : ''}`, done }
-        })
-      })()
-    : null
-
-  const cTodos = contractTodos(allC.map(c => ({ ...c, date_arrivee: c.date_arrivee ?? null, date_depart: c.date_depart ?? null })), today)
-  // Tous les logements affichés : le nom du logement suit celui du voyageur
-  const chez = (nom: string | null | undefined) => (multi && !scope && nom ? ` (${nom})` : '')
-  const guest = (c: { locataire_prenom?: string | null; locataire_nom?: string | null; logement_nom?: string | null }) =>
-    ([c.locataire_prenom, c.locataire_nom].filter(Boolean).join(' ') || 'Locataire') + chez(c.logement_nom)
-  const todayActions: TodayAction[] = [
-    // À signer : seulement si l'arrivée approche (14 jours), sinon ce n'est pas « aujourd'hui »
-    { key: 'signer', href: '/dashboard/contrats', ...(() => {
-      const l = cTodos.aSigner.filter(c => !c.date_arrivee || c.date_arrivee <= in14)
-      return { count: l.length, names: l.map(guest) }
-    })() },
-    { key: 'loyer', href: '/dashboard/contrats', count: cTodos.loyerEnAttente.length, names: cTodos.loyerEnAttente.map(guest) },
-    { key: 'caution', href: '/dashboard/contrats', count: cTodos.cautionALiberer.length + cTodos.cautionExpiree.length, names: [...cTodos.cautionALiberer, ...cTodos.cautionExpiree].map(guest) },
-    { key: 'declarations', href: '/dashboard/voyageurs/declarations', count: (pendingDeclarations ?? []).length, names: pendingDeclarations.map(d => d.voyageur_nom + chez(d.logement_nom)) },
-  ]
-
   const inboxData = {
     inbox_airbnb_url:  platformLinksRaw?.inbox_airbnb_url  ?? null,
     inbox_booking_url: platformLinksRaw?.inbox_booking_url ?? null,
@@ -675,34 +617,15 @@ export default async function DashboardPage() {
     return <>Aucune arrivée prévue pour l&apos;instant</>
   })()
 
-  // À faire : seulement ce qui attend vraiment (contrats, loyers, cautions,
-  // déclarations, ménages du jour pas encore faits). Vide = la carte disparaît.
-  const TODO_TXT: Record<string, { label: string; cta: string }> = {
-    signer: { label: 'Contrat à faire signer', cta: 'Envoyer' },
-    loyer: { label: 'Loyer en attente', cta: 'Relancer' },
-    caution: { label: 'Caution à libérer', cta: 'Libérer' },
-    declarations: { label: 'Déclaration voyageur à faire', cta: 'Remplir' },
-  }
-  const allTodos: HubTodo[] = [
-    ...(messTodo ? [{ key: 'message', label: messTodo.label, sub: messTodo.sub, href: '/dashboard/gabarits', cta: 'Envoyer', urgent: true }] : []),
-    ...todayActions.filter(a => a.count > 0).map(a => ({
-      key: a.key, label: a.count > 1 ? `${TODO_TXT[a.key].label} (${a.count})` : TODO_TXT[a.key].label,
-      sub: a.names.slice(0, 2).join(', ') + (a.names.length > 2 ? ` et ${a.names.length - 2} autre${pl(a.names.length - 2)}` : ''),
-      href: a.href, cta: TODO_TXT[a.key].cta, urgent: a.key === 'signer' || a.key === 'declarations',
-    })),
-    ...(todayMenageItems ?? []).filter(m => !m.done).map(m => ({
-      key: `menage:${m.key}`, label: `Ménage aujourd'hui : ${m.label}`, sub: m.sub ? `à ${String(m.sub).replace(':', ' h ')}` : 'à planifier',
-      href: '/dashboard/calendrier/menage', cta: 'Voir',
-    })),
-  ]
-  const todos = allTodos.slice(0, 3)
-
   // Semaine en lignes : séjours de toutes les sources + ménages calculés
   const in6 = addDays(today, 6)
   const weekMenageSlots = (home
     ? buildHostMenageSlots({ contracts: home.contracts, sejours: home.sejours, logements: home.logements, icalFeeds: home.ical_feeds, icalEvents: home.ical_events, manualEvents: home.menage_events }, today, in6)
     : await loadHostMenageSlots(supabase, userId, today, in6).catch(() => [])).filter(slotIn)
-  const doneToday = new Set((todayMenageItems ?? []).filter(m => m.done).map(m => m.label.trim().toLowerCase()))
+  const faits = await faitsPromise
+  const faitsCles = new Set((faits?.[0].data ?? []).map(c => menageKey(c.date, c.logement_nom)))
+  const menageFait = (m: (typeof weekMenageSlots)[number]) => m.date === today && (faitsCles.has(menageKey(m.date, m.logementName))
+    || (faits?.[1].data ?? []).some(e => eventIsFor(e, { id: m.logementId, nom: m.logementName }, noms)))
   const hubStays = occupations.map(o => ({ id: o.id, logement: o.logement_nom, arrivee: o.date_arrivee, depart: o.date_depart, label: o.label, canal: o.canal }))
   // Voyageurs connus, pour ajouter une réservation depuis la semaine
   const { data: voyageursRaw } = await supabase.from('voyageurs').select('id, prenom, nom, email, telephone').eq('user_id', userId).order('prenom')
@@ -710,7 +633,7 @@ export default async function DashboardPage() {
   const week = weekRows(
     hubStays,
     scope ? [scope.nom] : (logementsAll ?? []).map(l => l.nom ?? '').filter(Boolean),
-    weekMenageSlots.map(m => ({ date: m.date, logement: m.logementName, time: m.startTime ?? '', done: m.date === today && doneToday.has(m.logementName.trim().toLowerCase()) })),
+    weekMenageSlots.map(m => ({ date: m.date, logement: m.logementName, time: m.startTime ?? '', done: menageFait(m) })),
     today,
   )
   const weekEmpty = week.rows.every(r => r.bars.length === 0 && r.menages.length === 0)
@@ -759,7 +682,7 @@ export default async function DashboardPage() {
         scopeNom={scope?.nom ?? null} scopeChip={<LogementChip onGreen />}
         noCalendar={!!scope && feedsInScope(scope, logementsAll ?? [], icalFeedsRaw ?? []).length === 0}
         objectif={objectifPct !== null ? { pct: objectifPct, year: yearPfx } : null}
-        todos={todos} todosMore={allTodos.length - todos.length}
+        todos={todos}
         formation={formation} level={level} suggestions={suggestions}
         days={days7} rows={week.rows} hiddenRows={week.hidden} today={today} weekEmpty={weekEmpty}
         revision={<Suspense fallback={<p style={{ fontSize: 13, color: 'var(--text-3)', margin: '12px 0 0' }}>Chargement…</p>}>
