@@ -1,6 +1,6 @@
 import { requireAdmin } from '@/lib/admin/require-admin'
 import { adressesPhotos, offreActuelle, toutes, urlCommande } from '@/lib/refonte/serveur'
-import { lireBrouillon, lirePhotos, type Reponses } from '@/lib/refonte/regles'
+import { lireBrouillon, lirePhotos, A_CREER, type Reponses } from '@/lib/refonte/regles'
 import RefontesView, { type Detail, type Ligne } from './RefontesView'
 
 export const metadata = { title: 'Refontes d’annonces, Admin' }
@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   let detail: Detail | null = null
   if (r) {
     const photos = lirePhotos(r.photos), l = lireBrouillon(r.brouillon, photos.length)
-    detail = { id: r.id, numero: r.numero, statut: r.statut, prenom: r.client.prenom, email: r.client.email, annonce: r.lien, page: urlCommande(r.jeton), prix: r.prix_cents, reponses: r.reponses as Reponses | null, photos, urls: await adressesPhotos(r), brouillon: l?.b ?? null, coches: (r.coches ?? {}) as Record<string, boolean>, mot: r.mot ?? '', point: r.point, point_at: r.point_at, livre_at: r.livre_at, feu_vert_at: r.feu_vert_at, en_ligne_at: r.en_ligne_at, retractation_at: r.retractation_at }
+    detail = { id: r.id, numero: r.numero, statut: r.statut, prenom: r.client.prenom, email: r.client.email, annonce: r.lien === A_CREER ? '' : r.lien, page: urlCommande(r.jeton), prix: r.prix_cents, reponses: r.reponses as Reponses | null, photos, urls: await adressesPhotos(r), brouillon: l?.b ?? null, coches: (r.coches ?? {}) as Record<string, boolean>, mot: r.mot ?? '', point: r.point, point_at: r.point_at, livre_at: r.livre_at, feu_vert_at: r.feu_vert_at, en_ligne_at: r.en_ligne_at, retractation_at: r.retractation_at }
   }
   return <RefontesView offre={offre} lignes={lignes} depuisAnalyse={(liste ?? []).filter(x => x.source === 'analyse' && x.statut !== 'remboursee').length} detail={detail} aujourdhui={new Date().toISOString()} key={detail?.id ?? 'vide'} />
 }

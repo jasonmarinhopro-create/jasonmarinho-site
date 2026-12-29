@@ -28,6 +28,11 @@ const ARTICLES = [
   'profil-hote-airbnb-bio-photo-confiance',
   'reservation-instantanee-airbnb-activer-desactiver-2026',
   'recherches-voyageurs-airbnb-tendances-emergentes-2026',
+  'refaire-annonce-airbnb-7-etapes',
+  'annonce-airbnb-sans-reservation-7-causes',
+  'regles-maison-airbnb-2027-corriger-avant-mars',
+  'titre-annonce-airbnb-optimiser-clics-visibilite',
+  'annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort',
 ]
 const FORMATIONS = ['optimiser-annonce-airbnb', 'photographie-lcd-smartphone', 'audit-annonce', 'annonce-360', 'ecrire-avis-repondre-voyageurs']
 
@@ -36,6 +41,7 @@ const carte = `<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:cent
       <div style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#FFD56B;margin-bottom:8px">Outil gratuit, sans compte</div>
       <div style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:clamp(21px,3vw,26px);line-height:1.2;margin:0 0 8px">Et ton annonce, elle vaut combien sur 100 ?</div>
       <p style="margin:0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.72)">Colle le lien de ton annonce Airbnb : titre, description, photos, équipements et avis sont passés au crible, et tu repars avec ce qu'il faut corriger en premier.</p>
+      <p style="margin:10px 0 0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.72)">Pas le temps de corriger ? <a href="/services/refonte-annonce-airbnb" style="color:#FFD56B;font-weight:500;text-decoration:underline">Je refais ton annonce et je la mets en ligne à ta place</a>.</p>
     </div>
     <a href="${URL_OUTIL}" style="flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:#FFD56B;color:#003329;font-weight:600;font-size:15px;text-decoration:none">Analyser mon annonce <i class="ph-bold ph-arrow-right"></i></a>
   </div>`

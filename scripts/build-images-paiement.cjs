@@ -9,7 +9,8 @@ const img = f => `<img src="data:image/${f.endsWith('webp') ? 'webp' : 'jpeg'};b
 const tick = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFD56B"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#003329" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const PRO = ['Toutes les demandes de ta zone', 'Aucune commission', 'Ton téléphone et ton site visibles']
 const IMAGES = {
-  'refonte/paiement': { a: ['refonte/sdb.webp', 'Avant', 'SUPERBE T2 !!!'], b: ['refonte/salon.webp', 'Après', 'T2 calme à 8 min à pied du Capitole, pour deux'], l: ['Titre, textes et photos revus', 'Version anglaise comprise', '14 jours pour changer d’avis'] },
+  'refonte/paiement': { a: ['refonte/sdb.webp', 'Avant', 'SUPERBE T2 !!!'], b: ['refonte/salon.webp', 'Après', 'T2 calme à 8 min à pied du Capitole, pour deux'], l: ['Titre, textes et photos revus', 'Mise en ligne à ta place', '14 jours pour changer d’avis'] },
+  'refonte/paiement-creation': { a: ['exemple-fiches/photo-chambre-3.jpg', 'Tes photos', 'Triées'], b: ['refonte/salon.webp', 'Ton annonce', 'T2 calme à 8 min à pied du Capitole, pour deux'], l: ['Titre, textes et photos prêts', 'Mise en ligne à ta place', '14 jours pour changer d’avis'] },
   'paiement/hote': { a: ['exemple-fiches/photo-chambre-3.jpg', 'Caution', 'Empreinte'], b: ['exemple-fiches/photo-salon-3.jpg', 'Réservation en direct', 'Contrat signé,<br>loyer payé en ligne'], l: ['Contrats et paiements en ligne', 'Toutes les formations', 'Résiliable à tout moment'] },
   'paiement/photographe': { a: ['exemple-fiches/photo-cuisine-2.jpg', 'Demande', 'Photos T3'], b: ['exemple-fiches/photo-interieur-1.jpg', 'Ta fiche', 'Photographe à Lyon,<br>contact direct'], l: PRO },
   'paiement/menage': { a: ['exemple-fiches/photo-chambre-4.jpg', 'Demande', 'Ménage T2'], b: ['exemple-fiches/menage-1.jpg', 'Ta fiche', 'Ménage à Bordeaux,<br>contact direct'], l: PRO },

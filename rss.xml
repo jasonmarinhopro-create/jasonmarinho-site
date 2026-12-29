@@ -6,7 +6,31 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Mon annonce Airbnb n&apos;a pas de réservation : 7 causes à vérifier dans l&apos;ordre</title>
+      <link>https://guidhote.fr/blog/annonce-airbnb-sans-reservation-7-causes</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/annonce-airbnb-sans-reservation-7-causes</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Pas de réservation sur Airbnb ? Trouve d&apos;abord si on te voit sans cliquer ou si on ne te voit pas. 7 causes à vérifier dans l&apos;ordre, et quoi corriger.</description>
+      <category>Visibilité</category>
+    </item>
+    <item>
+      <title>Refaire son annonce Airbnb : la méthode en 7 étapes, dans le bon ordre</title>
+      <link>https://guidhote.fr/blog/refaire-annonce-airbnb-7-etapes</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/refaire-annonce-airbnb-7-etapes</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Refaire ton annonce Airbnb sans repartir de zéro : photos, titre, description, équipements, règles. 7 étapes dans le bon ordre, avec des exemples.</description>
+      <category>Visibilité</category>
+    </item>
+    <item>
+      <title>Règles de la maison Airbnb : ce que tu dois corriger avant mars 2027</title>
+      <link>https://guidhote.fr/blog/regles-maison-airbnb-2027-corriger-avant-mars</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/regles-maison-airbnb-2027-corriger-avant-mars</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Vaisselle, draps, poubelles, amendes : depuis le 20 novembre 2026, Airbnb contrôle les règles de la maison. Ce qui passe, et comment réécrire le reste.</description>
+      <category>Réglementation</category>
+    </item>
     <item>
       <title>Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</title>
       <link>https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</link>
@@ -382,30 +406,6 @@
       <pubDate>Mon, 21 Sep 2026 08:00:00 GMT</pubDate>
       <description>Occupation, prix moyen, RevPAR, canaux, avis, coût d&apos;acquisition, marge : les 7 chiffres à relever chaque mois pour piloter ta location courte durée.</description>
       <category>Revenus</category>
-    </item>
-    <item>
-      <title>Early check-in en LCD : 6 solutions pour accueillir un voyageur avant l&apos;heure sans épuiser ton équipe ménage</title>
-      <link>https://guidhote.fr/blog/early-check-in-lcd-6-solutions-accueillir-voyageur-avant-heure</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/early-check-in-lcd-6-solutions-accueillir-voyageur-avant-heure</guid>
-      <pubDate>Fri, 18 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Un voyageur arrive à 11 h pour un check-in à 15 h ? 6 solutions pour gérer l&apos;arrivée anticipée sans casser ton turnover ni ton avis.</description>
-      <category>Expérience</category>
-    </item>
-    <item>
-      <title>Répondre à un avis 5 étoiles Airbnb : 6 techniques pour transformer chaque commentaire en levier de réservation</title>
-      <link>https://guidhote.fr/blog/repondre-avis-5-etoiles-airbnb-transformer-reservations</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/repondre-avis-5-etoiles-airbnb-transformer-reservations</guid>
-      <pubDate>Wed, 16 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Répondre à tes avis positifs Airbnb : 6 techniques pour transformer chaque commentaire 5 étoiles en argument pour les prochains voyageurs.</description>
-      <category>Visibilité</category>
-    </item>
-    <item>
-      <title>Cheminée et poêle à bois en LCD : 7 règles pour laisser tes voyageurs profiter du feu en sécurité et en règle</title>
-      <link>https://guidhote.fr/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque</guid>
-      <pubDate>Mon, 14 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Ramonage, assurance, bois sec, règlement voyageur : 7 règles concrètes pour autoriser cheminée ou poêle à bois en LCD sans risque cet hiver.</description>
-      <category>Réglementation</category>
     </item>
   </channel>
 </rss>

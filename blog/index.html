@@ -445,13 +445,13 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 
     <!-- Filtres catégories -->
     <div class="blog-cats" role="navigation" aria-label="Catégories d'articles">
-      <a href="/blog" class="blog-cat active" data-filter="all" onclick="return filterCat(event,this,'all')"><i class="ph-bold ph-squares-four"></i> Tous <span class="blog-cat-count">243</span></a>
+      <a href="/blog" class="blog-cat active" data-filter="all" onclick="return filterCat(event,this,'all')"><i class="ph-bold ph-squares-four"></i> Tous <span class="blog-cat-count">246</span></a>
       <a href="/blog/categorie/revenus" class="blog-cat" data-filter="revenus" onclick="return filterCat(event,this,'revenus')"><i class="ph-bold ph-trend-up"></i> Revenus <span class="blog-cat-count">50</span></a>
-      <a href="/blog/categorie/visibilite" class="blog-cat" data-filter="visibilite" onclick="return filterCat(event,this,'visibilite')"><i class="ph-bold ph-eye"></i> Visibilité <span class="blog-cat-count">39</span></a>
+      <a href="/blog/categorie/visibilite" class="blog-cat" data-filter="visibilite" onclick="return filterCat(event,this,'visibilite')"><i class="ph-bold ph-eye"></i> Visibilité <span class="blog-cat-count">41</span></a>
       <a href="/blog/categorie/experience" class="blog-cat" data-filter="experience" onclick="return filterCat(event,this,'experience')"><i class="ph-bold ph-star"></i> Expérience <span class="blog-cat-count">66</span></a>
       <a href="/blog/categorie/ressources" class="blog-cat" data-filter="ressources" onclick="return filterCat(event,this,'ressources')"><i class="ph-bold ph-books"></i> Ressources <span class="blog-cat-count">25</span></a>
       <a href="/blog/categorie/automatisation" class="blog-cat" data-filter="automatisation" onclick="return filterCat(event,this,'automatisation')"><i class="ph-bold ph-lightning"></i> Automatisation <span class="blog-cat-count">17</span></a>
-      <a href="/blog/categorie/reglementation" class="blog-cat" data-filter="reglementation" onclick="return filterCat(event,this,'reglementation')"><i class="ph-bold ph-scales"></i> Réglementation <span class="blog-cat-count">17</span></a>
+      <a href="/blog/categorie/reglementation" class="blog-cat" data-filter="reglementation" onclick="return filterCat(event,this,'reglementation')"><i class="ph-bold ph-scales"></i> Réglementation <span class="blog-cat-count">18</span></a>
       <a href="/blog/categorie/conciergerie" class="blog-cat" data-filter="conciergerie" onclick="return filterCat(event,this,'conciergerie')"><i class="ph-bold ph-key"></i> Conciergerie <span class="blog-cat-count">14</span></a>
       <a href="/blog/categorie/fiscalite" class="blog-cat" data-filter="fiscalite" onclick="return filterCat(event,this,'fiscalite')"><i class="ph-bold ph-receipt"></i> Fiscalité <span class="blog-cat-count">14</span></a>
       <a href="/blog/categorie/driing" class="blog-cat" data-filter="driing" onclick="return filterCat(event,this,'driing')"><i class="ph-bold ph-waves"></i> Driing <span class="blog-cat-count">1</span></a>
@@ -488,13 +488,52 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <!-- Titre grille -->
     <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:28px">
       <h2 id="articles-heading" style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(20px,2.2vw,26px);font-weight:400;color:var(--td);letter-spacing:-.2px">Tous les articles</h2>
-      <span id="articles-count" style="color:var(--tl);font-size:14px;font-weight:300">243 ressources gratuites</span>
+      <span id="articles-count" style="color:var(--tl);font-size:14px;font-weight:300">246 ressources gratuites</span>
     </div>
 
     <!-- Grille articles -->
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px" class="blog-grid" id="articles-grid">
 
 <!-- BLOG:CARDS:START -->
+      <article data-cat="visibilite" class="blog-card rv">
+        <div class="bc-bar" style="background:var(--g)"></div>
+        <div class="bc-body">
+          <div class="bc-cat" style="color:var(--g)"><span style="background:var(--g)"></span>Visibilité</div>
+          <h2 class="bc-title">Mon annonce Airbnb n'a pas de réservation : 7 causes à vérifier dans l'ordre</h2>
+          <p class="bc-desc">Pas de réservation sur Airbnb ? Trouve d'abord si on te voit sans cliquer ou si on ne te voit pas. 7 causes à vérifier dans l'ordre, et quoi corriger.</p>
+          <div class="bc-foot">
+            <span class="bc-time">7 min de lecture</span>
+            <a href="/blog/annonce-airbnb-sans-reservation-7-causes" class="bc-lk">Lire <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article data-cat="visibilite" class="blog-card rv">
+        <div class="bc-bar" style="background:var(--g)"></div>
+        <div class="bc-body">
+          <div class="bc-cat" style="color:var(--g)"><span style="background:var(--g)"></span>Visibilité</div>
+          <h2 class="bc-title">Refaire son annonce Airbnb : la méthode en 7 étapes, dans le bon ordre</h2>
+          <p class="bc-desc">Refaire ton annonce Airbnb sans repartir de zéro : photos, titre, description, équipements, règles. 7 étapes dans le bon ordre, avec des exemples.</p>
+          <div class="bc-foot">
+            <span class="bc-time">7 min de lecture</span>
+            <a href="/blog/refaire-annonce-airbnb-7-etapes" class="bc-lk">Lire <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article data-cat="reglementation" class="blog-card rv">
+        <div class="bc-bar" style="background:#DC2626"></div>
+        <div class="bc-body">
+          <div class="bc-cat" style="color:#991B1B"><span style="background:#DC2626"></span>Réglementation</div>
+          <h2 class="bc-title">Règles de la maison Airbnb : ce que tu dois corriger avant mars 2027</h2>
+          <p class="bc-desc">Vaisselle, draps, poubelles, amendes : depuis le 20 novembre 2026, Airbnb contrôle les règles de la maison. Ce qui passe, et comment réécrire le reste.</p>
+          <div class="bc-foot">
+            <span class="bc-time">6 min de lecture</span>
+            <a href="/blog/regles-maison-airbnb-2027-corriger-avant-mars" class="bc-lk">Lire <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
       <article data-cat="experience" class="blog-card rv">
         <div class="bc-bar" style="background:#D97706"></div>
         <div class="bc-body">

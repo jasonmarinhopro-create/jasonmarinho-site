@@ -3,26 +3,26 @@ import { useState } from 'react'
 import { euros } from '@/lib/refonte/regles'
 import { commander } from '../actions'
 
-export default function Commander(p: { prix: number; restantes: number | null; places: number; lien: string; source: string; annule: boolean }) {
+export default function Commander(p: { creation: boolean; prix: number; restantes: number | null; places: number; lien: string; source: string; annule: boolean }) {
   const [x, setX] = useState({ lien: p.lien, prenom: '', email: '' })
   const [accord, setAccord] = useState(false), [prix, setPrix] = useState(p.prix)
   const [erreur, setErreur] = useState(''), [envoi, setEnvoi] = useState(false)
   const champ = (k: keyof typeof x) => ({ id: k, value: x[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setX({ ...x, [k]: e.target.value }) })
   async function payer(e: React.FormEvent) {
     e.preventDefault(); setErreur(''); setEnvoi(true)
-    const r = await commander({ ...x, accord, prix, source: p.source }).catch(() => ({ error: 'Vérifie ta connexion et réessaie.' }))
+    const r = await commander({ ...x, creation: p.creation, accord, prix, source: p.source }).catch(() => ({ error: 'Vérifie ta connexion et réessaie.' }))
     if ('url' in r) { window.location.href = r.url; return }
     if ('prix' in r && typeof r.prix === 'number') setPrix(r.prix)
     setErreur(r.error); setEnvoi(false)
   }
   return (
     <>
-      <div><h1>Refaire <em>mon annonce</em></h1></div>
+      <div><h1>{p.creation ? 'Créer' : 'Refaire'} <em>mon annonce</em></h1></div>
       {p.annule && <p className="rf-c rf-t">Le paiement est annulé, rien n’a été débité.</p>}
       <form className="rf-c" onSubmit={payer} noValidate>
         <div className="rf-px"><b>{euros(prix)}</b><span className="rf-t">une seule fois, pour une annonce</span></div>
         {p.restantes !== null && prix === p.prix && <p className="rf-s">{p.restantes} place{p.restantes > 1 ? 's' : ''} sur {p.places} encore à ce prix</p>}
-        <div><label htmlFor="lien">Le lien de ton annonce Airbnb</label><input type="url" inputMode="url" placeholder="https://www.airbnb.fr/rooms/…" {...champ('lien')} style={{ marginTop: 6 }} /></div>
+        {p.creation ? <p className="rf-s">Tu as déjà une annonce sur Airbnb ? <a href="/refonte/commander">Choisis plutôt la refonte</a>, au même prix.</p> : <div><label htmlFor="lien">Le lien de ton annonce Airbnb</label><input type="url" inputMode="url" placeholder="https://www.airbnb.fr/rooms/…" {...champ('lien')} style={{ marginTop: 6 }} /><p className="rf-s" style={{ marginTop: 6 }}>Pas encore d’annonce ? <a href="/refonte/commander?quoi=creation">Je la crée avec toi</a>, au même prix.</p></div>}
         <div className="rf-2">
           <div><label htmlFor="prenom">Ton prénom</label><input type="text" autoComplete="given-name" {...champ('prenom')} style={{ marginTop: 6 }} /></div>
           <div><label htmlFor="email">Ton e-mail</label><input type="email" autoComplete="email" {...champ('email')} style={{ marginTop: 6 }} /></div>

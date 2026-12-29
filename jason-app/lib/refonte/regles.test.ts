@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { blocages, CHANGEMENTS, euros, feries, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lireReponses, notes, offre, peutRenoncer, type Brouillon, type Reponses } from './regles'
+import { blocages, CHANGEMENTS, equipementsOublies, euros, feries, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lireReponses, notes, offre, peutRenoncer, type Brouillon, type Reponses } from './regles'
 import { EQUIPEMENTS } from './bareme'
 
 const brutes = {
@@ -11,7 +11,7 @@ const brutes = {
 const photos = [{ chemin: 'a', l: 900, h: 1200 }, { chemin: 'b', l: 1600, h: 1200 }, { chemin: 'c', l: 1600, h: 1200 }, { chemin: 'd', l: 1600, h: 1200 }]
 const brouillon: Brouillon = {
   titres: ['T2 calme à 8 min à pied du Capitole, pour deux', 'b', 'c', 'd', 'e'], description: 'Un T2 calme pour un couple, à 8 minutes à pied du centre.\n\nLa cuisine a un four, la chambre un lit de 160.\n\nArrivée autonome. '.repeat(4),
-  anglais: { titre: 'Quiet flat', texte: 'Quiet flat for two.' },
+  pourquoi: { titre: 'a', description: 'b', couverture: 'c' }, regles: [{ avant: 'Faites la vaisselle.', apres: 'Laissez la vaisselle dans l’évier.' }],
   photos: [3, 2, 1, 4].map((n, i) => ({ n, legende: `Légende ${n}`, piece: ['Salon', 'Chambre', 'Salle de bain', 'Cuisine'][i] })),
   aRefaire: [], essentiel: [1, 2, 3].map(i => ({ titre: `T${i}`, texte: 'x' })), aVerifier: [],
 }
@@ -62,11 +62,21 @@ describe('refonte : règles', () => {
     const n = notes(rep(), photos, brouillon)
     expect(n.apres.score).toBeGreaterThan(n.avant.score)
     expect(CHANGEMENTS.reduce((t, c) => t + n.points[c], n.avant.score)).toBe(n.apres.score)
-    expect(n.points.anglais).toBe(0)
+    expect(n.points.regles).toBe(0)
   })
   it('rien ne part sans tout cocher et sans le mot de Jason', () => {
     const tout = Object.fromEntries(CHANGEMENTS.map(c => [c, true]))
     expect(blocages([], tout, 'Ta première photo montrait la salle de bain.')).toEqual([])
     expect(blocages([], { titre: true }, null)).toHaveLength(2)
   })
+})
+
+describe('création d’annonce', () => {
+  const eq = Object.fromEntries(EQUIPEMENTS.map(e => [e.id, 'affiche']))
+  const base = { lieu: 'À 5 minutes à pied de la gare', couchages: 'Un lit 160', arrivee: 'Boîte à clés', voyageurs: 'Des couples', equipements: eq }
+  it('accepte une annonce sans titre et compte tout comme à cocher', () => {
+    const l = lireReponses({ ...base, titre: 'ignoré', note: '5', avis: '9' }, true)
+    expect(l.ok && [l.r.creation, l.r.titre, l.r.avis, equipementsOublies(l.r).length]).toEqual([true, '', null, EQUIPEMENTS.length])
+  })
+  it('exige toujours un titre pour une refonte', () => { expect(lireReponses(base).ok).toBe(false) })
 })

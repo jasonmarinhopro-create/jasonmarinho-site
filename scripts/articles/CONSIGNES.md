@@ -139,6 +139,7 @@ Pages existantes à utiliser :
   `/services/declarations-voyageurs`, `/services/calendrier`,
   `/services/annonce-directe`, `/services/simulateurs`, `/services/actualites`,
   `/services/formations`, `/services/entre-hotes`, `/services/securite`,
+  `/services/refonte-annonce-airbnb`, `/services/analyse-annonce-airbnb`,
   `/services/gmb`, `/services/revenus`, `/services/guides-lcd`, `/services/simulateurs`.
 - Hôtes, sujet photo / vidéo / ménage / dépannage : `/annuaires/photographes`,
   `/annuaires/menage`, `/annuaires/depannage`, `/trouver-un-pro`, et la page de
@@ -157,6 +158,14 @@ Avant de citer une page, vérifie que `<chemin>/index.html` existe dans le dép�
 - hôte : selon le sujet, « Créer mon compte gratuit » →
   `https://app.guidhote.fr/auth/register`, ou une page service ;
 - hôte, sujet photo / ménage : « Décrire mon besoin » → `/trouver-un-pro` ;
+- hôte, sujet annonce Airbnb (titre, photos, description, classement, pas de
+  réservation, règles) : « Voir la refonte d'annonce » →
+  `/services/refonte-annonce-airbnb` (Jason, 29/12/2026 : je refais l'annonce et je
+  la mets en ligne à la place de l'hôte, un seul paiement ; jamais de promesse de
+  réservations, jamais de prix dans l'article, il change) ; première annonce à
+  créer : « Voir la création d'annonce » → `/services/creation-annonce-airbnb`.
+  Sujet à écrire en premier s'il n'existe pas : créer son annonce Airbnb, étape
+  par étape (vérifier chaque écran sur le centre d'aide Airbnb) ;
 - photographe / vidéaste : « Créer ma fiche » → `/annuaires/photographes/inscription` ;
 - équipe de ménage : « Créer la fiche de mon équipe » → `/annuaires/menage/inscription` ;
 - dépannage : « Créer ma fiche dépannage » → `/annuaires/depannage/inscription`.
