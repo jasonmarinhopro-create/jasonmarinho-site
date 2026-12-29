@@ -35,6 +35,7 @@ jobs:
     if: ${{ !inputs.essai }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: guidhote  # YOUTUBE_API_KEY y est rangée
     permissions: { contents: write, actions: write }
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +48,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
+          [ -n "$YOUTUBE_API_KEY" ] || { echo "::error::Secret YOUTUBE_API_KEY absent"; exit 1; }
           pip install -q pillow
           R=0; node scripts/youtube/partage.mjs || R=$?
           node scripts/inject-videos.mjs
@@ -70,6 +72,7 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    environment: guidhote  # MAKE_YOUTUBE_WEBHOOK y est rangé (29/12/2026 : envoi échoué sans lui)
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -83,8 +86,10 @@ jobs:
 
       - name: Vidéo en attente
         id: v
-        env: { SLUG: '${{ inputs.slug }}' }
+        env: { SLUG: '${{ inputs.slug }}', MAKE: '${{ secrets.MAKE_YOUTUBE_WEBHOOK }}' }
         run: |
+          # Vérifié avant la demi-heure de fabrication, pas après
+          [ -n "$MAKE" ] || [ "$ESSAI" = true ] || { echo "::error::Secret MAKE_YOUTUBE_WEBHOOK absent"; exit 1; }
           if [ -n "$SLUG" ]; then case "$SLUG" in *[!a-z0-9-]*) echo "slug invalide"; exit 1 ;; esac; S="$SLUG"; else S=$(node scripts/youtube/fabrique.mjs suivante); fi
           echo "slug=$S" >> "$GITHUB_OUTPUT"; echo "Vidéo : ${S:-aucune}"
 

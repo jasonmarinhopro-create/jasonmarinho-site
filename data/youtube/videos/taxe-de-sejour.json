@@ -57,9 +57,9 @@
       ],
       "source": "economie.gouv.fr, obligations des hébergeurs",
       "dit": [
-        "D'abord, c'est quoi, cette taxe ?",
+        "Commençons simple : la taxe de séjour, qu'est-ce que c'est ?",
         "C'est ta commune qui la vote, si elle le souhaite.",
-        "C'est le voyageur qui la paie, en plus du prix de ta nuit.",
+        "C'est ton voyageur qui paie, en plus du prix de la nuit.",
         "Et elle se compte par personne et par nuit.",
         "Donc retiens bien ça : cet argent n'est jamais à toi. Il ne fait que passer !"
       ]
@@ -87,7 +87,7 @@
       "dit": [
         "Premier cas : la réservation passe par Airbnb.",
         "Tu loues en non professionnel, et c'est Airbnb qui encaisse le paiement.",
-        "Alors c'est à Airbnb de collecter la taxe.",
+        "Dans ce cas, c'est la plateforme qui collecte la taxe.",
         "Et c'est à Airbnb de la reverser à la commune.",
         "Ne la redemande surtout pas à ton voyageur : il l'a déjà payée !"
       ]
@@ -118,7 +118,7 @@
         "Deuxième cas : la réservation directe.",
         "Là, c'est à toi de demander la taxe à ton voyageur.",
         "Et c'est à toi de la reverser à la commune.",
-        "Même chose si tu passes par un site qui n'encaisse pas le paiement à ta place.",
+        "Même chose si tu passes par un site qui ne prend pas le paiement pour toi.",
         "Ça vaut aussi pour Driing, la plateforme de réservation directe dont je suis co-fondateur : pense à vérifier qui collecte."
       ]
     },
@@ -275,7 +275,7 @@
       "dit": [
         "Concrètement, en réservation directe, tu as quatre gestes à faire.",
         "Un : cherche le tarif de ta commune sur le site officiel des impôts, taxe séjour. || Un : cherche le tarif de ta commune sur taxesejour.impots.gouv.fr.",
-        "Deux : affiche la taxe à part, pour que ton voyageur comprenne ce qu'il paie.",
+        "Deux : écris la taxe sur une ligne séparée, pour que ton voyageur comprenne ce qu'il paie.",
         "Trois : note chaque séjour, avec les nuits et le nombre d'adultes.",
         "Quatre : reverse le tout à la date fixée par ta commune. Elle n'est pas la même partout !"
       ]
