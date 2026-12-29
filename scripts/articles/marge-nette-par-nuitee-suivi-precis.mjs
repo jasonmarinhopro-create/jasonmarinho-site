@@ -5,6 +5,7 @@ export default {
   description: 'Le revenu brut Airbnb ne dit rien de ta vraie rentabilité. Apprends à calculer ta marge nette par nuitée et à l\'optimiser sans toucher à ton tarif affiché.',
   keywords: 'marge nette par nuitée, rentabilité par nuit Airbnb, RevPAR LCD, profit par nuitée location courte durée',
   date: '2026-04-25',
+  modified: '2026-12-29',
   categorySlug: 'revenus',
   readTime: 6,
 
@@ -14,9 +15,9 @@ export default {
     {
       h2: '1. La différence entre revenu brut et marge nette par nuit',
       content: [
-        { type: 'p', text: 'Le revenu brut, c\'est ce qu\'Airbnb te verse en fin de mois. La marge nette par nuit, c\'est ce qui reste dans ta poche après TOUS les coûts (fixes amortis sur le mois + variables liés à la nuit).' },
-        { type: 'p', text: 'Exemple concret. Tu fais 25 nuits à 90 € en mai = 2 250 € de revenu brut Airbnb (après commission 3 % = 2 182 €). Tes coûts fixes mensuels : 350 €. Tes coûts variables par nuit : 25 €. Marge nette du mois = 2 182 - 350 - (25×25) = 1 207 €. Marge nette par nuit = 1 207 / 25 = 48,3 €.' },
-        { type: 'p', text: 'Ce chiffre : 48,3 € : est la VRAIE valeur économique d\'une nuit louée chez toi. Si tu en restes à "j\'ai fait 2 250 € de revenu", tu pilotes mal.' },
+        { type: 'p', text: 'Le revenu brut, c\'est ce que tes voyageurs paient. Airbnb te verse moins : il retire d\'abord sa commission. La marge nette par nuit, c\'est ce qui reste après TOUS les coûts (commission, coûts fixes du mois, coûts variables liés à la nuit), avant impôt.' },
+        { type: 'p', text: 'Exemple concret. Tu fais 25 nuits à 90 € en mai = 2 250 € de revenu brut. Airbnb retire sa commission, <a href="/blog/airbnb-vs-booking-com-location-courte-duree" style="color:var(--g);font-weight:500">15,5 % depuis le 13 octobre 2026, soit 18,6 % avec la TVA</a> (<a href="https://www.airbnb.com/resources/hosting-homes/a/simplifying-service-fees-on-airbnb-771" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">source : Airbnb</a>) : il te verse 1 831,50 €. Tes coûts fixes mensuels : 350 €. Tes coûts variables par nuit : 25 €. Marge nette du mois = 1 831,50 - 350 - (25 × 25) = 856,50 €. Marge nette par nuit = 856,50 / 25 = 34,26 €.' },
+        { type: 'p', text: 'Ce chiffre, 34,26 €, est la VRAIE valeur économique d\'une nuit louée 90 € dans cet exemple, et l\'impôt n\'est pas encore payé. Si tu en restes à "j\'ai fait 2 250 € de revenu", tu pilotes mal. Pour refaire le calcul avec tes chiffres, utilise le <a href="/services/simulateurs/rentabilite-location-courte-duree" style="color:var(--g);font-weight:500">simulateur de rentabilité gratuit</a>.' },
       ],
     },
     {
@@ -24,9 +25,9 @@ export default {
       content: [
         { type: 'p', text: 'La marge nette par nuit dépend de 3 leviers : le tarif affiché (que beaucoup d\'hôtes hésitent à monter par peur), les coûts variables (souvent gonflés sans être surveillés), et les coûts fixes (souvent ignorés). Tu peux l\'optimiser sans toucher au tarif.' },
         { type: 'ul', items: [
-          'Réduire le coût ménage de 5-8 € par séjour via blanchisserie externalisée ou rationalisation = +5 €/nuit de marge sur les courts séjours',
-          'Renégocier ton internet, assurance, copropriété tous les 12 mois : gain typique 10-20 % sur les fixes = +1-2 €/nuit',
-          'Activer le canal direct (Driing, GMB, Instagram) : économie de la commission Airbnb (18,6 % TVA comprise) sur 25 % des réservations = +3-4 €/nuit moyen',
+          'Réduire le coût ménage de 5 à 8 € par séjour via blanchisserie externalisée ou rationalisation = +2,50 à 4 €/nuit sur un séjour de 2 nuits',
+          'Renégocier ton internet et ton assurance tous les 12 mois : 10 % de moins sur les 350 € de coûts fixes de l\'exemple = +1,40 €/nuit',
+          'Développer la réservation directe (Driing, dont je suis co-fondateur, puis ta fiche Google et Instagram) : sans commission Airbnb (18,6 % TVA comprise) sur 25 % des nuits, tu gagnes environ 4 €/nuit en moyenne dans l\'exemple, avant les frais de paiement',
           'Supprimer les abonnements logiciels redondants (channel manager + PMS qui font doublon) = +1-2 €/nuit',
         ]},
         { type: 'tip', text: 'Calcule ta marge nette par nuit chaque mois pendant 6 mois. Tu verras vite quels mois sont vraiment rentables et quels gestes augmentent ou baissent ce chiffre.' },
@@ -36,10 +37,10 @@ export default {
       h2: '3. Le piège du volume au détriment de la marge',
       content: [
         { type: 'p', text: 'Beaucoup d\'hôtes pensent que plus de nuits louées = plus de profit. C\'est faux quand ces nuits supplémentaires sont à un tarif qui détruit la marge nette unitaire.' },
-        { type: 'p', text: 'Cas concret. En basse saison, tu peux faire 15 nuits à 90 € (marge 48 €/nuit, total 720 €) ou 22 nuits à 70 € avec remise grosses durées (marge 32 €/nuit, total 704 €). Tu travailles plus pour gagner moins. Le calcul de marge nette par nuit te révèle ces faux gains.' },
+        { type: 'p', text: 'Cas concret. En basse saison, tu peux faire 15 nuits à 90 € ou 22 nuits à 70 €. Après la commission de 18,6 % et 25 € de coûts variables, il reste 48,26 €/nuit dans le premier cas (724 € au total) et 31,98 €/nuit dans le second (704 €). Une fois les 350 € de coûts fixes payés, cela fait 374 € contre 354 € : tu travailles 7 nuits de plus pour gagner 20 € de moins. Le calcul de marge nette par nuit te révèle ces faux gains.' },
         { type: 'ul', items: [
-          'Garde un seuil de marge minimum acceptable (ex. 35 €/nuit) : refuse tout ce qui descend en dessous',
-          'Trace ta marge moyenne mensuelle sur 12 mois : détecte les saisons où tu vendes mal',
+          'Garde un seuil de marge minimum acceptable (ex. 25 €/nuit) : refuse tout ce qui descend en dessous',
+          'Trace ta marge moyenne mensuelle sur 12 mois : détecte les saisons où tu vends mal',
           'Ne baisse jamais tes tarifs sans recalculer ta marge nette projetée',
         ]},
       ],
@@ -51,10 +52,10 @@ export default {
         { type: 'ul', items: [
           'Mois (janvier, février...)',
           'Nuits louées (compté depuis Airbnb/Booking)',
-          'Revenu brut perçu (montants reçus de chaque plateforme)',
+          'Revenu versé (montants reçus de chaque plateforme, commission déjà retirée)',
           'Coûts fixes (constant chaque mois)',
           'Coûts variables (nuits × coût variable + ménages)',
-          'Marge nette = Revenu brut − Coûts fixes − Coûts variables',
+          'Marge nette = Revenu versé − Coûts fixes − Coûts variables',
           'Marge nette par nuit = Marge nette / Nuits louées',
         ]},
         { type: 'p', text: 'En 6 mois de suivi, tu auras une vision claire de tes 3 saisons (haute / mid / basse), de tes mois les plus rentables et de l\'impact de chaque décision tarifaire.' },
