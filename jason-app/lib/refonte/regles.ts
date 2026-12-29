@@ -32,6 +32,36 @@ export function lireLien(v: unknown): string | null {
   return m ? `https://www.airbnb.fr/rooms/${m[1]}` : null
 }
 
+/** Page publique d'Airbnb pour devenir hôte. Jamais le lien de parrainage de Jason : réservé par Airbnb à un usage personnel et non commercial (aide 3857) */
+export const AIRBNB_HOTE = 'https://www.airbnb.fr/host/homes'
+
+/** Message que Jason relit puis envoie au client : son compte Airbnb, puis l'invitation comme co-hôte */
+export function messageInvitation(x: { prenom: string; creation: boolean; url: string }): string {
+  const inviter = `Sur Airbnb, ouvre « Annonces », choisis ton annonce, puis « Co-hôtes » et « Inviter un co-hôte ». Écris mon adresse : ${MAIL_COHOTE}, et choisis « Accès intégral » : c’est le seul qui permet de modifier une annonce. Laisse les versements vides.`
+  const fin = 'Cet accès ouvre aussi tes messages, ton calendrier et tes réservations, jamais ton compte bancaire. Je ne touche qu’à l’annonce, et tu retires mon accès dès que c’est fini. Ne me donne jamais ton mot de passe.'
+  return (x.creation ? [
+    `Bonjour ${x.prenom},`,
+    'Pour que je puisse mettre ton annonce en ligne à ta place, il me faut deux choses de ton côté.',
+    `1. Crée ton compte et ton annonce ici : ${AIRBNB_HOTE}. Mets l’adresse, le type de logement, un prix, quelques photos et un titre provisoire. Airbnb te demande ton identité et ton numéro d’enregistrement : toi seul peux le faire. Publie, puis bloque tout de suite ton calendrier pour ne recevoir aucune réservation.`,
+    `2. Invite-moi comme co-hôte. ${inviter}`,
+    `Je remplace ensuite le titre, les textes et les photos par ceux que tu auras validés sur ta page de commande : ${x.url}`,
+    fin,
+    'Tu bloques quelque part ? Réponds-moi et on regarde ensemble.',
+  ] : [
+    `Bonjour ${x.prenom},`,
+    `Quand ta nouvelle annonce te plaît, valide-la sur ta page de commande : ${x.url}. Ensuite, je la mets en ligne à ta place.`,
+    `Pour ça, invite-moi comme co-hôte. ${inviter}`,
+    fin,
+    'Tu bloques quelque part ? Réponds-moi et on regarde ensemble.',
+  ]).join('\n\n')
+}
+
+/** Où en est la commande, dans l'ordre */
+export function etapes(r: { recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; statut: string }): Array<{ nom: string; fait: boolean }> {
+  return [['Payée', true], ['Réponses et photos', !!r.recu_at], ['Préparée', r.statut === 'a_relire' || !!r.livre_at], ['Envoyée', !!r.livre_at], ['Validée par le client', !!r.feu_vert_at], ['En ligne', !!r.en_ligne_at]]
+    .map(([nom, fait]) => ({ nom: nom as string, fait: fait as boolean }))
+}
+
 // ─── Délais ───────────────────────────────────────────────────────────
 
 /** Jours fériés de métropole ('YYYY-MM-DD') */

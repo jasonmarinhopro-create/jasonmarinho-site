@@ -201,7 +201,7 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
         { href: '/dashboard/admin/prospection', label: 'Prospection', icon: 'prospection' },
         { href: '/dashboard/admin/social', label: 'Réseaux sociaux', icon: 'social' },
         { href: '/dashboard/admin/ventes', label: 'Ventes', icon: 'ventes' },
-        { href: '/dashboard/admin/refontes', label: 'Refontes d’annonces', icon: 'refontes' },
+        { href: '/dashboard/admin/refontes', label: 'Annonces Airbnb', icon: 'refontes' },
         { href: '/dashboard/admin/sante', label: 'État de santé', icon: 'sante' },
       ],
       others: {

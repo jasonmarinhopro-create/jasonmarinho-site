@@ -91,7 +91,7 @@ const PATH_TITLES: Record<string, string> = {
   '/dashboard/admin/suivi': 'Résultats et avis',
   '/dashboard/admin/sante': 'État de santé',
   '/dashboard/admin/ventes': 'Ventes',
-  '/dashboard/admin/refontes': 'Refontes d’annonces',
+  '/dashboard/admin/refontes': 'Annonces Airbnb',
   '/dashboard/admin/driing': 'Membres Driing',
   '/dashboard/admin/signalements': 'Signalements',
   '/dashboard/admin/suggestions': 'Suggestions',

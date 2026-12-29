@@ -166,7 +166,7 @@ const adminGroups: Array<{ key: string; label: string; items: AdminItem[]; colla
       { href: '/dashboard/admin/sante',       label: 'État de santé',   Icon: Heartbeat },
       // Ventes : objectifs (Supabase / Vercel Pro), entonnoirs, membres à réveiller
       { href: '/dashboard/admin/ventes',      label: 'Ventes',          Icon: ChartLineUp },
-      { href: '/dashboard/admin/refontes',    label: 'Refontes d’annonces', Icon: MagicWand },
+      { href: '/dashboard/admin/refontes',    label: 'Annonces Airbnb', Icon: MagicWand },
     ],
   },
   {

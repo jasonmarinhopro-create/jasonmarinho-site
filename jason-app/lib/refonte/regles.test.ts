@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { blocages, CHANGEMENTS, equipementsOublies, euros, feries, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lireReponses, notes, offre, peutRenoncer, type Brouillon, type Reponses } from './regles'
+import { invitationEmail } from './emails'
+import { AIRBNB_HOTE, blocages, CHANGEMENTS, equipementsOublies, etapes, euros, feries, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lireReponses, MAIL_COHOTE, messageInvitation, notes, offre, peutRenoncer, type Brouillon, type Reponses } from './regles'
 import { EQUIPEMENTS } from './bareme'
 
 const brutes = {
@@ -16,6 +17,24 @@ const brouillon: Brouillon = {
   aRefaire: [], essentiel: [1, 2, 3].map(i => ({ titre: `T${i}`, texte: 'x' })), aVerifier: [],
 }
 const rep = () => { const l = lireReponses(brutes); if (!l.ok) throw new Error(l.erreur); return l.r as Reponses }
+
+describe('refonte : invitation comme co-hôte', () => {
+  const x = { prenom: 'Camille', url: 'https://app.guidhote.fr/refonte/abc' }
+  it('création : compte Airbnb puis invitation, sans parrainage', () => {
+    const t = messageInvitation({ ...x, creation: true })
+    expect(t).toContain(AIRBNB_HOTE); expect(t).toContain(MAIL_COHOTE); expect(t).toContain('Accès intégral')
+    expect(t).not.toMatch(/airbnb\.[a-z.]+\/(r|rp|refer)\//); expect(t).not.toContain('—')
+  })
+  it('refonte : pas de compte à créer', () => expect(messageInvitation({ ...x, creation: false })).not.toContain(AIRBNB_HOTE))
+  it('e-mail : texte échappé, adresse cliquable sans le point final', () => {
+    const h = invitationEmail({ url: x.url, creation: true, texte: `Va sur ${AIRBNB_HOTE}.\n\n<b>non</b>` }).html
+    expect(h).toContain(`href="${AIRBNB_HOTE}"`); expect(h).toContain('&lt;b&gt;non')
+  })
+  it('étapes dans l’ordre', () => {
+    const e = etapes({ statut: 'a_relire', recu_at: 'x', livre_at: null, feu_vert_at: null, en_ligne_at: null })
+    expect(e.map(p => p.fait)).toEqual([true, true, true, false, false, false])
+  })
+})
 
 describe('refonte : règles', () => {
   it('le barème est celui du site', () => {

@@ -9,7 +9,7 @@ import { sendEmail } from '@/lib/email/send'
 import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
-import { commandeEmail, enLigneEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
 import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
 
 const log = logger('refonte')
@@ -105,7 +105,7 @@ export async function confirmerPaiement(s: Stripe.Checkout.Session): Promise<voi
   if (!r?.paye_at) return
   const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...commandeEmail({ prenom: r.client.prenom, prix: r.prix_cents, numero: r.numero, annonce: r.lien === A_CREER ? 'À créer' : r.lien, creation: r.lien === A_CREER, url: urlCommande(r.jeton), limite: limiteRetractation(r.paye_at) }) })
   if (!env.ok) log.error('e-mail de commande non envoyé', { numero: r.numero, err: env.error })
-  await prevenir(r, 'Nouvelle refonte payée', `Refonte n° ${r.numero} payée ${euros(r.prix_cents)}. J’attends maintenant les réponses et les photos du client.${env.ok ? '' : '\n\nAttention : l’e-mail de confirmation n’est pas parti. Envoie-lui le lien de sa commande depuis l’admin.'}`)
+  await prevenir(r, r.lien === A_CREER ? 'Nouvelle création payée' : 'Nouvelle refonte payée', `${r.lien === A_CREER ? 'Création' : 'Refonte'} n° ${r.numero} payée ${euros(r.prix_cents)}. J’attends maintenant les réponses et les photos du client.${r.lien === A_CREER ? '\n\nSon annonce n’existe pas encore : envoie-lui dès maintenant le message pour créer son compte Airbnb et t’inviter comme co-hôte. Il est prêt dans l’admin.' : ''}${env.ok ? '' : '\n\nAttention : l’e-mail de confirmation n’est pas parti. Envoie-lui le lien de sa commande depuis l’admin.'}`)
 }
 /** Retour du client avant le webhook : on demande à Stripe */
 export async function verifierPaiement(r: Refonte): Promise<Refonte> {
@@ -229,6 +229,22 @@ export async function mettreEnLigne(id: string, lienCree?: string): Promise<Res>
   if (error || !data?.length) return RATE
   const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...enLigneEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), annonce: lien }) })
   if (!env.ok) { await db.from('refontes').update({ en_ligne_at: null, lien: r.lien }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
+  return { ok: true }
+}
+/** Date du dernier message d'invitation. Lue à part : la page marche même sans la migration 257. */
+export async function invitationEnvoyee(id: string): Promise<string | null> {
+  const { data, error } = await getServiceClient().from('refontes').select('invitation_at').eq('id', id).maybeSingle()
+  return error ? null : (data?.invitation_at as string | null) ?? null
+}
+/** Jason envoie au client le message « crée ton compte et invite-moi comme co-hôte », tel qu'il l'a relu */
+export async function envoyerInvitation(id: string, brut: string): Promise<Res> {
+  const r = await parId(id), texte = String(brut ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 4000)
+  if (!r?.paye_at || r.statut === 'remboursee' || r.retractation_at || r.en_ligne_at) return { error: 'Cette commande n’attend plus d’invitation.' }
+  if (texte.length < 30) return { error: 'Le message est vide.' }
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...invitationEmail({ url: urlCommande(r.jeton), texte, creation: r.lien === A_CREER }) })
+  if (!env.ok) return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' }
+  const { error } = await getServiceClient().from('refontes').update({ invitation_at: new Date().toISOString() }).eq('id', id)
+  if (error) log.warn('date d’invitation non notée', { numero: r.numero, err: error.message })
   return { ok: true }
 }
 export async function envoyerPoint(id: string, texte: string): Promise<Res> {
