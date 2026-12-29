@@ -206,12 +206,12 @@ export const MARQUE_PAGES: Record<string, MarquePage[]> = {
     [31, 'Tes charges', 'Au réel, elles se déduisent\u00a0: garde tous tes justificatifs.', 'valise'],
   ),
   'maitriser-booking-com-algorithme-genius': L(
-    [1, 'Ses différences', 'Ne recopie pas ton annonce Airbnb telle quelle.', 'cercles'],
-    [3, 'Ta fiche', 'Une fiche incomplète recule nettement dans les résultats.', 'dossier'],
-    [5, 'Genius', 'Des remises, contre de la visibilité.', 'etoile'],
-    [7, 'Tes réponses', 'Booking regarde combien de demandes tu acceptes, et en combien de temps.', 'horloge'],
-    [11, 'Visible par l’IA', 'Remplace chaque adjectif par un fait chiffré.', 'bulles'],
-    [12, 'Tout relier', 'Calendrier, prix, règles\u00a0: trois choses à garder pareilles partout.', 'calendrier'],
+    [3, 'Ta fiche', 'Ne coche que ce qui est vraiment dans le logement.', 'dossier'],
+    [5, 'Genius', 'C’est toi qui paies la remise\u00a0: calcule ce qu’il te reste.', 'etoile'],
+    [6, 'Le classement', 'Il change à chaque recherche\u00a0: pas de recette fixe.', 'cercles'],
+    [8, 'Annulation', 'Ce qui compte, c’est le temps qu’il te reste pour relouer.', 'horloge'],
+    [11, 'Des faits', 'Une distance, une taille, un nombre\u00a0: jamais un adjectif.', 'bulles'],
+    [12, 'Tout relier', 'Relie les calendriers dans les deux sens, puis teste.', 'calendrier'],
   ),
   'photographie-lcd-smartphone': L(
     [2, 'La couverture', 'Une seule photo fait le clic.', 'photo'],

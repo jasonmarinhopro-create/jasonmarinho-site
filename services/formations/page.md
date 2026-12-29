@@ -4,14 +4,14 @@ Jason Marinho propose un catalogue de formations pratiques pour les hôtes de lo
 
 ## Formations disponibles
 
-### Maîtriser Booking.com et l'algorithme Genius
+### Maîtriser Booking.com : fiche, prix et Genius
 **URL** : https://guidhote.fr/services/formations/maitriser-booking-com-algorithme-genius/
 
 Cette formation enseigne comment :
-- comprendre le fonctionnement de l'algorithme Booking.com
-- obtenir et maintenir le statut Genius (niveau partenaire préféré)
-- optimiser la visibilité de l'annonce dans les résultats de recherche Booking.com
-- gérer les avis, la disponibilité et les promotions pour maximiser le taux d'occupation
+- remplir une fiche Booking.com complète et exacte
+- comprendre ce que Booking.com publie sur son classement
+- calculer ce qu'il reste après la commission, Genius et les autres remises
+- choisir une politique d'annulation et éviter les doubles réservations avec Airbnb
 
 ### Google My Business pour les hôtes LCD
 **URL** : https://guidhote.fr/services/formations/google-my-business-lcd/

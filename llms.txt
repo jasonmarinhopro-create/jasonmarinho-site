@@ -22,7 +22,7 @@ Jason Marinho est un expert en location courte durée (LCD) basé en France. Il 
 ## Services et formations
 
 - [Formations LCD](https://guidhote.fr/services/formations): Catalogue de formations pour hôtes et conciergeries
-- [Formation Booking.com / Genius](https://guidhote.fr/services/formations/maitriser-booking-com-algorithme-genius): Maîtriser l'algorithme Booking.com
+- [Formation Booking.com / Genius](https://guidhote.fr/services/formations/maitriser-booking-com-algorithme-genius): Fiche complète, classement, coût réel de Genius, annulations, calendrier relié à Airbnb (14 leçons, 1h20)
 - [Formation Google My Business pour LCD](https://guidhote.fr/services/formations/google-my-business-lcd): Optimiser sa fiche Google Business Profile
 - [Formation Louer en direct sans plateforme](https://guidhote.fr/services/formations/louer-en-direct-securise): Vérifier l'identité des voyageurs, assurance, contrat, caution, taxe de séjour, fiche de police
 - [Service GMB complet](https://guidhote.fr/services/gmb): Gestion et optimisation de Google My Business pour hôtes
