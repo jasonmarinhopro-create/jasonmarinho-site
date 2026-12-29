@@ -7,9 +7,10 @@
 //
 // Idempotent. Aucune action manuelle ailleurs n'est nécessaire après modif de articles-data.mjs.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
+import { DESCRIPTION as DESC_CONSEILS, pageConseils } from './lib/page-conseils.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -204,6 +205,9 @@ const CAT_DESCRIPTIONS = {
   driing:         'Driing, la plateforme de réservation sans commission co-fondée par Jason Marinho : actualités et guides.',
 }
 
+// Photo d'un article (600 x 315), null s'il n'en a pas
+const photo = slug => existsSync(resolve(ROOT, 'img/blog', `${slug}-600.webp`)) ? `/img/blog/${slug}-600.webp` : null
+
 // Titre ≤ 60 caractères (Google coupe au-delà) : suffixe seulement s'il tient
 function catTitle(label, n) {
   const base = `${label} : ${n} article${n > 1 ? 's' : ''} sur la location courte durée`
@@ -214,9 +218,9 @@ function catTitle(label, n) {
 
 function buildCategoryPage(slug, cat, arts) {
   const url = `https://guidhote.fr/blog/categorie/${slug}`
-  const desc = CAT_DESCRIPTIONS[slug] || `Tous les articles ${cat.label} du blog LCD de Jason Marinho.`
+  const desc = slug === 'visibilite' ? DESC_CONSEILS : CAT_DESCRIPTIONS[slug] || `Tous les articles ${cat.label} du blog LCD de Jason Marinho.`
   const cards = arts.map(art => `      <a href="/blog/${art.slug}" class="card">
-        <div class="card-bar" style="background:${cat.barColor}"></div>
+        ${photo(art.slug) ? `<img class="card-i" src="${photo(art.slug)}" alt="" loading="lazy" width="600" height="315">` : '<div class="card-bar"></div>'}
         <div class="card-body">
           <h2 class="card-t">${art.title}</h2>
           <p class="card-d">${art.description}</p>
@@ -249,6 +253,9 @@ function buildCategoryPage(slug, cat, arts) {
       ],
     },
   ])
+
+  // « Tous les conseils » du menu : page rangée par thème, pas une simple liste
+  if (slug === 'visibilite') return pageConseils({ url, arts, tous: articles, autres: otherCats, photo, esc: escAttr, jsonLd })
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -290,7 +297,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}

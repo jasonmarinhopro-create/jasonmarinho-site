@@ -38,7 +38,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}
@@ -54,8 +55,9 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 [{"@context":"https://schema.org","@type":"CollectionPage","name":"Automatisation : Blog location courte durée","description":"Messages automatiques, PMS, channel manager : tous les articles pour gagner du temps en location courte durée.","url":"https://guidhote.fr/blog/categorie/automatisation","inLanguage":"fr-FR","isPartOf":{"@type":"Blog","name":"Blog Guidhôte","url":"https://guidhote.fr/blog"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://guidhote.fr/blog"},{"@type":"ListItem","position":3,"name":"Automatisation","item":"https://guidhote.fr/blog/categorie/automatisation"}]}]
 </script>
 <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-blog">
 <header class="hero">
   <div class="s-in">
     <div class="brd"><a href="/">Accueil</a> · <a href="/blog">Blog</a> · <span>Automatisation</span></div>
@@ -67,7 +69,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 <main class="main">
   <div class="grid">
       <a href="/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Synchronisation iCal en LCD : 6 règles pour éviter la double réservation entre Airbnb, Booking et ton canal direct</h2>
           <p class="card-d">Flux iCal, calendrier central, battement entre séjours, synchronisation à la main : 6 règles pour éviter la double réservation entre Airbnb et Booking.</p>
@@ -75,7 +77,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reseau-wifi-invite-lcd-6-etapes-isoler-securiser" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/reseau-wifi-invite-lcd-6-etapes-isoler-securiser-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réseau Wi-Fi invité en LCD : 6 étapes pour isoler ton réseau et sécuriser tes voyageurs</h2>
           <p class="card-d">Réseau invité, WPA3, objets connectés isolés, partage bloqué : 6 étapes pour un Wi-Fi invité sécurisé en LCD qui te protège aussi juridiquement.</p>
@@ -83,7 +85,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/gerer-lcd-distance-7-piliers-hote-absent" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/gerer-lcd-distance-7-piliers-hote-absent-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Gérer sa LCD à distance : les 7 piliers pour héberger sans habiter sur place</h2>
           <p class="card-d">Ton logement est à plusieurs heures de chez toi ? Les 7 piliers pour gérer ta location courte durée à distance sans perdre en qualité.</p>
@@ -91,7 +93,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/automatiser-caution-swikly-youka-test-terrain" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/automatiser-caution-swikly-youka-test-terrain-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Automatiser sa caution LCD : SwikLy vs Youka vs solution maison</h2>
           <p class="card-d">Test terrain des 3 solutions pour gérer ta caution voyageur sans friction. Tarifs, fiabilité, expérience voyageur, intégrations Airbnb/Booking.</p>
@@ -99,7 +101,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Capteurs IoT pour LCD : bruit, température, ouverture : utile ou gadget ?</h2>
           <p class="card-d">Capteurs de bruit, sondes de température, détecteurs d'ouverture : ce qui protège vraiment ton logement en LCD et ce qui relève du marketing.</p>
@@ -107,7 +109,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/integration-calendrier-perso-airbnb-google" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/integration-calendrier-perso-airbnb-google-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Intégrer ton calendrier Airbnb dans Google Calendar perso : 5 minutes</h2>
           <p class="card-d">Avoir tes réservations Airbnb visibles dans ton Google Calendar perso évite les conflits et te fait gagner 1h/semaine. Voici comment l'intégrer en 5 min.</p>
@@ -115,7 +117,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/make-zapier-workflow-airbnb-no-code-debutant" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/make-zapier-workflow-airbnb-no-code-debutant-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Make ou Zapier pour Airbnb : automatiser ses flows en no-code</h2>
           <p class="card-d">Make et Zapier permettent d'automatiser des dizaines de tâches Airbnb sans coder. Comparatif, exemples concrets et 5 workflows à mettre en place.</p>
@@ -123,7 +125,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/messagerie-unifiee-3-plateformes-tester" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/messagerie-unifiee-3-plateformes-tester-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Messagerie unifiée Airbnb + Booking + direct : 3 outils à tester en 2026</h2>
           <p class="card-d">Gérer 3 plateformes = 3 boîtes mail à surveiller. Voici les 3 outils qui unifient ta messagerie LCD avec auto-replies intelligents et vrai gain de temps.</p>
@@ -131,7 +133,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/scripts-check-out-automatique-lcd" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/scripts-check-out-automatique-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Scripts de check-out automatiques : 6 messages à programmer pour zéro friction</h2>
           <p class="card-d">Le départ est le dernier contact avec ton voyageur et pèse sur l'avis : 6 messages programmés pour une fin de séjour fluide et automatique.</p>
@@ -139,7 +141,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/serrure-connectee-igloohome-nuki-comparatif-2026" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/serrure-connectee-igloohome-nuki-comparatif-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Serrure connectée LCD : Igloohome vs Nuki vs Master Lock : comparatif 2026</h2>
           <p class="card-d">Test terrain des 3 serrures connectées les plus utilisées par les hôtes LCD. Prix, autonomie, intégrations Airbnb, fiabilité et ROI réel.</p>
@@ -147,7 +149,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/stripe-paiement-direct-lcd-mise-en-place" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/stripe-paiement-direct-lcd-mise-en-place-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Stripe pour la réservation directe LCD : mise en place et paramétrage 2026</h2>
           <p class="card-d">Stripe permet d'encaisser les paiements voyageurs en direct, sans passer par Airbnb. Voici comment l'intégrer en 30 min, frais inclus.</p>
@@ -155,7 +157,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Hospitable intègre la tarification dynamique : la fin des outils de pricing séparés pour les petits hôtes ?</h2>
           <p class="card-d">Hospitable intègre la tarification dynamique à son logiciel : ce que ça change si tu payais PriceLabs ou Wheelhouse à part, et si le tout-en-un suffit.</p>
@@ -163,7 +165,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/check-in-location-courte-duree-boite-a-cles-serrure-connectee-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Check-in en LCD : accueil en personne, boîte à clés ou serrure connectée ?</h2>
           <p class="card-d">Accueil en personne, boîte à clés ou serrure connectée : avantages et limites de chaque solution pour l'arrivée de tes voyageurs en LCD.</p>
@@ -171,7 +173,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/gabarits-messages-lcd-hotes-templates" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/gabarits-messages-lcd-hotes-templates-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Gabarits de messages LCD : arrête de réécrire les mêmes messages à chaque voyageur</h2>
           <p class="card-d">Plus de 50 modèles de messages pour tes voyageurs : confirmation, arrivée, bienvenue, départ, demande d'avis, problèmes. À copier et personnaliser.</p>
@@ -179,7 +181,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/pms-logiciel-gestion-location-courte-duree-debutant" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/pms-logiciel-gestion-location-courte-duree-debutant-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">PMS pour débutant : quel logiciel choisir selon ton profil LCD ?</h2>
           <p class="card-d">Smoobu, Lodgify, Hostaway, Beds24 : comparatif des PMS pour hôtes LCD débutants et conciergeries. Comment choisir selon tes logements et ton budget.</p>
@@ -187,7 +189,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/messages-airbnb-automatiser" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/messages-airbnb-automatiser-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Les 5 messages Airbnb à automatiser absolument dès cette semaine</h2>
           <p class="card-d">Quels messages automatiser sur Airbnb en premier ? Confirmation, rappel check-in, bienvenue, check-out et demande d’avis, avec des modèles inclus.</p>
@@ -195,7 +197,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/outils-gerer-location-courte-duree-2025" class="card">
-        <div class="card-bar" style="background:#3B82F6"></div>
+        <img class="card-i" src="/img/blog/outils-gerer-location-courte-duree-2025-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Les 8 outils indispensables pour gérer sa location courte durée en 2025</h2>
           <p class="card-d">Logiciel de gestion, channel manager, tarification dynamique, livret, caution, réservation directe : les 8 outils qui font gagner du temps en LCD.</p>
