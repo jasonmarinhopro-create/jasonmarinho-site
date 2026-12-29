@@ -43,13 +43,13 @@ export function journal(d: Dates, s: Suivi): Evenement[] {
   const e: Evenement[] = [], add = (at: string | null | undefined, qui: Evenement['qui'], icone: Icone, texte: string) => { if (at) e.push({ at, qui, icone, texte }) }
   add(d.paye_at, 'toi', 'paiement', `Tu as passé la commande n° ${d.numero}`)
   add(d.invitation_at, 'moi', 'message', 'Je t’ai écrit comment m’inviter sur Airbnb')
-  add(d.recu_at, 'toi', 'photos', `Tu m’as envoyé tes réponses et ${d.nbPhotos} photos`)
+  add(d.recu_at, 'toi', 'photos', 'Tu m’as envoyé tes réponses et tes photos')
   add(d.prepare_at, 'moi', 'preparer', 'Ton annonce est préparée, je commence la relecture')
   add(d.livre_at, 'moi', 'envoi', `Je t’ai envoyé ton annonce ${d.creation ? 'prête' : 'refaite'}`)
   for (const c of d.corrections) add(c.at, 'moi', 'correction', `J’ai corrigé ${ET(c.quoi.map(q => PARTIES[q]))}`)
   add(d.feu_vert_at, 'toi', 'accord', 'Tu as validé ton annonce')
   for (const k of etapesClient(d.creation)) add(s.etapes[k], 'toi', 'airbnb', FAIT[k])
-  for (const x of s.demandes) if (x.de === 'client') { add(x.at, 'toi', 'message', 'Tu m’as écrit'); add(x.repondu_at ?? x.fait_at, 'moi', 'reponse', x.repondu_at ? 'Je t’ai répondu' : 'Ta demande est réglée') }
+  for (const x of s.demandes) if (x.de === 'client') { add(x.at, 'toi', 'message', 'Tu m’as écrit'); add(x.repondu_at ?? x.fait_at, 'moi', 'reponse', x.repondu_at ? 'Je t’ai répondu' : 'Ta demande est réglée') } else if (x.de === 'remarque') add(x.at, 'moi', 'message', 'Je t’ai laissé une remarque')
   add(d.en_ligne_at, 'moi', 'ligne', 'J’ai mis ton annonce en ligne')
   add(d.point_at, 'moi', 'conseil', 'J’ai relu ton annonce en ligne et je t’ai écrit')
   return e.sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
@@ -71,7 +71,7 @@ export function situation(d: Dates, s: Suivi, jour: string): { titre: [string, s
     if (jour > fin) return { titre: ['J’ai pris', 'du retard'], phrase: `Je t’avais promis ton annonce pour le ${jourLong(fin)}. Tu peux m’attendre encore un peu, ou être remboursé en entier, plus bas.` }
     return { titre: d.statut === 'a_relire' ? ['Je relis', 'chaque ligne'] : ['Je prépare', 'ton annonce'], phrase: `Tu la reçois par e-mail au plus tard le ${jourLong(fin)}. Tu n’as rien à faire d’ici là.` }
   }
-  return { titre: ['À toi', 'de me raconter'], phrase: 'Une question à la fois, puis tes photos. Compte dix minutes, tu peux t’arrêter et reprendre sur le même appareil.' }
+  return { titre: ['À toi', 'de me raconter'], phrase: 'Une question à la fois, puis tes photos. Réponds à ce que tu sais, passe le reste.' }
 }
 
 /** Dernier jour où les photos et les échanges sont gardés */

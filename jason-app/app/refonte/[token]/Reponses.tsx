@@ -4,13 +4,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, Bathtub, Bed, Boat, Broom, Buildings, Car, Check, CookingPot, Desktop, Door, Drop, HandWaving, House, Key, LockKey, Minus, Plus, Siren, Television, Thermometer, Users, UsersThree, WashingMachine, WifiHigh, X } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
-import { createClient } from '@/lib/supabase/client'
-import { compressImage } from '@/lib/images/compress'
-import { PHOTOS_MAX, PHOTOS_MIN, type Photo } from '@/lib/refonte/regles'
-import { composer, ENTREES, etapesDe, FACULTATIVES, GENRES, HEURES, manque, NUMEROS, pluriel, PUCES, reprendre, VIDE, type Etape, type GroupePuces, type Saisie } from '@/lib/refonte/questionnaire'
-import { demanderPhoto, envoyerReponses } from '../actions'
+import { PHOTOS_MAX, PHOTOS_MIN } from '@/lib/refonte/regles'
+import { composer, ENTREES, etapesDe, GENRES, HEURES, manque, NUMEROS, pluriel, PUCES, reprendre, sansReponse, VIDE, type Etape, type GroupePuces, type Saisie } from '@/lib/refonte/questionnaire'
+import { envoyerReponses } from '../actions'
+import { envoyerPhotos, type Vue } from './envoi-photos'
 
-type Vue = Photo & { apercu: string }
 type Ic = typeof House
 const I_GENRE: Record<string, Ic> = { Appartement: Buildings, Maison: House, 'Chambre chez moi': Door, Autre: Boat }
 const I_ENTREE: Record<string, Ic> = { 'Boîte à clés': Key, 'Serrure connectée': LockKey, 'Je les accueille': HandWaving, 'Quelqu’un les accueille': UsersThree }
@@ -33,20 +31,6 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.rq-c{animation:none}.rq-h i::after{transition:none}}
 `
 
-function dimensions(url: string) {
-  return new Promise<{ l: number; h: number; vignette: string }>((ok, ko) => {
-    const i = new Image()
-    i.onload = () => {
-      // Petite vignette gardée avec la saisie : les photos restent visibles si la page est rechargée
-      const c = document.createElement('canvas'), e = 260 / i.naturalWidth
-      c.width = 260; c.height = Math.max(1, Math.round(i.naturalHeight * e))
-      c.getContext('2d')?.drawImage(i, 0, 0, c.width, c.height)
-      ok({ l: i.naturalWidth, h: i.naturalHeight, vignette: c.toDataURL('image/jpeg', .6) })
-    }
-    i.onerror = ko; i.src = url
-  })
-}
-
 const Cartes = ({ choix, v, icones, on, petites }: { choix: ReadonlyArray<readonly [string, string]>; v: string | string[]; icones: Record<string, Ic>; on: (k: string) => void; petites?: boolean }) => (
   <div className={`rq-k${petites ? ' p' : ''}`}>{choix.map(([k, l]) => { const I = icones[k] ?? Drop, oui = Array.isArray(v) ? v.includes(k) : v === k; return <button key={k} type="button" aria-pressed={oui} onClick={() => on(k)}><I size={petites ? 21 : 30} />{l}{oui && <span className="rq-ok"><Check size={14} weight="bold" /></span>}</button> })}</div>
 )
@@ -62,7 +46,7 @@ function Apercu({ x, photo, creation }: { x: Saisie; photo?: string; creation: b
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <div className="im">{photo ? <img src={photo} alt="" /> : <House size={54} weight="light" />}</div>
     <div className="tx"><h3>{titre || 'Ton annonce prend forme ici'}</h3>
-      {creation && x.genre ? <p>{pluriel(x.voyageurs, 'voyageur')} · {pluriel(x.chambres, 'chambre')} · {pluriel(x.lits, 'lit')}</p> : !creation && x.ville ? <p>{x.ville}</p> : <><div className="vide" style={{ width: '78%' }} /><div className="vide" style={{ width: '52%' }} /></>}
+      {creation && x.voyageurs ? <p>{pluriel(x.voyageurs, 'voyageur')} · {pluriel(x.chambres, 'chambre')} · {pluriel(x.lits, 'lit')}</p> : !creation && x.ville ? <p>{x.ville}</p> : <><div className="vide" style={{ width: '78%' }} /><div className="vide" style={{ width: '52%' }} /></>}
       {!!(x.autour.length + x.pieces.length) && <div className="ps">{[...x.autour, ...x.pieces].slice(0, 7).map(p => <span key={p}>{p}</span>)}</div>}
     </div></aside>
 }
@@ -90,28 +74,17 @@ export default function Reponses({ creation, jeton, equipements }: { creation: b
     window.history.replaceState({ ...window.history.state, rq: n }, ''); window.history.pushState({ ...window.history.state, rq: k }, '')
     setN(k)
   }
-  const suite = (y: Saisie = x) => { const m = manque(e, y, photos.length); if (m) setErreur(m); else aller(n + 1) }
+  /** Rien sur place : inutile de demander ce qui est affiché */
+  const voisin = (d: 1 | -1) => n + (etapes[n + d] === 'affiches' && !x.equipements.length ? 2 * d : d)
+  const suite = (y: Saisie = x) => { const m = manque(e, y, photos.length); if (m) setErreur(m); else aller(voisin(1)) }
   /** Une seule réponse possible : la toucher suffit pour avancer */
-  const choisir = (m: Partial<Saisie>) => { const y = { ...x, ...m }; maj(m); if (!manque(e, y, photos.length)) window.setTimeout(() => suite(y), 220) }
+  const choisir = (m: Partial<Saisie>) => { const y = { ...x, ...m }; maj(m); window.setTimeout(() => suite(y), 220) }
   const basculer = (k: GroupePuces | 'equipements' | 'affiches', v: string) => { const l = x[k] as string[]; maj({ [k]: l.includes(v) ? l.filter(y => y !== v) : [...l.filter(y => y !== CONTRAIRES[v]), v] }) }
 
   async function ajouter(fichiers: File[]) {
     setErreur('')
-    const lot = fichiers.slice(0, PHOTOS_MAX - photos.length)
-    let rates = 0
-    for (const [i, f] of lot.entries()) {
-      setEnvoi(`Photo ${i + 1} sur ${lot.length}…`)
-      try {
-        const blob = await compressImage(f, 1600, 0.8), url = URL.createObjectURL(blob), { vignette, ...d } = await dimensions(url).finally(() => URL.revokeObjectURL(url))
-        const p = await demanderPhoto(jeton, blob.type)
-        if ('error' in p) { setErreur(p.error); break }
-        const { error } = await createClient().storage.from('refonte-photos').uploadToSignedUrl(p.chemin, p.token, blob, { contentType: blob.type })
-        if (error) throw error
-        setPhotos(t => [...t, { chemin: p.chemin, ...d, apercu: vignette }])
-      } catch { rates++ }
-    }
-    if (rates) setErreur(`${rates} photo${rates > 1 ? 's' : ''} pas envoyée${rates > 1 ? 's' : ''}. Réessaie avec des photos JPEG ou PNG.`)
-    else if (fichiers.length > lot.length) setErreur(`${PHOTOS_MAX} photos au plus.`)
+    const { erreur } = await envoyerPhotos(jeton, fichiers, PHOTOS_MAX - photos.length, setEnvoi, p => setPhotos(t => [...t, p]))
+    setErreur(erreur)
     setEnvoi(null)
   }
   async function envoyer() {
@@ -132,18 +105,18 @@ export default function Reponses({ creation, jeton, equipements }: { creation: b
   const eq = (ids: string[]) => equipements.filter(q => ids.includes(q.id)).map(q => q.label).join(', ')
   const RESUME: Partial<Record<Etape, string>> = {
     annonce: x.titre, genre: x.genre, taille: `${pluriel(x.voyageurs, 'voyageur')}, ${pluriel(x.chambres, 'chambre')}, ${pluriel(x.lits, 'lit')}`, lieu: [x.ville, ...x.autour].filter(Boolean).join(', '), pieces: [...x.pieces, x.couchages].filter(Boolean).join(', '),
-    equipements: eq(x.equipements) || 'Rien de coché', affiches: eq(x.affiches.filter(i => x.equipements.includes(i))) || 'Aucun', arrivee: [x.entree, x.heure].filter(Boolean).join(', '), public: [...x.public, x.atouts].filter(Boolean).join(', '), regles: [...x.regles, x.reglesTexte].filter(Boolean).join(', ') || 'Aucune',
-    nom: [x.nom, x.prix && `${x.prix} € la nuit`, x.nuits && `${x.nuits} nuits minimum`].filter(Boolean).join(', ') || 'Pas encore choisi', numero: x.numero === 'oui' ? x.numeroValeur : NUMEROS.find(q => q[0] === x.numero)?.[1] ?? '', photos: pluriel(photos.length, 'photo'),
+    equipements: eq(x.equipements), affiches: eq(x.affiches.filter(i => x.equipements.includes(i))) || 'Aucun', arrivee: [x.entree, x.heure].filter(Boolean).join(', '), public: [...x.public, x.atouts].filter(Boolean).join(', '), regles: [...x.regles, x.reglesTexte].filter(Boolean).join(', ') ,
+    nom: [x.nom, x.prix && `${x.prix} € la nuit`, x.nuits && `${x.nuits} nuits minimum`].filter(Boolean).join(', '), numero: x.numero === 'oui' ? x.numeroValeur || 'Je l’ai' : NUMEROS.find(q => q[0] === x.numero)?.[1] ?? '', photos: pluriel(photos.length, 'photo'),
   }
 
   const ecran: Record<Etape, () => React.ReactNode> = {
     annonce: () => <>{T('Ton annonce, aujourd’hui', 'Ouvre-la à côté et copie ce qui est écrit.')}{Ligne('titre', 'Son titre', 'Appartement cosy centre-ville', 120)}{Texte('description', 'Sa description, si tu en as une', 'Colle tout le texte, même s’il est court.', 6000)}<div className="rf-2 k">{Ligne('note', 'Ta note sur 5', '4,8', 4, true)}{Ligne('avis', 'Nombre d’avis', '12', 6, true)}</div></>,
-    genre: () => <>{T('C’est quel logement ?')}<Cartes choix={paires(GENRES)} v={x.genre} icones={I_GENRE} on={v => choisir({ genre: v })} /></>,
-    taille: () => <>{T('Il est grand comment ?')}<div className="rq-n">{([['voyageurs', 'Voyageurs', Users, 1, 16], ['chambres', 'Chambres', Door, 0, 20], ['lits', 'Lits', Bed, 1, 30], ['sdb', 'Salles de bain', Bathtub, 0, 12]] as const).map(([k, l, I, min, max]) => <div key={k}><I size={25} /><span>{l}</span><button type="button" aria-label={`${l} : un de moins`} disabled={x[k] <= min} onClick={() => maj({ [k]: x[k] - 1 })}><Minus size={18} weight="bold" /></button><b aria-live="polite">{x[k]}</b><button type="button" aria-label={`${l} : un de plus`} disabled={x[k] >= max} onClick={() => maj({ [k]: x[k] + 1 })}><Plus size={18} weight="bold" /></button></div>)}</div></>,
+    genre: () => <>{T('C’est quel logement ?', 'Réponds à ce que tu sais, passe le reste.')}<Cartes choix={paires(GENRES)} v={x.genre} icones={I_GENRE} on={v => choisir({ genre: v })} /></>,
+    taille: () => <>{T('Il est grand comment ?')}<div className="rq-n">{([['voyageurs', 'Voyageurs', Users, 0, 16], ['chambres', 'Chambres', Door, 0, 20], ['lits', 'Lits', Bed, 0, 30], ['sdb', 'Salles de bain', Bathtub, 0, 12]] as const).map(([k, l, I, min, max]) => <div key={k}><I size={25} /><span>{l}</span><button type="button" aria-label={`${l} : un de moins`} disabled={x[k] <= min} onClick={() => maj({ [k]: x[k] - 1 })}><Minus size={18} weight="bold" /></button><b aria-live="polite">{x[k]}</b><button type="button" aria-label={`${l} : un de plus`} disabled={x[k] >= max} onClick={() => maj({ [k]: x[k] + 1 })}><Plus size={18} weight="bold" /></button></div>)}</div></>,
     lieu: () => <>{T('Il est où ?', 'La ville ou le quartier suffit, garde ton adresse exacte pour Airbnb.')}{Ligne('ville', 'Ville ou quartier', 'Toulouse, quartier Saint-Cyprien', 120)}<div><p className="rq-t">Ce qu’on rejoint à pied</p>{puces('autour')}</div>{Texte('lieu', 'Combien de minutes, si tu sais', 'Métro à 4 minutes, boulangerie en bas de l’immeuble')}</>,
     pieces: () => <>{T('Où est-ce qu’on dort ?', 'Et ce qu’il y a en plus.')}{puces('pieces')}{Texte('couchages', 'Pièce par pièce, si tu veux préciser', 'Chambre 1 : lit de 160. Salon : canapé-lit pour deux.')}</>,
     equipements: () => <>{T('Il y a quoi sur place ?', 'Touche tout ce que tu as.')}<Cartes petites choix={equipements.map(q => [q.id, q.label] as const)} v={x.equipements} icones={I_EQ} on={v => basculer('equipements', v)} /></>,
-    affiches: () => <>{T('Et sur ton annonce ?', 'Touche ceux qui y sont déjà cochés. Je m’occupe des oubliés.')}{x.equipements.length ? <Cartes petites choix={equipements.filter(q => x.equipements.includes(q.id)).map(q => [q.id, q.label] as const)} v={x.affiches} icones={I_EQ} on={v => basculer('affiches', v)} /> : <p className="rf-t">Tu n’as rien coché à l’écran d’avant.</p>}</>,
+    affiches: () => <>{T('Et sur ton annonce ?', 'Touche ceux qui y sont déjà cochés. Je m’occupe des oubliés.')}<Cartes petites choix={equipements.filter(q => x.equipements.includes(q.id)).map(q => [q.id, q.label] as const)} v={x.affiches} icones={I_EQ} on={v => basculer('affiches', v)} /></>,
     arrivee: () => <>{T('Comment ils entrent ?')}<Cartes choix={paires(ENTREES)} v={x.entree} icones={I_ENTREE} on={v => maj({ entree: v })} /><div><p className="rq-t">À partir de quelle heure</p><Pastilles choix={paires(HEURES)} v={x.heure} on={v => maj({ heure: v })} /></div>{Texte('arrivee', 'Étage, stationnement, autre chose ?', '2e étage sans ascenseur, place gratuite dans la rue. N’écris aucun code.', 1200)}</>,
     public: () => <>{T(creation ? 'Tu aimerais accueillir qui ?' : 'Qui vient chez toi ?')}{puces('public')}{Texte('atouts', creation ? 'Ce que ton logement a de mieux pour eux' : 'Ce qu’ils aiment, ce qu’ils reprochent', creation ? 'Très calme la nuit, grande table pour manger ensemble' : 'Ils adorent la terrasse, on me parle souvent du bruit de la rue')}</>,
     regles: () => <>{T('Tes règles de la maison ?', 'Je les écris dans une forme qu’Airbnb accepte.')}{puces('regles')}{Texte('reglesTexte', creation ? 'Autre chose à demander' : 'Colle celles de ton annonce, avec tes consignes de départ', creation ? 'Sortir les poubelles en partant' : 'Copie le texte tel quel', 2600)}</>,
@@ -155,16 +128,16 @@ export default function Reponses({ creation, jeton, equipements }: { creation: b
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.apercu} alt={`Photo ${i + 1}`} /><span className="rf-no">{i + 1}</span><button type="button" className="rf-x" aria-label={`Retirer la photo ${i + 1}`} onClick={() => setPhotos(photos.filter(q => q !== p))}><X size={15} weight="bold" /></button></figure>)}</div>}
       {!creation && photos.length > 0 && <><div><p className="rq-t">Elles ont une légende ?</p><Pastilles choix={[['toutes', 'Toutes'], ['quelques', 'Quelques-unes'], ['aucune', 'Aucune']]} v={x.legendes} on={v => maj({ legendes: v as Saisie['legendes'] })} /></div><div><p className="rq-t">Rangées par pièce sur Airbnb ?</p><Pastilles choix={[['oui', 'Oui'], ['non', 'Non']]} v={x.parPiece} on={v => maj({ parPiece: v as Saisie['parPiece'] })} /></div></>}</>,
-    envoi: () => <>{T('Tout est bon ?', 'Touche une ligne pour la changer.')}<ul className="rq-re">{etapes.filter(k => k !== 'envoi').map(k => <li key={k}><button type="button" onClick={() => aller(etapes.indexOf(k))}><span>{NOMS[k]}</span><b>{RESUME[k] || 'À remplir'}</b><em>Changer</em></button></li>)}</ul><p className="rf-s">Je supprime tes photos 90 jours après la livraison. Elles ne deviennent jamais un exemple public sans ton accord écrit.</p></>,
+    envoi: () => <>{T('Tout est bon ?', 'Touche une ligne pour la changer.')}<ul className="rq-re">{etapes.filter(k => k !== 'envoi' && !(k === 'affiches' && !x.equipements.length)).map(k => <li key={k}><button type="button" onClick={() => aller(etapes.indexOf(k))}><span>{NOMS[k]}</span><b>{!sansReponse(k, x) && RESUME[k] ? RESUME[k] : 'Passé'}</b><em>Changer</em></button></li>)}</ul><p className="rf-s">Je supprime tes photos 90 jours après la livraison. Elles ne deviennent jamais un exemple public sans ton accord écrit.</p></>,
   }
-  const vide = FACULTATIVES.includes(e) && ({ equipements: !x.equipements.length, affiches: !x.affiches.length, regles: !x.regles.length && !x.reglesTexte.trim(), nom: !x.nom && !x.prix && !x.nuits } as Partial<Record<Etape, boolean>>)[e]
+  const vide = sansReponse(e, x), aucun = e === 'affiches' && !x.affiches.length
 
   return <div className="rq"><InlineStyle css={CSS} />
     <section className="rf-c rq-f" ref={haut} aria-label="Tes réponses">
       <div className="rq-h"><div><b>{NOMS[e]}</b><span>{n + 1} sur {etapes.length}</span></div><i style={{ ['--p' as string]: `${((n + 1) / etapes.length) * 100}%` }} /></div>
       <div className="rq-c" key={e}>{ecran[e]()}{erreur && <p className="rf-e" role="alert">{erreur}</p>}</div>
-      <div className="rq-a">{n > 0 && <button type="button" className="rq-r" aria-label="Question d’avant" onClick={() => aller(n - 1)}><ArrowLeft size={20} weight="bold" /></button>}
-        <button type="button" className={`rf-b${vide ? ' c' : ''}`} disabled={!!envoi || !pret} onClick={() => (e === 'envoi' ? void envoyer() : suite())}>{envoi ?? (e === 'envoi' ? 'Envoyer à Jason' : vide ? 'Passer' : 'Continuer')}</button></div>
+      <div className="rq-a">{n > 0 && <button type="button" className="rq-r" aria-label="Question d’avant" onClick={() => aller(voisin(-1))}><ArrowLeft size={20} weight="bold" /></button>}
+        <button type="button" className={`rf-b${vide ? ' c' : ''}`} disabled={!!envoi || !pret} onClick={() => (e === 'envoi' ? void envoyer() : suite())}>{envoi ?? (e === 'envoi' ? 'Envoyer à Jason' : vide ? 'Passer' : aucun ? 'Aucun n’y est' : 'Continuer')}</button></div>
     </section>
     <Apercu x={x} photo={photos[0]?.apercu} creation={creation} />
   </div>

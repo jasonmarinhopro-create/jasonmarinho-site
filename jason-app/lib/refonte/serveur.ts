@@ -9,7 +9,7 @@ import { sendEmail } from '@/lib/email/send'
 import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
-import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail, recuesEmail, reponseEmail, retrouverEmail } from './emails'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail, recuesEmail, reponseEmail, remarqueEmail, retrouverEmail } from './emails'
 import { corriges, lireCorrections, noterCorrection, type Correction } from './espace'
 import { changerSuivi, ETAPES_CLIENT, lireParrainage, lireSuivi, lireTelephone, peutRelancer, prochaineAction, type Changement, type Suivi } from './suivi'
 import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
@@ -125,9 +125,12 @@ const prevenir = (r: Refonte, sujet: string, texte: string) => sendAdminEmail({ 
 
 const attendClient = (r: Refonte | null): r is Refonte => !!r && r.statut === 'attend_client' && !r.retractation_at
 
+/** Entre l'envoi des réponses et la livraison : d'autres photos peuvent encore arriver */
+const enCours = (r: Refonte | null): r is Refonte => !!r && ['a_preparer', 'a_relire'].includes(r.statut) && !r.retractation_at
+
 export async function preparerPhoto(jeton: string, type: string): Promise<{ chemin: string; token: string } | { error: string }> {
   const r = await parJeton(jeton), ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[type]
-  if (!attendClient(r)) return { error: 'Tes réponses sont déjà envoyées.' }
+  if (!attendClient(r) && !enCours(r)) return { error: 'Ton annonce est déjà prête. Envoie tes photos à contact@guidhote.fr.' }
   if (!ext) return { error: 'Envoie des photos JPEG, PNG ou WebP.' }
   const st = getServiceClient().storage.from(BUCKET)
   const { data: deja } = await st.list(r.id, { limit: PHOTOS_MAX * 3 })
@@ -301,6 +304,34 @@ export async function suivreClient(jeton: string, c: Changement): Promise<Res> {
   const res = await suivre(r, c, 'client')
   if ('ok' in res) await prevenir(r, c.type === 'demande' ? 'Nouvelle demande d’un client' : ETAPES_CLIENT[(c as { cle: keyof typeof ETAPES_CLIENT }).cle], c.type === 'demande' ? 'Le client t’a écrit depuis sa page de commande. Lis sa demande dans l’admin.' : 'Le client vient de le cocher sur sa page de commande.')
   return res
+}
+/** Photos envoyées après les réponses : ajoutées à la suite, et Jason est prévenu */
+export async function ajouterPhotos(jeton: string, brutes: unknown): Promise<Res> {
+  const r = await parJeton(jeton)
+  if (!enCours(r)) return { error: 'Ton annonce est déjà prête. Envoie tes photos à contact@guidhote.fr.' }
+  const db = getServiceClient(), { data: fichiers, error: eList } = await db.storage.from(BUCKET).list(r.id, { limit: PHOTOS_MAX * 3 })
+  if (eList) return RATE
+  const connus = new Set((fichiers ?? []).map(f => `${r.id}/${f.name}`)), deja = lirePhotos(r.photos)
+  const neuves = lirePhotos(brutes).filter((p, i, t) => connus.has(p.chemin) && !deja.some(q => q.chemin === p.chemin) && t.findIndex(q => q.chemin === p.chemin) === i).slice(0, Math.max(0, PHOTOS_MAX - deja.length))
+  if (!neuves.length) return { error: deja.length >= PHOTOS_MAX ? `Tu as déjà envoyé ${PHOTOS_MAX} photos.` : 'Les photos ne sont pas arrivées. Réessaie.' }
+  const { data, error } = await db.from('refontes').update({ photos: [...deja, ...neuves] }).eq('id', r.id).in('statut', ['a_preparer', 'a_relire']).select('id')
+  if (error || !data?.length) return RATE
+  const mot = neuves.length > 1 ? `J’ai ajouté ${neuves.length} photos.` : 'J’ai ajouté une photo.'
+  const note = await suivre(r, { type: 'demande', texte: mot }, 'client')
+  if ('error' in note) log.warn('photos ajoutées, non notées', { numero: r.numero })
+  await prevenir(r, 'Nouvelles photos d’un client', `${mot} Elles sont à la suite des autres dans l’admin.`)
+  return { ok: true }
+}
+/** Jason écrit le premier : e-mail au client, et remarque visible sur sa page */
+export async function remarquer(id: string, brut: string): Promise<Res> {
+  const r = await parId(id), s = (await suivis([id])).get(id)
+  if (!r?.paye_at || !s || r.statut === 'remboursee') return { error: 'Cette commande est fermée.' }
+  const c: Changement = { type: 'remarque', texte: brut }, vu = changerSuivi(s, c, 'jason', new Date().toISOString(), '')
+  if ('erreur' in vu) return { error: vu.erreur }
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...remarqueEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), texte: vu.demandes[vu.demandes.length - 1].texte }) })
+  if (!env.ok) return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' }
+  const res = await suivre(r, c, 'jason')
+  return 'ok' in res ? res : { error: 'L’e-mail est parti, mais ta remarque n’est pas notée sur sa page.' }
 }
 /** Jason répond à une demande : e-mail au client, et réponse visible sur sa page */
 export async function repondre(id: string, demande: string, brut: string): Promise<Res> {

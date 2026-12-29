@@ -17,6 +17,12 @@ export async function demanderPhoto(jeton: string, type: string) {
   if (!(await passe('photo', 150))) return TROP
   return S.preparerPhoto(String(jeton), String(type))
 }
+export async function ajouterPhotos(jeton: string, photos: unknown) {
+  if (!(await passe('photos-plus', 20))) return TROP
+  const r = await S.ajouterPhotos(String(jeton), photos)
+  if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
+  return r
+}
 export async function envoyerReponses(jeton: string, reponses: unknown, photos: unknown) {
   if (!(await passe('reponses', 20))) return TROP
   const r = await S.recevoirReponses(String(jeton), reponses, photos)

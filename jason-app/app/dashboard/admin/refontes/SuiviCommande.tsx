@@ -10,7 +10,7 @@ import { useToast } from '@/components/ui/Toast'
 import { euros, jourDuPoint, jourLong, limiteLivraison } from '@/lib/refonte/regles'
 import { DEMANDE_MAX, etapesClient, type Changement, type Cle, type EtapeClient } from '@/lib/refonte/suivi'
 import { parisToday } from '@/lib/stripe/deposit-window'
-import { relancer, rembourser, repondre, suivre } from './actions'
+import { relancer, remarquer, rembourser, repondre, suivre } from './actions'
 import Lettre from './Lettre'
 import type { Detail, Faire } from './types'
 
@@ -54,10 +54,10 @@ function PenseBete({ d }: { d: Detail }) {
 }
 
 export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Detail; parrainage: string | null; occupe: boolean; faire: Faire }) {
-  const toast = useToast(), { confirm, dialog } = useConfirm(), [lettre, setLettre] = useState(false), [neuve, setNeuve] = useState(''), [tout, setTout] = useState(false), [rep, setRep] = useState<{ id: string; t: string } | null>(null)
+  const toast = useToast(), { confirm, dialog } = useConfirm(), [lettre, setLettre] = useState(false), [neuve, setNeuve] = useState(''), [ailleurs, setAilleurs] = useState(false), [tout, setTout] = useState(false), [rep, setRep] = useState<{ id: string; t: string } | null>(null)
   const { cle } = d.action, [avant, accent] = titre(cle, d.prenom), ferme = d.statut === 'remboursee' || !!d.retractation_at
   const changer = (c: Changement, bien: string) => faire(() => suivre(d.id, c), bien)
-  const attente = d.suivi.demandes.filter(x => !x.fait_at), reglees = d.suivi.demandes.filter(x => x.fait_at).reverse()
+  const attente = d.suivi.demandes.filter(x => !x.fait_at), reglees = d.suivi.demandes.filter(x => x.fait_at && x.de !== 'remarque').reverse(), miennes = d.suivi.demandes.filter(x => x.de === 'remarque')
   const gestes = etapesClient(d.creation), peutInviter = (d.creation || d.statut === 'livree') && !d.en_ligne_at && !ferme
   const remb = async () => { if (await confirm({ title: 'Rembourser', message: `${euros(d.prix)} repartent sur la carte de ${d.prenom}. Un e-mail part aussi. On ne peut pas revenir en arrière.`, confirmLabel: `Rembourser ${euros(d.prix)}`, danger: true })) await faire(() => rembourser(d.id), 'Remboursement parti') }
   const mailto = `mailto:${d.email}?subject=${encodeURIComponent(`Ta commande n° ${d.numero}`)}`
@@ -94,13 +94,15 @@ export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Det
         {peutInviter && <button className="rk-pl" onClick={() => setLettre(true)}><PaperPlaneTilt size={22} /><span>{d.invitation_at ? `Ta lettre est partie le ${jour(d.invitation_at)}` : 'Ta lettre est prête'}<small>{d.creation ? 'Son compte, le guide en images et ton invitation' : 'Le guide en images et ton invitation'}</small></span><ArrowRight size={18} /></button>}
         <p className="rk-vi">{d.prenom} peut aussi le dire depuis sa page, et tu reçois un e-mail.</p>
       </section>
-      <section className="hh-c rk-w1" id="demandes"><h2>Ses demandes</h2>
+      <section className="hh-c rk-w1" id="demandes"><h2>Vos échanges</h2>
         <div className="rk-dm">
           {!d.suivi.demandes.length && <p className="rk-vi" style={{ marginTop: 0 }}>Rien pour l’instant. Ce que {d.prenom} t’écrit depuis sa page arrive ici.</p>}
+          {miennes.slice(tout ? 0 : -2).map(x => <div className="rk-bu me" key={x.id}><p>{x.texte}</p><small>Envoyée le {court(x.at)}</small></div>)}
           {[...attente, ...(tout ? reglees : [])].map(x => <div className={`rk-bu${x.de === 'jason' ? ' n' : ''}${x.fait_at ? ' ok' : ''}`} key={x.id}><p>{x.texte}</p>{x.reponse && <p className="r">{x.reponse}</p>}{rep?.id === x.id ? <form className="rk-rp" onSubmit={async e => { e.preventDefault(); if (await faire(() => repondre(d.id, x.id, rep.t), `Réponse envoyée à ${d.prenom}`)) setRep(null) }}><textarea autoFocus aria-label={`Ta réponse à ${d.prenom}`} placeholder={`Ta réponse à ${d.prenom}`} maxLength={DEMANDE_MAX} value={rep.t} onChange={e => setRep({ id: x.id, t: e.target.value })} /><div><button className="rk-ok" disabled={occupe || rep.t.trim().length < 3}><PaperPlaneTilt size={14} weight="bold" />Envoyer</button><button type="button" className="rk-lk" onClick={() => setRep(null)}>Annuler</button></div></form> : <small>{x.fait_at ? <>{x.reponse ? 'Répondue' : 'Réglée'} le {court(x.fait_at)}<button className="rk-lk" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: false }, 'Demande rouverte')}>Rouvrir</button></> : <>{x.de === 'client' && <button className="rk-ok" disabled={occupe} onClick={() => setRep({ id: x.id, t: '' })}>Répondre</button>}<button className={x.de === 'client' ? 'rk-lk' : 'rk-ok'} disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: true }, 'Demande réglée')}>{x.de === 'client' ? 'Régler sans répondre' : <><Check size={14} weight="bold" />C’est réglé</>}</button>{x.de === 'jason' ? 'Notée par toi' : 'Reçue'} le {court(x.at)}</>}</small>}</div>)}
           {!!reglees.length && <button className="rk-lk" style={{ justifySelf: 'start' }} onClick={() => setTout(!tout)}>{tout ? 'Masquer les réglées' : `Voir ${reglees.length > 1 ? `les ${reglees.length} réglées` : 'la demande réglée'}`}</button>}
         </div>
-        <form className="rk-ec" onSubmit={async e => { e.preventDefault(); if (await changer({ type: 'demande', texte: neuve }, 'Demande notée')) setNeuve('') }}><input type="text" aria-label="Noter une demande reçue ailleurs" placeholder="Noter une demande" maxLength={DEMANDE_MAX} value={neuve} onChange={e => setNeuve(e.target.value)} /><button aria-label="Ajouter" disabled={occupe || neuve.trim().length < 3}><Plus size={18} weight="bold" /></button></form>
+        <form className="rk-ec" onSubmit={async e => { e.preventDefault(); if (await (ailleurs ? changer({ type: 'demande', texte: neuve }, 'Demande notée') : faire(() => remarquer(d.id, neuve), `Remarque envoyée à ${d.prenom}`))) setNeuve('') }}><textarea rows={1} aria-label={ailleurs ? 'Noter une demande reçue ailleurs' : `Ta remarque à ${d.prenom}`} placeholder={ailleurs ? `Ce que ${d.prenom} t’a demandé` : `Une remarque à ${d.prenom}`} maxLength={DEMANDE_MAX} value={neuve} onChange={e => setNeuve(e.target.value)} /><button aria-label={ailleurs ? 'Noter' : 'Envoyer'} disabled={occupe || neuve.trim().length < 3}>{ailleurs ? <Plus size={18} weight="bold" /> : <PaperPlaneTilt size={17} weight="bold" />}</button></form>
+        <p className="rk-vi">{ailleurs ? 'Toi seul la vois.' : 'Elle part par e-mail et s’affiche sur sa page.'} <button className="rk-lk" onClick={() => setAilleurs(!ailleurs)}>{ailleurs ? 'Lui écrire' : 'Noter une demande reçue ailleurs'}</button></p>
       </section>
       <PenseBete d={d} />
     </>}

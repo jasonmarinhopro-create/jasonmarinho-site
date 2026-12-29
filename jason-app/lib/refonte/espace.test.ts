@@ -15,7 +15,7 @@ describe('espace du client', () => {
     let s = lireSuivi({ notes: 'secret', demandes: [{ id: 'j', de: 'jason', texte: 'noté pour moi', at: T, fait_at: T }, { id: 'c', de: 'client', texte: 'Le jardin ?', at: '2026-12-30T08:00:00Z' }] })
     s = changerSuivi(s, { type: 'repondre', id: 'c', texte: 'Oui, c’est ajouté.' }, 'jason', '2026-12-30T09:00:00Z', 'x') as typeof s
     const j = journal({ ...d, recu_at: '2026-12-29T12:00:00Z' }, s)
-    expect(j.map(x => x.texte)).toEqual(['Je t’ai répondu', 'Tu m’as écrit', 'Tu m’as envoyé tes réponses et 12 photos', 'Tu as passé la commande n° 4'])
+    expect(j.map(x => x.texte)).toEqual(['Je t’ai répondu', 'Tu m’as écrit', 'Tu m’as envoyé tes réponses et tes photos', 'Tu as passé la commande n° 4'])
     expect(JSON.stringify(j)).not.toMatch(/secret|noté pour moi/)
   })
   it('situation : une seule à la fois, retard dit franchement', () => {

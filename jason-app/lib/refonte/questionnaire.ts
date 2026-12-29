@@ -31,7 +31,7 @@ export interface Saisie {
   legendes: 'toutes' | 'quelques' | 'aucune' | ''; parPiece: 'oui' | 'non' | ''
 }
 export const VIDE: Saisie = {
-  titre: '', description: '', note: '', avis: '', genre: '', voyageurs: 2, chambres: 1, lits: 1, sdb: 1, ville: '', autour: [], lieu: '', pieces: [], couchages: '',
+  titre: '', description: '', note: '', avis: '', genre: '', voyageurs: 0, chambres: 0, lits: 0, sdb: 0, ville: '', autour: [], lieu: '', pieces: [], couchages: '',
   equipements: [], affiches: [], entree: '', heure: '', arrivee: '', public: [], atouts: '', regles: [], reglesTexte: '', nom: '', prix: '', nuits: '', numero: '', numeroValeur: '', legendes: '', parPiece: '',
 }
 
@@ -39,21 +39,28 @@ export type Etape = 'annonce' | 'genre' | 'taille' | 'lieu' | 'pieces' | 'equipe
 export const etapesDe = (creation: boolean): Etape[] => creation
   ? ['genre', 'taille', 'lieu', 'pieces', 'equipements', 'arrivee', 'public', 'regles', 'nom', 'numero', 'photos', 'envoi']
   : ['annonce', 'lieu', 'pieces', 'equipements', 'affiches', 'arrivee', 'public', 'regles', 'photos', 'envoi']
-/** Étapes que le client peut passer sans rien écrire */
-export const FACULTATIVES: Etape[] = ['equipements', 'affiches', 'regles', 'nom']
-
-/** Ce qui manque pour quitter une étape, ou null */
+/** Rien n'est obligatoire (Jason, 29/12/2026 : « s'il n'y a pas, il n'y a pas »), sauf le titre à refaire et les photos : sans eux, pas d'annonce */
 export function manque(e: Etape, x: Saisie, photos: number): string | null {
+  if (e === 'annonce') return x.titre.trim() ? null : 'Copie le titre actuel de ton annonce.'
+  if (e === 'photos') return photos >= PHOTOS_MIN ? null : `Ajoute au moins ${PHOTOS_MIN} photos. Tu pourras en envoyer d’autres après.`
+  return null
+}
+
+/** Rien répondu à cette étape : le bouton devient « Passer » */
+export function sansReponse(e: Etape, x: Saisie): boolean {
+  const t = (...v: Array<string | string[] | number>) => v.every(y => (typeof y === 'string' ? !y.trim() : Array.isArray(y) ? !y.length : !y))
   switch (e) {
-    case 'annonce': return x.titre.trim() ? null : 'Copie le titre actuel de ton annonce.'
-    case 'genre': return x.genre ? null : 'Touche une réponse.'
-    case 'lieu': return x.ville.trim().length < 2 ? 'Écris la ville ou le quartier.' : x.autour.length || x.lieu.trim().length > 4 ? null : 'Touche au moins une chose à pied, ou écris-la.'
-    case 'pieces': return x.pieces.length || x.couchages.trim().length > 4 ? null : 'Touche au moins un lit, ou décris-le.'
-    case 'arrivee': return !x.entree ? 'Dis comment ils entrent.' : !x.heure ? 'Choisis une heure.' : null
-    case 'public': return x.public.length || x.atouts.trim().length > 4 ? null : 'Touche au moins une réponse.'
-    case 'numero': return !x.numero ? 'Touche une réponse.' : x.numero === 'oui' && x.numeroValeur.trim().length < 5 ? 'Recopie ton numéro.' : null
-    case 'photos': return photos >= PHOTOS_MIN ? null : `Ajoute au moins ${PHOTOS_MIN} photos.`
-    default: return null
+    case 'genre': return t(x.genre)
+    case 'taille': return t(x.voyageurs, x.chambres, x.lits, x.sdb)
+    case 'lieu': return t(x.ville, x.autour, x.lieu)
+    case 'pieces': return t(x.pieces, x.couchages)
+    case 'equipements': return t(x.equipements)
+    case 'arrivee': return t(x.entree, x.heure, x.arrivee)
+    case 'public': return t(x.public, x.atouts)
+    case 'regles': return t(x.regles, x.reglesTexte)
+    case 'nom': return t(x.nom, x.prix, x.nuits)
+    case 'numero': return t(x.numero)
+    default: return false
   }
 }
 
@@ -69,7 +76,8 @@ export function composer(x: Saisie, creation: boolean, ids: string[]) {
     couchages: phrase(x.pieces, x.couchages),
     arrivee: phrase([x.entree, x.heure ? `à partir de ${x.heure}` : ''].filter(Boolean), x.arrivee),
     voyageurs: phrase(x.public, x.atouts), regles: phrase(x.regles, x.reglesTexte),
-    equipements: Object.fromEntries(ids.map(id => [id, etat(id)])),
+    // Étape passée : on ne sait pas, on ne dit pas « il n'en a pas »
+    equipements: x.equipements.length ? Object.fromEntries(ids.map(id => [id, etat(id)])) : {},
     logement: creation ? { nom: x.nom, genre: x.genre, voyageurs: x.voyageurs, chambres: x.chambres, lits: x.lits, sdb: x.sdb, prix: x.prix, nuits: x.nuits, numero: x.numero, numeroValeur: x.numeroValeur } : null,
   }
 }

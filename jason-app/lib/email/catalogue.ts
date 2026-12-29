@@ -15,7 +15,7 @@ import { adminTextToHtml } from './admin'
 import { buildEmail, emailBtn, emailCitation, emailEtapes, emailInfoBlock, emailP, escHtml } from './template'
 import { buildProMonthlyEmail, buildMonthlyRecapEmail, previousMonth } from '@/lib/visibility/pro-monthly'
 import { proEmail, hoteEmail, hoteManuelEmail, adminEmail } from '@/lib/demandes/emails'
-import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail, recuesEmail, reponseEmail, retrouverEmail } from '@/lib/refonte/emails'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail, recuesEmail, reponseEmail, remarqueEmail, retrouverEmail } from '@/lib/refonte/emails'
 import { messageInvitation } from '@/lib/refonte/regles'
 import { inscriptionEmail } from '@/lib/auth/nouveau-membre'
 
@@ -43,6 +43,7 @@ export function emailCatalogue(): CatalogueItem[] {
   add(G, 'refonte-rappel', 'Client', 'Tu relances en un clic : son compte ou son invitation', () => rappelEmail({ ...ref, creation: true, quoi: 'compte' }))
   add(G, 'refonte-recues', 'Client', 'Ses réponses et ses photos arrivent', () => recuesEmail({ ...ref, photos: 14, limite: '2027-01-06', creation: false }))
   add(G, 'refonte-reponse', 'Client', 'Tu réponds à sa demande', () => reponseEmail({ ...ref, question: 'Peux-tu parler du jardin ?', reponse: 'Oui, je l’ai ajouté dans la deuxième partie de la description.' }))
+  add(G, 'refonte-remarque', 'Client', 'Tu lui laisses une remarque', () => remarqueEmail({ ...ref, texte: 'Il me manque une photo de la chambre, prise depuis la porte. Tu peux me l’envoyer ?' }))
   add(G, 'refonte-retrouver', 'Client', 'Il a perdu le lien de sa commande', () => retrouverEmail({ prenom: ref.prenom, commandes: [ref] }))
   add(G, 'refonte-livraison', 'Client', 'Tu envoies le rapport', () => livraisonEmail({ ...ref, mot: 'Ta plus belle pièce arrivait en septième. C’est le changement que je ferais avant tous les autres.' }))
   add(G, 'refonte-en-ligne', 'Client', 'Tu as mis son annonce en ligne', () => enLigneEmail({ ...ref, annonce: 'https://www.airbnb.fr/rooms/12345678' }))
@@ -113,7 +114,7 @@ export const PARCOURS: Array<{ public: 'hote' | 'voyageur' | 'pro' | 'toi'; labe
       { etape: 'Arrivée', ids: ['confirmation', 'compte-admin', 'driing'] },
       { etape: 'Trouver un pro', ids: ['demande-partie', 'demande-sans-pro', 'demande-manuel'] },
       { etape: 'Réservation en direct', ids: ['signe-hote', 'loyer', 'caution-bloquee', 'checkin'] },
-      { etape: 'Refonte d’annonce', ids: ['refonte-commande', 'creation-commande', 'refonte-recues', 'refonte-relance', 'refonte-rappel', 'refonte-reponse', 'refonte-retrouver', 'creation-invitation', 'refonte-livraison', 'refonte-en-ligne', 'refonte-point', 'refonte-renonciation', 'refonte-remboursement'] },
+      { etape: 'Refonte d’annonce', ids: ['refonte-commande', 'creation-commande', 'refonte-recues', 'refonte-relance', 'refonte-rappel', 'refonte-reponse', 'refonte-remarque', 'refonte-retrouver', 'creation-invitation', 'refonte-livraison', 'refonte-en-ligne', 'refonte-point', 'refonte-renonciation', 'refonte-remboursement'] },
       { etape: 'Au fil du temps', ids: ['entre-hotes', 'reset'] },
     ],
   },

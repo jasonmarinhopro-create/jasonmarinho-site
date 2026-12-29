@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { EQUIPEMENTS } from './bareme'
 import { equipementsOublies, lireReponses } from './regles'
-import { composer, etapesDe, manque, reprendre, VIDE, type Saisie } from './questionnaire'
+import { composer, etapesDe, manque, reprendre, sansReponse, VIDE, type Saisie } from './questionnaire'
 
 const ids = EQUIPEMENTS.map(e => e.id)
 const x: Saisie = { ...VIDE, genre: 'Maison', voyageurs: 4, ville: 'Sète', autour: ['Plage'], pieces: ['Lit de 160'], equipements: [ids[0], ids[1]], affiches: [ids[0]], entree: 'Boîte à clés', heure: '16 h', public: ['Familles'], prix: '85,5', numero: 'demande', titre: 'Maison' }
@@ -20,11 +20,16 @@ describe('questionnaire du client', () => {
       expect(lireReponses(composer(min, creation, ids), creation).ok).toBe(true)
     }
   })
-  it('dit ce qui manque', () => {
-    expect(manque('genre', VIDE, 0)).toBeTruthy(); expect(manque('photos', VIDE, 2)).toContain('3'); expect(manque('numero', { ...VIDE, numero: 'oui' }, 0)).toBeTruthy()
-    expect(manque('regles', VIDE, 0)).toBeNull()
+  it('rien n’est obligatoire, sauf le titre à refaire et trois photos', () => {
+    expect(etapesDe(true).filter(e => manque(e, VIDE, 3))).toEqual([]); expect(etapesDe(false).filter(e => manque(e, VIDE, 3))).toEqual(['annonce'])
+    expect(manque('photos', VIDE, 2)).toContain('3')
+    const c = lireReponses(composer(VIDE, true, ids), true), r = lireReponses(composer({ ...VIDE, titre: 'T2' }, false, ids))
+    expect(c.ok && [c.r.lieu, c.r.arrivee, c.r.equipements, c.r.logement?.numero]).toEqual(['', '', {}, null]); expect(r.ok).toBe(true)
   })
-  it('une création sans type de logement est refusée', () => expect(lireReponses(composer({ ...x, genre: '' }, true, ids), true).ok).toBe(false))
+  it('« Passer » tant que l’écran est vide', () => {
+    expect(etapesDe(true).filter(e => !sansReponse(e, VIDE))).toEqual(['photos', 'envoi'])
+    expect(sansReponse('taille', { ...VIDE, lits: 1 })).toBe(false); expect(sansReponse('lieu', { ...VIDE, autour: ['Gare'] })).toBe(false)
+  })
   it('une saisie abîmée ne casse rien', () => {
     expect(reprendre(null)).toEqual(VIDE)
     expect(reprendre({ ville: 'Sète', autour: [3], voyageurs: '4', inconnu: 1 })).toEqual({ ...VIDE, ville: 'Sète' })

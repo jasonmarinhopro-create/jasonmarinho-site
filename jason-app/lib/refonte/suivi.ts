@@ -5,7 +5,7 @@ import { AIRBNB_HOTE, jourDuPoint, limiteLivraison, ouvre } from './regles'
 
 export const ETAPES_CLIENT = { compte: 'Compte Airbnb créé', annonce: 'Annonce créée et calendrier bloqué', cohote: 'Invitation co-hôte envoyée' } as const
 export type EtapeClient = keyof typeof ETAPES_CLIENT
-export interface Demande { id: string; de: 'client' | 'jason'; texte: string; at: string; fait_at: string | null; reponse: string | null; repondu_at: string | null }
+export interface Demande { id: string; de: 'client' | 'jason' | 'remarque'; texte: string; at: string; fait_at: string | null; reponse: string | null; repondu_at: string | null }
 export interface Suivi { etapes: Partial<Record<EtapeClient, string>>; demandes: Demande[]; notes: string; relance_at: string | null }
 export const DEMANDE_MAX = 1500
 export const DEMANDES_MAX = 60
@@ -22,7 +22,7 @@ export function lireSuivi(v: unknown): Suivi {
   for (const k of Object.keys(ETAPES_CLIENT) as EtapeClient[]) { const d = date(e[k]); if (d) etapes[k] = d }
   const demandes = (Array.isArray(o.demandes) ? o.demandes : []).flatMap((x): Demande[] => {
     const d = (x ?? {}) as Record<string, unknown>, t = texte(d.texte, DEMANDE_MAX), at = date(d.at)
-    return t && at && typeof d.id === 'string' ? [{ id: d.id, de: d.de === 'jason' ? 'jason' : 'client', texte: t, at, fait_at: date(d.fait_at), reponse: texte(d.reponse, DEMANDE_MAX) || null, repondu_at: date(d.repondu_at) }] : []
+    return t && at && typeof d.id === 'string' ? [{ id: d.id, de: d.de === 'jason' || d.de === 'remarque' ? d.de : 'client', texte: t, at, fait_at: date(d.fait_at), reponse: texte(d.reponse, DEMANDE_MAX) || null, repondu_at: date(d.repondu_at) }] : []
   })
   return { etapes, demandes, notes: texte(o.notes, 5000), relance_at: date(o.relance_at) }
 }
@@ -32,6 +32,8 @@ export type Changement =
   | { type: 'demande'; texte: string }
   | { type: 'traiter'; id: string; fait: boolean }
   | { type: 'repondre'; id: string; texte: string }
+  /** Jason écrit le premier : visible sur la page du client, rien à régler */
+  | { type: 'remarque'; texte: string }
   | { type: 'notes'; notes: string }
 
 /** Applique un changement, ou dit pourquoi c'est refusé */
@@ -46,6 +48,12 @@ export function changerSuivi(s: Suivi, c: Changement, qui: 'client' | 'jason', a
     if (t.length < 3) return { erreur: 'Écris ta demande.' }
     if (s.demandes.length >= DEMANDES_MAX) return { erreur: 'Il y a déjà beaucoup de demandes. Écris à contact@guidhote.fr.' }
     return { ...s, demandes: [...s.demandes, { id, de: qui, texte: t, at, fait_at: null, reponse: null, repondu_at: null }] }
+  }
+  if (qui === 'jason' && c.type === 'remarque') {
+    const t = texte(c.texte, DEMANDE_MAX)
+    if (t.length < 3) return { erreur: 'Écris ta remarque.' }
+    if (s.demandes.length >= DEMANDES_MAX) return { erreur: 'Il y a trop de messages sur cette commande. Écris-lui par e-mail.' }
+    return { ...s, demandes: [...s.demandes, { id, de: 'remarque', texte: t, at, fait_at: at, reponse: null, repondu_at: null }] }
   }
   if (qui === 'jason' && c.type === 'repondre') {
     const t = texte(c.texte, DEMANDE_MAX), d = s.demandes.find(x => x.id === c.id)

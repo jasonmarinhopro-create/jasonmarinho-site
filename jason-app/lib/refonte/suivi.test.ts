@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AIRBNB_HOTE, messageInvitation } from './regles'
-import { avecParrainage, changerSuivi, lireParrainage, lireSuivi, MENTION_PARRAINAGE, lireTelephone, peutRelancer, prochaineAction, retard, type Etat, type Suivi } from './suivi'
+import { avecParrainage, changerSuivi, enAttente, lireParrainage, lireSuivi, MENTION_PARRAINAGE, lireTelephone, peutRelancer, prochaineAction, retard, type Etat, type Suivi } from './suivi'
 
 const pa = (e: Etat, s: Suivi, jour = '2026-12-30') => prochaineAction(e, s, jour)
 const T = '2026-12-29T10:00:00.000Z', vide = lireSuivi(null)
@@ -26,6 +26,11 @@ describe('suivi du client', () => {
   })
   const r: Etat = { creation: true, statut: 'attend_client', paye_at: T, recu_at: null, livre_at: null, feu_vert_at: null, en_ligne_at: null, retractation_at: null, invitation_at: null, point_at: null }
   const tout = { ...vide, etapes: { compte: T, annonce: T, cohote: T } }
+  it('remarque de Jason : visible du client, rien à régler, jamais écrite par le client', () => {
+    const s = ok(changerSuivi(vide, { type: 'remarque', texte: 'Il manque la chambre' }, 'jason', T, 'm'))
+    expect(lireSuivi(s).demandes[0]).toMatchObject({ de: 'remarque', texte: 'Il manque la chambre' }); expect(enAttente(s)).toBe(0)
+    expect(changerSuivi(vide, { type: 'remarque', texte: 'Coucou' }, 'client', T, 'm')).toHaveProperty('erreur')
+  })
   it('une seule action à la fois, chez la bonne personne', () => {
     expect(pa(r, vide)).toEqual({ qui: 'toi', cle: 'message' })
     expect(pa({ ...r, invitation_at: T }, vide)).toEqual({ qui: 'client', cle: 'photos' })

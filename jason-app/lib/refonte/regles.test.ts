@@ -67,7 +67,7 @@ describe('refonte : règles', () => {
   })
   it('réponses du client', () => {
     expect(rep()).toMatchObject({ note: 4.62, avis: 3 })
-    expect(lireReponses({ ...brutes, equipements: {} })).toMatchObject({ ok: false })
+    expect(lireReponses({ ...brutes, equipements: {} })).toMatchObject({ ok: true, r: { equipements: {} } })
     expect(lireReponses(null)).toMatchObject({ ok: false })
   })
   it('brouillon : ce qui bloque est nommé', () => {
@@ -82,6 +82,10 @@ describe('refonte : règles', () => {
     expect(n.apres.score).toBeGreaterThan(n.avant.score)
     expect(CHANGEMENTS.reduce((t, c) => t + n.points[c], n.avant.score)).toBe(n.apres.score)
     expect(n.points.regles).toBe(0)
+  })
+  it('photo envoyée après la préparation : rangée à la fin, légende à écrire', () => {
+    const l = lireBrouillon(brouillon, 5)!
+    expect(l.b.photos[4]).toMatchObject({ n: 5, legende: '' }); expect(l.erreurs.join()).toContain('légende')
   })
   it('rien ne part sans tout cocher et sans le mot de Jason', () => {
     const tout = Object.fromEntries(CHANGEMENTS.map(c => [c, true]))

@@ -5,7 +5,7 @@ import { ArrowDown } from '@phosphor-icons/react/dist/ssr'
 import InlineStyle from '@/components/ui/InlineStyle'
 import { quand, type Dates } from '@/lib/refonte/espace'
 import { adressesPhotos, enRetard, invitationEnvoyee, parJeton, suivis, traces, verifierPaiement } from '@/lib/refonte/serveur'
-import { A_CREER, limiteRetractation, jourLong, lireBrouillon, lirePhotos, peutRenoncer, type Reponses as R } from '@/lib/refonte/regles'
+import { A_CREER, limiteRetractation, jourLong, lireBrouillon, lirePhotos, peutRenoncer, PHOTOS_MAX, type Reponses as R } from '@/lib/refonte/regles'
 import { EQUIPEMENTS } from '@/lib/refonte/bareme'
 import Cadre from '../Cadre'
 import Reponses from './Reponses'
@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
   const [tous, vus, invitation_at] = await Promise.all([suivis([r.id]), traces(r.id), invitationEnvoyee(r.id)])
   const mien = tous.get(r.id) ?? lireSuivi(null), photos = lirePhotos(r.photos), l = r.statut === 'livree' ? lireBrouillon(r.brouillon, photos.length) : null
   const d: Dates = { ...r, ...vus, invitation_at, creation, paye_at: r.paye_at!, nbPhotos: photos.length }
-  const suivi = <MonSuivi jeton={r.jeton} creation={creation} etapes={mien.etapes} demandes={mien.demandes.filter(x => x.de === 'client').map(x => ({ id: x.id, texte: x.texte, at: quand(x.at), fait: !!x.fait_at, reponse: x.reponse }))} inviter={!r.en_ligne_at && (creation || !!r.feu_vert_at)} />
+  const suivi = <MonSuivi jeton={r.jeton} creation={creation} etapes={mien.etapes} place={['a_preparer', 'a_relire'].includes(r.statut) ? PHOTOS_MAX - photos.length : 0} demandes={mien.demandes.filter(x => x.de !== 'jason').map(x => ({ jason: x.de === 'remarque', id: x.id, texte: x.texte, at: quand(x.at), fait: !!x.fait_at, reponse: x.reponse }))} inviter={!r.en_ligne_at && (creation || !!r.feu_vert_at)} />
   const urls = await adressesPhotos(r)
   const bouton = r.statut === 'attend_client' ? <a className="rf-b" href="#reponses">Répondre<ArrowDown size={17} weight="bold" /></a> : l && !r.feu_vert_at ? <a className="rf-b" href="#rapport">Voir mon annonce<ArrowDown size={17} weight="bold" /></a> : r.en_ligne_at && r.lien !== A_CREER ? <a className="rf-b" href={r.lien} target="_blank" rel="noopener noreferrer">Voir mon annonce sur Airbnb</a> : null
   const docs = <Documents base={base} facture={!!r.facture_num} livre={l ? r.livre_at : null} supprimees={!!r.photos_supprimees_at} />

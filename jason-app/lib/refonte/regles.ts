@@ -105,7 +105,7 @@ export const jourLong = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDa
 // ─── Réponses du client ───────────────────────────────────────────────
 
 export type EtatEquipement = 'affiche' | 'oublie' | 'non'
-export interface Logement { nom: string; genre: string; voyageurs: number; chambres: number; lits: number; sdb: number; prix: number | null; nuits: number | null; numero: 'oui' | 'demande' | 'inconnu'; numeroValeur: string }
+export interface Logement { nom: string; genre: string; voyageurs: number; chambres: number; lits: number; sdb: number; prix: number | null; nuits: number | null; numero: 'oui' | 'demande' | 'inconnu' | null; numeroValeur: string }
 export interface Reponses {
   /** Création seulement : ce qu'une annonce existante dirait déjà */
   logement?: Logement | null
@@ -140,20 +140,14 @@ export function lireReponses(brut: unknown, creation = false): { ok: true; r: Re
   }
   if (creation) Object.assign(r, { titre: '', description: '', legendes: 'aucune', parPiece: false, note: null, avis: null })
   if (!creation && !r.titre) return { ok: false, erreur: 'Copie le titre actuel de ton annonce.' }
-  if (r.lieu.length < 10) return { ok: false, erreur: 'Dis où est le logement et ce qu’il y a à pied autour.' }
-  if (r.couchages.length < 5) return { ok: false, erreur: 'Décris les pièces et les lits.' }
-  if (r.arrivee.length < 5) return { ok: false, erreur: 'Dis comment tes voyageurs entrent.' }
-  if (r.voyageurs.length < 5) return { ok: false, erreur: creation ? 'Dis qui tu aimerais accueillir.' : 'Dis qui vient chez toi et ce qu’ils aiment.' }
   if (creation) {
     const g = obj(b.logement), entier = (v: unknown, max: number) => Math.round(nombre(v, max) ?? 0)
-    const logement: Logement = { nom: txt(g.nom, 80), genre: txt(g.genre, 40), voyageurs: entier(g.voyageurs, 50), chambres: entier(g.chambres, 50), lits: entier(g.lits, 50), sdb: entier(g.sdb, 50), prix: nombre(g.prix, 10_000), nuits: nombre(g.nuits, 365), numero: g.numero === 'oui' || g.numero === 'demande' ? g.numero : 'inconnu', numeroValeur: g.numero === 'oui' ? txt(g.numeroValeur, 40) : '' }
-    if (!logement.genre || !logement.voyageurs) return { ok: false, erreur: 'Dis quel logement c’est et combien de voyageurs il accueille.' }
+    const logement: Logement = { nom: txt(g.nom, 80), genre: txt(g.genre, 40), voyageurs: entier(g.voyageurs, 50), chambres: entier(g.chambres, 50), lits: entier(g.lits, 50), sdb: entier(g.sdb, 50), prix: nombre(g.prix, 10_000), nuits: nombre(g.nuits, 365), numero: g.numero === 'oui' || g.numero === 'demande' || g.numero === 'inconnu' ? g.numero : null, numeroValeur: g.numero === 'oui' ? txt(g.numeroValeur, 40) : '' }
     r.logement = logement
   }
-  for (const { id, label } of EQUIPEMENTS) {
+  for (const { id } of EQUIPEMENTS) {
     const v = eq[id]
-    if (v !== 'affiche' && v !== 'oublie' && v !== 'non') return { ok: false, erreur: `Réponds pour l’équipement « ${label} ».` }
-    r.equipements[id] = creation && v === 'affiche' ? 'oublie' : v
+    if (v === 'affiche' || v === 'oublie' || v === 'non') r.equipements[id] = creation && v === 'affiche' ? 'oublie' : v
   }
   return { ok: true, r }
 }
@@ -196,6 +190,9 @@ export function lireBrouillon(brut: unknown, nbPhotos: number): { b: Brouillon; 
     essentiel: (Array.isArray(x.essentiel) ? x.essentiel : []).map(obj).map(e => ({ titre: txt(e.titre, 60), texte: txt(e.texte, 200) })).filter(e => e.titre && e.texte).slice(0, 3),
     aVerifier: liste(x.aVerifier, 20, 300),
   }
+  // Photos envoyées après la préparation : rangées à la fin, avec une légende à écrire
+  const plus = Math.max(0, ...b.photos.map(p => p.n))
+  if (b.photos.length && b.photos.length === plus) for (let n = plus + 1; n <= nbPhotos; n++) b.photos.push({ n, legende: '', piece: 'Ajoutée ensuite' })
   const erreurs: string[] = []
   if (b.titres.length < 5) erreurs.push(`Il faut 5 titres, il y en a ${b.titres.length}.`)
   for (const t of b.titres) if ([...t].length > TITRE_MAX) erreurs.push(`Titre trop long (${[...t].length} sur ${TITRE_MAX}) : « ${t} »`)
