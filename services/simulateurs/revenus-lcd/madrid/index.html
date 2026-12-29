@@ -62,7 +62,7 @@
     .src{font-size:12.5px;color:var(--tl);line-height:1.6}
     .src a{color:var(--g);text-decoration:none;border-bottom:1px solid rgba(0,76,63,.25)}
     .facts-src{max-width:1000px;margin:12px auto 0;padding:0 24px;text-align:center}
-    .sec{padding:clamp(48px,7vw,80px) 0 0}
+    .sec{padding:clamp(40px,5vw,60px) 0 0}
     .sec h2{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;letter-spacing:-.025em;font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:10px 0 14px}
     .sec p{color:var(--tm);font-weight:300;font-size:16px;line-height:1.75;margin:0 0 14px}
     .types{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
@@ -106,7 +106,13 @@
     .faq p{margin:10px 0 0;font-size:14.5px}
     @media(max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--bd)}.types{grid-template-columns:repeat(2,1fr)}.changes{grid-template-columns:1fr}}
     @media(max-width:640px){.months{gap:4px;height:72px}.ml{gap:4px}}
-    @media print{#nav,nav#nav,.actions,footer,#footer-mount{display:none!important}body{padding-top:0}}
+    .cta-s{padding-bottom:clamp(48px,7vw,80px)}
+    .cta-b{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;background:radial-gradient(420px 420px at 100% 0,rgba(255,213,107,.2),transparent 70%),var(--g);border-radius:26px;padding:clamp(28px,4.4vw,52px)}
+    .cta-b>div{flex:1 1 420px;min-width:0}
+    .sec .cta-b h2{color:#fff;margin:0 0 10px}.sec .cta-b h2 em{color:var(--y);display:block}
+    .sec .cta-b p{color:rgba(255,255,255,.84);margin:0;max-width:560px}
+    @media(max-width:640px){table{min-width:0;font-size:14px}.tbl-wrap :is(th,td){padding-left:6px;padding-right:6px}.tbl-wrap th{white-space:normal;letter-spacing:.02em;font-size:10.5px;vertical-align:bottom}}
+    @media print{#nav,nav#nav,.actions,.cta-s,footer,#footer-mount{display:none!important}body{padding-top:0}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Louer en courte durée à Madrid en 2026 : revenus, saisons et règles", "description": "Madrid en location courte durée : 68 % d'occupation, 110 € la nuit en moyenne. Revenus par logement, saisons, règles locales, sources citées.", "datePublished": "2026-05-17", "dateModified": "2026-11-10", "author": {"@type": "Person", "name": "Jason Marinho", "url": "https://guidhote.fr"}, "publisher": {"@type": "Organization", "name": "Guidhôte", "logo": {"@type": "ImageObject", "url": "https://guidhote.fr/logo.webp"}}, "image": "https://guidhote.fr/img/villes/large/madrid.webp", "mainEntityOfPage": "https://guidhote.fr/services/simulateurs/revenus-lcd/madrid"}</script>
   <script type="application/ld+json" data-schema-bc>
@@ -247,10 +253,12 @@
   </div>
 </section>
 
-<section style="background:var(--g);color:#fff;padding:clamp(48px,7vw,84px) 16px;text-align:center;margin-top:clamp(48px,7vw,80px)">
-  <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:0 auto 12px;max-width:620px;line-height:1.15">Tu loues déjà à Madrid ? <em style="color:var(--y)">Compare tes vrais chiffres</em></h2>
-  <p style="color:rgba(255,255,255,.8);max-width:540px;margin:0 auto 22px;font-weight:300">Avec un compte gratuit, tu suis tes réservations, ton occupation et tes revenus réels face au marché de Madrid.</p>
-  <a class="btn" href="https://app.guidhote.fr/auth/register">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+<section class="sec cta-s">
+  <div class="wrap"><div class="cta-b">
+    <div><h2>Tu loues déjà à Madrid ? <em>Compare tes vrais chiffres</em></h2>
+    <p>Avec un compte gratuit, tu suis tes réservations, ton occupation et tes revenus réels face au marché de Madrid.</p></div>
+    <a class="btn" href="https://app.guidhote.fr/auth/register">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
+  </div></div>
 </section>
 
 <script defer src="/footer.js"></script>
