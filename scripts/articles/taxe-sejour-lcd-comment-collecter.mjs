@@ -16,10 +16,10 @@ export default {
       content: [
         { type: 'p', text: 'La taxe de séjour est instaurée par chaque commune. Elle s\'applique par voyageur et par nuit. Elle varie de 0,20 € à 5 € selon la commune, le type d\'hébergement et son classement.' },
         { type: 'ul', items: [
-          'Hébergement non classé (Airbnb classique) : généralement 5 % du tarif HT par nuit/personne, plafonné à ~5 €',
+          'Hébergement non classé (Airbnb classique) : 1 à 5 % du prix HT de la nuit par personne, selon le taux voté par la commune',
           'Meublé de tourisme classé (1 à 5 étoiles) : tarif fixe par catégorie (0,80 € à 4,30 €/nuit/personne)',
           'Exempts : enfants -18 ans, contrat saisonnier de travail, urgence sanitaire',
-          'Plafonnement : la taxe ne peut pas dépasser le tarif le plus élevé de l\'hôtellerie 4 étoiles de la commune',
+          'Plafond du non classé : le tarif le plus élevé voté par la commune pour les hébergements classés',
         ]},
         { type: 'tip', text: 'Vérifie le montant exact pour ta commune sur taxesejour.impots.gouv.fr : tu as un simulateur officiel qui calcule exactement ce que tu dois facturer.' },
       ],

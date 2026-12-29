@@ -1,0 +1,408 @@
+{
+  "slug": "taxe-de-sejour",
+  "titre": "Taxe de séjour sur Airbnb : qui la collecte, et combien ?",
+  "question": "taxe de séjour Airbnb comment ça marche",
+  "miniature": {
+    "modele": "geant",
+    "geant": "TAXE",
+    "signe": "",
+    "phrase": "c’est à *toi* ou pas ?",
+    "fond": "/img/blog/chambre-coucher-lcd-7-regles-sommeil-avis-voyageurs.webp"
+  },
+  "voix": {
+    "sid": 5,
+    "vitesse": 1.02
+  },
+  "musique": "calme",
+  "ton": "enjoue",
+  "publication": "2027-01-07T17:00:00.000Z",
+  "scenes": [
+    {
+      "type": "accroche",
+      "chapitre": "La réponse en 10 secondes",
+      "fond": "vert",
+      "photo": "/img/blog/taxe-sejour-lcd-comment-collecter.webp",
+      "de": 400,
+      "vers": 22,
+      "unite": "€",
+      "avant_label": "Le séjour, 4 nuits",
+      "apres_label": "La taxe à collecter",
+      "suite": [
+        "Sur Airbnb : collectée pour toi",
+        "En direct : c’est à toi"
+      ],
+      "dit": [
+        "Un séjour de quatre nuits, quatre cents euros.",
+        "Dans l'exemple qu'on va faire, il y a vingt-deux euros de taxe de séjour en plus.",
+        "Sur Airbnb, la plateforme s'en occupe. En réservation directe, c'est à toi ! Je te montre comment."
+      ]
+    },
+    {
+      "type": "points",
+      "chapitre": "La taxe de séjour, c’est quoi ?",
+      "titre": "Une taxe *de la commune*",
+      "points": [
+        {
+          "a": 1,
+          "t": "Votée par la commune"
+        },
+        {
+          "a": 2,
+          "t": "Payée par le voyageur"
+        },
+        {
+          "a": 3,
+          "t": "Par personne et par nuit"
+        }
+      ],
+      "source": "economie.gouv.fr, obligations des hébergeurs",
+      "dit": [
+        "D'abord, c'est quoi, cette taxe ?",
+        "C'est ta commune qui la vote, si elle le souhaite.",
+        "C'est le voyageur qui la paie, en plus du prix de ta nuit.",
+        "Et elle se compte par personne et par nuit.",
+        "Donc retiens bien ça : cet argent n'est jamais à toi. Il ne fait que passer !"
+      ]
+    },
+    {
+      "type": "points",
+      "chapitre": "Sur Airbnb : collectée pour toi",
+      "num": "1",
+      "titre": "Sur *Airbnb*",
+      "points": [
+        {
+          "a": 1,
+          "t": "Airbnb encaisse le paiement"
+        },
+        {
+          "a": 2,
+          "t": "Airbnb collecte la taxe"
+        },
+        {
+          "a": 3,
+          "t": "Airbnb la reverse à la commune"
+        }
+      ],
+      "source": "economie.gouv.fr. Loueur non professionnel, plateforme qui encaisse le paiement",
+      "dit": [
+        "Premier cas : la réservation passe par Airbnb.",
+        "Tu loues en non professionnel, et c'est Airbnb qui encaisse le paiement.",
+        "Alors c'est à Airbnb de collecter la taxe.",
+        "Et c'est à Airbnb de la reverser à la commune.",
+        "Ne la redemande surtout pas à ton voyageur : il l'a déjà payée !"
+      ]
+    },
+    {
+      "type": "points",
+      "chapitre": "En direct : c’est à toi",
+      "num": "2",
+      "titre": "En *réservation directe*",
+      "points": [
+        {
+          "a": 1,
+          "t": "Tu la demandes au voyageur"
+        },
+        {
+          "a": 2,
+          "t": "Tu la reverses à la commune"
+        },
+        {
+          "a": 3,
+          "t": "Pareil si le site n’encaisse pas le paiement"
+        }
+      ],
+      "mention": "Je suis co-fondateur de Driing",
+      "mention_a": 4,
+      "source": "economie.gouv.fr, obligations des hébergeurs",
+      "dit": [
+        "Deuxième cas : la réservation directe.",
+        "Là, c'est à toi de demander la taxe à ton voyageur.",
+        "Et c'est à toi de la reverser à la commune.",
+        "Même chose si tu passes par un site qui n'encaisse pas le paiement à ta place.",
+        "Ça vaut aussi pour Driing, la plateforme de réservation directe dont je suis co-fondateur : pense à vérifier qui collecte."
+      ]
+    },
+    {
+      "type": "fiche",
+      "chapitre": "L’exemple : 4 nuits, 2 adultes",
+      "titre": "Un séjour *en direct*",
+      "lignes": [
+        [
+          "4 nuits à 100 €",
+          "400 €"
+        ],
+        [
+          "Voyageurs",
+          "2 adultes"
+        ]
+      ],
+      "total": [
+        "Taux voté par la commune",
+        "5 %"
+      ],
+      "note": "Meublé non classé. Chaque commune choisit son taux, entre 1 et 5 %.",
+      "beats": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "dit": [
+        "Alors, combien tu dois demander ? On fait le calcul ensemble.",
+        "Quatre nuits à cent euros, dans un meublé non classé.",
+        "Deux adultes.",
+        "Et dans cet exemple, la commune a voté cinq pour cent.",
+        "Chez toi, ce sera peut-être moins : pour un non classé, c'est entre un et cinq pour cent."
+      ]
+    },
+    {
+      "type": "etapes",
+      "chapitre": "Le calcul, étape par étape",
+      "titre": "Le *calcul*",
+      "etapes": [
+        {
+          "a": 1,
+          "nom": "Prix de la nuit, par personne",
+          "val": "100 ÷ 2 = 50 €"
+        },
+        {
+          "a": 2,
+          "nom": "Taux de la commune : 5 %",
+          "val": "2,50 €",
+          "fort": true
+        },
+        {
+          "a": 3,
+          "nom": "2 adultes × 4 nuits",
+          "val": "20 €"
+        },
+        {
+          "a": 4,
+          "nom": "Part du département, s’il l’a votée : 10 %",
+          "val": "+ 2 €"
+        },
+        {
+          "a": 5,
+          "nom": "Taxe à collecter",
+          "val": "22 €",
+          "total": true
+        }
+      ],
+      "source": "Code général des collectivités territoriales, art. L2333-30 et L3333-1",
+      "dit": [
+        "C'est parti !",
+        "Cent euros la nuit, à deux : ça fait cinquante euros par personne.",
+        "Cinq pour cent de cinquante euros : deux euros cinquante, par adulte et par nuit.",
+        "Deux adultes, quatre nuits : vingt euros.",
+        "Souvent, le département ajoute dix pour cent de cette taxe. Donc deux euros de plus.",
+        "Total : vingt-deux euros ! C'est ce que tu demandes, en plus de tes quatre cents euros.",
+        "Et il y a un plafond : tu ne dépasses jamais le tarif le plus élevé voté par ta commune."
+      ]
+    },
+    {
+      "type": "points",
+      "chapitre": "Les enfants ne paient pas",
+      "titre": "Les *enfants* ne paient pas",
+      "points": [
+        {
+          "a": 1,
+          "t": "Moins de 18 ans : exonérés"
+        },
+        {
+          "a": 2,
+          "t": "Ils comptent pour diviser le prix"
+        },
+        {
+          "a": 3,
+          "t": "Seuls les adultes paient"
+        }
+      ],
+      "source": "Code général des collectivités territoriales, art. L2333-31",
+      "dit": [
+        "Attention, il y a un oubli très fréquent !",
+        "Les moins de dix-huit ans ne paient pas la taxe de séjour.",
+        "Pour trouver le prix par personne, tu divises par tous les occupants, enfants compris.",
+        "Mais ensuite, tu ne comptes que les adultes."
+      ]
+    },
+    {
+      "type": "comparaison",
+      "chapitre": "Meublé classé : un tarif fixe",
+      "titre": "Et si ton meublé est *classé* ?",
+      "avant": [
+        "Non classé, 5 % du prix",
+        22
+      ],
+      "apres": [
+        "Classé 3 étoiles, 1,50 € voté",
+        13.2
+      ],
+      "unite": "€ de taxe",
+      "decimales": 2,
+      "baisse": true,
+      "legende": "Exemple : même séjour, 2 adultes, 4 nuits",
+      "dit": [
+        "Et si ton meublé est classé, avec des étoiles officielles ?",
+        "Alors ce n'est plus un pourcentage, c'est un tarif fixe, par adulte et par nuit. Non classé, on était à vingt-deux euros.",
+        "Avec un tarif voté à un euro cinquante pour trois étoiles, on passe à treize euros vingt.",
+        "C'est ton voyageur qui fait l'économie, pas toi. Mais ton prix total devient plus attirant !"
+      ],
+      "precision": "Tarif d’exemple. Le tien : taxesejour.impots.gouv.fr"
+    },
+    {
+      "type": "points",
+      "chapitre": "Ce que tu dois faire, en 4 gestes",
+      "titre": "En direct : *4 gestes*",
+      "points": [
+        {
+          "a": 1,
+          "t": "Trouve ton tarif officiel"
+        },
+        {
+          "a": 2,
+          "t": "Affiche la taxe à part du prix"
+        },
+        {
+          "a": 3,
+          "t": "Note les nuits et les adultes"
+        },
+        {
+          "a": 4,
+          "t": "Reverse-la à la date fixée"
+        }
+      ],
+      "source": "Tarifs par commune : taxesejour.impots.gouv.fr",
+      "dit": [
+        "Concrètement, en réservation directe, tu as quatre gestes à faire.",
+        "Un : cherche le tarif de ta commune sur le site officiel des impôts, taxe séjour. || Un : cherche le tarif de ta commune sur taxesejour.impots.gouv.fr.",
+        "Deux : affiche la taxe à part, pour que ton voyageur comprenne ce qu'il paie.",
+        "Trois : note chaque séjour, avec les nuits et le nombre d'adultes.",
+        "Quatre : reverse le tout à la date fixée par ta commune. Elle n'est pas la même partout !"
+      ]
+    },
+    {
+      "type": "points",
+      "chapitre": "Les deux vérifications de janvier",
+      "titre": "À vérifier *en janvier*",
+      "points": [
+        {
+          "a": 1,
+          "t": "Le tarif : il peut changer au 1er janvier"
+        },
+        {
+          "a": 3,
+          "t": "Le régime : au réel ou au forfait"
+        }
+      ],
+      "source": "economie.gouv.fr, obligations des hébergeurs",
+      "dit": [
+        "Et comme on est en janvier, fais deux petites vérifications.",
+        "La première : ton tarif. Les communes peuvent le changer au premier janvier.",
+        "Donc ne recopie pas celui de l'an dernier !",
+        "La deuxième : le régime. Quelques communes ont choisi un forfait, payé par l'hébergeur.",
+        "Un appel à ta mairie, et tu es tranquille pour l'année."
+      ]
+    },
+    {
+      "type": "fin",
+      "chapitre": "Calcule la tienne",
+      "fond": "vert",
+      "titre": "Calcule *ta taxe* de séjour",
+      "bouton": "Simulateur gratuit : lien en description",
+      "question": "C’est combien par nuit, dans ta commune ?",
+      "dit": [
+        "Pour ne pas te tromper, j'ai fait un simulateur gratuit.",
+        "Le lien est en description : tu mets ton prix, tes voyageurs, et il calcule.",
+        "Et dis-moi en commentaire : dans ta commune, c'est combien par nuit ?"
+      ]
+    }
+  ],
+  "partage": {
+    "pages": [
+      {
+        "page": "services/simulateurs/taxe-de-sejour/index.html",
+        "modele": "section",
+        "avant": "<section class=\"sec\" id=\"explication\">"
+      },
+      {
+        "page": "blog/taxe-sejour-lcd-comment-collecter/index.html",
+        "modele": "article",
+        "apres": "<p class=\"art-p\">Depuis 2019, Airbnb et Booking collectent"
+      }
+    ],
+    "site": {
+      "accroche": "Qui la collecte, *et combien ?*",
+      "resume": "Je t'explique quand Airbnb s'occupe de la taxe de séjour et quand c'est à toi. Puis je fais le calcul complet sur un séjour en direct.",
+      "points": [
+        "Sur Airbnb, elle est collectée pour toi",
+        "En réservation directe, c'est à toi",
+        "Les moins de 18 ans ne paient pas"
+      ],
+      "note": "Exemple : 4 nuits à 100 €, 2 adultes, meublé non classé, taux de 5 % voté par la commune et 10 % pour le département, soit 22 €."
+    },
+    "facebook": "Taxe de séjour : tu sais quand c'est à toi de la demander, et quand surtout pas ?\n\nSi la réservation passe par Airbnb, la plateforme la collecte et la reverse à la commune. Ne la redemande pas à ton voyageur, il l'a déjà payée.\n\nEn réservation directe, par contre, c'est à toi. Exemple : 4 nuits à 100 €, 2 adultes, une commune qui a voté 5 %. Tu demandes 22 € en plus de tes 400 €, et tu les reverses à la commune.\n\nL'oubli que je vois souvent : les moins de 18 ans ne paient pas.\n\nJ'ai fait le calcul étape par étape dans ma nouvelle vidéo, avec les deux choses à vérifier en janvier.\n\nEt toi, c'est combien par nuit dans ta commune ?",
+    "linkedin": {
+      "theme": "editorial",
+      "slides": [
+        {
+          "type": "couverture",
+          "kicker": "Taxe de séjour",
+          "titre": "Taxe de séjour : *c'est à toi* ou à la plateforme ?",
+          "sous_titre": "La règle, le calcul et deux vérifications de janvier"
+        },
+        {
+          "type": "liste",
+          "titre": "Qui la collecte ?",
+          "items": [
+            "Airbnb encaisse le paiement : c'est Airbnb",
+            "Réservation directe : c'est toi",
+            "Un site qui n'encaisse pas : c'est toi"
+          ]
+        },
+        {
+          "type": "liste",
+          "titre": "Le calcul, 4 nuits à 100 €, 2 adultes",
+          "items": [
+            "100 € ÷ 2 = 50 € par personne",
+            "5 % voté par la commune = 2,50 €",
+            "2 adultes × 4 nuits = 20 €",
+            "Département, 10 % de la taxe = 2 €"
+          ]
+        },
+        {
+          "type": "chiffre",
+          "kicker": "À collecter",
+          "valeur": "22 €",
+          "label": "en plus des 400 € du séjour, dans cet exemple de meublé non classé"
+        },
+        {
+          "type": "point",
+          "kicker": "L'oubli fréquent",
+          "titre": "Les *moins de 18 ans* ne paient pas",
+          "texte": "Ils comptent pour diviser le prix de la nuit, mais seuls les adultes paient la taxe."
+        },
+        {
+          "type": "question",
+          "titre": "Tu as vérifié ton tarif depuis le 1er janvier ?",
+          "texte": "Dis-le-moi en commentaire."
+        }
+      ],
+      "legende": "La taxe de séjour n'est jamais ton argent. Mais en réservation directe, c'est à toi de la demander.\n\nLa règle pour un loueur non professionnel tient en deux phrases :\n\n- La plateforme encaisse le paiement : elle collecte la taxe et la reverse à la commune.\n- Tu loues en direct, ou par un site qui n'encaisse pas : tu la collectes et tu la reverses.\n\nUn exemple, pour un meublé non classé : 4 nuits à 100 €, 2 adultes, une commune qui a voté 5 % et un département qui ajoute 10 % de la taxe. Tu demandes 22 € en plus de tes 400 €.\n\nDeux vérifications à faire en janvier :\n\n1. Ton tarif : les communes peuvent le changer au 1er janvier. Le tarif officiel se trouve sur taxesejour.impots.gouv.fr.\n2. Le régime de ta commune : au réel, ou au forfait payé par l'hébergeur.\n\nJ'en ai fait une vidéo, avec le calcul étape par étape. Elle est à côté du simulateur gratuit.\n\nEt toi, tu as déjà vérifié ton tarif 2027 ?",
+      "hashtags": [
+        "#locationcourteduree",
+        "#taxedesejour",
+        "#airbnb"
+      ],
+      "sources": [
+        {
+          "titre": "economie.gouv.fr, taxe de séjour, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        },
+        {
+          "titre": "Direction générale des collectivités locales, guide des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        }
+      ]
+    }
+  }
+}
