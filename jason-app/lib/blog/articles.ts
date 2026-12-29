@@ -31,7 +31,7 @@ export const BLOG_CATEGORIES: Record<BlogCategory, { label: string; color: strin
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   { slug: 'creer-conciergerie-airbnb-2025', categorySlug: 'conciergerie', date: '2026-05-02', readTime: 10, title: 'Créer sa conciergerie Airbnb en 2025 : les étapes essentielles pour démarrer' },
-  { slug: 'driing-plateforme-vacances-sans-commissions', categorySlug: 'driing', date: '2026-05-02', readTime: 6, title: 'Driing : la plateforme de vacances sans commissions qui change la donne' },
+  { slug: 'driing-plateforme-vacances-sans-commissions', categorySlug: 'driing', date: '2026-05-02', readTime: 5, title: 'Driing : comment ça marche, combien ça coûte et pour qui' },
   { slug: 'google-my-business-hotes-lcd', categorySlug: 'visibilite', date: '2026-05-02', readTime: 6, title: 'Pourquoi Google My Business est indispensable pour les hôtes LCD en 2025' },
   { slug: 'location-courte-duree-impots-france', categorySlug: 'fiscalite', date: '2026-05-02', readTime: 9, title: 'Impôts Airbnb 2027 : le guide complet pour déclarer ta location' },
   { slug: 'messages-airbnb-automatiser', categorySlug: 'automatisation', date: '2026-05-02', readTime: 4, title: 'Les 5 messages Airbnb à automatiser absolument dès cette semaine' },
