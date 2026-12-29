@@ -238,7 +238,7 @@ export const EUROPE = {
     sources: [dna('es/sevilla/seville/overview', 'octobre 2026'), EUROSTAT],
   },
   Valencia: {
-    titre: 'Rentabilité Airbnb à Valencia (Espagne) : combien ça rapporte ?', annonces: '7 311', voyageurs: V(2067160, 2038470, 5712674, 4621865, 478655),
+    titre: 'Rentabilité Airbnb à Valencia en Espagne : combien ?', annonces: '7 311', voyageurs: V(2067160, 2038470, 5712674, 4621865, 478655),
     description: (c, e) => `Un T2 à Valencia, en Espagne : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais. Limite de 2 % par quartier votée en 2026, Fallas, plages.`,
     retenir: (c, e) => [
       'Depuis mars 2026, les logements touristiques sont limités à <b>2 % du parc</b> dans chaque quartier.',
@@ -301,7 +301,7 @@ export const EUROPE = {
       ['Le code CIN', 'À demander sur la base du ministère du Tourisme, puis à afficher devant le logement et dans l\'annonce.'],
       ['La déclaration des voyageurs', 'L\'identité de chaque voyageur se transmet à la police sur le portail Alloggiati, dans les 24 heures.'],
       ['Dans le centre', 'La ville a gelé les changements d\'usage vers le tourisme en attendant son règlement.'],
-      ['Ce qui se prépare', 'Un plafond de 120 jours et l\'obligation d\'habiter l\'immeuble sont évoqués. Rien de voté à notre connaissance.'] ],
+      ['Ce qui se prépare', 'Un plafond de 120 jours et l\'obligation d\'habiter l\'immeuble sont évoqués. Rien de voté à ma connaissance.'] ],
     reglesSource: { t: 'BnB Academy, règlements des villes d\'art', u: 'https://www.bnbacademy.it/blog/regolamenti-comunali-affitti-brevi-citta-arte' },
     idees: [
       ['Reçois en personne le premier soir', 'Ou organise une arrivée très claire : l\'Italie est exigeante sur le contrôle d\'identité.'],
