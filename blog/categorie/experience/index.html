@@ -38,7 +38,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}
@@ -54,8 +55,9 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 [{"@context":"https://schema.org","@type":"CollectionPage","name":"Expérience : Blog location courte durée","description":"Accueil, ménage, avis 5 étoiles, gestion voyageurs : tous les articles pour une expérience voyageur irréprochable.","url":"https://guidhote.fr/blog/categorie/experience","inLanguage":"fr-FR","isPartOf":{"@type":"Blog","name":"Blog Guidhôte","url":"https://guidhote.fr/blog"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://guidhote.fr/blog"},{"@type":"ListItem","position":3,"name":"Expérience","item":"https://guidhote.fr/blog/categorie/experience"}]}]
 </script>
 <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-blog">
 <header class="hero">
   <div class="s-in">
     <div class="brd"><a href="/">Accueil</a> · <a href="/blog">Blog</a> · <span>Expérience</span></div>
@@ -67,7 +69,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 <main class="main">
   <div class="grid">
       <a href="/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</h2>
           <p class="card-d">Un voyageur demande de partir plus tard ? 6 règles pour dire oui ou non, caler le ménage, fixer un supplément et garder un check-in suivant serein.</p>
@@ -75,7 +77,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Gel et dégât des eaux en LCD : 6 réflexes pour protéger ton logement pendant une vague de froid</h2>
           <p class="card-d">Vague de froid entre deux séjours : 6 réflexes pour éviter le tuyau gelé, limiter un dégât des eaux et bien déclarer le sinistre à ton assureur.</p>
@@ -83,7 +85,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/avis-airbnb-2026-lcd-6-regles-relire-saison-3-chantiers-2027-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Avis Airbnb 2026 en LCD : 6 règles pour relire ta saison et en tirer 3 chantiers pour 2027</h2>
           <p class="card-d">Rassembler, classer, chiffrer, lire les notes Airbnb, décoder les 5 étoiles courtes, prioriser : 6 règles pour tirer 3 chantiers concrets de tes avis 2026.</p>
@@ -91,7 +93,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Panne de chauffage dans ta LCD en hiver : la procédure en 6 étapes pour sauver l'arrivée du voyageur</h2>
           <p class="card-d">Chaudière, radiateur ou poêle en panne pendant un séjour : 6 étapes pour réagir vite, trouver un dépanneur, offrir un plan B et éviter l'avis 1 étoile.</p>
@@ -99,7 +101,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réveillon du 31 décembre en LCD : 7 règles pour cadrer la soirée dans ton logement et éviter dégâts et plaintes voisins</h2>
           <p class="card-d">Fête interdite, caution doublée, voyageur vérifié, voisins prévenus, capteur de bruit, départ cadré : 7 règles pour sécuriser le réveillon en LCD.</p>
@@ -107,7 +109,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/logement-lcd-ski-7-regles-saison-2026-2027-fideliser-voyageurs" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/logement-lcd-ski-7-regles-saison-2026-2027-fideliser-voyageurs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Logement LCD au ski : 7 règles pour réussir la saison 2026-2027 et faire revenir tes voyageurs</h2>
           <p class="card-d">Vacances, équipement ski, chauffage, livret, tarifs, bulletin avalanche, fidélisation : 7 règles pour un logement LCD au ski qui remplit en 2026-2027.</p>
@@ -115,7 +117,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/decoration-noel-lcd-6-regles-sublimer-logement-sans-alourdir-turnover" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/decoration-noel-lcd-6-regles-sublimer-logement-sans-alourdir-turnover-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Décoration de Noël en LCD : 6 règles pour sublimer ton logement sans alourdir ton turnover</h2>
           <p class="card-d">Volume, style, sécurité, stockage, ménage, photos : 6 règles concrètes pour décorer ton logement LCD pour Noël sans plomber ton turnover ni tes avis.</p>
@@ -123,7 +125,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/communiquer-equipe-menage-lcd-6-regles-turnover-fluide" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/communiquer-equipe-menage-lcd-6-regles-turnover-fluide-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Communiquer avec ton équipe de ménage LCD : 6 règles pour un turnover fluide sans appels de dernière minute</h2>
           <p class="card-d">Canal unique, fiche de passage, planning iCal, photos, bilan mensuel : 6 règles pour cadrer les échanges avec ton équipe de ménage en LCD.</p>
@@ -131,7 +133,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/depannage-airbnb-trouver-artisan-fiable-avant-panne" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/depannage-airbnb-trouver-artisan-fiable-avant-panne-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Dépannage Airbnb : 7 réflexes pour trouver ton artisan avant la première panne</h2>
           <p class="card-d">Fuite, panne de courant, serrure bloquée entre deux voyageurs : 7 réflexes pour choisir un plombier ou un électricien fiable avant l'urgence.</p>
@@ -139,7 +141,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/adaptateurs-prises-usb-lcd-voyageurs-etrangers-2026" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/adaptateurs-prises-usb-lcd-voyageurs-etrangers-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Adaptateurs de prises et chargeurs USB en LCD : 7 essentiels à fournir à tes voyageurs étrangers en 2026</h2>
           <p class="card-d">Prises internationales, USB-C, multiprise, chargeur sans fil : 7 essentiels pour équiper ta location courte durée et rassurer tes voyageurs étrangers.</p>
@@ -147,7 +149,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reclamation-voyageur-pendant-sejour-methode-5-etapes" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/reclamation-voyageur-pendant-sejour-methode-5-etapes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réclamation voyageur pendant le séjour : la méthode en 5 étapes pour désamorcer et sauver l'avis</h2>
           <p class="card-d">Un voyageur se plaint pendant son séjour ? La méthode en 5 étapes pour désamorcer, éviter le mauvais avis et parfois finir sur un 5 étoiles.</p>
@@ -155,7 +157,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/kit-hivernal-lcd-7-essentiels-avant-novembre-avis-5-etoiles" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/kit-hivernal-lcd-7-essentiels-avant-novembre-avis-5-etoiles-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Kit hivernal en LCD : 7 essentiels à ajouter avant novembre pour transformer tes séjours d'hiver en avis 5 étoiles</h2>
           <p class="card-d">Plaids, tapis d'entrée, kit dégivrage, boissons chaudes, idées d'activités : 7 essentiels à prévoir avant novembre pour des séjours d'hiver réussis.</p>
@@ -163,7 +165,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/early-check-in-lcd-6-solutions-accueillir-voyageur-avant-heure" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/early-check-in-lcd-6-solutions-accueillir-voyageur-avant-heure-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Early check-in en LCD : 6 solutions pour accueillir un voyageur avant l'heure sans épuiser ton équipe ménage</h2>
           <p class="card-d">Un voyageur arrive à 11 h pour un check-in à 15 h ? 6 solutions pour gérer l'arrivée anticipée sans casser ton turnover ni ton avis.</p>
@@ -171,7 +173,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/panne-courant-eau-internet-lcd-7-reflexes-coupure-sejour" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/panne-courant-eau-internet-lcd-7-reflexes-coupure-sejour-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Panne courant, eau ou internet en LCD : 7 réflexes pour gérer une coupure pendant un séjour sans avis négatif</h2>
           <p class="card-d">Coupure de courant, box en panne, fuite ou chauffe-eau en panne pendant un séjour : 7 réflexes pour protéger ton voyageur, ton logement et tes avis.</p>
@@ -179,7 +181,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/lave-linge-seche-linge-lcd-6-criteres-equiper-debloquer-sejours-longs" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/lave-linge-seche-linge-lcd-6-criteres-equiper-debloquer-sejours-longs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Lave-linge et sèche-linge en LCD : 6 critères pour équiper ton logement et débloquer les séjours longs</h2>
           <p class="card-d">Type, capacité, cycles courts, emplacement, règles d'usage : 6 critères pour installer un lave-linge ou un sèche-linge et attirer les séjours longs.</p>
@@ -187,7 +189,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reception-colis-voyageurs-lcd-6-regles-livraisons-sejour" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/reception-colis-voyageurs-lcd-6-regles-livraisons-sejour-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réception de colis voyageurs en LCD : 6 règles pour gérer les livraisons pendant un séjour sans galère</h2>
           <p class="card-d">Commandes en ligne, courses, valise retardée : 6 règles pour organiser la réception des colis de tes voyageurs en LCD sans t'y épuiser.</p>
@@ -195,7 +197,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/consommables-lcd-7-regles-eviter-rupture-voyageur" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/consommables-lcd-7-regles-eviter-rupture-voyageur-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Consommables en LCD : 7 règles pour ne plus jamais tomber en rupture chez ton voyageur</h2>
           <p class="card-d">Papier toilette, savon, café, produits ménagers : 7 règles pour gérer tes consommables en location courte durée sans rupture ni marge écrasée.</p>
@@ -203,7 +205,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/turnover-j0-lcd-7-regles-enchainer-checkout-checkin-meme-jour" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/turnover-j0-lcd-7-regles-enchainer-checkout-checkin-meme-jour-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Turnover J+0 en LCD : 7 règles pour enchaîner un check-out et un check-in le même jour sans stress</h2>
           <p class="card-d">Check-out 11 h, check-in 15 h : 7 règles pour organiser un turnover LCD le même jour sans épuiser ton équipe ménage ni décevoir un voyageur pressé.</p>
@@ -211,7 +213,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/odeurs-lcd-6-regles-ambiance-olfactive-argument-avis-5-etoiles" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/odeurs-lcd-6-regles-ambiance-olfactive-argument-avis-5-etoiles-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Odeurs en LCD : 6 règles pour transformer l'ambiance olfactive de ton logement en argument à 5 étoiles</h2>
           <p class="card-d">Siphons, poubelles, textiles, ventilation, diffuseurs : 6 règles concrètes pour supprimer les mauvaises odeurs en LCD et déclencher les avis 5 étoiles.</p>
@@ -219,7 +221,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/entree-logement-lcd-6-regles-premiere-impression-avis-voyageurs" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/entree-logement-lcd-6-regles-premiere-impression-avis-voyageurs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Entrée d'un logement LCD : 6 règles pour transformer la première impression en avis 5 étoiles</h2>
           <p class="card-d">Signalétique, éclairage, tapis, vide-poche, mot d'accueil : 6 règles pour soigner l'entrée de ta LCD et réussir les 30 premières secondes du voyageur.</p>
@@ -227,7 +229,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/salon-lcd-7-regles-espace-vie-coeur-experience-voyageur" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/salon-lcd-7-regles-espace-vie-coeur-experience-voyageur-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Salon en LCD : 7 règles pour transformer ton espace de vie en cœur d'expérience voyageur</h2>
           <p class="card-d">Canapé, éclairage, télé, rangements, décoration : 7 règles pour faire du salon de ta location courte durée une pièce où l'on a envie de rester.</p>
@@ -235,7 +237,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/chambre-coucher-lcd-7-regles-sommeil-avis-voyageurs" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/chambre-coucher-lcd-7-regles-sommeil-avis-voyageurs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Chambre à coucher en LCD : 7 règles pour offrir un sommeil impeccable et faire grimper tes avis voyageurs</h2>
           <p class="card-d">Matelas, literie, obscurité, silence, température : 7 règles pour une chambre où tes voyageurs dorment bien, et des avis qui le disent.</p>
@@ -243,7 +245,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/terrasse-jardin-lcd-7-regles-transformer-exterieur-argument-differenciant" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/terrasse-jardin-lcd-7-regles-transformer-exterieur-argument-differenciant-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Terrasse et jardin en LCD : 7 règles pour transformer ton extérieur en argument différenciant</h2>
           <p class="card-d">Mobilier, éclairage, ombre, sécurité, photos : 7 règles pour faire de ta terrasse ou de ton jardin un vrai argument de réservation en LCD.</p>
@@ -251,7 +253,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/salle-de-bain-lcd-8-regles-experience-premium-sans-budget-hotelier" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/salle-de-bain-lcd-8-regles-experience-premium-sans-budget-hotelier-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Salle de bain en LCD : 8 règles pour offrir une expérience premium sans budget hôtelier</h2>
           <p class="card-d">Propreté, douche, serviettes, produits d'accueil, aération : 8 règles pour une salle de bain qui fait la différence en LCD sans budget d'hôtel.</p>
@@ -259,7 +261,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/equipement-cuisine-lcd-8-regles-seduire-voyageurs-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/equipement-cuisine-lcd-8-regles-seduire-voyageurs-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Équipement cuisine en LCD : 8 règles pour séduire tes voyageurs sans exploser ton budget</h2>
           <p class="card-d">Vaisselle, couteaux, machine à café, ustensiles, épices : 8 règles pour équiper la cuisine de ta location courte durée et en faire un point fort.</p>
@@ -267,7 +269,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/machine-a-cafe-lcd-6-modeles-ravir-voyageurs-sans-exploser-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/machine-a-cafe-lcd-6-modeles-ravir-voyageurs-sans-exploser-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Machine à café en LCD : 6 modèles à comparer pour ravir tes voyageurs sans exploser ton budget</h2>
           <p class="card-d">Filtre, capsules, grains, dosettes : 6 machines à café comparées pour ta location courte durée, avec leur coût, leur entretien et l'effet sur les avis.</p>
@@ -275,7 +277,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tv-streaming-lcd-6-regles-equiper-compte-pirate-voyageur" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/tv-streaming-lcd-6-regles-equiper-compte-pirate-voyageur-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">TV et streaming en LCD : 6 règles pour équiper ton logement sans compte piraté ni voyageur frustré</h2>
           <p class="card-d">Smart TV, Netflix, Chromecast, TNT, réinitialisation : 6 règles pour équiper la télé de ta LCD sans compte piraté ni voyageur devant un écran figé.</p>
@@ -283,7 +285,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/petit-dejeuner-lcd-6-formules-voyageurs-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/petit-dejeuner-lcd-6-formules-voyageurs-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Petit-déjeuner en LCD : 6 formules à proposer à tes voyageurs sans plomber ton budget</h2>
           <p class="card-d">Panier simple, terroir, sain, familial ou à emporter : 6 formules de petit-déjeuner en LCD, avec le budget par personne et le point sur la para-hôtellerie.</p>
@@ -291,7 +293,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/poubelles-tri-selectif-lcd-7-regles-eviter-amendes-plaintes" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/poubelles-tri-selectif-lcd-7-regles-eviter-amendes-plaintes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Poubelles et tri sélectif en LCD : 7 règles pour éviter amendes, plaintes voisins et avis négatifs</h2>
           <p class="card-d">Biodéchets, jours de collecte, horaires, tri des emballages : 7 règles pour gérer les poubelles de ta location courte durée sans amende ni plainte.</p>
@@ -299,7 +301,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/louer-chambre-chez-habitant-lcd-7-regles-cohabiter-voyageurs" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/louer-chambre-chez-habitant-lcd-7-regles-cohabiter-voyageurs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Louer une chambre chez toi en LCD : 7 règles pour cohabiter avec tes voyageurs sans stress</h2>
           <p class="card-d">Résidence principale, espaces communs, règles de vie, fiscalité, plafond de 120 jours : 7 règles pour louer une chambre chez toi en courte durée.</p>
@@ -307,7 +309,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/voyageurs-surnumeraires-lcd-6-actions-personnes-en-plus-non-declarees" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/voyageurs-surnumeraires-lcd-6-actions-personnes-en-plus-non-declarees-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Voyageurs surnuméraires en LCD : 6 actions pour repérer, encadrer et facturer les personnes en plus non déclarées</h2>
           <p class="card-d">Réservé à 2, arrivés à 6 ? 6 actions pour prévenir, repérer et facturer les voyageurs non déclarés dans ta location courte durée.</p>
@@ -315,7 +317,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/trouver-equipe-menage-airbnb-fiable" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/trouver-equipe-menage-airbnb-fiable-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment trouver une équipe de ménage fiable pour ta location courte durée</h2>
           <p class="card-d">Où chercher, 6 questions à poser, tarifs habituels, signaux d'alerte : la méthode pour trouver une équipe de ménage de turnover fiable en LCD.</p>
@@ -323,7 +325,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/voyageurs-mobilite-reduite-lcd-6-amenagements-accessibilite-pmr" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/voyageurs-mobilite-reduite-lcd-6-amenagements-accessibilite-pmr-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Voyageurs PMR en LCD : 6 aménagements pour ouvrir ton logement à la clientèle à mobilité réduite</h2>
           <p class="card-d">Rampe, portes, douche à l'italienne, signalétique, filtres Airbnb : 6 aménagements pour accueillir les voyageurs à mobilité réduite en LCD.</p>
@@ -331,7 +333,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/voyageurs-seniors-lcd-6-actions-capter-fideliser-60-plus" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/voyageurs-seniors-lcd-6-actions-capter-fideliser-60-plus-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Voyageurs seniors en LCD : 6 actions pour capter et fidéliser la clientèle 60+ hors saison</h2>
           <p class="card-d">Accessibilité, literie, communication, séjours longs : 6 actions pour accueillir les voyageurs seniors en LCD et remplir ta basse saison.</p>
@@ -339,7 +341,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/stationnement-voyageurs-lcd-6-solutions-eviter-conflits-voisins" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/stationnement-voyageurs-lcd-6-solutions-eviter-conflits-voisins-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Stationnement voyageurs en LCD : 6 solutions selon ta zone pour éviter conflits et mauvais avis</h2>
           <p class="card-d">Place privée, parking loué, carte résident, consignes, annonce : 6 solutions pour le stationnement de tes voyageurs en LCD sans conflit avec les voisins.</p>
@@ -347,7 +349,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/barbecue-plancha-lcd-7-regles-autoriser-securite-voisins" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/barbecue-plancha-lcd-7-regles-autoriser-securite-voisins-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Barbecue et plancha en LCD : 7 règles pour autoriser sans risque incendie ni litige voisins</h2>
           <p class="card-d">Équipement, copropriété, arrêtés préfectoraux, assurance, règles pour les voyageurs : 7 règles pour autoriser le barbecue en LCD sans incident.</p>
@@ -355,7 +357,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/objets-oublies-voyageurs-lcd-7-regles-gerer-retours" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/objets-oublies-voyageurs-lcd-7-regles-gerer-retours-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Objets oubliés par voyageurs en LCD : 7 règles pour gérer les retours sans perdre du temps</h2>
           <p class="card-d">Téléphone, chargeur, doudou : 7 règles pour gérer les objets oubliés par tes voyageurs en LCD sans y passer ton week-end ni payer les frais.</p>
@@ -363,7 +365,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/accueillir-groupe-lcd-7-regles-preserver-logement-voisins" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/accueillir-groupe-lcd-7-regles-preserver-logement-voisins-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Accueillir un groupe en LCD : les 7 règles pour préserver ton logement et tes voisins</h2>
           <p class="card-d">Enterrements de vie de garçon, amis, séminaires : 7 règles pour accueillir un groupe dans ta location courte durée sans dégâts ni voisins fâchés.</p>
@@ -371,7 +373,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/arnaques-airbnb-2026-classement-types-arnaques-hotes" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/arnaques-airbnb-2026-classement-types-arnaques-hotes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Arnaques Airbnb 2026 : classement des 9 arnaques voyageurs les plus fréquentes</h2>
           <p class="card-d">Les arnaques Airbnb et Booking qui visent les hôtes en 2026 : 9 types, les signaux d'alerte et comment réagir. Mis à jour avec les signalements.</p>
@@ -379,7 +381,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cyclotourisme-lcd-7-actions-attirer-voyageurs-velo" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/cyclotourisme-lcd-7-actions-attirer-voyageurs-velo-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Cyclotourisme en LCD : 7 actions pour attirer les voyageurs à vélo et booster ton taux d'occupation</h2>
           <p class="card-d">Local vélo, kit de réparation, label Accueil Vélo, partenaires, tarifs : 7 actions pour faire de ton logement une étape pour les cyclotouristes.</p>
@@ -387,7 +389,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/voyageurs-vehicule-electrique-lcd-7-actions-accueillir" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/voyageurs-vehicule-electrique-lcd-7-actions-accueillir-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Voyageurs en véhicule électrique : 7 actions pour les accueillir et te démarquer en LCD</h2>
           <p class="card-d">Prise renforcée, borne, crédit d'impôt, affichage sur Airbnb et Google, tarif : 7 actions pour accueillir les voyageurs en voiture électrique.</p>
@@ -395,7 +397,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/eclairage-lcd-7-regles-confort-photos-avis" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/eclairage-lcd-7-regles-confort-photos-avis-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Éclairage en LCD : 7 règles pour transformer ton logement, tes photos et tes avis</h2>
           <p class="card-d">Niveaux de lumière, température de couleur, variateurs, sources multiples : 7 règles d'éclairage pour ta LCD, pour le confort, les photos et les avis.</p>
@@ -403,7 +405,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/linge-de-maison-lcd-7-regles-draps-impeccables-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/linge-de-maison-lcd-7-regles-draps-impeccables-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Linge de maison en LCD : 7 règles pour des draps impeccables sans exploser ton budget</h2>
           <p class="card-d">Draps, serviettes, rotation, blanchisserie, renouvellement : 7 règles pour un linge de maison impeccable en location courte durée sans te ruiner.</p>
@@ -411,7 +413,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/punaises-de-lit-lcd-prevenir-detecter-reagir" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/punaises-de-lit-lcd-prevenir-detecter-reagir-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Punaises de lit en LCD : 6 actions pour prévenir, détecter et réagir sans ruiner ta réputation</h2>
           <p class="card-d">Prévention entre les séjours, détection, traitement par un pro certifié, obligations : 6 actions contre les punaises de lit en LCD sans casser tes avis.</p>
@@ -419,7 +421,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/climatisation-canicule-lcd-6-actions-preparer-ete" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/climatisation-canicule-lcd-6-actions-preparer-ete-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Climatisation et canicule en LCD : 6 actions pour préparer ton logement à l'été 2026</h2>
           <p class="card-d">Vagues de chaleur, voyageurs exigeants, avis sur la température : 6 actions pour garder ta location courte durée agréable pendant l'été.</p>
@@ -427,7 +429,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/galeres-location-courte-duree-comment-gerer-urgence" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/galeres-location-courte-duree-comment-gerer-urgence-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Les 6 galères les plus fréquentes en LCD et comment les gérer en urgence</h2>
           <p class="card-d">Voyageur qui dégrade ou refuse de partir, avis injuste, annulation, litige avec Airbnb : les urgences en LCD et le bon réflexe pour chacune.</p>
@@ -435,7 +437,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/wifi-location-courte-duree-debit-equipement-avis" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/wifi-location-courte-duree-debit-equipement-avis-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">WiFi en LCD : 6 actions pour une connexion qui booste tes avis voyageurs</h2>
           <p class="card-d">Le WiFi est l'un des équipements les plus recherchés sur Airbnb. 6 actions concrètes pour offrir une connexion rapide, fiable et sécurisée en LCD.</p>
@@ -443,7 +445,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/accepter-animaux-lcd-7-regles-pet-friendly" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/accepter-animaux-lcd-7-regles-pet-friendly-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Accepter les animaux en LCD : les 7 règles pour louer pet-friendly sans abîmer ton logement</h2>
           <p class="card-d">Accepter les animaux dans ta location courte durée : 7 règles pour accueillir chiens et chats sans risque pour ton logement ni pour tes avis.</p>
@@ -451,7 +453,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/accueillir-famille-enfants-airbnb-equipement" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/accueillir-famille-enfants-airbnb-equipement-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Accueillir une famille avec enfants en LCD : 15 équipements qui font la différence</h2>
           <p class="card-d">Voici les 15 équipements qui fidélisent les familles avec enfants et démarquent ton logement LCD dans les recherches des parents.</p>
@@ -459,7 +461,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/accueillir-voyageur-business-lcd-essentiels" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/accueillir-voyageur-business-lcd-essentiels-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Accueillir un voyageur business : les 10 essentiels qui boostent ton ADR</h2>
           <p class="card-d">Les voyageurs business paient 25-40% plus cher que les voyageurs loisir. Voici les 10 équipements et services à mettre en place pour les capter.</p>
@@ -467,7 +469,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/bruit-reglement-interieur-lcd-efficace" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/bruit-reglement-interieur-lcd-efficace-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Bruit voyageur : le règlement intérieur LCD qui fait baisser les plaintes de 70 %</h2>
           <p class="card-d">Le bruit est la première cause de plaintes voisins en LCD. Voici la formulation exacte du règlement intérieur qui fonctionne, testée sur 100 hôtes.</p>
@@ -475,7 +477,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/chambres-hotes-vs-meuble-tourisme-differences" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/chambres-hotes-vs-meuble-tourisme-differences-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Chambres d'hôtes vs meublé de tourisme : 7 différences que les hôtes ignorent</h2>
           <p class="card-d">Chambres d'hôtes et meublé de tourisme sont 2 régimes différents. Les 7 différences (statut, fiscalité, obligations) pour bien choisir et te conformer.</p>
@@ -483,7 +485,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/check-in-tardif-4-solutions-sans-cles" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/check-in-tardif-4-solutions-sans-cles-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Check-in tardif Airbnb : 4 solutions sans clé ni présence physique</h2>
           <p class="card-d">60% des voyageurs business arrivent après 21h. Voici les 4 solutions pour gérer un check-in tardif sans te déplacer ni t'embêter.</p>
@@ -491,7 +493,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/communiquer-voyageurs-etrangers-5-regles-multilingue" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/communiquer-voyageurs-etrangers-5-regles-multilingue-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Communiquer avec des voyageurs étrangers en LCD : 5 règles qui changent les avis</h2>
           <p class="card-d">Voyageurs étrangers en LCD : 5 règles pour les rassurer, les guider et obtenir de bons avis malgré la barrière de la langue.</p>
@@ -499,7 +501,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/partenariats-locaux-hotes-lcd-restaurants-activites" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/partenariats-locaux-hotes-lcd-restaurants-activites-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Partenariats locaux LCD : 7 types à mettre en place pour booster les avis</h2>
           <p class="card-d">Restaurants, activités, commerces : 7 partenariats locaux qui enrichissent le séjour de tes voyageurs et peuvent te rapporter des commissions.</p>
@@ -507,7 +509,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/photos-avant-apres-home-staging-lcd" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/photos-avant-apres-home-staging-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Photos avant-après home staging LCD : 5 transformations à 200 €</h2>
           <p class="card-d">Le home staging avant photos peut booster ton CTR de 30-50%. Voici 5 transformations à moins de 200€ qui changent tout, avec exemples avant/après.</p>
@@ -515,7 +517,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/recuperer-mauvais-avis-airbnb-methode-5-etapes" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/recuperer-mauvais-avis-airbnb-methode-5-etapes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Récupérer un mauvais avis Airbnb : la méthode en 5 étapes pour limiter les dégâts</h2>
           <p class="card-d">Un avis 1 ou 2 étoiles peut faire chuter ta note moyenne et ton classement. La méthode pas à pas pour le contester, y répondre et remonter rapidement.</p>
@@ -523,7 +525,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/signaletique-interieure-lcd-reduit-questions" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/signaletique-interieure-lcd-reduit-questions-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Signalétique intérieure LCD : réduire les questions voyageurs de 50 %</h2>
           <p class="card-d">Une bonne signalétique intérieure (notes, étiquettes, panneaux) réduit les questions des voyageurs. Voici les 12 affichages indispensables et leur format.</p>
@@ -531,7 +533,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/welcome-bag-lcd-12-idees-marquantes-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/welcome-bag-lcd-12-idees-marquantes-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Welcome bag LCD : 12 idées qui marquent les voyageurs (avec budget)</h2>
           <p class="card-d">Le welcome bag est l'attention qui transforme un séjour normal en avis 5 étoiles. Voici 12 idées éprouvées par profil de voyageur, du gratuit aux 25 €.</p>
@@ -539,7 +541,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/amenager-logement-location-courte-duree-petit-budget" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/amenager-logement-location-courte-duree-petit-budget-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Aménager son logement pour la LCD avec un petit budget</h2>
           <p class="card-d">IKEA, Vinted, Leboncoin : comment équiper et décorer ton logement LCD sans exploser ton budget, en priorisant ce qui compte pour les avis et les photos.</p>
@@ -547,7 +549,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/checklist-menage-professionnelle-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/checklist-menage-professionnelle-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Checklist ménage professionnelle pour hôte LCD (+ gabarit à télécharger)</h2>
           <p class="card-d">La checklist ménage complète pour ne rien oublier entre deux séjours : pièce par pièce, consommables à vérifier, et gabarit prêt à donner à ton équipe.</p>
@@ -555,7 +557,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/gerer-mauvais-avis-airbnb-reponse-hote" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/gerer-mauvais-avis-airbnb-reponse-hote-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment gérer un mauvais avis sur Airbnb sans perdre ton classement</h2>
           <p class="card-d">Un avis négatif sur Airbnb, ça arrive même aux meilleurs hôtes. Ce qui compte, c'est ta réponse. Méthode, exemples de réponses et erreurs à éviter.</p>
@@ -563,7 +565,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/gerer-voyageurs-difficiles-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/gerer-voyageurs-difficiles-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Voyageurs difficiles en LCD : comment prévenir et gérer les situations problématiques</h2>
           <p class="card-d">Fêtes interdites, dégradations, litiges, voyageurs irrespectueux : comment prévenir les situations difficiles en LCD et y faire face.</p>
@@ -571,7 +573,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/livret-accueil-digital-creer-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/livret-accueil-digital-creer-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Livret d'accueil digital : pourquoi c'est devenu indispensable et comment en créer un</h2>
           <p class="card-d">Créer un livret d'accueil digital pour ta location courte durée : ce qu'il doit contenir, les outils pour le faire et comment le tenir à jour.</p>
@@ -579,7 +581,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/verification-voyageurs-avant-accepter-reservation-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment vérifier un voyageur avant d'accepter sa réservation en LCD</h2>
           <p class="card-d">Signaux d'alerte, questions à poser, base partagée entre hôtes : comment vérifier un voyageur avant d'accepter sa réservation en LCD.</p>
@@ -587,7 +589,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/obtenir-avis-5-etoiles-airbnb" class="card">
-        <div class="card-bar" style="background:#D97706"></div>
+        <img class="card-i" src="/img/blog/obtenir-avis-5-etoiles-airbnb-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment obtenir plus d'avis 5 étoiles sur Airbnb sans harceler tes voyageurs</h2>
           <p class="card-d">Le timing et les techniques pour obtenir des avis 5 étoiles sur Airbnb sans relancer tes voyageurs. Guide pratique par Jason Marinho.</p>
