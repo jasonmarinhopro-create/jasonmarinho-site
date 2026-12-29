@@ -670,27 +670,22 @@ export const CITIES = [
   },
 
   {
-    slug: 'revenu-lcd-megeve', urlSegment: 'revenu-lcd-megeve',
+    // Mis à jour le 29/12/2026 (AirDNA) : prix et occupation par quartier retirés, sans source
+    slug: 'revenu-lcd-megeve', urlSegment: 'revenu-lcd-megeve', maj: '2026-12-29',
     ville: 'Megève', pays: 'FR', flag: '🇫🇷',
-    occ: 60, adr: 230, revpar: 50400,
-    source: 'Office Tourisme Megève + Savoie Mont Blanc 2024',
-    saisonHaute: 'déc-mars (ski) + juillet-août (rando)',
+    noteChiffres: 'Un logement gagne en moyenne environ 40 000 € par an, grands chalets compris, soit l\'équivalent de 238 nuits ouvertes à la location. <a href="https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/megeve/overview" target="_blank" rel="noopener">AirDNA, page de la commune</a>, montants convertis en euros.',
     saisonDetails: [
-      { period: 'Décembre-janvier', note: 'Pic ski + Réveillon. Occupation 85 %, ADR ×2 (400-800 €/nuit chalets). Semaine de Noël référence.' },
-      { period: 'Février-mars', note: 'Vacances scolaires européennes (3 zones). Occupation 80 %, ADR +50 %.' },
-      { period: 'Juillet-août', note: 'Saison été : rando, golf, Jazz festival. Occupation 70 %, ADR +20 %.' },
-      { period: 'Avril-juin + sept-nov', note: 'Inter-saisons creuses. Occupation 30-40 %, beaucoup ferment.' },
+      { period: 'Décembre', note: 'Ouverture du ski, puis les fêtes, l\'un des deux pics de l\'hiver.' },
+      { period: 'Février-mars', note: 'Les vacances scolaires, l\'autre pic de l\'hiver.' },
+      { period: 'Juillet-août', note: 'La saison d\'été : randonnée, golf et villages de montagne.' },
+      { period: 'Avril-juin et septembre-novembre', note: 'Les intersaisons, plus calmes : c\'est le moment des travaux.' },
     ],
     quartiers: [
-      { nom: 'Centre-village (place Église)', adr: '280-450 €', occ: '78 %', note: 'Charme, restaurants étoilés' },
-      { nom: 'Mont d\'Arbois / Rochebrune', adr: '350-600 €', occ: '75 %', note: 'Ski-in/ski-out, chalets premium' },
-      { nom: 'Le Jaillet', adr: '200-300 €', occ: '65 %', note: 'Familles, accès ski + village' },
-      { nom: 'Demi-Quartier', adr: '180-260 €', occ: '60 %', note: 'Plus calme, ski navette' },
-      { nom: 'Combloux (proche)', adr: '160-230 €', occ: '58 %', note: 'Vue Mont-Blanc, prix bas' },
+      { nom: 'Le village', note: 'Le centre piéton autour de l\'église, entre chalets anciens et boutiques' },
+      { nom: 'Le Mont d\'Arbois et Rochebrune', note: 'Grands chalets près des pistes' },
+      { nom: 'Demi-Quartier et Praz-sur-Arly', note: 'Communes voisines, plus accessibles' },
     ],
-    legalNote: '120 jours résidence principale. Megève applique strictement l\'enregistrement (commune classée touristique). Taxe de séjour parmi les plus élevées de France en saison (jusqu\'à 5,20 €/nuit en palace). Numéro Atout France obligatoire pour le classement.',
-    annoncesEstim: '~3 000 annonces LCD actives, ultra-saisonnier hiver + été',
-    scenarios: { studio: 33800, t1: 39800, t2: 50400, t3: 58000, maison: 65500 },
+    legalNote: 'Résidence principale : 120 nuits par an au plus, ou 90 si la commune l\'a voté. Résidence secondaire : déclaration en mairie avant de louer. Je n\'ai pas trouvé de règle propre à Megève sur le changement d\'usage, demande à la mairie et garde sa réponse par écrit. Taxe de séjour d\'un meublé non classé : 5 % du prix de la nuit hors taxes par personne, taxe additionnelle comprise, dans la limite du plafond voté.',
   },
 
   {
@@ -904,27 +899,22 @@ export const CITIES = [
   },
 
   {
-    slug: 'revenu-lcd-chamonix', urlSegment: 'revenu-lcd-chamonix',
+    // Mis à jour le 29/12/2026 (AirDNA) : prix et occupation par quartier retirés, sans source
+    slug: 'revenu-lcd-chamonix', urlSegment: 'revenu-lcd-chamonix', maj: '2026-12-29',
     ville: 'Chamonix', pays: 'FR', flag: '🇫🇷',
-    occ: 65, adr: 155, revpar: 36800,
-    source: 'Office Tourisme Chamonix-Mont-Blanc + Savoie Mont Blanc 2024',
-    saisonHaute: 'déc-mars (ski) + juin-septembre (alpinisme/rando)',
+    noteChiffres: 'Un logement gagne en moyenne environ 42 000 € par an, soit l\'équivalent de 287 nuits ouvertes à la location. <a href="https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes" target="_blank" rel="noopener">AirDNA, marchés de la région</a>, montants convertis en euros.',
     saisonDetails: [
-      { period: 'Décembre-janvier', note: 'Pic ski + Réveillon. Occupation 80 %, ADR +50 %.' },
-      { period: 'Février-mars', note: 'Vacances scolaires européennes. Occupation 85 %, ADR +60 %.' },
-      { period: 'Juin-août', note: 'Saison été : alpinisme, UTMB (fin août). Occupation 78 %, ADR +35 %.' },
-      { period: 'Septembre', note: 'Trail UTMB Mont-Blanc (mythique). Pic local : occupation 90 %, ADR +40 %.' },
+      { period: 'Décembre-mars', note: 'La saison de ski, avec les fêtes et les vacances scolaires de février.' },
+      { period: 'Juillet-août', note: 'L\'autre grande saison : alpinisme et randonnée.' },
+      { period: 'Fin août', note: 'La semaine de l\'UTMB : coureurs et accompagnants remplissent la vallée.' },
+      { period: 'Avril-juin et septembre-novembre', note: 'Les intersaisons, plus calmes.' },
     ],
     quartiers: [
-      { nom: 'Centre-ville / Aiguille du Midi', adr: '180-260 €', occ: '78 %', note: 'Téléphérique, restaurants, premium' },
-      { nom: 'Les Pèlerins / Les Bossons', adr: '140-200 €', occ: '68 %', note: 'Calme, pied glacier' },
-      { nom: 'Les Praz-de-Chamonix', adr: '170-240 €', occ: '72 %', note: 'Vue Mont-Blanc, accès Flégère' },
-      { nom: 'Argentière', adr: '160-220 €', occ: '70 %', note: 'Authentique, accès Grands Montets' },
-      { nom: 'Servoz (proche, prix bas)', adr: '100-140 €', occ: '58 %', note: 'Vallée, train Mont-Blanc' },
+      { nom: 'Le centre', note: 'Rues piétonnes, commerces et gare du Montenvers' },
+      { nom: 'Les Praz et Argentière', note: 'Le haut de la vallée, près des pistes et des Grands Montets' },
+      { nom: 'Les Bossons', note: 'Le bas de la vallée, avec vue sur le mont Blanc et le glacier' },
     ],
-    legalNote: '120 jours résidence principale. Chamonix applique strictement l\'enregistrement (commune classée touristique + zone tendue depuis 2024). Taxe de séjour parmi les plus élevées de France en haute saison. Atout France recommandé pour clientèle alpinisme internationale.',
-    annoncesEstim: '~4 000 annonces LCD actives dans la vallée Chamonix-Mont-Blanc',
-    scenarios: { studio: 24700, t1: 29100, t2: 36800, t3: 42300, maison: 47800 },
+    legalNote: 'Résidence principale : 120 nuits par an au plus, ou 90 si la commune l\'a voté. Autre logement : autorisation de changement d\'usage obligatoire, limitée à une par personne à Chamonix. Vérifie la règle en vigueur auprès de la mairie avant d\'acheter ou de louer. Taxe de séjour d\'un meublé non classé : 5 % du prix de la nuit hors taxes par personne, taxe additionnelle comprise, dans la limite du plafond voté.',
   },
 
   {

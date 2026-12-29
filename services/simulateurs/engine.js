@@ -33,7 +33,7 @@
     { ville: 'Honfleur',        pays: 'FR', occ: 58, adr: 120, revpar: 25400, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024' },
     { ville: 'Deauville',       pays: 'FR', occ: 56, adr: 145, revpar: 29600, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024' },
     { ville: 'Saint-Tropez',    pays: 'FR', occ: 52, adr: 280, revpar: 53100, saisonHaute: [6,7,8,9],       source: "CRT Côte d'Azur 2024" },
-    { ville: 'Chamonix',        pays: 'FR', occ: 70, adr: 165, revpar: 42100, saisonHaute: [12,1,2,3,7,8],  source: 'Office Tourisme Chamonix 2024' },
+    { ville: 'Chamonix',        pays: 'FR', occ: 59, adr: 248, revpar: 42000, ouvert: 287, saisonHaute: [12,1,2,3,7,8],  source: 'AirDNA, août 2026' },
     { ville: 'Antibes',         pays: 'FR', occ: 60, adr: 115, revpar: 25100, saisonHaute: [5,6,7,8,9],     source: "CRT Côte d'Azur 2024" },
     // 10/11/2026 : villes qui avaient une étude de revenus mais pas de place
     // ici (l'estimateur leur donnait la moyenne nationale). Chiffres et sources
@@ -42,7 +42,7 @@
     { ville: 'Carcassonne',     pays: 'FR', occ: 58, adr: 78,  revpar: 16500, saisonHaute: [5,6,7,8,9],       source: 'Office Tourisme Carcassonne Agglo + CRT Occitanie 2024' },
     { ville: 'La Baule',        pays: 'FR', occ: 55, adr: 135, revpar: 27100, saisonHaute: [6,7,8,9],         source: "Office Tourisme La Baule Presqu'île de Guérande + CRT Pays de la Loire 2024" },
     { ville: 'Le Touquet',      pays: 'FR', occ: 58, adr: 145, revpar: 30700, saisonHaute: [4,5,6,7,8,9,10],  source: 'Office Tourisme Le Touquet-Paris-Plage + CRT Hauts-de-France 2024' },
-    { ville: 'Megève',          pays: 'FR', occ: 60, adr: 230, revpar: 50400, saisonHaute: [12,1,2,3,7,8],    source: 'Office Tourisme Megève + Savoie Mont Blanc 2024' },
+    { ville: 'Megève',          pays: 'FR', occ: 46, adr: 368, revpar: 40300, ouvert: 238, saisonHaute: [12,1,2,3,7,8],    source: 'AirDNA, septembre 2026' },
     // Stations (29/12/2026) : « ouvert » = nuits réellement proposées par an, déduites du revenu annuel moyen par logement
     // relevé par AirDNA (revenu / prix / occupation). Sans lui, 365 nuits, le prix de la saison gonflerait tout.
     { ville: 'Courchevel',      pays: 'FR', occ: 57, adr: 730, revpar: 72800, ouvert: 175, saisonHaute: [12,1,2,3,4], source: 'AirDNA, 2026' },
@@ -227,7 +227,8 @@
     var unitWeights = []
     for (var m = 1; m <= 12; m++) {
       var w = (bench && bench.saisonHaute.indexOf(m) !== -1) ? 1.3
-            : ouvert < 365 ? 0.15
+            : ouvert < 200 ? 0.15
+            : ouvert < 365 ? 0.5
             : (Math.abs(6.5 - m) > 4.5 ? 0.7 : 1.0)
       unitWeights.push(w)
       totalUnitWeight += w
@@ -271,8 +272,8 @@
 
     var typeMult = TYPE_MULT[input.typeLogement] || 1.00
     var chambresMult = CHAMBRES_MULT[Math.min(4, Math.max(0, input.nbChambres || 0))] || 1.00
-    // Station ouverte une partie de l'année : le prix moyen est déjà celui de la haute saison
-    var adjustedAdr = baseAdr * typeMult * chambresMult / (bench && bench.ouvert ? SEASON_COEF.high : 1)
+    // Station ouverte surtout en haute saison (moins de 200 nuits) : le prix moyen est déjà celui de la haute saison
+    var adjustedAdr = baseAdr * typeMult * chambresMult / (bench && bench.ouvert < 200 ? SEASON_COEF.high : 1)
 
     var monthCoef = saisonHaute.indexOf(input.month) !== -1 ? SEASON_COEF.high
                   : Math.abs(6.5 - input.month) > 4.5 ? SEASON_COEF.low
