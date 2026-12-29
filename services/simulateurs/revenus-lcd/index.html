@@ -292,9 +292,11 @@
     // Niveau de l'annonce : réparti entre occupation et prix
     var k = Math.sqrt(s.level)
     var occ = Math.min(0.95, res.occupation / 100 * k)
-    if (s.mode === 'rp120') occ = Math.min(occ, 120 / 365)
+    // Stations : ouvertes une partie de l'année seulement (« ouvert » dans engine.js), 365 nuits ailleurs
+    var days = res.ouvert
+    if (s.mode === 'rp120') occ = Math.min(occ, 120 / days)
     var adr = res.adr * k
-    var nights = Math.round(365 * occ)
+    var nights = Math.round(days * occ)
     // Même chiffre que le moteur (pages de ville, comparateur) tant qu'aucun plafond ne s'applique
     var brut = (s.mode !== 'rp120' && occ < 0.95) ? res.revenuAnnuel * s.level : nights * adr
     var low = brut / s.level * 0.8, high = brut / s.level * 1.2
@@ -306,7 +308,7 @@
     $('r-dot').style.left = Math.max(4, Math.min(96, 20 + (brut - low) / (high - low) * 60)) + '%'
     $('r-level').textContent = LEVELS[String(s.level)] || ''
     $('r-nights').textContent = nights
-    $('r-occ').textContent = Math.round(occ * 100) + ' % d\'occupation'
+    $('r-occ').textContent = Math.round(occ * 100) + ' % d\'occupation' + (days < 365 ? ', ouvert ' + days + ' nuits par an' : '')
     $('r-adr').textContent = eur(adr)
     $('r-net').textContent = eur(n.net)
     $('r-src').textContent = res.source
@@ -351,13 +353,13 @@
     // Occupation minimale pour faire mieux (même prix, mêmes réglages)
     var need = null
     for (var o = 0.05; o <= 0.95001; o += 0.01) {
-      var ni = Math.round(365 * o)
+      var ni = Math.round(days * o)
       if (netFor(ni * adr, ni, s).net >= classic) { need = o; break }
     }
     var v
     if (need === null) v = 'Même à 95 % d\'occupation, la location classique reste plus rentable avec ces réglages.'
-    else if (s.mode === 'rp120' && need > 120 / 365) v = 'Avec 120 nuits par an, la location courte durée ne dépasse pas une location classique ici. Elle reste un complément pour ta résidence principale.'
-    else v = 'Il te faut <b>' + Math.round(need * 100) + ' % d\'occupation</b> (' + Math.round(need * 365) + ' nuits) pour faire mieux qu\'une location classique. ' + (occ >= need ? 'Ton estimation est au-dessus.' : 'Ton estimation est en dessous.')
+    else if (s.mode === 'rp120' && need > 120 / days) v = 'Avec 120 nuits par an, la location courte durée ne dépasse pas une location classique ici. Elle reste un complément pour ta résidence principale.'
+    else v = 'Il te faut <b>' + Math.round(need * 100) + ' % d\'occupation</b> (' + Math.round(need * days) + ' nuits) pour faire mieux qu\'une location classique. ' + (occ >= need ? 'Ton estimation est au-dessus.' : 'Ton estimation est en dessous.')
     $('c-verdict').innerHTML = v
   }
 

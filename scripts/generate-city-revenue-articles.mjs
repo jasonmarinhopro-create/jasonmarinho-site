@@ -694,51 +694,45 @@ export const CITIES = [
   },
 
   {
-    slug: 'revenu-lcd-courchevel', urlSegment: 'revenu-lcd-courchevel',
+    // Mis à jour le 29/12/2026 (AirDNA) : prix et occupation par village retirés, sans source
+    slug: 'revenu-lcd-courchevel', urlSegment: 'revenu-lcd-courchevel', maj: '2026-12-29',
     ville: 'Courchevel', pays: 'FR', flag: '🇫🇷',
-    occ: 50, adr: 380, revpar: 69400,
-    source: 'Office Tourisme Courchevel + Les 3 Vallées 2024',
-    saisonHaute: 'décembre-avril (ski uniquement)',
+    noteChiffres: 'Un logement gagne en moyenne environ 73 000 € par an, grands chalets compris, soit l\'équivalent de 175 nuits ouvertes à la location. Les prix varient énormément d\'un village et d\'un standing à l\'autre. <a href="https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes" target="_blank" rel="noopener">AirDNA, marchés de la région</a> et <a href="https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/saint-bon-tarentaise/overview" target="_blank" rel="noopener">page de la commune</a>, montants convertis en euros.',
     saisonDetails: [
-      { period: 'Décembre', note: 'Ouverture saison + Réveillon. Occupation 75 %, ADR ×1,8 (chalets 1000-3000 €/nuit).' },
-      { period: 'Janvier', note: 'Russes/Britanniques + clientèle internationale ultra-premium. Occupation 80 %, ADR +60 %.' },
-      { period: 'Février-mars', note: 'Pic absolu : vacances scolaires européennes. Occupation 90 %, ADR ×2.' },
-      { period: 'Mai-novembre', note: 'Quasi mort. Occupation 15-25 %, la plupart des établissements ferment.' },
+      { period: 'Décembre', note: 'Ouverture de la saison, le 4 décembre en 2026, puis les fêtes.' },
+      { period: 'Janvier', note: 'Une étape de la Coupe du monde de ski-alpinisme, du 14 au 16 janvier en 2027.' },
+      { period: 'Février-mars', note: 'Les vacances scolaires, et le festival d\'art pyrotechnique en février.' },
+      { period: 'Avril', note: 'Fin de la saison de ski, le 18 avril en 2027.' },
+      { period: 'Mai-novembre', note: 'La demande retombe : beaucoup de logements ferment, c\'est le moment des travaux.' },
     ],
     quartiers: [
-      { nom: 'Courchevel 1850', adr: '500-1200 €', occ: '75 %', note: 'Ultra-luxe, palaces, chalets jet-set' },
-      { nom: 'Courchevel 1650 (Moriond)', adr: '300-500 €', occ: '70 %', note: 'Familial premium, ski-in/out' },
-      { nom: 'Courchevel 1550', adr: '220-350 €', occ: '65 %', note: 'Bon rapport, accès rapide 1850' },
-      { nom: 'Le Praz (1300)', adr: '180-280 €', occ: '60 %', note: 'Village authentique, prix bas' },
-      { nom: 'Saint-Bon (1100)', adr: '150-220 €', occ: '55 %', note: 'Pied station, navettes' },
+      { nom: 'Courchevel 1850', note: 'Le plus haut et le plus cher, au pied des pistes' },
+      { nom: 'Courchevel Moriond (1650)', note: 'Ensoleillé, plus familial' },
+      { nom: 'Courchevel Village (1550)', note: 'Relié à 1850 par télécabine' },
+      { nom: 'Le Praz (1300)', note: 'Le vieux village, près des tremplins' },
+      { nom: 'Saint-Bon (1100)', note: 'Plus bas, à l\'écart des pistes' },
     ],
-    legalNote: '120 jours résidence principale. Courchevel (commune de Saint-Bon-Tarentaise) applique strictement l\'enregistrement. Taxe de séjour très élevée saison (jusqu\'à 5,20 €/nuit). Classement Atout France recommandé pour clients premium (avantage TVA + crédibilité internationale).',
-    annoncesEstim: '~2 500 annonces LCD actives, marché ultra-premium et saisonnier',
-    scenarios: { studio: 46500, t1: 54800, t2: 69400, t3: 79800, maison: 90200 },
+    legalNote: 'Résidence principale : 120 nuits par an au plus, ou 90 si la commune l\'a voté. Résidence secondaire : déclaration en mairie avant de louer. Je n\'ai pas trouvé de règle propre à Courchevel sur le changement d\'usage, demande à la mairie et garde sa réponse par écrit. Taxe de séjour d\'un meublé non classé : 5,5 % du prix de la nuit hors taxes par personne, taxe additionnelle comprise, dans la limite du plafond voté.',
   },
 
   {
-    slug: 'revenu-lcd-val-d-isere', urlSegment: 'revenu-lcd-val-d-isere',
+    // Mis à jour le 29/12/2026 (AirDNA) : prix et occupation par quartier retirés, sans source
+    slug: 'revenu-lcd-val-d-isere', urlSegment: 'revenu-lcd-val-d-isere', maj: '2026-12-29',
     ville: 'Val d\'Isère', pays: 'FR', flag: '🇫🇷',
-    occ: 55, adr: 270, revpar: 54200,
-    source: 'Office Tourisme Val d\'Isère + Savoie Mont Blanc 2024',
-    saisonHaute: 'décembre-avril (ski) + juillet-août (rando glacier)',
+    noteChiffres: 'Un logement gagne en moyenne environ 25 000 € par an, soit l\'équivalent de 80 nuits ouvertes à la location : beaucoup de propriétaires ne louent que quelques semaines. Ouvrir toute la saison de ski peut rapporter plus. <a href="https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/val-d-isere/overview" target="_blank" rel="noopener">AirDNA, page de la commune</a>, montants convertis en euros.',
     saisonDetails: [
-      { period: 'Décembre', note: 'Coupe du Monde de ski (Critérium de la Première Neige). Pic : occupation 80 %, ADR ×1,8.' },
-      { period: 'Janvier-mars', note: 'Pic saison ski : clientèle internationale (UK, Scandinaves, Russes). Occupation 85 %, ADR ×1,8.' },
-      { period: 'Avril', note: 'Fin saison ski + soleil printanier. Occupation 70 %, ADR +30 %.' },
-      { period: 'Juillet-août', note: 'Ski d\'été glacier + rando. Occupation 50 %, ADR -10 % vs hiver.' },
+      { period: 'Décembre', note: 'Le Critérium de la Première Neige, Coupe du monde de ski (les 12 et 13 décembre en 2026), puis les fêtes.' },
+      { period: 'Janvier-mars', note: 'Le cœur de la saison de ski, avec une forte clientèle étrangère.' },
+      { period: 'Avril', note: 'Le festival de films Aventure et Découverte, puis la fin de saison, le 2 mai en 2027.' },
+      { period: 'Juillet-août', note: 'La saison d\'été, plus courte et plus calme.' },
     ],
     quartiers: [
-      { nom: 'Centre-village (La Daille proche)', adr: '320-500 €', occ: '80 %', note: 'Ski-in/ski-out, vie nocturne' },
-      { nom: 'Le Fornet', adr: '250-380 €', occ: '70 %', note: 'Authentique, calme, accès Solaise' },
-      { nom: 'Le Joseray', adr: '230-340 €', occ: '68 %', note: 'Résidentiel chic, vue glacier' },
-      { nom: 'La Daille', adr: '200-300 €', occ: '65 %', note: 'Pieds de pistes, parking' },
-      { nom: 'Le Châtelard', adr: '210-310 €', occ: '65 %', note: 'Familial, près centre' },
+      { nom: 'Le centre', note: 'Commerces et front de neige à pied' },
+      { nom: 'La Daille', note: 'À l\'entrée de la station, au pied du funiculaire' },
+      { nom: 'Le Fornet', note: 'Un hameau calme, au bout de la vallée' },
+      { nom: 'Le Laisinant', note: 'Entre le centre et Le Fornet, plus résidentiel' },
     ],
-    legalNote: '120 jours résidence principale. Val d\'Isère applique l\'enregistrement obligatoire. Taxe de séjour élevée saison (jusqu\'à 5 €/nuit). Classement Atout France très recommandé pour clientèle internationale (anglo-saxons + Russes).',
-    annoncesEstim: '~2 200 annonces LCD actives, marché 7 mois/an concentré',
-    scenarios: { studio: 36300, t1: 42800, t2: 54200, t3: 62300, maison: 70500 },
+    legalNote: 'Résidence principale : 120 nuits par an au plus, ou 90 si la commune l\'a voté. Résidence secondaire : déclaration en mairie avant de louer. Je n\'ai pas trouvé de règle propre à Val d\'Isère sur le changement d\'usage, demande à la mairie et garde sa réponse par écrit. Taxe de séjour d\'un meublé non classé : 5,5 % du prix de la nuit hors taxes par personne, taxe additionnelle comprise, dans la limite du plafond voté.',
   },
 
   {
@@ -1018,7 +1012,7 @@ function buildHtml (city, J, reg) {
     const a = centreDe(me, city), b2 = centreDe(r, c)
     if (a && b2) d = Math.hypot(a[0] - b2[0], (a[1] - b2[1]) * 1.4)
     else if (c.pays === city.pays) d = 1e6
-    return { ville: c.ville, url: etudeUrl(c), occ: b.occ, adr: b.adr, t2: t2(c), d }
+    return { ville: c.ville, url: etudeUrl(c), occ: b.occ, adr: b.adr, ouvert: b.ouvert, t2: t2(c), d }
   }).filter(n => Number.isFinite(n.d)).sort((x, y) => x.d - y.d).slice(0, 4)
   return buildRevenuVille(city, { url: etudeUrl(city), J, photo: aPhoto(me?.slug ?? '') ? me.slug : null, neighbours: others })
 }

@@ -157,7 +157,7 @@
     var rows = state.map(function (c) {
       var r = window.JMCalc.estimateRevenue({ pays: c.pays, ville: c.ville, typeLogement: t[0], nbChambres: t[1], mode: 'toute-annee' })
       var b = r.bench
-      return { c: c, nom: name(c.ville), rev: r.revenuAnnuel, occ: r.occupation, adr: r.adr, nights: Math.round(365 * r.occupation / 100), hs: b ? b.saisonHaute : [], src: r.source }
+      return { c: c, nom: name(c.ville), rev: r.revenuAnnuel, occ: r.occupation, adr: r.adr, nights: Math.round(r.ouvert * r.occupation / 100), hs: b ? b.saisonHaute : [], src: r.source }
     })
     var sorted = rows.slice().sort(function (a, b) { return b.rev - a.rev })
     var top = sorted[0], second = sorted[1]

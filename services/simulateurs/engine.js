@@ -43,8 +43,10 @@
     { ville: 'La Baule',        pays: 'FR', occ: 55, adr: 135, revpar: 27100, saisonHaute: [6,7,8,9],         source: "Office Tourisme La Baule Presqu'île de Guérande + CRT Pays de la Loire 2024" },
     { ville: 'Le Touquet',      pays: 'FR', occ: 58, adr: 145, revpar: 30700, saisonHaute: [4,5,6,7,8,9,10],  source: 'Office Tourisme Le Touquet-Paris-Plage + CRT Hauts-de-France 2024' },
     { ville: 'Megève',          pays: 'FR', occ: 60, adr: 230, revpar: 50400, saisonHaute: [12,1,2,3,7,8],    source: 'Office Tourisme Megève + Savoie Mont Blanc 2024' },
-    { ville: 'Courchevel',      pays: 'FR', occ: 50, adr: 380, revpar: 69400, saisonHaute: [12,1,2,3,4],      source: 'Office Tourisme Courchevel + Les 3 Vallées 2024' },
-    { ville: "Val d'Isère",     pays: 'FR', occ: 55, adr: 270, revpar: 54200, saisonHaute: [12,1,2,3,4,7,8],  source: "Office Tourisme Val d'Isère + Savoie Mont Blanc 2024" },
+    // Stations (29/12/2026) : « ouvert » = nuits réellement proposées par an, déduites du revenu annuel moyen par logement
+    // relevé par AirDNA (revenu / prix / occupation). Sans lui, 365 nuits, le prix de la saison gonflerait tout.
+    { ville: 'Courchevel',      pays: 'FR', occ: 57, adr: 730, revpar: 72800, ouvert: 175, saisonHaute: [12,1,2,3,4], source: 'AirDNA, 2026' },
+    { ville: "Val d'Isère",     pays: 'FR', occ: 60, adr: 520, revpar: 25000, ouvert: 80, saisonHaute: [12,1,2,3,4,7,8], source: 'AirDNA, juin 2026' },
     // Portugal
     { ville: 'Lisboa',          pays: 'PT', occ: 72, adr: 115, revpar: 30200, saisonHaute: [4,5,6,7,8,9,10],    source: 'Turismo de Portugal RNAL 2024' },
     { ville: 'Porto',           pays: 'PT', occ: 70, adr: 95,  revpar: 24300, saisonHaute: [4,5,6,7,8,9,10],    source: 'Turismo de Portugal RNAL 2024' },
@@ -211,7 +213,8 @@
 
     var adjustedAdr = baseAdr * typeMult * chambresMult
     var adjustedOcc = Math.min(0.95, baseOcc * modeMult)
-    var revenuAnnuel = Math.round(adjustedAdr * 365 * adjustedOcc)
+    var ouvert = (bench && bench.ouvert) || 365
+    var revenuAnnuel = Math.round(adjustedAdr * ouvert * adjustedOcc)
 
     // Fourchette : ±20% pour refléter l'incertitude (météo, événements,
     // qualité du bien, photos, prix concurrent, etc.)
@@ -224,6 +227,7 @@
     var unitWeights = []
     for (var m = 1; m <= 12; m++) {
       var w = (bench && bench.saisonHaute.indexOf(m) !== -1) ? 1.3
+            : ouvert < 365 ? 0.15
             : (Math.abs(6.5 - m) > 4.5 ? 0.7 : 1.0)
       unitWeights.push(w)
       totalUnitWeight += w
@@ -238,6 +242,7 @@
       city: bench ? bench.ville : (input.ville || 'Ville inconnue'),
       adr: Math.round(adjustedAdr),
       occupation: Math.round(adjustedOcc * 100),
+      ouvert: ouvert,
       revenuAnnuel: revenuAnnuel,
       revenuLow: revLow,
       revenuHigh: revHigh,
@@ -266,7 +271,8 @@
 
     var typeMult = TYPE_MULT[input.typeLogement] || 1.00
     var chambresMult = CHAMBRES_MULT[Math.min(4, Math.max(0, input.nbChambres || 0))] || 1.00
-    var adjustedAdr = baseAdr * typeMult * chambresMult
+    // Station ouverte une partie de l'année : le prix moyen est déjà celui de la haute saison
+    var adjustedAdr = baseAdr * typeMult * chambresMult / (bench && bench.ouvert ? SEASON_COEF.high : 1)
 
     var monthCoef = saisonHaute.indexOf(input.month) !== -1 ? SEASON_COEF.high
                   : Math.abs(6.5 - input.month) > 4.5 ? SEASON_COEF.low
