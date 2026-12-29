@@ -1019,7 +1019,9 @@ for (const city of CITIES) {
   if (seul && !seul.includes(city.urlSegment.replace(/^revenu-lcd-/, ''))) continue
   const dir = path.join(ROOT, etudeUrl(city).slice(1))
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
-  const html = buildHtml(city, J, reg)
+  let html = buildHtml(city, J, reg)
+  // « à Le Touquet » se dit « au Touquet »
+  if (city.ville.startsWith('Le ')) html = html.replace(/([àÀ])( |&nbsp;)(<em>)?Le (?=[A-Z])/g, (_, a, e, em = '') => `${a === 'À' ? 'Au' : 'au'}${e}${em}`).replace(/\bde Le (?=[A-Z])/g, 'du ')
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8')
   console.log(`  ok ${city.urlSegment}/index.html (${city.ville})`)
   count++
