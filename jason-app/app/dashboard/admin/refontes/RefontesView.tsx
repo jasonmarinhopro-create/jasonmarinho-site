@@ -8,6 +8,7 @@ import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast } from '@/components/ui/Toast'
 import { HH_CSS } from '@/app/dashboard/hub-css'
 import { blocages, CHANGEMENTS, equipementsOublies, euros, jourDuPoint, jourLong, lireBrouillon, notes, PLACES, PRIX, TITRE_MAX, type Brouillon, type Changement, type Tarif } from '@/lib/refonte/regles'
+import { CHEMIN_CSS } from '@/app/refonte/Chemin'
 import { RK_CSS } from './refontes-css'
 import SuiviCommande from './SuiviCommande'
 import type { Detail, Faire, Ligne } from './types'
@@ -59,7 +60,7 @@ export default function RefontesView({ offre, lignes, depuisAnalyse, detail, par
     await faire(() => ouvrirVentes(!offre.ouvert), offre.ouvert ? 'Ventes fermées' : 'Ventes ouvertes')
   }
   const vendues = PLACES - offre.restantes, valides = (lignes ?? []).filter(l => l.statut !== 'remboursee').length
-  if (detail) return <div className="re"><InlineStyle css={HH_CSS + CSS + RK_CSS} />{dialog}
+  if (detail) return <div className="re"><InlineStyle css={HH_CSS + CSS + RK_CSS + CHEMIN_CSS} />{dialog}
     <nav className="rk-nav w4" aria-label="Commandes"><Link className="rk-ret" prefetch={false} href="/dashboard/admin/refontes"><ArrowLeft size={16} />Toutes les commandes</Link><div>{(lignes ?? []).filter(l => l.action.qui || l.id === detail.id).slice(0, 8).map(l => <Link key={l.id} prefetch={false} href={`?n=${l.numero}`} aria-label={`Commande ${l.numero}, ${l.prenom}`} aria-current={l.id === detail.id ? 'page' : undefined} className={`rk-av${l.id === detail.id ? ' on' : ''}${l.retard ? ' a r' : l.action.qui === 'toi' ? ' a' : ''}`}>{l.prenom.slice(0, 1).toUpperCase()}</Link>)}</div></nav>
     <SuiviCommande d={detail} parrainage={parrainage} faire={faire} occupe={occupe} />
     <Commande d={detail} faire={faire} confirm={confirm} occupe={occupe} jour={jour} />

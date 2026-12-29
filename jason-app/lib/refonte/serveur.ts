@@ -9,7 +9,8 @@ import { sendEmail } from '@/lib/email/send'
 import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
-import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail } from './emails'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail, recuesEmail, reponseEmail, retrouverEmail } from './emails'
+import { corriges, lireCorrections, noterCorrection, type Correction } from './espace'
 import { changerSuivi, ETAPES_CLIENT, lireParrainage, lireSuivi, lireTelephone, peutRelancer, prochaineAction, type Changement, type Suivi } from './suivi'
 import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
 
@@ -151,6 +152,8 @@ export async function recevoirReponses(jeton: string, brut: unknown, photosBrute
   // Photos retirées par le client avant l'envoi
   const reste = [...connus].filter(c => !photos.some(p => p.chemin === c))
   if (reste.length) await db.storage.from(BUCKET).remove(reste)
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...recuesEmail({ creation: r.lien === A_CREER, prenom: r.client.prenom, url: urlCommande(r.jeton), photos: photos.length, limite: limiteLivraison(recu) }) })
+  if (!env.ok) log.warn('accusé de réception non envoyé', { numero: r.numero, err: env.error })
   await prevenir(r, 'Réponses reçues', `Les réponses et ${photos.length} photos sont arrivées. À livrer au plus tard le ${jourLong(limiteLivraison(recu))}.`)
   return { ok: true }
 }
@@ -192,8 +195,16 @@ export async function enregistrer(id: string, x: { brouillon: unknown; coches: R
   if (!l) return RATE
   // Déjà livrée : le client voit la page tout de suite, une version incomplète ne passe pas
   if (r.statut === 'livree') { const b = blocages(l.erreurs, x.coches, x.mot); if (b.length) return { error: b.join(' · ') } }
-  const { error } = await getServiceClient().from('refontes').update({ brouillon: l.b, coches: x.coches, mot: x.mot.trim().slice(0, 1500) }).eq('id', id)
-  return error ? RATE : { ok: true }
+  const mot = x.mot.trim().slice(0, 1500), db = getServiceClient()
+  const { error } = await db.from('refontes').update({ brouillon: l.b, coches: x.coches, mot }).eq('id', id)
+  if (error) return RATE
+  // Déjà envoyée : la correction apparaît, datée, dans le journal du client
+  const vu = r.statut === 'livree' ? lireBrouillon(r.brouillon, lirePhotos(r.photos).length) : null, quoi = vu ? corriges({ b: vu.b, mot: r.mot ?? '' }, { b: l.b, mot }) : []
+  if (quoi.length) {
+    const { error: e2 } = await db.from('refontes').update({ corrections: noterCorrection((await traces(id)).corrections, quoi, new Date().toISOString()) }).eq('id', id)
+    if (e2) log.warn('correction non notée', { numero: r.numero, err: e2.message })
+  }
+  return { ok: true }
 }
 export async function livrer(id: string): Promise<Res> {
   const r = await parId(id)
@@ -233,6 +244,12 @@ export async function mettreEnLigne(id: string, lienCree?: string): Promise<Res>
   const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...enLigneEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), annonce: lien }) })
   if (!env.ok) { await db.from('refontes').update({ en_ligne_at: null, lien: r.lien }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
   return { ok: true }
+}
+/** Préparation et corrections, pour le journal. Lues à part : la page marche même sans la migration 260. */
+export async function traces(id: string): Promise<{ prepare_at: string | null; corrections: Correction[] }> {
+  const { data, error } = await getServiceClient().from('refontes').select('prepare_at, corrections').eq('id', id).maybeSingle()
+  if (error) log.warn('journal illisible', { err: error.message })
+  return { prepare_at: (data?.prepare_at as string | null) ?? null, corrections: lireCorrections(data?.corrections) }
 }
 /** Date du dernier message d'invitation. Lue à part : la page marche même sans la migration 257. */
 export async function invitationEnvoyee(id: string): Promise<string | null> {
@@ -284,6 +301,27 @@ export async function suivreClient(jeton: string, c: Changement): Promise<Res> {
   const res = await suivre(r, c, 'client')
   if ('ok' in res) await prevenir(r, c.type === 'demande' ? 'Nouvelle demande d’un client' : ETAPES_CLIENT[(c as { cle: keyof typeof ETAPES_CLIENT }).cle], c.type === 'demande' ? 'Le client t’a écrit depuis sa page de commande. Lis sa demande dans l’admin.' : 'Le client vient de le cocher sur sa page de commande.')
   return res
+}
+/** Jason répond à une demande : e-mail au client, et réponse visible sur sa page */
+export async function repondre(id: string, demande: string, brut: string): Promise<Res> {
+  const r = await parId(id), s = (await suivis([id])).get(id), d = s?.demandes.find(x => x.id === demande)
+  if (!r?.paye_at || !s || !d) return { error: 'Cette demande n’existe plus.' }
+  const c: Changement = { type: 'repondre', id: demande, texte: brut }, vu = changerSuivi(s, c, 'jason', new Date().toISOString(), '')
+  if ('erreur' in vu) return { error: vu.erreur }
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...reponseEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), question: d.texte, reponse: vu.demandes.find(x => x.id === demande)!.reponse! }) })
+  if (!env.ok) return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' }
+  const res = await suivre(r, c, 'jason')
+  return 'ok' in res ? res : { error: 'L’e-mail est parti, mais ta réponse n’est pas notée sur sa page.' }
+}
+/** Lien perdu : renvoyé seulement à l'adresse de la commande. La page ne dit jamais si une commande existe. */
+export async function retrouver(brut: string): Promise<void> {
+  const email = brut.trim().toLowerCase(), db = getServiceClient()
+  const { data, error } = await db.from('refontes_clients').select('prenom, refontes!inner(numero, jeton, statut, lien, paye_at)').eq('email', email).neq('refontes.statut', 'attente_paiement').limit(20)
+  if (error) { log.warn('commande introuvable', { err: error.message }); return }
+  const l = (data ?? []).map(x => ({ prenom: x.prenom as string, r: (Array.isArray(x.refontes) ? x.refontes[0] : x.refontes) as unknown as Refonte })).filter(x => x.r).sort((a, b) => b.r.numero - a.r.numero)
+  if (!l.length) return
+  const env = await sendEmail({ to: email, categorie: 'refonte', ...retrouverEmail({ prenom: l[0].prenom, commandes: l.slice(0, 5).map(x => ({ numero: x.r.numero, url: urlCommande(x.r.jeton) })) }) })
+  if (!env.ok) log.warn('lien non renvoyé', { err: env.error })
 }
 /** Jason relance en un clic : l'e-mail dépend de ce que le client doit faire */
 export async function relancer(id: string): Promise<Res> {

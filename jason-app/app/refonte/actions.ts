@@ -35,6 +35,14 @@ export async function suivreCommande(jeton: string, c: { type: 'etape'; cle: Eta
   if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
   return r
 }
+/** Même réponse dans tous les cas : personne ne peut savoir si une adresse a commandé */
+export async function retrouverCommande(email: string): Promise<{ ok: true } | { error: string }> {
+  const e = String(email ?? '').trim().toLowerCase()
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(e) || e.length > 160) return { error: 'Vérifie ton adresse e-mail.' }
+  if (!(await passe('retrouver', 5))) return TROP
+  if ((await rateLimit('refonte-retrouver-mail', e, 3, 60 * 60_000)).allowed) void S.retrouver(e).catch(() => {})
+  return { ok: true }
+}
 export async function demanderRemboursement(jeton: string) {
   if (!(await passe('renoncer', 10))) return TROP
   const r = await S.renoncer(String(jeton))

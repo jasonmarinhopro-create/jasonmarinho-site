@@ -5,7 +5,7 @@ import { AIRBNB_HOTE, jourDuPoint, limiteLivraison, ouvre } from './regles'
 
 export const ETAPES_CLIENT = { compte: 'Compte Airbnb créé', annonce: 'Annonce créée et calendrier bloqué', cohote: 'Invitation co-hôte envoyée' } as const
 export type EtapeClient = keyof typeof ETAPES_CLIENT
-export interface Demande { id: string; de: 'client' | 'jason'; texte: string; at: string; fait_at: string | null }
+export interface Demande { id: string; de: 'client' | 'jason'; texte: string; at: string; fait_at: string | null; reponse: string | null; repondu_at: string | null }
 export interface Suivi { etapes: Partial<Record<EtapeClient, string>>; demandes: Demande[]; notes: string; relance_at: string | null }
 export const DEMANDE_MAX = 1500
 export const DEMANDES_MAX = 60
@@ -22,7 +22,7 @@ export function lireSuivi(v: unknown): Suivi {
   for (const k of Object.keys(ETAPES_CLIENT) as EtapeClient[]) { const d = date(e[k]); if (d) etapes[k] = d }
   const demandes = (Array.isArray(o.demandes) ? o.demandes : []).flatMap((x): Demande[] => {
     const d = (x ?? {}) as Record<string, unknown>, t = texte(d.texte, DEMANDE_MAX), at = date(d.at)
-    return t && at && typeof d.id === 'string' ? [{ id: d.id, de: d.de === 'jason' ? 'jason' : 'client', texte: t, at, fait_at: date(d.fait_at) }] : []
+    return t && at && typeof d.id === 'string' ? [{ id: d.id, de: d.de === 'jason' ? 'jason' : 'client', texte: t, at, fait_at: date(d.fait_at), reponse: texte(d.reponse, DEMANDE_MAX) || null, repondu_at: date(d.repondu_at) }] : []
   })
   return { etapes, demandes, notes: texte(o.notes, 5000), relance_at: date(o.relance_at) }
 }
@@ -31,6 +31,7 @@ export type Changement =
   | { type: 'etape'; cle: EtapeClient; fait: boolean }
   | { type: 'demande'; texte: string }
   | { type: 'traiter'; id: string; fait: boolean }
+  | { type: 'repondre'; id: string; texte: string }
   | { type: 'notes'; notes: string }
 
 /** Applique un changement, ou dit pourquoi c'est refusé */
@@ -44,7 +45,13 @@ export function changerSuivi(s: Suivi, c: Changement, qui: 'client' | 'jason', a
     const t = texte(c.texte, DEMANDE_MAX)
     if (t.length < 3) return { erreur: 'Écris ta demande.' }
     if (s.demandes.length >= DEMANDES_MAX) return { erreur: 'Il y a déjà beaucoup de demandes. Écris à contact@guidhote.fr.' }
-    return { ...s, demandes: [...s.demandes, { id, de: qui, texte: t, at, fait_at: null }] }
+    return { ...s, demandes: [...s.demandes, { id, de: qui, texte: t, at, fait_at: null, reponse: null, repondu_at: null }] }
+  }
+  if (qui === 'jason' && c.type === 'repondre') {
+    const t = texte(c.texte, DEMANDE_MAX), d = s.demandes.find(x => x.id === c.id)
+    if (!d || d.de !== 'client') return { erreur: 'Cette demande n’existe plus.' }
+    if (t.length < 3) return { erreur: 'Écris ta réponse.' }
+    return { ...s, demandes: s.demandes.map(x => (x === d ? { ...x, reponse: t, repondu_at: at, fait_at: at } : x)) }
   }
   if (qui === 'jason' && c.type === 'traiter') return { ...s, demandes: s.demandes.map(d => (d.id === c.id ? { ...d, fait_at: c.fait ? at : null } : d)) }
   if (qui === 'jason' && c.type === 'notes') return { ...s, notes: texte(c.notes, 5000) }

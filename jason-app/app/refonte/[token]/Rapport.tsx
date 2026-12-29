@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { ArrowRight, CalendarCheck, Camera, Check, Clock, Envelope, Eye, HouseLine, Key, MagnifyingGlass, MapPin, Plus, Star, Tag, Warning } from '@phosphor-icons/react/dist/ssr'
 import { EQUIPEMENTS } from '@/lib/refonte/bareme'
 import { equipementsOublies, MAIL_COHOTE, notes, TITRE_MAX, type Brouillon, type Photo, type Reponses } from '@/lib/refonte/regles'
+import { changements } from '@/lib/refonte/espace'
 import { Copier } from './Boutons'
 
 /* eslint-disable @next/next/no-img-element */
@@ -57,6 +58,10 @@ export default function Rapport({ prenom, r, photos, b, mot, urls, point, exempl
           <div>{n.avant.sections.map((s, i) => { const a = n.apres.sections[i]; return <div className="rr-b" key={s.id}><span>{s.label}</span><i><span style={{ width: `${a.score / a.max * 100}%`, background: '#FFD56B' }} />{!cr && <span style={{ width: `${s.score / s.max * 100}%`, background: '#7FB8A6' }} />}</i><b>{a.score} / {a.max}</b></div> })}<p className="rr-s">{cr ? 'Les points des avis viendront avec tes premiers voyageurs.' : <><i style={{ background: '#7FB8A6' }} />avant<i style={{ background: '#FFD56B' }} />gagné. Tes avis, eux, ne changent pas avec des mots.</>}</p></div></div>
       </Page>
 
+      {!exemple && <Page k="Tout ce qui change" titre={cr ? <>Chaque choix, <em>expliqué</em></> : <>Avant, après, <em>et pourquoi</em></>}>
+        <div className="rr-av">{changements(r, photos, b).map(l => <article key={l.nom}><h3>{l.nom}</h3><div>{l.avant && <p className="a"><small>Avant</small>{l.avant}</p>}<p className="z"><small>{cr ? 'Mon choix' : 'Après'}</small>{l.apres}</p></div><p className="q">{l.pourquoi} {l.source ? <a href={l.source.url} target="_blank" rel="noopener noreferrer">{l.source.nom}</a> : <span>Mon avis d’hôte</span>}</p></article>)}</div>
+      </Page>}
+
       <Page k="Dans la recherche" titre={<>Ce que le voyageur voit <em>avant de cliquer</em></>} intro="Une photo et quelques mots, au milieu de dizaines d’autres. Beaucoup de voyageurs décident là.">
         <div className="rr-2 k">{!cr && <div><p className="rr-et">Avant</p><Resultat img={avant} titre={r.titre} note={r.note} avis={r.avis} /></div>}<div><p className="rr-et on">{cr ? 'Ta vignette' : 'Après'}</p><Resultat on img={apres} titre={titre} note={r.note} avis={r.avis} /></div>{cr && <div style={{ display: 'grid', gap: 14, alignContent: 'center' }}>{raisons}</div>}</div>
         {!cr && <div className="rr-2">{raisons}</div>}
@@ -104,7 +109,7 @@ export default function Rapport({ prenom, r, photos, b, mot, urls, point, exempl
       </Page>
 
       <section className="rr-p rr-fin"><p className="rr-k">Et maintenant</p><h2>Tu dis oui, <em>je m’occupe du reste</em></h2><p className="rr-i">Rien à copier. Tu ne me donnes jamais ton mot de passe.</p>
-        <ol>{([[Check, 'Tu valides', 'Un clic sur « C’est bon pour moi ». Une correction avant ? Réponds à mon e-mail.'], [Envelope, 'Tu m’invites comme co-hôte', `${cr ? 'D’abord, tu crées l’annonce avec ton adresse, tu la publies et tu bloques le calendrier. Puis sur' : 'Sur'} Airbnb : Annonces, ton annonce, Co-hôtes. Mon adresse : ${MAIL_COHOTE}. Choisis « Accès intégral ».`], [HouseLine, 'Je mets tout en ligne', 'Titre, description, photos, légendes, équipements, règles. Sous 3 jours ouvrés. Ni tes prix, ni ton calendrier, ni tes messages.'], [Key, 'Tu retires mon accès', 'Je te préviens par e-mail dès que c’est fini. Un clic, et je ne vois plus rien.'], [CalendarCheck, 'Je reviens 30 jours après', 'Je relis ton annonce en ligne et je t’écris ce que j’ajusterais. C’est compris.']] as const).map(([I, t, x]) => <li key={t}><span className="ic"><I size={24} /></span><div><h3>{t}</h3><p>{x}</p></div></li>)}</ol>
+        <ol>{([[Check, 'Tu valides', 'Un clic sur « C’est bon pour moi ». Une correction avant ? Réponds à mon e-mail.'], [Envelope, 'Tu m’invites comme co-hôte', `${cr ? 'D’abord, tu crées l’annonce avec ton adresse, tu la publies et tu bloques le calendrier. Puis sur' : 'Sur'} Airbnb : Annonces, ton annonce, Co-hôtes. Mon adresse : ${MAIL_COHOTE}. Choisis « Accès complet ».`], [HouseLine, 'Je mets tout en ligne', 'Titre, description, photos, légendes, équipements, règles. Sous 3 jours ouvrés. Ni tes prix, ni ton calendrier, ni tes messages.'], [Key, 'Tu retires mon accès', 'Je te préviens par e-mail dès que c’est fini. Un clic, et je ne vois plus rien.'], [CalendarCheck, 'Je reviens 30 jours après', 'Je relis ton annonce en ligne et je t’écris ce que j’ajusterais. C’est compris.']] as const).map(([I, t, x]) => <li key={t}><span className="ic"><I size={24} /></span><div><h3>{t}</h3><p>{x}</p></div></li>)}</ol>
         <p className="rr-s">L’IA prépare, je relis chaque ligne et j’ajoute mon avis d’hôte. Une annonce claire aide le voyageur à choisir. Elle ne promet pas de réservations.</p>
       </section>
 

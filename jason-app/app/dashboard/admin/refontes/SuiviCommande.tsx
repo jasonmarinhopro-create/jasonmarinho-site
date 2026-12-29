@@ -2,20 +2,20 @@
 // Une commande ouverte : la seule chose à faire en grand, le chemin parcouru, le client,
 // ses gestes sur Airbnb, ses demandes et le pense-bête de Jason.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, Clock, CreditCard, EnvelopeSimple, GlobeSimple, House, Images, Link as Lien, MagicWand, PaperPlaneTilt, Phone, Plus, ThumbsUp } from '@phosphor-icons/react/dist/ssr'
+import { ArrowRight, Check, Clock, EnvelopeSimple, House, Link as Lien, PaperPlaneTilt, Phone, Plus } from '@phosphor-icons/react/dist/ssr'
+import Chemin from '@/app/refonte/Chemin'
 import Dessin from '@/app/refonte/Dessins'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast } from '@/components/ui/Toast'
-import { etapes, euros, jourDuPoint, jourLong, limiteLivraison } from '@/lib/refonte/regles'
+import { euros, jourDuPoint, jourLong, limiteLivraison } from '@/lib/refonte/regles'
 import { DEMANDE_MAX, etapesClient, type Changement, type Cle, type EtapeClient } from '@/lib/refonte/suivi'
 import { parisToday } from '@/lib/stripe/deposit-window'
-import { relancer, rembourser, suivre } from './actions'
+import { relancer, rembourser, repondre, suivre } from './actions'
 import Lettre from './Lettre'
 import type { Detail, Faire } from './types'
 
 const jour = (iso: string) => jourLong(parisToday(new Date(iso)))
 const court = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
-const ICONES = [CreditCard, Images, MagicWand, PaperPlaneTilt, ThumbsUp, GlobeSimple]
 const GESTES: Record<EtapeClient, string> = { compte: 'Son compte', annonce: 'Son annonce provisoire', cohote: 'Ton invitation' }
 
 /** Titre de la carte verte : début, puis fin en jaune */
@@ -41,16 +41,6 @@ function phrase(d: Detail): string {
   }
 }
 
-function Chemin({ d }: { d: Detail }) {
-  const pas = etapes(d), ici = pas.findIndex(p => !p.fait), n = ici < 0 ? pas.length : ici
-  const X = pas.map((_, i) => 5 + i * 18), Y = pas.map((_, i) => (i % 2 ? 26 : 50))
-  const trait = X.map((x, i) => (i ? `C${X[i - 1] + 9} ${Y[i - 1]} ${x - 9} ${Y[i]} ${x} ${Y[i]}` : `M${x} ${Y[0]}`))
-  return <div className="rk-ch" role="list" aria-label="Le chemin de la commande">
-    <svg className="l" viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden><path className="f" d={trait.join('')} />{n > 1 && <path className="p" d={trait.slice(0, n).join('')} />}</svg>
-    {pas.map((p, i) => { const I = ICONES[i]; return <div role="listitem" key={p.nom} className={`rk-st${p.fait ? ' f' : i === ici ? ' e' : ''}`} style={{ left: `${X[i]}%`, top: `${(Y[i] / 118) * 100}%` }}><i>{p.fait ? <Check size={19} weight="bold" /> : <I size={20} />}</i><span>{p.nom}{p.le && <small>{court(p.le)}</small>}</span></div> })}
-  </div>
-}
-
 function PenseBete({ d }: { d: Detail }) {
   const [t, setT] = useState(d.suivi.notes), [etat, setEtat] = useState<'' | '…' | 'ok' | 'non'>(''), garde = useRef(d.suivi.notes)
   // Enregistré tout seul, une seconde après la dernière lettre
@@ -64,7 +54,7 @@ function PenseBete({ d }: { d: Detail }) {
 }
 
 export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Detail; parrainage: string | null; occupe: boolean; faire: Faire }) {
-  const toast = useToast(), { confirm, dialog } = useConfirm(), [lettre, setLettre] = useState(false), [neuve, setNeuve] = useState(''), [tout, setTout] = useState(false)
+  const toast = useToast(), { confirm, dialog } = useConfirm(), [lettre, setLettre] = useState(false), [neuve, setNeuve] = useState(''), [tout, setTout] = useState(false), [rep, setRep] = useState<{ id: string; t: string } | null>(null)
   const { cle } = d.action, [avant, accent] = titre(cle, d.prenom), ferme = d.statut === 'remboursee' || !!d.retractation_at
   const changer = (c: Changement, bien: string) => faire(() => suivre(d.id, c), bien)
   const attente = d.suivi.demandes.filter(x => !x.fait_at), reglees = d.suivi.demandes.filter(x => x.fait_at).reverse()
@@ -73,7 +63,7 @@ export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Det
   const mailto = `mailto:${d.email}?subject=${encodeURIComponent(`Ta commande n° ${d.numero}`)}`
   const relance = async () => { if (await confirm({ title: `Relancer ${d.prenom}`, message: `${cle === 'photos' ? 'Un e-mail rappelle que j’attends ses réponses et ses photos.' : cle === 'valider' ? 'Un e-mail rappelle que son annonce est prête à regarder.' : 'Un e-mail renvoie le guide en images et ton numéro.'}`.replace('j’attends', 'tu attends'), confirmLabel: 'Envoyer la relance' })) await faire(() => relancer(d.id), 'Relance envoyée') }
   const bouton = cle === 'message' ? <button className="hh-cta y" onClick={() => setLettre(true)}>Voir la lettre<ArrowRight size={16} weight="bold" /></button>
-    : cle === 'demande' ? <a className="hh-cta y" href={mailto}>Répondre<ArrowRight size={16} weight="bold" /></a>
+    : cle === 'demande' ? <a className="hh-cta y" href="#demandes" onClick={() => attente[0].de === 'client' && setRep({ id: attente[0].id, t: '' })}>{attente[0].de === 'client' ? 'Répondre' : 'La régler'}<ArrowRight size={16} weight="bold" /></a>
       : cle === 'rembourser' ? <button className="hh-cta y" disabled={occupe} onClick={remb}>Rembourser {euros(d.prix)}</button>
         : d.action.qui === 'client' ? (d.relancable ? <button className="hh-cta y" disabled={occupe} onClick={relance}><PaperPlaneTilt size={17} weight="bold" />Relancer {d.prenom}</button> : null)
           : d.action.qui === 'toi' ? <a className="hh-cta y" href="#travail">{cle === 'relire' ? 'Relire' : cle === 'preparer' ? 'Commencer' : 'J’y vais'}<ArrowRight size={16} weight="bold" /></a> : null
@@ -104,10 +94,10 @@ export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Det
         {peutInviter && <button className="rk-pl" onClick={() => setLettre(true)}><PaperPlaneTilt size={22} /><span>{d.invitation_at ? `Ta lettre est partie le ${jour(d.invitation_at)}` : 'Ta lettre est prête'}<small>{d.creation ? 'Son compte, le guide en images et ton invitation' : 'Le guide en images et ton invitation'}</small></span><ArrowRight size={18} /></button>}
         <p className="rk-vi">{d.prenom} peut aussi le dire depuis sa page, et tu reçois un e-mail.</p>
       </section>
-      <section className="hh-c rk-w1"><h2>Ses demandes</h2>
+      <section className="hh-c rk-w1" id="demandes"><h2>Ses demandes</h2>
         <div className="rk-dm">
           {!d.suivi.demandes.length && <p className="rk-vi" style={{ marginTop: 0 }}>Rien pour l’instant. Ce que {d.prenom} t’écrit depuis sa page arrive ici.</p>}
-          {[...attente, ...(tout ? reglees : [])].map(x => <div className={`rk-bu${x.de === 'jason' ? ' n' : ''}${x.fait_at ? ' ok' : ''}`} key={x.id}><p>{x.texte}</p><small>{x.fait_at ? <>Réglée le {court(x.fait_at)}<button className="rk-lk" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: false }, 'Demande rouverte')}>Rouvrir</button></> : <><button className="rk-ok" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: true }, 'Demande réglée')}><Check size={14} weight="bold" />C’est réglé</button>{x.de === 'jason' ? 'Notée par toi' : 'Reçue'} le {court(x.at)}</>}</small></div>)}
+          {[...attente, ...(tout ? reglees : [])].map(x => <div className={`rk-bu${x.de === 'jason' ? ' n' : ''}${x.fait_at ? ' ok' : ''}`} key={x.id}><p>{x.texte}</p>{x.reponse && <p className="r">{x.reponse}</p>}{rep?.id === x.id ? <form className="rk-rp" onSubmit={async e => { e.preventDefault(); if (await faire(() => repondre(d.id, x.id, rep.t), `Réponse envoyée à ${d.prenom}`)) setRep(null) }}><textarea autoFocus aria-label={`Ta réponse à ${d.prenom}`} placeholder={`Ta réponse à ${d.prenom}`} maxLength={DEMANDE_MAX} value={rep.t} onChange={e => setRep({ id: x.id, t: e.target.value })} /><div><button className="rk-ok" disabled={occupe || rep.t.trim().length < 3}><PaperPlaneTilt size={14} weight="bold" />Envoyer</button><button type="button" className="rk-lk" onClick={() => setRep(null)}>Annuler</button></div></form> : <small>{x.fait_at ? <>{x.reponse ? 'Répondue' : 'Réglée'} le {court(x.fait_at)}<button className="rk-lk" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: false }, 'Demande rouverte')}>Rouvrir</button></> : <>{x.de === 'client' && <button className="rk-ok" disabled={occupe} onClick={() => setRep({ id: x.id, t: '' })}>Répondre</button>}<button className={x.de === 'client' ? 'rk-lk' : 'rk-ok'} disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: true }, 'Demande réglée')}>{x.de === 'client' ? 'Régler sans répondre' : <><Check size={14} weight="bold" />C’est réglé</>}</button>{x.de === 'jason' ? 'Notée par toi' : 'Reçue'} le {court(x.at)}</>}</small>}</div>)}
           {!!reglees.length && <button className="rk-lk" style={{ justifySelf: 'start' }} onClick={() => setTout(!tout)}>{tout ? 'Masquer les réglées' : `Voir ${reglees.length > 1 ? `les ${reglees.length} réglées` : 'la demande réglée'}`}</button>}
         </div>
         <form className="rk-ec" onSubmit={async e => { e.preventDefault(); if (await changer({ type: 'demande', texte: neuve }, 'Demande notée')) setNeuve('') }}><input type="text" aria-label="Noter une demande reçue ailleurs" placeholder="Noter une demande" maxLength={DEMANDE_MAX} value={neuve} onChange={e => setNeuve(e.target.value)} /><button aria-label="Ajouter" disabled={occupe || neuve.trim().length < 3}><Plus size={18} weight="bold" /></button></form>
