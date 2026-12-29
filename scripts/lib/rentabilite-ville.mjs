@@ -28,6 +28,13 @@ export function mensualite(capital) {
   return capital * r / (1 - (1 + r) ** -n) + capital * R.assurance / 1200
 }
 
+/** Ville hors de France : ni loyer ni prix d'achat officiels comparables, seulement ce qu'il reste après frais */
+export function horsFrance({ adr, revenu, sejour }) {
+  const menageSejour = nuits.menage['1'], n = Math.round(revenu / adr), plateforme = revenu * R.commission, menage = n / sejour * menageSejour
+  const parNuit = adr * (1 - R.commission) - menageSejour / sejour
+  return { n, plateforme, menage, menageSejour, sejour, reste: revenu - plateforme - menage, parNuit, parts: [], plafond: j => j * parNuit }
+}
+
 /** b = ligne d'engine.js, t2 = estimation d'un T2, insee, region = code des saisons */
 export function rentabilite({ adr, revenu, insee, region, sejour: propre, prix }) {
   const c = commune(insee, prix), sejour = propre ?? saisons[region].sejour, menageSejour = nuits.menage['1']

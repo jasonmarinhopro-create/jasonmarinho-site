@@ -47,10 +47,10 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   { ville: 'Rennes',             pays: 'FR', occupationAnnuellePct: 55, adrEur: 75,  revparAnnuelEur: 15100, saisonHaute: [5,6,7,8],       source: 'CRT Bretagne 2024',                     tier: 'precise' },
   { ville: 'Annecy',             pays: 'FR', occupationAnnuellePct: 66, adrEur: 147, revparAnnuelEur: 30400, saisonHaute: [6,7,8,12,1,2],  source: 'AirDNA, septembre 2026',           tier: 'precise' },
   { ville: 'La Rochelle',        pays: 'FR', occupationAnnuellePct: 61, adrEur: 98, revparAnnuelEur: 17500, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, octobre 2026',           tier: 'precise' },
-  { ville: 'Cannes',             pays: 'FR', occupationAnnuellePct: 60, adrEur: 145, revparAnnuelEur: 31700, saisonHaute: [5,6,7,8,9],     source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
-  { ville: 'Biarritz',           pays: 'FR', occupationAnnuellePct: 64, adrEur: 135, revparAnnuelEur: 31500, saisonHaute: [6,7,8,9],       source: 'CRT Nouvelle-Aquitaine 2024',           tier: 'precise' },
+  { ville: 'Cannes',             pays: 'FR', occupationAnnuellePct: 50, adrEur: 217, revparAnnuelEur: 29100, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, 2026',                  tier: 'precise' },
+  { ville: 'Biarritz',           pays: 'FR', occupationAnnuellePct: 66, adrEur: 160, revparAnnuelEur: 28300, saisonHaute: [6,7,8,9],       source: 'AirDNA, août 2026',           tier: 'precise' },
   { ville: 'Aix-en-Provence',    pays: 'FR', occupationAnnuellePct: 64, adrEur: 112, revparAnnuelEur: 22500, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, septembre 2026',                          tier: 'precise' },
-  { ville: 'Avignon',            pays: 'FR', occupationAnnuellePct: 56, adrEur: 95,  revparAnnuelEur: 19400, saisonHaute: [6,7,8],         source: 'CRT PACA 2024 (festival)',              tier: 'precise' },
+  { ville: 'Avignon',            pays: 'FR', occupationAnnuellePct: 56, adrEur: 103,  revparAnnuelEur: 7600, saisonHaute: [6,7,8],         source: 'AirDNA, mai 2026',              tier: 'precise' },
   { ville: 'Dijon',              pays: 'FR', occupationAnnuellePct: 50, adrEur: 75,  revparAnnuelEur: 13700, saisonHaute: [5,6,9,10,11],   source: 'CRT Bourgogne-Franche-Comté 2024',      tier: 'precise' },
   { ville: 'Reims',              pays: 'FR', occupationAnnuellePct: 54, adrEur: 80,  revparAnnuelEur: 15800, saisonHaute: [5,6,7,8,9,12],  source: 'CRT Grand Est 2024',                    tier: 'precise' },
   { ville: 'Tours',              pays: 'FR', occupationAnnuellePct: 52, adrEur: 72,  revparAnnuelEur: 13700, saisonHaute: [5,6,7,8,9],     source: 'CRT Centre-Val de Loire 2024',          tier: 'precise' },
@@ -58,22 +58,22 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   // saisonnalité estivale. ADR ~98€, occupation ~49% (EstimOpti/Cocoonr).
   // RevPAR théorique ADR×occ×365 ≈ 17,5k€ ; l'observé moyen tous types est
   // ~15,5k€ (appart ~13,4k€, maison ~22,5k€) — fourchette conservatrice.
-  { ville: 'Carcassonne',        pays: 'FR', occupationAnnuellePct: 49, adrEur: 98,  revparAnnuelEur: 17500, saisonHaute: [5,6,7,8,9],     source: 'ADT Aude 2024 + EstimOpti/Cocoonr',     tier: 'precise' },
-  { ville: 'Saint-Malo',         pays: 'FR', occupationAnnuellePct: 60, adrEur: 110, revparAnnuelEur: 24100, saisonHaute: [6,7,8,9],       source: 'CRT Bretagne 2024',                     tier: 'precise' },
-  { ville: 'Honfleur',           pays: 'FR', occupationAnnuellePct: 58, adrEur: 120, revparAnnuelEur: 25400, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024',                    tier: 'precise' },
-  { ville: 'Deauville',          pays: 'FR', occupationAnnuellePct: 56, adrEur: 145, revparAnnuelEur: 29600, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024',                    tier: 'precise' },
-  { ville: 'Saint-Tropez',       pays: 'FR', occupationAnnuellePct: 52, adrEur: 280, revparAnnuelEur: 53100, saisonHaute: [6,7,8,9],       source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
+  { ville: 'Carcassonne',        pays: 'FR', occupationAnnuellePct: 49, adrEur: 103,  revparAnnuelEur: 9900, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, 2026',     tier: 'precise' },
+  { ville: 'Saint-Malo',         pays: 'FR', occupationAnnuellePct: 62, adrEur: 115, revparAnnuelEur: 21500, saisonHaute: [6,7,8,9],       source: 'AirDNA, août 2026',                     tier: 'precise' },
+  { ville: 'Honfleur',           pays: 'FR', occupationAnnuellePct: 50, adrEur: 125, revparAnnuelEur: 19600, saisonHaute: [4,5,6,7,8,9],   source: 'AirDNA, septembre 2026',                    tier: 'precise' },
+  { ville: 'Deauville',          pays: 'FR', occupationAnnuellePct: 46, adrEur: 160, revparAnnuelEur: 22400, saisonHaute: [4,5,6,7,8,9],   source: 'AirDNA, août 2026',                    tier: 'precise' },
+  { ville: 'Saint-Tropez',       pays: 'FR', occupationAnnuellePct: 51, adrEur: 472, revparAnnuelEur: 25200, saisonHaute: [6,7,8,9],       source: 'AirDNA, mai 2026',                  tier: 'precise' },
   // Mis à jour le 29/12/2026 : revenu annuel moyen AirDNA, soit 287 nuits proposées par an (voir engine.js du site)
   { ville: 'Chamonix',           pays: 'FR', occupationAnnuellePct: 59, adrEur: 248, revparAnnuelEur: 42000, saisonHaute: [12,1,2,3,7,8],  source: 'AirDNA, août 2026',                     tier: 'precise' },
   { ville: 'Antibes',            pays: 'FR', occupationAnnuellePct: 60, adrEur: 115, revparAnnuelEur: 25100, saisonHaute: [5,6,7,8,9],     source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
 
   // ─── Portugal : top destinations Alojamento Local ────────────────────────
-  { ville: 'Lisboa',             pays: 'PT', occupationAnnuellePct: 72, adrEur: 115, revparAnnuelEur: 30200, saisonHaute: [4,5,6,7,8,9,10], source: 'Turismo de Portugal RNAL 2024 + INE',  tier: 'precise' },
-  { ville: 'Porto',              pays: 'PT', occupationAnnuellePct: 70, adrEur: 95,  revparAnnuelEur: 24300, saisonHaute: [4,5,6,7,8,9,10], source: 'Turismo de Portugal RNAL 2024 + INE',  tier: 'precise' },
+  { ville: 'Lisboa',             pays: 'PT', occupationAnnuellePct: 70, adrEur: 124, revparAnnuelEur: 29200, saisonHaute: [4,5,6,7,8,9,10], source: 'AirDNA, octobre 2026',  tier: 'precise' },
+  { ville: 'Porto',              pays: 'PT', occupationAnnuellePct: 68, adrEur: 106,  revparAnnuelEur: 24300, saisonHaute: [4,5,6,7,8,9,10], source: 'AirDNA, septembre 2026',  tier: 'precise' },
   { ville: 'Faro',               pays: 'PT', occupationAnnuellePct: 65, adrEur: 90,  revparAnnuelEur: 21400, saisonHaute: [5,6,7,8,9],      source: 'Turismo Algarve 2024',                  tier: 'precise' },
   { ville: 'Coimbra',            pays: 'PT', occupationAnnuellePct: 55, adrEur: 65,  revparAnnuelEur: 13100, saisonHaute: [5,6,7,8,9],      source: 'Turismo Centro 2024',                   tier: 'precise' },
   { ville: 'Braga',              pays: 'PT', occupationAnnuellePct: 50, adrEur: 60,  revparAnnuelEur: 11000, saisonHaute: [5,6,7,8,9],      source: 'Turismo Norte 2024',                    tier: 'precise' },
-  { ville: 'Funchal',            pays: 'PT', occupationAnnuellePct: 75, adrEur: 105, revparAnnuelEur: 28800, saisonHaute: [3,4,5,6,7,8,9,10], source: 'Turismo Madeira 2024',               tier: 'precise' },
+  { ville: 'Funchal',            pays: 'PT', occupationAnnuellePct: 57, adrEur: 244, revparAnnuelEur: 45500, saisonHaute: [3,4,5,6,7,8,9,10], source: 'AirROI, octobre 2026',               tier: 'precise' },
   { ville: 'Évora',              pays: 'PT', occupationAnnuellePct: 52, adrEur: 70,  revparAnnuelEur: 13300, saisonHaute: [4,5,6,9,10],     source: 'Turismo Alentejo 2024',                 tier: 'precise' },
   { ville: 'Cascais',            pays: 'PT', occupationAnnuellePct: 68, adrEur: 130, revparAnnuelEur: 32300, saisonHaute: [5,6,7,8,9],      source: 'Turismo Lisboa Cascais 2024',           tier: 'precise' },
   { ville: 'Ericeira',           pays: 'PT', occupationAnnuellePct: 65, adrEur: 95,  revparAnnuelEur: 22500, saisonHaute: [5,6,7,8,9],      source: 'Turismo Oeste 2024',                    tier: 'precise' },
@@ -82,10 +82,10 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   { ville: 'Lagos',              pays: 'PT', occupationAnnuellePct: 65, adrEur: 100, revparAnnuelEur: 23700, saisonHaute: [5,6,7,8,9],      source: 'Turismo Algarve 2024',                  tier: 'precise' },
 
   // ─── Espagne : top destinations apartamentos turísticos ─────────────────
-  { ville: 'Madrid',             pays: 'ES', occupationAnnuellePct: 68, adrEur: 110, revparAnnuelEur: 27300, saisonHaute: [3,4,5,9,10,11],     source: 'INE EOAT + Turismo Madrid 2024',          tier: 'precise' },
-  { ville: 'Barcelona',          pays: 'ES', occupationAnnuellePct: 72, adrEur: 120, revparAnnuelEur: 31500, saisonHaute: [4,5,6,7,8,9,10],   source: 'INE + Turisme Barcelona 2024',           tier: 'precise' },
-  { ville: 'Sevilla',            pays: 'ES', occupationAnnuellePct: 62, adrEur: 85,  revparAnnuelEur: 19200, saisonHaute: [3,4,5,10,11,12],   source: 'Turismo Andalucía 2024',                 tier: 'precise' },
-  { ville: 'Valencia',           pays: 'ES', occupationAnnuellePct: 60, adrEur: 80,  revparAnnuelEur: 17500, saisonHaute: [3,4,5,6,7,8,9],    source: 'GVA Turisme Comunitat Valenciana 2024',  tier: 'precise' },
+  { ville: 'Madrid',             pays: 'ES', occupationAnnuellePct: 71, adrEur: 138, revparAnnuelEur: 33100, saisonHaute: [3,4,5,9,10,11],     source: 'AirDNA, 2026',          tier: 'precise' },
+  { ville: 'Barcelona',          pays: 'ES', occupationAnnuellePct: 74, adrEur: 170, revparAnnuelEur: 42600, saisonHaute: [4,5,6,7,8,9,10],   source: 'AirDNA, décembre 2026',           tier: 'precise' },
+  { ville: 'Sevilla',            pays: 'ES', occupationAnnuellePct: 67, adrEur: 146,  revparAnnuelEur: 33200, saisonHaute: [3,4,5,10,11,12],   source: 'AirDNA, octobre 2026',                 tier: 'precise' },
+  { ville: 'Valencia',           pays: 'ES', occupationAnnuellePct: 71, adrEur: 119,  revparAnnuelEur: 28400, saisonHaute: [3,4,5,6,7,8,9],    source: 'AirDNA, septembre 2026',  tier: 'precise' },
   { ville: 'Málaga',             pays: 'ES', occupationAnnuellePct: 65, adrEur: 95,  revparAnnuelEur: 22500, saisonHaute: [4,5,6,7,8,9,10],   source: 'Turismo Costa del Sol 2024',             tier: 'precise' },
   { ville: 'Bilbao',             pays: 'ES', occupationAnnuellePct: 58, adrEur: 85,  revparAnnuelEur: 18000, saisonHaute: [5,6,7,8,9],         source: 'Turismo Bizkaia 2024',                   tier: 'precise' },
   { ville: 'Granada',            pays: 'ES', occupationAnnuellePct: 58, adrEur: 75,  revparAnnuelEur: 15900, saisonHaute: [3,4,5,10,11],       source: 'Turismo Andalucía 2024',                 tier: 'precise' },
@@ -94,9 +94,9 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   { ville: 'San Sebastián',      pays: 'ES', occupationAnnuellePct: 64, adrEur: 125, revparAnnuelEur: 29200, saisonHaute: [6,7,8,9],            source: 'Turismo Euskadi 2024',                   tier: 'precise' },
 
   // ─── Italie : top destinations CAV (Case e Appartamenti Vacanze) ────────
-  { ville: 'Roma',               pays: 'IT', occupationAnnuellePct: 70, adrEur: 120, revparAnnuelEur: 30600, saisonHaute: [3,4,5,6,9,10,11],   source: 'ENIT + Roma Capitale Tourism 2024',      tier: 'precise' },
+  { ville: 'Roma',               pays: 'IT', occupationAnnuellePct: 69, adrEur: 170, revparAnnuelEur: 39000, saisonHaute: [3,4,5,6,9,10,11],   source: 'AirDNA, septembre 2026',      tier: 'precise' },
   { ville: 'Milano',             pays: 'IT', occupationAnnuellePct: 68, adrEur: 135, revparAnnuelEur: 33500, saisonHaute: [3,4,5,6,9,10,11],   source: 'ENIT + Comune Milano 2024',              tier: 'precise' },
-  { ville: 'Firenze',            pays: 'IT', occupationAnnuellePct: 72, adrEur: 140, revparAnnuelEur: 36800, saisonHaute: [4,5,6,9,10],         source: 'Toscana Promozione Turistica 2024',      tier: 'precise' },
+  { ville: 'Firenze',            pays: 'IT', occupationAnnuellePct: 65, adrEur: 167, revparAnnuelEur: 35300, saisonHaute: [4,5,6,9,10],         source: 'AirDNA, octobre 2026',      tier: 'precise' },
   { ville: 'Venezia',            pays: 'IT', occupationAnnuellePct: 75, adrEur: 170, revparAnnuelEur: 46500, saisonHaute: [3,4,5,6,7,9,10],     source: 'Regione Veneto Turismo + APT Venezia 2024', tier: 'precise' },
   { ville: 'Napoli',             pays: 'IT', occupationAnnuellePct: 62, adrEur: 80,  revparAnnuelEur: 18100, saisonHaute: [4,5,6,9,10],         source: 'Regione Campania Turismo 2024',          tier: 'precise' },
   { ville: 'Torino',             pays: 'IT', occupationAnnuellePct: 58, adrEur: 85,  revparAnnuelEur: 18000, saisonHaute: [4,5,9,10,11,12,1],   source: 'Turismo Torino 2024',                    tier: 'precise' },
@@ -106,15 +106,15 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   { ville: 'Palermo',            pays: 'IT', occupationAnnuellePct: 58, adrEur: 75,  revparAnnuelEur: 15900, saisonHaute: [4,5,6,9,10],         source: 'Regione Siciliana Turismo 2024',         tier: 'precise' },
 
   // ─── Belgique : top destinations meublés de tourisme ────────────────────
-  { ville: 'Bruxelles',          pays: 'BE', occupationAnnuellePct: 62, adrEur: 95,  revparAnnuelEur: 21500, saisonHaute: [4,5,6,7,9,10,12],    source: 'Visit Brussels + Statbel 2024',          tier: 'precise' },
+  { ville: 'Bruxelles',          pays: 'BE', occupationAnnuellePct: 67, adrEur: 108,  revparAnnuelEur: 24300, saisonHaute: [4,5,6,7,9,10,12],    source: 'AirDNA, novembre 2026',          tier: 'precise' },
   { ville: 'Brugge',             pays: 'BE', occupationAnnuellePct: 70, adrEur: 130, revparAnnuelEur: 33200, saisonHaute: [4,5,6,7,8,9,12],     source: 'Westtoer + Statbel 2024',                tier: 'precise' },
   { ville: 'Gent',               pays: 'BE', occupationAnnuellePct: 65, adrEur: 95,  revparAnnuelEur: 22500, saisonHaute: [4,5,6,7,8,9],         source: 'Visit Gent + Toerisme Vlaanderen 2024',  tier: 'precise' },
   { ville: 'Antwerpen',          pays: 'BE', occupationAnnuellePct: 60, adrEur: 95,  revparAnnuelEur: 20800, saisonHaute: [4,5,6,7,8,9,12],     source: 'Toerisme Vlaanderen 2024',               tier: 'precise' },
   { ville: 'Liège',              pays: 'BE', occupationAnnuellePct: 55, adrEur: 70,  revparAnnuelEur: 14100, saisonHaute: [5,6,7,8,12],          source: 'Visit Wallonia 2024',                    tier: 'precise' },
 
   // ─── Allemagne : top destinations Ferienwohnungen ───────────────────────
-  { ville: 'Berlin',             pays: 'DE', occupationAnnuellePct: 65, adrEur: 95,  revparAnnuelEur: 22500, saisonHaute: [4,5,6,7,8,9,12],     source: 'visitBerlin + DZT 2024',                 tier: 'precise' },
-  { ville: 'München',            pays: 'DE', occupationAnnuellePct: 70, adrEur: 120, revparAnnuelEur: 30700, saisonHaute: [4,5,6,7,8,9,10,12],  source: 'München Tourismus + DZT 2024',           tier: 'precise' },
+  { ville: 'Berlin',             pays: 'DE', occupationAnnuellePct: 69, adrEur: 129,  revparAnnuelEur: 28700, saisonHaute: [4,5,6,7,8,9,12],     source: 'AirDNA, novembre 2026',                 tier: 'precise' },
+  { ville: 'München',            pays: 'DE', occupationAnnuellePct: 57, adrEur: 138, revparAnnuelEur: 23600, saisonHaute: [4,5,6,7,8,9,10,12],  source: 'AirDNA, décembre 2026',           tier: 'precise' },
   { ville: 'Hamburg',            pays: 'DE', occupationAnnuellePct: 62, adrEur: 95,  revparAnnuelEur: 21500, saisonHaute: [5,6,7,8,9,12],        source: 'Hamburg Tourismus + DZT 2024',           tier: 'precise' },
   { ville: 'Köln',               pays: 'DE', occupationAnnuellePct: 58, adrEur: 85,  revparAnnuelEur: 18000, saisonHaute: [4,5,6,7,8,9,12],     source: 'KölnTourismus + DZT 2024',               tier: 'precise' },
   { ville: 'Frankfurt am Main',  pays: 'DE', occupationAnnuellePct: 62, adrEur: 115, revparAnnuelEur: 26000, saisonHaute: [3,4,5,9,10,11],       source: 'Tourismus+Congress Frankfurt + DZT 2024', tier: 'precise' },
@@ -122,14 +122,14 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   // ─── Pays-Bas : top destinations vakantiewoningen ───────────────────────
   // Amsterdam : très restrictif (max 30 nuits/an par particulier) → l'occupation
   // marché reflète les pros opérant en CIN/licence pas les locations privées.
-  { ville: 'Amsterdam',          pays: 'NL', occupationAnnuellePct: 72, adrEur: 145, revparAnnuelEur: 38100, saisonHaute: [4,5,6,7,8,9,12],     source: 'NBTC Holland Marketing + CBS 2024',      tier: 'precise' },
+  { ville: 'Amsterdam',          pays: 'NL', occupationAnnuellePct: 66, adrEur: 234, revparAnnuelEur: 43200, saisonHaute: [4,5,6,7,8,9,12],     source: 'AirDNA, octobre 2026',      tier: 'precise' },
   { ville: 'Rotterdam',          pays: 'NL', occupationAnnuellePct: 62, adrEur: 95,  revparAnnuelEur: 21500, saisonHaute: [5,6,7,8,9],            source: 'Rotterdam Partners + CBS 2024',          tier: 'precise' },
   { ville: 'Den Haag',           pays: 'NL', occupationAnnuellePct: 58, adrEur: 85,  revparAnnuelEur: 18000, saisonHaute: [5,6,7,8,9],            source: 'The Hague Convention Bureau + CBS 2024', tier: 'precise' },
   { ville: 'Utrecht',            pays: 'NL', occupationAnnuellePct: 60, adrEur: 90,  revparAnnuelEur: 19700, saisonHaute: [4,5,6,7,8,9],          source: 'Utrecht Marketing + CBS 2024',           tier: 'precise' },
   { ville: 'Eindhoven',          pays: 'NL', occupationAnnuellePct: 55, adrEur: 75,  revparAnnuelEur: 15100, saisonHaute: [4,5,6,9,10],            source: 'Eindhoven Tourism + CBS 2024',           tier: 'precise' },
 
   // ─── Autriche : top destinations Ferienwohnungen ────────────────────────
-  { ville: 'Wien',               pays: 'AT', occupationAnnuellePct: 68, adrEur: 95,  revparAnnuelEur: 23600, saisonHaute: [4,5,6,7,8,9,12],     source: 'WienTourismus + Statistik Austria 2024', tier: 'precise' },
+  { ville: 'Wien',               pays: 'AT', occupationAnnuellePct: 46, adrEur: 145,  revparAnnuelEur: 18900, saisonHaute: [4,5,6,7,8,9,12],     source: 'AirROI, septembre 2026', tier: 'precise' },
   { ville: 'Salzburg',           pays: 'AT', occupationAnnuellePct: 70, adrEur: 125, revparAnnuelEur: 31900, saisonHaute: [6,7,8,12,1,2],         source: 'SalzburgerLand + Statistik Austria 2024', tier: 'precise' },
   { ville: 'Innsbruck',          pays: 'AT', occupationAnnuellePct: 65, adrEur: 105, revparAnnuelEur: 24900, saisonHaute: [12,1,2,3,7,8],          source: 'Innsbruck Tourismus + Statistik Austria 2024', tier: 'precise' },
   { ville: 'Graz',               pays: 'AT', occupationAnnuellePct: 58, adrEur: 75,  revparAnnuelEur: 15900, saisonHaute: [5,6,7,8,9],            source: 'Graz Tourismus + Statistik Austria 2024', tier: 'precise' },

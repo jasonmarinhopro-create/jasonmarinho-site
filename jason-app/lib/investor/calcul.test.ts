@@ -44,7 +44,7 @@ describe('marché', () => {
   })
   it('relevé, repère ou rien : jamais un prix inventé', () => {
     expect(marcheDe('69381', 1)!.nuit).toMatchObject({ prix: 110, releve: true })
-    expect(m.nuit).toMatchObject({ prix: 88, releve: false })
+    expect(m.nuit).toMatchObject({ prix: 93, releve: false })
     expect(m.nuitsRelevees).toBe(false)
     const petite = marcheDe('01004', 1)!
     expect(petite.nuit).toBeNull()

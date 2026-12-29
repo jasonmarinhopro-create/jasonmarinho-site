@@ -1,0 +1,358 @@
+// Études de revenus, lot 2 (29/12/2026) : textes propres à chaque ville.
+import { EUROSTAT, EUROMOIS, airdna } from './etudes-sources.mjs'
+
+const REGL = {
+  biarritz: { t: 'Agglomération Pays Basque, règlement du changement d\'usage', u: 'https://www.altij.fr/fileadmin/user_upload/OJ05AnnexeDelib_Reglement_CAPB_Ch_usage_5mars2022.pdf.pdf' },
+  malo: { t: 'Ville de Saint-Malo, meublés de tourisme', u: 'https://www.saint-malo.fr/accueil/vivre/meubles-de-tourisme/' },
+  avignon: { t: 'Ville d\'Avignon, règles 2026', u: 'https://www.avignon.fr/fileadmin/actualites/Documents/2025/12_Decembre/Annexe_courrier_Notaire___Agnece_immo_V2.pdf' },
+  cannes: { t: 'Olympe Services, règles de Cannes vérifiées en octobre 2026', u: 'https://olympe.services/reglementation-airbnb-cannes-loi-quotas/' },
+  cassis: { t: 'Ville de Cassis, meublés de tourisme', u: 'https://www.cassis.fr/gerer-mon-quotidien/urbanisme-et-habitat/meubles-de-tourisme' },
+  chamonix: { t: 'Ville de Chamonix, règlement du changement d\'usage', u: 'https://valleedechamonix.declaloc.fr/wp-content/uploads/2026/01/Reglement-Chamonix-2026.pdf' },
+  baule: { t: 'Ville de La Baule, règlement du changement d\'usage', u: 'https://mesdemarches.labaule.fr/media/uploads/2025/06/26/99_ar-reglement-autorisations-changement-usage-locaux-habitation.pdf' },
+}
+
+export const LOT2 = {
+  Biarritz: {
+    insee: '64122', region: 'FRI1', plafond: 120, annonces: '1 806',
+    voyageurs: { avant: 328711, nuits: 290906, nuitees: 793464, etrangers: 275116, sejours: 69642 },
+    description: (c, e) => `Un T2 à Biarritz : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais. Compensation au Pays basque, bail étudiant et été, saisons du surf.`,
+    retenir: (c, e) => [
+      `Biarritz rapporte le <b>double d'un loyer</b> : ${e(c.reste)} après frais, contre ${e(c.loyerAn)}.`,
+      `Mais une résidence secondaire doit <b>compenser</b> : créer un logement ailleurs pour avoir le droit de louer la tienne.`,
+      `La voie ouverte aux particuliers : <b>un étudiant neuf mois</b>, des vacanciers l'été.`,
+    ],
+    versus: (c, e) => `Dès la ${c.seuil}e nuit, tu dépasses un an de loyer. Voilà pourquoi l'Agglomération a fermé le robinet : l'écart poussait trop de logements vers les vacanciers.`,
+    achat: (c, e) => `À ${e(c.prixM2)} le m², il reste peu de place à l'erreur. Et le prix d'un local à transformer en compensation vient en plus. Sans autorisation écrite, n'achète pas pour louer à la nuit.`,
+    ou: {
+      titre: 'Quatre plages, <em>quatre ambiances</em>', tag: 'Quartiers',
+      texte: 'La ville se traverse à pied. Ce que ton voyageur choisit, c\'est la plage du matin et le chemin du retour, souvent en montée.',
+      photos: [
+        { img: 'biarritz-plage', nom: 'La Grande Plage', texte: 'Le casino, les tentes rayées, l\'animation du soir. Précise l\'étage et l\'ascenseur.' },
+        { img: 'biarritz-vieux', nom: 'Port-Vieux et Rocher de la Vierge', texte: 'Une petite crique abritée, idéale avec des enfants.' },
+        { img: 'biarritz-basques', nom: 'Côte des Basques', texte: 'Le berceau du surf en France. À marée haute, la plage disparaît : préviens-les.' },
+        { img: 'biarritz-halles', nom: 'Les Halles', texte: 'Le marché le matin, les tapas le soir. Animé, donc parfois bruyant.' },
+      ],
+    },
+    voyageursTexte: v => `L'agglomération de Bayonne a perdu des nuits en un an, alors que presque toutes les villes de cette série en gagnent. Ceux qui ont le droit de louer reçoivent des séjours assez longs, ${v.sejour} nuits, et un voyageur sur trois vient de l'étranger.`,
+    temps: [
+      { img: 'biarritz-marathon', mois: [4], quand: '24 et 25 avril 2027', titre: 'Le marathon', texte: 'Un dîner de pâtes le vendredi, un départ tardif le dimanche : propose les deux.' },
+      { img: 'biarritz-surf', mois: [5, 6, 9], quand: 'Mai, juin, septembre', titre: 'Les surfeurs', texte: 'Un rinçage extérieur et un endroit où ranger les planches valent mieux qu\'une réduction.' },
+      { img: 'biarritz-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Le plein été', texte: '42 % des nuits de la région sur deux mois. Loue à la semaine.' },
+      { img: 'biarritz-automne', mois: [10, 11], quand: 'Octobre et novembre', titre: 'La côte pour soi', texte: 'Des couples, des Espagnols en week-end prolongé. Mets en avant le chauffage.' },
+      { img: 'biarritz-hiver', mois: [12, 1, 2, 3], quand: 'De décembre à mars', titre: 'Le temps de l\'étudiant', texte: '15 % des nuits en quatre mois. Un bail étudiant couvre exactement ce creux.' },
+    ],
+    tempsSource: [{ t: 'Evous, marathon de Biarritz 2027', u: 'https://www.evous.fr/' }, EUROMOIS],
+    regles: [
+      ['Une résidence secondaire', 'Changement d\'usage avec compensation : transformer en logement un local qui n\'en était pas un, dans la même commune.'],
+      ['La formule étudiante', 'Neuf mois de bail étudiant au minimum, puis trois mois de tourisme l\'été. Autorisation d\'un an, réservée aux particuliers, sans compensation.'],
+      ['Un logement dans ta maison', 'S\'il est issu de la division de ta résidence principale, une autorisation de deux ans est possible, une seule par personne.'],
+      ['Ta résidence principale', '120 jours par an, sans changement d\'usage. Il te faut quand même un numéro d\'enregistrement.'],
+    ],
+    reglesSource: REGL.biarritz,
+    idees: [
+      ['Vise les écoles, pas les touristes', 'Contacte les établissements de Bayonne et d\'Anglet dès le printemps : trouver l\'étudiant, c\'est ouvrir tes trois mois d\'été.'],
+      ['Installe une douche dehors', 'Même un simple robinet dans la cour. Le sable reste à la porte et le ménage va plus vite.'],
+      ['Écris en espagnol', 'La frontière est à moins d\'une heure. Un titre et un livret traduits t\'ouvrent les ponts de Saint-Sébastien et de Bilbao.'],
+    ],
+    faq: (c, e) => [
+      ['Peut-on encore louer sur Airbnb à Biarritz ?', 'Oui : ta résidence principale jusqu\'à 120 jours, un logement avec bail étudiant l\'année, ou un bien pour lequel tu as compensé. Une simple résidence secondaire, non.'],
+      ['Combien rapporte un T2 à Biarritz ?', `Environ ${e(c.revenu)} de recettes par an pour ${c.n} nuits, soit ${e(c.reste)} après commission et ménage.`],
+      ['La règle de compensation tient-elle devant la justice ?', 'Oui. Le Conseil d\'État l\'a de nouveau confirmée le 11 juin 2026.'],
+      ['Et à Anglet ou Bidart ?', 'Même règle : 24 communes de l\'agglomération appliquent ce règlement, sur la côte et un peu dans les terres.'],
+    ],
+    sources: [airdna('new-aquitaine', 'biarritz', 'août 2026'), EUROSTAT],
+  },
+
+  'Saint-Malo': {
+    insee: '35288', region: 'FRH0', plafond: 120, annonces: '1 989',
+    description: (c, e) => `Un T2 à Saint-Malo : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais. Quotas par secteur, une autorisation par propriétaire, grandes marées 2027.`,
+    retenir: (c, e) => [
+      `Avant le prix, regarde le <b>quota du secteur</b>. S'il est plein, tu ne peux pas louer une résidence secondaire.`,
+      `La ville accorde <b>une seule autorisation par propriétaire</b>, pour trois ans.`,
+      `Avec l'autorisation, un T2 laisse ${e(c.reste)} par an, presque <b>le double d'un loyer</b>.`,
+    ],
+    versus: (c, e) => `L'avantage arrive à la ${c.seuil}e nuit, donc avant les 120 jours permis dans une résidence principale. Partir l'été et louer chez soi peut suffire à payer l'année.`,
+    achat: (c, e) => `${e(c.prixM2)} le m² en moyenne, bien davantage face à la mer. La mensualité passe, à une condition : obtenir l'autorisation, puis la garder. Elle ne se vend pas avec les murs.`,
+    ou: {
+      titre: 'Quatre secteurs, <em>quatre quotas</em>', tag: 'Quartiers',
+      texte: 'La mairie a découpé la ville en secteurs A, B, C et D. Le plafond va de 110 à 920 autorisations selon la zone : demande le tien, rue par rue, avant toute visite.',
+      photos: [
+        { img: 'malo-intra', nom: 'Intra-Muros', texte: 'Derrière les remparts. Pas de voiture à la porte : explique où décharger les bagages.' },
+        { img: 'malo-sillon', nom: 'Le Sillon', texte: 'Trois kilomètres de sable et la digue. La vue mer se paie, surtout pendant les tempêtes.' },
+        { img: 'malo-servan', nom: 'Saint-Servan', texte: 'La tour Solidor, un vrai marché, une vie de quartier.' },
+        { img: 'malo-parame', nom: 'Paramé et Rothéneuf', texte: 'Villas et criques. Le stationnement y est plus simple.' },
+      ],
+      source: REGL.malo,
+    },
+    temps: [
+      { img: 'malo-marees', mois: [2, 3], quand: '21 au 24 février et 22 au 24 mars 2027', titre: 'Les grandes marées', texte: 'Les vagues passent la digue. Des photographes réservent pour ces jours-là, en plein hiver.' },
+      { img: 'malo-livres', mois: [5], quand: '15 au 17 mai 2027', titre: 'Étonnants Voyageurs', texte: 'Le festival du livre tombe à la Pentecôte. Trois nuits minimum se remplissent.' },
+      { img: 'malo-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Les familles', texte: '40 % des nuits bretonnes. Prévois seaux, épuisettes et un tableau des marées.' },
+      { img: 'malo-automne', mois: [9, 10], quand: '29 septembre au 2 octobre 2027', titre: 'La marée d\'automne', texte: 'Lumière basse, mer forte, peu de monde. Une belle semaine à vendre à des couples.' },
+      { img: 'malo-hiver', mois: [11, 12, 1], quand: 'De novembre à janvier', titre: 'Les week-ends iodés', texte: 'Deux nuits, une bouilloire, un plaid. La thalasso amène du monde même sous la pluie.' },
+    ],
+    tempsSource: [{ t: 'ActuaLitté, Étonnants Voyageurs', u: 'https://actualitte.com/article/131506/salons-festivals/etonnants-voyageurs-les-auteurs-et-saint-malo-resistent-a-la-canicule' }, { t: 'Ça part ici, grandes marées 2027', u: 'https://cparici.com/' }, EUROMOIS],
+    regles: [
+      ['Les plafonds', '370 autorisations en secteur A, 920 en B, 360 en C, 110 en D. Au-delà, la demande est refusée.'],
+      ['Une par propriétaire', 'Particulier, société ou indivision : une seule autorisation dans toute la commune.'],
+      ['Trois ans, puis on redemande', 'Dépose le renouvellement entre quatre et deux mois avant la fin. Rien n\'est automatique.'],
+      ['Ta résidence principale', 'Jusqu\'à 120 nuits par an, avec une simple déclaration et ton numéro.'],
+    ],
+    reglesSource: REGL.malo,
+    idees: [
+      ['Vends la tempête', 'Publie les dates de grandes marées dans ton annonce, avec le lieu d\'où on voit le mieux les vagues sans danger.'],
+      ['Note la fin de ton autorisation', 'Mets un rappel cinq mois avant. Un oubli te renvoie dans la file, avec un quota peut-être plein.'],
+      ['Pense au ferry', 'Des voyageurs partent tôt pour Jersey ou l\'Angleterre. Un départ autonome très tôt est un vrai argument.'],
+    ],
+    faq: (c, e) => [
+      ['Reste-t-il des autorisations à Saint-Malo ?', 'Cela dépend du secteur et change au fil des renouvellements. Seul le service changement d\'usage de la mairie peut te répondre pour une adresse précise.'],
+      ['Combien rapporte un T2 à Saint-Malo ?', `En moyenne ${e(c.revenu)} par an pour ${c.n} nuits à ${e(c.adr)}. Après commission et ménage, il reste ${e(c.reste)}.`],
+      ['J\'ai deux logements loués à Saint-Malo, que se passe-t-il ?', 'Au renouvellement, un seul pourra garder son autorisation. La mairie l\'écrit noir sur blanc : prépare la suite pour l\'autre.'],
+      ['L\'autorisation se transmet-elle à l\'acheteur ?', 'Elle est accordée au propriétaire. Si tu achètes un logement déjà loué, fais une demande à ton nom et fais-en une condition de l\'achat.'],
+    ],
+    sources: [airdna('brittany', 'saint-malo', 'août 2026')],
+  },
+
+  Avignon: {
+    insee: '84007', region: 'FRL0', plafond: 90, annonces: '4 666',
+    voyageurs: { avant: 262366, nuits: 279494, nuitees: 675687, etrangers: 318833, sejours: 88294 },
+    description: (c, e) => `À Avignon, un T2 sur Airbnb laisse ${e(c.reste)} par an en moyenne, moins qu'un loyer. Festival 2027, règle des 70 jours et calcul complet.`,
+    retenir: (c, e) => [
+      `Ici, un <b>locataire à l'année rapporte plus</b> que l'annonce moyenne : ${e(c.loyerAn)} contre ${e(c.reste)}.`,
+      `L'annonce moyenne n'est ouverte que <b>${c.ouvert} nuits par an</b> : beaucoup d'hôtes ne louent qu'une partie de l'année.`,
+      `Depuis janvier 2026, un logement secondaire est libre jusqu'à <b>70 jours par an</b>. Au-delà, il faut une autorisation.`,
+    ],
+    versus: (c, e) => `Pour faire mieux qu'un loyer, il faut ${c.seuil} nuits louées. Les 70 jours libres rapportent environ ${e(c.plafond(70))} : un joli complément si le logement te sert le reste du temps, pas un métier.`,
+    achat: (c, e) => `Le m² est à ${e(c.prixM2)}, l'un des plus bas de cette série. C'est ce prix qui rend le projet jouable, à condition d'ouvrir toute l'année et d'avoir l'autorisation. Avec l'occupation moyenne, la mensualité n'est pas couverte.`,
+    ou: {
+      titre: 'À quelle distance <em>du Palais ?</em>', tag: 'Quartiers',
+      texte: 'Pendant le festival, chaque minute de marche compte : on enchaîne les pièces. Le reste de l\'année, c\'est le stationnement qui fait choisir.',
+      photos: [
+        { img: 'avignon-palais', nom: 'Palais des Papes', texte: 'Le cœur du festival. Très cher en juillet, bruyant jusque tard.' },
+        { img: 'avignon-pont', nom: 'Les bords du Rhône', texte: 'Le pont, l\'île de la Barthelasse, les vélos. Plus vert, plus calme.' },
+        { img: 'avignon-halles', nom: 'Les Halles', texte: 'Le marché couvert le matin. Un quartier vivant toute l\'année.' },
+        { img: 'avignon-rue', nom: 'Les ruelles du centre', texte: 'Placettes, terrasses et petits théâtres. L\'adresse des habitués du Off.' },
+      ],
+    },
+    voyageursTexte: v => `Près de la moitié des nuitées sont étrangères. On vient pour ${v.sejour} nuits, puis on part vers le Luberon ou les Alpilles : une bonne carte des villages autour d'Avignon allonge le séjour.`,
+    temps: [
+      { img: 'avignon-printemps', mois: [4, 5, 6], quand: 'D\'avril à juin', titre: 'La Provence douce', texte: 'Les voyageurs étrangers arrivent avant la chaleur. Une cour ou une terrasse fait la différence.' },
+      { img: 'avignon-festival', mois: [7], quand: '3 au 24 juillet 2027', titre: 'Le Festival', texte: 'Il fête ses 80 ans. Troupes, techniciens et spectateurs cherchent des mois à l\'avance.' },
+      { img: 'avignon-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'La grande chaleur', texte: 'Sans climatisation, les avis s\'en ressentent. Dis honnêtement ce que tu as.' },
+      { img: 'avignon-automne', mois: [9, 10], quand: 'Septembre et octobre', titre: 'Les vignes', texte: 'Châteauneuf-du-Pape est à une vingtaine de minutes. Donne deux adresses de caves.' },
+    ],
+    tempsSource: [{ t: 'Avignon Tourisme, festival 2027', u: 'https://avignon-tourisme.com/' }, EUROMOIS],
+    regles: [
+      ['Moins de 70 jours par an', 'Un logement secondaire ou un investissement se loue sans autorisation, avec un numéro d\'enregistrement dès le premier jour.'],
+      ['Plus de 70 jours', 'Autorisation obligatoire, valable trois ans, sans renouvellement automatique.'],
+      ['Deux au maximum', 'Une personne ou une société ne peut avoir que deux autorisations. Elles ne se vendent pas avec le logement.'],
+      ['Ta résidence principale', '90 jours par an au plus, au lieu de 120.'],
+    ],
+    reglesSource: REGL.avignon,
+    idees: [
+      ['Loue le festival à une troupe', 'Trois semaines, un seul contrat, un seul ménage. Les compagnies cherchent dès l\'hiver : contacte les théâtres du Off.'],
+      ['Compte tes jours', 'Avec 70 jours, garde-en une vingtaine pour juillet et vends le reste en mai, juin et septembre.'],
+      ['Règle la question de la voiture', 'Indique un parking hors des remparts, son prix et la navette. C\'est la première question posée.'],
+    ],
+    faq: (c, e) => [
+      ['Combien peut-on gagner pendant le Festival d\'Avignon ?', 'Je ne publie pas de prix de festival : je n\'ai pas trouvé de source fiable. Regarde les annonces proches de la tienne pour juillet 2027, celles qui sont déjà réservées surtout.'],
+      ['Pourquoi le revenu moyen est-il si bas à Avignon ?', `Parce que l'annonce moyenne n'est proposée que ${c.ouvert} nuits par an. Un logement ouvert toute l'année fait nettement mieux.`],
+      ['Les 70 jours concernent-ils ma résidence principale ?', 'Non, elle a son propre plafond : 90 jours. Les 70 jours valent pour un logement où tu n\'habites pas.'],
+      ['Acheter à Avignon pour louer, bonne idée ?', `Le prix aide : environ ${e(c.achat)} pour un T2 de 40 m². Mais compare d'abord avec un bail classique, plus simple et ici plus rentable que la moyenne des annonces.`],
+    ],
+    sources: [airdna('provence-alpes-cote-d-azur', 'avignon', 'mai 2026'), EUROSTAT],
+  },
+
+  Cannes: {
+    insee: '06029', region: 'FRL0', plafond: 120, annonces: '5 188',
+    description: (c, e) => `Un T2 à Cannes : ${e(c.revenu)} par an sur Airbnb pour ${c.n} nuits, ${e(c.reste)} après frais. Congrès 2027, quartiers, prix d'achat et règles.`,
+    retenir: (c, e) => [
+      `Cannes loue <b>peu de nuits, mais cher</b> : une sur deux trouve preneur, à ${e(c.adr)} en moyenne pour un T2.`,
+      `Le calendrier du <b>Palais des Festivals</b> compte autant que celui des vacances.`,
+      `Des quotas ont été <b>annoncés</b> pour la Croisette et le Suquet. Je n'ai trouvé aucun texte publié.`,
+    ],
+    versus: (c, e) => `${c.seuil} nuits suffisent pour égaler un loyer. Entre le MIPIM, le Festival et les Lions, une partie est faite avant même l'été.`,
+    achat: (c, e) => `Le crédit laisse une marge dans ce calcul, mais les quotas annoncés peuvent tout changer. Avant de signer à ${e(c.prixM2)} le m², demande à la mairie une réponse écrite sur l'adresse visée.`,
+    ou: {
+      titre: 'À pied <em>du Palais</em>, ou pas', tag: 'Quartiers',
+      texte: 'Un congressiste paie pour marcher dix minutes en chaussures de ville. Au-delà, tu t\'adresses aux vacanciers, avec d\'autres prix.',
+      photos: [
+        { img: 'cannes-croisette', nom: 'La Croisette', texte: 'Le front de mer et les palaces. Visée par les quotas annoncés.' },
+        { img: 'cannes-suquet', nom: 'Le Suquet', texte: 'La vieille ville en pente. Du charme, des marches et des valises à porter.' },
+        { img: 'cannes-port', nom: 'Le Vieux-Port', texte: 'Au pied du Palais. Idéal pour les salons.' },
+        { img: 'cannes-bocca', nom: 'La Bocca', texte: 'De longues plages de sable et des prix plus doux. Bon choix pour les familles.' },
+      ],
+    },
+    temps: [
+      { img: 'cannes-congres', mois: [3], quand: 'Mi-mars 2027', titre: 'Le MIPIM', texte: 'Le salon mondial de l\'immobilier. Facture au nom de la société, bureau et wifi rapide.' },
+      { img: 'cannes-festival', mois: [5], quand: '11 au 22 mai 2027', titre: 'Le Festival de Cannes', texte: 'Douze jours d\'un seul tenant. Les équipes réservent longtemps avant.' },
+      { img: 'cannes-lions', mois: [6], quand: '21 au 25 juin 2027', titre: 'Les Cannes Lions', texte: 'La publicité mondiale. Souvent des groupes de collègues : montre chaque lit.' },
+      { img: 'cannes-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Les vacanciers', texte: '37 % des nuits de la région. On passe du badge au parasol : change ta première photo.' },
+      { img: 'cannes-hiver', mois: [11, 12, 1, 2], quand: 'De novembre à février', titre: 'L\'hiver doux', texte: 'Des séjours d\'un mois au soleil. Mieux vaut un bon tarif long qu\'un calendrier vide.' },
+    ],
+    tempsSource: [{ t: 'Palais des Festivals, agenda', u: 'https://www.palaisdesfestivals.com/' }, EUROMOIS],
+    regles: [
+      ['Pour tous les logements', 'Déclaration en ligne et numéro de 13 chiffres à afficher sur chaque annonce.'],
+      ['Ta résidence principale', '120 jours par an. Je n\'ai pas trouvé de vote qui abaisse ce plafond.'],
+      ['Changement d\'usage', 'Aucun règlement municipal publié à ma connaissance. Fais-le confirmer par écrit avant d\'acheter.'],
+      ['Quotas annoncés', 'Le maire a parlé en août 2025 de limites sur la Croisette et au Suquet. Surveille le conseil municipal.'],
+    ],
+    reglesSource: REGL.cannes,
+    idees: [
+      ['Copie l\'agenda du Palais', 'Bloque ces semaines à un tarif à part dès leur annonce, avec un séjour minimum égal à la durée du salon.'],
+      ['Équipe une table de travail', 'Écran, multiprise, imprimante si tu peux. Une société revient chaque année dans le même appartement.'],
+      ['Propose la garde des bagages', 'Le dernier jour de salon finit à 18 heures et l\'avion part le soir. Un simple casier règle la question.'],
+    ],
+    faq: (c, e) => [
+      ['Combien rapporte un appartement pendant le Festival de Cannes ?', 'Les prix varient trop selon la rue et la taille pour donner un chiffre honnête. Compare avec les annonces encore libres du 11 au 22 mai 2027 autour de chez toi.'],
+      ['Quel revenu moyen pour un T2 à Cannes ?', `${e(c.revenu)} de recettes par an et ${e(c.reste)} après commission et ménage, avec ${c.n} nuits louées.`],
+      ['Y a-t-il des quotas Airbnb à Cannes ?', 'Ils ont été annoncés par le maire le 4 août 2025. En octobre 2026, aucun texte publié ne les fixait.'],
+      ['Faut-il viser les congrès ou les vacances ?', 'Les deux. Les salons remplissent le printemps en semaine, les familles prennent l\'été. Un T2 bien équipé peut servir les deux publics.'],
+    ],
+    sources: [{ t: 'AirDNA, 2026', u: 'https://www.airdna.co/vacation-rental-data/app/fr' }],
+  },
+
+  Cassis: {
+    insee: '13022', region: 'FRL0', plafond: 120, annonces: '963',
+    description: (c, e) => `Un T2 à Cassis : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais. Compensation obligatoire, calanques, prix d'achat et règles vérifiées.`,
+    retenir: (c, e) => [
+      `Petit marché, gros revenus : moins de mille annonces et <b>${e(c.reste)} après frais</b> pour un T2.`,
+      `Le frein est la règle : une nouvelle demande de changement d'usage exige une <b>compensation dans Cassis même</b>.`,
+      `Louer ta résidence principale reste possible, <b>120 jours par an</b>.`,
+    ],
+    versus: (c, e) => `${c.seuil} nuits font un an de loyer. Même en se limitant à 120 jours chez soi, on dépasse largement un bail classique, à peu près ${e(c.plafond(120))}.`,
+    achat: (c, e) => `Sur le papier, la marge est belle malgré ${e(c.prixM2)} le m². Mais ce calcul suppose le droit de louer. Un local à transformer en logement, dans un village coincé entre mer et vignes, cela se cherche longtemps.`,
+    ou: {
+      titre: 'Un village, <em>quatre décors</em>', tag: 'Secteurs',
+      texte: 'Tout se fait à pied, sauf arriver. En été, on laisse la voiture dans un parking relais et on finit en navette.',
+      photos: [
+        { img: 'cassis-port', nom: 'Le port', texte: 'Façades colorées et départ des bateaux. Animé jusqu\'au soir.' },
+        { img: 'cassis-plage', nom: 'La Grande Mer', texte: 'La plage du centre, mêlée de galets. Prévois des chaussures d\'eau.' },
+        { img: 'cassis-canaille', nom: 'Vers le cap Canaille', texte: 'Les falaises ocre, les villas en hauteur, la vue.' },
+        { img: 'cassis-vignes', nom: 'Côté vignes', texte: 'Du calme et souvent une place de parking, un vrai luxe ici.' },
+      ],
+    },
+    temps: [
+      { img: 'cassis-printemps', mois: [4, 5, 6], quand: 'D\'avril à début juin', titre: 'Les calanques à pied', texte: 'La meilleure saison pour marcher, avant les fermetures liées au feu.' },
+      { img: 'cassis-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Les calanques en bateau', texte: 'L\'accès aux massifs dépend du risque d\'incendie. Donne le lien du parc national dans ton livret.' },
+      { img: 'cassis-vendanges', mois: [9, 10], quand: 'Septembre et octobre', titre: 'Le blanc de Cassis', texte: 'Mer encore chaude, vendanges, moins de foule. Les couples prennent la suite des familles.' },
+      { img: 'cassis-hiver', mois: [11, 12, 1, 2, 3], quand: 'De novembre à mars', titre: 'Le village rendu aux siens', texte: 'Des week-ends de Marseillais et d\'Aixois. Baisse à deux nuits.' },
+    ],
+    tempsSource: [{ t: 'Parc national des Calanques', u: 'https://www.calanques-parcnational.fr/fr/des-decouvertes/preparer-sa-visite/reservation-sugiton' }],
+    regles: [
+      ['Une nouvelle demande', 'Le changement d\'usage exige une compensation : un autre local transformé en logement, situé à Cassis.'],
+      ['Un logement dans ta propriété', 'Un studio indépendant dans l\'immeuble où tu vis peut obtenir une autorisation d\'un an, renouvelée tacitement, sans compensation.'],
+      ['Trois nuits minimum', 'Avec une autorisation temporaire, chaque location dure au moins trois nuits.'],
+      ['Ta résidence principale', '120 jours par an, avec déclaration et numéro.'],
+    ],
+    reglesSource: REGL.cassis,
+    idees: [
+      ['Négocie une place de parking', 'Un abonnement mensuel dans un garage privé peut valoir mieux que n\'importe quelle décoration.'],
+      ['Prévois un plan B sans calanque', 'Quand le massif ferme, envoie le matin même deux idées : une cave, le marché, la route des Crêtes si elle est ouverte.'],
+      ['Soigne ton voisinage', 'La ville peut refuser de reconduire une autorisation après des nuisances répétées. Affiche l\'heure du silence.'],
+    ],
+    faq: (c, e) => [
+      ['Peut-on acheter à Cassis pour louer sur Airbnb ?', 'Seulement si tu peux compenser. Sans cela, vise un bail classique, un bail mobilité, ou une maison où tu vivras en louant le studio attenant.'],
+      ['Combien rapporte un T2 à Cassis ?', `Environ ${e(c.revenu)} par an, avec ${c.n} nuits louées. Commission et ménage déduits, il reste ${e(c.reste)}.`],
+      ['J\'ai une autorisation de l\'ancien règlement, je la perds ?', 'Pas d\'office. Le renouvellement se demande en ligne deux mois avant la fin, et la mairie publie un schéma des cas possibles.'],
+      ['Les calanques sont-elles ouvertes l\'été ?', 'Cela se décide jour par jour selon le risque de feu. La calanque de Sugiton se réserve gratuitement en haute saison.'],
+    ],
+    sources: [airdna('provence-alpes-cote-d-azur', 'cassis', 'septembre 2026')],
+  },
+
+  'La Baule': {
+    insee: '44055', region: 'FRG0', plafond: 120, annonces: '1 263',
+    description: (c, e) => `Un T2 à La Baule : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais, un peu moins qu'un loyer. Règlement 2025, saisons et prix d'achat.`,
+    retenir: (c, e) => [
+      `L'annonce moyenne laisse ${e(c.reste)} par an : <b>un peu moins qu'un loyer</b> à l'année.`,
+      `Deux mois font tout : <b>juillet et août</b> pèsent plus d'un tiers des nuits de la région.`,
+      `Depuis juillet 2025, une résidence secondaire demande une autorisation, <b>deux logements au plus</b> par foyer.`,
+    ],
+    versus: (c, e) => `Il manque une dizaine de nuits à l'annonce moyenne pour égaler un loyer : ${c.n} louées, ${c.seuil} nécessaires. Ouvrir au printemps suffit souvent à passer devant. Et tu gardes la maison pour tes vacances.`,
+    achat: (c, e) => `À ${e(c.prixM2)} le m², la location ne rembourse pas le crédit : il manque près de ${e(-Math.round(c.solde / 10) * 10)} par mois avant charges. On achète ici pour en profiter, et on loue pour alléger la note.`,
+    ou: {
+      titre: 'Entre la baie <em>et les pins</em>', tag: 'Secteurs',
+      texte: 'La plage fait près de neuf kilomètres. La question du voyageur est simple : combien de rues entre le lit et le sable ?',
+      photos: [
+        { img: 'baule-plage', nom: 'Le front de mer', texte: 'Les immeubles face à la baie. La vue d\'abord, l\'étage ensuite.' },
+        { img: 'baule-pins', nom: 'La Baule-les-Pins', texte: 'Des villas sous les arbres, à vélo de la plage. Le choix des familles.' },
+        { img: 'baule-pouliguen', nom: 'Côté Pouliguen', texte: 'Le port, les crêperies, le début de la côte sauvage.' },
+        { img: 'baule-marais', nom: 'Vers Guérande', texte: 'Marais salants et cité médiévale. Moins cher, mais en voiture.' },
+      ],
+    },
+    temps: [
+      { img: 'baule-paques', mois: [4, 5], quand: 'Avril et mai', titre: 'Les premiers week-ends', texte: 'Des Parisiens en train direct et des Nantais. Un chauffage qui marche, des vélos prêts.' },
+      { img: 'baule-jumping', mois: [6], quand: 'En juin', titre: 'Le Jumping', texte: 'Le concours hippique international. Il a eu lieu du 11 au 14 juin en 2026 : guette les dates 2027.' },
+      { img: 'baule-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Les semaines pleines', texte: 'Du samedi au samedi. Beaucoup de familles reviennent : propose-leur la même semaine l\'an prochain.' },
+      { img: 'baule-automne', mois: [9, 10, 11], quand: 'De septembre à novembre', titre: 'La thalasso', texte: 'Des séjours courts, à deux, en semaine. Un linge impeccable et le calme suffisent.' },
+    ],
+    tempsSource: [{ t: 'Jumping International de La Baule', u: 'https://www.labaule-cheval.com/' }, EUROMOIS],
+    regles: [
+      ['Une résidence secondaire', 'Autorisation préalable, personnelle, valable trois ans. Pas de compensation à fournir.'],
+      ['Deux logements au plus', 'La limite se compte par foyer fiscal, société comprise.'],
+      ['Copropriété et DPE', 'Il faut l\'accord du règlement de copropriété et un diagnostic. Un logement conventionné est exclu.'],
+      ['Ta résidence principale', 'Pas d\'autorisation à demander. La limite nationale de 120 jours s\'applique.'],
+    ],
+    reglesSource: REGL.baule,
+    idees: [
+      ['Vise les Nantais hors saison', 'Ils sont à une heure. Une nuit offerte pour deux réservées en mars remplit des dates que Paris ne prendra pas.'],
+      ['Compte les vélos dans ton annonce', 'Deux adultes, deux enfants, un porte-bébé : précise les tailles. La voiture reste au garage toute la semaine.'],
+      ['Garde un mois pour toi', 'Bloque tes propres dates en janvier. Ta maison sert d\'abord à ça, et tes voyageurs s\'organisent autour.'],
+    ],
+    faq: (c, e) => [
+      ['Faut-il une autorisation pour louer à La Baule ?', 'Oui pour un logement qui n\'est pas ta résidence principale, depuis le 1er juillet 2025. Sans réponse de la mairie sous deux mois, elle est considérée comme accordée.'],
+      ['Combien rapporte un T2 à La Baule ?', `En moyenne ${e(c.revenu)} par an, pour ${c.n} nuits seulement. Un logement ouvert dès Pâques et jusqu'à la Toussaint fait mieux.`],
+      ['Pourquoi ces chiffres sont-ils plus bas qu\'ailleurs ?', 'Ils viennent d\'AirROI, qui trouve une occupation basse sur l\'année. D\'autres outils affichent jusqu\'à 19 000 € par an pour la même ville.'],
+      ['La Baule ou Pornichet ?', 'La même baie, deux mairies, donc deux règlements. Compare le prix du m², puis demande la règle à chacune avant de choisir.'],
+    ],
+    sources: [{ t: 'AirROI, douze mois jusqu\'à octobre 2026', u: 'https://www.airroi.com/' }],
+  },
+
+  Chamonix: {
+    insee: '74056', region: 'FRK2', plafond: 120, annonces: '2 772',
+    description: (c, e) => `Un T2 à Chamonix : ${e(c.revenu)} par an sur Airbnb, ${e(c.reste)} après frais. Deux saisons, UTMB 2027, une autorisation par propriétaire.`,
+    retenir: (c, e) => [
+      `Chamonix a <b>deux hautes saisons</b>, le ski et l'été. Peu de stations peuvent en dire autant.`,
+      `Un T2 laisse ${e(c.reste)} après frais, <b>plus du double d'un loyer</b>.`,
+      `<b>Une seule autorisation</b> par propriétaire, en nom propre ou en société.`,
+    ],
+    versus: (c, e) => `Tu passes devant un loyer à la ${c.seuil}e nuit. Un hiver correct suffit, et l'été vient en plus. Reste une troisième voie, propre à la vallée : loger un saisonnier, puis des touristes.`,
+    achat: (c, e) => `À ${e(c.prixM2)} le m², un T2 coûte ${e(c.achat)}. La location couvre la mensualité dans ce calcul, mais avec une autorisation limitée à un bien, impossible de bâtir un parc de logements ici.`,
+    ou: {
+      titre: 'Du bas <em>au haut de la vallée</em>', tag: 'Secteurs',
+      texte: 'Un train et des bus relient tout. Un logement près d\'un arrêt se loue presque aussi bien qu\'un logement au centre.',
+      photos: [
+        { img: 'chamonix-centre', nom: 'Le centre', texte: 'Restaurants, gare et départ de l\'Aiguille du Midi. Se loue en toute saison.' },
+        { img: 'chamonix-praz', nom: 'Les Praz', texte: 'Le golf, l\'église face aux sommets, la Flégère à deux pas.' },
+        { img: 'chamonix-argentiere', nom: 'Argentière', texte: 'Le village des bons skieurs, au pied des Grands Montets.' },
+        { img: 'chamonix-bossons', nom: 'Les Bossons', texte: 'La vue sur le glacier et des prix plus sages. Loin des pistes à pied.' },
+      ],
+    },
+    temps: [
+      { img: 'chamonix-ski', mois: [12, 1, 2, 3], quand: 'De décembre à mars', titre: 'La neige', texte: '38 % des nuits de la région. Local à skis fermé et sèche-chaussures attendus.' },
+      { img: 'chamonix-ete', mois: [7, 8], quand: 'Juillet et août', titre: 'Les marcheurs', texte: 'Un quart des nuits. Départs à l\'aube : laisse le petit déjeuner et une carte des refuges.' },
+      { img: 'chamonix-utmb', mois: [8], quand: '22 au 28 août 2027', titre: 'La semaine de l\'UTMB', texte: 'En 2027, la grande course part le mercredi 25. Vends la semaine entière, au calme.' },
+      { img: 'chamonix-automne', mois: [10, 11], quand: 'Octobre et novembre', titre: 'L\'entre-deux', texte: 'Les remontées s\'arrêtent, les mélèzes virent au jaune. Le moment des travaux et du grand ménage.' },
+    ],
+    tempsSource: [{ t: 'UTMB Mont-Blanc', u: 'https://montblanc.utmb.world/' }, EUROMOIS],
+    regles: [
+      ['Dès la première nuit', 'Une résidence secondaire demande une autorisation de changement d\'usage, valable trois ans.'],
+      ['Une seule par propriétaire', 'La limite est la même pour un particulier et pour une société. L\'autorisation ne se transmet pas.'],
+      ['Saisonnier et touristes', 'Quatre mois de bail à un travailleur saisonnier ouvrent une autorisation d\'un an, sans limite de nombre.'],
+      ['Ta résidence principale', '120 jours par an, sans changement d\'usage.'],
+    ],
+    reglesSource: REGL.chamonix,
+    idees: [
+      ['Loge un saisonnier', 'L\'hiver à un pisteur ou à une serveuse, l\'été aux randonneurs. Tu es dans les règles et ton hiver est payé d\'avance.'],
+      ['Donne la météo d\'en haut', 'Un lien vers le bulletin de montagne et le numéro du bureau des guides, dans le message d\'arrivée.'],
+      ['Affiche la vraie altitude du parking', 'Pente, neige, pneus d\'hiver obligatoires : une photo de l\'accès en janvier évite un appel à 22 heures.'],
+    ],
+    faq: (c, e) => [
+      ['Combien rapporte un T2 à Chamonix ?', `Environ ${e(c.revenu)} de recettes pour ${c.n} nuits, à ${e(c.adr)} en moyenne. Il reste ${e(c.reste)} après commission et ménage.`],
+      ['Peut-on louer deux appartements à Chamonix ?', 'Un seul avec l\'autorisation classique. Le second doit passer par la formule mixte avec un travailleur saisonnier, ou par un bail à l\'année.'],
+      ['L\'été rapporte-t-il autant que l\'hiver ?', 'Dans les Alpes du Nord, juillet et août font 25 % des nuits, contre 29 % pour janvier, février et mars. Les deux saisons se valent presque en remplissage, moins en prix.'],
+      ['Les Houches ou Servoz ont-ils les mêmes règles ?', 'Chaque commune décide. Vérifie auprès de la mairie concernée : une adresse à cinq minutes peut changer toute la réponse.'],
+    ],
+    sources: [{ t: 'AirDNA, août 2026', u: 'https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes' }],
+  },
+}

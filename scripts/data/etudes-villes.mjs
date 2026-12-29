@@ -6,9 +6,12 @@
 // louées 2024 et 2025, nuitées totales et étrangères 2025, séjours 2025.
 import { EUROSTAT, airdna } from './etudes-sources.mjs'
 import { LOT1 } from './etudes-villes-1.mjs'
+import { LOT2 } from './etudes-villes-2.mjs'
+import { LOT3 } from './etudes-villes-3.mjs'
+import { EUROPE } from './etudes-villes-europe.mjs'
 
 export const ETUDES = {
-  ...LOT1,
+  ...LOT1, ...LOT2, ...LOT3, ...EUROPE,
   Paris: {
     insee: '75056', region: 'FR10', plafond: 90, annonces: '37 286',
     voyageurs: { avant: 9336369, nuits: 10286787, nuitees: 26299564, etrangers: 19564149, sejours: 2594127 },

@@ -12,7 +12,7 @@
 
 import { ETUDES } from '../data/etudes-villes.mjs'
 import { ETUDE_CSS, sectionsEtude } from './etude-ville-html.mjs'
-import { rentabilite } from './rentabilite-ville.mjs'
+import { rentabilite, horsFrance } from './rentabilite-ville.mjs'
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const eur = n => `${Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ')} €`
@@ -64,9 +64,11 @@ export function buildRevenuVille(city, ctx) {
   const calcUrl = `/services/simulateurs/revenus-lcd?pays=${city.pays}&ville=${encodeURIComponent(city.ville)}`
   // Étude enrichie : données propres à la ville (scripts/data/etudes-villes.mjs)
   const E = ETUDES[city.ville], V = E?.voyageurs
-  const c = E && { ...rentabilite({ adr: t2.adr, revenu: t2.revenu, insee: E.insee, region: E.region, sejour: V ? V.nuits / V.sejours : undefined, prix: E.prix?.m2 }), revenu: t2.revenu, adr: t2.adr, ouvert: bench.ouvert || 365 }
-  const S = E && sectionsEtude(city.ville, E, c, eur)
-  const title = E ? `Rentabilité Airbnb à ${city.ville} : combien ça rapporte ?` : `Louer en courte durée à ${city.ville} : revenus 2026`
+  const c = E && { ...(E.insee ? rentabilite : horsFrance)({ adr: t2.adr, revenu: t2.revenu, insee: E.insee, region: E.region, sejour: V ? V.nuits / V.sejours : undefined, prix: E.prix?.m2 }), revenu: t2.revenu, adr: t2.adr, ouvert: bench.ouvert || 365 }
+  // Nom affiché (Lisbonne, Rome…) : l'outil de calcul garde le nom d'origine (Lisboa, Roma…)
+  const nom = E?.nom ?? city.ville, nomDe = v => ETUDES[v]?.nom ?? v
+  const S = E && sectionsEtude(nom, E, c, eur)
+  const title = E ? E.titre ?? `Rentabilité Airbnb à ${nom} : combien ça rapporte ?` : `Louer en courte durée à ${city.ville} : revenus 2026`
   // 155 caractères au plus (23/11/2026) : la source reste sur la page, pas dans la description
   const description = E ? E.description(c, eur) : `${city.ville} en location courte durée : ${bench.occ} % d'occupation, ${bench.adr} € la nuit en moyenne. Revenus par logement, saisons, règles locales, sources citées.`
   const max = Math.max(...base.monthly.map(m => m.revenu))
@@ -98,23 +100,23 @@ export function buildRevenuVille(city, ctx) {
 <section class="sec">
   <div class="wrap">
     <div class="tag">Comparer</div>
-    <h2>${esc(city.ville)} face aux <em>villes proches</em></h2>
+    <h2>${esc(nom)} face aux <em>villes proches</em></h2>
     <div class="tbl-wrap"><table>
       <thead><tr><th>Ville</th><th>Occupation</th><th>Prix par nuit</th><th>Revenu d'un T2</th></tr></thead>
       <tbody>
-        <tr class="me"><td>${esc(city.ville)}</td><td>${bench.occ} %</td><td>${bench.adr} €</td><td>${eur(t2.revenu)}</td></tr>
-${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(n.ville)}</a></td><td>${n.occ} %</td><td>${n.adr} €</td><td>${eur(n.t2)}</td></tr>`).join('\n')}
+        <tr class="me"><td>${esc(nom)}</td><td>${bench.occ} %</td><td>${bench.adr} €</td><td>${eur(t2.revenu)}</td></tr>
+${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(nomDe(n.ville))}</a></td><td>${n.occ} %</td><td>${n.adr} €</td><td>${eur(n.t2)}</td></tr>`).join('\n')}
       </tbody>
     </table></div>
-    <p class="src">Mêmes calculs pour chaque ville : ${neighbours.some(n => n.ouvert) || bench.ouvert ? `T2 loué toute l'année, ou sur les nuits d'ouverture habituelles pour une station de ski` : `T2 loué toute l'année`}, annonce correcte. ${E ? `Les repères de ${esc(city.ville)} datent de 2026, ceux de plusieurs voisines encore de 2024.` : 'Sources de chaque ville sur sa page.'}</p>
-    <p class="src"><a href="/services/simulateurs/comparer-villes?villes=${[city.ville, ...neighbours.slice(0, 3).map(n => n.ville)].map(v => encodeURIComponent(v)).join(',')}" style="color:var(--g);font-weight:600">Comparer ${esc(city.ville)} et ses voisines côte à côte</a> dans le comparateur de villes.</p>
+    <p class="src">Mêmes calculs pour chaque ville : ${neighbours.some(n => n.ouvert) || bench.ouvert ? `T2 loué toute l'année, ou sur les nuits d'ouverture habituelles pour une station de ski` : `T2 loué toute l'année`}, annonce correcte. Les repères datent de 2026, sources sur la page de chaque ville.</p>
+    <p class="src"><a href="/services/simulateurs/comparer-villes?villes=${[city.ville, ...neighbours.slice(0, 3).map(n => n.ville)].map(v => encodeURIComponent(v)).join(',')}" style="color:var(--g);font-weight:600">Comparer ${esc(nom)} et ses voisines côte à côte</a> dans le comparateur de villes.</p>
   </div>
 </section>` : ''
 
   const faqSchema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
   const articleSchema = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article',
-    headline: E ? title : `Louer en courte durée à ${city.ville} en 2026 : revenus, saisons et règles`,
+    headline: E ? title : `Louer en courte durée à ${nom} en 2026 : revenus, saisons et règles`,
     description, datePublished: '2026-05-17', dateModified: E ? '2026-12-29' : city.maj || '2026-11-10',
     author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr' },
     publisher: { '@type': 'Organization', name: 'Guidhôte', logo: { '@type': 'ImageObject', url: 'https://guidhote.fr/logo.webp' } },
@@ -128,7 +130,7 @@ ${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(n.ville)}</a></t
       { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://guidhote.fr/services' },
       { '@type': 'ListItem', position: 3, name: 'Simulateurs', item: 'https://guidhote.fr/services/simulateurs' },
       { '@type': 'ListItem', position: 4, name: 'Estimateur de revenus', item: 'https://guidhote.fr/services/simulateurs/revenus-lcd' },
-      { '@type': 'ListItem', position: 5, name: city.ville, item: canonicalUrl },
+      { '@type': 'ListItem', position: 5, name: nom, item: canonicalUrl },
     ],
   })
 
@@ -140,8 +142,8 @@ ${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(n.ville)}</a></t
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonicalUrl}">
-  <meta property="og:title" content="${esc(E ? title : `Louer en courte durée à ${city.ville} en 2026`)}">
-  <meta property="og:description" content="${esc(E ? description : `Revenus par type de logement, saisons, règles locales et tendances 2026 à ${city.ville}.`)}">
+  <meta property="og:title" content="${esc(E ? title : `Louer en courte durée à ${nom} en 2026`)}">
+  <meta property="og:description" content="${esc(E ? description : `Revenus par type de logement, saisons, règles locales et tendances 2026 à ${nom}.`)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${photo ? `https://guidhote.fr/img/villes/large/${photo}.webp` : 'https://guidhote.fr/couverture-jason.webp'}">
   <meta name="twitter:card" content="summary_large_image">
@@ -248,14 +250,15 @@ ${E ? ETUDE_CSS + '\n' : ''}  </style>
 </head>
 <body>
 <header class="hero">
-  <nav class="breadcrumb lt" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/services">Services</a><span>/</span><a href="/services/simulateurs">Simulateurs</a><span>/</span><a href="/services/simulateurs/revenus-lcd">Revenus</a><span>/</span><span>${esc(city.ville)}</span></nav>
+  <nav class="breadcrumb lt" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/services">Services</a><span>/</span><a href="/services/simulateurs">Simulateurs</a><span>/</span><a href="/services/simulateurs/revenus-lcd">Revenus</a><span>/</span><span>${esc(nom)}</span></nav>
   <div class="tag">Étude de revenus 2026</div>
-  <h1>${E ? `Airbnb à <em>${esc(city.ville)}</em> : combien ça rapporte ?` : `Louer en courte durée à <em>${esc(city.ville)}</em> en 2026`}</h1>
-  <p class="lede">${E ? `Les revenus d'un logement, ce qu'il te reste après les frais, la comparaison avec un loyer et les règles de ${esc(city.ville)}.` : 'Ce que rapporte un logement, mois par mois et par taille, ce qui a changé cette année et les règles à connaître avant de te lancer.'}</p>
+  <h1>${E ? `Airbnb à <em>${esc(nom)}</em> : combien ça rapporte ?` : `Louer en courte durée à <em>${esc(nom)}</em> en 2026`}</h1>
+  <p class="lede">${E ? `Les revenus d'un logement, ce qu'il te reste après les frais, ${E.insee ? 'la comparaison avec un loyer' : 'les saisons'} et les règles de ${esc(nom)}.` : 'Ce que rapporte un logement, mois par mois et par taille, ce qui a changé cette année et les règles à connaître avant de te lancer.'}</p>
   <div class="est">
     <div class="k">Un T2 ${duree}</div>
     <div class="big">${eur(t2.revenu)}<small>de revenus bruts par an</small></div>
-    <div class="r">Entre ${eur(t2.low)} et ${eur(t2.high)} selon ton annonce, tes photos et tes prix</div>
+    <div class="r">Entre ${eur(t2.low)} et ${eur(t2.high)} selon ton annonce, tes photos et tes prix</div>${E?.alerte ? `
+    <div class="r" style="color:var(--y);font-weight:600;margin-top:6px">${E.alerte}</div>` : ''}
   </div>
 </header>
 <div class="facts">
@@ -302,7 +305,7 @@ ${city.pays === 'FR' ? `      <div class="card"><div class="tag">Impôts</div><d
 ${city.saisonDetails?.length ? `<section class="sec">
   <div class="wrap">
     <div class="tag">Saisons</div>
-    <h2>Les temps forts <em>à ${esc(city.ville)}</em></h2>
+    <h2>Les temps forts <em>à ${esc(nom)}</em></h2>
     <ul class="seasons">
 ${city.saisonDetails.map(p => `      <li><b>${esc(p.period)}</b>${esc(p.note)}</li>`).join('\n')}
     </ul>
@@ -322,7 +325,7 @@ ${city.quartiers.map(q => `      <div class="card"><b>${esc(q.nom)}</b><span>${q
 <section class="sec">
   <div class="wrap">
     <div class="tag">Réglementation</div>
-    <h2>Les règles <em>à ${esc(city.ville)}</em></h2>
+    <h2>Les règles <em>à ${esc(nom)}</em></h2>
     <p>${esc(city.legalNote)}</p>
     ${city.pays === 'FR' ? `<p class="src">Depuis le 20 mai 2026, toute location meublée de tourisme doit avoir un numéro d'enregistrement en France. Vérifie les règles auprès de ta mairie avant de publier ton annonce.</p>` : `<p class="src">Les règles changent souvent : vérifie-les auprès de la ville avant de publier ton annonce.</p>`}
   </div>
@@ -342,8 +345,8 @@ ${faq.map(f => `    <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></d
 
 <section class="sec cta-s">
   <div class="wrap"><div class="cta-b">
-    <div><h2>Tu loues déjà à ${esc(city.ville)} ? <em>Compare tes vrais chiffres</em></h2>
-    <p>Avec un compte gratuit, tu suis tes réservations, ton occupation et tes revenus réels face au marché de ${esc(city.ville)}.</p></div>
+    <div><h2>Tu loues déjà à ${esc(nom)} ? <em>Compare tes vrais chiffres</em></h2>
+    <p>Avec un compte gratuit, tu suis tes réservations, ton occupation et tes revenus réels face au marché de ${esc(nom)}.</p></div>
     <a class="btn" href="https://app.guidhote.fr/auth/register">Créer mon compte gratuit <i class="ph-bold ph-arrow-right"></i></a>
   </div></div>
 </section>

@@ -42,9 +42,9 @@ export function sectionsEtude(ville, E, c, e) {
   if (E.ou.insee) parts.forEach(p => lignes.push([ORD(p.n), e(p.prixM2), e(Math.round(p.prixM2 * R.surface / 1000) * 1000), e(Math.round(p.loyerM2 * R.surface / 10) * 10)]))
   const table = l => `<div class="tbl-wrap"><table class="et"><thead><tr>${E.ou.tete.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${l.map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
   const DVF = E.prix?.source ?? { t: 'prix de vente DVF 2022 à 2026', u: 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres' }, ANIL = { t: 'Carte des loyers 2025 (ANIL)', u: 'https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025' }
-  const v = E.voyageurs && { sejour: (E.voyageurs.nuits / E.voyageurs.sejours).toFixed(1).replace('.', ','), plus: `${Math.round((E.voyageurs.nuits / E.voyageurs.avant - 1) * 100)} %` }
+  const v = E.voyageurs && { sejour: (E.voyageurs.nuits / E.voyageurs.sejours).toFixed(1).replace('.0', '').replace('.', ','), plus: `${Math.round((E.voyageurs.nuits / E.voyageurs.avant - 1) * 100)} %` }
   const evo = E.voyageurs && (E.voyageurs.nuits / E.voyageurs.avant - 1) * 100
-  const an = Math.max(200, c.n, c.seuil) * 1.12
+  const fr = !!E.insee, an = Math.max(200, c.n, c.seuil ?? 0) * 1.12
   const cartes = l => l.map(([t, x]) => `<div class="card"><b>${t}</b><span>${x}</span></div>`).join('')
   const mosaique = (l, q) => `<div class="mos n${l.length}${q ? ' q' : ''}">${l.join('')}</div>`
   const quartier = x => {
@@ -52,11 +52,18 @@ export function sectionsEtude(ville, E, c, e) {
     const val = x.valeur ? [x.valeur, x.unite] : p ? (E.ou.nuits ? [e(E.ou.nuits[x.arr - 1]), 'la nuit'] : [e(p.prixM2), 'le m²']) : null
     return `<figure>${photo(x.img)}<figcaption>${x.arr ? `<small>${ORD(x.arr)} arrondissement</small>` : ''}<strong>${x.nom}</strong>${val ? `<span class="prix"><b>${val[0]}</b>${val[1]}</span>` : ''}<p>${x.texte}</p></figcaption></figure>`
   }
-  const solde = Math.round(c.solde / 10) * 10
+  const solde = Math.round((c.solde ?? 0) / 10) * 10
+  const reste = () => sec('Ce qu\'il reste', `De la recette <em>à ta poche</em>`, `    <p>${E.versus(c, e)}</p>
+    <div class="duel">
+      <div class="a"><div class="k">Un T2 sur Airbnb, par an</div><div class="v">${e(c.reste)}</div><div class="k">après la plateforme et le ménage, avant impôts</div>
+        <dl><div><dt>Recettes pour ${c.n} nuits</dt><dd>${e(c.revenu)}</dd></div><div><dt>Commission Airbnb</dt><dd>- ${e(c.plateforme)}</dd></div><div><dt>Ménage, un par séjour</dt><dd>- ${e(c.menage)}</dd></div></dl></div>
+      <div class="b"><div class="k">${E.limite.titre}</div><div class="v">${E.limite.valeur(c, e)}</div><div class="k">${E.limite.texte}</div></div>
+    </div>
+    <details class="plus"><summary>Comment je calcule</summary><p>Commission de 18,6 %, TVA comprise. Ménage à ${c.menageSejour} € par séjour de ${c.sejour.toFixed(1).replace('.', ',')} nuits, un repère français. Les impôts dépendent du pays et de ta résidence fiscale : ils ne sont pas comptés, ni les charges du logement.</p></details>`, 'rentabilite')
   return {
     retenir: sec('L\'essentiel', `Ce qu'il faut savoir <em>avant de te lancer</em>`, `    <ul class="rt">${E.retenir(c, e).map(x => `<li>${x}</li>`).join('')}</ul>`),
     milieu: [
-      sec('Rentabilité', `Airbnb ou <em>loyer classique</em> ?`, `    <p>${E.versus(c, e)}</p>
+      !fr ? reste() : sec('Rentabilité', `Airbnb ou <em>loyer classique</em> ?`, `    <p>${E.versus(c, e)}</p>
     <div class="duel">
       <div class="a"><div class="k">Un T2 sur Airbnb, par an</div><div class="v">${e(c.reste)}</div><div class="k">après la plateforme et le ménage</div>
         <dl><div><dt>Recettes pour ${c.n} nuits</dt><dd>${e(c.revenu)}</dd></div><div><dt>Commission Airbnb</dt><dd>- ${e(c.plateforme)}</dd></div><div><dt>Ménage, un par séjour</dt><dd>- ${e(c.menage)}</dd></div><div><dt>Impôts possibles</dt><dd>- ${e(c.impot)}</dd></div></dl></div>
@@ -66,7 +73,7 @@ export function sectionsEtude(ville, E, c, e) {
     <div class="jauge" role="img" aria-label="${c.n} nuits louées en moyenne, ${c.seuil} nuits pour dépasser un loyer"><i style="width:${(c.n / an * 100).toFixed(1)}%"></i><b style="left:${(c.seuil / an * 100).toFixed(1)}%"></b></div>
     <p class="leg"><span><i></i>${c.n} nuits louées en moyenne</span><span><i class="s"></i>${c.seuil} nuits pour dépasser un loyer</span></p>
     <details class="plus"><summary>Comment je calcule</summary><p>T2 de ${R.surface} m². Commission de 18,6 %, TVA comprise. Ménage à ${c.menageSejour} € par séjour de ${c.sejour.toFixed(1).replace('.', ',')} nuits. Impôts : meublé classé au micro-BIC, tranche à 30 %, prélèvements sociaux de 18,6 %. Eau, électricité, internet, assurance et taxe foncière ne sont pas comptés. ${lien(ANIL)}.</p></details>`, 'rentabilite'),
-      sec('Acheter', `Et si tu achètes <em>pour louer</em> ?`, `    <p>${E.achat(c, e)}</p>
+      !fr ? '' : sec('Acheter', `Et si tu achètes <em>pour louer</em> ?`, `    <p>${E.achat(c, e)}</p>
     <div class="chif"><div><b>${e(c.achat)}</b>pour un T2 de ${R.surface} m²</div><div><b>${e(c.mens)}</b>de crédit par mois</div><div><b>${solde < 0 ? '- ' : ''}${e(Math.abs(solde))}</b>${solde < 0 ? 'à ajouter chaque mois' : 'de marge par mois'}, avant charges et impôts</div></div>
     <p class="src">Frais de notaire de 8 %, apport de 20 %, 25 ans à 3,7 % plus assurance. Sources : ${lien(DVF)}. Refais le calcul avec ton budget dans <a href="https://app.guidhote.fr/dashboard/investir">Mon achat</a>.</p>`),
       sec(E.ou.tag, E.ou.titre, `    <p>${E.ou.texte}</p>
@@ -75,7 +82,7 @@ ${E.ou.apres ? `    <p>${E.ou.apres}</p>\n` : ''}${E.ou.source ? '    ' + src(E.
       v ? sec('Voyageurs', `Qui réserve <em>à ${ville}</em>`, `    <div class="chif"><div><b>${E.voyageurs.nuits.toLocaleString('fr-FR').replace(/\s/g, ' ')}</b>nuits louées en 2025 dans l'agglomération</div><div><b>${evo > 0 ? '+' : '-'} ${Math.abs(evo).toFixed(0)} %</b>par rapport à 2024</div><div><b>${Math.round(E.voyageurs.etrangers / E.voyageurs.nuitees * 100)} %</b>de nuitées de voyageurs étrangers</div><div><b>${v.sejour} nuits</b>par séjour</div></div>
     <p>${E.voyageursTexte(v)}</p>`) : '',
       sec('Calendrier', `L'année <em>à ${ville}</em>, saison par saison`, `    ${mosaique(E.temps.map(x => `<figure>${photo(x.img)}<figcaption><small>${x.quand}</small><strong>${x.titre}</strong><p>${x.texte}</p>${annee(x.mois)}</figcaption></figure>`))}\n    ${src(E.tempsSource)}\n    ${credits(E.temps.map(x => x.img))}`),
-      sec('Réglementation', `Les règles <em>à ${ville}</em>`, `    <div class="duo">${cartes(E.regles)}</div>\n    <p class="src" style="margin-top:14px">Vérifié le 29 décembre 2026. ${lien(E.reglesSource)}. Le téléservice national d'enregistrement a pris du retard : en attendant, ta déclaration passe par ta mairie.</p>`, 'regles'),
+      sec('Réglementation', `Les règles <em>à ${ville}</em>`, `    <div class="duo">${cartes(E.regles)}</div>\n    <p class="src" style="margin-top:14px">Vérifié le 29 décembre 2026. ${lien(E.reglesSource)}. ${fr ? 'Le téléservice national d\'enregistrement a pris du retard : en attendant, ta déclaration passe par ta mairie.' : 'Les règles changent vite : relis-les auprès de la ville avant de te lancer.'}</p>`, 'regles'),
       sec('Conseils', `Trois idées <em>pour ${ville}</em>`, `    <div class="trio">${cartes(E.idees)}</div>`),
     ].filter(Boolean).join('\n\n'),
     faq: E.faq(c, e).map(([q, a]) => ({ q, a })),
