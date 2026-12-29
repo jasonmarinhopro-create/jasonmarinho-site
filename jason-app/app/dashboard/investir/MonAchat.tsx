@@ -3,7 +3,7 @@
 // « Mon achat » : l'espace investisseur en quatre onglets (25/12/2026).
 // L'ordre suit les questions d'un acheteur : est-ce que ça vaut le coup, de
 // combien je dispose, ce bien tient-il la route, combien rapporte-t-il.
-import { useState, useTransition, type ReactNode } from 'react'
+import { useEffect, useState, useTransition, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowCounterClockwise, ArrowRight, CalendarCheck, Coins, Compass, ListMagnifyingGlass, LockSimple, Moon, PencilSimple, PiggyBank, Plus } from '@phosphor-icons/react/dist/ssr'
 import HubTabBar from '@/components/layout/HubTabBar'
@@ -16,6 +16,7 @@ import { findRegulation, LEVEL_LABELS } from '@/lib/lcd/regulation'
 import { budget, ecartPrix, financer, ONGLETS, revenus, verifier, type Bien, type EtatPoint, type Marche, type Onglet, type Points, type Scenario, type Situation } from '@/lib/investor/calcul'
 import type { BienEtMarche } from '@/lib/investor/charger'
 import { noterHypotheses, noterPoints, viserBien } from '@/lib/investor/achat-actions'
+import { lireBien, reprendreBien, type BienRepris } from '@/lib/investor/bien-lien'
 import { cent, eur, mille, signe, villeSeule } from '@/lib/investor/formats'
 import { ACHAT_CSS } from './achat-css'
 import { FenetreBien, FenetreDonnees, FenetreHote, FenetreSituation, FenetreSources } from './Fenetres'
@@ -48,6 +49,14 @@ export default function MonAchat({ situation: s, biens, depart, indisponible }: 
     History.prototype.replaceState.call(window.history, window.history.state, '', o === 'projet' ? '/dashboard/investir' : `/dashboard/investir?onglet=${o}`)
     window.scrollTo({ top: 0 })
   }
+  // Bien essayé sur guidhote.fr : la fenêtre s'ouvre déjà remplie (29/12/2026)
+  const [repris, setRepris] = useState<BienRepris | null>(null)
+  useEffect(() => {
+    const lien = lireBien(new URLSearchParams(window.location.search).get('bien')), b = reprendreBien()
+    if (!lien && !b) return
+    if (lien) History.prototype.replaceState.call(window.history, window.history.state, '', '/dashboard/investir')
+    setRepris(lien ?? b); setOuvert('nouveau')
+  }, [])
   const viser = (id: string) => { setChoisi(id); setErr(null); start(async () => { const r = await viserBien(id); if (r.error) setErr(r.error) }) }
   const commun = { s, x, aller, ouvrir: setOuvert }
 
@@ -68,7 +77,7 @@ export default function MonAchat({ situation: s, biens, depart, indisponible }: 
         </div>
       </div>
       {ouvert === 'situation' && <FenetreSituation s={s} onClose={() => setOuvert(null)} onFait={() => { setOuvert(null); aller('budget') }} />}
-      {(ouvert === 'nouveau' || ouvert === 'bien') && <FenetreBien b={ouvert === 'bien' ? x?.bien ?? null : null} onClose={() => setOuvert(null)} onFait={() => { setOuvert(null); setVersion(v => v + 1); if (ouvert === 'nouveau') { setChoisi(null); aller('projet') } }} />}
+      {(ouvert === 'nouveau' || ouvert === 'bien') && <FenetreBien b={ouvert === 'bien' ? x?.bien ?? null : null} repris={ouvert === 'nouveau' ? repris : null} onClose={() => { setOuvert(null); setRepris(null) }} onFait={() => { setOuvert(null); setRepris(null); setVersion(v => v + 1); if (ouvert === 'nouveau') { setChoisi(null); aller('projet') } }} />}
       {ouvert === 'donnees' && <FenetreDonnees vide={!s} onClose={() => setOuvert(null)} onSituation={() => setOuvert('situation')} />}
       {ouvert === 'sources' && <FenetreSources onClose={() => setOuvert(null)} />}
       {ouvert === 'hote' && x && <FenetreHote b={x.bien} mensualite={eur(financer(x.bien, s, x.marche).mensualite)} aSituation={!!s} onClose={() => setOuvert(null)} />}

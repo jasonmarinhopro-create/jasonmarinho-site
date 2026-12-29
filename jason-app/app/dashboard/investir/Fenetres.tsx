@@ -9,6 +9,7 @@ import { Dpe, EnPlus, Erreur, Fenetre, Interrupteur, Ligne, Pastilles, Valider }
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { REGLES, type Bien, type Situation } from '@/lib/investor/calcul'
 import { devenirLogement, enregistrerBien, enregistrerSituation, supprimerBien, toutEffacer, trouverCommune } from '@/lib/investor/achat-actions'
+import type { BienRepris } from '@/lib/investor/bien-lien'
 import type { CommuneTrouvee } from '@/lib/investor/marche'
 
 const lire = (t: string): number | null => { const n = Number(t.replace(/[\s\u00a0\u202f€]/g, '').replace(',', '.')); return t.trim() && Number.isFinite(n) && n >= 0 ? n : null }
@@ -65,10 +66,10 @@ export function FenetreSituation({ s, onClose, onFait }: { s: Situation | null; 
   )
 }
 
-export function FenetreBien({ b, onClose, onFait }: { b: Bien | null; onClose: () => void; onFait: () => void }) {
+export function FenetreBien({ b, repris: r = null, onClose, onFait }: { b: Bien | null; repris?: BienRepris | null; onClose: () => void; onFait: () => void }) {
   const [err, setErr] = useState<string | null>(null), [pending, start] = useTransition(), { confirm, dialog } = useConfirm()
-  const [insee, setInsee] = useState(b?.code_insee ?? null), [ville, setVille] = useState(b?.ville ?? ''), [trouvees, setTrouvees] = useState<CommuneTrouvee[]>([])
-  const [f, setF] = useState({ nom: b?.nom ?? '', type: b?.type ?? 'appartement' as Bien['type'], chambres: b?.chambres ?? 1, dpe: b?.dpe ?? '', prix: b?.prix ? ecrire(b.prix) : '', surface: ecrire(b?.surface), travaux: b?.travaux ? ecrire(b.travaux) : '', charges: ecrire(b?.charges), loyer: ecrire(b?.loyer_lld), nuit: ecrire(b?.prix_nuit) })
+  const [insee, setInsee] = useState(b?.code_insee ?? r?.insee ?? null), [ville, setVille] = useState(b?.ville ?? r?.ville ?? ''), [trouvees, setTrouvees] = useState<CommuneTrouvee[]>([])
+  const [f, setF] = useState({ nom: b?.nom ?? '', type: b?.type ?? r?.type ?? 'appartement' as Bien['type'], chambres: b?.chambres ?? r?.chambres ?? 1, dpe: b?.dpe ?? r?.dpe ?? '', prix: ecrire((b ?? r)?.prix || null), surface: ecrire((b ?? r)?.surface), travaux: ecrire((b ?? r)?.travaux || null), charges: ecrire((b ?? r)?.charges), loyer: ecrire(b?.loyer_lld), nuit: ecrire(b ? b.prix_nuit : r?.nuit) })
   const set = (k: keyof typeof f) => (v: string | number) => setF(x => ({ ...x, [k]: v }))
   useEffect(() => {
     if (insee || ville.trim().length < 2) { setTrouvees([]); return }

@@ -14,6 +14,7 @@ import {
 import JmLogo from '@/components/JmLogo'
 import GoogleButton from '@/components/auth/GoogleButton'
 import { captureAcquisition, storedAcquisition, acquisitionParams } from '@/lib/acquisition/client'
+import { garderBien } from '@/lib/investor/bien-lien'
 import {
   ACCUEIL, GROUPES, PROFILS, compteDansLApp, pastilleDuGroupe, profil as trouverProfil, profilDepuisRole,
   type IconeProfil, type ProfilId,
@@ -159,7 +160,7 @@ export default function RegisterFlow({ google }: { google: boolean }) {
   const [renvoye, setRenvoye] = useState(false)
   const formLoadedAt = useRef<number>(Date.now())
 
-  useEffect(() => { captureAcquisition(params) }, [params])
+  useEffect(() => { captureAcquisition(params); garderBien(params) }, [params])
   useEffect(() => {
     if (renvoiDans <= 0) return
     const t = setTimeout(() => setRenvoiDans(n => n - 1), 1000)
