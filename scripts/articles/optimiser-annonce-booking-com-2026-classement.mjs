@@ -10,7 +10,7 @@ export default {
   "modified": "2026-12-29",
   "categorySlug": "visibilite",
   "readTime": 6,
-  "lead": "Booking.com publie une page qui explique comment il classe les logements. Peu d'hôtes l'ont lue. On y apprend ce qui compte, et surtout qu'il n'existe pas de recette avec des pourcentages fixes. Voici l'essentiel, puis ce que tu peux faire sur ton annonce.",
+  "lead": "Booking.com publie une page qui explique comment il classe les logements. Je l'ai relue en entier. On y apprend ce qui compte, et surtout qu'il n'existe pas de recette avec des pourcentages fixes. Voici l'essentiel, puis ce que tu peux faire sur ton annonce.",
   "sections": [
     {
       "h2": "Comment Booking.com classe les logements",
@@ -105,7 +105,7 @@ export default {
       "content": [
         {
           "type": "p",
-          "text": "Le programme Partenaires Préférés s'adresse aux établissements les mieux placés de leur zone, avec une note d'au moins 7 (source : <a href=\"https://partner.booking.com/en-gb/help/growing-your-business/increase-revenue/all-you-need-know-about-preferred-partner-programme\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">aide aux partenaires, Partenaires Préférés</a>). Le Visibility Booster, lui, augmente ta commission sur les dates que tu choisis pour remonter dans les résultats."
+          "text": "Le programme Partenaires Préférés s'adresse aux établissements les mieux placés de leur zone, avec une note d'au moins 7 (source : <a href=\"https://partner.booking.com/en-gb/help/growing-your-business/increase-revenue/all-you-need-know-about-preferred-partner-programme\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">aide aux partenaires, Partenaires Préférés</a>). Le Visibility Booster, lui, te fait payer une commission plus élevée contre plus de visibilité."
         },
         {
           "type": "p",
