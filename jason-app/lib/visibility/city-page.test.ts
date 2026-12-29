@@ -55,6 +55,12 @@ describe('page de ville des pros', () => {
     expect(citySlugOf('Colomiers')).toBe('colomiers')
     expect(citySlugOf('La Teste')).toBe('la-teste-de-buch')
     expect(citySlugOf('Huez')).toBe('alpe-d-huez')
+    expect(citySlugOf("L'Île-Rousse")).toBe('ile-rousse')
+    expect(citySlugOf('Port-Barcarès')).toBe('le-barcares')
+    expect(citySlugOf('Valfréjus')).toBe('modane')
+    expect(citySlugOf('Saint-Florent')).toBe('saint-florent')
+    expect(citySlugOf('Saint-Florent-sur-Cher')).toBeNull()
+    expect(citySlugOf('Saint-Florent-le-Vieil')).toBeNull()
     expect(citySlugOf('Cagnes-sur-Mer près de Nice')).toBe('cagnes-sur-mer')
     // « valence » est Valence en Espagne dans le registre : la ville de la Drôme a son adresse
     expect(citySlugOf('Valence')).toBe('valence-drome')

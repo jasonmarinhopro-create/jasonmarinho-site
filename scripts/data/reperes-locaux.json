@@ -14839,7 +14839,780 @@
      "Grêle": 1
     }
    }
+  },
+  "bonifacio": {
+   "nom": "Bonifacio",
+   "insee": "2A041",
+   "eau": {
+    "med": 2.8,
+    "min": 1.9,
+    "max": 4.6,
+    "n": 29,
+    "premiere": "2023-02-06",
+    "derniere": "2025-10-29"
+   },
+   "climat": {
+    "gel": {
+     "station": "CAP PERTUSATO (20)",
+     "num": "20041001",
+     "km": 5,
+     "gel": [
+      0.1,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3
+     ],
+     "pluie": [
+      7.8,
+      6.7,
+      6.6,
+      6.7,
+      4.6,
+      2.4,
+      0.8,
+      1.6,
+      5.3,
+      7.3,
+      9.9,
+      8.8,
+      68.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Feu de forêt",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 4,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 3,
+     "Chocs Mécaniques liés à l'action des Vagues": 1
+    }
+   }
+  },
+  "saint-florent": {
+   "nom": "Saint-Florent",
+   "insee": "2B298",
+   "eau": {
+    "med": 23.1,
+    "min": 18.3,
+    "max": 31.6,
+    "n": 8,
+    "premiere": "2023-04-05",
+    "derniere": "2025-10-14"
+   },
+   "climat": {
+    "gel": {
+     "station": "OLETTA (20)",
+     "num": "20185003",
+     "km": 7,
+     "gel": [
+      4.6,
+      5.2,
+      1.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.2,
+      3.3,
+      14.5
+     ],
+     "pluie": [
+      6.9,
+      7.3,
+      8.5,
+      6.2,
+      6.3,
+      3.1,
+      1.4,
+      1.5,
+      4.3,
+      6.1,
+      8.9,
+      6.8,
+      67.4
+     ]
+    },
+    "insol": {
+     "station": "BASTIA (20)",
+     "num": "20148001",
+     "km": 24,
+     "insol": [
+      139.2,
+      159.1,
+      196.4,
+      220.1,
+      269.9,
+      305.6,
+      347.3,
+      314,
+      237.9,
+      182.1,
+      134.4,
+      139,
+      2644.9
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Séisme",
+     "Feu de forêt",
+     "Radon",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 16,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 12,
+     "Chocs Mécaniques liés à l'action des Vagues": 3,
+     "Glissement de Terrain": 1
+    }
+   }
+  },
+  "ile-rousse": {
+   "nom": "L'Île-Rousse",
+   "insee": "2B134",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "ILE ROUSSE (20)",
+     "num": "20093002",
+     "km": 1,
+     "gel": [
+      0.1,
+      0.2,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0.5
+     ],
+     "pluie": [
+      5.6,
+      5.5,
+      5.8,
+      5.9,
+      4.3,
+      2.9,
+      0.8,
+      1.4,
+      4.7,
+      6.5,
+      8.5,
+      6.3,
+      58.2
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Séisme",
+     "Feu de forêt",
+     "Radon",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 7,
+    "types": {
+     "Chocs Mécaniques liés à l'action des Vagues": 3,
+     "Inondations et/ou Coulées de Boue": 4
+    }
+   }
+  },
+  "corte": {
+   "nom": "Corte",
+   "insee": "2B096",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "CORTE (20)",
+     "num": "20096008",
+     "km": 10,
+     "gel": [
+      15.5,
+      14.3,
+      7.2,
+      1.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.2,
+      3.7,
+      11.9,
+      54.3
+     ],
+     "pluie": [
+      7.6,
+      6.8,
+      7.3,
+      8.6,
+      6.8,
+      4.3,
+      3.4,
+      3.2,
+      6.2,
+      7.7,
+      10.4,
+      9.1,
+      81.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Séisme",
+     "Feu de forêt",
+     "Radon",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 4,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 4
+    }
+   }
+  },
+  "gordes": {
+   "nom": "Gordes",
+   "insee": "84050",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "MURS (84)",
+     "num": "84085004",
+     "km": 4,
+     "gel": [
+      10.1,
+      10.1,
+      3.6,
+      0.3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      3.4,
+      8.4,
+      36.5
+     ],
+     "pluie": [
+      7.1,
+      6.3,
+      6.5,
+      6.9,
+      7.5,
+      4.7,
+      2.7,
+      3.2,
+      4.4,
+      6,
+      8.4,
+      6.6,
+      70.4
+     ]
+    },
+    "insol": {
+     "station": "CARPENTRAS (84)",
+     "num": "84031001",
+     "km": 23,
+     "insol": [
+      151.4,
+      173.1,
+      229.6,
+      243.9,
+      285.1,
+      328,
+      363,
+      326.7,
+      257.2,
+      190.6,
+      148.6,
+      138.1,
+      2835.3
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine naturelle (cavités souterraines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 22,
+    "types": {
+     "Sécheresse": 7,
+     "Inondations et/ou Coulées de Boue": 12,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "mougins": {
+   "nom": "Mougins",
+   "insee": "06085",
+   "eau": {
+    "med": 19,
+    "min": 2.2,
+    "max": 30.9,
+    "n": 85,
+    "premiere": "2023-01-03",
+    "derniere": "2025-12-29"
+   },
+   "climat": {
+    "gel": {
+     "station": "VALBONNE-SOPHIA (06)",
+     "num": "06152002",
+     "km": 4,
+     "gel": [
+      0.4,
+      1.2,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0.6,
+      2.5
+     ],
+     "pluie": [
+      6,
+      5.2,
+      5.5,
+      6.9,
+      5.5,
+      4,
+      2.3,
+      2.7,
+      5.3,
+      7.4,
+      8.3,
+      6.1,
+      65.2
+     ]
+    },
+    "insol": {
+     "station": "NICE (06)",
+     "num": "06088001",
+     "km": 18,
+     "insol": [
+      156.7,
+      166.1,
+      218,
+      229.2,
+      270.9,
+      309.8,
+      349.3,
+      323.2,
+      249.8,
+      191.1,
+      151.5,
+      145.2,
+      2760.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Radon",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 35,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 20,
+     "Mouvement de Terrain": 5,
+     "Effondrement et/ou Affaisement": 2,
+     "Sécheresse": 6,
+     "Tempête": 1,
+     "Glissement de Terrain": 1
+    }
+   }
+  },
+  "beausoleil": {
+   "nom": "Beausoleil",
+   "insee": "06012",
+   "eau": null,
+   "climat": {
+    "gel": {
+     "station": "PEILLE (06)",
+     "num": "06091003",
+     "km": 3,
+     "gel": [
+      11.6,
+      10.7,
+      5.2,
+      1.5,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      2.5,
+      7.7,
+      39.5
+     ],
+     "pluie": [
+      5.8,
+      5.1,
+      5.5,
+      7.6,
+      6.6,
+      4.7,
+      2.8,
+      3.1,
+      6.1,
+      7.7,
+      8.7,
+      6.4,
+      70
+     ]
+    },
+    "insol": {
+     "station": "NICE (06)",
+     "num": "06088001",
+     "km": 20,
+     "insol": [
+      156.7,
+      166.1,
+      218,
+      229.2,
+      270.9,
+      309.8,
+      349.3,
+      323.2,
+      249.8,
+      191.1,
+      151.5,
+      145.2,
+      2760.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Recul du trait de côte et de falaises",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 6,
+    "types": {
+     "Mouvement de Terrain": 2,
+     "Inondations et/ou Coulées de Boue": 3,
+     "Tempête": 1
+    }
+   }
+  },
+  "le-barcares": {
+   "nom": "Le Barcarès",
+   "insee": "66017",
+   "eau": {
+    "med": 28.4,
+    "min": 21.5,
+    "max": 30.8,
+    "n": 35,
+    "premiere": "2023-01-10",
+    "derniere": "2025-12-11"
+   },
+   "climat": {
+    "gel": {
+     "station": "TORREILLES (66)",
+     "num": "66212001",
+     "km": 8,
+     "gel": [
+      4.9,
+      3.9,
+      0.7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1.3,
+      3.8,
+      14.5
+     ],
+     "pluie": [
+      4.9,
+      3.5,
+      4.4,
+      5.7,
+      5.4,
+      3.3,
+      2.5,
+      3.2,
+      4.6,
+      5,
+      5.3,
+      4.6,
+      52.3
+     ]
+    },
+    "insol": {
+     "station": "PERPIGNAN (66)",
+     "num": "66136001",
+     "km": 15,
+     "insol": [
+      140.9,
+      163.6,
+      206.6,
+      219.8,
+      240.7,
+      267.6,
+      299.9,
+      272.9,
+      223.8,
+      175.1,
+      146.8,
+      131,
+      2488.6
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Recul du trait de côte et de falaises",
+     "Séisme",
+     "Radon",
+     "Rupture de barrage"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 22,
+    "types": {
+     "Chocs Mécaniques liés à l'action des Vagues": 7,
+     "Inondations et/ou Coulées de Boue": 12,
+     "Secousse Sismique": 1,
+     "Divers": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "sallanches": {
+   "nom": "Sallanches",
+   "insee": "74256",
+   "eau": {
+    "med": 16.9,
+    "min": 9.4,
+    "max": 40.8,
+    "n": 70,
+    "premiere": "2023-01-24",
+    "derniere": "2025-11-26"
+   },
+   "climat": {
+    "gel": {
+     "station": "SALLANCHES (74)",
+     "num": "74256001",
+     "km": 3,
+     "gel": [
+      23.4,
+      20.2,
+      13.5,
+      4.1,
+      0.4,
+      0.1,
+      0,
+      0,
+      0,
+      2,
+      12.4,
+      21.3,
+      97.6
+     ],
+     "pluie": [
+      10,
+      8.5,
+      9.1,
+      8.8,
+      11.4,
+      10.8,
+      10,
+      10.3,
+      8.6,
+      9.8,
+      9.8,
+      10.2,
+      117.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par lave torrentielle (torrent et talweg)",
+     "Par remontées de nappes naturelles",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Radon",
+     "Risque industriel",
+     "Effet de surpression",
+     "Transport de marchandises dangereuses",
+     "Engins de guerre"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 14,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 7,
+     "Mouvement de Terrain": 4,
+     "Secousse Sismique": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "modane": {
+   "nom": "Modane",
+   "insee": "73157",
+   "eau": {
+    "med": 28.4,
+    "min": 16.8,
+    "max": 36.1,
+    "n": 12,
+    "premiere": "2023-02-23",
+    "derniere": "2025-08-05"
+   },
+   "climat": {
+    "gel": {
+     "station": "AVRIEUX (73)",
+     "num": "73026001",
+     "km": 6,
+     "gel": [
+      27.5,
+      25,
+      19,
+      7.4,
+      0.9,
+      0.1,
+      0,
+      0,
+      0.2,
+      3.6,
+      16.7,
+      26.1,
+      126.5
+     ],
+     "pluie": [
+      7.9,
+      7,
+      6.9,
+      7.3,
+      9.8,
+      9.1,
+      7.5,
+      8.4,
+      7.5,
+      7.3,
+      8.8,
+      8.7,
+      96.2
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine naturelle (cavités souterraines)",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Phénomène lié à l'atmosphère",
+     "Neige et pluies verglaçantes",
+     "Radon",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses",
+     "Engins de guerre",
+     "Affaissement minier",
+     "Effondrements généralisés"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 13,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 11,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
   }
  },
- "releve": "2026-12-28"
+ "releve": "2026-12-29"
 }

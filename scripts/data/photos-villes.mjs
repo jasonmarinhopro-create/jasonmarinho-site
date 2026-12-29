@@ -716,6 +716,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Olivier Cleynen",
     "licence": "CC BY 4.0"
   },
+  "bonifacio": {
+    "page": "https://commons.wikimedia.org/wiki/File:Corsica_Lucciana_Bonifacio_citadelle_port_de_plaisance.jpg",
+    "auteur": "Isiwal",
+    "licence": "CC BY-SA 3.0"
+  },
+  "saint-florent": {
+    "page": "https://commons.wikimedia.org/wiki/File:Port_-_Saint_Florent_(1).jpg",
+    "auteur": "Ruthven",
+    "licence": "CC0"
+  },
+  "ile-rousse": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_Marinella_-_L%27%C3%8Ele-Rousse_(FR2B)_-_2021-09-05_-_5.jpg",
+    "auteur": "Chabe01",
+    "licence": "CC BY-SA 4.0"
+  },
+  "corte": {
+    "page": "https://commons.wikimedia.org/wiki/File:Citadelle_de_Corte_2017-06-29.jpg",
+    "auteur": "Sebastien",
+    "licence": "CC BY-SA 4.0"
+  },
+  "gordes": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gordes_with_cirrus.jpg",
+    "auteur": "Astronautilus",
+    "licence": "CC BY 2.0"
+  },
+  "mougins": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mougins_village_(06).JPG",
+    "auteur": "Rinaldi",
+    "licence": "CC BY-SA 3.0"
+  },
+  "beausoleil": {
+    "page": "https://commons.wikimedia.org/wiki/File:Camp_Ligure_Mont_des_Mules.jpg",
+    "auteur": "EricDur06",
+    "licence": "CC BY-SA 4.0"
+  },
+  "le-barcares": {
+    "page": "https://commons.wikimedia.org/wiki/File:%22Lydia%22_(vue_avant_droite)_-_Le_Barcar%C3%A8s,_2018.jpg",
+    "auteur": "Anthony Levrot",
+    "licence": "CC BY-SA 4.0"
+  },
+  "sallanches": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_@_Sallanches.jpg",
+    "auteur": "Rémih",
+    "licence": "CC BY-SA 4.0"
+  },
+  "modane": {
+    "page": "https://commons.wikimedia.org/wiki/File:Punta_Bagna.jpg",
+    "auteur": "Original uploader was Vendenesse at fr.wikipedia",
+    "licence": "CC BY-SA 2.0 fr"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",

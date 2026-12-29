@@ -234,6 +234,16 @@ export const VILLES = [
   { slug: 'apt', nom: "Apt", insee: '84003', pages: LES_4 },
   { slug: 'colomiers', nom: "Colomiers", insee: '31149', pages: LES_4 },
   { slug: 'saint-laurent-du-var', nom: "Saint-Laurent-du-Var", insee: '06123', pages: LES_4 },
+  { slug: 'bonifacio', nom: "Bonifacio", insee: '2A041', pages: LES_4 },
+  { slug: 'saint-florent', nom: "Saint-Florent", insee: '2B298', pages: LES_4 },
+  { slug: 'ile-rousse', nom: "L'Île-Rousse", insee: '2B134', pages: LES_4 },
+  { slug: 'corte', nom: "Corte", insee: '2B096', pages: LES_4 },
+  { slug: 'gordes', nom: "Gordes", insee: '84050', pages: LES_4 },
+  { slug: 'mougins', nom: "Mougins", insee: '06085', pages: LES_4 },
+  { slug: 'beausoleil', nom: "Beausoleil", insee: '06012', pages: LES_4 },
+  { slug: 'le-barcares', nom: "Le Barcarès", insee: '66017', pages: LES_4 },
+  { slug: 'sallanches', nom: "Sallanches", insee: '74256', pages: LES_4 },
+  { slug: 'modane', nom: "Modane", insee: '73157', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },
