@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-29 02:55 UTC.
+Mis à jour le 2026-12-29 09:12 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -79,55 +79,57 @@ Posts de plus de 7 jours, en moyenne :
 
 Posts de plus de 7 jours, en moyenne :
 
-- aucun pour l’instant
+- photo (1) : 15 vus, 1 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-29 (récent) | texte | (sans nom) | 11 | 0 | 0 | ? | 0 | 0 | ? | Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque.  |
 | 2026-12-28 (récent) | photo | threads-un-seul-changement-2027 | 4 | 2 | 0 | ? | 0 | 50 | 0 | Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027 |
 | 2026-12-25 (récent) | texte | (sans nom) | 3 | 1 | 0 | ? | 0 | 33.3 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
 | 2026-12-24 (récent) | photo | threads-test-du-chauffage | 17 | 1 | 2 | ? | 0 | 17.6 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 (récent) | texte | (sans nom) | 21 | 1 | 0 | ? | 0 | 4.8 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
-| 2026-12-22 (récent) | photo | threads-boite-a-cles-ou-accueil | 15 | 1 | 0 | ? | 0 | 6.7 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
+| 2026-12-22 | photo | threads-boite-a-cles-ou-accueil | 15 | 1 | 0 | ? | 0 | 6.7 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
 ## LinkedIn
 
 Posts de plus de 7 jours, en moyenne :
 
-- aucun pour l’instant
+- carrousel (1) : 18 vus, 1 réactions, 1 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-29 (récent) | carrousel | linkedin-detecteur-fumee-location-saisonniere | 1 | 0 | 1 | ? | 0 | 100 | 0 | Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui |
 | 2026-12-24 (récent) | carrousel | linkedin-classement-meuble-abattement | 8 | 0 | 1 | ? | 0 | 12.5 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
 | 2026-12-23 (récent) | carrousel | linkedin-revenus-transmis-plateformes | 7 | 0 | 1 | ? | 0 | 14.3 | 0 | Avant ta déclaration de revenus, l'administration a déjà reçu un récapitulatif d |
-| 2026-12-22 (récent) | carrousel | linkedin-fiche-police-voyageurs-etrangers | 18 | 1 | 0 | ? | 0 | 5.6 | 1 | Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir  |
+| 2026-12-22 | carrousel | linkedin-fiche-police-voyageurs-etrangers | 18 | 1 | 0 | ? | 0 | 5.6 | 1 | Un couple allemand, une famille belge, un voyageur suisse : chacun doit remplir  |
 ## YouTube
 
 Posts de plus de 7 jours, en moyenne :
 
-- aucun pour l’instant
+- reel (1) : ? vus, 0 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 188 | 0 | 0 | ? | ? | 0 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-23 (récent) | guide | 100-euros-airbnb | 3 | 0 | 0 | ? | ? | 0 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 (récent) | reel | menage-trois-logements-samedi | 0 | 0 | 0 | ? | ? | ? | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
-| 2026-12-22 (récent) | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
+| 2026-12-22 | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
 ## Pinterest
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 4 | 0 | 0 | 0 |
+| 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 3 | 0 | 0 | 0 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 3 | 0 | 0 | 0 |
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 3 | 0 | 0 | 1 |
 | 2026-12-22 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 2 | 0 | 0 | 0 |
-| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 2 | 0 | 0 | 1 |
-| 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 1 | 0 | 0 | 0 |
-| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 1 | 0 | 0 | 0 |
-| 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 0 | 0 | 0 | 0 |
-| 2026-12-23 | domiciliation-entreprise-paris-cfe | 0 | 0 | 0 | 0 |
+| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 2 | 0 | 0 | 0 |
+| 2026-12-24 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 2 | 0 | 0 | 0 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
 | 2026-12-28 | depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage | 0 | 0 | 0 | 0 |
-| 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 138
-- facebook · autres liens (bio, liens suivis) : 97
+- instagram · autres liens (bio, liens suivis) : 133
+- facebook · autres liens (bio, liens suivis) : 96
 - instagram · messages privés : 83
 - facebook · groupes : 39
 - facebook · posts : 37
