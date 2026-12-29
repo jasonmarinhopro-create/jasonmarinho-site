@@ -44,7 +44,7 @@ export const RECHERCHES = {
   'marseille-vieux-port': 'Vieux Port Marseille',
   'marseille-panier': 'Marseille Le Panier street',
   'marseille-corniche': 'Marseille corniche sea',
-  'marseille-prado': 'Marseille beach',
+  'marseille-bonne-mere': 'Notre-Dame de la Garde Marseille',
   'megeve-ski': 'skiing French Alps slope',
   'megeve-noel': 'alpine village Christmas snow night',
   'megeve-fevrier': 'family skiing children snow',

@@ -190,7 +190,7 @@ export const ETUDES = {
         { img: 'marseille-vieux-port', nom: 'Vieux-Port', arr: 1, texte: 'La gare et le port à pied.' },
         { img: 'marseille-panier', nom: 'Le Panier', arr: 2, texte: 'Ruelles, escaliers, pas de voiture.' },
         { img: 'marseille-corniche', nom: 'Corniche', arr: 7, texte: 'La vue mer, au prix fort.' },
-        { img: 'marseille-prado', nom: 'Prado et plages', arr: 8, texte: 'La plage et le Vélodrome.' },
+        { img: 'marseille-bonne-mere', nom: 'Bonne Mère', arr: 6, texte: 'La basilique et le cours Julien.' },
       ],
       tete: ['Arrondissement', 'Achat au m²', 'Un T2 de 40 m²', 'Loyer par mois'], insee: true,
     },

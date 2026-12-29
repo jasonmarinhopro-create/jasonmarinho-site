@@ -9,7 +9,7 @@ const photo = (k, alt = '') => {
 }
 const MOIS = 'JFMAMJJASOND'
 const annee = l => `<span class="an" aria-hidden="true">${[...MOIS].map((m, i) => `<i${l.includes(i + 1) ? ' class="on"' : ''}>${m}</i>`).join('')}</span>`
-const credits = l => `<p class="src">Photos : ${[...new Map(l.map(k => [PHOTOS[k].auteur, PHOTOS[k].page]))].map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener nofollow">${a}</a>`).join(', ')} (Pexels). Images d'ambiance.</p>`
+const credits = l => `<p class="src">Photos : ${[...new Map(l.map(k => [PHOTOS[k].auteur, PHOTOS[k].page]))].map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener nofollow">${a}</a>`).join(', ')} (Pexels). Certaines scènes sont des images d'ambiance.</p>`
 const lien = s => `<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`
 const src = l => `<p class="src">Source${l.length > 1 ? 's' : ''} : ${l.map(lien).join(', ')}.</p>`
 const sec = (tag, h, corps, id = '') => `<section class="sec"${id ? ` id="${id}"` : ''}>\n  <div class="wrap">\n    <div class="tag">${tag}</div>\n    <h2>${h}</h2>\n${corps}\n  </div>\n</section>`
