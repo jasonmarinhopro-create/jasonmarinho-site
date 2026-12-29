@@ -79,7 +79,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { slug: 'modele-email-post-sejour-fideliser-voyageur', categorySlug: 'ressources', date: '2026-04-25', readTime: 4, title: 'Email post-séjour Airbnb : 4 modèles testés pour avoir 5★ et fidéliser' },
   { slug: 'mots-cles-titre-annonce-airbnb-eviter-spam-detection', categorySlug: 'visibilite', date: '2026-04-25', readTime: 5, title: 'Titre Airbnb : 9 mots et habitudes à éviter, et quoi écrire à la place' },
   { slug: 'numero-enregistrement-lcd-obtenir-etapes-pratiques', categorySlug: 'reglementation', date: '2026-04-25', readTime: 5, title: 'Numéro d\'enregistrement LCD : 8 étapes pratiques pour l\'obtenir avant mai 2026' },
-  { slug: 'optimiser-annonce-booking-com-2026-classement', categorySlug: 'visibilite', date: '2026-04-25', readTime: 7, title: 'Optimiser son annonce Booking.com en 2026 : 9 leviers de classement' },
+  { slug: 'optimiser-annonce-booking-com-2026-classement', categorySlug: 'visibilite', date: '2026-04-25', readTime: 7, title: 'Optimiser son annonce Booking.com : ce qui compte vraiment' },
   { slug: 'outils-gratuits-indispensables-demarrer-lcd-2026', categorySlug: 'ressources', date: '2026-04-25', readTime: 6, title: 'Outils gratuits indispensables pour démarrer en LCD en 2026 : la liste complète' },
   { slug: 'partenariats-locaux-hotes-lcd-restaurants-activites', categorySlug: 'experience', date: '2026-04-25', readTime: 5, title: 'Partenariats locaux LCD : 7 types à mettre en place pour booster les avis' },
   { slug: 'photo-couverture-airbnb-7-criteres-algo-computer-vision', categorySlug: 'visibilite', date: '2026-04-25', readTime: 6, title: 'Photo de couverture Airbnb : 7 critères pour bien la choisir' },
