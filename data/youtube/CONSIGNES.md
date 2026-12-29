@@ -69,16 +69,40 @@ seulement pour un calcul). Plus `essentiel` (2 ou 3 phrases), `calcul` (facultat
 spectateur peut demander en commentaire, avec la réponse). Les chiffres sont les mêmes
 que dans la vidéo. Sans fiche valable, la vidéo n'est pas fabriquée.
 
+### Le partage (obligatoire)
+Champ `partage` de `videos/<slug>.json`, écrit en même temps que le guide. Le lendemain
+de la sortie, `scripts/youtube/partage.mjs` pose la vidéo sur le site, programme un post
+Facebook et un carrousel LinkedIn. Sans partage valable, la vidéo n'est pas fabriquée.
+Modèle : `partage` de `videos/100-euros-airbnb.json`.
+- `pages` : 1 ou 2 pages du site qui traitent **exactement** le sujet, la plus utile en
+  premier (les réseaux y renvoient). Simulateur : `modele: "section"`, `avant` =
+  `<section class="sec" id="explication">`. Article de blog : `modele: "article"`,
+  `apres` = un début de paragraphe (`<p class="art-p">`) copié tel quel du HTML, présent
+  une seule fois. Lire la page : si elle contredit la vidéo, le dire dans le compte rendu.
+- `site` : `accroche` (courte, un passage en `*italique*`), `resume` (2 phrases, au « je »),
+  2 à 4 `points`, `note` (les hypothèses de l'exemple).
+- `facebook` : 300 à 900 caractères, comme on raconte à un ami : l'accroche, le résultat
+  ou la réponse, le détail qui surprend, une question. Sans lien ni « en commentaire »
+  (ajoutés tout seuls).
+- `linkedin` : `theme`, 5 à 7 `slides`, `legende` (600 à 1 500 caractères, plus posée,
+  dit qu'il y a une vidéo), 2 ou 3 `hashtags`, `sources` officielles. Mêmes règles que
+  « LinkedIn » dans `data/social/CONSIGNES.md`. Ne pas reprendre le texte de Facebook.
+- Mêmes chiffres que dans la vidéo. Réservation directe : ne jamais inviter à sortir d'Airbnb
+  un voyageur trouvé sur Airbnb.
+
 ## 4. Contrôler
 ```
-node --input-type=module -e "import{controleVideo,controleFiche}from'./scripts/youtube/spec.mjs';import fs from'fs';const s=process.argv[1],j=d=>JSON.parse(fs.readFileSync('data/youtube/'+d+'/'+s+'.json'));console.log(controleVideo(j('videos'),fs.readFileSync('data/youtube/videos/'+s+'.description.txt','utf8')),controleFiche(j('fiches'),s))" <slug>
+node --input-type=module -e "import{controleVideo,controleFiche}from'./scripts/youtube/spec.mjs';import{controlePartage}from'./scripts/youtube/partage.mjs';import fs from'fs';const s=process.argv[1],j=d=>JSON.parse(fs.readFileSync('data/youtube/'+d+'/'+s+'.json'));console.log(controleVideo(j('videos'),fs.readFileSync('data/youtube/videos/'+s+'.description.txt','utf8')),controleFiche(j('fiches'),s),controlePartage(j('videos')))" <slug>
 ```
-Les deux listes doivent être vides. Puis rendre la miniature
+Les trois listes doivent être vides. Puis rendre la miniature
 (`node scripts/youtube/miniature/rendu.cjs data/youtube/videos/<slug>.json /tmp/m.jpg`)
 et la regarder : lisible en tout petit, tête qui ne cache pas une lettre utile.
 
 ## 5. Livrer
 Mettre le `titre` à jour dans `programme.json` (garder l'état `a_ecrire`, le workflow le
 change). Ne toucher **que** `data/youtube/`, sinon la fusion automatique ne se fait pas.
-Commit, push sur une branche `claude/youtube-<slug>`, pas de pull request. Résumé à
+Commit, puis push sur la branche de la session (n'importe quel nom en `claude/…`), pas de
+pull request. **Vérifier que c'est arrivé** : attendre une minute, `git fetch origin main`,
+et `git ls-tree origin/main data/youtube/videos/` doit montrer le fichier (le 28/12/2026,
+le guide avait été écrit mais jamais poussé). Sinon, le dire en première ligne. Résumé à
 Jason en 3 lignes : sujet, date, les chiffres cités et leurs sources.
