@@ -84,3 +84,4 @@ Piège revu : ne pas nommer une classe `.ph` (police d'icônes).
 
 ## Où proposer l'offre
 1. Page d'analyse, après la note. 2. Encadré `ANALYSE` déjà posé dans 16 articles et 5 pages de formation. 3. Grille de `/services` et menu Services. 4. App : fiche du logement et « Trouver des voyageurs ». 5. Lettre Le Check-in, une fois, avec un vrai avant / après. 6. Plus tard : pages photographe, sans toucher aux pages de ville en cours.
+- Page de paiement Stripe (29/12/2026, Jason : « tout vide, ça donne pas envie de payer ») : grande image `img/refonte/paiement.jpg` (script `scripts/build-image-paiement-refonte.cjs`, fond #004c3f comme Stripe), description, message des 14 jours, devise unique (sinon l'image devient une vignette) et Link coupé. Les produits des abonnements (hôtes et pros) n'ont pas d'image et leurs descriptions citent encore jasonmarinho.com.

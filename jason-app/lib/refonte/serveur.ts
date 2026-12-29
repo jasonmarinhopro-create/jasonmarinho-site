@@ -76,7 +76,11 @@ export async function creerCommande(x: { lien: string; prenom: string; email: st
     const metadata = { type: 'refonte', refonte_id: data.id as string }
     const s = await stripe.checkout.sessions.create({
       mode: 'payment', payment_method_types: ['card'], locale: 'fr', customer_email: email,
-      line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: o.prix, product_data: { name: 'Refonte d’annonce Airbnb', description: 'Une seule fois, pour une annonce. Point à 30 jours compris.' } } }],
+      line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: o.prix, product_data: { name: 'Refonte d’annonce Airbnb', images: ['https://guidhote.fr/img/refonte/paiement.jpg'],
+        description: 'J’envoie ton annonce refaite en 5 jours ouvrés au plus. Tu regardes, puis je la mets en ligne pour toi si elle te plaît. Un seul paiement, aucun abonnement.' } } }],
+      // Sans choix de devise, l'image s'affiche en grand ; sans Link, pas d'écran « Confirmez votre identité » avant le paiement
+      adaptive_pricing: { enabled: false }, wallet_options: { link: { display: 'never' } },
+      custom_text: { submit: { message: '14 jours pour changer d’avis : je te rembourse tout, même après la livraison. Une question ? contact@guidhote.fr' } },
       success_url: `${urlCommande(jeton)}?paye=1`, cancel_url: `${APP}/refonte/commander?annule=1`,
       metadata, payment_intent_data: { metadata, description: 'Refonte d’annonce Airbnb' },
     }, { idempotencyKey: `refonte-${data.id}` })
