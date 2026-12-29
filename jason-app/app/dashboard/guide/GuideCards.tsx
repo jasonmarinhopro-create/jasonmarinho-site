@@ -208,7 +208,7 @@ const GUIDE_CARDS: GuideCard[] = [
       { type: 'info', text: <><strong>Société à l&apos;IS (SAS, SARL)</strong> : patrimoine protégé, amortissements, mais comptabilité obligatoire, pas de micro-BIC et imposition à la revente. À étudier avec un expert-comptable</> },
     ],
     articles: [
-      { label: 'Guide fiscal débutant 2026', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'Impôts Airbnb 2027 : le guide complet', slug: 'location-courte-duree-impots-france' },
       { label: 'Réglementation LCD France 2026', slug: 'reglementation-lcd-france-2026' },
     ],
   },
@@ -367,7 +367,7 @@ const GUIDE_CARDS: GuideCard[] = [
       { type: 'ok',   text: <>Labels possibles : <strong>Gîtes de France</strong> (épis) et <strong>Clévacances</strong> (clés), utiles pour la visibilité (sans effet sur l&apos;abattement)</> },
     ],
     articles: [
-      { label: 'Guide fiscal débutant 2026', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'Impôts Airbnb 2027 : le guide complet', slug: 'location-courte-duree-impots-france' },
       { label: 'TVA et petit-déjeuner', slug: 'tva-petit-dejeuner-lcd-seuil-37500-2026-detail' },
     ],
     sources: [

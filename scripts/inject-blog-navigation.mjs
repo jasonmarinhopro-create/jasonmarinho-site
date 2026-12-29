@@ -79,7 +79,7 @@ function donnees(html, a, cat) {
 
 // Guide pilier d'un sujet : chaque article du sujet y mène, juste avant son premier intertitre
 const GUIDES = { fiscalite: ['location-courte-duree-impots-france', 'Impôts Airbnb 2027 : le guide complet'] }
-const AUSSI = { 'guide-fiscal-debutant-hote-airbnb-2026': 'fiscalite', 'declarer-activite-location-courte-duree-france-demarches': 'fiscalite' }
+const AUSSI = { 'declarer-activite-location-courte-duree-france-demarches': 'fiscalite' }
 
 const parCat = new Map()
 for (const a of [...articles].sort((x, y) => x.date.localeCompare(y.date) || x.slug.localeCompare(y.slug))) {

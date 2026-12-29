@@ -9,7 +9,7 @@ export default {
   "date": "2025-03-01",
   "modified": "2026-12-29",
   "categorySlug": "fiscalite",
-  "readTime": 10,
+  "readTime": 11,
   "lead": "En 2027, tu déclares ce que ta location a rapporté en 2026. Pour beaucoup d'hôtes, cela tient en une seule case à remplir. Encore faut-il choisir la bonne, et savoir si le régime réel ne te coûterait pas moins cher. Voici tout, dans l'ordre, avec les sources officielles.",
   "sections": [
     {
@@ -118,6 +118,28 @@ export default {
         {
           "type": "p",
           "text": "Ne confonds pas avec le statut de loueur professionnel (LMP). Pour l'impôt, tu n'es LMP que si tes recettes dépassent 23 000 € <b>et</b> les autres revenus d'activité de ton foyer. J'explique la différence dans <a href=\"/blog/lmnp-vs-lmp-changement-2026-impact\" style=\"color:var(--g);font-weight:500\">LMNP ou LMP</a>."
+        }
+      ]
+    },
+    {
+      "h2": "C'est ta première déclaration ?",
+      "content": [
+        {
+          "type": "p",
+          "text": "Avant de remplir ta case, vérifie ces quatre points. Pour un seul logement au micro-BIC, tu peux tout faire toi-même."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<b>Ton numéro SIRET.</b> L'inscription est gratuite, sur le guichet des formalités des entreprises, dans les 15 jours qui suivent ta première location. Tu le reportes sur ta déclaration.",
+            "<b>Ton numéro d'enregistrement.</b> Il est à part des impôts, mais tu en as besoin pour louer. Vois <a href=\"/blog/declarer-activite-location-courte-duree-france-demarches\" style=\"color:var(--g);font-weight:500\">toutes les démarches</a>.",
+            "<b>Ton carnet de recettes.</b> Note chaque encaissement : la date, le voyageur et le montant. Un simple tableau suffit.",
+            "<b>Ton plafond.</b> Si tu as commencé en cours d'année, il se calcule selon le nombre de jours, sauf pour une activité saisonnière. Exemple : non classé, début le 1er juillet 2026, soit 184 jours : 15 000 € x 184 / 365, donc environ 7 560 €."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tu as un crédit ou de gros travaux ? Compare quand même avec le réel avant de choisir : c'est souvent là qu'il devient intéressant (source : <a href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F32744\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Service Public, démarches du loueur en meublé</a>)."
         }
       ]
     },
@@ -231,7 +253,7 @@ export default {
         {
           "type": "ul",
           "items": [
-            "Je débute : <a href=\"/blog/guide-fiscal-debutant-hote-airbnb-2026\" style=\"color:var(--g);font-weight:500\">déclarer ses revenus Airbnb la première fois</a>",
+            "Je débute et je veux apprendre pas à pas : <a href=\"/services/formations/fiscalite-reglementation-lcd-france-2026\" style=\"color:var(--g);font-weight:500\">la formation fiscalité et réglementation</a>",
             "Je n'ai pas encore déclaré mon activité : <a href=\"/blog/declarer-activite-location-courte-duree-france-demarches\" style=\"color:var(--g);font-weight:500\">les démarches à connaître</a>",
             "Je veux comprendre l'abattement : <a href=\"/blog/micro-bic-abattement-2026-airbnb\" style=\"color:var(--g);font-weight:500\">ce que la loi Le Meur a changé</a>",
             "Je sers le petit-déjeuner : <a href=\"/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail\" style=\"color:var(--g);font-weight:500\">TVA et petit-déjeuner</a>",

@@ -173,7 +173,7 @@ const RELATIONS: Record<string, FormationRelations> = {
   'fiscalite-reglementation-lcd-france-2026': {
     articles: [
       { label: 'Les règles de la location courte durée en 2026', slug: 'reglementation-lcd-france-2026' },
-      { label: 'Déclarer tes revenus Airbnb quand on débute', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'Impôts Airbnb 2027 : le guide complet', slug: 'location-courte-duree-impots-france' },
       { label: 'L\'abattement micro-BIC en 2026', slug: 'micro-bic-abattement-2026-airbnb' },
       { label: 'Le numéro d\'enregistrement : les démarches', slug: 'numero-enregistrement-lcd-20-mai-2026-demarches' },
     ],
@@ -198,7 +198,7 @@ const RELATIONS: Record<string, FormationRelations> = {
     articles: [
       { label: 'Micro-BIC ou régime réel : comment choisir', slug: 'regime-reel-vs-micro-bic-decision-2026' },
       { label: 'Loueur non professionnel ou professionnel : ce qui change en 2026', slug: 'lmnp-vs-lmp-changement-2026-impact' },
-      { label: 'Déclarer tes revenus Airbnb quand on débute', slug: 'guide-fiscal-debutant-hote-airbnb-2026' },
+      { label: 'Impôts Airbnb 2027 : le guide complet', slug: 'location-courte-duree-impots-france' },
       { label: 'Déclarer ta location meublée seul avec Décla.fr', slug: 'declarer-lmnp-sans-expert-comptable-decla-fr' },
     ],
     recommendedNext: [

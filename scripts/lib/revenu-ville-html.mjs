@@ -278,7 +278,7 @@ ${rows.map(r => `      <a href="${calcUrl}&amp;type=${r.key}"${r.key === 't2' ? 
     <div class="changes"${city.pays === 'FR' ? '' : ' style="grid-template-columns:1fr"'}>
       <div class="card"><div class="tag">Airbnb</div><div class="t">15,5 % de frais pour l'hôte</div><p class="src" style="margin:0">Depuis le 13/10/2026 en Europe, plus de frais voyageur : le prix affiché est le prix payé. <a href="https://www.moneyvox.fr/immobilier/actualites/110230/airbnb-et-impots-ce-qui-change-des-le-13-octobre-pour-la-location-meublee-de-courte-duree" target="_blank" rel="noopener">MoneyVox</a></p></div>
 ${city.pays === 'FR' ? `      <div class="card"><div class="tag">Impôts</div><div class="t">30 % ou 50 % d'abattement</div><p class="src" style="margin:0">Non classé : 30 % jusqu'à 15 000 € de recettes. Classé : 50 % jusqu'à 83 600 € (revenus 2026). <a href="/blog/micro-bic-abattement-2026-airbnb">Le guide micro-BIC</a></p></div>
-      <div class="card"><div class="tag">Prélèvements sociaux</div><div class="t">18,6 % sur le meublé</div><p class="src" style="margin:0">Contre 17,2 % avant, la location vide reste à 17,2 % (loi de financement de la Sécurité sociale 2026). <a href="/blog/guide-fiscal-debutant-hote-airbnb-2026">Le guide fiscal</a></p></div>
+      <div class="card"><div class="tag">Prélèvements sociaux</div><div class="t">18,6 % sur le meublé</div><p class="src" style="margin:0">Contre 17,2 % avant, la location vide reste à 17,2 % (loi de financement de la Sécurité sociale 2026). <a href="/blog/location-courte-duree-impots-france">Le guide fiscal</a></p></div>
 ` : ''}    </div>
   </div>
 </section>

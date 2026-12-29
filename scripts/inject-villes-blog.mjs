@@ -66,7 +66,7 @@ const GROUPS = {
     // Articles où le tarif local compte : taxe, classement (le tarif dépend des
     // étoiles), déclaration et fiscalité de l'hôte
     articles: ['taxe-sejour-lcd-comment-collecter', 'classement-meuble-tourisme-lcd-6-etapes-obtenir-abattement-2027',
-      'erp-classement-meuble-tourisme-lcd', 'guide-fiscal-debutant-hote-airbnb-2026', 'location-courte-duree-impots-france',
+      'erp-classement-meuble-tourisme-lcd', 'location-courte-duree-impots-france',
       'declarer-activite-location-courte-duree-france-demarches', 'micro-bic-abattement-2026-airbnb'],
     villes: ['arcachon', 'strasbourg', 'la-rochelle', 'colmar', 'menton', 'avignon', 'deauville', 'megeve', 'chamonix', 'rennes',
       'reims', 'rouen'],

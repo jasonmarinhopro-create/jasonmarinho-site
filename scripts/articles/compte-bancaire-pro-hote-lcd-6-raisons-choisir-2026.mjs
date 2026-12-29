@@ -108,7 +108,7 @@ export default {
           'Prends une offre avec sous-comptes si tu as ou vises plusieurs logements',
           'Compare le coût réel sur 12 mois, cotisations et frais annexes inclus',
         ]},
-        { type: 'p', text: 'Pour la LCD débutante avec un seul logement, une néobanque à 7 à 10 euros par mois couvre l\'essentiel. Pour un portefeuille de plusieurs biens, vise une offre avec sous-comptes et export compta natif, quitte à payer un peu plus. Si tu es déjà chez une banque en ligne perso avec un bon score, regarde si leur offre pro te fait économiser sans sacrifier les fonctionnalités. Mon <a href="/blog/guide-fiscal-debutant-hote-airbnb-2026" style="color:var(--g);font-weight:500">guide fiscal débutant hôte Airbnb 2026</a> détaille les combinaisons banque + logiciel de compta qui marchent le mieux selon ton profil.' },
+        { type: 'p', text: 'Pour la LCD débutante avec un seul logement, une néobanque à 7 à 10 euros par mois couvre l\'essentiel. Pour un portefeuille de plusieurs biens, vise une offre avec sous-comptes et export compta natif, quitte à payer un peu plus. Si tu es déjà chez une banque en ligne perso avec un bon score, regarde si leur offre pro te fait économiser sans sacrifier les fonctionnalités. Pour la partie impôts, vois <a href="/blog/location-courte-duree-impots-france" style="color:var(--g);font-weight:500">mon guide des impôts Airbnb 2027</a>.' },
       ],
     },
     {
@@ -121,7 +121,7 @@ export default {
   ],
 
   related: [
-    { slug: 'guide-fiscal-debutant-hote-airbnb-2026',              label: 'Guide fiscal débutant : déclarer ses revenus Airbnb sans erreur', categoryLabel: 'Ressources' },
+    { slug: 'location-courte-duree-impots-france',              label: 'Impôts Airbnb 2027 : le guide', categoryLabel: 'Ressources' },
     { slug: 'lmnp-vs-lmp-changement-2026-impact',                  label: 'LMNP ou LMP en 2026 : ce qui change pour les hôtes Airbnb', categoryLabel: 'Fiscalité' },
     { slug: 'regime-reel-vs-micro-bic-decision-2026',              label: 'Micro-BIC ou régime réel : la décision avec calculs en 2026', categoryLabel: 'Fiscalité' },
   ],

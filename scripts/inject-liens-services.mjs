@@ -68,7 +68,6 @@ const LIENS = {
   'blog/checklist-preparation-logement-avant-1ere-reservation': [['/blog/top-7-erreurs-nouveaux-hotes-lcd-eviter']],
   'blog/voyageurs-seniors-lcd-6-actions-capter-fideliser-60-plus': [['/blog/voyageurs-mobilite-reduite-lcd-6-amenagements-accessibilite-pmr']],
   'blog/gerer-voyageurs-difficiles-location-courte-duree': [['/blog/voyageurs-surnumeraires-lcd-6-actions-personnes-en-plus-non-declarees']],
-  'blog/guide-fiscal-debutant-hote-airbnb-2026': [['/services/simulateurs/franchise-tva-lcd', 'le simulateur de franchise de TVA']],
   // Études de revenus des villes étrangères
   'services/simulateurs/revenus-lcd/lisbonne': [['/services/simulateurs/revenus-lcd/funchal', 'Funchal (Madère)']],
   'services/simulateurs/revenus-lcd/porto': [['/services/simulateurs/revenus-lcd/funchal', 'Funchal (Madère)']],

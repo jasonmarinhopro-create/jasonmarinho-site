@@ -66,7 +66,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { slug: 'formulaire-fiche-police-lcd-obligatoire', categorySlug: 'ressources', date: '2026-04-25', readTime: 4, title: 'Fiche de police LCD : remplir et conserver le formulaire obligatoire' },
   { slug: 'frais-menage-airbnb-combien-facturer-2026', categorySlug: 'revenus', date: '2026-04-25', readTime: 6, title: 'Frais de ménage Airbnb : combien facturer en 2026 sans pénaliser ses réservations' },
   { slug: 'gmb-questions-reponses-hotes-lcd-optimiser', categorySlug: 'visibilite', date: '2026-04-25', readTime: 5, title: 'Google My Business : la section Questions/Réponses sous-utilisée par 90% des hôtes LCD' },
-  { slug: 'guide-fiscal-debutant-hote-airbnb-2026', categorySlug: 'ressources', date: '2026-04-25', readTime: 6, title: 'Guide fiscal débutant 2026 : déclarer ses revenus Airbnb sans erreur' },
   { slug: 'instagram-reels-tiktok-lcd-attirer-voyageurs', categorySlug: 'visibilite', date: '2026-04-25', readTime: 5, title: 'Instagram Reels & TikTok pour LCD : 6 formats vidéo qui convertissent' },
   { slug: 'integration-calendrier-perso-airbnb-google', categorySlug: 'automatisation', date: '2026-04-25', readTime: 4, title: 'Intégrer ton calendrier Airbnb dans Google Calendar perso : 5 minutes' },
   { slug: 'inventaire-logement-airbnb-modele-photos', categorySlug: 'ressources', date: '2026-04-25', readTime: 5, title: 'Inventaire logement Airbnb : le modèle photo qui te protège des litiges' },

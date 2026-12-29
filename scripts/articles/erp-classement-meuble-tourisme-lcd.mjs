@@ -68,6 +68,6 @@ export default {
   related: [
     { slug: 'chambres-hotes-vs-meuble-tourisme-differences',    label: 'Chambres hôtes vs meublé tourisme',     categoryLabel: 'Expérience' },
     { slug: 'reglementation-lcd-france-2026',                   label: 'Réglementation LCD 2026',               categoryLabel: 'Réglementation' },
-    { slug: 'guide-fiscal-debutant-hote-airbnb-2026',          label: 'Guide fiscal débutant LCD',              categoryLabel: 'Ressources' },
+    { slug: 'location-courte-duree-impots-france',          label: 'Impôts Airbnb 2027 : le guide',              categoryLabel: 'Ressources' },
   ],
 }

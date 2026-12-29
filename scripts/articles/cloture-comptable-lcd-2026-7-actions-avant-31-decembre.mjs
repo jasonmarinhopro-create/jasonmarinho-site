@@ -13,7 +13,7 @@ export default {
       h2: '1. Rassembler tes 3 relevés de recettes annuels',
       content: [
         { type: 'p', text: 'La première brique d\'une clôture propre, c\'est la totalité des recettes encaissées en 2026, pas seulement celles qui apparaissent sur ton relevé bancaire principal. Télécharge dès maintenant les trois documents de référence : le rapport annuel des revenus bruts sur Airbnb (menu Transactions, exporter l\'historique 2026), le statement annuel sur Booking (menu Finances, bulletin mensuel + reçu annuel), et le récapitulatif de tes réservations directes (contrats signés + relevés Stripe ou virements). Garde l\'approche brut : les commissions, frais de service et taxes de séjour prélevées par les plateformes sont des charges distinctes à comptabiliser à part, pas des réductions à défalquer avant même de déclarer.' },
-        { type: 'p', text: 'Deux pièges classiques à vérifier maintenant plutôt qu\'en avril : les recettes encaissées fin décembre qui tombent sur ton compte début janvier appartiennent à ton exercice 2026 si tu es au régime réel (comptabilité d\'engagement), et les séjours annulés avec acompte conservé sont bien des recettes imposables. Si tu veux reprendre les bases avant d\'attaquer le reste, <a href="/blog/guide-fiscal-debutant-hote-airbnb-2026" style="color:var(--g);font-weight:500">le guide fiscal pour hôte Airbnb débutant 2026</a> remet tout en ordre en une lecture.' },
+        { type: 'p', text: 'Deux pièges classiques à vérifier maintenant plutôt qu\'en avril : les recettes encaissées fin décembre qui tombent sur ton compte début janvier appartiennent à ton exercice 2026 si tu es au régime réel (comptabilité d\'engagement), et les séjours annulés avec acompte conservé sont bien des recettes imposables. Si tu veux reprendre les bases avant d\'attaquer le reste, <a href="/blog/location-courte-duree-impots-france" style="color:var(--g);font-weight:500">mon guide des impôts Airbnb 2027</a> remet tout en ordre en une lecture.' },
         { type: 'tip', text: 'Crée dès ce week-end un dossier "2026" sur ton drive avec trois sous-dossiers : recettes, charges, pièces justificatives. Tout ce que tu classes maintenant t\'économisera 10 à 15 heures de recherche en avril.' },
       ],
     },
@@ -93,6 +93,6 @@ export default {
   related: [
     { slug: 'regime-reel-vs-micro-bic-decision-2026', label: 'Régime réel vs micro-BIC : décision 2026', categoryLabel: 'Fiscalité' },
     { slug: 'declarer-lmnp-sans-expert-comptable-decla-fr', label: 'Déclarer son LMNP sans expert-comptable', categoryLabel: 'Fiscalité' },
-    { slug: 'guide-fiscal-debutant-hote-airbnb-2026', label: 'Guide fiscal débutant hôte Airbnb 2026', categoryLabel: 'Fiscalité' },
+    { slug: 'location-courte-duree-impots-france', label: 'Impôts Airbnb 2027 : le guide', categoryLabel: 'Fiscalité' },
   ],
 }
