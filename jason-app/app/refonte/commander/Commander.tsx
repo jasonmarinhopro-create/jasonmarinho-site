@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { euros } from '@/lib/refonte/regles'
 import { commander } from '../actions'
 
-export default function Commander(p: { creation: boolean; prix: number; restantes: number | null; places: number; lien: string; source: string; annule: boolean }) {
-  const [x, setX] = useState({ lien: p.lien, prenom: '', email: '', telephone: '' })
+export default function Commander(p: { creation: boolean; prix: number; restantes: number | null; places: number; lien: string; source: string; annule: boolean; email: string }) {
+  const [x, setX] = useState({ lien: p.lien, prenom: '', email: p.email, telephone: '' })
   const [accord, setAccord] = useState(false), [prix, setPrix] = useState(p.prix)
   const [erreur, setErreur] = useState(''), [envoi, setEnvoi] = useState(false)
   const champ = (k: keyof typeof x) => ({ id: k, value: x[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setX({ ...x, [k]: e.target.value }) })

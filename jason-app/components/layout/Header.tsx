@@ -45,6 +45,7 @@ const PATH_TITLES: Record<string, string> = {
   '/dashboard/entre-hotes': 'Entre Hôtes',
   '/dashboard/entre-hotes/forum': 'Entre Hôtes',
   '/dashboard/visibilite': 'Trouver des voyageurs',
+  '/dashboard/annonce-airbnb': 'Mon annonce Airbnb',
   '/dashboard/visibilite/facebook': 'Trouver des voyageurs',
   '/dashboard/visibilite/google': 'Trouver des voyageurs',
   '/dashboard/entre-hotes/ecosysteme': 'Partenaires',

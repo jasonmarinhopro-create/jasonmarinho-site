@@ -136,6 +136,8 @@ const navGroups: Array<{ label: string | null; items: NavItemDef[] }> = [
         href: '/dashboard/visibilite', label: 'Trouver des voyageurs', icon: Megaphone,
         activeMatch: ['/dashboard/visibilite', '/dashboard/communaute', '/dashboard/audit-gbp'],
       },
+      // Refaire, créer ou noter son annonce, et le suivi d'une commande (29/12/2026)
+      { href: '/dashboard/annonce-airbnb', label: 'Mon annonce Airbnb', icon: MagicWand },
       // Point « du neuf » tant qu'une formation de moins de 45 jours n'a pas été vue.
       { href: '/dashboard/apprendre/formations', label: 'Formations', icon: GraduationCap, activeMatch: ['/dashboard/apprendre/formations', '/dashboard/formations'], pulseIf: 'hasNewFormation' },
       // Partenaires & outils (ancien onglet d'Entre Hôtes, adresse conservée).

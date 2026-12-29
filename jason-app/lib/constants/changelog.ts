@@ -30,6 +30,13 @@ export function changelogFor(aPart: boolean | null | undefined): ChangelogEntry[
 // internes / micro-ajustements UX qui n'apportent rien au quotidien d'un hôte.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: 'mon-annonce-airbnb',
+    date: '2026-12-29',
+    tag: 'nouveau',
+    title: 'Mon annonce Airbnb : note-la, ou confie-la-moi',
+    description: 'Une nouvelle page dans le menu. Tu notes ton annonce gratuitement et tu vois quoi changer en premier. Si tu préfères, je la refais ou je la crée pour toi, et tu suis l\'avancement au même endroit.',
+  },
+  {
     id: 'sos-hote-v2',
     date: '2026-12-28',
     tag: 'amélioration',

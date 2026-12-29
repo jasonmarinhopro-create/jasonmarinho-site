@@ -13,7 +13,7 @@ import MonSuivi from './MonSuivi'
 import { lireSuivi } from '@/lib/refonte/suivi'
 import Rapport from './Rapport'
 import { MiseEnLigne, Renoncer } from './Boutons'
-import { Documents, ESPACE_CSS, Journal, MesPhotos, Tete } from './Espace'
+import { Compte, Documents, ESPACE_CSS, Journal, MesPhotos, Tete } from './Espace'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Ma commande · Guidhôte', robots: { index: false, follow: false }, referrer: 'no-referrer' }
@@ -46,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
       <div><Journal d={d} s={mien} />{!l && docs}</div>
     </div>
     {l && <><span id="rapport" className="np es-a" /><Rapport prenom={r.client.prenom} r={r.reponses as R} photos={photos} b={l.b} mot={r.mot ?? ''} urls={urls} point={r.point_at ? r.point : null} /><MiseEnLigne creation={creation} jeton={r.jeton} demande={!!r.feu_vert_at} fait={!!r.en_ligne_at} /></>}
+    {r.en_ligne_at && <Compte />}
     {pied}
   </Cadre>
 }

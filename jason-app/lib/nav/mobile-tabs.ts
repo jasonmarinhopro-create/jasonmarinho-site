@@ -253,6 +253,7 @@ export function moreSections(space: MobileSpace, opts: { contratsTodo?: number; 
         { href: '/dashboard/actualites', label: 'S’informer', icon: 'actus', dot: !!opts.hasNewActualites },
         { href: '/dashboard/outils', label: 'Outils', icon: 'outils' },
         { href: '/dashboard/visibilite', label: 'Trouver des voyageurs', icon: 'trouver' },
+        { href: '/dashboard/annonce-airbnb', label: 'Mon annonce Airbnb', icon: 'refontes' },
         { href: '/dashboard/entre-hotes/ecosysteme', label: 'Partenaires', icon: 'partenaires' },
       ],
     },

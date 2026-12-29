@@ -16,7 +16,7 @@ import Link from 'next/link'
 import ScopedLink from '@/components/logements/ScopedLink'
 import dynamic from 'next/dynamic'
 import {
-  ArrowRight, ArrowSquareOut, Bank, Bathtub, Bed, Broom, CalendarBlank, Campfire, Car, CaretLeft, CaretRight, Chair, ChatText, Check, CheckCircle, Cigarette, Clock, Copy, CurrencyEur, Door, DotsThree, Elevator, EnvelopeSimple, Eye, FileText, Fire, ForkKnife, Globe, Handshake, House, Key, LinkSimple, ListChecks, MapPin, Pause, PawPrint, Phone, Plant, Play, Plus, Printer, Ruler, Scroll, ShieldCheck, Shower, SignIn, SignOut, Snowflake, Star, Storefront, SwimmingPool, Television, TextAlignLeft, Translate, Trash, Tree, TrendUp, User, Users, Warning, WashingMachine, Wheelchair, WifiHigh,
+  ArrowRight, ArrowSquareOut, Bank, Bathtub, Bed, Broom, CalendarBlank, Campfire, Car, CaretLeft, CaretRight, Chair, ChatText, Check, CheckCircle, Cigarette, Clock, Copy, CurrencyEur, Door, DotsThree, Elevator, EnvelopeSimple, Eye, FileText, Fire, ForkKnife, Globe, Handshake, House, Key, LinkSimple, ListChecks, MagicWand, MapPin, Pause, PawPrint, Phone, Plant, Play, Plus, Printer, Ruler, Scroll, ShieldCheck, Shower, SignIn, SignOut, Snowflake, Star, Storefront, SwimmingPool, Television, TextAlignLeft, Translate, Trash, Tree, TrendUp, User, Users, Warning, WashingMachine, Wheelchair, WifiHigh,
 } from '@phosphor-icons/react/dist/ssr'
 import { EditableCard, EditDirect } from './EditableCard'
 import { useFermerDehors } from '@/components/mf/useFermerDehors'
@@ -1259,6 +1259,11 @@ export default function LogementDetail({ logement: l, sejours, icalStatus, voyag
                   </div>
                 }
               />
+              <Link href="/dashboard/annonce-airbnb" prefetch={false} className="mf-li" style={{ marginTop: 10, textDecoration: 'none' }}>
+                <span className="mf-ic"><MagicWand size={19} /></span>
+                <span className="mf-x">{l.lien_airbnb ? 'Refaire cette annonce Airbnb' : 'Créer ton annonce Airbnb'}<small>{l.lien_airbnb ? 'Je m’en occupe, ou tu la notes gratuitement' : 'Je m’en occupe, ou tu le fais toi-même'}</small></span>
+                <CaretRight size={15} />
+              </Link>
               </>
             )}
             {active === 'proprietaire' && (

@@ -313,6 +313,15 @@ export async function repondre(id: string, demande: string, brut: string): Promi
   const res = await suivre(r, c, 'jason')
   return 'ok' in res ? res : { error: 'L’e-mail est parti, mais ta réponse n’est pas notée sur sa page.' }
 }
+/** Commandes d'un membre connecté. `email` doit être son adresse confirmée, jamais une adresse tapée. */
+export async function commandesDe(email: string): Promise<Refonte[]> {
+  const { data, error } = await getServiceClient().from('refontes_clients').select('refonte_id').eq('email', email.trim().toLowerCase()).limit(20)
+  if (error) throw new Error(error.message)
+  if (!data?.length) return []
+  const { data: l, error: e2 } = await getServiceClient().from('refontes').select(COLS).in('id', data.map(x => x.refonte_id)).neq('statut', 'attente_paiement').order('numero', { ascending: false })
+  if (e2) throw new Error(e2.message)
+  return (l ?? []).map(d => ligne(d)!)
+}
 /** Lien perdu : renvoyé seulement à l'adresse de la commande. La page ne dit jamais si une commande existe. */
 export async function retrouver(brut: string): Promise<void> {
   const email = brut.trim().toLowerCase(), db = getServiceClient()

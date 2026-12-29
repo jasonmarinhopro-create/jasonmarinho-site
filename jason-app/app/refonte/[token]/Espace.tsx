@@ -51,3 +51,9 @@ export function Documents({ base, facture, livre, supprimees }: { base: string; 
     {livre && <Imprimer>Enregistrer en PDF</Imprimer>}
   </section>
 }
+
+/** Une fois l'annonce en ligne : le suivi se retrouve aussi dans un compte à la même adresse */
+export function Compte() {
+  return <section className="rf-c np"><h2>Et maintenant, <em>tes voyageurs</em></h2><p className="rf-t">Avec un compte Guidhôte gratuit, tu suis tes réservations et tes messages au même endroit. Prends la même adresse e-mail : cette commande s’y range toute seule.</p>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}><a className="rf-b" href="/auth/register">Créer mon compte gratuit</a><a className="rf-b c" href="/dashboard/annonce-airbnb">J’ai déjà un compte</a></div></section>
+}
