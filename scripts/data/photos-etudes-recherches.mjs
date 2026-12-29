@@ -114,4 +114,8 @@ export const RECHERCHES = {
   'rochelle-minimes': 'La Rochelle marina lighthouse',
   'rochelle-gabut': 'La Rochelle colorful houses',
   'rochelle-centre': 'La Rochelle old town arcades',
+  'strasbourg-session': 'European Parliament Strasbourg boat',
+  'montpellier-arceaux': 'Montpellier aqueduct',
+  'annecy-quais': 'Annecy canal quay',
+  'aix-rotonde': 'Fontaine de la Rotonde Aix-en-Provence',
 }
