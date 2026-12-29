@@ -10,7 +10,7 @@ import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
 import { commandeEmail, enLigneEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
-import { blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
+import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
 
 const log = logger('refonte')
 const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.guidhote.fr').replace(/\/$/, '')
@@ -57,8 +57,8 @@ export async function offreActuelle(): Promise<{ ouvert: boolean } & ReturnType<
   return { ouvert: reg.data?.ouvert === true, ...offre(nb.count) }
 }
 
-export async function creerCommande(x: { lien: string; prenom: string; email: string; accord: boolean; prix: number; source: string }): Promise<{ url: string } | { error: string; prix?: number }> {
-  const lien = lireLien(x.lien), prenom = x.prenom.trim().slice(0, 60), email = x.email.trim().toLowerCase()
+export async function creerCommande(x: { creation?: boolean; lien: string; prenom: string; email: string; accord: boolean; prix: number; source: string }): Promise<{ url: string } | { error: string; prix?: number }> {
+  const lien = x.creation ? A_CREER : lireLien(x.lien), nom = x.creation ? 'Création d’annonce Airbnb' : 'Refonte d’annonce Airbnb', prenom = x.prenom.trim().slice(0, 60), email = x.email.trim().toLowerCase()
   if (!lien) return { error: 'Colle le lien de ton annonce : il contient « /rooms/ » suivi d’un numéro.' }
   if (!prenom) return { error: 'Écris ton prénom.' }
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email) || email.length > 160) return { error: 'Vérifie ton adresse e-mail.' }
@@ -76,13 +76,13 @@ export async function creerCommande(x: { lien: string; prenom: string; email: st
     const metadata = { type: 'refonte', refonte_id: data.id as string }
     const s = await stripe.checkout.sessions.create({
       mode: 'payment', payment_method_types: ['card'], locale: 'fr', customer_email: email,
-      line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: o.prix, product_data: { name: 'Refonte d’annonce Airbnb', images: ['https://guidhote.fr/img/refonte/paiement.jpg'],
-        description: 'J’envoie ton annonce refaite en 5 jours ouvrés au plus. Tu regardes, puis je la mets en ligne pour toi si elle te plaît. Un seul paiement, aucun abonnement.' } } }],
+      line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: o.prix, product_data: { name: nom, images: [`https://guidhote.fr/img/refonte/${x.creation ? 'paiement-creation' : 'paiement'}.jpg`],
+        description: `J’envoie ton annonce ${x.creation ? 'prête' : 'refaite'} en 5 jours ouvrés au plus. Tu regardes, puis je la mets en ligne pour toi si elle te plaît. Un seul paiement, aucun abonnement.` } } }],
       // Sans choix de devise, l'image s'affiche en grand ; sans Link, pas d'écran « Confirmez votre identité » avant le paiement
       adaptive_pricing: { enabled: false }, wallet_options: { link: { display: 'never' } },
       custom_text: { submit: { message: '14 jours pour changer d’avis : je te rembourse tout, même après la livraison. Une question ? contact@guidhote.fr' } },
-      success_url: `${urlCommande(jeton)}?paye=1`, cancel_url: `${APP}/refonte/commander?annule=1`,
-      metadata, payment_intent_data: { metadata, description: 'Refonte d’annonce Airbnb' },
+      success_url: `${urlCommande(jeton)}?paye=1`, cancel_url: `${APP}/refonte/commander?annule=1${x.creation ? '&quoi=creation' : ''}`,
+      metadata, payment_intent_data: { metadata, description: nom },
     }, { idempotencyKey: `refonte-${data.id}` })
     if (!s.url) return RATE
     await db.from('refontes').update({ stripe_session_id: s.id }).eq('id', data.id)
@@ -103,7 +103,7 @@ export async function confirmerPaiement(s: Stripe.Checkout.Session): Promise<voi
   if (!premier) return
   const r = await parId(id)
   if (!r?.paye_at) return
-  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...commandeEmail({ prenom: r.client.prenom, prix: r.prix_cents, numero: r.numero, annonce: r.lien, url: urlCommande(r.jeton), limite: limiteRetractation(r.paye_at) }) })
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...commandeEmail({ prenom: r.client.prenom, prix: r.prix_cents, numero: r.numero, annonce: r.lien === A_CREER ? 'À créer' : r.lien, creation: r.lien === A_CREER, url: urlCommande(r.jeton), limite: limiteRetractation(r.paye_at) }) })
   if (!env.ok) log.error('e-mail de commande non envoyé', { numero: r.numero, err: env.error })
   await prevenir(r, 'Nouvelle refonte payée', `Refonte n° ${r.numero} payée ${euros(r.prix_cents)}. J’attends maintenant les réponses et les photos du client.${env.ok ? '' : '\n\nAttention : l’e-mail de confirmation n’est pas parti. Envoie-lui le lien de sa commande depuis l’admin.'}`)
 }
@@ -135,13 +135,13 @@ export async function preparerPhoto(jeton: string, type: string): Promise<{ chem
 export async function recevoirReponses(jeton: string, brut: unknown, photosBrutes: unknown): Promise<Res> {
   const r = await parJeton(jeton)
   if (!attendClient(r)) return { error: 'Tes réponses sont déjà envoyées.' }
-  const l = lireReponses(brut)
+  const l = lireReponses(brut, r.lien === A_CREER)
   if (!l.ok) return { error: l.erreur }
   const db = getServiceClient(), { data: fichiers, error: eList } = await db.storage.from(BUCKET).list(r.id, { limit: PHOTOS_MAX * 3 })
   if (eList) return RATE
   const connus = new Set((fichiers ?? []).map(f => `${r.id}/${f.name}`))
   const photos = lirePhotos(photosBrutes).filter((p, i, t) => connus.has(p.chemin) && t.findIndex(q => q.chemin === p.chemin) === i)
-  if (photos.length < PHOTOS_MIN) return { error: `Envoie au moins ${PHOTOS_MIN} photos de ton annonce.` }
+  if (photos.length < PHOTOS_MIN) return { error: `Envoie au moins ${PHOTOS_MIN} photos de ton logement.` }
   const recu = new Date().toISOString()
   const { data, error } = await db.from('refontes').update({ reponses: l.r, photos, recu_at: recu, statut: 'a_preparer' }).eq('id', r.id).eq('statut', 'attend_client').select('id')
   if (error || !data?.length) return RATE
@@ -201,7 +201,7 @@ export async function livrer(id: string): Promise<Res> {
   const db = getServiceClient()
   const { data, error } = await db.from('refontes').update({ statut: 'livree', livre_at: new Date().toISOString() }).eq('id', id).eq('statut', 'a_relire').select('id')
   if (error || !data?.length) return RATE
-  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...livraisonEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), mot: r.mot ?? '' }) })
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...livraisonEmail({ creation: r.lien === A_CREER, prenom: r.client.prenom, url: urlCommande(r.jeton), mot: r.mot ?? '' }) })
   if (!env.ok) {
     await db.from('refontes').update({ statut: 'a_relire', livre_at: null }).eq('id', id)
     return { error: 'L’e-mail n’est pas parti, rien n’est livré. Réessaie dans un instant.' }
@@ -218,14 +218,17 @@ export async function donnerFeuVert(jeton: string): Promise<Res> {
   await prevenir(r, 'À mettre en ligne', 'Le client valide sa refonte et t’invite comme co-hôte. Accepte l’invitation sur Airbnb, mets les textes en ligne, puis coche « C’est en ligne » dans l’admin et retire ton accès.')
   return { ok: true }
 }
-export async function mettreEnLigne(id: string): Promise<Res> {
+/** Annonce créée : son lien arrive ici, pour l'e-mail au client et le point à 30 jours */
+export async function mettreEnLigne(id: string, lienCree?: string): Promise<Res> {
   const r = await parId(id)
   if (!r || r.statut !== 'livree' || !r.feu_vert_at || r.en_ligne_at || r.retractation_at) return { error: 'Cette commande n’est pas à mettre en ligne.' }
+  const lien = r.lien === A_CREER ? lireLien(lienCree) : r.lien
+  if (!lien) return { error: 'Colle le lien de l’annonce publiée : il contient « /rooms/ ».' }
   const db = getServiceClient()
-  const { data, error } = await db.from('refontes').update({ en_ligne_at: new Date().toISOString() }).eq('id', id).is('en_ligne_at', null).select('id')
+  const { data, error } = await db.from('refontes').update({ en_ligne_at: new Date().toISOString(), lien }).eq('id', id).is('en_ligne_at', null).select('id')
   if (error || !data?.length) return RATE
-  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...enLigneEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), annonce: r.lien }) })
-  if (!env.ok) { await db.from('refontes').update({ en_ligne_at: null }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...enLigneEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton), annonce: lien }) })
+  if (!env.ok) { await db.from('refontes').update({ en_ligne_at: null, lien: r.lien }).eq('id', id); return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' } }
   return { ok: true }
 }
 export async function envoyerPoint(id: string, texte: string): Promise<Res> {
@@ -282,7 +285,7 @@ export async function tachesRefontes(now = new Date()): Promise<{ relances: numb
     if (r.statut === 'remboursee') continue
     if (r.retractation_at) { if (jour >= addDaysIso(parisToday(new Date(r.retractation_at)), 3)) await prevenir(r, 'Toujours à rembourser', `Le client attend ${euros(r.prix_cents)}.`); continue }
     if (r.statut === 'attend_client' && r.paye_at && !r.relance_at && jour >= addDaysIso(parisToday(new Date(r.paye_at)), 3)) {
-      const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...relanceEmail({ prenom: r.client.prenom, url: urlCommande(r.jeton) }) })
+      const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...relanceEmail({ creation: r.lien === A_CREER, prenom: r.client.prenom, url: urlCommande(r.jeton) }) })
       if (env.ok) { await db.from('refontes').update({ relance_at: now.toISOString() }).eq('id', r.id); out.relances++ }
     }
     if (r.recu_at && !r.livre_at && jour >= addDaysIso(limiteLivraison(r.recu_at), -1)) await prevenir(r, 'Refonte à livrer', `À livrer au plus tard le ${jourLong(limiteLivraison(r.recu_at))}. Après, le client peut demander son remboursement.`)

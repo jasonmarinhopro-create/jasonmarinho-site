@@ -134,6 +134,43 @@ Deux façons d'entrer, et une seule est temporaire. Chiffres exacts, rien d'autr
 « pros » finit par une ligne sur la fiche gratuite et le tarif Fondateur, et un
 post « hôtes » sur un outil de l'app peut rappeler que Découverte est gratuite.
 
+## Nouvelle offre à mettre en avant : refonte d'annonce Airbnb (29/12/2026, demande de Jason)
+
+Page : `https://guidhote.fr/services/refonte-annonce-airbnb`. Jason refait une
+annonce Airbnb de A à Z (titre, description, ordre des photos, légendes,
+équipements, règles de la maison). **L'argument numéro un : l'hôte n'a rien à
+copier.** Il valide, invite Jason comme co-hôte, et Jason met tout en ligne à sa
+place. Un seul paiement, pas d'abonnement, 14 jours pour être remboursé.
+Prix : 29,98 € pour les 10 premiers, puis 49,98 €.
+
+**Même chose pour ceux qui débutent** : la création d'annonce,
+`https://guidhote.fr/services/creation-annonce-airbnb`, au même prix. Le client
+ouvre l'annonce avec son compte (adresse, identité, numéro d'enregistrement),
+Jason fait le reste. Un post « première location » à part, pas dans le même post
+que la refonte.
+
+**Rythme** (« un peu la mettre en avant ») : un post de présentation d'ici le
+10/01/2027 (carrousel avant / après conseillé, 5 à 7 écrans), puis **un post
+hôtes sur quatre au plus** finit par une ligne vers cette page, quand le sujet
+s'y prête (titre, photos, règles, annonce sans réservation). Une série de
+stories par quinzaine, un post LinkedIn et un Threads dans le mois. Le reste du
+calendrier ne change pas.
+
+**Sujets utiles, déjà écrits** : `/blog/refaire-annonce-airbnb-7-etapes`,
+`/blog/annonce-airbnb-sans-reservation-7-causes`,
+`/blog/regles-maison-airbnb-2027-corriger-avant-mars` (actualité : Airbnb
+contrôle les règles jusqu'en mars 2027), et l'analyse gratuite
+`/services/analyse-annonce-airbnb` pour ceux qui ne veulent pas payer.
+Images prêtes : `img/refonte/` (exemple fictif, à toujours annoncer comme tel).
+
+**Interdits** : publier le lien de parrainage Airbnb de Jason (Airbnb l'interdit
+au grand public, sur un site commercial comme sur les réseaux, article 3857) ;
+promettre des réservations ou un meilleur classement ; écrire un
+nombre de places restantes (il change) ; inventer un client, un avis ou un
+résultat ; parler de version anglaise (Airbnb traduit tout seul, elle n'est pas
+dans l'offre) ; dire que la note de Guidhôte est celle d'Airbnb. L'IA prépare,
+Jason relit : le dire si on demande.
+
 ## Hashtags (Instagram, depuis le 19/12/2025)
 
 Instagram limite à **5 hashtags** par post et par Reel (annonce d'Adam

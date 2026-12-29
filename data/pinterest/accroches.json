@@ -2,6 +2,21 @@
   "_lisez-moi": "Épingles Pinterest (21/12/2026). « ordre » : file de diffusion (une épingle par jour ouvré, du haut vers le bas ; un nouvel article absent de la liste passe devant). « accroche » : 4 mots environ, en gros sur l'image ; « sous » : 48 caractères au plus. « exclus » : articles qui ne seront jamais épinglés (saison passée), avec la raison. Le calendrier réel est dans calendrier.json, écrit par le workflow Pinterest.",
   "ordre": [
     {
+      "slug": "annonce-airbnb-sans-reservation-7-causes",
+      "accroche": "Zéro réservation ?",
+      "sous": "7 causes à vérifier dans le bon ordre"
+    },
+    {
+      "slug": "regles-maison-airbnb-2027-corriger-avant-mars",
+      "accroche": "Règles Airbnb 2027",
+      "sous": "Ce qu'il faut corriger avant mars"
+    },
+    {
+      "slug": "refaire-annonce-airbnb-7-etapes",
+      "accroche": "Refaire ton annonce",
+      "sous": "La méthode Airbnb en 7 étapes"
+    },
+    {
       "slug": "gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid",
       "accroche": "Vague de froid",
       "sous": "6 réflexes contre le gel et le dégât des eaux"

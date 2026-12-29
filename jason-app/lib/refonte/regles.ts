@@ -10,6 +10,8 @@ export const PHOTOS_MAX = 40
 export const PHOTOS_MIN = 3
 export const TITRE_MAX = 50
 export const CONSERVATION_JOURS = 90
+/** Ici et pas dans Boutons.tsx : une valeur exportée d'un fichier « use client » arrive vide côté serveur */
+export const MAIL_COHOTE = 'contact@guidhote.fr'
 export type Statut = 'attente_paiement' | 'attend_client' | 'a_preparer' | 'a_relire' | 'livree' | 'remboursee'
 
 export const euros = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`
@@ -20,6 +22,9 @@ export function offre(payees: number): { tarif: Tarif; prix: number; restantes: 
   const tarif: Tarif = restantes > 0 ? 'lancement' : 'normal'
   return { tarif, prix: PRIX[tarif], restantes }
 }
+
+/** Annonce à créer (29/12/2026) : pas encore de lien, `lien` vaut ceci jusqu'à la mise en ligne */
+export const A_CREER = 'creation'
 
 /** Adresse propre de l'annonce, ou null */
 export function lireLien(v: unknown): string | null {
@@ -65,7 +70,11 @@ export const jourLong = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDa
 
 export type EtatEquipement = 'affiche' | 'oublie' | 'non'
 export interface Reponses {
+  /** Annonce créée de zéro : ni titre, ni description, ni avis, ni légendes avant */
+  creation: boolean
   titre: string; description: string; lieu: string; couchages: string; arrivee: string; voyageurs: string
+  /** Règles de la maison et consignes de départ, telles qu'affichées aujourd'hui (facultatif) */
+  regles: string
   equipements: Record<string, EtatEquipement>
   legendes: 'toutes' | 'quelques' | 'aucune'
   parPiece: boolean
@@ -81,23 +90,25 @@ const nombre = (v: unknown, max: number) => {
   return Number.isFinite(n) && n >= 0 && n <= max ? n : null
 }
 
-export function lireReponses(brut: unknown): { ok: true; r: Reponses } | { ok: false; erreur: string } {
+export function lireReponses(brut: unknown, creation = false): { ok: true; r: Reponses } | { ok: false; erreur: string } {
   const b = obj(brut), eq = obj(b.equipements)
   const r: Reponses = {
+    creation,
     titre: txt(b.titre, 120), description: txt(b.description, 6000), lieu: txt(b.lieu, 2000), couchages: txt(b.couchages, 2000),
-    arrivee: txt(b.arrivee, 1500), voyageurs: txt(b.voyageurs, 2000), equipements: {},
+    arrivee: txt(b.arrivee, 1500), voyageurs: txt(b.voyageurs, 2000), regles: txt(b.regles, 3000), equipements: {},
     legendes: b.legendes === 'toutes' || b.legendes === 'quelques' ? b.legendes : 'aucune',
     parPiece: b.parPiece === true, note: nombre(b.note, 5), avis: nombre(b.avis, 100_000),
   }
-  if (!r.titre) return { ok: false, erreur: 'Copie le titre actuel de ton annonce.' }
+  if (creation) Object.assign(r, { titre: '', description: '', legendes: 'aucune', parPiece: false, note: null, avis: null })
+  if (!creation && !r.titre) return { ok: false, erreur: 'Copie le titre actuel de ton annonce.' }
   if (r.lieu.length < 10) return { ok: false, erreur: 'Dis où est le logement et ce qu’il y a à pied autour.' }
   if (r.couchages.length < 5) return { ok: false, erreur: 'Décris les pièces et les lits.' }
   if (r.arrivee.length < 5) return { ok: false, erreur: 'Dis comment tes voyageurs entrent.' }
-  if (r.voyageurs.length < 5) return { ok: false, erreur: 'Dis qui vient chez toi et ce qu’ils aiment.' }
+  if (r.voyageurs.length < 5) return { ok: false, erreur: creation ? 'Dis qui tu aimerais accueillir.' : 'Dis qui vient chez toi et ce qu’ils aiment.' }
   for (const { id, label } of EQUIPEMENTS) {
     const v = eq[id]
     if (v !== 'affiche' && v !== 'oublie' && v !== 'non') return { ok: false, erreur: `Réponds pour l’équipement « ${label} ».` }
-    r.equipements[id] = v
+    r.equipements[id] = creation && v === 'affiche' ? 'oublie' : v
   }
   return { ok: true, r }
 }
@@ -114,7 +125,10 @@ export interface Brouillon {
   /** 5 titres, le premier est celui conseillé */
   titres: string[]
   description: string
-  anglais: { titre: string; texte: string }
+  /** Pourquoi ce choix : une ou deux phrases chacune */
+  pourquoi: { titre: string; description: string; couverture: string }
+  /** Règles à corriger pour la politique Airbnb du 20/11/2026 ; vide si rien à changer */
+  regles: Array<{ avant: string; apres: string }>
   /** Nouvel ordre ; `n` = place actuelle dans l'annonce (à partir de 1), chaque photo une seule fois */
   photos: PhotoBrouillon[]
   aRefaire: string[]
@@ -127,10 +141,11 @@ const liste = (v: unknown, n: number, max: number) => (Array.isArray(v) ? v : []
 /** Remet le brouillon en forme et liste ce qui bloque l'envoi. null : pas encore de brouillon. */
 export function lireBrouillon(brut: unknown, nbPhotos: number): { b: Brouillon; erreurs: string[] } | null {
   if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return null
-  const x = obj(brut), en = obj(x.anglais)
+  const x = obj(brut), pq = obj(x.pourquoi)
   const b: Brouillon = {
     titres: liste(x.titres, 5, 120), description: txt(x.description, 3000),
-    anglais: { titre: txt(en.titre, 120), texte: txt(en.texte, 3000) },
+    pourquoi: { titre: txt(pq.titre, 300), description: txt(pq.description, 300), couverture: txt(pq.couverture, 300) },
+    regles: (Array.isArray(x.regles) ? x.regles : []).map(obj).map(e => ({ avant: txt(e.avant, 300), apres: txt(e.apres, 300) })).filter(e => e.avant && e.apres).slice(0, 10),
     photos: (Array.isArray(x.photos) ? x.photos : []).map(obj).map(p => ({ n: Number(p.n), legende: txt(p.legende, 200), piece: txt(p.piece, 60) })),
     aRefaire: liste(x.aRefaire, 12, 300),
     essentiel: (Array.isArray(x.essentiel) ? x.essentiel : []).map(obj).map(e => ({ titre: txt(e.titre, 60), texte: txt(e.texte, 200) })).filter(e => e.titre && e.texte).slice(0, 3),
@@ -138,9 +153,9 @@ export function lireBrouillon(brut: unknown, nbPhotos: number): { b: Brouillon; 
   }
   const erreurs: string[] = []
   if (b.titres.length < 5) erreurs.push(`Il faut 5 titres, il y en a ${b.titres.length}.`)
-  for (const t of [...b.titres, b.anglais.titre]) if ([...t].length > TITRE_MAX) erreurs.push(`Titre trop long (${[...t].length} sur ${TITRE_MAX}) : « ${t} »`)
+  for (const t of b.titres) if ([...t].length > TITRE_MAX) erreurs.push(`Titre trop long (${[...t].length} sur ${TITRE_MAX}) : « ${t} »`)
   if (b.description.length < 400) erreurs.push('La description fait moins de 400 caractères.')
-  if (!b.anglais.titre || !b.anglais.texte) erreurs.push('La version anglaise est incomplète.')
+  if (!b.pourquoi.titre || !b.pourquoi.description || !b.pourquoi.couverture) erreurs.push('Il manque la raison du titre, de la description ou de la couverture.')
   const vus = new Set(b.photos.map(p => p.n))
   if (b.photos.length !== nbPhotos || vus.size !== nbPhotos || b.photos.some(p => !Number.isInteger(p.n) || p.n < 1 || p.n > nbPhotos)) erreurs.push('Chaque photo doit apparaître une seule fois dans le nouvel ordre.')
   if (b.photos.some(p => !p.legende || !p.piece)) erreurs.push('Il manque une légende ou une pièce à une photo.')
@@ -151,7 +166,7 @@ export function lireBrouillon(brut: unknown, nbPhotos: number): { b: Brouillon; 
 
 // ─── Notes ────────────────────────────────────────────────────────────
 
-export const CHANGEMENTS = ['titre', 'description', 'photos', 'legendes', 'equipements', 'anglais'] as const
+export const CHANGEMENTS = ['titre', 'description', 'photos', 'legendes', 'equipements', 'regles'] as const
 export type Changement = typeof CHANGEMENTS[number]
 
 const libelles = (r: Reponses, etats: EtatEquipement[]) => EQUIPEMENTS.filter(e => etats.includes(r.equipements[e.id])).map(e => e.label)

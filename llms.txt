@@ -79,7 +79,8 @@ Jason Marinho est un expert en location courte durée (LCD) basé en France. Il 
 ## Simulateurs gratuits
 
 - [Analyse d'annonce Airbnb](https://guidhote.fr/services/analyse-annonce-airbnb) : note sur 100 et améliorations classées par priorité à partir du lien d'une annonce Airbnb, par règles, sans compte.
-- [Refonte d'annonce Airbnb](https://guidhote.fr/services/refonte-annonce-airbnb) : Jason Marinho refait une annonce Airbnb (titre, description, ordre des photos, légendes, équipements, anglais) et peut la mettre en ligne, invité comme co-hôte. Un seul paiement, 29,98 € pour les 10 premiers puis 49,98 €.
+- [Refonte d'annonce Airbnb](https://guidhote.fr/services/refonte-annonce-airbnb) : Jason Marinho refait une annonce Airbnb (titre, description, ordre des photos, légendes, équipements, règles de la maison) et la met en ligne à la place du client, invité comme co-hôte. Un seul paiement, 29,98 € pour les 10 premiers puis 49,98 €.
+- [Création d'annonce Airbnb](https://guidhote.fr/services/creation-annonce-airbnb) : pour un hôte qui débute, Jason Marinho crée l'annonce Airbnb (titre, description, photos, équipements, règles) et la met en ligne une fois validée. L'hôte ouvre l'annonce avec son compte, l'invite comme co-hôte. Même prix que la refonte.
 - [Simulateurs LCD](https://guidhote.fr/services/simulateurs) : 8 simulateurs gratuits pour la location courte durée.
 - [Estimateur de revenus](https://guidhote.fr/services/simulateurs/revenus-lcd) : revenu brut et net d'un logement dans plus de 80 villes en Europe, sans compte.
 - [Prix par nuit](https://guidhote.fr/services/simulateurs/prix-lcd) : prix conseillé selon la ville, le mois et la plateforme, sans compte.

@@ -241,8 +241,8 @@
       '.n-drop-wide>.n-mega::before{display:none}',
       /* Services (proposition A validée par Jason le 13/10/2026, « trop chargé ») :
          3 colonnes de 4 ou 5 liens essentiels, barre d'inscription en bas */
-      '.n-mega-svc3{display:flex;flex-direction:column;gap:0;width:min(820px,94vw);padding:22px 24px 0}',
-      '.n-svc3-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}',
+      '.n-mega-svc3{display:flex;flex-direction:column;gap:0;width:min(1080px,94vw);padding:22px 24px 0}',
+      '.n-svc3-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}',
       '.n-svc3-col{display:flex;flex-direction:column;gap:1px;min-width:0}',
       '.n-svc3-h{display:flex;align-items:center;gap:9px;font-family:\'Fraunces\',\'Fraunces Fallback\',serif;font-size:16px;font-weight:500;color:#fff;margin:0 0 3px}',
       '.n-svc3-h i{color:var(--y);font-size:17px}',
@@ -581,7 +581,7 @@
     + '</a>'
     + '<ul class="n-links">'
 
-      /* ── Services : 3 colonnes de liens essentiels (proposition A, 13/10/2026) ── */
+      /* ── Services : 4 colonnes de 5 liens (proposition A du 13/10/2026 ; colonne « Ton annonce Airbnb » le 29/12/2026, Jason : colonnes déséquilibrées) ── */
       + '<li class="n-drop n-drop-wide">'
         + '<button class="n-btn" aria-haspopup="true" aria-expanded="false">Services ' + CARET + '</button>'
         + '<div class="n-mega n-mega-svc3">'
@@ -597,10 +597,18 @@
               + '<a href="/services" class="n-svc3-all">Tous les services <i class="ph-bold ph-arrow-right"></i></a>'
             + '</div>'
             + '<div class="n-svc3-col">'
+              + '<div class="n-svc3-h"><i class="ph ph-sparkle"></i>Ton annonce Airbnb</div>'
+              + '<div class="n-svc3-cap">Notée, refaite ou créée</div>'
+              + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse gratuite</a>'
+              + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refaire mon annonce</a>'
+              + '<a href="/services/creation-annonce-airbnb"><i class="ph ph-plus-circle"></i>Créer mon annonce</a>'
+              + '<a href="/annuaires/photographes"><i class="ph ph-camera"></i>Trouver un photographe</a>'
+              + '<a href="/services/gmb"><i class="ph ph-map-pin"></i>Fiche Google</a>'
+              + '<a href="/blog/categorie/visibilite" class="n-svc3-all">Tous les conseils <i class="ph-bold ph-arrow-right"></i></a>'
+            + '</div>'
+            + '<div class="n-svc3-col">'
               + '<div class="n-svc3-h"><i class="ph ph-calculator"></i>Chiffrer & investir</div>'
               + '<div class="n-svc3-cap">Simulateurs gratuits</div>'
-              + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse d\'annonce Airbnb</a>'
-              + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refonte d\'annonce Airbnb</a>'
               + '<a href="/services/simulateurs/revenus-lcd"><i class="ph ph-trend-up"></i>Estimateur de revenus</a>'
               + '<a href="/services/simulateurs/prix-lcd"><i class="ph ph-tag"></i>Prix par nuit</a>'
               + '<a href="/services/simulateurs/rentabilite-location-courte-duree"><i class="ph ph-chart-line-up"></i>Rentabilité LCD</a>'
@@ -810,7 +818,7 @@
     + '<div class="mob-acc" id="acc-sv">'
       + accBtn('ph-squares-four', 'Services', 'Contrats, ménage, simulateurs, formations')
       + '<div class="mob-acc-body">'
-        /* Mêmes 3 groupes et mêmes liens que le menu ordinateur (proposition A, 13/10/2026) */
+        /* Mêmes 4 groupes et mêmes liens que le menu ordinateur (proposition A, 13/10/2026) */
         + '<span class="mob-stitle">Gérer ta location</span>'
         + '<a href="/services/contrats"><i class="ph ph-signature"></i>Contrats & paiements</a>'
         + '<a href="/services/planning-menage"><i class="ph ph-broom"></i>Planning ménage</a>'
@@ -818,9 +826,14 @@
         + '<a href="/services/calendrier"><i class="ph ph-calendar-check"></i>Calendrier & check-list</a>'
         + '<a href="/services/securite"><i class="ph ph-shield-check"></i>Vérifier un voyageur</a>'
         + '<a href="/services" class="mob-sublink">Tous les services <i class="ph-bold ph-arrow-right"></i></a>'
+        + '<span class="mob-stitle">Ton annonce Airbnb</span>'
+        + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse gratuite</a>'
+        + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refaire mon annonce</a>'
+        + '<a href="/services/creation-annonce-airbnb"><i class="ph ph-plus-circle"></i>Créer mon annonce</a>'
+        + '<a href="/annuaires/photographes"><i class="ph ph-camera"></i>Trouver un photographe</a>'
+        + '<a href="/services/gmb"><i class="ph ph-map-pin"></i>Fiche Google</a>'
+        + '<a href="/blog/categorie/visibilite" class="mob-sublink">Tous les conseils <i class="ph-bold ph-arrow-right"></i></a>'
         + '<span class="mob-stitle">Chiffrer & investir</span>'
-        + '<a href="/services/analyse-annonce-airbnb"><i class="ph ph-star"></i>Analyse d\'annonce Airbnb</a>'
-        + '<a href="/services/refonte-annonce-airbnb"><i class="ph ph-pencil-simple"></i>Refonte d\'annonce Airbnb</a>'
         + '<a href="/services/simulateurs/revenus-lcd"><i class="ph ph-trend-up"></i>Estimateur de revenus</a>'
         + '<a href="/services/simulateurs/prix-lcd"><i class="ph ph-tag"></i>Prix par nuit</a>'
         + '<a href="/services/simulateurs/rentabilite-location-courte-duree"><i class="ph ph-chart-line-up"></i>Rentabilité LCD</a>'
