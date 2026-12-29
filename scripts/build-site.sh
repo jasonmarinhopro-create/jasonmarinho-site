@@ -31,6 +31,8 @@ node scripts/inject-font-loading.mjs
 node scripts/build-phosphor-subset.mjs
 # Pied de page écrit dans chaque page (liens lisibles sans JavaScript, 09/11/2026)
 node scripts/build-footer.mjs --inject
+# Vidéos YouTube du programme sur les pages du site (29/12/2026, data/youtube/programme.json, champ « pages »)
+node scripts/inject-videos.mjs
 # Articles : sommaire et raccourcis dans la colonne de droite (28/12/2026)
 node scripts/inject-article-colonne.mjs
 # Mise en page commune (/mise-en-page.css) sur toutes les pages, y compris celles

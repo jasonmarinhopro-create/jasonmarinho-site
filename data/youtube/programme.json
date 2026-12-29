@@ -15,7 +15,29 @@
       "duree": "3 min",
       "ton": "enjoue",
       "date": "2026-12-23",
-      "youtube_id": "CK8tyLXlEFs"
+      "youtube_id": "CK8tyLXlEFs",
+      "pages": [
+        {
+          "page": "services/simulateurs/rentabilite-location-courte-duree/index.html",
+          "modele": "section",
+          "avant": "<section class=\"sec\" id=\"explication\">"
+        },
+        {
+          "page": "blog/airbnb-vs-booking-com-location-courte-duree/index.html",
+          "modele": "article",
+          "apres": "En pratique, Airbnb et Booking fonctionnent désormais"
+        }
+      ],
+      "site": {
+        "accroche": "100 € affichés, *43 € gardés*",
+        "resume": "Je suis l'argent d'un séjour Airbnb étape par étape : la commission, le ménage, l'impôt. Puis 4 façons d'en garder plus.",
+        "points": [
+          "Commission Airbnb : 18,6 % TVA comprise",
+          "Ménage et linge payés à chaque séjour",
+          "Impôt calculé sur ce que le voyageur a payé"
+        ],
+        "note": "Exemple : 2 nuits à 100 €, meublé non classé au micro-BIC, tranche d'impôt à 11 %. Hors crédit, charges et assurance."
+      }
     },
     {
       "slug": "taxe-de-sejour",
