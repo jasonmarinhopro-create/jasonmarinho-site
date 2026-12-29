@@ -218,3 +218,9 @@ Jason : « la page chiffres est cassée », « trouver un juste milieu et montre
 - Jours de Paris : bornes de lecture au vrai décalage (`debutJourParis`), l'ancien `+02:00` fixe décalait d'une heure l'hiver.
 
 - **Article Booking.com réécrit (29/12/2026)** : `optimiser-annonce-booking-com-2026-classement`, chiffres sans source retirés. Source première : https://www.booking.com/content/how_we_work.fr.html (critères : emplacement, prix, note, qualité des informations, conversion, taux de clics ; programmes Genius, offres, Partenaires Préférés, Visibility Booster ; aucune pondération fixe). Le délai de réponse, le taux d'acceptation et la politique d'annulation n'y figurent pas : ne pas les présenter comme des critères de classement. `partner.booking.com` refuse les lectures automatiques (ne pas contourner). La formation « Maîtriser Booking.com » reprend encore les anciennes affirmations : à réécrire.
+
+## Article Driing réécrit (29/12/2026)
+
+- `/blog/driing-plateforme-vacances-sans-commissions` (article le plus trouvé dans Google) : source désormais dans `scripts/articles/`, faits relevés sur driing.co : adhésion 49,98 € HT par an et par logement, pas de réservation instantanée, **Driing ne traite aucun paiement**, identité et propriété contrôlées avant publication. Titre orienté « prix, avis, fonctionnement », limites dites clairement.
+- 9 articles sur la réservation directe y mènent avec une ancre descriptive. Ne plus écrire que Driing « sécurise les paiements ».
+- Ne pas lancer `inject-blog-covers.mjs` seul : il remplace l'image de partage des 242 articles.
