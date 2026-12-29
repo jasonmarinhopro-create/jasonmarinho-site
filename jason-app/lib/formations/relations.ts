@@ -99,7 +99,7 @@ const RELATIONS: Record<string, FormationRelations> = {
   'maitriser-booking-com-algorithme-genius': {
     articles: [
       { label: 'Airbnb ou Booking : lequel choisir pour ton logement ?', slug: 'airbnb-vs-booking-com-location-courte-duree' },
-      { label: 'ChatGPT dans Booking : ce que ça change pour ton annonce', slug: 'chatgpt-booking-com-impact-hotes-lcd' },
+      { label: 'ChatGPT et Booking.com : où on en est en France', slug: 'chatgpt-booking-com-impact-hotes-lcd' },
     ],
     recommendedNext: [
       { slug: 'optimiser-annonce-airbnb', reason: 'Optimise aussi ton Airbnb' },

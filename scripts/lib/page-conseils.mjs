@@ -57,7 +57,7 @@ export const THEMES = [
       ['booking-com-hotes-location-courte-duree-guide', 'Booking.com : tout savoir avant de t’inscrire'],
       ['airbnb-vs-booking-com-location-courte-duree', 'Airbnb ou Booking.com : lequel choisir'],
       ['optimiser-annonce-booking-com-2026-classement', 'Améliorer ton annonce Booking.com'],
-      ['chatgpt-booking-com-impact-hotes-lcd', 'Booking.com dans ChatGPT : ce qui change'],
+      ['chatgpt-booking-com-impact-hotes-lcd', 'ChatGPT et Booking.com : où on en est'],
     ] },
   { id: 'google', icone: 'map-pin', court: 'Google et réseaux', titre: 'Google et réseaux,', em: 'être trouvé ailleurs',
     conseil: 'Commence par une seule chose et tiens-la dans la durée : une fiche Google complète, ou un réseau que tu aimes vraiment.', mots: /google|gmb|instagram|seo|blog|email|parrainage|tiktok|facebook/,
