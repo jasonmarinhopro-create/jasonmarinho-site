@@ -59,7 +59,7 @@ En location directe, tu gères toi-même le paiement. Pas de virement de platefo
 
 **Virement bancaire**, simple, sans frais, mais irréversible. Conseillé pour les voyageurs que tu connais ou qui ont déjà séjourné chez toi. Moins adapté pour les nouveaux voyageurs inconnus.
 
-**Stripe**, solution de paiement en ligne professionnelle. Tu crées un lien de paiement, le voyageur paie par carte, les fonds arrivent sur ton compte sous 2 à 7 jours. Frais : environ 1,4 % + 0,25 € par transaction (cartes européennes).
+**Stripe**, solution de paiement en ligne professionnelle. Tu crées un lien de paiement, le voyageur paie par carte, les fonds arrivent sur ton compte sous 2 à 7 jours. Frais : 1,5 % + 0,25 € par transaction avec une carte européenne standard.
 
 **PayPal**, connu des voyageurs, mais des frais plus élevés (environ 3 %) et une protection vendeur parfois insuffisante pour les locations.
 

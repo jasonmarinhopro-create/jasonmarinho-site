@@ -47,6 +47,8 @@ Modèle à suivre : `data/youtube/videos/100-euros-airbnb.json` et son
 - `titre` : 70 caractères au plus, la question du spectateur. Il complète la miniature,
   il ne la répète pas.
 - `ton` : `enjoue` pour toutes les vidéos longues, argent et règles compris (Jason, 22/12/2026).
+- `musique` : `comptoir`, `terrasse`, `horizon` ou `minuit` (posées, sous la voix), jamais celle de la
+  vidéo précédente.
 - `publication` : la date du programme à 18 h, heure de Paris, en ISO avec `Z`
   (17:00Z en hiver, 16:00Z en été).
 - `miniature` : une scène qui raconte, jamais un mot abstrait seul (« TAXE », refusé par Jason

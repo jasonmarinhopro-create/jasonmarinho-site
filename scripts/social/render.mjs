@@ -12,24 +12,30 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { SIZES, normalizeSlides, slideHtml, sceneDuration, storyHtml, storyFrameHtml, assertNoBlank } from './templates.mjs'
+import { ANCIENNES_MUSIQUES } from './spec.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const FPS = 30
 const MUSIQUE = path.join(ROOT, 'data/social/musique')
 
 /**
- * Musique du Reel (19/11/2026, demande de Jason) : pistes originales composées
- * pour la marque (scripts/social/musique-source/synth.py), donc sans licence
- * ni signalement de droits par Meta. `musique` dans le fichier : un nom
- * (« lumiere », « matin », « elan », « calme ») ou false ; sinon une piste
- * choisie d'après le slug (toujours la même pour un même post).
+ * Musique du Reel : huit compositions originales de la marque, jouées par de
+ * vrais instruments (scripts/social/musique-source/compositions.py), donc sans
+ * licence à citer ni signalement de droits. Chacune son tour (29/12/2026,
+ * Jason : « toujours répétitif ») : la moins récemment utilisée, d'après
+ * `utilisees` ({ nom: date }, data/social/musiques-utilisees.json). `musique`
+ * dans le fichier : un nom, respecté sauf s'il a servi au Reel précédent, ou false.
  */
-export function musiqueDuReel(spec, pistes = fs.existsSync(MUSIQUE) ? fs.readdirSync(MUSIQUE).filter(f => f.endsWith('.m4a')).sort() : []) {
+export function musiqueDuReel(spec, pistes = fs.existsSync(MUSIQUE) ? fs.readdirSync(MUSIQUE).filter(f => f.endsWith('.m4a')).sort() : [], utilisees = {}) {
   if (spec.musique === false || !pistes.length) return null
-  if (typeof spec.musique === 'string' && pistes.includes(`${spec.musique}.m4a`)) return path.join(MUSIQUE, `${spec.musique}.m4a`)
+  const noms = pistes.map(f => f.replace(/\.m4a$/, '')), quand = n => utilisees[n] ?? ''
+  const derniere = Object.keys(utilisees).sort((a, b) => quand(b).localeCompare(quand(a)))[0]
+  const voulue = ANCIENNES_MUSIQUES[spec.musique] ?? spec.musique
+  if (noms.includes(voulue) && voulue !== derniere) return path.join(MUSIQUE, `${voulue}.m4a`)
   let h = 0
   for (const c of String(spec.slug ?? '')) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return path.join(MUSIQUE, pistes[h % pistes.length])
+  const plusAncien = noms.map(quand).sort()[0], choix = noms.filter(n => quand(n) === plusAncien)
+  return path.join(MUSIQUE, `${choix[h % choix.length]}.m4a`)
 }
 const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.html': 'text/html; charset=utf-8' }
 
@@ -125,7 +131,7 @@ export async function renderFeed(spec, outDir) {
 }
 
 /** Reel : scènes animées (texte qui apparaît, barres de progression, lent zoom de la photo). */
-export async function renderReel(spec, outDir) {
+export async function renderReel(spec, outDir, utilisees = {}) {
   const slides = normalizeSlides(spec)
   const size = SIZES.reel
   const frames = fs.mkdtempSync(path.join(outDir, 'frames-'))
@@ -162,7 +168,7 @@ export async function renderReel(spec, outDir) {
   const ffmpeg = process.env.FFMPEG || 'ffmpeg'
   const mp4 = path.join(outDir, 'reel.mp4')
   const sec = n / FPS
-  const piste = musiqueDuReel(spec)
+  const piste = musiqueDuReel(spec, undefined, utilisees)
   // Piste en boucle si le Reel est plus long, fondu à l'entrée et à la fin ; sans piste : son muet
   const audio = piste
     ? ['-stream_loop', '-1', '-i', piste, '-af', `afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, sec - 1.5).toFixed(2)}:d=1.5`, '-t', sec.toFixed(2)]

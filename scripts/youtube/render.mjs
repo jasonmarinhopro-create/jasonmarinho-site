@@ -11,6 +11,7 @@ import { execFileSync, spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { pageVideo, chapitres, srt } from './templates.mjs'
+import { MUSIQUES, ANCIENNES_MUSIQUES } from '../social/spec.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const FPS = 30
@@ -74,7 +75,9 @@ try {
       ff.stdin.end(); await fini; await nv.close(); return out
     }))
     fs.writeFileSync(path.join(dossier, 'liste.txt'), parts.map(f => `file '${path.resolve(f)}'`).join('\n'))
-    const piste = path.join(ROOT, 'data/social/musique', `${v.musique ?? 'calme'}.m4a`), d = temps.duree
+    // Sous la voix : un morceau posé, différent d'une vidéo à l'autre
+    const DOUCES = ['comptoir', 'terrasse', 'horizon', 'minuit'], nom = ANCIENNES_MUSIQUES[v.musique] ?? v.musique
+    const piste = path.join(ROOT, 'data/social/musique', `${MUSIQUES.includes(nom) ? nom : DOUCES[[...v.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % 4]}.m4a`), d = temps.duree
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dossier, 'liste.txt'), '-i', path.join(dossier, 'voix.wav'), '-stream_loop', '-1', '-i', piste,
       '-filter_complex', `[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit[vx][cle];[2:a]aresample=48000,volume=0.16,afade=t=in:d=1.5,afade=t=out:st=${(d - 3).toFixed(2)}:d=3[mu];[mu][cle]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=500[bas];[vx][bas]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]`,
       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-t', d.toFixed(2), '-movflags', '+faststart', path.join(dossier, `${v.slug}.mp4`)])

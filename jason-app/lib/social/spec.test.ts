@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { checkSpec, checkStories, captions, nextSlot, storySlot } from '../../../scripts/social/spec.mjs'
+import { existsSync } from 'node:fs'
+import { MUSIQUES, checkSpec, checkStories, captions, nextSlot, storySlot } from '../../../scripts/social/spec.mjs'
 
 const ok = {
   slug: 'taxe-de-sejour-3-erreurs',
@@ -82,12 +83,20 @@ describe('musique des Reels (19/11/2026)', () => {
     expect(checkSpec({ ...ok, format: 'reel', musique: false })).toEqual([])
     expect(checkSpec({ ...ok, format: 'reel', musique: 'rock' }).some(e => e.startsWith('musique'))).toBe(true)
   })
-  it('choix stable d’après le slug, ou imposé', async () => {
+  it('chacune son tour, nom imposé sauf s’il vient de servir', async () => {
     const { musiqueDuReel } = await import('../../../scripts/social/render.mjs')
-    const pistes = ['calme.m4a', 'elan.m4a', 'lumiere.m4a', 'matin.m4a']
-    expect(musiqueDuReel({ slug: 'a' }, pistes)).toBe(musiqueDuReel({ slug: 'a' }, pistes))
-    expect(musiqueDuReel({ slug: 'a', musique: 'matin' }, pistes)).toMatch(/matin\.m4a$/)
+    const pistes = MUSIQUES.map(m => `${m}.m4a`), util: Record<string, string> = {}, ordre: string[] = []
+    for (let i = 0; i < 16; i++) {
+      const n = /([a-z]+)\.m4a$/.exec(musiqueDuReel({ slug: `reel-${i}` }, pistes, util)!)![1]
+      util[n] = new Date(Date.UTC(2027, 0, i + 1)).toISOString(); ordre.push(n)
+    }
+    expect(new Set(ordre.slice(0, 8)).size).toBe(8)
+    expect(new Set(ordre.slice(8)).size).toBe(8)
+    expect(musiqueDuReel({ slug: 'a', musique: 'groove' }, pistes)).toMatch(/groove\.m4a$/)
+    expect(musiqueDuReel({ slug: 'a', musique: 'elan' }, pistes)).toMatch(/soleil\.m4a$/)
+    expect(musiqueDuReel({ slug: 'a', musique: 'groove' }, pistes, { groove: '2027-01-02', soleil: '2027-01-01' })).not.toMatch(/groove/)
     expect(musiqueDuReel({ slug: 'a', musique: false }, pistes)).toBeNull()
     expect(musiqueDuReel({ slug: 'a' }, [])).toBeNull()
   })
+  it('chaque morceau annoncé existe', () => { for (const m of MUSIQUES) expect(existsSync(`../data/social/musique/${m}.m4a`), m).toBe(true) })
 })
