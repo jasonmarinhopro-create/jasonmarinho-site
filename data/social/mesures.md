@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-29 10:49 UTC.
+Mis à jour le 2026-12-29 17:29 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -50,6 +50,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-29 (récent) | guide | 100-euros-airbnb | ? | 0 | 0 | ? | ? | ? | 2 | Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? |
 | 2026-12-28 (récent) | carrousel | annonce-2027-5-retouches | ? | 0 | 1 | ? | ? | ? | 1 | Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 1 | ? | ? | ? | 1 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
@@ -74,7 +75,6 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-20 | carrousel | superhost-4-criteres | ? | 0 | 0 | ? | ? | ? | 1 | Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il |
 | 2026-11-18 | reel | annecy-hiver-lac-ski | ? | 0 | 0 | ? | ? | ? | 2 | Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare mai |
 | 2026-11-16 | photo | livret-accueil-questions | ? | 0 | 0 | ? | ? | ? | 3 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
-| 2026-11-15 | reel | photographe-etre-trouve-par-ville | ? | 0 | 0 | ? | ? | ? | 3 | Les hôtes ne cherchent pas un annuaire. Ils tapent « photographe Airbnb » et le  |
 ## Threads
 
 Posts de plus de 7 jours, en moyenne :
@@ -128,11 +128,11 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-28 | depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 130
-- facebook · autres liens (bio, liens suivis) : 97
-- instagram · messages privés : 83
-- facebook · groupes : 39
-- facebook · posts : 37
+- instagram · autres liens (bio, liens suivis) : 124
+- facebook · autres liens (bio, liens suivis) : 100
+- instagram · messages privés : 84
+- facebook · groupes : 40
+- facebook · posts : 39
 - facebook · messages privés : 4
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
