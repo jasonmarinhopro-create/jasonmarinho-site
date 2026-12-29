@@ -236,7 +236,8 @@ function generateArticleHTML(art) {
   if (!cat) throw new Error(`Catégorie inconnue : ${art.categorySlug}`)
 
   const url = `https://guidhote.fr/blog/${art.slug}`
-  const dateDisplay = frenchDate(art.date)
+  // `modified` (AAAA-MM-JJ) : article réécrit, la page montre la date de mise à jour
+  const dateDisplay = art.modified ? `Mis à jour en ${frenchDate(art.modified).toLowerCase()}` : frenchDate(art.date)
   const jsonLd = JSON.stringify([
     {
       '@context': 'https://schema.org',

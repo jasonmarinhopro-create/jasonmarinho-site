@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Réglementation",
+        "item": "https://guidhote.fr/blog/categorie/reglementation"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "Bail mobilité vs location courte durée : les vraies différences pour un hôte",
         "item": "https://guidhote.fr/blog/bail-mobilite-vs-courte-duree-differences"
       }
@@ -216,62 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Qu'est-ce que le bail mobilité exactement ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le bail mobilité, créé par la loi ELAN en 2018, est un contrat de location meublée de 1 à 10 mois maximum, non renouvelable. Il est destiné à un public précis : étudiants, stagiaires, apprentis, personnes en mission temporaire ou en formation pro. Le locataire doit fournir un justificatif (carte étudiante, contrat de stage, mission). Aucun dépôt de garantie n'est autorisé."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Peut-on publier un bail mobilité sur Airbnb ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. Airbnb impose un minimum de 28 nuits sur certaines durées, mais le contrat de bail mobilité reste juridiquement distinct. Pour louer en bail mobilité, l'hôte publie plutôt sur LeBonCoin, Studapart ou ImmoJeune. Les profils de voyageurs sont identifiés et justifiés, avec un cadre contractuel différent qui exclut la diffusion sur les plateformes touristiques classiques."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelles différences fiscales entre bail mobilité et LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le bail mobilité génère des revenus fonciers ou BIC selon le profil (LMNP/LMP), sans TVA possible. La LCD pure relève obligatoirement du BIC avec un potentiel assujettissement à la TVA. Le bail mobilité n'a pas de plafond annuel, contrairement à la LCD limitée à 120 jours pour une résidence principale, ce qui change l'optimisation fiscale globale."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quel risque de locataire indélogeable en bail mobilité ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le risque est nul en bail mobilité : la durée est fixée à l'avance, sans possibilité de reconduction tacite. À l'inverse, la LCD comporte un risque faible mais non-nul si un voyageur reste au-delà de la durée prévue. C'est l'un des principaux avantages du bail mobilité pour les hôtes inquiets de squats ou de dérives juridiques."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quand choisir le bail mobilité plutôt que la LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le bail mobilité convient mieux dans plusieurs cas : logement en ville étudiante loué 9-10 mois pour un revenu stable avec moins de turnover, studio en quartier business loué 3-6 mois en mission pro, résidence principale louée pendant les voyages personnels (1-3 mois), ou logement en zone tendue avec restrictions LCD permettant de contourner le plafond des 120 jours."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Peut-on alterner LCD et bail mobilité dans l'année ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui, beaucoup d'hôtes en 2026 alternent les deux modèles. Stratégie type pour un studio en ville touristique : LCD de mai à septembre en haute saison (90-120 euros/nuit), bail mobilité de 7 mois d'octobre à avril (700-900 euros/mois). Le revenu net annuel peut être 20 à 30 % supérieur à la LCD pure dans les zones à forte saisonnalité, malgré un travail de transition supplémentaire."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -283,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Réglementation</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/reglementation">Réglementation</a></div><!-- FIL:END -->
     <h1 class="art-title">Bail mobilité vs location courte durée : les vraies différences pour un hôte</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 6 min de lecture</span>
@@ -364,10 +311,24 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <section class="related-sec">
   <div class="related-in">
     <div class="lbl rv">Continuer la lecture</div>
-    <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(20px,2.2vw,24px);font-weight:400;color:var(--td);margin-bottom:0;letter-spacing:-.2px">Articles similaires</h2>
+    <h2 class="sim-h">À lire <em>ensuite</em></h2>
     <div class="rel-grid">
-      <a href="/blog/reglementation-lcd-france-2026" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Réglementation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Réglementation LCD 2026</p></div></a><a href="/blog/declarer-activite-location-courte-duree-france-demarches" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Réglementation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Déclarer son activité LCD</p></div></a><a href="/blog/lmnp-vs-lmp-changement-2026-impact" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Fiscalité</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">LMNP ou LMP en 2026</p></div></a>
+      <a href="/blog/reglementation-lcd-france-2026" class="rel-card"><img src="/img/blog/reglementation-lcd-france-2026-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Réglementation</small><b>Réglementation LCD France 2026 : tout ce qui change pour les hôtes</b></span></a><a href="/blog/declarer-activite-location-courte-duree-france-demarches" class="rel-card"><img src="/img/blog/declarer-activite-location-courte-duree-france-demarches-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Réglementation</small><b>Déclarer son activité LCD en France : les démarches administratives à connaître</b></span></a><a href="/blog/lmnp-vs-lmp-changement-2026-impact" class="rel-card"><img src="/img/blog/lmnp-vs-lmp-changement-2026-impact-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Fiscalité</small><b>LMNP ou LMP en 2026 : ce qui change pour les hôtes Airbnb français</b></span></a>
     </div>
+<!-- SUITE:START --><style>.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}
+.related-sec h2.sim-h{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;color:var(--td,#0F1A0D);margin:0;letter-spacing:-.3px}.sim-h em{color:var(--g,#004C3F)}
+.rel-grid .rel-card{position:relative;aspect-ratio:4/3;border:0;border-radius:18px;background:#0B3A30;color:#fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55)}
+.rel-card img{display:block;width:100%;height:100%;object-fit:cover}.rel-card img{position:absolute;inset:0;transition:transform .35s}.rel-card:hover img{transform:scale(1.04)}
+.rel-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,14,.05) 15%,rgba(0,20,14,.5) 55%,rgba(0,20,14,.9))}
+.rel-card .rc-t{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}.rc-t small{display:block;font-size:14px;color:rgba(255,255,255,.9);margin-bottom:4px}.rc-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:19px;font-weight:600;line-height:1.28}
+.rc-f{position:absolute;z-index:1;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fff;color:#003329;display:flex;align-items:center;justify-content:center;font-size:16px}
+.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.sv{display:block;padding:4px 0;text-decoration:none;color:var(--td,#0F1A0D)}.sv small{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--g,#004C3F);margin-bottom:4px}.sv b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;line-height:1.4}.sv:hover b{text-decoration:underline;text-underline-offset:3px}
+.sv.v{text-align:right}.sv.v small{justify-content:flex-end}
+.sj{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;background:#003329;border-radius:18px;padding:22px 26px;text-decoration:none;color:#fff}.sj:hover,.rel-grid .rel-card:hover{box-shadow:0 16px 32px -18px rgba(0,51,41,.55)}
+.sj small{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:2px}.sj b{display:block;font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(20px,2vw,25px);line-height:1.25}.sj .b{flex:none;display:inline-flex;align-items:center;gap:8px;background:#FFD56B;color:#003329;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600}
+@media(max-width:760px){.rel-grid{gap:10px}.rel-grid .rel-card{aspect-ratio:auto;display:grid;grid-template-columns:104px minmax(0,1fr);min-height:104px;background:#fff;color:var(--td,#0F1A0D);border:1px solid var(--bd,#E3E8E0);border-radius:16px;box-shadow:none}.rel-card:after,.rc-f{display:none}.rel-card img{width:104px}.rel-card .rc-t{position:static;grid-column:2;align-self:center;padding:12px 14px}.rc-t small{font-size:13.5px;color:var(--g,#004C3F);margin-bottom:2px}.rc-t b{font-size:16px;font-weight:500;line-height:1.35;-webkit-line-clamp:3}
+.art-suite{gap:0 20px;margin-top:24px}.sv b{font-size:15px;-webkit-line-clamp:3}.sj{flex-direction:column;align-items:flex-start;margin-top:24px;padding:22px}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a class="sv" href="/blog/assurance-lcd-5-garanties-indispensables-2026"><small><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Précédent</small><b>Assurance LCD : les 5 garanties indispensables en 2026 (et celles inutiles)</b></a><a class="sv v" href="/blog/droits-voisins-lcd-copropriete-litiges"><small>Suivant <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></small><b>Droits des voisins en LCD : éviter et gérer les litiges en copropriété</b></a><a class="sj" href="/blog/categorie/reglementation"><span class="x"><small>18 articles</small><b>Tous mes conseils pour louer en règle</b></span><span class="b">Voir les articles <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></a></div><!-- SUITE:END -->
   </div>
 </section>
 

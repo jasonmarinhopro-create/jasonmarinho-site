@@ -51,7 +51,7 @@ export default {
       h2: '4. Dresser chaque pièce pour le voyageur, pas pour toi',
       content: [
         { type: 'p', text: "La chambre, c'est le lit : literie tendue, oreillers rebondis (tape dessus pour les gonfler), plaid plié en diagonale au pied du lit, taies alignées. Un seul livre, une carafe, un verre. Les tables de nuit vides sauf une lampe allumée. Pas de vêtements, pas de chaussures, pas de valise. Le photographe doit pouvoir cadrer le lit sans retoucher un pli." },
-        { type: 'p', text: "Le salon se joue sur les proportions : canapé replacé droit, coussins rangés et redressés, plaid plié sur un bras, table basse avec 2 ou 3 objets. La cuisine : plan de travail nu sauf cafetière et bol de fruits, hotte brillante, torchon propre. La salle de bain : serviettes blanches pliées style hôtel, un flacon neutre, aucun produit personnel. C'est la logique du dressing voyageur qu'on détaille dans <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">mon guide sur les 7 critères du Computer Vision Airbnb pour la photo de couverture</a> : chaque pièce raconte une scène de vie neutre, sans fouillis." },
+        { type: 'p', text: "Le salon se joue sur les proportions : canapé replacé droit, coussins rangés et redressés, plaid plié sur un bras, table basse avec 2 ou 3 objets. La cuisine : plan de travail nu sauf cafetière et bol de fruits, hotte brillante, torchon propre. La salle de bain : serviettes blanches pliées style hôtel, un flacon neutre, aucun produit personnel. C'est la logique du dressing voyageur qu'on détaille dans <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">mon guide pour choisir la photo de couverture Airbnb</a> : chaque pièce raconte une scène de vie neutre, sans fouillis." },
         { type: 'ul', items: [
           'Lit : literie tendue, 4 oreillers minimum rebondis, 1 plaid plié, 0 pyjama ni livre personnel',
           'Salon : coussins alignés, plaid plié, table basse à 3 objets maximum, câbles cachés',
@@ -101,7 +101,7 @@ export default {
 
   related: [
     { slug: 'photographe-airbnb-tarifs-comment-choisir', categoryLabel: 'Visibilité', label: 'Photographe Airbnb : combien ça coûte et comment bien le choisir en 2026' },
-    { slug: 'photo-couverture-airbnb-7-criteres-algo-computer-vision', categoryLabel: 'Visibilité', label: "Photo de couverture Airbnb : les 7 critères de l'algo Computer Vision en 2026" },
+    { slug: 'photo-couverture-airbnb-7-criteres-algo-computer-vision', categoryLabel: 'Visibilité', label: "Photo de couverture Airbnb : 7 critères pour bien la choisir" },
     { slug: 'eclairage-lcd-7-regles-confort-photos-avis', categoryLabel: 'Visibilité', label: 'Éclairage en LCD : 7 règles pour transformer ton logement, tes photos et tes avis' },
   ],
 }

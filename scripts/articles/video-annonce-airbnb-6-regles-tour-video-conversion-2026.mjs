@@ -19,7 +19,7 @@ export default {
       h2: '1. Comprends pourquoi la vidéo d\'annonce est devenue un vrai signal en 2026',
       content: [
         { type: 'p', text: 'La vidéo d\'annonce sur Airbnb n\'est plus un bonus décoratif : c\'est un des signaux que l\'algorithme croise avec ta note, ton taux de réponse et ton taux d\'annulation pour décider de te faire remonter. Une annonce avec vidéo indique à la plateforme que l\'hôte investit dans sa fiche, et rassure le voyageur qui hésite entre plusieurs logements similaires. La vidéo devient l\'élément qui fait basculer une pré-sélection en réservation, surtout sur les recherches longues où le voyageur compare plusieurs annonces à la fois.' },
-        { type: 'p', text: 'Côté voyageur, la vidéo répond à une question que les photos ne couvrent jamais complètement : à quoi ressemble vraiment la circulation entre les pièces, la vue depuis la fenêtre, l\'espace réel du salon quand on marche dedans. Un voyageur qui a regardé la vidéo arrive avec moins d\'attentes floues, ce qui se traduit ensuite en avis plus généreux et en litiges post-séjour plus rares. Si tu veux aussi comprendre comment tes photos sont analysées par l\'IA en parallèle, relis le guide sur les <a href="/blog/photos-airbnb-computer-vision-ia-optimiser" style="color:var(--g);font-weight:500">critères de Computer Vision d\'Airbnb sur les images d\'annonce</a>.' },
+        { type: 'p', text: 'Côté voyageur, la vidéo répond à une question que les photos ne couvrent jamais complètement : à quoi ressemble vraiment la circulation entre les pièces, la vue depuis la fenêtre, l\'espace réel du salon quand on marche dedans. Un voyageur qui a regardé la vidéo arrive avec moins d\'attentes floues, ce qui se traduit ensuite en avis plus généreux et en litiges post-séjour plus rares. Si tu veux aussi comprendre ce que l\'IA d\'Airbnb fait de tes photos, relis le guide sur les <a href="/blog/photos-airbnb-computer-vision-ia-optimiser" style="color:var(--g);font-weight:500">règles d\'Airbnb sur les photos et l\'IA</a>.' },
         { type: 'ul', items: [
           'Signal fort pris en compte par l\'algorithme de classement',
           'Temps passé sur la fiche multiplié par deux à trois',
@@ -110,7 +110,7 @@ export default {
   ],
 
   related: [
-    { slug: 'photos-airbnb-computer-vision-ia-optimiser', label: 'Photos Airbnb et Computer Vision : comment l\'IA juge tes images', categoryLabel: 'Visibilité' },
+    { slug: 'photos-airbnb-computer-vision-ia-optimiser', label: 'IA et photos Airbnb : permis ou interdit', categoryLabel: 'Visibilité' },
     { slug: 'photographier-logement-location-courte-duree-smartphone', label: 'Photographier son logement LCD au smartphone sans matériel pro', categoryLabel: 'Visibilité' },
     { slug: 'instagram-reels-tiktok-lcd-attirer-voyageurs', label: 'Instagram Reels & TikTok pour LCD : 6 formats vidéo qui convertissent', categoryLabel: 'Visibilité' },
   ],
