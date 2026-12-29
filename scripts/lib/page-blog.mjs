@@ -34,7 +34,7 @@ const DEPART = [
 ]
 
 // Un bloc par sujet : [catégorie, icône, titre, phrase, articles choisis]
-export const SUJETS = [
+const SUJETS = [
   ['visibilite', 'eye', 'Ton annonce', 'Titre, photos, description, avis.', [
     ['titre-annonce-airbnb-optimiser-clics-visibilite', 'Écrire un titre qui donne envie de cliquer'],
     ['photo-couverture-airbnb-7-criteres-algo-computer-vision', 'Choisir ta photo de couverture'],
