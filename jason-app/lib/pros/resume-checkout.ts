@@ -108,7 +108,7 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
       success_url: `${back}${preview ? '&' : ''}paid=1`,
       cancel_url: `${back}${preview ? '&' : ''}canceled=1`,
       locale: 'fr',
-      ...(coupon ? { discounts: [{ coupon }] } : {}),
+      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata,
       subscription_data: { metadata },
     }, { idempotencyKey: `paiement-pro-${fiche.id}-${priceId}${coupon ? '-' + coupon : ''}-${Math.floor(Date.now() / 60_000)}` })

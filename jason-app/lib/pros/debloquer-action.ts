@@ -56,7 +56,7 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
       success_url: `${APP_URL}${m.espace}/demandes?debloque=1`,
       cancel_url: `${APP_URL}${m.espace}/demandes`,
       locale: 'fr',
-      ...(coupon ? { discounts: [{ coupon }] } : {}),
+      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
       metadata,
       subscription_data: { metadata },
     }, { idempotencyKey: `paiement-pro-${fiche.id as string}-${priceId}${coupon ? '-' + coupon : ''}-${Math.floor(Date.now() / 60_000)}` })

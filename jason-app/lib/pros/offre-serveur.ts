@@ -216,6 +216,7 @@ export async function creerFicheAvecOffre(o: {
       success_url: `https://app.guidhote.fr${m.espace}?paid=1`,
       cancel_url: `https://app.guidhote.fr${m.espace}?canceled=1`,
       locale: 'fr',
+      allow_promotion_codes: true,
       metadata: meta,
       subscription_data: { metadata: meta },
     })
