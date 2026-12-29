@@ -9,8 +9,8 @@ import { sendEmail } from '@/lib/email/send'
 import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
-import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
-import { changerSuivi, ETAPES_CLIENT, lireParrainage, lireSuivi, type Changement, type Suivi } from './suivi'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail } from './emails'
+import { changerSuivi, ETAPES_CLIENT, lireParrainage, lireSuivi, lireTelephone, peutRelancer, prochaineAction, type Changement, type Suivi } from './suivi'
 import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
 
 const log = logger('refonte')
@@ -58,11 +58,13 @@ export async function offreActuelle(): Promise<{ ouvert: boolean } & ReturnType<
   return { ouvert: reg.data?.ouvert === true, ...offre(nb.count) }
 }
 
-export async function creerCommande(x: { creation?: boolean; lien: string; prenom: string; email: string; accord: boolean; prix: number; source: string }): Promise<{ url: string } | { error: string; prix?: number }> {
+export async function creerCommande(x: { creation?: boolean; lien: string; prenom: string; email: string; accord: boolean; prix: number; source: string; telephone?: string }): Promise<{ url: string } | { error: string; prix?: number }> {
   const lien = x.creation ? A_CREER : lireLien(x.lien), nom = x.creation ? 'Création d’annonce Airbnb' : 'Refonte d’annonce Airbnb', prenom = x.prenom.trim().slice(0, 60), email = x.email.trim().toLowerCase()
   if (!lien) return { error: 'Colle le lien de ton annonce : il contient « /rooms/ » suivi d’un numéro.' }
   if (!prenom) return { error: 'Écris ton prénom.' }
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email) || email.length > 160) return { error: 'Vérifie ton adresse e-mail.' }
+  const telephone = lireTelephone(x.telephone)
+  if (telephone === undefined) return { error: 'Vérifie ton numéro de téléphone, ou laisse la case vide.' }
   if (!x.accord) return { error: 'Coche la case pour continuer.' }
   const o = await offreActuelle()
   if (!o.ouvert) return { error: 'Les commandes ne sont pas ouvertes pour le moment.' }
@@ -71,7 +73,7 @@ export async function creerCommande(x: { creation?: boolean; lien: string; preno
   const db = getServiceClient(), jeton = randomBytes(24).toString('base64url')
   const { data, error } = await db.from('refontes').insert({ jeton, tarif: o.tarif, prix_cents: o.prix, lien, source: /^[a-z0-9-]{1,40}$/.test(x.source) ? x.source : null }).select('id').single()
   if (error || !data) { log.error('commande non enregistrée', { err: error?.message }); return RATE }
-  const { error: e2 } = await db.from('refontes_clients').insert({ refonte_id: data.id, prenom, email })
+  const { error: e2 } = await db.from('refontes_clients').insert({ refonte_id: data.id, prenom, email, ...(telephone ? { telephone } : {}) })
   if (e2) { log.error('client non enregistré', { err: e2.message }); return RATE }
   try {
     const metadata = { type: 'refonte', refonte_id: data.id as string }
@@ -237,6 +239,11 @@ export async function invitationEnvoyee(id: string): Promise<string | null> {
   const { data, error } = await getServiceClient().from('refontes').select('invitation_at').eq('id', id).maybeSingle()
   return error ? null : (data?.invitation_at as string | null) ?? null
 }
+/** Mêmes dates, pour toutes les commandes */
+export async function datesInvitation(): Promise<Map<string, string>> {
+  const { data } = await getServiceClient().from('refontes').select('id, invitation_at').not('invitation_at', 'is', null).limit(300)
+  return new Map((data ?? []).map(x => [x.id as string, x.invitation_at as string]))
+}
 /** Jason envoie au client le message « crée ton compte et invite-moi comme co-hôte », tel qu'il l'a relu */
 export async function envoyerInvitation(id: string, brut: string): Promise<Res> {
   const r = await parId(id), texte = String(brut ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 4000)
@@ -249,12 +256,12 @@ export async function envoyerInvitation(id: string, brut: string): Promise<Res> 
   return { ok: true }
 }
 /** Suivi des clients, par commande. Lu à part : les pages marchent même sans la migration 258. */
-export async function suivis(ids: string[]): Promise<Map<string, Suivi>> {
-  const m = new Map<string, Suivi>()
+export async function suivis(ids: string[]): Promise<Map<string, Suivi & { telephone: string | null }>> {
+  const m = new Map<string, Suivi & { telephone: string | null }>()
   if (!ids.length) return m
-  const { data, error } = await getServiceClient().from('refontes_clients').select('refonte_id, suivi').in('refonte_id', ids)
+  const { data, error } = await getServiceClient().from('refontes_clients').select('refonte_id, suivi, telephone').in('refonte_id', ids)
   if (error) log.warn('suivi illisible', { err: error.message })
-  for (const x of data ?? []) m.set(x.refonte_id as string, lireSuivi(x.suivi))
+  for (const x of data ?? []) m.set(x.refonte_id as string, { ...lireSuivi(x.suivi), telephone: (x.telephone as string | null) ?? null })
   return m
 }
 async function suivre(r: Refonte, c: Changement, qui: 'client' | 'jason'): Promise<Res> {
@@ -277,6 +284,25 @@ export async function suivreClient(jeton: string, c: Changement): Promise<Res> {
   const res = await suivre(r, c, 'client')
   if ('ok' in res) await prevenir(r, c.type === 'demande' ? 'Nouvelle demande d’un client' : ETAPES_CLIENT[(c as { cle: keyof typeof ETAPES_CLIENT }).cle], c.type === 'demande' ? 'Le client t’a écrit depuis sa page de commande. Lis sa demande dans l’admin.' : 'Le client vient de le cocher sur sa page de commande.')
   return res
+}
+/** Jason relance en un clic : l'e-mail dépend de ce que le client doit faire */
+export async function relancer(id: string): Promise<Res> {
+  const r = await parId(id)
+  if (!r?.paye_at) return { error: 'Commande inconnue.' }
+  const db = getServiceClient(), s = (await suivis([id])).get(id)
+  if (!s) return RATE
+  const creation = r.lien === A_CREER, etat = { ...r, paye_at: r.paye_at, creation, invitation_at: await invitationEnvoyee(id) }, { cle } = prochaineAction(etat, s, parisToday())
+  if (!peutRelancer(etat, s, parisToday())) return { error: 'Tu l’as déjà relancé aujourd’hui, ou ce n’est pas à lui d’agir.' }
+  const x = { creation, prenom: r.client.prenom, url: urlCommande(r.jeton) }
+  const env = await sendEmail({ to: r.client.email, categorie: 'refonte', ...(cle === 'photos' ? relanceEmail(x) : rappelEmail({ ...x, quoi: cle === 'valider' ? 'valider' : cle === 'cohote' ? 'cohote' : 'compte' })) })
+  if (!env.ok) return { error: 'L’e-mail n’est pas parti. Réessaie dans un instant.' }
+  const quand = new Date().toISOString()
+  const { telephone: _t, ...suivi } = s
+  const { error } = await db.from('refontes_clients').update({ suivi: { ...suivi, relance_at: quand } }).eq('refonte_id', id)
+  if (error) log.warn('relance non notée', { numero: r.numero, err: error.message })
+  // La relance automatique des 3 jours ne double pas celle-ci
+  if (cle === 'photos') await db.from('refontes').update({ relance_at: quand }).eq('id', id)
+  return { ok: true }
 }
 /** Lien de parrainage Airbnb de Jason : privé, lu seulement par l'admin */
 export async function lienParrainage(): Promise<string | null> {
@@ -339,7 +365,7 @@ export async function tachesRefontes(now = new Date()): Promise<{ relances: numb
         const { error } = e1 || !f?.length ? { error: e1 } : await db.storage.from(BUCKET).remove(f.map(x => `${r.id}/${x.name}`))
         if (!error) {
           await db.from('refontes').update({ photos_supprimees_at: now.toISOString() }).eq('id', r.id)
-          await db.from('refontes_clients').update({ suivi: {} }).eq('refonte_id', r.id)
+          await db.from('refontes_clients').update({ suivi: {}, telephone: null }).eq('refonte_id', r.id)
           out.purges++
         }
       }

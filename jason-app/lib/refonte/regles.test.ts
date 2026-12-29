@@ -22,7 +22,7 @@ describe('refonte : invitation comme co-hôte', () => {
   const x = { prenom: 'Camille', url: 'https://app.guidhote.fr/refonte/abc' }
   it('création : compte Airbnb puis invitation, sans parrainage', () => {
     const t = messageInvitation({ ...x, creation: true })
-    expect(t).toContain(AIRBNB_HOTE); expect(t).toContain(MAIL_COHOTE); expect(t).toContain('Accès intégral')
+    expect(t).toContain(AIRBNB_HOTE); expect(t).toContain(MAIL_COHOTE); expect(t).toContain('Accès complet')
     expect(t).not.toMatch(/airbnb\.[a-z.]+\/(r|rp|refer)\//); expect(t).not.toContain('—')
   })
   it('refonte : pas de compte à créer', () => expect(messageInvitation({ ...x, creation: false })).not.toContain(AIRBNB_HOTE))
@@ -31,7 +31,7 @@ describe('refonte : invitation comme co-hôte', () => {
     expect(h).toContain(`href="${AIRBNB_HOTE}"`); expect(h).toContain('&lt;b&gt;non')
   })
   it('étapes dans l’ordre', () => {
-    const e = etapes({ statut: 'a_relire', recu_at: 'x', livre_at: null, feu_vert_at: null, en_ligne_at: null })
+    const e = etapes({ statut: 'a_relire', paye_at: 'x', recu_at: 'x', livre_at: null, feu_vert_at: null, en_ligne_at: null })
     expect(e.map(p => p.fait)).toEqual([true, true, true, false, false, false])
   })
 })

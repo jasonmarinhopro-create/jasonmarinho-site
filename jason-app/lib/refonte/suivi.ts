@@ -1,11 +1,12 @@
 // Suivi d'un client « Annonces Airbnb » : ce qu'il a fait sur Airbnb, ses demandes,
 // les notes de Jason et qui doit agir. Module pur, testé (suivi.test.ts).
-import { AIRBNB_HOTE } from './regles'
+import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
+import { AIRBNB_HOTE, jourDuPoint, limiteLivraison, ouvre } from './regles'
 
 export const ETAPES_CLIENT = { compte: 'Compte Airbnb créé', annonce: 'Annonce créée et calendrier bloqué', cohote: 'Invitation co-hôte envoyée' } as const
 export type EtapeClient = keyof typeof ETAPES_CLIENT
 export interface Demande { id: string; de: 'client' | 'jason'; texte: string; at: string; fait_at: string | null }
-export interface Suivi { etapes: Partial<Record<EtapeClient, string>>; demandes: Demande[]; notes: string }
+export interface Suivi { etapes: Partial<Record<EtapeClient, string>>; demandes: Demande[]; notes: string; relance_at: string | null }
 export const DEMANDE_MAX = 1500
 export const DEMANDES_MAX = 60
 
@@ -23,7 +24,7 @@ export function lireSuivi(v: unknown): Suivi {
     const d = (x ?? {}) as Record<string, unknown>, t = texte(d.texte, DEMANDE_MAX), at = date(d.at)
     return t && at && typeof d.id === 'string' ? [{ id: d.id, de: d.de === 'jason' ? 'jason' : 'client', texte: t, at, fait_at: date(d.fait_at) }] : []
   })
-  return { etapes, demandes, notes: texte(o.notes, 5000) }
+  return { etapes, demandes, notes: texte(o.notes, 5000), relance_at: date(o.relance_at) }
 }
 
 export type Changement =
@@ -52,21 +53,51 @@ export function changerSuivi(s: Suivi, c: Changement, qui: 'client' | 'jason', a
 
 export const enAttente = (s: Suivi) => s.demandes.filter(d => !d.fait_at).length
 
-interface Etat { creation: boolean; statut: string; feu_vert_at: string | null; en_ligne_at: string | null; retractation_at: string | null; invitation_at: string | null; recu_at: string | null }
-/** Ce qui bloque la commande maintenant, et chez qui */
-export function prochaineAction(r: Etat, s: Suivi): { qui: 'toi' | 'client' | null; texte: string } {
-  const n = enAttente(s), manque = etapesClient(r.creation).find(k => !s.etapes[k])
-  if (r.statut === 'remboursee') return { qui: null, texte: 'Commande remboursée, rien à faire.' }
-  if (r.retractation_at) return { qui: 'toi', texte: 'Le client a changé d’avis : rembourse-le.' }
-  if (n) return { qui: 'toi', texte: n > 1 ? `Réponds à ses ${n} demandes.` : 'Réponds à sa demande.' }
-  if (r.creation && !r.invitation_at && manque && !r.en_ligne_at) return { qui: 'toi', texte: 'Envoie-lui le message pour créer son compte et t’inviter.' }
-  if (r.statut === 'attend_client') return { qui: 'client', texte: 'Il doit envoyer ses réponses et ses photos.' }
-  if (r.statut === 'a_preparer') return { qui: 'toi', texte: 'Prépare son annonce avec Claude.' }
-  if (r.statut === 'a_relire') return { qui: 'toi', texte: 'Relis, écris ton mot, puis envoie-lui.' }
-  if (r.en_ligne_at) return { qui: null, texte: 'Son annonce est en ligne.' }
-  if (!r.feu_vert_at) return { qui: 'client', texte: 'Il doit regarder son rapport et le valider.' }
-  if (manque) return { qui: 'client', texte: { compte: 'Il doit créer son compte Airbnb.', annonce: 'Il doit créer son annonce sur Airbnb.', cohote: 'Il doit t’inviter comme co-hôte.' }[manque] }
-  return { qui: 'toi', texte: 'Accepte son invitation et mets son annonce en ligne.' }
+export interface Etat { creation: boolean; statut: string; paye_at: string; recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; retractation_at: string | null; invitation_at: string | null; point_at: string | null }
+export type Cle = 'finie' | 'point' | 'remboursee' | 'rembourser' | 'demande' | 'message' | 'photos' | 'preparer' | 'relire' | 'valider' | EtapeClient | 'ligne'
+const CHEZ_LUI: Cle[] = ['photos', 'valider', 'compte', 'annonce', 'cohote']
+
+/** La seule chose qui compte maintenant, et chez qui */
+export function prochaineAction(r: Etat, s: Suivi, jour: string): { qui: 'toi' | 'client' | null; cle: Cle } {
+  const manque = etapesClient(r.creation).find(k => !s.etapes[k])
+  const cle: Cle = r.statut === 'remboursee' ? 'remboursee' : r.retractation_at ? 'rembourser' : enAttente(s) ? 'demande'
+    : r.livre_at && !r.point_at && jour >= jourDuPoint(r.livre_at) ? 'point' : r.en_ligne_at || r.point_at ? 'finie' : r.creation && !r.invitation_at && manque ? 'message'
+      : r.statut === 'attend_client' ? 'photos' : r.statut === 'a_preparer' ? 'preparer' : r.statut === 'a_relire' ? 'relire'
+        : !r.feu_vert_at ? 'valider' : manque ?? 'ligne'
+  return { qui: cle === 'finie' || cle === 'remboursee' ? null : CHEZ_LUI.includes(cle) ? 'client' : 'toi', cle }
+}
+
+const jours = (de: string, a: string) => Math.round((Date.parse(a) - Date.parse(de)) / 86400_000)
+const jourDe = (iso: string) => parisToday(new Date(iso))
+/** Jours sans nouvelles à partir desquels un client est signalé */
+export const PATIENCE = 3
+/** Retard de Jason (délai promis dépassé) ou client sans réponse. null : tout va bien */
+export function retard(r: Etat, s: Suivi, jour: string): { qui: 'toi' | 'client'; jours: number } | null {
+  const a = prochaineAction(r, s, jour)
+  if (!a.qui || a.cle === 'rembourser') return null
+  if (r.recu_at && !r.livre_at) { const n = jours(limiteLivraison(r.recu_at), jour); if (n > 0) return { qui: 'toi', jours: n } }
+  if (a.cle === 'ligne') {
+    // 3 jours ouvrés promis après l'invitation
+    let j = jourDe([r.feu_vert_at!, s.etapes.cohote ?? r.feu_vert_at!].sort().pop()!)
+    for (let n = 0; n < 3;) { j = addDaysIso(j, 1); if (ouvre(j)) n++ }
+    const n = jours(j, jour)
+    return n > 0 ? { qui: 'toi', jours: n } : null
+  }
+  if (a.qui !== 'client') return null
+  const dates = a.cle === 'photos' ? [r.paye_at] : a.cle === 'valider' ? [r.livre_at] : [r.feu_vert_at, r.invitation_at, ...Object.values(s.etapes)]
+  const depuis = dates.filter((x): x is string => !!x).sort().pop()
+  const n = depuis ? jours(jourDe(depuis), jour) : 0
+  return n >= PATIENCE ? { qui: 'client', jours: n } : null
+}
+/** Une relance par jour au plus */
+export const peutRelancer = (r: Etat, s: Suivi, jour: string) => prochaineAction(r, s, jour).qui === 'client' && (!s.relance_at || jourDe(s.relance_at) < jour)
+
+/** Numéro donné par le client, facultatif : null si vide, undefined s'il est faux */
+export function lireTelephone(v: unknown): string | null | undefined {
+  const t = typeof v === 'string' ? v.replace(/[^\d+().\s-]/g, '').trim() : ''
+  if (!t) return typeof v === 'string' && v.trim() ? undefined : null
+  const n = t.replace(/\D/g, '').length
+  return n >= 9 && n <= 15 && t.length <= 25 ? t : undefined
 }
 
 // ─── Lien de parrainage de Jason (privé : admin et messages, jamais sur le site) ───

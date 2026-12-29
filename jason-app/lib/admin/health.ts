@@ -97,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261229_259_refontes_telephone.sql', what: 'Annonces Airbnb : téléphone facultatif du client', table: 'refontes_clients', column: 'telephone' },
   { file: '20261229_258_refontes_suivi.sql', what: 'Annonces Airbnb : suivi du client et parrainage', table: 'refontes_clients', column: 'suivi' },
   { file: '20261229_257_refontes_invitation.sql', what: 'Annonces Airbnb : date du message d’invitation', table: 'refontes', column: 'invitation_at' },
   { file: '20261229_256_vitesse_reelle.sql', what: 'État de santé : vitesse réelle du site', table: 'site_visits', column: 'lcp_ms' },

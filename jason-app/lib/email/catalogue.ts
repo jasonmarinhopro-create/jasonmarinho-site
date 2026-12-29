@@ -15,7 +15,7 @@ import { adminTextToHtml } from './admin'
 import { buildEmail, emailBtn, emailCitation, emailEtapes, emailInfoBlock, emailP, escHtml } from './template'
 import { buildProMonthlyEmail, buildMonthlyRecapEmail, previousMonth } from '@/lib/visibility/pro-monthly'
 import { proEmail, hoteEmail, hoteManuelEmail, adminEmail } from '@/lib/demandes/emails'
-import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from '@/lib/refonte/emails'
+import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail, rappelEmail } from '@/lib/refonte/emails'
 import { messageInvitation } from '@/lib/refonte/regles'
 import { inscriptionEmail } from '@/lib/auth/nouveau-membre'
 
@@ -40,6 +40,7 @@ export function emailCatalogue(): CatalogueItem[] {
   add(G, 'creation-commande', 'Client', 'Paiement confirmé, annonce à créer', () => commandeEmail({ ...ref, annonce: 'À créer', creation: true, limite: '2027-01-11' }))
   add(G, 'refonte-relance', 'Client', '3 jours après, sans réponses ni photos', () => relanceEmail(ref))
   add(G, 'creation-invitation', 'Client', 'Tu envoies « Crée ton compte et invite-moi »', () => invitationEmail({ url: ref.url, creation: true, texte: messageInvitation({ prenom: ref.prenom, creation: true, url: ref.url }) }))
+  add(G, 'refonte-rappel', 'Client', 'Tu relances en un clic : son compte ou son invitation', () => rappelEmail({ ...ref, creation: true, quoi: 'compte' }))
   add(G, 'refonte-livraison', 'Client', 'Tu envoies le rapport', () => livraisonEmail({ ...ref, mot: 'Ta plus belle pièce arrivait en septième. C’est le changement que je ferais avant tous les autres.' }))
   add(G, 'refonte-en-ligne', 'Client', 'Tu as mis son annonce en ligne', () => enLigneEmail({ ...ref, annonce: 'https://www.airbnb.fr/rooms/12345678' }))
   add(G, 'refonte-point', 'Client', 'Tu envoies le point à 30 jours', () => pointEmail({ ...ref, point: 'Le titre et la couverture sont en place. J’ajouterais une photo de la rue, et la légende de la cuisine peut citer le four.' }))
@@ -109,7 +110,7 @@ export const PARCOURS: Array<{ public: 'hote' | 'voyageur' | 'pro' | 'toi'; labe
       { etape: 'Arrivée', ids: ['confirmation', 'compte-admin', 'driing'] },
       { etape: 'Trouver un pro', ids: ['demande-partie', 'demande-sans-pro', 'demande-manuel'] },
       { etape: 'Réservation en direct', ids: ['signe-hote', 'loyer', 'caution-bloquee', 'checkin'] },
-      { etape: 'Refonte d’annonce', ids: ['refonte-commande', 'creation-commande', 'refonte-relance', 'creation-invitation', 'refonte-livraison', 'refonte-en-ligne', 'refonte-point', 'refonte-renonciation', 'refonte-remboursement'] },
+      { etape: 'Refonte d’annonce', ids: ['refonte-commande', 'creation-commande', 'refonte-relance', 'refonte-rappel', 'creation-invitation', 'refonte-livraison', 'refonte-en-ligne', 'refonte-point', 'refonte-renonciation', 'refonte-remboursement'] },
       { etape: 'Au fil du temps', ids: ['entre-hotes', 'reset'] },
     ],
   },

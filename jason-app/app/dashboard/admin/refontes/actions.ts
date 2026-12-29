@@ -17,6 +17,7 @@ export async function livrer(id: string) { return agir(id, () => S.livrer(id)) }
 export async function mettreEnLigne(id: string, lien?: string) { return agir(id, () => S.mettreEnLigne(id, lien)) }
 export async function envoyerInvitation(id: string, texte: string) { return agir(id, () => S.envoyerInvitation(id, texte)) }
 export async function suivre(id: string, c: Parameters<typeof S.suivreJason>[1]) { return agir(id, () => S.suivreJason(id, c)) }
+export async function relancer(id: string) { return agir(id, () => S.relancer(id)) }
 export async function enregistrerParrainage(lien: string) { return agir('00000000-0000-0000-0000-000000000000', () => S.enregistrerParrainage(String(lien ?? ''))) }
 export async function envoyerPoint(id: string, texte: string) { return agir(id, () => S.envoyerPoint(id, texte)) }
 export async function rembourser(id: string) { return agir(id, () => S.rembourser(id)) }

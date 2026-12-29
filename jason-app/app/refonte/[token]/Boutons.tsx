@@ -45,12 +45,7 @@ export function MiseEnLigne({ jeton, demande, fait, creation }: { creation?: boo
     <section className="rf-c np" id="mise-en-ligne">
       <h2>{demande ? <>C’est noté, <em>il me faut ton invitation</em></> : <>Ça te plaît ? <em>Je la mets en ligne pour toi</em></>}</h2>
       <p className="rf-t">{demande ? 'Si tu ne m’as pas encore invité, voici comment faire. Je mets tout en ligne dans les 3 jours ouvrés après ton invitation.' : 'Tu n’as rien à copier, c’est compris dans le prix. Tu m’invites comme co-hôte, sans jamais me donner ton mot de passe, et tu retires mon accès dès que c’est fait.'}</p>
-      <ol className="rf-ol">
-        {creation && <li><i>1</i><span>Crée ton annonce sur Airbnb avec ton compte : adresse, type de logement, prix, quelques photos et un titre provisoire. Publie-la, puis bloque tout de suite ton calendrier. Toi seul peux le faire : Airbnb te demande ton identité et ton numéro d’enregistrement.</span></li>}
-        <li><i>{creation ? 2 : 1}</i><span>Sur Airbnb : Annonces, ton annonce, « Co-hôtes », puis « Inviter un co-hôte ».</span></li>
-        <li><i>{creation ? 3 : 2}</i><span>Écris mon adresse : <b style={{ fontWeight: 600 }}>{MAIL_COHOTE}</b> <Copier petit texte={MAIL_COHOTE} nom="mon adresse" /></span></li>
-        <li><i>{creation ? 4 : 3}</i><span>Choisis « Accès intégral » : c’est le seul qui permet de modifier une annonce. Laisse les versements vides, je ne prends rien sur tes réservations.{creation && ' Quand je te préviens, ouvre ton calendrier.'}</span></li>
-      </ol>
+      <p className="rf-t"><a href={`/refonte/guide${creation ? '' : '?quoi=refonte'}`} target="_blank" rel="noopener">Le guide en images</a> te montre où cliquer pour m’inviter avec mon adresse : <b style={{ fontWeight: 600 }}>{MAIL_COHOTE}</b> <Copier petit texte={MAIL_COHOTE} nom="mon adresse" />{creation && ' Quand je te préviens, ouvre ton calendrier.'}</p>
       <p className="rf-s">Cet accès ouvre aussi tes messages, ton calendrier, tes réservations et le montant de tes revenus, mais jamais ton compte bancaire. Je n’utilise que la partie annonce. Tu préfères garder la main ? Copie tout toi-même, le résultat est le même.</p>
       {erreur && <p className="rf-e" role="alert">{erreur}</p>}
       {!demande && <button type="button" className="rf-b" onClick={aller} disabled={envoi}>{envoi ? 'Envoi…' : 'C’est bon pour moi, mets-la en ligne'}</button>}

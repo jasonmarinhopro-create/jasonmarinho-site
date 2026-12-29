@@ -4,7 +4,7 @@ import { euros } from '@/lib/refonte/regles'
 import { commander } from '../actions'
 
 export default function Commander(p: { creation: boolean; prix: number; restantes: number | null; places: number; lien: string; source: string; annule: boolean }) {
-  const [x, setX] = useState({ lien: p.lien, prenom: '', email: '' })
+  const [x, setX] = useState({ lien: p.lien, prenom: '', email: '', telephone: '' })
   const [accord, setAccord] = useState(false), [prix, setPrix] = useState(p.prix)
   const [erreur, setErreur] = useState(''), [envoi, setEnvoi] = useState(false)
   const champ = (k: keyof typeof x) => ({ id: k, value: x[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setX({ ...x, [k]: e.target.value }) })
@@ -27,6 +27,7 @@ export default function Commander(p: { creation: boolean; prix: number; restante
           <div><label htmlFor="prenom">Ton prénom</label><input type="text" autoComplete="given-name" {...champ('prenom')} style={{ marginTop: 6 }} /></div>
           <div><label htmlFor="email">Ton e-mail</label><input type="email" autoComplete="email" {...champ('email')} style={{ marginTop: 6 }} /></div>
         </div>
+        <div><label htmlFor="telephone">Ton téléphone, si tu veux</label><p className="rf-ai">Pour t’appeler si tu bloques. Je ne m’en sers pour rien d’autre.</p><input type="text" inputMode="tel" autoComplete="tel" {...champ('telephone')} /></div>
         <label className="rf-ch"><input type="checkbox" checked={accord} onChange={e => setAccord(e.target.checked)} /><span>Je demande que le travail commence tout de suite, sans attendre la fin du délai de 14 jours, et j’accepte les <a href="https://guidhote.fr/cgvu" target="_blank" rel="noopener">conditions de vente</a>.</span></label>
         {erreur && <p className="rf-e" role="alert">{erreur}</p>}
         <button className="rf-b g" disabled={envoi}>{envoi ? 'Ouverture du paiement…' : `Payer ${euros(prix)}`}</button>

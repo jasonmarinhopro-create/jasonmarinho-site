@@ -1,43 +1,118 @@
 'use client'
-// En haut de chaque commande : où elle en est, qui doit agir, ce que le client a fait
-// sur Airbnb, ses demandes et les notes privées de Jason.
-import { useState } from 'react'
-import { Check } from '@phosphor-icons/react/dist/ssr'
-import { etapes, jourLong } from '@/lib/refonte/regles'
-import { DEMANDE_MAX, ETAPES_CLIENT, etapesClient, prochaineAction, type Changement } from '@/lib/refonte/suivi'
+// Une commande ouverte : la seule chose à faire en grand, le chemin parcouru, le client,
+// ses gestes sur Airbnb, ses demandes et le pense-bête de Jason.
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Check, Clock, CreditCard, EnvelopeSimple, GlobeSimple, House, Images, Link as Lien, MagicWand, PaperPlaneTilt, Phone, Plus, ThumbsUp } from '@phosphor-icons/react/dist/ssr'
+import Dessin from '@/app/refonte/Dessins'
+import { useConfirm } from '@/components/ui/ConfirmDialog'
+import { useToast } from '@/components/ui/Toast'
+import { etapes, euros, jourDuPoint, jourLong, limiteLivraison } from '@/lib/refonte/regles'
+import { DEMANDE_MAX, etapesClient, type Changement, type Cle, type EtapeClient } from '@/lib/refonte/suivi'
 import { parisToday } from '@/lib/stripe/deposit-window'
-import { suivre } from './actions'
-import type { Detail } from './RefontesView'
+import { relancer, rembourser, suivre } from './actions'
+import Lettre from './Lettre'
+import type { Detail, Faire } from './types'
 
 const jour = (iso: string) => jourLong(parisToday(new Date(iso)))
+const court = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
+const ICONES = [CreditCard, Images, MagicWand, PaperPlaneTilt, ThumbsUp, GlobeSimple]
+const GESTES: Record<EtapeClient, string> = { compte: 'Son compte', annonce: 'Son annonce provisoire', cohote: 'Ton invitation' }
 
-export default function SuiviCommande({ d, faire, occupe }: { d: Detail; occupe: boolean; faire: (f: () => Promise<{ ok: true } | { error: string }>, bien: string) => Promise<boolean> }) {
-  const [notes, setNotes] = useState(d.suivi.notes), [demande, setDemande] = useState('')
-  const pas = etapes(d), ici = pas.findIndex(p => !p.fait), a = prochaineAction(d, d.suivi), ferme = d.statut === 'remboursee' || !!d.retractation_at
+/** Titre de la carte verte : début, puis fin en jaune */
+function titre(c: Cle, p: string): [string, string] {
+  return ({
+    demande: ['Réponds', `à ${p}`], message: [`Envoie à ${p}`, 'le guide et ton invitation'], photos: [`${p} prépare`, 'ses photos'], preparer: ['À toi :', 'prépare son annonce'],
+    relire: ['Relis,', 'puis ajoute ton mot'], valider: [`${p} découvre`, 'son annonce'], compte: [`${p} crée`, 'son compte Airbnb'], annonce: [`${p} crée`, 'son annonce provisoire'],
+    cohote: [`${p} doit`, 't’inviter'], ligne: ['Mets son annonce', 'en ligne'], point: ['Un mois après,', 'écris-lui'], finie: ['Beau travail,', 'c’est terminé'], rembourser: [`${p} a changé d’avis,`, 'rembourse'], remboursee: ['Commande', 'remboursée'],
+  } satisfies Record<Cle, [string, string]>)[c]
+}
+function phrase(d: Detail): string {
+  switch (d.action.cle) {
+    case 'message': return 'La lettre est prête, avec le guide en images. Relis-la et envoie.'
+    case 'photos': return 'Tu attends ses réponses et ses photos.'
+    case 'preparer': case 'relire': return `Promis au plus tard le ${jourLong(limiteLivraison(d.recu_at!))}.`
+    case 'valider': return 'Ton travail est envoyé. Tu attends son accord pour le mettre en ligne.'
+    case 'compte': case 'annonce': case 'cohote': return 'Le guide en images explique tout. Un coup de fil aide parfois plus vite.'
+    case 'ligne': return 'Son accord et son invitation sont là. Accepte sur Airbnb, puis colle les textes.'
+    case 'point': return 'Relis l’annonce en ligne et dis ce que tu ajusterais.'
+    case 'finie': return d.point_at || !d.livre_at ? 'Il ne reste rien à faire.' : `Un point à écrire le ${jourLong(jourDuPoint(d.livre_at))}, et c’est tout.`
+    case 'rembourser': return 'La loi te donne 14 jours après sa demande. L’argent part de Stripe.'
+    default: return ''
+  }
+}
+
+function Chemin({ d }: { d: Detail }) {
+  const pas = etapes(d), ici = pas.findIndex(p => !p.fait), n = ici < 0 ? pas.length : ici
+  const X = pas.map((_, i) => 5 + i * 18), Y = pas.map((_, i) => (i % 2 ? 26 : 50))
+  const trait = X.map((x, i) => (i ? `C${X[i - 1] + 9} ${Y[i - 1]} ${x - 9} ${Y[i]} ${x} ${Y[i]}` : `M${x} ${Y[0]}`))
+  return <div className="rk-ch" role="list" aria-label="Le chemin de la commande">
+    <svg className="l" viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden><path className="f" d={trait.join('')} />{n > 1 && <path className="p" d={trait.slice(0, n).join('')} />}</svg>
+    {pas.map((p, i) => { const I = ICONES[i]; return <div role="listitem" key={p.nom} className={`rk-st${p.fait ? ' f' : i === ici ? ' e' : ''}`} style={{ left: `${X[i]}%`, top: `${(Y[i] / 118) * 100}%` }}><i>{p.fait ? <Check size={19} weight="bold" /> : <I size={20} />}</i><span>{p.nom}{p.le && <small>{court(p.le)}</small>}</span></div> })}
+  </div>
+}
+
+function PenseBete({ d }: { d: Detail }) {
+  const [t, setT] = useState(d.suivi.notes), [etat, setEtat] = useState<'' | '…' | 'ok' | 'non'>(''), garde = useRef(d.suivi.notes)
+  // Enregistré tout seul, une seconde après la dernière lettre
+  useEffect(() => {
+    if (t.trim() === garde.current.trim()) return
+    setEtat('…')
+    const m = setTimeout(async () => { const r = await suivre(d.id, { type: 'notes', notes: t }).catch(() => ({ error: '' })); if ('ok' in r) { garde.current = t; setEtat('ok') } else setEtat('non') }, 1000)
+    return () => clearTimeout(m)
+  }, [t, d.id])
+  return <label className="rk-po rk-w1"><b>Pense-bête</b><textarea maxLength={5000} value={t} onChange={e => setT(e.target.value)} placeholder="Préfère le téléphone, chien accepté, jardin à mettre en avant…" /><small role="status">{etat === '…' ? 'J’enregistre…' : etat === 'ok' ? 'Enregistré' : etat === 'non' ? 'Pas enregistré. Vérifie ta connexion.' : 'Toi seul le lis'}</small></label>
+}
+
+export default function SuiviCommande({ d, parrainage, faire, occupe }: { d: Detail; parrainage: string | null; occupe: boolean; faire: Faire }) {
+  const toast = useToast(), { confirm, dialog } = useConfirm(), [lettre, setLettre] = useState(false), [neuve, setNeuve] = useState(''), [tout, setTout] = useState(false)
+  const { cle } = d.action, [avant, accent] = titre(cle, d.prenom), ferme = d.statut === 'remboursee' || !!d.retractation_at
   const changer = (c: Changement, bien: string) => faire(() => suivre(d.id, c), bien)
-  // Les demandes en attente d'abord, puis les plus récentes
-  const demandes = [...d.suivi.demandes].sort((x, y) => Number(!!x.fait_at) - Number(!!y.fait_at) || y.at.localeCompare(x.at))
-  return <section className="hh-c w4">
-    <p className="hh-lab">Commande n° {d.numero}, annonce à {d.creation ? 'créer' : 'refaire'}</p>
-    <h2 style={{ marginTop: 6 }}>Où tu en es avec {d.prenom}</h2>
-    <div className={`re-ac${a.qui === 'toi' ? ' t' : ''}`}>{a.qui && <b>{a.qui === 'toi' ? 'À toi' : `Tu attends ${d.prenom}`}</b>}<span>{a.texte}</span></div>
-    {!ferme && <ul className="re-et" aria-label="Étapes de la commande">{pas.map((p, i) => <li key={p.nom} className={p.fait ? 'f' : i === ici ? 'e' : ''}>{p.fait && <Check size={12} weight="bold" />}{p.nom}</li>)}</ul>}
-    <div className="re-su">
-      <div><h3>Sur Airbnb</h3>
-        {etapesClient(d.creation).map(k => { const le = d.suivi.etapes[k]; return <div className="re-li" key={k}><button className="re-k" role="checkbox" aria-checked={!!le} aria-label={ETAPES_CLIENT[k]} disabled={occupe} onClick={() => changer({ type: 'etape', cle: k, fait: !le }, le ? 'Étape retirée' : 'Étape cochée')}>{le && <Check size={14} weight="bold" />}</button><span>{ETAPES_CLIENT[k]}<small>{le ? `Le ${jour(le)}` : 'Pas encore'}</small></span></div> })}
-        <div className="re-li"><span style={{ color: 'var(--text-3)' }}>{d.invitation_at ? `Ton message est parti le ${jour(d.invitation_at)}.` : 'Ton message n’est pas encore parti.'} Le client peut cocher lui-même sur sa page.</span></div>
+  const attente = d.suivi.demandes.filter(x => !x.fait_at), reglees = d.suivi.demandes.filter(x => x.fait_at).reverse()
+  const gestes = etapesClient(d.creation), peutInviter = (d.creation || d.statut === 'livree') && !d.en_ligne_at && !ferme
+  const remb = async () => { if (await confirm({ title: 'Rembourser', message: `${euros(d.prix)} repartent sur la carte de ${d.prenom}. Un e-mail part aussi. On ne peut pas revenir en arrière.`, confirmLabel: `Rembourser ${euros(d.prix)}`, danger: true })) await faire(() => rembourser(d.id), 'Remboursement parti') }
+  const mailto = `mailto:${d.email}?subject=${encodeURIComponent(`Ta commande n° ${d.numero}`)}`
+  const relance = async () => { if (await confirm({ title: `Relancer ${d.prenom}`, message: `${cle === 'photos' ? 'Un e-mail rappelle que j’attends ses réponses et ses photos.' : cle === 'valider' ? 'Un e-mail rappelle que son annonce est prête à regarder.' : 'Un e-mail renvoie le guide en images et ton numéro.'}`.replace('j’attends', 'tu attends'), confirmLabel: 'Envoyer la relance' })) await faire(() => relancer(d.id), 'Relance envoyée') }
+  const bouton = cle === 'message' ? <button className="hh-cta y" onClick={() => setLettre(true)}>Voir la lettre<ArrowRight size={16} weight="bold" /></button>
+    : cle === 'demande' ? <a className="hh-cta y" href={mailto}>Répondre<ArrowRight size={16} weight="bold" /></a>
+      : cle === 'rembourser' ? <button className="hh-cta y" disabled={occupe} onClick={remb}>Rembourser {euros(d.prix)}</button>
+        : d.action.qui === 'client' ? (d.relancable ? <button className="hh-cta y" disabled={occupe} onClick={relance}><PaperPlaneTilt size={17} weight="bold" />Relancer {d.prenom}</button> : null)
+          : d.action.qui === 'toi' ? <a className="hh-cta y" href="#travail">{cle === 'relire' ? 'Relire' : cle === 'preparer' ? 'Commencer' : 'J’y vais'}<ArrowRight size={16} weight="bold" /></a> : null
+  return <>
+    {dialog}{lettre && <Lettre d={d} parrainage={parrainage} faire={faire} occupe={occupe} fermer={() => setLettre(false)} />}
+    <section className="hh-c hh-hero rk-h w3">
+      <div className="hh-hero-top">
+        <div className="rk-hd"><span>Commande n° {d.numero}, annonce à {d.creation ? 'créer' : 'refaire'}</span>{d.retard && <span className="rk-late"><Clock size={14} weight="bold" />{d.retard.qui === 'toi' ? `En retard de ${d.retard.jours} jour${d.retard.jours > 1 ? 's' : ''}` : `Sans nouvelles depuis ${d.retard.jours} jours`}</span>}</div>
+        <h1>{avant} <em>{accent}</em></h1>
+        {cle === 'demande' ? <p className="rk-q">{attente[0].texte.length > 180 ? `${attente[0].texte.slice(0, 180)}…` : attente[0].texte}</p> : <p className="rk-p">{phrase(d)}</p>}
+        <div className="rk-ba">{bouton}{d.suivi.relance_at && d.action.qui === 'client' && <span>Dernière relance le {jour(d.suivi.relance_at)}</span>}</div>
       </div>
-      <div><h3>Ses demandes</h3>
-        {!demandes.length && <div className="re-li"><span style={{ color: 'var(--text-3)' }}>Aucune pour l’instant. Il peut en écrire depuis sa page.</span></div>}
-        {demandes.map(x => <div className={`re-li${x.fait_at ? ' ok' : ''}`} key={x.id}><button className="re-k" role="checkbox" aria-checked={!!x.fait_at} aria-label="Demande traitée" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: !x.fait_at }, x.fait_at ? 'Demande rouverte' : 'Demande traitée')}>{x.fait_at && <Check size={14} weight="bold" />}</button><span>{x.texte}<small>{x.de === 'client' ? 'Écrite sur sa page' : 'Notée par toi'}, le {jour(x.at)}{x.fait_at ? ', traitée' : ''}</small></span></div>)}
-        {demandes.some(x => !x.fait_at) && <a className="hh-cta l" href={`mailto:${d.email}?subject=${encodeURIComponent('Ta demande, commande n° ' + d.numero)}`}>Lui répondre par e-mail</a>}
-        <textarea aria-label="Noter une demande" maxLength={DEMANDE_MAX} value={demande} onChange={e => setDemande(e.target.value)} placeholder="Il t’a demandé quelque chose par message ? Note-le ici." />
-        <button className="hh-cta l" disabled={occupe || demande.trim().length < 3} onClick={async () => { if (await changer({ type: 'demande', texte: demande }, 'Demande notée')) setDemande('') }}>Ajouter</button>
+      {!ferme && <Chemin d={d} />}
+    </section>
+    <section className="hh-c rk-cl w1">
+      <span className="rk-av">{d.prenom.slice(0, 1).toUpperCase()}</span><h2>{d.prenom}</h2><span className="m" title={d.email}>{d.email}</span>{d.telephone && <span className="m">{d.telephone}</span>}
+      <div className="rk-ro">
+        {d.telephone && <a href={`tel:${d.telephone.replace(/[^\d+]/g, '')}`}><i><Phone size={21} /></i>Appeler</a>}
+        <a href={mailto}><i><EnvelopeSimple size={21} /></i>Écrire</a>
+        {d.annonce && <a href={d.annonce} target="_blank" rel="noopener noreferrer"><i><House size={21} /></i>Annonce</a>}
+        <button onClick={async () => { try { await navigator.clipboard.writeText(d.page); toast.success('Lien de sa page copié') } catch { toast.error('La copie n’a pas marché. Réessaie.') } }}><i><Lien size={21} /></i>Sa page</button>
       </div>
-      <div><h3>Tes notes</h3><p className="re-s">Toi seul les vois.</p>
-        <textarea aria-label="Tes notes" style={{ minHeight: 150 }} maxLength={5000} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ce que tu veux retenir sur lui ou son logement." />
-        <button className="hh-cta g" disabled={occupe || notes.trim() === d.suivi.notes} onClick={() => changer({ type: 'notes', notes }, 'Notes enregistrées')}>Enregistrer</button>
-      </div>
-    </div>
-  </section>
+      <p className="rk-pi">{euros(d.prix)} payés le {jour(d.paye_at)}{!ferme && <><br /><button className="rk-lk" disabled={occupe} onClick={remb}>Rembourser</button></>}</p>
+    </section>
+    {!ferme && <>
+      <section className="hh-c w2"><h2>Sur son Airbnb</h2>
+        <div className={`rk-g${gestes.length > 1 ? ' k' : ''}`}>{gestes.map(k => { const le = d.suivi.etapes[k]; return <button key={k} className="rk-t" role="switch" aria-checked={!!le} disabled={occupe} onClick={() => changer({ type: 'etape', cle: k, fait: !le }, le ? 'Remis à faire' : 'C’est noté')}><Dessin quoi={k} /><span>{GESTES[k]}</span><small>{le ? `Fait le ${court(le)}` : 'Pas encore'}</small></button> })}</div>
+        {peutInviter && <button className="rk-pl" onClick={() => setLettre(true)}><PaperPlaneTilt size={22} /><span>{d.invitation_at ? `Ta lettre est partie le ${jour(d.invitation_at)}` : 'Ta lettre est prête'}<small>{d.creation ? 'Son compte, le guide en images et ton invitation' : 'Le guide en images et ton invitation'}</small></span><ArrowRight size={18} /></button>}
+        <p className="rk-vi">{d.prenom} peut aussi le dire depuis sa page, et tu reçois un e-mail.</p>
+      </section>
+      <section className="hh-c rk-w1"><h2>Ses demandes</h2>
+        <div className="rk-dm">
+          {!d.suivi.demandes.length && <p className="rk-vi" style={{ marginTop: 0 }}>Rien pour l’instant. Ce que {d.prenom} t’écrit depuis sa page arrive ici.</p>}
+          {[...attente, ...(tout ? reglees : [])].map(x => <div className={`rk-bu${x.de === 'jason' ? ' n' : ''}${x.fait_at ? ' ok' : ''}`} key={x.id}><p>{x.texte}</p><small>{x.fait_at ? <>Réglée le {court(x.fait_at)}<button className="rk-lk" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: false }, 'Demande rouverte')}>Rouvrir</button></> : <><button className="rk-ok" disabled={occupe} onClick={() => changer({ type: 'traiter', id: x.id, fait: true }, 'Demande réglée')}><Check size={14} weight="bold" />C’est réglé</button>{x.de === 'jason' ? 'Notée par toi' : 'Reçue'} le {court(x.at)}</>}</small></div>)}
+          {!!reglees.length && <button className="rk-lk" style={{ justifySelf: 'start' }} onClick={() => setTout(!tout)}>{tout ? 'Masquer les réglées' : `Voir ${reglees.length > 1 ? `les ${reglees.length} réglées` : 'la demande réglée'}`}</button>}
+        </div>
+        <form className="rk-ec" onSubmit={async e => { e.preventDefault(); if (await changer({ type: 'demande', texte: neuve }, 'Demande notée')) setNeuve('') }}><input type="text" aria-label="Noter une demande reçue ailleurs" placeholder="Noter une demande" maxLength={DEMANDE_MAX} value={neuve} onChange={e => setNeuve(e.target.value)} /><button aria-label="Ajouter" disabled={occupe || neuve.trim().length < 3}><Plus size={18} weight="bold" /></button></form>
+      </section>
+      <PenseBete d={d} />
+    </>}
+  </>
 }

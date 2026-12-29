@@ -11,7 +11,7 @@ async function passe(nom: string, max: number) { return (await rateLimit(`refont
 
 export async function commander(x: Parameters<typeof S.creerCommande>[0]) {
   if (!(await passe('commande', 8))) return TROP
-  return S.creerCommande({ creation: x.creation === true, lien: String(x.lien ?? ''), prenom: String(x.prenom ?? ''), email: String(x.email ?? ''), accord: x.accord === true, prix: Number(x.prix), source: String(x.source ?? '') })
+  return S.creerCommande({ creation: x.creation === true, lien: String(x.lien ?? ''), prenom: String(x.prenom ?? ''), email: String(x.email ?? ''), accord: x.accord === true, prix: Number(x.prix), source: String(x.source ?? ''), telephone: String(x.telephone ?? '') })
 }
 export async function demanderPhoto(jeton: string, type: string) {
   if (!(await passe('photo', 150))) return TROP

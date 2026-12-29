@@ -1,6 +1,6 @@
 // E-mails de la refonte d'annonce. Fonctions pures (aperçu : lib/email/catalogue.ts).
 import { buildEmail, emailBtn, emailCitation, emailEtapes, emailInfoBlock, emailNote, emailP, escHtml } from '@/lib/email/template'
-import { euros, jourLong } from './regles'
+import { euros, jourLong, TEL_JASON, urlGuide } from './regles'
 
 type Mail = { subject: string; html: string }
 const lien = (url: string, t: string) => `<a href="${url}" style="color:#004C3F;font-weight:600;">${t}</a>`
@@ -13,6 +13,13 @@ export function commandeEmail(x: { prenom: string; prix: number; numero: number;
 }
 export const relanceEmail = (x: { prenom: string; url: string; creation?: boolean }): Mail => mail(`Il me manque tes photos pour ${x.creation ? 'créer' : 'refaire'} ton annonce`, `${escHtml(x.prenom)}, je t’attends pour commencer`, `${emailP('Ta commande est payée, mais je n’ai pas encore tes réponses ni tes photos. ' + (x.creation ? 'Des photos prises au téléphone suffisent.' : 'Les photos actuelles de ton annonce suffisent.'))}${emailBtn(x.url, 'Répondre et envoyer mes photos')}`)
 export const livraisonEmail = (x: { prenom: string; url: string; mot: string; creation?: boolean }): Mail => mail(x.creation ? 'Ton annonce est prête' : 'Ton annonce est refaite', `${escHtml(x.prenom)}, ton annonce ${x.creation ? '' : 'refaite '}est prête`, `${emailCitation(x.mot)}${emailP('Titre, description, légendes, ordre des photos, équipements et règles de la maison : tout est prêt. Regarde, et si ça te plaît, clique « C’est bon pour moi » : je mets tout en ligne à ta place. Tu n’as rien à copier.')}${emailBtn(x.url, x.creation ? 'Voir mon annonce' : 'Voir mon annonce refaite')}${emailNote('Enregistre ton rapport en PDF depuis cette page : je supprime tes photos 90 jours après la livraison.')}`, 'Un détail est faux ou ne te plaît pas ? Réponds à cet e-mail dans les 30 jours, je corrige.')
+/** Relance envoyée en un clic par Jason */
+export function rappelEmail(x: { prenom: string; url: string; creation: boolean; quoi: 'valider' | 'compte' | 'cohote' }): Mail {
+  const p = escHtml(x.prenom), aide = `${emailP(`Tu bloques ? Appelle-moi au ${TEL_JASON}, on regarde ensemble.`)}`
+  if (x.quoi === 'valider') return mail('Ton annonce t’attend', `${p}, ton annonce est prête`, `${emailP('Je n’ai pas encore ta réponse. Regarde ton annonce : si elle te plaît, clique « C’est bon pour moi » et je la mets en ligne. Sinon, dis-moi ce que tu veux changer.')}${emailBtn(x.url, 'Voir mon annonce')}${aide}`)
+  return mail(x.quoi === 'cohote' ? 'Il me manque ton invitation' : 'Ton compte Airbnb, étape par étape', x.quoi === 'cohote' ? `${p}, invite-moi et je m’occupe du reste` : `${p}, on crée ton annonce sur Airbnb ?`,
+    `${emailP(x.quoi === 'cohote' ? 'Je peux mettre ton annonce en ligne dès que tu m’invites comme co-hôte. Le guide te montre où cliquer, avec des images.' : 'Il me faut ton compte et ton annonce provisoire sur Airbnb pour continuer. Le guide te montre chaque écran, avec des images.')}${emailBtn(urlGuide(x.creation), 'Ouvrir le guide en images')}${emailP(`C’est fait ? Dis-le-moi sur ${lien(x.url, 'ta page de commande')}.`)}${aide}`)
+}
 /** Message relu par Jason dans l'admin : chaque paragraphe échappé, adresses cliquables */
 export const invitationEmail = (x: { url: string; texte: string; creation: boolean }): Mail => mail(x.creation ? 'Ton compte Airbnb et mon invitation' : 'Pour mettre ton annonce en ligne', x.creation ? 'Crée ton compte, puis invite-moi' : 'Invite-moi comme co-hôte',
   `${x.texte.split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => emailP(escHtml(p).replace(/\n/g, '<br>').replace(/https:\/\/[^\s<]*[^\s<.,;:!?)]/g, u => lien(u, u)))).join('')}${emailBtn(x.url, 'Ouvrir ma page de commande', 'secondary')}`)

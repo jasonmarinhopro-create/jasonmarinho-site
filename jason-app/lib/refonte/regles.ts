@@ -35,31 +35,37 @@ export function lireLien(v: unknown): string | null {
 /** Page publique d'Airbnb pour devenir hôte. Le lien de parrainage de Jason, privé, le remplace dans son message s'il le choisit (suivi.ts) */
 export const AIRBNB_HOTE = 'https://www.airbnb.fr/host/homes'
 
-/** Message que Jason relit puis envoie au client : son compte Airbnb, puis l'invitation comme co-hôte */
+/** Déjà public sur la page contact du site */
+export const TEL_JASON = '06 30 21 25 92'
+/** Guide en images : compte, annonce, invitation (création) ou invitation seule (refonte) */
+export const urlGuide = (creation: boolean) => `https://app.guidhote.fr/refonte/guide${creation ? '' : '?quoi=refonte'}`
+
+/** Message que Jason relit puis envoie au client. Court : le détail est dans le guide en images. */
 export function messageInvitation(x: { prenom: string; creation: boolean; url: string }): string {
-  const inviter = `Sur Airbnb, ouvre « Annonces », choisis ton annonce, puis « Co-hôtes » et « Inviter un co-hôte ». Écris mon adresse : ${MAIL_COHOTE}, et choisis « Accès intégral » : c’est le seul qui permet de modifier une annonce. Laisse les versements vides.`
-  const fin = 'Cet accès ouvre aussi tes messages, ton calendrier et tes réservations, jamais ton compte bancaire. Je ne touche qu’à l’annonce, et tu retires mon accès dès que c’est fini. Ne me donne jamais ton mot de passe.'
+  const guide = `Tout est expliqué en images, écran par écran : ${urlGuide(x.creation)}`
+  const inviter = `invite-moi comme co-hôte avec mon adresse ${MAIL_COHOTE}. Choisis « Accès complet » : c’est le seul qui permet de modifier une annonce.`
+  const fin = ['Je ne touche qu’à ton annonce, et tu retires mon accès dès que c’est fini. Ne me donne jamais ton mot de passe.', `Tu bloques ? Appelle-moi au ${TEL_JASON}, on le fait ensemble au téléphone.`]
   return (x.creation ? [
     `Bonjour ${x.prenom},`,
-    'Pour que je puisse mettre ton annonce en ligne à ta place, il me faut deux choses de ton côté.',
-    `1. Crée ton compte et ton annonce ici : ${AIRBNB_HOTE}. Mets l’adresse, le type de logement, un prix, quelques photos et un titre provisoire. Airbnb te demande ton identité et ton numéro d’enregistrement : toi seul peux le faire. Publie, puis bloque tout de suite ton calendrier pour ne recevoir aucune réservation.`,
-    `2. Invite-moi comme co-hôte. ${inviter}`,
-    `Je remplace ensuite le titre, les textes et les photos par ceux que tu auras validés sur ta page de commande : ${x.url}`,
-    fin,
-    'Tu bloques quelque part ? Réponds-moi et on regarde ensemble.',
+    'Pour mettre ton annonce en ligne à ta place, il me faut deux choses de ton côté.',
+    `D’abord, crée ton compte et une annonce provisoire ici : ${AIRBNB_HOTE}`,
+    `Ensuite, ${inviter}`,
+    guide,
+    `Quand c’est fait, dis-le-moi sur ta page de commande : ${x.url}`,
+    ...fin,
   ] : [
     `Bonjour ${x.prenom},`,
-    `Quand ta nouvelle annonce te plaît, valide-la sur ta page de commande : ${x.url}. Ensuite, je la mets en ligne à ta place.`,
-    `Pour ça, invite-moi comme co-hôte. ${inviter}`,
-    fin,
-    'Tu bloques quelque part ? Réponds-moi et on regarde ensemble.',
+    `Quand ta nouvelle annonce te plaît, valide-la sur ta page de commande : ${x.url}`,
+    `Ensuite, ${inviter}`,
+    guide,
+    ...fin,
   ]).join('\n\n')
 }
 
-/** Où en est la commande, dans l'ordre */
-export function etapes(r: { recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; statut: string }): Array<{ nom: string; fait: boolean }> {
-  return [['Payée', true], ['Réponses et photos', !!r.recu_at], ['Préparée', r.statut === 'a_relire' || !!r.livre_at], ['Envoyée', !!r.livre_at], ['Validée par le client', !!r.feu_vert_at], ['En ligne', !!r.en_ligne_at]]
-    .map(([nom, fait]) => ({ nom: nom as string, fait: fait as boolean }))
+/** Le chemin d'une commande, avec la date de chaque étape passée */
+export function etapes(r: { paye_at: string; recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; statut: string }): Array<{ nom: string; fait: boolean; le: string | null }> {
+  const e = (nom: string, le: string | null, fait = !!le) => ({ nom, fait, le })
+  return [e('Payée', r.paye_at), e('Photos reçues', r.recu_at), e('Préparée', null, r.statut === 'a_relire' || !!r.livre_at), e('Envoyée', r.livre_at), e('Validée', r.feu_vert_at), e('En ligne', r.en_ligne_at)]
 }
 
 // ─── Délais ───────────────────────────────────────────────────────────
