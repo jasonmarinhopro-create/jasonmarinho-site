@@ -1,0 +1,63 @@
+{
+  "slug": "depannage-contrat-entretien-conciergerie",
+  "format": "reel",
+  "public": "pros",
+  "photo": "pexels:plombier outils réparation évier",
+  "musique": "elan",
+  "slides": [
+    {
+      "type": "couverture",
+      "kicker": "Plombier, électricien",
+      "titre": "Dépannage Airbnb : passe de la panne au *contrat*",
+      "sous_titre": "Un seul client peut te confier plusieurs logements."
+    },
+    {
+      "type": "point",
+      "titre": "Vise les *conciergeries*",
+      "texte": "Elles gèrent plusieurs logements. L'hôte seul, lui, appelle quand ça casse."
+    },
+    {
+      "type": "liste",
+      "kicker": "Ton offre",
+      "titre": "Deux promesses *simples*",
+      "items": [
+        "Une visite de contrôle avant la saison",
+        "Une priorité quand l'urgence tombe"
+      ]
+    },
+    {
+      "type": "point",
+      "titre": "Un forfait *par logement*",
+      "texte": "Écris ce qui est inclus, et ce qui passe par un devis."
+    },
+    {
+      "type": "astuce",
+      "kicker": "Le bon moment",
+      "titre": "Propose-le après un dépannage *réussi*",
+      "texte": "Pas trois mois plus tard, par e-mail."
+    }
+  ],
+  "legende": "Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus régulier.\n\nElle gère plusieurs logements et une panne la veille d'une arrivée lui coûte cher. Ce qu'elle cherche : une visite de contrôle avant la saison, et quelqu'un qui la fait passer en priorité quand ça lâche.\n\nTon forfait par logement tient sur une page : ce qui est inclus, ce qui passe par un devis, tes suppléments de nuit et de week-end.\n\nPour que les hôtes et les conciergeries te trouvent, ta fiche sur Guidhôte est gratuite, première demande offerte. Les 20 premiers pros du dépannage peuvent aussi choisir le tarif Fondateur : 39,98 € TTC par an, bloqué à vie.\n\nTu travailles déjà avec une conciergerie : oui ou non ?",
+  "hashtags": [
+    "#plombier",
+    "#conciergerie",
+    "#locationcourteduree"
+  ],
+  "lien": "https://guidhote.fr/blog/contrat-entretien-lcd-6-regles-vendre-abonnement-conciergeries-airbnb",
+  "story": {
+    "texte": "Artisan : le client qui t'appelle *toute l'année*",
+    "frames": [
+      {
+        "type": "astuce",
+        "kicker": "Après un dépannage",
+        "titre": "Envoie un bilan en *deux lignes*",
+        "texte": "Ce que tu as réparé, et ce qu'il faut surveiller dans le logement."
+      },
+      {
+        "type": "question",
+        "titre": "Dépannage à l'acte ou *contrat à l'année* ?",
+        "texte": "Réponds-moi en message."
+      }
+    ]
+  }
+}

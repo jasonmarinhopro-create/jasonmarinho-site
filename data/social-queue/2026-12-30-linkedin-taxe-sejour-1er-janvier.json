@@ -1,0 +1,72 @@
+{
+  "reseau": "linkedin",
+  "slug": "linkedin-taxe-sejour-1er-janvier",
+  "format": "carrousel",
+  "public": "hotes",
+  "slides": [
+    {
+      "type": "couverture",
+      "kicker": "Taxe de séjour",
+      "titre": "1er janvier : ton tarif de taxe de séjour a peut-être *changé*",
+      "sous_titre": "À vérifier si tu loues en direct."
+    },
+    {
+      "type": "point",
+      "titre": "Pourquoi le *1er janvier* ?",
+      "texte": "La commune ou l'intercommunalité décide avant le 1er juillet. Sa décision s'applique à partir du 1er janvier suivant."
+    },
+    {
+      "type": "chiffre",
+      "kicker": "Logement non classé",
+      "valeur": "1 à 5 %",
+      "label": "du prix de la nuit par personne, hors taxes, dans la limite du tarif le plus élevé adopté par la collectivité",
+      "source": "Service-Public, barème 2026"
+    },
+    {
+      "type": "liste",
+      "kicker": "Exemple à 5 %",
+      "titre": "100 € HT la nuit, *2 adultes*",
+      "items": [
+        "100 € divisés par 2 : 50 € par personne",
+        "5 % de 50 € : 2,50 € par personne",
+        "Pour 2 adultes : 5 € par nuit",
+        "Hors plafond local et taxes additionnelles"
+      ]
+    },
+    {
+      "type": "point",
+      "titre": "Meublé classé : un tarif *fixe*",
+      "texte": "Il dépend du nombre d'étoiles et se compte par personne et par nuit, au lieu d'un pourcentage."
+    },
+    {
+      "type": "liste",
+      "kicker": "À faire",
+      "titre": "Trois vérifications *cette semaine*",
+      "items": [
+        "Le tarif de ta commune sur le site officiel",
+        "Les taxes additionnelles éventuelles",
+        "Le montant écrit dans tes devis et contrats"
+      ]
+    }
+  ],
+  "legende": "Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne garantit qu'on te prévienne.\n\nLa règle est simple. La commune ou l'intercommunalité prend sa décision avant le 1er juillet, pour une application au 1er janvier suivant. Le barème national, lui, est revalorisé chaque année.\n\nSi la plateforme encaisse le paiement, c'est à elle de collecter la taxe. En réservation directe, c'est toi : tu la demandes au voyageur, puis tu la reverses.\n\nPour un logement non classé, le taux va de 1 à 5 % du prix de la nuit par personne, hors taxes, dans la limite du tarif le plus élevé adopté par la collectivité (règle 2026). Pour un meublé classé, c'est un tarif fixe selon le nombre d'étoiles. Des taxes additionnelles peuvent s'ajouter, comme en Île-de-France.\n\nAvant ta première réservation directe de 2027, cherche ta commune sur le site officiel des tarifs, puis corrige tes devis et tes contrats. En cas de doute, demande à ta mairie.\n\nEt toi, tu vérifies ce tarif chaque année, ou tu gardes celui de l'an dernier ?",
+  "hashtags": [
+    "#taxedesejour",
+    "#locationcourteduree"
+  ],
+  "lien": "https://guidhote.fr/blog/taxe-sejour-lcd-comment-collecter",
+  "sources": [
+    {
+      "titre": "Service-Public Entreprendre, taxe de séjour : quels sont les tarifs",
+      "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31635"
+    },
+    {
+      "titre": "Service-Public, meublé de tourisme",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2043"
+    },
+    {
+      "titre": "DGFiP, tarifs de la taxe de séjour par commune",
+      "url": "https://taxesejour.impots.gouv.fr/"
+    }
+  ]
+}
