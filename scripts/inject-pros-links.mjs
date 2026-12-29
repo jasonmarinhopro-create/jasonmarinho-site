@@ -45,29 +45,29 @@ function escHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
-// Bloc autonome : styles inline uniquement, aucune dépendance au CSS de la
-// page hôte (les pages devenir-hote et revenu ont des feuilles différentes).
+// Bloc autonome (29/12/2026, Jason : « d'habitude tu mets des belles images ») :
+// trois grandes photos cliquables, styles préfixés eq-, aucune dépendance au CSS
+// de la page hôte (guides et études ont des feuilles différentes).
+const PHOTOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/photos-etudes.json'), 'utf8'))
+const CSS = `.eq{max-width:1240px;margin:0 auto;padding:clamp(32px,4.5vw,56px) 0 0}.eq h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:#0F1A0D;margin:0 0 8px}.eq h2 em{color:#004C3F;font-style:italic;font-weight:300}.eq .eq-p{font-size:16px;line-height:1.6;color:#3D5038;margin:0 0 20px;max-width:760px}`
+  + `.eq-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}.eq .eq-c{position:relative;isolation:isolate;overflow:hidden;min-height:380px;border-radius:22px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;background:#004C3F}`
+  + `.eq-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.eq-c:hover img{transform:scale(1.05)}.eq-c:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,17,0) 20%,rgba(0,26,17,.55) 55%,rgba(0,26,17,.93) 100%)}.eq-c:focus-visible{outline:3px solid #FFD56B;outline-offset:3px}`
+  + `.eq-t{display:block;padding:24px 22px;width:100%}.eq-t b{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:clamp(22px,2vw,27px);line-height:1.15;color:#fff}.eq-t small{display:block;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.92);margin:7px 0 16px}.eq-t i.eq-b{display:inline-flex;align-items:center;gap:8px;background:#FFD56B;color:#0F1A0D;font-style:normal;font-weight:600;font-size:14px;border-radius:12px;padding:10px 16px}`
+  + `@media(prefers-reduced-motion:reduce){.eq-c img{transition:none}}@media(max-width:860px){.eq-g{grid-template-columns:1fr}.eq .eq-c{min-height:250px}.eq-t{padding:20px 18px}}`
+
 function blockHtml(c) {
   const pre = escHtml(prepo(c.name))
-  const name = escHtml(c.name)
-  const card = (href, icon, kicker, title, desc) => `
-    <a href="${href}" style="flex:1;min-width:250px;display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#fff;border:1px solid rgba(0,76,63,.12);border-radius:14px;text-decoration:none;transition:transform .18s,box-shadow .18s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 26px rgba(0,76,63,.10)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-      <span style="display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#004C3F"><i class="ph-bold ${icon}"></i>${kicker}</span>
-      <span style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:17px;color:#0F1A0D;line-height:1.3">${title}</span>
-      <span style="font-size:13px;color:#3D5038;line-height:1.6">${desc}</span>
-      <span style="font-size:12.5px;font-weight:600;color:#004C3F;margin-top:4px">Voir le guide →</span>
-    </a>`
+  const card = (href, img, titre, texte, bouton) => `
+    <a class="eq-c" href="${href}"><img src="/img/etudes/${img}.webp" srcset="/img/etudes/${img}-480.webp 480w, /img/etudes/${img}.webp 960w" sizes="(max-width:860px) 92vw, 520px" alt="" width="960" height="640" loading="lazy" decoding="async"><span class="eq-t"><b>${titre}</b><small>${texte}</small><i class="eq-b">${bouton} <span aria-hidden="true">→</span></i></span></a>`
+  const depannage = fs.existsSync(path.join(ROOT, `depannage-lcd-${c.slug}`, 'index.html'))
+  const auteurs = ['equipe-photo', 'equipe-menage', ...(depannage ? ['equipe-depannage'] : [])].map(k => PHOTOS[k])
   return `${START}
-<section style="max-width:1100px;margin:0 auto;padding:clamp(28px,4vw,44px) 0 0">
-  <div style="background:#F7F5F0;border:1px solid rgba(0,76,63,.09);border-radius:18px;padding:clamp(22px,3vw,32px)">
-    <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(19px,2.2vw,24px);font-weight:400;color:#0F1A0D;margin:0 0 6px;letter-spacing:-.3px">Ton équipe LCD <em style="color:#004C3F;font-style:italic;font-weight:300">${pre}</em></h2>
-    <p style="font-size:13.5px;color:#3D5038;margin:0 0 18px;line-height:1.65">Photos pro, ménage turnover et dépannage : les prestataires qui font la différence sur tes avis et ton taux de clic. Conseils ${pre} et annuaire des pros, sans commission.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-${card(`/photographe-lcd-${c.slug}`, 'ph-camera', 'Photographe', `Photographe &amp; vidéaste Airbnb ${pre}`, `Tarifs constatés ${pre}, les photos indispensables, comment briefer : et l'annuaire des pros.`)}
-${card(`/menage-lcd-${c.slug}`, 'ph-sparkle', 'Ménage turnover', `Ménage Airbnb ${pre} : équipes LCD`, `Tarifs turnover ${pre}, checklist complète, questions à poser : et l'annuaire des pros.`)}
-${fs.existsSync(path.join(ROOT, `depannage-lcd-${c.slug}`, 'index.html')) ? card(`/depannage-lcd-${c.slug}`, 'ph-wrench', 'Dépannage', `Plombier, électricien et dépannage ${pre}`, `Les pannes fréquentes entre deux voyageurs, les questions à poser : et l'annuaire des pros.`) : ''}
-    </div>
+<section class="eq"><style>${CSS}</style>
+  <h2>Ton équipe <em>${pre}</em></h2>
+  <p class="eq-p">Trois métiers changent tes avis et tes réservations. Tu les contactes directement, sans commission.</p>
+  <div class="eq-g">${card(`/photographe-lcd-${c.slug}`, 'equipe-photo', `Photographe et vidéaste ${pre}`, 'Les prix, les photos à demander et l\'annuaire des pros.', 'Trouver un photographe')}${card(`/menage-lcd-${c.slug}`, 'equipe-menage', `Équipe de ménage ${pre}`, 'Les tarifs entre deux voyageurs et la liste à leur donner.', 'Trouver une équipe')}${depannage ? card(`/depannage-lcd-${c.slug}`, 'equipe-depannage', `Dépannage ${pre}`, 'Fuite, panne, serrure : qui appeler avant l\'urgence.', 'Trouver un dépanneur') : ''}
   </div>
+  <p style="font-size:12.5px;color:#5B6B57;margin:10px 0 0">Photos d'ambiance : ${auteurs.map(a => `<a href="${a.page}" target="_blank" rel="noopener nofollow" style="color:inherit">${escHtml(a.auteur)}</a>`).join(', ')} (Pexels).</p>
 </section>
 ${END}`
 }
@@ -76,11 +76,12 @@ function inject(filePath, c, anchors) {
   if (!fs.existsSync(filePath)) return false
   let html = fs.readFileSync(filePath, 'utf8')
 
-  // Idempotence : retire le bloc existant
-  const s = html.indexOf(START)
-  const e = html.indexOf(END)
+  // Bloc déjà là : remplacé sur place, sans le déplacer (29/12/2026)
+  const s = html.indexOf(START), e = html.indexOf(END)
   if (s !== -1 && e !== -1) {
-    html = html.slice(0, s) + html.slice(e + END.length + 1)
+    const next = html.slice(0, s) + blockHtml(c) + html.slice(e + END.length)
+    if (next !== html) fs.writeFileSync(filePath, next, 'utf8')
+    return true
   }
 
   const block = blockHtml(c)

@@ -1,5 +1,15 @@
 // Sections propres aux études enrichies (scripts/data/etudes-villes.mjs), 29/12/2026.
 import { R } from './rentabilite-ville.mjs'
+import fs from 'node:fs'
+const PHOTOS = JSON.parse(fs.readFileSync(new URL('../../data/photos-etudes.json', import.meta.url), 'utf8'))
+/** Photo décorative (Pexels) : légère sur téléphone, chargée à l'approche */
+const photo = (k, alt = '') => {
+  if (!PHOTOS[k]) throw new Error('photo manquante : ' + k)
+  return `<img src="/img/etudes/${k}.webp" srcset="/img/etudes/${k}-480.webp 480w, /img/etudes/${k}.webp 960w" sizes="(max-width:860px) 92vw, 600px" alt="${alt}" width="960" height="640" loading="lazy" decoding="async">`
+}
+const MOIS = 'JFMAMJJASOND'
+const annee = l => `<span class="an" aria-hidden="true">${[...MOIS].map((m, i) => `<i${l.includes(i + 1) ? ' class="on"' : ''}>${m}</i>`).join('')}</span>`
+const credits = l => `<p class="src">Photos : ${[...new Map(l.map(k => [PHOTOS[k].auteur, PHOTOS[k].page]))].map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener nofollow">${a}</a>`).join(', ')} (Pexels). Images d'ambiance.</p>`
 const lien = s => `<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`
 const src = l => `<p class="src">Source${l.length > 1 ? 's' : ''} : ${l.map(lien).join(', ')}.</p>`
 const sec = (tag, h, corps, id = '') => `<section class="sec"${id ? ` id="${id}"` : ''}>\n  <div class="wrap">\n    <div class="tag">${tag}</div>\n    <h2>${h}</h2>\n${corps}\n  </div>\n</section>`
@@ -16,7 +26,14 @@ export const ETUDE_CSS = `
     .duo .card a{color:var(--g);text-underline-offset:3px}
     .duo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}.duo .card b,.trio .card b{display:block;font-weight:600;font-size:16px;margin-bottom:4px}.duo .card span,.trio .card span{display:block;font-size:15px;line-height:1.6;color:var(--tm)}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .sec details.plus{margin:0}.sec details.plus summary{font-family:inherit;font-size:15px}
-    @media(max-width:860px){.rt,.duel,.duo,.trio{grid-template-columns:1fr}}`
+    .mos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}.mos figure{position:relative;margin:0;grid-column:span 2;min-height:300px;border-radius:22px;overflow:hidden;color:#fff;background:var(--g);isolation:isolate;display:flex;align-items:flex-end}
+    .mos.n4 figure:nth-child(4n+1),.mos.n4 figure:nth-child(4n){grid-column:span 3}.mos.n4 figure{grid-column:span 3}.mos.n5 figure:nth-child(-n+2){grid-column:span 3}.mos.n8{grid-template-columns:repeat(4,1fr)}.mos.n8 figure{grid-column:span 1;min-height:270px}
+    .mos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.mos figure:hover img{transform:scale(1.05)}.mos figure:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,17,.08) 0%,rgba(0,26,17,.5) 48%,rgba(0,26,17,.92) 100%)}
+    .mos figcaption{padding:20px 20px 18px;width:100%}.mos small{display:block;font-size:13px;font-weight:600;color:var(--y);margin-bottom:4px}.mos strong{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:clamp(21px,2vw,26px);line-height:1.15;letter-spacing:-.01em}.mos p{color:rgba(255,255,255,.92);font-size:14.5px;line-height:1.5;margin:6px 0 0;max-width:46ch}
+    .mos .prix{display:flex;align-items:baseline;gap:7px;margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.9)}.mos .prix b{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:300;font-size:32px;line-height:1.1;color:var(--y)}
+    .an{display:flex;gap:3px;margin-top:14px}.an i{flex:1;max-width:26px;text-align:center;font-style:normal;font-size:11px;line-height:20px;border-radius:6px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.75)}.an .on{background:var(--y);color:#0F1A0D;font-weight:700}
+    @media(prefers-reduced-motion:reduce){.mos img{transition:none}}
+    @media(max-width:860px){.rt,.duel,.duo,.trio{grid-template-columns:1fr}.mos,.mos.n8{grid-template-columns:1fr 1fr;gap:10px}.mos figure,.mos.n4 figure,.mos.n5 figure:nth-child(-n+2){grid-column:1/-1;min-height:250px}.mos.n8 figure,.mos.q.n4 figure{grid-column:span 1;min-height:230px}.mos.n8 figcaption,.mos.q.n4 figcaption{padding:14px}.mos.n8 p,.mos.q.n4 p{font-size:13.5px}.mos.n8 .prix,.mos.q.n4 .prix{flex-wrap:wrap;gap:0 6px}.mos.n8 .prix b,.mos.q.n4 .prix b{font-size:27px}}`
 
 export function sectionsEtude(ville, E, c, e) {
   const lignes = [...E.ou.lignes ?? []]
@@ -29,6 +46,12 @@ export function sectionsEtude(ville, E, c, e) {
   const evo = E.voyageurs && (E.voyageurs.nuits / E.voyageurs.avant - 1) * 100
   const an = Math.max(200, c.n, c.seuil) * 1.12
   const cartes = l => l.map(([t, x]) => `<div class="card"><b>${t}</b><span>${x}</span></div>`).join('')
+  const mosaique = (l, q) => `<div class="mos n${l.length}${q ? ' q' : ''}">${l.join('')}</div>`
+  const quartier = x => {
+    const p = x.arr && parts.find(y => y.n === x.arr)
+    const val = x.valeur ? [x.valeur, x.unite] : p ? (E.ou.nuits ? [e(E.ou.nuits[x.arr - 1]), 'la nuit'] : [e(p.prixM2), 'le m²']) : null
+    return `<figure>${photo(x.img)}<figcaption>${x.arr ? `<small>${ORD(x.arr)} arrondissement</small>` : ''}<strong>${x.nom}</strong>${val ? `<span class="prix"><b>${val[0]}</b>${val[1]}</span>` : ''}<p>${x.texte}</p></figcaption></figure>`
+  }
   const solde = Math.round(c.solde / 10) * 10
   return {
     retenir: sec('L\'essentiel', `Ce qu'il faut savoir <em>avant de te lancer</em>`, `    <ul class="rt">${E.retenir(c, e).map(x => `<li>${x}</li>`).join('')}</ul>`),
@@ -47,11 +70,11 @@ export function sectionsEtude(ville, E, c, e) {
     <div class="chif"><div><b>${e(c.achat)}</b>pour un T2 de ${R.surface} m²</div><div><b>${e(c.mens)}</b>de crédit par mois</div><div><b>${solde < 0 ? '- ' : ''}${e(Math.abs(solde))}</b>${solde < 0 ? 'à ajouter chaque mois' : 'de marge par mois'}, avant charges et impôts</div></div>
     <p class="src">Frais de notaire de 8 %, apport de 20 %, 25 ans à 3,7 % plus assurance. Sources : ${lien(DVF)}. Refais le calcul avec ton budget dans <a href="https://app.guidhote.fr/dashboard/investir">Mon achat</a>.</p>`),
       sec(E.ou.tag, E.ou.titre, `    <p>${E.ou.texte}</p>
-${E.ou.cartes ? `    <div class="quartiers">${cartes(E.ou.cartes)}</div>` : `    ${table(lignes.slice(0, 8))}${lignes.length > 8 ? `\n    <details class="plus"><summary>Voir les ${lignes.length - 8} autres</summary>${table(lignes.slice(8))}</details>` : ''}`}
-${E.ou.apres ? `    <p>${E.ou.apres}</p>\n` : ''}${E.ou.source ? '    ' + src(E.ou.nuits ? [E.ou.source, DVF] : [E.ou.source]) : E.ou.insee ? '    ' + src([DVF, ANIL]) : ''}`),
+    ${mosaique(E.ou.photos.map(quartier), true)}${lignes.length ? `\n    <details class="plus"><summary>Comparer les ${lignes.length} arrondissements</summary>${table(lignes)}</details>` : ''}
+${E.ou.apres ? `    <p>${E.ou.apres}</p>\n` : ''}${E.ou.source ? '    ' + src(E.ou.nuits ? [E.ou.source, DVF] : [E.ou.source]) : E.ou.insee ? '    ' + src([DVF, ANIL]) : ''}\n    ${credits(E.ou.photos.map(x => x.img))}`),
       v ? sec('Voyageurs', `Qui réserve <em>à ${ville}</em>`, `    <div class="chif"><div><b>${E.voyageurs.nuits.toLocaleString('fr-FR').replace(/\s/g, ' ')}</b>nuits louées en 2025 dans l'agglomération</div><div><b>${evo > 0 ? '+' : '-'} ${Math.abs(evo).toFixed(0)} %</b>par rapport à 2024</div><div><b>${Math.round(E.voyageurs.etrangers / E.voyageurs.nuitees * 100)} %</b>de nuitées de voyageurs étrangers</div><div><b>${v.sejour} nuits</b>par séjour</div></div>
     <p>${E.voyageursTexte(v)}</p>`) : '',
-      sec('Calendrier', `Quand monter <em>ton prix</em>`, `    <ul class="seasons">${E.temps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>\n    ${src(E.tempsSource)}`),
+      sec('Calendrier', `L'année <em>à ${ville}</em>, saison par saison`, `    ${mosaique(E.temps.map(x => `<figure>${photo(x.img)}<figcaption><small>${x.quand}</small><strong>${x.titre}</strong><p>${x.texte}</p>${annee(x.mois)}</figcaption></figure>`))}\n    ${src(E.tempsSource)}\n    ${credits(E.temps.map(x => x.img))}`),
       sec('Réglementation', `Les règles <em>à ${ville}</em>`, `    <div class="duo">${cartes(E.regles)}</div>\n    <p class="src" style="margin-top:14px">Vérifié le 29 décembre 2026. ${lien(E.reglesSource)}. Le téléservice national d'enregistrement a pris du retard : en attendant, ta déclaration passe par ta mairie.</p>`, 'regles'),
       sec('Conseils', `Trois idées <em>pour ${ville}</em>`, `    <div class="trio">${cartes(E.idees)}</div>`),
     ].filter(Boolean).join('\n\n'),
