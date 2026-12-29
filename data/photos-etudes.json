@@ -1,0 +1,267 @@
+{
+ "equipe-photo": {
+  "id": 2880885,
+  "auteur": "Vidal Balielo Jr.",
+  "page": "https://www.pexels.com/photo/man-using-black-dslr-camera-2880885/"
+ },
+ "equipe-menage": {
+  "id": 9462742,
+  "auteur": "Liliana Drew",
+  "page": "https://www.pexels.com/photo/housekeepers-changing-bedding-in-hotel-room-9462742/"
+ },
+ "equipe-depannage": {
+  "id": 29226620,
+  "auteur": "Sergei Starostin",
+  "page": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/"
+ },
+ "paris-hiver": {
+  "id": 35649473,
+  "auteur": "Noe Garde",
+  "page": "https://www.pexels.com/photo/snowy-day-in-paris-near-notre-dame-35649473/"
+ },
+ "paris-printemps": {
+  "id": 31250191,
+  "auteur": "Svitlana Shakalova",
+  "page": "https://www.pexels.com/photo/blooming-magnolia-near-louvre-museum-31250191/"
+ },
+ "paris-tennis": {
+  "id": 5739115,
+  "auteur": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/tennis-ball-on-the-ground-5739115/"
+ },
+ "paris-ete": {
+  "id": 2519213,
+  "auteur": "Laura Stanley",
+  "page": "https://www.pexels.com/photo/people-on-road-beside-body-of-water-2519213/"
+ },
+ "paris-rentree": {
+  "id": 35285387,
+  "auteur": "Céline  |",
+  "page": "https://www.pexels.com/photo/charming-parisian-streetscape-in-autumn-35285387/"
+ },
+ "paris-noel": {
+  "id": 10770461,
+  "auteur": "Pierre Blaché",
+  "page": "https://www.pexels.com/photo/motor-vehicles-on-the-road-10770461/"
+ },
+ "paris-louvre": {
+  "id": 33613260,
+  "auteur": "Ludovic Delot",
+  "page": "https://www.pexels.com/photo/louvre-pyramid-on-a-sunny-day-in-paris-33613260/"
+ },
+ "paris-marais": {
+  "id": 39604991,
+  "auteur": "letizia",
+  "page": "https://www.pexels.com/photo/vibrant-day-at-place-des-vosges-paris-39604991/"
+ },
+ "paris-saint-germain": {
+  "id": 30498985,
+  "auteur": "Tatiana",
+  "page": "https://www.pexels.com/photo/charming-parisian-cafe-on-a-quiet-street-corner-30498985/"
+ },
+ "paris-canal": {
+  "id": 14348452,
+  "auteur": "Carina Profunser",
+  "page": "https://www.pexels.com/photo/panorama-of-canal-saint-martin-paris-france-14348452/"
+ },
+ "paris-montmartre": {
+  "id": 9510772,
+  "auteur": "Jose D´Alessandro",
+  "page": "https://www.pexels.com/photo/photograph-of-the-la-maison-rose-9510772/"
+ },
+ "paris-bastille": {
+  "id": 11948738,
+  "auteur": "Bruno Charlier",
+  "page": "https://www.pexels.com/photo/place-de-la-bastille-in-paris-france-11948738/"
+ },
+ "paris-eiffel": {
+  "id": 33679528,
+  "auteur": "Serhii Kovalov",
+  "page": "https://www.pexels.com/photo/elegant-paris-street-view-with-eiffel-tower-33679528/"
+ },
+ "paris-buttes": {
+  "id": 32224601,
+  "auteur": "Jing Zhan",
+  "page": "https://www.pexels.com/photo/scenic-view-of-buttes-chaumont-in-paris-32224601/"
+ },
+ "nice-carnaval": {
+  "id": 31695371,
+  "auteur": "Raouf Meftah",
+  "page": "https://www.pexels.com/photo/colorful-street-carnival-performer-in-menton-31695371/"
+ },
+ "nice-mai": {
+  "id": 30608241,
+  "auteur": "Jean-Paul Wettstein",
+  "page": "https://www.pexels.com/photo/monaco-marina-overlooking-stunning-sea-and-yachts-30608241/"
+ },
+ "nice-ete": {
+  "id": 31312436,
+  "auteur": "Balázs Gábor",
+  "page": "https://www.pexels.com/photo/sunny-beach-day-on-nice-french-riviera-31312436/"
+ },
+ "nice-novembre": {
+  "id": 28602952,
+  "auteur": "Huy Phan",
+  "page": "https://www.pexels.com/photo/sunny-day-at-nice-beach-promenade-28602952/"
+ },
+ "nice-vieux": {
+  "id": 7102924,
+  "auteur": "Helena Jankovičová Kováčová",
+  "page": "https://www.pexels.com/photo/people-walking-on-street-near-buildings-7102924/"
+ },
+ "nice-port": {
+  "id": 32762242,
+  "auteur": "Konstantia Germanou",
+  "page": "https://www.pexels.com/photo/colorful-boats-docked-in-nice-harbor-france-32762242/"
+ },
+ "nice-centre": {
+  "id": 32783746,
+  "auteur": "Tomal Bhattacharjee",
+  "page": "https://www.pexels.com/photo/place-massena-fountain-in-nice-during-daytime-32783746/"
+ },
+ "nice-ouest": {
+  "id": 7166574,
+  "auteur": "Nathan Shingleton",
+  "page": "https://www.pexels.com/photo/aerial-view-of-beach-7166574/"
+ },
+ "toulouse-semaine": {
+  "id": 39205241,
+  "auteur": "Vitaly Gariev",
+  "page": "https://www.pexels.com/photo/business-travelers-working-in-hotel-room-39205241/"
+ },
+ "toulouse-foire": {
+  "id": 35138560,
+  "auteur": "Tahir Xəlfəquliyev",
+  "page": "https://www.pexels.com/photo/modern-trade-show-exhibition-with-busy-attendees-35138560/"
+ },
+ "toulouse-printemps": {
+  "id": 30753255,
+  "auteur": "TBD Traveller",
+  "page": "https://www.pexels.com/photo/sunny-day-at-toulouse-riverside-park-30753255/"
+ },
+ "toulouse-match": {
+  "id": 29715720,
+  "auteur": "Ollie Craig",
+  "page": "https://www.pexels.com/photo/dynamic-night-rugby-match-in-england-29715720/"
+ },
+ "toulouse-ete": {
+  "id": 13793113,
+  "auteur": "Oscar Ruiz",
+  "page": "https://www.pexels.com/photo/a-red-space-rocket-13793113/"
+ },
+ "toulouse-capitole": {
+  "id": 30753238,
+  "auteur": "TBD Traveller",
+  "page": "https://www.pexels.com/photo/historic-capitole-building-in-toulouse-france-30753238/"
+ },
+ "toulouse-cyprien": {
+  "id": 30753243,
+  "auteur": "TBD Traveller",
+  "page": "https://www.pexels.com/photo/pont-saint-pierre-and-dome-in-toulouse-30753243/"
+ },
+ "toulouse-brique": {
+  "id": 30753244,
+  "auteur": "TBD Traveller",
+  "page": "https://www.pexels.com/photo/charming-street-in-toulouse-france-30753244/"
+ },
+ "toulouse-blagnac": {
+  "id": 30756546,
+  "auteur": "Joerg Mangelsen",
+  "page": "https://www.pexels.com/photo/commercial-aircraft-on-airport-runway-at-dawn-30756546/"
+ },
+ "toulouse-canal": {
+  "id": 19130822,
+  "auteur": "charry jin",
+  "page": "https://www.pexels.com/photo/barren-trees-reflecting-in-canal-in-autumn-19130822/"
+ },
+ "marseille-calanques": {
+  "id": 39184872,
+  "auteur": "Bingqian Li",
+  "page": "https://www.pexels.com/photo/scenic-calanques-cove-in-provence-with-crystal-waters-39184872/"
+ },
+ "marseille-sirha": {
+  "id": 2977514,
+  "auteur": "Rene Terp",
+  "page": "https://www.pexels.com/photo/man-in-white-top-standing-beside-plates-2977514/"
+ },
+ "marseille-mai": {
+  "id": 41695706,
+  "auteur": "Bingqian Li",
+  "page": "https://www.pexels.com/photo/sailboats-near-palais-du-pharo-marseille-41695706/"
+ },
+ "marseille-septembre": {
+  "id": 29167737,
+  "auteur": "Quentin Guiot",
+  "page": "https://www.pexels.com/photo/sunset-over-marseille-coastline-in-france-29167737/"
+ },
+ "marseille-stade": {
+  "id": 19918607,
+  "auteur": "Altan KENDİRCİ",
+  "page": "https://www.pexels.com/photo/people-on-stadium-during-soccer-game-19918607/"
+ },
+ "marseille-vieux-port": {
+  "id": 35241829,
+  "auteur": "Stephan Leuzinger",
+  "page": "https://www.pexels.com/photo/scenic-view-of-marseille-s-old-port-in-summer-35241829/"
+ },
+ "marseille-panier": {
+  "id": 20121165,
+  "auteur": "Nadine Ginzel",
+  "page": "https://www.pexels.com/photo/wooden-door-on-a-street-market-20121165/"
+ },
+ "marseille-corniche": {
+  "id": 16574602,
+  "auteur": "Cynrar",
+  "page": "https://www.pexels.com/photo/palais-du-pharo-on-sea-coast-in-marseilles-16574602/"
+ },
+ "marseille-bonne-mere": {
+  "id": 29803747,
+  "auteur": "Quentin Guiot",
+  "page": "https://www.pexels.com/photo/scenic-view-of-old-port-and-notre-dame-de-la-garde-29803747/"
+ },
+ "megeve-ski": {
+  "id": 12178581,
+  "auteur": "Anselme Courau",
+  "page": "https://www.pexels.com/photo/skier-skiing-down-the-mountain-slope-12178581/"
+ },
+ "megeve-noel": {
+  "id": 41677023,
+  "auteur": "Magda Ehlers",
+  "page": "https://www.pexels.com/photo/charming-winter-carousel-in-snowy-alpine-village-41677023/"
+ },
+ "megeve-fevrier": {
+  "id": 9283159,
+  "auteur": "Macourt Media",
+  "page": "https://www.pexels.com/photo/people-skiing-on-snow-covered-ground-9283159/"
+ },
+ "megeve-ete": {
+  "id": 34777878,
+  "auteur": "Gilles QUERTIER",
+  "page": "https://www.pexels.com/photo/scenic-view-of-mont-blanc-and-alpine-village-34777878/"
+ },
+ "megeve-automne": {
+  "id": 35052331,
+  "auteur": "PlaneTrip Web",
+  "page": "https://www.pexels.com/photo/autumn-in-grindelwald-with-snow-capped-alps-35052331/"
+ },
+ "megeve-village": {
+  "id": 19727170,
+  "auteur": "Ryan Klaus",
+  "page": "https://www.pexels.com/photo/a-snowy-landscape-with-a-mountain-range-and-ski-slopes-19727170/"
+ },
+ "megeve-rochebrune": {
+  "id": 16032534,
+  "auteur": "Adrien Olichon",
+  "page": "https://www.pexels.com/photo/ski-lift-in-mountains-16032534/"
+ },
+ "megeve-arbois": {
+  "id": 19727169,
+  "auteur": "Ryan Klaus",
+  "page": "https://www.pexels.com/photo/a-view-of-a-snowy-mountain-range-with-a-ski-slope-19727169/"
+ },
+ "megeve-jaillet": {
+  "id": 19727174,
+  "auteur": "Ryan Klaus",
+  "page": "https://www.pexels.com/photo/a-snowy-landscape-with-trees-and-snow-19727174/"
+ }
+}
