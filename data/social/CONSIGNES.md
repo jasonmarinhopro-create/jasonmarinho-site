@@ -295,10 +295,13 @@ tirets, unique ; jamais un slug déjà présent dans l'historique).
 - `photo` sur une **diapositive** (`point`, `liste`, `chiffre`, `astuce`) :
   la diapositive passe sur la photo, assombrie. Une ou deux par carrousel au
   plus, pour rythmer ; jamais sur toutes.
-- `musique` (Reel, facultatif) : `"lumiere"` (douce, guitare), `"matin"`
-  (piano posé), `"elan"` (rythmée), `"calme"` (feutrée) ou `false` (muet).
-  Sans le champ : une des quatre, choisie d'après le slug. Pistes originales
-  de la marque, aucune mention à faire.
+- `musique` (Reel) : **ne pas mettre le champ**, sauf raison précise. Chaque Reel
+  prend alors le morceau qui a servi il y a le plus longtemps : huit pièces
+  originales de la marque, aucune mention à faire. Pour coller à un sujet :
+  `"terrasse"` (bossa, guitare), `"guinguette"` (swing manouche, accordéon),
+  `"comptoir"` (jazz lo-fi), `"soleil"` (pop acoustique joyeuse), `"groove"`
+  (funk), `"rivage"` (tropical, marimba), `"horizon"` (piano et cordes),
+  `"minuit"` (house douce), ou `false` (muet).
 - `"style": "jaune"` sur la `couverture` (sans photo) : fond jaune de la
   marque, titre noir. À alterner avec les couvertures photo, pour que le
   profil ne soit pas une suite d'images vertes.

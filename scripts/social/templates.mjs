@@ -52,7 +52,7 @@ export function assertNoBlank(html) {
 export function normalizeSlides(spec) {
   const slides = numberPoints(spec.slides)
   if (spec.format !== 'photo' && !slides.some(s => s.type === 'fin')) {
-    slides.push({ type: 'fin', titre: spec.public === 'pros' ? 'Rejoins *l’annuaire*' : 'Tout est sur *le site*', texte: '', bouton: 'Lien en bio' })
+    slides.push({ type: 'fin', titre: spec.public === 'pros' ? 'Rejoins *l’annuaire*' : 'Tout est sur *le site*', texte: '', bouton: spec.reseau === 'linkedin' ? 'Lien en commentaire' : 'Lien en bio' })
   }
   return slides
 }

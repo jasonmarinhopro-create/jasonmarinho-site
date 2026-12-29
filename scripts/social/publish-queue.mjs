@@ -35,6 +35,8 @@ const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' }
 // était pris pour « stories-lyon-fete-des-lumieres », déjà publiée, et le Reel n'est pas parti)
 const sameSlug = (url, slug) => String(url).includes(`/auto/`) && new RegExp(`/auto/\\d{4}-\\d{2}-\\d{2}-${slug.replace(/[^a-z0-9-]/gi, '')}/`).test(url)
 const USED_FILE = path.join(ROOT, 'data/social/photos-utilisees.json')
+const MUSIQUES_FILE = path.join(ROOT, 'data/social/musiques-utilisees.json')
+const musiques = readUsed(MUSIQUES_FILE)
 const TODAY = new Date().toISOString().slice(0, 10)
 const usedPhotos = readUsed(USED_FILE)
 let usedChanged = false
@@ -110,10 +112,11 @@ async function publishOne(file) {
   let media
   let coverFile
   if (spec.format === 'reel') {
-    const r = await renderReel(spec, out)
+    const r = await renderReel(spec, out, musiques)
+    if (r.musique) { musiques[r.musique] = new Date().toISOString(); fs.writeFileSync(MUSIQUES_FILE, JSON.stringify(musiques, null, 2) + '\n') }
     media = [await upload(r.mp4, `${dir}/reel.mp4`), await upload(r.cover, `${dir}/cover.jpg`)]
     coverFile = r.cover
-    console.log(`::notice title=Reel rendu::${r.seconds.toFixed(1)} s, ${fs.statSync(r.mp4).size} o`)
+    console.log(`::notice title=Reel rendu::${r.seconds.toFixed(1)} s, musique ${r.musique}, ${fs.statSync(r.mp4).size} o`)
   } else {
     const files = await renderFeed(spec, out)
     media = []

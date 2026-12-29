@@ -30,9 +30,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Vidéo sortie : lecteur sur le site, post Facebook et carrousel LinkedIn (29/12/2026)
+  partager:
+    if: ${{ !inputs.essai }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: guidhote  # YOUTUBE_API_KEY y est rangée
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Partager les vidéos sorties
+        id: p
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          [ -n "$YOUTUBE_API_KEY" ] || { echo "::error::Secret YOUTUBE_API_KEY absent"; exit 1; }
+          pip install -q pillow
+          R=0; node scripts/youtube/partage.mjs || R=$?
+          node scripts/inject-videos.mjs
+          git add -A data/youtube/programme.json data/social-queue img/video services blog
+          if git diff --cached --quiet; then echo "Rien à partager"; exit $R; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(youtube): vidéo partagée sur le site et les réseaux"
+          OK=0; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && OK=1 && break; sleep $((i*5)); done
+          [ "$OK" = 1 ] || exit 1
+          echo "fait=1" >> "$GITHUB_OUTPUT"; exit $R
+      # Un push de robot ne lance aucun workflow : site et file des réseaux lancés ici
+      - name: Mise en ligne et file des réseaux
+        if: always() && steps.p.outputs.fait == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh workflow run guidhote-mise-en-ligne.yml -R "$GITHUB_REPOSITORY" --ref main -f cible=site -f raison="Vidéo YouTube" || echo "::warning::mise en ligne non lancée (elle passera cette nuit)"
+          gh workflow run reseaux-sociaux.yml -R "$GITHUB_REPOSITORY" --ref main -f taches=queue || echo "::warning::file non lancée (elle passera au prochain passage)"
+
   guide:
+    needs: partager
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    environment: guidhote  # MAKE_YOUTUBE_WEBHOOK y est rangé (29/12/2026 : envoi échoué sans lui)
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -40,13 +80,16 @@ jobs:
       ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # avec le calendrier que « partager » vient de pousser
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
 
       - name: Vidéo en attente
         id: v
-        env: { SLUG: '${{ inputs.slug }}' }
+        env: { SLUG: '${{ inputs.slug }}', MAKE: '${{ secrets.MAKE_YOUTUBE_WEBHOOK }}' }
         run: |
+          # Vérifié avant la demi-heure de fabrication, pas après
+          [ -n "$MAKE" ] || [ "$ESSAI" = true ] || { echo "::error::Secret MAKE_YOUTUBE_WEBHOOK absent"; exit 1; }
           if [ -n "$SLUG" ]; then case "$SLUG" in *[!a-z0-9-]*) echo "slug invalide"; exit 1 ;; esac; S="$SLUG"; else S=$(node scripts/youtube/fabrique.mjs suivante); fi
           echo "slug=$S" >> "$GITHUB_OUTPUT"; echo "Vidéo : ${S:-aucune}"
 

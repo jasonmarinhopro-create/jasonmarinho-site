@@ -1,0 +1,233 @@
+{
+  "slug": "taxe-de-sejour",
+  "verifie": "2026-12-29",
+  "essentiel": [
+    "La taxe de séjour est votée par la commune et payée par le voyageur. Elle ne fait que passer entre tes mains.",
+    "Si Airbnb encaisse le paiement, Airbnb s’en charge. En réservation directe, c’est à toi de la demander et de la reverser.",
+    "Dans l’exemple, 4 nuits à 100 € pour 2 adultes font 22 € de taxe. Avec le tarif de ta commune, le montant change."
+  ],
+  "calcul": [
+    [
+      "Prix de la nuit par personne : 100 € ÷ 2",
+      "50,00 €"
+    ],
+    [
+      "Taux voté de 5 %, par adulte et par nuit",
+      "2,50 €"
+    ],
+    [
+      "2 adultes × 4 nuits",
+      "20,00 €"
+    ],
+    [
+      "Taxe du département : 10 % de 20 €",
+      "2,00 €"
+    ],
+    [
+      "Taxe à collecter, en plus des 400 €",
+      "22,00 €"
+    ]
+  ],
+  "points": [
+    {
+      "titre": "Une taxe de la commune, payée par le voyageur",
+      "simple": "Une commune (ou un groupement de communes) peut décider de faire payer une petite somme aux touristes, pour financer ce qui les accueille. Le conseil vote les tarifs. Ce n’est pas un impôt sur tes revenus.",
+      "exemple": "Le voyageur paie 400 € pour son séjour et 22 € de taxe. Les 400 € sont pour toi, les 22 € pour la commune et le département.",
+      "attention": "Toutes les communes ne l’ont pas votée. Le site officiel te dit si la tienne l’applique.",
+      "sources": [
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        },
+        {
+          "nom": "Tarifs officiels par commune, impots.gouv.fr",
+          "url": "https://taxesejour.impots.gouv.fr"
+        }
+      ]
+    },
+    {
+      "titre": "Sur Airbnb, la plateforme s’en occupe",
+      "simple": "Une plateforme qui encaisse le paiement pour un loueur non professionnel doit collecter la taxe et la reverser à la commune. C’est le cas d’Airbnb. Tu n’as rien à demander à ton voyageur.",
+      "exemple": "Ton voyageur voit la taxe sur le détail de son paiement Airbnb. Elle n’apparaît pas dans ce que tu reçois.",
+      "attention": "Si tu es loueur professionnel, ou si la plateforme n’encaisse pas le paiement, vérifie qui collecte : cela peut être toi.",
+      "sources": [
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        },
+        {
+          "nom": "Légifrance, code des collectivités, articles L2333-26 et suivants",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192283/"
+        }
+      ]
+    },
+    {
+      "titre": "En réservation directe, c’est à toi",
+      "simple": "Sans intermédiaire qui encaisse, l’hébergeur est responsable : il demande la taxe au voyageur, garde la trace de ses séjours et reverse le total à la commune.",
+      "exemple": "Un ancien voyageur réserve chez toi par téléphone : tu ajoutes la taxe à son prix.",
+      "attention": "Cela vaut aussi pour Driing : vérifie toujours si l’outil que tu utilises collecte la taxe ou la calcule seulement. Et dis que tu es co-fondateur quand tu en parles.",
+      "sources": [
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        }
+      ]
+    },
+    {
+      "titre": "Meublé non classé : un pourcentage du prix",
+      "simple": "Sans étoiles officielles, la commune choisit un taux entre 1 et 5 %. Il s’applique au prix de la nuit par personne, hors taxes.",
+      "exemple": "100 € la nuit à 2 : 50 € par personne. À 5 %, cela fait 2,50 € par adulte et par nuit.",
+      "attention": "Il y a un plafond : le tarif le plus élevé voté par la commune pour les hébergements classés. Beaucoup d’articles parlent encore du tarif des hôtels 4 étoiles, c’est l’ancienne règle.",
+      "sources": [
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        },
+        {
+          "nom": "Légifrance, code des collectivités, articles L2333-26 et suivants",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192283/"
+        }
+      ]
+    },
+    {
+      "titre": "Les 10 % du département, et le cas de l’Île-de-France",
+      "simple": "Le département peut ajouter 10 % de la taxe de la commune. Attention : c’est 10 % de la taxe, pas 10 % du séjour.",
+      "exemple": "20 € de taxe communale, donc 2 € pour le département.",
+      "attention": "En Île-de-France, d’autres taxes régionales s’ajoutent et le montant grimpe beaucoup. À Paris, un non classé pouvait atteindre 15,93 € par adulte et par nuit en 2026. L’exemple de la vidéo ne vaut pas pour l’Île-de-France.",
+      "sources": [
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        },
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        }
+      ]
+    },
+    {
+      "titre": "Les enfants ne paient pas",
+      "simple": "Les moins de 18 ans sont exonérés. D’autres cas existent, comme les saisonniers qui travaillent dans la commune.",
+      "exemple": "100 € la nuit, 2 adultes et 1 enfant : 33,33 € par personne, 1,67 € par adulte et par nuit. Sur 4 nuits, avec le département, environ 14,70 € au lieu de 22 €.",
+      "attention": "L’enfant compte pour diviser le prix, mais pas pour payer. C’est ce qui fait baisser la taxe des familles.",
+      "sources": [
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        },
+        {
+          "nom": "Légifrance, code des collectivités, articles L2333-26 et suivants",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070633/LEGISCTA000006192283/"
+        }
+      ]
+    },
+    {
+      "titre": "Meublé classé : un tarif fixe",
+      "simple": "Avec un classement officiel de 1 à 5 étoiles, la taxe devient un montant fixe par adulte et par nuit, voté par la commune pour chaque niveau.",
+      "exemple": "À 1,50 € pour 3 étoiles : 1,50 × 2 × 4 = 12 €, plus 10 % = 13,20 €.",
+      "attention": "1,50 € est un exemple. Si ta nuit est très peu chère, le tarif fixe peut coûter plus que le pourcentage. Et les étoiles officielles ne sont pas les avis d’Airbnb.",
+      "sources": [
+        {
+          "nom": "Tarifs officiels par commune, impots.gouv.fr",
+          "url": "https://taxesejour.impots.gouv.fr"
+        },
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        }
+      ]
+    },
+    {
+      "titre": "Ce que tu dois faire en direct",
+      "simple": "Trouver le tarif officiel, afficher la taxe à part, noter chaque séjour (dates, nombre d’adultes, montant), puis déclarer et reverser à la date choisie par la commune.",
+      "exemple": "Un simple tableau avec une ligne par séjour suffit pour ne rien oublier au moment de reverser.",
+      "attention": "Si tu oublies, la commune peut te réclamer la taxe et appliquer des amendes. Je n’ai pas donné de montant dans la vidéo, car les sources se contredisent.",
+      "sources": [
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        },
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        }
+      ]
+    },
+    {
+      "titre": "Au réel ou au forfait",
+      "simple": "Le plus souvent, la taxe est « au réel » : le voyageur paie pour ses nuits. Certaines communes ont choisi le « forfait » : l’hébergeur paie une somme calculée sur sa capacité d’accueil, même si le logement est vide.",
+      "exemple": "Au forfait, le calcul de la vidéo ne s’applique pas et les exonérations des enfants non plus.",
+      "attention": "Seule ta mairie ou le site officiel te le dit. Un appel suffit.",
+      "sources": [
+        {
+          "nom": "economie.gouv.fr, les obligations des hébergeurs",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/taxe-de-sejour-quelles-sont-les-obligations-des-hebergeurs"
+        },
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        }
+      ]
+    },
+    {
+      "titre": "Pourquoi vérifier en janvier",
+      "simple": "Les communes votent leurs tarifs avant le 1er juillet pour l’année d’après. Ils s’appliquent au 1er janvier.",
+      "exemple": "Un tarif recopié de 2026 peut être faux pour tes séjours de janvier 2027.",
+      "attention": "Un tarif reste valable tant que la commune n’en vote pas un autre : il peut aussi ne pas avoir bougé.",
+      "sources": [
+        {
+          "nom": "Collectivités locales, guide pratique des taxes de séjour",
+          "url": "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-indirecte-locale/taxe-de-sejour/guide-pratique-les-taxes-de-sejour"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    [
+      "Airbnb a pris la taxe, je dois faire une déclaration à la mairie ?",
+      "Pour ces séjours, c’est Airbnb qui déclare et reverse. Si tu loues aussi en direct, tu déclares ces séjours-là. Certaines communes demandent quand même un état des séjours : regarde leurs consignes."
+    ],
+    [
+      "Je dois compter la taxe dans mes revenus ?",
+      "Elle ne t’appartient pas, donc garde-la à part de tes recettes. En cas de doute sur ta déclaration, demande à ton comptable ou aux impôts."
+    ],
+    [
+      "Et avec Booking.com ?",
+      "Tout dépend de qui encaisse le paiement. Si Booking.com l’encaisse, il collecte. Si ton voyageur te paie sur place, vérifie dans ton compte : c’est peut-être à toi."
+    ],
+    [
+      "Mon voyageur refuse de payer la taxe, je fais quoi ?",
+      "Montre-lui le tarif officiel de la commune. C’est plus simple si la taxe était écrite à part dès la réservation."
+    ],
+    [
+      "Pourquoi c’est si cher à Paris ?",
+      "Des taxes pour la région et les transports s’ajoutent à celle de la ville. En 2026, le maximum pour un non classé était de 15,93 € par adulte et par nuit."
+    ]
+  ],
+  "mots": [
+    [
+      "Meublé de tourisme classé",
+      "Logement qui a reçu 1 à 5 étoiles officielles après une visite. Facultatif, valable 5 ans."
+    ],
+    [
+      "Taxe additionnelle",
+      "Une part en plus, pour le département ou la région, calculée sur la taxe de la commune."
+    ],
+    [
+      "Exonéré",
+      "Qui n’a pas à payer."
+    ],
+    [
+      "Au réel",
+      "Taxe payée par chaque voyageur, selon ses nuits."
+    ],
+    [
+      "Au forfait",
+      "Somme payée par l’hébergeur, selon sa capacité d’accueil."
+    ],
+    [
+      "Loueur non professionnel",
+      "Pour les impôts, celui dont la location meublée n’est pas l’activité principale au-delà de certains seuils."
+    ]
+  ]
+}

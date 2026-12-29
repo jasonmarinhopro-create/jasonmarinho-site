@@ -168,6 +168,7 @@ jobs:
             [ -f data/social/mesures.md ] && git add data/social/mesures.md
             [ -d data/social/refusees ] && git add -A data/social/refusees
             [ -f data/social/commentaires.enc ] && git add data/social/commentaires.enc
+            [ -f data/social/musiques-utilisees.json ] && git add data/social/musiques-utilisees.json
             [ -f data/social/photos-utilisees.json ] && git add data/social/photos-utilisees.json
             if git diff --staged --quiet; then echo "Rien à enregistrer."; exit 0; fi
             git commit -q -m "chore: réseaux sociaux, historique à jour"

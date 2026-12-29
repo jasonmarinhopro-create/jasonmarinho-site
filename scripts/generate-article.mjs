@@ -255,7 +255,7 @@ function generateArticleHTML(art) {
       author: { '@type': 'Person', name: 'Jason Marinho', url: 'https://guidhote.fr/qui-suis-je' },
       publisher: { '@type': 'Organization', name: 'Guidhôte', url: 'https://guidhote.fr' },
       datePublished: art.date,
-      dateModified: art.date,
+      dateModified: art.modified ?? art.date,
       url,
       articleSection: cat.section,
       keywords: art.keywords,
