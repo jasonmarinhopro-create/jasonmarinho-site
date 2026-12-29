@@ -9,12 +9,12 @@
   // ─── Benchmarks marché : 25 villes FR + 12 villes PT ─────────────────────
   var CITY_BENCHMARKS = [
     // France
-    { ville: 'Paris',           pays: 'FR', occ: 68, adr: 135, revpar: 33500, saisonHaute: [5,6,7,8,9],     source: "CRT Île-de-France 2024" },
-    { ville: 'Marseille',       pays: 'FR', occ: 62, adr: 95,  revpar: 21500, saisonHaute: [6,7,8,9],       source: 'CRT PACA 2024' },
+    { ville: 'Paris',           pays: 'FR', occ: 70, adr: 198, revpar: 43500, ouvert: 314, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, octobre 2026', part: [6.4, 6.0, 7.3, 9.3, 9.4, 10.7, 9.3, 7.9, 9.1, 9.6, 7.2, 7.8] },
+    { ville: 'Marseille',       pays: 'FR', occ: 66, adr: 102, revpar: 20800, ouvert: 308, saisonHaute: [6,7,8,9],       source: 'AirDNA, septembre 2026', part: [3.4, 4.6, 4.5, 6.9, 8.9, 11.1, 17.0, 19.9, 9.9, 6.3, 3.1, 4.4] },
     { ville: 'Lyon',            pays: 'FR', occ: 65, adr: 90,  revpar: 21300, saisonHaute: [4,5,6,9,10,11], source: 'OnlyLyon Tourisme 2024' },
     { ville: 'Bordeaux',        pays: 'FR', occ: 60, adr: 95,  revpar: 20800, saisonHaute: [5,6,7,8,9],     source: 'Office Tourisme Bordeaux 2024' },
-    { ville: 'Nice',            pays: 'FR', occ: 64, adr: 110, revpar: 25700, saisonHaute: [5,6,7,8,9],     source: "CRT Côte d'Azur 2024" },
-    { ville: 'Toulouse',        pays: 'FR', occ: 55, adr: 78,  revpar: 15700, saisonHaute: [5,6,9,10],      source: 'CRT Occitanie 2024' },
+    { ville: 'Nice',            pays: 'FR', occ: 69, adr: 143, revpar: 28600, ouvert: 290, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, août 2026', part: [3.4, 4.6, 4.5, 6.9, 8.9, 11.1, 17.0, 19.9, 9.9, 6.3, 3.1, 4.4] },
+    { ville: 'Toulouse',        pays: 'FR', occ: 67, adr: 68,  revpar: 15500, ouvert: 340, saisonHaute: [5,6,9,10],      source: 'AirDNA, septembre 2026' },
     { ville: 'Strasbourg',      pays: 'FR', occ: 58, adr: 85,  revpar: 18000, saisonHaute: [6,7,8,11,12],   source: 'CRT Grand Est 2024' },
     { ville: 'Nantes',          pays: 'FR', occ: 56, adr: 80,  revpar: 16400, saisonHaute: [5,6,7,8,9],     source: 'CRT Pays de la Loire 2024' },
     { ville: 'Montpellier',     pays: 'FR', occ: 58, adr: 88,  revpar: 18600, saisonHaute: [5,6,7,8,9],     source: 'CRT Occitanie 2024' },
@@ -233,6 +233,8 @@
       unitWeights.push(w)
       totalUnitWeight += w
     }
+    // « part » : répartition réelle des nuits de la région en 2025 (Eurostat), quand elle est connue
+    if (bench && bench.part) { unitWeights = bench.part; totalUnitWeight = unitWeights.reduce(function (a, b) { return a + b }, 0) }
     for (var i = 0; i < 12; i++) {
       var revMonth = Math.round(revenuAnnuel * (unitWeights[i] / totalUnitWeight))
       monthly.push({ month: i + 1, revenu: revMonth, isHigh: bench && bench.saisonHaute.indexOf(i + 1) !== -1 })

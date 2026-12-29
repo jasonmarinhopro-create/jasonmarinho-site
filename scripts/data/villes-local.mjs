@@ -176,16 +176,16 @@ export const VILLES_LOCAL = {
 
   nice: ville({
     ville: 'Nice',
-    plafond: "<strong>Résidence principale : 90 nuits par an maximum depuis le 1er janvier 2026</strong> (délibération du conseil municipal du 23 mai 2025).",
-    usage: "<strong>Résidence secondaire ou logement dédié : changement d'usage avec compensation obligatoire</strong> (règle du « un pour un » : un local transformé en logement pour chaque logement loué aux touristes).",
-    faqPlafond: "Depuis le 1er janvier 2026, une résidence principale à Nice peut être louée en meublé de tourisme <strong>90 nuits par an maximum</strong>. Pour une résidence secondaire, il faut une autorisation de changement d'usage avec compensation obligatoire.",
+    plafond: "<strong>Résidence principale : 120 nuits par an maximum depuis le 1er septembre 2026</strong> (le plafond de 90 nuits du début 2026 a été relevé par le conseil municipal en juin).",
+    usage: "<strong>Résidence secondaire ou logement dédié : autorisation de changement d'usage</strong>, limitée par un quota annuel dans quatre secteurs depuis septembre 2026 (Vieux Nice, Riquier et Port, centre-ville, ouest). Les dossiers avec compensation sont hors quota.",
+    faqPlafond: "Depuis le 1er septembre 2026, une résidence principale à Nice peut être louée en meublé de tourisme <strong>120 nuits par an maximum</strong>. Pour une résidence secondaire, il faut une autorisation de changement d'usage, soumise à un quota annuel dans quatre secteurs de la ville.",
     pics: [
       "Carnaval de Nice, chaque année en février",
       "Été : saison balnéaire de juin à septembre",
       "Congrès et salons au palais Acropolis toute l'année",
     ],
     menage: [
-      "<strong>Clients réguliers :</strong> avec 90 nuits pour les résidences principales, la demande stable vient des logements autorisés avec compensation, souvent gérés par des conciergeries. Ce sont les contrats à viser.",
+      "<strong>Clients réguliers :</strong> avec 120 nuits pour les résidences principales, la demande stable vient des logements autorisés toute l'année, souvent gérés par des conciergeries. Ce sont les contrats à viser.",
       "<strong>Sable et sel :</strong> serviettes de plage, sable dans les douches, sel sur les baies vitrées. Prévoyez vitres et terrasse à chaque passage en été.",
       "<strong>Vieux-Nice :</strong> ruelles piétonnes, immeubles sans ascenseur. Une équipe à pied avec chariot et un point de dépôt du linge gagne du temps.",
     ],

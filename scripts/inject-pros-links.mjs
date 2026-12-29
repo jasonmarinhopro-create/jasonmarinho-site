@@ -109,7 +109,7 @@ for (const c of cities) {
   // Études de revenus : avant la section CTA sombre finale (ou avant footer)
   if (inject(
     path.join(ROOT, 'services/simulateurs/revenus-lcd', c.slug, 'index.html'), c,
-    ['<section style="background:var(--g);color:#fff', '<script src="/footer.js"'],
+    ['<section class="sec cta-s"', '<script src="/footer.js"'],
   )) revenu++
 }
 

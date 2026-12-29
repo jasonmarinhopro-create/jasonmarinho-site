@@ -1013,7 +1013,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 let count = 0
 const J = loadEngine()
 const reg = villesRegistre()
+// --seul=paris,nice : ces études seulement (relancer ensuite les injections)
+const seul = process.argv.find(a => a.startsWith('--seul='))?.slice(7).split(',')
 for (const city of CITIES) {
+  if (seul && !seul.includes(city.urlSegment.replace(/^revenu-lcd-/, ''))) continue
   const dir = path.join(ROOT, etudeUrl(city).slice(1))
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
   const html = buildHtml(city, J, reg)

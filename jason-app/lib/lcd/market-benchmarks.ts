@@ -34,12 +34,12 @@ export type MarketBenchmark = {
 // la source et le caractère indicatif côté UI.
 const CITY_BENCHMARKS: MarketBenchmark[] = [
   // ─── France : top destinations LCD ───────────────────────────────────────
-  { ville: 'Paris',              pays: 'FR', occupationAnnuellePct: 68, adrEur: 135, revparAnnuelEur: 33500, saisonHaute: [5,6,7,8,9],     source: 'CRT Île-de-France 2024 + Atout France', tier: 'precise' },
-  { ville: 'Marseille',          pays: 'FR', occupationAnnuellePct: 62, adrEur: 95,  revparAnnuelEur: 21500, saisonHaute: [6,7,8,9],       source: 'CRT PACA 2024',                          tier: 'precise' },
+  { ville: 'Paris',              pays: 'FR', occupationAnnuellePct: 70, adrEur: 198, revparAnnuelEur: 43500, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, octobre 2026', tier: 'precise' },
+  { ville: 'Marseille',          pays: 'FR', occupationAnnuellePct: 66, adrEur: 102, revparAnnuelEur: 20800, saisonHaute: [6,7,8,9],       source: 'AirDNA, septembre 2026',                          tier: 'precise' },
   { ville: 'Lyon',               pays: 'FR', occupationAnnuellePct: 65, adrEur: 90,  revparAnnuelEur: 21300, saisonHaute: [4,5,6,9,10,11], source: 'OnlyLyon Tourisme 2024',                tier: 'precise' },
   { ville: 'Bordeaux',           pays: 'FR', occupationAnnuellePct: 60, adrEur: 95,  revparAnnuelEur: 20800, saisonHaute: [5,6,7,8,9],     source: 'Office Tourisme Bordeaux 2024',         tier: 'precise' },
-  { ville: 'Nice',               pays: 'FR', occupationAnnuellePct: 64, adrEur: 110, revparAnnuelEur: 25700, saisonHaute: [5,6,7,8,9],     source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
-  { ville: 'Toulouse',           pays: 'FR', occupationAnnuellePct: 55, adrEur: 78,  revparAnnuelEur: 15700, saisonHaute: [5,6,9,10],      source: 'CRT Occitanie 2024',                    tier: 'precise' },
+  { ville: 'Nice',               pays: 'FR', occupationAnnuellePct: 69, adrEur: 143, revparAnnuelEur: 28600, saisonHaute: [5,6,7,8,9],     source: 'AirDNA, août 2026',                  tier: 'precise' },
+  { ville: 'Toulouse',           pays: 'FR', occupationAnnuellePct: 67, adrEur: 68,  revparAnnuelEur: 15500, saisonHaute: [5,6,9,10],      source: 'AirDNA, septembre 2026',                    tier: 'precise' },
   { ville: 'Strasbourg',         pays: 'FR', occupationAnnuellePct: 58, adrEur: 85,  revparAnnuelEur: 18000, saisonHaute: [6,7,8,11,12],   source: 'CRT Grand Est 2024',                    tier: 'precise' },
   { ville: 'Nantes',             pays: 'FR', occupationAnnuellePct: 56, adrEur: 80,  revparAnnuelEur: 16400, saisonHaute: [5,6,7,8,9],     source: 'CRT Pays de la Loire 2024',             tier: 'precise' },
   { ville: 'Montpellier',        pays: 'FR', occupationAnnuellePct: 58, adrEur: 88,  revparAnnuelEur: 18600, saisonHaute: [5,6,7,8,9],     source: 'CRT Occitanie 2024',                    tier: 'precise' },
