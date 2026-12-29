@@ -50,7 +50,7 @@ export function avecColonne(html) {
     return `<h2${attrs}>${dedans}</h2>`
   })
   const sommaire = titres.length > 1 ? `<div class="art-side-b" role="navigation" aria-label="Sommaire de l\'article"><b>Dans cet article</b><ol>${titres.map(t => `<li><a href="#${t.id}">${t.texte}</a></li>`).join('')}</ol></div>` : ''
-  const bloc = `\n<!-- COLONNE:START --><aside class="art-side" aria-label="Autour de l'article"><div class="art-side-in">${sommaire}<div class="art-side-b art-side-v"><b>Tes outils d'hôte</b><p>Contrats, calendrier, messages et formations, au même endroit.</p><a class="p" href="https://app.guidhote.fr/auth/register?utm_source=site&amp;utm_medium=blog&amp;utm_campaign=colonne">Créer mon compte gratuit</a><a href="/annuaires">Trouver un pro près de chez moi</a></div></div></aside>${sommaire ? SCRIPT : ''}<!-- COLONNE:END -->`
+  const bloc = `\n<!-- COLONNE:START --><aside class="art-side" aria-label="Autour de l'article"><div class="art-side-in">${sommaire}<div class="art-side-b art-side-v"><b>Tes outils d'hôte</b><p>Contrats, calendrier, messages et formations, au même endroit.</p><a class="p" href="https://app.guidhote.fr/auth/register?utm_source=site&amp;utm_medium=blog&amp;utm_campaign=colonne">Créer mon compte gratuit</a><a href="/trouver-un-pro">Trouver un pro près de chez moi</a></div></div></aside>${sommaire ? SCRIPT : ''}<!-- COLONNE:END -->`
   return html.slice(0, debut) + corps.trimEnd() + bloc + '\n' + html.slice(fin)
 }
 

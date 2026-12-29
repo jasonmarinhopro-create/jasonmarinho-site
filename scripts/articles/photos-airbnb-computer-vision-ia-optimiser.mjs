@@ -1,69 +1,125 @@
+// Réécrit le 29/12/2026 à partir des pages officielles d'Airbnb (liste : docs/claude/refonte-annonce.md)
 export default {
-  slug: 'photos-airbnb-computer-vision-ia-optimiser',
-  title: 'Photos Airbnb et Computer Vision : comment l\'IA juge tes images et ce qu\'il faut changer',
-  seoTitle: 'Photos Airbnb : comment l\'IA juge tes images',
-  description: 'Airbnb analyse tes photos avec une IA : qualité, cohérence, format. Ce qu\'elle regarde et 5 actions pour améliorer les photos de ton annonce en 2026.',
-  keywords: 'photos Airbnb Computer Vision, optimiser photos annonce Airbnb, IA analyse photos Airbnb 2026, qualité photos location courte durée, classement Airbnb photos',
-  date: '2026-04-24',
-  categorySlug: 'visibilite',
-  readTime: 7,
-
-  lead: 'Depuis 2025, Airbnb a intégré la Computer Vision dans l\'évaluation algorithmique des annonces. L\'IA ne regarde plus seulement combien de photos tu as uploadées : elle analyse leur contenu, leur qualité visuelle, leur cohérence avec ta description, et leur capacité à générer des clics. Si tes photos datent de plusieurs années ou ne correspondent pas à ce que tu annonces, elles pénalisent ton classement.',
-
-  sections: [
+  "slug": "photos-airbnb-computer-vision-ia-optimiser",
+  "title": "IA et photos Airbnb : ce qu'elle fait, ce qui est permis, ce qui est interdit",
+  "seoTitle": "IA et photos Airbnb : ce qui est permis ou interdit",
+  "description": "Airbnb range tes photos avec une IA, et interdit de s'en servir pour tricher. Ce que tu peux retoucher, ce qui est interdit, et 5 actions utiles.",
+  "keywords": "IA photos Airbnb, retouche photo Airbnb, photo Airbnb intelligence artificielle, visite photo Airbnb, règles photos Airbnb",
+  "date": "2026-04-24",
+  "readTime": 3,
+  "lead": "On entend qu'une IA d'Airbnb noterait chaque photo et punirait les mauvaises. Je n'ai trouvé aucune page d'Airbnb qui le dise. En revanche, Airbnb utilise bien une IA pour ranger tes photos, et il a des règles sur les images modifiées par IA. Voici ce qui est écrit, et ce que tu peux en faire.",
+  "sections": [
     {
-      h2: '1. Ce que la Computer Vision d\'Airbnb analyse exactement',
-      content: [
-        { type: 'p', text: 'L\'intelligence artificielle d\'Airbnb traite chaque photo comme un document de données. Elle détecte la présence d\'équipements mentionnés dans la description (lave-vaisselle, espace de travail, baignoire, vue panoramique), évalue la luminosité et la netteté de l\'image, et identifie l\'orientation (portrait vs paysage). Elle mesure aussi le taux de clic généré par chaque photo de couverture pour ajuster dynamiquement laquelle sera affichée en premier selon le profil du chercheur.' },
-        { type: 'ul', items: [
-          'Détection d\'équipements : si tu annonces "jacuzzi" sans photo de jacuzzi, l\'algo peut pénaliser',
-          'Évaluation de luminosité : les photos sombres ou sous-exposées sont déclassées automatiquement',
-          'Format : les photos en portrait (vertical) sont systématiquement dégradées par rapport aux photos en paysage',
-          'Netteté : les photos floues ou pixelisées reçoivent un score visuel faible',
-          'Cohérence titre/description/photos : l\'IA croise les trois pour détecter les incohérences',
-        ]},
-      ],
+      "h2": "Ce que l'IA d'Airbnb fait vraiment",
+      "content": [
+        {
+          "type": "p",
+          "text": "Quand tu ajoutes des photos, un outil les classe par pièce pour construire une visite du logement. Airbnb parle de 19 types de pièces et d'espaces. Ce qu'il ne reconnaît pas va dans « Photos supplémentaires » (source : Airbnb, « Refresh your listing »)."
+        },
+        {
+          "type": "p",
+          "text": "Tu gardes la main : tu peux déplacer, retirer ou ajouter des photos. Vérifie le résultat, car un coin bureau peut se retrouver dans la chambre. Quant à une note secrète donnée à chaque image, Airbnb n'en parle pas. Il cite les photos parmi les éléments de qualité d'une annonce, sans donner de poids."
+        }
+      ]
     },
     {
-      h2: '2. Les erreurs les plus communes qui font baisser le score',
-      content: [
-        { type: 'p', text: 'La plupart des annonces pénalisées par la Computer Vision souffrent des mêmes problèmes. Le plus fréquent : des photos prises à la verticale avec un smartphone, souvent dans une pièce peu éclairée. Le deuxième problème courant est l\'absence de photo pour un équipement mentionné dans la description : l\'IA considère cela comme une incohérence potentielle.' },
-        { type: 'ul', items: [
-          'Photos en format portrait (verticales) : toujours photographier en paysage (horizontal)',
-          'Photos sans lumière naturelle : évite le flash direct, ouvre les volets, photographie en milieu de journée',
-          'Photo de couverture qui ne montre pas clairement le logement (photo de décor, de vue seule, etc.)',
-          'Équipements mentionnés dans la description mais absents des photos (bureau, écran, lave-linge...)',
-          'Photos trop peu nombreuses : Airbnb recommande 25 à 35 photos pour les annonces bien classées',
-        ]},
-        { type: 'tip', text: 'Si tu annonces la vue, la vue doit être visible sur au moins 2 photos. Si tu annonces un espace de travail, il doit être photographié avec le bureau, la chaise et l\'éclairage. Ce que tu décris doit être visible : sinon l\'IA doute.' },
-      ],
+      "h2": "Ce que tu as le droit de faire",
+      "content": [
+        {
+          "type": "p",
+          "text": "Airbnb conseille lui-même d'ajuster la luminosité, le contraste et les zones claires, de recadrer et de redresser. Le but est de retrouver ce que l'œil voit dans la pièce."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Éclaircir une photo un peu sombre.",
+            "Redresser un mur qui penche.",
+            "Corriger une couleur trop jaune due à une ampoule."
+          ]
+        }
+      ]
     },
     {
-      h2: '3. Les 5 actions concrètes pour améliorer ton score photo',
-      content: [
-        { type: 'p', text: 'Ces 5 actions peuvent améliorer significativement le score algorithmique de ton annonce sans nécessiter un photographe professionnel. L\'IA pénalise principalement les erreurs techniques corrigeables, pas le manque de matériel.' },
-        { type: 'ul', items: [
-          '1. Refais toutes les photos en format paysage (horizontal) avec un smartphone récent en lumière naturelle (méthode complète : <a href="/services/formations/photographie-lcd-smartphone" style="color:var(--g);font-weight:500">la formation photo au smartphone</a>)',
-          '2. Ajoute une photo dédiée pour chaque équipement mentionné dans la description (bureau, wifi, cuisine équipée)',
-          '3. Teste plusieurs photos de couverture sur 2 semaines et garde celle qui génère le plus de clics (visible dans les stats Airbnb)',
-          '4. Vise 25 à 30 photos minimum avec une photo par pièce et une photo contextuelle de chaque équipement clé',
-          '5. Ajoute une capture du test de débit speedtest en photo : c\'est le seul élément technique non photographiable autrement',
-        ]},
-      ],
+      "h2": "Ce qui est interdit",
+      "content": [
+        {
+          "type": "p",
+          "text": "Airbnb demande aux hôtes de retirer les contenus où l'IA, ou un autre outil, a servi à effacer des défauts, cacher des dégâts, ou ajouter des équipements qui n'existent pas (source : centre d'aide Airbnb, article 2895)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Effacer une tache d'humidité ou un mur abîmé.",
+            "Ajouter une piscine, une vue ou un meuble absent.",
+            "Agrandir la pièce ou remplacer l'immeuble d'en face par la mer."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "C'est aussi une question de bon sens : le voyageur compare tes photos au logement dès qu'il ouvre la porte."
+        }
+      ]
     },
     {
-      h2: '4. Photographie avancée : quand faire appel à un professionnel',
-      content: [
-        { type: 'p', text: 'Un photographe professionnel n\'est pas indispensable pour corriger les erreurs techniques : mais il apporte une valeur réelle sur deux points précis : la photo de couverture principale et les pièces avec un potentiel esthétique fort (terrasse, vue, pièce principale lumineuse). Ces deux éléments ont le plus d\'impact sur le taux de clic, qui représente 50 % du score algorithmique.' },
-        { type: 'p', text: 'Le retour sur investissement est calculable : si une meilleure photo de couverture augmente ton taux de clic, même de 15 %, et que tu as 10 réservations par mois, le coût d\'une séance photo (150 à 400 €) est amorti en 1 à 2 mois sur une annonce active.' },
-        { type: 'cta', text: 'Tu veux un plan complet pour optimiser ta visibilité sur Airbnb en 2026 ?', button: 'Voir les formations', href: '/#formations' },
-      ],
+      "h2": "5 actions utiles, sans IA",
+      "content": [
+        {
+          "type": "ul",
+          "items": [
+            "1. Une photo au moins par pièce que le voyageur peut utiliser : Airbnb le demande pour la visite.",
+            "2. Des photos horizontales, d'au moins 1 200 pixels sur 800.",
+            "3. Un mélange de vues larges et de détails : la pièce entière, puis la machine à café ou la prise près du lit.",
+            "4. Une légende qui dit ce que l'image ne montre pas : « lit de 160 cm », « table pour quatre ».",
+            "5. Une photo de chaque équipement qui peut décider quelqu'un : bureau, parking, lit bébé, climatisation."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Fais le tour de ton annonce avec la liste de tes équipements. S'il manque la photo d'un point fort, prends-la aujourd'hui avec ton téléphone."
+        }
+      ]
     },
+    {
+      "h2": "Quand faire venir un photographe",
+      "content": [
+        {
+          "type": "p",
+          "text": "Si ton logement est difficile à photographier (petit, sombre, tout en longueur) ou s'il a une vraie particularité, un professionnel fait gagner du temps. Pour le reste, une matinée de soleil et un logement rangé suffisent."
+        },
+        {
+          "type": "p",
+          "text": "Regarde <a href=\"/blog/photographe-airbnb-tarifs-comment-choisir\" style=\"color:var(--g);font-weight:500\">les tarifs et comment choisir</a>, puis <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">comment choisir ta photo de couverture</a>."
+        },
+        {
+          "type": "p",
+          "text": "Cet article a été réécrit en décembre 2026, après relecture des pages officielles d'Airbnb. L'ancienne version donnait des chiffres sans source."
+        },
+        {
+          "type": "cta",
+          "text": "Tu préfères déléguer ? Compare des photographes habitués aux locations.",
+          "button": "Voir les photographes",
+          "href": "/annuaires/photographes"
+        }
+      ]
+    }
   ],
-
-  related: [
-    { slug: 'algorithme-airbnb-2026-criteres-classement',        label: 'Algorithme Airbnb 2026 : les 4 critères clés',   categoryLabel: 'Visibilité' },
-    { slug: 'optimiser-annonce-airbnb',                          label: 'Optimiser son annonce Airbnb',                  categoryLabel: 'Visibilité' },
-    { slug: 'titre-annonce-airbnb-optimiser-clics-visibilite',   label: 'Écrire un titre Airbnb qui fait cliquer',       categoryLabel: 'Visibilité' },
+  "related": [
+    {
+      "slug": "photo-couverture-airbnb-7-criteres-algo-computer-vision",
+      "label": "Choisir ta photo de couverture",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "photographier-logement-location-courte-duree-smartphone",
+      "label": "Photographier au smartphone",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "algorithme-airbnb-2026-criteres-classement",
+      "label": "Le classement, selon Airbnb",
+      "categoryLabel": "Visibilité"
+    }
   ],
+  "categorySlug": "visibilite",
+  "modified": "2026-12-29"
 }
