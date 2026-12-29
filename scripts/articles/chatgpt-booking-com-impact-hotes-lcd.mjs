@@ -1,63 +1,139 @@
+// Réécrit le 29/12/2026 : l'application Booking.com dans ChatGPT a été lancée hors UE ; aucune ouverture
+// officielle trouvée pour la France (à revérifier si on y retouche). Sources lues par extraits de recherche.
 export default {
-  slug: 'chatgpt-booking-com-impact-hotes-lcd',
-  title: 'Booking.com x ChatGPT : ce que l\'intégration IA change concrètement pour ton annonce',
-  seoTitle: 'Booking.com et ChatGPT : ce qui change pour ton annonce',
-  description: 'Réserver un séjour Booking depuis ChatGPT : ce que ça change pour ta visibilité, comment adapter ton annonce et ce qu\'attendent ces voyageurs.',
-  keywords: 'ChatGPT Booking.com réservation, IA voyage 2026, visibilité annonce Booking IA, hyper-personnalisation voyageurs, optimiser annonce Booking.com',
-  date: '2026-04-24',
-  categorySlug: 'visibilite',
-  readTime: 7,
-
-  lead: 'Depuis octobre 2025, les utilisateurs de ChatGPT peuvent planifier et réserver un hébergement directement depuis l\'interface de l\'IA, sans jamais ouvrir le site de Booking.com. Pour les hôtes LCD, c\'est un changement de paradigme : ce n\'est plus seulement l\'algorithme de Booking qu\'il faut optimiser, mais aussi la façon dont une IA lit et interprète ton annonce.',
-
-  sections: [
+  "slug": "chatgpt-booking-com-impact-hotes-lcd",
+  "title": "ChatGPT et Booking.com : où en est-on en France, et que faire ?",
+  "seoTitle": "ChatGPT et Booking.com : ce qui change pour les hôtes",
+  "description": "Peut-on réserver sur Booking.com depuis ChatGPT en France ? Ce qui est confirmé, ce qu'on ne sait pas, et ce que tu peux améliorer sur ton annonce.",
+  "keywords": "ChatGPT Booking.com, réserver avec ChatGPT, application Booking ChatGPT France, IA location courte durée, annonce Booking.com IA",
+  "date": "2026-04-24",
+  "modified": "2026-12-29",
+  "categorySlug": "visibilite",
+  "readTime": 4,
+  "lead": "Booking.com a son application dans ChatGPT depuis octobre 2025. On lit partout que tes voyageurs réservent déjà comme ça, et qu'il faut vite « optimiser pour l'IA ». En France, rien ne le confirme. Voici ce qui est confirmé, ce que personne ne sait, et ce qui vaut vraiment ton temps.",
+  "sections": [
     {
-      h2: '1. Ce qui se passe depuis octobre 2025',
-      content: [
-        { type: 'p', text: 'L\'intégration ChatGPT x Booking.com permet aux utilisateurs de décrire leur voyage en langage naturel ("Je cherche un appartement calme à Lyon pour 10 jours en mai, avec un espace pour travailler, budget 80 € la nuit") et d\'obtenir des suggestions directement sélectionnées par l\'IA dans le catalogue Booking. La réservation se finalise en quelques clics sans quitter ChatGPT.' },
-        { type: 'p', text: 'Les annonces sélectionnées par l\'IA sont celles dont les descriptions sont suffisamment précises et structurées pour que ChatGPT les comprenne et les associe à la demande du voyageur. Les annonces vagues, génériques ou mal décrites sont ignorées, même si elles ont une excellente note.' },
-        { type: 'tip', text: 'Cette intégration est encore en déploiement progressif, mais elle annonce une tendance de fond : les voyageurs vont de plus en plus passer par des IA conversationnelles pour planifier leurs séjours. Ce qui est vrai pour ChatGPT aujourd\'hui sera vrai pour Google, Apple et d\'autres demain.' },
-      ],
+      "h2": "Peut-on réserver sur Booking.com depuis ChatGPT en France ?",
+      "content": [
+        {
+          "type": "p",
+          "text": "<b>Pas de façon confirmée, à la fin de décembre 2026.</b> Au lancement, OpenAI a ouvert les applications de ChatGPT hors de l'Union européenne, de la Suisse et du Royaume-Uni, en disant vouloir arriver bientôt en Europe (source : <a href=\"https://openai.com/index/introducing-apps-in-chatgpt/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">annonce d'OpenAI</a>). Depuis, OpenAI précise que certaines applications peuvent manquer selon le pays et l'abonnement (source : <a href=\"https://help.openai.com/en/articles/6825453-chatgpt-release-notes\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">notes de version de ChatGPT</a>). Je n'ai trouvé aucune date officielle pour la France."
+        },
+        {
+          "type": "html",
+          "html": "<style>.cb{margin:22px 0;font-size:16px;line-height:1.5;color:var(--td)}.cb *{box-sizing:border-box}.cb b{font-weight:600}.cb-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cb-c{border:1px solid var(--bd,#E3E8E0);border-radius:16px;background:#fff;padding:18px}.cb-c small{display:block;font-size:14px;font-weight:600;color:var(--g);margin-bottom:8px}.cb-c b{display:block;margin-bottom:6px}.cb-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border:1px solid var(--bd,#E3E8E0);border-radius:16px;background:#fff;overflow:hidden}.cb-r span{padding:12px 18px;border-top:1px solid var(--bd,#E3E8E0)}.cb-r span:nth-child(-n+2){border-top:0;font-weight:600;background:#F3F6F1}.cb-r span:nth-child(even){color:var(--g);font-weight:500}@media(max-width:640px){.cb-3{grid-template-columns:minmax(0,1fr)}.cb-r span{padding:11px 13px}}</style><div class=\"cb cb-3\"><div class=\"cb-c\"><small>Octobre 2025</small><b>Lancement</b>L'application Booking.com arrive dans ChatGPT, hors d'Europe.</div><div class=\"cb-c\"><small>Aujourd'hui</small><b>En France</b>Aucune ouverture officielle trouvée. Cela peut changer vite.</div><div class=\"cb-c\"><small>Pour toi</small><b>Rien à activer</b>Je n'ai trouvé aucun réglage ChatGPT à faire côté hôte.</div></div>"
+        },
+        {
+          "type": "tip",
+          "text": "Pour savoir où ça en est, ouvre ChatGPT et cherche Booking.com dans la liste des applications. Si elle n'y est pas, tes voyageurs français ne l'ont sans doute pas non plus."
+        }
+      ]
     },
     {
-      h2: '2. Comment une IA choisit les logements qu\'elle recommande',
-      content: [
-        { type: 'p', text: 'Une IA comme ChatGPT n\'a pas de "coup de cœur". Elle analyse les données textuelles de l\'annonce et les croise avec la demande du voyageur. Plus ta description est précise, structurée et riche en informations factuelles, plus l\'IA peut confirmer que ton logement correspond à la recherche.' },
-        { type: 'ul', items: [
-          'Surface du logement et nombre de pièces explicitement mentionnés',
-          'Type de connexion internet (fibre, débit réel, non juste "Wifi disponible")',
-          'Équipements listés avec précision (pas "bien équipé" mais "lave-vaisselle, lave-linge, machine à café Nespresso")',
-          'Localisation décrite : distance des transports, quartier, niveau de calme',
-          'Politique d\'annulation et conditions de réservation claires',
-        ]},
-      ],
+      "h2": "Comment ça marche là où c'est ouvert",
+      "content": [
+        {
+          "type": "p",
+          "text": "Le voyageur décrit ce qu'il cherche : une ville, des dates, un budget, un parking. L'application lui montre des logements, avec photos, prix et équipements. S'il en choisit un, il est renvoyé sur Booking.com pour réserver et payer (source : <a href=\"https://www.phocuswire.com/openai-chatgpt-apps-expedia-booking-tripadvisor\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">PhocusWire</a>)."
+        },
+        {
+          "type": "p",
+          "text": "Pour toi, la réservation arrive donc par Booking.com, comme les autres. Je n'ai trouvé aucune commission en plus annoncée pour ce canal."
+        }
+      ]
     },
     {
-      h2: '3. Les 4 optimisations concrètes à faire sur ton annonce Booking',
-      content: [
-        { type: 'p', text: 'Pour être sélectionné par une IA en 2026, ton annonce doit répondre aux questions avant qu\'elles soient posées. Voici les 4 points les plus impactants :' },
-        { type: 'ul', items: [
-          'Réécris ta description en phrases courtes et factuelles : évite les formules comme "superbe vue", préfère "vue dégagée sur le Rhône depuis le salon"',
-          'Liste chaque équipement individuellement dans la section dédiée : ne laisse aucun appareil sans mention',
-          'Ajoute le débit internet mesuré (pas estimé) avec l\'opérateur dans la description',
-          'Décris l\'espace de travail s\'il existe : "bureau avec chaise ergonomique, prise secteur et lumière naturelle"',
-        ]},
-        { type: 'tip', text: 'Teste ton annonce en la collant dans ChatGPT et en posant la question : "Ce logement convient-il à un télétravailleur pour 10 jours ?" La réponse de l\'IA te montre exactement ce qu\'elle comprend (et ce qui lui manque) pour recommander ton bien.' },
-      ],
+      "h2": "Ce qu'on ne sait pas",
+      "content": [
+        {
+          "type": "p",
+          "text": "Dans ce que j'ai pu consulter, ni OpenAI ni Booking.com n'expliquent comment les logements montrés sont choisis. Méfie-toi donc de ces phrases :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<b>« ChatGPT ignore les annonces mal décrites. »</b> Possible, mais personne ne l'a prouvé.",
+            "<b>« Voici les 4 critères de ChatGPT. »</b> Demande la source. Il n'y en a pas de publique, à ma connaissance.",
+            "<b>« Je te référence dans ChatGPT. »</b> Garde ton argent pour de bonnes photos."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce que Booking.com publie, c'est la façon dont il classe les logements sur son propre site : emplacement, prix, notes, photos, clics et réservations (source : <a href=\"https://www.booking.com/content/how_we_work.fr.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Booking.com, « Notre fonctionnement »</a>). J'explique tout dans <a href=\"/blog/optimiser-annonce-booking-com-2026-classement\" style=\"color:var(--g);font-weight:500\">mon article sur le classement Booking.com</a>."
+        }
+      ]
     },
     {
-      h2: '4. Les nouvelles attentes voyageurs 2026 selon l\'étude Booking',
-      content: [
-        { type: 'p', text: 'Booking.com a interrogé plus de 29 000 voyageurs pour identifier les tendances 2026. Deux données sont particulièrement utiles pour les hôtes LCD : beaucoup de voyageurs veulent des hébergements proposant des accès à des soins bien-être ou des expériences locales, et 68 % choisissent leur destination en fonction des expériences disponibles à proximité.' },
-        { type: 'p', text: 'La leçon pour les hôtes : ton logement seul ne suffit plus. Mettre en avant les expériences locales accessibles depuis ton bien (randonnée, marché local, artisan remarquable, restaurant insolite) devient un argument de vente direct, pas seulement une touche de charme dans la description.' },
-        { type: 'cta', text: 'Tu veux apprendre à optimiser tes annonces sur toutes les plateformes pour attirer les bons voyageurs au bon moment ?', button: 'Voir les formations', href: '/#formations' },
-      ],
+      "h2": "L'IA est déjà là, mais chez Booking.com",
+      "content": [
+        {
+          "type": "p",
+          "text": "Le changement le plus proche de toi n'est pas dans ChatGPT :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<b>Côté voyageur :</b> Booking.com a annoncé un assistant qui répond aux questions pendant le voyage, avec la France dans la liste des pays (source : <a href=\"https://news.booking.com/bookingcom-debuts-agentic-ai-innovations-adding-to-its-robust-suite-of-genai-tools-for-customers/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Booking.com, annonce presse</a>).",
+            "<b>Côté hôte :</b> des réponses automatiques aux questions fréquentes, que tu écris toi-même dans ton espace partenaire (source : <a href=\"https://partner.booking.com/en-gb/click-magazine/bookingcom-news/booking-holdings-q3-2025-earnings-call\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Booking.com, actualités partenaires</a>)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dans les deux cas, une information que tu n'as pas donnée ne peut pas être répétée correctement. C'est là que tu peux agir."
+        }
+      ]
     },
+    {
+      "h2": "Ce que tu peux faire dès maintenant",
+      "content": [
+        {
+          "type": "p",
+          "text": "Remplace chaque adjectif par un fait. Ça aide d'abord les humains, et aussi n'importe quel assistant qui lit ta fiche."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"cb cb-r\"><span>Annonce floue</span><span>Annonce précise</span><span>Bon Wi-Fi</span><span>Fibre, 300 Mb/s mesurés dans le salon</span><span>Proche de tout</span><span>Gare à 6 min à pied, supérette à 200 m</span><span>Idéal télétravail</span><span>Bureau de 120 cm, chaise réglable, prise à côté</span><span>Très calme</span><span>Rue sans issue, chambre côté cour</span></div>"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<b>Coche tous tes équipements, et seulement les vrais.</b> Booking.com écrit ta description à partir de tes réponses : une case fausse donne un texte faux.",
+            "<b>Mets tes mots à toi au bon endroit.</b> Le profil d'hôte et les informations complémentaires te laissent parler du quartier et des détails.",
+            "<b>Dis ce qui gêne.</b> Un 4e étage sans ascenseur annoncé avant la réservation évite un mauvais avis."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Colle ta fiche dans une IA et demande : « Ce logement convient-il à une famille avec un bébé ? » Si elle répond qu'elle ne sait pas pour le lit bébé, tes voyageurs ne le savent pas non plus."
+        },
+        {
+          "type": "p",
+          "text": "Pour les photos, l'IA joue aussi un rôle, avec des limites : lis <a href=\"/blog/photos-airbnb-computer-vision-ia-optimiser\" style=\"color:var(--g);font-weight:500\">ce qui est permis et ce qui est interdit</a>."
+        },
+        {
+          "type": "cta",
+          "text": "Fiche, prix, Genius, annulations : ma formation Booking.com t'aide à tout régler, une leçon à la fois.",
+          "button": "Voir la formation",
+          "href": "/services/formations/maitriser-booking-com-algorithme-genius"
+        }
+      ]
+    }
   ],
-
-  related: [
-    { slug: 'airbnb-vs-booking-com-location-courte-duree',          label: 'Airbnb vs Booking.com : lequel choisir ?',         categoryLabel: 'Visibilité' },
-    { slug: 'google-my-business-reservations-directes-hotes-lcd',   label: 'Google My Business pour hôtes LCD',               categoryLabel: 'Visibilité' },
-    { slug: 'description-logement-convertit-reservation-directe',   label: 'Description qui convertit en réservation directe', categoryLabel: 'Visibilité' },
-  ],
+  "related": [
+    {
+      "slug": "optimiser-annonce-booking-com-2026-classement",
+      "label": "Optimiser son annonce Booking.com",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "booking-com-hotes-location-courte-duree-guide",
+      "label": "Booking.com pour les hôtes : le guide",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "airbnb-vs-booking-com-location-courte-duree",
+      "label": "Airbnb ou Booking.com : lequel choisir ?",
+      "categoryLabel": "Visibilité"
+    }
+  ]
 }
