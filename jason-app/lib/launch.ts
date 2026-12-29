@@ -15,6 +15,7 @@
 // document) : l'écran au logo reste affiché, puis celui du dashboard prend le
 // relais sans blanc. Repli sur un rechargement complet si Next ne répond pas.
 import { ADMIN_MODE_COOKIE } from './admin-mode'
+import { bienEnAttente } from './investor/bien-lien'
 
 export const LAUNCH_COOKIE = 'jm-launch'
 
@@ -34,7 +35,8 @@ export function markLaunch() {
  */
 export function goToApp(router?: { replace: (href: string) => void }, search = '') {
   markLaunch()
-  const target = launchTarget(document.cookie, search)
+  // Bien essayé sur le site juste avant : droit dessus, même pour un hôte déjà inscrit
+  const target = bienEnAttente() ? '/dashboard/investir' : launchTarget(document.cookie, search)
   if (!router) { window.location.assign(target); return }
   try { router.replace(target) } catch { window.location.assign(target) }
 }

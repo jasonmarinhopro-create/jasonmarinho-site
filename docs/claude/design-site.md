@@ -4,6 +4,12 @@ Partie de la documentation interne (index : CLAUDE.md à la racine). Écrit le 1
 
 **Modèle à suivre : la page d'accueil** (`index.html`). Toute nouvelle page reprend ses mesures, pas celles des vieilles pages à colonne étroite (lexique, articles).
 
+**Page service ou outil : partir de `services/refonte-annonce-airbnb/index.html`** (Jason, 29/12/2026), jamais d'un ancien simulateur. À retenir de l'erreur de « Bon achat ou pas » :
+- en-tête en dégradé (`radial-gradient(60% 70% at 85% 20%,#0a5a49,transparent 70%),linear-gradient(165deg,#00261e,#003329 60%,#004C3F)`), jamais un aplat `#004C3F` ;
+- `font-family` Outfit posé sur `body`, pas sur un bloc de la page : sinon le menu change de police ;
+- fil d'Ariane `.brd` : 13 px, liens non soulignés ;
+- un résultat se lit en cartes (gros chiffre, petit dessin), le détail s'ouvre dans un panneau ; jamais une longue page de texte.
+
 ## Mesures (relevées sur l'accueil)
 
 - **Largeur** : conteneur `.wrap{max-width:1240px;margin:0 auto;padding:0 40px}` (16 px sous 640 px). Jamais une colonne de texte de 920 px centrée sur toute la page : sur un écran de 1920 px, elle laisse deux grands vides (erreur du 14/12/2026).

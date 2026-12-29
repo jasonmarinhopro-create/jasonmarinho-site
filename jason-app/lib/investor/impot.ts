@@ -3,7 +3,7 @@
 // tourisme voté pour 2027 (art. 39 C du CGI, texte adopté le 18/12/2026,
 // Conseil constitutionnel saisi) : à revoir quand la loi sera publiée.
 import { FISCAL_PARAMS_2026 as P } from '@/lib/lcd/fiscal-params'
-import { financer, REGLES, revenus, type Bien, type Marche, type Scenario, type Situation } from './calcul'
+import { financer, pretRetenu, REGLES, revenus, type Bien, type Marche, type Scenario, type Situation } from './calcul'
 
 export const AMORT = {
   /** Part du prix sans le terrain, qui ne s'amortit pas : repère prudent */
@@ -33,7 +33,7 @@ export interface Regime { base: number; impot: number; possible: boolean }
 export function apresImpot(b: Bien, s: Situation | null, m: Marche | null, o: { tranche: number; classe: boolean; scenario?: Scenario }) {
   const r = revenus(b, s, m, o.scenario ?? 'moyen')
   if (!r) return null
-  const f = financer(b, s, m), taux = s?.taux ?? REGLES.taux, duree = s?.duree ?? REGLES.dureeMax
+  const f = financer(b, s, m), { taux, duree } = pretRetenu(b, s)
   const pret = annee(f.pret, taux, duree), assurance = f.pret * REGLES.assurance / 100
   // Au-delà de 23 000 € de recettes en courte durée : cotisations sociales au lieu des 18,6 %
   const cotisations = r.an > P.ei.seuilLmp

@@ -72,7 +72,10 @@ export async function enregistrerBien(b: BienSaisi): Promise<Res> {
     revalidatePath(PAGE)
     return { id: b.id }
   }
-  const { data, error } = await supabase.from('investor_projects').insert({ ...ligne, user_id: id }).select('id').single()
+  // Prêt essayé sur le site : gardé avec le bien, pour retrouver les mêmes montants
+  const p = b.pret, taux = p && p.taux >= 0 && p.taux <= 15 ? Math.round(p.taux * 100) / 100 : null
+  const pret = p && taux !== null ? { apport: ent(p.apport, 1e8) ?? 0, duree: ent(p.duree, 30, 1) ?? 25, taux } : null
+  const { data, error } = await supabase.from('investor_projects').insert({ ...ligne, user_id: id, ...(pret ? { snapshot: { pret } } : {}) }).select('id').single()
   if (error || !data) return { error: ERR }
   await supabase.from('profiles').update({ is_investor: true }).eq('id', id).eq('is_investor', false)
   revalidateTag(`spaces:${id}`)

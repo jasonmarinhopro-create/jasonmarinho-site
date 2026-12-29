@@ -48,9 +48,18 @@ describe('page publique « bon achat »', () => {
   })
 
   it('relit le bien transmis par le site et refuse le reste', () => {
-    expect(lireBien('76351_95000_40_1_a_D_90_4000__Le Havre')).toEqual({ insee: '76351', prix: 95000, surface: 40, chambres: 1, type: 'appartement', dpe: 'D', charges: 90, travaux: 4000, nuit: null, ville: 'Le Havre' })
+    expect(lireBien('76351_95000_40_1_a_D_90_4000__Le Havre')).toEqual({ insee: '76351', prix: 95000, surface: 40, chambres: 1, type: 'appartement', dpe: 'D', charges: 90, travaux: 4000, nuit: null, ville: 'Le Havre', pret: { apport: 7600, duree: 25, taux: 3.7 } })
     expect(lireBien('76351_95000_40_1_m_____Le Havre')).toMatchObject({ type: 'maison', dpe: null, charges: null, travaux: 0 })
     for (const t of [null, '', 'x', '76351_0_40_1_a_D____X', '<b>_1_1_1_a_D____X']) expect(lireBien(t)).toBeNull()
+  })
+
+  it('retrouve dans l’app les montants vus sur le site, sans situation remplie', () => {
+    const r = lireBien('76351_95000_40_1_a_D_90_4000__Le Havre_25000_20_3.7')!, m = marcheDe('76351', 1)!
+    const bien = { ...r, prix_nuit: null, nuits_an: null, loyer_lld: null } as unknown as Bien
+    expect(revenus(bien, null, m)!.reste).toBe(-224)
+    expect(Math.round(financer(bien, null, m).resteLld!)).toBe(-32)
+    // La situation, une fois remplie, passe avant
+    expect(financer(bien, { epargne: 10000, a_garder: 0, duree: 25, taux: null } as Situation, m).apport).toBe(10000)
   })
 
   it('garde les familles de risques, null si la réponse est inattendue', () => {
