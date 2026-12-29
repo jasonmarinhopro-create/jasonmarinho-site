@@ -14,6 +14,10 @@
      data-suggest-fresh           sur téléphone, la recherche s'ouvre vide (valeur actuelle en exemple)
      data-suggest-found="…" / data-suggest-none="…"   titres de la liste (trouvé / rien trouvé)
      <option data-sub="…">        deuxième ligne propre à l'option (remplace la région et « Page dédiée »)
+   Liste venue d'un serveur (page Bon achat ou pas, 30/12/2026) :
+     input._jmsRemote = function (texte) { return Promise<[{ value, sub, … }]> }
+     input._jmsCache = { '': [les lignes proposées avant de taper] }
+     la ligne choisie est posée dans input._jmsItem avant les événements.
    La valeur choisie déclenche les événements input et change du champ.
    Même composant dans l'app : jason-app/components/ui/SuggestInput.tsx. */
 (function () {
@@ -79,7 +83,26 @@
     }).filter(function (o) { return o.value; });
   }
 
+  // Liste demandée au serveur : ce qui est déjà lu s'affiche tout de suite, le reste arrive ensuite
+  function searchRemote(input, q) {
+    var nq = norm(q.trim()), cache = input._jmsCache || (input._jmsCache = {});
+    if (nq.length < 2 || (input._jmsItem && q === input.value && q === input._jmsItem.value)) nq = '';
+    clearTimeout(input._jmsT);
+    var list = cache[nq], wait = !Array.isArray(list);
+    if (wait && list !== 'ko') input._jmsT = setTimeout(function () {
+      input._jmsRemote(q.trim()).then(function (l) { cache[nq] = l; }, function () { cache[nq] = 'ko'; setTimeout(function () { delete cache[nq]; }, 1500); })
+        .then(function () { if (input._jmsRender) input._jmsRender(); });
+    }, 140);
+    if (wait) list = list === 'ko' ? [] : (input._jmsLast || []).filter(function (o) { return norm(o.value).indexOf(nq) >= 0; });
+    else input._jmsLast = list;
+    return {
+      items: list, free: null, nq: nq, city: true,
+      heading: !nq ? 'Les plus demandées' : cache[nq] === 'ko' ? 'Pas de réponse, réessaie' : wait ? 'Recherche…' : list.length ? (input.dataset.suggestFound || 'Communes trouvées') : (input.dataset.suggestNone || 'Aucune commune trouvée')
+    };
+  }
+
   function search(input, q) {
+    if (input._jmsRemote) return searchRemote(input, q);
     var all = readOptions(input), nq = norm(q.trim()), city = input.dataset.suggest === 'ville';
     // Champ « fresh » qui affiche déjà un choix : on propose la liste entière, pas ce seul choix
     if (input.hasAttribute('data-suggest-fresh') && nq && q === input.value && all.some(function (o) { return norm(o.value) === nq; })) nq = '';
@@ -121,7 +144,8 @@
     return h + rows;
   }
 
-  function choose(input, value) {
+  function choose(input, value, item) {
+    input._jmsItem = item || null;
     input.value = value;
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -192,10 +216,14 @@
     function pick(i) {
       if (!r) return;
       var v = i < r.items.length ? r.items[i].value : r.free;
+      var item = r.items[i];
       close();
-      if (v != null) choose(input, v);
+      if (v != null) choose(input, v, item);
     }
-    input.addEventListener('focus', function () { if (!isPhone()) { active = -1; render(); } });
+    input.addEventListener('focus', function () {
+      input._jmsRender = function () { if (document.activeElement === input && !isPhone()) render(); };
+      if (!isPhone()) { active = -1; render(); }
+    });
     input.addEventListener('input', function (e) { if (isPhone() || !e.isTrusted) return; active = input.value.trim() ? 0 : -1; render(); });
     input.addEventListener('blur', function () { setTimeout(close, 120); });
     input.addEventListener('keydown', function (e) {
@@ -241,21 +269,23 @@
     var field = sheet.querySelector('input'), list = sheet.querySelector('.jms-list'), r = null;
     field.value = input.hasAttribute('data-suggest-fresh') ? '' : input.value;
     function render() { r = search(input, field.value); list.innerHTML = listHtml(r, -1, id); }
+    input._jmsRender = function () { if (sheet.isConnected) render(); };
     function shut() {
       if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); }
       veil.remove(); sheet.remove(); document.documentElement.classList.remove('jms-lock');
       bs.cssText = prevBody; window.scrollTo(0, y);
     }
-    function pick(v) { shut(); if (v != null) choose(input, v); }
+    function pick(v, item) { shut(); if (v != null) choose(input, v, item); }
     field.addEventListener('input', render);
     field.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); pick(r && r.items[0] && norm(r.items[0].value) === norm(field.value.trim()) ? r.items[0].value : (field.value.trim() || null)); }
+      if (e.key === 'Enter' && input._jmsRemote) { e.preventDefault(); if (r && r.nq && r.items[0]) pick(r.items[0].value, r.items[0]); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(r && r.items[0] && norm(r.items[0].value) === norm(field.value.trim()) ? r.items[0].value : (field.value.trim() || null)); }
       else if (e.key === 'Escape') shut();
     });
     list.addEventListener('click', function (e) {
       var row = e.target.closest('[data-i]'); if (!row || !r) return;
       var i = Number(row.getAttribute('data-i'));
-      pick(i < r.items.length ? r.items[i].value : r.free);
+      pick(i < r.items.length ? r.items[i].value : r.free, r.items[i]);
     });
     sheet.querySelector('.jms-cancel').addEventListener('click', shut);
     // Le « clic » du toucher qui a ouvert la feuille arrive après : pas de fermeture tout de suite
