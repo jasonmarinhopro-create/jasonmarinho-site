@@ -1,21 +1,21 @@
 export default {
   slug: 'dpe-location-courte-duree-obligations-2025-2034',
-  title: 'DPE en location courte durée : ce qui est déjà interdit et l\'horizon 2034 que tu ne peux pas ignorer',
+  title: 'DPE en location courte durée : ce qui est exigé aujourd\'hui, et ce qui change en 2034',
   seoTitle: 'DPE en location courte durée : obligations 2025-2034',
-  description: 'DPE en location courte durée : les classes autorisées selon les dates jusqu\'en 2034, et ce que chaque hôte doit faire dès maintenant pour rester en règle.',
+  description: 'DPE en location courte durée : classe A à E si ta ville exige un changement d\'usage, A à D dès 2034. Ce qui est vrai, et comment t\'y préparer.',
   keywords: 'DPE location courte durée, passoire thermique LCD, diagnostic performance énergétique Airbnb, obligation DPE meublé tourisme 2025 2034',
   date: '2026-04-24',
   categorySlug: 'reglementation',
   readTime: 7,
 
-  lead: 'Depuis janvier 2025, les logements classés F ou G ne peuvent plus être loués en courte durée. Et ce n\'est qu\'un premier palier : une obligation ≥E s\'applique déjà aux nouvelles autorisations de changement d\'usage, et en 2034, tout bien en LCD devra atteindre la note D. Ce calendrier concerne directement des centaines de milliers de logements français.',
+  lead: 'Non, les logements classés F ou G ne sont pas tous interdits en courte durée depuis 2025 : cette date concerne la location à l\'année, pour la classe G. En courte durée, le DPE compte aujourd\'hui quand ta ville exige une autorisation de changement d\'usage : il faut alors une classe A à E. Le vrai grand changement arrive en 2034.',
 
   sections: [
     {
-      h2: '1. Ce qui est déjà en vigueur depuis 2025',
+      h2: '1. Ce qui est exigé aujourd\'hui',
       content: [
-        { type: 'p', text: 'Depuis le 1er janvier 2025, les logements classés F ou G au DPE ne peuvent plus faire l\'objet d\'une nouvelle mise en location courte durée. Si tu louais déjà avec ce classement avant cette date, une période transitoire peut s\'appliquer selon ta commune : mais elle est limitée dans le temps.' },
-        { type: 'p', text: 'Par ailleurs, toute nouvelle demande d\'autorisation de changement d\'usage (pour un logement qui n\'était pas déjà en LCD) est conditionnée à un DPE attestant d\'une note minimale E. Pas de DPE E ou mieux, pas d\'autorisation.' },
+        { type: 'p', text: 'Si ta commune exige une autorisation de changement d\'usage pour louer en courte durée, tu dois fournir le DPE du logement. En métropole, il doit être classé de A à E. Avec un F ou un G, l\'autorisation est refusée. La règle vaut pour les autorisations temporaires comme pour les définitives (source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2043" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">Service-public</a>, vérifié le 21 mai 2026).' },
+        { type: 'p', text: 'Si ta commune n\'exige pas de changement d\'usage, je n\'ai trouvé aucun texte qui interdit aujourd\'hui la courte durée à cause de la classe F ou G. La confusion vient de la location à l\'année : là, la classe G est exclue des nouveaux baux depuis 2025, la F le sera en 2028 et la E en 2034 (source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2042" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">Service-public, logement décent</a>). Pour savoir si ta commune demande un changement d\'usage, écris à la mairie.' },
         { type: 'tip', text: 'Si ton DPE date de plus de 10 ans, il n\'est plus valable. Fais-le refaire : les méthodes de calcul ont évolué et certains logements obtiennent un meilleur résultat avec la nouvelle méthode 3CL.' },
       ],
     },
@@ -23,11 +23,12 @@ export default {
       h2: '2. Le calendrier complet des obligations à connaître',
       content: [
         { type: 'ul', items: [
-          'Depuis 2025 : interdiction de louer en LCD pour les logements classés F ou G',
-          'Aujourd\'hui : toute nouvelle autorisation de changement d\'usage exige un DPE ≥ E',
-          '2034 : tous les biens en LCD devront être ≥ D (alignement sur les règles de la location longue durée)',
-          'Amende possible en cas de non-conformité : jusqu\'à 15 000 € selon les jurisprudences locales',
+          'Aujourd\'hui : classe A à E exigée pour une autorisation de changement d\'usage, en métropole',
+          'À partir du 1er janvier 2034 : classe A à D pour obtenir cette autorisation',
+          'À partir du 1er janvier 2034 aussi : les meublés de tourisme déjà loués devront respecter le niveau de la location à l\'année, soit A à D en métropole. Ta résidence principale n\'est pas concernée',
+          'Dès 2034, le maire pourra te demander ton DPE. Tu auras deux mois pour l\'envoyer, sinon 100 € par jour de retard. Louer sous le niveau exigé pourra coûter jusqu\'à 5 000 € par logement',
         ]},
+        { type: 'p', text: 'Sources : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050612711" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">loi du 19 novembre 2024</a> sur les meublés de tourisme, et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2043" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">Service-public</a>.' },
         { type: 'p', text: 'Le saut entre E et D n\'est pas anodin. Pour beaucoup de logements construits avant 1990, passer de E à D implique des travaux significatifs : isolation des combles, remplacement du système de chauffage, double vitrage. Mieux vaut planifier sur 3 à 5 ans plutôt que d\'attendre 2033.' },
       ],
     },
