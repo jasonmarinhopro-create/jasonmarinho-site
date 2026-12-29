@@ -1,0 +1,744 @@
+[
+ {
+  "slug": "bonifacio",
+  "nom": "Bonifacio",
+  "insee": "2A041",
+  "taxe": [
+   "Bonifacio|2A",
+   "BONIFACIO"
+  ],
+  "coords": [
+   41.39,
+   9.16
+  ],
+  "adr": "230-240 €/nuit",
+  "occ": "60 % d'occupation",
+  "ann": "~810 annonces",
+  "desc": "Une ville haute posée sur les falaises, une marina au fond d'un long bras de mer et les îles Lavezzi en face. Une saison forte, de mai à octobre.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/corsica/bonifacio/overview",
+  "usage": "<strong>Résidence secondaire : autorisation de changement d'usage à obtenir avant de louer</strong>, depuis le 31 mars 2025. Elle est nominative et valable deux ans, puis se redemande. La commune annonce deux mois d'instruction à partir du dossier complet. Tous les meublés, résidence principale comprise, demandent aussi un numéro d'enregistrement.",
+  "pics": [
+   "Jeudi et Vendredi saints : les processions des confréries (les 2 et 3 avril en 2026)",
+   "Début juillet : Festi Lumi, le festival des lumières (du 2 au 4 juillet en 2026)",
+   "Juillet et août : les plages et les sorties aux îles Lavezzi",
+   "Mai, juin et septembre : la clientèle étrangère et les randonneurs"
+  ],
+  "menage": [
+   "<strong>Ville haute :</strong> rues étroites et escaliers raides : prévoyez un sac de linge par personne, pas un chariot.",
+   "<strong>Vent et sel :</strong> vitres et volets se salissent vite face aux bouches de Bonifacio, comptez-les dans le forfait.",
+   "<strong>Eau :</strong> en plein été, une fuite coûte cher : contrôle des robinets à chaque passage."
+  ],
+  "photo": [
+   "<strong>La vue sur les falaises :</strong> en fin de journée, quand le calcaire prend la couleur du soleil.",
+   "<strong>Les escaliers :</strong> une photo de la montée évite les mauvaises surprises avec une poussette.",
+   "<strong>Le stationnement :</strong> dites où laisser la voiture, c'est la première question en saison."
+  ],
+  "sources": [
+   [
+    "Bonifacio : la réglementation des meublés depuis le 31 mars 2025",
+    "https://bonifacio.fr/espace-pro/pour-les-hebergeurs/une-nouvelle-reglementation-a-partir-du-31-mars-2025/"
+   ],
+   [
+    "Commune de Bonifacio : déclarer son meublé en ligne",
+    "https://bonifacio.declaloc.fr/"
+   ]
+  ],
+  "evSources": [
+   [
+    "Visit Corsica : la Semaine sainte à Bonifacio",
+    "https://www.visit-corsica.com/en/Mon-sejour/Manifestations/Toutes-les-manifestations/HOLY-WEEK-IN-BONIFACIO"
+   ],
+   [
+    "Festivals en France : Festi Lumi",
+    "https://www.festivalenfrance.com/festival/festi-lumi"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La ville haute",
+    "Ruelles, remparts et vue, sans voiture ou presque."
+   ],
+   [
+    "La marina",
+    "Bateaux et restaurants, animée tard en été."
+   ],
+   [
+    "Santa Manza",
+    "Un golfe calme, loin du centre."
+   ],
+   [
+    "Piantarella",
+    "Plage et sports de vent, voiture indispensable."
+   ]
+  ],
+  "qPhoto": "À Bonifacio, montre l'escalier avant la vue. Dans la ville haute, c'est lui qui décide si une famille réserve ou pas.",
+  "qMenage": "À Bonifacio, compte le temps de montée dans la ville haute. Le linge se porte à la main jusqu'à la porte."
+ },
+ {
+  "slug": "saint-florent",
+  "nom": "Saint-Florent",
+  "insee": "2B298",
+  "taxe": [
+   "Saint-Florent|2B",
+   "SAINT-FLORENT"
+  ],
+  "coords": [
+   42.68,
+   9.3
+  ],
+  "adr": "190-200 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~480 annonces",
+  "desc": "Un port de plaisance au fond d'un golfe, une citadelle et les plages des Agriates accessibles en bateau. La saison se joue surtout entre juin et septembre.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/corsica",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Saint-Florent sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Mars : la Course des vins de Patrimonio (le 22 mars en 2026)",
+   "Fin juillet : les Nuits de la Guitare, à Patrimonio (du 20 au 27 juillet en 2026)",
+   "Juillet et août : les navettes vers les plages des Agriates",
+   "Septembre : l'arrière-saison, encore chaude"
+  ],
+  "menage": [
+   "<strong>Retour de plage :</strong> le sable fin des Agriates se glisse partout : aspirateur avant serpillière.",
+   "<strong>Saison courte :</strong> réservez votre équipe au printemps, tout le monde cherche en juin.",
+   "<strong>Maison fermée l'hiver :</strong> une visite par mois pour aérer et surveiller l'humidité."
+  ],
+  "photo": [
+   "<strong>Le golfe :</strong> depuis la terrasse, avec un premier plan de table dressée.",
+   "<strong>La distance au port :</strong> en minutes à pied : c'est de là que partent les bateaux.",
+   "<strong>L'extérieur :</strong> ombre, table et douche dehors, on y vit tout l'été."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Office de tourisme de Saint-Florent : la Course des vins",
+    "https://www.corsica-saintflorent.com/en/agenda/course-des-vins-de-patrimonio/"
+   ],
+   [
+    "Office de tourisme de Saint-Florent : les Nuits de la Guitare",
+    "https://www.corsica-saintflorent.com/en/agenda/nuits-de-la-guitare-patrimonio/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le port",
+    "Restaurants et départs de bateaux, tout à pied."
+   ],
+   [
+    "La citadelle",
+    "Ruelles anciennes, plus calmes le soir."
+   ],
+   [
+    "La Roya",
+    "La grande plage du golfe, pour les familles."
+   ],
+   [
+    "Vers Patrimonio",
+    "Vignes et maisons, voiture nécessaire."
+   ]
+  ],
+  "qPhoto": "À Saint-Florent, écris le temps à pied jusqu'au port. C'est là que tes voyageurs prendront le bateau pour les Agriates.",
+  "qMenage": "À Saint-Florent, réserve ton équipe dès le printemps. En juin, tous les hôtes du golfe cherchent en même temps."
+ },
+ {
+  "slug": "ile-rousse",
+  "nom": "L'Île-Rousse",
+  "insee": "2B134",
+  "taxe": [
+   "L'Île-Rousse|2B",
+   "L ILE-ROUSSE"
+  ],
+  "coords": [
+   42.64,
+   8.94
+  ],
+  "adr": "125-130 €/nuit",
+  "occ": "63 % d'occupation",
+  "ann": "~170 annonces",
+  "desc": "Une plage en plein centre, un port de ferries et la place Paoli sous les platanes. On y vient souvent sans voiture, et bien au-delà du mois d'août.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/corsica",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Vérifiez aussi la taxe de séjour auprès de l'intercommunalité. Je n'ai pas trouvé de règle propre à L'Île-Rousse sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Fin août : la journée impériale (le 26 août en 2026)",
+   "Septembre : la pétanque place Paoli, avec le Masters et l'International Le Paoli",
+   "Début octobre : la foire de L'Île-Rousse",
+   "Autour du 8 décembre : les fêtes de l'Immaculée Conception"
+  ],
+  "menage": [
+   "<strong>Arrivées par ferry :</strong> très tôt ou très tard : une boîte à clés et un ménage terminé la veille.",
+   "<strong>Plage au pied des immeubles :</strong> prévoyez un tapis épais à l'entrée et un seau pour les pieds.",
+   "<strong>Petits logements :</strong> beaucoup de studios : une seule personne suffit si le linge est prêt."
+  ],
+  "photo": [
+   "<strong>La plage depuis la fenêtre :</strong> ouvrez les volets et cadrez l'eau, pas le parking.",
+   "<strong>La marche depuis le port :</strong> minutes à pied avec une valise, pour ceux qui arrivent sans voiture.",
+   "<strong>Le petit train :</strong> la gare relie Calvi et les plages : citez-la dans la légende."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Visit Corsica : la foire de L'Île-Rousse",
+    "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/FOIRE-DE-L-ILE-ROUSSE"
+   ],
+   [
+    "Visit Corsica : la journée impériale",
+    "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/IMPERIALE-L-ILE-ROUSSE"
+   ],
+   [
+    "Visit Corsica : l'International Le Paoli",
+    "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/INTERNATIONAL-DE-PETANQUE-LE-PAOLI"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La place Paoli",
+    "Marché, cafés et platanes, le cœur de la ville."
+   ],
+   [
+    "Le front de mer",
+    "Plage à la porte, animé en été."
+   ],
+   [
+    "La Pietra",
+    "Rochers rouges et phare, près du port."
+   ],
+   [
+    "Vers Monticello",
+    "Villas et vue, sur les hauteurs."
+   ]
+  ],
+  "qPhoto": "À L'Île-Rousse, donne le temps à pied depuis le port et la gare. Une partie de tes voyageurs vient sans voiture.",
+  "qMenage": "À L'Île-Rousse, regarde les horaires des ferries avant de fixer l'heure du ménage. Certains arrivent à l'aube."
+ },
+ {
+  "slug": "corte",
+  "nom": "Corte",
+  "insee": "2B096",
+  "taxe": [
+   "Corte|2B",
+   "CORTE"
+  ],
+  "coords": [
+   42.31,
+   9.15
+  ],
+  "adr": "80-85 €/nuit",
+  "occ": "63 % d'occupation",
+  "ann": "~370 annonces",
+  "desc": "Une citadelle au milieu des montagnes, une université et les gorges de la Restonica à côté. Des randonneurs l'été, des étudiants et des familles le reste de l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/corsica/corte/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Corte sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Juillet : le Restonica Trail (du 9 au 11 juillet en 2026)",
+   "L'été : les gorges de la Restonica, le Tavignano et les étapes du GR20",
+   "Septembre : la rentrée de l'Université de Corse",
+   "Décembre : l'Urban Trail di Corti (le 9 décembre en 2026)"
+  ],
+  "menage": [
+   "<strong>Chaussures de marche :</strong> un banc, un tapis et un bac à l'entrée sauvent les sols.",
+   "<strong>Séjours d'une ou deux nuits :</strong> les randonneurs repartent tôt : enchaînez dès dix heures.",
+   "<strong>Hiver froid :</strong> contrôlez le chauffage et l'isolation des tuyaux, Corte est en montagne."
+  ],
+  "photo": [
+   "<strong>La citadelle :</strong> depuis la fenêtre ou la terrasse, c'est l'image que tout le monde reconnaît.",
+   "<strong>Le rangement des sacs :</strong> montrez où poser le matériel de randonnée.",
+   "<strong>La salle de bain :</strong> une vraie douche chaude se vend, après une étape du GR20."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Visit Corsica : le Restonica Trail 2026",
+    "https://www.visit-corsica.com/fr/La-destination-Corse/Inspirations-corses/Inspirations-sport-et-nature/Restonica-Trail-by-UTMB-2026-dans-les-entrailles-de-la-montagne-corse"
+   ],
+   [
+    "Visit Corsica : le Corti Urban Trail",
+    "https://www.visit-corsica.com/en/Mon-sejour/Manifestations/Toutes-les-manifestations/CORTI-URBAN-TRAIL"
+   ]
+  ],
+  "quartiers": [
+   [
+    "La vieille ville",
+    "Sous la citadelle, ruelles en pente."
+   ],
+   [
+    "Le cours Paoli",
+    "Commerces et cafés, facile à pied."
+   ],
+   [
+    "Vers l'université",
+    "Studios et logements récents."
+   ],
+   [
+    "La route de la Restonica",
+    "Au calme, près des départs de randonnée."
+   ]
+  ],
+  "qPhoto": "À Corte, montre un coin pour les sacs et les chaussures. Tes voyageurs marchent, et ça les rassure plus qu'un beau canapé.",
+  "qMenage": "À Corte, prévois un bac à chaussures à l'entrée. Après la Restonica, tes sols te diront merci."
+ },
+ {
+  "slug": "gordes",
+  "nom": "Gordes",
+  "insee": "84050",
+  "taxe": [
+   "Gordes|84",
+   "GORDES"
+  ],
+  "coords": [
+   43.91,
+   5.2
+  ],
+  "adr": "420-430 €/nuit",
+  "occ": "57 % d'occupation",
+  "ann": "~400 annonces",
+  "desc": "Un village de pierre accroché à son rocher, l'abbaye de Sénanque et ses lavandes à côté. De grandes maisons avec piscine, louées cher et souvent à la semaine.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/gordes/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Les règles d'Avignon ne s'appliquent pas ici. Je n'ai pas trouvé de règle propre à Gordes sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Toute l'année : le marché, le mardi matin",
+   "De fin juin à mi-juillet : la lavande, selon la météo",
+   "Début août : les Soirées d'été, au théâtre des Terrasses (du 3 au 10 août en 2026)",
+   "Décembre : le marché de Noël (les 19 et 20 décembre en 2026)"
+  ],
+  "menage": [
+   "<strong>Grandes maisons :</strong> une équipe de deux ou trois, et une liste pièce par pièce.",
+   "<strong>Piscine et terrasses :</strong> le pisciniste et le ménage le même jour, dans cet ordre.",
+   "<strong>Pierre naturelle :</strong> pas de vinaigre ni de détartrant sur le calcaire, il marque."
+  ],
+  "photo": [
+   "<strong>La pierre au soleil :</strong> tôt le matin ou tard le soir, jamais à midi.",
+   "<strong>La piscine :</strong> avec le paysage derrière, c'est la première photo de l'annonce.",
+   "<strong>Les chambres :</strong> montrez-les toutes : à ce prix, on compte les lits et les salles de bain."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Destination Luberon : le marché de Gordes",
+    "https://luberon.fr/tourisme/marches/marches-forains/annu+marche-de-gordes+1935.html"
+   ],
+   [
+    "Destination Luberon : les Soirées d'été de Gordes",
+    "https://luberon.fr/tourisme/evenements/festivals/annu+les-soirees-d-ete-de-gordes+1992.html"
+   ],
+   [
+    "Vaucluse Provence : le marché de Noël",
+    "https://www.provenceguide.com/fetes-et-manifestations/gordes/marche-de-noel-de-gordes/provence-8067798-1.html"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "Ruelles et château, très visité en journée."
+   ],
+   [
+    "Les Imberts",
+    "Hameau dans la plaine, plus simple en voiture."
+   ],
+   [
+    "Vers Sénanque",
+    "Garrigue et silence, routes étroites."
+   ],
+   [
+    "Les Bories",
+    "Maisons de pierre et oliviers, sous le village."
+   ]
+  ],
+  "qPhoto": "À Gordes, montre toutes les chambres et toutes les salles de bain. À ce prix-là, on compte avant de réserver.",
+  "qMenage": "À Gordes, préviens ton équipe pour la pierre calcaire. Un produit acide laisse une trace qui ne part plus."
+ },
+ {
+  "slug": "mougins",
+  "nom": "Mougins",
+  "insee": "06085",
+  "taxe": [
+   "Mougins|06",
+   "MOUGINS"
+  ],
+  "coords": [
+   43.6,
+   6.99
+  ],
+  "adr": "410-420 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~430 annonces",
+  "desc": "Un vieux village d'artistes au-dessus de Cannes, des villas et des golfs. Des séjours haut de gamme, portés par les congrès et les longs week-ends.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/mougins/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Le règlement de Cannes, sa voisine, ne vaut pas automatiquement ici. Je n'ai pas trouvé de règle propre à Mougins sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De février à novembre : Mougins Monumental, des sculptures dans le village (du 7 février au 1er novembre en 2026)",
+   "Mai : le Festival de Cannes, à quelques kilomètres",
+   "Début juillet : le Mougins Motors Festival (les 4 et 5 juillet en 2026)",
+   "Septembre : Les Étoiles de Mougins, la fête de la gastronomie (les 12 et 13 septembre en 2026)"
+  ],
+  "menage": [
+   "<strong>Villas :</strong> deux passages : un pour l'intérieur, un pour la terrasse et la cuisine d'été.",
+   "<strong>Semaines de congrès :</strong> bloquez l'équipe dès que les dates du Palais de Cannes sont connues.",
+   "<strong>Linge haut de gamme :</strong> une blanchisserie avec livraison évite les draps froissés."
+  ],
+  "photo": [
+   "<strong>Le jardin et la piscine :</strong> en début de matinée, sans tuyau ni bâche dans le cadre.",
+   "<strong>Le trajet jusqu'au Palais :</strong> en minutes, hors bouchons et avec, pour les congressistes.",
+   "<strong>Les espaces de travail :</strong> bureau et connexion en photo, pour les séjours professionnels."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : Mougins Monumental",
+    "https://cotedazurfrance.fr/offres/mougins-monumental-mougins-fr-6247286/"
+   ],
+   [
+    "Côte d'Azur France : le Mougins Motors Festival",
+    "https://cotedazurfrance.fr/offres/mougins-motors-festival-mougins-fr-6390847/"
+   ],
+   [
+    "Festivals en France : Les Étoiles de Mougins",
+    "https://www.festivalenfrance.com/festival/les-etoiles-de-mougins"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le vieux village",
+    "Galeries et restaurants, à pied."
+   ],
+   [
+    "Tournamy",
+    "Commerces et accès rapide à Cannes."
+   ],
+   [
+    "Notre-Dame-de-Vie",
+    "Villas et cyprès, très calme."
+   ],
+   [
+    "Font de l'Orme",
+    "Près de Sophia Antipolis, pour le travail."
+   ]
+  ],
+  "qPhoto": "À Mougins, écris le temps de route jusqu'au Palais des Festivals. Beaucoup de demandes viennent des congrès de Cannes.",
+  "qMenage": "À Mougins, bloque ton équipe dès la sortie du calendrier des congrès de Cannes. Tout le secteur réserve en même temps."
+ },
+ {
+  "slug": "beausoleil",
+  "nom": "Beausoleil",
+  "insee": "06012",
+  "taxe": [
+   "Beausoleil|06",
+   "BEAUSOLEIL"
+  ],
+  "coords": [
+   43.74,
+   7.43
+  ],
+  "adr": "240-250 €/nuit",
+  "occ": "55 % d'occupation",
+  "ann": "~1 000 annonces",
+  "desc": "La ville qui surplombe Monaco : on descend à Monte-Carlo par des escaliers et des ascenseurs. Des appartements plus abordables que ceux de la Principauté.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/beausoleil/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Les règles de Nice et de Menton ne valent pas automatiquement ici. Je n'ai pas trouvé de règle propre à Beausoleil sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Avril : le tournoi de tennis de Monte-Carlo (du 3 au 11 avril en 2027)",
+   "Début juin : le Grand Prix de Monaco (du 3 au 6 juin en 2027)",
+   "De mi-juin à fin août : Beausoleil fête l'été (du 14 juin au 27 août en 2026)",
+   "Octobre : le festival Les Héros de la Télé (du 14 au 18 octobre en 2026)"
+  ],
+  "menage": [
+   "<strong>Semaine du Grand Prix :</strong> réservez l'équipe des mois avant : rues fermées et accès compliqués.",
+   "<strong>Ville en pente :</strong> escaliers publics et immeubles sans parking, gardez du linge sur place.",
+   "<strong>Petites surfaces :</strong> beaucoup de deux-pièces : un passage bien réglé tient en deux heures."
+  ],
+  "photo": [
+   "<strong>La vue sur Monaco :</strong> au crépuscule, quand les lumières du port s'allument.",
+   "<strong>Le chemin vers Monte-Carlo :</strong> photographiez l'escalier ou l'ascenseur public le plus proche.",
+   "<strong>La frontière :</strong> précisez que le logement est en France, à Beausoleil, pour éviter les malentendus."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Côte d'Azur France : le Grand Prix de Monaco 2027",
+    "https://cotedazurfrance.fr/offres/82e-formula-1-grand-prix-de-monaco-monaco-fr-2979069"
+   ],
+   [
+    "Côte d'Azur France : le tournoi de Monte-Carlo 2027",
+    "https://cotedazurfrance.fr/offres/rolex-monte-carlo-masters-monaco-fr-2979081/"
+   ],
+   [
+    "Menton Riviera et Merveilles : Beausoleil fête l'été",
+    "https://www.menton-riviera-merveilles.fr/offres/beausoleil-fete-lete-2026-beausoleil-fr-6564089/"
+   ],
+   [
+    "Menton Riviera et Merveilles : Les Héros de la Télé",
+    "https://www.menton-riviera-merveilles.fr/offres/14eme-festival-les-heros-de-la-tele-beausoleil-fr-3052565/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre et le marché",
+    "Commerces, à deux pas de Monte-Carlo."
+   ],
+   [
+    "Boulevard de la République",
+    "Au bord de la frontière, tout à pied."
+   ],
+   [
+    "Le Ténao",
+    "Résidences sur la pente, belles vues."
+   ],
+   [
+    "Grima",
+    "Plus haut, plus calme, bus conseillé."
+   ]
+  ],
+  "qPhoto": "À Beausoleil, dis clairement que le logement est en France. Puis donne le chemin à pied jusqu'à Monte-Carlo.",
+  "qMenage": "À Beausoleil, réserve ton équipe longtemps avant le Grand Prix. Cette semaine-là, se garer devient presque impossible."
+ },
+ {
+  "slug": "le-barcares",
+  "nom": "Le Barcarès",
+  "insee": "66017",
+  "taxe": [
+   "Le Barcarès|66",
+   "BARCARES LE"
+  ],
+  "coords": [
+   42.79,
+   3.03
+  ],
+  "adr": "95-100 €/nuit",
+  "occ": "50 % d'occupation",
+  "ann": "~2 650 annonces",
+  "desc": "Des kilomètres de sable entre la mer et l'étang, et un paquebot posé sur la plage. Des appartements en résidence, surtout loués par des familles.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/occitania/le-barcares/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Le Barcarès sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Juillet : Les Déferlantes (du 9 au 11 juillet en 2027)",
+   "Juillet : l'Electrobeach, sur la plage",
+   "De fin novembre à début janvier : le Village de Noël (du 20 novembre 2026 au 10 janvier 2027)",
+   "Au printemps et à l'automne : le vent, pour le kitesurf et la voile"
+  ],
+  "menage": [
+   "<strong>Samedis d'été :</strong> des dizaines de départs dans la même résidence : fixez un créneau d'ascenseur.",
+   "<strong>Festivals :</strong> caution, règles de bruit et passage renforcé le lendemain.",
+   "<strong>Tramontane :</strong> rentrez les coussins et videz les balcons entre deux séjours."
+  ],
+  "photo": [
+   "<strong>Le balcon :</strong> mer ou étang, dites lequel et montrez-le sans zoom.",
+   "<strong>Les couchages :</strong> banquette, cabine, lits superposés : une photo de chaque.",
+   "<strong>La résidence :</strong> parking, piscine et ses dates d'ouverture."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Sortir à Paris : les dates des Déferlantes 2027",
+    "https://www.sortiraparis.com/en/getaways-from-paris/southwest/articles/50320-les-deferlantes-sud-de-france-2027-edition-dates-unveiled"
+   ],
+   [
+    "Tourisme Pyrénées-Orientales : le Village de Noël",
+    "https://www.tourisme-pyreneesorientales.com/agenda/village-de-noel-le-barcares-fr-6851211/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le village",
+    "L'ancien quartier de pêcheurs, vivant à l'année."
+   ],
+   [
+    "Port-Barcarès",
+    "Marinas et résidences, au bord de l'eau."
+   ],
+   [
+    "Le Lydia",
+    "La grande plage et son paquebot."
+   ],
+   [
+    "Côté étang",
+    "Eau plate et vent, pour les sports de glisse."
+   ]
+  ],
+  "qPhoto": "Au Barcarès, précise si ton balcon regarde la mer ou l'étang. C'est la question que posent toutes les familles.",
+  "qMenage": "Au Barcarès, renforce le passage qui suit les festivals de juillet. Prévois une heure de plus et vérifie le balcon."
+ },
+ {
+  "slug": "sallanches",
+  "nom": "Sallanches",
+  "insee": "74256",
+  "taxe": [
+   "Sallanches|74",
+   "SALLANCHES"
+  ],
+  "coords": [
+   45.94,
+   6.63
+  ],
+  "adr": "155-165 €/nuit",
+  "occ": "58 % d'occupation",
+  "ann": "~370 annonces",
+  "desc": "Une ville de vallée face au Mont-Blanc, avec une gare et l'autoroute, entre Megève, Combloux et Chamonix. Moins chère que les stations, active toute l'année.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/sallanches/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Plusieurs communes voisines ont adopté leurs propres règles, elles ne valent pas ici. Je n'ai pas trouvé de règle propre à Sallanches sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "Toute l'année : le marché, le samedi matin",
+   "L'hiver : le ski à Combloux, Megève et Saint-Gervais",
+   "Fin août et début septembre 2027 : les Championnats du monde de cyclisme (course élite hommes le 29 août)",
+   "Fin octobre : la Foire froide (les 25 et 26 octobre en 2025)"
+  ],
+  "menage": [
+   "<strong>Neige et sel :</strong> bac à chaussures à l'entrée et serpillière systématique en hiver.",
+   "<strong>Mondiaux de 2027 :</strong> réservez l'équipe tôt : la course ferme des routes autour de la ville.",
+   "<strong>Skieurs du week-end :</strong> départs le dimanche soir, prévoyez un créneau en soirée ou le lundi."
+  ],
+  "photo": [
+   "<strong>Le Mont-Blanc :</strong> un matin dégagé, cadré par la fenêtre du salon.",
+   "<strong>Les temps de route :</strong> Megève, Chamonix, Saint-Gervais : trois durées en légende.",
+   "<strong>Le local à skis et vélos :</strong> une photo du rangement fermé rassure, été comme hiver."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Haute-Savoie Mont Blanc : le marché de Sallanches",
+    "https://hautesavoiemontblanc-tourisme.com/offres/marche-de-sallanches-sallanches-fr-5867162/"
+   ],
+   [
+    "Haute-Savoie Mont Blanc : la course élite hommes de 2027",
+    "https://hautesavoiemontblanc-tourisme.com/offres/route-course-en-ligne-elite-hommes-sallanches-championnats-du-monde-de-cyclisme-uci-2027-haute-savoie-mont-blanc-sallanches-fr-6727445/"
+   ],
+   [
+    "Ville de Sallanches : la Foire froide 2025",
+    "https://www.sallanchesmontblanc.com/sites/default/files/25-10_CP-SALLANCHES_FOIRE%20FROIDE.pdf"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Le centre",
+    "Marché, commerces et gare, tout à pied."
+   ],
+   [
+    "Saint-Martin",
+    "De l'autre côté de l'Arve, face au Mont-Blanc."
+   ],
+   [
+    "Saint-Roch",
+    "Hameaux sur la pente, plus au calme."
+   ],
+   [
+    "Cordon, à côté",
+    "Village de balcon, vue et petites pistes."
+   ]
+  ],
+  "qPhoto": "À Sallanches, mets les temps de route vers Megève et Chamonix. C'est pour ça qu'on choisit la vallée.",
+  "qMenage": "À Sallanches, parle des Mondiaux de cyclisme à ton équipe dès maintenant. Fin août 2027, des routes seront fermées."
+ },
+ {
+  "slug": "modane",
+  "nom": "Modane",
+  "insee": "73157",
+  "taxe": [
+   "Modane|73",
+   "MODANE"
+  ],
+  "coords": [
+   45.2,
+   6.67
+  ],
+  "adr": "195-200 €/nuit",
+  "occ": "64 % d'occupation",
+  "ann": "~810 annonces",
+  "desc": "Une ville de frontière avec une gare internationale, et la station de Valfréjus sur la commune. Du ski l'hiver, la Vanoise l'été et des étapes vers l'Italie.",
+  "airdna": "https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/modane/overview",
+  "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Modane sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+  "pics": [
+   "De mi-décembre à début avril : la saison de ski à Valfréjus (dès le 19 décembre pour l'hiver 2026-2027)",
+   "Janvier : La Grande Odyssée en Haute Maurienne (du 15 au 17 janvier en 2027)",
+   "Toute l'année : le marché, le jeudi matin",
+   "L'été : les randonnées en Vanoise"
+  ],
+  "menage": [
+   "<strong>Deux adresses :</strong> Modane en bas, Valfréjus en haut : comptez la montée dans la tournée.",
+   "<strong>Samedis de ski :</strong> tous les départs le même jour, il faut une équipe déjà en station.",
+   "<strong>Nuits d'étape :</strong> en ville, des arrivées tardives et des départs tôt pour l'Italie."
+  ],
+  "photo": [
+   "<strong>Station ou vallée :</strong> dites-le dès le titre, c'est la première déception possible.",
+   "<strong>La distance aux pistes :</strong> en mètres et en minutes, chaussures aux pieds.",
+   "<strong>Le balcon :</strong> photo de jour avec la neige, une autre en été."
+  ],
+  "sources": [
+   [
+    "Ministère de l'Économie : les meublés de tourisme",
+    "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+   ]
+  ],
+  "evSources": [
+   [
+    "Guide Ski : l'hiver 2026-2027 à Valfréjus",
+    "https://guide-ski.fr/valfrejus-hiver/"
+   ],
+   [
+    "JDS : La Grande Odyssée en Haute Maurienne Vanoise",
+    "https://www.jds.fr/sports/23eme-edition-de-la-grande-odyssee-royal-canin-en-haute-maurienne-vanoise-1911701_A"
+   ],
+   [
+    "Haute Maurienne Vanoise : le marché de Modane",
+    "https://www.haute-maurienne-vanoise.com/en/festival-and-event/annual-weekly-market-modane/"
+   ]
+  ],
+  "quartiers": [
+   [
+    "Valfréjus",
+    "La station, au pied des pistes."
+   ],
+   [
+    "Modane-Ville",
+    "Le bourg ancien et ses commerces."
+   ],
+   [
+    "Fourneaux, à côté",
+    "Près de la gare, pratique pour une étape."
+   ],
+   [
+    "Le Charmaix",
+    "Entre ville et station, au calme."
+   ]
+  ],
+  "qPhoto": "À Modane, écris dans le titre si tu es en ville ou à Valfréjus. Les deux existent, et on ne vient pas pour la même chose.",
+  "qMenage": "À Modane, sépare tes ménages de la ville et ceux de Valfréjus. La montée prend du temps, surtout sous la neige."
+ }
+]
