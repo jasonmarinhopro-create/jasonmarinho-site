@@ -105,7 +105,10 @@ export const jourLong = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDa
 // ─── Réponses du client ───────────────────────────────────────────────
 
 export type EtatEquipement = 'affiche' | 'oublie' | 'non'
+export interface Logement { nom: string; genre: string; voyageurs: number; chambres: number; lits: number; sdb: number; prix: number | null; nuits: number | null; numero: 'oui' | 'demande' | 'inconnu'; numeroValeur: string }
 export interface Reponses {
+  /** Création seulement : ce qu'une annonce existante dirait déjà */
+  logement?: Logement | null
   /** Annonce créée de zéro : ni titre, ni description, ni avis, ni légendes avant */
   creation: boolean
   titre: string; description: string; lieu: string; couchages: string; arrivee: string; voyageurs: string
@@ -141,6 +144,12 @@ export function lireReponses(brut: unknown, creation = false): { ok: true; r: Re
   if (r.couchages.length < 5) return { ok: false, erreur: 'Décris les pièces et les lits.' }
   if (r.arrivee.length < 5) return { ok: false, erreur: 'Dis comment tes voyageurs entrent.' }
   if (r.voyageurs.length < 5) return { ok: false, erreur: creation ? 'Dis qui tu aimerais accueillir.' : 'Dis qui vient chez toi et ce qu’ils aiment.' }
+  if (creation) {
+    const g = obj(b.logement), entier = (v: unknown, max: number) => Math.round(nombre(v, max) ?? 0)
+    const logement: Logement = { nom: txt(g.nom, 80), genre: txt(g.genre, 40), voyageurs: entier(g.voyageurs, 50), chambres: entier(g.chambres, 50), lits: entier(g.lits, 50), sdb: entier(g.sdb, 50), prix: nombre(g.prix, 10_000), nuits: nombre(g.nuits, 365), numero: g.numero === 'oui' || g.numero === 'demande' ? g.numero : 'inconnu', numeroValeur: g.numero === 'oui' ? txt(g.numeroValeur, 40) : '' }
+    if (!logement.genre || !logement.voyageurs) return { ok: false, erreur: 'Dis quel logement c’est et combien de voyageurs il accueille.' }
+    r.logement = logement
+  }
   for (const { id, label } of EQUIPEMENTS) {
     const v = eq[id]
     if (v !== 'affiche' && v !== 'oublie' && v !== 'non') return { ok: false, erreur: `Réponds pour l’équipement « ${label} ».` }

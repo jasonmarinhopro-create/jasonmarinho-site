@@ -92,7 +92,7 @@ describe('refonte : règles', () => {
 
 describe('création d’annonce', () => {
   const eq = Object.fromEntries(EQUIPEMENTS.map(e => [e.id, 'affiche']))
-  const base = { lieu: 'À 5 minutes à pied de la gare', couchages: 'Un lit 160', arrivee: 'Boîte à clés', voyageurs: 'Des couples', equipements: eq }
+  const base = { logement: { genre: 'Maison', voyageurs: 2 }, lieu: 'À 5 minutes à pied de la gare', couchages: 'Un lit 160', arrivee: 'Boîte à clés', voyageurs: 'Des couples', equipements: eq }
   it('accepte une annonce sans titre et compte tout comme à cocher', () => {
     const l = lireReponses({ ...base, titre: 'ignoré', note: '5', avis: '9' }, true)
     expect(l.ok && [l.r.creation, l.r.titre, l.r.avis, equipementsOublies(l.r).length]).toEqual([true, '', null, EQUIPEMENTS.length])

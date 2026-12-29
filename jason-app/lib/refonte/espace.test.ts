@@ -19,7 +19,7 @@ describe('espace du client', () => {
     expect(JSON.stringify(j)).not.toMatch(/secret|noté pour moi/)
   })
   it('situation : une seule à la fois, retard dit franchement', () => {
-    expect(situation(d, vide, '2026-12-29').titre[0]).toBe('Six questions')
+    expect(situation(d, vide, '2026-12-29').titre[0]).toBe('À toi')
     const p = { ...d, statut: 'a_preparer', recu_at: T }
     expect(situation(p, vide, '2027-01-06').phrase).toContain('6 janvier 2027')
     expect(situation(p, vide, '2027-01-07').titre).toEqual(['J’ai pris', 'du retard'])

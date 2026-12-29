@@ -71,7 +71,7 @@ export function situation(d: Dates, s: Suivi, jour: string): { titre: [string, s
     if (jour > fin) return { titre: ['J’ai pris', 'du retard'], phrase: `Je t’avais promis ton annonce pour le ${jourLong(fin)}. Tu peux m’attendre encore un peu, ou être remboursé en entier, plus bas.` }
     return { titre: d.statut === 'a_relire' ? ['Je relis', 'chaque ligne'] : ['Je prépare', 'ton annonce'], phrase: `Tu la reçois par e-mail au plus tard le ${jourLong(fin)}. Tu n’as rien à faire d’ici là.` }
   }
-  return { titre: [d.creation ? 'Cinq questions' : 'Six questions', 'et tes photos'], phrase: 'Compte dix minutes. Plus tu es précis, moins ton annonce ressemblera aux autres.' }
+  return { titre: ['À toi', 'de me raconter'], phrase: 'Une question à la fois, puis tes photos. Compte dix minutes, tu peux t’arrêter et reprendre sur le même appareil.' }
 }
 
 /** Dernier jour où les photos et les échanges sont gardés */

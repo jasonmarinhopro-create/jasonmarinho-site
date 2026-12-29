@@ -41,8 +41,9 @@ export default async function Page({ params }: { params: Promise<{ token: string
   return <Cadre>
     <InlineStyle css={ESPACE_CSS} />
     <Tete prenom={r.client.prenom} d={d} s={mien} bouton={bouton} />
+    {r.statut === 'attend_client' && <div id="reponses"><Reponses creation={creation} jeton={r.jeton} equipements={EQUIPEMENTS} /></div>}
     <div className="es-g np">
-      <div>{r.statut === 'attend_client' && <div id="reponses"><Reponses creation={creation} jeton={r.jeton} equipements={EQUIPEMENTS} /></div>}{suivi}{l ? docs : <MesPhotos urls={urls} />}</div>
+      <div>{suivi}{l ? docs : <MesPhotos urls={urls} />}</div>
       <div><Journal d={d} s={mien} />{!l && docs}</div>
     </div>
     {l && <><span id="rapport" className="np es-a" /><Rapport prenom={r.client.prenom} r={r.reponses as R} photos={photos} b={l.b} mot={r.mot ?? ''} urls={urls} point={r.point_at ? r.point : null} /><MiseEnLigne creation={creation} jeton={r.jeton} demande={!!r.feu_vert_at} fait={!!r.en_ligne_at} /></>}
