@@ -57,12 +57,15 @@ jobs:
       - name: Photos
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: node scripts/blog-covers.mjs "${{ steps.m.outputs.mode }}" "${{ steps.m.outputs.arg }}"
+        # modes etudes-* : photos des études de revenus (scripts/photos-etudes.mjs)
+        run: |
+          case "${{ steps.m.outputs.mode }}" in etudes-*) S=photos-etudes;; *) S=blog-covers;; esac
+          node "scripts/$S.mjs" "${{ steps.m.outputs.mode }}" "${{ steps.m.outputs.arg }}"
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in .github/blog-covers img/blog data/blog-covers.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in .github/blog-covers img/blog data/blog-covers.json img/etudes data/photos-etudes.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           git commit -m "blog: couvertures (${{ steps.m.outputs.mode }})" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
