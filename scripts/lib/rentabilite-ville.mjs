@@ -13,14 +13,14 @@ const communes = lire('communes.json'), saisons = lire('saisons.json'), nuits = 
 
 export const R = { commission: 0.186, frais: 0.08, taux: 3.7, assurance: 0.3, duree: 25, apport: 0.2, surface: 40, prelevements: 0.186 }
 
-const dedans = (c, insee) => insee === '75056' ? /^751\d\d$/.test(c) : insee === '13055' ? /^132\d\d$/.test(c) : c === insee
+const dedans = (c, insee) => insee === '75056' ? /^751\d\d$/.test(c) : insee === '13055' ? /^132\d\d$/.test(c) : insee === '69123' ? /^6938\d$/.test(c) : c === insee
 
-/** Loyer et prix d'achat au m2, pondérés par la population pour Paris et Marseille */
-export function commune(insee) {
-  const l = communes.filter(x => dedans(x[0], insee)), pop = l.reduce((t, x) => t + x[6], 0)
+/** Loyer et prix d'achat au m2, pondérés par la population pour Paris, Lyon et Marseille */
+export function commune(insee, prixConnu) {
+  const l = communes.filter(x => dedans(x[0], insee)), poids = x => x[6] || 1, pop = l.reduce((t, x) => t + poids(x), 0)
   if (!l.length) throw new Error('commune inconnue : ' + insee)
-  const moy = i => l.reduce((t, x) => t + x[i] * x[6], 0) / pop
-  return { loyerM2: moy(2), prixM2: moy(5), parts: l.map(x => ({ code: x[0], loyerM2: x[2], prixM2: x[5] })) }
+  const moy = i => l.reduce((t, x) => t + x[i] * poids(x), 0) / pop
+  return { loyerM2: moy(2), prixM2: prixConnu ?? moy(5), parts: l.map(x => ({ code: x[0], loyerM2: x[2], prixM2: x[5] })) }
 }
 
 export function mensualite(capital) {
@@ -29,8 +29,8 @@ export function mensualite(capital) {
 }
 
 /** b = ligne d'engine.js, t2 = estimation d'un T2, insee, region = code des saisons */
-export function rentabilite({ adr, revenu, insee, region, sejour: propre }) {
-  const c = commune(insee), sejour = propre ?? saisons[region].sejour, menageSejour = nuits.menage['1']
+export function rentabilite({ adr, revenu, insee, region, sejour: propre, prix }) {
+  const c = commune(insee, prix), sejour = propre ?? saisons[region].sejour, menageSejour = nuits.menage['1']
   const n = Math.round(revenu / adr), plateforme = revenu * R.commission, menage = n / sejour * menageSejour
   const reste = revenu - plateforme - menage, parNuit = adr * (1 - R.commission) - menageSejour / sejour
   const loyer = Math.round(c.loyerM2 * R.surface / 10) * 10, loyerAn = loyer * 12

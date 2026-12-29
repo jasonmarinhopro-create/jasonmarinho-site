@@ -37,11 +37,11 @@ export const ETUDE_CSS = `
 
 export function sectionsEtude(ville, E, c, e) {
   const lignes = [...E.ou.lignes ?? []]
-  const parts = c.parts.map(p => ({ ...p, n: Number(p.code.slice(-2)) }))
+  const parts = c.parts.map(p => ({ ...p, n: Number(p.code.slice(p.code.startsWith('6938') ? -1 : -2)) }))
   if (E.ou.nuits) parts.sort((a, b) => E.ou.nuits[b.n - 1] / b.prixM2 - E.ou.nuits[a.n - 1] / a.prixM2).forEach(p => lignes.push([ORD(p.n), e(E.ou.nuits[p.n - 1]), e(p.prixM2), e(Math.round(p.prixM2 * R.surface / 1000) * 1000)]))
   if (E.ou.insee) parts.forEach(p => lignes.push([ORD(p.n), e(p.prixM2), e(Math.round(p.prixM2 * R.surface / 1000) * 1000), e(Math.round(p.loyerM2 * R.surface / 10) * 10)]))
   const table = l => `<div class="tbl-wrap"><table class="et"><thead><tr>${E.ou.tete.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${l.map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-  const DVF = { t: 'prix de vente DVF 2022 à 2026', u: 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres' }, ANIL = { t: 'Carte des loyers 2025 (ANIL)', u: 'https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025' }
+  const DVF = E.prix?.source ?? { t: 'prix de vente DVF 2022 à 2026', u: 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres' }, ANIL = { t: 'Carte des loyers 2025 (ANIL)', u: 'https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025' }
   const v = E.voyageurs && { sejour: (E.voyageurs.nuits / E.voyageurs.sejours).toFixed(1).replace('.', ','), plus: `${Math.round((E.voyageurs.nuits / E.voyageurs.avant - 1) * 100)} %` }
   const evo = E.voyageurs && (E.voyageurs.nuits / E.voyageurs.avant - 1) * 100
   const an = Math.max(200, c.n, c.seuil) * 1.12

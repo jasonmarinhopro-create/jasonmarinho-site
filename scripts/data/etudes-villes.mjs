@@ -4,10 +4,11 @@
 // Aucun chiffre sans source : les prix par quartier non sourcés ont été retirés.
 // Voyageurs : Eurostat tour_ce_oarc (agglomération, plateformes en ligne), nuits
 // louées 2024 et 2025, nuitées totales et étrangères 2025, séjours 2025.
-const EUROSTAT = { t: 'Eurostat, locations courte durée par ville, 2025', u: 'https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oarc/default/table' }
-const airdna = (r, v, d) => ({ t: `AirDNA, ${d}`, u: `https://www.airdna.co/vacation-rental-data/app/fr/${r}/${v}/overview` })
+import { EUROSTAT, airdna } from './etudes-sources.mjs'
+import { LOT1 } from './etudes-villes-1.mjs'
 
 export const ETUDES = {
+  ...LOT1,
   Paris: {
     insee: '75056', region: 'FR10', plafond: 90, annonces: '37 286',
     voyageurs: { avant: 9336369, nuits: 10286787, nuitees: 26299564, etrangers: 19564149, sejours: 2594127 },

@@ -64,7 +64,7 @@ export function buildRevenuVille(city, ctx) {
   const calcUrl = `/services/simulateurs/revenus-lcd?pays=${city.pays}&ville=${encodeURIComponent(city.ville)}`
   // Étude enrichie : données propres à la ville (scripts/data/etudes-villes.mjs)
   const E = ETUDES[city.ville], V = E?.voyageurs
-  const c = E && { ...rentabilite({ adr: t2.adr, revenu: t2.revenu, insee: E.insee, region: E.region, sejour: V ? V.nuits / V.sejours : undefined }), revenu: t2.revenu, adr: t2.adr, ouvert: bench.ouvert || 365 }
+  const c = E && { ...rentabilite({ adr: t2.adr, revenu: t2.revenu, insee: E.insee, region: E.region, sejour: V ? V.nuits / V.sejours : undefined, prix: E.prix?.m2 }), revenu: t2.revenu, adr: t2.adr, ouvert: bench.ouvert || 365 }
   const S = E && sectionsEtude(city.ville, E, c, eur)
   const title = E ? `Rentabilité Airbnb à ${city.ville} : combien ça rapporte ?` : `Louer en courte durée à ${city.ville} : revenus 2026`
   // 155 caractères au plus (23/11/2026) : la source reste sur la page, pas dans la description
