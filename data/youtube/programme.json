@@ -43,9 +43,11 @@
       "slug": "taxe-de-sejour",
       "titre": "Taxe de séjour sur Airbnb : qui la collecte, et combien ?",
       "question": "taxe de séjour Airbnb comment ça marche",
-      "etat": "a_ecrire",
+      "etat": "programmee",
       "ton": "enjoue",
-      "date": "2027-01-07"
+      "date": "2027-01-07",
+      "youtube_id": "6l_UkRSfzIc",
+      "duree": "3 min 16"
     },
     {
       "slug": "declarer-revenus",
