@@ -71,7 +71,7 @@ export default {
         },
         {
           "type": "p",
-          "text": "Tu n'as pas à choisir : garde Airbnb pour te faire connaître, et ajoute Driing pour les séjours en direct. Relie les calendriers avec un lien iCal, puis bloque à la main chaque séjour direct dès qu'il est confirmé : <a href=\"/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking\" style=\"color:var(--g);font-weight:500\">la synchronisation n'est pas immédiate</a>."
+          "text": "Tu n'as pas à choisir : garde Airbnb pour te faire connaître, et ajoute Driing pour les séjours en direct. Relie les calendriers avec un lien iCal, puis bloque à la main chaque séjour direct dès qu'il est confirmé : <a href=\"/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking\" style=\"color:var(--g);font-weight:500\">la synchronisation n'est pas immédiate</a>. <a href=\"/comparatif-driing-airbnb-booking\" style=\"color:var(--g);font-weight:500\">Compare aussi avec Booking.com et calcule ce qu'il te reste</a>."
         }
       ]
     },
