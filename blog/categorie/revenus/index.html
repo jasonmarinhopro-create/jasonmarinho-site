@@ -38,7 +38,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}
@@ -54,8 +55,9 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 [{"@context":"https://schema.org","@type":"CollectionPage","name":"Revenus : Blog location courte durée","description":"Tarification, réservation directe, rentabilité : tous les articles pour augmenter les revenus de ta location courte durée.","url":"https://guidhote.fr/blog/categorie/revenus","inLanguage":"fr-FR","isPartOf":{"@type":"Blog","name":"Blog Guidhôte","url":"https://guidhote.fr/blog"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://guidhote.fr/blog"},{"@type":"ListItem","position":3,"name":"Revenus","item":"https://guidhote.fr/blog/categorie/revenus"}]}]
 </script>
 <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-blog">
 <header class="hero">
   <div class="s-in">
     <div class="brd"><a href="/">Accueil</a> · <a href="/blog">Blog</a> · <span>Revenus</span></div>
@@ -67,7 +69,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 <main class="main">
   <div class="grid">
       <a href="/blog/saint-valentin-lcd-6-regles-remplir-week-end-14-fevrier-2027" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/saint-valentin-lcd-6-regles-remplir-week-end-14-fevrier-2027-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Saint-Valentin en LCD : 6 règles pour remplir le week-end du 14 février 2027</h2>
           <p class="card-d">Le 14 février 2027 tombe un dimanche. 6 règles pour préparer ton logement, ton offre et ton annonce afin de remplir le week-end des couples.</p>
@@ -75,7 +77,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Creux de janvier en LCD : 7 règles pour sauver ton taux d'occupation après les fêtes</h2>
           <p class="card-d">Prix plancher, durée minimum, workation, voyageurs fidèles, Booking, événements locaux : 7 règles pour relouer ton logement LCD en janvier 2027.</p>
@@ -83,7 +85,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/augmenter-tarifs-lcd-2027-6-regles-revaloriser-sans-perdre-voyageurs" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/augmenter-tarifs-lcd-2027-6-regles-revaloriser-sans-perdre-voyageurs-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Augmenter tes tarifs LCD en 2027 : 6 règles pour revaloriser sans perdre tes voyageurs fidèles</h2>
           <p class="card-d">Pourcentage, timing, bornes dynamiques, voyageurs fidèles, suivi 60 jours : 6 règles pour augmenter tes tarifs LCD en 2027 sans effondrer ton remplissage.</p>
@@ -91,7 +93,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/bilan-saison-lcd-2026-7-questions-planifier-2027" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/bilan-saison-lcd-2026-7-questions-planifier-2027-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Bilan de saison LCD 2026 : les 7 questions à te poser en novembre avant de planifier 2027</h2>
           <p class="card-d">Revenu net, canaux, tarifs, avis, temps passé : les 7 questions à te poser en novembre pour clore ta saison LCD 2026 et préparer 2027 sans naviguer à vue.</p>
@@ -99,7 +101,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/marches-de-noel-2026-lcd-6-regles-capter-voyageurs-illuminations" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/marches-de-noel-2026-lcd-6-regles-capter-voyageurs-illuminations-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Marchés de Noël 2026 en LCD : 6 règles pour capter les voyageurs qui viennent pour les illuminations</h2>
           <p class="card-d">Dates, tarifs, durée minimum, livret, canaux directs, fidélisation : 6 règles pour capter les voyageurs qui viennent pour les marchés de Noël 2026.</p>
@@ -107,7 +109,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/annulation-derniere-minute-lcd-7-actions-relouer-48h-sans-brader" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/annulation-derniere-minute-lcd-7-actions-relouer-48h-sans-brader-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Annulation de dernière minute en LCD : 7 actions pour relouer la période sous 48 heures sans brader</h2>
           <p class="card-d">Un voyageur t'annule à J-3 en LCD ? 7 actions concrètes pour relouer la période sous 48 heures sans effondrer ton tarif ni ton classement Airbnb en 2026.</p>
@@ -115,7 +117,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/black-friday-lcd-6-regles-decider-promo-calibrer-sans-brader" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/black-friday-lcd-6-regles-decider-promo-calibrer-sans-brader-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Black Friday en LCD : 6 règles pour décider si tu fais une promo en 2026 et la calibrer sans brader</h2>
           <p class="card-d">Black Friday 2026 tombe le 27 novembre. En LCD, faut-il faire une promo ? À qui, à quel taux, sur quelles dates : 6 règles pour décider et calibrer.</p>
@@ -123,7 +125,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/prolongation-sejour-voyageur-7-regles-accepter-refuser-prix" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/prolongation-sejour-voyageur-7-regles-accepter-refuser-prix-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Prolongation de séjour voyageur : 7 règles pour accepter ou refuser au bon prix</h2>
           <p class="card-d">Un voyageur veut rester une nuit de plus ? 7 règles pour accepter ou refuser une prolongation, fixer le bon tarif et garder un séjour encadré.</p>
@@ -131,7 +133,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/vacances-scolaires-2026-2027-lcd-6-regles-tirer-maximum" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/vacances-scolaires-2026-2027-lcd-6-regles-tirer-maximum-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Vacances scolaires 2026-2027 en LCD : 6 règles pour tirer le maximum du calendrier</h2>
           <p class="card-d">Vacances scolaires 2026-2027 par zone A, B et C, et 6 règles pour caler tes tarifs, tes durées minimales et ton calendrier d'ouverture en LCD.</p>
@@ -139,7 +141,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cheque-cadeau-lcd-6-regles-vendre-bons-sejour-noel-tresorerie-basse-saison" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/cheque-cadeau-lcd-6-regles-vendre-bons-sejour-noel-tresorerie-basse-saison-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Chèque cadeau LCD : 6 règles pour vendre des bons séjour avant Noël et débloquer ta trésorerie de basse saison</h2>
           <p class="card-d">Format, prix, validité, canaux de vente, fiscalité : 6 règles pour vendre des chèques cadeaux séjour avant Noël et encaisser en basse saison.</p>
@@ -147,7 +149,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/toussaint-2026-lcd-6-actions-remplir-calendrier-vacances-automne" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/toussaint-2026-lcd-6-actions-remplir-calendrier-vacances-automne-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Toussaint 2026 en LCD : 6 actions à mener cette semaine pour remplir ton calendrier des vacances d'automne</h2>
           <p class="card-d">Tarifs, séjours courts, activités d'automne, chauffage, canaux directs : 6 actions pour remplir ton calendrier LCD aux vacances de la Toussaint 2026.</p>
@@ -155,7 +157,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/ventes-additionnelles-lcd-7-upsells-augmenter-revenu-par-sejour" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/ventes-additionnelles-lcd-7-upsells-augmenter-revenu-par-sejour-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Ventes additionnelles en LCD : 7 upsells rentables pour augmenter ton revenu par séjour sans toucher au prix de la nuit</h2>
           <p class="card-d">Arrivée anticipée, panier d'accueil, ménage, équipement, transfert, petit-déjeuner : 7 ventes additionnelles pour gagner plus par séjour en LCD.</p>
@@ -163,7 +165,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/noel-nouvel-an-lcd-7-actions-pic-revenus-fin-annee" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/noel-nouvel-an-lcd-7-actions-pic-revenus-fin-annee-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Noël et Nouvel An en LCD : 7 actions à mener dès octobre pour transformer la fin d'année en pic de revenus</h2>
           <p class="card-d">Tarifs, durée de séjour, décoration, livret, canaux directs, ménage : 7 actions à lancer dès octobre pour faire de Noël et du Nouvel An un pic de revenus.</p>
@@ -171,7 +173,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reporting-mensuel-lcd-7-indicateurs-piloter-activite" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/reporting-mensuel-lcd-7-indicateurs-piloter-activite-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Reporting mensuel LCD : 7 indicateurs à suivre chaque mois pour piloter ton activité</h2>
           <p class="card-d">Occupation, prix moyen, RevPAR, canaux, avis, coût d'acquisition, marge : les 7 chiffres à relever chaque mois pour piloter ta location courte durée.</p>
@@ -179,7 +181,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/chauffage-lcd-7-regles-maitriser-facture-energie-hiver-avis" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/chauffage-lcd-7-regles-maitriser-facture-energie-hiver-avis-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Chauffage en LCD : 7 règles pour maîtriser ta facture énergie sans dégrader tes avis voyageurs cet hiver</h2>
           <p class="card-d">Thermostat, contrat, consignes, isolation, forfait chauffage : 7 règles pour maîtriser ta facture d'énergie en LCD sans avis négatif sur le confort.</p>
@@ -187,7 +189,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/fin-ete-lcd-2026-7-actions-aout-septembre-basse-saison" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/fin-ete-lcd-2026-7-actions-aout-septembre-basse-saison-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Fin d'été LCD 2026 : 7 actions à mener en août et septembre pour ne pas subir la basse saison</h2>
           <p class="card-d">Avis, tarifs, séjours longs, fiche Google, relance des anciens voyageurs, Toussaint : 7 actions en fin d'été pour ne pas subir la basse saison.</p>
@@ -195,7 +197,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cheques-vacances-ancv-lcd-accepter-2026" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/cheques-vacances-ancv-lcd-accepter-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Chèques-vacances ANCV en LCD : 5 étapes pour les accepter et capter 4,8 millions de voyageurs en 2026</h2>
           <p class="card-d">Inscription, conditions, papier ou Connect, visibilité : 5 étapes pour accepter les chèques-vacances ANCV dans ta location courte durée en 2026.</p>
@@ -203,7 +205,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/evenements-locaux-lcd-6-actions-tarifs-festivals" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/evenements-locaux-lcd-6-actions-tarifs-festivals-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Événements locaux en LCD : 6 actions pour transformer un festival en pic de revenus</h2>
           <p class="card-d">Festival, concert, salon, étape du Tour : 6 actions pour anticiper la demande, ajuster tes tarifs et capter les voyageurs d'un événement local.</p>
@@ -211,7 +213,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/acheter-appartement-lcd-7-criteres-rentabilite-avant-signer" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/acheter-appartement-lcd-7-criteres-rentabilite-avant-signer-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Acheter un appartement pour la LCD : 7 critères de rentabilité à vérifier avant de signer</h2>
           <p class="card-d">Acheter un appartement pour la location courte durée : 7 critères à vérifier avant le compromis pour éviter un bien qui ne sera jamais rentable.</p>
@@ -219,7 +221,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/duree-minimum-sejour-airbnb-criteres-choisir" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/duree-minimum-sejour-airbnb-criteres-choisir-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Durée minimum de séjour Airbnb : 5 critères pour choisir entre 1, 2 ou 3 nuits</h2>
           <p class="card-d">Une, deux ou trois nuits ? 5 critères pour fixer ta durée minimum de séjour sur Airbnb et remplir ton calendrier sans épuiser ton logement.</p>
@@ -227,7 +229,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/demande-reduction-prix-airbnb-7-reponses-hote" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/demande-reduction-prix-airbnb-7-reponses-hote-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Demande de réduction de prix Airbnb : 7 réponses pour préserver tes marges</h2>
           <p class="card-d">Un voyageur te demande une réduction ? 7 réponses pour préserver ta marge sans couper la conversation, avec des exemples à reprendre.</p>
@@ -235,7 +237,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/airdna-mode-emploi-hote-lcd-debutant" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/airdna-mode-emploi-hote-lcd-debutant-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">AirDNA mode d'emploi : utiliser les data marché pour optimiser ton tarif LCD</h2>
           <p class="card-d">AirDNA agrège les données Airbnb/VRBO de ta zone. Voici comment t'en servir pour fixer ton tarif, identifier la concurrence et anticiper les saisons.</p>
@@ -243,7 +245,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/budget-annuel-hote-lcd-grille-couts" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/budget-annuel-hote-lcd-grille-couts-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Budget annuel d'un hôte LCD : la grille de coûts complète pour anticiper</h2>
           <p class="card-d">Tous les postes de coûts annuels d'un hôte LCD français en 2026, avec fourchettes par taille de logement. Le tableau qu'aucun hôte ne te montre.</p>
@@ -251,7 +253,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/diversifier-revenus-lcd-au-dela-nuitees" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/diversifier-revenus-lcd-au-dela-nuitees-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Diversifier ses revenus LCD : 7 sources au-delà du tarif nuitée</h2>
           <p class="card-d">Gagner plus avec ta location courte durée sans plus de nuits : 7 sources de revenus en plus des nuitées et comment les mettre en place.</p>
@@ -259,7 +261,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/frais-menage-airbnb-combien-facturer-2026" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/frais-menage-airbnb-combien-facturer-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Frais de ménage Airbnb : combien facturer en 2026 sans pénaliser ses réservations</h2>
           <p class="card-d">Frais de ménage Airbnb en 2026 : leur effet sur le classement et les réservations, des fourchettes par logement et la méthode pour les fixer.</p>
@@ -267,7 +269,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/last-minute-vs-early-booking-strategie-2026" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/last-minute-vs-early-booking-strategie-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Last-minute vs early booking : la stratégie de remises temporelles en 2026</h2>
           <p class="card-d">Remise dernière minute ou réservation anticipée : comment combiner les deux pour maximiser ton remplissage sans sacrifier ton revenu net.</p>
@@ -275,7 +277,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/marge-nette-par-nuitee-suivi-precis" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/marge-nette-par-nuitee-suivi-precis-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Marge nette par nuitée : le seul KPI qui compte vraiment en LCD</h2>
           <p class="card-d">Le revenu brut Airbnb ne dit rien de ta vraie rentabilité. Apprends à calculer ta marge nette par nuitée et à l'optimiser sans toucher à ton tarif affiché.</p>
@@ -283,7 +285,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/point-mort-lcd-calcul-rentabilite-hote" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/point-mort-lcd-calcul-rentabilite-hote-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Calculer son point mort en location courte durée : la méthode en 4 lignes</h2>
           <p class="card-d">Le point mort, c'est le nombre de nuits pour couvrir tes coûts : comment le calculer, savoir si ton logement est rentable et combien de nuits viser.</p>
@@ -291,7 +293,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/prix-min-max-airbnb-fourchette-tarifaire" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/prix-min-max-airbnb-fourchette-tarifaire-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Prix min / prix max Airbnb : la fourchette tarifaire qui maximise ton revenu</h2>
           <p class="card-d">Définir un prix min ET un prix max sur Airbnb encadre la tarification dynamique. Voici la méthode pour fixer ces 2 bornes sans plomber ton revenu net.</p>
@@ -299,7 +301,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/refacturer-degat-voyageur-airbnb-procedure" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/refacturer-degat-voyageur-airbnb-procedure-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Refacturer un dégât voyageur : procédure Airbnb, Booking et direct (2026)</h2>
           <p class="card-d">Un voyageur a cassé ou taché. Procédure étape par étape pour faire payer le dégât sur Airbnb (AirCover), Booking, ou via SwikLy/Youka en direct.</p>
@@ -307,7 +309,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/saisonnalite-tarif-region-france-lcd-2026" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/saisonnalite-tarif-region-france-lcd-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Saisonnalité LCD par région française : la grille tarifaire 2026</h2>
           <p class="card-d">Pic estival en Méditerranée, double saison en montagne, événements en ville : les profils saisonniers français et la méthode pour fixer tes écarts de prix.</p>
@@ -315,7 +317,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Tarif hebdomadaire vs nuitée : quand préférer chaque modèle (avec calculs)</h2>
           <p class="card-d">Tarif à la nuit ou à la semaine : la décision dépend de ton volume, ton type de logement et ta saison. Voici la matrice de décision avec calculs concrets.</p>
@@ -323,7 +325,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cybevasion-rachetee-holidu-impact-hotes-alternatives" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/cybevasion-rachetee-holidu-impact-hotes-alternatives-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Cybevasion rachetée par Holidu : ce que ça change pour les hôtes et les meilleures alternatives</h2>
           <p class="card-d">Holidu a racheté Cybevasion : visibilité, commissions, interface. Ce qui change pour les hôtes LCD français et les plateformes alternatives en 2026.</p>
@@ -331,7 +333,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/sejours-longs-lcd-strategie-revenus-basse-saison" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/sejours-longs-lcd-strategie-revenus-basse-saison-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Séjours longs en LCD : la stratégie complète pour booster ton taux d'occupation de 15 % en basse saison</h2>
           <p class="card-d">Séjours à la semaine ou au mois en basse saison : tarifs, calendrier, annonce. La méthode pour remplir ton logement sans brader tes revenus.</p>
@@ -339,7 +341,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/workation-lcd-logement-equiper-louer-cher-hors-saison" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/workation-lcd-logement-equiper-louer-cher-hors-saison-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Workation en LCD : les 5 équipements qui te permettent de louer 30 % plus cher hors saison</h2>
           <p class="card-d">Attirer les télétravailleurs hors saison : bureau, connexion, confort et annonce, pour équiper ton logement LCD et mieux le louer.</p>
@@ -347,7 +349,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/attirer-teletravailleur-nomade-digital-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/attirer-teletravailleur-nomade-digital-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Télétravail et LCD : comment attirer les nomades digitaux dans ton logement</h2>
           <p class="card-d">Télétravailleurs et nomades digitaux hors saison : comment préparer ton logement et ton annonce de location courte durée pour les attirer.</p>
@@ -355,7 +357,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/base-voyageurs-fideles-location-directe-durable" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/base-voyageurs-fideles-location-directe-durable-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Construire une base de voyageurs fidèles : la clé de la location directe durable</h2>
           <p class="card-d">Construire une base de voyageurs fidèles : garder le contact après le séjour, les faire revenir en direct et en faire des ambassadeurs de ton logement.</p>
@@ -363,7 +365,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/basse-saison-location-courte-duree-strategies-reservations" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/basse-saison-location-courte-duree-strategies-reservations-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Basse saison en LCD : 7 stratégies concrètes pour remplir ton calendrier</h2>
           <p class="card-d">Garder un bon taux d'occupation en basse saison : tarifs, durée minimum, clientèle d'affaires, canaux alternatifs et astuces de terrain.</p>
@@ -371,7 +373,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/erreurs-debutant-location-courte-duree-premier-logement" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/erreurs-debutant-location-courte-duree-premier-logement-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Premier logement LCD : les 10 erreurs à éviter quand on se lance</h2>
           <p class="card-d">Tarifs mal fixés, assurance oubliée, photos bâclées, pas de règlement intérieur : les 10 erreurs des nouveaux hôtes LCD et comment les éviter.</p>
@@ -379,7 +381,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/fixer-prix-minimum-airbnb-lcd" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/fixer-prix-minimum-airbnb-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment fixer son prix minimum sur Airbnb sans se brader</h2>
           <p class="card-d">Charges, seuil de rentabilité, saisonnalité : la méthode pour calculer ton prix minimum en location courte durée et ne plus jamais travailler à perte.</p>
@@ -387,7 +389,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/fixer-prix-reservation-directe-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/fixer-prix-reservation-directe-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment fixer son prix pour la réservation directe : ni trop cher, ni bradé</h2>
           <p class="card-d">Quel prix afficher en réservation directe ? Te placer par rapport à Airbnb, garder des tarifs cohérents et donner au voyageur une raison de réserver.</p>
@@ -395,7 +397,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/location-directe-pourquoi-saffranchir-plateformes" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/location-directe-pourquoi-saffranchir-plateformes-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Location en direct : pourquoi de plus en plus d'hôtes s'affranchissent des plateformes</h2>
           <p class="card-d">Commissions, dépendance à l'algorithme, contact limité avec le voyageur : pourquoi les hôtes LCD expérimentés développent la réservation directe.</p>
@@ -403,7 +405,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/mesurer-performance-canal-reservation-directe-kpi" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/mesurer-performance-canal-reservation-directe-kpi-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Mesurer la performance de ton canal de réservation directe : les chiffres qui comptent vraiment</h2>
           <p class="card-d">Part de réservations directes, revenu net par canal, coût d'acquisition : les indicateurs pour savoir si ta location en direct fonctionne.</p>
@@ -411,7 +413,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/politique-annulation-location-directe-hote" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/politique-annulation-location-directe-hote-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Gérer les annulations en location directe : quelle politique adopter et comment l'appliquer</h2>
           <p class="card-d">Comment définir une politique d'annulation claire pour tes réservations directes, rassurer tes voyageurs et te protéger des annulations tardives.</p>
@@ -419,7 +421,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/premieres-reservations-directes-sans-audience-site-web" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/premieres-reservations-directes-sans-audience-site-web-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Comment obtenir ses premières réservations directes sans audience ni site web</h2>
           <p class="card-d">Pas besoin d'une grosse communauté ni d'un site pour tes premières réservations directes : 5 méthodes pour démarrer dès cette semaine.</p>
@@ -427,7 +429,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/securiser-paiement-reservation-directe-sans-airbnb" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/securiser-paiement-reservation-directe-sans-airbnb-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réservation directe : comment sécuriser le paiement et protéger ton logement sans Airbnb</h2>
           <p class="card-d">Contrat, caution, paiement sécurisé, assurance : tout ce qu'il faut pour sécuriser une réservation directe aussi bien qu'une plateforme.</p>
@@ -435,7 +437,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/site-reservation-directe-location-courte-duree" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/site-reservation-directe-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Créer son premier site de réservation directe en LCD : par où commencer</h2>
           <p class="card-d">Lodgify, Hostfully, page simple ou Driing : créer un site de réservation directe pour ta LCD sans coder et recevoir des réservations sans commission.</p>
@@ -443,7 +445,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tarification-dynamique-pricelabs-wheelhouse-beyond-comparatif" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/tarification-dynamique-pricelabs-wheelhouse-beyond-comparatif-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Tarification dynamique en LCD : Pricelabs, Wheelhouse ou Beyond : lequel choisir ?</h2>
           <p class="card-d">PriceLabs, Wheelhouse ou Beyond : fonctions, prix, prise en main et pour quel profil d'hôte LCD chaque outil de tarification dynamique est fait.</p>
@@ -451,7 +453,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reservation-directe-sans-commission" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/reservation-directe-sans-commission-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réservation directe sans commission : comment se lancer sans site web</h2>
           <p class="card-d">Recevoir des réservations directes sans site web : 3 méthodes simples pour se passer des commissions Airbnb. Guide pratique par Jason Marinho.</p>
@@ -459,7 +461,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tarification-dynamique-lcd" class="card">
-        <div class="card-bar" style="background:#E8A020"></div>
+        <img class="card-i" src="/img/blog/tarification-dynamique-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Tarification dynamique en location courte durée : par où commencer</h2>
           <p class="card-d">Pourquoi un prix fixe te fait perdre des réservations et comment mettre en place une tarification dynamique en LCD. Guide pratique par Jason Marinho.</p>

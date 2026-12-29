@@ -38,7 +38,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}
@@ -54,8 +55,9 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 [{"@context":"https://schema.org","@type":"CollectionPage","name":"Réglementation : Blog location courte durée","description":"Numéro d'enregistrement, quotas, obligations légales : tous les articles pour rester en règle en LCD.","url":"https://guidhote.fr/blog/categorie/reglementation","inLanguage":"fr-FR","isPartOf":{"@type":"Blog","name":"Blog Guidhôte","url":"https://guidhote.fr/blog"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://guidhote.fr/blog"},{"@type":"ListItem","position":3,"name":"Réglementation","item":"https://guidhote.fr/blog/categorie/reglementation"}]}]
 </script>
 <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-blog">
 <header class="hero">
   <div class="s-in">
     <div class="brd"><a href="/">Accueil</a> · <a href="/blog">Blog</a> · <span>Réglementation</span></div>
@@ -67,7 +69,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 <main class="main">
   <div class="grid">
       <a href="/blog/regles-maison-airbnb-2027-corriger-avant-mars" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <div class="card-bar"></div>
         <div class="card-body">
           <h2 class="card-t">Règles de la maison Airbnb : ce que tu dois corriger avant mars 2027</h2>
           <p class="card-d">Vaisselle, draps, poubelles, amendes : depuis le 20 novembre 2026, Airbnb contrôle les règles de la maison. Ce qui passe, et comment réécrire le reste.</p>
@@ -75,7 +77,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/cheminee-poele-bois-lcd-7-regles-autoriser-hiver-sans-risque-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Cheminée et poêle à bois en LCD : 7 règles pour laisser tes voyageurs profiter du feu en sécurité et en règle</h2>
           <p class="card-d">Ramonage, assurance, bois sec, règlement voyageur : 7 règles concrètes pour autoriser cheminée ou poêle à bois en LCD sans risque cet hiver.</p>
@@ -83,7 +85,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/caution-lcd-5-regles-juridiques-2026-prelever-sans-risque" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/caution-lcd-5-regles-juridiques-2026-prelever-sans-risque-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Caution en LCD : les 5 règles juridiques à respecter en 2026 pour la prélever sans risque</h2>
           <p class="card-d">Montant, justification, prélèvement, restitution, retenue : les 5 règles juridiques avant de demander une caution en location courte durée en 2026.</p>
@@ -91,7 +93,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/piscine-lcd-7-regles-securite-fiscalite-2026" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/piscine-lcd-7-regles-securite-fiscalite-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Piscine en LCD : 7 règles à connaître pour louer en sécurité et en règle en 2026</h2>
           <p class="card-d">Dispositif de sécurité, déclaration, taxe foncière, assurance, règlement : 7 règles pour louer en courte durée avec piscine sans risque légal ou fiscal.</p>
@@ -99,7 +101,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/videosurveillance-lcd-6-regles-cameras-legalite" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/videosurveillance-lcd-6-regles-cameras-legalite-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Vidéosurveillance en LCD : 6 règles pour protéger ton logement sans enfreindre la loi</h2>
           <p class="card-d">Caméras intérieures interdites par Airbnb, extérieures encadrées, RGPD, sanctions : 6 règles pour surveiller ta location courte durée dans la loi.</p>
@@ -107,7 +109,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/securite-incendie-lcd-6-equipements-obligatoires-2026" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/securite-incendie-lcd-6-equipements-obligatoires-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Sécurité incendie en LCD : 6 équipements à installer pour protéger ton logement et tes voyageurs</h2>
           <p class="card-d">Détecteur de fumée, extincteur, couverture anti-feu, détecteur de CO : les 6 équipements de sécurité incendie pour ta location courte durée en 2026.</p>
@@ -115,7 +117,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/assurance-lcd-5-garanties-indispensables-2026" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/assurance-lcd-5-garanties-indispensables-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Assurance LCD : les 5 garanties indispensables en 2026 (et celles inutiles)</h2>
           <p class="card-d">Ton assurance habitation classique ne couvre PAS la location courte durée. Voici les 5 garanties dédiées LCD à exiger et les pièges à éviter.</p>
@@ -123,7 +125,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/bail-mobilite-vs-courte-duree-differences" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/bail-mobilite-vs-courte-duree-differences-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Bail mobilité vs location courte durée : les vraies différences pour un hôte</h2>
           <p class="card-d">Le bail mobilité (1 à 10 mois) est-il une alternative à la LCD ? Comparatif fiscal, contractuel et pratique pour décider quel format choisir.</p>
@@ -131,7 +133,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/droits-voisins-lcd-copropriete-litiges" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/droits-voisins-lcd-copropriete-litiges-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Droits des voisins en LCD : éviter et gérer les litiges en copropriété</h2>
           <p class="card-d">Les voisins peuvent bloquer ton activité LCD si tu ne respectes pas certaines règles. Voici tes droits, leurs droits, et comment éviter les litiges.</p>
@@ -139,7 +141,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/erp-classement-meuble-tourisme-lcd" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/erp-classement-meuble-tourisme-lcd-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">ERP et meublé de tourisme classé : faut-il faire les démarches en 2026 ?</h2>
           <p class="card-d">Le classement meublé de tourisme et le statut ERP ont des implications fiscales et opérationnelles. Voici quand il vaut le coup et quand c'est inutile.</p>
@@ -147,7 +149,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/numero-enregistrement-lcd-obtenir-etapes-pratiques" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/numero-enregistrement-lcd-obtenir-etapes-pratiques-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Numéro d'enregistrement LCD : 8 étapes pratiques pour l'obtenir avant mai 2026</h2>
           <p class="card-d">Le numéro d'enregistrement national LCD devient obligatoire le 20 mai 2026. Voici la procédure étape par étape, les documents requis et les délais réels.</p>
@@ -155,7 +157,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/rgpd-donnees-voyageurs-airbnb-conformite" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/rgpd-donnees-voyageurs-airbnb-conformite-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">RGPD et données voyageurs : conformité hôte LCD en 2026</h2>
           <p class="card-d">En tant qu'hôte LCD, tu collectes des données personnelles (nom, email, fiche police). Voici tes obligations RGPD et comment t'y conformer simplement.</p>
@@ -163,7 +165,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/travaux-energetiques-lcd-aides-maprimerenov-2026" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/travaux-energetiques-lcd-aides-maprimerenov-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Travaux énergétiques en LCD : MaPrimeRénov 2026 et autres aides pour ton DPE</h2>
           <p class="card-d">Anticiper le DPE D obligatoire en 2034 demande des travaux. Voici les aides MaPrimeRénov, CEE, éco-PTZ disponibles aux hôtes LCD en 2026.</p>
@@ -171,7 +173,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/dpe-location-courte-duree-obligations-2025-2034" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/dpe-location-courte-duree-obligations-2025-2034-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">DPE en location courte durée : ce qui est déjà interdit et l'horizon 2034 que tu ne peux pas ignorer</h2>
           <p class="card-d">DPE en location courte durée : les classes autorisées selon les dates jusqu'en 2034, et ce que chaque hôte doit faire dès maintenant pour rester en règle.</p>
@@ -179,7 +181,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/numero-enregistrement-lcd-20-mai-2026-demarches" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/numero-enregistrement-lcd-20-mai-2026-demarches-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Numéro d'enregistrement LCD obligatoire dès le 20 mai 2026 : les démarches à faire maintenant</h2>
           <p class="card-d">Numéro d'enregistrement obligatoire pour la location courte durée depuis le 20 mai 2026 (loi Le Meur) : qui est concerné, comment l'obtenir, sanctions.</p>
@@ -187,7 +189,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/assurance-location-courte-duree-airbnb-couverture" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/assurance-location-courte-duree-airbnb-couverture-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Assurance en location courte durée : ce que couvre vraiment Airbnb (et ce qu'il ne couvre pas)</h2>
           <p class="card-d">AirCover, assurance habitation classique, assurance LCD spécialisée : ce que tu dois vraiment souscrire pour être protégé en tant qu'hôte LCD en France.</p>
@@ -195,7 +197,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/declarer-activite-location-courte-duree-france-demarches" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/declarer-activite-location-courte-duree-france-demarches-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Déclarer son activité LCD en France : les démarches administratives à connaître</h2>
           <p class="card-d">Numéro d'enregistrement, mairie, régime fiscal, assurance : toutes les démarches pour être en règle avant d'accueillir ton premier voyageur en LCD.</p>
@@ -203,7 +205,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/reglementation-lcd-france-2026" class="card">
-        <div class="card-bar" style="background:#DC2626"></div>
+        <img class="card-i" src="/img/blog/reglementation-lcd-france-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Réglementation LCD France 2026 : tout ce qui change pour les hôtes</h2>
           <p class="card-d">Numéro d'enregistrement, plafond 120 jours, loi Le Meur, obligations des plateformes : ce que les hôtes Airbnb doivent savoir pour rester en règle en 2026.</p>

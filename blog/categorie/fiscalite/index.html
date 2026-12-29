@@ -38,7 +38,8 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,76,63,.1)}
-.card-bar{height:5px}
+.card-bar{height:5px;background:var(--g)}
+.card-i{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover}
 .card-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16.5px;font-weight:400;color:var(--td);line-height:1.35;margin:0}
 .card-d{font-size:13px;color:var(--tm);line-height:1.65;margin:0;flex:1}
@@ -54,8 +55,9 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 [{"@context":"https://schema.org","@type":"CollectionPage","name":"Fiscalité : Blog location courte durée","description":"LMNP, micro-BIC, régime réel, déclarations : tous les articles fiscalité de la location courte durée.","url":"https://guidhote.fr/blog/categorie/fiscalite","inLanguage":"fr-FR","isPartOf":{"@type":"Blog","name":"Blog Guidhôte","url":"https://guidhote.fr/blog"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://guidhote.fr/blog"},{"@type":"ListItem","position":3,"name":"Fiscalité","item":"https://guidhote.fr/blog/categorie/fiscalite"}]}]
 </script>
 <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-blog">
 <header class="hero">
   <div class="s-in">
     <div class="brd"><a href="/">Accueil</a> · <a href="/blog">Blog</a> · <span>Fiscalité</span></div>
@@ -67,7 +69,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
 <main class="main">
   <div class="grid">
       <a href="/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">LMNP 2027 : 5 changements pour ton meublé de tourisme au réel</h2>
           <p class="card-d">Budget 2027 adopté : amortissement plafonné à 1,5 % et 5 000 € par an pour les meublés de tourisme au réel, report supprimé. Ce qui change et quoi faire.</p>
@@ -75,7 +77,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Attestations fiscales Airbnb et Booking : les 6 documents à ranger dès janvier pour préparer ta déclaration 2027</h2>
           <p class="card-d">Récap Airbnb, relevé Booking, commissions, taxe de séjour, direct, banque : les 6 documents à ranger dès janvier pour ta déclaration LCD 2027.</p>
@@ -83,7 +85,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/classement-meuble-tourisme-lcd-6-etapes-obtenir-abattement-2027" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/classement-meuble-tourisme-lcd-6-etapes-obtenir-abattement-2027-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Classement meublé de tourisme en 2027 : 6 étapes pour l'obtenir et passer à 50 % d'abattement micro-BIC</h2>
           <p class="card-d">Référentiel, organisme accrédité, visite, mairie, panonceau : 6 étapes pour faire classer ton meublé de tourisme et passer ton abattement de 30 à 50 %.</p>
@@ -91,7 +93,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/cloture-comptable-lcd-2026-7-actions-avant-31-decembre" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/cloture-comptable-lcd-2026-7-actions-avant-31-decembre-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Clôture comptable LCD 2026 : 7 actions à faire avant le 31 décembre pour sécuriser ta déclaration</h2>
           <p class="card-d">Recettes, justificatifs, amortissements, TVA, taxe de séjour, régime : 7 actions avant le 31 décembre pour clôturer proprement ton année 2026 en LCD.</p>
@@ -99,7 +101,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/indy-lmnp-location-courte-duree-avis-2026" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/indy-lmnp-location-courte-duree-avis-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Indy pour ta location courte durée : compta LMNP, déclaration et facture électronique (mon avis 2026)</h2>
           <p class="card-d">Indy pour un hôte LMNP en 2026 : ce qui est gratuit, la liasse 2031 au réel, la facture électronique obligatoire, le vrai prix et ses limites.</p>
@@ -107,7 +109,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/declarer-lmnp-sans-expert-comptable-decla-fr" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/declarer-lmnp-sans-expert-comptable-decla-fr-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Décla.fr : déclarer sa LMNP seul sans expert-comptable en 2026</h2>
           <p class="card-d">Faire ta liasse LMNP (2031 et 2033) seul avec Décla.fr en 2026 : prix, étapes, limites et réforme de la plus-value, comparé à un comptable. Sourcé.</p>
@@ -115,7 +117,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/compte-bancaire-pro-hote-lcd-6-raisons-choisir-2026" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/compte-bancaire-pro-hote-lcd-6-raisons-choisir-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Compte bancaire pro pour hôte LCD : 6 raisons de le séparer et comment le choisir en 2026</h2>
           <p class="card-d">LMNP, seuil de TVA, régime réel, suivi de rentabilité : 6 raisons de séparer tes finances perso et LCD, et comment choisir ta banque pro en 2026.</p>
@@ -123,7 +125,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/lmnp-vs-lmp-changement-2026-impact" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/lmnp-vs-lmp-changement-2026-impact-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">LMNP ou LMP en 2026 : ce qui change pour les hôtes Airbnb français</h2>
           <p class="card-d">Le statut LMNP a perdu de son avantage en 2025-2026. Quelle différence concrète avec LMP, comment basculer et quel impact fiscal selon ton profil.</p>
@@ -131,7 +133,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/micro-bic-abattement-2026-airbnb" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/micro-bic-abattement-2026-airbnb-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Abattement micro-BIC 2026 : ce que la loi Le Meur coûte vraiment aux hôtes Airbnb</h2>
           <p class="card-d">Micro-BIC 2026 : l'abattement des meublés de tourisme non classés passe de 50 % à 30 %. L'effet sur ton impôt et comment limiter la hausse.</p>
@@ -139,7 +141,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/regime-reel-vs-micro-bic-decision-2026" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/regime-reel-vs-micro-bic-decision-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Micro-BIC ou régime réel en LCD : la décision avec calculs en 2026</h2>
           <p class="card-d">Micro-BIC à 30 % (50 % si classé) ou régime réel ? Le réel peut te faire économiser 1500 à 4000€/an. Calculs concrets pour décider.</p>
@@ -147,7 +149,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/taxe-sejour-lcd-comment-collecter" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/taxe-sejour-lcd-comment-collecter-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Taxe de séjour en LCD : comment la collecter sans erreur en 2026</h2>
           <p class="card-d">La taxe de séjour est due par chaque voyageur. Plateformes vs collecte directe, montant, déclaration : le guide pratique pour ne pas se tromper.</p>
@@ -155,7 +157,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">TVA et petit-déjeuner en LCD : le vrai seuil en 2026 (85 000 €, pas 37 500 €)</h2>
           <p class="card-d">Petit-déjeuner, linge, ménage, accueil : quand ta location devient para-hôtelière, quel seuil de TVA s'applique en 2026 et ce qui change en 2027.</p>
@@ -163,7 +165,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/tva-location-courte-duree-2026" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/tva-location-courte-duree-2026-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">TVA en location courte durée : qui est concerné en 2026 (et qui ne l'est pas)</h2>
           <p class="card-d">TVA en location courte durée en 2026 : meublé sans services, para-hôtellerie, conciergerie, les seuils officiels et ce qui change en 2027.</p>
@@ -171,7 +173,7 @@ h1 em{color:var(--y);font-style:italic;font-weight:300}
         </div>
       </a>
       <a href="/blog/location-courte-duree-impots-france" class="card">
-        <div class="card-bar" style="background:var(--ol)"></div>
+        <img class="card-i" src="/img/blog/location-courte-duree-impots-france-600.webp" alt="" loading="lazy" width="600" height="315">
         <div class="card-body">
           <h2 class="card-t">Location courte durée et impôts : ce que tout hôte doit savoir en France</h2>
           <p class="card-d">Régime micro-BIC, LMNP, déclaration des revenus Airbnb : les bases fiscales pour être en règle sans payer plus que nécessaire. Par Jason Marinho.</p>

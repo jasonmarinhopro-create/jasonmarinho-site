@@ -95,3 +95,9 @@ Jason (grand écran) : « il y a toujours un petit écart » entre le menu et le
 ## Articles de blog : colonne de droite (28/12/2026)
 
 Jason : « un grand écart sur la partie droite […] que ça fasse à peu près la taille du menu ». Le texte garde 760 px (lisibilité) ; la place restante, jusqu'au bord du menu, reçoit le sommaire (partie en cours surlignée) et deux raccourcis, qui suivent la lecture. `scripts/inject-article-colonne.mjs` (lancé **au build seulement**, après les autres injections : tout nouvel article l'a sans rien faire ; ne pas enregistrer son résultat dans `blog/`, les identifiants qu'il pose sur les h2 cassent les repères d'autres scripts, panne de construction du 27/12/2026), style dans `mise-en-page.css` section 10. Masquée sous 1 080 px. Ne pas utiliser de balise `<nav>` dans un article : le style du menu s'y applique et la sort de la page.
+
+## Page « Tous les conseils » du menu (29/12/2026)
+
+Jason : « c'est que des articles, c'est très moche ». `/blog/categorie/visibilite` n'est plus une liste : page à part (`scripts/lib/page-conseils.mjs`, appelée par `rebuild-blog.mjs`), avec « Qu'est-ce qui bloque chez toi ? », six thèmes (un conseil, un article en grand, les autres en lignes avec photo), puis Analyser / Refaire / Créer. Titres courts écrits à la main dans `THEMES` ; un nouvel article « Visibilité » se range seul d'après son adresse. Les 8 autres catégories gardent la grille, avec la photo de chaque article à la place de la barre de couleur.
+
+**À corriger (accord de Jason attendu)** : d'anciens articles donnent des chiffres d'algorithme sans source (`photo-couverture-airbnb-7-criteres-algo-computer-vision`, `mots-cles-titre-annonce-airbnb-eviter-spam-detection`, `photos-airbnb-computer-vision-ia-optimiser`, `algorithme-airbnb-2026-criteres-classement`). Ils sont placés en fin de thème.
