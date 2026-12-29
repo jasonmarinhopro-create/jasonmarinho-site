@@ -3,11 +3,14 @@
   "titre": "Taxe de séjour sur Airbnb : qui la collecte, et combien ?",
   "question": "taxe de séjour Airbnb comment ça marche",
   "miniature": {
-    "modele": "geant",
-    "geant": "TAXE",
-    "signe": "",
-    "phrase": "c’est à *toi* ou pas ?",
-    "fond": "/img/blog/chambre-coucher-lcd-7-regles-sommeil-avis-voyageurs.webp"
+    "modele": "duel",
+    "geant": "22",
+    "signe": "€",
+    "bras": [
+      "Airbnb",
+      "Mairie"
+    ],
+    "fond": "/img/blog/reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement.webp"
   },
   "voix": {
     "sid": 5,

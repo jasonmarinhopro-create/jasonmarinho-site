@@ -49,8 +49,10 @@ Modèle à suivre : `data/youtube/videos/100-euros-airbnb.json` et son
 - `ton` : `enjoue` pour toutes les vidéos longues, argent et règles compris (Jason, 22/12/2026).
 - `publication` : la date du programme à 18 h, heure de Paris, en ISO avec `Z`
   (17:00Z en hiver, 16:00Z en été).
-- `miniature` : `geant` (5 caractères au plus, une phrase, un mot en `*jaune*`) ou
-  `mains` (trois mots). Changer de `fond` à chaque vidéo : une chambre ou un salon
+- `miniature` : une scène qui raconte, jamais un mot abstrait seul (« TAXE », refusé par Jason
+  le 29/12/2026). `duel` (un montant de 3 caractères au plus et deux mains qui se le
+  disputent), `mains` (trois mots) ou `geant` (un chiffre, une phrase, un mot en `*jaune*`).
+  Ne pas reprendre le même modèle deux semaines de suite. La main ne touche pas le visage. Changer de `fond` à chaque vidéo : une chambre ou un salon
   sombre de `/img/blog/`. Jamais de billet déchiré, d'aplat, de 3D ni de logo Airbnb.
 - `<slug>.description.txt` : résumé en 2 phrases, lien suivi
   `https://guidhote.fr/<page>?utm_source=youtube&utm_medium=video&utm_campaign=<slug>`

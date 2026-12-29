@@ -2,6 +2,7 @@
 //   node scripts/youtube/miniature/rendu.cjs <video.json> <sortie.jpg>
 // Champ « miniature » de la vidéo :
 //   { "modele": "geant", "geant": "100", "signe": "€", "phrase": "il t’en reste *43*", "fond": "/img/blog/….webp" }
+//   { "modele": "duel", "geant": "22", "signe": "€", "bras": ["Airbnb", "Mairie"] }  (29/12/2026)
 //   { "modele": "mains", "bras": ["Airbnb", "Ménage", "Impôts"] }
 // Jason détouré : detourer.py (BiRefNet, modèle des releases danielgatis/rembg).
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path')
@@ -9,9 +10,11 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const jaune = s => esc(s).replace(/\*([^*]+)\*/g, '<span style="color:#FFC933">$1</span>')
 
 function remplir(m) {
-  if (!['geant', 'mains'].includes(m?.modele)) throw new Error('miniature : modele « geant » ou « mains » attendu')
-  const champs = m.modele === 'geant' ? { GEANT: esc(m.geant), SIGNE: esc(m.signe), PHRASE: jaune(m.phrase) } : Object.fromEntries((m.bras ?? []).map((b, i) => [`BRAS${i + 1}`, esc(b)]))
+  if (!['geant', 'mains', 'duel'].includes(m?.modele)) throw new Error('miniature : modele « geant », « mains » ou « duel » attendu')
+  const bras = Object.fromEntries((m.bras ?? []).map((b, i) => [`BRAS${i + 1}`, esc(b)]))
+  const champs = m.modele === 'duel' ? { GEANT: esc(m.geant), SIGNE: esc(m.signe), ...bras } : m.modele === 'geant' ? { GEANT: esc(m.geant), SIGNE: esc(m.signe), PHRASE: jaune(m.phrase) } : bras
   if (m.modele === 'geant' && (!m.geant || String(m.geant).length > 5 || !m.phrase)) throw new Error('miniature : geant (5 caractères au plus) et phrase attendus')
+  if (m.modele === 'duel' && (!m.geant || String(m.geant).length > 3 || m.bras?.length !== 2)) throw new Error('miniature : geant (3 caractères au plus) et deux bras attendus')
   if (m.modele === 'mains' && m.bras?.length !== 3) throw new Error('miniature : trois bras attendus')
   let h = fs.readFileSync(path.join(__dirname, `${m.modele}.html`), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => champs[k] ?? '')
   if (m.fond) {
