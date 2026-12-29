@@ -224,3 +224,11 @@ Jason : « la page chiffres est cassée », « trouver un juste milieu et montre
 - `/blog/driing-plateforme-vacances-sans-commissions` (article le plus trouvé dans Google) : source désormais dans `scripts/articles/`, faits relevés sur driing.co : adhésion 49,98 € HT par an et par logement, pas de réservation instantanée, **Driing ne traite aucun paiement**, identité et propriété contrôlées avant publication. Titre orienté « prix, avis, fonctionnement », limites dites clairement.
 - 9 articles sur la réservation directe y mènent avec une ancre descriptive. Ne plus écrire que Driing « sécurise les paiements ».
 - Ne pas lancer `inject-blog-covers.mjs` seul : il remplace l'image de partage des 242 articles.
+
+## Les 7 conseils SEO appliqués (29/12/2026)
+
+- **Titres** : AirDNA (« gratuit ou payant ? »), article Booking.com (« Devenir hôte sur Booking.com », étapes d'inscription et réponse à « mode hôte »). Une recherche sur le seul nom d'une marque (« airdna ») vise surtout le site de la marque : peu de clics à attendre, même avec un bon titre.
+- **`/blog/outils-gerer-location-courte-duree-2025` réécrit** pour « logiciel automatisation location courte durée » (adresse gardée, elle contient 2025). Retirés : gains promis sans source, « livret Driing gratuit ». Liens dans le texte depuis les articles conciergerie et messages. L'ancre de l'encadré Lodgify suit le nouvel intertitre (`inject-affiliate-boxes.mjs`).
+- **Règles corrigées** : une fiche payée absente de Google renvoie vers « Montrer à Google » (les deux fiches étaient complètes) ; une ville sans pro invite à regarder d'abord qui a déjà été contacté (La Rochelle : 19 contactés sur 22).
+- **Page Photographes** : rien à corriger, elle est produite par le serveur ; le fichier du dépôt n'est qu'un secours.
+- `build-pages-partenaires.mjs` efface polices et images de partage ajoutées après coup : modifier les données ET la page, ou relancer toutes les injections.

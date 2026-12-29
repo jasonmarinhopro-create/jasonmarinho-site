@@ -677,7 +677,7 @@ export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDem
   // 4. Une ville où des hôtes viennent, sans aucun pro
   for (const ville of premiers((R.villes?.lignes ?? []).filter(l => l.tags?.includes('ville') && l.tags.includes('sanspro') && l.n >= (mois ? 5 : 2)), l => l.n)) out.push({
     id: 'ville', ref: `ville:${ville.id}`, rub: 'villes', titre: `Trouve un pro à ${ville.nom}`,
-    texte: `${pl(ville.n, 'personne est venue', 'personnes sont venues')} sur tes pages de ${ville.nom} ${quand}, et aucun pro n’y est inscrit.`, bouton: 'Aller à la prospection', href: '/dashboard/admin/prospection',
+    texte: `${pl(ville.n, 'personne est venue', 'personnes sont venues')} sur tes pages de ${ville.nom} ${quand}, et aucun pro n’y est inscrit. Regarde d’abord qui a déjà été contacté là-bas.`, bouton: 'Aller à la prospection', href: '/dashboard/admin/prospection',
   })
 
   // 5. Des pages que Google n'a pas encore
@@ -690,7 +690,7 @@ export function conseilsDe(R: TraficData['rubriques'], vis: VisibilityData, aDem
   const cachees = (R.fiches?.lignes ?? []).filter(l => l.tags?.includes('jamais') && !dansGoogle.has((l.liens?.[0]?.href ?? '').replace(/^https?:\/\/[^/]+/, '')))
   if (cachees.length && vis.gsc.ok) out.push({
     id: 'fiche', ref: `fiche:${cachees.map(l => l.id).sort().join(',').slice(0, 300)}`, rub: 'fiches', titre: cachees.length > 1 ? `${cachees.length} pros payants ne sortent pas dans Google` : `La fiche « ${cachees[0].nom} » ne sort pas dans Google`,
-    texte: `Aucun affichage ${quand}. Regarde si la description et les photos sont complètes.`, bouton: cachees[0].liens?.length ? 'Ouvrir la première' : 'Voir les fiches', href: cachees[0].liens?.[0]?.href ?? rubHref('fiches', duree),
+    texte: `Aucun affichage ${quand}. Si la description et les photos sont complètes, il reste à demander à Google de venir la voir.`, bouton: 'Montrer à Google', href: '/dashboard/admin/indexation',
   })
 
   // 7. Un message de groupe qui amène du monde
