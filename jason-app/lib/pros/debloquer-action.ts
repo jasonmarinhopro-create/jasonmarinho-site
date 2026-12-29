@@ -11,6 +11,7 @@ import { checkoutCustomer } from '@/lib/stripe/customer'
 import { logger } from '@/lib/logger'
 import { METIERS, isProKind } from './metiers'
 import { remiseFilleul } from '@/lib/parrainage/serveur'
+import { PAGE_ABONNEMENT } from '@/lib/stripe/page-paiement'
 
 const log = logger('pros/debloquer')
 const APP_URL = 'https://app.guidhote.fr'
@@ -49,12 +50,13 @@ export async function debloquerDemandes(kind: string): Promise<{ checkoutUrl?: s
     // Double clic ou deux onglets : la même page de paiement (clé d'idempotence d'une minute)
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
+      ...PAGE_ABONNEMENT,
       ...client,
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${APP_URL}${m.espace}/demandes?debloque=1`,
       cancel_url: `${APP_URL}${m.espace}/demandes`,
       locale: 'fr',
-      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
+      ...(coupon ? { discounts: [{ coupon }] } : {}),
       metadata,
       subscription_data: { metadata },
     }, { idempotencyKey: `paiement-pro-${fiche.id as string}-${priceId}${coupon ? '-' + coupon : ''}-${Math.floor(Date.now() / 60_000)}` })

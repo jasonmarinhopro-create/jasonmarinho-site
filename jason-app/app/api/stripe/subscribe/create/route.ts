@@ -6,6 +6,7 @@ import { stripe } from '@/lib/stripe/client'
 import { STRIPE_PLANS, ALL_VALID_PRICE_IDS } from '@/lib/constants/stripe-plans'
 import { invalidateProfileCache } from '@/lib/queries/profile'
 import { findOrCreateCustomer } from '@/lib/stripe/customer'
+import { PAGE_ABONNEMENT } from '@/lib/stripe/page-paiement'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.guidhote.fr'
 
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
 
   const checkoutSession = await stripe.checkout.sessions.create({
     mode: 'subscription',
+    ...PAGE_ABONNEMENT,
     customer: customerId,
     line_items: [{ price: priceId, quantity: 1 }],
     success_url: `${APP_URL}/dashboard/abonnement?subscription=success`,
