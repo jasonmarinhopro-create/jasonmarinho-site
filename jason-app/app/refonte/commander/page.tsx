@@ -6,7 +6,9 @@ import Cadre from '../Cadre'
 import Commander from './Commander'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Refaire mon annonce · Guidhôte', robots: { index: false, follow: false } }
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ quoi?: string }> }): Promise<Metadata> {
+  return { title: `${(await searchParams).quoi === 'creation' ? 'Créer' : 'Refaire'} mon annonce · Guidhôte`, robots: { index: false, follow: false } }
+}
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ lien?: string; de?: string; annule?: string; quoi?: string }> }) {
   const [sp, o] = [await searchParams, await offreActuelle()]
