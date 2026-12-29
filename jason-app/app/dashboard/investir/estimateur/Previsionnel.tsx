@@ -32,7 +32,7 @@ export default function Previsionnel({ situation, biens, indisponible }: { situa
   return <Cadre indisponible={indisponible}>
     {choix}
     <div className="iv-g">
-      {r ? <Hero titre={<>Autour de <em>{cent(r.an)}</em> par an</>} texte={`${b.nom}, à ${villeSeule(b.ville)}, loué ${r.nuits} nuits à ${eur(r.prix)}. ${m?.nuit && !b.prix_nuit && !m.nuit.releve ? 'Le prix par nuit est un repère de 2024 : vérifie-le sur quelques annonces avant d’aller voir la banque.' : 'C’est une année moyenne, avant les frais.'}`}>
+      {r ? <Hero titre={<>Autour de <em>{cent(r.an)}</em> par an</>} texte={`${b.nom}, à ${villeSeule(b.ville)}, loué ${r.nuits} nuits à ${eur(r.prix)}. ${m?.nuit && !b.prix_nuit && !m.nuit.releve ? `Le prix par nuit est un repère de ${m.nuit.date} : vérifie-le sur quelques annonces avant d’aller voir la banque.` : 'C’est une année moyenne, avant les frais.'}`}>
         <div className="iv-hs"><div><small>Coût complet</small><b>{eur(f.total)}</b></div><div><small>Prêt par mois</small><b>{eur(r.mensualite)}</b></div><div><small>Reste par mois</small><b>{signe(r.reste)}</b></div></div>
       </Hero> : <Hero titre={<>Combien la nuit à <em>{villeSeule(b.ville)}</em> ?</>} texte="Je n’ai pas de relevé fiable pour cette commune. Regarde cinq annonces proches de ce bien et note leur prix du milieu." bouton="Indiquer un prix par nuit" onClick={corriger} />}
       <Bloc t="Ton prévisionnel pour la banque" i={1}>

@@ -123,7 +123,7 @@ export default function Ville({ villes, mienne, pays, toi, taille: depart, ville
       <div className="ot-pl">
       <Etranger pays={pays} ville={villeToi} />
       <Depliable ancre="sources" titre="D’où viennent ces chiffres" texte="Les mêmes que dans Mon achat">
-        <p className="mf-p">{m.nuit?.releve ? `Prix à ${nom} : ${m.nuit.source}, relevé de ${m.nuit.date}.` : m.nuit ? `Prix à ${nom} : un repère de 2024, adapté à la taille du logement.` : `Aucun prix relevé à ${nom}.`} « Prix indicatif » veut dire repère de 2024, « env. » veut dire nombre de nuits estimé d’après les villes relevées. Je retire 18,6 % pour la plateforme et {eur(m.menage)} de ménage par séjour de {m.saison.sejour.toLocaleString('fr-FR')} nuits. Prix d’achat : ventes réelles des appartements.</p>
+        <p className="mf-p">{m.nuit?.releve ? `Prix à ${nom} : ${m.nuit.source}, relevé de ${m.nuit.date}.` : m.nuit ? `Prix à ${nom} : un repère de ${m.nuit.date}, adapté à la taille du logement.` : `Aucun prix relevé à ${nom}.`} « Prix indicatif » veut dire repère, non relevé sur place, « env. » veut dire nombre de nuits estimé d’après les villes relevées. Je retire 18,6 % pour la plateforme et {eur(m.menage)} de ménage par séjour de {m.saison.sejour.toLocaleString('fr-FR')} nuits. Prix d’achat : ventes réelles des appartements.</p>
         <small>Règles des villes vérifiées en {REGULATION_VERIFIED_AT}. Ce sont des moyennes : ton logement fera plus ou moins.</small>
       </Depliable>
       </div>

@@ -147,7 +147,7 @@ export function FenetreSources({ onClose }: { onClose: () => void }) {
   return (
     <Fenetre title="D’où viennent les chiffres" onClose={onClose} width={620}>
       {SOURCES.map(([t, d, n, u]) => <div key={t} className="iv-r"><span>{t}<small>{d} <a href={u} target="_blank" rel="noopener" style={{ color: 'var(--accent-text)', textDecoration: 'underline' }}>{n}</a></small></span></div>)}
-      <div className="iv-r"><span>Ailleurs<small>Dans d’autres grandes villes, le prix par nuit est un repère indicatif de 2024. Sans relevé sur place, les nuits louées sont celles de Lyon, Bordeaux et du Pays basque réunis.</small></span></div>
+      <div className="iv-r"><span>Ailleurs<small>Dans d’autres grandes villes, le prix par nuit est un repère indicatif de 2024 (2026 pour Chamonix). Sans relevé sur place, les nuits louées sont celles de Lyon, Bordeaux et du Pays basque réunis.</small></span></div>
       <div className="iv-r"><span>Calculs<small>Taux de {ecrire(REGLES.taux)} % si tu n’en indiques pas, assurance de {ecrire(REGLES.assurance)} %, frais d’achat de {Math.round(REGLES.frais * 100)} %, commission Airbnb de {ecrire(Math.round(REGLES.commission * 1000) / 10)} % TVA comprise. Tout est avant impôt. Ce sont des estimations : la banque décide.</small></span></div>
     </Fenetre>
   )

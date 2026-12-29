@@ -63,7 +63,8 @@ const CITY_BENCHMARKS: MarketBenchmark[] = [
   { ville: 'Honfleur',           pays: 'FR', occupationAnnuellePct: 58, adrEur: 120, revparAnnuelEur: 25400, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024',                    tier: 'precise' },
   { ville: 'Deauville',          pays: 'FR', occupationAnnuellePct: 56, adrEur: 145, revparAnnuelEur: 29600, saisonHaute: [4,5,6,7,8,9],   source: 'CRT Normandie 2024',                    tier: 'precise' },
   { ville: 'Saint-Tropez',       pays: 'FR', occupationAnnuellePct: 52, adrEur: 280, revparAnnuelEur: 53100, saisonHaute: [6,7,8,9],       source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
-  { ville: 'Chamonix',           pays: 'FR', occupationAnnuellePct: 70, adrEur: 165, revparAnnuelEur: 42100, saisonHaute: [12,1,2,3,7,8],  source: 'Office Tourisme Chamonix 2024',         tier: 'precise' },
+  // Mis à jour le 29/12/2026 : revenu annuel moyen AirDNA, soit 287 nuits proposées par an (voir engine.js du site)
+  { ville: 'Chamonix',           pays: 'FR', occupationAnnuellePct: 59, adrEur: 248, revparAnnuelEur: 42000, saisonHaute: [12,1,2,3,7,8],  source: 'AirDNA, août 2026',                     tier: 'precise' },
   { ville: 'Antibes',            pays: 'FR', occupationAnnuellePct: 60, adrEur: 115, revparAnnuelEur: 25100, saisonHaute: [5,6,7,8,9],     source: 'CRT Côte d\'Azur 2024',                  tier: 'precise' },
 
   // ─── Portugal : top destinations Alojamento Local ────────────────────────

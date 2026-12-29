@@ -70,7 +70,7 @@ export default function Villes({ villes, mienne, situation, tailleDepart, indisp
         <h2 className="iv-t">{v.reste === null ? 'Je n’ai pas de prix par nuit ici' : v.reste >= 0 ? 'Les loyers paieraient le prêt' : `Il manquerait ${eur(-v.reste)} par mois`}</h2>
         <div style={{ marginTop: 8 }}>
           <div className="iv-r"><span>Acheter<small>{eur(v.m.prixM2!)} le m² en moyenne</small></span><b className="m">{mille(v.prix)}</b></div>
-          {v.m.nuit && <div className="iv-r"><span>Louer à la nuit<small>{eur(v.m.nuit.prix)} la nuit, {v.m.nuits[1]} nuits par an. {v.m.nuit.releve ? `Prix relevé en ${v.m.nuit.date}${v.m.nuit.source.includes('Olympe') ? ', hors saison' : ''}` : 'Prix indicatif de 2024'}{v.m.nuitsRelevees ? '' : ', nuits estimées d’après d’autres villes'}</small></span><b className="m">{cent(v.loyersAn!)}</b></div>}
+          {v.m.nuit && <div className="iv-r"><span>Louer à la nuit<small>{eur(v.m.nuit.prix)} la nuit, {v.m.nuits[1]} nuits par an. {v.m.nuit.releve ? `Prix relevé en ${v.m.nuit.date}${v.m.nuit.source.includes('Olympe') ? ', hors saison' : ''}` : `Prix indicatif de ${v.m.nuit.date}`}{v.m.nuitsRelevees ? '' : ', nuits estimées d’après d’autres villes'}</small></span><b className="m">{cent(v.loyersAn!)}</b></div>}
           <div className="iv-r"><span>Rembourser<small>Mensualité, frais d’achat compris</small></span><b className="m">{eur(v.pret)}</b></div>
           {v.lld !== null && v.resteLld !== null && <div className="iv-r"><span>Louer à l’année<small>Loyer de {eur(v.lld)}, une fois le prêt payé</small></span><b className="m">{signe(v.resteLld)}</b></div>}
           <div className="iv-r"><span>Meilleur mois<small>{v.m.saison.region}</small></span><b className="m">{MOIS[fort]}</b></div>

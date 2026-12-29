@@ -53,7 +53,7 @@ export function communeParNom(nom: string | null | undefined, dep: string | null
   return x.length === 1 ? x[0].l[0] : null
 }
 
-const REPERE = new Map(allCityBenchmarks().filter(b => b.pays === 'FR').map(b => [REPERES_2024[b.ville], b.adrEur]))
+const REPERE = new Map(allCityBenchmarks().filter(b => b.pays === 'FR').map(b => [REPERES_2024[b.ville], { prix: b.adrEur, date: b.source.match(/20\d\d/)?.[0] ?? '2024' }]))
 // Même ajustement que l'estimateur : studio, une, deux, trois chambres
 const PAR_CHAMBRES = [0.75 * 0.85, 0.9, 1, 1.15 * 1.15]
 
@@ -67,7 +67,7 @@ export function marcheDe(insee: string | null | undefined, chambres: number): Ma
     insee: l[0], nom: l[1], dep: depDe(l[0]),
     loyerM2: { petit: l[2], grand: l[3], maison: l[4] }, prixM2: l[5],
     nuit: t ? { prix: t.prix[1], bas: t.prix[0], haut: t.prix[2], source: v.source, date: v.date, releve: true }
-      : repere ? { prix: Math.round(repere * PAR_CHAMBRES[k]), bas: null, haut: null, source: 'Repère Guidhôte', date: '2024', releve: false } : null,
+      : repere ? { prix: Math.round(repere.prix * PAR_CHAMBRES[k]), bas: null, haut: null, source: 'Repère Guidhôte', date: repere.date, releve: false } : null,
     nuits: (t?.nuits ?? COMMUN[String(k)]) as [number, number, number], nuitsRelevees: !!t?.nuits,
     menage: MENAGE[String(k)],
     saison: { region: region.nom, part: region.part, sejour: region.sejour },
