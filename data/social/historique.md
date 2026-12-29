@@ -4,18 +4,18 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 1, réponses en attente d'envoi 0, envoyées 1, ignorés 3, échecs 0).
-Mis à jour le 2026-12-29 17:29 UTC.
+Mis à jour le 2026-12-29 17:53 UTC.
 
 - 2027-01-07 · reel · (manuel) · FB - · IG - · « Taxe de séjour sur Airbnb : qui la collecte, et combien ? »
 - 2026-12-31 · carrousel · linkedin-100-euros-airbnb · FB - · IG - · LinkedIn pending · « 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. »
-- 2026-12-29 · photo · (manuel) · FB published 0 j'aime 0 comm. · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »
+- 2026-12-29 · photo · (manuel) · FB published 0 j'aime 1 comm. · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »
 - 2026-12-30 · photo · threads-threads-draps-frais-de-menage · FB - · IG - · Threads pending · « Avis tranché : si tu factures des frais de ménage, tu ne demandes pas au voyageur de défaire les lits, lancer  »
 - 2026-12-30 · carrousel · linkedin-taxe-sejour-1er-janvier · FB - · IG - · LinkedIn pending · « Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne garantit qu'on te prévienne. »
 - 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB pending · IG pending · stories FB pending IG pending · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
-- 2026-12-29 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque. Pour chacune : ménage, photogr »
+- 2026-12-29 · texte · (manuel) · FB - · IG - · Threads published 1 j'aime 0 comm. · « Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque. Pour chacune : ménage, photogr »
 - 2026-12-29 · stories (4 écrans) · stories-depart-tardif-1er-janvier · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : « On peut partir à 14 h le 1er janvier ? » / Ta limite, en un calcul / L'équipe de ménage d'abord /  »
 - 2026-12-29 · carrousel · linkedin-detecteur-fumee-location-saisonniere · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui l'entretiens et toi qui le re »
-- 2026-12-28 · carrousel · annonce-2027-5-retouches · FB published 0 j'aime 1 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
+- 2026-12-28 · carrousel · annonce-2027-5-retouches · FB published 1 j'aime 1 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement d'aujourd'hui. »
 - 2026-12-27 · reel · gel-plombier-avant-le-froid · FB published 0 j'aime 1 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment pour en chercher un. »
 - 2026-12-28 · photo · threads-un-seul-changement-2027 · FB - · IG - · Threads published 2 j'aime 0 comm. · « Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027, ce serait quoi ? »
 - 2026-12-25 · texte · (manuel) · FB - · IG - · Threads published 1 j'aime 0 comm. · « Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le code du Wi-Fi, déjà noté dans  »
