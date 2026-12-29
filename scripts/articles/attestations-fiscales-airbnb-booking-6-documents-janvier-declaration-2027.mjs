@@ -15,7 +15,7 @@ export default {
     {
       h2: "1. Le récapitulatif annuel de ton compte hôte Airbnb",
       content: [
-        { type: 'p', text: "C'est la pièce centrale pour tout hôte Airbnb. Airbnb la met en ligne entre le 15 et le 31 janvier dans ton compte hôte, rubrique « Compte » puis « Déclaration fiscale » (anciennement « Revenus »). Elle récapitule, pour l'année civile 2026, le montant brut encaissé par toi (voyageur payé, frais de service hôte retenus) avec un détail par mois et par logement si tu en as plusieurs." },
+        { type: 'p', text: "C'est la pièce centrale pour tout hôte Airbnb. Airbnb la met en ligne entre le 15 et le 31 janvier dans ton compte hôte, rubrique « Compte » puis « Déclaration fiscale » (anciennement « Revenus »). Elle récapitule, pour l'année civile 2026, le montant brut de tes réservations, avant les frais de service avec un détail par mois et par logement si tu en as plusieurs." },
         { type: 'p', text: "Point important : Airbnb transmet automatiquement ces mêmes informations à l'administration fiscale française depuis 2019, au titre de l'article 242 bis du Code général des impôts. Autrement dit, le fisc connaît déjà le chiffre. Reporter un montant différent dans ta <a href=\"/services/revenus\" style=\"color:var(--g);font-weight:500\">déclaration de revenus LCD</a> sans justification, c'est lancer un contrôle." },
         { type: 'p', text: "> Source : page officielle news.airbnb.com/fr/transmission-automatique-revenus-airbnb, et article 242 bis du Code général des impôts sur Légifrance." },
         { type: 'ul', items: [
@@ -56,7 +56,7 @@ export default {
           "Au régime réel : saisie en charge dans ta compta avec le numéro de facture",
           "Au micro-BIC : archivage simple, aucune saisie à faire",
         ]},
-        { type: 'tip', text: "Si tu envisages de passer du micro-BIC au régime réel pour 2027, c'est maintenant qu'il faut mettre tes factures 2026 au propre. L'option réelle se formule avant le 20 mai 2027, mais sur la base d'une compta tenue dès le 1er janvier 2027." },
+        { type: 'tip', text: "Si tu envisages de passer du micro-BIC au régime réel pour 2027, c'est maintenant qu'il faut mettre tes factures 2026 au propre. L'option pour le réel se prend au plus tard au dépôt de ta déclaration, au printemps 2027, mais sur la base d'une compta tenue dès le 1er janvier 2027." },
       ],
     },
     {

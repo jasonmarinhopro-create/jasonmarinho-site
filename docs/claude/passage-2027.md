@@ -38,3 +38,10 @@ Liste à jour à tout moment : `node scripts/rapport-annee.mjs` (lecture seule, 
 2. **Fin décembre** : loi de finances 2027 publiée ; barème DGCL 2027 confirmé.
 3. **Première quinzaine de janvier** : bascule de la taxe (guides, FAQ, simulateur) ; `fiscal-params.mjs` 2027 (site et app) ; titres des guides hôte.
 4. **Janvier et février** : les 52 pages à montants, les plus vues d'abord ; dates d'événements 2027 dans `villes-local.mjs` ; les 34 pages « repère ».
+
+## Guide des impôts 2027 (29/12/2026)
+
+- Page pilier : `/blog/location-courte-duree-impots-france` (adresse sans année, à garder), source `scripts/articles/location-courte-duree-impots-france.mjs`. Chaque article fiscal y renvoie par une phrase posée par `scripts/inject-blog-navigation.mjs` (`GUIDES`, `AUSSI`).
+- Vérifié à la source : cases 5NH / 5NG / 5NI (déclaration 2026), plafonds 15 000 € et 83 600 € pour les revenus 2026, cotisations sociales au-delà de 23 000 € en courte durée même en LMNP, option pour le réel au plus tard au dépôt de la déclaration de résultats de l'année précédente (BOI-BIC-DECLA-10-30 ; l'ancien « 1er février » est faux depuis 2022).
+- À mettre à jour : décision du Conseil constitutionnel sur le budget 2027 (au plus tard le 21/01/2027), calendrier et numéros de cases de la campagne 2027 (printemps).
+- Doublon possible : `guide-fiscal-debutant-hote-airbnb-2026` (corrigé, fusion par 301 à décider par Jason).

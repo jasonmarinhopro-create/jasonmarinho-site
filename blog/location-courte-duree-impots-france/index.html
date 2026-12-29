@@ -2,39 +2,28 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=2026-06">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2026-06">
-<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2026-06">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">
-<link rel="manifest" href="/manifest.json?v=2026-06">
-<meta name="theme-color" content="#004C3F">
-
-
+<link rel="icon" type="image/webp" href="/favicon-jason.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Location courte durée et impôts en France | Guidhôte</title>
-<meta name="description" content="Régime micro-BIC, LMNP, déclaration des revenus Airbnb : les bases fiscales pour être en règle sans payer plus que nécessaire. Par Jason Marinho.">
-<meta name="keywords" content="impôts location courte durée, LMNP Airbnb, micro-BIC location saisonnière, déclaration revenus Airbnb France">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Impôts Airbnb 2027 : le guide complet pour déclarer</title>
+<meta name="description" content="Micro-BIC ou réel, cases 5NG et 5NH, seuil de 23 000 €, dates et exemples chiffrés : tout pour déclarer en 2027 tes revenus Airbnb de 2026.">
+<meta name="keywords" content="impôts Airbnb 2027, déclarer revenus Airbnb, déclaration location courte durée, case 5NH, case 5NG, micro-BIC meublé de tourisme, LMNP 2027">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://guidhote.fr/blog/location-courte-duree-impots-france">
-<meta property="og:title" content="Location courte durée et impôts : ce que tout hôte doit savoir en France | Guidhôte">
-<meta property="og:description" content="Régime micro-BIC, LMNP, déclaration des revenus Airbnb : les bases fiscales pour être en règle sans payer plus que nécessaire. Par Jason Marinho.">
+<meta property="og:title" content="Impôts Airbnb 2027 : le guide complet pour déclarer ta location | Guidhôte">
+<meta property="og:description" content="Micro-BIC ou réel, cases 5NG et 5NH, seuil de 23 000 €, dates et exemples chiffrés : tout pour déclarer en 2027 tes revenus Airbnb de 2026.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://guidhote.fr/blog/location-courte-duree-impots-france">
-<meta property="og:image" content="https://guidhote.fr/img/partage/blog--location-courte-duree-impots-france.jpg">
+<meta property="og:image" content="https://guidhote.fr/couverture-jason.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2025-03-01">
+<meta property="article:author" content="Jason Marinho">
+<meta property="article:section" content="Fiscalité">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://guidhote.fr/img/partage/blog--location-courte-duree-impots-france.jpg">
+<meta name="twitter:image" content="https://guidhote.fr/couverture-jason.webp">
 <link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
-<!-- FONTLOAD:START -->
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-site-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-italic-site-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/outfit-normal-site-latin.woff2" crossorigin>
-<!-- FONTLOAD:END -->
 <link rel="stylesheet" type="text/css" href="/fonts/phosphor-bold-subset.css?v=29999e9550">
-  <link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
+<link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -46,48 +35,26 @@
 }
 html{scroll-behavior:smooth}
 body{font-family:'Outfit','Outfit Fallback',sans-serif;background:var(--w);color:var(--td);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-
-.nav-logo-img {
-  width: 36px; height: 36px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
-  flex-shrink: 0;
-}
-
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  height:64px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 clamp(16px,5vw,60px);
-  background:rgba(0,51,41,.97);backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,213,107,.07);
-  transition:box-shadow .3s;
-}
+.nav-logo-img{width:36px;height:36px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;flex-shrink:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,60px);background:rgba(0,51,41,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,213,107,.07);transition:box-shadow .3s}
 nav.sc{box-shadow:0 4px 32px rgba(0,0,0,.3)}
-
 .n-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .n-logo svg{width:34px;height:34px;flex-shrink:0}
 .n-brand{font-family:'Fraunces','Fraunces Fallback',serif;font-size:16px;font-weight:600;color:#fff;letter-spacing:-.2px;white-space:nowrap}
 .n-brand em{color:var(--y);font-style:italic;font-weight:300}
-
 .n-links{display:flex;align-items:center;gap:28px;list-style:none}
 .n-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;transition:color .2s}
 .n-links a:hover{color:#fff}
-
 .n-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .nb-o{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.18);background:transparent;padding:8px 15px;border-radius:8px;text-decoration:none;display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
 .nb-o:hover{border-color:rgba(255,255,255,.42);color:#fff}
 .nb-c{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:13px;font-weight:600;color:var(--gd);background:var(--y);padding:8px 16px;border-radius:8px;text-decoration:none;display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
 .nb-c:hover{background:#ffe08f;transform:translateY(-1px)}
-
 .hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
 .hbg span{display:block;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:.3s}
 .hbg span:nth-child(1){width:22px}
 .hbg span:nth-child(2){width:16px}
 .hbg span:nth-child(3){width:20px}
-
 .mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--gd);border-bottom:1px solid rgba(255,213,107,.08);padding:16px clamp(16px,5vw,60px) 20px;z-index:199;flex-direction:column}
 .mob-menu.open{display:flex}
 .mob-menu a{font-size:15px;color:rgba(255,255,255,.55);text-decoration:none;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;transition:color .2s}
@@ -97,146 +64,19 @@ nav.sc{box-shadow:0 4px 32px rgba(0,0,0,.3)}
 .mob-ctas a{flex:1;justify-content:center;font-size:14px;font-weight:500;text-decoration:none;padding:12px 0;border-radius:9px;display:flex;align-items:center;gap:5px}
 .mc-o{background:rgba(255,255,255,.05);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.12)}
 .mc-c{background:var(--y);color:var(--gd)!important;font-weight:600}
-
-/* ── HERO ── */
-.hero{min-height:100svh;background:var(--gd);padding-top:64px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.h-g1{position:absolute;top:-8%;right:-12%;width:550px;height:550px;background:radial-gradient(circle,rgba(0,107,88,.3) 0%,transparent 65%);border-radius:50%;pointer-events:none}
-.h-g2{position:absolute;bottom:-12%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(85,107,47,.18) 0%,transparent 65%);border-radius:50%;pointer-events:none}
-.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
-
-.h-inner{position:relative;z-index:2;flex:1;max-width:1200px;margin:0 auto;width:100%;padding:clamp(48px,8vw,80px) clamp(16px,5vw,60px) clamp(56px,8vw,80px);display:grid;grid-template-columns:1fr 380px;gap:52px;align-items:center}
-
-.h-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,213,107,.1);border:1px solid rgba(255,213,107,.22);color:var(--y);font-size:11px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;padding:7px 14px;border-radius:100px;margin-bottom:24px;width:fit-content;animation:fu .7s ease both}
-.h-dot{width:6px;height:6px;background:var(--y);border-radius:50%;animation:blink 2.5s ease-in-out infinite}
-
-.h-h1{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(40px,5.5vw,78px);font-weight:300;line-height:1.05;letter-spacing:-2px;color:#fff;margin-bottom:20px;animation:fu .7s .09s ease both}
-.h-h1 em{font-style:italic;color:var(--y)}
-
-.h-sub{font-size:clamp(15px,1.4vw,17px);font-weight:300;color:rgba(255,255,255,.46);line-height:1.75;max-width:480px;margin-bottom:36px;animation:fu .7s .18s ease both}
-
-.h-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:fu .7s .27s ease both}
-.btn-p{background:var(--y);color:var(--gd);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:15px;font-weight:600;padding:14px 26px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .2s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.btn-p{background:var(--y);color:var(--gd);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:15px;font-weight:600;padding:14px 26px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .2s}
 .btn-p:hover{background:#ffe08f;transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,213,107,.28)}
-.btn-g{background:transparent;color:rgba(255,255,255,.62);font-family:'Outfit','Outfit Fallback',sans-serif;font-size:15px;font-weight:400;padding:14px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.13);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .2s}
-.btn-g:hover{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.04)}
-
-/* Hero card */
-.h-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;animation:fu .7s .36s ease both}
-.h-card-lbl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.h-card-lbl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
-
-.sr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.sr:first-of-type{padding-top:0}
-.sr:last-of-type{border-bottom:none;padding-bottom:0}
-.sr-v{font-family:'Fraunces','Fraunces Fallback',serif;font-size:30px;font-weight:600;color:#fff;line-height:1;letter-spacing:-1px;white-space:nowrap}
-.sr-v span{color:var(--y)}
-.sr-l{font-size:12px;font-weight:300;color:rgba(255,255,255,.36);line-height:1.45;text-align:right}
-
-.h-card-foot{margin-top:18px;padding:12px 14px;background:rgba(255,213,107,.07);border:1px solid rgba(255,213,107,.12);border-radius:10px;display:flex;align-items:flex-start;gap:10px}
-.h-card-foot i{color:var(--y);font-size:15px;margin-top:2px;flex-shrink:0}
-.h-card-foot p{font-size:12px;font-weight:300;color:rgba(255,255,255,.42);line-height:1.5}
-.h-card-foot strong{color:rgba(255,255,255,.72);font-weight:500}
-
-/* ── MARQUEE ── */
-.mq{background:var(--g);border-top:1px solid rgba(255,213,107,.06);border-bottom:1px solid rgba(255,213,107,.06);padding:13px 0;overflow:hidden}
-.mq-t{display:flex;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
-.mq-i{display:flex;align-items:center;gap:26px;padding:0 26px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,213,107,.35)}
-.mq-d{width:3px;height:3px;background:rgba(255,213,107,.2);border-radius:50%;flex-shrink:0}
-
-/* ── TRUST BAR ── */
-.trust{background:var(--w);padding:24px clamp(16px,5vw,60px);border-bottom:1px solid var(--bd)}
-.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
-.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tm)}
-.trust-item i{font-size:18px;color:var(--g)}
-
-/* ── SECTIONS ── */
-.sec{padding:clamp(64px,9vw,104px) clamp(16px,5vw,60px)}
-.sec.cr{background:var(--cr)}
-.sec.gd{background:var(--gd)}
-.sec.wh{background:var(--w)}
-.s-in{max-width:1200px;margin:0 auto}
-
 .lbl{font-size:10.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--ol);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .lbl.lt{color:rgba(255,213,107,.5)}
 .lbl.ct{justify-content:center}
 .lbl::before{content:'';width:18px;height:2px;background:currentColor;border-radius:2px}
-
 .h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(30px,3.8vw,50px);font-weight:300;line-height:1.1;letter-spacing:-1.5px;color:var(--td);margin-bottom:14px}
 .h2 em{font-style:italic;color:var(--g)}
 .h2.lt{color:#fff}.h2.lt em{color:var(--y)}
 .h2.ct{text-align:center}
-
 .sub{font-size:16px;font-weight:300;color:var(--tm);line-height:1.72;max-width:440px;margin-bottom:48px}
 .sub.lt{color:rgba(255,255,255,.38)}
 .sub.ct{text-align:center;margin-left:auto;margin-right:auto}
-
-/* ── SERVICES ── */
-.svc-g{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
-.svc{padding:clamp(28px,3vw,44px) clamp(22px,2.5vw,36px);background:var(--w);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);position:relative;transition:background .22s}
-.svc:nth-child(3n){border-right:none}
-.svc:nth-child(4),.svc:nth-child(5),.svc:nth-child(6){border-bottom:none}
-.svc:hover{background:var(--cr)}
-.svc:hover .sv-ico{background:var(--g)}.svc:hover .sv-ico i{color:var(--y)}
-.svc:hover .sv-arr{opacity:1;transform:translate(0,0)}
-.sv-arr{position:absolute;top:28px;right:28px;opacity:0;transform:translate(-5px,5px);transition:all .25s;color:var(--g)}
-.sv-arr i{font-size:18px}
-.sv-ico{width:46px;height:46px;background:var(--cr);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:background .22s}
-.sv-ico i{font-size:22px;color:var(--g);transition:color .22s}
-.sv-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:19px;font-weight:400;color:var(--td);margin-bottom:9px;letter-spacing:-.3px}
-.sv-d{font-size:14px;font-weight:300;color:var(--tm);line-height:1.65}
-
-/* ── ABOUT ── */
-.ab-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,88px);align-items:center}
-.ph-wrap{position:relative}
-.ph-fr{width:100%;aspect-ratio:3/4;background:var(--gm);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.ph-fr i{font-size:72px;color:rgba(255,255,255,.09)}
-.ph-fr p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.15)}
-.fl-card{position:absolute;bottom:-16px;right:-16px;background:var(--y);border-radius:13px;padding:15px 20px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
-.fl-card .fv{font-family:'Fraunces','Fraunces Fallback',serif;font-size:24px;font-weight:700;color:var(--gd);line-height:1}
-.fl-card .fl{font-size:11px;font-weight:500;color:rgba(0,51,41,.6);margin-top:3px}
-
-.ab-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:26px 0 38px}
-.ab-list li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.5}
-.chk{width:20px;height:20px;flex-shrink:0;background:rgba(255,213,107,.1);border:1px solid rgba(255,213,107,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.chk i{font-size:11px;color:var(--y)}
-
-/* ── SUPPORT SECTION ── */
-.sup-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sup-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;transition:background .2s}
-.sup-card:hover{background:rgba(255,255,255,.06)}
-.sup-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.sup-ico i{font-size:22px}
-.sup-t{font-family:'Fraunces','Fraunces Fallback',serif;font-size:18px;font-weight:400;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
-.sup-d{font-size:14px;font-weight:300;color:rgba(255,255,255,.38);line-height:1.65}
-.sup-tag{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:5px 11px;border-radius:100px}
-
-/* ── FORMATIONS ── */
-.f-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}
-.btn-ol{font-family:'Outfit','Outfit Fallback',sans-serif;font-size:14px;font-weight:500;color:var(--g);border:1.5px solid var(--g);background:transparent;padding:10px 20px;border-radius:9px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s cubic-bezier(.4,0,.2,1),color .2s,transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.btn-ol:hover{background:var(--g);color:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,76,63,.18)}
-    .btn-ol:active{transform:translateY(0)}
-.f-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.f-card{background:var(--w);border-radius:16px;overflow:hidden;border:1px solid var(--bd);transition:transform .22s,box-shadow .22s}
-.f-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,76,63,.1)}
-.f-th{height:158px;position:relative;display:flex;align-items:center;justify-content:center}
-.f-th i{font-size:52px;color:rgba(255,255,255,.11);position:relative;z-index:2}
-.f-th::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.2))}
-.f-bge{position:absolute;top:12px;right:12px;z-index:3;font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
-.bge-s{background:rgba(255,213,107,.18);color:var(--y);border:1px solid rgba(255,213,107,.28)}
-.bge-i{background:rgba(85,107,47,.28);color:#b4d46e;border:1px solid rgba(85,107,47,.42)}
-.f-bd{padding:22px}
-.f-cat{font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--ol);margin-bottom:7px}
-.f-tt{font-family:'Fraunces','Fraunces Fallback',serif;font-size:18px;font-weight:400;color:var(--td);line-height:1.3;letter-spacing:-.3px;margin-bottom:12px}
-.f-mt{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--tl);margin-bottom:18px}
-.f-mi{display:flex;align-items:center;gap:4px}
-.f-mi i{font-size:13px}
-.f-ft{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--bd)}
-.f-ac{font-size:11.5px;color:var(--tl);font-weight:300;display:flex;align-items:center;gap:4px}
-.f-ac i{font-size:13px;color:var(--ol)}
-.f-lk{font-size:13px;font-weight:600;color:var(--g);text-decoration:none;display:flex;align-items:center;gap:4px;transition:gap .2s}
-.f-card:hover .f-lk{gap:8px}
-
-/* ── CTA ── */
 .cta-s{background:var(--g);padding:clamp(64px,8vw,88px) clamp(16px,5vw,60px);text-align:center;position:relative;overflow:hidden}
 .cta-gw{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:640px;height:300px;background:radial-gradient(ellipse,rgba(255,213,107,.06) 0%,transparent 65%);pointer-events:none}
 .cta-in{max-width:520px;margin:0 auto;position:relative;z-index:2}
@@ -246,8 +86,6 @@ nav.sc{box-shadow:0 4px 32px rgba(0,0,0,.3)}
 .cta-i:focus{border-color:rgba(255,213,107,.45)}
 .cta-n{font-size:11.5px;color:rgba(255,255,255,.62);margin-top:12px;font-weight:300;display:flex;align-items:center;justify-content:center;gap:5px}
 .cta-n i{font-size:12px}
-
-/* ── FOOTER ── */
 footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28px;border-top:1px solid rgba(255,213,107,.05)}
 .ft-in{max-width:1200px;margin:0 auto}
 .ft-g{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(28px,4vw,48px);margin-bottom:48px}
@@ -263,57 +101,22 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 .soc{width:32px;height:32px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:7px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(255,255,255,.3);transition:all .2s}
 .soc i{font-size:15px}
 .soc:hover{background:rgba(255,255,255,.09);color:#fff}
-
-/* ── ANIM ── */
 @keyframes fu{from{opacity:.01;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:translateY(0)}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-/* ── RESPONSIVE ── */
 @media(max-width:1024px){
   .n-links,.n-right{display:none}
   .hbg{display:flex}
-  .h-inner{grid-template-columns:1fr;gap:40px}
-  .h-card{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:transparent;border:none;padding:0}
-  .h-card-lbl,.h-card-foot{display:none}
-  .sr{flex-direction:column;align-items:flex-start;padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;gap:4px}
-  .sr:first-of-type,.sr:last-of-type{padding:18px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .sr-l{text-align:left}
-  .ab-g{grid-template-columns:1fr;gap:52px}
-  .ph-wrap{max-width:360px}
-  .fl-card{right:0}
-  .svc-g{grid-template-columns:repeat(2,1fr)}
-  .svc:nth-child(3n){border-right:1px solid var(--bd)}
-  .svc:nth-child(2n){border-right:none}
-  .svc:nth-child(4){border-bottom:1px solid var(--bd)}
-  .svc:nth-child(5),.svc:nth-child(6){border-bottom:none}
-  .sup-g{grid-template-columns:1fr 1fr}
-  .f-gr{grid-template-columns:repeat(2,1fr)}
   .ft-g{grid-template-columns:1fr 1fr;gap:32px}
 }
 @media(max-width:640px){
-  .h-inner{padding:clamp(36px,8vw,56px) clamp(16px,5vw,60px) clamp(48px,8vw,64px)}
-  .h-h1{letter-spacing:-1.5px}
-  .h-acts{flex-direction:column;align-items:stretch}
-  .h-acts a{justify-content:center}
-  .h-card{grid-template-columns:1fr}
-  .svc-g{grid-template-columns:1fr}
-  .svc{border-right:none!important}
-  .svc:nth-child(n){border-bottom:1px solid var(--bd)!important}
-  .svc:last-child{border-bottom:none!important}
-  .sup-g{grid-template-columns:1fr}
-  .f-gr{grid-template-columns:1fr}
-  .f-hd{flex-direction:column;align-items:flex-start}
   .cta-fm{flex-direction:column}
   .cta-fm .btn-p{justify-content:center}
   .ft-g{grid-template-columns:1fr;gap:28px}
   .ft-desc{max-width:100%}
   .ft-bot{flex-direction:column;align-items:flex-start}
-  .trust-inner{gap:16px}
-  .trust-item{font-size:12px}
 }
 </style>
 <style>
@@ -322,19 +125,19 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 .art-hero .ah-g2{position:absolute;bottom:-15%;left:-8%;width:340px;height:340px;background:radial-gradient(circle,rgba(85,107,47,.15) 0%,transparent 65%);border-radius:50%;pointer-events:none}
 .art-hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
 .art-cat{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--y);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.art-cat::before{content:"";display:inline-block;width:22px;height:2px;background:var(--ol);border-radius:2px}
+.art-cat::before{content:"";display:inline-block;width:22px;height:2px;background:var(--g);border-radius:2px}
 .art-title{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(28px,4.2vw,52px);font-weight:300;line-height:1.1;letter-spacing:-1.5px;color:#fff;margin-bottom:20px}
 .art-title em{font-style:italic;color:var(--y)}
 .art-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .art-meta span{font-size:12px;color:rgba(255,255,255,.42);display:flex;align-items:center;gap:5px}
 .art-body{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,64px) clamp(16px,5vw,60px)}
-.art-lead{font-size:clamp(16px,1.5vw,18px);font-weight:300;color:var(--tm);line-height:1.8;margin-bottom:28px;border-left:3px solid var(--ol);padding-left:18px}
+.art-lead{font-size:clamp(16px,1.5vw,18px);font-weight:300;color:var(--tm);line-height:1.8;margin-bottom:28px;border-left:3px solid var(--g);padding-left:18px}
 .art-h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(20px,2.2vw,26px);font-weight:400;color:var(--td);letter-spacing:-.3px;margin:36px 0 12px}
-.art-p{font-size:15px;font-weight:400;color:var(--tm);line-height:1.75;margin-bottom:16px}
+.art-p{font-size:15px;font-weight:300;color:var(--tm);line-height:1.8;margin-bottom:16px}
 .art-ul{padding-left:0;margin:0 0 20px;list-style:none}
-.art-ul li{font-size:15px;font-weight:400;color:var(--tm);line-height:1.7;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--bd)}
+.art-ul li{font-size:15px;font-weight:300;color:var(--tm);line-height:1.7;padding:6px 0 6px 24px;position:relative;border-bottom:1px solid var(--bd)}
 .art-ul li:last-child{border-bottom:none}
-.art-ul li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;background:var(--ol);border-radius:50%;opacity:.7}
+.art-ul li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;background:var(--g);border-radius:50%;opacity:.7}
 .art-tip{background:rgba(0,76,63,.06);border:1px solid rgba(0,76,63,.12);border-left:3px solid var(--g);border-radius:10px;padding:16px 18px;margin:20px 0;display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:300;color:var(--tm);line-height:1.65}
 .art-tip i{color:var(--g);font-size:18px;flex-shrink:0;margin-top:1px}
 .art-cta-box{background:var(--gd);border-radius:14px;padding:clamp(24px,3vw,32px);margin:32px 0;text-align:center}
@@ -342,128 +145,140 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 .related-sec{background:var(--cr);padding:clamp(40px,6vw,64px) clamp(16px,5vw,60px)}
 .related-in{max-width:760px;margin:0 auto}
 .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.rel-card{background:var(--w);border:1px solid var(--bd);border-radius:12px;overflow:hidden;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s;display:block}
-.rel-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,76,63,.12);border-color:rgba(0,76,63,.18)}
+.rel-card{background:var(--w);border:1px solid var(--bd);border-radius:12px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s;display:block}
+.rel-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,76,63,.08)}
 @media(max-width:640px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "image": "https://guidhote.fr/img/blog/location-courte-duree-impots-france.webp",
-  "headline": "Location courte durée et impôts : ce que tout hôte doit savoir en France",
-  "author": {"@type": "Person", "name": "Jason Marinho", "url": "https://guidhote.fr/qui-suis-je"},
-  "publisher": {"@type": "Organization", "name": "Guidhôte", "url": "https://guidhote.fr"},
-  "datePublished": "2025-03-01",
-  "dateModified": "2025-03-12",
-  "url": "https://guidhote.fr/blog/location-courte-duree-impots-france",
-  "articleSection": "Fiscalité",
-  "keywords": "impôts location courte durée, LMNP Airbnb, micro-BIC location saisonnière, déclaration revenus Airbnb France",
-  "inLanguage": "fr-FR",
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://guidhote.fr/blog/location-courte-duree-impots-france"}
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Accueil",
-      "item": "https://guidhote.fr/"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://guidhote.fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://guidhote.fr/blog"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Fiscalité",
+        "item": "https://guidhote.fr/blog/categorie/fiscalite"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Impôts Airbnb 2027 : le guide complet pour déclarer ta location",
+        "item": "https://guidhote.fr/blog/location-courte-duree-impots-france"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Impôts Airbnb 2027 : le guide complet pour déclarer ta location",
+    "description": "Micro-BIC ou réel, cases 5NG et 5NH, seuil de 23 000 €, dates et exemples chiffrés : tout pour déclarer en 2027 tes revenus Airbnb de 2026.",
+    "author": {
+      "@type": "Person",
+      "name": "Jason Marinho",
+      "url": "https://guidhote.fr/qui-suis-je"
     },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://guidhote.fr/blog"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Guidhôte",
+      "url": "https://guidhote.fr"
     },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Fiscalité",
-      "item": "https://guidhote.fr/blog/categorie/fiscalite"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "Location courte durée et impôts : ce que tout hôte doit savoir en France",
-      "item": "https://guidhote.fr/blog/location-courte-duree-impots-france"
+    "datePublished": "2025-03-01",
+    "dateModified": "2026-12-29",
+    "url": "https://guidhote.fr/blog/location-courte-duree-impots-france",
+    "articleSection": "Fiscalité",
+    "keywords": "impôts Airbnb 2027, déclarer revenus Airbnb, déclaration location courte durée, case 5NH, case 5NG, micro-BIC meublé de tourisme, LMNP 2027",
+    "inLanguage": "fr-FR",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://guidhote.fr/blog/location-courte-duree-impots-france"
     }
-  ]
-}
-</script>
-<script defer src="/nav.js"></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
+  }
+]
 </script>
 <link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
 <body class="pg pg-blog">
+<script src="/nav.js"></script>
 <section class="art-hero">
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
     <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/fiscalite">Fiscalité</a></div><!-- FIL:END -->
-    <h1 class="art-title">Location courte durée et impôts : ce que tout hôte doit savoir en France</h1>
+    <h1 class="art-title">Impôts Airbnb 2027 : le guide complet pour déclarer ta location</h1>
     <div class="art-meta">
-      <span><i class="ph ph-clock"></i> 9 min de lecture</span>
-      <span><i class="ph ph-calendar"></i> Mars 2025</span>
+      <span><i class="ph ph-clock"></i> 10 min de lecture</span>
+      <span><i class="ph ph-calendar"></i> Mis à jour en décembre 2026</span>
       <span><i class="ph ph-user"></i> <a href="/qui-suis-je" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Jason Marinho</a></span>
     </div>
   </div>
 </section>
 
 <div class="art-body">
-<!-- COVER:START --><figure class="art-cover"><img src="/img/blog/location-courte-duree-impots-france.webp" srcset="/img/blog/location-courte-duree-impots-france-600.webp 600w, /img/blog/location-courte-duree-impots-france.webp 1200w" sizes="(max-width: 760px) 100vw, 700px" alt="Illustration de l'article : Location courte durée et impôts : ce que tout hôte doit savoir en France" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Photo : <a href="https://www.pexels.com/@n-voitkevich" target="_blank" rel="noopener nofollow">Nataliya Vaitkevich</a> sur <a href="https://www.pexels.com/photo/black-smartphone-on-top-of-documents-6863260/" target="_blank" rel="noopener nofollow">Pexels</a></figcaption></figure><style>.art-cover{margin:0 0 32px}.art-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;background:#e9e5dc}.art-cover figcaption{margin-top:8px;font-size:11.5px;color:#7a8a77}.art-cover figcaption a{color:inherit}</style><!-- COVER:END -->
-<p class="art-lead">Depuis 2024, Airbnb transmet automatiquement tes revenus aux impôts français. La déclaration n’est plus une option. Bonne nouvelle : bien structurée, la fis<a href="/services/simulateurs/revenus-lcd" data-xref="calc-revenus-impots" style="color:var(--g);text-decoration:underline;text-decoration-color:rgba(0,76,63,.25);text-underline-offset:2px">ca</a>lité LCD est avantageuse.</p>
-<h2 class="art-h2">Régime micro-BIC : la solution pour les petits volumes</h2>
-<p class="art-p">Si tes revenus LCD sont inférieurs à 15 000 €/an (meublé non classé) ou 83 600 €/an (meublé de tourisme classé, revenus 2026), le micro-BIC s’applique automatiquement avec un abattement forfaitaire de 30 % ou 50 %.</p>
-<ul class="art-ul"><li>Meublé non classé : abattement de 30 % sur les revenus déclarés</li><li>Meublé de tourisme classé : abattement de 50 % (71 % avant la loi Le Meur)</li><li>Chambre chez l’habitant : exonération jusqu’à 760 €/an</li></ul>
-<h2 class="art-h2">Régime réel LMNP : pour maximiser la déduction</h2>
-<p class="art-p">Au-delà des <a href="/blog/tva-location-courte-duree-2026" data-xref="tva2026" style="color:var(--g);text-decoration:underline;text-decoration-color:rgba(0,76,63,.25);text-underline-offset:2px">seuil</a>s ou sur option, le régime réel te permet de déduire toutes tes charges réelles : travaux, mobilier, assurances, abonnements, dépréciation du bien (amortissement). Avec un bon comptable spécialisé LCD, beaucoup d’hôtes tombent à 0 d’impôt.</p>
-<div class="art-tip"><i class="ph ph-lightbulb"></i> <span>Fais classer ton logement en « meublé de tourisme » auprès d’un organisme agréé (Atout France, Gîtes de France...). Le classement coûte environ 200 € et fait passer l’abattement de 30 % à 50 % en micro-BIC, avec un plafond de 83 600 € au lieu de 15 000 €. C’est souvent le meilleur retour sur investissement en LCD.</span></div>
-<!-- A-LIRE:START -->
-<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027" style="color:var(--g);font-weight:500">Attestations fiscales Airbnb et Booking : les 6 documents à ranger dès janvier pour préparer ta déclaration 2027</a></p>
-<!-- A-LIRE:END -->
-<h2 class="art-h2">Déclarer tes revenus Airbnb : pratiquement</h2>
-<p class="art-p">Airbnb télécharge un récapitulatif annuel dans ton espace hôte. Tu déclares le total brut des revenus en case 5ND (micro-BIC non meublé) ou 5NG (meublé de tourisme classé) de ta déclaration de revenus 2042-C PRO.</p>
-<h2 class="art-h2">Autres obligations à ne pas oublier</h2>
-<ul class="art-ul"><li>Déclaration en mairie (obligatoire si résidence principale louée plus de 120 jours/an)</li><li>Taxe de séjour : collectée automatiquement par Airbnb dans la plupart des communes</li><li>Numéro d’enregistrement : obligatoire dans les villes de plus de 200 000 habitants</li><li>Assurance spécifique LCD : Airbnb Cover ne remplace pas une vraie assurance</li></ul>
-<div class="art-cta-box"><p>Pour aller plus <a href="/blog/reglementation-lcd-france-2026" data-xref="regl-2026" style="color:var(--g);text-decoration:underline;text-decoration-color:rgba(0,76,63,.25);text-underline-offset:2px">loi</a>n sur la structuration fiscale et juridique de ton activité LCD, rejoins la communauté et accède aux ressources dédiées.</p><a href="/#formations" class="btn-p" >Voir les ressources <i class="ph-bold ph-arrow-right"></i></a></div>
-<!-- Internal link to service -->
-<div style="background:linear-gradient(135deg,#0a1a13,#0d2118);border:1px solid rgba(99,214,131,0.15);border-radius:14px;padding:20px 22px;margin:28px 0;display:flex;align-items:center;gap:14px;">
-  <div style="flex:1;">
-    <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#63D683;text-transform:uppercase;letter-spacing:0.4px;">Outil gratuit</p>
-    <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:#f0f4f0;">Suivi de tes revenus LCD</p>
-    <p style="margin:0;font-size:13px;color:#7a9e8a;line-height:1.5;">Visualise tes revenus, charge fiscale et rentabilité net en un coup d'œil, et prépare ta déclaration sereinement.</p>
-  </div>
-  <a href="/services/revenus" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;background:#63D683;color:#0a1a13;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">Découvrir →</a>
-</div>
-<!-- VILLES-BLOG:START -->
-<div style="margin:32px 0 8px;padding:22px clamp(18px,3vw,26px);border-radius:16px;background:#FBF8F1;border:1px solid rgba(0,76,63,.12)">
-  <div style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#004C3F;margin-bottom:8px;display:flex;align-items:center;gap:7px"><i class="ph-bold ph-receipt" style="font-size:15px"></i> Par ville</div>
-  <p style="font-family:'Fraunces','Fraunces Fallback',serif;font-weight:500;font-size:clamp(18px,2.2vw,21px);line-height:1.25;color:#0F1A0D;margin:0 0 6px">Le tarif 2026 de ta ville</p>
-  <p style="font-size:14.5px;line-height:1.6;color:#3D5038;margin:0 0 14px">Chaque guide de ville donne la grille officielle 2026 (DGFiP), du meublé non classé au 5 étoiles : le tarif voté, celui de taxesejour.impots.gouv.fr, et le montant à collecter, taxes additionnelles comprises.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">
-    <a href="/devenir-hote-airbnb-arcachon" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Arcachon</a>
-    <a href="/devenir-hote-airbnb-strasbourg" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Strasbourg</a>
-    <a href="/devenir-hote-airbnb-la-rochelle" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à La Rochelle</a>
-    <a href="/devenir-hote-airbnb-colmar" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Colmar</a>
-    <a href="/devenir-hote-airbnb-menton" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Menton</a>
-    <a href="/devenir-hote-airbnb-avignon" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Avignon</a>
-    <a href="/devenir-hote-airbnb-deauville" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Deauville</a>
-    <a href="/devenir-hote-airbnb-megeve" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Megève</a>
-    <a href="/devenir-hote-airbnb-chamonix" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Chamonix</a>
-    <a href="/devenir-hote-airbnb-rennes" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Rennes</a>
-    <a href="/devenir-hote-airbnb-reims" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Reims</a>
-    <a href="/devenir-hote-airbnb-rouen" style="display:block;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid rgba(0,76,63,.16);color:#004C3F;font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none">Taxe de séjour à Rouen</a>
-  </div>
-  <p style="margin:14px 0 0;font-size:14px"><a href="/services/simulateurs/taxe-de-sejour" style="color:#004C3F;font-weight:600">Calculer la taxe d’un séjour →</a></p>
-</div>
-<!-- VILLES-BLOG:END -->
+<p class="art-lead">En 2027, tu déclares ce que ta location a rapporté en 2026. Pour beaucoup d'hôtes, cela tient en une seule case à remplir. Encore faut-il choisir la bonne, et savoir si le régime réel ne te coûterait pas moins cher. Voici tout, dans l'ordre, avec les sources officielles.</p>
+<h2 class="art-h2">L'essentiel en une minute</h2>
+<style>.gi{margin:22px 0;font-size:16px;line-height:1.5;color:var(--td)}.gi *{box-sizing:border-box}.gi-b{background:var(--cr,#F7F5F0);border-radius:18px;padding:22px 24px}.gi-b p{font-weight:600;font-size:18px;margin:0 0 12px}.gi-b ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.gi-b li{display:flex;gap:10px}.gi-b i{color:var(--g);font-size:18px;margin-top:3px;flex:none}
+.gi-t{display:grid;gap:10px}.gi-l{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border:1px solid var(--bd,#E3E8E0);border-radius:14px;background:#fff;padding:16px 18px}.gi-l small{display:block;font-size:14px;color:var(--tl,#4A5A47)}.gi-l b{font-weight:600}.gi-l .k{font-size:20px;color:var(--g)}
+.gi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gi-c{border:1px solid var(--bd,#E3E8E0);border-radius:16px;background:#fff;padding:18px}.gi-c b{display:block;font-weight:600;margin-bottom:8px}.gi-c span{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:5px 0;border-top:1px solid var(--bd,#E3E8E0)}.gi-c strong{display:block;font-family:Fraunces,serif;font-weight:400;font-size:28px;color:var(--g);margin-top:10px}.gi-c small{font-size:14px;color:var(--tl,#4A5A47)}
+.gi-d{display:grid;gap:0;border-left:2px solid var(--g);padding-left:20px}.gi-d div{padding:0 0 16px}.gi-d b{display:block;font-weight:600;color:var(--g)}
+@media(max-width:700px){.gi-l{grid-template-columns:repeat(3,minmax(0,1fr))}.gi-l div:first-child{grid-column:1/-1}.gi-3{grid-template-columns:minmax(0,1fr)}}</style><div class="gi gi-b"><p>Pour tes revenus 2026, déclarés au printemps 2027</p><ul><li><i class="ph-bold ph-check"></i><span>Logement <b>non classé</b> : micro-BIC jusqu'à 15 000 €, 30 % d'abattement, <b>case 5NH</b>.</span></li><li><i class="ph-bold ph-check"></i><span>Logement <b>classé</b> ou chambre d'hôtes : micro-BIC jusqu'à 83 600 €, 50 % d'abattement, <b>case 5NG</b>.</span></li><li><i class="ph-bold ph-check"></i><span>Plus de <b>23 000 €</b> de recettes : tu paies des cotisations sociales, même si tu es salarié à côté.</span></li><li><i class="ph-bold ph-check"></i><span>Le plafond d'amortissement voté fin 2026 vise tes revenus de <b>2027</b>. Il ne change pas ta déclaration de ce printemps.</span></li></ul></div>
+<p class="art-p">Je suis hôte, pas expert-comptable. Ce guide t'explique les règles générales, vérifiées le 29 décembre 2026. Si tu as plusieurs logements, une société ou une succession en cours, fais valider ton cas par un professionnel.</p>
+<h2 class="art-h2">Quelle case pour ta location ?</h2>
+<p class="art-p">Les revenus d'une location meublée sont des bénéfices industriels et commerciaux (BIC), pas des revenus fonciers. Au régime micro, tu écris le total encaissé dans une case de la déclaration 2042-C-PRO, et les impôts appliquent l'abattement tout seuls.</p>
+<div class="gi gi-t"><div class="gi-l"><div><b>Meublé de tourisme non classé</b><small>Le cas de la plupart des annonces Airbnb</small></div><div><small>Plafond</small><b>15 000 €</b></div><div><small>Abattement</small><b>30 %</b></div><div><small>Case</small><b class=k>5NH</b></div></div><div class="gi-l"><div><b>Meublé classé, chambre d'hôtes</b><small>Classement de 1 à 5 étoiles en cours de validité</small></div><div><small>Plafond</small><b>83 600 €</b></div><div><small>Abattement</small><b>50 %</b></div><div><small>Case</small><b class=k>5NG</b></div></div><div class="gi-l"><div><b>Meublé longue durée</b><small>Loué à l'année à un habitant</small></div><div><small>Plafond</small><b>83 600 €</b></div><div><small>Abattement</small><b>50 %</b></div><div><small>Case</small><b class=k>5NI</b></div></div></div>
+<p class="art-p">Ces cases sont celles du déclarant 1. Pour le déclarant 2, ce sont 5OH, 5OG et 5OI. Attention aux vieux tutoriels : la case 5ND ne figure plus parmi celles que les impôts indiquent pour ces locations. Les numéros viennent de la déclaration 2026 ; vérifie-les à l'écran en 2027 (sources : <a href="https://www.impots.gouv.fr/particulier/questions/je-suis-proprietaire-dune-location-meublee-de-tourisme-quel-est-le-nouveau" target="_blank" rel="noopener" style="color:var(--g)">impots.gouv.fr, meublés de tourisme</a> et <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F39451" target="_blank" rel="noopener" style="color:var(--g)">Service Public, seuils 2026</a>).</p>
+<ul class="art-ul"><li>Le plafond s'apprécie sur toutes tes locations meublées, pas logement par logement.</li><li>Le dépasser une seule année ne te fait pas quitter le micro-BIC. Deux années de suite, oui.</li><li>L'abattement est de 305 € au minimum : en dessous de 305 € de recettes, tu n'as rien à payer.</li></ul>
+<div class="art-tip"><i class="ph ph-lightbulb"></i> <span>Tu déclares le montant brut : le prix des nuits et les frais de ménage, avant la commission d'Airbnb ou de Booking. Le virement reçu sur ton compte n'est donc pas le bon chiffre.</span></div>
+<h2 class="art-h2">Combien vas-tu payer ? Trois exemples</h2>
+<p class="art-p">Sur ce qui reste après l'abattement, tu paies deux choses : l'impôt sur le revenu, selon ta tranche, et 18,6 % de prélèvements sociaux tant que tes recettes ne dépassent pas 23 000 €. Voici le calcul avec une tranche à 11 %.</p>
+<div class="gi gi-3"><div class="gi-c"><b>12 000 €, non classé</b><span><em style="font-style:normal">Abattement 30 %</em><em style="font-style:normal">3 600 €</em></span><span><em style="font-style:normal">Base imposable</em><em style="font-style:normal">8 400 €</em></span><span><em style="font-style:normal">Impôt 11 %</em><em style="font-style:normal">924 €</em></span><span><em style="font-style:normal">Sociaux 18,6 %</em><em style="font-style:normal">1 562 €</em></span><strong>2 486 €</strong><small>soit 21 % des recettes</small></div><div class="gi-c"><b>12 000 €, classé</b><span><em style="font-style:normal">Abattement 50 %</em><em style="font-style:normal">6 000 €</em></span><span><em style="font-style:normal">Base imposable</em><em style="font-style:normal">6 000 €</em></span><span><em style="font-style:normal">Impôt 11 %</em><em style="font-style:normal">660 €</em></span><span><em style="font-style:normal">Sociaux 18,6 %</em><em style="font-style:normal">1 116 €</em></span><strong>1 776 €</strong><small>soit 15 % des recettes</small></div><div class="gi-c"><b>20 000 €, classé</b><span><em style="font-style:normal">Abattement 50 %</em><em style="font-style:normal">10 000 €</em></span><span><em style="font-style:normal">Base imposable</em><em style="font-style:normal">10 000 €</em></span><span><em style="font-style:normal">Impôt 11 %</em><em style="font-style:normal">1 100 €</em></span><span><em style="font-style:normal">Sociaux 18,6 %</em><em style="font-style:normal">1 860 €</em></span><strong>2 960 €</strong><small>soit 15 % des recettes</small></div></div>
+<p class="art-p">À 12 000 € de recettes, le classement fait donc économiser 710 € par an dans cet exemple. Avec une tranche à 30 %, le gain monte à 1 166 €. Je détaille la démarche dans <a href="/blog/classement-meuble-tourisme-lcd-6-etapes-obtenir-abattement-2027" style="color:var(--g);font-weight:500">les 6 étapes pour faire classer ton meublé</a>.</p>
+<p class="art-p">Fais le calcul avec tes chiffres : <a href="/services/simulateurs/fiscalite-micro-bic" style="color:var(--g);font-weight:500">le simulateur micro-BIC</a> est gratuit.</p>
+<h2 class="art-h2">Micro-BIC ou régime réel ?</h2>
+<p class="art-p">Au réel, tu ne profites plus de l'abattement. Tu déduis tes vraies dépenses : ménage, commissions, assurance, taxe foncière, énergie, intérêts d'emprunt. Tu peux aussi étaler le prix du logement et des meubles sur plusieurs années : c'est l'amortissement.</p>
+<p class="art-p">La règle est simple : le réel devient intéressant quand tes dépenses et tes amortissements dépassent ton abattement. Exemple : 14 000 € de recettes en non classé donnent 4 200 € d'abattement. Si tu as 7 000 € de dépenses réelles, le réel part devant, avant même l'amortissement. Il faut ensuite compter le coût de la comptabilité.</p>
+<p class="art-p"><b>Quand choisir ?</b> Pour passer au réel sur tes revenus 2027, tu prends l'option au plus tard à la date de dépôt de ta déclaration de résultats 2026, au printemps 2027. L'ancienne date du 1er février ne s'applique plus depuis 2022 (source : <a href="https://bofip.impots.gouv.fr/bofip/1886-PGP.html" target="_blank" rel="noopener" style="color:var(--g)">BOFiP, délais d’option</a>). Si tu commences ton activité, l'option se prend avec ta première déclaration.</p>
+<p class="art-p">Pour aller plus loin : <a href="/blog/regime-reel-vs-micro-bic-decision-2026" style="color:var(--g);font-weight:500">micro-BIC ou réel, la décision avec calculs</a>. Et si tu veux tenir ta comptabilité toi-même, j'ai regardé <a href="/blog/declarer-lmnp-sans-expert-comptable-decla-fr" style="color:var(--g);font-weight:500">Décla.fr</a> et <a href="/blog/indy-lmnp-location-courte-duree-avis-2026" style="color:var(--g);font-weight:500">Indy</a>.</p>
+<h2 class="art-h2">Au-dessus de 23 000 €, qu'est-ce qui change ?</h2>
+<p class="art-p">En courte durée, dès que tes recettes de l'année dépassent 23 000 €, tu dois des cotisations sociales à l'Urssaf. Elles remplacent les 18,6 %. Avoir un salaire à côté n'y change rien (source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34102" target="_blank" rel="noopener" style="color:var(--g)">Service Public, cotisations sociales</a>).</p>
+<ul class="art-ul"><li>Logement classé, au micro-BIC : tu peux demander le régime micro-social, avec 6 % de cotisations sur les recettes en 2026.</li><li>Logement non classé : le régime de la micro-entreprise n'est plus possible depuis le 1er janvier 2026.</li><li>Chambres d'hôtes : la règle est différente, le seuil porte sur le revenu imposable (6 248 € en 2026).</li></ul>
+<p class="art-p">Ces taux et ces cas viennent de <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F39451" target="_blank" rel="noopener" style="color:var(--g)">la fiche 2026 de Service Public</a>. Contacte l'Urssaf dès que tu approches du seuil, sans attendre ta déclaration.</p>
+<p class="art-p">Ne confonds pas avec le statut de loueur professionnel (LMP). Pour l'impôt, tu n'es LMP que si tes recettes dépassent 23 000 € <b>et</b> les autres revenus d'activité de ton foyer. J'explique la différence dans <a href="/blog/lmnp-vs-lmp-changement-2026-impact" style="color:var(--g);font-weight:500">LMNP ou LMP</a>.</p>
+<h2 class="art-h2">Déclarer, étape par étape</h2>
+<ul class="art-ul"><li><b>1. Rassemble tes totaux.</b> Télécharge le récapitulatif annuel de chaque plateforme et ajoute tes réservations en direct. La liste est dans <a href="/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027" style="color:var(--g);font-weight:500">les 6 documents à ranger dès janvier</a>.</li><li><b>2. Vérifie que c'est du brut.</b> Avant commission, et sans la taxe de séjour, qui n'est pas un revenu pour toi.</li><li><b>3. Ouvre la déclaration 2042-C-PRO.</b> En ligne, coche les revenus de locations meublées non professionnelles pour la faire apparaître.</li><li><b>4. Remplis ta case.</b> 5NH, 5NG ou 5NI. N'enlève pas l'abattement toi-même : tu le perdrais deux fois.</li><li><b>5. Relis le total.</b> Airbnb et Booking transmettent déjà tes revenus aux impôts. Un écart doit pouvoir s'expliquer.</li></ul>
+<p class="art-p"><b>Au réel</b>, tu envoies d'abord une déclaration de résultat (formulaire 2031 et annexes) depuis ton espace professionnel sur impots.gouv.fr. Tu reportes ensuite ton bénéfice en case 5NA, ou ton déficit en case 5NY (source : <a href="https://www.impots.gouv.fr/particulier/location-meublee" target="_blank" rel="noopener" style="color:var(--g)">impots.gouv.fr, location meublée</a>).</p>
+<h2 class="art-h2">Le calendrier 2027</h2>
+<p class="art-p">Les dates officielles du printemps 2027 ne sont pas encore publiées. Je te donne celles de 2026 comme repère, et je mettrai ce guide à jour.</p>
+<div class="gi gi-d"><div><b>Janvier</b>Récupère tes récapitulatifs et range tes factures de 2026.</div><div><b>Avril</b>Ouverture de la déclaration en ligne (le 9 avril en 2026).</div><div><b>Début mai</b>Au réel : dépôt de la déclaration 2031.</div><div><b>De mi-mai à début juin</b>Fin de la déclaration en ligne, selon ton département (21 mai, 28 mai et 4 juin en 2026).</div><div><b>Fin d’année</b>Cotisation foncière des entreprises (CFE), dont le montant dépend de ta commune.</div></div>
+<p class="art-p">Source : <a href="https://www.impots.gouv.fr/sites/default/files/media/cabcom/campagne_IR/2026/depliants/calendrier-2026.pdf" target="_blank" rel="noopener" style="color:var(--g)">calendrier 2026 des impôts</a>. Pour finir l'année proprement, garde aussi <a href="/blog/cloture-comptable-lcd-2026-7-actions-avant-31-decembre" style="color:var(--g);font-weight:500">les 7 actions de clôture</a> sous la main.</p>
+<h2 class="art-h2">Ce que le budget 2027 change pour le réel</h2>
+<p class="art-p">Le budget 2027 a été adopté le 18 décembre 2026. Pour un loueur non professionnel au réel, il limite l'amortissement d'un meublé de tourisme à 1,5 % par an et 5 000 € par foyer fiscal. L'amortissement qui n'a pas pu servir une année ne se reporterait plus.</p>
+<p class="art-p">Deux précisions importantes. Cela concerne l'année 2027, que tu déclareras en 2028. Et au 29 décembre 2026, la loi n'est pas encore publiée : le Conseil constitutionnel a été saisi le 21 décembre. Attends sa décision avant de changer de régime ou de vendre.</p>
+<p class="art-p">Le détail, avec les exemples : <a href="/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel" style="color:var(--g);font-weight:500">LMNP 2027, les 5 changements</a>.</p>
+<h2 class="art-h2">Et la TVA, la CFE, la taxe de séjour ?</h2>
+<ul class="art-ul"><li><b>TVA :</b> une location meublée simple n'y est pas soumise. Elle peut le devenir si tu proposes au moins trois services sur quatre : petit-déjeuner, ménage régulier pendant le séjour, linge, réception. Vois <a href="/blog/tva-location-courte-duree-2026" style="color:var(--g);font-weight:500">qui est concerné par la TVA</a>.</li><li><b>CFE :</b> cet impôt local concerne en principe les loueurs en meublé, mais il dépend de ta commune et de l'usage du logement. Demande au service des impôts des entreprises du lieu de ta location.</li><li><b>Taxe de séjour :</b> le voyageur la paie, tu la collectes ou la plateforme le fait pour toi. Elle ne va pas dans tes recettes. Vois <a href="/blog/taxe-sejour-lcd-comment-collecter" style="color:var(--g);font-weight:500">comment la collecter sans erreur</a>.</li></ul>
+<p class="art-p">Sources : <a href="https://www.impots.gouv.fr/sites/default/files/media/1_metier/5_international/actualite/faq-lmnp-03_2026.pdf" target="_blank" rel="noopener" style="color:var(--g)">questions-réponses des impôts sur la location meublée, mars 2026</a>.</p>
+<h2 class="art-h2">Les cas particuliers à connaître</h2>
+<ul class="art-ul"><li><b>Tu loues une chambre chez toi.</b> Tu ne paies pas d'impôt sur ces revenus s'ils ne dépassent pas 760 € par an, pour des voyageurs de passage dans ta résidence principale.</li><li><b>Tu es propriétaire à plusieurs (indivision).</b> Le micro-BIC est en principe exclu : vous êtes au réel, sauf cas particuliers.</li><li><b>Tu finis l'année en déficit.</b> En non professionnel, il se déduit seulement de tes futurs revenus de location meublée, pendant 10 ans.</li><li><b>Tu vends.</b> Depuis le 15 février 2025, les amortissements déduits au réel augmentent ta plus-value imposable, sauf pour certaines résidences gérées.</li></ul>
+<p class="art-p">Ces quatre règles viennent du même <a href="https://www.impots.gouv.fr/sites/default/files/media/1_metier/5_international/actualite/faq-lmnp-03_2026.pdf" target="_blank" rel="noopener" style="color:var(--g)">document des impôts</a>.</p>
+<h2 class="art-h2">Les erreurs qui coûtent cher</h2>
+<ul class="art-ul"><li>Déclarer le montant viré par Airbnb au lieu du montant brut.</li><li>Déduire l'abattement soi-même avant de remplir la case.</li><li>Se croire classé parce que l'annonce est belle : il faut une décision de classement officielle.</li><li>Mettre ses recettes dans les revenus fonciers.</li><li>Oublier l'Urssaf au-delà de 23 000 €.</li><li>Oublier les réservations en direct, qui comptent comme les autres.</li></ul>
+<h2 class="art-h2">Trouve la réponse à ta question</h2>
+<ul class="art-ul"><li>Je débute : <a href="/blog/guide-fiscal-debutant-hote-airbnb-2026" style="color:var(--g);font-weight:500">déclarer ses revenus Airbnb la première fois</a></li><li>Je n'ai pas encore déclaré mon activité : <a href="/blog/declarer-activite-location-courte-duree-france-demarches" style="color:var(--g);font-weight:500">les démarches à connaître</a></li><li>Je veux comprendre l'abattement : <a href="/blog/micro-bic-abattement-2026-airbnb" style="color:var(--g);font-weight:500">ce que la loi Le Meur a changé</a></li><li>Je sers le petit-déjeuner : <a href="/blog/tva-petit-dejeuner-lcd-seuil-37500-2026-detail" style="color:var(--g);font-weight:500">TVA et petit-déjeuner</a></li><li>Je mélange tout sur mon compte : <a href="/blog/compte-bancaire-pro-hote-lcd-6-raisons-choisir-2026" style="color:var(--g);font-weight:500">faut-il un compte séparé ?</a></li></ul>
+<div class="art-cta-box"><p>Suis tes recettes toute l'année et compare micro-BIC et réel sur tes vrais montants.</p><a href="/services/simulateurs" class="btn-p">Voir les simulateurs <i class="ph-bold ph-arrow-right"></i></a></div>
 <!-- APPCTA:START -->
 <div style="margin:36px 0 8px;padding:24px clamp(18px,3vw,28px);border-radius:16px;background:#F2F8F4;border:1px solid rgba(0,76,63,.16)" data-app-cta="fiscal">
   <div style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#004C3F;margin-bottom:10px;display:flex;align-items:center;gap:7px"><i class="ph-bold ph-calculator" style="font-size:15px"></i> Dans l’app Guidhôte</div>
@@ -482,7 +297,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="lbl rv">Continuer la lecture</div>
     <h2 class="sim-h">À lire <em>ensuite</em></h2>
     <div class="rel-grid">
-      <a href="/blog/creer-conciergerie-airbnb-2025" class="rel-card"><img src="/img/blog/creer-conciergerie-airbnb-2025-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Conciergerie</small><b>Créer sa conciergerie Airbnb en 2026 : les étapes essentielles pour démarrer</b></span></a><a href="/blog/outils-gerer-location-courte-duree-2025" class="rel-card"><img src="/img/blog/outils-gerer-location-courte-duree-2025-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Automatisation</small><b>Les 8 outils indispensables pour gérer sa location courte durée en 2025</b></span></a><a href="/blog/tarification-dynamique-lcd" class="rel-card"><img src="/img/blog/tarification-dynamique-lcd-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Revenus</small><b>Tarification dynamique en location courte durée : par où commencer</b></span></a>
+      <a href="/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027" class="rel-card"><img src="/img/blog/attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Fiscalité</small><b>Attestations fiscales Airbnb et Booking : les 6 documents à ranger dès janvier pour préparer ta déclaration 2027</b></span></a><a href="/blog/regime-reel-vs-micro-bic-decision-2026" class="rel-card"><img src="/img/blog/regime-reel-vs-micro-bic-decision-2026-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Fiscalité</small><b>Micro-BIC ou régime réel en LCD : la décision avec calculs en 2026</b></span></a><a href="/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel" class="rel-card"><img src="/img/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Fiscalité</small><b>LMNP 2027 : 5 changements pour ton meublé de tourisme au réel</b></span></a>
     </div>
 <!-- SUITE:START --><style>.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}
 .related-sec h2.sim-h{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;color:var(--td,#0F1A0D);margin:0;letter-spacing:-.3px}.sim-h em{color:var(--g,#004C3F)}
@@ -497,7 +312,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 .sj{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;background:#003329;border-radius:18px;padding:22px 26px;text-decoration:none;color:#fff}.sj:hover,.rel-grid .rel-card:hover{box-shadow:0 16px 32px -18px rgba(0,51,41,.55)}
 .sj small{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:2px}.sj b{display:block;font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(20px,2vw,25px);line-height:1.25}.sj .b{flex:none;display:inline-flex;align-items:center;gap:8px;background:#FFD56B;color:#003329;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600}
 @media(max-width:760px){.rel-grid{gap:10px}.rel-grid .rel-card{aspect-ratio:auto;display:grid;grid-template-columns:104px minmax(0,1fr);min-height:104px;background:#fff;color:var(--td,#0F1A0D);border:1px solid var(--bd,#E3E8E0);border-radius:16px;box-shadow:none}.rel-card:after,.rc-f{display:none}.rel-card img{width:104px}.rel-card .rc-t{position:static;grid-column:2;align-self:center;padding:12px 14px}.rc-t small{font-size:13.5px;color:var(--g,#004C3F);margin-bottom:2px}.rc-t b{font-size:16px;font-weight:500;line-height:1.35;-webkit-line-clamp:3}
-.art-suite{gap:0 20px;margin-top:24px}.sv b{font-size:15px;-webkit-line-clamp:3}.sj{flex-direction:column;align-items:flex-start;margin-top:24px;padding:22px}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a class="sv" href="/blog/lmnp-2027-meuble-tourisme-5-changements-amortissement-reel"><small><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Précédent</small><b>LMNP 2027 : 5 changements pour ton meublé de tourisme au réel</b></a><a class="sv v" href="/blog/tva-location-courte-duree-2026"><small>Suivant <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></small><b>TVA en location courte durée : qui est concerné en 2026 (et qui ne l'est pas)</b></a><a class="sj" href="/blog/categorie/fiscalite"><span class="x"><small>14 articles</small><b>Tous mes conseils sur les impôts</b></span><span class="b">Voir les articles <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></a></div><!-- SUITE:END -->
+.art-suite{gap:0 20px;margin-top:24px}.sv b{font-size:15px;-webkit-line-clamp:3}.sj{flex-direction:column;align-items:flex-start;margin-top:24px;padding:22px}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a class="sv" href="/blog/classement-meuble-tourisme-lcd-6-etapes-obtenir-abattement-2027"><small><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Précédent</small><b>Classement meublé de tourisme en 2027 : 6 étapes pour l'obtenir et passer à 50 % d'abattement micro-BIC</b></a><a class="sv v" href="/blog/tva-location-courte-duree-2026"><small>Suivant <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></small><b>TVA en location courte durée : qui est concerné en 2026 (et qui ne l'est pas)</b></a><a class="sj" href="/blog/categorie/fiscalite"><span class="x"><small>14 articles</small><b>Tous mes conseils sur les impôts</b></span><span class="b">Voir les articles <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></a></div><!-- SUITE:END -->
   </div>
 </section>
 
@@ -517,8 +332,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 </section>
 
 <!-- FOOTER -->
-<script defer src="/footer.js"></script>
-
+<script src="/footer.js"></script>
 <script>
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>nav&&nav.classList.toggle('sc',window.scrollY>20));
@@ -537,31 +351,30 @@ function subscriberBrevo(e) {
   }
   btn.textContent = 'Envoi...';
   btn.disabled = true;
-  fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r) {
-    if (r.ok || r.status === 204) {
-      msg.textContent = '\u2713 Bienvenue ! Vérifie ta boîte mail.';
-      msg.style.color = '#FFD56B';
-      msg.style.display = 'block';
-      document.getElementById('brevo-email').value = '';
-    } else {
-      msg.textContent = 'Déjà inscrit ou erreur, réessaie.';
-      msg.style.color = 'rgba(255,255,255,.6)';
-      msg.style.display = 'block';
+  fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){
+    if(r.ok||r.status===204){
+      msg.textContent='✓ Bienvenue ! Vérifie ta boîte mail.';
+      msg.style.color='#FFD56B';
+      msg.style.display='block';
+      document.getElementById('brevo-email').value='';
+    }else{
+      msg.textContent='Déjà inscrit ou erreur : réessaie.';
+      msg.style.color='rgba(255,255,255,.6)';
+      msg.style.display='block';
     }
-    btn.textContent = "S'inscrire";
-    btn.disabled = false;
-  }).catch(function() {
-    msg.textContent = 'Erreur réseau, réessaie.';
-    msg.style.color = 'rgba(255,255,255,.6)';
-    msg.style.display = 'block';
-    btn.textContent = "S'inscrire";
-    btn.disabled = false;
+    btn.textContent="S'inscrire";
+    btn.disabled=false;
+  }).catch(function(){
+    msg.textContent='Erreur réseau : réessaie.';
+    msg.style.color='rgba(255,255,255,.6)';
+    msg.style.display='block';
+    btn.textContent="S'inscrire";
+    btn.disabled=false;
   });
 }
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08,rootMargin:"0px 0px -28px 0px"});
 document.querySelectorAll(".rv").forEach(el=>obs.observe(el));
 </script>
 <script src="/cookie-banner.js" defer></script>
-<!-- FILLTOP:START --><script>(function(){var el=document.body;for(var d=0;d<5&&el;d++){var nx=null,k=el.children;for(var i=0;i<k.length;i++){var c=k[i];if(c.id==='nav'||c.id==='mob'||/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName))continue;var s=getComputedStyle(c);if(s.position==='fixed'||s.position==='absolute'||s.display==='none'||c.getBoundingClientRect().height<1)continue;nx=c;break}if(!nx)return;var cs=getComputedStyle(nx),r=nx.getBoundingClientRect(),m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor),a=m?m[1].split(',').map(parseFloat):[],bg=(a.length>3?a[3]:a.length?1:0)>=.5||(cs.backgroundImage&&cs.backgroundImage!=='none');if(bg&&r.width>=innerWidth*.97){var g=Math.round(r.top+(scrollY||0));if(g>=1&&g<=140){nx.style.marginTop=(parseFloat(cs.marginTop)-g)+'px';nx.style.paddingTop=(parseFloat(cs.paddingTop)+g)+'px'}return}el=nx}})()</script><!-- FILLTOP:END -->
 </body>
 </html>

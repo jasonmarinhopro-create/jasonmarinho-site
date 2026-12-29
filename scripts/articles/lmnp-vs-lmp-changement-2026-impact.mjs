@@ -16,8 +16,8 @@ export default {
       content: [
         { type: 'p', text: 'En LCD, tu loues un logement meublé. Tu peux être LMNP (par défaut) ou LMP selon les seuils.' },
         { type: 'ul', items: [
-          'LMNP : recettes annuelles < 23 000 € OU revenus locatifs < 50 % des revenus globaux du foyer. Impôts au régime micro-BIC (50 % d\'abattement) ou réel (frais déductibles)',
-          'LMP : recettes ≥ 23 000 € ET représentent > 50 % des revenus du foyer. Impôts en BIC professionnel, charges sociales spécifiques, plus-values traitées différemment',
+          'LMNP : recettes annuelles sous 23 000 €, OU inférieures aux autres revenus d\'activité du foyer. Impôts au micro-BIC (30 % d\'abattement, 50 % si le logement est classé) ou au réel (frais déductibles)',
+          'LMP : recettes au-dessus de 23 000 € ET supérieures aux autres revenus d'activité du foyer. Impôts en BIC professionnel, charges sociales spécifiques, plus-values traitées différemment',
           'Bascule : automatique selon les seuils, pas de choix volontaire',
         ]},
       ],
@@ -42,8 +42,8 @@ export default {
         { type: 'ul', items: [
           'Recettes < 23 000 € : LMNP automatique, statut le plus simple, micro-BIC suffit',
           'Recettes 23-50 000 € + revenus salariaux > 50 % : LMNP au réel devient pertinent (déduction frais)',
-          'Recettes > 50 000 € : tu approches LMP. Considère SCI ou SARL pour optimisation patrimoniale',
-          'Recettes > 23 000 € + revenus locatifs majoritaires : LMP automatique, charges sociales TNS à anticiper',
+          'Recettes > 50 000 € : fais le point avec un expert-comptable avant tout changement de statut ou création de société',
+          'Recettes > 23 000 € et supérieures aux autres revenus d'activité : LMP. Les cotisations sociales, elles, sont dues en courte durée dès 23 000 €, même en LMNP',
         ]},
       ],
     },

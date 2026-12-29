@@ -7,7 +7,7 @@ export default {
   date: '2026-11-14',
   categorySlug: 'fiscalite',
   readTime: 8,
-  lead: "Depuis la loi Le Meur de novembre 2024, l'écart fiscal entre un meublé de tourisme classé et un meublé non classé est devenu énorme : 50 % d'abattement micro-BIC contre 30 %, et un plafond de recettes de 77 700 euros au lieu de 15 000 euros (source : service-public.fr, 2026). Pour un hôte à 20 000 euros de revenus annuels, se faire classer en début d'année 2027 représente plus de 4 000 euros de revenu imposable en moins. Voici les 6 étapes concrètes à enchaîner cet hiver pour obtenir ton classement et appliquer le bon abattement sur tes revenus de l'année prochaine.",
+  lead: "Depuis la loi Le Meur de novembre 2024, l'écart fiscal entre un meublé de tourisme classé et un meublé non classé est devenu énorme : 50 % d'abattement micro-BIC contre 30 %, et un plafond de recettes de 83 600 euros au lieu de 15 000 euros (source : service-public.fr, 2026). Pour un hôte à 20 000 euros de revenus annuels, se faire classer en début d'année 2027 représente plus de 4 000 euros de revenu imposable en moins. Voici les 6 étapes concrètes à enchaîner cet hiver pour obtenir ton classement et appliquer le bon abattement sur tes revenus de l'année prochaine.",
   sections: [
     {
       h2: "1. Vérifier que ton logement entre bien dans les critères du référentiel étoiles",
@@ -79,14 +79,14 @@ export default {
     {
       h2: "6. Appliquer ton nouvel abattement micro-BIC sur tes revenus 2027",
       content: [
-        { type: 'p', text: "Dès que ton classement est notifié, tu passes administrativement dans la catégorie « meublé de tourisme classé ». Pour tes revenus de 2027 déclarés au printemps 2028, tu bascules sur l'abattement forfaitaire de 50 % au lieu de 30 %, avec un plafond de recettes porté à 77 700 euros au lieu de 15 000 euros (source : service-public.fr, régime micro-BIC meublés de tourisme 2026). C'est ce dernier chiffre qui change tout : un hôte à 25 000 euros de revenus annuels est sorti du micro-BIC classique mais reste éligible dès qu'il est classé." },
+        { type: 'p', text: "Dès que ton classement est notifié, tu passes administrativement dans la catégorie « meublé de tourisme classé ». Pour tes revenus de 2027 déclarés au printemps 2028, tu bascules sur l'abattement forfaitaire de 50 % au lieu de 30 %, avec un plafond de recettes porté à 83 600 euros au lieu de 15 000 euros (source : service-public.fr, régime micro-BIC meublés de tourisme 2026). C'est ce dernier chiffre qui change tout : un hôte à 25 000 euros de revenus annuels est sorti du micro-BIC classique mais reste éligible dès qu'il est classé." },
         { type: 'ul', items: [
           "Au moment de la déclaration, coche la case « meublé de tourisme classé » sur ton formulaire 2042-C-PRO.",
           "Reporte tes recettes brutes dans la case prévue pour les meublés classés (ligne distincte des meublés non classés).",
           "Conserve la décision de classement et le Cerfa mairie pendant 3 ans minimum, en cas de contrôle fiscal.",
           "Si tu es en location mixte (nuitées + séjours longs), seuls les revenus issus du meublé de tourisme classé bénéficient du taux de 50 %.",
         ]},
-        { type: 'p', text: "Si la bascule te fait franchir le seuil de rentabilité pour passer au régime réel, refais l'arbitrage avec un simulateur dédié avant la date butoir du 1er février 2027. Le guide sur <a href=\"/blog/declarer-lmnp-sans-expert-comptable-decla-fr\" style=\"color:var(--g);font-weight:500\">déclarer ta LMNP seul avec Décla.fr</a> détaille l'étape de déclaration au réel, et le comparatif entre <a href=\"/blog/lmnp-vs-lmp-changement-2026-impact\" style=\"color:var(--g);font-weight:500\">LMNP et LMP en 2026</a> t'évite de basculer dans un statut moins avantageux par erreur." },
+        { type: 'p', text: "Si la bascule te fait franchir le seuil de rentabilité pour passer au régime réel, refais l'arbitrage avec un simulateur dédié avant de déposer ta déclaration au printemps 2027, date limite pour choisir le réel sur tes revenus 2027. Le guide sur <a href=\"/blog/declarer-lmnp-sans-expert-comptable-decla-fr\" style=\"color:var(--g);font-weight:500\">déclarer ta LMNP seul avec Décla.fr</a> détaille l'étape de déclaration au réel, et le comparatif entre <a href=\"/blog/lmnp-vs-lmp-changement-2026-impact\" style=\"color:var(--g);font-weight:500\">LMNP et LMP en 2026</a> t'évite de basculer dans un statut moins avantageux par erreur." },
       ],
     },
     {

@@ -77,6 +77,10 @@ function donnees(html, a, cat) {
   })
 }
 
+// Guide pilier d'un sujet : chaque article du sujet y mène, juste avant son premier intertitre
+const GUIDES = { fiscalite: ['location-courte-duree-impots-france', 'Impôts Airbnb 2027 : le guide complet'] }
+const AUSSI = { 'guide-fiscal-debutant-hote-airbnb-2026': 'fiscalite', 'declarer-activite-location-courte-duree-france-demarches': 'fiscalite' }
+
 const parCat = new Map()
 for (const a of [...articles].sort((x, y) => x.date.localeCompare(y.date) || x.slug.localeCompare(y.slug))) {
   if (!fs.existsSync(path.join(ROOT, 'blog', a.slug, 'index.html'))) continue
@@ -106,6 +110,9 @@ for (const [c, liste] of parCat) {
       if (x) vues.add(x.slug)
       return `<a href="${url}" class="rel-card">${src ? image(src) : ''}<span class="rc-f">${FLECHE}</span><span class="rc-t"><small>${x ? esc(CATEGORIES[x.categorySlug].label) : 'Guidhôte'}</small><b>${titre.trim()}</b></span></a>`
     })
+    h = h.replace(/<!-- GUIDE:START -->[\s\S]*?<!-- GUIDE:END -->\n?/, '')
+    const guide = GUIDES[AUSSI[a.slug] || c]
+    if (guide && guide[0] !== a.slug) h = h.replace(/(<div class="art-body">[\s\S]*?)(<h2)/, (t, x, y) => `${x}<!-- GUIDE:START --><p class="art-p">Cet article complète mon guide : <a href="/blog/${guide[0]}" style="color:var(--g);font-weight:500">${guide[1]}</a>.</p><!-- GUIDE:END -->\n${y}`)
     // Suite : le plus ancien et le plus récent bouclent, pour qu'aucune page ne soit une impasse ;
     // un voisin déjà montré au-dessus est sauté (il a déjà son lien)
     const n = liste.length

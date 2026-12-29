@@ -48,7 +48,7 @@ const SUJETS = [
     ['livret-accueil-digital-creer-location-courte-duree', 'Créer ton livret d’accueil'],
     ['arnaques-airbnb-2026-classement-types-arnaques-hotes', 'Reconnaître les arnaques']]],
   ['fiscalite', 'receipt', 'Tes impôts', 'Déclarer sans te tromper.', [
-    ['location-courte-duree-impots-france', 'Ce que tout hôte doit savoir'],
+    ['location-courte-duree-impots-france', 'Le guide complet des impôts 2027'],
     ['lmnp-2027-meuble-tourisme-5-changements-amortissement-reel', 'Ce qui change en 2027'],
     ['taxe-sejour-lcd-comment-collecter', 'Collecter la taxe de séjour']]],
   ['reglementation', 'scales', 'Les règles', 'Mairie, voisins, assurance, sécurité.', [
