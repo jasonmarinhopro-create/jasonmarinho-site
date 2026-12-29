@@ -16,6 +16,9 @@ on:
 jobs:
   functions-limit:
     runs-on: ubuntu-latest
+    # Branches de travail : le résultat reste visible, sans e-mail d'échec à Jason
+    # (29/12/2026). Sur main, l'échec alerte toujours.
+    continue-on-error: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v4
       - name: Scripts lisibles par Node (erreur de syntaxe = arrêt avant un passage planifié)
@@ -42,6 +45,9 @@ jobs:
     # sitemap, le contenu vérifié ou la place dans l'app. Créer une ville :
     # node scripts/creer-ville.mjs <slug> "<commune>".
     runs-on: ubuntu-latest
+    # Branches de travail : le résultat reste visible, sans e-mail d'échec à Jason
+    # (29/12/2026). Sur main, l'échec alerte toujours.
+    continue-on-error: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
