@@ -4,8 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 4 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 3, échecs 0).
-Mis à jour le 2026-12-29 10:42 UTC.
+Mis à jour le 2026-12-29 10:49 UTC.
 
+- 2026-12-31 · carrousel · linkedin-100-euros-airbnb · FB - · IG - · LinkedIn pending · « 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. »
+- 2026-12-29 · photo · (manuel) · FB pending · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »
 - 2026-12-30 · photo · threads-threads-draps-frais-de-menage · FB - · IG - · Threads pending · « Avis tranché : si tu factures des frais de ménage, tu ne demandes pas au voyageur de défaire les lits, lancer  »
 - 2026-12-30 · carrousel · linkedin-taxe-sejour-1er-janvier · FB - · IG - · LinkedIn pending · « Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne garantit qu'on te prévienne. »
 - 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB pending · IG pending · stories FB pending IG pending · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
