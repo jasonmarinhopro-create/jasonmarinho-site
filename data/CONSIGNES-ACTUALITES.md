@@ -246,8 +246,11 @@ source officielle.
   même en LMNP.
 - TVA : location meublée sans services exonérée ; para-hôtellerie : franchise
   de 85 000 € ; 37 500 € = prestations de services (conciergeries, pros).
-- DPE des meublés de tourisme : classe F minimum depuis 2025, E en 2028 pour
-  les logements soumis à changement d'usage, A à D pour tous en 2034.
+- DPE des meublés de tourisme (métropole) : classe A à E pour une autorisation
+  de changement d'usage, A à D dès le 1er janvier 2034, y compris pour les
+  meublés déjà loués, hors résidence principale. Le calendrier G 2025, F 2028,
+  E 2034 est celui de la location à l'année : jamais « F et G interdits en
+  courte durée depuis 2025 » (corrigé le 29/12/2026, Service-public F2043).
 - Versement libératoire de l'impôt (micro-entreprise) : pour une activité déjà
   lancée, le choix se fait au plus tard le **30 septembre** pour l'année
   suivante, jamais le 31 décembre (impots.gouv.fr). Création : avant la fin du
