@@ -1087,16 +1087,20 @@ Ajoute à ta liste d'accueil de chaque nouveau propriétaire : numéro d'enregis
 
 ### Pour les propriétaires
 
-| Classe DPE | Interdit en LCD dès |
-|---|---|
-| **G** | 2025 *(certaines zones)* |
-| **F** | 2028 |
-| **E** | 2034 |
+| Classe DPE | Si la ville exige un changement d'usage | Meublés déjà loués |
+|---|---|---|
+| **F et G** | Refusés aujourd'hui | Refusés dès 2034 |
+| **E** | Acceptée jusqu'à fin 2033 | Refusée dès 2034 |
+| **A à D** | Acceptées | Acceptées |
+
+En métropole, et hors résidence principale pour l'échéance de 2034. Le calendrier G en 2025, F en 2028 et E en 2034 est celui de la location à l'année.
+
+> Source : service-public.gouv.fr, meublé de tourisme (F2043), vérifié le 21 mai 2026
 
 ### Impact conciergerie
 
 - **Audite le DPE** de ton portefeuille maintenant.
-- Les logements **G et F** vont sortir du marché progressivement.
+- Les logements **E, F et G** devront être rénovés avant 2034 pour rester en courte durée.
 - **Opportunité** : accompagner tes propriétaires dans la rénovation ou la transition vers d'autres usages.
 
 ## Mesure 3, Limitation à 90 jours *(résidences principales)*

@@ -691,8 +691,8 @@ bouton: Ouvrir la fiscalité
           duration: '13 min',
           content: `:::bref
 - Le DPE note le logement de A à G.
-- En zone tendue, pour les nouveaux meublés soumis à autorisation : F minimum, puis E en 2028, D en 2034.
-- Les logements déjà en activité ont jusqu'à fin 2034 pour se mettre en conformité.
+- Si ta ville exige un changement d'usage : classe A à E aujourd'hui, A à D dès 2034, en métropole.
+- Les logements déjà loués ont jusqu'au 1er janvier 2034 pour atteindre la classe D, hors résidence principale.
 :::
 
 ## Le DPE : c'est quoi ?
@@ -708,46 +708,44 @@ Il attribue une note de A (excellent) à G
 Jusqu'en 2024 : pas obligatoire en LCD.
 
 Depuis la loi Le Meur :
-obligatoire progressivement,
-sur le même calendrier que
-la location longue durée.
+exigé quand la ville demande
+un changement d'usage, puis pour
+presque tous les meublés en 2034.
 
-## Le calendrier des interdictions progressives
-LOGEMENTS EN ZONES TENDUES
-(nouveaux meublés de tourisme soumis
-à autorisation de changement d'usage)
+## Le calendrier à retenir
+LOGEMENTS SOUMIS À AUTORISATION
+DE CHANGEMENT D'USAGE (métropole)
 
-Depuis novembre 2024 : classe F minimum requise
-2028 : classe E minimum requise
-2034 : classe D minimum requise
+Depuis novembre 2024 : classe A à E
+À partir du 1er janvier 2034 : classe A à D
 
-LOGEMENTS DÉJÀ EN ACTIVITÉ
-→ 10 ans pour se mettre en conformité
-  à partir de la promulgation de la loi
-→ Soit jusqu'à fin 2034 pour les propriétaires
-  déjà actifs au 20 novembre 2024
+LOGEMENTS DÉJÀ LOUÉS EN COURTE DURÉE
+→ Classe A à D à partir du 1er janvier 2034
+  (métropole)
+→ La résidence principale n'est pas concernée
 
-SANCTION EN CAS DE NON-CONFORMITÉ
-→ Amende jusqu'à 5 000€
+SANCTIONS À PARTIR DE 2034
+→ Amende jusqu'à 5 000€ par logement
 → Le maire peut demander le DPE
   sous 2 mois puis infliger une astreinte
   de 100€ par jour de retard
 
+> Source : service-public.gouv.fr, meublé de tourisme (F2043), vérifié le 21 mai 2026, et loi n° 2024-1039 du 19 novembre 2024
+
 ## Qui est vraiment concerné maintenant en 2026 ?
 EN PRATIQUE EN 2026 :
 
-Déjà actif avant novembre 2024 ?
-→ Tu as jusqu'à 2034 pour atteindre le classe D.
-→ En 2026, pas d'obligation immédiate
-  si tu étais déjà en activité.
+Déjà loué, avec les autorisations en règle ?
+→ Tu as jusqu'au 1er janvier 2034
+  pour atteindre la classe D.
 
-Nouveau logement en zone tendue
-avec changement d'usage requis ?
-→ Tu dois atteindre classe F dès maintenant.
+Ta ville exige un changement d'usage ?
+→ Il te faut une classe A à E dès maintenant.
+→ Un F ou un G est refusé.
 
-Logement hors zone tendue ?
-→ Obligation pas encore en vigueur,
-  mais anticipe : les règles évoluent vite.
+Ta ville n'exige pas de changement d'usage ?
+→ Pas de classe minimum aujourd'hui,
+  mais la classe D arrive en 2034.
 
 Dans tous les cas :
 → Faire réaliser ton DPE maintenant
@@ -759,31 +757,33 @@ Dans tous les cas :
 Le DPE est valable 10 ans. Range-le avec tes papiers de location : la mairie ou un acheteur peuvent te le demander.
 :::
 
-## Les passoires thermiques (G) en 2026
-Attention : LOGEMENTS NOTÉS G
+## Les passoires thermiques (F et G) en 2026
+Attention : NE CONFONDS PAS
+COURTE DURÉE ET LOCATION À L'ANNÉE
 
-Depuis 2025, un logement noté G
-NE PEUT PLUS être proposé à la location,
-quelle que soit la durée.
+À l'année, pour les nouveaux baux :
+→ G exclu depuis 2025
+→ F exclu à partir de 2028
+→ E exclu à partir de 2034
 
-Cela inclut la location courte durée.
+En courte durée :
+→ F et G sont refusés si ta ville
+  exige un changement d'usage.
+→ Sinon, l'échéance est 2034.
 
-Si ton logement est un G :
-→ Tu dois réaliser des travaux
-  avant de le mettre ou remettre
-  en location.
+Si ton logement est un F ou un G :
+→ Prévois des travaux. Sans eux, tu perds aussi
+  la location à l'année comme solution de secours.
 
 → Des aides existent :
   MaPrimeRénov', éco-PTZ, CEE...
   Contacte l'ANAH ou un conseiller
   France Rénov' pour être orienté.
 
-Les logements F sont interdits à la location
-longue durée, mais restent autorisés
-en courte durée jusqu'en 2028.
+> Source : service-public.gouv.fr, logement décent (F2042)
 
 :::erreur
-Mettre en location un logement noté G sans avoir vérifié son DPE. Commence par connaître ta note : c'est elle qui fixe ton calendrier de travaux.
+Demander un changement d'usage sans avoir vérifié son DPE. Commence par connaître ta note : c'est elle qui fixe ton calendrier de travaux.
 :::
 
 ## Exercice
@@ -798,7 +798,7 @@ Mettre en location un logement noté G sans avoir vérifié son DPE. Commence pa
 :::
 
 :::quiz
-? Quelle sanction en cas de non-conformité ?
+? Quelle sanction à partir de 2034 si ton DPE est sous le niveau exigé ?
 * Jusqu'à 5 000 € d'amende
 - Aucune
 - La saisie du logement

@@ -8,18 +8,18 @@ export default {
   categorySlug: 'reglementation',
   readTime: 7,
 
-  lead: 'Si ton logement est classé E au DPE, tu dois passer en D d\'ici 2034. Si tu es F ou G, tu n\'as plus le droit de louer en LCD depuis 2025. Les aides MaPrimeRénov, CEE et éco-PTZ rendent les travaux abordables, mais elles sont peu connues des hôtes LCD. Voici comment les cumuler en 2026.',
+  lead: 'Si ton logement est classé E, F ou G au DPE, tu devras atteindre la classe D d\'ici 2034 pour continuer à louer en LCD, hors résidence principale et en métropole. Et si ta ville exige un changement d\'usage, un F ou un G est déjà refusé. Les aides MaPrimeRénov, CEE et éco-PTZ rendent les travaux abordables, mais elles sont peu connues des hôtes LCD. Voici comment les cumuler en 2026.',
 
   sections: [
     {
       h2: '1. Le calendrier DPE : ce qui te concerne',
       content: [
-        { type: 'p', text: 'L\'État a fixé un calendrier strict d\'amélioration énergétique pour la LCD.' },
+        { type: 'p', text: 'La loi fixe deux règles pour la LCD : une aujourd\'hui, une en 2034 (source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2043" target="_blank" rel="noopener" style="color:var(--g);font-weight:500">Service-public</a>). Le détail est dans mon article sur <a href="/blog/dpe-location-courte-duree-obligations-2025-2034" style="color:var(--g);font-weight:500">le DPE en location courte durée</a>.' },
         { type: 'ul', items: [
-          '2025 : DPE F et G interdits en LCD (déjà appliqué)',
-          'Aujourd\'hui : nouvelles autorisations de changement d\'usage exigent DPE ≥ E',
-          '2034 : tous les biens en LCD doivent atteindre la classe D minimum',
-          'Au-delà de 2034 : amende administrative jusqu\'à 5 000 € si tu loues sans le DPE requis',
+          'L\'interdiction de la classe G depuis 2025 concerne la location à l\'année, pas la courte durée',
+          'Aujourd\'hui : une autorisation de changement d\'usage demande une classe A à E, en métropole',
+          'À partir du 1er janvier 2034 : classe A à D pour les meublés de tourisme, même déjà loués, hors résidence principale',
+          'Dès 2034 : jusqu\'à 5 000 € d\'amende par logement loué sous le niveau exigé',
         ]},
         { type: 'tip', text: 'Si ton DPE actuel est en classe E, tu as encore 8 ans pour passer en D. Mais les artisans sont déjà saturés en 2026 et les délais s\'allongent. Démarrer maintenant te permet de bénéficier des aides à taux plein avant qu\'elles soient révisées.' },
       ],

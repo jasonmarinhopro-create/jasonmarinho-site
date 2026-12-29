@@ -170,7 +170,7 @@ export const MARQUE_PAGES: Record<string, MarquePage[]> = {
     [2, 'Ton numéro', '13 caractères, à afficher sur toutes tes annonces.', 'etiquette'],
     [12, 'Le micro-BIC', 'Non classé\u00a0: abattement de 30 %, jusqu’à 15 000 € de recettes.', 'pieces'],
     [13, 'Le réel', 'Avec un crédit ou beaucoup de charges, il est souvent plus avantageux.', 'balance'],
-    [21, 'Le DPE', 'Les logements déjà en activité ont jusqu’à fin 2034 pour se mettre en conformité.', 'maisons'],
+    [21, 'Le DPE', 'Les logements déjà loués ont jusqu’au 1er janvier 2034 pour atteindre la classe D.', 'maisons'],
     [31, 'Taxe de séjour', 'En direct, c’est à toi de la collecter et de la reverser.', 'valise'],
   ),
   'ecrire-avis-repondre-voyageurs': L(

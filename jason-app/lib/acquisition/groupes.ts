@@ -113,7 +113,7 @@ export const TOPICS: TopicDef[] = [
       "Numéro d'enregistrement : généralisé à toute la France par la loi Le Meur (20 mai 2026) ; téléservice national annoncé au 4e trimestre 2026, c'est la mairie qui gère en attendant. Amende jusqu'à 10 000 €.",
       "Résidence principale : 120 nuits par an au plus, 90 si la commune l'a voté. Dépassement : jusqu'à 15 000 € d'amende.",
       "Résidence secondaire ou logement dédié : autorisation de changement d'usage quand la commune l'impose ; sans elle, jusqu'à 100 000 € d'amende.",
-      "DPE des meublés de tourisme : classe F au moins depuis 2025 puis E en 2028 pour les nouveaux logements soumis à changement d'usage, A à D pour tous en 2034.",
+      "DPE des meublés de tourisme (métropole) : classe A à E pour une autorisation de changement d'usage, A à D dès 2034, y compris pour les logements déjà loués, hors résidence principale. Le calendrier G 2025, F 2028, E 2034 concerne la location à l'année.",
       "Copropriété : le règlement peut interdire la location de courte durée à la majorité des deux tiers.",
     ],
   },
