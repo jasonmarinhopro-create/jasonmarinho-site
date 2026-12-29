@@ -1,5 +1,5 @@
 // Réglages communs des pages de paiement d'abonnement (29/12/2026). Images et descriptions : sur les produits Stripe.
-// Pas de champ code promo : aucun code n'existe, et ce champ réduit la grande image du produit à une vignette.
+// Pros : la case « code promotionnel » reste (Jason, 29/12/2026, pour une future promo), même si elle réduit l'image à une vignette sur ordinateur.
 import type Stripe from 'stripe'
 
 export const PAGE_ABONNEMENT = {
